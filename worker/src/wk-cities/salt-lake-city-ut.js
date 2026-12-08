@@ -19,6 +19,8 @@ export default {
   // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
   // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
   demand: /hogle|zoolights|ogden christmas village|christmas market/i,
+  // Dec 7 2026, Search Console: the end of the guide's main heading ("Christmas Activities")
+  h1Things: "Christmas Activities",
   // the Salt Lake Valley by ZIP (the guide's Events, Dec 7: South Valley 14, Downtown 9, East Side and Sugar House 9,
   // West Side 4, Utah County 3, Ogden and Davis County 3), downtown first. The catch-all is "Around Salt Lake City", not
   // "Beyond": events whose card has no Event node reach here with no ZIP or town (Hogle Zoo, the Capitol Theatre Nutcracker

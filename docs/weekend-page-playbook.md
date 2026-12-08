@@ -272,6 +272,12 @@ the dates stay in every description. Titles stay within 60 characters; a long na
 the date to "Dec 12, 13", before it gives up the count. Re-pull after two weeks: the new addresses only started
 collecting data on Dec 6.
 
+Main headings follow the titles (Dec 7 2026), so Google has no reason to rewrite a title from the H1: the weekend page's
+H1 has the title's count and dates ("21 Christmas Events in Salt Lake City This Weekend (Dec 12 and 13) and Today"), and
+the guide's H1 keeps "Christmas Events in <city> for Kids, Families and Couples (2026)" (mdCity reads the city from it)
+and adds the title's count and the free count in the city's words (`h1Things`: "Christmas Activities" for Salt Lake City,
+"Things to Do in Dallas and Fort Worth" for Dallas).
+
 ## 7b. AI search (ChatGPT, Perplexity, Claude, Google AI answers)
 
 - AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) are allowed by robots.txt; keep it that way.

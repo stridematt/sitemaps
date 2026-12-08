@@ -4554,6 +4554,10 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     const tt = [`${nW} Christmas Events in ${SN} ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd2})`, `Christmas Events in ${SN} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || [`Christmas Events in ${SN} ${nxt} (${dd})`, `${SN} Christmas Events ${nxt} (${dd2})`].find((x) => x.length <= 60) || `${SN} Christmas Events ${nxt}`;
     // Dec 7 2026 (San Antonio): a long city name keeps its count by putting the city first ("32 San Antonio Christmas Events This Weekend (Dec 12 and 13)")
     title = tt;
+    /* Dec 7 2026 (Matt: H1s from Search Console): the main heading carries the title's count and dates, so Google has no
+       reason to rewrite the title from it (it showed Salt Lake City's guide as "Christmas Events in Salt Lake City This
+       Weekend: Dec 5 & 6"). "and Today" stays: "christmas events today" is clicked about 13% of the time. */
+    if (nW) main = main.replace(`<h1 class="rtt-wk__h1">${h1}</h1>`, `<h1 class="rtt-wk__h1">${nW} Christmas Events in ${A.city} ${nxt} (${dd})${wd[0] === day ? "" : " and Today"}</h1>`);
     /* Dec 7 2026 (Matt: optimize for clicks): the weekend's best-known events, not the first ones on the clock. The city's
        landmark leads, then the events that score highest as picks; the description names as many as fit in 158
        characters (a long name is skipped, never cut). LA had no name at all and Austin named a train 50 miles out. */
@@ -6564,7 +6568,13 @@ function mdAudience(html) {
   if (!own && T.length > 65) T = `${short} Christmas Events ${yr} for Kids & Couples`.replace(/\s+/g, " ");
   // two city pages with the same name (Concord, CA and Concord, NC) get the state in their main heading
   const cp = (mdCanon(html).match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})\/?$/) || []), hcity = cp[1] && mdSameName(cp[1]) && !city.includes(",") ? `${city}, ${MD_EU_EN[cp[2]] || cp[2].toUpperCase()}` : city;
-  const H = own && !wkGuideMoved(html) ? `Christmas Events in ${hcity} Today and This Weekend for Kids, Families and Couples${yr ? ` (${yr})` : ""}` : `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
+  let H = own && !wkGuideMoved(html) ? `Christmas Events in ${hcity} Today and This Weekend for Kids, Families and Couples${yr ? ` (${yr})` : ""}` : `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
+  /* Dec 7 2026 (Matt: H1s from Search Console): a moved flagship guide's heading ends with the title's count and the free
+     count, in the words that city searches (wk-cities h1Things: "Christmas Activities" for Salt Lake City, where
+     "christmas activities salt lake city" beats the events searches; Dallas names Fort Worth and DFW). The start stays
+     "Christmas Events in <city> for Kids, Families and Couples (2026)", which mdCity reads the city from. */
+  if (wkGuideMoved(html)) { try { const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, g = wkGuideCounts(html);
+    if (g && g.n) H += `: ${g.n} ${S.h1Things || "Things to Do"}${g.fr ? `, ${g.fr} Free` : ""}`; } catch (e) { } }
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
   // Nov 30 2026: each description names the page's own top events, so no two cities share a search snippet
@@ -9028,6 +9038,14 @@ var UK_SEO_HL = {
   "cardiff": [["Winter Wonderland", "2026-11-12", "2027-01-03"], ["the Mari Lwyd at St Fagans", "2026-12-05", "2026-12-13"], ["Christmas at Bute Park", "2026-11-19", "2026-12-31"], ["Santa at the Castle", "2026-12-05", "2026-12-23"], ["Beauty and the Beast", "2026-12-05", "2027-01-03"]],
   "exeter": [["Winter Wonderland", "2026-11-20", "2027-01-03"], ["the Cathedral Christmas Market", "2026-11-13", "2026-12-13"], ["Sleeping Beauty at the Northcott", "2026-11-27", "2027-01-03"], ["Santa at Princesshay", "2026-11-29", "2026-12-20"], ["the Polar Express at Buckfastleigh", "2026-11-27", "2026-12-23"]],
 };
+/* Dec 7 2026: the season guide's numbers, shared by its title (guideSeo) and its main heading (mdAudience): every event
+   not yet over, and the free ones among them */
+function wkGuideCounts(html) {
+  const L = mdLocalNow(html), day = L ? L.day : refToday(), A = mdAgendaData(html, day, L ? L.mins : 12 * 60); if (!A) return null;
+  const last = (c) => (c.cal.d || []).reduce((m, r) => { const e = r[3] && r[3] > r[0] ? r[3] : r[0]; return /^\d{4}-\d{2}-\d{2}$/.test(e || "") && e > m ? e : m; }, "");
+  const up = A.cards.filter((c) => !c.past && (!last(c) || last(c) >= day));
+  return { n: up.length, fr: up.filter((c) => c.free).length, up };
+}
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000)), isDe = /<html[^>]*\blang="de/i.test(String(html).slice(0, 3000));
   if (!isFr && !isDe && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
@@ -9055,8 +9073,7 @@ function guideSeo(html) {
   if (!isFr && !isDe && wkGuideMoved(html)) {
     // the season: every upcoming event, the free ones and the biggest names, for "christmas events nyc", "nyc christmas
     // events", "christmas events for kids nyc" and "christmas activities for kids nyc" (Search Console, Dec 2026)
-    const last = (c) => (c.cal.d || []).reduce((m, r) => { const e = r[3] && r[3] > r[0] ? r[3] : r[0]; return /^\d{4}-\d{2}-\d{2}$/.test(e || "") && e > m ? e : m; }, "");
-    const up = A.cards.filter((c) => !c.past && (!last(c) || last(c) >= day)), n = up.length, fr = up.filter((c) => c.free).length, yr = day.slice(0, 4);
+    const gc = wkGuideCounts(html) || { n: 0, fr: 0, up: [] }, up = gc.up, n = gc.n, fr = gc.fr, yr = day.slice(0, 4);   // the same numbers as the main heading
     const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, sh = S.guideName || S.seo || S.short || city;   // Dec 7 2026 (Search Console): the name people search for the season (DFW for Dallas)
     /* Dec 7 2026: flagship guides link their event pages with full addresses, which mdTopPicks didn't count, so every
        moved guide's description lost its named picks (Houston, Chicago, NYC). Read them as site paths here only. */

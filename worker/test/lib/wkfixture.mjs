@@ -54,9 +54,15 @@ export function commonChecks(assert, base, events, data) {
   assert.ok(p.match(/<title>([^<]*)<\/title>/)[1].length <= 60, "title within 60 characters");
   assert.ok(p.includes(`Christmas events in ${C.seo || C.short} this weekend`), "the description names the city as people search it");
   if (C.demand) assert.ok(C.demand instanceof RegExp, "demand is a pattern");
+  // Dec 7 2026 (Search Console): the weekend page's main heading has the title's count and dates
+  assert.match(p, new RegExp(`<h1 class="rtt-wk__h1">\\d+ Christmas Events in [^<]+ This Weekend \\(Dec 12 and 13\\)(?: and Today)?</h1>`));
   // Dec 7 2026 (Search Console): the season guide's title names the city as people search it for the season
   // (guideName, e.g. DFW, else seo, else short), keeps its count and stays within 60 characters
   { const g = M.guideSeo(cityPage(base, events)), gt = (g.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+    // the guide's main heading keeps the start mdCity reads, then the title's count, free count and the city's own words
+    { const a = M.mdAudience(cityPage(base, events)), h = (a.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "", gn = (M.guideSeo(a).match(/<title>[^<]*?: (\d+) /) || [])[1];
+      assert.match(h, new RegExp(`^Christmas Events in [^<]+ for Kids, Families and Couples \\(2026\\): \\d+ ${C.h1Things || "Things to Do"}(?:, \\d+ Free)?$`), "guide heading: " + h);
+      if (gn) assert.ok(h.includes(`(2026): ${gn} `), "the heading and the title count the same events: " + h); }
     if (/Christmas Events 20\d\d/.test(gt)) { assert.ok(gt.startsWith(`${C.guideName || C.seo || C.short} Christmas Events 2026: `), "guide title: " + gt); assert.ok(gt.length <= 60, gt); } }
   assert.ok(p.includes(`By ${C.unit}, with times, prices and weather`), "the description uses the city's area word");
   assert.ok(p.includes(C.intro[0].slice(0, 60).replace(/'/g, "&#39;")) || p.includes(C.intro[0].slice(0, 60)), "the city's own intro");
