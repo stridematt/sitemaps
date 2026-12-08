@@ -17861,6 +17861,50 @@
 "from": "research",
 "checked": "2026-12-04",
 "departures": 16
+},
+"ny-utica-return-santa": {
+"sched": {
+"2026-12-26": [
+"11:00",
+"13:30"
+],
+"2026-12-27": [
+"11:00",
+"13:30"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Adult (13 to 61)",
+28.0,
+""
+],
+[
+"Senior (62 and up)",
+26.0,
+""
+],
+[
+"Military and first responders",
+23.0,
+""
+],
+[
+"Child (3 to 12)",
+20.0,
+""
+]
+],
+"fee": null,
+"minutes": 60,
+"range": "Dec 26 - Dec 27, 2026",
+"boards": null,
+"source": "https://fareharbor.com/embeds/book/adirondackrr/items/776061/calendar/",
+"status": "posted",
+"from": "fareharbor",
+"checked": "2026-12-08",
+"departures": 4
 }
 }
 }

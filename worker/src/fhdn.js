@@ -222,6 +222,10 @@ export const FHDN_RIDES = {
   "adirondackrr",
   371547
  ],
+ "ny-utica-return-santa": [
+  "adirondackrr",
+  776061
+ ],
  "ca-santacruz": [
   "roaringcamp",
   188951

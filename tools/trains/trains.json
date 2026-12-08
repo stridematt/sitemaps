@@ -2,14 +2,14 @@
  "generated": "2026-12-08T15:22Z",
  "season": 2026,
  "total": {
-  "trains": 267,
+  "trains": 268,
   "states": 50,
   "licensed": 35,
-  "santa": 240,
+  "santa": 241,
   "steam": 25,
   "with_event_page": 46,
-  "dated": 262,
-  "departures": 6151
+  "dated": 263,
+  "departures": 6155
  },
  "states": {
   "alabama": {
@@ -424,9 +424,9 @@
   },
   "new-york": {
    "st": "NY",
-   "trains": 15,
+   "trains": 16,
    "licensed": 4,
-   "santa": 14,
+   "santa": 15,
    "steam": 1,
    "evening": 2,
    "free": 0,
@@ -40109,6 +40109,201 @@
      ],
      "lead": "A two-hour Polar Express evening from Utica's Union Station, with Santa on board."
     }
+   },
+   "notes": [],
+   "near_city": [
+    "/christmas-events/utica-ny",
+    "Utica",
+    7,
+    0
+   ]
+  },
+  {
+   "id": "ny-utica-return-santa",
+   "anchor": "ride-utica-return-santa",
+   "state": "new-york",
+   "st": "NY",
+   "guide": "/blog/christmas-train-ride-new-york",
+   "headline": "Utica: Return Santa to the North Pole on the Adirondack Railroad",
+   "name": "Return Santa to the North Pole at Adirondack Railroad",
+   "town": "Utica",
+   "tag": "Santa train after Christmas",
+   "licensed": false,
+   "railroad": "Adirondack Railroad",
+   "railroad_url": "https://adirondackrr.com/",
+   "station": "Utica Union Station, Utica",
+   "season": "December 26 and 27, 2026 at 11:00 am and 1:30 pm",
+   "times": [
+    "11:00",
+    "13:30"
+   ],
+   "dates": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "exact": true,
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "dated": true,
+   "tz": "-05:00",
+   "length": "About 1 hour round trip",
+   "minutes": 60,
+   "included": "A round trip from Union Station, a visit from Santa with each family, and a contract for every child to fill in and give to Santa",
+   "price": "Adults (13 to 61) $28, seniors (62 and up) $26, military and first responders $23, children 3 to 12 $20",
+   "price_low": 20,
+   "price_high": 28,
+   "free": false,
+   "tickets": "On sale: all four departures, December 26 and 27, had seats on the booking calendar (checked December 8, 2026)",
+   "sold_out": false,
+   "few_left": false,
+   "best_ages": "Best for ages 3 to 10",
+   "ages": [
+    3,
+    10
+   ],
+   "book": "https://adirondackrr.com/return-santa-to-the-north-pole/",
+   "santa": true,
+   "steam": false,
+   "evening": false,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "about": [
+    "Christmas is over, and Santa needs a ride home. The Adirondack Railroad's day-after-Christmas train leaves Utica's Union Station for a one hour round trip, and Santa visits with each family along the way.",
+    "Every child gets a contract to fill in and hand to Santa, a promise to help him get ready for next Christmas. Seats are at tables for four, so a party of four has its own table; smaller parties share."
+   ],
+   "event": null,
+   "museum": "/museums/adirondack-railroad-utica-new-york",
+   "lat": 43.09638,
+   "lng": -75.22598,
+   "geo_src": "event",
+   "station_address": {
+    "streetAddress": "321 Main Street",
+    "addressLocality": "Utica",
+    "postalCode": "13501",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+   },
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-utica-v2-1-1280.jpg",
+   "extra_src": [
+    "https://adirondackrr.com/return-santa-to-the-north-pole/",
+    "https://fareharbor.com/embeds/book/adirondackrr/items/776061/calendar/"
+   ],
+   "extra_checked": "2026-12-08",
+   "page": "/christmas-train-rides/new-york/return-santa-to-the-north-pole-utica",
+   "sched": {
+    "2026-12-26": [
+     "11:00",
+     "13:30"
+    ],
+    "2026-12-27": [
+     "11:00",
+     "13:30"
+    ]
+   },
+   "tiers": [
+    [
+     "Adult (13 to 61)",
+     28.0,
+     "tables seat four; parties under four may share"
+    ],
+    [
+     "Senior (62 and up)",
+     26.0,
+     ""
+    ],
+    [
+     "Military and first responders",
+     23.0,
+     ""
+    ],
+    [
+     "Child (3 to 12)",
+     20.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://fareharbor.com/embeds/book/adirondackrr/items/776061/calendar/",
+   "sched_checked": "2026-12-08",
+   "departures": 4,
+   "status_note": "Adirondack Railroad's FareHarbor calendar for Return Santa to the North Pole. Prices from the railroad's page and FareHarbor listing on December 8, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/adirondackrr/items/776061/calendar/",
+   "status_checked": "2026-12-08",
+   "story": {
+    "lede": "The day after Christmas, the Adirondack Railroad gives Santa a ride home. Return Santa to the North Pole leaves Utica's Union Station at 321 Main Street on December 26 and 27, 2026, at 11:00 am and 1:30 pm, for a round trip of about an hour. Santa visits with each family on board, and every child gets a contract to fill in and hand him, a promise to help get ready for next Christmas.",
+    "sections": [
+     {
+      "h": "A short Santa ride after Christmas",
+      "p": [
+       "This is a different ride from the railroad's Polar Express, which ends December 21. It is a one hour trip out of Union Station and back, in daylight, with Santa walking through the cars to visit each family. The contract is the keepsake: children fill it in on the train and give it to Santa when he stops at their table.",
+       "With only four departures over two days, it suits families with young children who missed the Polar Express or want one more Santa visit during the school break."
+      ]
+     },
+     {
+      "h": "Tickets and seats",
+      "p": [
+       "Adults 13 to 61 are $28, seniors 62 and up $26, military and first responders $23, and children 3 to 12 $20. Seating is at tables and booths for four, so a party of four has its own table and smaller parties may share one with another family.",
+       "Expect a bag check before boarding. Union Station has parking in lots around the building, and the railroad's Polar Express advice to arrive early applies here too, since tickets and the gift shop are inside the station."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is Return Santa to the North Pole in Utica?",
+      "December 26 and 27, 2026, at 11:00 am and 1:30 pm, from Utica's Union Station at 321 Main Street."
+     ],
+     [
+      "How much are Return Santa to the North Pole tickets?",
+      "Adults 13 to 61 are $28, seniors 62 and up $26, military and first responders $23, and children 3 to 12 $20."
+     ],
+     [
+      "How long is the Return Santa train ride?",
+      "About one hour, a round trip from Union Station."
+     ],
+     [
+      "Is this the Polar Express?",
+      "No. The Adirondack Railroad's Polar Express runs through December 21; this is a separate Santa ride after Christmas, with a contract for each child to give Santa."
+     ]
+    ],
+    "teaser": "The Adirondack Railroad's ride after Christmas: an hour from Utica's Union Station on December 26 or 27, with Santa visiting each family and a contract for every child to give him.",
+    "tip": "Book in a group of four to have a table to yourselves; smaller parties may share a table with another family.",
+    "share_pitch": "Return Santa to the North Pole from Utica's Union Station on December 26 and 27: an hour on the train with Santa, and a contract for every child to give him.",
+    "seo": {
+     "why": "New ride (Dec 8 2026). Search Console has no history yet; the name is the railroad's and the queries on the Utica museum page are for Utica Christmas trains and Santa trains.",
+     "titles": [
+      "Return Santa to the North Pole {year}: Utica Santa Train",
+      "Utica Santa Train After Christmas {year}: Adirondack Railroad",
+      "Return Santa to the North Pole, Utica {year}: Dec 26 and 27"
+     ],
+     "lead": "An hour long Santa train from Utica's Union Station on December 26 and 27."
+    },
+    "media": {
+     "credit": "Adirondack Railroad",
+     "credit_url": "https://adirondackrr.com/",
+     "photos": [
+      {
+       "file": "ny-utica-v2-1",
+       "w": 1500,
+       "h": 2000,
+       "alt": "Aisle of a passenger car with red seats, blue-covered tables and garland along the luggage racks",
+       "cap": "Red seats and blue-covered tables in a car trimmed with garland."
+      },
+      {
+       "file": "ny-utica-v2-2",
+       "w": 960,
+       "h": 505,
+       "max": 960,
+       "alt": "Silver Adirondack Railroad passenger cars on a station track as snow falls, with parked cars beside it",
+       "cap": "Adirondack Railroad passenger cars in falling snow."
+      }
+     ]
+    },
+    "sources": [
+     "https://adirondackrr.com/return-santa-to-the-north-pole/",
+     "https://fareharbor.com/embeds/book/adirondackrr/items/776061/calendar/",
+     "https://adirondackrr.com/utica/polar-express/"
+    ],
+    "checked": "2026-12-08"
    },
    "notes": [],
    "near_city": [

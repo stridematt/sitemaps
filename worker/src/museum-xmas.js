@@ -14,7 +14,7 @@
 // Words to avoid in copy (AGENTS.md): no dashes, no exclamation marks, never "magical".
 export const MUSEUM_XMAS = {
   "/museums/adirondack-railroad-utica-new-york": {
-    rides: ["ny-utica"],
+    rides: ["ny-utica", "ny-utica-return-santa"],
     titles: ["Adirondack Railroad Polar Express {year}: Utica Tickets", "Adirondack Railroad Polar Express {year}"],
     h1: "Adirondack Railroad: The Polar Express from Utica ({year})",
     lead: "The Adirondack Railroad's licensed Polar Express leaves Utica's Union Station for a two-hour evening with hot chocolate, the story and Santa on board.",
