@@ -279,10 +279,10 @@ export const MUSEUM_XMAS = {
     why: "'walkersville santa train' (51) and 'santa train walkersville' (21) lead." },
   "/museums/wilmington-and-western-railroad-delaware": {
     rides: ["de-santa", "de-lights"],
-    titles: ["Wilmington & Western Railroad {year}: Santa Train Schedule", "Wilmington Santa Train {year}: Wilmington & Western"],
-    h1: "Wilmington & Western Railroad: Santa and Holiday Lights Trains ({year})",
-    lead: "The Wilmington & Western's Christmas trains from Greenbank: the Santa Claus Special by day and the Holiday Lights Express at night.",
-    why: "'wilmington western railroad schedule' (43) and 'schedule today' variants lead; 'wilmington santa train' is the Christmas query." },
+    titles: ["Wilmington & Western Railroad Schedule {year}: Santa Train", "Wilmington & Western Railroad {year}: Santa Train Schedule", "Wilmington Santa Train {year}: Wilmington & Western"],
+    h1: "Wilmington & Western Railroad Schedule: Santa Claus Special and Holiday Lights Express ({year})",
+    lead: "The Wilmington & Western's Christmas trains from Greenbank Station: the Santa Claus Special by day, with Santa greeting every child, and the Holiday Lights Express after dark.",
+    why: "Dec 8 2026, Search Console 90 days: 'wilmington western railroad schedule' (64), 'wilmington and western railroad schedule today' (43), 'wilmington christmas train' (29), 'wilmington western railroad' (20), 'wilmington and western railroad' (14), 'wilmington santa train' (13), 'wilmington and western railroad schedule' (10). The title and H1 lead with the railroad's name and Schedule; the post opens with a day-by-day December calendar." },
   "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
     rides: ["oh-mount-perry-santa-train"],
     titles: ["Zanesville & Western Scenic Railroad {year}: Santa Train", "Zanesville Train Ride {year}: Santa Train"],
