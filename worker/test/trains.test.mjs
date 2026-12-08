@@ -77,8 +77,10 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(!/data-tr-compare>|<tr data-tr-cmp=/.test(h), "the departures table is gone");
   const cards = h.match(/<section class="rtt-pe-ride"[^>]*data-f="[^"]*"[\s\S]*?<\/section>/g) || [];
   assert.equal(cards.length, 4, "a card per ride");
-  assert.ok(/Few seats left/.test(cards[1]) && /No refunds/.test(cards[1]), "on sale first (the free ride, then the one with few seats left), with its notes");
-  assert.ok(/Sold out/.test(cards[2]) && /Over for 2026/.test(cards[3]), "open rides first, then sold out, then over");
+  // Dec 7 2026: a ride Rally earns on (Utica books through FareHarbor) comes first, marked and with its Book instantly button
+  assert.ok(/Few seats left/.test(cards[0]) && /No refunds/.test(cards[0]) && /data-bk/.test(cards[0]) && /class="rtt-buy__go"/.test(cards[0]), "the FareHarbor ride first, with its notes");
+  assert.ok(/data-tr="ny-rush"/.test(cards[1]) && !/data-bk/.test(cards[1]), "then the other ride on sale");
+  assert.ok(/Sold out/.test(cards[2]) && !/data-bk/.test(cards[2]) && /Over for 2026/.test(cards[3]), "open rides first, then sold out, then over");
   assert.match(h, /<button type="button" class="rtt-gl2__c" data-f="all" aria-pressed="true">All<b>4<\/b>/, "filter counts match the cards");
   assert.match(h, /class="rtt-gd__tiles"/, "the four numbers open the guide");
   assert.match(h, /<dt>Christmas trains<\/dt><dd>4<small>[^<]*2 on sale<\/small><\/dd>/, "the glance box is now the tiles");
