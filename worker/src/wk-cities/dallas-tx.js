@@ -14,6 +14,8 @@ export default {
   // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
   // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
   demand: /cowboy santa|zoo lights|cowboys christmas|anatole|christkindl|northpark/i,
+  // Dec 7 2026, Search Console: the end of the guide's main heading ("Things to Do in Dallas and Fort Worth")
+  h1Things: "Things to Do in Dallas and Fort Worth",
   // Dec 7 2026, Search Console: the season guide's top searches are "christmas events dfw 2026" and "dfw christmas events 2026"
   guideName: "DFW",
   // Dallas by ZIP (the guide's Events, Dec 7: Downtown and Uptown 9, South Dallas and Oak Cliff 8, North Dallas 7,
