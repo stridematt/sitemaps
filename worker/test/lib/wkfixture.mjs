@@ -61,6 +61,13 @@ export function commonChecks(assert, base, events, data) {
   assert.ok(p.includes(".rtt-wk__shr{position:relative}") && p.includes(".rtt-wk__shb{position:relative}"), "share row contains its hidden labels");
   // Dec 7 2026: 44px tap targets and 12px labels on phones (QA)
   assert.ok(p.includes(".rtt-wk__nav a,.rtt-post.rtt-post.rtt-post .rtt-wk.rtt-wk .rtt-wk__nav button{min-height:44px}") && p.includes("{font-size:12px!important}"), "tap targets and label sizes for phones");
+  // Dec 7 2026 (QA): structured data stays light and complete: each event once (the weekend list points to today's by
+  // @id), two image crops at most, a description on every Event, nothing that has ended, both of us as authors
+  { const g = nodes(p), lists = g.filter((x) => x["@type"] === "ItemList"), all = lists.flatMap((l) => l.itemListElement.map((x) => x.item)), full = all.filter((e) => e && e["@type"] === "Event"), ids = new Set(full.map((e) => e["@id"]));
+    assert.equal(new Set(full.map((e) => e["@id"])).size, full.length, "each Event written once");
+    for (const e of all) if (e && !e["@type"]) assert.ok(ids.has(e["@id"]), "a weekend reference points to an Event on the page");
+    for (const e of full) { assert.ok(!Array.isArray(e.image) || e.image.length <= 2, "two image crops at most"); assert.ok(e.description, "Event description: " + e.name); assert.ok(String(e.endDate || e.startDate).slice(0, 10) >= "2026-12-09", "no ended Event: " + e.name); }
+    const cp = g.find((x) => x["@type"] === "CollectionPage"); assert.deepEqual((cp.author || []).map((x) => x.name), ["Kelsey Cecil", "Matt Cecil"], "both authors"); }
   // Dec 7 2026: the description names the city's headline event when it is on this weekend
   const dsc = ((p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "").replace(/&amp;/g, "&");
   assert.ok(dsc.length <= 160 && !/[\u2013\u2014!]/.test(dsc) && !/\bpresents\b/i.test(dsc), "description: " + dsc);
