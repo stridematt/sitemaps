@@ -4029,7 +4029,7 @@ function wkPlus(o) {
   const dd = wkDays.map((d) => mdLongNoYear(d)).join(" and ");
   let sec = "", top = "";
   if (ord.length > 1 && tot) {
-    const lead = ord[0], rest = ord.slice(1).map((a) => `${a === "The Bronx" ? "the Bronx" : /^Beyond/.test(a) ? "outside the five boroughs" : a} ${cnt.get(a)}`);
+    const lead = ord[0], rest = ord.slice(1).map((a) => `${a === "The Bronx" ? "the Bronx" : /^Beyond /.test(a) ? a.replace(/^Beyond /, "outside ") : a} ${cnt.get(a)}`);
     top += `<section class="rtt-wk__sec rtt-wk__area" id="by-${C.unit}" aria-labelledby="wk-area"><h2 class="rtt-wk__h2" id="wk-area">This weekend by ${C.unit}</h2>`
       + `<p class="rtt-wk__p">${cnt.get(lead)} of the ${tot} Christmas events on ${dd} are in ${lead}${rest.length ? `; ${join(rest)}` : ""}. Tap your ${C.unit} and the lists below show only what's close to you.</p>`
       + `<div class="rtt-wk__areas" role="group" aria-label="Show one ${C.unit}"><button type="button" data-wk-area="" aria-pressed="true">All ${C.unit === "borough" ? "boroughs" : ""}</button>`
@@ -4505,7 +4505,8 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     const wd = WP.wkDays, dd = wd.length > 1 ? (wd[0].slice(5, 7) === wd[1].slice(5, 7) ? `${sd(wd[0])} and ${+wd[1].slice(8)}` : `${sd(wd[0])} and ${sd(wd[1])}`) : sd(wd[0]);
     const nW = new Set([...A.wAll.keys(), ...(wd[0] === day ? [...A.ids0] : [])]).size, nF = [...new Set([...A.wAll.keys(), ...(wd[0] === day ? [...A.ids0] : [])])].length && A.wFree;
     const nxt = P.label === "Next weekend" ? "Next Weekend" : "This Weekend";
-    const tt = [`${nW} Christmas Events in ${WP.short} ${nxt} (${dd})`, `Christmas Events in ${WP.short} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || `Christmas Events in ${WP.short} ${nxt} (${dd})`;
+    const tt = [`${nW} Christmas Events in ${WP.short} ${nxt} (${dd})`, `${nW} ${WP.short} Christmas Events ${nxt} (${dd})`, `Christmas Events in ${WP.short} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || `Christmas Events in ${WP.short} ${nxt} (${dd})`;
+    // Dec 7 2026 (San Antonio): a long city name keeps its count by putting the city first ("32 San Antonio Christmas Events This Weekend (Dec 12 and 13)")
     title = tt;
     const top = [...new Map([...W.flatMap((w) => w.timed), ...A.both].map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, 3);
     const dsc = [3, 2, 1].map((k) => `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}, like ${top.slice(0, k).join(", ")}. By ${WP.unit || "area"}, with times, prices and weather.`).concat([

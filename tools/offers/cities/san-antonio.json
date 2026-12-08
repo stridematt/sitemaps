@@ -1,0 +1,33 @@
+{
+ "city": "San Antonio",
+ "path": "/texas-events/san-antonio/best-christmas-activities",
+ "cc": "US",
+ "region": "TX",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 29.85, "ne_lng": -98.05, "sw_lat": 29.15, "sw_lng": -98.85 },
+   "listings": 216,
+   "christmas": 12,
+   "note": "First checked our own rally-offers database: Tejas Rodeo Cowboy Christmas (Cowboy Santa visit and Saturday Night Rodeo, Bulverde, Dec 19 only) were already live; 281 Country Club train carts are not a Christmas outing. Marketplace scan (built-in browser, hello@): 216 listings, 12 with holiday or winter words. Added here: 1 with open December dates (bookability and prices checked on fareharbor.com). None of the San Antonio FareHarbor listings has a date on Dec 12 or 13.",
+   "left_out": [
+    { "item": "owlcreekfarmsa:773634", "name": "Naughty or Nice (Owl Creek Farm)", "why": "pay at the door, no bookable dates on FareHarbor (the event is on the guide already)" },
+    { "item": "paddletx:517172", "name": "Crystal Kayak Night Trips (New Braunfels)", "why": "no open dates Dec 7 to Jan 6; not a Christmas outing" },
+    { "item": "austinglow:550719", "name": "San Marcos Night Time Paddle Experience", "why": "no open dates; not a Christmas outing" },
+    { "item": "various", "name": "city tours, a party pavilion, Wonder Chamber and the Alameda Theater tour", "why": "matched lights or holiday words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "alamoicebar", "item": 776784, "operator": "Alamo IceBar",
+   "lat": 29.425066, "lng": -98.490837, "kinds": "santa", "basis": "person", "low": 10.6,
+   "image": "6TO4uHC0Qxq2Cn19pEw4",
+   "en": { "name": "Santa at the Alamo IceBar", "place": "Alamo IceBar, Downtown San Antonio", "price": "$23.85 adults, $15.90 children and young adults, $10.60 youth, fees included",
+     "blurb": "A visit to a five-degree room of ice sculptures downtown, with a holiday drink and a photo with Santa on an ice throne. Bring jackets for everyone.",
+     "duration": "", "ages": "All ages" }
+  }
+ ]
+}

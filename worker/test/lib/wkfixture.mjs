@@ -47,7 +47,8 @@ export function commonChecks(assert, base, events, data) {
   const p = M.mdWeekendPage(cityPage(base, events), base, null, null, data || EMPTY_DATA);
   assert.ok(p, base + ": the page builds");
   assert.ok(p.includes(`href="${CC}/this-weekend"`), "its new address");
-  assert.match(p, new RegExp(`<title>\\d+ Christmas Events in ${C.short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} This Weekend \\(Dec 12 and 13\\)`));
+  const sh = C.short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");   // a long name puts the city first to keep the count
+  assert.match(p, new RegExp(`<title>\\d+ (?:Christmas Events in ${sh}|${sh} Christmas Events) This Weekend \\(Dec 12 and 13\\)</title>`));
   assert.ok(p.includes(`By ${C.unit}, with times, prices and weather`), "the description uses the city's area word");
   assert.ok(p.includes(C.intro[0].slice(0, 60).replace(/'/g, "&#39;")) || p.includes(C.intro[0].slice(0, 60)), "the city's own intro");
   const btn = new Set([...p.matchAll(/data-wk-area="([a-z-]+)" aria-pressed/g)].map((m) => m[1]));

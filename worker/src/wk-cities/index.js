@@ -5,9 +5,11 @@
 import chicagoIl from "./chicago-il.js";
 import houstonTx from "./houston-tx.js";
 import newYorkNy from "./new-york-ny.js";
+import sanAntonioTx from "./san-antonio-tx.js";
 
 export const WK_CITIES = [
   chicagoIl,
   houstonTx,
   newYorkNy,
+  sanAntonioTx,
 ];
