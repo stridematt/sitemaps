@@ -243,6 +243,12 @@ All in `worker/src/index.js` unless noted. Search for these names:
 - **Uniqueness**: the weekend page must not repeat the guide's text. Its rows drop the event descriptions; its summary,
   intro and every section are its own. Check it (section 9). Shared event names, times and prices are expected.
 - Schema: CollectionPage, BreadcrumbList, ItemList #today and #weekend with dated Events, FAQPage. Don't remove schema.
+- **Cities must not read alike** (Dec 7): every H2 names the city, each section opens with that weekend's own facts, and
+  the general lines come in four wordings picked per city (`wkVariant`, by the city's place in `WK_CITIES`). The intro's
+  first sentence must be the city's own (don't copy another city's opener or closer). `wkcity.test.mjs` builds every
+  weekend page from its saved live guide (CI saves them in worker.yml) and fails if any two cities are under 80% unique
+  (5-word phrases in the weekend content; share buttons, the Christmas Live banner and commission notes left out).
+  Dec 7 result: every pair 83% or more (was 67 to 78%).
 - Check Search Console through Supermetrics (`GW`, account `sc-domain:rallytakesthetrain.com`, report `STANDARD`, fields
   `page,query,impressions,clicks,position`, filter on both paths) for queries where both pages show.
 - Never request indexing in Search Console; Google finds the page through the 301 and the sitemap.

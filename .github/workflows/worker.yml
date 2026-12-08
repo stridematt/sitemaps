@@ -65,6 +65,10 @@ jobs:
           get /christmas-events/weihnachten-mit-kindern-deutschland "$AUDIT/christmas-events_weihnachten-mit-kindern-deutschland.html"
           get /christmas-eve-services-near-me                       "$AUDIT/christmas-eve-services-near-me.html"
           get /christmas-eve-services/united-states                 "$AUDIT/us.html"
+          # Dec 7 2026: every moved city's guide as the site serves it, for the cross-city uniqueness test (wkcity.test.mjs)
+          for row in $(node --input-type=module -e "import { WK_CITIES } from './worker/src/wk-cities/index.js'; for (const c of WK_CITIES) console.log(c.base.split('/').pop() + '|' + c.guide)"); do
+            curl -fsS -A 'Mozilla/5.0 rtt-worker-tests' "https://www.rallytakesthetrain.com${row#*|}" -o "$DYN/wk-guide_${row%%|*}.html" && echo "saved ${row#*|}" || echo "could not save ${row#*|}"
+          done
 
       - uses: actions/upload-artifact@v4
         if: always()
