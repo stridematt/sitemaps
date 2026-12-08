@@ -338,4 +338,9 @@ await t("FareHarbor times and family price come from FareHarbor's own booking ca
     assert.ok(!seen.some((u) => /date=2026-12-13/.test(u)), "only days the offer is open");
   } finally { globalThis.fetch = real; }
 });
+await t("speed: moved weekend pages use the shared finished page (stale-while-revalidate, KV across data centers)", () => {
+  assert.equal(M.wkSharedPath(NEW + "/this-weekend"), true, "the moved weekend page is shared");
+  assert.equal(M.wkSharedPath(NEW), false, "the guide itself is decided elsewhere (EXT_PAGES)");
+  assert.equal(M.wkSharedPath("/christmas-events/boston-ma/this-weekend"), false, "a city that hasn't moved keeps its own path");
+});
 console.log(n + " weekend move tests passed");
