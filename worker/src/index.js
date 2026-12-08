@@ -4,7 +4,7 @@ import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, homeFind } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -11184,6 +11184,8 @@ var index_default = {
     // Dec 7 2026: Viator's Christmas tours for the weekend cities, one city per run once a day (src/viator.js)
     if (env && env.OFFERS_DB && env.VIATOR_API_KEY) ctx.waitUntil(viatorTick(env, VIATOR_CITIES, controller.scheduledTime || Date.now()).then((r) => r && !r.idle && console.log("viator", JSON.stringify(r))).catch((e) => console.log("viator tick", String(e))));
     ctx.waitUntil(warmWeekend(env, ctx));   // Dec 7 2026: the moved weekend pages, rebuilt into the shared copy every 10 minutes
+    // Dec 7 2026: what FareHarbor's referral channel really has for sale, ride by ride (trFhTick in src/trains.js)
+    ctx.waitUntil(trFhTick(env, controller.scheduledTime || Date.now()).then((r) => r && console.log("fh avail", JSON.stringify(r))).catch((e) => console.log("fh avail", String(e))));
   },
   async fetch(request, env, ctx) {
     const res = await index_default.serve(request, env, ctx);
