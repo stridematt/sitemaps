@@ -963,3 +963,31 @@ header and footer (`mdShell`), with hours, prices, FAQ and its own WebPage, Brea
 Facts from wollmanrinknyc.com (Dec 8 2026). Viator rules hold: the link unmodified, `rel="sponsored nofollow noopener"`,
 new tab, no Viator text or reviews. A new page is `noindex` and out of the sitemap until Matt reviews it
 (`index: false`; set it to `true` to release).
+
+### The event page design (Dec 8 2026, `worker/src/extra-page.js`)
+
+Matt asked for a one-of-a-kind listing page that follows E-E-A-T, is authentic and useful, sells the Viator ticket, has
+complete structured data and is easy for AI to read. Wollman Rink is the first. What the template does, in order:
+
+- **Hero**: the headline sits in the photo's own night sky (the hero color is sampled from the photo), with the byline
+  "By Kelsey and Matt Cecil, who skated here themselves" and the updated date.
+- **The short version**: six facts a reader or an AI can lift as is (best for, season, where, tickets, one tip, no re-entry).
+- **The ticket**: the only amber on the page. On computers it stays in a right-hand rail while the reader scrolls; on
+  phones a slim bar with "Get tickets" appears once the ticket has scrolled away (the plan bar moves up to make room).
+  Every Viator link is Matt's link, unchanged, `rel="sponsored nofollow noopener"`, with a GA4 `booking_open` event
+  (`partner: viator`, `placement`: top, steps, tickets or bar).
+- **Our night**: their own account first, then "what we loved" and "what we would warn you about". Only what they told us.
+- **The night as six steps**, then the reference facts: hours and ice cuts by day (today's row is marked, New York
+  time), getting there with subway and bus badges, igloos and movie nights (Instagram posts load only when near the
+  screen), Melba's, the Stay22 hotel map, good to know, questions.
+- **More Christmas experiences**: Matt's Viator widget of New York Christmas tours, exactly as he gave it, after the hotel map.
+- **More Christmas in New York City**: Matt's four links (this weekend, the guide, Christmas Live, New York trains) and
+  the two other rinks.
+- **Who wrote this, and how we checked it**: who they are, that they went, where each fact came from and when, and the
+  commission disclosure.
+- **Structured data**: one graph tied together by `@id`: WebPage (authors, speakable, dates), Article, ImageObject,
+  BreadcrumbList, Event (two Viator offers, $40 and $28), the rink as a Place with opening hours for the season, HowTo
+  (the six steps) and FAQPage. The test checks that every reference resolves and that every FAQ and step is on the page.
+- **For AI readers**: `<page>.md` serves the same content as plain text (linked from the page's head), and the page's
+  sections are plain HTML with real headings, lists and one table.
+- No rink price list on the page (Matt: it competes with the Viator sale); prices shown are Viator's, with the date checked.

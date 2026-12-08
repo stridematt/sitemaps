@@ -3,7 +3,8 @@
 import assert from "node:assert/strict";
 import W, { foldPage } from "../src/index.js";
 import { evMoveLinks, evMoveRoute, EV_TO, EV_FROM, EV_INTERNAL } from "../src/evmove.js";
-import { EXTRA_EVENTS, extraCards, extraPageParts, extraUrl } from "../src/extra-events.js";
+import { EXTRA_EVENTS, extraCards, extraUrl } from "../src/extra-events.js";
+import { extraPageParts, extraMarkdown } from "../src/extra-page.js";
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log("ok  ", name); };
 const SITE = "https://www.rallytakesthetrain.com", G = "/new-york-events/new-york-city/best-christmas-activities";
@@ -74,37 +75,83 @@ await t("Wollman Rink: a card on the NYC guide right after the Rockefeller rink,
   assert.ok(o.includes(`href="${VIATOR.replace(/&/g, "&amp;")}" target="_blank" rel="sponsored nofollow noopener" data-partner="viator"`));
   assert.ok(o.includes(`href="${SITE}${G}/wollman-rink-ice-skating-in-central-park"`), "the card's name links its own page");
   const ld = JSON.parse(o.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]), ev = ld["@graph"].find((x) => x.alternateName === E.name);
-  assert.ok(ev && ev.startDate === "2026-10-28" && ev.endDate === "2027-03-16" && ev.offers.url === VIATOR && ev.offers.lowPrice === "12");
+  assert.ok(ev && ev.startDate === "2026-10-28" && ev.endDate === "2027-03-16" && ev.offers.url === VIATOR && ev.offers.lowPrice === "28" && ev.offers.highPrice === "40");
   assert.ok(o.includes('id="rtt-vt-css"'));
   assert.equal(extraCards(o, G), o, "added once");
   assert.equal(extraCards(guide, "/california-events/los-angeles/best-christmas-activities"), guide, "only on its own guide");
   const txt = o.slice(at, b).replace(/<[^>]+>/g, " ");
   assert.ok(!/[–—!]/.test(txt) && !/magical/i.test(txt), "voice");
 });
-await t("Wollman Rink: its own page at the new address, held out of Google until reviewed", async () => {
+await t("Wollman Rink page: at the new address, one H1, held out of Google until reviewed, in the site's voice", async () => {
   const P = extraPageParts(E);
   assert.equal(P.url, SITE + G + "/wollman-rink-ice-skating-in-central-park");
   assert.equal(extraUrl(E), G + "/wollman-rink-ice-skating-in-central-park");
   assert.ok(P.title.length <= 60 && P.desc.length <= 160, P.title + " | " + P.desc);
-  assert.ok((P.body.match(/<h1\b/g) || []).length === 1);
-  assert.ok(P.body.includes(`href="${VIATOR.replace(/&/g, "&amp;")}" target="_blank" rel="sponsored nofollow noopener"`));
-  const g = JSON.parse(P.ld.replace(/^<script[^>]*>|<\/script>$/g, ""))["@graph"];
-  assert.deepEqual(g.map((x) => x["@type"]), ["WebPage", "BreadcrumbList", "Event", "FAQPage"]);
-  assert.equal(g[1].itemListElement[2].item, SITE + G);
-  const txt = (P.title + P.desc + P.body.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " "));
+  assert.equal((P.body.match(/<h1\b/g) || []).length, 1);
+  const h1 = P.body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, "");
+  assert.equal(h1, "Ice Skating at Wollman Rink in Central Park: Our Date Night Guide");
+  const txt = (P.title + P.desc + P.body.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " "));
   assert.ok(!/[–—!]/.test(txt) && !/magical/i.test(txt), "voice");
   assert.equal(E.index, false);
+  // every heading has an id target and every jump link lands on one
+  for (const m of P.body.matchAll(/<a href="#([a-z-]+)"/g)) assert.ok(P.body.includes(`id="${m[1]}"`), "jump target " + m[1]);
 });
-await t("Wollman Rink: written as Kelsey and Matt, from their own night, with Matt's Viator banner exactly as given", async () => {
-  const P = extraPageParts(E);
-  assert.ok(P.body.includes('<p class="rtt-xev__by">By <a href="/our-story">Kelsey and Matt Cecil</a>'));
-  assert.ok(P.body.includes("Our night at Wollman Rink") && P.body.includes("just the two of us") && P.body.includes("Matt is not a good skater"));
-  assert.ok(P.body.includes('<div data-id=viator-banner data-partner-id=P00336553 data-url="https://www.viator.com/" data-banner-width=728 data-banner-height=90 data-banner-language=en data-banner-selection=banner1  ></div>\n<script async src="https://partners.vtrcdn.com/static/scripts/banners/banners.js"></script>'));
-  const g = JSON.parse(P.ld.replace(/^<script[^>]*>|<\/script>$/g, ""))["@graph"];
-  assert.deepEqual(g[0].author.map((a) => a.name), ["Kelsey Cecil", "Matt Cecil"]);
-  assert.ok(P.body.includes('href="https://waiver.smartwaiver.com/w/cnw1l2xmcba9ntyt2593mc/web/"') && P.body.includes("There is no re-entry") && P.body.includes("Artists' Gate") && P.body.includes("Melba's on the Overlook") && P.body.includes("7:30 pm") && P.body.includes("started at $28") && P.body.includes("check in together"));
-  assert.ok(P.body.includes("Book an igloo with friends") && P.body.includes('data-instgrm-permalink="https://www.instagram.com/p/DgdFRDlJN77/') && P.body.includes('src="/rtt/img/extra/wollman-rink-night.webp"') && P.img.wide.url.endsWith("/rtt/img/extra/wollman-rink-night.webp") && P.body.includes("Photo: Viator"));
-  assert.ok(P.body.indexOf("Our night at Wollman Rink") < P.body.indexOf("Buy tickets before you go") && P.body.indexOf("Buy tickets before you go") < P.body.indexOf("Planning your visit"));
+await t("Wollman Rink page: Kelsey and Matt's own night first, their advice as steps, and how it was checked (E-E-A-T)", async () => {
+  const P = extraPageParts(E), b = P.body;
+  assert.ok(b.includes('By <a href="/our-story">Kelsey and Matt Cecil</a>, who skated here themselves.'));
+  for (const w of ["Our night at Wollman Rink", "just the two of us", "Matt is not a good skater", "What we loved", "What we would warn you about", "Sign the waiver before you leave", "Leave at least an hour early", "there is no re-entry", "check in together", "Melba's on the Overlook", "Book an igloo with friends", "Who wrote this, and how we checked it", "Visiting New York? Here are the best hotels to pick"]) assert.ok(b.includes(w), w);
+  assert.ok(b.indexOf("The short version") < b.indexOf("Our night at Wollman Rink") && b.indexOf("Our night at Wollman Rink") < b.indexOf("Plan your night, step by step") && b.indexOf("Plan your night") < b.indexOf("Hours and ice cuts"));
+  assert.ok(b.includes('href="https://waiver.smartwaiver.com/w/cnw1l2xmcba9ntyt2593mc/web/"'));
+  assert.equal((b.match(/<tr data-day="/g) || []).length, 7, "a row per day for the today marker");
+  assert.ok(b.includes('<tr data-day="Friday"><th scope="row">Friday</th><td>9 am to 10 pm</td><td>11:30 am, 2:30 pm, 6 pm, 8 pm</td>'));
+  assert.ok(b.includes('class="xv-s rtt-wk__stay"') && E.stay22.lat === "40.7678", "the Stay22 map's section");
+  assert.ok(b.includes('src="/rtt/img/extra/wollman-rink-night.webp"') && b.includes("Photo: Viator") && P.img.wide.url.endsWith("/rtt/img/extra/wollman-rink-night.webp"));
+  for (const u of ["DgdFRDlJN77", "DgsaPSjl84U"]) assert.ok(b.includes(`data-instgrm-permalink="https://www.instagram.com/p/${u}/`), u);
+  assert.ok(!b.includes('src="https://www.instagram.com/embed.js"') && b.includes("https://www.instagram.com/embed.js"), "Instagram's script loads only when a post is near the screen");
+});
+await t("Wollman Rink page: booking goes to Viator with Matt's link and prices; his links and banner are on the page", async () => {
+  const P = extraPageParts(E), b = P.body, VA = VIATOR.replace(/&/g, "&amp;");
+  const vs = [...b.matchAll(/<a class="[^"]*" href="([^"]*)" target="_blank" rel="sponsored nofollow noopener" data-partner="viator" data-place="([a-z]+)"/g)];
+  assert.deepEqual(vs.map((m) => m[2]), ["top", "steps", "tickets", "bar"]);
+  for (const m of vs) assert.equal(m[1], VA, "the link exactly as Matt gave it");
+  assert.ok(b.includes("<dt>Adults</dt><dd>$40</dd>") && b.includes("<dt>Kids 4 to 12</dt><dd>$28</dd>") && b.includes("<dt>Seniors</dt><dd>$28</dd>"));
+  assert.ok(!b.includes("Prices by day") && !b.includes("$16") && !b.includes("off-peak") && !b.includes("tickets.wollmanrinknyc.com/\""), "no rink price list beside the Viator ticket");
+  assert.ok(b.includes('<div data-id=viator-banner data-partner-id=P00336553 data-url="https://www.viator.com/" data-banner-width=728 data-banner-height=90 data-banner-language=en data-banner-selection=banner1  ></div>\n<script async src="https://partners.vtrcdn.com/static/scripts/banners/banners.js"></script>'));
+  assert.ok(b.includes('<div data-vi-partner-id="P00336553" data-vi-widget-ref="W-8eacb85f-3783-4a0f-b552-455b3caaaf23"></div>\n<script async src="https://www.viator.com/orion/partner/widget.js"></script>') && b.includes("More Christmas experiences in New York City"), "Matt's Viator widget, exactly as given");
+  for (const l of ["/blog/christmas-train-ride-new-york", "/christmas-live-around-the-world?city=new-york-ny", G, G + "/this-weekend"]) assert.ok(b.includes(`<li><a href="${l}">`), "internal link " + l);
+  assert.ok(b.includes("We earn a commission"), "disclosure");
+});
+await t("Wollman Rink page: one connected graph (WebPage, Article, image, breadcrumb, Event, Place, HowTo, FAQ)", async () => {
+  const P = extraPageParts(E), U = P.url;
+  const g = JSON.parse(P.ld.replace(/^<script[^>]*>|<\/script>$/g, ""))["@graph"], by = (t) => g.find((x) => [].concat(x["@type"]).includes(t));
+  assert.deepEqual(g.map((x) => [].concat(x["@type"])[0]), ["WebPage", "Article", "ImageObject", "BreadcrumbList", "Event", "TouristAttraction", "HowTo", "FAQPage"]);
+  const ids = new Set(g.map((x) => x["@id"])); assert.equal(ids.size, g.length, "every node has its own @id");
+  const wp = by("WebPage"), ar = by("Article"), ev = by("Event"), pl = by("TouristAttraction");
+  for (const ref of [wp.mainEntity, wp.about, wp.breadcrumb, wp.primaryImageOfPage, ar.image, ar.about, ar.mentions, ar.mainEntityOfPage, ev.location, ev.mainEntityOfPage]) assert.ok(ids.has(ref["@id"]), "reference resolves: " + ref["@id"]);
+  assert.deepEqual(wp.author.map((a) => a.name), ["Kelsey Cecil", "Matt Cecil"]); assert.deepEqual(ar.author.map((a) => a.name), ["Kelsey Cecil", "Matt Cecil"]);
+  assert.ok(ar.headline.length <= 110 && ar.datePublished && ar.dateModified && ar.publisher["@id"] === SITE + "/#org");
+  assert.equal(by("BreadcrumbList").itemListElement[2].item, SITE + G); assert.equal(by("BreadcrumbList").itemListElement[3].item, U);
+  assert.ok(ev.name && ev.startDate === "2026-10-28" && ev.endDate === "2027-03-16" && ev.eventStatus && ev.eventAttendanceMode && ev.organizer.name && ev.image.length === 1 && ev.description.length > 80);
+  assert.deepEqual(ev.offers.map((o) => [o.price, o.priceCurrency, o.url, o.availability]), [["40", "USD", VIATOR, "https://schema.org/InStock"], ["28", "USD", VIATOR, "https://schema.org/InStock"]]);
+  assert.ok(pl.address.addressLocality === "New York" && pl.geo.latitude === 40.7678 && pl.openingHoursSpecification.length === 7);
+  assert.deepEqual(pl.openingHoursSpecification.find((o) => o.dayOfWeek.endsWith("/Monday")), { "@type": "OpeningHoursSpecification", dayOfWeek: "https://schema.org/Monday", opens: "10:00", closes: "14:30", validFrom: "2026-10-28", validThrough: "2027-03-16" });
+  assert.equal(by("HowTo").step.length, 6); assert.equal(by("FAQPage").mainEntity.length, E.faq.length);
+  // what the structured data says is on the page for people too
+  const vis = P.body.replace(/<[^>]+>/g, " ").replace(/&#39;|&amp;/g, (m) => (m === "&amp;" ? "&" : "'")).replace(/\s+/g, " ");
+  for (const q of by("FAQPage").mainEntity) assert.ok(vis.includes(q.name) && vis.includes(q.acceptedAnswer.text.slice(0, 60)), "FAQ on the page: " + q.name);
+  for (const s of by("HowTo").step) assert.ok(vis.includes(s.name), "step on the page: " + s.name);
+  assert.ok(!JSON.stringify(g).includes("—"));
+});
+await t("Wollman Rink page: a plain-text copy for AI readers at <page>.md", async () => {
+  const md = extraMarkdown(E);
+  assert.ok(md.startsWith("# Ice Skating at Wollman Rink in Central Park: Our Date Night Guide\n"));
+  for (const w of ["## The short version", "## Our night at Wollman Rink", "Matt is not a good skater", "| Friday | 9 am to 10 pm | 11:30 am, 2:30 pm, 6 pm, 8 pm |", "adults $40, kids 4 to 12 and seniors $28", VIATOR, "## Questions people ask us", `(${SITE}${G}/this-weekend)`]) assert.ok(md.includes(w), w);
+  assert.ok(!/[–—!]/.test(md) && !md.includes("<"));
+  globalThis.caches = globalThis.caches || { default: { match: async () => undefined, put: async () => {} } };
+  const r = await W.fetch(new Request(SITE + G + "/wollman-rink-ice-skating-in-central-park.md"), {}, { waitUntil() {} });
+  assert.equal(r.status, 200); assert.match(r.headers.get("content-type"), /text\/markdown/);
+  assert.equal(r.headers.get("link"), `<${SITE}${G}/wollman-rink-ice-skating-in-central-park>; rel="canonical"`);
+  assert.equal(await r.text(), md);
 });
 await t("Wollman Rink photo: served from R2 at /rtt/img/extra/..., 404 when it is not there", async () => {
   const body = new Uint8Array([82, 73, 70, 70]);

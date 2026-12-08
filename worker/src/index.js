@@ -34,7 +34,8 @@ import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd } from "./viator-banner.js";
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
-import { extraCards, extraByPath, extraPageParts, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH } from "./extra-events.js";
+import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH } from "./extra-events.js";
+import { extraPageParts, extraMarkdown } from "./extra-page.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -10872,6 +10873,8 @@ async function handle(request, ctx, env) {
   if (path === "/christmas-events-for-kids.md") { try { const md = hubMd(await netData(ctx, env)); if (md) return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "x-robots-tag": "noindex" } }); } catch (e) { console.log("hub md", e && e.message); } }
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
   if (path.endsWith(MD_WK) && mdHasWk(path.slice(0, -MD_WK.length))) return serveWeekend(path.slice(0, -MD_WK.length), path, request, ctx, env);
+  // Dec 8 2026: the plain-text copy of an event page the Worker builds (extra-page.js), for AI readers
+  if (path.endsWith(".md")) { const xm = extraByPath(path.slice(0, -3)); if (xm) return new Response(request.method === "HEAD" ? null : extraMarkdown(xm), { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "link": `<${SITE_ORIGIN}${extraUrl(xm)}>; rel="canonical"`, "x-robots-tag": "noindex", "x-rtt-md": "extra" } }); }
   // Dec 8 2026: an event page the Worker builds (extra-events.js), at its guide's address
   { const xe = extraByPath(path); if (xe) { try { const r = await extraEventPage(xe, request, env, ctx); if (r) return r; } catch (e) { console.log("extra event", e && e.message); } } }
   // Dec 7 2026: the moved today-and-this-weekend pages, built from the same city page as before
@@ -11332,7 +11335,7 @@ async function extraEventPage(E, request, env, ctx) {
   const h = await mdCityHtml(E.oldBase, request, ctx, env);
   if (!h) return null;
   const P = extraPageParts(E);
-  let page = mdShell(h.html, { title: P.title, desc: P.desc, url: P.url, md: E.guide + ".md", body: P.body, ld: P.ld, img: P.img });
+  let page = mdShell(h.html, { title: P.title, desc: P.desc, url: P.url, md: extraUrl(E) + ".md", body: P.body, ld: P.ld, img: P.img });
   // Dec 8 2026: the Stay22 hotel map, the same script as the weekend pages (wkStay22 fills .rtt-wk__stay)
   if (page && E.stay22) { const b = page.lastIndexOf("</body>"); if (b > 0) page = page.slice(0, b) + wkStay22(E.stay22) + page.slice(b); }
   if (!page) return null;
