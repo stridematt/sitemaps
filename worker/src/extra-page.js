@@ -109,7 +109,7 @@ ${E.movies ? `<section class="xv-s" id="movie-nights" aria-labelledby="xv-h-movi
 
 <section class="xv-s" id="eat" aria-labelledby="xv-h-eat"><h2 id="xv-h-eat">Where to eat: Melba's on the Overlook</h2><p>${esc(E.food)}</p></section>
 
-${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv-h-stay"><h2 id="xv-h-stay">Visiting New York? Here are the best hotels to pick</h2><p>If you are coming in for the night, stay close to Central Park and the rink is a short walk away. The map shows hotels around Wollman Rink with prices for your dates.</p><p class="xv-sm" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>` : ""}
+${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv-h-stay"><h2 id="xv-h-stay">Traveling to New York City for the holidays? Here are the best hotels for families</h2><p>If you are coming in for the night, stay close to Central Park and the rink is a short walk away. The map shows hotels around Wollman Rink with prices for your dates.</p><p class="xv-sm" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>` : ""}
 
 ${E.widget ? `<section class="xv-s" id="more-experiences" aria-labelledby="xv-h-exp"><h2 id="xv-h-exp">More Christmas experiences in New York City</h2><p>Making a trip of it? These are more New York Christmas tours and tickets you can book on Viator.</p><div class="xv-wd" data-nosnippet>${E.widget}</div><p class="xv-sm" data-nosnippet>We earn a commission if you book through Viator, at no cost to you.</p></section>` : ""}
 
@@ -321,7 +321,7 @@ ${ticket("tickets")}</section>
 <div class="xv-vid"><button type="button" class="xv-vid__b" data-yt="${esc(V.id)}" aria-label="Play the video: ${esc(V.title)}"><img src="${thumb}" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="xv-vid__p" aria-hidden="true"></span></button></div>
 <p class="xv-sm">Video: ${esc(V.title)}, by ${esc(V.by)}.</p></section>
 
-${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv-h-stay"><h2 id="xv-h-stay">Visiting New York? Here are the best hotels to pick</h2><p>Stay around Rockefeller Center and Radio City is a short walk, with the tree, the Saks light show and the windows on the way. The map shows hotels near the theater with prices for your dates.</p><p class="xv-sm" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>` : ""}
+${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv-h-stay"><h2 id="xv-h-stay">Traveling to New York City for the holidays? Here are the best hotels for families</h2><p>Stay around Rockefeller Center and Radio City is a short walk, with the tree, the Saks light show and the windows on the way. The map shows hotels near the theater with prices for your dates.</p><p class="xv-sm" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>` : ""}
 
 ${E.widget ? `<section class="xv-s" id="more-experiences" aria-labelledby="xv-h-exp"><h2 id="xv-h-exp">More Christmas experiences in New York City</h2><p>Making a trip of it? These are more New York Christmas tours and tickets you can book on Viator.</p><div class="xv-wd" data-nosnippet>${E.widget}</div><p class="xv-sm" data-nosnippet>We earn a commission if you book through Viator, at no cost to you.</p></section>` : ""}
 
@@ -536,7 +536,7 @@ ${ticket("included")}</section>
 <p>Chicago's Christkindlmarket is modeled on the German Christmas markets, with wooden stalls of handmade gifts, ornaments and seasonal food. It is in Daley Plaza from ${longDate(M.from)} through ${longDate(M.to)}. The tour ends there, so you can stay for dinner from the stalls and a souvenir mug.</p>
 <p><a class="xv-a" href="${esc(M.url)}" target="_blank" rel="noopener">Check the market's hours on its own site<span class="xv-sr"> (opens in a new tab)</span></a></p></section>
 
-${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv-h-stay"><h2 id="xv-h-stay">Visiting Chicago? Here are the best hotels to pick</h2><p>Stay near Michigan Avenue and the tour starts a short walk from your door. The map shows hotels around the route with prices for your dates.</p><p class="xv-sm" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>` : ""}
+${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv-h-stay"><h2 id="xv-h-stay">Traveling to Chicago for the holidays? Here are the best hotels for families</h2><p>Stay near Michigan Avenue and the tour starts a short walk from your door. The map shows hotels around the route with prices for your dates.</p><p class="xv-sm" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>` : ""}
 
 <section class="xv-s" id="good-to-know" aria-labelledby="xv-h-good"><h2 id="xv-h-good">Good to know</h2>
 <ul class="xv-ul">${TOUR.good.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}</ul></section>

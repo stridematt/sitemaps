@@ -8894,6 +8894,42 @@ var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>`;
+/* Dec 8 2026 (Matt: "on every individual event page at the bottom ... traveling to <city> for the holidays? Here are
+   the best hotels for families, and put our Stay22 map"): the last section of every English event page (article#rvx).
+   The city and the map's center come from the page's own Event (address and geo), else the event's place in the
+   database. The map is the weekend pages' Stay22 map (wkStay22 fills .rtt-wk__stay). */
+const EV_CITY_NAME = { "New York": "New York City", "NYC": "New York City" };
+function evPlaceFromLd(html) {
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
+    for (const n of (Array.isArray(j["@graph"]) ? j["@graph"] : [j])) {
+      const t = [].concat(n && n["@type"] || []); if (!t.some((x) => /Event$/.test(x))) continue;
+      const loc = [].concat(n.location || [])[0] || {}, a = loc.address || {}, g = loc.geo || {};
+      const city = typeof a === "string" ? "" : String(a.addressLocality || "").trim();
+      return { city, lat: g.latitude, lng: g.longitude };
+    }
+  }
+  return null;
+}
+function evHotelMap(html, place) {
+  if (!html || html.includes('id="rtt-ev-stay"') || !html.includes('id="rvx"') || !/<html[^>]*\blang="en/i.test(html.slice(0, 3000))) return html;
+  const L = evPlaceFromLd(html) || {}, lat = Number(L.lat || (place && place.lat)), lng = Number(L.lng || (place && place.lng));
+  if (!isFinite(lat) || !isFinite(lng) || (!lat && !lng)) return html;
+  const city = EV_CITY_NAME[L.city] || L.city || "";
+  const a = html.indexOf('id="rvx"'); if (a < 0) return html;
+  const s0 = html.lastIndexOf("<article", a); if (s0 < 0) return html;
+  const re = /<(\/?)article\b[^>]*>/g; re.lastIndex = s0; let d = 0, t, end = -1;
+  while ((t = re.exec(html))) { d += t[1] ? -1 : 1; if (!d) { end = t.index; break; } }
+  if (end < 0) return html;
+  const h = city ? `Traveling to ${mdEsc(city)} for the holidays? Here are the best hotels for families` : "Traveling for the holidays? Here are the best hotels for families";
+  const sec = `<section class="rtt-wk__stay rtt-evh" id="rtt-ev-stay" aria-labelledby="rtt-evh-h"><h2 id="rtt-evh-h">${h}</h2><p>The map shows hotels near this event, with prices for your dates. Pick one close by so little ones can get back for a nap or an early night.</p><p class="rtt-evh__n" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>`;
+  const css = `<style id="rtt-evh-css">.rtt-evh{margin:44px 0 8px;padding:22px 20px;border-radius:18px;background:#f6f1e8;text-align:left}.rtt-evh h2{margin:0 0 8px!important;font-size:clamp(22px,3vw,28px)!important;line-height:1.2!important}.rtt-evh p{margin:0 0 6px!important}.rtt-evh .rtt-evh__n{font-size:13px!important;color:#6b625b!important}</style>`;
+  let out = html.slice(0, end) + sec + html.slice(end);
+  out = out.replace("</head>", css + "</head>");
+  const b = out.lastIndexOf("</body>");
+  return b > 0 ? out.slice(0, b) + wkStay22({ lat: lat.toFixed(4), lng: lng.toFixed(4), v: city || "the city", c: "event-page-hotels" }) + out.slice(b) : out;
+}
+export { evHotelMap };
 function evAddRail(html) {
   if (!html || html.includes('id="rtt-rail-js"') || !html.includes('id="rvx"') || !/<html[^>]*\blang="en/i.test(html.slice(0, 3000))) return html;
   const e = html.lastIndexOf("</body>");
@@ -11559,6 +11595,11 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // Dec 8 2026 (Matt: "install a Viator banner on all Christmas events pages that are for individual events"): one
           // Viator banner under the event card, linked to the event's own Viator destination (src/viator-banner.js)
           if (out.includes('id="rvx"')) { try { out = viatorBannerAdd(out, VIATOR_DEST_FILE.destinations, vbPlace); } catch (e) { console.log("viator banner", e && e.message); } }
+          // Dec 8 2026 (Matt): every event page ends with the family hotels section and the Stay22 map
+          if (out.includes('id="rvx"')) { try {
+            let hp = vbPlace;
+            if (!hp && env && env.EVENTS_DB) { const lp = normPath(new URL(req.url).pathname), op = MOVES.from.get(lp) || lp; try { hp = await env.EVENTS_DB.prepare("SELECT p.name AS name, p.lat AS lat, p.lng AS lng FROM pages pg JOIN events_v3 e ON e.event_id = pg.event_id JOIN places p ON p.place_id = e.place_id WHERE pg.slug = ?1 LIMIT 1").bind(op.split("/").pop()).first(); } catch (e) { hp = null; } }
+            out = evHotelMap(out, hp); } catch (e) { console.log("event hotels", e && e.message); } }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
