@@ -55,4 +55,17 @@ const page = (w, touch) => {
   assert.equal(fhTag(HREF), null, "already tagged: unchanged");
   assert.equal(fhTag("https://fareharbor.com/"), null); assert.equal(fhTag("https://example.com/embeds/book/x/"), null);
   console.log("ok   untagged FareHarbor links anywhere get the referral tags"); }
-console.log("5 lightframe tests passed");
+// Book instantly (Dec 7 2026): list pages put a referral booking button beside FareHarbor rides that still have seats
+{ const TR = await import("../src/trains.js");
+  const D = JSON.parse(readFileSync(new URL("../../tools/trains/trains.json", import.meta.url), "utf8")), T = TR.trIndex(D, null); TR.trState.data = D; TR.trState.ix = T;
+  const day = "2026-12-07", fh = T.uniq.find((t) => t.fhdn && t.book && TR.trCmpStateX(t, day)[2] === "open"), non = T.uniq.find((t) => !t.fhdn);
+  const b = TR.trBookBtn(fh, day, "list_row");
+  assert.match(b, /^<a class="rtt-bi" href="https:\/\/fareharbor\.com\/embeds\/book\/[^"]*asn=fhdn[^"]*asn-ref=rallytakesthetrain-usd/);
+  assert.match(b, /data-buy-go="list_row"/); assert.match(b, /Book instantly/);
+  assert.equal(TR.trBookBtn(non, day, "x"), "", "not a FareHarbor ride: no button");
+  assert.equal(TR.trBookBtn({ ...fh, sold_out: true }, day, "x"), "", "sold out: no button");
+  assert.equal(TR.trBookBtn({ ...fh, status: "cancelled" }, day, "x"), "", "cancelled: no button");
+  assert.match(TR.trRowX(fh, day), /<li data-tr="[^"]+" data-bi[\s\S]*class="rtt-bi"/);
+  assert.equal(TR.trBuyAssetsX(`<html><head></head><body>${b}</body></html>`).includes('id="rtt-lf-js"'), true, "the overlay script comes with the button");
+  console.log("ok   Book instantly buttons on list pages"); }
+console.log("6 lightframe tests passed");
