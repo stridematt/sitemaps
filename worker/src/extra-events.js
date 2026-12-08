@@ -70,6 +70,20 @@ export const EXTRA_EVENTS = [{
     more: "https://wollmanrinknyc.com/host-your-event/#igloos",
     insta: "https://www.instagram.com/p/DgdFRDlJN77/",
   },
+  // Dec 8 2026 (Matt): bringing kids, and the rink's skate school (programs from wollmanrinknyc.com/skate-school, Dec 8)
+  kids: {
+    ours: "If you are bringing kids, it is very fun, and there are lots of kids on the ice too.",
+    lessons: "Wollman Rink also runs a skating school, with group classes you sign up for ahead of time and private lessons with a coach.",
+    programs: [
+      ["Ice Explorers", "ages 3 and 4, a gentle first look at the ice that starts off the ice, walking in skates"],
+      ["First Steps", "ages 4 to 6 and ages 7 and up, for first-time skaters: balance, falling and getting up, skating forward"],
+      ["Skating Skills", "levels 2 to 4: backward skating, stops, then crossovers and turns"],
+      ["Teen Skillz", "ages 13 and up, a social class for teens"],
+      ["Adult classes", "First Steps for adult beginners, and Adult Foundation Skills for skaters who are already steady"],
+      ["Private lessons", "one coach for any level, plus PODS, an after-school class for your child and their friends"],
+    ],
+    url: "https://wollmanrinknyc.com/skate-school/",
+  },
   // Dec 8 2026 (Matt): our Stay22 hotel map (same as the weekend pages), centered on the rink
   stay22: { lat: "40.7678", lng: "-73.9746", v: "Central Park", c: "nyc-wollman-rink-map" },
   movies: { text: "Wollman hosts free holiday movie nights on a big inflatable screen at the rink: The Nightmare Before Christmas on Thursday, December 10 and The Polar Express on Thursday, December 17, both at 5 pm.", insta: "https://www.instagram.com/p/DgsaPSjl84U/" },
@@ -118,6 +132,8 @@ export const EXTRA_EVENTS = [{
     ["When is Wollman Rink open for the 2026 to 2027 season?", "Every day from Wednesday, October 28, 2026 through Tuesday, March 16, 2027. Monday and Tuesday 10 am to 2:30 pm, Wednesday and Thursday 10 am to 9 pm, Friday and Saturday 9 am to 10 pm, and Sunday 9 am to 9 pm."],
     ["How much does skating at Wollman Rink cost?", "On Viator, adult tickets are $40 and kids 4 to 12 and seniors are $28. Kids 3 and under skate free, and each child ticket includes one non-skating adult chaperone."],
     ["Is Wollman Rink open on Christmas Eve and Christmas Day?", "Yes, it is open every day of the season, Christmas Eve and Christmas Day included. They are busy days, so buy tickets before you go."],
+    ["Is Wollman Rink good for kids?", "Yes. If you are bringing kids, it is very fun, and there are lots of kids there too. Kids 3 and under skate free, and each child ticket includes one non-skating adult."],
+    ["Does Wollman Rink offer ice skating lessons?", "Yes. The rink's skating school has group classes for ages 3 and up, teens and adults, plus private lessons with a coach. Sign up on the skate school page at wollmanrinknyc.com/skate-school."],
     ["Can a parent watch without skating?", "Yes. Each child ticket includes one non-skating chaperone age 21 or older at no charge, and kids under 16 need an adult 21 or older with them."],
     ["How do you get to Wollman Rink?", "Walk in at Artists' Gate, where 6th Avenue meets Central Park South, the closest entrance. The F and M stop at 57 St on 6th Avenue, two blocks south, and the N, R and W stop at 5 Av/59 St by Scholars' Gate. The M5 and M7 buses stop at Central Park South and 6th Avenue."],
     ["Do you have to sign a waiver at Wollman Rink?", "Yes, everyone signs one, skating or not. Sign it online before you arrive so you don't wait in another line."],

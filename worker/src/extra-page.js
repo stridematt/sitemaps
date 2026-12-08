@@ -62,7 +62,7 @@ ${E.img ? `<figure class="xv-fig"><img src="${EXTRA_IMG_PATH}${E.img.key}" width
 <div class="xv-grid">
 <section class="xv-short" id="short" aria-labelledby="xv-h-short"><h2 id="xv-h-short">The short version</h2>
 <dl>
-<div><dt>Best for</dt><dd>A Christmas date night, or an igloo with a group of friends.</dd></div>
+<div><dt>Best for</dt><dd>A Christmas date night, a day out with kids, or an igloo with a group of friends.</dd></div>
 <div><dt>Open</dt><dd>Every day, October 28, 2026 to March 16, 2027.</dd></div>
 <div><dt>Where</dt><dd><a href="${esc(mapUrl(E))}" target="_blank" rel="noopener">Wollman Rink, Central Park<span class="xv-sr"> (opens in maps)</span></a>. Walk in at Artists' Gate, 6th Avenue and Central Park South.</dd></div>
 <div><dt>Tickets</dt><dd>On Viator: adults $40, kids 4 to 12 and seniors $28, kids 3 and under free.</dd></div>
@@ -71,7 +71,7 @@ ${E.img ? `<figure class="xv-fig"><img src="${EXTRA_IMG_PATH}${E.img.key}" width
 </dl></section>
 <div class="xv-rail">${ticket("top")}</div>
 
-<nav class="xv-jump" aria-label="On this page"><a href="#our-night">Our night</a><a href="#plan">Plan your night</a><a href="#tickets">Tickets</a><a href="#hours">Hours and ice cuts</a><a href="#getting-there">Getting there</a><a href="#igloos">Igloos</a><a href="#hotels">Hotels</a><a href="#questions">Questions</a></nav>
+<nav class="xv-jump" aria-label="On this page"><a href="#our-night">Our night</a><a href="#plan">Plan your night</a><a href="#tickets">Tickets</a><a href="#hours">Hours and ice cuts</a><a href="#getting-there">Getting there</a><a href="#kids">Kids and lessons</a><a href="#igloos">Igloos</a><a href="#hotels">Hotels</a><a href="#questions">Questions</a></nav>
 
 <section class="xv-story" id="our-night" aria-labelledby="xv-h-story"><h2 id="xv-h-story">Our night at Wollman Rink</h2>
 ${E.ours.map((p) => `<p>${esc(p)}</p>`).join("")}<p>${esc(E.afterSkate)}</p>
@@ -99,6 +99,8 @@ ${ticket("tickets")}</section>
 <div><h3>Bus</h3><ul>${E.bus.map(([ls, st, x]) => `<li><b>${lines(ls)}<span class="xv-sr">${esc(list(ls))} buses, </span>${esc(st)}</b><span>${esc(x)}</span></li>`).join("")}</ul></div>
 </div></section>
 
+${E.kids ? `<section class="xv-s" id="kids" aria-labelledby="xv-h-kids"><h2 id="xv-h-kids">Bringing kids, and skating lessons</h2><p>${esc(E.kids.ours)} ${esc(E.kids.lessons)}</p><ul class="xv-ul">${E.kids.programs.map(([n, t]) => `<li><b>${esc(n)}</b>: ${esc(t)}.</li>`).join("")}</ul><p><a class="xv-a" href="${esc(E.kids.url)}" target="_blank" rel="noopener">See classes and sign up on Wollman Rink's skate school page<span class="xv-sr"> (opens in a new tab)</span></a></p></section>` : ""}
+
 ${E.igloo ? `<section class="xv-s" id="igloos" aria-labelledby="xv-h-igloo"><h2 id="xv-h-igloo">Book an igloo with friends</h2><p>${esc(E.igloo.ours)} ${esc(E.igloo.facts)}</p><p><a class="xv-a" href="${esc(E.igloo.book)}" target="_blank" rel="noopener">Book an igloo on Wollman Rink's site<span class="xv-sr"> (opens in a new tab)</span></a></p>${insta(E.igloo.insta)}</section>` : ""}
 
 ${E.movies ? `<section class="xv-s" id="movie-nights" aria-labelledby="xv-h-movies"><h2 id="xv-h-movies">Free holiday movie nights</h2><p>${esc(E.movies.text)}</p>${insta(E.movies.insta)}</section>` : ""}
@@ -121,7 +123,7 @@ ${E.widget ? `<section class="xv-s" id="more-experiences" aria-labelledby="xv-h-
 
 <footer class="xv-who" aria-labelledby="xv-h-who"><h2 id="xv-h-who">Who wrote this, and how we checked it</h2>
 <p><a href="/our-story">Kelsey and Matt Cecil</a> run Rally Takes the Train. Kelsey wrote the picture book, and Matt builds this site. We skated at Wollman Rink ourselves, on a date night, and the story and tips on this page come from that night.</p>
-<ul class="xv-ul"><li>The season dates, hours, ice cuts, igloo details and movie nights come from <a href="${esc(E.host.url)}" target="_blank" rel="noopener">${esc(E.host.name)}'s own site<span class="xv-sr"> (opens in a new tab)</span></a>, checked on <time datetime="${E.checked}">${checked}</time>.</li><li>Ticket prices are the ones Viator showed on ${checked}. Prices change, so confirm on Viator before you book.</li><li>We earn a commission when you book through our Viator link or the hotel map, at no cost to you.</li></ul>
+<ul class="xv-ul"><li>The season dates, hours, ice cuts, igloo details, skating classes and movie nights come from <a href="${esc(E.host.url)}" target="_blank" rel="noopener">${esc(E.host.name)}'s own site<span class="xv-sr"> (opens in a new tab)</span></a>, checked on <time datetime="${E.checked}">${checked}</time>.</li><li>Ticket prices are the ones Viator showed on ${checked}. Prices change, so confirm on Viator before you book.</li><li>We earn a commission when you book through our Viator link or the hotel map, at no cost to you.</li></ul>
 <p class="xv-sm">Hosts change details. Check the rink's site before you go.</p></footer>
 
 </div>
@@ -169,19 +171,20 @@ export function extraMarkdown(E) {
     "# Ice Skating at Wollman Rink in Central Park: Our Date Night Guide",
     `By Kelsey and Matt Cecil, who skated here themselves. Updated ${checked}. Page: ${url}`,
     "## The short version",
-    ["- Best for: a Christmas date night, or an igloo with a group of friends.", `- Open: every day, ${longDate(E.from)} to ${longDate(E.to)}.`, "- Where: Wollman Rink, southeast corner of Central Park, New York City. Walk in at Artists' Gate, 6th Avenue and Central Park South.", `- Tickets on Viator (checked ${checked}): adults $40, kids 4 to 12 and seniors $28, kids 3 and under free.`, "- Our one tip: buy tickets and sign the waiver before you leave home. The walk-up lines are huge.", "- Know this: there is no re-entry once you leave the rink.", `- Tickets: ${E.viator} (we earn a commission if you book through this link, at no cost to you)`].join("\n"),
+    ["- Best for: a Christmas date night, a day out with kids, or an igloo with a group of friends.", `- Open: every day, ${longDate(E.from)} to ${longDate(E.to)}.`, "- Where: Wollman Rink, southeast corner of Central Park, New York City. Walk in at Artists' Gate, 6th Avenue and Central Park South.", `- Tickets on Viator (checked ${checked}): adults $40, kids 4 to 12 and seniors $28, kids 3 and under free.`, "- Our one tip: buy tickets and sign the waiver before you leave home. The walk-up lines are huge.", "- Know this: there is no re-entry once you leave the rink.", `- Tickets: ${E.viator} (we earn a commission if you book through this link, at no cost to you)`].join("\n"),
     "## Our night at Wollman Rink", E.ours.join("\n\n"), E.afterSkate,
     "## Plan your night, step by step", S.map(([t, x, l], i) => `${i + 1}. ${t}. ${x}${l ? ` ${l[0]}: ${l[1]}` : ""}`).join("\n"),
     "## Tickets: what to know before you book", E.ticket.map((x) => "- " + x).join("\n"),
     "## Hours and ice cuts", "| Day | Skating | Ice cuts |\n|---|---|---|\n" + E.week.map((d) => `| ${d[0]} | ${h12(d[1])} to ${h12(d[2])} | ${d[3]} |`).join("\n"),
     "## Getting there", [...E.gates.map(([n, w, x]) => `- ${n}: ${w}. ${x}`), ...E.subway.map(([ls, st, x]) => `- Subway, ${st} station (${ls.join(", ")}): ${x}`), ...E.bus.map(([ls, st, x]) => `- Bus ${ls.join(", ")}, ${st}: ${x}`)].join("\n"),
+    ...(E.kids ? ["## Bringing kids, and skating lessons", `${E.kids.ours} ${E.kids.lessons}`, E.kids.programs.map(([n, t]) => `- ${n}: ${t}.`).join("\n"), `Classes and sign-up: ${E.kids.url}`] : []),
     ...(E.igloo ? ["## Book an igloo with friends", `${E.igloo.ours} ${E.igloo.facts} Book: ${E.igloo.book}`] : []),
     ...(E.movies ? ["## Free holiday movie nights", E.movies.text] : []),
     "## Where to eat: Melba's on the Overlook", E.food,
     "## Good to know", E.extras.map(([k, v]) => `- ${k}: ${v}`).concat(E.addons.map((r) => `- ${r[0]}: ${r[1]}`)).join("\n"),
     "## Questions people ask us", E.faq.map(([q, a]) => `### ${q}\n${a}`).join("\n\n"),
     "## More Christmas in New York City", E.links.map(([p, n, s]) => `- [${n}](${SITE}${p}): ${s}`).join("\n"),
-    "## Who wrote this, and how we checked it", `Kelsey and Matt Cecil run Rally Takes the Train. We skated at Wollman Rink ourselves, on a date night, and the story and tips come from that night. Dates, hours, ice cuts, igloo details and movie nights come from the rink's own site (${E.host.url}), checked ${checked}. Ticket prices are the ones Viator showed that day.`,
+    "## Who wrote this, and how we checked it", `Kelsey and Matt Cecil run Rally Takes the Train. We skated at Wollman Rink ourselves, on a date night, and the story and tips come from that night. Dates, hours, ice cuts, igloo details, skating classes and movie nights come from the rink's own site (${E.host.url}), checked ${checked}. Ticket prices are the ones Viator showed that day.`,
   ].join("\n\n") + "\n";
 }
 

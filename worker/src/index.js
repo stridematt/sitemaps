@@ -11284,6 +11284,17 @@ async function baGuideCached(env, path) {
 // navigator.webdriver) send nothing to GA4 or Google Ads, so test clicks never show up as train_ticket_click,
 // train_lightframe_open or any other event. Set first thing in <head>, before Google's tags read it. Real visitors
 // are untouched.
+/* Dec 8 2026 (Matt: "when we are clicking out to affiliates, remove the gate"): a link to an affiliate partner, or any
+   link marked rel="sponsored", never gets the site-wide email gate (ke-gate) or the outbound "Boarding pass" pop-up.
+   Links in the HTML get data-ke-skip and data-no-rbo here; links that partner widgets add later (the Viator widget,
+   Amazon cards) are marked by AFF_NOGATE on the first pointer or key press, before the gate's own click handler. */
+const AFF_HOSTS = /(^|\.)(viator\.com|amazon\.(com|ca|co\.uk|de|fr|it|es|nl|com\.au)|amzn\.to|stay22\.com|fareharbor\.com|sjv\.io|pxf\.io|7eer\.net|ojrq\.net|awin1\.com|getyourguide\.[a-z.]+|tiqets\.com|booking\.com|expedia\.com|hotels\.com|bookshop\.org)$/i;
+function isAffLink(href, rel) {
+  if (/(^|\s)sponsored(\s|$)/i.test(rel || "")) return true;
+  try { const u = new URL(String(href || "").replace(/&amp;/g, "&"), "https://www.rallytakesthetrain.com"); return /^https?:$/.test(u.protocol) && AFF_HOSTS.test(u.hostname); } catch (e) { return false; }
+}
+export { isAffLink };
+const AFF_NOGATE = '<script id="rtt-aff-nogate">(function(){var H=' + AFF_HOSTS.toString() + ';function m(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||a.hasAttribute("data-ke-skip"))return;var ok=/(^|\\s)sponsored(\\s|$)/i.test(a.getAttribute("rel")||"");if(!ok)try{ok=H.test(new URL(a.href,location.href).hostname)}catch(x){}if(ok){a.setAttribute("data-ke-skip","");a.setAttribute("data-no-rbo","")}}["pointerdown","mousedown","touchstart","keydown","click"].forEach(function(t){window.addEventListener(t,m,{capture:true,passive:true})})})();</script>';
 const NO_BOT_GA = '<script id="rtt-nobot">if(navigator.webdriver){window["ga-disable-G-XZGK9M350Q"]=true;window["ga-disable-AW-18500435134"]=true}</script>';
 // Dec 7 2026 (Matt: "we should be earning on every page and link"): every FareHarbor booking link on any page this
 // Worker works on (museum pages, event pages, Squarespace posts, anything not already built with them) carries Rally's
@@ -11301,7 +11312,8 @@ export { fhTag };
 function noBotAnalytics(res) {
   if (typeof HTMLRewriter === "undefined" || !res || !(res.headers.get("content-type") || "").includes("text/html")) return res;
   let fh = false, fhJs = false;
-  return new HTMLRewriter().on("head", { element(el) { el.prepend(NO_BOT_GA, { html: true }); } })
+  return new HTMLRewriter().on("head", { element(el) { el.prepend(NO_BOT_GA + AFF_NOGATE, { html: true }); } })
+    .on("a[href]", { element(el) { if (isAffLink(el.getAttribute("href"), el.getAttribute("rel"))) { el.setAttribute("data-ke-skip", ""); el.setAttribute("data-no-rbo", ""); } } })
     // Dec 8 2026 (Matt: FareHarbor links open in a new tab, tracked as fareharbor_paid_click): every FareHarbor booking link
     // gets the referral tags, target=_blank, rel sponsored noopener, data-ke-skip (no email pop-up) and data-no-rbo (no
     // outbound "Boarding pass" pop-up from rtt-site-v1.js, Dec 8: it opened instead of FareHarbor), and a page with one
