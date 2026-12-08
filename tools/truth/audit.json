@@ -1,6 +1,6 @@
 {
  "today": "2026-12-07",
- "sitemap_urls": 5425,
+ "sitemap_urls": 5423,
  "city_pages": 4737,
  "city_pages_unread": [
   "/christmas-events/port-orange-fl",
@@ -9,7 +9,7 @@
   "/christmas-events/saint-paul-mn"
  ],
  "upcoming_unknown_city_unread": 55,
- "event_pages_listed": 29738,
+ "event_pages_listed": 29740,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -105,11 +105,6 @@
    "/christmas-events/greensboro-nc",
    19,
    26
-  ],
-  [
-   "/christmas-events/houston-tx",
-   39,
-   41
   ],
   [
    "/christmas-events/indianapolis-in",
@@ -420,12 +415,6 @@
    "Sachsenhausen Christmas Market at the Goethe Tower (Sachsenhäuser Weihnachtsmarkt am Goetheturm)"
   ],
   [
-   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
-   "2027-01-04",
-   "/christmas-events/winter-garden-fl",
-   "SeaWorld Orlando Christmas Celebration"
-  ],
-  [
    "/christmas-events/skyline-winterzauber-ice-stock-lanes-on-the-skyline-plaza-roof-frankfurt-de",
    "2026-12-23",
    "",
@@ -476,23 +465,24 @@
  ],
  "upcoming_not_listed_by_country": {
   "?": 18,
-  "United States": 11
+  "United States": 10
  },
  "card_without_link": [
   [
    "/christmas-events/annual-christmas-tree-lighting-at-city-hall-clovis-ca",
    "/christmas-events/clovis-ca",
    "City Hall Christmas Tree Lighting"
+  ],
+  [
+   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
+   "/christmas-events/orlando-fl",
+   "SeaWorld’s Christmas Celebration"
   ]
  ],
  "past_not_listed": 59,
  "other": [
   [
    "/christmas-events/holiday-nostalgia-rides-new-york-ny",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny",
    "unreachable"
   ],
   [
