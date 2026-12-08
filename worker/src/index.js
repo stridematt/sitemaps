@@ -34,7 +34,7 @@ import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd } from "./viator-banner.js";
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
-import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH } from "./extra-events.js";
+import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
 
 // src/heal.js
@@ -4407,7 +4407,9 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
   // Dec 7 2026: the moved page's headings name the city, and its general lines come in several wordings, one per city
   const WK0 = nbw && !(MD_FR || MD_DE || MD_NL || MD_IT || MD_ES || MD_PT) ? WK_CITY[base] : null;
   const WV = (k, arr) => arr[wkVariant(base, k, arr.length)], WC = WK0 ? ` in ${mdEsc(A.city)}` : "";
-  let body = `<section class="rtt-wk__sec" id="today" aria-labelledby="wk-today"${liveToday ? " data-live" : ""}><h2 class="rtt-wk__h2" id="wk-today">${first}${WC} <span>${mdLongNoYear(P.d0)}</span></h2>`
+  // Dec 8 2026 (Matt): a featured extra event (extra-events.js) opens the page in a gold box
+  let feat = ""; try { feat = extraWeekendFeature(base, nbw, day, (P.days || []).slice(-1)[0] || day); } catch (e) { feat = ""; }
+  let body = feat + `<section class="rtt-wk__sec" id="today" aria-labelledby="wk-today"${liveToday ? " data-live" : ""}><h2 class="rtt-wk__h2" id="wk-today">${first}${WC} <span>${mdLongNoYear(P.d0)}</span></h2>`
     + (A.ids0.size ? `<p class="rtt-ag__n">${N(A.ids0.size, P.tomorrow ? F("tomorrow", "demain", "morgen", "morgen", "domani", "mañana", "amanhã") : P.finished ? F("still to come today", "encore à venir aujourd’hui", "heute noch", "vandaag nog", "ancora oggi", "todavía hoy", "ainda hoje") : F("today", "aujourd’hui", "heute", "vandaag", "oggi", "hoy", "hoje"))}${A.free0 ? `, ${mdFreeN(A.free0)}` : ""}</p>` + list(P.D0.timed, P.d0, liveToday) + (P.D0.runs.length ? (P.D0.timed.length ? `<h3 class="rtt-ag__wd">${F(`Also open ${fl}`, `À voir aussi ${fl}`, `Außerdem ${fl} geöffnet`, `Ook ${fl} open`, `Aperti anche ${fl}`, `También abierto ${fl}`, `Também aberto ${fl}`)}</h3>` : "") + list(P.D0.runs, P.d0, liveToday) : "") : `<p class="rtt-ag__n">${F(`Nothing on our list ${fl}.`, `Rien sur notre liste ${fl}.`, `${frCap(fl)} steht nichts auf unserer Liste.`, `${frCap(fl)} staat er niets op onze lijst.`, `${frCap(fl)} non c’è niente nella nostra lista.`, `${frCap(fl)} no hay nada en nuestra lista.`, `${frCap(fl)} não há nada na nossa lista.`)}</p>`)
     + (P.finished ? `<p class="rtt-ag__more">${MD_ES ? (P.finished === 1 ? "1 plan de hoy ya ha terminado." : P.finished + " planes de hoy ya han terminado.") : MD_PT ? (P.finished === 1 ? "1 evento de hoje já terminou." : P.finished + " eventos de hoje já terminaram.") : MD_IT ? (P.finished === 1 ? "1 evento di oggi è già finito." : P.finished + " eventi di oggi sono già finiti.") : MD_NL ? (P.finished === 1 ? "1 uitje van vandaag is al voorbij." : P.finished + " uitjes van vandaag zijn al voorbij.") : MD_DE ? (P.finished === 1 ? "1 Ausflug von heute ist schon vorbei." : P.finished + " Ausflüge von heute sind schon vorbei.") : MD_FR ? (P.finished === 1 ? "1 sortie plus tôt aujourd’hui est terminée." : P.finished + " sorties plus tôt aujourd’hui sont terminées.") : `${N(P.finished, "earlier today")} ${P.finished === 1 ? "has" : "have"} finished.`}</p>` : "") + `</section>`;
   // the weekend (or tomorrow / Sunday)

@@ -72,6 +72,7 @@ export const EXTRA_EVENTS = [{
   },
   // Dec 8 2026 (Matt): the guide's "Biggest Christmas events" top picks get this event, and its "Just the two of us"
   // date plan starts with our Wollman Rink night, linking here (authority from the guide to this page)
+  featured: true,
   big: { mon: "Oct", day: "28", sub: "to Mar 16", kind: "Ice skating" },
   datePlan: {
     title: "Skating in Central Park, lights and a Christmas Carol",
@@ -177,8 +178,8 @@ export function extraCard(E) {
   const cal = { n: E.name, l: E.where, u: E.host.url, m: mapUrl(E), d: [[E.from, "", "", E.to]] };
   const li = (k, label, v) => `<li><span class="rtt-xc__i" title="${label}">${icon(k)}</span><span class="rtt-xc__sr">${label}: </span><span class="rtt-xc__v">${v}</span></li>`;
   const page = SITE + extraUrl(E);
-  return `<section class="rtt-pe-ride" id="${E.id}" aria-labelledby="${E.id}-h" data-xf-ty="outing" data-xf-fl="" data-xf-town="${esc(E.town)}" data-cal="${esc(JSON.stringify(cal))}" data-rtt-extra="${esc(E.slug)}">
-  <div class="rtt-xh"><a class="rtt-xt-go" href="${page}" tabindex="-1" aria-hidden="true"><div class="rtt-xt" aria-hidden="true"><span class="rtt-xt__m">${MON[+E.from.slice(5, 7) - 1]}</span><span class="rtt-xt__d">${+E.from.slice(8, 10)}</span><span class="rtt-xt__s">to ${md(E.to)}</span></div></a><div><p class="rtt-pe-ride__op"><span class="rtt-pe-tag rtt-pe-tag--lic">Christmas event</span></p>
+  return `<section class="rtt-pe-ride${E.featured ? " rtt-feat" : ""}" id="${E.id}" aria-labelledby="${E.id}-h" data-xf-ty="outing" data-xf-fl="" data-xf-town="${esc(E.town)}" data-cal="${esc(JSON.stringify(cal))}" data-rtt-extra="${esc(E.slug)}">
+  ${E.featured ? `<p class="rtt-feat__k">Featured</p>` : ""}<div class="rtt-xh"><a class="rtt-xt-go" href="${page}" tabindex="-1" aria-hidden="true"><div class="rtt-xt" aria-hidden="true"><span class="rtt-xt__m">${MON[+E.from.slice(5, 7) - 1]}</span><span class="rtt-xt__d">${+E.from.slice(8, 10)}</span><span class="rtt-xt__s">to ${md(E.to)}</span></div></a><div><p class="rtt-pe-ride__op"><span class="rtt-pe-tag rtt-pe-tag--lic">Christmas event</span></p>
   <h3 id="${E.id}-h"><a class="rtt-evp-h" href="${page}" data-rtt-evp="${esc(E.slug)}">${esc(E.name)}</a></h3></div></div>
   <ul class="rtt-xc" role="list">${li("when", "When", esc(E.whenText) + ". " + E.hours.map((h) => esc(h[0] + " " + h[1])).join(", ") + ".")}${li("where", "Where", `<a class="rtt-map" href="${esc(mapUrl(E))}" target="_blank" rel="noopener" data-map data-ke-skip data-map-n="${esc(E.name)}">${esc(E.where)}<span class="rtt-map__sr"> (opens in maps)</span></a>`)}${li("cost", "Cost", esc(E.cost))}${li("ages", "Ages", esc(E.ages))}</ul>
   <p class="rtt-vt"><a class="rtt-vt__go" href="${esc(E.viator)}" ${VIATOR_ATTRS}>Get skating tickets on Viator<span class="rtt-sr"> (opens in a new tab)</span></a><span class="rtt-vt__n">Viator link: we may earn a commission, at no cost to you.</span></p>
@@ -187,7 +188,12 @@ export function extraCard(E) {
 </section>`;
 }
 
-export const EXTRA_CSS = `<style id="rtt-vt-css">.rtt-post p.rtt-vt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 4px!important}
+/* Dec 8 2026 (Matt): featured events get a gold box, on the guide card, in the top picks and on the weekend page */
+const FEAT_CSS = `.rtt-post section.rtt-pe-ride.rtt-feat{border:2px solid #c99a1e!important;background:#fffaee!important;box-shadow:0 0 0 4px rgba(233,190,72,.22)!important;position:relative}
+.rtt-post .rtt-feat__k,#rtt-big .rb-fk,.rtt-wkf__k{display:inline-block;margin:0 0 8px!important;padding:3px 10px!important;border-radius:999px;background:#e9be48;color:#2b2622!important;font:800 11px/1.4 Nunito,sans-serif!important;letter-spacing:.04em;text-transform:uppercase}
+#rtt-big li.rb-feat>a{border:2px solid #c99a1e!important;background:#fffaee!important;box-shadow:0 0 0 3px rgba(233,190,72,.22)}
+#rtt-big .rb-fk{margin:0 6px 0 0!important;padding:1px 8px!important;font-size:10px!important}`;
+export const EXTRA_CSS = `<style id="rtt-vt-css">${FEAT_CSS}.rtt-post p.rtt-vt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 4px!important}
 .rtt-post a.rtt-vt__go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px!important;border-radius:999px;background:#24392f!important;color:#fff!important;font:800 15px/1 Nunito,sans-serif!important;text-decoration:none!important}
 .rtt-post a.rtt-vt__go:hover{background:#18291f!important}.rtt-post a.rtt-vt__go:focus-visible{outline:3px solid #b3262d;outline-offset:2px}
 .rtt-post .rtt-vt__n{font:600 12px/1.4 Nunito,sans-serif!important;color:#6b625b!important}</style>`;
@@ -210,7 +216,7 @@ export function extraEventLd(E, guideUrl) {
 /* Dec 8 2026 (Matt): the event in the guide's top picks (#rtt-big) and as the first stop of its date plan */
 function bigPick(E) {
   const b = E.big;
-  return `<li><a href="${esc(extraUrl(E))}"><span class="rb-d"><i>${esc(b.mon)}</i><b>${esc(b.day)}</b><em>${esc(b.sub)}</em></span><span class="rb-t"><strong>${esc(E.name)}</strong><span class="rb-m"><span class="rb-k"><span aria-hidden="true">\u2713 </span>Confirmed</span>${esc(b.kind)} \u00b7 New York</span></span></a></li>`;
+  return `<li${E.featured ? ' class="rb-feat"' : ""}><a href="${esc(extraUrl(E))}"><span class="rb-d"><i>${esc(b.mon)}</i><b>${esc(b.day)}</b><em>${esc(b.sub)}</em></span><span class="rb-t"><strong>${esc(E.name)}</strong><span class="rb-m">${E.featured ? `<span class="rb-fk">Featured</span>` : ""}<span class="rb-k"><span aria-hidden="true">\u2713 </span>Confirmed</span>${esc(b.kind)} \u00b7 New York</span></span></a></li>`;
 }
 function addBigPick(html, E) {
   if (!E.big || html.includes(`data-xbig="${E.id}"`)) return html;
@@ -218,7 +224,7 @@ function addBigPick(html, E) {
   const u = html.indexOf("<ul", n); const end = html.indexOf("</nav>", n);
   if (u < 0 || (end > 0 && u > end)) return html;
   const ue = html.indexOf(">", u) + 1;
-  const li = bigPick(E).replace("<li>", `<li data-xbig="${E.id}">`);
+  const li = bigPick(E).replace(/^<li/, `<li data-xbig="${E.id}"`);
   let out = html.slice(0, ue) + li + html.slice(ue);
   // the lede counts the picks: "The 8 events ..." becomes "The 9 events ..."
   const e2 = out.indexOf("</nav>", n);
@@ -278,3 +284,26 @@ function sectionClose(h, s) {
 }
 
 export function extraByPath(path) { const p = String(path || "").replace(/\/+$/, ""); return EXTRA_EVENTS.find((E) => extraUrl(E) === p) || null; }
+
+/* Dec 8 2026 (Matt): the weekend page opens with a gold "Featured" box for an extra event of its city that is on
+   today or this weekend: our story line, the prices, our guide and the Viator tickets */
+export function extraWeekendFeature(base, newBase, day, lastDay) {
+  const list = EXTRA_EVENTS.filter((E) => E.featured && (E.oldBase === base || E.guide === base || (newBase && E.guide === newBase)) && E.from <= (lastDay || day) && E.to >= day);
+  if (!list.length) return "";
+  const css = `<style id="rtt-wkf-css">${FEAT_CSS}
+.rtt-wkf{margin:0 0 28px;padding:20px;border:2px solid #c99a1e;border-radius:20px;background:#fffaee;box-shadow:0 0 0 5px rgba(233,190,72,.2)}
+.rtt-wkf__in{display:grid;gap:18px;align-items:center}@media(min-width:720px){.rtt-wkf__in{grid-template-columns:240px 1fr}}
+.rtt-wkf img{display:block;width:100%;height:auto;aspect-ratio:1200/857;object-fit:cover;border-radius:14px}
+.rtt-wkf h2{margin:0 0 6px!important;font-size:1.35em!important;line-height:1.25!important}.rtt-wkf h2 a{color:inherit!important;text-decoration:none!important}
+.rtt-wkf p{margin:0 0 10px!important}.rtt-wkf__p{font-weight:700}
+.rtt-wkf__go{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.rtt-wkf__go a{display:inline-block;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none!important}
+.rtt-wkf__go a.rtt-wkf__v{background:#2b2622;color:#fff!important}.rtt-wkf__go a.rtt-wkf__g{border:2px solid #2b2622;color:#2b2622!important}</style>`;
+  return css + list.map((E) => `<section class="rtt-wkf" id="featured" aria-labelledby="wkf-h" data-xf-feat="${esc(E.slug)}">
+<div class="rtt-wkf__in">${E.img ? `<a href="${esc(extraUrl(E))}" tabindex="-1" aria-hidden="true"><img src="${EXTRA_IMG_PATH}${E.img.key}" width="${E.img.w}" height="${E.img.h}" alt="" loading="lazy" decoding="async"></a>` : ""}
+<div><p class="rtt-wkf__k">Featured</p><h2 id="wkf-h"><a href="${esc(extraUrl(E))}">${esc(E.name)}</a></h2>
+<p>Open every day through ${esc(longDate(E.to))}. We skated here on a date night, just the two of us, and stayed as long as we liked under the rink lights. Buy tickets before you go: the walk-up lines are huge.</p>
+<p class="rtt-wkf__p">On Viator: adults $40, kids 4 to 12 and seniors $28.</p>
+<p class="rtt-wkf__go"><a class="rtt-wkf__v" href="${esc(E.viator)}" ${VIATOR_ATTRS} data-place="weekend_featured">Get skating tickets on Viator<span class="rtt-sr"> (opens in a new tab)</span></a><a class="rtt-wkf__g" href="${esc(extraUrl(E))}">Read our date night guide</a></p>
+<p class="rtt-vt__n">We earn a commission if you book through this link, at no cost to you.</p></div></div></section>`).join("");
+}
