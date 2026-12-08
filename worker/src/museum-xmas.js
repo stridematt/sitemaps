@@ -195,10 +195,10 @@ export const MUSEUM_XMAS = {
     why: "'new freedom train ride' (81) leads; 'new freedom santa train' is the Christmas query." },
   "/museums/oregon-coast-scenic-railroad-garibaldi": {
     rides: ["or-garibaldi"],
-    titles: ["Oregon Coast Scenic Railroad {year}: Candy Cane Express", "Tillamook Christmas Train {year}: Candy Cane Express"],
-    h1: "Oregon Coast Scenic Railroad: Candy Cane Express ({year})",
-    lead: "The Candy Cane Express: a one-hour steam Christmas train from Garibaldi to Rockaway Beach and back along Tillamook Bay, with cocoa and cookies.",
-    why: "'rockaway beach train depot', 'tillamook train ride' and the Garibaldi station lead; 'tillamook christmas train' is the Christmas query." },
+    titles: ["Oregon Coast Scenic Railroad {year}: Garibaldi Train Schedule", "Oregon Coast Scenic Railroad {year}: Schedule, Depots, Fares", "Oregon Coast Scenic Railroad {year}: Candy Cane Express"],
+    h1: "Oregon Coast Scenic Railroad: Garibaldi and Rockaway Beach Train Schedule, Candy Cane Express ({year})",
+    lead: "The Candy Cane Express: a one-hour steam Christmas train from Garibaldi to Rockaway Beach and back along Tillamook Bay, with cocoa, cookies and Santa.",
+    why: "Dec 8 2026, Search Console 90 days: 'rockaway beach train depot' (27), 'oregon coast scenic railroad' (23), 'tillamook train ride' (21), 'oregon coast scenic railroad - garibaldi station' (15), 'oregon coast scenic railroad promo code' (15), 'garibaldi train schedule' (14), 'garibaldi to rockaway beach train schedule' (10), 'rockaway beach train schedule' (7); 'tillamook christmas train' (8) and 'garibaldi christmas train' (7). The title pairs the railroad with the Garibaldi train schedule; the H1 adds Rockaway Beach and keeps the Candy Cane Express. The post answers the depot, schedule, promo code and Tillamook questions in its FAQ." },
   "/museums/oregon-rail-heritage-center-portland": {
     rides: ["or-portland"],
     titles: ["Oregon Rail Heritage Center Tickets {year}: Holiday Express", "Portland Holiday Express {year}: Oregon Rail Heritage"],
