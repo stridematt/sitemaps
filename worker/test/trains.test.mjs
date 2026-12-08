@@ -964,8 +964,11 @@ console.log(`${n} train tests passed`);
   const day = "2026-12-07";
   const t = { ...T.byId.get("ny-arcade"), book: "https://fareharbor.com/embeds/book/x/items/1/?asn=fhdn&ref=y", fhdn: true, status: "" };
   const row = TR.trBuyRow(t, day, "ra", "guide_card");
-  assert.ok(row === "" || /data-buy-go="guide_card"/.test(row));
-  assert.equal(TR.trBuyRow({ ...t, fhdn: false }, day, "ra", "guide_card"), "", "no ticket row without the referral link");
+  // Arcade is sold out: the 2027 alert button (Dec 7 2026, Matt), whether or not it books through FareHarbor
+  assert.match(row, /data-tr-alert="guide_card"/); assert.match(TR.trBuyRow({ ...t, fhdn: false }, day, "ra", "guide_card"), /data-tr-alert="guide_card"/);
+  const open = { ...t, sold_out: false, few_left: false };
+  assert.match(TR.trBuyRow(open, day, "ra", "guide_card"), /data-buy-go="guide_card"/, "on sale: the ticket button");
+  assert.equal(TR.trBuyRow({ ...open, fhdn: false }, day, "ra", "guide_card"), "", "no ticket row without the referral link");
   assert.equal(TR.trBuyRow({ ...t, status: "cancelled" }, day, "ra", "guide_card"), "", "no ticket row on a cancelled ride");
   const mu = '<html><head><title>x</title><meta name="description" content="d"/></head><body><div class="blog-item-content e-content"><p>b</p></div></body></html>';
   assert.equal(TR.trMuseumLayer(mu, "/museums/no-such-railroad", T, day), null, "a museum with no Christmas train is left alone");

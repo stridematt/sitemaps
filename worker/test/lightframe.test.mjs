@@ -70,4 +70,24 @@ const page = (w, touch) => {
   const kept = TR.trNoOutboundX(`<main><ul class="rtt-tr__list">${TR.trRowX(fh, day)}</ul><a href="${fh.book_direct || "https://example-railroad.com/tickets"}">railroad</a></main>`, T.list);
   assert.match(kept, /class="rtt-bi"[^>]*href="https:\/\/fareharbor\.com|href="https:\/\/fareharbor\.com[^"]*"[^>]*data-buy-go="list_row"/, "the hub and guide link clean-up keeps the Book instantly link");
   console.log("ok   Book instantly buttons on list pages"); }
-console.log("6 lightframe tests passed");
+// FareHarbor's referral channel decides (Dec 7 2026): seats there = Book instantly; seats only on the railroad's own
+// channel = the railroad's page, no button; none anywhere = sold out with the 2027 alert gate
+{ const TR = await import("../src/trains.js");
+  const D = JSON.parse(readFileSync(new URL("../../tools/trains/trains.json", import.meta.url), "utf8"));
+  const now = Date.now();
+  TR.trFh.rides = { "co-leadville": { at: now, fh: 30 }, "co-georgetown-night": { at: now, fh: 0, dir: 7 }, "co-golden": { at: now, fh: 0, dir: 0 }, "co-antonito": { at: now - 7 * 36e5, fh: 0, dir: 0 } };
+  const T = TR.trIndex(D, null); TR.trState.data = D; TR.trState.ix = T;
+  const g = (id) => T.byId.get(id), day = TR.trLocal("America/Denver").day;
+  assert.ok(TR.trBookBtn(g("co-leadville"), day, "x"), "seats through Rally's link: Book instantly");
+  const gn = g("co-georgetown-night");
+  assert.equal(TR.trBookBtn(gn, day, "x"), "", "seats only on the railroad's own page: no Book instantly");
+  assert.ok(!gn.fhdn && !/asn=fhdn/.test(gn.book) && gn.fh_block, "and it books on the railroad's own page");
+  const go = g("co-golden"); assert.equal(TR.trBookBtn(go, day, "x"), "");
+  const so = TR.trSoldBtn(go, day, "list_row"); assert.match(so, /data-tr-alert="list_row"/); assert.match(so, /Sold out for 2026 · Get 2027 alerts/);
+  assert.match(TR.trRowX(go, day), /data-so[\s\S]*class="rtt-so"/, "the list row carries the alert button");
+  const page = TR.trBuyAssetsX(`<html><head></head><body>${so}</body></html>`);
+  assert.ok(page.includes('id="rtt-tr-gate-css"') && page.includes('id="rtt-so-js"'), "the alert gate comes with it");
+  assert.ok(TR.trBookBtn(g("co-antonito"), day, "x") || g("co-antonito").sold_out !== true, "a check older than six hours is ignored");
+  TR.trFh.rides = null;
+  console.log("ok   FareHarbor availability decides Book instantly, the railroad's page or the 2027 alert"); }
+console.log("7 lightframe tests passed");
