@@ -241,5 +241,13 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[wp];
     assert.ok(M.titles[0].replace("{year}", "2026").length <= 60 && /Schedule/.test(M.titles[0]) && /Schedule/.test(M.h1), "schedule leads, as people search it");
     assert.ok(!/\$|—|–|!|magical/i.test(M.titles.join(" ") + M.h1 + M.lead), "no prices, dashes or exclamation marks"); }
+  // Dec 8 2026: Cape May Seashore Lines, rebuilt post without photos yet: next-stop box, and a schedule title that names both stations in the H1
+  { const cp = "/museums/cape-may-seashore-lines-cape-may-county-new-jersey";
+    const C = P.replace(/train-museums-indiana/g, "train-museums-new-jersey").replace(/Hoosier Valley Railroad Museum/g, "Cape May Seashore Lines");
+    assert.equal(TR.trMuseumHero(C, cp, T), null, "no photos approved yet, no photo header");
+    const cn = TR.trMuseumNextStop(C, cp, T); assert.ok(cn && cn.includes('class="rtt-nx2"'), "next-stop box on the page");
+    const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[cp];
+    assert.ok(M.titles.some((t) => t.replace("{year}", "2026").length <= 60) && /Schedule/.test(M.titles[0]) && /Richland/.test(M.h1) && /Tuckahoe/.test(M.h1), "schedule title; H1 names both boarding stations");
+    assert.ok(!/\$|—|–|!|magical/i.test(M.titles.join(" ") + M.h1 + M.lead), "no prices, dashes or exclamation marks"); }
   console.log("ok   museum header with credited R2 photos and breadcrumbs; next-stop box from the Worker"); }
 console.log("9 FareHarbor and museum link tests passed");
