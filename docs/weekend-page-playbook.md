@@ -1,4 +1,4 @@
-# This-weekend page playbook (NYC built Dec 7 2026; use it for every flagship city)
+# This-weekend page playbook (NYC built Dec 7 2026; 11 cities live Dec 7; use it for every flagship city)
 
 The NYC "this weekend" page is the reference:
 `https://www.rallytakesthetrain.com/new-york-events/new-york-city/best-christmas-activities/this-weekend`
@@ -19,55 +19,86 @@ booking on the page). So a new city is three new files (settings, test, record),
 check and a live check. Do it in this order, one city per PR. Several agents can build different cities at the same
 time: see section 0b.
 
-1. **Prerequisites** (section 3), all checked from Chrome on the live site (the shell can't fetch it), as for Chicago in
-   section 12: the old city address redirects to the moved guide, the old weekend page answers 200, the state guide's
-   path, the Christmas Live hub id (`/api/globe` on rally-social, then `/api/live?hub=<id>` has posts), the trains metro
-   slug in `TR_METROS`, and the old weekend path in `tools/sitemap/fix.json` (it is for every city with a today page;
-   `rewriteMoves` then lists the new address in `/sitemap-new-pages.xml`).
-2. **FareHarbor inventory before code** (the money maker). Check what the booking cards will show:
-   `/__rtt/offers?lat=<lat>&lng=<lng>&r=60&from=<Sat>&to=<Sun>` in the console. Under 4 partners with weekend dates is
-   thin (NYC shows 6). Then scan the Marketplace for more (section 12, step 8): `tools/offers/scan_city.js` in a
-   partner.fareharbor.com tab signed in as hello@, then dates and prices from a fareharbor.com tab, then
-   `tools/offers/cities/<city>.json` and `node tools/offers/build_city.mjs <city>`; Matt runs the SQL. Chicago went
-   from 2 partners on the page to 4 more found (river sleigh rides with Santa, drive-through lights, fireworks cruise,
-   yule log class).
-3. **Ask Matt** for two things: approval of the two intro paragraphs (draft them in his voice, section 6; he can also
-   approve them in the PR) and the landmark parents ask about (NYC: Rockefeller Center; Chicago: the Christkindlmarket;
-   skip it if the city has none). Stay22 (section 3, item 6) can be done by you in his Squarespace admin tab once he asks.
-4. **Settings** (section 4): copy `worker/src/wk-cities/chicago-il.js` to `<city>.js` and change every field; add one
+1. **Prerequisites** (section 3), all checked on the live site from a browser (the shell gets 403 from the site), as
+   for Chicago in section 12: the old city address redirects to the moved guide, the old weekend page answers 200, the
+   state guide's path, the Christmas Live hub id (`/api/globe` on rally-social, then `/api/live?hub=<id>` has posts),
+   and the old weekend path in `tools/sitemap/fix.json` (`rewriteMoves` then lists the new address in the sitemaps).
+2. **FareHarbor, our database first** (Matt, Dec 7: "refer to our db that has the affiliate links first"). FareHarbor
+   is the money maker. In order:
+   - **rally-offers D1** (`offers`, `offer_avail`): every offer within the city's box, then
+     `/__rtt/offers?lat=<lat>&lng=<lng>&r=<r>&from=<Sat>&to=<Sun>` in the console for what the cards will show. Set `r`
+     from these offers (Houston needed 0.5 to reach the Galveston carriage tour). Under 4 partners with weekend dates is
+     thin (NYC shows 6).
+   - **Then the Marketplace** for what the database lacks (section 12, step 8): `tools/offers/scan_city.js` in a
+     partner.fareharbor.com tab signed in as hello@, dates and prices from a fareharbor.com tab, then
+     `tools/offers/cities/<city>.json` and `node tools/offers/build_city.mjs <city>`.
+   - **Every offer found goes into rally-offers** (Matt, Dec 7), even ones that won't show this weekend. Matt runs the
+     SQL, or you run it with the Cloudflare D1 tool (`d1_database_query`, database `rally-offers`) when he asks.
+3. **Trains: no thin train pages** (Matt, Dec 7). Count `rtt_trains` (rally-events D1, season 2026) live rides within 100
+   miles. Under `TR_METRO_MIN` (5) the city gets **no** `TR_METROS` entry and no metro train page (Houston 2, San Antonio
+   2, Austin 2, LA 4). The page still shows "Christmas trains near <city> this weekend", and its link goes to the
+   state's Christmas trains page (`/christmas-train-rides/<state>`), which Matt confirmed is right. `metro` in the
+   settings is then only a slug for the settings test; say so in a comment.
+4. **Search Console names before any title** (section 7a). Pull the city's queries for the last 90 days through
+   Supermetrics and set `seo`, `guideName`, `demand` and `h1Things` in the settings from what people type, not from
+   what we'd call it (LA's titles say Los Angeles; Dallas's guide says DFW; Salt Lake City's guide says "Christmas
+   Activities").
+5. **Ask Matt** for two things: approval of the two intro paragraphs (draft them in his voice, section 6; he can approve
+   them in the PR) and the landmark parents ask about (NYC: Rockefeller Center; Chicago: the Christkindlmarket; skip it
+   if the city has none). The intro's first sentence must be the city's own: never another city's opener or closer.
+6. **Settings** (section 4): copy `worker/src/wk-cities/chicago-il.js` to `<city>.js` and change every field; add one
    import line and one list line to `worker/src/wk-cities/index.js`, each in alphabetical order. Areas and hoods come
    from ZIP prefixes or localities; check them against the city guide's events (read its JSON-LD in the console and
    count by postal code, as in `docs/weekend-cities/chicago-il.md`).
-5. **Tests**:
+7. **Tests**:
    - `node worker/test/wkcity.test.mjs` checks every `WK_CITY` entry: required fields and types, `areas()` always returns
      a name from `order`, `hood()` returns a name, hotel search strings, two intro paragraphs of 200 to 700 characters
      opening with Matt and Kelsey, and the voice rules (no dashes, exclamation marks, emoji, banned words, visit claims
-     or kids' ages). It names the field that's wrong.
+     or kids' ages). It names the field that's wrong. In CI it also builds every city's weekend page from its saved live
+     guide and fails if any two cities are under 80% unique (section 7); locally that part says "skip" unless the
+     guides are saved, so read the CI log line "ok cross-city uniqueness: N cities".
    - Copy `worker/test/wk-city-chicago-il.test.mjs` to `wk-city-<city>.test.mjs`: change `BASE` and the events (a few
      real-looking ones in the city's own areas and ZIPs, one for the landmark if it has one). `commonChecks` (in
-     `test/lib/wkfixture.mjs`) checks the address, title, area word, the city's own intro, an area button for every
-     weekend event, Stay22 from the settings, the landmark question, and that nothing from any other city appears.
+     `test/lib/wkfixture.mjs`) checks the address, the title (the searched name, at most 60 characters), the description
+     (searched name, at most 160 characters, no dashes, no "presents", the landmark first), both main headings, the
+     guide's season title, the area word, the city's own intro, an area button for every weekend event, Stay22, the
+     landmark question, the mobile and share CSS, complete list Events (description, startDate, location with its area,
+     Christmas keywords, no ended events), both authors, and that nothing from any other city appears.
      CI runs every `test/wk-city-*.test.mjs` by name, so no workflow edit.
    - `wkcity.test.mjs` also fails until the test file and the record (`docs/weekend-cities/<city>.md`) exist.
    - Then every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
      (`heal` and `sqsp` fail on main too).
-6. **PR**: confirm it merges cleanly (`git fetch origin main && git merge-tree --write-tree origin/main HEAD`, then the
-   PR's `mergeable_state` is `clean`; rerun the "served city page matches runHealer" flake if it fails). Matt merges.
-7. **Live check** after the deploy (a few minutes): open any rallytakesthetrain.com page in Chrome, paste
-   `tools/wk-live-check.js` into the console (or fetch it from raw.githubusercontent.com and `eval` it), then run
-   `await wkCheck("<old base>", "<guide's new path>")`. It checks 34 things: the 301, canonical, indexable, title and
-   description lengths, HTML under 1.5 MB, facts first, the intro's voice, the four schema types, slim list Events, the
-   AI answers (kids, free for kids, rain, date night) with facts in brackets, every section, booking links tagged by
-   placement, the booking sheet, time buttons, family hotel searches, a small WebP thumbnail, WebP booking photos, and
-   the guide's season title and link. PASS everything; a WARN only means a section has no data right now. NYC passed
-   34 of 34 on Dec 7.
-8. **Phone test** (Matt or you): tap a time on a booking card and a partner result in search, go as far as payment.
-9. **Search Console** a week later through Supermetrics: the guide and the weekend page should not share queries
-   (section 7). Never request indexing. Right after launch, check the old addresses too (section 12 shows how).
-10. **Stay22** is in the settings file (`stay22: { lat, lng, v, c }`); after the deploy, check the "Where to stay" links
+8. **PR**: confirm it merges cleanly (`git fetch origin main && git merge-tree --write-tree origin/main HEAD`, then the
+   PR's `mergeable_state` is `clean`; rerun the "served city page matches runHealer" flake if it fails). Use the REST
+   API (`gh api repos/stridematt/sitemaps/pulls ...`): `gh pr` commands need GraphQL, which is blocked. Matt merges.
+9. **Live check** after the deploy (a few minutes; watch the "rtt-hreflang Worker" run finish): open any
+   rallytakesthetrain.com page in the browser, paste `tools/wk-live-check.js` into the console, then run
+   `await wkCheck("<old base>", "<guide's new path>")`. It checks the 301, canonical, indexable, title and description
+   lengths, HTML under 1.5 MB, facts first, the intro's voice, the schema (complete list Events with their area, the
+   #book list when booking cards show), the AI answers, every section, booking links tagged by placement, the booking
+   sheet, time buttons, hotel searches, thumbnails and the guide's season title and link. PASS everything; a WARN only
+   means a section has no data right now. Firecrawl (`firecrawl_scrape`, `maxAge: 0`) is a quick second look at the
+   title, description and H1 as a crawler sees them.
+10. **Phone test** (Matt or you): at 390 px nothing scrolls sideways, every tap target is at least 44 px, no text under
+   12 px; tap a time on a booking card and a partner result in search, go as far as payment.
+11. **Squarespace SEO fields for the guide** (Matt, Dec 7: same format as Chicago, written for clicks): set the guide
+   post's SEO title and description in Squarespace (Houston's record, step 7, shows how and the table of old and new).
+   The Worker's `guideSeo` rewrites what Google sees, but the stored fields show in Squarespace's own lists and feeds.
+12. **Check Google found it** (three days after launch): Search Console by day (section 7a) should show impressions on
+   the new weekend address. On Dec 7 Google had seen only 2 of the 11 new weekend addresses three days after launch
+   and was showing the guides, with stale weekend titles it wrote itself, for weekend searches. AGENTS.md says never to
+   request indexing: agents never do it. Matt requests indexing himself (Dec 7), so give him the new weekend page and
+   guide addresses, weekend pages first, and report what Search Console shows.
+13. **Event-page titles for the city** (section 7c): the city's own event pages that Google shows a lot but nobody
+   clicks get titles in the words people searched.
+14. **Search Console again a week later** through Supermetrics: the new address has impressions; the guide and the
+   weekend page don't share queries (section 7); the city's titles still match what people search.
+15. **Stay22** is in the settings file (`stay22: { lat, lng, v, c }`); after the deploy, check the "Where to stay" links
    turn into stay22.com links and the map shows (the live check's hotel line covers the links).
-11. **Write it down** in `docs/weekend-cities/<city>.md` (copy chicago-il.md's headings): prerequisites, areas and the
-   ZIP counts, settings and why, tests, the live check, Search Console, FareHarbor, what's still open, PRs.
+16. **Write it down** in `docs/weekend-cities/<city>.md` (copy chicago-il.md's headings): prerequisites, areas and the
+   ZIP counts, settings and why (including what Search Console said), FareHarbor (database and Marketplace, what was
+   added), trains, tests, the live check, Squarespace fields, what's still open, PRs.
+   Then regenerate the flagship inventory (`docs/flagship-inventory.md`) and remove the city's claim file, if it has one.
 
 ## 0b. Several cities at once (one agent per city)
 
@@ -86,6 +117,11 @@ The layout is built so agents on different cities never edit the same lines:
 - **Matt** runs each city's offers SQL on D1 and approves each intro (in the PR is fine). Give him one command per city.
 - **Name the cities up front** so no two agents pick the same one, and check `worker/src/wk-cities/` for one already
   there.
+- **How many**: 3 agents (San Antonio, Austin, LA) and then 5 (Seattle, Atlanta, Salt Lake City, Denver, Dallas) ran at
+  once on Dec 7 without trouble. Denver's PR hit a conflict in `wk-cities/index.js` after the others merged: merge
+  `origin/main`, keep both lines in alphabetical order, rerun the tests.
+- **After a batch merges**, one agent does the shared follow-up: the cross-city uniqueness result in the CI log, the
+  live check on every new city, the indexing requests (step 12, about 10 a day) and the flagship inventory.
 
 ## 1. What the page is
 
@@ -130,6 +166,13 @@ All in `worker/src/index.js` unless noted. Search for these names:
 | `TR_LF` (`worker/src/trains.js`) | Train pages: FareHarbor Lightframe on wider screens, our own booking sheet on phones. |
 | `bookOpen`, `bookClose` (`worker/src/sitesearch.js`) | Site search: a partner experience opens its booking in a sheet over the search. |
 | `wkCities()` | Returns `WK_MOVED` and `WK_CITY` for `worker/test/wkcity.test.mjs`. |
+| `wkVariant(base, key, n)`, `V`, `WV` | Picks one of four wordings for a general line by the city's place in `WK_CITIES`, so neighbours in the list never match (section 7). |
+| `wkLdEnrich`, `wkLdExtra` | Complete structured data: every list Event gets a description, its area (`containedInPlace`), keywords and `isAccessibleForFree`; adds the #book and #trains ItemLists and a TouristTrip per day plan (section 7b). |
+| `warmWeekend(env, ctx)`, `wkSharedPath` | The `*/10` cron rebuilds every moved weekend page, 3 at a time, so no visitor or crawler waits for a cold build; `sharedPage` serves the finished page from the edge cache and KV. New cities are included automatically. |
+| `WK_MOBILE_CSS` | Phone rules for every moved city: 44 px tap targets, 12 px minimum labels, no sideways scrolling. |
+| `wkGuideCounts(html)` | The guide's upcoming and free counts, shared by its title (`guideSeo`) and its main heading (`mdAudience`). |
+| `mdAudience` | Writes the guide's main heading; for a moved guide it adds the title's count, the free count and `h1Things`. |
+| `mdHookName`, `mdSponsorless` | Shorter event names for descriptions ("presents" and "powered by" dropped; never cut to one plain word). |
 | `tools/wk-live-check.js` | Browser-console live check of a moved city's weekend page and guide (section 0, step 6). |
 | Tests | `worker/test/wkcity.test.mjs` (settings), `wkmove.test.mjs`, `lightframe.test.mjs`, `offers.test.mjs`, `sitesearch.test.mjs` (all in CI). |
 
@@ -159,7 +202,14 @@ All in `worker/src/index.js` unless noted. Search for these names:
    one list line, alphabetical).
 2. Fields (all checked by `wkcity.test.mjs`):
    - `base` (the old `/christmas-events/<city>` path), `guide` (the moved guide path), `stay22` (section 3, item 6).
-   - `short`: the name people search ("NYC", "LA", "Chicago"). Used in titles and answers.
+   - `short`: the short name for the body and the quick answers ("NYC", "LA", "Chicago"), 14 characters at most.
+   - `seo` (optional, section 7a): the city as people type it in Google, when that differs from `short` (LA's is
+     "Los Angeles", Salt Lake City's "Salt Lake City"). Titles and descriptions use it.
+   - `guideName` (optional, section 7a): the season guide's title name when people search a region (Dallas: "DFW").
+   - `demand` (section 7a): a pattern of the events people search by name in the city, from Search Console. They are
+     named right after the landmark in both pages' descriptions.
+   - `h1Things` (optional, section 7a): the end of the guide's main heading, default "Things to Do" (Salt Lake City:
+     "Christmas Activities"; Dallas: "Things to Do in Dallas and Fort Worth").
    - `city`, `hub` (Christmas Live hub id), `lat`, `lng`, `r` (offer search radius in degrees, NYC 0.35), `metro` (TR_METROS slug).
    - `areas(postalCode, locality)`: returns the area name for an event. NYC uses boroughs from ZIP prefixes. For other
      cities use neighborhoods or nearby towns, from ZIP or locality. Return a "Beyond <city>" name for the rest.
@@ -184,7 +234,8 @@ All in `worker/src/index.js` unless noted. Search for these names:
 ## 5. The page, top to bottom (what each part is for)
 
 1. Breadcrumb from the guide's own trail: hub > state > city > This weekend (page and schema).
-2. H1 `Christmas Events in <City> This Weekend and Today`.
+2. H1 `<n> Christmas Events in <City> This Weekend (<Mon d> and <d>) and Today` ("and Today" drops on Saturday), the
+   title's count and dates, so Google has no reason to rewrite the title from it.
 3. **Summary first** (facts first for AI search, Dec 7): "The weekend at a glance: <n> Christmas events, <f> free, spread
    across <k> parts of the city ..." with the updated time. Its own sentence, never the guide's agenda line. AI answers
    quote the first plain statement under the title, so the facts sit above the intro.
@@ -236,10 +287,14 @@ All in `worker/src/index.js` unless noted. Search for these names:
 - **No cannibalization.** Once a city is in `WK_MOVED`, `guideSeo` gives the guide season wording:
   title `<short> Christmas Events <year>: <n> Things to Do with Kids`, description "All <n> Christmas events in <City>
   for <year>, <f> of them free, researched by Matt and Kelsey: <top picks>. Dates, prices and day plans for the whole
-  season.", and the H1 loses "Today and This Weekend". The guide never says today or weekend in title, description or
-  H1. The weekend page keeps "This Weekend" in all three.
-- Weekend title `<n> Christmas Events in <short> This Weekend (<Mon d> and <d>)`, at most 60 characters; description with
-  count, free count and top picks, at most 160.
+  season.", and the H1 becomes "Christmas Events in <City> for Kids, Families and Couples (<year>): <n> Things to Do,
+  <f> Free". The guide never says today or weekend in title, description, H1, head microdata or the WebPage schema name
+  (`seoSwap` keeps them in step). The weekend page keeps "This Weekend" in all three.
+- Weekend title `<n> Christmas Events in <seo> This Weekend (<Mon d> and <d>)`, at most 60 characters; a long name goes
+  first (`<n> <seo> Christmas Events This Weekend`), then the date shortens to "Dec 12, 13", before the count goes.
+  Description: count, dates, free count, then the best-known events that fit in 158 characters (the landmark first,
+  then `demand` events, then the top picks; a long name is skipped, never cut), then "By <unit>, with times, prices
+  and weather." At most 160.
 - **Uniqueness**: the weekend page must not repeat the guide's text. Its rows drop the event descriptions; its summary,
   intro and every section are its own. Check it (section 9). Shared event names, times and prices are expected.
 - Schema: CollectionPage, BreadcrumbList, ItemList #today and #weekend with dated Events, FAQPage. Don't remove schema.
@@ -251,12 +306,27 @@ All in `worker/src/index.js` unless noted. Search for these names:
   Dec 7 result: every pair 83% or more (was 67 to 78%).
 - Check Search Console through Supermetrics (`GW`, account `sc-domain:rallytakesthetrain.com`, report `STANDARD`, fields
   `page,query,impressions,clicks,position`, filter on both paths) for queries where both pages show.
-- Never request indexing in Search Console; Google finds the page through the 301 and the sitemap.
+- **Agents never request indexing** (AGENTS.md safety rule); Matt does it himself (Dec 7). The 301 and the sitemap were
+  slow here: three days after launch Google had impressions for only 2 of 11 new weekend pages and showed the guides
+  for weekend searches, with titles it wrote itself from the old cached pages ("Christmas Events in Salt Lake City This
+  Weekend: Dec 5 & 6"). So after a city's live check, hand Matt its new weekend page and guide addresses, weekend page
+  first. Never the old `/christmas-events/` addresses under the manual action.
 
 ### 7a. Search Console decides the names (Dec 7 2026)
 
-Supermetrics reads Search Console (site `sc-domain:rallytakesthetrain.com`, data source GW). Before a city's titles
-are final, pull its queries for the last 90 days, site-wide, and set these in the city's file:
+Supermetrics reads Search Console (site `sc-domain:rallytakesthetrain.com`, data source GW, report `STANDARD`). Before
+a city's titles are final, pull its queries and set these in the city's file. The queries that worked on Dec 7:
+
+- **What the city is called**: `data_query` with fields `query,impressions,clicks,position`, `last_90_days`, no page
+  filter, and a query regex on Christmas words plus every spelling of the city (`christmas.*(los angeles|\bla\b|l\.a\.)`
+  and the reverse order). Compare the spellings' impressions.
+- **The events people search by name**: the same pull; the event names that recur are `demand`.
+- **The city's pages**: fields `pagepath,query,impressions,clicks,ctr,position`, `last_28_days`, filter `pagepath =~` the
+  old and new guide and weekend paths. Results over about 25k characters land in a file: parse it with Python.
+- **By day**, to see a move land: fields `Date,pagepath,impressions,clicks,position`, `last_14_days`.
+- Query rows are a sample: Google hides rare queries, so page totals are bigger than the sum of their queries.
+
+Set:
 
 - `seo`: the city as people type it, when that differs from `short`. "christmas events los angeles" had 173 impressions
   and "la christmas events" 8, so LA's titles say Los Angeles; Salt Lake City likewise (81 against 6). `short` stays for
@@ -294,13 +364,41 @@ and adds the title's count and the free count in the city's words (`h1Things`: "
   - What can we do in <short> this weekend if it rains? (the weekend forecast, then indoor events; squares, parks,
     piers, rinks and lights never count as indoor)
   - plus the base ones: today, this weekend, free, outside <main area>, ending this weekend, after dark, day plans.
-- **Schema** stays complete for AI and Google: every list Event keeps name, alternateName, dates, place, offers,
-  organizer, performer, status, every image, audience, typicalAgeRange and sameAs. `wkSlim` removes only the repeated
-  BlogPosting copy on each item and cuts descriptions to about 300 characters (the full text lives on the guide and the
-  event page). JSON-LD always stays inline in the HTML; only scripts and styles move to files.
+- **Schema is as complete as we can make it** (Matt, Dec 7: "comprehensive ... so we rank in AI search"; this reverses
+  the slimming of #721). Every list Event keeps everything the guide knows (every image crop, the full description) and
+  `wkLdEnrich` adds what this page knows: a description when the guide has none (venue and town, else "A Christmas event
+  in and around <city>"), `location.containedInPlace` (the area, inside the City), `keywords` from the event's kinds,
+  and `isAccessibleForFree`; ended events are dropped. `wkLdExtra` adds an ItemList `#book` (the FareHarbor experiences
+  with start times carrying the time zone offset, offers, geo and one subEvent per slot), an ItemList `#trains`, and a
+  TouristTrip per day plan. The CollectionPage names both authors (`#kelsey` and `#matt`). Only the BlogPosting copy on
+  each item is removed (`wkSlim`). JSON-LD always stays inline in the HTML; only scripts and styles move to files.
 - Still to do (Matt agreed in principle): a plain-text copy at `<weekend path>.md` (the page's `rel=alternate` markdown
   link still points at the old `/christmas-events/new-york-ny.md`), and a short llms.txt (it is 3.5 MB today) with the
   full list in llms-full.txt.
+
+## 7c. The city's event pages (Dec 7 2026)
+
+The weekend page lists the city's event pages, and Google shows some of them far more than it clicks them (Dec 7, last
+28 days: Denver Zoo Lights 4,476 impressions and 8 clicks; Santa's North Pole Express in Grapevine 12,427 and 44). Their
+titles were "<Name> 2026 | <City>", missing the words people searched ("denver zoo lights 2026", "zoo lights tickets",
+"grapevine christmas train", "nasa lights christmas"). For each new city:
+
+1. **Find them**: Supermetrics, fields `pagepath,impressions,clicks,position`, `last_28_days`, filter
+   `pagepath =~ ^/christmas-events/.+-(<city slugs and nearby towns>)$ AND impressions > 400`. Keep pages under about
+   1.5% clicks.
+2. **Drop** pages whose event has ended (`page_detail.end_date` in rally-events D1) and pages the Worker redirects (search
+   the slug in `worker/src/index.js`: the Holiday Nostalgia Rides event page 301s to its train page).
+3. **Their queries**: fields `pagepath,query,impressions,clicks,position` on those paths.
+4. **Write** an SEO title (at most 60 characters) with the searched words first (the venue, the town, "Christmas Train",
+   "Tickets"), and a description (at most 155) that only restates dates and prices the page already has. No "free"
+   unless the page or the host says free; "No price listed" stays that way. No dashes or exclamation marks (a name like
+   "ICE!" stays as it is). Keep the list in `/home/claude/patches/gsc-titles.json`.
+5. **Apply** in the Squarespace admin tab (collection `6ae8c64da7d5c013a6eb8e11`): the item id from
+   `/christmas-events/<slug>?format=json`, then `GET` and `PUT /api/content/blogs/<collection>/text-posts/<id>` with only
+   `seoData.seoTitle` and `seoData.seoDescription` changed, the crumb cookie as `crumb` and `X-CSRF-Token`. Check
+   `urlId` equals the slug before each PUT, do one page first, then the rest in a background loop, then read each back.
+   Only counts and booleans in the console output. The live site shows the new title when the page's cache refreshes.
+6. The full page upgrade (about, FAQ, schema, share button) is a separate job: the `rally-event-page-upgrade` skill.
 
 ## 8. Revenue and tracking
 
@@ -378,7 +476,10 @@ After Matt merges (the deploy takes a few minutes; poll the page until the new m
    `/rtt/live-thumb/<id>.webp` answers `image/webp` (header `x-rtt-thumb: made` or `r2`).
 8. AI answers: the FAQPage has the kids, date night, free for kids and rain questions, each with day, time, area and price.
 9. Uniqueness: in the browser console, compare 8-word passages of the two pages' main text. The weekend page should
-   share well under 30%, mostly event names, times and prices.
+   share well under 30%, mostly event names, times and prices. Against other cities, CI's 80% test covers it.
+10. Speed: the response header shows the page came from the shared copy (`shared`) in under half a second; a cold
+   rebuild took 3.4 s before `warmWeekend`.
+11. Google: three days later, Search Console by day (section 7a) should show the new weekend address (section 0, step 12).
 
 ## 10. Lessons (things that bit us on NYC and Chicago)
 
@@ -407,6 +508,26 @@ After Matt merges (the deploy takes a few minutes; poll the page until the new m
   check with `fetch(url, { cache: "no-store" })` before calling it broken.
 - **Content heuristics**: `mdOutdoor` alone calls "Carol Sing in Times Square" indoor (carol); the rain answer also
   rejects names with square, park, plaza, pier, street, rink or lights.
+- **Sideways scrolling on phones** (Dec 7, all cities): the share row's visually hidden labels were absolutely positioned
+  inside a scroller with no `position`. Give the scroller `position:relative`.
+- **Phone CSS loses on specificity** with an `html body` prefix. `WK_MOBILE_CSS` repeats classes instead
+  (`.rtt-post.rtt-post.rtt-post .rtt-wk.rtt-wk`) and comes after `WK_SHARE_CSS` in the same style tag.
+- **Wordings picked by hash collide**: two cities got the same line. `wkVariant` picks by the city's position instead.
+  Leaving the nav out of the uniqueness measure lowered the score (it holds city names), so only the share row, the
+  Christmas Live banner and the commission notes are left out.
+- **Landmark patterns**: `main` alone matched another tree (NYC's `/tree/` hit the Staten Island tree). A landmark
+  counts only when `re` matches first.
+- **One-word names in descriptions**: a hook cut down to "Holiday" or "Lights" reads as no name. `mdHookName` only cuts
+  when two or more real words remain; the description skips plain names.
+- **Google rewrites titles from H1s** that disagree with them: keep the H1 and the title in step (section 5).
+- **New addresses are slow to appear** in Google even with the 301 and the sitemap (Matt requests indexing himself; section 7).
+- **Don't change the user agent** to get past the site's 403: the permission check refuses it. Use Firecrawl, the
+  browser, or the Squarespace host from the admin tab.
+- **FareHarbor start times need the offset**: a `startDate` without it is read as UTC (`hm()` with `L.off`).
+- **Importing index.js twice** in a script (once with a query string) makes two module copies; the second has no moves
+  loaded. Import the same specifier the tests use.
+- **PRs merge fast**: Matt often merges before a follow-up commit lands. Check `merged` before pushing more to a branch,
+  and open a new PR when it has merged.
 
 ## 11. NYC history (for reference)
 
@@ -421,7 +542,21 @@ every answer, free for kids, Rockefeller, rain; train pages booking sheet on pho
 #680 (time slots, spots left, family price, placement tags, family hotel searches), #682 (site search booking sheet),
 #684 and this update (the playbook, `wkcity.test.mjs`, `tools/wk-live-check.js`, landmark and area word from `WK_CITY`).
 
+Dec 7, the other 10 cities and the work on all 11: #698 (one file per city, Stay22 in the Worker), #703 to #706
+(Houston: page, Galveston reach and no thin train page, FareHarbor scan, guide microdata), #707 to #709 (LA, San
+Antonio, Austin), #710 (descriptions lead with the headline event), #711 (flagship inventory), #712 to #715 and #717
+(Seattle, Denver, Atlanta, Dallas, Salt Lake City), #716 (no one-word names), #719 (sideways scrolling), #720 (tap
+targets and text size), #721 then #722 (structured data, slimmer then complete), #724 (shared page and the 10-minute
+warm), #726 (cities read differently, the 80% test), #728 (titles and descriptions from Search Console), #729 (H1s
+follow the titles).
+
 ## 12. City records
 
 One file per city in `docs/weekend-cities/`: [new-york-ny.md](weekend-cities/new-york-ny.md),
-[chicago-il.md](weekend-cities/chicago-il.md). Chicago's is the worked example of section 0.
+[chicago-il.md](weekend-cities/chicago-il.md), [houston-tx.md](weekend-cities/houston-tx.md),
+[los-angeles-ca.md](weekend-cities/los-angeles-ca.md), [san-antonio-tx.md](weekend-cities/san-antonio-tx.md),
+[austin-tx.md](weekend-cities/austin-tx.md), [seattle-wa.md](weekend-cities/seattle-wa.md),
+[denver-co.md](weekend-cities/denver-co.md), [atlanta-ga.md](weekend-cities/atlanta-ga.md),
+[dallas-tx.md](weekend-cities/dallas-tx.md), [salt-lake-city-ut.md](weekend-cities/salt-lake-city-ut.md).
+Chicago's is the worked example of section 0; Houston's adds the database-first FareHarbor check and the Squarespace
+SEO fields.
