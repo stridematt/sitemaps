@@ -11201,9 +11201,10 @@ function noBotAnalytics(res) {
   let fh = false, fhJs = false;
   return new HTMLRewriter().on("head", { element(el) { el.prepend(NO_BOT_GA, { html: true }); } })
     // Dec 8 2026 (Matt: FareHarbor links open in a new tab, tracked as fareharbor_paid_click): every FareHarbor booking link
-    // gets the referral tags, target=_blank, rel sponsored noopener and data-ke-skip (no email pop-up), and a page with one
+    // gets the referral tags, target=_blank, rel sponsored noopener, data-ke-skip (no email pop-up) and data-no-rbo (no
+    // outbound "Boarding pass" pop-up from rtt-site-v1.js, Dec 8: it opened instead of FareHarbor), and a page with one
     // gets the click tracker (TR_FH_TRACK, once; the trains layer may have added it already)
-    .on('a[href*="fareharbor.com/embeds/book/"]', { element(el) { fh = true; let h = fhTag((el.getAttribute("href") || "").replace(/&amp;/g, "&")); if (h) h = h.replace(/&/g, "&amp;"); if (h) el.setAttribute("href", h); const r = (el.getAttribute("rel") || "").split(/\s+/).filter(Boolean); for (const x of ["sponsored", "noopener"]) if (!r.includes(x)) r.push(x); el.setAttribute("rel", r.join(" ")); el.setAttribute("target", "_blank"); el.setAttribute("data-ke-skip", ""); } })
+    .on('a[href*="fareharbor.com/embeds/book/"]', { element(el) { fh = true; let h = fhTag((el.getAttribute("href") || "").replace(/&amp;/g, "&")); if (h) h = h.replace(/&/g, "&amp;"); if (h) el.setAttribute("href", h); const r = (el.getAttribute("rel") || "").split(/\s+/).filter(Boolean); for (const x of ["sponsored", "noopener"]) if (!r.includes(x)) r.push(x); el.setAttribute("rel", r.join(" ")); el.setAttribute("target", "_blank"); el.setAttribute("data-ke-skip", ""); el.setAttribute("data-no-rbo", ""); } })
     .on('script#rtt-lf-js', { element() { fhJs = true; } })
     .on("body", { element(el) { el.onEndTag((end) => { if (fh && !fhJs) end.before(TR_FH_TRACK, { html: true }); }); } })
     .transform(res);

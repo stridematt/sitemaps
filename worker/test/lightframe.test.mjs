@@ -18,7 +18,7 @@ const page = (w) => {
 for (const w of [390, 810, 1200]) {
   const { win, doc, ev } = page(w);
   const a = doc.getElementById("b"), c = doc.getElementById("c"), o = doc.getElementById("o");
-  for (const x of [a, c]) { assert.equal(x.getAttribute("target"), "_blank", "new tab"); assert.match(x.getAttribute("rel"), /noopener/); assert.match(x.getAttribute("rel"), /sponsored/); assert.ok(x.hasAttribute("data-ke-skip"), "no email pop-up"); }
+  for (const x of [a, c]) { assert.equal(x.getAttribute("target"), "_blank", "new tab"); assert.match(x.getAttribute("rel"), /noopener/); assert.match(x.getAttribute("rel"), /sponsored/); assert.ok(x.hasAttribute("data-ke-skip"), "no email pop-up"); assert.ok(x.hasAttribute("data-no-rbo"), "no Boarding pass pop-up"); }
   assert.equal(o.getAttribute("target"), null, "other links left alone");
   const click = new win.MouseEvent("click", { bubbles: true, cancelable: true }); a.dispatchEvent(click);
   assert.ok(!click.defaultPrevented, "the browser opens the link");
@@ -37,7 +37,7 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
 // every page through the Worker: FareHarbor links get the new tab and the tracker once
 { const { TR_FH_TRACK } = await import("../src/trains.js"); assert.ok(TR_FH_TRACK.includes("fareharbor_paid_click"));
   const ix = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
-  assert.match(ix, /el\.setAttribute\("target", "_blank"\)/); assert.match(ix, /end\.before\(TR_FH_TRACK/);
+  assert.match(ix, /el\.setAttribute\("target", "_blank"\)/); assert.match(ix, /el\.setAttribute\("data-no-rbo", ""\)/); assert.match(ix, /end\.before\(TR_FH_TRACK/);
   console.log("ok   the Worker adds the new tab and the tracker to any page with a FareHarbor link"); }
 // every page: a FareHarbor booking link without Rally's referral tags gets them (fhTag in index.js); tagged links and
 // other links are left alone
