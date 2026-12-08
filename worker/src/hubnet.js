@@ -206,7 +206,7 @@ export function citySeo(c) {
        events on today says "Today & This Weekend", as the weekend pages do. c.mk: the Frankfurt guide, whose
        searches are "christmas market" (69% of its impressions), names the market first. */
     const mk = c.mk ? "Christmas Market & Events" : "Christmas Events & Activities";
-    title = fit([...(c.today ? [`${C} ${mk} Today & This Weekend`, `${mk} in ${C} Today & This Weekend`, `${C} Christmas Events Today & This Weekend`] : []), `Christmas Events & Activities in ${C} This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend`, `${C} Christmas Events This Weekend: ${pair}`, `${C} Christmas Events: ${pair}`]);
+    title = fit([...(c.today ? [`${C} ${mk} Today & This Weekend`, `${mk} in ${C} Today & This Weekend`, `${C} Christmas Events Today & This Weekend`] : []), ...(c.mk ? [`${C} ${mk} This Weekend: ${pair}`, `${C} ${mk} This Weekend`] : []), `Christmas Events & Activities in ${C} This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend`, `${C} Christmas Events This Weekend: ${pair}`, `${C} Christmas Events: ${pair}`]);
     lead = `${N(c.weekend, "events and things to do")} in ${C} this weekend (${pair})${fr}${c.today ? `, plus ${f(c.today)} today` : ""}`;
   }
   /* Dec 6 2026: a guide with its own big events (c.hl: Canada and the UK) names them in place of the generic line */

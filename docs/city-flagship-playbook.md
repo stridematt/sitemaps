@@ -914,6 +914,9 @@ What the Worker does now (`guideSeo`, `mdAudience`, `citySeo`, `ukCitySeo`):
   shortening to fit 60 characters. A `GUIDE_PARADE` city with a parade still to come uses
   `<City> Christmas Parade and Events 2026: <n> Activities` ("Parades" for two or more), leads the description
   with that parade and puts "Christmas Parade," in the H1. Once the parade has passed, the page goes back to the normal
+  Only a parade in the city itself (its name or address names the city) goes in the title and the heading. A parade
+  in a nearby town (Annapolis for Baltimore, Ripon for Stockton) still leads the description, because the guide covers
+  the whole area (live QA, Dec 8).
   title by itself.
 - The description's first lead is "All <n> Christmas events and activities in and near <city>". It is used only when
   it names as many events as the shorter leads.
