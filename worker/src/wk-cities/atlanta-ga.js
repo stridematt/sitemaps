@@ -13,6 +13,9 @@ export default {
   guide: "/georgia-events/atlanta/best-christmas-activities",
   stay22: { lat: "33.7838", lng: "-84.3830", v: "Midtown Atlanta", c: "atlanta-this-weekend-map" },
   short: "Atlanta",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /holiday ride on train|garden lights|cookies with santa|christmas carol/i,
   // Atlanta by ZIP (the guide's 44 Events, Dec 7: Midtown 12, Buckhead and Perimeter 8, North Suburbs 7, Cobb County 6,
   // Downtown 4, Around Atlanta 4, Intown East 3), Midtown first; every other ZIP is Around Atlanta
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();

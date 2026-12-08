@@ -11,6 +11,9 @@ export default {
   guide: "/texas-events/houston/best-christmas-activities",
   stay22: { lat: "29.7533", lng: "-95.3597", v: "Downtown Houston", c: "houston-this-weekend-map" },
   short: "Houston",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /galaxy lights|zoo lights|lights in the heights|christmas carol|polar express/i,
   // Houston by ZIP (the guide's Events, Dec 7: Downtown 11, Bay Area and Galveston 10, Museum District 6, West Houston 6,
   // Around Houston 5, Inner Loop 3), downtown first; every other ZIP, suburbs included, is Around Houston
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();

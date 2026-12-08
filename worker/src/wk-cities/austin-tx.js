@@ -11,6 +11,9 @@ export default {
   guide: "/texas-events/austin/best-christmas-activities",
   stay22: { lat: "30.2672", lng: "-97.7431", v: "Downtown Austin", c: "austin-this-weekend-map" },
   short: "Austin",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /trail of lights|christmas affair|christmas carol|charlie brown/i,
   // Austin by ZIP (the guide's Events, Dec 7: South Austin 16, North Austin 11, Around Austin 11, West Austin 8,
   // Downtown 7, East Austin 7), downtown first; the towns around Austin last
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();

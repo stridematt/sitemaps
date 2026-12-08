@@ -11,6 +11,11 @@ export default {
   guide: "/texas-events/dallas/best-christmas-activities",
   stay22: { lat: "32.7898", lng: "-96.7977", v: "Downtown Dallas", c: "dallas-this-weekend-map" },
   short: "Dallas",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /cowboy santa|zoo lights|cowboys christmas|anatole|christkindl|northpark/i,
+  // Dec 7 2026, Search Console: the season guide's top searches are "christmas events dfw 2026" and "dfw christmas events 2026"
+  guideName: "DFW",
   // Dallas by ZIP (the guide's Events, Dec 7: Downtown and Uptown 9, South Dallas and Oak Cliff 8, North Dallas 7,
   // East Dallas 4, Arlington and Grapevine 4, Around Dallas 1), downtown first; every other ZIP is Around Dallas
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();

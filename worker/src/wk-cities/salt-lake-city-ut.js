@@ -14,6 +14,11 @@ export default {
   stay22: { lat: "40.7700", lng: "-111.8910", v: "Downtown Salt Lake City", c: "salt-lake-city-this-weekend-map" },
   // "Salt Lake": with "Salt Lake City" the weekend title runs past 60 characters and loses its count; the H1 and copy keep the full name
   short: "Salt Lake",
+  // Dec 7 2026, Search Console: people search the full name ("christmas events salt lake city"), so titles and descriptions use it
+  seo: "Salt Lake City",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /hogle|zoolights|ogden christmas village|christmas market/i,
   // the Salt Lake Valley by ZIP (the guide's Events, Dec 7: South Valley 14, Downtown 9, East Side and Sugar House 9,
   // West Side 4, Utah County 3, Ogden and Davis County 3), downtown first. The catch-all is "Around Salt Lake City", not
   // "Beyond": events whose card has no Event node reach here with no ZIP or town (Hogle Zoo, the Capitol Theatre Nutcracker

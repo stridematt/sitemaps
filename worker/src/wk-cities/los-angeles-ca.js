@@ -10,6 +10,11 @@ export default {
   guide: "/california-events/los-angeles/best-christmas-activities",
   stay22: { lat: "34.1016", lng: "-118.3387", v: "Hollywood, Los Angeles", c: "los-angeles-this-weekend-map" },
   short: "LA",
+  // Dec 7 2026, Search Console: people search the full name ("christmas events los angeles"), so titles and descriptions use it
+  seo: "Los Angeles",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /north pole railway|enchant|the grove|zoo lights|kings holiday ice|sing[- ]along/i,
   // LA by ZIP (the guide's 59 Events, Dec 7: Pasadena and the Foothills 11, Hollywood and Mid-City 10, San Fernando
   // Valley 10, South Bay and Long Beach 8, Downtown 7, Around LA 7, Westside 6), downtown first; every other ZIP
   // (South LA, the Gateway Cities, Orange County) is Around LA

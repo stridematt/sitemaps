@@ -5,6 +5,9 @@ export default {
   guide: "/illinois-events/chicago/best-christmas-activities",
   stay22: { lat: "41.8827", lng: "-87.6233", v: "the Loop, Chicago", c: "chicago-this-weekend-map" },
   short: "Chicago",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /santaland|tree lighting|zoolights|lightscape|christmas train|santa train|festival of lights/i,
   // the city's four sides by ZIP (Chicago ZIPs are 606xx and 60707, 60827), downtown first; the suburbs last
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
     if (!/^606\d\d$/.test(z)) return l === "chicago" && !z ? "Downtown" : "Suburbs";

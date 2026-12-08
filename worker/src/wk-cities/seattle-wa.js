@@ -10,6 +10,9 @@ export default {
   guide: "/washington-events/seattle/best-christmas-activities",
   stay22: { lat: "47.6114", lng: "-122.3373", v: "Downtown Seattle", c: "seattle-this-weekend-map" },
   short: "Seattle",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /christmas train|santa train|winterfest|christmas towne|tulalip|snowflake lane|julefest/i,
   // Seattle by ZIP (the guide's Events, Dec 7: Downtown 21, North Seattle 12, Seattle Center 6, Eastside 5, Beyond
   // Seattle 5, South and West Seattle 1); the Eastside by its own ZIPs and towns; everything else is Beyond Seattle
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
