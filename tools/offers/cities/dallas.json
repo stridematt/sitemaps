@@ -1,0 +1,36 @@
+{
+ "city": "Dallas",
+ "path": "/texas-events/dallas/best-christmas-activities",
+ "cc": "US",
+ "region": "TX",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 33.25, "ne_lng": -96.45, "sw_lat": 32.55, "sw_lng": -97.2 },
+   "listings": 413,
+   "christmas": 30,
+   "note": "First checked our own rally-offers database: Best DFW Tours Highland Park lights, Starlight Flight Christmas light helicopter tour, Lone Star Rydables Family Holiday Run (Arlington) and the Christmas Carol Cruise on Lake Lewisville were already live with this-weekend dates. Marketplace scan (built-in browser, hello@): 413 listings, 30 with holiday or winter words. Added here: 1 with open December dates (bookability and price checked on fareharbor.com).",
+   "left_out": [
+    { "item": "snowday:409045, 409054, 409073, 422793", "name": "Santaland and SNOWDAY at Galleria Dallas", "why": "no bookable dates Dec 7 to Jan 6 through FareHarbor (sold through their own walk-in flow); the event is on the guide" },
+    { "item": "samsdock:197942", "name": "Twinkle Light Parade on Lake Grapevine", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "billingsproductions:166640, 344251", "name": "Holiday T. Rex Tooth Painting and Hatching Holiday Cheer (Frisco)", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "boo:679091", "name": "Holiday at the BooMont", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "grapevinefoodtour:765295", "name": "Merry on Main sip and shop stroll", "why": "adults sip and shop, no open dates" },
+    { "item": "texasgunexperience:577630, 580231", "name": "Guns & Garland, Die Hard shooting", "why": "shooting range events, not a family Christmas outing" },
+    { "item": "various", "name": "proposal flight, party rentals, bike rental, kayak, boat charter, Reunion Tower night ticket, corporate parties", "why": "matched winter, lights or holiday words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "hiltonanatole", "item": 652700, "operator": "Hilton Anatole",
+   "lat": 32.799841, "lng": -96.829148, "kinds": "private food", "basis": "group", "low": 375,
+   "image": "EnQKUvWuTderggk8oxu1",
+   "en": { "name": "Winter Chalets at the Hilton Anatole Ice Rink", "place": "Hilton Anatole Winter Village, Dallas", "price": "$375 a chalet for up to 8",
+     "blurb": "A private rink-side chalet at the Anatole's Winter Village for 90 minutes, with holiday decor, seating and seasonal bites between skate sessions. Good for a family group or a few families together.",
+     "duration": "90 minutes", "ages": "All ages" }
+  }
+ ]
+}
