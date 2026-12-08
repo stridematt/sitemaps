@@ -4600,7 +4600,7 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
       // featuring "Home Alone") or is longer than the city file's name for it ("Holidays at Walt Disney World Resort in Lake Buena
       // Vista") is named as the city file names it
       return [x.c.id, [lm(x.c.name) && LM.name && (hn.split(" ").length < 2 || hn.length > LM.name.length || /&quot;|["“”]/.test(hn) || /[A-Z]{4,} [A-Z]{4,}/.test(hn)) ? LM.name : hn, lm(x.c.name), sc(x.c), i, dem(x.c.name)]]; })).values()]
-      .sort((a, b) => b[1] - a[1] || b[4] - a[4] || b[2] - a[2] || a[3] - b[3]).map((x) => x[0]).filter((t, i, a) => t && a.indexOf(t) === i && t.split(" ").length >= 2 && !mdPlainName(t)).slice(0, 6);   // Dec 7 2026 (Seattle): a hook cut down to one plain word ("Holiday") is no name
+      .sort((a, b) => b[1] - a[1] || b[4] - a[4] || b[2] - a[2] || a[3] - b[3]).map((x) => x[0]).filter((t, i, a) => t && a.indexOf(t) === i && t.split(" ").length >= 2 && (!/ and |, /.test(t) || (LM && t === LM.name)) && !mdPlainName(t)).slice(0, 6);   // Dec 8 2026 (Hartford): a name with " and " or a comma in it ("Winterfest and the Tunnel of Lights", "Breakfast with Santa, Orange Terrace") reads as two events in the list, so it is skipped. Dec 7 2026 (Seattle): a hook cut down to one plain word ("Holiday") is no name
     const head = `${nW} Christmas events in ${SN} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}`, tail = `. By ${WP.unit || "area"}, with times, prices and weather.`;
     const and = (ps) => ps.length > 1 ? ps.slice(0, -1).join(", ") + " and " + ps[ps.length - 1] : ps[0];
     const dsc = (ps) => `${head}${ps.length ? `, like ${and(ps)}` : ""}${tail}`;
