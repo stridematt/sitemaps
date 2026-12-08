@@ -203,9 +203,10 @@ const SHOW = {
   ours: [
     "Seeing the Rockettes Christmas Spectacular was a dream of ours for many years, and we finally went, with our son.",
     "When you walk into Radio City, there is a beautiful Christmas tree in the lobby, and it is hard to take your eyes off it. Give yourself a few minutes to stand and look before you find your seats.",
+    "What makes it spectacular is the tap dancing. It isn't just the music; it is the music of the tap dancing itself that really makes this show. The footwork is so intricate, it is like something you have never seen before.",
     "The nativity scenes are amazing. Security was great and standard. Every seat is a good seat, and the length of the show is perfect: 90 minutes, with no intermission.",
   ],
-  loved: ["The Christmas tree in the lobby.", "The nativity scenes.", "Every seat is a good seat.", "The length: 90 minutes, no intermission."],
+  loved: ["The tap dancing, and the music their footwork makes.", "The Christmas tree in the lobby.", "The nativity scenes.", "Every seat is a good seat.", "The length: 90 minutes, no intermission."],
   know: ["Doors open an hour before the show. If you are not seated 30 minutes before, you may miss the opening and wait for a break between scenes.", "There is no re-entry once you leave.", "The show uses confetti, pyrotechnics, smoke, flashing lights and sudden loud noises. Good to know with little ones."],
   ticket: [
     "Your show ticket, with all taxes, fees and handling charges, plus a self-guided NYC holiday lights and sights tour with a step-by-step guide and map.",
@@ -239,6 +240,7 @@ const SHOW = {
     ["Where do you pick up Rockettes tickets?", "With the Viator ticket, the local partner emails you three to five days before the show with how to get your tickets in their app. The Radio City box office is in the main lobby, at 6th Avenue and 50th Street."],
     ["Can you bring a bag to Radio City Music Hall?", "Yes, if it fits under your seat, up to 22 x 14 x 9 inches. There is no bag or coat check, except for strollers."],
     ["Is there a dress code?", "No. Wear what is comfortable, and festive outfits are welcome."],
+    ["What makes the Rockettes Christmas Spectacular special?", "For us, it is the tap dancing. It isn't just the music; it is the music of the tap dancing that really makes the show, and the footwork is so intricate it is like something you have never seen before."],
     ["What is new in the 2026 show?", "Ring, a new contemporary tap number for the Rockettes. The video above shows how it was made."],
   ],
 };
@@ -315,7 +317,7 @@ ${ticket("tickets")}</section>
 </div></section>
 
 <section class="xv-s" id="video" aria-labelledby="xv-h-vid"><h2 id="xv-h-vid">New this year: Ring</h2>
-<p>The 2026 show adds Ring, a new contemporary tap number for the Rockettes. In this short video from the Rockettes, you see how the new scene was made, from the choreography to the stage.</p>
+<p>The tap dancing is what made the show for us, so we were glad to see the 2026 show adds Ring, a new contemporary tap number for the Rockettes. In this short video from the Rockettes, you see how the new scene was made, from the choreography to the stage.</p>
 <div class="xv-vid"><button type="button" class="xv-vid__b" data-yt="${esc(V.id)}" aria-label="Play the video: ${esc(V.title)}"><img src="${thumb}" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="xv-vid__p" aria-hidden="true"></span></button></div>
 <p class="xv-sm">Video: ${esc(V.title)}, by ${esc(V.by)}.</p></section>
 
