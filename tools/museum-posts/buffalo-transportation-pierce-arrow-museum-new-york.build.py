@@ -41,7 +41,7 @@ top = f'''<div class="rtt-post rtt-mu-page rtt-mp rtt-mp-top" id="rtt-mp-{SLUG}"
 {cut('<nav class="rtt-mp-crumb"', '</nav>')}</nav><p class="rtt-post__meta"><span>Buffalo, New York &middot; Updated December 8, 2026 &middot; 14 min read</span></p>{badges}{lede_old}{hl}{row}
 </div>'''
 
-toc = '''<nav class="rtt-post__toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#christmas">Christmas trains an hour from the museum</a></li><li><a href="#story">From bird cages to the White House garage</a></li><li><a href="#station">The filling station Wright drew</a></li><li><a href="#made">Made in Western New York</a></li><li><a href="#ways">Three ways in</a></li><li><a href="#year">The museum year and alerts</a></li><li><a href="#kids">Which room for which kid</a></li><li><a href="#before">Before you drive downtown</a></li><li><a href="#nearby">Rail stops nearby</a></li><li><a href="#rally">A train book for the drive</a></li><li><a href="#faq">Questions visitors ask</a></li></ol></nav>'''
+toc = '''<nav class="rtt-post__toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#christmas">Christmas trains an hour from the museum</a></li><li><a href="#story">From bird cages to the White House garage</a></li><li><a href="#station">The filling station Wright drew</a></li><li><a href="#made">Made in Western New York</a></li><li><a href="#ways">Three ways in</a></li><li><a href="#year">The museum year and alerts</a></li><li><a href="#kids">Which room for which kid</a></li><li><a href="#before">Before you drive downtown</a></li><li><a href="#nearby">Rail stops nearby</a></li><li><a href="#faq">Questions visitors ask</a></li></ol></nav>'''
 
 al = lambda k, label: f'<button type="button" class="amx-btn" data-amx-alert="{k}">{label}</button>'
 ext = lambda href, label, cls='amx-link': f'<a class="{cls}" href="{href}" target="_blank" rel="noopener">{label}{SR}</a>'
@@ -233,8 +233,8 @@ js = js.replace('window.__amx', 'window.__amxPAM')
 for bad in ('Springdale', 'Arkansas', 'A&M', 'arkansas'):
     assert bad not in js, bad
 
-adult = f'''<div class="rtt-post rtt-mu-page rtt-mp amx-page rtt-mp-adult">{toc}{xmas}{story}{station}{made}{ways}{year}{kids}{before}{near}{share}{rally}{more}{claim}{src}{faq_html}{crumb_back}{ld}</div>'''
-body = top + '\n' + adult + font + amx_css + ext_css + js + '\n' + s1 + '\n' + xl
+adult = f'''<div class="rtt-post rtt-mu-page rtt-mp amx-page rtt-mp-adult">{toc}{xmas}{story}{station}{made}{ways}{year}{kids}{before}{near}{share}{more}{claim}{src}{faq_html}{crumb_back}{ld}</div>'''
+body = top + '\n' + adult + font + amx_css + ext_css + js + '\n' + xl
 vis = re.sub(r'<(script|style)\b.*?</\1>', '', body, flags=re.S)
 for bad in ('—', '–', '&mdash;', '&ndash;', 'magical', 'Magical'):
     assert bad not in vis, bad
