@@ -86,9 +86,10 @@ export async function viatorCity(env, c, f = fetch, kv = env.RTT_ASSETS) {
   }
   const today = new Date().toISOString().slice(0, 10), to = new Date(Date.now() + 40 * 864e5).toISOString().slice(0, 10);
   const seen = new Map();
-  for (const term of TERMS) {
-    const j = await vPost(env, "/search/freetext", { searchTerm: term, productFiltering: { destination: dest, dateRange: { from: today, to } }, searchTypes: [{ searchType: "PRODUCTS", pagination: { start: 1, count: 50 } }], currency: "USD" }, f);
-    for (const p of (j.products && j.products.results) || []) {
+  const res = await Promise.allSettled(TERMS.map((term) => vPost(env, "/search/freetext", { searchTerm: term, productFiltering: { destination: dest, dateRange: { from: today, to } }, searchTypes: [{ searchType: "PRODUCTS", pagination: { start: 1, count: 50 } }], currency: "USD" }, f)));
+  if (res.every((r) => r.status === "rejected")) throw res[0].reason;
+  for (const r of res) {
+    for (const p of (r.status === "fulfilled" && r.value.products && r.value.products.results) || []) {
       if (!p.productCode || !p.productUrl || seen.has(p.productCode)) continue;
       if (!XMAS_RE.test(p.title || "") || SKIP_RE.test(p.title || "")) continue;
       seen.set(p.productCode, p);
@@ -110,24 +111,31 @@ export function viatorCities(wk, first = []) {
   return out.sort((a, b) => (first.includes(b.slug) - first.includes(a.slug)) || (first.indexOf(a.slug) - first.indexOf(b.slug)));
 }
 
-/* Every 10 minutes the cron does at most one city that hasn't been searched for 20 hours, so the API sees a few calls
-   at a time. New products go live with a check due now; products that left the search stay until their schedule empties. */
-// the last city run, kept in KV for /__rtt/offers/health (Dec 7 2026: the first live run showed nothing in the database
-// and Worker logs are not visible from here)
+/* Every 10 minutes the cron searches up to PER_RUN cities that have not been searched for 20 hours, so all the weekend
+   cities are done within half an hour of a deploy and then once a day. New products go live with a check due now;
+   products that left the search stay until their schedule empties. Each city's last result is kept in KV
+   ("viator:status") for /__rtt/offers/health, since Worker logs are not visible to the agents.
+   DONE is versioned: raising it makes every city search again on the next runs (no manual KV clean-up). */
+const PER_RUN = 4, DONE = "viator:done2:";
 export async function viatorTick(env, cities, now = Date.now(), f = fetch) {
   const r = await viatorRun(env, cities, now, f);
-  if (r && !r.idle && env.RTT_ASSETS) await env.RTT_ASSETS.put("viator:last", JSON.stringify({ at: new Date(now).toISOString(), ...r }), { expirationTtl: 7 * 86400 });
+  if (r && r.cities && r.cities.length && env.RTT_ASSETS) {
+    const all = (await env.RTT_ASSETS.get("viator:status", "json").catch(() => null)) || {}, at = new Date(now).toISOString();
+    for (const c of r.cities) all[c.city] = c.error ? { at, error: c.error } : { at, found: c.found };
+    await env.RTT_ASSETS.put("viator:status", JSON.stringify(all), { expirationTtl: 7 * 86400 });
+  }
   return r;
 }
 async function viatorRun(env, cities, now, f) {
   if (!env || !env.VIATOR_API_KEY || !env.OFFERS_DB || !env.RTT_ASSETS) return null;
-  const kv = env.RTT_ASSETS, db = env.OFFERS_DB;
+  const kv = env.RTT_ASSETS, db = env.OFFERS_DB, out = [];
   for (const c of cities) {
-    const k = "viator:done:" + c.slug, at = +(await kv.get(k)) || 0;
+    if (out.length >= PER_RUN) break;
+    const k = DONE + c.slug, at = +(await kv.get(k)) || 0;
     if (now - at < 20 * 3600e3) continue;
     let rows = [];
-    // a failed search waits 30 minutes before the next try; a good one waits until tomorrow
-    try { rows = await viatorCity(env, c, f, kv); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); return { city: c.slug, error: String(e && e.message) }; }
+    // a failed search waits 30 minutes before the next try (and ends this run: the API may be down); a good one waits a day
+    try { rows = await viatorCity(env, c, f, kv); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); out.push({ city: c.slug, error: String(e && e.message) }); break; }
     const iso = new Date(now).toISOString().replace(/\.\d+Z$/, "Z");
     const st = [db.prepare("INSERT OR IGNORE INTO providers (id, name, aff_id) VALUES ('viator', 'Viator', 'P00336553')")];
     for (const r of rows) {
@@ -137,9 +145,9 @@ async function viatorRun(env, cities, now, f) {
         .bind(r.id, r.company, r.item, r.name, r.place, r.lat, r.lng, r.cell4, r.cell5, r.region, r.tz, r.city_path, r.kinds, r.duration, r.image, r.url, iso));
       st.push(db.prepare("INSERT OR IGNORE INTO offer_avail (offer_id, due_at) VALUES (?1, '1970-01-01T00:00:00Z')").bind(r.id));
     }
-    try { await db.batch(st); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); return { city: c.slug, error: "db " + String(e && e.message) }; }
+    try { await db.batch(st); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); out.push({ city: c.slug, error: "db " + String(e && e.message) }); break; }
     await kv.put(k, String(now), { expirationTtl: 3 * 86400 });
-    return { city: c.slug, found: rows.length };
+    out.push({ city: c.slug, found: rows.length });
   }
-  return { idle: true };
+  return out.length ? { cities: out } : { idle: true };
 }

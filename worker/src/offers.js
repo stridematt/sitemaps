@@ -282,6 +282,6 @@ export async function offersHealth(env, now = Date.now()) {
     db.prepare("SELECT id, status, last_ok, fails FROM providers").all(),
     db.prepare("SELECT offer_id, SUM(n) n FROM offer_clicks WHERE day >= ?1 GROUP BY offer_id ORDER BY n DESC LIMIT 10").bind(new Date(now - 7 * 864e5).toISOString().slice(0, 10)).all(),
   ]);
-  const viator = env.RTT_ASSETS ? await env.RTT_ASSETS.get("viator:last", "json").catch(() => null) : null;
+  const viator = env.RTT_ASSETS ? await env.RTT_ASSETS.get("viator:status", "json").catch(() => null) : null;
   return new Response(JSON.stringify({ viator, offers: st.results, stale: stale && stale.n, no_dates: none && none.n, providers: prov.results, runs: runs.results, top_clicks_7d: clicks.results }), { headers: { ...JH, "cache-control": "no-store" } });
 }
