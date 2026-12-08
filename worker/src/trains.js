@@ -2719,7 +2719,8 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 // affiliates are given. The script loads after the page (or on the first tap) and only our FareHarbor booking links
 // open in it; the referral tags ride in the link, so the commission is tracked as before. Until it loads, a link opens
 // FareHarbor in a new tab as it always did. Wider screens get FareHarbor's Lightframe. On a phone FareHarbor's Lightframe
-// replaces the page and its close button does not come back (tested Dec 7), so phones get our own full-screen sheet
+// replaces the page and its close button does not come back (tested Dec 7), so phones (and touch screens under 1100 px,
+// where FareHarbor does the same) get our own full-screen sheet
 // instead (Dec 7, Matt: "keep them on page"): the same booking link in a frame, a "Back to the ride" button (and the
 // phone's back gesture) that closes it, and a "New tab" link if the frame ever misbehaves. FareHarbor's booking pages
 // allow framing (no X-Frame-Options or frame-ancestors). A ride turns it on with "lightframe": true in its story.
@@ -2727,7 +2728,10 @@ var TR_LF = `<style id="rtt-lf-css">#rtt-fhm{position:fixed;inset:0;z-index:2147
 var SEL='a[href*="fareharbor.com/embeds/book/"]',started=0,ready=0,pending=null,ride=(document.querySelector("[data-tr-ride]")||{getAttribute:function(){return""}}).getAttribute("data-tr-ride");
 if(!document.querySelector(SEL))return;
 function from(a){return a.getAttribute("data-buy-go")||(a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link")}
-if(!matchMedia("(min-width:761px)").matches){var sh=null,fr=null,nt=null,open=0;
+// FareHarbor shows its Lightframe only on screens 1100 px and wider when the device has touch; on a touch screen narrower
+// than that (iPads, 761 to 1099 px) it replaces the whole page, so those get our sheet too (Dec 7 audit).
+var touch="ontouchstart"in window||navigator.maxTouchPoints>0,wide=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
+if(!matchMedia("(min-width:761px)").matches||(touch&&wide<1100)){var sh=null,fr=null,nt=null,open=0;
 function close(back){if(!open)return;open=0;sh.hidden=true;fr.src="about:blank";document.documentElement.style.overflow="";if(back!==false&&history.state&&history.state.rttFh)history.back()}
 function build(){sh=document.createElement("div");sh.id="rtt-fhm";sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-label","Book your tickets");sh.hidden=true;
 sh.innerHTML='<div class="rtt-fhm__bar"><button type="button" class="rtt-fhm__x" aria-label="Close booking and go back to the ride"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the ride</button><span class="rtt-fhm__lock">Secure booking by FareHarbor</span><a class="rtt-fhm__nt" target="_blank" rel="noopener">New tab</a></div><iframe class="rtt-fhm__f" title="Book tickets with FareHarbor" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
