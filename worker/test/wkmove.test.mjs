@@ -232,7 +232,8 @@ await t("no competition: the guide targets the season, the weekend page owns thi
   const title = (g.match(/<title>([^<]*)<\/title>/) || [])[1], d = (g.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
   assert.match(title, /^NYC Christmas Events 2026: \d+ Things to Do with Kids$/, title);
   assert.ok(!/weekend|today/i.test(title) && !/weekend|today/i.test(d), d);
-  assert.match(d, /^All \d+ Christmas events in New York City for 2026, \d+ of them free, researched by Matt and Kelsey/);
+  assert.match(d, /^All \d+ Christmas events in New York City for 2026(?:, \d+ (?:of them )?free)?(?:, researched by Matt and Kelsey)?[:.]/);
+  assert.ok(d.length <= 158 && !/[\u2013\u2014!]/.test(d), d);
   const wt = (wk.match(/<title>([^<]*)<\/title>/) || [])[1];
   assert.match(wt, /This Weekend/);
   // Dec 7 2026 (Houston): the head microdata and the WebPage schema name follow the season title too

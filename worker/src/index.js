@@ -8933,10 +8933,29 @@ function guideSeo(html) {
     const last = (c) => (c.cal.d || []).reduce((m, r) => { const e = r[3] && r[3] > r[0] ? r[3] : r[0]; return /^\d{4}-\d{2}-\d{2}$/.test(e || "") && e > m ? e : m; }, "");
     const up = A.cards.filter((c) => !c.past && (!last(c) || last(c) >= day)), n = up.length, fr = up.filter((c) => c.free).length, yr = day.slice(0, 4);
     const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, sh = S.short || city;
-    let tops = []; try { tops = mdTopPicks(html, day, 3).picks.map((x) => mdText(x[1])); } catch (e) { }
+    /* Dec 7 2026: flagship guides link their event pages with full addresses, which mdTopPicks didn't count, so every
+       moved guide's description lost its named picks (Houston, Chicago, NYC). Read them as site paths here only. */
+    let tops = []; try { tops = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 6).picks.map((x) => mdText(x[1])); } catch (e) { }
     const title = [`${sh} Christmas Events ${yr}: ${n} Things to Do with Kids`, `${sh} Christmas Events ${yr}: ${n} for Kids and Families`, `${sh} Christmas Events ${yr} for Kids and Families`].find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
-    const lead = `All ${n} Christmas events in ${city} for ${yr}${fr ? `, ${fr} of them free` : ""}, researched by Matt and Kelsey`;
-    const descs = [3, 2, 1, 0].map((k) => `${lead}${k ? `: ${tops.slice(0, k).join(", ")}` : ""}. Dates, prices and day plans for the whole season.`);
+    /* Dec 7 2026 (Matt: maximize CTR): named events are what searchers click, so the description takes the best-ranked
+       picks that fit in 158 characters, up to three, in rank order (a long name is skipped, never cut). It tries the
+       full lead and tail first, then a shorter tail, then a shorter lead, and keeps whichever names the most events. */
+    const leadL = `All ${n} Christmas events in ${city} for ${yr}${fr ? `, ${fr} of them free` : ""}, researched by Matt and Kelsey`;
+    const leadS = `All ${n} Christmas events in ${city} for ${yr}${fr ? `, ${fr} free` : ""}`;
+    const tailL = ". Dates, prices and day plans for the whole season.", tailS = ". Dates, prices and day plans.";
+    const and = (ps) => ps.length > 1 ? ps.slice(0, -1).join(", ") + " and " + ps[ps.length - 1] : ps[0];
+    const forms = [[leadL, tailL], [leadL, tailS], [leadS, tailL], [leadS, tailS]].map(([l, t]) => {
+      const dsc = (ps) => `${l}${ps.length ? `: ${and(ps)}` : ""}${t}`;
+      // every set of up to three from the top six: the most names that fit, then the best ranks, kept in rank order
+      let fit = [], rk = Infinity; const T = tops.slice(0, 6);
+      for (let a = 0; a < T.length; a++) for (let b = a; b < T.length; b++) for (let c = b; c < T.length; c++) {
+        const ix = [...new Set([a, b, c])], ps = ix.map((i) => T[i]), r = ix.reduce((m, i) => m + i, 0);
+        if (dsc(ps).length <= 158 && (ps.length > fit.length || (ps.length === fit.length && r < rk))) { fit = ps; rk = r; }
+      }
+      return { n: fit.length, d: dsc(fit) };
+    });
+    const best = forms.reduce((a, b) => (b.n > a.n ? b : a));
+    const descs = [best.d, `${leadL}${tailL}`];
     /* Dec 7 2026: the guide's WebPage schema name was the flagship build's title with build-day counts ("54 Events,
        13 Free" on Houston while the title said 41): it follows the season title now */
     const cu = String(mdCanon(html) || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
