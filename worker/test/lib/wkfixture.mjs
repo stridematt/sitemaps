@@ -50,12 +50,16 @@ export function commonChecks(assert, base, events, data) {
   // Dec 7 2026 (Search Console): the title names the city as people search it (seo, else short); a long name puts the
   // city first, then shortens the date, to keep the count, and stays within 60 characters
   const sh = (C.seo || C.short).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  assert.match(p, new RegExp(`<title>\\d+ (?:Christmas Events in ${sh}|${sh} Christmas Events) This Weekend \\(Dec 12(?: and|,) 13\\)</title>`));
-  assert.ok(p.match(/<title>([^<]*)<\/title>/)[1].length <= 60, "title within 60 characters");
+  // Dec 8 2026 (Matt): before the weekend the title says "Today & This Weekend", with the dates when they fit, else the count
+  const tl = ((p.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&");
+  assert.match(tl, new RegExp(`^(?:\\d+ )?(?:Christmas Events in ${sh}|${sh} Christmas Events) Today & This Weekend(?: \\(Dec 12, 13\\))?$`), "title: " + tl);
+  assert.ok(/^\d+ /.test(tl) || /\(Dec 12, 13\)$/.test(tl), "the title keeps the count or the dates: " + tl);
+  assert.ok(tl.length <= 60, "title at most 60 characters: " + tl);
+  assert.ok(tl.length <= 60, "title within 60 characters");
   assert.ok(p.includes(`Christmas events in ${C.seo || C.short} this weekend`), "the description names the city as people search it");
   if (C.demand) assert.ok(C.demand instanceof RegExp, "demand is a pattern");
   // Dec 7 2026 (Search Console): the weekend page's main heading has the title's count and dates
-  assert.match(p, new RegExp(`<h1 class="rtt-wk__h1">\\d+ Christmas Events in [^<]+ This Weekend \\(Dec 12 and 13\\)(?: and Today)?</h1>`));
+  assert.match(p, new RegExp(`<h1 class="rtt-wk__h1">\\d+ Christmas Events in [^<]+ Today and This Weekend \\(Dec 12 and 13\\)</h1>`));
   // Dec 7 2026 (Search Console): the season guide's title names the city as people search it for the season
   // (guideName, e.g. DFW, else seo, else short), keeps its count and stays within 60 characters
   { const g = M.guideSeo(cityPage(base, events)), gt = (g.match(/<title>([^<]*)<\/title>/) || [])[1] || "";

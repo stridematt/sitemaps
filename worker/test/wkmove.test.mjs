@@ -88,13 +88,13 @@ await t("canonical, og:url and the page's @id are the new address; no noindex", 
   assert.ok(!/noindex/.test(wk.slice(0, wk.indexOf("</head>"))));
 });
 await t("search title and description lead with this weekend, its dates and count", () => {
-  const title = (wk.match(/<title>([^<]*)<\/title>/) || [])[1];
-  assert.equal(title, "7 Christmas Events in NYC This Weekend (Dec 12 and 13)");
+  const title = ((wk.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&");
+  assert.equal(title, "7 NYC Christmas Events Today & This Weekend (Dec 12, 13)");   // Dec 8 2026 (Matt): today and this weekend
   assert.ok(title.length <= 60);
   const d = (wk.match(/<meta name="description" content="([^"]*)"/) || [])[1];
   assert.match(d, /^7 Christmas events in NYC this weekend, Dec 12 and 13, 3 free, like /);
   assert.ok(d.length <= 160);
-  assert.match(wk, /<h1 class="rtt-wk__h1">\d+ Christmas Events in New York City This Weekend \(Dec 12 and 13\) and Today<\/h1>/);   // Dec 7 2026: the count and dates, like the title
+  assert.match(wk, /<h1 class="rtt-wk__h1">\d+ Christmas Events in New York City Today and This Weekend \(Dec 12 and 13\)<\/h1>/);   // Dec 7 2026: the count and dates, like the title
 });
 await t("breadcrumb: hub > state > city > This weekend, on the page and in the schema", () => {
   assert.match(wk, /<nav class="rtt-wk__bc"[^>]*><a href="\/christmas-events-for-kids">Christmas Events for Kids<\/a><span aria-hidden="true">\/<\/span><a href="\/christmas-events\/new-york">New York<\/a><span aria-hidden="true">\/<\/span><a href="\/new-york-events\/new-york-city\/best-christmas-activities">New York City<\/a><span aria-hidden="true">\/<\/span><span>This weekend<\/span><\/nav>/);
