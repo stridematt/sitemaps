@@ -11313,7 +11313,7 @@ function noBotAnalytics(res) {
   if (typeof HTMLRewriter === "undefined" || !res || !(res.headers.get("content-type") || "").includes("text/html")) return res;
   let fh = false, fhJs = false;
   return new HTMLRewriter().on("head", { element(el) { el.prepend(NO_BOT_GA + AFF_NOGATE, { html: true }); } })
-    .on("a[href]", { element(el) { if (isAffLink(el.getAttribute("href"), el.getAttribute("rel"))) { el.setAttribute("data-ke-skip", ""); el.setAttribute("data-no-rbo", ""); } } })
+    .on("a[href]", { element(el) { if (isAffLink(el.getAttribute("href"), el.getAttribute("rel"))) { if (!el.hasAttribute("data-ke-skip")) el.setAttribute("data-ke-skip", ""); if (!el.hasAttribute("data-no-rbo")) el.setAttribute("data-no-rbo", ""); } } })
     // Dec 8 2026 (Matt: FareHarbor links open in a new tab, tracked as fareharbor_paid_click): every FareHarbor booking link
     // gets the referral tags, target=_blank, rel sponsored noopener, data-ke-skip (no email pop-up) and data-no-rbo (no
     // outbound "Boarding pass" pop-up from rtt-site-v1.js, Dec 8: it opened instead of FareHarbor), and a page with one

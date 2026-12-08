@@ -82,7 +82,7 @@ const mf = new Miniflare({
 
 // Dec 7 2026: every page the Worker works on starts its <head> with the one-line no-analytics-for-automated-browsers
 // script (noBotAnalytics). getRaw sees it; get() hands the other tests the page without it, as before.
-const NOBOT = /<script id="rtt-nobot">[^<]*<\/script>/;
+const NOBOT = /<script id="rtt-nobot">[^<]*<\/script>(<script id="rtt-aff-nogate">[^<]*<\/script>)?/;
 const getRaw = (p, init) => mf.dispatchFetch(SITE + p, init);
 const get = async (p, init) => { const r = await getRaw(p, init); if ([101, 204, 205, 304].includes(r.status) || !(r.headers.get('content-type') || '').includes('text/html')) return r; const t = await r.text(); return new Response(t.replace(NOBOT, ''), { status: r.status, headers: r.headers }); };
 const head = (html) => html.slice(0, html.indexOf('</head>'));
