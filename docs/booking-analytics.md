@@ -42,11 +42,18 @@ stored under `<page>:bot`. Compare the plain rows with GA4's `booking_open`.
 
 ## GA4 setup (Admin > Custom definitions)
 
-Already registered (event scope): `lightframe` (Booking window), `placement`, `city`, `method`, `page_type`, and the
-metric `seconds_open`. To report on the new parameters, register these event-scoped custom dimensions: `surface`,
-`offer_id`, `partner`, `slot_time`, `item_name`; and custom metrics: `fh_pages`, `list_position`. Parameters sent before
-a dimension is registered don't show in reports. Mark `booking_open` as a key event if bookings should count as
-conversions.
+Registered (event scope): `lightframe` (Booking window), `placement`, `city`, `method`, `page_type`, and since Dec 7
+2026 `surface` (Booking surface), `offer_id` (Booking offer id), `partner` (Booking partner), `slot_time` (Booking slot
+time), `item_name` (Booking experience name). Metrics: `seconds_open`, and since Dec 7 `fh_pages` (Booking FareHarbor
+pages) and `list_position` (Booking card position). GA4 is signed in as matthewccecil@gmail.com (`authuser=1` in Matt's
+Chrome on Dec 7). Still to do once `booking_open` has fired: Admin > Events, star it to make it a key event (GA4 only
+lists events it has seen).
+
+## Rate limit (Cloudflare)
+
+The zone's rate limiting rule "Site scrape limit" allows 60 requests a minute per visitor. A weekend page loads about
+60 `/rtt/s/` files on a first visit, so on Dec 7 `/rtt/s/` and `/rtt/live-thumb/` were added to the rule's exclusions
+(with `/api/`, `/s/`, `/__indexnow/`, `.txt` and `/sitemap.xml`). A new path that a page loads many times needs the same.
 
 ## Check it
 
