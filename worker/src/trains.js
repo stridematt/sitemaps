@@ -2451,6 +2451,29 @@ function live(d){var box=d.querySelector("[data-tr-live-lazy]");if(!box||box.get
 [].forEach.call(R.querySelectorAll("details.rtt-rp__acc"),function(d){d.addEventListener("toggle",function(){if(!d.open)return;var k=d.getAttribute("data-acc");if(k==="live")live(d);ad(d);if(!d.getAttribute("data-seen")){d.setAttribute("data-seen","1");try{window.gtag&&gtag("event","ride_section_open",{section:k})}catch(e){}}})});
 if(location.hash){var t=document.getElementById(location.hash.slice(1));var d=t&&t.closest("details.rtt-rp__acc");if(d)d.open=true}
 })();</script>`.replace("__LIVEFN__", TR_LIVE_JS.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "").replace(/\)\(\);\s*$/, ")")); }
+// Dec 7 2026 (Matt): Google auto ads are excluded from /christmas-train-rides/ in AdSense (their small in-page units
+// sat 2,300 to 5,500px down and were about 35% viewable). Ride pages get the in-feed unit 8923300643 instead, in up to
+// three spots between sections, where readers are:
+//   1. after the day and time picker, before "The ride at a glance" (the first thing below the ticket action)
+//   2. after "The ride at a glance", before the story notes
+//   3. after "The closest Christmas train", before "Make a day of it"
+// Never between the ticket box and the picker, so nothing sits between a family and the Get tickets button.
+// Each slot is filled only when it comes within 600px of the screen (lazy), which keeps viewability high and the
+// page light. Pass holders and the museum kids view never get one (rttAdGate / noAds), same as the drop-down ads.
+var TR_INFEED_JS = `<script id="rtt-rp-infeed-js">(function(){var R=document.querySelector(".rtt-wk[data-tr-ride]");if(!R)return;
+function noAds(){try{if(window.rttNoAds||document.documentElement.classList.contains("rtt-adfree")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}
+if(noAds())return;
+var C="${TR_AD.client}",S="${TR_AD.slot}",K="${TR_AD.layout}";
+function lib(){if(document.querySelector('script[src*="adsbygoogle.js"]'))return;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+C;document.head.appendChild(s)}
+var spots=[[R.querySelector("#tr-pick"),"after"],[R.querySelector(".rtt-gl"),"after"],[R.querySelector(".rtt-rpmt"),"after"]];
+var boxes=[];spots.forEach(function(p,n){var el=p[0];if(!el||!el.parentNode)return;var w=document.createElement("div");w.className="rtt-rp__feed";w.setAttribute("data-feed",String(n+1));w.innerHTML='<span class="rtt-rp__adl">Advertisement</span>';el.parentNode.insertBefore(w,el.nextSibling);boxes.push(w)});
+if(!boxes.length)return;
+function fill(w){if(w.getAttribute("data-on"))return;w.setAttribute("data-on","1");var i=document.createElement("ins");i.className="adsbygoogle";i.style.display="block";i.setAttribute("data-ad-format","fluid");i.setAttribute("data-ad-layout-key",K);i.setAttribute("data-ad-client",C);i.setAttribute("data-ad-slot",S);w.appendChild(i);lib();try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}try{window.gtag&&gtag("event","ride_feed_ad",{spot:w.getAttribute("data-feed")})}catch(e){}}
+function go(){if(!("IntersectionObserver"in window)){boxes.forEach(fill);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}})},{rootMargin:"600px 0px"});boxes.forEach(function(b){io.observe(b)})}
+(window.rttAdGate||function(f){f()})(go)})();</script>`;
+// styles: its own class (rtt-rp__feed), so the drop-down ads' cap of two (.rtt-rp__ad) is not used up; room above and
+// below between sections; a slot not yet near the screen has no height, and one Google leaves unfilled is hidden
+var TR_INFEED_CSS = `<style id="rtt-rp-infeed-css">.rtt-rp__feed{margin:28px auto;max-width:780px;min-height:120px}.rtt-rp__feed:not([data-on]){height:0;min-height:0;margin:0 auto;overflow:hidden}.rtt-rp__feed:has(ins[data-ad-status="unfilled"]){display:none!important}html.rtt-adfree .rtt-rp__feed,html.rtt-kids-mode .rtt-rp__feed{display:none!important}.rtt-rp__feed .rtt-rp__adl{display:block;margin:0 0 6px;text-align:center;font:700 10.5px/1.6 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6f675e}</style>`;
 var TR_RP_CSS = `<style id="rtt-rp-css">
 /* anchors land below the sticky Christmas Live bar, the promo bar and the jump bar (about 150px on a phone) */
 .rtt-post [id],.rtt-ag [id],.rtt-mt [id]{scroll-margin-top:160px}
@@ -3077,7 +3100,7 @@ ${sisHtml}${trRideMetros(t, T, day)}${trPolarWatchRead(t)}
 ${trDayOutHtml(t, T, out, day)}
 ${near.length ? trAcc("near", "rtt-rp__nearsec", "tr-near", sameState ? `More Christmas trains in ${trEsc(sn)}` : `More Christmas trains near ${trEsc(t.town || sn)}`, trEsc(trClip(near.map(([x]) => trShortName(x)).join(", "), 90)), `<ul class="rtt-rp__near" role="list">${near.map(([x, d]) => trNearCard(x, day, d, x.st !== t.st, t)).join("")}</ul>`) : ""}
 ${trAcc("live", "rtt-rp__livesec", "tr-live", "Watch Christmas live around the world", trEsc(trLivePeek(t, sn)), `<div class="rtt-tr__live" data-tr-live-lazy></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a>`, "", `<span class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</span>`)}
-${trAcc("qa", "rtt-wk__qa rtt-rp__qas", "tr-qa", "Quick answers", `${trPlural(faq.length, "question")} families ask about ${trEsc(nmB)}`, `<div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div>`)}${trAccJs()}
+${trAcc("qa", "rtt-wk__qa rtt-rp__qas", "tr-qa", "Quick answers", `${trPlural(faq.length, "question")} families ask about ${trEsc(nmB)}`, `<div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div>`)}${trAccJs()}${TR_INFEED_CSS}${TR_INFEED_JS}
 ${order.length > 2 && prev && next && prev !== t ? `<nav class="rtt-wk__nx" aria-label="More ${trEsc(sn)} Christmas trains"><a href="${trEsc(prev.page)}" rel="prev"><small>← ${trEsc(prev.town || sn)}</small><b>${trEsc(trShortName(prev))}</b></a><a href="${trEsc(next.page)}" rel="next"><small>${trEsc(next.town || sn)} →</small><b>${trEsc(trShortName(next))}</b></a></nav>` : ""}<nav class="rtt-rp__more" aria-label="Keep exploring"><p class="rtt-rp__eb">Keep exploring</p><div class="rtt-rp__mgrid"><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trGuideUrl(t.state)}"><small>${trEsc(sn)} guide</small><span>${trEsc(trV(t, "ke1", [`See all ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${sn}`, `Compare ${trShortName(t)} with every ${sn} Christmas train`, `${sn}: ${trPlural((T.byState.get(t.state) || []).length, "holiday train")} side by side`]))}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trWkUrl(t.state)}"><small>Plan the weekend</small><span>${trEsc(trV(t, "ke2", [`${sn} Christmas trains running today and this weekend`, `What runs near ${t.town || sn} this Saturday and Sunday`, `This weekend's ${sn} train times, sold-out days included`]))}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a></div>
 ${trNextUp()}</nav></div></div>${off ? "" : trGate(t)}${off ? "" : trStickyBar(t, day, st)}${off ? "" : trShareMeta(t, own)}${!off && t.fhdn && own && own.lightframe ? TR_LF : ""}`;
   const ev = trEvent(t, day, url);
