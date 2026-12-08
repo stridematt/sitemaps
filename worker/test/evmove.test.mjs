@@ -74,7 +74,7 @@ await t("Wollman Rink: a card on the NYC guide right after the Rockefeller rink,
   assert.ok(o.includes(`href="${VIATOR.replace(/&/g, "&amp;")}" target="_blank" rel="sponsored nofollow noopener" data-partner="viator"`));
   assert.ok(o.includes(`href="${SITE}${G}/wollman-rink-ice-skating-in-central-park"`), "the card's name links its own page");
   const ld = JSON.parse(o.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]), ev = ld["@graph"].find((x) => x.alternateName === E.name);
-  assert.ok(ev && ev.startDate === "2026-10-28" && ev.endDate === "2027-03-16" && ev.offers.url === VIATOR && ev.offers.lowPrice === "12");
+  assert.ok(ev && ev.startDate === "2026-10-28" && ev.endDate === "2027-03-16" && ev.offers.url === VIATOR && ev.offers.lowPrice === "28" && ev.offers.highPrice === "40");
   assert.ok(o.includes('id="rtt-vt-css"'));
   assert.equal(extraCards(o, G), o, "added once");
   assert.equal(extraCards(guide, "/california-events/los-angeles/best-christmas-activities"), guide, "only on its own guide");
@@ -104,6 +104,7 @@ await t("Wollman Rink: written as Kelsey and Matt, from their own night, with Ma
   assert.deepEqual(g[0].author.map((a) => a.name), ["Kelsey Cecil", "Matt Cecil"]);
   assert.ok(P.body.includes('href="https://waiver.smartwaiver.com/w/cnw1l2xmcba9ntyt2593mc/web/"') && P.body.includes("There is no re-entry") && P.body.includes("Artists' Gate") && P.body.includes("Melba's on the Overlook") && P.body.includes("7:30 pm") && P.body.includes("started at $28") && P.body.includes("check in together"));
   assert.ok(P.body.includes("Book an igloo with friends") && P.body.includes('data-instgrm-permalink="https://www.instagram.com/p/DgdFRDlJN77/') && P.body.includes('src="/rtt/img/extra/wollman-rink-night.webp"') && P.img.wide.url.endsWith("/rtt/img/extra/wollman-rink-night.webp") && P.body.includes("Photo: Viator"));
+  assert.ok(!P.body.includes("Prices by day") && !P.body.includes("$16") && P.body.includes("Adults $40; kids 4 to 12 and seniors $28") && P.body.includes('data-instgrm-permalink="https://www.instagram.com/p/DgsaPSjl84U/') && (P.body.match(/instagram\.com\/embed\.js/g) || []).length === 1);
   assert.ok(P.body.indexOf("Our night at Wollman Rink") < P.body.indexOf("Buy tickets before you go") && P.body.indexOf("Buy tickets before you go") < P.body.indexOf("Planning your visit"));
 });
 await t("Wollman Rink photo: served from R2 at /rtt/img/extra/..., 404 when it is not there", async () => {

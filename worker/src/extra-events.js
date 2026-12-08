@@ -24,18 +24,17 @@ export const EXTRA_EVENTS = [{
   where: "Wollman Rink, Central Park, New York, NY (enter at 59th Street and Sixth Avenue)",
   mapQ: "Wollman Rink, Central Park, New York, NY",
   lat: 40.7678, lng: -73.9746,
-  cost: "Adults $16 off-peak, $28 peak and $40 prime days; kids 4 to 12 and seniors $12; 3 and under free; skate rental $12",
-  prices: [["Adults (13 to 64)", "$16", "$28", "$40"], ["Kids (4 to 12), with 1 free non-skating chaperone", "$12", "$12", "$12"], ["Kids 3 and under", "Free", "Free", "Free"], ["Seniors (65 and up)", "$12", "$12", "$12"], ["Skate rental", "$12", "$12", "$12"]],
+  cost: "Adults $40; kids 4 to 12 and seniors $28; kids 3 and under free (on Viator, Dec 8 2026)",
   ages: "All ages; kids under 16 skate with an adult 21 or older",
   host: { name: "Wollman Rink NYC", url: "https://wollmanrinknyc.com/plan/" },
   checked: "2026-12-08",
   viator: "https://www.viator.com/tours/New-York-City/Central-Park-Ice-Skating-Ticket-at-Wollman-Rink-NYC/d687-5603772P1?pid=P00336553&mcid=42383&medium=link",
-  lowPrice: 12, highPrice: 40,
+  lowPrice: 28, highPrice: 40,   // Viator's prices (Matt, Dec 8): adults $40, kids and seniors $28
   // Dec 8 2026: Matt's Viator banner, exactly as he gave it (partner dashboard code)
   banner: '<div data-id=viator-banner data-partner-id=P00336553 data-url="https://www.viator.com/" data-banner-width=728 data-banner-height=90 data-banner-language=en data-banner-selection=banner1  ></div>\n<script async src="https://partners.vtrcdn.com/static/scripts/banners/banners.js"></script>',
   intro: [
     "Wollman Rink sits at the southeast corner of Central Park, with the Midtown towers rising over the trees, and it stays open every day from October 28 through March 16, long after the Rockefeller tree comes down.",
-    "Prices follow the calendar. Adults pay $16 on off-peak days, $28 on peak days and $40 on prime days such as December 5, 24, 25 and 30, while kids 4 to 12 are $12 any day and one non-skating chaperone gets in free with each child. Skates rent for $12, and skate aids for kids 12 and under who are under 4 feet tall are $25.",
+    "Kids 3 and under skate free, and each child ticket comes with one non-skating adult chaperone, so a parent can watch from the rail.",
   ],
   tip: "Buy your tickets online and sign the waiver before you go, so you skip both lines, and leave home at least an hour early. Then save time after skating for a walk through Central Park on the well-lit paths.",
   /* Dec 8 2026: Matt and Kelsey's own night at Wollman, in Matt's words to us (a date night for the two of them; Matt is
@@ -69,6 +68,7 @@ export const EXTRA_EVENTS = [{
     more: "https://wollmanrinknyc.com/host-your-event/#igloos",
     insta: "https://www.instagram.com/p/DgdFRDlJN77/",
   },
+  movies: { text: "Wollman hosts free holiday movie nights on a big inflatable screen at the rink: The Nightmare Before Christmas on Thursday, December 10 and The Polar Express on Thursday, December 17, both at 5 pm.", insta: "https://www.instagram.com/p/DgsaPSjl84U/" },
   waiver: "https://waiver.smartwaiver.com/w/cnw1l2xmcba9ntyt2593mc/web/",
   // Dec 8 2026: Matt and Kelsey's own advice for before you go, getting there, the ice cuts and food (Matt, Dec 8)
   prep: [
@@ -86,10 +86,9 @@ export const EXTRA_EVENTS = [{
     ["Bus: M1, M2, M3, M4", "Downtown buses stop on 5th Avenue at 61st Street, a short walk from Scholars' Gate. Uptown, they run a block away on Madison Avenue."],
   ],
   cuts: [["Monday and Tuesday", "11:30 am, 2:30 pm, 5:30 pm"], ["Wednesday and Thursday", "11:30 am, 2:30 pm, 6 pm"], ["Friday", "11:30 am, 2:30 pm, 6 pm, 8 pm"], ["Saturday and Sunday", "11:30 am, 1:30 pm, 3:30 pm, 5:30 pm, 7:30 pm"]],
-  addons: [["Skate aid rental (4 feet tall and under; buy inside or on the patio)", "$25"], ["Skate sharpening (clubhouse shop: Monday, Tuesday and Friday 9 am to 5 pm, Saturday and Sunday 8:30 am to 6 pm)", "$20"], ["Locker (clubhouse terminals)", "$8"], ["WRAP: admission, skates and cocoa with a physical IDNYC or NY Public Library card plus a valid ID (walk-up only, any day during public skating)", "$16"], ["Community Days: free for the community served that day; other tickets at peak prices", "Free"]],
+  addons: [["Skate aid rental (4 feet tall and under; buy inside or on the patio)", "$25"], ["Skate sharpening (clubhouse shop: Monday, Tuesday and Friday 9 am to 5 pm, Saturday and Sunday 8:30 am to 6 pm)", "$20"], ["Locker (clubhouse terminals)", "$8"]],
   food: "Melba's on the Overlook, Harlem's Melba's up above the rink, serves southern fried chicken, eggnog waffles and comfort food with real Harlem hospitality. The oxtails are amazing, and so are the dry rub wings. We would recommend making a reservation before you go.",
   extras: [
-    ["Free movie nights", "The Nightmare Before Christmas on Thursday, December 10 and The Polar Express on Thursday, December 17, both at 5 pm on the rink's big inflatable screen."],
     ["Food", "The Café on site has hot food, grab and go snacks, vegan choices, coffee and kids' favorites. Outside food and drinks are not allowed."],
     ["Bags and strollers", "Strollers are fine. Bags are discouraged and none are allowed on the ice, so use a locker for $8. Tickets are final."],
   ],
@@ -97,8 +96,8 @@ export const EXTRA_EVENTS = [{
     ["Is Wollman Rink good for a date night?", "We think it is the best Christmas date night in New York. We went just the two of us, skated as long as we liked under the rink lights, then walked through the lit paths of Central Park afterward. Buy tickets online first, because the walk-up lines are huge."],
     ["Do you need to buy Wollman Rink tickets in advance?", "We would. If you show up without tickets, the lines are huge. You can buy online before you go, and the rink's box office also sells tickets on site."],
     ["When is Wollman Rink open for the 2026 to 2027 season?", "Every day from Wednesday, October 28, 2026 through Tuesday, March 16, 2027. Monday and Tuesday 10 am to 2:30 pm, Wednesday and Thursday 10 am to 9 pm, Friday and Saturday 9 am to 10 pm, and Sunday 9 am to 9 pm."],
-    ["How much does skating at Wollman Rink cost?", "Adults are $16 on off-peak days, $28 on peak days and $40 on prime days. Kids 4 to 12 and seniors are $12 any day, kids 3 and under are free, and skate rental is $12. All prices include tax."],
-    ["Is Wollman Rink open on Christmas Eve and Christmas Day?", "Yes. December 24 and 25 are prime days on the rink's calendar, so adult tickets are $40 and kids 4 to 12 are $12."],
+    ["How much does skating at Wollman Rink cost?", "On Viator, adult tickets are $40 and kids 4 to 12 and seniors are $28. Kids 3 and under skate free, and each child ticket includes one non-skating adult chaperone."],
+    ["Is Wollman Rink open on Christmas Eve and Christmas Day?", "Yes, it is open every day of the season, Christmas Eve and Christmas Day included. They are busy days, so buy tickets before you go."],
     ["Can a parent watch without skating?", "Yes. Each child ticket includes one non-skating chaperone age 21 or older at no charge, and kids under 16 need an adult 21 or older with them."],
     ["How do you get to Wollman Rink?", "Walk in at Artists' Gate, where 6th Avenue meets Central Park South, the closest entrance. The F and M stop at 57 St on 6th Avenue, two blocks south, and the N, R and W stop at 5 Av/59 St by Scholars' Gate. The M5 and M7 buses stop at Central Park South and 6th Avenue."],
     ["Do you have to sign a waiver at Wollman Rink?", "Yes, everyone signs one, skating or not. Sign it online before you arrive so you don't wait in another line."],
@@ -199,7 +198,7 @@ export function extraByPath(path) { const p = String(path || "").replace(/\/+$/,
 export function extraPageParts(E) {
   const url = SITE + extraUrl(E), guideUrl = SITE + E.guide;
   const title = "Wollman Rink Ice Skating: Our Date Night Tips and Tickets";
-  const desc = "Our date night at Wollman Rink in Central Park: buy tickets before you go, skate as long as you like, then walk the park. Hours and prices through March 16.";
+  const desc = "Our date night at Wollman Rink in Central Park: buy tickets before you go, skate as long as you like, then walk the park. Hours, tips and tickets.";
   const h1 = "Ice Skating at Wollman Rink in Central Park: Our Date Night Guide";
   const crumbs = [["Christmas Events for Kids", SITE + "/christmas-events-for-kids"], ["New York", SITE + "/christmas-events/new-york"], ["New York City", guideUrl], [E.short, url]];
   const rel = E.related.map(([p, n, s]) => `<li><a href="${esc(p)}">${esc(n)}</a><span>${esc(s)}</span></li>`).join("")
@@ -225,15 +224,16 @@ ${E.img ? `<figure class="rtt-xev__fig"><img src="${EXTRA_IMG_PATH}${E.img.key}"
 <div><dt>Ages</dt><dd>${esc(E.ages)}</dd></div>
 </dl></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-hours"><h2 id="xev-h-hours">Skating hours</h2><table class="rtt-xev__t"><tbody>${E.hours.map((h) => `<tr><th scope="row">${esc(h[0])}</th><td>${esc(h[1])}</td></tr>`).join("")}</tbody></table><p class="rtt-xev__sm">The ice closes for short resurfacing breaks during the day.</p></section>
-<section class="rtt-xev__s" aria-labelledby="xev-h-prices"><h2 id="xev-h-prices">Prices by day</h2><p>${esc(E.intro[1])}</p><div class="rtt-xev__tw"><table class="rtt-xev__t rtt-xev__t--p"><thead><tr><th scope="col">Ticket</th><th scope="col">Off-peak</th><th scope="col">Peak</th><th scope="col">Prime</th></tr></thead><tbody>${E.prices.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table></div><p class="rtt-xev__sm">All prices include tax. The rink's calendar marks each day as off-peak, peak or prime.</p></section>
-${E.igloo ? `<section class="rtt-xev__s" aria-labelledby="xev-h-igloo"><h2 id="xev-h-igloo">Book an igloo with friends</h2><p>${esc(E.igloo.ours)} ${esc(E.igloo.facts)}</p><p><a class="rtt-xev__go rtt-xev__go--alt" href="${esc(E.igloo.book)}" target="_blank" rel="noopener">Book an igloo at Wollman Rink<span class="rtt-sr"> (opens in a new tab)</span></a> <a href="${esc(E.igloo.more)}" target="_blank" rel="noopener">Igloo details<span class="rtt-sr"> (opens in a new tab)</span></a></p><div class="rtt-xev__ig"><blockquote class="instagram-media" data-instgrm-permalink="${esc(E.igloo.insta)}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:1px auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px)"><a href="${esc(E.igloo.insta)}" target="_blank" rel="noopener">See this post on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script></div></section>` : ""}
+${E.igloo ? `<section class="rtt-xev__s" aria-labelledby="xev-h-igloo"><h2 id="xev-h-igloo">Book an igloo with friends</h2><p>${esc(E.igloo.ours)} ${esc(E.igloo.facts)}</p><p><a class="rtt-xev__go rtt-xev__go--alt" href="${esc(E.igloo.book)}" target="_blank" rel="noopener">Book an igloo at Wollman Rink<span class="rtt-sr"> (opens in a new tab)</span></a> <a href="${esc(E.igloo.more)}" target="_blank" rel="noopener">Igloo details<span class="rtt-sr"> (opens in a new tab)</span></a></p><div class="rtt-xev__ig"><blockquote class="instagram-media" data-instgrm-permalink="${esc(E.igloo.insta)}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:1px auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px)"><a href="${esc(E.igloo.insta)}" target="_blank" rel="noopener">See this post on Instagram</a></blockquote></div></section>` : ""}
+${E.movies ? `<section class="rtt-xev__s" aria-labelledby="xev-h-movies"><h2 id="xev-h-movies">Free holiday movie nights</h2><p>${esc(E.movies.text)}</p><div class="rtt-xev__ig"><blockquote class="instagram-media" data-instgrm-permalink="${esc(E.movies.insta)}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:1px auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px)"><a href="${esc(E.movies.insta)}" target="_blank" rel="noopener">See this post on Instagram</a></blockquote></div></section>` : ""}
 <section class="rtt-xev__s" aria-labelledby="xev-h-addons"><h2 id="xev-h-addons">Add-ons and special tickets</h2><table class="rtt-xev__t"><tbody>${E.addons.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-eat"><h2 id="xev-h-eat">Where to eat: Melba's on the Overlook</h2><p>${esc(E.food)}</p></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-good"><h2 id="xev-h-good">Good to know</h2><ul class="rtt-xev__l">${E.extras.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}<li><b>Our tip:</b> ${esc(E.tip)}</li></ul></section>
 <aside class="rtt-xev__vb" aria-label="Viator">${E.banner || ""}</aside>
 <section class="rtt-xev__s" aria-labelledby="xev-h-faq"><h2 id="xev-h-faq">Questions people ask us</h2>${E.faq.map(([q, a]) => `<details class="rtt-xev__f"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-more"><h2 id="xev-h-more">More Christmas in New York City</h2><ul class="rtt-xev__m">${rel}</ul></section>
-<p class="rtt-xev__ck">We checked the dates, hours and prices on the host's own site, <a href="${esc(E.host.url)}" target="_blank" rel="noopener">${esc(E.host.name)}</a>, on <time datetime="${E.checked}">${longDate(E.checked)}</time>. Hosts change details, so check before you go.</p>
+<p class="rtt-xev__ck">We checked the dates and hours on the host's own site, <a href="${esc(E.host.url)}" target="_blank" rel="noopener">${esc(E.host.name)}</a>, on <time datetime="${E.checked}">${longDate(E.checked)}</time>. Hosts change details, so check before you go.</p>
+${E.igloo || E.movies ? '<script async src="https://www.instagram.com/embed.js"></script>' : ""}
 </article></div>`;
   const imgUrl = E.img ? SITE + EXTRA_IMG_PATH + E.img.key : "";
   const ev = { ...extraEventLd(E, guideUrl), "@id": url + "#event", url, mainEntityOfPage: url, ...(imgUrl ? { image: [imgUrl] } : {}) };
