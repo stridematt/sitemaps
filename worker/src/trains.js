@@ -1,4 +1,5 @@
 import { FHDN_RIDES, fhdnLink } from "./fhdn.js";
+import { MUSEUM_XMAS } from "./museum-xmas.js";
 import { getGlobe, liveFor } from "./livelink.js";
 import { XN_Z3 } from "./hubsearch.js";
 import { BK_TRACK } from "./bktrack.js";
@@ -1474,6 +1475,100 @@ function trGuideRideAcc(html, T, day) {
   });
   return n ? trBuyAssets(out.replace("</head>", TR_RA_CSS + "</head>")) : html;
 }
+/* ---------- museum pages of railroads whose Christmas train books instantly (Dec 8 2026, Matt) ---------- */
+// For each page in MUSEUM_XMAS (src/museum-xmas.js), during the season: a search title, description and H1 written
+// from the page's Search Console queries; the opener (the post's lede) rewritten about the Christmas train, with its
+// dates from the ride data, and the old lede kept as the next paragraph; right under it a Book instantly card for each
+// Christmas train; a sticky bar, once that card has scrolled away, that books the main train by name; and the two
+// "Rally Takes the Train" book sections (the look-inside flipbook and "Bring Rally along") taken out.
+// Returns null when the page is not one of these or nothing on it could be placed, so the page goes out as it was.
+function trMuseumXmas(html, path, T) {
+  const M = MUSEUM_XMAS[path]; if (!M || !html.includes('class="rtt-post__lede"')) return null;
+  const res = (id) => { const t0 = T.byId.get(id); return t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; };
+  const all = [...new Set(M.rides.map(res).filter(Boolean))].filter((t) => t.status !== "cancelled" && t.status !== "postponed");
+  const live = all.filter((t) => trDayState(t, trLocal(t.tz).day) !== "ended");
+  if (!live.length) return null;
+  const day = trLocal(live[0].tz).day, Y = String(TR_YEAR), fill = (x) => x.replace(/\{year\}/g, Y);
+  const town = (t) => String(t.town || "").split(" to ")[0];
+  const nm = (t) => trShortName(t).replace(/^Magical /, "");
+  const main = live.find((t) => trBk(t)) || live[0];
+  const nextOf = (t) => { const d = trLocal(t.tz).day, n = trNextRun(t, d); return n && t.exact ? (n === d ? "today" : trDateLong(n).replace(/^[A-Za-z]+, /, "")) : ""; };
+  const when = (t) => { const sp = trSpan(t), n = nextOf(t); return `${sp ? `${sp}${/\d{4}$/.test(sp) ? "" : `, ${Y}`}` : Y}${n ? `, next train ${n}` : ""}`; };
+  // the opener: the researched lead, then when each train runs, then where to book
+  const dates = live.length === 1 ? `It runs ${when(main)}.` : `${live.map((t) => `${nm(t)}${town(t) && live.some((x) => town(x) !== town(t)) ? ` from ${town(t)}` : ""}: ${when(t)}`).join("; ")}.`;
+  const nBk = live.filter((t) => trBk(t)).length;
+  const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly right here on Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? ` Every ${Y} train is sold out; get an email when ${Number(Y) + 1} tickets go on sale.` : "";
+  const opener = `${M.lead} ${dates}${book}`;
+  let out = html;
+  // the opener replaces the lede; the old lede stays as the next paragraph
+  let placed = false;
+  out = out.replace(/<p class="rtt-post__lede">([\s\S]*?)<\/p>/, (m, old) => { placed = true; return `<p class="rtt-post__lede rtt-mx__lede">${trEsc(opener)}</p>${trMuseumXmasCard(live, main, Y)}<p class="rtt-mx__was">${old}</p>`; });
+  if (!placed) return null;
+  // H1, title, description
+  out = out.replace(/(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/, (m, a, z) => `${a}${trEsc(fill(M.h1))}${z}`);
+  const title = M.titles.map(fill).find((x) => x.length <= 60);
+  const d0 = `${M.lead} ${live.length === 1 ? `${when(main).replace(/, next train .*/, "")}.` : `${trSpan(main) || Y}.`} Book instantly on Rally Takes the Train.`;
+  const desc = [d0, `${M.lead} Book instantly on Rally Takes the Train.`, M.lead].find((x) => x.length <= 158) || trClip(M.lead, 158);
+  out = trSetMeta(out, { title: title || (/<title>([\s\S]*?)<\/title>/.exec(out) || [])[1] || "", desc });
+  // the book sections: the look-inside flipbook (with its styles) and "Bring Rally along", and its line in the contents
+  try { out = trKidsNoBook(out); } catch (e) { }
+  { const i = out.indexOf('<section class="rtt-mp-sec rtt-mp-rally'); if (i >= 0) { const e = trBlock(out, i, "section"); if (e) out = out.slice(0, e[0]) + out.slice(e[1]); } }
+  out = out.replace(/<li><a href="#rally">[\s\S]*?<\/a><\/li>/, "");
+  // the sticky bar: the main train by name, once the card has scrolled away
+  if (trBk(main)) out = out.replace(/<\/body>/, () => trMuseumSticky(main) + "</body>");
+  return trBuyAssets(out.replace("</head>", () => TR_MX_CSS + "</head>"));
+}
+function trMuseumXmasCard(live, main, Y) {
+  const card = (t) => {
+    const d = trLocal(t.tz).day, s = trCmpState(t, d), nx = trUnEnt(trCmpNext(t, d).replace(/<small>[\s\S]*$/, "")), fp = trFromPrice(t);
+    const line = [nx && !/^Ended/.test(nx) ? (/^(?:Through|Starts) /.test(nx) ? nx : `Next: ${nx}`) : "", t.free ? "Free" : fp ? `from ${trMoney(fp)}` : "", s[2] === "few" || s[2] === "sold" ? `<b class="is-${s[2]}">${trEsc(s[1])}</b>` : ""].filter(Boolean).join(" · ");
+    const go = trBookOrAlert(t, d, "museum_card", "rtt-bi--lg");
+    return `<li class="rtt-mx__c${trBk(t) ? " is-bk" : ""}"><p class="rtt-mx__n"><a href="${trEsc(t.page)}">${trEsc(trShortName(t).replace(/^Magical /, ""))}</a></p><p class="rtt-mx__w">${trEsc(String(t.town || "").split(" to ")[0])}${t.licensed ? " · Licensed Polar Express" : ""}</p>${line ? `<p class="rtt-mx__l">${line}</p>` : ""}<div class="rtt-mx__go">${go || `<a class="rtt-mx__more rtt-mx__more--main" href="${trEsc(t.page)}">${trEsc(trShortName(t).replace(/^Magical /, ""))} dates and tickets</a>`}${go ? `<a class="rtt-mx__more" href="${trEsc(t.page)}">${trEsc(trShortName(t).replace(/^Magical /, ""))} dates and times<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ""}</div></li>`;
+  };
+  return `<section class="rtt-mx" id="christmas-train" aria-labelledby="rtt-mx-h"><p class="rtt-mx__k">Christmas ${Y}${trBk(main) ? " · Book instantly on Rally Takes the Train" : ""}</p><h2 class="rtt-mx__h" id="rtt-mx-h">${live.length === 1 ? `Book ${trEsc(trShortName(main).replace(/^Magical /, ""))}` : "Book their Christmas trains"}</h2><ul class="rtt-mx__list" role="list">${live.map(card).join("")}</ul><p class="rtt-mx__aff">Tickets are sold by the railroad through FareHarbor. Rally may earn a commission, at no cost to you.</p></section>`;
+}
+function trMuseumSticky(t) {
+  const n = trShortName(t).replace(/^Magical /, ""), d = trLocal(t.tz).day, nx = trNextRun(t, d), fp = trFromPrice(t);
+  const sub = [t.exact && nx ? `Next: ${nx === d ? "today" : trDateShort(nx)}` : trSpan(t), t.free ? "Free" : fp ? `from ${trMoney(fp)}` : ""].filter(Boolean).join(" · ");
+  return `<div class="rtt-mxs" id="rtt-mxs" hidden><div class="rtt-mxs__in" role="region" aria-label="Book ${trEsc(n)}"><div class="rtt-mxs__t"><b>${trEsc(n)}</b>${sub ? `<span>${trEsc(sub)}</span>` : ""}</div><a class="rtt-bi rtt-bi--lg rtt-mxs__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-buy-go="museum_sticky" data-ride="${trEsc(t.id)}" data-name="${trEsc(n)}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="rtt-tr-sr"> for ${trEsc(n)}</span></a><button type="button" class="rtt-mxs__x" aria-label="Hide the booking bar">&times;</button></div></div>
+<script id="rtt-mxs-js">(function(){var b=document.getElementById("rtt-mxs"),c=document.getElementById("christmas-train");if(!b||!c||!("IntersectionObserver" in window))return;var off=false;try{off=sessionStorage.getItem("rtt-mxs-off")==="1"}catch(e){}if(off)return;var shown=false,seen=false;
+function set(v){if(v===shown)return;shown=v;b.hidden=!v;document.documentElement.classList.toggle("rtt-mxs-on",v);if(v&&!seen){seen=true;try{window.gtag&&gtag("event","museum_sticky_shown",{ride:"${trEsc(t.id)}"})}catch(e){}}}
+new IntersectionObserver(function(es){es.forEach(function(e){set(!e.isIntersecting&&e.boundingClientRect.top<0)})}).observe(c);
+b.querySelector(".rtt-mxs__x").addEventListener("click",function(){set(false);try{sessionStorage.setItem("rtt-mxs-off","1")}catch(e){}try{window.gtag&&gtag("event","museum_sticky_close",{ride:"${trEsc(t.id)}"})}catch(e){}off=true;b.remove();document.documentElement.classList.remove("rtt-mxs-on")});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#rtt-mxs a.rtt-bi"))set(false)},true)})();</script>`;
+}
+var TR_MX_CSS = `<style id="rtt-mx-css">
+.rtt-mx{margin:18px 0 26px;padding:20px 18px 14px;border-radius:20px;background:#fbf3e6;border:2px solid #f2c14e}
+.rtt-post .rtt-mx .rtt-mx__k{margin:0 0 4px!important;font:800 12px/1.4 "Nunito",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#b4441a!important}
+.rtt-post .rtt-mx h2.rtt-mx__h{margin:0 0 12px!important;font:600 clamp(22px,4vw,28px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622!important}
+.rtt-mx__list{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.rtt-mx__c{display:flex;flex-direction:column;gap:2px;margin:0!important;padding:16px!important;border-radius:16px;background:#fff;border:1px solid #eadfcf}.rtt-mx__c::before{content:none!important}
+.rtt-mx__c.is-bk{border:2px solid #f2c14e}
+.rtt-post .rtt-mx .rtt-mx__n{margin:0!important;font:800 18px/1.3 "Nunito",sans-serif!important}.rtt-post .rtt-mx .rtt-mx__n a{color:#2b2622!important;text-decoration:none!important}
+.rtt-post .rtt-mx .rtt-mx__w{margin:0!important;font:600 13.5px/1.4 "Nunito",sans-serif!important;color:#6b5d52!important}
+.rtt-post .rtt-mx .rtt-mx__l{margin:4px 0 0!important;font:700 14.5px/1.45 "Nunito",sans-serif!important;color:#4a423c!important}.rtt-mx__l b.is-few,.rtt-mx__l b.is-sold{color:#a3171f}
+.rtt-mx__go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.rtt-mx__go a.rtt-bi,.rtt-mx__go button.rtt-so{flex:1 1 auto}
+.rtt-post .rtt-mx a.rtt-mx__more{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;background:#fff;border:2px solid #2b2622;font:800 14.5px/1.25 "Nunito",sans-serif!important;color:#2b2622!important;text-decoration:none!important;text-align:center}
+.rtt-post .rtt-mx a.rtt-mx__more:hover{background:#2b2622;color:#fff!important}.rtt-post .rtt-mx a.rtt-mx__more:focus-visible{outline:3px solid #172235;outline-offset:3px}
+.rtt-post .rtt-mx a.rtt-mx__more--main{background:#172235;border-color:#172235;color:#fff!important}
+.rtt-post .rtt-mx .rtt-mx__aff{margin:10px 2px 0!important;font:500 12px/1.4 "Nunito",sans-serif!important;color:#6b625b!important}
+.rtt-post p.rtt-mx__was{margin-top:0}
+@media (max-width:620px){.rtt-mx{margin-left:-4px;margin-right:-4px;padding:18px 14px 12px}.rtt-mx__go a.rtt-bi,.rtt-mx__go button.rtt-so{width:100%}.rtt-post .rtt-mx a.rtt-mx__more{width:100%;justify-content:center}}
+.rtt-mxs{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));pointer-events:none}
+.rtt-mxs[hidden]{display:none}
+.rtt-mxs__in{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto;padding:10px 10px 10px 18px;border-radius:999px;background:#172235;color:#fbf5ea;box-shadow:0 10px 30px rgba(11,18,32,.35)}
+.rtt-mxs__t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;font:500 12.5px/1.35 "Nunito",sans-serif}
+.rtt-mxs__t b{font:800 15.5px/1.3 "Nunito",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtt-mxs__t span{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtt-mxs a.rtt-mxs__go{flex:none;margin:0!important}
+.rtt-mxs__x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fbf5ea;font:400 26px/1 system-ui,sans-serif;cursor:pointer}
+.rtt-mxs__x:focus-visible{outline:3px solid #f2c14e;outline-offset:1px}
+html.rtt-mxs-on .rpl-bar,html.rtt-mxs-on .rtt-sb{display:none!important}
+body:has(#fareharbor-lightframe.fareharbor-is-showing) .rtt-mxs{display:none!important}
+@media (max-width:560px){.rtt-mxs{padding:8px 8px max(8px,env(safe-area-inset-bottom))}.rtt-mxs__in{border-radius:18px;padding:10px 6px 10px 14px;gap:8px}.rtt-mxs__t b{font-size:14.5px}.rtt-mxs a.rtt-mxs__go{padding:0 14px!important;font-size:14px!important}}
+@media (prefers-reduced-motion:no-preference){.rtt-mxs:not([hidden]) .rtt-mxs__in{animation:rtt-mxs-in .25s ease-out}@keyframes rtt-mxs-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}}
+</style>`;
 // the ticket row's styles, click count and FareHarbor overlay, once, on any page that has a ticket row
 function trBuyAssets(html) {
   if (!html || !(html.includes("data-buy-go") || html.includes("data-tr-alert"))) return html;
@@ -5427,7 +5522,7 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (isMu) { out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); kind = out ? "museum" : ""; }
+      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
@@ -5540,3 +5635,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
+export { trMuseumXmas };

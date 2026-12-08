@@ -56935,7 +56935,7 @@
    "museum_verified": true,
    "name": "Santa's North Pole Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/south-carolina-cotton-museum-bishopville",
+   "museum": "/museums/south-carolina-railroad-museum-winnsboro",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-day-v2-1-1280.jpg",
@@ -57294,7 +57294,7 @@
    "museum_verified": true,
    "name": "Santa's Twilight Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/south-carolina-cotton-museum-bishopville",
+   "museum": "/museums/south-carolina-railroad-museum-winnsboro",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-twilight-v2-2-1280.jpg",
@@ -90968,7 +90968,7 @@
    "museum_guide": "/museums/train-museums-south-carolina",
    "museums": [
     [
-     "/museums/south-carolina-cotton-museum-bishopville",
+     "/museums/south-carolina-railroad-museum-winnsboro",
      "South Carolina Railroad Museum"
     ]
    ],
