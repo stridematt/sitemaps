@@ -1,0 +1,68 @@
+{
+ "city": "Atlanta",
+ "path": "/georgia-events/atlanta/best-christmas-activities",
+ "cc": "US",
+ "region": "GA",
+ "tz": "America/New_York",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 34.25, "ne_lng": -83.85, "sw_lat": 33.4, "sw_lng": -84.9 },
+   "listings": 419,
+   "christmas": 41,
+   "note": "First checked our own rally-offers database: Prestige Helicopters holiday lights tours (20 and 45 minutes), Stone Mountain Christmas and the North Pole Experience (three tickets), Bitelines Yappy Holidays Doggie Crawl, Petite Violette Murdered to the Dickens and Walnut Creek Alpaca Ranch Christmas on the Farm were already live with Dec 12 and 13 dates; the Barnsley Resort holiday listings (Adairsville) sit outside the weekend box. Marketplace scan (built-in browser, hello@): 419 listings, 41 with holiday or winter words. Added here: 5 with open December dates (bookability and price-preview checked on fareharbor.com).",
+   "left_out": [
+    { "item": "sandyspringsga:587224", "name": "Skate Tickets: Half-Hour Sessions During Sparkle Sandy Springs", "why": "one evening (Dec 8), no open dates left" },
+    { "item": "winterlanternfestival-lawrenceville:553564", "name": "Winter Lantern Festival, Lawrenceville", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "lanierboatcharter:195626", "name": "Holiday Cheer Sunset Cruise", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "lanierboatcharter:509667", "name": "Holiday Boat Light Parade spectator passes", "why": "sold out, no open dates" },
+    { "item": "petiteviolette:500631", "name": "Die Hard Candy Christmas", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "controllergamelounge:419083", "name": "Breakfast with Santa (Loganville)", "why": "Nov 23 only, past" },
+    { "item": "various", "name": "night bus, electric car, helicopter Ultimate Tour, attraction tickets, pub crawl, wine tasting, fall festival", "why": "matched holiday, winter or lights words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "sandyspringsga", "item": 503922, "operator": "City of Sandy Springs",
+   "lat": 33.924406, "lng": -84.381095, "kinds": "show", "basis": "person", "low": 15,
+   "image": "SMYTneRX6goP2759BvEQ",
+   "en": { "name": "Holiday Skating at Skate City Springs", "place": "City Springs, Sandy Springs", "price": "$18 adults, $15 kids",
+     "blurb": "An hour on the ice to holiday music, with skate rental, hot cocoa and Skate Helpers for first timers. Open most December days, weekends included.",
+     "duration": "1 hour", "ages": "Ages 2 and up" }
+  },
+  {
+   "company": "happyguide", "item": 659292, "operator": "The American Tour Company",
+   "lat": 33.95274, "lng": -84.54962, "kinds": "history walk", "basis": "person", "low": 10,
+   "image": "y6INemVS5bwpWoiNVsGQ",
+   "en": { "name": "Marietta Ghosts of Christmas Past Tour", "place": "Marietta Square, Marietta", "price": "$20 adults, $10 kids",
+     "blurb": "An evening walking tour of Marietta's old streets with Christmas ghost stories and local legends. Better for older kids who like a spooky story.",
+     "duration": "", "ages": "" }
+  },
+  {
+   "company": "atlantafoodwalks", "item": 698033, "operator": "Unexpected Atlanta Tours",
+   "lat": 33.749393, "lng": -84.403884, "kinds": "food craft", "basis": "person", "low": 45,
+   "image": "JEOWTeWDSfOOV9y5WLHW",
+   "en": { "name": "Holiday Southern Cooking Class: Snowman Biscuits", "place": "Atlanta", "price": "$45 a person",
+     "blurb": "A 90-minute holiday cooking class: snowman biscuits, pimento cheese and sweet tea, with Atlanta food stories along the way.",
+     "duration": "90 minutes", "ages": "" }
+  },
+  {
+   "company": "stonemountainpark-aramark", "item": 754517, "operator": "Stone Mountain Park",
+   "lat": 33.80521, "lng": -84.145145, "kinds": "lights show", "basis": "person", "low": 36.99,
+   "image": "oIwGmifSTqTneiyWD5Qk",
+   "en": { "name": "Kids' Early New Year's Eve at Stone Mountain", "place": "Stone Mountain Park, Stone Mountain", "price": "$39.99 adults, $36.99 kids",
+     "blurb": "December 31 at Stone Mountain Park with the holiday lights, snowfall and fireworks at 9 pm, early enough for kids to see the new year in.",
+     "duration": "", "ages": "All ages" }
+  },
+  {
+   "company": "petiteviolette", "item": 500621, "operator": "Petite Violette Restaurant",
+   "lat": 33.843497, "lng": -84.315339, "kinds": "show food", "basis": "person", "low": 81,
+   "image": "IF609wn5TfCIDIj4Bdhm",
+   "en": { "name": "Boar's Head Feast with the Capitol City Opera Company", "place": "Petite Violette, Atlanta", "price": "$81 a person, fees included",
+     "blurb": "A four-course holiday dinner with madrigal singers from the Capitol City Opera Company, December 21 and 22. A good one for a date night.",
+     "duration": "3 hours", "ages": "" }
+  }
+ ]
+}
