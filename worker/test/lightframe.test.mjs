@@ -215,6 +215,7 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     assert.ok(ah.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/am-tunnel-og.jpg"'));
     assert.ok(/"@id":"[^"]+#photo-am-dome"/.test(ah), "photos used in the post are credited in the structured data too");
     assert.ok(ah.includes('family=Archivo'), "the band's display face");
+    assert.ok(/\.rtt-mh--band \.rtt-mh__tb\{[^}]*text-align:center/.test(ah), "band title block centered");
     assert.ok(!/ 3000w/.test(ah), "srcset never claims more than is served");
     const an = TR.trMuseumNextStop(ah, ap, T); assert.ok(an && an.includes('class="rtt-nx2"'), "next-stop box on the page");
     const r = await TR.trMuseumPhoto("/rtt/img/museum/am-dome-800.webp", req, null, {}); assert.equal(r.status, 302, "post photos are on the same route"); }
