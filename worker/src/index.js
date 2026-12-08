@@ -1807,9 +1807,21 @@ __name(escapeXml, "escapeXml");
    is healed exactly like the old one (same counts key), so the hub counts carry on unchanged. ---- */
 var MOVES = { at: 0, gone: new Set(), to: new Map(), from: new Map() };
 var MOVES_TTL = 300000;
+// Dec 8 2026 (QA): a new copy of the Worker set MOVES.at before its first load finished, so a second request arriving
+// during that load got the empty map and the moved weekend pages answered Squarespace's 404 (seen on NYC, San Jose and
+// Winston-Salem). Requests now wait for a load in flight whenever the map is still empty, and a failed first load is
+// retried on the next request.
+var MOVES_P = null;
 async function loadMoves(env) {
-  if (!env || !env.EVENTS_DB || Date.now() - MOVES.at < MOVES_TTL) return MOVES;
+  if (!env || !env.EVENTS_DB) return MOVES;
+  if (MOVES_P) return MOVES.to.size ? MOVES : MOVES_P;
+  if (Date.now() - MOVES.at < MOVES_TTL) return MOVES;
   MOVES.at = Date.now();
+  MOVES_P = loadMoves1(env).finally(() => { MOVES_P = null; });
+  return MOVES_P;
+}
+__name(loadMoves, "loadMoves");
+async function loadMoves1(env) {
   try {
     // Dec 6 2026: one shared copy in KV for every copy of the Worker (src/dbcache.js), refreshed every 2.5 minutes. Each
     // copy asking every 5 minutes was about 83,000 calls and 380 million rows read a day.
@@ -1824,10 +1836,10 @@ async function loadMoves(env) {
     const gone = new Set((g.results || []).map((r) => r.path)), to = new Map(), from = new Map();
     for (const r of m.results || []) if (r.old !== r.new && !gone.has(r.new)) { to.set(r.old, r.new); from.set(r.new, r.old); }
     MOVES = { at: MOVES.at, gone, to, from };
-  } catch (e) { console.log("moves", e && e.message); }
+  } catch (e) { console.log("moves", e && e.message); if (!MOVES.to.size) MOVES.at = 0; }
   return MOVES;
 }
-__name(loadMoves, "loadMoves");
+__name(loadMoves1, "loadMoves1");
 /* Dec 7 2026 (Matt): a city's today-and-this-weekend page moves with its city into the new link architecture, so it
    can rank: /christmas-events/new-york-ny/this-weekend -> /new-york-events/new-york-city/best-christmas-activities/this-weekend.
    The old address answers 301 (its #today and other anchors carry over in the browser), every link on the site points
