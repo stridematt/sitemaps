@@ -78,3 +78,19 @@ after deploy (`await wkCheck("/christmas-events/houston-tx", "/texas-events/hous
 phone booking test, and the Search Console check a week after launch.
 
 PRs: this one.
+
+**7. Squarespace post SEO fields** (Dec 7, Matt: same format as Chicago, written for clicks). The guide post
+(collection `6b10f8fbec1a5e1ad80012bb`, item `6b10f9975a16f731608f1618`) already used Chicago's pattern with Dec 3
+counts. Changed with `GET` then `PUT /api/content/blogs/<collection>/text-posts/<item>` from the admin origin; the old
+item is backed up in that browser's localStorage as `rtt-seo-backup-20261207-houston`.
+
+| Field | Old | New |
+|---|---|---|
+| SEO title | Christmas Events in Houston 2026: 54 Events, 13 Free | Christmas Events in Houston 2026: 41 Events for Kids |
+| SEO description | 54 Christmas events in Houston for 2026, fact-checked Dec 3: Zoo Lights, the Hermann Park train and The Polar Express in Galveston. 13 are free. | 41 Christmas events in Houston for 2026, fact-checked Dec 7: Zoo Lights, real snow at the Children’s Museum, Galaxy Lights and The Polar Express train. |
+
+"for Kids" instead of "13 Free": the Worker's live count on Dec 7 was 5 free of 41 upcoming, too few to lead with.
+Social image, URL, noindex setting and excerpt unchanged. Note: on the live page `guideSeo` replaces the `<title>` and
+meta description with its own season wording ("Houston Christmas Events 2026: 41 Things to Do with Kids"), so these
+stored fields show where the Worker doesn't rewrite (Squarespace's own lists and feeds, and the fallback if the Worker
+is bypassed).
