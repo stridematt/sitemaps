@@ -152,6 +152,9 @@ The repo is laid out so agents on different cities or features touch different l
 - FareHarbor's booking pages can be framed; Booking.com's can't. FareHarbor's own Lightframe takes over the page on
   phones: we use our own sheet there.
 - `mdOutdoor` alone calls a "Carol Sing in Times Square" indoor; check names for square, park, plaza, pier, rink, lights.
+- Cloudflare's rate limit ("Site scrape limit", 60 requests a minute per visitor) counts every path it doesn't exclude.
+  Page files (`/rtt/s/`, `/rtt/live-thumb/`) are excluded since Dec 7; a new path loaded many times per page needs the same
+  ([booking-analytics.md](booking-analytics.md)).
 - The batch pipeline was only in one session's workspace until Dec 7: it's in `tools/flagship/` now. Keep new tooling
   in the repo, not only in a workspace.
 
