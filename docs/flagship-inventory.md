@@ -3,7 +3,7 @@
 Written by `node tools/docs/build_inventory.mjs` from `worker/src/flagship-pages.js`, `worker/src/wk-cities/`,
 `worker/src/bookahead.js` (`BA_ALIAS`) and `tools/offers/cities/`. Do not edit by hand; rerun it in the PR that adds a city.
 
-**112 flagship guides** (EXT_PAGES), **2 moved this-weekend pages**, **2 international language pairs**, **35 cities with a recorded FareHarbor scan**.
+**112 flagship guides** (EXT_PAGES), **3 moved this-weekend pages**, **2 international language pairs**, **35 cities with a recorded FareHarbor scan**.
 
 Columns: the guide path; its this-weekend page (moved pages only, see docs/weekend-page-playbook.md); its other-language guide
 (international pairs, see docs/city-flagship-playbook.md section 14); its FareHarbor scan file (tools/offers/cities/) with offers kept.
@@ -28,7 +28,7 @@ Columns: the guide path; its this-weekend page (moved pages only, see docs/weeke
 | `/new-york-events/new-york-city/best-christmas-activities` | `/new-york-events/new-york-city/best-christmas-activities/this-weekend` (NYC) |  |  |
 | `/california-events/los-angeles/best-christmas-activities` |  |  |  |
 | `/illinois-events/chicago/best-christmas-activities` | `/illinois-events/chicago/best-christmas-activities/this-weekend` (Chicago) |  | chicago.json, 4 kept (2026-12-07: 601 listings, 39 hits) |
-| `/texas-events/houston/best-christmas-activities` |  |  |  |
+| `/texas-events/houston/best-christmas-activities` | `/texas-events/houston/best-christmas-activities/this-weekend` (Houston) |  |  |
 | `/texas-events/san-antonio/best-christmas-activities` |  |  |  |
 | `/texas-events/austin/best-christmas-activities` |  |  |  |
 | `/texas-events/dallas/best-christmas-activities` |  |  |  |

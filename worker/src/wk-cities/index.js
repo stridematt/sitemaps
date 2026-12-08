@@ -3,9 +3,11 @@
 // each in alphabetical order. Agents working on different cities touch different lines, so their PRs merge cleanly; if
 // two cities land next to each other, keep both lines.
 import chicagoIl from "./chicago-il.js";
+import houstonTx from "./houston-tx.js";
 import newYorkNy from "./new-york-ny.js";
 
 export const WK_CITIES = [
   chicagoIl,
+  houstonTx,
   newYorkNy,
 ];
