@@ -11,7 +11,9 @@ import { geohash } from "./offers.js";
 
 const API = "https://api.viator.com/partner";
 export const VIATOR_CAMPAIGN = "rally";
-const TERMS = ["christmas", "holiday lights", "santa"];
+// Dec 7 2026: the first city (Salt Lake City) found one tour with three terms, so the search is wider; the title filter
+// below still keeps only Christmas and holiday tours
+const TERMS = ["christmas", "holiday", "christmas lights", "lights tour", "santa", "winter", "festive", "nutcracker"];
 // a product counts as Christmas only when its own title says so
 export const XMAS_RE = /christmas|xmas|holiday|santa|nutcracker|festive|winter ?wonderland|yuletide|noel|navidad|carol|light(s)? (tour|display|show|cruise|trolley|ride)|lights tour|polar express|gingerbread|grinch|reindeer|north pole|sleigh/i;
 const SKIP_RE = /halloween|thanksgiving|new year'?s eve|pub crawl|bar crawl|booze|brewery|wine tasting|ghost|haunted|lgbt|bachelorette|adults only|21\+/i;
@@ -85,7 +87,7 @@ export async function viatorCity(env, c, f = fetch, kv = env.RTT_ASSETS) {
   const today = new Date().toISOString().slice(0, 10), to = new Date(Date.now() + 40 * 864e5).toISOString().slice(0, 10);
   const seen = new Map();
   for (const term of TERMS) {
-    const j = await vPost(env, "/search/freetext", { searchTerm: term, productFiltering: { destination: dest, dateRange: { from: today, to } }, searchTypes: [{ searchType: "PRODUCTS", pagination: { start: 1, count: 30 } }], currency: "USD" }, f);
+    const j = await vPost(env, "/search/freetext", { searchTerm: term, productFiltering: { destination: dest, dateRange: { from: today, to } }, searchTypes: [{ searchType: "PRODUCTS", pagination: { start: 1, count: 50 } }], currency: "USD" }, f);
     for (const p of (j.products && j.products.results) || []) {
       if (!p.productCode || !p.productUrl || seen.has(p.productCode)) continue;
       if (!XMAS_RE.test(p.title || "") || SKIP_RE.test(p.title || "")) continue;
