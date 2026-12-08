@@ -85,7 +85,7 @@ export async function viatorCity(env, c, f = fetch, kv = env.RTT_ASSETS) {
   const today = new Date().toISOString().slice(0, 10), to = new Date(Date.now() + 40 * 864e5).toISOString().slice(0, 10);
   const seen = new Map();
   for (const term of TERMS) {
-    const j = await vPost(env, "/search/freetext", { searchTerm: term, productFiltering: { destination: dest, dateRange: { from: today, to } }, productSorting: { sort: "TRAVELER_RATING", order: "DESCENDING" }, searchTypes: [{ searchType: "PRODUCTS", pagination: { start: 1, count: 30 } }], currency: "USD" }, f);
+    const j = await vPost(env, "/search/freetext", { searchTerm: term, productFiltering: { destination: dest, dateRange: { from: today, to } }, searchTypes: [{ searchType: "PRODUCTS", pagination: { start: 1, count: 30 } }], currency: "USD" }, f);
     for (const p of (j.products && j.products.results) || []) {
       if (!p.productCode || !p.productUrl || seen.has(p.productCode)) continue;
       if (!XMAS_RE.test(p.title || "") || SKIP_RE.test(p.title || "")) continue;
@@ -124,8 +124,8 @@ async function viatorRun(env, cities, now, f) {
     const k = "viator:done:" + c.slug, at = +(await kv.get(k)) || 0;
     if (now - at < 20 * 3600e3) continue;
     let rows = [];
-    // a failed search waits two hours before the next try; a good one waits until tomorrow
-    try { rows = await viatorCity(env, c, f, kv); } catch (e) { await kv.put(k, String(now - 18 * 3600e3), { expirationTtl: 3 * 86400 }); return { city: c.slug, error: String(e && e.message) }; }
+    // a failed search waits 30 minutes before the next try; a good one waits until tomorrow
+    try { rows = await viatorCity(env, c, f, kv); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); return { city: c.slug, error: String(e && e.message) }; }
     const iso = new Date(now).toISOString().replace(/\.\d+Z$/, "Z");
     const st = [db.prepare("INSERT OR IGNORE INTO providers (id, name, aff_id) VALUES ('viator', 'Viator', 'P00336553')")];
     for (const r of rows) {
@@ -135,7 +135,7 @@ async function viatorRun(env, cities, now, f) {
         .bind(r.id, r.company, r.item, r.name, r.place, r.lat, r.lng, r.cell4, r.cell5, r.region, r.tz, r.city_path, r.kinds, r.duration, r.image, r.url, iso));
       st.push(db.prepare("INSERT OR IGNORE INTO offer_avail (offer_id, due_at) VALUES (?1, '1970-01-01T00:00:00Z')").bind(r.id));
     }
-    try { await db.batch(st); } catch (e) { await kv.put(k, String(now - 18 * 3600e3), { expirationTtl: 3 * 86400 }); return { city: c.slug, error: "db " + String(e && e.message) }; }
+    try { await db.batch(st); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); return { city: c.slug, error: "db " + String(e && e.message) }; }
     await kv.put(k, String(now), { expirationTtl: 3 * 86400 });
     return { city: c.slug, found: rows.length };
   }
