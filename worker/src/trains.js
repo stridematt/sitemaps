@@ -1666,6 +1666,132 @@ function trMuseumTrains(html, path, T) {
 }
 // clicks on the details buttons (card and bar), once each
 var TR_MX_TRACK = `<script id="rtt-mx-track">(function(){if(window.__rttMx)return;window.__rttMx=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-mx-go]");if(!a)return;try{window.gtag&&gtag("event","museum_train_click",{ride:a.getAttribute("data-ride")||"",from:a.getAttribute("data-mx-go"),link_url:a.href})}catch(x){}},true)})();</script>`;
+// Dec 8 2026 (Matt: "redesign this section ... more modern, and less AI slop on the museum pages", model page Adirondack
+// Railroad). The museum's "at a glance" facts and its contact card are stored in each Squarespace post; the Worker
+// redraws them from the same facts and links, with nothing added or reworded: the glance as a railroad timetable (the
+// three facts families decide on first in a strip, the rest in ruled rows, seasonal events as tags, the checked date as
+// an inspection stamp) and the contact card as a ticket (address up top, Directions first, a tear line, then phone,
+// email, website and socials). Email links keep Cloudflare's protection markup as it is. On for the pages in
+// TR_MPX_ON while it is reviewed; any page whose panel does not read cleanly is left as it is.
+var TR_MPX_ON = new Set(["/museums/adirondack-railroad-utica-new-york"]);
+function trMpxBlock(html, start) {
+  // the <div ...> at start through its matching </div>
+  const re = /<div\b|<\/div>/g; re.lastIndex = start; let depth = 0, m;
+  while ((m = re.exec(html))) { depth += m[0] === "</div>" ? -1 : 1; if (!depth) return [start, re.lastIndex]; }
+  return null;
+}
+function trMuseumPanel(html, path) {
+  if (!TR_MPX_ON.has(path) || !html || html.includes('class="rtt-mpx"')) return null;
+  const i = html.indexOf('<div class="rtt-mp-panel">'); if (i < 0) return null;
+  const blk = trMpxBlock(html, i); if (!blk) return null;
+  const P = html.slice(blk[0], blk[1]);
+  const txt = (h) => String(h || "").replace(/<span class="rtt-sr">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const title = txt((P.match(/<p class="rtt-route-facts__k">([\s\S]*?)<\/p>/) || [])[1]);
+  const dl = (P.match(/<dl>([\s\S]*?)<\/dl>/) || [])[1]; if (!dl || !title) return null;
+  const rows = [...dl.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map((m) => [txt(m[1]), m[2].trim()]);
+  if (rows.length < 3) return null;
+  const checked = (P.match(/<p class="rtt-mp-checked">([\s\S]*?)<\/p>/) || [])[1] || "";
+  const ci = P.indexOf('<div class="rtt-mp-contact"'), cb = ci >= 0 ? trMpxBlock(P, ci) : null;
+  const C = cb ? P.slice(cb[0], cb[1]) : "";
+  const items = {}; for (const m of C.matchAll(/<li><span>([\s\S]*?)<\/span>(<a\b[\s\S]*?<\/a>)<\/li>/g)) items[txt(m[1]).toLowerCase()] = m[2];
+  const follow = txt((C.match(/<p class="rtt-mu-k rtt-mp-k2">([\s\S]*?)<\/p>/) || [])[1]);
+  const socs = [...C.matchAll(/<a class="rtt-mp-soc rtt-mp-soc--(\w+)"([^>]*)>([\s\S]*?)<\/a>/g)];
+  const href = (a) => ((a || "").match(/href="([^"]*)"/) || [])[1] || "";
+  const name = title.replace(/ at a glance$/i, "");
+  const E = trEsc;
+  // the timetable: Admission, Plan for and Best ages first, in a strip; Seasonal events as tags
+  const KEY = ["Admission", "Plan for", "Best ages"], byL = new Map(rows);
+  const key = KEY.filter((k) => byL.has(k));
+  const tags = (v) => { const t = txt(v); if (!/,/.test(t) || /;/.test(t)) return v; return `<ul class="rtt-mpx__tags" role="list">${t.split(/,\s*/).map((x) => `<li>${E(x)}</li>`).join("")}</ul>`; };
+  const rest = rows.filter(([l]) => !key.includes(l));
+  const glance = `<section class="rtt-mpx__tt" aria-labelledby="rtt-mpx-h"><h2 class="rtt-mpx__h" id="rtt-mpx-h">${E(name)} <span>at a glance</span></h2>`
+    + (key.length ? `<dl class="rtt-mpx__key">${key.map((k) => `<div><dt>${E(k)}</dt><dd>${byL.get(k)}</dd></div>`).join("")}</dl>` : "")
+    + `<dl class="rtt-mpx__rows">${rest.map(([l, v]) => `<div><dt>${E(l)}</dt><dd>${/^seasonal events$/i.test(l) ? tags(v) : v}</dd></div>`).join("")}</dl>`
+    + (checked ? `<p class="rtt-mpx__stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${checked}</span></p>` : "")
+    + `</section>`;
+  if (!C) return null;
+  // the ticket
+  const addr = items.address, phone = items.phone, email = items.email, web = items.website;
+  const atxt = txt(addr), comma = atxt.indexOf(", ");
+  const a1 = comma > 0 ? atxt.slice(0, comma) : atxt, a2 = comma > 0 ? atxt.slice(comma + 2) : "";
+  const ico = {
+    dir: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s6.8-5.9 6.8-11.6a6.8 6.8 0 1 0-13.6 0c0 5.7 6.8 11.6 6.8 11.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    call: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 16.6v2.8a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-5.9-5.9 19.5 19.5 0 0 1-3-8.5A2 2 0 0 1 3.9 1.8h2.8a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.4 2.1L7.8 9.4a15.6 15.6 0 0 0 5.9 5.9l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.9 2.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>',
+    web: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>',
+  };
+  const ext = (h) => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : "";
+  const sr = (h) => /^https?:/.test(h) ? '<span class="rtt-sr"> (opens in a new tab)</span>' : "";
+  const act = (h, i, lab, main) => h ? `<a class="rtt-mpx__act${main ? " rtt-mpx__act--main" : ""}" href="${E(h)}"${ext(h)}>${ico[i]}<span>${lab}</span>${sr(h)}</a>` : "";
+  const emailH = href(email);
+  const acts = [act(href(addr), "dir", "Directions", true), act(href(phone), "call", "Call"), act(emailH, "mail", "Email"), act(href(web), "web", "Website")].filter(Boolean);
+  const line = (k, a) => a ? `<li><span class="rtt-mpx__l">${k}</span>${a}</li>` : "";
+  const ticket = `<section class="rtt-mpx__tk" id="contact" aria-labelledby="rtt-mpx-c"><div class="rtt-mpx__top"><h2 class="rtt-mpx__ch" id="rtt-mpx-c">Visit ${E(name)}</h2>`
+    + (atxt ? `<p class="rtt-mpx__addr"><span>${E(a1)}</span>${a2 ? `<span>${E(a2)}</span>` : ""}</p>` : "")
+    + `<div class="rtt-mpx__acts rtt-mpx__acts--${acts.length}">${acts.join("")}</div></div>`
+    + `<div class="rtt-mpx__tear" aria-hidden="true"></div><div class="rtt-mpx__stub"><ul class="rtt-mpx__ct" role="list">${line("Phone", phone)}${line("Email", email)}${line("Website", web)}</ul>`
+    + (socs.length ? `<div class="rtt-mpx__fl"><p class="rtt-mpx__l rtt-mpx__fll">${E(follow || "Follow")}</p><div class="rtt-mpx__socs">${socs.map((m) => `<a class="rtt-mpx__soc"${m[2]}>${m[3].replace(/<span>[\s\S]*?<\/span>/, "")}</a>`).join("")}</div></div>` : "")
+    + `</div></section>`;
+  const out = html.slice(0, blk[0]) + `<div class="rtt-mpx"><div class="rtt-mpx__g">${glance}${ticket}</div></div>` + html.slice(blk[1]);
+  return out.replace("</head>", () => TR_MPX_CSS + "</head>");
+}
+var TR_MPX_CSS = `<style id="rtt-mpx-css">
+.rtt-mpx{--ink:#2b2622;--paper:#fffaf1;--rule:#e7dccb;--mute:#6f6259;--brass:#9a6a1c;--night:#1f2a33;container-type:inline-size;margin:8px 0 28px;color:var(--ink)}
+.rtt-mpx__g{display:grid;grid-template-columns:1fr;gap:18px}
+@container (min-width:860px){.rtt-mpx__g{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.rtt-post.rtt-post .rtt-mpx :is(dl,dd,dt,p,ul,li,h2){margin:0!important;padding:0!important;text-transform:none!important;letter-spacing:normal}
+.rtt-post.rtt-post .rtt-mpx ul{list-style:none!important}.rtt-post.rtt-post .rtt-mpx li::before,.rtt-post.rtt-post .rtt-mpx li::marker{content:none!important;display:none!important}
+.rtt-post.rtt-post .rtt-mpx h2{font-family:"Fraunces",Georgia,serif!important;font-weight:600!important;color:inherit!important}
+/* the timetable */
+.rtt-mpx__tt{container-type:inline-size;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:22px 24px 18px}
+.rtt-post.rtt-post .rtt-mpx h2.rtt-mpx__h{font-size:27px!important;line-height:1.15!important;letter-spacing:-.01em!important;padding-bottom:14px!important;border-bottom:2px solid var(--ink)}
+.rtt-mpx__h span{font-style:italic;font-weight:400;color:var(--mute)}
+.rtt-mpx__key{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--rule)}
+.rtt-mpx__key>div{padding:12px 0;border-top:1px solid var(--rule)}.rtt-mpx__key>div:first-child{border-top:0}
+@container (min-width:520px){.rtt-mpx__key{grid-template-columns:repeat(3,minmax(0,1fr))}.rtt-mpx__key>div{padding:14px 16px 14px 0;border-top:0}.rtt-mpx__key>div+div{padding-left:16px;border-left:1px solid var(--rule)}}
+.rtt-post.rtt-post .rtt-mpx__key dt{font:700 13.5px/1.3 "Nunito",sans-serif!important;color:var(--brass)!important;margin-bottom:5px!important}
+.rtt-post.rtt-post .rtt-mpx__key dd{font:600 15.5px/1.45 "Nunito",sans-serif!important;color:var(--ink)!important}
+.rtt-mpx__rows>div{display:grid;grid-template-columns:1fr;gap:3px;padding:12px 0;border-bottom:1px dashed var(--rule)}
+@container (min-width:460px){.rtt-mpx__rows>div{grid-template-columns:9em minmax(0,1fr);gap:16px}}
+.rtt-mpx__rows>div:last-child{border-bottom:0}
+.rtt-post.rtt-post .rtt-mpx__rows dt{font:700 14px/1.5 "Nunito",sans-serif!important;color:var(--mute)!important}
+.rtt-post.rtt-post .rtt-mpx__rows dd{font:400 16px/1.55 "Nunito",sans-serif!important;color:var(--ink)!important}
+.rtt-post.rtt-post .rtt-mpx__tags{display:flex;flex-wrap:wrap;gap:6px}
+.rtt-post.rtt-post .rtt-mpx__tags li{font:600 13.5px/1.25 "Nunito",sans-serif!important;padding:6px 10px!important;border-radius:4px;background:#f1e5d0;color:var(--ink)!important}
+.rtt-post.rtt-post p.rtt-mpx__stamp{display:flex;align-items:flex-start;gap:8px;margin-top:4px!important;padding-top:12px!important;border-top:2px solid var(--ink);font:600 13px/1.45 "Nunito",sans-serif!important;color:var(--mute)!important}
+.rtt-post.rtt-post p.rtt-mpx__stamp span{font:inherit!important;color:inherit!important}
+.rtt-mpx__stamp svg{width:18px;height:18px;flex:none;color:#3f7a5e;margin-top:1px}
+/* the ticket */
+.rtt-mpx__tk{position:relative;background:var(--night);color:#f7efe2;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -20px rgba(31,42,51,.6)}
+.rtt-mpx__top{padding:22px 22px 20px}
+.rtt-post.rtt-post .rtt-mpx h2.rtt-mpx__ch{font:700 15px/1.3 "Nunito",sans-serif!important;color:#d9b36a!important}
+.rtt-post.rtt-post p.rtt-mpx__addr{margin:8px 0 18px!important;font:600 28px/1.12 "Fraunces",Georgia,serif!important;letter-spacing:-.015em;color:#fff!important}
+.rtt-post.rtt-post p.rtt-mpx__addr span{display:block;font:inherit!important;color:#fff!important}
+.rtt-post.rtt-post p.rtt-mpx__addr span+span{color:#cfc4b4!important;font-weight:400!important;font-size:.72em!important;margin-top:5px}
+.rtt-mpx__acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rtt-mpx__acts--4 .rtt-mpx__act--main,.rtt-mpx__acts--2 .rtt-mpx__act--main{grid-column:1/-1}
+.rtt-mpx__acts--2{grid-template-columns:1fr}
+.rtt-post.rtt-post a.rtt-mpx__act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:66px;padding:10px 6px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f7efe2!important;font:700 14px/1.2 "Nunito",sans-serif!important;text-decoration:none!important;text-align:center}
+.rtt-post.rtt-post a.rtt-mpx__act--main{flex-direction:row;min-height:52px;background:#e8735f;border-color:#e8735f;color:#1f1712!important;font-size:16px!important}
+.rtt-post.rtt-post a.rtt-mpx__act:hover{background:rgba(255,255,255,.14)}.rtt-post.rtt-post a.rtt-mpx__act--main:hover{background:#f0846f}
+.rtt-mpx__act svg{width:21px;height:21px;flex:none}
+.rtt-mpx__act .rtt-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rtt-mpx__tear{position:relative;height:0;border-top:2px dashed rgba(255,255,255,.22);margin:0 20px}
+.rtt-mpx__tear::before,.rtt-mpx__tear::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#fff}
+.rtt-mpx__tear::before{left:-31px}.rtt-mpx__tear::after{right:-31px}
+.rtt-mpx__stub{padding:18px 22px 22px}
+.rtt-post.rtt-post .rtt-mpx__ct li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:5px 0!important;font:400 15.5px/1.45 "Nunito",sans-serif!important;color:#f7efe2!important}
+.rtt-post.rtt-post .rtt-mpx .rtt-mpx__l{font:700 13.5px/1.6 "Nunito",sans-serif!important;color:#a99d8f!important}
+.rtt-post.rtt-post .rtt-mpx__ct a{color:#fff!important;text-decoration:underline!important;text-decoration-color:rgba(232,115,95,.75)!important;text-underline-offset:3px;word-break:break-word}
+.rtt-post.rtt-post .rtt-mpx__ct a .rtt-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rtt-mpx__fl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.rtt-mpx__socs{display:flex;gap:8px;flex:none}
+.rtt-post.rtt-post a.rtt-mpx__soc{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);color:#f7efe2!important;text-decoration:none!important}
+.rtt-post.rtt-post a.rtt-mpx__soc:hover{background:#e8735f;color:#1f1712!important}
+.rtt-mpx__soc svg{width:19px;height:19px}
+.rtt-post.rtt-post .rtt-mpx a:focus-visible{outline:3px solid #f2c14e!important;outline-offset:2px}
+@media (max-width:520px){.rtt-mpx__tt{padding:18px 16px 14px}.rtt-mpx__top,.rtt-mpx__stub{padding-left:18px;padding-right:18px}.rtt-post.rtt-post p.rtt-mpx__addr{font-size:25px!important}.rtt-post.rtt-post .rtt-mpx h2.rtt-mpx__h{font-size:23px!important}}
+</style>`;
 var TR_MX_CSS = `<style id="rtt-mx-css">
 .rtt-mx .rtt-tr-sr,.rtt-mxs .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
 .rtt-mx{margin:18px 0 26px;padding:20px 18px 14px;border-radius:20px;background:#fbf3e6;border:2px solid #f2c14e}
@@ -5638,7 +5764,7 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); kind = out ? "museum" : ""; }
+      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel(out || html, path); if (p2) out = p2; } kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
@@ -5751,4 +5877,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
-export { trMuseumXmas, trMuseumTrains, TR_FH_TRACK };
+export { trMuseumXmas, trMuseumTrains, TR_FH_TRACK, trMuseumPanel };

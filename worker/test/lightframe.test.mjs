@@ -144,4 +144,16 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
       assert.equal(TR.trMuseumTrains(pg, "/museums/no-such-museum", T), null); } }
   TR.trFh.rides = null;
   console.log("ok   museum pages: Christmas title, H1, opener, Book instantly with the ride page, sticky bar, no book sections"); }
-console.log("7 FareHarbor link tests passed");
+// Dec 8 2026: the museum glance and contact panel redrawn as a timetable and a ticket, same facts and links
+{ const TR = await import("../src/trains.js");
+  const P = `<html><head></head><body><div class="rtt-mp-panel"><div class="rtt-route-facts rtt-mp-glance"><p class="rtt-route-facts__k">Test Railroad at a glance</p><dl><dt>Hours</dt><dd>Daily 10 to 4</dd><dt>Admission</dt><dd>Adults $10</dd><dt>Seasonal events</dt><dd>Santa Train, Pumpkin Train</dd><dt>Plan for</dt><dd>2 hours</dd><dt>Best ages</dt><dd>All ages</dd></dl><p class="rtt-mp-checked">Checked October 19, 2026.</p></div><div class="rtt-mp-contact" id="contact"><p class="rtt-mu-k">Contact and directions</p><ul class="rtt-mp-contact__list"><li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=x" target="_blank" rel="noopener">1 Main St, Town, NY 10001<span class="rtt-sr">(opens in a new tab)</span></a></li><li><span>Phone</span><a href="tel:+15551234567">(555) 123-4567</a></li><li><span>Email</span><a href="/cdn-cgi/l/email-protection#ab"><span class="__cf_email__" data-cfemail="ab">[email&#160;protected]</span></a></li><li><span>Website</span><a href="https://example.org/" target="_blank" rel="noopener">example.org</a></li></ul><p class="rtt-mu-k rtt-mp-k2">Follow Test Railroad</p><div class="rtt-mp-socs"><a class="rtt-mp-soc rtt-mp-soc--facebook" href="https://facebook.com/t" target="_blank" rel="noopener" aria-label="Test on Facebook"><svg></svg><span>Facebook</span></a></div></div></div><p>After.</p></body></html>`;
+  const o = TR.trMuseumPanel(P, "/museums/adirondack-railroad-utica-new-york");
+  assert.ok(o && !o.includes('class="rtt-mp-panel"') && o.includes('class="rtt-mpx"') && o.includes('id="rtt-mpx-css"'));
+  for (const f of ["Daily 10 to 4", "Adults $10", "2 hours", "All ages", "Checked October 19, 2026.", "(555) 123-4567", "example.org", "data-cfemail=\"ab\"", "1 Main St", "Town, NY 10001", "aria-label=\"Test on Facebook\""]) assert.ok(o.includes(f), "kept: " + f);
+  assert.match(o, /<li>Santa Train<\/li><li>Pumpkin Train<\/li>/, "seasonal events as tags");
+  assert.match(o, /rtt-mpx__act--main" href="https:\/\/www\.google\.com\/maps/, "Directions first");
+  assert.ok(o.includes('id="contact"') && o.includes("<p>After.</p>"), "anchor and the rest of the post kept");
+  assert.equal(TR.trMuseumPanel(P, "/museums/some-other-museum"), null, "only the pages switched on");
+  assert.equal(TR.trMuseumPanel("<html><body><p>No panel</p></body></html>", "/museums/adirondack-railroad-utica-new-york"), null);
+  console.log("ok   museum glance and contact panel: timetable and ticket, same facts and links"); }
+console.log("8 FareHarbor and museum link tests passed");
