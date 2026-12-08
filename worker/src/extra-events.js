@@ -37,7 +37,7 @@ export const EXTRA_EVENTS = [{
     "Wollman Rink sits at the southeast corner of Central Park, with the Midtown towers rising over the trees, and it stays open every day from October 28 through March 16, long after the Rockefeller tree comes down.",
     "Prices follow the calendar. Adults pay $16 on off-peak days, $28 on peak days and $40 on prime days such as December 5, 24, 25 and 30, while kids 4 to 12 are $12 any day and one non-skating chaperone gets in free with each child. Skates rent for $12, and skate aids for kids 12 and under who are under 4 feet tall are $25.",
   ],
-  tip: "Buy your tickets online before you go. If you show up without them, the lines are huge. Then save time after skating for a walk through Central Park on the well-lit paths.",
+  tip: "Buy your tickets online and sign the waiver before you go, so you skip both lines, and leave home at least an hour early. Then save time after skating for a walk through Central Park on the well-lit paths.",
   /* Dec 8 2026: Matt and Kelsey's own night at Wollman, in Matt's words to us (a date night for the two of them; Matt is
      not much of a skater; huge lines without tickets; good ice; no set session; a walk in the lit parts of the park
      after; the rink lights). Nothing here is added beyond what they told us. */
@@ -48,10 +48,29 @@ export const EXTRA_EVENTS = [{
   ],
   tickets: "If you show up without tickets, the lines are huge. Buy your tickets online before you go.",
   afterSkate: "When we were done skating, we took a walk through Central Park, just the two of us, staying in the well-lit areas. Skating and then that walk made for a special night and a wonderful Christmas night out. If you go after dark, stick to the lit main paths too.",
+  waiver: "https://waiver.smartwaiver.com/w/cnw1l2xmcba9ntyt2593mc/web/",
+  // Dec 8 2026: Matt and Kelsey's own advice for before you go, getting there, the ice cuts and food (Matt, Dec 8)
+  prep: [
+    ["Sign the waiver at home", "Everyone has to sign a waiver before going in, skating or not. Do it before you arrive so you don't get stuck waiting in another line, and you can just enjoy the night."],
+    ["Leave at least an hour early", "Budget at least an hour from home to get there, pick up your skates and get on the ice."],
+    ["There is no re-entry", "Once you leave the rink, you can't come back in on the same ticket. Once you are on the ice, you are on the ice."],
+    ["Check the ice cuts when you book", "The rink closes the ice for resurfacing several times a day. Keep them in mind when you choose your ticket time."],
+  ],
+  getting: [
+    ["Artists' Gate", "Park entrance at 6th Avenue and Central Park South (West 59th Street). The closest entrance to the rink."],
+    ["Scholars' Gate", "Park entrance at 5th Avenue and 60th Street, by the 5 Av/59 St subway and the 5th Avenue bus stops."],
+    ["57 St station (F, M)", "On 6th Avenue at 57th Street. The M stops here weekdays 6 am to 9:30 pm; the F stops here nights and weekends. Walk two blocks north on 6th Avenue to Artists' Gate. Step-free: the street elevator is at the southwest corner of 56th Street and 6th Avenue, three blocks from Artists' Gate."],
+    ["5 Av/59 St station (N, R, W)", "Entrances on 5th Avenue at 60th Street and on Central Park South near 5th Avenue; walk in at Scholars' Gate. The W runs weekdays only. No step-free access."],
+    ["Bus: M5, M7", "Stop on Central Park South at 6th Avenue, a few steps from Artists' Gate."],
+    ["Bus: M1, M2, M3, M4", "Downtown buses stop on 5th Avenue at 61st Street, a short walk from Scholars' Gate. Uptown, they run a block away on Madison Avenue."],
+  ],
+  cuts: [["Monday and Tuesday", "11:30 am, 2:30 pm, 5:30 pm"], ["Wednesday and Thursday", "11:30 am, 2:30 pm, 6 pm"], ["Friday", "11:30 am, 2:30 pm, 6 pm, 8 pm"], ["Saturday and Sunday", "11:30 am, 1:30 pm, 3:30 pm, 5:30 pm, 7:30 pm"]],
+  addons: [["Skate aid rental (4 feet tall and under; buy inside or on the patio)", "$25"], ["Skate sharpening (clubhouse shop: Monday, Tuesday and Friday 9 am to 5 pm, Saturday and Sunday 8:30 am to 6 pm)", "$20"], ["Locker (clubhouse terminals)", "$8"], ["WRAP: admission, skates and cocoa with a physical IDNYC or NY Public Library card plus a valid ID (walk-up only, any day during public skating)", "$16"], ["Community Days: free for the community served that day; other tickets at peak prices", "Free"]],
+  food: "Melba's on the Overlook, Harlem's Melba's up above the rink, serves southern fried chicken, eggnog waffles and comfort food with real Harlem hospitality. The oxtails are amazing, and so are the dry rub wings. We would recommend making a reservation before you go.",
   extras: [
     ["Free movie nights", "The Nightmare Before Christmas on Thursday, December 10 and The Polar Express on Thursday, December 17, both at 5 pm on the rink's big inflatable screen."],
     ["Food", "The Café on site has hot food, grab and go snacks, vegan choices, coffee and kids' favorites. Outside food and drinks are not allowed."],
-    ["Before you go", "Everyone signs a waiver, skating or not. Tickets are final and there is no re-entry. Strollers are fine, bags are discouraged and lockers are $8."],
+    ["Bags and strollers", "Strollers are fine. Bags are discouraged and none are allowed on the ice, so use a locker for $8. Tickets are final."],
   ],
   faq: [
     ["Is Wollman Rink good for a date night?", "We think it is the best Christmas date night in New York. We went just the two of us, skated as long as we liked under the rink lights, then walked through the lit paths of Central Park afterward. Buy tickets online first, because the walk-up lines are huge."],
@@ -60,7 +79,9 @@ export const EXTRA_EVENTS = [{
     ["How much does skating at Wollman Rink cost?", "Adults are $16 on off-peak days, $28 on peak days and $40 on prime days. Kids 4 to 12 and seniors are $12 any day, kids 3 and under are free, and skate rental is $12. All prices include tax."],
     ["Is Wollman Rink open on Christmas Eve and Christmas Day?", "Yes. December 24 and 25 are prime days on the rink's calendar, so adult tickets are $40 and kids 4 to 12 are $12."],
     ["Can a parent watch without skating?", "Yes. Each child ticket includes one non-skating chaperone age 21 or older at no charge, and kids under 16 need an adult 21 or older with them."],
-    ["Where do you enter Wollman Rink?", "The rink is near the southeast corner of Central Park. The closest park entrance is at 59th Street and Sixth Avenue."],
+    ["How do you get to Wollman Rink?", "Walk in at Artists' Gate, where 6th Avenue meets Central Park South, the closest entrance. The F and M stop at 57 St on 6th Avenue, two blocks south, and the N, R and W stop at 5 Av/59 St by Scholars' Gate. The M5 and M7 buses stop at Central Park South and 6th Avenue."],
+    ["Do you have to sign a waiver at Wollman Rink?", "Yes, everyone signs one, skating or not. Sign it online before you arrive so you don't wait in another line."],
+    ["Can you leave and come back?", "No. There is no re-entry once you leave the rink, so once you are on the ice, plan to stay until you are done."],
   ],
   related: [
     ["/christmas-events/the-rink-at-rockefeller-center-ice-skating-new-york-ny", "The Rink at Rockefeller Center", "Skating under the tree, through January 3"],
@@ -168,6 +189,9 @@ export function extraPageParts(E) {
 <section class="rtt-xev__ours" aria-labelledby="xev-h-ours"><h2 id="xev-h-ours">Our night at Wollman Rink</h2>${E.ours.map((p) => `<p>${esc(p)}</p>`).join("")}</section>
 <section class="rtt-xev__s rtt-xev__s--tix" aria-labelledby="xev-h-tix"><h2 id="xev-h-tix">Buy tickets before you go</h2><p>${esc(E.tickets)}</p>
 <p class="rtt-xev__cta"><a class="rtt-xev__go" href="${esc(E.viator)}" ${VIATOR_ATTRS}>Get skating tickets on Viator<span class="rtt-sr"> (opens in a new tab)</span></a><span class="rtt-xev__n">Viator link: we may earn a commission, at no cost to you. You can also buy at the rink's box office or on <a href="https://tickets.wollmanrinknyc.com/" target="_blank" rel="noopener">wollmanrinknyc.com</a>.</span></p></section>
+<section class="rtt-xev__s" aria-labelledby="xev-h-prep"><h2 id="xev-h-prep">Before you go</h2><ul class="rtt-xev__l">${E.prep.map(([k, v], i) => `<li><b>${esc(k)}:</b> ${esc(v)}${i === 0 ? ` <a href="${esc(E.waiver)}" target="_blank" rel="noopener">Sign the Wollman Rink waiver<span class="rtt-sr"> (opens in a new tab)</span></a>.` : ""}</li>`).join("")}</ul>
+<p class="rtt-xev__sm">Ice cuts:</p><table class="rtt-xev__t"><tbody>${E.cuts.map((c) => `<tr><th scope="row">${esc(c[0])}</th><td>${esc(c[1])}</td></tr>`).join("")}</tbody></table></section>
+<section class="rtt-xev__s" aria-labelledby="xev-h-get"><h2 id="xev-h-get">Getting there</h2><ul class="rtt-xev__l">${E.getting.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}</ul></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-after"><h2 id="xev-h-after">After skating: a walk in the park</h2><p>${esc(E.afterSkate)}</p></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-plan"><h2 id="xev-h-plan">Planning your visit</h2><p>${esc(E.intro[0])}</p><dl class="rtt-xev__q rtt-xev__q--in">
 <div><dt>When</dt><dd>${esc(E.whenText)}</dd></div>
@@ -177,6 +201,8 @@ export function extraPageParts(E) {
 </dl></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-hours"><h2 id="xev-h-hours">Skating hours</h2><table class="rtt-xev__t"><tbody>${E.hours.map((h) => `<tr><th scope="row">${esc(h[0])}</th><td>${esc(h[1])}</td></tr>`).join("")}</tbody></table><p class="rtt-xev__sm">The ice closes for short resurfacing breaks during the day.</p></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-prices"><h2 id="xev-h-prices">Prices by day</h2><p>${esc(E.intro[1])}</p><div class="rtt-xev__tw"><table class="rtt-xev__t rtt-xev__t--p"><thead><tr><th scope="col">Ticket</th><th scope="col">Off-peak</th><th scope="col">Peak</th><th scope="col">Prime</th></tr></thead><tbody>${E.prices.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table></div><p class="rtt-xev__sm">All prices include tax. The rink's calendar marks each day as off-peak, peak or prime.</p></section>
+<section class="rtt-xev__s" aria-labelledby="xev-h-addons"><h2 id="xev-h-addons">Add-ons and special tickets</h2><table class="rtt-xev__t"><tbody>${E.addons.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></section>
+<section class="rtt-xev__s" aria-labelledby="xev-h-eat"><h2 id="xev-h-eat">Where to eat: Melba's on the Overlook</h2><p>${esc(E.food)}</p></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-good"><h2 id="xev-h-good">Good to know</h2><ul class="rtt-xev__l">${E.extras.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}<li><b>Our tip:</b> ${esc(E.tip)}</li></ul></section>
 <aside class="rtt-xev__vb" aria-label="Viator">${E.banner || ""}</aside>
 <section class="rtt-xev__s" aria-labelledby="xev-h-faq"><h2 id="xev-h-faq">Questions people ask us</h2>${E.faq.map(([q, a]) => `<details class="rtt-xev__f"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
