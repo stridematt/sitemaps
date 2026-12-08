@@ -11,6 +11,7 @@ import losAngelesCa from "./los-angeles-ca.js";
 import newYorkNy from "./new-york-ny.js";
 import saltLakeCityUt from "./salt-lake-city-ut.js";
 import sanAntonioTx from "./san-antonio-tx.js";
+import seattleWa from "./seattle-wa.js";
 
 export const WK_CITIES = [
   atlantaGa,
@@ -22,4 +23,5 @@ export const WK_CITIES = [
   newYorkNy,
   saltLakeCityUt,
   sanAntonioTx,
+  seattleWa,
 ];
