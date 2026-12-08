@@ -83,8 +83,10 @@ const mf = new Miniflare({
 // Dec 7 2026: every page the Worker works on starts its <head> with the one-line no-analytics-for-automated-browsers
 // script (noBotAnalytics). getRaw sees it; get() hands the other tests the page without it, as before.
 const NOBOT = /<script id="rtt-nobot">[^<]*<\/script>(<script id="rtt-aff-nogate">[^<]*<\/script>)?/;
+// Dec 8 2026: affiliate links get data-ke-skip and data-no-rbo (tagged data-aff-ng with what was added); get() undoes it
+const AFFNG = / data-ke-skip="" data-no-rbo="" data-aff-ng="kr"| data-ke-skip="" data-aff-ng="k"| data-no-rbo="" data-aff-ng="r"/g;
 const getRaw = (p, init) => mf.dispatchFetch(SITE + p, init);
-const get = async (p, init) => { const r = await getRaw(p, init); if ([101, 204, 205, 304].includes(r.status) || !(r.headers.get('content-type') || '').includes('text/html')) return r; const t = await r.text(); return new Response(t.replace(NOBOT, ''), { status: r.status, headers: r.headers }); };
+const get = async (p, init) => { const r = await getRaw(p, init); if ([101, 204, 205, 304].includes(r.status) || !(r.headers.get('content-type') || '').includes('text/html')) return r; const t = await r.text(); return new Response(t.replace(NOBOT, '').replace(AFFNG, ''), { status: r.status, headers: r.headers }); };
 const head = (html) => html.slice(0, html.indexOf('</head>'));
 const altCount = (html) => (head(html).match(/<link rel="alternate" hreflang=/g) || []).length;
 const data = JSON.parse(clustersText);
