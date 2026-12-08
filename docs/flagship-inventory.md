@@ -3,7 +3,7 @@
 Written by `node tools/docs/build_inventory.mjs` from `worker/src/flagship-pages.js`, `worker/src/wk-cities/`,
 `worker/src/bookahead.js` (`BA_ALIAS`) and `tools/offers/cities/`. Do not edit by hand; rerun it in the PR that adds a city.
 
-**112 flagship guides** (EXT_PAGES), **40 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
+**112 flagship guides** (EXT_PAGES), **50 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
 
 Columns: the guide path; its this-weekend page (moved pages only, see docs/weekend-page-playbook.md); its other-language guide
 (international pairs, see docs/city-flagship-playbook.md section 14); its FareHarbor scan file (tools/offers/cities/) with offers kept.
@@ -66,16 +66,16 @@ Columns: the guide path; its this-weekend page (moved pages only, see docs/weeke
 | `/virginia-events/richmond/best-christmas-activities` | `/virginia-events/richmond/best-christmas-activities/this-weekend` (Richmond) |  |  |
 | `/florida-events/west-palm-beach/best-christmas-activities` | `/florida-events/west-palm-beach/best-christmas-activities/this-weekend` (West Palm) |  |  |
 | `/new-mexico-events/albuquerque/best-christmas-activities` | `/new-mexico-events/albuquerque/best-christmas-activities/this-weekend` (Albuquerque) |  |  |
-| `/florida-events/sarasota/best-christmas-activities` |  |  |  |
-| `/arizona-events/tucson/best-christmas-activities` |  |  |  |
-| `/ohio-events/akron/best-christmas-activities` |  |  |  |
-| `/florida-events/tampa/best-christmas-activities` |  |  |  |
-| `/louisiana-events/baton-rouge/best-christmas-activities` |  |  |  |
-| `/north-carolina-events/winston-salem/best-christmas-activities` |  |  |  |
-| `/pennsylvania-events/lancaster/best-christmas-activities` |  |  |  |
-| `/oregon-events/portland/best-christmas-activities` |  |  |  |
-| `/nevada-events/reno/best-christmas-activities` |  |  |  |
-| `/louisiana-events/new-orleans/best-christmas-activities` |  |  |  |
+| `/florida-events/sarasota/best-christmas-activities` | `/florida-events/sarasota/best-christmas-activities/this-weekend` (Sarasota) |  |  |
+| `/arizona-events/tucson/best-christmas-activities` | `/arizona-events/tucson/best-christmas-activities/this-weekend` (Tucson) |  |  |
+| `/ohio-events/akron/best-christmas-activities` | `/ohio-events/akron/best-christmas-activities/this-weekend` (Akron) |  |  |
+| `/florida-events/tampa/best-christmas-activities` | `/florida-events/tampa/best-christmas-activities/this-weekend` (Tampa) |  |  |
+| `/louisiana-events/baton-rouge/best-christmas-activities` | `/louisiana-events/baton-rouge/best-christmas-activities/this-weekend` (Baton Rouge) |  |  |
+| `/north-carolina-events/winston-salem/best-christmas-activities` | `/north-carolina-events/winston-salem/best-christmas-activities/this-weekend` (Winston-Salem) |  |  |
+| `/pennsylvania-events/lancaster/best-christmas-activities` | `/pennsylvania-events/lancaster/best-christmas-activities/this-weekend` (Lancaster) |  |  |
+| `/oregon-events/portland/best-christmas-activities` | `/oregon-events/portland/best-christmas-activities/this-weekend` (Portland) |  |  |
+| `/nevada-events/reno/best-christmas-activities` | `/nevada-events/reno/best-christmas-activities/this-weekend` (Reno) |  |  |
+| `/louisiana-events/new-orleans/best-christmas-activities` | `/louisiana-events/new-orleans/best-christmas-activities/this-weekend` (New Orleans) |  |  |
 | `/washington-events/tacoma/best-christmas-activities` |  |  |  |
 | `/texas-events/corpus-christi/best-christmas-activities` |  |  |  |
 | `/north-carolina-events/greensboro/best-christmas-activities` |  |  |  |
