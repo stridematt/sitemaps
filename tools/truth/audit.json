@@ -1,10 +1,10 @@
 {
  "today": "2026-12-08",
- "sitemap_urls": 5352,
- "city_pages": 4737,
+ "sitemap_urls": 4973,
+ "city_pages": 5107,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 29832,
+ "event_pages_listed": 30925,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -287,12 +287,7 @@
    29
   ]
  ],
- "uncounted_city_pages": [
-  [
-   "/christmas-events/noel-avec-les-enfants-paris-20e",
-   6
-  ]
- ],
+ "uncounted_city_pages": [],
  "upcoming_not_listed": [
   [
    "/christmas-events/advent-calendar-on-the-historisches-museum-frankfurt-de",
@@ -311,12 +306,6 @@
    "2026-12-13",
    "",
    "Christmas Steam Train on the Harbor Railway (Weihnachten auf der Hafenbahn)"
-  ],
-  [
-   "/christmas-events/christmas-train-at-irvine-park-railroad-orange-ca",
-   "2026-12-23",
-   "/christmas-events/irvine-ca",
-   "Irvine Park Railroad Christmas Train"
   ],
   [
    "/christmas-events/dont-forget-me-santa-a-play-for-little-ones-weihnachtsmann-vergiss-frankfurt-de",
@@ -367,12 +356,6 @@
    "Holiday at the Arboretum"
   ],
   [
-   "/christmas-events/holiday-lights-and-carnival-rides-in-largo-central-park-fl",
-   "2026-12-27",
-   "/christmas-events/st-petersburg-fl",
-   "Holiday Lights and Carnival Rides in Largo Central Park"
-  ],
-  [
    "/christmas-events/public-skating-at-the-eissporthalle-frankfurt-de",
    "2027-03-14",
    "",
@@ -383,12 +366,6 @@
    "2026-12-20",
    "",
    "Sachsenhausen Christmas Market at the Goethe Tower (Sachsenhäuser Weihnachtsmarkt am Goetheturm)"
-  ],
-  [
-   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
-   "2027-01-04",
-   "/christmas-events/winter-garden-fl",
-   "SeaWorld Orlando Christmas Celebration"
   ],
   [
    "/christmas-events/skyline-winterzauber-ice-stock-lanes-on-the-skyline-plaza-roof-frankfurt-de",
@@ -435,14 +412,15 @@
  ],
  "upcoming_not_listed_by_country": {
   "?": 18,
-  "United States": 5
+  "United States": 2
  },
- "card_without_link": [],
- "past_not_listed": 27,
- "other": [
+ "card_without_link": [
   [
-   "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
-   "unreachable"
+   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
+   "/christmas-events/orlando-fl",
+   "SeaWorld’s Christmas Celebration"
   ]
- ]
+ ],
+ "past_not_listed": 22,
+ "other": []
 }
