@@ -20,6 +20,8 @@ assert.deepEqual(scheduleDates(sched, "2026-12-07", "2026-12-20"), ["2026-12-11"
 assert.equal(scheduleFrom(sched), 49.5);
 assert.deepEqual(scheduleDates({ bookableItems: [{ seasons: [{ startDate: "2026-12-01", pricingRecords: [{ daysOfWeek: ["MONDAY"], unavailableDates: [{ date: "2026-12-14" }] }] }] }] }, "2026-12-07", "2026-12-21"), ["2026-12-07", "2026-12-21"]);
 assert.ok(XMAS_RE.test("San Antonio Holiday Lights Trolley Tour") && !XMAS_RE.test("Alamo History Walking Tour"));
+for (const t of ["Dallas Highlights Tour", "75 Min Dallas City Highlights Tour", "BEYOND Light Show & Meditation", "Santa Monica Bike Tour", "Carolina BBQ Tour"]) assert.ok(!XMAS_RE.test(t), t);
+for (const t of ["Dyker Heights Lights Tour", "Dallas Christmas Lights Tour", "North Pole Express Houston Bus Tour with Santa", "Chicago Private Holiday Tour 1-5ppl", "Christmas Caroling Trolley"]) assert.ok(XMAS_RE.test(t), t);
 assert.equal(viatorKinds("Christmas Lights River Cruise"), "lights water");
 
 // the weekend cities, San Antonio and Salt Lake City first

@@ -15,7 +15,8 @@ export const VIATOR_CAMPAIGN = "rally";
 // below still keeps only Christmas and holiday tours
 const TERMS = ["christmas", "holiday", "christmas lights", "lights tour", "santa", "winter", "festive", "nutcracker"];
 // a product counts as Christmas only when its own title says so
-export const XMAS_RE = /christmas|xmas|holiday|santa|nutcracker|festive|winter ?wonderland|yuletide|noel|navidad|carol|light(s)? (tour|display|show|cruise|trolley|ride)|lights tour|polar express|gingerbread|grinch|reindeer|north pole|sleigh/i;
+// Dec 7 2026: "lights tour" needs a word start ("Dallas Highlights Tour" matched "lights Tour"), and a plain "light show" is not Christmas
+export const XMAS_RE = /christmas|xmas|\bholidays?\b|\bsanta\b(?! (monica|barbara|fe|cruz|ana|catalina|clara|rosa|ynez|maria|anita|clarita|susana|paula))|nutcracker|festive|winter ?wonderland|yuletide|\bnoel\b|navidad|\bcarol(s|ing)?\b|\blights (tour|display|cruise|trolley|ride)|polar express|gingerbread|grinch|reindeer|north pole|sleigh/i;
 // family pages: no drinking tours (Dec 7 2026: the first Atlanta pull had a "BYOB Holiday Lights Tour")
 const SKIP_RE = /halloween|thanksgiving|new year'?s eve|pub crawl|bar crawl|bar hop|booze|byob|cocktail|brewery|distillery|beer|wine|whiske?y|drinks?\b|happy hour|ghost|haunted|lgbt|bachelorette|adults?[ -]only|21\+/i;
 export const viatorOk = (title) => XMAS_RE.test(title || "") && !SKIP_RE.test(title || "");
@@ -161,7 +162,7 @@ export function viatorCities(wk, first = []) {
    products that left the search stay until their schedule empties. Each city's last result is kept in KV
    ("viator:status") for /__rtt/offers/health, since Worker logs are not visible to the agents.
    DONE is versioned: raising it makes every city search again on the next runs (no manual KV clean-up). */
-const PER_RUN = 4, DONE = "viator:done4:";
+const PER_RUN = 4, DONE = "viator:done5:";
 export async function viatorTick(env, cities, now = Date.now(), f = fetch) {
   const r = await viatorRun(env, cities, now, f);
   if (r && r.cities && r.cities.length && env.RTT_ASSETS) {
