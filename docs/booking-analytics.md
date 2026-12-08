@@ -1,0 +1,56 @@
+# Booking window analytics (Dec 7 2026)
+
+Every FareHarbor booking window on the site sends the same detailed GA4 events (property `G-XZGK9M350Q`, account
+557888753 "Rally Takes The Train"). The code is one small tracker, `worker/src/bktrack.js` (`BK_TRACK`), kept inline on
+the page (`data-rtt-inline`, which `externalize` skips), so a script file that fails to load can't switch it off.
+
+| Where | Window | Code |
+|---|---|---|
+| Weekend pages (11 flagship cities), experience cards, time buttons and train cards | our sheet, every screen size | `WK_BOOK_JS` in `worker/src/index.js` |
+| Site search, partner experiences | our sheet over the search | `bookOpen` in `worker/src/sitesearch.js` |
+| Train ride pages | FareHarbor's Lightframe on wider screens, our sheet on phones | `TR_LF` in `worker/src/trains.js` |
+
+The city guides and the events hub don't open a booking window: their partner links (`book_ahead_ticket_click`,
+`featured_ticket_click`) go straight to FareHarbor and keep their own click events.
+
+## Events
+
+| Event | When | Parameters |
+|---|---|---|
+| `booking_open` | the window opens | `surface` (weekend, search, train), `lightframe` (sheet, phone_sheet, overlay), `placement` (wk_card, wk_time, site_search, or the ride page's button), `offer_id`, `item_name`, `partner` (FareHarbor company), `city`, `slot_time` (date and time of a time button), `list_position`, `page_type`, `page_path`, `value` and `currency` when the price is known |
+| `select_item` | the same moment | GA4's own e-commerce event with `items[]` (`item_id`, `item_name`, `item_brand` = partner, `item_category` christmas_experience or christmas_train, `item_list_name`, `index`, `price`, `location_id` = city). Shows up in Reports > Monetization without any custom dimension. |
+| `booking_progress` | FareHarbor loads another page inside the window | the open parameters plus `fh_pages` (1, 2, ...): the visitor went past the first screen toward checkout |
+| `booking_new_tab` | "New tab" | the open parameters |
+| `booking_close` | the window closes | the open parameters plus `method` (back_button, outside, escape, browser_back, new_tab, left_page, replaced), `seconds_open`, `fh_pages` |
+
+The older events still fire for the reports built on them: `wk_book` (now with placement, item_name and city),
+`wk_book_new_tab`, `site_search_book_sheet` (now with item_name, offer_id and search_term), `site_search_book_new_tab`,
+`train_ticket_click`, `train_lightframe_open`.
+
+## Bookings (purchases)
+
+The window's address carries FareHarbor's own GA4 linking, the way FareHarbor's Lightframe does on desktop: `g4=yes`,
+`ga4t=G-XZGK9M350Q,<client id>__<session id>;` and `back` (the page). The weekend and search windows go through
+`/__rtt/book/<offer>`, and `bookRedirect` (`worker/src/offers.js`, `fhGa4`) passes those three on to FareHarbor, only
+when they are well formed. A purchase reaches GA4 only if FareHarbor sends it for that partner.
+
+## Clicks in D1
+
+`offer_clicks` (rally-offers) counts every `/__rtt/book/` request by day, offer and page. Crawlers follow these links
+too, so from Dec 7 a request that looks automated (`isBot`: a bot user agent, or Chrome without `Sec-Fetch-Dest`) is
+stored under `<page>:bot`. Compare the plain rows with GA4's `booking_open`.
+
+## GA4 setup (Admin > Custom definitions)
+
+Already registered (event scope): `lightframe` (Booking window), `placement`, `city`, `method`, `page_type`, and the
+metric `seconds_open`. To report on the new parameters, register these event-scoped custom dimensions: `surface`,
+`offer_id`, `partner`, `slot_time`, `item_name`; and custom metrics: `fh_pages`, `list_position`. Parameters sent before
+a dimension is registered don't show in reports. Mark `booking_open` as a key event if bookings should count as
+conversions.
+
+## Check it
+
+On a weekend page, in the console: `dataLayer.filter(x => x[0] === "event").map(x => x[1])` after opening a card
+shows `wk_book`, `booking_open`, `select_item`; after closing, `booking_close`. In GA4, Reports > Realtime shows the
+events within a minute. Tests: `worker/test/wkmove.test.mjs`, `sitesearch.test.mjs`, `lightframe.test.mjs`,
+`offers.test.mjs`.

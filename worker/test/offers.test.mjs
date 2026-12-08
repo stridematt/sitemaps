@@ -84,6 +84,7 @@ assert.equal(r.status, 302);
 assert.ok(r.headers.get("location").startsWith("https://fareharbor.com/embeds/book/empirestatecarriageride/items/725436/?asn=fhdn&asn-ref=rallytakesthetrain-usd"));
 await bookRedirect(new Request("https://www.rallytakesthetrain.com/__rtt/book/fareharbor%3Aempirestatecarriageride%3A725436?from=/christmas-events-for-kids"), env, null, now);
 assert.equal((await db.prepare("SELECT n FROM offer_clicks WHERE offer_id='fareharbor:empirestatecarriageride:725436'").first()).n, 2, "clicks counted per day and page");
+assert.equal((await db.prepare("SELECT page FROM offer_clicks WHERE offer_id='fareharbor:empirestatecarriageride:725436'").first()).page, "/christmas-events-for-kids:bot", "a request with no browser headers is kept apart as a bot");
 assert.equal((await bookRedirect(new Request("https://x.test/__rtt/book/javascript:alert(1)"), env, null, now)).status, 404);
 
 const h = await (await offersHealth(env, now)).json();
@@ -114,3 +115,14 @@ const rs = await bookRedirect(new Request("https://www.rallytakesthetrain.com/__
 assert.ok(rs.headers.get("location").startsWith("https://fareharbor.com/embeds/book/empirestatecarriageride/items/725436/availability/1982753014/book/?asn=fhdn&asn-ref=rallytakesthetrain-usd"));
 const rx = await bookRedirect(new Request("https://www.rallytakesthetrain.com/__rtt/book/fareharbor%3Aempirestatecarriageride%3A725436?a=../x"), env, null, now);
 assert.ok(rx.headers.get("location").startsWith("https://fareharbor.com/embeds/book/empirestatecarriageride/items/725436/?asn="));
+// Dec 7 2026: the booking sheet's GA4 linking reaches FareHarbor (only well-formed values), and crawlers are kept apart
+{ const g = await bookRedirect(new Request("https://www.rallytakesthetrain.com/__rtt/book/fareharbor%3Aempirestatecarriageride%3A725436?from=wk_card&g4=yes&back=https%3A%2F%2Fwww.rallytakesthetrain.com%2Fnew-york-events%2Fnew-york-city%2Fbest-christmas-activities%2Fthis-weekend&ga4t=G-XZGK9M350Q%2C1234567890.1733600000__1733600000%3B", { headers: { "user-agent": "Mozilla/5.0 Chrome/131 Safari/537.36", "sec-fetch-dest": "iframe" } }), env, null, now);
+  const L = new URL(g.headers.get("location"));
+  assert.equal(L.searchParams.get("g4"), "yes"); assert.equal(L.searchParams.get("ga4t"), "G-XZGK9M350Q,1234567890.1733600000__1733600000;");
+  assert.ok(L.searchParams.get("back").endsWith("/this-weekend") && L.searchParams.get("asn") === "fhdn", "back and the referral tags");
+  const bad = await bookRedirect(new Request("https://www.rallytakesthetrain.com/__rtt/book/fareharbor%3Aempirestatecarriageride%3A725436?back=https%3A%2F%2Fevil.example%2F&ga4t=x"), env, null, now);
+  const B = new URL(bad.headers.get("location")); assert.ok(!B.searchParams.has("back") && !B.searchParams.has("ga4t"), "nothing else passes");
+  const { isBot } = await import("../src/offers.js");
+  const R = (ua, h = {}) => new Request("https://x/", { headers: { "user-agent": ua, ...h } });
+  assert.ok(isBot(R("Mozilla/5.0 (compatible; Googlebot/2.1)")) && isBot(R("Mozilla/5.0 Chrome/131")) && !isBot(R("Mozilla/5.0 Chrome/131", { "sec-fetch-dest": "document" })) && !isBot(R("Mozilla/5.0 (iPhone) Version/15 Safari/604")));
+  console.log("ok   booking sheet GA4 linking and crawler clicks"); }

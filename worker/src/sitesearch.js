@@ -22,6 +22,7 @@
 import { liveFor } from "./livelink.js";
 import { nearAllJson, findJson, nfTokens } from "./nearall.js";
 import { XN_Z3 } from "./hubsearch.js";
+import { BK_TRACK } from "./bktrack.js";
 
 export const SS_PATH = "/rtt/search.json";
 const SS_YEAR = 2026;
@@ -151,7 +152,7 @@ export async function offersFor(env, toks, place, kind, day, opt) {
     if (!opt.trains && kind && /^(santa|lights|show|market|crafts|train)$/.test(kind)) { sql += ` AND (' ' || o.kinds || ' ') LIKE ?${b.length + 1}`; b.push(`% ${kind === "crafts" ? "craft" : kind} %`); }
     sql += ` ORDER BY a.next_open LIMIT 40`;
     const r = await db.prepare(sql).bind(...b).all();
-    let rows = (r.results || []).map((o) => ({ id: o.id, co: o.co || "", u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || (o.lo > 0 ? "From " + money(o.lo, o.cur) + (o.bs === "group" ? " per group" : "") : ""), d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
+    let rows = (r.results || []).map((o) => ({ id: o.id, co: o.co || "", lo: o.lo > 0 ? o.lo : 0, cur: o.cur || "USD", u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || (o.lo > 0 ? "From " + money(o.lo, o.cur) + (o.bs === "group" ? " per group" : "") : ""), d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
     if (place && place.lat != null) rows.sort((a, b) => (a.mi ?? 1e9) - (b.mi ?? 1e9));
     // one per seller: several listings from one company are usually the same outing by age group or seat class
     const cos = new Set(opt.skip || []); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c) || cos.has(o.id)) return false; cos.add(c); return true; });
@@ -387,7 +388,8 @@ const ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
 /* the sheet script, built below; its address carries a hash of its content so it can be cached for a year */
 function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 
-export const SS_JS = String.raw`(function(){'use strict';
+export const SS_JS = String.raw`${BK_TRACK}
+(function(){'use strict';
 var d=document,w=window,HUB='/christmas-events-for-kids',API='${SS_PATH}',LOG='/rtt/search-log',REQ='/rtt/search-request';
 var IC=${JSON.stringify(SVG)};
 function ic(n,c){return '<svg class="'+(c||'s-i')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
@@ -509,7 +511,7 @@ function build(){
  panel=root.querySelector('.s-p');ask=root.querySelector('#rtt-ss-ask');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');fbar=root.querySelector('.s-fl');
  if(w.matchMedia&&w.matchMedia('(min-width:641px)').matches)root.querySelector('.s-cx').className='s-vh';
  root.addEventListener('click',function(e){var t=e.target;
-  if(bk&&!bk.hidden){if(t.closest('.s-bkx')||t===bk){e.preventDefault();bookClose()}else if(t.closest('.s-bknt')){track('site_search_book_new_tab',{});bookClose()}return}
+  if(bk&&!bk.hidden){if(t.closest('.s-bkx')||t===bk){e.preventDefault();bookClose(true,t===bk?'outside':'back_button')}else if(t.closest('.s-bknt')){track('site_search_book_new_tab',{});try{w.rttBk.newTab()}catch(x){}bookClose(true,'new_tab')}return}
   if(t.closest('[data-ss-x]')){e.preventDefault();close(true);return}
   if(t.closest('[data-ss-rclr]')){e.preventDefault();store('rtt_ss_recent',null);idle();input.focus();return}
   if(t.closest('[data-ss-ask]')){e.preventDefault();askForm(LQ||input.value.trim(),true);return}
@@ -520,7 +522,7 @@ function build(){
  input.addEventListener('input',onInput);
  input.addEventListener('compositionstart',function(){comp=true});input.addEventListener('compositionend',function(){comp=false;onInput()});
  input.addEventListener('keydown',onKey);
- root.addEventListener('keydown',function(e){if(bk&&!bk.hidden){if(e.key==='Escape'){e.preventDefault();bookClose()}return}if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
+ root.addEventListener('keydown',function(e){if(bk&&!bk.hidden){if(e.key==='Escape'){e.preventDefault();bookClose(true,'escape')}return}if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
  ask.addEventListener('submit',sendAsk);
 }
 function setF(f){F=f||'all';[].forEach.call(fbar.querySelectorAll('[data-ss-f]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-ss-f')===F))})}
@@ -541,18 +543,21 @@ function pick(o,e){var href=o.getAttribute('href'),q=input.value.trim();
  picked=true;var tt=o.getAttribute('data-t');if(tt==='live')track('live_header_click',{placement:'search',city:o.getAttribute('data-hub')||''});if(tt==='all')logS('enter');else logS('pick',{url:href,type:tt});
  if(q&&sentQ!==q){sentQ=q;track('search',{search_term:q.slice(0,80),source:'site_search'})}
  if(q)rec(q);
- if(tt==='book'&&!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();bookOpen(href+(href.indexOf('?')<0?'?':'&')+'from=site_search');return}
+ if(tt==='book'&&!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();bookOpen(href+(href.indexOf('?')<0?'?':'&')+'from=site_search',o,q);return}
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
 /* Dec 7 2026 (Matt: the booking window pops up on our page): a partner experience picked in search opens its booking
    page in a sheet over the search, through the counted /__rtt/book link (from=site_search). Back to search, Escape, a tap
    outside or the back gesture close it; New tab is the fallback. Inside the search panel, so the page's inert never
    reaches it. */
 var bk=null,bkf=null,bkn=null;
-function bookOpen(href){if(!bk){bk=d.createElement('div');bk.className='s-bk';bk.hidden=true;
+function bookOpen(href,o,q){if(!bk){bk=d.createElement('div');bk.className='s-bk';bk.hidden=true;
  bk.innerHTML='<div class="s-bkp" role="dialog" aria-modal="true" aria-label="Book this experience"><div class="s-bkb"><button type="button" class="s-bkx" aria-label="Close booking and go back to search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to search</button><span class="s-bkl">Secure booking by FareHarbor</span><a class="s-bknt" target="_blank" rel="noopener sponsored">New tab</a></div><iframe class="s-bkf" title="Book with FareHarbor" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
- root.appendChild(bk);bkf=bk.querySelector('iframe');bkn=bk.querySelector('.s-bknt');w.addEventListener('popstate',function(){if(bk&&!bk.hidden)bookClose(false)})}
- bkf.src=href;bkn.href=href;bk.hidden=false;try{history.pushState({rttSsBk:1},'')}catch(x){}track('site_search_book_sheet',{link_url:href});setTimeout(function(){try{bk.querySelector('.s-bkx').focus()}catch(x){}},50)}
-function bookClose(back){if(!bk||bk.hidden)return;bk.hidden=true;bkf.src='about:blank';if(back!==false&&history.state&&history.state.rttSsBk)history.back();try{input.focus()}catch(x){}}
+ root.appendChild(bk);bkf=bk.querySelector('iframe');bkn=bk.querySelector('.s-bknt');w.addEventListener('popstate',function(){if(bk&&!bk.hidden)bookClose(false,'browser_back')});
+ bkf.addEventListener('load',function(){if(!bk.hidden&&bkf.src!=='about:blank')try{w.rttBk.step()}catch(x){}})}
+ var id='',nm='',lo=0,cur='USD',pos=0;try{id=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1]);if(o){var on=o.querySelector('.s-on');nm=on?on.textContent:'';lo=+(o.getAttribute('data-lo')||0);cur=o.getAttribute('data-cur')||'USD';pos=+(o.getAttribute('data-i')||0)}}catch(x){}
+ var u=href;try{u=w.rttBk.link(href)}catch(x){}bkf.src=u;bkn.href=href;bk.hidden=false;try{history.pushState({rttSsBk:1},'')}catch(x){}track('site_search_book_sheet',{link_url:href,item_name:nm,offer_id:id,search_term:String(q||'').slice(0,80)});
+ try{w.rttBk.open({surface:'search',lightframe:'sheet',placement:'site_search',id:id,name:nm,partner:id.split(':')[1]||'',price:lo,cur:cur,pos:pos,city:'',page_type:'search',kind:'christmas_experience'})}catch(x){}setTimeout(function(){try{bk.querySelector('.s-bkx').focus()}catch(x){}},50)}
+function bookClose(back,m){if(!bk||bk.hidden)return;bk.hidden=true;bkf.src='about:blank';try{w.rttBk.close(m||'back_button')}catch(x){}if(back!==false&&history.state&&history.state.rttSsBk)history.back();try{input.focus()}catch(x){}}
 function rec(q){if(!q||q.length<2)return;var r=(store('rtt_ss_recent')||[]).filter(function(x){return x.toLowerCase()!==q.toLowerCase()});r.unshift(q);store('rtt_ss_recent',r.slice(0,4))}
 function opt(t,i,href,lead,name,meta,extra,attrs,cls){return '<a class="s-o'+(cls?' '+cls:'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="'+t+'" data-i="'+i+'" href="'+esc(href)+'"'+(attrs||'')+' tabindex="-1">'+lead+'<span class="s-t"><span class="s-on">'+name+(cls==='s-xp'?'':(extra||''))+'</span>'+(meta?'<span class="s-om">'+esc(meta)+'</span>':'')+(cls==='s-xp'&&extra?'<span class="s-xb">'+extra+'</span>':'')+'</span>'+(cls==='s-top'?'<span class="s-go" aria-hidden="true">Open</span>':cls==='s-xp'?'<span class="s-go s-go--b" aria-hidden="true">Book</span>':ic('arrow','s-ar'))+'</a>'}
 function lvo(i,hub,aria,inner,cls){return '<a class="s-o s-lv'+(cls||'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="live" data-i="'+i+'" data-hub="'+esc(hub)+'" href="'+esc(LIVE+'?city='+encodeURIComponent(hub)+'&utm_source=site&utm_medium=search&utm_campaign=christmas-live')+'" aria-label="'+esc(aria)+'" tabindex="-1">'+inner+'</a>'}
@@ -629,7 +634,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  if(EV.length&&!EVf.length)ev='<p class="s-nt" role="presentation">Nothing '+(F==='free'?'free ':'')+'listed'+fw+' yet.</p>';
  var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,x.d?dtile(x.d,'',1):box('train'),mark(x.nm,q),[x.d?'Next ride '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d):'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
  var ch='';(j.ch||[]).forEach(function(x){ch+=opt('service',i++,x.u,box('church'),mark(x.nm,q),[x.town,mi(x.mi),(x.t&&x.t.length?x.t.map(tm).filter(Boolean).join(', '):x.n?plural(x.n,'church','churches'):'')].filter(Boolean).join(' \u00b7 '))});
- function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">Partner</span>',' rel="sponsored nofollow"','s-xp')}
+ function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">Partner</span>',' rel="sponsored nofollow"'+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
  var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');

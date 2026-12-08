@@ -1,6 +1,7 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, ukCitySeo, frCitySeo, deCitySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
+import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, homeFind } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml } from "./trains.js";
@@ -1988,7 +1989,7 @@ async function externalize(html, kv, opt = {}) {
     (all, sAttrs, sBody, cAttrs, cBody) => {
       if (sAttrs !== undefined) {
         const attrs = sAttrs, body = sBody;
-        if (jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN || /\ssrc\s*=/i.test(attrs)) return all;
+        if (jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN || /\ssrc\s*=/i.test(attrs) || /\sdata-rtt-inline\b/i.test(attrs)) return all;   // Dec 7 2026: booking and tracking code stays in the page
         const type = (extAttr(attrs, "type") || "").trim();
         if (!EXT_JS_TYPE.test(type)) return all;
         const j = { body, orig: all, ext: "js", ph: "\u0000EXT" + jobs.length + "\u0000" };
@@ -4129,12 +4130,12 @@ function wkPlus(o) {
   const tagU = (u, from, a) => u + (u.includes("?") ? "&" : "?") + "from=" + from + (a ? "&a=" + a : "");
   const famLine = (x) => x.fam ? `<span class="rtt-wk__xfam">About $${x.fam.usd} for a family of four${x.fam.fees ? ", before fees" : ""}</span>` : "";
   const times = (x) => { if (!x.slots || !x.slots.length) return ""; const by = new Map(); for (const s of x.slots) { if (!by.has(s.d)) by.set(s.d, []); by.get(s.d).push(s); }
-    return `<div class="rtt-wk__xt"><span class="rtt-wk__xtl">Pick a time</span>` + [...by.entries()].map(([d, ss]) => `<span class="rtt-wk__xtd"><b>${wdn(d).slice(0, 3)}</b>` + ss.slice(0, 4).map((s) => `<a href="${mdEsc(tagU(x.u, "wk_time", s.id))}" rel="sponsored nofollow" data-wk-book="${mdEsc(x.id)}" data-wk-slot="${s.id}" aria-label="Book ${mdEsc(x.nm)}, ${mdLongNoYear(d)} at ${mdShortTime(s.st)}">${mdShortTime(s.st)}${s.left ? `<small>${s.left} left</small>` : ""}</a>`).join("") + `</span>`).join("") + `</div>`; };
-  const card = (x, cta) => `<li${x.slots && x.slots.length ? ' class="rtt-wk__xh"' : ""}><a href="${mdEsc(tagU(x.u, "wk_card"))}" rel="sponsored nofollow" data-wk-book="${mdEsc(x.id)}">${x.img ? `<span class="rtt-wk__xi"><img src="${mdEsc(x.img)}" alt="" width="300" height="200" loading="lazy" decoding="async"><b>Partner</b></span>` : `<span class="rtt-wk__xi rtt-wk__xi--none"><b>Partner</b></span>`}<span class="rtt-wk__xb"><strong>${mdEsc(x.nm)}</strong><span>${mdEsc(x.place || "")}</span><span class="rtt-wk__xf"><em>${spots(x)}</em>${x.price ? `<i>${mdEsc(x.price)}</i>` : ""}</span>${famLine(x)}${x.slots && x.slots.length ? "" : `<span class="rtt-wk__xc">${cta}</span>`}</span></a>${times(x)}</li>`;
+    return `<div class="rtt-wk__xt"><span class="rtt-wk__xtl">Pick a time</span>` + [...by.entries()].map(([d, ss]) => `<span class="rtt-wk__xtd"><b>${wdn(d).slice(0, 3)}</b>` + ss.slice(0, 4).map((s) => `<a href="${mdEsc(tagU(x.u, "wk_time", s.id))}" rel="sponsored nofollow" data-wk-book="${mdEsc(x.id)}" data-wk-slot="${s.id}" data-wk-t="${mdEsc(d + " " + s.st)}" aria-label="Book ${mdEsc(x.nm)}, ${mdLongNoYear(d)} at ${mdShortTime(s.st)}">${mdShortTime(s.st)}${s.left ? `<small>${s.left} left</small>` : ""}</a>`).join("") + `</span>`).join("") + `</div>`; };
+  const card = (x, cta, pos) => `<li${x.slots && x.slots.length ? ' class="rtt-wk__xh"' : ""}><a href="${mdEsc(tagU(x.u, "wk_card"))}" rel="sponsored nofollow" data-wk-book="${mdEsc(x.id)}" data-wk-nm="${mdEsc(x.nm)}" data-wk-pos="${pos}"${x.lo > 0 ? ` data-wk-lo="${x.lo}"` : ""}${x.cur ? ` data-wk-cur="${mdEsc(x.cur)}"` : ""}>${x.img ? `<span class="rtt-wk__xi"><img src="${mdEsc(x.img)}" alt="" width="300" height="200" loading="lazy" decoding="async"><b>Partner</b></span>` : `<span class="rtt-wk__xi rtt-wk__xi--none"><b>Partner</b></span>`}<span class="rtt-wk__xb"><strong>${mdEsc(x.nm)}</strong><span>${mdEsc(x.place || "")}</span><span class="rtt-wk__xf"><em>${spots(x)}</em>${x.price ? `<i>${mdEsc(x.price)}</i>` : ""}</span>${famLine(x)}${x.slots && x.slots.length ? "" : `<span class="rtt-wk__xc">${cta}</span>`}</span></a>${times(x)}</li>`;
   const offs = (xd.offers || []).filter((x) => x.days.length).slice(0, 6);
   let book = "";
   if (offs.length) book = `<section class="rtt-wk__sec rtt-wk__xp" id="book" aria-labelledby="wk-book"><h2 class="rtt-wk__h2" id="wk-book">Christmas experiences to book in ${CT} this weekend</h2><p class="rtt-wk__p">${offs.length === 1 ? "One experience" : `${offs.length} experiences`} near ${CT} still ${offs.length === 1 ? "has" : "have"} open spots on ${dd}, including ${mdEsc(offs[0].nm)}${offs[0].price ? ` (${mdEsc(offs[0].price)})` : ""}. ${V("book", [`If we were booking one thing in ${CT} this weekend, we'd start here.`, `These are the ${CT} ones we'd book before Friday.`, `Tickets for these go first in ${CT}, so we'd look here early.`, `Book one of these and the rest of a ${CT} weekend plans itself.`])} Spots are checked with the seller every day; the seller's page has the final word.</p><ul class="rtt-wk__xs" role="list">`
-    + offs.map((x) => card(x, "Book now")).join("") + `</ul><p class="rtt-wk__fine">Partner listings. We earn a commission when you book, at no extra cost to you.</p></section>`;
+    + offs.map((x, i) => card(x, "Book now", i + 1)).join("") + `</ul><p class="rtt-wk__fine">Partner listings. We earn a commission when you book, at no extra cost to you.</p></section>`;
   // 3. watch it live: the city's videos on Christmas Live, as on the events hub, so families know what to expect
   const posts = (xd.live || []).filter((p) => p && p.id && p.event).slice(0, 6);
   for (const p of xd.live || []) if (p && bySlug.has(p.page) && !vids.has(p.page)) vids.set(p.page, p);
@@ -4149,7 +4150,7 @@ function wkPlus(o) {
   // 4. Christmas trains: partner trains to book, then every Christmas train running this weekend within a drive
   const trs = (xd.trains || []).filter((x) => x.days.length).slice(0, 3);
   let trains = "";
-  if (trs.length) trains += `<section class="rtt-wk__sec rtt-wk__xp" id="book-trains" aria-labelledby="wk-btr"><h2 class="rtt-wk__h2" id="wk-btr">Christmas trains to book near ${CT} this weekend</h2><p class="rtt-wk__p">${trs.length === 1 ? `${mdEsc(trs[0].nm)} has` : `${trs.length} Christmas train rides near ${CT}, ${mdEsc(trs[0].nm)} first, have`} open seats on ${dd}.</p><ul class="rtt-wk__xs" role="list">` + trs.map((x) => card(x, "Book seats")).join("") + `</ul><p class="rtt-wk__fine">Partner listings. We earn a commission when you book, at no extra cost to you.</p></section>`;
+  if (trs.length) trains += `<section class="rtt-wk__sec rtt-wk__xp" id="book-trains" aria-labelledby="wk-btr"><h2 class="rtt-wk__h2" id="wk-btr">Christmas trains to book near ${CT} this weekend</h2><p class="rtt-wk__p">${trs.length === 1 ? `${mdEsc(trs[0].nm)} has` : `${trs.length} Christmas train rides near ${CT}, ${mdEsc(trs[0].nm)} first, have`} open seats on ${dd}.</p><ul class="rtt-wk__xs" role="list">` + trs.map((x, i) => card(x, "Book seats", i + 1)).join("") + `</ul><p class="rtt-wk__fine">Partner listings. We earn a commission when you book, at no extra cost to you.</p></section>`;
   if (xd.trainsHtml) trains += xd.trainsHtml;
   // 5. day plans: one neighborhood, one day, a morning, an afternoon and an evening stop; a stop used on one day is
   // only reused the next day when nothing else fits
@@ -4266,16 +4267,24 @@ var WK_BOOK_CSS = `#rtt-wkbk{position:fixed;inset:0;z-index:2147483600;display:f
 .rtt-wkbk__lock{flex:1;text-align:center;font-weight:500;font-size:12px;opacity:.85}.rtt-wkbk__nt{color:#fbf5ea;font-size:13px;text-decoration:underline}
 .rtt-wkbk__f{flex:1;width:100%;border:0;background:#fff}
 @media (max-width:760px){#rtt-wkbk{background:#fff}.rtt-wkbk__p{width:100%;height:100dvh;border-radius:0;box-shadow:none}.rtt-wkbk__bar{padding-top:max(8px,env(safe-area-inset-top))}}`;
-var WK_BOOK_JS = `<script id="rtt-wk-book">(function(d){var sh=null,fr=null,nt=null,open=0;
-function close(back){if(!open)return;open=0;sh.hidden=true;fr.src="about:blank";d.documentElement.style.overflow="";if(back!==false&&history.state&&history.state.rttWkBk)history.back()}
+/* Dec 7 2026 (Matt: detailed analytics for every booking window): the sheet sends booking_open, select_item,
+   booking_progress, booking_new_tab and booking_close through the shared tracker (src/bktrack.js), with the experience,
+   partner, placement, time slot, card position, price and city, and passes FareHarbor's GA4 linking. wk_book stays for
+   the reports built on it. Inline (data-rtt-inline), so a script file that fails to load can't switch tracking off. */
+var WK_BOOK_JS = `<script id="rtt-wk-book" data-rtt-inline>${BK_TRACK}
+(function(d){var sh=null,fr=null,nt=null,open=0;
+function close(back,m){if(!open)return;open=0;sh.hidden=true;fr.src="about:blank";d.documentElement.style.overflow="";try{window.rttBk.close(m||"back_button")}catch(x){}if(back!==false&&history.state&&history.state.rttWkBk)history.back()}
 function build(){sh=d.createElement("div");sh.id="rtt-wkbk";sh.hidden=true;
 sh.innerHTML='<div class="rtt-wkbk__p" role="dialog" aria-modal="true" aria-label="Book this experience"><div class="rtt-wkbk__bar"><button type="button" class="rtt-wkbk__x" aria-label="Close booking and go back to the weekend list"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the weekend</button><span class="rtt-wkbk__lock">Secure booking by FareHarbor</span><a class="rtt-wkbk__nt" target="_blank" rel="noopener sponsored">New tab</a></div><iframe class="rtt-wkbk__f" title="Book with FareHarbor" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
-d.body.appendChild(sh);fr=sh.querySelector("iframe");nt=sh.querySelector(".rtt-wkbk__nt");sh.querySelector(".rtt-wkbk__x").onclick=function(){close()};
-sh.addEventListener("click",function(e){if(e.target===sh)close()});nt.onclick=function(){try{window.gtag&&gtag("event","wk_book_new_tab",{id:nt.getAttribute("data-id")||""})}catch(x){}close()};
-addEventListener("popstate",function(){if(open)close(false)});addEventListener("keydown",function(e){if(e.key==="Escape")close()})}
+d.body.appendChild(sh);fr=sh.querySelector("iframe");nt=sh.querySelector(".rtt-wkbk__nt");sh.querySelector(".rtt-wkbk__x").onclick=function(){close(true,"back_button")};
+fr.addEventListener("load",function(){if(open&&fr.src!=="about:blank")try{window.rttBk.step()}catch(x){}});
+sh.addEventListener("click",function(e){if(e.target===sh)close(true,"outside")});nt.onclick=function(){try{window.gtag&&gtag("event","wk_book_new_tab",{id:nt.getAttribute("data-id")||""});window.rttBk.newTab()}catch(x){}close(true,"new_tab")};
+addEventListener("popstate",function(){if(open)close(false,"browser_back")});addEventListener("keydown",function(e){if(e.key==="Escape")close(true,"escape")})}
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-wk-book][href^='/__rtt/book/']");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();e.stopImmediatePropagation();
-if(!sh)build();var id=a.getAttribute("data-wk-book")||"";fr.src=a.href;nt.href=a.href;nt.setAttribute("data-id",id);sh.hidden=false;open=1;d.documentElement.style.overflow="hidden";try{history.pushState({rttWkBk:1},"")}catch(x){}
-try{window.gtag&&gtag("event","wk_book",{id:id,lightframe:"sheet",transport_type:"beacon"})}catch(x){}
+if(!sh)build();var id=a.getAttribute("data-wk-book")||"",card=a.closest("li"),c=card&&card.querySelector("a[data-wk-nm]")||a,pl=/[?&]from=wk_time/.test(a.href)?"wk_time":"wk_card",root=a.closest("[data-city]"),sec=a.closest("section");
+var o={surface:"weekend",lightframe:"sheet",placement:pl,id:id,name:c.getAttribute("data-wk-nm")||"",partner:id.split(":")[1]||"",price:+(c.getAttribute("data-wk-lo")||0),cur:c.getAttribute("data-wk-cur")||"USD",pos:+(c.getAttribute("data-wk-pos")||0),city:root?root.getAttribute("data-city"):"",slot:a.getAttribute("data-wk-t")||"",kind:sec&&sec.id==="book-trains"?"christmas_train":"christmas_experience",page_type:"weekend"};
+var u=a.href;try{u=window.rttBk.link(a.href)}catch(x){}fr.src=u;nt.href=a.href;nt.setAttribute("data-id",id);sh.hidden=false;open=1;d.documentElement.style.overflow="hidden";try{history.pushState({rttWkBk:1},"")}catch(x){}
+try{window.gtag&&gtag("event","wk_book",{id:id,lightframe:"sheet",placement:pl,item_name:o.name,city:o.city,transport_type:"beacon"})}catch(x){}try{window.rttBk.open(o)}catch(x){}
 setTimeout(function(){try{sh.querySelector(".rtt-wkbk__x").focus()}catch(x){}},50)},true)})(document);</script>`;
 var WK_AREA_CSS = `.rtt-post .rtt-wk .rtt-wk__xs li.rtt-wk__xh{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(43,38,34,.1);box-shadow:0 6px 18px rgba(20,33,61,.06)}
 .rtt-post .rtt-wk .rtt-wk__xs li.rtt-wk__xh>a{flex:1;height:auto;border:0;border-radius:0;box-shadow:none;transform:none}

@@ -350,10 +350,12 @@ assert.ok(tcard && /Royal Gorge/.test(tcard.textContent) && tcard.querySelector(
 { const ck = new window.MouseEvent("click", { bubbles: true, cancelable: true }); tcard.dispatchEvent(ck); await wait(30);
   assert.ok(ck.defaultPrevented, "the page stays");
   const bk = d.querySelector(".s-r .s-bk"); assert.ok(bk && !bk.hidden, "the booking sheet is open, inside the search panel");
-  assert.equal(bk.querySelector("iframe").getAttribute("src"), "/__rtt/book/t1?from=site_search", "through the counted link, tagged");
+  assert.ok(bk.querySelector("iframe").getAttribute("src").startsWith("/__rtt/book/t1?from=site_search&g4=yes&back="), "through the counted link, tagged, with FareHarbor's GA4 linking");
+  assert.ok(calls.includes("gtag:site_search_book_sheet") && calls.includes("gtag:booking_open") && calls.includes("gtag:select_item"), "detailed booking analytics (src/bktrack.js)");
   assert.ok(!d.querySelector(".s-r").hidden, "search stays open underneath");
   input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(20);
-  assert.ok(bk.hidden && !d.querySelector(".s-r").hidden, "Escape closes the booking first, back to the results"); }
+  assert.ok(bk.hidden && !d.querySelector(".s-r").hidden, "Escape closes the booking first, back to the results");
+  assert.ok(calls.includes("gtag:booking_close"), "and says so in GA4 (booking_close)"); }
 // the find row in the page: a tap opens the sheet with the place already typed
 input.value = ""; input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(50); if (!d.querySelector(".s-r").hidden) { input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(50); }
 const fr = d.createElement("div"); fr.innerHTML = '<a class="rtt-find__q" href="/christmas-events-for-kids?q=Boston" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="Boston" data-rtt-ss-how="city_top">Search Boston</a>'; d.body.appendChild(fr);

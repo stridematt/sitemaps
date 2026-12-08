@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 const src = readFileSync(new URL("../src/trains.js", import.meta.url), "utf8");
 const lf = src.slice(src.indexOf("var TR_LF = `") + 13, src.indexOf("`;", src.indexOf("var TR_LF = `")));
-const js = lf.match(/<script id="rtt-lf-js">([\s\S]*?)<\/script>/)[1];
+import { BK_TRACK } from "../src/bktrack.js";
+const js = lf.match(/<script id="rtt-lf-js"[^>]*>([\s\S]*?)<\/script>/)[1].replace("${BK_TRACK}", BK_TRACK);
 const HREF = "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd";
 const page = (w, touch) => {
   const dom = new JSDOM(`<!doctype html><body><div data-tr-ride="ar-vanburen"></div><a id="b" data-tix-go href="${HREF}" target="_blank">Book</a></body>`, { runScripts: "outside-only", url: "https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren" });
