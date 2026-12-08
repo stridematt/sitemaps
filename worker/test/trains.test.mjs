@@ -497,7 +497,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(/<details class="rtt-hx__grp" open><summary><h3 class="rtt-cx__rg" id="st-ne">/.test(h) && /<details class="rtt-hx__grp"><summary><h3 class="rtt-cx__rg">/.test(h), "regions collapse");
   const G = JSON.parse(h.match(/id="xm-data">([\s\S]*?)<\/script>/)[1]);
   assert.equal(G.r[0][13], ""); assert.equal(G.r[0][16], u.page);
-  assert.equal(G.r.length, T.uniq.filter((t) => t.lat != null).length, "every ride is in the search");
+  assert.equal(G.r.length, T.uniq.filter((t) => t.lat != null && !t.sold_out).length, "every ride is in the search but the sold-out ones"); assert.ok(G.r.every((r) => r[18] !== "sold"), "no sold-out ride in the finder");
   assert.equal(G.r[0][0], "The Polar Express Train Ride", "names in title case"); assert.ok(G.r[0].length === 20 || (G.r[0].length === 21 && /asn=fhdn/.test(G.r[0][20]) && /(^|,)bk(,|$)/.test(G.r[0][10])), "next departures, status and price for the cards (and the booking link for a Book instantly ride)");
   assert.ok(!h.includes("xm-filters") || h.includes('data-f="bk"') || !G.r.some((r) => r[20]), "the Book instantly filter when any ride books instantly");
   assert.ok(h.includes("pg: a[16]") && h.includes("var url = r.pg ||") && !h.includes("esc(r.tix)") && h.includes("var promos = {};") && !h.includes("promos.book"), "search cards open ride pages, no book cards");
