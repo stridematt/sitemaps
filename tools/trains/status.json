@@ -2936,5 +2936,31 @@
    ]
   ],
   "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+ },
+ "ct-danbury": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
+  "checked": "2026-12-07",
+  "price": "$31.80 for adults and children 2 to 17; under 2 free",
+  "price_low": 31.8,
+  "price_high": 31.8,
+  "tiers": [
+   [
+    "Adult (18+)",
+    31.8,
+    ""
+   ],
+   [
+    "Child (2-17)",
+    31.8,
+    ""
+   ],
+   [
+    "Toddler (under 2)",
+    0.0,
+    ""
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
  }
 }

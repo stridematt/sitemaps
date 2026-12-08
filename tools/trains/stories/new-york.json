@@ -1871,6 +1871,20 @@
      "p": "The round trip takes about an hour and a half, and hot cocoa is served when you get back to the station."
     }
    ]
+  },
+  "media": {
+   "credit": "Adirondack Railroad",
+   "credit_url": "https://adirondackrr.com/",
+   "social": "ny-tupper-lake-christmas-train-v2-social",
+   "photos": [
+    {
+     "file": "ny-tupper-lake-christmas-train-v2-1",
+     "w": 1280,
+     "h": 727,
+     "alt": "A green and white Adirondack Railroad diesel at the Tupper Lake station",
+     "cap": "The Adirondack Railroad at the Tupper Lake station."
+    }
+   ]
   }
  }
 }

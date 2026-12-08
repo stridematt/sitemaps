@@ -1732,6 +1732,28 @@
      "p": "Mrs. Claus reads one of her favorite Christmas stories. The whole evening takes about 40 minutes."
     }
    ]
+  },
+  "media": {
+   "credit": "Wanamaker, Kempton & Southern Railroad",
+   "credit_url": "https://kemptontrain.com/",
+   "social": "pa-kempton-mrs-claus-bakery-v2-social",
+   "photos": [
+    {
+     "file": "pa-kempton-mrs-claus-bakery-v2-1",
+     "w": 640,
+     "h": 655,
+     "alt": "Mrs. Claus in a red bonnet holding a smiling toddler",
+     "cap": "Mrs. Claus with one of her youngest guests.",
+     "max": 640
+    },
+    {
+     "file": "pa-kempton-mrs-claus-bakery-v2-2",
+     "w": 1280,
+     "h": 673,
+     "alt": "A red WK&S diesel pulling green vintage coaches past a lawn",
+     "cap": "The Wanamaker, Kempton & Southern train at Kempton."
+    }
+   ]
   }
  },
  "pa-kutztown": {
