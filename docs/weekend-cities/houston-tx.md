@@ -11,9 +11,11 @@ Settings: `worker/src/wk-cities/houston-tx.js`. Test: `worker/test/wk-city-houst
 - State guide `/christmas-events/texas` (linked from the guide's breadcrumb).
 - Christmas Live hub: `houston-tx` (the guide's `data-rtt-live-hub`); `/api/live?hub=houston-tx` had 3 posts (Alley
   Theatre, Memorial Park). Thin: the Watch live section will be short until more Houston posts come in.
-- Trains metro: **there is no Houston entry in `TR_METROS`** (trains.js). `metro: "houston"` is set so the link appears
-  as soon as one is added; until then "Christmas trains near Houston this weekend" still shows the rides, without the
-  "Every Christmas train near Houston" link. Adding the metro is a trains.js change, so a separate PR.
+- Trains metro: **no Houston entry in `TR_METROS`, on purpose.** `rtt_trains` (rally-events D1, season 2026) has only 2
+  rides within 100 miles (The Christmas Train at Victory Camp, Alvin; THE POLAR EXPRESS at Galveston Railroad Museum),
+  under `TR_METRO_MIN` (5), and we don't create thin train pages (Matt, Dec 7). "Christmas trains near Houston this
+  weekend" still lists both rides; the "Every Christmas train near Houston" link stays off. `metro: "houston"` only
+  satisfies the settings test.
 
 **2. Areas from the guide's own data.** The guide's JSON-LD had 41 Events, all with ZIPs. Counted by postal code:
 77002 (8), 77034 (5), 77030 (4), 77004, 77009, 77010 (2 each), then one each in 77007, 77017, 77024, 77029, 77035, 77056,
@@ -31,8 +33,9 @@ Settings: `worker/src/wk-cities/houston-tx.js`. Test: `worker/test/wk-city-houst
   day plan). Other areas return themselves.
 
 **3. The rest of the settings:**
-- `short` and `city` "Houston", `unit` "area", `lat`/`lng` 29.7604, -95.3698, `r` 0.4 (wider than NYC's 0.35 because
-  Houston sprawls), `state` "/christmas-events/texas".
+- `short` and `city` "Houston", `unit` "area", `lat`/`lng` 29.7604, -95.3698, `r` 0.5, `state` "/christmas-events/texas".
+  `r` is set from the offers already in rally-offers (see 5): 0.5 is the smallest box (lat plus or minus r, lng plus or
+  minus 1.4r) that reaches the Galveston carriage tour.
 - Stay22: Discovery Green (29.7533, -95.3597), "Downtown Houston", `houston-this-weekend-map`.
 - Intro: two paragraphs in Matt and Kelsey's voice about the drive (the season spread from Downtown to Clear Lake,
   Galveston and The Woodlands), one part of town per day (Hermann Park and Zoo Lights, or Space Center Houston and
@@ -50,13 +53,19 @@ Settings: `worker/src/wk-cities/houston-tx.js`. Test: `worker/test/wk-city-houst
 Downtown, Museum District (Zoo Lights, the landmark), Inner Loop, West Houston, Clear Lake, Galveston and The Woodlands,
 and checks the area and hood splits, the METRO note and that nothing from New York or Chicago appears.
 
-**5. FareHarbor** (Dec 7, `/__rtt/offers?lat=29.7604&lng=-95.3698&r=60&from=2026-12-12&to=2026-12-13`): 4 offers from 3
-partners with weekend dates: Heritage Society Candlelight and Carols Tour ($20 adults, $10 kids), Life of the Party Bus
-"Lost in Houston" Home Alone ride (shared and private), Pedal Party River Oaks light tour. Under 4 partners is thin.
-**Still to do:** the Marketplace scan (`tools/offers/scan_city.js` in a partner.fareharbor.com tab signed in as hello@)
-needs Chrome; then `tools/offers/cities/houston.json` and `node tools/offers/build_city.mjs houston`.
+**5. FareHarbor** (Matt, Dec 7: check our own offers database before scanning). Every offer in rally-offers between
+28.9 and 30.6 N, 94.5 and 96.3 W (all `live`):
+- Showing at `r` 0.4 with weekend dates: Heritage Society Candlelight and Carols Tour (Dec 12 and 13 only), Life of the
+  Party Bus "Lost in Houston" Home Alone ride (shared, and private up to 8), Pedal Party River Oaks light tour. 3 partners.
+- **Carriagehaus Rentals, Christmas Lights Carriage Tour, Galveston** (reviewed, 22 open days, Sunday Dec 13 this
+  weekend): already live but outside the 0.4 box. `r` 0.5 brings it in: **4 partners this weekend**.
+- Buffalo Bayou Partnership Holiday Boat Tour (reviewed, Dec 18 to 30): inside the box, shows from next weekend.
+- The Woodlands Ice Rink Tuesday Night Carol Karaoke (weekdays only), The Good Vibe Farm Front Porch Sleigh and Christmas
+  Dock Set (Tomball) and Goat Yoga Katy ornament painting (Brookshire): in the database, no open dates.
+- Still to do: the Marketplace scan (`tools/offers/scan_city.js`, box about ne 30.20,-94.70 to sw 29.20,-95.90, in a
+  partner.fareharbor.com tab signed in as hello@) for listings not yet in the database; Chrome was not connected.
 
-**6. Still open:** Matt's intro and landmark approval, the FareHarbor scan, a Houston `TR_METROS` entry, the live check
+**6. Still open:** Matt's intro and landmark approval, the FareHarbor Marketplace scan, the live check
 after deploy (`await wkCheck("/christmas-events/houston-tx", "/texas-events/houston/best-christmas-activities")`), the
 phone booking test, and the Search Console check a week after launch.
 
