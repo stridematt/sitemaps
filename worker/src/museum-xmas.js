@@ -63,10 +63,10 @@ export const MUSEUM_XMAS = {
     why: "'buckingham branch railroad excursions' (16) and the railroad's name." },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     rides: ["nj-cape-may-county"],
-    titles: ["Cape May Seashore Lines {year}: Santa Express Tickets", "Cape May Seashore Lines Santa Express {year}"],
-    h1: "Cape May Seashore Lines: Santa Express ({year})",
-    lead: "The Seashore Lines Santa Express: an 85-minute train from Richland or Tuckahoe, with Santa visiting every child on board.",
-    why: "'cape may seashore lines' is the only query so far." },
+    titles: ["Cape May Seashore Lines {year}: Santa Express Schedule", "Cape May Christmas Train {year}: Seashore Lines Santa Express", "Seashore Lines Santa Express {year}"],
+    h1: "Cape May Seashore Lines: Santa Express Schedule from Richland and Tuckahoe ({year})",
+    lead: "The Seashore Lines Santa Express, the Cape May County Christmas train: 85 minutes from Richland or Tuckahoe, with Santa visiting each child at their seat.",
+    why: "Dec 8 2026, Search Console 90 days: 'cape may seashore lines' (60) leads, then 'cape may christmas train' (7), 'seashore lines railroad' (6), 'cape may seashore lines railroad' (5), 'seashore line' (5), 'cape may santa train' (3), 'cape may train ride' (3), 'cape may seashore lines schedule' (2), 'seashore lines santa express' (2), 'tuckahoe nj train station'. Title keeps the railroad's name and Schedule; the H1 names both boarding stations; the post opens with a station chooser and answers 'train to cape may' in the FAQ." },
   "/museums/colebrookdale-railroad-boyertown-pennsylvania": {
     rides: ["pa-colebrookdale", "pa-colebrookdale-night"],
     titles: ["Colebrookdale Railroad Tickets {year}: Boyertown Christmas", "Colebrookdale Railroad {year}: Boyertown Christmas Train"],
