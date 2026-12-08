@@ -1642,8 +1642,24 @@ var SHARED_SKIP_COOKIES = /(?:^|;\s*)(?:Locked|SQ_LANGUAGE_SESSION)=/i;
 /* Dec 3 2026 (Matt: "when you click on any of the flagship pages it is super slow to load"): the hub itself is
    shared the same way (built signed-out, the same page for every visitor and for Googlebot). */
 var SHARED_MORE = /* @__PURE__ */ new Set(["/christmas-events-for-kids"]);
+/* Dec 7 2026 (QA: the first visitor after a rebuild waited 3.4 s, cached visitors 0.5 s): the moved this-weekend pages
+   use the shared finished page too (sharedPage: this data center's copy, then the copy every data center shares in KV,
+   rebuilt after the response has gone out), and the 10-minute cron rebuilds them (warmWeekend), so after a deploy or at
+   midnight the shared copy is already there and nobody, Googlebot included, waits for a build. */
+function wkSharedPath(path) {
+  if (!path || !path.endsWith(MD_WK)) return false;
+  const ob = MOVES.from.get(path.slice(0, -MD_WK.length)); return !!(ob && WK_MOVED.has(ob));
+}
+async function warmWeekend(env, ctx) {
+  try { await loadMoves(env); } catch (e) { return; }
+  const paths = [...WK_MOVED].map((ob) => wkNewBase(ob)).filter(Boolean).map((b) => b + MD_WK);
+  const one = async (p) => { try { const r = await index_default.serve(new Request(SITE_ORIGIN + p, { headers: { "user-agent": "rtt-warm/1 (+https://www.rallytakesthetrain.com)", accept: "text/html" } }), env, ctx); await r.arrayBuffer(); console.log("warm", p, r.status, r.headers.get("x-rtt-page") || ""); } catch (e) { console.log("warm", p, e && e.message); } };
+  for (let i = 0; i < paths.length; i += 3) await Promise.all(paths.slice(i, i + 3).map(one));
+}
+__name(wkSharedPath, "wkSharedPath"); __name(warmWeekend, "warmWeekend");
+export { wkSharedPath };
 function sharedPageRequest(request, path) {
-  if (request.method !== "GET" || !(EXT_PAGES.has(path) || SHARED_MORE.has(path))) return null;
+  if (request.method !== "GET" || !(EXT_PAGES.has(path) || SHARED_MORE.has(path) || wkSharedPath(path))) return null;
   if (request.headers.has("authorization") || SHARED_SKIP_COOKIES.test(request.headers.get("cookie") || "")) return null;
   const url = new URL(request.url);
   for (const k of [...url.searchParams.keys()]) { if (BYPASS_PARAMS.has(k.toLowerCase())) return null; if (TRACKING_PARAM.test(k)) url.searchParams.delete(k); }
@@ -11081,6 +11097,7 @@ var index_default = {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(runScheduler(env, controller.scheduledTime || Date.now()));
     if (env && env.OFFERS_DB) ctx.waitUntil(offersTick(env, controller.scheduledTime || Date.now()).catch((e) => console.log("offers tick", String(e))));
+    ctx.waitUntil(warmWeekend(env, ctx));   // Dec 7 2026: the moved weekend pages, rebuilt into the shared copy every 10 minutes
   },
   async fetch(request, env, ctx) {
     const res = await index_default.serve(request, env, ctx);
