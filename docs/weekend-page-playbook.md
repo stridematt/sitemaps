@@ -542,6 +542,13 @@ After Matt merges (the deploy takes a few minutes; poll the page until the new m
 - **Vary the intros' stock lines.** "Bringing the whole family, grandparents and all? Our day plans below..." in every
   city pulled pairs under 80%; batch 1 and 2 cities each word the grandparents line for their own city.
 
+- **Write each intro from scratch, long, without stock sentences** (Dec 7, batch 3): at 40 cities, pairs of small
+  pages sit near 80%. "This page lists every Christmas event we track in and around X for Saturday and Sunday, with
+  times, prices and the weather" and "is where we would start" in every intro cost about a point each; the batch 1 to 3
+  cities now word them differently. Aim for intros near 600 characters and an `around` note near 400. Check the pair
+  report before the PR: temporarily log pairs under 81% in `wkcity.test.mjs` (`/tmp/shared.mjs` style diff shows which
+  phrases two pages share).
+
 ## 11. NYC history (for reference)
 
 PRs: #640 (move, 301, borough sections), #643 (families' picks, offers, videos, day plans, plan counter), #645 (filter
