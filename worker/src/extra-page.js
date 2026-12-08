@@ -36,6 +36,7 @@ function steps(E) {
 export function extraPageParts(E) {
   if (E.tpl === "show") return showPageParts(E);
   if (E.tpl === "tour") return tourPageParts(E);
+  if (E.tpl === "visit") return visitPageParts(E);
   const url = SITE + extraUrl(E), guideUrl = SITE + E.guide, checked = longDate(E.checked);
   const title = "Wollman Rink Ice Skating 2026: Tickets, Hours & Our Tips";
   const desc = "Skating Wollman Rink in Central Park? Our date night tips, tickets from $28, hours, ice cut times, the waiver and how to skip the long ticket line.";
@@ -170,6 +171,7 @@ ${E.widget ? `<section class="xv-s" id="more-experiences" aria-labelledby="xv-h-
 export function extraMarkdown(E) {
   if (E.tpl === "show") return showMarkdown(E);
   if (E.tpl === "tour") return tourMarkdown(E);
+  if (E.tpl === "visit") return visitMarkdown(E);
   const url = SITE + extraUrl(E), checked = longDate(E.checked), S = steps(E);
   return [
     "# Ice Skating at Wollman Rink in Central Park: Our Date Night Guide",
@@ -607,6 +609,121 @@ const TOUR_CSS = `.rtt-xev.xv--tour{--n:#3a0d16;--d:#5b1722;--i:#f7efe9}
 .xv-why{display:grid;gap:12px;margin:18px 0 0!important}@media(min-width:700px){.xv-why{grid-template-columns:1fr 1fr}}
 .rtt-post .rtt-xev .xv-why li{padding:16px 18px!important;border-radius:16px;background:var(--i)}
 .rtt-post .rtt-xev .xv-why p{margin:0!important;font:400 16px/1.5 Nunito,sans-serif!important;color:#2b2622!important}`;
+
+/* ---- Dec 8 2026 (Matt: "go through the NYC event pages one by one"): the reusable "visit" page. Every word comes from
+   the event's E.page object in extra-events.js, so a new page is data, not code. Same design as Wollman Rink: hero,
+   the short version with a booking card in the right rail, our story, steps, the event's own sections, Instagram,
+   hotels, Viator, good to know, questions, links, who wrote it. ---- */
+const vImg = (E) => (E.img ? (E.img.url || EXTRA_IMG_PATH + E.img.key) : "");
+function visitPageParts(E) {
+  const P = E.page, url = SITE + extraUrl(E), guideUrl = SITE + E.guide, checked = longDate(E.checked);
+  const crumbs = [["Christmas Events for Kids", SITE + "/christmas-events-for-kids"], [E.guideName || "City guide", guideUrl], [E.short, url]];
+  const img = vImg(E), imgUrl = img ? (img.startsWith("http") ? img : SITE + img) : "";
+  const B = P.booking, aff = (b) => b && /viator\.com|stay22|amazon\.|fareharbor/.test(b.url);
+  const go = (b, place, cls) => `<a class="${cls}" href="${esc(b.url)}"${aff(b) ? ` ${VIATOR_ATTRS} data-place="${place}"` : (b.url.startsWith("/") ? "" : ' target="_blank" rel="noopener"')}>${esc(b.cta)}${b.url.startsWith("/") ? "" : '<span class="xv-sr"> (opens in a new tab)</span>'}</a>`;
+  const ticket = (place) => B ? `<aside class="xv-tk" aria-label="${esc(B.label)}" data-nosnippet>
+<div class="xv-tk__a"><p class="xv-tk__k">${esc(B.kicker)}</p><p class="xv-tk__n">${esc(B.name)}</p>
+<dl class="xv-tk__p">${B.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd${v.length > 6 ? ' class="xv-tk__w"' : ""}>${esc(v)}</dd></div>`).join("")}</dl>
+<p class="xv-tk__s">${esc(B.note)}</p></div>
+<div class="xv-tk__b">${go(B, place, "xv-go")}${B.small ? `<p class="xv-tk__s">${esc(B.small)}</p>` : ""}</div></aside>` : "";
+  const sec = (S) => `<section class="xv-s" id="${esc(S.id)}" aria-labelledby="xv-h-${esc(S.id)}"><h2 id="xv-h-${esc(S.id)}">${esc(S.h)}</h2>${(S.ps || []).map((x) => `<p>${esc(x)}</p>`).join("")}${S.list ? `<ul class="xv-ul">${S.list.map((x) => Array.isArray(x) ? `<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>` : `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${S.table ? `<div class="xv-tw"><table class="xv-t"><thead><tr>${S.table[0].map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${S.table.slice(1).map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}${S.link ? `<p><a class="xv-a" href="${esc(S.link[1])}"${S.link[1].startsWith("/") ? "" : ' target="_blank" rel="noopener"'}>${esc(S.link[0])}${S.link[1].startsWith("/") ? "" : '<span class="xv-sr"> (opens in a new tab)</span>'}</a></p>` : ""}${(S.insta || []).map(insta).join("")}${S.small ? `<p class="xv-sm">${esc(S.small)}</p>` : ""}</section>`;
+  const jump = [["our-visit", "Our visit"], ["plan", P.stepsJump || "Plan it"], ...P.sections.filter((x) => x.jump).map((x) => [x.id, x.jump]), ...(E.stay22 ? [["hotels", "Hotels"]] : []), ["questions", "Questions"]];
+  const body = `<style id="rtt-xev-css">${XEV_CSS}${SHOW_CSS}.rtt-xev.xv--visit{${P.colors || ""}}</style><div class="rtt-post"><article class="rtt-xev xv--visit" id="rtt-xev" data-ev="${esc(E.slug)}">
+<header class="xv-hero">
+<div class="xv-hero__t">
+<nav class="xv-bc" aria-label="Breadcrumb">${crumbs.slice(0, -1).map(([n, u]) => `<a href="${esc(u.replace(SITE, ""))}">${esc(n)}</a><span aria-hidden="true">/</span>`).join("")}<span aria-current="page">${esc(E.short)}</span></nav>
+<h1 class="xv-h1">${esc(P.h1[0])}<span>: </span><em>${esc(P.h1[1])}</em></h1>
+<p class="xv-deck">${esc(P.deck)}</p>
+<p class="xv-by">By <a href="/our-story">Kelsey and Matt Cecil</a>${P.by ? `, ${esc(P.by)}` : ""}. Updated <time datetime="${E.checked}">${checked}</time>.</p>
+</div>
+${img ? `<figure class="xv-fig"><img src="${esc(img)}" width="${E.img.w}" height="${E.img.h}" alt="${esc(E.img.alt)}" fetchpriority="high" decoding="async" onerror="this.parentNode.hidden=true">${E.img.credit ? `<figcaption>${esc(E.img.credit)}</figcaption>` : ""}</figure>` : ""}
+</header>
+
+<div class="xv-grid">
+<section class="xv-short" id="short" aria-labelledby="xv-h-short"><h2 id="xv-h-short">The short version</h2>
+<dl>${P.short.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>
+${B ? `<div class="xv-rail">${ticket("top")}</div>` : ""}
+
+<nav class="xv-jump" aria-label="On this page">${jump.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join("")}</nav>
+
+<section class="xv-story" id="our-visit" aria-labelledby="xv-h-story"><h2 id="xv-h-story">${esc(P.storyH)}</h2>
+${P.ours.map((x) => `<p>${esc(x)}</p>`).join("")}
+<div class="xv-take"><div><h3>What we loved</h3><ul>${P.loved.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+<div><h3>Know before you go</h3><ul>${P.know.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
+</section>
+
+<section class="xv-s" id="plan" aria-labelledby="xv-h-plan"><h2 id="xv-h-plan">${esc(P.stepsH)}</h2>
+<ol class="xv-steps">${P.steps.map(([t, x]) => `<li><h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join("")}</ol>${B ? ticket("steps") : ""}</section>
+
+${P.sections.map(sec).join("\n\n")}
+
+${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv-h-stay"><h2 id="xv-h-stay">${esc(P.hotelsH || "Traveling for the holidays? Here are the best hotels for families")}</h2><p>${esc(P.hotels)}</p><p class="xv-sm" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>` : ""}
+
+${E.widget ? `<section class="xv-s" id="more-experiences" aria-labelledby="xv-h-exp"><h2 id="xv-h-exp">${esc(P.widgetH || "More Christmas experiences")}</h2><p>${esc(P.widgetP || "Making a trip of it? These are more Christmas tours and tickets you can book on Viator.")}</p><div class="xv-wd" data-nosnippet>${E.widget}</div><p class="xv-sm" data-nosnippet>We earn a commission if you book through Viator, at no cost to you.</p></section>` : ""}
+
+<section class="xv-s" id="good-to-know" aria-labelledby="xv-h-good"><h2 id="xv-h-good">Good to know</h2>
+<ul class="xv-ul">${P.good.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}</ul></section>
+
+${E.banner ? `<aside class="xv-vb" aria-label="Viator" data-nosnippet>${E.banner}</aside>` : ""}
+
+<section class="xv-s" id="questions" aria-labelledby="xv-h-faq"><h2 id="xv-h-faq">Questions people ask us</h2>${P.faq.map(([q, a]) => `<details class="xv-f"><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("")}</section>
+
+<section class="xv-s" id="more" aria-labelledby="xv-h-more"><h2 id="xv-h-more">${esc(P.moreH || "More Christmas nearby")}</h2>
+<ul class="xv-more">${E.links.concat(E.related || []).map(([p, n, s]) => `<li><a href="${esc(p)}">${esc(n)}</a><span>${esc(s)}</span></li>`).join("")}</ul></section>
+
+<footer class="xv-who" aria-labelledby="xv-h-who"><h2 id="xv-h-who">Who wrote this, and how we checked it</h2>
+<p><a href="/our-story">Kelsey and Matt Cecil</a> run Rally Takes the Train. Kelsey wrote the picture book, and Matt builds this site. ${esc(P.whoP)}</p>
+<ul class="xv-ul">${P.who.map(([t, u]) => `<li>${esc(t)}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">Source<span class="xv-sr"> (opens in a new tab)</span></a>.` : ""}</li>`).join("")}</ul>
+<p class="xv-sm">Hosts change details. Check the official site before you go.</p></footer>
+
+</div>
+${B ? `<div class="xv-bar" id="xv-bar" data-nosnippet><span><b>${esc(B.barB)}</b> ${esc(B.barT)}</span>${go(B, "bar", "xv-go xv-go--s")}</div>` : ""}
+<script>${XEV_JS}</script>
+</article></div>`;
+
+  const V = P.venue;
+  const place = { "@type": V.types, "@id": url + "#place", name: V.name, url: V.url, publicAccess: true, ...(imgUrl ? { image: imgUrl } : {}),
+    address: { "@type": "PostalAddress", ...V.address, addressCountry: "US" }, geo: { "@type": "GeoCoordinates", latitude: E.lat, longitude: E.lng }, hasMap: mapUrl(E),
+    ...(V.hours ? { openingHoursSpecification: V.hours.map(([d, o, c, f, t]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: d.map((x) => "https://schema.org/" + x), opens: o, closes: c, validFrom: f, validThrough: t })) } : {}) };
+  const ev = { "@type": P.evType || "Event", "@id": url + "#event", name: E.name, url, mainEntityOfPage: { "@id": url }, description: P.evDesc,
+    startDate: E.from, endDate: E.to, eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventSchedule: { "@type": "Schedule", startDate: E.from, endDate: E.to, repeatFrequency: "P1D", scheduleTimezone: E.tz || "America/New_York" },
+    location: { "@id": url + "#place" }, ...(imgUrl ? { image: [imgUrl] } : {}), organizer: { "@type": "Organization", name: E.host.name, url: E.host.home || E.host.url },
+    ...(P.offers ? { offers: P.offers.map(([n, pr, u]) => ({ "@type": "Offer", name: n, price: String(pr), priceCurrency: "USD", url: u, availability: "https://schema.org/InStock" })) } : {}),
+    isAccessibleForFree: !!P.free, inLanguage: "en-US", audience: { "@type": "PeopleAudience", audienceType: "Families with children" } };
+  const g = [
+    { "@type": "WebPage", "@id": url, url, name: P.title, description: P.desc, inLanguage: "en-US", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" },
+      mainEntity: { "@id": url + "#event" }, about: { "@id": url + "#place" }, author: AUTHORS, ...(imgUrl ? { primaryImageOfPage: { "@id": url + "#image" } } : {}),
+      datePublished: E.checked, dateModified: E.checked, lastReviewed: E.checked, reviewedBy: AUTHORS,
+      speakable: { "@type": "SpeakableSpecification", cssSelector: [".xv-short", ".xv-story"] }, significantLink: E.links.map((l) => SITE + l[0].split("?")[0]) },
+    { "@type": "Article", "@id": url + "#article", headline: P.h1.join(": "), description: P.desc, inLanguage: "en-US", author: AUTHORS, publisher: { "@id": SITE + "/#org" },
+      datePublished: E.checked, dateModified: E.checked, mainEntityOfPage: { "@id": url }, about: { "@id": url + "#place" }, mentions: { "@id": url + "#event" },
+      articleSection: P.section || "Christmas events", ...(imgUrl ? { image: { "@id": url + "#image" } } : {}) },
+    ...(imgUrl ? [{ "@type": "ImageObject", "@id": url + "#image", url: imgUrl, contentUrl: imgUrl, width: E.img.w, height: E.img.h, caption: E.img.alt, ...(E.img.credit ? { creditText: E.img.credit } : {}) }] : []),
+    { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: crumbs.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: u })) },
+    ev, place,
+    { "@type": "HowTo", "@id": url + "#plan", name: P.howto, inLanguage: "en-US", step: P.steps.map(([t, x], i) => ({ "@type": "HowToStep", position: i + 1, name: t, text: x, url: url + "#plan" })) },
+    { "@type": "FAQPage", "@id": url + "#faq", mainEntity: P.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ];
+  const ld = `<script type="application/ld+json" id="rtt-xev-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
+  return { title: P.title, desc: P.desc, url, body, ld, img: imgUrl ? { wide: { url: imgUrl, w: E.img.w, h: E.img.h } } : null };
+}
+function visitMarkdown(E) {
+  const P = E.page, url = SITE + extraUrl(E), checked = longDate(E.checked);
+  return [
+    `# ${P.h1.join(": ")}`,
+    `By Kelsey and Matt Cecil${P.by ? `, ${P.by}` : ""}. Updated ${checked}. Page: ${url}`,
+    "## The short version", P.short.map(([k, v]) => `- ${k}: ${v}`).join("\n") + (P.booking ? `\n- ${P.booking.cta}: ${P.booking.url.startsWith("/") ? SITE + P.booking.url : P.booking.url}` : ""),
+    `## ${P.storyH}`, P.ours.join("\n\n"),
+    "### What we loved", P.loved.map((x) => "- " + x).join("\n"), "### Know before you go", P.know.map((x) => "- " + x).join("\n"),
+    `## ${P.stepsH}`, P.steps.map(([t, x], i) => `${i + 1}. ${t}. ${x}`).join("\n"),
+    ...P.sections.flatMap((S) => [`## ${S.h}`, [...(S.ps || []), ...(S.list || []).map((x) => Array.isArray(x) ? `- ${x[0]}: ${x[1]}` : `- ${x}`), ...(S.table ? S.table.slice(1).map((r) => `- ${r.join(": ")}`) : []), ...(S.link ? [`${S.link[0]}: ${S.link[1].startsWith("/") ? SITE + S.link[1] : S.link[1]}`] : [])].join("\n\n")]),
+    "## Good to know", P.good.map(([k, v]) => `- ${k}: ${v}`).join("\n"),
+    "## Questions people ask us", P.faq.map(([q, a]) => `### ${q}\n${a}`).join("\n\n"),
+    `## ${P.moreH || "More Christmas nearby"}`, E.links.concat(E.related || []).map(([p, n, s]) => `- [${n}](${SITE}${p}): ${s}`).join("\n"),
+    "## Who wrote this, and how we checked it", `Kelsey and Matt Cecil run Rally Takes the Train. ${P.whoP} ` + P.who.map(([t, u]) => `${t}${u ? ` (${u})` : ""}`).join(" "),
+  ].join("\n\n") + "\n";
+}
 
 const XEV_JS = `(function(d,w){var a=d.getElementById('rtt-xev');if(!a)return;
 try{var wd=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long'}).format(new Date()),r=a.querySelector('tr[data-day="'+wd+'"]');if(r){r.className='is-today';var b=d.createElement('span');b.className='xv-today';b.textContent='Today';r.querySelector('th').appendChild(b)}}catch(e){}
