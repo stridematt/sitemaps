@@ -201,7 +201,12 @@ export function citySeo(c) {
     title = fit([`Christmas Events & Activities in ${C} Today, Sunday ${mo} ${t.getUTCDate()}`, `${C} Christmas Events & Activities Today, ${mo} ${t.getUTCDate()}`, `${C} Christmas Events Today, ${mo} ${t.getUTCDate()}`]);
     lead = `${N(c.today, "events and things to do")} in ${C} today (${today})${fr}`;
   } else {
-    title = fit([`Christmas Events & Activities in ${C} This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend`, `${C} Christmas Events This Weekend: ${pair}`, `${C} Christmas Events: ${pair}`]);
+    /* Dec 8 2026 (Search Console, the 23 guides without a weekend page, Nov 24 to Dec 7): "today" searches click best
+       (5.6% CTR, 3.9% across all guides) and "events" and "activities" lead the impressions, so a weekday title with
+       events on today says "Today & This Weekend", as the weekend pages do. c.mk: the Frankfurt guide, whose
+       searches are "christmas market" (69% of its impressions), names the market first. */
+    const mk = c.mk ? "Christmas Market & Events" : "Christmas Events & Activities";
+    title = fit([...(c.today ? [`${C} ${mk} Today & This Weekend`, `${mk} in ${C} Today & This Weekend`, `${C} Christmas Events Today & This Weekend`] : []), `Christmas Events & Activities in ${C} This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend`, `${C} Christmas Events This Weekend: ${pair}`, `${C} Christmas Events: ${pair}`]);
     lead = `${N(c.weekend, "events and things to do")} in ${C} this weekend (${pair})${fr}${c.today ? `, plus ${f(c.today)} today` : ""}`;
   }
   /* Dec 6 2026: a guide with its own big events (c.hl: Canada and the UK) names them in place of the generic line */
@@ -232,7 +237,9 @@ export function ukCitySeo(c) {
     title = fit([`Christmas Events for Kids in ${C} Today, Sunday ${d}`, `Christmas Events in ${C} Today, Sunday ${d}`, `${C} Christmas Events Today, Sunday ${d}`, `${C} Christmas Events Today, ${dn(c.day)} ${mS(c.day)}`]);
     lead = `${N(c.today)} in ${C} today (Sunday ${d})${fr}`;
   } else {
-    title = fit([`Christmas Events for Kids in ${C} This Weekend, ${pairS}`, `Christmas Events in ${C} This Weekend, ${pairL}`, `Christmas Events in ${C} This Weekend, ${pairS}`, `${C} Christmas Events This Weekend, ${pairS}`, `${C} Christmas Events, ${pairS}`]);
+    // Dec 8 2026 (Search Console): "today" clicks best across the guides, so a weekday with events on today says
+    // "Today and This Weekend" (with "for Kids", the UK guides' own searches, when it fits)
+    title = fit([...(c.today ? [`Christmas Events for Kids in ${C} Today and This Weekend`, `Christmas Events in ${C} Today and This Weekend`] : []), `Christmas Events for Kids in ${C} This Weekend, ${pairS}`, `Christmas Events in ${C} This Weekend, ${pairL}`, `Christmas Events in ${C} This Weekend, ${pairS}`, `${C} Christmas Events This Weekend, ${pairS}`, `${C} Christmas Events, ${pairS}`]);
     lead = `${N(c.weekend)} in ${C} this weekend (${pairL})${fr}`;
   }
   const hl = c.hl || [], list = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];

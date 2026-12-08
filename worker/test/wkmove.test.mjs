@@ -237,9 +237,10 @@ await t("sharing: a share row under the intro and a share block at the end, ever
 await t("no competition: the guide targets the season, the weekend page owns this weekend", () => {
   const g = M.guideSeo(city);
   const title = (g.match(/<title>([^<]*)<\/title>/) || [])[1], d = (g.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
-  assert.match(title, /^NYC Christmas Events 2026: \d+ Things to Do with Kids$/, title);
+  // Dec 8 2026 (Search Console): activities and free in the title, where they fit
+  assert.match(title, /^NYC Christmas Events 2026: \d+ (?:Activities for Kids|Kids Activities|Activities)(?:, \d+ Free)?$/, title);
   assert.ok(!/weekend|today/i.test(title) && !/weekend|today/i.test(d), d);
-  assert.match(d, /^All \d+ Christmas events in New York City for 2026(?:, \d+ (?:of them )?free)?(?:, researched by Matt and Kelsey)?[:.]/);
+  assert.match(d, /^All \d+ Christmas events (?:and activities in and near |in )New York City for 2026(?:, \d+ (?:of them )?free)?(?:, researched by Matt and Kelsey)?[:.]/);
   assert.ok(d.length <= 158 && !/[\u2013\u2014!]/.test(d), d);
   const wt = (wk.match(/<title>([^<]*)<\/title>/) || [])[1];
   assert.match(wt, /This Weekend/);
