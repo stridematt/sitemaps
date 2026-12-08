@@ -124,7 +124,8 @@ export async function viatorXmasTags(env, f = fetch, kv = env.RTT_ASSETS) {
    bulk catalog feed (if Viator grants Full access) can replace the searches and keep the list and the title rules. */
 // currencies /search/freetext accepts (docs.viator.com/partner-api/technical, update of Feb 4 2025)
 export const VIATOR_CURRENCIES = new Set("USD AUD BRL CAD CHF DKK EUR GBP HKD INR JPY NOK NZD SEK SGD TWD ZAR AED ARS CLP CNY COP FJD IDR ILS ISK KRW MXN MYR PEN PHP PLN RUB THB TRY VND".split(" "));
-const TZ = { tx: "America/Chicago", il: "America/Chicago", ut: "America/Denver", co: "America/Denver", ca: "America/Los_Angeles", wa: "America/Los_Angeles", ny: "America/New_York", ga: "America/New_York" };
+// every state (Dec 8 2026: the second weekend batch added Phoenix, Nashville, Indianapolis and others)
+const TZ = { al: "America/Chicago", ak: "America/Anchorage", az: "America/Phoenix", ar: "America/Chicago", ca: "America/Los_Angeles", co: "America/Denver", ct: "America/New_York", de: "America/New_York", dc: "America/New_York", fl: "America/New_York", ga: "America/New_York", hi: "Pacific/Honolulu", id: "America/Boise", il: "America/Chicago", in: "America/Indiana/Indianapolis", ia: "America/Chicago", ks: "America/Chicago", ky: "America/New_York", la: "America/Chicago", me: "America/New_York", md: "America/New_York", ma: "America/New_York", mi: "America/Detroit", mn: "America/Chicago", ms: "America/Chicago", mo: "America/Chicago", mt: "America/Denver", ne: "America/Chicago", nv: "America/Los_Angeles", nh: "America/New_York", nj: "America/New_York", nm: "America/Denver", ny: "America/New_York", nc: "America/New_York", nd: "America/Chicago", oh: "America/New_York", ok: "America/Chicago", or: "America/Los_Angeles", pa: "America/New_York", ri: "America/New_York", sc: "America/New_York", sd: "America/Chicago", tn: "America/Chicago", tx: "America/Chicago", ut: "America/Denver", vt: "America/New_York", va: "America/New_York", wa: "America/Los_Angeles", wv: "America/New_York", wi: "America/Chicago", wy: "America/Denver" };
 const keyOf = (d) => d.id ? "d" + d.id : "wk:" + d.wk;
 
 // the weekend-page cities (src/wk-cities) in the shape the search wants; `first` go to the front of the queue
@@ -139,6 +140,14 @@ export function viatorCities(wk, first = []) {
 export function viatorDestList(file, wk, first = []) {
   const cities = viatorCities(wk, first), list = ((file && file.destinations) || []).filter((d) => d && d.id && d.lat != null && d.path)
     .map((d) => ({ id: String(d.id), name: d.name, lat: +d.lat, lng: +d.lng, cc: d.cc || "US", region: d.region || null, tz: d.tz || "UTC", cur: VIATOR_CURRENCIES.has(d.cur) ? d.cur : "USD", path: d.path, cities: d.cities || 0, ...(d.wk ? { wk: d.wk, wk_lat: d.wk_lat, wk_lng: d.wk_lng } : {}) }));
+  // a weekend city added after the list was built takes the list's destination within 40 km (the same CITY rule as the
+  // build), so it is not searched twice; only a city with none goes the old way, by name, as its own place
+  for (const c of cities) {
+    if (list.some((d) => d.wk === c.slug)) continue;
+    const near = list.filter((d) => !d.wk).map((d) => ({ d, km: kmOf(c.lat, c.lng, d.lat, d.lng) })).filter((x) => x.km <= 40).sort((a, b) => a.km - b.km);
+    const hit = near.find((x) => String(x.d.name).toLowerCase() === c.city.toLowerCase()) || near[0];
+    if (hit) Object.assign(hit.d, { wk: c.slug, wk_lat: c.lat, wk_lng: c.lng, path: c.guide || hit.d.path });
+  }
   const have = new Set(list.map((d) => d.wk).filter(Boolean));
   const extra = cities.filter((c) => !have.has(c.slug)).map((c) => ({ id: null, name: c.city, lat: c.lat, lng: c.lng, cc: "US", region: c.region, tz: c.tz, cur: "USD", path: c.guide, cities: 1, wk: c.slug, wk_lat: c.lat, wk_lng: c.lng }));
   // every weekend city first, in the weekend order (`first` at the front), whether the list placed it or not

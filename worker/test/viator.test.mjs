@@ -80,10 +80,10 @@ assert.deepEqual(r1.cities.map((c) => c.wk), cities.slice(0, 4).map((c) => c.slu
 assert.equal(r1.cities[0].wk, "san-antonio-tx"); assert.equal(r1.cities[0].found, 1); assert.equal(r1.cities[0].seen, 3);
 const r2 = await viatorTick(env, list0, now, fake);
 assert.equal(r2.cities[0].wk, cities[4].slug, "the first four are done for today");
-await viatorTick(env, list0, now, fake);
-assert.deepEqual(await viatorTick(env, list0, now, fake), { idle: true }, "all eleven done in three runs");
+for (let i = 2; i < Math.ceil(cities.length / 4); i++) await viatorTick(env, list0, now, fake);
+assert.deepEqual(await viatorTick(env, list0, now, fake), { idle: true }, "every weekend city done, four per run");
 assert.equal(Object.keys(await env.RTT_ASSETS.get("viator:status", "json")).length, cities.length, "every place's last result is kept for the health page");
-assert.equal((await env.RTT_ASSETS.get("viator:sum", "json")).destinations, 11);
+assert.equal((await env.RTT_ASSETS.get("viator:sum", "json")).destinations, WK_CITIES.length);
 // one failed term does not lose the city; every term failing does
 let n500 = 0; const flaky = async (url, init) => { const b = init.body ? JSON.parse(init.body) : {}; if (b.searchTerm === "santa") { n500++; return new Response("{}", { status: 500 }); } return fake(url, init); };
 assert.equal((await viatorCity(env, cities[0], flaky)).length, 1); assert.equal(n500, 1);
@@ -179,6 +179,9 @@ const Q = viatorDestList(file, WK_CITIES, ["san-antonio-tx", "salt-lake-city-ut"
 assert.equal(Q.length, 4 + WK_CITIES.length - 1); assert.deepEqual(Q.slice(0, 2).map((d) => d.wk), ["san-antonio-tx", "salt-lake-city-ut"]);
 assert.deepEqual(Q.slice(0, WK_CITIES.length).map((d) => d.wk), cities.map((c) => c.slug), "weekend order kept, placed or not");
 assert.equal(Q.find((d) => d.wk === "dallas-tx").id, "684"); assert.deepEqual(Q.slice(-3).map((d) => d.id), ["737", "66", "334"]);
+// a weekend city added after the list was built takes the listed destination near it (not a second search of the same place)
+const late = viatorDestList({ destinations: L0.map((d) => { const { wk, wk_lat, wk_lng, ...rest } = d; return rest; }) }, [{ hub: "dallas-tx", city: "Dallas", lat: 32.7767, lng: -96.797, guide: "/texas-events/dallas/best-christmas-activities" }]);
+assert.equal(late.length, L0.length); assert.deepEqual([late[0].id, late[0].wk, late[0].path], ["684", "dallas-tx", "/texas-events/dallas/best-christmas-activities"]);
 assert.equal(viatorPerRun(11), 4); assert.equal(viatorPerRun(1500), 13); assert.equal(viatorPerRun(5000), 14, "thousands of destinations cycle in about a day, capped per run");
 
 // one fake Viator for the destinations: London's search must ask for pounds, Tokyo's for yen; one product sits in both
