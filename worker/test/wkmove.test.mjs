@@ -70,9 +70,9 @@ let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok  ", 
 const nodes = (h) => [...h.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).flatMap((j) => j["@graph"] || [j]);
 
 await t("links to the NYC weekend page point at the new address, anchors kept; other cities' weekend pages stay", () => {
-  const o = rewriteMoves(`<a href="${OLD}/this-weekend#today">a</a><a href="${SITE}${OLD}/this-weekend">b</a><a href="${OLD}/this-weekend#d2026-12-12">c</a><a href="/christmas-events/boston-ma/this-weekend">d</a><a href="${OLD}#ev-a">e</a>`);
+  const o = rewriteMoves(`<a href="${OLD}/this-weekend#today">a</a><a href="${SITE}${OLD}/this-weekend">b</a><a href="${OLD}/this-weekend#d2026-12-12">c</a><a href="/christmas-events/eugene-or/this-weekend">d</a><a href="${OLD}#ev-a">e</a>`);
   assert.ok(o.includes(`href="${NEW}/this-weekend#today"`) && o.includes(`href="${SITE}${NEW}/this-weekend"`) && o.includes(`${NEW}/this-weekend#d2026-12-12`));
-  assert.ok(o.includes('href="/christmas-events/boston-ma/this-weekend"'));
+  assert.ok(o.includes('href="/christmas-events/eugene-or/this-weekend"'));
   assert.ok(o.includes(`href="${NEW}#ev-a"`));
   assert.ok(!o.includes(OLD));
 });
@@ -264,7 +264,7 @@ await t("links in: NYC event pages, the New York state guide and the hub's weeke
   assert.ok(o.indexOf('class="rtt-wkx"') > o.indexOf("rvx-micro") && o.includes(`href="${NEW}/this-weekend" data-wkx="event"`) && o.includes("More on this weekend in NYC"));
   assert.ok(o.includes(`<li><a href="${NEW}/this-weekend">Christmas events in New York City this weekend<span>`));
   assert.equal(M.wkInbound(o, "/christmas-events/grand-central-holiday-fair-new-york-ny"), o, "once");
-  assert.ok(!M.wkInbound(ev.replaceAll(NEW, "/christmas-events/boston-ma"), "/christmas-events/faneuil-hall-boston-ma").includes("rtt-wkx"), "only cities with a moved weekend page");
+  assert.ok(!M.wkInbound(ev.replaceAll(NEW, "/christmas-events/eugene-or"), "/christmas-events/fifth-street-market-eugene-or").includes("rtt-wkx"), "only cities with a moved weekend page");
   const st = M.wkInbound(`<html><head></head><body><div class="blog-item-title"><h1>Christmas Events for Kids in New York (2026)</h1></div></body></html>`, "/christmas-events/new-york");
   assert.ok(st.includes('data-wkx="state"') && st.indexOf('class="rtt-wkx"') > st.indexOf("</h1>"));
   const hub = M.wkHubLinks(`<section class="rtt-hx__sec xn-wk" id="this-weekend"><ul class="xn-wk__l" role="list"><li>x</li></ul><p class="rtt-hx__p"><button>go</button></p></section>`);
@@ -358,6 +358,6 @@ await t("FareHarbor times and family price come from FareHarbor's own booking ca
 await t("speed: moved weekend pages use the shared finished page (stale-while-revalidate, KV across data centers)", () => {
   assert.equal(M.wkSharedPath(NEW + "/this-weekend"), true, "the moved weekend page is shared");
   assert.equal(M.wkSharedPath(NEW), false, "the guide itself is decided elsewhere (EXT_PAGES)");
-  assert.equal(M.wkSharedPath("/christmas-events/boston-ma/this-weekend"), false, "a city that hasn't moved keeps its own path");
+  assert.equal(M.wkSharedPath("/christmas-events/eugene-or/this-weekend"), false, "a city that hasn't moved keeps its own path");
 });
 console.log(n + " weekend move tests passed");

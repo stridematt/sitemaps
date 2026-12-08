@@ -1,0 +1,48 @@
+name: commission-health
+
+# Every hour: does every FareHarbor booking link on the train pages carry Rally's referral tags, do the booking
+# scripts parse, and is the FareHarbor seat check running? See tools/trains/commission_health.mjs. On a problem this
+# run fails and an issue titled "Commission health check failing" is opened (or updated); GitHub emails both. The
+# issue closes itself once every check passes again. Started by the Worker's scheduler (worker/src/scheduler.js);
+# the schedule below is the fallback.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: commission-health
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run the checks
+        id: checks
+        run: |
+          set +e
+          node tools/trains/commission_health.mjs
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          cat health.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the issue
+        run: |
+          title="Commission health check failing"
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ "${{ steps.checks.outputs.rc }}" != "0" ]; then
+            if [ -n "$num" ]; then gh issue edit "$num" --body-file health.md
+            else gh issue create --title "$title" --body-file health.md; fi
+            exit 1
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All checks pass again. $(head -1 health.md)"
+          fi
