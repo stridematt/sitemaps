@@ -58,6 +58,13 @@ const XD = {
 };
 const wk = M.mdWeekendPage(city, OLD, null, null, XD);
 assert.ok(wk, "the page builds");
+// Dec 7 2026: a Viator tour is a card that opens viator.com in a new tab, says Viator, and stays out of structured data
+{ const wv = M.mdWeekendPage(city, OLD, null, null, { ...XD, offers: [...XD.offers, { id: "viator:12345p1:12345P1", u: "/__rtt/book/viator%3A12345p1%3A12345P1", nm: "Viator Holiday Trolley Tour", place: "New York City", price: "From $49", days: ["2026-12-12"], lo: 49, cur: "USD", pv: "viator", img: "https://media.tacdn.com/a.jpg" }] });
+  const a = (wv.match(/<a [^>]*data-wk-book="viator:12345p1:12345P1"[^>]*>[\s\S]*?<\/a>/) || [""])[0];
+  assert.ok(/target="_blank"/.test(a) && /rel="sponsored nofollow noopener"/.test(a) && /data-wk-pv="viator"/.test(a) && /<b>Viator<\/b>/.test(a), "Viator card: new tab, sponsored, labelled");
+  const ld = [...wv.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("");
+  assert.ok(ld.includes("Holiday Lights Bus Tour") && !ld.includes("Viator Holiday Trolley Tour"), "Viator tours are not in structured data");
+  assert.ok(/id\.indexOf\("viator:"\)===0/.test(wv), "the booking script sends Viator cards to a new tab"); }
 
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok  ", name); };
 const nodes = (h) => [...h.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).flatMap((j) => j["@graph"] || [j]);
