@@ -507,10 +507,12 @@ export function baFromRows(path, rows, now = Date.now(), lang = "en") {
   const city = (BA_ALIAS[path] && BA_ALIAS[path].city) || (BA[path] && BA[path][0]) || BA_CITY[path] || (path.split("/")[2] || "").split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace(/^St /, "St. ");
   return { city, items, meta, cur: String(vis[0].currency || "USD").toUpperCase(), lang };
 }
+// Dec 8 2026: Viator tours now carry a flagship guide's path too; the book-ahead block is FareHarbor's (numeric items,
+// our booking sheet), so Viator stays out of it
 export async function baFromDb(env, path, now = Date.now()) {
   const db = env && env.OFFERS_DB; if (!db) return null;
   const al = BA_ALIAS[path], lang = al ? al.lang : "en";
   const rows = (await db.prepare(`SELECT ${lang !== "en" ? "t.name AS t_name, t.place AS t_place, t.price_text AS t_price_text, t.blurb AS t_blurb, t.duration AS t_duration, t.ages AS t_ages, " : ""}o.id, o.provider, o.company, o.item, o.name, o.operator, o.place, o.lat, o.lng, o.cc, o.region, o.tz, o.city_path, o.event_slug, o.kinds, o.ages, o.duration, o.basis, o.price_text, o.currency, o.blurb, o.image, o.cta, o.tier, a.base, a.mask, a.next_open, a.last_open, a.open_days, a.price_low, a.price_high, a.checked_at, a.fails, p.status AS pstatus, p.fails AS pfails
-    FROM offers o JOIN offer_avail a ON a.offer_id = o.id JOIN providers p ON p.id = o.provider${lang !== "en" ? " LEFT JOIN offer_text t ON t.offer_id = o.id AND t.lang = ?2" : ""} WHERE o.city_path = ?1 AND o.status = 'live'`).bind(...(lang !== "en" ? [al.path, lang] : [path])).all()).results || [];
+    FROM offers o JOIN offer_avail a ON a.offer_id = o.id JOIN providers p ON p.id = o.provider${lang !== "en" ? " LEFT JOIN offer_text t ON t.offer_id = o.id AND t.lang = ?2" : ""} WHERE o.city_path = ?1 AND o.status = 'live' AND o.provider <> 'viator'`).bind(...(lang !== "en" ? [al.path, lang] : [path])).all()).results || [];
   return baFromRows(path, rows, now, lang);
 }
