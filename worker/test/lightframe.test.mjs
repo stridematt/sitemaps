@@ -4,9 +4,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 const src = readFileSync(new URL("../src/trains.js", import.meta.url), "utf8");
-const lf = src.slice(src.indexOf("var TR_LF = `") + 13, src.indexOf("`;", src.indexOf("var TR_LF = `")));
+const lf0 = src.slice(src.indexOf("var TR_LF = `") + 13, src.indexOf("`;", src.indexOf("var TR_LF = `")));
 import { BK_TRACK } from "../src/bktrack.js";
-const js = lf.match(/<script id="rtt-lf-js"[^>]*>([\s\S]*?)<\/script>/)[1].replace("${BK_TRACK}", BK_TRACK);
+// evaluated as the template literal it is, so escapes come out as the Worker serves them
+const lf = new Function("BK_TRACK", "return `" + lf0 + "`")(BK_TRACK);
+const js = lf.match(/<script id="rtt-lf-js"[^>]*>([\s\S]*?)<\/script>/)[1];
 const HREF = "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd";
 const page = (w, touch) => {
   const dom = new JSDOM(`<!doctype html><body><div data-tr-ride="ar-vanburen"></div><a id="b" data-tix-go href="${HREF}" target="_blank">Book</a></body>`, { runScripts: "outside-only", url: "https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren" });
@@ -90,4 +92,10 @@ const page = (w, touch) => {
   assert.ok(TR.trBookBtn(g("co-antonito"), day, "x") || g("co-antonito").sold_out !== true, "a check older than six hours is ignored");
   TR.trFh.rides = null;
   console.log("ok   FareHarbor availability decides Book instantly, the railroad's page or the 2027 alert"); }
-console.log("7 lightframe tests passed");
+// Dec 7 2026: the scripts as the Worker serves them (template literals evaluated) must parse; an unescaped regex in
+// the booking tracker broke the Lightframe on every page for two hours
+{ const TR = await import("../src/trains.js");
+  const page = TR.trBuyAssetsX('<html><head></head><body><a href="https://fareharbor.com/embeds/book/x/items/1/?asn=fhdn" data-buy-go="x">b</a><button data-tr-alert="x">s</button></body></html>');
+  for (const id of ["rtt-lf-js", "rtt-buy-js", "rtt-so-js"]) { const m = page.match(new RegExp(`<script id="${id}"[^>]*>([\\s\\S]*?)<\\/script>`)); assert.ok(m, id); assert.doesNotThrow(() => new Function(m[1]), id + " parses"); }
+  console.log("ok   the served booking scripts parse"); }
+console.log("8 lightframe tests passed");

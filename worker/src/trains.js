@@ -1495,7 +1495,7 @@ function trBookBtn(t0, day, from, cls) {
   const ix = trState && trState.ix, t = t0 && t0.dup_of && ix && ix.byId ? ix.byId.get(t0.dup_of) || t0 : t0;
   if (!t || !t.fhdn || !t.book || t.status === "postponed" || t.status === "cancelled") return "";
   const s = trCmpState(t, day || trLocal(t.tz).day); if (s[2] === "ended" || s[2] === "sold") return "";
-  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-buy-go="${from}" data-ride="${trEsc(t.id)}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
+  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-buy-go="${from}" data-ride="${trEsc(t.id)}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
 }
 // Dec 7 2026 (Matt: put the trains Rally earns on first): true when a ride gets the Book instantly button, and a stable
 // reorder that moves those rides to the top of a list while keeping the list's own order within each group
@@ -1507,7 +1507,7 @@ function trSoldBtn(t0, day, from) {
   const ix = trState && trState.ix, t = t0 && t0.dup_of && ix && ix.byId ? ix.byId.get(t0.dup_of) || t0 : t0;
   if (!t || t.status === "postponed" || t.status === "cancelled") return "";
   const s = trCmpState(t, day || trLocal(t.tz).day); if (s[2] !== "sold") return "";
-  return `<button type="button" class="rtt-so" data-tr-alert="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}" data-rr="${trEsc(String(t.railroad || "").replace(/\s*\(.*?\)/g, "").trim())}" data-town="${trEsc(String(t.town || "").split(" to ")[0])}" data-state="${trEsc(trStateName(t))}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Sold out for ${TR_YEAR} · Get ${TR_YEAR + 1} alerts<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></button>`;
+  return `<button type="button" class="rtt-so" data-ke-skip data-tr-alert="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}" data-rr="${trEsc(String(t.railroad || "").replace(/\s*\(.*?\)/g, "").trim())}" data-town="${trEsc(String(t.town || "").split(" to ")[0])}" data-state="${trEsc(trStateName(t))}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Sold out for ${TR_YEAR} · Get ${TR_YEAR + 1} alerts<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></button>`;
 }
 function trBookOrAlert(t, day, from, cls) { return trBookBtn(t, day, from, cls) || trSoldBtn(t, day, from); }
 function trBkFirst(arr, get) { const g = get || ((x) => x); return arr.map((x, i) => [x, i, trBk(g(x)) ? 0 : 1]).sort((a, b) => a[2] - b[2] || a[1] - b[1]).map((x) => x[0]); }
@@ -1517,7 +1517,7 @@ function trBuyRow(t, day, k, from) {
   if (!t.fhdn || !t.book || t.status === "postponed" || t.status === "cancelled") return "";
   const s = trCmpState(t, day); if (s[2] === "ended") return "";
   const fp = trFromPrice(t), sold = s[2] === "sold";
-  return `<div class="rtt-buy"><a class="rtt-buy__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-buy-go="${from}" data-ride="${trEsc(t.id)}">${sold ? "Check for returned seats" : fp ? `Get tickets, from ${trMoney(fp)}` : "Get tickets"}<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""} (opens in a new tab)</span></a><a class="rtt-buy__more" href="${trEsc(t.page)}">Dates and seats</a><p class="rtt-buy__aff">Sold by ${trEsc(t.railroad || "the railroad")} through FareHarbor. Rally may earn a commission.</p></div>`;
+  return `<div class="rtt-buy"><a class="rtt-buy__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-buy-go="${from}" data-ride="${trEsc(t.id)}">${sold ? "Check for returned seats" : fp ? `Get tickets, from ${trMoney(fp)}` : "Get tickets"}<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""} (opens in a new tab)</span></a><a class="rtt-buy__more" href="${trEsc(t.page)}">Dates and seats</a><p class="rtt-buy__aff">Sold by ${trEsc(t.railroad || "the railroad")} through FareHarbor. Rally may earn a commission.</p></div>`;
 }
 var TR_BUY_CSS = `<style id="rtt-buy-css">.rtt-buy .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}.rtt-buy a{position:relative}
 .rtt-post .rtt-buy,.rtt-buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0!important;padding:0 18px 16px}
@@ -2907,7 +2907,7 @@ var TR_LF = `<style id="rtt-lf-css">#rtt-fhm{position:fixed;inset:0;z-index:2147
 var SEL='a[href*="fareharbor.com/embeds/book/"]',started=0,ready=0,pending=null,ride=(document.querySelector("[data-tr-ride]")||{getAttribute:function(){return""}}).getAttribute("data-tr-ride");
 if(!document.querySelector(SEL))return;
 function from(a){return a.getAttribute("data-buy-go")||(a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link")}
-function bko(a,lf){var R=document.querySelector("[data-pk]"),t=R&&R.getAttribute("data-sel-d")?R.getAttribute("data-sel-d")+" "+(R.getAttribute("data-sel-t")||""):"";try{window.rttBk.open({surface:"train",lightframe:lf,placement:from(a),id:a.getAttribute("data-ride")||ride,name:(document.querySelector("h1")||{}).textContent||"",partner:((a.href.match(/fareharbor\.com\/embeds\/book\/([^/]+)/)||[])[1])||"",slot:t,page_type:"train_ride",kind:"christmas_train"})}catch(x){}}
+function bko(a,lf){var R=document.querySelector("[data-pk]"),t=R&&R.getAttribute("data-sel-d")?R.getAttribute("data-sel-d")+" "+(R.getAttribute("data-sel-t")||""):"";try{window.rttBk.open({surface:"train",lightframe:lf,placement:from(a),id:a.getAttribute("data-ride")||ride,name:(document.querySelector("h1")||{}).textContent||"",partner:((a.href.match(/fareharbor\\.com\\/embeds\\/book\\/([^/]+)/)||[])[1])||"",slot:t,page_type:"train_ride",kind:"christmas_train"})}catch(x){}}
 // FareHarbor shows its Lightframe only on screens 1100 px and wider when the device has touch; on a touch screen narrower
 // than that (iPads, 761 to 1099 px) it replaces the whole page, so those get our sheet too (Dec 7 audit).
 var touch="ontouchstart"in window||navigator.maxTouchPoints>0,wide=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
@@ -4228,6 +4228,8 @@ function trHubSearchData(html, T) {
     const tags = [t.santa && "santa", (t.free || (t.price_low != null && t.price_low <= 30)) && "u30", t.minutes && t.minutes <= 60 && "short", t.end && t.end >= `${TR_YEAR}-12-26` && "after", t.licensed && "lic", t.steam && "steam", t.sold_out && "soldout", t.sensory && "sensory"].filter(Boolean).join(",");
     G.r.push(bkx(t, [trShortName(t), (t.town || "").split(" to ")[0], t.st, t.lat, t.lng, t.start || "", t.end || "", trSpan(t) || t.season || "Dates coming", trPrice(t) || "See the ride's page", t.free ? 0 : t.price_low ?? null, tags, t.guide.replace(/^\/blog\//, ""), t.anchor.replace(/^ride-/, ""), "", t.railroad || "", t.length || "", t.page, ...extra(t)]));
   }
+  // Dec 7 2026 (Matt): the hub finder leaves out rides that are sold out for the season
+  G.r = G.r.filter((x) => x[18] !== "sold");
   return html.replace(re, (all, a, b, c) => a + JSON.stringify(G).replace(/</g, "\\u003c") + c);
 }
 // the search script: cards open the ride's page (no railroad button), no book and shop cards between results
@@ -4388,7 +4390,7 @@ var TR_CARD_FN = `function card(r) {
     return '<li class="tc tc--' + st + (t.indexOf('lic') > -1 ? ' tc--lic' : '') + (bk ? ' tc--bk' : '') + ' is-new">' + (bk ? '<p class="tc__bk">Book instantly on Rally Takes the Train</p>' : '') + top +
       '<h3 class="tc__h"><a href="' + url + '">' + esc(r.ev) + '</a></h3><p class="tc__where">' + esc(r.town) + ', ' + esc(r.st) + (r.op ? '<span aria-hidden="true"> &middot; </span>' + esc(r.op) : '') + '</p>' +
       dates + (tg ? '<div class="tc__tags">' + tg + '</div>' : '') +
-      '<div class="tc__foot"><span class="tc__price"><small>Tickets</small>' + esc(price) + '</span>' + (bk ? '<a class="tc__bi rtt-fhlf" href="' + esc(r.bk) + '" target="_blank" rel="sponsored noopener" data-tr-book data-buy-go="hub_finder" data-ride="' + esc(r.pg.split('/').pop()) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="tc__sr"> for ' + esc(r.ev) + ' in ' + esc(r.town) + '</span></a>' : '<span class="tc__go" aria-hidden="true">Times and tickets<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>') + '</div></li>';
+      '<div class="tc__foot"><span class="tc__price"><small>Tickets</small>' + esc(price) + '</span>' + (bk ? '<a class="tc__bi rtt-fhlf" href="' + esc(r.bk) + '" target="_blank" rel="sponsored noopener" data-tr-book data-ke-skip data-buy-go="hub_finder" data-ride="' + esc(r.pg.split('/').pop()) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="tc__sr"> for ' + esc(r.ev) + ' in ' + esc(r.town) + '</span></a>' : '<span class="tc__go" aria-hidden="true">Times and tickets<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>') + '</div></li>';
   }`;
 var TR_CARD_CSS = `<style id="rtt-tr-cards-css">
 .rtt-xm .xm-grid{gap:18px!important}
