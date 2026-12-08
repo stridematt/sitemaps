@@ -82,9 +82,11 @@ const mf = new Miniflare({
 
 // Dec 7 2026: every page the Worker works on starts its <head> with the one-line no-analytics-for-automated-browsers
 // script (noBotAnalytics). getRaw sees it; get() hands the other tests the page without it, as before.
-const NOBOT = /<script id="rtt-nobot">[^<]*<\/script>/;
+const NOBOT = /<script id="rtt-nobot">[^<]*<\/script>(<script id="rtt-aff-nogate">[^<]*<\/script>)?/;
+// Dec 8 2026: affiliate links get data-ke-skip and data-no-rbo (tagged data-aff-ng with what was added); get() undoes it
+const AFFNG = / data-ke-skip="" data-no-rbo="" data-aff-ng="kr"| data-ke-skip="" data-aff-ng="k"| data-no-rbo="" data-aff-ng="r"/g;
 const getRaw = (p, init) => mf.dispatchFetch(SITE + p, init);
-const get = async (p, init) => { const r = await getRaw(p, init); if ([101, 204, 205, 304].includes(r.status) || !(r.headers.get('content-type') || '').includes('text/html')) return r; const t = await r.text(); return new Response(t.replace(NOBOT, ''), { status: r.status, headers: r.headers }); };
+const get = async (p, init) => { const r = await getRaw(p, init); if ([101, 204, 205, 304].includes(r.status) || !(r.headers.get('content-type') || '').includes('text/html')) return r; const t = await r.text(); return new Response(t.replace(NOBOT, '').replace(AFFNG, ''), { status: r.status, headers: r.headers }); };
 const head = (html) => html.slice(0, html.indexOf('</head>'));
 const altCount = (html) => (head(html).match(/<link rel="alternate" hreflang=/g) || []).length;
 const data = JSON.parse(clustersText);
@@ -428,7 +430,7 @@ await t('both sources down and nothing saved: site still works, untagged', async
   const ldOf = (h) => (h.match(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?christmas-events-for-kids#page(?:(?!<\/script>)[\s\S])*?<\/script>/) || [''])[0];
   const unNet = (h, e) => { const la = ldOf(h), le = ldOf(e); if (la && le && h.includes('id="xn-num-css"')) h = h.replace(la, () => le); return h.replace(/<style id="xn-num-css">[\s\S]*?<\/style>/, '').replace(/<link rel="alternate" type="text\/markdown" href="\/christmas-events-for-kids\.md"[^>]*>/, '').replace(/<div class="xn-num" id="by-the-numbers">[\s\S]*?<\/p><\/div>/, '').replace(/<section class="rtt-hx__sec xn-wk" id="this-weekend"[\s\S]*?<\/section>/, '').replace('<a href="#this-weekend">This weekend</a>', '').replace(/<script data-cfasync="false" id="xn-wk-js">[\s\S]*?<\/script>/, ''); };
   const exp5 = M.noDeadline(M.flagshipPrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(hubAdsLean(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8'))))))), '/christmas-events-for-kids')));
-  const act5 = unNet((await r.text()).replace(/<script data-cfasync="false" id="rtt-ha-hub">[\s\S]*?<\/script>/, ''), exp5);
+  const act5 = unNet((await r.text()).replace(AFFNG, '').replace(/<script id="rtt-aff-nogate">[^<]*<\/script>/, '').replace(/<script data-cfasync="false" id="rtt-ha-hub">[\s\S]*?<\/script>/, ''), exp5);
   if (!act5.includes('id="xn-how-css"')) assert.equal(act5, exp5);
   else {
     // the hub's copy (hubCopy, test/hubnet.test.mjs) rewrites words in place, so here the page must keep every section
