@@ -638,7 +638,7 @@ function trDescState(sn, c, list, day) {
 function trGuideHero(st, list, day, U, T0) {
   const sn = TR_STATE_NAMES[list[0].st] || st, c = trCounts(list, day), wk = trWeekend(day);
   const A = trPickAudience(list, day);
-  const wkList = list.filter((t) => trRunsOn(t, wk).length).sort((a, b) => a.sold_out - b.sold_out).slice(0, 6);
+  const wkList = list.filter((t) => trRunsOn(t, wk).length).sort((a, b) => (trBk(b) - trBk(a)) || a.sold_out - b.sold_out).slice(0, 6);
   const todayL = list.filter((t) => trDayState(t, day) === "runs");
   const lede = `Rally found <b>${trPlural(c.trains, "Christmas train ride")}</b> in ${trEsc(sn)} for ${TR_YEAR}${c.licensed ? `, including <b>${trPlural(c.licensed, "licensed Polar Express ride")}</b>` : ""}${c.santa ? `, and ${c.santa === c.trains ? "every one has" : `${c.santa} ${c.santa === 1 ? "has" : "have"}`} Santa on board or at the station` : ""}. Each ride below was checked against the railroad's own page${c.first && c.last ? `, and the season runs from ${trDateShort(c.first)} to ${trDateShort(c.last)}` : ""}.${c.today ? ` <b>${trPlural(c.today, "train")} ${c.today === 1 ? "runs" : "run"} today.</b>` : ""}`;
   const who = [
@@ -1409,7 +1409,8 @@ function trGuideRideAcc(html, T, day) {
     // Dec 7 2026 (Matt: book from the guide itself): a FareHarbor ride gets its ticket button on the card, outside the
     // drop-down, opening FareHarbor's booking overlay on wider screens
     const buy = trBuyRow(t, day, "ra", "guide_card"); if (buy) fh++;
-    return `<section class="rtt-pe-ride"${a1}data-tr="${id}"${a2} data-ra="1"><details class="rtt-fold rtt-ra__d" data-fold="ride-card"><summary class="rtt-ra__sum">${h3c}${tags}<p class="rtt-ra__line">${line2}</p><span class="rtt-ra__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body rtt-ra__body">${x}</div></details>${buy}</section>`;
+    const bk = trBk(t);
+    return `<section class="rtt-pe-ride"${a1}data-tr="${id}"${a2} data-ra="1"${bk ? " data-bk" : ""}><details class="rtt-fold rtt-ra__d" data-fold="ride-card"><summary class="rtt-ra__sum">${h3c}${bk ? '<span class="rtt-bk__k" style="margin:6px 0 4px!important">Book instantly on Rally</span>' : ""}${tags}<p class="rtt-ra__line">${line2}</p><span class="rtt-ra__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body rtt-ra__body">${x}</div></details>${buy}</section>`;
   });
   return n ? trBuyAssets(out.replace("</head>", TR_RA_CSS + "</head>")) : html;
 }
@@ -1432,6 +1433,10 @@ function trBookBtn(t0, day, from, cls) {
   const s = trCmpState(t, day || trLocal(t.tz).day); if (s[2] === "ended" || s[2] === "sold") return "";
   return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-buy-go="${from}" data-ride="${trEsc(t.id)}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
 }
+// Dec 7 2026 (Matt: put the trains Rally earns on first): true when a ride gets the Book instantly button, and a stable
+// reorder that moves those rides to the top of a list while keeping the list's own order within each group
+function trBk(t) { return !!trBookBtn(t, null, "x"); }
+function trBkFirst(arr, get) { const g = get || ((x) => x); return arr.map((x, i) => [x, i, trBk(g(x)) ? 0 : 1]).sort((a, b) => a[2] - b[2] || a[1] - b[1]).map((x) => x[0]); }
 // Dec 7 2026: the ticket row on guide cards and the museum page strip (FareHarbor rides only: Rally earns on those)
 function trBuyRow(t, day, k, from) {
   if (!t.fhdn || !t.book || t.status === "postponed" || t.status === "cancelled") return "";
@@ -1450,7 +1455,7 @@ var TR_BUY_CSS = `<style id="rtt-buy-css">.rtt-buy .rtt-tr-sr{position:absolute!
 a.rtt-bi{position:relative;box-sizing:border-box;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 14px/1.2 "Nunito",sans-serif!important;white-space:nowrap;box-shadow:0 3px 10px rgba(200,16,46,.22)}
 a.rtt-bi:hover{background:#a50d26}a.rtt-bi:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
 a.rtt-bi.rtt-bi--lg{min-height:46px;padding:0 20px;font-size:15px!important}
-.rtt-tr__list li[data-bi]{position:relative}.rtt-tr__list li[data-bi]>a.rtt-tr__row{padding-bottom:66px!important}.rtt-tr__list li[data-bi]>a.rtt-bi{position:absolute;left:16px;bottom:14px;margin:0}
+.rtt-tr__list li[data-bi]{position:relative}.rtt-tr__list li[data-bi]>a.rtt-tr__row{border:2px solid #f2c14e!important;background:#fffcf3!important}.rtt-wkr[data-bk],.rtt-pe-ride[data-bk]{border:2px solid #f2c14e!important;background:#fffcf3!important}.rtt-bk__k{display:inline-flex;align-items:center;gap:5px;margin:0 0 6px!important;padding:3px 10px;border-radius:999px;background:#f2c14e;color:#172235!important;font:800 11.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.04em;text-transform:uppercase}.rtt-tr__list li[data-bi]>a.rtt-tr__row{padding-bottom:66px!important}.rtt-tr__list li[data-bi]>a.rtt-bi{position:absolute;left:16px;bottom:14px;margin:0}
 .rtt-hx__rides li>a.rtt-bi,.rtt-cx__st li>a.rtt-bi{min-height:34px;padding:0 12px;font-size:13px!important;margin:4px 0 4px auto}
 .rtt-ride-cta a.rtt-bi,.rtt-mt__cta a.rtt-bi{margin:0 10px 10px 0}
 .rtt-post .rtt-mt__cta a.rtt-bi+a.rtt-mt__go,.rtt-post .rtt-ride-cta a.rtt-bi+a.rtt-ride-cta__go{background:#fff!important;color:#2b2622!important;border:2px solid #e3d5c3!important;box-shadow:none!important}
@@ -1594,7 +1599,7 @@ function trGuideRebuild(html, st, list, day, T) {
   // the list: every ride, open first, then the soonest
   const bySec = new Map(); for (const h of rideSecs) { const id = (/data-tr="([^"]+)"/.exec(h) || [])[1], t0 = id && T.byId.get(id), t = t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; if (t && !bySec.has(t.id)) bySec.set(t.id, h); }
   const rank = (t) => trCmpState(t, day)[0], wk = trWeekend(day);
-  const rides = live.slice().sort((a, b) => rank(a) - rank(b) || (trNextDay(a, day) || "9").localeCompare(trNextDay(b, day) || "9"));
+  const rides = live.slice().sort((a, b) => (trBk(b) - trBk(a)) || rank(a) - rank(b) || (trNextDay(a, day) || "9").localeCompare(trNextDay(b, day) || "9"));
   const flags = (t) => [rank(t) <= 1 ? "open" : "", t.licensed ? "lic" : "", trRunsOn(t, wk).length ? "wk" : "", t.evening ? "eve" : "", t.steam ? "steam" : "", t.minutes && t.minutes <= 60 ? "short" : "", t.santa ? "santa" : ""].filter(Boolean).join(" ");
   const cards = rides.map((t) => {
     let h = bySec.get(t.id);
@@ -2434,7 +2439,7 @@ function trEventNearHtml(html, pl, T) {
   const day = trLocal(near[0][0].tz).day, city = pl.city || "here";
   const block = `${TR_CSS}<section class="rtt-tr" id="rtt-tr-evnear" aria-labelledby="tr-evnear"><h2 class="rtt-tr__h2" id="tr-evnear">Christmas trains near ${trEsc(city)}</h2>
 <p class="rtt-tr__lede">Make it a Christmas day out: ${near.length === 1 ? "this Christmas train runs" : `these ${trNum(near.length)} Christmas trains run`} within an hour or so.</p>
-<ul class="rtt-tr__list" role="list">${near.map(([t, d]) => trRow(t, day, { miles: d < 5 ? null : d, withState: true })).join("")}</ul>
+<ul class="rtt-tr__list" role="list">${trBkFirst(near, (x) => x[0]).map(([t, d]) => trRow(t, day, { miles: d < 5 ? null : d, withState: true })).join("")}</ul>
 <a class="rtt-tr__all rtt-tr__all--ghost" href="${trGuideUrl(near[0][0].state)}"><span>Every Christmas train in ${trEsc(trStateName(near[0][0]))}</span><span aria-hidden="true">→</span></a></section>`;
   const at = html.search(/<section class="rvx-(?:faq|more)\b|<div class="rvx-more\b|<h2[^>]*id="faq"|<[a-z]+[^>]*id="weekly-emails"/);
   if (at < 0) return null;
@@ -3344,16 +3349,17 @@ function trWeekendPage(guideHtml, st, T, deps, img) {
       pair ? `<p class="rtt-wkr__pl"><b>Two trains in one weekend:</b> <a href="#wk-${trEsc(pair[0].id)}">${trEsc(nm(pair[0]))}</a> in ${trEsc(where(pair[0]))}, about ${Math.max(5, Math.round(pair[1] / 5) * 5)} miles away, also runs ${trList(trRunsOn(pair[0], wk).map((d) => WDN[trWd(d)]))}.</p>` : "",
       mus ? `<p class="rtt-wkr__pl"><b>The railroad:</b> ${mus}.</p>` : ""].join("");
     const fold = planBody ? `<details class="rtt-fold rtt-fold--ride" data-fold="wk-plan"><summary class="rtt-fold__sum"><span class="rtt-fold__lbl">Plan the day around it<span class="rtt-tr-sr"> for ${trEsc(nm(t))}</span></span>${peek ? `<span class="rtt-fold__peek">${trEsc(trClip(peek, 90))}</span>` : ""}<span class="rtt-fold__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body">${planBody}</div></details>` : "";
-    return `<section class="rtt-wkr" id="wk-${trEsc(t.id)}" data-wkr="${flags(t)}" data-tr="${trEsc(t.id)}" aria-labelledby="wk-${trEsc(t.id)}-h"><h3 id="wk-${trEsc(t.id)}-h"><a href="${trEsc(t.page)}" data-wk-go="ride">${trEsc(nm(t))}</a></h3>
+    const bk = trBk(t);
+    return `<section class="rtt-wkr" id="wk-${trEsc(t.id)}" data-wkr="${flags(t)}" data-tr="${trEsc(t.id)}"${bk ? " data-bk" : ""} aria-labelledby="wk-${trEsc(t.id)}-h">${bk ? '<p class="rtt-bk__k">Book instantly on Rally</p>' : ""}<h3 id="wk-${trEsc(t.id)}-h"><a href="${trEsc(t.page)}" data-wk-go="ride">${trEsc(nm(t))}</a></h3>
 <p class="rtt-wkr__w">${trEsc(where(t))}${t.state !== st ? `, ${trEsc(trStateName(t))}` : ""}${t.railroad ? ` · ${trEsc(t.railroad)}` : ""}</p><div class="rtt-ride-tags">${trTags({ ...t, sold_out: soldWk.includes(t) || t.sold_out }, wk.includes(day) ? day : wk[0]).replace(/<span class="rtt-tr__tag rtt-tr__tag--(?:today|wk)">[^<]*<\/span>/, "")}${eveN.includes(t) ? '<span class="rtt-tr__tag">After dark</span>' : ""}</div>
 <dl class="rtt-wkr__days">${days}</dl>${px ? `<p class="rtt-wkr__px">${px}</p>` : ""}
 ${alt ? `<p class="rtt-ride-alt"><b>${trEsc(s[0] >= 2 ? s[1] : "Sold out this weekend")}.</b> Still has seats nearby: <a href="${trEsc(alt.x.page)}" data-wk-go="alt">${trEsc(nm(alt.x))}, ${trEsc(where(alt.x))}</a>, about ${alt.mi} miles away.</p>` : ""}
 <div class="rtt-ride-cta">${trBookBtn(t, day, "weekend_card", "rtt-bi--lg")}<a class="rtt-ride-cta__go" href="${trEsc(t.page)}" data-tr-go>See every date, time and price<span aria-hidden="true"> →</span><span class="rtt-tr-sr"> for ${trEsc(nm(t))}</span></a>${ics ? `<a class="rtt-ride-cal" href="${ics.href}" download="${ics.file}" data-tr-cal>${cal}Add ${trEsc(WDN[trWd(ics.d)].slice(0, 3))} ${trDateShort(ics.d)} to calendar<span class="rtt-tr-sr"> for ${trEsc(nm(t))}</span></a>` : ""}</div>${fold}</section>`;
   };
-  const sortedWk = wkL.slice().sort((a, b) => (soldWk.includes(a) - soldWk.includes(b)) || (b.licensed - a.licensed) || String(trWkTimes(a, trRunsOn(a, wk)[0])[0] || "99").localeCompare(String(trWkTimes(b, trRunsOn(b, wk)[0])[0] || "99")) || nm(a).localeCompare(nm(b)));
+  const sortedWk = wkL.slice().sort((a, b) => (soldWk.includes(a) - soldWk.includes(b)) || (trBk(b) - trBk(a)) || (b.licensed - a.licensed) || String(trWkTimes(a, trRunsOn(a, wk)[0])[0] || "99").localeCompare(String(trWkTimes(b, trRunsOn(b, wk)[0])[0] || "99")) || nm(a).localeCompare(nm(b)));
   const rides = wkL.length ? `<section class="rtt-wk__sec rtt-wks" id="rides" aria-labelledby="tr-rides"><h2 class="rtt-wk__h2" id="tr-rides">The ${trEsc(sn)} trains running this weekend</h2><p class="rtt-wk__a">Each card has the times for both days, what a family of four pays where the railroad lists adult and child fares, and a drop-down with the Christmas events and other trains nearby.</p>${sortedWk.map(card).join("")}</section>` : "";
-  const seasonSec = seasonL.length ? `<section class="rtt-wk__sec" id="in-season" aria-labelledby="tr-season"><h2 class="rtt-wk__h2" id="tr-season">In season, days not listed</h2><p class="rtt-wk__a">${trList(seasonL.map((t) => `${A(t)} (${trEsc(trSpan(t))})`))} ${seasonL.length === 1 ? "is" : "are"} inside ${seasonL.length === 1 ? "its" : "their"} season this weekend, but Rally has not confirmed which days ${seasonL.length === 1 ? "it runs" : "they run"}. Each ride's page has the railroad's own calendar.</p><ul class="rtt-tr__list" role="list">${seasonL.map((t) => trRow(t, day, { when: trSpan(t), withState: t.state !== st })).join("")}</ul></section>` : "";
-  const laterSec = laterL.length ? `<section class="rtt-wk__sec" id="next" aria-labelledby="tr-next"><h2 class="rtt-wk__h2" id="tr-next">Not this weekend: when the others run next</h2><ul class="rtt-tr__list" role="list">${laterL.slice(0, 12).map(([t, n]) => trRow(t, day, { when: `Next: ${trDateLong(n)}`, withState: t.state !== st })).join("")}</ul>${endedN ? `<p class="rtt-wk__a" style="margin-top:10px!important">${trPlural(endedN, `${sn} ride`)} ${endedN === 1 ? "has" : "have"} finished for ${TR_YEAR}. <a href="${trGuideUrl(st)}">The ${trEsc(sn)} guide</a> keeps every ride's season.</p>` : ""}</section>` : "";
+  const seasonSec = seasonL.length ? `<section class="rtt-wk__sec" id="in-season" aria-labelledby="tr-season"><h2 class="rtt-wk__h2" id="tr-season">In season, days not listed</h2><p class="rtt-wk__a">${trList(seasonL.map((t) => `${A(t)} (${trEsc(trSpan(t))})`))} ${seasonL.length === 1 ? "is" : "are"} inside ${seasonL.length === 1 ? "its" : "their"} season this weekend, but Rally has not confirmed which days ${seasonL.length === 1 ? "it runs" : "they run"}. Each ride's page has the railroad's own calendar.</p><ul class="rtt-tr__list" role="list">${trBkFirst(seasonL).map((t) => trRow(t, day, { when: trSpan(t), withState: t.state !== st })).join("")}</ul></section>` : "";
+  const laterSec = laterL.length ? `<section class="rtt-wk__sec" id="next" aria-labelledby="tr-next"><h2 class="rtt-wk__h2" id="tr-next">Not this weekend: when the others run next</h2><ul class="rtt-tr__list" role="list">${trBkFirst(laterL, (x) => x[0]).slice(0, 12).map(([t, n]) => trRow(t, day, { when: `Next: ${trDateLong(n)}`, withState: t.state !== st })).join("")}</ul>${endedN ? `<p class="rtt-wk__a" style="margin-top:10px!important">${trPlural(endedN, `${sn} ride`)} ${endedN === 1 ? "has" : "have"} finished for ${TR_YEAR}. <a href="${trGuideUrl(st)}">The ${trEsc(sn)} guide</a> keeps every ride's season.</p>` : ""}</section>` : "";
   // the towns near this weekend's trains, and the state's events guide
   const nearTowns = []; { const seen = new Set(); for (const t of sortedWk) for (const c of trWkCities(T, t, counts)) if (!seen.has(c[0])) { seen.add(c[0]); nearTowns.push(c); } }
   const ev = LK.events;
@@ -3675,19 +3681,19 @@ function trMetroPage(guideHtml, m, T, deps, img, cityEv) {
     return `<div class="rtt-mt__cta">${trBookBtn(t, day, "city_card", "rtt-bi--lg")}${go}${alt}</div>`;
   };
   const card = (x, i) => {
-    const t = x.t, n = nextOf(t), f4 = trFamily4(t);
+    const t = x.t, n = nextOf(t), f4 = trFamily4(t), di = near.indexOf(x), bk = trBk(t);
     const pair = near.filter((y) => y !== x && trMiles(t, y.t) <= 30).sort((a, b) => trMiles(t, a.t) - trMiles(t, b.t))[0];
     const fare = f4 != null ? ord("f4", x, (y) => trFamily4(y.t)) : ord("px", x, (y) => trFamily4(y.t) != null ? null : y.t.free ? 0 : y.t.price_low > 0 ? y.t.price_low : null);
     const len = ord("len", x, (y) => y.t.minutes || null);
     const soon = ord("nx", x, (y) => { const d = nextOf(y.t); return d ? Date.parse(d) : null; });
-    const sameWay = near.filter((y, k) => y !== x && y.dir === x.dir && k < i).sort((a, b) => b.mi - a.mi)[0];
+    const sameWay = near.filter((y, k) => y !== x && y.dir === x.dir && k < di).sort((a, b) => b.mi - a.mi)[0];
     const V = (k, arr) => trV({ id: `${m.slug}|${t.id}` }, k, arr), mi5 = (d) => Math.max(5, Math.round(d / 5) * 5);
     const fam = f4 != null ? trMoney(f4) : "";
     const lines = [
-      i === 0 ? V("pos", [`No Christmas train runs closer to ${m.from}.`, `First on the list: no Christmas train is closer to ${m.from}.`, `The shortest drive from ${m.from} of any Christmas train.`])
+      di === 0 ? i ? `No Christmas train runs closer to ${m.from}.` : V("pos", [`No Christmas train runs closer to ${m.from}.`, `First on the list: no Christmas train is closer to ${m.from}.`, `The shortest drive from ${m.from} of any Christmas train.`])
         : sameWay && x.mi - sameWay.mi < 4 ? `Right next to ${nm(sameWay.t)}, the same drive from ${m.short}.`
         : sameWay ? V("pos", [`Keep going ${mi5(x.mi - sameWay.mi)} miles past ${town(sameWay.t)} (${nm(sameWay.t)}) and you are here.`, `Out the same road as ${town(sameWay.t)}, another ${mi5(x.mi - sameWay.mi)} miles on.`, `${mi5(x.mi - sameWay.mi)} miles beyond ${town(sameWay.t)}, in the same direction from ${m.short}.`])
-        : V("pos", [`Number ${i + 1} by distance, and the first you reach heading ${x.dir}.`, `The only pick this close if you are heading ${x.dir} from ${m.short}; ${ordw(i + 1)} nearest overall.`, `${ordw(i + 1).replace(/^\w/, (c) => c.toUpperCase())} nearest, and the lead option to the ${x.dir}.`]),
+        : V("pos", [`Number ${di + 1} by distance, and the first you reach heading ${x.dir}.`, `The only pick this close if you are heading ${x.dir} from ${m.short}; ${ordw(di + 1)} nearest overall.`, `${ordw(di + 1).replace(/^\w/, (c) => c.toUpperCase())} nearest, and the lead option to the ${x.dir}.`]),
       fare && fare[1] > 1 ? (f4 != null
         ? (fare[0] === 1 ? V("fare", [`${fam} for a family of four, the lowest of the ${fare[1]} rides here that list child fares.`, `Best family price near ${NM}: ${fam} for two adults and two kids.`]) : fare[0] === fare[1] ? V("fare", [`${fam} for a family of four, the most of the ${fare[1]} rides here with child fares.`, `At ${fam} for four, the priciest family ticket near ${NM}.`]) : V("fare", [`${fam} for a family of four, ${ordw(fare[0])} lowest of ${fare[1]} with child fares.`, `Family of four: ${fam}, ${fare[0] <= fare[1] / 2 ? "less than most" : "more than most"} near ${NM}.`]))
         : (fare[0] === 1 ? V("fare", [`${trPrice(t)} a ticket, the lowest single fare of the ${fare[1]} priced per person.`, `Cheapest per-person ticket near ${NM}: ${trPrice(t).toLowerCase()}.`]) : V("fare", [`${trPrice(t)} a ticket, ${ordw(fare[0])} lowest of ${fare[1]} rides priced per person.`, `${trPrice(t)} per person, ${fare[0] <= fare[1] / 2 ? "below" : "above"} the middle for ${NM}.`]))) : f4 != null ? `${fam} for a family of four.` : trPrice(t) ? `${trPrice(t)} a ticket.` : "",
@@ -3697,11 +3703,12 @@ function trMetroPage(guideHtml, m, T, deps, img, cityEv) {
     ].filter(Boolean);
 
     if (pair) lines.push(V("pair", [`Pair it with ${town(pair.t)}, ${mi5(trMiles(t, pair.t))} miles away.`, `${town(pair.t)} is ${mi5(trMiles(t, pair.t))} miles off if you want two trains in a day.`, `Two-train day: ${nm(pair.t)} is ${mi5(trMiles(t, pair.t))} miles from here.`]));
-    return `<section class="rtt-wkr" id="mt-${trEsc(t.id)}" data-tr="${trEsc(t.id)}" aria-labelledby="mt-${trEsc(t.id)}-h"><div class="rtt-wkr__top"><div><h3 id="mt-${trEsc(t.id)}-h"><span aria-hidden="true">${i + 1}. </span><a href="${trEsc(t.page)}" data-mt-go="ride">${trEsc(nm(t))}</a></h3>
+    return `<section class="rtt-wkr" id="mt-${trEsc(t.id)}" data-tr="${trEsc(t.id)}"${bk ? " data-bk" : ""} aria-labelledby="mt-${trEsc(t.id)}-h"><div class="rtt-wkr__top"><div>${bk ? '<p class="rtt-bk__k">Book instantly on Rally</p>' : ""}<h3 id="mt-${trEsc(t.id)}-h"><span aria-hidden="true">${i + 1}. </span><a href="${trEsc(t.page)}" data-mt-go="ride">${trEsc(nm(t))}</a></h3>
 <p class="rtt-wkr__w">${trEsc(where(t))}</p><span class="rtt-mt__st is-${cs(x)[2]}">${trEsc(cs(x)[1])}</span><p class="rtt-wkr__dr">From ${trEsc(m.from)}: ${trEsc(away(x))}</p></div>${t.image ? `<img class="rtt-wkr__img" src="${trEsc(t.image)}" alt="${trEsc(nm(t))} in ${trEsc(town(t))}" width="92" height="92" loading="lazy" decoding="async">` : ""}</div>
 <p class="rtt-wkr__pl">${trEsc(lines.map(trCap1).join(" "))}</p>${ctas(x)}</section>`;
   };
-  const cards = `<section class="rtt-wk__sec rtt-wks" id="rides" aria-labelledby="mt-rides"><h2 class="rtt-wk__h2" id="mt-rides">Every Christmas train near ${trEsc(NM)}, nearest first</h2><p class="rtt-wk__a">${trEsc(VC("ri", [`Ranked by the drive from ${m.from}, with how each one stacks up against the rest near ${NM}. Tap a name for its dates, times and tickets.`, `Nearest to ${m.from} first. Each note says how the ride compares on price, length and date with the others here; the name opens its full schedule.`, `Ordered by distance from ${m.from}. Under each name: where it sits on price, time aboard and the calendar among ${NM}'s options.`]))}</p>${near.map(card).join("")}</section>`;
+  const nBk = near.filter((x) => trBk(x.t)).length;
+  const cards = `<section class="rtt-wk__sec rtt-wks" id="rides" aria-labelledby="mt-rides"><h2 class="rtt-wk__h2" id="mt-rides">Every Christmas train near ${trEsc(NM)}, ${nBk ? "book instantly first" : "nearest first"}</h2><p class="rtt-wk__a">${trEsc(VC("ri", [`Ranked by the drive from ${m.from}, with how each one stacks up against the rest near ${NM}. Tap a name for its dates, times and tickets.`, `Nearest to ${m.from} first. Each note says how the ride compares on price, length and date with the others here; the name opens its full schedule.`, `Ordered by distance from ${m.from}. Under each name: where it sits on price, time aboard and the calendar among ${NM}'s options.`]))}${nBk ? ` ${nBk === 1 ? "The train" : `The ${nBk} trains`} you can book instantly on Rally ${nBk === 1 ? "comes" : "come"} first; the rest follow nearest first.` : ""}</p>${trBkFirst(near, (x) => x.t).map(card).join("")}</section>`;
   const doneSec = done.length || R.offNear.length ? `<p class="rtt-wk__a" style="margin-top:12px!important">${done.length ? `Finished for ${TR_YEAR}: ${trList(done.map((x) => A(x.t, "ended")))}. ` : ""}${R.offNear.length ? `Not running in ${TR_YEAR}: ${trList(R.offNear.map((x) => `${A(x.t, "off")} (${x.t.status})`))}.` : ""}</p>` : "";
   // Christmas events in the city, and other cities nearby
   const evC = m.ev ? counts.get(m.ev) : null, LK = (T.links && T.links[m.st]) || {};
@@ -3873,7 +3880,7 @@ function trEventLayer(html, t, T) {
 ${runs.length ? `<div class="rtt-tr__cal" aria-label="Running days">${runs.slice(0, 30).map((d) => `<span class="rtt-tr__day${d === day ? " is-today" : ""}">${trDateShort(d)}<i>${WDN[trWd(d)].slice(0, 3)}</i></span>`).join("")}</div>` : ""}
 ${t.book ? `<a class="rtt-tr__book" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book>Check dates and tickets with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>${trFhdnNote(t)}` : ""}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
 ${trEventStory(t, nm)}${trPolarWatchRead(t)}
-${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.town || sn)}</h2><ul class="rtt-tr__list" role="list">${near.map(([x, d]) => trRow(x, day, { miles: d, withState: x.st !== t.st })).join("")}</ul>` : ""}
+${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.town || sn)}</h2><ul class="rtt-tr__list" role="list">${trBkFirst(near, (y) => y[0]).map(([x, d]) => trRow(x, day, { miles: d, withState: x.st !== t.st })).join("")}</ul>` : ""}
 <a class="rtt-tr__all" href="${trGuideUrl(t.state)}"><span>All ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${trEsc(sn)}</span><span aria-hidden="true">→</span></a>
 </section>`;
   const at = out.search(/<section class="rvx-(?:faq|more)\b|<div class="rvx-more\b/);
@@ -3991,7 +3998,7 @@ function trTrainKinds(T, day) {
     const byTown = k === "lic";
     // this weekend's rides first, then the next to run; one ride per name so the four aren't all alike
     const live = all.filter((t) => trDayState(t, day) !== "ended").map((t) => [t, trRunsOn(t, wk).length ? 0 : 1, trNextRun(t, day) || t.start || "9999"])
-      .sort((a, b) => a[1] - b[1] || String(a[2]).localeCompare(String(b[2])) || a[0].name.localeCompare(b[0].name)).map((x) => x[0]);
+      .sort((a, b) => (trBk(b[0]) - trBk(a[0])) || a[1] - b[1] || String(a[2]).localeCompare(String(b[2])) || a[0].name.localeCompare(b[0].name)).map((x) => x[0]);
     const top = [], names = new Set();
     for (const t of live.length ? live : all) { const n = trShortName(t); if (!byTown && names.has(n)) continue; names.add(n); top.push(t); if (top.length === 4) break; }
     const rest = all.filter((t) => !top.includes(t)).sort((a, b) => a.st.localeCompare(b.st) || (a.town || "").localeCompare(b.town || "") || a.name.localeCompare(b.name));
@@ -4297,7 +4304,8 @@ function trHubTowns(sec, T) {
   const byKey = new Map(T.list.map((t) => [`${t.guide}#${t.anchor}`, t]));
   sec = sec.replace(/href="(\/blog\/christmas-train-ride-[a-z-]+#ride-[a-z0-9-]+)"/g, (m, u) => { const t = byKey.get(u); return t ? `href="${trEsc(t.page)}"` : m; })
     .replace(/Open a state to see its towns, then jump straight to that ride\./, "Open a region, then a state, to see its towns and go straight to each ride's page.")
-    .replace(/(<li><b>[^<]*<\/b>: <a href="([^"]+)">[\s\S]*?<\/a>(?: <span>[^<]*<\/span>)?)(<\/li>)/g, (m, a, href, z) => { const t = T.byPage.get(href); const bi = t ? trBookBtn(t, null, "hub_state_list") : ""; return bi ? a + bi + z : m; });
+    .replace(/(<li><b>[^<]*<\/b>: <a href="([^"]+)">[\s\S]*?<\/a>(?: <span>[^<]*<\/span>)?)(<\/li>)/g, (m, a, href, z) => { const t = T.byPage.get(href); const bi = t ? trBookBtn(t, null, "hub_state_list") : ""; return bi ? a + bi + z : m; })
+    .replace(/(<details class="rtt-cx__st"><summary>[\s\S]*?<\/summary><ul role="list">)([\s\S]*?)(<\/ul>)/g, (m, a, lis, z) => { const li = lis.match(/<li>[\s\S]*?<\/li>/g) || []; if (!li.length || li.join("") !== lis) return m; return a + li.map((x, i) => [x, i, x.includes('class="rtt-bi') ? 0 : 1]).sort((p, q) => p[2] - q[2] || p[1] - q[1]).map((x) => x[0]).join("") + z; });
   return sec.replace(/(<h3 class="rtt-cx__rg">[\s\S]*?<\/h3>)((?:\s*<details class="rtt-cx__st">[\s\S]*?<\/details>)+)/g, (m, h3, block) => {
     const st = (block.match(/<details class="rtt-cx__st">/g) || []).length, n = (block.match(/<li>/g) || []).length;
     return `<details class="rtt-hx__grp"><summary>${h3}<small>${trPlural(st, "state")} &middot; ${trPlural(n, "ride")}</small></summary><div class="rtt-hx__in">${block}</div></details>`;
@@ -4592,8 +4600,8 @@ function trNearJson(request, T) {
   const near = dist.slice(0, 6), today = dist.filter(([t, d]) => d <= 150 && trDayState(t, trLocal(t.tz).day) === "runs" && !t.sold_out).slice(0, 6);
   const mine = T.uniq.find((t) => t.st === cf.regionCode);
   return { n: near.length, where: cf.city || cf.region || "", st: mine ? mine.state : "", lat: Math.round(me.lat * 100) / 100, lng: Math.round(me.lng * 100) / 100,
-    html: near.map(([t, d]) => trRow(t, trLocal(t.tz).day, { miles: d, withState: true })).join(""),
-    today: today.length ? today.map(([t, d]) => trRow(t, trLocal(t.tz).day, { miles: d, withState: true })).join("") : "",
+    html: trBkFirst(near, (x) => x[0]).map(([t, d]) => trRow(t, trLocal(t.tz).day, { miles: d, withState: true })).join(""),
+    today: today.length ? trBkFirst(today, (x) => x[0]).map(([t, d]) => trRow(t, trLocal(t.tz).day, { miles: d, withState: true })).join("") : "",
     todayLede: today.length ? `${trPlural(today.length, "Christmas train")} within about 150 miles ${today.length === 1 ? "runs" : "run"} today.` : "" };
 }
 
@@ -4609,7 +4617,7 @@ function trByStateLayer(html, T) {
 <nav class="rtt-tr__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><span>By state</span></nav>
 <h2 class="rtt-tr__h2" id="tr-bs">Christmas trains near you <span data-tr-where></span></h2>
 <p class="rtt-tr__lede">${c.trains} Christmas train rides in ${nStates} states for ${TR_YEAR}, ${c.licensed} of them licensed Polar Express rides. <b>${c.weekend} run this weekend.</b></p>
-<ul class="rtt-tr__list" role="list" data-tr-list>${wkL.slice(0, 4).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
+<ul class="rtt-tr__list" role="list" data-tr-list>${trBkFirst(wkL).slice(0, 4).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
 <a class="rtt-tr__all" href="${TR_HUB}"><span>Find Christmas train rides near me</span><span aria-hidden="true">→</span></a>
 </section>`;
   const at = out.search(/<div class="rtt-post" id="rtt-post-christmas-train-rides-by-state"/);
@@ -4717,7 +4725,7 @@ function trHomeLayer(html, T) {
 <ul class="rtt-tr__now" role="list" data-tr-now-list></ul>
 <div class="rtt-tr__cities" data-tr-now-cities>${TR_NOW_CITIES.slice(0, 10).map(([n, u]) => `<a class="rtt-tr__chip" href="${u}">${trEsc(n)}</a>`).join("")}</div>
 <h2 class="rtt-tr__h2" id="tr-home">Christmas trains this weekend <span data-tr-where></span></h2>
-<ul class="rtt-tr__list" role="list" data-tr-list>${wkL.slice(0, 3).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
+<ul class="rtt-tr__list" role="list" data-tr-list>${trBkFirst(wkL).slice(0, 3).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
 <a class="rtt-tr__all" href="${TR_HUB}"><span>Christmas trains near you: all ${c.trains}, closest first</span><span aria-hidden="true">→</span></a>
 <a class="rtt-tr__all rtt-tr__all--ghost" href="/christmas-events-for-kids"><span>Christmas events for kids, families and couples</span><span aria-hidden="true">→</span></a>
 <a class="rtt-tr__all rtt-tr__all--ghost" href="/christmas-live-around-the-world"><span>Watch Christmas live around the world</span><span aria-hidden="true">→</span></a>
@@ -4937,7 +4945,7 @@ function trKidsLayer(html, T) {
 <a class="rtt-tr__all" href="/christmas-live-around-the-world" data-rtt-live-cta="hub_section"><span>Watch Christmas Live now</span><span aria-hidden="true">→</span></a>
 <h2 class="rtt-tr__h2" id="tr-kids">Christmas trains this weekend <span data-tr-where></span></h2>
 <p class="rtt-tr__lede">A Christmas train is the event most families remember. Rally checked <b>${c.trains} Christmas train rides</b> in ${new Set(T.uniq.map((t) => t.st)).size} states, and <b>${c.weekend} run this weekend</b>, ${c.licensed} of them licensed Polar Express rides across the season.</p>
-<ul class="rtt-tr__list" role="list" data-tr-list>${wkL.slice(0, 6).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
+<ul class="rtt-tr__list" role="list" data-tr-list>${trBkFirst(wkL).slice(0, 6).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
 <a class="rtt-tr__all" href="${TR_HUB}"><span>Find Christmas train rides near me</span><span aria-hidden="true">→</span></a>
 </section>`;
   let out = html;
@@ -5056,7 +5064,7 @@ function trCityLayer(html, T, path) {
   if (!city) return null;
   const day = trLocal(near[0][0].tz).day;
   const block = `${TR_CSS}<section class="rtt-tr" id="rtt-tr-city" aria-labelledby="tr-city"><h2 class="rtt-tr__h2" id="tr-city">Christmas trains near ${trEsc(city)}</h2>
-<ul class="rtt-tr__list" role="list">${near.map(([t, d]) => trRow(t, day, { miles: d < 5 ? null : d, withState: true })).join("")}</ul>
+<ul class="rtt-tr__list" role="list">${trBkFirst(near, (x) => x[0]).map(([t, d]) => trRow(t, day, { miles: d < 5 ? null : d, withState: true })).join("")}</ul>
 ${(() => { const m = TR_METROS.find((x) => x.ev === path && trMetroOk(x, T)); return m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}"><span>All ${trMetroLive(m, T).length} Christmas trains near ${trEsc(trMetroTitleName(m))}, by drive time</span><span aria-hidden="true">→</span></a>` : ""; })()}<a class="rtt-tr__all rtt-tr__all--ghost" href="${trGuideUrl(near[0][0].state)}"><span>Every Christmas train in ${trEsc(trStateName(near[0][0]))}</span><span aria-hidden="true">→</span></a></section>`;
   const at = html.search(/<span class="rtt-fp__a" id="weekly-emails"|<section[^>]*id="weekly-emails"|<[a-z]+[^>]*id="weekly-emails"|<h2[^>]*id="faq"/);
   if (at < 0) return null;
@@ -5332,7 +5340,7 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
   if (!near.length) return "";
   const wd = (d) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(d)];
   const m = o.metro ? TR_METROS.find((x) => x.slug === o.metro) : null;
-  const rows = near.map(([t, d]) => { const on = trRunsOn(t, days); return trRow(t, trLocal(t.tz).day, { when: `Runs ${on.length === days.length && on.length > 1 ? "both days" : on.map(wd).join(" and ")} · about ${trDriveLabel(d)} by car`, withState: true }); }).join("");
+  const rows = trBkFirst(near, (x) => x[0]).map(([t, d]) => { const on = trRunsOn(t, days); return trRow(t, trLocal(t.tz).day, { when: `Runs ${on.length === days.length && on.length > 1 ? "both days" : on.map(wd).join(" and ")} · about ${trDriveLabel(d)} by car`, withState: true }); }).join("");
   return `${TR_CSS}<section class="rtt-tr" id="trains" aria-labelledby="tr-wk-near"><h2 class="rtt-tr__h2" id="tr-wk-near">Christmas trains near ${trEsc(pl.city)} this weekend</h2>
 <p class="rtt-tr__lede">${(() => { let h = 0; for (const ch of String(pl.city || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ["A Christmas train is the outing most families remember.", "Nothing gets kids out of the house in December like a Christmas train.", "If the kids could pick one thing this weekend, it would probably be a train.", "A ride with Santa on board is the classic December outing for a reason."][h % 4]; })()} ${near.length === 1 ? "This ride runs" : `These ${trNum(near.length)} rides run`} this weekend within an easy drive${m ? ` of ${trEsc(m.from)}` : ""}, with times, prices and the booking page on each ride's page.</p>
 <ul class="rtt-tr__list" role="list">${rows}</ul>
