@@ -139,6 +139,7 @@ function open(o = {}, place) {
   const io = (pick) => w.__io.find(pick);
   return { w, d,
     box: () => d.querySelector("aside.rtt-vb"),
+    closed: () => { const a = d.querySelector("aside.rtt-vb"); return !!a && a.style.display === "none" && a.getAttribute("aria-hidden") === "true"; },
     banner: () => d.querySelector("aside.rtt-vb div[data-id=viator-banner]"),
     tag: () => d.querySelector("script[src*='vtrcdn']"),
     near: () => { const x = io((i) => i.opt.rootMargin); x.cb(x.els.map((e) => ({ isIntersecting: true, target: e }))); },
@@ -165,7 +166,7 @@ await t("in the top spot: under the blue header, above the event card; nothing l
   assert.equal(p.tag().getAttribute("src"), "https://partners.vtrcdn.com/static/scripts/banners/banners.js");
   assert.equal(p.d.querySelectorAll("script[src*='vtrcdn']").length, 1);
   p.viator(); assert.ok(a.classList.contains("is-on"));
-  p.later(); assert.ok(p.box(), "the 5 second check leaves an open box alone");
+  p.later(); assert.ok(!p.closed(), "the 5 second check leaves an open box alone");
 });
 
 await t("the site's own top card code sees the spot as taken (Audible and Google's top banner stay away)", () => {
@@ -239,7 +240,8 @@ await t("the words follow the page's language; the art does where Viator has it"
 });
 
 await t("pass holders and the kids view never get it, and Viator's script is never asked for", () => {
-  const gone = (o) => { const p = open(o, DRAPER); assert.equal(p.box(), null); assert.equal(p.tag(), null); assert.equal(p.w.__io.length, 0); };
+  // closed means hidden and empty, but still in the page, so the site's top card code keeps seeing the spot as taken
+  const gone = (o) => { const p = open(o, DRAPER); assert.ok(p.closed()); assert.equal(p.banner(), null); assert.equal(p.tag(), null); assert.equal(p.w.__io.length, 0); assert.ok(p.d.querySelector("#rvx aside.rtt-ad--top")); };
   gone({ htmlClass: "rtt-adfree" });
   gone({ htmlClass: "x rtt-kids-mode" });
   gone({ before: (w) => { w.rttNoAds = true; } });
@@ -247,27 +249,27 @@ await t("pass holders and the kids view never get it, and Viator's script is nev
   assert.ok(VB_CSS.includes("html.rtt-adfree .rtt-vb,html.rtt-kids-mode .rtt-vb{display:none!important}"));
   // the site's ad gate never opens (a member whose pass is found a moment later): the box stays empty and hidden, then closes
   const m = open({ before: (w) => { w.rttAdGate = () => {}; } }, DRAPER);
-  assert.ok(m.box() && !m.box().classList.contains("is-on")); assert.equal(m.banner(), null); assert.equal(m.w.__io.length, 0);
+  assert.ok(m.box() && !m.closed() && !m.box().classList.contains("is-on")); assert.equal(m.banner(), null); assert.equal(m.w.__io.length, 0);
   assert.deepEqual(m.w.__timers.map((x) => x[1]), [5000]);
-  m.later(); assert.equal(m.box(), null); assert.equal(m.tag(), null);
+  m.later(); assert.ok(m.closed()); assert.equal(m.tag(), null);
   // the gate opens a moment after the page: the banner goes in then, once
   let run = null; const p = open({ before: (w) => { w.rttAdGate = (f) => { run = f; }; } }, null);
   assert.equal(p.banner(), null); run(); assert.ok(p.banner()); run(); assert.equal(p.d.querySelectorAll("div[data-id=viator-banner]").length, 1);
   // the gate opens after the box was closed: nothing comes back
   let late = null; const q = open({ before: (w) => { w.rttAdGate = (f) => { late = f; }; } }, null);
-  q.later(); assert.equal(q.box(), null); late(); assert.equal(q.box(), null); assert.equal(q.w.__io.length, 0);
+  q.later(); assert.ok(q.closed()); late(); assert.ok(q.closed()); assert.equal(q.banner(), null); assert.equal(q.w.__io.length, 0);
 });
 
 await t("an ad blocker leaves no empty box", () => {
-  const p = open({}, null); p.near(); assert.ok(p.box()); p.tag().onerror(); assert.equal(p.box(), null);
-  const q = open({}, null); q.near(); q.tag().onload(); assert.equal(q.box(), null);   // the script ran but drew nothing
+  const p = open({}, null); p.near(); assert.ok(!p.closed()); p.tag().onerror(); assert.ok(p.closed());
+  const q = open({}, null); q.near(); q.tag().onload(); assert.ok(q.closed());   // the script ran but drew nothing
 });
 
 await t("a box that is not in the top spot of one event is closed", () => {
   // not an event (no data-ev on the article)
-  const p = open({ noEv: true }, null); assert.equal(p.box(), null); assert.equal(p.w.__io.length, 0);
+  const p = open({ noEv: true }, null); assert.ok(p.closed()); assert.equal(p.w.__io.length, 0);
   // something else sits between the box and the event card
-  const q = open({ edit: (h) => h.replace('<section class="rvx-list">', '<div class="x"></div><section class="rvx-list">') }, null); assert.equal(q.box(), null);
+  const q = open({ edit: (h) => h.replace('<section class="rvx-list">', '<div class="x"></div><section class="rvx-list">') }, null); assert.ok(q.closed());
   // the script alone, on a page the Worker never wrote a box into, does nothing
   const dom = new JSDOM(`<html><body><article class="rvx" id="rvx" data-ev="{}"><section class="rvx-list"></section></article><script id="rtt-vb-js">${VB_JS}</script></body></html>`, { runScripts: "dangerously" });
   assert.equal(dom.window.document.querySelector("aside.rtt-vb"), null);

@@ -36,6 +36,8 @@
 // Speed: nothing loads with the page. The words and the picture stay hidden until the ad gate opens, and Viator's
 // script is requested only when the box comes within 800px of the screen. If Viator's script cannot load (an ad
 // blocker), or the gate has not opened after 5 seconds (the gate itself decides within 3), the box is closed.
+// Closed means hidden, never taken out of the page: the site's top card code may look for it at any moment while
+// the page loads, and a box that is gone would let the Audible card or Google's banner back into the spot.
 //
 // GA4 events (property G-XZGK9M350Q), both with placement (event_page_top), banner_size, city, link_kind
 // (destination | search | home), viator_destination (Viator's id), event_slug, page_lang and page_path:
@@ -131,7 +133,7 @@ export function vbBoxHtml(lang, dst) {
 export const VB_JS = String.raw`(function(w,d){
 var a=d.getElementById("rtt-vb"),art=d.querySelector("article.rvx[data-ev]");
 if(!a||w.__rttVb)return;w.__rttVb=1;
-function drop(){if(a.parentNode)a.parentNode.removeChild(a)}
+function drop(){a.style.display="none";a.setAttribute("aria-hidden","true");a.setAttribute("data-vb-off","1")}
 var slot=a.querySelector(".rtt-vb__slot"),card=a.nextElementSibling;
 if(!art||!slot||a.parentNode!==art||!card||card.tagName!=="SECTION"||!card.classList.contains("rvx-list")){drop();return}
 var H=d.documentElement,PID="__PID__",CAMPAIGN="__CAMPAIGN__",SRC="https://partners.vtrcdn.com/static/scripts/banners/banners.js";
@@ -139,7 +141,7 @@ function noAds(){try{if(w.rttNoAds||H.classList.contains("rtt-adfree")||H.classL
 function ga(n,p){try{if(typeof w.gtag==="function")w.gtag("event",n,p);else(w.dataLayer=w.dataLayer||[]).push(Object.assign({event:n},p))}catch(e){}}
 var open=0;
 function go(){
-if(open||!a.parentNode)return;
+if(open||a.getAttribute("data-vb-off"))return;
 if(noAds()){drop();return}
 open=1;
 var g=d.querySelector(".rvx-gated");function at(n){return(g&&g.getAttribute(n))||""}
