@@ -70,6 +70,16 @@ export const EXTRA_EVENTS = [{
     more: "https://wollmanrinknyc.com/host-your-event/#igloos",
     insta: "https://www.instagram.com/p/DgdFRDlJN77/",
   },
+  // Dec 8 2026 (Matt): the guide's "Biggest Christmas events" top picks get this event, and its "Just the two of us"
+  // date plan starts with our Wollman Rink night, linking here (authority from the guide to this page)
+  big: { mon: "Oct", day: "28", sub: "to Mar 16", kind: "Ice skating" },
+  datePlan: {
+    title: "Skating in Central Park, lights and a Christmas Carol",
+    lede: "Book the sitter. Our favorite Christmas date in the city starts at Wollman Rink in Central Park, where we skated as long as we liked under the rink lights. There\u2019s a free version below it.",
+    skate: ["4 pm", "Skate at Wollman Rink", "Buy tickets online before you go, because the walk-up lines are huge. There is no set time on the ice, so it never feels rushed. Wednesday to Sunday it is open into the evening; Monday and Tuesday it closes at 2:30.", "Our Wollman Rink date night guide"],
+    walk: ["5:15 pm", "Walk through Central Park", "Just the two of us, on the well-lit paths. Leave the park at Fifth Avenue and walk down to the lights."],
+    times: [["5:15 pm", "6 pm"], ["5:45 pm", "6:30 pm"]],
+  },
   // Dec 8 2026 (Matt): bringing kids, and the rink's skate school (programs from wollmanrinknyc.com/skate-school, Dec 8)
   kids: {
     ours: "If you are bringing kids, it is very fun, and there are lots of kids on the ice too.",
@@ -197,12 +207,51 @@ export function extraEventLd(E, guideUrl) {
   };
 }
 
+/* Dec 8 2026 (Matt): the event in the guide's top picks (#rtt-big) and as the first stop of its date plan */
+function bigPick(E) {
+  const b = E.big;
+  return `<li><a href="${esc(extraUrl(E))}"><span class="rb-d"><i>${esc(b.mon)}</i><b>${esc(b.day)}</b><em>${esc(b.sub)}</em></span><span class="rb-t"><strong>${esc(E.name)}</strong><span class="rb-m"><span class="rb-k"><span aria-hidden="true">\u2713 </span>Confirmed</span>${esc(b.kind)} \u00b7 New York</span></span></a></li>`;
+}
+function addBigPick(html, E) {
+  if (!E.big || html.includes(`data-xbig="${E.id}"`)) return html;
+  const n = html.indexOf('<nav id="rtt-big"'); if (n < 0) return html;
+  const u = html.indexOf("<ul", n); const end = html.indexOf("</nav>", n);
+  if (u < 0 || (end > 0 && u > end)) return html;
+  const ue = html.indexOf(">", u) + 1;
+  const li = bigPick(E).replace("<li>", `<li data-xbig="${E.id}">`);
+  let out = html.slice(0, ue) + li + html.slice(ue);
+  // the lede counts the picks: "The 8 events ..." becomes "The 9 events ..."
+  const e2 = out.indexOf("</nav>", n);
+  const seg = out.slice(n, e2).replace(/\bThe (\d+) events\b/, (m, k) => `The ${Number(k) + 1} events`);
+  return out.slice(0, n) + seg + out.slice(e2);
+}
+function addDatePlan(html, E) {
+  const P = E.datePlan; if (!P || html.includes('data-xplan="')) return html;
+  const s = html.indexOf('data-plan="date"'); if (s < 0) return html;
+  const d0 = html.lastIndexOf("<details", s), d1 = html.indexOf("</details>", s);
+  if (d0 < 0 || d1 < 0) return html;
+  let d = html.slice(d0, d1);
+  d = d.replace(/(<span class="rtt-pl__ti">)[^<]*(<\/span>)/, `$1${esc(P.title)}$2`)
+       .replace(/(<p class="rtt-pl__lede">)[\s\S]*?(<\/p>)/, `$1${esc(P.lede)}$2`);
+  const li = ([t, n, x, more], link) => `<li><span class="rtt-pl__t">${esc(t)}</span><div><b>${link ? `<a href="${esc(extraUrl(E))}">${esc(n)}</a>` : esc(n)}</b><p>${esc(x)}${more ? ` <a href="${esc(extraUrl(E))}">${esc(more)}</a>.` : ""}</p></div></li>`;
+  // the old first stop (skating at Rockefeller Center) becomes our Wollman night and the park walk
+  const ol = d.indexOf('<ol class="rtt-pl__l">'); if (ol < 0) return html;
+  const l0 = d.indexOf("<li", ol), l1 = d.indexOf("</li>", l0);
+  if (l0 < 0 || l1 < 0) return html;
+  let rest = d.slice(l1 + 5);
+  for (const [a, b] of P.times) rest = rest.replace(`<span class="rtt-pl__t">${a}</span>`, `<span class="rtt-pl__t">${b}</span>`);
+  d = d.slice(0, l0) + li(P.skate, true) + li(P.walk, false) + rest;
+  d = d.replace("<details", '<details data-xplan="' + E.id + '"');
+  return html.slice(0, d0) + d + html.slice(d1);
+}
+
 /* a guide gets its extra cards (after the named card, else first among the events) and their Events */
 export function extraCards(html, path) {
   const list = EXTRA_EVENTS.filter((E) => path === E.guide || path === E.oldBase);
   if (!list.length || !html) return html;
   let out = html;
   for (const E of list) {
+    if (path === E.guide) { try { out = addDatePlan(addBigPick(out, E), E); } catch (e) { } }
     if (out.includes(`id="${E.id}"`)) continue;
     const card = extraCard(E);
     let at = -1;
