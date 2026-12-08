@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T09:22Z",
+ "generated": "2026-12-08T12:24Z",
  "season": 2026,
  "total": {
   "trains": 267,
@@ -17878,16 +17878,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
     "addressRegion": "GA",
-    "postalCode": "31401",
+    "postalCode": "31548",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -24668,7 +24668,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": null,
+   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -26998,11 +26998,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Western Maryland Railway Historical Society Museum",
-    "streetAddress": "41 North Main Street",
-    "addressLocality": "Union Bridge",
+    "name": "Western Maryland Scenic Railroad",
+    "streetAddress": "13 Canal Street",
+    "addressLocality": "Cumberland",
     "addressRegion": "MD",
-    "postalCode": "21791",
+    "postalCode": "21502",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -33480,7 +33480,7 @@
    "museum_verified": false,
    "name": "Monett Holiday Express at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
+   "museum": null,
    "lat": 36.92147,
    "lng": -93.92711,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mo-monett-v2-1-1280.jpg",
@@ -33765,7 +33765,7 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
@@ -41782,16 +41782,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
+   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "New York Museum of Transportation",
-    "streetAddress": "6393 East River Road",
-    "addressLocality": "West Henrietta",
+    "name": "Buffalo Transportation Pierce-Arrow Museum",
+    "streetAddress": "263 Michigan Avenue at 201 Seneca",
+    "addressLocality": "Buffalo",
     "addressRegion": "NY",
-    "postalCode": "14586",
+    "postalCode": "14203",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -50281,11 +50281,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Railroad Museum of Pennsylvania",
-    "streetAddress": "300 Gap Road (PA Route 741)",
-    "addressLocality": "Strasburg",
+    "name": "Strasburg Rail Road",
+    "streetAddress": "301 Gap Road",
+    "addressLocality": "Ronks",
     "addressRegion": "PA",
-    "postalCode": "17579",
+    "postalCode": "17572",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -62589,7 +62589,7 @@
    "lng": -79.06188,
    "image": null,
    "museum_address": {
-    "name": "Buckingham Branch Railroad Excursions (Buckingham Division)",
+    "name": "Buckingham Branch Railroad",
     "streetAddress": "1063 Main Street",
     "addressLocality": "Dillwyn",
     "addressRegion": "VA",
@@ -62868,7 +62868,7 @@
    "lng": -77.99974,
    "image": null,
    "museum_address": {
-    "name": "Buckingham Branch Railroad Excursions (Buckingham Division)",
+    "name": "Buckingham Branch Railroad",
     "streetAddress": "1063 Main Street",
     "addressLocality": "Dillwyn",
     "addressRegion": "VA",
@@ -63096,14 +63096,6 @@
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
-   "museum_address": {
-    "name": "O. Winston Link Museum",
-    "streetAddress": "101 Shenandoah Ave NE",
-    "addressLocality": "Roanoke",
-    "addressRegion": "VA",
-    "postalCode": "24016",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/virginia/vre-santa-trains-northern-virginia",
    "sched": {
@@ -64124,11 +64116,11 @@
    "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
-    "name": "Pacific Northwest Railroad Archive",
-    "streetAddress": "425 SW 153rd St",
-    "addressLocality": "Burien",
+    "name": "Northwest Railway Museum",
+    "streetAddress": "38625 SE King Street",
+    "addressLocality": "Snoqualmie",
     "addressRegion": "WA",
-    "postalCode": "98166",
+    "postalCode": "98065",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -64324,11 +64316,11 @@
    "lng": -121.86865,
    "image": null,
    "museum_address": {
-    "name": "Pacific Northwest Railroad Archive",
-    "streetAddress": "425 SW 153rd St",
-    "addressLocality": "Burien",
+    "name": "Northwest Railway Museum",
+    "streetAddress": "38625 SE King Street",
+    "addressLocality": "Snoqualmie",
     "addressRegion": "WA",
-    "postalCode": "98166",
+    "postalCode": "98065",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -66489,10 +66481,19 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
-   "lat": null,
-   "lng": null,
+   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
+   "lat": 41.78513,
+   "lng": -107.22465,
    "image": null,
+   "museum_address": {
+    "name": "Historic Rawlins Union Pacific Depot",
+    "streetAddress": "400 W. Front Street",
+    "addressLocality": "Rawlins",
+    "addressRegion": "WY",
+    "postalCode": "82301",
+    "addressCountry": "US"
+   },
+   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -71055,6 +71056,12 @@
    [
     "az-scottsdale",
     54
+   ]
+  ],
+  "/christmas-events/casper-wy": [
+   [
+    "wy-cheyenne",
+    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -76489,11 +76496,11 @@
     87
    ],
    [
-    "co-golden",
-    110
+    "wy-cheyenne",
+    90
    ],
    [
-    "co-georgetown-day",
+    "co-golden",
     110
    ]
   ],
@@ -81173,6 +81180,12 @@
    [
     "nc-spencer",
     63
+   ]
+  ],
+  "/christmas-events/rock-springs-wy": [
+   [
+    "wy-cheyenne",
+    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -88641,10 +88654,6 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
-    ],
-    [
-     "/museums/georgia-state-railroad-museum-savannah",
-     "Coastal Heritage Society"
     ]
    ],
    "museum_count": 9
@@ -89225,7 +89234,12 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [],
+   "museums": [
+    [
+     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+     "New Orleans City Park"
+    ]
+   ],
    "museum_count": 5
   },
   "maine": {
@@ -89362,7 +89376,7 @@
      "B&O Ellicott City Station Museum"
     ],
     [
-     "/museums/western-maryland-railway-historical-society-museum-union-bridge",
+     "/museums/western-maryland-scenic-railroad-cumberland",
      "Western Maryland Scenic Railroad"
     ],
     [
@@ -89807,8 +89821,8 @@
      "St. Louis Iron Mountain & Southern Railway"
     ],
     [
-     "/museums/missouri-pacific-depot-museum-newport-arkansas",
-     "Arkansas & Missouri Railroad"
+     "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -90302,7 +90316,7 @@
      "Rochester and Genesee Valley Railroad Museum"
     ],
     [
-     "/museums/new-york-museum-of-transportation-west-henrietta",
+     "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
      "New York Museum of Transportation"
     ],
     [
@@ -90806,7 +90820,7 @@
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/railroad-museum-of-pennsylvania-strasburg",
+     "/museums/strasburg-rail-road-pennsylvania",
      "Strasburg Rail Road"
     ],
     [
@@ -91384,12 +91398,8 @@
    "museum_guide": "/museums/train-museums-virginia",
    "museums": [
     [
-     "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
+     "/museums/buckingham-branch-railroad-dillwyn-virginia",
      "Virginia Scenic Railway"
-    ],
-    [
-     "/museums/o-winston-link-museum-roanoke-virginia",
-     "Virginia Railway Express"
     ]
    ],
    "museum_count": 21
@@ -91474,7 +91484,7 @@
      "Mt. Rainier Scenic Railroad"
     ],
     [
-     "/museums/pacific-northwest-railroad-archive-burien-washington",
+     "/museums/northwest-railway-museum-snoqualmie-washington",
      "Northwest Railway Museum"
     ],
     [
@@ -91634,11 +91644,6 @@
      15
     ],
     [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
-    ],
-    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -91647,12 +91652,17 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
+    ],
+    [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+     "/museums/historic-rawlins-union-pacific-depot-wyoming",
      "Union Pacific Railroad"
     ]
    ],
