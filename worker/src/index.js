@@ -4514,7 +4514,7 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     const LM = WP.landmark || (WK_CITY[base] || {}).landmark, lm = (t) => (LM && LM.re && LM.re.test(t) ? (LM.main && LM.main.test(t) ? 2 : 1) : 0);
     const sc = (c) => { try { return mdPickScore(c); } catch (e) { return 0; } };
     const cand = [...new Map([...W.flatMap((w) => w.timed), ...A.both].map((x, i) => [x.c.id, [mdSponsorless(mdText(mdHookName(x.c.name) || x.c.name)), lm(x.c.name), sc(x.c), i]])).values()]
-      .sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[3] - b[3]).map((x) => x[0]).filter((t, i, a) => t && a.indexOf(t) === i).slice(0, 6);
+      .sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[3] - b[3]).map((x) => x[0]).filter((t, i, a) => t && a.indexOf(t) === i && t.split(" ").length >= 2 && !mdPlainName(t)).slice(0, 6);   // Dec 7 2026 (Seattle): a hook cut down to one plain word ("Holiday") is no name
     const head = `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}`, tail = `. By ${WP.unit || "area"}, with times, prices and weather.`;
     const and = (ps) => ps.length > 1 ? ps.slice(0, -1).join(", ") + " and " + ps[ps.length - 1] : ps[0];
     const dsc = (ps) => `${head}${ps.length ? `, like ${and(ps)}` : ""}${tail}`;
