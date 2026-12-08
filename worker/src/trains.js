@@ -4219,11 +4219,14 @@ function trHubSearchData(html, T) {
     const fr = t.free ? "Free" : t.price_low != null ? `From ${trMoney(t.price_low)}` : "";
     return [nx, stt, fr];
   };
-  G.r = G.r.map((r) => { const t = byKey.get(`/blog/${r[11]}#ride-${r[12]}`); const x = r.slice(0, 16); x[13] = ""; if (t) { seen.add(t.id); if (t.dup_of) seen.add(t.dup_of); x[16] = t.dup_of ? (T.byId.get(t.dup_of) || t).page : t.page; if (/POLAR EXPRESS/.test(x[0])) x[0] = x[0].replace(/THE POLAR EXPRESS\u2122?|THE POLAR EXPRESS/g, "The Polar Express"); x.push(...extra(t.dup_of ? T.byId.get(t.dup_of) || t : t)); } return x; });
+  // Dec 7 2026 (Matt: an instant book filter on the hub finder): rides with seats through Rally's FareHarbor link get
+  // the "bk" tag and their booking link (a[20]), so the finder can filter to them, list them first and book in place
+  const bkx = (t, x) => { if (!trBk(t)) return x; const tg = String(x[10] || "").split(",").filter(Boolean); if (!tg.includes("bk")) tg.push("bk"); x[10] = tg.join(","); while (x.length < 20) x.push(""); x[20] = t.book; return x; };
+  G.r = G.r.map((r) => { const t = byKey.get(`/blog/${r[11]}#ride-${r[12]}`); const x = r.slice(0, 16); x[13] = ""; if (t) { seen.add(t.id); if (t.dup_of) seen.add(t.dup_of); x[16] = t.dup_of ? (T.byId.get(t.dup_of) || t).page : t.page; if (/POLAR EXPRESS/.test(x[0])) x[0] = x[0].replace(/THE POLAR EXPRESS\u2122?|THE POLAR EXPRESS/g, "The Polar Express"); x.push(...extra(t.dup_of ? T.byId.get(t.dup_of) || t : t)); bkx(t.dup_of ? T.byId.get(t.dup_of) || t : t, x); } return x; });
   for (const t of T.uniq) {
     if (seen.has(t.id) || t.lat == null) continue;
     const tags = [t.santa && "santa", (t.free || (t.price_low != null && t.price_low <= 30)) && "u30", t.minutes && t.minutes <= 60 && "short", t.end && t.end >= `${TR_YEAR}-12-26` && "after", t.licensed && "lic", t.steam && "steam", t.sold_out && "soldout", t.sensory && "sensory"].filter(Boolean).join(",");
-    G.r.push([trShortName(t), (t.town || "").split(" to ")[0], t.st, t.lat, t.lng, t.start || "", t.end || "", trSpan(t) || t.season || "Dates coming", trPrice(t) || "See the ride's page", t.free ? 0 : t.price_low ?? null, tags, t.guide.replace(/^\/blog\//, ""), t.anchor.replace(/^ride-/, ""), "", t.railroad || "", t.length || "", t.page, ...extra(t)]);
+    G.r.push(bkx(t, [trShortName(t), (t.town || "").split(" to ")[0], t.st, t.lat, t.lng, t.start || "", t.end || "", trSpan(t) || t.season || "Dates coming", trPrice(t) || "See the ride's page", t.free ? 0 : t.price_low ?? null, tags, t.guide.replace(/^\/blog\//, ""), t.anchor.replace(/^ride-/, ""), "", t.railroad || "", t.length || "", t.page, ...extra(t)]));
   }
   return html.replace(re, (all, a, b, c) => a + JSON.stringify(G).replace(/</g, "\\u003c") + c);
 }
@@ -4315,7 +4318,7 @@ var TR_TS_JS = (z3) => String.raw`
 `;
 function trHubSearchJs(html) {
   const before = html;
-  let out = html.replace("len: a[15] }", "len: a[15], pg: a[16], nx: a[17] || [], stt: a[18] || '', fr: a[19] || '' }")
+  let out = html.replace("len: a[15] }", "len: a[15], pg: a[16], nx: a[17] || [], stt: a[18] || '', fr: a[19] || '', bk: a[20] || '' }")
     .replace("var url = '/blog/' + r.slug + '#ride-' + r.key", "var url = r.pg || ('/blog/' + r.slug + '#ride-' + r.key)")
     .replace(/<a class="xm-btn xm-btn--ghost" href="' \+ esc\(r\.tix\) \+ '"[^']*'[^;]*?\(opens in a new tab\)<\/span><\/a>/, "")
     .replace(">Dates and tips<span class=\"rtt-sr\"> for ", ">Dates, times and tickets<span class=\"rtt-sr\"> for ");
@@ -4342,7 +4345,26 @@ function trHubSearchJs(html) {
       out = out.replace(/var l = q \? suggestions\(q\) : \[\];\s*if \(l\.length\) pick\(l\[0\], !fromUrl\);\s*else render\(false\);/, "if (q && fromUrl) { input.value = q; submit(); } else { var l = q ? suggestions(q) : []; if (l.length) pick(l[0], true); else render(false); }");
     }
   }
+  out = trHubFinderBk(out);
   return out === before ? html : out;
+}
+// Dec 7 2026 (Matt: "instant book a filter here, and on load with no location show instant book, so we can focus on
+// selling trains paying us"): a "Book instantly" chip first among the finder's filters; with no town picked the finder
+// opens on it (the first time only it was turned on for the visitor, it goes off by itself once they pick a town or state).
+// Rides with the bk tag sort first in every order; by distance, only those within 150 miles go first.
+function trHubFinderBk(out) {
+  if (out.includes('data-f="bk"')) return out;
+  const o0 = out;
+  out = out.replace('<ul class="xm-filters" role="list" aria-label="Show only">', '<ul class="xm-filters" role="list" aria-label="Show only"><li><button type="button" class="xm-chip xm-chip--bk" data-f="bk" aria-pressed="false"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="margin-right:5px;vertical-align:-1px"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly</button></li>');
+  out = out.replace("var f = b.getAttribute('data-f'), on = !state.filters[f];", "var f = b.getAttribute('data-f'), on = !state.filters[f]; state.bkAuto = false;");
+  out = out.replace("  function render(scroll, miss) {\n    var list = R.slice();", "  function render(scroll, miss) {\n    if (state.bkAuto && (state.origin || state.stateFilter)) { state.bkAuto = false; state.filters.bk = false; [].forEach.call(root.querySelectorAll('[data-f=bk]'), function (x) { x.setAttribute('aria-pressed', 'false'); }); }\n    var list = R.slice();");
+  out = out.replace("    list.sort(function (a, b) {\n      if (s === 'near') return a.d - b.d;", "    list.sort(function (a, b) {\n      var ab = a.bk && (s !== 'near' || a.d <= 150) ? 1 : 0, bb = b.bk && (s !== 'near' || b.d <= 150) ? 1 : 0; if (ab !== bb) return bb - ab;\n      if (s === 'near') return a.d - b.d;");
+  out = out.replace("} else { head.textContent = active ? 'Christmas trains that match' : 'The first Christmas trains of the season'; sub.textContent = list.length + ' rides across the country, soonest first. Type your town above to sort by distance.'; }",
+    "} else if (state.filters.bk && active === 1) { head.textContent = 'Book a Christmas train instantly'; sub.textContent = list.length + (list.length === 1 ? ' train' : ' trains') + ' you can book right here on Rally Takes the Train, soonest first. Type your town above to sort by distance, or turn off Book instantly to see every ride.'; } else { head.textContent = active ? 'Christmas trains that match' : 'The first Christmas trains of the season'; sub.textContent = list.length + ' rides across the country, soonest first. Type your town above to sort by distance.'; }");
+  out = out.replace("if (q && fromUrl) { input.value = q; submit(); } else { var l = q ? suggestions(q) : []; if (l.length) pick(l[0], true); else render(false); }",
+    "if (q && fromUrl) { input.value = q; submit(); } else { var l = q ? suggestions(q) : []; if (l.length) pick(l[0], true); else { if (R.some(function (r) { return r.bk; })) { state.filters.bk = true; state.bkAuto = true; [].forEach.call(root.querySelectorAll('[data-f=bk]'), function (x) { x.setAttribute('aria-pressed', 'true'); }); } render(false); } }");
+  if (out === o0) return o0;
+  return out.replace("</head>", `<style id="rtt-xm-bk">.xm-chip.xm-chip--bk{border-color:#f2c14e!important;background:#fff8e6!important;color:#172235!important;font-weight:800!important}.xm-chip.xm-chip--bk[aria-pressed="true"]{background:#c8102e!important;border-color:#c8102e!important;color:#fff!important}</style></head>`);
 }
 var TR_CARD_FN = `function card(r) {
     var url = r.pg || ('/blog/' + r.slug + '#ride-' + r.key), t = r.tags, now = new Date(), td = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
@@ -4362,10 +4384,11 @@ var TR_CARD_FN = `function card(r) {
     if (t.indexOf('after') > -1) tg += '<span class="tc__t">After Christmas</span>';
     if (t.indexOf('sensory') > -1) tg += '<span class="tc__t">Sensory-friendly</span>';
     var price = r.fr || (r.price && r.price.length < 18 ? r.price : 'Prices on the ride page');
-    return '<li class="tc tc--' + st + (t.indexOf('lic') > -1 ? ' tc--lic' : '') + ' is-new">' + top +
+    var bk = r.bk && st !== 'sold' && st !== 'ended';
+    return '<li class="tc tc--' + st + (t.indexOf('lic') > -1 ? ' tc--lic' : '') + (bk ? ' tc--bk' : '') + ' is-new">' + (bk ? '<p class="tc__bk">Book instantly on Rally Takes the Train</p>' : '') + top +
       '<h3 class="tc__h"><a href="' + url + '">' + esc(r.ev) + '</a></h3><p class="tc__where">' + esc(r.town) + ', ' + esc(r.st) + (r.op ? '<span aria-hidden="true"> &middot; </span>' + esc(r.op) : '') + '</p>' +
       dates + (tg ? '<div class="tc__tags">' + tg + '</div>' : '') +
-      '<div class="tc__foot"><span class="tc__price"><small>Tickets</small>' + esc(price) + '</span><span class="tc__go" aria-hidden="true">Times and tickets<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></li>';
+      '<div class="tc__foot"><span class="tc__price"><small>Tickets</small>' + esc(price) + '</span>' + (bk ? '<a class="tc__bi rtt-fhlf" href="' + esc(r.bk) + '" target="_blank" rel="sponsored noopener" data-tr-book data-buy-go="hub_finder" data-ride="' + esc(r.pg.split('/').pop()) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="tc__sr"> for ' + esc(r.ev) + ' in ' + esc(r.town) + '</span></a>' : '<span class="tc__go" aria-hidden="true">Times and tickets<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>') + '</div></li>';
   }`;
 var TR_CARD_CSS = `<style id="rtt-tr-cards-css">
 .rtt-xm .xm-grid{gap:18px!important}
@@ -4388,6 +4411,12 @@ var TR_CARD_CSS = `<style id="rtt-tr-cards-css">
 .rtt-xm .tc__h{margin:2px 0 0!important;font:600 21px/1.2 "Fraunces",Georgia,serif!important;letter-spacing:-.01em;color:#2b2622!important}
 .rtt-xm .tc__h a{color:inherit!important;text-decoration:none!important;background:none!important}
 .rtt-xm .tc__h a::after{content:"";position:absolute;inset:0;border-radius:22px;z-index:1}
+.rtt-xm .tc.tc--bk{border:2px solid #f2c14e;background:#fffcf3}
+.rtt-xm .tc__bk{align-self:flex-start;margin:-4px 0 0!important;padding:3px 10px;border-radius:999px;background:#f2c14e;color:#172235!important;font:800 11px/1.3 "Nunito",sans-serif!important;letter-spacing:.04em;text-transform:uppercase}
+.rtt-xm a.tc__bi{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 15px/1.2 "Nunito",sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(200,16,46,.22)}
+.rtt-xm a.tc__bi:hover{background:#a50d26}.rtt-xm a.tc__bi:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
+.rtt-xm a.tc__bi svg{width:14px;height:14px;fill:currentColor}
+.rtt-xm .tc__sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
 .rtt-xm .tc__h a:focus-visible{outline:none}.rtt-xm .tc__h a:focus-visible::after{outline:3px solid #ee7b6c;outline-offset:2px}
 .rtt-xm .tc__where{margin:-4px 0 0!important;font:600 14px/1.4 "Nunito",sans-serif!important;color:#6b625b!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .rtt-xm .tc__dates{display:flex;gap:6px;flex-wrap:wrap}
@@ -5412,7 +5441,7 @@ async function trEventLinks(html, ctx, env) {
 }
 
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
-export { trFh, trFhTick, trFhCheck, trSoldBtn, trAlertJs, trNoOutbound as trNoOutboundX, trCmpState as trCmpStateX, trRow as trRowX, trHubBookNow, trBookBtn, trBuyAssets as trBuyAssetsX, trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
+export { trHubSearchData as trHubSearchDataX, trHubFinderBk, trFh, trFhTick, trFhCheck, trSoldBtn, trAlertJs, trNoOutbound as trNoOutboundX, trCmpState as trCmpStateX, trRow as trRowX, trHubBookNow, trBookBtn, trBuyAssets as trBuyAssetsX, trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
 export { trPexAdJs, TR_PEX_SLIDE };
 export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };
