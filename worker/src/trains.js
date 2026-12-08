@@ -1505,7 +1505,9 @@ function trMuseumXmas(html, path, T) {
   out = out.replace(/<p class="rtt-post__lede">([\s\S]*?)<\/p>/, (m, old) => { placed = true; return `<p class="rtt-post__lede rtt-mx__lede">${trEsc(opener)}</p>${trMuseumXmasCard(live, main, Y)}<p class="rtt-mx__was">${old}</p>`; });
   if (!placed) return null;
   // H1, title, description
-  out = out.replace(/(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/, (m, a, z) => `${a}${trEsc(fill(M.h1))}${z}`);
+  // Dec 8 2026: the page title H1 by its class. The first <h1> in the page at this point is not always the title (the
+  // H1 never changed on the live pages); a page without the class keeps the old first-H1 rule
+  { const H1 = /(<h1 class="entry-title[^"]*"[^>]*>)[\s\S]*?(<\/h1>)/; out = out.replace(H1.test(out) ? H1 : /(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/, (m, a, z) => `${a}${trEsc(fill(M.h1))}${z}`); }
   const title = M.titles.map(fill).find((x) => x.length <= 60);
   const d0 = `${M.lead} ${live.length === 1 ? `${when(main).replace(/, next train .*/, "")}.` : `${trSpan(main) || Y}.`} Book instantly on Rally Takes the Train.`;
   const desc = [d0, `${M.lead} Book instantly on Rally Takes the Train.`, M.lead].find((x) => x.length <= 158) || trClip(M.lead, 158);
@@ -1516,7 +1518,85 @@ function trMuseumXmas(html, path, T) {
   out = out.replace(/<li><a href="#rally">[\s\S]*?<\/a><\/li>/, "");
   // the sticky bar: the main train by name, once the card has scrolled away
   if (trBk(main)) out = out.replace(/<\/body>/, () => trMuseumSticky(main) + "</body>");
+  // Christmas questions at the end of the FAQ, and Event schema when the page has none (Dec 8 2026)
+  try { out = trMuseumXmasFaq(out, path, live, main); } catch (e) { console.log("museum faq", e && e.message); }
+  try { out = trMuseumXmasEvents(out, path, live, day); } catch (e) { console.log("museum events", e && e.message); }
   return trBuyAssets(out.replace("</head>", () => TR_MX_CSS + "</head>"));
+}
+// Dec 8 2026 (Matt: add Christmas questions to the museum FAQ). Each page has 20 researched questions; only one or two
+// are about the Christmas train. Four go on the end, from the ride data, worded the way people search these pages in
+// Search Console (tickets, prices, schedule, the train by name). The 20 stay as they are, in the page and in FAQPage.
+function trMuseumXmasQs(live, main) {
+  // the train's own name without "at the Danbury Railway Museum" (the question adds the railroad once)
+  const Y = TR_YEAR, nm = (t) => { const a = trShortName(t).replace(/^Magical /, ""), b = a.replace(/\s+(?:at|on|from) (?:the )?[A-Z].*$/, "").trim(); return b.length > 3 ? b : a; };
+  const the = (t) => /^the /i.test(nm(t)) ? nm(t) : `the ${nm(t)}`;
+  const rr = (t) => String(t.railroad || "").replace(/^the /i, "");
+  const at = (t) => rr(t) && !nm(t).toLowerCase().includes(rr(t).toLowerCase()) ? ` at ${/museum/i.test(rr(t)) ? "the " : ""}${rr(t)}` : "";
+  // the railroad's season line, unless it is a placeholder ("tickets on sale soon"): then the dates on sale now
+  const when = (t) => { if (t.season && /\d/.test(t.season) && !/\bsoon\b|\bTBA\b|to be announced/i.test(t.season)) return t.season;
+    const d = trLocal(t.tz).day, sp = trSpan(t), n = trNextRun(t, d);
+    return sp ? `${sp}${/\d{4}$/.test(sp) ? "" : `, ${Y}`}${n && t.exact ? `; the next train is ${n === d ? "today" : trDateLong(n)}` : ""}` : ""; };
+  const dot = (x) => String(x || "").trim().replace(/[.\s]+$/, "") + ".";
+  const q = [], many = live.length > 1;
+  const per = (f) => live.map((t) => f(t) ? `${many ? `${nm(t)}: ` : ""}${dot(f(t))}` : "").filter(Boolean).join(" ");
+  const sched = per(when);
+  if (sched) q.push([`What is the ${many ? "Christmas train" : nm(main)} schedule${at(main)} for ${Y}?`, `${sched} Dates and departure times can change, so the live calendar on the Book instantly button is the one to trust.`]);
+  const price = per((t) => t.free ? "Free to ride" : t.price);
+  if (price) q.push([`How much are ${many ? "Christmas train" : nm(main)} tickets${at(main)}?`, `${price} Booking on Rally Takes the Train adds no extra charge.`]);
+  const ages = per((t) => t.best_ages);
+  if (ages) q.push([`What ages ${many ? "are the Christmas trains" : `is ${the(main)}`}${at(main)} best for?`, ages]);
+  const bk = live.filter((t) => trBk(t)), sold = live.filter((t) => !trBk(t) && t.sold_out);
+  const how = bk.length
+    ? `Tap Book instantly${bk.length > 1 ? " under the train you want" : ""} near the top of this page. You pick a date and time and pay in the railroad's secure FareHarbor checkout without leaving Rally Takes the Train, and your tickets come by email from the railroad.${sold.length ? ` ${sold.map(nm).join(" and ")} ${sold.length > 1 ? "are" : "is"} sold out for ${Y}; tap Get 2027 alerts to hear when tickets go on sale.` : ""}`
+    : sold.length ? `${the(main)} is sold out for ${Y}. Tap Get 2027 alerts near the top of this page and we will email you as soon as ${Y + 1} tickets go on sale.` : "";
+  if (how) q.push([`How do I book ${many ? "Christmas train" : nm(main)} tickets${at(main)}?`, how]);
+  return q.map(([a, b]) => [a.replace(/^What ages is the the /i, "What ages is the "), b.replace(/\.\.+/g, ".")]);
+}
+function trMuseumXmasFaq(html, path, live, main) {
+  const qs = trMuseumXmasQs(live, main); if (!qs.length) return html;
+  const ids = [...html.matchAll(/<details id="faq-(\d+)"/g)].map((m) => +m[1]); if (!ids.length) return html;
+  const n0 = Math.max(...ids), last = html.indexOf(`<details id="faq-${n0}"`), end = html.indexOf("</details>", last);
+  if (end < 0) return html;
+  const add = qs.map(([q, a], i) => `<details id="faq-${n0 + 1 + i}" class="rtt-mx__faq"><summary>${trEsc(q)}</summary><p>${trEsc(a)}</p></details>`).join("");
+  let out = html.slice(0, end + 10) + add + html.slice(end + 10);
+  const n1 = n0 + qs.length;
+  // the count in the FAQ heading and its line in the contents
+  out = out.replace(new RegExp(`(<h2 id="faq">[\\s\\S]*?)\\b${n0} questions`), `$1${n1} questions`).replace(new RegExp(`(<a href="#faq">)${n0} questions`), `$1${n1} questions`);
+  // and in the FAQPage schema
+  const url = TR_SITE + path;
+  out = out.replace(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g, (m, j) => {
+    if (!j.includes('"FAQPage"')) return m;
+    let d; try { d = JSON.parse(j); } catch (e) { return m; }
+    let done = false;
+    const walk = (x) => { if (done || !x || typeof x !== "object") return; if (Array.isArray(x)) return x.forEach(walk);
+      if (x["@type"] === "FAQPage" && Array.isArray(x.mainEntity)) { qs.forEach(([q, a], i) => { const u = `${url}#faq-${n0 + 1 + i}`; x.mainEntity.push({ "@type": "Question", "@id": u, url: u, name: q, answerCount: 1, acceptedAnswer: { "@type": "Answer", url: u, text: a } }); }); done = true; return; }
+      Object.values(x).forEach(walk); };
+    walk(d);
+    return done ? m.replace(j, () => JSON.stringify(d).replace(/</g, "\\u003c")) : m;
+  });
+  return out;
+}
+// Dec 8 2026: Event schema for the Christmas trains on museum pages that mark up none (35 of the 46). Built with
+// trEvent like the ride pages, with the place and the railroad written out here, since this page has no station or
+// railroad node of its own; the offers carry the referral booking link
+function trMuseumXmasEvents(html, path, live, day) {
+  if (/"@type"\s*:\s*"Event"/.test(html)) return html;
+  const url = TR_SITE + path;
+  const evs = live.filter((t) => t.status !== "cancelled" && t.status !== "postponed").map((t) => {
+    const place = { "@type": "Place", name: t.station || `${t.railroad || t.name}, ${String(t.town || "").split(" to ")[0]}`,
+      address: { "@type": "PostalAddress", addressLocality: String(t.town || "").split(" to ")[0], addressRegion: t.st, addressCountry: "US" },
+      ...(t.lat && t.lng ? { geo: { "@type": "GeoCoordinates", latitude: t.lat, longitude: t.lng } } : {}) };
+    const home = t.railroad_home || t.railroad_url_direct || (/fareharbor\.com/.test(t.railroad_url || "") ? "" : t.railroad_url);
+    const org = { "@type": "Organization", name: t.railroad || t.name, ...(home ? { url: home } : {}) };
+    const ev = trEvent(t, day, TR_SITE + t.page, `${url}#xmas-${t.id}`);
+    const fix = (e) => ({ ...e, location: place, organizer: org, performer: org });
+    const out = fix(ev); out.subjectOf = { "@id": url };
+    if (out.subEvent) out.subEvent = out.subEvent.map(fix);
+    return out;
+  });
+  if (!evs.length) return html;
+  const ld = `<script type="application/ld+json" id="rtt-mx-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": evs }).replace(/</g, "\\u003c")}</script>`;
+  return html.replace("</head>", () => ld + "</head>");
 }
 function trMuseumXmasCard(live, main, Y) {
   const card = (t) => {
