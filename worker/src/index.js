@@ -4513,7 +4513,8 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
        characters (a long name is skipped, never cut). LA had no name at all and Austin named a train 50 miles out. */
     const LM = WP.landmark || (WK_CITY[base] || {}).landmark, lm = (t) => (LM && LM.re && LM.re.test(t) ? (LM.main && LM.main.test(t) ? 2 : 1) : 0);
     const sc = (c) => { try { return mdPickScore(c); } catch (e) { return 0; } };
-    const cand = [...new Map([...W.flatMap((w) => w.timed), ...A.both].map((x, i) => [x.c.id, [mdSponsorless(mdText(mdHookName(x.c.name) || x.c.name)), lm(x.c.name), sc(x.c), i]])).values()]
+    // Dec 7 2026 (Atlanta): ongoing events (Garden Lights, every night) are candidates too, not only timed ones
+    const cand = [...new Map([...W.flatMap((w) => [...w.timed, ...w.runs]), ...A.both].map((x, i) => [x.c.id, [mdSponsorless(mdText(mdHookName(x.c.name) || x.c.name)), lm(x.c.name), sc(x.c), i]])).values()]
       .sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[3] - b[3]).map((x) => x[0]).filter((t, i, a) => t && a.indexOf(t) === i && t.split(" ").length >= 2 && !mdPlainName(t)).slice(0, 6);   // Dec 7 2026 (Seattle): a hook cut down to one plain word ("Holiday") is no name
     const head = `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}`, tail = `. By ${WP.unit || "area"}, with times, prices and weather.`;
     const and = (ps) => ps.length > 1 ? ps.slice(0, -1).join(", ") + " and " + ps[ps.length - 1] : ps[0];
@@ -6257,8 +6258,10 @@ var MD_HOOK_TYPE = {
 };
 function mdHookName(n) {
   let t = String(n || "").replace(/&#x27;|&#39;/g, "’").replace(/'/g, "’").replace(/&amp;/g, "&").replace(/^\d{4}\s+/, "").replace(/^\d+(?:st|nd|rd|th) Annual /i, "").replace(/^Annual /i, "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/!+/g, "").replace(/\s+/g, " ").trim().replace(/\s+\d{4}$/, "");
-  if (t.length > 48) t = t.replace(/ (?:at|in) (?:the )?[A-Z][^,]*$/, "");
-  if (t.length > 48) t = t.replace(/:.*$/, "");
+  // Dec 7 2026 (Seattle, Dallas): a cut that leaves one plain word ("Holiday at the Arboretum: ..." -> "Holiday") is not taken
+  const ok = (x) => x.split(" ").length >= 2 && !mdPlainName(x);
+  if (t.length > 48) { const x = t.replace(/ (?:at|in) (?:the )?[A-Z][^,]*$/, ""); if (ok(x)) t = x; }
+  if (t.length > 48) { const x = t.replace(/:.*$/, ""); if (ok(x)) t = x; }
   return t.length > 56 ? "" : t;
 }
 /* the page's strongest events, one of each kind (shared by the opening hook, the meta description and the FAQ) */
