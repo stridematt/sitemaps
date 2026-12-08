@@ -8937,7 +8937,11 @@ function guideSeo(html) {
     const title = [`${sh} Christmas Events ${yr}: ${n} Things to Do with Kids`, `${sh} Christmas Events ${yr}: ${n} for Kids and Families`, `${sh} Christmas Events ${yr} for Kids and Families`].find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
     const lead = `All ${n} Christmas events in ${city} for ${yr}${fr ? `, ${fr} of them free` : ""}, researched by Matt and Kelsey`;
     const descs = [3, 2, 1, 0].map((k) => `${lead}${k ? `: ${tops.slice(0, k).join(", ")}` : ""}. Dates, prices and day plans for the whole season.`);
-    return seoSwap(html, { title, desc: descs.find((x) => x.length <= 158) || mdClip(descs[descs.length - 1], 156) });
+    /* Dec 7 2026: the guide's WebPage schema name was the flagship build's title with build-day counts ("54 Events,
+       13 Free" on Houston while the title said 41): it follows the season title now */
+    const cu = String(mdCanon(html) || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return seoSwap(html, { title, desc: descs.find((x) => x.length <= 158) || mdClip(descs[descs.length - 1], 156) })
+      .replace(new RegExp(`("@type":"WebPage","@id":"${cu}","url":"${cu}","name":")[^"]*(")`), (m, a, b) => a + title.replace(/["\\]/g, "") + b);
   }
   const seo = isDe ? deCitySeo(cnt) : isFr ? frCitySeo({ ...cnt, aV: /^Le /.test(city) ? "au " + city.slice(3) : /^Les /.test(city) ? "aux " + city.slice(4) : "à " + city }) : citySeo(cnt);
   return seoSwap(html, seo);
