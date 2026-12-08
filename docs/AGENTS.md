@@ -89,7 +89,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 |---|---|---|---|
 | Flagship city guides (112 live) | `worker/src/flagship-pages.js`, `index.js` (heal, `FOLDS`, `kidsWeather`, `externalize`), `explorer/`, `bookahead.js` | [city-flagship-playbook.md](city-flagship-playbook.md), [flagship-inventory.md](flagship-inventory.md) | `flagship`, `hubflagship`, `guidepage`, `uniqueness`, `explorer`, `ldcap`, `slimcopy` |
 | City pages (every city) | `index.js` (`MD_PAGES`, healers), `*-client.js` (languages) | [city-pages.md](city-pages.md) | `today`, `heal`, `sqsp` |
-| This-weekend pages (moved: NYC, Chicago) | `worker/src/wk-cities/`, `index.js` (`wkPlus`, `wkData`, `mdWeekendPage0`, `serveWeekend`, `fhSlots`, `wkStay22`) | [weekend-page-playbook.md](weekend-page-playbook.md), `docs/weekend-cities/` | `wkmove`, `wkcity`, `wk-city-*` |
+| This-weekend pages (moved: 11 flagship cities, Dec 7) | `worker/src/wk-cities/`, `index.js` (`wkPlus`, `wkData`, `mdWeekendPage0`, `serveWeekend`, `fhSlots`, `wkStay22`) | [weekend-page-playbook.md](weekend-page-playbook.md), `docs/weekend-cities/` | `wkmove`, `wkcity`, `wk-city-*` |
 | Today pages (other cities) | `index.js` (`mdWeekendPage`, `MD_WK`) | [today-pages.md](today-pages.md) | `today`, `todayweekend` |
 | Events hub `/christmas-events-for-kids` | `index.js` (`healHub`), `hubnet.js`, `hubsearch.js`, `nearall.js`, `featured.js`, `hubads.js` | [site-search.md](site-search.md) | `hubguides`, `hubdata`, `hubsearch`, `hubnet`, `hubads`, `featured` |
 | Site search, 404 search | `sitesearch.js`, `notfound.js`, `rescue.js` | [site-search.md](site-search.md) | `sitesearch`, `notfound`, `rescue` |
