@@ -35,8 +35,8 @@ function steps(E) {
 
 export function extraPageParts(E) {
   const url = SITE + extraUrl(E), guideUrl = SITE + E.guide, checked = longDate(E.checked);
-  const title = "Wollman Rink Ice Skating: Our Date Night Tips and Tickets";
-  const desc = "Our date night at Wollman Rink in Central Park: buy tickets before you go, skate as long as you like, then walk the park. Hours, tips and tickets.";
+  const title = "Wollman Rink Ice Skating 2026: Tickets, Hours & Our Tips";
+  const desc = "Skating Wollman Rink in Central Park? Our date night tips, tickets from $28, hours, ice cut times, the waiver and how to skip the long ticket line.";
   const h1 = "Ice Skating at Wollman Rink in Central Park: Our Date Night Guide";
   const crumbs = [["Christmas Events for Kids", SITE + "/christmas-events-for-kids"], ["New York", SITE + "/christmas-events/new-york"], ["New York City", guideUrl], [E.short, url]];
   const imgUrl = E.img ? SITE + EXTRA_IMG_PATH + E.img.key : "";
