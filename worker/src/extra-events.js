@@ -222,7 +222,7 @@ export const EXTRA_EVENTS = [{
   ldDesc: "A private, guided Christmas walk in Chicago for your group only: Michigan Avenue, State Street and Christkindlmarket at Daley Plaza, about two hours, booked on Viator.",
   big: { mon: "Nov", day: "20", sub: "to Dec 24", kind: "Private tour" },
   feature: {
-    text: "A private guide walks just your group from Michigan Avenue to State Street and into Christkindlmarket, in about two hours, while the lights are up. Free cancellation up to 24 hours before.",
+    text: "We spent Christmas 2021 touring Europe's Christmas markets, and Christkindlmarket feels like the real thing. This private tour walks just your group from Michigan Avenue to State Street and into the market in about two hours, in English, Chinese, Spanish or French. Free cancellation up to 24 hours before.",
     price: "On Viator from $1,029 for a private tour.",
     guide: "See the route and what's included",
   },

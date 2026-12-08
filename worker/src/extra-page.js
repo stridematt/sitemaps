@@ -423,6 +423,10 @@ const TOUR = {
   desc: "A private guide walks your group down Michigan Avenue and State Street to Christkindlmarket in 2 hours. The route, what's included, price and tips.",
   h1: ["Private Christmas Walking Tour in Chicago with Christkindlmarket", "What You Get, Stop by Stop"],
   deck: "A private guide, just your group, two hours of Chicago's Christmas lights, and an ending at the city's German Christmas market. Here is everything the tour includes, so you can decide if it is right for your family.",
+  love: [
+    "In 2021, we spent Christmas touring the Christmas markets of Europe. Christkindlmarket in Chicago gives you the feeling of a real Christmas market in Europe, and that is why this tour ending there caught our eye.",
+    "The guide options are the other thing we love. If you are traveling from another country and want to experience Christmas in Chicago, you can take the tour in English, Chinese, Spanish or French.",
+  ],
   why: [
     ["Only your group", "It is a private tour. No strangers, no waiting for a big group, and the guide's time is all yours."],
     ["The lights in the right order", "The route starts on Michigan Avenue, walks State Street and ends at the market, so you see the city's big Christmas streets in one walk instead of planning it yourself."],
@@ -431,7 +435,7 @@ const TOUR = {
     ["An easy start for kids", "You meet at the entrance of American Girl Place on Michigan Avenue, a store a lot of kids already know."],
     ["Low risk to book", "Free cancellation up to 24 hours before, and you can reserve now and pay later."],
     ["Simple on the day", "Confirmation comes when you book, the ticket is on your phone, and both ends of the walk are near public transportation."],
-    ["Your language", "The tour is offered in English and four more languages, and Viator lists group discounts."],
+    ["Your language", "Tours run in English, Chinese, Spanish and French, a real help if you are visiting from another country. Viator also lists group discounts."],
   ],
   route: [
     ["Meet at American Girl Place", "Start", "Meet your guide at the entrance of American Girl Place, 835 N Michigan Ave."],
@@ -461,6 +465,7 @@ const TOUR = {
     ["Is the tour good for kids?", "Most travelers can take part, and it starts at American Girl Place, which many kids already know. It is about two hours on foot in December, so plan warm layers and a snack stop at the market."],
     ["Is it wheelchair accessible?", "No. The listing says the tour is not wheelchair accessible."],
     ["When is Christkindlmarket Chicago open?", "In Daley Plaza from November 20 through December 24, 2026. Check the market's site for the day's hours."],
+    ["What languages is the tour in?", "English, Chinese, Spanish and French. Pick your language when you book."],
     ["What time should we book?", "We would pick a late afternoon start, so the Michigan Avenue and State Street lights are on while you walk and you reach the market as the evening crowd arrives."],
   ],
 };
@@ -496,13 +501,17 @@ function tourPageParts(E) {
 <div><dt>When</dt><dd>While the market is open, ${longDate(M.from)} to ${longDate(M.to)}.</dd></div>
 <div><dt>Price</dt><dd>On Viator from ${price} for a private tour, checked ${checked}.</dd></div>
 <div><dt>Cancel</dt><dd>Free up to 24 hours before.</dd></div>
+<div><dt>Languages</dt><dd>English, Chinese, Spanish or French.</dd></div>
 <div><dt>Know this</dt><dd>Not wheelchair accessible. Food and market purchases are not included.</dd></div>
 </dl></section>
 <div class="xv-rail">${ticket("top")}</div>
 
-<nav class="xv-jump" aria-label="On this page"><a href="#why">Why book it</a><a href="#route">The route</a><a href="#included">What's included</a><a href="#getting-there">Getting there</a><a href="#market">The market</a><a href="#hotels">Hotels</a><a href="#questions">Questions</a></nav>
+<nav class="xv-jump" aria-label="On this page"><a href="#what-we-love">What we love</a><a href="#why">Why book it</a><a href="#route">The route</a><a href="#included">What's included</a><a href="#getting-there">Getting there</a><a href="#market">The market</a><a href="#hotels">Hotels</a><a href="#questions">Questions</a></nav>
 
-<section class="xv-story" id="why" aria-labelledby="xv-h-why"><h2 id="xv-h-why">Why people book it</h2>
+<section class="xv-story" id="what-we-love" aria-labelledby="xv-h-love"><h2 id="xv-h-love">What we love about it</h2>
+${TOUR.love.map((p) => `<p>${esc(p)}</p>`).join("")}</section>
+
+<section class="xv-s" id="why" aria-labelledby="xv-h-why"><h2 id="xv-h-why">Why people book it</h2>
 <p>Chicago's Christmas is spread across a few big streets and one big market. This tour puts them in order and gives you a guide to tell you what you are looking at, without a crowd of strangers. These are the reasons we think it is worth a look.</p>
 <ul class="xv-why">${TOUR.why.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join("")}</ul>
 </section>
@@ -540,7 +549,7 @@ ${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv
 <ul class="xv-more">${E.links.concat(E.related).map(([p, n, s]) => `<li><a href="${esc(p)}">${esc(n)}</a><span>${esc(s)}</span></li>`).join("")}</ul></section>
 
 <footer class="xv-who" aria-labelledby="xv-h-who"><h2 id="xv-h-who">Who wrote this, and how we checked it</h2>
-<p><a href="/our-story">Kelsey and Matt Cecil</a> run Rally Takes the Train, where we research Christmas events for families city by city. We have not taken this tour ourselves, so there is no story from us here: just what the tour includes, explained plainly, so you can decide.</p>
+<p><a href="/our-story">Kelsey and Matt Cecil</a> run Rally Takes the Train, where we research Christmas events for families city by city. We have not taken this tour ourselves. What we bring is our own Christmas market experience: in 2021 we spent Christmas touring the markets of Europe. The rest is what the tour includes, explained plainly, so you can decide.</p>
 <ul class="xv-ul"><li>The route, times, inclusions, meeting and end points, and policies come from the tour's listing on Viator, in our own words, checked on <time datetime="${E.checked}">${checked}</time>.</li><li>Christkindlmarket's dates come from our Chicago Christmas guide, checked against the market.</li><li>We earn a commission when you book through our Viator link or the hotel map, at no cost to you.</li></ul>
 <p class="xv-sm">Tour details and prices can change. Check Viator before you book.</p></footer>
 
@@ -562,7 +571,7 @@ ${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv
     { "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "en-US", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" },
       mainEntity: { "@id": url + "#trip" }, about: [{ "@id": url + "#trip" }, { "@id": url + "#end" }], author: AUTHORS,
       datePublished: E.checked, dateModified: E.checked, lastReviewed: E.checked, reviewedBy: AUTHORS,
-      speakable: { "@type": "SpeakableSpecification", cssSelector: [".xv-short", "#why"] }, significantLink: E.links.map((l) => SITE + l[0].split("?")[0]) },
+      speakable: { "@type": "SpeakableSpecification", cssSelector: [".xv-short", "#what-we-love"] }, significantLink: E.links.map((l) => SITE + l[0].split("?")[0]) },
     { "@type": "Article", "@id": url + "#article", headline: h1, description: desc, inLanguage: "en-US", author: AUTHORS, publisher: { "@id": SITE + "/#org" },
       datePublished: E.checked, dateModified: E.checked, mainEntityOfPage: { "@id": url }, about: { "@id": url + "#trip" }, articleSection: "Christmas in Chicago" },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: crumbs.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: u })) },
@@ -578,7 +587,8 @@ function tourMarkdown(E) {
     `# ${TOUR.h1.join(": ")}`,
     `By Kelsey and Matt Cecil. We have not taken this tour ourselves; this guide is built from the tour's listing on Viator (in our own words) and our Chicago Christmas research. Updated ${checked}. Page: ${url}`,
     "## The short version",
-    ["- What it is: a private, guided Christmas walk for your group only, ending at Christkindlmarket.", "- Length: about 2 hours, at a time you pick.", "- Route: American Girl Place (835 N Michigan Ave), 875 North Michigan Avenue, North State Street, Christkindlmarket Chicago (Daley Plaza, 50 W Washington St).", `- When: while the market is open, ${longDate(M.from)} to ${longDate(M.to)}.`, `- Price: on Viator from ${price} for a private tour (checked ${checked}); group discounts listed.`, "- Cancel: free up to 24 hours before.", "- Know this: not wheelchair accessible; food, drinks, market purchases and tips are not included.", `- Book: ${E.viator} (we earn a commission if you book through this link, at no cost to you)`].join("\n"),
+    ["- What it is: a private, guided Christmas walk for your group only, ending at Christkindlmarket.", "- Length: about 2 hours, at a time you pick.", "- Route: American Girl Place (835 N Michigan Ave), 875 North Michigan Avenue, North State Street, Christkindlmarket Chicago (Daley Plaza, 50 W Washington St).", `- When: while the market is open, ${longDate(M.from)} to ${longDate(M.to)}.`, `- Price: on Viator from ${price} for a private tour (checked ${checked}); group discounts listed.`, "- Cancel: free up to 24 hours before.", "- Languages: English, Chinese, Spanish or French.", "- Know this: not wheelchair accessible; food, drinks, market purchases and tips are not included.", `- Book: ${E.viator} (we earn a commission if you book through this link, at no cost to you)`].join("\n"),
+    "## What we love about it", TOUR.love.join("\n\n"),
     "## Why people book it", TOUR.why.map(([h, x]) => `- ${h}: ${x}`).join("\n"),
     "## The route, stop by stop", TOUR.route.map(([n, t, x], i) => `${i + 1}. ${n} (${t}). ${x}`).join("\n"),
     "## What's included", TOUR.inc.map((x) => "- " + x).join("\n"), "## Not included", TOUR.exc.map((x) => "- " + x).join("\n"),
