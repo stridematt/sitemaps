@@ -1048,13 +1048,13 @@
   "checked": "2026-12-02",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: the event's own name ('christmas in coal country', 'christmas in coal country train ride') leads, so the titles start with it.",
+   "why": "Search Console, 28 days to Dec 7 2026: 128 impressions and no clicks at position 6.5. 'christmas in coal country' and 'christmas in coal country train ride' lead, so the title uses the full phrase plus East Broad Top steam.",
    "titles": [
-    "Christmas in Coal Country Train {year}: {from}",
+    "Christmas in Coal Country Train Ride {year}: East Broad Top",
     "Christmas in Coal Country Train Ride {year}",
     "East Broad Top Christmas Train {year}: Coal Country"
    ],
-   "lead": "The East Broad Top's Christmas train: an hour behind a 107-year-old steam engine in coal-stove-heated cars, with Santa and a coal-themed gift."
+   "lead": "Christmas in Coal Country on the East Broad Top: a steam train ride in stove-heated cars, with Santa on board."
   },
   "share_pitch": "An hour behind a 107-year-old steam locomotive in coal-stove-heated cars on the East Broad Top, with Santa, a coal-themed gift for every child, a cookie and hot chocolate.",
   "seats": {
@@ -1566,9 +1566,9 @@
   "checked": "2026-12-03",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'kempton santa train' and 'kempton christmas train' lead, so the titles say Kempton with Santa Claus Express.",
+   "why": "Search Console, 28 days to Dec 7 2026: 183 impressions at position 9.5. 'kempton santa train', 'kempton christmas train' and 'kempton train rides' lead.",
    "titles": [
-    "Kempton Santa Train {year}: Santa Claus Express {from}",
+    "Kempton Santa Train {year}: Santa Claus Express Christmas Ride",
     "Kempton Santa Train {year}: Santa Claus Express",
     "Santa Claus Express Kempton PA {year}"
    ],
@@ -1702,7 +1702,7 @@
   "checked": "2026-12-03",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'kempton christmas train' and 'kempton santa train' lead, so the titles say Kempton with Mrs. Claus.",
+   "why": "Search Console, 28 days to Dec 7 2026: 17 impressions at position 13.5; 'kempton christmas train' leads for the railroad.",
    "titles": [
     "Kempton Christmas Train {year}: A Night With Mrs. Claus",
     "A Night With Mrs. Claus Kempton {year}",
@@ -2263,9 +2263,9 @@
   "checked": "2026-12-02",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles name Rockhill and Santa's Trolley.",
+   "why": "Search Console, 28 days to Dec 7 2026: 42 impressions; few queries yet.",
    "titles": [
-    "Santa's Trolley Rockhill Furnace {year}: {from}",
+    "Santa's Trolley Rockhill Furnace PA {year}: Trolley Museum",
     "Santa's Trolley Rockhill Trolley Museum {year}",
     "Rockhill Santa Trolley Ride {year}"
    ],

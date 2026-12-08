@@ -1408,9 +1408,8 @@
   "book": "https://adirondackrr.com/utica/adirondack-christmas-train/",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'utica christmas train' and 'utica santa train' lead, so the titles say Utica with the ride's name.",
+   "why": "Search Console, 28 days to Dec 7 2026: 49 impressions; 'utica christmas train' leads.",
    "titles": [
-    "Utica Christmas Train {year}: Adirondack Christmas Train {from}",
     "Utica Christmas Train {year}: Adirondack Christmas Train",
     "Adirondack Christmas Train Utica to Old Forge {year}"
    ],
@@ -1680,11 +1679,11 @@
   "checked": "2026-12-03",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'adirondack christmas train' is the main query, so the titles say Thendara with Santa Train and Adirondack.",
+   "why": "Search Console, 28 days to Dec 7 2026: 66 impressions; 'adirondack christmas train' is the main query, so the title names the Adirondack Railroad.",
    "titles": [
-    "Thendara Santa Train {year}: Adirondack Railroad {from}",
     "Thendara Santa Train {year}: Adirondack Railroad",
-    "Adirondack Santa Train Thendara to Otter Lake {year}"
+    "Adirondack Santa Train Thendara to Otter Lake {year}",
+    "Thendara Santa Train {year}"
    ],
    "lead": "The Adirondack Railroad's Santa Train from Thendara: an hour and a half to Otter Lake and back with Santa and Mrs. Claus, and cocoa at the station after."
   },
@@ -1837,9 +1836,9 @@
   "checked": "2026-12-03",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'tupper lake christmas train' leads (position 2.6), so the titles start with it.",
+   "why": "Search Console, 28 days to Dec 7 2026: 104 impressions at position 9.6. 'tupper lake christmas train' leads.",
    "titles": [
-    "Tupper Lake Christmas Train {year}: {from}",
+    "Tupper Lake Christmas Train {year}: Santa on the Adirondack",
     "Tupper Lake Christmas Train {year}",
     "Tupper Lake's Adirondack Christmas Train {year}"
    ],

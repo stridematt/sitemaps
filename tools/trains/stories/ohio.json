@@ -873,11 +873,11 @@
   "checked": "2026-12-02",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: no Christmas queries for this page yet, so the titles say Sugarcreek with Santa and the roundhouse.",
+   "why": "Search Console, 28 days to Dec 7 2026: 44 impressions; few Christmas queries yet.",
    "titles": [
-    "Sugarcreek Santa Train {year}: Santa at the Roundhouse {from}",
     "Sugarcreek Santa Train {year}: Age of Steam Roundhouse",
-    "Santa Comes to the Roundhouse Sugarcreek {year}"
+    "Santa Comes to the Roundhouse Sugarcreek {year}",
+    "Sugarcreek Ohio Santa Train {year}"
    ],
    "lead": "Sugarcreek's Santa train: a 15-minute caboose ride to the Age of Steam Roundhouse to meet Santa, with a craft, cookies, cocoa and a gift bag."
   },

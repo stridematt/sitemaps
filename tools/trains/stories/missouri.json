@@ -299,9 +299,9 @@
   "checked": "2026-12-03",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale and Van Buren pattern for the same railroad's Holiday Express.",
+   "why": "Search Console, 28 days to Dec 7 2026: 113 impressions, 24% CTR at position 6.1. Working well, so the title stays apart from dropping the price.",
    "titles": [
-    "Monett Holiday Express Christmas Train {year}: {from}",
+    "Monett Holiday Express Christmas Train {year}",
     "Monett Christmas Train {year}: Holiday Express",
     "Monett Holiday Express Train {year}"
    ],

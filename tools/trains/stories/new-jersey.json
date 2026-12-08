@@ -513,13 +513,13 @@
   "checked": "2026-12-02",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'santa train wayne nj', 'nj transit santa train' and 'wayne santa train ride' lead, so the titles say Wayne, NJ and Santa train.",
+   "why": "Search Console, 28 days to Dec 7 2026: 716 impressions, 2.65% CTR at position 8. 'santa train wayne nj', 'nj transit santa train', 'wayne santa train ride' and 'ride with santa wayne nj' lead, so the title says Wayne NJ, Santa Train and NJ Transit.",
    "titles": [
-    "Wayne NJ Santa Train {year}: Ride with Santa {from}",
+    "Wayne NJ Santa Train {year}: Ride with Santa on NJ Transit",
     "Wayne NJ Santa Train {year}: Ride with Santa",
     "Ride with Santa Wayne NJ {year}"
    ],
-   "lead": "Wayne's Santa train: an hour on an NJ Transit train with musicians, costumed characters and a small gift from Santa."
+   "lead": "The Wayne NJ Santa train: an hour on NJ Transit with Santa, musicians, characters and a gift for every child."
   },
   "share_pitch": "An hour-long Santa train from Wayne, New Jersey on a climate-controlled NJ Transit train, with sing-along musicians, costumed characters and a small gift from Santa for every child.",
   "expect": {
