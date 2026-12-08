@@ -29,6 +29,8 @@ i0 = OLD.index('<div class="rtt-post rtt-mu-page rtt-mp" id="rtt-mp-' + SLUG + '
 i1 = OLD.index('<!-- /rtt-post: flip book sits outside the article styles -->')
 head = OLD[i0:i1]
 head = head.replace('<li>Bikes ride free</li>', '<li>Bikes and canoes welcome</li>')
+assert head.count('12 min read') == 1
+head = head.replace('12 min read', '18 min read')
 assert '<li>Bikes and canoes welcome</li>' in head
 old_park = '<dt>Parking</dt><dd>Easy-access parking at stations</dd>'
 assert head.count(old_park) == 1
@@ -305,7 +307,7 @@ for n in ld['@graph']:
         n['dateModified'] = '2026-12-08'; n['lastReviewed'] = '2026-12-08'
         n['speakable'] = {"@type": "SpeakableSpecification", "cssSelector": [".rtt-post__lede", "#adk-line-h ~ div .adk-line__t p:first-child", ".adk-tbl"]}
     if 'BlogPosting' in ts:
-        n['dateModified'] = '2026-12-08'
+        n['dateModified'] = '2026-12-08'; n['wordCount'] = 4150; n['timeRequired'] = 'PT18M'
         n['keywords'] = "Adirondack Railroad, Adirondack Scenic Railroad, Polar Express Utica, Utica Union Station, Thendara Station, Old Forge train ride, Tupper Lake train ride, High Peaks Limited, Adirondack Mountaineer, Otter Lake Explorer, Return Santa to the North Pole"
         n['citation'] = [{"@type": "WebSite", "name": "Adirondack Railroad official website", "url": "https://adirondackrr.com/"}]
     if 'FAQPage' in ts:
