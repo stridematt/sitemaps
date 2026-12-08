@@ -1673,7 +1673,7 @@ var TR_MX_TRACK = `<script id="rtt-mx-track">(function(){if(window.__rttMx)retur
 // an inspection stamp) and the contact card as a ticket (address up top, Directions first, a tear line, then phone,
 // email, website and socials). Email links keep Cloudflare's protection markup as it is. On for the pages in
 // TR_MPX_ON while it is reviewed; any page whose panel does not read cleanly is left as it is.
-var TR_MPX_ON = new Set(["/museums/adirondack-railroad-utica-new-york"]);
+var TR_MPX_ON = new Set(["/museums/adirondack-railroad-utica-new-york", "/museums/hoosier-valley-railroad-museum-north-judson-indiana"]);
 function trMpxBlock(html, start) {
   // the <div ...> at start through its matching </div>
   const re = /<div\b|<\/div>/g; re.lastIndex = start; let depth = 0, m;
