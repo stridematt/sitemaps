@@ -489,7 +489,9 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(h.includes('data-tr-live="/christmas-train-rides/live.json"') && h.includes('href="/christmas-live-around-the-world"'), "watch Christmas trains live");
   for (const a of h.match(/<nav class="rtt-hx__nav"[\s\S]*?<\/nav>/)[0].matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(`id="${a[1]}"`), "jump target " + a[1]);
   const main = h.slice(h.indexOf("<main"), h.lastIndexOf("</main>")).replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, "");
-  assert.ok(!/href="https?:\/\/(?!www\.rallytakesthetrain)/.test(main), "no outbound links on the hub");
+  // the one exception (Dec 7 2026): Book instantly buttons, FareHarbor referral links marked sponsored
+  const ext = [...main.matchAll(/<a\b([^>]*)href="(https?:\/\/(?!www\.rallytakesthetrain)[^"]+)"([^>]*)>/g)];
+  assert.ok(ext.every((x) => /data-buy-go="/.test(x[1] + x[3]) && /asn=fhdn/.test(x[2]) && /rel="[^"]*sponsored/.test(x[1] + x[3])), "no outbound links on the hub but the Book instantly referral buttons");
   for (const x of ["rtt-look-inside", 'id="gifts"', "Pack a book", "xm-promo-book", "Read Rally on the way", "Old questions"]) assert.ok(!h.includes(x), "gone: " + x);
   assert.ok(main.includes(`href="${u.page}"`) && !main.includes("#ride-utica\""), "town list goes to the ride's page");
   assert.ok(/<details class="rtt-hx__grp" open><summary><h3 class="rtt-cx__rg" id="st-ne">/.test(h) && /<details class="rtt-hx__grp"><summary><h3 class="rtt-cx__rg">/.test(h), "regions collapse");

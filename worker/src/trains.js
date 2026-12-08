@@ -4568,6 +4568,8 @@ function trNoOutbound(html, rides) {
   const strip = (inner) => inner.replace(/<span class="rtt-sr">\s*\(opens in a new tab\)<\/span>|<span class="rtt-tr-sr">\s*\(opens in a new tab\)<\/span>|<span style="position:absolute;[^"]*">\(opens in a new tab\)<\/span>/g, "");
   const fix = (seg, card) => seg.replace(/<a\b([^>]*?)\bhref="(https?:\/\/[^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, pre, href, post, inner) => {
     if (TR_KEEP_OUT.test(href)) return m;
+    // Dec 7 2026: the Book instantly and ticket buttons are FareHarbor referral links Rally earns on; they stay
+    if (/\bdata-buy-go="/.test(pre + post) && /[?&]asn=fhdn\b/.test(href.replace(/&amp;/g, "&"))) return m;
     let t = byUrl.get(trNorm(href));
     if (!t && !card) { const s = byHost.get(trHostOf(href)); if (s && s.size === 1) t = byId.get([...s][0]); }
     if (t && t.dup_of) t = byId.get(t.dup_of) || t;
@@ -5285,7 +5287,7 @@ async function trEventLinks(html, ctx, env) {
 }
 
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
-export { trCmpState as trCmpStateX, trRow as trRowX, trHubBookNow, trBookBtn, trBuyAssets as trBuyAssetsX, trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
+export { trNoOutbound as trNoOutboundX, trCmpState as trCmpStateX, trRow as trRowX, trHubBookNow, trBookBtn, trBuyAssets as trBuyAssetsX, trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
 export { trPexAdJs, TR_PEX_SLIDE };
 export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };

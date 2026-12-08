@@ -67,5 +67,7 @@ const page = (w, touch) => {
   assert.equal(TR.trBookBtn({ ...fh, status: "cancelled" }, day, "x"), "", "cancelled: no button");
   assert.match(TR.trRowX(fh, day), /<li data-tr="[^"]+" data-bi[\s\S]*class="rtt-bi"/);
   assert.equal(TR.trBuyAssetsX(`<html><head></head><body>${b}</body></html>`).includes('id="rtt-lf-js"'), true, "the overlay script comes with the button");
+  const kept = TR.trNoOutboundX(`<main><ul class="rtt-tr__list">${TR.trRowX(fh, day)}</ul><a href="${fh.book_direct || "https://example-railroad.com/tickets"}">railroad</a></main>`, T.list);
+  assert.match(kept, /class="rtt-bi"[^>]*href="https:\/\/fareharbor\.com|href="https:\/\/fareharbor\.com[^"]*"[^>]*data-buy-go="list_row"/, "the hub and guide link clean-up keeps the Book instantly link");
   console.log("ok   Book instantly buttons on list pages"); }
 console.log("6 lightframe tests passed");
