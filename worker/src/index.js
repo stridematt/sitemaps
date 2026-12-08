@@ -33,6 +33,8 @@ import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd } from "./viator-banner.js";
+import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
+import { extraCards, extraByPath, extraPageParts, extraUrl, EXTRA_EVENTS } from "./extra-events.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -10231,6 +10233,8 @@ async function healed(request, path, kind, live, ctx, env) {
   if (kind === "city") {
     try { cardDb = await lookupCards(env, html); } catch (e) { cardDb = null; console.log("card lookup", e && e.message); }
     if (cardDb && cardDb.renames && cardDb.renames.size) html = renameSlugs(html, cardDb.renames);
+    // Dec 8 2026 (Matt): events the Worker adds to this guide (extra-events.js: Wollman Rink on NYC, booked on Viator)
+    try { html = extraCards(html, path); } catch (e) { console.log("extra cards", e && e.message); }
   }
   if (kind === "city") { try { MD_SV = await getServices(ctx); } catch (e) { MD_SV = null; } }
   try {
@@ -10858,6 +10862,8 @@ async function handle(request, ctx, env) {
   if (path === "/christmas-events-for-kids.md") { try { const md = hubMd(await netData(ctx, env)); if (md) return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "x-robots-tag": "noindex" } }); } catch (e) { console.log("hub md", e && e.message); } }
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
   if (path.endsWith(MD_WK) && mdHasWk(path.slice(0, -MD_WK.length))) return serveWeekend(path.slice(0, -MD_WK.length), path, request, ctx, env);
+  // Dec 8 2026: an event page the Worker builds (extra-events.js), at its guide's address
+  { const xe = extraByPath(path); if (xe) { try { const r = await extraEventPage(xe, request, env, ctx); if (r) return r; } catch (e) { console.log("extra event", e && e.message); } } }
   // Dec 7 2026: the moved today-and-this-weekend pages, built from the same city page as before
   if (path.endsWith(MD_WK)) { const ob = MOVES.from.get(path.slice(0, -MD_WK.length)); if (ob && wkNewBase(ob) && mdHasWk(ob)) return serveWeekend(ob, path, request, ctx, env); }
   const index = await getIndex(ctx);
@@ -10866,7 +10872,7 @@ async function handle(request, ctx, env) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
     if (!evg.flag) { try { await evgRefresh(env); } catch (e) { } }
     if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
-    let hx = index.sitemap; try { hx = dropEveFromSitemap(dropHeldFromSitemap(hx, null)); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
+    let hx = index.sitemap; try { hx = evMoveLinks(hx); hx = dropEveFromSitemap(dropHeldFromSitemap(hx, null)); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
     return new Response(method === "HEAD" ? null : hx, {
       headers: {
         "content-type": "application/xml; charset=utf-8",
@@ -10909,6 +10915,7 @@ async function handle(request, ctx, env) {
         let cardDb = null;
         if (kind === "city") { try { cardDb = await lookupCards(env, html); } catch (e) { cardDb = null; } }
         if (cardDb && cardDb.renames && cardDb.renames.size) html = renameSlugs(html, cardDb.renames);
+        if (kind === "city") { try { html = extraCards(html, hp); } catch (e) { } }
         try { out = runHealer(kind, html, live, hp, refToday(), cardDb); } catch (e) { out = null; }
         const headers = new Headers(origin.headers);
         headers.delete("content-length");
@@ -10934,9 +10941,11 @@ async function handle(request, ctx, env) {
 __name(handle, "handle");
 // sitemaps: a moved city page is listed at its new address only
 async function moveXml(resp) {
-  if (!MOVES.to.size || !resp || resp.status !== 200 || !/xml/.test(resp.headers.get("content-type") || "")) return resp;
+  if ((!MOVES.to.size && !EV_TO.size) || !resp || resp.status !== 200 || !/xml/.test(resp.headers.get("content-type") || "")) return resp;
   let x = await resp.text();
-  x = rewriteMoves(x);
+  x = evMoveLinks(rewriteMoves(x));
+  // Dec 8 2026: an event page the Worker builds (extra-events.js) is listed right after its city guide
+  for (const E of EXTRA_EVENTS.filter((x) => x.index)) { const g = SITE_ORIGIN + E.guide, u = SITE_ORIGIN + extraUrl(E); if (x.includes(`<loc>${g}</loc>`) && !x.includes(`<loc>${u}</loc>`)) x = x.replace(new RegExp(`(<url>\\s*<loc>${g.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}</loc>[\\s\\S]*?</url>)`), `$1\n<url><loc>${u}</loc><changefreq>weekly</changefreq><lastmod>${E.checked}</lastmod></url>`); }
   const seen = new Set();
   x = x.replace(/\s*<url>\s*<loc>([^<]*)<\/loc>[\s\S]*?<\/url>/g, (b, loc) => seen.has(loc) ? "" : (seen.add(loc), b));
   const r = new Response(x, resp);
@@ -11289,6 +11298,39 @@ function noBotAnalytics(res) {
     .on("body", { element(el) { el.onEndTag((end) => { if (fh && !fhJs) end.before(TR_FH_TRACK, { html: true }); }); } })
     .transform(res);
 }
+/* Dec 8 2026: a moved event page, served at its new address. The Worker asks itself for the old address (marked with
+   EV_INTERNAL so it is not redirected), then every reference to the old address (canonical, sharing tags, structured
+   data, the page's own links, encoded share links) becomes the new one. Scripts that test the address for
+   /christmas-events/ keep seeing the old one (aliasPage), so the page behaves exactly as before. */
+async function evMovedServe(em, request, env, ctx) {
+  const du = new URL(request.url), h = new Headers(request.headers); h.set(EV_INTERNAL, "1");
+  const r = await index_default.fetch(new Request(du.origin + em.from + du.search, { method: request.method, headers: h, redirect: "manual" }), env, ctx);
+  if (r.status !== 200 || !/text\/html/.test(r.headers.get("content-type") || "")) return r;
+  let t = await r.text();
+  t = evMoveLinks(t);
+  try { t = aliasPage(t, em.from).html; } catch (e) { }
+  const hd = new Headers(r.headers); hd.delete("content-length"); hd.set("x-rtt-moved", "event-new");
+  const lk = hd.get("link"); if (lk) hd.set("link", evMoveLinks(lk));
+  return new Response(request.method === "HEAD" ? null : t, { status: 200, headers: hd });
+}
+/* Dec 8 2026: an event page the Worker builds itself (extra-events.js), in the site's own header and footer from its
+   city guide. Built once every 10 minutes per data center. */
+async function extraEventPage(E, request, env, ctx) {
+  const key = `https://rtt-heal.internal/xev/${E.slug}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`;
+  try { const hit = await caches.default.match(key); if (hit) return new Response(request.method === "HEAD" ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-xev": "hit", ...(E.index ? {} : { "x-robots-tag": "noindex, follow" }) } }); } catch (e) { }
+  try { await loadMoves(env); } catch (e) { }
+  const h = await mdCityHtml(E.oldBase, request, ctx, env);
+  if (!h) return null;
+  const P = extraPageParts(E);
+  let page = mdShell(h.html, { title: P.title, desc: P.desc, url: P.url, md: E.guide + ".md", body: P.body, ld: P.ld, img: null });
+  if (!page) return null;
+  try { page = evMoveLinks(rewriteMoves(page)); } catch (e) { }
+  // a new page stays out of Google until Matt has reviewed it (AGENTS.md rule 8); E.index switches it on
+  if (!E.index) page = /<meta name="robots"[^>]*>/.test(page) ? page.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow">') : page.replace("</head>", '<meta name="robots" content="noindex, follow"></head>');
+  if (env && env.RTT_ASSETS) { try { page = (await spriteIcons(page)).html; } catch (e) { } try { page = (await externalize(page, env.RTT_ASSETS)).html; } catch (e) { } }
+  ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
+  return new Response(request.method === "HEAD" ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-xev": "built", ...(E.index ? {} : { "x-robots-tag": "noindex, follow" }) } });
+}
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -11301,6 +11343,14 @@ var index_default = {
     ctx.waitUntil(trFhTick(env, controller.scheduledTime || Date.now()).then((r) => r && console.log("fh avail", JSON.stringify(r))).catch((e) => console.log("fh avail", String(e))));
   },
   async fetch(request, env, ctx) {
+    // Dec 8 2026 (Matt): event pages at their city guide's address (evmove.js). The old address answers 301; the new one
+    // is the same page, built from the old address, with every link, tag and structured data saying the new one.
+    if (request.method === "GET" || request.method === "HEAD") {
+      const du0 = new URL(request.url);
+      const em = evMoveRoute(du0.pathname, request.headers);
+      if (em && em.redirect) return new Response(null, { status: 301, headers: { location: new URL(em.redirect, du0.origin).toString() + du0.search, "cache-control": "public, max-age=3600", "x-rtt-moved": "event" } });
+      if (em && em.from) { try { return await evMovedServe(em, request, env, ctx); } catch (e) { console.log("event move", e && e.message); } }
+    }
     const res = await index_default.serve(request, env, ctx);
     // Dec 6 2026: a 404 with a clear replacement (an event's city guide, a train ride's state guide, a cut-off hub
     // address) becomes a permanent redirect there (src/rescue.js); everything else stays a 404
@@ -11318,6 +11368,8 @@ var index_default = {
     try { out = await flagshipBookAhead(out, new URL(request.url).pathname, env); } catch (e) { }
     try { out = await deadlineFix(out, new URL(request.url).pathname); } catch (e) { }
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
+    // Dec 8 2026: the plain-text copies (.md) link moved event pages at their new address too
+    try { if (EV_TO.size && out.status === 200 && /markdown/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = evMoveLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = new Response(t2, { status: out.status, headers: h }); } } catch (e) { }
     try { const np = new URL(request.url).pathname; if (request.method !== "GET" || MD_BYPASS.test(np) || /\.[a-z0-9]{1,5}$/i.test(np)) return out; return noBotAnalytics(out); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
@@ -11432,6 +11484,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             if (NYC_GUIDE.test(new URL(req.url).pathname) && !/^guide-edge/.test(guideHow || "")) { try { out = tidyGuidePost(out); } catch (e) { console.log("guide tidy", e && e.message); } } } catch (e) { console.log("guide layer", e && e.message); }
           try { out = wkInbound(out, new URL(req.url).pathname); } catch (e) { console.log("wk inbound", e && e.message); }
           try { out = rewriteMoves(out); } catch (e) {}
+          try { out = evMoveLinks(out); } catch (e) {}   // Dec 8 2026: event pages at their guide's address (evmove.js)
           // Dec 3 2026 (Matt: "the unlock filters feature needs to be gone from the site 100%"): the filter and map email
           // gate is switched off on every page, not only /christmas-events/ (goLayer): flagship guides and every other page
           try { out = noFilterGate(out); } catch (e) {}
