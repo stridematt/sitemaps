@@ -5,4 +5,4 @@
 - Scope: Austin (`/christmas-events/austin-tx`)
 - Files I will change: worker/src/wk-cities/austin-tx.js, worker/src/wk-cities/index.js (one import, one list line), worker/test/wk-city-austin-tx.test.mjs, docs/weekend-cities/austin-tx.md, tools/offers/cities/austin.json, tools/offers/austin-2026-12-07.sql
 - Files I will regenerate: none
-- Status: working
+- Status: PR open

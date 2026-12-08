@@ -1,0 +1,76 @@
+{
+ "city": "Austin",
+ "path": "/texas-events/austin/best-christmas-activities",
+ "cc": "US",
+ "region": "TX",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 30.75, "ne_lng": -97.35, "sw_lat": 29.85, "sw_lng": -98.2 },
+   "listings": 683,
+   "christmas": 61,
+   "note": "First checked our own rally-offers database: Lake Austin Lights Holiday Boat Cruise (shared and private), Austin Boat Adventures Christmas Lights Lake Tour (shared and private) and Float On's Quince Holiday Bubbles and Bites cruises were already live. Marketplace scan (built-in browser, hello@): 683 listings, 61 with holiday or winter words. Added here: 6 with open December dates (bookability and prices checked on fareharbor.com).",
+   "left_out": [
+    { "item": "tribebus:679504", "name": "Tribe Bus Holiday Lights Tour (Tarrytown)", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "austinhelitours:771224", "name": "COTA Peppermint in the Park Helicopter Tours", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "floaton:341194", "name": "Lake Travis Holiday Boat Parade of Lights", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "lonestarheli:778209", "name": "Christmas Light Tour (helicopter, Lago Vista)", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "lakeaustinlights:766662", "name": "Holiday at the Hut Private Palapa Party", "why": "no open dates; a private party rental" },
+    { "item": "spellcasterghosttours:508974", "name": "Haunted Holiday Stroll", "why": "no open dates; a ghost tour" },
+    { "item": "various", "name": "party buses, bike rentals, brewery rides, kayak glow tours, pontoon charters, hikes and helicopter sightseeing", "why": "matched winter, lights or holiday words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "austinhelitours", "item": 632481, "operator": "Austin Heli Tours",
+   "lat": 30.399963, "lng": -97.573563, "kinds": "lights ride", "basis": "person", "low": 295,
+   "image": "TkXSpNriS4uGToO5rqsA",
+   "en": { "name": "Trail of Lights Helicopter Tour", "place": "Pflugerville, near Austin", "price": "$295 a passenger",
+     "blurb": "A night flight over Zilker Park and the Trail of Lights, the downtown skyline, Lady Bird Lake and Lake Austin. A splurge for a grown-up date night.",
+     "duration": "", "ages": "" }
+  },
+  {
+   "company": "lakeaustinlights", "item": 764408, "operator": "Lake Austin Lights",
+   "lat": 30.295263, "lng": -97.784367, "kinds": "lights water private", "basis": "group", "low": 350,
+   "image": "aVO4xOFnRLCrMB0HLJ1Q",
+   "en": { "name": "Lake Austin Lights Private Duffy Cruise", "place": "Quince Lakehouse, Lake Austin", "price": "$350 for your group (up to 10)",
+     "blurb": "A private, captained electric boat past the Lake Austin holiday lights, with hot cocoa from Quince. Room for the whole family and the grandparents.",
+     "duration": "45 minutes", "ages": "All ages" }
+  },
+  {
+   "company": "lakeaustinpontoonrentals", "item": 776952, "operator": "Lake Austin Pontoon Rentals",
+   "lat": 30.348552, "lng": -97.797445, "kinds": "lights water private", "basis": "group", "low": null,
+   "image": "AXL6mDAMRFq61EDmj3U9",
+   "en": { "name": "Christmas Lights Pontoon Cruise", "place": "Lake Austin", "price": "Price on the booking page",
+     "blurb": "A captained two-hour pontoon cruise past the Lake Austin holiday lights for up to 12, with blankets, a cooler and music. Bring warm clothes and snacks.",
+     "duration": "2 hours", "ages": "" }
+  },
+  {
+   "company": "texartstheatre", "item": 763017, "operator": "TexARTS",
+   "lat": 30.3521, "lng": -97.963501, "kinds": "show", "basis": "person", "low": 41.2,
+   "image": "zMXzO63uTUS6xKabKWdL",
+   "en": { "name": "Winter Wonderettes", "place": "TexARTS, Lakeway", "price": "From $41.20 a seat",
+     "blurb": "A family-friendly 1960s jukebox holiday musical about a party with a missing Santa, in a 72-seat theater. Doo-wop harmonies and classic Christmas songs.",
+     "duration": "2 hours", "ages": "All ages" }
+  },
+  {
+   "company": "texartstheatre", "item": 765686, "operator": "TexARTS",
+   "lat": 30.3521, "lng": -97.963501, "kinds": "show", "basis": "person", "low": 46.35,
+   "image": "uZVeLoWFRtOKm9yL806s",
+   "en": { "name": "Tinsel and Tunes Holiday Cabaret", "place": "TexARTS, Lakeway", "price": "From $46.35 a seat",
+     "blurb": "A one-night holiday cabaret of songs made famous by Andy Williams, Dolly Parton and Michael Bublé, sung by TexARTS performers and guests.",
+     "duration": "90 minutes", "ages": "All ages" }
+  },
+  {
+   "company": "texartstheatre", "item": 765571, "operator": "TexARTS",
+   "lat": 30.3521, "lng": -97.963501, "kinds": "show", "basis": "person", "low": 20.6,
+   "image": "1fjD2qZYQfy6OJ4FQcLa",
+   "en": { "name": "Deck the Stage Holiday Cabaret", "place": "TexARTS, Lakeway", "price": "$20.60 a seat",
+     "blurb": "An hour of holiday songs and musical theatre favorites from the TexARTS Advanced Performance Company students.",
+     "duration": "60 minutes", "ages": "All ages" }
+  }
+ ]
+}
