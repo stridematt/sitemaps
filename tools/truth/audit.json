@@ -1,15 +1,10 @@
 {
  "today": "2026-12-07",
- "sitemap_urls": 5423,
+ "sitemap_urls": 5421,
  "city_pages": 4737,
- "city_pages_unread": [
-  "/christmas-events/port-orange-fl",
-  "/christmas-events/port-saint-lucie-fl",
-  "/christmas-events/sacramento-ca",
-  "/christmas-events/saint-paul-mn"
- ],
- "upcoming_unknown_city_unread": 55,
- "event_pages_listed": 29740,
+ "city_pages_unread": [],
+ "upcoming_unknown_city_unread": 0,
+ "event_pages_listed": 29832,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -105,6 +100,11 @@
    "/christmas-events/greensboro-nc",
    19,
    26
+  ],
+  [
+   "/christmas-events/houston-tx",
+   39,
+   41
   ],
   [
    "/christmas-events/indianapolis-in",
@@ -319,22 +319,10 @@
    "Irvine Park Railroad Christmas Train"
   ],
   [
-   "/christmas-events/cpkc-holiday-train-at-union-depot-saint-paul-mn",
-   "2026-12-13",
-   "/christmas-events/minneapolis-mn",
-   "CPKC Holiday Train at Union Depot"
-  ],
-  [
    "/christmas-events/dont-forget-me-santa-a-play-for-little-ones-weihnachtsmann-vergiss-frankfurt-de",
    "2026-12-13",
    "",
    "Don’t Forget Me, Santa, a Play for Little Ones (Weihnachtsmann vergiss mich nicht)"
-  ],
-  [
-   "/christmas-events/european-christmas-market-saint-paul-mn",
-   "2026-12-19",
-   "/christmas-events/minneapolis-mn",
-   "European Christmas Market"
   ],
   [
    "/christmas-events/family-christmas-concert-at-the-alte-oper-familienweihnachtskonzert-frankfurt-de",
@@ -361,18 +349,6 @@
    "Frankfurt Christmas Market on the Römerberg (Frankfurter Weihnachtsmarkt)"
   ],
   [
-   "/christmas-events/friday-movie-night-the-polar-express-saint-paul-mn",
-   "2026-12-18",
-   "/christmas-events/minneapolis-mn",
-   "Friday Movie Night: The Polar Express!"
-  ],
-  [
-   "/christmas-events/glow-holiday-festival-saint-paul-mn",
-   "2027-01-03",
-   "/christmas-events/minneapolis-mn",
-   "GLOW Holiday Festival"
-  ],
-  [
    "/christmas-events/great-christmas-circus-frankfurt-de",
    "2027-01-03",
    "",
@@ -397,12 +373,6 @@
    "Holiday Lights and Carnival Rides in Largo Central Park"
   ],
   [
-   "/christmas-events/night-trains-santa-nights-saint-paul-mn",
-   "2026-12-19",
-   "/christmas-events/minneapolis-mn",
-   "Night Trains: Santa Nights"
-  ],
-  [
    "/christmas-events/public-skating-at-the-eissporthalle-frankfurt-de",
    "2027-03-14",
    "",
@@ -415,6 +385,12 @@
    "Sachsenhausen Christmas Market at the Goethe Tower (Sachsenhäuser Weihnachtsmarkt am Goetheturm)"
   ],
   [
+   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
+   "2027-01-04",
+   "/christmas-events/winter-garden-fl",
+   "SeaWorld Orlando Christmas Celebration"
+  ],
+  [
    "/christmas-events/skyline-winterzauber-ice-stock-lanes-on-the-skyline-plaza-roof-frankfurt-de",
    "2026-12-23",
    "",
@@ -425,12 +401,6 @@
    "2026-12-22",
    "",
    "Stories, Theater and Concerts on the Christmas Boat (Weihnachtsschiff)"
-  ],
-  [
-   "/christmas-events/sundays-at-landmark-santas-workshop-saint-paul-mn",
-   "2026-12-13",
-   "/christmas-events/minneapolis-mn",
-   "Sundays at Landmark: Santa's Workshop"
   ],
   [
    "/christmas-events/the-day-christmas-was-forgotten-a-christmas-play-by-kids-for-kids-frankfurt-de",
@@ -465,21 +435,16 @@
  ],
  "upcoming_not_listed_by_country": {
   "?": 18,
-  "United States": 10
+  "United States": 5
  },
  "card_without_link": [
   [
    "/christmas-events/annual-christmas-tree-lighting-at-city-hall-clovis-ca",
    "/christmas-events/clovis-ca",
    "City Hall Christmas Tree Lighting"
-  ],
-  [
-   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
-   "/christmas-events/orlando-fl",
-   "SeaWorld’s Christmas Celebration"
   ]
  ],
- "past_not_listed": 59,
+ "past_not_listed": 27,
  "other": [
   [
    "/christmas-events/holiday-nostalgia-rides-new-york-ny",
