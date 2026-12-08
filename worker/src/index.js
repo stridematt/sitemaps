@@ -2193,16 +2193,16 @@ function elEnd(html, start, tag) {
   while ((t = re.exec(html))) { depth += t[1] ? -1 : 1; if (!depth) return t.index + t[0].length; }
   return -1;
 }
-function foldBar(label, open, body, ad, chip) {
+function foldBar(label, open, body, ad, chip, auto) {
   const go = `<span class="rtt-faqbox__go" data-o="${open}"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>`;
   const b = ad ? body.replace(/^(\s*<(?!details\b)[a-z0-9]+\b)/i, "$1 data-ad-after") : body;
-  return `<details class="rtt-faqbox rtt-fold"${ad ? " data-open-ad" : ""}><summary><span class="rtt-faqbox__q">${label}</span>${chip ? `<span class="rtt-faqbox__n">${chip}</span>` : ""}${go}</summary><div class="rtt-fold__b">${b}</div></details>`;
+  return `<details class="rtt-faqbox rtt-fold"${ad ? " data-open-ad" : ""}${auto ? " data-auto-open" : ""}><summary><span class="rtt-faqbox__q">${label}</span>${chip ? `<span class="rtt-faqbox__n">${chip}</span>` : ""}${go}</summary><div class="rtt-fold__b">${b}</div></details>`;
 }
 var FOLDS = [
   // "How we'd use this guide": the heading stays, who it's for and the steps fold
   { open: /<section class="rtt-how\b[^"]*"[^>]*>/, tag: "section", head: "h2", label: "Who this guide is for, and how to use it", btn: "Read it" },
   // Coming up today and this weekend: heading, the summary line and the live link stay
-  { open: /<section class="rtt-ag\b[^"]*"[^>]*>/, tag: "section", keep: [/<a class="rtt-ag__cta"[\s\S]*?<\/a>/, /<p class="rtt-ag__sum"[\s\S]*?<\/p>/], label: "What’s on today and this weekend", btn: "See the list" },
+  { open: /<section class="rtt-ag\b[^"]*"[^>]*>/, tag: "section", keep: [/<a class="rtt-ag__cta"[\s\S]*?<\/a>/, /<p class="rtt-ag__sum"[\s\S]*?<\/p>/], label: "What’s on today and this weekend", btn: "See the list", auto: 1 },   // Dec 8 2026 (Matt): opens itself, animated, when it scrolls into view (explorer.js)
   // the biggest events: heading and intro stay, the picks and the link lists fold
   { open: /<nav id="rtt-big"[^>]*>/, tag: "nav", keep: /<h2[\s\S]*?<\/h2>\s*<p\b[^>]*>[\s\S]*?<\/p>/, label: "Our top picks this season", btn: "See the picks", count: /<li\b/g, unit: "picks", stop: /<ul\b/ },
   // Christmas break and sensory-friendly lists: kicker, heading and intro stay
@@ -2239,7 +2239,7 @@ function foldPage(html) {
     }
     if (body.replace(/<[^>]+>|\s/g, "").length < 40) continue;
     const ul = f.stop ? body.search(/<\/ul>/) : -1, n = f.count ? (body.slice(0, ul >= 0 ? ul : body.length).match(f.count) || []).length : 0;
-    out = out.slice(0, a) + vis + foldBar(foldT(typeof f.label === "function" ? f.label(vis) : f.label, FL), foldT(f.btn, FL), body, f.ad, n > 2 ? `${n} ${foldT(f.unit, FL)}` : "") + out.slice(z);
+    out = out.slice(0, a) + vis + foldBar(foldT(typeof f.label === "function" ? f.label(vis) : f.label, FL), foldT(f.btn, FL), body, f.ad, n > 2 ? `${n} ${foldT(f.unit, FL)}` : "", f.auto) + out.slice(z);
   }
   // the Christmas-break and sensory-friendly sections sit above the past events, where people still reach them
   const past = out.search(/<span class="rtt-fp__a" id="past-events"><\/span>\s*<h2 id="town-past-events"/);
