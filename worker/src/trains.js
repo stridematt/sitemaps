@@ -1607,6 +1607,17 @@ function trMuseumXmasCard(live, main, Y) {
   };
   return `<section class="rtt-mx" id="christmas-train" aria-labelledby="rtt-mx-h"><p class="rtt-mx__k">Christmas ${Y}${trBk(main) ? " · Book instantly on Rally Takes the Train" : ""}</p><h2 class="rtt-mx__h" id="rtt-mx-h">${live.length === 1 ? `Book ${trEsc(trShortName(main).replace(/^Magical /, ""))}` : "Book their Christmas trains"}</h2><ul class="rtt-mx__list" role="list">${live.map(card).join("")}</ul><p class="rtt-mx__aff">Tickets are sold by the railroad through FareHarbor. Rally may earn a commission, at no cost to you.</p></section>`;
 }
+// Dec 8 2026: the same bar on museum pages whose Christmas train does not book instantly, linking to the train's own
+// page ("See Christmas train details") instead of booking
+function trMuseumStickyLink(t, n) {
+  const d = trLocal(t.tz).day, nx = trNextRun(t, d), fp = trFromPrice(t), id = trEsc(t.id);
+  const sub = [t.exact && nx ? `Next: ${nx === d ? "today" : trDateShort(nx)}` : trSpan(t), t.free ? "Free" : fp ? `from ${trMoney(fp)}` : ""].filter(Boolean).join(" · ");
+  return `<div class="rtt-mxs" id="rtt-mxs" hidden><div class="rtt-mxs__in" role="region" aria-label="${trEsc(n)} details"><div class="rtt-mxs__t"><b>${trEsc(n)}</b>${sub ? `<span>${trEsc(sub)}</span>` : ""}</div><a class="rtt-mxs__go rtt-mxs__dt" href="${trEsc(t.page)}" data-mx-go="museum_sticky" data-ride="${id}">See <span class="rtt-mxs__lg">Christmas train </span>details<span class="rtt-tr-sr"> for ${trEsc(n)}</span></a><button type="button" class="rtt-mxs__x" aria-label="Hide the Christmas train bar">&times;</button></div></div>
+<script id="rtt-mxs-js">(function(){var b=document.getElementById("rtt-mxs"),c=document.getElementById("christmas-train");if(!b||!c||!("IntersectionObserver" in window))return;var off=false;try{off=sessionStorage.getItem("rtt-mxs-off")==="1"}catch(e){}if(off)return;var shown=false,seen=false;
+function set(v){if(v===shown)return;shown=v;b.hidden=!v;document.documentElement.classList.toggle("rtt-mxs-on",v);if(v&&!seen){seen=true;try{window.gtag&&gtag("event","museum_sticky_shown",{ride:"${id}",link:"details"})}catch(e){}}}
+new IntersectionObserver(function(es){es.forEach(function(e){set(!e.isIntersecting&&e.boundingClientRect.top<0)})}).observe(c);
+b.querySelector(".rtt-mxs__x").addEventListener("click",function(){set(false);try{sessionStorage.setItem("rtt-mxs-off","1")}catch(e){}try{window.gtag&&gtag("event","museum_sticky_close",{ride:"${id}"})}catch(e){}off=true;b.remove();document.documentElement.classList.remove("rtt-mxs-on")})})();</script>`;
+}
 function trMuseumSticky(t) {
   const n = trShortName(t).replace(/^Magical /, ""), d = trLocal(t.tz).day, nx = trNextRun(t, d), fp = trFromPrice(t);
   const sub = [t.exact && nx ? `Next: ${nx === d ? "today" : trDateShort(nx)}` : trSpan(t), t.free ? "Free" : fp ? `from ${trMoney(fp)}` : ""].filter(Boolean).join(" · ");
@@ -1617,7 +1628,41 @@ new IntersectionObserver(function(es){es.forEach(function(e){set(!e.isIntersecti
 b.querySelector(".rtt-mxs__x").addEventListener("click",function(){set(false);try{sessionStorage.setItem("rtt-mxs-off","1")}catch(e){}try{window.gtag&&gtag("event","museum_sticky_close",{ride:"${trEsc(t.id)}"})}catch(e){}off=true;b.remove();document.documentElement.classList.remove("rtt-mxs-on")});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#rtt-mxs a.rtt-bi"))set(false)},true)})();</script>`;
 }
+// Dec 8 2026 (Matt: "link all museum pages that have a train page but not instant book ... so all the museums are
+// pointing to Christmas trains"). A railroad's museum page whose Christmas train has a ride page but no instant booking
+// (129 of them) gets a card under the opener with each train, its next date and price, and a "See Christmas train
+// details" button to the ride page, and the sticky bar to the same page once the card scrolls away. Title, H1, opener
+// and the verified sections stay as they are. A sold-out train shows the 2027 alert beside its details button.
+function trMuseumTrains(html, path, T) {
+  if (!T || !html.includes('class="rtt-post__lede"') || html.includes('id="christmas-train"')) return null;
+  const all = T.uniq.filter((t) => t.museum === path && t.page && t.status !== "cancelled" && t.status !== "postponed");
+  // trains whose season has ended still link to their page (it carries the 2027 alert)
+  const run = all.filter((t) => trDayState(t, trLocal(t.tz).day) !== "ended"), done = !run.length, live = done ? all : run;
+  if (!live.length) return null;
+  const nm = (t) => trShortName(t).replace(/\bMagical\s+/g, ""), Y = TR_YEAR;
+  const nextOf = (t) => trNextRun(t, trLocal(t.tz).day) || "9999";
+  const open = live.filter((t) => trCmpState(t, trLocal(t.tz).day)[2] !== "sold");
+  const main = [...(open.length ? open : live)].sort((a, b) => nextOf(a) < nextOf(b) ? -1 : nextOf(a) > nextOf(b) ? 1 : 0)[0];
+  const card = (t) => {
+    const d = trLocal(t.tz).day, s = trCmpState(t, d), nx = trUnEnt(trCmpNext(t, d).replace(/<small>[\s\S]*$/, "")), fp = trFromPrice(t);
+    let line = [nx && !/^Ended/.test(nx) ? (/^(?:Through|Starts) /.test(nx) ? nx : `Next: ${nx}`) : "", t.free ? "Free" : fp ? `from ${trMoney(fp)}` : "", s[2] === "few" || s[2] === "sold" ? `<b class="is-${s[2]}">${trEsc(s[1])}</b>` : ""].filter(Boolean).join(" · ");
+    const ended = trDayState(t, d) === "ended";
+    if (ended) line = `<b class="is-sold">Finished for ${Y}</b>`;
+    const alert = s[2] === "sold" || ended ? trSoldBtn(t, d, "museum_card") : "";
+    return `<li class="rtt-mx__c"><p class="rtt-mx__n"><a href="${trEsc(t.page)}">${trEsc(nm(t))}</a></p><p class="rtt-mx__w">${trEsc(String(t.town || "").split(" to ")[0])}${t.licensed ? " · Licensed Polar Express" : ""}</p>${line ? `<p class="rtt-mx__l">${line}</p>` : ""}<div class="rtt-mx__go"><a class="rtt-mx__more rtt-mx__more--main" href="${trEsc(t.page)}" data-mx-go="museum_card" data-ride="${trEsc(t.id)}">See Christmas train details<span class="rtt-tr-sr"> for ${trEsc(nm(t))}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>${alert}</div></li>`;
+  };
+  const sec = `<section class="rtt-mx" id="christmas-train" aria-labelledby="rtt-mx-h"><p class="rtt-mx__k">Christmas ${Y}${done ? " · finished for the year" : ""}</p><h2 class="rtt-mx__h" id="rtt-mx-h">${live.length === 1 ? `Their Christmas train: ${trEsc(nm(main))}` : "Their Christmas trains"}</h2><ul class="rtt-mx__list" role="list">${live.map(card).join("")}</ul></section>`;
+  let placed = false;
+  let out = html.replace(/<p class="rtt-post__lede">[\s\S]*?<\/p>/, (m) => { placed = true; return m + sec; });
+  if (!placed) return null;
+  out = out.replace(/<\/body>/, () => trMuseumStickyLink(main, nm(main)) + TR_MX_TRACK + "</body>");
+  out = out.replace("</head>", () => TR_MX_CSS + "</head>");
+  return out.includes("data-tr-alert") ? trBuyAssets(out) : out;
+}
+// clicks on the details buttons (card and bar), once each
+var TR_MX_TRACK = `<script id="rtt-mx-track">(function(){if(window.__rttMx)return;window.__rttMx=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-mx-go]");if(!a)return;try{window.gtag&&gtag("event","museum_train_click",{ride:a.getAttribute("data-ride")||"",from:a.getAttribute("data-mx-go"),link_url:a.href})}catch(x){}},true)})();</script>`;
 var TR_MX_CSS = `<style id="rtt-mx-css">
+.rtt-mx .rtt-tr-sr,.rtt-mxs .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
 .rtt-mx{margin:18px 0 26px;padding:20px 18px 14px;border-radius:20px;background:#fbf3e6;border:2px solid #f2c14e}
 .rtt-post .rtt-mx .rtt-mx__k{margin:0 0 4px!important;font:800 12px/1.4 "Nunito",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#b4441a!important}
 .rtt-post .rtt-mx h2.rtt-mx__h{margin:0 0 12px!important;font:600 clamp(22px,4vw,28px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622!important}
@@ -1642,6 +1687,8 @@ var TR_MX_CSS = `<style id="rtt-mx-css">
 .rtt-mxs__t b{font:800 15.5px/1.3 "Nunito",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rtt-mxs__t span{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rtt-mxs a.rtt-mxs__go{flex:none;margin:0!important}
+.rtt-mxs a.rtt-mxs__dt{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:#f2c14e;color:#172235!important;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none!important;white-space:nowrap}
+.rtt-mxs a.rtt-mxs__dt:hover{background:#fff}@media (max-width:420px){.rtt-mxs__lg{display:none}}.rtt-mxs a.rtt-mxs__dt:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .rtt-mxs__x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fbf5ea;font:400 26px/1 system-ui,sans-serif;cursor:pointer}
 .rtt-mxs__x:focus-visible{outline:3px solid #f2c14e;outline-offset:1px}
 html.rtt-mxs-on .rpl-bar,html.rtt-mxs-on .rtt-sb{display:none!important}
@@ -5602,7 +5649,7 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); kind = out ? "museum" : ""; }
+      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
@@ -5715,4 +5762,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
-export { trMuseumXmas };
+export { trMuseumXmas, trMuseumTrains };
