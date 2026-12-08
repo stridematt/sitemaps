@@ -32,7 +32,7 @@ top = rep1(top, 'Hours and prices as the museum posts them, checked October 19, 
 assert 'rtt-mu-pass' in top and 'rtt-hx-share' in top
 
 fb_e = o.find('<div class="rtt-post rtt-mu-page rtt-mp">')
-fb = o[fb_s:fb_e]   # flip book, unchanged
+# RULE ZERO: flip book removed
 
 toc = ('<nav class="rtt-post__toc" aria-label="On this page"><p>On this page</p><ol>'
  '<li><a href="#christmas">Christmas trains near Arkville, 2026</a></li>'
@@ -43,8 +43,7 @@ toc = ('<nav class="rtt-post__toc" aria-label="On this page"><p>On this page</p>
  '<li><a href="#year">The Arkville season and ticket alerts</a></li>'
  '<li><a href="#kids">Which ride for which kid</a></li>'
  '<li><a href="#before">Arkville station basics</a></li>'
- '<li><a href="#rally">A train book for the drive</a></li>'
- '<li><a href="#nearby">Rail history up and down Route 28</a></li>'
+  '<li><a href="#nearby">Rail history up and down Route 28</a></li>'
  '<li><a href="#faq">Questions before you ride</a></li></ol></nav>')
 
 # ---------- 1. Christmas ----------
@@ -71,6 +70,7 @@ tl = [('1866', 'The Ulster and Delaware Railroad Company is founded, headquarter
  ('2026', 'Longtime D&amp;U engineer Vic Stevens, now general manager, and the crew that rebuilt the track bring back the classic westward ride on July 4.')]
 story = '''<section class="rtt-mp-sec amx" id="story" aria-labelledby="amx-story-h"><h2 id="amx-story-h">From Rondout to Roxbury</h2>
 <p>The Delaware &amp; Ulster is what is left of a railroad that built its business on getting city people into the mountains. The old Ulster and Delaware was a small company with a big reputation: it carried summer crowds to elegant Catskill hotels, some of which it sponsored or built itself, and it promoted itself as the all-rail gateway to the resorts, boarding houses and villages between the Hudson Valley and Oneonta. The rest of the year it hauled milk and goods from Delaware County farms and creameries, plus coal, stone, ice and wood products.</p>
+<figure class="amx-ph"><img src="https://cdn.filestackcontent.com/resize=width:800/29BrgpfSN2m0bEpbdJ3s" srcset="https://cdn.filestackcontent.com/resize=width:800/29BrgpfSN2m0bEpbdJ3s 800w, https://cdn.filestackcontent.com/resize=width:1600/29BrgpfSN2m0bEpbdJ3s 1600w" sizes="(min-width: 760px) 680px, 100vw" width="800" height="533" alt="A blue, gray and yellow Delaware and Ulster diesel locomotive, number 5017, on the tracks in the Catskills" loading="lazy" decoding="async"><figcaption>A D&amp;U diesel in the railroad&rsquo;s blue and yellow. <span>Photo: Delaware &amp; Ulster Railroad</span></figcaption></figure>
 <p>It connected with six other railroads: the West Shore, the Wallkill and the O&amp;W in Kingston, the Delaware &amp; Northern right here in Arkville, the Cooperstown &amp; Charlotte Valley at West Davenport and the Delaware &amp; Hudson in Oneonta. Today a section from Highmount to Roxbury survives as the D&amp;U, owned by the Catskill Revitalization Corporation, while the Catskill Mountain Railroad runs on another piece of the same corridor near Kingston. They are separate operations.</p>
 <ul class="amx-cal amx-cal--tl" role="list">''' + ''.join(f'<li><b>{y}</b><span>{t}</span></li>' for y, t in tl) + '''</ul>
 <p>The nonprofit&rsquo;s stated purposes go beyond running a train: teaching people why the Catskill Mountain Branch mattered, providing recreation and park land, and helping commerce and tourism in the towns along the line. It also manages the 26-mile Catskill Scenic Trail, the rail trail on the old right of way from Roxbury to Bloomville.</p>
@@ -96,10 +96,12 @@ trips = f'''<section class="rtt-mp-sec amx amx-trips" id="trips" aria-labelledby
 <ol class="amx-list" role="list">
 <li class="amx-trip"><div class="amx-trip__n"><b>45</b><span>minutes</span></div><div class="amx-trip__b"><h3>Scenic Train Ride</h3><p class="amx-trip__k">Saturdays, four departures from 10:30 am, July 4 to late October</p><p>Pick a seat in a historic coach or out in the open-air car. The crew does not run a constant commentary; they let the river and the hills do the talking and will point things out if you ask, and printed trip guides are available. The railroad says riders see deer and bald eagles, and now and then a black bear. The fall Saturdays, when the valley turns color, are the busiest, and the railroad expected to add trains then.</p><p class="amx-trip__fare">Adults 13 to 64 $25, seniors 65 and up $20, kids 5 to 12 $15, veterans and military $15, ages 4 and under free.</p><div class="amx-trip__act"><a class="amx-btn amx-btn--go" href="{FHB}" target="_blank" rel="noopener" data-ke-skip data-no-rbo data-amx-book="scenic">Check open dates{NT}</a><button type="button" class="amx-btn" data-amx-alert="summer-2027">Email me when 2027 rides open</button></div></div></li>
 </ol>
+<figure class="amx-ph"><img src="https://cdn.filestackcontent.com/resize=width:800/AknIU0vTeSTzP3rj9oMd" srcset="https://cdn.filestackcontent.com/resize=width:800/AknIU0vTeSTzP3rj9oMd 800w, https://cdn.filestackcontent.com/resize=width:1600/AknIU0vTeSTzP3rj9oMd 1600w" sizes="(min-width: 760px) 680px, 100vw" width="800" height="599" alt="A short passenger train crossing far side of a wide pond in fall color, with a small stone waterfall in front" loading="lazy" decoding="async"><figcaption>A train beyond the millpond in fall, the busiest season for the Saturday ride. <span>Photo: Delaware &amp; Ulster Railroad</span></figcaption></figure>
 <p class="amx-note">Departure times and ride length from the railroad&rsquo;s May 25, 2026 status report and FAQ; fares as newyorkupstate.com reported them on September 16, 2026, matching the $15 to $25 range on the railroad&rsquo;s FareHarbor page. Checked December 8, 2026, when no rides were on sale.</p></section>'''
 
 cars = f'''<section class="rtt-mp-sec amx amx-cars" id="cars" aria-labelledby="amx-cars-h"><h2 id="amx-cars-h">Coach, open car and charters</h2>
 <p>The excursion train usually runs with open-air cars from spring through fall, and they are the riders&rsquo; favorite for the views. There is no air conditioning beyond the breeze, and there are no restrooms on the train, so everyone should use the ones at the station first.</p>
+<figure class="amx-ph"><img src="https://cdn.filestackcontent.com/resize=width:800/8ln3O6drQ8uTxpOfaOpN" srcset="https://cdn.filestackcontent.com/resize=width:800/8ln3O6drQ8uTxpOfaOpN 800w, https://cdn.filestackcontent.com/resize=width:1600/8ln3O6drQ8uTxpOfaOpN 1600w" sizes="(min-width: 760px) 680px, 100vw" width="800" height="600" alt="Riders standing and sitting in a green open-air car behind a vintage coach, with summer trees behind them" loading="lazy" decoding="async"><figcaption>The open-air car, where most kids want to ride. <span>Photo: Delaware &amp; Ulster Railroad</span></figcaption></figure>
 <div class="amx-tbl"><table><caption class="rtt-sr">Ways to ride the Delaware and Ulster</caption><thead><tr><th scope="col">Option</th><th scope="col">Group size</th><th scope="col">Adult fare</th><th scope="col">Child fare</th><th scope="col">Good to know</th></tr></thead><tbody>
 <tr><th scope="row">Open-air car</th><td>Any</td><td>$25</td><td>$15</td><td>Leashed dogs may ride here at the owner&rsquo;s risk</td></tr>
 <tr><th scope="row">Historic coach</th><td>Any</td><td>$25</td><td>$15</td><td>Shelter on a cool or damp Saturday</td></tr>
@@ -153,10 +155,9 @@ src = src.replace('</ul>', add + '</ul>')
 src = re.sub(r'Everything on this page comes from[^<]*', 'Trains, fares, policies and the railroad&rsquo;s recent history come from durr.org, its FareHarbor booking page and a September 2026 newyorkupstate.com report, checked December 8, 2026. Earlier history also from Wikipedia, first checked October 19, 2026.', src, 1)
 assert 'December 8, 2026' in src
 
-share = '''<aside class="amx amx-share" aria-labelledby="amx-share-h" data-ke-skip><img src="https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_800/f_auto,q_auto/v1791526510/Train.png" alt="" width="800" height="800" loading="lazy" decoding="async"><div><h2 id="amx-share-h">Going to the Catskills with someone?</h2><p>Send them the Arkville ride, the fares and this year&rsquo;s nearest Santa trains in one link.</p><div class="amx-share__b"><button type="button" class="amx-btn amx-btn--go" data-amx-share="native" hidden>Share</button><button type="button" class="amx-btn" data-amx-share="copy">Copy link</button>''' + \
+share = '''<aside class="amx amx-share" aria-labelledby="amx-share-h" data-ke-skip><img src="https://cdn.filestackcontent.com/resize=width:800/rJgzxWTpTGq4ztcibpNz" alt="Delaware and Ulster coaches and an open car in the Arkville yard at sunset" width="800" height="598" loading="lazy" decoding="async"><div><h2 id="amx-share-h">Going to the Catskills with someone?</h2><p>Send them the Arkville ride, the fares and this year&rsquo;s nearest Santa trains in one link.</p><p class="amx-note">Photo: Delaware &amp; Ulster Railroad</p><div class="amx-share__b"><button type="button" class="amx-btn amx-btn--go" data-amx-share="native" hidden>Share</button><button type="button" class="amx-btn" data-amx-share="copy">Copy link</button>''' + \
  ''.join(f'<a class="amx-chip" data-amx-share="{k}" data-ke-skip data-no-rbo{" target=\"_blank\" rel=\"noopener\"" if k not in ("sms","email") else ""} href="#">{l}</a>' for k, l in
    [('sms','Text'),('whatsapp','WhatsApp'),('facebook','Facebook'),('pinterest','Pinterest'),('email','Email'),('x','X'),('threads','Threads'),('bluesky','Bluesky'),('reddit','Reddit')]) + '</div></div></aside>'
-assert 'Train.png' in o
 
 # ---------- FAQ ----------
 faq = [
@@ -248,15 +249,13 @@ extra = '''<style id="durr-amx-extra">
 .amx-page .rtt-route-more{border-top:6px solid var(--red)}
 .rtt-post.rtt-post .amx-page>h2#faq,.rtt-post.rtt-post.amx-page>h2#faq{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%!important;font-weight:800!important}
 .rtt-post.rtt-post .amx .amx-h3[id]{scroll-margin-top:80px}
-#rtt-look-inside{--coral-text:#8c1005}
-#rtt-look-inside .rtt-s1__title{font-family:"Archivo","Nunito",sans-serif;font-stretch:72%;font-weight:800}
 </style>'''
 
 xs = o.find('<section class="rtt-xl"'); xl = o[o.rfind('<style', 0, xs):]
 assert xl.count('<section class="rtt-xl"') == 1
 
 A = '<div class="rtt-post rtt-mu-page rtt-mp amx-page rtt-mp-adult">'
-body = (top + fb + A + toc + xmas + story + trips + cars + year + kids + before + rally + near + share + more + claim + src + faqh + crumb + ld + '</div>' + amcss + extra + js + '\n' + xl)
+body = (top + A + toc + xmas + story + trips + cars + year + kids + before + near + share + more + claim + src + faqh + crumb + ld + '</div>' + amcss + extra + js + '\n' + xl)
 vis = re.sub(r'<(script|style)\b[\s\S]*?</\1>', '', body)
 vis = re.sub(r'<!--[\s\S]*?-->', '', vis)
 vis = H.unescape(re.sub(r'<[^>]+>', ' ', vis))
