@@ -57,7 +57,11 @@ const fake = async (url, init = {}) => {
 };
 const env = { VIATOR_API_KEY: "k", OFFERS_DB: d1(), RTT_ASSETS: kv() };
 // the destination: Viator's list down, so the name search answers; then the list, matched by name and distance
-assert.deepEqual(await viatorDest(env, cities[0], async (url, init) => (url.endsWith("/destinations") ? new Response("{}", { status: 500 }) : fake(url, init)), kv()), { id: "910", name: "San Antonio", by: "search" });
+// Dec 8 2026: with Viator's list down, a name search cannot be checked for distance, so it is not trusted (no
+// destination today, nothing cached, tried again next run)
+const kvNo = kv();
+assert.equal(await viatorDest(env, cities[0], async (url, init) => (url.endsWith("/destinations") ? new Response("{}", { status: 500 }) : fake(url, init)), kvNo), null);
+assert.equal(await kvNo.get("viator:dest3:" + cities[0].slug), null);
 assert.deepEqual(await viatorDest(env, cities[0], fake, kv()), { id: "910", name: "San Antonio", km: 1, by: "list" }, "the San Antonio in Texas, not the one in Chile");
 assert.equal((await viatorDest(env, cities.find((c) => c.slug === "atlanta-ga"), fake, kv())).id, "784", "no exact name: the nearest city, not a neighborhood");
 calls.length = 0;
@@ -67,7 +71,7 @@ assert.equal(rows[0].id, "viator:12345p1:12345P1"); assert.equal(rows[0].url, UR
 assert.equal(rows[0].image, "https://media.tacdn.com/a.jpg"); assert.equal(rows[0].duration, "1.5 hours");
 assert.ok(calls.filter((c) => c.init.method === "POST").every((c) => c.url.includes("campaign-value=rally")));
 assert.deepEqual(rows.meta, { dest: "910", dest_name: "San Antonio", dest_km: 1, dest_by: "list", cur: "USD", seen: 3, tags: ["Christmas"], tagged: 3, tag_only: ["River Walk Cruise and Dinner"] }, "tagged tours are reported, not stored");
-assert.equal((await env.RTT_ASSETS.get("viator:dest2:san-antonio-tx", "json")).id, "910");
+assert.equal((await env.RTT_ASSETS.get("viator:dest3:san-antonio-tx", "json")).id, "910");
 assert.ok(!JSON.stringify(rows).includes("review"), "no Viator reviews stored");
 
 // the tick: one city per run, rows in the offers database, then the regular refresh fills dates and price
@@ -176,12 +180,29 @@ assert.equal(tzFor("US", "AZ", ""), "America/Phoenix"); assert.equal(tzFor("FR",
 // place yet still go (in front, found the old way); Dallas's old city-point tours move to the destination's center
 const file = { destinations: L0 };
 const Q = viatorDestList(file, WK_CITIES, ["san-antonio-tx", "salt-lake-city-ut"]);
-assert.equal(Q.length, 4 + WK_CITIES.length - 1); assert.deepEqual(Q.slice(0, 2).map((d) => d.wk), ["san-antonio-tx", "salt-lake-city-ut"]);
-assert.deepEqual(Q.slice(0, WK_CITIES.length).map((d) => d.wk), cities.map((c) => c.slug), "weekend order kept, placed or not");
+assert.ok(!Q.some((d) => d.wk === "plano-tx"), "Plano shares Dallas's destination: not searched twice");
+assert.equal(Q.length, 4 + WK_CITIES.length - 2); assert.deepEqual(Q.slice(0, 2).map((d) => d.wk), ["san-antonio-tx", "salt-lake-city-ut"]);
+const inQ = cities.filter((c) => c.slug !== "plano-tx").map((c) => c.slug);
+assert.deepEqual(Q.slice(0, inQ.length).map((d) => d.wk), inQ, "weekend order kept, placed or not");
 assert.equal(Q.find((d) => d.wk === "dallas-tx").id, "684"); assert.deepEqual(Q.slice(-3).map((d) => d.id), ["737", "66", "334"]);
 // a weekend city added after the list was built takes the listed destination near it (not a second search of the same place)
 const late = viatorDestList({ destinations: L0.map((d) => { const { wk, wk_lat, wk_lng, ...rest } = d; return rest; }) }, [{ hub: "dallas-tx", city: "Dallas", lat: 32.7767, lng: -96.797, guide: "/texas-events/dallas/best-christmas-activities" }]);
 assert.equal(late.length, L0.length); assert.deepEqual([late[0].id, late[0].wk, late[0].path], ["684", "dallas-tx", "/texas-events/dallas/best-christmas-activities"]);
+// regions are not places (a state's tours would pile on one point); names claim first (Phoenix before Mesa); a weekend
+// city whose only nearby destination belongs to another weekend city shares it and is not searched again
+const AZ = { destinations: [
+  { id: "639", name: "Phoenix", type: "CITY", lat: 33.45, lng: -111.95, cc: "US", region: "AZ", tz: "America/Phoenix", cur: "USD", path: "/christmas-events/phoenix-az", cities: 10 },
+  { id: "5283", name: "North Carolina", type: "REGION", lat: 35.76, lng: -79.02, cc: "US", region: "NC", tz: "America/New_York", cur: "USD", path: "/christmas-events/pittsboro-nc", cities: 4 }] };
+const azWk = [{ hub: "mesa-az", city: "Mesa", lat: 33.4152, lng: -111.8315, guide: "/arizona-events/mesa/best-christmas-activities" }, { hub: "phoenix-az", city: "Phoenix", lat: 33.4484, lng: -112.074, guide: "/arizona-events/phoenix/best-christmas-activities" }];
+const QAZ = viatorDestList(AZ, azWk);
+assert.deepEqual(QAZ.map((d) => [d.id, d.wk || null]), [["639", "phoenix-az"]], "Phoenix by name; Mesa shares it; the region is left out");
+assert.equal(QAZ[0].path, "/arizona-events/phoenix/best-christmas-activities");
+// a name search that lands in another country is refused (Athens, Georgia is not Athens, Greece)
+const athens = async (url, init) => {
+  if (url.endsWith("/destinations")) return new Response(JSON.stringify({ destinations: [{ destinationId: 496, name: "Athens", type: "CITY", center: { latitude: 37.98, longitude: 23.73 } }] }));
+  return new Response(JSON.stringify({ destinations: { results: [{ id: 496, name: "Athens" }] } }));
+};
+assert.equal(await viatorDest(env, { slug: "athens-ga", city: "Athens", region: "GA", lat: 33.95, lng: -83.36 }, athens, kv()), null);
 assert.equal(viatorPerRun(11), 4); assert.equal(viatorPerRun(1500), 13); assert.equal(viatorPerRun(5000), 14, "thousands of destinations cycle in about a day, capped per run");
 
 // one fake Viator for the destinations: London's search must ask for pounds, Tokyo's for yen; one product sits in both

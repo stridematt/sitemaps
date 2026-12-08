@@ -85,7 +85,8 @@ function photo(p) {
 let DESTS = null;
 const kmOf = (a, b, c, d) => { const R = Math.PI / 180, x = (d - b) * R * Math.cos(((a + c) / 2) * R), y = (c - a) * R; return Math.sqrt(x * x + y * y) * 6371; };
 export async function viatorDest(env, c, f = fetch, kv = env.RTT_ASSETS) {
-  const key = "viator:dest2:" + c.slug, had = kv ? await kv.get(key, "json") : null;
+  // Dec 8 2026: dest3 (dest2 held a name search that sent Athens, Georgia to Athens, Greece)
+  const key = "viator:dest3:" + c.slug, had = kv ? await kv.get(key, "json") : null;
   if (had && had.id) return had;
   let out = null;
   try {
@@ -98,8 +99,11 @@ export async function viatorDest(env, c, f = fetch, kv = env.RTT_ASSETS) {
   if (!out) {
     const j = await vPost(env, "/search/freetext", { searchTerm: c.city + (c.region ? ", " + c.region : ""), searchTypes: [{ searchType: "DESTINATIONS", pagination: { start: 1, count: 5 } }], currency: "USD" }, f);
     const rs = (j.destinations && j.destinations.results) || [];
-    const hit = rs.find((d) => String(d.name || "").toLowerCase() === c.city.toLowerCase()) || rs[0], id = hit && String(hit.id || hit.destinationId || "");
-    if (id) out = { id, name: String(hit.name || ""), by: "search" };
+    // a name search can land in another country: keep its answer only when Viator's own list puts it within 150 km
+    for (const hit of [...rs.filter((d) => String(d.name || "").toLowerCase() === c.city.toLowerCase()), ...rs]) {
+      const id = String(hit.id || hit.destinationId || ""), at = DESTS && DESTS.find((d) => d.id === id);
+      if (id && at && kmOf(c.lat, c.lng, at.la, at.lo) <= 150) { out = { id, name: String(hit.name || ""), km: Math.round(kmOf(c.lat, c.lng, at.la, at.lo)), by: "search" }; break; }
+    }
   }
   if (out && kv) await kv.put(key, JSON.stringify(out), { expirationTtl: 30 * 86400 });
   return out;
@@ -123,6 +127,7 @@ export async function viatorXmasTags(env, f = fetch, kv = env.RTT_ASSETS) {
    first, then by how many of our cities a destination covers. The list is kept apart from the searches below, so a
    bulk catalog feed (if Viator grants Full access) can replace the searches and keep the list and the title rules. */
 // currencies /search/freetext accepts (docs.viator.com/partner-api/technical, update of Feb 4 2025)
+export const PLACE_TYPES = new Set(["CITY", "TOWN", "VILLAGE", "NEIGHBORHOOD", "NEIGHBOURHOOD"]);
 export const VIATOR_CURRENCIES = new Set("USD AUD BRL CAD CHF DKK EUR GBP HKD INR JPY NOK NZD SEK SGD TWD ZAR AED ARS CLP CNY COP FJD IDR ILS ISK KRW MXN MYR PEN PHP PLN RUB THB TRY VND".split(" "));
 // every state (Dec 8 2026: the second weekend batch added Phoenix, Nashville, Indianapolis and others)
 const TZ = { al: "America/Chicago", ak: "America/Anchorage", az: "America/Phoenix", ar: "America/Chicago", ca: "America/Los_Angeles", co: "America/Denver", ct: "America/New_York", de: "America/New_York", dc: "America/New_York", fl: "America/New_York", ga: "America/New_York", hi: "Pacific/Honolulu", id: "America/Boise", il: "America/Chicago", in: "America/Indiana/Indianapolis", ia: "America/Chicago", ks: "America/Chicago", ky: "America/New_York", la: "America/Chicago", me: "America/New_York", md: "America/New_York", ma: "America/New_York", mi: "America/Detroit", mn: "America/Chicago", ms: "America/Chicago", mo: "America/Chicago", mt: "America/Denver", ne: "America/Chicago", nv: "America/Los_Angeles", nh: "America/New_York", nj: "America/New_York", nm: "America/Denver", ny: "America/New_York", nc: "America/New_York", nd: "America/Chicago", oh: "America/New_York", ok: "America/Chicago", or: "America/Los_Angeles", pa: "America/New_York", ri: "America/New_York", sc: "America/New_York", sd: "America/Chicago", tn: "America/Chicago", tx: "America/Chicago", ut: "America/Denver", vt: "America/New_York", va: "America/New_York", wa: "America/Los_Angeles", wv: "America/New_York", wi: "America/Chicago", wy: "America/Denver" };
@@ -138,17 +143,25 @@ export function viatorCities(wk, first = []) {
    list has not placed yet goes first and finds its destination the old way, by name and distance, kept in KV). With
    an empty list (before the first build) this is exactly the weekend cities. */
 export function viatorDestList(file, wk, first = []) {
-  const cities = viatorCities(wk, first), list = ((file && file.destinations) || []).filter((d) => d && d.id && d.lat != null && d.path)
+  // Dec 8 2026: only places a city can be "near": a state, prefecture, island or park (North Carolina, Saga Prefecture)
+  // would pile a whole region's tours on one point, and a few of Viator's region centers are far off (Gorkhi Terelj)
+  const cities = viatorCities(wk, first), list = ((file && file.destinations) || []).filter((d) => d && d.id && d.lat != null && d.path && (!d.type || PLACE_TYPES.has(d.type)))
     .map((d) => ({ id: String(d.id), name: d.name, lat: +d.lat, lng: +d.lng, cc: d.cc || "US", region: d.region || null, tz: d.tz || "UTC", cur: VIATOR_CURRENCIES.has(d.cur) ? d.cur : "USD", path: d.path, cities: d.cities || 0, ...(d.wk ? { wk: d.wk, wk_lat: d.wk_lat, wk_lng: d.wk_lng } : {}) }));
   // a weekend city added after the list was built takes the list's destination within 40 km (the same CITY rule as the
   // build), so it is not searched twice; only a city with none goes the old way, by name, as its own place
-  for (const c of cities) {
+  // Dec 8 2026: names first (Phoenix takes Phoenix before Mesa can), then the nearest. A weekend city whose nearest
+  // destination already belongs to another weekend city shares it (Plano and Dallas, Aurora and Denver): that search's
+  // tours are within 40 km, so the weekend page and site search see them, and the place is not searched twice
+  const shared = new Set(), nearOf = (c) => list.map((d) => ({ d, km: kmOf(c.lat, c.lng, d.lat, d.lng) })).filter((x) => x.km <= 40).sort((a, b) => a.km - b.km);
+  const claim = (c, x) => Object.assign(x.d, { wk: c.slug, wk_lat: c.lat, wk_lng: c.lng, path: c.guide || x.d.path });
+  const open = cities.filter((c) => !list.some((d) => d.wk === c.slug));
+  for (const c of open) { const x = nearOf(c).find((x) => !x.d.wk && String(x.d.name).toLowerCase() === c.city.toLowerCase()); if (x) claim(c, x); }
+  for (const c of open) {
     if (list.some((d) => d.wk === c.slug)) continue;
-    const near = list.filter((d) => !d.wk).map((d) => ({ d, km: kmOf(c.lat, c.lng, d.lat, d.lng) })).filter((x) => x.km <= 40).sort((a, b) => a.km - b.km);
-    const hit = near.find((x) => String(x.d.name).toLowerCase() === c.city.toLowerCase()) || near[0];
-    if (hit) Object.assign(hit.d, { wk: c.slug, wk_lat: c.lat, wk_lng: c.lng, path: c.guide || hit.d.path });
+    const near = nearOf(c), free = near.find((x) => !x.d.wk);
+    if (free) claim(c, free); else if (near.length) shared.add(c.slug);
   }
-  const have = new Set(list.map((d) => d.wk).filter(Boolean));
+  const have = new Set([...list.map((d) => d.wk).filter(Boolean), ...shared]);
   const extra = cities.filter((c) => !have.has(c.slug)).map((c) => ({ id: null, name: c.city, lat: c.lat, lng: c.lng, cc: "US", region: c.region, tz: c.tz, cur: "USD", path: c.guide, cities: 1, wk: c.slug, wk_lat: c.lat, wk_lng: c.lng }));
   // every weekend city first, in the weekend order (`first` at the front), whether the list placed it or not
   const at = (d) => { const i = cities.findIndex((c) => c.slug === d.wk); return i < 0 ? 1e6 : i; };
