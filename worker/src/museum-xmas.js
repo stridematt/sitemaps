@@ -147,10 +147,10 @@ export const MUSEUM_XMAS = {
     why: "'hesston steam museum tickets' (72) leads, then the museum's name and its misspellings." },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     rides: ["in-north-judson"],
-    titles: ["North Judson Santa Train {year}: Hoosier Valley Railroad", "Hoosier Valley Railroad Santa Train {year}"],
-    h1: "Hoosier Valley Railroad Museum: Santa Trains ({year})",
-    lead: "The Hoosier Valley Railroad Museum's Santa Trains: a one-hour ride from the North Judson depot with Santa, family photos and a gift.",
-    why: "'north judson train ride' (54) leads; 'north judson christmas train ride' and 'north judson santa train' are the Christmas queries." },
+    titles: ["North Judson Train Rides {year}: Hoosier Valley Santa Train", "Hoosier Valley Railroad Museum {year}: North Judson Trains", "North Judson Santa Train {year}: Hoosier Valley Railroad"],
+    h1: "Hoosier Valley Railroad Museum: North Judson Train Rides and Santa Trains ({year})",
+    lead: "Hoosier Valley Railroad Museum train rides in North Judson: a one-hour Santa Train with Santa and a gift for kids.",
+    why: "Dec 8 2026, Search Console 90 days: 'north judson train ride' (96 impressions, position 6.4), 'hoosier valley railroad museum' (70), 'north judson train rides' (31), 'north judson train' (28), 'north judson santa train' (17), pumpkin train queries (about 40) and 'tickets' (10); 2 clicks in all, so the title leads with the train ride and the museum name rather than Santa alone." },
   "/museums/kentucky-railway-museum-new-haven": {
     rides: ["ky-new-haven-brunch-with-santa", "ky-new-haven-day", "ky-new-haven-evening"],
     titles: ["Kentucky Railway Museum Tickets {year}: Santa Trains", "Kentucky Railway Museum {year}: Brunch with Santa"],
