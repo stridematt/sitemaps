@@ -1,7 +1,7 @@
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { scheduleDates, scheduleFrom, viatorKinds, viatorCity, viatorDest, viatorTick, viatorCities, viatorOk, XMAS_RE } from "../src/viator.js";
+import { scheduleDates, scheduleFrom, viatorKinds, viatorCity, viatorDest, viatorTick, viatorCities, viatorOk, viatorRank, XMAS_RE } from "../src/viator.js";
 import { PROVIDERS, offersTick, bookRedirect, card } from "../src/offers.js";
 import { WK_CITIES } from "../src/wk-cities/index.js";
 
@@ -106,4 +106,7 @@ assert.equal((await bookRedirect(new Request("https://www.rallytakesthetrain.com
 
 // a card takes the full photo URL
 assert.equal(card({ id: "viator:x:X", n: "t", img: "https://media.tacdn.com/a.jpg", p: "viator", tz: "America/Chicago", base: "2026-12-07", m: "1" }, "", "", now).image, "https://media.tacdn.com/a.jpg");
+// family tours first: Chicago's first pull put a $499 private tour ahead of the Santa bus tour
+const L = [["Chicago Private Holiday Tour 1-5ppl", 499], ["North Pole Express Chicago Bus Tour with Santa", 45], ["Christmas Eve Plated Dinner Cruise on Lake Michigan", 150], ["Holiday Scavenger Hunt in Austin", 20]];
+assert.deepEqual(L.sort((a, b) => viatorRank(...a) - viatorRank(...b)).map((x) => x[0]), ["Holiday Scavenger Hunt in Austin", "North Pole Express Chicago Bus Tour with Santa", "Christmas Eve Plated Dinner Cruise on Lake Michigan", "Chicago Private Holiday Tour 1-5ppl"]);
 console.log("viator ok");
