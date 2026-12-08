@@ -73,11 +73,13 @@ t("seo: today and this weekend with exact dates, within Google's lengths", () =>
 });
 t("city guides: this weekend with dates and the guide's counts, within Google's lengths", () => {
   const h = citySeo({ city: "Houston", day: "2026-12-04", wk: ["2026-12-05", "2026-12-06"], today: 18, weekend: 25, free: 4 });
-  assert.equal(h.title, "Houston Christmas Events & Activities This Weekend"); assert.match(h.desc, /^25 Christmas events and things to do in Houston this weekend \(Dec 5 & 6\), 4 free, plus 18 today\. Santa, parades/);
+  assert.equal(h.title, "Houston Christmas Events & Activities Today & This Weekend"); assert.match(h.desc, /^25 Christmas events and things to do in Houston this weekend \(Dec 5 & 6\), 4 free, plus 18 today\. Santa, parades/);
+  assert.equal(citySeo({ city: "Houston", day: "2026-12-04", wk: ["2026-12-05", "2026-12-06"], weekend: 25 }).title, "Houston Christmas Events & Activities This Weekend");   // nothing on today
+  assert.equal(citySeo({ city: "Frankfurt", day: "2026-12-08", wk: ["2026-12-12", "2026-12-13"], today: 5, weekend: 9, mk: 1 }).title, "Frankfurt Christmas Market & Events Today & This Weekend");
   assert.equal(citySeo({ city: "Houston", day: "2026-12-05", wk: ["2026-12-05", "2026-12-06"], weekend: 25 }).title, "Christmas Events & Activities in Houston Today & Tomorrow");
   assert.equal(citySeo({ city: "Houston", day: "2026-12-06", wk: ["2026-12-06"], today: 9 }).title, "Christmas Events & Activities in Houston Today, Sunday Dec 6");
   for (const city of ["Colorado Springs", "Salt Lake City", "Virginia Beach", "Oklahoma City"]) for (const d of ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-08"]) { const r = citySeo({ city, day: d, wk: d === "2026-12-06" ? ["2026-12-06"] : d === "2026-12-08" ? ["2026-12-12", "2026-12-13"] : ["2026-12-05", "2026-12-06"], today: 123, weekend: 456, free: 78 }); assert.ok(r.title.length <= 60 && r.desc.length <= 158, city + d); assert.ok(r.title.includes(city)); }
-  const o = seoSwap('<title>Old</title><meta property="og:title" content="Old"/><meta name="description" content="Old" />', h); assert.ok(o.includes("<title>Houston Christmas Events &amp; Activities This Weekend</title>") && !o.includes('"Old"'));
+  const o = seoSwap('<title>Old</title><meta property="og:title" content="Old"/><meta name="description" content="Old" />', h); assert.ok(o.includes("<title>Houston Christmas Events &amp; Activities Today &amp; This Weekend</title>") && !o.includes('"Old"'));
 });
 console.log(n, "tests passed");
 

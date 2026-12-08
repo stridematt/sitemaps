@@ -6616,7 +6616,9 @@ function mdAudience(html) {
      "christmas activities salt lake city" beats the events searches; Dallas names Fort Worth and DFW). The start stays
      "Christmas Events in <city> for Kids, Families and Couples (2026)", which mdCity reads the city from. */
   if (wkGuideMoved(html)) { try { const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, g = wkGuideCounts(html);
-    if (g && g.n) H += `: ${g.n} ${S.h1Things || "Things to Do"}${g.fr ? `, ${g.fr} Free` : ""}`; } catch (e) { } }
+    // Dec 8 2026 (Search Console): "Activities and Things to Do" (activities 3,386 impressions, things to do 1,932),
+    // and a parade city with its parade still to come says so (GUIDE_PARADE)
+    if (g && g.n) H += `: ${wkGuideParade(html, g) ? `Christmas ${wkGuideParadeWord(g)}, ` : ""}${g.n} ${S.h1Things || "Activities and Things to Do"}${g.fr ? `, ${g.fr} Free` : ""}`; } catch (e) { } }
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
   // Nov 30 2026: each description names the page's own top events, so no two cities share a search snippet
@@ -9088,6 +9090,47 @@ function wkGuideCounts(html) {
   const up = A.cards.filter((c) => !c.past && (!last(c) || last(c) >= day));
   return { n: up.length, fr: up.filter((c) => c.free).length, up };
 }
+/* Dec 8 2026 (Search Console, Nov 24 to Dec 7): guides where parade searches are 14% or more of impressions (40 or
+   more impressions): "gainesville christmas parade", "christmas parade near me", "christmas parades near me" */
+var GUIDE_PARADE = new Set(["/alabama-events/birmingham/best-christmas-activities",
+  "/alabama-events/montgomery/best-christmas-activities",
+  "/arkansas-events/little-rock/best-christmas-activities",
+  "/california-events/fresno/best-christmas-activities",
+  "/california-events/san-francisco/best-christmas-activities",
+  "/california-events/stockton/best-christmas-activities",
+  "/florida-events/gainesville/best-christmas-activities",
+  "/florida-events/miami/best-christmas-activities",
+  "/florida-events/port-saint-lucie/best-christmas-activities",
+  "/florida-events/sarasota/best-christmas-activities",
+  "/florida-events/st-petersburg/best-christmas-activities",
+  "/florida-events/tampa/best-christmas-activities",
+  "/georgia-events/savannah/best-christmas-activities",
+  "/kansas-events/wichita/best-christmas-activities",
+  "/louisiana-events/baton-rouge/best-christmas-activities",
+  "/maryland-events/baltimore/best-christmas-activities",
+  "/michigan-events/grand-rapids/best-christmas-activities",
+  "/missouri-events/kansas-city/best-christmas-activities",
+  "/missouri-events/springfield/best-christmas-activities",
+  "/nevada-events/reno/best-christmas-activities",
+  "/north-carolina-events/durham/best-christmas-activities",
+  "/north-carolina-events/raleigh/best-christmas-activities",
+  "/north-carolina-events/winston-salem/best-christmas-activities",
+  "/ohio-events/columbus/best-christmas-activities",
+  "/oregon-events/portland/best-christmas-activities",
+  "/tennessee-events/memphis/best-christmas-activities",
+  "/texas-events/plano/best-christmas-activities",
+  "/virginia-events/virginia-beach/best-christmas-activities",
+  "/wisconsin-events/milwaukee/best-christmas-activities"]);
+/* the parade a GUIDE_PARADE guide still has to come (its card name, sponsor words dropped), else "" */
+function wkGuideParade(html, g) {
+  const cp = String(mdCanon(html) || "").replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "");
+  if (!GUIDE_PARADE.has(cp) || !g || !g.up) return "";
+  const c = g.up.find((x) => /\bparade\b/i.test(mdText(x.name || "")));
+  return c ? mdSponsorless(mdText(c.name)) : "";
+}
+/* "Parades" when the guide has two or more still to come */
+function wkGuideParadeWord(g) { return g && g.up && g.up.filter((x) => /\bparade\b/i.test(mdText(x.name || ""))).length > 1 ? "Parades" : "Parade";
+}
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000)), isDe = /<html[^>]*\blang="de/i.test(String(html).slice(0, 3000));
   if (!isFr && !isDe && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
@@ -9128,25 +9171,43 @@ function guideSeo(html) {
     // Dec 7 2026 (Columbus, Nashville): a one-word or quoted landmark card is named as the city file names it
     if (S.landmark && S.landmark.name) tops = tops.map((t) => (S.landmark.re.test(t) && (t.split(" ").length < 2 || t.length > S.landmark.name.replace(/^the /, "").length || /&quot;|["“”]/.test(t) || /[A-Z]{4,} [A-Z]{4,}/.test(t)) ? S.landmark.name.replace(/^the /, "") : t));
     tops = tops.slice(0, 6);
-    const title = [`${sh} Christmas Events ${yr}: ${n} Things to Do with Kids`, `${sh} Christmas Events ${yr}: ${n} for Kids and Families`, `${sh} Christmas Events ${yr}: ${n} Things to Do`, `${sh} Christmas Events ${yr} for Kids and Families`].find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
+    /* Dec 8 2026 (Matt: "use super metrics to update the seo title, description, and h1 of all flagship pages").
+       Search Console, flagship guides, Nov 24 to Dec 7, 27,353 impressions: "events" queries 10,425 (3.8% CTR),
+       "activities" 3,386, "things to do" 1,932, "free" 1,034 at 4.4% and "for kids" 859 at 4.3%, so the title says
+       activities and free where it fits. Parades are 3,581 impressions at 2.3% CTR, the lowest of any big intent: in
+       the cities where parade searches are 14% or more of the guide's impressions (GUIDE_PARADE), a guide with a parade
+       still to come names the parade first in the title, the description and the main heading. */
+    let pd = wkGuideParade(html, gc);
+    // the top picks' shorter name for the same parade ("Downtown Fresno Christmas Parade" for the card's "97th Annual ...")
+    if (pd) { const lo = pd.toLowerCase(), sn = tops.find((t) => /parade/i.test(t) && lo.includes(t.toLowerCase())); if (sn) pd = sn;
+      tops = [pd, ...tops.filter((t) => !lo.includes(t.toLowerCase()) && !t.toLowerCase().includes(pd.toLowerCase()))].slice(0, 6); }
+    const frT = fr ? `, ${fr} Free` : "";
+    const PW = wkGuideParadeWord(gc), title = (pd ? [`${sh} Christmas ${PW} and Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} & Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} and Events: ${n} Activities`, `${sh} Christmas ${PW} and Events ${yr}`, `${sh} Christmas ${PW} & Events ${yr}`] : [])
+      .concat([`${sh} Christmas Events ${yr}: ${n} Activities for Kids${frT}`, `${sh} Christmas Events ${yr}: ${n} Kids Activities${frT}`, `${sh} Christmas Events ${yr}: ${n} Activities${frT}`, `${sh} Christmas Events ${yr}: ${n} Activities for Kids`, `${sh} Christmas Events ${yr}: ${n} Activities`, `${sh} Christmas Events and Activities ${yr}`])
+      .find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
     /* Dec 7 2026 (Matt: maximize CTR): named events are what searchers click, so the description takes the best-ranked
        picks that fit in 158 characters, up to three, in rank order (a long name is skipped, never cut). It tries the
        full lead and tail first, then a shorter tail, then a shorter lead, and keeps whichever names the most events. */
+    // Dec 8 2026: "near me" is 55% of the guides' impressions and the guides cover the towns around the city, so the
+    // first lead says "in and near" and "activities" (bolded for those searches); it only wins when it names as many events
+    const leadA = `All ${n} Christmas events and activities in and near ${city} for ${yr}${fr ? `, ${fr} free` : ""}`;
     const leadL = `All ${n} Christmas events in ${city} for ${yr}${fr ? `, ${fr} of them free` : ""}, researched by Matt and Kelsey`;
     const leadS = `All ${n} Christmas events in ${city} for ${yr}${fr ? `, ${fr} free` : ""}`;
     const tailL = ". Dates, prices and day plans for the whole season.", tailS = ". Dates, prices and day plans.";
     const and = (ps) => ps.length > 1 ? ps.slice(0, -1).join(", ") + " and " + ps[ps.length - 1] : ps[0];
-    const forms = [[leadL, tailL], [leadL, tailS], [leadS, tailL], [leadS, tailS]].map(([l, t]) => {
+    const forms = [[leadA, tailL], [leadA, tailS], [leadL, tailL], [leadL, tailS], [leadS, tailL], [leadS, tailS]].map(([l, t]) => {
       const dsc = (ps) => `${l}${ps.length ? `: ${and(ps)}` : ""}${t}`;
       // every set of up to three from the top six: the most names that fit, then the best ranks, kept in rank order
       let fit = [], rk = Infinity; const T = tops.slice(0, 6);
       for (let a = 0; a < T.length; a++) for (let b = a; b < T.length; b++) for (let c = b; c < T.length; c++) {
         const ix = [...new Set([a, b, c])], ps = ix.map((i) => T[i]), r = ix.reduce((m, i) => m + i, 0);
-        if (dsc(ps).length <= 158 && (ps.length > fit.length || (ps.length === fit.length && r < rk))) { fit = ps; rk = r; }
+        // Dec 8 2026: a parade city's description keeps its parade (T[0]) before it names more events
+        const hp = pd && ix.includes(0) ? 1 : 0, fp = pd && fit.length && fit[0] === T[0] ? 1 : 0;
+        if (dsc(ps).length <= 158 && (hp > fp || (hp === fp && (ps.length > fit.length || (ps.length === fit.length && r < rk))))) { fit = ps; rk = r; }
       }
       return { n: fit.length, d: dsc(fit) };
     });
-    const best = forms.reduce((a, b) => (b.n > a.n ? b : a));
+    const best = forms.reduce((a, b) => ((pd && b.d.includes(pd) && !a.d.includes(pd)) || ((!pd || b.d.includes(pd) === a.d.includes(pd)) && b.n > a.n) ? b : a));
     const descs = [best.d, `${leadL}${tailL}`];
     /* Dec 7 2026: the guide's WebPage schema name was the flagship build's title with build-day counts ("54 Events,
        13 Free" on Houston while the title said 41): it follows the season title now */
@@ -9154,6 +9215,7 @@ function guideSeo(html) {
     return seoSwap(html, { title, desc: descs.find((x) => x.length <= 158) || mdClip(descs[descs.length - 1], 156) })
       .replace(new RegExp(`("@type":"WebPage","@id":"${cu}","url":"${cu}","name":")[^"]*(")`), (m, a, b) => a + title.replace(/["\\]/g, "") + b);
   }
+  if (/\/germany-events\/frankfurt\//.test(mdCanon(html))) cnt.mk = 1;   // Dec 8 2026 (Search Console): "christmas market" searches
   const seo = isDe ? deCitySeo(cnt) : isFr ? frCitySeo({ ...cnt, aV: /^Le /.test(city) ? "au " + city.slice(3) : /^Les /.test(city) ? "aux " + city.slice(4) : "à " + city }) : citySeo(cnt);
   return seoSwap(html, seo);
 }
@@ -9776,6 +9838,9 @@ function mdFreshDates(html, day, stamp) {
   const d = new Date(day + "T12:00:00Z"), long = `${MD_MOL_F[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
   const canon = mdCanon(html);
   let out = html.replace(/(<p class="rtt-post__meta"><span>Updated )<time datetime="[^"]*">[^<]*<\/time>/, (m, a) => `${a}<time datetime="${stamp}">${long}</time>`);
+  /* Dec 8 2026 (Matt: "set updated date to day in schema and on page"): a guide whose byline has only the reading time
+     (Toronto, Paris and the other international guides) gets the same "Updated <today>" in front of it */
+  if (!MD_FR && !MD_DE && !MD_NL && !MD_IT && !MD_ES && !MD_PT && !/<p class="rtt-post__meta"><span>Updated /.test(out)) out = out.replace(/<p class="rtt-post__meta">(?=<span>[^<]*\bmin read<\/span>)/, `<p class="rtt-post__meta"><span>Updated <time datetime="${stamp}">${long}</time></span><span aria-hidden="true"> · </span>`);
   out = out.replace(/(<meta itemprop="dateModified" content=")[^"]*(")/, (m, a, b) => a + stamp + b);
   // the page's own Article / WebPage data (the one whose url is this page); events and other blocks keep their dates
   out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => {

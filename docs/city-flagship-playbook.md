@@ -897,3 +897,32 @@ the Advent walk). Both guides are wired (`BA_ALIAS`), so offers show as soon as 
 
 4. **Ship as SQL** from the builder (`node tools/offers/build_city.mjs <city>` reads `tools/offers/cities/<city>.json`;
    `tools/offers/build_paris.mjs` was the first one): `cc`, `region`, `tz` (Europe/Paris), `currency`, English copy on `offers`, the translation on `offer_text`. Matt runs it with `npx wrangler d1 execute rally-offers --remote --file tools/offers/<city>-<date>.sql`. The offers cron fills open dates within about 10 minutes; nothing shows until then (no checked dates means not visible).
+
+## Search Console titles, descriptions and headings (Dec 8 2026)
+
+Matt asked for the flagship guides' SEO title, description and H1 to follow Search Console. The data, flagship guides
+only, Nov 24 to Dec 7, 27,353 impressions at 2.9% CTR:
+
+- "near me" queries are 55% of impressions; "events" 10,425 (3.8%), "activities" 3,386 (2.9%), "things to do" 1,932,
+  "free" 1,034 (4.4%), "for kids" 859 (4.3%), "today" 3,082 (3.9%).
+- Parades are 3,581 impressions at 2.3% CTR, the weakest big intent. In 29 cities parade searches are 14% or more
+  of the guide's impressions (`GUIDE_PARADE` in `worker/src/index.js`; Gainesville 46%, Fresno 46%, Montgomery 53%).
+
+What the Worker does now (`guideSeo`, `mdAudience`, `citySeo`, `ukCitySeo`):
+
+- Moved guides (they have a this-weekend page): title `<City> Christmas Events 2026: <n> Activities for Kids, <f> Free`,
+  shortening to fit 60 characters. A `GUIDE_PARADE` city with a parade still to come uses
+  `<City> Christmas Parade and Events 2026: <n> Activities` ("Parades" for two or more), leads the description
+  with that parade and puts "Christmas Parade," in the H1. Once the parade has passed, the page goes back to the normal
+  title by itself.
+- The description's first lead is "All <n> Christmas events and activities in and near <city>". It is used only when
+  it names as many events as the shorter leads.
+- H1: `Christmas Events in <city> for Kids, Families and Couples (2026): <n> Activities and Things to Do, <f> Free`.
+  The start must stay as it is, because `mdCity` reads the city from it.
+- Guides without a weekend page (23): on a weekday with events on today, the title says "Today & This Weekend", in the
+  same way as the weekend pages. The UK guides use "Today and This Weekend". The English Frankfurt guide names
+  "Christmas Market & Events", because 69% of its impressions are market searches.
+- Dates: every guide's byline says "Updated <today>". `mdFreshDates` now adds that line when the byline only showed
+  the reading time (Toronto, Paris and others), and the page's own schema `dateModified` is today.
+
+Re-run the Search Console pull before the next change; refresh `GUIDE_PARADE` from the same query.
