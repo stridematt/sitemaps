@@ -95,13 +95,14 @@ t('a count the healer cannot read is flagged, so that post is not written', () =
   assert.deepEqual(p.warnings, ['excerpt still says 26']);
 });
 
+// 31, not a count any Utah page carries: the claims are checked against tools/truth/live.json, which changes hourly
 t('dates are not mistaken for leftover counts', () => {
   const base = { id: 'u', fullUrl: '/christmas-events/utah', title: 'Utah', workflowState: 1, body: { layout: { rows: [] } },
-    seoData: { seoTitle: 'x', seoDescription: 'Utah: 60 Christmas events for kids, 20 free.' } };
-  const a = planItem({ ...base, excerpt: { html: '<p>Lights run to December 20 and 20. Dezember.</p>' } }, live, '2026-11-18');
+    seoData: { seoTitle: 'x', seoDescription: 'Utah: 60 Christmas events for kids, 31 free.' } };
+  const a = planItem({ ...base, excerpt: { html: '<p>Lights run to December 31 and 31. Dezember.</p>' } }, live, '2026-11-18');
   assert.deepEqual(a.warnings, []);
-  const b = planItem({ ...base, excerpt: { html: '<p>Lights run to December 20, with 20 more to come.</p>' } }, live, '2026-11-18');
-  assert.deepEqual(b.warnings, ['excerpt still says 20']);
+  const b = planItem({ ...base, excerpt: { html: '<p>Lights run to December 31, with 31 more to come.</p>' } }, live, '2026-11-18');
+  assert.deepEqual(b.warnings, ['excerpt still says 31']);
 });
 
 console.log(`\n${n} sqsp tests passed`);

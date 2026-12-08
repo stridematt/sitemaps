@@ -4,7 +4,7 @@ import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, homeFind } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -11198,8 +11198,14 @@ function fhTag(href) {
 export { fhTag };
 function noBotAnalytics(res) {
   if (typeof HTMLRewriter === "undefined" || !res || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  let fh = false, fhJs = false;
   return new HTMLRewriter().on("head", { element(el) { el.prepend(NO_BOT_GA, { html: true }); } })
-    .on('a[href*="fareharbor.com/embeds/book/"]', { element(el) { let h = fhTag((el.getAttribute("href") || "").replace(/&amp;/g, "&")); if (h) h = h.replace(/&/g, "&amp;"); if (h) { el.setAttribute("href", h); const r = (el.getAttribute("rel") || "").split(/\s+/).filter(Boolean); if (!r.includes("sponsored")) el.setAttribute("rel", ["sponsored", ...r].join(" ")); } } })
+    // Dec 8 2026 (Matt: FareHarbor links open in a new tab, tracked as fareharbor_paid_click): every FareHarbor booking link
+    // gets the referral tags, target=_blank, rel sponsored noopener and data-ke-skip (no email pop-up), and a page with one
+    // gets the click tracker (TR_FH_TRACK, once; the trains layer may have added it already)
+    .on('a[href*="fareharbor.com/embeds/book/"]', { element(el) { fh = true; let h = fhTag((el.getAttribute("href") || "").replace(/&amp;/g, "&")); if (h) h = h.replace(/&/g, "&amp;"); if (h) el.setAttribute("href", h); const r = (el.getAttribute("rel") || "").split(/\s+/).filter(Boolean); for (const x of ["sponsored", "noopener"]) if (!r.includes(x)) r.push(x); el.setAttribute("rel", r.join(" ")); el.setAttribute("target", "_blank"); el.setAttribute("data-ke-skip", ""); } })
+    .on('script#rtt-lf-js', { element() { fhJs = true; } })
+    .on("body", { element(el) { el.onEndTag((end) => { if (fh && !fhJs) end.before(TR_FH_TRACK, { html: true }); }); } })
     .transform(res);
 }
 var index_default = {
