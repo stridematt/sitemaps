@@ -120,6 +120,24 @@ const page = (w, touch) => {
   const m = o.match(/<script id="rtt-mxs-js">([\s\S]*?)<\/script>/); assert.doesNotThrow(() => new Function(m[1]), "the sticky script parses");
   assert.equal(TR.trMuseumXmas(page, "/museums/no-such-museum", T), null);
   for (const [p, v] of Object.entries(MUSEUM_XMAS)) { assert.ok(v.titles.some((x) => x.replace("{year}", "2026").length <= 60), p); assert.ok(!/[\u2013\u2014!]|magical/i.test([...v.titles, v.h1, v.lead].join(" ")), p + " copy rules"); for (const id of v.rides) assert.ok(D.trains.some((t) => t.id === id), id); }
+  // Dec 8 2026: the title H1 by its class even when another H1 comes first; Christmas questions on the end of the FAQ
+  // (page and FAQPage), and Event schema when the page has none
+  { const faq = `<h2 id="faq">Leadville: <em>2 questions riders ask</em></h2><div class="rtt-post__faq"><details id="faq-1"><summary>A?</summary><p>a</p></details><details id="faq-2"><summary>B?</summary><p>b</p></details></div>`;
+    const ld = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: "A?" }, { "@type": "Question", name: "B?" }] }] })}</script>`;
+    const p2 = page.replace("<body>", '<body><h1 class="other">Menu</h1>').replace("</head>", ld + "</head>").replace("</body>", `<nav><a href="#faq">2 questions riders ask</a></nav>${faq}</body>`);
+    const o2 = TR.trMuseumXmas(p2, path, T);
+    assert.match(o2, /<h1 class="other">Menu<\/h1>/, "another H1 left alone");
+    assert.match(o2, /<h1 class="entry-title">Leadville, Colorado &amp; Southern Railroad: Holiday Express \(20\d\d\)<\/h1>/, "the title H1");
+    assert.match(o2, /<details id="faq-2">[\s\S]*?<\/details><details id="faq-3" class="rtt-mx__faq"><summary>What is the Holiday Express schedule at Leadville Railroad for 20\d\d\?/, "schedule question after the last");
+    assert.match(o2, /id="faq-6" class="rtt-mx__faq"><summary>How do I book Holiday Express tickets/, "four questions");
+    assert.match(o2, /<em>6 questions riders ask<\/em>/); assert.match(o2, /href="#faq">6 questions/);
+    const lds = [...o2.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const f = lds.flatMap((x) => x["@graph"] || [x]).find((x) => x["@type"] === "FAQPage"); assert.equal(f.mainEntity.length, 6, "FAQPage has the new questions");
+    const ev = lds.flatMap((x) => x["@graph"] || [x]).find((x) => x["@type"] === "Event"); assert.ok(ev && ev.location["@type"] === "Place" && ev.organizer.name && ev.startDate, "Event schema");
+    assert.ok(!/fareharbor\.com/.test(JSON.stringify(ev)) || /asn=fhdn/.test(JSON.stringify(ev)), "offers book through the referral link");
+    assert.ok(!/[\u2013\u2014!]/.test(o2.match(/class="rtt-mx__faq"[\s\S]*<\/details>/)[0]), "copy rules");
+    const o3 = TR.trMuseumXmas(p2.replace("</head>", '<script type="application/ld+json">{"@type":"Event","name":"x"}</script></head>'), path, T);
+    assert.ok(!o3.includes('id="rtt-mx-ld"'), "a page with its own Event schema keeps it"); }
   TR.trFh.rides = null;
   console.log("ok   museum pages: Christmas title, H1, opener, Book instantly with the ride page, sticky bar, no book sections"); }
 console.log("9 lightframe tests passed");
