@@ -4586,7 +4586,7 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
       // Dec 7 2026 (Columbus, Nashville, Orlando): a landmark whose card says one word ("Wildlights"), carries quotes (ice
       // featuring "Home Alone") or is longer than the city file's name for it ("Holidays at Walt Disney World Resort in Lake Buena
       // Vista") is named as the city file names it
-      return [x.c.id, [lm(x.c.name) && LM.name && (hn.split(" ").length < 2 || hn.length > LM.name.length || /&quot;|["“”]/.test(hn)) ? LM.name : hn, lm(x.c.name), sc(x.c), i, dem(x.c.name)]]; })).values()]
+      return [x.c.id, [lm(x.c.name) && LM.name && (hn.split(" ").length < 2 || hn.length > LM.name.length || /&quot;|["“”]/.test(hn) || /[A-Z]{4,} [A-Z]{4,}/.test(hn)) ? LM.name : hn, lm(x.c.name), sc(x.c), i, dem(x.c.name)]]; })).values()]
       .sort((a, b) => b[1] - a[1] || b[4] - a[4] || b[2] - a[2] || a[3] - b[3]).map((x) => x[0]).filter((t, i, a) => t && a.indexOf(t) === i && t.split(" ").length >= 2 && !mdPlainName(t)).slice(0, 6);   // Dec 7 2026 (Seattle): a hook cut down to one plain word ("Holiday") is no name
     const head = `${nW} Christmas events in ${SN} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}`, tail = `. By ${WP.unit || "area"}, with times, prices and weather.`;
     const and = (ps) => ps.length > 1 ? ps.slice(0, -1).join(", ") + " and " + ps[ps.length - 1] : ps[0];
@@ -9108,7 +9108,7 @@ function guideSeo(html) {
     // Dec 7 2026 (Search Console): then the events people in this city search by name (wk-cities demand), still behind the landmark
     if (S.demand) { const lm = (t) => (S.landmark && S.landmark.re && S.landmark.re.test(t) ? 1 : 0), dm = (t) => (S.demand.test(t) ? 1 : 0); tops = tops.map((t, i) => [t, i]).sort((a, b) => lm(b[0]) - lm(a[0]) || dm(b[0]) - dm(a[0]) || a[1] - b[1]).map((x) => x[0]); }
     // Dec 7 2026 (Columbus, Nashville): a one-word or quoted landmark card is named as the city file names it
-    if (S.landmark && S.landmark.name) tops = tops.map((t) => (S.landmark.re.test(t) && (t.split(" ").length < 2 || t.length > S.landmark.name.replace(/^the /, "").length || /&quot;|["“”]/.test(t)) ? S.landmark.name.replace(/^the /, "") : t));
+    if (S.landmark && S.landmark.name) tops = tops.map((t) => (S.landmark.re.test(t) && (t.split(" ").length < 2 || t.length > S.landmark.name.replace(/^the /, "").length || /&quot;|["“”]/.test(t) || /[A-Z]{4,} [A-Z]{4,}/.test(t)) ? S.landmark.name.replace(/^the /, "") : t));
     tops = tops.slice(0, 6);
     const title = [`${sh} Christmas Events ${yr}: ${n} Things to Do with Kids`, `${sh} Christmas Events ${yr}: ${n} for Kids and Families`, `${sh} Christmas Events ${yr}: ${n} Things to Do`, `${sh} Christmas Events ${yr} for Kids and Families`].find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
     /* Dec 7 2026 (Matt: maximize CTR): named events are what searchers click, so the description takes the best-ranked
