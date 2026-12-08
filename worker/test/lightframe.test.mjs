@@ -98,4 +98,28 @@ const page = (w, touch) => {
   const page = TR.trBuyAssetsX('<html><head></head><body><a href="https://fareharbor.com/embeds/book/x/items/1/?asn=fhdn" data-buy-go="x">b</a><button data-tr-alert="x">s</button></body></html>');
   for (const id of ["rtt-lf-js", "rtt-buy-js", "rtt-so-js"]) { const m = page.match(new RegExp(`<script id="${id}"[^>]*>([\\s\\S]*?)<\\/script>`)); assert.ok(m, id); assert.doesNotThrow(() => new Function(m[1]), id + " parses"); }
   console.log("ok   the served booking scripts parse"); }
-console.log("8 lightframe tests passed");
+// Museum pages of railroads whose Christmas train books instantly (Dec 8 2026): title, H1, opener, the Book instantly
+// card with a button to the ride's page beside it, the sticky bar, and the book sections gone
+{ const TR = await import("../src/trains.js");
+  const { MUSEUM_XMAS } = await import("../src/museum-xmas.js");
+  const D = JSON.parse(readFileSync(new URL("../../tools/trains/trains.json", import.meta.url), "utf8"));
+  TR.trFh.rides = { "co-leadville": { at: Date.now(), fh: 30 } };
+  const T = TR.trIndex(D, null); TR.trState.data = D; TR.trState.ix = T;
+  const path = "/museums/leadville-colorado-and-southern-railroad";
+  const page = `<html><head><title>Old</title><meta name="description" content="old"/></head><body><h1 class="entry-title">Leadville, Colorado &amp; Southern Railroad, Colorado</h1><div class="rtt-post rtt-mu-page"><nav class="rtt-post__toc"><ol><li><a href="#story">Story</a></li><li><a href="#rally">A train book for the drive</a></li></ol></nav><p class="rtt-post__lede">Old lede.</p><style>.rtt-s1{}</style><section class="rtt-s1" id="rtt-look-inside"><h2>Bring Rally along.</h2></section><section class="rtt-mp-sec rtt-mp-rally rtt-rv" aria-labelledby="rally"><h2 id="rally">Bring Rally along</h2></section><section id="story"><h2>Story</h2></section></div></body></html>`;
+  const o = TR.trMuseumXmas(page, path, T);
+  assert.ok(o, "the layer applies");
+  assert.match(o, /<title>Leadville Train Tickets 20\d\d: Holiday Express<\/title>/);
+  assert.match(o, /<h1 class="entry-title">Leadville, Colorado &amp; Southern Railroad: Holiday Express \(20\d\d\)<\/h1>/);
+  assert.ok(o.includes(MUSEUM_XMAS[path].lead.replace(/&/g, "&amp;").replace(/'/g, "&#39;")) || o.includes(MUSEUM_XMAS[path].lead), "the opener");
+  assert.match(o, /<p class="rtt-mx__was">Old lede\.<\/p>/, "the old lede stays as the next paragraph");
+  assert.match(o, /data-buy-go="museum_card"[\s\S]*?<a class="rtt-mx__more" href="\/christmas-train-rides\/colorado\/[^"]+">Holiday Express dates and times/, "Book instantly with the ride page beside it");
+  assert.match(o, /id="rtt-mxs"[\s\S]*data-buy-go="museum_sticky"[\s\S]*Book instantly/, "the sticky bar books the train by name");
+  assert.ok(!o.includes('id="rtt-look-inside"') && !o.includes("rtt-mp-rally") && !o.includes('href="#rally"'), "the book sections are gone");
+  assert.ok(o.includes('id="rtt-lf-js"'), "with the booking overlay");
+  const m = o.match(/<script id="rtt-mxs-js">([\s\S]*?)<\/script>/); assert.doesNotThrow(() => new Function(m[1]), "the sticky script parses");
+  assert.equal(TR.trMuseumXmas(page, "/museums/no-such-museum", T), null);
+  for (const [p, v] of Object.entries(MUSEUM_XMAS)) { assert.ok(v.titles.some((x) => x.replace("{year}", "2026").length <= 60), p); assert.ok(!/[\u2013\u2014!]|magical/i.test([...v.titles, v.h1, v.lead].join(" ")), p + " copy rules"); for (const id of v.rides) assert.ok(D.trains.some((t) => t.id === id), id); }
+  TR.trFh.rides = null;
+  console.log("ok   museum pages: Christmas title, H1, opener, Book instantly with the ride page, sticky bar, no book sections"); }
+console.log("9 lightframe tests passed");

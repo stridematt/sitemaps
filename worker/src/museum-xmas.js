@@ -1,0 +1,292 @@
+// Christmas train layer for the railroad and museum pages whose Christmas train Rally can book instantly
+// (Dec 8 2026, Matt: "find all train museum pages that we have instant book for, use Supermetrics to optimize the
+// SEO title, description and H1, rewrite the opener about their Christmas train, add a mobile friendly Book instantly
+// CTA and a sticky CTA with the train's name, and remove the book sections").
+//
+// One entry per museum page. Used by trMuseumLayer in trains.js:
+//   rides   the ride ids (trains.json) of the museum's Christmas trains, the main one first; the sticky CTA books
+//           the first one that has seats through Rally's FareHarbor link
+//   titles  search titles, {year} filled in; the first that fits 60 characters wins. No ride prices (Nov 2 2026 rule)
+//   h1      the page's heading during the season
+//   lead    the first sentence of the opener and of the search description; dates, the next train and Book
+//           instantly are added from the ride data at request time
+//   why     the Search Console queries behind the wording (28 days to Dec 7 2026, Supermetrics)
+// Words to avoid in copy (AGENTS.md): no dashes, no exclamation marks, never "magical".
+export const MUSEUM_XMAS = {
+  "/museums/adirondack-railroad-utica-new-york": {
+    rides: ["ny-utica"],
+    titles: ["Adirondack Railroad Polar Express {year}: Utica Tickets", "Adirondack Railroad Polar Express {year}"],
+    h1: "Adirondack Railroad: The Polar Express from Utica ({year})",
+    lead: "The Adirondack Railroad's licensed Polar Express leaves Utica's Union Station for a two-hour evening with hot chocolate, the story and Santa on board.",
+    why: "No Search Console data yet for this page; the title names the railroad and the licensed ride people search for." },
+  "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
+    rides: ["oh-sugarcreek"],
+    titles: ["Age of Steam Roundhouse Tickets {year}: Santa Train", "Age of Steam Roundhouse {year}: Santa Train"],
+    h1: "Age of Steam Roundhouse: Santa Comes to the Roundhouse ({year})",
+    lead: "Santa Comes to the Roundhouse: a short caboose ride into the Age of Steam Roundhouse in Sugarcreek to meet Santa among the steam engines.",
+    why: "'age of steam roundhouse tickets' (44 impressions) leads, then the museum's name." },
+  "/museums/arcade-and-attica-railroad-new-york": {
+    rides: ["ny-arcade"],
+    titles: ["Arcade & Attica Railroad {year}: Santa's Wonderland Express", "Arcade Train Ride {year}: Santa's Wonderland Express"],
+    h1: "Arcade & Attica Railroad: Santa's Wonderland Express ({year})",
+    lead: "Santa's Wonderland Express: a heated train from Arcade to a North Pole at Curriers to see Santa and live reindeer, with cookies and cocoa.",
+    why: "1,128 impressions: 'arcade train ride' (230) and 'arcade and attica railroad' (159) lead; 'polar express arcade ny' (57) is the Christmas query, but this is not a licensed Polar Express, so the title names the real ride." },
+  "/museums/arkansas-and-missouri-railroad-springdale": {
+    rides: ["ar-springdale", "ar-vanburen"],
+    titles: ["Arkansas & Missouri Railroad {year}: Holiday Express Train", "A&M Railroad Holiday Express {year}: Springdale"],
+    h1: "Arkansas & Missouri Railroad: Holiday Express Pajama Train ({year})",
+    lead: "The A&M's Holiday Express Pajama Train: an hour of cocoa, cookies, Christmas stories and Santa, from Springdale and from Van Buren.",
+    why: "2,854 impressions: 'arkansas missouri railroad' (619) and 'springdale train ride' (202) lead; 'holiday express train springdale ar' (47) is the top Christmas query." },
+  "/museums/berkshire-scenic-railway-museum-lenox-massachusetts": {
+    rides: ["ma-adams"],
+    titles: ["Berkshire Scenic Railway {year}: Tinseliner Santa Train", "Berkshire Scenic Railway Tinseliner {year}"],
+    h1: "Berkshire Scenic Railway Museum: The Tinseliner ({year})",
+    lead: "The Tinseliner: a 75-minute Santa train from Adams through the Hoosac Valley, with Christmas music and letters to Santa written on board.",
+    why: "'berkshire scenic railway museum' and 'adams ma train ride' lead." },
+  "/museums/black-river-and-western-railroad-flemington-new-jersey": {
+    rides: ["nj-flemington"],
+    titles: ["Black River & Western Railroad {year}: Santa Express", "Flemington Santa Express {year}: Black River & Western"],
+    h1: "Black River & Western Railroad: Santa Express ({year})",
+    lead: "The Black River & Western's Santa Express runs from Flemington to Ringoes and back, with Santa and Mrs. Claus aboard and a golden ticket for every child.",
+    why: "'black river and western railroad' and 'flemington train ride' lead." },
+  "/museums/blue-ridge-scenic-railway-georgia": {
+    rides: ["ga-blueridge"],
+    titles: ["Blue Ridge Scenic Railway Tickets {year}: Holiday Express", "Blue Ridge Scenic Railway {year}: Holiday Express"],
+    h1: "Blue Ridge Scenic Railway: Holiday Express ({year})",
+    lead: "The Holiday Express: a one-hour Christmas train from the Blue Ridge depot with Santa, carols and The Night Before Christmas.",
+    why: "'blue ridge scenic railway tickets' (71) leads, with ticket and price variants." },
+  "/museums/buckingham-branch-railroad-dillwyn-virginia": {
+    rides: ["va-staunton"],
+    titles: ["Buckingham Branch Railroad {year}: Santa Express", "Virginia Scenic Railway Santa Express {year}"],
+    h1: "Buckingham Branch Railroad: The Santa Express ({year})",
+    lead: "The Virginia Scenic Railway's Santa Express on the Buckingham Branch: a holiday train from Staunton with hot chocolate, a cookie, music and Santa.",
+    why: "'buckingham branch railroad excursions' (16) and the railroad's name." },
+  "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
+    rides: ["nj-cape-may-county"],
+    titles: ["Cape May Seashore Lines {year}: Santa Express Tickets", "Cape May Seashore Lines Santa Express {year}"],
+    h1: "Cape May Seashore Lines: Santa Express ({year})",
+    lead: "The Seashore Lines Santa Express: an 85-minute train from Richland or Tuckahoe, with Santa visiting every child on board.",
+    why: "'cape may seashore lines' is the only query so far." },
+  "/museums/colebrookdale-railroad-boyertown-pennsylvania": {
+    rides: ["pa-colebrookdale", "pa-colebrookdale-night"],
+    titles: ["Colebrookdale Railroad Tickets {year}: Boyertown Christmas", "Colebrookdale Railroad {year}: Boyertown Christmas Train"],
+    h1: "Colebrookdale Railroad: Boyertown Christmas Trains ({year})",
+    lead: "Colebrookdale's Christmas trains out of Boyertown: Santa's Polar Bear Express with Santa in every car, and 'Twas the Night Before Christmas on two Friday nights.",
+    why: "'colebrookdale railroad tickets' (228) leads; 'boyertown christmas train' (23), 'christmas train boyertown pa' and 'boyertown santa train' follow." },
+  "/museums/conway-scenic-railroad-north-conway-new-hampshire": {
+    rides: ["nh-conway-day", "nh-conway-evening"],
+    titles: ["Conway Scenic Railroad Tickets {year}: Christmas Trains", "Conway Scenic Railroad {year}: North Conway Christmas"],
+    h1: "Conway Scenic Railroad: Christmas Trains in North Conway ({year})",
+    lead: "Conway Scenic Railroad's Christmas trains: Santa's Holiday Special by day, and Journey to the North Pole by night from North Conway.",
+    why: "'conway scenic railroad tickets' (232) leads, then ticket price variants." },
+  "/museums/cooperstown-and-charlotte-valley-railroad-milford-new-york": {
+    rides: ["ny-milford"],
+    titles: ["Cooperstown & Charlotte Valley Railroad {year}: Santa Train", "Milford NY Santa Claus Express {year}"],
+    h1: "Cooperstown & Charlotte Valley Railroad: Santa Claus Express ({year})",
+    lead: "The Santa Claus Express: a 2.5-hour daytime Santa train from the Milford depot along the upper Susquehanna, with goodies and holiday lights.",
+    why: "'cooperstown and charlotte valley railroad' is the only query so far." },
+  "/museums/coopersville-and-marne-railway-michigan": {
+    rides: ["mi-coopersville"],
+    titles: ["Coopersville Christmas Train {year}: Santa Train Tickets", "Coopersville & Marne Railway Santa Train {year}"],
+    h1: "Coopersville & Marne Railway: Santa Train ({year})",
+    lead: "Coopersville & Marne's Santa Train, west of Grand Rapids: Santa on board with a gift for every child, and elves in every car.",
+    why: "1,019 impressions: 'coopersville train' (344) and 'coopersville train ride' (190) lead; 'coopersville christmas train' (37) and 'christmas train coopersville' (20) are the Christmas queries." },
+  "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado": {
+    rides: ["co-antonito"],
+    titles: ["Cumbres & Toltec Santa Train {year}: Antonito Holiday Express", "Cumbres & Toltec Holiday Express {year}"],
+    h1: "Cumbres & Toltec Scenic Railroad: Santa's Holiday Express ({year})",
+    lead: "Santa's Holiday Express: a round trip from Antonito to Lava and back with Santa on board, hot chocolate, cookies and candy canes.",
+    why: "No Search Console data yet for this page; the title names the railroad and its Santa train." },
+  "/museums/danbury-railway-museum-connecticut": {
+    rides: ["ct-danbury"],
+    titles: ["Danbury Christmas Train {year}: Danbury Railway Museum", "Danbury Santa Train {year}: Danbury Railway Museum"],
+    h1: "Danbury Railway Museum: Santa Trains ({year})",
+    lead: "The Danbury Railway Museum's Santa train: a ride through the lit rail yard, then the first gift of Christmas from Santa and Mrs. Claus.",
+    why: "'danbury railway museum tickets' (47), 'danbury christmas train' (40) and 'danbury santa train' (32) lead." },
+  "/museums/east-broad-top-railroad-rockhill-furnace-pennsylvania": {
+    rides: ["pa-ebt"],
+    titles: ["East Broad Top Railroad Tickets {year}: Christmas Train", "East Broad Top {year}: Christmas in Coal Country"],
+    h1: "East Broad Top Railroad: Christmas in Coal Country ({year})",
+    lead: "Christmas in Coal Country: an hour behind a century-old steam engine in coal-stove-heated cars, with Santa visiting every family.",
+    why: "'east broad top railroad tickets' (65) leads, then the railroad's name and schedule." },
+  "/museums/everett-railroad-hollidaysburg-pennsylvania": {
+    rides: ["pa-hollidaysburg"],
+    titles: ["Everett Railroad {year}: Santa Express from Hollidaysburg", "Everett Railroad Santa Express {year}"],
+    h1: "Everett Railroad: Santa Express ({year})",
+    lead: "The Everett Railroad's Santa Express: a one-hour steam train round trip from Hollidaysburg, near Altoona, with Santa, cocoa and cookies.",
+    why: "No Search Console data yet for this page; the title names the railroad, the ride and the town." },
+  "/museums/florida-railroad-museum-parrish": {
+    rides: ["fl-parrish"],
+    titles: ["Florida Railroad Museum {year}: North Pole Express, Parrish", "Florida Railroad Museum North Pole Express {year}"],
+    h1: "Florida Railroad Museum: North Pole Express ({year})",
+    lead: "The North Pole Express: a 45-minute train from Parrish to the museum's North Pole to see Santa, with cookies, hot chocolate and campfires.",
+    why: "'frrm' and 'florida railroad museum upcoming events' lead; 'polar express train ride sarasota' is the Christmas query (not a licensed Polar Express)." },
+  "/museums/grand-canyon-railway-williams-arizona": {
+    rides: ["az-williams"],
+    titles: ["Grand Canyon Railway Polar Express {year}: Williams, AZ", "Grand Canyon Railway Polar Express {year}"],
+    h1: "Grand Canyon Railway: The Polar Express in Williams ({year})",
+    lead: "Arizona's only licensed Polar Express: an hour-long night train from the Williams depot to the North Pole and back, with cocoa and the story.",
+    why: "'grand canyon railway' and 'grand canyon railroad tickets' lead." },
+  "/museums/granite-state-railway-lincoln-new-hampshire": {
+    rides: ["nh-lincoln-day", "nh-lincoln-evening"],
+    titles: ["Hobo Railroad Tickets {year}: Lincoln NH Christmas Trains", "Hobo Railroad {year}: Lincoln NH Christmas Trains"],
+    h1: "Granite State Railway (Hobo Railroad): Christmas Trains ({year})",
+    lead: "Christmas on the Granite State Railway in Lincoln: the Santa Express by day, and Journey to the North Pole by night.",
+    why: "'hobo railroad tickets' (59), 'hobo railroad reviews' (55) and 'hobo railroad lincoln nh' lead: people still search the old name." },
+  "/museums/heart-of-dixie-railroad-museum-calera-alabama": {
+    rides: ["al-calera-day", "al-calera-npe"],
+    titles: ["Heart of Dixie Railroad Museum {year}: Christmas Train", "Calera Christmas Train {year}: Heart of Dixie Railroad"],
+    h1: "Heart of Dixie Railroad Museum: Christmas Trains in Calera ({year})",
+    lead: "Christmas at the Heart of Dixie Railroad Museum in Calera: Christmas at the Station by day, with a steam run down Candy Cane Lane and Santa at the depot.",
+    why: "562 impressions: 'heart of dixie railroad museum' (141) and 'calera train ride' (94) lead; 'heart of dixie north pole express' is the Christmas query." },
+  "/museums/hesston-steam-museum-la-porte-indiana": {
+    rides: ["in-hesston"],
+    titles: ["Hesston Steam Museum Tickets {year}: Candy Cane Express", "Hesston Steam Museum {year}: Candy Cane Express"],
+    h1: "Hesston Steam Museum: Santa's Candy Cane Express ({year})",
+    lead: "Santa's Candy Cane Express: short steam train rides and a visit with Santa in a real caboose at the Hesston Steam Museum.",
+    why: "'hesston steam museum tickets' (72) leads, then the museum's name and its misspellings." },
+  "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
+    rides: ["in-north-judson"],
+    titles: ["North Judson Santa Train {year}: Hoosier Valley Railroad", "Hoosier Valley Railroad Santa Train {year}"],
+    h1: "Hoosier Valley Railroad Museum: Santa Trains ({year})",
+    lead: "The Hoosier Valley Railroad Museum's Santa Trains: a one-hour ride from the North Judson depot with Santa, family photos and a gift.",
+    why: "'north judson train ride' (54) leads; 'north judson christmas train ride' and 'north judson santa train' are the Christmas queries." },
+  "/museums/kentucky-railway-museum-new-haven": {
+    rides: ["ky-new-haven-brunch-with-santa", "ky-new-haven-day", "ky-new-haven-evening"],
+    titles: ["Kentucky Railway Museum Tickets {year}: Santa Trains", "Kentucky Railway Museum {year}: Brunch with Santa"],
+    h1: "Kentucky Railway Museum: Christmas Trains in New Haven ({year})",
+    lead: "Christmas at the Kentucky Railway Museum in New Haven: Brunch with Santa, a short train to Gethsemane for brunch with Santa, plus its Santa trains.",
+    why: "'kentucky railway museum tickets' and 'new haven train ride' lead." },
+  "/museums/leadville-colorado-and-southern-railroad": {
+    rides: ["co-leadville"],
+    titles: ["Leadville Train Tickets {year}: Holiday Express", "Leadville Railroad Holiday Express {year}"],
+    h1: "Leadville, Colorado & Southern Railroad: Holiday Express ({year})",
+    lead: "The Holiday Express: a two-hour Christmas train round trip from Leadville into the snowy Colorado Rockies, in heated lounge and coach cars.",
+    why: "'leadville train tickets' (51) and 'leadville railroad tickets' (41) lead." },
+  "/museums/lebanon-mason-monroe-railroad-ohio": {
+    rides: ["oh-lebanon"],
+    titles: ["North Pole Express Lebanon Ohio {year}: LM&M Railroad", "Lebanon Ohio Christmas Train {year}: North Pole Express"],
+    h1: "Lebanon Mason Monroe Railroad: North Pole Express ({year})",
+    lead: "The North Pole Express: a 75-minute Christmas train from downtown Lebanon, Ohio, with Santa and his elves aboard and a souvenir bell for every child.",
+    why: "'north pole express lebanon ohio' (87), 'the north pole express lebanon ohio' (33) and 'christmas train lebanon ohio' (22) lead." },
+  "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania": {
+    rides: ["pa-muddycreekforks"],
+    titles: ["Ma & Pa Railroad {year}: Christmas City Express", "Muddy Creek Forks Christmas Train {year}"],
+    h1: "Ma & Pa Railroad Heritage Village: Christmas City Express ({year})",
+    lead: "The Christmas City Express at Muddy Creek Forks: a Christmas story, a motorcar ride and a visit with Santa, with hot chocolate and cookies.",
+    why: "'ma and pa railroad' (33) and 'muddy creek train rides' lead." },
+  "/museums/minnesota-transportation-museum-st-paul": {
+    rides: ["mn-st-paul"],
+    titles: ["Minnesota Transportation Museum {year}: Santa's Train Shop", "Jackson Street Roundhouse {year}: Santa's Train Shop"],
+    h1: "Minnesota Transportation Museum: Santa's Train Shop ({year})",
+    lead: "Santa's Train Shop at the Jackson Street Roundhouse in St. Paul: Christmas caboose rides, Santa on the North Pole Mail Train, crafts and a Lego village.",
+    why: "'minnesota transportation museum' (142) and 'jackson street roundhouse' (52) lead." },
+  "/museums/my-old-kentucky-dinner-train-bardstown": {
+    rides: ["ky-bardstown"],
+    titles: ["Bardstown Dinner Train {year}: North Pole Express", "My Old Kentucky Dinner Train {year}: North Pole Express"],
+    h1: "My Old Kentucky Dinner Train: North Pole Express ({year})",
+    lead: "The North Pole Express on My Old Kentucky Dinner Train in Bardstown: a three-course meal at your table, with Santa visiting every car.",
+    why: "'bardstown dinner train' (65) and 'my old kentucky dinner train prices' (61) lead; 'bardstown christmas train ride' and 'bardstown christmas train' are the Christmas queries." },
+  "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
+    rides: ["pa-newfreedom"],
+    titles: ["New Freedom Train Ride {year}: Santa Express", "Northern Central Railway Santa Express {year}"],
+    h1: "Northern Central Railway of York: Santa Express ({year})",
+    lead: "The Santa Express: a one-hour, 10-mile round trip from New Freedom to Glen Rock, with Kris Kringle walking the train.",
+    why: "'new freedom train ride' (81) leads; 'new freedom santa train' is the Christmas query." },
+  "/museums/oregon-coast-scenic-railroad-garibaldi": {
+    rides: ["or-garibaldi"],
+    titles: ["Oregon Coast Scenic Railroad {year}: Candy Cane Express", "Tillamook Christmas Train {year}: Candy Cane Express"],
+    h1: "Oregon Coast Scenic Railroad: Candy Cane Express ({year})",
+    lead: "The Candy Cane Express: a one-hour steam Christmas train from Garibaldi to Rockaway Beach and back along Tillamook Bay, with cocoa and cookies.",
+    why: "'rockaway beach train depot', 'tillamook train ride' and the Garibaldi station lead; 'tillamook christmas train' is the Christmas query." },
+  "/museums/oregon-rail-heritage-center-portland": {
+    rides: ["or-portland"],
+    titles: ["Oregon Rail Heritage Center Tickets {year}: Holiday Express", "Portland Holiday Express {year}: Oregon Rail Heritage"],
+    h1: "Oregon Rail Heritage Center: Holiday Express ({year})",
+    lead: "Portland's Holiday Express: a 45-minute steam train ride along the Willamette River with Santa aboard, running since 2005.",
+    why: "'oregon rail heritage center tickets' (91) leads, then 'train museum portland'." },
+  "/museums/pennsylvania-trolley-museum-washington": {
+    rides: ["pa-trolley"],
+    titles: ["Pennsylvania Trolley Museum Tickets {year}: Santa Trolley", "Pennsylvania Trolley Museum {year}: Santa Trolley"],
+    h1: "Pennsylvania Trolley Museum: Santa Trolley ({year})",
+    lead: "The Santa Trolley: an antique streetcar ride with Santa near Pittsburgh, with carols and a family photo.",
+    why: "'pennsylvania trolley museum tickets' (41) leads, then hours and events." },
+  "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
+    rides: ["wv-romney"],
+    titles: ["Potomac Eagle Scenic Railroad {year}: North Pole Express", "Romney Christmas Train {year}: North Pole Express"],
+    h1: "Potomac Eagle Scenic Railroad: North Pole Express ({year})",
+    lead: "The North Pole Express: a 75-minute Potomac Eagle train from Romney to the North Pole, where Santa boards, with milk and cookies.",
+    why: "'potomac eagle scenic railroad' (57) leads; 'romney christmas train' is the Christmas query." },
+  "/museums/river-fox-train-west-sacramento-california": {
+    rides: ["ca-wsac"],
+    titles: ["Sacramento RiverTrain Tickets {year}: Christmas Train", "River Fox Train {year}: West Sacramento Christmas Train"],
+    h1: "River Fox Train: Christmas Train in West Sacramento ({year})",
+    lead: "The River Fox Train's Christmas train from West Sacramento: elves in every car, songs, letters to Santa and hot cocoa.",
+    why: "'sacramento rivertrain tickets' (279) leads: people still search the old name." },
+  "/museums/roaring-camp-railroads-felton-california": {
+    rides: ["ca-santacruz"],
+    titles: ["Roaring Camp Railroads {year}: Holiday Lights Train", "Santa Cruz Holiday Lights Train {year}: Roaring Camp"],
+    h1: "Roaring Camp Railroads: Santa Cruz Holiday Lights Train ({year})",
+    lead: "The Holiday Lights Train: a 60-minute round trip from the Santa Cruz Beach Boardwalk on cars strung with thousands of lights, with Santa.",
+    why: "Route, ride length and ticket questions and 'roaring camp railroads felton ca' lead." },
+  "/museums/rockhill-trolley-museum-rockhill-furnace-pennsylvania": {
+    rides: ["pa-rockhill-santas-trolley"],
+    titles: ["Rockhill Trolley Museum {year}: Santa's Trolley", "Rockhill Trolley Museum Santa's Trolley {year}"],
+    h1: "Rockhill Trolley Museum: Santa's Trolley ({year})",
+    lead: "Santa's Trolley: a heated antique trolley out to Blacklog Narrows, and Santa greets every child on board.",
+    why: "'rockhill trolley museum' (84) leads." },
+  "/museums/sam-shortline-excursion-train-cordele-georgia": {
+    rides: ["ga-cordele"],
+    titles: ["SAM Shortline Cordele Train Ride {year}: Holiday Train", "SAM Shortline {year}: Cordele Holiday Train"],
+    h1: "SAM Shortline: Cordele Holiday Train ({year})",
+    lead: "The Cordele Holiday Train: a one-hour SAM Shortline ride from downtown Cordele, with Santa and a gift for every passenger.",
+    why: "'cordele ga train ride' (19) and 'sam shortline' lead." },
+  "/museums/saratoga-corinth-and-hudson-railway-new-york": {
+    rides: ["ny-corinth"],
+    titles: ["Candy Cane Express Saratoga {year}: Corinth Santa Train", "Candy Cane Express {year}: Saratoga Corinth & Hudson"],
+    h1: "Saratoga Corinth & Hudson Railway: Candy Cane Express ({year})",
+    lead: "The Candy Cane Express: a 60-minute Santa train from Corinth through the Southern Adirondacks, with cookies, hot chocolate and candy canes.",
+    why: "915 impressions: 'candy cane express' (431), 'candy cane express saratoga' (163) and 'candy cane express corinth' (65) lead." },
+  "/museums/sky-railway-santa-fe-new-mexico": {
+    rides: ["nm-lamy"],
+    titles: ["Pablo's Holiday Express {year}: Santa Fe Christmas Train", "Sky Railway {year}: Pablo's Holiday Express"],
+    h1: "Sky Railway: Pablo's Holiday Express ({year})",
+    lead: "Pablo's Holiday Express: hot cocoa and a story with Mrs. Claus at the Lamy Depot, then a holiday train ride with Santa.",
+    why: "'pablo's holiday express' (30), 'santa fe christmas train' (13) and 'christmas train santa fe' lead." },
+  "/museums/south-carolina-railroad-museum-winnsboro": {
+    rides: ["sc-winnsboro-day", "sc-winnsboro-twilight"],
+    titles: ["South Carolina Railroad Museum {year}: Santa Trains", "Winnsboro Train Ride {year}: Santa's North Pole Express"],
+    h1: "South Carolina Railroad Museum: Santa Trains in Winnsboro ({year})",
+    lead: "Santa trains at the South Carolina Railroad Museum in Winnsboro: Santa's North Pole Express by day, and the Twilight Express on December evenings.",
+    why: "'south carolina railroad museum' (78) and 'winnsboro train ride' (74) lead. The rides were mapped to the cotton museum page by mistake; fixed in museum_fix.json." },
+  "/museums/sugar-express-clewiston-florida": {
+    rides: ["fl-clewiston", "fl-sebring-santa-express"],
+    titles: ["Sugar Express Clewiston {year}: Santa Express Tickets", "Sugar Express Santa Express {year}: Clewiston"],
+    h1: "Sugar Express: Santa Express in Clewiston and Sebring ({year})",
+    lead: "The Sugar Express Santa Express: a two-hour train through Florida's sugarcane fields from Clewiston, and new this year from Sebring.",
+    why: "'sugar express tickets' variants, 'sugar express clewiston' and 'clewiston christmas train' lead." },
+  "/museums/tennessee-valley-railroad-museum-chattanooga": {
+    rides: ["tn-chattanooga", "tn-chattanooga-holiday-lights-train", "tn-chattanooga-christmas-dinner-train", "tn-delano-hiwassee-holiday"],
+    titles: ["Tennessee Valley Railroad Museum {year}: Christmas Trains", "Chattanooga Christmas Train {year}: North Pole Limited"],
+    h1: "Tennessee Valley Railroad Museum: Christmas Trains ({year})",
+    lead: "The Tennessee Valley Railroad Museum's Christmas trains: the North Pole Limited, a Holiday Lights Train, a Christmas dinner train and Santa's Hiwassee Holiday.",
+    why: "'tennessee valley railroad museum tickets' (110) and 'chattanooga choo choo train ride tickets price' lead." },
+  "/museums/walkersville-southern-railroad-and-museum-maryland": {
+    rides: ["md-walkersville", "md-walkersville-christmas-lights-train"],
+    titles: ["Walkersville Santa Train {year}: Walkersville Southern", "Walkersville Southern Railroad {year}: Santa Trains"],
+    h1: "Walkersville Southern Railroad: Santa Trains ({year})",
+    lead: "The Walkersville Southern's Santa Trains: a 70-minute ride near Frederick with Santa and his helpers, plus a new Christmas Lights Train on Friday nights.",
+    why: "'walkersville santa train' (51) and 'santa train walkersville' (21) lead." },
+  "/museums/wilmington-and-western-railroad-delaware": {
+    rides: ["de-santa", "de-lights"],
+    titles: ["Wilmington & Western Railroad {year}: Santa Train Schedule", "Wilmington Santa Train {year}: Wilmington & Western"],
+    h1: "Wilmington & Western Railroad: Santa and Holiday Lights Trains ({year})",
+    lead: "The Wilmington & Western's Christmas trains from Greenbank: the Santa Claus Special by day and the Holiday Lights Express at night.",
+    why: "'wilmington western railroad schedule' (43) and 'schedule today' variants lead; 'wilmington santa train' is the Christmas query." },
+  "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
+    rides: ["oh-mount-perry-santa-train"],
+    titles: ["Zanesville & Western Scenic Railroad {year}: Santa Train", "Zanesville Train Ride {year}: Santa Train"],
+    h1: "Zanesville & Western Scenic Railroad: Santa Train ({year})",
+    lead: "The Santa Train: a 40-minute ride from Mount Perry, Ohio, with Santa and Mrs. Claus, treats and gifts for the kids.",
+    why: "'zanesville train ride' (41) and the railroad's name lead." },
+};
