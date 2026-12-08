@@ -57,6 +57,8 @@ export function commonChecks(assert, base, events, data) {
   const others = Object.values(M.wkCities().cities).filter((x) => x.base !== base);
   const faq = nodes(p).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => q.name + " " + q.acceptedAnswer.text).join(" ");
   for (const o of others) { if (o.short !== C.short) assert.ok(!faq.includes(o.short + " this weekend"), "nothing from " + o.city); if (o.landmark && (!C.landmark || o.landmark.name !== C.landmark.name)) assert.ok(!faq.includes(o.landmark.name), "no " + o.landmark.name); }
+  // Dec 7 2026: the share row's hidden labels stay inside their buttons (they made phones scroll sideways)
+  assert.ok(p.includes(".rtt-wk__shr{position:relative}") && p.includes(".rtt-wk__shb{position:relative}"), "share row contains its hidden labels");
   // Dec 7 2026: the description names the city's headline event when it is on this weekend
   const dsc = ((p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "").replace(/&amp;/g, "&");
   assert.ok(dsc.length <= 160 && !/[\u2013\u2014!]/.test(dsc) && !/\bpresents\b/i.test(dsc), "description: " + dsc);
