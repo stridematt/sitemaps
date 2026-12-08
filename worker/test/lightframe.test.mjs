@@ -202,5 +202,8 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     assert.equal((await TR.trMuseumPhoto("/rtt/img/museum/not-a-photo-800.webp", req, null, {})).status, 404, "only listed photos");
     assert.equal((await TR.trMuseumPhoto("/rtt/img/museum/hoosier-valley-depot-og.webp", req, null, {})).status, 404);
   } finally { globalThis.fetch = realFetch; }
+  // the museum photo route sits under /rtt/img/, so it has to be checked before the event pictures' route
+  { const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8"), i = src.indexOf("du.pathname.startsWith(TR_MPHOTO_PATH)"), j = src.indexOf("du.pathname.startsWith(EXTRA_IMG_PATH)");
+    assert.ok(i > 0 && j > 0 && i < j, "museum photos routed before /rtt/img/"); }
   console.log("ok   museum header with credited R2 photos and breadcrumbs; next-stop box from the Worker"); }
 console.log("9 FareHarbor and museum link tests passed");

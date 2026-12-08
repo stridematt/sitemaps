@@ -11465,10 +11465,10 @@ var index_default = {
       // Dec 7 2026: Christmas Live thumbnails, small WebP kept in R2 (serveLiveThumb). Here, before the rule that hands
       // every address ending in a file extension to Squarespace.
       if (du.pathname.startsWith(LIVE_THUMB) && (request.method === "GET" || request.method === "HEAD")) return await serveLiveThumb(du.pathname, request, ctx, env);
+      // Dec 8 2026: museum photos from the museum's own site, kept in R2 (trains.js trMuseumPhoto); before /rtt/img/, which it sits under
+      if (du.pathname.startsWith(TR_MPHOTO_PATH) && (request.method === "GET" || request.method === "HEAD")) return await trMuseumPhoto(du.pathname, request, ctx, env);
       // Dec 8 2026: pictures for the Worker's own event pages, kept in R2 (extra-events.js)
       if (du.pathname.startsWith(EXTRA_IMG_PATH) && (request.method === "GET" || request.method === "HEAD")) return await serveExtraImg(du.pathname, request, env);
-      // Dec 8 2026: museum photos from the museum's own site, kept in R2 (trains.js trMuseumPhoto)
-      if (du.pathname.startsWith(TR_MPHOTO_PATH) && (request.method === "GET" || request.method === "HEAD")) return await trMuseumPhoto(du.pathname, request, ctx, env);
       // Create Your Christmas: the planner core (src/plan.js)
       if (du.pathname === PLAN_EV_PATH && request.method === "GET") return await planEvJson(du, env, ctx);
       if (du.pathname.startsWith("/rtt/plan/") && (request.method === "GET" || request.method === "HEAD")) return planAsset(du.pathname, request.method) || new Response("Not found", { status: 404 });
