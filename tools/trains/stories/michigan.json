@@ -59,13 +59,13 @@
   "checked": "2026-12-02",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'santa express clinton mi' and 'southern michigan railroad santa express' lead, so the titles say Clinton, Michigan and Santa Express.",
+   "why": "Search Console, 28 days to Dec 7 2026: 100 impressions and no clicks at position 5.4. 'santa express clinton mi' leads, so the title starts with the event's name and Clinton MI.",
    "titles": [
-    "Clinton MI Santa Express Train {year}: {from}",
-    "Clinton MI Santa Express Train {year}",
+    "Santa Express Clinton MI {year}: Santa Train to Santa's Caboose",
+    "Santa Express Clinton MI {year}: Santa Train",
     "Southern Michigan Railroad Santa Express {year}"
    ],
-   "lead": "Clinton's Santa Express: a 15-minute train ride to Santa's Caboose, a visit with Santa, a gift for every child and hot cocoa."
+   "lead": "The Santa Express in Clinton, MI: a Santa train to Santa's Caboose, a gift for every child and hot cocoa."
   },
   "share_pitch": "A short train ride in Clinton, Michigan to Santa's Caboose, with a visit and a gift from Santa for every child and hot cocoa from the elves.",
   "seats": {

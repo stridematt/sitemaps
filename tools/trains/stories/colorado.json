@@ -159,13 +159,13 @@
   "tip": "Arrive 30 to 45 minutes early but not more than an hour: the pre-show starts 30 minutes before showtime, and check-in will not hold you earlier.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'polar express colorado' (280 impressions) and 'polar express golden colorado' lead, with 'polar express denver' close behind, so the titles name Golden and Colorado.",
+   "why": "Search Console, 28 days to Dec 7 2026: 1,334 impressions and a 0.9% CTR at position 8. 'polar express colorado' (285) leads, then 'polar express golden colorado', 'polar express golden' and 'polar express denver', so the title opens with Polar Express Colorado and names Golden and Denver. No price in the title (Nov 2 rule).",
    "titles": [
-    "Polar Express Golden Colorado {year}: {from}",
-    "Polar Express Train Ride Golden, Colorado {year}",
-    "Polar Express Colorado {year}: Golden Railroad Museum"
+    "The Polar Express Colorado {year}: Golden, Near Denver",
+    "Polar Express Colorado {year}: Golden Train Ride Tickets",
+    "Polar Express Golden Colorado {year}"
    ],
-   "lead": "THE POLAR EXPRESS Train Ride at the Colorado Railroad Museum in Golden: a cabaret-style pre-show, then the train to the North Pole."
+   "lead": "The Polar Express in Golden, near Denver: a pre-show at the Colorado Railroad Museum, then the train to the North Pole."
   },
   "share_pitch": "THE POLAR EXPRESS Train Ride at the Colorado Railroad Museum in Golden: a pre-show with the Hot Chocolate song, then the train to the North Pole and a silver bell.",
   "seats": {
@@ -357,10 +357,10 @@
   "book": "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town and the ride's name.",
+   "why": "Search Console, 28 days to Dec 7 2026: no data yet, so the title adds Cumbres & Toltec, the railroad people know.",
    "titles": [
-    "Antonito Santa's Holiday Express {year}: {from}",
-    "Antonito Santa Train {year}: Santa's Holiday Express",
+    "Antonito Santa Train {year}: Cumbres & Toltec Holiday Express",
+    "Antonito Santa's Holiday Express {year}",
     "Cumbres & Toltec Santa Train {year}: Antonito"
    ],
    "lead": "Antonito's Santa train: a round trip to Lava and back with Santa on board, hot chocolate, cookies and candy canes."

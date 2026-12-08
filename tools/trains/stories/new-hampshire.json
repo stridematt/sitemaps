@@ -318,13 +318,13 @@
   "checked": "2026-12-03",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'north conway polar express 2026' leads (73 impressions), then 'journey to the north pole north conway', so the titles say North Conway and North Pole train.",
+   "why": "Search Console, 28 days to Dec 7 2026: 334 impressions, 0.9% CTR at position 8.7. 'north conway polar express 2026' (73) leads, but this is not a licensed Polar Express ride, so the title says North Conway Christmas Train and the real name, Journey to the North Pole.",
    "titles": [
-    "North Conway North Pole Christmas Train {year}: {from}",
-    "Journey to the North Pole North Conway {year}",
-    "North Conway Christmas Train {year}: North Pole"
+    "North Conway Christmas Train {year}: Journey to the North Pole",
+    "North Conway Christmas Train {year}: North Pole Tickets",
+    "Journey to the North Pole North Conway {year}"
    ],
-   "lead": "Journey to the North Pole from North Conway: a 2.5-hour Christmas train trip to Santa's Workshop with treats, elves, The Night Before Christmas and Santa."
+   "lead": "North Conway's Christmas train, Journey to the North Pole: Santa's Workshop, elves, treats and Santa."
   },
   "share_pitch": "A 2.5-hour Christmas train from North Conway, New Hampshire to the North Pole, with treats on board, elves and a reading of The Night Before Christmas in Santa's Workshop, and a gift for every child.",
   "seats": {
@@ -804,13 +804,13 @@
   "checked": "2026-12-03",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'journey to the north pole lincoln nh' leads (76 impressions), with Polar Express searches for Lincoln and New Hampshire behind it.",
+   "why": "Search Console, 28 days to Dec 7 2026: 388 impressions, 1.8% CTR at position 11.3. 'journey to the north pole lincoln nh' (77) leads, so the title starts with it and adds Christmas train tickets.",
    "titles": [
-    "Journey to the North Pole Lincoln NH {year}: {from}",
+    "Journey to the North Pole Lincoln NH {year}: Tickets",
     "Journey to the North Pole Lincoln NH {year}",
     "Lincoln NH North Pole Christmas Train {year}"
    ],
-   "lead": "Journey to the North Pole from Lincoln: a 2.5-hour Christmas train trip to Santa's Workshop with treats, elves, The Night Before Christmas and Santa."
+   "lead": "Journey to the North Pole from Lincoln, NH: a Christmas train to Santa's Workshop with elves, treats and Santa."
   },
   "share_pitch": "A 2.5-hour Christmas train from Lincoln, New Hampshire to the North Pole, with treats on board, elves and a reading of The Night Before Christmas in Santa's Workshop, and a gift for every child.",
   "seats": {

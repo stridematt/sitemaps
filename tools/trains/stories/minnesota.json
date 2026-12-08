@@ -693,13 +693,13 @@
   "checked": "2026-12-02",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: the event's own name ('santa's train shop & caboose rides', 'santas train shop st paul') leads, so the titles keep the name next to St. Paul.",
+   "why": "Search Console, 28 days to Dec 7 2026: 499 impressions, 1.8% CTR at position 7.5. The event's own name leads ('santa's train shop & caboose rides', 'santas train shop st paul'), then 'christmas train mn 2026', so the title uses the full name with St. Paul.",
    "titles": [
-    "Santa's Train Shop St. Paul {year}: Caboose Rides {from}",
+    "Santa's Train Shop & Caboose Rides St. Paul {year}",
     "Santa's Train Shop St. Paul {year}: Caboose Rides",
     "St. Paul Santa Train {year}: Santa's Train Shop"
    ],
-   "lead": "Santa's Train Shop at the Jackson Street Roundhouse in St. Paul: a Christmas caboose ride, Santa on the North Pole Mail Train, crafts and a Lego village."
+   "lead": "Santa's Train Shop & Caboose Rides in St. Paul: a Christmas caboose ride, Santa, crafts and a Lego village."
   },
   "share_pitch": "Santa's Train Shop at St. Paul's Jackson Street Roundhouse: a Christmas caboose ride, photos with Santa on the North Pole Mail Train, crafts, story time and a Lego village.",
   "seats": {
