@@ -985,7 +985,7 @@
    "museum": "/museums/heart-of-dixie-railroad-museum-calera-alabama",
    "lat": 33.12232,
    "lng": -86.74564,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/al-calera-day-v2-1-1280.jpg",
    "museum_address": {
     "name": "Heart of Dixie Railroad Museum",
     "streetAddress": "1919 9th Street",
@@ -1102,6 +1102,27 @@
        "when": "On the grounds",
        "h": "Santa, steam and vendors",
        "p": "Visit Santa for a photo, ride the narrow gauge steam train of the Shelby & Southern down Candy Cane Lane, and browse the vendors and activities, which change each week. All of it is included in the ticket."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Heart of Dixie Railroad Museum",
+     "credit_url": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
+     "social": "al-calera-day-v2-social",
+     "photos": [
+      {
+       "file": "al-calera-day-v2-1",
+       "w": 1280,
+       "h": 854,
+       "alt": "Inside a vintage coach beside locomotive number 1062",
+       "cap": "Inside a Calera & Shelby coach, with engine 1062 alongside."
+      },
+      {
+       "file": "al-calera-day-v2-2",
+       "w": 1280,
+       "h": 674,
+       "alt": "A smiling Calera & Shelby crew member in a vest at the Calera depot",
+       "cap": "A Calera & Shelby Railroad crew member at the depot."
       }
      ]
     }
@@ -12762,9 +12783,9 @@
    "length": "A short ride in the museum's railyard",
    "minutes": null,
    "included": "A train ride with Santa at the museum",
-   "price": "To be announced",
-   "price_low": null,
-   "price_high": null,
+   "price": "$31.80 for adults and children 2 to 17; under 2 free",
+   "price_low": 31.8,
+   "price_high": 31.8,
    "free": false,
    "tickets": "Tickets on sale soon",
    "sold_out": false,
@@ -12999,7 +13020,27 @@
     "Danbury",
     4,
     0
-   ]
+   ],
+   "tiers": [
+    [
+     "Adult (18+)",
+     31.8,
+     ""
+    ],
+    [
+     "Child (2-17)",
+     31.8,
+     ""
+    ],
+    [
+     "Toddler (under 2)",
+     0.0,
+     ""
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
+   "status_checked": "2026-12-07"
   },
   {
    "about": [
@@ -36803,7 +36844,7 @@
    "museum": "/museums/granite-state-railway-lincoln-new-hampshire",
    "lat": 44.06047,
    "lng": -71.67105,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nh-lincoln-evening-v2-1-640.jpg",
    "museum_address": {
     "name": "Granite State Railway (Hobo Railroad)",
     "streetAddress": "64 Railroad Street",
@@ -37165,6 +37206,29 @@
        "when": "The ride back",
        "h": "A gift for every child",
        "p": "On the return trip each child gets a special gift; in First Class and the higher classes they also get a Journey coloring book. The event raises money for the Believe in Books Literacy Foundation."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Journey to the North Pole",
+     "credit_url": "https://www.journeytothenorthpole.org/",
+     "social": "nh-lincoln-evening-v2-social",
+     "photos": [
+      {
+       "file": "nh-lincoln-evening-v2-1",
+       "w": 640,
+       "h": 471,
+       "alt": "Two elves in red coats and Santa hats holding glowing lanterns on the train at night",
+       "cap": "Elves light the way on the Journey to the North Pole.",
+       "max": 640
+      },
+      {
+       "file": "nh-lincoln-evening-v2-2",
+       "w": 640,
+       "h": 472,
+       "alt": "A vintage coach with rows of brown leather seats and wood trim",
+       "cap": "One of the coaches that leaves Lincoln for the North Pole.",
+       "max": 640
       }
      ]
     }
@@ -42669,7 +42733,7 @@
    "museum": "/museums/adirondack-railroad-utica-new-york",
    "lat": 44.22982,
    "lng": -74.46185,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-tupper-lake-christmas-train-v2-1-1280.jpg",
    "museum_address": {
     "name": "Adirondack Railroad",
     "streetAddress": "321 Main Street",
@@ -42871,6 +42935,20 @@
        "when": "Back at the station",
        "h": "Hot cocoa",
        "p": "The round trip takes about an hour and a half, and hot cocoa is served when you get back to the station."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Adirondack Railroad",
+     "credit_url": "https://adirondackrr.com/",
+     "social": "ny-tupper-lake-christmas-train-v2-social",
+     "photos": [
+      {
+       "file": "ny-tupper-lake-christmas-train-v2-1",
+       "w": 1280,
+       "h": 727,
+       "alt": "A green and white Adirondack Railroad diesel at the Tupper Lake station",
+       "cap": "The Adirondack Railroad at the Tupper Lake station."
       }
      ]
     }
@@ -52037,7 +52115,7 @@
    "museum": "/museums/wanamaker-kempton-and-southern-railroad-pennsylvania",
    "lat": 40.62884,
    "lng": -75.85558,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-kempton-mrs-claus-bakery-v2-1-640.jpg",
    "museum_address": {
     "name": "Wanamaker",
     "streetAddress": "Kempton & Southern Railroad",
@@ -52169,6 +52247,28 @@
        "when": "Story time",
        "h": "One of Mrs. Claus's favorites",
        "p": "Mrs. Claus reads one of her favorite Christmas stories. The whole evening takes about 40 minutes."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Wanamaker, Kempton & Southern Railroad",
+     "credit_url": "https://kemptontrain.com/",
+     "social": "pa-kempton-mrs-claus-bakery-v2-social",
+     "photos": [
+      {
+       "file": "pa-kempton-mrs-claus-bakery-v2-1",
+       "w": 640,
+       "h": 655,
+       "alt": "Mrs. Claus in a red bonnet holding a smiling toddler",
+       "cap": "Mrs. Claus with one of her youngest guests.",
+       "max": 640
+      },
+      {
+       "file": "pa-kempton-mrs-claus-bakery-v2-2",
+       "w": 1280,
+       "h": 673,
+       "alt": "A red WK&S diesel pulling green vintage coaches past a lawn",
+       "cap": "The Wanamaker, Kempton & Southern train at Kempton."
       }
      ]
     }

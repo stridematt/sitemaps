@@ -887,6 +887,29 @@
      "p": "On the return trip each child gets a special gift; in First Class and the higher classes they also get a Journey coloring book. The event raises money for the Believe in Books Literacy Foundation."
     }
    ]
+  },
+  "media": {
+   "credit": "Journey to the North Pole",
+   "credit_url": "https://www.journeytothenorthpole.org/",
+   "social": "nh-lincoln-evening-v2-social",
+   "photos": [
+    {
+     "file": "nh-lincoln-evening-v2-1",
+     "w": 640,
+     "h": 471,
+     "alt": "Two elves in red coats and Santa hats holding glowing lanterns on the train at night",
+     "cap": "Elves light the way on the Journey to the North Pole.",
+     "max": 640
+    },
+    {
+     "file": "nh-lincoln-evening-v2-2",
+     "w": 640,
+     "h": 472,
+     "alt": "A vintage coach with rows of brown leather seats and wood trim",
+     "cap": "One of the coaches that leaves Lincoln for the North Pole.",
+     "max": 640
+    }
+   ]
   }
  }
 }

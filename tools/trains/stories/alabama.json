@@ -140,6 +140,27 @@
      "p": "Visit Santa for a photo, ride the narrow gauge steam train of the Shelby & Southern down Candy Cane Lane, and browse the vendors and activities, which change each week. All of it is included in the ticket."
     }
    ]
+  },
+  "media": {
+   "credit": "Heart of Dixie Railroad Museum",
+   "credit_url": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
+   "social": "al-calera-day-v2-social",
+   "photos": [
+    {
+     "file": "al-calera-day-v2-1",
+     "w": 1280,
+     "h": 854,
+     "alt": "Inside a vintage coach beside locomotive number 1062",
+     "cap": "Inside a Calera & Shelby coach, with engine 1062 alongside."
+    },
+    {
+     "file": "al-calera-day-v2-2",
+     "w": 1280,
+     "h": 674,
+     "alt": "A smiling Calera & Shelby crew member in a vest at the Calera depot",
+     "cap": "A Calera & Shelby Railroad crew member at the depot."
+    }
+   ]
   }
  },
  "al-huntsville-santa": {
