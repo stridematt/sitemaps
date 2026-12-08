@@ -60,6 +60,8 @@ export function commonChecks(assert, base, events, data) {
   // Dec 7 2026: the description names the city's headline event when it is on this weekend
   const dsc = ((p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "").replace(/&amp;/g, "&");
   assert.ok(dsc.length <= 160 && !/[\u2013\u2014!]/.test(dsc) && !/\bpresents\b/i.test(dsc), "description: " + dsc);
+  const named = (dsc.match(/, like (.*)\. By /) || [])[1] || "";
+  for (const n of named.split(/, | and /).filter(Boolean)) assert.ok(n.split(" ").length >= 2, "a real event name in the description, not \"" + n + "\"");
   if (C.landmark && events.some((e) => C.landmark.re.test(e[2]) && (e[3] || []).some((r) => r[0] <= "2026-12-13" && (r[3] || r[0]) >= "2026-12-12"))) assert.ok(C.landmark.re.test(dsc), "the landmark leads the description: " + dsc);
   if (C.landmark) assert.ok(nodes(p).find((x) => x["@type"] === "FAQPage").mainEntity.some((q) => q.name === `Is it worth going to ${C.landmark.name} with kids this weekend?`) || !events.some((e) => C.landmark.re.test(e[2])), "the landmark question when its event is on");
   return p;

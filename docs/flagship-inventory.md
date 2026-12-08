@@ -3,7 +3,7 @@
 Written by `node tools/docs/build_inventory.mjs` from `worker/src/flagship-pages.js`, `worker/src/wk-cities/`,
 `worker/src/bookahead.js` (`BA_ALIAS`) and `tools/offers/cities/`. Do not edit by hand; rerun it in the PR that adds a city.
 
-**112 flagship guides** (EXT_PAGES), **3 moved this-weekend pages**, **2 international language pairs**, **36 cities with a recorded FareHarbor scan**.
+**112 flagship guides** (EXT_PAGES), **6 moved this-weekend pages**, **2 international language pairs**, **39 cities with a recorded FareHarbor scan**.
 
 Columns: the guide path; its this-weekend page (moved pages only, see docs/weekend-page-playbook.md); its other-language guide
 (international pairs, see docs/city-flagship-playbook.md section 14); its FareHarbor scan file (tools/offers/cities/) with offers kept.
@@ -26,11 +26,11 @@ Columns: the guide path; its this-weekend page (moved pages only, see docs/weeke
 | Guide | This weekend | Other language | FareHarbor scan |
 |---|---|---|---|
 | `/new-york-events/new-york-city/best-christmas-activities` | `/new-york-events/new-york-city/best-christmas-activities/this-weekend` (NYC) |  |  |
-| `/california-events/los-angeles/best-christmas-activities` |  |  |  |
+| `/california-events/los-angeles/best-christmas-activities` | `/california-events/los-angeles/best-christmas-activities/this-weekend` (LA) |  | los-angeles.json, 6 kept (2026-12-07: 973 listings, 152 hits) |
 | `/illinois-events/chicago/best-christmas-activities` | `/illinois-events/chicago/best-christmas-activities/this-weekend` (Chicago) |  | chicago.json, 4 kept (2026-12-07: 601 listings, 39 hits) |
 | `/texas-events/houston/best-christmas-activities` | `/texas-events/houston/best-christmas-activities/this-weekend` (Houston) |  | houston.json, 2 kept (2026-12-07: 788 listings, 51 hits) |
-| `/texas-events/san-antonio/best-christmas-activities` |  |  |  |
-| `/texas-events/austin/best-christmas-activities` |  |  |  |
+| `/texas-events/san-antonio/best-christmas-activities` | `/texas-events/san-antonio/best-christmas-activities/this-weekend` (San Antonio) |  | san-antonio.json, 1 kept (2026-12-07: 216 listings, 12 hits) |
+| `/texas-events/austin/best-christmas-activities` | `/texas-events/austin/best-christmas-activities/this-weekend` (Austin) |  | austin.json, 6 kept (2026-12-07: 683 listings, 61 hits) |
 | `/texas-events/dallas/best-christmas-activities` |  |  |  |
 | `/arizona-events/phoenix/best-christmas-activities` |  |  |  |
 | `/pennsylvania-events/philadelphia/best-christmas-activities` |  |  |  |

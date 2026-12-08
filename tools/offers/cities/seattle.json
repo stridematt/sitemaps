@@ -1,0 +1,33 @@
+{
+ "city": "Seattle",
+ "path": "/washington-events/seattle/best-christmas-activities",
+ "cc": "US",
+ "region": "WA",
+ "tz": "America/Los_Angeles",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 47.98, "ne_lng": -121.8, "sw_lat": 47.25, "sw_lng": -122.6 },
+   "listings": 541,
+   "christmas": 42,
+   "note": "First checked our rally-offers database: already live near Seattle were Festive Flavors of Pike Place Market, the Downtown Holiday Donut Walking Tour, Leavenworth Village of Lights (Tours of Seattle) and Leavenworth Christmas Lights Tour (Oktay), Sammamish Animal Sanctuary Christmas Holiday Event, Waterways Holiday Sights Cruise and Christmas Eve Dinner Cruise, Red Barn Farm Sugar Cookie Decorating with Santa and Vaughn's Farm Christmas on the Farm. Marketplace scan (built-in browser, hello@): 541 listings, 42 with holiday or winter words. Added: 1 with open December dates (bookability and price-preview on fareharbor.com).",
+   "left_out": [
+    { "item": "showmeseattle:193054", "name": "Holiday Lights + A Visit with Santa", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "windworkssailing:687295", "name": "Holiday Light Festival (sailing flotilla)", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "seameow:699016", "name": "Purr and Paint ornament night", "why": "adults 18 and over" },
+    { "item": "various", "name": "glassblowing, charters, sailing races, ski, city and waterfall tours", "why": "matched winter, snow, holiday or lights words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "waterwayscruises", "item": 412142, "operator": "Waterways Cruises",
+   "lat": 47.627754, "lng": -122.33317, "kinds": "lights water parade food", "basis": "person", "low": 85,
+   "image": "sEbYpeQdyzhzTsrRi0Sg",
+   "en": { "name": "Holiday Dining Cruise for the Parade of Lights", "place": "Lake Union, Seattle", "price": "$155 adults, $85 kids, 2 and under free",
+     "blurb": "An evening dinner cruise that follows Seattle's holiday Parade of Lights, with seasonal drinks and treats on board and the lit boats all around you.",
+     "duration": "", "ages": "All ages" }
+  }
+ ]
+}
