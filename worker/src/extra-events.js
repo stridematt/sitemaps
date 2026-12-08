@@ -11,7 +11,7 @@ export const EXTRA_EVENTS = [{
   guide: "/new-york-events/new-york-city/best-christmas-activities",
   oldBase: "/christmas-events/new-york-ny",
   slug: "wollman-rink-ice-skating-in-central-park",
-  index: false,   // new page: noindex and out of the sitemap until Matt reviews it (AGENTS.md rule 8); set true to release
+  index: true,    // Dec 8 2026: Matt reviewed it and released it to Google (indexable, in the sitemap)
   id: "ev-new-york-wollman-rink-ice-skating-in-central-park",
   after: "ev-new-york-the-rink-at-rockefeller-center-ice-skating",
   name: "Wollman Rink Ice Skating in Central Park",
