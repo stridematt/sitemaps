@@ -295,5 +295,39 @@
     mo.observe(d.body, { childList: true, subtree: true });
     setTimeout(function () { mo.disconnect(); }, 20000);
   })();
+  // Dec 8 2026 (Matt): "What's on today and this weekend" (details[data-auto-open]) opens by itself, with a short
+  // animation, the first time most of it scrolls into view, so the reader sees today's list without hunting for the
+  // button. Once per page view; never after the reader has opened or closed it themselves; no motion for readers who
+  // ask for less (it still opens).
+  (function () {
+    var boxes = [].slice.call(d.querySelectorAll('details[data-auto-open]')); if (!boxes.length) return;
+    var calm = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    boxes.forEach(function (b) {
+      var s = b.querySelector('summary'); if (s) s.addEventListener('click', function () { b.setAttribute('data-auto-done', ''); });
+    });
+    function open(b) {
+      if (b.open || b.hasAttribute('data-auto-done')) return;
+      b.setAttribute('data-auto-done', '');
+      var body = b.querySelector('.rtt-fold__b');
+      b.classList.add('ex-auto'); b.open = true;
+      if (!calm && body && body.animate) {
+        var h = body.scrollHeight;
+        try { body.animate([{ maxHeight: '0px', opacity: 0, transform: 'translateY(-6px)' }, { maxHeight: h + 'px', opacity: 1, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = function () { body.style.maxHeight = ''; }; } catch (x) {}
+      }
+      setTimeout(function () { b.classList.remove('ex-auto'); }, 1400);
+      try { if (w.gtag) w.gtag('event', 'agenda_auto_open', { page_path: location.pathname }); } catch (x) {}
+    }
+    if (!('IntersectionObserver' in w)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        // wait for a real scroll past it (not the first paint of a page opened halfway down), and for most of it
+        if (!e.isIntersecting || e.intersectionRatio < 0.6) return;
+        var b = e.target; io.unobserve(b);
+        setTimeout(function () { open(b); }, 350);
+      });
+    }, { threshold: [0.6] });
+    var go = function () { boxes.forEach(function (b) { if (!b.open) io.observe(b); }); w.removeEventListener('scroll', go); };
+    w.addEventListener('scroll', go, { passive: true });
+  })();
   d.documentElement.classList.add('ex-on');
 })(window, document);

@@ -48,6 +48,13 @@ t('long blocks fold under their heading; text and structured data stay in the pa
   for (const w of ['With our kids: Santa and trains all day long', 'Use the filters to narrow it down', 'Rockettes through January 4, with plenty more']) assert.ok(txt(out).includes(w));
   assert.equal(foldPage(out), out);
 });
+t('today and this weekend: the bar is marked to open itself when it scrolls into view, once', () => {
+  const p = `<html><body><section class="rtt-ag" id="rtt-ag"><h2>Coming up in Chicago</h2><p class="rtt-ag__sum">22 today.</p><ul class="rtt-ag__list"><li>Holiday lights at the park, 5:30 pm, and many more events today</li></ul></section></body></html>`;
+  const out = foldPage(p);
+  assert.match(out, /<p class="rtt-ag__sum">22 today\.<\/p><details class="rtt-faqbox rtt-fold" data-auto-open><summary><span class="rtt-faqbox__q">What’s on today and this weekend<\/span>/);
+  assert.ok(EX_JS.includes("details[data-auto-open]") && EX_JS.includes("data-auto-done") && EX_JS.includes("prefers-reduced-motion"));
+  assert.ok(EX_CSS.includes(".rtt-fold.ex-auto>summary"));
+});
 t('the towns fold names the page\'s own city', () => {
   const towns = (c) => `<section class="h"><h2 id="near">Christmas events near ${c}</h2><ul><li><a href="/a">Alpha Town</a></li><li><a href="/b">Beta Village</a></li><li><a href="/c">Gamma City</a></li><li><a href="/d">Delta Park</a></li><li><a href="/e">Epsilon Heights</a></li></ul></section>`;
   assert.match(foldPage(towns('Chicago')), /<span class="rtt-faqbox__q">Towns near Chicago<\/span>/);

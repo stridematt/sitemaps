@@ -49,6 +49,11 @@ section.ex-past .ex-n{font-weight:700;color:#6f655d}
 .rtt-fold[open] .rtt-faqbox__go::before{content:"Close"}
 .rtt-fold>.rtt-fold__b{margin-top:14px}
 .rtt-fold>.rtt-fold__b>:first-child{margin-top:0}
+/* Dec 8 2026: the today and this weekend bar opening by itself (explorer.js): the bar glows once while the list slides in */
+.rtt-fold.ex-auto>.rtt-fold__b{overflow:hidden}
+.rtt-fold.ex-auto>summary{animation:ex-auto-glow 1.3s ease-out}
+@keyframes ex-auto-glow{0%{box-shadow:0 0 0 0 rgba(200,60,47,.45)}60%{box-shadow:0 0 0 9px rgba(200,60,47,0)}100%{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.rtt-fold.ex-auto>summary{animation:none}}
 /* inside the top-picks box (#rtt-big), whose own summary styles would make the bar a dark button */
 #rtt-big details.rtt-fold>summary{justify-content:flex-start!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:#2b2622!important;box-shadow:none!important;font:inherit!important}
 #rtt-big details.rtt-fold>summary::after{content:none!important;display:none!important}
