@@ -1701,11 +1701,12 @@ function trMuseumPanel(html, path) {
   const E = trEsc;
   // the timetable: Admission, Plan for and Best ages first, in a strip; Seasonal events as tags
   const KEY = ["Admission", "Plan for", "Best ages"], byL = new Map(rows);
-  const key = KEY.filter((k) => byL.has(k));
+  // a fact longer than a short sentence reads better as a row than squeezed into the strip
+  const key = KEY.filter((k) => byL.has(k) && txt(byL.get(k)).length <= 100);
   const tags = (v) => { const t = txt(v); if (!/,/.test(t) || /;/.test(t)) return v; return `<ul class="rtt-mpx__tags" role="list">${t.split(/,\s*/).map((x) => `<li>${E(x)}</li>`).join("")}</ul>`; };
   const rest = rows.filter(([l]) => !key.includes(l));
   const glance = `<section class="rtt-mpx__tt" aria-labelledby="rtt-mpx-h"><h2 class="rtt-mpx__h" id="rtt-mpx-h">${E(name)} <span>at a glance</span></h2>`
-    + (key.length ? `<dl class="rtt-mpx__key">${key.map((k) => `<div><dt>${E(k)}</dt><dd>${byL.get(k)}</dd></div>`).join("")}</dl>` : "")
+    + (key.length ? `<dl class="rtt-mpx__key rtt-mpx__key--${key.length}">${key.map((k) => `<div><dt>${E(k)}</dt><dd>${byL.get(k)}</dd></div>`).join("")}</dl>` : "")
     + `<dl class="rtt-mpx__rows">${rest.map(([l, v]) => `<div><dt>${E(l)}</dt><dd>${/^seasonal events$/i.test(l) ? tags(v) : v}</dd></div>`).join("")}</dl>`
     + (checked ? `<p class="rtt-mpx__stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${checked}</span></p>` : "")
     + `</section>`;
@@ -1748,7 +1749,7 @@ var TR_MPX_CSS = `<style id="rtt-mpx-css">
 .rtt-mpx__h span{font-style:italic;font-weight:400;color:var(--mute)}
 .rtt-mpx__key{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--rule)}
 .rtt-mpx__key>div{padding:12px 0;border-top:1px solid var(--rule)}.rtt-mpx__key>div:first-child{border-top:0}
-@container (min-width:520px){.rtt-mpx__key{grid-template-columns:repeat(3,minmax(0,1fr))}.rtt-mpx__key>div{padding:14px 16px 14px 0;border-top:0}.rtt-mpx__key>div+div{padding-left:16px;border-left:1px solid var(--rule)}}
+@container (min-width:520px){.rtt-mpx__key{grid-template-columns:repeat(3,minmax(0,1fr))}.rtt-mpx__key--2{grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-mpx__key--1{grid-template-columns:1fr}.rtt-mpx__key>div{padding:14px 16px 14px 0;border-top:0}.rtt-mpx__key>div+div{padding-left:16px;border-left:1px solid var(--rule)}}
 .rtt-post.rtt-post .rtt-mpx__key dt{font:700 13.5px/1.3 "Nunito",sans-serif!important;color:var(--brass)!important;margin-bottom:5px!important}
 .rtt-post.rtt-post .rtt-mpx__key dd{font:600 15.5px/1.45 "Nunito",sans-serif!important;color:var(--ink)!important}
 .rtt-mpx__rows>div{display:grid;grid-template-columns:1fr;gap:3px;padding:12px 0;border-bottom:1px dashed var(--rule)}
