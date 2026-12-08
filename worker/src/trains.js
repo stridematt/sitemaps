@@ -1495,7 +1495,7 @@ function trBookBtn(t0, day, from, cls) {
   const ix = trState && trState.ix, t = t0 && t0.dup_of && ix && ix.byId ? ix.byId.get(t0.dup_of) || t0 : t0;
   if (!t || !t.fhdn || !t.book || t.status === "postponed" || t.status === "cancelled") return "";
   const s = trCmpState(t, day || trLocal(t.tz).day); if (s[2] === "ended" || s[2] === "sold") return "";
-  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-buy-go="${from}" data-ride="${trEsc(t.id)}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
+  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-buy-go="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
 }
 // Dec 7 2026 (Matt: put the trains Rally earns on first): true when a ride gets the Book instantly button, and a stable
 // reorder that moves those rides to the top of a list while keeping the list's own order within each group
@@ -1517,7 +1517,7 @@ function trBuyRow(t, day, k, from) {
   if (!t.fhdn || !t.book || t.status === "postponed" || t.status === "cancelled") return "";
   const s = trCmpState(t, day); if (s[2] === "ended") return "";
   const fp = trFromPrice(t), sold = s[2] === "sold";
-  return `<div class="rtt-buy"><a class="rtt-buy__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-buy-go="${from}" data-ride="${trEsc(t.id)}">${sold ? "Check for returned seats" : fp ? `Get tickets, from ${trMoney(fp)}` : "Get tickets"}<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""} (opens in a new tab)</span></a><a class="rtt-buy__more" href="${trEsc(t.page)}">Dates and seats</a><p class="rtt-buy__aff">Sold by ${trEsc(t.railroad || "the railroad")} through FareHarbor. Rally may earn a commission.</p></div>`;
+  return `<div class="rtt-buy"><a class="rtt-buy__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-buy-go="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}">${sold ? "Check for returned seats" : fp ? `Get tickets, from ${trMoney(fp)}` : "Get tickets"}<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""} (opens in a new tab)</span></a><a class="rtt-buy__more" href="${trEsc(t.page)}">Dates and seats</a><p class="rtt-buy__aff">Sold by ${trEsc(t.railroad || "the railroad")} through FareHarbor. Rally may earn a commission.</p></div>`;
 }
 var TR_BUY_CSS = `<style id="rtt-buy-css">.rtt-buy .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}.rtt-buy a{position:relative}
 .rtt-post .rtt-buy,.rtt-buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0!important;padding:0 18px 16px}
@@ -1533,6 +1533,20 @@ button.rtt-so:hover{background:#0b1220}button.rtt-so:focus-visible{outline:3px s
 .rtt-ride-cta button.rtt-so,.rtt-mt__cta button.rtt-so{min-height:46px;padding:0 20px;font-size:15px;margin:0 10px 10px 0}
 .rtt-hx__rides li>button.rtt-so,.rtt-cx__st li>button.rtt-so{min-height:34px;padding:0 12px;font-size:13px;margin:4px 0 4px auto;white-space:normal}
 @media (max-width:620px){.rtt-ride-cta button.rtt-so,.rtt-mt__cta button.rtt-so,.rtt-buy button.rtt-so{width:100%;white-space:normal}}
+/* Dec 7 2026 (Matt: the button text could not be read in the hub's lists, whose link colour won): the buttons' own
+   colours and sizes win everywhere (three-class selectors), every target is at least 44px tall (WCAG 2.5.5), and on a
+   phone a list's button takes the full width under the ride's name */
+a.rtt-bi.rtt-bi.rtt-bi,a.rtt-bi.rtt-bi.rtt-bi:visited,a.rtt-bi.rtt-bi.rtt-bi:hover{color:#fff!important;background:#c8102e!important;text-decoration:none!important;min-height:44px!important;font-family:"Nunito",sans-serif!important;font-weight:800!important;line-height:1.2!important;border:0!important}
+a.rtt-bi.rtt-bi.rtt-bi:hover{background:#a50d26!important}
+a.rtt-bi.rtt-bi.rtt-bi *,button.rtt-so.rtt-so.rtt-so *{color:inherit!important}
+a.rtt-bi.rtt-bi.rtt-bi svg,button.rtt-so.rtt-so.rtt-so svg{flex:none;width:14px;height:14px}
+button.rtt-so.rtt-so.rtt-so{color:#fff!important;background:#172235!important;min-height:44px!important;font-family:"Nunito",sans-serif!important;font-weight:800!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;border:0!important}
+button.rtt-so.rtt-so.rtt-so:hover{background:#0b1220!important}
+a.rtt-bi.rtt-bi.rtt-bi:focus-visible,button.rtt-so.rtt-so.rtt-so:focus-visible{outline:3px solid #172235!important;outline-offset:3px!important;box-shadow:0 0 0 6px #fff!important}
+.rtt-hx__rides li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-cx__st li>a.rtt-bi.rtt-bi.rtt-bi{font-size:14px!important;padding:0 14px!important}
+.rtt-hx__rides li>button.rtt-so.rtt-so.rtt-so,.rtt-cx__st li>button.rtt-so.rtt-so.rtt-so{font-size:13.5px!important;padding:6px 14px!important}
+@media (max-width:620px){.rtt-hx__rides li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-cx__st li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-hx__rides li>button.rtt-so.rtt-so.rtt-so,.rtt-cx__st li>button.rtt-so.rtt-so.rtt-so{flex:1 1 100%;width:100%;margin:6px 0 4px!important}.rtt-bn__c a.rtt-bi.rtt-bi.rtt-bi{min-height:48px!important}}
+@media (forced-colors:active){a.rtt-bi.rtt-bi.rtt-bi,button.rtt-so.rtt-so.rtt-so{border:2px solid ButtonText!important}}
 a.rtt-bi:hover{background:#a50d26}a.rtt-bi:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
 a.rtt-bi.rtt-bi--lg{min-height:46px;padding:0 20px;font-size:15px!important}
 .rtt-tr__list li[data-bi],.rtt-tr__list li[data-so]{position:relative}.rtt-tr__list li[data-so]>a.rtt-tr__row{padding-bottom:66px!important}.rtt-tr__list li[data-so]>button.rtt-so{position:absolute;left:16px;bottom:14px;margin:0}.rtt-tr__list li[data-bi]>a.rtt-tr__row{border:2px solid #f2c14e!important;background:#fffcf3!important}.rtt-wkr[data-bk],.rtt-pe-ride[data-bk]{border:2px solid #f2c14e!important;background:#fffcf3!important}.rtt-bk__k{display:inline-flex;align-items:center;gap:5px;margin:0 0 6px!important;padding:3px 10px;border-radius:999px;background:#f2c14e;color:#172235!important;font:800 11.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.04em;text-transform:uppercase}.rtt-tr__list li[data-bi]>a.rtt-tr__row{padding-bottom:66px!important}.rtt-tr__list li[data-bi]>a.rtt-bi{position:absolute;left:16px;bottom:14px;margin:0}
@@ -1540,7 +1554,7 @@ a.rtt-bi.rtt-bi--lg{min-height:46px;padding:0 20px;font-size:15px!important}
 .rtt-ride-cta a.rtt-bi,.rtt-mt__cta a.rtt-bi{margin:0 10px 10px 0}
 .rtt-post .rtt-mt__cta a.rtt-bi+a.rtt-mt__go,.rtt-post .rtt-ride-cta a.rtt-bi+a.rtt-ride-cta__go,.rtt-post .rtt-mt__cta button.rtt-so+a.rtt-mt__go,.rtt-post .rtt-ride-cta button.rtt-so+a.rtt-ride-cta__go{background:#fff!important;color:#2b2622!important;border:2px solid #e3d5c3!important;box-shadow:none!important}
 @media (max-width:620px){.rtt-ride-cta a.rtt-bi,.rtt-mt__cta a.rtt-bi{width:100%}}</style>`;
-var TR_BUY_JS = `<script id="rtt-buy-js">(function(){if(window.__rttBuy)return;window.__rttBuy=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy-go]");if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:a.getAttribute("data-ride"),from:a.getAttribute("data-buy-go")})}catch(x){}})})();</script>`;
+var TR_BUY_JS = `<script id="rtt-buy-js">(function(){if(window.__rttBuy)return;window.__rttBuy=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy-go]");if(a&&window.__rttLf&&/fareharbor\\.com\\/embeds\\/book\\//.test(a.href||""))return;if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:a.getAttribute("data-ride"),from:a.getAttribute("data-buy-go")})}catch(x){}})})();</script>`;
 // Dec 7 2026 (Matt: Search Console, 5,737 impressions at 0.7% on the A&M page): a railroad's museum page gets a strip of
 // its Christmas trains with prices, next train and ticket buttons at the top of the post, and during the season a
 // title and description that name the Christmas train with its dates and price (from the ride data)
@@ -2907,7 +2921,7 @@ var TR_LF = `<style id="rtt-lf-css">#rtt-fhm{position:fixed;inset:0;z-index:2147
 var SEL='a[href*="fareharbor.com/embeds/book/"]',started=0,ready=0,pending=null,ride=(document.querySelector("[data-tr-ride]")||{getAttribute:function(){return""}}).getAttribute("data-tr-ride");
 if(!document.querySelector(SEL))return;
 function from(a){return a.getAttribute("data-buy-go")||(a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link")}
-function bko(a,lf){var R=document.querySelector("[data-pk]"),t=R&&R.getAttribute("data-sel-d")?R.getAttribute("data-sel-d")+" "+(R.getAttribute("data-sel-t")||""):"";try{window.rttBk.open({surface:"train",lightframe:lf,placement:from(a),id:a.getAttribute("data-ride")||ride,name:(document.querySelector("h1")||{}).textContent||"",partner:((a.href.match(/fareharbor\\.com\\/embeds\\/book\\/([^/]+)/)||[])[1])||"",slot:t,page_type:"train_ride",kind:"christmas_train"})}catch(x){}}
+function bko(a,lf){var R=document.querySelector("[data-pk]"),t=R&&R.getAttribute("data-sel-d")?R.getAttribute("data-sel-d")+" "+(R.getAttribute("data-sel-t")||""):"";try{window.rttBk.open({surface:"train",lightframe:lf,placement:from(a),id:a.getAttribute("data-ride")||ride,name:a.getAttribute("data-name")||(document.querySelector("h1")||{}).textContent||"",partner:((a.href.match(/fareharbor\\.com\\/embeds\\/book\\/([^/]+)/)||[])[1])||"",slot:t,page_type:"train_ride",kind:"christmas_train"})}catch(x){}}
 // FareHarbor shows its Lightframe only on screens 1100 px and wider when the device has touch; on a touch screen narrower
 // than that (iPads, 761 to 1099 px) it replaces the whole page, so those get our sheet too (Dec 7 audit).
 var touch="ontouchstart"in window||navigator.maxTouchPoints>0,wide=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
@@ -4221,7 +4235,7 @@ function trHubSearchData(html, T) {
   };
   // Dec 7 2026 (Matt: an instant book filter on the hub finder): rides with seats through Rally's FareHarbor link get
   // the "bk" tag and their booking link (a[20]), so the finder can filter to them, list them first and book in place
-  const bkx = (t, x) => { if (!trBk(t)) return x; const tg = String(x[10] || "").split(",").filter(Boolean); if (!tg.includes("bk")) tg.push("bk"); x[10] = tg.join(","); while (x.length < 20) x.push(""); x[20] = t.book; return x; };
+  const bkx = (t, x) => { if (!trBk(t)) return x; const tg = String(x[10] || "").split(",").filter(Boolean); if (!tg.includes("bk")) tg.push("bk"); x[10] = tg.join(","); while (x.length < 20) x.push(""); x[20] = t.book; x[21] = t.id; return x; };
   G.r = G.r.map((r) => { const t = byKey.get(`/blog/${r[11]}#ride-${r[12]}`); const x = r.slice(0, 16); x[13] = ""; if (t) { seen.add(t.id); if (t.dup_of) seen.add(t.dup_of); x[16] = t.dup_of ? (T.byId.get(t.dup_of) || t).page : t.page; if (/POLAR EXPRESS/.test(x[0])) x[0] = x[0].replace(/THE POLAR EXPRESS\u2122?|THE POLAR EXPRESS/g, "The Polar Express"); x.push(...extra(t.dup_of ? T.byId.get(t.dup_of) || t : t)); bkx(t.dup_of ? T.byId.get(t.dup_of) || t : t, x); } return x; });
   for (const t of T.uniq) {
     if (seen.has(t.id) || t.lat == null) continue;
@@ -4320,7 +4334,7 @@ var TR_TS_JS = (z3) => String.raw`
 `;
 function trHubSearchJs(html) {
   const before = html;
-  let out = html.replace("len: a[15] }", "len: a[15], pg: a[16], nx: a[17] || [], stt: a[18] || '', fr: a[19] || '', bk: a[20] || '' }")
+  let out = html.replace("len: a[15] }", "len: a[15], pg: a[16], nx: a[17] || [], stt: a[18] || '', fr: a[19] || '', bk: a[20] || '', rid: a[21] || '' }")
     .replace("var url = '/blog/' + r.slug + '#ride-' + r.key", "var url = r.pg || ('/blog/' + r.slug + '#ride-' + r.key)")
     .replace(/<a class="xm-btn xm-btn--ghost" href="' \+ esc\(r\.tix\) \+ '"[^']*'[^;]*?\(opens in a new tab\)<\/span><\/a>/, "")
     .replace(">Dates and tips<span class=\"rtt-sr\"> for ", ">Dates, times and tickets<span class=\"rtt-sr\"> for ");
@@ -4390,7 +4404,7 @@ var TR_CARD_FN = `function card(r) {
     return '<li class="tc tc--' + st + (t.indexOf('lic') > -1 ? ' tc--lic' : '') + (bk ? ' tc--bk' : '') + ' is-new">' + (bk ? '<p class="tc__bk">Book instantly on Rally Takes the Train</p>' : '') + top +
       '<h3 class="tc__h"><a href="' + url + '">' + esc(r.ev) + '</a></h3><p class="tc__where">' + esc(r.town) + ', ' + esc(r.st) + (r.op ? '<span aria-hidden="true"> &middot; </span>' + esc(r.op) : '') + '</p>' +
       dates + (tg ? '<div class="tc__tags">' + tg + '</div>' : '') +
-      '<div class="tc__foot"><span class="tc__price"><small>Tickets</small>' + esc(price) + '</span>' + (bk ? '<a class="tc__bi rtt-fhlf" href="' + esc(r.bk) + '" target="_blank" rel="sponsored noopener" data-tr-book data-ke-skip data-buy-go="hub_finder" data-ride="' + esc(r.pg.split('/').pop()) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="tc__sr"> for ' + esc(r.ev) + ' in ' + esc(r.town) + '</span></a>' : '<span class="tc__go" aria-hidden="true">Times and tickets<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>') + '</div></li>';
+      '<div class="tc__foot"><span class="tc__price"><small>Tickets</small>' + esc(price) + '</span>' + (bk ? '<a class="tc__bi rtt-fhlf" href="' + esc(r.bk) + '" target="_blank" rel="sponsored noopener" data-tr-book data-ke-skip data-buy-go="hub_finder" data-ride="' + esc(r.rid || '') + '" data-name="' + esc(r.ev + ' (' + r.town + ')') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="tc__sr"> for ' + esc(r.ev) + ' in ' + esc(r.town) + '</span></a>' : '<span class="tc__go" aria-hidden="true">Times and tickets<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>') + '</div></li>';
   }`;
 var TR_CARD_CSS = `<style id="rtt-tr-cards-css">
 .rtt-xm .xm-grid{gap:18px!important}
@@ -4415,8 +4429,8 @@ var TR_CARD_CSS = `<style id="rtt-tr-cards-css">
 .rtt-xm .tc__h a::after{content:"";position:absolute;inset:0;border-radius:22px;z-index:1}
 .rtt-xm .tc.tc--bk{border:2px solid #f2c14e;background:#fffcf3}
 .rtt-xm .tc__bk{align-self:flex-start;margin:-4px 0 0!important;padding:3px 10px;border-radius:999px;background:#f2c14e;color:#172235!important;font:800 11px/1.3 "Nunito",sans-serif!important;letter-spacing:.04em;text-transform:uppercase}
-.rtt-xm a.tc__bi{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 15px/1.2 "Nunito",sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(200,16,46,.22)}
-.rtt-xm a.tc__bi:hover{background:#a50d26}.rtt-xm a.tc__bi:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
+.rtt-xm a.tc__bi.tc__bi{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;background:#c8102e!important;color:#fff!important;border:0!important;text-decoration:none!important;font:800 15px/1.2 "Nunito",sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(200,16,46,.22)}
+.rtt-xm a.tc__bi.tc__bi:hover{background:#a50d26!important}.rtt-xm a.tc__bi.tc__bi:focus-visible{outline:3px solid #172235;outline-offset:3px;box-shadow:0 0 0 6px #fff}.rtt-xm a.tc__bi.tc__bi *{color:inherit!important}@media (max-width:520px){.rtt-xm .tc__foot{flex-wrap:wrap;gap:10px}.rtt-xm a.tc__bi.tc__bi{flex:1 1 100%;justify-content:center;min-height:48px}}
 .rtt-xm a.tc__bi svg{width:14px;height:14px;fill:currentColor}
 .rtt-xm .tc__sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
 .rtt-xm .tc__h a:focus-visible{outline:none}.rtt-xm .tc__h a:focus-visible::after{outline:3px solid #ee7b6c;outline-offset:2px}
