@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T06:24Z",
+ "generated": "2026-12-08T09:22Z",
  "season": 2026,
  "total": {
   "trains": 267,
@@ -17878,10 +17878,18 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
+   "museum": "/museums/georgia-state-railroad-museum-savannah",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
+   "museum_address": {
+    "name": "Georgia State Railroad Museum",
+    "streetAddress": "655 Louisville Road",
+    "addressLocality": "Savannah",
+    "addressRegion": "GA",
+    "postalCode": "31401",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -24660,18 +24668,10 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-union-passenger-terminal-louisiana",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
-   "museum_address": {
-    "name": "New Orleans Union Passenger Terminal",
-    "streetAddress": "1001 Loyola Avenue",
-    "addressLocality": "New Orleans",
-    "addressRegion": "LA",
-    "postalCode": "70113",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -26989,7 +26989,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Western Maryland Scenic Railroad",
    "event": "/christmas-events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md",
-   "museum": "/museums/western-maryland-scenic-railroad-cumberland",
+   "museum": "/museums/western-maryland-railway-historical-society-museum-union-bridge",
    "lat": 39.65131,
    "lng": -78.75796,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md-christmas-nov-21-to-dec-24-2026-16x9.jpg",
@@ -26998,11 +26998,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Western Maryland Scenic Railroad",
-    "streetAddress": "13 Canal Street",
-    "addressLocality": "Cumberland",
+    "name": "Western Maryland Railway Historical Society Museum",
+    "streetAddress": "41 North Main Street",
+    "addressLocality": "Union Bridge",
     "addressRegion": "MD",
-    "postalCode": "21502",
+    "postalCode": "21791",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -30619,13 +30619,13 @@
    "museum_verified": true,
    "name": "Christmas City Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -30855,13 +30855,13 @@
    "museum_verified": true,
    "name": "Christmas Tree Train at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -31004,13 +31004,13 @@
    "museum_verified": true,
    "name": "Julebyen Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -33480,7 +33480,7 @@
    "museum_verified": false,
    "name": "Monett Holiday Express at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": null,
+   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
    "lat": 36.92147,
    "lng": -93.92711,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mo-monett-v2-1-1280.jpg",
@@ -33765,18 +33765,10 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+   "museum": null,
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
-   "museum_address": {
-    "name": "Belton",
-    "streetAddress": "Grandview & Kansas City Railroad",
-    "addressLocality": "Belton",
-    "addressRegion": "MO",
-    "postalCode": "64012",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -41790,16 +41782,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
+   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "Buffalo Transportation Pierce-Arrow Museum",
-    "streetAddress": "263 Michigan Avenue at 201 Seneca",
-    "addressLocality": "Buffalo",
+    "name": "New York Museum of Transportation",
+    "streetAddress": "6393 East River Road",
+    "addressLocality": "West Henrietta",
     "addressRegion": "NY",
-    "postalCode": "14203",
+    "postalCode": "14586",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -50280,7 +50272,7 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/choo-choo-barn-strasburg-pennsylvania",
+   "museum": "/museums/railroad-museum-of-pennsylvania-strasburg",
    "lat": 39.98452,
    "lng": -76.18618,
    "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
@@ -50289,8 +50281,8 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Choo Choo Barn",
-    "streetAddress": "226 Gap Road (Route 741 East)",
+    "name": "Railroad Museum of Pennsylvania",
+    "streetAddress": "300 Gap Road (PA Route 741)",
     "addressLocality": "Strasburg",
     "addressRegion": "PA",
     "postalCode": "17579",
@@ -56940,11 +56932,11 @@
    "lng": -81.09138,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-day-v2-1-1280.jpg",
    "museum_address": {
-    "name": "South Carolina Cotton Museum",
-    "streetAddress": "121 W Cedar Lane",
-    "addressLocality": "Bishopville",
+    "name": "South Carolina Railroad Museum",
+    "streetAddress": "110 Industrial Park Road",
+    "addressLocality": "Winnsboro",
     "addressRegion": "SC",
-    "postalCode": "29010",
+    "postalCode": "29180",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -57299,11 +57291,11 @@
    "lng": -81.09138,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-twilight-v2-2-1280.jpg",
    "museum_address": {
-    "name": "South Carolina Cotton Museum",
-    "streetAddress": "121 W Cedar Lane",
-    "addressLocality": "Bishopville",
+    "name": "South Carolina Railroad Museum",
+    "streetAddress": "110 Industrial Park Road",
+    "addressLocality": "Winnsboro",
     "addressRegion": "SC",
-    "postalCode": "29010",
+    "postalCode": "29180",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -62592,12 +62584,12 @@
    "museum_verified": false,
    "name": "The Santa Express at Virginia Scenic Railway (Buckingham Branch Railroad)",
    "event": null,
-   "museum": "/museums/buckingham-branch-railroad-dillwyn-virginia",
+   "museum": "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
    "lat": 38.15798,
    "lng": -79.06188,
    "image": null,
    "museum_address": {
-    "name": "Buckingham Branch Railroad",
+    "name": "Buckingham Branch Railroad Excursions (Buckingham Division)",
     "streetAddress": "1063 Main Street",
     "addressLocality": "Dillwyn",
     "addressRegion": "VA",
@@ -62871,12 +62863,12 @@
    "museum_verified": false,
    "name": "The Santa Express at Virginia Scenic Railway (Buckingham Branch Railroad)",
    "event": null,
-   "museum": "/museums/buckingham-branch-railroad-dillwyn-virginia",
+   "museum": "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
    "lat": 38.01662,
    "lng": -77.99974,
    "image": null,
    "museum_address": {
-    "name": "Buckingham Branch Railroad",
+    "name": "Buckingham Branch Railroad Excursions (Buckingham Division)",
     "streetAddress": "1063 Main Street",
     "addressLocality": "Dillwyn",
     "addressRegion": "VA",
@@ -63100,10 +63092,18 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": "/museums/train-museums-virginia",
+   "museum": "/museums/o-winston-link-museum-roanoke-virginia",
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
+   "museum_address": {
+    "name": "O. Winston Link Museum",
+    "streetAddress": "101 Shenandoah Ave NE",
+    "addressLocality": "Roanoke",
+    "addressRegion": "VA",
+    "postalCode": "24016",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/virginia/vre-santa-trains-northern-virginia",
    "sched": {
@@ -64115,7 +64115,7 @@
    "museum_verified": true,
    "name": "North Pole Limited at Northwest Railway Museum",
    "event": "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
-   "museum": "/museums/inland-northwest-rail-museum-reardan-washington",
+   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
    "lat": 47.48797,
    "lng": -121.76879,
    "image": "https://www.rallytakesthetrain.com/img/events/north-pole-limited-santa-train-north-bend-wa-christmas-nov-28-to-dec-20-2026-16x9.jpg",
@@ -64124,11 +64124,11 @@
    "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
-    "name": "Inland Northwest Rail Museum",
-    "streetAddress": "27300 Sprinkle Rd N",
-    "addressLocality": "Reardan",
+    "name": "Pacific Northwest Railroad Archive",
+    "streetAddress": "425 SW 153rd St",
+    "addressLocality": "Burien",
     "addressRegion": "WA",
-    "postalCode": "99029",
+    "postalCode": "98166",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -64319,16 +64319,16 @@
    "museum_verified": true,
    "name": "Yuletide Express at Northwest Railway Museum",
    "event": null,
-   "museum": "/museums/inland-northwest-rail-museum-reardan-washington",
+   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
    "lat": 47.54324,
    "lng": -121.86865,
    "image": null,
    "museum_address": {
-    "name": "Inland Northwest Rail Museum",
-    "streetAddress": "27300 Sprinkle Rd N",
-    "addressLocality": "Reardan",
+    "name": "Pacific Northwest Railroad Archive",
+    "streetAddress": "425 SW 153rd St",
+    "addressLocality": "Burien",
     "addressRegion": "WA",
-    "postalCode": "99029",
+    "postalCode": "98166",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -66489,7 +66489,7 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
    "lat": null,
    "lng": null,
    "image": null,
@@ -88643,7 +88643,7 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/thronateeska-heritage-center-albany-georgia",
+     "/museums/georgia-state-railroad-museum-savannah",
      "Coastal Heritage Society"
     ]
    ],
@@ -89225,12 +89225,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/new-orleans-union-passenger-terminal-louisiana",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -89367,7 +89362,7 @@
      "B&O Ellicott City Station Museum"
     ],
     [
-     "/museums/western-maryland-scenic-railroad-cumberland",
+     "/museums/western-maryland-railway-historical-society-museum-union-bridge",
      "Western Maryland Scenic Railroad"
     ],
     [
@@ -89637,7 +89632,7 @@
    "museum_guide": "/museums/train-museums-minnesota",
    "museums": [
     [
-     "/museums/lake-superior-railroad-museum-duluth-minnesota",
+     "/museums/north-shore-scenic-railroad-duluth-minnesota",
      "North Shore Scenic Railroad"
     ],
     [
@@ -89812,8 +89807,8 @@
      "St. Louis Iron Mountain & Southern Railway"
     ],
     [
-     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
-     "Union Station Kansas City"
+     "/museums/missouri-pacific-depot-museum-newport-arkansas",
+     "Arkansas & Missouri Railroad"
     ]
    ],
    "museum_count": 9
@@ -90307,7 +90302,7 @@
      "Rochester and Genesee Valley Railroad Museum"
     ],
     [
-     "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
+     "/museums/new-york-museum-of-transportation-west-henrietta",
      "New York Museum of Transportation"
     ],
     [
@@ -90811,7 +90806,7 @@
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/choo-choo-barn-strasburg-pennsylvania",
+     "/museums/railroad-museum-of-pennsylvania-strasburg",
      "Strasburg Rail Road"
     ],
     [
@@ -91389,11 +91384,11 @@
    "museum_guide": "/museums/train-museums-virginia",
    "museums": [
     [
-     "/museums/buckingham-branch-railroad-dillwyn-virginia",
+     "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
      "Virginia Scenic Railway"
     ],
     [
-     "/museums/train-museums-virginia",
+     "/museums/o-winston-link-museum-roanoke-virginia",
      "Virginia Railway Express"
     ]
    ],
@@ -91479,12 +91474,16 @@
      "Mt. Rainier Scenic Railroad"
     ],
     [
-     "/museums/inland-northwest-rail-museum-reardan-washington",
+     "/museums/pacific-northwest-railroad-archive-burien-washington",
      "Northwest Railway Museum"
     ],
     [
      "/museums/chelatchie-prairie-railroad-yacolt-washington",
      "Chelatchie Prairie Railroad"
+    ],
+    [
+     "/museums/inland-northwest-rail-museum-reardan-washington",
+     "Inland Northwest Rail Museum"
     ]
    ],
    "museum_count": 16
@@ -91653,7 +91652,7 @@
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
