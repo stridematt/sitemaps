@@ -61,3 +61,13 @@ On a weekend page, in the console: `dataLayer.filter(x => x[0] === "event").map(
 shows `wk_book`, `booking_open`, `select_item`; after closing, `booking_close`. In GA4, Reports > Realtime shows the
 events within a minute. Tests: `worker/test/wkmove.test.mjs`, `sitesearch.test.mjs`, `lightframe.test.mjs`,
 `offers.test.mjs`.
+
+## Viator (second seller, Dec 7 2026)
+- Code: `worker/src/viator.js`. Affiliate API key is the Worker secret `VIATOR_API_KEY` (never in the repo or chat). PID P00336553.
+- One-time database change: `cd ~/sitemaps && npx wrangler d1 execute rally-offers --remote --file worker/offers/viator.sql` (adds `offers.url` and the `viator` provider row).
+- Every cron run (10 minutes) searches at most one weekend city that has not been searched in 20 hours (San Antonio and Salt Lake City first), for "christmas", "holiday lights" and "santa" over the next 40 days. Only titles that say Christmas or holiday are kept; pub crawls, ghost tours and adults-only tours are left out. Up to 24 tours per city.
+- The regular offers refresh then reads each tour's availability schedule (open days) and its "from" price, like a FareHarbor item.
+- Pages: FareHarbor first. On a weekend page up to two of the six experience cards go to Viator when FareHarbor fills all six; Viator fills any empty places. Search lists Viator after FareHarbor. A Viator card says "Viator", opens viator.com in a new tab (Viator bookings must finish on viator.com), and carries `rel="sponsored nofollow noopener"`.
+- Rules: the link is Viator's productUrl exactly as returned (it carries our pid, mcid and campaign `rally`); `/__rtt/book/` only redirects to `https://www.viator.com/`. We show the title, one photo, the city and the price only. Viator descriptions and reviews are never copied onto our pages or into structured data.
+- GA4: the same `booking_open` and `select_item` events with `lightframe=new_tab` and `partner=viator`, followed by `booking_new_tab` and `booking_close` (method `new_tab`). Commission shows in the Viator partner dashboard, not in GA4.
+- Check: `/__rtt/offers/health` lists the `viator` provider; Worker logs show `viator {"city":...,"found":n}` once per city per day.

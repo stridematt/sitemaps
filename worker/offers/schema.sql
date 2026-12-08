@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS offers (
   price_text TEXT,                     -- as written by us ("$45 adults, $35 kids 12 and under")
   currency TEXT NOT NULL DEFAULT 'USD',
   blurb TEXT,
-  image TEXT,
+  image TEXT,                          -- FareHarbor: a Filestack handle; Viator: a full https photo URL
+  url TEXT,                            -- Viator: the productUrl exactly as the API returned it (offers/viator.sql)
   cta TEXT,                            -- custom button text; default "Get tickets"
   tier TEXT NOT NULL DEFAULT 'auto',   -- reviewed (may be Featured) | auto (plain card only)
   status TEXT NOT NULL DEFAULT 'candidate', -- candidate | live | hidden | gone

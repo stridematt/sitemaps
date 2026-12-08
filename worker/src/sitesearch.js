@@ -142,7 +142,7 @@ export async function offersFor(env, toks, place, kind, day, opt) {
   opt = opt || {};
   const db = env && env.OFFERS_DB; if (!db) return [];
   try {
-    let sql = `SELECT o.id AS id, o.name AS name, o.place AS place, o.price_text AS price, o.image AS img, o.duration AS dur, o.company AS co, o.currency AS cur, o.basis AS bs, a.price_low AS lo, o.lat AS lat, o.lng AS lng, a.next_open AS nx
+    let sql = `SELECT o.id AS id, o.provider AS pv, o.name AS name, o.place AS place, o.price_text AS price, o.image AS img, o.duration AS dur, o.company AS co, o.currency AS cur, o.basis AS bs, a.price_low AS lo, o.lat AS lat, o.lng AS lng, a.next_open AS nx
       FROM offers o JOIN offer_avail a ON a.offer_id = o.id
       WHERE o.status = 'live' AND a.open_days > 0 AND a.next_open >= ?1`
       + (opt.trains ? ` AND (' ' || o.kinds || ' ') LIKE '% train %'` : ` AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'`);
@@ -154,6 +154,8 @@ export async function offersFor(env, toks, place, kind, day, opt) {
     const r = await db.prepare(sql).bind(...b).all();
     let rows = (r.results || []).map((o) => ({ id: o.id, co: o.co || "", lo: o.lo > 0 ? o.lo : 0, cur: o.cur || "USD", u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || (o.lo > 0 ? "From " + money(o.lo, o.cur) + (o.bs === "group" ? " per group" : "") : ""), d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
     if (place && place.lat != null) rows.sort((a, b) => (a.mi ?? 1e9) - (b.mi ?? 1e9));
+    // Dec 7 2026: FareHarbor experiences first (they book in our sheet), Viator tours after (they book on viator.com)
+    rows.sort((a, b) => (/^viator:/.test(a.id) - /^viator:/.test(b.id)));
     // one per seller: several listings from one company are usually the same outing by age group or seat class
     const cos = new Set(opt.skip || []); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c) || cos.has(o.id)) return false; cos.add(c); return true; });
     rows = rows.slice(0, 3); if (opt.keep) return rows;
@@ -543,6 +545,8 @@ function pick(o,e){var href=o.getAttribute('href'),q=input.value.trim();
  picked=true;var tt=o.getAttribute('data-t');if(tt==='live')track('live_header_click',{placement:'search',city:o.getAttribute('data-hub')||''});if(tt==='all')logS('enter');else logS('pick',{url:href,type:tt});
  if(q&&sentQ!==q){sentQ=q;track('search',{search_term:q.slice(0,80),source:'site_search'})}
  if(q)rec(q);
+ if(tt==='book'&&/\/__rtt\/book\/viator%3A/i.test(href)){var vi=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1]),von=o.querySelector('.s-on');track('site_search_book_sheet',{link_url:href,item_name:von?von.textContent:'',offer_id:vi,search_term:String(q||'').slice(0,80)});try{w.rttBk.open({surface:'search',lightframe:'new_tab',placement:'site_search',id:vi,name:von?von.textContent:'',partner:'viator',price:+(o.getAttribute('data-lo')||0),cur:o.getAttribute('data-cur')||'USD',pos:+(o.getAttribute('data-i')||0),city:'',page_type:'search',kind:'christmas_experience'});w.rttBk.newTab()}catch(x){}
+  if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href+(href.indexOf('?')<0?'?':'&')+'from=site_search','_blank','noopener')}return}
  if(tt==='book'&&!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();bookOpen(href+(href.indexOf('?')<0?'?':'&')+'from=site_search',o,q);return}
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
 /* Dec 7 2026 (Matt: the booking window pops up on our page): a partner experience picked in search opens its booking
@@ -634,7 +638,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  if(EV.length&&!EVf.length)ev='<p class="s-nt" role="presentation">Nothing '+(F==='free'?'free ':'')+'listed'+fw+' yet.</p>';
  var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,x.d?dtile(x.d,'',1):box('train'),mark(x.nm,q),[x.d?'Next ride '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d):'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
  var ch='';(j.ch||[]).forEach(function(x){ch+=opt('service',i++,x.u,box('church'),mark(x.nm,q),[x.town,mi(x.mi),(x.t&&x.t.length?x.t.map(tm).filter(Boolean).join(', '):x.n?plural(x.n,'church','churches'):'')].filter(Boolean).join(' \u00b7 '))});
- function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">Partner</span>',' rel="sponsored nofollow"'+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
+ function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">'+(/^viator:/.test(x.id||'')?'Viator':'Partner')+'</span>',(/^viator:/.test(x.id||'')?' target="_blank" rel="sponsored nofollow noopener"':' rel="sponsored nofollow"')+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
  var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
