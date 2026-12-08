@@ -1,6 +1,6 @@
 {
  "today": "2026-12-08",
- "sitemap_urls": 5045,
+ "sitemap_urls": 5352,
  "city_pages": 4737,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
@@ -287,7 +287,12 @@
    29
   ]
  ],
- "uncounted_city_pages": [],
+ "uncounted_city_pages": [
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-20e",
+   6
+  ]
+ ],
  "upcoming_not_listed": [
   [
    "/christmas-events/advent-calendar-on-the-historisches-museum-frankfurt-de",
@@ -433,7 +438,7 @@
   "United States": 5
  },
  "card_without_link": [],
- "past_not_listed": 28,
+ "past_not_listed": 27,
  "other": [
   [
    "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
