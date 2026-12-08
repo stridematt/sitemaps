@@ -1,53 +1,44 @@
-// FareHarbor booking stays on the ride page (Dec 7 2026): Lightframe on wider screens, our own full-screen sheet on
-// phones. Run: node test/lightframe.test.mjs
+// FareHarbor booking links (Dec 8 2026): the Lightframe overlay and phone sheet are gone; every FareHarbor booking link
+// opens FareHarbor in a new tab with the referral tags and sends one GA4 event, fareharbor_paid_click.
+// Run: node test/lightframe.test.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 const src = readFileSync(new URL("../src/trains.js", import.meta.url), "utf8");
-const lf0 = src.slice(src.indexOf("var TR_LF = `") + 13, src.indexOf("`;", src.indexOf("var TR_LF = `")));
-import { BK_TRACK } from "../src/bktrack.js";
+const k0 = src.indexOf("var TR_FH_TRACK = `") + 19, lf0 = src.slice(k0, src.indexOf("`;", k0));
 // evaluated as the template literal it is, so escapes come out as the Worker serves them
-const lf = new Function("BK_TRACK", "return `" + lf0 + "`")(BK_TRACK);
+const lf = new Function("return `" + lf0 + "`")();
 const js = lf.match(/<script id="rtt-lf-js"[^>]*>([\s\S]*?)<\/script>/)[1];
 const HREF = "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd";
-const page = (w, touch) => {
-  const dom = new JSDOM(`<!doctype html><body><div data-tr-ride="ar-vanburen"></div><a id="b" data-tix-go href="${HREF}" target="_blank">Book</a></body>`, { runScripts: "outside-only", url: "https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren" });
-  const win = dom.window, ev = []; if (touch) Object.defineProperty(win.navigator, "maxTouchPoints", { value: 5 }); Object.defineProperty(win, "innerWidth", { value: w }); win.matchMedia = (q) => ({ matches: w >= 761 && /min-width:761px/.test(q) }); win.gtag = (...a) => { ev.push(a); if (a[0] === "get") a[3](a[2] === "client_id" ? "111.222" : "333"); };
+const page = (w) => {
+  const dom = new JSDOM(`<!doctype html><body><h1>Holiday Express</h1><div data-tr-ride="ar-vanburen"></div><a id="b" data-tix-go href="${HREF}">Book</a><a id="c" data-buy-go="hub_finder" data-ride="co-leadville" data-name="Holiday Express at Leadville" href="${HREF}" class="rtt-fhlf">Book instantly</a><a id="o" href="https://example.com/x">Other</a></body>`, { runScripts: "outside-only", url: "https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-express" });
+  const win = dom.window, ev = []; Object.defineProperty(win, "innerWidth", { value: w }); win.gtag = (...a) => ev.push(a);
   win.eval(js); return { win, doc: win.document, ev };
 };
-// phone: the booking opens in a sheet on the page, with the tracking, and closes back to the ride
-{ const { win, doc, ev } = page(390);
-  const a = doc.getElementById("b"), click = new win.MouseEvent("click", { bubbles: true, cancelable: true });
-  a.dispatchEvent(click);
-  assert.ok(click.defaultPrevented, "the link does not leave the page");
-  const sh = doc.getElementById("rtt-fhm"); assert.ok(sh && !sh.hidden);
-  const src = new URL(sh.querySelector("iframe").getAttribute("src"));
-  for (const [k, v] of new URL(HREF).searchParams) assert.equal(src.searchParams.get(k), v, "referral tag " + k + " kept");
-  assert.equal(src.searchParams.get("g4"), "yes"); assert.ok(src.searchParams.get("back").startsWith("https://www.rallytakesthetrain.com/christmas-train-rides/"));
-  assert.equal(src.searchParams.get("ga4t"), "G-XZGK9M350Q,111.222__333;", "GA4 linked like FareHarbor's Lightframe");
-  assert.ok(!sh.querySelector(".rtt-fhm__ld").hidden, "loading state shows until FareHarbor's page is in");
-  assert.ok(doc.querySelector('link[rel="preconnect"][href="https://fareharbor.com"]'));
-  assert.equal(sh.querySelector(".rtt-fhm__nt").getAttribute("href"), HREF);
-  assert.ok(ev.some((e) => e[1] === "train_ticket_click" && e[2].lightframe === "phone_sheet" && e[2].from === "hero" && e[2].ride === "ar-vanburen"));
-  sh.querySelector(".rtt-fhm__x").dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
-  assert.ok(sh.hidden && doc.documentElement.style.overflow === "");
-  console.log("ok   phone: FareHarbor opens in the sheet and closes back to the ride"); }
-// wide screen: no sheet; FareHarbor's Lightframe script is requested
-{ const { doc } = page(1200);
-  assert.ok(!doc.getElementById("rtt-fhm"));
-  assert.ok([...doc.querySelectorAll("script")].some((s) => /fareharbor\.com\/embeds\/api\/v1\//.test(s.src)));
-  console.log("ok   wide: FareHarbor Lightframe"); }
-// tablet (touch, 810 px): FareHarbor's Lightframe would replace the page here, so it gets the sheet, referral tags intact
-{ const { win, doc, ev } = page(810, true);
-  const a = doc.getElementById("b"), click = new win.MouseEvent("click", { bubbles: true, cancelable: true });
-  a.dispatchEvent(click);
-  assert.ok(click.defaultPrevented);
-  const sh = doc.getElementById("rtt-fhm"); assert.ok(sh && !sh.hidden);
-  assert.equal(new URL(sh.querySelector("iframe").getAttribute("src")).searchParams.get("asn-ref"), "rallytakesthetrain-usd");
-  assert.ok(ev.some((e) => e[1] === "train_ticket_click" && e[2].lightframe === "phone_sheet"));
-  console.log("ok   tablet: touch screen under 1100 px gets the sheet"); }
-// wide touch screen (1180 px iPad landscape, touch laptops): FareHarbor's Lightframe
-{ const { doc } = page(1180, true); assert.ok(!doc.getElementById("rtt-fhm")); console.log("ok   wide touch: FareHarbor Lightframe"); }
+for (const w of [390, 810, 1200]) {
+  const { win, doc, ev } = page(w);
+  const a = doc.getElementById("b"), c = doc.getElementById("c"), o = doc.getElementById("o");
+  for (const x of [a, c]) { assert.equal(x.getAttribute("target"), "_blank", "new tab"); assert.match(x.getAttribute("rel"), /noopener/); assert.match(x.getAttribute("rel"), /sponsored/); assert.ok(x.hasAttribute("data-ke-skip"), "no email pop-up"); }
+  assert.equal(o.getAttribute("target"), null, "other links left alone");
+  const click = new win.MouseEvent("click", { bubbles: true, cancelable: true }); a.dispatchEvent(click);
+  assert.ok(!click.defaultPrevented, "the browser opens the link");
+  assert.equal(a.getAttribute("href"), HREF, "referral tags untouched");
+  const e1 = ev.filter((e) => e[1] === "fareharbor_paid_click");
+  assert.equal(e1.length, 1); assert.equal(e1[0][2].from, "hero"); assert.equal(e1[0][2].ride, "ar-vanburen"); assert.equal(e1[0][2].partner, "arkansasandmissourirailroad"); assert.equal(e1[0][2].item_name, "Holiday Express");
+  assert.ok(!ev.some((e) => /train_ticket_click|train_lightframe_open/.test(e[1])), "no old events");
+  assert.ok(!doc.getElementById("rtt-fhm") && ![...doc.querySelectorAll("script")].some((s) => /embeds\/api/.test(s.src)), "no overlay");
+  await new Promise((r) => setTimeout(r, 900));
+  c.dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true }));
+  const e2 = ev.filter((e) => e[1] === "fareharbor_paid_click")[1]; assert.equal(e2[2].from, "hub_finder"); assert.equal(e2[2].ride, "co-leadville"); assert.equal(e2[2].item_name, "Holiday Express at Leadville");
+  // a link added later gets the new tab too
+  const d = doc.createElement("a"); d.href = HREF; doc.body.appendChild(d); await new Promise((r) => setTimeout(r, 20)); assert.equal(d.getAttribute("target"), "_blank");
+}
+console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_click (phone, tablet, desktop)");
+// every page through the Worker: FareHarbor links get the new tab and the tracker once
+{ const { TR_FH_TRACK } = await import("../src/trains.js"); assert.ok(TR_FH_TRACK.includes("fareharbor_paid_click"));
+  const ix = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
+  assert.match(ix, /el\.setAttribute\("target", "_blank"\)/); assert.match(ix, /end\.before\(TR_FH_TRACK/);
+  console.log("ok   the Worker adds the new tab and the tracker to any page with a FareHarbor link"); }
 // every page: a FareHarbor booking link without Rally's referral tags gets them (fhTag in index.js); tagged links and
 // other links are left alone
 { const { fhTag } = await import("../src/index.js");
@@ -68,7 +59,7 @@ const page = (w, touch) => {
   assert.equal(TR.trBookBtn({ ...fh, sold_out: true }, day, "x"), "", "sold out: no button");
   assert.equal(TR.trBookBtn({ ...fh, status: "cancelled" }, day, "x"), "", "cancelled: no button");
   assert.match(TR.trRowX(fh, day), /<li data-tr="[^"]+" data-bi[\s\S]*class="rtt-bi"/);
-  assert.equal(TR.trBuyAssetsX(`<html><head></head><body>${b}</body></html>`).includes('id="rtt-lf-js"'), true, "the overlay script comes with the button");
+  assert.equal(TR.trBuyAssetsX(`<html><head></head><body>${b}</body></html>`).includes('id="rtt-lf-js"'), true, "the click tracker comes with the button");
   const kept = TR.trNoOutboundX(`<main><ul class="rtt-tr__list">${TR.trRowX(fh, day)}</ul><a href="${fh.book_direct || "https://example-railroad.com/tickets"}">railroad</a></main>`, T.list);
   assert.match(kept, /class="rtt-bi"[^>]*href="https:\/\/fareharbor\.com|href="https:\/\/fareharbor\.com[^"]*"[^>]*data-buy-go="list_row"/, "the hub and guide link clean-up keeps the Book instantly link");
   console.log("ok   Book instantly buttons on list pages"); }
@@ -116,7 +107,7 @@ const page = (w, touch) => {
   assert.match(o, /data-buy-go="museum_card"[\s\S]*?<a class="rtt-mx__more" href="\/christmas-train-rides\/colorado\/[^"]+">Holiday Express dates and times/, "Book instantly with the ride page beside it");
   assert.match(o, /id="rtt-mxs"[\s\S]*data-buy-go="museum_sticky"[\s\S]*Book instantly/, "the sticky bar books the train by name");
   assert.ok(!o.includes('id="rtt-look-inside"') && !o.includes("rtt-mp-rally") && !o.includes('href="#rally"'), "the book sections are gone");
-  assert.ok(o.includes('id="rtt-lf-js"'), "with the booking overlay");
+  assert.ok(o.includes('id="rtt-lf-js"'), "with the click tracker");
   const m = o.match(/<script id="rtt-mxs-js">([\s\S]*?)<\/script>/); assert.doesNotThrow(() => new Function(m[1]), "the sticky script parses");
   assert.equal(TR.trMuseumXmas(page, "/museums/no-such-museum", T), null);
   for (const [p, v] of Object.entries(MUSEUM_XMAS)) { assert.ok(v.titles.some((x) => x.replace("{year}", "2026").length <= 60), p); assert.ok(!/[\u2013\u2014!]|magical/i.test([...v.titles, v.h1, v.lead].join(" ")), p + " copy rules"); for (const id of v.rides) assert.ok(D.trains.some((t) => t.id === id), id); }
@@ -153,4 +144,4 @@ const page = (w, touch) => {
       assert.equal(TR.trMuseumTrains(pg, "/museums/no-such-museum", T), null); } }
   TR.trFh.rides = null;
   console.log("ok   museum pages: Christmas title, H1, opener, Book instantly with the ride page, sticky bar, no book sections"); }
-console.log("9 lightframe tests passed");
+console.log("7 FareHarbor link tests passed");

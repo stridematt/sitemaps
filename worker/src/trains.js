@@ -1497,7 +1497,7 @@ function trMuseumXmas(html, path, T) {
   // the opener: the researched lead, then when each train runs, then where to book
   const dates = live.length === 1 ? `It runs ${when(main)}.` : `${live.map((t) => `${nm(t)}${town(t) && live.some((x) => town(x) !== town(t)) ? ` from ${town(t)}` : ""}: ${when(t)}`).join("; ")}.`;
   const nBk = live.filter((t) => trBk(t)).length;
-  const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly right here on Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? ` Every ${Y} train is sold out; get an email when ${Number(Y) + 1} tickets go on sale.` : "";
+  const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly through Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? ` Every ${Y} train is sold out; get an email when ${Number(Y) + 1} tickets go on sale.` : "";
   const opener = `${M.lead} ${dates}${book}`;
   let out = html;
   // the opener replaces the lede; the old lede stays as the next paragraph
@@ -1547,7 +1547,7 @@ function trMuseumXmasQs(live, main) {
   if (ages) q.push([`What ages ${many ? "are the Christmas trains" : `is ${the(main)}`}${at(main)} best for?`, ages]);
   const bk = live.filter((t) => trBk(t)), sold = live.filter((t) => !trBk(t) && t.sold_out);
   const how = bk.length
-    ? `Tap Book instantly${bk.length > 1 ? " under the train you want" : ""} near the top of this page. You pick a date and time and pay in the railroad's secure FareHarbor checkout without leaving Rally Takes the Train, and your tickets come by email from the railroad.${sold.length ? ` ${sold.map(nm).join(" and ")} ${sold.length > 1 ? "are" : "is"} sold out for ${Y}; tap Get 2027 alerts to hear when tickets go on sale.` : ""}`
+    ? `Tap Book instantly${bk.length > 1 ? " under the train you want" : ""} near the top of this page. You pick a date and time and pay in the railroad's secure FareHarbor checkout, which opens in a new tab, and your tickets come by email from the railroad.${sold.length ? ` ${sold.map(nm).join(" and ")} ${sold.length > 1 ? "are" : "is"} sold out for ${Y}; tap Get 2027 alerts to hear when tickets go on sale.` : ""}`
     : sold.length ? `${the(main)} is sold out for ${Y}. Tap Get 2027 alerts near the top of this page and we will email you as soon as ${Y + 1} tickets go on sale.` : "";
   if (how) q.push([`How do I book ${many ? "Christmas train" : nm(main)} tickets${at(main)}?`, how]);
   return q.map(([a, b]) => [a.replace(/^What ages is the the /i, "What ages is the "), b.replace(/\.\.+/g, ".")]);
@@ -1785,7 +1785,21 @@ a.rtt-bi.rtt-bi--lg{min-height:46px;padding:0 20px;font-size:15px!important}
 .rtt-ride-cta a.rtt-bi,.rtt-mt__cta a.rtt-bi{margin:0 10px 10px 0}
 .rtt-post .rtt-mt__cta a.rtt-bi+a.rtt-mt__go,.rtt-post .rtt-ride-cta a.rtt-bi+a.rtt-ride-cta__go,.rtt-post .rtt-mt__cta button.rtt-so+a.rtt-mt__go,.rtt-post .rtt-ride-cta button.rtt-so+a.rtt-ride-cta__go{background:#fff!important;color:#2b2622!important;border:2px solid #e3d5c3!important;box-shadow:none!important}
 @media (max-width:620px){.rtt-ride-cta a.rtt-bi,.rtt-mt__cta a.rtt-bi{width:100%}}</style>`;
-var TR_BUY_JS = `<script id="rtt-buy-js">(function(){if(window.__rttBuy)return;window.__rttBuy=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy-go]");if(a&&window.__rttLf&&/fareharbor\\.com\\/embeds\\/book\\//.test(a.href||""))return;if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:a.getAttribute("data-ride"),from:a.getAttribute("data-buy-go")})}catch(x){}})})();</script>`;
+// one GA4 event per FareHarbor booking click (or middle click), and every FareHarbor link opens in a new tab; the same
+// script is exported as FH_TRACK for pages outside the trains layer (index.js adds it with the referral tags)
+var TR_FH_TRACK = `<script id="rtt-lf-js">(function(){if(window.__rttFh)return;window.__rttFh=1;window.__rttLf=1;
+var SEL='a[href*="fareharbor.com/embeds/book/"]';
+function tab(a){if(a.getAttribute("target")!=="_blank")a.setAttribute("target","_blank");var r=(a.getAttribute("rel")||"").split(/\\s+/);["noopener","sponsored"].forEach(function(x){if(r.indexOf(x)<0)r.push(x)});a.setAttribute("rel",r.join(" ").trim());a.setAttribute("data-ke-skip","")}
+function all(){[].forEach.call(document.querySelectorAll(SEL),tab)}
+function from(a){return a.getAttribute("data-buy-go")||a.getAttribute("data-mx-go")||(a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":a.hasAttribute("data-rtt-ba")?"book_ahead":"link")}
+var last=0;function hit(e){var a=e.target.closest&&e.target.closest(SEL);if(!a)return;if(e.type==="auxclick"&&e.button!==1)return;tab(a);var n=Date.now();if(n-last<800)return;last=n;
+var pg=document.querySelector("[data-tr-ride]"),R=document.querySelector("[data-pk]"),o={ride:a.getAttribute("data-ride")||(pg?pg.getAttribute("data-tr-ride"):""),item_name:(a.getAttribute("data-name")||(document.querySelector("h1")||{}).textContent||"").trim().slice(0,100),from:from(a),partner:((a.href.match(/fareharbor\\.com\\/embeds\\/book\\/([^/?#]+)/)||[])[1])||"",link_url:a.href.split("?")[0],page_path:location.pathname,transport_type:"beacon"};
+if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAttribute("data-sel-d")){o.day=R.getAttribute("data-sel-d");o.time=R.getAttribute("data-sel-t")||""}
+try{window.gtag&&gtag("event","fareharbor_paid_click",o)}catch(x){}}
+document.addEventListener("click",hit,true);document.addEventListener("auxclick",hit,true);
+all();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",all);
+try{new MutationObserver(function(){all()}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}})();</script>`;
+var TR_BUY_JS = `<script id="rtt-buy-js">(function(){if(window.__rttBuy)return;window.__rttBuy=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy-go]");if(a&&/fareharbor\\.com\\/embeds\\/book\\//.test(a.href||""))return;if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:a.getAttribute("data-ride"),from:a.getAttribute("data-buy-go")})}catch(x){}})})();</script>`;
 // Dec 7 2026 (Matt: Search Console, 5,737 impressions at 0.7% on the A&M page): a railroad's museum page gets a strip of
 // its Christmas trains with prices, next train and ticket buttons at the top of the post, and during the season a
 // title and description that name the Christmas train with its dates and price (from the ride data)
@@ -2247,7 +2261,7 @@ function day(b,user){days.forEach(function(x){x.setAttribute("aria-checked",x===
 R.addEventListener("click",function(e){var d=e.target.closest(".rtt-pk__day");if(d&&!d.disabled){day(d,1);return}
 var t=e.target.closest(".rtt-pk__time");if(t&&!t.disabled){[].forEach.call(box.children,function(x){x.setAttribute("aria-checked",x===t?"true":"false")});sel.t=t.getAttribute("data-hm");show();try{window.gtag&&gtag("event","train_pick_time",{ride:ride,day:sel.d.getAttribute("data-d"),time:sel.t})}catch(e2){}}});
 R.addEventListener("keydown",function(e){var b=e.target.closest&&e.target.closest("[role=radio]");if(!b)return;var g=b.closest("[role=radiogroup]"),bs=[].slice.call(g.querySelectorAll("[role=radio]")).filter(function(x){return !x.disabled}),i=bs.indexOf(b),k=e.key,n=null;if(k==="ArrowRight"||k==="ArrowDown")n=bs[(i+1)%bs.length];else if(k==="ArrowLeft"||k==="ArrowUp")n=bs[(i-1+bs.length)%bs.length];else if(k==="Home")n=bs[0];else if(k==="End")n=bs[bs.length-1];if(!n)return;e.preventDefault();n.click();var f=g===box?box.querySelector('[aria-checked="true"]'):n;(f||n).focus()});
-document.addEventListener("click",function(e){var a=e.target.closest("[data-pk-go],[data-pk-bar-go]");if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,day:sel.d?sel.d.getAttribute("data-d"):"",time:sel.t||"",from:a.hasAttribute("data-pk-bar-go")?"bar":"picker"})}catch(e3){}});
+document.addEventListener("click",function(e){var a=e.target.closest("[data-pk-go],[data-pk-bar-go]");if(a&&!/fareharbor\\.com\\/embeds\\/book\\//.test(a.href||""))try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,day:sel.d?sel.d.getAttribute("data-d"):"",time:sel.t||"",from:a.hasAttribute("data-pk-bar-go")?"bar":"picker"})}catch(e3){}});
 var first=R.querySelector('.rtt-pk__day[aria-checked="true"]');if(first){sel.d=first;times(first)}
 try{var Q=new URLSearchParams(location.search),qd=(Q.get("d")||"").replace(/[^0-9-]/g,""),qt=(Q.get("t")||"").replace(/[^0-9:]/g,""),db=qd&&R.querySelector('.rtt-pk__day[data-d="'+qd+'"]');if(db&&!db.disabled){day(db,0);var tb=qt&&box.querySelector('[data-hm="'+qt+'"]');if(tb&&!tb.disabled){[].forEach.call(box.children,function(x){x.setAttribute("aria-checked",x===tb?"true":"false")});sel.t=qt;sel.shared=1;show()}}}catch(e){}})();</script>`;
 function trPicker(t, byDay, day, tiers, st) {
@@ -3147,44 +3161,11 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 // instead (Dec 7, Matt: "keep them on page"): the same booking link in a frame, a "Back to the ride" button (and the
 // phone's back gesture) that closes it, and a "New tab" link if the frame ever misbehaves. FareHarbor's booking pages
 // allow framing (no X-Frame-Options or frame-ancestors). A ride turns it on with "lightframe": true in its story.
-var TR_LF = `<style id="rtt-lf-css">#rtt-fhm{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;background:#fff;height:100dvh}#rtt-fhm[hidden]{display:none}.rtt-fhm__bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:#172235;color:#fbf5ea;font:600 14px/1.2 system-ui,sans-serif}.rtt-fhm__x{display:inline-flex;align-items:center;gap:4px;background:#f2c14e;color:#172235;border:0;border-radius:999px;padding:9px 14px 9px 10px;font:700 14px/1 system-ui,sans-serif;cursor:pointer}.rtt-fhm__lock{flex:1;text-align:center;font-weight:500;font-size:12px;opacity:.85}.rtt-fhm__nt{color:#fbf5ea;font-size:13px;text-decoration:underline}.rtt-fhm__f{flex:1;width:100%;border:0;background:#fff}.rtt-fhm__ld{position:absolute;left:0;right:0;top:42%;display:flex;flex-direction:column;align-items:center;gap:12px;color:#172235;font:600 15px/1.3 system-ui,sans-serif;pointer-events:none}.rtt-fhm__ld[hidden]{display:none}.rtt-fhm__sp{width:34px;height:34px;border-radius:50%;border:3px solid #e8dfcf;border-top-color:#f2c14e;animation:rtt-fhs .8s linear infinite}@keyframes rtt-fhs{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.rtt-fhm__sp{animation:none}}body:has(#fareharbor-lightframe.fareharbor-is-showing) .rpl-bar,body:has(#fareharbor-lightframe.fareharbor-is-showing) .rtt-sb,body:has(#fareharbor-lightframe.fareharbor-is-showing) .rtt-toast{display:none!important}</style><script id="rtt-lf-js" data-rtt-inline>${BK_TRACK}
-(function(){if(window.__rttLf)return;window.__rttLf=1;
-var SEL='a[href*="fareharbor.com/embeds/book/"]',started=0,ready=0,pending=null,ride=(document.querySelector("[data-tr-ride]")||{getAttribute:function(){return""}}).getAttribute("data-tr-ride");
-if(!document.querySelector(SEL))return;
-function from(a){return a.getAttribute("data-buy-go")||(a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link")}
-function bko(a,lf){var R=document.querySelector("[data-pk]"),t=R&&R.getAttribute("data-sel-d")?R.getAttribute("data-sel-d")+" "+(R.getAttribute("data-sel-t")||""):"";try{window.rttBk.open({surface:"train",lightframe:lf,placement:from(a),id:a.getAttribute("data-ride")||ride,name:a.getAttribute("data-name")||(document.querySelector("h1")||{}).textContent||"",partner:((a.href.match(/fareharbor\\.com\\/embeds\\/book\\/([^/]+)/)||[])[1])||"",slot:t,page_type:"train_ride",kind:"christmas_train"})}catch(x){}}
-// FareHarbor shows its Lightframe only on screens 1100 px and wider when the device has touch; on a touch screen narrower
-// than that (iPads, 761 to 1099 px) it replaces the whole page, so those get our sheet too (Dec 7 audit).
-var touch="ontouchstart"in window||navigator.maxTouchPoints>0,wide=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
-if(!matchMedia("(min-width:761px)").matches||(touch&&wide<1100)){var sh=null,fr=null,nt=null,ld=null,open=0;
-// Dec 7 2026 (Matt: mobile optimize the sheet): connect to FareHarbor early so the sheet opens fast, show a loading
-// state until FareHarbor's page is in, and pass the same GA4 linking FareHarbor's Lightframe adds on desktop (g4, ga4t,
-// back), so a booking made in the sheet reaches Rally's GA4 the way a desktop Lightframe booking does. The referral tags
-// (asn, asn-ref, ref) are untouched.
-var lk=document.createElement("link");lk.rel="preconnect";lk.href="https://fareharbor.com";document.head.appendChild(lk);
-var G="G-XZGK9M350Q",gid={};try{if(window.gtag){gtag("get",G,"client_id",function(v){gid.c=v});gtag("get",G,"session_id",function(v){gid.s=v})}}catch(x){}
-function fhUrl(h){try{var u=new URL(h);u.searchParams.set("g4","yes");u.searchParams.set("back",location.href.split("#")[0]);if(gid.c)u.searchParams.set("ga4t",G+","+gid.c+"__"+(gid.s||"")+";");return u.toString()}catch(x){return h}}
-function close(back,m){if(!open)return;open=0;sh.hidden=true;fr.src="about:blank";document.documentElement.style.overflow="";try{window.rttBk.close(m||"back_button")}catch(x){}if(back!==false&&history.state&&history.state.rttFh)history.back()}
-function build(){sh=document.createElement("div");sh.id="rtt-fhm";sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-label","Book your tickets");sh.hidden=true;
-sh.innerHTML='<div class="rtt-fhm__bar"><button type="button" class="rtt-fhm__x" aria-label="Close booking and go back to the ride"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the ride</button><span class="rtt-fhm__lock">Secure booking by FareHarbor</span><a class="rtt-fhm__nt" target="_blank" rel="noopener">New tab</a></div><iframe class="rtt-fhm__f" title="Book tickets with FareHarbor" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="rtt-fhm__ld" role="status"><span class="rtt-fhm__sp" aria-hidden="true"></span>Loading dates and seats</div>';
-document.body.appendChild(sh);fr=sh.querySelector("iframe");nt=sh.querySelector(".rtt-fhm__nt");ld=sh.querySelector(".rtt-fhm__ld");fr.addEventListener("load",function(){if(fr.src!=="about:blank"){ld.hidden=true;try{window.rttBk.step()}catch(x){}}});sh.querySelector(".rtt-fhm__x").onclick=function(){close(true,"back_button")};
-nt.onclick=function(){try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:"phone_sheet_new_tab"});window.rttBk.newTab()}catch(x){}close(true,"new_tab")};
-addEventListener("popstate",function(){if(open)close(false,"browser_back")});addEventListener("keydown",function(e){if(e.key==="Escape")close(true,"escape")})}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(SEL);if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();
-if(!sh)build();var d=document.querySelector("dialog[open]");if(d)d.close();ld.hidden=false;fr.src=fhUrl(a.href);nt.href=a.href;sh.hidden=false;open=1;document.documentElement.style.overflow="hidden";try{history.pushState({rttFh:1},"")}catch(x){}
-var R=document.querySelector("[data-pk]"),o={ride:a.getAttribute("data-ride")||ride,from:from(a),lightframe:"phone_sheet"};if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAttribute("data-sel-d")){o.day=R.getAttribute("data-sel-d");o.time=R.getAttribute("data-sel-t")||""}
-try{if(window.gtag){gtag("event","train_ticket_click",Object.assign({transport_type:"beacon"},o));gtag("event","train_lightframe_open",o)}}catch(x){}bko(a,"phone_sheet")},true);return}
-function setup(){if(!window.FH||!FH.autoLightframe)return;[].forEach.call(document.querySelectorAll(SEL),function(a){a.classList.add("rtt-fhlf")});
-FH.autoLightframe({className:"rtt-fhlf",callback:function(a){var d=document.querySelector("dialog[open]");if(d)d.close();
-var from=a.getAttribute("data-buy-go")||(a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link"),R=document.querySelector("[data-pk]"),o={ride:a.getAttribute("data-ride")||ride,from:from,lightframe:"overlay"};
-if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAttribute("data-sel-d")){o.day=R.getAttribute("data-sel-d");o.time=R.getAttribute("data-sel-t")||""}
-try{if(window.gtag){gtag("event","train_ticket_click",Object.assign({transport_type:"beacon"},o));gtag("event","train_lightframe_open",o)}}catch(e){}bko(a,"overlay");var t0=Date.now(),iv=setInterval(function(){if(Date.now()-t0>3000&&!document.querySelector("#fareharbor-lightframe.fareharbor-is-showing")){clearInterval(iv);try{window.rttBk.close("back_button")}catch(x){}}},1000)}});
-ready=1;if(pending){var p=pending;pending=null;p.click()}}
-function go(){if(started)return;started=1;if(window.FH){setup();return}var s=document.createElement("script");s.src="https://fareharbor.com/embeds/api/v1/";s.async=true;s.onload=setup;document.head.appendChild(s)}
-// a tap before the script is ready waits for it (up to 3.5 s), then opens in the overlay; past that, a new tab as before
-document.addEventListener("click",function(e){if(ready)return;var a=e.target.closest&&e.target.closest(SEL);if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();pending=a;go();
-setTimeout(function(){if(pending===a){pending=null;window.open(a.href,"_blank","noopener");try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:"slow_overlay"})}catch(x){}}},3500)},true);
-go()})();</script>`;
+// Dec 8 2026 (Matt: "for all fareharbor links they are not converting in light box. revert to opening in new tab and
+// make sure tracking is in place. update event in google analytics to fareharbor paid click"). The Lightframe overlay and
+// the phone sheet are gone: every FareHarbor booking link opens FareHarbor in a new tab (referral tags untouched) and sends
+// one GA4 event, fareharbor_paid_click. FH_TRACK in index.js is the same script, added to any page with a FareHarbor link.
+var TR_LF = TR_FH_TRACK;
 // the calendar event's place: station, street when known, then the town (once)
 function trCalLoc(t) {
   const town = String(t.town || "").split(" to ")[0], st0 = String(t.station || ""), street = trAddress(t).streetAddress || "";
@@ -3279,7 +3260,7 @@ var TR_SB = `<script id="rtt-sb-js">(function(){var B=document.querySelector("[d
 function adOff(){var h=0,W=innerHeight;[].forEach.call(document.querySelectorAll("[id*=adhesion],[class*=adhesion],[class*=sticky-footer],[id*=sticky-footer]"),function(e){var r=e.getBoundingClientRect();if(r.height>0&&r.height<200&&r.bottom>=W-2)h=Math.max(h,r.height)});var P=document.querySelector(".rpl-bar.is-on");if(P){var q=P.getBoundingClientRect();if(q.height>0&&q.bottom>=W-40)h=Math.max(h,W-q.top-2)}document.documentElement.style.setProperty("--rtt-sb-off",h+"px")}
 function upd(){var on=!document.querySelector("dialog[open]")&&innerWidth<=760;if(on){adOff();B.hidden=false}else B.hidden=true;document.documentElement.classList.toggle("rtt-sb-on",on)}
 if(window.MutationObserver)[].forEach.call(document.querySelectorAll("dialog"),function(d){new MutationObserver(upd).observe(d,{attributes:true,attributeFilter:["open"]})});
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-sb-go],[data-tix-go],[data-tixbox-go],[data-seat-go]");if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-seat-go")?"seat_card":"tix_box",seat:a.getAttribute("data-seat")||""})}catch(x){}});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-sb-go],[data-tix-go],[data-tixbox-go],[data-seat-go]");if(a&&!/fareharbor\\.com\\/embeds\\/book\\//.test(a.href||""))try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-seat-go")?"seat_card":"tix_box",seat:a.getAttribute("data-seat")||""})}catch(x){}});
 document.addEventListener("close",upd,true);addEventListener("resize",upd);setInterval(function(){if(!B.hidden)adOff()},3000);upd()})();</script>`;
 // ---------- ride photos and video (Dec 7 2026) ----------
 // Matt: photos and video from the railroad on its ride page, credited to the railroad, a modal that opens on a photo
@@ -3419,7 +3400,7 @@ S.__mdOpen=open;function close(){if(D.open)D.close()}
 D.addEventListener("close",function(){document.documentElement.classList.remove("rtt-md-lock")});
 S.addEventListener("click",function(e){var b=e.target.closest("[data-md-i]");if(b){open(+b.getAttribute("data-md-i"));return}
 if(e.target.closest("[data-md-x]")){close();return}var st=e.target.closest("[data-md-step]");if(st){show(i+(+st.getAttribute("data-md-step")));return}
-var g=e.target.closest("[data-md-go]");if(g){try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:"photo_modal",photo:i+1})}catch(x){}return}
+var g=e.target.closest("[data-md-go]");if(g){if(!/fareharbor\\.com\\/embeds\\/book\\//.test(g.href||""))try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:"photo_modal",photo:i+1})}catch(x){}return}
 if(e.target===D)close()});
 D.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(i+1);else if(e.key==="ArrowLeft")show(i-1)});
 var sx=null,sy=0;D.addEventListener("touchstart",function(e){if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
@@ -4607,7 +4588,7 @@ function trHubFinderBk(out) {
   out = out.replace("  function render(scroll, miss) {\n    var list = R.slice();", "  function render(scroll, miss) {\n    if (state.bkAuto && (state.origin || state.stateFilter)) { state.bkAuto = false; state.filters.bk = false; [].forEach.call(root.querySelectorAll('[data-f=bk]'), function (x) { x.setAttribute('aria-pressed', 'false'); }); }\n    var list = R.slice();");
   out = out.replace("    list.sort(function (a, b) {\n      if (s === 'near') return a.d - b.d;", "    list.sort(function (a, b) {\n      var ab = a.bk && (s !== 'near' || a.d <= 150) ? 1 : 0, bb = b.bk && (s !== 'near' || b.d <= 150) ? 1 : 0; if (ab !== bb) return bb - ab;\n      if (s === 'near') return a.d - b.d;");
   out = out.replace("} else { head.textContent = active ? 'Christmas trains that match' : 'The first Christmas trains of the season'; sub.textContent = list.length + ' rides across the country, soonest first. Type your town above to sort by distance.'; }",
-    "} else if (state.filters.bk && active === 1) { head.textContent = 'Book a Christmas train instantly'; sub.textContent = list.length + (list.length === 1 ? ' train' : ' trains') + ' you can book right here on Rally Takes the Train, soonest first. Type your town above to sort by distance, or turn off Book instantly to see every ride.'; } else { head.textContent = active ? 'Christmas trains that match' : 'The first Christmas trains of the season'; sub.textContent = list.length + ' rides across the country, soonest first. Type your town above to sort by distance.'; }");
+    "} else if (state.filters.bk && active === 1) { head.textContent = 'Book a Christmas train instantly'; sub.textContent = list.length + (list.length === 1 ? ' train' : ' trains') + ' you can book instantly through Rally Takes the Train, soonest first. Type your town above to sort by distance, or turn off Book instantly to see every ride.'; } else { head.textContent = active ? 'Christmas trains that match' : 'The first Christmas trains of the season'; sub.textContent = list.length + ' rides across the country, soonest first. Type your town above to sort by distance.'; }");
   out = out.replace("if (q && fromUrl) { input.value = q; submit(); } else { var l = q ? suggestions(q) : []; if (l.length) pick(l[0], true); else render(false); }",
     "if (q && fromUrl) { input.value = q; submit(); } else { var l = q ? suggestions(q) : []; if (l.length) pick(l[0], true); else { if (R.some(function (r) { return r.bk; })) { state.filters.bk = true; state.bkAuto = true; [].forEach.call(root.querySelectorAll('[data-f=bk]'), function (x) { x.setAttribute('aria-pressed', 'true'); }); } render(false); } }");
   if (out === o0) return o0;
@@ -5762,4 +5743,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
-export { trMuseumXmas, trMuseumTrains };
+export { trMuseumXmas, trMuseumTrains, TR_FH_TRACK };
