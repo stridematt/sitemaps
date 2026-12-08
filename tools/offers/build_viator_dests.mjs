@@ -21,7 +21,8 @@ import { fileURLToPath } from "node:url";
 const OUT = new URL("./viator-destinations.json", import.meta.url);
 export const MAX_KM = 40;
 // Viator types that are a place you can stand in; countries, states and provinces are too big to be "near" a city
-const TOO_BIG = new Set(["COUNTRY", "STATE", "PROVINCE", "CONTINENT", "COUNTY", "WORLD"]);
+// Dec 8 2026: only places (the first build let in 45 regions such as North Carolina, plus parks and islands)
+const PLACE = new Set(["CITY", "TOWN", "VILLAGE", "NEIGHBORHOOD", "NEIGHBOURHOOD"]);
 // currencies /search/freetext accepts (docs.viator.com/partner-api/technical, Feb 4 2025 update); others fall back to USD
 export const VIATOR_CURRENCIES = new Set("USD AUD BRL CAD CHF DKK EUR GBP HKD INR JPY NOK NZD SEK SGD TWD ZAR AED ARS CLP CNY COP FJD IDR ILS ISK KRW MXN MYR PEN PHP PLN RUB THB TRY VND".split(" "));
 
@@ -63,7 +64,7 @@ export function cityCenters(cityRows, venueRows) {
 // the nearest destination within MAX_KM: an exact name match first, then the nearest CITY, then the nearest other place
 export function nearestDest(city, dests, grid) {
   const near = [];
-  for (const d of grid ? gridNear(grid, city.lat, city.lng) : dests) { if (TOO_BIG.has(d.type)) continue; const km = kmOf(city.lat, city.lng, d.lat, d.lng); if (km <= MAX_KM) near.push({ d, km }); }
+  for (const d of grid ? gridNear(grid, city.lat, city.lng) : dests) { if (!PLACE.has(d.type)) continue; const km = kmOf(city.lat, city.lng, d.lat, d.lng); if (km <= MAX_KM) near.push({ d, km }); }
   if (!near.length) return null;
   near.sort((a, b) => a.km - b.km);
   const nm = slugOf(city.name);
