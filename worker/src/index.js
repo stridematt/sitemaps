@@ -11333,6 +11333,8 @@ async function extraEventPage(E, request, env, ctx) {
   if (!h) return null;
   const P = extraPageParts(E);
   let page = mdShell(h.html, { title: P.title, desc: P.desc, url: P.url, md: E.guide + ".md", body: P.body, ld: P.ld, img: P.img });
+  // Dec 8 2026: the Stay22 hotel map, the same script as the weekend pages (wkStay22 fills .rtt-wk__stay)
+  if (page && E.stay22) { const b = page.lastIndexOf("</body>"); if (b > 0) page = page.slice(0, b) + wkStay22(E.stay22) + page.slice(b); }
   if (!page) return null;
   try { page = evMoveLinks(rewriteMoves(page)); } catch (e) { }
   // a new page stays out of Google until Matt has reviewed it (AGENTS.md rule 8); E.index switches it on
