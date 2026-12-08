@@ -226,6 +226,12 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     assert.ok(!/ 3000w/.test(ah), "srcset never claims more than is served");
     const an = TR.trMuseumNextStop(ah, ap, T); assert.ok(an && an.includes('class="rtt-nx2"'), "next-stop box on the page");
     const r = await TR.trMuseumPhoto("/rtt/img/museum/am-dome-800.webp", req, null, {}); assert.equal(r.status, 302, "post photos are on the same route"); }
+  // Dec 8 2026: the Oregon Coast Scenic Railroad page leads with the Garibaldi train schedule people search for
+  { const { MUSEUM_XMAS: MX } = await import("../src/museum-xmas.js"), o = MX["/museums/oregon-coast-scenic-railroad-garibaldi"];
+    const t0 = o.titles.map((x) => x.replace("{year}", "2026")).find((x) => x.length <= 60);
+    assert.equal(t0, "Oregon Coast Scenic Railroad 2026: Garibaldi Train Schedule", "schedule title fits");
+    assert.ok(/Rockaway Beach/.test(o.h1) && /Candy Cane Express/.test(o.h1), "H1 names Rockaway Beach and keeps the Christmas train");
+    assert.ok(!/\$\d/.test(o.titles.join(" ") + o.lead), "no prices in the search title or description"); }
   // Dec 8 2026: the Wilmington & Western page has no photo header yet, but gets the next-stop box and its schedule title
   { const wp = "/museums/wilmington-and-western-railroad-delaware";
     const W = P.replace(/train-museums-indiana/g, "train-museums-delaware").replace(/Hoosier Valley Railroad Museum/g, "Wilmington &amp; Western Railroad");
