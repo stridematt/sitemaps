@@ -69,10 +69,10 @@ export const MUSEUM_XMAS = {
     why: "Dec 8 2026, Search Console 90 days: 'cape may seashore lines' (60) leads, then 'cape may christmas train' (7), 'seashore lines railroad' (6), 'cape may seashore lines railroad' (5), 'seashore line' (5), 'cape may santa train' (3), 'cape may train ride' (3), 'cape may seashore lines schedule' (2), 'seashore lines santa express' (2), 'tuckahoe nj train station'. Title keeps the railroad's name and Schedule; the H1 names both boarding stations; the post opens with a station chooser and answers 'train to cape may' in the FAQ." },
   "/museums/colebrookdale-railroad-boyertown-pennsylvania": {
     rides: ["pa-colebrookdale", "pa-colebrookdale-night"],
-    titles: ["Colebrookdale Railroad Tickets {year}: Boyertown Christmas", "Colebrookdale Railroad {year}: Boyertown Christmas Train"],
-    h1: "Colebrookdale Railroad: Boyertown Christmas Trains ({year})",
-    lead: "Colebrookdale's Christmas trains out of Boyertown: Santa's Polar Bear Express with Santa in every car, and 'Twas the Night Before Christmas on two Friday nights.",
-    why: "'colebrookdale railroad tickets' (228) leads; 'boyertown christmas train' (23), 'christmas train boyertown pa' and 'boyertown santa train' follow." },
+    titles: ["Colebrookdale Railroad Tickets {year}: Boyertown Christmas", "Colebrookdale Railroad {year}: Boyertown Train Rides"],
+    h1: "Colebrookdale Railroad Tickets: Boyertown Christmas and Dinner Trains ({year})",
+    lead: "Colebrookdale Railroad tickets from Boyertown: Santa's Polar Bear Express, a pajama story train and dinner trains in Edwardian cars.",
+    why: "Dec 8 2026, last 90 days: 'colebrookdale railroad tickets' (916 impressions, position 7.5) leads by far; then 'boyertown christmas train' (59), 'colebrookdale railroad' (53), 'boyertown train ride' (52), 'boyertown train' (50), 'colebrookdale railroad tickets for seniors' (43, position 4), 'boyertown santa train' (37) and 'colebrookdale railroad ticket prices' (36). Dinner and car names ('dining car', 'woodland car', 'beaver car', 'boyertown train dinner tickets') follow, so the H1 names the dinner trains too." },
   "/museums/conway-scenic-railroad-north-conway-new-hampshire": {
     rides: ["nh-conway-day", "nh-conway-evening"],
     titles: ["Conway Scenic Railroad Tickets {year}: Christmas Trains", "Conway Scenic Railroad {year}: North Conway Christmas"],

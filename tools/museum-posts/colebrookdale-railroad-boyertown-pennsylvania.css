@@ -1,0 +1,137 @@
+<style id="cbx-css">
+/* Colebrookdale Railroad, Dec 8 2026. Mahogany car paneling, etched-glass light, creek teal for actions, a lamp-amber
+   inlay line. IM Fell English for headings and figures (the type of the ironmasters' century), Nunito for reading. */
+.cbx-page{--mah:#3a1e18;--mah2:#5a2f22;--frost:#eaf0ef;--frost2:#f5f8f7;--creek:#22605a;--creek2:#1a4c47;--lamp:#e6b257;--ink:#1d1a19;--mute:#56605e;--rule:#c8d3d1}
+.cbx-page .cbx,.cbx-page .cbx *{box-sizing:border-box}
+.rtt-post.rtt-post .cbx :is(h2,h3){font-family:"IM Fell English",Georgia,serif!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:var(--mah)!important}
+.rtt-post.rtt-post section.cbx>h2{font-size:clamp(31px,4.4vw,44px)!important;line-height:1.06!important;margin:0 0 14px!important;padding-top:16px!important;border-top:5px double var(--mah)}
+.rtt-post.rtt-post .cbx h3{font-size:25px!important;line-height:1.15!important;margin:26px 0 8px!important}
+.rtt-post.rtt-post .cbx :is(ol,ul):is(.cbx-ledger,.cbx-yr,.cbx-cars,.cbx-tips,.cbx-sea,.cbx-kid){list-style:none!important;margin:0!important;padding:0!important}
+.rtt-post.rtt-post .cbx :is(.cbx-ledger,.cbx-yr,.cbx-cars,.cbx-tips,.cbx-sea,.cbx-kid)>li{margin:0!important;padding:0!important}
+.rtt-post.rtt-post .cbx :is(.cbx-ledger,.cbx-yr,.cbx-cars,.cbx-tips,.cbx-sea,.cbx-kid)>li::before,.rtt-post.rtt-post .cbx :is(.cbx-ledger,.cbx-yr,.cbx-cars,.cbx-tips,.cbx-sea,.cbx-kid)>li::marker{content:none!important;display:none!important}
+.rtt-post.rtt-post .cbx p{line-height:1.62}
+.cbx-page a:focus-visible,.cbx-page button:focus-visible,.cbx-page input:focus-visible,.cbx-page select:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.cbx-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:2px solid var(--creek);border-radius:2px;background:var(--creek);color:#fff!important;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none!important;cursor:pointer;text-align:center;white-space:nowrap}
+.cbx-btn:hover{background:var(--creek2);border-color:var(--creek2)}
+.cbx-btn--line{background:transparent;color:var(--creek)!important}.cbx-btn--line:hover{background:var(--creek);color:#fff!important}
+.cbx-link{font:800 15px/1.35 "Nunito",sans-serif;color:var(--creek)!important;text-decoration:underline!important;text-underline-offset:4px}
+.rtt-post.rtt-post .cbx-fine{font-size:13.5px!important;line-height:1.55!important;color:var(--mute)!important}
+
+/* the ledger of trains on sale: when in the margin, what in the middle, fare and button on the right */
+.rtt-post.rtt-post .cbx-ledger>li.cbx-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 24px;padding:22px 0!important;border-top:1px solid var(--rule)}
+.rtt-post.rtt-post .cbx-ledger>li.cbx-row:last-child{border-bottom:1px solid var(--rule)}
+.cbx-when{font:italic 400 21px/1.15 "IM Fell English",Georgia,serif;color:var(--mah)}
+.cbx-when small{display:block;margin-top:6px;font:700 13px/1.35 "Nunito",sans-serif;font-style:normal;color:var(--mute)}
+.rtt-post.rtt-post .cbx-row h3{margin:0 0 4px!important;font-size:24px!important}
+.rtt-post.rtt-post .cbx-row p{margin:0 0 8px!important;font-size:16px!important}
+.rtt-post.rtt-post .cbx-row .cbx-times{font-size:14.5px!important;color:var(--mute)!important;line-height:1.5!important}
+.cbx-go{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:4px}
+.rtt-post.rtt-post .cbx-from{flex:1 1 100%;margin:0 0 2px!important;font:400 15px/1.3 "Nunito",sans-serif;color:var(--mute)!important}
+.cbx-from b{display:inline;margin-right:8px;font:400 28px/1 "IM Fell English",Georgia,serif;color:var(--ink)}
+.cbx-row--xmas .cbx-when{color:var(--creek)}
+.cbx-row--adult .cbx-when{color:var(--mute)}
+
+/* the fare finder: the page's one dark panel, a mahogany table with a lamp-amber inlay */
+.rtt-post.rtt-post .cbx-ff{position:relative;margin:22px 0 10px!important;padding:30px 30px 26px!important;background:var(--mah);color:var(--frost);border-radius:3px}
+.cbx-ff::after{content:"";position:absolute;inset:9px;border:1px solid rgba(230,178,87,.55);pointer-events:none;border-radius:2px}
+.rtt-post.rtt-post .cbx-ff h3{color:var(--frost)!important;margin:0 0 4px!important;font-size:28px!important}
+.rtt-post.rtt-post .cbx-ff p{color:#e3d6cf!important}
+.cbx-ff__grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}
+.cbx-ff__sel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 18px}
+.cbx-ff label,.cbx-ff legend{display:block;font:800 14px/1.3 "Nunito",sans-serif;color:#f1e6df;margin:0 0 6px}
+.cbx-ff select{width:100%;min-height:46px;padding:8px 12px;border:1px solid rgba(234,240,239,.5);border-radius:2px;background:#2c1611;color:#fff;font:700 16px/1.2 "Nunito",sans-serif}
+.cbx-ff fieldset{border:0;margin:0;padding:0;min-width:0}
+.cbx-pax{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.cbx-step{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 12px;border:1px solid rgba(234,240,239,.28);border-radius:2px}
+.cbx-step span{font:700 14px/1.25 "Nunito",sans-serif;color:#f1e6df}
+.cbx-step span small{display:block;font-weight:600;font-size:12.5px;color:#cdb9ae}
+.cbx-step div{display:flex;align-items:center;gap:4px}
+.cbx-step output{min-width:26px;text-align:center;font:400 24px/1 "IM Fell English",Georgia,serif;color:#fff}
+.cbx-step button{appearance:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(234,240,239,.45);border-radius:50%;background:transparent;color:#fff;cursor:pointer;padding:0}
+.cbx-step button:hover{background:rgba(234,240,239,.14)}
+.cbx-step button:disabled{opacity:.35;cursor:default}
+.cbx-res{position:relative;z-index:1;margin-top:22px;border-top:1px solid rgba(230,178,87,.55)}
+.cbx-res__row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(234,240,239,.16)}
+.cbx-res__row b{font:800 16px/1.3 "Nunito",sans-serif;color:#fff}
+.cbx-res__row i{grid-column:1;font-style:normal;font-size:14px;line-height:1.45;color:#d7c6bd}
+.cbx-res__row strong{grid-row:1/span 2;grid-column:2;font:400 38px/1 "IM Fell English",Georgia,serif;color:var(--lamp);font-variant-numeric:lining-nums}
+.cbx-res__row.is-off strong{font-size:16px;font-family:"Nunito",sans-serif;font-weight:700;color:#cdb9ae}
+.cbx-ff__act{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}
+.cbx-ff .cbx-btn{background:var(--lamp);border-color:var(--lamp);color:var(--mah)!important}
+.cbx-ff .cbx-btn:hover{background:#f0c472;border-color:#f0c472}
+.rtt-post.rtt-post .cbx-ff .cbx-fine{color:#cdb9ae!important;margin:0!important}
+.cbx-ff noscript p{color:#fff!important}
+
+/* the printed fare sheet under it */
+.cbx-sheet{overflow-x:auto;margin:18px 0 6px;-webkit-overflow-scrolling:touch}
+.rtt-post.rtt-post .cbx-sheet table{width:100%;min-width:620px;border-collapse:collapse!important;font:600 14.5px/1.4 "Nunito",sans-serif;font-variant-numeric:tabular-nums;margin:0!important}
+.rtt-post.rtt-post .cbx-sheet :is(th,td){padding:10px 10px!important;border:0!important;border-bottom:1px solid var(--rule)!important;text-align:left!important;vertical-align:top;background:transparent!important}
+.rtt-post.rtt-post .cbx-sheet thead th{font:400 17px/1.2 "IM Fell English",Georgia,serif!important;color:var(--mah)!important;border-bottom:2px solid var(--mah)!important}
+.rtt-post.rtt-post .cbx-sheet tbody th{font-weight:800!important;color:var(--ink)!important}
+.cbx-sheet tbody th small{display:block;font-weight:600;color:var(--mute)}
+.cbx-sheet caption{text-align:left;caption-side:bottom;padding-top:10px;font-size:13px;color:var(--mute)}
+
+/* the cars */
+.rtt-post.rtt-post .cbx .cbx-cars>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 26px;padding:20px 0!important;border-top:1px solid var(--rule)}
+.cbx-cls{font:400 26px/1.1 "IM Fell English",Georgia,serif;color:var(--mah)}
+.cbx-cls small{display:block;margin-top:6px;font:700 13.5px/1.35 "Nunito",sans-serif;color:var(--mute)}
+.rtt-post.rtt-post .cbx-cars dl{margin:0!important}
+.rtt-post.rtt-post .cbx-cars dt{margin:12px 0 2px!important;font:800 16.5px/1.3 "Nunito",sans-serif;color:var(--ink)}
+.rtt-post.rtt-post .cbx-cars dt:first-child{margin-top:0!important}
+.cbx-cars dt em{font:italic 400 18px/1 "IM Fell English",Georgia,serif;color:var(--creek);margin-left:6px}
+.rtt-post.rtt-post .cbx-cars dd{margin:0!important;font-size:15.5px;line-height:1.55;color:#2f2a28}
+
+/* the valley: years hang in the margin */
+.rtt-post.rtt-post .cbx .cbx-yr>li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 22px;padding:14px 0!important;border-top:1px solid var(--rule)}
+.cbx-yr__y{font:400 34px/1 "IM Fell English",Georgia,serif;color:var(--creek);font-variant-numeric:oldstyle-nums}
+.rtt-post.rtt-post .cbx-yr p{margin:0!important;font-size:16px!important}
+.cbx-yr__y small{display:block;font:700 12.5px/1.3 "Nunito",sans-serif;color:var(--mute);margin-top:4px}
+.rtt-post.rtt-post .cbx-quiet{background:var(--frost);padding:18px 22px!important;margin:22px 0 0!important;border-radius:2px}
+
+/* kids, visit */
+.rtt-post.rtt-post .cbx .cbx-kid>li,.rtt-post.rtt-post .cbx .cbx-tips>li{padding:12px 0 12px 22px!important;border-top:1px solid var(--rule);position:relative;font-size:16px;line-height:1.55}
+.rtt-post.rtt-post .cbx .cbx-kid>li::after,.rtt-post.rtt-post .cbx .cbx-tips>li::after{content:"";position:absolute;left:2px;top:22px;width:9px;height:9px;border:2px solid var(--creek);border-radius:50%}
+.cbx-kid b,.cbx-tips b{color:var(--ink)}
+.cbx-addr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;margin:8px 0 20px}
+.rtt-post.rtt-post .cbx-addr>div{padding:16px 18px!important;background:var(--frost);border-radius:2px}
+.rtt-post.rtt-post .cbx-addr p{margin:4px 0 10px!important;font-size:15.5px!important}
+.cbx-addr h3{margin-top:0!important}
+
+/* the year and the alert form, one list that is also the form */
+.cbx-year{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 34px;margin-top:10px}
+.cbx-year h3{margin-top:0!important}
+.rtt-post.rtt-post .cbx .cbx-sea>li{padding:9px 0!important;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.45}
+.cbx-sea b{display:block;color:var(--ink)}
+.cbx-sea span{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+.cbx-alert{margin:0;padding:20px 20px 18px;background:var(--frost);border-radius:2px;border-left:5px double var(--creek)}
+.cbx-alert fieldset{border:0;margin:0;padding:0;min-width:0}
+.cbx-alert label.cbx-ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--rule);font:700 15px/1.35 "Nunito",sans-serif;color:var(--ink);cursor:pointer}
+.cbx-alert label.cbx-ck small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.cbx-alert input[type=checkbox]{width:20px;height:20px;margin:1px 0 0;accent-color:var(--creek);flex:none}
+.cbx-alert__row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.cbx-alert input[type=email]{flex:1 1 200px;min-height:46px;padding:10px 12px;border:1px solid #9aa7a5;border-radius:2px;font:600 16px/1.2 "Nunito",sans-serif;background:#fff}
+.rtt-post.rtt-post .cbx-alert__err{color:#9b2b1a!important;font-weight:700;font-size:14px!important;margin:8px 0 0!important;min-height:0}
+.rtt-post.rtt-post .cbx-alert__ok{font-weight:800;color:var(--creek)!important;margin:10px 0 0!important}
+.cbx-alert.done fieldset,.cbx-alert.done .cbx-alert__row{display:none}
+
+/* share */
+.rtt-post.rtt-post .cbx-share{margin:40px 0 10px!important;padding:24px 0 0!important;border-top:5px double var(--mah)}
+.rtt-post.rtt-post .cbx-share h2{font-size:30px!important;margin:0 0 4px!important;border:0!important;padding:0!important}
+.cbx-share__b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cbx-chip{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink)!important;font:800 14px/1.2 "Nunito",sans-serif;text-decoration:none!important;cursor:pointer}
+.cbx-chip:hover{border-color:var(--creek);color:var(--creek)!important}
+
+@media (max-width:760px){
+.rtt-post.rtt-post .cbx-ledger>li.cbx-row{grid-template-columns:minmax(0,1fr);gap:6px}
+.cbx-go{grid-column:1}
+.cbx-from b{font-size:24px}
+.cbx-ff__sel,.cbx-year,.cbx-addr{grid-template-columns:minmax(0,1fr)}
+.rtt-post.rtt-post .cbx-ff{padding:24px 18px 20px!important}
+.rtt-post.rtt-post .cbx .cbx-cars>li{grid-template-columns:minmax(0,1fr)}
+.rtt-post.rtt-post .cbx .cbx-yr>li{grid-template-columns:78px minmax(0,1fr);gap:0 14px}
+.cbx-yr__y{font-size:27px}
+.cbx-res__row strong{font-size:32px}
+}
+@media (max-width:420px){.cbx-pax{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.cbx-page *{scroll-behavior:auto!important}}
+</style>
