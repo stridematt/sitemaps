@@ -4228,7 +4228,7 @@ function wkPlus(o) {
     if (inC.length >= 2) { const wet = wxd.filter((x) => (x.dayMm || 0) >= 1), fc = wxd.length ? (wet.length ? `The forecast has rain on ${join(wet.map((x) => mdLongNoYear(x.day).split(",")[0]))} (${wet.map((x) => x.sym.label.toLowerCase()).join(", ")}).` : `The forecast is dry for now (${wxd.map((x) => `${mdLongNoYear(x.day).split(",")[0]} ${x.sym.label.toLowerCase()}`).join(", ")}), and this answer updates with it.`) : "";
       qa.push([`What can we do in ${C.short} this weekend if it rains?`, `${fc ? fc + " " : ""}Indoor Christmas events this weekend: ${join(inC.map((c) => named(c)))}.`]); }
   }
-  return { areaOf: (id) => area.get(id) || "", ld: { offers: offs, trains: trs, trainsHtml: xd.trainsHtml || "", plans }, top, before, after, qa, byHref, wkDays, short: C.short, unit: C.unit, stay22: C.stay22, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
+  return { areaOf: (id) => area.get(id) || "", ld: { offers: offs, trains: trs, trainsHtml: xd.trainsHtml || "", plans }, top, before, after, qa, byHref, wkDays, short: C.short, seo: C.seo || C.short, demand: C.demand, unit: C.unit, stay22: C.stay22, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
 }
 function wkCrumbs(html) {
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
@@ -4547,24 +4547,32 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     const wd = WP.wkDays, dd = wd.length > 1 ? (wd[0].slice(5, 7) === wd[1].slice(5, 7) ? `${sd(wd[0])} and ${+wd[1].slice(8)}` : `${sd(wd[0])} and ${sd(wd[1])}`) : sd(wd[0]);
     const nW = new Set([...A.wAll.keys(), ...(wd[0] === day ? [...A.ids0] : [])]).size, nF = [...new Set([...A.wAll.keys(), ...(wd[0] === day ? [...A.ids0] : [])])].length && A.wFree;
     const nxt = P.label === "Next weekend" ? "Next Weekend" : "This Weekend";
-    const tt = [`${nW} Christmas Events in ${WP.short} ${nxt} (${dd})`, `${nW} ${WP.short} Christmas Events ${nxt} (${dd})`, `Christmas Events in ${WP.short} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || `Christmas Events in ${WP.short} ${nxt} (${dd})`;
+    /* Dec 7 2026 (Search Console): the city as people search it ("christmas events los angeles" 173 impressions against
+       "la christmas events" 8; "christmas activities salt lake city" 81 against "salt lake christmas events" 6). A long
+       name keeps its count with the shorter date ("Dec 12, 13") before it gives the count up. */
+    const SN = WP.seo || WP.short, dd2 = dd.replace(" and ", ", ");
+    const tt = [`${nW} Christmas Events in ${SN} ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd2})`, `Christmas Events in ${SN} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || [`Christmas Events in ${SN} ${nxt} (${dd})`, `${SN} Christmas Events ${nxt} (${dd2})`].find((x) => x.length <= 60) || `${SN} Christmas Events ${nxt}`;
     // Dec 7 2026 (San Antonio): a long city name keeps its count by putting the city first ("32 San Antonio Christmas Events This Weekend (Dec 12 and 13)")
     title = tt;
     /* Dec 7 2026 (Matt: optimize for clicks): the weekend's best-known events, not the first ones on the clock. The city's
        landmark leads, then the events that score highest as picks; the description names as many as fit in 158
        characters (a long name is skipped, never cut). LA had no name at all and Austin named a train 50 miles out. */
     const LM = WP.landmark || (WK_CITY[base] || {}).landmark, lm = (t) => (LM && LM.re && LM.re.test(t) ? (LM.main && LM.main.test(t) ? 2 : 1) : 0);
+    // Dec 7 2026 (Search Console): after the landmark, the events people in this city search by name (wk-cities demand)
+    const DM = WP.demand || (WK_CITY[base] || {}).demand, dem = (t) => (DM && DM.test(t) ? 1 : 0);
     const sc = (c) => { try { return mdPickScore(c); } catch (e) { return 0; } };
     // Dec 7 2026 (Atlanta): ongoing events (Garden Lights, every night) are candidates too, not only timed ones
-    const cand = [...new Map([...W.flatMap((w) => [...w.timed, ...w.runs]), ...A.both].map((x, i) => [x.c.id, [mdSponsorless(mdText(mdHookName(x.c.name) || x.c.name)), lm(x.c.name), sc(x.c), i]])).values()]
-      .sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[3] - b[3]).map((x) => x[0]).filter((t, i, a) => t && a.indexOf(t) === i && t.split(" ").length >= 2 && !mdPlainName(t)).slice(0, 6);   // Dec 7 2026 (Seattle): a hook cut down to one plain word ("Holiday") is no name
-    const head = `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}`, tail = `. By ${WP.unit || "area"}, with times, prices and weather.`;
+    const cand = [...new Map([...W.flatMap((w) => [...w.timed, ...w.runs]), ...A.both].map((x, i) => [x.c.id, [mdSponsorless(mdText(mdHookName(x.c.name) || x.c.name)), lm(x.c.name), sc(x.c), i, dem(x.c.name)]])).values()]
+      .sort((a, b) => b[1] - a[1] || b[4] - a[4] || b[2] - a[2] || a[3] - b[3]).map((x) => x[0]).filter((t, i, a) => t && a.indexOf(t) === i && t.split(" ").length >= 2 && !mdPlainName(t)).slice(0, 6);   // Dec 7 2026 (Seattle): a hook cut down to one plain word ("Holiday") is no name
+    const head = `${nW} Christmas events in ${SN} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}`, tail = `. By ${WP.unit || "area"}, with times, prices and weather.`;
     const and = (ps) => ps.length > 1 ? ps.slice(0, -1).join(", ") + " and " + ps[ps.length - 1] : ps[0];
     const dsc = (ps) => `${head}${ps.length ? `, like ${and(ps)}` : ""}${tail}`;
     let fit = [], rk = Infinity;
     for (let a = 0; a < cand.length; a++) for (let b = a; b < cand.length; b++) for (let c = b; c < cand.length; c++) {
       const ix = [...new Set([a, b, c])], ps = ix.map((i) => cand[i]), r = ix.reduce((m, i) => m + i, 0);
-      if (dsc(ps).length <= 158 && (ps.length > fit.length || (ps.length === fit.length && r < rk))) { fit = ps; rk = r; }
+      // Dec 7 2026: the top-ranked name (the landmark, else the most searched) comes first when it fits, then the most names
+      const h0 = ix[0] === 0 ? 1 : 0, f0 = fit.length && fit[0] === cand[0] ? 1 : 0;
+      if (dsc(ps).length <= 158 && (h0 > f0 || (h0 === f0 && (ps.length > fit.length || (ps.length === fit.length && r < rk))))) { fit = ps; rk = r; }
     }
     desc = dsc(fit).length <= 160 ? dsc(fit) : mdClip(dsc([]), 158);
   }
@@ -9049,15 +9057,17 @@ function guideSeo(html) {
     // events", "christmas events for kids nyc" and "christmas activities for kids nyc" (Search Console, Dec 2026)
     const last = (c) => (c.cal.d || []).reduce((m, r) => { const e = r[3] && r[3] > r[0] ? r[3] : r[0]; return /^\d{4}-\d{2}-\d{2}$/.test(e || "") && e > m ? e : m; }, "");
     const up = A.cards.filter((c) => !c.past && (!last(c) || last(c) >= day)), n = up.length, fr = up.filter((c) => c.free).length, yr = day.slice(0, 4);
-    const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, sh = S.short || city;
+    const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, sh = S.guideName || S.seo || S.short || city;   // Dec 7 2026 (Search Console): the name people search for the season (DFW for Dallas)
     /* Dec 7 2026: flagship guides link their event pages with full addresses, which mdTopPicks didn't count, so every
        moved guide's description lost its named picks (Houston, Chicago, NYC). Read them as site paths here only. */
     let tops = []; try { tops = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 40).picks.map((x) => mdSponsorless(mdText(x[1]))); } catch (e) { }
     // Dec 7 2026 (Matt: optimize for clicks): the city's headline event (its landmark in wk-cities) leads, so Austin
     // names the Trail of Lights rather than a light show in the next town
     if (S.landmark) { const lm = (t) => (S.landmark.re && S.landmark.re.test(t) ? (S.landmark.main && S.landmark.main.test(t) ? 2 : 1) : 0); tops = tops.map((t, i) => [t, i]).sort((a, b) => lm(b[0]) - lm(a[0]) || a[1] - b[1]).map((x) => x[0]); }
+    // Dec 7 2026 (Search Console): then the events people in this city search by name (wk-cities demand), still behind the landmark
+    if (S.demand) { const lm = (t) => (S.landmark && S.landmark.re && S.landmark.re.test(t) ? 1 : 0), dm = (t) => (S.demand.test(t) ? 1 : 0); tops = tops.map((t, i) => [t, i]).sort((a, b) => lm(b[0]) - lm(a[0]) || dm(b[0]) - dm(a[0]) || a[1] - b[1]).map((x) => x[0]); }
     tops = tops.slice(0, 6);
-    const title = [`${sh} Christmas Events ${yr}: ${n} Things to Do with Kids`, `${sh} Christmas Events ${yr}: ${n} for Kids and Families`, `${sh} Christmas Events ${yr} for Kids and Families`].find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
+    const title = [`${sh} Christmas Events ${yr}: ${n} Things to Do with Kids`, `${sh} Christmas Events ${yr}: ${n} for Kids and Families`, `${sh} Christmas Events ${yr}: ${n} Things to Do`, `${sh} Christmas Events ${yr} for Kids and Families`].find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
     /* Dec 7 2026 (Matt: maximize CTR): named events are what searchers click, so the description takes the best-ranked
        picks that fit in 158 characters, up to three, in rank order (a long name is skipped, never cut). It tries the
        full lead and tail first, then a shorter tail, then a shorter lead, and keeps whichever names the most events. */

@@ -10,6 +10,9 @@ export default {
   guide: "/texas-events/san-antonio/best-christmas-activities",
   stay22: { lat: "29.4241", lng: "-98.4886", v: "the River Walk, San Antonio", c: "san-antonio-this-weekend-map" },
   short: "San Antonio",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /coca[- ]cola|river walk|river of lights|santa wonderland|christmas train/i,
   // San Antonio by ZIP (the guide's Events, Dec 7: Downtown 27 with the 4 that have no ZIP, West and South Side 11,
   // Brackenridge and Alamo Heights 5, North and Northeast 5, Northwest 4, Beyond San Antonio 4), downtown first
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();

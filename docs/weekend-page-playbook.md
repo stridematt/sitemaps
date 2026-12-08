@@ -253,6 +253,25 @@ All in `worker/src/index.js` unless noted. Search for these names:
   `page,query,impressions,clicks,position`, filter on both paths) for queries where both pages show.
 - Never request indexing in Search Console; Google finds the page through the 301 and the sitemap.
 
+### 7a. Search Console decides the names (Dec 7 2026)
+
+Supermetrics reads Search Console (site `sc-domain:rallytakesthetrain.com`, data source GW). Before a city's titles
+are final, pull its queries for the last 90 days, site-wide, and set these in the city's file:
+
+- `seo`: the city as people type it, when that differs from `short`. "christmas events los angeles" had 173 impressions
+  and "la christmas events" 8, so LA's titles say Los Angeles; Salt Lake City likewise (81 against 6). `short` stays for
+  the body and the FAQ.
+- `guideName`: the season guide's name when people search a region, not the city. Dallas's guide is "DFW Christmas
+  Events 2026" ("christmas events dfw 2026" was its top query); the weekend page stays "Dallas".
+- `demand`: a pattern for the events people search by name in that city (NYC's Holiday Nostalgia Train, Fort Worth's
+  Cowboy Santa, Denver's Zoo Lights). They are named right after the landmark in both descriptions.
+
+What the last 28 days of every weekend page's queries showed: searches with "today", "tonight", "free", "santa" or
+"december" click far more often than plain "christmas activities" (13 to 44 percent against 3), so the free count and
+the dates stay in every description. Titles stay within 60 characters; a long name moves the city first, then shortens
+the date to "Dec 12, 13", before it gives up the count. Re-pull after two weeks: the new addresses only started
+collecting data on Dec 6.
+
 ## 7b. AI search (ChatGPT, Perplexity, Claude, Google AI answers)
 
 - AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) are allowed by robots.txt; keep it that way.

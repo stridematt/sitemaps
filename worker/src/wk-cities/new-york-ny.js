@@ -6,6 +6,9 @@ export default {
   // Stay22 (loaded by the Worker on this page only): hotel map center, its area name and campaign
   stay22: { lat: "40.7587", lng: "-73.9787", v: "Midtown Manhattan", c: "nyc-this-weekend-map" },
   short: "NYC",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /nostalgia train|holiday train show|grand central holiday fair|origami|santaland|lightscape/i,
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 3), l = String(loc || "").toLowerCase();
     if (/^10[012]$/.test(z) || (l === "new york" || l === "manhattan") && !z) return "Manhattan";
     if (z === "112" || l === "brooklyn") return "Brooklyn";

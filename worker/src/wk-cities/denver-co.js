@@ -9,6 +9,9 @@ export default {
   guide: "/colorado-events/denver/best-christmas-activities",
   stay22: { lat: "39.7527", lng: "-104.9997", v: "Downtown Denver", c: "denver-this-weekend-map" },
   short: "Denver",
+  // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
+  // right after the landmark when the weekend page and the guide pick which events to name in their descriptions
+  demand: /zoo lights|christmas train|santa train|gaylord|elitch|parade of lights/i,
   // Denver by ZIP (the guide's Events, Dec 7: Downtown 21, City Park and Cherry Creek 7, West and North Denver 4,
   // South Suburbs 3, Around Denver 3 with Aurora, Georgetown and Golden), downtown first
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
