@@ -529,6 +529,14 @@ After Matt merges (the deploy takes a few minutes; poll the page until the new m
 - **PRs merge fast**: Matt often merges before a follow-up commit lands. Check `merged` before pushing more to a branch,
   and open a new PR when it has merged.
 
+- **Batches of 10** (Dec 7, batch 1: Phoenix to Nashville): pull every guide's live HTML once with Firecrawl
+  (`rawHtml`, 1 credit each), count its JSON-LD Events by ZIP for the areas, run one Supermetrics query for all ten
+  cities' Search Console terms, then write the ten settings files, tests (events taken from the live guides) and
+  records in one PR. Copy the guides to `/home/claude/dyn/wk-guide_<city>.html` and `wkcity.test.mjs` checks the
+  cross-city uniqueness locally too. A landmark `tip` of the city's own adds unique words when a pair is near 80%.
+- **A landmark whose card is one word** ("Wildlights") was dropped from both descriptions by the two-word rule; the
+  description code now names it as `landmark.name` does (Dec 7).
+
 ## 11. NYC history (for reference)
 
 PRs: #640 (move, 301, borough sections), #643 (families' picks, offers, videos, day plans, plan counter), #645 (filter
