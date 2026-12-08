@@ -184,6 +184,58 @@ export const EXTRA_EVENTS = [{
   related: [
     ["/new-york-events/new-york-city/best-christmas-activities/wollman-rink-ice-skating-in-central-park", "Ice skating at Wollman Rink in Central Park", "Our date night guide, a short walk up 6th Avenue"],
   ],
+}, {
+  // Dec 8 2026 (Matt): a private Christmas walking tour in Chicago that ends at Christkindlmarket, sold on Viator. We have
+  // not taken it, and the page says so. Facts from the Viator listing (in our own words) and the market's dates from our
+  // Chicago guide (Daley Plaza, Nov 20 to Dec 24). Featured: gold card on the guide, top pick, gold box on the weekend page.
+  tpl: "tour",
+  guide: "/illinois-events/chicago/best-christmas-activities",
+  oldBase: "/christmas-events/chicago-il",
+  slug: "private-christmas-walking-tour-with-christkindlmarket",
+  index: false,   // new page: noindex and out of the sitemap until Matt reviews it (AGENTS.md rule 8); set true to release
+  featured: true,
+  id: "ev-chicago-private-christmas-walking-tour-with-christkindlmarket",
+  after: "ev-chicago-christkindlmarket-chicago",
+  name: "Private Christmas Walking Tour with Christkindlmarket",
+  short: "Christmas walking tour",
+  town: "Chicago", cityState: "Chicago, IL", tz: "America/Chicago",
+  from: "2026-11-20", to: "2026-12-24",
+  whenText: "While Christkindlmarket is open, November 20 to December 24, 2026; about 2 hours, at a time you pick",
+  place: "American Girl Place Chicago (meeting point)",
+  where: "Meet at the entrance of American Girl Place, 835 N Michigan Ave, Chicago, IL 60611. Ends at Christkindlmarket, Daley Plaza, 50 W Washington St",
+  mapQ: "American Girl Place Chicago, 835 N Michigan Ave, Chicago, IL 60611",
+  lat: 41.8977, lng: -87.6244,
+  addr: { "@type": "PostalAddress", streetAddress: "835 N Michigan Ave", addressLocality: "Chicago", addressRegion: "IL", postalCode: "60611", addressCountry: "US" },
+  cost: "On Viator from $1,029 (private tour for your group, checked Dec 8, 2026)",
+  ages: "Most travelers can take part; not wheelchair accessible",
+  host: { name: "Viator", url: "https://www.viator.com/tours/Chicago/Magic-Christmas-Tour-in-Chicago-Illinois-city/d673-209615P2" },
+  market: { name: "Christkindlmarket Chicago", url: "https://www.christkindlmarket.com/", where: "Daley Plaza, 50 W Washington St", from: "2026-11-20", to: "2026-12-24" },
+  checked: "2026-12-08",
+  viator: "https://www.viator.com/tours/Chicago/Magic-Christmas-Tour-in-Chicago-Illinois-city/d673-209615P2?pid=P00336553&mcid=42383&medium=link",
+  viatorFrom: 1029,
+  cardTag: "Featured tour",
+  cta: "Book the private tour on Viator",
+  bookLabel: "See the route, what's included and how to book",
+  ours: ["A private guide walks just your group from Michigan Avenue, down State Street and into Christkindlmarket, in about two hours."],
+  intro: ["You meet at American Girl Place on Michigan Avenue and end at the market in Daley Plaza, with stories along the way about how European Christmas traditions came to Chicago."],
+  tip: "Book a late afternoon start so the Michigan Avenue and State Street lights are on by the time you walk them, and bring money for the market: food and gifts are not included.",
+  ldDesc: "A private, guided Christmas walk in Chicago for your group only: Michigan Avenue, State Street and Christkindlmarket at Daley Plaza, about two hours, booked on Viator.",
+  big: { mon: "Nov", day: "20", sub: "to Dec 24", kind: "Private tour" },
+  feature: {
+    text: "A private guide walks just your group from Michigan Avenue to State Street and into Christkindlmarket, in about two hours, while the lights are up. Free cancellation up to 24 hours before.",
+    price: "On Viator from $1,029 for a private tour.",
+    guide: "See the route and what's included",
+  },
+  stay22: { lat: "41.8920", lng: "-87.6262", v: "Michigan Avenue", c: "chi-christmas-walking-tour-map" },
+  links: [
+    ["/illinois-events/chicago/best-christmas-activities/this-weekend", "What is happening in Chicago today and this weekend", "Every Christmas event on today, Saturday and Sunday, with day plans"],
+    ["/illinois-events/chicago/best-christmas-activities", "Our Christmas in Chicago guide", "Every event we researched for the season, free ones included"],
+    ["/christmas-live-around-the-world?city=chicago-il", "Watch Christmas happen live in Chicago", "Videos from the markets, lights and tree lightings, as they are posted"],
+    ["/blog/christmas-train-ride-illinois", "Christmas train rides in Illinois", "Polar Express rides and more Christmas trains near Chicago"],
+  ],
+  related: [
+    ["/christmas-events/christkindlmarket-chicago-il", "Christkindlmarket Chicago", "Daley Plaza, November 20 to December 24, where the tour ends"],
+  ],
 }];
 
 const ICON = {
@@ -209,12 +261,12 @@ export function extraCard(E) {
   const li = (k, label, v) => `<li><span class="rtt-xc__i" title="${label}">${icon(k)}</span><span class="rtt-xc__sr">${label}: </span><span class="rtt-xc__v">${v}</span></li>`;
   const page = SITE + extraUrl(E);
   return `<section class="rtt-pe-ride${E.featured ? " rtt-feat" : ""}" id="${E.id}" aria-labelledby="${E.id}-h" data-xf-ty="outing" data-xf-fl="" data-xf-town="${esc(E.town)}" data-cal="${esc(JSON.stringify(cal))}" data-rtt-extra="${esc(E.slug)}">
-  ${E.featured ? `<p class="rtt-feat__k">Featured</p>` : ""}<div class="rtt-xh"><a class="rtt-xt-go" href="${page}" tabindex="-1" aria-hidden="true"><div class="rtt-xt" aria-hidden="true"><span class="rtt-xt__m">${MON[+E.from.slice(5, 7) - 1]}</span><span class="rtt-xt__d">${+E.from.slice(8, 10)}</span><span class="rtt-xt__s">to ${md(E.to)}</span></div></a><div><p class="rtt-pe-ride__op"><span class="rtt-pe-tag rtt-pe-tag--lic">Christmas event</span></p>
+  ${E.featured ? `<p class="rtt-feat__k">Featured</p>` : ""}<div class="rtt-xh"><a class="rtt-xt-go" href="${page}" tabindex="-1" aria-hidden="true"><div class="rtt-xt" aria-hidden="true"><span class="rtt-xt__m">${MON[+E.from.slice(5, 7) - 1]}</span><span class="rtt-xt__d">${+E.from.slice(8, 10)}</span><span class="rtt-xt__s">to ${md(E.to)}</span></div></a><div><p class="rtt-pe-ride__op"><span class="rtt-pe-tag rtt-pe-tag--lic">${esc(E.cardTag || "Christmas event")}</span></p>
   <h3 id="${E.id}-h"><a class="rtt-evp-h" href="${page}" data-rtt-evp="${esc(E.slug)}">${esc(E.name)}</a></h3></div></div>
-  <ul class="rtt-xc" role="list">${li("when", "When", esc(E.whenText) + ". " + E.hours.map((h) => esc(h[0] + " " + h[1])).join(", ") + ".")}${li("where", "Where", `<a class="rtt-map" href="${esc(mapUrl(E))}" target="_blank" rel="noopener" data-map data-ke-skip data-map-n="${esc(E.name)}">${esc(E.where)}<span class="rtt-map__sr"> (opens in maps)</span></a>`)}${li("cost", "Cost", esc(E.cost))}${li("ages", "Ages", esc(E.ages))}</ul>
-  <p class="rtt-vt"><a class="rtt-vt__go" href="${esc(E.viator)}" ${VIATOR_ATTRS}>Get skating tickets on Viator<span class="rtt-sr"> (opens in a new tab)</span></a><span class="rtt-vt__n">Viator link: we may earn a commission, at no cost to you.</span></p>
+  <ul class="rtt-xc" role="list">${li("when", "When", esc(E.whenText) + ". " + (E.hours || []).map((h) => esc(h[0] + " " + h[1])).join(", ") + (E.hours ? "." : ""))}${li("where", "Where", `<a class="rtt-map" href="${esc(mapUrl(E))}" target="_blank" rel="noopener" data-map data-ke-skip data-map-n="${esc(E.name)}">${esc(E.where)}<span class="rtt-map__sr"> (opens in maps)</span></a>`)}${li("cost", "Cost", esc(E.cost))}${li("ages", "Ages", esc(E.ages))}</ul>
+  <p class="rtt-vt"><a class="rtt-vt__go" href="${esc(E.viator)}" ${VIATOR_ATTRS}>${esc(E.cta || "Get skating tickets on Viator")}<span class="rtt-sr"> (opens in a new tab)</span></a><span class="rtt-vt__n">Viator link: we may earn a commission, at no cost to you.</span></p>
   <details class="rtt-xd rtt-xd--tip"><summary><span class="rtt-xd__sp" aria-hidden="true">&#10022;</span><span>Expand to see the parent tip</span><span class="rtt-xd__sp rtt-xd__sp--2" aria-hidden="true">&#10022;</span></summary><div class="rtt-xd__b"><p>${esc(E.ours[0])}</p>${E.intro.map((p) => `<p>${esc(p)}</p>`).join("")}<p class="rtt-ev__tip"><b>Our tip:</b> ${esc(E.tip)}</p><dl><dt>Host</dt><dd><a href="${esc(E.host.url)}" target="_blank" rel="noopener">${esc(E.host.name)}<span class="rtt-sr"> (opens in a new tab)</span></a></dd><dt>Address</dt><dd>${esc(E.where)}</dd><dt>Tickets</dt><dd><a href="${esc(E.viator)}" ${VIATOR_ATTRS}>Viator<span class="rtt-sr"> (opens in a new tab)</span></a></dd><dt>Confirmed</dt><dd>On the host&rsquo;s page, checked <time datetime="${E.checked}">${longDate(E.checked)}</time></dd></dl></div></details>
-  <a class="rtt-pe-ride__book" href="${page}" data-rtt-evp="${esc(E.slug)}">See hours, prices and tickets</a>
+  <a class="rtt-pe-ride__book" href="${page}" data-rtt-evp="${esc(E.slug)}">${esc(E.bookLabel || "See hours, prices and tickets")}</a>
 </section>`;
 }
 
@@ -231,13 +283,13 @@ export const EXTRA_CSS = `<style id="rtt-vt-css">${FEAT_CSS}.rtt-post p.rtt-vt{d
 // the Event for the guide's structured data (our own words; the offer links to Viator for tickets)
 export function extraEventLd(E, guideUrl) {
   return {
-    "@type": "Event", "@id": `${guideUrl}#event-${E.id.replace(/^ev-/, "")}`, name: `${E.name} in New York, NY`, alternateName: E.name,
-    description: `Ice skating in Central Park. ${E.ours[0]} ${E.intro.join(" ")} Our tip: ${E.tip}`,
+    "@type": "Event", "@id": `${guideUrl}#event-${E.id.replace(/^ev-/, "")}`, name: `${E.name} in ${E.cityState || "New York, NY"}`, alternateName: E.name,
+    description: E.ldDesc || `Ice skating in Central Park. ${E.ours[0]} ${E.intro.join(" ")} Our tip: ${E.tip}`,
     startDate: E.from, endDate: E.to, eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    eventSchedule: { "@type": "Schedule", startDate: E.from, endDate: E.to, repeatFrequency: "P1D", scheduleTimezone: "America/New_York" },
-    location: { "@type": "Place", name: E.place, geo: { "@type": "GeoCoordinates", latitude: E.lat, longitude: E.lng }, address: { "@type": "PostalAddress", streetAddress: "Central Park, enter at 59th Street and Sixth Avenue", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" } },
+    eventSchedule: { "@type": "Schedule", startDate: E.from, endDate: E.to, repeatFrequency: "P1D", scheduleTimezone: E.tz || "America/New_York" },
+    location: { "@type": "Place", name: E.place, geo: { "@type": "GeoCoordinates", latitude: E.lat, longitude: E.lng }, address: E.addr || { "@type": "PostalAddress", streetAddress: "Central Park, enter at 59th Street and Sixth Avenue", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" } },
     organizer: { "@type": "Organization", name: E.host.name, url: E.host.url },
-    offers: { "@type": "AggregateOffer", url: E.viator, priceCurrency: "USD", lowPrice: String(E.lowPrice), highPrice: String(E.highPrice), availability: "https://schema.org/InStock" },
+    offers: E.lowPrice ? { "@type": "AggregateOffer", url: E.viator, priceCurrency: "USD", lowPrice: String(E.lowPrice), highPrice: String(E.highPrice), availability: "https://schema.org/InStock" } : { "@type": "Offer", url: E.viator, priceCurrency: "USD", price: String(E.viatorFrom), availability: "https://schema.org/InStock" },
     url: SITE + extraUrl(E), mainEntityOfPage: SITE + extraUrl(E), inLanguage: "en-US", isAccessibleForFree: false,
     audience: { "@type": "PeopleAudience", audienceType: "Families with children" },
   };
@@ -246,7 +298,7 @@ export function extraEventLd(E, guideUrl) {
 /* Dec 8 2026 (Matt): the event in the guide's top picks (#rtt-big) and as the first stop of its date plan */
 function bigPick(E) {
   const b = E.big;
-  return `<li${E.featured ? ' class="rb-feat"' : ""}><a href="${esc(extraUrl(E))}"><span class="rb-d"><i>${esc(b.mon)}</i><b>${esc(b.day)}</b><em>${esc(b.sub)}</em></span><span class="rb-t"><strong>${esc(E.name)}</strong><span class="rb-m">${E.featured ? `<span class="rb-fk">Featured</span>` : ""}<span class="rb-k"><span aria-hidden="true">\u2713 </span>Confirmed</span>${esc(b.kind)} \u00b7 New York</span></span></a></li>`;
+  return `<li${E.featured ? ' class="rb-feat"' : ""}><a href="${esc(extraUrl(E))}"><span class="rb-d"><i>${esc(b.mon)}</i><b>${esc(b.day)}</b><em>${esc(b.sub)}</em></span><span class="rb-t"><strong>${esc(E.name)}</strong><span class="rb-m">${E.featured ? `<span class="rb-fk">Featured</span>` : ""}<span class="rb-k"><span aria-hidden="true">\u2713 </span>Confirmed</span>${esc(b.kind)} \u00b7 ${esc(E.town)}</span></span></a></li>`;
 }
 function addBigPick(html, E) {
   if (!E.big || html.includes(`data-xbig="${E.id}"`)) return html;
@@ -283,7 +335,7 @@ function addDatePlan(html, E) {
 
 /* a guide gets its extra cards (after the named card, else first among the events) and their Events */
 // the Rockettes page shares the Viator banner, the widget and Matt's links with the first event
-EXTRA_EVENTS.slice(1).forEach((E) => { for (const k of ["banner", "widget", "links"]) if (E[k] === undefined) E[k] = EXTRA_EVENTS[0][k]; });
+EXTRA_EVENTS.slice(1).forEach((E) => { for (const k of E.guide === EXTRA_EVENTS[0].guide ? ["banner", "widget", "links"] : ["banner"]) if (E[k] === undefined) E[k] = EXTRA_EVENTS[0][k]; });
 
 export function extraCards(html, path) {
   const list = EXTRA_EVENTS.filter((E) => path === E.guide || path === E.oldBase);
@@ -335,8 +387,8 @@ export function extraWeekendFeature(base, newBase, day, lastDay) {
   return css + list.map((E) => `<section class="rtt-wkf" id="featured" aria-labelledby="wkf-h" data-xf-feat="${esc(E.slug)}">
 <div class="rtt-wkf__in">${E.img ? `<a href="${esc(extraUrl(E))}" tabindex="-1" aria-hidden="true"><img src="${EXTRA_IMG_PATH}${E.img.key}" width="${E.img.w}" height="${E.img.h}" alt="" loading="lazy" decoding="async"></a>` : ""}
 <div><p class="rtt-wkf__k">Featured</p><h2 id="wkf-h"><a href="${esc(extraUrl(E))}">${esc(E.name)}</a></h2>
-<p>Open every day through ${esc(longDate(E.to))}. We skated here on a date night, just the two of us, and stayed as long as we liked under the rink lights. Buy tickets before you go: the walk-up lines are huge.</p>
-<p class="rtt-wkf__p">On Viator: adults $40, kids 4 to 12 and seniors $28.</p>
-<p class="rtt-wkf__go"><a class="rtt-wkf__v" href="${esc(E.viator)}" ${VIATOR_ATTRS} data-place="weekend_featured">Get skating tickets on Viator<span class="rtt-sr"> (opens in a new tab)</span></a><a class="rtt-wkf__g" href="${esc(extraUrl(E))}">Read our date night guide</a></p>
+<p>${E.feature ? esc(E.feature.text) : `Open every day through ${esc(longDate(E.to))}. We skated here on a date night, just the two of us, and stayed as long as we liked under the rink lights. Buy tickets before you go: the walk-up lines are huge.`}</p>
+<p class="rtt-wkf__p">${esc(E.feature ? E.feature.price : "On Viator: adults $40, kids 4 to 12 and seniors $28.")}</p>
+<p class="rtt-wkf__go"><a class="rtt-wkf__v" href="${esc(E.viator)}" ${VIATOR_ATTRS} data-place="weekend_featured">${esc(E.cta || "Get skating tickets on Viator")}<span class="rtt-sr"> (opens in a new tab)</span></a><a class="rtt-wkf__g" href="${esc(extraUrl(E))}">${esc(E.feature ? E.feature.guide : "Read our date night guide")}</a></p>
 <p class="rtt-vt__n">We earn a commission if you book through this link, at no cost to you.</p></div></div></section>`).join("");
 }
