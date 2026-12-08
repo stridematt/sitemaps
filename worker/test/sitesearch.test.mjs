@@ -91,7 +91,8 @@ assert.ok(SS_LOADER.length < 5000, "loader stays small");
     { id: "fareharbor:boat:9", name: "Lights Cruise", place: "Austin", price: "", co: "boat", cur: "GBP", bs: "group", lo: 120, lat: 30.3, lng: -97.7, nx: "2026-12-08" },
     { id: "fareharbor:eu:3", name: "Weihnachtsmarkt Walk", place: "Austin", price: "$30 adults", co: "eu", cur: "EUR", bs: "person", lo: 18.5, lat: 30.2, lng: -97.8, nx: "2026-12-09" }];
   let sqlSeen = "";
-  const db = { prepare: (sql) => ({ bind: () => ({ all: async () => { sqlSeen = sql; return { results: res }; } }) }) };
+  let vRes = [];
+  const db = { prepare: (sql) => ({ bind: () => ({ all: async () => { if (/provider = 'viator'/.test(sql)) return { results: vRes }; sqlSeen = sql; return { results: res }; } }) }) };
   const x = await offersFor({ OFFERS_DB: db }, ["santa"], { lat: 30.27, lng: -97.74 }, "", "2026-12-06");
   assert.equal(x.length, 3, "three sellers");
   assert.deepEqual(x.map((o) => o.nm), ["Santa Pat Visit for 1-5", "Lights Cruise", "Weihnachtsmarkt Walk"], "one listing per seller, nearest first");
@@ -105,6 +106,12 @@ assert.ok(SS_LOADER.length < 5000, "loader stays small");
   const tr = await offersFor({ OFFERS_DB: db }, [], { lat: 30.27, lng: -97.74 }, "", "2026-12-06", { trains: 1, skip: ["pat"] });
   assert.match(sqlSeen, /LIKE '% train %'/, "the trains group reads train offers, Christmas or not");
   assert.ok(!tr.some((o) => /Santa Pat/.test(o.nm)), "never a seller already shown above");
+  // Dec 7 2026: the third card goes to a Viator tour when one matches; FareHarbor keeps the first two
+  vRes = [{ id: "viator:9p1:9P1", pv: "viator", name: "Santa Trolley Tour", place: "Austin", price: "", co: "9p1", cur: "USD", bs: "person", lo: 40, lat: 30.27, lng: -97.74, nx: "2026-12-07", img: "https://media.tacdn.com/a.jpg" }];
+  const xv = await offersFor({ OFFERS_DB: db }, ["santa"], { lat: 30.27, lng: -97.74 }, "", "2026-12-06");
+  assert.deepEqual(xv.map((o) => o.nm), ["Santa Pat Visit for 1-5", "Lights Cruise", "Santa Trolley Tour"]);
+  assert.equal(xv[2].img, "https://media.tacdn.com/a.jpg");
+  vRes = [];
 }
 
 // ---- Christmas Live badges ----

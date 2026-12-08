@@ -1,7 +1,7 @@
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { scheduleDates, scheduleFrom, viatorKinds, viatorCity, viatorTick, viatorCities, viatorOk, XMAS_RE } from "../src/viator.js";
+import { scheduleDates, scheduleFrom, viatorKinds, viatorCity, viatorDest, viatorTick, viatorCities, viatorOk, XMAS_RE } from "../src/viator.js";
 import { PROVIDERS, offersTick, bookRedirect, card } from "../src/offers.js";
 import { WK_CITIES } from "../src/wk-cities/index.js";
 
@@ -20,6 +20,8 @@ assert.deepEqual(scheduleDates(sched, "2026-12-07", "2026-12-20"), ["2026-12-11"
 assert.equal(scheduleFrom(sched), 49.5);
 assert.deepEqual(scheduleDates({ bookableItems: [{ seasons: [{ startDate: "2026-12-01", pricingRecords: [{ daysOfWeek: ["MONDAY"], unavailableDates: [{ date: "2026-12-14" }] }] }] }] }, "2026-12-07", "2026-12-21"), ["2026-12-07", "2026-12-21"]);
 assert.ok(XMAS_RE.test("San Antonio Holiday Lights Trolley Tour") && !XMAS_RE.test("Alamo History Walking Tour"));
+for (const t of ["Dallas Highlights Tour", "75 Min Dallas City Highlights Tour", "BEYOND Light Show & Meditation", "Santa Monica Bike Tour", "Carolina BBQ Tour"]) assert.ok(!XMAS_RE.test(t), t);
+for (const t of ["Dyker Heights Lights Tour", "Dallas Christmas Lights Tour", "North Pole Express Houston Bus Tour with Santa", "Chicago Private Holiday Tour 1-5ppl", "Christmas Caroling Trolley"]) assert.ok(XMAS_RE.test(t), t);
 assert.equal(viatorKinds("Christmas Lights River Cruise"), "lights water");
 
 // the weekend cities, San Antonio and Salt Lake City first
@@ -40,17 +42,30 @@ const fake = async (url, init = {}) => {
   calls.push({ url, init });
   assert.equal(init.headers["exp-api-key"], "k"); assert.equal(init.headers.accept, "application/json;version=2.0");
   if (url.includes("/availability/schedules/")) return new Response(JSON.stringify(sched));
+  if (url.endsWith("/products/tags")) return new Response(JSON.stringify({ tags: [{ tagId: 21, allNamesByLocale: { en: "Christmas" } }, { tagId: 22, allNamesByLocale: { en: "Walking Tours" } }] }));
+  if (url.includes("/products/search")) return new Response(JSON.stringify({ products: [{ productCode: "12345P1", title: "Holiday Lights Trolley Tour" }, { productCode: "777P7", title: "River Walk Cruise and Dinner" }, { productCode: "333P2", title: "Christmas Pub Crawl" }] }));
+  if (url.endsWith("/destinations")) return new Response(JSON.stringify({ destinations: [
+    { destinationId: 999, name: "San Antonio", type: "CITY", center: { latitude: -33.59, longitude: -71.61 } },   // the one in Chile
+    { destinationId: 910, name: "San Antonio", type: "CITY", center: { latitude: 29.42, longitude: -98.49 } },
+    { destinationId: 5200, name: "Salt Lake City", type: "CITY", center: { latitude: 40.76, longitude: -111.89 } },
+    { destinationId: 77, name: "Midtown", type: "NEIGHBORHOOD", center: { latitude: 33.75, longitude: -84.39 } }, { destinationId: 784, name: "Atlanta Metro", type: "CITY", center: { latitude: 33.80, longitude: -84.40 } }] }));
   const b = JSON.parse(init.body);
   if (b.searchTypes[0].searchType === "DESTINATIONS") return new Response(JSON.stringify({ destinations: { results: [{ id: 910, name: "San Antonio" }] } }));
   return new Response(JSON.stringify({ products: { results: prods } }));
 };
 const env = { VIATOR_API_KEY: "k", OFFERS_DB: d1(), RTT_ASSETS: kv() };
+// the destination: Viator's list down, so the name search answers; then the list, matched by name and distance
+assert.deepEqual(await viatorDest(env, cities[0], async (url, init) => (url.endsWith("/destinations") ? new Response("{}", { status: 500 }) : fake(url, init)), kv()), { id: "910", name: "San Antonio", by: "search" });
+assert.deepEqual(await viatorDest(env, cities[0], fake, kv()), { id: "910", name: "San Antonio", km: 1, by: "list" }, "the San Antonio in Texas, not the one in Chile");
+assert.equal((await viatorDest(env, cities.find((c) => c.slug === "atlanta-ga"), fake, kv())).id, "784", "no exact name: the nearest city, not a neighborhood");
+calls.length = 0;
 const rows = await viatorCity(env, cities[0], fake);
 assert.equal(rows.length, 1, "history tour and pub crawl left out");
 assert.equal(rows[0].id, "viator:12345p1:12345P1"); assert.equal(rows[0].url, URL0, "productUrl kept exactly");
 assert.equal(rows[0].image, "https://media.tacdn.com/a.jpg"); assert.equal(rows[0].duration, "1.5 hours");
-assert.ok(calls.every((c) => c.url.includes("campaign-value=rally")));
-assert.equal(await env.RTT_ASSETS.get("viator:dest:san-antonio-tx"), "910");
+assert.ok(calls.filter((c) => c.init.method === "POST").every((c) => c.url.includes("campaign-value=rally")));
+assert.deepEqual(rows.meta, { dest: "910", dest_name: "San Antonio", dest_km: 1, dest_by: "list", seen: 3, tags: ["Christmas"], tagged: 3, tag_only: ["River Walk Cruise and Dinner"] }, "tagged tours are reported, not stored");
+assert.equal((await env.RTT_ASSETS.get("viator:dest2:san-antonio-tx", "json")).id, "910");
 assert.ok(!JSON.stringify(rows).includes("review"), "no Viator reviews stored");
 
 // the tick: one city per run, rows in the offers database, then the regular refresh fills dates and price
@@ -58,7 +73,7 @@ env.OFFERS_DB.exec(readFileSync(new URL("../offers/schema.sql", import.meta.url)
 const now = Date.parse("2026-12-07T20:00:00Z");
 const r1 = await viatorTick(env, cities, now, fake);
 assert.deepEqual(r1.cities.map((c) => c.city), cities.slice(0, 4).map((c) => c.slug), "four cities per run, San Antonio and Salt Lake City first");
-assert.deepEqual(r1.cities[0], { city: "san-antonio-tx", found: 1 });
+assert.equal(r1.cities[0].city, "san-antonio-tx"); assert.equal(r1.cities[0].found, 1); assert.equal(r1.cities[0].seen, 3);
 const r2 = await viatorTick(env, cities, now, fake);
 assert.equal(r2.cities[0].city, cities[4].slug, "the first four are done for today");
 await viatorTick(env, cities, now, fake);

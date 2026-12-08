@@ -15,7 +15,8 @@ export const VIATOR_CAMPAIGN = "rally";
 // below still keeps only Christmas and holiday tours
 const TERMS = ["christmas", "holiday", "christmas lights", "lights tour", "santa", "winter", "festive", "nutcracker"];
 // a product counts as Christmas only when its own title says so
-export const XMAS_RE = /christmas|xmas|holiday|santa|nutcracker|festive|winter ?wonderland|yuletide|noel|navidad|carol|light(s)? (tour|display|show|cruise|trolley|ride)|lights tour|polar express|gingerbread|grinch|reindeer|north pole|sleigh/i;
+// Dec 7 2026: "lights tour" needs a word start ("Dallas Highlights Tour" matched "lights Tour"), and a plain "light show" is not Christmas
+export const XMAS_RE = /christmas|xmas|\bholidays?\b|\bsanta\b(?! (monica|barbara|fe|cruz|ana|catalina|clara|rosa|ynez|maria|anita|clarita|susana|paula))|nutcracker|festive|winter ?wonderland|yuletide|\bnoel\b|navidad|\bcarol(s|ing)?\b|\blights (tour|display|cruise|trolley|ride)|polar express|gingerbread|grinch|reindeer|north pole|sleigh/i;
 // family pages: no drinking tours (Dec 7 2026: the first Atlanta pull had a "BYOB Holiday Lights Tour")
 const SKIP_RE = /halloween|thanksgiving|new year'?s eve|pub crawl|bar crawl|bar hop|booze|byob|cocktail|brewery|distillery|beer|wine|whiske?y|drinks?\b|happy hour|ghost|haunted|lgbt|bachelorette|adults?[ -]only|21\+/i;
 export const viatorOk = (title) => XMAS_RE.test(title || "") && !SKIP_RE.test(title || "");
@@ -75,34 +76,77 @@ function photo(p) {
   return v && /^https:\/\//.test(v.url) ? v.url : "";
 }
 
-/* One city: its Viator destination (cached), then its Christmas tours. Returns the rows to upsert. */
-export async function viatorCity(env, c, f = fetch, kv = env.RTT_ASSETS) {
-  const key = "viator:dest:" + c.slug;
-  let dest = kv ? await kv.get(key) : null;
-  if (!dest) {
-    const j = await vPost(env, "/search/freetext", { searchTerm: c.city, searchTypes: [{ searchType: "DESTINATIONS", pagination: { start: 1, count: 5 } }], currency: "USD" }, f);
+/* Dec 7 2026: which Viator destination a city is. The first pull found nothing for San Antonio: a name search can
+   land on another San Antonio. So the destination comes from Viator's own list (/destinations), matched by name AND by
+   distance from the city's coordinates; the name search is only the fallback. Kept in KV for 30 days. */
+let DESTS = null;
+const kmOf = (a, b, c, d) => { const R = Math.PI / 180, x = (d - b) * R * Math.cos(((a + c) / 2) * R), y = (c - a) * R; return Math.sqrt(x * x + y * y) * 6371; };
+export async function viatorDest(env, c, f = fetch, kv = env.RTT_ASSETS) {
+  const key = "viator:dest2:" + c.slug, had = kv ? await kv.get(key, "json") : null;
+  if (had && had.id) return had;
+  let out = null;
+  try {
+    if (!DESTS) DESTS = ((await vGet(env, "/destinations", f)).destinations || []).filter((d) => d && d.destinationId && d.center && d.center.latitude != null)
+      .map((d) => ({ id: String(d.destinationId), name: String(d.name || ""), type: d.type || "", la: +d.center.latitude, lo: +d.center.longitude }));
+    const near = DESTS.map((d) => ({ ...d, km: kmOf(c.lat, c.lng, d.la, d.lo) })).filter((d) => d.km <= 150).sort((x, y) => x.km - y.km), nm = c.city.toLowerCase();
+    const hit = near.find((d) => d.name.toLowerCase() === nm) || near.find((d) => d.km <= 40 && d.type === "CITY") || near.find((d) => d.km <= 40);
+    if (hit) out = { id: hit.id, name: hit.name, km: Math.round(hit.km), by: "list" };
+  } catch (e) { DESTS = null; }
+  if (!out) {
+    const j = await vPost(env, "/search/freetext", { searchTerm: c.city + (c.region ? ", " + c.region : ""), searchTypes: [{ searchType: "DESTINATIONS", pagination: { start: 1, count: 5 } }], currency: "USD" }, f);
     const rs = (j.destinations && j.destinations.results) || [];
-    const hit = rs.find((d) => d.name.toLowerCase() === c.city.toLowerCase()) || rs.find((d) => c.city.toLowerCase().startsWith(d.name.toLowerCase())) || rs[0];
-    if (!hit) return [];
-    dest = String(hit.id || hit.destinationId || ""); if (!dest) return []; if (kv) await kv.put(key, dest, { expirationTtl: 30 * 86400 });
+    const hit = rs.find((d) => String(d.name || "").toLowerCase() === c.city.toLowerCase()) || rs[0], id = hit && String(hit.id || hit.destinationId || "");
+    if (id) out = { id, name: String(hit.name || ""), by: "search" };
   }
+  if (out && kv) await kv.put(key, JSON.stringify(out), { expirationTtl: 30 * 86400 });
+  return out;
+}
+
+/* Viator's own Christmas tags (from /products/tags, kept a week). Dec 7 2026: looked at only, not shown yet. The health
+   page lists what a tag search finds beyond the title search (tag_only), so a person can judge whether tagged tours
+   belong on a Christmas page before any of them goes live. */
+export async function viatorXmasTags(env, f = fetch, kv = env.RTT_ASSETS) {
+  const k = "viator:xmastags", had = kv ? await kv.get(k, "json") : null; if (had) return had;
+  const j = await vGet(env, "/products/tags", f);
+  const ids = (j.tags || []).map((t) => ({ id: t.tagId, n: String((t.allNamesByLocale && (t.allNamesByLocale.en || t.allNamesByLocale["en-US"])) || t.tagName || "") }))
+    .filter((t) => Number.isFinite(t.id) && /christmas/i.test(t.n)).slice(0, 3);
+  if (kv) await kv.put(k, JSON.stringify(ids), { expirationTtl: 7 * 86400 });
+  return ids;
+}
+
+/* One city: its Viator destination, then its Christmas tours. Returns the rows to upsert; rows.meta says which
+   destination was searched and how many tours Viator returned before the title rules (for the health page). */
+export async function viatorCity(env, c, f = fetch, kv = env.RTT_ASSETS) {
+  const D = await viatorDest(env, c, f, kv);
+  if (!D) { const none = []; none.meta = { dest: null }; return none; }
+  const dest = D.id;
   const today = new Date().toISOString().slice(0, 10), to = new Date(Date.now() + 40 * 864e5).toISOString().slice(0, 10);
-  const seen = new Map();
+  const seen = new Map(), all = new Set();
   const res = await Promise.allSettled(TERMS.map((term) => vPost(env, "/search/freetext", { searchTerm: term, productFiltering: { destination: dest, dateRange: { from: today, to } }, searchTypes: [{ searchType: "PRODUCTS", pagination: { start: 1, count: 50 } }], currency: "USD" }, f)));
   if (res.every((r) => r.status === "rejected")) throw res[0].reason;
   for (const r of res) {
     for (const p of (r.status === "fulfilled" && r.value.products && r.value.products.results) || []) {
       if (!p.productCode || !p.productUrl || seen.has(p.productCode)) continue;
+      all.add(p.productCode);
       if (!viatorOk(p.title)) continue;
       seen.set(p.productCode, p);
     }
   }
-  return [...seen.values()].slice(0, 24).map((p) => ({
+  let tag = null;
+  try { const tags = await viatorXmasTags(env, f, kv); tag = { tags: tags.map((t) => t.n), tagged: 0, tag_only: [] };
+    const tr = await Promise.allSettled(tags.map((t) => vPost(env, "/products/search", { filtering: { destination: dest, tags: [t.id], startDate: today, endDate: to }, pagination: { start: 1, count: 50 }, currency: "USD" }, f)));
+    const got = new Map(); for (const r of tr) for (const p of (r.status === "fulfilled" && r.value.products) || []) if (p && p.productCode) got.set(p.productCode, String(p.title || ""));
+    tag.tagged = got.size; tag.tag_only = [...got].filter(([code, t]) => !seen.has(code) && !SKIP_RE.test(t)).slice(0, 8).map(([, t]) => t.slice(0, 70));
+    const bad = tr.find((r) => r.status === "rejected"); if (bad) tag.tag_error = String(bad.reason && bad.reason.message).slice(0, 160);
+  } catch (e) { tag = { tag_error: String(e && e.message).slice(0, 160) }; }
+  const rows = [...seen.values()].slice(0, 24).map((p) => ({
     id: `viator:${p.productCode.toLowerCase()}:${p.productCode}`, company: p.productCode.toLowerCase(), item: p.productCode,
     name: String(p.title).slice(0, 140), place: c.city, lat: c.lat, lng: c.lng, cell4: geohash(c.lat, c.lng, 4), cell5: geohash(c.lat, c.lng, 5),
     region: c.region || null, tz: c.tz, city_path: c.guide || null, kinds: viatorKinds(p.title), image: photo(p), url: p.productUrl,
     duration: p.duration && p.duration.fixedDurationInMinutes ? `${Math.round(p.duration.fixedDurationInMinutes / 6) / 10} hours` : null,
   }));
+  rows.meta = { dest: D.id, dest_name: D.name, dest_km: D.km, dest_by: D.by, seen: all.size, ...(tag || {}) };
+  return rows;
 }
 
 const TZ = { tx: "America/Chicago", il: "America/Chicago", ut: "America/Denver", co: "America/Denver", ca: "America/Los_Angeles", wa: "America/Los_Angeles", ny: "America/New_York", ga: "America/New_York" };
@@ -118,12 +162,12 @@ export function viatorCities(wk, first = []) {
    products that left the search stay until their schedule empties. Each city's last result is kept in KV
    ("viator:status") for /__rtt/offers/health, since Worker logs are not visible to the agents.
    DONE is versioned: raising it makes every city search again on the next runs (no manual KV clean-up). */
-const PER_RUN = 4, DONE = "viator:done3:";
+const PER_RUN = 4, DONE = "viator:done5:";
 export async function viatorTick(env, cities, now = Date.now(), f = fetch) {
   const r = await viatorRun(env, cities, now, f);
   if (r && r.cities && r.cities.length && env.RTT_ASSETS) {
     const all = (await env.RTT_ASSETS.get("viator:status", "json").catch(() => null)) || {}, at = new Date(now).toISOString();
-    for (const c of r.cities) all[c.city] = c.error ? { at, error: c.error } : { at, found: c.found };
+    for (const c of r.cities) { const { city, ...rest } = c; all[city] = { at, ...rest }; }
     await env.RTT_ASSETS.put("viator:status", JSON.stringify(all), { expirationTtl: 7 * 86400 });
   }
   return r;
@@ -153,7 +197,7 @@ async function viatorRun(env, cities, now, f) {
       for (const o of had) if (!viatorOk(o.name)) st.push(db.prepare("UPDATE offers SET status = 'hidden', hide_reason = 'title rules' WHERE id = ?1").bind(o.id)); } catch (e) { }
     try { await db.batch(st); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); out.push({ city: c.slug, error: "db " + String(e && e.message) }); break; }
     await kv.put(k, String(now), { expirationTtl: 3 * 86400 });
-    out.push({ city: c.slug, found: rows.length });
+    out.push({ city: c.slug, found: rows.length, ...(rows.meta || {}) });
   }
   return out.length ? { cities: out } : { idle: true };
 }
