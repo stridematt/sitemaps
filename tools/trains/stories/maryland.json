@@ -193,7 +193,8 @@
    "https://www.hmdb.org/m.asp?m=139111"
   ],
   "checked": "2026-12-04",
-  "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates."
+  "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates.",
+  "lightframe": true
  },
  "md-colesville": {
   "lede": "Holly TrolleyFest at the National Capital Trolley Museum in Colesville is a ride on a historic streetcar along the museum's mile-long woodland railway, with Santa and Mrs. Claus waiting to greet visitors, a holiday model railroad, children's crafts, hot chocolate and treats. It runs Saturdays and Sundays through December 23, 2026, from 10:30 am to 5:00 pm. Admission is $15 a person and must be bought in advance.",

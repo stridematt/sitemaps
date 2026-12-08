@@ -46,7 +46,8 @@
    "https://www.hodrrm.org/north-pole-express",
    "https://www.hodrrm.org/Body.cfm?id=156"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lightframe": true
  },
  "al-calera-day": {
   "lede": "Christmas at the Station is the Calera museum's daylight answer to the North Pole Express, and it is the one with steam. After a 45-minute ride on the decorated standard-gauge train, kids board the little Shelby and Southern, the museum's two-foot narrow gauge steam line, for a run down Candy Cane Lane.",
@@ -101,7 +102,8 @@
    "https://www.hodrrm.org/christmas-at-the-station",
    "https://www.hodrrm.org/body.cfm?id=6"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "al-huntsville-santa": {
   "lede": "The North Alabama Railroad Museum's Santa Train leaves from the restored Chase depot on the edge of Huntsville in stainless steel coaches built by Budd for the Pennsylvania Railroad around 1940. Santa meets the kids on the platform first, then the train makes a 30 to 40 minute run through the countryside.",

@@ -918,7 +918,8 @@
      "https://www.hodrrm.org/north-pole-express",
      "https://www.hodrrm.org/Body.cfm?id=156"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -1065,7 +1066,8 @@
      "https://www.hodrrm.org/christmas-at-the-station",
      "https://www.hodrrm.org/body.cfm?id=6"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -5489,7 +5491,8 @@
      "https://www.ncry.org/ride/train-of-lights/",
      "https://www.ncry.org/about/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -6285,7 +6288,8 @@
      "https://www.winetrain.com/our-experiences/santa-train-jolly-journeys/",
      "https://www.winetrain.com/faq/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -7350,7 +7354,8 @@
      "https://www.riverfoxtrain.com/trains/magical-christmas-train/",
      "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/?full-items=yes&flow=145013"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [
     [
@@ -8100,7 +8105,8 @@
      "https://fareharbor.com/embeds/book/ymsprr/items/678093/calendar/?ref=https%3A%2F%2Fymsprr.com",
      "https://ymsprr.com/about/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -8646,7 +8652,8 @@
      "https://coloradorailroadmuseum.org/railyard/"
     ],
     "checked": "2026-12-04",
-    "tip": "Arrive 30 to 45 minutes early but not more than an hour: the pre-show starts 30 minutes before showtime, and check-in will not hold you earlier."
+    "tip": "Arrive 30 to 45 minutes early but not more than an hour: the pre-show starts 30 minutes before showtime, and check-in will not hold you earlier.",
+    "lightframe": true
    },
    "notes": [
     [
@@ -9361,7 +9368,8 @@
      "https://www.georgetownlooprr.com/our-history/",
      "https://fareharbor.com/embeds/book/georgetownlooprr/items/661461/?full-items=yes&flow=1481525"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [
     [
@@ -9695,7 +9703,8 @@
      "https://www.georgetownlooprr.com/faqs-directions/",
      "https://fareharbor.com/embeds/book/georgetownlooprr/items/661457/?full-items=yes&flow=1481525"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [
     [
@@ -10802,7 +10811,8 @@
      "https://cumbrestoltec.com/things-to-do/"
     ],
     "checked": "2026-12-03",
-    "book": "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/"
+    "book": "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/",
+    "lightframe": true
    },
    "notes": []
   },
@@ -12643,7 +12653,8 @@
      "https://www.danburyrail.org/"
     ],
     "checked": "2026-12-02",
-    "book": "https://www.danburyrail.org/santa"
+    "book": "https://www.danburyrail.org/santa",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -16722,7 +16733,8 @@
      "https://www.samshortline.com/history-of-our-railroad-cars"
     ],
     "checked": "2026-12-03",
-    "tip": "Collect tickets at will call as soon as you reach the depot. They are not emailed, and on a night with four trains the window is busiest in the half hour before each departure."
+    "tip": "Collect tickets at will call as soon as you reach the depot. They are not emailed, and on a night with four trains the window is busiest in the half hour before each departure.",
+    "lightframe": true
    },
    "notes": [
     [
@@ -16921,7 +16933,8 @@
      "https://www.samshortline.com/seating",
      "https://www.samshortline.com/history-of-our-railroad-cars"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [
     [
@@ -17113,7 +17126,8 @@
      "https://www.samshortline.com/seating",
      "https://www.samshortline.com/history-of-our-railroad-cars"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": []
   },
@@ -17743,7 +17757,8 @@
      "https://www.hawaiianrailway.com/",
      "https://fareharbor.com/embeds/book/hawaiianrailway/items/765161/?full-items=yes&flow=1393959"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [
     [
@@ -24056,7 +24071,8 @@
      "https://fareharbor.com/embeds/book/kydinnertrain/items/721306/?full-items=yes"
     ],
     "checked": "2026-12-02",
-    "book": "https://fareharbor.com/embeds/book/kydinnertrain/items/721306/calendar/?ref=https%3A%2F%2Fwww.kydinnertrain.com"
+    "book": "https://fareharbor.com/embeds/book/kydinnertrain/items/721306/calendar/?ref=https%3A%2F%2Fwww.kydinnertrain.com",
+    "lightframe": true
    },
    "notes": [
     [
@@ -26829,7 +26845,8 @@
      "https://www.hmdb.org/m.asp?m=139111"
     ],
     "checked": "2026-12-04",
-    "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates."
+    "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates.",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -29317,7 +29334,8 @@
      "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"
     ],
     "checked": "2026-12-02",
-    "book": "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"
+    "book": "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -30033,7 +30051,8 @@
      "https://southernmichiganrailroad.com/santa-express.html",
      "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -30279,7 +30298,8 @@
      "https://duluthtrains.com/about/policies/",
      "https://duluthtrains.com/about/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -30426,7 +30446,8 @@
      "https://duluthtrains.com/event/christmas-city-express/",
      "https://duluthtrains.com/about/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -30617,7 +30638,8 @@
      "https://duluthtrains.com/about/",
      "https://julebyen.org/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [
     [
@@ -31520,7 +31542,8 @@
      "https://trainride.org/events/",
      "https://trainride.org/about/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -32906,7 +32929,8 @@
     "sources": [
      "https://www.amrailroad.com/excursions/holiday-specialty-rides"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -33670,7 +33694,8 @@
      "https://vtrailway.com/history/equipment-2/"
     ],
     "checked": "2026-12-02",
-    "tip": "Count benches, not seats: coach is sold by the two-person bench, so a family of three or five needs to buy an extra seat."
+    "tip": "Count benches, not seats: coach is sold by the two-person bench, so a family of three or five needs to buy an extra seat.",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -35168,7 +35193,8 @@
      "https://www.conwayscenic.com/"
     ],
     "checked": "2026-12-03",
-    "book": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662"
+    "book": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -35867,7 +35893,8 @@
      "https://www.conwayscenic.com/conway-scenic-railroad-our-story/",
      "https://www.conwayscenic.com/excursions/santas-holiday-express/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -36221,7 +36248,8 @@
      "https://gsscenic.com/frequently-asked-questions/",
      "https://gsscenic.com/granite-state-railway/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": []
   },
@@ -36978,7 +37006,8 @@
      "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/"
     ],
     "checked": "2026-12-02",
-    "book": "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/"
+    "book": "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -37116,7 +37145,8 @@
      "https://www.tristaterail.org/santatrain",
      "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -38194,7 +38224,8 @@
      "https://cumbrestoltec.com/unique-rail-experiences/chama-holiday-express/"
     ],
     "checked": "2026-12-03",
-    "book": "https://fareharbor.com/embeds/book/skyrailway/items/300218/?full-items=yes&ref=https%3A%2F%2Fwww.skyrailway.com"
+    "book": "https://fareharbor.com/embeds/book/skyrailway/items/300218/?full-items=yes&ref=https%3A%2F%2Fwww.skyrailway.com",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -38397,7 +38428,8 @@
      "https://www.skyrailway.com/train-rides/pablos-holiday-express/"
     ],
     "checked": "2026-12-03",
-    "book": "https://fareharbor.com/embeds/book/cumbrestoltec/?ref=https%3A%2F%2Fcumbrestoltec.com&flow=1702602"
+    "book": "https://fareharbor.com/embeds/book/cumbrestoltec/?ref=https%3A%2F%2Fcumbrestoltec.com&flow=1702602",
+    "lightframe": true
    },
    "notes": []
   },
@@ -41270,7 +41302,8 @@
      "https://adirondackrr.com/faq-thendara/"
     ],
     "checked": "2026-12-03",
-    "book": "https://adirondackrr.com/utica/adirondack-christmas-train/"
+    "book": "https://adirondackrr.com/utica/adirondack-christmas-train/",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -41494,7 +41527,8 @@
      "https://adirondackrr.com/faq-thendara/",
      "https://adirondackrr.com/faq-general/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": []
   },
@@ -41726,7 +41760,8 @@
      "https://adirondackrr.com/faq-general/",
      "https://adirondackrr.com/tupper-lake/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": []
   },
@@ -44640,7 +44675,8 @@
      "https://ageofsteamroundhouse.org/",
      "https://ageofsteamroundhouse.org/our-collection/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -46932,7 +46968,8 @@
      "https://www.mthoodrr.com/train-rides/hood-river-summer-train/"
     ],
     "checked": "2026-12-02",
-    "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel."
+    "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel.",
+    "lightframe": true
    },
    "notes": [
     [
@@ -48037,7 +48074,8 @@
      "https://oregoncoastscenic.org/train-rides/candy-cane-express/"
     ],
     "checked": "2026-12-03",
-    "book": "https://oregoncoastscenic.org/train-rides/candy-cane-express/"
+    "book": "https://oregoncoastscenic.org/train-rides/candy-cane-express/",
+    "lightframe": true
    },
    "notes": []
   },
@@ -49765,7 +49803,8 @@
      "https://www.colebrookdalerailroad.com/secret-valley/santas-polar-bear-express/",
      "https://www.colebrookdalerailroad.com/history-2/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [
     [
@@ -49932,7 +49971,8 @@
      "https://www.colebrookdalerailroad.com/excursions/twas-the-night-before-christmas-90-minutes/",
      "https://www.colebrookdalerailroad.com/history-2/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -50531,7 +50571,8 @@
      "https://kemptontrain.com/about-the-railroad/",
      "https://kemptontrain.com/faqs/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [
     [
@@ -50710,7 +50751,8 @@
      "https://kemptontrain.com/about-the-railroad/",
      "https://kemptontrain.com/faqs/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": [
     [
@@ -51782,7 +51824,8 @@
      "https://fareharbor.com/embeds/book/mhrailroad/?full-items=yes&flow=71153",
      "https://www.mhrailroad.com/about/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [
     [
@@ -53570,7 +53613,8 @@
      "https://thestourbridgeline.net/excursions",
      "https://thestourbridgeline.net/about-us"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": []
   },
@@ -53763,7 +53807,8 @@
      "https://eastbroadtop.com/ride/faq/",
      "https://eastbroadtop.com/about/history/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [
     [
@@ -53930,7 +53975,8 @@
      "https://rockhilltrolley.org/roster/",
      "https://eastbroadtop.com/events/christmas-coal-country/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -54922,7 +54968,8 @@
      "https://pa-trolley.org/series/santa-trolley/",
      "https://pa-trolley.org/faqs-and-policies/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -61068,7 +61115,8 @@
      "https://www.virginiascenicrailway.com/plan-your-trip/staunton/explore-staunton/"
     ],
     "checked": "2026-12-03",
-    "book": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/?flow=1488125&full-items=yes"
+    "book": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/?flow=1488125&full-items=yes",
+    "lightframe": true
    },
    "notes": [
     [
@@ -61315,7 +61363,8 @@
      "https://fareharbor.com/embeds/book/buckinghambranch/items/643103/?full-items=yes",
      "https://www.virginiascenicrailway.com/plan-your-trip/louisa/getting-here/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "lightframe": true
    },
    "notes": []
   },
@@ -62111,7 +62160,8 @@
      "https://en.wikipedia.org/wiki/Chehalis%E2%80%93Centralia_Railroad"
     ],
     "checked": "2026-12-04",
-    "tip": "Note non-dairy, vegan or gluten-free needs in the comment box when you book; the railroad can provide all three."
+    "tip": "Note non-dairy, vegan or gluten-free needs in the comment box when you book; the railroad can provide all three.",
+    "lightframe": true
    },
    "notes": [
     [
@@ -63799,7 +63849,8 @@
      "https://potomaceagle.com/excursions/north-pole-express/"
     ],
     "checked": "2026-12-03",
-    "book": "https://fareharbor.com/embeds/book/mountainrailwv/items/279667/calendar/?ref=https%3A%2F%2Fmountainrailwv.com"
+    "book": "https://fareharbor.com/embeds/book/mountainrailwv/items/279667/calendar/?ref=https%3A%2F%2Fmountainrailwv.com",
+    "lightframe": true
    },
    "notes": [
     [
@@ -64701,7 +64752,8 @@
      "https://www.easttroyrr.org/daytime-christmas-trains1.html"
     ],
     "checked": "2026-12-03",
-    "book": "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com"
+    "book": "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com",
+    "lightframe": true
    },
    "notes": []
   },
@@ -66334,7 +66386,8 @@
      "https://www.simpletix.com/e/the-north-pole-express-2024-tickets-186001",
      "https://simpletix.com/e/the-north-pole-express-2023-tickets-146491"
     ],
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "lightframe": true
    },
    "notes": [
     [
@@ -66499,7 +66552,8 @@
      "https://www.nshr.com/calendar/ride-120725",
      "https://www.aol.com/articles/holiday-train-rides-draw-hundreds-181700802.html"
     ],
-    "checked": "2026-12-04"
+    "checked": "2026-12-04",
+    "lightframe": true
    },
    "notes": [
     [

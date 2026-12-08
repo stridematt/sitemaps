@@ -192,7 +192,8 @@
    "https://fareharbor.com/embeds/book/buckinghambranch/items/643103/?full-items=yes",
    "https://www.virginiascenicrailway.com/plan-your-trip/louisa/getting-here/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "va-staunton": {
   "lede": "The Virginia Scenic Railway's Santa Express from 415 Bridge Street, Staunton, is nearly sold out: when this page was checked, the booking calendar only had seats on Tuesday to Friday, December 8 to 11, and Saturday, December 19, 2026. Every other date through December 23 was full. It is a one-hour ride with cookies, cocoa and a personal visit from Santa.",
@@ -324,7 +325,8 @@
    "https://www.virginiascenicrailway.com/plan-your-trip/staunton/explore-staunton/"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/?flow=1488125&full-items=yes"
+  "book": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/?flow=1488125&full-items=yes",
+  "lightframe": true
  },
  "va-vre": {
   "lede": "VRE's Santa Trains are sold out for 2026: Virginia Railway Express says all tickets for Saturday, December 12 are gone. Tickets went on sale online through Eventbrite on November 30, and everyone, whatever their age, needed one.",

@@ -153,7 +153,12 @@ function trIndex(d, db) {
       else if (fp === 0 && !t.free && (t.tiers || []).some((x) => x[1] > 0 && /groups? of|includes? \d|\d people|\bpair\b|for (?:two|\d)|\btable\b|\bguests\b/i.test(x[0])) && t.price_low != null && (t.tiers || []).some((x) => x[1] === t.price_low && /groups? of|includes? \d|\d people|\bpair\b|for (?:two|\d)|\btable\b|\bguests\b/i.test(x[0]))) t = { ...t, price_low: null }; }
     // Dec 4 2026: a ride that FareHarbor sells through its affiliate network (FHDN) books through Rally's referral link;
     // the railroad's own link is kept for matching its old links on the guides
-    { const fh = FHDN_RIDES[t.dup_of || t.id]; if (fh && t.status !== "cancelled") t = { ...t, book_direct: t.book, book: fhdnLink(fh[0], fh[1]), fhdn: true }; }
+    // Dec 7 2026 (Matt: "we should be earning on every page and link"): on those rides the railroad's name books through
+    // the same referral link (it opens FareHarbor like every ticket button), so no link on the page sends a family to the
+    // railroad's own ticket page; the railroad's home page stays the Organization's url in the schema (railroad_home)
+    { const fh = FHDN_RIDES[t.dup_of || t.id]; if (fh && t.status !== "cancelled") { const bk = fhdnLink(fh[0], fh[1]); let home = "";
+      if (t.railroad_url) { try { const u = new URL(t.railroad_url); if (!/(^|\.)fareharbor\.com$/.test(u.hostname)) home = u.origin + "/"; } catch (e) { } }
+      t = { ...t, book_direct: t.book, book: bk, fhdn: true, ...(t.railroad_url ? { railroad_url: bk, railroad_home: home, railroad_url_direct: t.railroad_url } : {}) }; } }
     t = trAge(t);
     list.push(t);
   }
@@ -317,9 +322,9 @@ function trPlace(t) {
 }
 function trRailroad(t) {
   const o = { "@type": "Organization", "@id": trRailroadId(t), name: t.railroad || "", address: trAddress(t) };
-  if (t.railroad_url) o.url = t.railroad_url;
+  if (t.railroad_home || (t.railroad_url && !t.fhdn)) o.url = t.railroad_home || t.railroad_url;
   if (t.museum) o.sameAs = [TR_SITE + t.museum];
-  if (t.railroad_url) o.sameAs = [...(o.sameAs || []), t.railroad_url];
+  if (t.railroad_home || (t.railroad_url && !t.fhdn)) o.sameAs = [...(o.sameAs || []), t.railroad_home || t.railroad_url];
   return o;
 }
 var TR_ADDON = /parking|snack|add-on|fast-pass|carousel|souvenir|cab ride|photo|\bdogs?\b|\bpets?\b/i;
@@ -2087,7 +2092,7 @@ function trGlance(t, day, opts) {
   const checked = t.sched_checked ? trDateLong(String(t.sched_checked).slice(0, 10)).split(", ").slice(1).join(", ") : "";
   return `<section class="rtt-wk__sec rtt-gl" aria-labelledby="tr-facts"><h2 class="rtt-wk__h2" id="tr-facts">The ride at a glance</h2>
 <div class="rtt-gl__pass"><div class="rtt-gl__main"><p class="rtt-gl__k">Christmas ${TR_YEAR} <i aria-hidden="true">·</i> Boarding pass</p>
-<p class="rtt-gl__rr">${t.railroad_url ? `<a href="${trEsc(t.railroad_url)}" target="_blank" rel="noopener">${trEsc(rr)}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : trEsc(rr)}</p>
+<p class="rtt-gl__rr">${t.railroad_url ? `<a href="${trEsc(t.railroad_url)}" target="_blank" rel="${t.fhdn ? trRel(t) : "noopener"}"${t.fhdn ? ` data-ride="${trEsc(t.id)}" data-buy-go="railroad_name"` : ""}>${trEsc(rr)}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : trEsc(rr)}</p>
 <div class="rtt-gl__route"><div class="rtt-gl__end"><span>From</span><b>${trEsc(town || "The depot")}</b>${street ? `<small>${trEsc(trClip(street, 48))}</small>` : ""}</div>
 <a class="rtt-gl__track" href="${trEsc(TR_LIVE)}" aria-label="Rally the corgi on his Christmas train. Watch Christmas happen live around the world"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 18h116" stroke="currentColor" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><g transform="translate(46 2)"><rect x="0" y="5" width="18" height="10" rx="2"/><rect x="18" y="1" width="10" height="14" rx="2"/><rect x="3" y="0" width="5" height="6" rx="1"/><circle cx="5" cy="17" r="3"/><circle cx="21" cy="17" r="3"/></g></svg><canvas class="rtt-gl__eng" aria-hidden="true"></canvas></a>
 <div class="rtt-gl__end rtt-gl__end--to"><span>${pole ? "To" : "The ride"}</span><b>${pole ? "The North Pole" : trEsc(lenShort || t.tag || "Round trip")}</b>${pole && lenShort ? `<small>${trEsc(lenShort)}</small>` : !pole && lenShort && t.tag ? `<small>${trEsc(t.tag)}</small>` : ""}</div></div>
@@ -3040,7 +3045,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   // Dec 4 2026: the tickets and prices answer leads the page and the questions, in the words people search
   const tix = off ? null : trTixQa(t, day);
   const faq = tix && !faq0.some(([q]) => /how much|price|cost|tickets? (?:cost|are)/i.test(q)) ? [tix, ...faq0] : faq0;
-  const facts = [["Railroad", t.railroad_url ? `<a href="${trEsc(t.railroad_url)}" target="_blank" rel="noopener">${trEsc(t.railroad)}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : trEsc(t.railroad)], ["Boards at", trEsc(t.station)], ["Season", trEsc(t.season)], ["Ride length", trEsc(t.length)],
+  const facts = [["Railroad", t.railroad_url ? `<a href="${trEsc(t.railroad_url)}" target="_blank" rel="${t.fhdn ? trRel(t) : "noopener"}"${t.fhdn ? ` data-ride="${trEsc(t.id)}" data-buy-go="railroad_name"` : ""}>${trEsc(t.railroad)}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : trEsc(t.railroad)], ["Boards at", trEsc(t.station)], ["Season", trEsc(t.season)], ["Ride length", trEsc(t.length)],
     ["Price", trEsc(t.price)], ["Tickets", trEsc(t.tickets)], ["Best ages", trEsc(t.best_ages)], ["What's included", trEsc(t.included)]].filter((x) => x[1]);
   const left = trDeps(t).filter(([d]) => d >= day);
   // every remaining departure, grouped by day, matching the subEvents in the schema
@@ -4470,7 +4475,7 @@ function trNoOutbound(html, rides) {
   const a = html.indexOf("<main"), b = html.lastIndexOf("</main>"); if (a < 0 || b < a) return html;
   const byUrl = new Map(), byHost = new Map(), byAnchor = new Map();
   for (const t of rides) {
-    for (const u of [t.book, t.book_direct, t.railroad_url]) if (u && !byUrl.has(trNorm(u))) byUrl.set(trNorm(u), t);
+    for (const u of [t.book, t.book_direct, t.railroad_url, t.railroad_url_direct]) if (u && !byUrl.has(trNorm(u))) byUrl.set(trNorm(u), t);
     const h = trHostOf(t.book_direct || t.book || t.railroad_url); if (h) byHost.set(h, (byHost.get(h) || new Set()).add(t.dup_of ? t.dup_of : t.id));
     if (!byAnchor.has(t.anchor)) byAnchor.set(t.anchor, t);
   }

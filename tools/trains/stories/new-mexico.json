@@ -97,7 +97,8 @@
    "https://www.skyrailway.com/train-rides/pablos-holiday-express/"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/cumbrestoltec/?ref=https%3A%2F%2Fcumbrestoltec.com&flow=1702602"
+  "book": "https://fareharbor.com/embeds/book/cumbrestoltec/?ref=https%3A%2F%2Fcumbrestoltec.com&flow=1702602",
+  "lightframe": true
  },
  "nm-lamy": {
   "lede": "Pablo's Holiday Express is Sky Railway's hour-long holiday train from the Lamy Depot, 152 Old Lamy Trail, Lamy. It starts with hot cocoa and story time with Mrs. Claus, who tells how Santa and Pablito the dragon saved Christmas in New Mexico and gives each child a bell, then a ride across the desert with live music and sing-alongs, and photos with Santa back at the depot. Adults are $64 and children 3 to 12 are $34. It runs December 5, 6, 12, 13 and 17 to 24, and every date was bookable when this page was checked.",
@@ -156,6 +157,7 @@
    "https://cumbrestoltec.com/unique-rail-experiences/chama-holiday-express/"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/skyrailway/items/300218/?full-items=yes&ref=https%3A%2F%2Fwww.skyrailway.com"
+  "book": "https://fareharbor.com/embeds/book/skyrailway/items/300218/?full-items=yes&ref=https%3A%2F%2Fwww.skyrailway.com",
+  "lightframe": true
  }
 }

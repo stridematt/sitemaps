@@ -111,7 +111,8 @@
    "https://www.conwayscenic.com/"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662"
+  "book": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
+  "lightframe": true
  },
  "nh-conway-evening": {
   "lede": "This evening Santa production borrows the Conway Scenic Railroad's train at North Conway Station, the railroad's 1874 Victorian depot in the heart of North Conway Village, for a roughly 150 minute outing that includes time inside Santa's Workshop. The Believe in Books Literacy Foundation runs it as a fundraiser for children's literacy. Shows leave at 4:30 pm (boarding 4:15 pm) and 7:10 pm (boarding 6:55 pm) on November 27 to 29 and December 4 to 6, 10 to 13, 18 to 20, 22 and 23.",
@@ -314,7 +315,8 @@
    "https://www.conwayscenic.com/conway-scenic-railroad-our-story/",
    "https://www.conwayscenic.com/excursions/santas-holiday-express/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "nh-lincoln-day": {
   "lede": "The Granite State Railway's Santa Express is a 60-minute train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Trains run Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm. Coach is about $27 for children.",
@@ -694,6 +696,7 @@
    "https://gsscenic.com/frequently-asked-questions/",
    "https://gsscenic.com/granite-state-railway/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  }
 }

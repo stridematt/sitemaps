@@ -56,7 +56,8 @@
    "https://southernmichiganrailroad.com/santa-express.html",
    "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lightframe": true
  },
  "mi-coldwater": {
   "lede": "The Little River Railroad's Christmas Express from Coldwater is sold out for 2026: its booking page marks it sold out, and every date, December 5, 6, 12 and 13, was full in the calendar when this page was checked. It is a steam-powered round trip to Quincy with Santa visiting on board.",
@@ -319,7 +320,8 @@
    "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"
+  "book": "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net",
+  "lightframe": true
  },
  "mi-flint": {
   "lede": "Christmas at Crossroads is Genesee County Parks' holiday evening at Crossroads Village, 6140 N. Bray Road, Flint: a lit-up historic village with Santa, crafts and an evening ride on the Huckleberry Railroad. It runs 4:00 to 9:00 pm on November 27 to 29, December 4 to 6, 11 to 13, 16 to 20, and 26 and 27, 2026. Buy the Combination ticket if you want the train; the Village Only ticket does not include it.",

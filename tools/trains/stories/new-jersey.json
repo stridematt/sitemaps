@@ -449,7 +449,8 @@
    "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/"
+  "book": "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/",
+  "lightframe": true
  },
  "nj-wayne": {
   "lede": "The Tri-State Railway Historical Society's Ride With Santa train from Wayne is sold out: it runs one day only, Saturday, December 5, 2026, and the society's site says every ticket is gone. You can add your name to its waiting list in case seats come back.",
@@ -509,7 +510,8 @@
    "https://www.tristaterail.org/santatrain",
    "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lightframe": true
  },
  "nj-woodstown": {
   "lede": "Woodstown Central's Santa Claus Special is a 60-minute, 14-mile round trip from South Woodstown Station, 650 Alloway-Woodstown Road, in heated vintage cars, with Santa visiting each family and a gift for every child. Coach seats are $45 for adults, $35 for children 4 to 12 and $5 for toddlers. When this page was checked on December 7, 2026, coach was still on sale for December 11 and 18 to 23.",

@@ -234,7 +234,8 @@
    "https://www.samshortline.com/seating",
    "https://www.samshortline.com/history-of-our-railroad-cars"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "ga-cordele": {
   "lede": "The SAM Shortline's Cordele Holiday Train is a one-hour evening Christmas ride for kids from the downtown Cordele depot at 105 9th Avenue East, with Santa on board handing a gift to every passenger, holiday music, and hot chocolate and cookies. It runs on two weekends only, Friday and Saturday December 11 and 12 and December 18 and 19, 2026.",
@@ -315,7 +316,8 @@
    "https://www.samshortline.com/history-of-our-railroad-cars"
   ],
   "checked": "2026-12-03",
-  "tip": "Collect tickets at will call as soon as you reach the depot. They are not emailed, and on a night with four trains the window is busiest in the half hour before each departure."
+  "tip": "Collect tickets at will call as soon as you reach the depot. They are not emailed, and on a night with four trains the window is busiest in the half hour before each departure.",
+  "lightframe": true
  },
  "ga-duluth-santa-arrives-by-train": {
   "lede": "Santa and Mrs. Claus arrived by train at the Southeastern Railway Museum in Duluth, in Atlanta's northeast suburbs, on Saturday November 21, 2026, so that event is over for this year. The museum's Festival of Trees, with a planned 100 or more decorated trees, is still open through January 3, 2027, and every regular admission includes a train ride, so a December visit still means trains and Christmas decorations.",
@@ -664,7 +666,8 @@
    "https://www.samshortline.com/seating",
    "https://www.samshortline.com/history-of-our-railroad-cars"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "ga-savannah": {
   "lede": "Savannah Santa Train is a one-day holiday festival on Saturday December 12, 2026, from 10 am to 3 pm, at the Georgia State Railroad Museum and Savannah Children's Museum, 655 Louisville Road in downtown Savannah. The train rides are already sold out, but the event tickets are still on sale and cover handcar rides, photos with Santa, holiday crafts, Hanukkah, Christmas and Kwanzaa activities and live entertainment.",

@@ -265,9 +265,244 @@ export const FHDN_RIDES = {
  "az-cottonwood-holiday-hoedown": [
   "blazinm",
   767828
+ ],
+ "al-calera-npe": [
+  "heartofdixierailroadmuseum",
+  332585
+ ],
+ "al-calera-day": [
+  "heartofdixierailroadmuseum",
+  402798
+ ],
+ "ca-fishcamp": [
+  "ymsprr",
+  678093
+ ],
+ "ca-wsac": [
+  "sacramentorivertrain",
+  134604
+ ],
+ "ca-niles": [
+  "ncry",
+  175626
+ ],
+ "ca-napa": [
+  "winetrain",
+  [
+   381604,
+   381615,
+   382832,
+   468415
+  ]
+ ],
+ "co-antonito": [
+  "cumbrestoltec",
+  581334
+ ],
+ "co-georgetown-night": [
+  "georgetownlooprr",
+  661461
+ ],
+ "co-georgetown-day": [
+  "georgetownlooprr",
+  661457
+ ],
+ "co-golden": [
+  "coloradorailroadmuseum",
+  [
+   334118,
+   334127
+  ]
+ ],
+ "ct-danbury": [
+  "danburyrail",
+  664694
+ ],
+ "ga-candycane": [
+  "samshortline",
+  664221
+ ],
+ "ga-cordele": [
+  "samshortline",
+  664226
+ ],
+ "ga-plains": [
+  "samshortline",
+  664219
+ ],
+ "hi-ewa": [
+  "hawaiianrailway",
+  765161
+ ],
+ "ky-bardstown": [
+  "kydinnertrain",
+  721306
+ ],
+ "md-cumberland": [
+  "wmsr",
+  [
+   589511,
+   677058,
+   589534,
+   589569,
+   589550
+  ]
+ ],
+ "mi-clinton": [
+  "southernmichiganrailroad",
+  502470
+ ],
+ "mi-coopersville": [
+  "mitrain",
+  319552
+ ],
+ "mn-duluth": [
+  "northshorescenicrailroad",
+  605825
+ ],
+ "mn-duluth-christmas-tree-train": [
+  "northshorescenicrailroad",
+  605826
+ ],
+ "mn-duluth-julebyen-express": [
+  "northshorescenicrailroad",
+  602687
+ ],
+ "mn-st-paul": [
+  "transportationmuseum",
+  661363
+ ],
+ "mo-monett": [
+  "arkansasandmissourirailroad",
+  632554
+ ],
+ "nh-lincoln-evening": [
+  "journeytothenorthpole",
+  666978
+ ],
+ "nh-conway-evening": [
+  "journeytothenorthpole",
+  667101
+ ],
+ "nh-conway-day": [
+  "conwayscenic",
+  342350
+ ],
+ "nj-wayne": [
+  "tristaterail",
+  338116
+ ],
+ "nj-flemington": [
+  "blackriverandwesternrailroad",
+  403022
+ ],
+ "nm-lamy": [
+  "skyrailway",
+  300218
+ ],
+ "nv-carson-polar": [
+  "vtrailway",
+  [
+   575575,
+   144084,
+   144122,
+   326699,
+   575602,
+   144117
+  ]
+ ],
+ "ny-oldforge": [
+  "adirondackrr",
+  131284
+ ],
+ "ny-thendara-santa-train": [
+  "adirondackrr",
+  131297
+ ],
+ "ny-tupper-lake-christmas-train": [
+  "adirondackrr",
+  751619
+ ],
+ "oh-sugarcreek": [
+  "ageofsteamroundhouse",
+  607250
+ ],
+ "or-garibaldi-tree-lighting": [
+  "oregoncoastscenic",
+  199558
+ ],
+ "or-hood-river": [
+  "mthoodrailroad",
+  367826
+ ],
+ "pa-colebrookdale-night": [
+  "colebrookdalerailroad",
+  519379
+ ],
+ "pa-colebrookdale": [
+  "colebrookdalerailroad",
+  519872
+ ],
+ "pa-kempton-mrs-claus-bakery": [
+  "kemptontrain",
+  287922
+ ],
+ "pa-kempton": [
+  "kemptontrain",
+  287927
+ ],
+ "pa-ebt": [
+  "eastbroadtop",
+  358097
+ ],
+ "pa-middletown": [
+  "mhrailroad",
+  94130
+ ],
+ "pa-honesdale": [
+  "thestourbridgeline",
+  [
+   208833,
+   209087
+  ]
+ ],
+ "pa-trolley": [
+  "pa-trolley",
+  668658
+ ],
+ "pa-rockhill-santas-trolley": [
+  "rockhilltrolley",
+  414978
+ ],
+ "va-staunton": [
+  "buckinghambranch",
+  415514
+ ],
+ "va-louisa": [
+  "buckinghambranch",
+  643103
+ ],
+ "vt-lyndonville-north-pole-express": [
+  "freighthousemarketandcafe",
+  766027
+ ],
+ "wa-chehalis": [
+  "steamtrainride",
+  665169
+ ],
+ "wi-trego": [
+  "spoonertrainride",
+  37723
+ ],
+ "wv-cass": [
+  "mountainrailwv",
+  279667
  ]
 };
-// the Marketplace's own "Copy Referral Link" format
+// the Marketplace's own "Copy Referral Link" format. Dec 7 2026: a list of items (one ride sold as several seat classes)
+// opens FareHarbor's item list limited to those items, with the same referral tags.
 export function fhdnLink(company, item) {
-  return `https://fareharbor.com/embeds/book/${company}/items/${item}/?asn=fhdn&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`;
+  const tags = `asn=fhdn&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`;
+  if (Array.isArray(item)) return `https://fareharbor.com/embeds/book/${company}/items/?selected-items=${item.join(",")}&${tags}`;
+  return `https://fareharbor.com/embeds/book/${company}/items/${item}/?${tags}`;
 }

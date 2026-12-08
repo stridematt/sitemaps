@@ -45,4 +45,13 @@ const page = (w, touch) => {
   console.log("ok   tablet: touch screen under 1100 px gets the sheet"); }
 // wide touch screen (1180 px iPad landscape, touch laptops): FareHarbor's Lightframe
 { const { doc } = page(1180, true); assert.ok(!doc.getElementById("rtt-fhm")); console.log("ok   wide touch: FareHarbor Lightframe"); }
-console.log("4 lightframe tests passed");
+// every page: a FareHarbor booking link without Rally's referral tags gets them (fhTag in index.js); tagged links and
+// other links are left alone
+{ const { fhTag } = await import("../src/index.js");
+  const u = new URL(fhTag("https://fareharbor.com/embeds/book/colebrookdalerailroad/items/559601/calendar/?ref=https%3A%2F%2Fcolebrookdalerailroad.com&flow=123"));
+  assert.equal(u.searchParams.get("asn"), "fhdn"); assert.equal(u.searchParams.get("asn-ref"), "rallytakesthetrain-usd"); assert.equal(u.searchParams.get("ref"), "rallytakesthetrain-usd");
+  assert.equal(u.searchParams.get("flow"), "123"); assert.equal(u.pathname, "/embeds/book/colebrookdalerailroad/items/559601/calendar/");
+  assert.equal(fhTag(HREF), null, "already tagged: unchanged");
+  assert.equal(fhTag("https://fareharbor.com/"), null); assert.equal(fhTag("https://example.com/embeds/book/x/"), null);
+  console.log("ok   untagged FareHarbor links anywhere get the referral tags"); }
+console.log("5 lightframe tests passed");
