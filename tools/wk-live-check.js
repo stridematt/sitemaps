@@ -27,11 +27,11 @@ async function wkCheck(oldBase, guide) {
   // 3. schema and AI answers
   let g = []; try { g = JSON.parse((d.getElementById("rtt-wk-ld") || {}).textContent || "{}")["@graph"] || []; } catch (e) { }
   for (const ty of ["CollectionPage", "BreadcrumbList", "ItemList", "FAQPage"]) P(g.some((n) => n["@type"] === ty), "schema " + ty);
-  // Dec 7 2026: an event in both lists is written once; the weekend list points to it by @id (wkLdTrim)
-  const all = g.filter((n) => n["@type"] === "ItemList").flatMap((l) => l.itemListElement || []).map((x) => x.item).filter(Boolean);
-  const items = all.filter((x) => x["@type"]), refs = all.filter((x) => !x["@type"]), ids = new Set(items.map((x) => x["@id"]));
-  P(items.length && items.every((x) => x.image && x.startDate && x.location && x.description && !x.subjectOf && (!Array.isArray(x.image) || x.image.length <= 2)), "list Events keep images (2 at most), dates, place and a description; no repeated BlogPosting (" + items.length + ")");
-  P(refs.every((x) => ids.has(x["@id"])), "weekend references point to Events on the page (" + refs.length + ")");
+  // Dec 7 2026 (Matt: complete structured data): every list Event in full, with a description, part of town and keywords
+  const items = g.filter((n) => n["@type"] === "ItemList" && /#(today|weekend)$/.test(n["@id"] || "")).flatMap((l) => l.itemListElement || []).map((x) => x.item).filter(Boolean);
+  P(items.length && items.every((x) => x["@type"] === "Event" && x.image && x.startDate && x.location && x.description && x.keywords && !(x.subjectOf || []).some((y) => y["@type"] === "BlogPosting")), "list Events complete: image, dates, place, description, keywords (" + items.length + ")");
+  P(items.some((x) => x.location && x.location.containedInPlace), "Events carry their part of town");
+  P(!d.querySelector("#book") || g.some((n) => /#book$/.test(n["@id"] || "")), "experiences to book are structured data too");
   const qs = ((g.find((n) => n["@type"] === "FAQPage") || {}).mainEntity || []).map((q) => [q.name, q.acceptedAnswer.text]);
   for (const [re, what] of [[/best Christmas events for kids/, "kids"], [/free for kids/, "free for kids"], [/if it rains/, "rain"], [/date night/, "date night"]])
     P(qs.some((q) => re.test(q[0])), "AI answer: " + what, true);

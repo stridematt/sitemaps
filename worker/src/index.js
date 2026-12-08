@@ -4200,7 +4200,7 @@ function wkPlus(o) {
     if (inC.length >= 2) { const wet = wxd.filter((x) => (x.dayMm || 0) >= 1), fc = wxd.length ? (wet.length ? `The forecast has rain on ${join(wet.map((x) => mdLongNoYear(x.day).split(",")[0]))} (${wet.map((x) => x.sym.label.toLowerCase()).join(", ")}).` : `The forecast is dry for now (${wxd.map((x) => `${mdLongNoYear(x.day).split(",")[0]} ${x.sym.label.toLowerCase()}`).join(", ")}), and this answer updates with it.`) : "";
       qa.push([`What can we do in ${C.short} this weekend if it rains?`, `${fc ? fc + " " : ""}Indoor Christmas events this weekend: ${join(inC.map((c) => named(c)))}.`]); }
   }
-  return { top, before, after, qa, byHref, wkDays, short: C.short, unit: C.unit, stay22: C.stay22, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
+  return { areaOf: (id) => area.get(id) || "", ld: { offers: offs, trains: trs, trainsHtml: xd.trainsHtml || "", plans }, top, before, after, qa, byHref, wkDays, short: C.short, unit: C.unit, stay22: C.stay22, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
 }
 function wkCrumbs(html) {
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
@@ -4437,12 +4437,14 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
   const WCR = WP ? wkCrumbs(html) : null;
   if (WCR && WCR.length > 2) main = main.replace(/<nav class="rtt-wk__bc"([^>]*)>[\s\S]*?<\/nav>/, (m, at) => `<nav class="rtt-wk__bc"${at}>` + WCR.slice(1, -1).map((x) => `<a href="${mdEsc(x.item.replace(/^https?:\/\/[^/]+/, ""))}">${mdEsc(x.name)}</a><span aria-hidden="true">/</span>`).join("") + `<a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>`);
   // structured data: the page, its breadcrumb and the two lists with their dated Events
-  const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n0 = find(x.c, d, x.st), n = WP ? wkSlim(n0) : n0; out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), ...(WP ? {} : { subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: F(`Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})`, `Noël ${aC} : que faire avec les enfants, en famille et en amoureux (${day.slice(0, 4)})`, `Weihnachten ${frA(A.city)} mit Kindern, als Familie und zu zweit (${day.slice(0, 4)})`, `Kerst ${frA(A.city)} met kinderen, met het gezin en met z’n tweeën (${day.slice(0, 4)})`, `Natale ${frA(A.city)} con i bambini, in famiglia e in coppia (${day.slice(0, 4)})`, `Navidad ${frA(A.city)} con niños, en familia y en pareja (${day.slice(0, 4)})`, `Natal ${frA(A.city)} com crianças, em família e a dois (${day.slice(0, 4)})`) }, { "@id": url }] }) } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
+  const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n0 = find(x.c, d, x.st), n = WP ? wkSlim(n0) : n0; out.push(n ? { "@type": "ListItem", position: out.length + 1, ...(WP ? { _c: x.c } : {}), item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), ...(WP ? {} : { subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: F(`Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})`, `Noël ${aC} : que faire avec les enfants, en famille et en amoureux (${day.slice(0, 4)})`, `Weihnachten ${frA(A.city)} mit Kindern, als Familie und zu zweit (${day.slice(0, 4)})`, `Kerst ${frA(A.city)} met kinderen, met het gezin en met z’n tweeën (${day.slice(0, 4)})`, `Natale ${frA(A.city)} con i bambini, in famiglia e in coppia (${day.slice(0, 4)})`, `Navidad ${frA(A.city)} con niños, en familia y en pareja (${day.slice(0, 4)})`, `Natal ${frA(A.city)} com crianças, em família e a dois (${day.slice(0, 4)})`) }, { "@id": url }] }) } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
   let L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
-  if (WP) [L0, LW] = wkLdTrim(L0, LW, day, mdText(A.city));
+  if (WP) { const eo = { city: mdText(A.city), areaOf: WP.areaOf }; L0 = wkLdEnrich(L0, day, eo); LW = wkLdEnrich(LW, day, eo); }
   const wkImg = mdWkImg(base);
   const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: GL || mdText(A.sum), more, img: wkImg });
   if (WCR && WCR.length > 2) { const bc = g.find((n) => n && n["@type"] === "BreadcrumbList"); if (bc) bc.itemListElement = [...WCR.slice(0, -1), { name: cityT, item: canon }, { name: "This weekend", item: url }].map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })); }
+  // Dec 7 2026: the experiences to book, the trains and the day plans, as structured data too (wkLdExtra)
+  if (WP) { try { const xs = wkLdExtra(WP, { url, city: mdText(A.city), off: L && /^[+-]\d{2}:\d{2}$/.test(L.off || "") ? L.off : "" }); if (xs.length) { g.push(...xs); const cp = g.find((n) => n && n["@type"] === "CollectionPage"); if (cp) cp.hasPart = [...(cp.hasPart || []), ...xs.filter((n) => n["@type"] === "ItemList").map((n) => ({ "@id": n["@id"] })), ...xs.filter((n) => n["@type"] === "TouristTrip").map((n) => ({ "@id": n["@id"] }))]; } } catch (e) { console.log("wk ld extra", e && e.message); } }
   // Dec 7 2026 (QA): the moved weekend pages are written by both of us, as the byline says
   if (WP) { const cp = g.find((n) => n && n["@type"] === "CollectionPage"); if (cp) cp.author = [{ "@type": "Person", "@id": SITE_ORIGIN + "/#kelsey", name: "Kelsey Cecil", url: SITE_ORIGIN + "/our-story" }, { "@type": "Person", "@id": SITE_ORIGIN + "/#matt", name: "Matt Cecil", url: SITE_ORIGIN + "/our-story" }]; }
   const ld = `<script type="application/ld+json" id="rtt-wk-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
@@ -4740,7 +4742,7 @@ async function wkData(base, env, day, ctx) {
     const days = wkDays.filter((d) => { const i = dayIdx(o.base || d, d); return o.mask && i >= 0 && o.mask[i] === "1"; });
     if (!days.length) continue; seen.add(co);
     const cur = String(o.cur || "USD").toUpperCase(), price = o.pt || (o.lo > 0 ? `From ${cur === "USD" ? "$" + Math.round(o.lo) : Math.round(o.lo) + " " + cur}${o.bs === "group" ? " per group" : ""}` : "");
-    offers.push({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price, days, bs: o.bs || "",
+    offers.push({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price, days, bs: o.bs || "", lo: +o.lo || 0, cur, lat: o.lat, lng: o.lng,
       img: o.img ? (/^https?:/.test(o.img) ? o.img : "https://cdn.filestackcontent.com/resize=width:480,height:320,fit:crop/output=format:webp,quality:70/" + o.img) : "", co });
     if (offers.length >= n) break;
   }
@@ -4891,30 +4893,69 @@ function mdTodaySitemap(day) {
    organizer, performer, status, every image, audience, typicalAgeRange, sameAs). Only two things change: the copy of
    the guide's BlogPosting on every item goes (it repeated the same node 55 times), and the description is the first
    sentences up to about 300 characters instead of the guide's full paragraph, word for word. */
-/* Dec 7 2026 (QA, page weight and schema): the moved weekend page's two lists. An event already in today's list is
-   listed again on the weekend by reference to its @id (25 of LA's 43 weekend Events were identical copies, 51 KB); an
-   event that has already ended is left out; each Event keeps two image crops (16:9 and 1:1, of the three); an Event
-   with no description gets one plain line from its own venue and town. Positions are renumbered. */
-function wkLdTrim(L0, LW, day, city) {
+/* Dec 7 2026 (Matt: structured data as complete as we can make it, for AI search): each Event on a moved weekend page
+   keeps everything the guide knows (every image crop, the full description), and gains what this page adds: the part
+   of town it's in (containedInPlace, from the city's areas), what kind of outing it is (keywords), whether it's free,
+   and a plain description from its own venue and town when the guide has none. Events that have already ended are
+   left out. */
+var WK_KIND = { lights: "Christmas lights", market: "Christmas market", parade: "Christmas parade", show: "holiday show", trains: "Christmas train", santa: "Santa visit", crafts: "holiday crafts", story: "holiday story time", food: "holiday food", tree: "tree lighting", skating: "ice skating", music: "holiday music", church: "Christmas service" };
+function wkLdEnrich(L, day, o) {
   const ended = (e) => { const d = String((e && (e.endDate || e.startDate)) || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) && d < day; };
-  const imgs = (im) => { if (!Array.isArray(im) || im.length <= 2) return im; const by = (re) => im.find((x) => re.test(typeof x === "string" ? x : (x && (x.url || x.contentUrl)) || "")); const pick = [by(/ar_16:9|16x9/), by(/ar_1:1|1x1/)].filter(Boolean); return pick.length === 2 ? pick : im.slice(0, 2); };
-  const line = (e) => { const L = e.location && !Array.isArray(e.location) ? e.location : {}, a = L.address && typeof L.address === "object" ? L.address : {}, town = a.addressLocality || "", venue = L.name || "";
+  const line = (e) => { const Lc = e.location && !Array.isArray(e.location) ? e.location : {}, a = Lc.address && typeof Lc.address === "object" ? Lc.address : {}, town = a.addressLocality || "", venue = Lc.name || "";
     const nm = String(e.name || ""), at = venue && !nm.includes(venue) ? ` at ${venue}` : "", inT = town && !nm.includes(town) && !venue.includes(town) ? ` in ${town}` : "";
-    return at || inT ? `A Christmas event${at}${inT}.` : city ? `A Christmas event in and around ${city}.` : ""; };
-  const fix = (it) => { const e = it && it.item; if (!e || e["@type"] !== "Event") return it; const o = { ...e }; if (o.image) o.image = imgs(o.image); if (!o.description) { const d = line(o); if (d) o.description = d; } return { ...it, item: o }; };
-  const seen = new Set(), out0 = [], outW = [];
-  for (const it of L0) { if (it.item && ended(it.item)) continue; const f = fix(it); if (f.item && f.item["@id"]) seen.add(f.item["@id"]); out0.push({ ...f, position: out0.length + 1 }); }
-  for (const it of LW) { if (it.item && ended(it.item)) continue; const id = it.item && it.item["@id"];
-    if (id && seen.has(id)) { outW.push({ "@type": "ListItem", position: outW.length + 1, url: it.item.url, item: { "@id": id } }); continue; }
-    const f = fix(it); if (id) seen.add(id); outW.push({ ...f, position: outW.length + 1 }); }
-  return [out0, outW];
+    return at || inT ? `A Christmas event${at}${inT}.` : o.city ? `A Christmas event in and around ${o.city}.` : ""; };
+  const out = [];
+  for (const it of L) {
+    const e = it && it.item; if (!e || e["@type"] !== "Event") { out.push({ ...it, position: out.length + 1 }); continue; }
+    if (ended(e)) continue;
+    const x = { ...e }, c = it._c;
+    if (!x.description) { const d = line(x); if (d) x.description = d; }
+    const ar = c && o.areaOf ? o.areaOf(c.id) : "";
+    if (ar && x.location && typeof x.location === "object" && !Array.isArray(x.location)) x.location = { ...x.location, containedInPlace: { "@type": "Place", name: /^(Around|Beyond)\b/.test(ar) ? ar : `${ar}, ${o.city}`, containedInPlace: { "@type": "City", name: o.city } } };
+    const kw = [...new Set(["Christmas", "Christmas events in " + o.city, ...(typeof (c && c.ty) === "string" ? c.ty.split(/[\s,]+/) : c && c.ty && c.ty[Symbol.iterator] ? [...c.ty] : []).map((t) => WK_KIND[t]).filter(Boolean), ...(c && c.free ? ["free"] : [])])];
+    x.keywords = [...new Set([...(String(x.keywords || "").split(/\s*,\s*/).filter(Boolean)), ...kw])].join(", ");
+    if (c && c.free && x.isAccessibleForFree === undefined) x.isAccessibleForFree = true;
+    const { _c, ...rest } = it; out.push({ ...rest, item: x, position: out.length + 1 });
+  }
+  return out;
+}
+/* Dec 7 2026: what else the page shows, as structured data: the Christmas experiences to book this weekend (FareHarbor,
+   with their open days, times and prices), the Christmas trains to book and every Christmas train running nearby, and
+   the ready-made day plans as itineraries that point to the Events. */
+function wkLdExtra(WP, o) {
+  const X = WP && WP.ld; if (!X) return [];
+  const S = SITE_ORIGIN, out = [], tz = o.off || "";
+  const ev = (x, kind) => { const ds = (x.days || []).slice().sort(), sl = (x.slots || []).slice().sort((a, b) => (a.d + a.st).localeCompare(b.d + b.st));
+    const hm = (t) => /^\d{1,2}:\d{2}$/.test(t) ? t.padStart(5, "0") + ":00" + tz : null, st = sl[0] && hm(sl[0].st) ? `${sl[0].d}T${hm(sl[0].st)}` : ds[0], en = ds[ds.length - 1];
+    const n = { "@type": "Event", "@id": o.url + "#book-" + String(x.id).replace(/[^a-z0-9]+/gi, "-"), name: x.nm, url: S + x.u, eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      startDate: st, ...(en && en !== String(st).slice(0, 10) ? { endDate: en } : {}), ...(x.img ? { image: x.img } : {}),
+      location: { "@type": "Place", name: x.place || o.city, address: { "@type": "PostalAddress", addressLocality: x.place || o.city }, ...(x.lat != null && x.lng != null ? { geo: { "@type": "GeoCoordinates", latitude: +x.lat, longitude: +x.lng } } : {}) },
+      description: `${kind} near ${o.city}, open ${ds.map((d) => mdLongNoYear(d)).join(" and ")}${x.price ? `. ${x.price}` : ""}.`,
+      keywords: ["Christmas", kind, "things to do in " + o.city + " this weekend"].join(", ") };
+    if (x.lo > 0) n.offers = { "@type": "Offer", url: S + x.u, price: +x.lo, priceCurrency: x.cur || "USD", availability: "https://schema.org/InStock", ...(x.bs === "group" ? { eligibleQuantity: { "@type": "QuantitativeValue", unitText: "group" } } : {}) };
+    if (sl.length) n.subEvent = sl.filter((t) => hm(t.st)).slice(0, 12).map((t) => ({ "@type": "Event", name: x.nm, startDate: `${t.d}T${hm(t.st)}`, location: { "@type": "Place", name: x.place || o.city }, url: S + x.u + "?a=" + t.id, ...(t.left != null ? { remainingAttendeeCapacity: +t.left } : {}) }));
+    return n; };
+  const list = (id, name, items) => items.length && out.push({ "@type": "ItemList", "@id": o.url + id, name, numberOfItems: items.length, itemListOrder: "https://schema.org/ItemListUnordered", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, ...it })) });
+  list("#book", `Christmas experiences to book in ${o.city} this weekend`, (X.offers || []).map((x) => ({ item: ev(x, "Christmas experience") })));
+  const rides = [...String(X.trainsHtml || "").matchAll(/<a[^>]+href="(\/christmas-train-rides\/[^"#?]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], mdText(m[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()]).filter((r, i, a) => r[1] && a.findIndex((y) => y[0] === r[0]) === i);
+  list("#trains", `Christmas trains near ${o.city} this weekend`, [...(X.trains || []).map((x) => ({ item: ev(x, "Christmas train ride") })), ...rides.map(([u, n]) => ({ name: n, url: S + u }))]);
+  for (const p of X.plans || []) {
+    const id = o.url + "#plan-" + p.d + "-" + String(p.h).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    out.push({ "@type": "TouristTrip", "@id": id, name: `${mdLongNoYear(p.d)} in ${p.h}: a Christmas day plan for ${o.city}`, touristType: ["Families with children"], url: o.url + "#day-plans",
+      description: `A Christmas day in ${p.h}, ${o.city}: ${p.stops.map((x) => `${x.lab.toLowerCase()}, ${mdText(x.c.name)}`).join("; ")}.`, provider: { "@id": S + "/#org" },
+      itinerary: { "@type": "ItemList", numberOfItems: p.stops.length, itemListElement: p.stops.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: `${x.lab}: ${mdText(x.c.name)}`, url: /^https?:/.test(mdHref(x.c)) ? mdHref(x.c) : S + mdHref(x.c) })) } });
+  }
+  return out;
 }
 function wkSlim(n) {
   if (!n || typeof n !== "object") return n;
   const e = { ...n };
-  delete e.subjectOf; delete e.mainEntityOfPage;
+  // Dec 7 2026 (Matt: complete structured data): the full description stays; only the repeated BlogPosting goes
+  delete e.mainEntityOfPage;
+  const so = (Array.isArray(n.subjectOf) ? n.subjectOf : n.subjectOf ? [n.subjectOf] : []).filter((x) => x && x["@type"] && x["@type"] !== "BlogPosting");
+  if (so.length) e.subjectOf = so; else delete e.subjectOf;
   const ds = typeof n.description === "string" ? n.description.replace(/^Holiday event\.\s*/, "") : "";
-  if (ds) { let s = ds; if (s.length > 300) { const cut = s.slice(0, 300), dot = cut.lastIndexOf(". "); s = dot > 120 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, "") + "…"; } e.description = s; }
+  if (ds) e.description = ds;
   return e;
 }
 __name(wkSlim, "wkSlim");

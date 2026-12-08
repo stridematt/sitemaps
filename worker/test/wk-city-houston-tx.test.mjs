@@ -21,4 +21,13 @@ assert.equal(C.hood("77058", "Bay Area and Galveston"), "Clear Lake and Kemah");
 assert.equal(C.areas("", "Kemah"), "Bay Area and Galveston");
 assert.ok(p.includes("ridemetro.org"), "the METRO note");
 assert.ok(!/Manhattan|borough|Rockefeller|Christkindl|transitchicago/.test(p.replace(/<script[\s\S]*?<\/script>/g, "")), "nothing from New York or Chicago on the page");
+// Dec 7 2026: the experiences to book and the trains are structured data too (wkLdExtra)
+{ const { EMPTY_DATA } = await import("./lib/wkfixture.mjs");
+  const xd = { ...EMPTY_DATA, offers: [{ id: "fareharbor:x:1", u: "/__rtt/book/fareharbor%3Ax%3A1", nm: "Holiday Boat Tour", place: "Houston", price: "From $25", days: ["2026-12-12"], bs: "person", lo: 25, cur: "USD", lat: 29.76, lng: -95.36, img: "https://cdn.filestackcontent.com/x", slots: [{ d: "2026-12-12", st: "18:30", id: 9 }] }],
+    trainsHtml: '<ul><li><a href="/christmas-train-rides/texas/christmas-train-alvin">The Christmas Train at Victory Camp</a></li></ul>' };
+  const p2 = commonChecks(assert, BASE, EV, xd);
+  const g = JSON.parse(p2.match(/id="rtt-wk-ld">([\s\S]*?)<\/script>/)[1].replace(/\\u003c/g, "<"))["@graph"];
+  const book = g.find((n) => /#book$/.test(n["@id"] || "")), ev = book.itemListElement[0].item;
+  assert.equal(ev.startDate, "2026-12-12T18:30:00-06:00"); assert.equal(ev.offers.price, 25); assert.ok(ev.location.geo && ev.subEvent.length === 1);
+  assert.ok(g.find((n) => /#trains$/.test(n["@id"] || "")).itemListElement.some((x) => /christmas-train-alvin$/.test(x.url)), "nearby trains listed"); }
 console.log("ok   Houston this-weekend page");
