@@ -95,4 +95,13 @@ await t("Wollman Rink: its own page at the new address, held out of Google until
   assert.ok(!/[–—!]/.test(txt) && !/magical/i.test(txt), "voice");
   assert.equal(E.index, false);
 });
+await t("Wollman Rink: written as Kelsey and Matt, from their own night, with Matt's Viator banner exactly as given", async () => {
+  const P = extraPageParts(E);
+  assert.ok(P.body.includes('<p class="rtt-xev__by">By <a href="/our-story">Kelsey and Matt Cecil</a>'));
+  assert.ok(P.body.includes("Our night at Wollman Rink") && P.body.includes("just the two of us") && P.body.includes("Matt is not a good skater"));
+  assert.ok(P.body.includes('<div data-id=viator-banner data-partner-id=P00336553 data-url="https://www.viator.com/" data-banner-width=728 data-banner-height=90 data-banner-language=en data-banner-selection=banner1  ></div>\n<script async src="https://partners.vtrcdn.com/static/scripts/banners/banners.js"></script>'));
+  const g = JSON.parse(P.ld.replace(/^<script[^>]*>|<\/script>$/g, ""))["@graph"];
+  assert.deepEqual(g[0].author.map((a) => a.name), ["Kelsey Cecil", "Matt Cecil"]);
+  assert.ok(P.body.indexOf("Our night at Wollman Rink") < P.body.indexOf("Buy tickets before you go") && P.body.indexOf("Buy tickets before you go") < P.body.indexOf("Planning your visit"));
+});
 console.log(n, "passed");
