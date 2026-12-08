@@ -11379,7 +11379,8 @@ var index_default = {
       const du0 = new URL(request.url);
       const em = evMoveRoute(du0.pathname, request.headers);
       if (em && em.redirect) return new Response(null, { status: 301, headers: { location: new URL(em.redirect, du0.origin).toString() + du0.search, "cache-control": "public, max-age=3600", "x-rtt-moved": "event" } });
-      if (em && em.from) { try { return await evMovedServe(em, request, env, ctx); } catch (e) { console.log("event move", e && e.message); } }
+      // an event page the Worker builds itself (extra-events.js) takes over its moved address
+      if (em && em.from && !extraByPath(em.to)) { try { return await evMovedServe(em, request, env, ctx); } catch (e) { console.log("event move", e && e.message); } }
     }
     const res = await index_default.serve(request, env, ctx);
     // Dec 6 2026: a 404 with a clear replacement (an event's city guide, a train ride's state guide, a cut-off hub
