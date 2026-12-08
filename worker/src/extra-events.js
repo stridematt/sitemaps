@@ -154,6 +154,36 @@ export const EXTRA_EVENTS = [{
     ["/christmas-events/the-rink-at-rockefeller-center-ice-skating-new-york-ny", "The Rink at Rockefeller Center", "Skating under the tree, through January 3"],
     ["/christmas-events/bank-of-america-winter-village-at-bryant-park-new-york-ny", "Bank of America Winter Village at Bryant Park", "Free skating with the holiday shops around the rink"],
   ],
+}, {
+  // Dec 8 2026 (Matt): the Rockettes, the same page design as Wollman Rink. Our words: Matt and Kelsey went with their
+  // son (no age or name on the page). Facts from rockettes.com (calendar, FAQ, plan your visit, checked Dec 8) and the
+  // Viator listing, in our own words. The guide already has its own card for this show, so no card is added (card: false).
+  tpl: "show",
+  guide: "/new-york-events/new-york-city/best-christmas-activities",
+  oldBase: "/christmas-events/new-york-ny",
+  slug: "christmas-spectacular-starring-the-radio-city-rockettes",
+  index: false,   // new page: noindex and out of the sitemap until Matt reviews it (AGENTS.md rule 8); set true to release
+  card: false,
+  id: "ev-new-york-christmas-spectacular-starring-the",
+  name: "Christmas Spectacular Starring the Radio City Rockettes",
+  short: "Radio City Rockettes",
+  town: "New York",
+  from: "2026-11-04", to: "2027-01-04",
+  place: "Radio City Music Hall",
+  where: "Radio City Music Hall, 1260 Avenue of the Americas (6th Avenue at 50th Street), New York, NY 10020",
+  mapQ: "Radio City Music Hall, 1260 Avenue of the Americas, New York, NY 10020",
+  lat: 40.7600, lng: -73.9799,
+  host: { name: "The Rockettes", url: "https://www.rockettes.com/christmas/faq/" },
+  calendar: "https://www.rockettes.com/christmas/calendar/",
+  checked: "2026-12-08",
+  viator: "https://www.viator.com/tours/New-York-City/Radio-City-Rockettes-Ticket-and-Self-Guided-NYC-Holiday-Tour/d687-15081P412?pid=P00336553&mcid=42383&medium=link",
+  viatorFrom: 95,
+  img: { key: "extra/radio-city-rockettes-reindeer.webp", w: 1200, h: 857, alt: "The Radio City Rockettes in reindeer costumes and antler hats, kicking in a line in front of a snowy forest", credit: "" },
+  video: { id: "RCdpAgxdKkw", title: "Before the Curtain: The Making of a New Scene | The Choreography", by: "The Rockettes", uploaded: "2026-10-15T21:31:51Z", seconds: 145 },
+  stay22: { lat: "40.7600", lng: "-73.9799", v: "Radio City Music Hall", c: "nyc-radio-city-rockettes-map" },
+  related: [
+    ["/new-york-events/new-york-city/best-christmas-activities/wollman-rink-ice-skating-in-central-park", "Ice skating at Wollman Rink in Central Park", "Our date night guide, a short walk up 6th Avenue"],
+  ],
 }];
 
 const ICON = {
@@ -252,13 +282,16 @@ function addDatePlan(html, E) {
 }
 
 /* a guide gets its extra cards (after the named card, else first among the events) and their Events */
+// the Rockettes page shares the Viator banner, the widget and Matt's links with the first event
+EXTRA_EVENTS.slice(1).forEach((E) => { for (const k of ["banner", "widget", "links"]) if (E[k] === undefined) E[k] = EXTRA_EVENTS[0][k]; });
+
 export function extraCards(html, path) {
   const list = EXTRA_EVENTS.filter((E) => path === E.guide || path === E.oldBase);
   if (!list.length || !html) return html;
   let out = html;
   for (const E of list) {
     if (path === E.guide) { try { out = addDatePlan(addBigPick(out, E), E); } catch (e) { } }
-    if (out.includes(`id="${E.id}"`)) continue;
+    if (E.card === false || out.includes(`id="${E.id}"`)) continue;
     const card = extraCard(E);
     let at = -1;
     const a = out.indexOf(`id="${E.after}"`);

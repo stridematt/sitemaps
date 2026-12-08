@@ -16,7 +16,7 @@ import { SITE, esc, longDate, mapUrl, extraUrl, extraEventLd, EXTRA_IMG_PATH, VI
 
 const AUTHORS = [{ "@type": "Person", "@id": SITE + "/#kelsey", name: "Kelsey Cecil", url: SITE + "/our-story" }, { "@type": "Person", "@id": SITE + "/#matt", name: "Matt Cecil", url: SITE + "/our-story" }];
 const h12 = (t) => { const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`; };
-const LINE = { F: "o", M: "o", N: "y", R: "y", W: "y" };
+const LINE = { B: "o", D: "o", F: "o", M: "o", N: "y", R: "y", W: "y", "1": "r" };
 const lines = (ls) => `<span class="xv-lns" aria-hidden="true">${ls.map((l) => `<span class="xv-ln xv-ln--${LINE[l] || "b"}">${esc(l)}</span>`).join("")}</span>`;
 const list = (xs) => (xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs[0]);
 const insta = (u) => `<div class="xv-ig"><blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a href="${esc(u)}" target="_blank" rel="noopener">See this post on Instagram<span class="xv-sr"> (opens in a new tab)</span></a></blockquote></div>`;
@@ -34,6 +34,7 @@ function steps(E) {
 }
 
 export function extraPageParts(E) {
+  if (E.tpl === "show") return showPageParts(E);
   const url = SITE + extraUrl(E), guideUrl = SITE + E.guide, checked = longDate(E.checked);
   const title = "Wollman Rink Ice Skating 2026: Tickets, Hours & Our Tips";
   const desc = "Skating Wollman Rink in Central Park? Our date night tips, tickets from $28, hours, ice cut times, the waiver and how to skip the long ticket line.";
@@ -166,6 +167,7 @@ ${E.widget ? `<section class="xv-s" id="more-experiences" aria-labelledby="xv-h-
 
 /* the same page as plain text, for AI readers: <page>.md */
 export function extraMarkdown(E) {
+  if (E.tpl === "show") return showMarkdown(E);
   const url = SITE + extraUrl(E), checked = longDate(E.checked), S = steps(E);
   return [
     "# Ice Skating at Wollman Rink in Central Park: Our Date Night Guide",
@@ -187,6 +189,228 @@ export function extraMarkdown(E) {
     "## Who wrote this, and how we checked it", `Kelsey and Matt Cecil run Rally Takes the Train. We skated at Wollman Rink ourselves, on a date night, and the story and tips come from that night. Dates, hours, ice cuts, igloo details, skating classes and movie nights come from the rink's own site (${E.host.url}), checked ${checked}. Ticket prices are the ones Viator showed that day.`,
   ].join("\n\n") + "\n";
 }
+
+/* ---- Dec 8 2026 (Matt: "apply the same design" to the Rockettes): the same page, for a show ----
+   Our words: Matt and Kelsey went with their son (no age or name on the page) and told us what they loved: the tree
+   in the lobby, the nativity, security that was great and standard, every seat being a good seat, and the length.
+   Facts from rockettes.com (calendar, FAQ, plan your visit) and the Viator listing, in our own words, checked Dec 8.
+   The hero takes the blue of the photo's snowy forest. */
+const SHOW = {
+  title: "Rockettes Christmas Spectacular 2026: Tickets, Times & Tips",
+  desc: "Seeing the Rockettes was a dream of ours for years. Our family's tips, tickets from $95 with a holiday lights tour, showtimes, doors and bags.",
+  h1: ["The Radio City Rockettes Christmas Spectacular", "Our Family's Guide"],
+  deck: "Seeing the Rockettes was a dream of ours for many years, and we finally went as a family. This is how we would plan your show, from the tickets to the tree in the lobby.",
+  ours: [
+    "Seeing the Rockettes Christmas Spectacular was a dream of ours for many years, and we finally went, with our son.",
+    "When you walk into Radio City, there is a beautiful Christmas tree in the lobby, and it is hard to take your eyes off it. Give yourself a few minutes to stand and look before you find your seats.",
+    "The nativity scenes are amazing. Security was great and standard. Every seat is a good seat, and the length of the show is perfect: 90 minutes, with no intermission.",
+  ],
+  loved: ["The Christmas tree in the lobby.", "The nativity scenes.", "Every seat is a good seat.", "The length: 90 minutes, no intermission."],
+  know: ["Doors open an hour before the show. If you are not seated 30 minutes before, you may miss the opening and wait for a break between scenes.", "There is no re-entry once you leave.", "The show uses confetti, pyrotechnics, smoke, flashing lights and sudden loud noises. Good to know with little ones."],
+  ticket: [
+    "Your show ticket, with all taxes, fees and handling charges, plus a self-guided NYC holiday lights and sights tour with a step-by-step guide and map.",
+    "You pick a showtime and a seat section when you book. Your exact seats are assigned after you book, and none of the sections have a blocked view.",
+    "Confirmation comes when you book, unless you book within a day of the show; then it comes as soon as possible.",
+    "Three to five days before the show, the local partner emails you how to get your tickets. You will need to download their app.",
+    "Not included: getting to the theater, and a live guide (the holiday tour is self-guided).",
+    "Children under 2 are free if they sit on a lap. If you are late or miss the show, there is no refund.",
+    "The show is wheelchair accessible, but wheelchair spaces are limited, so contact the local partner to reserve one.",
+  ],
+  times: "Up to five shows a day, between 10 am and 10 pm. Most weekdays have shows at 11 am, 2, 5 and 8 pm; busier days run 10 am, 1, 4, 7 and 10 pm. Christmas Eve: 11 am, 2, 5 and 8 pm. Christmas Day: 10 am, 1, 4, 7 and 10 pm. New Year's Eve: 11 am and 2 pm. New Year's Day: 1, 4 and 7 pm.",
+  subway: [[["B", "D", "F", "M"], "47-50 Sts/Rockefeller Center", "Walk two blocks north on 6th Avenue to 50th Street."], [["1"], "50 St", "On Broadway. Walk two blocks east to 6th Avenue."]],
+  bus: [[["M5", "M7", "M50"], "Rockefeller Center and 50th Street", "The M5 and M7 run on 6th Avenue; the M50 crosses town on 49th and 50th Streets."], [["M4"], "5th Avenue at 50th Street", "One block east of the theater, past the Rockefeller Center tree."]],
+  arrive: [["Main entrance and box office", "6th Avenue at the corner of 50th Street. The box office is inside the main lobby, and it is the accessible entrance."], ["By car or rideshare", "The best drop-off is on 5th Avenue between 50th and 51st Streets. Radio City suggests SpotHero for parking."]],
+  good: [
+    ["Bags", "Any bag that fits under your seat, up to 22 x 14 x 9 inches. Bags don't have to be clear, and every bag goes through an x-ray. There is no coat or bag check, except for strollers."],
+    ["Food", "No outside food or drinks. Concessions and merchandise are inside, so come early if you want them."],
+    ["Payment", "Radio City is cashless: cards, Apple Pay and Google Pay."],
+    ["Photos", "No photos or videos during the show. Phones go away once it starts."],
+    ["What to wear", "There is no dress code, and festive outfits are welcome."],
+    ["Babies", "Under 2 sit on a lap and don't need a ticket. You can nurse anywhere you are comfortable, and breast pumps and milk are allowed."],
+    ["Accessibility", "Radio City is Sensory Inclusive Certified by KultureCity. For accessible and companion seats, call 888-609-7599."],
+  ],
+  faq: [
+    ["Is the Rockettes Christmas Spectacular good for babies and toddlers?", "Yes, babies are welcome. Children under 2 sit on a lap for free. The show is 90 minutes with no intermission, and it uses confetti, pyrotechnics, flashing lights and sudden loud noises, so think about that with little ones."],
+    ["How long is the Christmas Spectacular?", "90 minutes, with no intermission. We thought the length was perfect."],
+    ["What are the best seats for the Rockettes?", "In our experience, every seat is a good seat. On the Viator ticket you choose a section, your exact seats are assigned after you book, and none of the sections have a blocked view."],
+    ["What time should you get to Radio City Music Hall?", "Doors open one hour before the show, and that is when we would get there: you go through security, see the tree in the lobby and find your seats. Be in your seat 30 minutes before, or you may wait for a break between scenes."],
+    ["When is the 2026 Christmas Spectacular?", "November 4, 2026 through January 4, 2027, with up to five shows a day between 10 am and 10 pm, Christmas Eve, Christmas Day and New Year's Day included."],
+    ["How much are Rockettes tickets?", "On Viator, the Rockettes ticket with a self-guided holiday lights tour starts at $95, taxes and fees included. Prices change by date and seat section."],
+    ["Where do you pick up Rockettes tickets?", "With the Viator ticket, the local partner emails you three to five days before the show with how to get your tickets in their app. The Radio City box office is in the main lobby, at 6th Avenue and 50th Street."],
+    ["Can you bring a bag to Radio City Music Hall?", "Yes, if it fits under your seat, up to 22 x 14 x 9 inches. There is no bag or coat check, except for strollers."],
+    ["Is there a dress code?", "No. Wear what is comfortable, and festive outfits are welcome."],
+    ["What is new in the 2026 show?", "Ring, a new contemporary tap number for the Rockettes. The video above shows how it was made."],
+  ],
+};
+const showSteps = (E) => [
+  ["Buy your tickets at home", "Pick your showtime and seat section on Viator. The ticket comes with a self-guided holiday lights tour of New York.", ["Get Rockettes tickets on Viator", E.viator, 1]],
+  ["Watch for the ticket email", "Three to five days before the show, the local partner emails you how to get your tickets. Download their app before you leave for the city.", null],
+  ["Get there when the doors open", "Doors open an hour before the show. You go through security, then the tree in the lobby is waiting.", null],
+  ["Walk in on 6th Avenue at 50th Street", "That is the main entrance, and the box office is inside the main lobby.", null],
+  ["Phones away, and enjoy the show", "Be in your seat 30 minutes before it starts. Photos and videos are not allowed during the show.", null],
+  ["Take the holiday lights tour", "Your Viator ticket includes a self-guided tour with a map. The Rockefeller Center tree is a block away.", null],
+];
+function showPageParts(E) {
+  const url = SITE + extraUrl(E), guideUrl = SITE + E.guide, checked = longDate(E.checked), V = E.video;
+  const { title, desc } = SHOW, h1 = SHOW.h1.join(": ");
+  const crumbs = [["Christmas Events for Kids", SITE + "/christmas-events-for-kids"], ["New York", SITE + "/christmas-events/new-york"], ["New York City", guideUrl], [E.short, url]];
+  const imgUrl = E.img ? SITE + EXTRA_IMG_PATH + E.img.key : "";
+  const via = (place, label, cls) => `<a class="${cls}" href="${esc(E.viator)}" ${VIATOR_ATTRS} data-place="${place}">${label}<span class="xv-sr"> (opens Viator in a new tab)</span></a>`;
+  const S = showSteps(E);
+  const ticket = (place) => `<aside class="xv-tk" aria-label="Rockettes tickets on Viator" data-nosnippet>
+<div class="xv-tk__a"><p class="xv-tk__k">Show ticket</p><p class="xv-tk__n">Christmas Spectacular, Radio City</p>
+<dl class="xv-tk__p"><div><dt>Tickets from</dt><dd>$95</dd></div><div><dt>Includes</dt><dd class="xv-tk__w">Holiday lights tour</dd></div><div><dt>Under 2 on a lap</dt><dd>Free</dd></div></dl>
+<p class="xv-tk__s">Price on Viator, checked ${checked}. Taxes and fees included.</p></div>
+<div class="xv-tk__b">${via(place, "Get Rockettes tickets on Viator", "xv-go")}<p class="xv-tk__s">We earn a commission if you book through this link, at no cost to you.</p></div></aside>`;
+  const thumb = `https://i.ytimg.com/vi/${V.id}/hqdefault.jpg`;
+
+  const body = `<style id="rtt-xev-css">${XEV_CSS}${SHOW_CSS}</style><div class="rtt-post"><article class="rtt-xev xv--show" id="rtt-xev" data-ev="${esc(E.slug)}">
+<header class="xv-hero">
+<div class="xv-hero__t">
+<nav class="xv-bc" aria-label="Breadcrumb">${crumbs.slice(0, -1).map(([n, u]) => `<a href="${esc(u.replace(SITE, ""))}">${esc(n)}</a><span aria-hidden="true">/</span>`).join("")}<span aria-current="page">${esc(E.short)}</span></nav>
+<h1 class="xv-h1">${esc(SHOW.h1[0])}<span>: </span><em>${esc(SHOW.h1[1])}</em></h1>
+<p class="xv-deck">${esc(SHOW.deck)}</p>
+<p class="xv-by">By <a href="/our-story">Kelsey and Matt Cecil</a>, who saw the show with their family. Updated <time datetime="${E.checked}">${checked}</time>.</p>
+</div>
+${E.img ? `<figure class="xv-fig"><img src="${EXTRA_IMG_PATH}${E.img.key}" width="${E.img.w}" height="${E.img.h}" alt="${esc(E.img.alt)}" fetchpriority="high" decoding="async" onerror="this.parentNode.hidden=true">${E.img.credit ? `<figcaption>${esc(E.img.credit)}</figcaption>` : ""}</figure>` : ""}
+</header>
+
+<div class="xv-grid">
+<section class="xv-short" id="short" aria-labelledby="xv-h-short"><h2 id="xv-h-short">The short version</h2>
+<dl>
+<div><dt>Best for</dt><dd>Families, babies on a lap included, and anyone who has always wanted to see the Rockettes.</dd></div>
+<div><dt>Running</dt><dd>${longDate(E.from)} to ${longDate(E.to)}, up to five shows a day.</dd></div>
+<div><dt>Where</dt><dd><a href="${esc(mapUrl(E))}" target="_blank" rel="noopener">Radio City Music Hall<span class="xv-sr"> (opens in maps)</span></a>, 6th Avenue at 50th Street, Rockefeller Center.</dd></div>
+<div><dt>Length</dt><dd>90 minutes, no intermission.</dd></div>
+<div><dt>Tickets</dt><dd>On Viator from $95, with a self-guided holiday lights tour included.</dd></div>
+<div><dt>Our one tip</dt><dd>Get there when the doors open, an hour early, so you have time for the tree in the lobby.</dd></div>
+</dl></section>
+<div class="xv-rail">${ticket("top")}</div>
+
+<nav class="xv-jump" aria-label="On this page"><a href="#our-show">Our show</a><a href="#plan">Plan your show</a><a href="#tickets">Tickets</a><a href="#showtimes">Showtimes</a><a href="#getting-there">Getting there</a><a href="#video">New this year</a><a href="#hotels">Hotels</a><a href="#questions">Questions</a></nav>
+
+<section class="xv-story" id="our-show" aria-labelledby="xv-h-story"><h2 id="xv-h-story">Our Rockettes show</h2>
+${SHOW.ours.map((p) => `<p>${esc(p)}</p>`).join("")}
+<div class="xv-take"><div><h3>What we loved</h3><ul>${SHOW.loved.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+<div><h3>Know before you go</h3><ul>${SHOW.know.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
+</section>
+
+<section class="xv-s" id="plan" aria-labelledby="xv-h-plan"><h2 id="xv-h-plan">Plan your show, step by step</h2>
+<ol class="xv-steps">${S.map(([t, x, l]) => `<li><h3>${esc(t)}</h3><p>${esc(x)}${l ? ` ${via("steps", esc(l[0]), "xv-a")}.` : ""}</p></li>`).join("")}</ol></section>
+
+<section class="xv-s" id="tickets" aria-labelledby="xv-h-tix"><h2 id="xv-h-tix">Tickets: what to know before you book</h2>
+<p>We link to a Rockettes ticket on Viator that also includes a self-guided holiday lights tour. When we checked on ${checked}, tickets started at $95, with taxes and fees included. Here is what you get, in plain words:</p>
+<ul class="xv-ul">${SHOW.ticket.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>
+${ticket("tickets")}</section>
+
+<section class="xv-s" id="showtimes" aria-labelledby="xv-h-times"><h2 id="xv-h-times">Showtimes</h2>
+<p>The 2026 Christmas Spectacular runs from ${longDate(E.from)} through ${longDate(E.to)}. ${esc(SHOW.times)}</p>
+<p class="xv-sm">From <a href="${esc(E.calendar)}" target="_blank" rel="noopener">the Rockettes' show calendar<span class="xv-sr"> (opens in a new tab)</span></a>, checked ${checked}. Times can change, so check your date before you book.</p></section>
+
+<section class="xv-s" id="getting-there" aria-labelledby="xv-h-get"><h2 id="xv-h-get">Getting there</h2>
+<div class="xv-get">
+<div><h3>Arriving</h3><ul>${SHOW.arrive.map(([n, x]) => `<li><b>${esc(n)}</b><span>${esc(x)}</span></li>`).join("")}</ul></div>
+<div><h3>Subway</h3><ul>${SHOW.subway.map(([ls, st, x]) => `<li><b>${lines(ls)}${esc(st)} station<span class="xv-sr">, ${esc(list(ls))} trains</span></b><span>${esc(x)}</span></li>`).join("")}</ul></div>
+<div><h3>Bus</h3><ul>${SHOW.bus.map(([ls, st, x]) => `<li><b>${lines(ls)}<span class="xv-sr">${esc(list(ls))} buses, </span>${esc(st)}</b><span>${esc(x)}</span></li>`).join("")}</ul></div>
+</div></section>
+
+<section class="xv-s" id="video" aria-labelledby="xv-h-vid"><h2 id="xv-h-vid">New this year: Ring</h2>
+<p>The 2026 show adds Ring, a new contemporary tap number for the Rockettes. In this short video from the Rockettes, you see how the new scene was made, from the choreography to the stage.</p>
+<div class="xv-vid"><button type="button" class="xv-vid__b" data-yt="${esc(V.id)}" aria-label="Play the video: ${esc(V.title)}"><img src="${thumb}" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="xv-vid__p" aria-hidden="true"></span></button></div>
+<p class="xv-sm">Video: ${esc(V.title)}, by ${esc(V.by)}.</p></section>
+
+${E.stay22 ? `<section class="xv-s rtt-wk__stay" id="hotels" aria-labelledby="xv-h-stay"><h2 id="xv-h-stay">Visiting New York? Here are the best hotels to pick</h2><p>Stay around Rockefeller Center and Radio City is a short walk, with the tree, the Saks light show and the windows on the way. The map shows hotels near the theater with prices for your dates.</p><p class="xv-sm" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>` : ""}
+
+${E.widget ? `<section class="xv-s" id="more-experiences" aria-labelledby="xv-h-exp"><h2 id="xv-h-exp">More Christmas experiences in New York City</h2><p>Making a trip of it? These are more New York Christmas tours and tickets you can book on Viator.</p><div class="xv-wd" data-nosnippet>${E.widget}</div><p class="xv-sm" data-nosnippet>We earn a commission if you book through Viator, at no cost to you.</p></section>` : ""}
+
+<section class="xv-s" id="good-to-know" aria-labelledby="xv-h-good"><h2 id="xv-h-good">Good to know</h2>
+<ul class="xv-ul">${SHOW.good.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}</ul></section>
+
+<aside class="xv-vb" aria-label="Viator" data-nosnippet>${E.banner || ""}</aside>
+
+<section class="xv-s" id="questions" aria-labelledby="xv-h-faq"><h2 id="xv-h-faq">Questions people ask us</h2>${SHOW.faq.map(([q, a]) => `<details class="xv-f"><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("")}</section>
+
+<section class="xv-s" id="more" aria-labelledby="xv-h-more"><h2 id="xv-h-more">More Christmas in New York City</h2>
+<ul class="xv-more">${E.links.concat(E.related).map(([p, n, s]) => `<li><a href="${esc(p)}">${esc(n)}</a><span>${esc(s)}</span></li>`).join("")}</ul></section>
+
+<footer class="xv-who" aria-labelledby="xv-h-who"><h2 id="xv-h-who">Who wrote this, and how we checked it</h2>
+<p><a href="/our-story">Kelsey and Matt Cecil</a> run Rally Takes the Train. Kelsey wrote the picture book, and Matt builds this site. We saw the Christmas Spectacular ourselves, with our son, and the story and tips on this page come from that day.</p>
+<ul class="xv-ul"><li>The season dates, showtimes, length, doors, bag rules and venue policies come from <a href="${esc(E.host.url)}" target="_blank" rel="noopener">the Rockettes' own site<span class="xv-sr"> (opens in a new tab)</span></a>, checked on <time datetime="${E.checked}">${checked}</time>.</li><li>The ticket price and what the Viator ticket includes are what Viator showed on ${checked}, in our own words. Prices change, so confirm on Viator before you book.</li><li>We earn a commission when you book through our Viator link or the hotel map, at no cost to you.</li></ul>
+<p class="xv-sm">Showtimes and policies can change. Check the Rockettes' site before you go.</p></footer>
+
+</div>
+<div class="xv-bar" id="xv-bar" data-nosnippet><span><b>Rockettes tickets</b> from $95 on Viator</span>${via("bar", "Get tickets", "xv-go xv-go--s")}</div>
+<script>${XEV_JS}${SHOW_JS}</script>
+</article></div>`;
+
+  const venue = {
+    "@type": ["PerformingArtsTheater", "TouristAttraction"], "@id": url + "#place", name: "Radio City Music Hall",
+    url: "https://www.msg.com/radio-city-music-hall", publicAccess: true,
+    address: { "@type": "PostalAddress", streetAddress: "1260 Avenue of the Americas", addressLocality: "New York", addressRegion: "NY", postalCode: "10020", addressCountry: "US" },
+    geo: { "@type": "GeoCoordinates", latitude: E.lat, longitude: E.lng }, hasMap: mapUrl(E),
+    containedInPlace: { "@type": "Place", name: "Rockefeller Center", address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" } },
+  };
+  const ev = {
+    "@type": "TheaterEvent", "@id": url + "#event", name: E.name, url, mainEntityOfPage: { "@id": url },
+    description: `${SHOW.ours[0]} The 2026 Christmas Spectacular at Radio City Music Hall runs 90 minutes with no intermission, with up to five shows a day.`,
+    startDate: E.from, endDate: E.to, duration: "PT90M", eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventSchedule: { "@type": "Schedule", startDate: E.from, endDate: E.to, repeatFrequency: "P1D", scheduleTimezone: "America/New_York" },
+    location: { "@id": url + "#place" }, ...(imgUrl ? { image: [imgUrl] } : {}),
+    performer: { "@type": "PerformingGroup", name: "The Rockettes", url: "https://www.rockettes.com/", sameAs: ["https://www.youtube.com/@rockettes", "https://www.instagram.com/therockettes"] },
+    organizer: { "@type": "Organization", name: "The Rockettes", url: "https://www.rockettes.com/" },
+    offers: { "@type": "Offer", name: "Rockettes ticket and self-guided NYC holiday tour", price: String(E.viatorFrom), priceCurrency: "USD", url: E.viator, availability: "https://schema.org/InStock", validFrom: E.checked, seller: { "@type": "Organization", name: "Viator", url: "https://www.viator.com/" } },
+    inLanguage: "en-US", isAccessibleForFree: false, typicalAgeRange: "0-", audience: { "@type": "PeopleAudience", audienceType: "Families with children" },
+    subjectOf: { "@id": url + "#video" },
+  };
+  const g = [
+    { "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "en-US", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" },
+      mainEntity: { "@id": url + "#event" }, about: { "@id": url + "#event" }, author: AUTHORS, ...(imgUrl ? { primaryImageOfPage: { "@id": url + "#image" } } : {}),
+      datePublished: E.checked, dateModified: E.checked, lastReviewed: E.checked, reviewedBy: AUTHORS,
+      speakable: { "@type": "SpeakableSpecification", cssSelector: [".xv-short", ".xv-story"] }, significantLink: E.links.map((l) => SITE + l[0]) },
+    { "@type": "Article", "@id": url + "#article", headline: h1, description: desc, inLanguage: "en-US", author: AUTHORS, publisher: { "@id": SITE + "/#org" },
+      datePublished: E.checked, dateModified: E.checked, mainEntityOfPage: { "@id": url }, about: { "@id": url + "#event" }, mentions: [{ "@id": url + "#place" }, { "@id": url + "#video" }],
+      articleSection: "Christmas in New York City", ...(imgUrl ? { image: { "@id": url + "#image" } } : {}) },
+    ...(imgUrl ? [{ "@type": "ImageObject", "@id": url + "#image", url: imgUrl, contentUrl: imgUrl, width: E.img.w, height: E.img.h, caption: E.img.alt, ...(E.img.credit ? { creditText: E.img.credit } : {}) }] : []),
+    { "@type": "VideoObject", "@id": url + "#video", name: V.title, description: "The Rockettes show how Ring, the new contemporary tap number in the 2026 Christmas Spectacular, was made.", thumbnailUrl: [thumb], uploadDate: V.uploaded, duration: `PT${Math.floor(V.seconds / 60)}M${V.seconds % 60}S`, embedUrl: `https://www.youtube-nocookie.com/embed/${V.id}`, contentUrl: `https://www.youtube.com/watch?v=${V.id}`, author: { "@type": "Organization", name: V.by, url: "https://www.youtube.com/@rockettes" } },
+    { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: crumbs.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: u })) },
+    ev, venue,
+    { "@type": "HowTo", "@id": url + "#plan", name: "How to plan a day at the Radio City Rockettes Christmas Spectacular", inLanguage: "en-US", step: S.map(([t, x], i) => ({ "@type": "HowToStep", position: i + 1, name: t, text: x, url: url + "#plan" })) },
+    { "@type": "FAQPage", "@id": url + "#faq", mainEntity: SHOW.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ];
+  const ld = `<script type="application/ld+json" id="rtt-xev-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
+  return { title, desc, url, body, ld, img: imgUrl ? { wide: { url: imgUrl, w: E.img.w, h: E.img.h } } : null };
+}
+function showMarkdown(E) {
+  const url = SITE + extraUrl(E), checked = longDate(E.checked), S = showSteps(E);
+  return [
+    `# ${SHOW.h1.join(": ")}`,
+    `By Kelsey and Matt Cecil, who saw the show with their family. Updated ${checked}. Page: ${url}`,
+    "## The short version",
+    ["- Best for: families, babies on a lap included, and anyone who has always wanted to see the Rockettes.", `- Running: ${longDate(E.from)} to ${longDate(E.to)}, up to five shows a day.`, "- Where: Radio City Music Hall, 1260 Avenue of the Americas (6th Avenue at 50th Street), Rockefeller Center, New York City.", "- Length: 90 minutes, no intermission.", `- Tickets on Viator (checked ${checked}): from $95, taxes and fees included, with a self-guided holiday lights tour.`, "- Our one tip: get there when the doors open, an hour early, so you have time for the tree in the lobby.", `- Tickets: ${E.viator} (we earn a commission if you book through this link, at no cost to you)`].join("\n"),
+    "## Our Rockettes show", SHOW.ours.join("\n\n"),
+    "### What we loved", SHOW.loved.map((x) => "- " + x).join("\n"), "### Know before you go", SHOW.know.map((x) => "- " + x).join("\n"),
+    "## Plan your show, step by step", S.map(([t, x, l], i) => `${i + 1}. ${t}. ${x}${l ? ` ${l[0]}: ${l[1]}` : ""}`).join("\n"),
+    "## Tickets: what to know before you book", SHOW.ticket.map((x) => "- " + x).join("\n"),
+    "## Showtimes", `${longDate(E.from)} through ${longDate(E.to)}. ${SHOW.times} Source: ${E.calendar}`,
+    "## Getting there", [...SHOW.arrive.map(([n, x]) => `- ${n}: ${x}`), ...SHOW.subway.map(([ls, st, x]) => `- Subway, ${st} station (${ls.join(", ")}): ${x}`), ...SHOW.bus.map(([ls, st, x]) => `- Bus ${ls.join(", ")}, ${st}: ${x}`)].join("\n"),
+    "## New this year: Ring", `The 2026 show adds Ring, a new contemporary tap number. Video from the Rockettes: https://www.youtube.com/watch?v=${E.video.id}`,
+    "## Good to know", SHOW.good.map(([k, v]) => `- ${k}: ${v}`).join("\n"),
+    "## Questions people ask us", SHOW.faq.map(([q, a]) => `### ${q}\n${a}`).join("\n\n"),
+    "## More Christmas in New York City", E.links.concat(E.related).map(([p, n, s]) => `- [${n}](${SITE}${p}): ${s}`).join("\n"),
+    "## Who wrote this, and how we checked it", `Kelsey and Matt Cecil run Rally Takes the Train. We saw the Christmas Spectacular ourselves, with our son, and the story and tips come from that day. Dates, showtimes, length, doors, bag rules and venue policies come from the Rockettes' own site (${E.host.url}), checked ${checked}. The ticket price and what the Viator ticket includes are what Viator showed that day, in our own words.`,
+  ].join("\n\n") + "\n";
+}
+const SHOW_JS = `(function(d){var b=d.querySelector('#rtt-xev .xv-vid__b');if(!b)return;b.addEventListener('click',function(){var f=d.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label').replace(/^Play the video: /,'');f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');b.parentNode.replaceChild(f,b);try{window.gtag&&window.gtag('event','video_play',{video_id:b.getAttribute('data-yt'),page_path:location.pathname})}catch(e){}})})(document);`;
+/* the show's colors: the photo's snowy forest blue for the hero, the rest as before */
+const SHOW_CSS = `.rtt-xev.xv--show{--n:#0d2463;--d:#14327f;--i:#eef3fb}
+.xv--show .xv-fig::before{background:linear-gradient(var(--n),rgba(13,36,99,0))}
+.rtt-post .rtt-xev .xv-tk__w{font:700 15px/1.3 Nunito,sans-serif!important;text-align:right}
+.xv-vid{position:relative;max-width:720px;aspect-ratio:16/9;margin:16px 0 8px;border-radius:18px;overflow:hidden;background:var(--n)}
+.xv-vid iframe,.xv-vid__b{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xv-vid__b{padding:0;margin:0;cursor:pointer;background:var(--n)}.xv-vid__b img{width:100%;height:100%;object-fit:cover;display:block;margin:0!important;border-radius:0!important}
+.xv-vid__p{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--a);box-shadow:0 8px 24px rgba(1,10,39,.35)}
+.xv-vid__p::after{content:"";position:absolute;left:31px;top:24px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #1a1206}
+.xv-vid__b:focus-visible{outline:3px solid var(--a);outline-offset:3px}`;
 
 const XEV_JS = `(function(d,w){var a=d.getElementById('rtt-xev');if(!a)return;
 try{var wd=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long'}).format(new Date()),r=a.querySelector('tr[data-day="'+wd+'"]');if(r){r.className='is-today';var b=d.createElement('span');b.className='xv-today';b.textContent='Today';r.querySelector('th').appendChild(b)}}catch(e){}
@@ -256,7 +480,7 @@ const XEV_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .xv-get{display:grid;gap:22px}.rtt-post .rtt-xev .xv-get li{padding:11px 0!important;border-top:1px solid var(--l)}
 .xv-get li b{display:block;font-weight:800;line-height:1.5}.xv-get li>span{display:block;margin-top:2px;font-size:15.5px;line-height:1.5;color:#2b3554}
 .xv-lns{display:inline-flex;gap:4px;margin-right:8px;vertical-align:-6px}.xv-ln{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 5px;border-radius:999px;font:700 14px/1 "Helvetica Neue",Helvetica,Arial,sans-serif}
-.xv-ln--o{background:#ff6319;color:#fff}.xv-ln--y{background:#fccc0a;color:#111}.xv-ln--b{background:#0039a6;color:#fff;border-radius:6px;font-size:12.5px}
+.xv-ln--o{background:#ff6319;color:#fff}.xv-ln--r{background:#ee352e;color:#fff}.xv-ln--y{background:#fccc0a;color:#111}.xv-ln--b{background:#0039a6;color:#fff;border-radius:6px;font-size:12.5px}
 .rtt-post .rtt-xev a.xv-a{font-weight:800}
 .xv-ig{margin:16px 0 0;min-height:120px}.rtt-xev .instagram-media{margin:0!important;padding:16px!important;max-width:540px;min-width:0!important;width:100%!important;border:1px solid var(--l)!important;border-radius:14px!important;background:#fff}
 .xv-wd{margin:14px 0 8px;min-height:320px}.xv-vb{margin:44px 0 0;max-width:760px;min-height:90px}.xv-vb img{max-width:100%;height:auto}
