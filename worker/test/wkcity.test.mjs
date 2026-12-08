@@ -47,3 +47,31 @@ for (const ob of moved) {
   console.log("ok   " + ob + " (" + C.short + ")");
 }
 console.log(moved.length + " weekend cities checked");
+
+// Dec 7 2026 (Matt: the cities must not read alike): every weekend page, built by this code from its city's live guide,
+// is at least 80% unique against every other city (5-word phrases in the weekend content, as the church pages are
+// checked; the share buttons, the Christmas Live banner and the commission notes, the same on every page by design, are
+// left out). CI saves the guides (worker.yml, "Save the test pages"); a city whose guide isn't saved is skipped.
+{
+  const { DYN } = await import("./paths.mjs");
+  const { loadAllMoves, EMPTY_DATA } = await import("./lib/wkfixture.mjs");
+  const M = await import("../src/index.js");
+  const { readFileSync, existsSync: ex } = await import("node:fs");
+  await loadAllMoves();
+  const words = (h) => { let i = h.indexOf('class="rtt-ag rtt-wk'); h = i > 0 ? h.slice(i) : h; const e = h.indexOf('class="rtt-wk__more"'); if (e > 0) h = h.slice(0, e);
+    // the parts that are the same on every page by design: the share buttons, the Christmas Live banner, commission notes
+    h = h.replace(/<div class="rtt-wk__shr"[\s\S]*?<\/div>/g, " ").replace(/<a class="rtt-ag__cta"[\s\S]*?<\/a>/g, " ").replace(/<p class="rtt-wk__(?:fine|std)"[\s\S]*?<\/p>/g, " ");
+    for (const t of ["script", "style", "svg"]) h = h.replace(new RegExp("<" + t + "\\b[\\s\\S]*?</" + t + ">", "gi"), " ");
+    return h.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").toLowerCase().match(/[a-z0-9’']+/g) || []; };
+  const sh = (w) => new Set(w.slice(0, -4).map((_, i) => w.slice(i, i + 5).join(" ")));
+  const S = {};
+  for (const ob of moved) { const slug = ob.split("/").pop(), f = DYN + "wk-guide_" + slug + ".html"; if (!ex(f)) continue;
+    const p = M.mdWeekendPage(readFileSync(f, "utf8"), ob, null, null, EMPTY_DATA); if (p) S[slug] = sh(words(p)); }
+  const ks = Object.keys(S);
+  for (const a of ks) for (const b of ks) if (a !== b) {
+    const u = 100 * (1 - [...S[a]].filter((x) => S[b].has(x)).length / S[a].size);
+    assert.ok(u >= 80, `${a} is only ${u.toFixed(1)}% unique against ${b} (needs 80%)`);
+  }
+  console.log(ks.length >= 2 ? `ok   cross-city uniqueness: ${ks.length} cities, every pair at least 80% unique` : "skip cross-city uniqueness (guides not saved: see worker.yml)");
+}
+

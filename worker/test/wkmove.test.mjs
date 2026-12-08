@@ -96,7 +96,7 @@ await t("breadcrumb: hub > state > city > This weekend, on the page and in the s
   assert.equal(bc.itemListElement[4].item, SITE + NEW + "/this-weekend");
 });
 await t("by borough: a real split and a filter, every row tagged with its borough", () => {
-  assert.match(wk, /<h2 class="rtt-wk__h2" id="wk-area">This weekend by borough<\/h2>/);
+  assert.match(wk, /<h2 class="rtt-wk__h2" id="wk-area">New York City this weekend, borough by borough<\/h2>/);
   assert.match(wk, /4 of the 7 Christmas events on Saturday, December 12 and Sunday, December 13 are in Manhattan; Brooklyn 1, the Bronx 1 and Staten Island 1\./);
   for (const a of ["manhattan", "brooklyn", "the-bronx", "staten-island"]) assert.ok(wk.includes(`data-wk-area="${a}"`), a);
   assert.ok(wk.includes(`.rtt-post .rtt-wk[data-area="brooklyn"] li[data-wk-area]:not([data-wk-area="brooklyn"]){display:none!important}`), "wins over the rows' display:grid!important");
@@ -104,7 +104,7 @@ await t("by borough: a real split and a filter, every row tagged with its boroug
   assert.ok(wk.includes('id="rtt-wk-area"'));
 });
 await t("last chance and after dark come from the events' own dates and times", () => {
-  assert.match(wk, /id="wk-last">Last chance this weekend<\/h2>[\s\S]*?Holiday Lights at the Bronx Zoo<\/a> <span>last day Sunday, December 13, The Bronx<\/span>/);
+  assert.match(wk, /id="wk-last">Last chance in New York City this weekend<\/h2>[\s\S]*?Holiday Lights at the Bronx Zoo<\/a> <span>last day Sunday, December 13, The Bronx<\/span>/);
   assert.ok(!/id="last-chance"[\s\S]*?Winter Village[\s\S]*?<\/section>/.test(wk.slice(wk.indexOf('id="last-chance"'), wk.indexOf("</section>", wk.indexOf('id="last-chance"')))), "a run past the weekend is not last chance");
   const dark = wk.slice(wk.indexOf('id="after-dark"'), wk.indexOf("</section>", wk.indexOf('id="after-dark"')));
   assert.ok(dark.includes("Staten Island Tree Lighting") && dark.includes("Holiday Lights at the Bronx Zoo"));
@@ -132,7 +132,7 @@ await t("what families are picking: plans and search opens of events on this pag
 });
 await t("best experiences to book: photo cards with their open days, marked sponsored, above the lists", () => {
   const s = wk.slice(wk.indexOf('id="book"'), wk.indexOf("</section>", wk.indexOf('id="book"')));
-  assert.ok(s.includes("The best Christmas experiences to book this weekend"));
+  assert.ok(s.includes("Christmas experiences to book in New York City this weekend"));
   assert.ok(s.includes('href="/__rtt/book/fh-1?from=wk_card" rel="sponsored nofollow"') && s.includes("Spots Saturday") && s.includes("From $59") && s.includes("Book now"));
   assert.ok(s.includes("We earn a commission"));
   assert.ok(wk.indexOf('id="book"') < wk.indexOf('id="today"'));
@@ -140,14 +140,14 @@ await t("best experiences to book: photo cards with their open days, marked spon
 });
 await t("watch it live: the city's videos as cards, with a This weekend badge on events on the page", () => {
   const s = wk.slice(wk.indexOf('id="watch"'), wk.indexOf("</section>", wk.indexOf('id="watch"')));
-  assert.ok(s.includes("Watch Christmas in New York City live") && s.includes("so you know what to expect before you"));
+  assert.ok(s.includes("Watch Christmas in New York City live") && /come straight from the places in New York City that run them/.test(s));
   assert.ok(s.includes('data-wk-src="/rtt/live-thumb/v1.webp"') && s.includes("Tree Lighting Elsewhere"));
   assert.ok(s.includes("<b>This weekend</b>") && s.includes("@bronxzoo · Dec 5"));
   assert.ok(!wk.includes('data-rtt-live-cta="wk_row"'), "the rows keep their own Watch live badge; no second link");
 });
 await t("Christmas trains: partner trains to book, then the trains running this weekend, after the weekend list", () => {
   const s = wk.slice(wk.indexOf('id="book-trains"'), wk.indexOf("</section>", wk.indexOf('id="book-trains"')));
-  assert.ok(s.includes("Christmas trains you can book this weekend") && s.includes("Santa Express Train") && s.includes("Spots both days") && s.includes("Book seats"));
+  assert.ok(s.includes("Christmas trains to book near New York City this weekend") && s.includes("Santa Express Train") && s.includes("Spots both days") && s.includes("Book seats"));
   assert.ok(wk.indexOf('id="book-trains"') > wk.indexOf('id="weekend"') && wk.includes('<section class="rtt-tr" id="trains">'));
 });
 await t("day plans: three stops in one neighborhood, from the events' own times", () => {
@@ -197,7 +197,7 @@ await t("Matt and Kelsey's own intro under the heading, in their voice and rules
   const a = wk.indexOf('<div class="rtt-wk__intro">'), s = wk.slice(a, wk.indexOf("</div>", a));
   // facts first: the summary and the how-we-keep-it-current line sit between the heading and the intro
   assert.ok(wk.indexOf('class="rtt-wk__h1"') < wk.indexOf("data-md-sum") && wk.indexOf("data-md-sum") < wk.indexOf('class="rtt-wk__src"') && wk.indexOf('class="rtt-wk__src"') < a);
-  assert.match(wk, /How we keep this current: every event comes from the organizer's own page/);
+  assert.match(wk, /<p class="rtt-wk__src">[^<]*organizer/);
   assert.ok(s.includes("We&#39;re Matt and Kelsey Cecil") || s.includes("We're Matt and Kelsey Cecil") || s.includes("We’re Matt and Kelsey Cecil"), s.slice(0, 120));
   assert.ok(s.includes("the husband and wife behind Rally Takes the Train"));
   const txt = s.replace(/<[^>]+>/g, " ");
@@ -206,7 +206,7 @@ await t("Matt and Kelsey's own intro under the heading, in their voice and rules
 });
 await t("where to stay: Booking.com searches for the busiest neighborhoods, Saturday night and Friday to Sunday, for the Stay22 script", () => {
   const s = wk.slice(wk.indexOf('id="stay"'), wk.indexOf("</section>", wk.indexOf('id="stay"')));
-  assert.ok(s.includes("Make it a weekend: where to stay"));
+  assert.ok(s.includes("Make it a weekend in New York City: where to stay"));
   assert.ok(s.includes('href="https://www.booking.com/searchresults.html?ss=Midtown%20Manhattan%2C%20New%20York&amp;checkin=2026-12-12&amp;checkout=2026-12-13&amp;group_adults=2&amp;group_children=2&amp;age=4&amp;age=7&amp;no_rooms=1" rel="sponsored nofollow noopener"'), s.slice(0, 600));
   assert.ok(s.includes("checkin=2026-12-11&amp;checkout=2026-12-13") && s.includes(">Fri to Sun</a>") && s.includes("Near Santa Photos at Herald Square and ") && s.includes("Sat, Dec 12 to Sun, Dec 13 · 1 night"));
   assert.ok(s.indexOf("<strong>Midtown</strong>") < s.indexOf("<strong>Brooklyn</strong>"), "busiest first");
@@ -217,11 +217,11 @@ await t("where to stay: Booking.com searches for the busiest neighborhoods, Satu
 });
 await t("sharing: a share row under the intro and a share block at the end, every link tagged by network; each day plan can be texted or emailed", () => {
   const top = wk.slice(wk.indexOf('<div class="rtt-wk__sh rtt-wk__sh--c"'), wk.indexOf('class="rtt-wk__nav"'));
-  assert.ok(top.includes("Planning with someone? Send them this weekend's list"));
+  assert.ok(/(Planning|Going|Deciding)[^<]*(list)/.test(top));
   for (const k of ["text", "whatsapp", "email", "facebook", "pinterest", "x"]) assert.ok(top.includes(`data-wk-share-to="${k}"`), k);
   assert.ok(top.includes("utm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Dwk_share") || top.includes("utm_source%3Dwhatsapp"));
   assert.ok(top.includes('href="sms:?&amp;body=') && top.includes("data-wk-share-native hidden") && top.includes("data-wk-share-copy"));
-  assert.ok(wk.indexOf('id="share"') < wk.indexOf('class="rtt-wk__sec rtt-wk__qa"') && wk.includes("Going with family or friends?"));
+  assert.ok(wk.indexOf('id="share"') < wk.indexOf('class="rtt-wk__sec rtt-wk__qa"') && wk.includes("Going to Christmas in New York City with family or friends?"));
   assert.match(wk, /<div class="rtt-wk__dpsh"><a href="sms:\?&amp;body=Christmas%20in%20New%20York%20City%2C%20Saturday%20in%20Midtown\.%20Morning%3A%20Santa%20Photos/);
   assert.ok(wk.includes('id="rtt-wk-share"'));
   const txt = top.replace(/<[^>]+>/g, " ");
@@ -297,7 +297,7 @@ await t("parents first: intro, date night and the kids question", () => {
   assert.match(ans["What can we do in NYC this weekend if it rains?"], /Indoor Christmas events this weekend: .*Nutcracker at Lincoln Center \(Sunday from 3\Wpm, Manhattan/);
   assert.ok(!/Times Square/.test(ans["What can we do in NYC this weekend if it rains?"]), "outdoor squares are not indoor");
   assert.match(ans["Where can we go for a Christmas date night in NYC this weekend?"], /Winter Village at Bryant Park \(Saturday until 10\Wpm, Manhattan, free\)/);
-  assert.ok(wk.includes("Date night and after dark this weekend"));
+  assert.ok(wk.includes("Date night and after dark in New York City this weekend"));
 });
 await t("booking stays on the page: the experience cards open FareHarbor in a sheet, counted as before", async () => {
   const { JSDOM } = await import("jsdom");
