@@ -3,7 +3,7 @@
 Written by `node tools/docs/build_inventory.mjs` from `worker/src/flagship-pages.js`, `worker/src/wk-cities/`,
 `worker/src/bookahead.js` (`BA_ALIAS`) and `tools/offers/cities/`. Do not edit by hand; rerun it in the PR that adds a city.
 
-**112 flagship guides** (EXT_PAGES), **69 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
+**112 flagship guides** (EXT_PAGES), **79 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
 
 Columns: the guide path; its this-weekend page (moved pages only, see docs/weekend-page-playbook.md); its other-language guide
 (international pairs, see docs/city-flagship-playbook.md section 14); its FareHarbor scan file (tools/offers/cities/) with offers kept.
@@ -100,16 +100,16 @@ Columns: the guide path; its this-weekend page (moved pages only, see docs/weeke
 | `/arizona-events/scottsdale/best-christmas-activities` | `/arizona-events/scottsdale/best-christmas-activities/this-weekend` (Scottsdale) |  |  |
 | `/virginia-events/norfolk/best-christmas-activities` | `/virginia-events/norfolk/best-christmas-activities/this-weekend` (Norfolk) |  |  |
 | `/michigan-events/lansing/best-christmas-activities` | `/michigan-events/lansing/best-christmas-activities/this-weekend` (Lansing) |  |  |
-| `/louisiana-events/shreveport/best-christmas-activities` |  |  | shreveport.json, 0 kept (2026-12-05: 8 listings, 1 hits) |
-| `/tennessee-events/memphis/best-christmas-activities` |  |  | memphis.json, 0 kept (2026-12-05: 67 listings, 3 hits) |
-| `/virginia-events/virginia-beach/best-christmas-activities` |  |  | virginia-beach.json, 0 kept (2026-12-05: 183 listings, 5 hits) |
-| `/new-york-events/syracuse/best-christmas-activities` |  |  | syracuse.json, 0 kept (2026-12-05: 58 listings, 1 hits) |
-| `/california-events/riverside/best-christmas-activities` |  |  | riverside.json, 0 kept (2026-12-05: 107 listings, 7 hits) |
-| `/nebraska-events/omaha/best-christmas-activities` |  |  | omaha.json, 1 kept (2026-12-05: 150 listings, 21 hits) |
-| `/arizona-events/mesa/best-christmas-activities` |  |  | mesa.json, 1 kept (2026-12-05: 456 listings, 51 hits) |
-| `/minnesota-events/minneapolis/best-christmas-activities` |  |  | minneapolis.json, 1 kept (2026-12-05: 437 listings, 58 hits) |
-| `/minnesota-events/saint-paul/best-christmas-activities` |  |  | saint-paul.json, 2 kept (2026-12-05: 704 listings, 155 hits) |
-| `/connecticut-events/hartford/best-christmas-activities` |  |  | hartford.json, 1 kept (2026-12-05: 131 listings, 4 hits) |
+| `/louisiana-events/shreveport/best-christmas-activities` | `/louisiana-events/shreveport/best-christmas-activities/this-weekend` (Shreveport) |  | shreveport.json, 0 kept (2026-12-05: 8 listings, 1 hits) |
+| `/tennessee-events/memphis/best-christmas-activities` | `/tennessee-events/memphis/best-christmas-activities/this-weekend` (Memphis) |  | memphis.json, 0 kept (2026-12-05: 67 listings, 3 hits) |
+| `/virginia-events/virginia-beach/best-christmas-activities` | `/virginia-events/virginia-beach/best-christmas-activities/this-weekend` (Virginia Beach) |  | virginia-beach.json, 0 kept (2026-12-05: 183 listings, 5 hits) |
+| `/new-york-events/syracuse/best-christmas-activities` | `/new-york-events/syracuse/best-christmas-activities/this-weekend` (Syracuse) |  | syracuse.json, 0 kept (2026-12-05: 58 listings, 1 hits) |
+| `/california-events/riverside/best-christmas-activities` | `/california-events/riverside/best-christmas-activities/this-weekend` (Riverside) |  | riverside.json, 0 kept (2026-12-05: 107 listings, 7 hits) |
+| `/nebraska-events/omaha/best-christmas-activities` | `/nebraska-events/omaha/best-christmas-activities/this-weekend` (Omaha) |  | omaha.json, 1 kept (2026-12-05: 150 listings, 21 hits) |
+| `/arizona-events/mesa/best-christmas-activities` | `/arizona-events/mesa/best-christmas-activities/this-weekend` (Mesa) |  | mesa.json, 1 kept (2026-12-05: 456 listings, 51 hits) |
+| `/minnesota-events/minneapolis/best-christmas-activities` | `/minnesota-events/minneapolis/best-christmas-activities/this-weekend` (Minneapolis) |  | minneapolis.json, 1 kept (2026-12-05: 437 listings, 58 hits) |
+| `/minnesota-events/saint-paul/best-christmas-activities` | `/minnesota-events/saint-paul/best-christmas-activities/this-weekend` (Saint Paul) |  | saint-paul.json, 2 kept (2026-12-05: 704 listings, 155 hits) |
+| `/connecticut-events/hartford/best-christmas-activities` | `/connecticut-events/hartford/best-christmas-activities/this-weekend` (Hartford) |  | hartford.json, 1 kept (2026-12-05: 131 listings, 4 hits) |
 | `/new-york-events/buffalo/best-christmas-activities` |  |  | buffalo.json, 0 kept (2026-12-05: 204 listings, 15 hits) |
 | `/california-events/stockton/best-christmas-activities` |  |  | stockton.json, 0 kept (2026-12-05: 28 listings, 2 hits) |
 | `/indiana-events/south-bend/best-christmas-activities` |  |  | south-bend.json, 0 kept (2026-12-05: 7 listings, 0 hits) |
