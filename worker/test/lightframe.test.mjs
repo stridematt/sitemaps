@@ -138,6 +138,19 @@ const page = (w, touch) => {
     assert.ok(!/[\u2013\u2014!]/.test(o2.match(/class="rtt-mx__faq"[\s\S]*<\/details>/)[0]), "copy rules");
     const o3 = TR.trMuseumXmas(p2.replace("</head>", '<script type="application/ld+json">{"@type":"Event","name":"x"}</script></head>'), path, T);
     assert.ok(!o3.includes('id="rtt-mx-ld"'), "a page with its own Event schema keeps it"); }
+  // Dec 8 2026: a museum whose Christmas train does not book instantly links to the ride page, in a card and the bar
+  { const mt = T.uniq.find((t) => t.museum && !MUSEUM_XMAS[t.museum] && t.page && !t.status && TR.trDayState(t, TR.trLocal(t.tz).day) !== "ended");
+    if (mt) { const pg = `<html><head><title>M</title></head><body><h1 class="entry-title">M</h1><p class="rtt-post__lede">Lede.</p><p>Verified.</p></body></html>`;
+      const o4 = TR.trMuseumTrains(pg, mt.museum, T);
+      assert.ok(o4, "the layer applies to " + mt.museum);
+      assert.match(o4, /<p class="rtt-post__lede">Lede\.<\/p><section class="rtt-mx" id="christmas-train"/, "card under the opener, opener kept");
+      assert.ok(o4.includes(`href="${mt.page}" data-mx-go="museum_card"`), "the card links to the ride page");
+      assert.match(o4, /href="\/christmas-train-rides\/[^"]+" data-mx-go="museum_sticky"/, "the bar links to a ride page");
+      assert.match(o4, /See <span class="rtt-mxs__lg">Christmas train <\/span>details/);
+      assert.ok(o4.includes("<h1 class=\"entry-title\">M</h1>") && o4.includes("<title>M</title>"), "title and H1 untouched");
+      assert.ok(!/magical/i.test(o4.match(/<section class="rtt-mx"[\s\S]*?<\/section>/)[0]), "never magical");
+      for (const m of o4.matchAll(/<script id="(rtt-mxs-js|rtt-mx-track)">([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(m[2]), m[1]);
+      assert.equal(TR.trMuseumTrains(pg, "/museums/no-such-museum", T), null); } }
   TR.trFh.rides = null;
   console.log("ok   museum pages: Christmas title, H1, opener, Book instantly with the ride page, sticky bar, no book sections"); }
 console.log("9 lightframe tests passed");
