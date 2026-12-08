@@ -157,6 +157,15 @@ export function viatorCities(wk, first = []) {
   return out.sort((a, b) => (first.includes(b.slug) - first.includes(a.slug)) || (first.indexOf(a.slug) - first.indexOf(b.slug)));
 }
 
+/* Dec 7 2026 (Matt: yes to favoring family tours): which Viator tour goes first where only one or two show. Every tour
+   in a city sits at the city's center, so distance cannot choose; a lower price wins, private tours and drinking-age
+   tours go last, and tours made for kids (Santa, North Pole, scavenger hunts, lights) get a nudge. Lower is better. */
+const FAMILY_RE = /santa|north pole|kids?\b|famil|scavenger|polar express|elf|reindeer|gingerbread|lights? (tour|trolley|cruise|ride)|sleigh/i;
+export function viatorRank(name, price) {
+  const t = String(name || ""), p = +price > 0 ? +price : 120;
+  return Math.min(p, 400) + (/private|1-\d+ ?ppl|vip/i.test(t) ? 500 : 0) - (FAMILY_RE.test(t) ? 60 : 0);
+}
+
 /* Every 10 minutes the cron searches up to PER_RUN cities that have not been searched for 20 hours, so all the weekend
    cities are done within half an hour of a deploy and then once a day. New products go live with a check due now;
    products that left the search stay until their schedule empties. Each city's last result is kept in KV

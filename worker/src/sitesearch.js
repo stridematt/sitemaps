@@ -19,6 +19,7 @@
       Enter (or "See all results") opens the full hub finder (/christmas-events-for-kids?q=) so ZIP codes, nicknames,
       "near me" and towns without a guide keep working exactly as on the hub.
    GA4: site_search_open, search (search_term), site_search_select (type, position), site_search_no_results. */
+import { viatorRank } from "./viator.js";
 import { liveFor } from "./livelink.js";
 import { nearAllJson, findJson, nfTokens } from "./nearall.js";
 import { XN_Z3 } from "./hubsearch.js";
@@ -161,7 +162,7 @@ export async function offersFor(env, toks, place, kind, day, opt) {
     const cos = new Set(opt.skip || []); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c) || cos.has(o.id)) return false; cos.add(c); return true; });
     // three cards: FareHarbor first, and the third goes to the best Viator tour when there is one (Viator fills any
     // place FareHarbor leaves empty)
-    { const fh = rows.filter((o) => !/^viator:/.test(o.id)), vi = rows.filter((o) => /^viator:/.test(o.id)), nf = Math.min(fh.length, vi.length ? 2 : 3);
+    { const fh = rows.filter((o) => !/^viator:/.test(o.id)), vi = rows.filter((o) => /^viator:/.test(o.id)).sort((a, b) => viatorRank(a.nm, a.lo) - viatorRank(b.nm, b.lo)), nf = Math.min(fh.length, vi.length ? 2 : 3);
       rows = [...fh.slice(0, nf), ...vi.slice(0, 3 - nf)]; }
     if (opt.keep) return rows;
     return rows.map(({ co, ...o }) => o);

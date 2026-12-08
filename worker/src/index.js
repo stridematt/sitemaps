@@ -30,7 +30,7 @@ import { sharedRows } from "./dbcache.js";
 import { rescue404 } from "./rescue.js";
 import { FLAGSHIP_PAGES } from "./flagship-pages.js";
 import { WK_CITIES } from "./wk-cities/index.js";
-import { viatorTick, viatorCities } from "./viator.js";
+import { viatorTick, viatorCities, viatorRank } from "./viator.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -4807,7 +4807,7 @@ async function wkData(base, env, day, ctx) {
   const trains = pickOffers(troffs, 3), rest = (offs || []).filter((o) => !trains.some((x) => x.id === o.id)), skip = trains.map((x) => x.co);
   // Dec 7 2026: FareHarbor first (it books on our page); up to two of the six go to Viator tours when there are any,
   // and Viator fills whatever FareHarbor leaves empty
-  const vRows = rest.filter((o) => o.pv === "viator"), fh = pickOffers(rest.filter((o) => o.pv !== "viator"), 6 - Math.min(2, pickOffers(vRows, 2, skip).length), skip);
+  const vRows = rest.filter((o) => o.pv === "viator").sort((a, b) => viatorRank(a.name, a.lo) - viatorRank(b.name, b.lo)), fh = pickOffers(rest.filter((o) => o.pv !== "viator"), 6 - Math.min(2, pickOffers(vRows, 2, skip).length), skip);
   const offers = [...fh, ...pickOffers(vRows, 6 - fh.length, skip)];
   try { await fhSlots([...trains, ...offers], wkDays.filter((d) => d >= day)); } catch (e) { console.log("wk slots", e && e.message); }
   let trainsHtml = ""; try { if (T) trainsHtml = trWeekendNearHtml({ lat: C.lat, lng: C.lng, city: C.city || "New York City" }, T, wkDays, { metro: C.metro, n: 6 }); } catch (e) { console.log("wk trains", e && e.message); }
