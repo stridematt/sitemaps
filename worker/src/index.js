@@ -32,7 +32,7 @@ import { FLAGSHIP_PAGES } from "./flagship-pages.js";
 import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
-import { viatorBannerAdd } from "./viator-banner.js";
+import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts } from "./viator-banner.js";
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
@@ -8930,6 +8930,34 @@ function evHotelMap(html, place) {
   return b > 0 ? out.slice(0, b) + wkStay22({ lat: lat.toFixed(4), lng: lng.toFixed(4), v: city || "the city", c: "event-page-hotels" }) + out.slice(b) : out;
 }
 export { evHotelMap };
+/* Dec 8 2026 (Matt: "can we also add this dynamic Viator widget ... test on Lightscape Encinitas, under the map"): more
+   Christmas experiences near the event. Viator's dynamic widget takes a destination (we pass the Viator destination id
+   the banner already picks: the nearest within 40 km) and travel dates (the event's next days), so it shows tours for
+   that place around the event. Test pages only for now (EV_VWIDGET). */
+const EV_VWIDGET = new Set(["/christmas-events/lightscape-encinitas-ca"]);
+const EV_VWIDGET_REF = "W-ee67ff2c-6488-4e1e-83bb-0b0d8e7f0a0b";
+function evViatorWidget(html, path, place, dests, today) {
+  if (!EV_VWIDGET.has(path) || !html || html.includes('id="rtt-ev-vw"') || !html.includes('id="rvx"')) return html;
+  const f = vbPageFacts(html), L = evPlaceFromLd(html) || {}, city = EV_CITY_NAME[L.city] || L.city || f.city || "";
+  let dst = null; try { dst = (place && vbNearest(dests, place.lat, place.lng, f.city || place.name, f.cc)) || vbByName(dests, f.city, f.state, f.cc); } catch (e) { dst = null; }
+  const term = dst ? String(dst.id) : (city || f.city); if (!term) return html;
+  let from = today || new Date().toISOString().slice(0, 10);
+  const ev = (html.match(/"startDate":"(\d{4}-\d{2}-\d{2})/) || [])[1]; if (ev && ev > from) from = ev;
+  const to = new Date(Date.parse(from + "T12:00:00Z") + 3 * 864e5).toISOString().slice(0, 10);
+  const sec = `<section class="rtt-evw" id="rtt-ev-vw" aria-labelledby="rtt-evw-h"><h2 id="rtt-evw-h">Here are more Christmas experiences for you and your family${city ? ` in and around ${mdEsc(city)}` : ""}</h2>
+<div data-vi-partner-id="P00336553" data-vi-widget-ref="${EV_VWIDGET_REF}" data-vi-search-term="${mdEsc(term)}" data-vi-currency="USD" data-vi-language="EN" data-vi-travel-date-from="${from}" data-vi-travel-date-to="${to}" data-vi-travellers-adults="2"></div>
+<p class="rtt-evh__n" data-nosnippet>We earn a commission if you book through Viator, at no cost to you.</p></section>`;
+  const css = `<style id="rtt-evw-css">.rtt-evw{margin:28px 0 8px;text-align:left}.rtt-evw h2{margin:0 0 12px!important;font-size:clamp(22px,3vw,28px)!important;line-height:1.2!important}.rtt-evw [data-vi-widget-ref]{min-height:320px}.rtt-evw .rtt-evh__n{font-size:13px!important;color:#6b625b!important}</style>`;
+  let out = html, at = out.indexOf('id="rtt-ev-stay"');
+  if (at > 0) { const e = out.indexOf("</section>", at); at = e > 0 ? e + 10 : -1; }
+  if (at < 0) { const a = out.indexOf('id="rvx"'), s0 = out.lastIndexOf("<article", a), re = /<(\/?)article\b[^>]*>/g; re.lastIndex = s0; let d = 0, t; while ((t = re.exec(out))) { d += t[1] ? -1 : 1; if (!d) { at = t.index; break; } } }
+  if (at < 0) return html;
+  out = out.slice(0, at) + sec + out.slice(at);
+  out = out.replace("</head>", css + "</head>");
+  const b = out.lastIndexOf("</body>");
+  return b > 0 ? out.slice(0, b) + '<script async src="https://www.viator.com/orion/partner/widget.js"></script>' + out.slice(b) : out;
+}
+export { evViatorWidget };
 function evAddRail(html) {
   if (!html || html.includes('id="rtt-rail-js"') || !html.includes('id="rvx"') || !/<html[^>]*\blang="en/i.test(html.slice(0, 3000))) return html;
   const e = html.lastIndexOf("</body>");
@@ -11599,7 +11627,10 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           if (out.includes('id="rvx"')) { try {
             let hp = vbPlace;
             if (!hp && env && env.EVENTS_DB) { const lp = normPath(new URL(req.url).pathname), op = MOVES.from.get(lp) || lp; try { hp = await env.EVENTS_DB.prepare("SELECT p.name AS name, p.lat AS lat, p.lng AS lng FROM pages pg JOIN events_v3 e ON e.event_id = pg.event_id JOIN places p ON p.place_id = e.place_id WHERE pg.slug = ?1 LIMIT 1").bind(op.split("/").pop()).first(); } catch (e) { hp = null; } }
-            out = evHotelMap(out, hp); } catch (e) { console.log("event hotels", e && e.message); } }
+            out = evHotelMap(out, hp);
+            // Dec 8 2026: the dynamic Viator widget under the map (test pages only, EV_VWIDGET)
+            { const lp = normPath(new URL(req.url).pathname); try { out = evViatorWidget(out, MOVES.from.get(lp) || lp, hp, VIATOR_DEST_FILE.destinations, refToday()); } catch (e) { console.log("event widget", e && e.message); } }
+            } catch (e) { console.log("event hotels", e && e.message); } }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
