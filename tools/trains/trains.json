@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T03:22Z",
+ "generated": "2026-12-08T06:24Z",
  "season": 2026,
  "total": {
   "trains": 267,
@@ -22,7 +22,7 @@
    "free": 0,
    "first": "2026-11-13",
    "last": "2026-12-24",
-   "low": 20.0,
+   "low": 20,
    "title": "Alabama Christmas Train Rides 2026: Silverhill, Calera & More",
    "note": {
     "h": "Planning a Christmas train weekend in Alabama",
@@ -1013,6 +1013,26 @@
    "sched_src": "https://www.hodrrm.org/christmas-at-the-station",
    "sched_checked": "2026-12-02",
    "departures": 6,
+   "tiers": [
+    [
+     "Adult (12+)",
+     20.0,
+     ""
+    ],
+    [
+     "Child (2-11)",
+     20.0,
+     ""
+    ],
+    [
+     "Senior (65+)",
+     20.0,
+     ""
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Christmas at the Station is the Calera museum's daylight answer to the North Pole Express, and it is the one with steam. After a 45-minute ride on the decorated standard-gauge train, kids board the little Shelby and Southern, the museum's two-foot narrow gauge steam line, for a run down Candy Cane Lane.",
     "sections": [
@@ -1133,27 +1153,7 @@
     "Alabaster",
     3,
     8
-   ],
-   "tiers": [
-    [
-     "Adult (12+)",
-     20.0,
-     ""
-    ],
-    [
-     "Child (2-11)",
-     20.0,
-     ""
-    ],
-    [
-     "Senior (65+)",
-     20.0,
-     ""
-    ]
-   ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
-   "status_checked": "2026-12-07"
+   ]
   },
   {
    "about": [
@@ -4343,7 +4343,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at California State Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
-   "museum": "/museums/california-state-railroad-museum-sacramento",
+   "museum": "/museums/railtown-1897-state-historic-park-jamestown-california",
    "lat": 38.56769,
    "lng": -121.46816,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-sacramento-ca-christmas-nov-13-to-dec-21-2026-16x9.jpg",
@@ -4352,11 +4352,11 @@
    "ev_end": "2026-12-21",
    "address": {},
    "museum_address": {
-    "name": "California State Railroad Museum",
-    "streetAddress": "125 I Street",
-    "addressLocality": "Sacramento",
+    "name": "Railtown 1897 State Historic Park",
+    "streetAddress": "10501 Reservoir Rd",
+    "addressLocality": "Jamestown",
     "addressRegion": "CA",
-    "postalCode": "95814",
+    "postalCode": "95327",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -12865,6 +12865,26 @@
    "sched_src": "https://fareharbor.com/embeds/book/danburyrail/items/664694/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 31,
+   "tiers": [
+    [
+     "Adult (18+)",
+     31.8,
+     ""
+    ],
+    [
+     "Child (2-17)",
+     31.8,
+     ""
+    ],
+    [
+     "Toddler (under 2)",
+     0.0,
+     ""
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "The Danbury Railway Museum's Santa Trains this year are the First Gift Express: a very short ride through the historic Danbury rail yard in a restored 1950s Rail Diesel Car called the Snow Clipper, then an unhurried meet-and-greet at the restored 1903 station where Santa and Mrs. Claus hand your children the first gift of Christmas, one you bring or order through the museum. It runs weekends through December 20, plus Monday December 21, 2026, at 120 White Street.",
     "sections": [
@@ -13020,27 +13040,7 @@
     "Danbury",
     4,
     0
-   ],
-   "tiers": [
-    [
-     "Adult (18+)",
-     31.8,
-     ""
-    ],
-    [
-     "Child (2-17)",
-     31.8,
-     ""
-    ],
-    [
-     "Toddler (under 2)",
-     0.0,
-     ""
-    ]
-   ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
-   "status_checked": "2026-12-07"
+   ]
   },
   {
    "about": [
@@ -13112,16 +13112,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -13418,16 +13418,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -24660,10 +24660,18 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-streetcars-louisiana",
+   "museum": "/museums/new-orleans-union-passenger-terminal-louisiana",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
+   "museum_address": {
+    "name": "New Orleans Union Passenger Terminal",
+    "streetAddress": "1001 Loyola Avenue",
+    "addressLocality": "New Orleans",
+    "addressRegion": "LA",
+    "postalCode": "70113",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -26981,7 +26989,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Western Maryland Scenic Railroad",
    "event": "/christmas-events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md",
-   "museum": "/museums/western-maryland-railway-historical-society-museum-union-bridge",
+   "museum": "/museums/western-maryland-scenic-railroad-cumberland",
    "lat": 39.65131,
    "lng": -78.75796,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md-christmas-nov-21-to-dec-24-2026-16x9.jpg",
@@ -26990,11 +26998,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Western Maryland Railway Historical Society Museum",
-    "streetAddress": "41 North Main Street",
-    "addressLocality": "Union Bridge",
+    "name": "Western Maryland Scenic Railroad",
+    "streetAddress": "13 Canal Street",
+    "addressLocality": "Cumberland",
     "addressRegion": "MD",
-    "postalCode": "21791",
+    "postalCode": "21502",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -30611,13 +30619,13 @@
    "museum_verified": true,
    "name": "Christmas City Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "North Shore Scenic Railroad",
-    "streetAddress": "506 W Michigan St.",
+    "name": "Lake Superior Railroad Museum",
+    "streetAddress": "506 W. Michigan St",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -30847,13 +30855,13 @@
    "museum_verified": true,
    "name": "Christmas Tree Train at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "North Shore Scenic Railroad",
-    "streetAddress": "506 W Michigan St.",
+    "name": "Lake Superior Railroad Museum",
+    "streetAddress": "506 W. Michigan St",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -30996,13 +31004,13 @@
    "museum_verified": true,
    "name": "Julebyen Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "North Shore Scenic Railroad",
-    "streetAddress": "506 W Michigan St.",
+    "name": "Lake Superior Railroad Museum",
+    "streetAddress": "506 W. Michigan St",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -31975,6 +31983,31 @@
     ]
    },
    "departures": 12,
+   "tiers": [
+    [
+     "Adult (16+)",
+     21.4,
+     ""
+    ],
+    [
+     "Child (4-15)",
+     12.84,
+     ""
+    ],
+    [
+     "Infant (0-3, on a lap)",
+     0.0,
+     ""
+    ],
+    [
+     "Family of 4 Bundle",
+     58.85,
+     "for four"
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Santa's Train Shop at the Minnesota Transportation Museum turns the Jackson Street Roundhouse, 193 Pennsylvania Avenue East in St. Paul, into an all-day Christmas fair on December weekends: pictures with Santa aboard the North Pole Mail Train, a Christmas caboose ride, crafts, story time, a scavenger hunt, a Lego village and food. It runs Saturdays and Sundays, December 5 and 6, 12 and 13, and 19 and 20, 2026, from 10 am to 4 pm.",
     "sections": [
@@ -32139,32 +32172,7 @@
     "Saint Paul",
     16,
     0
-   ],
-   "tiers": [
-    [
-     "Adult (16+)",
-     21.4,
-     ""
-    ],
-    [
-     "Child (4-15)",
-     12.84,
-     ""
-    ],
-    [
-     "Infant (0-3, on a lap)",
-     0.0,
-     ""
-    ],
-    [
-     "Family of 4 Bundle",
-     58.85,
-     "for four"
-    ]
-   ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
-   "status_checked": "2026-12-07"
+   ]
   },
   {
    "about": [
@@ -33472,7 +33480,7 @@
    "museum_verified": false,
    "name": "Monett Holiday Express at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
+   "museum": null,
    "lat": 36.92147,
    "lng": -93.92711,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mo-monett-v2-1-1280.jpg",
@@ -33488,6 +33496,56 @@
    "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
    "sched_checked": "2026-12-02",
    "departures": 3,
+   "tiers": [
+    [
+     "Coach Seating - Adults (13 to 99)",
+     25.0,
+     ""
+    ],
+    [
+     "Coach Seating - Children (3 to 12)",
+     19.6,
+     ""
+    ],
+    [
+     "Premium Seating - Adults (13 to 99)",
+     35.0,
+     ""
+    ],
+    [
+     "Premium Seating - Children (3 to 12)",
+     24.5,
+     ""
+    ],
+    [
+     "Silver Feather Downstairs Seating - Adults (13 to 99)",
+     35.0,
+     ""
+    ],
+    [
+     "Silver Feather Downstairs Seating - Children (3 to 12)",
+     24.5,
+     ""
+    ],
+    [
+     "Silver Feather Dome Seating - Adults (13 to 99)",
+     45.0,
+     ""
+    ],
+    [
+     "Silver Feather Dome Seating - Children (3 to 12)",
+     31.5,
+     ""
+    ],
+    [
+     "Toddlers in lap (under 3)",
+     2.0,
+     ""
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "For one day only, Sunday, December 20, 2026, the Arkansas and Missouri Railroad brings its Holiday Express north to Monett, Missouri, for one-hour round trips to Exeter with hot cocoa and cookies. Trains leave at noon, 2:00 and 4:00 pm from the Monett Soccer Fields.",
     "sections": [
@@ -33654,57 +33712,7 @@
     "Neosho",
     1,
     25
-   ],
-   "tiers": [
-    [
-     "Coach Seating - Adults (13 to 99)",
-     25.0,
-     ""
-    ],
-    [
-     "Coach Seating - Children (3 to 12)",
-     19.6,
-     ""
-    ],
-    [
-     "Premium Seating - Adults (13 to 99)",
-     35.0,
-     ""
-    ],
-    [
-     "Premium Seating - Children (3 to 12)",
-     24.5,
-     ""
-    ],
-    [
-     "Silver Feather Downstairs Seating - Adults (13 to 99)",
-     35.0,
-     ""
-    ],
-    [
-     "Silver Feather Downstairs Seating - Children (3 to 12)",
-     24.5,
-     ""
-    ],
-    [
-     "Silver Feather Dome Seating - Adults (13 to 99)",
-     45.0,
-     ""
-    ],
-    [
-     "Silver Feather Dome Seating - Children (3 to 12)",
-     31.5,
-     ""
-    ],
-    [
-     "Toddlers in lap (under 3)",
-     2.0,
-     ""
-    ]
-   ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
-   "status_checked": "2026-12-07"
+   ]
   },
   {
    "about": [
@@ -33757,10 +33765,18 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/historic-salt-lake-city-union-pacific-depot-utah",
+   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
+   "museum_address": {
+    "name": "Belton",
+    "streetAddress": "Grandview & Kansas City Railroad",
+    "addressLocality": "Belton",
+    "addressRegion": "MO",
+    "postalCode": "64012",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -36458,6 +36474,9 @@
    "sched_src": "https://www.journeytothenorthpole.org/ticketlevels",
    "sched_checked": "2026-12-02",
    "departures": 26,
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/667101/",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "This evening Santa production borrows the Conway Scenic Railroad's train at North Conway Station, the railroad's 1874 Victorian depot in the heart of North Conway Village, for a roughly 150 minute outing that includes time inside Santa's Workshop. The Believe in Books Literacy Foundation runs it as a fundraiser for children's literacy. Shows leave at 4:30 pm (boarding 4:15 pm) and 7:10 pm (boarding 6:55 pm) on November 27 to 29 and December 4 to 6, 10 to 13, 18 to 20, 22 and 23.",
     "sections": [
@@ -36773,10 +36792,7 @@
     "Conway",
     0,
     3
-   ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/667101/",
-   "status_checked": "2026-12-07"
+   ]
   },
   {
    "about": [
@@ -36929,6 +36945,9 @@
    "sched_src": "https://www.journeytothenorthpole.org/ticketlevels",
    "sched_checked": "2026-12-02",
    "departures": 21,
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "In Lincoln, Journey to the North Pole boards at Lincoln Station on the Granite State Railway and runs as an evening outing of about two and a half hours, with a stop at Santa's Workshop before the ride back. It is put on by the Believe in Books Literacy Foundation, so ticket money goes to a children's literacy charity. Lincoln shows run on November 27 and 28 and December 4 to 6, 11 to 13, 18 to 20, 22 and 23, at 4:30 pm (boarding from 4:15 pm) and 7:10 pm.",
     "sections": [
@@ -37233,10 +37252,7 @@
      ]
     }
    },
-   "notes": [],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
-   "status_checked": "2026-12-07"
+   "notes": []
   },
   {
    "about": [
@@ -45817,6 +45833,26 @@
     ]
    },
    "departures": 6,
+   "tiers": [
+    [
+     "Adult caboose",
+     31.0,
+     ""
+    ],
+    [
+     "Kids caboose",
+     21.0,
+     ""
+    ],
+    [
+     "Child 2 and under",
+     0.0,
+     ""
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Santa Comes to the Roundhouse is the Age of Steam Roundhouse Museum's Christmas event near Sugarcreek: a steam-powered train carries families to the museum's working roundhouse, where Santa waits among the historic steam locomotives for photos, with a holiday craft, cookies and hot chocolate and a gift bag for every child. It runs on just two days, Friday evening December 11 and Saturday morning December 12, 2026.",
     "sections": [
@@ -45960,27 +45996,7 @@
     "New Philadelphia",
     1,
     11
-   ],
-   "tiers": [
-    [
-     "Adult caboose",
-     31.0,
-     ""
-    ],
-    [
-     "Kids caboose",
-     21.0,
-     ""
-    ],
-    [
-     "Child 2 and under",
-     0.0,
-     ""
-    ]
-   ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/",
-   "status_checked": "2026-12-07"
+   ]
   },
   {
    "about": [
@@ -50264,7 +50280,7 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/railroad-museum-of-pennsylvania-strasburg",
+   "museum": "/museums/choo-choo-barn-strasburg-pennsylvania",
    "lat": 39.98452,
    "lng": -76.18618,
    "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
@@ -50273,8 +50289,8 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Railroad Museum of Pennsylvania",
-    "streetAddress": "300 Gap Road (PA Route 741)",
+    "name": "Choo Choo Barn",
+    "streetAddress": "226 Gap Road (Route 741 East)",
     "addressLocality": "Strasburg",
     "addressRegion": "PA",
     "postalCode": "17579",
@@ -55273,6 +55289,9 @@
    "sched_src": "https://eastbroadtop.com/events/christmas-coal-country/",
    "sched_checked": "2026-12-02",
    "departures": 16,
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Christmas in Coal Country is the East Broad Top Railroad's hour-long Santa train from the decorated Orbisonia Station, 421 Meadow Street in Rockhill Furnace. You ride a three-foot narrow gauge line in historic cars warmed by coal stoves, Santa visits every family and gives each child a gift, and every passenger gets hot chocolate and a cookie. Six trains a day run Friday through Sunday until December 20.",
     "sections": [
@@ -55443,10 +55462,7 @@
     "Shippensburg",
     1,
     24
-   ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
-   "status_checked": "2026-12-07"
+   ]
   },
   {
    "about": [
@@ -56919,16 +56935,16 @@
    "museum_verified": true,
    "name": "Santa's North Pole Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/anderson-county-museum-south-carolina",
+   "museum": "/museums/south-carolina-cotton-museum-bishopville",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-day-v2-1-1280.jpg",
    "museum_address": {
-    "name": "Anderson County Museum",
-    "streetAddress": "202 East Greenville Street",
-    "addressLocality": "Anderson",
+    "name": "South Carolina Cotton Museum",
+    "streetAddress": "121 W Cedar Lane",
+    "addressLocality": "Bishopville",
     "addressRegion": "SC",
-    "postalCode": "29621",
+    "postalCode": "29010",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -57278,16 +57294,16 @@
    "museum_verified": true,
    "name": "Santa's Twilight Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/anderson-county-museum-south-carolina",
+   "museum": "/museums/south-carolina-cotton-museum-bishopville",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-twilight-v2-2-1280.jpg",
    "museum_address": {
-    "name": "Anderson County Museum",
-    "streetAddress": "202 East Greenville Street",
-    "addressLocality": "Anderson",
+    "name": "South Carolina Cotton Museum",
+    "streetAddress": "121 W Cedar Lane",
+    "addressLocality": "Bishopville",
     "addressRegion": "SC",
-    "postalCode": "29621",
+    "postalCode": "29010",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -63084,7 +63100,7 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": null,
+   "museum": "/museums/train-museums-virginia",
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
@@ -66473,19 +66489,10 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
-   "lat": 41.78513,
-   "lng": -107.22465,
+   "museum": "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+   "lat": null,
+   "lng": null,
    "image": null,
-   "museum_address": {
-    "name": "Historic Rawlins Union Pacific Depot",
-    "streetAddress": "400 W. Front Street",
-    "addressLocality": "Rawlins",
-    "addressRegion": "WY",
-    "postalCode": "82301",
-    "addressCountry": "US"
-   },
-   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -71048,12 +71055,6 @@
    [
     "az-scottsdale",
     54
-   ]
-  ],
-  "/christmas-events/casper-wy": [
-   [
-    "wy-cheyenne",
-    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -76488,11 +76489,11 @@
     87
    ],
    [
-    "wy-cheyenne",
-    90
+    "co-golden",
+    110
    ],
    [
-    "co-golden",
+    "co-georgetown-day",
     110
    ]
   ],
@@ -81172,12 +81173,6 @@
    [
     "nc-spencer",
     63
-   ]
-  ],
-  "/christmas-events/rock-springs-wy": [
-   [
-    "wy-cheyenne",
-    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -88184,12 +88179,8 @@
    "museum_guide": "/museums/train-museums-california",
    "museums": [
     [
-     "/museums/california-state-railroad-museum-sacramento",
-     "California State Railroad Museum"
-    ],
-    [
      "/museums/railtown-1897-state-historic-park-jamestown-california",
-     "Railtown 1897 State Historic Park"
+     "California State Railroad Museum"
     ],
     [
      "/museums/southern-california-railway-museum-perris",
@@ -88222,6 +88213,10 @@
     [
      "/museums/river-fox-train-west-sacramento-california",
      "River Fox Train"
+    ],
+    [
+     "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
+     "Sacramento Valley Live Steamers Railroad Museum"
     ]
    ],
    "museum_count": 48
@@ -88410,10 +88405,6 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
-    ],
-    [
-     "/museums/connecticut-trolley-museum-east-windsor",
-     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -89236,7 +89227,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/new-orleans-streetcars-louisiana",
+     "/museums/new-orleans-union-passenger-terminal-louisiana",
      "New Orleans City Park"
     ]
    ],
@@ -89376,7 +89367,7 @@
      "B&O Ellicott City Station Museum"
     ],
     [
-     "/museums/western-maryland-railway-historical-society-museum-union-bridge",
+     "/museums/western-maryland-scenic-railroad-cumberland",
      "Western Maryland Scenic Railroad"
     ],
     [
@@ -89646,7 +89637,7 @@
    "museum_guide": "/museums/train-museums-minnesota",
    "museums": [
     [
-     "/museums/north-shore-scenic-railroad-duluth-minnesota",
+     "/museums/lake-superior-railroad-museum-duluth-minnesota",
      "North Shore Scenic Railroad"
     ],
     [
@@ -89821,11 +89812,7 @@
      "St. Louis Iron Mountain & Southern Railway"
     ],
     [
-     "/museums/missouri-pacific-depot-museum-newport-arkansas",
-     "Arkansas & Missouri Railroad"
-    ],
-    [
-     "/museums/historic-salt-lake-city-union-pacific-depot-utah",
+     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
      "Union Station Kansas City"
     ]
    ],
@@ -90824,7 +90811,7 @@
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/railroad-museum-of-pennsylvania-strasburg",
+     "/museums/choo-choo-barn-strasburg-pennsylvania",
      "Strasburg Rail Road"
     ],
     [
@@ -90981,7 +90968,7 @@
    "museum_guide": "/museums/train-museums-south-carolina",
    "museums": [
     [
-     "/museums/anderson-county-museum-south-carolina",
+     "/museums/south-carolina-cotton-museum-bishopville",
      "South Carolina Railroad Museum"
     ]
    ],
@@ -91404,6 +91391,10 @@
     [
      "/museums/buckingham-branch-railroad-dillwyn-virginia",
      "Virginia Scenic Railway"
+    ],
+    [
+     "/museums/train-museums-virginia",
+     "Virginia Railway Express"
     ]
    ],
    "museum_count": 21
@@ -91644,6 +91635,11 @@
      15
     ],
     [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
+    ],
+    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -91652,17 +91648,12 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
-    ],
-    [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/historic-rawlins-union-pacific-depot-wyoming",
+     "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
