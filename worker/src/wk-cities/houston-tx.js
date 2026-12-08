@@ -23,7 +23,9 @@ export default {
     return "Around Houston"; },
   order: ["Downtown", "Museum District", "Inner Loop", "West Houston", "Bay Area and Galveston", "Around Houston"],
   unit: "area",
-  hub: "houston-tx", lat: 29.7604, lng: -95.3698, r: 0.4, city: "Houston", metro: "houston", state: "/christmas-events/texas",
+  // r 0.5 reaches Galveston (the Christmas Lights Carriage Tour) and Tomball; metro "houston" has no TR_METROS page on
+  // purpose: only 2 Christmas train rides within 100 miles (Alvin, Galveston), under TR_METRO_MIN, so no thin metro page
+  hub: "houston-tx", lat: 29.7604, lng: -95.3698, r: 0.5, city: "Houston", metro: "houston", state: "/christmas-events/texas",
   // the Bay Area splits for day plans and hotels: Galveston is its own day out, about 50 miles from Clear Lake's NASA side
   hood: (pc, area) => { const z = String(pc || "").slice(0, 5); if (area !== "Bay Area and Galveston") return area;
     return /^775[5-6]\d$/.test(z) ? "Galveston" : "Clear Lake and Kemah"; },
