@@ -1812,9 +1812,24 @@ var MUSEUM_HERO = {
         alt: "The gray North Judson depot, built in 1999, with a railroad signal and the museum tracks in front", cap: "The North Judson depot" },
     ],
   },
+  // Dec 8 2026: one wide photo instead of a mosaic, so the two museum pages do not look alike; the other photos are
+  // used inside the post (served from the same R2 route, listed in "more")
+  "/museums/arkansas-and-missouri-railroad-springdale": {
+    variant: "band",
+    credit: { name: "Arkansas & Missouri Railroad", url: "https://www.amrailroad.com/" },
+    photos: [
+      { key: "am-tunnel", w: 3000, h: 2008, src: "https://www.amrailroad.com/images/com_droppics/13/full/6a2740c0b5e86.jpg",
+        alt: "A red Arkansas & Missouri diesel pulling the passenger train out of the stone portal of the Winslow tunnel, with bare winter trees on the hillside", cap: "Out of the Winslow tunnel" },
+    ],
+    more: [
+      { key: "am-trestle", w: 1600, h: 1148, src: "https://www.amrailroad.com/images/com_droppics/13/full/am-france70-copy.jpg", alt: "The A&M passenger train crossing a low steel trestle over a still river", cap: "A river trestle" },
+      { key: "am-dome", w: 768, h: 512, src: "https://www.amrailroad.com/images/fleet/Silver-Feather-Premium-Dome-Railroad-Car.jpg", alt: "Passengers at tables under the glass roof of the Silver Feather dome car", cap: "The Silver Feather dome" },
+      { key: "am-coach", w: 792, h: 615, src: "https://www.amrailroad.com/images/106_1_optimized_1000.png", alt: "Red velvet seats in vintage coach 106 Mountain View", cap: "Coach 106 Mountain View" },
+    ],
+  },
 };
 var TR_MPHOTOS = new Map();
-for (const p of Object.keys(MUSEUM_HERO)) for (const ph of MUSEUM_HERO[p].photos) TR_MPHOTOS.set(ph.key, { ...ph, credit: MUSEUM_HERO[p].credit.name });
+for (const p of Object.keys(MUSEUM_HERO)) for (const ph of [...MUSEUM_HERO[p].photos, ...(MUSEUM_HERO[p].more || [])]) TR_MPHOTOS.set(ph.key, { ...ph, credit: MUSEUM_HERO[p].credit.name });
 function trMphotoUrl(key, size, abs) { return `${abs ? TR_SITE : ""}${TR_MPHOTO_PATH}${key}-${size}.${size === "og" ? "jpg" : "webp"}`; }
 async function trMuseumPhoto(path, request, ctx, env) {
   const m = path.slice(TR_MPHOTO_PATH.length).match(/^([a-z0-9-]+)-(800|1600|og)\.(webp|jpg)$/);
@@ -1871,9 +1886,18 @@ function trMuseumHero(html, path, T) {
     break;
   }
   const ph = H.photos, cr = H.credit;
-  const tile = (p, i) => `<div class="rtt-mh__t rtt-mh__t--${i}"><img src="${trMphotoUrl(p.key, i ? 800 : 1600)}" srcset="${trMphotoUrl(p.key, 800)} 800w, ${trMphotoUrl(p.key, 1600)} ${p.w}w" sizes="${i ? "(min-width: 900px) 300px, 33vw" : "(min-width: 900px) 760px, 100vw"}" width="${p.w}" height="${p.h}" alt="${E(p.alt)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"><span class="rtt-mh__cap">${E(p.cap)}</span></div>`;
-  const hero = `<header class="rtt-mh" data-ke-skip>`
-    + `<nav class="rtt-mh__crumb" aria-label="Breadcrumb"><ol>${trail.map(([h, t]) => `<li><a href="${E(h)}">${E(t)}</a></li>`).join("")}<li aria-current="page">${E(here)}</li></ol></nav>`
+  const tile = (p, i) => `<div class="rtt-mh__t rtt-mh__t--${i}"><img src="${trMphotoUrl(p.key, i ? 800 : 1600)}" srcset="${trMphotoUrl(p.key, 800)} 800w, ${trMphotoUrl(p.key, 1600)} ${Math.min(1600, p.w)}w" sizes="${i ? "(min-width: 900px) 300px, 33vw" : "(min-width: 900px) 760px, 100vw"}" width="${Math.min(1600, p.w)}" height="${Math.round(p.h * Math.min(1600, p.w) / p.w)}" alt="${E(p.alt)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"><span class="rtt-mh__cap">${E(p.cap)}</span></div>`;
+  const band = H.variant === "band";
+  const crumbHtml = `<nav class="rtt-mh__crumb" aria-label="Breadcrumb"><ol>${trail.map(([h, t]) => `<li><a href="${E(h)}">${E(t)}</a></li>`).join("")}<li aria-current="page">${E(here)}</li></ol></nav>`;
+  const figHtml = band
+    ? `<figure class="rtt-mh__band"><img src="${trMphotoUrl(ph[0].key, 1600)}" srcset="${trMphotoUrl(ph[0].key, 800)} 800w, ${trMphotoUrl(ph[0].key, 1600)} ${Math.min(1600, ph[0].w)}w" sizes="(min-width: 1200px) 1180px, 100vw" width="${Math.min(1600, ph[0].w)}" height="${Math.round(ph[0].h * Math.min(1600, ph[0].w) / ph[0].w)}" alt="${E(ph[0].alt)}" fetchpriority="high" decoding="async"><figcaption><span>${E(ph[0].cap)}</span><span>Photo courtesy of the <a href="${E(cr.url)}" target="_blank" rel="noopener">${E(cr.name)}<span class="rtt-sr"> (opens in a new tab)</span></a></span></figcaption></figure>`
+    : "";
+  const hero = band
+    ? `<header class="rtt-mh rtt-mh--band" data-ke-skip>${crumbHtml}${figHtml}<div class="rtt-mh__tb">`
+      + `<h1${h1[1].replace(/\bentry-title--large\b/, "rtt-mh__h")}>${h1[2]}</h1>`
+      + `<p class="rtt-mh__meta">${place ? `<span>${E(place)}</span>` : ""}${upd ? `<span>Updated ${iso ? `<time datetime="${iso}">${E(upd)}</time>` : E(upd)}</span>` : ""}${mins ? `<span>${mins} min read</span>` : ""}</p>${now}</div></header>`
+    : `<header class="rtt-mh" data-ke-skip>`
+    + crumbHtml
     + `<h1${h1[1].replace(/\bentry-title--large\b/, "rtt-mh__h")}>${h1[2]}</h1>`
     + `<p class="rtt-mh__meta">${place ? `<span>${E(place)}</span>` : ""}${upd ? `<span>Updated ${iso ? `<time datetime="${iso}">${E(upd)}</time>` : E(upd)}</span>` : ""}${mins ? `<span>${mins} min read</span>` : ""}</p>`
     + now
@@ -1889,9 +1913,10 @@ function trMuseumHero(html, path, T) {
   if (!/<meta property="og:image:alt"/.test(out)) out = out.replace("</head>", () => `<meta property="og:image:alt" content="${E(ph[0].alt)}"><meta name="twitter:image:alt" content="${E(ph[0].alt)}"></head>`);
   // the photos in the structured data, on the museum, credited
   const url = TR_SITE + path, org = { "@type": "Organization", name: cr.name, url: cr.url };
-  const imgs = ph.map((p) => ({ "@type": "ImageObject", "@id": `${url}#photo-${p.key}`, contentUrl: trMphotoUrl(p.key, 1600, true), url: trMphotoUrl(p.key, 1600, true), width: Math.min(1600, p.w), height: Math.round(p.h * Math.min(1600, p.w) / p.w), caption: p.cap, description: p.alt, creditText: cr.name, creator: org, copyrightHolder: org, copyrightNotice: `Photo courtesy of the ${cr.name}` }));
+  const imgs = [...ph, ...(H.more || [])].map((p) => ({ "@type": "ImageObject", "@id": `${url}#photo-${p.key}`, contentUrl: trMphotoUrl(p.key, 1600, true), url: trMphotoUrl(p.key, 1600, true), width: Math.min(1600, p.w), height: Math.round(p.h * Math.min(1600, p.w) / p.w), caption: p.cap, description: p.alt, creditText: cr.name, creator: org, copyrightHolder: org, copyrightNotice: `Photo courtesy of the ${cr.name}` }));
   const ld = { "@context": "https://schema.org", "@graph": [{ "@id": `${url}#museum`, image: imgs.map((i) => ({ "@id": i["@id"] })), photo: imgs.map((i) => ({ "@id": i["@id"] })) }, ...imgs] };
-  out = out.replace("</head>", () => `<link rel="preload" as="image" href="${trMphotoUrl(ph[0].key, 1600)}" imagesrcset="${trMphotoUrl(ph[0].key, 800)} 800w, ${trMphotoUrl(ph[0].key, 1600)} ${ph[0].w}w" imagesizes="(min-width: 900px) 760px, 100vw" fetchpriority="high">${TR_MH_CSS}<script type="application/ld+json" id="rtt-mh-ld">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script></head>`);
+  if (band && !out.includes("family=Archivo")) out = out.replace("</head>", () => `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&display=swap"></head>`);
+  out = out.replace("</head>", () => `<link rel="preload" as="image" href="${trMphotoUrl(ph[0].key, 1600)}" imagesrcset="${trMphotoUrl(ph[0].key, 800)} 800w, ${trMphotoUrl(ph[0].key, 1600)} ${Math.min(1600, ph[0].w)}w" imagesizes="${band ? "(min-width: 1200px) 1180px, 100vw" : "(min-width: 900px) 760px, 100vw"}" fetchpriority="high">${TR_MH_CSS}<script type="application/ld+json" id="rtt-mh-ld">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script></head>`);
   return out;
 }
 var TR_MH_CSS = `<style id="rtt-mh-css">
@@ -1928,13 +1953,23 @@ var TR_MH_CSS = `<style id="rtt-mh-css">
 .rtt-mh__credit{margin:10px 0 0!important;font-size:13px!important;line-height:1.45!important;color:var(--mute)!important;text-align:right}
 .rtt-mh__credit a{color:inherit!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
 .blog-item-wrapper .blog-item-top-wrapper{display:none}
+.rtt-mh__band{container-type:inline-size;position:relative;width:min(1180px,calc(100vw - 32px));margin:4px 0 0 calc((100% - min(1180px,calc(100vw - 32px))) / 2)!important;padding:0!important}
+.rtt-mh__band img{display:block;width:100%!important;height:auto!important;aspect-ratio:21/9;object-fit:cover;object-position:50% 58%;margin:0!important;border-radius:2px}
+@container (max-width:620px){.rtt-mh__band img{aspect-ratio:4/3}}
+.rtt-mh__band figcaption{font-family:"Nunito",sans-serif!important;font-style:normal!important;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:8px 0 0!important;font-size:13px!important;line-height:1.4!important;color:#5f554f!important}
+.rtt-mh__band figcaption>span:first-child{font-weight:800;color:#231c19}
+.rtt-mh__band figcaption a{color:inherit!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.rtt-mh--band .rtt-mh__tb{margin-top:26px;padding-top:18px;border-top:6px solid #8c1005}
+.rtt-mh--band h1.rtt-mh__h{font-family:"Archivo","Fraunces",Georgia,serif!important;font-stretch:72%;font-weight:800!important;font-size:clamp(36px,5.2vw,56px)!important;line-height:.98!important;letter-spacing:-.015em!important;max-width:24ch}
+.rtt-mh--band .rtt-mh__crumb a{color:#8c1005!important}
+.rtt-mh--band .rtt-mh__now i{background:#8c1005;box-shadow:0 0 0 4px rgba(140,16,5,.16)}
 </style>`;
 // the box after the article, in place of the site script's "Keep exploring" list (rtt-ns-js), which read the nearby
 // list in the browser and linked the old /blog Christmas train posts. Drawn here from the same nearby list, as a line
 // of stations by distance, plus the Christmas trains still running near the museum (the trains data, so it changes
 // with the season and drops off when they end), the state's guides, and the teachers' lesson plans line folded in.
 function trMuseumNextStop(html, path, T) {
-  if (!TR_MPX_ON.has(path) || !html || html.includes('class="rtt-nx2"')) return null;
+  if (!(TR_MPX_ON.has(path) || MUSEUM_HERO[path]) || !html || html.includes('class="rtt-nx2"')) return null;
   const si = html.search(/<script id="rtt-ns-js"[^>]*>/); if (si < 0) return null;
   const se = html.indexOf("</script>", si); if (se < 0) return null;
   const E = trEsc, txt = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&middot;/g, "\u00b7").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();

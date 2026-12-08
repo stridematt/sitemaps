@@ -33,10 +33,10 @@ export const MUSEUM_XMAS = {
     why: "1,128 impressions: 'arcade train ride' (230) and 'arcade and attica railroad' (159) lead; 'polar express arcade ny' (57) is the Christmas query, but this is not a licensed Polar Express, so the title names the real ride." },
   "/museums/arkansas-and-missouri-railroad-springdale": {
     rides: ["ar-springdale", "ar-vanburen"],
-    titles: ["Arkansas & Missouri Railroad {year}: Holiday Express Train", "A&M Railroad Holiday Express {year}: Springdale"],
-    h1: "Arkansas & Missouri Railroad: Holiday Express Pajama Train ({year})",
+    titles: ["Arkansas & Missouri Railroad {year}: Springdale Train Rides", "A&M Railroad {year}: Springdale and Van Buren Train Rides", "Arkansas & Missouri Railroad Holiday Express {year}"],
+    h1: "Arkansas & Missouri Railroad: Springdale and Van Buren Train Rides, Holiday Express ({year})",
     lead: "The A&M's Holiday Express Pajama Train: an hour of cocoa, cookies, Christmas stories and Santa, from Springdale and from Van Buren.",
-    why: "2,854 impressions: 'arkansas missouri railroad' (619) and 'springdale train ride' (202) lead; 'holiday express train springdale ar' (47) is the top Christmas query." },
+    why: "Dec 8 2026, Search Console 90 days: 'arkansas missouri railroad' (846), 'arkansas and missouri railroad' (391), 'springdale train ride' (292), 'springdale train' (208), 'van buren train ride' (135), 'springdale to van buren train ride tickets' (102), 'van buren train schedule' (90); 'holiday express train springdale ar' (50). The title leads with the railroad and Springdale train rides, Van Buren second, Holiday Express kept in the H1." },
   "/museums/berkshire-scenic-railway-museum-lenox-massachusetts": {
     rides: ["ma-adams"],
     titles: ["Berkshire Scenic Railway {year}: Tinseliner Santa Train", "Berkshire Scenic Railway Tinseliner {year}"],

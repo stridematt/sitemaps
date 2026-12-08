@@ -205,5 +205,18 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   // the museum photo route sits under /rtt/img/, so it has to be checked before the event pictures' route
   { const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8"), i = src.indexOf("du.pathname.startsWith(TR_MPHOTO_PATH)"), j = src.indexOf("du.pathname.startsWith(EXTRA_IMG_PATH)");
     assert.ok(i > 0 && j > 0 && i < j, "museum photos routed before /rtt/img/"); }
+  // Dec 8 2026: the Arkansas & Missouri page uses the band header (one wide photo), so the two pages do not look alike
+  { const ap = "/museums/arkansas-and-missouri-railroad-springdale";
+    const A = P.replace(/Hoosier Valley Railroad Museum: Train Rides/, "Arkansas &amp; Missouri Railroad: Train Rides").replace(/train-museums-indiana/g, "train-museums-arkansas").replace(/#city-north-judson">North Judson/, "#city-springdale\">Springdale").replace(/Hoosier Valley Railroad Museum<\/li>/, "Arkansas &amp; Missouri Railroad</li>").replace("North Judson, Indiana &middot;", "Springdale, Arkansas &middot;");
+    const ah = TR.trMuseumHero(A, ap, T);
+    assert.ok(ah && ah.includes('class="rtt-mh rtt-mh--band"') && ah.includes('<figure class="rtt-mh__band">'), "band header");
+    assert.equal((ah.match(/<header class="rtt-mh[\s\S]*?<\/header>/)[0].match(/<img /g) || []).length, 1, "one wide photo");
+    assert.ok(ah.includes('Photo courtesy of the <a href="https://www.amrailroad.com/"'), "credited");
+    assert.ok(ah.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/am-tunnel-og.jpg"'));
+    assert.ok(/"@id":"[^"]+#photo-am-dome"/.test(ah), "photos used in the post are credited in the structured data too");
+    assert.ok(ah.includes('family=Archivo'), "the band's display face");
+    assert.ok(!/ 3000w/.test(ah), "srcset never claims more than is served");
+    const an = TR.trMuseumNextStop(ah, ap, T); assert.ok(an && an.includes('class="rtt-nx2"'), "next-stop box on the page");
+    const r = await TR.trMuseumPhoto("/rtt/img/museum/am-dome-800.webp", req, null, {}); assert.equal(r.status, 302, "post photos are on the same route"); }
   console.log("ok   museum header with credited R2 photos and breadcrumbs; next-stop box from the Worker"); }
 console.log("9 FareHarbor and museum link tests passed");
