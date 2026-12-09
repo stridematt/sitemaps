@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # publish moment, Pacific (playbook section 8 step 10); the lead sets the real one
+PUBLISH_AT = "2026-12-09T08:54:00-08:00"   # publish moment, Pacific (playbook section 8 step 10); the lead sets the real one
 # Age of Steam Roundhouse Museum guide to the Colebrookdale standard (Dec 9 2026, batch 6, museum agent F). Every edit
 # is a find and replace on the stored post body (age-of-steam-roundhouse-museum-sugarcreek-ohio.prev.html) that must
 # match exactly as many times as given. Run:
@@ -134,6 +134,13 @@ rep('"datePublished": "2026-10-19", "dateModified": "2026-12-08", "lastReviewed"
 rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08"', f'"datePublished": "{PUB}", "dateModified": "{PUB}"')
 rep('.amx-tbl--times td.amx-tm s{color:#8a7f75;text-decoration-thickness:2px}', '.amx-tbl--times td.amx-tm s{color:#5f554f;text-decoration-thickness:2px}')
 rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}.rtt-post.rtt-post.amx-page button.amx-link{min-height:24px}</style><nav class="rtt-mp-crumb"')
+
+# Lead review: every FareHarbor item URL carries Rally's commission tags (Sources link and structured data offers).
+FH_TAGS = '?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd&full-items=yes&flow=no'
+rep('<a href="https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/" target="_blank" rel="noopener">',
+    '<a href="https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/' + FH_TAGS.replace('&', '&amp;') + '" target="_blank" rel="noopener sponsored" data-ke-skip="" data-no-rbo="">')
+s = re.sub(r'"url": "(https://fareharbor\.com/embeds/book/ageofsteamroundhouse/items/\d+/)"', lambda m: '"url": "' + m.group(1) + FH_TAGS + '"', s)
+assert not re.search(r'fareharbor\.com/embeds/book/[^"\s]*/items/\d+/"', s), 'untagged FareHarbor item URL'
 
 for m in re.finditer(r'<script type="application/ld\+json"[^>]*>([\s\S]*?)</script>', s):
     json.loads(m.group(1))
