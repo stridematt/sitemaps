@@ -79,6 +79,9 @@ function load(ls, opt = {}) {
 {
   let w = load({});
   assert.equal(w.__rtlAsk, 1, "the old invite card is retired");
+  // Dec 9 2026: and the site-wide Christmas Live pop-up, by its own "already shown" marks
+  assert.equal(w.__rtlp, 1, "the pop-up does not start on this page");
+  assert.equal(w.localStorage.getItem("rtl-promo-live"), "1", "and the footer block no longer loads embed.js for it");
   assert.equal(w.localStorage.getItem("rtl-ask-n"), "2", "the footer block stops loading embed.js for the old card");
   assert.equal(w.localStorage.getItem("rtl-bell-n"), null);
   // jsdom never fires load for a script it will not fetch: the tag is what matters

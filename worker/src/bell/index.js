@@ -23,6 +23,11 @@
      rtl-bell-go) gets the bell there for its Christmas trains follow-up, whatever they answered. The same on the
      trains hub for a visitor sent there by that follow-up (rtl-bell-ev): the Christmas events card (Dec 9), and on
      the events hub for a visitor sent there by that card (rtl-bell-cd): the Christmas countdown card.
+   - retires the site-wide Christmas Live pop-up (Dec 9 2026, Matt: "can you remove the site wide christmas live pop
+     up?"). The pop-up is RallyPromo in embed.js, started by the "Christmas Live loader" block in the Squarespace
+     footer. window.__rtlp and localStorage rtl-promo-live are the pop-up's own "already shown" marks: with them set
+     here, in <head>, the footer block does nothing and embed.js (73 KB) is no longer loaded on ordinary pages at all.
+     To bring the pop-up back, take those two statements out of the loader (visitors who have the mark keep it).
    Safe to delete, with its call in siteDiet and its route, after Christmas Day 2026. */
 import { BELL_JS } from "./bell-assets.js";
 export { BELL_JS };
@@ -30,7 +35,7 @@ function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= 
 export const BELL_JS_PREFIX = "/rtt/bell.";
 export const BELL_JS_PATH = BELL_JS_PREFIX + fnv(BELL_JS) + ".js";
 // data-rtt-inline: stays in the page (the Worker's externalize step leaves it alone)
-export const BELL_LOADER = `<script id="rtt-bell0" data-rtt-inline>(function(){try{var w=window,d=document,L=localStorage,g=function(k){return L.getItem(k)};w.__rtlAsk=1;if(!g("rtl-bell-m")){L.setItem("rtl-bell-m","1");+g("rtl-ask-n")>=2&&!w.chrome&&L.setItem("rtl-bell-n","2")}L.setItem("rtl-ask-n","2");var T=0;try{var S=sessionStorage,P=location.pathname;T=S.getItem("rtl-bell-go")&&!P.indexOf("/christmas-live-around-the-world")||S.getItem("rtl-bell-ev")&&!P.indexOf("/christmas-train-rides")||S.getItem("rtl-bell-cd")&&!P.indexOf("/christmas-events-for-kids")}catch(e){}if(w.top!==w||Date.now()>new Date(2026,11,25,12)||!T&&(g("rg-push")==1||g("rg-rem")==1||g("rtl-bell-off")==1))return;var go=function(){setTimeout(function(){var s=d.createElement("script");s.src="${BELL_JS_PATH}";s.async=!0;d.head.appendChild(s)},2500)};d.readyState=="complete"?go():w.addEventListener("load",go)}catch(e){}})();</script>`;
+export const BELL_LOADER = `<script id="rtt-bell0" data-rtt-inline>(function(){try{var w=window,d=document,L=localStorage,g=function(k){return L.getItem(k)};w.__rtlAsk=w.__rtlp=1;g("rtl-promo-live")||L.setItem("rtl-promo-live","1");if(!g("rtl-bell-m")){L.setItem("rtl-bell-m","1");+g("rtl-ask-n")>=2&&!w.chrome&&L.setItem("rtl-bell-n","2")}L.setItem("rtl-ask-n","2");var T=0;try{var S=sessionStorage,P=location.pathname;T=S.getItem("rtl-bell-go")&&!P.indexOf("/christmas-live-around-the-world")||S.getItem("rtl-bell-ev")&&!P.indexOf("/christmas-train-rides")||S.getItem("rtl-bell-cd")&&!P.indexOf("/christmas-events-for-kids")}catch(e){}if(w.top!==w||Date.now()>new Date(2026,11,25,12)||!T&&(g("rg-push")==1||g("rg-rem")==1||g("rtl-bell-off")==1))return;var go=function(){setTimeout(function(){var s=d.createElement("script");s.src="${BELL_JS_PATH}";s.async=!0;d.head.appendChild(s)},2500)};d.readyState=="complete"?go():w.addEventListener("load",go)}catch(e){}})();</script>`;
 
 export function bellInject(html, path) {
   if (!html || html.includes('id="rtt-bell0"')) return html;

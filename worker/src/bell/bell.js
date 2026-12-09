@@ -162,13 +162,15 @@
     // drops down from it. Where the header has no room for the words it is the round bell alone; with no header button
     // to sit beside, it is the floating bell.
     + ".rtb-l{display:none}"
-    + ".rtb.hd{left:auto;bottom:auto;width:auto;height:40px;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s}"
-    + ".rtb.hd .rtb-b{width:auto;height:40px;gap:7px;padding:0 15px 0 9px;border-radius:999px;color:#fff;font:800 13.5px/1 Nunito,system-ui,-apple-system,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(11,21,48,.28)}"
-    + ".rtb.hd .rtb-b svg{flex:none;width:26px;height:30px;margin-top:-5px;color:" + GOLD + "}"
+    // Dec 9 (Matt, a screenshot of the two side by side: "can you make the size of these buttons match?"): the same
+    // height as the Christmas Live button (read from it, --rtb-h; 33px), and its lettering, edge and background.
+    + ".rtb.hd{left:auto;bottom:auto;width:auto;height:var(--rtb-h,33px);transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s}"
+    + ".rtb.hd .rtb-b{width:auto;height:var(--rtb-h,33px);gap:6px;padding:0 15px 0 9px;border-radius:999px;background:linear-gradient(#1d3470," + NAVY + ");color:#fff;font:800 13px/1 Nunito,system-ui,-apple-system,sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:none}"
+    + ".rtb.hd .rtb-b svg{flex:none;width:21px;height:24px;margin-top:-4px;color:" + GOLD + "}"
     + ".rtb.hd .rtb-l{display:inline}"
-    + ".rtb.hd.ic .rtb-b{width:40px;padding:0}.rtb.hd.ic .rtb-l{display:none}"
+    + ".rtb.hd.ic .rtb-b{width:var(--rtb-h,33px);padding:0}.rtb.hd.ic .rtb-l{display:none}"
     + ".rtb.hd .rtb-b:before{display:none}"
-    + "@keyframes rtb-glow{0%{box-shadow:0 0 0 0 rgba(242,193,78,.75),0 4px 14px rgba(11,21,48,.28)}70%,100%{box-shadow:0 0 0 11px rgba(242,193,78,0),0 4px 14px rgba(11,21,48,.28)}}"
+    + "@keyframes rtb-glow{0%{box-shadow:0 0 0 0 rgba(242,193,78,.75)}70%,100%{box-shadow:0 0 0 11px rgba(242,193,78,0)}}"
     + ".rtb.hd.in:not(.seen) .rtb-b{animation:rtb-glow 2.2s ease-out 1.2s infinite}"
     + ".rtb.hd.in:not(.seen) .rtb-b svg{animation:rtb-shake 5s ease-in-out 1s infinite}"
     + ".rtb.hd .rtb-tip{left:auto;right:0;top:calc(100% + 10px);transform:translateY(-6px)}"
@@ -253,7 +255,7 @@
     if (head) {
       var sb = D.querySelector(".header-display-desktop .rtt-ss-btn"), sr = sb && sb.getBoundingClientRect(), tl = D.querySelector(".header-display-desktop .header-title"), tr = tl && tl.getBoundingClientRect(),
         from = Math.max(sr && sr.width ? sr.right : 0, tr && tr.width ? tr.right : 0) + 16;
-      wrap.classList.add("hd"); wrap.classList.remove("ic");
+      wrap.classList.add("hd"); wrap.classList.remove("ic"); wrap.style.setProperty("--rtb-h", Math.round(r.height) + "px");
       if (r.left - 12 - wrap.offsetWidth < from) wrap.classList.add("ic");
       if (r.left - 12 - wrap.offsetWidth < from) head = !1;
       else { wrap.style.left = Math.round(r.left - 12 - wrap.offsetWidth) + "px"; wrap.style.top = Math.round(r.top + (r.height - wrap.offsetHeight) / 2) + "px"; wrap.style.bottom = "auto"; }
@@ -569,7 +571,8 @@
     try {
       if (!canPush || Notification.permission !== "default") return;
       if (+get("rtl-bell-n") >= 2 || now - (+get("rtl-bell-t") || 0) < 3 * 864e5) return;
-      if (location.pathname.indexOf(LIVE) && pv < 3 && !get("rtl-promo-live") && !get("rg-in")) return;
+      // (until Dec 9 the Christmas Live pop-up having been seen also counted; the pop-up is retired and its mark is set for everyone)
+      if (location.pathname.indexOf(LIVE) && pv < 3 && !get("rg-in")) return;
     } catch (e) { return; }
     var lastBusy = 0, tries = 0, poll = setInterval(function () {
       if (gone || isOpen || done()) return clearInterval(poll);
