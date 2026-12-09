@@ -9,7 +9,7 @@ RM = importlib.import_module(sys.argv[1]); R = RM.R; EV = RM.E
 _HERE = __import__('os').path.dirname(__import__('os').path.abspath(__file__))
 SK = open(_HERE + '/skeleton/roanoke-guide-body.html').read()
 TPL = open(_HERE + '/skeleton/card-template.html').read()
-TODAY = R.get('today', '2026-12-09'); CHECKED = '2026-12-08'
+TODAY = R.get('today', '2026-12-09'); CHECKED = R.get('checked', '2026-12-08')   # Dec 9 2026: a state can set the day its hosts were checked
 SITE = 'https://www.rallytakesthetrain.com'; PAGE = SITE + R['path']; NAME = R['name']; IN = R['in']   # IN: "in Roanoke and the Blue Ridge"
 # Dec 9 2026 (Alabama): the state is read from the region module; every default is Virginia's, so the Virginia guides
 # build byte-identical. st: postal code; state_name; state_hub: the "rest of the state" link for region guides;
@@ -22,6 +22,7 @@ TRAIN = R.get('train', ('/blog/christmas-train-ride-virginia', 'Virginia Christm
 andlist = lambda xs: ', '.join(xs[:-1]) + (' and ' if len(xs) > 1 else '') + xs[-1]
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+CHECKED_L = f'{MONL[int(CHECKED[5:7]) - 1]} {int(CHECKED[8:])}, {CHECKED[:4]}'
 WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 a = lambda s: H.escape(H.unescape(s), quote=True)        # attribute (input may hold entities)
 t = lambda s: H.escape(H.unescape(s), quote=False)       # text
@@ -86,7 +87,7 @@ def card(e):
     host, hurl = e['host']
     tip = (f'<details class="rtt-xd rtt-xd--tip"><summary><span class="rtt-xd__sp" aria-hidden="true">&#10022;</span><span>Expand to see the parent tip</span><span class="rtt-xd__sp rtt-xd__sp--2" aria-hidden="true">&#10022;</span></summary><div class="rtt-xd__b">'
            f'{body}<p class="rtt-ev__tip"><b>Parent tip:</b> {e["tip"]}</p><dl><dt>Host</dt><dd><a href="{a(e["src"])}" target="_blank" rel="noopener">{t(host)}<span class="rtt-sr"> (opens in a new tab)</span></a></dd>'
-           f'<dt>Address</dt><dd>{mapa}</dd><dt>Sign-up</dt><dd>{t(e["signup"])}</dd><dt>Confirmed</dt><dd>On the host&rsquo;s page, checked <time datetime="{CHECKED}">December 8, 2026</time></dd></dl></div></details>')
+           f'<dt>Address</dt><dd>{mapa}</dd><dt>Sign-up</dt><dd>{t(e["signup"])}</dd><dt>Confirmed</dt><dd>On the host&rsquo;s page, checked <time datetime="{CHECKED}">{CHECKED_L}</time></dd></dl></div></details>')
     nm = a(e['n'])
     tail = (f'<a class="rtt-pe-ride__book" href="/christmas-events/{e["slug"]}" data-rtt-evp="{e["slug"]}"><span class="rtt-xb"><span>See photos, dates and full details</span><small>Hours, prices and directions</small></span></a>\n'
             f'  <div class="rtt-alc" data-al-src="event_card" data-al-ev="{key}" data-al-name="{nm}"><div class="rtt-alc__p"><h4>{ALC_SVG}<span>New events near {t(e["town"])} every week</span></h4><p>{ALC_LINES[sum(map(ord, e["slug"])) % len(ALC_LINES)].format(town=t(e["town"]))}</p><form data-al novalidate><label class="sr" for="rtt-alc-{key}">Your email</label><input id="rtt-alc-{key}" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Get weekly updates</button></form><p class="rtt-alc__err" role="alert"></p><p class="rtt-alc__fine">Free. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p></div></div>'
@@ -238,10 +239,11 @@ def days():
     tl = (f'<div class="rtt-post__tldr">\n    <p class="rtt-post__tldr-k">What Rally found {t(IN)}</p>\n    <ul>'
           f'<li><strong>{N} Christmas events for kids</strong> {t(P.FOUND_WHERE)}, across {len(towns) + 1} towns</li>'
           f'<li><a href="#free-events"><strong>{len(FREE)} free event{"s" if len(FREE) != 1 else ""}</strong></a>{", including " if len(FREE) > 1 else ": "}{andlist([t(e["n"]) for e in FREE[:3]])}</li>'
-          f'<li><strong>Meet Santa:</strong> {len(santa)} chances, from {t(santa[0]["n"])} ({ml(santa[0]["next"])}) to {t(santa[-1]["n"])} ({ml(santa[-1]["next"])})</li>'
+          + (f'<li><strong>Meet Santa:</strong> {len(santa)} chances, from {t(santa[0]["n"])} ({ml(santa[0]["next"])}) to {t(santa[-1]["n"])} ({ml(santa[-1]["next"])})</li>' if santa else '') +   # Dec 9 2026: MetroWest has no Santa card
+          f''
           f'<li><strong>Also on the list:</strong> {shows} Christmas shows, {cnt["market"]} Christmas market{"s" if cnt["market"] != 1 else ""}, {cnt["parade"]} parades, {cnt["lights"]} light shows and {crafts} craft workshops</li>'
           f'<li><strong>Season:</strong> to {ml(last(lastev))}{", 2027" if last(lastev) > "2026-12-31" else ""} ({t(lastev["n"])})</li>'
-          f'<li>Every date checked on the host&rsquo;s own site on December 8, 2026; past events come off the page</li></ul>\n  </div>')
+          f'<li>Every date checked on the host&rsquo;s own site on {CHECKED_L}; past events come off the page</li></ul>\n  </div>')
     return ''.join(out) + ''.join(tr) + '\n' + tl
 
 def brk():

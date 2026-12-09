@@ -70,6 +70,12 @@ import virginiaVa from "./virginia-va.js";
 import northAlabamaAl from "./north-alabama-al.js";
 import gulfCoastAl from "./gulf-coast-al.js";
 import alabamaAl from "./alabama-al.js";
+import northShoreMa from "./north-shore-ma.js";
+import merrimackValleyMa from "./merrimack-valley-ma.js";
+import metrowestMa from "./metrowest-ma.js";
+import southShoreMa from "./south-shore-ma.js";
+import southeasternMassachusettsMa from "./southeastern-massachusetts-ma.js";
+import massachusettsMa from "./massachusetts-ma.js";
 import riversideCa from "./riverside-ca.js";
 import sacramentoCa from "./sacramento-ca.js";
 import saintPaulMn from "./saint-paul-mn.js";
@@ -197,4 +203,10 @@ export const WK_CITIES = [
   northAlabamaAl,
   gulfCoastAl,
   alabamaAl,
+  northShoreMa,
+  merrimackValleyMa,
+  metrowestMa,
+  southShoreMa,
+  southeasternMassachusettsMa,
+  massachusettsMa,
 ];
