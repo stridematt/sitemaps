@@ -2482,6 +2482,20 @@ var MUSEUM_HERO = {
       { key: "adk-4", w: 1814, h: 954, src: "https://cdn.filestackcontent.com/ahcYdSLSTG5N1IFzullt", alt: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk", cap: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk" },
     ],
   },
+  // Dec 9 2026: the Christmas photo first (playbook 3), from the Santa Express FareHarbor item (403022): Ringoes Station
+  // dressed as the North Pole at night with diesel No. 438 at the platform; the 21:9 crop at 50% 58% keeps the sign,
+  // the sleigh and the whole locomotive.
+  "/museums/black-river-and-western-railroad-flemington-new-jersey": {
+    variant: "band",
+    credit: { name: "Black River & Western Railroad", url: "https://www.blackriverrailroad.com/" },
+    photos: [
+      { key: "brw-xmas-ringoes", w: 2048, h: 1077, src: "https://cdn.filestackcontent.com/rotate=deg:exif/aqzS6PIrRwGGkLG2NDla", alt: "Ringoes Station at night with a North Pole sign, a wreath and an antique sleigh, and a green and yellow Black River diesel at the platform", cap: "Ringoes dressed as the North Pole for the Santa Express" },
+    ],
+    more: [
+      { key: "brw-santa-coach", w: 2048, h: 1535, src: "https://cdn.filestackcontent.com/rotate=deg:exif/04OcFv8HQpqEamExJxFV", alt: "Santa in his red suit sitting with a young boy in a vintage coach of the Santa Express", cap: "Santa visiting a coach on the Santa Express" },
+      { key: "brw-flemington-snow", w: 1179, h: 786, src: "https://cdn.filestackcontent.com/rotate=deg:exif/seTrQSKtSae6guqKSHDp", alt: "The white Flemington station building with a wreath and a green Black River diesel beside it in light snow", cap: "Flemington Station in the snow" },
+    ],
+  },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     variant: "band",
     credit: { name: "Cape May Seashore Lines", url: "https://www.seashorelines.org/" },
