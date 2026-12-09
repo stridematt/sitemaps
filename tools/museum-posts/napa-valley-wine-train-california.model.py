@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T13:07:00-08:00"
+PUBLISH_AT = "2026-12-09T13:35:00-08:00"
 # Napa Valley Wine Train (Napa, CA) to the Colebrookdale standard, Dec 9 2026 (museum agent, Viator variant).
 # Like Buckingham Branch and the Pennsylvania Trolley Museum, this post had never been converted to the Arkansas &
 # Missouri design (amx-page): it still had the old layout, the Rally "look inside" flip book, "Bring Rally along" with
