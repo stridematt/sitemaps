@@ -439,7 +439,9 @@ function tfClient(IC, tries) {
   (w.requestIdleCallback || setTimeout)(function () { loc(function () {}); });
 }
 
-export const TF_JS = `<script id="rtt-tf-js">(${tfClient.toString()})(${JSON.stringify(IC)});</script>`;
+// Wrangler's build (keepNames) puts __name(...) calls inside functions; this one is sent to the page as text, where that
+// helper does not exist, so the page script brings its own (it only names the function, which nothing here needs)
+export const TF_JS = `<script id="rtt-tf-js">(function(){var __name=function(f){return f};(${tfClient.toString()})(${JSON.stringify(IC)});})();</script>`;
 
 // Apply to the hub page after trHubNight. Each step checks its anchor and does nothing when it is missing, so a
 // Squarespace edit to the ticket leaves the old search working rather than half replaced.
