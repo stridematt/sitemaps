@@ -114,6 +114,43 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   - Run for real on the live site on Dec 9 in Matt's Chrome (permission already allowed): `/key` 200, `/sub` 200,
     `/test` 200, and the notification "New Christmas videos from Richmond, Gallatin and Sacramento" was on screen a
     second later. Not run for real: the permission question itself, which a browser only asks once.
+- **Watch Christmas Live is the main button** (Matt, Dec 9: "on step 1 i want them to do the notifications but I
+  really want them to go to christmas live to make this navigational to drive page views and tell the users what to
+  do. make the check out christmas live cta the main one on the first ring"). On the bell's own card the gold button,
+  the full width of the card, is "Watch Christmas Live". The line about notifications and an outline button, "Turn on
+  notifications", sit under it. This replaces the order described above (gold "Turn on notifications", outline
+  "Watch now"). On the Christmas Live page itself there is nowhere to send the visitor, so "Turn on notifications" is
+  the gold button there. After notifications are turned on, the gold "Watch Christmas Live" stays and the
+  notification buttons go.
+- **A browser that blocks notifications** (Matt, Dec 9, a screenshot of his Chrome "Work" profile: the card said
+  "Notifications are still blocked ..."). That profile has notifications blocked for the site, so Chrome answers
+  "denied" without asking, and no website can change that. The profile Claude tested in had them allowed, which is
+  why the test worked and his did not. What the card does now:
+  - It opens like any other card. A press on "Turn on notifications" shows the way back in place of that button:
+    "Chrome is blocking notifications from this site, so it cannot ask you. Two steps fix that:", then two numbered
+    steps in that browser's own words (Chrome and Edge on a computer, Firefox, Safari, Android, an iPhone app), with
+    a drawing of the icon to click on Chrome and Edge.
+  - On Chrome and Edge on a computer an arrow appears under the address bar ("Click the icon up here, at the left
+    of the address bar"). Only where it lands under the icon: the page as wide as the window (no side panel, not
+    zoomed) and a toolbar showing.
+  - "Waiting for you to allow them. This card carries on by itself." It does: the moment the browser allows, the
+    card subscribes with no further press. There is no button left that cannot work.
+  - Chrome asks for a page reload after the setting is changed. The tab keeps a mark (`sessionStorage`
+    `rtl-bell-ub`), and on the reloaded page the card opens and finishes by itself.
+  - GA4: `live_push_invite_click` with `answer: blocked` (a press in a blocked browser), `live_push_invite_unblock`
+    with `how`: `live` (allowed while the card was open) or `reload`.
+  - Not run in a real blocked browser: the tests set the permission by hand.
+- **From the trains hub to the events** (Matt, Dec 9: "the next step is if they land on christmas trains. 10 seconds
+  later have the bell ring again and say Have plans this weekend? We have 30,000+ christmas events for you to pick
+  from. Find christmas events near you", to `/christmas-events-for-kids`). A press on the trains card's "Find a train
+  near you" leaves the next mark (`rtl-bell-ev`). On `/christmas-train-rides`, ten seconds in, the bell rings, its
+  label says "Have plans this weekend?", and the card opens: "We have 30,000+ Christmas events for you to pick
+  from.", a gold "Find Christmas events near you" (`utm_medium=bell`, `utm_campaign=christmas-events`) and "Not now".
+  - The number is the events hub's own total (`liveTotals` in `index.js`, sent as `e` in `/rtt/bell-live.json`),
+    rounded down to the thousand: 30,234 on Dec 9 reads "30,000+". Without it the card says "thousands of".
+  - Like the trains card: once per arrival from the card before it, for a subscriber too, after any video or dialog
+    has closed. A visitor who comes to the trains hub any other way does not get it.
+  - GA4: `live_bell_events_view`, `live_bell_events_click` (`events`: the hub's total), `live_bell_events_close`.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
@@ -130,7 +167,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
 
 | | Before | Now |
 |---|---|---|
-| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 27 KB, 8.5 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 31 KB, 9.5 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
 | On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
 | `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
 
