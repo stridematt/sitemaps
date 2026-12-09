@@ -2974,6 +2974,26 @@ var MUSEUM_HERO = {
         alt: "Santa and Mrs. Claus with two children in matching red plaid pajamas and a conductor inside a decorated caboose", cap: "Santa and Mrs. Claus in a private caboose" },
     ],
   },
+  "/museums/cooperstown-and-charlotte-valley-railroad-milford-new-york": {
+    variant: "band",
+    credit: { name: "Cooperstown & Charlotte Valley Railroad", url: "https://www.cooperstowntrain.com/" },
+    // Dec 9 2026 (batch 7, museum agent B; Matt: a Christmas train photo first): CN 8223 trimmed with Christmas lights
+    // beside the decorated Milford Depot, nutcrackers at the door and red chairs around a fire pit, the railroad's photo
+    // already in the post's gallery ("A holiday evening at the Milford Depot"). The 21:9 band at 50% 58% keeps the
+    // locomotive's lit nose, the depot and its wreath (checked Dec 9). Santa handing out a gift in a coach (the post's
+    // Christmas photo) loses Santa's head in that crop, and the FareHarbor item images are car collages with text on
+    // them, so both follow in "more" or stay out. The page had no photo header before.
+    photos: [
+      { key: "cacv-depot-holiday", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/nnxia7q03bmncja1pfo3scywtc7qe1",
+        alt: "A red and black CN diesel trimmed with Christmas lights beside the yellow Milford Depot, with nutcrackers at the door and red chairs around a fire pit", cap: "A holiday evening at the Milford Depot" },
+    ],
+    more: [
+      { key: "cacv-santa-coach", w: 2560, h: 1920, src: "https://www.cooperstowntrain.com/wp-content/uploads/2025/09/PXL_20241214_184523422-scaled.jpg",
+        alt: "Santa in a red suit handing a present to riders at a table in a coach hung with red garland", cap: "Santa makes his rounds on the Santa Claus Express" },
+      { key: "cacv-lights-night", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/nobwffu36v8tubqnriqrww0b42bxp7",
+        alt: "A train covered in colorful holiday lights at night, its reflection glowing in still water", cap: "The train in holiday lights after dark" },
+    ],
+  },
   "/museums/sam-shortline-excursion-train-cordele-georgia": {
     variant: "band",
     credit: { name: "SAM Shortline Excursion Train", url: "https://www.samshortline.com/" },

@@ -937,9 +937,9 @@
  "ny-milford": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Nearly sold out: on December 8, 2026 only six trains had seats left (December 12 at 11 am in the Lounge and 3 pm in the Blue car, December 13 at 3 pm in Premium, December 19 at 3 pm in the Blue car, December 20 at 11 am in the Gold and Premium cars); the Red Car tables were sold out",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar (all five car items). Ticket prices read from the FareHarbor booking pages on December 9, 2026, unchanged from December 7.",
+  "tickets": "Nearly sold out: on December 9, 2026 seats were left only on December 12 at 11 am in the Lounge and 3 pm in the Blue car, December 13 at 3 pm in Premium, December 19 at 3 pm in the Blue car, and December 20 at 11 am in the Gold and Premium cars; the Red Car tables were sold out",
   "price": "Standard Coach (Gold Car): adults (13+) $32, seniors (62+) and children 2 to 12 $27; Premium Coach and Lounge: $40 adults, $35 seniors and children; Red Car tables; under 2 free on a lap",
   "price_low": 27,
   "price_high": 40.0,
