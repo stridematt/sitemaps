@@ -12,7 +12,9 @@ TODAY = '2026-12-10'
 if __name__ == '__main__':
     key, post = sys.argv[1:3]
     T = S.template(json.load(open(post))['item']['body'])
-    xs = json.load(open(os.path.join(H, 'events_import.json')))[f'/california-events/{key}/best-christmas-activities']
+    imp = json.load(open(os.path.join(H, 'events_import.json')))
+    if os.path.exists(os.path.join(H, 'events_import_p2.json')): imp.update(json.load(open(os.path.join(H, 'events_import_p2.json'))))
+    xs = imp[f'/california-events/{key}/best-christmas-activities']
     cards, meta = {}, {}
     for x in filter(None, map(recheck, xs)):
         d = [r for r in x['d'] if (r[3] or r[0]) >= TODAY]

@@ -18,9 +18,18 @@ visitor's city found automatically, mobile first, and "we can collapse and have 
    - the email form: one field, because the city is already filled in ("Events near San Diego, CA · Change");
    - "This week near San Diego": three real events (this weekend first), the closest Christmas train (rides that book
      on the site, the commission rides, first; never a Polar Express ride) and Christmas Live videos filmed nearby;
-   - the four ways in: the book on Amazon, Christmas trains, Christmas events, Christmas Live.
+   - the four ways in: the book on Amazon, Christmas trains, Christmas events, Christmas Live (plain text buttons;
+     Matt, Dec 9: "make sure there are no emojis", "no icons just buttons"; the test fails on any emoji).
+   - **Share my location** (in the form, and under the nearby list): the browser asks; the point goes to
+     `/rtt/popup/near.json?lat=&lng=` (rounded to about 1 km, kept nowhere), which answers with the closest city in the
+     events directory (`places`, any country) and what is on around that point. The form's city becomes theirs
+     ("Encinitas, CA (your location)"), the list redraws, and "See all Christmas events near Encinitas" opens the event
+     finder on that city (the events tile too). A "no" opens the city box. Leads carry `city_source` `gps` and
+     `location_shared`.
 3. **After signing up**: "You're on the list. Merry Christmas." with the same links right below. The whole site unlocks
-   (the same keys as v8) and the $1 ad-free offer shows on the next page, as before.
+   (the same keys as v8) and the $1 ad-free offer shows on the next page, as before. That offer ("Now lose the ads for
+   $1", Squarespace footer block "RTT post-signup ad-free prompt v2") now also has "A gift for someone special" with a
+   "Get the book on Amazon" button, added by the Worker inside the block's markup string (`afBook`).
 
 "Not now" (the bar's X) snoozes it 3 days, then 10, then stops for good. Tucking the card away is not a "no": the bar
 stays for the rest of the visit. Signed up already: nothing shows, but any `#christmas-alerts` link opens the card.

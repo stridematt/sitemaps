@@ -7,10 +7,13 @@ CA = dict(st='CA', state_name='California', state_hub='/christmas-events/califor
           evdir=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'events'))
 G = '/california-events/{}/best-christmas-activities'
 LA, SD, RIV = G.format('los-angeles'), G.format('san-diego'), G.format('riverside')
+SF, SJ, SR, SAC = G.format('san-francisco'), G.format('san-jose'), G.format('santa-rosa'), G.format('sacramento')
 STATE = '/christmas-events/california'
 NAMES = {'orange-county': 'Orange County', 'long-beach': 'Long Beach and the South Bay', 'san-gabriel-valley': 'Pasadena and the San Gabriel Valley',
          'inland-empire': 'Rancho Cucamonga and the Inland Empire', 'north-county-san-diego': 'North County San Diego',
-         'chula-vista': 'Chula Vista and East County', 'ventura-county': 'Ventura County and Santa Barbara'}
+         'chula-vista': 'Chula Vista and East County', 'ventura-county': 'Ventura County and Santa Barbara',
+         # pass 2 (Bay Area and the coast)
+         'east-bay': 'Oakland, Berkeley and the East Bay', 'tri-valley': 'Walnut Creek, Concord and the Tri-Valley', 'monterey-bay': 'Monterey Bay and Santa Cruz'}
 # nearby guides for each region: the city flagships and the regions next to it, nearest first
 NEAR = {'orange-county': ['long-beach', LA, 'inland-empire', RIV, 'north-county-san-diego'],
         'long-beach': [LA, 'orange-county', 'san-gabriel-valley', 'ventura-county'],
@@ -18,8 +21,11 @@ NEAR = {'orange-county': ['long-beach', LA, 'inland-empire', RIV, 'north-county-
         'inland-empire': [RIV, 'san-gabriel-valley', 'orange-county', LA],
         'north-county-san-diego': [SD, 'chula-vista', 'orange-county', RIV],
         'chula-vista': [SD, 'north-county-san-diego', 'orange-county'],
-        'ventura-county': [LA, 'long-beach', 'san-gabriel-valley']}
-CITY = {LA: 'Los Angeles', SD: 'San Diego', RIV: 'Riverside'}
+        'ventura-county': [LA, 'long-beach', 'san-gabriel-valley'],
+        'east-bay': [SF, 'tri-valley', SJ, SR],
+        'tri-valley': ['east-bay', SF, SJ, SAC],
+        'monterey-bay': [SJ, SF, 'east-bay']}
+CITY = {LA: 'Los Angeles', SD: 'San Diego', RIV: 'Riverside', SF: 'San Francisco', SJ: 'San Jose', SR: 'Santa Rosa', SAC: 'Sacramento'}
 
 def nb(key):
     out = [(x, CITY[x]) if x.startswith('/') else (G.format(x), NAMES[x]) for x in NEAR[key]]
@@ -40,15 +46,21 @@ TRAIN_LINKS = [('/blog/christmas-train-ride-california', 'California Christmas t
                ('/christmas-train-rides/california/north-pole-limited-campo', 'North Pole Limited, Campo'),
                ('/christmas-train-rides/california/north-pole-railway-at-travel-town-los-angeles', 'North Pole Railway, Travel Town')]
 TR_X = 'Our <a href="/blog/christmas-train-ride-california">California Christmas train rides guide</a> lists every ride in the state, with dates and prices.'
-def trains(rows, lede):
+def trains(rows, lede, ti='Santa trains in Southern California'):
     # rows: (path, name, town, note); the ride pages carry the dates and prices, so the rows only point at them
-    return [dict(k='near', who='Christmas trains', ti='Santa trains in Southern California', lede=lede,
+    return [dict(k='near', who='Christmas trains', ti=ti, lede=lede,
                  rows=[('Dates on its page', p, n, t, note) for p, n, t, note in rows])]
 TRAIN_ROWS = {'perris': ('/christmas-train-rides/california/polar-express-train-ride-perris', 'THE POLAR EXPRESS Train Ride', 'Perris', 'At the Southern California Railway Museum.'),
               'irvine': ('/christmas-train-rides/california/christmas-train-irvine-regional-park', 'Christmas Train at Irvine Park Railroad', 'Orange', 'In Irvine Regional Park, with Santa&rsquo;s Village.'),
               'campo': ('/christmas-train-rides/california/north-pole-limited-campo', 'North Pole Limited', 'Campo', 'In the backcountry east of San Diego.'),
               'travel': ('/christmas-train-rides/california/north-pole-railway-at-travel-town-los-angeles', 'North Pole Railway at Travel Town', 'Los Angeles', 'In Griffith Park.'),
-              'lights': ('/christmas-train-rides/california/holiday-lights-train-ride-los-angeles', 'Holiday Lights Train', 'Los Angeles', 'An evening ride.')}
+              'lights': ('/christmas-train-rides/california/holiday-lights-train-ride-los-angeles', 'Holiday Lights Train', 'Los Angeles', 'An evening ride.'),
+              # pass 2
+              'niles': ('/christmas-train-rides/california/train-of-lights-niles-canyon', 'Train of Lights, Niles Canyon Railway', 'Sunol and Fremont', 'An evening ride through the canyon.'),
+              'losgatos': ('/christmas-train-rides/california/holiday-train-los-gatos', 'Holiday Train', 'Los Gatos', 'In Oak Meadow Park.'),
+              'santacruz': ('/christmas-train-rides/california/santa-cruz-holiday-lights-train', 'Holiday Lights Train', 'Santa Cruz', 'Along the boardwalk and the bay.'),
+              'napa': ('/christmas-train-rides/california/wine-trains-santa-train-jolly-journeys-napa', 'Santa Train, Napa Valley Wine Train', 'Napa', 'A family ride through the valley.'),
+              'sac': ('/christmas-train-rides/california/polar-express-train-ride-sacramento', 'THE POLAR EXPRESS Train Ride', 'Sacramento', 'From Old Sacramento.')}
 
 # Dec 9 2026: the week-after-Christmas and calm lists, from the cards themselves (dates and wording on each card)
 def _runs_after(e, day):
