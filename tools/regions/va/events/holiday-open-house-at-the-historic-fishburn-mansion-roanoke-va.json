@@ -1,0 +1,240 @@
+{
+ "slug": "holiday-open-house-at-the-historic-fishburn-mansion-roanoke-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Holiday Open House at the Historic Fishburn Mansion",
+  "start_date": "2026-12-13",
+  "end_date": "2026-12-13",
+  "start_time": "13:00",
+  "end_time": "17:00",
+  "timezone": "America/New_York",
+  "website": "https://www.playroanoke.com/",
+  "ticket_link": "https://www.playroanoke.com/holidays/",
+  "venue_name": "Historic Fishburn Mansion",
+  "venue_city": "Roanoke",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Roanoke Parks and Recreation",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Holiday Open House at the Historic Fishburn Mansion",
+  "title": "Holiday Open House at the Historic Fishburn Mansion 2026",
+  "description": "Holiday Open House at the Historic Fishburn Mansion: Dec 13, Historic Fishburn Mansion, Roanoke, VA. Free.",
+  "where_short": "Historic Fishburn Mansion, Roanoke",
+  "when_long": "Sunday, December 13, 2026, 1 to 5 pm",
+  "when_short": "Dec 13",
+  "cost_short": "Free",
+  "ages_short": "Ages not listed by the host",
+  "about": [
+   "For one Sunday afternoon the city opens the whole decorated mansion and its grounds for self-guided tours at no charge. Every room is dressed for the holidays in the style of the Fishburn family, who lived here from 1907.",
+   "Families walk through at their own pace, which suits kids who would rather not sit through a guided tour."
+  ],
+  "ld_description": "For one Sunday afternoon the city opens the whole decorated mansion and its grounds for self-guided tours at no charge. Every room is dressed for the holidays in the style of the Fishburn family, who lived here from 1907. Families walk through at their own pace, which suits kids who would rather not sit through a guided tour.",
+  "schedule_note": "Dates and times come from Roanoke Parks and Recreation's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Prices are set by Roanoke Parks and Recreation and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Historic Fishburn Mansion",
+    "name": "Historic Fishburn Mansion",
+    "street": "714 13th St SW",
+    "city": "Roanoke",
+    "zip": "24016",
+    "geo": [
+     37.2699,
+     -79.96398
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Parking is at the mansion and along the nearby streets. There are no set tour times, so you can come and go any time between 1 and 5 pm.",
+  "faq": [
+   [
+    "When is Holiday Open House at the Historic Fishburn Mansion in 2026?",
+    "Sunday, December 13, 2026, 1 to 5 pm."
+   ],
+   [
+    "Where is Holiday Open House at the Historic Fishburn Mansion?",
+    "Historic Fishburn Mansion, 714 13th St SW, Roanoke, VA 24016."
+   ],
+   [
+    "How much does Holiday Open House at the Historic Fishburn Mansion cost?",
+    "Free."
+   ],
+   [
+    "What ages is Holiday Open House at the Historic Fishburn Mansion for?",
+    "Ages not listed by the host."
+   ],
+   [
+    "Do you need to sign up for Holiday Open House at the Historic Fishburn Mansion?",
+    "Sign-up: check the host’s page. Details are on Roanoke Parks and Recreation's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "history",
+   "fl": "free",
+   "town": "Roanoke"
+  },
+  "hero_sub": "For one Sunday afternoon the city opens the whole decorated mansion and its grounds for self-guided tours at no charge.",
+  "card": {
+   "tag": "Historic Christmas",
+   "date_badge": [
+    "Dec",
+    "13",
+    "Sun"
+   ],
+   "when": "Sunday, December 13, 2026, 1 to 5 pm",
+   "where": "Historic Fishburn Mansion, Roanoke",
+   "cost": "Free",
+   "ages": "Ages not listed by the host",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Roanoke, VA",
+  "hero_chips": [
+   "Dec 13",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Roanoke Parks and Recreation.",
+  "card_pills": [
+   "Historic Christmas"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Sunday, December 13, 2026, 1 to 5 pm",
+    ""
+   ],
+   [
+    "where",
+    "Historic Fishburn Mansion",
+    "714 13th St SW, Roanoke"
+   ],
+   [
+    "cost",
+    "Free",
+    ""
+   ],
+   [
+    "ages",
+    "Ages not listed by the host",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Roanoke Parks and Recreation"
+   ],
+   [
+    "Sign-up",
+    "Check the host’s page"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Roanoke Parks and Recreation.",
+  "organizer_url": "https://www.playroanoke.com/",
+  "dates_list": [
+   [
+    "Sunday, December 13, 2026",
+    "1 pm to 5 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va",
+    "tag": "Christmas parade",
+    "name": "City of Roanoke Christmas Parade at Dickens of a Christmas",
+    "when": "Dec 11",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-night-3-roanoke-va",
+    "tag": "Holiday festival",
+    "name": "Dickens of a Christmas: the third Friday downtown",
+    "when": "Dec 18",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/illuminights-at-explore-park-roanoke-va",
+    "tag": "Christmas lights",
+    "name": "Illuminights at Explore Park",
+    "when": "Dec 9",
+    "where": "Roanoke",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Holiday Open House at the Historic Fishburn Mansion in 2026?",
+    "Sunday, December 13, 2026, 1 to 5 pm."
+   ],
+   [
+    "Where is Holiday Open House at the Historic Fishburn Mansion?",
+    "Historic Fishburn Mansion, 714 13th St SW, Roanoke, VA 24016."
+   ],
+   [
+    "How much does Holiday Open House at the Historic Fishburn Mansion cost?",
+    "Free."
+   ],
+   [
+    "What ages is Holiday Open House at the Historic Fishburn Mansion for?",
+    "Ages not listed by the host."
+   ],
+   [
+    "Do you need to sign up for Holiday Open House at the Historic Fishburn Mansion?",
+    "Sign-up: check the host’s page. Details are on Roanoke Parks and Recreation's page, linked on this page."
+   ],
+   [
+    "Who runs Holiday Open House at the Historic Fishburn Mansion?",
+    "Holiday Open House at the Historic Fishburn Mansion is hosted by Roanoke Parks and Recreation. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://www.playroanoke.com/holidays/",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://www.playroanoke.com/holidays/"
+  }
+ }
+}

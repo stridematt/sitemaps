@@ -6,6 +6,17 @@ plain = lambda s: H.unescape(re.sub(r'<[^>]+>', '', s))
 MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 MS = [m[:3] for m in MON]; WDL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 D = datetime.date.fromisoformat
+
+# Dec 9 2026: titles and descriptions were cut mid-word ("... Wonder Lab 20"); now they drop whole parts or cut at a word
+def cut(x, k):
+    if len(x) <= k: return x
+    y = x[:k]; i = y.rfind('. ')
+    if i > 60: return y[:i + 1]
+    return x[:k - 1].rsplit(' ', 1)[0].rstrip(',;:.') + '.'
+def ttl(n, town):
+    for t in (f'{n} 2026 | {town}, VA', f'{n} 2026, {town}', f'{n} 2026', n):
+        if len(t) <= 60: return t
+    return n[:60].rsplit(' ', 1)[0]
 def tm(x):
     if not x: return ''
     h, m = map(int, x.split(':')); ap = 'am' if h < 12 else 'pm'; h = h % 12 or 12
@@ -37,7 +48,7 @@ for e in ALL:
          'survey': {'event_name': n, 'start_date': start, 'end_date': end, 'start_time': d0[1], 'end_time': d0[2], 'timezone': 'America/New_York', 'website': hurl, 'ticket_link': e['src'],
                     'venue_name': plain(e['venue']), 'venue_city': e['loc'], 'venue_state': 'VA', 'venue_country': 'United States', 'cost': 'Free' if free else 'Paid', 'currency': 'USD',
                     'availability': 'Available', 'audience': 'Families with kids', 'languages': 'English', 'organizer_name': plain(host), 'public_contact': '', 'phone': ''},
-         'page': {'h1': n, 'title': (f'{n} 2026 | {e["town"]}, VA')[:62], 'description': (f'{n}: {when_short}, {plain(e["venue"])}, {e["loc"]}, VA. {cost}.')[:155],
+         'page': {'h1': n, 'title': ttl(n, e['town']), 'description': cut(f'{n}: {when_short}, {plain(e["venue"])}, {e["loc"]}, VA. {cost}.', 155),
                   'where_short': f'{plain(e["venue"])}, {e["loc"]}', 'when_long': plain(e['when']), 'when_short': when_short, 'cost_short': cost, 'ages_short': plain(e['ages']),
                   'about': about, 'ld_description': ' '.join(about), 'schedule_note': f'Dates and times come from {plain(host)}&rsquo;s own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.'.replace('&rsquo;', "'"),
                   'price_rows': [['Admission', cost]], 'price_note': f"Prices are set by {plain(host)} and can change. Rally Takes the Train doesn't sell tickets.",
