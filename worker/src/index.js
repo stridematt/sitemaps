@@ -9410,6 +9410,9 @@ function guideSeo(html) {
     let tops = []; try { tops = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 40).picks.map((x) => mdSponsorless(mdText(x[1]))); } catch (e) { }
     // Dec 7 2026 (Matt: optimize for clicks): the city's headline event (its landmark in wk-cities) leads, so Austin
     // names the Trail of Lights rather than a light show in the next town
+    // Dec 9 2026 (Virginia state guide, Search Console): events whose own pages or region guides already rank are left
+    // out of the season description (wk-cities guideSkip), so the state guide doesn't compete with them
+    if (S.guideSkip) tops = tops.filter((t) => !S.guideSkip.test(t));
     if (S.landmark) { const lm = (t) => (S.landmark.re && S.landmark.re.test(t) ? (S.landmark.main && S.landmark.main.test(t) ? 2 : 1) : 0); tops = tops.map((t, i) => [t, i]).sort((a, b) => lm(b[0]) - lm(a[0]) || a[1] - b[1]).map((x) => x[0]); }
     // Dec 7 2026 (Search Console): then the events people in this city search by name (wk-cities demand), still behind the landmark
     if (S.demand) { const lm = (t) => (S.landmark && S.landmark.re && S.landmark.re.test(t) ? 1 : 0), dm = (t) => (S.demand.test(t) ? 1 : 0); tops = tops.map((t, i) => [t, i]).sort((a, b) => lm(b[0]) - lm(a[0]) || dm(b[0]) - dm(a[0]) || a[1] - b[1]).map((x) => x[0]); }

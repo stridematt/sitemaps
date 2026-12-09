@@ -29,9 +29,9 @@ console.log("ok   Virginia this-weekend page");
   const bc = (g["@graph"] || [g]).find((n) => n && n["@type"] === "BreadcrumbList");
   const nm = bc.itemListElement.map((x) => x.name); assert.equal(nm[nm.length - 1], "This weekend");
   console.log("ok   Virginia weekend breadcrumb: " + nm.join(" > ")); }
-// Dec 9 2026 (Search Console): the weekend description leads with Winter Wander, not the guide's Light Up the Tracks
+// Dec 9 2026 (Search Console): the weekend description leads with the Candlelight Tour, not the guide's Monticello and Winter Wander
 { const dsc = ((p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "").replace(/&#x27;|&#39;/g, "'");
-  assert.ok(/like Winter Wander at Boar's Head/.test(dsc), "weekend lead: " + dsc);
+  assert.ok(/like Fredericksburg Candlelight Tour/.test(dsc), "weekend lead: " + dsc);
   console.log("ok   Virginia weekend description lead"); }
 if (process.env.SHOW) console.log((p.match(/<title>([^<]*)/) || [])[1], "|", (p.match(/<meta name="description" content="([^"]*)"/) || [])[1]);
 if (process.env.SHOW) console.log([...p.matchAll(/"@type":"Question","name":"([^"]*)"/g)].map((m) => m[1]).join("\n"));

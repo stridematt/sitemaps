@@ -33,14 +33,17 @@ export default {
       ["/christmas-events/virginia", "Christmas events across Virginia", "Every Virginia town we cover"],
     ],
   },
-  // Dec 9 2026 (Search Console, 28 days): Light Up the Tracks in Ashland ~750 impressions at the best click rate of any
-  // Virginia event; GardenFest ~1,400 (the Richmond guide's own); Monticello's holiday searches are mostly for Monticello,
-  // Illinois. The Ashland, Danville and Richmond parades are past for 2026, so the state guide is not in GUIDE_PARADE.
-  // The season guide leads with Light Up the Tracks; the weekend page leads with Winter Wander in Charlottesville, so the
-  // two snippets name different events first.
-  demand: /light up the tracks|gardenfest|garden of lights|legendary santa|winter wander|monticello|christmas town|nutcracker/i,
-  guideWord: "Lights",
-  wkLandmark: { name: "Winter Wander at Boar's Head", re: /winter wander/i, main: /winter wander/i },
+  // Dec 9 2026 (Search Console, Matt: optimize further). Statewide queries reaching the site are mostly Christmas trains
+  // (~1,600 impressions in 90 days, the train guide's), and "christmas events virginia" has almost none yet, so the title
+  // keeps the guides' best-clicked words (events, activities, for kids, free) instead of a season word. The best-known
+  // events already have pages that rank: Light Up the Tracks' event page (1,222 impressions, 81 clicks, position 4.2),
+  // GardenFest's (922), Legendary Santa's (571), Norfolk's Garden of Lights (206), and Christmas Town and Bull Run on the
+  // region guides. Naming them first here would compete with those pages, so the state guide leads with the events only
+  // it carries: Monticello's Family Holiday Tour and Winter Wander at Boar's Head on the season guide (guideSkip drops the rest), and
+  // the Historic Fredericksburg Foundation Candlelight Tour, on December 12 and 13 only, on the weekend page.
+  demand: /monticello|winter wander|candlelight tour|holiday light show|christmas market|mrs\. claus/i,
+  guideSkip: /light up the tracks|gardenfest|garden of lights|legendary santa|christmas town|bull run|land of lights|illuminights|illumination/i,
+  wkLandmark: { name: "Fredericksburg Candlelight Tour", re: /candlelight tour/i, main: /candlelight tour/i },
   areas: (pc, loc) => { const z = zip(pc), l = String(loc || "").toLowerCase();
     if (inR(z, "20100", "22199") || inR(z, "22300", "22399") || inR(z, "20186", "20188")) return "Northern Virginia";
     if (inR(z, "22400", "22599")) return "Fredericksburg and Spotsylvania";
@@ -59,6 +62,6 @@ export default {
   stay: { "Richmond and Ashland": "Richmond, Virginia", "Charlottesville and the Shenandoah Valley": "Charlottesville, Virginia", "Fredericksburg and Spotsylvania": "Fredericksburg, Virginia",
     "Northern Virginia": "Alexandria, Virginia", "Hampton Roads and Virginia Beach": "Williamsburg, Virginia", "Roanoke, Lynchburg and Danville": "Roanoke, Virginia" },
   stayCity: "Richmond, Virginia",
-  landmark: { name: "Ashland's Light Up the Tracks", re: /light up the tracks/i, main: /light up the tracks/i, tip: "It is free and outdoors along the railroad through downtown Ashland, and real trains still roll through while you walk, so stand well back from the tracks" },
+  landmark: { name: "Monticello Family Holiday Tour", re: /family holiday tour at monticello/i, main: /family holiday tour at monticello/i, tip: "It is built for ages 5 to 11, kids that age are $4, and the Griffin Discovery Room has activities from 4 to 6 pm, so the 4:45 tour is the one we would book" },
   around: `Getting around: Virginia is a long state. Ashland is about 20 minutes north of Richmond on I-95, Charlottesville about an hour west on I-64, and Fredericksburg about an hour north. Amtrak stops in Ashland, Richmond, Fredericksburg and Charlottesville; check <a href="https://www.amtrak.com/" rel="noopener">Amtrak</a> for times.`,
 };
