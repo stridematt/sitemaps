@@ -80,6 +80,9 @@ import metrowestMa from "./metrowest-ma.js";
 import southShoreMa from "./south-shore-ma.js";
 import southeasternMassachusettsMa from "./southeastern-massachusetts-ma.js";
 import massachusettsMa from "./massachusetts-ma.js";
+import wakeCountyNc from "./wake-county-nc.js";
+import concordLakeNormanNc from "./concord-lake-norman-nc.js";
+import northCarolinaNc from "./north-carolina-nc.js";
 import riversideCa from "./riverside-ca.js";
 import sacramentoCa from "./sacramento-ca.js";
 import saintPaulMn from "./saint-paul-mn.js";
@@ -107,6 +110,9 @@ import virginiaBeachVa from "./virginia-beach-va.js";
 import waukeganIl from "./waukegan-il.js";
 import waxahachieCedarHillTx from "./waxahachie-cedar-hill-tx.js";
 import westPalmBeachFl from "./west-palm-beach-fl.js";
+import seminoleCountyFl from "./seminole-county-fl.js";
+import lakeCountyFl from "./lake-county-fl.js";
+import spaceCoastFl from "./space-coast-fl.js";
 import wichitaKs from "./wichita-ks.js";
 import winstonSalemNc from "./winston-salem-nc.js";
 import orangeCountyCa from "./orange-county-ca.js";
@@ -116,6 +122,13 @@ import inlandEmpireCa from "./inland-empire-ca.js";
 import northCountySanDiegoCa from "./north-county-san-diego-ca.js";
 import chulaVistaCa from "./chula-vista-ca.js";
 import venturaCountyCa from "./ventura-county-ca.js";
+import eastBayCa from "./east-bay-ca.js";
+import triValleyCa from "./tri-valley-ca.js";
+import montereyBayCa from "./monterey-bay-ca.js";
+import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
+import salemMidValleyOr from "./salem-mid-valley-or.js";
+import eugeneSpringfieldOr from "./eugene-springfield-or.js";
+import oregonOr from "./oregon-or.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -219,6 +232,9 @@ export const WK_CITIES = [
   merrimackValleyMa,
   metrowestMa,
   southShoreMa,
+  seminoleCountyFl,
+  lakeCountyFl,
+  spaceCoastFl,
   southeasternMassachusettsMa,
   massachusettsMa,
   orangeCountyCa,
@@ -228,7 +244,16 @@ export const WK_CITIES = [
   northCountySanDiegoCa,
   chulaVistaCa,
   venturaCountyCa,
+  beavertonHillsboroOr,
+  salemMidValleyOr,
+  eugeneSpringfieldOr,
+  oregonOr,
+  wakeCountyNc,
+  concordLakeNormanNc,
+  northCarolinaNc,
 ];
 // Dec 9 2026: Texas pass 1 region guides (docs/texas-regions.md), registered after every other city (a guide added mid-list
 // shifts other cities' wording). Pushed here, apart from the list, so other states' branches that add to the list merge cleanly.
 WK_CITIES.push(midCitiesTx, friscoMckinneyTx, dentonLewisvilleTx, rockwallGarlandTx, waxahachieCedarHillTx);
+// Dec 9 2026: California pass 2 region guides (docs/california-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(eastBayCa, triValleyCa, montereyBayCa);

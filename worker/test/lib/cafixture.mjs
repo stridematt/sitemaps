@@ -21,6 +21,14 @@ export const G = {
     ev("b", "xmas-posada-at-chula-vista-center-ca", "Xmas Posada at Chula Vista Center", SAT("15:00", "18:00"), true, "Saturday, December 12, 2026", "91910", "Chula Vista")],
   "ventura-county": [ev("a", "santa-barbara-parade-of-lights-and-winter-wonderland-ca", "Santa Barbara Parade of Lights and Winter Wonderland", SUN("14:00", "19:30"), false, "Sunday, December 13, 2026", "93101", "Santa Barbara"),
     ev("b", "camarillo-christmas-parade-and-santas-village-ca", "Camarillo Christmas Parade and Santa&rsquo;s Village", SAT("10:00", "14:00"), true, "Saturday, December 12, 2026", "93010", "Camarillo")],
+  // pass 2 (Bay Area and the coast)
+  "east-bay": [ev("a", "selfies-with-santa-at-jack-london-square-oakland-ca", "Selfies with Santa at Jack London Square in Oakland", BOTH("12:00", "16:00"), true, "December 12 and 13, 2026", "94607", "Oakland"),
+    ev("b", "laurel-santa-stroll-oakland-ca", "Laurel Santa Stroll in Oakland", SAT("12:00", "16:00"), true, "Saturday, December 12, 2026", "94602", "Oakland"),
+    ev("c", "the-other-reindeer-carolers-castro-valley-ca", "The Other Reindeer Carolers in Castro Valley", SAT("14:00", ""), false, "Saturday, December 12, 2026", "94546", "Castro Valley")],
+  "tri-valley": [ev("a", "santas-jolly-landing-at-buchanan-field-airport-concord-ca", "Santa&rsquo;s Jolly Landing at Buchanan Field Airport in Concord", SAT("10:00", "12:00"), true, "Saturday, December 12, 2026", "94520", "Concord"),
+    ev("b", "ravenswood-victorian-yuletide-livermore-ca", "Ravenswood Victorian Yuletide in Livermore", SUN("12:00", "16:00"), true, "Sunday, December 13, 2026", "94550", "Livermore")],
+  "monterey-bay": [ev("a", "10th-annual-christmas-on-the-wharf-monterey-ca", "10th Annual Christmas on the Wharf in Monterey", SAT("17:00", ""), true, "Saturday, December 12, 2026", "93940", "Monterey"),
+    ev("b", "winter-on-the-wharf-santa-cruz-ca", "Winter on the Wharf in Santa Cruz", SAT("14:00", "17:00"), true, "Saturday, December 12, 2026", "95060", "Santa Cruz")],
 };
 const M = await import("../../src/index.js");
 export function runOne(k) {

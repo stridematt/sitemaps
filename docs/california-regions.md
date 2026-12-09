@@ -69,3 +69,32 @@ Ontario Reindeer Run, Poway's Christmas in the Park, Santa at The Collection in 
 `tools/regions/ca/`: `split.json` (the map, also in `guardMerge`), `events_import.json` and `recheck.json` (cards),
 `ev_ca_all.py`, `reg_ca_base.py`, `reg_<oc|lb|sgv|ie|ncsd|cv|vc>.py`, `mk_wk.py`, `flagship_cards.py` (Los Angeles
 and Riverside cards), `gate.json`, `ca-pass1.sql` (the one SQL file: region rows and the merge), `pages/`.
+
+## Pass 2: the Bay Area and the coast (Dec 9 2026)
+
+64 town pages (`tools/regions/ca/split2.json`). Every upcoming event on them is a card (`events_import_p2.json`; the Dec 9
+browser recheck in `recheck2.json`: 14 dropped, 23 carried, 18 changed to "No price listed by the host").
+
+| Guide | Address | Town pages it takes in | Cards |
+|---|---|---|---|
+| Oakland, Berkeley and the East Bay | `/california-events/east-bay/best-christmas-activities` | Oakland, Berkeley, Alameda, Albany, San Leandro, Castro Valley, Hayward, Fremont, Newark, Union City, Richmond, San Pablo, Pinole, Hercules | 37 |
+| Walnut Creek, Concord and the Tri-Valley | `/california-events/tri-valley/best-christmas-activities` | Walnut Creek, Concord, Pleasant Hill, Lafayette, Moraga, Martinez, Danville, San Ramon, Dublin, Pleasanton, Livermore, Pittsburg, Antioch, Oakley, Brentwood | 43 |
+| Monterey Bay and Santa Cruz | `/california-events/monterey-bay/best-christmas-activities` | Monterey, Pacific Grove, Carmel, Seaside, Salinas, Santa Cruz, Watsonville, Gilroy, Hollister, Morgan Hill | 29 |
+| San Francisco (city guide) | existing | Marin (San Rafael, Sausalito, Mill Valley, Larkspur, Novato), Daly City, South San Francisco, San Bruno, Millbrae | +12 (71) |
+| San Jose (city guide) | existing | the Peninsula and South Bay towns: Mountain View, Los Altos, Cupertino, Campbell, Saratoga, Los Gatos, Milpitas, Menlo Park, East Palo Alto, Redwood City, San Carlos, Belmont, San Mateo, Foster City, Burlingame | +16 (73) |
+| Santa Rosa (city guide) | existing | Sonoma, Napa and Solano: Petaluma, Sonoma, Sebastopol, Windsor, Rohnert Park, Napa, St. Helena, Calistoga, American Canyon, Vallejo, Benicia, Fairfield, Vacaville, Suisun City, Ukiah | +35 (59) |
+
+Region keys are never town slugs (`east-bay`, `tri-valley`, `monterey-bay`), and `ca-pass2.sql` runs the merge before the
+region rows (pass 1's Long Beach and Chula Vista rows were skipped: `ca-pass1-fix.sql`).
+
+Search Console: "magic of lights concord" and the Concord Pavilion queries (~3,000 impressions) go to the Wonder of Lights
+event page, so the Tri-Valley guide leaves it out of its title and description. The Salinas Parade of Lights (~1,400) is over.
+
+Also in this pass: `tools/regions/evparse.py` keeps a start time written inside the bold date (found by the Oregon agent);
+87 pass 1 cards got their times back, and the pass 1 guides were saved again.
+
+Pass 2 live Dec 9 (about 3:15 pm Pacific): the three guides created published from #973, the San Francisco, San Jose and
+Santa Rosa cards saved (old blocks backed up), weekend pages 24 (East Bay), 22 (Tri-Valley) and 17 (Monterey Bay), redirects
+checked. The first visits to the new guides on www returned a cached 404 for about ten minutes after the posts went up.
+Phone check (`phone.json`): no overflow; layout shift 0.073 to 0.134 from the ad bar (site-wide, see pass 1); one 11px
+label, the Christmas Live badge (`rtl-mmc__live`), which is site-wide.
