@@ -1,10 +1,10 @@
 {
- "today": "2026-12-08",
- "sitemap_urls": 5087,
- "city_pages": 5209,
+ "today": "2026-12-09",
+ "sitemap_urls": 5458,
+ "city_pages": 4737,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 31144,
+ "event_pages_listed": 29733,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -48,8 +48,8 @@
   ],
   [
    "/christmas-events/austin-tx",
-   54,
-   58
+   53,
+   57
   ],
   [
    "/christmas-events/baltimore-md",
@@ -58,8 +58,8 @@
   ],
   [
    "/christmas-events/baton-rouge-la",
-   24,
-   27
+   22,
+   25
   ],
   [
    "/christmas-events/bedford-va",
@@ -93,7 +93,7 @@
   ],
   [
    "/christmas-events/charlottesville-va",
-   1,
+   0,
    38
   ],
   [
@@ -118,8 +118,8 @@
   ],
   [
    "/christmas-events/columbus-oh",
-   22,
-   25
+   21,
+   24
   ],
   [
    "/christmas-events/corpus-christi-tx",
@@ -148,8 +148,8 @@
   ],
   [
    "/christmas-events/denver-co",
-   30,
-   39
+   29,
+   38
   ],
   [
    "/christmas-events/detroit-mi",
@@ -179,7 +179,7 @@
   [
    "/christmas-events/fort-myers-fl",
    22,
-   28
+   27
   ],
   [
    "/christmas-events/franklin-va",
@@ -223,13 +223,13 @@
   ],
   [
    "/christmas-events/houston-tx",
-   39,
-   41
+   37,
+   40
   ],
   [
    "/christmas-events/indianapolis-in",
-   24,
-   32
+   23,
+   31
   ],
   [
    "/christmas-events/jacksonville-fl",
@@ -238,13 +238,13 @@
   ],
   [
    "/christmas-events/kansas-city-mo",
-   31,
-   36
+   30,
+   35
   ],
   [
    "/christmas-events/knoxville-tn",
-   20,
-   22
+   18,
+   20
   ],
   [
    "/christmas-events/lancaster-pa",
@@ -253,8 +253,8 @@
   ],
   [
    "/christmas-events/las-vegas-nv",
-   23,
-   27
+   22,
+   26
   ],
   [
    "/christmas-events/leesburg-va",
@@ -263,8 +263,8 @@
   ],
   [
    "/christmas-events/louisville-ky",
-   29,
-   37
+   28,
+   36
   ],
   [
    "/christmas-events/lynchburg-va",
@@ -298,8 +298,8 @@
   ],
   [
    "/christmas-events/nashville-tn",
-   21,
-   28
+   20,
+   27
   ],
   [
    "/christmas-events/new-orleans-la",
@@ -308,8 +308,8 @@
   ],
   [
    "/christmas-events/new-york-ny",
-   37,
-   44
+   36,
+   43
   ],
   [
    "/christmas-events/newport-news-va",
@@ -328,8 +328,8 @@
   ],
   [
    "/christmas-events/oklahoma-city-ok",
-   25,
-   30
+   24,
+   29
   ],
   [
    "/christmas-events/orlando-fl",
@@ -349,7 +349,7 @@
   [
    "/christmas-events/plano-tx",
    28,
-   36
+   35
   ],
   [
    "/christmas-events/portland-or",
@@ -383,12 +383,12 @@
   ],
   [
    "/christmas-events/richmond-va",
-   26,
-   32
+   25,
+   31
   ],
   [
    "/christmas-events/roanoke-va",
-   22,
+   21,
    55
   ],
   [
@@ -398,8 +398,8 @@
   ],
   [
    "/christmas-events/salt-lake-city-ut",
-   37,
-   44
+   36,
+   43
   ],
   [
    "/christmas-events/san-antonio-tx",
@@ -408,8 +408,8 @@
   ],
   [
    "/christmas-events/san-diego-ca",
-   51,
-   55
+   50,
+   54
   ],
   [
    "/christmas-events/san-francisco-ca",
@@ -508,13 +508,13 @@
   ],
   [
    "/christmas-events/west-palm-beach-fl",
-   27,
-   31
+   26,
+   30
   ],
   [
    "/christmas-events/wichita-ks",
-   25,
-   31
+   24,
+   30
   ],
   [
    "/christmas-events/williamsburg-va",
@@ -523,8 +523,8 @@
   ],
   [
    "/christmas-events/winston-salem-nc",
-   22,
-   29
+   21,
+   28
   ],
   [
    "/christmas-events/woodbridge-va",
@@ -537,7 +537,12 @@
    45
   ]
  ],
- "uncounted_city_pages": [],
+ "uncounted_city_pages": [
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-20e",
+   6
+  ]
+ ],
  "upcoming_not_listed": [
   [
    "/christmas-events/advent-calendar-on-the-historisches-museum-frankfurt-de",
@@ -564,6 +569,12 @@
    "Don’t Forget Me, Santa, a Play for Little Ones (Weihnachtsmann vergiss mich nicht)"
   ],
   [
+   "/christmas-events/elf-jr-albertville-al",
+   "2026-12-12",
+   "",
+   "Elf, Jr."
+  ],
+  [
    "/christmas-events/family-christmas-concert-at-the-alte-oper-familienweihnachtskonzert-frankfurt-de",
    "2026-12-13",
    "",
@@ -588,16 +599,16 @@
    "Frankfurt Christmas Market on the Römerberg (Frankfurter Weihnachtsmarkt)"
   ],
   [
+   "/christmas-events/gingerbread-day-at-the-albertville-museum-al",
+   "2026-12-19",
+   "",
+   "Gingerbread Day at the Albertville Museum"
+  ],
+  [
    "/christmas-events/great-christmas-circus-frankfurt-de",
    "2027-01-03",
    "",
    "Great Christmas Circus Frankfurt"
-  ],
-  [
-   "/christmas-events/grinch-toilet-paper-rolls-roanoke-va",
-   "2026-12-08",
-   "/christmas-events/roanoke-va",
-   "Grinch Toilet Paper Rolls"
   ],
   [
    "/christmas-events/hansel-and-gretel-at-the-frankfurt-opera-hansel-und-gretel-de",
@@ -612,6 +623,12 @@
    "Holiday at the Arboretum"
   ],
   [
+   "/christmas-events/holiday-lights-and-carnival-rides-in-largo-central-park-fl",
+   "2026-12-27",
+   "/christmas-events/st-petersburg-fl",
+   "Holiday Lights and Carnival Rides in Largo Central Park"
+  ],
+  [
    "/christmas-events/public-skating-at-the-eissporthalle-frankfurt-de",
    "2027-03-14",
    "",
@@ -622,12 +639,6 @@
    "2026-12-20",
    "",
    "Sachsenhausen Christmas Market at the Goethe Tower (Sachsenhäuser Weihnachtsmarkt am Goetheturm)"
-  ],
-  [
-   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
-   "2027-01-04",
-   "/christmas-events/winter-garden-fl",
-   "SeaWorld Orlando Christmas Celebration"
   ],
   [
    "/christmas-events/skyline-winterzauber-ice-stock-lanes-on-the-skyline-plaza-roof-frankfurt-de",
@@ -646,12 +657,6 @@
    "2026-12-13",
    "",
    "The Day Christmas Was Forgotten, a Christmas Play by Kids for Kids (Der Tag, an dem Weihnachten vergessen wurde)"
-  ],
-  [
-   "/christmas-events/the-little-witch-at-schauspiel-frankfurt-die-kleine-hexe-de",
-   "2026-12-08",
-   "",
-   "The Little Witch at Schauspiel Frankfurt (Die kleine Hexe)"
   ],
   [
    "/christmas-events/the-snow-queen-at-the-alte-oper-die-schneekonigin-frankfurt-de",
@@ -673,10 +678,16 @@
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "?": 18,
-  "United States": 4
+  "?": 19,
+  "United States": 3
  },
- "card_without_link": [],
- "past_not_listed": 28,
+ "card_without_link": [
+  [
+   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
+   "/christmas-events/orlando-fl",
+   "SeaWorld’s Christmas Celebration"
+  ]
+ ],
+ "past_not_listed": 34,
  "other": []
 }
