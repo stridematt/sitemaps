@@ -37,3 +37,7 @@ Live title and description from the harness (Dec 9): guide "Mobile Christmas Lig
 Events Today & This Weekend (Dec 12, 13)" / "... like Dauphin Way Nights in Lights".
 
 **6. Status.** Built Dec 9 2026; held in `RTT_NOINDEX` and `FLAGSHIP_HOLD` until Matt reviews it.
+
+**7. Search Console, second pass (Dec 9 2026).** The area searches Christmas Nights in Lights by name (~100 impressions at
+position 10, its event page 0.7% click rate) and Bellingrath almost never, so the guide's `landmark` is now "Christmas
+Nights in Lights Mobile" and the weekend page's `wkLandmark` "Bellingrath Christmas Lights".
