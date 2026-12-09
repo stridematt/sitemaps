@@ -322,3 +322,133 @@ console.log("9 FareHarbor and museum link tests passed");
   const other = IX.siteDietOnly(promos, "/christmas-events/some-page");
   assert.ok(other.includes("k:'book'"), "other pages unchanged");
   console.log("ok   museum pages: no Rally book promos (flip book, Bring Rally along, book cards, house promo); kids, verified, ads and pass kept"); }
+
+// Dec 8 2026 (Matt: no Rally book store links on museum pages): the footer's "Buy on Amazon" and "Get a Signed Copy"
+// buttons and the header menu's "Signed Copy" item (desktop and phone) leave every /museums/ page; the rest of the
+// footer and menu stays, and other pages keep them. Markup copied from the live site chrome on Dec 8.
+{ const TR = await import("../src/trains.js");
+  const D = JSON.parse(readFileSync(new URL("../../tools/trains/trains.json", import.meta.url), "utf8"));
+  TR.trState.data = D; TR.trState.ix = TR.trIndex(D, null); TR.trState.at = Date.now();
+  const header = `<header data-test="header" id="header" class="black header theme-col--primary"><div class="header-announcement-bar-wrapper"><a href="#page" class="header-skip-link sqs-button-element--primary">Skip to Content</a><div class="header-inner container--fluid"><div class="header-display-desktop"><div class="header-title-nav-wrapper"><div class="header-nav"><div class="header-nav-wrapper"><nav class="header-nav-list">
+    <div class="header-nav-item header-nav-item--external">
+      <a href="/train-museums" data-animation-role="header-element">Train Museums</a>
+    </div>
+    <div class="header-nav-item header-nav-item--collection">
+      <a
+        href="/blog"
+        data-animation-role="header-element"
+      >
+        Blog
+      </a>
+    </div>
+    <div class="header-nav-item header-nav-item--external">
+      <a href="/best-christmas-gifts-for-kids"  data-animation-role="header-element">Christmas Gifts For Kids</a>
+    </div>
+    <div class="header-nav-item header-nav-item--external">
+      <a href="/shop/p/author-signed-copy-rally-takes-the-train"  data-animation-role="header-element">Signed Copy</a>
+    </div>
+  </nav></div></div></div><div class="header-actions"><a class="user-accounts-text-link header-nav-item" href="#" data-animation-role="header-element"><span class="unauth">Login</span><span class="auth">Account</span></a></div></div></div>
+  <div class="header-menu header-menu--folder-list"><div class="header-menu-nav"><nav class="header-menu-nav-list"><div data-folder="root" class="header-menu-nav-folder"><div class="header-menu-nav-folder-content"><div class="header-menu-nav-wrapper">
+          <div class="container header-menu-nav-item header-menu-nav-item--external">
+            <a href="/train-museums" >Train Museums</a>
+          </div>
+          <div class="container header-menu-nav-item header-menu-nav-item--collection">
+            <a href="/blog" >
+              <div class="header-menu-nav-item-content">
+                Blog
+              </div>
+            </a>
+          </div>
+          <div class="container header-menu-nav-item header-menu-nav-item--external">
+            <a href="/best-christmas-gifts-for-kids" >Christmas Gifts For Kids</a>
+          </div>
+          <div class="container header-menu-nav-item header-menu-nav-item--external">
+            <a href="/shop/p/author-signed-copy-rally-takes-the-train" >Signed Copy</a>
+          </div>
+  </div></div></div></nav></div></div></header>`;
+  const footer = `<footer class="rtt-ft" aria-label="Site footer">
+  <div class="rtt-ft__brand">
+    <div>
+      <a class="rtt-ft__logo" href="/" aria-label="Rally Takes the Train home" data-a="a_logo"><img src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto/v1791351264/Untitled_design_2.png" alt="Rally Takes the Train" width="400" height="200" loading="lazy"></a>
+      <p class="rtt-ft__by" data-t="by">Written by <b>Kelsey Lizee Cecil</b> and illustrated by <b>Leslie Dunn</b>. For ages 0 to 8, with 5 stars on Amazon.</p>
+      <p class="rtt-ft__buy">
+        <a class="rtt-ft__btn" data-k="amazon" href="https://www.amazon.com/dp/B0BLJG8VKL" target="_blank" rel="noopener" data-ke-skip="" data-no-rbo="" data-aff-ng="kr"><span data-t="amazon">Buy on Amazon</span><span data-t="newtab" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a>
+        <a class="rtt-ft__btn rtt-ft__btn--alt" data-k="signed" href="/shop/p/author-signed-copy-rally-takes-the-train">Get a Signed Copy</a>
+      </p>
+    </div>
+    <div class="rtt-ft__aside"><p class="rtt-ft__hello"><a href="/cdn-cgi/l/email-protection#1"><span data-t="hello">Say hello</span></a></p></div>
+  </div>
+  <nav class="rtt-ft__top" aria-label="Footer" data-a="a_nav"><div class="rtt-ft__col"><h2 id="rtt-ft-book" data-t="h_book">The book</h2><ul class="rtt-ft__nav" aria-labelledby="rtt-ft-book">
+    <li><a data-k="corgi" href="/corgi-childrens-book">Corgi Children's Book</a></li>
+    <li><a data-k="shop" href="/shop">The Rally Shop</a></li>
+  </ul></div></nav>
+  <div class="rtt-ft__bottom"><p class="rtt-ft__legal"><a data-k="returns" href="/returns">Returns</a><a data-k="privacy" href="/privacy">Privacy</a></p></div>
+</footer>`;
+  const css = `<style>#header .header-nav-item--external > a[href*="author-signed-copy"]{display:inline-flex !important}</style>`;
+  const js = `<script>var href = ''; var signed = href.indexOf('/shop/p/author-signed-copy-rally-takes-the-train') > -1; var L={"amazon":"Bei Amazon kaufen","signed":"Signiertes Exemplar"};</script>`;
+  const cta = `<div class="rtt-post__cta"><img src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_200/v1791348614/Rally_Takes_The_Train.jpg" alt="Rally Takes the Train book cover: a watercolor corgi peeking from a red train" width="76" height="76" loading="lazy"><p><b>A train story for the ride home</b>Rally Takes the Train is a five-minute rhyming picture book. $16.99 on Amazon, for ages 0 to 8.</p><a class="rtt-post__btn" href="https://www.amazon.com/dp/B0BLJG8VKL" target="_blank" rel="noopener" data-ke-skip="" data-no-rbo="" data-aff-ng="kr">Buy on Amazon <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span class="rtt-sr">(opens in a new tab)</span></a></div>`;
+  const gate = `<template id="ke-gate-tpl"><div class="ke-gate" id="ke-gate" role="dialog" aria-modal="true" hidden><div class="ke-gate__card"><div id="ke-gate-ask">
+      <form class="ke-gate__opt" id="ke-gate-form" novalidate><input class="ke-gate__in" id="ke-gate-email" name="email" type="email">
+        <label class="ke-gate__vol" id="ke-gate-vol" for="ke-gate-volcb" hidden><input type="checkbox" id="ke-gate-volcb" name="volunteer" value="yes"><span><b>Interested in volunteering?</b></span></label>
+        <input class="ke-gate__in ke-gate__in--city" id="ke-gate-city" name="city" type="text"><button class="ke-gate__btn ke-gate__btn--go" type="submit" id="ke-gate-submit">Get notifications</button></form>
+      <section class="kgb-s1 ke-gate__book" id="ke-gate-book" aria-labelledby="ke-gate-bh" hidden><h3 class="ke-gate__bh" id="ke-gate-bh">Take a look inside Rally Takes the Train</h3><div class="kgb-s1__stage"><template id="kgb-pages"><figure class="kgb-pg" data-page="1" data-key="morning"><img src="https://www.rallytakesthetrain.com/s/s7jv2pvcp2jv8nz1ar0c840zb32lpa" alt="Watercolor page"></figure></template><div class="kgb-book" data-book tabindex="0"></div></div></section>
+      <div class="ke-gate__gift" id="ke-gate-gift"><h3 class="ke-gate__gh" data-k="gh">What happens in the book</h3>
+        <div class="ke-gate__stores" id="ke-gate-stores" hidden><p class="ke-gate__sk">Choose your store</p><ul class="ke-gate__sg">
+            <li><a class="ke-gate__st" data-store="kindle" href="https://www.amazon.com/Rally-Takes-Train-Kelsey-Cecil-ebook/dp/B0HN8Z34LP" target="_blank" rel="noopener" data-ke-skip="" data-no-rbo="" data-aff-ng="kr"><b>Kindle</b><small>Free with Kindle Unlimited</small><span class="rtt-sr"> (opens in a new tab)</span></a></li>
+            <li><a class="ke-gate__st ke-gate__st--top" data-store="amazon" href="https://www.amazon.com/Rally-Takes-Train-Kelsey-Lizee/dp/B0BLJG8VKL" target="_blank" rel="noopener"><b>Amazon</b><small>Paperback, fast shipping</small></a></li>
+            <li><a class="ke-gate__st" data-store="barnes-noble" href="https://www.barnesandnoble.com/w/rally-takes-the-train-kelsey-cecil/1151834534?ean=9798182928151" target="_blank" rel="noopener"><b>Barnes &amp; Noble</b><small>Paperback</small></a></li>
+            <li><a class="ke-gate__st" data-store="kobo" href="https://www.kobo.com/us/en/ebook/rally-takes-the-train" target="_blank" rel="noopener"><b>Kobo</b><small>Ebook</small></a></li>
+            <li><a class="ke-gate__st" data-store="apple-books" href="https://books.apple.com/us/book/rally-takes-the-train/id6823739522" target="_blank" rel="noopener"><b>Apple Books</b><small>Ebook for iPhone and iPad</small></a></li>
+            <li><a class="ke-gate__st" data-store="google-books" href="https://books.google.com/books/about/Rally_Takes_the_Train.html?id=y05-zwEACAAJ" target="_blank" rel="noopener"><b>Google Books</b><small>Ebook</small></a></li>
+          </ul></div>
+        <a class="ke-gate__btn ke-gate__btn--amz" id="ke-gate-amz" href="https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0BLJG8VKL&amp;Quantity.1=1" target="_blank" rel="noopener">Add Rally Takes the Train to your Amazon cart<span class="rtt-sr"> (opens in a new tab)</span></a>
+        <a class="ke-gate__btn ke-gate__btn--ghost" id="ke-gate-apple" href="#" target="_blank" rel="noopener" hidden>Get the ebook on Apple Books</a></div>
+      <section class="ke-gate__story" id="ke-gate-story"><h3 class="ke-gate__sh" id="ke-gate-sh">A book my mom dreamed up. I wrote it for her.</h3></section></div>
+    <div class="ke-gate__ok" id="ke-gate-ok" hidden><a class="ke-gate__btn ke-gate__btn--go" id="ke-gate-continue" href="#">Open the event page</a></div></div></div></template>`;
+  const body = `<div class="rtt-post rtt-mp"><section class="rtt-mp-sec" id="story"><h2>Story</h2></section>${cta}<div class="rtt-mp-verified"><h3>Museum Verified</h3></div><div class="rtt-ad"><ins class="adsbygoogle"></ins></div><nav class="rtt-nx2" id="rtt-ns">Next stop</nav></div>`;
+  const page = `<!doctype html><html><head>${css}</head><body>${header}<main id="page">${body}</main>${footer}${gate}${js}</body></html>`;
+  const store = /href="https:\/\/www\.amazon\.com\/dp\/B0BLJG8VKL"|>Get a Signed Copy<|>Signed Copy<|<p class="rtt-ft__buy">/;
+  const serve = async (path) => {
+    const res = new Response(page, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+    return (await TR.trainsLayer(new Request("https://www.rallytakesthetrain.com" + path), res, null, {})).text();
+  };
+  for (const mp of ["/museums/arkansas-and-missouri-railroad-springdale", "/museums/train-museums-pennsylvania", "/museums/wales-west-light-railway-silverhill-alabama"]) {
+    const o = await serve(mp);
+    assert.ok(!store.test(o), "no store links: " + mp);
+    assert.ok(!/<a\b[^>]*author-signed-copy/.test(o) && !/<a\b[^>]*amazon\.com/.test(o), "no store anchors left: " + mp);
+    const dom = new JSDOM(o).window.document;
+    assert.deepEqual([...dom.querySelectorAll(".header-nav-list .header-nav-item a")].map((a) => a.getAttribute("href")), ["/train-museums", "/blog", "/best-christmas-gifts-for-kids"], "desktop menu keeps every other item: " + mp);
+    assert.deepEqual([...dom.querySelectorAll(".header-menu-nav-wrapper .header-menu-nav-item a")].map((a) => a.getAttribute("href")), ["/train-museums", "/blog", "/best-christmas-gifts-for-kids"], "phone menu keeps every other item: " + mp);
+    assert.equal(dom.querySelectorAll(".header-nav-list > div").length, 3, "no empty menu item left: " + mp);
+    assert.ok(dom.querySelector(".user-accounts-text-link"), "login link kept");
+    const ft = dom.querySelector("footer.rtt-ft");
+    assert.ok(!ft.querySelector(".rtt-ft__buy") && !ft.querySelector(".rtt-ft__btn"), "footer button row gone, no gap: " + mp);
+    for (const k of ["corgi", "shop", "returns", "privacy"]) assert.ok(ft.querySelector(`a[data-k="${k}"]`), "footer link kept: " + k);
+    assert.ok(ft.querySelector(".rtt-ft__by") && ft.querySelector(".rtt-ft__logo") && ft.querySelector(".rtt-ft__hello a"), "rest of the footer brand block kept");
+    for (const kept of ['id="story"', "Museum Verified", 'class="rtt-ad"', 'class="rtt-nx2"', 'a[href*="author-signed-copy"]{display', "Signiertes Exemplar"]) assert.ok(o.includes(kept), "kept: " + kept);
+    assert.equal((o.match(/id="rtt-mu-nostore"/g) || []).length, 1, "one menu guard script");
+    assert.ok(!dom.querySelector(".rtt-post__cta") && !o.includes("A train story for the ride home"), "book box with Buy on Amazon gone from the post body: " + mp);
+    const g = dom.getElementById("ke-gate-tpl").content;
+    assert.equal(g.querySelectorAll(".ke-gate__st").length, 0, "gate store tiles gone");
+    assert.ok(!/barnesandnoble|kobo\.com|books\.apple|books\.google|amazon\.com\/Rally/.test(o), "no store links in the gate");
+    for (const id of ["ke-gate", "ke-gate-form", "ke-gate-email", "ke-gate-city", "ke-gate-volcb", "ke-gate-submit", "ke-gate-ok", "ke-gate-continue", "ke-gate-story", "ke-gate-book", "ke-gate-gift", "ke-gate-stores", "ke-gate-amz", "ke-gate-apple", "kgb-pages"]) assert.ok(g.querySelector("#" + id) || (id === "ke-gate" && g.firstElementChild.id === id), "gate element the site script uses stays: " + id);
+    const gcss = dom.getElementById("rtt-mu-nobook-gate");
+    assert.ok(gcss && gcss.parentNode === dom.head && /#ke-gate #ke-gate-book,#ke-gate #ke-gate-gift,#ke-gate #ke-gate-amz/.test(gcss.textContent) && /display:none!important/.test(gcss.textContent), "book preview, book offer and Amazon cart button never show");
+    assert.ok(!/#ke-gate-(form|ask|ok|story|vol)\b/.test(gcss.textContent), "the form, volunteer box, thank-you screen and story still show");
+    assert.equal(TR.trMuseumNoStore(o), o, "runs once: " + mp);
+  }
+  // the guard script removes a Signed Copy item that a menu swap adds after load
+  { const o = await serve("/museums/arkansas-and-missouri-railroad-springdale");
+    const w = new JSDOM(o, { runScripts: "dangerously" }).window;
+    w.document.querySelector(".header-nav-list").insertAdjacentHTML("beforeend", '<div class="header-nav-item header-nav-item--external"><a href="/shop/p/author-signed-copy-rally-takes-the-train">Signed Copy</a></div>');
+    await new Promise((r) => setTimeout(r, 20));
+    assert.ok(!w.document.querySelector('#header a[href*="author-signed-copy"]'), "swapped-in Signed Copy removed");
+    assert.equal(w.document.querySelectorAll(".header-nav-list > div").length, 3, "other items stay"); w.close(); }
+  // other pages keep all three
+  for (const op of ["/our-story", "/christmas-events-for-kids"]) {
+    const o = await serve(op);
+    assert.ok(o.includes('href="https://www.amazon.com/dp/B0BLJG8VKL"') && o.includes(">Get a Signed Copy<") && (o.match(/>Signed Copy</g) || []).length === 2 && o.includes('<p class="rtt-ft__buy">'), "kept on " + op);
+    assert.ok(!o.includes("rtt-mu-nostore") && !o.includes("rtt-mu-nobook-gate"), "no guard script or gate style on " + op);
+    assert.ok(o.includes('class="rtt-post__cta"') && (o.match(/class="ke-gate__st[ "]/g) || []).length === 6, "post book box and gate stores kept on " + op);
+  }
+  console.log("ok   museum pages: no Buy on Amazon / Get a Signed Copy in the footer, no Signed Copy in the header menu, no book box, no gate book preview or stores; other pages keep them"); }
