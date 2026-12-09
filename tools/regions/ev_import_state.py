@@ -14,8 +14,9 @@ rows.json: [{slug, city_path}] from D1 (live event pages, ended_at IS NULL). A r
 for a later pass."""
 import sys, os, re, json, html, argparse
 from collections import defaultdict, Counter
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ma'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ma')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ev_import as I
+import evparse  # Dec 9 2026: "X to Y" date ranges and rows with no year (Texas found the California import dropped 26 long-running events)
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--st', required=True); ap.add_argument('--today', required=True)
