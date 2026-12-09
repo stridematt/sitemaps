@@ -201,7 +201,7 @@ so that flag is not read. AdSense loads through the site's consent gate (`rttAdG
 
 | Event | When | Key event? |
 |---|---|---|
-| `fareharbor_paid_click` | any ticket button to FareHarbor (fare cards, sticky bar, panel) | should be: it is the page's sale |
+| `fareharbor_paid_click` | any ticket button to FareHarbor (fare cards, sticky bar, panel), site-wide | yes, since Dec 9 2026 (Matt) |
 | `train_ticket_click` | a ticket link that is not FareHarbor | yes |
 | `generate_lead` | alert or email sign-up | yes |
 | `museum_link_click` | ride page history link to the guide (`from: ride_top`) | no, a navigation measure |
@@ -210,7 +210,7 @@ so that flag is not read. AdSense loads through the site's consent gate (`rttAdG
 | `museum_section_view` | hotels, things to do or Christmas card half on screen | no |
 | `museum_partner_click` | a tap into the Stay22 map or the Viator widget | candidate |
 | `museum_video_play`, `museum_sticky_shown` | video poster tapped, sticky bar shown | no |
-Marking a key event is an account setting: ask Matt first.
+Marking a key event is an account setting: ask Matt first. GA4 admin opens under `authuser=1` in Matt's Chrome (Dec 9).
 
 **Ride pages link to the finished guide (`trHistGo` in `trains.js`).** Under the Get tickets box at the top of each
 Christmas train page: "Learn the history of <railroad>" with a one-line teaser, linking to the museum guide. It appears
@@ -325,6 +325,42 @@ Arkansas & Missouri (Dec 9) was done with exactly these steps; its post builder 
     sections at 390 and 1360, the structured data (one block, every Event with offers and its own place, zero dangling
     references), and both directions of the links (section 3c).
 
+## 9a. What the second page taught (Arkansas & Missouri, Dec 9)
+
+Read this before starting the next page; each point cost time on the A&M.
+
+1. **Start from FareHarbor's full item list, not the ride data.** The item list showed a Christmas train the site did
+   not count as the A&M's (Monett, Missouri), a date the ride data still listed but FareHarbor had dropped (Springdale,
+   December 22), a sold-out Breakfast with Santa and the first 2027 date of a day trip. None of that was on the page.
+2. **Ride data lives in three files** (`status.json`, `stories/<state>.json`, `museum_fix.json`) and the Worker reads
+   `trains.json`, which the build rewrites every 3 hours. A data fix shows on the ride pages only after that build.
+3. **A railroad that crosses a state line** (A&M: Arkansas and Missouri) needs its out-of-state rides pinned in
+   `museum_fix.json`; `build_trains.py` now keeps those.
+4. **Same-name trains** need their town everywhere a reader sees the name. The opener and the Christmas questions do it
+   now; the Event names in the structured data still read the same ("Holiday Express Pajama Train at Arkansas &
+   Missouri Railroad" twice), so add the town there next (open item).
+5. **Check every place a Christmas Event lands.** Before the fix, every train got the museum's street address. After
+   the merge, read the served structured data: one block, zero dangling references, and each Event in its own town.
+6. **Write date-bound lines so they stay true after the date.** A card for a train ending tomorrow ("the last three
+   trains of the Van Buren run") reads wrong a day later; either word it as the season's dates or revisit the page.
+7. **Publish the post from a file on the branch**, never by pasting HTML into a tool call: push `<slug>.prev.html` and
+   `<slug>.html`, fetch both from raw.githubusercontent.com in the Squarespace tab, compare SHA-256 with the stored
+   body, back up, PUT, read back. Small fixes after that are one find and replace in the tab, mirrored in the repo file.
+8. **The builder script is the record.** `tools/museum-posts/<slug>.model.py` holds every edit as a find and replace
+   that must match once; rerunning it on the old body gives the new one, and it shows the next agent what changed.
+9. **Matt merges within minutes.** Push everything, docs included, before opening the PR. A commit pushed after the
+   merge needs its own PR (check `gh api repos/stridematt/sitemaps/pulls/<N> --jq .head.sha`).
+10. **Keep a title that was set the same week** unless Search Console says it is wrong; change the H1, description and
+    opener instead.
+11. **History from an encyclopedia makes the best hook.** The railroad's own history page gave the company story
+    (1986, Burlington Northern, freight); the Encyclopedia of Arkansas gave the human one (300 men, the switchback, the
+    renamed town, the date stone brought home in 2007). Use both, cite both in Sources.
+12. **GA4 admin's `authuser` index moves** when accounts are added (it was 3, now 1). If GA4 opens on "Welcome to Google
+    Analytics" or "Missing permissions", try 0 to 4.
+
+Time on the A&M: research (FareHarbor, history, Search Console, photo) was most of it; the Worker entries, post
+edits, QA and PR followed the checklist without surprises.
+
 ## 9. Mistakes made, so they are not made again
 
 | What happened | Fix |
@@ -357,5 +393,6 @@ Arkansas & Missouri (Dec 9) was done with exactly these steps; its post builder 
   (2,026), Coopersville & Marne (1,799), Lebanon Mason Monroe (1,744).
 - Every page gets its own researched history `hook` and `histLine` (section 8, step 4) and its own `desc` (section 3a).
 - Kids section voice: decided, leave it as is (section 3).
-- GA4 key events: `fareharbor_paid_click` is not a key event yet; asked Matt (section 3c).
+- GA4: `fareharbor_paid_click` is a key event since Dec 9; `museum_partner_click` is still a candidate (section 3c).
 - Site-wide Code Injection pass (section 5).
+- Same-name trains: add the town to their Event names in the structured data (section 9a, point 4).
