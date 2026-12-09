@@ -127,6 +127,15 @@ assert.equal(opened, 1, "Log in in the footer opens Squarespace's own account pa
   // phones: the trains bar is one line ("Find a ride"). Until Dec 9 this never ran: "\s" reached the page as "s".
   assert.equal(dS.querySelector(".rh-bar__link b").textContent, "Find a ride");
   assert.match(HN_HTML, /replace\(\/\\s\+in your state\/i/);
+  // Dec 9 2026: the bar is added by Squarespace after this script ran. It is shortened before it is painted (the
+  // MutationObserver runs in the same task), not at the load timer, so the link never moves (Leadville CLS 0.025).
+  { const domL = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/our-story", pretendToBeVisual: true,
+      beforeParse(w) { sized(w); w.matchMedia = (q) => ({ matches: /max-width:799px/.test(q), addEventListener() {} }); } });
+    await new Promise((r) => setTimeout(r, 30));
+    const dL = domL.window.document; dL.getElementById("header").insertAdjacentHTML("afterbegin", bar);
+    await Promise.resolve();
+    assert.equal(dL.querySelector(".rh-bar__link b").textContent, "Find a ride", "shortened in the microtask after the bar lands");
+    assert.match(HN_HTML, /slimMO=new MutationObserver\(slim\);slimMO\.observe\(hd,\{childList:true,subtree:true\}\)/); }
   // a page with no bar at all
   const domN = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/our-story", pretendToBeVisual: true, beforeParse: sized });
   await new Promise((r) => setTimeout(r, 60));

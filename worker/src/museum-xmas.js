@@ -740,6 +740,41 @@ export const MUSEUM_XMAS = {
     histLine: "The town that voted down the L&N main line, then built its own branch and Kentucky's only dry-stone depot",
     hook: "When the Louisville & Nashville chose its route south in the 1850s, Bardstown's voters narrowly turned down the bonds to pay for it, and the main line went through Elizabethtown instead. The town soon changed its mind and built its own branch to the L&N, finished in March 1860, with a depot of dry-laid stone that the Kentucky Heritage Council lists as the only known dry-stone railroad station in the state. Freight kept the branch alive through the L&N and CSX years until R. J. Corman bought it in 1987 and, the next year, started serving meals on it. Today your family boards at that same stone depot for a meal cooked aboard 1940s dining cars, rolling past Jim Beam and over the Jackson Hollow Trestle in Bernheim Forest.",
     why: "Dec 9 2026, Search Console 90 days (28 days: 8 clicks, 1,248 impressions, position 14.7, 0.64% CTR). Museum page queries with 20+ impressions: 'bardstown dinner train schedule and prices' (152, position 8.2, 1.3% vs 3%, under), 'my old kentucky dinner train prices' (138, 5.7, 0% vs 7%, under), 'old kentucky dinner train' (130, 33.0), 'bardstown dinner train' (129, 34.5), 'train ride louisville' (90, 42.9), 'train ride kentucky' (43, 41.7), 'bardstown train ride schedule and prices' (28, 7.8, 0% vs 3%, under), 'train tours kentucky' (27, 57.9), 'ky dinner train promo code' (22, 9.3, 0% vs 3%, under; the FAQ answers it), 'bardstown christmas train' (21, 10.0, 0%; the ride page ranks 5.2 for it). Under 20: 'kydinnertrain' (19, 7.8), 'my old kentucky dinner train' (15, 17.6), 'bardstown ky christmas train' (15, 10.2). The North Pole Express page (28 days: 13 clicks, 773 impressions) owns 'polar express bardstown' (41, 7.1) and 'bardstown polar express' (33, 8.6). Recheck the two prices and schedule searches 28 days after this ships." },
+  "/museums/napa-valley-wine-train-california": {
+    rides: ["ca-napa"],
+    names: { "ca-napa": "the Santa Train" },
+    // Dec 9 2026 (to the Colebrookdale standard, a full conversion of the old layout). The Wine Train books on its own
+    // site and on Viator, not on FareHarbor: the guide's trips book through Rally's Viator partner links and the Santa
+    // Train through the ride page, so this page has no Book instantly button. Search Console, 90 days: this page shows
+    // only for the railroad's own name and its price searches, all far down the results: 'wine train' 71 impressions at
+    // 80.4, 'napa valley wine train' 44 at 56.4, 'napa valley train' 43 at 70.7, 'napa valley wine train tickets' 35 at
+    // 59.6, 'napa valley wine train cost' 33 at 56.9, 'wine train napa' 33 at 65.2, 'napa valley wine train prices' 32 at
+    // 58.8, 'napa wine train' 19 at 55.2, 'napa train' 19 at 59.7; no clicks on any of them. Below position 15 the CTR line
+    // does not apply: this is a ranking problem, so the title leads with the searched name, Tickets and Prices (tickets,
+    // cost and prices are 100 of the page's 516 impressions) and Schedule, and the page now has the fares, times and
+    // cars those searches want. The ride page owns every Christmas and Santa search ('napa christmas train' 93 at 8.4,
+    // 'santa train napa' 38 at 6.7, 'napa santa train' 33 at 6.2, 'napa santa train 2026' 20 at 3.4, 'santa train jolly
+    // journeys' 19 at 4.7, 'napa valley christmas train' 19 at 8.2), so the title and description name no Christmas train.
+    titles: ["Napa Valley Wine Train Tickets {year}: Prices and Schedule", "Napa Valley Wine Train Tickets {year}: Prices"],
+    h1: "Napa Valley Wine Train Tickets, Prices and Schedule: Lunch, Dinner, Vista Dome and Christmas Trains ({year})",
+    desc: "Napa Valley Wine Train tickets for {year}: what each lunch, dinner, Vista Dome and Christmas journey costs, when it leaves Napa, its cars and its history.",
+    lead: "Christmas on the Napa Valley Wine Train: the Santa Train's evening and afternoon journeys from the McKinstry Street station in Napa, with Santa, cocoa and cookies or a family dinner.",
+    // facts: winetrain.com Preserving Napa's Rail Line (Samuel Brannan, California's first millionaire, bought 2,000 acres
+    // in north Napa in 1861 and named it Calistoga; finished the line in 1864 to carry patrons from the San Francisco Bay
+    // ferry boats in Vallejo to his Calistoga resort; Southern Pacific bought it in 1885; passenger service ended in the
+    // 1930s; Dr. Alvin Lee Block founded Napa Valley Wine Train Inc.; in 1987 Vincent DeDomenico bought most of its shares
+    // and became president and CEO; the first passenger voyage on September 16, 1989; Noble House bought the Wine Train
+    // at the start of 2016), its FAQ (Brannan "one of California's earliest millionaires"; first guests September 1989),
+    // its Railcar Spotlight: Car 1100 (built 1917 by Pullman for the Northern Pacific; one of the four cars on the first
+    // journey) and the California Supreme Court, Napa Valley Wine Train, Inc. v. Public Utilities Com. (1990) 50 Cal.3d
+    // 370, filed March 19, 1990 (SP applied to abandon the Rocktram to Krug line in 1985; ownership passed in April 1987;
+    // freight restarted January 10, 1988 with two carloads of furniture from Utah and Illinois for a vintner; the real
+    // parties were the Cities of Napa and St. Helena, the Town of Yountville, the County of Napa and the Napa Valley
+    // Vintners Association; the PUC's order to wait for an environmental review was annulled, Panelli, Lucas, Eagleson
+    // and Kennard in the majority, Mosk, Kaufman and Broussard dissenting). Read December 9, 2026.
+    histLine: "Built in 1864 for a gold rush millionaire's hot springs resort, and saved from abandonment in 1987",
+    hook: "Sam Brannan, the gold rush merchant who became one of California's first millionaires, finished this line in 1864 so visitors stepping off the San Francisco Bay ferries at Vallejo could ride up the valley to his hot springs resort, which he had named Calistoga. Southern Pacific ended passenger trains here in the 1930s, and when it moved to abandon the line in 1985, a new company bought it instead and restarted service on January 10, 1988 with two carloads of furniture for a Napa vintner. The Wine Train's first riders boarded on September 16, 1989, in four cars that included car 1100, a 1917 Pullman built for the Northern Pacific, and the next March the California Supreme Court ruled 4 to 3 against the valley's cities and vintners, who had wanted an environmental review first. Today your family rides the same 36-mile round trip from downtown Napa to St. Helena.",
+    why: "Dec 9 2026, Search Console (page filter on this exact URL): 90 days 3 clicks from 516 impressions at position 50.2; 28 days 1 click from 200 at 50.6. Every query with 20 or more impressions sits below position 50 ('wine train' 71 at 80.4, 'napa valley wine train' 44 at 56.4, 'napa valley train' 43 at 70.7, 'napa valley wine train tickets' 35 at 59.6, 'napa valley wine train cost' 33 at 56.9, 'wine train napa' 33 at 65.2, 'napa valley wine train prices' 32 at 58.8), so none is measured against the CTR line; the old title 'Napa Valley Wine Train: Tickets, Prices, Schedule and Menu' already named them, but the page had no fares or times to back it; the new title keeps the searched name, Tickets, Prices and Schedule and adds the year, and the page now carries each trip's starting price, departure times and cars. The Santa Train ride page owns the Christmas searches: 13 clicks from 926 impressions at 8.7 in 90 days ('napa christmas train' 93 at 8.4, 'santa train napa' 38 at 6.7, 'napa santa train' 33 at 6.2). Recheck 'napa valley wine train tickets' and 'napa valley wine train cost' 28 days after this ships." },
   "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
     rides: ["pa-newfreedom"],
     // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days: this page owns the town's
