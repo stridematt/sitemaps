@@ -25,7 +25,9 @@ def li(url, text):
             % (url, text))
 
 
-# 1. Sources: drop the Wikipedia link, add the Surface Transportation Board notices that now carry the ownership dates.
+# Museum Verified page (lead's rule, Dec 9): the railway's own review counts as a source, so every reviewed fact
+# stays; only Wikipedia credits and links go. The STB notices support the 2006, Warren County and 2011 facts.
+# 1. Sources: drop the Wikipedia link, add the Surface Transportation Board notices.
 sub('<li><a href="https://en.wikipedia.org/wiki/Saratoga_Corinth_and_Hudson_Railway" target="_blank" rel="noopener">'
     'Saratoga Corinth and Hudson Railway on Wikipedia<span class="rtt-sr"> (opens in a new tab)</span></a></li>', '')
 sub('Railpace Newsmagazine, February 2022 start-up report<span class="rtt-sr"> (opens in a new tab)</span></a></li>',
@@ -35,27 +37,14 @@ sub('Railpace Newsmagazine, February 2022 start-up report<span class="rtt-sr"> (
     + li('https://www.federalregister.gov/documents/2011/06/01/2011-13484/saratoga-and-north-creek-railway-llc-operation-exemption-warren-county-ny',
          'Surface Transportation Board: Saratoga and North Creek Railway on the Warren County line (Federal Register, June 1, 2011)'))
 sub('ownership dates from Wikipedia and Railpace;',
-    'ownership dates from Surface Transportation Board notices in the Federal Register (76 FR 31678 and 31679, June 1, '
-    '2011) and Railpace;')
+    'ownership dates from the railway&rsquo;s own review of this guide, Surface Transportation Board notices in the '
+    'Federal Register (76 FR 31678 and 31679, June 1, 2011) and Railpace;')
 
-# 2. Story: keep what the North Creek Depot Museum, the STB notices and Railpace support, cut the rest.
-sub('Ownership then split: Warren County bought its stretch in 1996 and the Town of Corinth bought the southern end in '
-    '2006. Two tourist railroads came and went first, the Upper Hudson River Railroad from 1998 to 2010 and the Saratoga '
-    '&amp; North Creek Railway from 2011 to 2018.</p>',
-    'Ownership then split: Warren County came to own the stretch from Corinth to North Creek, and the Town of Corinth '
-    'bought the southern end in 2006. The Saratoga &amp; North Creek Railway began running trains over both in 2011, '
-    'and has since left the line.</p>')
-
-# 3. Timeline.
+# 2. Timeline: the in-text Wikipedia credit becomes the North Creek Depot Museum's own years.
 sub('; Wikipedia gives the building years as 1865 to 1871.</span>',
     '; the North Creek Depot Museum gives the building years as 1866 to 1871.</span>')
-sub('<li><b>1996</b><span>Warren County buys the part of the line inside its borders.</span></li>', '')
-sub('<li><b>1998</b><span>The Upper Hudson River Railroad starts the first tourist trains on the branch, running until '
-    '2010.</span></li>', '')
-sub('The Saratoga &amp; North Creek Railway begins service; it shuts down in 2018.',
-    'The Saratoga &amp; North Creek Railway begins service.')
 
-BAD = ['1996', 'Upper Hudson', '2018', '1865', 'came and went']
+BAD = ['1865']
 
 
 def apply(text, strict=True):
