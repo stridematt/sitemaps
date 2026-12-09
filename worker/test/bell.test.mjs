@@ -12,8 +12,9 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 {
   assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
   new Function(BELL_JS);
-  // Dec 9 2026: 39,000 to 40,000 for the anchor ad watch (lift follows the ad the moment it moves; about 400 bytes compressed)
-  assert.ok(BELL_JS.length < 40000, "the bell stays small: " + BELL_JS.length);
+  // Dec 9 2026: 39,000 to 40,000 for the anchor ad watch (lift follows the ad the moment it moves; about 400 bytes compressed),
+  // then to 41,000 for the slim card on phones (a card that opens by itself is one line; about 300 bytes compressed)
+  assert.ok(BELL_JS.length < 41000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");
@@ -722,6 +723,8 @@ const push = (perm, answer) => (w) => {
   await wait(1500);
   assert.ok(t.q(".rtb.open") && t.q(".rtn").getAttribute("data-state") === "ask", "the card opens by itself");
   assert.ok(t.q(".rtn").classList.contains("mini"), "marked short for phones");
+  assert.equal(t.q("a.rtn-w").getAttribute("data-s"), "Watch", "the slim card's button says Watch");
+  assert.equal(t.q("a.rtn-w").getAttribute("aria-label"), "Watch Christmas Live", "and keeps its full name for screen readers");
   assert.match(BELL_JS, /max-width:759px\)\{[^@]*\.rtn\.mini \.rtn-v,\.rtn\.mini \.rtn-d,\.rtn\.mini \.rtn-t[^{]*\{display:none\}/, "on a phone it is the title and the buttons only");
   assert.ok(+t.w.localStorage.getItem("rtl-bell-t") > 0 && t.events.includes("live_push_invite_view:ask"));
   assert.equal(t.q(".rtb-n").textContent, "1", "opened by itself: still unread");
