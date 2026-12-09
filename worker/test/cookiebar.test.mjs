@@ -46,5 +46,5 @@ test('pages without the banner are left alone; a changed banner keeps its words 
 test('the Worker runs it on every page it serves (siteDietOnly)', () => {
   const src = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
   assert.match(src, /import \{ cookieSlim \} from "\.\/cookiebar\.js";/);
-  assert.match(src, /function siteDietOnly\(html, p\) \{\n  const mu = MUSEUM_PATH_RE\.test\(p\);\n  return cookieSlim\(noAdTips\(html\)\)/);
+  assert.match(src, /function siteDietOnly\(html, p\) \{\n  const mu = MUSEUM_PATH_RE\.test\(p\);\n  return cookieSlim\(noSticky\(noAdTips\(html\)\)\)/);
 });
