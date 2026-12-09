@@ -2497,6 +2497,25 @@ var MUSEUM_HERO = {
       { key: "lmm-deluxe", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/CEE52v30TKShyCfN0KGz", alt: "Riders in tall cushioned seats inside a vintage long distance coach, green fields in the windows", cap: "Inside a Deluxe coach" },
     ],
   },
+  // Dec 9 2026 (museum agent 1): Santa waving from one of R. J. Corman's 50th anniversary locomotives at the Bardstown
+  // depot, from the railroad's Santa Streamliner FareHarbor listing (the 21:9 band at 50% 58% keeps Santa head to
+  // boots and the R. J. Corman name); Santa with a cookie at a dining table is already in the post's Christmas section
+  "/museums/my-old-kentucky-dinner-train-bardstown": {
+    variant: "band",
+    credit: { name: "My Old Kentucky Dinner Train", url: "https://www.kydinnertrain.com/" },
+    photos: [
+      { key: "kydt-santa-engine", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/eF73zJxjQe26UPFyTKkg",
+        alt: "Santa waving from the walkway of a red and silver R. J. Corman 50th anniversary diesel locomotive at the Bardstown depot", cap: "Santa on an R. J. Corman locomotive in Bardstown" },
+    ],
+    more: [
+      { key: "kydt-santa-aisle", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/00WqlGkUSfGXw9YayACo",
+        alt: "Santa with his arms spread wide in the aisle of a 1940s dining car, tables set with black cloths and red napkins", cap: "Santa in a dining car aisle" },
+      { key: "kydt-cocoa", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/Jw0fXdJBRwCjRpu5qGkb",
+        alt: "Santa sipping hot chocolate beside a laughing boy in a blue robe at a dining car table", cap: "Hot chocolate with Santa on the Santa Streamliner" },
+      { key: "kydt-diner", w: 1434, h: 956, src: "https://cdn.filestackcontent.com/cN0MbgAQQzidMpadfmLs",
+        alt: "Aisle of a vintage 1940s dining car with dark wood paneling, brass lamps, red curtains and tables of four set with linens and glassware", cap: "A dining car set for supper" },
+    ],
+  },
   "/museums/minnesota-transportation-museum-st-paul": {
     variant: "band",
     credit: { name: "Minnesota Transportation Museum", url: "https://trainride.org/" },

@@ -3338,9 +3338,9 @@
   "price": "$89 adults, $69 children, meal included; private table $158 a person",
   "price_low": 69.0,
   "price_high": 158.0,
-  "tickets": "Sold out: every North Pole Express departure is full; join the waitlist on the booking calendar (checked December 8, 2026)",
+  "tickets": "Sold out: every remaining North Pole Express departure (December 13, 19, 20 and 23) is full; join the waitlist on the booking calendar (checked December 9, 2026). December 19 has only the 11:00 am train on FareHarbor",
   "source": "https://fareharbor.com/embeds/book/kydinnertrain/items/351825/calendar/",
-  "checked": "2026-12-08"
+  "checked": "2026-12-09"
  },
  "or-lebanon": {
   "status": "update",
