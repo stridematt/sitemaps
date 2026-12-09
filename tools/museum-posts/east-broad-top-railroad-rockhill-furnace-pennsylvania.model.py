@@ -109,6 +109,12 @@ for pk in (358097, 772496):
 # the breadcrumb's current page (axe 3.9 to 1, as on the other upgraded pages)
 rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}</style><nav class="rtt-mp-crumb"')
 
+# accessibility (qa.mjs on the published page, Dec 9): the departure board's "none" cells (2.4 to 2.6 to 1) and struck
+# sold-out time (3.56 to 1) take the mute ink; the board scrolls sideways on phones, so it is a labeled, focusable region
+rep('.amx-tbl--times .ebx-none{color:#a99f96;font-weight:600}',
+    '.amx-tbl--times .ebx-none{color:#a99f96;font-weight:600}\n.rtt-post.rtt-post .amx-tbl--times .ebx-none,.rtt-post.rtt-post .amx-tbl--times td.amx-tm s{color:#5f554f!important}')
+rep('<div class="amx-tbl amx-tbl--times">', '<div class="amx-tbl amx-tbl--times" tabindex="0" role="region" aria-label="Christmas in Coal Country departures by day">')
+
 # voice scan (the kids section keeps its own voice and is left out)
 def vis(x):
     x = re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', x)
