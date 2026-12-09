@@ -50,6 +50,13 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   - The daily calendar reminder (Google Calendar, or an .ics file for Apple Calendar and Outlook; the same reminder
     the globe page offers) is one press away in those three states, behind "Calendar reminder instead". It is never
     the first thing on the card.
+- **The card says what Christmas Live is and links to it** (Matt, Dec 8: "make this notification more descriptive of
+  what christmas live is and link to it so it drives them to the page"). Title: "Watch Christmas happen in real time
+  on Christmas Live" (linked). Under it: "Videos from Christmas events in more than 900 cities around the world. See
+  what an event is like before you go." A "Watch now" button links to the globe page on every card except on the globe
+  page itself. Matt's draft said 4,000 cities; on Dec 8 `rally-social` `/api/globe` had videos from 922 cities in 54
+  countries (about 3,800 videos; 4,000 is close to the events hub's city count), so the card says "more than 900".
+  It is a fixed floor in `bell.js`: raise it when the globe passes the next round number.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither

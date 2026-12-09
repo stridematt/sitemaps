@@ -84,13 +84,14 @@
     + ".rtn-i svg{width:29px;height:33px;margin-top:-4px;overflow:visible}"
     + ".rtn b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.25;color:#fff}"
     + ".rtn b a{color:" + GOLD + "!important;text-decoration:none!important;font-style:italic}"
-    + ".rtn-t{display:block;margin:4px 0 10px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.86)}"
+    + ".rtn-t{display:block;margin:6px 0 10px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.86)}"
     + ".rtn-b{display:flex;flex-wrap:wrap;gap:8px}"
     + ".rtn button{margin:0;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}"
     + ".rtn-y{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:" + GOLD + ";color:" + NAVY + ";font-weight:900;font-size:14px}"
     + ".rtn-y:disabled{opacity:.6;cursor:default}"
     + ".rtn-n{min-height:44px;padding:0 10px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:700;font-size:13.5px;text-align:left;text-decoration:underline}"
-    + "a.rtn-c{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff!important;font-weight:800;font-size:13.5px;text-decoration:none!important}"
+    + ".rtn-d{display:block;margin:5px 0 0;font-size:13.5px;line-height:1.45;color:#fff}"
+    + "a.rtn-c,a.rtn-w{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff!important;font-weight:800;font-size:13.5px;text-decoration:none!important}"
     + ".rtn-x{position:absolute;top:0;right:0;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:20px;line-height:44px}"
     + "@media (max-width:759px){.rtb{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.rtn{max-width:calc(100vw - 20px)}}"
     // phones and tablets (Matt, Dec 8: "it pulses and looks like it is shaking on mobile so they want to click it"): a bigger
@@ -155,7 +156,7 @@
       text = "Save a reminder in your calendar. It comes every day at 6:00 pm until Christmas Day.";
       btns = cal();
     } else if (s === "ask") {
-      text = "One a day, when new Christmas videos arrive from around the world." + (Notification.permission === "granted" ? "" : " Your browser will ask you to allow it.");
+      text = "Get one notification a day through Dec 25, when new videos arrive." + (Notification.permission === "granted" ? "" : " Your browser will ask you to allow it.");
       btns = on;
     } else if (s === "blocked") {
       text = "Your browser is blocking notifications from this site. To allow them, " + unblock() + ". Then press Turn on notifications.";
@@ -165,8 +166,16 @@
         : "This browser cannot show notifications from websites. Open this page in Chrome, Edge, Firefox or Safari to turn them on.";
       btns = alt;
     }
+    // What Christmas Live is, and a way to it, on every card (Matt, Dec 8: "make this notification more descriptive of what
+    // christmas live is and link to it so it drives them to the page"). "More than 900 cities" is a floor: on Dec 8 the
+    // globe had videos from 922 cities in 54 countries (rally-social /api/globe), and it grows every day.
+    var go = LIVE + "?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live", onLive = !location.pathname.indexOf(LIVE);
     card.setAttribute("data-state", calendar ? "calendar" : s);
-    card.innerHTML = '<span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><b>Get notifications to watch <a href="' + LIVE + '?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live">Christmas Live</a> through Dec 25</b><span class="rtn-t" aria-live="polite">' + text + '</span><div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div></div><button type="button" class="rtn-x" aria-label="Close">&times;</button>';
+    card.innerHTML = '<span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><b>Watch Christmas happen in real time on <a href="' + go + '">Christmas Live</a></b>'
+      + (calendar ? "" : '<span class="rtn-d">Videos from Christmas events in more than 900 cities around the world. See what an event is like before you go.</span>')
+      + '<span class="rtn-t" aria-live="polite">' + text + '</span><div class="rtn-b">' + btns
+      + (calendar || onLive ? "" : '<a class="rtn-w" href="' + go + '">Watch now</a>')
+      + '<button type="button" class="rtn-n">No thanks</button></div></div><button type="button" class="rtn-x" aria-label="Close">&times;</button>';
   }
   // while the card says "blocked": the moment the visitor allows notifications in the browser, carry on without another press
   function watch() {
@@ -242,7 +251,7 @@
       setTimeout(leave, 6e3);
       return;
     }
-    if (t.closest("b a")) return ev("live_push_invite_globe_click");
+    if ((c = t.closest("b a,a.rtn-w"))) return ev("live_push_invite_globe_click", { link: c.className ? "watch_now" : "title" });
     turnOn(t.closest(".rtn-y"));
   }
 
