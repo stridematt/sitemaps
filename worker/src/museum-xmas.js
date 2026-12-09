@@ -327,10 +327,31 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days: museum page 2 clicks from 1,388 impressions at position 26.4; no query had 20 impressions (all under the CTR table's floor), so nothing to measure against its line. Listed: 'east broad top railroad schedule' (1, 54), 'east broad top railroad christmas' (1, 49), 'east broad top railroad and coal company upcoming events' (1, 20), 'east broad top 10' (3, 92). Ride page (Christmas in Coal Country) 158 impressions at 7.4, no clicks. Last 28 days: museum 1 click from 672 impressions (34.7); ride page 0 from 144 (7.1). Recheck the railroad's name and 'east broad top railroad tickets' 28 days after this ships." },
   "/museums/everett-railroad-hollidaysburg-pennsylvania": {
     rides: ["pa-hollidaysburg"],
-    titles: ["Everett Railroad {year}: Santa Express from Hollidaysburg", "Everett Railroad Santa Express {year}"],
-    h1: "Everett Railroad: Santa Express ({year})",
+    // Dec 9 2026 (batch 8, museum agent E; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
+    // Console, 90 days: the museum page's one search with 20 or more impressions is the railroad's name, 'everett
+    // railroad' (21 at 7.9, no click, under its 3% line); then the town's train ride searches ('hollidaysburg train' 9
+    // at 8.9, 'hollidaysburg train ride' 7 at 8.1, 'train rides altoona pa' 7 at 8.0, 'everett train ride' 6 at 8.8,
+    // 'hollidaysburg train ride schedule' 5 at 10, 'the everett railroad company tickets' 5 at 9.6). Every Santa Express
+    // search goes to the ride page ('everett railroad santa express' 94 at 8.1). The old title and H1 named the Santa
+    // Express, the ride page's train, so they now lead with the railroad's name and Tickets, then Hollidaysburg Train
+    // Rides; the H1 and description cover every kind of train and no train's name.
+    titles: ["Everett Railroad Tickets {year}: Hollidaysburg Train Rides", "Hollidaysburg Train Rides {year}: Everett Railroad Tickets"],
+    h1: "Everett Railroad Tickets and Schedule: Christmas, Steam and Fall Foliage Train Rides from Hollidaysburg ({year})",
+    desc: "Everett Railroad tickets for {year}: every Christmas, steam, summer and fall foliage train from Hollidaysburg near Altoona, with dates, cars and live prices.",
     lead: "The Everett Railroad's Santa Express: a one-hour steam train round trip from Hollidaysburg, near Altoona, with Santa, cocoa and cookies.",
-    why: "No Search Console data yet for this page; the title names the railroad, the ride and the town." },
+    // facts: everettrailroad.com History and Equipment pages (read December 9, 2026): the Huntingdon & Broad Top
+    // Mountain Railroad abandoned operations in March 1954 after 102 years, and No. 38, its last operable engine, was used
+    // by the scrap contractor to dismantle the line; in April 1954 the new Everett Railroad Company bought four miles in
+    // and around the borough of Everett, and its archives show it meant to buy No. 38 but chose a diesel; dormant since
+    // 1982; in 1983 Alan Maples, 21, of Bethesda, Maryland, bought it with the money his parents had saved for his college
+    // education; freight again from August 1984; 23 miles today; No. 38 bought at the Knox & Kane auction in fall 2008;
+    // No. 11 (Alco, 1920, one of 54 engines built for Cuba's sugar cane fields and left unsold) back in service in fall
+    // 2015. ExplorePAHistory.com, Corning and Blossburg Railroad [Bituminous Coal] marker: the Huntingdon and Broad Top
+    // was completed through the western Broad Top coal field in 1856, connecting with the Pennsylvania Railroad at
+    // Huntingdon.
+    histLine: "The short line a 21-year-old bought with his college fund in 1983, and the 1920 steam engine built for Cuba that pulls it",
+    hook: "In March 1954 the Huntingdon & Broad Top Mountain Railroad, which had hauled Broad Top coal for 102 years, shut down, and its last working steam engine, No. 38, was put to work helping the scrap crew pull up the line. That April a brand new company bought four miles of it around the borough of Everett and kept serving the town; its papers show it nearly bought No. 38 too. By 1982 the little Everett Railroad had gone dormant. In 1983 Alan Maples, a 21-year-old from Bethesda, Maryland, who had grown up building model railroads, bought it with the money his parents had saved for his college education, and he grew it into 23 miles of working freight line around Hollidaysburg. In 2008 he bought No. 38 at auction, and since 2015 your family has been able to ride from Hollidaysburg behind No. 11, a 1920 steam engine built for Cuba's sugar cane fields and sold instead to a Rhode Island short line.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'everett railroad' (21 impressions, position 7.9, 0% against a 3% line), under its line. Smaller, no clicks: 'hollidaysburg train' (9, 8.9), 'hollidaysburg train ride' (7, 8.1), 'train rides altoona pa' (7, 8.0), 'everett train ride' (6, 8.8), '244 pullman drive hollidaysburg pa' (6, 10.5, plus 4 more for the full address), 'hollidaysburg train ride schedule' (5, 10), 'the everett railroad company tickets' (5, 9.6). Page total 0 clicks from 484 impressions (8.1). Ride page /christmas-train-rides/pennsylvania/santa-express-hollidaysburg: 'everett railroad santa express' (94, 8.1, 0%, under its 3% line), 'santa express everett railroad' (23, 8.2, 0%), 'santa train rides near me' (20, 5.8, 0%), 'hollidaysburg christmas train' (18, 4.3, 0%), 'santa express hollidaysburg pa' (13, 4.5, 0%), 'hollidaysburg santa train' (12, 5.7, 0%), all in the last 7 days. Last 28 days: museum 0 clicks from 180 impressions (8.4); ride page 7 from 713 (7.0). Old title 'Everett Railroad {year}: Santa Express from Hollidaysburg'. Recheck 'everett railroad' and the Hollidaysburg train ride searches 28 days after this ships." },
   "/museums/florida-railroad-museum-parrish": {
     rides: ["fl-parrish"],
     names: { "fl-parrish": "the North Pole Express" },
