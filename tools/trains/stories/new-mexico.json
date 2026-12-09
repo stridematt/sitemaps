@@ -101,18 +101,18 @@
   "lightframe": true
  },
  "nm-lamy": {
-  "lede": "Pablo's Holiday Express is Sky Railway's hour-long holiday train from the Lamy Depot, 152 Old Lamy Trail, Lamy. It starts with hot cocoa and story time with Mrs. Claus, who tells how Santa and Pablito the dragon saved Christmas in New Mexico and gives each child a bell, then a ride across the desert with live music and sing-alongs, and photos with Santa back at the depot. Adults are $64 and children 3 to 12 are $34. It runs December 5, 6, 12, 13 and 17 to 24, and every date was bookable when this page was checked.",
+  "lede": "Pablo's Holiday Express is Sky Railway's hour-long holiday train from the Lamy Depot, 152 Old Lamy Trail, Lamy. It starts with hot cocoa and story time with Mrs. Claus, who tells how Santa and Pablito the dragon saved Christmas in New Mexico and gives each child a bell, then a ride across the desert with live music and sing-alongs, and photos with Santa back at the depot. Adults are $64 and children 3 to 12 are $34 through December 19, then $74 and $44. It runs December 12, 13 and every day from December 17 to 24; on December 9 the December 12 trains were full except 10:15 am, December 13 was sold out, and every day from December 17 to Christmas Eve had seats.",
   "sections": [
    {
     "h": "Times",
     "p": [
-     "Story time is 30 minutes before each train: 9:45 am for the 10:15 am departure, 11:30 for noon, 2:00 for 2:30, 3:45 for 4:15 and 5:30 for the 6:00 pm train. Sky Railway asks you to arrive 30 minutes early so you do not miss Mrs. Claus."
+     "Story time is 30 minutes before each train: 9:45 am for the 10:15 am departure, 11:30 for noon, 2:00 for 2:30, 3:45 for 4:15 and 5:30 for the 6:00 pm train. The booking page asks you to arrive 40 minutes before your train so you do not miss Mrs. Claus, and the train leaves on time."
     ]
    },
    {
     "h": "Prices",
     "p": [
-     "Adults are $64 and children 3 to 12 are $34. A lap child 2 and under rides free with an adult ticket. New Mexico residents pay $59 and $29 with photo ID at check-in. The booking calendar showed higher starting prices on December 20 to 24 than on earlier dates, so compare dates before you buy."
+     "Adults are $64 and children 3 to 12 are $34 from December 12 to 19; from December 20 to 24 they are $74 and $44. A lap child 2 and under rides free with an adult ticket. New Mexico residents pay $5 less with photo ID at check-in: $59 and $29, then $69 and $39."
     ]
    },
    {
@@ -124,18 +124,18 @@
    {
     "h": "Other New Mexico choice",
     "p": [
-     "In Chama, the Cumbres and Toltec Scenic Railroad's Santa's Holiday Express runs on December 5 and 6 only, with Santa on board, hot chocolate and candy canes, coach $25 for adults and $15 for children. It is a much cheaper ride, but this year it stays in the Chama rail yard rather than running to Dalton."
+     "The Cumbres and Toltec Scenic Railroad's Santa trains ran in Chama on December 5 and 6 this year; its Santa's Holiday Express from Antonito, Colorado, just over the state line, runs December 12 and 13."
     ]
    }
   ],
   "qa": [
    [
     "When is Pablo's Holiday Express in 2026?",
-    "December 5, 6, 12, 13 and 17 to 24, with trains at 10:15 am, noon, 2:30, 4:15 and 6:00 pm from the Lamy Depot."
+    "December 12, 13 and 17 to 24, with trains at 10:15 am, noon, 2:30, 4:15 and 6:00 pm from the Lamy Depot. December 5 and 6 have already run."
    ],
    [
     "How much is Pablo's Holiday Express?",
-    "$64 for adults and $34 for children 3 to 12. New Mexico residents pay $59 and $29. Lap children 2 and under are free."
+    "$64 for adults and $34 for children 3 to 12 through December 19, then $74 and $44 from December 20 to 24. New Mexico residents pay $5 less. Lap children 2 and under are free."
    ],
    [
     "How long is Pablo's Holiday Express?",
@@ -154,9 +154,10 @@
   "sources": [
    "https://www.skyrailway.com/train-rides/pablos-holiday-express/",
    "https://fareharbor.com/embeds/book/skyrailway/items/300218/?full-items=yes&ref=https%3A%2F%2Fwww.skyrailway.com",
+   "https://www.skyrailway.com/locations/",
    "https://cumbrestoltec.com/unique-rail-experiences/chama-holiday-express/"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-09",
   "book": "https://fareharbor.com/embeds/book/skyrailway/items/300218/?full-items=yes&ref=https%3A%2F%2Fwww.skyrailway.com",
   "lightframe": true
  }
