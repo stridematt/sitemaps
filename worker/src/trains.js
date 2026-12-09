@@ -1,5 +1,5 @@
 import { FHDN_RIDES, fhdnLink } from "./fhdn.js";
-import { trSheet } from "./trainsheet.js";
+import { trSheet, trSheetHero } from "./trainsheet.js";
 import { MUSEUM_XMAS } from "./museum-xmas.js";
 import { getGlobe, liveFor } from "./livelink.js";
 import { XN_Z3 } from "./hubsearch.js";
@@ -3949,7 +3949,12 @@ function trGuideTop(html, st, list, day) {
   const wk = c.weekend, live = `<a class="rtt-gh__live" href="${TR_LIVE_PATH}"><span class="rtt-gh__dot" aria-hidden="true"></span><span><b>Live on Christmas Eve:</b> watch Rally's train go around the world</span></a>`;
   const hero = `<div class="blog-item-top-wrapper rtt-gh">${bc}<p class="rtt-gh__eb">Updated ${trEsc(trDateLong(ck).replace(/^[A-Za-z]+, /, ""))}, ${TR_YEAR} · ${trPlural(c.trains, "Christmas train")}${wk ? ` · ${wk} this weekend` : ""}</p><div class="blog-item-title"><h1${h[1]}>${title}</h1></div>${live}${TR_NIGHT_SCENE}</div>`;
   out = out.slice(0, blk[0]) + hero + out.slice(blk[1]);
-  return out.replace("</head>", TR_GH_CSS + "</head>");
+  out = out.replace("</head>", TR_GH_CSS + "</head>");
+  // Dec 9 2026 (Matt: "this search functionality in the hero section of every state page so they can just search, click
+  // train and book. prioritize instant book and fareharbor"): the train search, partner rides first (trainsheet.js)
+  try { const all = st === "By state", open = list.filter((t) => !t.sold_out && trDayState(t, trLocal(t.tz).day) !== "ended");
+    out = trSheetHero(out, { st: all ? "" : list[0].st, sn: all ? "" : sn, nbk: open.filter((t) => trBk(t)).length, nwk: wk }); } catch (e) { console.log("guide search", e && e.message); }
+  return out;
 }
 
 /* ---------- the ticket gate: the event pages' "Next stop" gate, about Christmas train alerts (Dec 2 2026, Matt) ---------- */
@@ -6309,6 +6314,26 @@ function trHubFaqHtml(qa) {
 var trPlain = (h) => String(h).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&rsquo;/g, "’").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 // the search's ride list (#xm-data): every ride links to its own page, no railroad links, and rides missing from the
 // Squarespace copy are added from the data (search and map then cover every ride)
+// Dec 9 2026: every ride the search sheet can offer, for the state guides' hero search (trainsheet.js, trSheetHero).
+// Rows: name, town, state, lat, lng, start, end, when, lowest price, tags, railroad, page, next departures, today's
+// status, price label, booking link (only for rides with seats through Rally's FareHarbor link), ride id. Sold-out,
+// finished, postponed and cancelled rides are left out, so the sheet never offers a dead end.
+export function trSheetData(T) {
+  const day = trLocal("-05:00").day, wk = trWeekend(day), r = [], seen = new Set(), g = {}, s = {};
+  for (const t0 of T.uniq) {
+    const t = t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0;
+    if (seen.has(t.id) || t.lat == null || t.sold_out || t.status === "cancelled" || t.status === "postponed") continue;
+    const d = trLocal(t.tz).day, ds = trDayState(t, d); if (ds === "ended") continue;
+    seen.add(t.id);
+    const tags = [t.santa && "santa", (t.free || (t.price_low != null && t.price_low <= 30)) && "u30", t.minutes && t.minutes <= 60 && "short", t.end && t.end >= `${TR_YEAR}-12-26` && "after", t.licensed && "lic", t.steam && "steam", t.sensory && "sensory", trBk(t) && "bk"].filter(Boolean).join(",");
+    const nx = t.exact && t.dates ? t.dates.filter((x) => x >= d).slice(0, 5) : [];
+    const stt = ds === "runs" ? "today" : trRunsOn(t, wk).length ? "wk" : "";
+    const name = trShortName(t).replace(/THE POLAR EXPRESS\u2122?|THE POLAR EXPRESS/g, "The Polar Express");
+    r.push([name, (t.town || "").split(" to ")[0], t.st, t.lat, t.lng, t.start || "", t.end || "", trSpan(t) || t.season || "", t.free ? 0 : t.price_low ?? null, tags, t.railroad || "", t.page, nx, stt, t.free ? "Free" : t.price_low != null ? `From ${trMoney(t.price_low)}` : "", trBk(t) ? t.book : "", t.id]);
+    if (!g[t.st]) { g[t.st] = trGuideUrl(t.state); s[t.st] = TR_STATE_NAMES[t.st] || t.state; }
+  }
+  return { r, s, g, a: TR_TS_ALIAS, z: XN_Z3 };
+}
 function trHubSearchData(html, T) {
   const re = /(<script type="application\/json" id="xm-data">)([\s\S]*?)(<\/script>)/, m = re.exec(html); if (!m) return html;
   let G; try { G = JSON.parse(m[2]); } catch (e) { return html; }
@@ -6352,11 +6377,13 @@ function trHubSearchData(html, T) {
    - a ride's own name opens that ride; a town is matched as before, then with one typo allowed, then in the U.S. place
      list (/rtt/geo/us/<xx>.json) so any U.S. town works
    - nothing found: the list resets to every ride, soonest first, instead of keeping the last search's city */
+// metro nicknames for the train searches (the hub's finder and the search sheet on the state guides)
+var TR_TS_ALIAS = {dfw: 'dallas|TX', 'dallas fort worth': 'dallas|TX', kc: 'kansas city|MO', kcmo: 'kansas city|MO', nola: 'new orleans|LA', phx: 'phoenix|AZ', atx: 'austin|TX', htx: 'houston|TX', satx: 'san antonio|TX', chi: 'chicago|IL', chitown: 'chicago|IL', chicagoland: 'chicago|IL', slc: 'salt lake city|UT', okc: 'oklahoma city|OK', 'tampa bay': 'tampa|FL', 'twin cities': 'minneapolis|MN', msp: 'minneapolis|MN', 'orange county': 'anaheim|CA', oc: 'anaheim|CA', 'inland empire': 'riverside|CA', 'long island': 'hicksville|NY', dmv: 'washington|DC', 'dc area': 'washington|DC', triangle: 'raleigh|NC', 'the triangle': 'raleigh|NC', 'silicon valley': 'san jose|CA', 'south bay': 'san jose|CA', 'east bay': 'oakland|CA', 'bay area': 'san francisco|CA', 'sf bay area': 'san francisco|CA', socal: 'los angeles|CA', 'southern california': 'los angeles|CA', norcal: 'sacramento|CA', 'northern california': 'sacramento|CA', 'motor city': 'detroit|MI', 'mile high': 'denver|CO', 'front range': 'denver|CO', 'big apple': 'new york city|NY', 'nyc area': 'new york city|NY', cle: 'cleveland|OH', cbus: 'columbus|OH', cincy: 'cincinnati|OH', indy: 'indianapolis|IN', jax: 'jacksonville|FL', abq: 'albuquerque|NM', pdx: 'portland|OR', sacto: 'sacramento|CA', stl: 'st louis|MO', bmore: 'baltimore|MD', pgh: 'pittsburgh|PA', burgh: 'pittsburgh|PA', mia: 'miami|FL', 'south florida': 'miami|FL', 'central florida': 'orlando|FL', lv: 'las vegas|NV', 'hampton roads': 'virginia beach|VA', 'puget sound': 'seattle|WA', 'hill country': 'austin|TX', 'lehigh valley': 'allentown|PA', poconos: 'stroudsburg|PA', 'the poconos': 'stroudsburg|PA', 'cape cod': 'barnstable|MA', 'north jersey': 'newark|NJ', 'south jersey': 'cherry hill|NJ', 'upstate ny': 'albany|NY', 'upstate new york': 'albany|NY', 'the bay': 'san francisco|CA', 'new england': 'boston|MA', 'the smokies': 'gatlinburg|TN', 'smoky mountains': 'gatlinburg|TN'};
 var TR_TS_JS = (z3) => String.raw`
   var TS_Z3 = ${JSON.stringify(z3)};
   var TS_FILL = {}; ('christmas xmas holiday holidays train trains ride rides railroad railway railroads excursion excursions trip trips near nearby around in for kids kid family families the a an best closest nearest top tickets ticket to with and of on at my area show find me 2026 2027 events event').split(' ').forEach(function (w) { TS_FILL[w] = 1; });
   var TS_KIND = [[/ (the )?polar express | polar /, 'lic'], [/ steam( engine| locomotive)?s? /, 'steam'], [/ santa( claus)?s? | north pole /, 'santa'], [/ sensory( friendly)? | autism | autistic /, 'sensory'], [/ after christmas | new years? /, 'after'], [/ cheap | budget | affordable | under (\$ )?30 /, 'u30'], [/ short | toddlers? | an hour or less | under an hour /, 'short']];
-  var TS_ALIAS = {dfw: 'dallas|TX', 'dallas fort worth': 'dallas|TX', kc: 'kansas city|MO', kcmo: 'kansas city|MO', nola: 'new orleans|LA', phx: 'phoenix|AZ', atx: 'austin|TX', htx: 'houston|TX', satx: 'san antonio|TX', chi: 'chicago|IL', chitown: 'chicago|IL', chicagoland: 'chicago|IL', slc: 'salt lake city|UT', okc: 'oklahoma city|OK', 'tampa bay': 'tampa|FL', 'twin cities': 'minneapolis|MN', msp: 'minneapolis|MN', 'orange county': 'anaheim|CA', oc: 'anaheim|CA', 'inland empire': 'riverside|CA', 'long island': 'hicksville|NY', dmv: 'washington|DC', 'dc area': 'washington|DC', triangle: 'raleigh|NC', 'the triangle': 'raleigh|NC', 'silicon valley': 'san jose|CA', 'south bay': 'san jose|CA', 'east bay': 'oakland|CA', 'bay area': 'san francisco|CA', 'sf bay area': 'san francisco|CA', socal: 'los angeles|CA', 'southern california': 'los angeles|CA', norcal: 'sacramento|CA', 'northern california': 'sacramento|CA', 'motor city': 'detroit|MI', 'mile high': 'denver|CO', 'front range': 'denver|CO', 'big apple': 'new york city|NY', 'nyc area': 'new york city|NY', cle: 'cleveland|OH', cbus: 'columbus|OH', cincy: 'cincinnati|OH', indy: 'indianapolis|IN', jax: 'jacksonville|FL', abq: 'albuquerque|NM', pdx: 'portland|OR', sacto: 'sacramento|CA', stl: 'st louis|MO', bmore: 'baltimore|MD', pgh: 'pittsburgh|PA', burgh: 'pittsburgh|PA', mia: 'miami|FL', 'south florida': 'miami|FL', 'central florida': 'orlando|FL', lv: 'las vegas|NV', 'hampton roads': 'virginia beach|VA', 'puget sound': 'seattle|WA', 'hill country': 'austin|TX', 'lehigh valley': 'allentown|PA', poconos: 'stroudsburg|PA', 'the poconos': 'stroudsburg|PA', 'cape cod': 'barnstable|MA', 'north jersey': 'newark|NJ', 'south jersey': 'cherry hill|NJ', 'upstate ny': 'albany|NY', 'upstate new york': 'albany|NY', 'the bay': 'san francisco|CA', 'new england': 'boston|MA', 'the smokies': 'gatlinburg|TN', 'smoky mountains': 'gatlinburg|TN'};
+  var TS_ALIAS = ${JSON.stringify(TR_TS_ALIAS)};
   var TS_ST = {}; Object.keys(G.s).forEach(function (k) { TS_ST[norm(G.s[k])] = k; TS_ST[k.toLowerCase()] = TS_ST[k.toLowerCase()] || k; });
   function tsLev(a, b, max) { if (Math.abs(a.length - b.length) > max) return 99; var p = []; for (var j = 0; j <= b.length; j++) p[j] = j; for (var i = 1; i <= a.length; i++) { var c = [i], lo = i; for (var j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (c[j] < lo) lo = c[j]; } if (lo > max) return 99; p = c; } return p[b.length]; }
   function tsTown(name, st) { for (var i = 0; i < T.length; i++) if (norm(T[i].n) === name && (!st || T[i].st === st)) return T[i]; return null; }
@@ -7425,9 +7452,10 @@ async function trainsRoute(request, ctx, env, deps) {
       if (wm) { const T0 = await getTrains(ctx, env); const t = T0 && T0.byId.get(wm[1]);
         if (!t) return new Response(JSON.stringify({ ride: wm[1], error: "no such ride" }), { status: 404, headers: { "content-type": "application/json", "cache-control": "no-store" } });
         return new Response(JSON.stringify(await trWarmRide(env, t)), { headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex" } }); } }
-    if (path !== TR_HUB + "/near.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path) && !/^\/christmas-train-rides\/[a-z-]+$/.test(path)) return null;
+    if (path !== TR_HUB + "/near.json" && path !== TR_HUB + "/sheet.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path) && !/^\/christmas-train-rides\/[a-z-]+$/.test(path)) return null;
     const T = await getTrains(ctx, env); if (!T) return null;
     const head = request.method === "HEAD";
+    if (path === TR_HUB + "/sheet.json") return new Response(head ? null : JSON.stringify(trSheetData(T)), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600", "x-robots-tag": "noindex", "x-rtt-trains": T.source } });
     if (path === TR_HUB + "/near.json") return new Response(head ? null : JSON.stringify(trNearJson(request, T)), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=600", "x-rtt-trains": T.source } });
     if (path === TR_SITEMAP) return new Response(head ? null : trSitemap(T), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600", "x-rtt-sitemap": `train pages` } });
     // /christmas-train-rides/near/<city>: Christmas trains near a big city (Dec 3 2026); /near alone goes to the hub's city list
