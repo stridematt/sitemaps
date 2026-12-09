@@ -14677,10 +14677,26 @@
 "pa-rockhill-santas-trolley": {
 "sched": {
 "2026-12-05": [
-"10:00"
+"10:00",
+"10:30",
+"11:00",
+"11:30",
+"12:00",
+"12:30",
+"13:00",
+"13:30",
+"14:00"
 ],
 "2026-12-12": [
-"10:00"
+"10:00",
+"10:30",
+"11:00",
+"11:30",
+"12:00",
+"12:30",
+"13:00",
+"13:30",
+"14:00"
 ]
 },
 "sold": [],
@@ -14697,14 +14713,14 @@
 ]
 ],
 "fee": null,
-"minutes": null,
+"minutes": 40,
 "range": null,
 "boards": null,
-"source": "https://rockhilltrolley.org/santas-trolley-at-the-rockhill-trolley-museum/",
+"source": "https://fareharbor.com/embeds/book/rockhilltrolley/items/414978/",
 "status": "posted",
 "from": "guide",
-"checked": "2026-12-02",
-"departures": 2
+"checked": "2026-12-09",
+"departures": 18
 },
 "pa-hollidaysburg": {
 "sched": {

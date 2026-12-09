@@ -723,10 +723,31 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'outline roaring camp railroad routes, ride durations, and ticket pricing' 28 impressions at 5.1, 0% (line 7%), the only query with 20 or more; 'roaring camp christmas train tickets' 8 at 10.8, 0%; 'roaring camp railroads felton ca' 6 at 24.0; 'felton christmas train' 3 at 8.3 (1 click); 'train camp' 4 at 3.8; Felton train searches ('felton train ride' 2 at 12, 'felton ca train' 3 at 10, 'felton california train ride' 2 at 10.5, 'felton steam train' 2 at 25.5, 'felton train ride schedule' 1 at 7). The Holiday Lights ride page owns the train's searches: 'christmas train santa cruz' 70 at 7.3, 1.4% (line 5%), 'santa cruz christmas train' 29 at 9.6, 0%, and 'roaring camp christmas train tickets' 28 at 8.3, 0%. Last 28 days: this page 4 clicks from 242 impressions (position 11.5); the Holiday Lights ride page 8 from 471 (8.4). Old title 'Roaring Camp Railroads {year}: Holiday Lights Train'. Recheck 'roaring camp christmas train tickets' and the Felton train searches 28 days after this ships." },
   "/museums/rockhill-trolley-museum-rockhill-furnace-pennsylvania": {
     rides: ["pa-rockhill-santas-trolley"],
-    titles: ["Rockhill Trolley Museum {year}: Santa's Trolley", "Rockhill Trolley Museum Santa's Trolley {year}"],
-    h1: "Rockhill Trolley Museum: Santa's Trolley ({year})",
-    lead: "Santa's Trolley: a heated antique trolley out to Blacklog Narrows, and Santa greets every child on board.",
-    why: "'rockhill trolley museum' (84) leads." },
+    // Dec 9 2026 (batch 8, museum agent F, to the Colebrookdale standard; Matt: "use Supermetrics to optimize pages so we
+    // maximize CTRs"). Search Console, 90 days: the page's searches are the museum's own name ('rockhill trolley museum'
+    // 201 impressions at 7.5, 1.0%, under its 3 to 5% line; 'rockhill trolley' 30 at 8.0, no click, under 3%;
+    // 'rockhill trolley museum tickets' 10 at 8.3; 'rock hill trolley museum' 8 at 7.5; 'trolley museum' 7 at 8.3). No
+    // Santa or Christmas search reaches either page yet. The old title ended on the ride page's train name ("Santa's
+    // Trolley") and promised nothing for a name search; the new one leads with the name and Tickets, then what a name
+    // searcher wants (hours, fares), and keeps the season in one word.
+    titles: ["Rockhill Trolley Museum Tickets {year}: Hours, Fares, Santa", "Rockhill Trolley Museum Tickets {year}: Hours and Fares"],
+    h1: "Rockhill Trolley Museum Tickets and Schedule: Christmas, Trolley Rides and Run-A-Trolley ({year})",
+    desc: "Rockhill Trolley Museum tickets for {year} in Rockhill Furnace, PA: hours, fares, Santa day in December and every trolley ride, with dates and live prices.",
+    lead: "Santa's Trolley: a heated antique trolley out to Blacklog Narrows, where Santa climbs aboard and visits every child.",
+    // facts: rockhilltrolley.org, read December 9, 2026: Johnstown #311 (built by Wason in 1922 for Bangor, Maine, as
+    // No. 14; to Johnstown Traction in 1941; "the last Birney type car to be operated in any United States city on a
+    // regular schedule"; after the last day of service in Johnstown on June 11, 1960 it was "purchased by our newly formed
+    // trolley museum" and became "the first trolley to operate on any museum line in Pennsylvania"); "Celebrating 60
+    // Years" ("the idea and concept of a few gentlemen in 1960"); Porto #172 (built in Porto in 1929, came across the
+    // Atlantic in 1967; "our Museum was the first to import cars from that city"); York #163 (a summer home on
+    // Conewago Creek after York Railways quit on February 4, 1939, until Hurricane Agnes flooded it in 1972) and the
+    // November 14, 2024 release (163 "restored and operating at the museum since 1989"); "Your Visit" (the line runs on
+    // the former Shade Gap Branch of the East Broad Top; the Rockhill Iron Company ran here around the clock with 700
+    // employees); Santa's Trolley page and FareHarbor item 414978 (Saturdays December 5 and 12, 10 am to 2 pm, trips
+    // every half hour, $5 for everyone 2 and up).
+    histLine: "The Johnstown streetcar that became Pennsylvania's first museum trolley in 1960, still on the roster",
+    hook: "On June 11, 1960, Johnstown's streetcars made their last runs, and car 311, the last Birney safety car running on a regular schedule in any American city, was bought by a trolley museum that a few men had just formed in Rockhill Furnace. It became the first trolley to run on any museum line in Pennsylvania, and it is still on the roster here, beside a 1929 car from Porto, Portugal, that made Rockhill the first American museum to bring trolleys from that city, and York Railways 163, a summer cottage on Conewago Creek until Hurricane Agnes flooded it in 1972. The cars run on the old Shade Gap Branch of the East Broad Top, past the ruins of an iron company that once kept 700 people at work around the clock.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'rockhill trolley museum' 201 impressions at 7.5, 1.0%, 2 clicks (line 3 to 5%); 'rockhill trolley' 30 at 8.0, 0% (line 3%); 'hill trolley' 27 at 84.5 (not a real ranking); smaller: 'rockhill trolley museum tickets' 10 at 8.3, 'rock hill trolley museum' 8 at 7.5, 'trolley museum' 7 at 8.3, 'east broad top' 4 at 15.5. The Santa's Trolley ride page has no query of its own over 1 impression. Last 28 days: this page 1 click from 171 impressions (position 15.2); the ride page 1 from 51 (8.3). Old title 'Rockhill Trolley Museum {year}: Santa's Trolley'. Recheck 'rockhill trolley museum' and 'rockhill trolley' 28 days after this ships." },
   "/museums/sam-shortline-excursion-train-cordele-georgia": {
     rides: ["ga-cordele", "ga-candycane", "ga-plains"],
     // Dec 9 2026 (batch 6, museum agent E; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search

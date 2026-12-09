@@ -2368,6 +2368,24 @@ var MUSEUM_HERO = {
       { key: "ebt-m1-night", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/BLtjYjlSzGPpGgHNUpcQ", alt: "The M-1 motorcar lit at night beside a stone building, a crewman standing at its front step", cap: "The M-1 at night" },
     ],
   },
+  // Dec 9 2026 (batch 8, museum agent F): the museum's own Santa's Trolley photo (FareHarbor item 414978 and the post):
+  // Santa waving beside a red and cream trolley signed "Santa's Trolley", dressed with a wreath and garland, snow on the
+  // ground (1540 x 1015). The 21:9 band at 50% 58% keeps the whole car body, the sign and Santa (checked Dec 9). Johnstown
+  // 311, the museum's first car (1960), and the open Rio car follow. The page had no photo header before.
+  "/museums/rockhill-trolley-museum-rockhill-furnace-pennsylvania": {
+    variant: "band",
+    credit: { name: "Rockhill Trolley Museum", url: "https://rockhilltrolley.org/" },
+    photos: [
+      { key: "rtm-santas-trolley", w: 1540, h: 1015, src: "https://cdn.filestackcontent.com/4sAvTuSVCzfVHpqqkNwr",
+        alt: "Santa waving beside a red and cream antique trolley signed Santa's Trolley, with a wreath on its front and garland along its side, snow on the ground", cap: "Santa beside Santa's Trolley at Rockhill" },
+    ],
+    more: [
+      { key: "rtm-johnstown-311", w: 1888, h: 1256, src: "https://rockhilltrolley.org/wp-content/uploads/2018/06/311_1888x1256.jpg",
+        alt: "An orange and cream Johnstown streetcar on the museum track with wooded hills behind", cap: "Johnstown No. 311, the museum's first car" },
+      { key: "rtm-rio-1875", w: 960, h: 720, src: "https://rockhilltrolley.org/wp-content/uploads/2018/05/1875_Meadow.jpg",
+        alt: "Riders on the benches of a yellow open trolley car beside a flower bed on a sunny day", cap: "Rio No. 1875, the open car" },
+    ],
+  },
   "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
     variant: "band",
     credit: { name: "Age of Steam Roundhouse Museum", url: "https://ageofsteamroundhouse.org/" },
