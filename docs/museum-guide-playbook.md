@@ -19,7 +19,7 @@ holds), [train-pages.md](train-pages.md).
 | Pages with coordinates in their structured data | 106 of 106 |
 | Pages with a nearby Viator city (within 160 km) | 100 (no widget on the other 6) |
 | Pages with a YouTube video (now a tap-to-play poster) | 20 |
-| Pages with every step below done, including a history hook | Colebrookdale (the model page, Dec 8), Arkansas & Missouri (Dec 9) |
+| Pages with every step below done, including a history hook | Colebrookdale (the model page, Dec 8), Arkansas & Missouri (Dec 9), Arcade & Attica (Dec 9) |
 
 Colebrookdale is the reference. When in doubt, open it and match it.
 
@@ -316,7 +316,8 @@ Arkansas & Missouri (Dec 9) was done with exactly these steps; its post builder 
    - Sources: add the history reference and the railroad's history page; update the checked date.
    - Voice scan: no em or en dashes, no exclamation marks outside the kids section, no "magical".
 10. **Publish the post**: commit the old and new bodies to the branch (`tools/museum-posts/<slug>.prev.html` and
-    `.html`), push, and in the Squarespace tab fetch both from `raw.githubusercontent.com/stridematt/sitemaps/<branch>/...`.
+    `.html`), push, and in the Squarespace tab fetch both from `raw.githubusercontent.com/stridematt/sitemaps/<full commit
+    sha>/...` (a branch name is cached for about five minutes and serves the old file).
     Check that the stored `value.html` has the same SHA-256 as `.prev.html`, back up to IndexedDB, PUT the new body in
     `value.html` and `value.wysiwyg.source`, and read it back (section 6).
 11. **Worker PR**: tests (`museumlean`, `lightframe`, `trains`, plus the full suite), `mergeable_state`, PR link to Matt.
@@ -361,6 +362,30 @@ Read this before starting the next page; each point cost time on the A&M.
 Time on the A&M: research (FareHarbor, history, Search Console, photo) was most of it; the Worker entries, post
 edits, QA and PR followed the checklist without surprises.
 
+## 9b. When the Christmas train is sold out (Arcade & Attica, Dec 9)
+
+The A&A's Santa's Wonderland Express had no seats left on any 2026 date. The page still earns: the reader who came for
+it needs a way to get on next year, a train with seats this year, and the rest of the railroad's year.
+- **Header and opener say so.** The photo header line reads "<train>: sold out for <year>" instead of "next train";
+  the opener drops "next train" and ends "Every <year> train is sold out; get an email when <year + 1> tickets go on
+  sale." The Christmas questions point at the alerts, not a Book instantly button. All three are automatic from the
+  ride data's `sold_out`.
+- **The Christmas card stays**, with its projected price, and its button says "Check for returned seats" (seats come
+  back one at a time). The 2027 alert button sits beside it.
+- **Name the nearest trains with seats**, each linked to its ride page by name ("Santa Express in Gowanda: dates and
+  tickets"). Check them in FareHarbor first; `approximate_available_capacity` of 0 without `is_sold_out` is not proof
+  of seats either way, so word it as "runs through <date>".
+- **Seasons not yet on sale get the alert button first** and the booking calendar as a secondary link.
+- **The structured data keeps SoldOut**: `museumLd` takes prices from the trip's fares (one AggregateOffer or a list of
+  Offers) but never turns a sold-out Event into InStock.
+
+## 9c. Page-specific styles need the accessibility check too
+
+The A&A's own times table used light gray for "no train" and the struck-out sold times (2.6 and 3.9 to 1), its
+breadcrumb's current page was 3.9 to 1, and the table scrolled sideways on phones without being reachable by keyboard.
+Run the axe script on every page, not only the model: fix colors in the post's own CSS to the mute ink `#5f554f`, and
+give any table that scrolls `tabindex="0" role="region" aria-label="..."`.
+
 ## 9. Mistakes made, so they are not made again
 
 | What happened | Fix |
@@ -383,14 +408,16 @@ edits, QA and PR followed the checklist without surprises.
 | `museumLd` gave every Christmas Event the museum's street address, even trains that board in another town | Only trains from the museum's own town get its address and coordinates |
 | A ride in another state than its railroad's page (Monett, Missouri; the A&M page is in Arkansas) lost its museum link at every build | `museum_fix.json` entries skip the state check in `build_trains.py` |
 | Fold ads added after the page settled kept the same "Advertisement" label (axe: landmark-unique) | The fold ad script numbers every ad label when it adds one |
+| A fix to a published post was fetched from a raw.githubusercontent.com branch URL and the old file came back (cached) | Fetch by full commit sha |
+| `museumLd` read a trip's offers only as one AggregateOffer, so a trip priced fare by fare gave the Event no price, and it set every Event InStock | Prices from either shape; the Event's own availability wins |
 
 ## 10. Status and open items
 
 - **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, one page at a time, only museums whose
   Christmas train books on a FareHarbor commission partner (`MUSEUM_XMAS`, 46 pages). Order: most Search Console
   impressions first (28 days, Supermetrics `GW`, page filter `/museums/`). Done: Colebrookdale (Dec 8), Arkansas &
-  Missouri (Dec 9, 5,669 impressions). Next by impressions: Arcade & Attica (2,162), Saratoga Corinth & Hudson
-  (2,026), Coopersville & Marne (1,799), Lebanon Mason Monroe (1,744).
+  Missouri (Dec 9, 5,669 impressions), Arcade & Attica (Dec 9, 2,162). Next by impressions: Saratoga Corinth & Hudson
+  (2,026), Coopersville & Marne (1,799), Lebanon Mason Monroe (1,744), Heart of Dixie (1,425).
 - Every page gets its own researched history `hook` and `histLine` (section 8, step 4) and its own `desc` (section 3a).
 - Kids section voice: decided, leave it as is (section 3).
 - GA4: `fareharbor_paid_click` is a key event since Dec 9; `museum_partner_click` is still a candidate (section 3c).
