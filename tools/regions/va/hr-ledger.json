@@ -383,6 +383,46 @@
    "price": "free",
    "fix": "name, venue and time were empty",
    "src": "https://visitfranklinsouthamptonva.com/event/santas-barn-at-gatherings-in-soco/"
+  },
+  {
+   "slug": "pugh-family-christmas-light-show-chesapeake-va",
+   "status": "fix",
+   "hours": "5:30-9 pm Sun-Thu, 5:30-10 pm Fri-Sat",
+   "note": "a family's home light show; 2026 season running per their page",
+   "fix": "venue and street were empty",
+   "src": "https://www.facebook.com/PughFamilyChristmasLightShow/"
+  },
+  {
+   "slug": "holiday-nights-at-the-park-portsmouth-va",
+   "status": "fix",
+   "dates": "2026-11-28..2026-12-20",
+   "hours": "Fridays, Saturdays and select Sundays, 5-9 pm",
+   "price": "train tickets $2",
+   "fix": "venue and dates were empty",
+   "src": "https://eventcreate.com/e/holiday-nights-at-the-park-667276-def5ef"
+  },
+  {
+   "slug": "holiday-market-on-high-street-portsmouth-va",
+   "status": "fix",
+   "start": "2026-12-12 10:00",
+   "end": "19:00",
+   "note": "last Saturday of the market; artisan demos, music, Coleman Collection windows",
+   "src": "https://portsvaevents.com/event/holiday-market-on-high-street/2026-11-28/"
+  },
+  {
+   "slug": "coleman-collection-nativity-scene-at-monumental-united-methodist-portsmouth-va",
+   "status": "fix",
+   "note": "open weekly through Dec 20, 2026 (see the church's schedule)",
+   "fix": "venue and dates were empty",
+   "src": "https://portsvaevents.com/event/coleman-collection-nativity-scene-at-monumental-methodist-church/2026-12-06/"
+  },
+  {
+   "slug": "3rd-annual-magical-christmas-tree-tour-at-the-suffolk-center-for-cultural-va",
+   "status": "fix",
+   "dates": "2026-11-28..2027-01-02",
+   "hours": "Tue-Sat 10 am-5 pm; closed Dec 24-26, Dec 31 and Jan 1",
+   "price": "free",
+   "src": "https://suffolkcenter.org/exhibit/mctt/"
   }
  ],
  "new": [

@@ -420,6 +420,18 @@
    "end": "17:30",
    "note": "doors 3 pm; no tickets at the door",
    "src": "https://occoquandistrict.net/event/sbdcrc-school-of-dances-the-nutcracker-after-midnight/"
+  },
+  {
+   "slug": "bright-nights-at-cameron-run-alexandria-va",
+   "status": "fix",
+   "note": "Winter Village at Cameron Run; season opened Nov 14, 2026; tickets online",
+   "fix": "venue and street were empty",
+   "src": "https://www.novaparks.com/events/bright-nights"
+  },
+  {
+   "slug": "christmas-light-trail-at-maple-tree-farm-warrenton-va",
+   "status": "omit",
+   "why": "the farm's page gives Friday and Saturday hours but no 2026 dates"
   }
  ],
  "new": [
