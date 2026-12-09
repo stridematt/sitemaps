@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # publish moment, Pacific (playbook section 8, step 10); the lead sets it
+PUBLISH_AT = "2026-12-09T08:57:00-08:00"   # publish moment, Pacific (playbook section 8, step 10); the lead sets it
 # Hesston Steam Museum guide to the Colebrookdale standard (Dec 9 2026, batch 6, museum agent B). Every edit is a find
 # and replace on the stored post body (hesston-steam-museum-la-porte-indiana.prev.html) that must match exactly as many
 # times as given. Run: python3 tools/museum-posts/hesston-steam-museum-la-porte-indiana.model.py [publish moment]

@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # the lead sets the real publishing moment, rebuilds and commits before publish.js
+PUBLISH_AT = "2026-12-09T08:57:00-08:00"   # the lead sets the real publishing moment, rebuilds and commits before publish.js
 # River Fox Train (West Sacramento, CA) guide to the Colebrookdale standard, Dec 9 2026 (museum agent B, reviewed and
 # finished by batch 6 agent A). The post
 # already had the A&M design (Dec 8), so every edit is a find and replace on the stored body (<slug>.prev.html) that
