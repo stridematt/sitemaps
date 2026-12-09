@@ -114,8 +114,7 @@ E = [
       host=('Hylton Performing Arts Center', 'https://hylton.gmu.edu/'), src='https://hylton.calendar.gmu.edu/manassas-ballet-theatre-nutcracker', signup='Tickets required'),
  dict(slug='ice-skating-at-harris-pavilion-manassas-va', n='Ice Skating at Harris Pavilion', town='Manassas', tag='Ice skating', ty='outing',
       venue='Harris Pavilion', street='9201 Center St', loc='Manassas', zip='20110', lat=38.75067, lng=-77.47363,
-      d=days('2026-12-09', '2027-01-03', lambda w, s: None if s == '2026-12-25' else (('12:00', '19:30') if s in ('2026-12-24', '2026-12-31') else (('12:00', '21:30') if ('2026-12-21' <= s or w >= 5) else ('16:00', '21:30'))))
-        + [['2027-01-06', '', '', '2027-02-28']],
+      d=days('2026-12-09', '2027-01-03', lambda w, s: None if s == '2026-12-25' else (('12:00', '19:30') if s in ('2026-12-24', '2026-12-31') else (('12:00', '21:30') if ('2026-12-21' <= s or w >= 5) else ('16:00', '21:30')))),   # Dec 9 2026: the Jan 6 to Feb 28 range row made the weekend page's schema start this event on Jan 6; the January and February hours stay in the card text
       when='Open for the season; to December 20, weekdays in sessions from 4 to 9:30 pm and weekends from noon to 9:30 pm; December 21 to January 3, noon to 9:30 pm (7:30 pm on December 24 and 31, closed Christmas Day); January and February, Wednesday to Sunday',
       cost='$18 adults and $16 ages 12 and under with skates; $11 and $9 without', free=False, ages='All ages',
       body=['The city&rsquo;s outdoor rink at Harris Pavilion, in the middle of Old Town Manassas, runs 90-minute sessions. Over winter break it opens at noon every day but Christmas.',
