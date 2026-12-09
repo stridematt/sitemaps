@@ -125,6 +125,10 @@ import venturaCountyCa from "./ventura-county-ca.js";
 import eastBayCa from "./east-bay-ca.js";
 import triValleyCa from "./tri-valley-ca.js";
 import montereyBayCa from "./monterey-bay-ca.js";
+import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
+import salemMidValleyOr from "./salem-mid-valley-or.js";
+import eugeneSpringfieldOr from "./eugene-springfield-or.js";
+import oregonOr from "./oregon-or.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -240,6 +244,10 @@ export const WK_CITIES = [
   northCountySanDiegoCa,
   chulaVistaCa,
   venturaCountyCa,
+  beavertonHillsboroOr,
+  salemMidValleyOr,
+  eugeneSpringfieldOr,
+  oregonOr,
   wakeCountyNc,
   concordLakeNormanNc,
   northCarolinaNc,

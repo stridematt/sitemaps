@@ -9,7 +9,7 @@ R = dict(CA, key='monterey-bay', lat=36.75, lng=-121.85, path=G.format('monterey
          short='Monterey', say='Monterey Bay and Santa Cruz', **{'in': 'around Monterey Bay and Santa Cruz'},
          h1='Christmas Events in Monterey, Santa Cruz and Carmel for Kids, Families and Couples (2026)',
          seo_title='Monterey Christmas Events 2026: Santa Cruz and Carmel Kids Activities',
-         seo_desc='Christmas events around Monterey Bay: Winter Wonderfest, ice skating by the bay, Christmas in the Adobes, Candy Cane Lane and toy trains in Santa Cruz, each checked.',
+         seo_desc='Christmas events around Monterey Bay: Winter Wonderfest, skating by the bay, Christmas in the Adobes, Candy Cane Lane and Santa Cruz toy trains, each checked.',
          towns=['Monterey', 'Pacific Grove', 'Carmel-by-the-Sea', 'Pebble Beach', 'Seaside', 'Salinas', 'Santa Cruz', 'Aptos', 'Watsonville', 'Gilroy', 'Morgan Hill', 'Hollister'],
          picks=['winter-wonderfest-monterey-ca', 'ice-skating-by-the-bay-monterey-ca', '42nd-annual-christmas-in-the-adobes-monterey-ca', '10th-annual-christmas-on-the-wharf-monterey-ca',
                 'candy-cane-lane-pacific-grove-ca', 'the-nutcracker-by-monterey-peninsula-ballet-theatre-carmel-by-the-sea-ca', 'toy-trains-at-the-santa-cruz-museum-of-art-and-history-ca',
