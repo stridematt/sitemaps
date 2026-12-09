@@ -134,7 +134,7 @@ FARES = (
     '.rtt-post a.ncf-b:hover{background:#a8170b;border-color:#a8170b}.rtt-post a.ncf-b:focus-visible{outline:3px solid #b8862a;outline-offset:2px}</style>'
     '<h3 class="amx-h3" id="fares">Fares, ride by ride</h3>'
     '<p>Every ride is priced per person, and every fare includes the railroad&rsquo;s $3 preservation fee for the engines and cars. Find your train, then your fare.</p>'
-    '<div class="amx-tbl ncf-t"><table><caption>Per person. Checked December 9, 2026 on the railroad&rsquo;s FareHarbor booking pages; the Lincoln trip fares are from the railroad&rsquo;s own page.</caption>'
+    '<div class="amx-tbl"><table class="ncf-t"><caption>Per person. Checked December 9, 2026 on the railroad&rsquo;s FareHarbor booking pages; the Lincoln trip fares are from the railroad&rsquo;s own page.</caption>'
     '<thead><tr><th scope="col">Train</th><th scope="col">Adults 13 and up</th><th scope="col">Children</th><th scope="col">Under 2</th></tr></thead><tbody>')
 
 
@@ -180,6 +180,8 @@ rep('<li><a href="https://en.wikipedia.org/wiki/Northern_Central_Railway_of_York
 
 # ---------- 9. Accessibility (axe, page-specific styles): the breadcrumb's current page in the mute ink
 rep('<style id="amx-css">\n', '<style id="amx-css">\n.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}\n')
+
+rep('<div class="amx-tbl amx-tbl--times"><table>', '<div class="amx-tbl amx-tbl--times" tabindex="0" role="region" aria-label="Santa Express departures left in December 2026"><table>')
 
 # ---------- 10. Structured data: published now, checked today; FAQ text follows the visible answers
 rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08"', f'"datePublished": "{PUB}", "dateModified": "{PUB}"')
