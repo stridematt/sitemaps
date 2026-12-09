@@ -55,8 +55,9 @@
 /* Dec 9 2026 (Matt: "fix it", the coloring pages bar on a phone read "Free Rally coloring pages for train-loving kids.
    Get t" and the link was cut off). On a phone the announcement bar (.rh-bar, built by the Squarespace header script,
    which picks one message per page and never changes it) wraps to two lines at most instead of clipping, and the link's
-   words stay together, so the link always shows in full. The bar is 46px either way (one line or two), so the header is always 108px on a phone and the
-   weekend pages, which keep var(--header-height,108px) of space for it, do not move when Squarespace measures it.
+   words stay together, so the link always shows in full. The bar is 46px either way (min-height 34px plus 12px of padding: one line or two), so the header
+   is always 108px on a phone and the weekend pages, which keep at least 108px for it, do not move when Squarespace
+   measures it. (Dec 9: a min-height of 46px made it 58px and moved every weekend page 12px.)
    The bar's height is set before Squarespace measures the header, and the steady header measures the bar, so nothing
    moves on scroll. */
 
@@ -152,7 +153,7 @@ html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m:active{trans
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m svg{width:20px;height:20px;flex:none;color:#b8443a}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__t{display:none}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__s{display:block;flex:1;min-width:0;padding:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;color:#5b6478;font-weight:600;letter-spacing:0}
-html.rtt-hn #header .rh-bar__in{min-height:46px;padding:6px 40px 6px 14px;font-size:13px;line-height:1.2;gap:6px;white-space:normal;overflow:hidden}
+html.rtt-hn #header .rh-bar__in{min-height:34px;padding:6px 40px 6px 14px;font-size:13px;line-height:1.2;gap:6px;white-space:normal;overflow:hidden}
 html.rtt-hn #header .rh-bar__in svg{display:none}
 html.rtt-hn #header .rh-bar__in a,html.rtt-hn #header .rh-bar__link{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;text-wrap:balance}
 html.rtt-hn #header .rh-bar a.rh-bar__link b{margin-left:4px;white-space:nowrap}

@@ -4713,7 +4713,8 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-wk{max-width:780px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 28px) 18px 64px!important;border:0!important;box-shadow:none!important;background:none!important}
 .rtt-wk__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:#6b625b}
 .rtt-post .rtt-wk__bc a{color:#b8443a!important;text-decoration:none!important}
-.rtt-post.rtt-post .rtt-wk .rtt-wk__h1{margin:0 0 12px!important;font:600 clamp(30px,5.4vw,46px)/1.1 "Fraunces",Georgia,serif!important;letter-spacing:-.01em;color:#2b2622}
+@font-face{font-family:"Fraunces Fallback";src:local("Georgia");font-weight:100 900;size-adjust:92.6%}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__h1{margin:0 0 12px!important;font:600 clamp(30px,5.4vw,46px)/1.1 "Fraunces","Fraunces Fallback",Georgia,serif!important;letter-spacing:-.01em;color:#2b2622}
 .rtt-wk__nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .rtt-post.rtt-post .rtt-wk__nav a,.rtt-wk__free{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(43,38,34,.14);color:#2b2622!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;cursor:pointer}
 .rtt-post.rtt-post .rtt-wk__nav a:hover,.rtt-wk__free:hover{border-color:#b8443a;color:#b8443a!important}
@@ -4759,7 +4760,7 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-post.rtt-post .rtt-wk .rtt-wk__md{font:400 14px/1.45 "Nunito",sans-serif!important;color:#5a514a}
 .rtt-wk__mgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fbf8f2;color:#b8443a;font-size:16px;transition:transform .15s ease}
 .rtt-wk__mlist a:hover .rtt-wk__mgo{transform:translate(3px,-50%)}
-@media (max-width:560px){.rtt-wk{padding:calc(var(--header-height,108px) + 16px) 12px 48px!important}.rtt-wk__sec{padding:16px 10px 10px}}`;
+@media (max-width:560px){.rtt-wk{padding:calc(max(var(--header-height,108px), 108px) + 16px) 12px 48px!important}.rtt-wk__sec{padding:16px 10px 10px}}`;
 var MD_WK_JS = String.raw`<script id="rtt-wk-js">(function(){function planName(){[].forEach.call(document.querySelectorAll('.rpl-sheet[aria-labelledby]'),function(sh){if(!document.getElementById(sh.getAttribute('aria-labelledby'))&&!sh.getAttribute('aria-label'))sh.setAttribute('aria-label','Your Christmas plan')})}planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});var root=document.querySelector("[data-wk-page]");if(!root)return;
 function p2(n){return (n<10?"0":"")+n;}function mins(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null;}
 function cityNow(){var n=new Date(),tz=+root.getAttribute("data-tz");return isNaN(tz)?n:new Date(n.getTime()+(tz+n.getTimezoneOffset())*60000);}

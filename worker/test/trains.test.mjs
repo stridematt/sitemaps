@@ -1068,3 +1068,11 @@ console.log(`${n} train tests passed`);
   assert.equal(TR.trGlanceDeps(day(null, null)), "times on each ride page");
   ok("glance line: one time once, timed when some trains have none");
 }
+
+/* 4d. the plan button's box under the H1 only when trains run this weekend (Dec 9 2026: 5 states had an empty gap) */
+{
+  assert.match(TR.trWeekendPage(GUIDE, "new-york", T, deps, null), /<\/h1>\n<div class="rpl-slot" data-rpl-slot aria-hidden="true"><\/div>\n<p class="rtt-ag__sum"/);
+  const T3 = TR.trIndex({ ...DATA, trains: [DATA.trains[3]] }, null);
+  assert.ok(!TR.trWeekendPage(GUIDE, "new-york", T3, deps, null).includes("data-rpl-slot"), "no trains this weekend: no box");
+  ok("plan button box only on a weekend with trains");
+}
