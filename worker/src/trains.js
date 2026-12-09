@@ -2384,6 +2384,26 @@ var MUSEUM_HERO = {
         alt: "A red Wheeling and Lake Erie caboose, No. 0222, on snowy track beside the red roundhouse", cap: "A Wheeling & Lake Erie caboose in the snow" },
     ],
   },
+  // Dec 9 2026 (batch 7, museum agent C): the museum's only Christmas photo (Santa in the aisle of the Tinseliner, its
+  // FareHarbor listing and the ride page) is 1000px wide, under the 1200 the header needs, so it leads the gallery
+  // instead. The header is the New Haven's Roger Williams Budd cars, led by 141, beside Lenox Station on a bare-tree
+  // winter day, from the museum's own site (2700 x 1340); the 21:9 band at 50% 58% keeps the whole train and the depot.
+  "/museums/berkshire-scenic-railway-museum-lenox-massachusetts": {
+    variant: "band",
+    credit: { name: "Berkshire Scenic Railway Museum", url: "https://www.berkshiretrains.org/" },
+    photos: [
+      { key: "bsr-roger-williams-lenox", w: 2700, h: 1340, src: "https://static.wixstatic.com/media/190f49_36e614f7638b471b93ee971a7f2b8efe~mv2.jpg",
+        alt: "A silver Budd train led by New Haven car 141, with the orange and black NH logo on its nose, beside the red-roofed Lenox Station under a clear winter sky", cap: "The Roger Williams Budd cars at Lenox Station" },
+    ],
+    more: [
+      { key: "bsr-tinseliner-santa", w: 1000, h: 535, src: "https://cdn.filestackcontent.com/4WCsQKzbQXG4DByP9wmV",
+        alt: "Santa in a red suit and white beard greeting riders at their seats in a passenger car strung with Christmas lights and garland", cap: "Santa works his way down the Tinseliner" },
+      { key: "bsr-6126-summer", w: 1000, h: 458, src: "https://static.wixstatic.com/media/190f49_dc7d7a4e51114b9181fa45478821a6a1~mv2.jpg",
+        alt: "Silver Budd rail diesel car 6126 with an orange stripe on a single track between green trees in the Hoosac Valley", cap: "Budd car 6126 on the Hoosac Valley line" },
+      { key: "bsr-fl9-lenox", w: 4032, h: 3024, src: "https://static.wixstatic.com/media/c9f394_3149dd33fa6c4dbba550efc666859de6~mv2.jpg",
+        alt: "The red, white and black New Haven FL9 locomotive 2024 at the Lenox Station platform under its sign", cap: "FL9 2024 at Lenox Station" },
+    ],
+  },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     credit: { name: "Hoosier Valley Railroad Museum", url: "https://www.hoosiervalley.org/" },
     photos: [

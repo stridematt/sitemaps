@@ -82,11 +82,36 @@ export const MUSEUM_XMAS = {
     hook: "Getting trains over the Boston Mountains, the highest range between the Alleghenies and the Rockies, took the Frisco ten months of digging. From the fall of 1881 some 300 men cut a tunnel nearly 1,700 feet long through the ridge at Winslow, working in from both ends while supply trains climbed over the top on a temporary switchback, and the little town of Summit Home was renamed for the Frisco's president. The Arkansas & Missouri took over the line from Burlington Northern in 1986 and still runs freight on it, and today your family rides vintage coaches through that same tunnel and over the valley trestles to the old Frisco depot in Van Buren.",
     why: "Dec 9 2026, Search Console 90 days: 'arkansas missouri railroad' (859, position 7.3), 'arkansas and missouri railroad' (403, 7.8), 'van buren train ride' (144), 'train rides springdale ar' (118), 'van buren train schedule' (90), 'springdale to van buren train ride tickets' (92). Earlier (Dec 8): 'springdale train ride' (292), 'springdale train' (208). Christmas searches stay with the ride pages." },
   "/museums/berkshire-scenic-railway-museum-lenox-massachusetts": {
-    rides: ["ma-adams"],
-    titles: ["Berkshire Scenic Railway {year}: Tinseliner Santa Train", "Berkshire Scenic Railway Tinseliner {year}"],
-    h1: "Berkshire Scenic Railway Museum: The Tinseliner ({year})",
-    lead: "The Tinseliner: a 75-minute Santa train from Adams through the Hoosac Valley, with Christmas music and letters to Santa written on board.",
-    why: "'berkshire scenic railway museum' and 'adams ma train ride' lead." },
+    rides: ["ma-adams", "ma-adams-mistletoe-magic", "ma-adams-silent-night"],
+    // the adults-only cabaret train is sold as "Mistletoe Magic"; the house rules keep "magic" off the page, so the
+    // opener and the Christmas questions call it by what it is (the structured data keeps the event's real name)
+    names: { "ma-adams-mistletoe-magic": "Mistletoe Cabaret Train", "ma-adams-silent-night": "Silent Night on the Rails" },
+    // Dec 9 2026 (batch 7, museum agent C, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the page
+    // shows for the museum's name and for train rides in Adams and the Berkshires, and no query clicks: 'berkshire
+    // scenic railway museum' 30 impressions at 8.2 with 0% CTR (line 3%) and 'berkshire train rides' 23 at 10.0 with 0%
+    // (line 3%), both under their lines; under 20: 'berkshire scenic railway' 16 at 23.9, 'hoosac tunnel train schedule'
+    // 12 at 9.8, 'adams ma train ride' 11 at 9.6, 'adams train ride' 9 at 11.8. The Tinseliner ride page owns the train's
+    // name ('tinseliner' 20 at 5.3 with 15% CTR, over its line; 'the tinseliner' 14 at 4.2), so the old title "Berkshire
+    // Scenic Railway {year}: Tinseliner Santa Train" reached into its searches. The new title puts the museum's name and
+    // the searchers' "Adams MA train ride" first and names no train; title, H1 and description carry "train rides".
+    titles: ["Berkshire Scenic Railway Museum: Adams MA Train Rides {year}", "Berkshire Scenic Railway Museum {year}: Adams Train Rides"],
+    h1: "Berkshire Scenic Railway Museum Train Rides and Schedule: Adams Christmas and Hoosac Valley Trains ({year})",
+    desc: "Berkshire Scenic Railway Museum train rides from Adams, MA in {year}: every Christmas, adults-only holiday and Hoosac Valley train, with dates and live prices.",
+    lead: "The Berkshire Scenic Railway Museum's Christmas trains leave Adams Station: the Tinseliner with Santa aboard, and two adults-only holiday evenings.",
+    // facts: Adams Historical Society and ProAdams marker "The Railroad Solved A Problem / The Railroad Changed
+    // Everything" beside Adams Station, 4 Hoosac Street (text transcribed on hmdb.org, marker 232704): cotton came over
+    // the Taconic Hills by oxcart from the Hudson River ports; North Berkshire businessmen offered the railroad a
+    // guaranteed profit from a $20,000 fund; the Pittsfield-North Adams Railroad was completed in 1846; six new mills in
+    // seven years, property values tripled, breakfast in Adams and dinner in Boston; the 1854 passenger station has
+    // housed a tavern since passenger service ended in 1953. berkshiretrains.org Our History (1983 "Steam Dreams", July
+    // 1984 first trains Lee to Great Barrington, tickets from a card table on the Lee platform, mainline service ended
+    // 1989, easement not renewed spring 2012, first Hoosac Valley ride fall 2015), About (2013 plan with MassDOT, North
+    // Adams and Adams; 4 miles of branch line rebuilt and one mile of new track; rides from North Adams in 2016, then
+    // Adams, high level platform 2018) and FAQs (the 1955 Budd RDC, historically accurate for the Hoosac Valley route).
+    // All read December 9, 2026.
+    histLine: "The 1846 railroad that made Adams a mill town, and the volunteers who brought its passenger trains back",
+    hook: "In 1846 the railroad reached Adams from Pittsfield, and the valley changed fast. Cotton that had come over the Taconic Hills by oxcart now came by train, six new mills went up in seven years, and a traveler could eat breakfast in Adams and have dinner in Boston, as the Adams Historical Society tells it on its marker beside the platform. Passenger trains stopped calling in 1953. The Berkshire Scenic Railway Museum, which sold its first tickets from a card table at Lee in 1984, lost its track in the south of the county twice; so its volunteers turned north, rebuilt 4 miles of branch line, laid a new mile of track, and in 2015 brought passenger trains back to the Hoosac Valley. Today your family boards in Adams, in a 1955 Budd car of the kind that ran this route.",
+    why: "Dec 9 2026, Search Console 90 days (museum page 6 clicks from 690 impressions, position 8.5; last 28 days 1 click from 252 at 10.0; the Tinseliner ride page 31 clicks from 342 at 5.1). Museum page queries with 20+ impressions: 'berkshire scenic railway museum' (30, position 8.2, 0% vs 3%, under), 'berkshire train rides' (23, 10.0, 0% vs 3%, under). Under 20: 'berkshire scenic railway' (16, 23.9), 'hoosac tunnel train schedule' (12, 9.8), 'adams ma train ride' (11, 9.6), 'adams train ride' (9, 11.8), 'berkshire scenic railway museum - lenox station museum' (4, 8.5), 'north adams train ride' (4, 12.8). Ride page: 'tinseliner' (20, 5.3, 15%, over its 7% line), 'the tinseliner' (14, 4.2). Old title 'Berkshire Scenic Railway {year}: Tinseliner Santa Train', old H1 'Berkshire Scenic Railway Museum: The Tinseliner ({year})'. Recheck 'berkshire scenic railway museum' and 'berkshire train rides' 28 days after this ships." },
   "/museums/black-river-and-western-railroad-flemington-new-jersey": {
     rides: ["nj-flemington"],
     // Dec 9 2026 (museum agent A, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page owns
