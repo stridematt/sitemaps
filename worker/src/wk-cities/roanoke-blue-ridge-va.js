@@ -14,6 +14,9 @@ export default {
   short: "Roanoke Area",
   // the title holds a count and "Today & This Weekend" within 60 characters, so the shorter name
   seo: "Roanoke Area",
+  // Dec 9 2026 (Search Console): the weekend heading and "in ..." titles say "the Roanoke Area"; the full region name made
+  // the heading four lines on a phone
+  inName: "the Roanoke Area",
   demand: /christmas parade|dickens|illuminights|land of lights|salem holiday market|nutcracker|santa/i,
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
     if (!z) return /blacksburg|christiansburg|shawsville/.test(l) ? "Blacksburg and Christiansburg" : /lynchburg|forest/.test(l) ? "Lynchburg and Forest" : /bedford|moneta|big island/.test(l) ? "Bedford County" : /salem|vinton|roanoke/.test(l) ? "Roanoke, Salem and Vinton" : "Beyond Roanoke";

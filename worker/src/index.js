@@ -4260,7 +4260,7 @@ function wkPlus(o) {
     if (inC.length >= 2) { const wet = wxd.filter((x) => (x.dayMm || 0) >= 1), fc = wxd.length ? (wet.length ? `The forecast has rain on ${join(wet.map((x) => mdLongNoYear(x.day).split(",")[0]))} (${wet.map((x) => x.sym.label.toLowerCase()).join(", ")}).` : `The forecast is dry for now (${wxd.map((x) => `${mdLongNoYear(x.day).split(",")[0]} ${x.sym.label.toLowerCase()}`).join(", ")}), and this answer updates with it.`) : "";
       qa.push([`What can we do in ${C.short} this weekend if it rains?`, `${fc ? fc + " " : ""}Indoor Christmas events this weekend: ${join(inC.map((c) => named(c)))}.`]); }
   }
-  return { areaOf: (id) => area.get(id) || "", ld: { offers: offs, trains: trs, trainsHtml: xd.trainsHtml || "", plans }, top, before, after, qa, byHref, wkDays, short: C.short, seo: C.seo || C.short, demand: C.demand, unit: C.unit, stay22: C.stay22, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
+  return { areaOf: (id) => area.get(id) || "", ld: { offers: offs, trains: trs, trainsHtml: xd.trainsHtml || "", plans }, top, before, after, qa, byHref, wkDays, short: C.short, seo: C.seo || C.short, inName: C.inName || "", demand: C.demand, unit: C.unit, stay22: C.stay22, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
 }
 function wkCrumbs(html) {
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
@@ -4595,18 +4595,20 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
        "la christmas events" 8; "christmas activities salt lake city" 81 against "salt lake christmas events" 6). A long
        name keeps its count with the shorter date ("Dec 12, 13") before it gives the count up. */
     const SN = WP.seo || WP.short, dd2 = dd.replace(" and ", ", ");
+    // Dec 9 2026 (Roanoke and the Blue Ridge): "in <name>" reads as the city file says it ("in the Roanoke Area")
+    const SI = WP.inName || SN;
     /* Dec 8 2026 (Matt, from Search Console: "christmas events today" is clicked about 10% of the time, "this weekend"
        about 6% with three times the searches): before the weekend starts, the title says "Today & This Weekend". The
        dates stay when they fit, then the count; on the weekend itself the title is the plain weekend one below. */
     const tdy = !wd.includes(day), tw = `Today & ${nxt}`;
-    const tt0 = tdy ? [`${nW} ${SN} Christmas Events ${tw} (${dd2})`, `${SN} Christmas Events ${tw} (${dd2})`, `${nW} Christmas Events in ${SN} ${tw}`, `${nW} ${SN} Christmas Events ${tw}`, `Christmas Events in ${SN} ${tw}`, `${SN} Christmas Events ${tw}`].find((x) => (nW || !/^\d/.test(x)) && !/^0 /.test(x) && x.length <= 60) : "";
-    const tt = tt0 || [`${nW} Christmas Events in ${SN} ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd2})`, `Christmas Events in ${SN} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || [`Christmas Events in ${SN} ${nxt} (${dd})`, `${SN} Christmas Events ${nxt} (${dd2})`].find((x) => x.length <= 60) || `${SN} Christmas Events ${nxt}`;
+    const tt0 = tdy ? [`${nW} ${SN} Christmas Events ${tw} (${dd2})`, `${SN} Christmas Events ${tw} (${dd2})`, `${nW} Christmas Events in ${SI} ${tw}`, `${nW} ${SN} Christmas Events ${tw}`, `Christmas Events in ${SI} ${tw}`, `${SN} Christmas Events ${tw}`].find((x) => (nW || !/^\d/.test(x)) && !/^0 /.test(x) && x.length <= 60) : "";
+    const tt = tt0 || [`${nW} Christmas Events in ${SI} ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd2})`, `Christmas Events in ${SI} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || [`Christmas Events in ${SI} ${nxt} (${dd})`, `${SN} Christmas Events ${nxt} (${dd2})`].find((x) => x.length <= 60) || `${SN} Christmas Events ${nxt}`;
     // Dec 7 2026 (San Antonio): a long city name keeps its count by putting the city first ("32 San Antonio Christmas Events This Weekend (Dec 12 and 13)")
     title = tt;
     /* Dec 7 2026 (Matt: H1s from Search Console): the main heading carries the title's count and dates, so Google has no
        reason to rewrite the title from it (it showed Salt Lake City's guide as "Christmas Events in Salt Lake City This
        Weekend: Dec 5 & 6"). "and Today" stays: "christmas events today" is clicked about 13% of the time. */
-    if (nW) main = main.replace(`<h1 class="rtt-wk__h1">${h1}</h1>`, `<h1 class="rtt-wk__h1">${nW} Christmas Events in ${A.city} ${tdy ? "Today and " : ""}${nxt} (${dd})</h1>`);
+    if (nW) main = main.replace(`<h1 class="rtt-wk__h1">${h1}</h1>`, `<h1 class="rtt-wk__h1">${nW} Christmas Events in ${WP.inName || A.city} ${tdy ? "Today and " : ""}${nxt} (${dd})</h1>`);
     /* Dec 7 2026 (Matt: optimize for clicks): the weekend's best-known events, not the first ones on the clock. The city's
        landmark leads, then the events that score highest as picks; the description names as many as fit in 158
        characters (a long name is skipped, never cut). LA had no name at all and Austin named a train 50 miles out. */
@@ -9224,7 +9226,8 @@ function wkGuideCounts(html) {
 }
 /* Dec 8 2026 (Search Console, Nov 24 to Dec 7): guides where parade searches are 14% or more of impressions (40 or
    more impressions): "gainesville christmas parade", "christmas parade near me", "christmas parades near me" */
-var GUIDE_PARADE = new Set(["/alabama-events/birmingham/best-christmas-activities",
+var GUIDE_PARADE = new Set(["/virginia-events/roanoke-blue-ridge/best-christmas-activities",   // Dec 9 2026: parade searches are about 60% of the area's impressions (Salem, Blacksburg, Christiansburg, Lynchburg, Bedford)
+  "/alabama-events/birmingham/best-christmas-activities",
   "/alabama-events/montgomery/best-christmas-activities",
   "/arkansas-events/little-rock/best-christmas-activities",
   "/california-events/fresno/best-christmas-activities",
@@ -9271,7 +9274,7 @@ function wkGuideParades(html, g) {
 }
 function wkParadeLocal(html, c) {
   const cp = String(mdCanon(html) || "").replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""), S = WK_CITY[MOVES.from.get(cp)] || {};
-  const names = [mdText(mdCity(html)), S.city, S.short, S.seo].filter((x) => x && x.length > 2).map((x) => x.replace(/,.*$/, "").toLowerCase());
+  const names = [mdText(mdCity(html)), S.city, S.short, S.seo, S.stayCity].filter((x) => x && x.length > 2).map((x) => x.replace(/,.*$/, "").toLowerCase());
   const txt = (mdText(c.name || "") + " " + (c.facts || []).map((f) => f[1]).join(" ")).toLowerCase();
   return names.some((n) => new RegExp("(?:^|[^a-z])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:[^a-z]|$)").test(txt));
 }
