@@ -18,7 +18,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 slug = 'potomac-eagle-scenic-railroad-romney-west-virginia'
 src = open(os.path.join(here, slug + '.prev.html')).read()
 s = src
-PUB = sys.argv[1] if len(sys.argv) > 1 else '2026-12-09T01:40:00-08:00'   # publish moment, Pacific (step 10)
+PUB = sys.argv[1] if len(sys.argv) > 1 else '2026-12-09T01:37:00-08:00'   # publish moment, Pacific (step 10)
 U = 'https://www.rallytakesthetrain.com/museums/' + slug
 
 def rep(old, new, count=1):
