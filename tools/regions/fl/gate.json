@@ -131,7 +131,8 @@
  "compare_dirs": [
   "tools/regions/ma/pages",
   "tools/regions/al/pages",
-  "tools/regions/va/pages"
+  "tools/regions/va/pages",
+  "tools/regions/ca/pages"
  ],
  "allow_magic": [],
  "recheck": "recheck.json"
