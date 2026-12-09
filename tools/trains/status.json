@@ -1442,20 +1442,20 @@
  "ky-new-haven-brunch-with-santa": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: Santa meets families at the brunch, not on the train.",
-  "tickets": "On sale: seats on every one of the 2 days listed, December 13 to December 20 (checked December 4, 2026)",
-  "price": "Adults $73; children 2 and up $58; reservations required",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: Santa meets families at the brunch, not on the train. Dec 9: calendar and fares reread (Dec 13 and 20 at 9:45 am both open; FareHarbor sells Adult, ages 13+, $73 and Child, ages 2 to 12, $58).",
+  "tickets": "On sale: seats on both Sundays, December 13 and December 20 (checked December 9, 2026)",
+  "price": "Adults (13 and up) $73; children 2 to 12 $58; reservations required",
   "price_low": 58,
   "price_high": 73,
   "tiers": [
    [
-    "Adult",
+    "Adult (13+)",
     73.0,
     ""
    ],
    [
-    "Child (2 and up)",
+    "Child (2 to 12)",
     58.0,
     ""
    ]
@@ -2495,9 +2495,9 @@
  "ky-new-haven-day": {
   "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/kyrail/items/129258/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out: every remaining train is waitlist only (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 9: calendar reread; every December 12 to 20 departure and its Premium Seating item sold out.",
+  "tickets": "Sold out: every remaining train, Premium Seating included, is sold out (checked December 9, 2026)",
   "tiers": [
    [
     "Adult (13+)",
@@ -2527,9 +2527,9 @@
  "ky-new-haven-evening": {
   "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/kyrail/items/129262/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out: every remaining train is waitlist only (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 9: calendar reread; every December 12 to 20 departure and its Premium Seating item sold out.",
+  "tickets": "Sold out: every remaining train, Premium Seating included, is sold out (checked December 9, 2026)",
   "tiers": [
    [
     "Adult (13+)",

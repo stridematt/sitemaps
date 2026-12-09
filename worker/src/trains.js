@@ -2771,13 +2771,18 @@ var MUSEUM_HERO = {
       { key: "gcr-4", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2026/03/gcr-train-mp57-sb-diesel.jpg", alt: "The silver and gold Grand Canyon Railway diesel train crossing a small bridge in a forested canyon", cap: "The silver and gold Grand Canyon Railway diesel train crossing a small bridge in a forested canyon" },
     ],
   },
+  // Dec 9 2026 (batch 8, museum agent I; Matt: a Christmas photo first): Santa waving beside a painting of a steam
+  // locomotive, the image of the museum's Santa Express Premium Seating FareHarbor item (697533), cropped by Filestack to
+  // 21:9 from row 150 so his hat stays in the band; the North Pole Express ticket photo is already in the post's
+  // Christmas section (its 21:9 band cuts off the conductor's head)
   "/museums/kentucky-railway-museum-new-haven": {
     variant: "band",
     credit: { name: "Kentucky Railway Museum", url: "https://kyrail.org/" },
     photos: [
-      { key: "kyrail-1", w: 2560, h: 1778, src: "https://cdn.filestackcontent.com/7OKC4MRxQD6DbuFkuXZA", alt: "A yellow and blue Santa Fe diesel leads the Kentucky Railway Museum's passenger coaches past a fence line on the old L&N Lebanon Branch", cap: "On the old L&N Lebanon Branch" },
+      { key: "kyrail-santa", w: 2560, h: 1097, src: "https://cdn.filestackcontent.com/crop=dim:[0,150,2560,1097]/KlidOTV2S6GFoyZjWeS5", alt: "Santa in his red suit and white gloves waves at the Kentucky Railway Museum, a painting of a steam locomotive on the wall behind him", cap: "Santa at the Kentucky Railway Museum" },
     ],
     more: [
+      { key: "kyrail-1", w: 2560, h: 1778, src: "https://cdn.filestackcontent.com/7OKC4MRxQD6DbuFkuXZA", alt: "A yellow and blue Santa Fe diesel leads the Kentucky Railway Museum's passenger coaches past a fence line on the old L&N Lebanon Branch", cap: "On the old L&N Lebanon Branch" },
       { key: "kyrail-2", w: 1798, h: 946, src: "https://cdn.filestackcontent.com/TKPOS4ZlSvike1ZZYCy7", alt: "Black L&N diesel No. 41 rolling through farm fields near New Haven, Kentucky", cap: "Black L&N diesel No. 41 rolling through farm fields near New Haven, Kentucky" },
       { key: "kyrail-3", w: 1727, h: 908, src: "https://cdn.filestackcontent.com/7tRXpBXRGC1FBKD447z9", alt: "A conductor punches a little girl's ticket aboard the North Pole Express while her mother holds her", cap: "A conductor punches a little girl's ticket aboard the North Pole Express while her mother holds her" },
       { key: "kyrail-4", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/sFsyx0PYTSTKWnf92riw", alt: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum", cap: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum" },
