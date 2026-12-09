@@ -1,0 +1,46 @@
+# Virginia state flagship and its this-weekend page: how it was built (Dec 9 2026)
+
+Settings: `worker/src/wk-cities/virginia-va.js`. Test: `worker/test/wk-city-virginia-va.test.mjs`.
+Region plan: [../virginia-regions.md](../virginia-regions.md). Built by [../region-guide-playbook.md](../region-guide-playbook.md),
+after Roanoke and the Blue Ridge, Northern Virginia and Hampton Roads.
+
+**1. A state guide.** `/virginia-events/best-christmas-activities` has no city segment, the first guide like that. Its
+base `/christmas-events/virginia-va` is a placeholder: `tools/regions/va/va-region.sql` adds a `gone` row there and a
+`live` `main` row at the guide, both on place `US-VA/virginia` (a city-kind place of its own, so it never collides with
+the `US-VA` state hub row). `wkcity.test.mjs` now accepts a guide path without a city segment.
+
+**2. Events (38).** The towns outside the region guides had only 12 upcoming events, so the page is the state's best-of:
+- 9 stored events in its own towns (Ashland, Powhatan, Spotsylvania, Fredericksburg, Harrisonburg, Danville), rechecked on
+  the hosts' pages Dec 9, plus Light Up the Tracks in Ashland.
+- 3 new big events: Monticello's Family Holiday Tour, Winter Wander at Boar's Head (Charlottesville) and the Historic
+  Fredericksburg Foundation Candlelight Tour (RTT-0099028 to RTT-0099030, pages from `tools/regions/va/events/`).
+- The biggest events of the Richmond, Norfolk and Virginia Beach guides (GardenFest, Legendary Santa, the Richmond and
+  Ballet Virginia Nutcrackers, Sensory Santa, Garden of Lights, Winterfest, the Lynnhaven boat parade), from their cards.
+- Six top picks from each region guide (`PICKS` in `ev_va.py`), the same host-checked cards.
+Left off: VRE Santa Train (sold out), Santa's Little Helpers (no 2026 date), A Country Polar Express (ends Dec 9), and the
+parades already past (Richmond, Ashland, Colonial Heights, Danville, the Oceanfront).
+
+**3. SQL.** `va-region.sql` (place, page rows, the 3 new events, listings for all 38) and `va-fixes.sql` (made with
+`mk_fix_region.py ev_va_fix`: only the 9 stored events in the state guide's own towns; the other cards' events belong to
+their own guides' fixes).
+
+**4. Build changes.** `build_region.py` takes `state`, `around` and `area` from `reg_<key>.py`: "across Virginia" instead of
+"in and around Virginia", "Virginia Christmas events" instead of "Virginia-area", a three-step breadcrumb (Home >
+Christmas Events for Kids > Virginia), a back link to the national hub, and a pointer to the region guides instead of
+the state hub. Region guides build unchanged (checked byte for byte).
+
+**5. Search Console (GW, 28 days to Dec 9).** Light Up the Tracks ~750 impressions at the best click rate in the state;
+GardenFest ~1,400 (the Richmond guide's own); train searches ~1,000 (the train guide's own); the parades are past. So:
+- `landmark` "Ashland's Light Up the Tracks" (Richmond's page names the card "Light Up the Tracks in Ashland", which would
+  fail the FAQ leak check); `guideWord` "Lights". Guide title "Virginia Christmas Lights and Events 2026: 38 Activities",
+  description led by Light Up the Tracks and Legendary Santa (GardenFest left to the Richmond guide).
+- `wkLandmark` "Winter Wander at Boar's Head", so the weekend description leads with a different event.
+- `wkfixture.mjs`: a name inside the page's own name ("Virginia" in "Northern Virginia") is not a cross-city leak.
+
+**6. Areas** by ZIP: Richmond and Ashland; Charlottesville and the Shenandoah Valley; Fredericksburg and Spotsylvania;
+Northern Virginia; Hampton Roads and Virginia Beach; Roanoke, Lynchburg and Danville. `r` 1 (offers from Richmond to Charlottesville; events come from the guide). Christmas Live hub
+`richmond-va`; train metro `richmond`.
+
+**7. Held out of Google** (`RTT_NOINDEX`, `FLAGSHIP_HOLD`): the guide, its weekend page and the 3 new event pages. At
+release the guide and weekend page come out; the event pages stay held. Later: 301 `/christmas-events/virginia` and the
+member town pages to this guide.
