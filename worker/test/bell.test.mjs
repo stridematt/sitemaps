@@ -11,7 +11,11 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 {
   assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
   new Function(BELL_JS);
-  assert.ok(BELL_JS.length < 16000, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 18000, "the bell stays small: " + BELL_JS.length);
+  // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
+  assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
+  assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");
+  assert.ok(/prefers-reduced-motion:reduce\)\{[^@]*animation:none!important/.test(BELL_JS), "not for visitors who ask for less motion");
   assert.ok(!/[\u2013\u2014]|magical/i.test(BELL_JS), "voice: no dashes");
   console.log("ok bell asset", BELL_JS.length, "characters");
 }
@@ -87,6 +91,7 @@ const push = (perm, answer) => (w) => {
   let p = perm; const N = function () {};
   Object.defineProperty(N, "permission", { get: () => p });
   N.requestPermission = () => { w.__asked = (w.__asked || 0) + 1; p = answer; return Promise.resolve(answer); };
+  w.__perm = (v) => { p = v; answer = v; };
   w.Notification = N; w.PushManager = function () {};
   const reg = { pushManager: { subscribe: async () => ({ endpoint: "https://fcm.googleapis.com/fcm/send/x" }) } };
   Object.defineProperty(w.navigator, "serviceWorker", { value: { register: async () => reg, ready: Promise.resolve(reg) }, configurable: true });
@@ -101,6 +106,7 @@ const push = (perm, answer) => (w) => {
   t.click(".rtb-b");
   assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
   assert.equal(b.getAttribute("aria-expanded"), "true");
+  assert.ok(t.q(".rtb").classList.contains("seen"), "pressed: the phone pulse stops");
   assert.equal(t.w.__asked || 0, 0, "opening the card never asks the browser");
   t.click(".rtn-y"); await wait(30);
   assert.equal(t.w.__asked, 1);
@@ -122,10 +128,18 @@ const push = (perm, answer) => (w) => {
   assert.ok(t.q(".rtb"), "closing the card keeps the bell");
   t.w.close();
 
-  // blocked in the browser: how to unblock, and a calendar reminder; No thanks puts the bell away
+  // blocked in the browser: the card is still about browser notifications (how to allow them, and Turn on notifications);
+  // the calendar reminder is one press away, and No thanks puts the bell away
   t = await bell(push("denied", "denied"));
   t.click(".rtb-b");
   assert.equal(t.q(".rtn").getAttribute("data-state"), "blocked");
+  assert.match(t.q(".rtn-t").textContent, /blocking notifications from this site\. To allow them, .*address bar.*Then press Turn on notifications\./);
+  assert.ok(t.q(".rtn-y") && t.q(".rtn-k") && !t.q("a.rtn-c"), "Turn on notifications first; no calendar links yet");
+  t.click(".rtn-y"); await wait(20);
+  assert.equal(t.w.__asked || 0, 0, "a blocked browser is not asked");
+  assert.match(t.q(".rtn-t").textContent, /still blocked/);
+  t.click(".rtn-k");
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "calendar");
   assert.equal(t.d.querySelectorAll("a.rtn-c").length, 2);
   assert.match(t.q('a.rtn-c[data-cal="google"]').href, /^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE&text=Christmas%20Live/);
   assert.match(decodeURIComponent(t.q('a.rtn-c[data-cal="ics"]').href), /RRULE:FREQ=DAILY;COUNT=\d+\r\nSUMMARY:Christmas Live: new videos today/);
@@ -134,10 +148,27 @@ const push = (perm, answer) => (w) => {
   assert.ok(!t.q(".rtb"), "gone");
   t.w.close();
 
-  // no notifications in this browser (an iPhone in Safari): the calendar reminder
+  // blocked, then allowed in the browser's own settings while the card is open: it carries on by itself
+  t = await bell(push("denied", "denied"));
+  t.click(".rtb-b");
+  t.w.__perm("granted"); await wait(1800);
+  assert.equal(t.w.localStorage.getItem("rg-push"), "1", "subscribed without another press");
+  assert.match(t.q(".rtn-t").textContent, /Notifications are on/);
+  t.w.close();
+  // blocked, then reset to "ask" in the browser: the card goes back to the plain question
+  t = await bell(push("denied", "denied"));
+  t.click(".rtb-b");
+  t.w.__perm("default"); await wait(1800);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
+  assert.equal(t.w.__asked || 0, 0);
+  t.w.close();
+
+  // no notifications in this browser (an iPhone in Safari, an in-app browser): what to do, with the calendar one press away
   t = await bell(null);
   t.click(".rtb-b");
   assert.equal(t.q(".rtn").getAttribute("data-state"), "nopush");
+  assert.ok(!t.q(".rtn-y") && t.q(".rtn-k") && !t.q("a.rtn-c"));
+  t.click(".rtn-k");
   t.q("a.rtn-c").addEventListener("click", (e) => e.preventDefault());
   t.click("a.rtn-c");
   assert.equal(t.w.localStorage.getItem("rg-rem"), "1");
