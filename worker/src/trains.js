@@ -2407,8 +2407,21 @@ var MUSEUM_HERO = {
     ],
   },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
+    variant: "band",
     credit: { name: "Hoosier Valley Railroad Museum", url: "https://www.hoosiervalley.org/" },
+    // Dec 9 2026 (batch 7, museum agent E; Matt: a Christmas photo first): the museum's first class private car (the
+    // N&W 300 on its Santa Train booking page) dressed for Christmas with garland, small lit trees and red and green
+    // light, from the Santa Train's FareHarbor listing (item 457853). Filestack crops off the "First-Class Private Car"
+    // caption printed across the bottom of the photo; the 21:9 band at 50% 58% keeps the trees, garland and lamps in
+    // frame (checked Dec 9). FareHarbor's only Santa photo is a stock picture, so it is not used. The same car with its
+    // table set and the old first photos follow.
     photos: [
+      { key: "hoosier-valley-xmas-car", w: 2048, h: 1230, src: "https://cdn.filestackcontent.com/crop=dim:[0,0,2048,1230]/KX8Z1471TyG7SAU9yCFx",
+        alt: "A wood-paneled railroad business car with striped armchairs, table lamps, small lit Christmas trees and garland under red and green light", cap: "The first class private car dressed for the Santa Train" },
+    ],
+    more: [
+      { key: "hoosier-valley-xmas-table", w: 2048, h: 1230, src: "https://cdn.filestackcontent.com/crop=dim:[0,0,2048,1230]/vzpFfLBSpW4PvtNbZIu4",
+        alt: "A long table with a red cloth beside a lit Christmas tree inside a wood-paneled railroad car, garland along the walls", cap: "A table set for Christmas in the private car" },
       { key: "hoosier-valley-kankakee-bridge", w: 1600, h: 900, src: "https://www.hoosiervalley.org/application/files/8616/8834/8600/DM_and_IR_814_Crossing_Kankakee_River.jpg",
         alt: "Duluth, Missabe and Iron Range diesel No. 814 pulling a passenger car across the Kankakee River bridge at English Lake, trees reflected in the water", cap: "Crossing the Kankakee River at English Lake" },
       { key: "hoosier-valley-erie-310", w: 1600, h: 900, src: "https://www.hoosiervalley.org/application/files/1616/8834/7383/Erie_Lackawanna_310_Crossing_Mulberry.jpg",
