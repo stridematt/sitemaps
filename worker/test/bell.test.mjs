@@ -152,7 +152,10 @@ function load(ls, opt = {}) {
 async function bell(setup, path = "/our-story", html = page, after = 60) {
   const events = [];
   const dom = new JSDOM(html, { url: "https://www.rallytakesthetrain.com" + path, runScripts: "dangerously", pretendToBeVisual: true,
-    beforeParse(w) { w.gtag = (a, name, p) => events.push(name + (p && (p.state || p.method || p.source || p.answer) ? ":" + (p.state || p.method || p.source || p.answer) : "")); setup && setup(w); } });
+    // by default the visitor has pressed the bell a moment ago: no card opening by itself and no unread badge, so each
+    // test below starts from a quiet bell; the tests of those two take the marks away again
+    beforeParse(w) { w.gtag = (a, name, p) => events.push(name + (p && (p.state || p.method || p.source || p.answer) ? ":" + (p.state || p.method || p.source || p.answer) : ""));
+      w.localStorage.setItem("rtl-bell-t", String(Date.now())); w.localStorage.setItem("rtl-bell-s", String(Date.now())); setup && setup(w); } });
   const w = dom.window; w.eval(BELL_JS); await wait(after);
   w.document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("a")) e.preventDefault(); });   // jsdom cannot follow links
   return { w, d: w.document, events, q: (s) => w.document.querySelector(s), click: (s) => w.document.querySelector(s).dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true })) };
@@ -525,7 +528,8 @@ const push = (perm, answer) => (w) => {
   assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.sessionStorage.getItem("rtl-bell-cd") === "1"); t.w.close();
   // the mark waits for the trains hub, and the Christmas Live mark does nothing there
   t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-ev", "1"); w.performance.now = () => 9e3; }, "/christmas-live-around-the-world", page, 3700);
-  assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.sessionStorage.getItem("rtl-bell-ev") === "1"); t.w.close();
+  assert.ok(t.q(".rtb") && t.w.sessionStorage.getItem("rtl-bell-ev") === "1", "the trains hub's mark is not used on another page");
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "trains", "(the card here is Christmas Live's own follow-up)"); t.w.close();
 
   // Dec 9 2026, the sleigh: once per visitor, on a computer with a mouse, Santa's sleigh flies in from the far side of the
   // screen to the bell, and the bell rings when it lands. One element, moved by the browser's own animation.
@@ -610,15 +614,15 @@ const push = (perm, answer) => (w) => {
   // a ride's own page, a city's page: no automatic card (the hubs only)
   t = await bell(anyone(LOCAL), "/christmas-train-rides/ohio/polar-express-train-ride-dennison", page, 3700);
   assert.ok(t.q(".rtb") && !t.q(".rtn")); t.w.close();
-  // the Christmas Live page: the notification invite goes first while it can still be shown; a subscriber gets the trains card
+  // the Christmas Live page: the trains near them, for a subscriber too
   t = await bell(anyone(LOCAL), "/christmas-live-around-the-world", page, 3700);
-  assert.ok(t.q(".rtb") && !t.q(".rtn") && !t.w.sessionStorage.getItem("rtl-bell-au"), "the invite's page: no follow-up ahead of it"); t.w.close();
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "trains"); t.w.close();
   t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.setItem("rg-push", "1")), "/christmas-live-around-the-world", page, 3700);
   assert.equal(t.q(".rtn").getAttribute("data-state"), "trains", "a subscriber on Christmas Live: the trains near them"); t.w.close();
 
   // the badge: a visitor who was here before (first seen more than six hours ago) sees how many cities have new videos today
   const old = String(Date.now() - 8 * 3600e3);
-  t = await bell(anyone(LOCAL, 3e3, (w) => w.localStorage.setItem("rtl-bell-f", old)), "/our-story", page, 1700);
+  t = await bell(anyone(LOCAL, 3e3, (w) => { w.localStorage.setItem("rtl-bell-f", old); w.localStorage.removeItem("rtl-bell-s"); }), "/our-story", page, 1700);
   assert.equal(t.q(".rtb-b .rtb-n").textContent, "12");
   assert.equal(t.q(".rtb-b").getAttribute("aria-label"), "Get Christmas Live notifications. New videos from 12 cities today");
   assert.equal(t.w.__liveAsked, 1);
@@ -626,11 +630,60 @@ const push = (perm, answer) => (w) => {
   assert.ok(!t.q(".rtb-n") && +t.w.localStorage.getItem("rtl-bell-s") > 0, "opening the card clears it and remembers");
   assert.equal(t.q(".rtb-b").getAttribute("aria-label"), "Get Christmas Live notifications");
   t.w.close();
-  // a first visit asks for nothing and shows no badge; so does a visitor who opened the card an hour ago
-  t = await bell(anyone(LOCAL, 3e3), "/our-story", page, 1700);
-  assert.ok(!t.q(".rtb-n") && !t.w.__liveAsked && +t.w.localStorage.getItem("rtl-bell-f") > 0); t.w.close();
+  // Dec 9 2026 (Matt: "a little icon that makes it look like they have an unread message like a red 1"): a first visit
+  // asks the server for nothing and shows a red 1; a press on the bell clears it; a visitor who pressed it an hour ago has none
+  t = await bell(anyone(LOCAL, 3e3, (w) => w.localStorage.removeItem("rtl-bell-s")), "/our-story", page, 1700);
+  assert.equal(t.q(".rtb-b .rtb-n").textContent, "1");
+  assert.ok(!t.w.__liveAsked && +t.w.localStorage.getItem("rtl-bell-f") > 0);
+  assert.equal(t.q(".rtb-b").getAttribute("aria-label"), "Get Christmas Live notifications", "the 1 is a cue, not a count: it is not read out");
+  t.click(".rtb-b"); assert.ok(!t.q(".rtb-n")); t.w.close();
   t = await bell(anyone(LOCAL, 3e3, (w) => { w.localStorage.setItem("rtl-bell-f", old); w.localStorage.setItem("rtl-bell-s", String(Date.now() - 3600e3)); }), "/our-story", page, 1700);
   assert.ok(!t.q(".rtb-n") && !t.w.__liveAsked); t.w.close();
+
+  // Dec 9 2026 (Matt: "the new version does not auto open the tool tip. make it auto open it so they can see it and they
+  // can close it if they want"): the card opens by itself for every visitor about two seconds after the bell arrives,
+  // at most once every twelve hours; it leaves the unread badge; the x closes it
+  const fresh = (setup) => (w) => { push("default", "granted")(w); w.localStorage.removeItem("rtl-bell-t"); w.localStorage.removeItem("rtl-bell-s"); setup && setup(w); };
+  t = await bell(fresh(), "/our-story", page, 1200);
+  assert.ok(t.q(".rtb") && !t.q(".rtn"), "not at once");
+  await wait(1500);
+  assert.ok(t.q(".rtb.open") && t.q(".rtn").getAttribute("data-state") === "ask", "the card opens by itself");
+  assert.ok(t.q(".rtn").classList.contains("mini"), "marked short for phones");
+  assert.match(BELL_JS, /max-width:759px\)\{[^@]*\.rtn\.mini \.rtn-v,\.rtn\.mini \.rtn-d,\.rtn\.mini \.rtn-t[^{]*\{display:none\}/, "on a phone it is the title and the buttons only");
+  assert.ok(+t.w.localStorage.getItem("rtl-bell-t") > 0 && t.events.includes("live_push_invite_view:ask"));
+  assert.equal(t.q(".rtb-n").textContent, "1", "opened by itself: still unread");
+  assert.equal(t.w.__asked || 0, 0, "it never asks the browser by itself");
+  t.click(".rtn-y"); await wait(40);
+  assert.ok(!t.q(".rtn").classList.contains("mini") && t.w.localStorage.getItem("rg-push") === "1", "a press inside makes it the full card");
+  t.w.close();
+  t = await bell(fresh(), "/our-story", page, 2800);
+  t.click(".rtn-x"); await wait(60);
+  assert.ok(t.q(".rtb") && !t.q(".rtb.open") && t.q(".rtb-n"), "closed with the x: the bell and its badge stay");
+  t.click(".rtb-b"); await wait(80);
+  assert.ok(t.q(".rtb.open") && !t.q(".rtn").classList.contains("mini") && !t.q(".rtb-n"), "a press on the bell: the full card, read");
+  t.w.close();
+  // not again within twelve hours; again after; a press on the bell counts as having seen it
+  t = await bell(fresh((w) => w.localStorage.setItem("rtl-bell-t", String(Date.now() - 11 * 3600e3))), "/our-story", page, 2800);
+  assert.ok(!t.q(".rtn")); t.w.close();
+  t = await bell(fresh((w) => w.localStorage.setItem("rtl-bell-t", String(Date.now() - 13 * 3600e3))), "/our-story", page, 2800);
+  assert.ok(t.q(".rtb.open")); t.w.close();
+  t = await bell(fresh(), "/our-story", page, 300);
+  t.click(".rtb-b"); t.click(".rtn-x"); await wait(2600);
+  assert.ok(!t.q(".rtb.open") && +t.w.localStorage.getItem("rtl-bell-t") > 0, "opened by hand first: it does not open again by itself"); t.w.close();
+  // for a subscriber and after "No thanks" too (the card without the notification part); for a blocked browser too
+  t = await bell(fresh((w) => w.localStorage.setItem("rtl-bell-off", "1")), "/our-story", page, 2800);
+  assert.ok(t.q(".rtb.open") && t.q(".rtn").getAttribute("data-state") === "nav"); t.w.close();
+  t = await bell((w) => { push("denied", "denied")(w); w.localStorage.removeItem("rtl-bell-t"); }, "/our-story", page, 2800);
+  assert.ok(t.q(".rtb.open") && t.q(".rtn").getAttribute("data-state") === "blocked" && !t.q(".rtn-s")); t.w.close();
+  // it waits while the visitor is typing, and it does not stack with a follow-up: on a hub, the card first, the follow-up on a later page
+  t = await bell(fresh((w) => { w.addEventListener("DOMContentLoaded", () => {}); }), "/our-story", page.replace("<body>", '<body><input id="qa-in">'), 100);
+  t.q("#qa-in").focus(); await wait(2700);
+  assert.ok(!t.q(".rtn"), "typing: not now");
+  t.q("#qa-in").blur(); await wait(800);
+  assert.ok(t.q(".rtb.open"), "done typing: it opens"); t.w.close();
+  t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.removeItem("rtl-bell-t")), "/christmas-train-rides", page, 3700);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "ask", "the bell's own card on this page");
+  assert.ok(!t.w.sessionStorage.getItem("rtl-bell-au") && !t.q(".rtb").classList.contains("ring"), "and no follow-up on top of it"); t.w.close();
 
   // twice on one page: one bell
   t = await bell(null); t.w.eval(BELL_JS); assert.equal(t.d.querySelectorAll(".rtb").length, 1); t.w.close();
