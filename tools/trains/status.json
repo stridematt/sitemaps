@@ -3068,7 +3068,7 @@
  "pa-ebt": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
-  "checked": "2026-12-08",
+  "checked": "2026-12-09",
   "price": "Coach $28 adults, $22 children 2 to 12; caboose $32 and $26; 1 and under free on a lap",
   "price_low": 22,
   "price_high": 32,
@@ -3101,7 +3101,7 @@
   ],
   "note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "steam": true,
-  "tickets": "On sale on the railroad's FareHarbor calendar; Sunday trains leave at 1:00, 2:30, 4:00 and 5:30 pm"
+  "tickets": "On sale: on December 9, 2026, 25 of the 26 remaining departures were open and the Saturday, December 12 4:00 pm train was sold out; Fridays run at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sundays at 1:00, 2:30, 4:00 and 5:30 pm"
  },
  "ct-danbury": {
   "status": "update",
