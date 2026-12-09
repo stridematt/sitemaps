@@ -230,6 +230,21 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   - Measured on Dec 9 before this change: the bell had been live since 11 pm on Dec 8, so Google Analytics held only
     the old pop-up's numbers (Dec 7: shown 319 times, notifications turned on 6 times; Dec 8: 349 and 12). The new
     events were seen leaving the browser for Google Analytics; the first full day of the new funnel is Dec 9.
+- **The card opens by itself, and the bell has an unread badge** (Matt, Dec 9: "the new version does not auto open
+  the tool tip. make it auto open it so they can see it and they can close it if they want. also add a little icon
+  that makes it look like they have an unread message like a red 1").
+  - The bell's own card opens by itself for every visitor about two seconds after the bell arrives (after the sleigh
+    has landed, where it flies), at most once every twelve hours (`rtl-bell-t`; a press on the bell counts as having
+    seen it). It waits while a video or dialog is open or the visitor is typing. This replaces the invite described
+    below (only for a visitor who could still be asked, twenty seconds into a third page, twice at most).
+  - On a phone the card that opened by itself is short (`card.mini`: the title, Watch Christmas Live, Turn on
+    notifications and No thanks, about a quarter of the screen), so it does not cover the page a visitor has just
+    arrived on. A press inside it, or on the bell, gives the full card.
+  - It never asks the browser for permission by itself; that still waits for a press.
+  - A page where it opens gets no follow-up card on top of it; the follow-ups come on later pages of the visit.
+  - Every visitor who has not pressed the bell in the last six hours sees a red 1 on it. For a visitor who has been
+    here before it is the real count of cities with new videos today (above 99: "99+"). A press on the bell or on a
+    link in its card clears it; a card that opened by itself and was closed leaves it.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
