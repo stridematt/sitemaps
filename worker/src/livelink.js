@@ -37,7 +37,8 @@ export function globeIndex(j) {
   const list = ((j && j.cities) || []).filter((c) => c && c.hub && c.n > 0 && c.lat != null && c.lng != null);
   if (!list.length) return null;
   const by = new Map(); for (const c of list) by.set(c.hub, c);
-  return { list, by };
+  // Dec 8 2026: the newest videos and the totals ride along, for the notification bell's card (src/bell/index.js bellLive)
+  return { list, by, latest: ((j && j.latest) || []).filter((x) => x && x.id && x.hub), totals: (j && j.totals) || {} };
 }
 export function liveFor(G, q) {
   if (!G || !q) return null;
