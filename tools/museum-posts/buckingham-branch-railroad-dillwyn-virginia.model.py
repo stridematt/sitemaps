@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"
+PUBLISH_AT = "2026-12-09T11:19:00-08:00"
 # Buckingham Branch Railroad (Dillwyn, VA) to the Colebrookdale standard, Dec 9 2026 (batch 8, museum agent C).
 # Like Conway Scenic and Heart of Dixie, this post had never been converted to the Arkansas & Missouri design (amx-page):
 # it still had the old layout, the Rally "look inside" flip book, a Rally book section and Amazon card. So this builder
