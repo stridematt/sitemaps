@@ -10,7 +10,7 @@
   var T = {
     fr: { mon: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], dow: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
       now: 'En cours', to: 'jusqu’au ', open: 'ouvert', ended: 'Terminé le ', openH: 'Ouvert ', today: 'Aujourd’hui', free: 'Gratuit', tickets: 'Billets', onNow: 'En ce moment · ',
-      ad: 'Publicité', adOff: 'Masquer les pubs pour 1 $ →', live: 'Voir en direct', recap: 'Voir le résumé', preview: 'Voir à quoi s’attendre', liveS: 'Noël se vit en direct partout dans le monde', globe: 'Sur le globe de Noël en direct de Rally',
+      ad: 'Publicité', live: 'Voir en direct', recap: 'Voir le résumé', preview: 'Voir à quoi s’attendre', liveS: 'Noël se vit en direct partout dans le monde', globe: 'Sur le globe de Noël en direct de Rally',
       share: 'Partager', weekly: 'Chaque semaine', cal: 'Agenda', addCal: 'Ajouter à l’agenda', mails: 'Recevoir chaque semaine les meilleures sorties de Noël',
       find: 'Trouver une sortie', findA: 'Trouver des sorties', when: 'Quand', coming: 'À venir', week: 'Ce week-end', next7: '7 prochains jours', paid: 'Payant', indoor: 'En intérieur', little: 'Tout-petits',
       kind: 'Type de sortie', every: 'Tous les types', q: 'Père Noël, patinoire, Casse-Noisette…', qA: 'Rechercher une sortie', none: 'Aucune sortie ne correspond.', clear: 'Effacer les filtres', ev1: ' sortie', evN: ' sorties',
@@ -18,7 +18,7 @@
       where: ['Où', 'Lieu'], cost: ['Prix', 'Tarif'], from: /\b(?:dès|à partir de|from)\b/i, addr: /^\s*adresse\s*$/i },
     de: { mon: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'], dow: ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'],
       now: 'Jetzt', to: 'bis ', open: 'geöffnet', ended: 'Beendet am ', openH: 'Geöffnet ', today: 'Heute', free: 'Kostenlos', tickets: 'Tickets', onNow: 'Läuft gerade · ',
-      ad: 'Anzeige', adOff: 'Werbung für 1 $ ausblenden →', live: 'Jetzt live ansehen', recap: 'Rückblick ansehen', preview: 'Vorschau ansehen', liveS: 'Weihnachten live aus aller Welt', globe: 'Auf Rallys Weihnachts-Live-Globus',
+      ad: 'Anzeige', live: 'Jetzt live ansehen', recap: 'Rückblick ansehen', preview: 'Vorschau ansehen', liveS: 'Weihnachten live aus aller Welt', globe: 'Auf Rallys Weihnachts-Live-Globus',
       share: 'Teilen', weekly: 'Wochentipps', cal: 'Kalender', addCal: 'Zum Kalender hinzufügen', mails: 'Jede Woche die besten Weihnachtstermine per E-Mail',
       find: 'Veranstaltung finden', findA: 'Veranstaltungen finden', when: 'Wann', coming: 'Demnächst', week: 'Dieses Wochenende', next7: 'Nächste 7 Tage', paid: 'Kostenpflichtig', indoor: 'Drinnen', little: 'Für die Kleinsten',
       kind: 'Art der Veranstaltung', every: 'Alle Arten', q: 'Nikolaus, Eislaufen, Nussknacker…', qA: 'Veranstaltungen suchen', none: 'Nichts gefunden.', clear: 'Filter zurücksetzen', ev1: ' Veranstaltung', evN: ' Veranstaltungen',
@@ -124,7 +124,7 @@
   function adAfter(at) {
     var box = d.createElement('aside');
     box.className = 'rtt-ad ex-ad'; box.setAttribute('aria-label', t('ad', 'Advertisement'));
-    box.innerHTML = '<p class="rtt-ad__label">' + t('ad', 'Advertisement') + '<a class="rtt-af-link" href="/ad-free">' + t('adOff', 'Hide ads for $1 →') + '</a></p>' +
+    box.innerHTML = '<p class="rtt-ad__label">' + t('ad', 'Advertisement') + '</p>' +
       '<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-hh+z+68-1u-8p" data-ad-client="ca-pub-9969492367151468" data-ad-slot="8923300643"></ins>';
     at.parentNode.insertBefore(box, at.nextSibling);
     try { (w.adsbygoogle = w.adsbygoogle || []).push({}); } catch (x) {}
