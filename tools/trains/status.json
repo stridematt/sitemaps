@@ -3713,5 +3713,33 @@
   "lat": 33.09882,
   "lng": -86.75016,
   "geo_src": "station"
+ },
+ "pa-trolley": {
+  "status": "update",
+  "tickets": "On sale, nearly sold out: the last few seats on the remaining December 12, 13, 19 and 20 times on the FareHarbor calendar (checked December 9, 2026)",
+  "few_left": true,
+  "tiers": [
+   [
+    "Adults",
+    26.0,
+    ""
+   ],
+   [
+    "Seniors",
+    25.0,
+    "ages 62+"
+   ],
+   [
+    "Children",
+    25.0,
+    "ages 3 to 17"
+   ]
+  ],
+  "price": "$26 adults, $25 seniors 62 and up and children 3 to 17; 2 and under free on an adult's lap",
+  "price_low": 25.0,
+  "price_high": 26.0,
+  "note": "FareHarbor lists open Santa Trolley times on December 12, 13, 19 and 20 only, most with a seat or two left; fares from the booking page and the museum's event page.",
+  "source": "https://fareharbor.com/embeds/book/pa-trolley/items/668658/calendar/",
+  "checked": "2026-12-09"
  }
 }
