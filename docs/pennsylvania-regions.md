@@ -36,6 +36,15 @@ Ironstone Ranch (1,771), Pittsburgh Botanic Garden (1,711), Zoo Lights (1,643), 
 (1,502). Town pages: Pittsburgh (1,886), Lancaster (1,455), Altoona (1,371), Philadelphia (1,350), Harrisburg (1,096),
 Allentown (892), Scranton (570), York (526), Reading (507), Mechanicsburg (430).
 
+Pass 1 queries (28 days): the Lehigh Gorge Santa trains lead by far ("lehigh gorge scenic railway tickets" 2,823, "jim
+thorpe christmas train" 495 and a dozen variants; the event page wins them at position 7 to 9, so the Lehigh Valley guide
+keeps it out of its description, `guideSkip`). Then past tree lightings (Bethlehem 587, Doylestown 583, Easton candle 350,
+Wayne 167 at position 4.6 with clicks, Perkasie 103), Coca-Cola Park Illumination (427 + 101), the Bethlehem Christmas
+market (320, position 12, nobody wins it: a lead for the Lehigh Valley guide), Easton Festival of Trees (174), the West
+Chester parade (144, past), the New Hope Christmas train (113 + 95 Polar Express + 58), Elmwood Zoo Wild Lights (107 + 89 +
+77), the Malvern Christmas market (85, position 4.6). "fort wayne" and "christkindlmarkt mönchengladbach" rows are
+other places and do not count.
+
 ## Status
 
 | Step | Status |
