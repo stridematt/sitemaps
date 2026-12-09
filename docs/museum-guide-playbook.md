@@ -50,6 +50,9 @@ ads" house ad, the book boarding pass popup (`data-no-rbo` on `<body>`), and 13 
 
 Voice and facts
 - No em or en dashes, no exclamation marks, never "magical". Applies to every visible word, the hook included.
+  The one exception is the kids section ("Rally's Train Explorer": "Hi! I'm Rally the corgi", "All aboard!"): Matt
+  keeps its kids voice, exclamation marks included (Dec 8). Do not edit it; the audit leaves it out of the voice
+  checks.
 - Facts only from the railroad's own site, FareHarbor listing or FAQ, read this season. Say when they were checked
   ("Facts from the railroad's FAQ and FareHarbor pages, checked December 8, 2026").
 - Upgrades are additive. Keep every bit of existing history, the kids section and Museum Verified. Never turn a
@@ -183,10 +186,11 @@ touches every page, so it gets its own pass.
 | Headless Chrome got the bot check on the live site | Fetch with curl and serve that HTML to Playwright with `route.fulfill` |
 | A PR was merged before the last two commits were pushed | Check the merged head commit; open a follow-up PR |
 
-## 10. Open items
+## 10. Status and open items
 
-- The kids section copy ("Rally's Train Explorer": "Hi! I'm Rally the corgi", "All aboard!") has about 20 exclamation
-  marks per page, against the voice rule. It is the same template on every museum page; needs Matt's call before a
-  site-wide edit.
-- Other `MUSEUM_XMAS` pages still open with the ticket-first lead. Each needs its own researched `hook`.
+- **Not replicating yet (Dec 8).** Matt is still doing QA on Colebrookdale. Do not roll this page's changes out to
+  other museum guides until he says the model page is done.
+- When we replicate, every other `MUSEUM_XMAS` page gets its own researched history `hook` (section 8, step 4). The
+  ticket-first `lead` stays as the description.
+- Kids section voice: decided, leave it as is (section 3).
 - Site-wide Code Injection pass (section 5).

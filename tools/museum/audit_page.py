@@ -51,6 +51,16 @@ check("rtt-house-ad" not in re.sub(r"<(script|style)[\s\S]*?</\1>", "", h) or "r
 check(not re.search(r"Signed Copy|Look inside|flip book", re.sub(r"<!--[\s\S]*?-->|<(script|style)[\s\S]*?</\1>", "", h)), "no Rally book promos")
 
 post = h[h.find('class="rtt-post'):h.find("<footer")]
+# the kids section keeps its own voice, exclamation marks included (Matt, Dec 8): leave it out of the voice checks
+def cut_kids(x):
+    m = re.search(r'<(section|div)\b[^>]*\bid="rtt-kids"', x)
+    if not m: return x
+    tag, depth = m.group(1), 0
+    for t in re.finditer(rf"<(/?){tag}\b[^>]*>", x[m.start():]):
+        depth += -1 if t.group(1) else 1
+        if depth == 0: return x[:m.start()] + x[m.start() + t.end():]
+    return x
+post = cut_kids(post)
 txt = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[\s\S]*?</\1>", "", post))))
 for pat, name in [("—", "em dash"), ("–", "en dash"), (r"\s-\s", "spaced hyphen"), ("!", "exclamation mark"), (r"\bmagical\b", "the word magical")]:
     hits = [txt[max(0, m.start() - 50):m.end() + 30] for m in re.finditer(pat, txt, re.I)]
