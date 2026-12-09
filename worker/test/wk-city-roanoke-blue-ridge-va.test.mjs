@@ -26,3 +26,9 @@ assert.ok(p.includes('data-vi-search-term="Roanoke, Virginia"') && p.includes('d
 assert.equal((p.match(/id="book"/g) || []).length, 1, "one booking section");
 assert.ok(p.includes('data-vi-travel-date-from="2026-12-1'), "the widget searches the weekend's dates");
 console.log("ok   Roanoke and the Blue Ridge this-weekend page");
+// Dec 9 2026 (Matt: "make sure the breadcrumb path is perfect"): the trail names the guide as the guide does
+{ const g = JSON.parse((p.match(/<script type="application\/ld\+json"[^>]*>(\{[\s\S]*?"BreadcrumbList"[\s\S]*?)<\/script>/) || [])[1] || "{}");
+  const bc = (g["@graph"] || [g]).find((n) => n && n["@type"] === "BreadcrumbList");
+  const nm = bc.itemListElement.map((x) => x.name); assert.equal(nm[nm.length - 2], "Roanoke and the Blue Ridge"); assert.equal(nm[nm.length - 1], "This weekend");
+  assert.match(p, /<a href="\/virginia-events\/roanoke-blue-ridge\/best-christmas-activities">Roanoke and the Blue Ridge<\/a><span aria-hidden="true">\/<\/span><span>This weekend<\/span><\/nav>/);
+  console.log("ok   Roanoke weekend breadcrumb"); }
