@@ -524,9 +524,9 @@
  "co-leadville": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 31 days listed, December 4 to January 5 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar and booking pages on December 9, 2026.",
+  "tickets": "On sale through January 11, 2027 (checked December 9, 2026): every December 23 train and some December 21, 22 and 26 departures are sold out; other dates had seats",
   "price": "Lounge Car booths $98.10; 1007 Coach $87.50; Holiday Coach $71.60; children 3 and under free on a lap. Prices include fees.",
   "price_low": 71.6,
   "price_high": 98.1,

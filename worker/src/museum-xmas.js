@@ -622,10 +622,32 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days: museum page 'kentucky railway museum tickets' 17 impressions at 11.2 (0 clicks), 'new haven train ride' 8 at 8.6, 'new haven train museum' 5 at 9.8, 'kentucky railway museum' 4 at 19, 'kentucky train museum' 3 at 22.7, 'new haven ky train ride' 3 at 6; none reached 20, so no CTR line applies. Ride pages, 90 days: North Pole Express 'polar express new haven ky' 18 at 4.7 (1 click), 'new haven christmas train' 17 at 9.7, 'new haven santa train' 16 at 7.9, 'new haven polar express' 14 at 5.4, 'north pole express new haven ky' 9 at 4.6; Santa Claus Express 'santa train new haven ky' 5 at 7.2. Page totals, 28 days: museum 1 click from 132 impressions (9.2); North Pole Express 7 from 460 (10.1); Santa Claus Express 2 from 138 (10.2); Brunch with Santa 4 from 68 (7.0). Recheck 'kentucky railway museum tickets' 28 days after this ships." },
   "/museums/leadville-colorado-and-southern-railroad": {
     rides: ["co-leadville"],
-    titles: ["Leadville Train Tickets {year}: Holiday Express", "Leadville Railroad Holiday Express {year}"],
-    h1: "Leadville, Colorado & Southern Railroad: Holiday Express ({year})",
-    lead: "The Holiday Express: a two-hour Christmas train round trip from Leadville into the snowy Colorado Rockies, in heated lounge and coach cars.",
-    why: "'leadville train tickets' (51) and 'leadville railroad tickets' (41) lead." },
+    // the opener reads "This Christmas, the Holiday Express runs", as the railroad and the post write it (playbook 9h)
+    names: { "co-leadville": "the Holiday Express" },
+    // Dec 9 2026 (batch 8, museum agent A; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
+    // Console, 90 days: this page's searches are the railroad's tickets ('leadville train tickets' 59 impressions at
+    // 13.0, 'leadville railroad tickets' 54 at 9.9), both without a click and under their CTR lines. The ride page owns
+    // every Christmas and Holiday Express search ('leadville christmas train' 72 at 6.3, 'leadville holiday express' 60
+    // at 7.6), so the old title, which ended on "Holiday Express", only competed with it. The new title leads with the
+    // railroad's name and Tickets, then the schedule and fares the official site does not show at a glance; the H1 and
+    // description cover every season, and the opener links the Holiday Express to its ride page.
+    titles: ["Leadville Railroad Tickets {year}: Train Schedule and Fares", "Leadville Train Tickets {year}: Railroad Schedule and Fares"],
+    h1: "Leadville Railroad Tickets and Schedule: Christmas, Winter, Summer and Fall Trains on the High Line ({year})",
+    desc: "Leadville Railroad tickets and schedule for {year}: every Christmas, winter, summer and fall train on the old High Line, with dates, cars and live prices.",
+    lead: "Leadville Railroad train rides from the depot at 10,152 feet: a two-hour Holiday Express with Santa through the snowy San Isabel National Forest.",
+    // facts: leadvillerailroad.com History (the Denver, South Park & Pacific's "highline" completed in 1884 as a narrow
+    // gauge line, 151 miles from Denver, crossing the Continental Divide twice; the railroad is the last remaining section
+    // of it; in December 1987 Ken and Stephanie Olsen approached Burlington Northern to buy it, "no longer needed to haul
+    // freight", with two GP9 diesel electric locomotives, 8 flat cars, 4 boxcars, 5 cabooses, the roundhouse and over 14
+    // miles of track; opened Memorial Day weekend 1988; the family still owns it; "Cloud City", 10,152 feet); Colorado
+    // Encyclopedia, "Leadville" (the highest incorporated city in the United States; silver found in the black mud in
+    // 1874; about 30,000 people by the end of 1879, nearly the size of Denver) and "Climax Molybdenum Mine" (opened 1918
+    // beside Fremont Pass; half of Lake County's workforce by 1958; production stopped indefinitely in September 1982,
+    // full shutdown ordered in 1987; Lake County lost half its population by the end of the 1980s); Holiday Express page
+    // (Santa boards at Santa's Mountain Outpost); FareHarbor item 632884. Read December 9, 2026.
+    histLine: "A silver town at 10,152 feet, the 1884 High Line and the family who bought it when the mines went quiet",
+    hook: "Leadville sits at 10,152 feet, the highest incorporated city in the country, and silver made it: by the end of 1879 about 30,000 people had crowded in, nearly as many as lived in Denver. In 1884 the Denver, South Park & Pacific finished its narrow gauge High Line into town, 151 miles from Denver and over the Continental Divide twice. A century later the mines had gone quiet. The Climax molybdenum mine on Fremont Pass, which once employed half of Lake County's workers, stopped production in 1982, and by the end of the decade the county had lost half its people. In December 1987, with the High Line no longer needed for freight, Leadville business owners Ken and Stephanie Olsen bought it from Burlington Northern, along with two GP9 diesels, five cabooses, the roundhouse and more than 14 miles of track, and on Memorial Day weekend 1988 they ran their first passenger train. Their family still runs the last remaining stretch of the South Park line, and its conductors tell the town's stories on the way up.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table in brackets): 'leadville train tickets' 59 impressions, position 13.0, 0% [1.5%]; 'leadville railroad tickets' 54, 9.9, 0% [3%]. Both are under their lines. Smaller: 'leadville colorado and southern railroad tickets' 7 at 7.4, 'leadville railroad' 5 at 20.4, 'leadville train ride tickets' 4 at 9.5, 'leadville train route map' 4 at 8.0 (1 click). Page totals: 90 days 1 click from 311 impressions (0.32%, position 9.2); 28 days 1 from 234 (position 9.7). Ride page /christmas-train-rides/colorado/holiday-express-leadville (90 and 28 days the same, new page): 6 clicks from 692 (0.87%, position 8.6); 'leadville christmas train' 72 at 6.3, 'leadville holiday express' 60 at 7.6, 'holiday express leadville' 38 at 8.1, 'leadville holiday express train' 37 at 7.0, 'leadville holiday train' 34 at 6.7, 'holiday express train leadville colorado' 19 at 8.7, 'leadville santa train' 12 at 5.6, all without a click. Old title 'Leadville Train Tickets {year}: Holiday Express'. Recheck the two tickets searches 28 days after this ships." },
   "/museums/lebanon-mason-monroe-railroad-ohio": {
     rides: ["oh-lebanon"],
     // Dec 9 2026 (Matt: the next page to the Colebrookdale standard). Search Console, 90 days: the North Pole Express

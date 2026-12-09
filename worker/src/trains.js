@@ -2479,6 +2479,29 @@ var MUSEUM_HERO = {
         alt: "The gray North Judson depot, built in 1999, with a railroad signal and the museum tracks in front", cap: "The North Judson depot" },
     ],
   },
+  "/museums/leadville-colorado-and-southern-railroad": {
+    variant: "band",
+    credit: { name: "Leadville Railroad", url: "https://leadvillerailroad.com/" },
+    // Dec 9 2026 (batch 8, museum agent A; Matt: a Christmas photo first): locomotive 1918 with a lit wreath and its
+    // cars outlined in teal lights on a snowy mountainside at dusk, the Holiday Express's first photo on FareHarbor (item
+    // 632884). Filestack crops off the "Holiday Express" lettering across the sky (2000 by 820 from y 380); the 21:9 band
+    // at 50% 58% keeps the locomotive, the wreath and the valley in frame (checked Dec 9). The night photo, the open-air
+    // car and the winter and summer views from FareHarbor follow.
+    photos: [
+      { key: "leadville-holiday-1918-dusk", w: 2000, h: 820, src: "https://cdn.filestackcontent.com/crop=dim:[0,380,2000,820]/k3v3WxPMQtGw0xL2NvBU",
+        alt: "Locomotive 1918 with a lit wreath pulling cars trimmed in teal lights along a snowy mountainside at dusk, a valley and peaks behind", cap: "The Holiday Express on the High Line at dusk" },
+    ],
+    more: [
+      { key: "leadville-holiday-night", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/9i5B4Nb4Q8S2zWROIhoM",
+        alt: "The Leadville Railroad diesel and its coaches outlined in blue and white holiday lights at night in the snow", cap: "The Holiday Express after dark" },
+      { key: "leadville-open-air-car", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/IhDuZ32hT0iu5jV53TbO",
+        alt: "Looking back along the open-air car railing, hung with garland and lights, at the train curving through snowy pines", cap: "The open-air car on a winter run" },
+      { key: "leadville-winter-curve", w: 1000, h: 526, src: "https://cdn.filestackcontent.com/tZW62CmJSWSAjBtr8B6o",
+        alt: "A maroon Leadville Railroad diesel leads its cars around a snowy curve through evergreens with peaks behind", cap: "Winter on the High Line" },
+      { key: "leadville-summer", w: 1000, h: 526, src: "https://cdn.filestackcontent.com/0C3i2vyHQoOSreU07dnU",
+        alt: "The Leadville train high on a rocky mountainside above a green valley in summer", cap: "Summer above the valley" },
+    ],
+  },
   // Dec 8 2026: one wide photo instead of a mosaic, so the two museum pages do not look alike; the other photos are
   // used inside the post (served from the same R2 route, listed in "more")
   // Dec 9 2026: the Arcade depot on a snowy Wonderland Express evening (the railroad's FareHarbor listing), then steam
