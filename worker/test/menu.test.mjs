@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { menuInject, MENU_HTML } from "../src/menu.js";
+assert.match(MENU_HTML, /body\.header--menu-open chat-widget\{display:none!important\}/, "the chat bubble is out of the way of the open phone menu");
 import { siteDiet, SITE_DIET } from "../src/index.js";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const menu = `<div class="header-menu"><div class="header-menu-nav-folder-content"><div class="header-menu-nav-wrapper">
