@@ -336,7 +336,8 @@
       }
       if (blind && !hit) { wrap.style.pointerEvents = ""; return; }   // keep its place until the layer closes
       var nv = b === base ? "" : b + "px";
-      if (wrap.style.bottom !== nv) wrap.style.bottom = nv;
+      // up (out of an ad's way) at once, down with the glide
+      if (wrap.style.bottom !== nv) { wrap.style.transitionProperty = b > (parseFloat(wrap.style.bottom) || base) ? "transform,opacity" : ""; wrap.style.bottom = nv; }
       // an open card is never taller than the room above the bell's new place
       if (isOpen && card && W.innerWidth < 760) card.style.maxHeight = Math.max(240, hh - b - 12) + "px";
     } catch (e) {}
