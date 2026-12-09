@@ -1,6 +1,116 @@
--- Oregon (Dec 9 2026, state autopilot; docs/oregon-regions.md): the one SQL file for the state. Region and state guide rows and listings
--- (tools/regions/va/mk_region_sql.py, one block per guide), then the merge of 34 town pages (tools/regions/mk_merge_sql.py from or/split.json).
--- No new events. Nothing is deleted.
+-- Oregon (Dec 9 2026, state autopilot; docs/oregon-regions.md): the one SQL file for the state. First the merge of 34 town pages
+-- (tools/regions/mk_merge_sql.py from or/split.json; merge before guide rows, per state-autopilot.md), then the region and state guide
+-- rows and listings (tools/regions/va/mk_region_sql.py, one block per guide). No new events. Nothing is deleted.
+-- Town pages and their events move to their guides (Dec 9 2026, state autopilot). Written by tools/regions/mk_merge_sql.py from or/split.json.
+-- Events: city_path points at the guide; listings are copied to the guide (the town rows stay); town rows become 'gone'.
+-- /oregon-events/beaverton-hillsboro/best-christmas-activities
+UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/beaverton-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/beaverton-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/beaverton-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/hillsboro-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/hillsboro-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/hillsboro-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/tigard-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/tigard-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/tigard-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/forest-grove-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/forest-grove-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/forest-grove-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/tualatin-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/tualatin-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/tualatin-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/sherwood-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/sherwood-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/sherwood-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/wilsonville-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/wilsonville-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/wilsonville-or' AND status='live';
+-- /oregon-events/salem/best-christmas-activities
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/salem-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/salem-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/salem-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/keizer-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/keizer-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/keizer-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/silverton-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/silverton-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/silverton-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/woodburn-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/woodburn-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/woodburn-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/dallas-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/dallas-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/dallas-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/mcminnville-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/mcminnville-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/mcminnville-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/newberg-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/newberg-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/newberg-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/albany-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/albany-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/albany-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/corvallis-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/corvallis-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/corvallis-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/philomath-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/philomath-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/philomath-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/lebanon-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/lebanon-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/lebanon-or' AND status='live';
+-- /oregon-events/eugene/best-christmas-activities
+UPDATE pages SET city_path='/oregon-events/eugene/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/eugene-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/eugene/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/eugene-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/eugene-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/eugene/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/springfield-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/eugene/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/springfield-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/springfield-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/eugene/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/cottage-grove-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/eugene/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/cottage-grove-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/cottage-grove-or' AND status='live';
+-- /oregon-events/portland/best-christmas-activities
+UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/gresham-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/gresham-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/gresham-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/happy-valley-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/happy-valley-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/happy-valley-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/milwaukie-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/milwaukie-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/milwaukie-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/oregon-city-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/oregon-city-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/oregon-city-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/sandy-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/sandy-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/sandy-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/lake-oswego-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/lake-oswego-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/lake-oswego-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/west-linn-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/west-linn-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/west-linn-or' AND status='live';
+-- /oregon-events/best-christmas-activities
+UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/coos-bay-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/coos-bay-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/coos-bay-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/florence-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/florence-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/florence-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/medford-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/medford-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/medford-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/bend-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/bend-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/bend-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/redmond-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/redmond-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/redmond-or' AND status='live';
+UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/gold-hill-or';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/gold-hill-or';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/gold-hill-or' AND status='live';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/oregon' AND status='live';
 -- Beaverton and Hillsboro: region guide rows, new events and listings (2026-12-09). Generated by tools/regions/va/mk_region_sql.py; nothing deleted.
 INSERT OR IGNORE INTO places(place_id,kind,name,country_iso2,subdivision_iso,parent_id,slug,lat,lng) VALUES('US-OR/beaverton-hillsboro','city','Beaverton and Hillsboro','US','US-OR','US-OR','beaverton-hillsboro',45.49,-122.84);
 INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('beaverton-hillsboro-or','city','en','Beaverton and Hillsboro','gone','move','US-OR/beaverton-hillsboro','christmas-events','/christmas-events/beaverton-hillsboro-or','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
@@ -225,113 +335,3 @@ INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VAL
 INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/oregon-events/best-christmas-activities','the-north-pole-at-eagle-crest-in-newberg-or','2026-12-09','2026-12-09');
 INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/oregon-or','the-north-pole-at-eagle-crest-in-newberg-or','2026-12-09','2026-12-09');
 SELECT (SELECT COUNT(*) FROM page_listings WHERE city_path='/oregon-events/best-christmas-activities') AS listed, (SELECT COUNT(*) FROM pages WHERE place_id='US-OR/oregon') AS region_rows;
--- Town pages and their events move to their guides (Dec 9 2026, state autopilot). Written by tools/regions/mk_merge_sql.py from or/split.json.
--- Events: city_path points at the guide; listings are copied to the guide (the town rows stay); town rows become 'gone'.
--- /oregon-events/beaverton-hillsboro/best-christmas-activities
-UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/beaverton-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/beaverton-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/beaverton-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/hillsboro-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/hillsboro-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/hillsboro-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/tigard-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/tigard-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/tigard-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/forest-grove-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/forest-grove-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/forest-grove-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/tualatin-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/tualatin-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/tualatin-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/sherwood-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/sherwood-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/sherwood-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/beaverton-hillsboro/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/wilsonville-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/beaverton-hillsboro/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/wilsonville-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/wilsonville-or' AND status='live';
--- /oregon-events/salem/best-christmas-activities
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/salem-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/salem-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/salem-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/keizer-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/keizer-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/keizer-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/silverton-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/silverton-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/silverton-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/woodburn-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/woodburn-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/woodburn-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/dallas-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/dallas-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/dallas-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/mcminnville-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/mcminnville-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/mcminnville-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/newberg-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/newberg-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/newberg-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/albany-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/albany-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/albany-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/corvallis-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/corvallis-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/corvallis-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/philomath-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/philomath-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/philomath-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/salem/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/lebanon-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/salem/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/lebanon-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/lebanon-or' AND status='live';
--- /oregon-events/eugene/best-christmas-activities
-UPDATE pages SET city_path='/oregon-events/eugene/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/eugene-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/eugene/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/eugene-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/eugene-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/eugene/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/springfield-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/eugene/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/springfield-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/springfield-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/eugene/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/cottage-grove-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/eugene/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/cottage-grove-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/cottage-grove-or' AND status='live';
--- /oregon-events/portland/best-christmas-activities
-UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/gresham-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/gresham-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/gresham-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/happy-valley-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/happy-valley-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/happy-valley-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/milwaukie-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/milwaukie-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/milwaukie-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/oregon-city-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/oregon-city-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/oregon-city-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/sandy-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/sandy-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/sandy-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/lake-oswego-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/lake-oswego-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/lake-oswego-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/portland/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/west-linn-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/portland/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/west-linn-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/west-linn-or' AND status='live';
--- /oregon-events/best-christmas-activities
-UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/coos-bay-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/coos-bay-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/coos-bay-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/florence-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/florence-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/florence-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/medford-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/medford-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/medford-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/bend-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/bend-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/bend-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/redmond-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/redmond-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/redmond-or' AND status='live';
-UPDATE pages SET city_path='/oregon-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/gold-hill-or';
-INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/oregon-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/gold-hill-or';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/gold-hill-or' AND status='live';
-UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/oregon' AND status='live';

@@ -9,5 +9,5 @@ Built Dec 9 2026 under the state autopilot, Oregon in one pass ([state-autopilot
   test `worker/test/wk-city-beaverton-hillsboro-or.test.mjs`.
 - Placeholder base `/christmas-events/beaverton-hillsboro-or` (a `gone` D1 row joined to the guide by place `US-OR/beaverton-hillsboro`).
 - Search Console: titles use "Beaverton". The guide leads with Theatre in the Grove Christmas Story; the weekend page leads with Jackson Bottom Winter Wonderland.
-- SQL: `tools/regions/or/or-all.sql` (guide rows, stored-event fixes and the merge, one file for the state).
+- SQL: `tools/regions/or/or-all.sql` (the merge, then the guide rows and listings; one file for the state).
 - Indexing: released with the state (no hold list); the gate (`tools/regions/gate.py or`) passed before the PR.

@@ -104,6 +104,13 @@ import waukeganIl from "./waukegan-il.js";
 import westPalmBeachFl from "./west-palm-beach-fl.js";
 import wichitaKs from "./wichita-ks.js";
 import winstonSalemNc from "./winston-salem-nc.js";
+import orangeCountyCa from "./orange-county-ca.js";
+import longBeachCa from "./long-beach-ca.js";
+import sanGabrielValleyCa from "./san-gabriel-valley-ca.js";
+import inlandEmpireCa from "./inland-empire-ca.js";
+import northCountySanDiegoCa from "./north-county-san-diego-ca.js";
+import chulaVistaCa from "./chula-vista-ca.js";
+import venturaCountyCa from "./ventura-county-ca.js";
 import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
 import salemMidValleyOr from "./salem-mid-valley-or.js";
 import eugeneSpringfieldOr from "./eugene-springfield-or.js";
@@ -213,6 +220,13 @@ export const WK_CITIES = [
   southShoreMa,
   southeasternMassachusettsMa,
   massachusettsMa,
+  orangeCountyCa,
+  longBeachCa,
+  sanGabrielValleyCa,
+  inlandEmpireCa,
+  northCountySanDiegoCa,
+  chulaVistaCa,
+  venturaCountyCa,
   beavertonHillsboroOr,
   salemMidValleyOr,
   eugeneSpringfieldOr,
