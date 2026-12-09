@@ -3036,23 +3036,23 @@
  "oh-sugarcreek": {
   "status": "update",
   "source": "https://ageofsteamroundhouse.org/event-details/santa-comes-to-the-roundhouse-2/",
-  "checked": "2026-12-08",
-  "price": "Admission with the train ride to the roundhouse: adults $25, children 3 to 17 $15, under 3 free. Caboose seats: adults $31, children 3 to 17 $21",
+  "checked": "2026-12-09",
+  "price": "Admission with the train ride to the roundhouse: adults 17 and up $25, youths 3 to 16 $15, 2 and under free. Caboose seats: adults $31, kids $21, 2 and under free",
   "price_low": 15,
   "price_high": 31,
   "tiers": [
    [
-    "Adult",
+    "Adult (17+)",
     25.0,
     ""
    ],
    [
-    "Child (3 to 17)",
+    "Youth (3 to 16)",
     15.0,
     ""
    ],
    [
-    "Under 3",
+    "2 and under",
     0.0,
     "free"
    ],
@@ -3062,12 +3062,12 @@
     "limited"
    ],
    [
-    "Child caboose seat (3 to 17)",
+    "Kid caboose seat",
     21.0,
     "limited"
    ]
   ],
-  "note": "Read from the museum's event page and FareHarbor calendar (item 607250) on December 8, 2026: Friday December 11, 5:00 to 9:00 pm, and Saturday December 12, 9:00 am to 1:00 pm, in 15-minute boarding slots; no event on December 9.",
+  "note": "Read from FareHarbor (item 607250) on December 9, 2026: Friday December 11, starting times every 15 minutes 5:00 to 8:30 pm (5:00 sold out), and Saturday December 12, 9:00 am to 12:30 pm; caboose runs Dec 11 5:30, 7:45 and 8:30 open (6:15, 6:45, 7:00 sold out), Dec 12 9:30 and 10:15 open (11:30, 11:45, 12:30 sold out). Fares from FareHarbor's book pages: Adults 17+ $25, Youths 3-16 $15, Free Children 2 & under; Adult Caboose $31, Kids Caboose $21, Free Child Caboose Ride 2 & under. The museum's event page says children 3 to 17; FareHarbor's ages are used.",
   "tickets": "Online only, in advance; the museum expects to sell out"
  },
  "pa-ebt": {
