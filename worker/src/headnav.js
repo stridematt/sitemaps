@@ -52,6 +52,13 @@
    The phone bar's "Find a ride" shortening never ran before this change: "\s" inside this template literal reached
    the page as "s". */
 
+/* Dec 9 2026 (Matt: "fix it", the coloring pages bar on a phone read "Free Rally coloring pages for train-loving kids.
+   Get t" and the link was cut off). On a phone the announcement bar (.rh-bar, built by the Squarespace header script,
+   which picks one message per page and never changes it) wraps to two lines at most instead of clipping, and the link's
+   words stay together, so the link always shows in full. A short message stays one line (34px); a long one is 46px.
+   The bar's height is set before Squarespace measures the header, and the steady header measures the bar, so nothing
+   moves on scroll. */
+
 /* Dec 9 2026 (Matt: "make the christmas live button and get notification buttons bigger ... more prominent so users can see them").
    The Christmas Live pill is drawn by the Squarespace header code (rtl-hb-css: 33px tall, 13px letters). Here it is 46px with 16px letters,
    close to the 50px search box beside it. The bell button reads its height and letter size from this pill (src/bell/bell.js).
@@ -144,12 +151,12 @@ html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m:active{trans
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m svg{width:20px;height:20px;flex:none;color:#b8443a}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__t{display:none}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__s{display:block;flex:1;min-width:0;padding:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;color:#5b6478;font-weight:600;letter-spacing:0}
-html.rtt-hn #header .rh-bar__in{min-height:34px;padding:0 40px 0 14px;font-size:13px;line-height:1.2;gap:6px;white-space:nowrap;overflow:hidden}
+html.rtt-hn #header .rh-bar__in{min-height:34px;padding:6px 40px 6px 14px;font-size:13px;line-height:1.2;gap:6px;white-space:normal;overflow:hidden}
 html.rtt-hn #header .rh-bar__in svg{display:none}
-html.rtt-hn #header .rh-bar__in a,html.rtt-hn #header .rh-bar__link{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.rtt-hn #header .rh-bar a.rh-bar__link b{margin-left:4px}
+html.rtt-hn #header .rh-bar__in a,html.rtt-hn #header .rh-bar__link{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;text-wrap:balance}
+html.rtt-hn #header .rh-bar a.rh-bar__link b{margin-left:4px;white-space:nowrap}
 html.rtt-hn #header .rh-bar__x{width:32px;height:32px;margin-top:-16px;right:6px}
-@media (max-width:359px){html.rtt-ss-on.rtt-hn #header .header-display-mobile{column-gap:8px}html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m{padding:0 10px;gap:7px}html.rtt-hn #header .rh-bar__in{padding:0 34px 0 10px;font-size:12px}html.rtt-hn #header .rh-bar__x{right:2px}}
+@media (max-width:359px){html.rtt-ss-on.rtt-hn #header .header-display-mobile{column-gap:8px}html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m{padding:0 10px;gap:7px}html.rtt-hn #header .rh-bar__in{padding:6px 34px 6px 10px;font-size:12px}html.rtt-hn #header .rh-bar__x{right:2px}}
 .header-menu .rtt-hn-h{margin:20px 22px 4px!important;text-align:left;font:800 12px/1 Nunito,system-ui,-apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6f665f}
 html.rtt-hn .header-menu .rtt-hn-h~.header-menu-nav-item:not(.rtl-mm) a{font-size:16px!important;font-weight:600!important;min-height:44px!important}
 }

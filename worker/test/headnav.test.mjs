@@ -150,7 +150,12 @@ assert.match(HN_HTML, /\.rtt-ss-btn--m \.rtt-ss-btn__s\{display:block/);
 assert.match(HN_HTML, /\.rtt-ss-btn--m \.rtt-ss-btn__t\{display:none\}/);
 assert.match(HN_HTML, /\.rtt-ss-btn--m\{[^}]*height:44px;min-height:44px/, "a full-size touch target");
 
-assert.match(HN_HTML, /@media \(max-width:359px\)\{[^@]*\.rtt-ss-btn--m\{padding:0 10px;gap:7px\}[^@]*\.rh-bar__in\{padding:0 34px 0 10px;font-size:12px\}/, "320px phones: Search and the trains bar are not cut off");
+assert.match(HN_HTML, /@media \(max-width:359px\)\{[^@]*\.rtt-ss-btn--m\{padding:0 10px;gap:7px\}[^@]*\.rh-bar__in\{padding:6px 34px 6px 10px;font-size:12px\}/, "320px phones: Search and the trains bar are not cut off");
+// Dec 9 2026: on a phone the announcement bar wraps to two lines at most instead of clipping its link ("Get t")
+assert.match(HN_HTML, /html\.rtt-hn #header \.rh-bar__in\{[^}]*white-space:normal[^}]*\}/, "phone bar: the text can wrap");
+assert.match(HN_HTML, /html\.rtt-hn #header \.rh-bar__link\{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal/, "phone bar: two lines at most");
+assert.match(HN_HTML, /\.rh-bar a\.rh-bar__link b\{margin-left:4px;white-space:nowrap\}/, "phone bar: the link's words stay together");
+assert.doesNotMatch(HN_HTML, /\.rh-bar__link\{[^}]*text-overflow:ellipsis/, "phone bar: nothing clipped to an ellipsis");
 // an iPad held upright (800 to 919px): an older rule in Squarespace's code injection hides every header link with
 // "christmas" in its address there; with the search layout that left only Christmas Gifts For Kids and More
 assert.match(HN_HTML, /@media \(min-width:800px\) and \(max-width:919px\)\{\nhtml\.rtt-ss-on\.rtt-hn #header \.header-display-desktop \.header-nav-list>\.header-nav-item\{display:flex!important\}\nhtml\.rtt-ss-on\.rtt-hn #header \.header-display-desktop \.rtt-hn-live \.header-nav-item\{display:block!important\}/);
