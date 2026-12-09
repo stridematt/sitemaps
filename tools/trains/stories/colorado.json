@@ -766,7 +766,7 @@
    {
     "h": "Dates and seats left",
     "p": [
-     "The booking calendar showed open departures on every December date from the 3rd except December 24 and 25; December 1 and 2 had no trains. On a sample Saturday, December 12, there were departures at 10:30 am, 1:30 pm and 4:30 pm, all available. Reservations are required for every Holiday Express ride, and the railroad says these are among the rides that do sell out, so book online before you drive up."
+     "When the booking calendar was checked on December 9, 2026, every departure through January 11 had seats except these: all four trains on December 23, the 4:30 pm on December 21, the 1:30 and 4:30 pm on December 22, and the 10:30 am, 1:30 and 4:30 pm on December 26. There are no trains on December 24 and 25. Reservations are required for every Holiday Express ride, and the railroad says these are among the rides that do sell out, so book online before you drive up."
     ]
    },
    {
@@ -820,7 +820,7 @@
    "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/?full-items=yes&flow=no",
    "https://leadvillerailroad.com/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-09",
   "book": "https://fareharbor.com/embeds/book/leadvillerailroad/items/calendar/?full-items=yes&flow=1395369",
   "media": {
    "credit": "Leadville Railroad",
@@ -971,11 +971,11 @@
   "share_pitch": "A two-hour round trip on a decorated train through the snowy Colorado Rockies from Leadville, with heated cars, cocoa for sale and a visit from Santa or his helpers.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Leadville, Christmas train and the ride's name, Holiday Express.",
+   "why": "Search Console, 90 days to December 9, 2026 (this page is new, so 28 days are the same): 6 clicks from 692 impressions at position 8.6, and none on its top searches, all under their CTR lines: 'leadville christmas train' 72 impressions at 6.3 [5%], 'leadville holiday express' 60 at 7.6 [5%], 'holiday express leadville' 38 at 8.1 [3%], 'leadville holiday express train' 37 at 7.0 [5%], 'leadville holiday train' 34 at 6.7 [5%], 'holiday express train leadville colorado' 19 at 8.7, 'leadville santa train' 12 at 5.6. The title now leads with the biggest one, Leadville Christmas Train, then the train's name and Tickets; the museum guide's title leads with Leadville Railroad Tickets, so the two do not compete.",
    "titles": [
-    "Leadville Holiday Express Train {year}: {from}",
-    "Leadville Holiday Express Train {year}",
-    "Leadville Christmas Train {year}: Holiday Express"
+    "Leadville Christmas Train {year}: Holiday Express Tickets",
+    "Leadville Christmas Train {year}: Holiday Express",
+    "Leadville Holiday Express Train {year}: {from}"
    ],
    "lead": "A two-hour Christmas train round trip from Leadville into the snowy Colorado Rockies."
   }
