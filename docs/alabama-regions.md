@@ -18,8 +18,8 @@ Built the way docs/state-build-guide.md describes Virginia.
 | Region scripts made state-aware (Virginia output byte-identical) | done, PR #899 |
 | North Alabama guide, weekend page, 1 new event page, SQL | done, PR #899 merged, SQL run, published |
 | North Alabama released for indexing (guide and weekend page; the event page stays held) | this PR |
-| Mobile and the Gulf Coast guide | done: PR #916 merged, SQL run, published Dec 9; held for review (`docs/weekend-cities/gulf-coast-al.md`) |
-| Alabama state guide `/alabama-events/best-christmas-activities` | built Dec 9: 25 events, 2 new event pages, SQL ready; PR open, held for review (`docs/weekend-cities/alabama-al.md`) |
+| Mobile and the Gulf Coast guide | done and released for indexing Dec 9 (guide and weekend page; event pages stay noindex) |
+| Alabama state guide `/alabama-events/best-christmas-activities` | done and released for indexing Dec 9 (guide and weekend page; event pages stay noindex) |
 | Suburbs into Birmingham and Montgomery, AL redirects and breadcrumbs (merge) | not started, after every guide is released |
 
 Live: https://www.rallytakesthetrain.com/alabama-events/north-alabama/best-christmas-activities and its `/this-weekend`.

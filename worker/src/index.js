@@ -10777,11 +10777,11 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
-  // Dec 9 2026: the Alabama state guide, its weekend page and its 2 new event pages, held until Matt reviews them
-  "/alabama-events/best-christmas-activities", "/alabama-events/best-christmas-activities/this-weekend",
+  // Dec 9 2026: the Alabama state guide's 2 new event pages stay held (event pages are never indexed: Google's scaled
+  // content policy, Matt); Matt released the guide and its weekend page the same day
   "/christmas-events/victorian-front-porch-christmas-tour-opelika-al", "/christmas-events/holidays-on-the-plaza-tuscaloosa-al",
-  // Dec 9 2026: Alabama region guide Mobile and the Gulf Coast, its weekend page and its 2 new event pages, held until Matt reviews them
-  "/alabama-events/mobile-gulf-coast/best-christmas-activities", "/alabama-events/mobile-gulf-coast/best-christmas-activities/this-weekend",
+  // Dec 9 2026: Mobile and the Gulf Coast's 2 new event pages stay held (event pages are never indexed); Matt released the
+  // guide and its weekend page the same day
   "/christmas-events/christmas-at-owa-foley-al", "/christmas-events/coastal-christmas-walk-daphne-al",
   // Dec 9 2026: North Alabama's new event page stays held (event pages are not being indexed yet); Matt released the
   // guide and its weekend page for indexing the same day
@@ -11395,7 +11395,7 @@ function flagshipIndexable(html) {
 __name(flagshipIndexable, "flagshipIndexable");
 /* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
    Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
-var FLAGSHIP_HOLD = new Set(["/alabama-events/mobile-gulf-coast/best-christmas-activities", "/alabama-events/best-christmas-activities"]);   // Dec 9 2026: Roanoke and the Blue Ridge, Northern Virginia, Hampton Roads, the Virginia state flagship and North Alabama released; Mobile and the Gulf Coast held for review
+var FLAGSHIP_HOLD = new Set([]);   // Dec 9 2026: Roanoke and the Blue Ridge, Northern Virginia, Hampton Roads, the Virginia state flagship, North Alabama, Mobile and the Gulf Coast and the Alabama state guide released
 async function keepFlagshipIndexable(resp, path) {
   if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";

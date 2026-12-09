@@ -36,7 +36,7 @@ Live title and description from the harness (Dec 9): guide "Mobile Christmas Lig
 "All 20 Christmas events ... Bellingrath Christmas Lights and The Nutcracker by Mobile Ballet"; weekend "8 Mobile Christmas
 Events Today & This Weekend (Dec 12, 13)" / "... like Dauphin Way Nights in Lights".
 
-**6. Status.** Built Dec 9 2026; held in `RTT_NOINDEX` and `FLAGSHIP_HOLD` until Matt reviews it.
+**6. Status.** Published Dec 9 2026 (PR #916). Matt approved it and released the guide and its weekend page for indexing the same day; the two new event pages stay in `RTT_NOINDEX` for good (event pages are never indexed).
 
 **7. Search Console, second pass (Dec 9 2026).** The area searches Christmas Nights in Lights by name (~100 impressions at
 position 10, its event page 0.7% click rate) and Bellingrath almost never, so the guide's `landmark` is now "Christmas
