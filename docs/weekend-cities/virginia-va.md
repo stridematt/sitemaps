@@ -65,3 +65,9 @@ left out. Test: `worker/test/wkpool.test.mjs`.
 
 **Dec 9 2026:** Matt released the guide and its weekend page for indexing (out of `RTT_NOINDEX` and `FLAGSHIP_HOLD`). The 3 new
 event pages stay held: only guides and weekend pages are indexed for now.
+
+**Dec 9 2026, state counts in the guide's title (Matt):** the state guide's title, description and main heading count
+every Virginia event of the season, not only its own cards. `wkPoolCountsLoad` (run before `guideSeo` for a guide whose
+wk-cities file has `pool`) pools the other guides' cards with `wkPoolMerge`, counts them once each, and keeps the numbers
+for 10 minutes (memory and the edge cache); `guideSeo` uses them when they are for today and larger than the guide's
+own. The page body keeps its own 38 cards; the region guides hold the rest. Test: `worker/test/wkpoolseo.test.mjs`.
