@@ -110,6 +110,16 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   assert.ok(o.includes('id="rtt-lf-js"'), "with the click tracker");
   const m = o.match(/<script id="rtt-mxs-js">([\s\S]*?)<\/script>/); assert.doesNotThrow(() => new Function(m[1]), "the sticky script parses");
   assert.equal(TR.trMuseumXmas(page, "/museums/no-such-museum", T), null);
+  { // Dec 8 2026: a page with a history hook opens with it; the ticket lead stays the meta description
+    const cp = "/museums/colebrookdale-railroad-boyertown-pennsylvania", oc = TR.trMuseumXmas(page, cp, T);
+    if (oc) {
+      const lede = (oc.match(/<p class="rtt-post__lede rtt-mx__lede">([\s\S]*?)<\/p>/) || [])[1] || "";
+      console.log("     opener:", lede);
+      assert.match(lede, /^Pennsylvania(&#39;|&#x27;|')s iron industry was born in this valley\./, "hook first");
+      assert.ok(!lede.includes("tickets from Boyertown"), "not the ticket lead");
+      assert.ok(/<meta name="description" content="Colebrookdale Railroad tickets from Boyertown/.test(oc), "description keeps the lead");
+    }
+  }
   for (const [p, v] of Object.entries(MUSEUM_XMAS)) { assert.ok(v.titles.some((x) => x.replace("{year}", "2026").length <= 60), p); assert.ok(!/[\u2013\u2014!]|magical/i.test([...v.titles, v.h1, v.lead].join(" ")), p + " copy rules"); for (const id of v.rides) assert.ok(D.trains.some((t) => t.id === id), id); }
   // Dec 8 2026: Northern Central Railway of York, search title from Search Console ('new freedom train ride' leads)
   { const np = "/museums/northern-central-railway-of-york-new-freedom-pennsylvania", nx = MUSEUM_XMAS[np];
