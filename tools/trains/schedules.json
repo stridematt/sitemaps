@@ -10403,14 +10403,19 @@
 "sold": [],
 "tiers": [],
 "fee": null,
-"minutes": null,
+"minutes": 85,
 "range": null,
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
-"departures": 24
+"checked": "2026-12-09",
+"departures": 24,
+"sold_times": {
+"2026-12-12": [
+"10:45"
+]
+}
 },
 "nj-woodstown": {
 "sched": {

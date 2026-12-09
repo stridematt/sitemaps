@@ -286,13 +286,14 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     assert.ok(/^Colebrookdale Railroad Tickets/.test(t0) && /Tickets/.test(M.h1) && /Dinner/.test(M.h1), "tickets lead the title, dinner trains in the H1");
     assert.ok(M.lead.length <= 158, "the lead fits a description on its own");
     assert.ok(!/\$|—|–|!|magical/i.test(M.titles.join(" ") + M.h1 + M.lead), "no prices, dashes or exclamation marks"); }
-  // Dec 8 2026: Cape May Seashore Lines, rebuilt post without photos yet: next-stop box, and a schedule title that names both stations in the H1
+  // Dec 8 2026: Cape May Seashore Lines, rebuilt post without photos yet: next-stop box. Dec 9 (batch 8): the Santa Express photo
+  // leads the header, and the title answers the railroad's name with Tickets (Colebrookdale's pattern) instead of the train's name
   { const cp = "/museums/cape-may-seashore-lines-cape-may-county-new-jersey";
     const C = P.replace(/train-museums-indiana/g, "train-museums-new-jersey").replace(/Hoosier Valley Railroad Museum/g, "Cape May Seashore Lines");
-    { const ch = TR.trMuseumHero(C, cp, T); assert.ok(ch && ch.includes('<img src="/rtt/img/museum/cmsl-1-1600.webp"'), "Dec 8: the railroad's own photo"); }
+    { const ch = TR.trMuseumHero(C, cp, T); assert.ok(ch && ch.includes('<img src="/rtt/img/museum/cmsl-santa-1600.webp"'), "Dec 9: the Santa Express photo first"); }
     const cn = TR.trMuseumNextStop(C, cp, T); assert.ok(cn && cn.includes('class="rtt-nx2"'), "next-stop box on the page");
     const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[cp];
-    assert.ok(M.titles.some((t) => t.replace("{year}", "2026").length <= 60) && /Schedule/.test(M.titles[0]) && /Richland/.test(M.h1) && /Tuckahoe/.test(M.h1), "schedule title; H1 names both boarding stations");
+    assert.ok(M.titles.some((t) => t.replace("{year}", "2026").length <= 60) && /^Cape May Seashore Lines Tickets/.test(M.titles[0]) && /Tickets and Schedule/.test(M.h1) && !/Santa Express/.test(M.titles[0] + M.h1), "tickets title and schedule H1, no train name");
     assert.ok(!/\$|—|–|!|magical/i.test(M.titles.join(" ") + M.h1 + M.lead), "no prices, dashes or exclamation marks"); }
   { const op = "/museums/strasburg-rail-road-pennsylvania"; const O = P.replace(/train-museums-indiana/g, "train-museums-pennsylvania");
     const on = TR.trMuseumNextStop(O, op, T); assert.ok(on && on.includes('class="rtt-nx2"'), "next-stop box on any museum guide");

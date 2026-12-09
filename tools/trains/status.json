@@ -1292,22 +1292,22 @@
  "nj-cape-may-county": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-09",
   "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "On sale: seats on every one of the 4 days listed, December 5 to December 23 (checked December 4, 2026)",
-  "price": "Coach $38.95 to $40.95 adults (13 and up) and $34.95 to $36.95 children 2 to 12, depending on the date; under 2 free",
+  "tickets": "On sale: seats on every date still to come, December 11 to December 23; the 10:45 am coach train from Tuckahoe on December 12 is sold out (checked December 9, 2026)",
+  "price": "Coach $38.95 adults (13 and up) and $34.95 children 2 to 12 through December 13, $40.95 and $36.95 from December 18; under 2 free",
   "price_low": 34.95,
   "price_high": 40.95,
   "tiers": [
    [
     "Coach, child (2-12)",
     34.95,
-    "up to $36.95 by date"
+    "$36.95 from December 18"
    ],
    [
     "Coach, adult (13+)",
     38.95,
-    "up to $40.95 by date"
+    "$40.95 from December 18"
    ]
   ]
  },
