@@ -3375,9 +3375,30 @@
  },
  "ga-cordele": {
   "status": "update",
-  "tickets": "On sale: on December 8, 2026 the 3:30 pm train on December 12 and the 3:30 and 5:00 pm trains on December 19 were gone from the booking calendar (likely full); the other trains had seats",
+  "tickets": "On sale: on December 9, 2026 the 3:30 pm train on December 12 and the 3:30 and 5:00 pm trains on December 19 were gone from the booking calendar (likely full); the other 11 trains had seats",
   "source": "https://fareharbor.com/embeds/book/samshortline/items/664226/calendar/",
-  "checked": "2026-12-08"
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar and booking page on December 9, 2026: Fridays have no 3:30 pm train (5:00, 6:30 and 8:00 pm, as samshortline.com lists them); coach $29 ages 13 and up, $19 ages 2 to 12, under 2 free on a lap, Deluxe $39 any age, plus tax and handling.",
+  "price": "Coach $29 ages 13 and up, $19 ages 2 to 12, under 2 free on a lap; Deluxe $39 any age; plus tax and handling",
+  "price_low": 19.0,
+  "price_high": 39.0,
+  "tiers": [
+   [
+    "Coach, children (2 to 12)",
+    19.0,
+    ""
+   ],
+   [
+    "Coach, adults (13+)",
+    29.0,
+    ""
+   ],
+   [
+    "Deluxe (all ages)",
+    39.0,
+    ""
+   ]
+  ]
  },
  "md-cumberland": {
   "status": "update",
