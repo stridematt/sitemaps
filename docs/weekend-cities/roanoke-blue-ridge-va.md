@@ -9,8 +9,8 @@ old `/christmas-events/` page. Its base `/christmas-events/roanoke-blue-ridge-va
 on place `US-VA/roanoke-blue-ridge`, so `MOVES` joins them and the weekend page, folds and links work as for a city.
 The placeholder answers 301 to the guide; it was never linked anywhere.
 
-**2. Events.** 52 upcoming events in 15 towns, every one checked on its host's page Dec 8 (ledger:
-`tools/regions/va/blue-ridge-ledger.json`; cards: `tools/regions/va/ev_br.py`). 16 are new, with event pages built by
+**2. Events.** 55 upcoming events in 15 towns, every one checked on its host's page Dec 8 (three Roanoke Parks and Recreation events added Dec 9) (ledger:
+`tools/regions/va/blue-ridge-ledger.json`; cards: `tools/regions/va/ev_br.py`). 19 are new, with event pages built by
 `build_listed.py` from `tools/regions/va/events/`.
 
 **3. Areas** by ZIP: Downtown Roanoke (24011, 24016), Roanoke, Salem and Vinton, Botetourt and Franklin County,

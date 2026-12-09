@@ -24,8 +24,11 @@ for e in EV:
         town_pid = f"COALESCE((SELECT place_id FROM places WHERE place_id={q('US-VA/' + re.sub(r'[^a-z0-9]+', '-', e['loc'].lower()))}),{q(place)})"
         start = e['d'][0][0]; end = max((x[3] or x[0]) for x in e['d'])
         L.append(f'-- {plain(e["n"])}')
-        L.append(f"INSERT INTO venues(venue_id,name,norm_name,street,postal,place_id,lat,lng) VALUES({q(vid)},{q(plain(e['venue']))},{q(re.sub(r'[^a-z0-9]+', ' ', plain(e['venue']).lower()).strip())},{q(plain(e['street']))},{q(e['zip'])},{town_pid},{e['lat']},{e['lng']}) ON CONFLICT(venue_id) DO UPDATE SET lat=excluded.lat,lng=excluded.lng,street=excluded.street;")
-        L.append(f"INSERT OR IGNORE INTO events_v3(event_id,canonical_name,place_id,venue_id,status,first_seen) VALUES({q(eid)},{q(plain(e['n']))},{town_pid},{q(vid)},'active','{TODAY}');")
+        nn = re.sub(r'[^a-z0-9]+', ' ', plain(e['venue']).lower()).strip()
+        # a venue already in the table (same name and place) is reused: the table is unique on (norm_name, place_id)
+        L.append(f"INSERT OR IGNORE INTO venues(venue_id,name,norm_name,street,postal,place_id,lat,lng) VALUES({q(vid)},{q(plain(e['venue']))},{q(nn)},{q(plain(e['street']))},{q(e['zip'])},{town_pid},{e['lat']},{e['lng']});")
+        L.append(f"UPDATE venues SET lat={e['lat']},lng={e['lng']} WHERE norm_name={q(nn)} AND place_id={town_pid} AND lat IS NULL;")
+        L.append(f"INSERT OR IGNORE INTO events_v3(event_id,canonical_name,place_id,venue_id,status,first_seen) VALUES({q(eid)},{q(plain(e['n']))},{town_pid},(SELECT venue_id FROM venues WHERE norm_name={q(nn)} AND place_id={town_pid}),'active','{TODAY}');")
         pr = plain(e['cost'])
         L.append(f"INSERT OR IGNORE INTO editions(edition_id,event_id,season,start_date,end_date,is_free,price_text,source_url,status) VALUES({q(ed)},{q(eid)},2026,{q(start)},{q(end)},{1 if e['free'] else 0},{q(pr)},{q(e['src'])},'confirmed');")
         for x in e['d']:

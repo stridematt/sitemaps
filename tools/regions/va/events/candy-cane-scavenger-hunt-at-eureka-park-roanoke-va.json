@@ -1,0 +1,240 @@
+{
+ "slug": "candy-cane-scavenger-hunt-at-eureka-park-roanoke-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Candy Cane Scavenger Hunt at Eureka Park",
+  "start_date": "2026-12-19",
+  "end_date": "2026-12-19",
+  "start_time": "11:00",
+  "end_time": "12:30",
+  "timezone": "America/New_York",
+  "website": "https://www.playroanoke.com/",
+  "ticket_link": "https://www.playroanoke.com/holidays/",
+  "venue_name": "Eureka Recreation Center",
+  "venue_city": "Roanoke",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Roanoke Parks and Recreation",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Candy Cane Scavenger Hunt at Eureka Park",
+  "title": "Candy Cane Scavenger Hunt at Eureka Park 2026 | Roanoke, VA",
+  "description": "Candy Cane Scavenger Hunt at Eureka Park: Dec 19, Eureka Recreation Center, Roanoke, VA. $5 per scavenger bucket.",
+  "where_short": "Eureka Recreation Center, Roanoke",
+  "when_long": "Saturday, December 19, 2026, 11 am to 12:30 pm",
+  "when_short": "Dec 19",
+  "cost_short": "$5 per scavenger bucket",
+  "ages_short": "Ages 10 and under, with an adult",
+  "about": [
+   "Kids search the grounds of Eureka Park for candy canes that, in the city's story, Santa's elves have hidden before the reindeer can eat them. Santa is expected to drop in with a treat.",
+   "The hunt is outdoors around the Eureka Recreation Center, which reopened after a full renovation in 2026."
+  ],
+  "ld_description": "Kids search the grounds of Eureka Park for candy canes that, in the city's story, Santa's elves have hidden before the reindeer can eat them. Santa is expected to drop in with a treat. The hunt is outdoors around the Eureka Recreation Center, which reopened after a full renovation in 2026.",
+  "schedule_note": "Dates and times come from Roanoke Parks and Recreation's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "$5 per scavenger bucket"
+   ]
+  ],
+  "price_note": "Prices are set by Roanoke Parks and Recreation and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Eureka Recreation Center",
+    "name": "Eureka Recreation Center",
+    "street": "1529 Carroll Ave NW",
+    "city": "Roanoke",
+    "zip": "24017",
+    "geo": [
+     37.28858,
+     -79.96082
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Every child needs an adult along, and each bucket is $5 through the city's sign-up page. Dress for the cold, since the hunt is outside.",
+  "faq": [
+   [
+    "When is Candy Cane Scavenger Hunt at Eureka Park in 2026?",
+    "Saturday, December 19, 2026, 11 am to 12:30 pm."
+   ],
+   [
+    "Where is Candy Cane Scavenger Hunt at Eureka Park?",
+    "Eureka Recreation Center, 1529 Carroll Ave NW, Roanoke, VA 24017."
+   ],
+   [
+    "How much does Candy Cane Scavenger Hunt at Eureka Park cost?",
+    "$5 per scavenger bucket."
+   ],
+   [
+    "What ages is Candy Cane Scavenger Hunt at Eureka Park for?",
+    "Ages 10 and under, with an adult."
+   ],
+   [
+    "Do you need to sign up for Candy Cane Scavenger Hunt at Eureka Park?",
+    "Sign-up: required ahead of time. Details are on Roanoke Parks and Recreation's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "santa",
+   "fl": "",
+   "town": "Roanoke"
+  },
+  "hero_sub": "Kids search the grounds of Eureka Park for candy canes that, in the city's story, Santa's elves have hidden before the reindeer can eat them.",
+  "card": {
+   "tag": "Santa visit",
+   "date_badge": [
+    "Dec",
+    "19",
+    "Sat"
+   ],
+   "when": "Saturday, December 19, 2026, 11 am to 12:30 pm",
+   "where": "Eureka Recreation Center, Roanoke",
+   "cost": "$5 per scavenger bucket",
+   "ages": "Ages 10 and under, with an adult",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Roanoke, VA",
+  "hero_chips": [
+   "Dec 19",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Roanoke Parks and Recreation.",
+  "card_pills": [
+   "Santa visit"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, December 19, 2026, 11 am to 12:30 pm",
+    ""
+   ],
+   [
+    "where",
+    "Eureka Recreation Center",
+    "1529 Carroll Ave NW, Roanoke"
+   ],
+   [
+    "cost",
+    "$5 per scavenger bucket",
+    ""
+   ],
+   [
+    "ages",
+    "Ages 10 and under, with an adult",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Roanoke Parks and Recreation"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Roanoke Parks and Recreation.",
+  "organizer_url": "https://www.playroanoke.com/",
+  "dates_list": [
+   [
+    "Saturday, December 19, 2026",
+    "11 am to 12:30 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va",
+    "tag": "Christmas parade",
+    "name": "City of Roanoke Christmas Parade at Dickens of a Christmas",
+    "when": "Dec 11",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-night-3-roanoke-va",
+    "tag": "Holiday festival",
+    "name": "Dickens of a Christmas: the third Friday downtown",
+    "when": "Dec 18",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/illuminights-at-explore-park-roanoke-va",
+    "tag": "Christmas lights",
+    "name": "Illuminights at Explore Park",
+    "when": "Dec 9",
+    "where": "Roanoke",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Candy Cane Scavenger Hunt at Eureka Park in 2026?",
+    "Saturday, December 19, 2026, 11 am to 12:30 pm."
+   ],
+   [
+    "Where is Candy Cane Scavenger Hunt at Eureka Park?",
+    "Eureka Recreation Center, 1529 Carroll Ave NW, Roanoke, VA 24017."
+   ],
+   [
+    "How much does Candy Cane Scavenger Hunt at Eureka Park cost?",
+    "$5 per scavenger bucket."
+   ],
+   [
+    "What ages is Candy Cane Scavenger Hunt at Eureka Park for?",
+    "Ages 10 and under, with an adult."
+   ],
+   [
+    "Do you need to sign up for Candy Cane Scavenger Hunt at Eureka Park?",
+    "Sign-up: required ahead of time. Details are on Roanoke Parks and Recreation's page, linked on this page."
+   ],
+   [
+    "Who runs Candy Cane Scavenger Hunt at Eureka Park?",
+    "Candy Cane Scavenger Hunt at Eureka Park is hosted by Roanoke Parks and Recreation. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.playroanoke.com/holidays/",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 5,
+    "highPrice": 5,
+    "priceCurrency": "USD",
+    "url": "https://www.playroanoke.com/holidays/",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}
