@@ -31,5 +31,9 @@ rep('<li><b>Need a bed or a meal?</b>',
     '<li><b>Ask about discounts.</b> Military fares need a valid ID at pickup. Groups of 20 or more get $2 off each ticket on regular rides (not special events) by calling (585) 492-3100, and gift cards in any amount work on every ride.</li><li><b>Need a bed or a meal?</b>')
 rep('Cocoa, cookies and chili at the North Pole cost extra.</p></details>', 'Cocoa, cookies and chili at the North Pole cost extra. Every ride&rsquo;s fares are in the <a href="#fares">fare table</a>.</p></details>')
 rep('and the Murder Mystery Dinner Train starts at $78.</p></details>', 'and the Murder Mystery Dinner Train starts at $78. The <a href="#fares">fare table</a> has every ride side by side.</p></details>')
+# contrast and keyboard access (axe, Dec 9)
+rep('.amx-tbl--times td.amx-tm s{color:#8a7f75;text-decoration-thickness:2px} .amx-tbl--times .aax-none{color:#a99f96;font-weight:600}',
+    '.amx-tbl--times td.amx-tm s{color:#5f554f;text-decoration-thickness:2px} .amx-tbl--times .aax-none{color:#6b625b;font-weight:600} .rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}')
+rep('<div class="amx-tbl amx-tbl--times"><table>', '<div class="amx-tbl amx-tbl--times" tabindex="0" role="region" aria-label="Wonderland Express departures, 2026"><table>')
 open('/tmp/aa/work/new.html','w').write(s)
 print(len(src),len(s))
