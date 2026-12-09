@@ -353,10 +353,33 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table in brackets): 'hesston steam museum tickets' 94 impressions, position 9.2, 0% [3%]; 'hesston steam museum' 90, 12.2, 0% [1.5%]; 'heston train museum' 71, 8.9, 0% [3%]; 'heston train rides' 55, 6.2, 0% [5%]; 'heston train' 47, 8.0, 0% [3%]; 'hesston train museum' 37, 10.8, 0% [1.5%]; 'hesston train rides' 28, 7.3, 0% [5%]. Every one is under its line. Smaller: 'hesston steam museum hours' 19 at 10.9, 'heston steam show' 12 at 7.6, 'hesston train' 10 at 8.5. Page totals: 90 days 2 clicks from 1,108 impressions (0.18%, position 8.8); 28 days 2 from 520 (position 10.0). Ride page /christmas-train-rides/indiana/santas-candy-cane-express-hesston: 7 clicks from 181 (3.9%, position 11.0), 'santas candy cane express' 2 at 8.5. Recheck the tickets, hours and train rides lines 28 days after this ships." },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     rides: ["in-north-judson"],
-    titles: ["North Judson Train Rides {year}: Hoosier Valley Santa Train", "Hoosier Valley Railroad Museum {year}: North Judson Trains", "North Judson Santa Train {year}: Hoosier Valley Railroad"],
-    h1: "Hoosier Valley Railroad Museum: North Judson Train Rides and Santa Trains ({year})",
+    // the ride data calls it "Santa Trains", which read "This Christmas, Santa Trains runs"; one train, one name (names, playbook 9g)
+    names: { "in-north-judson": "Santa Train" },
+    // Dec 9 2026 (batch 7, museum agent E; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
+    // Console, 90 days: the page's searches are the town's train rides ('north judson train ride' 96 at 6.4, 'north
+    // judson train rides' 31 at 6.6, 'north judson train' 28 at 9.0) and the museum's name ('hoosier valley railroad
+    // museum' 71 at 7.8), all without a click and under their CTR lines. The ride page owns the Santa searches ('north
+    // judson christmas train' 16 at 8.1, 'north judson santa train' 10 at 6.8, both clicked there). The old title ended
+    // on "Hoosier Valley Santa Train", the ride page's words; the new one leads with the town's train rides, then the
+    // railroad and Tickets, and the H1 and description cover every kind of train.
+    titles: ["North Judson Train Rides {year}: Hoosier Valley Tickets", "Hoosier Valley Railroad Museum Tickets {year}: Train Rides"],
+    h1: "Hoosier Valley Railroad Museum Tickets and Schedule: North Judson Train Rides, Christmas and Fall ({year})",
+    desc: "North Judson train rides for {year}: every Hoosier Valley Railroad Museum excursion and Christmas, Pumpkin and Easter train, with dates, cars and live prices.",
     lead: "Hoosier Valley Railroad Museum train rides in North Judson: a one-hour Santa Train with Santa and a gift for kids.",
-    why: "Dec 8 2026, Search Console 90 days: 'north judson train ride' (96 impressions, position 6.4), 'hoosier valley railroad museum' (70), 'north judson train rides' (31), 'north judson train' (28), 'north judson santa train' (17), pumpkin train queries (about 40) and 'tickets' (10); 2 clicks in all, so the title leads with the train ride and the museum name rather than Santa alone." },
+    // facts: hoosiervalley.org Railroad History (the town first called Brantwood, renamed for Judson, a promoter of the
+    // Chicago & Great Eastern; the Chicago and Cincinnati 1858 to 1861, later the Pennsylvania; the Indiana, Illinois
+    // and Iowa 1881, later the New York Central; the Chicago and Atlantic 1881 to 1883, later the Erie; the Cincinnati,
+    // Richmond and Muncie 1902, later the C&O; as many as 125 trains a day; almost everything abandoned in the 1970s and
+    // '80s; CSX filed to abandon the C&O through town in 2004 and the museum's efforts saved it); About the Museum
+    // (C&O No. 2789, a 2-8-4 Kanawha, out of service 1955, on display in the city park at Peru from 1961, moved to North
+    // Judson in 1988; "since the spring of 1988, and with just no. 2789 on the end of a stub track"; track and switches
+    // relaid on the abandoned Erie right of way); Federal Railroad Administration, Petition for Waiver of Compliance,
+    // Federal Register 81 FR 40394, June 21, 2016 ("The town of North Judson acquired 33 miles of rail line, purchased
+    // in 2004 from CSX Transportation to help maintain a rail corridor for railway excursions provided by HVRM").
+    // FareHarbor item 457853 (Santa Train: a visit with Santa, family photos, a gift for every child). Read December 9, 2026.
+    histLine: "Four railroads and 125 trains a day, then the volunteers who laid track again after they left",
+    hook: "North Judson grew up around the railroad. The town was first called Brantwood and took its new name from Judson, a promoter of one of its early lines, and by 1902 four railroads crossed here, the lines that became the Pennsylvania, the New York Central, the Erie and the Chesapeake and Ohio. At the peak as many as 125 trains a day passed through this Starke County farm town, and in the 1970s and 1980s almost all of it was abandoned. In the spring of 1988 volunteers set C&O steam locomotive No. 2789, retired in 1955 and on display in a city park in Peru, at the end of a stub of track and began relaying track and switches on the abandoned Erie right of way. When CSX gave up the old C&O through town in 2004, the Town of North Judson bought 33 miles of it to keep a corridor for the museum's trains. Today your family rides vintage diesels out of the depot on Mulberry Street, and in December the Santa Train brings a visit with Santa and a gift for every child.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table in brackets): 'north judson train ride' 96 impressions, position 6.4, 0% [5%]; 'hoosier valley railroad museum' 71, 7.8, 0% [3%]; 'north judson train rides' 31, 6.6, 0% [5%]; 'north judson train' 28, 9.0, 0% [3%]. Every one is under its line. Smaller: 'north judson santa train' 17 at 8.7, 'north judson train ride pumpkin patch' 14 at 9.1, 'pumpkin train ride indiana' 14 at 11.1, 'north judson train museum' 12 at 9.3, 'hoosier valley railroad museum tickets' 10 at 12.0, 'north judson christmas train ride' 9 at 9.1. Page totals: 90 days 3 clicks from 860 impressions (0.35%, position 8.2); 28 days 2 from 235 (position 8.8). Ride page /christmas-train-rides/indiana/santa-trains-north-judson (28 and 90 days the same, new page): 3 clicks from 213 (1.4%, position 6.8); 'north judson christmas train' 16 at 8.1 (1 click), 'north judson santa train' 10 at 6.8 (1 click), 'santa train north judson' 9 at 7.9, 'santa train north judson indiana' 9 at 6.8, 'north judson holiday train' 8 at 9.1. Old title 'North Judson Train Rides {year}: Hoosier Valley Santa Train' (Dec 8). Recheck the train ride lines and the museum's name 28 days after this ships." },
   "/museums/kentucky-railway-museum-new-haven": {
     rides: ["ky-new-haven-brunch-with-santa", "ky-new-haven-day", "ky-new-haven-evening"],
     titles: ["Kentucky Railway Museum Tickets {year}: Santa Trains", "Kentucky Railway Museum {year}: Brunch with Santa"],

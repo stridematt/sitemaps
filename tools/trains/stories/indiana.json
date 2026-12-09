@@ -503,7 +503,7 @@
   }
  },
  "in-north-judson": {
-  "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. All the First Class options were sold out when this page was checked on December 7, but both Saturdays still had Coach and Economy Coach seats.",
+  "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. When this page was checked on December 9, Economy Coach seats were on sale on both Saturdays; Coach was sold out, and the only First Class seats left were on the 4:00 pm train on December 12.",
   "sections": [
    {
     "h": "Prices",
@@ -534,7 +534,7 @@
    {
     "h": "Seats on the Santa Train",
     "p": [
-     "The museum sells four kinds of seat: Coach, Economy Coach, a First Class lounge, First Class private rooms and a First Class private car. Every First Class option was sold out when we checked on December 3, so families booking now are choosing between Coach and Economy Coach. Buy everyone in your group into the same car, because that is the only way to sit together."
+     "The museum sells four kinds of seat: Coach, Economy Coach, a First Class lounge, First Class private rooms and a First Class private car. When we checked on December 9, Coach was sold out and the only First Class seats left were on the 4:00 pm train on December 12, so most families booking now are choosing Economy Coach. Buy everyone in your group into the same car, because that is the only way to sit together."
     ]
    },
    {
@@ -576,7 +576,7 @@
     "Chesapeake & Ohio No. 2789, a 2-8-4 Kanawha retired in 1955. It is on display and does not pull the Santa Trains."
    ]
   ],
-  "teaser": "One-hour Santa trains on three more Saturdays from North Judson, with a gift for every child. Coach from $20; First Class is sold out.",
+  "teaser": "One-hour Santa trains on Saturdays, December 12 and 19, from North Judson, with a gift for every child. Economy Coach from $20.",
   "sources": [
    "https://www.hoosiervalley.org/train-rides/special-events/santa-trains",
    "https://www.hoosiervalley.org/about-us/policies",
@@ -586,7 +586,7 @@
    "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/?full-items=yes&flow=no",
    "https://www.hoosiervalley.org/"
   ],
-  "checked": "2026-12-04",
+  "checked": "2026-12-09",
   "media": {
    "credit": "Hoosier Valley Railroad Museum",
    "credit_url": "https://www.hoosiervalley.org/",
@@ -631,7 +631,7 @@
   },
   "seats": {
    "title": "Which seats to book",
-   "note": "Seat types and prices on the museum's FareHarbor booking page and Santa Train page (checked December 7, 2026). Online tickets carry a booking fee. All First Class options were sold out.",
+   "note": "Seat types and prices on the museum's FareHarbor booking page and Santa Train page (checked December 9, 2026). Online tickets carry a booking fee. Coach was sold out, and the only First Class seats left were on the 4:00 pm train on December 12.",
    "lap": "Children 2 and under ride free on a parent's lap.",
    "cards": [
     {
