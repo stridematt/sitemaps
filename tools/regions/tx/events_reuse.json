@@ -1,0 +1,532 @@
+{
+"/texas-events/mid-cities/best-christmas-activities": [
+{
+"slug": "christmas-at-gaylord-texan-grapevine-tx",
+"raw_name": "Christmas at Gaylord Texan",
+"town": "Grapevine",
+"tag": "Story time with Mrs. Claus",
+"venue": "Gaylord Texan Resort",
+"street": "1501 Gaylord Trail",
+"loc": "Grapevine",
+"zip": "76051",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027 (daily through the season)",
+"cost": "Ticketed, priced by activity",
+"free": false,
+"ages": "All ages",
+"body": [
+"The resort runs its holiday program from mid November into early January. Families can pick from several separately ticketed activities, including photos with Santa, a gingerbread decorating corner, ice tubing, a snowball target game and a Build-A-Bear workshop.",
+"Mrs. Claus leads a storytime with sing-alongs and cookies, which suits younger children. A Coca-Cola Polar Bear visit is listed for December 6 to 9. Much of the fun happens in an indoor village with shops and a snack stand, so weather matters little. The main attraction is an ice sculpture exhibit made from about two million pounds of ice."
+],
+"tip": "Activities are ticketed separately and the page offers bundled passes, so compare options before you buy.",
+"host": [
+"Gaylord Texan Resort",
+"https://www.christmasatgaylordtexan.com/"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Christmas at Gaylord Texan in Grapevine",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1501 Gaylord Trail, Grapevine, TX 76051",
+"reused": true
+},
+{
+"slug": "prairie-lights-grand-prairie-tx",
+"raw_name": "Prairie Lights",
+"town": "Grand Prairie",
+"tag": "Holiday lights",
+"venue": "Lynn Creek Park",
+"street": "5610 Lake Ridge Parkway",
+"loc": "Grand Prairie",
+"zip": "",
+"d": [
+[
+"2026-11-26",
+"18:00",
+"22:00",
+"2026-12-31"
+]
+],
+"when": "Nightly Nov 26 to Dec 31, 2026, opens 6 pm",
+"cost": "General Admission Car Pass $50",
+"free": false,
+"ages": "All ages",
+"body": [
+"Prairie Lights is a holiday light display at Lynn Creek Park in Grand Prairie.",
+"It is open nightly from 6 pm, November 26 through December 31, 2026."
+],
+"tip": "The early bird car pass must be bought online in advance and is not sold at the gate.",
+"host": [
+"City of Grand Prairie Parks, Arts and Recreation",
+"https://www.gptx.org/Community-Calendar/Prairie-Lights-2025"
+],
+"checked": "2026-11-14",
+"ld_free": false,
+"n": "Prairie Lights in Grand Prairie",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "5610 Lake Ridge Parkway, Grand Prairie, TX ",
+"reused": true
+},
+{
+"slug": "santas-north-pole-express-grapevine-tx",
+"raw_name": "Santa’s North Pole Express",
+"town": "Grapevine",
+"tag": "Santa visit",
+"venue": "Grapevine Vintage Railroad",
+"street": "705 S Main St",
+"loc": "Grapevine",
+"zip": "76051",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"20:00",
+"2026-12-23"
+],
+[
+"2026-12-26",
+"14:00",
+"20:00",
+""
+],
+[
+"2026-12-27",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-28",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-29",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-30",
+"10:00",
+"20:00",
+""
+]
+],
+"when": "Daily November 27 to December 23 and December 26 to 30, 2026. Most days board at 10 am, 11:30 am, 1, 2:30, 5, 6:30 and 8 pm; Saturday, December 26 boards from 2 pm; see the host page for each day",
+"cost": "$90 to $100 per bench",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s North Pole Express is the Grapevine Vintage Railroad&rsquo;s Christmas train ride. Families board decorated vintage coaches in Grapevine&rsquo;s Historic Cotton Belt District, where Santa&rsquo;s elves Holly and Frosty lead sing-alongs and Santa Claus makes a special visit on the train.",
+"Each ticket includes a chocolate chip cookie and chocolate milk in a souvenir mug, plus one 4x6 photo with Santa per family at the Grapevine Christmas Market General Store. On Thursday, December 3 only, the trains leave from and return to the Historic Stockyards Station in Fort Worth."
+],
+"tip": "The host suggests arriving more than an hour early to park and pick up tickets. Check-in opens 20 minutes before departure and the train doors close five minutes before it leaves.",
+"host": [
+"Grapevine Convention and Visitors Bureau",
+"https://www.grapevinetexasusa.com/christmas-capital-of-texas/north-pole-express/"
+],
+"checked": "2026-11-13",
+"ld_free": false,
+"n": "Santa&rsquo;s North Pole Express in Grapevine",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "705 S Main St, Grapevine, TX 76051",
+"reused": true
+},
+{
+"slug": "texas-christkindl-market-arlington-tx",
+"raw_name": "Texas Christkindl Market",
+"town": "Arlington",
+"tag": "Santa visit",
+"venue": "North Plaza at Globe Life Field",
+"street": "1650 E Randol Mill Rd",
+"loc": "Arlington",
+"zip": "76011",
+"d": [
+[
+"2026-11-20",
+"11:00",
+"",
+"2026-12-23"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, November 22, 2026, 11 am to 8 pm; Friday, November 27, 2026 to Wednesday, December 23, 2026, 11 am to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"This outdoor holiday market in the North Plaza at Globe Life Field is free to enter and has free parking in Lot B. It runs daily from 11 am to 8 pm on November 20 to 22 and November 27 to December 23, with shopping and entertainment. The kid draw is the Santa visit. Santa or St. Nikolaus is there on weekend afternoons (usually noon to 4 pm, and 3 to 7 pm on Friday, December 4) to greet children and pose for a free photo. Dates include Nov 21, 22, 28, 29 and Dec 5, 6, 12, 13, 19, 20, plus Dec 21 and 22. Children can also write wish lists and drop them into a red mailbox. Dogs can have a photo on Fur Family Fridays."
+],
+"tip": "Skip the week of Thanksgiving, since the market is closed between November 23 and 26, and check the official site for entertainment schedules.",
+"host": [
+"Texas Christkindl Market",
+"https://txchristkindlmarket.com/visit-santa/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Texas Christkindl Market in Arlington",
+"ty": "santa market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1650 E Randol Mill Rd, Arlington, TX 76011",
+"reused": true
+}
+],
+"/texas-events/frisco-mckinney/best-christmas-activities": [
+{
+"slug": "the-light-park-at-riders-field-frisco-tx",
+"raw_name": "The Light Park at Riders Field",
+"town": "Frisco",
+"tag": "Christmas lights",
+"venue": "Riders Field",
+"street": "7300 Rough Riders Trail",
+"loc": "Frisco",
+"zip": "75034",
+"d": [
+[
+"2026-11-06",
+"17:30",
+"22:00",
+"2027-01-03"
+]
+],
+"when": "Friday, November 6, 2026 to Sunday, January 3, 2027, 5:30 to 10 pm (Open nightly; until 11 pm on November 26 to 28, December 4 and 5, December 11 and 12, and December 18 to 26.)",
+"cost": "One ticket per car: $39.99 on Best Value nights (most Monday to Thursday nights) and $49.99 on Popular nights, plus fees and tax",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Light Park runs a mile-long drive-through Christmas light show at Riders Field in Frisco every night from November 6, 2026, through January 3, 2027. Gates open at 5:30 pm and close at 10 pm, with later 11 pm closings on busy weekends and during Christmas week. Families tune the car radio to the posted station and roll through at 3 mph.",
+"One ticket covers the whole car. The ticket site lists $39.99 on Best Value nights, which are most Monday to Thursday nights, and $49.99 on Popular nights, plus a service fee and tax. Popcorn, hot cocoa, light wands and wonder glasses are sold before the drive. The Light Park says it is open rain or shine."
+],
+"tip": "Pick a Monday to Thursday night for the lower price and shorter line, and buy the wonder glasses for the kids in the back seat.",
+"host": [
+"The Light Park",
+"https://tickets.thelightpark.com/2026-the-light-park-frisco"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "The Light Park at Riders Field in Frisco",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7300 Rough Riders Trail, Frisco, TX 75034",
+"reused": true
+},
+{
+"slug": "holidays-at-universal-kids-resort-frisco-tx",
+"raw_name": "Holidays at Universal Kids Resort",
+"town": "Frisco",
+"tag": "Santa visit",
+"venue": "Universal Kids Resort, Main Park Guest Entrance",
+"street": "1 Universal Pkwy",
+"loc": "Frisco",
+"zip": "75033",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, January 3, 2027 (Daily during park operating hours; check the park hours calendar, since the park is closed on some days.)",
+"cost": "Included with a theme park ticket or Annual Pass",
+"free": false,
+"ages": "Young children and families",
+"body": [
+"Universal Kids Resort in Frisco celebrates its first holiday season from November 20, 2026, through January 3, 2027. Kids can meet Santa, chill with the Penguins of Madagascar, see SpongeBob SquarePants and Patrick Star, and meet Gabby in her holiday best. There is a tree lighting ceremony every night with Gabby&rsquo;s Meowy Christmas dance party.",
+"The holiday fun is included with a theme park ticket or Annual Pass, with blockout dates for some passes. The resort&rsquo;s Explorer Ticket costs $69.99 per person plus tax and allows repeat visits Sunday to Thursday through March 11, 2027, except December 20 and 27 to 30. Kids can also write letters to Santa and watch for carolers and stilt walkers."
+],
+"tip": "Stay for the nightly tree lighting with Gabby&rsquo;s dance party, and check the park calendar first because the park is not open every day.",
+"host": [
+"Universal Kids Resort",
+"https://www.universalkidsresort.com/en/us/things-to-do/events/holidays"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Holidays at Universal Kids Resort in Frisco",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Universal Pkwy, Frisco, TX 75033",
+"reused": true
+},
+{
+"slug": "skate-the-square-outdoor-ice-rink-at-frisco-square-tx",
+"raw_name": "Skate the Square Outdoor Ice Rink at Frisco Square",
+"town": "Frisco",
+"tag": "Christmas event",
+"venue": "Skate the Square rink, corner of Main St and Coleman Blvd, Frisco Square",
+"street": "8874 Coleman Blvd",
+"loc": "Frisco",
+"zip": "75034",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2027-01-04"
+]
+],
+"when": "Friday, November 20, 2026 to Monday, January 4, 2027 (One-hour sessions booked online; weekday sessions start at 4:15, 5:30, 6:45 and 8 pm. Closed Thanksgiving Day, Christmas Day and in bad weather.)",
+"cost": "$25 per person for one hour, skate rental included ($27.38 online with fee)",
+"free": false,
+"ages": "All ages; rental skates from children&rsquo;s size 8",
+"body": [
+"Skate the Square is back at Frisco Square for its 16th season, open from November 20, 2026, through January 4, 2027. Frisco Square calls it the area&rsquo;s only real ice outdoor rink. It sits at the corner of Main Street and Coleman Boulevard next to Firehouse Subs, right inside the Christmas in the Square light show.",
+"Each booking is a one-hour session that costs $25 per person with skate rental included, and the price is the same if you bring your own skates. Walk-ins are taken when space allows. Rental skates start at children&rsquo;s size 8. The rink closes on Thanksgiving Day, Christmas Day and in bad weather."
+],
+"tip": "Book the 5:30 pm session so you step off the ice just as the 6 pm light show starts around the square.",
+"host": [
+"Frisco Square",
+"https://www.friscosquare.com/ice-rink"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Skate the Square Outdoor Ice Rink at Frisco Square",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8874 Coleman Blvd, Frisco, TX 75034",
+"reused": true
+},
+{
+"slug": "holidays-at-the-heard-mckinney-tx",
+"raw_name": "Holidays at the Heard",
+"town": "McKinney",
+"tag": "Christmas lights",
+"venue": "Heard Natural Science Museum and Wildlife Sanctuary",
+"street": "1 Nature Pl",
+"loc": "McKinney",
+"zip": "75069",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 to 9 pm; Saturday, December 12, 2026, 6 to 9 pm; Sunday, December 13, 2026, 6 to 9 pm (Santa visits each night from 6:30 to 8 pm; last admission 8:30 pm.)",
+"cost": "Adults $17",
+"free": false,
+"ages": "All ages; children 18 and under with an adult",
+"body": [
+"Holidays at the Heard lights up a nature trail at the Heard Natural Science Museum and Wildlife Sanctuary in McKinney from 6 to 9 pm on December 11, 12 and 13, 2026. Lights and decor line the trail, and families pass a glimpse of the Dinosaurs Live exhibit, although the dinosaurs are not animated during the event.",
+"Santa Claus appears each night from 6:30 to 8 pm for photos, and kids can talk to his elves at the North Pole by radio with help from the McKinney Amateur Radio Club. Live music plays in the outdoor amphitheater. The event is a fundraiser for the Heard, and the museum closes at 3 pm on event days."
+],
+"tip": "Park at Puster Elementary in Fairview and ride the free shuttle if the main lot is full, and come before 8 pm to catch Santa.",
+"host": [
+"Heard Natural Science Museum and Wildlife Sanctuary",
+"https://111457.blackbaudhosting.com/111457/tickets?tab=3&txobjid=aae8354b-11d7-4831-8e90-089c03180822"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Holidays at the Heard in McKinney",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Nature Pl, McKinney, TX 75069",
+"reused": true
+},
+{
+"slug": "santa-on-the-square-in-historic-downtown-mckinney-tx",
+"raw_name": "Santa on the Square in Historic Downtown McKinney",
+"town": "McKinney",
+"tag": "Santa visit",
+"venue": "Santa's Little Workshop, the little houses at Virginia and Kentucky Streets in front of the McKinney Performing Arts Center",
+"street": "111 N Tennessee St",
+"loc": "McKinney",
+"zip": "75069",
+"d": [
+[
+"2026-12-03",
+"",
+"",
+""
+],
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-10",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Thursday, December 3, 2026 to Sunday, December 20, 2026 (12 dates) (Book a five-minute time slot online; Santa dates are December 3 to 6, 10 to 13 and 17 to 20.)",
+"cost": "Classic Visit $39 per family reservation (photo packages from $24.95 extra)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa on the Square sets up Santa&rsquo;s Little Workshop in the little houses at Virginia and Kentucky Streets, directly in front of the McKinney Performing Arts Center in Historic Downtown McKinney. Santa&rsquo;s scheduled dates for 2026 are December 3 to 6, 10 to 13 and 17 to 20. Each family books a visit of about five minutes.",
+"The Classic Visit is a $39 reservation for one household, with professional photos taken during the visit and photo packages from $24.95 sold afterward. Everything Santa, regularly $139, lets families use their own phones for unlimited photos and video and includes all edited digital images. The visits are indoors, and reservations are non-refundable."
+],
+"tip": "Pick Everything Santa if you want your own phone videos, since phones are not allowed during the Classic Visit.",
+"host": [
+"Wonder Makers Studio",
+"https://magicofsantaonthesquare.com/reserve-now"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Santa on the Square in Historic Downtown McKinney",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "111 N Tennessee St, McKinney, TX 75069",
+"reused": true
+}
+],
+"/texas-events/denton-lewisville/best-christmas-activities": [
+{
+"slug": "vitruvian-lights-at-vitruvian-park-addison-tx",
+"raw_name": "Vitruvian Lights at Vitruvian Park",
+"town": "Addison",
+"tag": "Christmas lights",
+"venue": "Vitruvian Park",
+"street": "3875 Ponte Ave",
+"loc": "Addison",
+"zip": "75001",
+"d": [
+[
+"2026-11-28",
+"",
+"",
+"2027-01-01"
+]
+],
+"when": "Saturday, November 28, 2026 to Friday, January 1, 2027 (The switch-on is November 28 at 6 pm with live music until 10 pm; from November 29 the tree lights are on from 5 to 11 pm each evening. Event parking is $15, cash only)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The switch flips at 6 p.m. on Saturday, Nov 28, 2026, at Vitruvian Park, 3875 Ponte Ave, and the opening night runs until 10 p.m. Emerald City party band Limelight performs, and free photos with Santa, an elf balloon artist, Letters to Santa with Mrs. Claus, food trucks and vendors fill out the evening. A 3D walk-through gift box lit with LED lights is a photo stop.",
+"The lights then stay on through Jan 1, 2027, daily from 5 p.m. to 11 p.m. and from 5 a.m. to 7 a.m. Admission is free. Event parking costs $15, cash only, at the park&rsquo;s Bella Lane and Ponte Avenue lots or at the Alfred J. Loos Sports Complex, 3815 Spring Valley Road. Bad weather can affect the lights, and parking is nonrefundable if the event is cancelled."
+],
+"tip": "Bring cash for the $15 parking fee and follow the signs on Bella Lane and Spring Valley Road.",
+"host": [
+"Town of Addison and Vitruvian Park",
+"https://visitaddison.com/event/vitruvian-lights-a-magical-night-of-lights-(featuring-emerald-city-party-band-limelight)/961/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Vitruvian Lights at Vitruvian Park in Addison",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3875 Ponte Ave, Addison, TX 75001",
+"reused": true
+},
+{
+"slug": "the-colony-christmas-spectacular-tx",
+"raw_name": "The Colony Christmas Spectacular",
+"town": "The Colony",
+"tag": "Drive-by light show",
+"venue": "Central Firehouse (Firehouse 1)",
+"street": "4900 Blair Oaks",
+"loc": "The Colony",
+"zip": "75056",
+"d": [
+[
+"2026-12-05",
+"17:30",
+"",
+"2027-01-03"
+]
+],
+"when": "Nightly, December 5, 2026 to January 3, 2027. Sunday to Thursday 5:30 to 10:30 pm, Friday and Saturday 5:30 to 10:50 pm",
+"cost": "No admission listed",
+"free": true,
+"ages": "All ages",
+"body": [
+"Tune the car radio to 99.9 FM to hear the synchronized soundtrack, or bundle up and watch from nearby as the displays dance to the music."
+],
+"tip": "Little ones who fall asleep in the car seat can still catch the show. Pull up after bath time in pajamas and keep the radio on 99.9 FM.",
+"host": [
+"City of The Colony Parks and Recreation",
+"https://www.thecolonytx.gov/Calendar.aspx?EID=5062"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "The Colony Christmas Spectacular",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4900 Blair Oaks, The Colony, TX 75056",
+"reused": true
+}
+]
+}
