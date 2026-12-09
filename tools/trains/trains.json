@@ -6,10 +6,10 @@
   "states": 50,
   "licensed": 35,
   "santa": 241,
-  "steam": 25,
+  "steam": 26,
   "with_event_page": 46,
   "dated": 263,
-  "departures": 6160
+  "departures": 6377
  },
  "states": {
   "alabama": {
@@ -89,7 +89,7 @@
    "trains": 8,
    "licensed": 2,
    "santa": 7,
-   "steam": 1,
+   "steam": 2,
    "evening": 6,
    "free": 0,
    "first": "2026-11-06",
@@ -8855,9 +8855,9 @@
    "railroad": "Durango & Silverton Narrow Gauge Railroad",
    "railroad_url": "https://durangotrain.com/",
    "station": "Durango Depot, Durango",
-   "season": "November 20, 2026 to January 2, 2027, except Thanksgiving and Christmas Day; mostly 4:55, 6:30 and 8:00 pm, with 9:10 pm some nights",
+   "season": "November 20, 2026 to January 2, 2027, except Thanksgiving and Christmas Day; mostly 4:55, 6:30 and 8:00 pm, and 4:25, 6:00, 7:35 and 9:10 pm on the busiest nights",
    "times": [
-    "16:35",
+    "16:25",
     "16:55",
     "18:00",
     "18:30",
@@ -8912,9 +8912,9 @@
    "length": "About 65 minutes on the train; allow 2 hours in all",
    "minutes": 120,
    "included": "A pre-boarding show, hot chocolate and a treat, the story read aloud, a light show at the North Pole and Santa's first gift of Christmas for every passenger",
-   "price": "From about $31 by class: standard, deluxe and first class, plus a preservation fee",
-   "price_low": 31.0,
-   "price_high": 31.0,
+   "price": "Coach: adults (12 and up) $42.12 to $66.96, children 2 to 11 $31.32 to $56.16. Deluxe: adults $52.92 to $83.16, children $42.12 to $72.36. First Class (all ages 2 and up) $72.36 to $100.44. Value, standard or peak nights; fares include the 8% historic preservation fee",
+   "price_low": 31.32,
+   "price_high": 100.44,
    "free": false,
    "tickets": "On sale now; as of Nov 2, 2026 the Etix calendar shows no seats on Nov 30 or Dec 1, 2, 7 and 8, and seats on every other date",
    "sold_out": false,
@@ -8923,7 +8923,7 @@
    "ages": null,
    "book": "https://durangotrain.com/events/the-polar-express-train-ride/",
    "santa": true,
-   "steam": false,
+   "steam": true,
    "evening": true,
    "dinner": false,
    "sensory": false,
@@ -9001,7 +9001,7 @@
      "20:00"
     ],
     "2026-12-05": [
-     "16:35",
+     "16:25",
      "18:00",
      "19:35",
      "21:10"
@@ -9027,7 +9027,7 @@
      "20:00"
     ],
     "2026-12-12": [
-     "16:35",
+     "16:25",
      "18:00",
      "19:35",
      "21:10"
@@ -9061,37 +9061,37 @@
      "20:00"
     ],
     "2026-12-19": [
-     "16:35",
+     "16:25",
      "18:00",
      "19:35",
      "21:10"
     ],
     "2026-12-20": [
-     "16:35",
+     "16:25",
      "18:00",
      "19:35",
      "21:10"
     ],
     "2026-12-21": [
-     "16:35",
+     "16:25",
      "18:00",
      "19:35",
      "21:10"
     ],
     "2026-12-22": [
-     "16:35",
+     "16:25",
      "18:00",
      "19:35",
      "21:10"
     ],
     "2026-12-23": [
-     "16:35",
+     "16:25",
      "18:00",
      "19:35",
      "21:10"
     ],
     "2026-12-24": [
-     "16:35",
+     "16:25",
      "18:00",
      "19:35",
      "21:10"
@@ -9139,7 +9139,7 @@
    },
    "fee_note": "8% Historic Preservation Fee",
    "sched_src": "https://durangotrain.com/events/the-polar-express-train-ride/",
-   "sched_checked": "2026-12-03",
+   "sched_checked": "2026-12-08",
    "departures": 117,
    "story": {
     "lede": "In Durango the Polar Express is pulled by steam out of the downtown depot of the Durango & Silverton, a railroad the Denver & Rio Grande built in 1881 to haul gold and silver ore out of the San Juan Mountains. The railroad calls it its most popular event of the year: about an hour on the train, cocoa and a treat while the book is read, a light show at the North Pole, and Santa walking every coach on the way home.",
@@ -9209,7 +9209,37 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "tiers": [
+    [
+     "Coach, adult (12+)",
+     42.12,
+     "value night; standard $61.56, peak $66.96"
+    ],
+    [
+     "Coach, child (2-11)",
+     31.32,
+     "value night; standard $50.76, peak $56.16"
+    ],
+    [
+     "Deluxe, adult (12+)",
+     52.92,
+     "value night; standard $77.76, peak $83.16"
+    ],
+    [
+     "Deluxe, child (2-11)",
+     42.12,
+     "value night; standard $66.96, peak $72.36"
+    ],
+    [
+     "First Class (2+)",
+     72.36,
+     "value night; standard $93.96, peak $100.44"
+    ]
+   ],
+   "status_note": "Departure calendar and 2026 fare chart read from the railroad's Polar Express page on December 8, 2026.",
+   "status_source": "https://durangotrain.com/events/the-polar-express-train-ride/",
+   "status_checked": "2026-12-08"
   },
   {
    "about": [
@@ -10474,9 +10504,9 @@
    "length": "About 1 to 1 and a half hours",
    "minutes": 90,
    "included": "Hot cocoa and cookies, Christmas music, and Santa and his elves boarding at the North Pole in the gorge to give each ticketed child a bell",
-   "price": "From $94; meals and drinks extra",
-   "price_low": 94.0,
-   "price_high": 94.0,
+   "price": "Coach from $109 for adults and $104 for children 1 to 12 on non-peak dates; peak dates and Deluxe or Vista Dome seats cost more, up to $154 for an adult; fees, meals and drinks extra",
+   "price_low": 104.0,
+   "price_high": 154.0,
    "free": false,
    "tickets": "On sale now; most dates sell out weeks ahead",
    "sold_out": false,
@@ -10695,9 +10725,9 @@
    "sched_src": "https://royalgorgeroute.com/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 65,
-   "status_note": "The railroad's booking calendar lists Santa Express departures on December 25.",
+   "status_note": "Fares read from the railroad's Santa Express page on December 8, 2026. The railroad's booking calendar lists Santa Express departures on December 25.",
    "status_source": "https://royalgorgeroute.com/product/santa-express/",
-   "status_checked": "2026-12-03",
+   "status_checked": "2026-12-08",
    "story": {
     "lede": "The Royal Gorge Route's Santa Express leaves the Santa Fe Depot at 401 Water St. in Cañon City and rolls into the Royal Gorge to the railroad's North Pole, where Santa and his elves board and give every ticketed child a Christmas bell. It runs November 19 to December 30, 2026, and the railroad warns that most dates sell out weeks or months ahead, so check the calendar before you plan the drive.",
     "sections": [
@@ -18736,20 +18766,23 @@
    "station": "Wabash Depot, downtown Monticello, Monticello",
    "season": "Saturday and Sunday, December 12 and 13, 2026",
    "times": [
-    "10:00"
+    "10:00",
+    "11:15",
+    "13:00"
    ],
    "dates": [
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
    ],
    "exact": true,
    "start": "2026-12-12",
-   "end": "2026-12-12",
+   "end": "2026-12-13",
    "dated": true,
    "tz": "-06:00",
    "length": "A train ride from the Wabash Depot",
    "minutes": 60,
    "included": "A train ride, a one-on-one visit with Santa, and a kid-friendly sack lunch on the Plus tickets",
-   "price": "Coach $27; Coach Plus with a Subway lunch $37; dining-car table for four $200; private car for up to 12 $750",
+   "price": "Coach $27 with a kid's lunch; Coach Plus $37 with a Subway turkey lunch; dining-car table for four $200; private car for up to 12 $750",
    "price_low": 27.0,
    "price_high": 37.0,
    "free": false,
@@ -18787,34 +18820,40 @@
    "page": "/christmas-train-rides/illinois/lunch-with-santa-on-the-train-monticello",
    "sched": {
     "2026-12-12": [
-     "10:00"
+     "10:00",
+     "11:15",
+     "13:00"
+    ],
+    "2026-12-13": [
+     "11:15",
+     "13:00"
     ]
    },
    "tiers": [
     [
      "Coach Class",
      27.0,
-     ""
+     "includes a kid's lunch"
     ],
     [
      "Coach Class Plus",
      37.0,
-     ""
+     "Subway turkey sandwich lunch"
     ],
     [
      "Dining Car Experience",
      200.0,
-     ""
+     "table for up to four"
     ],
     [
      "Private Car Experience",
      750.0,
-     ""
+     "up to 12"
     ]
    ],
    "sched_src": "https://www.eventbrite.com/e/lunch-with-santa-on-the-train-by-make-it-monticello-tickets-1998786822191",
-   "sched_checked": "2026-12-02",
-   "departures": 2,
+   "sched_checked": "2026-12-08",
+   "departures": 5,
    "story": {
     "lede": "Lunch with Santa on the Train, run by Make It Monticello, is an hour-long ride from the Monticello Railway Museum's Wabash Depot in downtown Monticello on Saturday and Sunday, December 12 and 13, 2026, with an individual visit from Santa and a lunch for every ticket holder. Coach is $27 a person.",
     "sections": [
@@ -18894,7 +18933,10 @@
     "Champaign",
     11,
     17
-   ]
+   ],
+   "status_note": "Read from the Eventbrite listing and its series dates on December 8, 2026: December 12 at 10:00 am, 11:15 am and 1:00 pm, December 13 at 11:15 am and 1:00 pm; Coach tickets include a kid's lunch.",
+   "status_source": "https://www.eventbrite.com/e/lunch-with-santa-on-the-train-by-make-it-monticello-tickets-1998786822191",
+   "status_checked": "2026-12-08"
   },
   {
    "about": [
@@ -20186,9 +20228,9 @@
    "length": "About 75 minutes round trip",
    "minutes": 75,
    "included": "Seasonal music, a holiday cookie, a letter to Santa delivered to the North Pole post office, and a visit from Santa",
-   "price": "Standard seats $95 for two or $180 for four; Platinum table for four $210; Diamond table $142 for two or $284 for four; private caboose for up to 20 $800; children 2 and under free on a lap in Standard",
-   "price_low": 95,
-   "price_high": 800,
+   "price": "December fares vary by train: Standard seats $105 to $135 for two or $210 to $270 for four; Platinum table for four $230 to $290; Diamond table $150 to $195 for two or $300 to $390 for four; private caboose for up to 20 $800 to $1,100; children 2 and under free on a lap in Standard",
+   "price_low": 105,
+   "price_high": 1100,
    "free": false,
    "tickets": "A few seats left: some trains on December 11, 13 and 19 to 23 can still be booked (checked December 8, 2026)",
    "sold_out": false,
@@ -20283,33 +20325,33 @@
    "tiers": [
     [
      "Standard, group of 2",
-     95.0,
-     "price for two assigned coach seats; ages 3 and up"
+     105.0,
+     "price for two assigned coach seats, $105 to $135 by train"
     ],
     [
      "Standard, group of 4",
-     180.0,
-     "price for four assigned coach seats facing each other"
+     210.0,
+     "price for four assigned coach seats facing each other, $210 to $270 by train"
     ],
     [
      "Platinum Class private table for 4",
-     210.0,
-     "sold by the table; hot chocolate; no lap children"
+     230.0,
+     "sold by the table, $230 to $290 by train; hot chocolate; no lap children"
     ],
     [
      "Diamond Class private table for 4",
-     284.0,
-     "priority boarding, hot chocolate in a souvenir mug; no lap children"
+     300.0,
+     "$300 to $390 by train; priority boarding, hot chocolate in a souvenir mug; no lap children"
     ],
     [
      "Diamond Class private table for 2",
-     142.0,
-     "priority boarding, hot chocolate in a souvenir mug; no lap children"
+     150.0,
+     "$150 to $195 by train; priority boarding, hot chocolate in a souvenir mug; no lap children"
     ],
     [
      "Private Caboose",
      800.0,
-     "private car for up to 20; Santa visits before departure; no restroom"
+     "private car for up to 20, $800 to $1,100 by train; Santa visits before departure; no restroom"
     ],
     [
      "Infant on a lap (Standard only)",
@@ -20320,7 +20362,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/",
    "sched_checked": "2026-12-08",
    "departures": 57,
-   "status_note": "Read from the ride's FareHarbor calendar on December 8, 2026: Dec 11 7:30 pm, Dec 13 noon, Dec 19 noon and 6:30 pm, Dec 20 noon and 4:30 pm, Dec 21 2:00 pm, Dec 22 2:00 and 4:30 pm, Dec 23 2:00 and 4:30 pm were bookable; Dec 12 and 18 were full.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 8, 2026: Dec 11 7:30 pm, Dec 13 noon, Dec 19 noon and 6:30 pm, Dec 20 noon and 4:30 pm, Dec 21 2:00 pm, Dec 22 2:00 and 4:30 pm, Dec 23 2:00 and 4:30 pm were bookable; Dec 12 and 18 were full. Fares read from the FareHarbor booking pages for the December 11, 13, 19, 20, 21 and 22 trains on December 8, 2026: weekday afternoons are the lowest, weekend and Friday evening trains the highest.",
    "status_source": "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/",
    "status_checked": "2026-12-08",
    "story": {
@@ -41034,9 +41076,9 @@
    "price_low": 33,
    "price_high": 40,
    "free": false,
-   "tickets": "Nearly sold out: the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13 (checked December 7, 2026)",
-   "sold_out": false,
-   "few_left": true,
+   "tickets": "Sold out: every 2026 Wonderland Express train is sold out (checked December 8, 2026)",
+   "sold_out": true,
+   "few_left": false,
    "best_ages": "Best for ages 3 to 10",
    "ages": [
     3,
@@ -41091,6 +41133,7 @@
      "18:00"
     ],
     "2026-12-11": [
+     "17:00",
      "18:00"
     ],
     "2026-12-12": [
@@ -41102,6 +41145,10 @@
      "18:00"
     ],
     "2026-12-13": [
+     "10:00",
+     "11:00",
+     "13:30",
+     "14:30",
      "17:00",
      "18:00"
     ],
@@ -41135,14 +41182,16 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-10",
+    "2026-12-11",
     "2026-12-12",
+    "2026-12-13",
     "2026-12-17",
     "2026-12-18",
     "2026-12-19",
     "2026-12-20"
    ],
    "sched_src": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
-   "sched_checked": "2026-12-07",
+   "sched_checked": "2026-12-08",
    "departures": 46,
    "tiers": [
     [
@@ -41171,9 +41220,9 @@
      "bring valid ID"
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 8, 2026: all 32 remaining departures from December 10 to 20 are sold out. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-08",
    "story": {
     "lede": "The Arcade and Attica Railroad's Santa's Wonderland Express is a two hour and 20 minute trip from the depot at 278 Main Street in Arcade to a North Pole at Curriers, where children visit Santa, see the reindeer, mail their wish lists and explore the Elf House. Nearly every 2026 train is sold out: when this was checked on December 7, the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13.",
     "sections": [
@@ -45802,27 +45851,26 @@
    "station": "Age of Steam Roundhouse Museum, Sugarcreek",
    "season": "Friday December 11, 2026, 5:00 to 9:00 pm with Christmas lights, and Saturday December 12, 9:00 am to 1:00 pm",
    "times": [
-    "05:00",
-    "09:00"
+    "09:00",
+    "17:00"
    ],
    "dates": [
-    "2026-12-09",
     "2026-12-11",
     "2026-12-12"
    ],
    "exact": true,
-   "start": "2026-12-09",
+   "start": "2026-12-11",
    "end": "2026-12-12",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour, with a 15-minute train ride",
    "minutes": 60,
    "included": "A steam train ride to the roundhouse, a photo with Santa among the locomotives, a craft, cookies, cocoa and a gift bag for each child",
-   "price": "Caboose: adults $31, kids $21, children 2 and under free",
-   "price_low": 21,
+   "price": "Admission with the train ride to the roundhouse: adults $25, children 3 to 17 $15, under 3 free. Caboose seats: adults $31, children 3 to 17 $21",
+   "price_low": 15,
    "price_high": 31,
    "free": false,
-   "tickets": "Online only, in advance; tickets left in every time slot as of Nov 2, 2026",
+   "tickets": "Online only, in advance; the museum expects to sell out",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -45851,40 +45899,44 @@
    "geo_src": "town",
    "page": "/christmas-train-rides/ohio/santa-comes-to-the-roundhouse-sugarcreek",
    "sched": {
-    "2026-12-09": [
-     "05:00",
-     "09:00"
-    ],
     "2026-12-11": [
-     "05:00",
-     "09:00"
+     "17:00"
     ],
     "2026-12-12": [
-     "05:00",
      "09:00"
     ]
    },
-   "departures": 6,
+   "departures": 2,
    "tiers": [
     [
-     "Adult caboose",
-     31.0,
+     "Adult",
+     25.0,
      ""
     ],
     [
-     "Kids caboose",
-     21.0,
+     "Child (3 to 17)",
+     15.0,
      ""
     ],
     [
-     "Child 2 and under",
+     "Under 3",
      0.0,
-     ""
+     "free"
+    ],
+    [
+     "Adult caboose seat",
+     31.0,
+     "limited"
+    ],
+    [
+     "Child caboose seat (3 to 17)",
+     21.0,
+     "limited"
     ]
    ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/",
-   "status_checked": "2026-12-07",
+   "status_note": "Read from the museum's event page and FareHarbor calendar (item 607250) on December 8, 2026: Friday December 11, 5:00 to 9:00 pm, and Saturday December 12, 9:00 am to 1:00 pm, in 15-minute boarding slots; no event on December 9.",
+   "status_source": "https://ageofsteamroundhouse.org/event-details/santa-comes-to-the-roundhouse-2/",
+   "status_checked": "2026-12-08",
    "story": {
     "lede": "Santa Comes to the Roundhouse is the Age of Steam Roundhouse Museum's Christmas event near Sugarcreek: a steam-powered train carries families to the museum's working roundhouse, where Santa waits among the historic steam locomotives for photos, with a holiday craft, cookies and hot chocolate and a gift bag for every child. It runs on just two days, Friday evening December 11 and Saturday morning December 12, 2026.",
     "sections": [
@@ -46028,7 +46080,9 @@
     "New Philadelphia",
     1,
     11
-   ]
+   ],
+   "sched_src": "https://ageofsteamroundhouse.org/event-details/santa-comes-to-the-roundhouse-2/",
+   "sched_checked": "2026-12-08"
   },
   {
    "about": [
@@ -51107,7 +51161,7 @@
    "evening": false,
    "dinner": false,
    "sensory": false,
-   "museum_verified": false,
+   "museum_verified": true,
    "name": "Santa's Polar Bear Express at Colebrookdale Railroad",
    "event": null,
    "museum": "/museums/colebrookdale-railroad-boyertown-pennsylvania",
@@ -51329,7 +51383,7 @@
    "evening": true,
    "dinner": false,
    "sensory": false,
-   "museum_verified": false,
+   "museum_verified": true,
    "name": "'Twas the Night Before Christmas at Colebrookdale Railroad",
    "event": null,
    "museum": "/museums/colebrookdale-railroad-boyertown-pennsylvania",
@@ -51882,7 +51936,11 @@
    "station": "WK&S Kempton station, Kempton",
    "season": "Saturday and Sunday, December 5 and 6, 2026, hourly from 11:00 am to 3:00 pm",
    "times": [
-    "11:00"
+    "11:00",
+    "12:00",
+    "13:00",
+    "14:00",
+    "15:00"
    ],
    "dates": [
     "2026-12-05",
@@ -51893,10 +51951,10 @@
    "end": "2026-12-06",
    "dated": true,
    "tz": "-05:00",
-   "length": "A short round trip; board up to 15 minutes before departure",
-   "minutes": 15,
+   "length": "About 40 minutes; board up to 15 minutes before departure",
+   "minutes": 40,
    "included": "Santa, Mrs. Claus, Frosty and the elves, a gift for every child and a treat for everyone",
-   "price": "2026 fares: $18 adults and children 3 to 11; $2 ages 2 and under",
+   "price": "2026 fares: $18 adults 12 and up and children 3 to 11; $2 ages 2 and under",
    "price_low": 2.0,
    "price_high": 18.0,
    "free": false,
@@ -51919,8 +51977,8 @@
    "lng": -75.85558,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-kempton-v2-1-960.jpg",
    "museum_address": {
-    "name": "Wanamaker",
-    "streetAddress": "Kempton & Southern Railroad",
+    "name": "Wanamaker, Kempton & Southern Railroad",
+    "streetAddress": "42 Community Center Dr",
     "addressLocality": "Kempton",
     "addressRegion": "PA",
     "postalCode": "19529",
@@ -51930,10 +51988,18 @@
    "page": "/christmas-train-rides/pennsylvania/santa-claus-express-kempton",
    "sched": {
     "2026-12-05": [
-     "11:00"
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00"
     ],
     "2026-12-06": [
-     "11:00"
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00"
     ]
    },
    "tiers": [
@@ -51948,14 +52014,14 @@
      ""
     ],
     [
-     "Adult",
+     "Adult (12+)",
      18.0,
      ""
     ]
    ],
    "sched_src": "https://kemptontrain.com/santa-claus-express/",
-   "sched_checked": "2026-12-02",
-   "departures": 2,
+   "sched_checked": "2026-12-08",
+   "departures": 10,
    "story": {
     "lede": "The Wanamaker, Kempton and Southern runs its Santa Claus Express for one weekend only, Saturday, December 5 and Sunday, December 6, from its station at 42 Community Center Drive in Kempton. Santa, Mrs. Claus, Frosty and the elves ride the 40-minute round trip, and Santa walks through the train with a gift for each child.",
     "sections": [
@@ -52106,7 +52172,18 @@
     "Pottsville",
     2,
     19
-   ]
+   ],
+   "station_address": {
+    "streetAddress": "42 Community Center Dr",
+    "addressLocality": "Kempton",
+    "postalCode": "19529",
+    "addressRegion": "PA",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://kemptontrain.com/contact-wanamaker-kempton-and-southern-railroad/",
+   "status_note": "Read from the railroad's Santa Claus Express 2026 post on December 8, 2026: December 5 and 6 at 11:00 am, noon, 1:00, 2:00 and 3:00 pm, each ride about 40 minutes.",
+   "status_source": "https://kemptontrain.com/santa-claus-express-wks-railroad-2026/",
+   "status_checked": "2026-12-08"
   },
   {
    "about": [
@@ -52165,8 +52242,8 @@
    "lng": -75.85558,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-kempton-mrs-claus-bakery-v2-1-640.jpg",
    "museum_address": {
-    "name": "Wanamaker",
-    "streetAddress": "Kempton & Southern Railroad",
+    "name": "Wanamaker, Kempton & Southern Railroad",
+    "streetAddress": "42 Community Center Dr",
     "addressLocality": "Kempton",
     "addressRegion": "PA",
     "postalCode": "19529",
@@ -52330,7 +52407,15 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "station_address": {
+    "streetAddress": "42 Community Center Dr",
+    "addressLocality": "Kempton",
+    "postalCode": "19529",
+    "addressRegion": "PA",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://kemptontrain.com/contact-wanamaker-kempton-and-southern-railroad/"
   },
   {
    "about": [
@@ -60800,7 +60885,7 @@
   },
   {
    "about": [
-    "Grapevine calls itself the Christmas Capital of Texas, and its city-owned railroad runs its own trademarked holiday train, Santa’s North Pole Express. It is not a Polar Express ride, which is a good thing if your kids get antsy: the trip is about 45 minutes out to Reindeer Ridge and back.",
+    "Grapevine calls itself the Christmas Capital of Texas, and its city-owned railroad runs its own trademarked holiday train, Santa’s North Pole Express. It is not a Polar Express ride, which is a good thing if your kids get antsy: the trip is about 45 minutes out and back from the 1888 Cotton Belt depot.",
     "Seats sell by the bench, two people per bench, so a family of four buys two. On Friday to Sunday nights in December, historic Main Street is closed to cars for the Christmas market, so follow the city’s parking signs and arrive early. On December 3 only, the train starts at the Fort Worth Stockyards."
    ],
    "id": "tx-grapevine",
@@ -60815,14 +60900,60 @@
    "railroad": "Grapevine Vintage Railroad",
    "railroad_url": "https://www.grapevinetexasusa.com/",
    "station": "Grapevine Vintage Railroad, Cotton Belt depot, Grapevine",
-   "season": "Day after Thanksgiving through December 30, 2026, most days; December 3 trains leave from the Fort Worth Stockyards",
-   "times": [],
+   "season": "November 27 to December 30, 2026, up to seven trains a day, no trains December 24 and 25; December 3 trains leave from the Fort Worth Stockyards",
+   "times": [
+    "10:00",
+    "11:30",
+    "13:00",
+    "13:30",
+    "14:00",
+    "14:30",
+    "15:00",
+    "15:30",
+    "16:00",
+    "16:30",
+    "17:00",
+    "18:00",
+    "18:30",
+    "19:30",
+    "20:00"
+   ],
    "dates": [
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
     "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
     "2026-12-30"
    ],
    "exact": true,
-   "start": "2026-12-03",
+   "start": "2026-11-27",
    "end": "2026-12-30",
    "dated": true,
    "tz": "-06:00",
@@ -60833,9 +60964,9 @@
    "price_low": 90.0,
    "price_high": 100.0,
    "free": false,
-   "tickets": "On sale since October 1, 2026; sold out November 27 to 29, December 4 to 6, 11 to 13, 17 to 23, 26 and 27; benches left November 30, December 1, 2, 7 to 10, 14 to 16 and 28 to 30 as of November 2, 2026",
+   "tickets": "Nearly sold out: on December 8 only the 10 am and 1 pm trains on December 9 still had seats left; every train from December 10 to 30 was sold out (checked December 8, 2026)",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "Good for ages 2 to 8; the short ride suits toddlers",
    "ages": [
     2,
@@ -60860,7 +60991,7 @@
    "address": {},
    "museum_address": {
     "name": "Grapevine Vintage Railroad",
-    "streetAddress": "636 S. Main St.",
+    "streetAddress": "705 S. Main St.",
     "addressLocality": "Grapevine",
     "addressRegion": "TX",
     "postalCode": "76051",
@@ -60869,12 +61000,286 @@
    "geo_src": "town",
    "page": "/christmas-train-rides/texas/santas-north-pole-express-grapevine",
    "sched": {
-    "2026-12-03": [],
-    "2026-12-30": []
+    "2026-11-27": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-11-28": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-11-29": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-11-30": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-01": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-02": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-03": [
+     "13:30",
+     "15:00",
+     "16:30",
+     "18:00",
+     "19:30"
+    ],
+    "2026-12-04": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-05": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-06": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "20:00"
+    ],
+    "2026-12-07": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-08": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30"
+    ],
+    "2026-12-09": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-10": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00"
+    ],
+    "2026-12-11": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-12": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-13": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-14": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-15": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-16": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-17": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00"
+    ],
+    "2026-12-18": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-19": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-20": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-21": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-22": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-23": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-26": [
+     "14:00",
+     "15:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-27": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-28": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-29": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ],
+    "2026-12-30": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ]
    },
-   "sched_src": "https://www.grapevinetexasusa.com/",
-   "sched_checked": "2026-12-02",
-   "departures": 2,
+   "sched_src": "https://www.grapevinetexasusa.com/christmas-capital-of-texas/north-pole-express/dates-times/",
+   "sched_checked": "2026-12-08",
+   "departures": 212,
    "story": {
     "lede": "Santa's North Pole Express from the Grapevine Vintage Railroad, 705 S. Main Street, is mostly sold out for 2026: when this page was checked, the ticket calendar only had seats left on weekdays, Tuesday to Thursday, December 8, 9 and 10, and Tuesday and Wednesday, December 15 and 16. Every other date through December 30 was unavailable. Seats are sold by the bench for two.",
     "sections": [
@@ -60944,7 +61349,49 @@
     "Grapevine",
     4,
     0
-   ]
+   ],
+   "sold_dates": [
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "sold_times": {
+    "2026-12-09": [
+     "11:30",
+     "14:30",
+     "17:00",
+     "18:30",
+     "20:00"
+    ]
+   },
+   "fee_note": "A 3% service fee is added at checkout.",
+   "station_address": {
+    "streetAddress": "705 S. Main St.",
+    "addressLocality": "Grapevine",
+    "postalCode": "76051",
+    "addressRegion": "TX",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://www.grapevinetexasusa.com/christmas-capital-of-texas/north-pole-express/",
+   "status_note": "Timetable from the railroad's North Pole Express dates page; booking state from the TicketLine calendar on December 8, 2026.",
+   "status_source": "https://tickets.grapevineticketline.com/",
+   "status_checked": "2026-12-08"
   },
   {
    "about": [

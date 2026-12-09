@@ -297,9 +297,12 @@
  "co-royalgorge": {
   "status": "update",
   "season": "November 19 to December 30, 2026, including Christmas Day; up to four departures a day, varying by date",
-  "note": "The railroad's booking calendar lists Santa Express departures on December 25.",
+  "note": "Fares read from the railroad's Santa Express page on December 8, 2026. The railroad's booking calendar lists Santa Express departures on December 25.",
   "source": "https://royalgorgeroute.com/product/santa-express/",
-  "checked": "2026-12-03"
+  "checked": "2026-12-08",
+  "price": "Coach from $109 for adults and $104 for children 1 to 12 on non-peak dates; peak dates and Deluxe or Vista Dome seats cost more, up to $154 for an adult; fees, meals and drinks extra",
+  "price_low": 104.0,
+  "price_high": 154.0
  },
  "ar-springdale": {
   "status": "update",
@@ -2255,38 +2258,38 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/",
   "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar on December 8, 2026: Dec 11 7:30 pm, Dec 13 noon, Dec 19 noon and 6:30 pm, Dec 20 noon and 4:30 pm, Dec 21 2:00 pm, Dec 22 2:00 and 4:30 pm, Dec 23 2:00 and 4:30 pm were bookable; Dec 12 and 18 were full.",
+  "note": "Read from the ride's FareHarbor calendar on December 8, 2026: Dec 11 7:30 pm, Dec 13 noon, Dec 19 noon and 6:30 pm, Dec 20 noon and 4:30 pm, Dec 21 2:00 pm, Dec 22 2:00 and 4:30 pm, Dec 23 2:00 and 4:30 pm were bookable; Dec 12 and 18 were full. Fares read from the FareHarbor booking pages for the December 11, 13, 19, 20, 21 and 22 trains on December 8, 2026: weekday afternoons are the lowest, weekend and Friday evening trains the highest.",
   "tickets": "A few seats left: some trains on December 11, 13 and 19 to 23 can still be booked (checked December 8, 2026)",
   "tiers": [
    [
     "Standard, group of 2",
-    95.0,
-    "price for two assigned coach seats; ages 3 and up"
+    105.0,
+    "price for two assigned coach seats, $105 to $135 by train"
    ],
    [
     "Standard, group of 4",
-    180.0,
-    "price for four assigned coach seats facing each other"
+    210.0,
+    "price for four assigned coach seats facing each other, $210 to $270 by train"
    ],
    [
     "Platinum Class private table for 4",
-    210.0,
-    "sold by the table; hot chocolate; no lap children"
+    230.0,
+    "sold by the table, $230 to $290 by train; hot chocolate; no lap children"
    ],
    [
     "Diamond Class private table for 4",
-    284.0,
-    "priority boarding, hot chocolate in a souvenir mug; no lap children"
+    300.0,
+    "$300 to $390 by train; priority boarding, hot chocolate in a souvenir mug; no lap children"
    ],
    [
     "Diamond Class private table for 2",
-    142.0,
-    "priority boarding, hot chocolate in a souvenir mug; no lap children"
+    150.0,
+    "$150 to $195 by train; priority boarding, hot chocolate in a souvenir mug; no lap children"
    ],
    [
     "Private Caboose",
     800.0,
-    "private car for up to 20; Santa visits before departure; no restroom"
+    "private car for up to 20, $800 to $1,100 by train; Santa visits before departure; no restroom"
    ],
    [
     "Infant on a lap (Standard only)",
@@ -2294,9 +2297,9 @@
     "ages 2 and under, no seat"
    ]
   ],
-  "price": "Standard seats $95 for two or $180 for four; Platinum table for four $210; Diamond table $142 for two or $284 for four; private caboose for up to 20 $800; children 2 and under free on a lap in Standard",
-  "price_low": 95,
-  "price_high": 800,
+  "price": "December fares vary by train: Standard seats $105 to $135 for two or $210 to $270 for four; Platinum table for four $230 to $290; Diamond table $150 to $195 for two or $300 to $390 for four; private caboose for up to 20 $800 to $1,100; children 2 and under free on a lap in Standard",
+  "price_low": 105,
+  "price_high": 1100,
   "few_left": true,
   "sold_dates": [
    "2026-12-04",
@@ -2504,12 +2507,11 @@
   "price_high": 325
  },
  "ny-arcade": {
-  "status": "update",
+  "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
-  "checked": "2026-12-07",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Nearly sold out: the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13 (checked December 7, 2026)",
-  "few_left": true,
+  "checked": "2026-12-08",
+  "note": "Read from the ride's FareHarbor calendar on December 8, 2026: all 32 remaining departures from December 10 to 20 are sold out. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "Sold out: every 2026 Wonderland Express train is sold out (checked December 8, 2026)",
   "tiers": [
    [
     "Adults (13 to 61)",
@@ -2539,18 +2541,7 @@
   ],
   "price": "Adults 13 to 61 $40; seniors 62 and up $38; military with ID $38; children 2 to 12 $33; under 2 free on a lap",
   "price_low": 33,
-  "price_high": 40,
-  "sold_dates": [
-   "2026-12-04",
-   "2026-12-05",
-   "2026-12-06",
-   "2026-12-10",
-   "2026-12-12",
-   "2026-12-17",
-   "2026-12-18",
-   "2026-12-19",
-   "2026-12-20"
-  ]
+  "price_high": 40
  },
  "pa-westchester": {
   "status": "update",
@@ -2885,29 +2876,40 @@
  },
  "oh-sugarcreek": {
   "status": "update",
-  "source": "https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/",
-  "checked": "2026-12-07",
-  "price": "Caboose: adults $31, kids $21, children 2 and under free",
-  "price_low": 21,
+  "source": "https://ageofsteamroundhouse.org/event-details/santa-comes-to-the-roundhouse-2/",
+  "checked": "2026-12-08",
+  "price": "Admission with the train ride to the roundhouse: adults $25, children 3 to 17 $15, under 3 free. Caboose seats: adults $31, children 3 to 17 $21",
+  "price_low": 15,
   "price_high": 31,
   "tiers": [
    [
-    "Adult caboose",
-    31.0,
+    "Adult",
+    25.0,
     ""
    ],
    [
-    "Kids caboose",
-    21.0,
+    "Child (3 to 17)",
+    15.0,
     ""
    ],
    [
-    "Child 2 and under",
+    "Under 3",
     0.0,
-    ""
+    "free"
+   ],
+   [
+    "Adult caboose seat",
+    31.0,
+    "limited"
+   ],
+   [
+    "Child caboose seat (3 to 17)",
+    21.0,
+    "limited"
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+  "note": "Read from the museum's event page and FareHarbor calendar (item 607250) on December 8, 2026: Friday December 11, 5:00 to 9:00 pm, and Saturday December 12, 9:00 am to 1:00 pm, in 15-minute boarding slots; no event on December 9.",
+  "tickets": "Online only, in advance; the museum expects to sell out"
  },
  "pa-ebt": {
   "status": "update",
@@ -3042,5 +3044,111 @@
   "price": "Standard Class, child (3 to 12) and adult: matinee $54 and $64, evening $69 and $79. First Class: $89 and $99 matinee, $104 and $114 evening. Deluxe 4-top table: $390 matinee, $440 evening. Premium dome table: 4-top $435 or $535, 6-top $695 or $795. Babe-in-arms under 3: $10",
   "note": "Fares read from the Cape Cod Central Railroad's FareHarbor listing (capecodcentralrailroad, item 372396) on December 8, 2026; the opening weekend fares are over. No checked date here, so the seat data keeps its own date.",
   "source": "https://fareharbor.com/embeds/book/capecodcentralrailroad/items/372396/calendar/"
+ },
+ "pa-kempton": {
+  "status": "update",
+  "source": "https://kemptontrain.com/santa-claus-express-wks-railroad-2026/",
+  "checked": "2026-12-08",
+  "minutes": 40,
+  "length": "About 40 minutes; board up to 15 minutes before departure",
+  "price": "2026 fares: $18 adults 12 and up and children 3 to 11; $2 ages 2 and under",
+  "tiers": [
+   [
+    "Age 2 and under",
+    2.0,
+    ""
+   ],
+   [
+    "Child (3-11)",
+    18.0,
+    ""
+   ],
+   [
+    "Adult (12+)",
+    18.0,
+    ""
+   ]
+  ],
+  "note": "Read from the railroad's Santa Claus Express 2026 post on December 8, 2026: December 5 and 6 at 11:00 am, noon, 1:00, 2:00 and 3:00 pm, each ride about 40 minutes."
+ },
+ "il-monticello-lunch": {
+  "status": "update",
+  "source": "https://www.eventbrite.com/e/lunch-with-santa-on-the-train-by-make-it-monticello-tickets-1998786822191",
+  "checked": "2026-12-08",
+  "price": "Coach $27 with a kid's lunch; Coach Plus $37 with a Subway turkey lunch; dining-car table for four $200; private car for up to 12 $750",
+  "tiers": [
+   [
+    "Coach Class",
+    27.0,
+    "includes a kid's lunch"
+   ],
+   [
+    "Coach Class Plus",
+    37.0,
+    "Subway turkey sandwich lunch"
+   ],
+   [
+    "Dining Car Experience",
+    200.0,
+    "table for up to four"
+   ],
+   [
+    "Private Car Experience",
+    750.0,
+    "up to 12"
+   ]
+  ],
+  "note": "Read from the Eventbrite listing and its series dates on December 8, 2026: December 12 at 10:00 am, 11:15 am and 1:00 pm, December 13 at 11:15 am and 1:00 pm; Coach tickets include a kid's lunch."
+ },
+ "tx-grapevine": {
+  "status": "update",
+  "source": "https://tickets.grapevineticketline.com/",
+  "checked": "2026-12-08",
+  "few_left": true,
+  "tickets": "Nearly sold out: on December 8 only the 10 am and 1 pm trains on December 9 still had seats left; every train from December 10 to 30 was sold out (checked December 8, 2026)",
+  "season": "November 27 to December 30, 2026, up to seven trains a day, no trains December 24 and 25; December 3 trains leave from the Fort Worth Stockyards",
+  "about": [
+   "Grapevine calls itself the Christmas Capital of Texas, and its city-owned railroad runs its own trademarked holiday train, Santa’s North Pole Express. It is not a Polar Express ride, which is a good thing if your kids get antsy: the trip is about 45 minutes out and back from the 1888 Cotton Belt depot.",
+   "Seats sell by the bench, two people per bench, so a family of four buys two. On Friday to Sunday nights in December, historic Main Street is closed to cars for the Christmas market, so follow the city’s parking signs and arrive early. On December 3 only, the train starts at the Fort Worth Stockyards."
+  ],
+  "note": "Timetable from the railroad's North Pole Express dates page; booking state from the TicketLine calendar on December 8, 2026."
+ },
+ "co-durango": {
+  "status": "update",
+  "source": "https://durangotrain.com/events/the-polar-express-train-ride/",
+  "checked": "2026-12-08",
+  "steam": true,
+  "price": "Coach: adults (12 and up) $42.12 to $66.96, children 2 to 11 $31.32 to $56.16. Deluxe: adults $52.92 to $83.16, children $42.12 to $72.36. First Class (all ages 2 and up) $72.36 to $100.44. Value, standard or peak nights; fares include the 8% historic preservation fee",
+  "price_low": 31.32,
+  "price_high": 100.44,
+  "tiers": [
+   [
+    "Coach, adult (12+)",
+    42.12,
+    "value night; standard $61.56, peak $66.96"
+   ],
+   [
+    "Coach, child (2-11)",
+    31.32,
+    "value night; standard $50.76, peak $56.16"
+   ],
+   [
+    "Deluxe, adult (12+)",
+    52.92,
+    "value night; standard $77.76, peak $83.16"
+   ],
+   [
+    "Deluxe, child (2-11)",
+    42.12,
+    "value night; standard $66.96, peak $72.36"
+   ],
+   [
+    "First Class (2+)",
+    72.36,
+    "value night; standard $93.96, peak $100.44"
+   ]
+  ],
+  "season": "November 20, 2026 to January 2, 2027, except Thanksgiving and Christmas Day; mostly 4:55, 6:30 and 8:00 pm, and 4:25, 6:00, 7:35 and 9:10 pm on the busiest nights",
+  "note": "Departure calendar and 2026 fare chart read from the railroad's Polar Express page on December 8, 2026."
  }
 }

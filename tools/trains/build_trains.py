@@ -510,9 +510,16 @@ def museum_address(r):
         r['museum'] = None
         return
     if len(parts) >= 3 and z:
-        r['museum_address'] = {'name': parts[0], 'streetAddress': parts[1] if len(parts) > 3 else None,
-                               'addressLocality': parts[-2], 'addressRegion': z.group(1), 'postalCode': z.group(2),
-                               'addressCountry': 'US'}
+        r['museum_address'] = split_map_query(parts, z)
+
+
+def split_map_query(parts, z):
+    """'Name, Street, Town, ST 12345' from a map link. Dec 8 2026: a railroad name with a comma in it ('Wanamaker,
+    Kempton & Southern Railroad, 42 Community Center Dr, Kempton, PA 19529') kept only 'Wanamaker' as the name and
+    put the rest of the name in the street, so the street is always the part before the town."""
+    return {'name': ', '.join(parts[:-3]) if len(parts) > 3 else parts[0],
+            'streetAddress': parts[-3] if len(parts) > 3 else None,
+            'addressLocality': parts[-2], 'addressRegion': z.group(1), 'postalCode': z.group(2), 'addressCountry': 'US'}
 
 
 # Dec 4 2026 (Matt): never post an organizer's phone number or email. The guide cards carried 23 of them; the sentence
@@ -841,7 +848,9 @@ def apply_update(r, s):
         r['departures'] = sum(max(1, len(v)) for v in r['sched'].values())
     if s.get('tiers'):
         r['tiers'] = s['tiers']
-    for k in ('price', 'price_low', 'price_high', 'tickets', 'season', 'length'):
+    # Dec 8 2026: 'minutes' and 'steam' too (Kempton's Santa ride is 40 minutes, not 15; the Durango & Silverton's Polar
+    # Express is a steam train, though its guide card never says so)
+    for k in ('price', 'price_low', 'price_high', 'tickets', 'season', 'length', 'minutes', 'steam'):
         if s.get(k) is not None:
             r[k] = s[k]
     # Dec 4 2026: a ride whose state guide card has the boarding place wrong (the Carolina Christmas Train boards in

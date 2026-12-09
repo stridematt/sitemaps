@@ -63,6 +63,30 @@
     "postalCode": "95814"
    },
    "source": "https://www.californiarailroad.museum/visit/the-polar-express-train-ride"
+  },
+  "pa-kempton": {
+   "address": {
+    "streetAddress": "42 Community Center Dr",
+    "addressLocality": "Kempton",
+    "postalCode": "19529"
+   },
+   "source": "https://kemptontrain.com/contact-wanamaker-kempton-and-southern-railroad/"
+  },
+  "pa-kempton-mrs-claus-bakery": {
+   "address": {
+    "streetAddress": "42 Community Center Dr",
+    "addressLocality": "Kempton",
+    "postalCode": "19529"
+   },
+   "source": "https://kemptontrain.com/contact-wanamaker-kempton-and-southern-railroad/"
+  },
+  "tx-grapevine": {
+   "address": {
+    "streetAddress": "705 S. Main St.",
+    "addressLocality": "Grapevine",
+    "postalCode": "76051"
+   },
+   "source": "https://www.grapevinetexasusa.com/christmas-capital-of-texas/north-pole-express/"
   }
  }
 }
