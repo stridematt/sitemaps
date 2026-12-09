@@ -2602,6 +2602,29 @@ var MUSEUM_HERO = {
       { key: "gsr-crown-car", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/AYsf5kAqQHejvpUKKvXB", alt: "The Crown Class car set for the Santa Express, with wooden tables for four, dark chairs and evergreen garland above the windows", cap: "The Crown Class car, redone for 2026" },
     ],
   },
+  "/museums/danbury-railway-museum-connecticut": {
+    variant: "band",
+    credit: { name: "Danbury Railway Museum", url: "https://www.danburyrail.org/" },
+    // Dec 9 2026 (batch 7, museum agent A; Matt: a Christmas photo first): the First Gift Express in the lit railyard at
+    // night, a wreathed diesel strung with lights beside Rail Diesel Car No. 32, the museum's own photo on the FareHarbor
+    // item (664694). The 21:9 band at 50% 58% keeps both trains and the wreath in frame (checked Dec 9). The museum's
+    // No. 1455 with its wreath beside a lit New Haven car, Santa and Mrs. Claus handing out a first gift, the station
+    // waiting room in December and Union Station itself follow. The page had no photo header before.
+    photos: [
+      { key: "drm-xmas-yard", w: 2560, h: 1703, src: "https://cdn.filestackcontent.com/reiQbHHUQsKj6t29bpmE",
+        alt: "A blue diesel locomotive strung with colored Christmas lights and a lit wreath, lit coaches behind it, beside silver Rail Diesel Car No. 32 with its headlights on in the railyard at night", cap: "The First Gift Express in the lit railyard" },
+    ],
+    more: [
+      { key: "drm-1455-wreath", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/ez5qXLmNQmy8dq3b8sgs",
+        alt: "The smokebox of steam locomotive 1455 with a lit wreath and lantern beside a silver New Haven passenger car with warm lit windows at dusk", cap: "No. 1455 dressed for December" },
+      { key: "drm-santa-gift", w: 2048, h: 2048, src: "https://cdn.filestackcontent.com/TyMUkXKTHeBlq0LZ13p4",
+        alt: "Santa and Mrs. Claus with a laughing child in a red sweater on Santa's knee, a wrapped present in Mrs. Claus's hands and stockings hung behind them", cap: "Santa and Mrs. Claus hand out the first gift" },
+      { key: "drm-waiting-room", w: 2493, h: 1312, src: "https://cdn.filestackcontent.com/rXGHvhwjRCKIicOjt4ZB",
+        alt: "Families in winter coats in the Union Station waiting room, decorated with a Christmas tree, poinsettias and a glass case of model trains", cap: "The 1903 waiting room on a Santa train day" },
+      { key: "drm-union-station", w: 1904, h: 1265, src: "https://images.squarespace-cdn.com/content/v1/5c6ae28990f904697b81cb83/1584291991089-Q262XU0OHCWJ2475TW1Z/31958978_1657567337659966_5832801175514120192_o.jpg?format=2500w",
+        alt: "A long low brick depot with a dark hipped roof behind a curving drive, with a flowering cherry tree in the foreground", cap: "Union Station, opened in 1903" },
+    ],
+  },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     variant: "band",
     credit: { name: "Cape May Seashore Lines", url: "https://www.seashorelines.org/" },
