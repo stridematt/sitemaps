@@ -1502,6 +1502,45 @@ function trMuseumNoBook(html) {
   }
   return out.replace(/<li><a href="#rally">[\s\S]*?<\/a><\/li>/, "");
 }
+// Dec 8 2026 (Matt: no Rally book store links on the museum pages): the site chrome's store links come off every
+// /museums/ page (guides and the train-museums-* state lists): the footer's "Buy on Amazon" and "Get a Signed Copy"
+// buttons (and their row, so no gap is left) and a "Signed Copy" item in the header menu, desktop and phone. Matched
+// by link (amazon.com, the signed copy product page) or label, only inside the site <header> and <footer class="rtt-ft">,
+// so scripts, styles, the post body and every other menu and footer link are left alone. A small script does the same
+// for a menu swapped in after load (the member menu swap fills the header from a stored copy).
+const TR_STORE_HREF = /href="(?:https?:\/\/(?:www\.)?amazon\.[a-z.]+\/[^"]*|[^"]*\/shop\/p\/author-signed-copy[^"]*)"/i;
+const TR_STORE_LABEL = /^(?:buy (?:it )?on amazon|(?:get an? )?signed copy)$/i;
+function trStoreLink(a) {
+  const text = a.replace(/<span[^>]*data-t="newtab"[\s\S]*?<\/span>|<span class="rtt-sr">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return TR_STORE_HREF.test(a.slice(0, a.indexOf(">") + 1)) || TR_STORE_LABEL.test(text);
+}
+const TR_MU_NOSTORE_JS = `<script id="rtt-mu-nostore">(function(d){function f(){[].forEach.call(d.querySelectorAll('#header a[href*="author-signed-copy"],.header-menu a[href*="author-signed-copy"]'),function(a){var it=a.closest('.header-nav-item,.header-menu-nav-item,.header-nav-folder-item');(it||a).remove()})}f();try{new MutationObserver(f).observe(d.getElementById('header')||d.body,{childList:true,subtree:true})}catch(e){}})(document);</script>`;
+function trMuseumNoStore(html) {
+  let out = html;
+  // footer: the store buttons, then their row when nothing else is left in it
+  const fs = out.search(/<footer class="rtt-ft"/), fe = fs >= 0 ? out.indexOf("</footer>", fs) : -1;
+  if (fs >= 0 && fe > fs) {
+    let ft = out.slice(fs, fe);
+    ft = ft.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, (a) => (trStoreLink(a) ? "" : a));
+    ft = ft.replace(/<p class="rtt-ft__buy">\s*<\/p>\s*/g, "");
+    out = out.slice(0, fs) + ft + out.slice(fe);
+  }
+  // header: the whole menu item (desktop .header-nav-item, phone .header-menu-nav-item) whose only link is the store
+  const hs = out.search(/<header\b/), he = hs >= 0 ? out.indexOf("</header>", hs) : -1;
+  if (hs >= 0 && he > hs) {
+    let hd = out.slice(hs, he);
+    const cuts = [];
+    for (const m of hd.matchAll(/<div\b[^>]*class="[^"]*\b(?:header-nav-item|header-menu-nav-item|header-nav-folder-item)\b[^"]*"[^>]*>/g)) {
+      const e = trBlock(hd, m.index, "div"); if (!e) continue;
+      const links = hd.slice(e[0], e[1]).match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || [];
+      if (links.length === 1 && trStoreLink(links[0])) cuts.push(e);
+    }
+    for (const [a, b] of cuts.reverse()) if (!cuts.some(([x, y]) => (x < a && y >= b))) hd = hd.slice(0, a) + hd.slice(b);
+    out = out.slice(0, hs) + hd + out.slice(he);
+  }
+  if (out.includes("</body>") && !out.includes('id="rtt-mu-nostore"')) out = out.replace(/<\/body>/, () => TR_MU_NOSTORE_JS + "</body>");
+  return out;
+}
 function trMuseumXmas(html, path, T) {
   const M = MUSEUM_XMAS[path]; if (!M || !html.includes('class="rtt-post__lede"')) return null;
   const res = (id) => { const t0 = T.byId.get(id); return t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; };
@@ -6261,7 +6300,7 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } kind = out ? "museum" : ""; }
+      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } try { const b1 = out || html, p6 = trMuseumNoStore(b1); if (p6 !== b1) out = p6; } catch (e) { console.log("museum no store", e && e.message); } kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
@@ -6374,4 +6413,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
-export { trMuseumXmas, trMuseumNoBook, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };
+export { trMuseumXmas, trMuseumNoBook, trMuseumNoStore, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };
