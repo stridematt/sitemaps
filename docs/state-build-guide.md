@@ -515,6 +515,43 @@ Expect while held: `robots` `noindex, follow`. The guide's Event count can be hi
 for multi-date events); compare unique names. The title count is upcoming events only, so it drops as events pass.
 Also check the page at 390 px wide (an iframe in the tab; resizing the window does not work in that Chrome).
 
+### 11.3b Phone check (before asking Matt to review; Dec 9 2026, after his Alabama phone testing)
+
+Matt tests every new guide on his phone. Run this first, on the guide and its weekend page, on fresh loads at 390px, three
+times each (the result depends on timing). It is the script from the phone review
+([agents/reviews/2026-12-09-alabama-state-guide-mobile.md](agents/reviews/2026-12-09-alabama-state-guide-mobile.md)),
+extended to count overflow and text under 12px. Navigate the tab to `https://www.rallytakesthetrain.com/robots.txt` first
+(same origin, nothing else on the page), define `run`, then call it one page per javascript call (each takes about 30 s):
+
+```js
+window.run = async function (path) {
+  document.body.innerHTML = '<iframe id="ph" src="' + path + '?r=' + Date.now() + '" style="width:390px;height:844px"></iframe>';
+  const f = document.getElementById('ph'); await new Promise(r => f.onload = r);
+  const w = f.contentWindow, d = w.document; await new Promise(r => setTimeout(r, 5000));
+  let cls = 0; const big = [];
+  new w.PerformanceObserver(l => l.getEntries().forEach(e => { cls += e.value; if (e.value > 0.05) big.push(Math.round(w.scrollY) + ':' + e.value.toFixed(2)); })).observe({ type: 'layout-shift' });
+  for (let y = 0; y < d.documentElement.scrollHeight; y += 100) { w.scrollTo(0, y); await new Promise(r => w.requestAnimationFrame(() => setTimeout(r, 30))); }
+  const wide = [...d.querySelectorAll('body *')].filter(e => { const b = e.getBoundingClientRect(); return b.width > 0 && (b.right > 392 || b.left < -2) && w.getComputedStyle(e).position !== 'fixed' && !e.closest('iframe,[aria-hidden=true],.rtt-wk__xs,.swiper,[class*=scroll],[class*=rail]'); }).length;
+  const small = [...d.querySelectorAll('body *')].filter(e => { if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return false; const cs = w.getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || e.offsetParent === null) return false; return parseFloat(cs.fontSize) < 12; }).map(e => e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0] + ':' + w.getComputedStyle(e).fontSize);
+  return { cls: +cls.toFixed(2), big: big.slice(0, 5), wide, small: [...new Set(small)].slice(0, 8) };
+};
+JSON.stringify(await run('/alabama-events/best-christmas-activities'))
+```
+
+Pass: `cls` under 0.1 on every run, `wide` 0, `small` empty. What it found on the Alabama pages, and the fix:
+
+| Found | Where | Fix |
+|---|---|---|
+| The guide jumped while scrolling (CLS 0.17 to 3.68): "What's on today and this weekend" opened itself on scroll, adding about 3,141px | shared fold bar (`foldBar` auto-open, PR #783) | #927: the box is open in the HTML from the start |
+| Labels at 9 to 11.5px | sitewide injected styles beating `rtt-min12`; `.rtt-kwx__wear i` | #927: `MIN_TEXT_STRONG`, 12px |
+| Section bar's first and last dots half off the screen | `.rhj__track` inset | #927: 6px inset on phones |
+| "Watch live" pill on every weekend page at 11.5px | `.rtt-ag__w` in `index.js` | 12px (Dec 9, this guide's follow-up; `mintext.test.mjs` checks it) |
+
+Rules that come out of it, for every new guide: nothing opens, grows or inserts itself while the reader scrolls (render
+it open, or reserve its height); widgets that load later get their height reserved; check computed font sizes, not the
+CSS you wrote (injected sitewide styles win with `!important`); fixed bars stay fully inside 390px. After the fixes all
+three Alabama guides and their weekend pages measured CLS 0, no overflow, nothing under 12px.
+
 ### 11.4 Release (after Matt approves, its own PR)
 
 Event pages are never released, new or old: they stay in `RTT_NOINDEX` for good (Matt, Dec 9 2026: Google's scaled content policy). Only guides and their weekend pages get indexed.
@@ -662,7 +699,16 @@ grep -c 'Virginia\|, VA\|-va"' ../al/pages/north-alabama-guide.html     # 0
 1. Claim the task. Plan the split (`docs/<st>-regions.md`), get Matt's decisions.
 2. Per region: ledger -> host checks -> `ev_<key>.py` -> `reg_<key>.py` -> Supermetrics -> build -> event pages ->
    SQL + dry run -> wk-cities file + registration + holds + test + doc -> PR -> (Matt merges, runs SQL) -> publish ->
-   wait 5 min -> live check -> Matt reviews -> release PR -> confirm indexable.
+   wait 5 min -> live check -> phone check (11.3b) -> Matt reviews -> release PR -> confirm indexable. Event pages are
+   never released (they stay in `RTT_NOINDEX` for good).
+   Search Console second pass before release (Dec 9 2026, Alabama): titles use the name people search, which may not be
+   the region's name ("Huntsville", not "North Alabama"; "Mobile", not "Gulf Coast"); an event whose own page ranks
+   but gets no clicks (position 9 or worse) can lead the guide; the guide and its weekend page lead with different events.
 3. State flagship: same, with `state=True`, `pool`, the reused cards, the whole-state counts.
 4. Merge: `<ST>_GUIDES` redirects, guide names for breadcrumbs, merge SQL, nearby strips, republish, live check.
 5. Update `docs/<st>-regions.md` status, the `docs/weekend-cities/` files, and this guide with anything new.
+6. Publishing (11.2): the first Squarespace write after a page load fails with `crumbFail`; `squarespace-publish.js` retries
+   with the crumb in that answer. Check each result's `ok` and the page's `?format=json` status. Weekend pages open
+   FareHarbor in a new tab (the `/__rtt/book/` redirect adds `rallytakesthetrain-usd`).
+7. Reusing a city flagship's cards on a state guide: read When, Where, Cost and the tip from the live card (section 4.4);
+   take the date rows from the card's own date list, because those events' D1 editions often have no occurrences.

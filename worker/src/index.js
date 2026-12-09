@@ -3,6 +3,7 @@ import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, n
 import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, homeFind } from "./livelink.js";
+import { cookieSlim } from "./cookiebar.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN } from "./trains.js";
 var __defProp = Object.defineProperty;
@@ -2170,7 +2171,7 @@ var EX_AD_EVERY = 6;
 /* Dec 2 2026 (owner request): on a hand-written city page, the "With our kids" line ends with today's weather and
    what to dress the kids in, the same forecast (MET Norway, cached 1 hour) and advice as the today pages. After 7 pm
    local time it shows tomorrow. No forecast: the line is left as it is. */
-var KWX_CSS = '<style id="rtt-kwx-css">.rtt-kwx{display:block;margin:10px 0 2px;padding:12px 14px;border-radius:12px;background:#f4f8fd;border:1px solid #dbe6f3;font:400 15px/1.5 "Nunito",sans-serif;color:#2c2a27}.rtt-kwx__h{display:block;font-weight:700;margin:0 0 6px}.rtt-kwx__row{display:flex;align-items:center;gap:10px;margin:0 0 6px}.rtt-kwx__row svg{width:40px;height:40px;flex:none}.rtt-kwx__t{font:700 22px/1 "Fraunces",Georgia,serif;color:#1f2a44}.rtt-kwx__t span{font-size:15px;color:#6b6259;font-weight:600}.rtt-kwx__s{color:#4b5563;font-size:14px}.rtt-kwx__wear{display:block}.rtt-kwx__wear i{font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#3d6fb0;margin-right:6px}.rtt-kwx__tip{display:block;margin-top:4px;color:#4b5563;font-size:14px}.rtt-kwx__src{display:block;margin-top:6px;font-size:12px;color:#8a8178}.rtt-kwx a{color:#a8443a}</style>';
+var KWX_CSS = '<style id="rtt-kwx-css">.rtt-kwx{display:block;margin:10px 0 2px;padding:12px 14px;border-radius:12px;background:#f4f8fd;border:1px solid #dbe6f3;font:400 15px/1.5 "Nunito",sans-serif;color:#2c2a27}.rtt-kwx__h{display:block;font-weight:700;margin:0 0 6px}.rtt-kwx__row{display:flex;align-items:center;gap:10px;margin:0 0 6px}.rtt-kwx__row svg{width:40px;height:40px;flex:none}.rtt-kwx__t{font:700 22px/1 "Fraunces",Georgia,serif;color:#1f2a44}.rtt-kwx__t span{font-size:15px;color:#6b6259;font-weight:600}.rtt-kwx__s{color:#4b5563;font-size:14px}.rtt-kwx__wear{display:block}.rtt-kwx__wear i{font-style:normal;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3d6fb0;margin-right:6px}.rtt-kwx__tip{display:block;margin-top:4px;color:#4b5563;font-size:14px}.rtt-kwx__src{display:block;margin-top:6px;font-size:12px;color:#8a8178}.rtt-kwx a{color:#a8443a}</style>';
 /* the forecast hour closest to now (MET Norway's series starts at the current hour) */
 function mdWxNow(wx) {
   const ts = (wx && wx.properties && wx.properties.timeseries) || [], now = Date.now(); let best = null, gap = Infinity;
@@ -2225,10 +2226,14 @@ function elEnd(html, start, tag) {
   while ((t = re.exec(html))) { depth += t[1] ? -1 : 1; if (!depth) return t.index + t[0].length; }
   return -1;
 }
+/* Dec 9 2026 (Matt chose "show it open from the start"): "What's on today and this weekend" (auto) is open in the HTML.
+   It used to open itself with an animation once it scrolled into view (Dec 8), adding about 3,100px under a phone
+   reader's eyes: layout shift 0.17 to 3.68 per scroll on the Alabama guide (0 with it open from the start). The reader
+   still sees today's list without tapping; the explorer's auto-open skips a box that is already open. */
 function foldBar(label, open, body, ad, chip, auto) {
   const go = `<span class="rtt-faqbox__go" data-o="${open}"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>`;
   const b = ad ? body.replace(/^(\s*<(?!details\b)[a-z0-9]+\b)/i, "$1 data-ad-after") : body;
-  return `<details class="rtt-faqbox rtt-fold"${ad ? " data-open-ad" : ""}${auto ? " data-auto-open" : ""}><summary><span class="rtt-faqbox__q">${label}</span>${chip ? `<span class="rtt-faqbox__n">${chip}</span>` : ""}${go}</summary><div class="rtt-fold__b">${b}</div></details>`;
+  return `<details class="rtt-faqbox rtt-fold"${ad ? " data-open-ad" : ""}${auto ? " data-auto-open open" : ""}><summary><span class="rtt-faqbox__q">${label}</span>${chip ? `<span class="rtt-faqbox__n">${chip}</span>` : ""}${go}</summary><div class="rtt-fold__b">${b}</div></details>`;
 }
 var FOLDS = [
   // "How we'd use this guide": the heading stays, who it's for and the steps fold
@@ -2976,7 +2981,7 @@ section.rtt-conf.rtt-conf{margin:0 0 28px;padding:18px 20px;border:1.5px solid #
 .rtt-post .rtt-ag .rtt-ag__list li.is-live{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__list li.is-live .rtt-ag__t{color:#c4271d}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__list li.is-live.is-now .rtt-ag__t{color:#c4271d!important;letter-spacing:.06em;text-transform:uppercase;font-size:12px!important}
-.rtt-post.rtt-post .rtt-ag .rtt-ag__list a.rtt-ag__w{display:inline-flex;align-items:center;gap:5px;margin:0 4px 0 0;padding:6px 10px;border-radius:999px;background:#fff1ef;border:1px solid rgba(255,59,48,.35);color:#c4271d!important;font:800 11.5px/1 "Nunito",sans-serif!important;white-space:nowrap;text-decoration:none!important;transition:background .15s ease,color .15s ease}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__list a.rtt-ag__w{display:inline-flex;align-items:center;gap:5px;margin:0 4px 0 0;padding:6px 10px;border-radius:999px;background:#fff1ef;border:1px solid rgba(255,59,48,.35);color:#c4271d!important;font:800 12px/1 "Nunito",sans-serif!important;white-space:nowrap;text-decoration:none!important;transition:background .15s ease,color .15s ease}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__list a.rtt-ag__w:hover{background:#ff3b30;color:#fff!important;border-color:#ff3b30}
 @keyframes rttld{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,59,48,.55)}50%{opacity:.3;box-shadow:0 0 0 5px rgba(255,59,48,0)}}
 @keyframes rttblink{0%{opacity:1}100%{opacity:.15}}
@@ -8476,7 +8481,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
 .rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2;transition:background .2s,color .2s}
 .rhj__go:empty{display:none}
 .rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
-.rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
+.rhj__track{position:absolute;left:6px;right:6px;bottom:0;height:2px;background:rgba(43,38,34,.12)}
 .rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0));transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
 .rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
 .rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
@@ -8835,7 +8840,7 @@ var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
 .rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2;transition:background .2s,color .2s}
 .rhj__go:empty{display:none}
 .rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
-.rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
+.rhj__track{position:absolute;left:6px;right:6px;bottom:0;height:2px;background:rgba(43,38,34,.12)}
 .rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0));transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
 .rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
 .rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
@@ -9192,7 +9197,7 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
 .rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2;transition:background .2s,color .2s}
 .rhj__go:empty{display:none}
 .rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
-.rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
+.rhj__track{position:absolute;left:6px;right:6px;bottom:0;height:2px;background:rgba(43,38,34,.12)}
 .rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0));transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
 .rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
 .rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
@@ -10876,7 +10881,12 @@ var RTT_NOINDEX = new Set([
    (the "Updated · min read" line, Verified badges, book and gift captions, the Amazon note) are lifted to 12px on every page */
 var MIN_TEXT_SEL = [".rtt-post__meta", ".rtt-post__meta *", ".rb-more small", ".rb-more small *", ".rtt-host__k", ".rtt-bk__k", ".rtt-bk__d",
   ".rtt-gg__rib", ".rtt-gg__k", ".rtt-au__k", ".rtt-gn__k", ".rtt-py__badge", ".rtt-py__k", ".rtt-kp__free", ".rtt-kp__k", ".rhj__k"];
-var MIN_TEXT_CSS = `<style id="rtt-min12">${MIN_TEXT_SEL.map((x) => "body " + x).join(",")}{font-size:12px!important}</style>`;
+/* Dec 9 2026: three small labels kept their size because the page's own styles (Squarespace, after this block) set
+   them with !important and a more specific selector: the Book ahead disclosure (11px, html body aside.rtt-ad.rtt-ad--book
+   p.rtt-bk__d), the ad label (11px, aside.rtt-ad.rtt-ad--x p.rtt-ad__label) and the words inside the pass badge (9px,
+   .rtt-py__badge span). MIN_TEXT_STRONG matches them with one more class, so it wins wherever it sits. */
+var MIN_TEXT_STRONG = "html body aside.rtt-ad.rtt-ad p.rtt-bk__d.rtt-bk__d,html body aside.rtt-ad.rtt-ad p.rtt-ad__label.rtt-ad__label,html body .rtt-py__badge.rtt-py__badge span";
+var MIN_TEXT_CSS = `<style id="rtt-min12">${MIN_TEXT_SEL.map((x) => "body " + x).join(",")}{font-size:12px!important}${MIN_TEXT_STRONG}{font-size:12px!important}</style>`;
 /* ---------- site-wide code injection, only where it runs (Dec 3 2026, Matt: page speed) ---------- */
 // Squarespace's header and footer code injection puts about 635 KB of scripts and styles into every page. Most blocks
 // check the address on their first line and return everywhere else, belong to a season that is over, or style a
@@ -10936,7 +10946,7 @@ function noAdTips(html) {
 }
 function siteDietOnly(html, p) {
   const mu = MUSEUM_PATH_RE.test(p);
-  return noAdTips(html).replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
+  return cookieSlim(noAdTips(html)).replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
     if (/ld\+json|\bsrc=/i.test(attrs)) return m;
     for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? (mu && sig === "var PROMOS=[" ? noBookPromo(m) : m) : "";
     return m;
