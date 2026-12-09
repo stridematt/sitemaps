@@ -35,15 +35,22 @@ window.RRP = (() => {
       const r = await fetch(u, { method, headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': cr }, body: JSON.stringify(body) });
       const b = await r.json().catch(() => ({}));
       if (b.crumbFail) { cr = b.crumb || crumb(); continue; }
-      return { status: r.status, ok: !b.error, error: b.error, urlId: b.urlId };
+      return { status: r.status, ok: !b.error, error: b.error, urlId: b.urlId, id: b.id };
     }
     return { status: 0, ok: false, error: 'crumb' };
   };
   const put = async (url, post) => send(url, 'PUT', post);
-  const clean = (t) => { for (const k of ['id', 'fullUrl', 'addedOn', 'updatedOn', 'publishOn', 'pushedServices', 'pendingPushedServices', 'shareStates', 'commentCount', 'unsaved']) delete t[k]; return t; };
-  const post = async (cid, t) => {
-    t.publishOn = Date.now() - 60000; t.workflowState = 1;   // published now
-    return send('/api/content/blogs/' + cid + '/text-posts?crumb=' + crumb(), 'POST', t);
+  const clean = (t) => { for (const k of ['id', 'workflowState', 'fullUrl', 'addedOn', 'updatedOn', 'publishOn', 'pushedServices', 'pendingPushedServices', 'shareStates', 'commentCount', 'unsaved']) delete t[k]; return t; };
+  // Dec 9 2026 (state-autopilot.md): draft: true creates the post unpublished (workflowState 2, not public) while the
+  // state's PR is open; publishAll() flips the drafts live in one call after Matt merges and runs the SQL.
+  const DRAFT = 2, PUBLISHED = 1;
+  const post = async (cid, t, draft) => {
+    if (draft) { t.workflowState = DRAFT; delete t.publishOn; }
+    else { t.publishOn = Date.now() - 60000; t.workflowState = PUBLISHED; }   // published now
+    const r = await send('/api/content/blogs/' + cid + '/text-posts?crumb=' + crumb(), 'POST', t);
+    r.cid = cid;
+    if (draft && r.ok) { const pub = await fetch((t.__coll || '') + '/' + t.urlId + '?format=json', { credentials: 'omit', cache: 'no-store' }).catch(() => null); r.publicStatus = pub ? pub.status : 0; }
+    return r;
   };
   return {
     // replace a live post's page with the file at a commit (guides and event pages alike)
@@ -54,7 +61,7 @@ window.RRP = (() => {
       if ((await fetch('/' + coll + '/' + o.urlId + '?format=json')).status === 200) return { urlId: o.urlId, exists: true };
       const { cid, post: t } = await getPost(o.templatePath); clean(t);
       t.title = o.title; t.urlId = o.urlId; t.seoData = { seoTitle: o.seoTitle, seoDescription: o.seoDescription, seoHidden: false }; t.excerpt = { html: o.excerpt };
-      setBody(t, await raw(o.sha, o.file)); return post(cid, t);
+      t.__coll = '/' + coll; setBody(t, await raw(o.sha, o.file)); const r = await post(cid, t, o.draft); delete t.__coll; return r;
     },
     // a new event post in /christmas-events, cloned from a listed-event post (skips a slug that already exists)
     async createEvent(o) {
@@ -62,7 +69,24 @@ window.RRP = (() => {
       const { cid, post: t } = await getPost(EVENT_TEMPLATE); clean(t);
       t.title = o.title; t.urlId = o.slug; t.tags = []; t.seoData = { seoTitle: o.seoTitle, seoDescription: o.seoDescription, seoHidden: false };
       t.excerpt = { html: '<p>' + o.seoDescription.replace(/&/g, '&amp;') + '</p>' };
-      setBody(t, await raw(o.sha, o.file)); return post(cid, t);
+      t.__coll = '/christmas-events'; setBody(t, await raw(o.sha, o.file)); const r = await post(cid, t, o.draft); delete t.__coll; return r;
+    },
+    // flip drafts live. items: the results of createGuide/createEvent with draft: true, each { cid, id, urlId } plus
+    // coll ('massachusetts-events', or 'christmas-events' for event pages). The text-posts list endpoint answers 405,
+    // so keep those results (the publish script saves them to tools/regions/<st>/drafts.json).
+    async publishAll(items) {
+      const out = [];
+      for (const it of items) {
+        const { cid, id } = it;
+        if (!cid || !id) { out.push({ urlId: it.urlId, error: 'no draft id' }); continue; }
+        const url = '/api/content/blogs/' + cid + '/text-posts/' + id + '?crumb=' + crumb();
+        const t = await (await fetch(url)).json();
+        t.workflowState = PUBLISHED; t.publishOn = Date.now() - 60000;
+        const r = await send(url, 'PUT', t);
+        const pub = await fetch('/' + it.coll + '/' + it.urlId + '?format=json', { credentials: 'omit', cache: 'no-store' }).catch(() => null);
+        out.push({ urlId: it.urlId, ok: r.ok, error: r.error, publicStatus: pub ? pub.status : 0 });
+      }
+      return out;
     },
   };
 })();

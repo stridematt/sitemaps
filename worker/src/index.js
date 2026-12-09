@@ -11074,8 +11074,56 @@ function crumbTidy(html) {
   return out;
 }
 __name(crumbTidy, "crumbTidy");
+/* Dec 9 2026 (Matt, docs/state-autopilot.md): a state built in one PR ships its merge redirects before its guides are
+   published. These wait: a town page 301s (and links to it are rewritten) only once its guide answers 200 from
+   Squarespace; until then the town page keeps serving. Register a state with guardMerge("ma", { guide: [towns] },
+   "massachusetts", "/massachusetts-events/best-christmas-activities"). Checked at most every 5 minutes per guide. */
+var RTT_GUARDED = {};
+var GUARD_LIVE = new Map();   // guide path -> { ok, at }
+var GUARD_MS = 5 * 60 * 1000;
+function guardMerge(st, guides, stateSlug, stateGuide) {
+  for (const [g, towns] of Object.entries(guides)) for (const t of towns) {
+    RTT_GUARDED[`/christmas-events/${t}-${st}`] = g; RTT_GUARDED[`/christmas-events/${t}-${st}/this-weekend`] = g + "/this-weekend";
+  }
+  if (stateSlug && stateGuide) { RTT_GUARDED[`/christmas-events/${stateSlug}`] = stateGuide; RTT_GUARDED[`/christmas-events/${stateSlug}/this-weekend`] = stateGuide + "/this-weekend"; }
+}
+__name(guardMerge, "guardMerge");
+var guideBase = (to) => to.replace(/\/this-weekend$/, "");
+function guardKnown(to) { const v = GUARD_LIVE.get(guideBase(to)); return !!(v && v.ok); }
+__name(guardKnown, "guardKnown");
+async function guideLive(to, now = Date.now(), fetcher = fetch) {
+  const g = guideBase(to), v = GUARD_LIVE.get(g);
+  if (v && now - v.at < GUARD_MS) return v.ok;
+  let ok = false;
+  try { const r = await fetcher(SITE_ORIGIN + g + "?format=json", { cf: { cacheTtl: 300, cacheEverything: true } }); ok = r.status === 200; } catch (e) { ok = v ? v.ok : false; }
+  GUARD_LIVE.set(g, { ok, at: now }); return ok;
+}
+__name(guideLive, "guideLive");
+async function guardedRedirect(path, now, fetcher) {
+  const to = RTT_GUARDED[path]; if (!to) return null;
+  return (await guideLive(to, now, fetcher)) ? to : null;
+}
+__name(guardedRedirect, "guardedRedirect");
+var guardSweep = 0;
+async function refreshGuards(now = Date.now(), fetcher = fetch) {
+  guardSweep = now;
+  for (const g of new Set(Object.values(RTT_GUARDED).map(guideBase))) await guideLive(g, now, fetcher);
+}
+__name(refreshGuards, "refreshGuards");
+function guardedLinks(html) {
+  if (!html) return html;
+  let out = html;
+  for (const k of Object.keys(RTT_GUARDED)) {
+    if (!out.includes(k)) continue; const to = RTT_GUARDED[k]; if (!guardKnown(to)) continue;
+    const esc = k.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+    out = out.replace(new RegExp('(href=["\']|"(?:url|item)"\\s*:\\s*")((?:https://www\\.rallytakesthetrain\\.com)?)' + esc + '/?(?=["\'#?])', "g"), (m, a, host) => a + host + to);
+  }
+  return out;
+}
+__name(guardedLinks, "guardedLinks");
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
+  html = guardedLinks(html);
   if (!html || !RTT_REDIRECT_KEYS.some((k) => html.includes(k))) return html;
   let out = html;
   for (const k of RTT_REDIRECT_KEYS) {
@@ -11107,7 +11155,7 @@ function evgHeldPath(p) {
   const live = lstate.data, q = p.replace(/\/$/, "");
   if (live && live.guides && live.guides[q]) return false;
   if (live && live.pages && live.pages[q]) return true;   // the older city pages are held out of Google too
-  if (EXT_PAGES.has(q) || RTT_REDIRECTS[q] || RTT_REDIRECTS_DUP2[q]) return false;
+  if (EXT_PAGES.has(q) || RTT_REDIRECTS[q] || RTT_REDIRECTS_DUP2[q] || RTT_GUARDED[q]) return false;
   return !evg.flag.set.has(m[1]);
 }
 __name(evgHeldPath, "evgHeldPath");
@@ -11907,6 +11955,10 @@ var index_default = {
       // merged duplicate pages: a permanent redirect to the page that stays (the sitemap job drops redirecting URLs)
       { const to = RTT_REDIRECTS[du.pathname.replace(/\/$/, "")];
         if (to && (request.method === "GET" || request.method === "HEAD")) return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600" } }); }
+      if (request.method === "GET" || request.method === "HEAD") { const gp = du.pathname.replace(/\/$/, "");
+        if (Date.now() - guardSweep > GUARD_MS && Object.keys(RTT_GUARDED).length) ctx.waitUntil(refreshGuards().catch(() => {}));
+        if (RTT_GUARDED[gp]) { let to = null; try { to = await guardedRedirect(gp); } catch (e) { to = null; }
+          if (to) return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600" } }); } }
       { const to2 = RTT_REDIRECTS_DUP2[du.pathname.replace(/\/$/, "")];
         if (to2 && (request.method === "GET" || request.method === "HEAD")) { if (!evg.flag) ctx.waitUntil(evgRefresh(env));
           const from = du.pathname.replace(/\/$/, "").split("/").pop();
@@ -12170,6 +12222,6 @@ export {
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
-export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { refreshGuards, RTT_GUARDED, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy, WK_POOL_N };
 export { siteDietOnly };
