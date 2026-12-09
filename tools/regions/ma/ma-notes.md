@@ -65,3 +65,4 @@
 - berkshire museum festival of trees (berkshiremuseum.org/events-exhibits/lets-play/): 'Let's Play' theme, newly renovated museum, Pittsfield (39 South St); Nov 20 2026-Jan 10 2027, open during museum hours, Crane Room, all ages, tickets (price not shown); 39 South St, Pittsfield 01201.
 ## Boston suburbs (cards for the Boston guide)
 - longfellow holiday open house (nps.gov/long/planyourvisit/holidays.htm): Fri Dec 11 2026, early-bird 1-4pm (last entry 3:45), evening 5-8pm (last entry 7:45) with luminaria on the grounds; house decorated in period style; FREE, no reservations; bag check required (leave bags at home). 105 Brattle Street, Cambridge.
+- billerica free pictures with santa (billericaholidayfestival.wordpress.com): Sat Dec 12 2026 10am-2pm, Billerica Council on Aging / Senior Center, 25 Concord Road; completely FREE, sponsored by North Billerica Smiles; must be in line by 2pm; can take own photo; no appointment; no pets; Santa visiting 20 years.
