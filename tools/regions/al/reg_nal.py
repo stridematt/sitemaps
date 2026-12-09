@@ -23,7 +23,7 @@ R = dict(AL, key='north-alabama', lat=34.5, lng=-86.6, path='/alabama-events/nor
                 'the-nutcracker-huntsville-ballet-al', 'santa-and-holiday-light-shows-at-bridge-street-huntsville-al', 'christmas-on-the-coosa-gadsden-al', 'historic-decatur-christmas-tour-of-homes-al',
                 'sippin-cider-festival-athens-al', 'elf-jr-albertville-al', 'gingerbread-day-at-the-albertville-museum-al', 'noon-years-eve-party-madison-al'],
          nb=[('/alabama-events/birmingham/best-christmas-activities', 'Birmingham'), ('/alabama-events/montgomery/best-christmas-activities', 'Montgomery'),
-             ('/christmas-events/alabama', 'Alabama')],
+             ('/alabama-events/best-christmas-activities', 'Alabama')],
          faq_events=['galaxy-of-lights-huntsville-al', 'christmas-at-the-falls-gadsden-al', 'skating-in-the-park-huntsville-al', 'tinsel-trail-huntsville-al',
                      'the-nutcracker-huntsville-ballet-al', 'santa-and-holiday-light-shows-at-bridge-street-huntsville-al', 'christmas-on-the-coosa-gadsden-al', 'historic-decatur-christmas-tour-of-homes-al'])
 
