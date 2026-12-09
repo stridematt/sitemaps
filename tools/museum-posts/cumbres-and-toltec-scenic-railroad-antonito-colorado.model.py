@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
+PUBLISH_AT = "2026-12-09T11:13:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
 # Cumbres & Toltec Scenic Railroad (Antonito) guide to the Colebrookdale standard (batch 8, museum agent J, Dec 9 2026).
 # Every edit is a find and replace on the stored post body (cumbres-and-toltec-scenic-railroad-antonito-colorado.prev.html,
 # the public ?format=json item.body stored part) that must match exactly as many times as given; the post's JSON-LD is
