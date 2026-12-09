@@ -126,10 +126,28 @@ export const MUSEUM_XMAS = {
     why: "'cooperstown and charlotte valley railroad' is the only query so far." },
   "/museums/coopersville-and-marne-railway-michigan": {
     rides: ["mi-coopersville"],
-    titles: ["Coopersville Christmas Train {year}: Santa Train Tickets", "Coopersville & Marne Railway Santa Train {year}"],
-    h1: "Coopersville & Marne Railway: Santa Train ({year})",
+    // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page
+    // owns the town's train ride and the railroad's name ('coopersville train' 400 impressions at position 8.2, 0.75%
+    // CTR; 'coopersville train ride' 258 at 6.8, 0%; 'coopersville train schedule and prices' 102 at 6.0, 0%), every
+    // one far under its CTR line, while the Christmas searches already go to the ride page and the Christmas event page
+    // ('coopersville santa train 2026' at 1.3 on the ride page and 4.5 on the event page; 'santa train coopersville'
+    // 426 at 5.6 on the event page). The old title ("Coopersville Christmas Train...: Santa Train Tickets") reached
+    // into those; the new one leads with the searcher's words for the ride, schedule and prices. The Santa Train is
+    // sold out for 2026 (all 12 departures left, FareHarbor, Dec 8), so the title and H1 do not name it.
+    titles: ["Coopersville Train Ride {year}: Schedule, Prices and Tickets", "Coopersville & Marne Railway Tickets {year}: Train Schedule"],
+    h1: "Coopersville & Marne Railway Tickets and Schedule: Christmas, Pumpkin and Theme Train Rides ({year})",
+    desc: "Coopersville train ride schedule and prices for {year}: every Christmas, fall and theme train to Marne, with dates, seat classes, live prices and history.",
     lead: "Coopersville & Marne's Santa Train, west of Grand Rapids: Santa on board with a gift for every child, and elves in every car.",
-    why: "1,019 impressions: 'coopersville train' (344) and 'coopersville train ride' (190) lead; 'coopersville christmas train' (37) and 'christmas train coopersville' (20) are the Christmas queries." },
+    // facts: mitrain.net About Us history (track laid through Coopersville and Marne in summer 1858 by the Detroit and
+    // Milwaukee; Central Michigan planned to abandon Coopersville to Marne in 1989; company incorporated July 13, 1989;
+    // all-volunteer crews; coaches over 100 years old); Michigan Department of Transportation, "Michigan's Railroad
+    // History" (July 4, 1858 first regularly scheduled passenger train into Grand Rapids; 1989 Coopersville and Marne
+    // Railway bought the line from Central Michigan; July 4, 1990 its first revenue passenger run); Grand Rapids
+    // Historical Commission, "Taking the Train" (the Detroit, Grand Haven and Milwaukee gave Grand Rapids its first rails
+    // in 1858 and its only rails until 1869; Detroit to Grand Haven, then a steamboat across Lake Michigan to Milwaukee)
+    histLine: "The first railroad into Grand Rapids, and the volunteers who saved six miles of it in 1989",
+    hook: "Grand Rapids got its first railroad on this line. The Detroit and Milwaukee laid its track through Coopersville and Marne in the summer of 1858, and on July 4 of that year the first scheduled passenger train reached the city; for eleven years it was the only railroad there, running on to Grand Haven, where a steamboat crossed Lake Michigan to Milwaukee. In 1989 a later owner planned to abandon the six miles from Coopersville to Marne, so local railroaders formed a company and bought them, and on July 4, 1990, 132 years to the day after that first train, they carried their first paying passengers. Volunteers still crew every train, and today your family rides coaches more than a century old over the line laid in 1858.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 15 clicks, 1,799 impressions, position 8.4, 0.83% CTR). Museum page queries with 20+ impressions, all under their CTR line: 'coopersville train' (400, position 8.2, 0.75% vs 3%), 'coopersville train ride' (258, 6.8, 0% vs 5%), 'coopersville train schedule and prices' (102, 6.0, 0% vs 5%), 'coopersville christmas train' (79, 9.5, 0%; a ride page search), 'marne train' (51, 6.9, 0%), 'coopersville & marne railway tickets' (49, 7.0, 4.1% vs 5%), 'coopersville & marne railway' (43, 8.4, 0%), '311 danforth street, coopersville' (29, 7.5, 0%), 'mitrain mi' (29, 7.1, 0%), 'christmas train coopersville' (26, 10.1, 0%), 'coopersville and marne railway' (25, 14.5, 0%), 'coopersville marne train' (25, 7.6, 0%), 'marne christmas train' (24, 8.9, 0%), 'train in coopersville' (21, 7.4, 4.8%), 'coopersville train ride schedule' (20, 7.1, 0%), 'santa train coopersville' (20, 11.2, 0%). The ride page and the event page own the Santa searches. Recheck 'coopersville train ride' and 'coopersville train schedule and prices' 28 days after this ships." },
   "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado": {
     rides: ["co-antonito"],
     titles: ["Cumbres & Toltec Santa Train {year}: Antonito Holiday Express", "Cumbres & Toltec Holiday Express {year}"],
