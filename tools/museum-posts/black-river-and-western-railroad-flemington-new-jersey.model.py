@@ -122,6 +122,10 @@ rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08"'
 # contrast: the breadcrumb's current page (axe, as on the Arcade & Attica and Lebanon pages)
 rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}</style><nav class="rtt-mp-crumb"')
 
+# contrast (axe, Dec 9): the passed days were faded with opacity .7 (3.6 to 1); keep them readable in the mute ink
+rep('.rtt-post.rtt-post.amx-page .brw-days>li.brw-d--past{background:transparent;border-style:dashed;opacity:.7}',
+    '.rtt-post.rtt-post.amx-page .brw-days>li.brw-d--past{background:transparent;border-style:dashed}\n.rtt-post.rtt-post.amx-page .brw-days>li.brw-d--past :is(b,span){color:#5f554f}')
+
 # checks ---------------------------------------------------------------------------------------------------------------
 for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
     json.loads(m.group(1))
