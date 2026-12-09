@@ -778,12 +778,12 @@
  "fl-sebring-santa-express": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 4 days listed, December 6 to December 20 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged). price_high is the top seat fare, as on the Clewiston ride; the private car for up to 14 is $1,800.",
+  "tickets": "On sale: seats on every one of the 3 days left, December 18 to December 20 (checked December 9, 2026)",
   "price": "Deluxe Coach $60 ages 15 and up, $50 ages 4 to 14; Open Air Car $60; First Class Fort Mitchell $75 a seat or $300 a table for 4; Palmdale family table for 4 $340; Tavern (21+) $95; Observation (21+) $105; private car for up to 14 $1,800",
   "price_low": 50,
-  "price_high": 1800,
+  "price_high": 105,
   "tiers": [
    [
     "Open Air Car 2374",
@@ -2244,9 +2244,9 @@
  "fl-clewiston": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 5 days listed, December 11 to December 23 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged; December 12 is the steam date).",
+  "tickets": "On sale: seats on every one of the 5 days listed, December 11 to December 23 (checked December 9, 2026)",
   "tiers": [
    [
     "Open Air Car (car 2374), all ages",

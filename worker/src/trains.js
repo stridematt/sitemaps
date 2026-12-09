@@ -2560,6 +2560,22 @@ var MUSEUM_HERO = {
       { key: "stourbridge-4", w: 1387, h: 780, src: "https://cdn.filestackcontent.com/rkAqnN12SVKvVW6WrWBK", alt: "Black and gold FP7A No. 9880 in Pennsylvania lettering speeding past summer trees", cap: "Black and gold FP7A No. 9880 in Pennsylvania lettering speeding past summer trees" },
     ],
   },
+  "/museums/sugar-express-clewiston-florida": {
+    variant: "band",
+    credit: { name: "Sugar Express", url: "https://sugarexpress.com/" },
+    // Dec 9 2026 (Christmas photo first): Santa waving from a coach window on a steam-hauled Santa Express, the railroad's
+    // own Santa Express photo (sugarexpress.com); the 21:9 crop at 50% 58% keeps Santa and No. 148's smoke in frame
+    photos: [
+      { key: "sugx-santa", w: 2048, h: 1380, src: "https://sugarexpress.com/wp-content/uploads/sites/8537/2026/04/florida-santa-train-ride.jpg",
+        alt: "Santa in his red suit leaning out of a silver Sugar Express coach window and waving, with steam engine No. 148 and its smoke ahead", cap: "Santa aboard the Santa Express" },
+    ],
+    more: [
+      { key: "sugx-wreath", w: 2100, h: 1384, src: "https://sugarexpress.com/wp-content/uploads/sites/8537/2026/04/moore-haven-train-ride-bridge.jpg",
+        alt: "The front of steam engine 148 wearing a Christmas wreath with a red bow, crossing a bridge over wide water at Moore Haven", cap: "No. 148 in its holiday wreath at Moore Haven" },
+      { key: "sugx-cane", w: 2100, h: 1512, src: "https://sugarexpress.com/wp-content/uploads/sites/8537/2024/12/sugar-express-cane-train-2024.jpg",
+        alt: "Steam locomotive 148 trailing white smoke as it pulls yellow passenger cars across a flat green cane field", cap: "Steam across the cane fields" },
+    ],
+  },
   "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {
     variant: "band",
     credit: { name: "Virginia & Truckee Railroad", url: "https://www.virginiatruckee.com/" },

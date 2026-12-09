@@ -300,10 +300,25 @@ export const MUSEUM_XMAS = {
     why: "'south carolina railroad museum' (78) and 'winnsboro train ride' (74) lead. The rides were mapped to the cotton museum page by mistake; fixed in museum_fix.json." },
   "/museums/sugar-express-clewiston-florida": {
     rides: ["fl-clewiston", "fl-sebring-santa-express"],
-    titles: ["Sugar Express Clewiston {year}: Santa Express Tickets", "Sugar Express Santa Express {year}: Clewiston"],
-    h1: "Sugar Express: Santa Express in Clewiston and Sebring ({year})",
-    lead: "The Sugar Express Santa Express: a two-hour train through Florida's sugarcane fields from Clewiston, and new this year from Sebring.",
-    why: "'sugar express tickets' variants, 'sugar express clewiston' and 'clewiston christmas train' lead." },
+    // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days (Sept 10 to Dec 8): the page shows for the railroad and its town, and almost
+    // nobody picks it (14 clicks from 1,732 impressions, 0.8% at 8.4). The ride pages own the train's own name ("Clewiston
+    // Santa Express Train", "Sebring Christmas Train"), so the title and H1 lead with Sugar Express, Clewiston, tickets,
+    // schedule and fares, never "Santa Express". The description answers the price searches (seniors included) first.
+    titles: ["Sugar Express Clewiston Train Tickets {year}: Schedule, Fares", "Sugar Express Tickets {year}: Clewiston Schedule and Fares"],
+    h1: "Sugar Express Tickets and Schedule: Christmas, Brunch, Steam and Lake Placid Trains from Clewiston ({year})",
+    desc: "Sugar Express tickets and prices for {year}: every Christmas, brunch, steam and Lake Placid day train from Clewiston, with dates, fares by car and live prices.",
+    lead: "Sugar Express tickets from Clewiston: Santa Express trains from Clewiston and Sebring, brunch and ice cream trains, and the Lake Placid Limited behind steam engine No. 148.",
+    // facts: sugarexpress.com "U.S. Sugar 148" history page (ALCO Richmond, April 1920, for the FEC; Overseas Railroad,
+    // 1935 Labor Day Hurricane; U.S. Sugar 1952; Sam Freeman 1969, Black River & Western, New Hope & Ivyland; Connecticut
+    // Valley Railroad Museum 1982; private owners, Michigan, Monte Vista, Colorado 2005; bought back 2016; employees and
+    // preservation experts, April 2020) and its route map page ("the first regular passenger trains over this route
+    // since the Atlantic Coast Line and Florida East Coast Railways abandoned passenger service more than 50 years ago").
+    // Flagler and the Overseas Railroad's first train into Key West (January 22, 1912): State Archives of Florida,
+    // Florida Memory, item 26696.
+    histLine: "The 1920 steam engine that worked Flagler's Overseas Railroad to Key West, and the cane line it came home to",
+    hook: "Sugar Express's steam engine was built in 1920 for Henry Flagler's Florida East Coast Railway and hauled trains over the Overseas Railroad to Key West, until the Labor Day Hurricane of 1935 ended the line. U.S. Sugar bought No. 148 in 1952 to pull cane, sold it in 1969, and watched it drift through New Jersey, a Connecticut museum and owners as far off as Colorado. In 2016 the company bought it back, and four years of work by its own employees and outside experts returned it to steam in April 2020, the month it turned 100. Today it leads some of the first regular passenger trains on this route in more than 50 years, out through the cane fields around Lake Okeechobee.",
+    why: "Dec 9 2026, Search Console 90 days, with each query's CTR against the line for its position (playbook 3a): 'sugarexpress' 110 impressions at 10.1, 0% (line 3%); 'sugar express tickets for seniors price' 91 at 6.7, 1.1% (line 5%); 'santa express clewiston' 65 at 10.7, 0% (line 1.5 to 3%, the ride page's search); 'sugar express clewiston' 41 at 8.1, 0% (line 3%); '165 basilan crescent, clewiston, fl 33440, us' 38 at 7.1, 0% (line 5%); 'clewiston train' 37 at 8.1, 0% (line 3%); 'sugar express train' 34 at 16.3, 2.9% (over its line); 'sugar express christmas train' 24 at 10.9, 0% (line 1.5 to 3%); 'clewiston train ride' 22 at 8, 0% (line 3%); 'sugar express' 22 at 11.4, 0% (line 1.5%). Every query but one was under its line with the old title 'Sugar Express Clewiston 2026: Santa Express Tickets'. Last 28 days: this page 9 clicks from 831 impressions (1.1%, position 9.3); the Sebring ride page 3 from 379, the Clewiston ride page 2 from 133. Recheck the tickets, Clewiston and senior price searches 28 days after this ships." },
   "/museums/tennessee-valley-railroad-museum-chattanooga": {
     rides: ["tn-chattanooga", "tn-chattanooga-holiday-lights-train", "tn-chattanooga-christmas-dinner-train", "tn-delano-hiwassee-holiday"],
     titles: ["Tennessee Valley Railroad Museum {year}: Christmas Trains", "Chattanooga Christmas Train {year}: North Pole Limited"],
