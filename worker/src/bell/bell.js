@@ -308,9 +308,20 @@
 
   // A computer: sit in the site header, just left of its Christmas Live button (.rtt-hn-live, src/headnav.js), in the room
   // between that and the search box. Placed over the header, not in it, so nothing in the header moves.
-  function inHeader() {
+  // Dec 9 2026 (Matt: "it is flashing a little bit on scroll"). While docked, a scroll only moves the header up or down
+  // (src/headnav.js, --rtt-hn-off), so the bell only follows it: its top changes and nothing else. Before, every scroll
+  // frame took the bell's classes off and put them back with a forced layout in between (about 1,500 class changes in
+  // one scroll down the events hub). The full fit runs again only when the pill or the room beside it changes.
+  var hk = "", hh0 = 0;
+  function inHeader(scrolling) {
     var was = head, at = W.innerWidth >= 800 && D.querySelector(".header-display-desktop .rtt-hn-live"), r = at && at.getBoundingClientRect();
     head = !!(r && r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom < 300);
+    if (head && scrolling && hk && wrap.classList.contains("hd") && hk === Math.round(r.left) + "," + Math.round(r.width) + "," + Math.round(r.height)) {
+      var t = Math.round(r.top + (r.height - hh0) / 2) + "px";
+      if (wrap.style.top !== t) wrap.style.top = t;
+      return head;
+    }
+    hk = "";
     if (head) {
       var sb = D.querySelector(".header-display-desktop .rtt-ss-btn"), sr = sb && sb.getBoundingClientRect(), tl = D.querySelector(".header-display-desktop .header-title"), tr = tl && tl.getBoundingClientRect(),
         from = Math.max(sr && sr.width ? sr.right : 0, tr && tr.width ? tr.right : 0) + 16;
@@ -319,7 +330,7 @@
       wrap.style.setProperty("--rtb-f", (pf >= 11 && pf <= 22 ? pf : Math.max(13, Math.round(r.height * .35))) + "px");
       if (r.left - 12 - wrap.offsetWidth < from) wrap.classList.add("ic");
       if (r.left - 12 - wrap.offsetWidth < from) head = !1;
-      else { wrap.style.left = Math.round(r.left - 12 - wrap.offsetWidth) + "px"; wrap.style.top = Math.round(r.top + (r.height - wrap.offsetHeight) / 2) + "px"; wrap.style.bottom = "auto"; }
+      else { hh0 = wrap.offsetHeight; wrap.style.left = Math.round(r.left - 12 - wrap.offsetWidth) + "px"; wrap.style.top = Math.round(r.top + (r.height - hh0) / 2) + "px"; wrap.style.bottom = "auto"; hk = Math.round(r.left) + "," + Math.round(r.width) + "," + Math.round(r.height); }
     }
     if (!head && (was || wrap.classList.contains("hd"))) { wrap.classList.remove("hd", "ic"); wrap.style.left = wrap.style.top = wrap.style.bottom = ""; }
     return head;
@@ -667,7 +678,7 @@
     var looks = 0;
     (function look() { if (gone) return; lift(); tick = setTimeout(look, ++looks < 30 ? 1e3 : 3e3); })();
     W.addEventListener("resize", lift);
-    var sc = 0; W.addEventListener("scroll", function () { if (head && !sc) sc = requestAnimationFrame(function () { sc = 0; inHeader(); }); }, { passive: !0 });
+    var sc = 0; W.addEventListener("scroll", function () { if (head && !sc) sc = requestAnimationFrame(function () { sc = 0; inHeader(1); }); }, { passive: !0 });
     var pv = 1;
     try {
       pv = (+sessionStorage.getItem("rtl-bell-pv") || 0) + 1; sessionStorage.setItem("rtl-bell-pv", String(pv));
