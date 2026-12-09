@@ -1,0 +1,179 @@
+{
+ "st": "tx",
+ "state": "Texas",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Oklahoma",
+  "Louisiana",
+  "Arkansas",
+  "New Mexico"
+ ],
+ "existing_heads": {
+  "christmas events dallas": "/texas-events/dallas/best-christmas-activities",
+  "christmas events fort worth": "/texas-events/fort-worth/best-christmas-activities",
+  "christmas events plano": "/texas-events/plano/best-christmas-activities",
+  "polar express grapevine": "/christmas-events/santas-north-pole-express-grapevine-tx"
+ },
+ "new_events": [],
+ "towns": [
+  "addison",
+  "allen",
+  "anna",
+  "arlington",
+  "bedford",
+  "burleson",
+  "carrollton",
+  "cedar-hill",
+  "celina",
+  "cleburne",
+  "coppell",
+  "denton",
+  "desoto",
+  "duncanville",
+  "ennis",
+  "farmers-branch",
+  "flower-mound",
+  "forney",
+  "frisco",
+  "garland",
+  "grand-prairie",
+  "grapevine",
+  "haltom-city",
+  "haslet",
+  "highland-village",
+  "irving",
+  "keller",
+  "lancaster",
+  "lewisville",
+  "little-elm",
+  "mansfield",
+  "mckinney",
+  "melissa",
+  "mesquite",
+  "midlothian",
+  "murphy",
+  "princeton",
+  "prosper",
+  "richardson",
+  "rockwall",
+  "rowlett",
+  "sachse",
+  "terrell",
+  "the-colony",
+  "university-park",
+  "waxahachie",
+  "white-settlement",
+  "wylie"
+ ],
+ "merge": {
+  "/texas-events/mid-cities/best-christmas-activities": [
+   "grapevine",
+   "arlington",
+   "grand-prairie",
+   "irving",
+   "coppell",
+   "keller",
+   "mansfield",
+   "burleson",
+   "bedford",
+   "haltom-city"
+  ],
+  "/texas-events/frisco-mckinney/best-christmas-activities": [
+   "frisco",
+   "mckinney",
+   "allen",
+   "celina",
+   "prosper",
+   "anna",
+   "princeton",
+   "melissa"
+  ],
+  "/texas-events/denton-lewisville/best-christmas-activities": [
+   "denton",
+   "lewisville",
+   "flower-mound",
+   "highland-village",
+   "little-elm",
+   "the-colony",
+   "carrollton",
+   "farmers-branch",
+   "addison"
+  ],
+  "/texas-events/rockwall-garland/best-christmas-activities": [
+   "rockwall",
+   "garland",
+   "mesquite",
+   "rowlett",
+   "sachse",
+   "forney",
+   "terrell",
+   "wylie",
+   "murphy",
+   "richardson"
+  ],
+  "/texas-events/waxahachie-cedar-hill/best-christmas-activities": [
+   "waxahachie",
+   "midlothian",
+   "ennis",
+   "cedar-hill",
+   "desoto",
+   "lancaster",
+   "duncanville"
+  ],
+  "/texas-events/dallas/best-christmas-activities": [
+   "university-park"
+  ],
+  "/texas-events/fort-worth/best-christmas-activities": [
+   "cleburne",
+   "haslet",
+   "white-settlement"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/ma/pages",
+  "tools/regions/al/pages"
+ ],
+ "allow_magic": [
+  "The Magic of Christmas",
+  "Magic of Santa"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "mid-cities": {
+   "file": "pages/mid-cities-guide.html",
+   "path": "/texas-events/mid-cities/best-christmas-activities",
+   "head": "christmas events grapevine",
+   "wk_head": "christmas events this weekend grapevine",
+   "h1": "Christmas Events in Grapevine, Arlington and the Mid-Cities for Kids, Families and Couples (2026)"
+  },
+  "frisco-mckinney": {
+   "file": "pages/frisco-mckinney-guide.html",
+   "path": "/texas-events/frisco-mckinney/best-christmas-activities",
+   "head": "christmas events frisco",
+   "wk_head": "christmas events this weekend frisco",
+   "h1": "Christmas Events in Frisco, McKinney and Allen for Kids, Families and Couples (2026)"
+  },
+  "denton-lewisville": {
+   "file": "pages/denton-lewisville-guide.html",
+   "path": "/texas-events/denton-lewisville/best-christmas-activities",
+   "head": "christmas events denton",
+   "wk_head": "christmas events this weekend denton",
+   "h1": "Christmas Events in Denton, Lewisville and Addison for Kids, Families and Couples (2026)"
+  },
+  "rockwall-garland": {
+   "file": "pages/rockwall-garland-guide.html",
+   "path": "/texas-events/rockwall-garland/best-christmas-activities",
+   "head": "christmas events rockwall",
+   "wk_head": "christmas events this weekend rockwall",
+   "h1": "Christmas Events in Rockwall, Garland and Richardson for Kids, Families and Couples (2026)"
+  },
+  "waxahachie-cedar-hill": {
+   "file": "pages/waxahachie-cedar-hill-guide.html",
+   "path": "/texas-events/waxahachie-cedar-hill/best-christmas-activities",
+   "head": "christmas events waxahachie",
+   "wk_head": "christmas events this weekend waxahachie",
+   "h1": "Christmas Events in Waxahachie, Cedar Hill and Ellis County for Kids, Families and Couples (2026)"
+  }
+ },
+ "_towns": "Pass 1 only: the 48 live town pages this pass merges (D1, Dec 9 2026). The rest of Texas waits for passes 2 to 4."
+}

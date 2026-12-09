@@ -1,0 +1,4968 @@
+{
+"/texas-events/denton-lewisville/best-christmas-activities": [
+{
+"slug": "a-charlie-brown-christmas-addison-tx",
+"raw_name": "A Charlie Brown Christmas",
+"town": "Addison",
+"tag": "Holiday show",
+"venue": "The Addison",
+"street": "15650 Addison Rd",
+"loc": "Addison",
+"zip": "75001",
+"d": [
+[
+"2026-12-04",
+"19:00",
+"",
+"2026-12-13"
+]
+],
+"when": "2026: Dec 4 to 13, multiple showtimes",
+"cost": "$12 per ticket",
+"free": false,
+"ages": "All ages",
+"body": [
+"Accolade Community Theatre opens A Charlie Brown Christmas on Friday, December 4, 2026 at 7 p.m. in the Studio Stage at the Addison Performing Arts Centre, 15650 Addison Road. Tickets are $12 each on the theatre&rsquo;s own site, and performances continue through Sunday, December 13.",
+"The show follows Charlie Brown as he gets tired of the tinsel and commercial bustle of the season and goes looking for the real meaning of Christmas, with a scraggly little tree and his friends to help. The run has four rotating casts, labeled A through D, and the schedule includes several weekend matinees: Saturday, December 5 at 1 and 3 p.m., and Sunday, December 6 at 2:30 and 4:30 p.m. The 5 p.m. show on December 5 is listed as sold out."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Accolade Theatre",
+"https://www.visitaddison.com/holidays"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "A Charlie Brown Christmas in Addison",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "15650 Addison Rd, Addison, TX 75001",
+"from": "/christmas-events/addison-tx"
+},
+{
+"slug": "christmas-movie-festival-at-the-addison-tx",
+"raw_name": "Christmas Movie Festival at The Addison",
+"town": "Addison",
+"tag": "Christmas event",
+"venue": "The Addison Performing Arts Centre, Studio Theatre",
+"street": "15600 Addison Rd",
+"loc": "Addison",
+"zip": "75001",
+"d": [
+[
+"2026-12-14",
+"14:00",
+"15:15",
+""
+],
+[
+"2026-12-14",
+"19:00",
+"21:15",
+""
+],
+[
+"2026-12-16",
+"14:00",
+"15:15",
+""
+],
+[
+"2026-12-16",
+"19:00",
+"21:15",
+""
+],
+[
+"2026-12-17",
+"14:00",
+"15:15",
+""
+],
+[
+"2026-12-17",
+"19:00",
+"21:15",
+""
+],
+[
+"2026-12-18",
+"14:00",
+"15:15",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"21:15",
+""
+]
+],
+"when": "Monday, December 14, 2026, 2 to 3:15 pm, 7 to 9:15 pm; Wednesday, December 16, 2026, 2 to 3:15 pm, 7 to 9:15 pm; Thursday, December 17, 2026, 2 to 3:15 pm, 7 to 9:15 pm; Friday, December 18, 2026, 2 to 3:15 pm, 7 to 9:15 pm (Dollar Movie Nights at 2 pm and 7 pm: The Muppet Christmas Carol (Mon, Dec 14), The Santa Clause (Wed, Dec 16), A Christmas Story (Thu, Dec 17) and The Nightmare Before Christmas (Fri, Dec 18). The Polar Express on Tue, Dec 15 has its own listing.)",
+"cost": "$1 per ticket ($1.50 with fees)",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Town of Addison runs a Christmas Movie Festival at The Addison Performing Arts Centre&rsquo;s Studio Theatre from December 14 to 18, 2026, with two Dollar Movie Night showings a day at 2 pm and 7 pm. Tickets are $1, or $1.50 with fees, through the town&rsquo;s Flicket box office, and buying ahead secures a seat.",
+"The lineup is The Muppet Christmas Carol on Monday, December 14, The Santa Clause on Wednesday, December 16, A Christmas Story on Thursday, December 17, and The Nightmare Before Christmas on Friday, December 18. The Polar Express plays on Tuesday, December 15. Visit Addison invites families to bring a blanket and wear their best ugly sweater."
+],
+"tip": "The 2 pm matinees suit younger kids; book ahead online since seating is limited.",
+"host": [
+"Town of Addison",
+"https://townofaddison.flicket.io/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Movie Festival at The Addison",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "15600 Addison Rd, Addison, TX 75001",
+"from": "/christmas-events/addison-tx"
+},
+{
+"slug": "elf-jr-addison-tx",
+"raw_name": "Elf Jr.",
+"town": "Addison",
+"tag": "Holiday show",
+"venue": "The Addison",
+"street": "Main Stage, 15600 Addison Rd",
+"loc": "Addison",
+"zip": "75001",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "2026: Dec 11 to 13: Fri 7 pm; Sat 2 pm and 7 pm; Sun 2 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Rockwall Acting runs this event. Check the host page before you go, since times and details can change."
+],
+"tip": "The 2 pm Saturday and Sunday shows suit younger kids better than evening shows.",
+"host": [
+"Rockwall Acting",
+"https://www.visitaddison.com/holidays"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Elf Jr. in Addison",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Main Stage, 15600 Addison Rd, Addison, TX 75001",
+"from": "/christmas-events/addison-tx"
+},
+{
+"slug": "the-polar-express-dollar-movie-night-addison-tx",
+"raw_name": "The Polar Express (Dollar Movie Night)",
+"town": "Addison",
+"tag": "Christmas train",
+"venue": "The Addison",
+"street": "Studio Theatre, 15600 Addison Rd",
+"loc": "Addison",
+"zip": "75001",
+"d": [
+[
+"2026-12-15",
+"",
+"",
+""
+]
+],
+"when": "2026: Tue Dec 15, 2 pm and 7 pm",
+"cost": "$1",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tickets are $1."
+],
+"tip": "The page suggests bringing a blanket and wearing an ugly sweater.",
+"host": [
+"Town of Addison",
+"https://www.visitaddison.com/holidays"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Polar Express (Dollar Movie Night) in Addison",
+"ty": "show train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Studio Theatre, 15600 Addison Rd, Addison, TX 75001",
+"from": "/christmas-events/addison-tx"
+},
+{
+"slug": "christmas-at-the-perry-carrollton-tx",
+"raw_name": "Christmas at the Perry",
+"town": "Carrollton",
+"tag": "Christmas lights",
+"venue": "A.W. Perry Homestead Museum",
+"street": "1509 N Perry Rd",
+"loc": "Carrollton",
+"zip": "75006",
+"d": [
+[
+"2026-12-10",
+"17:30",
+"20:00",
+""
+],
+[
+"2026-12-17",
+"17:30",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 5:30 to 8 pm; Thursday, December 17, 2026, 5:30 to 8 pm (Thursdays, December 10 and December 17, from 5:30 to 8 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Carrollton Parks and Recreation hosts Christmas at the Perry on two Thursdays, December 10 and 17, 2026, from 5:30 to 8 pm at the A.W. Perry Homestead Museum, 1509 N Perry Road. The city&rsquo;s Eventbrite page lists the ticket price as free, and says preregistration is encouraged but not required.",
+"Families can stroll through Pearl Perry Gravley Park among festive lights and take photos indoors and outdoors. The Perry home is decorated in a traditional early 20th century Christmas style for after hours tours. The city&rsquo;s calendar page and its Eventbrite listing are the sources for every detail on this page."
+],
+"tip": "Preregistration is encouraged, so sign up on the city&rsquo;s Eventbrite page before you head out.",
+"host": [
+"City of Carrollton Parks and Recreation",
+"https://www.eventbrite.com/e/christmas-at-the-perry-carrollton-tx-tickets-2005314667151"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas at the Perry in Carrollton",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1509 N Perry Rd, Carrollton, TX 75006",
+"from": "/christmas-events/carrollton-tx"
+},
+{
+"slug": "christmas-art-camp-denton-tx",
+"raw_name": "Christmas Art Camp",
+"town": "Denton",
+"tag": "Holiday crafts",
+"venue": "Wildflower Art Studio",
+"street": "717 N Locust St",
+"loc": "Denton",
+"zip": "76201",
+"d": [
+[
+"2026-12-21",
+"09:00",
+"11:00",
+""
+],
+[
+"2026-12-22",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Mon December 21 and Tue December 22, 2026, 9 to 11 am (Two mornings; sign up for both days or for either single day.)",
+"cost": "From $55, registration required",
+"free": false,
+"ages": "Ages 5 to 13",
+"body": [
+"Campers work with clay to make pottery, decorate a holiday tote bag and press designs into metal-embossed ornaments.",
+"Camp meets Monday, December 21 and Tuesday, December 22, 2026, from 9:00 to 11:00 am each day. Registration on the studio&rsquo;s page lets you choose the full two-day camp or a single day, with prices starting at $55. Spots are booked online through the studio."
+],
+"tip": "Each session is two hours of clay and paint, so send kids in clothes that can get messy. If both days will not fit into the week of Christmas, the one-day option still gets your child in the door.",
+"host": [
+"Wildflower Art Studio",
+"https://www.wildflowerartstudio.net/kids-events/fall-art-camp-2025-meg3g"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Art Camp in Denton",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "717 N Locust St, Denton, TX 76201",
+"from": "/christmas-events/denton-tx"
+},
+{
+"slug": "christmas-at-the-commons-corinth-tx",
+"raw_name": "Christmas at the Commons",
+"town": "Corinth",
+"tag": "Santa visit",
+"venue": "Commons at Agora",
+"street": "3280 Agora Way",
+"loc": "Corinth",
+"zip": "76208",
+"d": [
+[
+"2026-12-19",
+"15:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 3 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"City of Corinth runs this event. Check the host page before you go, since times and details can change."
+],
+"tip": "A sensory-friendly hour runs from 3 to 4 pm, a calmer time for families who need it.",
+"host": [
+"City of Corinth",
+"https://www.corinthtx.gov/node/25413"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas at the Commons in Corinth",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3280 Agora Way, Corinth, TX 76208",
+"from": "/christmas-events/denton-tx"
+},
+{
+"slug": "christmas-at-the-farm-denton-tx",
+"raw_name": "Christmas at the Farm",
+"town": "Denton",
+"tag": "Holiday lights",
+"venue": "Denton Valley Farms, Denton Valley Farms",
+"street": "Denton",
+"loc": "Denton",
+"zip": "",
+"d": [
+[
+"2026-11-27",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-11-28",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-12-04",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-12-05",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-12-11",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-12-12",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-12-13",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-12-18",
+"16:30",
+"22:00",
+""
+],
+[
+"2026-12-19",
+"16:30",
+"22:00",
+""
+],
+[
+"2026-12-20",
+"16:30",
+"22:00",
+""
+],
+[
+"2026-12-21",
+"16:30",
+"22:00",
+""
+],
+[
+"2026-12-22",
+"16:30",
+"22:00",
+""
+]
+],
+"when": "Friday, November 27, 2026, 4:30 pm to 9:30 pm; Saturday, November 28, 2026, 4:30 pm to 9:30 pm; Friday, December 4, 2026, 4:30 pm to 9:30 pm; Saturday, December 5, 2026, 4:30 pm to 9:30 pm; Friday, December 11, 2026, 4:30 pm to 9:30 pm; Saturday, December 12, 2026, 4:30 pm to 9:30 pm",
+"cost": "$17.50 ages 3 to 64, $10 ages 65+, free ages 2 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"Denton Valley Farms runs Christmas at the Farm on 13 nights from November 27 to December 23, 2026. Note that the farm is at 8750 County Road 224 in Clyde, Texas, less than 30 minutes southeast of Abilene; it is named for the Denton Valley community and is not in the city of Denton. Admission is $17.50 for ages 3 and up and free for kids 2 and under, and it covers the Northern Lights Hayride, visits with Santa, the train ride and more than 40 farm attractions.",
+"Extras are sold separately. Families can roast s&rsquo;mores, decorate a big Christmas cookie, build a stuffed friend with an elf helper inside Santa&rsquo;s Workshop, ride ponies from 5 to 7 pm, and add 3D glasses for the Northern Lights. Hours are 4:30 to 9:30 pm on November 27 and 28, December 4 and 5 and December 11 to 13, and 4:30 to 10 pm every night from December 18 to 23."
+],
+"tip": "Buy online or at the gate for the same price; tickets are good all day you pick. Add-ons like s&rsquo;mores and Santa&rsquo;s Workshop cost extra.",
+"host": [
+"Denton Valley Farms",
+"https://dentonvalleyfarms.com/christmas-ck"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas at the Farm in Denton",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Denton, TX ",
+"from": "/christmas-events/denton-tx"
+},
+{
+"slug": "photos-with-santa-at-golden-triangle-mall-denton-tx",
+"raw_name": "Photos with Santa at Golden Triangle Mall",
+"town": "Denton",
+"tag": "Santa visit",
+"venue": "Golden Triangle Mall, Center Court",
+"street": "2201 S Interstate 35E",
+"loc": "Denton",
+"zip": "76205",
+"d": [
+[
+"2026-11-25",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Wednesday, November 25, 2026 to Thursday, December 24, 2026 (Santa&rsquo;s hours change by day, between 10 am and 8 pm, with shorter hours on some Sundays; Santa takes a break about 2:30 to 3:30 pm daily; closed Thanksgiving; Sensory-Friendly Santa on Monday, November 30, 11 am to 2 pm)",
+"cost": "Free to visit Santa",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa sits in Center Court at Golden Triangle Mall on Interstate 35E through Christmas Eve. The mall says visits with Santa are free, and Hart and Guin Photography sells portrait packages for families who want prints. Hours change through the season, with longer days on Fridays and Saturdays and a daily break from about 2:30 to 3:30 pm.",
+"The mall also plans a Sensory-Friendly Santa session on Monday, November 30, from 11 am to 2 pm, with soft voices and no music, bells or squeakers. Mrs. Claus visits on Sunday, November 29, pets get their own portrait nights on December 1, 8 and 15, and Santa&rsquo;s last day is Christmas Eve, from 10 am to 6 pm."
+],
+"tip": "Check the mall&rsquo;s hour chart before you go and skip the 2:30 to 3:30 pm window when Santa is on break.",
+"host": [
+"Golden Triangle Mall",
+"https://shopgoldentriangle.com/photos-with-santa-in-denton-golden-triangle-mall/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Photos with Santa at Golden Triangle Mall in Denton",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2201 S Interstate 35E, Denton, TX 76205",
+"from": "/christmas-events/denton-tx"
+},
+{
+"slug": "santas-gentle-greetings-at-denia-recreation-center-denton-tx",
+"raw_name": "Santa's Gentle Greetings at Denia Recreation Center",
+"town": "Denton",
+"tag": "Santa visit",
+"venue": "Denia Recreation Center, Full Gym",
+"street": "1001 Parvin St",
+"loc": "Denton",
+"zip": "76205",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 2 pm (registration closes Thursday, December 10, at noon)",
+"cost": "$10 per participant",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s Gentle Greetings is a sensory-friendly Santa visit from Denton Parks and Recreation&rsquo;s Adapted Recreation program on Saturday, December 12, 2026, from noon to 2 pm in the full gym at Denia Recreation Center. The city describes it as a quiet, low-stimulation visit with Santa, open to participants of all ages, and it is run by the city&rsquo;s Adapted Recreation staff.",
+"Registration costs $10 through the city&rsquo;s online catalog and closes on Thursday, December 10, at noon. The program is planned for 10 to 20 participants. Families take photos with Santa on their own phones, so there is no photo package to buy, and each participant also makes one holiday craft to bring home. Sign up early, since the class closes when it is full."
+],
+"tip": "Register before Thursday, December 10, at noon, and bring a charged phone for your own Santa photos.",
+"host": [
+"City of Denton Parks and Recreation, Adapted Recreation",
+"https://secure.rec1.com/TX/city-of-denton-tx/catalog/index/4d75846989033be8668282d5633297de?filter=c2VhcmNoPXNhbnRh"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s Gentle Greetings at Denia Recreation Center in Denton",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1001 Parvin St, Denton, TX 76205",
+"from": "/christmas-events/denton-tx"
+},
+{
+"slug": "pancakes-and-pajamas-at-the-farmers-branch-community-recreation-center-tx",
+"raw_name": "Pancakes and Pajamas at the Farmers Branch Community Recreation Center",
+"town": "Farmers Branch",
+"tag": "Santa visit",
+"venue": "Farmers Branch Community Recreation Center",
+"street": "14050 Heartside Pl",
+"loc": "Farmers Branch",
+"zip": "75234",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 to 11 am",
+"cost": "$8 for residents",
+"free": false,
+"ages": "Families with children",
+"body": [
+"Pancakes and Pajamas is on Saturday, December 12, 2026, from 9 to 11 am at the Farmers Branch Community Recreation Center, 14050 Heartside Place. The City of Farmers Branch lists the price as $8 for residents and $12 for non-residents, and says registration opened on November 1. Guests are asked to come in their coziest pajamas.",
+"The city describes a festive pancake breakfast with holiday activities for the whole family. Its short description for the event adds a hot pancake breakfast, story time and a visit with Santa. The price and times come from the city&rsquo;s event page, so confirm your spot with the city before you go."
+],
+"tip": "Register ahead through the city, since the event page says registration opened on November 1.",
+"host": [
+"City of Farmers Branch Parks and Recreation",
+"https://www.farmersbranchtx.gov/pancakes-pajamas"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Pancakes and Pajamas at the Farmers Branch Community Recreation Center",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "14050 Heartside Pl, Farmers Branch, TX 75234",
+"from": "/christmas-events/farmers-branch-tx"
+},
+{
+"slug": "santa-and-cookies-and-sweet-holiday-storytime-at-manske-farmers-branch-tx",
+"raw_name": "Santa and Cookies and Sweet Holiday Storytime at Manske Library",
+"town": "Farmers Branch",
+"tag": "Santa visit",
+"venue": "Manske Library",
+"street": "13613 Webb Chapel Rd",
+"loc": "Farmers Branch",
+"zip": "75234",
+"d": [
+[
+"2026-12-09",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-16",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Wednesday, December 9, 2026, 5 to 7 pm; Wednesday, December 16, 2026, 6 to 7 pm (Santa and Cookies is Wednesday, December 9, from 5 to 7 pm. Sweet Holiday Storytime is Wednesday, December 16, from 6 to 7 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "Families with children",
+"body": [
+"Manske Library hosts two free holiday evenings. Santa and Cookies is Wednesday, December 9, 2026, from 5 to 7 pm, with cookies, a holiday craft and a visit with Santa. The City of Farmers Branch lists the program on its events pages with the price shown as free. The library is at 13613 Webb Chapel Road.",
+"Sweet Holiday Storytime follows on Wednesday, December 16, from 6 to 7 pm. The city invites children to wear their favorite holiday pajamas for a special storytime, with cookies and juice served. It is also listed as free. The details come from the city&rsquo;s event pages, and the library keeps its own calendar for any later changes."
+],
+"tip": "Wear pajamas on December 16, since the city asks for holiday PJs at storytime.",
+"host": [
+"Manske Library, City of Farmers Branch",
+"https://www.farmersbranchtx.gov/santa-cookies-2026"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Santa and Cookies and Sweet Holiday Storytime at Manske Library in Farmers Branch",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "13613 Webb Chapel Rd, Farmers Branch, TX 75234",
+"from": "/christmas-events/farmers-branch-tx"
+},
+{
+"slug": "santa-photos-and-free-carriage-rides-at-the-shops-at-highland-village-tx",
+"raw_name": "Santa Photos and Free Carriage Rides at The Shops at Highland Village",
+"town": "Highland Village",
+"tag": "Santa visit",
+"venue": "Santa's North Pole Lodge and carriage pickup outside Great American Cookies, The Shops at Highland Village",
+"street": "1701 Shoal Creek",
+"loc": "Highland Village",
+"zip": "75077",
+"d": [
+[
+"2026-11-25",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Wednesday, November 25, 2026 to Thursday, December 24, 2026 (Santa through December 10: Monday to Thursday 3 to 7 pm, Friday and Saturday 11 am to 7 pm, Sunday noon to 5 pm; December 11 to 17: Monday to Thursday 11 am to 7 pm, Friday and Saturday 11 am to 8 pm, Sunday noon to 6 pm; December 18 to 24: hours vary; Santa Paws on Mondays; free carriage rides Fridays and Saturdays 4 to 8 pm (Friday, November 27, from 5 pm) and Sundays 2 to 6 pm, November 27 to December 20, no rides in bad weather)",
+"cost": "Santa photo packages from $40, reservations highly recommended",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s North Pole Lodge is open at The Shops at Highland Village through Christmas Eve. Through December 10, Santa visits Monday to Thursday from 3 to 7 pm, Friday and Saturday from 11 am to 7 pm and Sunday from noon to 5 pm. Photo packages start at $40, and the center highly recommends booking a time online, with only limited walk-up spots.",
+"The same host offers complimentary horse drawn carriage rides on weekends from Thanksgiving weekend to December 20, picking up outside Great American Cookies, first come, first served. Rides do not run in bad weather. Mondays are Santa Paws nights for family pets, and the Living Christmas Card Carolers stroll the center on many of the same evenings."
+],
+"tip": "Reserve a Santa time online, then line up early for a weekend carriage ride outside Great American Cookies.",
+"host": [
+"The Shops at Highland Village",
+"https://vipholidayphotos.com/mall/H-HIGH"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Santa Photos and Free Carriage Rides at The Shops at Highland Village",
+"ty": "santa market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1701 Shoal Creek, Highland Village, TX 75077",
+"from": "/christmas-events/highland-village-tx"
+},
+{
+"slug": "christmas-at-the-cabin-at-llela-lewisville-tx",
+"raw_name": "Christmas at the Cabin at LLELA",
+"town": "Lewisville",
+"tag": "Christmas crafts",
+"venue": "Lewisville Lake Environmental Learning Area (LLELA)",
+"street": "201 E Jones St",
+"loc": "Lewisville",
+"zip": "75057",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 2 pm",
+"cost": "Free with paid park entry of $5 per vehicle",
+"free": true,
+"ages": "All ages",
+"body": [
+"Christmas at the Cabin is a free holiday morning at the Lewisville Lake Environmental Learning Area on Saturday, December 12, 2026, from 10 am to 2 pm. LLELA decorates the historic Minor-Porter Log House, built in the 1870s, and a hayride carries families out to the homestead. No registration is needed.",
+"At the cabin, kids can dip candles, make ornament crafts and listen to holiday music while the family sips warm cider. Mugs are limited to one per vehicle, and LLELA has compostable cups on hand for everyone else. The event itself is free, but the regular LLELA entry fee of $5 per vehicle applies at the gate."
+],
+"tip": "Arrive early in the 10 am to 2 pm window for the hayride, and plan on the $5 vehicle entry at the gate.",
+"host": [
+"Lewisville Lake Environmental Learning Area (LLELA)",
+"https://www.llela.org/Home/Components/Calendar/Event/89904/3382"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Christmas at the Cabin at LLELA in Lewisville",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "201 E Jones St, Lewisville, TX 75057",
+"from": "/christmas-events/lewisville-tx"
+},
+{
+"slug": "a-night-before-christmas-by-do-portugal-circus-at-little-elm-park-tx",
+"raw_name": "A Night Before Christmas by Do Portugal Circus at Little Elm Park",
+"town": "Little Elm",
+"tag": "Holiday show",
+"venue": "Little Elm Park",
+"street": "701 W Eldorado Pkwy",
+"loc": "Little Elm",
+"zip": "75068",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-14",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-16",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+],
+[
+"2026-12-25",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Sunday, December 27, 2026 (24 showtimes; opening night Friday, December 11, at 7:30 pm; Saturday, December 12, shows at 2, 5 and 8 pm; see the circus ticket page for every time)",
+"cost": "Tickets $15 to $50",
+"free": false,
+"ages": "All ages",
+"body": [
+"Do Portugal Circus brings its holiday show, A Night Before Christmas, to Little Elm Park from December 11 to December 27, 2026. The circus lists 24 showtimes, starting Friday, December 11, at 7:30 pm, with three shows on Saturday, December 12, at 2, 5 and 8 pm. Discover Little Elm, the town&rsquo;s tourism site, lists the show on its events calendar.",
+"The town&rsquo;s listing describes aerial performances, acrobatics, high-wire acts and dancers under the big top, with dazzling stage lights and plenty of holiday wonder. Tickets are sold on the circus website, which lists prices from $15 to $50. Discover Little Elm shows a narrower $15 to $35 range, so the circus ticket page is the one to trust."
+],
+"tip": "Opening night is at 7:30 pm and Saturday, December 12, has shows at 2, 5 and 8 pm, so pick an earlier show for younger kids.",
+"host": [
+"Do Portugal Circus",
+"https://www.doportugalcircususa.com/event-details/little-elm-tx-december-11th-to-december-27th-2026-12-11-19-30"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "A Night Before Christmas by Do Portugal Circus at Little Elm Park",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "701 W Eldorado Pkwy, Little Elm, TX 75068",
+"from": "/christmas-events/little-elm-tx"
+},
+{
+"slug": "grinchmas-at-the-cove-little-elm-tx",
+"raw_name": "Grinchmas at The Cove",
+"town": "Little Elm",
+"tag": "Holiday event",
+"venue": "The Cove at The Lakefront",
+"street": "417 Lakefront Dr",
+"loc": "Little Elm",
+"zip": "75068",
+"d": [
+[
+"2026-12-13",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 1 to 4 pm",
+"cost": "Admission ticket sold at the door",
+"free": false,
+"ages": "All ages",
+"body": [
+"Admission comes with a regular day pass, so children can go from the holiday activities straight to the water attractions.",
+"Grinchmas is Sunday, December 13, 2026 from 1:00 to 4:00 pm at 417 Lakefront Dr. Tickets are sold at the door, and the event page does not list a price."
+],
+"tip": "Bring swimsuits and towels so kids can use the day pass that comes with admission. Tickets for this one are sold only at the door, so call The Cove at 214-618-2047 if you want to know the price before you arrive.",
+"host": [
+"The Cove at The Lakefront",
+"https://www.thecoveatthelakefront.com/events/grinchmas-at-the-cove-2/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Grinchmas at The Cove in Little Elm",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "417 Lakefront Dr, Little Elm, TX 75068",
+"from": "/christmas-events/little-elm-tx"
+}
+],
+"/texas-events/frisco-mckinney/best-christmas-activities": [
+{
+"slug": "kringles-corner-free-holiday-crafts-at-watters-creek-village-allen-tx",
+"raw_name": "Kringle's Corner Free Holiday Crafts at Watters Creek Village",
+"town": "Allen",
+"tag": "Christmas crafts",
+"venue": "Blue House Too Art Space and Gallery, Watters Creek Village",
+"street": "980 Watters Creek Blvd",
+"loc": "Allen",
+"zip": "75013",
+"d": [
+[
+"2026-12-01",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-02",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-03",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-04",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-08",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-09",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-10",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-11",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-15",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-16",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-17",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-18",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-22",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-23",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-24",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 24, 2026 (15 dates) (Tuesdays through Fridays, December 1 to December 24, 11 am to 2 pm)",
+"cost": "Free",
+"free": true,
+"ages": "Kids",
+"body": [
+"Kringle&rsquo;s Corner offers free holiday crafts at the Blue House Too Art Space and Gallery in Watters Creek Village, 980 Watters Creek Blvd. in Allen, TX. It runs every Tuesday through Friday in December until Dec 24, so the first session falls on Tuesday, Dec 1, 2026.",
+"The Watters Creek Village event page lists the crafts as free but does not give daily hours, a supply list or an age range. Since there is no set start time, families can stop by on a weekday during the gallery&rsquo;s open hours and ask staff what is being made that day. Weekdays only means a Saturday trip will not work, so plan around school schedules and the Dec 24 end date."
+],
+"tip": "Pair a weekday craft with a walk around the Village Green; the 11 am start works well before lunch and naps.",
+"host": [
+"Watters Creek Village",
+"https://watterscreekvillage.com/event/35344-kringles-corner"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Kringle&rsquo;s Corner Free Holiday Crafts at Watters Creek Village in Allen",
+"ty": "crafts history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "980 Watters Creek Blvd, Allen, TX 75013",
+"from": "/christmas-events/allen-tx"
+},
+{
+"slug": "letters-to-santa-allen-tx",
+"raw_name": "Letters to Santa",
+"town": "Allen",
+"tag": "Holiday event",
+"venue": "Joe Farmer Recreation Center and two other city drop-off sites",
+"street": "1201 E Bethany Dr",
+"loc": "Allen",
+"zip": "75002",
+"d": [
+[
+"2026-11-28",
+"",
+"",
+"2026-12-12"
+]
+],
+"when": "Saturday, November 28, 2026 to Saturday, December 12, 2026 (Letters are accepted from Saturday, November 28 through Saturday, December 12. The page does not list drop-off hours.)",
+"cost": "Free",
+"free": true,
+"ages": "Young children (0 to 5) and youth (6 to 12)",
+"body": [
+"Allen&rsquo;s Letters to Santa runs Saturday, Nov 28 through Saturday, Dec 12, 2026, and it is free. Kids can drop a letter at the Joe Farmer Recreation Center, the Stephen G. Terrell Recreation Center or the Don Rodenbaugh Aquatics Center, or write one on the city&rsquo;s online form. The city lists 1201 E Bethany Dr as the address.",
+"The city&rsquo;s note says to keep an eye on your mailbox for a special response, so include a return address on the letter. The listing does not state a mailing deadline or hours for the drop-off sites, so check lifeinallen.org or call the recreation center before a special trip."
+],
+"tip": "Have your child print a full name and mailing address clearly, since Santa&rsquo;s answer arrives by mail. Drop the letter off well before the December 12 cutoff if you want the reply to land before Christmas.",
+"host": [
+"Allen Parks and Recreation",
+"https://events.allentx.gov/allentx/260198096"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Letters to Santa in Allen",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1201 E Bethany Dr, Allen, TX 75002",
+"from": "/christmas-events/allen-tx"
+},
+{
+"slug": "north-pole-at-joe-farmer-recreation-center-allen-tx",
+"raw_name": "North Pole at Joe Farmer Recreation Center",
+"town": "Allen",
+"tag": "Santa visit",
+"venue": "Joe Farmer Recreation Center",
+"street": "1201 E Bethany Dr",
+"loc": "Allen",
+"zip": "75002",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9:30 am to 2:30 pm",
+"cost": "Free to attend",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa opens his workshop at Joe Farmer Recreation Center, 1201 East Bethany Drive, on Saturday, December 12, 2026, from 9:30 am to 2:30 pm. Allen Parks and Recreation lists attendance as free for all ages and asks families to register on ActiveNet with activity code 40685, according to the Allen Community Calendar.",
+"Children can shop for gifts at Santa&rsquo;s toy shop, make holiday crafts and have breakfast with Santa, and each family gets a free photo. Free breakfast is served to the first 100 participants, so the start of the morning is the time to come for breakfast with Santa. Gifts in the toy shop are for sale."
+],
+"tip": "Arrive at 9:30 am if you want the free breakfast, since it goes to the first 100 participants only.",
+"host": [
+"Allen Parks and Recreation",
+"https://anc.apm.activecommunities.com/allentxparks/activity/search/detail/36630?onlineSiteId=0&locale=en-US&from_original_cui=true"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "North Pole at Joe Farmer Recreation Center in Allen",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1201 E Bethany Dr, Allen, TX 75002",
+"from": "/christmas-events/allen-tx"
+},
+{
+"slug": "pet-santas-reindeer-at-allen-heritage-village-tx",
+"raw_name": "Pet Santa's Reindeer at Allen Heritage Village",
+"town": "Allen",
+"tag": "Christmas event",
+"venue": "Allen Heritage Village Barn",
+"street": "450 St Mary Dr",
+"loc": "Allen",
+"zip": "75002",
+"d": [
+[
+"2026-12-17",
+"",
+"",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 5 to 8 pm",
+"cost": "Free to attend",
+"free": true,
+"ages": "All ages; children may pet the reindeer",
+"body": [
+"Live reindeer visit the Allen Heritage Village Barn at 450 St. Mary Drive on Thursday, December 17, 2026, from 5 to 8 pm. Allen Parks and Recreation invites children to see and pet some of Santa&rsquo;s reindeer before they take flight on Christmas Eve, and the Allen Community Calendar lists the event as free for all ages.",
+"Allen Heritage Village is the city&rsquo;s collection of historic buildings near downtown, and the barn is where the reindeer stay for the evening. There is no ticket or sign up listed, so families can come any time in the three hour window. Bundle up, since the visit is outdoors on a December evening."
+],
+"tip": "Bring hand wipes for after the petting, and warm layers for an evening outdoors.",
+"host": [
+"Allen Parks and Recreation",
+"https://events.allentx.gov/allentx/260199363"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Pet Santa&rsquo;s Reindeer at Allen Heritage Village",
+"ty": "santa history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "450 St Mary Dr, Allen, TX 75002",
+"from": "/christmas-events/allen-tx"
+},
+{
+"slug": "pictures-with-the-reinsteer-under-the-allen-holiday-lights-tx",
+"raw_name": "Pictures with the Reinsteer under the Allen Holiday Lights",
+"town": "Allen",
+"tag": "Christmas event",
+"venue": "Allen Parks and Recreation, Holiday lights alcove, downtown Allen",
+"street": "Allen",
+"loc": "Allen",
+"zip": "75002",
+"d": [
+[
+"2026-12-15",
+"",
+"",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 6 to 8 pm",
+"cost": "Free, no registration needed",
+"free": true,
+"ages": "Families with kids of every age",
+"body": [
+"On Tuesday, December 15, 2026, from 6 to 8 pm, families can take pictures with a live longhorn steer, the reinsteer, in downtown Allen among thousands of sparkling holiday lights. The Allen Community Calendar lists it as free for all ages with no registration needed, and the city says this is the only night to meet the reinsteer this season.",
+"The city&rsquo;s parks department says to park and walk the downtown streets decorated for the holidays, then find the alcove under the lights for photos. Bring your own camera or phone. Thanks to the Allen Community Development Corporation, downtown Allen stays aglow all season, so the walk itself is worth the trip."
+],
+"tip": "A longhorn is big up close; let shy toddlers watch from a few steps back before going in for the photo.",
+"host": [
+"Allen Parks and Recreation",
+"https://events.allentx.gov/allentx/260226737"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Pictures with the Reinsteer under the Allen Holiday Lights",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Allen, TX 75002",
+"from": "/christmas-events/allen-tx"
+},
+{
+"slug": "santa-is-here-daily-photos-with-santa-at-watters-creek-allen-tx",
+"raw_name": "Santa is Here: Daily Photos with Santa at Watters Creek",
+"town": "Allen",
+"tag": "Santa visit",
+"venue": "Watters Creek Village",
+"street": "970 Garden Park Dr",
+"loc": "Allen",
+"zip": "75013",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Saturday, November 21, 2026 to Thursday, December 24, 2026 (Photos with Santa are available daily from November 21 through December 24; hours by day vary and are listed on the appointment booking site)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Watters Creek Village lists Santa is Here as a daily photo visit with Santa from November 21 through December 24, 2026. The village events page describes it as a chance to visit and take a photo with Santa, and the village sits at 970 Garden Park Drive in Allen, Texas 75013.",
+"Hours change from day to day, and the village says the hours by day are posted on its appointment booking site rather than on the events page. The village also lists a separate Santa Cares event for sensory free photos from December 6 to 27. No price is printed on the Santa is Here listing, so confirm it when you book."
+],
+"tip": "Check the booking site for the hours on your day before you drive over, since they differ from day to day.",
+"host": [
+"Watters Creek",
+"https://watterscreekvillage.com/event/35341-santa-is-here"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa is Here: Daily Photos with Santa at Watters Creek in Allen",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "970 Garden Park Dr, Allen, TX 75013",
+"from": "/christmas-events/allen-tx"
+},
+{
+"slug": "santa-paws-at-the-allen-depot-tx",
+"raw_name": "Santa Paws at the Allen Depot",
+"town": "Allen",
+"tag": "Santa visit",
+"venue": "Allen Train Depot",
+"street": "100 E Main St",
+"loc": "Allen",
+"zip": "75002",
+"d": [
+[
+"2026-12-10",
+"",
+"",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 5:30 to 7:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Allen Parks and Recreation brings Santa to the historic Allen Train Depot at 100 East Main Street on Thursday, December 10, 2026, from 5:30 to 7:30 pm for Santa Paws. Families bring their leashed dogs and other four legged friends for a picture with Santa, and every registrant receives a printed photo, according to the city.",
+"Attendance is free, and the city asks families to register on ActiveNet so it knows who is coming. Hot chocolate is served for the humans along with milk and cookies. Donations are welcome, and all proceeds go to the Allen Animal Shelter. It is a sweet way for children to put the family pet in the holiday card."
+],
+"tip": "Register ahead so your printed photo is ready, and bring a towel in case the depot grounds are damp.",
+"host": [
+"Allen Parks and Recreation",
+"https://anc.apm.activecommunities.com/allentxparks/activity/search/detail/36054?onlineSiteId=0&locale=en-US&from_original_cui=true"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Paws at the Allen Depot",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "100 E Main St, Allen, TX 75002",
+"from": "/christmas-events/allen-tx"
+},
+{
+"slug": "sweaters-santa-and-skating-allen-tx",
+"raw_name": "Sweaters, Santa, & Skating",
+"town": "Allen",
+"tag": "Santa visit",
+"venue": "Allen Community Ice Rink",
+"street": "200 E Stacy Rd #1350",
+"loc": "Allen",
+"zip": "75002",
+"d": [
+[
+"2026-12-19",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 1 to 4 pm",
+"cost": "$7 admission, $3 skate rental (rental free with a non-perishable food donation)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Along with open skating there are games and prizes, and Santa stops by with his elves.",
+"It takes place Saturday, December 19, 2026, from 1:00 to 4:00 p.m. at 200 E Stacy Rd #1350. Admission is $7 for everyone and skate rental is $3, or free if you bring a non-perishable food item to donate. No registration is needed."
+],
+"tip": "Pack one canned or boxed food item per skater and the $3 rental fee is waived. The city lists the $7 admission as applying to everyone, so budget for parents as well as kids.",
+"host": [
+"Allen Parks and Recreation",
+"https://events.allentx.gov/allentx/260198058"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Sweaters, Santa, &amp; Skating in Allen",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "200 E Stacy Rd #1350, Allen, TX 75002",
+"from": "/christmas-events/allen-tx"
+},
+{
+"slug": "the-magic-of-christmas-by-the-allen-philharmonic-at-first-united-methodist-tx",
+"raw_name": "The Magic of Christmas by the Allen Philharmonic at First United Methodist Church of Allen",
+"town": "Allen",
+"tag": "Holiday show",
+"venue": "First United Methodist Church of Allen",
+"street": "601 S Greenville Ave",
+"loc": "Allen",
+"zip": "75002",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 18, 2026, 7 to 8:30 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Allen Philharmonic Orchestra and Symphony Chorus perform The Magic of Christmas on Friday, December 18, 2026, from 7 to 8:30 pm at First United Methodist Church of Allen. The Visit Allen calendar describes it as a holiday concert for the whole family, and the Eventbrite listing marks it as all ages.",
+"The first half is traditional Christmas music, with choral pieces, music from Tchaikovsky&rsquo;s Nutcracker and Leroy Anderson&rsquo;s Sleigh Ride. After the intermission the second half turns playful with holiday hits and favorites. Neither the Visit Allen page nor the Eventbrite page prints a ticket price, so check the ticket page before you go."
+],
+"tip": "Tickets are sold through Eventbrite, so book ahead and plan for a two part concert with an intermission.",
+"host": [
+"Allen Philharmonic Orchestra and Symphony Chorus",
+"https://www.eventbrite.com/e/the-magic-of-christmas-tickets-2003993460386"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Magic of Christmas by the Allen Philharmonic at First United Methodist Church of Allen",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "601 S Greenville Ave, Allen, TX 75002",
+"from": "/christmas-events/allen-tx"
+},
+{
+"slug": "letters-to-santa-movie-night-and-graham-cracker-houses-at-the-anna-community-tx",
+"raw_name": "Letters to Santa Movie Night and Graham Cracker Houses at the Anna Community Library",
+"town": "Anna",
+"tag": "Christmas crafts",
+"venue": "Anna Community Library, Multipurpose Room",
+"street": "111 W 5th St",
+"loc": "Anna",
+"zip": "75409",
+"d": [
+[
+"2026-12-10",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"14:30",
+"16:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 6 to 8 pm; Friday, December 11, 2026, 2:30 to 4 pm (Thursday, December 10, 6 to 8 pm: Letters to Santa and Movie Night. Friday, December 11, 2:30 to 4 pm: Graham Cracker House Construction, while supplies last.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Two of the 12 Days of Anna happen in the Multipurpose Room of the Anna Community Library, and the city lists both as free for all ages. On Thursday, December 10, 2026, from 6 to 8 pm, Letters to Santa and Movie Night pairs a holiday movie with letter writing supplies and a special mailbox for Santa.",
+"On Friday, December 11, from 2:30 to 4 pm, kids build a gingerbread style house out of graham crackers and decorations. The city&rsquo;s page says it does not have to be pretty to be fun, and supplies are limited, so it helps to come early. The library sits on West 5th Street, two blocks from Municipal Plaza."
+],
+"tip": "The city posts a Santa letter template on its 12 Days of Anna page, so kids can start their letter at home.",
+"host": [
+"City of Anna",
+"https://www.annatexas.gov/1334/12-Days-of-Anna"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Letters to Santa Movie Night and Graham Cracker Houses at the Anna Community Library",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "111 W 5th St, Anna, TX 75409",
+"from": "/christmas-events/anna-tx"
+},
+{
+"slug": "christmas-at-old-celina-park-tx",
+"raw_name": "Christmas at Old Celina Park",
+"town": "Celina",
+"tag": "Santa visit",
+"venue": "Old Celina Park",
+"street": "12670 FM 423",
+"loc": "Celina",
+"zip": "75009",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4:30 to 8:30 pm (Doors open at 4:30 pm, the candlelight service runs from 5 to 5:45 pm and the festival runs from 6 to 8:30 pm.)",
+"cost": "Free (food trucks extra)",
+"free": true,
+"ages": "All ages",
+"body": [
+"Portrait Church hosts Christmas at Old Celina Park on Saturday, December 12, 2026, at the city park on FM 423. Doors open at 4:30 pm, a candlelight Christmas service with live worship runs from 5 to 5:45 pm, and the festival follows from 6 to 8:30 pm. The church lists the event as free and open to everyone in the community.",
+"The festival side is built for kids: a snow hill for snow tubing, a petting zoo, bounce houses, face painting, a balloon artist and Santa photo spots. Families can also walk through Journey to Bethlehem. Food trucks sell dinner. The church says to park in the north lot, that there is no shuttle and that canopies are not allowed."
+],
+"tip": "Bring folding chairs or a blanket, since canopies are not allowed, and park in the north lot as the church asks.",
+"host": [
+"Portrait Church",
+"https://weareportrait.church/christmas-at-old-celina-park"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas at Old Celina Park",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "12670 FM 423, Celina, TX 75009",
+"from": "/christmas-events/celina-tx"
+},
+{
+"slug": "del-webb-lights-at-legacy-hills-celina-tx",
+"raw_name": "Del Webb Lights at Legacy Hills",
+"town": "Celina",
+"tag": "Christmas lights",
+"venue": "Del Webb at Legacy Hills",
+"street": "1341 Garbo Ct",
+"loc": "Celina",
+"zip": "75009",
+"d": [
+[
+"2026-12-01",
+"17:30",
+"21:30",
+"2026-12-31"
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 31, 2026, 5:30 to 9:30 pm (Nightly from 5:30 to 9:30 pm, December 1 to 31.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"No tickets or reservations are needed.",
+"Del Webb employees built the show, which turns nine decorated models into a display of nearly 40,000 lights timed to holiday classics. Guests can tune their car radios to 88.7 FM and watch the lights move with the music while cruising the neighborhood, or stroll through the community and listen along. The announcement says it suits families, grandparents with grandkids and anyone in North Texas looking for a night out, and calls it a screen-free tradition for the whole car."
+],
+"tip": "Tune the car radio to 88.7 FM before you reach Garbo Court so the music lines up with the lights.",
+"host": [
+"Del Webb",
+"https://www.gangwayadvertising.com/client-news/del-webb-lights-at-legacy-hills-brings-a-free-drive-through-holiday-light-show-to-celina"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Del Webb Lights at Legacy Hills in Celina",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1341 Garbo Ct, Celina, TX 75009",
+"from": "/christmas-events/celina-tx"
+},
+{
+"slug": "jingle-bell-breakfast-at-the-ralph-odell-senior-center-celina-tx",
+"raw_name": "Jingle Bell Breakfast at the Ralph O'Dell Senior Center",
+"town": "Celina",
+"tag": "Breakfast with Santa",
+"venue": "Ralph O'Dell Senior Center",
+"street": "410 E Main St",
+"loc": "Celina",
+"zip": "75009",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 to 11 am (Registration is open online through December 11 at 11:59 pm (activity code 3381).)",
+"cost": "$20 for a family of up to 4, $5 each additional person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Celina Parks and Recreation serves its Jingle Bell Breakfast on Saturday, December 12, 2026, from 9 to 11 am at the Ralph O&rsquo;Dell Senior Center on East Main Street. The city&rsquo;s registration page lists $20 for a family of up to four people and $5 for each additional person. Families register online through December 11.",
+"The morning combines a holiday breakfast with Christmas crafts and an indoor snowball fight, so kids can stay busy after they eat. The program is listed under activity code 3381 in the city&rsquo;s online catalog. Celina Parks and Recreation takes questions at 972-382-7730. Because it is indoors, it works on a cold or rainy December morning."
+],
+"tip": "Register before the December 11 deadline, and stay in Celina for Christmas at Old Celina Park that evening.",
+"host": [
+"Celina Parks and Recreation",
+"https://secure.rec1.com/TX/celina-tx/catalog/index/87074cd8a7f58c8c832b24d5ac797cee?filter=c2VhcmNoPSZjYXRlZ29yeSU1QjQxMjgzJTVEPTE="
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Jingle Bell Breakfast at the Ralph O&rsquo;Dell Senior Center in Celina",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "410 E Main St, Celina, TX 75009",
+"from": "/christmas-events/celina-tx"
+},
+{
+"slug": "mickey-and-minnie-christmas-brunch-at-the-wick-celina-tx",
+"raw_name": "Mickey and Minnie Christmas Brunch at The Wick",
+"town": "Celina",
+"tag": "Christmas event",
+"venue": "The Wick",
+"street": "107 S Colorado St",
+"loc": "Celina",
+"zip": "75009",
+"d": [
+[
+"2026-12-12",
+"08:00",
+"09:30",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"15:30",
+""
+],
+[
+"2026-12-19",
+"08:00",
+"09:30",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"15:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8 to 9:30 am, 2 to 3:30 pm; Saturday, December 19, 2026, 8 to 9:30 am, 2 to 3:30 pm (There are four seatings: 8 am and 2 pm on Saturday, December 12 and on Saturday, December 19. The 2 pm seating lists doors at 1:45 pm.)",
+"cost": "Tickets from $42.42 on the host&rsquo;s Eventbrite page (fees included)",
+"free": false,
+"ages": "Families; guests under 18 come with a parent or guardian",
+"body": [
+"The Wick, a bakery and restaurant at 107 S Colorado St in downtown Celina, hosts Brunch with Mickey and Minnie on December 12 and December 19, 2026. The Wick lists photo ops, a meet and greet with Mickey and Minnie, games, dancing and brunch, with seatings at 8 am and 2 pm on both Saturdays.",
+"Tickets are sold on the host&rsquo;s Eventbrite pages, where the event is listed as lasting one hour and thirty minutes with free parking. The page lists tickets starting at $42.42 and says refunds are available up to 14 days before the event. The Wick says these brunches sell out every year, and one seating showed few tickets left."
+],
+"tip": "Choose the 2 pm seating if you want a slower morning, and book early because The Wick says these brunches sell out every year.",
+"host": [
+"The Wick",
+"https://www.eventbrite.com/e/mickey-minnie-christmas-brunch-tickets-2003573310707"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Mickey and Minnie Christmas Brunch at The Wick in Celina",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "107 S Colorado St, Celina, TX 75009",
+"from": "/christmas-events/celina-tx"
+},
+{
+"slug": "photos-with-reinsteer-and-santa-on-the-downtown-square-celina-tx",
+"raw_name": "Photos with Reinsteer and Santa on the Downtown Square",
+"town": "Celina",
+"tag": "Santa visit",
+"venue": "Celina's Downtown Square",
+"street": "142 N Ohio St",
+"loc": "Celina",
+"zip": "75009",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 2 pm; Saturday, December 19, 2026, 11 am to 1 pm (Photos with Reinsteer are on Saturday, December 12 from 11 am to 2 pm. Photos with Santa are on Saturday, December 19 from 11 am to 1 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The City of Celina lists two Saturday photo stops on the Downtown Square in December 2026. Photos with Reinsteer run from 11 am to 2 pm on December 12, and Photos with Santa run from 11 am to 1 pm on December 19. Both sit on the city&rsquo;s events calendar next to its Countdown to Christmas series, which runs from December 1 to 24.",
+"The city&rsquo;s calendar names the Downtown Square as the location for both days and does not print a price, so check the city&rsquo;s social pages before you go. The listings give no further description, which means there is no word yet on lines or photo packages. Christmas on the Square on December 2 is a separate event with its own listing."
+],
+"tip": "Pick one Saturday or do both, since the two photo stops fall a week apart and the Santa stop is two hours shorter than the Reinsteer stop.",
+"host": [
+"City of Celina",
+"https://www.celina-tx.gov/Calendar.aspx?EID=1500"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Reinsteer and Santa on the Downtown Square in Celina",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "142 N Ohio St, Celina, TX 75009",
+"from": "/christmas-events/celina-tx"
+},
+{
+"slug": "christmas-in-the-square-at-frisco-square-tx",
+"raw_name": "Christmas in the Square at Frisco Square",
+"town": "Frisco",
+"tag": "Christmas lights",
+"venue": "Frisco Square",
+"street": "8874 Coleman Blvd",
+"loc": "Frisco",
+"zip": "75034",
+"d": [
+[
+"2026-11-20",
+"18:00",
+"22:00",
+"2027-01-04"
+]
+],
+"when": "Friday, November 20, 2026 to Monday, January 4, 2027, 6 to 10 pm (The lights and music run daily from 6 to 10 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Christmas in the Square returns to Frisco Square for its 21st year, running daily from 6 to 10 pm from November 20, 2026, through January 4, 2027. The Frisco Square Property Owners Association presents it with the City of Frisco and calls it the largest choreographed holiday lights and music show in North Texas. The show is free.",
+"More than 180,000 lights and 200 dancing snowflakes move to 10 songs this year, choreographed by Frisco&rsquo;s Jeff Trykoski of Illumimax. Families can walk the square and hear the music through speakers, or stay in the car and tune the radio to 107.3 FM. Frisco Square says the show draws more than 125,000 visitors each season."
+],
+"tip": "Come on a weeknight and tune your car radio to 107.3 FM if little ones are tired, so you can watch the show from the car.",
+"host": [
+"Frisco Square Property Owners Association with the City of Frisco",
+"https://www.friscosquare.com/"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Christmas in the Square at Frisco Square",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "8874 Coleman Blvd, Frisco, TX 75034",
+"from": "/christmas-events/frisco-tx"
+},
+{
+"slug": "cowboys-christmas-extravaganza-at-the-star-frisco-tx",
+"raw_name": "Cowboys Christmas Extravaganza at The Star",
+"town": "Frisco",
+"tag": "Christmas lights",
+"venue": "Tostitos Championship Plaza at The Star (Ford Center at The Star)",
+"street": "9 Cowboys Way",
+"loc": "Frisco",
+"zip": "75034",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"18:20",
+""
+],
+[
+"2026-11-28",
+"18:00",
+"18:20",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"18:20",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"18:20",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"18:20",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"18:20",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"18:20",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"18:20",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Saturday, December 19, 2026 (8 dates) (Every Friday and Saturday at 6 pm through December 19; a 20-minute show. Canceled in bad weather.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Dallas Cowboys host the 10th annual Cowboys Christmas Extravaganza powered by Reliant at The Star in Frisco every Friday and Saturday at 6 pm through December 19, 2026. The 20-minute show on Tostitos Championship Plaza opens with the Dallas Cowboys Cheerleaders, then a Cowboys legend lights The Star&rsquo;s 67-foot LED Christmas tree.",
+"The lineup lists 66 game day performers, including Rhythm and Blue, the Cowboys Rookie Squad and Rowdy, plus a special appearance by Santa Claus, with the tree&rsquo;s lights synced to original Christmas music and pyro. Visit Frisco&rsquo;s official listing says the show is free and open to the public with free parking on site. Bad weather cancels the show."
+],
+"tip": "Check The Star&rsquo;s Instagram before you leave home on a rainy evening, since the show is canceled in bad weather.",
+"host": [
+"Dallas Cowboys at The Star District",
+"https://thestardistrict.com/christmas/"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Cowboys Christmas Extravaganza at The Star in Frisco",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "9 Cowboys Way, Frisco, TX 75034",
+"from": "/christmas-events/frisco-tx"
+},
+{
+"slug": "santa-at-the-star-frisco-tx",
+"raw_name": "Santa at The Star",
+"town": "Frisco",
+"tag": "Santa visit",
+"venue": "Santa's Cottage at The Star, between Cards in a Box and Dee Lincoln Prime",
+"street": "Suite 310",
+"loc": "Frisco",
+"zip": "75034",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 20, 2026 to Thursday, December 24, 2026 (Book a time slot online.)",
+"cost": "Photo packages from $39, each with a printed 5x7 photo",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa sets up in a Dallas Cowboys themed cottage at The Star in Frisco from November 20 through December 24, 2026. Families book a time online, then take a photo with Santa inside the cottage, which sits at 3625 The Star Boulevard, Suite 310, between Cards in a Box and Dee Lincoln Prime.",
+"Photo packages start at $39, and every package includes a printed 5x7 photo. The Star District offers $5 off for appointments booked before December 6 with the code STAR5. Parking is free in the Blue and Silver garages on site, which also serve the Cowboys Christmas Extravaganza on Friday and Saturday evenings."
+],
+"tip": "Book a Friday or Saturday slot just before 6 pm and walk over to the Cowboys Christmas Extravaganza right after your photo.",
+"host": [
+"The Star District",
+"https://santaatthestarinfrisco.as.me/schedule.php"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Santa at The Star in Frisco",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Suite 310, Frisco, TX 75034",
+"from": "/christmas-events/frisco-tx"
+},
+{
+"slug": "saturyay-christmas-edition-at-kaleidoscope-park-frisco-tx",
+"raw_name": "SaturYay: Christmas Edition at Kaleidoscope Park",
+"town": "Frisco",
+"tag": "Santa visit",
+"venue": "Kaleidoscope Park, Performance Lawn",
+"street": "6635 Warren Pkwy",
+"loc": "Frisco",
+"zip": "75034",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 10 am to noon; Saturday, December 5, 2026, 10 am to noon; Saturday, December 12, 2026, 10 am to noon; Saturday, December 19, 2026, 10 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"SaturYay: Christmas Edition runs 10 a.m. to noon on Saturdays, Nov 28 through Dec 19, 2026, at Kaleidoscope Park, 6635 Warren Pkwy in Frisco. It is the park&rsquo;s holiday version of its weekly SaturYay program.",
+"The park lists train rides, letters to and photos with Santa, holiday arts and crafts, lawn games and more. For parking, the park points to its garage at 6605 Warren Parkway next to the playground, self-parking at 3011 Internet Blvd. and 3010 Gaylord Pkwy., and valet at Hall Park Hotel."
+],
+"tip": "Head to the train ride first, then join the Santa photo line while the crafts tables are still quiet.",
+"host": [
+"Kaleidoscope Park Foundation",
+"https://www.kaleidoscopepark.org/events/saturyay-holiday-edition/"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "SaturYay: Christmas Edition at Kaleidoscope Park in Frisco",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "6635 Warren Pkwy, Frisco, TX 75034",
+"from": "/christmas-events/frisco-tx"
+},
+{
+"slug": "holiday-craft-gingerbread-house-at-old-settlers-recreation-center-mckinney-tx",
+"raw_name": "Holiday Craft: Gingerbread House at Old Settler's Recreation Center",
+"town": "McKinney",
+"tag": "Christmas crafts",
+"venue": "Old Settler's Recreation Center",
+"street": "1201 E Louisiana St",
+"loc": "McKinney",
+"zip": "75069",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon (Register by December 5.)",
+"cost": "$20 residents, $28 non-residents",
+"free": false,
+"ages": "Families",
+"body": [
+"McKinney Parks and Recreation hosts a gingerbread house workshop at Old Settler&rsquo;s Recreation Center on Saturday, December 12, 2026, from 10 am to noon. The city&rsquo;s parks calendar invites families to get in the Christmas spirit by building and decorating a gingerbread house together during the two-hour session, which is listed under Parks and Recreation programs.",
+"The workshop costs $20 for McKinney residents and $28 for non-residents, and registration closes on December 5 through the city&rsquo;s online parks registration system. Old Settler&rsquo;s Recreation Center sits at 1201 East Louisiana Street, a short drive from the downtown square, where Santa on the Square visits take place on the same Saturday."
+],
+"tip": "Register before December 5, then head downtown after lunch for a Santa on the Square visit the same day.",
+"host": [
+"City of McKinney Parks and Recreation",
+"https://www.mckinneytexas.org/m/calendar/event/detail/36825"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Holiday Craft: Gingerbread House at Old Settler&rsquo;s Recreation Center in McKinney",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1201 E Louisiana St, McKinney, TX 75069",
+"from": "/christmas-events/mckinney-tx"
+},
+{
+"slug": "farmersville-chamber-christmas-parade-tx",
+"raw_name": "Farmersville Chamber Christmas Parade",
+"town": "Farmersville",
+"tag": "Christmas parade",
+"venue": "Farmersville Chamber of Commerce, Downtown Farmersville",
+"street": "Farmersville",
+"loc": "Farmersville",
+"zip": "75442",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 8 pm (Parade line-up begins at 3:30 pm. The parade starts at Farmersville Parkway and S Washington Street and ends at N Hamilton Street.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Farmersville Chamber of Commerce hosts its downtown Christmas Parade on Saturday, December 12, 2026, from 6 to 8 pm. The chamber&rsquo;s event listing says the parade starts on Farmersville Parkway at S Washington Street and ends at N Hamilton Street, with several spots along the route for watching, including near the gazebo downtown.",
+"Parade entries line up at 3:30 pm, and the listing says there is no entry fee for floats and groups. A public parade is free to watch. The chamber&rsquo;s page says to enter at Farmersville Parkway and S Hamilton Street from Highway 78."
+],
+"tip": "Enter from Highway 78 at Farmersville Parkway and S Hamilton Street, and pick a viewing spot along the route before 6 pm.",
+"host": [
+"Farmersville Chamber of Commerce",
+"https://cca.farmersvillechamber.com/EvtListing.aspx?class=E&dbid2=txfarm&&evtid=5016728"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Farmersville Chamber Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Farmersville, TX 75442",
+"from": "/christmas-events/princeton-tx"
+},
+{
+"slug": "holiday-vendor-fair-at-cathys-critters-princeton-tx",
+"raw_name": "Holiday Vendor Fair at Cathy's Critters",
+"town": "Princeton",
+"tag": "Christmas market",
+"venue": "Cathy's Critters",
+"street": "7422 County Road 466",
+"loc": "Princeton",
+"zip": "75407",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 4 pm (The fair runs during regular Open Farm hours, and the farm closes in cold or rainy weather.)",
+"cost": "Open Farm admission: $16 ages 15 and up, $11 ages 3 to 14, free under 3",
+"free": false,
+"ages": "All ages",
+"body": [
+"Cathy&rsquo;s Critters, a family farm and animal park on County Road 466 in Princeton, holds a Holiday Vendor Fair on Saturday, December 12, 2026, from 10 am to 4 pm. The fair is included with regular Open Farm admission, which the farm lists at $16 for ages 15 and up, $11 for ages 3 to 14 and free for children 2 and under.",
+"Admission also covers the petting zoo, exotic animals, pony rides and the Outback Tour, so kids can shop for gifts and then feed the animals. Animal feed costs $3 a cup and parking is free. The farm asks adults to sign a waiver and says it closes in cold or rainy weather, so check its page that morning."
+],
+"tip": "Check the farm&rsquo;s site or social pages on the morning of December 12, since the farm closes in cold or rainy weather.",
+"host": [
+"Cathy&rsquo;s Critters",
+"https://www.cathyscritters.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Vendor Fair at Cathy&rsquo;s Critters in Princeton",
+"ty": "market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7422 County Road 466, Princeton, TX 75407",
+"from": "/christmas-events/princeton-tx"
+},
+{
+"slug": "christmas-makers-workshop-4-day-winter-camp-prosper-tx",
+"raw_name": "Christmas Makers Workshop: 4 Day Winter Camp",
+"town": "Prosper",
+"tag": "Holiday crafts",
+"venue": "Pinspiration Prosper",
+"street": "821 N Coleman St, Suite 150",
+"loc": "Prosper",
+"zip": "75078",
+"d": [
+[
+"2026-12-21",
+"09:00",
+"",
+"2026-12-24"
+]
+],
+"when": "Monday, December 21, 2026 to Thursday, December 24, 2026 (Daily, Monday through Thursday; one registration covers all four days), 9 am to 1 pm",
+"cost": "$280 for the 4-day camp",
+"free": false,
+"ages": "Ages 6 and up",
+"body": [
+"Campers make holiday decor, handmade gifts and other Christmas projects, trying different materials and techniques, and they take everything home.",
+"Camp meets December 21 to 24, 2026, from 9:00 am to 1:00 pm each day, for ages 6 and up. The regular price is $280 for all four days, and registrations are non-refundable and non-transferable. The booking page showed bookings as closed when we checked, so contact the studio at 469-919-1330 about openings."
+],
+"tip": "The last session ends at 1:00 pm on Christmas Eve, so make sure pickup fits your family&rsquo;s plans that day. Spots cannot be refunded or handed to another child, so be sure of all four mornings before you commit.",
+"host": [
+"Pinspiration Prosper",
+"https://prosper.pinspiration.com/events/christmas-makers-workshop-4-day-winter-camp/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Makers Workshop: 4 Day Winter Camp in Prosper",
+"ty": "crafts market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "821 N Coleman St, Suite 150, Prosper, TX 75078",
+"from": "/christmas-events/prosper-tx"
+},
+{
+"slug": "nutcracker-holiday-workshop-at-a-joyful-mess-art-studio-prosper-tx",
+"raw_name": "Nutcracker Holiday Workshop at A Joyful Mess Art Studio",
+"town": "Prosper",
+"tag": "Christmas crafts",
+"venue": "A Joyful Mess Art Studio",
+"street": "108 W Broadway St",
+"loc": "Prosper",
+"zip": "75078",
+"d": [
+[
+"2026-12-07",
+"18:00",
+"19:30",
+""
+],
+[
+"2026-12-16",
+"18:00",
+"19:30",
+""
+]
+],
+"when": "Monday, December 7, 2026, 6 to 7:30 pm; Wednesday, December 16, 2026, 6 to 7:30 pm (Two sessions: Monday, December 7, or Wednesday, December 16, 6 to 7:30 pm. Pick one.)",
+"cost": "$45 per child",
+"free": false,
+"ages": "Ages 6 to 14",
+"body": [
+"A Joyful Mess Art Studio in downtown Prosper runs its Nutcracker Holiday Workshops on two evenings in December 2026: Monday, December 7, or Wednesday, December 16, from 6 to 7:30 pm. Each child paints a nutcracker, adds embellishments and makes it their very own to take home, and families choose one of the two sessions.",
+"The workshop costs $45 per child, and the studio&rsquo;s booking system lists it for ages 6 to 14. The studio says this is the seventh year of nutcracker making at A Joyful Mess and that the workshop sells out fast, so book early. Sessions take place at the Prosper studio at 108 West Broadway Street."
+],
+"tip": "Book soon, since the studio says the nutcracker workshop sells out fast every year.",
+"host": [
+"A Joyful Mess Art Studio",
+"https://www.hisawyer.com/a-joyful-mess-art-studio/schedules?schedule_id=all&activity_name%5B%5D=Nutcracker+Holiday+Workshops+December+7+or+December+16+at+6-7%3A30pm&ageGradeFilterTab=age_ranges%5B%5D"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Nutcracker Holiday Workshop at A Joyful Mess Art Studio in Prosper",
+"ty": "show crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "108 W Broadway St, Prosper, TX 75078",
+"from": "/christmas-events/prosper-tx"
+}
+],
+"/texas-events/mid-cities/best-christmas-activities": [
+{
+"slug": "art-ballet-academy-presents-the-nutcracker-mansfield-tx",
+"raw_name": "Art Ballet Academy Presents The Nutcracker",
+"town": "Mansfield",
+"tag": "Holiday show",
+"venue": "Dr. Jim Vaszauskas Center for the Performing Arts",
+"street": "1110 W Debbie Ln",
+"loc": "Mansfield",
+"zip": "76063",
+"d": [
+[
+"2026-12-19",
+"14:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 2 to 8 pm",
+"cost": "Ticketed, see event page",
+"free": false,
+"ages": "Family",
+"body": [
+"and 6 p.m. at the Dr. Jim Vaszauskas Center for the Performing Arts. The Hometown Holidays calendar describes a festive trip to the land of the Sugarplum Fairy, with waltzing snowflakes and enchanted toys.",
+"The production features Tchaikovsky&rsquo;s score, dazzling costumes, a giant growing Christmas tree and falling snow, which tend to captivate younger audience members. The afternoon show is the easier choice for small children, while the evening show may suit older kids. Tickets are sold through the link on the calendar page, and the page does not list prices. Plan to arrive early, since seating is limited by the size of the theater, and consider a nearby stop at Mansfield&rsquo;s decorated downtown before or after the show."
+],
+"tip": "Buy tickets through the calendar link. The 2 p.m. show suits younger children.",
+"host": [
+"Art Ballet Academy (listed by Hometown Holidays)",
+"https://www.mansfieldhometownholidays.com/events/art-ballet-academy-presents-the-nutcracker"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Art Ballet Academy Presents The Nutcracker in Mansfield",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1110 W Debbie Ln, Mansfield, TX 76063",
+"from": "/christmas-events/arlington-tx"
+},
+{
+"slug": "elf-jr-the-musical-mansfield-tx",
+"raw_name": "Elf Jr. The Musical",
+"town": "Mansfield",
+"tag": "Holiday show",
+"venue": "MPM Studio Theater",
+"street": "1802 Mansfield Webb Rd Bldg. 300",
+"loc": "Mansfield",
+"zip": "76063",
+"d": [
+[
+"2026-12-04",
+"19:30",
+"20:45",
+""
+],
+[
+"2026-12-05",
+"19:30",
+"20:30",
+""
+],
+[
+"2026-12-06",
+"14:30",
+"16:00",
+""
+],
+[
+"2026-12-11",
+"19:30",
+"20:30",
+""
+],
+[
+"2026-12-12",
+"19:30",
+"20:30",
+""
+],
+[
+"2026-12-13",
+"14:30",
+"16:00",
+""
+]
+],
+"when": "Fri December 4 (7:30 to 8:45 pm), Sat December 5 (7:30 to 8:30 pm), Sun December 6 (2:30 to 4 pm), Fri December 11 (7:30 to 8:30 pm), Sat December 12 (7:30 to 8:30 pm) and Sun December 13 (2:30 to 4 pm), 2026",
+"cost": "Opening night $15 plus tax and fee",
+"free": false,
+"ages": "All ages",
+"body": [
+"MPM Studio Theater stages Elf Jr. The Musical at its Mansfield theater, 1802 Mansfield Webb Rd, Bldg. 300. The Friday, December 4, 2026 performance runs 7:30 to 8:45 p.m. on the theater&rsquo;s own ticket page, while the Hometown Holidays listing shows 7:00 to 9:00 p.m., so check the ticket page before you go. The show follows Buddy, a human raised by elves at the North Pole, who travels to New York City to find his father.",
+"The run has six performances: Dec. 4, 5, 11 and 12 at 7:30 p.m., and Dec. 6 and 13 at 2:30 p.m. Tickets are sold through the theater&rsquo;s website. The theater&rsquo;s opening night page lists tickets at $15.00 plus sales tax and a ticket service fee. No age recommendation is listed."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"MPM Studio Theater (listed by Hometown Holidays)",
+"https://www.mansfieldhometownholidays.com/events/mpm-studio-theater-presents-elf-jr-the-musical"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Elf Jr. The Musical in Mansfield",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1802 Mansfield Webb Rd Bldg. 300, Mansfield, TX 76063",
+"from": "/christmas-events/arlington-tx"
+},
+{
+"slug": "grand-holiday-craft-fair-with-santa-photos-grand-prairie-tx",
+"raw_name": "Grand Holiday Craft Fair with Santa Photos",
+"town": "Grand Prairie",
+"tag": "Santa visit",
+"venue": "Grand Prairie City Hall",
+"street": "300 W Main St",
+"loc": "Grand Prairie",
+"zip": "75050",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"to 2 p.m. Shoppers can find one-of-a-kind gifts, enjoy free hot chocolate and capture a special holiday photo with Santa.",
+"For families, the draw is the free hot chocolate and the Santa photo, which turn a shopping trip into a kid-friendly outing. The event is part of Main Street Wonder, the city&rsquo;s month-long celebration in downtown Grand Prairie, and the fair is held indoors, so it works well on a cold or rainy day. Admission is free. Plan to browse early if you want the best selection from vendors, and note that the Santa photo is a good opportunity to get a keepsake without paying for a photo package."
+],
+"tip": "Indoors at City Hall. Arrive early for the best vendor selection.",
+"host": [
+"City of Grand Prairie",
+"https://www.gptx.org/Community-Calendar/Grand-Holiday-Craft-Fair2026"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Grand Holiday Craft Fair with Santa Photos in Grand Prairie",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "300 W Main St, Grand Prairie, TX 75050",
+"from": "/christmas-events/arlington-tx"
+},
+{
+"slug": "noon-years-eve-at-the-library-arlington-tx",
+"raw_name": "Noon Year's Eve at the Library",
+"town": "Arlington",
+"tag": "Holiday crafts",
+"venue": "Southeast Branch Library",
+"street": "900 SE Green Oaks Blvd",
+"loc": "Arlington",
+"zip": "76018",
+"d": [
+[
+"2026-12-31",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 11 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "Ages 0 to 8",
+"body": [
+"The concept is simple: when staying up late is too hard, celebrate at noon with library friends.",
+"There is music, a craft, and lots of room for young party guests to wave off 2026 and greet 2027 with a celebration. It takes place Thursday, December 31, 11 a.m. to noon, and is meant for early learners up to second and third graders. A parent or caregiver has to attend and is encouraged to take part. For questions, call the youth services line at 817-459-6900. Admission is free, and the Friends and Foundation of the Arlington Public Library supports the program."
+],
+"tip": "Parents or caregivers need to stay. Questions go to 817-459-6900.",
+"host": [
+"Arlington Public Library",
+"https://arlingtontx.libcal.com/event/17884447"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Noon Year&rsquo;s Eve at the Library in Arlington",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "900 SE Green Oaks Blvd, Arlington, TX 76018",
+"from": "/christmas-events/arlington-tx"
+},
+{
+"slug": "noon-years-eve-baby-rave-mansfield-tx",
+"raw_name": "Noon Year's Eve Baby Rave",
+"town": "Mansfield",
+"tag": "Holiday event",
+"venue": "Geyer Commons",
+"street": "605 E Broad St",
+"loc": "Mansfield",
+"zip": "76063",
+"d": [
+[
+"2026-12-31",
+"11:00",
+"13:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 11 am to 1 pm",
+"cost": "See event page",
+"free": false,
+"ages": "Babies, toddlers and families",
+"body": [
+"to 1 p.m. The calendar describes a countdown to 12 p.m. with sparkling juice boxes and disco bouncy balls.",
+"Families are invited to bring their tiny dancers and dance the morning away while celebrating the new year long before bedtime. The format is aimed at babies, toddlers and young children, so expect music and movement rather than a structured show. The event takes place at Geyer Commons on East Broad Street, close to downtown Mansfield. No admission price is listed on the calendar, so check the event page for details before you go. It is a fun, low-pressure way to include very young children in a New Year celebration during winter break."
+],
+"tip": "No price is listed, so check the event page. Great for babies and toddlers.",
+"host": [
+"Geyer Commons (listed by Hometown Holidays)",
+"https://www.mansfieldhometownholidays.com/events/noon-years-eve-baby-rave"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Noon Year&rsquo;s Eve Baby Rave in Mansfield",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "605 E Broad St, Mansfield, TX 76063",
+"from": "/christmas-events/arlington-tx"
+},
+{
+"slug": "santas-station-63-mansfield-tx",
+"raw_name": "Santa's Station 63",
+"town": "Mansfield",
+"tag": "Santa visit",
+"venue": "Fields at Station 63",
+"street": "500 Heritage Pkwy",
+"loc": "Mansfield",
+"zip": "76063",
+"d": [
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 6 to 9 pm",
+"cost": "$10 admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Hometown Holidays calendar lists free sleigh rides, Christmas inflatables, a Letters to Santa station, a Christmas coloring station, wiffle ball and kickball, a holiday vendor market and hot chocolate and coffee, with alcoholic options available for adults.",
+"Admission is $10, and the calendar asks guests to register through the link on the page. The mix of active play and quieter stations like coloring and letters makes it a flexible evening for children of different ages, and parents can browse the vendor market while kids play. Because the event takes place on an athletic complex, much of it is outdoors, so dress warmly. It is a good option for a Friday night after school lets out for winter break."
+],
+"tip": "Register ahead and dress for the outdoors. Admission is $10.",
+"host": [
+"Fields at Station 63 (listed by Hometown Holidays)",
+"https://www.mansfieldhometownholidays.com/events/santas-station-63"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa&rsquo;s Station 63 in Mansfield",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "500 Heritage Pkwy, Mansfield, TX 76063",
+"from": "/christmas-events/arlington-tx"
+},
+{
+"slug": "strummin-through-the-snow-grand-prairie-tx",
+"raw_name": "Strummin' Through the Snow",
+"town": "Grand Prairie",
+"tag": "Holiday show",
+"venue": "Grand Prairie City Hall",
+"street": "300 W Main St",
+"loc": "Grand Prairie",
+"zip": "75050",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 to 7:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Bring your holiday cheer and the library will provide the music, the snow and a Mobile Library full of fun, according to the city calendar.",
+"The concert runs from 6:30 to 7:30 p.m. on Friday, December 11, and all ages are welcome. The cost is free, and the library lists contact information for questions at 972-237-5700. The Mobile Library gives children a chance to explore books in a fun setting, which makes this event feel like a combination of a concert and a story hour. Check weather before you go, since part of the experience may be held outdoors, and arrive early for a good spot near the performers."
+],
+"tip": "Free, all ages. Call 972-237-5700 with questions.",
+"host": [
+"Grand Prairie Public Library",
+"https://www.gptx.org/Community-Calendar/Strummin-Through-the-Snow"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Strummin&rsquo; Through the Snow in Grand Prairie",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "300 W Main St, Grand Prairie, TX 75050",
+"from": "/christmas-events/arlington-tx"
+},
+{
+"slug": "winter-pajama-storytime-arlington-tx",
+"raw_name": "Winter Pajama Storytime",
+"town": "Arlington",
+"tag": "Holiday story time",
+"venue": "Southwest Branch Library",
+"street": "3311 SW Green Oaks Blvd",
+"loc": "Arlington",
+"zip": "76017",
+"d": [
+[
+"2026-12-14",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Monday, December 14, 2026, 6:30 to 7:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Ages 3 to 8",
+"body": [
+"Arlington Public Library asks kids to put on their coziest pajamas and head over to the Southwest Branch Library, where Mrs. Dawn leads a snug winter story hour. The night features tales, rhymes, songs and a craft, and then it is off to bed.",
+"It suits kids aged 3 to 8 and happens on Monday, December 14, 6:30 until 7:30 p.m. You do not need to register, but seats go first come, first served and room is limited, so arrive a little early. The evening hour helps families who miss morning storytimes on weekdays. The program is supported by the Friends and Foundation of the Arlington Public Library. Bringing pajamas and a beloved stuffed animal adds to the bedtime feel."
+],
+"tip": "Seats are first come, first served and limited. Come in pajamas.",
+"host": [
+"Arlington Public Library",
+"https://arlingtontx.libcal.com/event/17124760"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Pajama Storytime in Arlington",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3311 SW Green Oaks Blvd, Arlington, TX 76017",
+"from": "/christmas-events/arlington-tx"
+},
+{
+"slug": "holiday-lights-in-the-park-coppell-tx",
+"raw_name": "Holiday Lights in the Park",
+"town": "Coppell",
+"tag": "Park lights",
+"venue": "Andrew Brown Park East",
+"street": "260 E Parkway Blvd",
+"loc": "Coppell",
+"zip": "75019",
+"d": [
+[
+"2026-12-05",
+"18:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Every evening, December 5 to 31, 2026, 6 to 10 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The glowing park works well for festive family photos or a short evening walk with the kids in pajamas and coats."
+],
+"tip": "Combine a lights walk with the city&rsquo;s Holiday Scavenger Hunt, which runs November 30 to January 4 and has kids hunting for holiday ambassadors around town.",
+"host": [
+"City of Coppell Community Experiences",
+"https://www.coppelltx.gov/1018/Holidays"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Lights in the Park in Coppell",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "260 E Parkway Blvd, Coppell, TX 75019",
+"from": "/christmas-events/coppell-tx"
+},
+{
+"slug": "h2olidays-at-epic-waters-indoor-waterpark-grand-prairie-tx",
+"raw_name": "H2Olidays at Epic Waters Indoor Waterpark",
+"town": "Grand Prairie",
+"tag": "Santa visit",
+"venue": "Epic Waters Indoor Waterpark",
+"street": "2970 Epic Pl",
+"loc": "Grand Prairie",
+"zip": "75052",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Thursday, November 26, 2026 to Thursday, December 31, 2026 (Holiday season from Thanksgiving through New Year&rsquo;s Eve; check the Epic Waters calendar for daily hours. The NYE Duck Drop is December 31.)",
+"cost": "Admission varies by day, from $20 for Grand Prairie residents and $35 for non-residents",
+"free": false,
+"ages": "All ages",
+"body": [
+"Epic Waters Indoor Waterpark in Grand Prairie celebrates H2Olidays from Thanksgiving through New Year&rsquo;s Eve 2026. EpicCentral describes the season as the holidays with a tropical twist: holiday treats such as Waddles Waffles, the Candy Cane Wave and the Melted Snowflake Shake, plus visits from Santa and Waddles the mascot and live music from local bands and choirs.",
+"Admission varies by day, starting at $20 for Grand Prairie residents and $35 for non-residents, and tickets are sold on the Epic Waters site. The park includes the FlowRider, a not so lazy river billed as the longest indoor one in Texas, and a 4,000 square foot arcade. Breakfast with Santa and the New Year&rsquo;s Eve party are separate tickets."
+],
+"tip": "Check the Epic Waters calendar for the days Santa and Waddles visit before you buy tickets.",
+"host": [
+"Epic Waters Indoor Waterpark",
+"https://epicwatersgp.com/"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "H2Olidays at Epic Waters Indoor Waterpark in Grand Prairie",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2970 Epic Pl, Grand Prairie, TX 75052",
+"from": "/christmas-events/grand-prairie-tx"
+},
+{
+"slug": "paws-on-the-prairie-holiday-edition-grand-prairie-tx",
+"raw_name": "Paws on the Prairie: Holiday Edition",
+"town": "Grand Prairie",
+"tag": "Santa visit",
+"venue": "Downtown Grand Prairie",
+"street": "300 W Main St",
+"loc": "Grand Prairie",
+"zip": "75050",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 2 to 6 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Paws on the Prairie: Holiday Edition brings families and their dogs to downtown Grand Prairie on Saturday, December 19, 2026, from 2 to 6 pm. The City of Grand Prairie community calendar lists the event at 300 W. Main Street and marks the cost as free, so there is nothing to buy to walk around and enjoy the afternoon.",
+"The program includes a holiday pet parade, a costume contest judged by special guests, a petting zoo, photo ops with Santa and local vendors. Families who want their pet in the parade can register through the link on the city calendar listing. Kids without a dog can still visit the petting zoo animals and stop for a picture with Santa."
+],
+"tip": "Register your dog for the pet parade ahead of time through the city calendar link, and bring a leash and water bowl for the afternoon.",
+"host": [
+"City of Grand Prairie",
+"https://www.gptx.org/Community-Calendar/Paws-on-the-Prairie-Holiday-Edition"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Paws on the Prairie: Holiday Edition in Grand Prairie",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "300 W Main St, Grand Prairie, TX 75050",
+"from": "/christmas-events/grand-prairie-tx"
+},
+{
+"slug": "santa-brunch-at-chicken-n-pickle-grand-prairie-tx",
+"raw_name": "Santa Brunch at Chicken N Pickle Grand Prairie",
+"town": "Grand Prairie",
+"tag": "Santa visit",
+"venue": "Chicken N Pickle",
+"street": "2965 S State Hwy 161",
+"loc": "Grand Prairie",
+"zip": "75052",
+"d": [
+[
+"2026-12-06",
+"09:00",
+"14:00",
+""
+],
+[
+"2026-12-13",
+"09:00",
+"14:00",
+""
+],
+[
+"2026-12-20",
+"09:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 6, 2026, 9 am to 2 pm; Sunday, December 13, 2026, 9 am to 2 pm; Sunday, December 20, 2026, 9 am to 2 pm",
+"cost": "Brunch buffet $26 adults, $6 kids 6 to 12, free under 5",
+"free": false,
+"ages": "All ages",
+"body": [
+"Chicken N Pickle in Grand Prairie serves a Santa Brunch on three Sundays in December 2026: December 6, 13 and 20, from 9 am to 2 pm, according to the EpicCentral events listing. The restaurant sits at 2965 S. State Highway 161 in the EpicCentral district, near Epic Waters and The Epic.",
+"The brunch buffet is $26 for adults and $6 for kids 6 to 12, and children under 5 eat free. Every family gets a free photo with Santa during the meal. Chicken N Pickle lists made to order omelettes and a build your own waffle bar on the buffet, so picky eaters have plenty of choices."
+],
+"tip": "Come early in the 9 am to 2 pm window for a shorter wait for the free Santa photo.",
+"host": [
+"Chicken N Pickle",
+"https://chickennpickle.com/about/santa-brunch-at-chicken-n-pickle/"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Santa Brunch at Chicken N Pickle Grand Prairie",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2965 S State Hwy 161, Grand Prairie, TX 75052",
+"from": "/christmas-events/grand-prairie-tx"
+},
+{
+"slug": "the-christmas-market-at-traders-village-grand-prairie-tx",
+"raw_name": "The Christmas Market at Traders Village",
+"town": "Grand Prairie",
+"tag": "Santa visit",
+"venue": "Traders Village",
+"street": "2602 Mayfield Rd",
+"loc": "Grand Prairie",
+"zip": "75052",
+"d": [
+[
+"2026-11-28",
+"09:00",
+"18:00",
+"2026-12-20"
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, December 20, 2026, 9 am to 6 pm (Saturdays and Sundays only. Best shopping hours 9 am to 6 pm; rides open at 11 am.)",
+"cost": "Free admission",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Christmas Market at Traders Village runs every weekend from Nov 28 through Dec 20, 2026, at 2602 Mayfield Rd in Grand Prairie. Admission is free, and parking is $6 per vehicle.",
+"Kids can get pictures with Santa and visit Santa&rsquo;s Workshop, where they write letters to Santa and join Christmas activities. There are themed photo backdrops and displays, plus the shopping and dining the flea market is known for. The event page does not post daily hours, so check tradersvillage.com before you drive over on Nov 28."
+],
+"tip": "Arrive before 11 am to shop and see Santa first, then buy ride wristbands when the rides open.",
+"host": [
+"Traders Village",
+"https://tradersvillage.com/event/the-christmas-market-traders-village/"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "The Christmas Market at Traders Village in Grand Prairie",
+"ty": "santa market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2602 Mayfield Rd, Grand Prairie, TX 75052",
+"from": "/christmas-events/grand-prairie-tx"
+},
+{
+"slug": "winter-wonderland-at-grand-prairie-city-hall-tx",
+"raw_name": "Winter Wonderland at Grand Prairie City Hall",
+"town": "Grand Prairie",
+"tag": "Christmas crafts",
+"venue": "Grand Prairie City Hall",
+"street": "300 W Main St",
+"loc": "Grand Prairie",
+"zip": "75050",
+"d": [
+[
+"2026-12-17",
+"",
+"",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 6 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Grand Prairie Public Library hosts Winter Wonderland at City Hall, 300 W. Main Street, on Thursday, December 17, 2026, from 6 to 8 pm. The library events page lists it for all ages and prints the cost as free, so the whole family can come after school and work without a ticket or registration listed on the page.",
+"The evening includes a petting zoo, inflatable obstacle courses, crafts and winter tattoos, and library staff will be on hand with library services for anyone who wants a card or help with an account. The library lists Eric Alvarez as the contact for the event, and questions can go to him through the library events page."
+],
+"tip": "Bring a library card application in mind: staff offer library services at the event, so kids can sign up for their own card between crafts.",
+"host": [
+"Grand Prairie Public Library",
+"https://www.gptx.org/library/Events-directory/Winter-wonderland"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Winter Wonderland at Grand Prairie City Hall",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "300 W Main St, Grand Prairie, TX 75050",
+"from": "/christmas-events/grand-prairie-tx"
+},
+{
+"slug": "victorian-christmas-at-nash-farm-grapevine-tx",
+"raw_name": "Victorian Christmas at Nash Farm",
+"town": "Grapevine",
+"tag": "Holiday crafts",
+"venue": "Nash Farm",
+"street": "626 Ball Street",
+"loc": "Grapevine",
+"zip": "76051",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 4 pm",
+"cost": "$10 in advance, $15 at the gate",
+"free": false,
+"ages": "All ages",
+"body": [
+"Farmhands at the historic Nash Farm recreate a Christmas from the 1800s on a Saturday afternoon. The program includes traditional music, Christmas crafts and seasonal treats.",
+"The event happens rain or shine, and tickets are non-refundable. Advance tickets cost $10 per person, while walk-up tickets cost $15 and are limited."
+],
+"tip": "Buy advance tickets to save $5 per person. Call 817-410-3185 with questions.",
+"host": [
+"Grapevine Convention &amp; Visitors Bureau",
+"https://tickets.grapevineticketline.com/tickets/victorian-christmas-nash-farm-2026"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Victorian Christmas at Nash Farm in Grapevine",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "626 Ball Street, Grapevine, TX 76051",
+"from": "/christmas-events/grapevine-tx"
+},
+{
+"slug": "34th-annual-holiday-tree-exhibition-at-irving-arts-center-tx",
+"raw_name": "34th Annual Holiday Tree Exhibition at Irving Arts Center",
+"town": "Irving",
+"tag": "Christmas lights",
+"venue": "Irving Arts Center",
+"street": "3333 N MacArthur Blvd",
+"loc": "Irving",
+"zip": "75062",
+"d": [
+[
+"2026-12-01",
+"12:00",
+"17:00",
+"2026-12-31"
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 31, 2026, noon to 5 pm (Galleries are open Tuesday through Saturday, noon to 5 pm; closed Sunday and Monday.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Irving Arts Center fills its galleries with decorated Christmas trees every December, and the 34th Annual Holiday Tree Exhibition opens Tuesday, Dec 1, 2026, and runs through Dec 31. This year&rsquo;s theme is Holiday Time Machine. Community groups and schools supply the trees, and student artwork hangs alongside them.",
+"The galleries at 3333 N MacArthur Blvd are open Tuesday through Saturday from noon to 5 p.m. The center also posts the trees on its Facebook page, and the ones with the most likes win a cash prize. Santa visits on Saturdays, Dec 5, 12 and 19, from 2 to 4 p.m., with a holiday card-making station."
+],
+"tip": "Let each child choose a favorite tree in person, then look it up together on the arts center&rsquo;s Facebook page to vote.",
+"host": [
+"Irving Arts Center",
+"https://www.irvingartscenter.com/holiday-fun-at-irving-arts-center/"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "34th Annual Holiday Tree Exhibition at Irving Arts Center",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3333 N MacArthur Blvd, Irving, TX 75062",
+"from": "/christmas-events/irving-tx"
+},
+{
+"slug": "gingerbread-decorating-experience-at-the-ritz-carlton-dallas-las-irving-tx",
+"raw_name": "Gingerbread Decorating Experience at The Ritz-Carlton Dallas, Las Colinas",
+"town": "Irving",
+"tag": "Christmas crafts",
+"venue": "The Ritz-Carlton Dallas, Las Colinas, Pavillion Show Kitchen",
+"street": "4150 N MacArthur Blvd",
+"loc": "Irving",
+"zip": "75038",
+"d": [
+[
+"2026-12-19",
+"11:00",
+"13:00",
+""
+],
+[
+"2026-12-19",
+"15:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 11 am and 3 pm (Two sessions. Reservations required.)",
+"cost": "$95 per gingerbread house, up to 3 guests",
+"free": false,
+"ages": "All ages",
+"body": [
+"On Saturday, December 19, 2026, The Ritz-Carlton Dallas, Las Colinas runs a Gingerbread Decorating Experience in its Pavillion Show Kitchen. Bakery Chef Stephanie Milla leads two sessions, one in the late morning and one from 3 to 5 pm, and each group gets a gingerbread house that is already put together, so kids go straight to the frosting and candy.",
+"The hotel prices it at $95 per house, with up to three guests sharing one house, which works out well for a parent and two children. Spots are booked through the hotel&rsquo;s holiday experiences page. The finished house goes home with you, so bring a flat box or a tray for the car ride."
+],
+"tip": "Bring a flat box or a baking tray so the finished gingerbread house survives the car ride home.",
+"host": [
+"The Ritz-Carlton Dallas, Las Colinas",
+"https://ritzcarltondallaslascolinas.ipoolside.com/services/2026holidayexperiences"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Gingerbread Decorating Experience at The Ritz-Carlton Dallas, Las Colinas in Irving",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4150 N MacArthur Blvd, Irving, TX 75038",
+"from": "/christmas-events/irving-tx"
+},
+{
+"slug": "holiday-tea-with-santa-at-the-ritz-carlton-dallas-las-colinas-irving-tx",
+"raw_name": "Holiday Tea with Santa at The Ritz-Carlton Dallas, Las Colinas",
+"town": "Irving",
+"tag": "Santa visit",
+"venue": "The Ritz-Carlton Dallas, Las Colinas, The Conservatory",
+"street": "4150 N MacArthur Blvd",
+"loc": "Irving",
+"zip": "75038",
+"d": [
+[
+"2026-12-05",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-06",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-20",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-22",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-23",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-24",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026 to Thursday, December 24, 2026 (8 dates) (Two 90 minute seatings each day, at 12 pm and 3 pm. Reservations required.)",
+"cost": "Adults $135",
+"free": false,
+"ages": "All ages",
+"body": [
+"Holiday Tea with Santa is held in the Conservatory at The Ritz-Carlton Dallas, Las Colinas on Saturday, December 5, 2026, in two seatings, 12 p.m. and 3 p.m. Each is a 90-minute experience with tea service, seasonal savories, sweets and bubbles, plus live music.",
+"Children get visits from Santa Claus and his helper, a holiday story time and a keepsake gift. Reservations are required. The hotel lists $135 per adult and $55 per child ages 5 to 10, with children under 5 free. Prices are subject to tax and a food and beverage service charge. The tea also runs on several later December dates."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"The Ritz-Carlton Dallas, Las Colinas",
+"https://ritzcarltondallaslascolinas.ipoolside.com/services/2026holidayexperiences"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Holiday Tea with Santa at The Ritz-Carlton Dallas, Las Colinas in Irving",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4150 N MacArthur Blvd, Irving, TX 75038",
+"from": "/christmas-events/irving-tx"
+},
+{
+"slug": "merry-and-bright-nights-on-the-mandalay-canal-irving-tx",
+"raw_name": "Merry and Bright Nights on the Mandalay Canal",
+"town": "Irving",
+"tag": "Christmas lights",
+"venue": "Mandalay Canal, Las Colinas",
+"street": "215 Mandalay Canal",
+"loc": "Irving",
+"zip": "75039",
+"d": [
+[
+"2026-12-05",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 6 to 9 pm; Saturday, December 12, 2026, 6 to 9 pm; Saturday, December 19, 2026, 6 to 9 pm (Three Saturdays. Complimentary hot cocoa from Cuppa Espresso is served 6 to 8 pm while supplies last.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Merry &amp; Bright Nights sets live holiday music against a light show along the Mandalay Canal in Las Colinas, Irving. The Las Colinas Association runs it from 6 to 9 p.m. on the first three Saturdays of December, which puts the first night on December 5, 2026.",
+"Complimentary hot cocoa from Cuppa Espresso is poured from 6 to 8 p.m. while supplies last, with toppings. Several Las Colinas restaurants sit within walking distance, so families often eat first and walk over. Free street parking is available on Mandalay Drive and Las Colinas Boulevard, though space is limited. The host does not publish an admission price on its event page."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Las Colinas Association",
+"https://lascolinas.org/event/merry-bright-nights/2026-12-12"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Merry and Bright Nights on the Mandalay Canal in Irving",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "215 Mandalay Canal, Irving, TX 75039",
+"from": "/christmas-events/irving-tx"
+},
+{
+"slug": "photos-with-santa-at-heritage-park-irving-tx",
+"raw_name": "Photos with Santa at Heritage Park",
+"town": "Irving",
+"tag": "Santa visit",
+"venue": "Heritage Park gazebo",
+"street": "217 S Main St",
+"loc": "Irving",
+"zip": "75060",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 1 pm (Santa sits at the gazebo; cookie decorating and the Children&rsquo;s Entrepreneur Market run at the same time.)",
+"cost": "Free, including one printed and one digital photo",
+"free": true,
+"ages": "All ages",
+"body": [
+"The last Saturday of Holidays at Heritage is a morning with Santa. On December 19, 2026, from 10 am to 1 pm, Santa sits at the gazebo in Heritage Park, and the City of Irving&rsquo;s calendar says each family gets a free photo in both printed and digital versions, so there is no need to buy a package.",
+"While you wait, kids can decorate a cookie and browse the Children&rsquo;s Entrepreneur Market, where young Irving sellers run their own small stands. Heritage Park is the city&rsquo;s history park, with the 1887 Caster Cabin, Irving&rsquo;s first water tower and a replica of the 1903 Rock Island depot, so there is plenty to look at between turns."
+],
+"tip": "Bring a little cash so the kids can buy something from the young sellers at the Children&rsquo;s Entrepreneur Market.",
+"host": [
+"City of Irving Parks and Recreation",
+"https://irvingtx.gov/holidays-at-heritage"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Photos with Santa at Heritage Park in Irving",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "217 S Main St, Irving, TX 75060",
+"from": "/christmas-events/irving-tx"
+},
+{
+"slug": "santa-saturdays-at-irving-arts-center-tx",
+"raw_name": "Santa Saturdays at Irving Arts Center",
+"town": "Irving",
+"tag": "Santa visit",
+"venue": "Irving Arts Center",
+"street": "3333 N MacArthur Blvd",
+"loc": "Irving",
+"zip": "75062",
+"d": [
+[
+"2026-12-05",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-13",
+"14:30",
+"16:30",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 2 to 4 pm; Saturday, December 12, 2026, 2 to 4 pm; Sunday, December 13, 2026, 2:30 to 4:30 pm; Saturday, December 19, 2026, 2 to 4 pm (Santa on Saturdays, December 5, 12 and 19, 2 to 4 pm. Mrs. Claus visits Sunday, December 13, 2:30 to 4:30 pm, during Second Sunday Funday (1 to 4 pm).)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Irving Arts Center blocks the first three Saturdays of December, 2 to 4 p.m., for Santa Saturdays, and Dec. 5 is the first. Families drop in at 3333 N. MacArthur Blvd. to visit Santa and use a holiday card and craft station. The center lists the sessions as free.",
+"The building has more going on that same day. The 34th Annual Holiday Tree Exhibition, themed Holiday Time Machine, fills the galleries from Dec. 1 through Dec. 31, open Tuesday through Saturday from noon to 5 p.m. Ballet Ensemble of Texas also performs The Nutcracker there Dec. 5 and 6, with tickets sold separately."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Irving Arts Center",
+"https://www.irvingartscenter.com/holiday-fun-at-irving-arts-center/"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Santa Saturdays at Irving Arts Center",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3333 N MacArthur Blvd, Irving, TX 75062",
+"from": "/christmas-events/irving-tx"
+},
+{
+"slug": "sights-and-sounds-of-the-holidays-at-heritage-park-irving-tx",
+"raw_name": "Sights and Sounds of the Holidays at Heritage Park",
+"town": "Irving",
+"tag": "Holiday show",
+"venue": "Heritage Park",
+"street": "217 S Main St",
+"loc": "Irving",
+"zip": "75060",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 9 pm (Local dance and singing groups perform at 6 pm; The Grinch (2018) starts at 7:30 pm with Spanish subtitles.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Sights and Sounds of the Holidays is the second Saturday of Holidays at Heritage, on December 12, 2026, at Heritage Park in downtown Irving. Local Irving dance and singing groups take the stage at 6 pm, and the City of Irving lists the whole evening as free. Families are asked to bring lawn chairs and blankets for the park lawn.",
+"At 7:30 pm the city shows The Grinch, the 2018 animated movie, outdoors with Spanish subtitles. Popcorn and hot chocolate are for sale, and the city says the first 50 people to arrive get free popcorn. The details come from the city&rsquo;s event calendar, which is the place to check if the weather turns cold or wet."
+],
+"tip": "Arrive before 6 pm to claim a lawn spot and a shot at the free popcorn for the first 50 guests.",
+"host": [
+"City of Irving Parks and Recreation",
+"https://irvingtx.gov/holidays-at-heritage"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Sights and Sounds of the Holidays at Heritage Park in Irving",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "217 S Main St, Irving, TX 75060",
+"from": "/christmas-events/irving-tx"
+},
+{
+"slug": "family-movie-elf-keller-tx",
+"raw_name": "Family Movie: Elf",
+"town": "Keller",
+"tag": "Holiday show",
+"venue": "Keller Public Library",
+"street": "Meeting Room, 640 Johnson Rd",
+"loc": "Keller",
+"zip": "76248",
+"d": [
+[
+"2026-12-22",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 1 to 3 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The extra here is a candy buffet, where children can help themselves to sweets to go with the film.",
+"The movie is shown on Tuesday, December 22, 2026, from 1:00 pm to 3:00 pm at 640 Johnson Rd. The page mentions no registration and does not list a price."
+],
+"tip": "With a candy buffet in the room, agree on a limit with your children before the lights go down. The 1:00 pm start runs straight through nap time, so it tends to suit school age kids best.",
+"host": [
+"Keller Public Library",
+"https://keller-tx.whofi.com/calendar/event/356952/?method=embed"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Family Movie: Elf in Keller",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Meeting Room, 640 Johnson Rd, Keller, TX 76248",
+"from": "/christmas-events/keller-tx"
+}
+],
+"/texas-events/waxahachie-cedar-hill/best-christmas-activities": [
+{
+"slug": "candy-cane-and-cocoa-christmas-celebration-at-the-alan-e-sims-cedar-hill-tx",
+"raw_name": "Candy Cane and Cocoa Christmas Celebration at the Alan E. Sims Recreation Center",
+"town": "Cedar Hill",
+"tag": "Christmas crafts",
+"venue": "Alan E. Sims Recreation Center",
+"street": "310 E Parkerville Rd",
+"loc": "Cedar Hill",
+"zip": "75104",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 18, 2026, 6 to 7:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Candy Cane and Cocoa Christmas Celebration takes place at the Alan E. Sims Recreation Center, 310 E. Parkerville Road, on Friday, December 18, 2026. The Visit Cedar Hill events calendar lists it from 6 to 7:30 pm and says it is free to attend, so families can stop in on the last Friday evening before Christmas week.",
+"The calendar promises hot cocoa and holiday crafts, which makes this a short, cozy evening that suits younger children. It is held indoors at the recreation center, so it goes ahead whatever the weather. These facts come from the Visit Cedar Hill tourism calendar, and the event header lists 7 pm while the description gives 6 to 7:30 pm."
+],
+"tip": "Arrive close to 6 pm, when the description says the celebration begins, so you have the full time for crafts.",
+"host": [
+"Alan E. Sims Recreation Center",
+"https://www.visitcedarhilltx.com/event/candy-cane-%26-cocoa-christmas-celebration/202/"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Candy Cane and Cocoa Christmas Celebration at the Alan E. Sims Recreation Center in Cedar Hill",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "310 E Parkerville Rd, Cedar Hill, TX 75104",
+"from": "/christmas-events/cedar-hill-tx"
+},
+{
+"slug": "christmas-on-the-farm-at-cedar-hill-state-park-penn-farm-tx",
+"raw_name": "Christmas on the Farm at Cedar Hill State Park Penn Farm",
+"town": "Cedar Hill",
+"tag": "Christmas crafts",
+"venue": "Penn Farm, Cedar Hill State Park",
+"street": "1570 W FM 1382",
+"loc": "Cedar Hill",
+"zip": "75104",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 2 pm",
+"cost": "Free with park entry: $7 per person, kids 12 and under free, or a Texas State Parks Pass",
+"free": true,
+"ages": "All ages",
+"body": [
+"Cedar Hill State Park hosts Christmas on the Farm at the historic Penn Farm on Saturday, December 12, 2026, from 10 am to 2 pm. The program is free with park entry, which Texas Parks and Wildlife lists at $7 per person, with kids 12 and under free. A Texas State Parks Pass also covers entry.",
+"Rangers gather families at the fire ring, and the calendar lists hot drinks, holiday treats, a holiday craft and historical games. The Dutch Oven Society cooks over open fire, and visitors can tour the historic farmstead. The park asks visitors to bring water and wear good walking shoes. Questions go to Will McDaniel at the park, (214) 738-2397."
+],
+"tip": "Kids 12 and under get into the park free, so a family of four with two young kids pays $14 at the gate.",
+"host": [
+"Cedar Hill State Park, Texas Parks and Wildlife Department",
+"https://tpwd.texas.gov/calendar/cedar-hill/copy_of_christmas-on-the-farm-1"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Christmas on the Farm at Cedar Hill State Park Penn Farm",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1570 W FM 1382, Cedar Hill, TX 75104",
+"from": "/christmas-events/cedar-hill-tx"
+},
+{
+"slug": "christmas-path-of-lights-at-newman-international-academy-cedar-hill-tx",
+"raw_name": "Christmas Path of Lights at Newman International Academy Cedar Hill",
+"town": "Cedar Hill",
+"tag": "Christmas lights",
+"venue": "Newman International Academy, Cedar Hill Campus",
+"street": "1114 W FM 1382",
+"loc": "Cedar Hill",
+"zip": "75104",
+"d": [
+[
+"2026-12-15",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-16",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 6 to 9 pm; Wednesday, December 16, 2026, 6 to 9 pm; Thursday, December 17, 2026, 6 to 9 pm (December 17 is the district wide showcase and parade.)",
+"cost": "Free admission and free parking",
+"free": true,
+"ages": "All ages",
+"body": [
+"Newman International Academy holds its 11th annual Path of Lights at its Cedar Hill campus, 1114 W. FM 1382, from Tuesday, December 15 through Thursday, December 17, 2026, from 6 to 9 pm each night. This year&rsquo;s theme is Hope Has Come. The school lists admission and parking as free, and Brooke of Life sponsors the event.",
+"Families walk an outdoor lighted path past campus Christmas performances, carolers and Mr. and Mrs. Santa Claus. The school also lists train rides, bouncy houses, hot chocolate, raffles, vendors and food trucks. Thursday, December 17, is the district wide showcase and parade. The school notes that the path is outdoors and the campus is accessible."
+],
+"tip": "Come on Thursday, December 17, if you want to see the district wide showcase and parade along with the lights.",
+"host": [
+"Newman International Academy",
+"https://www.newmanacademy.org/path-of-lights-2026"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Christmas Path of Lights at Newman International Academy Cedar Hill",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1114 W FM 1382, Cedar Hill, TX 75104",
+"from": "/christmas-events/cedar-hill-tx"
+},
+{
+"slug": "pictures-with-santa-at-hillside-village-cedar-hill-tx",
+"raw_name": "Pictures with Santa at Hillside Village Cedar Hill",
+"town": "Cedar Hill",
+"tag": "Santa visit",
+"venue": "Santa's Corner, Hillside Village",
+"street": "305 W FM 1382",
+"loc": "Cedar Hill",
+"zip": "75104",
+"d": [
+[
+"2026-11-28",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Saturday, November 28, 2026 to Thursday, December 24, 2026 (Nov 28, 11 am to 7 pm; Nov 29, 11 am to 6 pm; Nov 30 to Dec 11, weekdays 2 to 7 pm and weekends 11 am to 7 pm; Dec 12 to 17, 11 am to 7 pm; Dec 18, 11 am to 9 pm; Dec 19, 9 am to 9 pm; Dec 20 to 23, 10 am to 8 pm; Dec 24, 10 am to 5 pm. Elf Academy for preschoolers Tue Dec 8, 10:30 am to 12:30 pm; Santa Cares sensory friendly visit Sun Dec 6, 9 to 10:30 am; Cowboy Claus Sun Dec 6, 3 to 7 pm; Santa Paws pet nights Mondays Nov 30, Dec 7 and Dec 14, 3 to 7 pm.)",
+"cost": "Free visit with Santa",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s Corner at Hillside Village, Suite 306 between Windsor and Lane Bryant, opens Saturday, Nov 28, 2026, and stays open through Dec 24. On opening weekend the hours are 11 a.m. to 7 p.m. Saturday and 11 a.m. to 6 p.m. Sunday.",
+"The schedule changes as Christmas gets closer, which is the detail worth checking before you drive over. Weekdays from Nov 30 to Dec 11 are 2 to 7 p.m., Dec 12 to 17 is daily 11 a.m. to 7 p.m., and Dec 20 to 23 is 10 a.m. to 8 p.m. Christmas Eve is 10 a.m. to 5 p.m. Reservations are available through Where Is Santa, and walk-ins are welcome. The center is at 305 W FM 1382 in Cedar Hill."
+],
+"tip": "Weekday visits before December 12 start at 2 pm, so plan after school; reserve online to get the free video message.",
+"host": [
+"Hillside Village",
+"https://whereissanta.com/mall/1233"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Pictures with Santa at Hillside Village Cedar Hill",
+"ty": "santa history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "305 W FM 1382, Cedar Hill, TX 75104",
+"from": "/christmas-events/cedar-hill-tx"
+},
+{
+"slug": "an-evening-of-elegance-sounds-of-the-season-chamber-music-concert-desoto-tx",
+"raw_name": "An Evening of Elegance: Sounds of the Season Chamber Music Concert at the Corner Theater",
+"town": "DeSoto",
+"tag": "Holiday show",
+"venue": "Corner Theater",
+"street": "211 E Pleasant Run Rd",
+"loc": "DeSoto",
+"zip": "75115",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 18, 2026, 7 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of DeSoto Cultural Arts Department presents An Evening of Elegance, Sounds of the Season, a chamber music concert, on Friday, December 18, 2026, from 7 to 9 pm at the Corner Theater, 211 E. Pleasant Run Road. The city calendar lists the concert as free to the public, so there are no tickets to buy.",
+"The program is billed as a celebration of chamber music and a cappella singing for the holiday season. It is an indoor evening concert in the Corner Theater, a good fit for older kids who can sit through a two hour program and for families who want a calm, dressed up night out together during the week before Christmas."
+],
+"tip": "Plan dinner before the 7 pm start, since the concert runs about two hours, until 9 pm.",
+"host": [
+"City of DeSoto Cultural Arts Department",
+"https://www.desototexas.gov/Calendar.aspx?EID=2050"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "An Evening of Elegance: Sounds of the Season Chamber Music Concert at the Corner Theater in DeSoto",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "211 E Pleasant Run Rd, DeSoto, TX 75115",
+"from": "/christmas-events/desoto-tx"
+},
+{
+"slug": "breakfast-with-santa-desoto-tx",
+"raw_name": "Breakfast with Santa",
+"town": "DeSoto",
+"tag": "Breakfast with Santa",
+"venue": "Aquatic and Recreation Center at McCowan Park",
+"street": "1400 Academy Way",
+"loc": "DeSoto",
+"zip": "75115",
+"d": [
+[
+"2026-12-19",
+"08:30",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 8:30 to 11 am",
+"cost": "Check the city listing",
+"free": false,
+"ages": "Kids and families",
+"body": [
+"It lands the Saturday before Christmas week, so it is a good last chance for kids to share their wish lists in person."
+],
+"tip": "Bring a camera and a final wish list. This is the last Home for the Holidays event before Christmas.",
+"host": [
+"City of DeSoto Parks and Recreation",
+"https://www.desototexas.gov/Calendar.aspx?EID=2070"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa in DeSoto",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1400 Academy Way, DeSoto, TX 75115",
+"from": "/christmas-events/desoto-tx"
+},
+{
+"slug": "holiday-movie-night-the-polar-express-pool-screening-desoto-tx",
+"raw_name": "Holiday Movie Night: The Polar Express (Pool Screening)",
+"town": "DeSoto",
+"tag": "Poolside movie",
+"venue": "Aquatic and Recreation Center at McCowan Park",
+"street": "1400 Academy Way",
+"loc": "DeSoto",
+"zip": "75115",
+"d": [
+[
+"2026-12-18",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 7 to 9 pm",
+"cost": "Check the city listing",
+"free": false,
+"ages": "Families, swimmers",
+"body": [
+"It is a one-of-a-kind take on a family movie night and a fun warm-up for Breakfast with Santa the next morning."
+],
+"tip": "Pack swimsuits, towels and a dry change of clothes for the drive home, since December nights can be chilly after a swim.",
+"host": [
+"City of DeSoto Parks and Recreation",
+"https://www.desototexas.gov/Calendar.aspx?EID=2069"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Movie Night: The Polar Express (Pool Screening) in DeSoto",
+"ty": "show train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1400 Academy Way, DeSoto, TX 75115",
+"from": "/christmas-events/desoto-tx"
+},
+{
+"slug": "hometown-holiday-marketplace-and-furry-family-holiday-photos-at-the-desoto-tx",
+"raw_name": "Hometown Holiday Marketplace and Furry Family Holiday Photos at the DeSoto ARC",
+"town": "DeSoto",
+"tag": "Santa visit",
+"venue": "Aquatic and Recreation Center at McCowan Park",
+"street": "1400 Academy Way",
+"loc": "DeSoto",
+"zip": "75115",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 10 am to 2 pm; Saturday, December 12, 2026, 10 am to 2 pm (December 5 is the Hometown Holiday Marketplace; December 12 is Furry Family Holiday Photos for pets, with the Tri-City Animal Shelter and Adoption Center.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Hometown Holiday Marketplace takes over the Aquatic and Recreation Center at McCowan Park, 1400 Academy Way in DeSoto, on Saturday, December 5, 2026, from 10 a.m. to 2 p.m. The City of DeSoto Parks and Recreation Department hosts it as a local shopping event with holiday-themed crafts and creative activities for families.",
+"The Eventbrite listing for the event also mentions vendors, photos with Santa and activities, and shows it as free. The city&rsquo;s calendar page is the place to check for updates, and questions can go to specialevents@desototexas.gov. The venue is a city recreation center on Academy Way."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"City of DeSoto Parks and Recreation",
+"https://www.eventbrite.com/e/hometown-holiday-marketplace-tickets-2005126675864"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Hometown Holiday Marketplace and Furry Family Holiday Photos at the DeSoto ARC",
+"ty": "santa market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1400 Academy Way, DeSoto, TX 75115",
+"from": "/christmas-events/desoto-tx"
+},
+{
+"slug": "cookies-with-santa-at-the-duncanville-recreation-center-tx",
+"raw_name": "Cookies with Santa at the Duncanville Recreation Center",
+"town": "Duncanville",
+"tag": "Santa visit",
+"venue": "Duncanville Recreation Center",
+"street": "201 James Collins Blvd",
+"loc": "Duncanville",
+"zip": "75116",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 1 pm",
+"cost": "Free",
+"free": true,
+"ages": "Kids and families",
+"body": [
+"The Duncanville Recreation Center hosts its annual Cookies with Santa on Saturday, December 12, 2026, from 10 am to 1 pm at 201 James Collins Boulevard. Duncanville Parks and Recreation calls it a free event in its own Instagram post, and the City Manager&rsquo;s weekly update lists the same date and hours under the recreation center&rsquo;s community events.",
+"Kids can meet Santa, take pictures with him and decorate cookies. It is the middle stop in the city&rsquo;s December in Duncanville series, between Holiday Lights in the Park on December 4 and The Polar Express in the Park on December 19. Questions go to the recreation center at (972) 780-5070, the number listed in the post."
+],
+"tip": "Bring your own phone or camera for the Santa pictures, and plan on frosting on little fingers.",
+"host": [
+"Duncanville Parks and Recreation",
+"https://www.duncanvilletx.gov/m/newsflash/Home/Detail/58"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Cookies with Santa at the Duncanville Recreation Center",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "201 James Collins Blvd, Duncanville, TX 75116",
+"from": "/christmas-events/duncanville-tx"
+},
+{
+"slug": "christmas-candlelight-string-quartet-in-downtown-ennis-tx",
+"raw_name": "Christmas Candlelight String Quartet in Downtown Ennis",
+"town": "Ennis",
+"tag": "Holiday show",
+"venue": "Minnie McDowal Park",
+"street": "119 N Dallas St",
+"loc": "Ennis",
+"zip": "75119",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 7 to 8:30 pm (Seating is bring your own)",
+"cost": "Price not listed",
+"free": false,
+"ages": "No age limit listed",
+"body": [
+"Visit Ennis lists a Christmas Candlelight String Quartet on Saturday, December 12, 2026, from 7 to 8:30 pm in Downtown Ennis. The host describes live string quartet music played outdoors as a holiday concert. The listing sits on the page for Lights of Ennis, the town&rsquo;s season of family events that also includes a parade, a movie night and an obstacle course.",
+"The host asks guests to bring their own seating, and it allows snacks and drinks without alcohol. No age limit is printed and no price is given, so the cost is not listed. Families who want a quieter evening than the December 3 parade may like this one, since it is a seated concert rather than a street event."
+],
+"tip": "Pick a spot near the front of the lawn so small children can see the players.",
+"host": [
+"Visit Ennis",
+"https://www.visitennistexas.com/lightsofennis"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Candlelight String Quartet in Downtown Ennis",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "119 N Dallas St, Ennis, TX 75119",
+"from": "/christmas-events/ennis-tx"
+},
+{
+"slug": "ennis-jingle-jump-and-putt-at-north-plaza-tx",
+"raw_name": "Ennis Jingle, Jump and Putt at North Plaza",
+"town": "Ennis",
+"tag": "Christmas event",
+"venue": "North Plaza",
+"street": "302 N Dallas St",
+"loc": "Ennis",
+"zip": "75119",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 18, 2026, 5 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Jingle, Jump and Putt fills North Plaza in downtown Ennis on Friday, December 18, 2026, from 5 to 8 pm. The Downtown Ennis Lights of Ennis page lists it as free, with no registration needed. Kids can work through a holiday obstacle course and play a round of LED mini golf on North Dallas Street, a week before Christmas.",
+"Downtown Ennis asks parents to stay with and supervise their children during the activities. The plaza sits at 302 N Dallas St, the same downtown street where food trucks set up during the Lights of Ennis parade earlier in December. The evening is part of the Lights of Ennis season of downtown holiday events listed on the city&rsquo;s tourism site."
+],
+"tip": "Plan to stay with the kids the whole time; Downtown Ennis asks parents to supervise.",
+"host": [
+"Downtown Ennis",
+"https://www.visitennistexas.com/lightsofennis"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Ennis Jingle, Jump and Putt at North Plaza",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "302 N Dallas St, Ennis, TX 75119",
+"from": "/christmas-events/ennis-tx"
+},
+{
+"slug": "the-best-christmas-pageant-ever-at-ennis-public-theatre-tx",
+"raw_name": "The Best Christmas Pageant Ever at Ennis Public Theatre",
+"town": "Ennis",
+"tag": "Holiday show",
+"venue": "Ennis Public Theatre",
+"street": "113 N Dallas St",
+"loc": "Ennis",
+"zip": "75119",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-10",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 13, 2026 (7 dates) (Evening shows 7:30 pm on December 4, 5, 10 and 11; matinees 2:30 pm on December 6, 12 and 13. Doors open one hour before; seating starts 30 minutes before.)",
+"cost": "Adults $16",
+"free": false,
+"ages": "All ages",
+"body": [
+"Ennis Public Theatre opens The Best Christmas Pageant Ever on Friday, December 4, 2026, at 7:30 p.m. at 113 N. Dallas Street. The Barbara Robinson story follows a couple struggling to stage a church Christmas pageant after the Herdman kids, described as probably the most inventively awful kids in history, take over the casting.",
+"The theatre lists the show as recommended for all ages. Evening shows are at 7:30 p.m. on December 4, 5, 10 and 11, and matinees are at 2:30 p.m. on December 6, 12 and 13. The theatre&rsquo;s FAQ lists tickets at $16 for adults and $13 for seniors, students and military. The play is presented by arrangement with Concord Theatricals."
+],
+"tip": "Book soon; the theater says seats are nearly gone, and the added December 12 evening show may have the best choice.",
+"host": [
+"Ennis Public Theatre",
+"https://buy.ticketstothecity.com/goevent.php?event_id=19408"
+],
+"checked": "2026-11-26",
+"ld_free": null,
+"n": "The Best Christmas Pageant Ever at Ennis Public Theatre",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "113 N Dallas St, Ennis, TX 75119",
+"from": "/christmas-events/ennis-tx"
+},
+{
+"slug": "12-days-till-christmas-at-the-lancaster-recreation-center-tx",
+"raw_name": "12 Days Till Christmas at the Lancaster Recreation Center",
+"town": "Lancaster",
+"tag": "Christmas crafts",
+"venue": "Lancaster Recreation Center",
+"street": "1700 Veterans Memorial Pkwy",
+"loc": "Lancaster",
+"zip": "75146",
+"d": [
+[
+"2026-12-14",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-16",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"12:30",
+"16:30",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+]
+],
+"when": "Monday, December 14, 2026 to Thursday, December 24, 2026 (6 dates) (Dec 13 to 24. Hunt for the Hat scavenger hunt, dawn to dusk at Community Park, any day in December (free, all ages); Dec 14 The Gift of Gardening, 5:30 pm ($2 per garden); Dec 15 Kids Jam Holiday Edition, 5:30 pm (free, ages 5 to 12); Dec 16 Reindeer Games at Homeschool PE, 11 am (free, ages 5 to 12); Dec 22 Dive for Five, 12:30 to 4:30 pm ($5); Dec 23 Art and Creativity Lab, 5:30 pm ($2, ages 5 to 12); Dec 24 Bingo Party, 4 pm (free). Carols Around the Campfire (Dec 17) and Cookies with Santa (Dec 19) are part of the series and listed separately.)",
+"cost": "Free to $5 per activity",
+"free": true,
+"ages": "All ages; some activities ages 5 to 12",
+"body": [
+"Lancaster Parks and Recreation counts down to Christmas with 12 Days Till Christmas, a festive activity each day from December 13 through December 24, 2026. The city calendar says no membership is required, so any family can join. Unless the listing says otherwise, activities happen at the Lancaster Recreation Center, 1700 Veterans Memorial Parkway, and prices run from free to $5.",
+"Kids can track down Willy&rsquo;s hat in the Hunt for the Hat scavenger hunt around Reflection Pond, plant a $2 microgreens windowsill garden on December 14, dance at Kids Jam Holiday Edition on December 15 and swim at Dive for Five for $5 on December 22. The Art and Creativity Lab on December 23 makes a treat to gift, and a free Bingo Party closes Christmas Eve."
+],
+"tip": "Pick up the Hunt for the Hat game card at the Recreation Center any day in December, then trade the finished card for a sweet treat.",
+"host": [
+"City of Lancaster Parks and Recreation",
+"https://www.lancaster-tx.com/Calendar.aspx?EID=8496"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "12 Days Till Christmas at the Lancaster Recreation Center",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1700 Veterans Memorial Pkwy, Lancaster, TX 75146",
+"from": "/christmas-events/lancaster-tx"
+},
+{
+"slug": "71st-annual-christmas-festival-and-parade-wonka-land-lancaster-tx",
+"raw_name": "71st Annual Christmas Festival and Parade: Wonka Land",
+"town": "Lancaster",
+"tag": "Parade and festival",
+"venue": "Historic Town Square",
+"street": "100 W Main St",
+"loc": "Lancaster",
+"zip": "75146",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, parade at 1 pm, festival after",
+"cost": "Free to attend, free toys for children",
+"free": true,
+"ages": "All ages",
+"body": [
+"Dallas Avenue from Beverly D. Humphrey Stadium to Historic Town Square at 1 pm with floats, holiday performers and music.",
+"Once the parade ends, the square turns into Wonka Land, a candy-coated Christmas festival with free toys for children, rides, games, food and vendors."
+],
+"tip": "Watch the parade near Historic Town Square so you are already in place when the festival and free toy giveaway start.",
+"host": [
+"City of Lancaster",
+"https://www.lancaster-tx.com/2706/The-City-of-Lancaster-71st-Annual-Christ"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "71st Annual Christmas Festival and Parade: Wonka Land in Lancaster",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "100 W Main St, Lancaster, TX 75146",
+"from": "/christmas-events/lancaster-tx"
+},
+{
+"slug": "carols-around-the-campfire-lancaster-tx",
+"raw_name": "Carols Around the Campfire",
+"town": "Lancaster",
+"tag": "Carols and cocoa",
+"venue": "Roy Crawford Park",
+"street": "2415 Sunny Meadow Dr",
+"loc": "Lancaster",
+"zip": "75134",
+"d": [
+[
+"2026-12-17",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 6 to 8 pm",
+"cost": "Free to attend, $1 per person for cocoa and cookies",
+"free": true,
+"ages": "All ages",
+"body": [
+"Hot cocoa and cookies are $1 per person, and no recreation center membership is needed."
+],
+"tip": "Bring a camp chair and a few dollar bills for cocoa. The 12 Days series also includes a free Hunt for the Hat scavenger hunt around Reflection Pond any time in December.",
+"host": [
+"City of Lancaster Parks and Recreation",
+"https://www.lancaster-tx.com/Calendar.aspx?EID=8489"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Carols Around the Campfire in Lancaster",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2415 Sunny Meadow Dr, Lancaster, TX 75134",
+"from": "/christmas-events/lancaster-tx"
+},
+{
+"slug": "cookies-with-santa-lancaster-tx",
+"raw_name": "Cookies with Santa",
+"town": "Lancaster",
+"tag": "Santa and cookies",
+"venue": "Lancaster Community Park",
+"street": "1700 Veterans Memorial Pkwy",
+"loc": "Lancaster",
+"zip": "75146",
+"d": [
+[
+"2026-12-19",
+"09:00",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 9 to 11:30 am",
+"cost": "$10 per family, registration required",
+"free": false,
+"ages": "Kids and families",
+"body": [
+"Registration is $10 per family rather than per person, which makes it one of the friendlier Santa prices around for bigger families."
+],
+"tip": "Space is limited, so register early through the city&rsquo;s online registration link on the calendar listing.",
+"host": [
+"City of Lancaster Parks and Recreation",
+"https://www.lancaster-tx.com/Calendar.aspx?EID=8226"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cookies with Santa in Lancaster",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1700 Veterans Memorial Pkwy, Lancaster, TX 75146",
+"from": "/christmas-events/lancaster-tx"
+},
+{
+"slug": "kids-pajama-storytime-at-obriens-bookshop-midlothian-tx",
+"raw_name": "Kids Pajama Storytime at O'Brien's Bookshop",
+"town": "Midlothian",
+"tag": "Storytime",
+"venue": "O'Brien's Bookshop, Suite 108",
+"street": "Suite 108",
+"loc": "Midlothian",
+"zip": "76065",
+"d": [
+[
+"2026-12-21",
+"",
+"",
+""
+]
+],
+"when": "Monday, December 21, 2026, 7 to 8 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Kids",
+"body": [
+"O&rsquo;Brien&rsquo;s Bookshop in downtown Midlothian hosts a pajama storytime on Monday, December 21, 2026, from 7 to 8 pm at 301 W Main Street, Suite 108. The City of Midlothian lists it on its Merry and Bright: Pop-Up Edition event schedule, which the city posted on November 17 and last updated on November 20, 2026.",
+"The city schedule gives the date, the hours and the address, but it does not print a price or an age range. Children come in their pajamas for an evening of stories, and the bookshop is part of the holiday pop up season downtown. Complimentary valet parking is offered in downtown Midlothian beginning December 1."
+],
+"tip": "Wear pajamas, and use the free valet parking downtown that the city offers starting December 1.",
+"host": [
+"O&rsquo;Brien&rsquo;s Bookshop",
+"https://www.midlothian.tx.us/m/newsflash/Home/Detail/1605"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Kids Pajama Storytime at O&rsquo;Brien&rsquo;s Bookshop in Midlothian",
+"ty": "crafts market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Suite 108, Midlothian, TX 76065",
+"from": "/christmas-events/midlothian-tx"
+},
+{
+"slug": "merry-and-bright-santa-photos-and-carriage-rides-at-midlothian-city-hall-tx",
+"raw_name": "Merry and Bright Santa Photos and Carriage Rides at Midlothian City Hall",
+"town": "Midlothian",
+"tag": "Santa visit",
+"venue": "Midlothian City Hall",
+"street": "215 N 8th St",
+"loc": "Midlothian",
+"zip": "76065",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"16:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 4 pm; Friday, December 18, 2026, 5 to 7 pm; Saturday, December 19, 2026, 5 to 7 pm (Free photos with Santa Saturday, December 12, 1 to 4 pm. Free horse-drawn carriage rides around the downtown square Friday and Saturday, December 18 and 19, 5 to 7 pm, from the north side of City Hall under the Midlothian mural.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Midlothian&rsquo;s Merry and Bright: Pop-Up Edition brings two free family outings to City Hall on North 8th Street. Santa poses for free photos on Saturday, December 12, 2026, from 1 to 4 pm. Then free horse-drawn carriage rides circle the downtown square on Friday and Saturday, December 18 and 19, from 5 to 7 pm. The schedule comes from a city news post.",
+"Carriages load on the north side of City Hall, under the Midlothian mural. Neither the photos nor the rides need a ticket, and the city lists both as free. Complimentary valet parking runs downtown from December 1, and the city&rsquo;s post points families to restaurants on North 8th Street, Founders Row and the Lawson District for a meal before or after."
+],
+"tip": "Plan the Santa photos for December 12 and come back after dark on December 18 or 19 for a carriage ride.",
+"host": [
+"City of Midlothian",
+"https://www.midlothian.tx.us/m/newsflash/Home/Detail/1605"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Merry and Bright Santa Photos and Carriage Rides at Midlothian City Hall",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "215 N 8th St, Midlothian, TX 76065",
+"from": "/christmas-events/midlothian-tx"
+},
+{
+"slug": "merry-movie-night-home-alone-midlothian-tx",
+"raw_name": "Merry Movie Night: Home Alone",
+"town": "Midlothian",
+"tag": "Free outdoor movie",
+"venue": "Midlothian Community Park",
+"street": "3601 S. 14th St.",
+"loc": "Midlothian",
+"zip": "76065",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families",
+"body": [
+"Refreshments are handed out while supplies last, and the holiday fun around the screen makes it more than just a movie."
+],
+"tip": "Bring blankets and lawn chairs, plus a thermos. December nights on the lawn get chilly by the time Kevin sets his traps.",
+"host": [
+"City of Midlothian Parks and Recreation",
+"https://www.midlothian.tx.us/Calendar.aspx?EID=20349"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Merry Movie Night: Home Alone in Midlothian",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3601 S. 14th St., Midlothian, TX 76065",
+"from": "/christmas-events/midlothian-tx"
+},
+{
+"slug": "rudolph-the-red-nosed-reindeer-jr-at-back-porch-theatre-midlothian-tx",
+"raw_name": "Rudolph the Red-Nosed Reindeer JR. at Back Porch Theatre",
+"town": "Midlothian",
+"tag": "Holiday show",
+"venue": "Midlothian Civic Center",
+"street": "224 S 11th St",
+"loc": "Midlothian",
+"zip": "76065",
+"d": [
+[
+"2026-12-16",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 7 to 9 pm; Thursday, December 17, 2026, 7 to 9 pm; Friday, December 18, 2026, 7 to 9 pm (Wednesday to Friday, December 16 to 18, 7 pm each night.)",
+"cost": "Adults $15, children $10, plus fees",
+"free": false,
+"ages": "All ages",
+"body": [
+"Back Porch Theatre stages Rudolph the Red-Nosed Reindeer JR. at the Midlothian Civic Center on Wednesday, Thursday and Friday, December 16, 17 and 18, 2026, at 7 pm each night. The musical follows Rudolph and his friend Hermey the elf, the familiar characters from the classic holiday story, and tickets are sold in both adult and child prices.",
+"Tickets are sold through the theater&rsquo;s Ludus box office. General adult seats are $15, which comes to $16.55 with fees, and general child seats are $10, or $11.30 with fees. A $2.50 box office fee applies to orders. The Midlothian Civic Center is at 224 S 11th St, and all three shows start at the same 7 pm curtain."
+],
+"tip": "Buy online ahead of time; the box office adds a $2.50 fee per order.",
+"host": [
+"Back Porch Theatre",
+"https://backporchtheatre.ludus.com/index.php?show_id=200556598"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Rudolph the Red-Nosed Reindeer JR. at Back Porch Theatre in Midlothian",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "224 S 11th St, Midlothian, TX 76065",
+"from": "/christmas-events/midlothian-tx"
+},
+{
+"slug": "bethlehem-revisited-waxahachie-tx",
+"raw_name": "Bethlehem Revisited",
+"town": "Waxahachie",
+"tag": "Holiday show",
+"venue": "Bethlehem Revisited grounds behind Central Presbyterian Church",
+"street": "402 N College St",
+"loc": "Waxahachie",
+"zip": "75165",
+"d": [
+[
+"2026-12-04",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 13, 2026 (6 dates) (Friday to Sunday, December 4 to 6 and December 11 to 13, 6 to 9 pm each night.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Bethlehem Revisited fills the grounds behind Central Presbyterian Church at 402 N. College St. in Waxahachie, Texas, on Friday through Sunday evenings, Dec. 4 to 6 and Dec. 11 to 13, 2026, from 6 to 9 p.m. The host lists free admission, with donations welcome. Visitors walk a replica of ancient Bethlehem and meet innkeepers, merchants, craftsmen and clergy, with sheep, camels and donkeys along the way.",
+"The program runs continuously, and key scenes repeat every 30 minutes: Mary and Joseph ride into the city at the top and bottom of the hour, the angel appears to the shepherds at :10 and :40, and Herod&rsquo;s Court is at :15 and :45. A parade of the three kings runs nightly. Neighboring churches stay open with extra activities, including live music inside Central Presbyterian, and The Supper Quilt is on display both weekends. The event has been a Waxahachie tradition since 1997."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Bethlehem Revisited",
+"https://www.waxahachiecvb.com/events/2026/bethlehem-revisited2222"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Bethlehem Revisited in Waxahachie",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "402 N College St, Waxahachie, TX 75165",
+"from": "/christmas-events/waxahachie-tx"
+},
+{
+"slug": "christmas-movie-nights-at-the-texas-theater-waxahachie-tx",
+"raw_name": "Christmas Movie Nights at the Texas Theater",
+"town": "Waxahachie",
+"tag": "Holiday show",
+"venue": "Historic Texas Theater",
+"street": "110 W Main St",
+"loc": "Waxahachie",
+"zip": "75165",
+"d": [
+[
+"2026-12-01",
+"20:00",
+"22:00",
+""
+],
+[
+"2026-12-06",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-08",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-15",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Tuesday, December 1, 2026 to Tuesday, December 15, 2026 (5 dates) (White Christmas December 1 at 8 pm; How the Grinch Stole Christmas December 6 at 5 pm; Holiday Inn December 8 at 7 pm; Elf December 13 at 5 pm; A Christmas Story December 15 at 7 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Waxahachie&rsquo;s Dec. 1 Christmas night wraps up at the Historic Texas Theater, 110 W. It follows the downtown Christmas Parade, which steps off at 6:30 p.m., and the community tree lighting led by Santa Claus and the Mayor. The Waxahachie visitor bureau lists the screening at 8 p.m.",
+"The theater&rsquo;s Christmas Movie Night series continues after that. A Festive Christmas Experience runs Saturday, December 5 with doors at 4:30 p.m."
+],
+"tip": "Pick the Sunday 5 pm Grinch or Elf screenings for little ones; the weeknight films start later.",
+"host": [
+"Historic Texas Theater",
+"https://www.waxahachiecvb.com/events/2026/how-the-grinch-stole-christmas-movie-screening"
+],
+"checked": "2026-11-26",
+"ld_free": null,
+"n": "Christmas Movie Nights at the Texas Theater in Waxahachie",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "110 W Main St, Waxahachie, TX 75165",
+"from": "/christmas-events/waxahachie-tx"
+},
+{
+"slug": "downtown-christmas-carriage-rides-for-casa-waxahachie-tx",
+"raw_name": "Downtown Christmas Carriage Rides for CASA",
+"town": "Waxahachie",
+"tag": "Christmas event",
+"venue": "Railyard Park",
+"street": "455 S College St",
+"loc": "Waxahachie",
+"zip": "75165",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 to 9 pm; Saturday, December 12, 2026, 6 to 9 pm; Friday, December 18, 2026, 6 to 9 pm; Saturday, December 19, 2026, 6 to 9 pm (Fridays and Saturdays, December 11 and 12 and December 18 and 19, 6 to 9 pm.)",
+"cost": "$10 children, $20 adults, sold at the event only",
+"free": false,
+"ages": "All ages",
+"body": [
+"Horse-drawn carriage rides return to downtown Waxahachie on four December evenings in 2026: Friday and Saturday, December 11 and 12, and Friday and Saturday, December 18 and 19, from 6 to 9 pm. The Waxahachie CVB calendar lists pick-up and drop-off at Railyard Park on South College Street. Every ride raises money for CASA of Ellis County, the host listed on the CVB calendar.",
+"Rides cost $10 for children and $20 for adults, and tickets are sold only at the event, not online. The route heads up College Street to the Ellis County Courthouse, and comes back down Rogers Street before returning to Railyard Park, where riders started. Rides run from 6 to 9 pm on each of the four nights, the last two Fridays and Saturdays before Christmas week."
+],
+"tip": "Tickets are sold on site only, so bring payment and come early in the evening for a shorter wait.",
+"host": [
+"CASA of Ellis County",
+"https://www.waxahachiecvb.com/events/2026/downtown-christmas-carriage-rides2"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Downtown Christmas Carriage Rides for CASA in Waxahachie",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "455 S College St, Waxahachie, TX 75165",
+"from": "/christmas-events/waxahachie-tx"
+},
+{
+"slug": "historic-waxahachie-christmas-tour-of-homes-tx",
+"raw_name": "Historic Waxahachie Christmas Tour of Homes",
+"town": "Waxahachie",
+"tag": "Christmas event",
+"venue": "Historic homes of Waxahachie",
+"street": "305 University Ave",
+"loc": "Waxahachie",
+"zip": "75165",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"19:00",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 7 pm; Sunday, December 13, 2026, 1 to 7 pm (Saturday and Sunday, December 12 and 13, 1 to 7 pm both days. Rain or shine.)",
+"cost": "Tickets from $12.51 on Eventbrite",
+"free": false,
+"ages": "All ages",
+"body": [
+"Historic Waxahachie, Inc. opens five private historic homes for its 8th annual Christmas Tour of Homes on Saturday and Sunday, December 12 and 13, 2026, from 1 to 7 pm both days. Tickets are sold on Eventbrite starting at $12.51. Children ages 6 to 12 get discounted kids tickets, and children 5 and under go free. Tickets are not refundable, and the tour runs rain or shine.",
+"The tour includes a special kids&rsquo; tour experience, so younger visitors have their own things to look for in each house. The collector&rsquo;s guide book doubles as the ticket; trade the e-ticket for it at any home on the tour. Local food and drink pop-ups are set up along the way, and families can visit the homes in any order."
+],
+"tip": "Start at any home and trade your e-ticket there for the collector&rsquo;s guide book.",
+"host": [
+"Historic Waxahachie, Inc",
+"https://historicwaxahachie.com/events/christmas-tours/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Historic Waxahachie Christmas Tour of Homes",
+"ty": "history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "305 University Ave, Waxahachie, TX 75165",
+"from": "/christmas-events/waxahachie-tx"
+},
+{
+"slug": "winterfest-and-letters-to-santa-at-the-nicholas-p-sims-library-waxahachie-tx",
+"raw_name": "WinterFest and Letters to Santa at the Nicholas P. Sims Library",
+"town": "Waxahachie",
+"tag": "Christmas crafts",
+"venue": "Nicholas P. Sims Library",
+"street": "515 W Main St",
+"loc": "Waxahachie",
+"zip": "75165",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-15",
+"16:15",
+"17:15",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 10 am to noon; Tuesday, December 15, 2026, 4:15 to 5:15 pm (WinterFest on Saturday, December 5; Letters to Santa on Tuesday, December 15)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Not listed",
+"body": [
+"WinterFest at the Nicholas P. Sims Library in Waxahachie runs 10 a.m. to noon on Saturday, December 5, 2026, at 515 W Main St. The library&rsquo;s own event calendar lists it that morning alongside a Friends of Sims Library meeting.",
+"Letters to Santa is also on the library calendar for December 5. The calendar entry has no description and no price, so call the library or check its calendar for what to expect and whether anything needs to be signed up for ahead of time."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Nicholas P. Sims Library",
+"https://www.simslib.org/newcalendar"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "WinterFest and Letters to Santa at the Nicholas P. Sims Library in Waxahachie",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "515 W Main St, Waxahachie, TX 75165",
+"from": "/christmas-events/waxahachie-tx"
+}
+],
+"/texas-events/rockwall-garland/best-christmas-activities": [
+{
+"slug": "flashlight-candy-cane-hunt-at-forney-community-park-tx",
+"raw_name": "Flashlight Candy Cane Hunt at Forney Community Park",
+"town": "Forney",
+"tag": "Christmas event",
+"venue": "Forney Community Park (Soccer Complex)",
+"street": "241 S FM 548",
+"loc": "Forney",
+"zip": "75126",
+"d": [
+[
+"2026-12-15",
+"",
+"",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 6:15 to 7:15 pm (Tuesday, December 15, starting at 6:15 pm. Arrive on time.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Forney holds its Flashlight Candy Cane Hunt at Forney Community Park, at the soccer complex on South FM 548, on Tuesday, December 15, 2026, at 6:15 pm. The city&rsquo;s events calendar lists it as free and open to all ages. Santa&rsquo;s elves hide thousands of candy canes around the park for kids to find after dark.",
+"Bring a flashlight for each child and a bag to carry the candy canes home. The city asks families to arrive on time, since the hunt starts at 6:15 pm. The event is on a Tuesday evening in the middle of December, and the park&rsquo;s address for maps is 241 S FM 548 in Forney."
+],
+"tip": "Pack a flashlight and a bag for every child, and arrive before 6:15 pm.",
+"host": [
+"City of Forney Parks and Recreation",
+"https://www.forneytx.gov/Calendar.aspx?EID=1040"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Flashlight Candy Cane Hunt at Forney Community Park",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "241 S FM 548, Forney, TX 75126",
+"from": "/christmas-events/forney-tx"
+},
+{
+"slug": "pictures-with-santa-and-mrs-claus-at-the-oc-forney-tx",
+"raw_name": "Pictures with Santa and Mrs. Claus at The OC",
+"town": "Forney",
+"tag": "Santa visit",
+"venue": "The OC, Green Room (west side)",
+"street": "680 Innovation Blvd",
+"loc": "Forney",
+"zip": "75126",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"16:00",
+"2026-12-20"
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, December 20, 2026, 10 am to 4 pm (Fridays 6 to 8 pm, Saturdays 10 am to 4 pm and Sundays 1 to 4 pm, November 28 to December 20. Opening weekend is Saturday, November 28, 10 am to 4 pm, and Sunday, November 29, 1 to 4 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa and Mrs. Claus are in the Green Room on the west side of The OC, 680 Innovation Blvd in Forney, on Saturday, Nov 28, 2026, from 10 a.m. to 4 p.m. No RSVP is needed. Families can walk up, take a photo and go.",
+"The visits are part of December to Remember, presented by Texas Health, and run Nov 28 through Dec 20. Fridays are 6 to 8 p.m., Saturdays 10 a.m. to 4 p.m. and Sundays 1 to 4 p.m. Digital photos are taken by OC Commercial Photography students."
+],
+"tip": "Use the west entrance and head for the Green Room; no RSVP is needed.",
+"host": [
+"The OC (Forney ISD)",
+"https://www.theoc.net/holiday-calendar/pictures-with-santa-mrs-claus-2"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Pictures with Santa and Mrs. Claus at The OC in Forney",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "680 Innovation Blvd, Forney, TX 75126",
+"from": "/christmas-events/forney-tx"
+},
+{
+"slug": "a-christmas-carol-by-company-of-rowlett-performers-garland-tx",
+"raw_name": "A Christmas Carol by Company of Rowlett Performers",
+"town": "Garland",
+"tag": "Holiday play",
+"venue": "Plaza Theatre",
+"street": "521 W State Street",
+"loc": "Garland",
+"zip": "75040",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "December 4 to 13, 2026. Fridays and Saturdays at 7:30 pm, Sundays at 2 pm",
+"cost": "Tickets through Garland Cultural Arts",
+"free": false,
+"ages": "Family friendly",
+"body": [
+"Company of Rowlett Performers opens Charles Dickens&rsquo; A Christmas Carol at the Plaza Theatre in Garland on Friday, December 4, 2026, with a 7:30 p.m. curtain. The Garland Cultural Arts calendar lists the show on Fridays and Saturdays at 7:30 p.m., and the run continues through December 13.",
+"The Plaza Theatre sits at 521 W. State Street, on the downtown square. The story follows miserly Ebenezer Scrooge, who is visited on Christmas Eve by the ghost of Jacob Marley and three spirits. The ticketing page lists the event as open to all ages. Tickets are sold through the Garland Cultural Arts box office and its online ticketing page, and the listing does not give a price."
+],
+"tip": "Pair the opening Friday show with Christmas on the Square, since the Plaza Theatre sits right on the square.",
+"host": [
+"Garland Cultural Arts, City of Garland",
+"https://www.garlandtx.gov/Calendar.aspx?EID=13451"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Christmas Carol by Company of Rowlett Performers in Garland",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "521 W State Street, Garland, TX 75040",
+"from": "/christmas-events/garland-tx"
+},
+{
+"slug": "family-holiday-crafts-at-garland-libraries-tx",
+"raw_name": "Family Holiday Crafts at Garland Libraries",
+"town": "Garland",
+"tag": "Christmas crafts",
+"venue": "South Garland Library and West Garland Library",
+"street": "4845 Broadway Blvd",
+"loc": "Garland",
+"zip": "75043",
+"d": [
+[
+"2026-12-11",
+"16:00",
+"17:30",
+""
+],
+[
+"2026-12-12",
+"10:30",
+"12:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 4 to 5:30 pm; Saturday, December 12, 2026, 10:30 am to noon (Friday, December 11, 4 to 5:30 pm: Family Holiday Crafts at South Garland Library, 4845 Broadway Blvd. Saturday, December 12, 10:30 am to noon: Crafts and Cocoa at West Garland Library, 3921 W Walnut St, Garland, TX 75042.)",
+"cost": "Free",
+"free": true,
+"ages": "Families with kids of all ages",
+"body": [
+"Two Garland branch libraries run free holiday craft sessions for families in mid December 2026. Family Holiday Crafts is Friday, December 11, from 4 to 5:30 pm at South Garland Library on Broadway Boulevard, and Crafts and Cocoa is Saturday, December 12, from 10:30 am to noon at West Garland Library on West Walnut Street.",
+"At both, families make a keepsake ornament and seasonal projects to decorate at home or give as gifts. West Garland adds hot cocoa and complimentary holiday photos. The city library calendar lists both as free, with projects and refreshments while supplies last, and the South Garland session is bilingual in English and Spanish."
+],
+"tip": "Supplies run out, so come at the start time, especially for the Saturday morning cocoa session.",
+"host": [
+"Garland Public Library",
+"https://www.garlandtx.gov/m/calendar/event/detail/13568"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Family Holiday Crafts at Garland Libraries",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4845 Broadway Blvd, Garland, TX 75043",
+"from": "/christmas-events/garland-tx"
+},
+{
+"slug": "sachse-trail-of-lights-tx",
+"raw_name": "Sachse Trail of Lights",
+"town": "Sachse",
+"tag": "Christmas lights",
+"venue": "City of Sachse, Decorated homes across Sachse, self-guided with the city map",
+"street": "Sachse",
+"loc": "Sachse",
+"zip": "75048",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-14",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-16",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+],
+[
+"2026-12-25",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+],
+[
+"2026-12-29",
+"",
+"",
+""
+],
+[
+"2026-12-30",
+"",
+"",
+""
+],
+[
+"2026-12-31",
+"",
+"",
+""
+],
+[
+"2027-01-01",
+"",
+"",
+""
+],
+[
+"2027-01-02",
+"",
+"",
+""
+],
+[
+"2027-01-03",
+"",
+"",
+""
+],
+[
+"2027-01-04",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Monday, January 4, 2027 (the city&rsquo;s interactive map launches December 11, 2026; the city posted that the trail is open November 29, 2026 through January 4, 2027)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The City of Sachse runs the 3rd Annual Sachse Trail of Lights, a self-guided way to see holiday displays in local neighborhoods. Residents submitted their decorated address and a photo by December 7, and the city&rsquo;s interactive map of the displays launches on December 11, 2026. Families can drive or walk the route at their own pace.",
+"The city&rsquo;s earlier posts about the trail say the map guides visitors through Sachse&rsquo;s most festive neighborhoods and points out participating businesses with holiday specials. Last year the map listed 14 displays. The city posted that this year&rsquo;s trail is open from November 29, 2026 through January 4, 2027, so there is plenty of time to pick a night."
+],
+"tip": "Open the city&rsquo;s map on a phone before you leave, then choose a short loop of addresses for little ones.",
+"host": [
+"City of Sachse",
+"https://www.instagram.com/p/Df0KhGjl-BF/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Sachse Trail of Lights",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Sachse, TX 75048",
+"from": "/christmas-events/garland-tx"
+},
+{
+"slug": "sensory-friendly-celebration-at-the-garland-central-library-tx",
+"raw_name": "Sensory-Friendly Celebration at the Garland Central Library",
+"town": "Garland",
+"tag": "Santa visit",
+"venue": "Garland Central Library",
+"street": "625 Austin St",
+"loc": "Garland",
+"zip": "75040",
+"d": [
+[
+"2026-12-10",
+"",
+"",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 5 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Garland Central Library holds a Sensory-Friendly Celebration on Thursday, December 10, 2026, from 5 to 7 pm at 625 Austin Street. The city library calendar describes a peaceful, come-and-go holiday evening for friends of all ages with sensory sensitivities, and for anyone who prefers a quieter, more relaxed space. Caregivers and family are welcome too.",
+"Children can meet Santa and take photos, make crafts and try holiday activities. The room keeps soft music and low lighting, sensory bins are set out, and a quiet room is available for breaks. The library calendar lists the evening as free, and the library phone number for questions is 972-205-2501."
+],
+"tip": "Arrive near 5 pm, when the come-and-go evening starts, if your child does best before a room fills up.",
+"host": [
+"Garland Public Library",
+"https://www.garlandtx.gov/m/calendar/event/detail/13495"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Sensory-Friendly Celebration at the Garland Central Library",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "625 Austin St, Garland, TX 75040",
+"from": "/christmas-events/garland-tx"
+},
+{
+"slug": "a-christmas-story-at-mesquite-arts-theatre-tx",
+"raw_name": "A Christmas Story at Mesquite Arts Theatre",
+"town": "Mesquite",
+"tag": "Holiday show",
+"venue": "Mesquite Arts Center",
+"street": "1527 N Galloway Ave",
+"loc": "Mesquite",
+"zip": "75149",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+""
+],
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-11-29",
+"",
+"",
+""
+],
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 13, 2026 (9 dates) (Fridays and Saturdays at 7:30 pm and Sundays at 2:30 pm, November 27 to December 13, 2026.)",
+"cost": "$25 adults, $20 seniors and students, plus a service charge of $2.55 or $2.10 per ticket",
+"free": false,
+"ages": "Students and adults; student tickets are $20",
+"body": [
+"Mesquite Arts Theatre stages A Christmas Story, Philip Grecian&rsquo;s adaptation of Jean Shepherd&rsquo;s memoir, from November 27 to December 13, 2026, at the Mesquite Arts Center on North Galloway Avenue. Shows are Fridays and Saturdays at 7:30 pm and Sundays at 2:30 pm, nine performances in all across three weekends.",
+"The story follows 9-year-old Ralphie Parker, growing up in the Midwest in the 1940s, on his quest to find a genuine Red Ryder BB gun under the tree. The ticket page lists general seating at $25 for adults and $20 for seniors and students, plus a small service charge. The City of Mesquite includes the show in its Real. Texas. Holidays. lineup."
+],
+"tip": "Pick a Sunday 2:30 pm show for younger children who fade at night.",
+"host": [
+"Mesquite Arts Theatre",
+"https://mesquiteartstheatre.org/tickets"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Christmas Story at Mesquite Arts Theatre",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1527 N Galloway Ave, Mesquite, TX 75149",
+"from": "/christmas-events/mesquite-tx"
+},
+{
+"slug": "christmas-at-the-ranch-mesquite-tx",
+"raw_name": "Christmas at the Ranch",
+"town": "Mesquite",
+"tag": "Historic open house",
+"venue": "Florence Ranch Homestead",
+"street": "1424 Barnes Bridge Rd",
+"loc": "Mesquite",
+"zip": "75149",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 1 pm",
+"cost": "Check with Historic Mesquite, Inc.",
+"free": true,
+"ages": "All ages",
+"body": [
+"opens the Florence Ranch Homestead for a Christmas morning open house with crafts and treats. The city describes its historic holiday events as a chance to meet Father Christmas.",
+"The homestead is one of Mesquite&rsquo;s preserved historic sites, so kids get a look at an old Texas farmhouse dressed for the season."
+],
+"tip": "Pair it with the library&rsquo;s Letters with Santa story time at the North Branch Library that afternoon at 2 pm.",
+"host": [
+"Historic Mesquite, Inc",
+"https://www.cityofmesquite.com/1892/Events-Programs"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas at the Ranch in Mesquite",
+"ty": "history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1424 Barnes Bridge Rd, Mesquite, TX 75149",
+"from": "/christmas-events/mesquite-tx"
+},
+{
+"slug": "claras-dream-and-holiday-revue-by-contemporary-ballet-dallas-richardson-tx",
+"raw_name": "Clara's Dream and Holiday Revue by Contemporary Ballet Dallas",
+"town": "Richardson",
+"tag": "Holiday show",
+"venue": "Eisemann Center, Bank of America Theatre",
+"street": "2351 Performance Dr",
+"loc": "Richardson",
+"zip": "75082",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 7 pm; Sunday, December 13, 2026, 1 pm",
+"cost": "Adults $50",
+"free": false,
+"ages": "All ages; child tickets for ages 0 to 12",
+"body": [
+"Contemporary Ballet Dallas brings Clara&rsquo;s Dream and Holiday Revue to the Bank of America Theatre at the Eisemann Center on Saturday, December 12, 2026, at 7 pm and Sunday, December 13, at 1 pm. Standard tickets are $50, and a web child ticket for ages 0 to 12 is $19, with fees included and a $2 order charge per order.",
+"The show comes in two halves. Clara&rsquo;s Dream is what the company calls the best parts of the Nutcracker, and the Holiday Revue is set to holiday songs with tap, jazz, hip hop and contemporary numbers. The company&rsquo;s youth ballet, commercial, concert and tap groups perform along with guests and students, under director Lindsay DiGiuseppe Salih."
+],
+"tip": "Pick the Sunday 1 pm show for little ones; the $19 child ticket makes it one of the cheaper family ballet outings of the season.",
+"host": [
+"Contemporary Ballet Dallas",
+"https://www.eisemanncenter.com/event/?i=12369"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Clara&rsquo;s Dream and Holiday Revue by Contemporary Ballet Dallas in Richardson",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2351 Performance Dr, Richardson, TX 75082",
+"from": "/christmas-events/richardson-tx"
+},
+{
+"slug": "dallas-repertoire-ballets-nutcracker-in-hill-performance-hall-richardson-tx",
+"raw_name": "Dallas Repertoire Ballet's Nutcracker in Hill Performance Hall",
+"town": "Richardson",
+"tag": "Holiday show",
+"venue": "Eisemann Center, Hill Performance Hall",
+"street": "2351 Performance Dr",
+"loc": "Richardson",
+"zip": "75082",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 pm, 7:30 pm; Sunday, December 13, 2026, 2 pm",
+"cost": "$29 to $86, fees included",
+"free": false,
+"ages": "Families; babies need their own ticket too",
+"body": [
+"Dallas Repertoire Ballet dances The Nutcracker in Hill Performance Hall at the Eisemann Center on Saturday, December 12, 2026, at 2 and 7:30 pm, and Sunday, December 13, at 2 pm. Seats run from $29 in the upper price level to $86 up front, with all ticketing fees already in the price and a $2 order charge at checkout.",
+"DRB is a pre-professional nonprofit company made up of students from the Academy of Dance Arts, and the company says it is entering its 34th season. Each December it performs a full length Nutcracker for local audiences, with dancers chosen at auditions in early fall. Parents of the dancers volunteer backstage, according to the academy&rsquo;s site."
+],
+"tip": "The $29 seats are the lowest price level, a budget friendly way to try a full length Nutcracker with kids.",
+"host": [
+"Dallas Repertoire Ballet",
+"https://www.eisemanncenter.com/event/?i=12303"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Dallas Repertoire Ballet&rsquo;s Nutcracker in Hill Performance Hall in Richardson",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2351 Performance Dr, Richardson, TX 75082",
+"from": "/christmas-events/richardson-tx"
+},
+{
+"slug": "the-nutcracker-by-tuzer-ballet-at-the-eisemann-center-richardson-tx",
+"raw_name": "The Nutcracker by Tuzer Ballet at the Eisemann Center",
+"town": "Richardson",
+"tag": "Holiday show",
+"venue": "Eisemann Center, Hill Performance Hall",
+"street": "2351 Performance Dr",
+"loc": "Richardson",
+"zip": "75082",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 2 pm; Sunday, December 20, 2026, 2 pm",
+"cost": "$46 to $112 with fees",
+"free": false,
+"ages": "Families with children; a ticket is needed for each person",
+"body": [
+"Tuzer Ballet&rsquo;s The Nutcracker returns to Hill Performance Hall at the Eisemann Center in Richardson for two matinees, Saturday, December 19, and Sunday, December 20, 2026, both at 2 pm. Tuzer says it has brought this production to North Texas families for over 40 years, always on the weekend just before Christmas.",
+"Professional soloists and young dancers perform choreography by Pat and Tanju Tuzer, with swirling snowflakes, festive gifts and the land of the Sugar Plum Fairy set to Tchaikovsky&rsquo;s score. Tickets on the Eisemann Center page run from $46 to $112 with fees included, plus a $2 order charge, and all sales are final."
+],
+"tip": "Both shows are 2 pm matinees, so this is an easy fit for families with children who nap or go to bed early.",
+"host": [
+"Tuzer Ballet",
+"https://www.eisemanncenter.com/event/?i=12345"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "The Nutcracker by Tuzer Ballet at the Eisemann Center in Richardson",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2351 Performance Dr, Richardson, TX 75082",
+"from": "/christmas-events/richardson-tx"
+},
+{
+"slug": "breakfast-with-santa-at-the-center-in-rockwall-tx",
+"raw_name": "Breakfast with Santa at The Center in Rockwall",
+"town": "Rockwall",
+"tag": "Santa visit",
+"venue": "The Center",
+"street": "108 E Washington St",
+"loc": "Rockwall",
+"zip": "75087",
+"d": [
+[
+"2026-12-12",
+"08:30",
+"10:00",
+""
+],
+[
+"2026-12-12",
+"10:30",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8:30 am and 10:30 am (Saturday, December 12, 2026, with two seatings: 8:30 to 10 am or 10:30 am to noon.)",
+"cost": "$7 residents, $9 non-residents, free for age 1 and under",
+"free": false,
+"ages": "All ages; age 1 and under free",
+"body": [
+"Rockwall Parks and Recreation hosts Breakfast with Santa on Saturday, December 12, 2026, at The Center, 108 East Washington Street, just off the downtown square. There are two seatings, 8:30 to 10 am and 10:30 am to noon, and the city says tickets are limited, so families must register ahead online through the city&rsquo;s ActiveNet system.",
+"Breakfast is pancakes, eggs, bacon and orange juice, followed by activities and crafts while children tell Santa what they hope to find under the tree. The city asks families to bring a camera. Tickets are $7 for Rockwall residents and $9 for non-residents, and children age 1 and under eat free."
+],
+"tip": "Choose the 8:30 am seating with toddlers, then walk two blocks to the square while they are still fresh.",
+"host": [
+"City of Rockwall Parks and Recreation",
+"https://www.rockwall.com/parks_santabreakfast.asp"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at The Center in Rockwall",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "108 E Washington St, Rockwall, TX 75087",
+"from": "/christmas-events/rockwall-tx"
+},
+{
+"slug": "christmas-parade-of-lights-in-downtown-royse-city-tx",
+"raw_name": "Christmas Parade of Lights in Downtown Royse City",
+"town": "Royse City",
+"tag": "Christmas parade",
+"venue": "Royse City Main Street, Downtown Royse City",
+"street": "Royse City",
+"loc": "Royse City",
+"zip": "75189",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6:30 to 8:30 pm (Saturday, December 12, 2026, 6:30 to 8:30 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Royse City Main Street hosts the 2026 Christmas Parade of Lights in downtown Royse City on Saturday, December 12, 2026. The city calendar lists the parade from 6:30 to 8:30 pm and calls it one of Royse City&rsquo;s favorite holiday traditions, with entries encouraged to light up their floats, trucks and trailers.",
+"This year&rsquo;s theme is Red Lights and Blue, a patriotic twist in recognition of America 250. Businesses, organizations, community groups, families, first responders and holiday characters can take part, and registration for entries is free through Main Street. Families who prefer to watch can find a curb along the downtown route before the 6:30 pm start."
+],
+"tip": "Bring chairs or blankets and claim a curb spot well before 6:30 pm.",
+"host": [
+"Royse City Main Street",
+"https://roysecity.com/calendar.aspx?EID=920"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas Parade of Lights in Downtown Royse City",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Royse City, TX 75189",
+"from": "/christmas-events/rockwall-tx"
+},
+{
+"slug": "brunch-at-the-north-pole-at-the-rowlett-public-library-tx",
+"raw_name": "Brunch at the North Pole at the Rowlett Public Library",
+"town": "Rowlett",
+"tag": "Santa visit",
+"venue": "Rowlett Public Library",
+"street": "3900 Main St",
+"loc": "Rowlett",
+"zip": "75088",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 11 am",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Rowlett Public Library turns into the North Pole on Saturday, December 19, 2026, at 11 am for Brunch at the North Pole. The library at 3900 Main Street, in the middle of downtown Rowlett, lists the morning on the City of Rowlett calendar as free, so families can simply come in from the cold the Saturday before Christmas week.",
+"The calendar promises a tasty brunch, a seasonal story and the chance to capture a festive photo with a special holiday visitor. It is one of the last holiday programs of the year at the library, which closes early on December 23 and stays closed on Christmas Eve and Christmas Day. Questions go to the library at (972) 412-6161."
+],
+"tip": "Bring a phone or camera for the photo with the holiday visitor, then walk Main Street to see the decorated Christmas trees.",
+"host": [
+"Rowlett Public Library",
+"https://www.rowletttx.gov/m/calendar/event/detail/17658"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Brunch at the North Pole at the Rowlett Public Library",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3900 Main St, Rowlett, TX 75088",
+"from": "/christmas-events/rowlett-tx"
+},
+{
+"slug": "christmas-trees-on-main-rowlett-tx",
+"raw_name": "Christmas Trees on Main",
+"town": "Rowlett",
+"tag": "Decorated tree walk",
+"venue": "Downtown Rowlett",
+"street": "4000 Main St",
+"loc": "Rowlett",
+"zip": "75088",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "On display December 1 to 31, 2026",
+"cost": "Free to view",
+"free": true,
+"ages": "All ages",
+"body": [
+"The trees sparkle with solar-powered lights, and every one is decorated differently, so it makes a fun walk for kids to pick their favorite."
+],
+"tip": "Walk the trees on the evening of the Holiday Main Street Fest on December 5, or come back on a quieter weeknight to see them without the crowds.",
+"host": [
+"City of Rowlett Community Engagement and Special Events",
+"https://www.rowletttx.gov/2279/Christmas-Trees-on-Main"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Trees on Main in Rowlett",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4000 Main St, Rowlett, TX 75088",
+"from": "/christmas-events/rowlett-tx"
+},
+{
+"slug": "christmas-tree-lighting-and-candy-crawl-terrell-tx",
+"raw_name": "Christmas Tree Lighting and Candy Crawl",
+"town": "Terrell",
+"tag": "Tree lighting and candy crawl",
+"venue": "Downtown Terrell, Historic Downtown Terrell",
+"street": "Terrell",
+"loc": "Terrell",
+"zip": "75160",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 to 7 pm",
+"cost": "Free activities",
+"free": true,
+"ages": "All ages",
+"body": [
+"The night ends with the lighting of the City of Terrell Christmas tree on the lot at Moore Avenue and Rockwall Street."
+],
+"tip": "Bring a small bag for candy and work your way toward Moore Ave and Rockwall St by 7 pm for the tree lighting.",
+"host": [
+"Downtown Terrell",
+"https://business.terrelltexas.com/events/details/christmas-tree-lighting-candy-crawl-5065133"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Tree Lighting and Candy Crawl in Terrell",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Terrell, TX 75160",
+"from": "/christmas-events/terrell-tx"
+},
+{
+"slug": "terrell-christmas-parade-tx",
+"raw_name": "Terrell Christmas Parade",
+"town": "Terrell",
+"tag": "Morning parade",
+"venue": "Moore Ave (U.S. Hwy 80)",
+"street": "from Ninth Street to Adelaide Street",
+"loc": "Terrell",
+"zip": "75160",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 to 11 am",
+"cost": "Free to watch",
+"free": true,
+"ages": "All ages",
+"body": [
+"Expect antique cars, riding clubs and horses, Terrell ISD bands and drill teams, motorcycle clubs, fire trucks, tow trucks and floats."
+],
+"tip": "A 10 am parade means no bedtime battles. Fire trucks line up on Ninth Street, so the start of the route is a good spot for truck fans.",
+"host": [
+"Terrell Chamber of Commerce and Convention and Visitors Bureau",
+"https://business.terrelltexas.com/events/details/terrell-christmas-parade-5065134"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Terrell Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "from Ninth Street to Adelaide Street, Terrell, TX 75160",
+"from": "/christmas-events/terrell-tx"
+}
+]
+}

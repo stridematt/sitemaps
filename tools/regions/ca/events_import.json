@@ -56,8 +56,8 @@
 "d": [
 [
 "2026-12-19",
-"10:00",
-"13:00",
+"",
+"",
 ""
 ]
 ],
@@ -94,8 +94,8 @@
 "d": [
 [
 "2026-12-20",
-"09:00",
-"12:00",
+"",
+"",
 ""
 ]
 ],
@@ -518,8 +518,8 @@
 "d": [
 [
 "2026-12-19",
-"14:00",
-"16:30",
+"",
+"",
 ""
 ]
 ],
@@ -655,6 +655,44 @@
 "from": "/christmas-events/costa-mesa-ca"
 },
 {
+"slug": "santas-express-train-and-reindeer-carousel-at-south-coast-plaza-costa-mesa-ca",
+"raw_name": "Santa's Express Train and Reindeer Carousel at South Coast Plaza",
+"town": "Costa Mesa",
+"tag": "Christmas event",
+"venue": "South Coast Plaza",
+"street": "3333 Bristol St",
+"loc": "Costa Mesa",
+"zip": "92626",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2027-01-01"
+]
+],
+"when": "Friday, November 20, 2026 to Friday, January 1, 2027 (Santa&rsquo;s Express Train runs November 20 to January 1, open all center hours. Santa photos in Santa&rsquo;s Village start November 21.)",
+"cost": "$2 per ride",
+"free": false,
+"ages": "All ages",
+"body": [
+"South Coast Plaza runs Santa&rsquo;s Express Train from November 20, 2026 through January 1, 2027, open all center hours. Children ride the little train for $2 in the Crate &amp; Barrel Wing on level 2, and the mall says children over 42 inches tall or weighing more than 70 pounds are not permitted on this ride.",
+"The mall&rsquo;s Reindeer Carousel in Carousel Court also costs $2 a ride, and its carousel horses are dressed as Santa&rsquo;s reindeer. Both rides take credit, debit, Apple Pay or South Coast Plaza gift cards only, with no cash. A ride is complimentary with any Santa photo purchase, and Santa&rsquo;s Village in Carousel Court opens for photos from November 21."
+],
+"tip": "Bring a card or gift card because both rides are cash free, and keep the train height and weight limits in mind.",
+"host": [
+"South Coast Plaza",
+"https://www.southcoastplaza.com/holiday/santas-express-train-and-reindeer-carousel/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s Express Train and Reindeer Carousel at South Coast Plaza in Costa Mesa",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3333 Bristol St, Costa Mesa, CA 92626",
+"from": "/christmas-events/costa-mesa-ca"
+},
+{
 "slug": "snoopy-house-at-costa-mesa-city-hall-ca",
 "raw_name": "Snoopy House at Costa Mesa City Hall",
 "town": "Costa Mesa",
@@ -666,8 +704,50 @@
 "d": [
 [
 "2026-12-11",
-"",
-"",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-13",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-14",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-15",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-16",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-17",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"20:30",
 ""
 ]
 ],
@@ -728,6 +808,44 @@
 "ty": "crafts",
 "signup": "Free; details on the host&rsquo;s page",
 "geo": "1855 Park Ave, Costa Mesa, CA 92627",
+"from": "/christmas-events/costa-mesa-ca"
+},
+{
+"slug": "winter-fest-oc-at-oc-fair-and-event-center-costa-mesa-ca",
+"raw_name": "Winter Fest OC at OC Fair & Event Center",
+"town": "Costa Mesa",
+"tag": "Christmas lights",
+"venue": "OC Fair & Event Center, Lot A",
+"street": "88 Fair Dr",
+"loc": "Costa Mesa",
+"zip": "92626",
+"d": [
+[
+"2026-11-27",
+"16:00",
+"22:00",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027, 4 to 10 pm (Nov 27-29: Fri 5-10 pm, Sat 4-11 pm, Sun 4-10 pm. Dec 3-5: Thu 5-10, Fri 4-11, Sat 4-10. Dec 10-13: Thu and Fri 5-10, Sat 4-11, Sun 4-10. Dec 17 to Jan 3: Mon-Fri 5-10, Sat 4-11, Sun 4-10, with Dec 31 from 5 pm to 12:30 am.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Winter Fest OC returns to Lot A at the OC Fair &amp; Event Center from November 27, 2026 through January 3, 2027. The fairgrounds page calls it SoCal&rsquo;s largest winter festival, with ice tubing, ice skating under the star, mini slides, snowball tossing and freshly falling snow, plus more than 30 carnival rides and attractions.",
+"Nightly tree lighting ceremonies, live entertainment, holiday treats and photo spots round out the evening. The fairgrounds lists general admission prices as varying and does not print them, and parking is $15. The event is produced by PSQ Production, an independent promoter, which the OC Fair &amp; Event Center says it hosts."
+],
+"tip": "Hours change by week and day, so check the schedule before you go and plan for the $15 parking.",
+"host": [
+"OC Fair &amp; Event Center",
+"https://ocfair.com/event/winter-fest-oc-2026/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Fest OC at OC Fair &amp; Event Center in Costa Mesa",
+"ty": "lights market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "88 Fair Dr, Costa Mesa, CA 92626",
 "from": "/christmas-events/costa-mesa-ca"
 },
 {
@@ -837,6 +955,44 @@
 "from": "/christmas-events/dana-point-ca"
 },
 {
+"slug": "happy-harbor-days-holiday-lights-at-dana-point-harbor-ca",
+"raw_name": "Happy Harbor Days Holiday Lights at Dana Point Harbor",
+"town": "Dana Point",
+"tag": "Christmas lights",
+"venue": "Dana Point Harbor",
+"street": "34571 Golden Lantern",
+"loc": "Dana Point",
+"zip": "92629",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2027-01-10"
+]
+],
+"when": "Thursday, November 26, 2026 to Sunday, January 10, 2027 (The lights come on after sunset. Happy Harbor Days runs from November 12, 2026 through January 10, 2027.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Dana Point Harbor&rsquo;s 2026 holiday schedule began with more than 700,000 LED lights illuminating the waterfront for the harbor&rsquo;s annual Happy Harbor Days celebration, which runs through January 10, 2027, according to the harbor&rsquo;s own press release. Visit Dana Point lists a Holiday Night Market among the harbor&rsquo;s events as well.",
+"The City of Dana Point and the Dana Point Harbor partners also show holiday-themed displays including the illuminated well sculpture, the Harbor VW bus and the Happy Harbor Days sign. The press release does not print a price for viewing the lights."
+],
+"tip": "Visit after sunset when the lights are on, and pair it with the Boat Parade of Lights on December 11 to 13.",
+"host": [
+"Dana Point Harbor",
+"https://danapointharbor.com/holiday-festivities-abound-in-dana-point-harbor-event-lineup/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Happy Harbor Days Holiday Lights at Dana Point Harbor",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "34571 Golden Lantern, Dana Point, CA 92629",
+"from": "/christmas-events/dana-point-ca"
+},
+{
 "slug": "holiday-market-at-dana-point-harbor-ca",
 "raw_name": "Holiday Market at Dana Point Harbor",
 "town": "Dana Point",
@@ -848,8 +1004,8 @@
 "d": [
 [
 "2026-12-19",
-"10:00",
-"15:00",
+"",
+"",
 ""
 ]
 ],
@@ -1050,8 +1206,8 @@
 "d": [
 [
 "2026-12-19",
-"09:00",
-"12:00",
+"",
+"",
 ""
 ]
 ],
@@ -1210,8 +1366,8 @@
 "d": [
 [
 "2026-12-12",
-"11:00",
-"12:30",
+"",
+"",
 ""
 ]
 ],
@@ -1248,6 +1404,12 @@
 "d": [
 [
 "2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
 "",
 "",
 ""
@@ -1432,8 +1594,8 @@
 "d": [
 [
 "2026-12-20",
-"11:00",
-"13:00",
+"",
+"",
 ""
 ]
 ],
@@ -1456,6 +1618,44 @@
 "ty": "santa",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "7905 Irvine Center Drive, Irvine, CA 92618",
+"from": "/christmas-events/irvine-ca"
+},
+{
+"slug": "dream-glow-festival-at-wild-rivers-waterpark-irvine-ca",
+"raw_name": "Dream Glow Festival at Wild Rivers Waterpark",
+"town": "Irvine",
+"tag": "Christmas lights",
+"venue": "Wild Rivers Waterpark",
+"street": "8770 Irvine Center Dr",
+"loc": "Irvine",
+"zip": "92618",
+"d": [
+[
+"2026-11-06",
+"17:00",
+"21:00",
+"2026-12-30"
+]
+],
+"when": "Friday, November 6, 2026 to Wednesday, December 30, 2026, 5 to 9 pm (Open select nights from November 6 to December 30, 5 pm to about 9 or 9:30 pm. See the Wild Rivers calendar for your date.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Dream Glow Festival returns to Wild Rivers Waterpark in Irvine for 2026 with what it calls a brand-new light experience, a themed light show open November 6 through December 30, from 5 pm to 9 or 9:30 pm. Destination Irvine lists a Christmas Fantasy area among its themed displays.",
+"The festival&rsquo;s site is the ticket source and lists a Thanksgiving special of 20 percent off with promo code THANKS20. Wild Rivers&rsquo; own calendar lists Dream Glow nights from 5 to 9 pm and lists the festival on select nights only, so check the calendar for your date. We did not find a printed ticket price."
+],
+"tip": "Check the Wild Rivers calendar for the exact nights, since it lists Dream Glow only on select dates.",
+"host": [
+"Dream Glow Festival",
+"https://www.dreamglowfestival.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Dream Glow Festival at Wild Rivers Waterpark in Irvine",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8770 Irvine Center Dr, Irvine, CA 92618",
 "from": "/christmas-events/irvine-ca"
 },
 {
@@ -1586,6 +1786,44 @@
 "ty": "lights",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "5380 3/4 University Dr, Irvine, CA 92612",
+"from": "/christmas-events/irvine-ca"
+},
+{
+"slug": "ice-skating-at-irvine-spectrum-center-ca",
+"raw_name": "Ice Skating at Irvine Spectrum Center",
+"town": "Irvine",
+"tag": "Christmas event",
+"venue": "Ice Rink at SunWheel Court, Irvine Spectrum Center",
+"street": "670 Spectrum Center Dr",
+"loc": "Irvine",
+"zip": "92618",
+"d": [
+[
+"2026-11-27",
+"14:00",
+"21:30",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027, 2 to 9:30 pm (Sessions Sunday to Thursday at 2, 4, 6 and 8 pm, and Friday and Saturday at 2, 4, 6, 8 and 10 pm, each 90 minutes. Closed December 25. Christmas Eve sessions at 2, 4 and 6 pm. Skate with Santa is a separate session on December 5, 10 to 11:30 am.)",
+"cost": "$24 to $27",
+"free": false,
+"ages": "All ages",
+"body": [
+"The outdoor Ice Rink at SunWheel Court in Irvine Spectrum Center is open through January 3, 2027, in 90-minute sessions starting at 2 pm. General admission is $27 with skate rental or $24 if you bring your own skates, and seniors 62 and older and military guests with ID pay $24.",
+"The rink lists Themed Thursdays on December 3 (Ducks Night), December 10 (UCI Night) and December 17 (Ugly Sweater Night), with $5 off in person for guests in the theme. It is closed Thanksgiving Day and Christmas Day. Helmets and socks are $8 each, and online Jump the Line tickets are $45."
+],
+"tip": "Tickets are sold at the rink booth in SunWheel Court or online, not at Guest Services, and the rink may close in bad weather so call ahead.",
+"host": [
+"Irvine Spectrum Center",
+"https://www.irvinespectrumcenter.com/entertainment/attractions/ice-rink"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Ice Skating at Irvine Spectrum Center",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "670 Spectrum Center Dr, Irvine, CA 92618",
 "from": "/christmas-events/irvine-ca"
 },
 {
@@ -1806,7 +2044,7 @@
 "d": [
 [
 "2026-12-20",
-"09:00",
+"",
 "",
 ""
 ]
@@ -1948,8 +2186,8 @@
 "d": [
 [
 "2026-12-11",
-"18:00",
-"20:30",
+"",
+"",
 ""
 ]
 ],
@@ -2074,7 +2312,7 @@
 "d": [
 [
 "2026-12-15",
-"19:30",
+"",
 "",
 ""
 ]
@@ -2273,8 +2511,8 @@
 "d": [
 [
 "2026-12-12",
-"15:00",
-"22:00",
+"",
+"",
 ""
 ]
 ],
@@ -2611,8 +2849,8 @@
 "d": [
 [
 "2026-12-12",
-"17:00",
-"19:00",
+"",
+"",
 ""
 ]
 ],
@@ -2687,8 +2925,8 @@
 "d": [
 [
 "2026-12-12",
-"10:00",
-"15:00",
+"",
+"",
 ""
 ]
 ],
@@ -2749,6 +2987,44 @@
 "ty": "lights train",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "Irvine Regional Park, 1 Irvine Park Road, Orange, CA 92869",
+"from": "/christmas-events/orange-ca"
+},
+{
+"slug": "santas-village-at-irvine-park-railroad-orange-ca",
+"raw_name": "Santa's Village at Irvine Park Railroad",
+"town": "Orange",
+"tag": "Santa visit",
+"venue": "Irvine Park Railroad, Irvine Regional Park",
+"street": "1 Irvine Park Rd",
+"loc": "Orange",
+"zip": "92869",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-30"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 30, 2026 (Open November 27 from 10 am to 9 pm, weekdays 4 to 9 pm and weekends 10 am to 9 pm, with extended hours of 10 am to 9 pm December 14 to 30. Closed December 24 and 25.)",
+"cost": "Free to enter, activity tickets $8 each",
+"free": true,
+"ages": "All ages",
+"body": [
+"Irvine Park Railroad&rsquo;s Santa&rsquo;s Village is open from November 27 to December 30, 2026, and is closed December 24 and 25. The railroad says entry is free and no reservations are needed, so families can stroll through thousands of lights and festive decorations and take free picture scenes.",
+"Activities run on tickets that cost $8 each, with a book of 15 tickets for $100. They include a moon bounce, cookie decorating, ice fishing, carnival games, Rudolph Racers, Blizzard Ball, a craft corner and a mini digger. To meet Santa you board the Christmas Train, which must be reserved in advance."
+],
+"tip": "Book Christmas Train tickets first if you want to see Santa, since the village itself needs no reservation.",
+"host": [
+"Irvine Park Railroad",
+"https://www.irvineparkrailroad.com/events/santas-village/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa&rsquo;s Village at Irvine Park Railroad in Orange",
+"ty": "santa train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1 Irvine Park Rd, Orange, CA 92869",
 "from": "/christmas-events/orange-ca"
 },
 {
@@ -2845,8 +3121,80 @@
 "d": [
 [
 "2026-12-18",
-"10:00",
-"19:00",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+],
+[
+"2026-12-25",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+],
+[
+"2026-12-29",
+"",
+"",
+""
+],
+[
+"2026-12-30",
+"",
+"",
 ""
 ]
 ],
@@ -2883,8 +3231,8 @@
 "d": [
 [
 "2026-12-19",
-"16:00",
-"21:00",
+"",
+"",
 ""
 ]
 ],
@@ -3021,8 +3369,8 @@
 "d": [
 [
 "2026-12-11",
-"19:30",
-"21:00",
+"",
+"",
 ""
 ]
 ],
@@ -3059,8 +3407,8 @@
 "d": [
 [
 "2026-12-19",
-"17:00",
-"21:00",
+"",
+"",
 ""
 ]
 ],
@@ -3083,6 +3431,44 @@
 "ty": "history",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "3101 W Harvard St, Santa Ana, CA 92704",
+"from": "/christmas-events/santa-ana-ca"
+},
+{
+"slug": "gingerbread-wonderland-at-discovery-cube-orange-county-santa-ana-ca",
+"raw_name": "Gingerbread Wonderland at Discovery Cube Orange County",
+"town": "Santa Ana",
+"tag": "Christmas event",
+"venue": "Discovery Cube Orange County",
+"street": "2500 N Main St",
+"loc": "Santa Ana",
+"zip": "92705",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"17:00",
+"2027-01-03"
+]
+],
+"when": "Saturday, December 5, 2026 to Sunday, January 3, 2027, 10 am to 5 pm (Open December 5-6, 12-13, 19-24 and December 26 to January 3, from 10 am to 5 pm. Santa&rsquo;s Cottage visits are December 6-7, 13-14 and 20-24, 11 am to 3 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Gingerbread Wonderland is Discovery Cube Orange County&rsquo;s holiday experience, open on select days from December 5, 2026 through January 3, 2027. The museum lists a holiday sing-along, the Runaway Sleigh Theater, a towering indoor toboggan slide called Frosting Falls and the Sugar Rush Arcade, all built around hands-on science.",
+"Santa&rsquo;s Cottage has special visits for photos on December 6-7, 13-14 and 20-24 from 11 am to 3 pm. Gingerbread demonstrations with a pastry chef run at 11:30 am and 1:30 pm on weekend dates. The page says Gingerbread Wonderland is included with general admission or membership, and it does not print a ticket price."
+],
+"tip": "Activities are listed as subject to change, so check the Discovery Cube page and buy tickets in advance for the date you want.",
+"host": [
+"Discovery Cube Orange County",
+"https://www.discoverycube.org/orange-county/events/gingerbread-wonderland-oc/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Gingerbread Wonderland at Discovery Cube Orange County in Santa Ana",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2500 N Main St, Santa Ana, CA 92705",
 "from": "/christmas-events/santa-ana-ca"
 },
 {
@@ -3387,8 +3773,8 @@
 "d": [
 [
 "2026-12-12",
-"10:00",
-"11:30",
+"",
+"",
 ""
 ]
 ],
@@ -3514,8 +3900,8 @@
 "d": [
 [
 "2026-12-18",
-"19:00",
-"20:00",
+"",
+"",
 ""
 ]
 ],
@@ -3670,8 +4056,8 @@
 "d": [
 [
 "2026-12-12",
-"09:00",
-"16:00",
+"",
+"",
 ""
 ]
 ],
@@ -3708,8 +4094,8 @@
 "d": [
 [
 "2026-12-13",
-"16:00",
-"18:30",
+"",
+"",
 ""
 ]
 ],
@@ -4082,8 +4468,8 @@
 "d": [
 [
 "2026-12-20",
-"13:00",
-"14:00",
+"",
+"",
 ""
 ]
 ],
@@ -4120,8 +4506,8 @@
 "d": [
 [
 "2026-12-12",
-"15:00",
-"21:00",
+"",
+"",
 ""
 ]
 ],
@@ -4461,6 +4847,44 @@
 ],
 "/california-events/inland-empire/best-christmas-activities": [
 {
+"slug": "festival-of-lights-holiday-competition-big-bear-lake-ca",
+"raw_name": "Festival of Lights Holiday Competition",
+"town": "Big Bear Lake",
+"tag": "Christmas lights",
+"venue": "Visit Big Bear and the Big Bear Chamber, Homes and businesses around Big Bear Valley",
+"street": "Big Bear Lake",
+"loc": "Big Bear Lake",
+"zip": "92315",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 31, 2026 (All month, December 1 through 31, 2026, with no set hours, as a community lights contest.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Big Bear&rsquo;s Festival of Lights Holiday Competition turns the whole valley into a driving map. Homes and businesses light up their properties for the December 1 to 31, 2026 contest, and the public votes online starting December 1. Registration closed November 27, and entries go on an official display map.",
+"Voters pick one display per category, and everyone who votes is automatically entered in a drawing for a $200 dining credit. The three categories are Classic Alpine Christmas, Cinematic Spectacle and Tis the Spirit of the Season, split into business and residential divisions. Prizes top $10,000 in cash, including $800 for first place, and winners are announced January 12, 2027. Visit Big Bear runs the contest. The page lists no cost to vote. Pick a clear evening and drive the map with the kids as navigators."
+],
+"tip": "Drive the valley after dark with a thermos of cocoa, and check the host page for how displays are listed.",
+"host": [
+"Visit Big Bear and the Big Bear Chamber",
+"https://www.bigbear.com/events/holiday-competition/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Festival of Lights Holiday Competition in Big Bear Lake",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Big Bear Lake, CA 92315",
+"from": "/christmas-events/big-bear-lake-ca"
+},
+{
 "slug": "santa-at-lake-arrowhead-village-ca",
 "raw_name": "Santa at Lake Arrowhead Village",
 "town": "Lake Arrowhead",
@@ -4571,6 +4995,82 @@
 "from": "/christmas-events/big-bear-lake-ca"
 },
 {
+"slug": "santas-village-christmas-at-skypark-with-breakfast-and-tea-skyforest-ca",
+"raw_name": "Santa's Village Christmas at SkyPark with Breakfast and Tea",
+"town": "Skyforest",
+"tag": "Santa visit",
+"venue": "SkyPark at Santa's Village",
+"street": "28950 State Highway 18",
+"loc": "Skyforest",
+"zip": "92385",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2027-01-10"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 10, 2027 (The season runs November 7 to January 10, open Thursday to Sunday from 10 am plus every day November 23 to 29 and December 21 to 31, closed December 25 and January 1, according to SkyPark.)",
+"cost": "Tickets from $65, peak dates higher",
+"free": false,
+"ages": "All ages",
+"body": [
+"SkyPark at Santa&rsquo;s Village in Skyforest, on Highway 18 above Lake Arrowhead, runs its holiday season from November 7 to January 10. Daily admission includes a nightly tree lighting, shows, ice skating and Santa visits, with Santa reservations made in person. It is open Thursday to Sunday and daily during Thanksgiving week and December 21 to 31.",
+"Breakfast with Santa at 9 am costs $75 for adults and $65 for children 3 to 17 and seniors 65 and up, and Tea with Mrs. Claus at 1 pm is $40 per person on select dates from November 27 to 29 and December 5 to 6, 12 to 13 and 18 to 20. The park&rsquo;s pages show two ticket price lists, so check the ticket page for the current price on your date."
+],
+"tip": "Book Breakfast with Santa or Tea with Mrs. Claus early, and check the ticket page for your date since peak days cost more.",
+"host": [
+"SkyPark at Santa&rsquo;s Village",
+"https://skyparksantasvillage.com/hours-and-admission/buy-tickets/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s Village Christmas at SkyPark with Breakfast and Tea in Skyforest",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "28950 State Highway 18, Skyforest, CA 92385",
+"from": "/christmas-events/big-bear-lake-ca"
+},
+{
+"slug": "wild-lights-and-santa-paws-at-big-bear-alpine-zoo-big-bear-lake-ca",
+"raw_name": "Wild Lights and Santa Paws at Big Bear Alpine Zoo",
+"town": "Big Bear Lake",
+"tag": "Christmas lights",
+"venue": "Big Bear Alpine Zoo",
+"street": "42801 Moonridge Road",
+"loc": "Big Bear Lake",
+"zip": "92315",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Thursday, November 26, 2026 to Sunday, January 3, 2027 (Wild Lights runs November 13 to January 3, Thursday to Sunday from 5 to 8 pm, and daily during Thanksgiving, Christmas and New Year weeks. Santa Paws is December 12 and 19 from 11:30 am to 3 pm.)",
+"cost": "Wild Lights $20, under 5 free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Big Bear Alpine Zoo turns its grounds into a winter light show for Wild Lights, open November 13 through January 3, Thursday to Sunday from 5 to 8 pm, and every day during Thanksgiving, Christmas and New Year weeks. The zoo stays open until 9 pm on November 26 to 28. Admission to Wild Lights is $20, and children under 5 are free.",
+"Santa Paws brings Santa to the zoo on December 12 and 19 from 11:30 am to 3 pm, with regular zoo admission. The zoo at 42801 Moonridge Road cares for rescued and injured native animals, and the Friends of the Big Bear Alpine Zoo list the season&rsquo;s events on their site."
+],
+"tip": "Visit at dusk, wear warm layers and check the zoo&rsquo;s page for evening closing times during holiday weeks.",
+"host": [
+"Big Bear Alpine Zoo",
+"https://www.bigbear.com/events/santa-paws-at-big-bear-zoo/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Wild Lights and Santa Paws at Big Bear Alpine Zoo in Big Bear Lake",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "42801 Moonridge Road, Big Bear Lake, CA 92315",
+"from": "/christmas-events/big-bear-lake-ca"
+},
+{
 "slug": "winter-pop-ups-chino-ca",
 "raw_name": "Winter Pop Ups",
 "town": "Chino",
@@ -4631,8 +5131,8 @@
 "d": [
 [
 "2026-12-11",
-"19:00",
-"21:00",
+"",
+"",
 ""
 ]
 ],
@@ -4669,8 +5169,8 @@
 "d": [
 [
 "2026-12-19",
-"09:00",
-"11:00",
+"",
+"",
 ""
 ]
 ],
@@ -4707,8 +5207,8 @@
 "d": [
 [
 "2026-12-10",
-"19:00",
-"21:00",
+"",
+"",
 ""
 ]
 ],
@@ -4745,8 +5245,8 @@
 "d": [
 [
 "2026-12-10",
-"15:00",
-"17:00",
+"",
+"",
 ""
 ]
 ],
@@ -4783,8 +5283,8 @@
 "d": [
 [
 "2026-12-12",
-"11:00",
-"13:30",
+"",
+"",
 ""
 ]
 ],
@@ -4858,8 +5358,8 @@
 "d": [
 [
 "2026-12-15",
-"16:00",
-"19:00",
+"",
+"",
 ""
 ]
 ],
@@ -4946,8 +5446,8 @@
 "d": [
 [
 "2026-12-12",
-"13:00",
-"15:00",
+"",
+"",
 ""
 ]
 ],
@@ -5022,7 +5522,7 @@
 "d": [
 [
 "2026-12-19",
-"09:00",
+"",
 "",
 ""
 ]
@@ -5110,7 +5610,7 @@
 "d": [
 [
 "2026-12-19",
-"18:00",
+"",
 "",
 ""
 ]
@@ -5247,6 +5747,44 @@
 "from": "/christmas-events/ontario-ca"
 },
 {
+"slug": "historic-nativity-scenes-on-euclid-avenue-ontario-ca",
+"raw_name": "Historic Nativity Scenes on Euclid Avenue",
+"town": "Ontario",
+"tag": "Christmas lights",
+"venue": "GOCAL Greater Ontario California, Historic Euclid Avenue",
+"street": "Ontario",
+"loc": "Ontario",
+"zip": "91764",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2027-01-01"
+]
+],
+"when": "Thursday, November 26, 2026 to Friday, January 1, 2027 (On display from Thanksgiving through New Year&rsquo;s Day, according to the Christmas on Euclid schedule.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Christmas on Euclid Experience, produced by Greater Ontario California, sets out the historic Nativity scenes along Euclid Avenue from Thanksgiving through New Year&rsquo;s Day. The tradition goes back to 1922, and the schedule lists the scenes first among the 2026 holiday events on the avenue.",
+"Families can stroll the tree lined avenue at their own pace, since the display runs through the whole season rather than on a single night. The organizer describes the Christmas on Euclid events as free and family friendly, and its Know Before You Go page asks visitors to bring the kids and wear walking shoes."
+],
+"tip": "Park on the side streets off Euclid Avenue, where parking is first come, first served, and wear walking shoes.",
+"host": [
+"GOCAL Greater Ontario California",
+"https://www.gocalevents.org/p/christmas-on-euclid/schedule"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Historic Nativity Scenes on Euclid Avenue in Ontario",
+"ty": "lights history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Ontario, CA 91764",
+"from": "/christmas-events/ontario-ca"
+},
+{
 "slug": "gingerbread-village-at-rock-hill-church-rancho-cucamonga-ca",
 "raw_name": "Gingerbread Village at Rock Hill Church",
 "town": "Rancho Cucamonga",
@@ -5258,8 +5796,8 @@
 "d": [
 [
 "2026-12-13",
-"17:00",
-"19:00",
+"",
+"",
 ""
 ]
 ],
@@ -5282,6 +5820,44 @@
 "ty": "crafts history",
 "signup": "Free; details on the host&rsquo;s page",
 "geo": "10700 Town Center Drive, Rancho Cucamonga, CA 91730",
+"from": "/christmas-events/rancho-cucamonga-ca"
+},
+{
+"slug": "nightly-holiday-light-shows-at-victoria-gardens-rancho-cucamonga-ca",
+"raw_name": "Nightly Holiday Light Shows at Victoria Gardens",
+"town": "Rancho Cucamonga",
+"tag": "Christmas lights",
+"venue": "Chaffey Town Square, Victoria Gardens",
+"street": "12505 N Mainstreet",
+"loc": "Rancho Cucamonga",
+"zip": "91739",
+"d": [
+[
+"2026-11-26",
+"18:30",
+"19:30",
+"2026-12-24"
+]
+],
+"when": "Thursday, November 26, 2026 to Thursday, December 24, 2026, 6:30 to 7:30 pm (Shows run Monday to Saturday at 6:30 and 7:30 pm and Sunday at 5:30 and 6:30 pm, through December 24.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Victoria Gardens turns Chaffey Town Square into a holiday light and music spectacular every evening through December 24, 2026. Synchronized lights dance to well known holiday songs around the square, and the mall describes the show as transforming Town Square into a festive wonderland.",
+"There are two shows each night, at 6:30 and 7:30 pm Monday to Saturday and at 5:30 and 6:30 pm on Sunday. The 45 foot tree from Mt. Shasta stands in the same square, and Santa Photos run in Chaffey Town Square too, so families can combine a show with a visit to Santa."
+],
+"tip": "Pick the first show of the evening for younger kids and check the Sunday times, which start an hour earlier.",
+"host": [
+"Victoria Gardens",
+"https://www.shopvictoriagardens.com/events/nightly-holiday-light-shows"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Nightly Holiday Light Shows at Victoria Gardens in Rancho Cucamonga",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "12505 N Mainstreet, Rancho Cucamonga, CA 91739",
 "from": "/christmas-events/rancho-cucamonga-ca"
 },
 {
@@ -5334,8 +5910,8 @@
 "d": [
 [
 "2026-12-11",
-"18:30",
-"20:30",
+"",
+"",
 ""
 ]
 ],
@@ -5410,8 +5986,8 @@
 "d": [
 [
 "2026-12-12",
-"11:00",
-"13:00",
+"",
+"",
 ""
 ]
 ],
@@ -5472,6 +6048,44 @@
 "ty": "show",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "12505 Cultural Center Dr, Rancho Cucamonga, CA 91739",
+"from": "/christmas-events/rancho-cucamonga-ca"
+},
+{
+"slug": "thoroughbred-holiday-lights-drive-thru-rancho-cucamonga-ca",
+"raw_name": "Thoroughbred Holiday Lights Drive-Thru",
+"town": "Rancho Cucamonga",
+"tag": "Christmas lights",
+"venue": "City of Rancho Cucamonga (traffic plan; the display is resident-led), Thoroughbred and Jennet Streets (Alta Loma)",
+"street": "Rancho Cucamonga",
+"loc": "Rancho Cucamonga",
+"zip": "91737",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"23:00",
+"2026-12-24"
+]
+],
+"when": "Friday, December 4, 2026 to Thursday, December 24, 2026, 5 to 11 pm (The city sets Drive-Thru Only access from December 4 through December 24, 5 to 11 pm; the lights themselves are turned on by the homeowners, who are asked to switch off by 10 pm on weeknights and 11 pm on weekends.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Thoroughbred and Jennet Streets in Alta Loma are the best known Christmas lights in Rancho Cucamonga. Neighbors decorate their homes each year, and the City of Rancho Cucamonga publishes the 2026 access plan. From December 4 through December 24, the streets are Drive-Thru Only from 5 to 11 pm, so families see the display from the car.",
+"The City is clear that this is a resident-led display and not a city event, and it does not set the hours the lights are on. Everyone must stay in the vehicle with seatbelts fastened, nobody may stop inside the loop and there are no public restrooms or shuttles, so plan snacks and a stop elsewhere."
+],
+"tip": "Go on a weeknight if you can, and keep kids buckled in the car, since the City does not allow stopping or walking the loop from 5 to 11 pm.",
+"host": [
+"City of Rancho Cucamonga (traffic plan; the display is resident-led)",
+"https://www.cityofrc.us/holidaylights"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Thoroughbred Holiday Lights Drive-Thru in Rancho Cucamonga",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Rancho Cucamonga, CA 91737",
 "from": "/christmas-events/rancho-cucamonga-ca"
 },
 {
@@ -5656,8 +6270,8 @@
 "d": [
 [
 "2026-12-23",
-"10:00",
-"14:00",
+"",
+"",
 ""
 ]
 ],
@@ -5694,8 +6308,8 @@
 "d": [
 [
 "2026-12-12",
-"14:00",
-"16:00",
+"",
+"",
 ""
 ]
 ],
@@ -6010,7 +6624,7 @@
 "d": [
 [
 "2026-12-19",
-"10:00",
+"",
 "",
 ""
 ]
@@ -6085,7 +6699,7 @@
 "d": [
 [
 "2026-12-12",
-"12:00",
+"",
 "",
 ""
 ]
@@ -6125,8 +6739,8 @@
 "d": [
 [
 "2026-12-12",
-"10:00",
-"14:00",
+"",
+"",
 ""
 ]
 ],
@@ -6200,8 +6814,8 @@
 "d": [
 [
 "2026-12-19",
-"10:00",
-"12:00",
+"",
+"",
 ""
 ]
 ],
@@ -6750,8 +7364,8 @@
 "d": [
 [
 "2026-12-12",
-"19:00",
-"21:00",
+"",
+"",
 ""
 ]
 ],
@@ -6908,8 +7522,8 @@
 "d": [
 [
 "2026-12-12",
-"12:00",
-"14:00",
+"",
+"",
 ""
 ]
 ],
@@ -7458,8 +8072,8 @@
 "d": [
 [
 "2026-12-12",
-"11:00",
-"13:00",
+"",
+"",
 ""
 ]
 ],
@@ -7496,8 +8110,8 @@
 "d": [
 [
 "2026-12-12",
-"10:00",
-"13:00",
+"",
+"",
 ""
 ]
 ],
@@ -7668,8 +8282,8 @@
 "d": [
 [
 "2026-12-12",
-"18:30",
-"19:30",
+"",
+"",
 ""
 ]
 ],
@@ -7750,8 +8364,8 @@
 "d": [
 [
 "2026-12-19",
-"09:00",
-"13:00",
+"",
+"",
 ""
 ]
 ],
@@ -7901,6 +8515,44 @@
 "from": "/christmas-events/carlsbad-ca"
 },
 {
+"slug": "the-sea-star-search-with-the-elf-on-the-shelf-at-sea-life-carlsbad-ca",
+"raw_name": "The Sea Star Search with The Elf on the Shelf at SEA LIFE Carlsbad",
+"town": "Carlsbad",
+"tag": "Christmas event",
+"venue": "SEA LIFE Aquarium at LEGOLAND California Resort",
+"street": "1 Legoland Dr",
+"loc": "Carlsbad",
+"zip": "92008",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027, 11:30 am (Runs through January 3 during aquarium hours; the LEGOLAND hours page showed 11:30 am to 6:30 pm on the day checked, so confirm the hours for your date)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families with kids",
+"body": [
+"SEA LIFE Aquarium at LEGOLAND California Resort in Carlsbad runs The Sea Star Search with The Elf on the Shelf from November 20 to January 3. Kids pick up an activity sheet as they enter, then track down interactive points around the aquarium and solve challenges to help Scout Elves put missing decorations back on the undersea Christmas tree.",
+"Each challenge rewards a piece of the Christmas Sea Star, and the finished souvenir is theirs to keep. SEA LIFE&rsquo;s page doesn&rsquo;t list a price for the aquarium alone and only points to the LEGOLAND ticket page, so the cost is shown as not listed. Admission is included with select LEGOLAND hopper tickets and annual passes, and a SEA LIFE-only ticket is sold."
+],
+"tip": "Grab the activity sheet at the entrance and start the elf challenges before you tour the rest of the aquarium.",
+"host": [
+"SEA LIFE Aquarium Carlsbad",
+"https://www.visitsealife.com/california/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Sea Star Search with The Elf on the Shelf at SEA LIFE Carlsbad",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Legoland Dr, Carlsbad, CA 92008",
+"from": "/christmas-events/carlsbad-ca"
+},
+{
 "slug": "winter-wonderland-and-merry-mean-one-meet-and-greet-at-the-shoppes-ca",
 "raw_name": "Winter Wonderland and Merry Mean One Meet and Greet at The Shoppes at Carlsbad",
 "town": "Carlsbad",
@@ -7956,8 +8608,8 @@
 "d": [
 [
 "2026-12-13",
-"10:00",
-"13:00",
+"",
+"",
 ""
 ]
 ],
@@ -7994,8 +8646,98 @@
 "d": [
 [
 "2026-12-11",
-"",
-"",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-14",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-15",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-16",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-21",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-24",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-25",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"16:00",
+"21:00",
 ""
 ]
 ],
@@ -8276,8 +9018,8 @@
 "d": [
 [
 "2026-12-10",
-"17:00",
-"18:30",
+"",
+"",
 ""
 ]
 ],
@@ -8347,6 +9089,44 @@
 "from": "/christmas-events/escondido-ca"
 },
 {
+"slug": "ups-and-downtown-roller-rink-in-downtown-escondido-ca",
+"raw_name": "Ups and Downtown Roller Rink in Downtown Escondido",
+"town": "Escondido",
+"tag": "Christmas event",
+"venue": "Escondido Downtown Business Association, Ups and Downtown Roller Rink on Maple Street",
+"street": "Escondido",
+"loc": "Escondido",
+"zip": "92025",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+"2026-12-27"
+]
+],
+"when": "Saturday, December 5, 2026 to Sunday, December 27, 2026 (Weekends noon to 8 pm and weekdays 3 to 8 pm; noon to 8 pm every day the week of December 20; closed December 24 and 25.)",
+"cost": "$5 rink fee",
+"free": false,
+"ages": "All ages",
+"body": [
+"Ups and Downtown Roller Rink sets up on Maple Street, south of Grand Avenue, in Historic Downtown Escondido, and runs December 5 through December 27, 2026. During its regular schedule the rink is open noon to 8 p.m. on weekends and 3 to 8 p.m. on weekdays, which makes Saturday, December 5 a noon-to-8 p.m. day.",
+"Skaters can bring their own skates or rent a pair on site. A limited supply of youth protective gear is available, and the host asks you to bring your own if you have it. Hours stretch to noon to 8 p.m. during the week of December 20, and the rink is closed December 24 and 25. The Escondido Downtown Business Association&rsquo;s page lists no price."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Escondido Downtown Business Association",
+"https://www.downtownescondido.com/holidays-downtown-escondido"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Ups and Downtown Roller Rink in Downtown Escondido",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Escondido, CA 92025",
+"from": "/christmas-events/escondido-ca"
+},
+{
 "slug": "world-ballet-company-the-nutcracker-in-escondido-ca",
 "raw_name": "World Ballet Company The Nutcracker in Escondido",
 "town": "Escondido",
@@ -8358,8 +9138,8 @@
 "d": [
 [
 "2026-12-27",
-"18:00",
-"19:40",
+"",
+"",
 ""
 ]
 ],
@@ -8396,8 +9176,8 @@
 "d": [
 [
 "2026-12-19",
-"08:30",
-"10:30",
+"",
+"",
 ""
 ]
 ],
@@ -8434,8 +9214,8 @@
 "d": [
 [
 "2026-12-12",
-"13:00",
-"15:00",
+"",
+"",
 ""
 ]
 ],
@@ -8520,6 +9300,44 @@
 "ty": "show",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "1656 Highway 78, Julian, CA 92036",
+"from": "/christmas-events/julian-ca"
+},
+{
+"slug": "gingerbread-house-display-at-julian-town-hall-ca",
+"raw_name": "Gingerbread House Display at Julian Town Hall",
+"town": "Julian",
+"tag": "Christmas event",
+"venue": "Julian Town Hall",
+"street": "2129 Main St",
+"loc": "Julian",
+"zip": "92036",
+"d": [
+[
+"2026-12-08",
+"10:00",
+"16:00",
+"2026-12-17"
+]
+],
+"when": "Tuesday, December 8, 2026 to Thursday, December 17, 2026, 10 am to 4 pm (daily)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"From Tuesday, December 8, through Thursday, December 17, 2026, Julian Town Hall on Main Street turns into a gingerbread gallery. The Julian Chamber of Commerce asked the community to build gingerbread houses, and the finished houses go on display inside Town Hall from 10 am to 4 pm each day, according to the Visit Julian events calendar.",
+"The display is free. Families who want to take part can bring their own gingerbread house to Town Hall, and the chamber says it will be happy to put it on display. Town Hall is also where the Letters to Santa desk is set up all season, so children can write to Santa during the same stop."
+],
+"tip": "Bring a homemade gingerbread house in the first days of the display so it can join the community collection.",
+"host": [
+"Julian Chamber of Commerce",
+"https://events.timely.fun/gvps21e5/event/78495727/20261208100000"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Gingerbread House Display at Julian Town Hall",
+"ty": "show crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2129 Main St, Julian, CA 92036",
 "from": "/christmas-events/julian-ca"
 },
 {
@@ -8634,7 +9452,7 @@
 "d": [
 [
 "2026-12-13",
-"17:30",
+"",
 "",
 ""
 ]
@@ -8672,8 +9490,8 @@
 "d": [
 [
 "2026-12-12",
-"11:00",
-"14:30",
+"",
+"",
 ""
 ]
 ],
@@ -8734,6 +9552,148 @@
 "ty": "show",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "1 Barnard Dr, Oceanside, CA 92056",
+"from": "/christmas-events/oceanside-ca"
+},
+{
+"slug": "christmas-light-show-spectacular-at-calvary-chapel-oceanside-ca",
+"raw_name": "Christmas Light Show Spectacular at Calvary Chapel Oceanside",
+"town": "Oceanside",
+"tag": "Christmas lights",
+"venue": "Calvary Chapel Oceanside",
+"street": "3715 Oceanic Way",
+"loc": "Oceanside",
+"zip": "92056",
+"d": [
+[
+"2026-11-30",
+"17:30",
+"21:45",
+"2026-12-31"
+]
+],
+"when": "Monday, November 30, 2026 to Thursday, December 31, 2026, 5:30 to 9:45 pm (Sunday to Friday 5:30 to 9:45 pm; Saturdays 7:30 to 9:45 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Calvary Chapel Oceanside turns on its Christmas Light Show Spectacular on Monday, November 30, 2026, and runs it through December 31 at 3715 Oceanic Way. The church counts more than 30,000 lights, and visitors can walk the campus or watch from their cars with 98.9 FM tuned in for the story and music.",
+"Hours are 5:30 to 9:45 p.m. Sunday through Friday and 7:30 to 9:45 p.m. on Saturdays. The show is free and listed for all ages. The church&rsquo;s calendar also runs separate Light Up the Night family evenings on December 5 and 19, and a youth theater production on December 4 and 5, each with its own details."
+],
+"tip": "Pick a weeknight if you have little ones, since the show starts at 5:30 pm instead of 7:30 pm on Saturdays.",
+"host": [
+"Calvary Chapel Oceanside",
+"https://www.calvaryoceanside.org/christmas"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Christmas Light Show Spectacular at Calvary Chapel Oceanside",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3715 Oceanic Way, Oceanside, CA 92056",
+"from": "/christmas-events/oceanside-ca"
+},
+{
+"slug": "coaster-holiday-express-oceanside-ca",
+"raw_name": "COASTER Holiday Express",
+"town": "Oceanside",
+"tag": "Santa visit",
+"venue": "Oceanside Transit Center",
+"street": "235 S Tremont St",
+"loc": "Oceanside",
+"zip": "92054",
+"d": [
+[
+"2026-12-05",
+"10:15",
+"",
+""
+],
+[
+"2026-12-05",
+"12:30",
+"",
+""
+],
+[
+"2026-12-05",
+"14:30",
+"",
+""
+],
+[
+"2026-12-05",
+"17:00",
+"",
+""
+],
+[
+"2026-12-06",
+"10:15",
+"",
+""
+],
+[
+"2026-12-06",
+"12:30",
+"",
+""
+],
+[
+"2026-12-06",
+"14:30",
+"",
+""
+],
+[
+"2026-12-06",
+"17:00",
+"",
+""
+],
+[
+"2026-12-12",
+"10:15",
+"",
+""
+],
+[
+"2026-12-12",
+"12:30",
+"",
+""
+],
+[
+"2026-12-12",
+"14:30",
+"",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 10:15 am; Saturday, December 5, 2026, 12:30 pm; Saturday, December 5, 2026, 2:30 pm; Saturday, December 5, 2026, 5 pm; Sunday, December 6, 2026, 10:15 am; Sunday, December 6, 2026, 12:30 pm",
+"cost": "$35 per ticket",
+"free": false,
+"ages": "All ages",
+"body": [
+"COASTER Holiday Express runs four departures from the Oceanside Transit Center on Saturday, Dec. 5, 2026: 10:15 a.m., 12:30 p.m., 2:30 p.m. and 5 p.m. NCTD describes an approximately 60-minute round trip to Solana Beach Station and back without stopping.",
+"Santa Claus and his carolers visit each train car with songs, storytelling and a book reading, and children get gifts and wish lists to fill out. A mailbox at the Oceanside Transit Center takes the finished lists after the ride. Tickets are $35 each, with a limit of six per transaction, and children 2 and under ride free on an adult&rsquo;s lap. NCTD recommends the train for ages 3 to 10. Boarding opens 30 minutes before departure."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"North County Transit District",
+"https://gonctd.com/holidayexpress/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "COASTER Holiday Express in Oceanside",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "235 S Tremont St, Oceanside, CA 92054",
 "from": "/christmas-events/oceanside-ca"
 },
 {
@@ -8836,8 +9796,8 @@
 "d": [
 [
 "2026-12-26",
-"16:30",
-"20:00",
+"",
+"",
 ""
 ]
 ],
@@ -9049,8 +10009,14 @@
 [
 "2026-12-11",
 "15:30",
-"",
-"2026-12-12"
+"20:30",
+""
+],
+[
+"2026-12-12",
+"15:30",
+"20:30",
+""
 ]
 ],
 "when": "Friday, December 11, 2026, 3:30 pm to 8:30 pm; Friday, December 11, 2026, 3:30 pm to 8:30 pm; Saturday, December 12, 2026, 3:30 pm to 8:30 pm, 3:30 pm to 8:30 pm",
@@ -9086,7 +10052,7 @@
 "d": [
 [
 "2026-12-13",
-"10:00",
+"",
 "",
 ""
 ]
@@ -9180,8 +10146,8 @@
 "d": [
 [
 "2026-12-13",
-"13:00",
-"17:00",
+"",
+"",
 ""
 ]
 ],
@@ -9262,8 +10228,8 @@
 "d": [
 [
 "2026-12-10",
-"15:00",
-"17:00",
+"",
+"",
 ""
 ]
 ],
@@ -9564,8 +10530,8 @@
 "d": [
 [
 "2026-12-15",
-"17:00",
-"18:30",
+"",
+"",
 ""
 ]
 ],
@@ -9602,8 +10568,8 @@
 "d": [
 [
 "2026-12-13",
-"17:00",
-"19:00",
+"",
+"",
 ""
 ]
 ],
@@ -9640,7 +10606,7 @@
 "d": [
 [
 "2026-12-11",
-"14:30",
+"",
 "",
 ""
 ]
@@ -9678,8 +10644,8 @@
 "d": [
 [
 "2026-12-13",
-"12:00",
-"16:00",
+"",
+"",
 ""
 ]
 ],
@@ -9716,8 +10682,8 @@
 "d": [
 [
 "2026-12-12",
-"10:00",
-"14:00",
+"",
+"",
 ""
 ]
 ],
@@ -9826,6 +10792,44 @@
 ],
 "/california-events/chula-vista/best-christmas-activities": [
 {
+"slug": "a-very-furry-christmas-celebration-at-sesame-place-san-diego-chula-vista-ca",
+"raw_name": "A Very Furry Christmas Celebration at Sesame Place San Diego",
+"town": "Chula Vista",
+"tag": "Holiday show",
+"venue": "Sesame Place San Diego",
+"street": "2052 Entertainment Circle",
+"loc": "Chula Vista",
+"zip": "91911",
+"d": [
+[
+"2026-11-07",
+"12:00",
+"18:00",
+"2027-01-03"
+]
+],
+"when": "Saturday, November 7, 2026 to Sunday, January 3, 2027, noon to 6 pm (Open Saturdays and Sundays plus select dates from November 7, 2026, through January 3, 2027. November park hours are mostly 12 to 6 pm; Sesame Place posts each day&rsquo;s hours and showtimes on its park calendar.)",
+"cost": "Included with park admission",
+"free": false,
+"ages": "All ages; made for young children",
+"body": [
+"Sesame Place San Diego in Chula Vista turns into a Christmas park for A Very Furry Christmas Celebration, running weekends plus select dates from November 7, 2026, through January 3, 2027. The park adds thousands of twinkling lights, holiday decorations, an all-new Christmas Tree Maze and a daily Grand Illumination of a 24-foot tree on Big Bird&rsquo;s Beach Lawn.",
+"Elmo, Cookie Monster, Abby Cadabby and friends ride festive floats in the Sesame Street Christmas Cavalcade, and kids can dance at the Furry Friends Christmas Dance Party. Photos with Santa Claus and Cookie Claus, Christmas Storytime and dry rides such as Elmo&rsquo;s Rockin&rsquo; Rockets are part of the day. The event is included with park admission, and no reservation is needed."
+],
+"tip": "Check the park calendar before you go, since the park is closed on many weekdays and showtimes are posted about a week ahead.",
+"host": [
+"Sesame Place San Diego",
+"https://sesameplace.com/san-diego/tickets/"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "A Very Furry Christmas Celebration at Sesame Place San Diego in Chula Vista",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2052 Entertainment Circle, Chula Vista, CA 91911",
+"from": "/christmas-events/chula-vista-ca"
+},
+{
 "slug": "celebrate-christmas-and-christmas-fair-at-hilltop-tabernacle-chula-vista-ca",
 "raw_name": "Celebrate Christmas and Christmas Fair at Hilltop Tabernacle",
 "town": "Chula Vista",
@@ -9837,8 +10841,8 @@
 "d": [
 [
 "2026-12-13",
-"17:00",
-"19:00",
+"",
+"",
 ""
 ]
 ],
@@ -10253,8 +11257,8 @@
 "d": [
 [
 "2026-12-19",
-"17:00",
-"20:00",
+"",
+"",
 ""
 ]
 ],
@@ -10291,8 +11295,8 @@
 "d": [
 [
 "2026-12-12",
-"15:00",
-"18:00",
+"",
+"",
 ""
 ]
 ],
@@ -10379,8 +11383,8 @@
 "d": [
 [
 "2026-12-12",
-"09:00",
-"13:00",
+"",
+"",
 ""
 ]
 ],
@@ -10403,6 +11407,44 @@
 "ty": "santa",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "1845 Strand Way, Coronado, CA 92118",
+"from": "/christmas-events/coronado-ca"
+},
+{
+"slug": "lambs-festival-of-christmas-fargo-north-of-normal-coronado-ca",
+"raw_name": "Lamb's Festival of Christmas: Fargo North of Normal",
+"town": "Coronado",
+"tag": "Holiday show",
+"venue": "Lamb's Players Theatre",
+"street": "1142 Orange Ave",
+"loc": "Coronado",
+"zip": "92118",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2026-12-27"
+]
+],
+"when": "Thursday, November 26, 2026 to Sunday, December 27, 2026, 2 pm (curtain times vary: Wednesdays 2 and 7 pm, Thursdays and Fridays 7 pm, Saturdays 2 and 7 pm, Sundays 2 pm)",
+"cost": "$48 to $118 by seat and performance",
+"free": false,
+"ages": "Families; youth 5 to 17 half price",
+"body": [
+"Lamb&rsquo;s Players Theatre on Orange Avenue stages its 2026 Festival of Christmas, Fargo North of Normal, through December 27. Written and directed by Kerry Meads, the show follows a rising star, a real estate mogul, a precocious child and an octogenarian who all want the same dream property as their new home by Christmas, with music of the season at its heart.",
+"Wednesday shows are at 2 and 7 pm, Thursday to Saturday at 7 pm, and weekend matinees at 2 pm. Wednesday and evening seats cost $48, $78 or $98, and weekend matinee seats $68, $98 or $118, with tickets $20 less through December 6. The theater offers half price to youth 5 to 17 through its free under 35 Club."
+],
+"tip": "Sign your child up for the free under 35 Club before you buy, and bring ID with a date of birth to collect discounted tickets at the box office.",
+"host": [
+"Lamb&rsquo;s Players Theatre",
+"https://purchase.lambsplayers.org/EventAvailability?EventId=802&ref=bookNow&scroll=timeAndDates"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Lamb&rsquo;s Festival of Christmas: Fargo North of Normal in Coronado",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1142 Orange Ave, Coronado, CA 92118",
 "from": "/christmas-events/coronado-ca"
 },
 {
@@ -10527,8 +11569,8 @@
 "d": [
 [
 "2026-12-13",
-"16:45",
-"19:00",
+"",
+"",
 ""
 ]
 ],
@@ -10609,8 +11651,8 @@
 "d": [
 [
 "2026-12-19",
-"08:00",
-"11:00",
+"",
+"",
 ""
 ]
 ],
@@ -10647,8 +11689,8 @@
 "d": [
 [
 "2026-12-12",
-"10:00",
-"14:00",
+"",
+"",
 ""
 ]
 ],
@@ -10685,8 +11727,8 @@
 "d": [
 [
 "2026-12-19",
-"15:00",
-"16:30",
+"",
+"",
 ""
 ]
 ],
@@ -10765,6 +11807,44 @@
 "ty": "crafts",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "2100 Greenfield Dr, El Cajon, CA 92019",
+"from": "/christmas-events/el-cajon-ca"
+},
+{
+"slug": "photos-with-santa-at-parkway-plaza-el-cajon-ca",
+"raw_name": "Photos with Santa at Parkway Plaza",
+"town": "El Cajon",
+"tag": "Santa visit",
+"venue": "Parkway Plaza",
+"street": "415 Fletcher Pkwy",
+"loc": "El Cajon",
+"zip": "92020",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026, 11 am (Santa hours vary by day; November 21 to December 17: Mon to Thu 11 am to 7 pm, Fri and Sat 11 am to 8 pm, Sun 11 am to 6 pm; December 18 to 23: 11 am to 8 pm; Christmas Eve 9 am to 4 pm)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Parkway Plaza in El Cajon has Santa for photos from November 21 to December 24, 2026. Through December 17 he is there 11 am to 7 pm Monday to Thursday, 11 to 8 Friday and Saturday, and 11 to 6 Sunday. December 18 to 23 is 11 am to 8 pm daily, and Christmas Eve is 9 am to 4 pm.",
+"Santa takes a break from 3 to 4 pm Monday to Saturday and 3 to 3:30 pm on Sunday. The mall&rsquo;s page sends families to an online booking site to reserve a spot and doesn&rsquo;t list a price, so the cost is shown as not listed. Sensory Santa is December 13."
+],
+"tip": "Reserve a time online first, and avoid arriving during Santa&rsquo;s daily break between 3 and 4 pm.",
+"host": [
+"Parkway Plaza",
+"https://visitparkwayplaza.com/event/photos-with-santa/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa at Parkway Plaza in El Cajon",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "415 Fletcher Pkwy, El Cajon, CA 92020",
 "from": "/christmas-events/el-cajon-ca"
 },
 {
@@ -11063,8 +12143,8 @@
 "d": [
 [
 "2026-12-11",
-"18:00",
-"20:00",
+"",
+"",
 ""
 ]
 ],
@@ -11213,8 +12293,8 @@
 "d": [
 [
 "2026-12-12",
-"15:00",
-"20:00",
+"",
+"",
 ""
 ]
 ],
@@ -11501,8 +12581,8 @@
 "d": [
 [
 "2026-12-19",
-"14:00",
-"16:00",
+"",
+"",
 ""
 ]
 ],
@@ -11525,6 +12605,44 @@
 "ty": "outing",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "9310 Fanita Parkway, Santee, CA 92071",
+"from": "/christmas-events/santee-ca"
+},
+{
+"slug": "starlight-circle-christmas-lights-santee-ca",
+"raw_name": "Starlight Circle Christmas Lights",
+"town": "Santee",
+"tag": "Christmas lights",
+"venue": "Starlight Circle residents, via the City of Santee, Starlight Circle neighborhood",
+"street": "Santee",
+"loc": "Santee",
+"zip": "92071",
+"d": [
+[
+"2026-12-01",
+"17:30",
+"22:00",
+"2026-12-25"
+]
+],
+"when": "Tuesday, December 1, 2026 to Friday, December 25, 2026, 5:30 to 10 pm (lights come on at sundown, most houses lit until about 10 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Every December the homes of the Starlight Circle neighborhood in Santee light up for the holidays. The residents run the display themselves; the City of Santee is not the sponsor but posts visitor information. The neighborhood&rsquo;s own page lists the lights from December 1 to 25, coming on at sundown, with most houses lit from about 5:30 to 10 pm.",
+"The city is clear that the display is free and asks visitors not to pay anyone to view it. Families may walk or drive through. Free parking is at Santana High School, where portable restrooms stand Friday through Sunday. From November 30 to January 4 the city posts temporary no parking on Tomel Court, and sidewalk vendors need a Santee license."
+],
+"tip": "Park for free at Santana High School and walk the loop, which lets the kids stop at every house without holding up a line of cars.",
+"host": [
+"Starlight Circle residents, via the City of Santee",
+"https://www.cityofsanteeca.gov/visitors/starlight-circle"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Starlight Circle Christmas Lights in Santee",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Santee, CA 92071",
 "from": "/christmas-events/santee-ca"
 },
 {
@@ -11583,8 +12701,8 @@
 "d": [
 [
 "2026-12-11",
-"16:00",
-"19:00",
+"",
+"",
 ""
 ]
 ],
@@ -11611,6 +12729,44 @@
 }
 ],
 "/california-events/riverside/best-christmas-activities": [
+{
+"slug": "christmas-comes-alive-dos-lagos-christmas-light-show-corona-ca",
+"raw_name": "Christmas Comes Alive Dos Lagos Christmas Light Show",
+"town": "Corona",
+"tag": "Christmas lights",
+"venue": "The Shops at Dos Lagos",
+"street": "2780 Cabot Dr",
+"loc": "Corona",
+"zip": "92883",
+"d": [
+[
+"2026-11-27",
+"16:30",
+"21:00",
+"2026-12-27"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 27, 2026, 4:30 to 9 pm (Nightly from November 27 to December 27 with set hours: 4:30 to 9 pm Thursdays and Sundays, 4:30 to 10 pm Fridays and Saturdays, 4:30 to 9 pm December 21 to 23, 4 to 7 pm December 24 and 4:30 to 9 pm December 26 and 27.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Shops at Dos Lagos in Corona hosts Christmas Comes Alive, a Christmas light show with synchronized lights, music and larger than life holiday displays, from November 27 through December 27, 2026. The center lists planned evening hours that change by night, with Fridays and Saturdays running until 10 pm.",
+"Admission is ticketed with date based rates, and the center also offers optional holiday train experiences. Professionally printed Santa photo packages and daytime Santa train experiences are available on select dates through December 24. The host page does not print a ticket price, so check the ticket link for your night."
+],
+"tip": "Pick your night on the Dos Lagos ticket page first, since rates change by date and Fridays and Saturdays stay open an hour later.",
+"host": [
+"The Shops at Dos Lagos",
+"https://shopdoslagos.com/event/christmas-comes-alive-dos-lagos-christmas-light-show/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Comes Alive Dos Lagos Christmas Light Show in Corona",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2780 Cabot Dr, Corona, CA 92883",
+"from": "/christmas-events/corona-ca"
+},
 {
 "slug": "santa-photos-at-toms-farms-corona-ca",
 "raw_name": "Santa Photos at Tom's Farms",
@@ -11848,8 +13004,8 @@
 "d": [
 [
 "2026-12-19",
-"14:00",
-"18:00",
+"",
+"",
 ""
 ]
 ],
@@ -11886,8 +13042,8 @@
 "d": [
 [
 "2026-12-13",
-"13:00",
-"17:00",
+"",
+"",
 ""
 ]
 ],
@@ -11924,8 +13080,8 @@
 "d": [
 [
 "2026-12-12",
-"08:00",
-"12:00",
+"",
+"",
 ""
 ]
 ],
@@ -11948,6 +13104,44 @@
 "ty": "santa",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "29995 Evans Rd, Menifee, CA 92586",
+"from": "/christmas-events/moreno-valley-ca"
+},
+{
+"slug": "santa-visits-and-special-events-with-santa-at-moreno-valley-mall-ca",
+"raw_name": "Santa Visits and Special Events with Santa at Moreno Valley Mall",
+"town": "Moreno Valley",
+"tag": "Santa visit",
+"venue": "Moreno Valley Mall, Center Court",
+"street": "22500 Town Cir",
+"loc": "Moreno Valley",
+"zip": "92553",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (From Friday, November 27 through Christmas Eve in Center Court. Special nights: Santa Cares sensory friendly visits on December 6 and Pet Nights on December 7 and 21. Hours are not printed on the host page, so check the booking page.)",
+"cost": "Free (photo packages for purchase)",
+"free": true,
+"ages": "All ages",
+"body": [
+"Moreno Valley Mall brings back Santa Wonder photos in Center Court starting November 27, 2026, presented by Cherry Hill Programs. The mall adds Special Events with Santa, including Pet Nights on December 7 and 21 when guests can bring a furry friend for a photo, and a Santa Cares sensory friendly session on December 6 for guests with special needs.",
+"The mall says Santa visits are always free and photo packages are available for purchase. It also lists Pajama Parties and Ugly Sweater Parties among the themed events. Reservations are encouraged and are made on the booking page linked from the mall&rsquo;s event listing, which also shows the hours for each day."
+],
+"tip": "Reserve a time on the booking page, and choose the December 6 Santa Cares session if your child needs a quieter, sensory friendly visit.",
+"host": [
+"Moreno Valley Mall",
+"https://whereissanta.com/mall/1211"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Visits and Special Events with Santa at Moreno Valley Mall",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "22500 Town Cir, Moreno Valley, CA 92553",
 "from": "/christmas-events/moreno-valley-ca"
 },
 {
@@ -11999,8 +13193,8 @@
 "d": [
 [
 "2026-12-12",
-"10:00",
-"14:00",
+"",
+"",
 ""
 ]
 ],
@@ -12037,8 +13231,8 @@
 "d": [
 [
 "2026-12-19",
-"09:00",
-"11:30",
+"",
+"",
 ""
 ]
 ],
@@ -12061,6 +13255,44 @@
 "ty": "santa",
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "101 N D St, Perris, CA 92570",
+"from": "/christmas-events/perris-ca"
+},
+{
+"slug": "the-polar-express-train-ride-at-southern-california-railway-museum-perris-ca",
+"raw_name": "THE POLAR EXPRESS Train Ride at Southern California Railway Museum",
+"town": "Perris",
+"tag": "Christmas event",
+"venue": "Southern California Railway Museum",
+"street": "2201 S A St",
+"loc": "Perris",
+"zip": "92570",
+"d": [
+[
+"2026-11-12",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Thursday, November 12, 2026 to Thursday, December 31, 2026 (Select dates from mid November through December 31, 2026. Departure times and prices vary by date, so pick a date on the official schedule. The whole experience at the museum and on the train takes about two hours, and guests should arrive about an hour before the listed time.)",
+"cost": "Child (ages 2 to 11) $49.25 to $81.25, adult $56.25 to $88.25, depending on the departure",
+"free": false,
+"ages": "All ages; child price for ages 2 to 11",
+"body": [
+"Southern California Railway Museum in Perris runs THE POLAR EXPRESS Train Ride on select dates in November and December 2026. Set to the movie soundtrack, passengers take a one hour trip to meet Santa. Car hosts punch golden tickets, dancing chefs serve hot chocolate and a cookie, and Santa and his helpers board the train to greet every guest.",
+"Each guest receives the first gift of Christmas. Tickets use all-in pricing: value departures are $56.25 for adults and $49.25 for children ages 2 to 11, standard departures are $74.25 and $67.25, and premium departures are $88.25 and $81.25. The museum grounds are open only to ticket holders from November 9 through January 4, 2027."
+],
+"tip": "Arrive about an hour before your listed departure to park and check in, and pick a value departure if you want the lowest price.",
+"host": [
+"Southern California Railway Museum",
+"https://socalthepolarexpressride.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "THE POLAR EXPRESS Train Ride at Southern California Railway Museum in Perris",
+"ty": "train history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2201 S A St, Perris, CA 92570",
 "from": "/christmas-events/perris-ca"
 },
 {
@@ -12119,8 +13351,8 @@
 "d": [
 [
 "2026-12-11",
-"17:30",
-"21:30",
+"",
+"",
 ""
 ]
 ],
@@ -12196,7 +13428,7 @@
 "d": [
 [
 "2026-12-12",
-"09:00",
+"",
 "",
 ""
 ]
@@ -12234,8 +13466,8 @@
 "d": [
 [
 "2026-12-18",
-"18:00",
-"20:00",
+"",
+"",
 ""
 ]
 ],
@@ -12272,8 +13504,8 @@
 "d": [
 [
 "2026-12-12",
-"13:00",
-"16:00",
+"",
+"",
 ""
 ]
 ],
@@ -12310,8 +13542,8 @@
 "d": [
 [
 "2026-12-13",
-"15:00",
-"20:00",
+"",
+"",
 ""
 ]
 ],
@@ -12435,8 +13667,8 @@
 "d": [
 [
 "2026-12-12",
-"10:00",
-"13:00",
+"",
+"",
 ""
 ]
 ],
@@ -13144,7 +14376,37 @@
 "2026-12-12",
 "14:00",
 "",
-"2026-12-20"
+""
+],
+[
+"2026-12-12",
+"19:30",
+"",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"",
+""
+],
+[
+"2026-12-19",
+"19:30",
+"",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"",
+""
 ]
 ],
 "when": "Saturday, December 12, 2026, 2 pm; Saturday, December 12, 2026, 7:30 pm; Sunday, December 13, 2026, 2 pm; Saturday, December 19, 2026, 2 pm; Saturday, December 19, 2026, 7:30 pm; Sunday, December 20, 2026, 2 pm",
@@ -13335,8 +14597,8 @@
 "d": [
 [
 "2026-12-19",
-"18:30",
-"20:30",
+"",
+"",
 ""
 ]
 ],

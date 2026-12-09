@@ -60,7 +60,9 @@ Ontario Reindeer Run, Poway's Christmas in the Park, Santa at The Collection in 
 |---|---|
 | Split, import, recheck | done Dec 9 |
 | Guides, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages) |
-| PR, SQL, publish, live check | to do |
+| PR #964, SQL, publish, live check | done Dec 9; fix #966 (Long Beach and Chula Vista guide rows) |
+| 25 long-running events restored (date ranges misread) | done Dec 9, guides republished |
+| Phone check | no overflow, no small text; layout shift 0.07 to 0.134 per load, all from the ad bar landing above the header (site-wide: Los Angeles and Boston 0.056) |
 
 ## Files
 
