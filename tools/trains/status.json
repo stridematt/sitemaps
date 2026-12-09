@@ -1018,34 +1018,44 @@
   "price_high": 65,
   "tiers": [
    [
-    "Coach Class adult (18 to 61)",
+    "Coach Class adult (18 to 61), December 10 to 21",
     45.0,
-    "December 10 to 21; $55 on December 22 and 23"
+    ""
    ],
    [
-    "Coach Class child (2 to 17)",
+    "Coach Class child (2 to 17) or senior (62+), December 10 to 21",
     40.0,
-    "$50 on December 22 and 23"
+    ""
    ],
    [
-    "Coach Class senior (62+)",
-    40.0,
-    "$50 on December 22 and 23"
-   ],
-   [
-    "Deluxe Class adult (18 to 61)",
+    "Deluxe Class adult (18 to 61), December 10 to 21",
     55.0,
-    "December 10 to 21; $65 on December 22 and 23"
+    ""
    ],
    [
-    "Deluxe Class child (2 to 17)",
+    "Deluxe Class child (2 to 17) or senior (62+), December 10 to 21",
     50.0,
-    "$60 on December 22 and 23"
+    ""
    ],
    [
-    "Deluxe Class senior (62+)",
+    "Coach Class adult (18 to 61), December 22 and 23",
+    55.0,
+    ""
+   ],
+   [
+    "Coach Class child (2 to 17) or senior (62+), December 22 and 23",
     50.0,
-    "$60 on December 22 and 23"
+    ""
+   ],
+   [
+    "Deluxe Class adult (18 to 61), December 22 and 23",
+    65.0,
+    ""
+   ],
+   [
+    "Deluxe Class child (2 to 17) or senior (62+), December 22 and 23",
+    60.0,
+    ""
    ],
    [
     "Infant under 2, no seat",
