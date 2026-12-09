@@ -62,6 +62,12 @@ rep('Dates, times and seating from the railroad&rsquo;s FareHarbor booking calen
     'Dates, times and seating from the railroad&rsquo;s FareHarbor booking calendar, checked December 9, 2026.')
 rep(' Booking through these buttons supports Rally Takes the Train at no extra cost to you. Missed this year?', ' Missed this year?')
 
+# order the cards by date: the Christmas Lights Train (December 11) before the Santa Train (December 12)
+i = s.index('<li class="amx-trip amx-trip--xmas" id="ride-santa-train">'); j = s.index('<li class="amx-trip amx-trip--xmas" id="ride-christmas-lights-train">')
+k = s.index('</li>', j) + 5
+assert i < j and s[j - 1] == '\n'
+s = s[:i] + s[j:k] + '\n' + s[i:j - 1] + s[k:]
+
 # 3. History: the depot's own story from the Maryland Historical Trust (the hook's facts, in more depth) -------------
 rep('The station itself dates from about 1880.</p>',
     'The station itself dates from about 1880, in the railroad&rsquo;s history.</p>\n'
