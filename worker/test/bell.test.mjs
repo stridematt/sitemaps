@@ -1,0 +1,154 @@
+// The Christmas Live notification bell (src/bell/). Run: node test/bell.test.mjs
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import { BELL_JS, BELL_JS_PATH, BELL_JS_PREFIX, BELL_LOADER, bellInject, bellAsset } from "../src/bell/index.js";
+import { bellMin } from "../scripts/build_bell.mjs";
+import { siteDiet, SITE_DIET } from "../src/index.js";
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const page = `<html lang="en"><head><title>x</title></head><body><header id="header"></header><main>x</main></body></html>`;
+
+// the generated file
+{
+  assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
+  new Function(BELL_JS);
+  assert.ok(BELL_JS.length < 16000, "the bell stays small: " + BELL_JS.length);
+  assert.ok(!/[\u2013\u2014]|magical/i.test(BELL_JS), "voice: no dashes");
+  console.log("ok bell asset", BELL_JS.length, "characters");
+}
+// injection
+{
+  const a = bellInject(page, "/our-story");
+  assert.ok(a.includes('id="rtt-bell0"') && a.indexOf('id="rtt-bell0"') < a.indexOf("</head>"), "in <head>");
+  assert.equal(bellInject(a, "/our-story"), a, "once");
+  for (const p of ["/cart", "/checkout/x", "/config", "/account", "/commerce/orders"]) assert.equal(bellInject(page, p), page, "not on " + p);
+  assert.equal(bellInject("<p>no head</p>", "/x"), "<p>no head</p>");
+  assert.ok(BELL_LOADER.includes(BELL_JS_PATH) && BELL_JS_PATH.startsWith(BELL_JS_PREFIX) && /^\/rtt\/bell\.[a-z0-9]+\.js$/.test(BELL_JS_PATH));
+  assert.ok(BELL_LOADER.length < 1500 && BELL_LOADER.includes("data-rtt-inline"), "the loader stays in the page");
+  for (const [sig] of SITE_DIET) assert.ok(!BELL_LOADER.includes(sig), "no diet signature: " + sig);
+  const d = siteDiet(page, "/our-story");
+  assert.ok(d.includes('id="rtt-bell0"'), "every page gets it");
+  assert.equal(siteDiet(d, "/our-story"), d, "siteDiet stays idempotent");
+  assert.ok(!siteDiet(page, "/cart").includes('id="rtt-bell0"'));
+  console.log("ok bell injection");
+}
+// the script's address
+{
+  const r = bellAsset(BELL_JS_PATH, "GET");
+  assert.equal(await r.text(), BELL_JS);
+  assert.match(r.headers.get("cache-control"), /immutable/);
+  assert.match(r.headers.get("content-type"), /javascript/);
+  assert.match(bellAsset("/rtt/bell.old.js", "GET").headers.get("cache-control"), /max-age=600/, "an older name is not kept a year");
+  assert.equal(await bellAsset(BELL_JS_PATH, "HEAD").text(), "");
+  console.log("ok bell asset route");
+}
+// the loader in a browser
+function load(ls, opt = {}) {
+  const dom = new JSDOM(bellInject(page, "/our-story"), { url: "https://www.rallytakesthetrain.com/our-story", runScripts: "dangerously", pretendToBeVisual: true,
+    beforeParse(w) { for (const k in ls) w.localStorage.setItem(k, ls[k]); if (opt.chrome) w.chrome = {}; } });
+  return dom.window;
+}
+{
+  let w = load({});
+  assert.equal(w.__rtlAsk, 1, "the old invite card is retired");
+  assert.equal(w.localStorage.getItem("rtl-ask-n"), "2", "the footer block stops loading embed.js for the old card");
+  assert.equal(w.localStorage.getItem("rtl-bell-n"), null);
+  // jsdom never fires load for a script it will not fetch: the tag is what matters
+  await wait(2700);
+  assert.ok(w.document.querySelector(`script[src="${BELL_JS_PATH}"]`), "the bell loads a moment after the page has loaded");
+  w.close();
+  w = load({ "rtl-ask-n": "2" });
+  assert.equal(w.localStorage.getItem("rtl-bell-n"), "2", "a No thanks on the old card carries over (no card opening by itself)");
+  w.close();
+  w = load({ "rtl-ask-n": "2" }, { chrome: true });
+  assert.equal(w.localStorage.getItem("rtl-bell-n"), null, "Chrome: the old count only recorded the card that closed by itself");
+  w.close();
+  w = load({ "rtl-ask-n": "1" });
+  w.localStorage.setItem("rtl-ask-n", "2");   // second page view: nothing more is carried over
+  assert.equal(w.localStorage.getItem("rtl-bell-n"), null);
+  w.close();
+  for (const k of ["rg-push", "rg-rem", "rtl-bell-off"]) {
+    w = load({ [k]: "1" });
+    await wait(2700);
+    assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), k + ": nothing loads");
+    assert.equal(w.__rtlAsk, 1);
+    w.close();
+  }
+  console.log("ok bell loader");
+}
+// the bell in a browser
+async function bell(setup, path = "/our-story", html = page) {
+  const events = [];
+  const dom = new JSDOM(html, { url: "https://www.rallytakesthetrain.com" + path, runScripts: "dangerously", pretendToBeVisual: true,
+    beforeParse(w) { w.gtag = (a, name, p) => events.push(name + (p && (p.state || p.method || p.source || p.answer) ? ":" + (p.state || p.method || p.source || p.answer) : "")); setup && setup(w); } });
+  const w = dom.window; w.eval(BELL_JS); await wait(60);
+  return { w, d: w.document, events, q: (s) => w.document.querySelector(s), click: (s) => w.document.querySelector(s).dispatchEvent(new w.MouseEvent("click", { bubbles: true })) };
+}
+const push = (perm, answer) => (w) => {
+  let p = perm; const N = function () {};
+  Object.defineProperty(N, "permission", { get: () => p });
+  N.requestPermission = () => { w.__asked = (w.__asked || 0) + 1; p = answer; return Promise.resolve(answer); };
+  w.Notification = N; w.PushManager = function () {};
+  const reg = { pushManager: { subscribe: async () => ({ endpoint: "https://fcm.googleapis.com/fcm/send/x" }) } };
+  Object.defineProperty(w.navigator, "serviceWorker", { value: { register: async () => reg, ready: Promise.resolve(reg) }, configurable: true });
+  w.fetch = async (u, o) => { (w.__calls = w.__calls || []).push(String(u) + (o ? " " + o.body : "")); return { ok: true, json: async () => ({ key: "BGtSk7T2YR1g4_75nHraAumSpAfJBiW3nfzzuK7Ysn1N1EuQwf0uWZoCRTAITHGLmfYcC5OpOEFZoLZtW1w29qg" }) }; };
+};
+{
+  // a browser that can take notifications: the bell, the card, and the question only after a press
+  let t = await bell(push("default", "granted"));
+  const b = t.q(".rtb-b");
+  assert.ok(b && b.getAttribute("aria-label") === "Get Christmas Live notifications" && t.q(".rtb-tip").textContent === "Get Christmas Live notifications", "a bell with a tooltip");
+  assert.ok(!t.q(".rtn"), "no card until the bell is pressed");
+  t.click(".rtb-b");
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
+  assert.equal(b.getAttribute("aria-expanded"), "true");
+  assert.equal(t.w.__asked || 0, 0, "opening the card never asks the browser");
+  t.click(".rtn-y"); await wait(30);
+  assert.equal(t.w.__asked, 1);
+  assert.equal(t.w.localStorage.getItem("rg-push"), "1");
+  assert.ok(t.w.__calls.some((c) => /\/sub /.test(c) && /"endpoint":"https:\/\/fcm/.test(c) && /"tzo":/.test(c)), "the subscription is saved with rally-push");
+  assert.match(t.q(".rtn-t").textContent, /Notifications are on/);
+  assert.deepEqual(t.events, ["live_push_bell_click:ask", "live_push_invite_click:site_bell", "live_push_invite_answer:site_bell", "live_push_invite_on:site_bell", "live_notifications_on:site_bell"]);
+  t.w.close();
+
+  // the browser does not say yes: the card stays, with what to do next
+  t = await bell(push("default", "default"));
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(30);
+  assert.ok(t.q(".rtb.open") || t.q(".rtn"), "the card is still there");
+  assert.match(t.q(".rtn-t").textContent, /has not allowed notifications yet/);
+  assert.equal(t.q(".rtn-y").disabled, false);
+  assert.equal(t.w.localStorage.getItem("rg-push"), null);
+  t.click(".rtn-x");
+  assert.equal(t.q(".rtb-b").getAttribute("aria-expanded"), "false");
+  assert.ok(t.q(".rtb"), "closing the card keeps the bell");
+  t.w.close();
+
+  // blocked in the browser: how to unblock, and a calendar reminder; No thanks puts the bell away
+  t = await bell(push("denied", "denied"));
+  t.click(".rtb-b");
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "blocked");
+  assert.equal(t.d.querySelectorAll("a.rtn-c").length, 2);
+  assert.match(t.q('a.rtn-c[data-cal="google"]').href, /^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE&text=Christmas%20Live/);
+  assert.match(decodeURIComponent(t.q('a.rtn-c[data-cal="ics"]').href), /RRULE:FREQ=DAILY;COUNT=\d+\r\nSUMMARY:Christmas Live: new videos today/);
+  t.click(".rtn-n"); await wait(600);
+  assert.equal(t.w.localStorage.getItem("rtl-bell-off"), "1");
+  assert.ok(!t.q(".rtb"), "gone");
+  t.w.close();
+
+  // no notifications in this browser (an iPhone in Safari): the calendar reminder
+  t = await bell(null);
+  t.click(".rtb-b");
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "nopush");
+  t.q("a.rtn-c").addEventListener("click", (e) => e.preventDefault());
+  t.click("a.rtn-c");
+  assert.equal(t.w.localStorage.getItem("rg-rem"), "1");
+  assert.match(t.q(".rtn-t").textContent, /Save the event in your calendar/);
+  t.w.close();
+
+  // not shown: already on, a reminder saved, No thanks, the kids view, checkout
+  for (const k of ["rg-push", "rg-rem", "rtl-bell-off"]) { t = await bell((w) => w.localStorage.setItem(k, "1")); assert.ok(!t.q(".rtb"), k); t.w.close(); }
+  t = await bell(null, "/museums/x", page.replace('<html lang="en">', '<html lang="en" class="rtt-kids-mode">')); assert.ok(!t.q(".rtb"), "kids view"); t.w.close();
+  t = await bell(null, "/checkout"); assert.ok(!t.q(".rtb"), "checkout"); t.w.close();
+  // twice on one page: one bell
+  t = await bell(null); t.w.eval(BELL_JS); assert.equal(t.d.querySelectorAll(".rtb").length, 1); t.w.close();
+  console.log("ok bell in a browser");
+}

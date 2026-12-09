@@ -108,7 +108,7 @@ before touching a block.
 | 315k | script | Christmas Live city and event strip |
 | 316k | script | Cyber Week top anchor (Nov 28; served by the `rally-cyber` Worker, Nov 29 to Dec 2) |
 | 316k | script | Christmas Live home-screen app manifest (Dec 4) |
-| 317k | script | Christmas Live loader (pop-up from `embed.js`), no vignette on globe links |
+| 317k | script | Christmas Live loader (pop-up from `embed.js`), no vignette on globe links. Since Dec 8 the Worker's bell loader (`worker/src/bell/`) sets `rtl-ask-n = 2` first, so this block loads `embed.js` only until a visitor has seen the pop-up; keep its `rtl-ask-n >= 2` check (docs/browser-notifications.md) |
 | 318k | `rtt-gift-search` | Gift search box on `/best-christmas-gifts-for-kids` (see docs/gift-search.md) |
 
 To refresh this table, run in the admin tab (prints in 950-character slices):

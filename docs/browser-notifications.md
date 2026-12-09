@@ -1,17 +1,19 @@
 # Browser notifications (Christmas Live)
 
-Status on Dec 4 2026. Visitors can turn on browser notifications for **Christmas Live around the world**
+Status on Dec 8 2026 (the bell, below). Visitors can turn on browser notifications for **Christmas Live around the world**
 (`/christmas-live-around-the-world`). Once a day, December 1 to 25, they get "Christmas Live: new videos today" with
 the cities that have new videos.
 
 ## Where the code lives
 
-None of this is in this repo. It is in two Cloudflare Workers that are edited in the Cloudflare dashboard (no git
-connection), so this page is the record of how they work and what changed.
+The bell that asks visitors is in this repo (`worker/src/bell/`, since Dec 8 2026). Everything else is in two Cloudflare
+Workers that are edited in the Cloudflare dashboard (no git connection), so this page is the record of how they work
+and what changed.
 
 | Piece | Where | What it does |
 |---|---|---|
-| Opt-in prompt and buttons | `rally-social` Worker, `https://rally-social.billowing-wave-c5de.workers.dev/embed.js`, loaded by the "RTT Christmas Live loader" block in the Squarespace header code injection | Asks for permission, registers the service worker, subscribes, and sends the subscription to `rally-push`. Also the "Remind me every day" / "Notifications are off" toggle. |
+| The bell and its card, on every page | This repo: `worker/src/bell/bell.js` (the script), `worker/src/bell/index.js` (the loader the Worker adds to every page, and the script's address `/rtt/bell.<hash>.js`) | A bell in the bottom left corner. Pressing it opens the card; "Turn on notifications" asks for permission, registers the service worker, subscribes, and sends the subscription to `rally-push`. See "The bell" below. |
+| The Christmas Live page's own buttons | `rally-social` Worker, `https://rally-social.billowing-wave-c5de.workers.dev/embed.js`, loaded by the "RTT Christmas Live loader" block in the Squarespace header code injection | The "Remind me every day" / "Notifications on" button on the globe page (same subscribe steps as the bell). `embed.js` also still holds the old invite card; the bell's loader switches it off (below). |
 | Service worker | `rally-push` Worker, served at `https://www.rallytakesthetrain.com/rtl-sw.js` (Workers route `www.rallytakesthetrain.com/rtl-sw.js` → `rally-push`) | Shows the notification when a push arrives and opens the page on click. Its source is the `SW` template string near the top of the `rally-push` worker. |
 | Push sender | `rally-push` Worker, `https://rally-push.billowing-wave-c5de.workers.dev` | `GET /key` (public VAPID key), `POST /sub`, `POST /unsub`, `POST /test`, `GET /stats`. Sends one push per subscriber at 6 pm in the subscriber's own time zone. |
 | Storage | D1 `rally-events`, bound as `DB` in `rally-push` | Tables `push_subs` (subscriptions) and `push_meta` (the VAPID key pair, made on first use). |
@@ -21,15 +23,74 @@ How a notification is built: pushes carry no payload. When one arrives, the serv
 skips cities it already announced (cache `rtl-notify`, key `/rtl-last`), names up to 3, and links to Christmas Live with
 `utm_source=push&utm_medium=notification&utm_campaign=christmas-live` plus `&city=` for the first city.
 
-## When the prompt shows
+## The bell (Dec 8 2026)
 
-`embed.js` only asks when: the browser supports service workers, PushManager and Notification; permission is still
-"default"; it is before Dec 25 2026, 12:00; the page is not `/config`, `/cart`, `/checkout`, `/commerce` or `/account`.
-It counts asks in `localStorage` `rtl-ask-n`; the header loader stops loading the promo after 2 asks or once
-`rg-push` is `1`.
+Problem (Matt: "the notification feature on the site is not working. it is just popping up and disappearing"): the
+invite card in `embed.js` asked the browser for permission as it appeared on Chrome and Edge, with no click, and closed
+itself as soon as the browser answered anything but Allow (and after 14 seconds in any case). Chrome hides or dismisses
+permission questions that do not follow a click, so the card flashed and went, and each flash used one of the two
+times a visitor was ever asked. On Dec 8 `rally-push` `/stats` showed 83 subscribers.
 
-GA4 events: `live_push_invite_answer` (`answer`, `source`), `live_keep_click` (`action`: `push_ask`, `push_granted`,
-`push_denied`, `push_off`).
+Fix (Matt: "add a bell with a tool tip that gets the same function for all users", then "make it lighter"):
+
+- **A bell on every page**, bottom left, with the tooltip "Get Christmas Live notifications" (on hover and keyboard
+  focus; shown by itself for a few seconds on the first page of a visit, for phones). It lifts itself above anything
+  pinned to the bottom of the screen (a sticky ad, the plan bar) and hides behind the Christmas Live pop-up and the
+  open phone menu.
+- **The card opens from the bell and stays until it is closed.** The browser's own question comes only after a press
+  on "Turn on notifications". If the browser does not say yes, the card stays and says what to do next.
+- **Everyone gets a path.** Notifications blocked in the browser: how to unblock, plus a daily calendar reminder
+  (Google Calendar, or an .ics file for Apple Calendar and Outlook; the same reminder the globe page offers). No
+  notifications in this browser (an iPhone in Safari): add Christmas Live to the Home Screen, or the calendar reminder.
+- **The invite is kept, without the permission request.** The card opens by itself at most twice, three days apart,
+  20 seconds into a page with nothing else open, and only for a visitor who can be asked (permission still "default")
+  and has settled in (on the globe page, has seen the Christmas Live pop-up, or is on a third page of the visit).
+- **When the bell goes away:** notifications on (`rg-push`), a calendar reminder saved (`rg-rem`), "No thanks"
+  (`rtl-bell-off`; the globe page keeps its own reminder button), after Dec 25 2026 12:00, on the kids view
+  (`html.rtt-kids-mode`), and on `/config`, `/cart`, `/checkout`, `/commerce` and `/account`.
+- **English only**, like the old card and the notifications themselves.
+
+### Lighter
+
+| | Before | Now |
+|---|---|---|
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 14 KB, 5 KB compressed, named by its content and kept for a year |
+| On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
+| `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
+
+How: the Worker adds a small loader (`<script id="rtt-bell0">`, about 600 characters) to `<head>` on every page
+(`bellInject` in `siteDiet`, and on 404 pages). Before anything else the loader sets the old card's own "already asked"
+marks, `window.__rtlAsk = 1` and `localStorage` `rtl-ask-n = 2`. With those set, `embed.js` never shows the old card,
+and the "Christmas Live loader" block in the Squarespace footer (which checks `rtl-ask-n >= 2`) stops loading
+`embed.js` once the pop-up has been seen. Nothing in Squarespace or in `rally-social` was changed. If either of those
+two checks is ever renamed, the old card comes back next to the bell: `worker/test/bell.test.mjs` pins the loader's
+side, and this paragraph is the note for the other side.
+
+`localStorage` keys the bell uses: `rtl-bell-n` and `rtl-bell-t` (how often and when the card opened by itself),
+`rtl-bell-off` ("No thanks"), `rtl-bell-m` (the one-time carry-over below), and `sessionStorage` `rtl-bell-pv` (pages
+this visit). Carry-over: a visitor whose old count was already 2 outside Chrome (they saw the working card twice, or
+said "No thanks") starts with `rtl-bell-n = 2`, so the card never opens by itself for them; they still get the bell.
+In Chrome the old count only ever recorded the card that closed by itself, so it is not carried over.
+
+GA4 events (placement `site_bell`; the card opening by itself is `site_invite`): `live_push_bell_click` (`state`:
+`ask`, `blocked`, `nopush`), `live_push_invite_view`, `live_push_invite_click`, `live_push_invite_answer` (`answer`,
+`source`), `live_push_invite_on` and `live_notifications_on` (`source`: `site_bell` or `site_invite`),
+`live_push_invite_close` (`method`: `x`, `esc`, `bell`, `no_thanks`), `live_push_bell_calendar` (`calendar`: `google`,
+`ics`), `live_push_invite_globe_click`. The globe page's own button still sends `live_keep_click` (`action`:
+`push_ask`, `push_granted`, `push_denied`, `push_off`).
+
+Changing it: edit `worker/src/bell/bell.js`, run `cd worker && node scripts/build_bell.mjs`, then
+`node test/bell.test.mjs`. The script's address changes with its content, so browsers pick the new one up as pages
+refresh. To take the bell off the site, remove `bellInject` from `siteDiet` in `worker/src/index.js`. Browsers that
+already ran the loader keep `rtl-ask-n = 2`, so the old card stays off for them; new visitors would get it again. The whole feature can be deleted after Christmas Day 2026.
+
+Not checked before the merge (the sandbox cannot load the live site): the bell on a real page, next to the sticky ad
+and the plan bar, on a phone. Check after the deploy: a page signed out in a private window (the bell, the tooltip,
+the card), and that a second page view no longer requests `embed.js` once the pop-up has been seen.
+
+Found while doing this, not changed: `rally-social`'s D1 table `social_assets` holds a staged `embed.next` that is not
+live. It is the live `embed.js` plus a "Why we built Christmas Live" link card on the globe page (to
+`/blog/the-story-behind-christmas-live-finding-light-on-our-familys-hardest-day`). Promote or drop it knowingly.
 
 ## Notifications stay on screen (Dec 4 2026)
 
@@ -54,13 +115,14 @@ What the site cannot control:
 - **Safari** ignores `requireInteraction`.
 - **Windows, Linux and ChromeOS Chrome or Edge, and Firefox:** honour it, so the notification stays.
 
-## Open question
+## The 6 pm sender is running (checked Dec 8 2026)
 
-The `rally-push` header comment says a cron runs every 5 minutes to send the 6 pm pushes, but on Dec 4 2026 the
-Worker's Settings → Trigger events showed **no cron triggers configured**. If daily notifications are not arriving,
-check this first.
+On Dec 4 2026 the `rally-push` Worker's Settings showed no cron triggers, so it was an open question whether the daily
+pushes were going out. They are: on Dec 8 `https://rally-push.billowing-wave-c5de.workers.dev/stats` reported 83
+subscribers, 253 notifications sent, none failing, and `last_day` 2026-12-08. If daily notifications ever stop, check
+`/stats` first, then the Worker's cron trigger.
 
-## Changing it
+## Changing the notification itself
 
 1. Cloudflare dashboard → Workers & Pages → `rally-push` → Edit code. The service worker is the `SW` string; there is
    one `showNotification` call.
