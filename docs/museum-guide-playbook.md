@@ -201,7 +201,7 @@ so that flag is not read. AdSense loads through the site's consent gate (`rttAdG
 
 | Event | When | Key event? |
 |---|---|---|
-| `fareharbor_paid_click` | any ticket button to FareHarbor (fare cards, sticky bar, panel) | should be: it is the page's sale |
+| `fareharbor_paid_click` | any ticket button to FareHarbor (fare cards, sticky bar, panel), site-wide | yes, since Dec 9 2026 (Matt) |
 | `train_ticket_click` | a ticket link that is not FareHarbor | yes |
 | `generate_lead` | alert or email sign-up | yes |
 | `museum_link_click` | ride page history link to the guide (`from: ride_top`) | no, a navigation measure |
@@ -210,7 +210,7 @@ so that flag is not read. AdSense loads through the site's consent gate (`rttAdG
 | `museum_section_view` | hotels, things to do or Christmas card half on screen | no |
 | `museum_partner_click` | a tap into the Stay22 map or the Viator widget | candidate |
 | `museum_video_play`, `museum_sticky_shown` | video poster tapped, sticky bar shown | no |
-Marking a key event is an account setting: ask Matt first.
+Marking a key event is an account setting: ask Matt first. GA4 admin opens under `authuser=1` in Matt's Chrome (Dec 9).
 
 **Ride pages link to the finished guide (`trHistGo` in `trains.js`).** Under the Get tickets box at the top of each
 Christmas train page: "Learn the history of <railroad>" with a one-line teaser, linking to the museum guide. It appears
@@ -357,5 +357,5 @@ Arkansas & Missouri (Dec 9) was done with exactly these steps; its post builder 
   (2,026), Coopersville & Marne (1,799), Lebanon Mason Monroe (1,744).
 - Every page gets its own researched history `hook` and `histLine` (section 8, step 4) and its own `desc` (section 3a).
 - Kids section voice: decided, leave it as is (section 3).
-- GA4 key events: `fareharbor_paid_click` is not a key event yet; asked Matt (section 3c).
+- GA4: `fareharbor_paid_click` is a key event since Dec 9; `museum_partner_click` is still a candidate (section 3c).
 - Site-wide Code Injection pass (section 5).
