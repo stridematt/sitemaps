@@ -1561,9 +1561,42 @@ function trMuseumNoStore(html) {
       .replace(/(<a\b[^>]*\bid="ke-gate-amz"[^>]*\bhref=")[^"]*"/, '$1#"').replace(/(<a\b[^>]*\bhref=")[^"]*("[^>]*\bid="ke-gate-amz")/, '$1#$2');
     out = out.slice(0, ts) + tp + out.slice(te);
   }
+  // structured data: no Amazon in any ld+json block (the post body's Book node and the site-wide graph alike)
+  out = trNoAmazonLd(out);
   if (out.includes('id="ke-gate-tpl"') && !out.includes('id="rtt-mu-nobook-gate"')) out = out.replace(/<\/head>/, () => TR_MU_GATE_CSS + "</head>");
   if (out.includes("</body>") && !out.includes('id="rtt-mu-nostore"')) out = out.replace(/<\/body>/, () => TR_MU_NOSTORE_JS + "</body>");
   return out;
+}
+// Dec 8 2026 (Matt): museum pages carry no Amazon in their structured data. Amazon urls leave every sameAs list,
+// nodes whose @id or url is an Amazon edition (and references to them) leave the graph, and an Amazon url field goes.
+// A block that does not parse, or has no Amazon in it, is left exactly as it was.
+const TR_AMZ = /(^|[\/.])amazon\.[a-z.]+\//i;
+function trNoAmazonLd(html) {
+  return html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (all, a, body, c) => {
+    if (!/amazon/i.test(body)) return all;
+    let j; try { j = JSON.parse(body); } catch (e) { return all; }
+    const gone = new Set();
+    const isAmzNode = (n) => n && typeof n === "object" && !Array.isArray(n) && ((typeof n["@id"] === "string" && /amazon/i.test(n["@id"])) || (typeof n.url === "string" && TR_AMZ.test(n.url) && /Book|Product|Offer/.test(String(n["@type"]))));
+    const collect = (v) => { if (Array.isArray(v)) v.forEach(collect); else if (v && typeof v === "object") { if (isAmzNode(v) && v["@id"]) gone.add(v["@id"]); Object.values(v).forEach(collect); } };
+    collect(j);
+    const clean = (v) => {
+      if (Array.isArray(v)) return v.filter((x) => !(typeof x === "string" && TR_AMZ.test(x)) && !isAmzNode(x) && !(x && typeof x === "object" && Object.keys(x).length === 1 && gone.has(x["@id"]))).map(clean);
+      if (v && typeof v === "object") {
+        const o = {};
+        for (const [k, x] of Object.entries(v)) {
+          if (typeof x === "string" && TR_AMZ.test(x)) continue;
+          if (x && typeof x === "object" && !Array.isArray(x) && (isAmzNode(x) || (Object.keys(x).length === 1 && gone.has(x["@id"])))) continue;
+          const y = clean(x);
+          if (Array.isArray(y) && !y.length && Array.isArray(x) && x.length) continue;
+          o[k] = y;
+        }
+        return o;
+      }
+      return v;
+    };
+    const out = JSON.stringify(clean(j));
+    return /amazon\.[a-z.]+\//i.test(out) ? all : a + out + c;
+  });
 }
 const TR_MU_GATE_CSS = `<style id="rtt-mu-nobook-gate">#ke-gate #ke-gate-book,#ke-gate #ke-gate-gift,#ke-gate #ke-gate-amz,#ke-gate #ke-gate-apple,#ke-gate #ke-gate-stores{display:none!important}</style>`;
 function trMuseumXmas(html, path, T) {
@@ -6438,4 +6471,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
-export { trMuseumXmas, trMuseumNoBook, trMuseumNoStore, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };
+export { trMuseumXmas, trMuseumNoBook, trMuseumNoStore, trNoAmazonLd, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };

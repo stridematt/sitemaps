@@ -436,6 +436,25 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.ok(gcss && gcss.parentNode === dom.head && /#ke-gate #ke-gate-book,#ke-gate #ke-gate-gift,#ke-gate #ke-gate-amz/.test(gcss.textContent) && /display:none!important/.test(gcss.textContent), "book preview, book offer and Amazon cart button never show");
     assert.ok(!/#ke-gate-(form|ask|ok|story|vol)\b/.test(gcss.textContent), "the form, volunteer box, thank-you screen and story still show");
     assert.equal(TR.trMuseumNoStore(o), o, "runs once: " + mp);
+    const lds = [...o.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    for (const b of lds) { JSON.parse(b); assert.ok(!/amazon\.[a-z.]+\//i.test(b), "no Amazon in structured data: " + mp); }
+  }
+  // structured data: Amazon leaves sameAs, the Amazon edition node and its references go, everything else stays
+  { const ld = { "@context": "https://schema.org", "@graph": [
+      { "@type": "Organization", "@id": "#org", sameAs: ["https://www.amazon.com/dp/B0BLJG8VKL", "https://www.facebook.com/rallytakesthetrain"] },
+      { "@type": "Book", "@id": "#book", sameAs: ["https://www.wikidata.org/wiki/Q1", "https://www.amazon.com/dp/B0BLJG8VKL", "https://www.barnesandnoble.com/w/x"], workExample: [{ "@id": "#edition-paperback-amazon" }, { "@id": "#edition-paperback-barnes-noble" }] },
+      { "@type": "Book", "@id": "#edition-paperback-amazon", url: "https://www.amazon.com/dp/B0BLJG8VKL" },
+      { "@type": "Book", "@id": "#edition-paperback-barnes-noble", url: "https://www.barnesandnoble.com/w/x" },
+      { "@type": "Person", "@id": "#kelsey", sameAs: ["https://www.amazon.com/stores/author/B0BLKPR1XR"] } ] };
+    const h = `<head><script type="application/ld+json">${JSON.stringify(ld)}</script><script type="application/ld+json">{"@type":"Museum","name":"A"}</script><script type="application/ld+json">{bad amazon.com/x</script></head>`;
+    const o = TR.trNoAmazonLd(h), g = JSON.parse(o.match(/<script[^>]*>([\s\S]*?)<\/script>/)[1])["@graph"];
+    assert.deepEqual(g.map((n) => n["@id"]), ["#org", "#book", "#edition-paperback-barnes-noble", "#kelsey"], "Amazon edition node gone, the rest kept");
+    assert.deepEqual(g[0].sameAs, ["https://www.facebook.com/rallytakesthetrain"]);
+    assert.deepEqual(g[1].sameAs, ["https://www.wikidata.org/wiki/Q1", "https://www.barnesandnoble.com/w/x"]);
+    assert.deepEqual(g[1].workExample, [{ "@id": "#edition-paperback-barnes-noble" }], "reference to the Amazon edition gone");
+    assert.ok(!("sameAs" in g[3]), "an all-Amazon sameAs list is dropped, not left empty");
+    assert.ok(o.includes('{"@type":"Museum","name":"A"}') && o.includes("{bad amazon.com/x"), "blocks without Amazon, or that do not parse, are left as they were");
+    assert.equal(TR.trNoAmazonLd(o), o, "runs once");
   }
   // the guard script removes a Signed Copy item that a menu swap adds after load
   { const o = await serve("/museums/arkansas-and-missouri-railroad-springdale");
