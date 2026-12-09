@@ -77,7 +77,13 @@ rep('<a class="amx-btn" href="https://www.kydinnertrain.com/groups/" target="_bl
 
 # 4. Fares: the table the FAQ links to
 rep('<div class="amx-tbl"><table><caption class="rtt-sr">My Old Kentucky Dinner Train fares per person, as posted December 8, 2026</caption>',
-    '<div class="amx-tbl" id="fares" tabindex="0" role="region" aria-label="Fares per person by train"><table><caption class="rtt-sr">My Old Kentucky Dinner Train fares per person, as posted December 9, 2026</caption>')
+    '<div class="amx-tbl"><table><caption class="rtt-sr">My Old Kentucky Dinner Train fares per person, as posted December 9, 2026</caption>')
+# the anchor sits on the paragraph above: the Worker stacks the table into cards on phones only when its wrapper is
+# exactly <div class="amx-tbl"> (lead, Dec 9)
+rep('<p>The price on the ticket covers the ride', '<p id="fares">The price on the ticket covers the ride')
+# breadcrumb contrast (axe, 3.9 to 1), scoped as the lead asked on the board
+rep('.rtt-post.rtt-post.amx-page .amx-chips{margin-top:10px}\n</style>',
+    '.rtt-post.rtt-post.amx-page .amx-chips{margin-top:10px}\n.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}\n</style>')
 rep('<p class="amx-note">Fares from each ride page on kydinnertrain.com and, for the Santa Streamliner, its FareHarbor booking page; policies from the railroad&rsquo;s FAQ; all read December 8, 2026. Our older guide quoted &ldquo;from&rdquo; prices that were really the children&rsquo;s fares for lunch, dinner and the mystery train.</p>',
     '<p class="amx-note">Fares from each ride page on kydinnertrain.com and, for the Santa Streamliner, its FareHarbor booking page; policies from the railroad&rsquo;s FAQ; all read December 9, 2026. They are projected prices: the booking page has the live ones.</p>')
 rep('tip and bar extra (posted December 8, 2026)', 'tip and bar extra (posted December 9, 2026)')
