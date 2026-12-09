@@ -1642,16 +1642,18 @@ function trMuseumXmas(html, path, T) {
   // Dec 9 2026: a season that began before today reads "runs through Dec 23", not a start date taken from the trains
   // left in the data (Lebanon's began Nov 20 and read "Dec 4 to Dec 23")
   const thru = (t, w) => { const ds = (t.dates || []).filter(Boolean).sort(), first = t.start || ds[0], last = t.end || ds[ds.length - 1]; return first && last && first < day && last >= day ? w.replace(/^[A-Z][a-z]{2} \d{1,2} to /, "through ") : w; };
-  const runs = (t) => { const w = thru(t, when(t)), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? (soldT(t) ? m[1] : `${m[1]} (next train ${m[2]})`) : w}`; };
+  // Dec 9 2026 (Berkshire): a one-day train reads "runs Dec 12, 2026", not "(next train December 12)" after it
+  const runs = (t) => { const w = thru(t, when(t)), m = w.match(/^(.*?), next train (.*)$/), one = m && !/ to |^through /.test(m[1]); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? (soldT(t) || one ? m[1] : `${m[1]} (next train ${m[2]})`) : w}`; };
   const rl = live.map(runs), rj = rl.length <= 2 ? rl.join(" and ") : `${rl.slice(0, -1).join(", ")}, and ${rl[rl.length - 1]}`;
-  const opener = M.hook ? `${M.hook} This Christmas, ${rj}.${book}` : `${M.lead} ${dates}${book}`;
+  // Dec 9 2026 (Berkshire): a train named "The ..." reads "This Christmas, the Tinseliner runs"
+  const opener = M.hook ? `${M.hook} This Christmas, ${rj.replace(/^The /, "the ")}.${book}` : `${M.lead} ${dates}${book}`;
   // with a hook, each train's name links to its ride page: Christmas readers go on to the page that books it, and the
   // link text says which page owns that train's searches (Dec 8 2026, no cannibalizing the ride pages)
   const lnk = (t) => t.page ? `<a href="${trEsc(t.page)}">${trEsc(nm(t))}</a>` : trEsc(nm(t));
   const rlH = live.map((t) => { const r = runs(t); return lnk(t) + trEsc(r.slice(nm(t).length)); });
   const rjH = rlH.length <= 2 ? rlH.join(" and ") : `${rlH.slice(0, -1).join(", ")}, and ${rlH[rlH.length - 1]}`;
   // the trains follow the hook as their own short paragraph (Dec 8 2026 polish)
-  const openerHtml = M.hook ? `${trEsc(M.hook)}</p><p class="rtt-mx__now">This Christmas, ${rjH}.${trEsc(book)}` : trEsc(opener);
+  const openerHtml = M.hook ? `${trEsc(M.hook)}</p><p class="rtt-mx__now">This Christmas, ${rjH.replace(/^(<a [^>]*>)?The /, (x, a) => `${a || ""}the `)}.${trEsc(book)}` : trEsc(opener);
   let out = html;
   // the opener replaces the lede; the old lede stays as the next paragraph
   let placed = false;
@@ -1682,7 +1684,7 @@ function trMuseumXmasQs(live, main) {
   // the train's own name without "at the Danbury Railway Museum" (the question adds the railroad once)
   // Dec 9 2026: only the railroad's own name is cut ("Christmas at the Station" stays whole at Heart of Dixie)
   const esc = (x) => String(x || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const Y = TR_YEAR, nm0 = (t) => { if (TR_XNAMES[t.id]) return TR_XNAMES[t.id]; const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
+  const Y = TR_YEAR, nm0 = (t) => { if (TR_XNAMES[t.id]) return TR_XNAMES[t.id].replace(/^the /, ""); const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
     const b = r ? a.replace(new RegExp(`\\s+(?:at|on|from) (?:the )?${esc(r)}.*$`, "i"), "").trim() : a; return b.length > 3 ? b : a; };
   const town = (t) => String(t.town || "").split(" to ")[0];
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
@@ -1693,7 +1695,10 @@ function trMuseumXmasQs(live, main) {
   // Dec 9 2026 (Minnesota Transportation Museum review): once some listed dates have passed, a season line that names
   // them ("December 5 and 6, 12 and 13 ...") reads wrong; a ride with exact dates then lists the dates still to come
   const left = (t) => { if (!t.exact || !(t.dates || []).length) return ""; const d = trLocal(t.tz).day, ds = t.dates.filter(Boolean).sort(), so = t.sold_dates || [], all = ds.filter((x) => x >= d), up = all.filter((x) => !so.includes(x));
-    if (!up.length || all.length === ds.length && up.length === all.length) return ""; const full = all.length - up.length; const ts = [...new Set((t.times || []).filter(Boolean))].sort();
+    if (!up.length || all.length === ds.length && up.length === all.length) return ""; const full = all.length - up.length;
+    // Dec 9 2026 (Danbury): the times of the open dates themselves (sched), less sold departures; else the season's times
+    const sc = t.sched || {}, st0 = t.sold_times || {}, own = up.flatMap((x) => (sc[x] || []).filter((hm) => !(st0[x] || []).includes(hm)));
+    const ts = [...new Set((own.length ? own : t.times || []).filter(Boolean))].sort();
     const dl = up.length <= 6 ? trList(up.map((x) => x === d ? "today" : trDateLong(x))) : `${up.length} more dates through ${trDateLong(up[up.length - 1])}`;
     return `${full ? `Dates with seats left in ${Y}` : `Still to run in ${Y}`}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}${full ? ` (${full === 1 ? "one other date is" : `${full} other dates are`} sold out)` : ""}`; };
   const when = (t) => { const lf = left(t); if (lf) return lf;
@@ -2384,9 +2389,42 @@ var MUSEUM_HERO = {
         alt: "A red Wheeling and Lake Erie caboose, No. 0222, on snowy track beside the red roundhouse", cap: "A Wheeling & Lake Erie caboose in the snow" },
     ],
   },
-  "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
-    credit: { name: "Hoosier Valley Railroad Museum", url: "https://www.hoosiervalley.org/" },
+  // Dec 9 2026 (batch 7, museum agent C): the museum's only Christmas photo (Santa in the aisle of the Tinseliner, its
+  // FareHarbor listing and the ride page) is 1000px wide, under the 1200 the header needs, so it leads the gallery
+  // instead. The header is the New Haven's Roger Williams Budd cars, led by 141, beside Lenox Station on a bare-tree
+  // winter day, from the museum's own site (2700 x 1340); the 21:9 band at 50% 58% keeps the whole train and the depot.
+  "/museums/berkshire-scenic-railway-museum-lenox-massachusetts": {
+    variant: "band",
+    credit: { name: "Berkshire Scenic Railway Museum", url: "https://www.berkshiretrains.org/" },
     photos: [
+      { key: "bsr-roger-williams-lenox", w: 2700, h: 1340, src: "https://static.wixstatic.com/media/190f49_36e614f7638b471b93ee971a7f2b8efe~mv2.jpg",
+        alt: "A silver Budd train led by New Haven car 141, with the orange and black NH logo on its nose, beside the red-roofed Lenox Station under a clear winter sky", cap: "The Roger Williams Budd cars at Lenox Station" },
+    ],
+    more: [
+      { key: "bsr-tinseliner-santa", w: 1000, h: 535, src: "https://cdn.filestackcontent.com/4WCsQKzbQXG4DByP9wmV",
+        alt: "Santa in a red suit and white beard greeting riders at their seats in a passenger car strung with Christmas lights and garland", cap: "Santa works his way down the Tinseliner" },
+      { key: "bsr-6126-summer", w: 1000, h: 458, src: "https://static.wixstatic.com/media/190f49_dc7d7a4e51114b9181fa45478821a6a1~mv2.jpg",
+        alt: "Silver Budd rail diesel car 6126 with an orange stripe on a single track between green trees in the Hoosac Valley", cap: "Budd car 6126 on the Hoosac Valley line" },
+      { key: "bsr-fl9-lenox", w: 4032, h: 3024, src: "https://static.wixstatic.com/media/c9f394_3149dd33fa6c4dbba550efc666859de6~mv2.jpg",
+        alt: "The red, white and black New Haven FL9 locomotive 2024 at the Lenox Station platform under its sign", cap: "FL9 2024 at Lenox Station" },
+    ],
+  },
+  "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
+    variant: "band",
+    credit: { name: "Hoosier Valley Railroad Museum", url: "https://www.hoosiervalley.org/" },
+    // Dec 9 2026 (batch 7, museum agent E; Matt: a Christmas photo first): the museum's first class private car (the
+    // N&W 300 on its Santa Train booking page) dressed for Christmas with garland, small lit trees and red and green
+    // light, from the Santa Train's FareHarbor listing (item 457853). Filestack crops off the "First-Class Private Car"
+    // caption printed across the bottom of the photo; the 21:9 band at 50% 58% keeps the trees, garland and lamps in
+    // frame (checked Dec 9). FareHarbor's only Santa photo is a stock picture, so it is not used. The same car with its
+    // table set and the old first photos follow.
+    photos: [
+      { key: "hoosier-valley-xmas-car", w: 2048, h: 1230, src: "https://cdn.filestackcontent.com/crop=dim:[0,0,2048,1230]/KX8Z1471TyG7SAU9yCFx",
+        alt: "A wood-paneled railroad business car with striped armchairs, table lamps, small lit Christmas trees and garland under red and green light", cap: "The first class private car dressed for the Santa Train" },
+    ],
+    more: [
+      { key: "hoosier-valley-xmas-table", w: 2048, h: 1230, src: "https://cdn.filestackcontent.com/crop=dim:[0,0,2048,1230]/vzpFfLBSpW4PvtNbZIu4",
+        alt: "A long table with a red cloth beside a lit Christmas tree inside a wood-paneled railroad car, garland along the walls", cap: "A table set for Christmas in the private car" },
       { key: "hoosier-valley-kankakee-bridge", w: 1600, h: 900, src: "https://www.hoosiervalley.org/application/files/8616/8834/8600/DM_and_IR_814_Crossing_Kankakee_River.jpg",
         alt: "Duluth, Missabe and Iron Range diesel No. 814 pulling a passenger car across the Kankakee River bridge at English Lake, trees reflected in the water", cap: "Crossing the Kankakee River at English Lake" },
       { key: "hoosier-valley-erie-310", w: 1600, h: 900, src: "https://www.hoosiervalley.org/application/files/1616/8834/7383/Erie_Lackawanna_310_Crossing_Mulberry.jpg",
@@ -2600,6 +2638,46 @@ var MUSEUM_HERO = {
       { key: "gsr-santa-snow", w: 2560, h: 1952, src: "https://cdn.filestackcontent.com/SOl83vZUSlWpgd5vRBjN", alt: "Santa and Mrs. Claus walking and waving on a snowy road in front of a tall evergreen and a split-rail fence, a red mailbox and candy canes beside them", cap: "Santa and Mrs. Claus in the Lincoln snow" },
       { key: "gsr-pemi-bridge", w: 2560, h: 1636, src: "https://cdn.filestackcontent.com/zj4SIOZ4S2mk2yyBtuxR", alt: "Red Granite State Scenic Railway coaches crossing a steel truss bridge above a rocky riverbed, a green mountain behind", cap: "A Lincoln train on a river bridge in summer" },
       { key: "gsr-crown-car", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/AYsf5kAqQHejvpUKKvXB", alt: "The Crown Class car set for the Santa Express, with wooden tables for four, dark chairs and evergreen garland above the windows", cap: "The Crown Class car, redone for 2026" },
+    ],
+  },
+  "/museums/danbury-railway-museum-connecticut": {
+    variant: "band",
+    credit: { name: "Danbury Railway Museum", url: "https://www.danburyrail.org/" },
+    // Dec 9 2026 (batch 7, museum agent A; Matt: a Christmas photo first): the First Gift Express in the lit railyard at
+    // night, a wreathed diesel strung with lights beside Rail Diesel Car No. 32, the museum's own photo on the FareHarbor
+    // item (664694). The 21:9 band at 50% 58% keeps both trains and the wreath in frame (checked Dec 9). The museum's
+    // No. 1455 with its wreath beside a lit New Haven car, Santa and Mrs. Claus handing out a first gift, the station
+    // waiting room in December and Union Station itself follow. The page had no photo header before.
+    photos: [
+      { key: "drm-xmas-yard", w: 2560, h: 1703, src: "https://cdn.filestackcontent.com/reiQbHHUQsKj6t29bpmE",
+        alt: "A blue diesel locomotive strung with colored Christmas lights and a lit wreath, lit coaches behind it, beside silver Rail Diesel Car No. 32 with its headlights on in the railyard at night", cap: "The First Gift Express in the lit railyard" },
+    ],
+    more: [
+      { key: "drm-1455-wreath", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/ez5qXLmNQmy8dq3b8sgs",
+        alt: "The smokebox of steam locomotive 1455 with a lit wreath and lantern beside a silver New Haven passenger car with warm lit windows at dusk", cap: "No. 1455 dressed for December" },
+      { key: "drm-santa-gift", w: 2048, h: 2048, src: "https://cdn.filestackcontent.com/TyMUkXKTHeBlq0LZ13p4",
+        alt: "Santa and Mrs. Claus with a laughing child in a red sweater on Santa's knee, a wrapped present in Mrs. Claus's hands and stockings hung behind them", cap: "Santa and Mrs. Claus hand out the first gift" },
+      { key: "drm-waiting-room", w: 2493, h: 1312, src: "https://cdn.filestackcontent.com/rXGHvhwjRCKIicOjt4ZB",
+        alt: "Families in winter coats in the Union Station waiting room, decorated with a Christmas tree, poinsettias and a glass case of model trains", cap: "The 1903 waiting room on a Santa train day" },
+      { key: "drm-union-station", w: 1904, h: 1265, src: "https://images.squarespace-cdn.com/content/v1/5c6ae28990f904697b81cb83/1584291991089-Q262XU0OHCWJ2475TW1Z/31958978_1657567337659966_5832801175514120192_o.jpg?format=2500w",
+        alt: "A long low brick depot with a dark hipped roof behind a curving drive, with a flowering cherry tree in the foreground", cap: "Union Station, opened in 1903" },
+    ],
+  },
+  // Dec 9 2026 (batch 7, museum agent D): the Holiday Lights Train's canopy cars lit up at dusk on the Boardwalk, the
+  // photo on the Standard Class FareHarbor item (188951), 2560x1707; the 21:9 crop at 50% 58% keeps the lit cars, their
+  // stars and the palms. Locomotive 2641 wreathed at Neptune's Kingdom (New Year's coach item 348275), riders in a decked
+  // coach (188950) and kids leaning out of an open car (348274) follow. The railroad had no header before.
+  "/museums/roaring-camp-railroads-felton-california": {
+    variant: "band",
+    credit: { name: "Roaring Camp Railroads", url: "https://roaringcamp.com/holiday-lights/" },
+    photos: [
+      { key: "rcr-lights-cars", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/KvhUkqQSkOsYCfxIUIul",
+        alt: "Open canopy cars of the Holiday Lights Train outlined in red, blue and green lights with glowing stars, parked under palm trees at dusk", cap: "The Holiday Lights Train's canopy cars at the Santa Cruz Beach Boardwalk" },
+    ],
+    more: [
+      { key: "rcr-lights-2641", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/Y2Exf8xS6CaK77yuswYV", alt: "Big Trees and Pacific locomotive 2641 with wreaths and lights at night beside the lit Neptune's Kingdom building", cap: "Locomotive 2641 dressed for the holidays at Neptune's Kingdom" },
+      { key: "rcr-lights-coach", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/j1pcVIZdQ5mVp2LYjcET", alt: "Families inside a First Class coach hung with tinsel garland, a small boy waving out the window", cap: "Inside a First Class coach on the Holiday Lights Train" },
+      { key: "rcr-lights-open", w: 2560, h: 2048, src: "https://cdn.filestackcontent.com/Kth1f2dSRZ2F9JtKHymX", alt: "Children and parents leaning on the rail of a light-wrapped open car on a Santa Cruz street at night", cap: "Riders lean out of an open car as the train rolls through Santa Cruz" },
     ],
   },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
@@ -2890,6 +2968,27 @@ var MUSEUM_HERO = {
         alt: "Steam locomotive 148 trailing white smoke as it pulls yellow passenger cars across a flat green cane field", cap: "Steam across the cane fields" },
     ],
   },
+  "/museums/florida-railroad-museum-parrish": {
+    variant: "band",
+    credit: { name: "Florida Railroad Museum", url: "https://www.frrm.org/" },
+    // Dec 9 2026 (batch 7, museum agent F; Matt: a Christmas photo first): the North Pole Express train lit for Christmas
+    // under a full moon, beside the signal bridge wrapped in lights, the museum's own North Pole Express photo (also in
+    // the post). The 21:9 band at 50% 58% keeps the lit train, the signal bridge and the moon in frame on desktop and
+    // phone (checked Dec 9). Santa and his elves at the North Pole station, the lit silver coaches and the lit N&W
+    // caboose (FareHarbor item 400248) follow. The page had no photo header before.
+    photos: [
+      { key: "frrm-npe-moon", w: 3240, h: 2160, src: "https://www.frrm.org/wp-content/uploads/sites/4793/2021/07/138-RR-museum-on-Willow-RD-11-15-2022.jpg",
+        alt: "The North Pole Express, a long silver train strung with colored lights, beside a signal bridge wrapped in green lights and trees hung with lights under a full moon", cap: "The North Pole Express lit for Christmas" },
+    ],
+    more: [
+      { key: "frrm-npe-santa", w: 3240, h: 2160, src: "https://www.frrm.org/wp-content/uploads/sites/4793/2021/07/DSCF6812.jpg",
+        alt: "Santa and two elves in red and green waving beside the white North Pole station hung with lights, a sleigh and a picket fence in front and a lit silver train behind", cap: "Santa and his elves at the North Pole station" },
+      { key: "frrm-npe-coaches", w: 1731, h: 1154, src: "https://www.frrm.org/wp-content/uploads/sites/4793/2021/07/EXT59348_49_50_51_52_53-photomatix.jpg",
+        alt: "Silver passenger coaches outlined in red and green lights beside a lit signal bridge at dusk", cap: "The coaches lit up at the North Pole" },
+      { key: "frrm-npe-caboose", w: 1731, h: 1155, src: "https://cdn.filestackcontent.com/YjJ5YylLSv6uhDWALr1Y",
+        alt: "A blue Norfolk and Western caboose, No. 518415, and its orange and yellow neighbors outlined in Christmas lights at night", cap: "A caboose dressed in lights" },
+    ],
+  },
   "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
     variant: "band",
     credit: { name: "Potomac Eagle Scenic Railroad", url: "https://potomaceagle.com/" },
@@ -2927,6 +3026,26 @@ var MUSEUM_HERO = {
         alt: "Santa Claus waving from the front platform of a red diesel locomotive numbered 8705 dressed with a wreath, with families on the depot platform", cap: "Santa up front on the Holiday Express" },
       { key: "brs-caboose-santa", w: 940, h: 788, src: "https://cdn.filestackcontent.com/yMT2X0LEThqDKwuEONUA",
         alt: "Santa and Mrs. Claus with two children in matching red plaid pajamas and a conductor inside a decorated caboose", cap: "Santa and Mrs. Claus in a private caboose" },
+    ],
+  },
+  "/museums/cooperstown-and-charlotte-valley-railroad-milford-new-york": {
+    variant: "band",
+    credit: { name: "Cooperstown & Charlotte Valley Railroad", url: "https://www.cooperstowntrain.com/" },
+    // Dec 9 2026 (batch 7, museum agent B; Matt: a Christmas train photo first): CN 8223 trimmed with Christmas lights
+    // beside the decorated Milford Depot, nutcrackers at the door and red chairs around a fire pit, the railroad's photo
+    // already in the post's gallery ("A holiday evening at the Milford Depot"). The 21:9 band at 50% 58% keeps the
+    // locomotive's lit nose, the depot and its wreath (checked Dec 9). Santa handing out a gift in a coach (the post's
+    // Christmas photo) loses Santa's head in that crop, and the FareHarbor item images are car collages with text on
+    // them, so both follow in "more" or stay out. The page had no photo header before.
+    photos: [
+      { key: "cacv-depot-holiday", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/nnxia7q03bmncja1pfo3scywtc7qe1",
+        alt: "A red and black CN diesel trimmed with Christmas lights beside the yellow Milford Depot, with nutcrackers at the door and red chairs around a fire pit", cap: "A holiday evening at the Milford Depot" },
+    ],
+    more: [
+      { key: "cacv-santa-coach", w: 2560, h: 1920, src: "https://www.cooperstowntrain.com/wp-content/uploads/2025/09/PXL_20241214_184523422-scaled.jpg",
+        alt: "Santa in a red suit handing a present to riders at a table in a coach hung with red garland", cap: "Santa makes his rounds on the Santa Claus Express" },
+      { key: "cacv-lights-night", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/nobwffu36v8tubqnriqrww0b42bxp7",
+        alt: "A train covered in colorful holiday lights at night, its reflection glowing in still water", cap: "The train in holiday lights after dark" },
     ],
   },
   "/museums/sam-shortline-excursion-train-cordele-georgia": {
@@ -3060,8 +3179,9 @@ function trMuseumHero(html, path, T) {
   const rides = ((typeof MUSEUM_XMAS !== "undefined" && MUSEUM_XMAS[path] && MUSEUM_XMAS[path].rides) || []).map((id) => T && T.byId && T.byId.get(id)).filter(Boolean);
   for (const t of rides) {
     const d = trLocal(t.tz).day; if (trDayState(t, d) === "ended" || t.status === "cancelled") continue;
-    const n = trNextRun(t, d); if (!n || !t.exact) continue;
-    const nm = trShortName(t).replace(/^Magical /, "").replace(/ at .*$/, "");
+    // Dec 9 2026 (Danbury): the next date with seats, as the opener does since #891, and the museum page's name
+    const so = t.sold_dates || [], n = t.exact && t.dates ? t.dates.filter(Boolean).sort().find((x) => x >= d && !so.includes(x)) || trNextRun(t, d) : trNextRun(t, d); if (!n || !t.exact) continue;
+    const xn = (TR_XNAMES[t.id] || "").replace(/^the /, ""), nm = xn || trShortName(t).replace(/^Magical /, "").replace(/ at .*$/, "");
     // Dec 9 2026: a train with every seat gone says so (the Arcade & Attica's Wonderland Express), not "next train"
     const sold = t.sold_out || trCmpState(t, d)[2] === "sold";
     now = `<p class="rtt-mh__now"><i aria-hidden="true"></i><a href="${html.includes('id="trains"') ? "#trains" : E(t.page)}">${E(nm)}: ${sold ? `sold out for ${TR_YEAR}` : `next train ${n === d ? "today" : E(trDateLong(n))}`}</a></p>`;
@@ -5002,7 +5122,7 @@ var sx=null,sy=0;D.addEventListener("touchstart",function(e){if(e.touches.length
 D.addEventListener("touchend",function(e){if(sx==null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1))},{passive:true})})})();</script>`;
 function trRidePage(guideHtml, t, T, day, deps, img, out) {
   // Dec 9 2026: a ride with a museum-page name (MUSEUM_XMAS `names`, River Fox) uses it here too: H1, title, description
-  const url = TR_SITE + t.page, sn = trStateName(t), nm = TR_XNAMES[t.id] || trShortName(t), st = trStatus(t, day), nmB = trBodyName(t);
+  const url = TR_SITE + t.page, sn = trStateName(t), nm = (TR_XNAMES[t.id] || "").replace(/^the /, "") || trShortName(t), st = trStatus(t, day), nmB = trBodyName(t);
   // more rides: the rest of the state first, nearest first (Matt: an Alabama page lists Alabama trains); a state with
   // fewer than two other rides falls back to the nearest rides across state lines
   const sisIds = new Set(trSisters(t, T).map((x) => x.id));

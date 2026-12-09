@@ -754,22 +754,32 @@
  "fl-parrish": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 8, 2026, 17 of the 23 remaining departures had seats; the 5:15 pm trains on December 12 and 18 to 22 were full, and the private cabooses were sold out",
-  "price": "Coach adults 12 and up $43, children 1 to 11 $36.50; First Class $79.50 and $70; Excursion $83 and $68; tables $165, $459 and $689; babies under 1 free on a lap",
-  "price_low": 36.5,
-  "price_high": 689.0,
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendars (Coach 400247, Excursion 400246, First Class 400245, Private Caboose 400248) on December 9, 2026. Fares read at FareHarbor checkout on December 9, 2026: they change by date and departure (Coach $37 and $30.50 on the Thursday December 10 and 17 late trains, $51 and $43 on December 16 and 22, $57 and $48 on Saturday December 19; First Class $79.50 and $70 on December 10, $96.50 and $85 on December 12, $109 and $96 on December 18; tables $165 to $259, booths for 4 $459 to $519, booths for 6 $689 to $779).",
+  "tickets": "On sale: on December 9, 2026, every evening through December 22 still had seats in at least one class (Coach on 15 of the 23 departures, First Class on 18); the 5:15 pm trains on December 20, 21 and 22 were full in every class, and Excursion Class and the private cabooses were sold out",
+  "price": "Coach $37 to $57 ages 12 and up, $30.50 to $48 ages 1 to 11; First Class $79.50 to $109 and $70 to $96; First Class tables and booths $165 to $779 for the whole table; babies under 1 free on a lap; prices change by date and departure",
+  "price_low": 30.5,
+  "price_high": 779.0,
   "tiers": [
    [
     "Coach adult (12 and up)",
-    43.0,
-    "open-air or open-window coach cars"
+    37.0,
+    "open-air or open-window cars; $37 to $57 by date and departure"
    ],
    [
     "Coach child (1 to 11)",
-    36.5,
-    "open-air or open-window coach cars"
+    30.5,
+    "open-air or open-window cars; $30.50 to $48 by date and departure"
+   ],
+   [
+    "First Class adult (12 and up)",
+    79.5,
+    "assigned seats in climate-controlled cars; $79.50 to $109 by date"
+   ],
+   [
+    "First Class child (1 to 11)",
+    70.0,
+    "assigned seats in climate-controlled cars; $70 to $96 by date"
    ],
    [
     "Lap child (under 1)",
@@ -937,9 +947,9 @@
  "ny-milford": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Nearly sold out: on December 8, 2026 only six trains had seats left (December 12 at 11 am in the Lounge and 3 pm in the Blue car, December 13 at 3 pm in Premium, December 19 at 3 pm in the Blue car, December 20 at 11 am in the Gold and Premium cars); the Red Car tables were sold out",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar (all five car items). Ticket prices read from the FareHarbor booking pages on December 9, 2026, unchanged from December 7.",
+  "tickets": "Nearly sold out: on December 9, 2026 seats were left only on December 12 at 11 am in the Lounge and 3 pm in the Blue car, December 13 at 3 pm in Premium, December 19 at 3 pm in the Blue car, and December 20 at 11 am in the Gold and Premium cars; the Red Car tables were sold out",
   "price": "Standard Coach (Gold Car): adults (13+) $32, seniors (62+) and children 2 to 12 $27; Premium Coach and Lounge: $40 adults, $35 seniors and children; Red Car tables; under 2 free on a lap",
   "price_low": 27,
   "price_high": 40.0,
@@ -1906,10 +1916,10 @@
  },
  "ca-santacruz": {
   "status": "update",
-  "tickets": "On sale: on December 8, 2026 seats were left from December 12 to 23, including the 6:30 pm canopy cars and the 5:00 pm coach cars on December 12",
-  "note": "Roaring Camp's FareHarbor calendar shows open trains on 13 evenings; December 6 has none. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "On sale: on December 9, 2026 seats were left from December 12 to 23 in both classes, including a new 8:00 pm train on December 23",
+  "note": "Roaring Camp's FareHarbor calendar showed open trains on all 12 evenings from December 12 to 23 on December 9, 2026 (15 canopy and 16 coach departures, an 8:00 pm train added on December 23). Fares read from the FareHarbor book pages on December 9, 2026.",
   "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-  "checked": "2026-12-08",
+  "checked": "2026-12-09",
   "tiers": [
    [
     "Standard Class canopy car, Adult (13+)",
@@ -1943,7 +1953,7 @@
   "sold_dates": [
    "2026-12-06"
   ],
-  "season": "December 5 and 6, and December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on some Saturdays"
+  "season": "December 5 and 6, and December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on December 5, 19 and 23"
  },
  "co-golden": {
   "status": "soldout",
@@ -1970,10 +1980,10 @@
  },
  "in-north-judson": {
   "status": "update",
-  "tickets": "On sale: both remaining Saturdays, December 12 and 19, had Coach and Economy Coach seats (checked December 7, 2026); First Class was sold out",
-  "note": "Hoosier Valley's FareHarbor calendar shows December 5 from 2 pm, and every train on December 12 and 19. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "On sale: Economy Coach seats on both remaining Saturdays, December 12 and 19 (checked December 9, 2026); Coach was sold out, and the only First Class seats left were on the 4:00 pm train on December 12",
+  "note": "Hoosier Valley's FareHarbor calendar lists all five trains on December 12 and 19 and nothing after December 19. Fares read from the FareHarbor booking pages for December 12 at 4:00 pm and December 19 at noon, December 9, 2026; the museum's Santa Trains page lists Coach and First Class sold out apart from the December 12, 4 pm private room.",
   "source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
   "tiers": [
    [
     "Economy Coach adult (16+)",
@@ -2001,7 +2011,7 @@
     "free on a parent's lap"
    ]
   ],
-  "price": "Economy Coach $25 adults, $20 children 3 to 15; Coach $30 adults, $25 children; toddlers 2 and under free on a lap; online booking fee extra",
+  "price": "Economy Coach $25 adults, $20 children 3 to 15; Coach $30 adults, $25 children; First Class lounge $35 and private room for up to 3 $110; toddlers 2 and under free on a lap; online booking fee extra",
   "price_low": 20,
   "price_high": 30
  },
@@ -3142,7 +3152,7 @@
  "ct-danbury": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
-  "checked": "2026-12-08",
+  "checked": "2026-12-09",
   "price": "$30 for adults and children 2 to 17 ($31.80 with fees); under 2 free; museum admission included; bring a wrapped gift for each child or order one from the museum",
   "price_low": 31.8,
   "price_high": 31.8,
@@ -3163,10 +3173,10 @@
     ""
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "note": "Ticket prices read from the FareHarbor listing on December 9, 2026.",
   "few_left": true,
   "season": "The First Gift Express, weekends from November 28 to December 20, 2026, plus Monday, December 21; trains from 2:00 pm",
-  "tickets": "Nearly sold out: on December 8, 2026 only Monday, December 21 at 2:00 and 3:30 pm had seats left",
+  "tickets": "Nearly sold out: on December 9, 2026 only Monday, December 21 at 2:00 and 3:30 pm had seats left",
   "sold_dates": [
    "2026-12-05",
    "2026-12-06",

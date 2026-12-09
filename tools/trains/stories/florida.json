@@ -372,20 +372,20 @@
    ],
    [
     "Is the Parrish North Pole Express sold out?",
-    "Not entirely. When the calendar was checked on December 4, every evening still to come had seats except December 19, and the private cabooses were sold out."
+    "Not entirely. When the museum's calendar was checked on December 9, 2026, every evening through December 22 still had seats in at least one class (Coach on 15 of the 23 departures, First Class on 18); the 5:15 pm trains on December 20, 21 and 22 were full, and Excursion Class and the private cabooses were sold out. Canceled seats go straight back on sale."
    ],
    [
     "Is the Parrish train air conditioned?",
     "First Class is enclosed and climate-controlled. Coach uses open-air cars, and Excursion Class depends on the car."
    ]
   ],
-  "teaser": "A 45-minute train to a campfire North Pole with Santa, cookies and cocoa, about 3 hours 45 minutes in all. Coach and First Class still had dates.",
+  "teaser": "A 45-minute train to a campfire North Pole with Santa, cookies and cocoa, about 3 hours 45 minutes in all. Coach and First Class still had seats on every evening.",
   "sources": [
    "https://www.frrm.org/north-pole-express/",
    "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
    "https://fareharbor.com/embeds/book/frrm/items/400247/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-09",
   "book": "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
   "media": {
    "credit": "Florida Railroad Museum",
@@ -485,13 +485,13 @@
   "share_pitch": "A 45-minute train ride from Parrish to the museum's North Pole for a private Santa visit, a gift for each child, cookies, cocoa and campfires, then the train back, about 3 hours 45 minutes in all.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'parrish north pole express' (9 impressions, 1 click, position 6.8) and 'north pole express' (8 impressions, 1 click) are the only queries, so the titles lead with Parrish North Pole Express.",
+   "why": "Dec 9 2026, Search Console 90 days (all within the last 28): this page 34 clicks from 2,039 impressions (1.7%, position 8.1). 'north pole express parrish fl' 196 impressions at 9.7, 0% (line 3%); 'polar express parrish fl' 87 at 9.1, 0%; 'polar express parrish' 54 at 9.4, 0%; 'parrish christmas train' 35 at 9.3, 0%; 'polar express train ride parrish, fl' 31 at 8.9, 0%; 'parrish polar express' 30 at 7.5, 0% (line 5%); 'parrish north pole express' 26 at 7.7, 7.7% (over); 'polar express sarasota' 29 at 8.0, 6.9% (over). The old title 'Parrish North Pole Express {year}: From $36.50' put the town before the train's name; searchers type the train's name, then Parrish FL. Not a licensed Polar Express, so the title says Christmas Train, not Polar Express.",
    "titles": [
-    "Parrish North Pole Express {year}: {from}",
-    "Parrish North Pole Express {year}",
+    "North Pole Express Parrish FL {year}: {from}",
+    "North Pole Express Parrish FL {year}: Christmas Train",
     "Parrish Christmas Train {year}: North Pole Express"
    ],
-   "lead": "A 45-minute train ride from Parrish to the museum's North Pole to see Santa, and back."
+   "lead": "The North Pole Express in Parrish, FL: a 45-minute Christmas train to the Florida Railroad Museum's North Pole for Santa, campfires, cookies and cocoa."
   }
  },
  "fl-sebring-santa-express": {

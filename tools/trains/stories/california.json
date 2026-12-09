@@ -913,7 +913,7 @@
    {
     "h": "Dates, times and the two classes",
     "p": [
-     "The Holiday Lights Train runs December 5 and 6, then every evening from December 12 to 23, at 5:00 and 6:30 pm, with a later 8:00 pm train on Saturdays December 5 and 19; Roaring Camp says it may add departures without notice. From December 26 to 31 the same cars run as the New Year's Train with light-up hula hoopers and a live DJ.",
+     "The Holiday Lights Train runs December 5 and 6, then every evening from December 12 to 23, at 5:00 and 6:30 pm, with a later 8:00 pm train on Saturdays December 5 and 19 and on Wednesday, December 23; Roaring Camp says it may add departures without notice. From December 26 to 31 the same cars run as the New Year's Train with light-up hula hoopers and a live DJ.",
      "Standard class rides the open canopy cars at $58.25 for adults 13 and up and $38.11 for children 2 to 12. First class rides the enclosed coach cars at $74.15 and $48.71. Children under 2 ride free; everyone 2 and up needs a ticket. Every ticket includes a $10 Boardwalk card for games and activities, so plan a little time at the Boardwalk before or after. A private coach for up to 40 costs $3,000."
     ]
    },
@@ -1085,13 +1085,13 @@
   "share_pitch": "An hour-long evening ride from the Santa Cruz Beach Boardwalk in vintage cars covered in lights, through town to the edge of the forest and back, with carols, hot cider, Santa and a $10 Boardwalk card for each rider.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Santa Cruz, Christmas train and the ride's name, Holiday Lights Train.",
+   "why": "Dec 9 2026, Search Console 90 days: 'christmas train santa cruz' 70 impressions at 7.3, 1.4% (line 5%); 'santa cruz christmas train' 29 at 9.6, 0%; 'santa cruz train christmas' 13 at 8.1, 0%; 'santa cruz train ride christmas' 9 at 8.6; 'santa train santa cruz' 8 at 9.9; 'santa cruz holiday train' 7 at 9.3; 'santa cruz christmas train tickets' 7 at 8.1: no click on any, all under their lines. Last 28 days 8 clicks from 471 impressions at 8.4. The old first title ('Santa Cruz Holiday Lights Train {year}: {from}') did not say Christmas Train; it stays as the fallback. Searches with the railroad's name ('roaring camp christmas train tickets' 28 at 8.3) belong to the Roaring Camp museum guide, so the titles leave the name out. Earlier: no queries yet (Springdale's pattern).",
    "titles": [
-    "Santa Cruz Holiday Lights Train {year}: {from}",
-    "Santa Cruz Holiday Lights Train {year}",
-    "Santa Cruz Christmas Train {year}: Holiday Lights"
+    "Santa Cruz Christmas Train {year}: Holiday Lights {from}",
+    "Santa Cruz Christmas Train {year}: Holiday Lights Train",
+    "Santa Cruz Holiday Lights Train {year}: {from}"
    ],
-   "lead": "A 60-minute round trip from the Santa Cruz Beach Boardwalk on a train strung with lights."
+   "lead": "The Santa Cruz Christmas train: an hour from the Boardwalk on a train strung with lights."
   }
  },
  "ca-travel-town-north-pole-railway": {

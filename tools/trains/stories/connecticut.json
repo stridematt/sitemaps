@@ -12,21 +12,21 @@
    {
     "h": "Dates and departure times",
     "p": [
-     "Remaining Saturdays are December 5, 12 and 19, with departures at 2:00, 3:30, 5:00, 6:30 and 8:00 pm. Sundays December 6, 13 and 20 have the same times but no 8 pm train. Monday December 21 also runs without an 8 pm train, with tickets released later in the season. The 5:00, 6:30 and 8:00 pm trains run after dark, when the lighted rail yard shows best.",
+     "The First Gift Express runs Saturdays and Sundays from November 28 to December 20, plus Monday, December 21, 2026, with departures at 2:00, 3:30, 5:00, 6:30 and 8:00 pm; Sundays and December 21 have no 8 pm train. On December 9 every weekend train was sold out, and only the 2:00 and 3:30 pm trains on Monday, December 21 still had seats. The 5:00, 6:30 and 8:00 pm trains run after dark, when the lighted rail yard shows best.",
      "In December the museum is open only to Santa ticket holders, from 1:30 to 9 pm on those dates. Your ticket includes full admission to the museum and rail yard."
     ]
    },
    {
     "h": "The museum",
     "p": [
-     "The Danbury Railway Museum fills the fully restored 1903 Danbury train station, with artifacts and a research library on New England and northeastern railroading. Behind it is a large rail yard with more than 60 pieces of historic equipment. In season, family train rides run on weekends from early spring to October, with special event trains through the year."
+     "The Danbury Railway Museum fills the fully restored 1903 Danbury train station, with artifacts and a research library on New England and northeastern railroading. Behind it is a 10-acre rail yard with more than 70 pieces of historic equipment and Connecticut's only intact railroad turntable. Family train rides run on weekends from early spring through September, Pumpkin Patch Trains in October, and Santa trains in December."
     ]
    }
   ],
   "qa": [
    [
     "When are the Danbury Railway Museum Santa Trains in 2026?",
-    "Saturdays and Sundays through December 20, plus Monday December 21, 2026, from 2 pm to 8 pm, at 120 White Street, Danbury."
+    "Saturdays and Sundays from November 28 to December 20, plus Monday December 21, 2026, from 2 pm to 8 pm, at 120 White Street, Danbury. On December 9 only the 2 pm and 3:30 pm trains on December 21 had seats."
    ],
    [
     "How does the First Gift Express work?",
@@ -44,9 +44,11 @@
   "teaser": "A short ride in a 1950s Rail Diesel Car through Danbury's rail yard, then Santa and Mrs. Claus hand your child the first gift of Christmas, one you bring or order. Weekends to December 21; reservation only.",
   "sources": [
    "https://www.danburyrail.org/santa",
-   "https://www.danburyrail.org/"
+   "https://www.danburyrail.org/",
+   "https://www.danburyrail.org/rides",
+   "https://www.danburyrail.org/hours"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-09",
   "book": "https://www.danburyrail.org/santa",
   "lightframe": true,
   "seo": {

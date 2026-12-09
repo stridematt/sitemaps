@@ -205,7 +205,7 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   const P = `<html><head><meta property="og:image" content="http://x/old.jpg"><meta property="og:image:width" content="1500"><meta name="twitter:image" content="http://x/old.jpg"></head><body><div class="blog-item-wrapper"><div class="blog-item-top-wrapper"><div class="blog-item-title"><h1 class="entry-title entry-title--large p-name" data-content-field="title">Hoosier Valley Railroad Museum: Train Rides</h1></div><div class="blog-item-meta-wrapper"><time><span>Oct 19</span></time></div></div><div class="blog-item-content-wrapper"><div class="rtt-post rtt-mp"><nav class="rtt-mp-crumb" aria-label="Breadcrumb"><ol><li><a href="/train-museums">Train museums</a></li><li><a href="/museums/train-museums-indiana">Indiana</a></li><li><a href="/museums/train-museums-indiana#city-north-judson">North Judson</a></li><li aria-current="page">Hoosier Valley Railroad Museum</li></ol></nav><p class="rtt-post__meta"><span>North Judson, Indiana &middot; Updated December 8, 2026 &middot; 13 min read</span></p><p class="rtt-mu-badges"><span>Old status</span></p><p class="rtt-post__lede">Lede.</p><section id="trains"></section><ul class="rtt-mp-near" role="list"><li><a href="/museums/monon-connection-museum-indiana"><b>Monon Connection Museum</b><span>Monon, IN &middot; about 25 mi</span></a></li><li><a href="/museums/hesston-steam-museum-la-porte-indiana"><b>Hesston Steam Museum</b><span>La Porte, IN &middot; about 37 mi</span></a></li></ul><script type="application/ld+json">{"@graph":[{"@type":"Museum","geo":{"@type":"GeoCoordinates","latitude":41.21875,"longitude":-86.77338}}]}</script></div></div></div><script id="rtt-ns-js" type="text/javascript">(function(){})();</script><!-- Teachers: free lesson plans (links every museum guide to /for-educators) -->
 <aside class="rte-teach" aria-label="Free lesson plans for teachers"><p>Old</p></aside></body></html>`;
   const h = TR.trMuseumHero(P, path, T);
-  assert.ok(h && h.includes('<header class="rtt-mh"'), "header drawn");
+  assert.ok(h && h.includes('<header class="rtt-mh rtt-mh--band"'), "header drawn (Dec 9 2026: the band, a Christmas photo first)");
   assert.ok(!h.includes("<span>Oct 19</span>") && !h.includes('class="blog-item-top-wrapper"'), "Squarespace date line gone");
   assert.match(h, /<ol><li><a href="\/">Home<\/a><\/li><li><a href="\/train-museums">Train museums<\/a><\/li><li><a href="\/museums\/train-museums-indiana">Indiana<\/a><\/li><li><a href="\/museums\/train-museums-indiana#city-north-judson">North Judson<\/a><\/li><li aria-current="page">Hoosier Valley Railroad Museum<\/li><\/ol>/, "breadcrumbs from Home down the museum hierarchy");
   assert.equal((h.match(/<h1\b/g) || []).length, 1, "one H1");
@@ -213,12 +213,12 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   assert.ok(h.includes('<nav class="rtt-mp-crumb"'), "the post crumb stays for the site scripts (hidden)");
   assert.ok(!h.includes('class="rtt-post__meta"') && !h.includes("Old status"), "old date line and status tag out of the body");
   assert.ok(h.includes('<time datetime="2026-12-08">December 8, 2026</time>'));
-  assert.equal((h.match(/<img src="\/rtt\/img\/museum\/hoosier-valley-[a-z0-9-]+-(800|1600)\.webp"/g) || []).length, 4, "four museum photos from R2");
-  assert.ok(h.includes('Photos courtesy of the <a href="https://www.hoosiervalley.org/"'), "credited on the page");
+  assert.equal((h.match(/<img src="\/rtt\/img\/museum\/hoosier-valley-xmas-car-1600\.webp"/g) || []).length, 1, "the Christmas photo from R2");
+  assert.ok(h.includes('Photo courtesy of the <a href="https://www.hoosiervalley.org/"'), "credited on the page");
   assert.ok(/"creditText":"Hoosier Valley Railroad Museum"/.test(h) && h.includes('"@id":"https://www.rallytakesthetrain.com/museums/hoosier-valley-railroad-museum-north-judson-indiana#museum","image"'), "credited in the structured data, on the museum");
-  assert.ok(h.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/hoosier-valley-kankakee-bridge-og.jpg"') && h.includes('<meta property="og:image:width" content="1200"'), "share picture is the museum photo");
+  assert.ok(h.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/hoosier-valley-xmas-car-og.jpg"') && h.includes('<meta property="og:image:width" content="1200"'), "share picture is the museum photo");
   for (const m of h.matchAll(/alt="([^"]*)"/g)) assert.ok(m[1].length > 20, "every photo described");
-  assert.ok(!/—|magical/i.test(h.match(/<header class="rtt-mh"[\s\S]*?<\/header>/)[0]), "no dashes, never magical");
+  assert.ok(!/—|magical/i.test(h.match(/<header class="rtt-mh[ "][\s\S]*?<\/header>/)[0]), "no dashes, never magical");
   assert.equal(TR.trMuseumHero(P, "/museums/wales-west-light-railway-silverhill-alabama", T), null, "only pages with photos");
   assert.equal(TR.trMuseumHero(h, path, T), null, "once");
   const n = TR.trMuseumNextStop(h, path, T);
