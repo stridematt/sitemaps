@@ -2766,15 +2766,22 @@ var MUSEUM_HERO = {
   "/museums/walkersville-southern-railroad-and-museum-maryland": {
     variant: "band",
     credit: { name: "Walkersville Southern Railroad", url: "https://wsrr.org/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): a critter locomotive wrapped in colored lights, wreaths and red
+    // bows at night for the Christmas Lights Train, the railroad's own photo on that FareHarbor item (751583). The 21:9
+    // band at 50% 58% keeps the wreaths and lights in frame (checked Dec 9). Santa comes next; the old first photo, 9331
+    // under a rainbow, moves to "more".
     photos: [
-      { key: "wsrr-1", w: 1600, h: 838, src: "https://www.rallytakesthetrain.com/s/1gx2acs0bnh5sreshg0o1isbc2txd2", alt: "The yellow Walkersville station with black Pennsylvania locomotive 9331 beside it under a double rainbow", cap: "Locomotive 9331 at Walkersville station" },
+      { key: "wsrr-xmas-lights", w: 2560, h: 2195, src: "https://cdn.filestackcontent.com/h78oHGINSuugFfK5sApc",
+        alt: "A small Walkersville Southern locomotive wrapped in colored Christmas lights, wreaths and red bows at night beside the brick platform", cap: "A critter dressed for the Christmas Lights Train" },
     ],
     more: [
       { key: "wsrr-2", w: 1365, h: 718, src: "https://cdn.filestackcontent.com/3occUSPTkqjdH1q4iygc/convert?cache=true&compress=true&quality=90&format=jpg&rotate=exif", alt: "Santa in a red velvet suit leaning out of the doorway of a railroad car", cap: "Santa in a red velvet suit leaning out of the doorway of a railroad car" },
+      { key: "wsrr-1", w: 1600, h: 838, src: "https://www.rallytakesthetrain.com/s/1gx2acs0bnh5sreshg0o1isbc2txd2", alt: "The yellow Walkersville station with black Pennsylvania locomotive 9331 beside it under a double rainbow", cap: "Locomotive 9331 at Walkersville station" },
       { key: "wsrr-3", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/wbqqwjmzpwwoe7xi9ha9v0ccgblb5d", alt: "A small black and yellow locomotive pulling an open-air car and red coaches through green trees", cap: "A small black and yellow locomotive pulling an open-air car and red coaches through green trees" },
       { key: "wsrr-4", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/m1c7lakpoxsrqmtos9s4prbb4wc9do", alt: "A black steam locomotive puffing smoke at the head of a train in evening light", cap: "A black steam locomotive puffing smoke at the head of a train in evening light" },
     ],
   },
+
   "/museums/wilmington-and-western-railroad-delaware": {
     variant: "band",
     credit: { name: "Wilmington & Western Railroad", url: "https://wwrr.com/" },
