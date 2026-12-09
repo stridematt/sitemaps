@@ -83,11 +83,11 @@ const TF_CSS = `<style id="rtt-tf-css">
 .rtt-xm .tf-q .tf-dn{width:15px;height:15px;margin-left:-2px;color:#8a93a6}
 .tf-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (max-width:560px){.rtt-xm .tf-pill{min-height:54px;padding:0 6px 0 14px;gap:10px;font-size:16px}.rtt-xm .tf-pill__k{min-height:40px;padding:0 14px;font-size:14px}.rtt-xm .tf-quick{flex-wrap:nowrap;overflow-x:auto;margin:12px -16px 0!important;padding:0 16px 4px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rtt-xm .tf-quick::-webkit-scrollbar{display:none}}
-.tf-r{position:fixed;inset:0;z-index:2147483000;display:flex;justify-content:center;align-items:flex-start;color:#14213d;font-family:"Nunito",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;--tf-ink:#14213d;--tf-sub:#55607a;--tf-line:#e7eaf0;--tf-soft:#f4f6fa;--tf-acc:#1f3762;--tf-red:#b4232a;--tf-grn:#146c34}
+.tf-r{position:fixed;inset:0 0 var(--tf-ad,0px) 0;z-index:2147483000;display:flex;justify-content:center;align-items:flex-start;color:#14213d;font-family:"Nunito",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;--tf-ink:#14213d;--tf-sub:#55607a;--tf-line:#e7eaf0;--tf-soft:#f4f6fa;--tf-acc:#1f3762;--tf-red:#b4232a;--tf-grn:#146c34}
 .tf-r[hidden]{display:none}
 .tf-r *,.tf-r *::before,.tf-r *::after,.rtt-xm .tf-pill,.rtt-xm .tf-q{box-sizing:border-box}
 .tf-sc{position:absolute;inset:0;background:rgba(10,16,32,.42);-webkit-backdrop-filter:blur(6px) saturate(120%);backdrop-filter:blur(6px) saturate(120%);animation:tf-f .18s ease-out}
-.tf-p{position:relative;display:flex;flex-direction:column;width:min(700px,94vw);max-height:min(82vh,760px);margin-top:8vh;background:#fff;border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 80px -20px rgba(10,16,32,.45),0 0 0 1px rgba(10,16,32,.06);overflow:hidden;animation:tf-in .2s cubic-bezier(.2,.8,.2,1)}
+.tf-p{position:relative;display:flex;flex-direction:column;width:min(700px,94vw);max-height:min(calc(92vh - var(--tf-ad,0px) - 16px),760px);margin-top:min(8vh,calc(100vh - var(--tf-ad,0px) - 460px));background:#fff;border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 80px -20px rgba(10,16,32,.45),0 0 0 1px rgba(10,16,32,.06);overflow:hidden;animation:tf-in .2s cubic-bezier(.2,.8,.2,1)}
 @keyframes tf-f{from{opacity:0}}@keyframes tf-in{from{opacity:0;transform:translateY(-10px) scale(.985)}}
 .tf-bar{flex:none;display:flex;align-items:center;gap:4px;margin:0;padding:12px 10px 12px 18px;border-bottom:1px solid var(--tf-line)}
 .tf-bar>.tf-i{width:22px;height:22px;flex:none;color:var(--tf-red)}
@@ -156,7 +156,7 @@ const TF_CSS = `<style id="rtt-tf-css">
 .tf-all .tf-i{width:18px;height:18px}.tf-all[aria-selected=true]{box-shadow:0 0 0 2px var(--tf-acc);background:#edf1f8}
 .tf-nt{margin:0!important;padding:14px 18px!important;color:var(--tf-sub)!important;font-size:15px!important;line-height:1.5!important}
 .tf-ft{flex:none;display:flex;gap:14px;align-items:center;padding:10px 18px;border-top:1px solid var(--tf-line);color:var(--tf-sub);font-size:12.5px}.tf-ft .tf-k{margin-right:4px}.tf-ft span:last-child{margin-left:auto}
-@media (max-width:640px){.tf-r{align-items:stretch}.tf-sc{display:none}.tf-p{width:100%;max-height:none;height:100%;height:100dvh;margin:0;border-radius:0;box-shadow:none;animation:tf-up .2s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:640px){.tf-r{align-items:stretch}.tf-sc{display:none}.tf-p{width:100%;max-height:none;height:100%;height:calc(100dvh - var(--tf-ad,0px));margin:0;border-radius:0;box-shadow:none;animation:tf-up .2s cubic-bezier(.2,.8,.2,1)}
 @keyframes tf-up{from{opacity:0;transform:translateY(16px)}}
 .tf-bar{padding:calc(8px + env(safe-area-inset-top)) 6px 8px 14px}.tf-r .tf-in{font-size:18px}.tf-ls{padding-bottom:calc(24px + env(safe-area-inset-bottom))}.tf-ft,.tf-k{display:none}.tf-cn{display:inline;color:var(--tf-acc);font-size:16px;font-weight:800}
 .tf-sts{grid-template-columns:repeat(2,minmax(0,1fr))}.tf-xp{flex-wrap:wrap}.tf-xp .tf-bk{width:100%;justify-content:center}.tf-hero{flex-wrap:wrap}.tf-hero .tf-bk{width:100%;justify-content:center}}
@@ -463,17 +463,25 @@ function tfClient(IC, C, tries) {
     if (!root.hidden) return;
     opener = btn || d.activeElement; curView = v || ""; openedAt = Date.now(); sentQ = "";
     var cur = HUBM && F.input.value && F.state.label && F.input.value !== F.state.label ? F.input.value : "";
-    qi.value = v ? "" : cur; root.hidden = false; d.documentElement.style.overflow = "hidden";
+    qi.value = v ? "" : cur; root.hidden = false; d.documentElement.style.overflow = "hidden"; room(); clearInterval(roomT); roomT = setInterval(room, 1500);
     inerted = [].filter.call(d.body.children, function (x) { return x !== root && !x.inert && x.tagName !== "SCRIPT"; }); inerted.forEach(function (x) { x.inert = true; });
     if (v === "near") nearMe(); else update();
     setTimeout(function () { qi.focus(); if (v === "states") { var g = ls.querySelector(".tf-sts"); if (g) g.scrollIntoView({ block: "start" }); } }, 20);
     track("train_sheet_open", { from: from || "pill", view: v || "home" });
   }
   function close() {
-    if (root.hidden) return; root.hidden = true; d.documentElement.style.overflow = ""; inerted.forEach(function (x) { x.inert = false; }); inerted = [];
+    if (root.hidden) return; root.hidden = true; d.documentElement.style.overflow = ""; clearInterval(roomT); inerted.forEach(function (x) { x.inert = false; }); inerted = [];
     clearTimeout(tmr); var raw = F.norm(qi.value); if (raw && raw !== sentQ && Date.now() - openedAt > 800) { sentQ = raw; track("search", { search_term: raw.slice(0, 80), source: HUBM ? "train_sheet" : "state_search" }); }
     if (opener && opener.focus && d.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
   }
+  // an anchor ad at the bottom of the window (Google's, Mediavine's) sits above every page layer: the sheet ends above
+  // it instead of under it, and follows it when it opens, closes or changes size
+  function room() {
+    if (root.hidden) return; var h = 0, H = w.innerHeight;
+    [].forEach.call(d.querySelectorAll('ins.adsbygoogle,[id*="adhesion"],[class*="adhesion"],[id*="anchor"]'), function (x) { if (root.contains(x)) return; var r = x.getBoundingClientRect(); if (r.height > 20 && r.width > 100 && r.bottom >= H - 4 && r.top > H / 2 && getComputedStyle(x).visibility !== "hidden") h = Math.max(h, Math.round(H - r.top)); });
+    root.style.setProperty("--tf-ad", h + "px");
+  }
+  var roomT = 0; w.addEventListener("resize", room);
   w.rttTrainSheet = { open: open, close: close };
 
   /* the hero: the pill opens the sheet; the quick selectors act on the list (hub) or open a view (both) */
