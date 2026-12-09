@@ -18,18 +18,28 @@
   // and says Christmas trains sell out fast, there are x trains running this weekend ... and send them to
   // /christmas-train-rides"). A press on any of the card's links to Christmas Live leaves a mark for the tab
   // (sessionStorage rtl-bell-go). On the Christmas Live page that mark, used once, starts the follow-up below (trains).
-  var trainGo = !1;
-  try { if (!location.pathname.indexOf("/christmas-live-around-the-world") && sessionStorage.getItem("rtl-bell-go")) { trainGo = !0; sessionStorage.removeItem("rtl-bell-go"); } } catch (e) {}
-  if (done() && !trainGo) return;
+  // Dec 9 2026 (Matt: "the next step is if they land on christmas trains. 10 seconds later have the bell ring again and
+  // say Have plans this weekend? We have 30,000+ christmas events for you to pick from. Find christmas events near you").
+  // A press on the trains card's button leaves the next mark (rtl-bell-ev); on the trains hub it starts the events card.
+  var LIVE = "/christmas-live-around-the-world", TRAINS = "/christmas-train-rides", next = "", SS = null;
+  try {
+    SS = sessionStorage;
+    if (!location.pathname.indexOf(LIVE) && SS.getItem("rtl-bell-go")) { next = "trains"; SS.removeItem("rtl-bell-go"); }
+    else if (!location.pathname.indexOf(TRAINS) && SS.getItem("rtl-bell-ev")) { next = "events"; SS.removeItem("rtl-bell-ev"); }
+  } catch (e) {}
+  if (done() && !next) return;
+  var mark = function (k, v) { try { v ? SS.setItem(k, v) : SS.removeItem(k); } catch (e) {} };
 
   var PUSH = "https://rally-push.billowing-wave-c5de.workers.dev",
-    LIVE = "/christmas-live-around-the-world",
     // the bell in its Santa hat: on the button and in the card's circle (Dec 8, Matt: "replace the image of rally with the bell")
     ICON = '<svg viewBox="-2 -8 28 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g><g transform="rotate(-10 12 4)"><path d="M6.3 4.6C7-2.6 12.4-6.6 17.4-4.6c3.4 1.4 4.8 4.9 5 8l-2.7.2c-.3-2.2-1.3-3.3-2.8-3.1 1 1.6 1.4 3.1 1.3 4.6z" fill="#e63946"/><rect x="4.6" y="3.4" width="14.8" height="4" rx="2" fill="#fff"/><circle cx="21.3" cy="4.2" r="2.2" fill="#fff"/></g></svg>',
     TIP = "Get Christmas Live notifications",
     ua = navigator.userAgent,
     canPush = "serviceWorker" in navigator && "PushManager" in W && "Notification" in W,
     ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
+    phone = ios || /Android/.test(ua),
+    // the browser's name, for the card that says it is blocking notifications
+    bn = ios ? "Your device" : /Edg\//.test(ua) ? "Edge" : /OPR|Samsung/.test(ua) ? "Your browser" : /Firefox/.test(ua) ? "Firefox" : /Chrom/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : "Your browser",
     app = !1;
   try { app = !!navigator.standalone || matchMedia("(display-mode: standalone)").matches; } catch (e) {}
   var ev = function (name, p) { try { W.gtag && W.gtag("event", name, Object.assign({ placement: "site_bell" }, p || {})); } catch (e) {} },
@@ -162,6 +172,18 @@
     + ".rtb.hd.open .rtn{transform:none}"
     + ".rtn .rtn-y,.rtn a.rtn-g{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;text-decoration:none!important;border-radius:999px;background:linear-gradient(180deg,#ffd978," + GOLD + ");color:" + NAVY + "!important;font-weight:900;font-size:15px;box-shadow:0 6px 16px rgba(242,193,78,.28)}"
     + ".rtn-y:disabled{opacity:.6;cursor:default}"
+    // Dec 9: Watch Christmas Live is the gold button, the full width of the card; turning notifications on is the outline
+    // button under it. A blocked browser gets two numbered steps, a "waiting" line, and an arrow under the address bar.
+    + ".rtn-b1 a{flex:1 1 100%}.rtn-b+.rtn-t{margin-top:12px}"
+    + ".rtn .rtn-y.rtn-o{flex:0 1 auto;min-height:44px;padding:0 14px;border:1px solid " + GOLD + ";background:none;color:#fff!important;font-weight:800;font-size:13.5px;box-shadow:none}"
+    + ".rtn-s{margin:-6px 0 8px!important;padding:0 0 0 20px!important;list-style:decimal!important;font-size:13.5px;line-height:1.45;color:#fff}"
+    + ".rtn-s li{margin:0 0 5px!important;padding:0 0 0 2px!important;list-style:inherit!important}.rtn-s li::marker{font-weight:900;color:" + GOLD + "}.rtn-s strong{font-weight:800;color:" + GOLD + "}"
+    + ".rtn-ic{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 1px;border-radius:50%;background:rgba(255,255,255,.2);vertical-align:-6px}.rtn-ic svg{width:14px;height:14px}"
+    + ".rtn-wt{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.84)}"
+    + ".rtn-wt i{flex:none;width:8px;height:8px;border-radius:50%;background:" + GOLD + ";animation:rtn-live 1.4s ease-in-out infinite}"
+    + ".rtb-pt{position:fixed;top:10px;left:108px;z-index:2147481501;padding:9px 13px;border-radius:12px;background:" + NAVY + ";border:1px solid " + GOLD + ";color:#fff;font:800 13.5px/1.2 Nunito,system-ui,-apple-system,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.35);pointer-events:none;animation:rtb-pt 1.1s ease-in-out infinite}"
+    + ".rtb-pt:before{content:'';position:absolute;top:-10px;left:16px;border-style:solid;border-width:0 8px 10px;border-color:transparent transparent " + GOLD + "}"
+    + "@keyframes rtb-pt{50%{transform:translateY(7px)}}"
     + ".rtn-x{position:absolute;top:2px;right:2px;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:22px;line-height:44px}"
     // A phone: the card is a sheet across the bottom of the screen, where a thumb reaches. It takes the bell's place while it
     // is open, the gold button runs the full width, and a swipe down closes it.
@@ -178,21 +200,21 @@
     + ".rtb-b:before{content:'';position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:50%;border:2px solid " + GOLD + ";opacity:0;pointer-events:none}"
     + ".rtb.in:not(.seen) .rtb-b:before{animation:rtb-pulse 1.9s ease-out 1s infinite}"
     + ".rtb.in:not(.seen) .rtb-b svg{animation:rtb-shake 3.4s ease-in-out 1s infinite}}"
-    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.ring .rtb-b svg,.rtb.in .rtb-b:before,.rtb.hd.in .rtb-b,.rtn-e i{animation:none!important}}"
+    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.ring .rtb-b svg,.rtb.in .rtb-b:before,.rtb.hd.in .rtb-b,.rtn-e i,.rtn-wt i,.rtb-pt{animation:none!important}}"
     // out of the way of the Christmas Live pop-up and the open phone menu; never on the kids view or on paper
     + "html:has(.rtl.in) .rtb,body.header--menu-open .rtb{opacity:0!important;pointer-events:none!important}"
-    + "html.rtt-kids-mode .rtb{display:none!important}@media print{.rtb{display:none}}";
+    + "html.rtt-kids-mode .rtb{display:none!important}@media print{.rtb,.rtb-pt{display:none}}";
 
   var wrap = D.createElement("div");
   wrap.className = "rtb";
   wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card">' + ICON + '<span class="rtb-l">Get notifications</span></button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
-  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0, live = null, asked = 0, waiting = 0, head = !1,
+  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0, live = null, asked = 0, waiting = 0, head = !1, ub = 0, pt = null,
     GO = LIVE + "?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live";
 
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
     if (gone || D.hidden) return;
-    if (done() && !isOpen && !trainGo) return leave();   // turned on from the Christmas Live page's own button
+    if (done() && !isOpen && !next) return leave();   // turned on from the Christmas Live page's own button
     if (inHeader()) return;
     try {
       wrap.style.pointerEvents = "none";
@@ -233,54 +255,73 @@
   }
   function state() { return !canPush ? "nopush" : Notification.permission === "denied" ? "blocked" : "ask"; }
   function say(msg) { var t = card.querySelector(".rtn-t"); if (t) t.textContent = msg; }
-  // where the browser is blocking notifications: how to allow them again, in that browser's own words
+  // Dec 9 2026 (Matt's screenshot: his Chrome profile blocks notifications for the site, the card said so in a sentence
+  // and it read as "it didn't work"). A site cannot lift the browser's block. What it can do: say which browser is
+  // blocking, give the way back as two numbered steps in that browser's own words, point at the icon to click (an arrow
+  // under the address bar, Chrome and Edge on a computer), and carry on by itself the moment the visitor allows, also
+  // after the page reload Chrome asks for (sessionStorage rtl-bell-ub, picked up in start).
+  var cr = /Chrom/.test(ua) && !phone;
   function unblock() {
-    return ios ? "open the Settings app, tap Notifications, choose Christmas Live and allow notifications"
-      : /Firefox/.test(ua) ? "click the icon at the left of the address bar and clear the blocked Notifications permission"
-        : /Safari/.test(ua) && !/Chrom|Edg|Android/.test(ua) ? "open the Safari menu, choose Settings, then Websites, then Notifications, and set this site to Allow"
-          : /Android/.test(ua) ? "tap the icon at the left of the address bar, then Permissions, then Notifications, and turn them on"
-            : "click the icon at the left of the address bar, choose Site settings, and set Notifications to Allow";
+    var ic = cr ? '<span class="rtn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">' + (/Edg\//.test(ua) ? '<path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3"/><rect x="5" y="11" width="14" height="9" rx="2"/>' : '<path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="2.6"/><circle cx="9" cy="16" r="2.6"/>') + "</svg></span> " : "";
+    return ios ? ["Open the Settings app and tap Notifications.", "Choose Christmas Live and allow notifications."]
+      : /Firefox/.test(ua) && !phone ? ["Click the icon at the left of the address bar.", "Clear the blocked Notifications permission."]
+        : /Safari/.test(ua) && !/Chrom|Edg|Android/.test(ua) ? ["Open the Safari menu and choose Settings, then Websites.", "Choose Notifications and set this site to Allow."]
+          : phone ? ["Tap the icon at the left of the address bar, then Permissions.", "Tap Notifications and turn them on."]
+            : ["Click the " + ic + "icon at the left of the address bar.", "Turn on <strong>Notifications</strong>. If it is not listed there, choose Site settings and set Notifications to Allow."];
   }
-  // The card is about notifications in the visitor's own browser in every state (Matt, Dec 8: "i want this to be for
-  // notifications in their browsers, not just google calendar"). The calendar reminder is one press away, never the first thing.
+  // the arrow, only where it lands under the icon: the page as wide as the window (no side panel, not zoomed) and a toolbar showing
+  function point(on) {
+    if (pt) { pt.remove(); pt = null; }
+    if (!on || !cr || W.innerWidth < 800 || Math.abs(W.outerWidth - W.innerWidth) > 20 || W.outerHeight - W.innerHeight < 60) return;
+    pt = D.createElement("div"); pt.className = "rtb-pt"; pt.setAttribute("aria-hidden", "true");
+    pt.textContent = "Click the icon up here, at the left of the address bar";
+    D.body.appendChild(pt);
+  }
+  function isNext() { return how === "trains" || how === "events"; }
+  // The first ring (Dec 9, Matt: "i want them to do the notifications but i really want them to go to christmas live to
+  // make this navigational to drive page views and tell the users what to do. make the check out christmas live cta the
+  // main one on the first ring"): the gold button, the full width of the card, is Watch Christmas Live. Turning
+  // notifications on is the second button, in outline, under it. On the Christmas Live page itself there is nowhere to
+  // send them, so notifications are the gold button there. The calendar reminder is one press away, never the first thing.
   function fill(calendar) {
-    if (how === "trains") return fillTrains();
-    var s = state(), text, btns, on = '<button type="button" class="rtn-y">Turn on notifications</button>',
+    if (isNext()) return fillNext();
+    var s = state(), onLive = !location.pathname.indexOf(LIVE), text, steps = "", btns,
       alt = '<button type="button" class="rtn-n rtn-k">Calendar reminder instead</button>';
     if (calendar) {
       text = "Save a reminder in your calendar. It comes every day at 6:00 pm until Christmas Day.";
       btns = cal();
-    } else if (s === "ask") {
-      text = "Get one notification a day through Dec 25, when new videos arrive. " + (Notification.permission === "granted" ? "Y" : "Your browser will ask first, and y") + "ou can turn them off any time.";
-      btns = on;
-    } else if (s === "blocked") {
-      text = "Your browser is blocking notifications from this site. To allow them, " + unblock() + ". Then press Turn on notifications.";
-      btns = on + alt;
-    } else {
+    } else if (s === "nopush") {
       text = ios && !app ? "On iPhone and iPad, notifications work from your Home Screen. In Safari, open Christmas Live, tap Share, then Add to Home Screen. Open it from your Home Screen and press the bell."
         : "This browser cannot show notifications from websites. Open this page in Chrome, Edge, Firefox or Safari to turn them on.";
       btns = alt;
+    } else if (s === "blocked" && ub) {
+      // after a press on "Turn on notifications" in a browser that blocks them: the way back, and the card waits
+      text = bn + " is blocking notifications from this site, so it cannot ask you. Two steps fix that:";
+      steps = '<ol class="rtn-s"><li>' + unblock().join("</li><li>") + '</li></ol><span class="rtn-wt"><i></i>Waiting for you to allow them. This card carries on by itself.</span>';
+      btns = alt; mark("rtl-bell-ub", "1");
+    } else {
+      text = "Get one notification a day through Dec 25, when new videos arrive." + (s === "blocked" ? "" : (Notification.permission === "granted" ? " Y" : " Your browser will ask first, and y") + "ou can turn them off any time.");
+      btns = '<button type="button" class="rtn-y' + (onLive ? "" : " rtn-o") + '">Turn on notifications</button>';
     }
-    // What Christmas Live is, and three ways to it (the title, the videos, "Watch now"), on every card (Matt, Dec 8:
-    // "make this notification more descriptive of what christmas live is and link to it so it drives them to the page").
-    // Where notifications cannot be turned on from the card (an iPhone in Safari), "Watch now" is the gold button.
-    var onLive = !location.pathname.indexOf(LIVE), noPush = s === "nopush" && !calendar;
     card.setAttribute("data-state", calendar ? "calendar" : s);
     card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>Live: new videos every day</span><b>Watch Christmas happen in real time on <a href="' + GO + '">Christmas Live</a></b></div></div>'
-      + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>")
-      + '<span class="rtn-t" aria-live="polite">' + text + '</span><div class="rtn-b">' + (noPush && !onLive ? '<a class="rtn-w rtn-g" href="' + GO + '">Watch now</a>' : "") + btns
-      + (calendar || onLive || noPush ? "" : '<a class="rtn-w" href="' + GO + '">Watch now</a>')
-      + '<button type="button" class="rtn-n">No thanks</button></div>';
+      + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>" + (onLive ? "" : '<div class="rtn-b rtn-b1"><a class="rtn-w rtn-g" href="' + GO + '">Watch Christmas Live</a></div>'))
+      + '<span class="rtn-t" aria-live="polite">' + text + "</span>" + steps + '<div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div>';
+    point(s === "blocked" && ub && !calendar);
   }
-  // The follow-up on the Christmas Live page. The number is the trains hub's own count of rides with a departure this
-  // weekend (the Worker's /rtt/bell-live.json, t). Without it the card says the same without a number.
-  function fillTrains() {
-    var n = live && +live.t || 0;
-    card.setAttribute("data-state", "trains");
-    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>This weekend</span><b>Christmas trains sell out fast</b></div></div>'
-      + '<span class="rtn-d">' + (n === 1 ? "There is <strong>1</strong> Christmas train" : n ? "There are <strong>" + fmt(n) + "</strong> Christmas trains" : "Christmas trains are") + ' running this weekend. See if there is a Christmas train available near you.</span>'
-      + '<div class="rtn-b"><a class="rtn-g rtn-tr" href="/christmas-train-rides?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-trains">Find a train near you</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
-    ev("live_bell_trains_view", { trains: n });
+  // The follow-ups. On the Christmas Live page: Christmas trains. The number is the trains hub's own count of rides with a
+  // departure this weekend (the Worker's /rtt/bell-live.json, t). On the trains hub: Christmas events. The number is the
+  // events hub's own total (e), said the way Matt wrote it, rounded down to the thousand ("30,000+" at 30,234 on Dec 9).
+  // Without a number each card says the same without one.
+  function fillNext() {
+    var tr = how === "trains", n = live && +(tr ? live.t : live.e) || 0;
+    point(); card.setAttribute("data-state", how);
+    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>This weekend</span><b>' + (tr ? "Christmas trains sell out fast" : "Have plans this weekend?") + '</b></div></div><span class="rtn-d">'
+      + (tr ? (n === 1 ? "There is <strong>1</strong> Christmas train" : n ? "There are <strong>" + fmt(n) + "</strong> Christmas trains" : "Christmas trains are") + " running this weekend. See if there is a Christmas train available near you."
+        : "We have " + (n >= 1e3 ? "<strong>" + fmt(Math.floor(n / 1e3) * 1e3) + "+</strong>" : "thousands of") + " Christmas events for you to pick from.")
+      + '</span><div class="rtn-b"><a class="rtn-g rtn-tr" href="' + (tr ? TRAINS + "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-trains" : "/christmas-events-for-kids?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-events")
+      + '">' + (tr ? "Find a train near you" : "Find Christmas events near you") + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
+    ev("live_bell_" + how + "_view", tr ? { trains: n } : { events: n });
   }
   // nothing else in the way: no pop-up, video player or dialog on screen
   function busy() {
@@ -291,17 +332,17 @@
     });
   }
   // The bell rings again and says it (its label, for a moment), then the card opens. It waits for a video to be closed.
-  function trains(tries) {
-    if (gone || !trainGo) return;
-    if (isOpen || D.hidden || busy()) { if ((tries || 0) < 180) setTimeout(function () { trains((tries || 0) + 1); }, 1e3); else endTrains(); return; }
+  function ring(tries) {
+    if (gone || !next) return;
+    if (isOpen || D.hidden || busy()) { if ((tries || 0) < 180) setTimeout(function () { ring((tries || 0) + 1); }, 1e3); else endNext(); return; }
     var tip = wrap.querySelector(".rtb-tip");
-    tip.textContent = "Christmas trains sell out fast";
+    tip.textContent = next === "trains" ? "Christmas trains sell out fast" : "Have plans this weekend?";
     wrap.classList.remove("ring"); void wrap.offsetWidth; wrap.classList.add("ring", "tip");
     loadLive(function () {
-      setTimeout(function () { wrap.classList.remove("tip"); tip.textContent = TIP; if (!gone && !isOpen) open("trains"); }, 1700);
+      setTimeout(function () { wrap.classList.remove("tip"); tip.textContent = TIP; if (!gone && !isOpen && next) open(next); }, 1700);
     });
   }
-  function endTrains() { trainGo = !1; if (done()) setTimeout(leave, 400); }
+  function endNext() { next = ""; if (done()) setTimeout(leave, 400); }
   // Today's numbers and the three newest videos come from the Worker (/rtt/bell-live.json, kept 10 minutes), asked for
   // only when the card opens. Until they arrive the card holds their place; if they do not, it carries on without them.
   // "More than 700 cities" is the line without them: a floor (760 cities on the globe, in 54 countries, on Dec 8).
@@ -339,29 +380,36 @@
     wt = setInterval(function () {
       if (!isOpen || gone) return clearInterval(wt);
       var p = Notification.permission, st8 = card.getAttribute("data-state");
-      if (p === "granted") { clearInterval(wt); waiting = 0; if (st8 === "calendar" || st8 === "trains") return; fill(); return turnOn(card.querySelector(".rtn-y")); }
-      if (p === "default" && st8 === "blocked") { fill(); waiting = 1; }   // unblocked back to "ask": the plain question, and keep watching
+      if (p === "granted") {
+        clearInterval(wt);
+        var go = waiting || ub; waiting = 0;
+        if (st8 !== "blocked" && st8 !== "ask") return;
+        if (st8 === "blocked" && ub) { mark("rtl-bell-ub"); ev("live_push_invite_unblock", { how: "live" }); }
+        ub = 0; fill();
+        return go ? turnOn(card.querySelector(".rtn-y")) : void 0;   // only for a visitor who had pressed Turn on notifications
+      }
+      if (p === "default" && st8 === "blocked") { var w = ub; ub = 0; fill(); waiting = w; }   // unblocked back to "ask": the plain question, and keep watching
     }, 1500);
   }
   function turnOn(y) {
     if (!y || y.disabled) return;
     var source = how === "auto" ? "site_invite" : "site_bell", t0 = Date.now();
-    if (Notification.permission === "denied") {   // still blocked: the browser would not ask
-      ev("live_push_invite_click", { source: source, answer: "still_blocked" });
-      say("Notifications are still blocked. To allow them, " + unblock() + ". Then press Turn on notifications again.");
+    if (Notification.permission === "denied") {   // blocked: the browser would not ask. Show the way back, and wait.
+      ev("live_push_invite_click", { source: source, answer: "blocked" });
+      ub = 1; fill(); watch();
       return;
     }
     y.disabled = !0; ev("live_push_invite_click", { source: source });
     say("Press Allow when your browser asks. If nothing appears, look for a bell icon at the end of the address bar, click it and choose Allow.");
     subscribe(source).then(function () {
       say("Notifications are on, and we just sent one to this browser so you can see it. If it does not show, check that your browser may show notifications in your device's settings. The next one comes at 6:00 pm.");
-      var b = card.querySelector(".rtn-b"), onLive = !location.pathname.indexOf(LIVE);
-      if (b) b.innerHTML = onLive ? "" : '<a class="rtn-w rtn-g" href="' + GO + '">Watch Christmas Live now</a>';
+      var b = card.querySelector(".rtn-b:last-child"), onLive = !location.pathname.indexOf(LIVE);
+      if (b) b.innerHTML = "";   // the gold Watch Christmas Live button stays, above
       setTimeout(leave, onLive ? 8e3 : 12e3);
     }, function (e) {
       var perm = "default", step = e && e.step || "", name = e && e.name || ""; try { perm = Notification.permission; } catch (x) {}
       ev("live_push_invite_fail", { source: source, step: step, error: (name + " " + (e && e.message || "")).slice(0, 80), permission: perm });
-      if (perm === "denied") { fill(); watch(); return; }
+      if (perm === "denied") { ub = 1; fill(); watch(); return; }
       y.disabled = !1;
       if (step === "permission") {
         // no answer from the browser. Within a second or two it was the browser, not the visitor: Chrome hid the question.
@@ -388,7 +436,7 @@
       card.addEventListener("touchend", function (e) { if (y0 === null) return; var dy = e.changedTouches[0].clientY - y0; y0 = null; card.style.transition = card.style.transform = ""; if (dy > 70) close("swipe"); }, opt);
       wrap.appendChild(card);
     }
-    how = by; fill();
+    how = by; ub = 0; fill();
     // never taller than the room above whatever is pinned to the bottom of the screen
     try { var wr = wrap.getBoundingClientRect(); card.style.maxHeight = Math.max(240, (head ? W.innerHeight - wr.bottom - 12 : W.innerWidth < 760 ? wr.bottom : wr.top - 10) - 12) + "px"; } catch (e) {}
     loadLive();
@@ -400,8 +448,9 @@
   function close(method) {
     if (!isOpen) return;
     isOpen = !1; wrap.classList.remove("open"); bell.setAttribute("aria-expanded", "false");
-    if (method) ev(how === "trains" ? "live_bell_trains_close" : "live_push_invite_close", { method: method });
-    if (how === "trains") { how = ""; endTrains(); }
+    point();
+    if (method) ev(isNext() ? "live_bell_" + how + "_close" : "live_push_invite_close", { method: method });
+    if (isNext()) { how = ""; endNext(); }
   }
   function leave() {
     if (gone) return;
@@ -412,7 +461,10 @@
     var t = e.target, c;
     if (t.closest(".rtn-x")) { close("x"); bell.focus(); return; }
     if (t.closest(".rtn-l")) return close("not_now");
-    if (t.closest("a.rtn-tr")) return ev("live_bell_trains_click", { trains: live && +live.t || 0 });
+    if (t.closest("a.rtn-tr")) {
+      if (how === "trains") mark("rtl-bell-ev", "1");   // on to the trains hub: the events card follows there
+      return ev("live_bell_" + how + "_click", how === "trains" ? { trains: live && +live.t || 0 } : { events: live && +live.e || 0 });
+    }
     if (t.closest(".rtn-k")) { ev("live_push_bell_calendar", { calendar: "open" }); return fill(!0); }
     if (t.closest(".rtn-n")) {
       // "No thanks" puts the bell away for good; the Christmas Live page keeps its own reminder button
@@ -425,7 +477,7 @@
       setTimeout(leave, 6e3);
       return;
     }
-    if ((c = t.closest("b a,a.rtn-w,.rtn-v a"))) try { sessionStorage.setItem("rtl-bell-go", "1"); } catch (x) {}
+    if ((c = t.closest("b a,a.rtn-w,.rtn-v a"))) mark("rtl-bell-go", "1");
     if (c) return ev("live_push_invite_globe_click", { link: /rtn-w/.test(c.className) ? "watch_now" : c.parentNode.className === "rtn-v" ? "video" : "title" });
     turnOn(t.closest(".rtn-y"));
   }
@@ -460,7 +512,19 @@
     // the invite: the card opens by itself at most twice, three days apart, once the visitor has settled in.
     // It only shows the card. The browser's question still waits for a press on "Turn on notifications".
     // five seconds into the Christmas Live page (the script itself arrives a few seconds in)
-    if (trainGo) return void setTimeout(trains, Math.max(1500, 5e3 - performance.now()));
+    // Allowed in the browser's settings with a page reload on the way (Chrome asks for one): carry on from there.
+    var back = 0; try { back = SS.getItem("rtl-bell-ub") && canPush && Notification.permission !== "denied"; } catch (e) {}
+    if (back) {
+      mark("rtl-bell-ub");
+      if (!next) setTimeout(function () {
+        if (gone || isOpen || done()) return;
+        ev("live_push_invite_unblock", { how: "reload" });
+        open("bell");
+        if (Notification.permission === "granted") turnOn(card.querySelector(".rtn-y"));
+      }, 700);
+    }
+    // the follow-ups: five seconds into the Christmas Live page, ten into the trains hub (the script itself arrives a few seconds in)
+    if (next) return void setTimeout(ring, Math.max(1500, (next === "trains" ? 5e3 : 1e4) - performance.now()));
     try {
       if (!canPush || Notification.permission !== "default") return;
       if (+get("rtl-bell-n") >= 2 || now - (+get("rtl-bell-t") || 0) < 3 * 864e5) return;

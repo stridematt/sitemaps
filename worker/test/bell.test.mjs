@@ -12,7 +12,7 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 {
   assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
   new Function(BELL_JS);
-  assert.ok(BELL_JS.length < 29000, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 32000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");
@@ -62,6 +62,10 @@ const GLOBE = { totals: { posts: 3848, countries: 54 }, cities: [
   assert.equal(bellLive(globeIndex(GLOBE), 193).t, 193);
   assert.deepEqual(bellLive(null, 193), { ok: 0, t: 193 });
   assert.ok(!("t" in bellLive(globeIndex(GLOBE), 0)));
+  // Dec 9 2026: and the events hub's total, for the card on the trains hub
+  assert.equal(bellLive(globeIndex(GLOBE), 193, 30234).e, 30234);
+  assert.deepEqual(bellLive(null, 0, 30234), { ok: 0, e: 30234 });
+  assert.ok(!("e" in bellLive(globeIndex(GLOBE), 193)));
   assert.equal(BELL_LIVE_PATH, "/rtt/bell-live.json");
   assert.ok(BELL_JS.includes(BELL_LIVE_PATH) && BELL_JS.includes("/rtt/live-thumb/"));
   console.log("ok bell live numbers");
@@ -108,6 +112,15 @@ function load(ls, opt = {}) {
     assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), "not without the mark"); w.close();
     w = mk("/our-story", true); await wait(2700);
     assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), "only on the Christmas Live page"); w.close();
+    // Dec 9 2026: the same on the trains hub for a visitor the trains card sent there
+    const mk2 = (path, go) => new JSDOM(bellInject(page, path), { url: "https://www.rallytakesthetrain.com" + path, runScripts: "dangerously", pretendToBeVisual: true,
+      beforeParse(x) { x.localStorage.setItem("rg-push", "1"); if (go) x.sessionStorage.setItem("rtl-bell-ev", "1"); } }).window;
+    w = mk2("/christmas-train-rides", true); await wait(2700);
+    assert.ok(w.document.querySelector("script[src*='/rtt/bell.']"), "the events follow-up loads the bell"); w.close();
+    w = mk2("/christmas-train-rides", false); await wait(2700);
+    assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), "not without the mark"); w.close();
+    w = mk2("/christmas-live-around-the-world", true); await wait(2700);
+    assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), "only on the trains hub"); w.close();
   }
   console.log("ok bell loader");
 }
@@ -145,7 +158,11 @@ const push = (perm, answer) => (w) => {
   assert.match(t.q(".rtn b").textContent, /^Watch Christmas happen in real time on Christmas Live$/);
   assert.match(t.q(".rtn-d").textContent, /more than 700 cities around the world\. See what an event is like before you go\./);
   for (const a of [t.q(".rtn b a"), t.q("a.rtn-w")]) assert.match(a.getAttribute("href"), /^\/christmas-live-around-the-world\?utm_source=site&utm_medium=notify-invite&utm_campaign=christmas-live$/);
-  assert.equal(t.q("a.rtn-w").textContent, "Watch now");
+  // Dec 9 2026: Watch Christmas Live is the gold button, first; Turn on notifications is the outline button under it
+  assert.equal(t.q("a.rtn-w").textContent, "Watch Christmas Live");
+  assert.ok(t.q(".rtn-b1 a.rtn-w.rtn-g") && t.d.querySelectorAll("a.rtn-w").length === 1, "one gold button, and it goes to Christmas Live");
+  assert.ok(t.q(".rtn-y").classList.contains("rtn-o") && t.q(".rtn-y").textContent === "Turn on notifications", "notifications: the second button, in outline");
+  assert.ok(t.q(".rtn-b1").compareDocumentPosition(t.q(".rtn-y")) & 4, "in that order");
   assert.equal(t.w.__asked || 0, 0, "opening the card never asks the browser");
   t.click(".rtn-y"); await wait(30);
   assert.equal(t.w.__asked, 1);
@@ -193,18 +210,29 @@ const push = (perm, answer) => (w) => {
   assert.ok(t.events.some((e) => e.startsWith("live_push_invite_fail")));
   t.w.close();
 
-  // blocked in the browser: the card is still about browser notifications (how to allow them, and Turn on notifications);
-  // the calendar reminder is one press away, and No thanks puts the bell away
-  t = await bell(push("denied", "denied"));
+  // Blocked in the browser (Dec 9 2026). The card opens like any other: Watch Christmas Live in gold, Turn on
+  // notifications under it. A press on that cannot ask (the browser will not), so the card gives the way back as two
+  // numbered steps in that browser's words, says it is waiting, and offers the calendar reminder. No button to press again.
+  const chrome = (w) => { Object.defineProperty(w.navigator, "userAgent", { value: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36", configurable: true }); w.outerHeight = w.innerHeight + 90; };
+  t = await bell((w) => { chrome(w); push("denied", "denied")(w); });
   t.click(".rtb-b");
   assert.equal(t.q(".rtn").getAttribute("data-state"), "blocked");
-  assert.match(t.q(".rtn-t").textContent, /blocking notifications from this site\. To allow them, .*address bar.*Then press Turn on notifications\./);
-  assert.ok(t.q(".rtn-y") && t.q(".rtn-k") && !t.q("a.rtn-c"), "Turn on notifications first; no calendar links yet");
+  assert.ok(t.q(".rtn-b1 a.rtn-g") && t.q(".rtn-y.rtn-o") && !t.q(".rtn-s") && !t.q(".rtb-pt"), "the same card to start with");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ub"), null);
   t.click(".rtn-y"); await wait(20);
   assert.equal(t.w.__asked || 0, 0, "a blocked browser is not asked");
-  assert.match(t.q(".rtn-t").textContent, /still blocked/);
+  assert.match(t.q(".rtn-t").textContent, /^Chrome is blocking notifications from this site, so it cannot ask you\. Two steps fix that:$/);
+  assert.deepEqual([...t.d.querySelectorAll(".rtn-s li")].map((li) => li.textContent.replace(/\s+/g, " ")),
+    ["Click the icon at the left of the address bar.", "Turn on Notifications. If it is not listed there, choose Site settings and set Notifications to Allow."]);
+  assert.ok(t.q(".rtn-s li .rtn-ic svg"), "a drawing of the icon to click");
+  assert.match(t.q(".rtn-wt").textContent, /Waiting for you to allow them\. This card carries on by itself\./);
+  assert.ok(!t.q(".rtn-y") && t.q(".rtn-k") && !t.q("a.rtn-c") && t.q(".rtn-b1 a.rtn-g"), "nothing to press that cannot work; the calendar is one press away");
+  assert.match(t.q(".rtb-pt").textContent, /Click the icon up here, at the left of the address bar/, "Chrome on a computer: an arrow under the address bar");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ub"), "1", "a mark for the tab, in case the browser asks for a reload");
+  assert.ok(t.events.includes("live_push_invite_click:site_bell") || t.events.includes("live_push_invite_click:blocked"), String(t.events));
   t.click(".rtn-k");
   assert.equal(t.q(".rtn").getAttribute("data-state"), "calendar");
+  assert.ok(!t.q(".rtb-pt"), "the arrow goes with the steps");
   assert.equal(t.d.querySelectorAll("a.rtn-c").length, 2);
   assert.match(t.q('a.rtn-c[data-cal="google"]').href, /^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE&text=Christmas%20Live/);
   assert.match(decodeURIComponent(t.q('a.rtn-c[data-cal="ics"]').href), /RRULE:FREQ=DAILY;COUNT=\d+\r\nSUMMARY:Christmas Live: new videos today/);
@@ -212,20 +240,57 @@ const push = (perm, answer) => (w) => {
   assert.equal(t.w.localStorage.getItem("rtl-bell-off"), "1");
   assert.ok(!t.q(".rtb"), "gone");
   t.w.close();
+  // the arrow is only drawn where it lands under the icon: not beside a side panel, not on a phone, not in another browser
+  t = await bell((w) => { chrome(w); w.outerWidth = w.innerWidth + 320; push("denied", "denied")(w); });
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(20);
+  assert.ok(t.q(".rtn-s") && !t.q(".rtb-pt"));
+  t.click(".rtn-x"); t.w.close();
+  t = await bell((w) => { w.outerHeight = w.innerHeight + 90; push("denied", "denied")(w); });
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(20);
+  assert.match(t.q(".rtn-t").textContent, /^Your browser is blocking notifications/);
+  assert.ok(t.q(".rtn-s") && !t.q(".rtn-ic") && !t.q(".rtb-pt"));
+  t.w.close();
 
-  // blocked, then allowed in the browser's own settings while the card is open: it carries on by itself
-  t = await bell(push("denied", "denied"));
-  t.click(".rtb-b");
+  // blocked, the steps showing, then allowed in the browser's own settings while the card is open: it carries on by itself
+  t = await bell((w) => { chrome(w); push("denied", "denied")(w); });
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(20);
   t.w.__perm("granted"); await wait(1800);
   assert.equal(t.w.localStorage.getItem("rg-push"), "1", "subscribed without another press");
   assert.match(t.q(".rtn-t").textContent, /Notifications are on/);
+  assert.ok(!t.q(".rtb-pt") && !t.q(".rtn-s"), "the steps and the arrow are gone");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ub"), null);
+  assert.ok(t.events.includes("live_push_invite_unblock"), String(t.events));
+  t.w.close();
+  // ... but never for a visitor who has only opened the card: allowed elsewhere, the card just becomes the plain question
+  t = await bell(push("denied", "denied"));
+  t.click(".rtb-b");
+  t.w.__perm("granted"); await wait(1800);
+  assert.equal(t.w.localStorage.getItem("rg-push"), null);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
   t.w.close();
   // blocked, then reset to "ask" in the browser: the card goes back to the plain question
   t = await bell(push("denied", "denied"));
-  t.click(".rtb-b");
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(20);
   t.w.__perm("default"); await wait(1800);
   assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
+  assert.ok(t.q(".rtn-y") && !t.q(".rtn-s"));
   assert.equal(t.w.__asked || 0, 0);
+  t.w.close();
+  // Chrome asks for a page reload after the setting is changed: on the reloaded page the card opens and finishes by itself
+  t = await bell((w) => { push("granted", "granted")(w); w.sessionStorage.setItem("rtl-bell-ub", "1"); }, "/our-story", page, 900);
+  assert.equal(t.w.localStorage.getItem("rg-push"), "1", "allowed, reloaded: subscribed with no press at all");
+  assert.match(t.q(".rtn-t").textContent, /Notifications are on/);
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ub"), null, "the mark is used once");
+  t.w.close();
+  // still blocked after a reload: nothing opens by itself, and the mark waits
+  t = await bell((w) => { push("denied", "denied")(w); w.sessionStorage.setItem("rtl-bell-ub", "1"); }, "/our-story", page, 900);
+  assert.ok(t.q(".rtb") && !t.q(".rtn"));
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ub"), "1");
+  t.w.close();
+  // the browser says no to the question itself: the same steps
+  t = await bell(push("default", "denied"));
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(30);
+  assert.ok(t.q(".rtn-s") && t.q(".rtn-wt") && !t.q(".rtn-y"));
   t.w.close();
 
   // no notifications in this browser (an iPhone in Safari, an in-app browser): what to do, with the calendar one press away
@@ -271,7 +336,8 @@ const push = (perm, answer) => (w) => {
   assert.ok(t.events.includes("live_push_invite_globe_click"));
   t.click(".rtn-y"); await wait(30);
   assert.match(t.q(".rtn-t").textContent, /Notifications are on/);
-  assert.equal(t.q(".rtn-b").textContent, "Watch Christmas Live now", "turned on: the card offers the page instead of a dead end");
+  assert.equal(t.q(".rtn-b").textContent, "Watch Christmas Live", "turned on: the gold button to the page stays");
+  assert.equal(t.q(".rtn-b:last-child").textContent, "", "and the notification buttons are done with");
   assert.ok(t.q(".rtn-v a"), "the videos stay");
   // kept for the visit: a second card on the next page does not ask again
   assert.ok(JSON.parse(t.w.sessionStorage.getItem("rtl-bell-live")).d.latest.length === 3);
@@ -281,10 +347,10 @@ const push = (perm, answer) => (w) => {
   t.click(".rtb-b"); await wait(30);
   assert.ok(!t.q(".rtn-v") && /more than 700 cities/.test(t.q(".rtn-d").textContent) && t.q(".rtn-y"));
   t.w.close();
-  // an iPhone in Safari cannot turn notifications on from the card: "Watch now" is the gold button there
+  // an iPhone in Safari cannot turn notifications on from the card: the gold button to Christmas Live is there all the same
   t = await bell(null);
   t.click(".rtb-b");
-  assert.ok(t.q(".rtn-b").firstChild.matches("a.rtn-w.rtn-g") && t.d.querySelectorAll("a.rtn-w").length === 1);
+  assert.ok(t.q(".rtn-b").firstChild.matches("a.rtn-w.rtn-g") && t.d.querySelectorAll("a.rtn-w").length === 1 && !t.q(".rtn-y"));
   t.w.close();
 
   // Dec 8 2026, the trains follow-up: a press on a link to Christmas Live in the card leaves a mark for the tab ...
@@ -308,8 +374,10 @@ const push = (perm, answer) => (w) => {
   assert.equal(t.q(".rtn-d").textContent, "There are 193 Christmas trains running this weekend. See if there is a Christmas train available near you.");
   assert.equal(t.q("a.rtn-tr").getAttribute("href"), "/christmas-train-rides?utm_source=site&utm_medium=bell&utm_campaign=christmas-trains");
   assert.equal(t.q(".rtb-tip").textContent, "Get Christmas Live notifications", "the label is the bell's own again");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ev"), null);
   t.click("a.rtn-tr");
   assert.ok(t.events.includes("live_bell_trains_view") && t.events.includes("live_bell_trains_click"), String(t.events));
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ev"), "1", "on to the trains hub: a mark for the events card there");
   t.click(".rtn-l"); await wait(1000);
   assert.ok(!t.q(".rtb"), "Not now: a subscriber's bell goes away again");
   assert.equal(t.w.localStorage.getItem("rtl-bell-off"), null, "and it is not a No thanks");
@@ -333,6 +401,42 @@ const push = (perm, answer) => (w) => {
   assert.ok(!t.q(".rtb")); t.w.close();
   t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-go", "1"); w.performance.now = () => 9e3; }, "/our-story", page, 3700);
   assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.sessionStorage.getItem("rtl-bell-go") === "1", "the mark waits for the Christmas Live page"); t.w.close();
+
+  // Dec 9 2026, the next step: sent to the trains hub by the trains card, the bell rings there ten seconds in and says
+  // "Have plans this weekend?", for a subscriber too, once. The number is the events hub's total, rounded down ("30,000+").
+  const LIVE_E = { ...LIVE3, t: 193, e: 30234 };
+  const eventsSetup = (lv, at = 9e3, subscribed = true) => (w) => { push("granted", "granted")(w); if (subscribed) w.localStorage.setItem("rg-push", "1"); w.sessionStorage.setItem("rtl-bell-ev", "1");
+    w.performance.now = () => at; const f = w.fetch; w.fetch = async (u, o) => String(u) === "/rtt/bell-live.json" ? { ok: true, json: async () => lv } : f(u, o); };
+  t = await bell(eventsSetup(LIVE_E), "/christmas-train-rides", page, 1700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn"), "the bell is there, the card not yet");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ev"), null, "the mark is used once");
+  assert.equal(t.q(".rtb-tip").textContent, "Have plans this weekend?");
+  assert.ok(t.q(".rtb").classList.contains("ring") && t.q(".rtb").classList.contains("tip"), "it rings and says it");
+  await wait(1900);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "events");
+  assert.equal(t.q(".rtn b").textContent, "Have plans this weekend?");
+  assert.equal(t.q(".rtn-d").textContent, "We have 30,000+ Christmas events for you to pick from.");
+  assert.equal(t.q("a.rtn-tr").textContent, "Find Christmas events near you");
+  assert.equal(t.q("a.rtn-tr").getAttribute("href"), "/christmas-events-for-kids?utm_source=site&utm_medium=bell&utm_campaign=christmas-events");
+  assert.ok(!t.q(".rtn-y") && !t.q("a.rtn-w"), "one thing to do");
+  t.click("a.rtn-tr");
+  assert.ok(t.events.includes("live_bell_events_view") && t.events.includes("live_bell_events_click"), String(t.events));
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ev"), null, "the chain ends here");
+  t.click(".rtn-l"); await wait(1000);
+  assert.ok(t.events.includes("live_bell_events_close:not_now"), String(t.events));
+  assert.ok(!t.q(".rtb"), "Not now: a subscriber's bell goes away again");
+  t.w.close();
+  // ten seconds into the page, not five: four seconds in, the trains card would be ringing by now, this one is not
+  t = await bell(eventsSetup(LIVE_E, 4e3), "/christmas-train-rides", page, 3700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn") && !t.q(".rtb").classList.contains("ring") && t.q(".rtb-tip").textContent === "Get Christmas Live notifications");
+  t.w.close();
+  // no number to be had: the same card without one
+  t = await bell(eventsSetup({ ok: 0 }), "/christmas-train-rides", page, 3700);
+  assert.equal(t.q(".rtn-d").textContent, "We have thousands of Christmas events for you to pick from.");
+  t.w.close();
+  // the mark waits for the trains hub, and the Christmas Live mark does nothing there
+  t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-ev", "1"); w.performance.now = () => 9e3; }, "/christmas-live-around-the-world", page, 3700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.sessionStorage.getItem("rtl-bell-ev") === "1"); t.w.close();
 
   // not shown: already on, a reminder saved, No thanks, the kids view, checkout
   for (const k of ["rg-push", "rg-rem", "rtl-bell-off"]) { t = await bell((w) => w.localStorage.setItem(k, "1")); assert.ok(!t.q(".rtb"), k); t.w.close(); }

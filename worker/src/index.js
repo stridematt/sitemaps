@@ -11733,7 +11733,9 @@ var index_default = {
         let bG = null; try { bG = await getGlobe(ctx); } catch (e) { bG = null; }
         // the trains running this weekend, for the card on the Christmas Live page; never held up more than a moment for it
         let bT = 0; try { const T = await Promise.race([getTrains(ctx, env), new Promise((r) => setTimeout(() => r(null), 1500))]); bT = T ? trWeekendN(T, trLocal("-05:00").day) : 0; } catch (e) { bT = 0; }
-        const bj = bellLive(bG, bT);
+        // Dec 9 2026: the events hub's total, for the card on the trains hub; the same short wait
+        let bE = 0; try { const lv = await Promise.race([getLive(ctx, env), new Promise((r) => setTimeout(() => r(null), 1500))]); bE = lv ? liveTotals(lv).E : 0; } catch (e) { bE = 0; }
+        const bj = bellLive(bG, bT, bE);
         return new Response(request.method === "HEAD" ? null : JSON.stringify(bj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": bj.ok && bj.t ? "public, max-age=600" : bj.ok ? "public, max-age=60" : "no-store", "x-robots-tag": "noindex" } });
       }
       if (du.pathname === FIND_PATH && (request.method === "GET" || request.method === "HEAD")) {
