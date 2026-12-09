@@ -237,10 +237,10 @@
   function endTrains() { trainGo = !1; if (done()) setTimeout(leave, 400); }
   // Today's numbers and the three newest videos come from the Worker (/rtt/bell-live.json, kept 10 minutes), asked for
   // only when the card opens. Until they arrive the card holds their place; if they do not, it carries on without them.
-  // "More than 900 cities" is the line without them: a floor (922 cities in 54 countries on Dec 8).
+  // "More than 700 cities" is the line without them: a floor (760 cities on the globe, in 54 countries, on Dec 8).
   function fmt(n) { try { return Number(n).toLocaleString("en-US"); } catch (e) { return String(n); } }
   function numbers() {
-    return (live ? "<strong>" + fmt(live.v) + "</strong> videos from <strong>" + fmt(live.c) + "</strong> cities in " + fmt(live.n) + " countries." : "Videos from Christmas events in more than 900 cities around the world.") + " See what an event is like before you go.";
+    return (live ? "<strong>" + fmt(live.v) + "</strong> videos from <strong>" + fmt(live.c) + "</strong> cities in " + fmt(live.n) + " countries." : "Videos from Christmas events in more than 700 cities around the world.") + " See what an event is like before you go.";
   }
   function videos() {
     if (!live) return "<i></i><i></i><i></i>";

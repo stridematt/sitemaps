@@ -52,17 +52,19 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
     the first thing on the card.
 - **The card says what Christmas Live is and links to it** (Matt, Dec 8: "make this notification more descriptive of
   what christmas live is and link to it so it drives them to the page"). Title: "Watch Christmas happen in real time
-  on Christmas Live" (linked). Under it: "Videos from Christmas events in more than 900 cities around the world. See
+  on Christmas Live" (linked). Under it: "Videos from Christmas events in more than 700 cities around the world. See
   what an event is like before you go." A "Watch now" button links to the globe page on every card except on the globe
-  page itself. Matt's draft said 4,000 cities; on Dec 8 `rally-social` `/api/globe` had videos from 922 cities in 54
-  countries (about 3,800 videos; 4,000 is close to the events hub's city count), so the card says "more than 900".
-  It is a fixed floor in `bell.js`: raise it when the globe passes the next round number.
+  page itself. Matt's draft said 4,000 cities; that is close to the events hub's city count. Since the redesign the
+  card shows the globe's own numbers, read at the time (below). The cities are the ones on the globe, the number the
+  Christmas Live page shows as "cities glowing": 760 on Dec 8, in 54 countries, about 3,800 videos. (The list behind
+  it has 923 hubs with videos; the ones without a place on the map are not on the globe, and counting them made the
+  card say 922 where the page said 760.) The line used when the numbers cannot be had says "more than 700 cities".
 - **The card shows Christmas Live itself** (Matt, Dec 8: "you are an expert mobile designer and user engagement
   specialist. make this better"). The earlier card was three paragraphs of text. Now, top to bottom:
   - a red "live" dot and "Live: new videos every day" over the title;
   - the three newest videos, each from a different city, as pictures with the city's name and a play mark. A tap opens
     Christmas Live on that city (`?city=<hub>`);
-  - today's numbers ("3,846 videos from 922 cities in 54 countries"), then "See what an event is like before you go.";
+  - today's numbers ("3,848 videos from 760 cities in 54 countries"), then "See what an event is like before you go.";
   - one line on the notification ("one a day through Dec 25 ... you can turn them off any time");
   - one gold button. It is "Turn on notifications" where the browser can take them, and "Watch now" on an iPhone in
     Safari, where it cannot from the card. After notifications are turned on the card stays a few seconds with a gold
@@ -73,7 +75,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   The videos and numbers come from `/rtt/bell-live.json` (the Worker's `bellLive`, from the globe list it already
   keeps; the browser may keep the answer 10 minutes, and the tab keeps it in `sessionStorage` `rtl-bell-live`). It is
   asked for only when the card opens. The pictures are the Worker's own small copies (`/rtt/live-thumb/<id>.webp`,
-  240 by 320). If the numbers cannot be had, the card drops the videos row and says "more than 900 cities".
+  240 by 320). If the numbers cannot be had, the card drops the videos row and says "more than 700 cities".
   `live_push_invite_globe_click` carries `link`: `title`, `watch_now` or `video`; `live_push_invite_close` also has
   `method: swipe`.
 - **From the bell to Christmas Live, then to the trains** (Matt, Dec 8: "if they navigate to the live from the bell ...

@@ -48,6 +48,9 @@ export function bellAsset(pathname, method) {
 export const BELL_LIVE_PATH = "/rtt/bell-live.json";
 // t: how many Christmas trains run this weekend, as the trains hub counts them (trWeekendN in trains.js), for the card the
 // bell shows on the Christmas Live page ("Christmas trains sell out fast")
+// c: the cities on the globe (a place on the map and at least one video), the number the Christmas Live page itself shows
+// as "cities glowing" (760 on Dec 8), so the card and the page it leads to agree. (The list has more hubs with videos,
+// 923 on Dec 8; the ones without a place on the map are not on the globe.)
 export function bellLive(G, trains) {
   const tr = trains > 0 ? { t: trains } : {};
   if (!G || !G.list || !G.list.length) return { ok: 0, ...tr };
@@ -59,5 +62,5 @@ export function bellLive(G, trains) {
     if (latest.length === 3) break;
   }
   const t = G.totals || {};
-  return { ok: 1, v: t.videos || t.posts || G.list.reduce((n, c) => n + (c.n || 0), 0), c: t.cities || G.cities || G.list.length, n: t.countries || new Set(G.list.map((c) => c.cc).filter(Boolean)).size, latest, ...tr };
+  return { ok: 1, v: t.videos || t.posts || G.list.reduce((n, c) => n + (c.n || 0), 0), c: G.list.length, n: t.countries || new Set(G.list.map((c) => c.cc).filter(Boolean)).size, latest, ...tr };
 }

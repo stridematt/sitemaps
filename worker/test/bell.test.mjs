@@ -55,8 +55,8 @@ const GLOBE = { totals: { posts: 3848, countries: 54 }, cities: [
     { id: "17999000808104636", hub: "gallatin-tn" }, { id: "17918694168589704", hub: "sacramento-ca", city: "Sacramento" }, { id: "18112428118956349", hub: "nixa-mo", city: "Nixa" }] };
 {
   const L = bellLive(globeIndex(GLOBE));
-  assert.deepEqual(L, { ok: 1, v: 3848, c: 5, n: 54, latest: [{ id: "18141416065647805", hub: "richmond-ca", city: "Richmond" }, { id: "17999000808104636", hub: "gallatin-tn", city: "Gallatin" }, { id: "17918694168589704", hub: "sacramento-ca", city: "Sacramento" }] },
-    "three newest videos, one per city, numeric ids only, the city's name from the list when the video has none; every city with videos is counted");
+  assert.deepEqual(L, { ok: 1, v: 3848, c: 4, n: 54, latest: [{ id: "18141416065647805", hub: "richmond-ca", city: "Richmond" }, { id: "17999000808104636", hub: "gallatin-tn", city: "Gallatin" }, { id: "17918694168589704", hub: "sacramento-ca", city: "Sacramento" }] },
+    "three newest videos, one per city, numeric ids only, the city's name from the list when the video has none; the cities are the ones on the globe (a place on the map, with videos)");
   assert.deepEqual(bellLive(null), { ok: 0 });
   // Dec 8 2026: the trains running this weekend ride along, for the card on the Christmas Live page
   assert.equal(bellLive(globeIndex(GLOBE), 193).t, 193);
@@ -143,7 +143,7 @@ const push = (perm, answer) => (w) => {
   assert.ok(t.q(".rtn .rtn-i svg") && !t.q(".rtn-i img") && !/cloudinary/.test(BELL_JS), "the card's circle is the bell in its hat, not a picture to download");
   // Dec 8 2026: the card says what Christmas Live is and links to it twice (the title and "Watch now")
   assert.match(t.q(".rtn b").textContent, /^Watch Christmas happen in real time on Christmas Live$/);
-  assert.match(t.q(".rtn-d").textContent, /more than 900 cities around the world\. See what an event is like before you go\./);
+  assert.match(t.q(".rtn-d").textContent, /more than 700 cities around the world\. See what an event is like before you go\./);
   for (const a of [t.q(".rtn b a"), t.q("a.rtn-w")]) assert.match(a.getAttribute("href"), /^\/christmas-live-around-the-world\?utm_source=site&utm_medium=notify-invite&utm_campaign=christmas-live$/);
   assert.equal(t.q("a.rtn-w").textContent, "Watch now");
   assert.equal(t.w.__asked || 0, 0, "opening the card never asks the browser");
@@ -238,7 +238,7 @@ const push = (perm, answer) => (w) => {
   await wait(30);
   assert.deepEqual([...t.d.querySelectorAll(".rtn-v a")].map((a) => a.getAttribute("href").split("&")[0] + " " + a.querySelector("img").getAttribute("src") + " " + a.textContent),
     ["/christmas-live-around-the-world?city=richmond-ca /rtt/live-thumb/18141416065647805.webp Richmond", "/christmas-live-around-the-world?city=gallatin-tn /rtt/live-thumb/17999000808104636.webp Gallatin", "/christmas-live-around-the-world?city=sacramento-ca /rtt/live-thumb/17918694168589704.webp Sacramento"]);
-  assert.match(t.q(".rtn-d").textContent, /^3,848 videos from 5 cities in 54 countries\. See what an event is like before you go\.$/);
+  assert.match(t.q(".rtn-d").textContent, /^3,848 videos from 4 cities in 54 countries\. See what an event is like before you go\.$/);
   assert.match(t.q(".rtn-e").textContent, /Live: new videos every day/);
   t.q(".rtn-v a").addEventListener("click", (e) => e.preventDefault());
   t.click(".rtn-v a");
@@ -253,7 +253,7 @@ const push = (perm, answer) => (w) => {
   // the numbers cannot be had: the card carries on without the videos row
   t = await bell(withLive("default", "granted", false));
   t.click(".rtb-b"); await wait(30);
-  assert.ok(!t.q(".rtn-v") && /more than 900 cities/.test(t.q(".rtn-d").textContent) && t.q(".rtn-y"));
+  assert.ok(!t.q(".rtn-v") && /more than 700 cities/.test(t.q(".rtn-d").textContent) && t.q(".rtn-y"));
   t.w.close();
   // an iPhone in Safari cannot turn notifications on from the card: "Watch now" is the gold button there
   t = await bell(null);
