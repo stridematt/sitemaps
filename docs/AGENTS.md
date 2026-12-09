@@ -119,6 +119,7 @@ Run every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/
 |---|---|
 | Build a new flagship city guide (U.S. or international) | [city-flagship-playbook.md](city-flagship-playbook.md) sections 0a, 0b, 0c, then the rest |
 | Give a flagship city its this-weekend page | [weekend-page-playbook.md](weekend-page-playbook.md) section 0 (Chicago is the worked example: `docs/weekend-cities/chicago-il.md`) |
+| Run a whole state without page-by-page review (one PR and one SQL per state, automatic gate) | [state-autopilot.md](state-autopilot.md) (the order, Matt's decisions and the gate), with [state-build-guide.md](state-build-guide.md) for the code |
 | Build a state: region guides, the state flagship, weekend pages, redirects and breadcrumbs (Virginia done Dec 9 2026) | [state-build-guide.md](state-build-guide.md) (start here, every step with code), then [region-guide-playbook.md](region-guide-playbook.md) and [virginia-regions.md](virginia-regions.md) |
 | Add FareHarbor experiences for a city | weekend playbook section 0 step 2 and section 8; flagship playbook 14.x; `tools/offers/README` comments in `scan_city.js` |
 | Find new events for a country | the `rally-find-new-events` and `rally-country-builder` skills, [international.md](international.md) |
