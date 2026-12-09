@@ -4619,7 +4619,9 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     /* Dec 7 2026 (Matt: optimize for clicks): the weekend's best-known events, not the first ones on the clock. The city's
        landmark leads, then the events that score highest as picks; the description names as many as fit in 158
        characters (a long name is skipped, never cut). LA had no name at all and Austin named a train 50 miles out. */
-    const LM = WP.landmark || (WK_CITY[base] || {}).landmark, lm = (t) => (LM && LM.re && LM.re.test(t) ? (LM.main && LM.main.test(t) ? 2 : 1) : 0);
+    // Dec 9 2026 (Northern Virginia, Search Console): a region can lead its weekend description with a different event
+    // than its season guide (wkLandmark), so the two pages' snippets don't compete for the same name
+    const LM = WP.landmark || (WK_CITY[base] || {}).wkLandmark || (WK_CITY[base] || {}).landmark, lm = (t) => (LM && LM.re && LM.re.test(t) ? (LM.main && LM.main.test(t) ? 2 : 1) : 0);
     // Dec 7 2026 (Search Console): after the landmark, the events people in this city search by name (wk-cities demand)
     const DM = WP.demand || (WK_CITY[base] || {}).demand, dem = (t) => (DM && DM.test(t) ? 1 : 0);
     const sc = (c) => { try { return mdPickScore(c); } catch (e) { return 0; } };
@@ -9419,7 +9421,9 @@ function guideSeo(html) {
     if (pd) { const lo = pd.toLowerCase(), sn = tops.find((t) => /parade/i.test(t) && lo.includes(t.toLowerCase())); if (sn) pd = sn;
       tops = [pd, ...tops.filter((t) => !lo.includes(t.toLowerCase()) && !t.toLowerCase().includes(pd.toLowerCase()))].slice(0, 6); }
     const frT = fr ? `, ${fr} Free` : "";
-    const pl = wkGuideParades(html, gc).filter((x) => wkParadeLocal(html, x)).length > 0, PW = wkGuideParadeWord(html, gc), title = (pd && pl ? [`${sh} Christmas ${PW} and Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} & Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} and Events: ${n} Activities`, `${sh} Christmas ${PW} and Events ${yr}`, `${sh} Christmas ${PW} & Events ${yr}`] : [])
+    // Dec 9 2026 (Northern Virginia, Search Console): a region whose searches are mostly for its lights says so in the
+    // season title (guideWord "Lights"), the way a parade city names its parade
+    const pl = wkGuideParades(html, gc).filter((x) => wkParadeLocal(html, x)).length > 0, GW0 = pd && pl ? wkGuideParadeWord(html, gc) : S.guideWord, PW = GW0, title = (GW0 ? [`${sh} Christmas ${PW} and Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} & Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} and Events: ${n} Activities`, `${sh} Christmas ${PW} and Events ${yr}`, `${sh} Christmas ${PW} & Events ${yr}`] : [])
       .concat([`${sh} Christmas Events ${yr}: ${n} Activities for Kids${frT}`, `${sh} Christmas Events ${yr}: ${n} Kids Activities${frT}`, `${sh} Christmas Events ${yr}: ${n} Activities${frT}`, `${sh} Christmas Events ${yr}: ${n} Activities for Kids`, `${sh} Christmas Events ${yr}: ${n} Activities`, `${sh} Christmas Events and Activities ${yr}`])
       .find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
     /* Dec 7 2026 (Matt: maximize CTR): named events are what searchers click, so the description takes the best-ranked
