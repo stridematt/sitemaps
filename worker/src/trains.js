@@ -2721,6 +2721,21 @@ var MUSEUM_HERO = {
       { key: "ocsr-4", w: 2048, h: 1152, src: "https://cdn.filestackcontent.com/238lPuDCRSyflb38gn3Q", alt: "An aerial view of the train running along the beach on the Oregon coast", cap: "An aerial view of the train running along the beach on the Oregon coast" },
     ],
   },
+  // Dec 9 2026 (museum agent C): Polson No. 2 strung with Holiday Express lights and venting steam at night in front of
+  // the lit enginehouse, from the Holiday Express FareHarbor listing; the 21:9 crop at 50% 58% keeps the engine's lit
+  // face and the Heritage Center sign. Santa in the coaches follows
+  "/museums/oregon-rail-heritage-center-portland": {
+    variant: "band",
+    credit: { name: "Oregon Rail Heritage Center", url: "https://orhf.org/" },
+    photos: [
+      { key: "orhc-polson-lights", w: 2560, h: 1673, src: "https://cdn.filestackcontent.com/H3FkN1YdRl6jjBrzxquG",
+        alt: "Steam locomotive No. 2 wrapped in colored holiday lights, venting steam at night in front of the lit glass front of the Oregon Rail Heritage Center", cap: "Polson No. 2 ready for the Holiday Express" },
+    ],
+    more: [
+      { key: "orhc-santa-coach", w: 2560, h: 1782, src: "https://cdn.filestackcontent.com/e4ctKhMCTt2MK8FrhQqK", alt: "Santa in a red suit and glasses sitting in a vintage coach seat beside a smiling father holding a baby and a toddler in a gray cap", cap: "Santa visits every car" },
+      { key: "orhc-santa-window", w: 2560, h: 1458, src: "https://cdn.filestackcontent.com/NHT1FF8yRuaHOJ0rBICa", alt: "Santa and a smiling blond boy side by side at a coach window", cap: "A ride along the Willamette with Santa" },
+    ],
+  },
   "/museums/rochester-and-genesee-valley-railroad-museum-rush-new-york": {
     variant: "band",
     credit: { name: "Rochester & Genesee Valley Railroad Museum", url: "https://rochestertrainrides.com/" },
@@ -2838,6 +2853,25 @@ var MUSEUM_HERO = {
         alt: "Santa Claus waving from the front platform of a red diesel locomotive numbered 8705 dressed with a wreath, with families on the depot platform", cap: "Santa up front on the Holiday Express" },
       { key: "brs-caboose-santa", w: 940, h: 788, src: "https://cdn.filestackcontent.com/yMT2X0LEThqDKwuEONUA",
         alt: "Santa and Mrs. Claus with two children in matching red plaid pajamas and a conductor inside a decorated caboose", cap: "Santa and Mrs. Claus in a private caboose" },
+    ],
+  },
+  "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
+    variant: "band",
+    credit: { name: "Zanesville & Western Scenic Railroad", url: "https://zwsr.org/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): the green locomotive trimmed with Christmas lights pulling into
+    // the snowy boarding area at night, the railroad's own Santa Train photo (zwsr.org, used in the post). The 21:9 band
+    // at 50% 58% keeps the locomotive and its lights in frame (checked Dec 9). The lit train along Route 204 (896 wide)
+    // and Santa on the locomotive (640 wide) are too narrow for the header, so they follow in "more". The page had no
+    // photo header before.
+    photos: [
+      { key: "zwsr-santa-arrival", w: 1500, h: 903, src: "https://zwsr-cdn.s3.us-east-2.amazonaws.com/images/events/christmas-train/train-coming-to-station.jpeg",
+        alt: "The green Zanesville and Western locomotive, trimmed with Christmas lights, pulling into the snowy boarding area at night past a crossing sign", cap: "The Santa Train arriving at Mt. Perry after dark" },
+    ],
+    more: [
+      { key: "zwsr-santa-night", w: 896, h: 474, src: "https://zwsr-cdn.s3.us-east-2.amazonaws.com/images/events/christmas-train/train-at-night.jpeg",
+        alt: "The Zanesville and Western train at night, its coaches outlined in blue, red and white Christmas lights beside a dark country road", cap: "The Santa Train lit up along Route 204" },
+      { key: "zwsr-santa-loco", w: 640, h: 960, src: "https://zwsr-cdn.s3.us-east-2.amazonaws.com/images/events/christmas-train/santa-on-train.jpeg",
+        alt: "Santa standing on the front platform of the green diesel locomotive, waving, with a wreath on the engine", cap: "Santa up front on the locomotive" },
     ],
   },
   "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {

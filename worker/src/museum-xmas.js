@@ -425,16 +425,47 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (position, CTR against the 3a line): 'new freedom train ride' (167, 9.0, 0% vs 3%), 'northern central railway of york' (46, 19.1, 0%), 'northern central railway' (45, 32.3), 'new freedom pa train ride' (36, 9.0, 0% vs 3%), 'new freedom railroad tickets' (32, 5.6, 0% vs 7%), 'new freedom railroad' (28, 12.3, 0% vs 1.5%), 'new freedom train' (28, 13.1, 0% vs 1.5%), 'northern central railway of york reviews' (28, 15.5, 0%), 'new freedom railroad museum' (27, 12.6, 0% vs 1.5%), 'new freedom train rides' (27, 9.5, 0% vs 3%), 'new freedom train schedule' (26, 6.5, 0% vs 5%), 'york railway' (22, 16). Every query with 20 or more impressions was under its line. 28 days: museum page 12 clicks from 1,095 impressions (position 19.6), Santa Express page 7 from 504 (6.4); 'new freedom train ride' 79 at 9.4. Recheck the train ride, tickets and schedule queries 28 days after Dec 9." },
   "/museums/oregon-coast-scenic-railroad-garibaldi": {
     rides: ["or-garibaldi"],
-    titles: ["Oregon Coast Scenic Railroad {year}: Garibaldi Train Schedule", "Oregon Coast Scenic Railroad {year}: Schedule, Depots, Fares", "Oregon Coast Scenic Railroad {year}: Candy Cane Express"],
-    h1: "Oregon Coast Scenic Railroad: Garibaldi and Rockaway Beach Train Schedule, Candy Cane Express ({year})",
+    // Dec 9 2026 (museum agent A, to the Colebrookdale standard). The title written Dec 8 stays (playbook 8.6: a title
+    // set the same week is kept until 28 days of data say otherwise); the H1 and the fallback title no longer name the
+    // Candy Cane Express, whose ride page owns its name ('candy cane express oregon' 203 at 5.5, 'candy cane express'
+    // 124 at 4.8, 'garibaldi christmas train' 36 at 3.6 there).
+    titles: ["Oregon Coast Scenic Railroad {year}: Garibaldi Train Schedule", "Oregon Coast Scenic Railroad {year}: Schedule, Depots, Fares"],
+    h1: "Oregon Coast Scenic Railroad Tickets and Schedule: Garibaldi, Rockaway Beach and Christmas Trains ({year})",
+    desc: "Oregon Coast Scenic Railroad train rides from Garibaldi and Rockaway Beach in {year}: Christmas, coastal and Wheeler trains, with fares and live prices.",
     lead: "The Candy Cane Express: a one-hour steam Christmas train from Garibaldi to Rockaway Beach and back along Tillamook Bay, with cocoa, cookies and Santa.",
-    why: "Dec 8 2026, Search Console 90 days: 'rockaway beach train depot' (27), 'oregon coast scenic railroad' (23), 'tillamook train ride' (21), 'oregon coast scenic railroad - garibaldi station' (15), 'oregon coast scenic railroad promo code' (15), 'garibaldi train schedule' (14), 'garibaldi to rockaway beach train schedule' (10), 'rockaway beach train schedule' (7); 'tillamook christmas train' (8) and 'garibaldi christmas train' (7). The title pairs the railroad with the Garibaldi train schedule; the H1 adds Rockaway Beach and keeps the Candy Cane Express. The post answers the depot, schedule, promo code and Tillamook questions in its FAQ." },
+    // facts: The Oregon Encyclopedia (Oregon Historical Society and Portland State University), "Wheeler" (the Pacific
+    // Railway and Navigation Company completed the railroad connecting Wheeler to Portland in 1911; logs from the
+    // mountains to the Wheeler mill; 1920s passenger trains three or four times a day on July and August weekends; a
+    // single self-propelled car ran south to Tillamook in an hour, serving Rockaway, Garibaldi and Bay City; passenger
+    // service died with the Depression; lumber trains until a 2007 storm damaged the tracks beyond repair);
+    // oregoncoastscenic.org About and the McCloud River Railroad roster (No. 25, Alco, September 1925)
+    histLine: "The 1911 logging line over the Coast Range, and the volunteers who brought trains back to its shore",
+    hook: "In 1911 the Pacific Railway and Navigation Company finished a railroad over the Coast Range from Portland to Wheeler, bringing logs down from the mountains to the mill at Wheeler on Nehalem Bay. By the 1920s, summer weekends brought three or four passenger trains a day, and a single motor car could run from Wheeler to Tillamook in an hour, stopping at Rockaway and Garibaldi, so families could reach the county seat and be home the same day. The Depression ended the passenger trains, and a storm in 2007 ended the lumber trains over the mountains. Today a volunteer nonprofit runs that shoreline track again, and your family rides it along Tillamook Bay behind a 1925 logging steam engine.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 5 clicks, 534 impressions, position 10.5; the Candy Cane Express page 20 clicks from 989). Museum page queries with 20+ impressions: 'rockaway beach train depot' (27, position 16.2, 0%), 'oregon coast scenic railroad' (23, 19.7, 0%), 'tillamook train ride' (21, 12.5, 0% vs 1.5%, under). Under 20: 'oregon coast scenic railroad promo code' (17, 7.5), 'garibaldi train schedule' (15, 11.1), 'oregon coast scenic railroad - garibaldi station' (15, 9.7), 'garibaldi to rockaway beach train schedule' (10, 9.8), 'rockaway train ride' (10, 11.3). Earlier (Dec 8): 'rockaway beach train depot' (27), 'oregon coast scenic railroad' (23), 'tillamook train ride' (21). The FAQ answers the depot, schedule, promo code and Tillamook questions. Recheck the schedule and depot searches 28 days after the Dec 8 title." },
   "/museums/oregon-rail-heritage-center-portland": {
     rides: ["or-portland"],
-    titles: ["Oregon Rail Heritage Center Tickets {year}: Holiday Express", "Portland Holiday Express {year}: Oregon Rail Heritage"],
-    h1: "Oregon Rail Heritage Center: Holiday Express ({year})",
+    // Dec 9 2026 (museum agent C, to the Colebrookdale standard). Search Console, 90 days: this page owns the museum's
+    // name and Portland's train museum searches ('oregon rail heritage center tickets' 113 impressions at 8.0, one
+    // click; 'oregon rail heritage center' 58 at 9.6; 'train museum portland' 34 at 10.6; 'portland train museum' 33
+    // at 12.7), all under their CTR lines. The train's name belongs to its ride page
+    // (/christmas-train-rides/oregon/holiday-express-portland, 'holiday express train' 181 at 6.7) and event page
+    // (/christmas-events/holiday-express-portland-or, 'portland christmas train' 182 at 7.3), so "Holiday Express"
+    // leaves the title and H1. Old title "Oregon Rail Heritage Center Tickets {year}: Holiday Express".
+    titles: ["Oregon Rail Heritage Center Tickets {year}: Train Museum", "Oregon Rail Heritage Center Tickets {year} and Hours"],
+    h1: "Oregon Rail Heritage Center Tickets, Hours and Train Rides: Portland's Train Museum ({year})",
+    desc: "Oregon Rail Heritage Center tickets for {year}: Portland's train museum, its hours and every Christmas and weekend train, with dates and live prices.",
     lead: "Portland's Holiday Express: a 45-minute steam train ride along the Willamette River with Santa aboard, running since 2005.",
-    why: "'oregon rail heritage center tickets' (91) leads, then 'train museum portland'." },
+    // facts: orhf.org Locomotives (1958 donation of SP 4449, SP&S 700 and UP 3203 to the City of Portland, outdoor
+    // display at Oaks Amusement Park "exposed to the elements for many years", preservation from 1974, moved over two
+    // decades to the Brooklyn roundhouse, at the center since 2012; 4449 the only remaining GS-4 of 28 built 1941 to
+    // 1942, built for the Coast Daylight, restored in 1974 for the American Freedom Train "touring all 48 contiguous
+    // states"; Polson Logging No. 2, 1912 Baldwin, operates the steam excursions) and About (owned by the City of
+    // Portland, the 20,000-square-foot enginehouse opened 2012); the page's own history (opened September 22, 2012,
+    // mostly donations plus a city loan). No state encyclopedia entry was found (the Oregon Encyclopedia has none
+    // reachable for the engines or the center).
+    histLine: "The three steam engines Portland was given in 1958 and left out in the rain, including the Daylight that led the Freedom Train",
+    hook: "In 1958 the railroads gave Portland three steam locomotives they had retired, and the city set them out at Oaks Amusement Park, where they stood in the Oregon weather for years. One was Southern Pacific 4449, built to pull the Coast Daylight and the only one left of the 28 engines of its class. In 1974 it was restored to steam to pull the American Freedom Train on its Bicentennial tour of the 48 contiguous states, and over the next two decades volunteers moved all three engines into the Brooklyn roundhouse. When that roundhouse was set to come down, the groups who cared for them built this enginehouse beside the Willamette, mostly with donations, and opened it in 2012; the city still owns all three. Every December your family boards at its door for a ride along the river behind a 1912 logging engine strung with lights, with Santa in every car.",
+    why: "Dec 9 2026, Search Console 90 days (museum page 10 clicks from 1,388 impressions in all): 'oregon rail heritage center tickets' (113 impressions, position 8.0, CTR 0.9%, line 3%), 'oregon rail heritage center' (58, 9.6, 0%, line 3%; the official site ranks first), 'train museum portland' (34, 10.6, 0%, line 1.5%), 'portland train museum' (33, 12.7, 0%, line 1.5%): all under their lines. Smaller: 'portland railroad museum' (13, 13.2), 'heritage train museum' (13, 9.8), 'oregon rail' (11, 27.4), 'orhf' (10, 8.9), 'portland rail museum' (10, 11.8), 'oregon heritage rail center' (10, 11.7). Last 28 days: museum 3 clicks from 577 impressions (12.8); ride page 14 from 1,731 (7.3); event page 38 from 2,732 (6.7). Recheck the tickets and train museum searches 28 days after this ships." },
   "/museums/pennsylvania-trolley-museum-washington": {
     rides: ["pa-trolley"],
     titles: ["Pennsylvania Trolley Museum Tickets {year}: Santa Trolley", "Pennsylvania Trolley Museum {year}: Santa Trolley"],
@@ -639,8 +670,24 @@ export const MUSEUM_XMAS = {
     why: "Dec 8 2026, Search Console 90 days: 'wilmington western railroad schedule' (64), 'wilmington and western railroad schedule today' (43), 'wilmington christmas train' (29), 'wilmington western railroad' (20), 'wilmington and western railroad' (14), 'wilmington santa train' (13), 'wilmington and western railroad schedule' (10). The title and H1 lead with the railroad's name and Schedule; the post opens with a day-by-day December calendar." },
   "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
     rides: ["oh-mount-perry-santa-train"],
-    titles: ["Zanesville & Western Scenic Railroad {year}: Santa Train", "Zanesville Train Ride {year}: Santa Train"],
-    h1: "Zanesville & Western Scenic Railroad: Santa Train ({year})",
-    lead: "The Santa Train: a 40-minute ride from Mount Perry, Ohio, with Santa and Mrs. Claus, treats and gifts for the kids.",
-    why: "'zanesville train ride' (41) and the railroad's name lead." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: the page's two big searches are 'zanesville train ride' (84 at 8.0, 1.2%) and the
+    // railroad's name ('zanesville and western scenic railroad' 74 at 10.7, no click), both under their CTR lines; the
+    // ride page owns 'zanesville santa train' (18 at 6.4). The old title ended on "Santa Train" and the H1 named only the
+    // Santa Train. The title now leads with the searcher's own words, then the railroad's name and Tickets; the H1 and
+    // description cover every train, and the opener links the Santa Train to its ride page by name.
+    titles: ["Zanesville Train Ride {year}: Zanesville & Western Tickets", "Zanesville & Western Scenic Railroad Tickets {year}: Schedule"],
+    h1: "Zanesville & Western Scenic Railroad Tickets and Schedule: Mt. Perry Train Rides, Christmas and Fall ({year})",
+    desc: "Zanesville train ride tickets for {year}: every Christmas, fall and family train on the Zanesville & Western Scenic Railroad in Mt. Perry, with live prices.",
+    lead: "The Zanesville & Western's Christmas train: the 40-minute Santa Train from Mt. Perry, Ohio, with Santa and Mrs. Claus, treats and a gift for every child.",
+    // facts: Interstate Commerce Commission, Valuation Reports, vol. 28, "The Zanesville and Western Railway" (valuation
+    // as of 1918): incorporated October 17, 1902; about 75 miles bought at the foreclosure sale of the Columbus,
+    // Sandusky and Hocking and deeded by the purchaser, Paul D. Cravath, on October 16, 1902; built by predecessors
+    // 1884 to 1890 (Thurston to Drakes through Fultonham, and Fultonham to Cannelville); controlled through the Toledo
+    // and Ohio Central by the New York Central, "an important link" in its reach into "the coal-mining region of
+    // southeastern Ohio"; run by the United States Railroad Administration from January 1, 1918. zwsr.org (the Glass
+    // Rock Spur; the 40-minute out-and-back ride through woods and farmland; volunteers). Read December 9, 2026.
+    histLine: "A coal road sold at a foreclosure sale in 1902, and the volunteers who run a train on it now",
+    hook: "The track at Mt. Perry belongs to a coal road. In October 1902 a new company, the Zanesville and Western, took over about 75 miles of line that an earlier railroad had built through southeastern Ohio from 1884 to 1890 and lost at a foreclosure sale, and the Interstate Commerce Commission later called it an important link in the New York Central's reach into the region's coal mines. During World War I the federal government took over running it. Today a volunteer crew runs a short train on its Glass Rock Spur, and your family rides out through the woods and farmland and back in about 40 minutes.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'zanesville train ride' (84 impressions, position 8.0, 1.2% against a 3% line), 'zanesville and western scenic railroad' (74, 10.7, 0% against 1.5 to 3%), 'train rides near me' (20, 9.4, 0%): all under their lines. Smaller: 'mt perry train ride' (19, 7.6), 'zanesville and western scenic railroad reviews' (19, 8.9), 'the santa train zanesville ohio' (16, 8.7), 'zanesville scenic railroad' (14, 9.1), 'zwsr' (8, 8.3). Ride page /christmas-train-rides/ohio/santa-train-mount-perry: 'zanesville santa train' (18, 6.4). Last 28 days: museum 4 clicks from 289 impressions (position 8.7); ride page 8 from 214 (5.6). Old title 'Zanesville & Western Scenic Railroad {year}: Santa Train'. Recheck 'zanesville train ride' and the railroad's name 28 days after this ships." },
 };
