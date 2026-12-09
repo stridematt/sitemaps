@@ -40,3 +40,6 @@ the Manassas Ballet Nutcracker and the Manassas Santa train are the live searche
 **7. Held out of Google** (`RTT_NOINDEX`, `FLAGSHIP_HOLD`): the guide, its weekend page and the 8 new event pages.
 At release: the guide and weekend page come out of both lists; event pages stay held while individual event pages are
 not being indexed. Then `RTT_REDIRECTS` for member town pages and the `city_path` move.
+
+**Dec 9 2026:** Matt released the guide and its weekend page for indexing (out of `RTT_NOINDEX` and `FLAGSHIP_HOLD`). The 8 event
+pages stay held: only guides and weekend pages are indexed for now.

@@ -10683,8 +10683,8 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
-  // Dec 9 2026: Virginia region guide Northern Virginia, its weekend page and its 8 new event pages, held until Matt reviews them
-  "/virginia-events/northern-virginia/best-christmas-activities", "/virginia-events/northern-virginia/best-christmas-activities/this-weekend",
+  // Dec 9 2026: Northern Virginia's 8 new event pages stay held (event pages are not being indexed yet); Matt released
+  // the guide and its weekend page for indexing the same day
   "/christmas-events/santa-claus-comes-to-kingstowne-library-alexandria-va", "/christmas-events/gingerbread-house-maker-session-at-kings-park-library-burke-va", "/christmas-events/winter-festival-at-pohick-regional-library-burke-va", "/christmas-events/rufus-the-red-nosed-raindog-puppet-show-centreville-va", "/christmas-events/santa-claus-at-centreville-regional-library-va", "/christmas-events/grinch-movie-matinee-at-oakton-library-va", "/christmas-events/purcellville-holiday-market-and-lego-train-display-va", "/christmas-events/gingerbread-house-exhibit-at-ferry-farm-stafford-va",
 
   // Dec 8 2026: the Roanoke and the Blue Ridge event pages stay held (individual event pages are not being indexed yet).
@@ -11210,7 +11210,7 @@ function flagshipIndexable(html) {
 __name(flagshipIndexable, "flagshipIndexable");
 /* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
    Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
-var FLAGSHIP_HOLD = new Set(["/virginia-events/northern-virginia/best-christmas-activities"]);   // Dec 9 2026: Roanoke and the Blue Ridge released; Northern Virginia held for review
+var FLAGSHIP_HOLD = new Set([]);   // Dec 9 2026: Roanoke and the Blue Ridge and Northern Virginia released
 async function keepFlagshipIndexable(resp, path) {
   if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";
