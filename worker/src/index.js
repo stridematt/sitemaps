@@ -10,7 +10,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
 import { planInject, planAsset, planEvJson, PLAN_EV_PATH } from "./plan.js";
 import { menuInject } from "./menu.js";
-import { hnInject } from "./headnav.js";
+import { hnInject, hnSteady } from "./headnav.js";
 import { xhSettle, bgSettle } from "./xhsettle.js";
 import { nfInject } from "./notfound.js";
 import { siteSearchJson, SS_PATH, SS_JS_PATH, SS_JS_PREFIX, SS_JS, ssInject, searchLog, searchRequest, SS_LOG_PATH, SS_REQ_PATH, planCount, PLAN_COUNT_PATH, ssPersonal } from "./sitesearch.js";
@@ -8702,7 +8702,9 @@ function mdAdFree(html) {
 async function serveAdFree(request) {
   const r = await fetch(request);
   if (request.method !== "GET" || !(r.headers.get("content-type") || "").includes("text/html")) return r;
-  const out = mdCyberOff(mdTopBar(mdAdFree(await r.text())));
+  // Dec 9 2026: the steady header (src/headnav.js hnSteady). This page does not get the header layer, so until now its
+  // bar still collapsed and its header still shrank after 60px of scrolling.
+  const out = hnSteady(mdCyberOff(mdTopBar(mdAdFree(await r.text()))));
   const h = new Headers(r.headers); h.delete("content-length"); h.set("cache-control", "private, no-store");
   return new Response(out, { status: r.status, statusText: r.statusText, headers: h });
 }
