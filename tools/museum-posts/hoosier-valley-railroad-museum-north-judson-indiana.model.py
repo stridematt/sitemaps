@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # publish moment, Pacific (playbook section 8, step 10); the lead sets it
+PUBLISH_AT = "2026-12-09T10:06:00-08:00"   # publish moment, Pacific (playbook section 8, step 10); the lead sets it
 # Hoosier Valley Railroad Museum guide to the Colebrookdale standard (Dec 9 2026, batch 7, museum agent E). Every edit is
 # a find and replace on the stored post body (hoosier-valley-railroad-museum-north-judson-indiana.prev.html, built from
 # the public ?format=json item.body stored part) that must match exactly as many times as given. Run:
