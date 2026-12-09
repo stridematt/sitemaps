@@ -179,6 +179,7 @@ touches every page, so it gets its own pass.
 | Viator's nearest destination for Boyertown was the region "New Jersey" (New York helicopter tours) | Pick only cities, never a REGION; among near ones the bigger city |
 | A town-name search put Durango, Colorado in Mexico | No widget when there is no Viator city within 160 km |
 | The closing blocks were off center past 1500px | Cap at 740px and center |
+| Year cards had no inner padding: the post's `.rtt-post.rtt-post .cby-l>li{padding:0!important}` (a list reset) beat the card's own `.cby-c{padding}` | Put padding on the reset's own selector (`.cby-l>li.cby-c`); give cards 18 to 20px (16px on phones) |
 | Headless Chrome got the bot check on the live site | Fetch with curl and serve that HTML to Playwright with `route.fulfill` |
 | A PR was merged before the last two commits were pushed | Check the merged head commit; open a follow-up PR |
 
