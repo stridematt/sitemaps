@@ -20,7 +20,9 @@ Each has a weekend page at `<flagship>/this-weekend`.
   `MOVES.from` is used as each guide's identity key in about 20 places, so regions don't go through it.
   - Northern Virginia, Hampton Roads and the state flagship are guides with no old address. Like Frankfurt
     (playbook 14.y), each goes in `FLAGSHIP_OWN` in the same PR as its routes.
-  - The Blue Ridge region takes over Roanoke's move row (same `place_id` `US-VA/roanoke`), so it keeps Roanoke's
-    identity key and weekend settings.
+  - As built (Dec 8 2026), the Blue Ridge region did not take over Roanoke's move row. It has its own place
+    `US-VA/roanoke-blue-ridge` and a placeholder old address `/christmas-events/roanoke-blue-ridge-va` (a `gone` row
+    joined to the guide's `live` row), with its own weekend settings. Northern Virginia and Hampton Roads can do the same.
+    Full steps: [region-guide-playbook.md](region-guide-playbook.md).
   - Member town pages 301 through `RTT_REDIRECTS` pairs, added only after Matt's review.
   - The member towns' events are repointed (`city_path`, `page_listings`) to the region by one SQL file per region.
