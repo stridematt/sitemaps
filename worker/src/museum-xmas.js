@@ -328,10 +328,29 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (CTR line in brackets): 'heart of dixie railroad museum' 601 impressions, position 4.8, CTR 0.33% [7%]; 'calera train ride' 229, 5.3, 0.44% [7%]; 'heart of dixie railroad' 107, 4.1, 0% [8%]; 'heart of dixie railroad museum tickets' 105, 8.2, 0.95% [3%]; 'dixie railroad museum' 87, 5.5, 0% [7%]; 'calera railroad museum' 74, 5.2, 0% [7%]; 'calera al train ride' 63, 4.6, 0% [8%]; 'calera train museum' 56, 5.5, 0% [7%]; 'calera train' 49, 4.7, 0% [7%]; 'heart of dixie train ride' 30, 6.2, 0% [5%]; 'hodrrm' 30, 5.2, 0% [7%]; 'dixie railroad' 24, 3.0, 0% [11%]. Every one is under its line. 28 days: page 7 clicks from 1,425 impressions (0.49%, position 9.9). Christmas train searches ('polar express calera al' 68 at 1.6, 'north pole express calera al' 62 at 4.0, 0 clicks here) belong to the North Pole Express ride page (22 clicks from 635 in 28 days). Recheck these lines 28 days after the title ships." },
   "/museums/hesston-steam-museum-la-porte-indiana": {
     rides: ["in-hesston"],
-    titles: ["Hesston Steam Museum Tickets {year}: Candy Cane Express", "Hesston Steam Museum {year}: Candy Cane Express"],
-    h1: "Hesston Steam Museum: Santa's Candy Cane Express ({year})",
+    // Dec 9 2026 (batch 6, museum agent B, to the Colebrookdale standard). Search Console, 90 days: the page owns the
+    // museum's name with tickets, hours, train rides and train museum, and the common misspelling "heston" ('hesston
+    // steam museum tickets' 94 impressions at 9.2, 'hesston steam museum' 90 at 12.2, 'heston train museum' 71 at 8.9,
+    // 'heston train rides' 55 at 6.2), with no click on any of them. The ride page
+    // (/christmas-train-rides/indiana/santas-candy-cane-express-hesston) owns the train's name, so "Candy Cane Express"
+    // leaves the title and H1, and the opener links the train to its ride page by name. Old title "Hesston Steam Museum
+    // Tickets {year}: Candy Cane Express", old H1 "Hesston Steam Museum: Santa's Candy Cane Express ({year})".
+    titles: ["Hesston Steam Museum Tickets {year}: Train Rides and Hours", "Hesston Steam Museum {year}: Tickets, Train Rides, Hours"],
+    h1: "Hesston Steam Museum Tickets, Hours and Train Rides: Christmas, Summer Weekends and the Steam Show ({year})",
+    desc: "Hesston Steam Museum tickets and train rides for {year}: hours, dates and live prices for every Christmas, summer and Halloween train, near La Porte, Indiana.",
     lead: "Santa's Candy Cane Express: short steam train rides and a visit with Santa in a real caboose at the Hesston Steam Museum.",
-    why: "'hesston steam museum tickets' (72) leads, then the museum's name and its misspellings." },
+    // facts: hesston.org Shay 7 page (Lima Locomotive Works shop number 3345, completed November 1929, the last three
+    // foot gauge Shay built, 2,759th of 2,767; New Mexico Lumber Company, repossessed, then the Oregon Lumber Company on
+    // its Sumpter Valley Railroad; sold in 1960 to Elliott Donnelley, "Chicago Printing magnate"; restored and unveiled
+    // in 1975; badly damaged in the 1985 engine house fire; back on the rails in 2006); hesston.org History (first
+    // threshermen's reunion 1957; the rest of the 155 acres bought 1965 to 1968 with Donnelley's help and a dual gauge,
+    // 24 and 36 inch, railroad built); National Register of Historic Places nomination, Wright House, Sumpter, Oregon
+    // (NPGallery: David Eccles and associates incorporated the Oregon Lumber Company in 1889 and began the narrow gauge
+    // Sumpter Valley Railroad out of Baker City in 1890 to reach its timber). FareHarbor item 715919 (Santa in a real
+    // railroad caboose this December). Read December 9, 2026.
+    histLine: "The last three foot gauge Shay ever built, and the threshermen's club that laid a railroad through the woods",
+    hook: "The biggest engine at Hesston was built for a forest out West. Shay No. 7 left the Lima Locomotive Works in Ohio in November 1929, the last three foot gauge Shay ever built, and hauled logs for the Oregon Lumber Company on its Sumpter Valley Railroad, a narrow gauge line the company's founders began building out of Baker City in 1890. In 1960 Elliott Donnelley, a Chicago printing magnate, bought it, and with his help a club of La Porte County threshermen, who had held their first steam reunion here in 1957, bought the woods around their show grounds and laid a railroad with three rails, so two sizes of narrow gauge train could share one track. A fire in 1985 nearly finished the Shay, and volunteers had it steaming again in 2006. Today your family rides on three railroads of different sizes, and in December Santa waits in a real caboose.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table in brackets): 'hesston steam museum tickets' 94 impressions, position 9.2, 0% [3%]; 'hesston steam museum' 90, 12.2, 0% [1.5%]; 'heston train museum' 71, 8.9, 0% [3%]; 'heston train rides' 55, 6.2, 0% [5%]; 'heston train' 47, 8.0, 0% [3%]; 'hesston train museum' 37, 10.8, 0% [1.5%]; 'hesston train rides' 28, 7.3, 0% [5%]. Every one is under its line. Smaller: 'hesston steam museum hours' 19 at 10.9, 'heston steam show' 12 at 7.6, 'hesston train' 10 at 8.5. Page totals: 90 days 2 clicks from 1,108 impressions (0.18%, position 8.8); 28 days 2 from 520 (position 10.0). Ride page /christmas-train-rides/indiana/santas-candy-cane-express-hesston: 7 clicks from 181 (3.9%, position 11.0), 'santas candy cane express' 2 at 8.5. Recheck the tickets, hours and train rides lines 28 days after this ships." },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     rides: ["in-north-judson"],
     titles: ["North Judson Train Rides {year}: Hoosier Valley Santa Train", "Hoosier Valley Railroad Museum {year}: North Judson Trains", "North Judson Santa Train {year}: Hoosier Valley Railroad"],
