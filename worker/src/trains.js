@@ -2722,11 +2722,15 @@ var MUSEUM_HERO = {
   "/museums/grand-canyon-railway-williams-arizona": {
     variant: "band",
     credit: { name: "Grand Canyon Railway", url: "https://www.thetrain.com/" },
+    // Dec 9 2026 (batch 8, Matt: a Christmas train photo first): families in pajamas and coats beside the lit Polar
+    // Express coaches on the Williams depot platform (from the railway's own photos; the train stays in the 21:9 crop).
+    // The steam photo moves to `more`, and the railway's 2026 aerial of its North Pole joins the gallery.
     photos: [
-      { key: "gcr-1", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2025/02/gcr-train-mp57-steam-aerial.jpg", alt: "A Grand Canyon Railway steam train curving through ponderosa pine forest north of Williams under a blue sky", cap: "Steam in the ponderosa pines" },
+      { key: "gcr-2", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2026/03/2024-gcr-polar-express_56.jpg", alt: "Families in pajamas and coats lined up beside the lit Polar Express cars on the Williams depot platform at night", cap: "Boarding the Polar Express at the Williams depot" },
     ],
     more: [
-      { key: "gcr-2", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2026/03/2024-gcr-polar-express_56.jpg", alt: "Families in pajamas and coats lined up beside the lit Polar Express cars on the Williams depot platform at night", cap: "Families in pajamas and coats lined up beside the lit Polar Express cars on the Williams depot platform at night" },
+      { key: "gcr-1", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2025/02/gcr-train-mp57-steam-aerial.jpg", alt: "A Grand Canyon Railway steam train curving through ponderosa pine forest north of Williams under a blue sky", cap: "A Grand Canyon Railway steam train curving through ponderosa pine forest north of Williams" },
+      { key: "gcr-5", w: 3439, h: 1933, src: "https://www.thetrain.com/content/uploads/2026/07/24-gcr-polar-express-north-pole-aerial1.jpg", alt: "The lit North Pole village at night, with Santa, his sleigh and a team of reindeer in front of the Toy Factory", cap: "The North Pole at the end of the Polar Express ride, Santa and his reindeer in front of the Toy Factory" },
       { key: "gcr-3", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2025/09/gcr-polar-express-08.jpg", alt: "A chef in a white hat hands hot chocolate to children in pajamas inside a vintage Polar Express coach", cap: "A chef in a white hat hands hot chocolate to children in pajamas inside a vintage Polar Express coach" },
       { key: "gcr-4", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2026/03/gcr-train-mp57-sb-diesel.jpg", alt: "The silver and gold Grand Canyon Railway diesel train crossing a small bridge in a forested canyon", cap: "The silver and gold Grand Canyon Railway diesel train crossing a small bridge in a forested canyon" },
     ],
