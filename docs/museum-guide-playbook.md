@@ -51,12 +51,13 @@ with Playwright (`/opt/node-tools/node_modules/playwright`; elsewhere `npm i pla
 `axe-core` in `tools/ce/audit/node_modules`. Curl to rallytakesthetrain.com needs a browser user agent
 (`-A "Mozilla/5.0 Chrome/131"`). Not needed and not to be touched: Cloudflare's dashboard, account settings (ask Matt).
 
-**State on Dec 9, 2026, 10:20 Pacific.** 36 of 46 done. 30 are merged and live (batch 6, #919, checked live after the
-merge; #926 retitled six ride pages for this weekend's Christmas and Santa searches), and the batch 7 PR
-(`museums/batch-7`) adds the Worker layer for six more whose posts are already published (Danbury, Cooperstown &
-Charlotte Valley, Berkshire Scenic, Roaring Camp, Hoosier Valley, Florida Railroad Museum). 10 are left, in
-`tools/museum/agent/queue.txt` (a page is done when its `MUSEUM_XMAS` entry has a `hook` on `origin/main`). No post is
-half published (each read back equal after `publish.js`). Start the next session at section 10, "Resume here".
+**State on Dec 9, 2026, 11:30 Pacific.** 46 of 46 done. 36 are merged and live (batch 7 #931, the Mistletoe Magic
+rename #933 and the Wikipedia cleanup #936 all merged Dec 9). The batch 8 PR (`museums/batch-8`) adds the Worker layer
+and ride data for the last 10, whose posts are already published (Leadville, Pennsylvania Trolley Museum, Buckingham
+Branch, Cape May Seashore Lines, Everett, Rockhill Trolley Museum, Adirondack, Grand Canyon Railway, Kentucky Railway
+Museum, Cumbres & Toltec). `tools/museum/agent/queue.txt` is empty. No post is half published (each read back equal
+after the publish). What is left: section 11 step 5 on the batch 8 pages after the merge, the D1 command, and the open
+items in section 10.
 
 **How to work.**
 - *One agent, one page*: follow `tools/museum/agent/BRIEF.md` from top to bottom. It ends with a PR for Matt.
@@ -80,7 +81,7 @@ why. No em dashes, no exclamation marks, never "magical", in reports as on pages
 | Pages with coordinates in their structured data | 106 of 106 |
 | Pages with a nearby Viator city (within 160 km) | 100 (no widget on the other 6) |
 | Pages with a YouTube video (now a tap-to-play poster) | 20 |
-| Pages with every step below done, including a history hook | 36 of the 46 FareHarbor commission guides (30 live, 6 in the batch 7 PR; section 0 and section 10) |
+| Pages with every step below done, including a history hook | 46 of the 46 FareHarbor commission guides (36 live, 10 in the batch 8 PR; section 0 and section 10) |
 
 Colebrookdale is the reference. When in doubt, open it and match it.
 
@@ -691,6 +692,38 @@ Matt ruled Wikipedia out as a source. Four agents took five or six guides each; 
   Central, Saratoga): only the credits came out; reviewed facts stay unless the railroad's own site contradicts them
   (section 3). Agents first cut reviewed facts; tell agents this rule up front.
 
+## 9j. What batch 8 taught (Dec 9, ten agents, the last 10 guides)
+
+**Ten agents at once works** when the lead publishes and the agents only push. Reports came in over about 25 minutes, so
+the lead reviewed, stamped and published each page as it arrived. Two of the ten were full conversions (Pennsylvania
+Trolley Museum, Buckingham Branch: playbook 9f), and they took the longest.
+
+**Merge conflicts are always at the end of a shared file.** Agents add `MUSEUM_HERO` entries and `status.json` rides
+at the end, so two agents conflict at the same spot. Keep both and close the first entry. Check that the JSON still
+parses (`status.json`) and that `trains.js` still imports.
+
+**Builders must take no arguments.** Buckingham's builder read its input from `argv`, while every other builder reads
+`<slug>.prev.html` itself, so the lead's stamp script failed on it. BRIEF.md: `python3 <slug>.model.py` with no
+arguments rebuilds `<slug>.html`.
+
+**Small text in a page's own SVG.** `qa.mjs` flags SVG labels under 12px ("tiny"). Cape May's line diagram and map had
+labels at 11 and 11.5px. The fix was made in the builder and the page republished with its publish date kept. Agents
+should read the "tiny" list in `qa.mjs` and not only the overflow list.
+
+**A full conversion needs a `Museum` node.** `museumLd` merges a page's structured data around the node typed
+`Museum`. For a railroad company with no museum (Buckingham Branch), type it `["TouristAttraction","Museum",
+"Organization"]`, or the page serves several separate blocks.
+
+**Header photos with lettering.** FareHarbor's Christmas images are often title cards. A Filestack crop
+(`crop=dim:[x,y,w,h]`) can cut the lettering out of a FareHarbor image (Leadville). Check the 21:9 band at both widths.
+
+**Shared fixes in this batch (now the baseline).** A Christmas season that runs into January reads "Still to run this
+season", not "in 2026" (Grand Canyon, Leadville). The nearby Christmas trains list drops "Magical" from other railroads'
+train names (Grand Canyon's list named the Verde Canyon train). `hero.mjs` still needs an absolute worktree path.
+
+**The admin tab.** Someone else used the signed-in tab mid-batch (it ended on another site). With Matt's permission the
+lead opened its own admin tab and loaded `__pub` there. Ask before taking or opening a tab.
+
 ## 10. Status and open items
 
 - **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, only museums whose Christmas train books on
@@ -715,16 +748,25 @@ Matt ruled Wikipedia out as a source. Four agents took five or six guides each; 
   batch 6 (section 9g). Live before the merge: `audit_page.py` passes every line except the hook (needs the merge),
   `qa.mjs` clean apart from Cooperstown's Museum Verified seal text (11.5px, as on Colebrookdale) and Hoosier's Instagram
   fallback link (replaced by the embed). After the merge: section 11 step 5 on all six.
-- **Resume here (the next pages, in order):** `tools/museum/agent/queue.txt`, starting with
-  `leadville-colorado-and-southern-railroad`. None of the 10 has been started. Claims folders live in one session's
-  workspace only; a new session makes its own (section 11).
+- **Batch 7 (#931), Mistletoe Magic (#933) and the Wikipedia cleanup (#936):** merged Dec 9 between 10:19 and 10:44
+  Pacific. Batch 7 checked live after the merge (section 11 step 5).
+- **Batch 8 (PR `museums/batch-8`), posts published Dec 9 between 11:00 and 11:20 Pacific, Worker layer and ride data in
+  the PR:** Leadville, Pennsylvania Trolley Museum, Buckingham Branch, Cape May Seashore Lines, Everett, Rockhill Trolley
+  Museum, Adirondack, Grand Canyon Railway, Kentucky Railway Museum, Cumbres & Toltec. Before the merge, live:
+  `audit_page.py` passes every line except the hook (needs the merge) and Grand Canyon's "Magical" in the nearby list
+  (fixed in the PR). `qa.mjs` is clean apart from Cape May's SVG labels, fixed and republished. Ride `seo` blocks for
+  Leadville, Everett, Adirondack, Grand Canyon and Cape May's Seashore Lines Santa Express are in the PR.
+- **Resume here:** all 46 FareHarbor commission guides are done; `queue.txt` is empty. After the batch 8 merge: section 11
+  step 5 on its ten pages (`audit_page.py`, `buttons.mjs`, every ride page's history link, one JSON-LD block, hotels and
+  Viator live on the two full conversions), then the D1 command. Then the shared items below.
 - **Shared items still open:** the Christmas Event's `subEvent` list still includes dates that have passed (Hesston,
-  Berkshire, Danbury; `trMuseumXmasEvents` could leave them out); the panel's Christmas card starts its range at the ride
+  Berkshire, Danbury, Staunton; `trMuseumXmasEvents` could leave them out); the panel's Christmas card starts its range at the ride
   data's first date even after it passed (Wilmington: "Dec 3 to Dec 31"); a repo preview tool
   (`tools/museum/agent/preview.mjs`): four agents each rebuilt one in /tmp (the newest, `/tmp/roaring/sim/`, generates
   the exports from current `trains.js`); the ny-milford ride data's `about` says "up to Cooperstown and back" (the
   railroad gives a 10-mile round trip from Milford); Cooperstown's ride cards' "May" numeral touches its heading at
-  1360px (the post's own `ccv-css`).
+  1360px (the post's own `ccv-css`). The Christmas schedule answer for a sold-out ride (Louisa) gives its season without saying it
+  is sold out.
 - **Answered by Matt (Dec 9, 10:21):** cut Wikipedia as a source (done on all 21 guides that listed it, #wiki-cleanup);
   Mistletoe Magic by its FareHarbor name (#933); Florida's founding year stays out; the hmdb.org marker text is fine.
 - **Questions waiting for Matt (put them in each PR until he answers):** facts sourced only to a travel blog or a
@@ -737,7 +779,12 @@ Matt ruled Wikipedia out as a source. Four agents took five or six guides each; 
   attributed; Berkshire's Lenox Station donation 1986 or 1987 and first Hoosac Valley rides 2015 or 2016, both
   attributed; Berkshire's marker text read on hmdb.org (a transcription); "Mistletoe Magic" shown as "the Mistletoe
   Cabaret Train" because of the house ban on "magic" (keep, or use the railroad's name?); Florida Railroad Museum's
-  founding year left out (sources say 1981, 1982 or 1984).
+  founding year left out (sources say 1981, 1982 or 1984); batch 8: Buckingham Branch's own pages give its total
+  mileage as 275 and 280 (both shown, attributed), and the Staunton coach fare as $50 on the Santa Express and $67 on the
+  class page (both shown, labeled); our sibling page `/museums/buckingham-branch-railroad-excursions-dillwyn-virginia`
+  ranks for the same "buckingham branch railroad excursions" query as the guide's new title (merge or redirect it?);
+  Leadville's caboose car page says $185 but FareHarbor sells it at $220 (the page follows FareHarbor and says so);
+  Leadville's site spells "Doc Holiday", the page uses Doc Holliday.
 - **D1:** after each merge, once the next ride data build has run, Matt runs
   `cd ~/sitemaps && git pull && npx wrangler d1 execute rally-events --remote --file tools/trains/seed.sql`.
 - Every page gets its own researched history `hook` and `histLine` (section 8, steps 5 and 7) and its own `desc` (section 3a).
