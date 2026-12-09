@@ -107,6 +107,7 @@ const push = (perm, answer) => (w) => {
   assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
   assert.equal(b.getAttribute("aria-expanded"), "true");
   assert.ok(t.q(".rtb").classList.contains("seen"), "pressed: the phone pulse stops");
+  assert.ok(t.q(".rtn .rtn-i svg") && !t.q(".rtn img") && !/cloudinary|<img/.test(BELL_JS), "the card's circle is the bell in its hat, not a picture to download");
   assert.equal(t.w.__asked || 0, 0, "opening the card never asks the browser");
   t.click(".rtn-y"); await wait(30);
   assert.equal(t.w.__asked, 1);
