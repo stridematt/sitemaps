@@ -7,7 +7,7 @@ import { cookieSlim } from "./cookiebar.js";
 import { noSticky } from "./nosticky.js";
 import { hubPill } from "./hubpill.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN, trBk } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -38,7 +38,8 @@ import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
-import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson } from "./bell/index.js";   // Dec 8 2026: the Christmas Live notification bell
+import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
+import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, popupPlace, afBook, POPUP_JS_PREFIX, POPUP_NEAR_PATH, POPUP_IMG_PREFIX } from "./popup/index.js";   // Dec 9 2026: the email pop-up v10, Matt and Kelsey's family version   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
 import { stripAds } from "./topstrip.js";   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
@@ -2030,6 +2031,8 @@ async function externalize(html, kv, opt = {}) {
   // Dec 9 2026: the phone strip's script is changed while it is still in the page (src/topstrip.js); some pages reach
   // this step before mdTopBar
   html = stripAds(html);
+  // Dec 9 2026: the v8 pop-up's "stand down for v10" line goes in before its script can move to a file (src/popup/index.js)
+  html = afBook(popupGuard(html));
   const im = await externalizeImages(html, kv);
   html = im.html;
   const jobs = [];
@@ -10960,7 +10963,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p);   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
+  return popupInject(bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p), p);   // Dec 9 2026: the email pop-up v10 on every page (src/popup/index.js)   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
      // Dec 8 2026: museumLean (src/museum-lean.js) on the upgraded museum guides
      // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
@@ -10969,7 +10972,7 @@ function siteDiet(html, path) {
 async function trainDiet(request, res) {
   try {
     if (!res || !/text\/html/.test(res.headers.get("content-type") || "")) return res;
-    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = hnInject(ssInject(siteDietOnly(h, p), p), p);
+    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = popupInject(hnInject(ssInject(siteDietOnly(h, p), p), p), p);
     const hd = new Headers(res.headers); hd.delete("content-length");
     return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
   } catch (e) { console.log("train diet", e && e.message); return res; }
@@ -11043,7 +11046,7 @@ RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-
 Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
   "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
-var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|north-carolina)-events\//;   // states whose guides took in their town pages (crumbTidy)
+var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|north-carolina)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
   if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
@@ -11132,6 +11135,34 @@ function guardedLinks(html) {
   return out;
 }
 __name(guardedLinks, "guardedLinks");
+/* Dec 9 2026 (Matt, state autopilot pass 1, Orlando and Central Florida; docs/florida-regions.md): Central Florida's town
+   pages go to three region guides and the Orlando and Port Orange city guides, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/florida and the rest of the state stay until the later passes. Florida is added to the
+   breadcrumb states here (not on the GUIDE_STATE_RE line) so other states' passes merge without touching the same line. */
+guardMerge("fl", {
+  "/florida-events/sanford/best-christmas-activities": ["sanford", "oviedo", "lake-mary", "longwood", "casselberry", "winter-springs", "altamonte-springs", "debary", "deltona", "orange-city", "deland"],
+  "/florida-events/lake-county/best-christmas-activities": ["clermont", "groveland", "mount-dora", "leesburg", "eustis", "tavares", "the-villages", "lady-lake", "fruitland-park", "winter-garden"],
+  "/florida-events/space-coast/best-christmas-activities": ["melbourne", "palm-bay", "cocoa", "rockledge"],
+  "/florida-events/orlando/best-christmas-activities": ["winter-park", "maitland", "apopka", "ocoee", "kissimmee", "st-cloud", "celebration", "davenport"],
+  "/florida-events/port-orange/best-christmas-activities": ["daytona-beach", "ormond-beach", "new-smyrna-beach", "edgewater"]
+});
+Object.assign(VA_GUIDE_NAMES, {"/florida-events/sanford/best-christmas-activities": "Sanford and Seminole County", "/florida-events/lake-county/best-christmas-activities": "Clermont and Lake County", "/florida-events/space-coast/best-christmas-activities": "Melbourne and the Space Coast", "/florida-events/orlando/best-christmas-activities": "Orlando", "/florida-events/port-orange/best-christmas-activities": "Port Orange"});
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:florida|"));
+/* Dec 9 2026 (Matt, state autopilot pass 1, the Dallas and Fort Worth suburbs; docs/texas-regions.md): 48 town pages go to
+   five region guides, and six with no upcoming events to the Dallas and Fort Worth city guides, each redirect waiting until
+   its guide is live (guardMerge). /christmas-events/texas and the rest of the state wait for the later passes. Kept apart
+   from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("tx", {
+  "/texas-events/mid-cities/best-christmas-activities": ["grapevine", "arlington", "grand-prairie", "irving", "coppell", "keller", "mansfield", "burleson", "bedford", "haltom-city"],
+  "/texas-events/frisco-mckinney/best-christmas-activities": ["frisco", "mckinney", "allen", "celina", "prosper", "anna", "princeton", "melissa"],
+  "/texas-events/denton-lewisville/best-christmas-activities": ["denton", "lewisville", "flower-mound", "highland-village", "little-elm", "the-colony", "carrollton", "farmers-branch", "addison"],
+  "/texas-events/rockwall-garland/best-christmas-activities": ["rockwall", "garland", "mesquite", "rowlett", "sachse", "forney", "terrell", "wylie", "murphy", "richardson"],
+  "/texas-events/waxahachie-cedar-hill/best-christmas-activities": ["waxahachie", "midlothian", "ennis", "cedar-hill", "desoto", "lancaster", "duncanville"],
+  "/texas-events/dallas/best-christmas-activities": ["university-park"],
+  "/texas-events/fort-worth/best-christmas-activities": ["cleburne", "haslet", "white-settlement"]
+});
+Object.assign(VA_GUIDE_NAMES, {"/texas-events/mid-cities/best-christmas-activities": "Grapevine, Arlington and the Mid-Cities", "/texas-events/frisco-mckinney/best-christmas-activities": "Frisco, McKinney and Allen", "/texas-events/denton-lewisville/best-christmas-activities": "Denton, Lewisville and Addison", "/texas-events/rockwall-garland/best-christmas-activities": "Rockwall, Garland and Richardson", "/texas-events/waxahachie-cedar-hill/best-christmas-activities": "Waxahachie, Cedar Hill and Ellis County", "/texas-events/dallas/best-christmas-activities": "Dallas", "/texas-events/fort-worth/best-christmas-activities": "Fort Worth", "/texas-events/plano/best-christmas-activities": "Plano"});
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("massachusetts", "massachusetts|texas"));   // Texas guides took in their town pages (crumbTidy)
 /* Dec 9 2026 (Matt, state autopilot; docs/massachusetts-regions.md): Massachusetts' 88 town pages and the old state page go
    to the Massachusetts guides, each redirect waiting until its guide is live (guardMerge). The inner suburbs go to the Boston
    city guide; Springfield, Worcester and the Berkshires to the state guide. */
@@ -11148,6 +11179,32 @@ Object.assign(VA_GUIDE_NAMES, { "/massachusetts-events/best-christmas-activities
   "/massachusetts-events/merrimack-valley/best-christmas-activities": "Lowell and the Merrimack Valley", "/massachusetts-events/metrowest/best-christmas-activities": "MetroWest",
   "/massachusetts-events/south-shore/best-christmas-activities": "Quincy and the South Shore", "/massachusetts-events/southeastern-massachusetts/best-christmas-activities": "Southeastern Massachusetts",
   "/massachusetts-events/boston/best-christmas-activities": "Boston" });
+/* Dec 9 2026 (Matt, state autopilot pass 1, Southern California; docs/california-regions.md): 108 Southern California town
+   pages go to seven region guides and the Los Angeles and Riverside city guides, each redirect waiting until its guide is
+   live (guardMerge). /christmas-events/california and the rest of the state stay until passes 2 and 3. */
+guardMerge("ca", {
+  "/california-events/orange-county/best-christmas-activities": ["irvine", "newport-beach", "costa-mesa", "anaheim", "santa-ana", "orange", "huntington-beach", "dana-point", "stanton", "san-juan-capistrano", "mission-viejo", "fullerton", "westminster", "tustin", "seal-beach", "lake-forest", "laguna-beach", "la-habra", "buena-park", "san-clemente", "laguna-hills", "fountain-valley", "cypress", "brea", "ladera-ranch", "aliso-viejo", "rancho-santa-margarita", "laguna-niguel"],
+  "/california-events/long-beach/best-christmas-activities": ["long-beach", "hermosa-beach", "lomita", "lakewood", "rancho-palos-verdes", "pico-rivera", "paramount", "norwalk", "la-mirada", "gardena", "carson"],
+  "/california-events/san-gabriel-valley/best-christmas-activities": ["pasadena", "glendale", "claremont", "pomona", "monterey-park", "la-verne", "la-puente", "covina", "arcadia", "rosemead", "san-gabriel", "south-pasadena", "west-covina", "baldwin-park"],
+  "/california-events/inland-empire/best-christmas-activities": ["rancho-cucamonga", "ontario", "san-bernardino", "big-bear-lake", "fontana", "chino-hills", "rialto", "montclair", "colton", "chino", "upland", "redlands", "yucaipa", "hesperia", "victorville"],
+  "/california-events/north-county-san-diego/best-christmas-activities": ["oceanside", "carlsbad", "escondido", "poway", "vista", "solana-beach", "julian", "del-mar", "san-marcos", "fallbrook", "encinitas", "ramona"],
+  "/california-events/chula-vista/best-christmas-activities": ["chula-vista", "coronado", "el-cajon", "santee", "lakeside", "la-mesa", "national-city", "spring-valley", "lemon-grove", "imperial-beach"],
+  "/california-events/ventura-county/best-christmas-activities": ["oxnard", "thousand-oaks", "simi-valley", "moorpark", "camarillo", "santa-barbara", "santa-maria"],
+  "/california-events/los-angeles/best-christmas-activities": ["beverly-hills"],
+  "/california-events/riverside/best-christmas-activities": ["norco", "perris", "jurupa-valley", "moreno-valley", "corona", "temecula", "lake-elsinore", "hemet", "murrieta", "beaumont"]
+});
+/* Dec 9 2026 (state autopilot pass 2, the Bay Area and the coast; docs/california-regions.md): 64 more town pages go to three
+   region guides and the San Francisco, San Jose and Santa Rosa city guides, each redirect waiting until its guide is live. */
+guardMerge("ca", {
+  "/california-events/east-bay/best-christmas-activities": ["oakland", "berkeley", "alameda", "albany", "san-leandro", "castro-valley", "hayward", "fremont", "newark", "union-city", "richmond", "san-pablo", "pinole", "hercules"],
+  "/california-events/tri-valley/best-christmas-activities": ["walnut-creek", "concord", "pleasant-hill", "lafayette", "moraga", "martinez", "danville", "san-ramon", "dublin", "pleasanton", "livermore", "pittsburg", "antioch", "oakley", "brentwood"],
+  "/california-events/monterey-bay/best-christmas-activities": ["monterey", "pacific-grove", "carmel-by-the-sea", "seaside", "salinas", "santa-cruz", "watsonville", "gilroy", "hollister", "morgan-hill"],
+  "/california-events/san-francisco/best-christmas-activities": ["san-rafael", "sausalito", "mill-valley", "larkspur", "novato", "daly-city", "south-san-francisco", "san-bruno", "millbrae"],
+  "/california-events/san-jose/best-christmas-activities": ["mountain-view", "los-altos", "cupertino", "campbell", "saratoga", "los-gatos", "milpitas", "menlo-park", "east-palo-alto", "redwood-city", "san-carlos", "belmont", "san-mateo", "foster-city", "burlingame"],
+  "/california-events/santa-rosa/best-christmas-activities": ["petaluma", "sonoma", "sebastopol", "windsor", "rohnert-park", "napa", "st-helena", "calistoga", "american-canyon", "vallejo", "benicia", "fairfield", "vacaville", "suisun-city", "ukiah"]
+});
+Object.assign(VA_GUIDE_NAMES, {"/california-events/east-bay/best-christmas-activities": "Oakland, Berkeley and the East Bay", "/california-events/tri-valley/best-christmas-activities": "Walnut Creek, Concord and the Tri-Valley", "/california-events/monterey-bay/best-christmas-activities": "Monterey Bay and Santa Cruz", "/california-events/san-francisco/best-christmas-activities": "San Francisco", "/california-events/san-jose/best-christmas-activities": "San Jose", "/california-events/santa-rosa/best-christmas-activities": "Santa Rosa"});
+Object.assign(VA_GUIDE_NAMES, {"/california-events/orange-county/best-christmas-activities": "Orange County", "/california-events/long-beach/best-christmas-activities": "Long Beach and the South Bay", "/california-events/san-gabriel-valley/best-christmas-activities": "Pasadena and the San Gabriel Valley", "/california-events/inland-empire/best-christmas-activities": "Rancho Cucamonga and the Inland Empire", "/california-events/north-county-san-diego/best-christmas-activities": "North County San Diego", "/california-events/chula-vista/best-christmas-activities": "Chula Vista and East County", "/california-events/ventura-county/best-christmas-activities": "Ventura County and Santa Barbara", "/california-events/los-angeles/best-christmas-activities": "Los Angeles", "/california-events/riverside/best-christmas-activities": "Riverside"});
 /* Dec 9 2026 (Matt, state autopilot; docs/north-carolina-regions.md): North Carolina's 57 town pages and the old state page
    go to the North Carolina guides, each redirect waiting until its guide is live (guardMerge). Suburbs go to the Charlotte,
    Durham, Greensboro and Winston-Salem city guides; the Wake County towns and Concord, Kannapolis and Lake Norman to two region
@@ -12029,6 +12086,13 @@ var index_default = {
       if (du.pathname.startsWith(SS_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) {
         // named by its content: kept a year; an older name (from a page cached before a change) gets today's script, briefly
         return new Response(request.method === "HEAD" ? null : SS_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": du.pathname === SS_JS_PATH ? "public, max-age=31536000, immutable" : "public, max-age=600", "x-robots-tag": "noindex" } });
+      }
+      // Dec 9 2026: the email pop-up v10 (src/popup/index.js): its script, the local answer and the family photos from R2
+      if (du.pathname.startsWith(POPUP_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return popupAsset(du.pathname, request.method);
+      if (du.pathname.startsWith(POPUP_IMG_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return popupImage(du.pathname, request, ctx, env);
+      if (du.pathname === POPUP_NEAR_PATH && (request.method === "GET" || request.method === "HEAD")) {
+        const pj = await popupNearJson(request, env, ctx, { getGlobe, getTrains, trBk, nearHubs: bellNearHubs, place: (me) => popupPlace(env && env.EVENTS_DB, me), nearAll: (rq, e2, c2) => nearAllJson(rq, e2, c2, { getServices }) });
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(pj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": pj.where ? "private, max-age=600" : "private, max-age=60", "x-robots-tag": "noindex" } });
       }
       // Dec 8 2026: the Christmas Live notification bell's script (src/bell/index.js)
       if (du.pathname.startsWith(BELL_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return bellAsset(du.pathname, request.method);

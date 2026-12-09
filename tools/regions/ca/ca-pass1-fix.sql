@@ -1,0 +1,5 @@
+-- California pass 1 fix (Dec 9 2026): the Long Beach and Chula Vista guide rows were skipped by INSERT OR IGNORE
+-- because each guide shares its place with a town page that was still live when the row went in (pg_one_live_city).
+-- The merge has since marked those town pages gone, so the same rows go in now.
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('california-events/long-beach/best-christmas-activities','city','en','Long Beach and the South Bay','live','move','US-CA/long-beach','california-events','/california-events/long-beach/best-christmas-activities','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('california-events/chula-vista/best-christmas-activities','city','en','Chula Vista and East County','live','move','US-CA/chula-vista','california-events','/california-events/chula-vista/best-christmas-activities','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));

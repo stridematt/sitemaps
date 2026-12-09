@@ -62,6 +62,10 @@ def parse(t, slug):
             fake = re.sub(r'<ul class="rvx-dl"[\s\S]*?</ul>', '<ul class="rvx-dl"><li><b>December 31, 2099</b></li></ul>', t, count=1)
             e, why = _orig(fake, slug)
             if not e: return None, why
-        if e: e['d'] = [list(r) for r in rows]
+        if e:
+            # Dec 9 2026 (Oregon): a start time written inside the bold date ("Saturday, December 12, 2026, 7 pm") is read
+            # by the original reader but not by _rows; keep the original's times for those days
+            ot = {r[0]: (r[1], r[2]) for r in (e.get('d') or []) if r[1]}
+            e['d'] = [[r[0], r[1] or ot.get(r[0], ('', ''))[0], r[2] or (ot.get(r[0], ('', ''))[1] if not r[1] else ''), r[3]] for r in rows]
     return e, why
 I.parse = parse
