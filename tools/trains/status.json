@@ -165,13 +165,14 @@
  "sc-winnsboro-twilight": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/",
-  "checked": "2026-12-07",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Nearly sold out: on December 7, 2026 only Friday, December 18 and Saturday, December 19 had tickets, one seat each at 6:00 pm; December 11 and 12 were waitlisted",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026 ($32 for either seating).",
+  "tickets": "Nearly sold out: on December 9, 2026 only Friday, December 18 at 6:00 pm had a seat left (one); December 11, 12 and 19 were sold out",
   "few_left": true,
   "sold_dates": [
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-19"
   ],
   "tiers": [
    [
@@ -1215,9 +1216,9 @@
  "wv-romney": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/potomaceagle/items/368992/calendar/",
-  "checked": "2026-12-07",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: every remaining day, December 11 to 23 and 27 to 30, had seats (checked December 7, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendars (Standard Coach 368992 and First Class 369003) on December 9, 2026. Ticket prices read from both FareHarbor booking pages (December 21, 1:00 pm) on December 9, 2026.",
+  "tickets": "On sale: every remaining day, December 11 to 23 and 27 to 30, had seats; only the 5:00 pm Standard Coach on December 19 was sold out (checked December 9, 2026)",
   "price": "Standard Coach $77 adults, $67 children 2 to 16; First Class $87 adults, $77 children; children under 2 free on a lap",
   "price_low": 67,
   "price_high": 87,
@@ -2761,9 +2762,9 @@
  "sc-winnsboro-day": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/",
-  "checked": "2026-12-07",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: December 12 and 19 both had tickets for sale (checked December 7, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026 (Coach $25, Dining Car $30).",
+  "tickets": "On sale: on December 9, 2026 December 12 had seats at 10 am, 11 am and 2 pm and December 19 at 2 and 3 pm; 3 pm on December 12 and 11 am and noon on December 19 were sold out",
   "tiers": [
    [
     "Coach (ages 3 and up)",
@@ -2884,7 +2885,7 @@
  "mn-st-paul": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
   "price": "Adults (16+) $21.40, children 4 to 15 $12.84, infants free; Family of 4 Bundle $58.85; prices include fees",
   "price_low": 12.84,
   "price_high": 58.85,
@@ -2910,7 +2911,8 @@
     "for four"
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026; prices and caboose ride times checked again on FareHarbor December 9, 2026 (rides every half hour from 10:30 am to 3:30 pm, none at 12:30).",
+  "times": ["10:30", "11:00", "11:30", "12:00", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30"]
  },
  "mo-monett": {
   "status": "update",
@@ -3577,8 +3579,57 @@
   "status": "update",
   "price": "$64 adults, $34 children 3 to 12 ($59 and $29 for New Mexico residents with photo ID); December 20 to 24 $74 and $44 ($69 and $39 for residents); 2 and under free on a lap",
   "price_high": 74.0,
-  "tickets": "On sale: on December 8, 2026, 38 of the 46 remaining departures had seats; December 12 was sold out except 10:15 am, December 13 was sold out, and the 4:15 pm train on December 19 was full; arrive 40 minutes early",
-  "checked": "2026-12-08"
+  "tickets": "On sale: on December 9, 2026, 38 of the 46 remaining departures had seats; December 12 was sold out except 10:15 am, December 13 was sold out, and the 4:15 pm train on December 19 was full; arrive 40 minutes early",
+  "checked": "2026-12-09",
+  "tiers": [
+   [
+    "Lap child (2 and under)",
+    0.0,
+    "on an adult's lap"
+   ],
+   [
+    "Local child (3-12), Dec 12 to 19",
+    29.0,
+    "New Mexico resident, photo ID"
+   ],
+   [
+    "Child (3-12), Dec 12 to 19",
+    34.0,
+    ""
+   ],
+   [
+    "Local child (3-12), Dec 20 to 24",
+    39.0,
+    "New Mexico resident, photo ID"
+   ],
+   [
+    "Child (3-12), Dec 20 to 24",
+    44.0,
+    ""
+   ],
+   [
+    "Local adult, Dec 12 to 19",
+    59.0,
+    "New Mexico resident, photo ID"
+   ],
+   [
+    "Adult, Dec 12 to 19",
+    64.0,
+    ""
+   ],
+   [
+    "Local adult, Dec 20 to 24",
+    69.0,
+    "New Mexico resident, photo ID"
+   ],
+   [
+    "Adult, Dec 20 to 24",
+    74.0,
+    ""
+   ]
+  ],
+  "price_low": 29.0,
+  "source": "https://fareharbor.com/embeds/book/skyrailway/items/300218/calendar/2026/12/"
  },
  "mi-clinton": {
   "status": "soldout",

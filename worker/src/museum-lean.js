@@ -140,7 +140,9 @@ function museumLd(html) {
     const eo = [].concat(ev.offers || [])[0] || {};
     const it = itemOf(eo.url), trip = it && trips.find((t) => tripItem(t) === it);
     if (trip) {
-      const os = offs(trip), nums = os.flatMap((o) => [o.lowPrice, o.highPrice, o.price]).map(Number).filter((x) => Number.isFinite(x));
+      const os = offs(trip), nums = os.flatMap((o) => [o.lowPrice, o.highPrice, o.price]).map(Number).filter((x) => Number.isFinite(x)), paid = nums.filter((x) => x > 0);
+      // Dec 9 2026 (Potomac Eagle): a free lap-child fare is not the price of the trip; $0 only when every fare is free
+      if (paid.length) nums.splice(0, nums.length, ...paid);
       if (nums.length) ev.offers = { "@type": "AggregateOffer", priceCurrency: os[0].priceCurrency || "USD", lowPrice: Math.min(...nums), highPrice: Math.max(...nums),
         availability: eo.availability || os[0].availability || "https://schema.org/InStock", url: eo.url, ...(seller ? { seller } : {}) };
     }
@@ -205,15 +207,17 @@ function museumPolish(html) {
   out = out.replace(/<p class="rtt-mx__k">[\s\S]*?<\/p>/, "");
   out = out.replace(/(<a class="rtt-mp-cb"[^>]*?) aria-label="[^"]*"([^>]*>[\s\S]*?<span>[^<]*<\/span>)/, '$1$2<span class="rtt-sr"> (PDF, no email needed)</span>');
   // Dec 9 2026: a fare table may carry attributes (tabindex, role, aria-label for keyboard access); it still stacks
-  out = out.replace(/<div class="amx-tbl"((?:\s+[a-z-]+(?:="[^"]*")?)*)>([\s\S]*?)<\/div>/g, (m, attrs, inner) => {
+  out = out.replace(/<div class="amx-tbl((?: (?!amx-tbl--stack)[a-z0-9_-]+)*)"((?:\s+[a-z-]+(?:="[^"]*")?)*)>([\s\S]*?)<\/div>/g, (m, cls, attrs, inner) => {
     const heads = [...((inner.match(/<thead>([\s\S]*?)<\/thead>/) || [])[1] || "").matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((x) => x[1].replace(/<[^>]+>/g, "").replace(/"/g, "&quot;"));
     if (!heads.length) return m;
     const body = inner.replace(/<tr>([\s\S]*?)<\/tr>/g, (r, cells) => { let i = 0; return "<tr>" + cells.replace(/<(td|th)(\s[^>]*)?>/g, (c, tag, at) => { const lab = heads[i++] || ""; return `<${tag}${at || ""}${lab && tag === "td" ? ` data-label="${lab}"` : ""}>`; }) + "</tr>"; });
-    return `<div class="amx-tbl amx-tbl--stack"${attrs || ""}>${body}</div>`;
+    return `<div class="amx-tbl amx-tbl--stack${cls || ""}"${attrs || ""}>${body}</div>`;
   });
   return out.replace("</head>", () => POLISH_CSS + "</head>").replace(/<\/body>(?![\s\S]*<\/body>)/, () => POLISH_JS + FOLD_AD_JS + TRACK_JS + "</body>");
 }
 const POLISH_CSS = `<style id="rtt-amxp-css">
+html body .rtt-post.rtt-post p.rtt-mu-k{font-size:12px!important}
+html body .rtt-post.rtt-post .rtt-mp-more .rtt-post__btn{max-width:100%!important;box-sizing:border-box!important;white-space:normal!important}
 html body .rtt-rv{opacity:1!important;transform:none!important;transition:none!important}
 /* opener: no drop cap; the trains follow as their own short paragraph */
 html body .rtt-post.rtt-post .rtt-mx__lede::first-letter{float:none!important;font:inherit!important;margin:0!important;color:inherit!important;line-height:inherit!important}

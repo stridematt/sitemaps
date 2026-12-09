@@ -17477,7 +17477,6 @@
 "2026-12-12": [
 "13:00",
 "15:00",
-"17:00",
 "19:00"
 ],
 "2026-12-13": [
@@ -17488,8 +17487,7 @@
 ],
 "2026-12-14": [
 "15:00",
-"17:00",
-"19:00"
+"17:00"
 ],
 "2026-12-15": [
 "15:00",
@@ -17565,8 +17563,8 @@
 "source": "https://fareharbor.com/embeds/book/potomaceagle/items/368992/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
-"departures": 62
+"checked": "2026-12-09",
+"departures": 60
 },
 "wv-cass": {
 "sched": {

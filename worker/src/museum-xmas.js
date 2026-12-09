@@ -268,10 +268,30 @@ export const MUSEUM_XMAS = {
     why: "'ma and pa railroad' (33) and 'muddy creek train rides' lead." },
   "/museums/minnesota-transportation-museum-st-paul": {
     rides: ["mn-st-paul"],
-    titles: ["Minnesota Transportation Museum {year}: Santa's Train Shop", "Jackson Street Roundhouse {year}: Santa's Train Shop"],
-    h1: "Minnesota Transportation Museum: Santa's Train Shop ({year})",
+    // Dec 9 2026 (museum agent A, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page owns
+    // the museum's and the roundhouse's names ('minnesota transportation museum' 284 impressions at position 8.3,
+    // 'jackson street roundhouse' 78 at 9.7, 'mn transportation museum' 49 at 8.8, all 0% CTR) and its tickets search
+    // ('minnesota transportation museum tickets' 25 at 3.6, 4%), every one under its CTR line. The Santa's Train Shop
+    // ride page owns the event's name ('santa's train shop & caboose rides' 38 at 6.0, 'santas train shop' 30 at 6.4,
+    // 'santas train shop st paul' 17 at 3.5 with 24% CTR), so the old title ("Minnesota Transportation Museum {year}:
+    // Santa's Train Shop") reached into its searches; the new title, H1 and description lead with the museum's name and
+    // Tickets, add the roundhouse's name and hours, and leave the event's name to the opener's link.
+    titles: ["Minnesota Transportation Museum Tickets {year}: Train Rides", "Jackson Street Roundhouse Tickets {year}: Hours, Train Rides"],
+    h1: "Minnesota Transportation Museum Tickets and Hours: Jackson Street Roundhouse, Santa and Osceola Trains ({year})",
+    desc: "Minnesota Transportation Museum tickets for {year}: Jackson Street Roundhouse hours in St. Paul, caboose rides, Christmas and Osceola trains, with live prices.",
     lead: "Santa's Train Shop at the Jackson Street Roundhouse in St. Paul: Christmas caboose rides, Santa on the North Pole Mail Train, crafts and a Lego village.",
-    why: "'minnesota transportation museum' (142) and 'jackson street roundhouse' (52) lead." },
+    // facts: Historic American Buildings Survey, "Jackson Street Shops, Engine House", HABS No. MN-67-K (National Park
+    // Service, March 1985; Library of Congress): built 1907 (permits October 31, 1906) to replace the original 1881
+    // roundhouse the growing railroad had outgrown; 25 stalls in a half circle around a turntable; significant to James
+    // J. Hill's Great Northern, the city's oldest known railroad shop complex; extended for diesels; phased out in 1958
+    // when locomotive repair moved to the Dale Street shops; sold to George Rutman's steel container business, leased to
+    // the Post Office as a mail sorting facility, its machines still in the bays; "recently sold" to the Minnesota
+    // Transportation Museum (owner of record, 1985). National Register: the St. Paul, Minneapolis and Manitoba Railway
+    // Company Shops Historic District (Minnesota SHPO listings). trainride.org (the 115-foot turntable still in service,
+    // the Saturday caboose ride).
+    histLine: "The 1907 Great Northern roundhouse that sorted mail for years before the museum brought engines back",
+    hook: "In 1907 James J. Hill's Great Northern Railway built a brick engine house on Jackson Street in St. Paul, 25 stalls in a half circle around a turntable, to replace an 1881 roundhouse its growing railroad had outgrown. It kept steam locomotives running, was stretched for the longer diesels, and closed in 1958 when the work moved to the Dale Street shops. A steel container business bought it, the Post Office sorted mail in its stalls, and the sorting machines were still there in the 1980s when the Minnesota Transportation Museum bought the building to bring engines back. Today its turntable still turns locomotives, and your family rides a caboose out back.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 5 clicks, 821 impressions, position 9.7, 0.61% CTR; the Santa's Train Shop ride page 13 clicks from 629). Museum page queries with 20+ impressions: 'minnesota transportation museum' (284, position 8.3, 0% vs 3%, under), 'transportation museum' (79, 13.2, 0% vs 1.5%, under), 'jackson street roundhouse' (78, 9.7, 0% vs 3%, under), 'mn transportation museum' (49, 8.8, 0% vs 3%, under), 'minnesota transportation museum tickets' (25, 3.6, 4% vs 11%, under). Under 20: 'jackson street roundhouse museum' (16, 8.3), 'minnesota transportation museum train ride' (15, 5.1), 'train museum st paul' (15, 12.2), 'trainride.org' (14, 4.4), 'transportation museum st paul' (14, 11.6), 'st paul transportation museum' (13, 10.2), 'transportation museum mn' (13, 9.4), hours searches (about 10 at 5 to 8). The official site ranks first for the brand, so the title wins the second click with Tickets and Train Rides. The ride page owns 'santa's train shop & caboose rides' (38, 6.0), 'santas train shop' (30, 6.4) and 'santas train shop st paul' (17, 3.5, 24% CTR). Recheck the brand, roundhouse and tickets searches 28 days after this ships." },
   "/museums/my-old-kentucky-dinner-train-bardstown": {
     rides: ["ky-bardstown"],
     // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page
@@ -339,10 +359,29 @@ export const MUSEUM_XMAS = {
     why: "'pennsylvania trolley museum tickets' (41) leads, then hours and events." },
   "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
     rides: ["wv-romney"],
-    titles: ["Potomac Eagle Scenic Railroad {year}: North Pole Express", "Romney Christmas Train {year}: North Pole Express"],
-    h1: "Potomac Eagle Scenic Railroad: North Pole Express ({year})",
-    lead: "The North Pole Express: a 75-minute Potomac Eagle train from Romney to the North Pole, where Santa boards, with milk and cookies.",
-    why: "'potomac eagle scenic railroad' (57) leads; 'romney christmas train' is the Christmas query." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: the page's biggest search is the railroad's name with tickets ('potomac eagle
+    // scenic railroad tickets' 177 impressions at 9.8 with no click), then train ride, price and schedule searches at 6
+    // to 10, every one at 0% where 3 to 5% is usual. The Christmas train's own searches ('romney polar express', 'polar
+    // express romney wv', 'romney christmas train', 'north pole express west virginia') belong to the ride page, which
+    // ranks 4 to 9 for them; the old title "Potomac Eagle Scenic Railroad {year}: North Pole Express" only competed
+    // with it. Title, H1 and description lead with the railroad's name, Tickets and Schedule, and the opener links the
+    // North Pole Express to its ride page by name.
+    titles: ["Potomac Eagle Scenic Railroad Tickets {year}: Train Schedule", "Potomac Eagle Train Ride Tickets {year}: Romney Schedule"],
+    h1: "Potomac Eagle Scenic Railroad Tickets and Schedule: Christmas, Trough Canyon and Dining Train Rides ({year})",
+    desc: "Potomac Eagle Scenic Railroad tickets and train schedule for {year}: every Christmas, eagle and dining train ride from Romney, WV, with dates and live prices.",
+    lead: "The Potomac Eagle's Christmas trains from Romney: the North Pole Express with Santa, and the Holiday Trough dining train through the eagle canyon.",
+    // facts: e-WV, The West Virginia Encyclopedia, "The Trough" (revised February 14, 2024): Washington's 1748 journal
+    // line ("a couple of Ledges of Mountains, Impassable, running side and side together for above 7 or 8 miles and ye
+    // River down between them"), the young surveyor "supposed to have raced through in a canoe", historically reached
+    // only by water or on foot, a B&O branch through it about 1910, the State Rail Authority from 1978, bald eagles back
+    // in the early 1980s, the 1985 flood backing water up 90 feet at the head of the canyon. potomaceagle.com/history
+    // (from the Hampshire Review's Eagle Extra, August 2005): the Hampshire Southern's first trains Romney to Moorefield
+    // in 1910, the B&O from 1913, the state's takeover on October 11, 1978, the 1985 flood leaving rails and ties hanging
+    // in mid-air in the Trough, the first Potomac Eagle out of Romney in 1991. Read December 9, 2026.
+    histLine: "The canyon George Washington called impassable in 1748, the 1985 flood and the eagles that came back",
+    hook: "In 1748 a young surveyor named George Washington wrote in his journal that the Trough was a couple of mountain ledges, impassable, running side by side for seven or eight miles with the river down between them, and he is said to have raced through it in a canoe. For more than 150 years only boats and walkers got in, until about 1910 a railroad was cut through the canyon on a line the B&O took over in 1913. The flood of 1985 left its rails hanging in the air there, the state rebuilt it, and bald eagles came back to nest on the cliffs. Today your family rides it from Romney: south into the Trough for the eagles, or north to meet Santa.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'potomac eagle scenic railroad tickets' (177 impressions, position 9.8, 0% against a 3% line), 'romney train' (30, 6.3, 0% against 5%), 'romney train ride' (29, 6.5, 0% against 5%), 'potomac eagle train ride' (26, 7.7, 0% against 5%), 'potomac eagle train ride tickets price' (26, 7.4, 0% against 5%), 'potomac eagle train schedule' (26, 9.8, 0% against 3%): all under their lines. Past position 15 (no line): 'potomac eagle scenic railroad' (95, 30.3, 1.1%), 'potomac eagle' (34, 19.1, 2.9%), 'potomac eagle train' (23, 22.0, 0%). Smaller: 'trough canyon train ride' (18, 7.6), 'romney wv train ride' (14, 28.1), 'potomac eagle scenic railroad schedule' (8, 14.1). Ride page /christmas-train-rides/west-virginia/north-pole-express-romney owns the Christmas searches: 'polar express romney wv' (126, 5.1), 'romney polar express' (66, 4.7), 'romney christmas train' (35, 5.8), 'north pole express west virginia' (27, 8.8), 'romney wv polar express' (25, 4.6). Last 28 days: museum 6 clicks from 715 impressions (position 20.2); ride page 6 from 1,098 (6.5). Old title 'Potomac Eagle Scenic Railroad {year}: North Pole Express'. Recheck 'potomac eagle scenic railroad tickets' and the train ride and schedule searches 28 days after this ships." },
   "/museums/river-fox-train-west-sacramento-california": {
     rides: ["ca-wsac"],
     titles: ["Sacramento RiverTrain Tickets {year}: Christmas Train", "River Fox Train {year}: West Sacramento Christmas Train"],
@@ -392,16 +431,51 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days: 'candy cane express' (610 impressions, position 8.7, CTR 0.16%, line 3%), 'candy cane express saratoga' (249, 9.6, 0%, line 3%), 'candy cane express corinth' (97, 11.1, 0%, line 1.5%), 'corinth christmas train' (72, 8.6, 0%), 'candy cane express train' (55, 8.9, 0%), 'the candy cane express' (54, 9.1, 0%), 'christmas train saratoga springs ny' (44, 8.5, 0%), 'saratoga christmas train' (43, 9.6, 0%), 'corinth holiday train' (31, 10, 0%), 'candy cane express corinth ny' (30, 9.1, 0%), 'candy cane express train ride' (30, 7.9, 0%), 'saratoga corinth & hudson railway photos' (27, 10.1, 0%, line 3%), 'corinth candy cane express' (24, 8.0, 0%): all under their lines, and the ride page ranks 4.5 to 6 for the Candy Cane names. On the line: 'saratoga corinth & hudson railway prices' (39, 5.2, 7.7%, line 7%). Smaller railroad searches: 'saratoga corinth & hudson railway' (15, 21.9), 'saratoga corinth & hudson railway roster' (10, 7), '9 railroad place corinth ny' (17, 11.5), 'corinth train ride' (15, 7.6). Last 28 days: museum 13 clicks from 2,026 impressions (position 11.1); Candy Cane Express ride page 15 from 1,692 (6.0). Old title 'Candy Cane Express Saratoga {year}: Corinth Santa Train'. Recheck 'saratoga corinth & hudson railway prices' and the railroad's name 28 days after this ships." },
   "/museums/sky-railway-santa-fe-new-mexico": {
     rides: ["nm-lamy"],
-    titles: ["Pablo's Holiday Express {year}: Santa Fe Christmas Train", "Sky Railway {year}: Pablo's Holiday Express"],
-    h1: "Sky Railway: Pablo's Holiday Express ({year})",
+    // Dec 9 2026 (museum agent C, to the Colebrookdale standard). Search Console, 90 days: the page's Christmas
+    // searches are the city's, not the train's: 'santa fe christmas train' (37 impressions, position 9.5, no click)
+    // and 'christmas train santa fe' (9, 8.1). The ride page /christmas-train-rides/new-mexico/pablos-holiday-express-lamy
+    // is titled with the train's name, so 'pablo's holiday express' (38 at 8.6 on this page) is left to it and the
+    // opener links it by name. The railroad's name is this page's: 'sky railway' (16 at 17.8), 'skyrailway' (7 at 10.7),
+    // 'sky railway prices' (5 at 7.4), 'santa fe train ride to lamy' (10 at 9.5). Old title "Pablo's Holiday Express
+    // {year}: Santa Fe Christmas Train".
+    titles: ["Santa Fe Christmas Train {year}: Sky Railway Tickets", "Sky Railway Tickets {year}: Santa Fe Christmas Train"],
+    h1: "Sky Railway Tickets and Schedule: the Santa Fe Christmas Train, Sunset and Stargazing Trains ({year})",
+    desc: "Santa Fe Christmas train tickets for {year}: Sky Railway's holiday train from the Lamy Depot and every daytime and evening trip, with dates and live prices.",
     lead: "Pablo's Holiday Express: hot cocoa and a story with Mrs. Claus at the Lamy Depot, then a holiday train ride with Santa.",
-    why: "'pablo's holiday express' (30), 'santa fe christmas train' (13) and 'christmas train santa fe' lead." },
+    // facts: National Park Service, Santa Fe National Historic Trail, "Travel the Trail: Map Timeline 1878 - 1880"
+    // (Santa Fe County voters funded the 18-mile spur in an October 1879 bond election; first train into Santa Fe
+    // February 9, 1880; after that the trail served local needs or fell into disuse). Fred Friedman, "Tracks Through
+    // Time, Part 2: The Lamy Branch Line 1880 to present", El Palacio (Museum of New Mexico), Spring 2022 (Teller,
+    // Szilard, Seaborg and Fuchs arrived by train at Lamy; the 18.1-mile branch entered ICC abandonment in May 1991; at
+    // the August 5, 1991 hearing only a salvage company with money in hand and a group of local entrepreneurs, "Dreamers,
+    // some said", wanted it; $300,000 raised in March 1992; named Santa Fe Southern Railway). skyrailway.com History
+    // (Manhattan Project scientists incognito; Sky Railway born in 2020 from the Santa Fe Southern), FAQ (trains ride the
+    // spur between Santa Fe and Lamy) and Locations (every Pablo's Holiday Express train departs and returns to Lamy).
+    histLine: "The 18 miles Santa Fe's voters paid for in 1879 when the main line passed them by, saved from the scrappers in 1992",
+    hook: "The Atchison, Topeka and Santa Fe Railway carried the name of Santa Fe, then built its main line through Galisteo Junction, 18 miles to the south. So Santa Fe County voters paid for a branch themselves in an October 1879 bond election, and on February 9, 1880 the first train climbed into town, ending the Santa Fe Trail as a long-distance road. Manhattan Project scientists later rode the branch on their way to Los Alamos. In 1991 the railroad moved to abandon the branch, with a salvage company ready to buy the rails, until a group of local dreamers raised $300,000 in 1992 and kept it running. Today your family rides it from the old junction, now called Lamy, with Mrs. Claus, Santa and a dragon named Pablito.",
+    why: "Dec 9 2026, Search Console 90 days (museum page 12 clicks from 1,380 impressions at 8.3 in all; the ride page none yet): 'pablo's holiday express' (38 impressions, position 8.6, CTR 0%, line 3%), 'santa fe christmas train' (37, 9.5, 0%, line 3%): both under their lines; the first now goes to the ride page by name, the title leads with the second. Smaller: 'sky railway' (16, 17.8), 'santa fe train' (11, 31.9), 'santa fe train ride to lamy' (10, 9.5), 'christmas train santa fe' (9, 8.1), 'train rides in new mexico' (9, 30.1), 'sky railway santa fe' (9, 30.7), 'skyrailway' (7, 10.7), 'sky railway prices' (5, 7.4). Last 28 days: museum 4 clicks from 741 impressions (position 11.1). Recheck 'santa fe christmas train' and 'sky railway' 28 days after this ships." },
   "/museums/south-carolina-railroad-museum-winnsboro": {
     rides: ["sc-winnsboro-day", "sc-winnsboro-twilight"],
-    titles: ["South Carolina Railroad Museum {year}: Santa Trains", "Winnsboro Train Ride {year}: Santa's North Pole Express"],
-    h1: "South Carolina Railroad Museum: Santa Trains in Winnsboro ({year})",
-    lead: "Santa trains at the South Carolina Railroad Museum in Winnsboro: Santa's North Pole Express by day, and the Twilight Express on December evenings.",
-    why: "'south carolina railroad museum' (78) and 'winnsboro train ride' (74) lead. The rides were mapped to the cotton museum page by mistake; fixed in museum_fix.json." },
+    // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). The page shows for the town's train ride searches and the museum's name and almost nobody picks it, so the
+    // title leads with the searcher's words ("winnsboro train ride") and the museum's name follows. The ride pages own
+    // the Christmas train names ("north pole express winnsboro sc", "polar express winnsboro", "winnsboro christmas
+    // train"), so no train name goes in the title, H1 or description.
+    titles: ["Winnsboro Train Ride {year}: South Carolina Railroad Museum", "South Carolina Railroad Museum {year}: Train Ride Schedule"],
+    h1: "South Carolina Railroad Museum Tickets and Schedule: Winnsboro Train Rides, Santa and Pumpkin Trains ({year})",
+    desc: "Winnsboro train rides at the South Carolina Railroad Museum in {year}: every Santa, pumpkin, Easter and summer train with dates, cars, live prices and history.",
+    lead: "Train rides at the South Carolina Railroad Museum in Winnsboro: Santa trains by day and by twilight in December, and pumpkin, Easter and summer trains the rest of the year.",
+    // facts: National Register of Historic Places nomination, Rockton and Rion Railroad Historic District (South Carolina
+    // Department of Archives and History, listed December 6, 1984): Winnsboro blue granite, the "Silk of the Trade"; the
+    // Winnsboro Granite Company's stone in the Flat-Iron Building in New York and the Land Title and Trust Building in
+    // Philadelphia; the 1883 steam tramway from Woodward's Rock City (Rion) quarry to the Southern at Rockton; the standard
+    // gauge line from Anderson Quarry through Rion to Rockton, about 1893 to 1897; stonecutters recruited from Scotland and
+    // Italy; one of the last railroads in the Southeast on steam, diesel in 1967. scrm.org Our History and home page (1973;
+    // Martin Marietta Aggregates' donation of the 11.5-mile line in October 1983; the RR&W name); scrm.org Blue Granite
+    // Express (the ride passes buildings made of the granite hauled on this railroad). All read December 9, 2026.
+    histLine: "The railroad that carried the granite for New York's Flatiron Building, rebuilt by volunteers",
+    hook: "Winnsboro blue granite, known in the stone business as the Silk of the Trade, went into New York's Flatiron Building, and this railroad is how it left Fairfield County. A steam tramway reached the Rion quarry in 1883, and by about 1897 the Winnsboro Granite Company had a standard gauge line from its Anderson Quarry through Rion to the Southern line at Rockton, with stonecutters brought over from Scotland and Italy. The Rockton and Rion ran on steam until 1967, one of the last railroads in the Southeast to give it up. In 1983 Martin Marietta gave the line to the South Carolina Railroad Museum, its volunteers rebuilt it, and today your family rides it past buildings made of that same granite.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'south carolina railroad museum' 137 impressions at 11.0, 0% (line 1.5%); 'winnsboro train ride' 129 at 8.0, 0% (line 3%); 'scrm.org' 70 at 5.4, 1.4% (line 7%); 'winnsboro train' 62 at 6.1, 0% (line 5%); 'winnsboro sc train ride' 46 at 8.9, 0% (line 3%); 'what can visitors do at the south carolina railroad museum?' 34 at 3.9, 0% (line 8%); 'winnsboro train museum' 33 at 8.9, 0% (line 3%); 'sc train museum' 26 at 10.1, 0% (line 3%); 'train museum columbia sc' 20 at 7.6, 0% (line 5%): all under their lines with the old title 'South Carolina Railroad Museum {year}: Santa Trains'. On the line: 'winnsboro train ride schedule today' 20 at 7.5, 5%. The ride pages own the train names: 'polar express winnsboro' 28 at 4.1 and 'winnsboro christmas train' 19 at 5.3 (North Pole Express page). Last 28 days: this page 8 clicks from 777 impressions (position 11.0); Santa's North Pole Express page 25 from 875 (7.2); Santa's Twilight Express page 8 from 184 (8.7). Recheck 'winnsboro train ride' and 'south carolina railroad museum' 28 days after this ships." },
   "/museums/sugar-express-clewiston-florida": {
     rides: ["fl-clewiston", "fl-sebring-santa-express"],
     // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize

@@ -1620,7 +1620,10 @@ function trMuseumXmas(html, path, T) {
   const nm0 = (t) => trShortName(t).replace(/^Magical /, "");
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
   const main = live.find((t) => trBk(t)) || live[0];
-  const nextOf = (t) => { const d = trLocal(t.tz).day, n = trNextRun(t, d); return n && t.exact ? (n === d ? "today" : trDateLong(n).replace(/^[A-Za-z]+, /, "")) : ""; };
+  // Dec 9 2026 (South Carolina Railroad Museum): "next train" skips dates already sold out (the Twilight Express said
+  // December 11, which was full)
+  const nextOf = (t) => { const d = trLocal(t.tz).day, so = t.sold_dates || [], n = t.exact && t.dates ? t.dates.find((x) => x >= d && !so.includes(x)) || null : trNextRun(t, d);
+    return n && t.exact ? (n === d ? "today" : trDateLong(n).replace(/^[A-Za-z]+, /, "")) : ""; };
   const when = (t) => { const sp = trSpan(t), n = nextOf(t); return `${sp ? `${sp}${/\d{4}$/.test(sp) ? "" : `, ${Y}`}` : Y}${n ? `, next train ${n}` : ""}`; };
   // the opener: the researched lead, then when each train runs, then where to book
   const dates = live.length === 1 ? `It runs ${when(main)}.` : `${live.map((t) => `${nm(t)}${town(t) && !/ from /.test(nm(t)) && live.some((x) => town(x) !== town(t)) ? ` from ${town(t)}` : ""}: ${when(t)}`).join("; ")}.`;
@@ -1683,7 +1686,14 @@ function trMuseumXmasQs(live, main) {
   const rr = (t) => String(t.railroad || "").replace(/^the /i, "");
   const at = (t) => rr(t) && !nm(t).toLowerCase().includes(rr(t).toLowerCase()) ? ` at ${/museum/i.test(rr(t)) ? "the " : ""}${rr(t)}` : "";
   // the railroad's season line, unless it is a placeholder ("tickets on sale soon"): then the dates on sale now
-  const when = (t) => { if (t.season && /\d/.test(t.season) && !/\bsoon\b|\bTBA\b|to be announced/i.test(t.season)) return t.season;
+  // Dec 9 2026 (Minnesota Transportation Museum review): once some listed dates have passed, a season line that names
+  // them ("December 5 and 6, 12 and 13 ...") reads wrong; a ride with exact dates then lists the dates still to come
+  const left = (t) => { if (!t.exact || !(t.dates || []).length) return ""; const d = trLocal(t.tz).day, ds = t.dates.filter(Boolean).sort(), so = t.sold_dates || [], all = ds.filter((x) => x >= d), up = all.filter((x) => !so.includes(x));
+    if (!up.length || all.length === ds.length && up.length === all.length) return ""; const full = all.length - up.length; const ts = [...new Set((t.times || []).filter(Boolean))].sort();
+    const dl = up.length <= 6 ? trList(up.map((x) => x === d ? "today" : trDateLong(x))) : `${up.length} more dates through ${trDateLong(up[up.length - 1])}`;
+    return `${full ? `Dates with seats left in ${Y}` : `Still to run in ${Y}`}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}${full ? ` (${full === 1 ? "one other date is" : `${full} other dates are`} sold out)` : ""}`; };
+  const when = (t) => { const lf = left(t); if (lf) return lf;
+    if (t.season && /\d/.test(t.season) && !/\bsoon\b|\bTBA\b|to be announced/i.test(t.season)) return t.season;
     const d = trLocal(t.tz).day, sp = trSpan(t), n = trNextRun(t, d);
     return sp ? `${sp}${/\d{4}$/.test(sp) ? "" : `, ${Y}`}${n && t.exact ? `; the next train is ${n === d ? "today" : trDateLong(n)}` : ""}` : ""; };
   const dot = (x) => String(x || "").trim().replace(/[.\s]+$/, "") + ".";
@@ -2377,6 +2387,23 @@ var MUSEUM_HERO = {
       { key: "hod-foliage", w: 2001, h: 1137, src: "https://cdn.filestackcontent.com/FkLrivmDT2OrUpPuB4ng", alt: "A black Calera and Shelby diesel locomotive with yellow stripes pulling red coaches over a low trestle through autumn woods", cap: "The Calera & Shelby in the fall woods" },
     ],
   },
+  "/museums/south-carolina-railroad-museum-winnsboro": {
+    variant: "band",
+    credit: { name: "South Carolina Railroad Museum", url: "https://www.scrm.org/" },
+    // Dec 9 2026 (Matt: the first photo is a Christmas train photo): Santa stepping down from one of the museum's
+    // double-deck coaches with his sleigh bells, the photo on its North Pole Express FareHarbor item (665567). The
+    // original is 2048x1077, and the band's 21:9 crop at 50% 58% cut Santa's face at the eyes, so the source is cropped to
+    // the top 2048x878 (21:9 already): hat, face and bells stay in frame on desktop and phone
+    photos: [
+      { key: "scrm-npe-santa", w: 2048, h: 878, src: "https://cdn.filestackcontent.com/crop=dim:[0,0,2048,878]/jwhAv0uQ7CRbqKKjMwHs",
+        alt: "Santa in a red suit and blue-banded hat holding a strap of sleigh bells as he steps down from the door of a silver, blue and orange double-deck coach", cap: "Santa steps off the North Pole Express at Winnsboro" },
+    ],
+    more: [
+      { key: "scrm-santa-claus", w: 1500, h: 1457, src: "https://www.rallytakesthetrain.com/s/z6smm8tprl51v98yaes4xqxe5mtdwx", alt: "Santa and Mrs. Claus holding two little boys at the South Carolina Railroad Museum", cap: "Santa and Mrs. Claus at the museum in December" },
+      { key: "scrm-diner", w: 1500, h: 1125, src: "https://www.rallytakesthetrain.com/s/qc3r8iosgdgwexop9t28xvq49r7nu2", alt: "The museum's 1924 dining car with red tablecloths and rows of tables for four", cap: "The 1924 Lake Rion dining car" },
+      { key: "scrm-open-air", w: 960, h: 463, src: "https://www.rallytakesthetrain.com/s/hvpvjvmb0zk545t5yhuho7nwaskl42", alt: "Riders in a roofed open-air car with a red caboose coupled behind it", cap: "The open-air car on the Rockton, Rion and Western" },
+    ],
+  },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
     variant: "band",
     credit: { name: "Saratoga Corinth & Hudson Railway", url: "https://corinthtrain.com/" },
@@ -2554,10 +2581,14 @@ var MUSEUM_HERO = {
   "/museums/minnesota-transportation-museum-st-paul": {
     variant: "band",
     credit: { name: "Minnesota Transportation Museum", url: "https://trainride.org/" },
+    // Dec 9 2026: the Christmas photo first (playbook 3). The FareHarbor photo of the Santa's Train Shop item (661363) is
+    // portrait, so the band uses Filestack's own crop of it at 21:9 (1536 by 658 from y 480), which keeps No. 328's
+    // number plates and headlight between the two lit trees; the plain 50% 58% crop of the portrait cut the headlight off.
     photos: [
-      { key: "mtm-1", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/JSR-Exterior-with-Wagon-IMG_6368.jpeg", alt: "The brick Jackson Street Roundhouse in St. Paul with its Minnesota Transportation Museum sign and an old baggage wagon out front", cap: "The Jackson Street Roundhouse" },
+      { key: "mtm-xmas-328", w: 1536, h: 658, src: "https://cdn.filestackcontent.com/crop=dim:[0,480,1536,658]/LTYhh1h1Q3u0zJKUIP2r", alt: "Northern Pacific steam locomotive 328 with its headlight lit, between two Christmas trees inside the Jackson Street Roundhouse", cap: "No. 328 dressed for Santa's Train Shop" },
     ],
     more: [
+      { key: "mtm-1", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/JSR-Exterior-with-Wagon-IMG_6368.jpeg", alt: "The brick Jackson Street Roundhouse in St. Paul with its Minnesota Transportation Museum sign and an old baggage wagon out front", cap: "The 1907 Jackson Street Roundhouse on Pennsylvania Avenue" },
       { key: "mtm-2", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/325-in-Dresser-IMG_4600.jpeg", alt: "Orange and green Great Northern diesel 325 beside the small depot at Dresser, Wisconsin, on the Osceola and St. Croix Valley Railway", cap: "Orange and green Great Northern diesel 325 beside the small depot at Dresser, Wisconsin, on the Osceola and St. Croix Valley Railway" },
       { key: "mtm-3", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/Nick-On-Board-IMG_7056.jpeg", alt: "A volunteer in a safety vest rides the steps of a green Burlington Northern diesel against fall trees", cap: "A volunteer in a safety vest rides the steps of a green Burlington Northern diesel against fall trees" },
       { key: "mtm-4", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/Gary-and-Wayne-IMG_4248.jpeg", alt: "Two museum volunteers in orange shirts stand beside a dark green Northern Pacific railway post office car", cap: "Two museum volunteers in orange shirts stand beside a dark green Northern Pacific railway post office car" },
@@ -2638,6 +2669,22 @@ var MUSEUM_HERO = {
       { key: "rgv-3", w: 2279, h: 1391, src: "https://www.rgvrrm.org/wp-content/uploads/2017/01/nrhs_baltohiontrip_nrhsconv_1949.jpg", alt: "A black and white group photo of railroad people beside a passenger train under a station canopy", cap: "A black and white group photo of railroad people beside a passenger train under a station canopy" },
     ],
   },
+  // Dec 9 2026 (museum agent C): engine 93 dressed for Christmas at the Lamy Depot, from the Pablo's Holiday Express
+  // FareHarbor listing; the 21:9 crop at 50% 58% keeps the wreath, the number boards and the depot wall. The lit depot
+  // on a December night (skyrailway.com), Pablito with Mrs. Claus and Santa, and the train in the high desert follow
+  "/museums/sky-railway-santa-fe-new-mexico": {
+    variant: "band",
+    credit: { name: "Sky Railway", url: "https://www.skyrailway.com/" },
+    photos: [
+      { key: "sky-93-wreath", w: 1600, h: 1236, src: "https://cdn.filestackcontent.com/82XWVwtRcyWdzFtFPKQJ",
+        alt: "Sky Railway diesel No. 93, painted in blue and white swirls, with a Christmas wreath and red bows on its nose beside the adobe Lamy Depot", cap: "Engine 93 dressed for Pablo\u2019s Holiday Express at Lamy" },
+    ],
+    more: [
+      { key: "sky-lamy-night", w: 2000, h: 1126, src: "https://www.skyrailway.com/wp-content/uploads/sites/6737/2023/11/20231126_1735571.jpg", alt: "The Lamy Depot at night strung with colored lights, lit Christmas trees and giant presents on the platform, a passenger car at the left", cap: "The Lamy Depot on a December night" },
+      { key: "sky-pablito", w: 1081, h: 1016, src: "https://cdn.filestackcontent.com/5XO87G64Sn2klpuUCNjP", alt: "A purple dragon in a Santa hat waves from the back platform of a silver passenger car beside Mrs. Claus and Santa, snow on the ground", cap: "Pablito, Mrs. Claus and Santa at Lamy" },
+      { key: "sky-desert", w: 1600, h: 899, src: "https://cdn.filestackcontent.com/ryJCGJNMRuWhigHb1Kx4", alt: "A diesel locomotive painted in blue and white swirls leads silver and blue cars across green desert scrub with mountains on the horizon", cap: "Crossing the high desert between Santa Fe and Lamy" },
+    ],
+  },
   "/museums/stewartstown-railroad-pennsylvania": {
     variant: "band",
     credit: { name: "Stewartstown Railroad", url: "https://stewartstownrailroadco.com/" },
@@ -2689,6 +2736,24 @@ var MUSEUM_HERO = {
         alt: "The front of steam engine 148 wearing a Christmas wreath with a red bow, crossing a bridge over wide water at Moore Haven", cap: "No. 148 in its holiday wreath at Moore Haven" },
       { key: "sugx-cane", w: 2100, h: 1512, src: "https://sugarexpress.com/wp-content/uploads/sites/8537/2024/12/sugar-express-cane-train-2024.jpg",
         alt: "Steam locomotive 148 trailing white smoke as it pulls yellow passenger cars across a flat green cane field", cap: "Steam across the cane fields" },
+    ],
+  },
+  "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
+    variant: "band",
+    credit: { name: "Potomac Eagle Scenic Railroad", url: "https://potomaceagle.com/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): Santa with his sack beside two children at the nose of No. 722,
+    // wreathed for the North Pole Express, the railroad's own photo on the North Pole Express Standard Coach FareHarbor
+    // item (368992). The 21:9 band at 50% 58% keeps Santa, the children and both 722 number boards in frame (checked
+    // Dec 9). The page had no photo header before.
+    photos: [
+      { key: "pe-npe-722", w: 1691, h: 1200, src: "https://cdn.filestackcontent.com/RX2YgGz0QAS9decjlV5k",
+        alt: "Santa carrying a red sack walks beside two children at the nose of locomotive 722, which wears a Christmas wreath with a red bow, on a snowy night", cap: "Santa beside No. 722 on the North Pole Express" },
+    ],
+    more: [
+      { key: "pe-npe-santa-mrs", w: 1938, h: 1292, src: "https://cdn.filestackcontent.com/btAmwJJiQvKEpgwyxGXd",
+        alt: "Santa and Mrs. Claus waving from the end of a Potomac Eagle dining car decorated with garland and red ribbons", cap: "Santa and Mrs. Claus in a dining car" },
+      { key: "pe-npe-first", w: 1280, h: 960, src: "https://cdn.filestackcontent.com/7C2mJrJUQ1mEcSxpCxUg",
+        alt: "Santa pointing toward the camera in a long First Class dining car with set tables and garland along the windows", cap: "Santa in a First Class dining car" },
     ],
   },
   "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {
