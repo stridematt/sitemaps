@@ -38,9 +38,13 @@ CSS = ('<style>#rtt-regions{margin:22px 0 30px;padding:22px 20px 16px;border:1px
        '#rtt-regions .rg-c{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 0;font-size:14.5px}'
        '#rtt-regions .rg-dc{margin:12px 0 0;font-size:14.5px;color:#4a423c}'
        '@media (max-width:640px){#rtt-regions{padding:18px 14px 12px}#rtt-regions ul{grid-template-columns:1fr}#rtt-regions .rg-t{font-size:14px!important}}</style>')
+# town links are resolved in the page: the Worker rewrites #ev- links to event pages and drops cards whose dates have
+# passed, so each town link finds its first card still on the page, and a town with none left comes off the list.
 # the cards below render lazily (content-visibility), so a plain #anchor jump lands short while the page above grows;
 # the jump is corrected until the card stays put, and stops as soon as the reader scrolls
-JS = ('<script data-cfasync="false">(function(){var n=document.getElementById("rtt-regions");if(!n)return;n.addEventListener("click",function(e){'
+JS = ('<script data-cfasync="false">(function(){var n=document.getElementById("rtt-regions");if(!n)return;'
+      '[].forEach.call(n.querySelectorAll("a[data-rg-town]"),function(a){var c=document.querySelector(\'section.rtt-pe-ride[id^="\'+a.getAttribute("data-rg-town")+\'"]\');if(c)a.setAttribute("href","#"+c.id);else a.parentNode.removeChild(a)});'
+      'n.addEventListener("click",function(e){'
       'var a=e.target.closest&&e.target.closest(\'a[href^="#"]\');if(!a)return;var id=a.getAttribute("href").slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();'
       'var u=0,st=function(){u=1};addEventListener("wheel",st,{once:true,passive:true});addEventListener("touchstart",st,{once:true,passive:true});'
       'var go=function(){if(u)return;var y=t.getBoundingClientRect().top;if(Math.abs(y-90)>40)scrollTo(0,scrollY+y-90)};go();[250,600,1100,1800,2800].forEach(function(ms){setTimeout(go,ms)});'
@@ -48,15 +52,12 @@ JS = ('<script data-cfasync="false">(function(){var n=document.getElementById("r
       '[].forEach.call(n.querySelectorAll("a[href^=\'/\']"),function(a){a.addEventListener("click",function(){try{window.gtag&&gtag("event","region_finder",{target:a.getAttribute("href")})}catch(x){}})})})();</script>')
 
 
+def pre(tn):
+    return 'ev-' + re.sub(r'[^a-z0-9]+', '-', tn.lower()) + '-'
+
+
 def nav(card_ids):
-    """card_ids: the anchors of the event cards on this page (ev-<town>-<name>), for the jump links"""
-    first = {}
-    for c in card_ids:
-        for tn in HERE:
-            k = 'ev-' + re.sub(r'[^a-z0-9]+', '-', tn.lower()) + '-'
-            if c.startswith(k) and tn not in first:
-                first[tn] = c
-    here = [tn for tn in HERE if tn in first]
+    """card_ids: kept for build_region.py; the town links resolve against the cards in the browser"""
     li = []
     for key, name, towns, cities in REGIONS:
         g = G.format(key)
@@ -65,7 +66,7 @@ def nav(card_ids):
                   f'<span class="rg-go"><a href="{g}/this-weekend">{name} this weekend</a>{sub}</span></li>')
     li.append('<li class="rg-here"><a class="rg-n" href="#free-events">Central Virginia, the Shenandoah Valley and Southside</a>'
               '<p class="rg-t">On this page, with the biggest events from every region. Jump to a town:</p>'
-              f'<span class="rg-c">{"".join(f"<a href=\"#{first[tn]}\" data-card=\"\">{tn}</a>" for tn in here)}</span>'
+              f'<span class="rg-c">{"".join(f"<a href=\"#free-events\" data-rg-town=\"{pre(tn)}\">{tn}</a>" for tn in HERE)}</span>'
               '<span class="rg-go"><a href="/virginia-events/best-christmas-activities/this-weekend">Virginia this weekend</a></span></li>')
     return (f'<nav id="rtt-regions" aria-labelledby="rtt-regions-h">{CSS}<h2 id="rtt-regions-h">Find Christmas events by region</h2>'
             '<p class="rg-p">Rally splits Virginia into four region guides and this page. Pick your part of the state: each guide has every '
