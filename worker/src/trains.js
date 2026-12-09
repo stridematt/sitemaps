@@ -3320,6 +3320,27 @@ var MUSEUM_HERO = {
         alt: "Two riders toasting upstairs in the Vista Dome under curved glass, with red booths around them", cap: "Upstairs in the 1952 Vista Dome" },
     ],
   },
+  // Dec 9 2026 (Matt: "no picture. just use what we have"): the Griffith Park & Southern guide had no header photo. These
+  // are the railroad's own photos already on the guide (griffithparktrainrides.com); the Holiday Lights train crossing
+  // its lit bridge first, cropped 21:9 at 50% 58% with the bridge and riders in frame.
+  "/museums/griffith-park-and-southern-railroad-los-angeles-california": {
+    variant: "band",
+    credit: { name: "Griffith Park & Southern Railroad", url: "https://www.griffithparktrainrides.com/" },
+    photos: [
+      { key: "gpsr-lights-bridge", w: 2255, h: 1158, src: "https://www.griffithparktrainrides.com/wp-content/uploads/2020/03/EFAF3D9B-CFB1-48D0-BB6E-66705DD9F1BB.jpeg",
+        alt: "A miniature train full of riders crossing a bridge outlined in white and red lights in the dark", cap: "The Holiday Lights train on the lit bridge" },
+    ],
+    more: [
+      { key: "gpsr-lights-platform", w: 1536, h: 1229, src: "https://www.griffithparktrainrides.com/wp-content/uploads/2022/11/IMG_9428_cropped.jpeg",
+        alt: "The covered station platform at night, its roof edged in white string lights, with a small train waiting", cap: "The station platform on a Holiday Lights night" },
+      { key: "gpsr-lights-sleigh", w: 2311, h: 1537, src: "https://www.griffithparktrainrides.com/wp-content/uploads/2020/03/2842F997-B6F8-4CA4-8045-801C66E9494E.jpeg",
+        alt: "A glowing Santa in a red sleigh pulled by lit reindeer beside a bank of blue and white lights in the dark", cap: "Santa's sleigh along the line" },
+      { key: "gpsr-streamliner", w: 2560, h: 1702, src: "https://www.griffithparktrainrides.com/wp-content/uploads/2020/03/DSC_0277_small-scaled.jpg",
+        alt: "A small red, white and blue streamliner locomotive pulling open passenger cars along the track", cap: "The streamliner on a daytime run" },
+      { key: "gpsr-two-engines", w: 2560, h: 1920, src: "https://www.griffithparktrainrides.com/wp-content/uploads/2023/01/IMG_4205-scaled.jpg",
+        alt: "Two small steam-style locomotives, one green and one red, side by side under the covered platform", cap: "Two of the railroad's locomotives at the platform" },
+    ],
+  },
 };
 var TR_MPHOTOS = new Map();
 for (const p of Object.keys(MUSEUM_HERO)) for (const ph of [...MUSEUM_HERO[p].photos, ...(MUSEUM_HERO[p].more || [])]) TR_MPHOTOS.set(ph.key, { ...ph, credit: MUSEUM_HERO[p].credit.name });
