@@ -66,6 +66,7 @@ import richmondVa from "./richmond-va.js";
 import roanokeBlueRidgeVa from "./roanoke-blue-ridge-va.js";
 import northernVirginiaVa from "./northern-virginia-va.js";
 import hamptonRoadsVa from "./hampton-roads-va.js";
+import virginiaVa from "./virginia-va.js";
 import riversideCa from "./riverside-ca.js";
 import sacramentoCa from "./sacramento-ca.js";
 import saintPaulMn from "./saint-paul-mn.js";
@@ -189,4 +190,5 @@ export const WK_CITIES = [
   roanokeBlueRidgeVa,
   northernVirginiaVa,
   hamptonRoadsVa,
+  virginiaVa,
 ];

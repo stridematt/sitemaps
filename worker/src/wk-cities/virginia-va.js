@@ -1,0 +1,64 @@
+// Virginia state flagship this-weekend page settings (Dec 9 2026; docs/virginia-regions.md, docs/region-guide-playbook.md).
+// The state's own guide, not a city: its base is a placeholder address that never had a page (the D1 move row joins it to
+// the guide by place_id US-VA/virginia). The guide covers the towns outside the region guides plus the biggest events of
+// Richmond, Norfolk, Virginia Beach and the three regions; those places keep their own guides and weekend pages.
+const zip = (pc) => String(pc || "").slice(0, 5);
+const inR = (z, a, b) => z >= a && z <= b;
+export default {
+  base: "/christmas-events/virginia-va",
+  guide: "/virginia-events/best-christmas-activities",
+  stay22: { lat: "37.7596", lng: "-77.4812", v: "Ashland, Virginia", c: "virginia-this-weekend-map" },
+  short: "Virginia",
+  seo: "Virginia",
+  inName: "Virginia",
+  say: "Virginia", placeWord: "state",
+  footer: {
+    stayH: "Coming to Virginia for a Christmas weekend? Where we would stay",
+    stayP: "For a weekend of the big ones we would stay around Richmond or Ashland. GardenFest, Legendary Santa and Light Up the Tracks are all within half an hour, and Charlottesville and Fredericksburg are about an hour away. Heading to the coast or the mountains instead? Drag the map. Prices are for the coming Saturday night, for two adults.",
+    todoH: "More to book with the family around Virginia",
+    todoP: "A Christmas weekend in Virginia has a lot of daylight between the lights. These are the tours, tickets and rentals families book around Richmond and the rest of the state, with reviews from other parents and free cancellation on many, so you can plan the hours in between.",
+    todoTerm: "Richmond, Virginia",
+    state: "-va", stateName: "Virginia",
+    links: [
+      ["/virginia-events/best-christmas-activities/this-weekend", "Christmas events in Virginia this weekend", "Saturday and Sunday by area, with times and the forecast"],
+      ["/virginia-events/richmond/best-christmas-activities", "Christmas events in Richmond", "Our Richmond guide"],
+      ["/virginia-events/northern-virginia/best-christmas-activities", "Christmas events in Northern Virginia", "Our Northern Virginia guide"],
+      ["/virginia-events/hampton-roads/best-christmas-activities", "Christmas events in Hampton Roads", "Our Hampton Roads guide"],
+      ["/virginia-events/roanoke-blue-ridge/best-christmas-activities", "Christmas events around Roanoke", "Roanoke and the Blue Ridge"],
+      ["/virginia-events/norfolk/best-christmas-activities", "Christmas events in Norfolk", "Our Norfolk guide"],
+      ["/virginia-events/virginia-beach/best-christmas-activities", "Christmas events in Virginia Beach", "Our Virginia Beach guide"],
+      ["/blog/christmas-train-ride-virginia", "Christmas train rides in Virginia", "Santa trains and holiday rides across the state"],
+      ["/museums/train-museums-virginia", "Train museums in Virginia", "Train museums around the state, good for a cold day"],
+      ["/christmas-eve-services/richmond-va", "Christmas Eve services in Richmond", "Times and denominations side by side"],
+      ["/christmas-events/virginia", "Christmas events across Virginia", "Every Virginia town we cover"],
+    ],
+  },
+  // Dec 9 2026 (Search Console, 28 days): Light Up the Tracks in Ashland ~750 impressions at the best click rate of any
+  // Virginia event; GardenFest ~1,400 (the Richmond guide's own); Monticello's holiday searches are mostly for Monticello,
+  // Illinois. The Ashland, Danville and Richmond parades are past for 2026, so the state guide is not in GUIDE_PARADE.
+  // The season guide leads with Light Up the Tracks; the weekend page leads with Winter Wander in Charlottesville, so the
+  // two snippets name different events first.
+  demand: /light up the tracks|gardenfest|garden of lights|legendary santa|winter wander|monticello|christmas town|nutcracker/i,
+  guideWord: "Lights",
+  wkLandmark: { name: "Winter Wander at Boar's Head", re: /winter wander/i, main: /winter wander/i },
+  areas: (pc, loc) => { const z = zip(pc), l = String(loc || "").toLowerCase();
+    if (inR(z, "20100", "22199") || inR(z, "22300", "22399") || inR(z, "20186", "20188")) return "Northern Virginia";
+    if (inR(z, "22400", "22599")) return "Fredericksburg and Spotsylvania";
+    if (inR(z, "22800", "22999") || inR(z, "24400", "24499")) return "Charlottesville and the Shenandoah Valley";
+    if (inR(z, "23000", "23299") || inR(z, "23800", "23899")) return "Richmond and Ashland";
+    if (inR(z, "23300", "23799")) return "Hampton Roads and Virginia Beach";
+    if (inR(z, "24000", "24699")) return "Roanoke, Lynchburg and Danville";
+    return /alexandria|fairfax|vienna|centreville|mount vernon/.test(l) ? "Northern Virginia" : /richmond|ashland|powhatan/.test(l) ? "Richmond and Ashland" : /norfolk|beach|williamsburg|newport|suffolk|smithfield/.test(l) ? "Hampton Roads and Virginia Beach" : /charlottesville|harrisonburg/.test(l) ? "Charlottesville and the Shenandoah Valley" : "Roanoke, Lynchburg and Danville"; },
+  order: ["Richmond and Ashland", "Charlottesville and the Shenandoah Valley", "Fredericksburg and Spotsylvania", "Northern Virginia", "Hampton Roads and Virginia Beach", "Roanoke, Lynchburg and Danville"],
+  unit: "area",
+  // r 1 (the largest allowed) takes bookable offers from Richmond to Charlottesville; the events themselves come from the guide
+  hub: "richmond-va", lat: 37.75, lng: -78.2, r: 1, city: "Virginia", metro: "richmond", state: "/christmas-events/virginia",
+  hood: (pc, area) => area,
+  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for Virginia: the towns between our region guides, from Ashland and Charlottesville to Fredericksburg and Danville, plus the biggest events in Richmond, Northern Virginia, Hampton Roads and Roanoke. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.`,
+    `Virginia is too big for one day, so we would pick one area each day: Ashland and Richmond one day, Charlottesville the other. Ashland's lit railroad is free and the trains still roll through, which makes it the easy first stop with small kids. For two of you, GardenFest at Lewis Ginter is the easy pick.`],
+  stay: { "Richmond and Ashland": "Richmond, Virginia", "Charlottesville and the Shenandoah Valley": "Charlottesville, Virginia", "Fredericksburg and Spotsylvania": "Fredericksburg, Virginia",
+    "Northern Virginia": "Alexandria, Virginia", "Hampton Roads and Virginia Beach": "Williamsburg, Virginia", "Roanoke, Lynchburg and Danville": "Roanoke, Virginia" },
+  stayCity: "Richmond, Virginia",
+  landmark: { name: "Ashland's Light Up the Tracks", re: /light up the tracks/i, main: /light up the tracks/i, tip: "It is free and outdoors along the railroad through downtown Ashland, and real trains still roll through while you walk, so stand well back from the tracks" },
+  around: `Getting around: Virginia is a long state. Ashland is about 20 minutes north of Richmond on I-95, Charlottesville about an hour west on I-64, and Fredericksburg about an hour north. Amtrak stops in Ashland, Richmond, Fredericksburg and Charlottesville; check <a href="https://www.amtrak.com/" rel="noopener">Amtrak</a> for times.`,
+};
