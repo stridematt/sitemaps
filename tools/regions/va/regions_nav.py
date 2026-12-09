@@ -57,39 +57,52 @@ def pre(tn):
     return 'ev-' + re.sub(r'[^a-z0-9]+', '-', tn.lower()) + '-'
 
 
-def nav(card_ids):
+# Dec 9 2026 (Alabama): every state-specific piece is in one config; VA is the default, so Virginia builds unchanged.
+# Another state passes its own dict as R['nav'] in its state region module.
+VA = dict(G=G, regions=REGIONS, here=HERE, state='Virginia',
+          here_name='Central Virginia, the Shenandoah Valley and Southside',
+          weekend='/virginia-events/best-christmas-activities/this-weekend',
+          intro='Rally splits Virginia into four region guides and this page. Pick your part of the state: each guide has every '
+                'event we have checked there, and its weekend page shows what is on this Saturday and Sunday.',
+          foot='<p class="rg-dc">Near the Potomac? <a href="/christmas-events/washington-dc">Washington, DC</a> has its own guide.</p>')
+
+
+def nav(card_ids, cfg=None):
     """card_ids: kept for build_region.py; the town links resolve against the cards in the browser"""
+    c = cfg or VA; G = c['G']
     li = []
-    for key, name, towns, cities in REGIONS:
+    for key, name, towns, cities in c['regions']:
         g = G.format(key)
         sub = ''.join(f'<a href="{G.format(k)}">{n} guide</a>' for k, n in cities)
         li.append(f'<li><a class="rg-n" href="{g}">{name}</a><p class="rg-t">{towns}.</p>'
                   f'<span class="rg-go"><a href="{g}/this-weekend">{name} this weekend</a>{sub}</span></li>')
-    li.append('<li class="rg-here"><a class="rg-n" href="#free-events">Central Virginia, the Shenandoah Valley and Southside</a>'
+    li.append(f'<li class="rg-here"><a class="rg-n" href="#free-events">{c["here_name"]}</a>'
               '<p class="rg-t">On this page, with the biggest events from every region. Jump to a town:</p>'
-              f'<span class="rg-c">{"".join(f"<a href=\"#free-events\" data-rg-town=\"{pre(tn)}\">{tn}</a>" for tn in HERE)}</span>'
-              '<span class="rg-go"><a href="/virginia-events/best-christmas-activities/this-weekend">Virginia this weekend</a></span></li>')
+              f'<span class="rg-c">{"".join(f"<a href=\"#free-events\" data-rg-town=\"{pre(tn)}\">{tn}</a>" for tn in c["here"])}</span>'
+              f'<span class="rg-go"><a href="{c["weekend"]}">{c["state"]} this weekend</a></span></li>')
     return (f'<nav id="rtt-regions" aria-labelledby="rtt-regions-h">{CSS}<h2 id="rtt-regions-h">Find Christmas events by region</h2>'
-            '<p class="rg-p">Rally splits Virginia into four region guides and this page. Pick your part of the state: each guide has every '
-            'event we have checked there, and its weekend page shows what is on this Saturday and Sunday.</p>'
+            f'<p class="rg-p">{c["intro"]}</p>'
             f'<ul role="list">{"".join(li)}</ul>'
-            '<p class="rg-dc">Near the Potomac? <a href="/christmas-events/washington-dc">Washington, DC</a> has its own guide.</p>' + JS + '</nav>')
+            + c.get('foot', '') + JS + '</nav>')
 
 
 NEAR = re.compile(r'<section class="h"><h2>Christmas events near Virginia</h2><p class="rb-n"><b>Nearby guides:</b>[\s\S]*?</p></section>')
 LEDE = re.compile(r'(<p class="rtt-post__lede" data-own>[\s\S]*?</p>)')
 
 
-def apply(html):
+def apply(html, cfg=None):
+    c = cfg or VA
     if 'id="rtt-regions"' in html:
         html = re.sub(r'<nav id="rtt-regions"[\s\S]*?</script></nav>', '', html, count=1)
     ids = re.findall(r'<section class="rtt-pe-ride" id="(ev-[^"]+)"', html)
-    out, n = LEDE.subn(lambda m: m.group(1) + nav(ids), html, count=1)
+    out, n = LEDE.subn(lambda m: m.group(1) + nav(ids, c), html, count=1)
     assert n == 1, 'lede not found'
+    # the skeleton's strip is "Christmas events near Virginia"; a region module may have renamed it to its own state
     out = NEAR.sub('', out, count=1)
+    out = re.sub(r'<section class="h"><h2>Christmas events near ' + re.escape(c['state']) + r'</h2><p class="rb-n"><b>Nearby guides:</b>[\s\S]*?</p></section>', '', out, count=1)
     # the cross-link strip at the foot: these are regions and city guides, not nearby cities
     out = out.replace('<nav class="rtt-nb" aria-label="Christmas events for kids in nearby cities"><p class="rtt-nb__k">Christmas events for kids in nearby cities</p>',
-                      '<nav class="rtt-nb" aria-label="Christmas events for kids in Virginia&rsquo;s regions and cities"><p class="rtt-nb__k">Christmas events for kids in Virginia&rsquo;s regions and cities</p>', 1)
+                      '<nav class="rtt-nb" aria-label="Christmas events for kids in {0}&rsquo;s regions and cities"><p class="rtt-nb__k">Christmas events for kids in {0}&rsquo;s regions and cities</p>'.format(c['state']), 1)
     return out
 
 

@@ -11,6 +11,15 @@ SK = open(_HERE + '/skeleton/roanoke-guide-body.html').read()
 TPL = open(_HERE + '/skeleton/card-template.html').read()
 TODAY = R.get('today', '2026-12-09'); CHECKED = '2026-12-08'
 SITE = 'https://www.rallytakesthetrain.com'; PAGE = SITE + R['path']; NAME = R['name']; IN = R['in']   # IN: "in Roanoke and the Blue Ridge"
+# Dec 9 2026 (Alabama): the state is read from the region module; every default is Virginia's, so the Virginia guides
+# build byte-identical. st: postal code; state_name; state_hub: the "rest of the state" link for region guides;
+# train: (path, label) of the state's train rides page; state_line: the state guide's rb-q line linking every guide;
+# nav: region finder config for the state guide (regions_nav.apply; None skips it)
+ST = R.get('st', 'VA'); SN = R.get('state_name', 'Virginia'); HUB = R.get('state_hub', '/christmas-events/virginia')
+TZ = R.get('tz', 'America/New_York'); OFF = R.get('off', '-05:00')   # Alabama: America/Chicago, -06:00
+TRAIN = R.get('train', ('/blog/christmas-train-ride-virginia', 'Virginia Christmas train rides'))
+# Dec 9 2026 (North Alabama has one free event): 'A', 'A and B', 'A, B and C'
+andlist = lambda xs: ', '.join(xs[:-1]) + (' and ' if len(xs) > 1 else '') + xs[-1]
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -32,7 +41,7 @@ for e in EV:
     key = slugify(e['n'])[:40].rstrip('-'); cid = 'ev-' + slugify(e['town']) + '-' + key
     while cid in ids: cid += '-2'
     ids.add(cid); e['id'] = cid
-    e['addr'] = f"{e['venue']}, {e['street']}, {e['loc']}, VA {e['zip']}"
+    e['addr'] = f"{e['venue']}, {e['street']}, {e['loc']}, {ST} {e['zip']}"
     e['maps'] = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(plain(e['addr']))
     e['next'] = first_up(e)
     wkend = any(D(x[0]).weekday() >= 5 for x in e['d']) or any(x[3] and (D(x[3]) - D(x[0])).days >= 6 for x in e['d'])
@@ -204,8 +213,8 @@ def big():
             f'<h3>Free Christmas events {t(IN)}</h3><p class="rb-n rb-c">{"".join(f"<a href=\"#{e["id"]}\">{t(e["n"])} · {short_when(e)}</a>" for e in fr)}<a href="#free-events">See all {len(FREE)} free events</a></p>'
             f'<dl><div><dt>What are the biggest Christmas events for kids {t(IN)} in 2026?</dt><dd>{t(pk[0]["n"])}, {t(pk[1]["n"])} and {t(pk[2]["n"])} lead the list above.</dd></div>'
             f'<div><dt>Are there free Christmas activities for kids {t(IN)}?</dt><dd>Yes. {len(FREE)} of the {N} events on this page are free, and they are listed first. <a href="#free-events">Jump to the free events</a>.</dd></div></dl>'
-            + (f'<p class="rb-q">Looking for more Christmas things to do with kids? Our guides have every event in <a href="/virginia-events/northern-virginia/best-christmas-activities">Northern Virginia</a>, <a href="/virginia-events/richmond/best-christmas-activities">Richmond</a>, <a href="/virginia-events/hampton-roads/best-christmas-activities">Hampton Roads</a> and <a href="/virginia-events/roanoke-blue-ridge/best-christmas-activities">Roanoke and the Blue Ridge</a>, and our city guides cover <a href="/virginia-events/norfolk/best-christmas-activities">Norfolk</a> and <a href="/virginia-events/virginia-beach/best-christmas-activities">Virginia Beach</a>.</p>' if R.get('state') else
-             f'<p class="rb-q">Looking for more Christmas things to do with kids? Every {t(R["say"])}-area event is below, and the rest of the state is in the <a href="/christmas-events/virginia">Virginia Christmas events guide</a>.</p>') +
+            + (R.get('state_line', f'<p class="rb-q">Looking for more Christmas things to do with kids? Our guides have every event in <a href="/virginia-events/northern-virginia/best-christmas-activities">Northern Virginia</a>, <a href="/virginia-events/richmond/best-christmas-activities">Richmond</a>, <a href="/virginia-events/hampton-roads/best-christmas-activities">Hampton Roads</a> and <a href="/virginia-events/roanoke-blue-ridge/best-christmas-activities">Roanoke and the Blue Ridge</a>, and our city guides cover <a href="/virginia-events/norfolk/best-christmas-activities">Norfolk</a> and <a href="/virginia-events/virginia-beach/best-christmas-activities">Virginia Beach</a>.</p>') if R.get('state') else
+             f'<p class="rb-q">Looking for more Christmas things to do with kids? Every {t(R["say"])}-area event is below, and the rest of the state is in the <a href="{HUB}">{SN} Christmas events guide</a>.</p>') +
             f'<p class="rb-q">{P.EVE}</p><p class="rb-n"><b>Also in this guide:</b>{"".join(f"<a href=\"#{next(e['id'] for e in EV if e['town'] == x)}\" data-card=\"\">{t(x)}</a>" for x in R["towns"] if any(e["town"] == x for e in EV))}</p></details></nav>')
 
 def plan_card(cid_or_text, label=None):
@@ -228,7 +237,7 @@ def days():
     ml = lambda s: f'{MONL[int(s[5:7]) - 1]} {int(s[8:])}'
     tl = (f'<div class="rtt-post__tldr">\n    <p class="rtt-post__tldr-k">What Rally found {t(IN)}</p>\n    <ul>'
           f'<li><strong>{N} Christmas events for kids</strong> {t(P.FOUND_WHERE)}, across {len(towns) + 1} towns</li>'
-          f'<li><a href="#free-events"><strong>{len(FREE)} free events</strong></a>, including {", ".join(t(e["n"]) for e in FREE[:2])} and {t(FREE[2]["n"])}</li>'
+          f'<li><a href="#free-events"><strong>{len(FREE)} free event{"s" if len(FREE) != 1 else ""}</strong></a>{", including " if len(FREE) > 1 else ": "}{andlist([t(e["n"]) for e in FREE[:3]])}</li>'
           f'<li><strong>Meet Santa:</strong> {len(santa)} chances, from {t(santa[0]["n"])} ({ml(santa[0]["next"])}) to {t(santa[-1]["n"])} ({ml(santa[-1]["next"])})</li>'
           f'<li><strong>Also on the list:</strong> {shows} Christmas shows, {cnt["market"]} Christmas market{"s" if cnt["market"] != 1 else ""}, {cnt["parade"]} parades, {cnt["lights"]} light shows and {crafts} craft workshops</li>'
           f'<li><strong>Season:</strong> to {ml(last(lastev))}{", 2027" if last(lastev) > "2026-12-31" else ""} ({t(lastev["n"])})</li>'
@@ -241,7 +250,7 @@ def brk():
     return (f'<section class="h rtt-plan rtt-plan--break" id="rtt-break" aria-labelledby="rtt-break-h"><p class="rtt-plan__k">Christmas break</p><h2 id="rtt-break-h">{P.BREAK_H}</h2><p class="rtt-plan__lede">{P.BREAK_P}</p><div class="rtt-plan__cols">{g}</div></section>'
             f'<section class="h rtt-plan rtt-plan--calm" id="rtt-calm" aria-labelledby="rtt-calm-h"><p class="rtt-plan__k">Sensory-friendly</p><h2 id="rtt-calm-h">Sensory-friendly and calmer Christmas events {t(IN)}</h2><p class="rtt-plan__lede">{P.CALM_P}</p><div class="rtt-plan__cols">{c}</div></section>'
             f'<section class="h"><h2>Christmas events near {t(R["say"])}</h2><p class="rb-n"><b>Nearby guides:</b> {", ".join(f"<a href=\"{h}\">{t(x)}</a>" for h, x in P.NEAR)}</p></section>'
-            f'<p class="rtt-xafter">We check every event above on the host&rsquo;s own page for the date, time and cost, plus the things parents ask about, like sign-ups and ages. Looking for a Santa train instead? Those are on our <a href="/blog/christmas-train-ride-virginia">Virginia Christmas train rides</a> page.</p>\n')
+            f'<p class="rtt-xafter">We check every event above on the host&rsquo;s own page for the date, time and cost, plus the things parents ask about, like sign-ups and ages. Looking for a Santa train instead? Those are on our <a href="{TRAIN[0]}">{TRAIN[1]}</a> page.</p>\n')
 
 def xp():
     s0 = min(e['d'][0][0] for e in EV); s0 = min(s0, TODAY); e0 = max(last(e) for e in EV); e0 = max(e0, '2026-12-31')
@@ -284,7 +293,7 @@ def gen_faq():
     sfree = sum(1 for e in santa if e['free'])
     tail = ', most of them free at the libraries.' if sfree * 2 > len(santa) else f', {sfree} of them free.'
     qs.append((f'Where can kids see Santa {t(IN)} in 2026?', f'{", ".join(t(e["n"]) for e in santa[:4])} and {len(santa) - 4} more Santa visits are on this page{tail}'))
-    qs.append((f'What are the free Christmas events {t(IN)}?', f'{len(FREE)} of the {N} events here are free, including {t(FREE[0]["n"])}, {t(FREE[1]["n"])} and {t(FREE[2]["n"])}. They are listed first.'))
+    qs.append((f'What are the free Christmas events {t(IN)}?', (f'{len(FREE)} of the {N} events here are free, including {andlist([t(e["n"]) for e in FREE[:3]])}. They are listed first.' if len(FREE) > 1 else f'One of the {N} events here is free: {t(FREE[0]["n"])}. It is listed first.')))
     return qs
 
 def ld():
@@ -292,12 +301,12 @@ def ld():
     for e in EV:
         dts = [x for x in e['d'] if (x[3] or x[0]) >= TODAY]; x0 = dts[0]
         sd = x0[0] if not x0[3] else max(x0[0], TODAY) if False else x0[0]
-        def iso(day, tm): return f'{day}T{tm}:00-05:00' if tm else day
+        def iso(day, tm): return f'{day}T{tm}:00{OFF}' if tm else day
         endd = dts[-1][3] or dts[-1][0]; endt = dts[-1][2] if not dts[-1][3] else (dts[-1][2] or '')
-        n = {'@type': 'Event', '@id': f'{PAGE}#event-{e["id"][3:]}', 'name': f'{plain(e["n"])}, {e["town"]}, VA', 'alternateName': plain(e['n']),
+        n = {'@type': 'Event', '@id': f'{PAGE}#event-{e["id"][3:]}', 'name': f'{plain(e["n"])}, {e["town"]}, {ST}', 'alternateName': plain(e['n']),
              'description': plain(e['body'][0]), 'startDate': iso(x0[0], x0[1]), 'endDate': iso(endd, endt) if endt else endd,
              'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-             'location': {'@type': 'Place', 'name': plain(e['venue']), 'address': {'@type': 'PostalAddress', 'streetAddress': plain(e['street']), 'addressLocality': e['loc'], 'addressRegion': 'VA', 'postalCode': e['zip'], 'addressCountry': 'US'},
+             'location': {'@type': 'Place', 'name': plain(e['venue']), 'address': {'@type': 'PostalAddress', 'streetAddress': plain(e['street']), 'addressLocality': e['loc'], 'addressRegion': ST, 'postalCode': e['zip'], 'addressCountry': 'US'},
                           'geo': {'@type': 'GeoCoordinates', 'latitude': e['lat'], 'longitude': e['lng']}, 'hasMap': e['maps']},
              'organizer': {'@type': 'Organization', 'name': plain(e['host'][0]), 'url': e['host'][1]},
              'url': f'{SITE}/christmas-events/{e["slug"]}', 'sameAs': e['src'], 'inLanguage': 'en-US',
@@ -305,7 +314,7 @@ def ld():
              'audience': {'@type': 'PeopleAudience', 'audienceType': 'Families with children'}}
         if len(dts) > 1: n['subEvent'] = [{'@type': 'Event', 'name': plain(e['n']), 'startDate': iso(x[0], x[1]), 'location': {'@id': f'{PAGE}#place-{e["id"][3:]}'}} for x in dts[1:]] and None
         n.pop('subEvent', None)
-        if len(dts) > 1: n['eventSchedule'] = [{'@type': 'Schedule', 'startDate': x[0], 'endDate': x[3] or x[0], **({'startTime': x[1] + ':00'} if x[1] else {}), **({'endTime': x[2] + ':00'} if x[2] else {}), 'scheduleTimezone': 'America/New_York'} for x in dts]
+        if len(dts) > 1: n['eventSchedule'] = [{'@type': 'Schedule', 'startDate': x[0], 'endDate': x[3] or x[0], **({'startTime': x[1] + ':00'} if x[1] else {}), **({'endTime': x[2] + ':00'} if x[2] else {}), 'scheduleTimezone': TZ} for x in dts]
         if e['free']: n['isAccessibleForFree'] = True; n['offers'] = {'@type': 'Offer', 'price': 0, 'priceCurrency': 'USD', 'url': e['src'], 'availability': 'https://schema.org/InStock'}
         else:
             pr = re.findall(r'\$(\d+)', plain(e['cost']))
@@ -315,9 +324,9 @@ def ld():
     g = [{'@type': 'BlogPosting', '@id': PAGE + '#post', 'headline': R['h1'], 'name': R['seo_title'], 'description': R['seo_desc'], 'url': PAGE,
           'mainEntityOfPage': {'@type': 'WebPage', '@id': PAGE, 'url': PAGE, 'name': R['seo_title'], 'isPartOf': {'@id': SITE + '/#website'}, 'breadcrumb': {'@id': PAGE + '#breadcrumb'}},
           'datePublished': '2026-12-09', 'dateModified': '2026-12-09', 'inLanguage': 'en-US', 'author': {'@id': SITE + '/#matt-and-kelsey'},
-          'about': [{'@type': 'Place', 'name': NAME, 'containedInPlace': {'@type': 'State', 'name': 'Virginia'}}], 'mentions': [{'@id': n['@id']} for n in ev_nodes[:12]]},
+          'about': [{'@type': 'Place', 'name': NAME, 'containedInPlace': {'@type': 'State', 'name': SN}}], 'mentions': [{'@id': n['@id']} for n in ev_nodes[:12]]},
          {'@type': 'BreadcrumbList', '@id': PAGE + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Christmas Events for Kids', 'item': SITE + '/christmas-events-for-kids'},
-                                                                                     ] + ([] if R.get('state') else [{'@type': 'ListItem', 'position': 3, 'name': 'Virginia', 'item': SITE + '/christmas-events/virginia'}]) + [{'@type': 'ListItem', 'position': 3 if R.get('state') else 4, 'name': NAME, 'item': PAGE}]},
+                                                                                     ] + ([] if R.get('state') else [{'@type': 'ListItem', 'position': 3, 'name': SN, 'item': SITE + HUB}]) + [{'@type': 'ListItem', 'position': 3 if R.get('state') else 4, 'name': NAME, 'item': PAGE}]},
          {'@type': 'ItemList', '@id': PAGE + '#events', 'name': f'Christmas events for kids {IN}, 2026', 'numberOfItems': N, 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': {'@id': n['@id']}, 'url': n['url']} for i, n in enumerate(ev_nodes)]},
          {'@type': 'FAQPage', '@id': PAGE + '#faq', 'mainEntity': [{'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(an)}} for q, an in hq]},
          {'@type': 'Person', '@id': SITE + '/#matt-and-kelsey', 'name': 'Matt and Kelsey Cecil', 'url': SITE + '/about'}] + ev_nodes
@@ -344,7 +353,7 @@ free_cards = grouped(FREE); paid_cards = grouped(PAID, 'paid-town-')
 first_free = free_cards[0]   # the first card sits before the open gate
 how = (f'<section class="rtt-how rtt-how--own" data-own aria-labelledby="rtt-how-h"><ul class="rtt-how__who">{"".join(f"<li><strong>{k}:</strong> {v}</li>" for k, v in P.WHO)}</ul>'
        f'<h2 class="rtt-how__h" id="rtt-how-h">{P.HOW_H}</h2><ol class="rtt-how__steps">{"".join(f"<li{(" class=\"rtt-how__f\"" if i == 0 else "")}>{s}</li>" for i, s in enumerate(P.HOW))}</ol><p class="rtt-how__more">Written by Matt and Kelsey Cecil, the husband and wife behind Rally Takes the Train.</p></section>\n\n  ')
-meta = f'<p class="rtt-post__meta"><span>Updated <time datetime="2026-12-09T08:00:00-05:00">December 9, 2026</time></span><span aria-hidden="true"> &middot; </span><span>{{MIN}} min read</span></p>\n  <p class="rtt-post__lede" data-own>{P.LEDE}</p>'
+meta = f'<p class="rtt-post__meta"><span>Updated <time datetime="2026-12-09T08:00:00{OFF}">December 9, 2026</time></span><span aria-hidden="true"> &middot; </span><span>{{MIN}} min read</span></p>\n  <p class="rtt-post__lede" data-own>{P.LEDE}</p>'
 post_open = b[p_post:p_meta].replace('id="rtt-post-christmas-events-roanoke-va"', f'id="rtt-post-{R["key"]}"')
 out = (b[:p_post] + post_open + meta + b[p_lede_end:p_how] + how + big() + b[p_big_end:p_days] + days() + ROA(b[p_vf:p_xf]) + xf() + gate(b[p_xf_end:p_free])
        + f'<h2 id="free-h" class=""rtt-fp__h rtt-fp__h--first rtt-fp__h--free" data-n="{len(FREE)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--free">Free</span> Christmas events for kids {t(IN)}</h2>\n<p class="rtt-fp__note">Free to attend, as the host lists it. {towns_line(FREE)}</p>\n\n'
@@ -362,9 +371,9 @@ if R.get('nb'):
                  lambda m: m.group(1) + ''.join(f'<li><a href="{a(u)}">Christmas Events for Kids in {t(n)}</a></li>' for u, n in R['nb']) + m.group(2), out, count=1)
 # Dec 9 2026 (Matt): the state guide's region finder sits under the lede, and the regions are regions, not "towns near
 # Virginia" (regions_nav.py; it also drops the old nearby strip and renames the foot strip)
-if R.get('state'):
+if R.get('state') and R.get('nav', 'va') is not None:
     import regions_nav
-    out = regions_nav.apply(out)
+    out = regions_nav.apply(out, R.get('nav') if isinstance(R.get('nav'), dict) else None)
 # Dec 9 2026 (Hampton Roads QA): the share popup's per-event data (D.ev: when, town, free) and hashtag were still the
 # Roanoke guide's, and the filter gate said "the perfect Roanoke Christmas outing". Rebuilt from this page's cards.
 def _shw(e):
@@ -373,7 +382,13 @@ def _shw(e):
 _dev = {e['id'][3:]: {'w': _shw(e), 'c': plain(e['town']), 'f': 1 if e['free'] else 0} for e in EV}
 out = re.sub(r'D=\{"ev": \{[\s\S]*?\}\}, "img"', lambda m: 'D={"ev": ' + json.dumps(_dev) + ', "img"', out, count=1)
 _tag = '#' + re.sub(r'[^A-Za-z]', '', R['name'].title()) + 'Christmas'
-if R.get('state'): out = out.replace('<a href="/christmas-events/virginia"><span aria-hidden="true">&larr;</span> Christmas events for kids in Virginia</a>', '<a href="/christmas-events-for-kids"><span aria-hidden="true">&larr;</span> Christmas events for kids across the US</a>')
+# Dec 9 2026 (Alabama): the skeleton's back link is Virginia's; another state's region guide goes back to its own hub
+# and the "Looking further afield" list, the keep-exploring line and the town search id were Virginia's too
+if ST != 'VA':
+    out = re.sub(r'<p>Looking further afield\? Our <a href="/christmas-events/virginia">[\s\S]*?</p>', lambda m: R.get('afield', f'<p>Looking further afield? Our <a href="{HUB}">{SN} Christmas events for kids guide</a> lists every confirmed event in the state. The <a href="/christmas-events-for-kids">national search</a> sorts every event by distance from your town.</p>'), out, count=1)
+    out = out.replace('<a href="/christmas-events/virginia">every Virginia city</a>', f'<a href="{HUB}">every {SN} city</a>').replace('xs-q-roanoke-va', f'xs-q-{R["key"]}')
+if ST != 'VA': out = out.replace('<a href="/christmas-events/virginia"><span aria-hidden="true">&larr;</span> Christmas events for kids in Virginia</a>', f'<a href="{HUB}"><span aria-hidden="true">&larr;</span> Christmas events for kids in {SN}</a>')
+if R.get('state'): out = out.replace(f'<a href="{HUB}"><span aria-hidden="true">&larr;</span> Christmas events for kids in {SN}</a>', '<a href="/christmas-events-for-kids"><span aria-hidden="true">&larr;</span> Christmas events for kids across the US</a>')
 # Dec 9 2026 (Matt): the state guide drops the December calendar, the town search and the "Looking further afield" list
 if R.get('state'):
     i = out.index('<details class="rtt-xp">'); k = out.index('<p>Looking further afield?', i); j = out.index('</p>', k) + 4
