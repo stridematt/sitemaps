@@ -27,12 +27,14 @@ window.RRP = (() => {
   const setBody = (post, html) => { const b = post.body.layout.rows[0].columns[0].blocks[0]; b.value.html = html; if (b.value.wysiwyg) b.value.wysiwyg.source = html; };
   // Dec 9 2026: Squarespace answers HTTP 200 with {"crumbFail":true} on the first write after a page load and rotates the
   // crumb cookie; the retry then works. Every write goes through send(), which retries on crumbFail and reports any error.
+  let cr = null;   // the crumb in use: the cookie at first, then the one Squarespace returns with a crumbFail
   const send = async (url, method, body) => {
-    for (let i = 0; i < 3; i++) {
-      const u = url.replace(/([?&])crumb=[^&]*/, '$1crumb=' + crumb());
-      const r = await fetch(u, { method, headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': crumb() }, body: JSON.stringify(body) });
+    cr = cr || crumb();
+    for (let i = 0; i < 4; i++) {
+      const u = url.replace(/([?&])crumb=[^&]*/, '$1crumb=' + encodeURIComponent(cr));
+      const r = await fetch(u, { method, headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': cr }, body: JSON.stringify(body) });
       const b = await r.json().catch(() => ({}));
-      if (b.crumbFail) continue;
+      if (b.crumbFail) { cr = b.crumb || crumb(); continue; }
       return { status: r.status, ok: !b.error, error: b.error, urlId: b.urlId };
     }
     return { status: 0, ok: false, error: 'crumb' };
