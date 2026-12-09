@@ -9,8 +9,8 @@ export default {
   guide: "/alabama-events/north-alabama/best-christmas-activities",
   stay22: { lat: "34.7304", lng: "-86.5861", v: "Huntsville, North Alabama", c: "north-alabama-this-weekend-map" },
   short: "North Alabama",       // FAQ questions: "in North Alabama this weekend" (13 characters)
-  seo: "North Alabama",
-  inName: "North Alabama",
+  seo: "Huntsville",            // Dec 9 2026 (Search Console, 90 days): nobody searches "north alabama"; Huntsville is the searched name
+  inName: "Huntsville and North Alabama",   // Dec 9 2026: the weekend H1 names both; too long for the title, which then says "Huntsville" with the dates
   say: "North Alabama", placeWord: "region",
   // the bottom of the guide: hotels (Stay22 map), things to book (Viator) and links to the rest of Alabama on the site
   // (region-footer.js). Every link checked live Dec 9 2026.
@@ -41,10 +41,12 @@ export default {
   // ours ranks for; the weekend page leads with Santa at Bridge Street, so the two snippets name different events first.
   demand: /galaxy of lights|tinsel trail|skating in the park|nutcracker|christmas at the falls|christmas on the coosa|decatur christmas tour|bridge street/i,
   guideWord: "Lights",
-  guideSkip: /galaxy of lights|tinsel trail|skating in the park|nutcracker/i,
+  guideSkip: /tinsel trail|skating in the park|nutcracker/i,
   wkLandmark: { name: "Bridge Street Santa", re: /santa and the holiday light shows at bridge street/i, main: /santa and the holiday light shows at bridge street/i },
-  landmark: { name: "Noccalula Falls Christmas Lights", re: /christmas at the falls at noccalula falls park/i, main: /christmas at the falls at noccalula falls park/i,
-    tip: "Christmas at the Falls sells entry by the hour from 4 to 8 pm, children 3 and under get in free, and the park is closed on December 24 and 25" },
+  // Dec 9 2026 (Search Console, second pass): "galaxy of lights huntsville al" is the region's most-searched event (~95
+  // impressions in 90 days) and its own event page sits at position 9.6 with no clicks, so the guide leads with it now
+  landmark: { name: "Galaxy of Lights Huntsville", re: /galaxy of lights at huntsville botanical garden/i, main: /galaxy of lights at huntsville botanical garden/i,
+    tip: "Walking nights take timed entry from 4:30 pm and driving nights let the whole family stay in one $40 car" },
   areas: (pc, loc) => { const z = zip(pc), l = String(loc || "").toLowerCase();
     if (!z) return /decatur|athens|priceville|moulton/.test(l) ? "Decatur and Athens" : /gadsden|albertville|guntersville|arab/.test(l) ? "Gadsden and Albertville" : "Huntsville and Madison";
     if (inR(z, "35601", "35603") || inR(z, "35611", "35614") || ["35622", "35650", "35670", "35673"].includes(z)) return "Decatur and Athens";

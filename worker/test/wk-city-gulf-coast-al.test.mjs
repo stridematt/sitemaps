@@ -30,8 +30,8 @@ console.log("ok   Mobile and the Gulf Coast this-weekend page");
   const bc = (g["@graph"] || [g]).find((n) => n && n["@type"] === "BreadcrumbList");
   const nm = bc.itemListElement.map((x) => x.name); assert.equal(nm[nm.length - 1], "This weekend");
   console.log("ok   Mobile and the Gulf Coast weekend breadcrumb", nm.join(" > ")); }
-// Dec 9 2026 (Search Console): the weekend description leads with the Dauphin Way drive-through, not the guide's Bellingrath
+// Dec 9 2026 (Search Console): the weekend description leads with Bellingrath, not the guide's Dauphin Way drive-through
 { const dsc = (p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
-  assert.ok(/like Dauphin Way Nights in Lights/.test(dsc), "weekend lead: " + dsc);
+  assert.ok(/like Bellingrath Christmas Lights/.test(dsc), "weekend lead: " + dsc);
   console.log("ok   Mobile and the Gulf Coast weekend description lead"); }
 if (process.env.SHOW) console.log((p.match(/<title>([^<]*)/) || [])[1], "|", (p.match(/<meta name="description" content="([^"]*)"/) || [])[1]);

@@ -29,3 +29,9 @@ reaches Athens and Gadsden. Christmas Live hub `huntsville-al`. Central time: th
 "Noccalula Falls Christmas Lights"); the weekend page leads with Bridge Street Santa (`wkLandmark`).
 
 **6. Status.** Published Dec 9 2026 (PR #899). Matt reviewed it and released the guide and its weekend page for indexing the same day; the new Bridge Street event page stays held in `RTT_NOINDEX`.
+
+**7. Search Console, second pass (Dec 9 2026, Matt: maximize clicks this weekend).** "north alabama" is not searched;
+Huntsville is (90 days: Huntsville trains ~350, parade ~230, "galaxy of lights huntsville al" ~95). `seo` is "Huntsville",
+`inName` "Huntsville and North Alabama" (the weekend H1 names both; the title says "N Huntsville Christmas Events Today &
+This Weekend"). Galaxy of Lights' own page sits at position 9.6 with no clicks, so it is out of `guideSkip` and is the
+guide's `landmark` ("Galaxy of Lights Huntsville"); the guide title is "Huntsville Christmas Lights and Events 2026".
