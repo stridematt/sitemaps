@@ -2566,6 +2566,24 @@ var MUSEUM_HERO = {
       { key: "csr-notch-252", w: 1800, h: 1140, src: "https://cdn.filestackcontent.com/rotate=deg:exif/SKObkOpHRQ2usNm1Mv7D", alt: "A yellow and green diesel, number 252, leading a train through snow with Mount Washington white behind it", cap: "The Mountaineer in winter, Mount Washington behind" },
     ],
   },
+  // Dec 9 2026 (batch 6, museum agent D): Santa and Mrs. Claus waving beside the red dining car on a snowy Lincoln
+  // platform, the photo on the Santa Express Premier FareHarbor item (672314). The original is 2560x1708 and the band's
+  // 21:9 crop at 50% 58% cut both their hats and faces, so the source is cropped to 2560x1097 from y=150 (21:9 already):
+  // both faces, Santa's wave and the car's "Dining" lettering stay in frame. The two of them in the snow, the
+  // Lincoln train on a truss bridge and the new Crown Class car follow
+  "/museums/granite-state-railway-lincoln-new-hampshire": {
+    variant: "band",
+    credit: { name: "Granite State Railway", url: "https://gsscenic.com/granite-state-railway/" },
+    photos: [
+      { key: "gsr-santa-dining", w: 2560, h: 1097, src: "https://cdn.filestackcontent.com/crop=dim:[0,150,2560,1097]/QTldA2e5TriDpcbzw4mR",
+        alt: "Santa and Mrs. Claus in red suits laughing and waving beside a red Granite State Railway dining car, bare winter woods behind them", cap: "Santa and Mrs. Claus meet the Santa Express in Lincoln" },
+    ],
+    more: [
+      { key: "gsr-santa-snow", w: 2560, h: 1952, src: "https://cdn.filestackcontent.com/SOl83vZUSlWpgd5vRBjN", alt: "Santa and Mrs. Claus walking and waving on a snowy road in front of a tall evergreen and a split-rail fence, a red mailbox and candy canes beside them", cap: "Santa and Mrs. Claus in the Lincoln snow" },
+      { key: "gsr-pemi-bridge", w: 2560, h: 1636, src: "https://cdn.filestackcontent.com/zj4SIOZ4S2mk2yyBtuxR", alt: "Red Granite State Scenic Railway coaches crossing a steel truss bridge above a rocky riverbed, a green mountain behind", cap: "A Lincoln train on a river bridge in summer" },
+      { key: "gsr-crown-car", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/AYsf5kAqQHejvpUKKvXB", alt: "The Crown Class car set for the Santa Express, with wooden tables for four, dark chairs and evergreen garland above the windows", cap: "The Crown Class car, redone for 2026" },
+    ],
+  },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     variant: "band",
     credit: { name: "Cape May Seashore Lines", url: "https://www.seashorelines.org/" },
