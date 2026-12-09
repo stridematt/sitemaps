@@ -194,7 +194,7 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   assert.ok(h.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/hoosier-valley-kankakee-bridge-og.jpg"') && h.includes('<meta property="og:image:width" content="1200"'), "share picture is the museum photo");
   for (const m of h.matchAll(/alt="([^"]*)"/g)) assert.ok(m[1].length > 20, "every photo described");
   assert.ok(!/—|magical/i.test(h.match(/<header class="rtt-mh"[\s\S]*?<\/header>/)[0]), "no dashes, never magical");
-  assert.equal(TR.trMuseumHero(P, "/museums/adirondack-railroad-utica-new-york", T), null, "only pages with photos");
+  assert.equal(TR.trMuseumHero(P, "/museums/wales-west-light-railway-silverhill-alabama", T), null, "only pages with photos");
   assert.equal(TR.trMuseumHero(h, path, T), null, "once");
   const n = TR.trMuseumNextStop(h, path, T);
   assert.ok(n && n.includes('<nav class="rtt-nx2" id="rtt-ns"') && !n.includes('id="rtt-ns-js"'), "the box replaces the site script");
@@ -244,7 +244,7 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   // Dec 8 2026: the Wilmington & Western page has no photo header yet, but gets the next-stop box and its schedule title
   { const wp = "/museums/wilmington-and-western-railroad-delaware";
     const W = P.replace(/train-museums-indiana/g, "train-museums-delaware").replace(/Hoosier Valley Railroad Museum/g, "Wilmington &amp; Western Railroad");
-    assert.equal(TR.trMuseumHero(W, wp, T), null, "no photos approved yet, no photo header");
+    { const wh = TR.trMuseumHero(W, wp, T); assert.ok(wh && wh.includes('class="rtt-mh rtt-mh--band"') && wh.includes('Photo courtesy of the <a href="https://wwrr.com/"'), "Dec 8: the railroad's own photo, credited"); }
     const wn = TR.trMuseumNextStop(W, wp, T); assert.ok(wn && wn.includes('class="rtt-nx2"'), "next-stop box on the page");
     const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[wp];
     assert.ok(M.titles[0].replace("{year}", "2026").length <= 60 && /Schedule/.test(M.titles[0]) && /Schedule/.test(M.h1), "schedule leads, as people search it");
@@ -252,7 +252,7 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   // Dec 8 2026: the Colebrookdale Railroad page leads with "colebrookdale railroad tickets" and gets the next-stop box
   { const cp = "/museums/colebrookdale-railroad-boyertown-pennsylvania";
     const C = P.replace(/train-museums-indiana/g, "train-museums-pennsylvania").replace(/Hoosier Valley Railroad Museum/g, "Colebrookdale Railroad");
-    assert.equal(TR.trMuseumHero(C, cp, T), null, "no photos approved yet, no photo header");
+    { const ch = TR.trMuseumHero(C, cp, T); assert.ok(ch && ch.includes('<img src="/rtt/img/museum/cbd-1-1600.webp"'), "Dec 8: the railroad's own photo"); }
     const cn = TR.trMuseumNextStop(C, cp, T); assert.ok(cn && cn.includes('class="rtt-nx2"'), "next-stop box on the page");
     const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[cp];
     const t0 = M.titles.map((x) => x.replace("{year}", "2026")).find((x) => x.length <= 60);
@@ -262,7 +262,7 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   // Dec 8 2026: Cape May Seashore Lines, rebuilt post without photos yet: next-stop box, and a schedule title that names both stations in the H1
   { const cp = "/museums/cape-may-seashore-lines-cape-may-county-new-jersey";
     const C = P.replace(/train-museums-indiana/g, "train-museums-new-jersey").replace(/Hoosier Valley Railroad Museum/g, "Cape May Seashore Lines");
-    assert.equal(TR.trMuseumHero(C, cp, T), null, "no photos approved yet, no photo header");
+    { const ch = TR.trMuseumHero(C, cp, T); assert.ok(ch && ch.includes('<img src="/rtt/img/museum/cmsl-1-1600.webp"'), "Dec 8: the railroad's own photo"); }
     const cn = TR.trMuseumNextStop(C, cp, T); assert.ok(cn && cn.includes('class="rtt-nx2"'), "next-stop box on the page");
     const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[cp];
     assert.ok(M.titles.some((t) => t.replace("{year}", "2026").length <= 60) && /Schedule/.test(M.titles[0]) && /Richland/.test(M.h1) && /Tuckahoe/.test(M.h1), "schedule title; H1 names both boarding stations");
@@ -270,5 +270,48 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   { const op = "/museums/strasburg-rail-road-pennsylvania"; const O = P.replace(/train-museums-indiana/g, "train-museums-pennsylvania");
     const on = TR.trMuseumNextStop(O, op, T); assert.ok(on && on.includes('class="rtt-nx2"'), "next-stop box on any museum guide");
     assert.equal(TR.trMuseumNextStop(O, "/museums/train-museums-pennsylvania", T), null, "not on the state lists"); }
+  // Dec 8 2026: band headers for the museum pages rebuilt in the A&M design (the railroads' own photos, credited)
+  { const gp = "/museums/grand-canyon-railway-williams-arizona";
+    const G = P.replace(/Hoosier Valley Railroad Museum: Train Rides/, "Grand Canyon Railway: Train Rides").replace(/train-museums-indiana/g, "train-museums-arizona").replace(/#city-north-judson">North Judson/, "#city-williams\">Williams").replace(/Hoosier Valley Railroad Museum<\/li>/, "Grand Canyon Railway</li>").replace("North Judson, Indiana &middot;", "Williams, Arizona &middot;");
+    const gh = TR.trMuseumHero(G, gp, T);
+    assert.ok(gh && gh.includes('class="rtt-mh rtt-mh--band"'), "band header on a new museum page");
+    assert.ok(gh.includes('<img src="/rtt/img/museum/gcr-1-1600.webp"') && gh.includes('Photo courtesy of the <a href="https://www.thetrain.com/"'), "the railroad's photo, credited");
+    assert.ok(gh.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/gcr-1-og.jpg"'), "share picture");
+    assert.equal((gh.match(/<header class="rtt-mh[\s\S]*?<\/header>/)[0].match(/<img /g) || []).length, 1, "one wide photo");
+    const seen = new Set();
+    for (const [mp, H] of Object.entries(TR.MUSEUM_HERO)) {
+      assert.ok(/^https:\/\//.test(H.credit.url) && H.credit.name && !/^(the |photo:)/i.test(H.credit.name), "credit: " + mp);
+      assert.ok(H.photos[0].w >= 1200, "header photo at least 1200 wide: " + mp);
+      for (const ph of [...H.photos, ...(H.more || [])]) {
+        assert.ok(!seen.has(ph.key) && /^[a-z0-9-]+$/.test(ph.key), "unique key " + ph.key); seen.add(ph.key);
+        assert.ok(ph.alt.length > 20 && ph.cap && /^https:\/\//.test(ph.src) && ph.w > 0 && ph.h > 0, "described: " + ph.key);
+        assert.ok(!/—|–|!|magical/i.test(ph.alt + ph.cap), "no dashes, exclamation marks or magical: " + ph.key);
+      }
+    }
+    assert.ok(Object.keys(TR.MUSEUM_HERO).length >= 20, "the rebuilt museum pages have headers");
+    // the photo route still answers for the new photos, and still sits before the extra images route
+    const r = await TR.trMuseumPhoto("/rtt/img/museum/gcr-1-800.webp", req, null, {});
+    assert.equal(r.status, 302); assert.ok(r.headers.get("location").startsWith("https://www.thetrain.com/"));
+    const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
+    assert.ok(src.indexOf("du.pathname.startsWith(TR_MPHOTO_PATH)") < src.indexOf("du.pathname.startsWith(EXTRA_IMG_PATH)"), "museum photos routed before /rtt/img/"); }
   console.log("ok   museum header with credited R2 photos and breadcrumbs; next-stop box from the Worker"); }
 console.log("9 FareHarbor and museum link tests passed");
+
+// Dec 8 2026 (Matt: no Rally book ads on museum pages): the book sections leave every museum guide, in season or not,
+// and the house promo for the book leaves PROMOS there; the kids version, the ad-free pass promo and the ads stay
+{ const TR = await import("../src/trains.js"), IX = await import("../src/index.js");
+  const body = `<div class="rtt-post rtt-mp"><div class="rtt-mp-top"><div class="rtt-mode"><button class="rtt-mode__b rtt-mode__b--kids">For kids</button></div><div id="rtt-kids" hidden><p class="kz-x">Rally's Train Explorer</p></div></div><nav class="rtt-mp-toc"><ol><li><a href="#story">Story</a></li><li><a href="#rally">A train book for the drive</a></li><li><a href="#faq">FAQ</a></li></ol></nav><div class="rtt-ad"><ins class="adsbygoogle"></ins></div><style>.rtt-s1 { --ink: #2b2622; } .rtt-s1__head { margin: 0; }</style><section class="rtt-s1" id="rtt-look-inside" aria-labelledby="rtt-s1-title"><h2 id="rtt-s1-title">Bring Rally along.</h2><section class="rtt-s1__inner"><p>Look inside the book</p></section></section><script>(function () { var root = document.getElementById('rtt-look-inside'); if (!root) return; })();</script><section class="rtt-mp-sec rtt-mp-rally rtt-rv" aria-labelledby="rally"><h2 id="rally">Bring Rally along: <em>a train book for the drive</em></h2><a href="https://www.amazon.com/dp/B0BLJG8VKL">Amazon</a> <a href="https://www.barnesandnoble.com/w/rally-takes-the-train-kelsey-cecil/1151698068">Barnes &amp; Noble</a></section><section class="rtt-mp-sec" id="story"><h2>Story</h2></section><div class="rtt-mp-verified"><h3>Museum Verified</h3><p>Reviewed and approved by the museum.</p></div></div>`;
+  const o = TR.trMuseumNoBook(body);
+  for (const gone of ['id="rtt-look-inside"', ".rtt-s1 {", "getElementById('rtt-look-inside')", "rtt-mp-rally", 'href="#rally"', "B0BLJG8VKL", "barnesandnoble.com"]) assert.ok(!o.includes(gone), "no book promo: " + gone);
+  for (const kept of ['class="rtt-mode__b rtt-mode__b--kids"', 'id="rtt-kids"', "Rally's Train Explorer", "Museum Verified", "Reviewed and approved", 'class="rtt-ad"', 'id="story"', 'href="#faq"']) assert.ok(o.includes(kept), "kept: " + kept);
+  assert.equal(TR.trMuseumNoBook(o), o, "nothing else changes");
+  // the served museum page, out of season too (no MUSEUM_XMAS entry): the Worker's museum step takes the book out
+  const { readFileSync } = await import("node:fs");
+  assert.ok(/p4 = trMuseumNextStop[\s\S]{0,200}trMuseumNoBook\(/.test(readFileSync(new URL("../src/trains.js", import.meta.url), "utf8")), "applied to every museum page");
+  const promos = `<html><head></head><body><script>(function(){ var PROMOS=[ {k:'book',href:'/shop/p/author-signed-copy-rally-takes-the-train',img:'x.jpg',alt:'Rally Takes the Train book cover',h:'The picture book behind this site',s:'Signed by the author.',g:'Get a signed copy'}, {k:'pass',href:'/ad-free',img:'y.png',alt:'',h:'Hide every ad for $1',s:'Pay once.',g:'Remove the ads'} ]; })();</script></body></html>`;
+  const mu = IX.siteDietOnly(promos, "/museums/grand-canyon-railway-williams-arizona");
+  assert.ok(mu.includes("var PROMOS=[") && mu.includes("k:'pass'") && mu.includes("/ad-free"), "the ad-free pass promo stays on museum pages");
+  assert.ok(!mu.includes("k:'book'") && !mu.includes("author-signed-copy"), "no book promo on museum pages");
+  const other = IX.siteDietOnly(promos, "/christmas-events/some-page");
+  assert.ok(other.includes("k:'book'"), "other pages unchanged");
+  console.log("ok   museum pages: no Rally book promos (flip book, Bring Rally along, book cards, house promo); kids, verified, ads and pass kept"); }

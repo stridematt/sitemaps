@@ -1487,6 +1487,21 @@ function trGuideRideAcc(html, T, day) {
 // Christmas train; a sticky bar, once that card has scrolled away, that books the main train by name; and the two
 // "Rally Takes the Train" book sections (the look-inside flipbook and "Bring Rally along") taken out.
 // Returns null when the page is not one of these or nothing on it could be placed, so the page goes out as it was.
+// Dec 8 2026 (Matt: "no Rally ads" on the museum pages): the Rally Takes the Train book sections come off every museum
+// guide, in and out of the Christmas season: the look-inside flip book (section.rtt-s1 with its style and page-turner
+// script), the "Put Rally under the tree" buy band, "Bring Rally along: a train book for the drive"
+// (section.rtt-mp-rally, the Amazon and Barnes & Noble cards are inside it) and its line in the contents. The kids'
+// version, Museum Verified blocks, the ads, the ad-free pass, the Christmas block and the next-stop box are not touched.
+function trMuseumNoBook(html) {
+  let out = html;
+  try { out = trKidsNoBook(out); } catch (e) { }
+  for (let k = 0; k < 4; k++) {
+    const m = /<section class="[^"]*\brtt-mp-rally\b[^"]*"/.exec(out); if (!m) break;
+    const e = trBlock(out, m.index, "section"); if (!e) break;
+    out = out.slice(0, e[0]) + out.slice(e[1]);
+  }
+  return out.replace(/<li><a href="#rally">[\s\S]*?<\/a><\/li>/, "");
+}
 function trMuseumXmas(html, path, T) {
   const M = MUSEUM_XMAS[path]; if (!M || !html.includes('class="rtt-post__lede"')) return null;
   const res = (id) => { const t0 = T.byId.get(id); return t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; };
@@ -1518,9 +1533,7 @@ function trMuseumXmas(html, path, T) {
   const desc = [d0, `${M.lead} Book instantly on Rally Takes the Train.`, M.lead].find((x) => x.length <= 158) || trClip(M.lead, 158);
   out = trSetMeta(out, { title: title || (/<title>([\s\S]*?)<\/title>/.exec(out) || [])[1] || "", desc });
   // the book sections: the look-inside flipbook (with its styles) and "Bring Rally along", and its line in the contents
-  try { out = trKidsNoBook(out); } catch (e) { }
-  { const i = out.indexOf('<section class="rtt-mp-sec rtt-mp-rally'); if (i >= 0) { const e = trBlock(out, i, "section"); if (e) out = out.slice(0, e[0]) + out.slice(e[1]); } }
-  out = out.replace(/<li><a href="#rally">[\s\S]*?<\/a><\/li>/, "");
+  out = trMuseumNoBook(out);
   // the sticky bar: the main train by name, once the card has scrolled away
   if (trBk(main)) out = out.replace(/<\/body>/, () => trMuseumSticky(main) + "</body>");
   // Christmas questions at the end of the FAQ, and Event schema when the page has none (Dec 8 2026)
@@ -1825,6 +1838,228 @@ var MUSEUM_HERO = {
       { key: "am-trestle", w: 1600, h: 1148, src: "https://www.amrailroad.com/images/com_droppics/13/full/am-france70-copy.jpg", alt: "The A&M passenger train crossing a low steel trestle over a still river", cap: "A river trestle" },
       { key: "am-dome", w: 768, h: 512, src: "https://www.amrailroad.com/images/fleet/Silver-Feather-Premium-Dome-Railroad-Car.jpg", alt: "Passengers at tables under the glass roof of the Silver Feather dome car", cap: "The Silver Feather dome" },
       { key: "am-coach", w: 792, h: 615, src: "https://www.amrailroad.com/images/106_1_optimized_1000.png", alt: "Red velvet seats in vintage coach 106 Mountain View", cap: "Coach 106 Mountain View" },
+    ],
+  },
+  // Dec 8 2026: the band header for the museum pages rebuilt in the A&M design that day. One wide photo from each
+  // railroad's own website or FareHarbor listing (Matt approved both, credited on the page), chosen and checked by the
+  // page agents (museum-queue photos/<slug>.json); "more" are further photos of theirs on the same R2 route.
+  "/museums/abilene-and-smoky-valley-railroad-kansas": {
+    variant: "band",
+    credit: { name: "Abilene & Smoky Valley Railroad", url: "https://asvrr.org/" },
+    photos: [
+      { key: "asvrr-1", w: 1920, h: 1279, src: "https://asvrr.org/wp-content/uploads/2026/11/Living-History-and-Learning-1.jpg", alt: "Santa Fe steam locomotive 3415 smoking at a street crossing in Abilene with two vintage cars in the foreground", cap: "Santa Fe 3415 in Abilene" },
+    ],
+    more: [
+      { key: "asvrr-2", w: 1200, h: 800, src: "https://asvrr.org/wp-content/uploads/2024/05/ASVRR_3415_Depot_1.jpg", alt: "Santa Fe 3415 under steam beside the 1887 Rock Island Depot in Abilene", cap: "Santa Fe 3415 under steam beside the 1887 Rock Island Depot in Abilene" },
+      { key: "asvrr-3", w: 1200, h: 800, src: "https://asvrr.org/wp-content/uploads/2024/05/ASVRR_3415_Sunset_1.jpg", alt: "A steam train with a yellow caboose crossing Kansas farmland at sunset", cap: "A steam train with a yellow caboose crossing Kansas farmland at sunset" },
+      { key: "asvrr-4", w: 1200, h: 800, src: "https://asvrr.org/wp-content/uploads/2024/05/ASVRR_Diesel_Field_1.jpg", alt: "The red diesel-hauled train crossing green fields past an irrigation pivot", cap: "The red diesel-hauled train crossing green fields past an irrigation pivot" },
+    ],
+  },
+  "/museums/adirondack-railroad-utica-new-york": {
+    variant: "band",
+    credit: { name: "Adirondack Railroad", url: "https://adirondackrr.com/" },
+    photos: [
+      { key: "adk-1", w: 2560, h: 1453, src: "https://cdn.filestackcontent.com/p0OFZ7gcS22dZZ5u3GPe", alt: "A green and white Adirondack Railroad diesel locomotive beside a brick depot with a cupola", cap: "An Adirondack Railroad diesel at the depot" },
+    ],
+    more: [
+      { key: "adk-2", w: 1280, h: 853, src: "https://cdn.filestackcontent.com/JoSFyigoSgenvSup3KNt", alt: "An Adirondack Railroad passenger train coming down the track through fall color", cap: "An Adirondack Railroad passenger train coming down the track through fall color" },
+      { key: "adk-3", w: 1399, h: 929, src: "https://adirondackrr.com/wp-content/uploads/sites/2372/2019/03/Screen-Shot-2019-01-24-at-3.00.02-PM.png?w=700&h=700&zoom=2", alt: "A line of green and black Adirondack Railroad locomotives and coaches beside tall pines", cap: "A line of green and black Adirondack Railroad locomotives and coaches beside tall pines" },
+      { key: "adk-4", w: 1814, h: 954, src: "https://cdn.filestackcontent.com/ahcYdSLSTG5N1IFzullt", alt: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk", cap: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk" },
+    ],
+  },
+  "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
+    variant: "band",
+    credit: { name: "Cape May Seashore Lines", url: "https://www.seashorelines.org/" },
+    photos: [
+      { key: "cmsl-1", w: 2048, h: 1370, src: "https://cdn.filestackcontent.com/CCKaY6JSQjeZ6RNVG1e0", alt: "A silver Cape May Seashore Lines coach with warm lit windows at night", cap: "A coach lit up at night" },
+    ],
+    more: [
+      { key: "cmsl-2", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/fpmLt1nZSjGpEMKK3rmv", alt: "Santa waving beside a silver Cape May Seashore Lines passenger car on a sunny day", cap: "Santa waving beside a silver Cape May Seashore Lines passenger car on a sunny day" },
+      { key: "cmsl-3", w: 1344, h: 1080, src: "https://cdn.filestackcontent.com/SUDKqyQkKDn6SIhDiuQC", alt: "Santa sitting with a family inside a coach decorated with garland and lights", cap: "Santa sitting with a family inside a coach decorated with garland and lights" },
+      { key: "cmsl-4", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/eqej4NupRl61RRuoRqvP", alt: "Inside a Cape May Seashore Lines lounge car with red and teal armchairs", cap: "Inside a Cape May Seashore Lines lounge car with red and teal armchairs" },
+    ],
+  },
+  "/museums/colebrookdale-railroad-boyertown-pennsylvania": {
+    variant: "band",
+    credit: { name: "Colebrookdale Railroad", url: "https://www.colebrookdalerailroad.com/" },
+    photos: [
+      { key: "cbd-1", w: 1799, h: 947, src: "https://cdn.filestackcontent.com/bAZgCmumRpDNxqr97yVP", alt: "A blue Colebrookdale Railroad diesel pulling vintage cars through autumn trees in the Secret Valley", cap: "Through the Secret Valley" },
+    ],
+    more: [
+      { key: "cbd-2", w: 2559, h: 1920, src: "https://cdn.filestackcontent.com/ehLX2Kd0TI2xX56qzCSJ", alt: "Boarding the Colebrookdale Railroad at night beside the lit Boyertown station and a Christmas tree", cap: "Boarding the Colebrookdale Railroad at night beside the lit Boyertown station and a Christmas tree" },
+      { key: "cbd-3", w: 2048, h: 1542, src: "https://cdn.filestackcontent.com/qy91T5F9R5iuMzOpAeUP", alt: "A restored Colebrookdale dining car with chandeliers and set tables", cap: "A restored Colebrookdale dining car with chandeliers and set tables" },
+      { key: "cbd-4", w: 2560, h: 1928, src: "https://cdn.filestackcontent.com/JNbSWSMbTEOwiLWsL3pl", alt: "Santa reading to children in pajamas inside the decorated Boyertown station", cap: "Santa reading to children in pajamas inside the decorated Boyertown station" },
+    ],
+  },
+  "/museums/delaware-and-ulster-railroad-arkville-new-york": {
+    variant: "band",
+    credit: { name: "Delaware & Ulster Railroad", url: "https://durr.org/" },
+    photos: [
+      { key: "durr-1", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/29BrgpfSN2m0bEpbdJ3s", alt: "A blue, gray and yellow Delaware and Ulster diesel locomotive, number 5017, on the tracks in the Catskills", cap: "Diesel 5017 in the Catskills" },
+    ],
+    more: [
+      { key: "durr-2", w: 2288, h: 1712, src: "https://cdn.filestackcontent.com/AknIU0vTeSTzP3rj9oMd", alt: "A short passenger train beyond a wide pond in fall color, with a small stone waterfall in front", cap: "A short passenger train beyond a wide pond in fall color, with a small stone waterfall in front" },
+      { key: "durr-3", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/8ln3O6drQ8uTxpOfaOpN", alt: "Riders in a green open-air car behind a vintage coach, with summer trees behind them", cap: "Riders in a green open-air car behind a vintage coach, with summer trees behind them" },
+      { key: "durr-4", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/X7o0yd0eTASaKHRAyvHg", alt: "A small black steam locomotive with vintage coaches in the Arkville yard on a fall day", cap: "A small black steam locomotive with vintage coaches in the Arkville yard on a fall day" },
+    ],
+  },
+  "/museums/grand-canyon-railway-williams-arizona": {
+    variant: "band",
+    credit: { name: "Grand Canyon Railway", url: "https://www.thetrain.com/" },
+    photos: [
+      { key: "gcr-1", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2025/02/gcr-train-mp57-steam-aerial.jpg", alt: "A Grand Canyon Railway steam train curving through ponderosa pine forest north of Williams under a blue sky", cap: "Steam in the ponderosa pines" },
+    ],
+    more: [
+      { key: "gcr-2", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2026/03/2024-gcr-polar-express_56.jpg", alt: "Families in pajamas and coats lined up beside the lit Polar Express cars on the Williams depot platform at night", cap: "Families in pajamas and coats lined up beside the lit Polar Express cars on the Williams depot platform at night" },
+      { key: "gcr-3", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2025/09/gcr-polar-express-08.jpg", alt: "A chef in a white hat hands hot chocolate to children in pajamas inside a vintage Polar Express coach", cap: "A chef in a white hat hands hot chocolate to children in pajamas inside a vintage Polar Express coach" },
+      { key: "gcr-4", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2026/03/gcr-train-mp57-sb-diesel.jpg", alt: "The silver and gold Grand Canyon Railway diesel train crossing a small bridge in a forested canyon", cap: "The silver and gold Grand Canyon Railway diesel train crossing a small bridge in a forested canyon" },
+    ],
+  },
+  "/museums/kentucky-railway-museum-new-haven": {
+    variant: "band",
+    credit: { name: "Kentucky Railway Museum", url: "https://kyrail.org/" },
+    photos: [
+      { key: "kyrail-1", w: 2560, h: 1778, src: "https://cdn.filestackcontent.com/7OKC4MRxQD6DbuFkuXZA", alt: "A yellow and blue Santa Fe diesel leads the Kentucky Railway Museum's passenger coaches past a fence line on the old L&N Lebanon Branch", cap: "On the old L&N Lebanon Branch" },
+    ],
+    more: [
+      { key: "kyrail-2", w: 1798, h: 946, src: "https://cdn.filestackcontent.com/TKPOS4ZlSvike1ZZYCy7", alt: "Black L&N diesel No. 41 rolling through farm fields near New Haven, Kentucky", cap: "Black L&N diesel No. 41 rolling through farm fields near New Haven, Kentucky" },
+      { key: "kyrail-3", w: 1727, h: 908, src: "https://cdn.filestackcontent.com/7tRXpBXRGC1FBKD447z9", alt: "A conductor punches a little girl's ticket aboard the North Pole Express while her mother holds her", cap: "A conductor punches a little girl's ticket aboard the North Pole Express while her mother holds her" },
+      { key: "kyrail-4", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/sFsyx0PYTSTKWnf92riw", alt: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum", cap: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum" },
+    ],
+  },
+  "/museums/minnesota-transportation-museum-st-paul": {
+    variant: "band",
+    credit: { name: "Minnesota Transportation Museum", url: "https://trainride.org/" },
+    photos: [
+      { key: "mtm-1", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/JSR-Exterior-with-Wagon-IMG_6368.jpeg", alt: "The brick Jackson Street Roundhouse in St. Paul with its Minnesota Transportation Museum sign and an old baggage wagon out front", cap: "The Jackson Street Roundhouse" },
+    ],
+    more: [
+      { key: "mtm-2", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/325-in-Dresser-IMG_4600.jpeg", alt: "Orange and green Great Northern diesel 325 beside the small depot at Dresser, Wisconsin, on the Osceola and St. Croix Valley Railway", cap: "Orange and green Great Northern diesel 325 beside the small depot at Dresser, Wisconsin, on the Osceola and St. Croix Valley Railway" },
+      { key: "mtm-3", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/Nick-On-Board-IMG_7056.jpeg", alt: "A volunteer in a safety vest rides the steps of a green Burlington Northern diesel against fall trees", cap: "A volunteer in a safety vest rides the steps of a green Burlington Northern diesel against fall trees" },
+      { key: "mtm-4", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/Gary-and-Wayne-IMG_4248.jpeg", alt: "Two museum volunteers in orange shirts stand beside a dark green Northern Pacific railway post office car", cap: "Two museum volunteers in orange shirts stand beside a dark green Northern Pacific railway post office car" },
+    ],
+  },
+  "/museums/moffat-road-railroad-museum-granby-colorado": {
+    variant: "band",
+    credit: { name: "Moffat Road Railroad Museum", url: "https://moffatroadrailroadmuseum.org/" },
+    photos: [
+      { key: "moffat-1", w: 2560, h: 1707, src: "https://moffatroadrailroadmuseum.org/wp-content/uploads/2024/11/DSC_1268-scaled.jpg", alt: "A boy and his little sister point and cheer at the snowy O scale Christmas train layout as their dad looks on", cap: "The Christmas train layout" },
+    ],
+    more: [
+      { key: "moffat-2", w: 2560, h: 1920, src: "https://moffatroadrailroadmuseum.org/wp-content/uploads/2026/08/IMG_0168-1-scaled.jpg", alt: "The red Visitor Center chapel with its white gingerbread trim, Christmas wreaths and the wooden water tank beside it", cap: "The red Visitor Center chapel with its white gingerbread trim, Christmas wreaths and the wooden water tank beside it" },
+      { key: "moffat-3", w: 2560, h: 1920, src: "https://moffatroadrailroadmuseum.org/wp-content/uploads/2026/08/IMG_4357-scaled.jpg", alt: "The Family Train Ride locomotive with American flags on its pilot, pulling riders past the 1902 depot and its crossing gate", cap: "The Family Train Ride locomotive with American flags on its pilot, pulling riders past the 1902 depot and its crossing gate" },
+      { key: "moffat-4", w: 2560, h: 1920, src: "https://moffatroadrailroadmuseum.org/wp-content/uploads/2026/08/IMG_4362-scaled.jpg", alt: "Grandparents and two small children riding in a green Denver Northwestern and Pacific coach of the Family Train Ride", cap: "Grandparents and two small children riding in a green Denver Northwestern and Pacific coach of the Family Train Ride" },
+    ],
+  },
+  "/museums/new-york-transit-museum-brooklyn": {
+    variant: "band",
+    credit: { name: "New York Transit Museum", url: "https://www.nytransitmuseum.org/" },
+    photos: [
+      { key: "nytm-1", w: 1200, h: 799, src: "https://www.nytransitmuseum.org/wp-content/uploads/2025/11/BUs.webp", alt: "A restored wooden subway car on the platform inside the New York Transit Museum", cap: "A restored wooden subway car" },
+    ],
+    more: [
+      { key: "nytm-2", w: 1299, h: 866, src: "https://www.nytransitmuseum.org/wp-content/uploads/2025/10/MovingTheMillions-1.webp", alt: "Vintage subway cars lined up along the museum platform in the old Court Street station", cap: "Vintage subway cars lined up along the museum platform in the old Court Street station" },
+      { key: "nytm-3", w: 2200, h: 1650, src: "https://www.nytransitmuseum.org/wp-content/uploads/2026/11/Holiday-Nostalgia-Train-Photo-courtesy-of-New-York-Transit-Museum--rotated.jpg", alt: "Riders in vintage outfits beside a garland-trimmed Holiday Nostalgia Train car", cap: "Riders in vintage outfits beside a garland-trimmed Holiday Nostalgia Train car" },
+      { key: "nytm-4", w: 4096, h: 2731, src: "https://www.nytransitmuseum.org/wp-content/uploads/2026/11/Holiday-Train-Show-Polar-Express-Set-Photo-by-Filip-Wolak-Courtesy-of-New-York-Transit-Museum-1.jpg", alt: "Two children laughing at the holiday train show layout", cap: "Two children laughing at the holiday train show layout" },
+    ],
+  },
+  "/museums/nickel-plate-express-noblesville-indiana": {
+    variant: "band",
+    credit: { name: "Nickel Plate Express", url: "https://nickelplateexpress.com/" },
+    photos: [
+      { key: "npe-1", w: 2560, h: 1920, src: "https://nickelplateexpress.com/wp-content/uploads/sites/7908/2022/08/F-Unit-Xmas--scaled.jpg", alt: "The Nickel Plate Express diesel at night with its headlight on and Christmas lights along the nose, frosted trees on both sides of the track", cap: "Christmas lights on the nose" },
+    ],
+    more: [
+      { key: "npe-2", w: 1920, h: 1280, src: "https://nickelplateexpress.com/wp-content/uploads/sites/7908/2022/08/50-tonner-green-.jpg", alt: "A small switcher leading tall silver Santa Fe Hi-Level passenger cars along a grassy track under green trees", cap: "A small switcher leading tall silver Santa Fe Hi-Level passenger cars along a grassy track under green trees" },
+      { key: "npe-3", w: 2992, h: 2992, src: "https://nickelplateexpress.com/wp-content/uploads/sites/7908/2022/08/20241113_161937-rotated.jpg", alt: "Dining car booths with garland and ornaments hung along the windows for Christmas", cap: "Dining car booths with garland and ornaments hung along the windows for Christmas" },
+    ],
+  },
+  "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
+    variant: "band",
+    credit: { name: "Northern Central Railway of York", url: "https://northerncentralrailway.com/" },
+    photos: [
+      { key: "ncry-1", w: 1480, h: 778, src: "https://cdn.filestackcontent.com/kmmCcOwoS5qnj4c6iPQB", alt: "The steam locomotive York and its wooden coaches at the yellow New Freedom station", cap: "The York at New Freedom" },
+    ],
+    more: [
+      { key: "ncry-2", w: 2020, h: 1063, src: "https://cdn.filestackcontent.com/aHLac5J9S2iWJX7gdH9B", alt: "Northern Central diesel 6076 pulling a train through fall woods on the Heritage Rail Trail", cap: "Northern Central diesel 6076 pulling a train through fall woods on the Heritage Rail Trail" },
+      { key: "ncry-3", w: 2560, h: 1347, src: "https://cdn.filestackcontent.com/5qntYdQSgqbCYEILwo66", alt: "A crew member beside the red wheels of the replica steam locomotive York", cap: "A crew member beside the red wheels of the replica steam locomotive York" },
+      { key: "ncry-4", w: 1600, h: 842, src: "https://cdn.filestackcontent.com/mS8LGNWQSa4waAS6e6fu", alt: "The ornate green N.C.R.Y. tender and locomotive cab in summer", cap: "The ornate green N.C.R.Y. tender and locomotive cab in summer" },
+    ],
+  },
+  "/museums/oregon-coast-scenic-railroad-garibaldi": {
+    variant: "band",
+    credit: { name: "Oregon Coast Scenic Railroad", url: "https://oregoncoastscenic.org/" },
+    photos: [
+      { key: "ocsr-1", w: 1400, h: 787, src: "https://oregoncoastscenic.org/wp-content/uploads/sites/4696/2021/02/PXL_20241130_005538153.NIGHT2-2.jpg?w=700&h=700&zoom=2", alt: "The Oregon Coast Scenic steam locomotive and coaches wrapped in Christmas lights at dusk", cap: "Wrapped in lights at dusk" },
+    ],
+    more: [
+      { key: "ocsr-2", w: 2560, h: 1682, src: "https://cdn.filestackcontent.com/C4w7XkwQSKKvChX2LAQd", alt: "An Oregon Coast Scenic steam train puffing along a rocky bay shore", cap: "An Oregon Coast Scenic steam train puffing along a rocky bay shore" },
+      { key: "ocsr-3", w: 2560, h: 1706, src: "https://cdn.filestackcontent.com/mgX55MrHR4uTiIJkpUYy", alt: "A steam locomotive and blue coaches reflected in still water below the forested hills", cap: "A steam locomotive and blue coaches reflected in still water below the forested hills" },
+      { key: "ocsr-4", w: 2048, h: 1152, src: "https://cdn.filestackcontent.com/238lPuDCRSyflb38gn3Q", alt: "An aerial view of the train running along the beach on the Oregon coast", cap: "An aerial view of the train running along the beach on the Oregon coast" },
+    ],
+  },
+  "/museums/rochester-and-genesee-valley-railroad-museum-rush-new-york": {
+    variant: "band",
+    credit: { name: "Rochester & Genesee Valley Railroad Museum", url: "https://rochestertrainrides.com/" },
+    photos: [
+      { key: "rgv-1", w: 1761, h: 861, src: "https://rochestertrainrides.com/wp-content/uploads/2021/02/rgv-brp280-switch6.jpg", alt: "A red caboose beside the green Switch No. 6 shanty at the museum in Rush", cap: "Switch No. 6 in Rush" },
+    ],
+    more: [
+      { key: "rgv-2", w: 2048, h: 1152, src: "https://www.rgvrrm.org/wp-content/uploads/2017/06/RGV_SummerMeetingIndustryDepot.jpg", alt: "Visitors gathered on the lawn in front of the 1909 Industry depot", cap: "Visitors gathered on the lawn in front of the 1909 Industry depot" },
+      { key: "rgv-3", w: 2279, h: 1391, src: "https://www.rgvrrm.org/wp-content/uploads/2017/01/nrhs_baltohiontrip_nrhsconv_1949.jpg", alt: "A black and white group photo of railroad people beside a passenger train under a station canopy", cap: "A black and white group photo of railroad people beside a passenger train under a station canopy" },
+    ],
+  },
+  "/museums/stewartstown-railroad-pennsylvania": {
+    variant: "band",
+    credit: { name: "Stewartstown Railroad", url: "https://stewartstownrailroadco.com/" },
+    photos: [
+      { key: "srr-1", w: 2560, h: 1476, src: "https://stewartstownrailroadco.com/wp-content/uploads/2025/07/10-and-open-air-car-scaled-e1753813665866.jpg", alt: "A green Stewartstown Railroad diesel and passenger car at a railroad crossing on a clear day", cap: "At a Stewartstown crossing" },
+    ],
+    more: [
+      { key: "srr-2", w: 1440, h: 778, src: "https://stewartstownrailroadco.com/wp-content/uploads/2025/07/Fall-10-1-e1753459462625.jpg", alt: "A Stewartstown Railroad locomotive crossing a wooden trestle among bright yellow fall trees", cap: "A Stewartstown Railroad locomotive crossing a wooden trestle among bright yellow fall trees" },
+    ],
+  },
+  "/museums/stourbridge-line-honesdale-pennsylvania": {
+    variant: "band",
+    credit: { name: "Stourbridge Line", url: "https://thestourbridgeline.net/" },
+    photos: [
+      { key: "stourbridge-1", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/lFmAEMU6RCeMxBl3mcP2", alt: "A Stourbridge Line diesel wearing a Christmas wreath on snowy track beside a passenger car", cap: "A wreath on the nose in the snow" },
+    ],
+    more: [
+      { key: "stourbridge-2", w: 1981, h: 1522, src: "https://cdn.filestackcontent.com/ZvopoB9RXmrxsyu0XzMW", alt: "Families around a fire pit at the Christmas venue at dusk, with string lights, trees for sale and a white tent", cap: "Families around a fire pit at the Christmas venue at dusk, with string lights, trees for sale and a white tent" },
+      { key: "stourbridge-3", w: 2560, h: 1347, src: "https://cdn.filestackcontent.com/DMbKGMbUTM2EZv9QhrRT", alt: "Cut Christmas trees under string lights at the trackside tree lot", cap: "Cut Christmas trees under string lights at the trackside tree lot" },
+      { key: "stourbridge-4", w: 1387, h: 780, src: "https://cdn.filestackcontent.com/rkAqnN12SVKvVW6WrWBK", alt: "Black and gold FP7A No. 9880 in Pennsylvania lettering speeding past summer trees", cap: "Black and gold FP7A No. 9880 in Pennsylvania lettering speeding past summer trees" },
+    ],
+  },
+  "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {
+    variant: "band",
+    credit: { name: "Virginia & Truckee Railroad", url: "https://www.virginiatruckee.com/" },
+    photos: [
+      { key: "vt-1", w: 1378, h: 980, src: "https://www.virginiatruckee.com/wp-content/uploads/2026/09/Cristol_image-e1790533175796.png", alt: "The V&T holiday train and depot lit with red and green Christmas lights at night", cap: "The holiday train at night" },
+    ],
+  },
+  "/museums/walkersville-southern-railroad-and-museum-maryland": {
+    variant: "band",
+    credit: { name: "Walkersville Southern Railroad", url: "https://wsrr.org/" },
+    photos: [
+      { key: "wsrr-1", w: 1600, h: 838, src: "https://www.rallytakesthetrain.com/s/1gx2acs0bnh5sreshg0o1isbc2txd2", alt: "The yellow Walkersville station with black Pennsylvania locomotive 9331 beside it under a double rainbow", cap: "Locomotive 9331 at Walkersville station" },
+    ],
+    more: [
+      { key: "wsrr-2", w: 1365, h: 718, src: "https://cdn.filestackcontent.com/3occUSPTkqjdH1q4iygc/convert?cache=true&compress=true&quality=90&format=jpg&rotate=exif", alt: "Santa in a red velvet suit leaning out of the doorway of a railroad car", cap: "Santa in a red velvet suit leaning out of the doorway of a railroad car" },
+      { key: "wsrr-3", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/wbqqwjmzpwwoe7xi9ha9v0ccgblb5d", alt: "A small black and yellow locomotive pulling an open-air car and red coaches through green trees", cap: "A small black and yellow locomotive pulling an open-air car and red coaches through green trees" },
+      { key: "wsrr-4", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/m1c7lakpoxsrqmtos9s4prbb4wc9do", alt: "A black steam locomotive puffing smoke at the head of a train in evening light", cap: "A black steam locomotive puffing smoke at the head of a train in evening light" },
+    ],
+  },
+  "/museums/wilmington-and-western-railroad-delaware": {
+    variant: "band",
+    credit: { name: "Wilmington & Western Railroad", url: "https://wwrr.com/" },
+    photos: [
+      { key: "wwrr-1", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-equipment.jpg", alt: "Wilmington & Western steam locomotive 98 with steam rising among autumn trees", cap: "Locomotive 98 in autumn" },
+    ],
+    more: [
+      { key: "wwrr-2", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/rhuB7gQQU2r8hje8N7tG", alt: "Wilmington & Western coaches wrapped in purple and white Christmas lights at night", cap: "Wilmington & Western coaches wrapped in purple and white Christmas lights at night" },
+      { key: "wwrr-3", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-events-fares.jpg", alt: "A blue W&W diesel beside the Greenbank station and its semaphore signal", cap: "A blue W&W diesel beside the Greenbank station and its semaphore signal" },
+      { key: "wwrr-4", w: 1200, h: 631, src: "https://cdn.filestackcontent.com/TFDE80KpQlV9C7BKc864", alt: "The Red Clay Creek under bright yellow fall leaves along the line", cap: "The Red Clay Creek under bright yellow fall leaves along the line" },
     ],
   },
 };
@@ -6025,7 +6260,7 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } kind = out ? "museum" : ""; }
+      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
@@ -6138,4 +6373,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
-export { trMuseumXmas, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };
+export { trMuseumXmas, trMuseumNoBook, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };

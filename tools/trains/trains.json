@@ -9,7 +9,7 @@
   "steam": 25,
   "with_event_page": 46,
   "dated": 263,
-  "departures": 6155
+  "departures": 6160
  },
  "states": {
   "alabama": {
@@ -20190,9 +20190,9 @@
    "price_low": 95,
    "price_high": 800,
    "free": false,
-   "tickets": "Sold out: every remaining train is waitlist only (checked December 4, 2026)",
-   "sold_out": true,
-   "few_left": false,
+   "tickets": "A few seats left: some trains on December 11, 13 and 19 to 23 can still be booked (checked December 8, 2026)",
+   "sold_out": false,
+   "few_left": true,
    "best_ages": "All ages; 2 and under free on a lap in Standard Class",
    "ages": null,
    "book": "https://nickelplateexpress.com/train-rides/reindeer-express/",
@@ -20277,15 +20277,8 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-11",
     "2026-12-12",
-    "2026-12-13",
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-20",
-    "2026-12-21",
-    "2026-12-22",
-    "2026-12-23"
+    "2026-12-18"
    ],
    "tiers": [
     [
@@ -20325,11 +20318,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-08",
    "departures": 57,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 8, 2026: Dec 11 7:30 pm, Dec 13 noon, Dec 19 noon and 6:30 pm, Dec 20 noon and 4:30 pm, Dec 21 2:00 pm, Dec 22 2:00 and 4:30 pm, Dec 23 2:00 and 4:30 pm were bookable; Dec 12 and 18 were full.",
    "status_source": "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-08",
    "story": {
     "lede": "The Reindeer Express in Noblesville is sold out for December 2026. When this page was checked, the Nickel Plate Express booking calendar showed no seats left on any remaining date, and tickets have no refunds or exchanges. Families near Indianapolis who still want a Santa train should look at the Indiana Christmas Train from Pleasant Lake or the Santa Trains in North Judson, or the indoor Snowfall Express at the Indiana State Museum.",
     "sections": [
@@ -20576,7 +20569,30 @@
     "Noblesville",
     4,
     0
-   ]
+   ],
+   "sold_times": {
+    "2026-12-11": [
+     "17:30"
+    ],
+    "2026-12-13": [
+     "14:00",
+     "16:30"
+    ],
+    "2026-12-19": [
+     "16:30"
+    ],
+    "2026-12-20": [
+     "14:00",
+     "18:30"
+    ],
+    "2026-12-21": [
+     "16:30",
+     "18:30"
+    ],
+    "2026-12-23": [
+     "18:30"
+    ]
+   }
   },
   {
    "about": [
@@ -28286,7 +28302,7 @@
    "length": "About 1 hour 30 minutes",
    "minutes": 90,
    "included": "Golden tickets, dancing chefs, the story read aloud, hot chocolate and Walker's Shortbread, a keepsake sleigh bell from Santa and a souvenir golden ticket",
-   "price": "Standard Class, child (3 to 12) and adult: matinee $44 and $54 on opening weekend (November 20 to 22), $54 and $64 after; regular $59 and $69 on opening weekend, $69 and $79 after. First Class: $89 and $99 matinee, $104 and $114 regular. Deluxe 4-top table: $390 matinee, $440 regular. Premium dome table: 4-top $435 or $535, 6-top $695 or $795. Babe-in-arms under 3: $10",
+   "price": "Standard Class, child (3 to 12) and adult: matinee $54 and $64, evening $69 and $79. First Class: $89 and $99 matinee, $104 and $114 evening. Deluxe 4-top table: $390 matinee, $440 evening. Premium dome table: 4-top $435 or $535, 6-top $695 or $795. Babe-in-arms under 3: $10",
    "price_low": 10.0,
    "price_high": 795.0,
    "free": false,
@@ -28588,7 +28604,10 @@
     "Plymouth",
     3,
     14
-   ]
+   ],
+   "status_note": "Fares read from the Cape Cod Central Railroad's FareHarbor listing (capecodcentralrailroad, item 372396) on December 8, 2026; the opening weekend fares are over. No checked date here, so the seat data keeps its own date.",
+   "status_source": "https://fareharbor.com/embeds/book/capecodcentralrailroad/items/372396/calendar/",
+   "status_checked": null
   },
   {
    "about": [
@@ -41796,16 +41815,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
+   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "Buffalo Transportation Pierce-Arrow Museum",
-    "streetAddress": "263 Michigan Avenue at 201 Seneca",
-    "addressLocality": "Buffalo",
+    "name": "New York Museum of Transportation",
+    "streetAddress": "6393 East River Road",
+    "addressLocality": "West Henrietta",
     "addressRegion": "NY",
-    "postalCode": "14203",
+    "postalCode": "14586",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -42993,12 +43012,12 @@
    "railroad": "Delaware and Ulster Railroad",
    "railroad_url": "https://durr.org/",
    "station": "Arkville depot, Arkville",
-   "season": "2026 dates not posted yet; last season began November 28",
+   "season": "Not running in 2026; the railroad's 2026 trains are Saturday scenic rides through the fall",
    "times": [],
    "dates": [],
    "exact": false,
-   "start": "2026-11-28",
-   "end": "2026-11-28",
+   "start": null,
+   "end": null,
    "dated": false,
    "tz": "-05:00",
    "length": "About 1 hour",
@@ -43008,7 +43027,7 @@
    "price_low": 25.0,
    "price_high": 25.0,
    "free": false,
-   "tickets": "Check the railroad site",
+   "tickets": "No 2026 Santa train. Join the railroad's mailing list to hear if a holiday train returns.",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -43037,7 +43056,6 @@
    "geo_src": "zip",
    "page": "/christmas-train-rides/new-york/santas-silver-sleigh-in-the-catskills-arkville",
    "sched_src": "https://durr.org/",
-   "sched_checked": "2026-12-02",
    "departures": 0,
    "story": {
     "lede": "The Delaware and Ulster Railroad in Arkville has not listed a Santa train for 2026. Its Santa's Silver Sleigh ran from the Arkville depot in past Decembers, but when this page was checked the railroad's ticket page offered only its summer and fall scenic rides, and its events page was empty. Treat this as not running this season unless the railroad announces otherwise.",
@@ -43085,7 +43103,15 @@
     ],
     "checked": "2026-12-02"
    },
-   "notes": []
+   "notes": [],
+   "status": "cancelled",
+   "status_note": "The Delaware and Ulster Railroad has no Santa's Silver Sleigh in 2026: its site and booking page offer only the Saturday scenic rides through the fall.",
+   "status_source": "https://durr.org/",
+   "status_checked": "2026-12-08",
+   "orig_start": "2026-11-28",
+   "orig_end": "2026-11-28",
+   "sched": {},
+   "tiers": []
   },
   {
    "about": [
@@ -55017,7 +55043,7 @@
    "railroad": "The Stourbridge Line",
    "railroad_url": "https://thestourbridgeline.net/",
    "station": "Honesdale Station, Honesdale",
-   "season": "November 27 to 29, December 5 and 6, December 19 and 20, and December 24, 2026, at 10:00 am and 1:00 pm, plus 4:00 pm on some days",
+   "season": "December 5 and 6, 19 and 20, and 24, 2026 from Honesdale, plus December 12 and 13 from Hawley Station, at 10:00 am and 1:00 pm, and 4:00 pm on some days",
    "times": [
     "10:00",
     "13:00",
@@ -55026,6 +55052,8 @@
    "dates": [
     "2026-12-05",
     "2026-12-06",
+    "2026-12-12",
+    "2026-12-13",
     "2026-12-19",
     "2026-12-20",
     "2026-12-24"
@@ -55038,9 +55066,9 @@
    "length": "About 2 hours, including about an hour at a Christmas venue",
    "minutes": 120,
    "included": "Heated coaches, Santa and friends, hot chocolate and Christmas activities at the venue",
-   "price": "From $35; trees and wreaths cost extra",
+   "price": "Adults $40, children $35, infants free; trees and wreaths cost extra",
    "price_low": 35.0,
-   "price_high": 35.0,
+   "price_high": 40.0,
    "free": false,
    "tickets": "On sale now",
    "sold_out": false,
@@ -55079,6 +55107,15 @@
      "10:00",
      "13:00"
     ],
+    "2026-12-12": [
+     "10:00",
+     "13:00",
+     "16:00"
+    ],
+    "2026-12-13": [
+     "10:00",
+     "13:00"
+    ],
     "2026-12-19": [
      "10:00",
      "13:00",
@@ -55093,9 +55130,9 @@
      "13:00"
     ]
    },
-   "sched_src": "https://fareharbor.com/embeds/book/thestourbridgeline/items/208833/calendar/",
-   "sched_checked": "2026-12-03",
-   "departures": 11,
+   "sched_src": "https://fareharbor.com/embeds/book/thestourbridgeline/items/calendar/",
+   "sched_checked": "2026-12-08",
+   "departures": 16,
    "story": {
     "lede": "The Stourbridge Line's Santa Christmas Tree Express is a two-hour round trip with a stop in the middle: a heated vintage train from Honesdale to a private Christmas venue, about an hour there to see Santa and friends with free hot chocolate, then the ride back. You can also buy a real Christmas tree at the venue and watch the crew load it onto the train for you.",
     "sections": [
@@ -55157,7 +55194,27 @@
     "checked": "2026-12-02",
     "lightframe": true
    },
-   "notes": []
+   "notes": [],
+   "tiers": [
+    [
+     "Adult",
+     40.0,
+     ""
+    ],
+    [
+     "Child",
+     35.0,
+     ""
+    ],
+    [
+     "Infant",
+     0.0,
+     "free"
+    ]
+   ],
+   "status_note": "Fares read from the Stourbridge Line's FareHarbor listings (Honesdale and Hawley); the Hawley trains board at Hawley Station, 4 Columbus Ave, Hawley.",
+   "status_source": "https://fareharbor.com/embeds/book/thestourbridgeline/items/209087/calendar/",
+   "status_checked": "2026-12-08"
   },
   {
    "about": [
