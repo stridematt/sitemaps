@@ -352,10 +352,27 @@ export const MUSEUM_XMAS = {
     why: "'cordele ga train ride' (19) and 'sam shortline' lead." },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
     rides: ["ny-corinth"],
-    titles: ["Candy Cane Express Saratoga {year}: Corinth Santa Train", "Candy Cane Express {year}: Saratoga Corinth & Hudson"],
-    h1: "Saratoga Corinth & Hudson Railway: Candy Cane Express ({year})",
-    lead: "The Candy Cane Express: a 60-minute Santa train from Corinth through the Southern Adirondacks, with cookies, hot chocolate and candy canes.",
-    why: "915 impressions: 'candy cane express' (431), 'candy cane express saratoga' (163) and 'candy cane express corinth' (65) lead." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: most of this page's impressions were the Christmas train's own name ('candy cane
+    // express' 610 at 8.7, 'candy cane express saratoga' 249 at 9.6, 'candy cane express corinth' 97 at 11.1), every one
+    // far under its CTR line (0 to 0.2% where 1.5 to 3% is usual), while the ride page ranks higher for the same searches
+    // (4.5 to 6) and owns them. The old title led with "Candy Cane Express" and only competed with it. The one query on
+    // its line is the railroad's own: 'saratoga corinth & hudson railway prices' (39 at 5.2, 7.7% against 7%). So the
+    // title and H1 lead with the railroad's name, its prices and tickets, and the opener links the Candy Cane Express to
+    // its ride page by name.
+    titles: ["Saratoga Corinth & Hudson Railway Prices and Tickets {year}", "Saratoga Corinth & Hudson Railway Tickets {year}: Schedule"],
+    h1: "Saratoga Corinth & Hudson Railway Tickets, Prices and Schedule: Christmas, Scenic and Fall Trains ({year})",
+    desc: "Saratoga Corinth & Hudson Railway tickets and prices for {year}: every Christmas, scenic and fall train from Corinth, NY, with dates, cars and live prices.",
+    lead: "Saratoga Corinth & Hudson Railway tickets from Corinth: the Candy Cane Express with Santa in December, and scenic, fall and pumpkin trains the rest of the year.",
+    // facts: North Creek Depot Museum, About (the station on the State and National Registers; Roosevelt learned there on
+    // September 14, 1901 of McKinley's death and his own succession; Dr. Thomas C. Durant, vice president of the Union
+    // Pacific, built the Adirondack line from Saratoga to North Creek, 1866 to 1871; North Creek its northern end until
+    // the 1944 Tahawus extension; his "Night Ride to the Presidency"; the D&H's 1930s ski trains); corinthtrain.com
+    // About Us (the 1864 date, Durant, the family's rides from 2022 with friends and family rehabilitating the line).
+    // North Creek was the end of the track in 1901, so the train Roosevelt left on ran south over the Corinth section
+    histLine: "The line Theodore Roosevelt rode out of the mountains in 1901 to become President, and the family that brought it back",
+    hook: "On September 14, 1901, at the end of a night ride through the mountains, Vice President Theodore Roosevelt reached the station at the far end of this line, in North Creek, and learned there that President McKinley had died and that he was President. The track he left on runs south through Corinth. Dr. Thomas Durant of the Union Pacific had pushed it up from Saratoga Springs by 1871, and the Delaware & Hudson later ran ski trains on it. After years with no trains, a family rebuilt the southern end with friends and relatives and began rides in 2022, and today your family rides it behind historic Alco diesels into the Southern Adirondacks.",
+    why: "Dec 9 2026, Search Console 90 days: 'candy cane express' (610 impressions, position 8.7, CTR 0.16%, line 3%), 'candy cane express saratoga' (249, 9.6, 0%, line 3%), 'candy cane express corinth' (97, 11.1, 0%, line 1.5%), 'corinth christmas train' (72, 8.6, 0%), 'candy cane express train' (55, 8.9, 0%), 'the candy cane express' (54, 9.1, 0%), 'christmas train saratoga springs ny' (44, 8.5, 0%), 'saratoga christmas train' (43, 9.6, 0%), 'corinth holiday train' (31, 10, 0%), 'candy cane express corinth ny' (30, 9.1, 0%), 'candy cane express train ride' (30, 7.9, 0%), 'saratoga corinth & hudson railway photos' (27, 10.1, 0%, line 3%), 'corinth candy cane express' (24, 8.0, 0%): all under their lines, and the ride page ranks 4.5 to 6 for the Candy Cane names. On the line: 'saratoga corinth & hudson railway prices' (39, 5.2, 7.7%, line 7%). Smaller railroad searches: 'saratoga corinth & hudson railway' (15, 21.9), 'saratoga corinth & hudson railway roster' (10, 7), '9 railroad place corinth ny' (17, 11.5), 'corinth train ride' (15, 7.6). Last 28 days: museum 13 clicks from 2,026 impressions (position 11.1); Candy Cane Express ride page 15 from 1,692 (6.0). Old title 'Candy Cane Express Saratoga {year}: Corinth Santa Train'. Recheck 'saratoga corinth & hudson railway prices' and the railroad's name 28 days after this ships." },
   "/museums/sky-railway-santa-fe-new-mexico": {
     rides: ["nm-lamy"],
     titles: ["Pablo's Holiday Express {year}: Santa Fe Christmas Train", "Sky Railway {year}: Pablo's Holiday Express"],
