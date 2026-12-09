@@ -25,6 +25,8 @@ export default {
       ["/virginia-events/northern-virginia/best-christmas-activities", "Christmas events in Northern Virginia", "Our Northern Virginia guide"],
       ["/virginia-events/hampton-roads/best-christmas-activities", "Christmas events in Hampton Roads", "Our Hampton Roads guide"],
       ["/virginia-events/roanoke-blue-ridge/best-christmas-activities", "Christmas events around Roanoke", "Roanoke and the Blue Ridge"],
+      ["/virginia-events/norfolk/best-christmas-activities", "Christmas events in Norfolk", "Our Norfolk guide"],
+      ["/virginia-events/virginia-beach/best-christmas-activities", "Christmas events in Virginia Beach", "Our Virginia Beach guide"],
       ["/blog/christmas-train-ride-virginia", "Christmas train rides in Virginia", "Santa trains and holiday rides across the state"],
       ["/museums/train-museums-virginia", "Train museums in Virginia", "Train museums around the state, good for a cold day"],
       ["/christmas-eve-services/richmond-va", "Christmas Eve services in Richmond", "Times and denominations side by side"],

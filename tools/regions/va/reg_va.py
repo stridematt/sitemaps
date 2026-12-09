@@ -88,6 +88,7 @@ CALM = [('Made for sensory needs', [('sensory-santa-richmond-va', 'Sunday, Decem
                              ('santa-visits-the-library-ashland-va', 'Saturday, December 12, 11 am to noon.')])]
 NEAR = [('/virginia-events/richmond/best-christmas-activities', 'Richmond'), ('/virginia-events/northern-virginia/best-christmas-activities', 'Northern Virginia'),
         ('/virginia-events/hampton-roads/best-christmas-activities', 'Hampton Roads'), ('/virginia-events/roanoke-blue-ridge/best-christmas-activities', 'Roanoke and the Blue Ridge'),
+        ('/virginia-events/norfolk/best-christmas-activities', 'Norfolk'), ('/virginia-events/virginia-beach/best-christmas-activities', 'Virginia Beach'),
         ('/christmas-events/washington-dc', 'Washington, DC')]
 HIST = dict(h='The story of Christmas in Virginia',
             lede='Some of America&rsquo;s oldest Christmas stories are Virginian. George Washington paid 18 shillings in 1787 to have a camel brought to Mount Vernon for the holidays, and Williamsburg marked its biggest occasions with illuminations, gunfire and fireworks over the colonial capital.',
