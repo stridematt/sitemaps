@@ -262,10 +262,24 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page: 'north pole express lebanon ohio' (124 impressions, position 13.8, 0% CTR; the ride page has it at 7.9), 'lebanon train ride' (95, 8.1, 1.05% against a 3% line), 'lebanon train' (72, 9.3, 0% against 3%), 'the north pole express lebanon ohio' (33, 9.9, 0%), 'lebanon mason monroe railroad' (30, 37.3), 'christmas train lebanon ohio' (27, 16.7), 'lebanon train ride schedule' (27, 7.3, 0% against 5%), 'polar express lebanon ohio' (22, 14.4, 4.5%, over its 1.5% line), 'lm&m railroad' (22, 38.6), 'lebanon mason monroe railroad tickets' (21, 9.5, 0% against 3%), 'lebanon ohio christmas train' (20, 15.3, 0%). Last 28 days: this page 15 clicks from 1,752 impressions at 15.9; the North Pole Express page 46 from 3,302 at 7.3. Before: title 'North Pole Express Lebanon Ohio 2026: LM&M Railroad'. Recheck 'lebanon train ride', 'lebanon train' and the tickets search on January 6, 2027." },
   "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania": {
     rides: ["pa-muddycreekforks"],
-    titles: ["Ma & Pa Railroad {year}: Christmas City Express", "Muddy Creek Forks Christmas Train {year}"],
-    h1: "Ma & Pa Railroad Heritage Village: Christmas City Express ({year})",
+    // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). The page shows for the railroad's and the village's names and nobody picks it, so the title leads with the
+    // name as searched ("ma and pa railroad heritage village") and the place ("muddy creek forks"). The ride page owns
+    // the Christmas train's own name, so "Christmas City Express" is not in the title, H1 or description.
+    titles: ["Ma & Pa Railroad Heritage Village: Muddy Creek Forks {year}", "Ma & Pa Railroad {year}: Muddy Creek Forks Train Rides"],
+    h1: "Ma & Pa Railroad Heritage Village Tickets and Schedule: Motorcar, Christmas and Pumpkin Trains ({year})",
+    desc: "Ma & Pa Railroad Heritage Village at Muddy Creek Forks, PA, for {year}: every motorcar, Christmas and pumpkin train with dates, fares, live prices and history.",
     lead: "The Christmas City Express at Muddy Creek Forks: a Christmas story, a motorcar ride and a visit with Santa, with hot chocolate and cookies.",
-    why: "'ma and pa railroad' (33) and 'muddy creek train rides' lead." },
+    // facts: the society's history sheet, maandparailroad.com/homeschool/historypromo.pdf (the narrow gauge Peach Bottom
+    // Railway reached Muddy Creek Forks in December 1874; Alexander M. Grove bought 160 acres in 1888 and built the roller
+    // mill, the store that sold everything "from food and fabric to dynamite and farm equipment", the grain elevator and
+    // the York Eastern Telephone Company; the Baltimore City Dairy milk house; standard gauge and the Ma & Pa in 1901; the
+    // Historic District listing) and the National Register nomination for the Ma & Pa's Muddy Creek Bridge (reference
+    // 95000540: Peach Bottom Railway founded 1858; the Maryland and Pennsylvania Railroad formed February 1901; freight
+    // declined after World War II and the York County section was abandoned in the 1970s). Read December 9, 2026.
+    histLine: "How a narrow gauge railroad turned a mill hamlet into a village of store, mill and telephone company",
+    hook: "In December 1874 the narrow gauge Peach Bottom Railway reached Muddy Creek Forks, and a farm hamlet that could barely get its grain to market was suddenly a short ride from York. In 1888 Alexander M. Grove bought 160 acres here and rebuilt it around the track: a roller mill and grain elevator, a four-floor store that sold everything from fabric to dynamite, and later his own telephone company. The line became the Maryland & Pennsylvania in 1901, the Ma & Pa that wound from York to Baltimore. Freight faded after World War II and the track through southern York County was abandoned in the 1970s, but the village stayed, and today volunteers run motorcars on the original main line past the store and the mill.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'ma and pa railroad' 72 impressions at 11.6, 0% (line 1.5%); 'ma and pa railroad heritage village' 28 at 5.2, 0% (line 7%); 'muddy creek forks' 25 at 11.4, 0% (line 1.5%); 'ma & pa railroad heritage village' 24 at 5.9, 0% (line 7%); 'muddy creek forks pa' 22 at 9.3, 0% (line 3%): all under their lines with the old title 'Ma & Pa Railroad {year}: Christmas City Express'. Smaller: 'maandparailroad' 15 at 8.4, 'muddy creek train rides' 12 at 8.9, 'ma & pa railroad' 11 at 13.4, all 0%. Last 28 days: this page 3 clicks from 685 impressions (position 24.3); the Christmas City Express ride page 5 from 97 (11.6). Recheck 'ma and pa railroad' and 'ma and pa railroad heritage village' 28 days after this ships." },
   "/museums/minnesota-transportation-museum-st-paul": {
     rides: ["mn-st-paul"],
     titles: ["Minnesota Transportation Museum {year}: Santa's Train Shop", "Jackson Street Roundhouse {year}: Santa's Train Shop"],
