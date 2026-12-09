@@ -2957,7 +2957,18 @@
    ]
   ],
   "note": "Ticket prices read from the FareHarbor listing on December 7, 2026; prices and caboose ride times checked again on FareHarbor December 9, 2026 (rides every half hour from 10:30 am to 3:30 pm, none at 12:30).",
-  "times": ["10:30", "11:00", "11:30", "12:00", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30"]
+  "times": [
+   "10:30",
+   "11:00",
+   "11:30",
+   "12:00",
+   "13:00",
+   "13:30",
+   "14:00",
+   "14:30",
+   "15:00",
+   "15:30"
+  ]
  },
  "mo-monett": {
   "status": "update",
@@ -3321,8 +3332,8 @@
   "tickets": "Nearly sold out: on December 8 only the 10 am and 1 pm trains on December 9 still had seats left; every train from December 10 to 30 was sold out (checked December 8, 2026)",
   "season": "November 27 to December 30, 2026, up to seven trains a day, no trains December 24 and 25; December 3 trains leave from the Fort Worth Stockyards",
   "about": [
-   "Grapevine calls itself the Christmas Capital of Texas, and its city-owned railroad runs its own trademarked holiday train, Santa’s North Pole Express. It is not a Polar Express ride, which is a good thing if your kids get antsy: the trip is about 45 minutes out and back from the 1888 Cotton Belt depot.",
-   "Seats sell by the bench, two people per bench, so a family of four buys two. On Friday to Sunday nights in December, historic Main Street is closed to cars for the Christmas market, so follow the city’s parking signs and arrive early. On December 3 only, the train starts at the Fort Worth Stockyards."
+   "Grapevine calls itself the Christmas Capital of Texas, and its city-owned railroad runs its own trademarked holiday train, Santa\u2019s North Pole Express. It is not a Polar Express ride, which is a good thing if your kids get antsy: the trip is about 45 minutes out and back from the 1888 Cotton Belt depot.",
+   "Seats sell by the bench, two people per bench, so a family of four buys two. On Friday to Sunday nights in December, historic Main Street is closed to cars for the Christmas market, so follow the city\u2019s parking signs and arrive early. On December 3 only, the train starts at the Fort Worth Stockyards."
   ],
   "note": "Timetable from the railroad's North Pole Express dates page; booking state from the TicketLine calendar on December 8, 2026."
  },
@@ -3713,5 +3724,28 @@
   "lat": 33.09882,
   "lng": -86.75016,
   "geo_src": "station"
+ },
+ "va-staunton": {
+  "status": "update",
+  "few_left": true,
+  "tickets": "Nearly full: on December 9 the FareHarbor calendar still offered seats only on December 15 at 12:45 and 6:30 pm and December 23 at 6:30 pm; full trains take a waitlist (checked December 9, 2026)",
+  "season": "Tuesdays to Sundays, November 28 to December 23, 2026: 11:00 am, 12:45, 3:00, 4:45 and 6:30 pm Tuesday to Friday; 10:00 am, 11:45, 2:00, 3:45, 5:30 and 7:00 pm on weekends",
+  "price": "Coach $50, Upper Dome $60 and Table seating $65 per person, plus Virginia sales tax and fees; 2 and under free on a lap",
+  "price_low": 50.0,
+  "price_high": 65.0,
+  "note": "Every other remaining Staunton Santa Express train is sold out or past its 48-hour booking cutoff on the FareHarbor calendar; the Holiday Spirits ride for adults 21 and up is a separate FareHarbor item.",
+  "source": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/",
+  "checked": "2026-12-09"
+ },
+ "va-louisa": {
+  "status": "soldout",
+  "tickets": "Sold out: every remaining 2026 Santa Express table in Louisa is sold out on the FareHarbor calendar; full trains take a waitlist (checked December 9, 2026)",
+  "season": "Tuesdays to Sundays, November 28 to December 23, 2026",
+  "price": "$65 per person at reserved tables, plus Virginia sales tax and fees; 2 and under free on a lap",
+  "price_low": 65.0,
+  "price_high": 65.0,
+  "note": "Louisa sells only Table seating for the Santa Express; coach and Upper Dome seats are Staunton only.",
+  "source": "https://fareharbor.com/embeds/book/buckinghambranch/items/643103/calendar/",
+  "checked": "2026-12-09"
  }
 }

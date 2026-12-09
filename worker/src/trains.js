@@ -2352,6 +2352,30 @@ var TR_MPX_CSS = `<style id="rtt-mpx-css">
 // every photo is credited on the page and in the structured data. Only real museum photos, no stock pictures.
 var TR_MPHOTO_PATH = "/rtt/img/museum/";
 var MUSEUM_HERO = {
+  // Dec 9 2026 (batch 8, museum agent C; Matt: a Christmas photo first): Santa waving from the steps of Buckingham
+  // Branch locomotive 16 beside the Santa Express coaches in falling snow, the railroad's own Santa Express photo on
+  // virginiascenicrailway.com (2560 x 1707). The FareHarbor Santa Express images are title cards with lettering, so
+  // they are not used. The 21:9 band at 50% 58% keeps Santa whole, the engine's side and the coaches (checked Dec 9).
+  // The page had no photo header before. Santa with a family in pajamas, the lit Santa train, and two of the
+  // railway's summer photos (its Alleghany Special and Piedmont Explorer listings on FareHarbor) follow.
+  "/museums/buckingham-branch-railroad-dillwyn-virginia": {
+    variant: "band",
+    credit: { name: "Virginia Scenic Railway", url: "https://www.virginiascenicrailway.com/" },
+    photos: [
+      { key: "bbr-santa-16-snow", w: 2560, h: 1707, src: "https://www.virginiascenicrailway.com/wp-content/uploads/2024/10/SantaTrainWinterized-scaled.jpg",
+        alt: "Santa in his red suit waving from the steps of locomotive 16 beside the silver Santa Express coaches as snow falls", cap: "Santa boards the Santa Express" },
+    ],
+    more: [
+      { key: "bbr-santa-family", w: 1000, h: 750, src: "https://www.virginiascenicrailway.com/wp-content/uploads/2023/10/santa1.jpg",
+        alt: "Santa seated in a decorated railcar beside a fireplace and a Christmas tree with a mother and four children in matching pajamas", cap: "A visit from Santa on board" },
+      { key: "bbr-santa-lights", w: 1024, h: 686, src: "https://www.virginiascenicrailway.com/wp-content/uploads/2024/10/BBRSantaTrain22-64.jpg",
+        alt: "The Santa Express at night, its locomotive outlined in red candy cane lights and its coaches trimmed in green", cap: "The Santa Express lit for the season" },
+      { key: "bbr-alleghany-15", w: 1440, h: 960, src: "https://cdn.filestackcontent.com/kJjIIHgLQqy4hoYxkE58",
+        alt: "Red and yellow striped locomotive 15 leading a train on a curve with green wooded hills behind it", cap: "Locomotive 15 on a Virginia Scenic Railway train" },
+      { key: "bbr-piedmont-18", w: 1280, h: 884, src: "https://cdn.filestackcontent.com/yGky8XlxR6aDdOyXJRNx",
+        alt: "Locomotive 18 pulling silver passenger coaches past tall green trees under a blue summer sky", cap: "Locomotive 18 with the silver coaches" },
+    ],
+  },
   // Dec 9 2026 (museum agent C): Santa with his lantern beside steam engine No. 16 and the green coaches, from the
   // Christmas in Coal Country FareHarbor listing; the 21:9 crop at 50% 58% keeps Santa whole and the engine's face.
   // Santa waving the train on at dusk and the M-1 motorcar, 100 years old this December, follow
