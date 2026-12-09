@@ -63,7 +63,7 @@ sold out).
 | Split | done Dec 9 |
 | Every live event as a card (import, recheck) | done Dec 9 (`events_import.json`, `recheck.json`) |
 | Build, SEO table, gate | done Dec 9; gate 10 of 11 (phone check runs on the live pages after publishing) |
-| PR, SQL, publish, live check | PR open; SQL, publish and live check after Matt merges |
+| PR, SQL, publish, live check | PR #969 open; SQL, publish and live check after Matt merges |
 
 ## Files
 
