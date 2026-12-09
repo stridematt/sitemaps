@@ -106,7 +106,9 @@
   function base() {
     return { popup_name: 'christmas_weekly_alerts', popup_copy: CFG.copy, popup_variant: 'peek', popup_device: phone() ? 'mobile' : 'desktop', popup_lang: 'en',
       session_page: pageNum, popup_trigger: S.trigger, page_type: PG ? 'city' : /^\/christmas-events/.test(path) ? 'christmas_events' : 'other',
-      page_city: PG ? PG.city : '(none)', city_source: C.src, has_local: local() && !!(GEO.ev && GEO.ev.n), scroll_pct: S.maxScroll,
+      page_city: PG ? PG.city : '(none)', city_source: C.src,
+      // the property's existing custom dimensions (GA4 557888753): Popup engagement type, Lead source
+      engagement_type: S.trigger || '(none)', lead_source: 'site-wide christmas pop-up', has_local: local() && !!(GEO.ev && GEO.ev.n), scroll_pct: S.maxScroll,
       time_on_page_s: Math.round((Date.now() - S.t0) / 1000), popup_view_number: +LS.get(K.views) || 0 };
   }
   function track(name, extra, ga) {
@@ -447,7 +449,7 @@
     [].forEach.call(root.querySelectorAll('[data-rxp-go]'), function (a) {
       a.addEventListener('click', function () {
         var dest = a.getAttribute('data-rxp-go');
-        track('link', { destination: dest, after_signup: subscribed, time_in_popup_ms: Date.now() - S.openedAt }, 'popup_link_click');
+        track('link', { destination: dest, placement: 'popup_' + dest, link_url: a.href, after_signup: subscribed, time_in_popup_ms: Date.now() - S.openedAt }, 'popup_link_click');
         // they found something: no bar on the next pages of this visit
         if (!subscribed) SS.set('rxp10', 'gone');
         if (a.target === '_blank') collapse('link_' + dest);
@@ -471,6 +473,11 @@
     });
     form.addEventListener('submit', submit);
   }
+  // the "lose the ads" offer after a sign-up carries "Get the book on Amazon" (afBook in src/popup/index.js)
+  D.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('#rtt-af-ask .gb'); if (!a) return;
+    track('book_gift', { placement: 'adfree_offer', store: 'amazon', link_url: a.href }, 'adfree_offer_book_click');
+  });
   /* ---------- share my location ---------- */
   // The browser asks the visitor; the point goes to the Worker, which answers with the closest city in the events
   // directory and what is on around it (rounded to about 1 km, kept nowhere). A "no" opens the city box instead.
@@ -540,7 +547,12 @@
     add('email', email); add('city', city);
     fill('lang', 'en'); fill('locale', H.getAttribute('lang') || 'en-US'); fill('country', cc); fill('state', st);
     fill('page', location.pathname); fill('page_url', location.origin + location.pathname); fill('page_title', D.title);
-    if (PG) { fill('page_city', PG.city); fill('page_region', PG.st); add('city_matches_page', fold(city) === fold(PG.city) ? 'yes' : 'no'); }
+    var slug = (path.match(/^\/christmas-events\/([a-z0-9-]+)$/) || [])[1] || '';
+    if (slug) add('page_slug', slug);   // what the research agent uses to find the page to update (as v8)
+    if (PG) { fill('page_city', PG.city); fill('page_region', PG.st); add('city_matches_page', fold(city) === fold(PG.city) ? 'yes' : 'no'); add('city_edited', fold(city) === fold(PG.city) ? 'no' : 'yes'); }
+    if (PG && (!b.get('page_type') || b.get('page_type') === 'other')) add('page_type', 'city');
+    add('popup_page_type', path === '/christmas-eve-tracker' ? 'christmas_eve_express' : PG ? 'christmas_events_city' : /^\/christmas-events/.test(path) ? 'christmas_events_hub' : 'other');
+    add('city_prefilled', C.src === 'none' ? 'no' : C.src === 'typed' ? 'edited' : 'yes');
     add('list', 'christmas-weekly-event-alerts'); add('subscribe', 'christmas-weekly-alerts'); add('source', 'site-wide christmas pop-up');
     add('popup_trigger', S.trigger); add('popup_variant', 'peek'); add('popup_copy', CFG.copy); add('popup_locale', 'en');
     add('city_source', C.src); if (GEO && GEO.exact) add('location_shared', 'yes'); if (GEO) { add('geo_city', GEO.where); add('geo_region', GEO.st); add('geo_country', GEO.cc); }

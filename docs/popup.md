@@ -43,7 +43,7 @@ From Dec 23 the form is gone and the bar is a Merry Christmas with the links; fr
 | Where the visitor is | `/rtt/popup/near.json`: Cloudflare's `request.cf` (city, region, country), the hub's `near.json` (events, trains; U.S.), the Christmas Live cities. One answer per visitor, private, 10 minutes. Nothing is stored |
 | Photos | R2 bucket `rally-event-images`, key `popup/<name>`, served at `/rtt/popup/img/<name>`. A photo missing from R2 is copied there from `worker/assets/popup/` in this repo the first time it is asked for |
 | Leads | The same Zapier hook and columns as v8, plus `city_source` (page, saved, ip, typed) and `geo_city`, `geo_region`, `geo_country`. `popup_copy` is `v10_family` |
-| Analytics | GA4 `popup_peek_view`, `popup_open`, `popup_collapse`, `popup_dismiss`, `popup_story_open`, `popup_engage`, `popup_link_click` (destination), `generate_popup_lead`; Meta `PopupView` and `Lead`; TikTok `SubmitForm` |
+| Analytics | GA4 property 557888753 (`G-XZGK9M350Q`), every event also in the dataLayer as `rxp_<name>` for GTM: `popup_peek_view`, `popup_open`, `popup_collapse`, `popup_dismiss`, `popup_story_open`, `popup_engage`, `popup_error`, `popup_city_change`, `popup_locate_ask`, `popup_locate` (result), `popup_link_click` (destination, placement, link_url), `popup_stay`, `adfree_offer_book_click`, and the key event `generate_popup_lead` (first lead per browser; later ones `popup_repeat_lead`); Meta `PopupView` and `Lead`; TikTok `SubmitForm`. Parameters use the property's existing custom dimensions where one fits (`engagement_type` = trigger, `lead_source`, `page_type`, `method`, `engaged`, `result`, `placement`, `store`), so only `popup_copy` and `city_source` need registering as new event-scoped dimensions |
 
 ## The old pop-up
 
