@@ -4088,7 +4088,7 @@ function wkPlus(o) {
   if (ord.length > 1 && tot) {
     const lead = ord[0], rest = ord.slice(1).map((a) => `${a === "The Bronx" ? "the Bronx" : /^Beyond /.test(a) ? a.replace(/^Beyond /, "outside ") : a} ${cnt.get(a)}`);
     top += `<section class="rtt-wk__sec rtt-wk__area" id="by-${C.unit}" aria-labelledby="wk-area"><h2 class="rtt-wk__h2" id="wk-area">${CT} this weekend, ${C.unit} by ${C.unit}</h2>`
-      + `<p class="rtt-wk__p">${cnt.get(lead)} of the ${tot} Christmas events on ${dd} are in ${lead}${rest.length ? `; ${join(rest)}` : ""}. ${V("area", [`Tap your ${C.unit} and the ${CT} lists below show only what's close to you.`, `Pick a ${C.unit} of ${CT} and every list on this page narrows to it.`, `Choose the part of ${CT} you'll be in and the lists below follow.`, `One tap on a ${C.unit} keeps the page to what's near you in ${CT}.`])}</p>`
+      + `<p class="rtt-wk__p">${cnt.get(lead)} of the ${tot} Christmas events on ${dd} are in ${lead}${rest.length ? `; ${join(rest)}` : ""}. ${V("area", [`Tap your ${C.unit} and the ${CT} lists below show only what's close to you.`, `Pick ${/^[aeiou]/i.test(C.unit) ? "an" : "a"} ${C.unit} of ${CT} and every list on this page narrows to it.`, `Choose the part of ${CT} you'll be in and the lists below follow.`, `One tap on ${/^[aeiou]/i.test(C.unit) ? "an" : "a"} ${C.unit} keeps the page to what's near you in ${CT}.`])}</p>`
       + `<div class="rtt-wk__areas" role="group" aria-label="Show one ${C.unit}"><button type="button" data-wk-area="" aria-pressed="true">All ${C.unit === "borough" ? "boroughs" : ""}</button>`
       + ord.map((a) => `<button type="button" data-wk-area="${wkAreaSlug(a)}" aria-pressed="false">${mdEsc(a)} <span>${cnt.get(a)}</span></button>`).join("") + `</div><p class="rtt-wk__shown" id="rtt-wk-shown" role="status" aria-live="polite"></p></section>`;
   }
@@ -4406,6 +4406,9 @@ function mdWeekendPage(html, base, sv, wx, xd) { return mdWithLang(mdLangOf(html
 function mdWeekendPage0(html, base, sv, wx, xd) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   const A = mdAgendaData(html, day, nm); if (!A) return null;
+  // Dec 9 2026 (Matt: "it should not read like a machine wrote it"): a region page talks about its place the way people
+  // say it ("Roanoke"), not by its full region name in every sentence; the heading and titles keep inName
+  { const S0 = WK_CITY[base]; if (S0 && S0.say) A.city = S0.say; }
   const P = A.P, find = mdEvIndex(html), canon = mdCanon(html) || SITE_ORIGIN + base, nbw = wkNewBase(base), url = nbw ? SITE_ORIGIN + nbw + MD_WK : (MOVES.to.has(base) ? SITE_ORIGIN + base : canon) + MD_WK, cityT = mdText(A.city);
   const stamp = `${day}T${String(Math.floor(nm / 60)).padStart(2, "0")}:${String(nm % 60).padStart(2, "0")}${L ? L.off : ""}`;
   const short = (((html.match(/<title>([^<]*?) Christmas Events/) || [])[1]) || cityT).trim();
@@ -4442,7 +4445,7 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
   // line, and its rows drop the event descriptions the guide already shows
   const GL = WP ? (() => { const k = (WP.slugs || []).length, nW = new Set([...A.wAll.keys(), ...(WP.wkDays[0] === day ? [...A.ids0] : [])]).size;
     const wdd = WP.wkDays.map((d) => mdLongNoYear(d)).join(" and ");
-    return `The weekend at a glance: ${wdd} ${WP.wkDays.length > 1 ? "have" : "has"} ${nW} Christmas event${nW === 1 ? "" : "s"}${A.wFree ? `, ${A.wFree} free` : ""}${k > 1 ? `, spread across ${k} parts of the city` : ""}.${WP.wkDays[0] !== day && A.ids0.size ? ` ${P.tomorrow ? "Tomorrow" : "Today"}, ${mdLongNoYear(P.d0)}, has ${A.ids0.size}${A.free0 ? `, ${A.free0} free` : ""}.` : ""}`; })() : "";
+    return `The weekend at a glance: ${wdd} ${WP.wkDays.length > 1 ? "have" : "has"} ${nW} Christmas event${nW === 1 ? "" : "s"}${A.wFree ? `, ${A.wFree} free` : ""}${k > 1 ? `, spread across ${k} parts of the ${(WK_CITY[base] || {}).placeWord || "city"}` : ""}.${WP.wkDays[0] !== day && A.ids0.size ? ` ${P.tomorrow ? "Tomorrow" : "Today"}, ${mdLongNoYear(P.d0)}, has ${A.ids0.size}${A.free0 ? `, ${A.free0} free` : ""}.` : ""}`; })() : "";
   if (WP) body = body.replace(/<span class="rtt-wk__ds">[^<]*<\/span>/g, "");
   // quick answers, written from the same lists
   const names = (xs, k) => [...new Map(xs.map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, k);
@@ -4515,7 +4518,8 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
   // structured data: the page, its breadcrumb and the two lists with their dated Events
   const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n0 = find(x.c, d, x.st), n = WP ? wkSlim(n0) : n0; out.push(n ? { "@type": "ListItem", position: out.length + 1, ...(WP ? { _c: x.c } : {}), item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), ...(WP ? {} : { subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: F(`Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})`, `Noël ${aC} : que faire avec les enfants, en famille et en amoureux (${day.slice(0, 4)})`, `Weihnachten ${frA(A.city)} mit Kindern, als Familie und zu zweit (${day.slice(0, 4)})`, `Kerst ${frA(A.city)} met kinderen, met het gezin en met z’n tweeën (${day.slice(0, 4)})`, `Natale ${frA(A.city)} con i bambini, in famiglia e in coppia (${day.slice(0, 4)})`, `Navidad ${frA(A.city)} con niños, en familia y en pareja (${day.slice(0, 4)})`, `Natal ${frA(A.city)} com crianças, em família e a dois (${day.slice(0, 4)})`) }, { "@id": url }] }) } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
   let L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
-  if (WP) { const eo = { city: mdText(A.city), areaOf: WP.areaOf }; L0 = wkLdEnrich(L0, day, eo); LW = wkLdEnrich(LW, day, eo); }
+  if (WP) { const eo = { city: (WK_CITY[base] && WK_CITY[base].say && WK_CITY[base].city) || mdText(A.city), areaOf: WP.areaOf };   // Dec 9 2026: structured data keeps the full region name (Lynchburg is not in "Roanoke")
+  L0 = wkLdEnrich(L0, day, eo); LW = wkLdEnrich(LW, day, eo); }
   const wkImg = mdWkImg(base);
   const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: GL || mdText(A.sum), more, img: wkImg });
   if (WCR && WCR.length > 2) { const bc = g.find((n) => n && n["@type"] === "BreadcrumbList"); if (bc) bc.itemListElement = [...WCR.slice(0, -1), { name: cityT, item: canon }, { name: "This weekend", item: url }].map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })); }
