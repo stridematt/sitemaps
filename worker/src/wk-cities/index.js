@@ -68,6 +68,7 @@ import northernVirginiaVa from "./northern-virginia-va.js";
 import hamptonRoadsVa from "./hampton-roads-va.js";
 import virginiaVa from "./virginia-va.js";
 import northAlabamaAl from "./north-alabama-al.js";
+import gulfCoastAl from "./gulf-coast-al.js";
 import riversideCa from "./riverside-ca.js";
 import sacramentoCa from "./sacramento-ca.js";
 import saintPaulMn from "./saint-paul-mn.js";
@@ -193,4 +194,5 @@ export const WK_CITIES = [
   hamptonRoadsVa,
   virginiaVa,
   northAlabamaAl,
+  gulfCoastAl,
 ];

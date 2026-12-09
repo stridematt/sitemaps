@@ -70,7 +70,7 @@ Since Hampton Roads (Dec 9) an edition keeps its earlier start date. A region wh
 - When a date fix replaces an occurrence row, say so in the SQL comment (`blue-ridge-illuminights.sql`).
 
 New event numbers for Virginia regions start at `RTT-0099001`; Roanoke used 99001 to 99019 and Northern Virginia 99020 to
-99027, so the next region starts at `RTT-0099028`. After the Virginia state flagship (RTT-0099028 to RTT-0099030) the next free number is `RTT-0099031`. North Alabama used RTT-0099031; next free `RTT-0099032`.
+99027, so the next region starts at `RTT-0099028`. After the Virginia state flagship (RTT-0099028 to RTT-0099030) the next free number is `RTT-0099031`. North Alabama used RTT-0099031; Mobile and the Gulf Coast used RTT-0099032 and RTT-0099033; next free `RTT-0099034`.
 
 ## 2. The guide page (build_region.py)
 

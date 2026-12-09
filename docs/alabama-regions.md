@@ -18,12 +18,12 @@ Built the way docs/state-build-guide.md describes Virginia.
 | Region scripts made state-aware (Virginia output byte-identical) | done, PR #899 |
 | North Alabama guide, weekend page, 1 new event page, SQL | done, PR #899 merged, SQL run, published |
 | North Alabama released for indexing (guide and weekend page; the event page stays held) | this PR |
-| Mobile and the Gulf Coast guide | researching (notes `tools/regions/al/gc-notes.md`) |
+| Mobile and the Gulf Coast guide | built Dec 9: 20 events, 2 new event pages, SQL ready; PR open, held for review (`docs/weekend-cities/gulf-coast-al.md`) |
 | Alabama state guide `/alabama-events/best-christmas-activities` | not started |
 | Suburbs into Birmingham and Montgomery, AL redirects and breadcrumbs (merge) | not started, after every guide is released |
 
 Live: https://www.rallytakesthetrain.com/alabama-events/north-alabama/best-christmas-activities and its `/this-weekend`.
-Next free event number: RTT-0099032.
+Next free event number: RTT-0099034 (Gulf Coast used RTT-0099032 and RTT-0099033).
 
 ### Mobile and the Gulf Coast: where the research is
 
@@ -37,7 +37,7 @@ New pages proposed (big events missing from the site): Christmas at OWA in Foley
 Dec 18 to 23, breakfast with Santa Dec 19 to 23; Foley has no other upcoming events) and the Coastal Christmas Walk at
 Coastal Church in Daphne (Nights in Lights walk-through, Dec 11 to 13 and 18 to 23, 6 to 9 pm, Santa every night).
 
-Still to check: the Mobile library programs, LoDa ArtWalk, the Semmes parade, the Admiral Hotel breakfast, the
-Gingerbread Brunch, Saraland's Mistletoe Market, Citronelle's Christmas on the Farm, the Fairhope gingerbread class and
-the Eastern Shore giveaway; Search Console for the area; coordinates; then `ev_gc.py`, `reg_gc.py` and the same steps as
-North Alabama (state-build-guide.md, "Another state").
+All checks done Dec 9 (rest of the notes in `tools/regions/al/gc-notes.md`); built from `ev_gc.py` and `reg_gc.py`. Found but not
+added (not big flagship events; Matt's call): the 58th Saraland Christmas Parade (Dec 12, noon to 2 pm, Saraland Area
+Chamber, ~66 impressions a month for "saraland christmas parade 2026"), Grinchmas at the Exploreum (Dec 12) and its Noon Year
+(Dec 31).
