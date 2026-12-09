@@ -1,0 +1,215 @@
+{
+ "slug": "purcellville-holiday-market-and-lego-train-display-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Purcellville Holiday Market and LEGO Train Display",
+  "start_date": "2026-12-12",
+  "end_date": "2026-12-12",
+  "start_time": "12:00",
+  "end_time": "18:00",
+  "timezone": "America/New_York",
+  "website": "https://www.purcellvilleva.gov/",
+  "ticket_link": "https://www.purcellvilleva.gov/1030/Holidays-in-Purcellville",
+  "venue_name": "Bush Tabernacle",
+  "venue_city": "Purcellville",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Town of Purcellville",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Purcellville Holiday Market and LEGO Train Display",
+  "title": "Purcellville Holiday Market and LEGO Train Display 2026",
+  "description": "Purcellville Holiday Market and LEGO Train Display: Dec 12, Bush Tabernacle, Purcellville, VA. Price not listed.",
+  "where_short": "Bush Tabernacle, Purcellville",
+  "when_long": "Saturday, December 12, 2026, noon to 6 pm",
+  "when_short": "Dec 12",
+  "cost_short": "Price not listed",
+  "ages_short": "All ages",
+  "about": [
+   "On parade day the Bush Tabernacle fills with local artists and crafters, and the Washington, D.C. Metropolitan Area LEGO Train Club sets up its layout."
+  ],
+  "ld_description": "On parade day the Bush Tabernacle fills with local artists and crafters, and the Washington, D.C. Metropolitan Area LEGO Train Club sets up its layout.",
+  "schedule_note": "Dates and times come from Town of Purcellville's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Price not listed"
+   ]
+  ],
+  "price_note": "Prices are set by Town of Purcellville and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Bush Tabernacle",
+    "name": "Bush Tabernacle",
+    "street": "250 S Nursery Ave",
+    "city": "Purcellville",
+    "zip": "20132",
+    "geo": [
+     39.1343,
+     -77.71489
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Walk over after the parade; the trains are the stop that earns you an hour of shopping.",
+  "faq": [
+   [
+    "When is Purcellville Holiday Market and LEGO Train Display in 2026?",
+    "Saturday, December 12, 2026, noon to 6 pm."
+   ],
+   [
+    "Where is Purcellville Holiday Market and LEGO Train Display?",
+    "Bush Tabernacle, 250 S Nursery Ave, Purcellville, VA 20132."
+   ],
+   [
+    "How much does Purcellville Holiday Market and LEGO Train Display cost?",
+    "Price not listed."
+   ],
+   [
+    "What ages is Purcellville Holiday Market and LEGO Train Display for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Purcellville Holiday Market and LEGO Train Display?",
+    "Sign-up: not needed. Details are on Town of Purcellville's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Northern Virginia",
+    "url": "/virginia-events/northern-virginia/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "market trains",
+   "fl": "",
+   "town": "Purcellville"
+  },
+  "hero_sub": "On parade day the Bush Tabernacle fills with local artists and crafters, and the Washington, D.C.",
+  "card": {
+   "tag": "Christmas market",
+   "date_badge": [
+    "Dec",
+    "12",
+    "Sat"
+   ],
+   "when": "Saturday, December 12, 2026, noon to 6 pm",
+   "where": "Bush Tabernacle, Purcellville",
+   "cost": "Price not listed",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Purcellville, VA",
+  "hero_chips": [
+   "Dec 12",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Town of Purcellville.",
+  "card_pills": [
+   "Christmas market"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, December 12, 2026, noon to 6 pm",
+    ""
+   ],
+   [
+    "where",
+    "Bush Tabernacle",
+    "250 S Nursery Ave, Purcellville"
+   ],
+   [
+    "cost",
+    "Price not listed",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Town of Purcellville"
+   ],
+   [
+    "Sign-up",
+    "Not needed"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Town of Purcellville.",
+  "organizer_url": "https://www.purcellvilleva.gov/",
+  "dates_list": [
+   [
+    "Saturday, December 12, 2026",
+    "12 pm to 6 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/purcellville-holiday-parade-va",
+    "tag": "Christmas parade",
+    "name": "Purcellville Holiday Parade",
+    "when": "Dec 12",
+    "where": "Purcellville",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Northern Virginia",
+  "quick": [
+   [
+    "When is Purcellville Holiday Market and LEGO Train Display in 2026?",
+    "Saturday, December 12, 2026, noon to 6 pm."
+   ],
+   [
+    "Where is Purcellville Holiday Market and LEGO Train Display?",
+    "Bush Tabernacle, 250 S Nursery Ave, Purcellville, VA 20132."
+   ],
+   [
+    "How much does Purcellville Holiday Market and LEGO Train Display cost?",
+    "Price not listed."
+   ],
+   [
+    "What ages is Purcellville Holiday Market and LEGO Train Display for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Purcellville Holiday Market and LEGO Train Display?",
+    "Sign-up: not needed. Details are on Town of Purcellville's page, linked on this page."
+   ],
+   [
+    "Who runs Purcellville Holiday Market and LEGO Train Display?",
+    "Purcellville Holiday Market and LEGO Train Display is hosted by Town of Purcellville. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.purcellvilleva.gov/1030/Holidays-in-Purcellville"
+  }
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "slug": "rufus-the-red-nosed-raindog-puppet-show-centreville-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog",
+  "start_date": "2026-12-19",
+  "end_date": "2026-12-19",
+  "start_time": "11:00",
+  "end_time": "11:45",
+  "timezone": "America/New_York",
+  "website": "https://librarycalendar.fairfaxcounty.gov/",
+  "ticket_link": "https://librarycalendar.fairfaxcounty.gov/event/17704112",
+  "venue_name": "Centreville Regional Library",
+  "venue_city": "Centreville",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Fairfax County Public Library",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog",
+  "title": "Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog 2026",
+  "description": "Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog: Dec 19, Centreville Regional Library, Centreville, VA. No fee listed by the library.",
+  "where_short": "Centreville Regional Library, Centreville",
+  "when_long": "Saturday, December 19, 2026, 11 to 11:45 am",
+  "when_short": "Dec 19",
+  "cost_short": "No fee listed by the library",
+  "ages_short": "Families",
+  "about": [
+   "A holiday puppet show from Blue Sky Puppet Theatre: a lost dog with a red nose turns up at Santa’s workshop, is turned away, and in the end everyone learns that different is fine."
+  ],
+  "ld_description": "A holiday puppet show from Blue Sky Puppet Theatre: a lost dog with a red nose turns up at Santa’s workshop, is turned away, and in the end everyone learns that different is fine.",
+  "schedule_note": "Dates and times come from Fairfax County Public Library's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "No fee listed by the library"
+   ]
+  ],
+  "price_note": "Prices are set by Fairfax County Public Library and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Centreville Regional Library",
+    "name": "Centreville Regional Library",
+    "street": "14200 St Germain Dr",
+    "city": "Centreville",
+    "zip": "20121",
+    "geo": [
+     38.83744,
+     -77.44089
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Space is limited and tickets are handed out 30 minutes before the show, so be there by 10:30. Santa is at the same library that afternoon.",
+  "faq": [
+   [
+    "When is Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog in 2026?",
+    "Saturday, December 19, 2026, 11 to 11:45 am."
+   ],
+   [
+    "Where is Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog?",
+    "Centreville Regional Library, 14200 St Germain Dr, Centreville, VA 20121."
+   ],
+   [
+    "How much does Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog cost?",
+    "No fee listed by the library."
+   ],
+   [
+    "What ages is Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog for?",
+    "Families."
+   ],
+   [
+    "Do you need to sign up for Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog?",
+    "Sign-up: required ahead of time. Details are on Fairfax County Public Library's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Northern Virginia",
+    "url": "/virginia-events/northern-virginia/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "show",
+   "fl": "",
+   "town": "Centreville"
+  },
+  "hero_sub": "A holiday puppet show from Blue Sky Puppet Theatre: a lost dog with a red nose turns up at Santa’s workshop, is turned away, and in the end everyone learns that different is fine..",
+  "card": {
+   "tag": "Holiday show",
+   "date_badge": [
+    "Dec",
+    "19",
+    "Sat"
+   ],
+   "when": "Saturday, December 19, 2026, 11 to 11:45 am",
+   "where": "Centreville Regional Library, Centreville",
+   "cost": "No fee listed by the library",
+   "ages": "Families",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Centreville, VA",
+  "hero_chips": [
+   "Dec 19",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Fairfax County Public Library.",
+  "card_pills": [
+   "Holiday show"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, December 19, 2026, 11 to 11:45 am",
+    ""
+   ],
+   [
+    "where",
+    "Centreville Regional Library",
+    "14200 St Germain Dr, Centreville"
+   ],
+   [
+    "cost",
+    "No fee listed by the library",
+    ""
+   ],
+   [
+    "ages",
+    "Families",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Fairfax County Public Library"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Fairfax County Public Library.",
+  "organizer_url": "https://librarycalendar.fairfaxcounty.gov/",
+  "dates_list": [
+   [
+    "Saturday, December 19, 2026",
+    "11 am to 11:45 am"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/bull-run-festival-of-lights-and-holiday-village-centreville-va",
+    "tag": "Christmas lights",
+    "name": "Bull Run Festival of Lights and Holiday Village",
+    "when": "Dec 9",
+    "where": "Centreville",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/santa-claus-at-centreville-regional-library-va",
+    "tag": "Santa visit",
+    "name": "Santa Claus at Centreville Regional Library",
+    "when": "Dec 19",
+    "where": "Centreville",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Northern Virginia",
+  "quick": [
+   [
+    "When is Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog in 2026?",
+    "Saturday, December 19, 2026, 11 to 11:45 am."
+   ],
+   [
+    "Where is Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog?",
+    "Centreville Regional Library, 14200 St Germain Dr, Centreville, VA 20121."
+   ],
+   [
+    "How much does Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog cost?",
+    "No fee listed by the library."
+   ],
+   [
+    "What ages is Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog for?",
+    "Families."
+   ],
+   [
+    "Do you need to sign up for Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog?",
+    "Sign-up: required ahead of time. Details are on Fairfax County Public Library's page, linked on this page."
+   ],
+   [
+    "Who runs Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog?",
+    "Blue Sky Puppet Theatre: Rufus the Red-Nosed Raindog is hosted by Fairfax County Public Library. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://librarycalendar.fairfaxcounty.gov/event/17704112"
+  }
+ }
+}

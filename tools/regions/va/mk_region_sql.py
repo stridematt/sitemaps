@@ -16,6 +16,8 @@ L = [f'-- {R["name"]}: region guide rows, new events and listings ({datetime.dat
      f"INSERT OR IGNORE INTO places(place_id,kind,name,country_iso2,subdivision_iso,parent_id,slug,lat,lng) VALUES({q(place)},'city',{q(R['name'])},'US','US-VA','US-VA',{q(key)},{R.get('lat', 'NULL')},{R.get('lng', 'NULL')});",
      f"INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES({q(key + '-va')},'city','en',{q(R['name'])},'gone','move',{q(place)},'christmas-events',{q(old)},'main',{NOW},{NOW});",
      f"INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES({q(guide.strip('/'))},'city','en',{q(R['name'])},'live','move',{q(place)},'virginia-events',{q(guide)},'main',{NOW},{NOW});"]
+# Dec 9 2026: 1 only where the host says free, 0 where it lists a price, NULL where it lists none (not free)
+fflag = lambda e: '1' if e['free'] else ('0' if re.search(r'\$\d', plain(e['cost'])) else 'NULL')
 n = n0
 for e in EV:
     if e.get('new'):
@@ -30,11 +32,11 @@ for e in EV:
         L.append(f"UPDATE venues SET lat={e['lat']},lng={e['lng']} WHERE norm_name={q(nn)} AND place_id={town_pid} AND lat IS NULL;")
         L.append(f"INSERT OR IGNORE INTO events_v3(event_id,canonical_name,place_id,venue_id,status,first_seen) VALUES({q(eid)},{q(plain(e['n']))},{town_pid},(SELECT venue_id FROM venues WHERE norm_name={q(nn)} AND place_id={town_pid}),'active','{TODAY}');")
         pr = plain(e['cost'])
-        L.append(f"INSERT OR IGNORE INTO editions(edition_id,event_id,season,start_date,end_date,is_free,price_text,source_url,status) VALUES({q(ed)},{q(eid)},2026,{q(start)},{q(end)},{1 if e['free'] else 0},{q(pr)},{q(e['src'])},'confirmed');")
+        L.append(f"INSERT OR IGNORE INTO editions(edition_id,event_id,season,start_date,end_date,is_free,price_text,source_url,status) VALUES({q(ed)},{q(eid)},2026,{q(start)},{q(end)},{fflag(e)},{q(pr)},{q(e['src'])},'confirmed');")
         for x in e['d']:
             L.append(f"INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES({q(ed)},{q(x[0])},{q(x[1])},{q(x[2])},{q('through ' + x[3] if x[3] else '')});")
         L.append(f"INSERT OR IGNORE INTO pages(slug,event_id,kind,lang,title,status,origin,place_id,folder,path,city_path,added_at,seen_at,counted) VALUES({q(slug)},{q(eid)},'event','en-US',{q(plain(e['n']))},'live','local:us',{town_pid},'christmas-events',{q('/christmas-events/' + slug)},{q(guide)},{NOW},{NOW},1);")
-        L.append(f"INSERT OR REPLACE INTO page_detail(slug,cc,city,city_slug,first_date,url,real_name,end_date,venue,street,locality,region,postal,country,organizer,organizer_url,offer_url,is_free) VALUES({q(slug)},'US',{q(e['loc'])},{q(re.sub(r'[^a-z0-9]+', '-', e['loc'].lower()) + '-va')},{q(start)},{q(e['src'])},{q(plain(e['n']))},{q(end)},{q(plain(e['venue']))},{q(plain(e['street']))},{q(e['loc'])},'VA',{q(e['zip'])},'US',{q(plain(e['host'][0]))},{q(e['host'][1])},{q(e['src'])},{1 if e['free'] else 0});")
+        L.append(f"INSERT OR REPLACE INTO page_detail(slug,cc,city,city_slug,first_date,url,real_name,end_date,venue,street,locality,region,postal,country,organizer,organizer_url,offer_url,is_free) VALUES({q(slug)},'US',{q(e['loc'])},{q(re.sub(r'[^a-z0-9]+', '-', e['loc'].lower()) + '-va')},{q(start)},{q(e['src'])},{q(plain(e['n']))},{q(end)},{q(plain(e['venue']))},{q(plain(e['street']))},{q(e['loc'])},'VA',{q(e['zip'])},'US',{q(plain(e['host'][0]))},{q(e['host'][1])},{q(e['src'])},{fflag(e)});")
     for cp in (guide, old):
         L.append(f"INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES({q(cp)},{q(e['slug'])},'{TODAY}','{TODAY}');")
 L += getattr(RM, 'EXTRA_SQL', [])

@@ -10678,6 +10678,10 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 9 2026: Virginia region guide Northern Virginia, its weekend page and its 8 new event pages, held until Matt reviews them
+  "/virginia-events/northern-virginia/best-christmas-activities", "/virginia-events/northern-virginia/best-christmas-activities/this-weekend",
+  "/christmas-events/santa-claus-comes-to-kingstowne-library-alexandria-va", "/christmas-events/gingerbread-house-maker-session-at-kings-park-library-burke-va", "/christmas-events/winter-festival-at-pohick-regional-library-burke-va", "/christmas-events/rufus-the-red-nosed-raindog-puppet-show-centreville-va", "/christmas-events/santa-claus-at-centreville-regional-library-va", "/christmas-events/grinch-movie-matinee-at-oakton-library-va", "/christmas-events/purcellville-holiday-market-and-lego-train-display-va", "/christmas-events/gingerbread-house-exhibit-at-ferry-farm-stafford-va",
+
   // Dec 8 2026: the Roanoke and the Blue Ridge event pages stay held (individual event pages are not being indexed yet).
   // Dec 9 2026: Matt released the region guide and its weekend page for indexing.
   "/christmas-events/childrens-holiday-festival-at-amazement-square-lynchburg-va", "/christmas-events/crafts-with-santa-at-big-island-library-va", "/christmas-events/dickens-of-a-christmas-night-3-roanoke-va", "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va", "/christmas-events/doves-and-dragons-holiday-special-forest-va", "/christmas-events/candlelight-christmas-tours-at-the-historic-fishburn-mansion-roanoke-va", "/christmas-events/holiday-open-house-at-the-historic-fishburn-mansion-roanoke-va", "/christmas-events/candy-cane-scavenger-hunt-at-eureka-park-roanoke-va", "/christmas-events/gingerbread-house-decorating-at-moneta-sml-library-va", "/christmas-events/gingerbread-houses-at-christiansburg-library-va", "/christmas-events/illuminights-at-explore-park-roanoke-va", "/christmas-events/land-of-lights-rocky-mount-va", "/christmas-events/nutcracker-tea-party-at-eagle-rock-library-va", "/christmas-events/pictures-with-santa-at-gainsboro-library-roanoke-va", "/christmas-events/salem-holiday-market-va", "/christmas-events/santa-at-the-library-at-bent-mountain-library-va", "/christmas-events/santa-at-the-library-at-mt-pleasant-library-roanoke-va", "/christmas-events/smores-on-the-courtyard-at-the-hotel-roanoke-va", "/christmas-events/the-gift-christmas-at-thomas-road-lynchburg-va",
@@ -11200,7 +11204,7 @@ function flagshipIndexable(html) {
 __name(flagshipIndexable, "flagshipIndexable");
 /* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
    Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
-var FLAGSHIP_HOLD = new Set([]);   // Dec 9 2026: Roanoke and the Blue Ridge released
+var FLAGSHIP_HOLD = new Set(["/virginia-events/northern-virginia/best-christmas-activities"]);   // Dec 9 2026: Roanoke and the Blue Ridge released; Northern Virginia held for review
 async function keepFlagshipIndexable(resp, path) {
   if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";
