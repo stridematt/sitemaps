@@ -148,5 +148,9 @@ import * as TR from "../src/trains.js";
   sh.dispatchEvent(new w2.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   d2.querySelector('[data-tfq="bk"]').click(); await new Promise((r) => setTimeout(r, 30));
   assert.ok(/Book instantly in Ohio/.test(sh.textContent), "Book instantly opens the state's partner rides");
+  sh.dispatchEvent(new w2.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  assert.equal(sh.hidden, true);
+  w2.close();
 }
+w.close();
 console.log("trainsheet (state pages): ok");
