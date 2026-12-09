@@ -7,7 +7,7 @@
 import sys
 SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/sugar-express-clewiston-florida/prev.html'
 OUT = sys.argv[2] if len(sys.argv) > 2 else '/tmp/sugar-express-clewiston-florida/new.html'
-PUB = sys.argv[3] if len(sys.argv) > 3 else '2026-12-09T00:45:00-08:00'
+PUB = sys.argv[3] if len(sys.argv) > 3 else '2026-12-09T00:20:00-08:00'
 src = open(SRC).read(); s = src
 def rep(a, b, n=1):
     global s
