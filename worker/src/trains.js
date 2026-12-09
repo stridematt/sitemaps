@@ -1818,6 +1818,143 @@ function trMp2Ride(path, T) {
   const sub = ended ? `Finished for ${TR_YEAR}, see 2027 news` : [trSpan(t), s[2] === "sold" ? "Sold out" : s[2] === "few" ? "Few seats left" : "", t.free ? "Free" : fp ? `from ${trMoney(fp)}` : ""].filter(Boolean).join(", ");
   return { t, name: trShortName(t).replace(/\bMagical\s+/g, ""), sub, more: all.length > 1 };
 }
+// Dec 8 2026 (Matt: "collapse the sections ... make the collapse and open experience engaging but make sure nothing is
+// hidden from google ... a quick nav on the top of the page where they can click and it will open the sections ...
+// teasers to each section to make users want to open it"). On the upgraded (A&M) museum pages every content section
+// (section.rtt-mp-sec that opens with its h2) becomes a native <details>: the h2 stays a real h2 inside the summary,
+// with a teaser (the section's own data-teaser, else its own first sentence), a read-time and photo count, and a +/-
+// toggle. Everything stays in the HTML, so search engines and find-in-page read it all (Chrome opens a closed section
+// for find-in-page). The Christmas section stays open. The page's "On this page" list becomes the quick nav: a tap
+// opens that section and scrolls to it; "Open all" opens everything. Any link to something inside a closed section
+// (the sticky bar, the FAQ, #contact) opens it first. Kids mode and the panel are untouched.
+function trMfSecEnd(html, i) {
+  const re = /<section\b|<\/section>/g; re.lastIndex = i; let d = 0, m;
+  while ((m = re.exec(html))) { d += m[0] === "</section>" ? -1 : 1; if (!d) return re.lastIndex; }
+  return -1;
+}
+const TR_MF_OPEN = /\b(?:christmas|xmas|santa|polar|north-pole)\b/i;
+function trMfTeaser(sec, body, h2t) {
+  const own = (sec.match(/\bdata-teaser="([^"]+)"/) || [])[1];
+  if (own) return trUnEnt(own);
+  const plain = (x) => trUnEnt(String(x || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+  // a sentence ends at . or ? after a word of two or more letters (so "J." or "St." does not end it)
+  const first = (t) => (t.match(/^.{40,175}?[a-z0-9)”"']{2}[.?](?=\s|$)/) || [])[0] || "";
+  for (const m of body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) {
+    if (/class="[^"]*(?:amx-note|rtt-mp-more|amx-alert|amx-ph|credit)/.test(m[0])) continue;
+    const t = plain(m[1]);
+    if (t.length < 50 || t === h2t || /^\d+\s+\w|^(?:photos?|video|images?)\b[^.]*\b(?:courtesy|by|from)\b|^straight-line/i.test(t)) continue;
+    const s = first(t); if (s) return s;
+    if (t.length <= 175) return t;
+  }
+  return "";
+}
+// quick nav labels: the page's own when short, else a short name for the section
+const TR_MF_LAB = [[/christmas|xmas|santa|polar/, "Christmas"], [/^faq/, "Questions"], [/story|history/, "History"], [/museum|depot/, "Museum"], [/trips|rides|excursion/, "Rides"], [/cars|seats/, "Cars and seats"], [/fares|prices|tickets/, "Fares"], [/year|calendar|alert/, "Calendar"], [/kids|ages/, "By age"], [/before|visit|getting|plan/, "Before you go"], [/people|volunteer|crew/, "People"], [/nearby/, "Nearby"], [/photo|gallery/, "Photos"], [/video/, "Video"], [/only/, "Only here"]];
+function trMfLabel(id, lab) {
+  if (lab && lab.length <= 26) return lab;
+  for (const [re, l] of TR_MF_LAB) if (re.test(String(id).toLowerCase())) return l;
+  return lab.length > 26 ? lab.slice(0, 24).replace(/\s+\S*$/, "") : lab;
+}
+function trMuseumFold(html) {
+  if (!html || !html.includes("amx-page") || html.includes('class="rtt-mf"')) return html;
+  const E = trEsc;
+  let out = "", pos = 0, n = 0, openDone = false;
+  const re = /<section class="rtt-mp-sec\b[^"]*"[^>]*>/g; let m;
+  while ((m = re.exec(html))) {
+    const s0 = m.index; if (s0 < pos) continue;
+    const end = trMfSecEnd(html, s0); if (end < 0) continue;
+    const open = m[0], inner = html.slice(s0 + open.length, end - "</section>".length);
+    const hm = /^\s*(<h2\b[^>]*>[\s\S]*?<\/h2>)/.exec(inner); if (!hm) continue;
+    const h2 = hm[1], body = inner.slice(hm[0].length);
+    const h2t = trUnEnt(h2.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+    const sid = (open.match(/\bid="([^"]+)"/) || [])[1] || (h2.match(/\bid="([^"]+)"/) || [])[1] || "";
+    const isX = !openDone && (/\bamx-xmas\b/.test(open) || TR_MF_OPEN.test(sid) || (/\bamx-trips\b/.test(open) && TR_MF_OPEN.test(h2t)));
+    if (isX) openDone = true;
+    const teaser = trMfTeaser(open, body, h2t);
+    const words = body.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    const photos = (body.match(/<img\b/g) || []).length, video = /youtube(?:-nocookie)?\.com\/embed|<iframe\b/.test(body);
+    const mins = Math.round(words / 230);
+    const meta = [photos >= 3 ? `${photos} photos` : "", video ? "Video" : "", /<table\b/.test(body) ? "Fare table" : "", mins >= 2 ? `${mins} min read` : ""].filter(Boolean).join(" · ");
+    out += html.slice(pos, s0) + open
+      + `<details class="rtt-mf" data-mf="${E(sid)}"${isX ? " open" : ""}><summary class="rtt-mf__s">${h2}`
+      + (teaser ? `<span class="rtt-mf__t">${E(teaser)}</span>` : "")
+      + (meta ? `<span class="rtt-mf__m">${E(meta)}</span>` : "") + `<span class="rtt-mf__i" aria-hidden="true"></span></summary>`
+      + `<div class="rtt-mf__b">${body}<p class="rtt-mf__end"><button type="button" class="rtt-mf__x" data-mf-close>Close this section</button></p></div></details></section>`;
+    pos = end; n++;
+  }
+  if (n < 2) return html;
+  out += html.slice(pos);
+  // the quick nav, from the page's own "On this page" list
+  out = out.replace(/<nav class="rtt-post__toc"[^>]*>[\s\S]*?<\/nav>/, (nav) => {
+    const links = [...nav.matchAll(/<a\b[^>]*href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    if (!links.length) return nav;
+    return `<nav class="rtt-qn" aria-label="Jump to a section"><div class="rtt-qn__top"><p class="rtt-qn__k">Jump to a section</p><button type="button" class="rtt-qn__all" data-mf-all aria-pressed="false">Open all</button></div><ul class="rtt-qn__l" role="list">`
+      + links.map((l) => `<li><a class="rtt-qn__a" href="#${E(l[1])}" data-qn="${E(l[1])}">${E(trMfLabel(l[1], trUnEnt(l[2].replace(/<[^>]+>/g, "").trim())))}</a></li>`).join("") + `</ul></nav>`;
+  });
+  out = out.replace("</head>", () => TR_MF_CSS + "</head>");
+  out = out.replace(/<\/body>/, () => TR_MF_JS + "</body>");
+  return out;
+}
+const TR_MF_CSS = `<style id="rtt-mf-css">
+.rtt-post .rtt-mp-sec:has(>.rtt-mf){margin:0!important;padding:0!important}
+.rtt-mf{--ink:#231c19;--red:#8c1005;--pine:#1f3326;--brass:#b8862a;--mute:#5f554f;--rule:#e2d9cc;--tint:#f8f4ee;border-top:6px solid var(--red);margin:0;interpolate-size:allow-keywords}
+.rtt-mf+*{margin-top:0}
+.rtt-mp-sec+.rtt-mp-sec .rtt-mf,.rtt-mp-sec:has(>.rtt-mf)+*{margin-top:0}
+.rtt-post .rtt-mp-sec:has(>.rtt-mf){scroll-margin-top:110px}
+.rtt-mf__s{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:4px 16px;align-items:start;padding:18px 0 20px;cursor:pointer;scroll-margin-top:110px;-webkit-tap-highlight-color:transparent}
+.rtt-mf__s::-webkit-details-marker,.rtt-mf__s::marker{display:none;content:""}
+.rtt-post.rtt-post .rtt-mf__s>h2{grid-column:1;margin:0!important;padding:0!important;border:0!important;font-size:clamp(26px,4.4vw,38px)!important;line-height:1.04!important;transition:color .2s}
+.rtt-mf__t{grid-column:1;display:block;font:400 16.5px/1.5 "Nunito",sans-serif;color:var(--ink);max-width:62ch}
+.rtt-mf__m{grid-column:1;display:block;font:800 13px/1.3 "Nunito",sans-serif;color:var(--mute);margin-top:2px}
+.rtt-mf__i{grid-column:2;grid-row:1/4;align-self:center;position:relative;width:46px;height:46px;border:2px solid var(--ink);border-radius:3px;background:#fff;transition:background .2s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.rtt-mf__i::before,.rtt-mf__i::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:3px;margin:-1.5px 0 0 -9px;background:var(--ink);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .2s}
+.rtt-mf__i::after{transform:rotate(90deg)}
+.rtt-mf__s:hover .rtt-mf__i{background:var(--ink)}
+.rtt-mf__s:hover .rtt-mf__i::before,.rtt-mf__s:hover .rtt-mf__i::after{background:#fff}
+.rtt-post.rtt-post .rtt-mf__s:hover>h2{color:var(--red)!important}
+.rtt-mf__s:focus-visible{outline:3px solid var(--brass);outline-offset:4px}
+.rtt-mf[open]>.rtt-mf__s .rtt-mf__i{background:var(--red);border-color:var(--red);transform:rotate(180deg)}
+.rtt-mf[open]>.rtt-mf__s .rtt-mf__i::before{background:#fff}
+.rtt-mf[open]>.rtt-mf__s .rtt-mf__i::after{transform:rotate(0);background:#fff}
+.rtt-mf[open]>.rtt-mf__s .rtt-mf__t,.rtt-mf[open]>.rtt-mf__s .rtt-mf__m{display:none}
+.rtt-mf::details-content{block-size:0;overflow:clip;transition:block-size .42s cubic-bezier(.2,.7,.2,1),content-visibility .42s allow-discrete}
+.rtt-mf[open]::details-content{block-size:auto}
+.rtt-mf[open] .rtt-mf__b{animation:rtt-mf-in .45s ease both}
+@keyframes rtt-mf-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rtt-mf__b{padding:0 0 26px}
+.rtt-mf__end{margin:22px 0 0!important;display:flex;justify-content:center}
+.rtt-post button.rtt-mf__x{appearance:none;min-height:44px;padding:9px 18px;border:2px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);font:800 14.5px/1.2 "Nunito",sans-serif;cursor:pointer}
+.rtt-post button.rtt-mf__x:hover{background:var(--ink);color:#fff}
+.rtt-qn{--ink:#231c19;--red:#8c1005;--mute:#5f554f;--rule:#e2d9cc;--tint:#f8f4ee;margin:18px 0 24px;padding:14px 0 0;border-top:2px solid var(--ink)}
+.rtt-qn__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.rtt-post .rtt-qn__k{margin:0!important;font:800 21px/1.1 "Archivo","Nunito",sans-serif!important;font-stretch:80%;color:var(--ink)!important}
+.rtt-post button.rtt-qn__all{appearance:none;min-height:40px;padding:7px 14px;border:2px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);font:800 14px/1.2 "Nunito",sans-serif;cursor:pointer;white-space:nowrap}
+.rtt-post button.rtt-qn__all[aria-pressed="true"]{background:var(--ink);color:#fff}
+.rtt-post.rtt-post ul.rtt-qn__l{list-style:none!important;display:flex;flex-wrap:wrap;gap:8px;margin:0!important;padding:0!important}
+.rtt-post.rtt-post .rtt-qn__l>li{margin:0!important;padding:0!important}
+.rtt-post.rtt-post .rtt-qn__l>li::before{content:none!important;display:none!important}
+.rtt-post a.rtt-qn__a{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 13px;border:1.5px solid var(--rule);border-radius:3px;background:var(--tint);color:var(--ink)!important;font:800 14.5px/1.2 "Nunito",sans-serif;text-decoration:none!important;transition:border-color .2s,background .2s}
+.rtt-post a.rtt-qn__a::before{content:"";width:8px;height:8px;border:2px solid var(--red);border-radius:50%;flex:none;transition:background .2s}
+.rtt-post a.rtt-qn__a:hover{border-color:var(--ink);background:#fff}
+.rtt-post a.rtt-qn__a.is-open::before{background:var(--red)}
+.rtt-post a.rtt-qn__a:focus-visible{outline:3px solid #b8862a;outline-offset:2px}
+@media (max-width:600px){.rtt-post.rtt-post ul.rtt-qn__l{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px!important;padding:0 16px 6px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.rtt-qn__l>li{scroll-snap-align:start;flex:none}}
+@media (prefers-reduced-motion:reduce){.rtt-mf::details-content{transition:none}.rtt-mf[open] .rtt-mf__b{animation:none}.rtt-mf__i,.rtt-mf__i::before,.rtt-mf__i::after{transition:none}}
+@media print{.rtt-mf::details-content{block-size:auto!important;content-visibility:visible!important}.rtt-mf__i,.rtt-mf__end,.rtt-qn__all{display:none!important}}
+</style>`;
+const TR_MF_JS = `<script id="rtt-mf-js" data-cfasync="false">(function(d,w){
+var F=[].slice.call(d.querySelectorAll("details.rtt-mf"));if(!F.length)return;
+function ev(n,p){try{w.gtag&&gtag("event",n,p)}catch(e){}}
+function sync(){var all=true;F.forEach(function(f){if(!f.open)all=false});[].forEach.call(d.querySelectorAll("a.rtt-qn__a"),function(a){var t=d.getElementById(a.getAttribute("data-qn")),f=t&&(t.matches&&t.matches("details.rtt-mf")?t:t.closest&&t.closest("details.rtt-mf")||(t.querySelector&&t.querySelector(":scope>details.rtt-mf")));a.classList.toggle("is-open",!!(f&&f.open))});var b=d.querySelector("[data-mf-all]");if(b){b.setAttribute("aria-pressed",all?"true":"false");b.textContent=all?"Close all":"Open all"}}
+function openFor(id){if(!id)return null;var t;try{t=d.getElementById(decodeURIComponent(id))}catch(e){t=d.getElementById(id)}if(!t)return null;var f=t.closest&&t.closest("details.rtt-mf");if(!f&&t.querySelector)f=t.querySelector(":scope>details.rtt-mf");var p=t.closest&&t.closest("details:not(.rtt-mf)");if(f&&!f.open){f.open=true;ev("museum_fold_open",{section:f.getAttribute("data-mf")||"",via:"link"})}if(p&&!p.open)p.open=true;return t}
+F.forEach(function(f){f.addEventListener("toggle",function(){sync();if(f.open&&!f._u){f._u=1;ev("museum_fold_open",{section:f.getAttribute("data-mf")||"",via:"tap"})}})});
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){var id=a.getAttribute("href").slice(1),t=openFor(id);if(t&&a.classList.contains("rtt-qn__a")){e.preventDefault();var s=t.closest(".rtt-mp-sec")||t;s.scrollIntoView({behavior:w.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});[650,1300].forEach(function(ms){setTimeout(function(){var y=s.getBoundingClientRect().top;if(y<0||y>240)s.scrollIntoView({block:"start"})},ms)});try{history.replaceState(null,"","#"+id)}catch(x){}ev("quick_nav",{section:id})}return}
+var x=e.target.closest&&e.target.closest("[data-mf-close]");if(x){var f=x.closest("details.rtt-mf");if(f){f.open=false;var s=f.querySelector(".rtt-mf__s");s.scrollIntoView({block:"start"});s.focus({preventScroll:true})}return}
+var all=e.target.closest&&e.target.closest("[data-mf-all]");if(all){var op=all.getAttribute("aria-pressed")!=="true";F.forEach(function(f){f.open=op});sync();ev("museum_fold_all",{open:op})}},true);
+function fromHash(){var h=location.hash.slice(1);if(h&&openFor(h)){var t=d.getElementById(h);t&&[30,700].forEach(function(ms){setTimeout(function(){var y=t.getBoundingClientRect().top;if(ms<100||y<0||y>240)t.scrollIntoView({block:"start"})},ms)})}}
+fromHash();w.addEventListener("hashchange",fromHash);sync();
+})(document,window);</script>`;
+export { trMuseumFold };
 function trMuseumPanel2(html, path, T) {
   if (!html || !html.includes("amx-page") || html.includes('class="rtt-mp2"')) return null;
   // the glance and contact blocks are replaced; the panel wrapper and anything else inside it stay where they are
@@ -6513,7 +6650,7 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel2(out || html, path, T) || trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } try { const b1 = out || html, p6 = trMuseumNoStore(b1); if (p6 !== b1) out = p6; } catch (e) { console.log("museum no store", e && e.message); } kind = out ? "museum" : ""; }
+      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel2(out || html, path, T) || trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } try { const b1 = out || html, p6 = trMuseumNoStore(b1); if (p6 !== b1) out = p6; } catch (e) { console.log("museum no store", e && e.message); } try { const b2 = out || html, p7 = trMuseumFold(b2); if (p7 !== b2) out = p7; } catch (e) { console.log("museum fold", e && e.message); } kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }

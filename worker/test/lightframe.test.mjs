@@ -474,6 +474,24 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.ok(o.includes("caboose.jpg"), "railroad photo kept");
     assert.equal(TR.trMuseumNoStore(o), o, "runs once");
   }
+  // upgraded museum pages: sections fold (Christmas open), teasers, quick nav, nothing dropped from the HTML
+  { const sec = (id, h, p, extra = "") => `<section class="rtt-mp-sec amx${extra}" id="${id}"${id === "story" ? ' data-teaser="A boy sold his toy trains to save the line."' : ""}><h2 id="${id}-h">${h}</h2><p>${p}</p><p>More words here about the trains and the people who run them every weekend.</p></section>`;
+    const h = `<html><head></head><body><div class="rtt-post amx-page"><nav class="rtt-post__toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#christmas">Christmas</a></li><li><a href="#story">A very long section label that will not fit</a></li><li><a href="#faq">Questions</a></li></ol></nav>`
+      + sec("christmas", "Santa trains", "Santa rides every car on the Polar Bear Express this December.", " amx-trips amx-xmas")
+      + sec("story", "The story", "Not long ago the old engine sat rusting in the yard.")
+      + sec("before", "Know before you go", "306 East Emma Avenue is the depot. Park in the free lot beside the station.")
+      + `<h2 id="faq">Questions</h2><div class="rtt-post__faq"><details id="faq-1"><summary>Q</summary><p>A</p></details></div></div></body></html>`;
+    const o = TR.trMuseumFold(h);
+    const folds = [...o.matchAll(/<details class="rtt-mf" data-mf="([^"]*)"( open)?>/g)];
+    assert.deepEqual(folds.map((m) => [m[1], !!m[2]]), [["christmas", true], ["story", false], ["before", false]], "three folds, Christmas open");
+    assert.ok(o.includes('<summary class="rtt-mf__s"><h2 id="story-h">The story</h2><span class="rtt-mf__t">A boy sold his toy trains to save the line.</span>'), "own teaser first, h2 kept as h2");
+    assert.ok(/data-mf="before"[\s\S]*?<span class="rtt-mf__t">More words here about the trains/.test(o), "a paragraph that opens with a street address is not the teaser");
+    for (const x of ["Santa rides every car", "Not long ago the old engine", "More words here", 'id="faq-1"', 'id="story"', 'id="story-h"']) assert.ok(o.includes(x), "kept in the HTML: " + x);
+    assert.ok(o.includes('<nav class="rtt-qn"') && !o.includes("rtt-post__toc") && o.includes('data-qn="story">History</a>') && o.includes('data-qn="faq">Questions</a>'), "quick nav with short labels");
+    assert.ok(o.includes('id="rtt-mf-css"') && o.includes('id="rtt-mf-js"'), "styles and script added once");
+    assert.equal(TR.trMuseumFold(o), o, "runs once");
+    assert.equal(TR.trMuseumFold(h.replace("amx-page", "")), h.replace("amx-page", ""), "only on upgraded pages");
+  }
   // the guard script removes a Signed Copy item that a menu swap adds after load
   { const o = await serve("/museums/arkansas-and-missouri-railroad-springdale");
     const w = new JSDOM(o, { runScripts: "dangerously" }).window;
