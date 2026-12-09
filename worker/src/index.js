@@ -11042,7 +11042,7 @@ RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-
 Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
   "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
-var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts)-events\//;   // states whose guides took in their town pages (crumbTidy)
+var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
   if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
@@ -11162,6 +11162,21 @@ Object.assign(VA_GUIDE_NAMES, { "/massachusetts-events/best-christmas-activities
   "/massachusetts-events/merrimack-valley/best-christmas-activities": "Lowell and the Merrimack Valley", "/massachusetts-events/metrowest/best-christmas-activities": "MetroWest",
   "/massachusetts-events/south-shore/best-christmas-activities": "Quincy and the South Shore", "/massachusetts-events/southeastern-massachusetts/best-christmas-activities": "Southeastern Massachusetts",
   "/massachusetts-events/boston/best-christmas-activities": "Boston" });
+/* Dec 9 2026 (Matt, state autopilot pass 1, Southern California; docs/california-regions.md): 108 Southern California town
+   pages go to seven region guides and the Los Angeles and Riverside city guides, each redirect waiting until its guide is
+   live (guardMerge). /christmas-events/california and the rest of the state stay until passes 2 and 3. */
+guardMerge("ca", {
+  "/california-events/orange-county/best-christmas-activities": ["irvine", "newport-beach", "costa-mesa", "anaheim", "santa-ana", "orange", "huntington-beach", "dana-point", "stanton", "san-juan-capistrano", "mission-viejo", "fullerton", "westminster", "tustin", "seal-beach", "lake-forest", "laguna-beach", "la-habra", "buena-park", "san-clemente", "laguna-hills", "fountain-valley", "cypress", "brea", "ladera-ranch", "aliso-viejo", "rancho-santa-margarita", "laguna-niguel"],
+  "/california-events/long-beach/best-christmas-activities": ["long-beach", "hermosa-beach", "lomita", "lakewood", "rancho-palos-verdes", "pico-rivera", "paramount", "norwalk", "la-mirada", "gardena", "carson"],
+  "/california-events/san-gabriel-valley/best-christmas-activities": ["pasadena", "glendale", "claremont", "pomona", "monterey-park", "la-verne", "la-puente", "covina", "arcadia", "rosemead", "san-gabriel", "south-pasadena", "west-covina", "baldwin-park"],
+  "/california-events/inland-empire/best-christmas-activities": ["rancho-cucamonga", "ontario", "san-bernardino", "big-bear-lake", "fontana", "chino-hills", "rialto", "montclair", "colton", "chino", "upland", "redlands", "yucaipa", "hesperia", "victorville"],
+  "/california-events/north-county-san-diego/best-christmas-activities": ["oceanside", "carlsbad", "escondido", "poway", "vista", "solana-beach", "julian", "del-mar", "san-marcos", "fallbrook", "encinitas", "ramona"],
+  "/california-events/chula-vista/best-christmas-activities": ["chula-vista", "coronado", "el-cajon", "santee", "lakeside", "la-mesa", "national-city", "spring-valley", "lemon-grove", "imperial-beach"],
+  "/california-events/ventura-county/best-christmas-activities": ["oxnard", "thousand-oaks", "simi-valley", "moorpark", "camarillo", "santa-barbara", "santa-maria"],
+  "/california-events/los-angeles/best-christmas-activities": ["beverly-hills"],
+  "/california-events/riverside/best-christmas-activities": ["norco", "perris", "jurupa-valley", "moreno-valley", "corona", "temecula", "lake-elsinore", "hemet", "murrieta", "beaumont"]
+});
+Object.assign(VA_GUIDE_NAMES, {"/california-events/orange-county/best-christmas-activities": "Orange County", "/california-events/long-beach/best-christmas-activities": "Long Beach and the South Bay", "/california-events/san-gabriel-valley/best-christmas-activities": "Pasadena and the San Gabriel Valley", "/california-events/inland-empire/best-christmas-activities": "Rancho Cucamonga and the Inland Empire", "/california-events/north-county-san-diego/best-christmas-activities": "North County San Diego", "/california-events/chula-vista/best-christmas-activities": "Chula Vista and East County", "/california-events/ventura-county/best-christmas-activities": "Ventura County and Santa Barbara", "/california-events/los-angeles/best-christmas-activities": "Los Angeles", "/california-events/riverside/best-christmas-activities": "Riverside"});
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
