@@ -1893,6 +1893,86 @@
 "signup": "Free; details on the host&rsquo;s page",
 "geo": "280 Garfield St, Woodburn, OR 97071",
 "from": "/christmas-events/woodburn-or"
+},
+{
+"slug": "holiday-sparkles-at-powerland-brooks-or",
+"raw_name": "Holiday Sparkles at Powerland",
+"town": "Brooks",
+"tag": "Holiday lights",
+"venue": "Powerland Heritage Park",
+"street": "3995 Brooklake Rd NE",
+"loc": "Brooks",
+"zip": "97303",
+"d": [
+[
+"2026-12-05",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-20",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 5 pm to 8 pm; Sunday, December 6, 2026, 5 pm to 8 pm; Friday, December 11, 2026, 5 pm to 8 pm; Saturday, December 12, 2026, 5 pm to 8 pm; Sunday, December 13, 2026, 5 pm to 8 pm; Friday, December 18, 2026, 5 pm to 8 pm",
+"cost": "Free, donations welcome",
+"free": true,
+"ages": "All ages",
+"body": [
+"Holiday Sparkles at Powerland is a drive-through light show at Powerland Heritage Park, 3995 Brooklake Rd NE in Brooks. It opens Saturday, Dec. 5, 2026, at 5 p.m. Hours are 5 to 8 p.m., and the last car enters at 8 p.m. Admission is free, and the host gladly accepts monetary donations.",
+"Fourteen museums on the 62-acre campus decorate their exteriors and grounds. Santa waits partway along the route with hot cocoa, cookies, snacks and photo spots, and the Grinch and other characters turn up too. Holiday music plays, and drivers can vote for a favorite museum display. The same 5 to 8 p.m. hours repeat on Dec. 6, Dec. 11 to 13 and Dec. 18 to 20."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Antique Powerland Museum Association",
+"https://www.travelsalem.com/events/holiday-sparkles-at-powerland/"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Holiday Sparkles at Powerland in Brooks",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3995 Brooklake Rd NE, Brooks, OR 97303",
+"from": "/christmas-events/salem-or"
 }
 ],
 "/oregon-events/beaverton-hillsboro/best-christmas-activities": [

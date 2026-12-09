@@ -7,15 +7,15 @@ upcoming events, Search Console queries for the last 28 days), not sent for appr
 ## The split (Dec 9 2026)
 
 34 live town pages (Portland's town page already moved to the Portland city guide). 182 live event pages on town pages
-plus 31 on the Portland guide; read by their own dates, 102 are still to come (73 were already over, among them most of
-the early December parades and tree lightings). Two more were dropped on the hosts' recheck (sold out), so 100 events go
+plus 31 on the Portland guide; read by their own dates, 103 are still to come (72 were already over, among them most of
+the early December parades and tree lightings). Two more were dropped on the hosts' recheck (sold out), so 101 events go
 on the guides as cards, and every one of the Portland guide's 31 was already a card there.
 
 | Guide | Address | Town pages it takes in | Upcoming events (cards) | Why |
 |---|---|---|---|---|
 | Portland (city guide, existing) | `/oregon-events/portland/best-christmas-activities` | Gresham, Happy Valley, Milwaukie, Oregon City, Sandy, Lake Oswego, West Linn | 6 new cards (44 to 50, 0.96 MB) | east and Clackamas County suburbs within about 30 minutes; the guide already carried several of their events |
 | Beaverton and Hillsboro | `/oregon-events/beaverton-hillsboro/best-christmas-activities` | Beaverton, Hillsboro, Tigard, Forest Grove, Tualatin, Sherwood, Wilsonville | 23 | Washington County and the I-5 suburbs; too many for the Portland guide (it would pass 1.5 MB); "beaverton tree lighting", "hillsboro holly days", Tigard and Sherwood searches |
-| Salem and the Mid-Valley | `/oregon-events/salem/best-christmas-activities` | Salem, Keizer, Silverton, Woodburn, Dallas, McMinnville, Newberg, Albany, Corvallis, Philomath, Lebanon | 39 | Salem's town page is Oregon's busiest (2,392 impressions, 117 clicks); Albany, Lebanon (Santa trains), McMinnville and Silverton searches |
+| Salem and the Mid-Valley | `/oregon-events/salem/best-christmas-activities` | Salem, Keizer, Silverton, Woodburn, Dallas, McMinnville, Newberg, Albany, Corvallis, Philomath, Lebanon | 40 | Salem's town page is Oregon's busiest (2,392 impressions, 117 clicks); Albany, Lebanon (Santa trains), McMinnville and Silverton searches |
 | Eugene and Springfield | `/oregon-events/eugene/best-christmas-activities` | Eugene, Springfield, Cottage Grove | 26 | Eugene's town page (1,218 impressions); Cottage Grove and Creswell are 20 minutes south |
 | Oregon (state guide) | `/oregon-events/best-christmas-activities` | Coos Bay, Florence, Medford, Bend, Redmond, Gold Hill | 6 own cards plus 8 from the region guides | the coast and Southern Oregon are too thin for a region (6 upcoming); Bend, Redmond and Gold Hill have no upcoming event pages |
 
@@ -43,11 +43,18 @@ Saturday Market in Eugene, the Mt. Angel and Silverton markets, the Peppermint B
 ## Host recheck (Dec 9)
 
 `tools/regions/or/recheck_hosts.py` fetched each imported card's host page once from the workspace shell, then each
-flag was read by hand. 61 verified (dated Dec 9), 39 carried (403s, booking widgets and calendars drawn by script, such
+flag was read by hand. 62 verified (dated Dec 9), 39 carried (403s, booking widgets and calendars drawn by script, such
 as Santiam Excursion Trains, Glow Oregon's ticket page and the Cottage Grove Speedway; they keep their event page's
 check, Nov 17 to 28, inside the gate's 30 days), 6 no longer say free (now "No price listed by the host"), 2 dropped:
 Sleeping Beauty's Holiday Tea Party in Salem (both sessions sold out) and Santa photos at Gresham Station (Eventbrite
 sold out).
+
+## Date reader
+
+California's shared reader (`tools/regions/evparse.py`, PR #970) was run on the same pages after the build: it found
+one more event (Holiday Sparkles at Powerland, Brooks; added and rechecked on its host) but drops start times written
+inside the bold date ("Saturday, December 12, 2026, 7 pm") on 26 cards, so the earlier import stands for the rest
+(`import_or.py`).
 
 ## Open
 
