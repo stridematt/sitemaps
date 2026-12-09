@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
+PUBLISH_AT = "2026-12-09T08:57:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
 # Granite State Railway (Hobo Railroad) guide to the Colebrookdale standard (batch 6, museum agent D, Dec 9 2026). Every
 # edit is a find and replace on the stored post body (granite-state-railway-lincoln-new-hampshire.prev.html, taken from
 # the public ?format=json item.body stored part) that must match exactly as many times as given.
