@@ -16,9 +16,9 @@ R = dict(key='northern-virginia', lat=38.8462, lng=-77.3064, path='/virginia-eve
          picks=['bull-run-festival-of-lights-and-holiday-village-centreville-va', 'christmas-illuminations-at-mount-vernon-va', 'mount-vernon-by-candlelight-va', 'bright-nights-at-cameron-run-alexandria-va',
                 'winter-wonderland-at-burke-lake-park-fairfax-station-va', 'holiday-on-the-farm-at-frying-pan-farm-park-herndon-va', 'manassas-ballet-theatre-nutcracker-va', 'herndon-wintermarkt-on-lynn-street-va',
                 'winter-walk-of-lights-vienna-va', 'gumdrop-square-at-old-town-warrenton-va', 'waterskiing-santa-show-at-the-alexandria-waterfront-va', 'holidays-at-the-national-museum-of-the-marine-corps-triangle-va'],
-         nb=[('/christmas-events/washington-dc', 'Washington, DC'), ('/christmas-events/fredericksburg-va', 'Fredericksburg, VA'), ('/christmas-events/bethesda-md', 'Bethesda'),
+         nb=[('/christmas-events/washington-dc', 'Washington, DC'), ('/virginia-events/best-christmas-activities', 'Virginia'), ('/christmas-events/bethesda-md', 'Bethesda'),
              ('/christmas-events/rockville-md', 'Rockville'), ('/christmas-events/silver-spring-md', 'Silver Spring'), ('/christmas-events/frederick-md', 'Frederick, MD'),
-             ('/christmas-events/annapolis-md', 'Annapolis'), ('/christmas-events/charlottesville-va', 'Charlottesville')],
+             ('/christmas-events/annapolis-md', 'Annapolis'), ('/virginia-events/richmond/best-christmas-activities', 'Richmond')],
          faq_events=['bull-run-festival-of-lights-and-holiday-village-centreville-va', 'christmas-illuminations-at-mount-vernon-va', 'bright-nights-at-cameron-run-alexandria-va', 'winter-wonderland-at-burke-lake-park-fairfax-station-va',
                      'manassas-ballet-theatre-nutcracker-va', 'herndon-wintermarkt-on-lynn-street-va', 'waterskiing-santa-show-at-the-alexandria-waterfront-va', 'purcellville-holiday-parade-va'])
 

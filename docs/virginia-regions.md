@@ -38,3 +38,18 @@ Southside) with jump links to each town's first card, and Washington, DC. It rem
 Virginia" strip, which the Worker folded as "Towns near Virginia", and renames the foot strip to "regions and cities".
 `build_region.py` applies it to the state guide; run `python3 regions_nav.py <stored block>` to apply it to a stored
 block (idempotent). Jump links correct themselves while the lazily drawn cards above them grow.
+
+## Dec 9 2026: the merge (Matt: "do the final redirect")
+
+- Every Virginia town page 301s to the guide that took it in (`VA_GUIDES` in `worker/src/index.js`): 21 towns to Northern
+  Virginia, 9 to Hampton Roads, 11 (with Roanoke) to Roanoke and the Blue Ridge, 9 to the state guide. Each town's
+  today-and-this-weekend page goes to its guide's weekend page. `/christmas-events/virginia` (and its weekend page) 301
+  to `/virginia-events/best-christmas-activities`; the old Roanoke guide 301s to Roanoke and the Blue Ridge. Richmond,
+  Norfolk and Virginia Beach keep their own guides (their old addresses already moved).
+- `redirectLinks` points every link on the site at the new addresses; `crumbTidy` names each guide step in a Virginia
+  breadcrumb for its guide and drops a step that repeats the one before, so an event reads Christmas Events > Virginia >
+  its region or city guide > event, or Christmas Events > Virginia > event when the state guide has it. Weekend pages
+  get the same. Test: `worker/test/varedirects.test.mjs`.
+- `tools/regions/va/va-merge.sql`: events' `city_path` to their guide, listings copied to the guide, and the town and old
+  Roanoke guide rows set to `gone`.
+- The guides' nearby strips link guides, not the towns they took in.

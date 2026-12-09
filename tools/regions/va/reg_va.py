@@ -22,7 +22,7 @@ R = dict(key='virginia', lat=37.75, lng=-78.2, path='/virginia-events/best-chris
          nb=[('/virginia-events/richmond/best-christmas-activities', 'Richmond'), ('/virginia-events/northern-virginia/best-christmas-activities', 'Northern Virginia'),
              ('/virginia-events/hampton-roads/best-christmas-activities', 'Hampton Roads'), ('/virginia-events/roanoke-blue-ridge/best-christmas-activities', 'Roanoke and the Blue Ridge'),
              ('/virginia-events/norfolk/best-christmas-activities', 'Norfolk'), ('/virginia-events/virginia-beach/best-christmas-activities', 'Virginia Beach'),
-             ('/christmas-events/charlottesville-va', 'Charlottesville'), ('/christmas-events/fredericksburg-va', 'Fredericksburg')],
+             ('/christmas-events/washington-dc', 'Washington, DC')],
          faq_events=['light-up-the-tracks-ashland-va', 'dominion-energy-gardenfest-of-lights-richmond-va', 'legendary-santa-richmond-va', 'family-holiday-tour-at-monticello-charlottesville-va',
                      'winter-wander-at-boars-head-resort-charlottesville-va', 'christmas-town-at-busch-gardens-williamsburg-va', 'dominion-energy-garden-of-lights-norfolk-va', 'community-holiday-light-show-ballou-park-danville-va'])
 

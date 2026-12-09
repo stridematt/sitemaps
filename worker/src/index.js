@@ -4968,6 +4968,7 @@ async function serveWeekend(base, path, request, ctx, env) {
   let xd = null; if (wkNewBase(base)) { try { const L = mdLocalNow(h.html); xd = await wkData(base, env, L ? L.day : refToday(), ctx); } catch (e) { console.log("weekend data", e && e.message); } }
   let page = null; try { page = mdWeekendPage(h.html, base, sv, wx, xd); } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
+  try { page = crumbTidy(redirectLinks(page)); } catch (e) { }   // Dec 9 2026: the old state and town links point at the Virginia guides
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
   // Dec 4 2026: every Christmas Live link opens on the city, or on each event's own town (livelink.js)
   try { const ob = MOVES.from.get(base) || base; page = livePage(page, ob + "/this-weekend", await getGlobe(ctx), null); } catch (e) { console.log("weekend live", e && e.message); }
@@ -10896,6 +10897,63 @@ var RTT_REDIRECTS_DUP2 = {
   "/christmas-events/city-of-bentonvilles-lighting-of-the-square-ar": "/christmas-events/city-of-bentonville-lighting-of-the-square-ar",
   "/christmas-events/christmas-at-cantigny-light-show-wheaton-il": "/christmas-events/a-marvelous-christmas-light-show-wheaton-il"
 };
+/* Dec 9 2026 (Matt): Virginia's town pages, the old state page and the old Roanoke guide 301 to the Virginia guides that
+   took them in (docs/virginia-regions.md). Each town's today-and-this-weekend page goes to its guide's weekend page. */
+var VA_GUIDES = {
+  "/virginia-events/northern-virginia/best-christmas-activities": ["alexandria", "arlington", "ashburn", "centreville", "chantilly", "dale-city", "fairfax", "front-royal", "herndon", "leesburg", "manassas",
+    "mclean", "middleburg", "occoquan", "reston", "south-riding", "stafford", "sterling", "vienna", "warrenton", "woodbridge"],
+  "/virginia-events/hampton-roads/best-christmas-activities": ["chesapeake", "franklin", "hampton", "newport-news", "portsmouth", "smithfield", "suffolk", "williamsburg", "yorktown"],
+  "/virginia-events/roanoke-blue-ridge/best-christmas-activities": ["appomattox", "bedford", "blacksburg", "christiansburg", "floyd", "forest", "lynchburg", "roanoke", "salem", "shawsville", "vinton"],
+  "/virginia-events/best-christmas-activities": ["ashland", "charlottesville", "culpeper", "danville", "fredericksburg", "harrisonburg", "powhatan", "spotsylvania-courthouse", "waynesboro"]
+};
+for (const [g, towns] of Object.entries(VA_GUIDES)) for (const t of towns) {
+  RTT_REDIRECTS[`/christmas-events/${t}-va`] = g; RTT_REDIRECTS[`/christmas-events/${t}-va/this-weekend`] = g + "/this-weekend";
+}
+RTT_REDIRECTS["/christmas-events/virginia"] = "/virginia-events/best-christmas-activities";
+RTT_REDIRECTS["/christmas-events/virginia/this-weekend"] = "/virginia-events/best-christmas-activities/this-weekend";
+RTT_REDIRECTS["/virginia-events/roanoke/best-christmas-activities"] = "/virginia-events/roanoke-blue-ridge/best-christmas-activities";
+RTT_REDIRECTS["/virginia-events/roanoke/best-christmas-activities/this-weekend"] = "/virginia-events/roanoke-blue-ridge/best-christmas-activities/this-weekend";
+/* Dec 9 2026 (Matt): a Virginia event's breadcrumb reads Christmas Events > Virginia > its region or city guide > event,
+   or Christmas Events > Virginia > event when no region guide has it. After redirectLinks points the old state and town
+   links at the guides, each guide link is named for its guide (not the old town) and a step that repeats the one
+   before it (a town that now leads to the state guide) is dropped, in the visible trail and in the BreadcrumbList. */
+var VA_GUIDE_NAMES = { "/virginia-events/best-christmas-activities": "Virginia", "/virginia-events/northern-virginia/best-christmas-activities": "Northern Virginia",
+  "/virginia-events/hampton-roads/best-christmas-activities": "Hampton Roads", "/virginia-events/roanoke-blue-ridge/best-christmas-activities": "Roanoke and the Blue Ridge",
+  "/virginia-events/richmond/best-christmas-activities": "Richmond", "/virginia-events/norfolk/best-christmas-activities": "Norfolk", "/virginia-events/virginia-beach/best-christmas-activities": "Virginia Beach" };
+function crumbTidy(html) {
+  if (!html || !html.includes("/virginia-events/")) return html;
+  const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
+  let out = html.replace(/<ol class="rvx-crumb">([\s\S]*?)<\/ol>/g, (m, inner) => {
+    if (!inner.includes("/virginia-events/")) return m;
+    let last = ""; const keep = [];
+    for (const li of inner.match(/<li\b[\s\S]*?<\/li>/g) || []) {
+      const k = key((li.match(/href="([^"]+)"/) || [])[1]);
+      if (k && k === last) continue; if (k) last = k;
+      const n = VA_GUIDE_NAMES[k]; keep.push(n ? li.replace(/(<a\b[^>]*>)[^<]*(<\/a>)/, `$1${n}$2`) : li);
+    }
+    return `<ol class="rvx-crumb">${keep.join("")}</ol>`;
+  });
+  out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => {
+    if (!j.includes('"BreadcrumbList"') || !j.includes("/virginia-events/")) return m;
+    let o; try { o = JSON.parse(j); } catch (e) { return m; }
+    let ch = false;
+    for (const n of (Array.isArray(o["@graph"]) ? o["@graph"] : [o])) {
+      if (!n || n["@type"] !== "BreadcrumbList" || !Array.isArray(n.itemListElement)) continue;
+      let last = ""; const L = [];
+      for (const x of n.itemListElement) {
+        const k = key(typeof x.item === "string" ? x.item : x.item && (x.item["@id"] || x.item.url));
+        if (k && k === last) { ch = true; continue; } if (k) last = k;
+        const g = VA_GUIDE_NAMES[k]; if (g && x.name !== g) { x.name = g; ch = true; }
+        L.push(x);
+      }
+      L.forEach((x, i) => { if (x.position !== i + 1) { x.position = i + 1; ch = true; } });
+      n.itemListElement = L;
+    }
+    return ch ? a + JSON.stringify(o).replace(/</g, "\\u003c") + b : m;
+  });
+  return out;
+}
+__name(crumbTidy, "crumbTidy");
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   if (!html || !RTT_REDIRECT_KEYS.some((k) => html.includes(k))) return html;
@@ -11842,6 +11900,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // gate is switched off on every page, not only /christmas-events/ (goLayer): flagship guides and every other page
           try { out = noFilterGate(out); } catch (e) {}
           try { out = redirectLinks(out); } catch (e) {}
+          try { out = crumbTidy(out); } catch (e) {}
           try { out = await trEventLinks(out, ctx, env); } catch (e) {}
           const noIdx = RTT_NOINDEX.has(normPath(new URL(req.url).pathname));
           if (noIdx) { try { out = noindexPage(out); } catch (e) {} }
@@ -11991,5 +12050,5 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy };
 export { siteDietOnly };
