@@ -175,6 +175,15 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   - Not for a visitor whose device asks for reduced motion, not while a video or dialog is open (it waits for the
     next page), not on phones or tablets, not on the follow-up pages.
   - GA4: `live_push_bell_sleigh`.
+- **The site-wide Christmas Live pop-up is retired** (Matt, Dec 9: "can you remove the site wide christmas live pop
+  up?"). The pop-up was `RallyPromo` in `embed.js`, started on every page by the "Christmas Live loader" block in
+  the Squarespace footer for a visitor who had not seen it. The bell's loader, which runs first (in `<head>`), now
+  sets the pop-up's own "already shown" marks (`window.__rtlp`, `localStorage` `rtl-promo-live`), so the footer block
+  returns at once: no pop-up, and `embed.js` (73 KB compressed) is no longer downloaded on ordinary pages. Nothing
+  changed in Squarespace or in `rally-social`. `embed.js` still loads where it is used (the Christmas Live page, the
+  event page strips). The bell's own invite no longer treats "has seen the pop-up" as a sign the visitor has settled
+  in; it still opens by itself only on a third page of a visit, on the Christmas Live page, or for a subscriber of
+  the email list. To bring the pop-up back, remove the two marks from the loader in `worker/src/bell/index.js`.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither

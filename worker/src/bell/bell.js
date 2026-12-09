@@ -571,7 +571,8 @@
     try {
       if (!canPush || Notification.permission !== "default") return;
       if (+get("rtl-bell-n") >= 2 || now - (+get("rtl-bell-t") || 0) < 3 * 864e5) return;
-      if (location.pathname.indexOf(LIVE) && pv < 3 && !get("rtl-promo-live") && !get("rg-in")) return;
+      // (until Dec 9 the Christmas Live pop-up having been seen also counted; the pop-up is retired and its mark is set for everyone)
+      if (location.pathname.indexOf(LIVE) && pv < 3 && !get("rg-in")) return;
     } catch (e) { return; }
     var lastBusy = 0, tries = 0, poll = setInterval(function () {
       if (gone || isOpen || done()) return clearInterval(poll);
