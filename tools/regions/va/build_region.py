@@ -404,6 +404,8 @@ for x, y in [('"Adding this to our Christmas list! ', '"Adding this to our Chris
              ('"The elves are on it!"', '"The elves are on it."'), ('just sent a magic link to', 'just sent a link to'), ('"You unlocked a bonus door!"', '"You unlocked a bonus door."'),
              ('"Ho ho ho!"', '"Ho ho ho."')]:
     out = out.replace(x, y)
+# Dec 9 2026 (Gulf Coast): the planner's heading id said -va in every state; other states get their own code (Virginia unchanged)
+if ST != 'VA': out = out.replace('plan-h-va', 'plan-h-' + ST.lower())
 # leftovers between the old faq box and the parents' faq: keep only what is not Roanoke content
 assert 'city-roanoke' not in out, 'old anchor left'
 vis = re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', out[out.index('<div class="rtt-post"'):])

@@ -1,0 +1,276 @@
+{
+ "slug": "christmas-at-owa-foley-al",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa",
+  "start_date": "2026-12-11",
+  "end_date": "2026-12-23",
+  "start_time": "17:00",
+  "end_time": "20:00",
+  "timezone": "America/Chicago",
+  "website": "https://visitowa.com/christmas-at-owa/",
+  "ticket_link": "https://visitowa.com/christmas-at-owa-events/",
+  "venue_name": "Downtown OWA",
+  "venue_city": "Foley",
+  "venue_state": "AL",
+  "venue_country": "United States",
+  "cost": "",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "OWA Parks and Resort",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa",
+  "title": "Christmas at OWA: Elf Academy, Crafts and Breakfast with",
+  "description": "Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa: Dec 11 to Dec 23, Downtown OWA, Foley, AL.",
+  "where_short": "Downtown OWA, Foley",
+  "when_long": "Elf Academy December 11 (5 to 8 pm) and 12 (1 to 7 pm); Crafts with Santa December 18 from 4 pm and December 19 to 21 and 23 from 2 pm; Breakfast with Santa December 19 to 23, 8:30 to 11 am",
+  "when_short": "Dec 11 to Dec 23",
+  "cost_short": "Breakfast with Santa by ticket on OWA’s page; crafts with Santa free; no price listed for Elf Academy",
+  "ages_short": "All ages",
+  "about": [
+   "OWA turns Downtown OWA in Foley into a Christmas village. At Elf Academy kids work through elf activities to become honorary elves, and on the Crafts with Santa nights there are craft stations (stockings, reindeer food, snow globes), cookies and hot cocoa, a Jolly Trolley and photos with Santa.",
+   "Breakfast with Santa runs every morning from December 19 to 23, with a holiday breakfast, a photo with Santa and reindeer food to take home for Christmas Eve. OWA says the crafts with Santa afterward are free."
+  ],
+  "ld_description": "OWA turns Downtown OWA in Foley into a Christmas village. At Elf Academy kids work through elf activities to become honorary elves, and on the Crafts with Santa nights there are craft stations (stockings, reindeer food, snow globes), cookies and hot cocoa, a Jolly Trolley and photos with Santa. Breakfast with Santa runs every morning from December 19 to 23, with a holiday breakfast, a photo with Santa and reindeer food to take home for Christmas Eve. OWA says the crafts with Santa afterward are free.",
+  "schedule_note": "Dates and times come from OWA Parks and Resort's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Breakfast with Santa by ticket on OWA’s page; crafts with Santa free; no price listed for Elf Academy"
+   ]
+  ],
+  "price_note": "Prices are set by OWA Parks and Resort and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Downtown OWA",
+    "name": "Downtown OWA",
+    "street": "1501 S OWA Blvd",
+    "city": "Foley",
+    "zip": "36535",
+    "geo": [
+     30.37401,
+     -87.65923
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Book a breakfast on December 19, 20, 21 or 23 and stay for the free crafts with Santa that start at 2 pm.",
+  "faq": [
+   [
+    "When is Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa in 2026?",
+    "Elf Academy December 11 (5 to 8 pm) and 12 (1 to 7 pm); Crafts with Santa December 18 from 4 pm and December 19 to 21 and 23 from 2 pm; Breakfast with Santa December 19 to 23, 8:30 to 11 am."
+   ],
+   [
+    "Where is Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa?",
+    "Downtown OWA, 1501 S OWA Blvd, Foley, AL 36535."
+   ],
+   [
+    "How much does Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa cost?",
+    "Breakfast with Santa by ticket on OWA’s page; crafts with Santa free; no price listed for Elf Academy."
+   ],
+   [
+    "What ages is Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa?",
+    "Sign-up: required ahead of time. Details are on OWA Parks and Resort's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Mobile and the Gulf Coast",
+    "url": "/alabama-events/mobile-gulf-coast/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Alabama",
+   "url": "/christmas-events/alabama"
+  },
+  "filter": {
+   "ty": "santa crafts food",
+   "fl": "",
+   "town": "Foley"
+  },
+  "hero_sub": "OWA turns Downtown OWA in Foley into a Christmas village.",
+  "card": {
+   "tag": "Santa visit",
+   "date_badge": [
+    "Dec",
+    "11",
+    "to Dec 23"
+   ],
+   "when": "Elf Academy December 11 (5 to 8 pm) and 12 (1 to 7 pm); Crafts with Santa December 18 from 4 pm and December 19 to 21 and 23 from 2 pm; Breakfast with Santa December 19 to 23, 8:30 to 11 am",
+   "where": "Downtown OWA, Foley",
+   "cost": "Breakfast with Santa by ticket on OWA’s page; crafts with Santa free; no price listed for Elf Academy",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Foley, AL",
+  "hero_chips": [
+   "Dec 11 to Dec 23",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by OWA Parks and Resort.",
+  "card_pills": [
+   "Santa visit"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Elf Academy December 11 (5 to 8 pm) and 12 (1 to 7 pm); Crafts with Santa December 18 from 4 pm and December 19 to 21 and 23 from 2 pm; Breakfast with Santa December 19 to 23, 8:30 to 11 am",
+    "12 dates listed below"
+   ],
+   [
+    "where",
+    "Downtown OWA",
+    "1501 S OWA Blvd, Foley"
+   ],
+   [
+    "cost",
+    "Breakfast with Santa by ticket on OWA’s page; crafts with Santa free; no price listed for Elf Academy",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "OWA Parks and Resort"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with OWA Parks and Resort.",
+  "organizer_url": "https://visitowa.com/christmas-at-owa/",
+  "dates_list": [
+   [
+    "Friday, December 11, 2026",
+    "5 pm to 8 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "1 pm to 7 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "4 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "8:30 am to 11 am"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "2 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "8:30 am to 11 am"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "2 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "8:30 am to 11 am"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "2 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "8:30 am to 11 am"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "8:30 am to 11 am"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "2 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/magic-christmas-in-lights-theodore-al",
+    "tag": "Christmas lights",
+    "name": "Magic Christmas in Lights at Bellingrath Gardens",
+    "when": "Dec 9",
+    "where": "Theodore",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/christmas-nights-in-lights-mobile-al",
+    "tag": "Christmas lights",
+    "name": "Christmas Nights in Lights at Dauphin Way Baptist Church",
+    "when": "Dec 9",
+    "where": "Mobile",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/coastal-christmas-walk-daphne-al",
+    "tag": "Christmas lights",
+    "name": "Coastal Christmas Walk at Coastal Church",
+    "when": "Dec 11",
+    "where": "Daphne",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Mobile and the Gulf Coast",
+  "quick": [
+   [
+    "When is Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa in 2026?",
+    "Elf Academy December 11 (5 to 8 pm) and 12 (1 to 7 pm); Crafts with Santa December 18 from 4 pm and December 19 to 21 and 23 from 2 pm; Breakfast with Santa December 19 to 23, 8:30 to 11 am."
+   ],
+   [
+    "Where is Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa?",
+    "Downtown OWA, 1501 S OWA Blvd, Foley, AL 36535."
+   ],
+   [
+    "How much does Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa cost?",
+    "Breakfast with Santa by ticket on OWA’s page; crafts with Santa free; no price listed for Elf Academy."
+   ],
+   [
+    "What ages is Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa?",
+    "Sign-up: required ahead of time. Details are on OWA Parks and Resort's page, linked on this page."
+   ],
+   [
+    "Who runs Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa?",
+    "Christmas at OWA: Elf Academy, Crafts and Breakfast with Santa is hosted by OWA Parks and Resort. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://visitowa.com/christmas-at-owa-events/"
+  }
+ }
+}

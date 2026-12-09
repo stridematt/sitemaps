@@ -8,4 +8,4 @@
 - Files I will change: tools/regions/va/*.py (state-aware, Virginia output unchanged), tools/regions/al/*, worker/src/wk-cities/*-al.js,
   worker/src/wk-cities/index.js, worker/src/flagship-pages.js, worker/src/index.js (AL redirects, crumbs, holds), worker/test/*al*
 - Files I will regenerate: tools/regions/al/*.sql
-- Status: North Alabama done (PR #899, released in the next PR); Gulf Coast in research; state guide and merge to come
+- Status: North Alabama done and released (PRs #899, #900); Mobile and the Gulf Coast built Dec 9 (branch al/gulf-coast, session https://claude.ai/code/session_01Y5NcmNn3tuF9ieGKXty1bL), waiting for merge and review; state guide and merge to come

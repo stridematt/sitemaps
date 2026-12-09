@@ -448,7 +448,7 @@ python3 -B dryrun_sql.py ev_hr hr-region.sql hr-fixes.sql   # must print "ok" fo
 - `mk_region_sql.py`: place `US-VA/<key>`, a `gone` row at `/christmas-events/<key>-va`, a `live` `main` row at the guide
   (same place, so `MOVES` joins them), new events (venue, event, 2026 edition, occurrences, event page, page_detail)
   numbered from the number you pass, and listings for every card. Record the next free number in
-  `region-guide-playbook.md` (after North Alabama: **RTT-0099032**).
+  `region-guide-playbook.md` (after Mobile and the Gulf Coast: **RTT-0099034**).
 - `mk_fix_region.py`: for each stored card: venue and coordinates, edition dates (keeps an earlier start), price text,
   source, free flag (1 host says free, 0 a $ price, NULL none), page_detail, and the coming dates (future rows the host no
   longer lists are deleted, the checked rows inserted; past rows are never touched).
