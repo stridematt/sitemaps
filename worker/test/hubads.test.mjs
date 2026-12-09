@@ -45,4 +45,41 @@ await t("pass holders get none", async () => {
   const w = await page(); w.document.documentElement.classList.add("rtt-adfree"); w.document.querySelector("[data-xn-try]").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
   render(w, 6); await sleep(800); assert.equal(w.document.querySelectorAll("aside.rtt-ad--feed").length, 0);
 });
+// Dec 9 2026 (Matt): one in-feed ad between the night scene and the search ticket, on the first view
+const HUBSRC = `<html><head></head><body><article id="rtt-christmas-events-kids"><div class="xn-night" id="xn-night"><p class="xn-live" data-no-subnote>x</p></div>\n  <div class="xn-ticket" role="search" aria-label="Find Christmas events by city, state or country" id="find"><input id="xn-q"></div><div id="xn-out"></div></article></body></html>`;
+await t("top ad: placed between the night scene and the search, once, with no <ins> waiting in the page", () => {
+  const o = hubAdsLean(HUBSRC);
+  assert.match(o, /id="xn-night">[\s\S]*<\/div>\s*<style id="rtt-hub-top-css">[\s\S]*?<\/style><aside class="rtt-ad rtt-ad--hub" id="rtt-hub-top" aria-label="Advertisement"><p class="rtt-ad__label">Advertisement<\/p><\/aside><div class="xn-ticket"/);
+  assert.equal(o.split('id="rtt-hub-top"').length, 2); assert.equal(hubAdsLean(o), o);
+  assert.ok(!/<ins/.test(o.slice(0, o.indexOf('id="rtt-hub-ads"'))), "the <ins> is added when the ad is asked for");
+  assert.ok(!hubAdsLean("<html><body><div class=\"xn-ticket\"></div></body></html>").includes('id="rtt-hub-top"'), "not without the night scene before the ticket");
+  assert.ok(!o.includes("rtt-ad--top"), "not the class the site's 728px banner uses");
+});
+async function hub(setup, cls) {
+  const dom = new JSDOM(hubAdsLean(HUBSRC).replace("<html>", cls ? `<html class="${cls}">` : "<html>"), { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/christmas-events-for-kids", pretendToBeVisual: true,
+    beforeParse(w) { w.__loads = 0; w.__push = []; w.rttHubAdLoad = () => { w.__loads++; }; w.rttAdPush = (b) => { w.__push.push(b.id); }; w.gtag = (a, name) => { (w.__ev = w.__ev || []).push(name); }; setup && setup(w); } });
+  const w = dom.window; await sleep(150);
+  return w;
+}
+await t("top ad: filled after the page has loaded (no IntersectionObserver in this browser: at once), once", async () => {
+  const w = await hub(); const b = w.document.getElementById("rtt-hub-top");
+  assert.equal(w.__loads, 1, "Google's script is asked for"); assert.deepEqual(w.__push, ["rtt-hub-top"]);
+  const ins = b.querySelector("ins.adsbygoogle");
+  assert.ok(ins && ins.getAttribute("data-ad-slot") === "8923300643" && ins.getAttribute("data-ad-format") === "fluid" && ins.getAttribute("data-ad-layout-key") === "-hh+z+68-1u-8p" && ins.getAttribute("data-ad-client") === "ca-pub-9969492367151468");
+  assert.ok(w.__ev.includes("hub_top_ad"));
+  // it does not switch on the in-feed ad: the first view's list still gets none
+  w.document.getElementById("xn-out").innerHTML = '<ul class="xn-list">' + "<li>e</li>".repeat(6) + "</ul>"; await sleep(800);
+  assert.equal(w.document.querySelectorAll("aside.rtt-ad--feed").length, 0);
+});
+await t("top ad: waits until it is near the screen", async () => {
+  let cb = null;
+  const w = await hub((x) => { x.IntersectionObserver = function (f, o) { cb = f; x.__io = o; this.observe = () => {}; this.disconnect = () => { x.__off = 1; }; }; });
+  assert.equal(w.__loads, 0); assert.ok(!w.document.querySelector("#rtt-hub-top ins")); assert.equal(w.__io.rootMargin, "600px 0px");
+  cb([{ isIntersecting: false }]); assert.equal(w.__loads, 0);
+  cb([{ isIntersecting: true }]); assert.equal(w.__loads, 1); assert.equal(w.__off, 1); assert.ok(w.document.querySelector("#rtt-hub-top ins"));
+});
+await t("top ad: never for pass holders or the kids view", async () => {
+  for (const c of ["rtt-adfree", "rtt-kids-mode"]) { const w = await hub(null, c); assert.equal(w.__loads, 0, c); assert.ok(!w.document.querySelector("#rtt-hub-top ins"), c); }
+  const w = await hub((x) => { x.rttAdGate = () => {}; }); assert.equal(w.__loads, 0, "the gate says no");
+});
 console.log(n, "hub ads tests passed");
