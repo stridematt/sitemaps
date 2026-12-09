@@ -4,6 +4,7 @@ import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, homeFind } from "./livelink.js";
 import { cookieSlim } from "./cookiebar.js";
+import { noSticky } from "./nosticky.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN } from "./trains.js";
 var __defProp = Object.defineProperty;
@@ -10946,7 +10947,7 @@ function noAdTips(html) {
 }
 function siteDietOnly(html, p) {
   const mu = MUSEUM_PATH_RE.test(p);
-  return cookieSlim(noAdTips(html)).replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
+  return cookieSlim(noSticky(noAdTips(html))).replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
     if (/ld\+json|\bsrc=/i.test(attrs)) return m;
     for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? (mu && sig === "var PROMOS=[" ? noBookPromo(m) : m) : "";
     return m;
