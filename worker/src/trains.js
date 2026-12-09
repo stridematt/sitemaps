@@ -2855,6 +2855,24 @@ var MUSEUM_HERO = {
         alt: "Santa and Mrs. Claus with two children in matching red plaid pajamas and a conductor inside a decorated caboose", cap: "Santa and Mrs. Claus in a private caboose" },
     ],
   },
+  "/museums/sam-shortline-excursion-train-cordele-georgia": {
+    variant: "band",
+    credit: { name: "SAM Shortline Excursion Train", url: "https://www.samshortline.com/" },
+    // Dec 9 2026 (batch 6, museum agent E): no Christmas train photo exists. The railroad's Christmas pages
+    // (cordeleholidaytrain, candycaneexpress, plainschristmaslighting) carry only stock backgrounds (a snowflake frame,
+    // a candy cane pattern, a decorated tree) and the site-wide header photo, and every FareHarbor item image,
+    // the Christmas ones included, is a daytime train under 650px wide. So the header is the railroad's own lead photo,
+    // the train crossing the Lake Blackshear trestle (used in the post); the 21:9 band at 50% 58% keeps both
+    // locomotives, the coaches and the reflection (checked Dec 9). The Plains Express aerial follows in "more".
+    photos: [
+      { key: "sam-blackshear-trestle", w: 2400, h: 1349, src: "https://static.wixstatic.com/media/7d05f5_cfb0c9ceda4543ce9e10c1d7e5f0f44c~mv2.jpg/v1/fit/w_2400,h_1350,al_c,q_85/7d05f5_cfb0c9ceda4543ce9e10c1d7e5f0f44c~mv2.jpg",
+        alt: "Two orange SAM Shortline locomotives pulling green, red and blue coaches across a low wooden trestle over Lake Blackshear, reflected in still water", cap: "Crossing Lake Blackshear on the way to Plains" },
+    ],
+    more: [
+      { key: "sam-plains-aerial", w: 1200, h: 675, src: "https://cdn.filestackcontent.com/resize=width:1200/zd9QITWhSzmxvhTOMqcO",
+        alt: "Aerial view of the SAM Shortline train with two orange locomotives passing through a small Georgia town on a sunny day", cap: "The train in town on a Plains trip" },
+    ],
+  },
   "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
     variant: "band",
     credit: { name: "Zanesville & Western Scenic Railroad", url: "https://zwsr.org/" },

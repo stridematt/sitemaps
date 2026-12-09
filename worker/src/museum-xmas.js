@@ -516,11 +516,28 @@ export const MUSEUM_XMAS = {
     lead: "Santa's Trolley: a heated antique trolley out to Blacklog Narrows, and Santa greets every child on board.",
     why: "'rockhill trolley museum' (84) leads." },
   "/museums/sam-shortline-excursion-train-cordele-georgia": {
-    rides: ["ga-cordele"],
-    titles: ["SAM Shortline Cordele Train Ride {year}: Holiday Train", "SAM Shortline {year}: Cordele Holiday Train"],
-    h1: "SAM Shortline: Cordele Holiday Train ({year})",
+    rides: ["ga-cordele", "ga-candycane", "ga-plains"],
+    // Dec 9 2026 (batch 6, museum agent E; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
+    // Console, 90 days: the page's one search with 20 or more impressions is 'cordele ga train ride' (20 at 10.6, no
+    // click, under its 2 to 3% line); the railroad's name follows ('sam shortline' 7 at 9.0, 'sam shortline excursion
+    // train' 7 at 12.0, no clicks). The ride page owns 'cordele holiday train' (35 at 8.3, 5.7%). The old title ended on
+    // "Holiday Train", the Christmas train's own name. The title now leads with the searcher's words, then the railroad
+    // and Tickets; the H1 and description cover every kind of train; the opener links each Christmas train by name.
+    titles: ["Cordele GA Train Ride {year}: SAM Shortline Tickets", "SAM Shortline Tickets {year}: Cordele Train Rides"],
+    h1: "SAM Shortline Excursion Train Tickets and Schedule: Cordele Train Rides to Plains, Christmas and Thomas ({year})",
+    desc: "Cordele, GA train ride tickets for {year}: every SAM Shortline trip to Plains, plus Christmas, Thomas and dinner trains, with dates, classes and live prices.",
     lead: "The Cordele Holiday Train: a one-hour SAM Shortline ride from downtown Cordele, with Santa and a gift for every passenger.",
-    why: "'cordele ga train ride' (19) and 'sam shortline' lead." },
+    // facts: samshortline.com, History of the SAM (read December 9, 2026): the South Western and its lessee the Central
+    // charged rates Americus called exorbitant and discriminatory, and the Central "allegedly retaliated" by taking
+    // Americus off its system maps as "Way Station No. 9"; Samuel Hugh Hawkins, an Americus lawyer and banker, led local
+    // investors in forming the Americus, Preston & Lumpkin in 1884; renamed the Savannah, Americus & Montgomery in 1888;
+    // its holding company laid out towns east of Americus, Cordele among them. New Georgia Encyclopedia, "Cordele"
+    // (Carlise E. Womack, last edited June 22, 2022): Cordele founded in 1888, named after Cordelia, the eldest daughter
+    // of Colonel Samuel Hawkins (1835 to 1905), president of the SAM; in 1999 the state began buying portions of the old
+    // SAM main line, and the SAM Shortline began to run again in 2002 from Georgia Veterans Memorial State Park to Plains.
+    histLine: "Why Americus built its own railroad in 1884, and the towns it laid out along the track, Cordele among them",
+    hook: "The SAM Shortline rides a railroad that a snubbed town built for itself. In the early 1880s the merchants of Americus said the only line through town charged them unfair rates, and its owners reportedly struck the name Americus from their maps and called it Way Station No. 9. So in 1884 Samuel Hugh Hawkins, an Americus lawyer and banker, led local investors in building their own railroad, and as it pushed east it laid out new towns along the track. Cordele, founded in 1888, is named for his eldest daughter, Cordelia. The state began buying back the old main line in 1999, and since 2002 your family can ride its vintage coaches across Lake Blackshear to Plains.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'cordele ga train ride' (20 impressions, position 10.6, 0% against a 2 to 3% line), under its line. Smaller: 'sam shortline' (7, 9.0, 0%), 'sam shortline excursion train' (7, 12.0, 0%), 'cordele ga train' (2, 19), 'thomas the train cordele ga' (2, 19.5), 'sam train' (2, 13.5), 'sam shortline excursion train tickets' (1, 17). Page total 5 clicks from 483 impressions (position 11.1). Ride page /christmas-train-rides/georgia/cordele-holiday-train: 'cordele holiday train' (35, 8.3, 5.7%, over its line). Last 28 days: museum 1 click from 305 impressions (11.2); Cordele Holiday Train page 7 from 258 (8.2); Candy Cane Express page 4 from 194 (9.6); Plains Christmas Lighting page 1 from 112 (10.9). Old title 'SAM Shortline Cordele Train Ride {year}: Holiday Train'. Recheck 'cordele ga train ride' and the railroad's name 28 days after this ships." },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
     rides: ["ny-corinth"],
     // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize

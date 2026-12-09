@@ -5185,7 +5185,6 @@
 "ga-cordele": {
 "sched": {
 "2026-12-11": [
-"15:30",
 "17:00",
 "18:30",
 "20:00"
@@ -5197,7 +5196,6 @@
 "20:00"
 ],
 "2026-12-18": [
-"15:30",
 "17:00",
 "18:30",
 "20:00"
@@ -5218,8 +5216,8 @@
 "source": "https://www.samshortline.com/cordeleholidaytrain",
 "status": "none",
 "from": "guide",
-"checked": "2026-12-08",
-"departures": 16,
+"checked": "2026-12-09",
+"departures": 14,
 "sold_times": {
 "2026-12-12": [
 "15:30"
