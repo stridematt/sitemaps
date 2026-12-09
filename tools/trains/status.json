@@ -1010,42 +1010,42 @@
  "oh-lebanon": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 15 days listed, December 4 to December 23 (checked December 4, 2026)",
-  "price": "Coach Class $45 adults, $40 children 2 to 17 and seniors; Deluxe Class $55 adults, $50 children and seniors; infants under 2 without a seat $10",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking pages on December 9, 2026: December 10 to 21 trains, and December 22 and 23 trains, which cost $10 more.",
+  "tickets": "On sale: seats on every one of the 13 days left, December 10 to December 23, except Saturday, December 12, when no train runs (checked December 9, 2026)",
+  "price": "Coach Class $45 adults, $40 children 2 to 17 and seniors; Deluxe Class $55 adults, $50 children and seniors (December 22 and 23: $10 more in each class); infants under 2 without a seat $10",
   "price_low": 40,
-  "price_high": 55,
+  "price_high": 65,
   "tiers": [
    [
     "Coach Class adult (18 to 61)",
     45.0,
-    "prices shown for Thursday, December 10 at 6 pm"
+    "December 10 to 21; $55 on December 22 and 23"
    ],
    [
     "Coach Class child (2 to 17)",
     40.0,
-    ""
+    "$50 on December 22 and 23"
    ],
    [
     "Coach Class senior (62+)",
     40.0,
-    ""
+    "$50 on December 22 and 23"
    ],
    [
     "Deluxe Class adult (18 to 61)",
     55.0,
-    ""
+    "December 10 to 21; $65 on December 22 and 23"
    ],
    [
     "Deluxe Class child (2 to 17)",
     50.0,
-    ""
+    "$60 on December 22 and 23"
    ],
    [
     "Deluxe Class senior (62+)",
     50.0,
-    ""
+    "$60 on December 22 and 23"
    ],
    [
     "Infant under 2, no seat",

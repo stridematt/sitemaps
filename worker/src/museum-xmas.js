@@ -204,10 +204,26 @@ export const MUSEUM_XMAS = {
     why: "'leadville train tickets' (51) and 'leadville railroad tickets' (41) lead." },
   "/museums/lebanon-mason-monroe-railroad-ohio": {
     rides: ["oh-lebanon"],
-    titles: ["North Pole Express Lebanon Ohio {year}: LM&M Railroad", "Lebanon Ohio Christmas Train {year}: North Pole Express"],
-    h1: "Lebanon Mason Monroe Railroad: North Pole Express ({year})",
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard). Search Console, 90 days: the North Pole Express
+    // ride page owns the Christmas searches ('north pole express lebanon ohio' 307 impressions at 7.9 there against 124
+    // at 13.8 here; 'lebanon polar express' 188 at 5.8; 'lebanon christmas train' 155 at 7.8), so the old title, which
+    // led with the train's name, only competed with it. This page's own searches are the town's train ride and the
+    // railroad ('lebanon train ride' 95 at 8.1, 'lebanon train' 72 at 9.3, 'lebanon train ride schedule' 27 at 7.3,
+    // 'lebanon mason monroe railroad tickets' 21 at 9.5), all under their CTR line, so the title leads with "Lebanon
+    // Train Ride" and the railroad, and the opener links the North Pole Express to its ride page.
+    titles: ["Lebanon Train Ride {year}: LM&M Railroad Tickets and Schedule", "Lebanon Mason Monroe Railroad {year}: Tickets and Schedule"],
+    h1: "Lebanon Mason Monroe Railroad Tickets and Schedule: Christmas, Pumpkin and Character Train Rides ({year})",
+    desc: "Lebanon train rides on the LM&M Railroad in {year}: every Christmas, pumpkin and character train from downtown Lebanon, Ohio, with dates, seats and live prices.",
     lead: "The North Pole Express: a 75-minute Christmas train from downtown Lebanon, Ohio, with Santa and his elves aboard and a souvenir bell for every child.",
-    why: "'north pole express lebanon ohio' (87), 'the north pole express lebanon ohio' (33) and 'christmas train lebanon ohio' (22) lead." },
+    // facts: lebanonrr.com History (1845 Little Miami bypass for the 0.63% grade; much of the Miami Valley Railway's
+    // money from Lebanon's citizens; first train 1881; three commuter trains every morning to Court Street; the one-day
+    // change to standard gauge in 1894; Conrail 1976 and the city's purchase of six miles; coaches 101 to 104 built in
+    // 1930 for the Delaware, Lackawanna and Western as electric cars); Norwood Historical Society, "Transportation"
+    // (the whole C., L. & N. switched to standard gauge on September 16, 1894); National Park Service, Thomas Edison
+    // NHP photo archive (Edison driving the first electric train on the Lackawanna, Hoboken, September 3, 1930)
+    histLine: "The town that paid for its own railroad twice, and the 1930 Lackawanna coaches you ride today",
+    hook: "In 1845 the railroad from Cincinnati swung around Lebanon, because the climb into town was too steep for the engines of the day. So the town paid for its own: Lebanon's citizens raised much of the money for a narrow gauge line that arrived in 1881 and ran three commuter trains to Cincinnati every morning, and on September 16, 1894 its whole length was moved to standard gauge in a single day. When Conrail took over the region's railroads in 1976 and this line faced abandonment, the city bought six miles of it. Today your family rides those rails in 1930 Lackawanna coaches, built for the electric commuter line whose first train Thomas Edison drove himself.",
+    why: "Dec 9 2026, Search Console 90 days, this page: 'north pole express lebanon ohio' (124 impressions, position 13.8, 0% CTR; the ride page has it at 7.9), 'lebanon train ride' (95, 8.1, 1.05% against a 3% line), 'lebanon train' (72, 9.3, 0% against 3%), 'the north pole express lebanon ohio' (33, 9.9, 0%), 'lebanon mason monroe railroad' (30, 37.3), 'christmas train lebanon ohio' (27, 16.7), 'lebanon train ride schedule' (27, 7.3, 0% against 5%), 'polar express lebanon ohio' (22, 14.4, 4.5%, over its 1.5% line), 'lm&m railroad' (22, 38.6), 'lebanon mason monroe railroad tickets' (21, 9.5, 0% against 3%), 'lebanon ohio christmas train' (20, 15.3, 0%). Last 28 days: this page 15 clicks from 1,752 impressions at 15.9; the North Pole Express page 46 from 3,302 at 7.3. Before: title 'North Pole Express Lebanon Ohio 2026: LM&M Railroad'. Recheck 'lebanon train ride', 'lebanon train' and the tickets search on January 6, 2027." },
   "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania": {
     rides: ["pa-muddycreekforks"],
     titles: ["Ma & Pa Railroad {year}: Christmas City Express", "Muddy Creek Forks Christmas Train {year}"],
