@@ -466,6 +466,26 @@ A = [
       host=('Burncoat Center for Arts and Wellness', 'https://www.eventbrite.com/e/worcester-wonderland-festival-dec-12th-4-7pm-tickets-2004841868999'), signup='Tickets'),
 ]
 
+# Dec 9 2026 (Matt: every Massachusetts event on a guide): the event pages not yet on a guide, built by ev_import.py from
+# the event pages themselves (dates, cost, ages, host link, tip and the day each was checked). Boston's go on the city guide.
+_GC = {'/massachusetts-events/north-shore/best-christmas-activities': 'ns', '/massachusetts-events/merrimack-valley/best-christmas-activities': 'mv',
+       '/massachusetts-events/metrowest/best-christmas-activities': 'mw', '/massachusetts-events/south-shore/best-christmas-activities': 'ss',
+       '/massachusetts-events/southeastern-massachusetts/best-christmas-activities': 'se', '/massachusetts-events/best-christmas-activities': 'ma'}
+_RC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'recheck.json')))
+def recheck(_x):
+    # the Dec 9 recheck on each host's page (recheck.json): drop what the host contradicts, date the rest
+    if _x['slug'] in _RC['dropped']: return None
+    _x = dict(_x)
+    if _x['slug'] not in _RC['carried']: _x['checked'] = _RC['checked']
+    if _x['slug'] in _RC['no_free']: _x['free'] = False; _x['cost'] = 'No price listed by the host'; _x['signup'] = 'Details on the host&rsquo;s page'
+    return _x
+for _cp, _xs in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'events_import.json'))).items():
+    if _cp not in _GC: continue
+    for _x in filter(None, map(recheck, _xs)):
+        A.append(dict(g=_GC[_cp], slug=_x['slug'], n=_x['n'], town=_x['town'], tag=_x['tag'], ty=_x['ty'], venue=_x['venue'], street=_x['street'],
+                      loc=_x['loc'], zip=_x['zip'], geo=_x['geo'], d=_x['d'], when=_x['when'], cost=_x['cost'], free=_x['free'], ages=_x['ages'],
+                      body=_x['body'], tip=_x['tip'], host=tuple(_x['host']), signup=_x['signup'], checked=_x['checked'], imported=True))
+
 for _e in A:
     _e.setdefault('new', False)
     _e['src'] = _e['host'][1]

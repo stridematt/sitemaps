@@ -256,5 +256,9 @@
   "tools/regions/al/pages",
   "tools/regions/va/pages"
  ],
- "allow_magic": []
+ "allow_magic": [
+  "Making Magic Holiday Party",
+  "Making Magic Character Performers"
+ ],
+ "recheck": "recheck.json"
 }

@@ -23,6 +23,8 @@ andlist = lambda xs: ', '.join(xs[:-1]) + (' and ' if len(xs) > 1 else '') + xs[
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 CHECKED_L = f'{MONL[int(CHECKED[5:7]) - 1]} {int(CHECKED[8:])}, {CHECKED[:4]}'
+# Dec 9 2026 (Massachusetts, every event): a card built from an event page keeps the day that page was checked on the host
+CL = lambda c: f'{MONL[int(c[5:7]) - 1]} {int(c[8:])}, {c[:4]}'
 WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 a = lambda s: H.escape(H.unescape(s), quote=True)        # attribute (input may hold entities)
 t = lambda s: H.escape(H.unescape(s), quote=False)       # text
@@ -87,7 +89,7 @@ def card(e):
     host, hurl = e['host']
     tip = (f'<details class="rtt-xd rtt-xd--tip"><summary><span class="rtt-xd__sp" aria-hidden="true">&#10022;</span><span>Expand to see the parent tip</span><span class="rtt-xd__sp rtt-xd__sp--2" aria-hidden="true">&#10022;</span></summary><div class="rtt-xd__b">'
            f'{body}<p class="rtt-ev__tip"><b>Parent tip:</b> {e["tip"]}</p><dl><dt>Host</dt><dd><a href="{a(e["src"])}" target="_blank" rel="noopener">{t(host)}<span class="rtt-sr"> (opens in a new tab)</span></a></dd>'
-           f'<dt>Address</dt><dd>{mapa}</dd><dt>Sign-up</dt><dd>{t(e["signup"])}</dd><dt>Confirmed</dt><dd>On the host&rsquo;s page, checked <time datetime="{CHECKED}">{CHECKED_L}</time></dd></dl></div></details>')
+           f'<dt>Address</dt><dd>{mapa}</dd><dt>Sign-up</dt><dd>{t(e["signup"])}</dd><dt>Confirmed</dt><dd>On the host&rsquo;s page, checked <time datetime="{e.get('checked', CHECKED)}">{CL(e.get('checked', CHECKED))}</time></dd></dl></div></details>')
     nm = a(e['n'])
     tail = (f'<a class="rtt-pe-ride__book" href="/christmas-events/{e["slug"]}" data-rtt-evp="{e["slug"]}"><span class="rtt-xb"><span>See photos, dates and full details</span><small>Hours, prices and directions</small></span></a>\n'
             f'  <div class="rtt-alc" data-al-src="event_card" data-al-ev="{key}" data-al-name="{nm}"><div class="rtt-alc__p"><h4>{ALC_SVG}<span>New events near {t(e["town"])} every week</span></h4><p>{ALC_LINES[sum(map(ord, e["slug"])) % len(ALC_LINES)].format(town=t(e["town"]))}</p><form data-al novalidate><label class="sr" for="rtt-alc-{key}">Your email</label><input id="rtt-alc-{key}" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Get weekly updates</button></form><p class="rtt-alc__err" role="alert"></p><p class="rtt-alc__fine">Free. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p></div></div>'
