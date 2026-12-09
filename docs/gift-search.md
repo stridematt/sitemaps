@@ -240,6 +240,13 @@ The outing planner shows a Gifts card that sends plan users to the hub, and the 
 
 On `/christmas-live-around-the-world` the Worker (`liveGifts()` in `worker/src/livelink.js`) hides the top ad slot (the house banner or Google banner under the page header) and puts a gift guide card there instead, in the page's HTML: "Find the perfect gift in one tap", age buttons 1 to 10 (each opens the hub already searched for that age) and "See all the gift guides". Ad-free pass holders do not see it. Clicks send `live_gift_cta` (age) and tag the visit, so the gift events that follow carry `entry: live`. To bring the old banner back, remove the `liveGifts` call in `worker/src/index.js`.
 
+**Dec 9 2026: an ad under the card** (Matt: "put an ad here on christmas live between the gift finder and christmas
+live"). `liveGifts()` now also puts one in-feed ad (AdSense unit 8923300643, `LIVE_AD_HTML`) between the gift card and
+the globe. The page's own top banner stays hidden; the new ad sits before the gift card's script, because the rule
+above hides whatever follows that script. The spot and its styles are in the page (120px kept for it), and the ad is
+asked for after the page has loaded, once the spot is within 600px of the screen, through the site's ad gate (never
+for pass holders or the kids view). GA4: `live_top_ad`.
+
 ## SEO titles and descriptions on the 80 age guides (Dec 4 2026)
 
 Titles and descriptions were rewritten from Search Console data. The full record, with old values and how to roll back, is in `docs/gift-seo-changes.md`.
