@@ -319,6 +319,13 @@ def parse_guide(state, html, raw=None):
     for r in rides:
         if not r['name']:
             r['name'] = r['headline'].split(':', 1)[-1].strip().rstrip('.')
+        # Dec 9 2026 (Conway Scenic review): an operator written as '<the train> (on the <railroad>)' made the name
+        # 'Journey to the North Pole at Journey to the North Pole (on the Conway Scenic Railroad)'; the railroad is the
+        # one in brackets. The page address does not change (assign_pages drops the 'at <railroad>' part either way).
+        m = re.match(r'^(.+?)\s*\(on (?:the )?(.+?)\)$', r['railroad'] or '')
+        if m and slug(m.group(1)) in slug(r['name']):
+            old_rr, r['railroad'] = r['railroad'], m.group(2).strip()
+            r['name'] = r['name'].replace(' at ' + old_rr, ' at ' + r['railroad'])
     return rides
 
 
