@@ -2375,11 +2375,14 @@ var MUSEUM_HERO = {
   "/museums/colebrookdale-railroad-boyertown-pennsylvania": {
     variant: "band",
     credit: { name: "Colebrookdale Railroad", url: "https://www.colebrookdalerailroad.com/" },
+    // Dec 8 2026 (Matt: "the first image on these pages should be a christmas train photo"): the night boarding photo
+    // at the decorated Boyertown station leads (the railroad's own Winter Wonderland page uses it as its main image); the
+    // autumn photo moves to the gallery
     photos: [
-      { key: "cbd-1", w: 1799, h: 947, src: "https://cdn.filestackcontent.com/bAZgCmumRpDNxqr97yVP", alt: "A blue Colebrookdale Railroad diesel pulling vintage cars through autumn trees in the Secret Valley", cap: "Through the Secret Valley" },
+      { key: "cbd-2", w: 2559, h: 1920, src: "https://cdn.filestackcontent.com/ehLX2Kd0TI2xX56qzCSJ", alt: "The Colebrookdale Railroad's train at night beside the lit Boyertown station and its Christmas tree, a conductor waiting on the platform", cap: "Christmas at the Boyertown station" },
     ],
     more: [
-      { key: "cbd-2", w: 2559, h: 1920, src: "https://cdn.filestackcontent.com/ehLX2Kd0TI2xX56qzCSJ", alt: "Boarding the Colebrookdale Railroad at night beside the lit Boyertown station and a Christmas tree", cap: "Boarding the Colebrookdale Railroad at night beside the lit Boyertown station and a Christmas tree" },
+      { key: "cbd-1", w: 1799, h: 947, src: "https://cdn.filestackcontent.com/bAZgCmumRpDNxqr97yVP", alt: "A blue Colebrookdale Railroad diesel pulling vintage cars through autumn trees in the Secret Valley", cap: "Through the Secret Valley" },
       { key: "cbd-3", w: 2048, h: 1542, src: "https://cdn.filestackcontent.com/qy91T5F9R5iuMzOpAeUP", alt: "A restored Colebrookdale dining car with chandeliers and set tables", cap: "A restored Colebrookdale dining car with chandeliers and set tables" },
       { key: "cbd-4", w: 2560, h: 1928, src: "https://cdn.filestackcontent.com/JNbSWSMbTEOwiLWsL3pl", alt: "Santa reading to children in pajamas inside the decorated Boyertown station", cap: "Santa reading to children in pajamas inside the decorated Boyertown station" },
     ],

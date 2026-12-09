@@ -81,6 +81,11 @@ Ads and Rally promotion
 - No Rally book ads of any kind on museum pages (flip book, book cards, signed copy, boarding pass popup, house ad).
 - Coloring pages only for Museum Verified museums that have their own custom book.
 - Railroad and FareHarbor photos are fine, always credited.
+- The first photo (the header band, and so the share image) is a Christmas train photo whenever the railroad runs
+  Christmas trains and one can be found (Matt, Dec 8). Look first at the railroad's own Christmas excursion pages: their
+  main image (`og:image`) is usually the best one. Check the gallery (`more` in `MUSEUM_HERO`) before adding a new
+  photo; Colebrookdale's was already there at a higher resolution. The band crops to 21:9 at 50% 58%, so check that
+  the train stays in frame on desktop and phone.
 
 Design
 - Match the Arkansas & Missouri page. Tokens: ink `#231c19`, red `#8c1005`, red hover `#a8170b`, pine `#1f3326`,
