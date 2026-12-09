@@ -2560,6 +2560,21 @@ var MUSEUM_HERO = {
       { key: "stourbridge-4", w: 1387, h: 780, src: "https://cdn.filestackcontent.com/rkAqnN12SVKvVW6WrWBK", alt: "Black and gold FP7A No. 9880 in Pennsylvania lettering speeding past summer trees", cap: "Black and gold FP7A No. 9880 in Pennsylvania lettering speeding past summer trees" },
     ],
   },
+  "/museums/tennessee-valley-railroad-museum-chattanooga": {
+    variant: "band",
+    credit: { name: "Tennessee Valley Railroad Museum", url: "https://www.tvrail.com/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): Santa waving under the lit North Pole arch at the North Pole
+    // Limited's stop, the decorated platform behind him (FareHarbor item 257268, the North Pole Limited's own photos).
+    // The 21:9 band at 50% 58% keeps Santa and the arch in frame on desktop and phone (checked Dec 9).
+    photos: [
+      { key: "tvrm-npl-arch", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/hvCGgKk7SmGCeHzlJ7Rf", alt: "Santa waving under a glowing red and blue North Pole arch at night, the North Pole Limited's lit platform behind him", cap: "Santa at the North Pole stop of the North Pole Limited" },
+    ],
+    more: [
+      { key: "tvrm-npl-platform", w: 1052, h: 553, src: "https://cdn.filestackcontent.com/7eKDkLpbSQh1c9DqWKsT", alt: "The North Pole Limited's headlight beside the North Pole platform at night, its roof strung with white lights and two snowmen on the platform", cap: "The North Pole Limited arriving at the North Pole" },
+      { key: "tvrm-lights-ec", w: 2560, h: 1440, src: "https://cdn.filestackcontent.com/PHC6Tq6KQGnmmRcxP6Tg", alt: "A vintage coach wrapped in colored lights at the East Chattanooga platform, the station sign and a garlanded post beside it", cap: "East Chattanooga station on a holiday lights night" },
+      { key: "tvrm-mrl-steam", w: 1280, h: 800, src: "https://www.tvrail.com/wp-content/uploads/sites/4651/2021/02/missionary-ridge-local-train-photo-bridge-4.jpg", alt: "A black steam locomotive trailing smoke crosses a wooden bridge between green trees, pulling maroon passenger coaches", cap: "Steam on a Missionary Ridge bridge" },
+    ],
+  },
   "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {
     variant: "band",
     credit: { name: "Virginia & Truckee Railroad", url: "https://www.virginiatruckee.com/" },
