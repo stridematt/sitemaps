@@ -9,7 +9,7 @@ for (const w of [390,1360]) {
   const p=await ctx.newPage(); await p.route(u=>u.href.split('?')[0]===url,r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}));
   await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000}); await p.waitForTimeout(4000);
   await p.evaluate(()=>{document.querySelectorAll('details.rtt-mf').forEach(d=>d.open=true);document.querySelectorAll('.sqs-cookie-banner-v2,[class*=cookie-banner],#rtt-cc').forEach(e=>e.remove())});
-  for (const id of (process.env.IDS||'christmas,story,trips,rides').split(',')) { const el=p.locator('#'+id).first(); if(!(await el.count())) continue; await el.scrollIntoViewIfNeeded(); const bb=await el.boundingBox(); await p.screenshot({path:`s-${id}-${w}.png`,clip:{x:0,y:Math.max(0,bb.y),width:w,height:Math.min(bb.height,w<700?2600:1700)},fullPage:false}).catch(async e=>{await el.screenshot({path:`s-${id}-${w}.png`})}); }
+  for (const id of (process.env.IDS||'christmas,story,trips,rides').split(',')) { const el=p.locator('#'+id).first(); if(!(await el.count())) continue; await el.scrollIntoViewIfNeeded(); const bb=await el.boundingBox(); const sy=await p.evaluate(()=>scrollY); await p.screenshot({path:`s-${id}-${w}.png`,fullPage:true,clip:{x:0,y:Math.max(0,bb.y+sy),width:w,height:Math.min(bb.height,w<700?2600:1700)}}).catch(async e=>{await el.screenshot({path:`s-${id}-${w}.png`})}); }
   await ctx.close();
 }
 await b.close();

@@ -1620,7 +1620,10 @@ function trMuseumXmas(html, path, T) {
   const nm0 = (t) => trShortName(t).replace(/^Magical /, "");
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
   const main = live.find((t) => trBk(t)) || live[0];
-  const nextOf = (t) => { const d = trLocal(t.tz).day, n = trNextRun(t, d); return n && t.exact ? (n === d ? "today" : trDateLong(n).replace(/^[A-Za-z]+, /, "")) : ""; };
+  // Dec 9 2026 (South Carolina Railroad Museum): "next train" skips dates already sold out (the Twilight Express said
+  // December 11, which was full)
+  const nextOf = (t) => { const d = trLocal(t.tz).day, so = t.sold_dates || [], n = t.exact && t.dates ? t.dates.find((x) => x >= d && !so.includes(x)) || null : trNextRun(t, d);
+    return n && t.exact ? (n === d ? "today" : trDateLong(n).replace(/^[A-Za-z]+, /, "")) : ""; };
   const when = (t) => { const sp = trSpan(t), n = nextOf(t); return `${sp ? `${sp}${/\d{4}$/.test(sp) ? "" : `, ${Y}`}` : Y}${n ? `, next train ${n}` : ""}`; };
   // the opener: the researched lead, then when each train runs, then where to book
   const dates = live.length === 1 ? `It runs ${when(main)}.` : `${live.map((t) => `${nm(t)}${town(t) && !/ from /.test(nm(t)) && live.some((x) => town(x) !== town(t)) ? ` from ${town(t)}` : ""}: ${when(t)}`).join("; ")}.`;
