@@ -362,6 +362,14 @@ function trCounts(list, day) {
 }
 function trNum(n) { return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n); }
 function trPlural(n, one, many) { return `${n} ${n === 1 ? one : many || one + "s"}`; }
+/* The weekend glance panel's line under each day's train count (Dec 9 2026, Kansas weekend QA): one time reads "2 pm",
+   not "2 pm to 2 pm"; when a train that day has no times listed the count says "timed", so "2 trains" over "1 timed
+   departure" adds up; no times at all points to the ride pages. x is a day from trWeekendPage: deps are [time or null, train]. */
+export function trGlanceDeps(x) {
+  const n = x.deps.filter((y) => y[0]).length, a = x.first && trTime(x.first[0]), z = x.last && trTime(x.last[0]);
+  if (!n) return "times on each ride page";
+  return `${trPlural(n, x.deps.some((y) => !y[0]) ? "timed departure" : "departure")}${a === z ? `, ${a}` : `, ${a} to ${z}`}`;
+}
 
 /* ---------- structured data ---------- */
 var TR_ORG = TR_SITE + "/#org";
@@ -5523,7 +5531,7 @@ function trWeekendPage(guideHtml, st, T, deps, img) {
   ].filter(Boolean).join(" ");
   // the glance panel
   const glance = [
-    ...D.map((x) => [WDN[trWd(x.d)], `${x.rides.length}<small>${x.rides.length ? `${trPlural(x.deps.filter((y) => y[0]).length, "departure")}${x.first ? `, ${trTime(x.first[0])} to ${trTime(x.last[0])}` : ""}` : "no trains listed"}</small>`]),
+    ...D.map((x) => [WDN[trWd(x.d)], `${x.rides.length}<small>${x.rides.length ? `${trGlanceDeps(x)}` : "no trains listed"}</small>`]),
     wkL.length ? ["Tickets", `${openWk.length} of ${wkL.length}<small>${soldWk.length ? `still on sale; ${soldWk.length} sold out` : "still on sale"}</small>`] : null,
     fam ? ["Family of four", `${trMoney(fam[1])}<small>on ${trEsc(nm(fam[0]))}</small>`] : cheap ? ["Lowest fare", `${trEsc(trPrice(cheap))}<small>${trEsc(nm(cheap))}</small>`] : null
   ].filter(Boolean);
