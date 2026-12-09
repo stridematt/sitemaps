@@ -358,6 +358,11 @@ out = out.replace('gift-christmas-events-roanoke-va', f'gift-{R["key"]}')
 if R.get('nb'):
     out = re.sub(r'(<nav class="rtt-nb"[^>]*>\s*<p class="rtt-nb__k">[^<]*</p>\s*<ul>)[\s\S]*?(</ul>\s*</nav>)',
                  lambda m: m.group(1) + ''.join(f'<li><a href="{a(u)}">Christmas Events for Kids in {t(n)}</a></li>' for u, n in R['nb']) + m.group(2), out, count=1)
+# Dec 9 2026 (Matt): the state guide's region finder sits under the lede, and the regions are regions, not "towns near
+# Virginia" (regions_nav.py; it also drops the old nearby strip and renames the foot strip)
+if R.get('state'):
+    import regions_nav
+    out = regions_nav.apply(out)
 # Dec 9 2026 (Hampton Roads QA): the share popup's per-event data (D.ev: when, town, free) and hashtag were still the
 # Roanoke guide's, and the filter gate said "the perfect Roanoke Christmas outing". Rebuilt from this page's cards.
 def _shw(e):

@@ -27,3 +27,14 @@ Each has a weekend page at `<flagship>/this-weekend`.
     Full steps: [region-guide-playbook.md](region-guide-playbook.md).
   - Member town pages 301 through `RTT_REDIRECTS` pairs, added only after Matt's review.
   - The member towns' events are repointed (`city_path`, `page_listings`) to the region by one SQL file per region.
+
+## Region finder on the state guide (Dec 9 2026, Matt)
+
+Matt: the state page should name the other flagship guides as regions, not towns, near the top, so a reader can find
+every Christmas event in Virginia from it. `tools/regions/va/regions_nav.py` puts "Find Christmas events by region" right
+under the lede: Northern Virginia, Richmond, Hampton Roads (with the Norfolk and Virginia Beach guides), Roanoke and the
+Blue Ridge, each with its towns and weekend page, then this page's own part (Central Virginia, the Shenandoah Valley and
+Southside) with jump links to each town's first card, and Washington, DC. It removes the old "Christmas events near
+Virginia" strip, which the Worker folded as "Towns near Virginia", and renames the foot strip to "regions and cities".
+`build_region.py` applies it to the state guide; run `python3 regions_nav.py <stored block>` to apply it to a stored
+block (idempotent). Jump links correct themselves while the lazily drawn cards above them grow.
