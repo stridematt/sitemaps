@@ -251,10 +251,34 @@ export const MUSEUM_XMAS = {
     why: "No Search Console data yet for this page; the title names the railroad and its Santa train." },
   "/museums/danbury-railway-museum-connecticut": {
     rides: ["ct-danbury"],
-    titles: ["Danbury Christmas Train {year}: Danbury Railway Museum", "Danbury Santa Train {year}: Danbury Railway Museum"],
-    h1: "Danbury Railway Museum: Santa Trains ({year})",
+    // Dec 9 2026 (batch 7, museum agent A, to the Colebrookdale standard). Search Console, 28 days to Dec 8: the page's
+    // own search, 'danbury railway museum tickets', shows 54 times at position 6.7 with no click (line 7 to 8%), the
+    // biggest miss on the page. The old title led with "Danbury Christmas Train" and its second choice with "Danbury
+    // Santa Train", the searches the ride page owns ('danbury christmas train' at 4.2 and 'danbury santa train' at 4.5 on
+    // /christmas-train-rides/connecticut/santa-trains-danbury; the museum page shows for them at 9.5 and 9.6 with no
+    // click). So the title now answers the tickets search in the searcher's words, adds the hours people come for, and
+    // names no train. Old title "Danbury Christmas Train {year}: Danbury Railway Museum", old H1 "Danbury Railway
+    // Museum: Santa Trains ({year})".
+    titles: ["Danbury Railway Museum Tickets {year}: Santa Train and Hours", "Danbury Railway Museum Tickets {year}: Christmas Trains"],
+    h1: "Danbury Railway Museum Tickets and Schedule: Santa Trains, Yard Rides and Cab Rides ({year})",
+    desc: "Danbury Railway Museum tickets for {year}: Santa train dates, weekend yard rides, cab rides, hours, admission and live prices at the 1903 Union Station.",
+    names: { "ct-danbury": "First Gift Express" },
     lead: "The Danbury Railway Museum's Santa train: a ride through the lit rail yard, then the first gift of Christmas from Santa and Mrs. Claus.",
-    why: "'danbury railway museum tickets' (47), 'danbury christmas train' (40) and 'danbury santa train' (32) lead." },
+    // facts: National Register of Historic Places nomination, "New Haven Railroad Danbury Turntable" (NRIS 05001048,
+    // listed September 15, 2005; prepared by Bruce Clouette for the Connecticut Commission on Culture & Tourism): the
+    // only surviving intact turntable in Connecticut; Danbury's railroads came under the New Haven in the 1890s (the
+    // Housatonic leased 1892, the New England 1898), which gave the city one depot on White Street and moved freight and
+    // repairs from Railroad Place to the White Street yards; the old turntable on Railroad Place was only 48 feet across,
+    // "appropriate for the small 4-4-0 steam engines of the 1870s"; the 95-foot 4-inch girder, designed and built by Geo.
+    // P. Nichols & Bro. of Chicago (fabricated by the American Bridge Company, completed 1916), could handle "all but the
+    // very largest" New Haven steam engines; it lies several hundred yards east of the station. Danbury Railway Museum,
+    // Turntable page: repair facility begun 1917, roundhouse torn down January 1966, two fires in the back shops,
+    // volunteers dug the pit out and had the table turning again in the early 2000s. Union Station page: three
+    // railroads, one depot opened July 13, 1903; Hitchcock filmed Strangers on a Train there (1951). All read December
+    // 9, 2026. The two sources date the table differently (1916 completed, 1917 begun), so the hook gives no year.
+    histLine: "The New Haven's 95-foot steam turntable, the last intact one in Connecticut, beside the 1903 station Hitchcock filmed",
+    hook: "Danbury's first railroad turntable, on Railroad Place, was only 48 feet across, sized for the little steam engines of the 1870s. Once the New Haven Railroad had taken over the hat city's railroads in the 1890s, it gave them one depot, the 1903 Union Station on White Street, and moved its repair shops into the yard behind it, where a 95-foot turntable built by George P. Nichols & Bro. of Chicago could swing all but its very largest steam engines. Steam ended, the engine house came down in 1966 and fires gutted the back shops, yet that table is the only intact railroad turntable left in Connecticut. Volunteers dug it out of the rubble and have it turning again, several hundred yards from the curved platform Alfred Hitchcock filmed for Strangers on a Train.",
+    why: "Dec 9 2026, Search Console 28 days to Dec 8: museum page 'danbury railway museum tickets' 54 impressions at 6.7 (0% CTR, line 7 to 8%: under), 'danbury christmas train' 40 at 9.5 (0%, line 3%) and 'danbury santa train' 32 at 9.6 (0%, line 3%), both owned by the ride page, which ranks 4.2 and 4.5 for them. Under 20: 'santa train danbury ct' 7 at 7.1, 'danbury railway museum' 6 at 10.5, 'danbury railroad museum' 4 at 10.5. 90 days: 'danbury railway museum tickets' 60 at 6.8, 'danbury christmas train' 44 at 9.1, 'danbury santa train' 38 at 8.8, all 0 clicks. Page totals, 28 days: museum 0 clicks from 268 impressions (8.7); Santa train ride page 15 from 195 (6.1). Recheck 'danbury railway museum tickets' 28 days after this ships." },
   "/museums/east-broad-top-railroad-rockhill-furnace-pennsylvania": {
     rides: ["pa-ebt"],
     // Dec 9 2026 (museum agent C, to the Colebrookdale standard). Search Console, 90 days: 1,388 impressions at an
