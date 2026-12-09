@@ -178,6 +178,8 @@ assert s.count('<script type="application/ld+json">') == 1
 
 # house rules on the visible page (the train's own product name stays only inside URLs)
 vis = H.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style|svg)\b[\s\S]*?</\1>', ' ', s)))
+# Lead review (live QA): the breadcrumb's current page was 3.9 to 1 (playbook 9c).
+rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}</style><nav class="rtt-mp-crumb"')
 for bad in ['—', '–', '!', 'magical', 'Magical', 'magic', 'Magic', 'unforgettable', 'nestled', 'boasts', 'in the heart of', ' - ', 'travel guide']:
     assert bad not in vis, (bad, vis[max(0, vis.find(bad) - 80):vis.find(bad) + 30])
 open(os.path.join(here, slug + '.html'), 'w').write(s)
