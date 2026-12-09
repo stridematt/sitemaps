@@ -365,6 +365,7 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days: museum page 2 clicks from 1,388 impressions at position 26.4; no query had 20 impressions (all under the CTR table's floor), so nothing to measure against its line. Listed: 'east broad top railroad schedule' (1, 54), 'east broad top railroad christmas' (1, 49), 'east broad top railroad and coal company upcoming events' (1, 20), 'east broad top 10' (3, 92). Ride page (Christmas in Coal Country) 158 impressions at 7.4, no clicks. Last 28 days: museum 1 click from 672 impressions (34.7); ride page 0 from 144 (7.1). Recheck the railroad's name and 'east broad top railroad tickets' 28 days after this ships." },
   "/museums/everett-railroad-hollidaysburg-pennsylvania": {
     rides: ["pa-hollidaysburg"],
+    names: { "pa-hollidaysburg": "the Santa Express" },
     // Dec 9 2026 (batch 8, museum agent E; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
     // Console, 90 days: the museum page's one search with 20 or more impressions is the railroad's name, 'everett
     // railroad' (21 at 7.9, no click, under its 3% line); then the town's train ride searches ('hollidaysburg train' 9
