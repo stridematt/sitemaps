@@ -293,15 +293,6 @@ export const FHDN_RIDES = {
   "ncry",
   175626
  ],
- "ca-napa": [
-  "winetrain",
-  [
-   381604,
-   381615,
-   382832,
-   468415
-  ]
- ],
  "co-antonito": [
   "cumbrestoltec",
   [

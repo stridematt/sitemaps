@@ -3824,5 +3824,15 @@
   "note": "Louisa sells only Table seating for the Santa Express; coach and Upper Dome seats are Staunton only.",
   "source": "https://fareharbor.com/embeds/book/buckinghambranch/items/643103/calendar/",
   "checked": "2026-12-09"
+ },
+ "ca-napa": {
+  "status": "update",
+  "tickets": "On sale on the Wine Train's own site: on December 9 its booking calendar showed the next Santa journeys with seats on December 10, 11 and 16 (evenings) and the afternoon journeys on December 21, 22 and 23 (checked December 9, 2026)",
+  "season": "Select evenings in December 2026 (check-in from 4:00 pm, departure 6:10 pm, back about 8:00 pm), plus afternoon journeys on December 21, 22 and 23 (departure 12:25 pm, back about 2:25 pm)",
+  "price": "From $143.59 a person in Santa's Cookie Car, $213.44 for the Gourmet Holiday Express or Jingle on the Rails dinners and $266.48 in the Very Merry Vista Dome, fees included (the Wine Train's starting prices on December 9, 2026; fares change with demand)",
+  "price_low": 143.59,
+  "note": "The Wine Train moved its booking from FareHarbor to its own checkout; FareHarbor's calendars for the four Santa items show no dates, which made Rally's seat check call the ride sold out. Removed from fhdn.json the same day.",
+  "source": "https://www.winetrain.com/our-experiences/santa-train-jolly-journeys/",
+  "checked": "2026-12-09"
  }
 }
