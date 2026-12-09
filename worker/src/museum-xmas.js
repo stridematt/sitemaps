@@ -472,10 +472,34 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table in brackets): 'north judson train ride' 96 impressions, position 6.4, 0% [5%]; 'hoosier valley railroad museum' 71, 7.8, 0% [3%]; 'north judson train rides' 31, 6.6, 0% [5%]; 'north judson train' 28, 9.0, 0% [3%]. Every one is under its line. Smaller: 'north judson santa train' 17 at 8.7, 'north judson train ride pumpkin patch' 14 at 9.1, 'pumpkin train ride indiana' 14 at 11.1, 'north judson train museum' 12 at 9.3, 'hoosier valley railroad museum tickets' 10 at 12.0, 'north judson christmas train ride' 9 at 9.1. Page totals: 90 days 3 clicks from 860 impressions (0.35%, position 8.2); 28 days 2 from 235 (position 8.8). Ride page /christmas-train-rides/indiana/santa-trains-north-judson (28 and 90 days the same, new page): 3 clicks from 213 (1.4%, position 6.8); 'north judson christmas train' 16 at 8.1 (1 click), 'north judson santa train' 10 at 6.8 (1 click), 'santa train north judson' 9 at 7.9, 'santa train north judson indiana' 9 at 6.8, 'north judson holiday train' 8 at 9.1. Old title 'North Judson Train Rides {year}: Hoosier Valley Santa Train' (Dec 8). Recheck the train ride lines and the museum's name 28 days after this ships." },
   "/museums/kentucky-railway-museum-new-haven": {
     rides: ["ky-new-haven-brunch-with-santa", "ky-new-haven-day", "ky-new-haven-evening"],
-    titles: ["Kentucky Railway Museum Tickets {year}: Santa Trains", "Kentucky Railway Museum {year}: Brunch with Santa"],
-    h1: "Kentucky Railway Museum: Christmas Trains in New Haven ({year})",
-    lead: "Christmas at the Kentucky Railway Museum in New Haven: Brunch with Santa, a short train to Gethsemane for brunch with Santa, plus its Santa trains.",
-    why: "'kentucky railway museum tickets' and 'new haven train ride' lead." },
+    // Dec 9 2026 (batch 8, museum agent I, to the Colebrookdale standard). Search Console, 90 days: the page's own
+    // searches are the museum's name with tickets ('kentucky railway museum tickets' 17 impressions at 11.2, no click)
+    // and the town's train ride ('new haven train ride' 8 at 8.6, 'new haven train museum' 5 at 9.8); no query reached
+    // 20 impressions, so no CTR line applies. The Christmas searches belong to the ride pages: 'new haven christmas
+    // train', 'new haven santa train', 'north pole express new haven ky' and the 'polar express new haven' family land on
+    // /christmas-train-rides/kentucky/north-pole-express-new-haven at 4.5 to 9.7. So the title answers the tickets search
+    // and names no train; "Santa Trains" came out of it because the ride pages' titles say "New Haven Santa Train". Old
+    // title "Kentucky Railway Museum Tickets {year}: Santa Trains", old H1 "Kentucky Railway Museum: Christmas Trains in
+    // New Haven ({year})".
+    titles: ["Kentucky Railway Museum Tickets {year}: Christmas Trains", "Kentucky Railway Museum {year}: Tickets and Schedule"],
+    h1: "Kentucky Railway Museum Tickets and Schedule: Christmas, Boston and Gethsemane Trains and Cab Rides ({year})",
+    desc: "Kentucky Railway Museum tickets for {year} in New Haven: every Christmas train, Boston and Gethsemane ride and cab ride, with dates, live prices and history.",
+    lead: "Brunch with Santa: a 30-minute train from New Haven to Gethsemane, brunch and a visit with Santa at The Legacy at Log Still, then the train back.",
+    // facts: National Register of Historic Places nomination, "L & N Steam Locomotive #152" (prepared by David F.
+    // Tagliarino for the Kentucky Railway Museum and the Louisville Chapter, NRHS; state certification October 26,
+    // 1974): built by Rogers Locomotive Works at Paterson, New Jersey, in 1905 for $13,406; furnished the motive power for
+    // Theodore Roosevelt's 1912 campaign train between Louisville and Cincinnati; withdrawn February 17, 1953, the last
+    // "K" class Pacific; John E. Tilford, L&N president 1950 to 1959, who decided to dieselize, sent the Master Mechanic a
+    // personal order not to scrap it. kyrail.org History (NRHS chapter 1948; chartered 1954 with No. 152 donated; River
+    // Road subject to flooding; the Ormsby Village lease not renewed past 1993; 17 miles of the Lebanon Branch bought from
+    // CSX at about $30,000 a mile; New Haven opened July 4, 1990) and FAQ ("In 1855 the first rails were laid on the
+    // Lebanon Branch", "the most historic and oldest portion of the entire Louisville & Nashville Railroad").
+    // Kentucky Historical Society, ExploreKYHistory "Battle at Lebanon" (marker 600, Tim Talbott): Lebanon sat on an L&N
+    // spur line, a ready target for Confederate cavalry; on July 5, 1863 Union troops held Lebanon's L&N depot for about
+    // five hours until John Hunt Morgan's men set fire to it. All read December 9, 2026.
+    histLine: "L&N 152, the engine that pulled Theodore Roosevelt's 1912 campaign train, and the 1855 Lebanon Branch the museum owns",
+    hook: "In 1912 an L&N passenger engine built in 1905, No. 152, pulled Theodore Roosevelt's campaign train between Louisville and Cincinnati. When the railroad gave up steam, its president, John E. Tilford, sent a personal order that this one engine was not to be scrapped, and it became the engine that started the Kentucky Railway Museum, chartered in 1954. After a flood-prone first home on River Road and a lease near Ormsby Village that would not be renewed, the museum bought 17 miles of the L&N's Lebanon Branch in 1990: track first laid in 1855, which the museum calls the oldest part of the whole L&N. The branch was a Civil War target too, and in July 1863 John Hunt Morgan's raiders burned the L&N depot at Lebanon to force out the Union soldiers holding it. Today the museum's trains leave a brick depot in New Haven for the Rolling Fork River valley.",
+    why: "Dec 9 2026, Search Console 90 days: museum page 'kentucky railway museum tickets' 17 impressions at 11.2 (0 clicks), 'new haven train ride' 8 at 8.6, 'new haven train museum' 5 at 9.8, 'kentucky railway museum' 4 at 19, 'kentucky train museum' 3 at 22.7, 'new haven ky train ride' 3 at 6; none reached 20, so no CTR line applies. Ride pages, 90 days: North Pole Express 'polar express new haven ky' 18 at 4.7 (1 click), 'new haven christmas train' 17 at 9.7, 'new haven santa train' 16 at 7.9, 'new haven polar express' 14 at 5.4, 'north pole express new haven ky' 9 at 4.6; Santa Claus Express 'santa train new haven ky' 5 at 7.2. Page totals, 28 days: museum 1 click from 132 impressions (9.2); North Pole Express 7 from 460 (10.1); Santa Claus Express 2 from 138 (10.2); Brunch with Santa 4 from 68 (7.0). Recheck 'kentucky railway museum tickets' 28 days after this ships." },
   "/museums/leadville-colorado-and-southern-railroad": {
     rides: ["co-leadville"],
     titles: ["Leadville Train Tickets {year}: Holiday Express", "Leadville Railroad Holiday Express {year}"],
