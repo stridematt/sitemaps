@@ -1563,6 +1563,13 @@ function trMuseumNoStore(html) {
   }
   // structured data: no Amazon in any ld+json block (the post body's Book node and the site-wide graph alike)
   out = trNoAmazonLd(out);
+  // the site-wide "We're sorry about the ads" house card (Remove ads for $1) stays off the upgraded museum pages
+  // (Matt, Dec 8): its header script exits before it reserves room under the top ad or loads the card's script, and
+  // the card itself is hidden should it arrive another way. Other pages keep it.
+  if (out.includes("amx-page")) {
+    out = out.replace('d.classList.add("rtt-ha-ftop");', "return;");
+    if (!out.includes('id="rtt-mu-nohouse"')) out = out.replace(/<\/head>/, () => '<style id="rtt-mu-nohouse">.rtt-house-ad{display:none!important}</style></head>');
+  }
   // kids coloring card: no Rally book watercolor (Matt, Dec 8); the card's words take the full width
   out = out.replace(/<div class="kz-rally">\s*<img\b[^>]*Rally_Takes_The_Train(?:_Page_\d+)?\.(?:png|jpe?g)[^>]*>/g, '<div class="kz-rally" style="grid-template-columns:minmax(0,1fr)">');
   if (out.includes('id="ke-gate-tpl"') && !out.includes('id="rtt-mu-nobook-gate"')) out = out.replace(/<\/head>/, () => TR_MU_GATE_CSS + "</head>");

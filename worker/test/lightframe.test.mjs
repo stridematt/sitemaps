@@ -456,6 +456,15 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.ok(o.includes('{"@type":"Museum","name":"A"}') && o.includes("{bad amazon.com/x"), "blocks without Amazon, or that do not parse, are left as they were");
     assert.equal(TR.trNoAmazonLd(o), o, "runs once");
   }
+  // the "We're sorry about the ads" house card: off the upgraded (A&M) museum pages, kept elsewhere
+  { const hs = '<script data-cfasync="false">(function(){var p=location.pathname,d=document.documentElement;if(p==="/")return;d.classList.add("rtt-ha-ftop");var S="";})();</script>';
+    const up = TR.trMuseumNoStore(`<html><head>${hs}</head><body><div class="rtt-post amx-page"></div></body></html>`);
+    assert.ok(!up.includes('d.classList.add("rtt-ha-ftop")') && up.includes("if(p===\"/\")return;return;var S"), "header script exits before the house card");
+    assert.ok(up.includes('<style id="rtt-mu-nohouse">.rtt-house-ad{display:none!important}</style></head>'), "card hidden as a backstop");
+    assert.equal(TR.trMuseumNoStore(up), up, "runs once");
+    const old = TR.trMuseumNoStore(`<html><head>${hs}</head><body><div class="rtt-post"></div></body></html>`);
+    assert.ok(old.includes('d.classList.add("rtt-ha-ftop")') && !old.includes("rtt-mu-nohouse"), "pages not yet upgraded keep it");
+  }
   // kids coloring card: the Rally book watercolor goes, a railroad photo stays
   { const book = '<div class="kz-rally"><img src="https://res.cloudinary.com/x/v1/Rally_Takes_The_Train_Page_10.png" alt="Watercolor" width="300" height="300"><div><h2>Color the trains</h2></div></div>';
     const rail = '<div class="kz-rally"><img src="https://cdn.example.com/caboose.jpg" alt="A red caboose"><div><h2>Color the trains</h2></div></div>';
