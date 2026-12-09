@@ -48,6 +48,33 @@ export function popupGuard(html) {
   return s.replace(OLD_OPEN, "$1" + POPUP_GUARD + "$2");
 }
 
+/* ---------- the book as a gift, in the "lose the ads" dialog after a sign-up ---------- */
+// Dec 9 2026 (Matt: "on the lose the ads part of the pop up after they submit add get the book as a gift for someone
+// special for christmas and add a button to" the book on Amazon). That dialog is "RTT post-signup ad-free prompt v2"
+// in Squarespace's footer code injection; its markup is one string in its script. The Worker adds the gift section
+// inside that string, just above "No thanks, keep the ads", and its style to <head>. A later edit of the block in
+// Squarespace that changes the anchor simply stops matching and the dialog shows as before.
+export const AF_BOOK_URL = "https://www.amazon.com/Rally-Takes-Train-Kelsey-Lizee/dp/B0BLJG8VKL";
+const AF_ANCHOR = '<button type="button" class="no">No thanks, keep the ads</button></div>\';';
+// no single quotes, no line breaks: it sits inside a single-quoted JavaScript string
+export const AF_BOOK = '<div class="gf"><p class="gk">A gift for someone special</p><p class="gt">Give Rally Takes the Train this Christmas, the corgi picture book that started it all.</p>'
+  + '<a class="gb" href="' + AF_BOOK_URL + '" target="_blank" rel="noopener">Get the book on Amazon<span class="gs"> (opens in a new tab)</span></a></div>';
+const AF_BOOK_CSS = '<style id="rtt-af-book">'
+  + '#rtt-af-ask .gf{margin:18px 0 2px;padding:16px 14px 14px;border-radius:16px;background:#f5ecdc;border:1px solid #e6dccd;text-align:center}'
+  + '#rtt-af-ask .gk{margin:0 0 4px!important;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c8102e}'
+  + '#rtt-af-ask .gt{margin:0 0 12px!important;font-size:15px;line-height:1.45;color:#4e4a44}'
+  + '#rtt-af-ask .gb{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:13px;background:#1f3b2d;color:#fff!important;font-size:16px;font-weight:800;text-decoration:none!important}'
+  + '#rtt-af-ask .gb:hover{background:#163024}#rtt-af-ask .gb:focus-visible{outline:3px solid #1f3b2d;outline-offset:3px}'
+  + '#rtt-af-ask .gs{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}'
+  + '</style>';
+export function afBook(html) {
+  const s = String(html || "");
+  if (!s.includes(AF_ANCHOR) || s.includes('class="gf"><p class="gk">')) return s;
+  let out = s.replace(AF_ANCHOR, AF_BOOK + AF_ANCHOR);
+  if (!out.includes('id="rtt-af-book"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + AF_BOOK_CSS + out.slice(h); }
+  return out;
+}
+
 /* ---------- the loader on every page ---------- */
 // data-rtt-inline: the Worker's externalize step leaves it alone. defer: it runs after the page is read and before
 // DOMContentLoaded, which is when the old pop-up's script starts, so the flag is always set in time.
@@ -55,7 +82,7 @@ export const POPUP_LOADER = `<script id="rtt-pop0" src="${POPUP_JS_PATH}" defer 
 const SKIP = /^\/(config|cart|checkout|commerce|account|s|api|static|__rtt|rtt|shop|ad-free)(\/|$)/;
 export function popupInject(html, path) {
   if (!html) return html;
-  let out = popupGuard(html);
+  let out = afBook(popupGuard(html));
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (SKIP.test(p) || out.includes('id="rtt-pop0"')) return out;
   const h = out.indexOf("</head>");
@@ -123,11 +150,51 @@ export function popupNear(cf, na, hubs, bookable) {
   if (H && H.hub && /^[a-z0-9-]+$/.test(H.hub)) out.live = { hub: H.hub, city: clean(H.city, 40), n: hubs.reduce((n, h) => n + (h.n || 0), 0) };
   return out;
 }
-// d: { nearAll(request), getGlobe(), nearHubs(G, me), getTrains(), trBk(t) } so the route can be tested without the network
+// Dec 9 2026 (Matt: "i want there to be share location and when they share their location we can take them to events
+// and get the correct city for them too"): with ?lat=&lng= (the visitor pressed "Share my location"), the city is the
+// closest city in the events directory (places, any country) instead of Cloudflare's guess from the network, and the
+// events, trains and Christmas Live videos are around that exact point. Coordinates are rounded to about 1 km and kept
+// nowhere. go: the event finder opened on that city.
+const PLACE_SQL = `SELECT name, substr(subdivision_iso, 4) AS st, country_iso2 AS cc, lat, lng FROM places
+WHERE kind = 'city' AND lat BETWEEN ?1 AND ?2 AND lng BETWEEN ?3 AND ?4 LIMIT 600`;
+const RAD = Math.PI / 180;
+function mi(a, b) { const dl = (b.lat - a.lat) * RAD, dg = (b.lng - a.lng) * RAD, x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * RAD) * Math.cos(b.lat * RAD) * Math.sin(dg / 2) ** 2; return 7917.6 * Math.asin(Math.sqrt(x)); }
+export function popupClosest(rows, me, maxMi = 40) {
+  let best = null, bd = 1e9;
+  for (const r of rows || []) { if (r == null || r.lat == null || !r.name) continue; const d = mi(me, { lat: +r.lat, lng: +r.lng }); if (d < bd) { bd = d; best = r; } }
+  return best && bd <= maxMi ? { city: String(best.name), st: String(best.st || ""), cc: String(best.cc || ""), mi: Math.round(bd) } : null;
+}
+export async function popupPlace(db, me) {
+  if (!db || !me) return null;
+  for (const w of [0.3, 0.8]) {
+    try {
+      const r = await db.prepare(PLACE_SQL).bind(me.lat - w, me.lat + w, me.lng - w * 1.3, me.lng + w * 1.3).all();
+      const c = popupClosest(r.results || [], me, w === 0.3 ? 25 : 60); if (c) return c;
+    } catch (e) { console.log("popup place", e && e.message); return null; }
+  }
+  return null;
+}
+export function popupGo(city, st, cc) {
+  const q = city ? city + (st && /^(US|CA|AU)$/.test(cc || "US") ? ", " + st : "") : "";
+  return "/christmas-events-for-kids" + (q ? "?q=" + encodeURIComponent(q) : "");
+}
+// d: { nearAll(request), getGlobe(), nearHubs(G, me), getTrains(), trBk(t), place(me) } so the route can be tested without the network
 export async function popupNearJson(request, env, ctx, d) {
   const cap = (fn, ms = 1500) => Promise.race([new Promise((r) => r(fn())).catch(() => null), new Promise((r) => setTimeout(() => r(null), ms))]);
-  const cf = (request && request.cf) || {};
-  const me = cf.latitude != null && isFinite(+cf.latitude) && isFinite(+cf.longitude) ? { lat: +cf.latitude, lng: +cf.longitude } : null;
+  let cf = (request && request.cf) || {};
+  let me = cf.latitude != null && isFinite(+cf.latitude) && isFinite(+cf.longitude) ? { lat: +cf.latitude, lng: +cf.longitude } : null;
+  // shared location: the exact point, and the closest city to it
+  let exact = null;
+  try {
+    const u = new URL(request.url), la = parseFloat(u.searchParams.get("lat")), lo = parseFloat(u.searchParams.get("lng"));
+    if (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) exact = { lat: Math.round(la * 100) / 100, lng: Math.round(lo * 100) / 100 };
+  } catch (e) { exact = null; }
+  if (exact) {
+    me = exact;
+    const P = d.place ? await cap(() => d.place(exact), 1500) : null;
+    // the place found wins; without one, Cloudflare's city stands but the country is the one the point is in
+    cf = P ? { city: P.city, regionCode: P.st, country: P.cc || cf.country, latitude: exact.lat, longitude: exact.lng } : { ...cf, latitude: exact.lat, longitude: exact.lng };
+  }
   const us = me && (!cf.country || cf.country === "US");
   const [na, G, T] = await Promise.all([
     us ? cap(() => d.nearAll(request, env, ctx), 2500) : null,
@@ -136,5 +203,8 @@ export async function popupNearJson(request, env, ctx, d) {
   ]);
   let hubs = []; try { hubs = me && G ? d.nearHubs(G, me, 120) : []; } catch (e) { hubs = []; }
   const bookable = T && T.byPage && d.trBk ? (u) => { const t = T.byPage.get(u); return !!(t && d.trBk(t)); } : null;
-  return popupNear(cf, na, hubs, bookable);
+  const out = popupNear(cf, na, hubs, bookable);
+  if (exact) out.exact = 1;
+  if (out.where) out.go = popupGo(out.where, out.st, out.cc);
+  return out;
 }

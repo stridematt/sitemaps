@@ -39,7 +39,7 @@ import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
-import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, POPUP_JS_PREFIX, POPUP_NEAR_PATH, POPUP_IMG_PREFIX } from "./popup/index.js";   // Dec 9 2026: the email pop-up v10, Matt and Kelsey's family version   // Dec 8 2026: the Christmas Live notification bell
+import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, popupPlace, afBook, POPUP_JS_PREFIX, POPUP_NEAR_PATH, POPUP_IMG_PREFIX } from "./popup/index.js";   // Dec 9 2026: the email pop-up v10, Matt and Kelsey's family version   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
 import { stripAds } from "./topstrip.js";   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
@@ -2032,7 +2032,7 @@ async function externalize(html, kv, opt = {}) {
   // this step before mdTopBar
   html = stripAds(html);
   // Dec 9 2026: the v8 pop-up's "stand down for v10" line goes in before its script can move to a file (src/popup/index.js)
-  html = popupGuard(html);
+  html = afBook(popupGuard(html));
   const im = await externalizeImages(html, kv);
   html = im.html;
   const jobs = [];
@@ -12060,7 +12060,7 @@ var index_default = {
       if (du.pathname.startsWith(POPUP_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return popupAsset(du.pathname, request.method);
       if (du.pathname.startsWith(POPUP_IMG_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return popupImage(du.pathname, request, ctx, env);
       if (du.pathname === POPUP_NEAR_PATH && (request.method === "GET" || request.method === "HEAD")) {
-        const pj = await popupNearJson(request, env, ctx, { getGlobe, getTrains, trBk, nearHubs: bellNearHubs, nearAll: (rq, e2, c2) => nearAllJson(rq, e2, c2, { getServices }) });
+        const pj = await popupNearJson(request, env, ctx, { getGlobe, getTrains, trBk, nearHubs: bellNearHubs, place: (me) => popupPlace(env && env.EVENTS_DB, me), nearAll: (rq, e2, c2) => nearAllJson(rq, e2, c2, { getServices }) });
         return new Response(request.method === "HEAD" ? null : JSON.stringify(pj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": pj.where ? "private, max-age=600" : "private, max-age=60", "x-robots-tag": "noindex" } });
       }
       // Dec 8 2026: the Christmas Live notification bell's script (src/bell/index.js)
