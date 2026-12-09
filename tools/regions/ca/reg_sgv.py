@@ -9,7 +9,7 @@ R = dict(CA, key='san-gabriel-valley', lat=34.10, lng=-117.95, path=G.format('sa
          short='Pasadena', say='Pasadena and the San Gabriel Valley', **{'in': 'in Pasadena and the San Gabriel Valley'},
          h1='Christmas Events in Pasadena and the San Gabriel Valley for Kids, Families and Couples (2026)',
          seo_title='Pasadena Christmas Events 2026: San Gabriel Valley Activities',
-         seo_desc='Christmas events in Pasadena and the San Gabriel Valley: Luminaria Nights in Claremont, the Pomona Holiday Parade and a Dickens Christmas in Glendale, each checked.',
+         seo_desc='Christmas events in Pasadena and the San Gabriel Valley: Luminaria Nights in Claremont, the Pomona Holiday Parade and Dickens in Glendale, each checked.',
          towns=['Pasadena', 'Glendale', 'Claremont', 'Pomona', 'La Verne', 'Arcadia', 'Monterey Park', 'La Puente'],
          picks=['luminaria-nights-at-california-botanic-garden-claremont-ca', 'downtown-pomona-holiday-parade-and-holiday-at-the-plaza-ca', 'a-dickens-christmas-at-the-doctors-house-in-brand-park-glendale-ca',
                 'the-nutcracker-by-red-chair-productions-at-the-alex-theatre-glendale-ca', 'the-living-nativity-at-granite-creek-community-church-claremont-ca', 'a-crescendo-christmas-at-the-dailey-theater-la-verne-ca',

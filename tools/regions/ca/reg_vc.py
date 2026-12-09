@@ -9,7 +9,7 @@ R = dict(CA, key='ventura-county', lat=34.30, lng=-119.10, path=G.format('ventur
          short='Ventura County', say='Ventura County and Santa Barbara', **{'in': 'in Ventura County and Santa Barbara'},
          h1='Christmas Events in Ventura County and Santa Barbara for Kids, Families and Couples (2026)',
          seo_title='Ventura County Christmas Events 2026: Oxnard to Santa Barbara',
-         seo_desc='Christmas events in Ventura County and Santa Barbara: Oxnard&rsquo;s 60th Parade of Lights, Wild Lights in Moorpark and the Santa Barbara Parade of Lights, each checked.',
+         seo_desc='Christmas events in Ventura County and Santa Barbara: Oxnard&rsquo;s 60th Parade of Lights, Wild Lights in Moorpark and Santa Barbara&rsquo;s parade, each checked.',
          towns=['Oxnard', 'Ventura', 'Camarillo', 'Thousand Oaks', 'Simi Valley', 'Moorpark', 'Santa Barbara', 'Goleta'],
          picks=['60th-annual-parade-of-lights-and-holiday-market-oxnard-ca', 'wild-lights-moorpark-ca', 'santa-barbara-parade-of-lights-and-winter-wonderland-ca',
                 'illumanature-california-coastin-santa-barbara-ca', 'christmas-on-the-farm-moorpark-ca', 'camarillo-christmas-parade-and-santas-village-ca',

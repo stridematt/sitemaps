@@ -9,7 +9,7 @@ R = dict(CA, key='chula-vista', lat=32.70, lng=-117.00, path=G.format('chula-vis
          short='Chula Vista', say='Chula Vista and East County', **{'in': 'in Chula Vista and East County'},
          h1='Christmas Events in Chula Vista, Coronado and East County for Kids, Families and Couples (2026)',
          seo_title='Chula Vista Christmas Events 2026: Coronado and East County',
-         seo_desc='Christmas events in Chula Vista, Coronado and East County: the EastLake light show, Santa at the Hotel del Coronado and lanterns at Santee Lakes, each checked.',
+         seo_desc='Christmas events in Chula Vista, Coronado and East County: the EastLake light show, Santa at the Hotel del and lanterns at Santee Lakes, each checked.',
          towns=['Chula Vista', 'Coronado', 'El Cajon', 'La Mesa', 'Santee', 'Lakeside', 'National City', 'Spring Valley'],
          picks=['dazzling-holiday-light-show-and-snowfall-at-village-walk-chula-vista-ca', 'photos-with-santa-at-the-hotel-del-coronado-ca', 'water-lantern-festival-holiday-edition-at-santee-lakes-ca',
                 'holiday-in-the-village-la-mesa-ca', 'xmas-posada-at-chula-vista-center-ca', 'construction-christmas-at-omas-family-farm-lakeside-ca',
