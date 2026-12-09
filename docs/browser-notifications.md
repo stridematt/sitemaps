@@ -66,7 +66,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
 
 | | Before | Now |
 |---|---|---|
-| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 16 KB, 6 KB compressed, named by its content and kept for a year |
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 16 KB, 6 KB compressed, named by its content and kept for a year; no image |
 | On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
 | `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
 
@@ -97,13 +97,32 @@ Changing it: edit `worker/src/bell/bell.js`, run `cd worker && node scripts/buil
 refresh. To take the bell off the site, remove `bellInject` from `siteDiet` in `worker/src/index.js`. Browsers that
 already ran the loader keep `rtl-ask-n = 2`, so the old card stays off for them; new visitors would get it again. The whole feature can be deleted after Christmas Day 2026.
 
-Seen on the live site after the first merge (PR #852, Dec 8): the bell sat underneath the owner's "Ads off" note,
-which floats 10px above the bottom edge. The bell only looked for things touching the very bottom edge; it now also
-looks inside its own box, so it rises above anything pinned there.
+Seen on the live site, and fixed (Dec 8):
 
-Still not checked on a real phone (the sandbox cannot load the live site): the bell next to the sticky ad and the plan
-bar, and the pulse and shake. Check after a deploy: a page signed out in a private window on a phone (the bell, the
-tooltip, the card), and that a second page view no longer requests `embed.js` once the pop-up has been seen.
+- After PR #852 the bell sat underneath the owner's "Ads off" note, which floats 10px above the bottom edge. The bell
+  only looked for things touching the very bottom edge; it now also looks inside its own box, so it rises above
+  anything pinned there (PR #856).
+- On Matt's phone the bell sat behind the "My Christmas plan" bar. The plan bar is drawn above the bell and can arrive a
+  few seconds after it, and the bell only looked for things in its way every 5 seconds. It now looks every second for
+  the first half minute, then every 3 seconds. Measured on the live hub at phone width: the bell is clear of the bar
+  half a second after the bar appears, and rests 82px up, just above it.
+- The card's circle is the bell in its Santa hat, in place of Rally's picture (Matt, Dec 8: "replace the image of rally
+  with the bell"), so the card no longer downloads an image.
+
+QA on the live site, Dec 8, in Matt's Chrome (the merged script, then this one loaded from its branch; the bell run with
+stand-in storage and permission so his own subscription was not touched):
+
+- The loader is in the page on the hub, the home page, the globe page, an event page, a Christmas train page,
+  `/museums`, `/blog`, `/our-story` and a 404. `/rtt/bell.<hash>.js` answers 200, kept a year (`immutable`).
+- The old card is off: `window.__rtlAsk` is 1 and `rtl-ask-n` is 2 after one page view.
+- Computer: the bell rises above the "Ads off" note; the card opens with the site's own fonts.
+- Phone width (the page in a 390px frame): the bell is 58px, shakes and pulses until pressed, rises above the plan
+  bar, the blocked card fits the screen with 44px buttons, the bell hides on the kids view and under the open menu.
+- The globe page: the bell sits clear of the page's own buttons.
+
+Still not checked: a real phone (iPhone Safari and Android Chrome), where the sticky ad also shows; the owner's Chrome
+has ads off. Also not run on the live site: the full allow and subscribe steps, which were tested with stand-in browser
+APIs only.
 
 Found while doing this, not changed: `rally-social`'s D1 table `social_assets` holds a staged `embed.next` that is not
 live. It is the live `embed.js` plus a "Why we built Christmas Live" link card on the globe page (to

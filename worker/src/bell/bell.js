@@ -18,7 +18,8 @@
 
   var PUSH = "https://rally-push.billowing-wave-c5de.workers.dev",
     LIVE = "/christmas-live-around-the-world",
-    RALLY = "https://res.cloudinary.com/hxoymedx/image/upload/w_120/f_auto,q_auto/v1791955306/Rally_Takes_The_Train_Christmas.png",
+    // the bell in its Santa hat: on the button and in the card's circle (Dec 8, Matt: "replace the image of rally with the bell")
+    ICON = '<svg viewBox="-2 -8 28 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g><g transform="rotate(-10 12 4)"><path d="M6.3 4.6C7-2.6 12.4-6.6 17.4-4.6c3.4 1.4 4.8 4.9 5 8l-2.7.2c-.3-2.2-1.3-3.3-2.8-3.1 1 1.6 1.4 3.1 1.3 4.6z" fill="#e63946"/><rect x="4.6" y="3.4" width="14.8" height="4" rx="2" fill="#fff"/><circle cx="21.3" cy="4.2" r="2.2" fill="#fff"/></g></svg>',
     TIP = "Get Christmas Live notifications",
     ua = navigator.userAgent,
     canPush = "serviceWorker" in navigator && "PushManager" in W && "Notification" in W,
@@ -79,7 +80,8 @@
     + ".rtb.open .rtb-tip{opacity:0!important}"
     + ".rtn{position:absolute;left:0;bottom:62px;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;width:372px;max-width:calc(100vw - 32px);max-height:calc(100vh - 110px);overflow:auto;padding:14px 40px 14px 14px;border-radius:18px;background:radial-gradient(ellipse at 20% 0,#1d3470," + NAVY + " 70%);border:1px solid " + GOLD + ";box-shadow:0 18px 44px rgba(0,0,0,.45);color:#fff;text-align:left;transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.2,1.2,.3,1),opacity .3s,visibility 0s .4s}"
     + ".rtb.open .rtn{transform:none;opacity:1;visibility:visible;transition:transform .4s cubic-bezier(.2,1.2,.3,1),opacity .3s}"
-    + ".rtn img{flex:none;width:46px;height:46px;border-radius:50%;background:#fff}"
+    + ".rtn-i{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid " + GOLD + ";background:radial-gradient(ellipse at 30% 0,#2c4c96,#14234c 80%);color:" + GOLD + "}"
+    + ".rtn-i svg{width:29px;height:33px;margin-top:-4px;overflow:visible}"
     + ".rtn b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.25;color:#fff}"
     + ".rtn b a{color:" + GOLD + "!important;text-decoration:none!important;font-style:italic}"
     + ".rtn-t{display:block;margin:4px 0 10px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.86)}"
@@ -106,7 +108,7 @@
 
   var wrap = D.createElement("div");
   wrap.className = "rtb";
-  wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card"><svg viewBox="-2 -8 28 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g><g transform="rotate(-10 12 4)"><path d="M6.3 4.6C7-2.6 12.4-6.6 17.4-4.6c3.4 1.4 4.8 4.9 5 8l-2.7.2c-.3-2.2-1.3-3.3-2.8-3.1 1 1.6 1.4 3.1 1.3 4.6z" fill="#e63946"/><rect x="4.6" y="3.4" width="14.8" height="4" rx="2" fill="#fff"/><circle cx="21.3" cy="4.2" r="2.2" fill="#fff"/></g></svg></button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
+  wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card">' + ICON + '</button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
   var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0;
 
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
@@ -164,7 +166,7 @@
       btns = alt;
     }
     card.setAttribute("data-state", calendar ? "calendar" : s);
-    card.innerHTML = '<img src="' + RALLY + '" alt="" width="46" height="46"><div><b>Get notifications to watch <a href="' + LIVE + '?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live">Christmas Live</a> through Dec 25</b><span class="rtn-t" aria-live="polite">' + text + '</span><div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div></div><button type="button" class="rtn-x" aria-label="Close">&times;</button>';
+    card.innerHTML = '<span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><b>Get notifications to watch <a href="' + LIVE + '?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live">Christmas Live</a> through Dec 25</b><span class="rtn-t" aria-live="polite">' + text + '</span><div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div></div><button type="button" class="rtn-x" aria-label="Close">&times;</button>';
   }
   // while the card says "blocked": the moment the visitor allows notifications in the browser, carry on without another press
   function watch() {
@@ -222,7 +224,7 @@
   }
   function leave() {
     if (gone) return;
-    gone = !0; close(); wrap.classList.remove("in"); clearInterval(tick); clearInterval(wt);
+    gone = !0; close(); wrap.classList.remove("in"); clearTimeout(tick); clearInterval(wt);
     setTimeout(function () { wrap.remove(); }, 500);
   }
   function onCard(e) {
@@ -258,8 +260,10 @@
     W.__rtlBell = 1;
     D.head.appendChild(st); D.body.appendChild(wrap);
     requestAnimationFrame(function () { requestAnimationFrame(function () { wrap.classList.add("in"); }); });
-    [0, 1500, 4e3, 8e3].forEach(function (ms) { setTimeout(lift, ms); });
-    tick = setInterval(lift, 5e3);
+    // Look every second for the first half minute, then every 3 seconds. (Dec 8: the plan bar arrives after the bell on a
+    // phone, and with a look every 5 seconds the bell could sit behind it for that long.)
+    var looks = 0;
+    (function look() { if (gone) return; lift(); tick = setTimeout(look, ++looks < 30 ? 1e3 : 3e3); })();
     W.addEventListener("resize", lift);
     var pv = 1;
     try {
