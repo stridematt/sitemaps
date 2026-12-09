@@ -184,6 +184,19 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   event page strips). The bell's own invite no longer treats "has seen the pop-up" as a sign the visitor has settled
   in; it still opens by itself only on a third page of a visit, on the Christmas Live page, or for a subscriber of
   the email list. To bring the pop-up back, remove the two marks from the loader in `worker/src/bell/index.js`.
+- **The card never closes by itself, and "No thanks" keeps it open** (Matt, Dec 9: "when the user says no thanks to
+  notifications do not close the tool tip, keep it open and just drop the notification part so we can keep them
+  navigating from it ... add an x to close it if they want, never auto close it").
+  - "No thanks" still means no more asking (`rtl-bell-off`: the card never opens by itself again, and the bell is not
+    loaded on later pages). On this page the card stays open without the notification line and its buttons: the
+    title, the three videos, the numbers and the gold "Watch Christmas Live" (`data-state="nav"`). The bell stays on
+    this page too and opens that same card.
+  - After notifications are turned on, and after a calendar reminder is saved, the card used to close itself (after 12
+    and 6 seconds). It now stays until the visitor closes it.
+  - The x in the card's corner closes it (it was always there), as do Escape, a press on the bell, and a swipe down on
+    a phone. Nothing else does.
+  - "When the bell goes away" below still holds, with one change: after "No thanks" it goes on the next page, not at
+    once.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
