@@ -1700,7 +1700,9 @@ function trMuseumXmasQs(live, main) {
     const sc = t.sched || {}, st0 = t.sold_times || {}, own = up.flatMap((x) => (sc[x] || []).filter((hm) => !(st0[x] || []).includes(hm)));
     const ts = [...new Set((own.length ? own : t.times || []).filter(Boolean))].sort();
     const dl = up.length <= 6 ? trList(up.map((x) => x === d ? "today" : trDateLong(x))) : `${up.length} more dates through ${trDateLong(up[up.length - 1])}`;
-    return `${full ? `Dates with seats left in ${Y}` : `Still to run in ${Y}`}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}${full ? ` (${full === 1 ? "one other date is" : `${full} other dates are`} sold out)` : ""}`; };
+    // Dec 9 2026 (Grand Canyon): a season that runs into January reads "this season", not "in 2026"
+    const yr = up.some((x) => x.slice(0, 4) !== String(Y)) ? "this season" : `in ${Y}`;
+    return `${full ? `Dates with seats left ${yr}` : `Still to run ${yr}`}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}${full ? ` (${full === 1 ? "one other date is" : `${full} other dates are`} sold out)` : ""}`; };
   const when = (t) => { const lf = left(t); if (lf) return lf;
     if (t.season && /\d/.test(t.season) && !/\bsoon\b|\bTBA\b|to be announced/i.test(t.season)) return t.season;
     const d = trLocal(t.tz).day, sp = trSpan(t), n = trNextRun(t, d);
@@ -3394,7 +3396,7 @@ function trMuseumNextStop(html, path, T) {
   if (at && T && T.uniq) xm = T.uniq.filter((t) => !own.has(t.id) && t.status !== "cancelled" && t.status !== "postponed" && t.page && trDayState(t, trLocal(t.tz).day) !== "ended")
     .map((t) => [t, trMiles(at, t)]).filter((x) => x[1] <= 120).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([t, mi]) => {
       const d = trLocal(t.tz).day, n = trNextRun(t, d);
-      return { href: t.page, name: trShortName(t).replace(/^Magical /, ""), place: `${String(t.town || "").split(" to ")[0]}, ${trStateName(t)}`, mi: Math.round(mi), next: n && t.exact ? (n === d ? "Next train today" : `Next train ${trDateLong(n)}`) : trSpan(t) ? `Runs ${trSpan(t)}` : "", bk: trBk(t) };
+      return { href: t.page, name: trShortName(t).replace(/\bMagical\s+/g, ""), place: `${String(t.town || "").split(" to ")[0]}, ${trStateName(t)}`, mi: Math.round(mi), next: n && t.exact ? (n === d ? "Next train today" : `Next train ${trDateLong(n)}`) : trSpan(t) ? `Runs ${trSpan(t)}` : "", bk: trBk(t) };
     });
   const from = town || here || "here";
   const stop = (x) => `<li><span class="rtt-nx2__mi">${x.mi != null ? `${x.mi}<small> mi</small>` : ""}</span><a href="${E(x.href)}"><b>${E(x.name)}</b><span>${E(x.place)}</span></a></li>`;
