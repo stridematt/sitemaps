@@ -248,7 +248,41 @@ const push = (perm, answer) => (w) => {
   assert.match(decodeURIComponent(t.q('a.rtn-c[data-cal="ics"]').href), /RRULE:FREQ=DAILY;COUNT=\d+\r\nSUMMARY:Christmas Live: new videos today/);
   t.click(".rtn-n"); await wait(600);
   assert.equal(t.w.localStorage.getItem("rtl-bell-off"), "1");
-  assert.ok(!t.q(".rtb"), "gone");
+  assert.ok(t.q(".rtb.open") && t.q(".rtn").getAttribute("data-state") === "nav", "No thanks: the card stays, as a way to Christmas Live");
+  t.w.close();
+
+  // Dec 9 2026 (Matt: "when the user says no thanks to notifications do not close the tool tip, keep it open and just
+  // drop the notification part so we can keep them navigating from it ... add an x to close it ... never auto close it")
+  const fast = (w) => { const st = w.setTimeout; w.setTimeout = (f, ms, ...a) => st(f, ms >= 5000 ? 40 : ms, ...a); };   // long timers run at once: nothing may close the card
+  t = await bell((w) => { fast(w); push("default", "granted")(w); });
+  t.click(".rtb-b"); t.click(".rtn-n"); await wait(700);
+  assert.equal(t.w.localStorage.getItem("rtl-bell-off"), "1", "no more asking");
+  assert.ok(t.q(".rtb.open"), "still open");
+  assert.ok(!t.q(".rtn-t") && !t.q(".rtn-y") && !t.q(".rtn-n") && !t.q(".rtn-k"), "the notification line and its buttons are gone");
+  assert.ok(t.q(".rtn b a") && t.q(".rtn-d") && t.q(".rtn-b1 a.rtn-w.rtn-g") && t.q(".rtn-x"), "the title, the numbers, the gold Watch Christmas Live and the x stay");
+  assert.equal(t.w.__asked || 0, 0);
+  assert.ok(t.events.includes("live_push_invite_close:no_thanks"));
+  t.click("a.rtn-w");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-go"), "1", "and it still leads to Christmas Live (with its follow-up)");
+  t.click(".rtn-x"); await wait(1300);
+  assert.ok(t.q(".rtb") && !t.q(".rtb.open"), "the x closes the card; the bell stays on this page");
+  t.click(".rtb-b");
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "nav", "and opens the same card, without the notification part");
+  assert.ok(t.events.includes("live_push_bell_click:nav"));
+  t.w.close();
+  // never closes by itself: after turning notifications on ...
+  t = await bell((w) => { fast(w); push("default", "granted")(w); });
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(700);
+  assert.equal(t.w.localStorage.getItem("rg-push"), "1");
+  assert.ok(t.q(".rtb.open") && /Notifications are on/.test(t.q(".rtn-t").textContent), "turned on: the card is still there");
+  t.click(".rtn-x"); await wait(1700);
+  assert.ok(!t.q(".rtb"), "closed with the x: a subscriber's bell goes away");
+  t.w.close();
+  // ... and after saving a calendar reminder
+  t = await bell((w) => { fast(w); });
+  t.click(".rtb-b"); t.click(".rtn-k"); t.click("a.rtn-c"); await wait(700);
+  assert.equal(t.w.localStorage.getItem("rg-rem"), "1");
+  assert.ok(t.q(".rtb.open") && /Save the event in your calendar/.test(t.q(".rtn-t").textContent));
   t.w.close();
   // the arrow is only drawn where it lands under the icon: not beside a side panel, not on a phone, not in another browser
   t = await bell((w) => { chrome(w); w.outerWidth = w.innerWidth + 320; push("denied", "denied")(w); });

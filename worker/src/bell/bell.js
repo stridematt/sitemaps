@@ -218,13 +218,13 @@
   var wrap = D.createElement("div");
   wrap.className = "rtb";
   wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card">' + ICON + '<span class="rtb-l">Get notifications</span></button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
-  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0, live = null, asked = 0, waiting = 0, head = !1, ub = 0, pt = null,
+  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0, live = null, asked = 0, waiting = 0, head = !1, ub = 0, pt = null, nav = 0,
     GO = LIVE + "?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live";
 
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
     if (gone || D.hidden) return;
-    if (done() && !isOpen && !next) return leave();   // turned on from the Christmas Live page's own button
+    if (done() && !isOpen && !next && !nav) return leave();   // turned on from the Christmas Live page's own button
     if (inHeader()) return;
     try {
       wrap.style.pointerEvents = "none";
@@ -295,9 +295,12 @@
   // send them, so notifications are the gold button there. The calendar reminder is one press away, never the first thing.
   function fill(calendar) {
     if (isNext()) return fillNext();
-    var s = state(), onLive = !location.pathname.indexOf(LIVE), text, steps = "", btns,
+    var s = state(), onLive = !location.pathname.indexOf(LIVE), text = "", steps = "", btns = "",
       alt = '<button type="button" class="rtn-n rtn-k">Calendar reminder instead</button>';
-    if (calendar) {
+    if (nav) {
+      // after "No thanks": the card stays, without the notification part, so the visitor can still go to Christmas Live
+      calendar = !1; s = "nav";
+    } else if (calendar) {
       text = "Save a reminder in your calendar. It comes every day at 6:00 pm until Christmas Day.";
       btns = cal();
     } else if (s === "nopush") {
@@ -316,7 +319,7 @@
     card.setAttribute("data-state", calendar ? "calendar" : s);
     card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>Live: new videos every day</span><b>Watch Christmas happen in real time on <a href="' + GO + '">Christmas Live</a></b></div></div>'
       + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>" + (onLive ? "" : '<div class="rtn-b rtn-b1"><a class="rtn-w rtn-g" href="' + GO + '">Watch Christmas Live</a></div>'))
-      + '<span class="rtn-t" aria-live="polite">' + text + "</span>" + steps + '<div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div>';
+      + (nav ? "" : '<span class="rtn-t" aria-live="polite">' + text + "</span>" + steps + '<div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div>');
     point(s === "blocked" && ub && !calendar);
   }
   // The follow-ups. On the Christmas Live page: Christmas trains. The number is the trains hub's own count of rides with a
@@ -416,9 +419,9 @@
     say("Press Allow when your browser asks. If nothing appears, look for a bell icon at the end of the address bar, click it and choose Allow.");
     subscribe(source).then(function () {
       say("Notifications are on, and we just sent one to this browser so you can see it. If it does not show, check that your browser may show notifications in your device's settings. The next one comes at 6:00 pm.");
-      var b = card.querySelector(".rtn-b:last-child"), onLive = !location.pathname.indexOf(LIVE);
+      var b = card.querySelector(".rtn-b:last-child");
       if (b) b.innerHTML = "";   // the gold Watch Christmas Live button stays, above
-      setTimeout(leave, onLive ? 8e3 : 12e3);
+      // Dec 9 (Matt: "never auto close it"): the card stays until the visitor closes it with the x
     }, function (e) {
       var perm = "default", step = e && e.step || "", name = e && e.name || ""; try { perm = Notification.permission; } catch (x) {}
       ev("live_push_invite_fail", { source: source, step: step, error: (name + " " + (e && e.message || "")).slice(0, 80), permission: perm });
@@ -481,15 +484,21 @@
     }
     if (t.closest(".rtn-k")) { ev("live_push_bell_calendar", { calendar: "open" }); return fill(!0); }
     if (t.closest(".rtn-n")) {
-      // "No thanks" puts the bell away for good; the Christmas Live page keeps its own reminder button
+      // Dec 9 2026 (Matt: "when the user says no thanks to notifications do not close the tool tip, keep it open and just
+      // drop the notification part so we can keep them navigating from it ... add an x to close it if they want, never
+      // auto close it"). "No thanks" still means no more asking (rtl-bell-off: the card never opens by itself again and
+      // the bell is not loaded on later pages), but the card stays open on this page without the notification line and
+      // buttons: the videos, the numbers and the gold Watch Christmas Live. The x closes it; the bell stays on this page
+      // and opens the same card.
       set("rtl-bell-off", "1"); ev("live_push_invite_close", { method: "no_thanks" });
-      return leave();
+      nav = 1; waiting = ub = 0; clearInterval(wt); mark("rtl-bell-ub");
+      fill(); loadLive();
+      return;
     }
     if ((c = t.closest("a.rtn-c"))) {
       set("rg-rem", "1"); ev("live_push_bell_calendar", { calendar: c.getAttribute("data-cal") });
       say("Save the event in your calendar and you are set. See you at 6:00 pm.");
-      setTimeout(leave, 6e3);
-      return;
+      return;   // no closing by itself: the x closes it
     }
     if ((c = t.closest("b a,a.rtn-w,.rtn-v a"))) mark("rtl-bell-go", "1");
     if (c) return ev("live_push_invite_globe_click", { link: /rtn-w/.test(c.className) ? "watch_now" : c.parentNode.className === "rtn-v" ? "video" : "title" });
@@ -498,7 +507,7 @@
 
   bell.addEventListener("click", function () {
     if (isOpen) return close("bell");
-    ev("live_push_bell_click", { state: state() });
+    ev("live_push_bell_click", { state: nav ? "nav" : state() });
     open("bell");
   });
   D.addEventListener("keydown", function (e) {
