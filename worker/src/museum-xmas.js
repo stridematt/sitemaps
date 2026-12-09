@@ -32,11 +32,24 @@ export const MUSEUM_XMAS = {
     lead: "Santa's Wonderland Express: a heated train from Arcade to a North Pole at Curriers to see Santa and live reindeer, with cookies and cocoa.",
     why: "1,128 impressions: 'arcade train ride' (230) and 'arcade and attica railroad' (159) lead; 'polar express arcade ny' (57) is the Christmas query, but this is not a licensed Polar Express, so the title names the real ride." },
   "/museums/arkansas-and-missouri-railroad-springdale": {
-    rides: ["ar-springdale", "ar-vanburen"],
-    titles: ["Arkansas & Missouri Railroad {year}: Springdale Train Rides", "A&M Railroad {year}: Springdale and Van Buren Train Rides", "Arkansas & Missouri Railroad Holiday Express {year}"],
-    h1: "Arkansas & Missouri Railroad: Springdale and Van Buren Train Rides, Holiday Express ({year})",
-    lead: "The A&M's Holiday Express Pajama Train: an hour of cocoa, cookies, Christmas stories and Santa, from Springdale and from Van Buren.",
-    why: "Dec 8 2026, Search Console 90 days: 'arkansas missouri railroad' (846), 'arkansas and missouri railroad' (391), 'springdale train ride' (292), 'springdale train' (208), 'van buren train ride' (135), 'springdale to van buren train ride tickets' (102), 'van buren train schedule' (90); 'holiday express train springdale ar' (50). The title leads with the railroad and Springdale train rides, Van Buren second, Holiday Express kept in the H1." },
+    rides: ["ar-springdale", "ar-vanburen", "mo-monett"],
+    // Dec 9 2026 (Matt: the next page after Colebrookdale, "as good as the model"). Search Console, 90 days: this page owns
+    // the railroad's name ('arkansas missouri railroad' 859 impressions at 7.3, 'arkansas and missouri railroad' 403 at
+    // 7.8, both near 0.2% CTR) and the regular trips ('van buren train ride' 144, 'train rides springdale ar' 118, 'van
+    // buren train schedule' 90, 'springdale to van buren train ride tickets' 92). The ride pages own the Christmas
+    // searches ('van buren christmas train' at 3.7, 'holiday express pajama train' at 4), so neither the title, the H1
+    // nor the description names the Holiday Express; the opener links each train to its ride page instead.
+    titles: ["Arkansas & Missouri Railroad {year}: Springdale Train Rides", "Arkansas & Missouri Railroad Tickets {year}: Schedule, Fares"],
+    h1: "Arkansas & Missouri Railroad Tickets and Schedule: Springdale, Van Buren and Christmas Train Rides ({year})",
+    desc: "Arkansas & Missouri Railroad train rides from Springdale and Van Buren in {year}: every Christmas and day trip, with dates, cars and live prices.",
+    lead: "The A&M's Holiday Express Pajama Train: an hour of cocoa, cookies, Christmas stories and Santa, from Springdale, Van Buren and Monett.",
+    // facts: Encyclopedia of Arkansas, "Winslow Tunnel" (work from September 26, 1881 to July 1882, 300 men, both
+    // ends, the temporary switchback over the top, Summit Home renamed for Frisco president Edward F. Winslow, the
+    // Boston Mountains as the highest range between the Alleghenies and the Rockies); amrailroad.com Railroad History
+    // (A&M began in September 1986, spun off by Burlington Northern, still a freight railroad, Frisco depots survive)
+    histLine: "The tunnel the Frisco dug through the Boston Mountains in 1882, and the freight line you ride today",
+    hook: "Getting trains over the Boston Mountains, the highest range between the Alleghenies and the Rockies, took the Frisco ten months of digging. From the fall of 1881 some 300 men cut a tunnel nearly 1,700 feet long through the ridge at Winslow, working in from both ends while supply trains climbed over the top on a temporary switchback, and the little town of Summit Home was renamed for the Frisco's president. The Arkansas & Missouri took over the line from Burlington Northern in 1986 and still runs freight on it, and today your family rides vintage coaches through that same tunnel and over the valley trestles to the old Frisco depot in Van Buren.",
+    why: "Dec 9 2026, Search Console 90 days: 'arkansas missouri railroad' (859, position 7.3), 'arkansas and missouri railroad' (403, 7.8), 'van buren train ride' (144), 'train rides springdale ar' (118), 'van buren train schedule' (90), 'springdale to van buren train ride tickets' (92). Earlier (Dec 8): 'springdale train ride' (292), 'springdale train' (208). Christmas searches stay with the ride pages." },
   "/museums/berkshire-scenic-railway-museum-lenox-massachusetts": {
     rides: ["ma-adams"],
     titles: ["Berkshire Scenic Railway {year}: Tinseliner Santa Train", "Berkshire Scenic Railway Tinseliner {year}"],

@@ -87,5 +87,11 @@ t("schema: one graph, Events sell tickets with prices and place, no off-topic or
   assert.deepEqual(by("ItemList").itemListElement, [{ "@id": M + "v1" }], "alias kept, dangling ref gone");
   assert.equal(by("WebPage").name, "New title"); assert.equal(by("WebPage").description, "New desc"); assert.equal(by("BlogPosting").headline, "The H1");
   assert.equal(museumLd(o), o, "stable on a second pass");
+  // Dec 9 2026: a train from another town keeps its own place (the A&M's Van Buren and Monett trains)
+  const away = { "@context": "https://schema.org", "@graph": [{ "@type": "Event", "@id": M + "ev2", name: "Monett", startDate: "2026-12-20", location: { "@type": "Place", name: "Monett Soccer Fields", address: { "@type": "PostalAddress", addressLocality: "Monett", addressRegion: "MO" } } }] };
+  const main2 = JSON.parse(JSON.stringify(main)); main2["@graph"].find((n) => n["@id"] === M + "museum").address.addressLocality = "Springdale";
+  const o2 = museumLd(h.replace(JSON.stringify(main), JSON.stringify(main2)).replace(JSON.stringify(mx), JSON.stringify(away)));
+  const ev2 = JSON.parse(o2.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])["@graph"].find((n) => n["@id"] === M + "ev2");
+  assert.equal(ev2.location.address.addressLocality, "Monett"); assert.ok(!ev2.location.address.streetAddress && !ev2.location.geo, "no museum address on a train from another town");
 });
 console.log(`${n} museum lean tests passed`);

@@ -1616,12 +1616,14 @@ function trMuseumXmas(html, path, T) {
   if (!live.length) return null;
   const day = trLocal(live[0].tz).day, Y = String(TR_YEAR), fill = (x) => x.replace(/\{year\}/g, Y);
   const town = (t) => String(t.town || "").split(" to ")[0];
-  const nm = (t) => trShortName(t).replace(/^Magical /, "");
+  // two trains with one name (the A&M's Holiday Express from Springdale and from Van Buren) are told apart by town
+  const nm0 = (t) => trShortName(t).replace(/^Magical /, "");
+  const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
   const main = live.find((t) => trBk(t)) || live[0];
   const nextOf = (t) => { const d = trLocal(t.tz).day, n = trNextRun(t, d); return n && t.exact ? (n === d ? "today" : trDateLong(n).replace(/^[A-Za-z]+, /, "")) : ""; };
   const when = (t) => { const sp = trSpan(t), n = nextOf(t); return `${sp ? `${sp}${/\d{4}$/.test(sp) ? "" : `, ${Y}`}` : Y}${n ? `, next train ${n}` : ""}`; };
   // the opener: the researched lead, then when each train runs, then where to book
-  const dates = live.length === 1 ? `It runs ${when(main)}.` : `${live.map((t) => `${nm(t)}${town(t) && live.some((x) => town(x) !== town(t)) ? ` from ${town(t)}` : ""}: ${when(t)}`).join("; ")}.`;
+  const dates = live.length === 1 ? `It runs ${when(main)}.` : `${live.map((t) => `${nm(t)}${town(t) && !/ from /.test(nm(t)) && live.some((x) => town(x) !== town(t)) ? ` from ${town(t)}` : ""}: ${when(t)}`).join("; ")}.`;
   const nBk = live.filter((t) => trBk(t)).length;
   const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly through Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? ` Every ${Y} train is sold out; get an email when ${Number(Y) + 1} tickets go on sale.` : "";
   // a page with a hook (its history) opens with it; the trains and booking follow in one line
@@ -1663,7 +1665,9 @@ function trMuseumXmas(html, path, T) {
 // Search Console (tickets, prices, schedule, the train by name). The 20 stay as they are, in the page and in FAQPage.
 function trMuseumXmasQs(live, main) {
   // the train's own name without "at the Danbury Railway Museum" (the question adds the railroad once)
-  const Y = TR_YEAR, nm = (t) => { const a = trShortName(t).replace(/^Magical /, ""), b = a.replace(/\s+(?:at|on|from) (?:the )?[A-Z].*$/, "").trim(); return b.length > 3 ? b : a; };
+  const Y = TR_YEAR, nm0 = (t) => { const a = trShortName(t).replace(/^Magical /, ""), b = a.replace(/\s+(?:at|on|from) (?:the )?[A-Z].*$/, "").trim(); return b.length > 3 ? b : a; };
+  const town = (t) => String(t.town || "").split(" to ")[0];
+  const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
   const the = (t) => /^the /i.test(nm(t)) ? nm(t) : `the ${nm(t)}`;
   const rr = (t) => String(t.railroad || "").replace(/^the /i, "");
   const at = (t) => rr(t) && !nm(t).toLowerCase().includes(rr(t).toLowerCase()) ? ` at ${/museum/i.test(rr(t)) ? "the " : ""}${rr(t)}` : "";
@@ -2328,11 +2332,15 @@ var MUSEUM_HERO = {
   "/museums/arkansas-and-missouri-railroad-springdale": {
     variant: "band",
     credit: { name: "Arkansas & Missouri Railroad", url: "https://www.amrailroad.com/" },
+    // Dec 9 2026 (Matt: the first photo on these pages is a Christmas train photo): Santa at the Holiday Express beside
+    // Frisco caboose 1291, from the railroad's FareHarbor listing; the tunnel photo leads the gallery
     photos: [
-      { key: "am-tunnel", w: 3000, h: 2008, src: "https://www.amrailroad.com/images/com_droppics/13/full/6a2740c0b5e86.jpg",
-        alt: "A red Arkansas & Missouri diesel pulling the passenger train out of the stone portal of the Winslow tunnel, with bare winter trees on the hillside", cap: "Out of the Winslow tunnel" },
+      { key: "am-santa", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/VhNWS0qFTFaZRq3uwrp2",
+        alt: "Santa waving beside a red Frisco caboose, number 1291, at the Arkansas & Missouri Holiday Express, with a candy cane post and a red carpet", cap: "Santa and a Frisco caboose at the Holiday Express" },
     ],
     more: [
+      { key: "am-tunnel", w: 3000, h: 2008, src: "https://www.amrailroad.com/images/com_droppics/13/full/6a2740c0b5e86.jpg",
+        alt: "A red Arkansas & Missouri diesel pulling the passenger train out of the stone portal of the Winslow tunnel, with bare winter trees on the hillside", cap: "Out of the Winslow tunnel, dug in 1881 and 1882" },
       { key: "am-trestle", w: 1600, h: 1148, src: "https://www.amrailroad.com/images/com_droppics/13/full/am-france70-copy.jpg", alt: "The A&M passenger train crossing a low steel trestle over a still river", cap: "A river trestle" },
       { key: "am-dome", w: 768, h: 512, src: "https://www.amrailroad.com/images/fleet/Silver-Feather-Premium-Dome-Railroad-Car.jpg", alt: "Passengers at tables under the glass roof of the Silver Feather dome car", cap: "The Silver Feather dome" },
       { key: "am-coach", w: 792, h: 615, src: "https://www.amrailroad.com/images/106_1_optimized_1000.png", alt: "Red velvet seats in vintage coach 106 Mountain View", cap: "Coach 106 Mountain View" },

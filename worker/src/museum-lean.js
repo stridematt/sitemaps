@@ -124,6 +124,10 @@ function museumLd(html) {
   const place = (loc) => {
     if (!loc || !museum) return loc;
     const a = museum.address && typeof museum.address === "object" ? museum.address : null;
+    // Dec 9 2026: a train that boards in another town (the A&M's Holiday Express from Van Buren and from Monett, the
+    // museum being in Springdale) keeps its own place; only trains from the museum's own town get its street address
+    const lt = (loc.address && loc.address.addressLocality || "").toLowerCase(), mt = (a && a.addressLocality || "").toLowerCase();
+    if (lt && mt && lt !== mt) return loc;
     return { ...loc, ...(a ? { address: { ...a } } : {}), ...(museum.geo ? { geo: { ...museum.geo } } : {}) };
   };
   const seller = byId.get(museum["@id"].replace(/#museum$/, "#operator")) ? { "@id": museum["@id"].replace(/#museum$/, "#operator") } : undefined;
@@ -283,7 +287,7 @@ function off(){try{if(H.classList.contains("rtt-adfree")||H.classList.contains("
 function lib(){if(d.querySelector('script[src*="adsbygoogle.js"]'))return;var s=d.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+PUB;d.head.appendChild(s)}
 function put(f){if(f._ad||!f.open||off())return;var b=f.querySelector(".rtt-mf__b")||f,end=b.querySelector(".rtt-mf__end");f._ad=1;
 var a=d.createElement("aside");a.className="rtt-ad rtt-ad--fold";a.setAttribute("aria-label","Advertisement");a.innerHTML='<p class="rtt-ad__label">Advertisement</p><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="'+KEY+'" data-ad-client="'+PUB+'" data-ad-slot="'+SLOT+'"></ins>';
-if(end&&end.parentNode)end.parentNode.insertBefore(a,end);else b.appendChild(a);
+if(end&&end.parentNode)end.parentNode.insertBefore(a,end);else b.appendChild(a);[].forEach.call(d.querySelectorAll('aside.rtt-ad[aria-label^="Advertisement"]'),function(x,i){x.setAttribute("aria-label","Advertisement "+(i+1))});
 (w.rttAdGate||function(g){g()})(function(){lib();try{if(w.rttAdPush)w.rttAdPush(a);else(w.adsbygoogle=w.adsbygoogle||[]).push({})}catch(e){}});
 try{w.gtag&&w.gtag("event","museum_fold_ad",{section:f.getAttribute("data-mf")||""})}catch(e){}}
 [].forEach.call(d.querySelectorAll("details.rtt-mf"),function(f){var pre=f.open;f.addEventListener("toggle",function(){if(pre&&!f._seen){f._seen=1;if(f.open)return}if(f.open)setTimeout(function(){put(f)},60)})});
