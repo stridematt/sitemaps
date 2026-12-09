@@ -2968,6 +2968,27 @@ var MUSEUM_HERO = {
         alt: "Steam locomotive 148 trailing white smoke as it pulls yellow passenger cars across a flat green cane field", cap: "Steam across the cane fields" },
     ],
   },
+  "/museums/florida-railroad-museum-parrish": {
+    variant: "band",
+    credit: { name: "Florida Railroad Museum", url: "https://www.frrm.org/" },
+    // Dec 9 2026 (batch 7, museum agent F; Matt: a Christmas photo first): the North Pole Express train lit for Christmas
+    // under a full moon, beside the signal bridge wrapped in lights, the museum's own North Pole Express photo (also in
+    // the post). The 21:9 band at 50% 58% keeps the lit train, the signal bridge and the moon in frame on desktop and
+    // phone (checked Dec 9). Santa and his elves at the North Pole station, the lit silver coaches and the lit N&W
+    // caboose (FareHarbor item 400248) follow. The page had no photo header before.
+    photos: [
+      { key: "frrm-npe-moon", w: 3240, h: 2160, src: "https://www.frrm.org/wp-content/uploads/sites/4793/2021/07/138-RR-museum-on-Willow-RD-11-15-2022.jpg",
+        alt: "The North Pole Express, a long silver train strung with colored lights, beside a signal bridge wrapped in green lights and trees hung with lights under a full moon", cap: "The North Pole Express lit for Christmas" },
+    ],
+    more: [
+      { key: "frrm-npe-santa", w: 3240, h: 2160, src: "https://www.frrm.org/wp-content/uploads/sites/4793/2021/07/DSCF6812.jpg",
+        alt: "Santa and two elves in red and green waving beside the white North Pole station hung with lights, a sleigh and a picket fence in front and a lit silver train behind", cap: "Santa and his elves at the North Pole station" },
+      { key: "frrm-npe-coaches", w: 1731, h: 1154, src: "https://www.frrm.org/wp-content/uploads/sites/4793/2021/07/EXT59348_49_50_51_52_53-photomatix.jpg",
+        alt: "Silver passenger coaches outlined in red and green lights beside a lit signal bridge at dusk", cap: "The coaches lit up at the North Pole" },
+      { key: "frrm-npe-caboose", w: 1731, h: 1155, src: "https://cdn.filestackcontent.com/YjJ5YylLSv6uhDWALr1Y",
+        alt: "A blue Norfolk and Western caboose, No. 518415, and its orange and yellow neighbors outlined in Christmas lights at night", cap: "A caboose dressed in lights" },
+    ],
+  },
   "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
     variant: "band",
     credit: { name: "Potomac Eagle Scenic Railroad", url: "https://potomaceagle.com/" },

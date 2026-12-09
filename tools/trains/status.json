@@ -754,22 +754,32 @@
  "fl-parrish": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 8, 2026, 17 of the 23 remaining departures had seats; the 5:15 pm trains on December 12 and 18 to 22 were full, and the private cabooses were sold out",
-  "price": "Coach adults 12 and up $43, children 1 to 11 $36.50; First Class $79.50 and $70; Excursion $83 and $68; tables $165, $459 and $689; babies under 1 free on a lap",
-  "price_low": 36.5,
-  "price_high": 689.0,
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendars (Coach 400247, Excursion 400246, First Class 400245, Private Caboose 400248) on December 9, 2026. Fares read at FareHarbor checkout on December 9, 2026: they change by date and departure (Coach $37 and $30.50 on the Thursday December 10 and 17 late trains, $51 and $43 on December 16 and 22, $57 and $48 on Saturday December 19; First Class $79.50 and $70 on December 10, $96.50 and $85 on December 12, $109 and $96 on December 18; tables $165 to $259, booths for 4 $459 to $519, booths for 6 $689 to $779).",
+  "tickets": "On sale: on December 9, 2026, every evening through December 22 still had seats in at least one class (Coach on 15 of the 23 departures, First Class on 18); the 5:15 pm trains on December 20, 21 and 22 were full in every class, and Excursion Class and the private cabooses were sold out",
+  "price": "Coach $37 to $57 ages 12 and up, $30.50 to $48 ages 1 to 11; First Class $79.50 to $109 and $70 to $96; First Class tables and booths $165 to $779 for the whole table; babies under 1 free on a lap; prices change by date and departure",
+  "price_low": 30.5,
+  "price_high": 779.0,
   "tiers": [
    [
     "Coach adult (12 and up)",
-    43.0,
-    "open-air or open-window coach cars"
+    37.0,
+    "open-air or open-window cars; $37 to $57 by date and departure"
    ],
    [
     "Coach child (1 to 11)",
-    36.5,
-    "open-air or open-window coach cars"
+    30.5,
+    "open-air or open-window cars; $30.50 to $48 by date and departure"
+   ],
+   [
+    "First Class adult (12 and up)",
+    79.5,
+    "assigned seats in climate-controlled cars; $79.50 to $109 by date"
+   ],
+   [
+    "First Class child (1 to 11)",
+    70.0,
+    "assigned seats in climate-controlled cars; $70 to $96 by date"
    ],
    [
     "Lap child (under 1)",

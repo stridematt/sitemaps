@@ -332,10 +332,29 @@ export const MUSEUM_XMAS = {
     why: "No Search Console data yet for this page; the title names the railroad, the ride and the town." },
   "/museums/florida-railroad-museum-parrish": {
     rides: ["fl-parrish"],
-    titles: ["Florida Railroad Museum {year}: North Pole Express, Parrish", "Florida Railroad Museum North Pole Express {year}"],
-    h1: "Florida Railroad Museum: North Pole Express ({year})",
+    // Dec 9 2026 (batch 7, museum agent F, to the Colebrookdale standard). Search Console, 90 days: the museum page
+    // shows for the museum's own name and its town's train rides ('frrm', 'florida railroad museum upcoming events',
+    // 'florida railroad museum tickets', 'parrish train ride', 'parrish train ride prices', 'parrish railroad museum'),
+    // none with 20 impressions yet. Every North Pole Express and Polar Express search ('north pole express parrish fl'
+    // 196 impressions, 'polar express parrish fl' 87) goes to the ride page, which owns the train's name, so the title
+    // and H1 lead with the museum's name, Tickets and Schedule, never the train's name or a price.
+    titles: ["Florida Railroad Museum Tickets {year}: Parrish Train Rides", "Florida Railroad Museum {year}: Tickets and Events"],
+    h1: "Florida Railroad Museum Tickets and Schedule: Christmas, Weekend and Themed Train Rides in Parrish ({year})",
+    desc: "Florida Railroad Museum tickets for {year}: every Christmas, weekend and themed train from Parrish, with upcoming events, dates, classes and live prices.",
     lead: "The North Pole Express: a 45-minute train from Parrish to the museum's North Pole to see Santa, with cookies, hot chocolate and campfires.",
-    why: "'frrm' and 'florida railroad museum upcoming events' lead; 'polar express train ride sarasota' is the Christmas query (not a licensed Polar Express)." },
+    // facts: Kent Chetlain, "Railroad Chronology of Southwest Florida" (Manatee County Public Library System, 1992,
+    // MCHS-M-0015, page 13: 1902, the Seaboard subsidiary United States & West Indies Railroad & Steamship Co. builds
+    // Manatee County's first rail line linked to the rest of the nation, from Durant and Turkey Creek through Parrish and
+    // Ellenton to Palmetto; 1967, ACL and SAL merge July 1; 1987, CSX sells its Parrish subdivision, Florida Power &
+    // Light buys the right of way through Parrish to keep a rail link to its Parrish generating plant; 1991, the Florida
+    // Gulf Coast Railroad Museum of Tampa signs a lease for weekend and holiday trains from Parrish to Willow; 1992,
+    // all-volunteer service begins, nearly 40,000 riders the first year); frrm.org About (line downgraded after 1967,
+    // abandoned 1986, run entirely by volunteer members), Passenger Rail Cars (Seaboard 6203, Silver Meteor, 1939; ACL
+    // 214, Champion, 1940; 6324, Ringling elephant car for some 25 years) and North Pole Express pages (45-minute ride,
+    // Santa in his private office). Read December 9, 2026.
+    histLine: "The 1902 Seaboard line a power company kept and volunteers brought back, where old rivals' cars now ride in one train",
+    hook: "In 1902 a Seaboard Air Line company laid the first railroad to link coastal Manatee County to the rest of the country, south from Hillsborough County through Parrish to Palmetto. Once the Seaboard merged with its rival, the Atlantic Coast Line, in 1967, the branch was downgraded, and in 1987 CSX sold it; a power company bought the track through Parrish to keep a rail link to its generating plant there. In 1991 a volunteer museum from Tampa signed a lease to run trains on it, and when they began in 1992 nearly 40,000 people rode the first year. Today a Seaboard Silver Meteor coach and an Atlantic Coast Line Champion coach ride in the same train, beside an open car that once carried Ringling circus elephants, and at Christmas your family takes it 45 minutes to a North Pole where Santa waits in his private office.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): no query reached 20 impressions, so none could be measured against its line. Listed: 'frrm' (12 impressions, position 7.1, 0%), 'florida railroad museum upcoming events' (9, 13.3, 0%), 'parrish train ride' (6, 9.7), 'parrish train ride prices' (6, 8.5), 'parrish fl train ride' (6, 10.7), 'parrish railroad museum' (5, 9.6), 'parrish train' (5, 22.6), 'polar express train ride sarasota' (6, 8.2), 'florida railroad museum tickets' (3, 15.7), 'florida railroad museum' (3, 1.0, 1 click). Page totals: 90 days 3 clicks from 453 impressions (0.7%, position 11.2); 28 days 2 from 229 (13.9). Ride page /christmas-train-rides/florida/north-pole-express-parrish, 90 days (all within 28): 34 clicks from 2,039 (1.7%, 8.1); 'north pole express parrish fl' 196 at 9.7, 0% (line 3%); 'polar express parrish fl' 87 at 9.1, 0%; 'polar express parrish' 54 at 9.4, 0%; 'parrish christmas train' 35 at 9.3, 0%; 'polar express train ride parrish, fl' 31 at 8.9, 0%; 'parrish polar express' 30 at 7.5, 0% (line 5%); 'polar express sarasota' 29 at 8.0, 6.9% (over); 'parrish north pole express' 26 at 7.7, 7.7% (over). Old title 'Florida Railroad Museum {year}: North Pole Express, Parrish' named the ride page's train. Recheck 'frrm', the museum's name with tickets and events, and 'parrish train ride' 28 days after this ships." },
   "/museums/grand-canyon-railway-williams-arizona": {
     rides: ["az-williams"],
     titles: ["Grand Canyon Railway Polar Express {year}: Williams, AZ", "Grand Canyon Railway Polar Express {year}"],
