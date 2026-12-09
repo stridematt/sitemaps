@@ -19,6 +19,12 @@
    The search layout applies when the header search is on the page (html.rtt-ss-on, set by the search loader in
    sitesearch.js). Pages without it (other languages; the events hub until Dec 9) keep the nav in row 1, with the same More menu,
    footer row and hidden Login and cart.
+   Dec 9 2026 (Matt: "add Remove Ads to the main center header in nav and link to /ad-free"): a "Remove Ads" link to
+   the ad-free pass page, added here (not in Squarespace's navigation): on a computer it is the last item of the centre
+   row, before More, from 1200px wide (the row is 1,032px with it); on narrower computers, and on pages without the search layout, it is the first
+   item in the More menu, where there is room (one link, moved between the two as the window changes, so the More
+   menu's keyboard order never meets a hidden link). In the phone menu it follows the four main sections. Pass holders
+   (html.rtt-adfree) never see it. Clicks: nav_remove_ads_click (where: row, more, menu).
    Squarespace sizes the page's top padding from the header's height when the page loads, and the styles here are in
    place before that, so content never sits under the taller header. */
 
@@ -93,6 +99,8 @@ html.rtt-hn .header-menu .rtt-hn-h~.header-menu-nav-item:not(.rtl-mm) a{font-siz
 .rtt-hn-ft svg{width:18px;height:18px;flex:none}
 .rtt-hn-ft b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#b8443a;color:#fff;font:800 12px/1 system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){html.rtt-hn #header .header-nav,html.rtt-hn #header .header-title-nav-wrapper,.rtt-hn-more>button:after{transition:none!important}}
+/* Remove Ads (Dec 9 2026): never for a pass holder */
+html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af{display:none!important}
 </style><script data-cfasync="false" id="rtt-hn">(function(w,d){
 if(w.__rttHn)return;w.__rttHn=1;
 var R=d.documentElement,PRIMARY=${JSON.stringify(PRIMARY)};
@@ -101,6 +109,9 @@ function path(a){try{return new URL(a.getAttribute("href")||"",location.href).pa
 function kind(it){var a=it.querySelector("a");if(!a)return "";var p=path(a);if(/christmas-live/.test(p))return "live";if(PRIMARY.indexOf(p)>=0)return "main";if(it.classList.contains("user-accounts-link"))return "skip";return "more"}
 function track(n,o){try{w.gtag&&w.gtag("event",n,o||{})}catch(e){}}
 var popN=0;
+function af(where){var it=d.createElement("div");it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-hn-af";
+it.innerHTML='<a href="/ad-free" data-google-vignette="false"'+(where==="menu"?'><div class="header-menu-nav-item-content">Remove Ads</div>':' data-animation-role="header-element">Remove Ads')+"</a>";
+it.firstChild.addEventListener("click",function(){track("nav_remove_ads_click",{where:where==="menu"?"menu":it.parentNode&&it.parentNode.classList.contains("rtt-hn-pop")?"more":"row"})});return it}
 function desktop(){
 [].forEach.call(d.querySelectorAll("#header .header-display-desktop .header-nav-list"),function(list){
 if(list.getAttribute("data-hn"))return;list.setAttribute("data-hn","1");
@@ -109,11 +120,14 @@ items.forEach(function(it){var k=kind(it);if(k==="more")more.push(it);else if(k=
 items.filter(function(it){return kind(it)==="main"}).sort(function(a,b){return PRIMARY.indexOf(path(a.querySelector("a")))-PRIMARY.indexOf(path(b.querySelector("a")))}).forEach(function(it){list.appendChild(it)});
 if(live&&R.classList.contains("rtt-ss-on")){var acts=list.closest(".header-display-desktop").querySelector(".header-actions");if(acts){var box=d.createElement("div");box.className="rtt-hn-live";box.appendChild(live);acts.appendChild(box)}}
 else if(live)list.insertBefore(live,list.firstChild);
-if(!more.length)return;
+var afIt=list.querySelector('a[href="/ad-free"]')?null:af("nav");
+if(!more.length){if(afIt)list.appendChild(afIt);return}
 var id="rtt-hn-pop"+(++popN),wrap=d.createElement("div"),btn=d.createElement("button"),pop=d.createElement("div");
 wrap.className="rtt-hn-more header-nav-item";btn.type="button";btn.textContent="More";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",id);
 pop.className="rtt-hn-pop";pop.id=id;pop.hidden=true;more.forEach(function(it){pop.appendChild(it)});
 wrap.appendChild(btn);wrap.appendChild(pop);list.appendChild(wrap);
+if(afIt){var mq=w.matchMedia?w.matchMedia("(max-width:1199px)"):null,putAf=function(){if(R.classList.contains("rtt-ss-on")&&!(mq&&mq.matches))list.insertBefore(afIt,wrap);else pop.insertBefore(afIt,pop.firstChild)};putAf();
+if(mq){if(mq.addEventListener)mq.addEventListener("change",putAf);else if(mq.addListener)mq.addListener(putAf)}}
 var ref=list.querySelector(":scope>.header-nav-item>a");if(ref){var cs=w.getComputedStyle(ref);btn.style.fontFamily=cs.fontFamily;btn.style.fontSize=cs.fontSize;btn.style.fontWeight=cs.fontWeight;btn.style.letterSpacing=cs.letterSpacing;btn.style.color=cs.color}
 function set(o,focus){btn.setAttribute("aria-expanded",o?"true":"false");pop.hidden=!o;R.classList.toggle("rtt-hn-popopen",!!o);if(o){track("nav_more_open");if(focus){var f=pop.querySelector("a");f&&f.focus()}}}
 btn.addEventListener("click",function(){set(pop.hidden,false)});
@@ -135,6 +149,7 @@ items.forEach(function(it){var k=kind(it);if(k==="main")main.push(it);else if(k=
 main.sort(function(a,b){return PRIMARY.indexOf(path(a.querySelector("a")))-PRIMARY.indexOf(path(b.querySelector("a")))});
 var anchor=d.createComment("hn");fc.insertBefore(anchor,first);
 main.forEach(function(it){fc.insertBefore(it,anchor)});
+if(!fc.querySelector('a[href="/ad-free"]'))fc.insertBefore(af("menu"),anchor);
 if(more.length){var h=d.createElement("div");h.className="rtt-hn-h";h.setAttribute("role","presentation");h.textContent="More";fc.insertBefore(h,anchor);more.forEach(function(it){fc.insertBefore(it,anchor)})}
 tail.forEach(function(it){fc.appendChild(it)});
 anchor.remove();
