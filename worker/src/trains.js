@@ -1630,7 +1630,7 @@ function trMuseumXmasCard(live, main, Y) {
 function trMuseumStickyLink(t, n) {
   const d = trLocal(t.tz).day, nx = trNextRun(t, d), fp = trFromPrice(t), id = trEsc(t.id);
   const sub = [t.exact && nx ? `Next: ${nx === d ? "today" : trDateShort(nx)}` : trSpan(t), t.free ? "Free" : fp ? `from ${trMoney(fp)}` : ""].filter(Boolean).join(" · ");
-  return `<div class="rtt-mxs" id="rtt-mxs" hidden><div class="rtt-mxs__in" role="region" aria-label="${trEsc(n)} details"><div class="rtt-mxs__t"><b>${trEsc(n)}</b>${sub ? `<span>${trEsc(sub)}</span>` : ""}</div><a class="rtt-mxs__go rtt-mxs__dt" href="${trEsc(t.page)}" data-mx-go="museum_sticky" data-ride="${id}">See <span class="rtt-mxs__lg">Christmas train </span>details<span class="rtt-tr-sr"> for ${trEsc(n)}</span></a><button type="button" class="rtt-mxs__x" aria-label="Hide the Christmas train bar">&times;</button></div></div>
+  return `<div class="rtt-mxs" id="rtt-mxs" hidden><div class="rtt-mxs__in" role="region" aria-label="${trEsc(n)} details"><div class="rtt-mxs__t"><b>${trEsc(n)}</b>${sub ? `<span>${trEsc(sub)}</span>` : ""}</div><a class="rtt-mxs__go rtt-mxs__dt" href="${trEsc(t.page)}" data-mx-go="museum_sticky" data-ride="${id}"><span class="rtt-mxs__w">See <span class="rtt-mxs__lg">Christmas train </span>details</span><span class="rtt-tr-sr"> for ${trEsc(n)}</span></a><button type="button" class="rtt-mxs__x" aria-label="Hide the Christmas train bar">&times;</button></div></div>
 <script id="rtt-mxs-js">(function(){var b=document.getElementById("rtt-mxs"),c=document.getElementById("christmas-train");if(!b||!c||!("IntersectionObserver" in window))return;var off=false;try{off=sessionStorage.getItem("rtt-mxs-off")==="1"}catch(e){}if(off)return;var shown=false,seen=false;
 function set(v){if(v===shown)return;shown=v;b.hidden=!v;document.documentElement.classList.toggle("rtt-mxs-on",v);if(v&&!seen){seen=true;try{window.gtag&&gtag("event","museum_sticky_shown",{ride:"${id}",link:"details"})}catch(e){}}}
 new IntersectionObserver(function(es){es.forEach(function(e){set(!e.isIntersecting&&e.boundingClientRect.top<0)})}).observe(c);
@@ -1673,7 +1673,8 @@ function trMuseumTrains(html, path, T) {
   let placed = false;
   let out = html.replace(/<p class="rtt-post__lede">[\s\S]*?<\/p>/, (m) => { placed = true; return m + sec; });
   if (!placed) return null;
-  out = out.replace(/<\/body>/, () => trMuseumStickyLink(main, nm(main)) + TR_MX_TRACK + "</body>");
+  // the bar only while a train is still running; a finished season keeps just the card (with its 2027 alert)
+  out = out.replace(/<\/body>/, () => (done ? "" : trMuseumStickyLink(main, nm(main))) + TR_MX_TRACK + "</body>");
   out = out.replace("</head>", () => TR_MX_CSS + "</head>");
   return out.includes("data-tr-alert") ? trBuyAssets(out) : out;
 }

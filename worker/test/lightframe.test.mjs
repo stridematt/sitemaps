@@ -153,11 +153,18 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
       assert.match(o4, /<p class="rtt-post__lede">Lede\.<\/p><section class="rtt-mx" id="christmas-train"/, "card under the opener, opener kept");
       assert.ok(o4.includes(`href="${mt.page}" data-mx-go="museum_card"`), "the card links to the ride page");
       assert.match(o4, /href="\/christmas-train-rides\/[^"]+" data-mx-go="museum_sticky"/, "the bar links to a ride page");
-      assert.match(o4, /See <span class="rtt-mxs__lg">Christmas train <\/span>details/);
+      assert.match(o4, /<span class="rtt-mxs__w">See <span class="rtt-mxs__lg">Christmas train <\/span>details<\/span>/, "the bar's words sit in one span so flex layout keeps their spaces");
       assert.ok(o4.includes("<h1 class=\"entry-title\">M</h1>") && o4.includes("<title>M</title>"), "title and H1 untouched");
       assert.ok(!/magical/i.test(o4.match(/<section class="rtt-mx"[\s\S]*?<\/section>/)[0]), "never magical");
       for (const m of o4.matchAll(/<script id="(rtt-mxs-js|rtt-mx-track)">([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(m[2]), m[1]);
-      assert.equal(TR.trMuseumTrains(pg, "/museums/no-such-museum", T), null); } }
+      assert.equal(TR.trMuseumTrains(pg, "/museums/no-such-museum", T), null); }
+    // a museum whose Christmas trains have all finished keeps the card (with the 2027 alert) but gets no sticky bar
+    const ended = [...new Set(T.uniq.filter((t) => t.museum && !MUSEUM_XMAS[t.museum] && t.page).map((t) => t.museum))]
+      .find((m) => T.uniq.filter((t) => t.museum === m && t.page && t.status !== "cancelled" && t.status !== "postponed").every((t) => TR.trDayState(t, TR.trLocal(t.tz).day) === "ended"));
+    if (ended) { const pg = `<html><head><title>M</title></head><body><p class="rtt-post__lede">Lede.</p></body></html>`;
+      const o5 = TR.trMuseumTrains(pg, ended, T);
+      if (o5) { assert.ok(o5.includes('id="christmas-train"'), "finished season keeps the card on " + ended);
+        assert.ok(!o5.includes('id="rtt-mxs"'), "no sticky bar for a finished season on " + ended); } } }
   TR.trFh.rides = null;
   console.log("ok   museum pages: Christmas title, H1, opener, Book instantly with the ride page, sticky bar, no book sections"); }
 // Dec 8 2026: the museum glance and contact panel redrawn as a timetable and a ticket, same facts and links
