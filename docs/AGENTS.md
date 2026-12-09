@@ -119,7 +119,7 @@ Run every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/
 |---|---|
 | Build a new flagship city guide (U.S. or international) | [city-flagship-playbook.md](city-flagship-playbook.md) sections 0a, 0b, 0c, then the rest |
 | Give a flagship city its this-weekend page | [weekend-page-playbook.md](weekend-page-playbook.md) section 0 (Chicago is the worked example: `docs/weekend-cities/chicago-il.md`) |
-| Run a whole state without page-by-page review (one PR and one SQL per state, automatic gate) | [state-autopilot.md](state-autopilot.md) (the order, Matt's decisions and the gate), with [state-build-guide.md](state-build-guide.md) for the code |
+| Run a whole state without page-by-page review (one PR and one SQL per state, automatic gate; Massachusetts is the worked example) | [state-autopilot.md](state-autopilot.md) (the one-page run, Matt's decisions, the gate and the learnings), with [state-build-guide.md](state-build-guide.md) for the code |
 | Build a state: region guides, the state flagship, weekend pages, redirects and breadcrumbs (Virginia done Dec 9 2026) | [state-build-guide.md](state-build-guide.md) (start here, every step with code), then [region-guide-playbook.md](region-guide-playbook.md) and [virginia-regions.md](virginia-regions.md) |
 | Add FareHarbor experiences for a city | weekend playbook section 0 step 2 and section 8; flagship playbook 14.x; `tools/offers/README` comments in `scan_city.js` |
 | Find new events for a country | the `rally-find-new-events` and `rally-country-builder` skills, [international.md](international.md) |
@@ -163,6 +163,9 @@ The repo is laid out so agents on different cities or features touch different l
   ([booking-analytics.md](booking-analytics.md)).
 - The batch pipeline was only in one session's workspace until Dec 7: it's in `tools/flagship/` now. Keep new tooling
   in the repo, not only in a workspace.
+- A state guide's counts are read from its cards, not the database: a state built from a shortlist of cards understates
+  every title and H1 (Massachusetts said 70 events with about 200 upcoming). Every live event goes on a guide;
+  [state-autopilot.md](state-autopilot.md) section 3b and the learnings in its section 9.
 - Nothing may open, expand or insert itself while the reader scrolls: scrolling is not input, so every shift counts
   toward Core Web Vitals. The Dec 8 auto-opening "today and this weekend" list scored a layout shift of up to 3.68 per
   scroll on phones (0.1 is good); it is now open from the start. Test any guide at 390px on three fresh loads with the
