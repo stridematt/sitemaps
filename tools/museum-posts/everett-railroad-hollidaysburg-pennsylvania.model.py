@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # publish moment, Pacific (the lead sets the real one before publishing)
+PUBLISH_AT = "2026-12-09T11:15:00-08:00"   # publish moment, Pacific (the lead sets the real one before publishing)
 # Everett Railroad guide to the Colebrookdale standard (Dec 9 2026, batch 8, museum agent E). Every edit is a find and
 # replace on the stored post body (everett-railroad-hollidaysburg-pennsylvania.prev.html, built from the public
 # ?format=json item.body stored part) that must match exactly as many times as given. Run:

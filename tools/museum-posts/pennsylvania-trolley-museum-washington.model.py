@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # publish moment, Pacific (playbook section 8 step 10); the lead sets the real one
+PUBLISH_AT = "2026-12-09T11:15:00-08:00"   # publish moment, Pacific (playbook section 8 step 10); the lead sets the real one
 # Pennsylvania Trolley Museum (Washington, PA) to the Colebrookdale standard, Dec 9 2026 (batch 8, museum agent B).
 # Like Conway Scenic and Heart of Dixie, this post had never been converted to the Arkansas & Missouri design (amx-page):
 # it still had the old layout, the Rally "look inside" book section, the book card and the coloring pages box. So this
