@@ -52,7 +52,7 @@ export function commonChecks(assert, base, events, data) {
   const sh = (C.seo || C.short).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // Dec 8 2026 (Matt): before the weekend the title says "Today & This Weekend", with the dates when they fit, else the count
   const tl = ((p.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&");
-  assert.match(tl, new RegExp(`^(?:\\d+ )?(?:Christmas Events in ${sh}|${sh} Christmas Events) Today & This Weekend(?: \\(Dec 12, 13\\))?$`), "title: " + tl);
+  assert.match(tl, new RegExp(`^(?:\\d+ )?(?:Christmas Events in ${C.inName ? C.inName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : sh}|${sh} Christmas Events) Today & This Weekend(?: \\(Dec 12, 13\\))?$`), "title: " + tl);
   assert.ok(/^\d+ /.test(tl) || /\(Dec 12, 13\)$/.test(tl), "the title keeps the count or the dates: " + tl);
   assert.ok(tl.length <= 60, "title at most 60 characters: " + tl);
   assert.ok(tl.length <= 60, "title within 60 characters");
