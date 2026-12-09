@@ -1,7 +1,8 @@
 // The Christmas Live notification bell (src/bell/). Run: node test/bell.test.mjs
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { BELL_JS, BELL_JS_PATH, BELL_JS_PREFIX, BELL_LOADER, bellInject, bellAsset } from "../src/bell/index.js";
+import { BELL_JS, BELL_JS_PATH, BELL_JS_PREFIX, BELL_LOADER, bellInject, bellAsset, bellLive, BELL_LIVE_PATH } from "../src/bell/index.js";
+import { globeIndex } from "../src/livelink.js";
 import { bellMin } from "../scripts/build_bell.mjs";
 import { siteDiet, SITE_DIET } from "../src/index.js";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -11,7 +12,7 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 {
   assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
   new Function(BELL_JS);
-  assert.ok(BELL_JS.length < 18000, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 22000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");
@@ -44,6 +45,22 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
   assert.match(bellAsset("/rtt/bell.old.js", "GET").headers.get("cache-control"), /max-age=600/, "an older name is not kept a year");
   assert.equal(await bellAsset(BELL_JS_PATH, "HEAD").text(), "");
   console.log("ok bell asset route");
+}
+// the card's live numbers and newest videos (/rtt/bell-live.json), from the globe list the Worker keeps
+const GLOBE = { totals: { posts: 3848, countries: 54 }, cities: [
+  { hub: "richmond-ca", city: "Richmond", cc: "CA", lat: 49.17, lng: -123.14, n: 7 }, { hub: "gallatin-tn", city: "Gallatin", cc: "US", lat: 36.39, lng: -86.45, n: 2 },
+  { hub: "sacramento-ca", city: "Sacramento", cc: "US", lat: 38.58, lng: -121.49, n: 4 }, { hub: "nixa-mo", city: "Nixa", cc: "US", lat: 37.04, lng: -93.29, n: 1 },
+  { hub: "no-map-tx", city: "No Map", cc: "US", n: 2 }, { hub: "empty-ca", city: "Empty", cc: "US", lat: 1, lng: 1, n: 0 }],
+  latest: [{ id: "18141416065647805", hub: "richmond-ca", city: "Richmond" }, { id: "18141416065647806", hub: "richmond-ca", city: "Richmond" }, { id: "x<script>", hub: "nixa-mo", city: "Nixa" },
+    { id: "17999000808104636", hub: "gallatin-tn" }, { id: "17918694168589704", hub: "sacramento-ca", city: "Sacramento" }, { id: "18112428118956349", hub: "nixa-mo", city: "Nixa" }] };
+{
+  const L = bellLive(globeIndex(GLOBE));
+  assert.deepEqual(L, { ok: 1, v: 3848, c: 5, n: 54, latest: [{ id: "18141416065647805", hub: "richmond-ca", city: "Richmond" }, { id: "17999000808104636", hub: "gallatin-tn", city: "Gallatin" }, { id: "17918694168589704", hub: "sacramento-ca", city: "Sacramento" }] },
+    "three newest videos, one per city, numeric ids only, the city's name from the list when the video has none; every city with videos is counted");
+  assert.deepEqual(bellLive(null), { ok: 0 });
+  assert.equal(BELL_LIVE_PATH, "/rtt/bell-live.json");
+  assert.ok(BELL_JS.includes(BELL_LIVE_PATH) && BELL_JS.includes("/rtt/live-thumb/"));
+  console.log("ok bell live numbers");
 }
 // the loader in a browser
 function load(ls, opt = {}) {
@@ -85,7 +102,8 @@ async function bell(setup, path = "/our-story", html = page) {
   const dom = new JSDOM(html, { url: "https://www.rallytakesthetrain.com" + path, runScripts: "dangerously", pretendToBeVisual: true,
     beforeParse(w) { w.gtag = (a, name, p) => events.push(name + (p && (p.state || p.method || p.source || p.answer) ? ":" + (p.state || p.method || p.source || p.answer) : "")); setup && setup(w); } });
   const w = dom.window; w.eval(BELL_JS); await wait(60);
-  return { w, d: w.document, events, q: (s) => w.document.querySelector(s), click: (s) => w.document.querySelector(s).dispatchEvent(new w.MouseEvent("click", { bubbles: true })) };
+  w.document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("a")) e.preventDefault(); });   // jsdom cannot follow links
+  return { w, d: w.document, events, q: (s) => w.document.querySelector(s), click: (s) => w.document.querySelector(s).dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true })) };
 }
 const push = (perm, answer) => (w) => {
   let p = perm; const N = function () {};
@@ -107,7 +125,7 @@ const push = (perm, answer) => (w) => {
   assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
   assert.equal(b.getAttribute("aria-expanded"), "true");
   assert.ok(t.q(".rtb").classList.contains("seen"), "pressed: the phone pulse stops");
-  assert.ok(t.q(".rtn .rtn-i svg") && !t.q(".rtn img") && !/cloudinary|<img/.test(BELL_JS), "the card's circle is the bell in its hat, not a picture to download");
+  assert.ok(t.q(".rtn .rtn-i svg") && !t.q(".rtn-i img") && !/cloudinary/.test(BELL_JS), "the card's circle is the bell in its hat, not a picture to download");
   // Dec 8 2026: the card says what Christmas Live is and links to it twice (the title and "Watch now")
   assert.match(t.q(".rtn b").textContent, /^Watch Christmas happen in real time on Christmas Live$/);
   assert.match(t.q(".rtn-d").textContent, /more than 900 cities around the world\. See what an event is like before you go\./);
@@ -192,6 +210,40 @@ const push = (perm, answer) => (w) => {
   t = await bell(push("default", "default"), "/christmas-live-around-the-world");
   t.click(".rtb-b");
   assert.ok(t.q(".rtn-d") && t.q(".rtn-y") && !t.q("a.rtn-w"));
+  t.w.close();
+
+  // Dec 8 2026, the redesigned card: the three newest videos to tap, today's numbers, one gold button
+  const LIVE3 = bellLive(globeIndex(GLOBE));
+  const withLive = (perm, answer, ok = true) => (w) => { if (perm) push(perm, answer)(w); const f = w.fetch;
+    w.fetch = async (u, o) => String(u) === "/rtt/bell-live.json" ? (w.__liveAsked = (w.__liveAsked || 0) + 1, ok ? { ok: true, json: async () => LIVE3 } : Promise.reject(new Error("offline"))) : f(u, o); };
+  t = await bell(withLive("default", "granted"));
+  assert.equal(t.w.__liveAsked || 0, 0, "nothing is asked for until the card opens");
+  t.click(".rtb-b");
+  assert.equal(t.d.querySelectorAll(".rtn-v i").length, 3, "the videos' places are held while they load");
+  await wait(30);
+  assert.deepEqual([...t.d.querySelectorAll(".rtn-v a")].map((a) => a.getAttribute("href").split("&")[0] + " " + a.querySelector("img").getAttribute("src") + " " + a.textContent),
+    ["/christmas-live-around-the-world?city=richmond-ca /rtt/live-thumb/18141416065647805.webp Richmond", "/christmas-live-around-the-world?city=gallatin-tn /rtt/live-thumb/17999000808104636.webp Gallatin", "/christmas-live-around-the-world?city=sacramento-ca /rtt/live-thumb/17918694168589704.webp Sacramento"]);
+  assert.match(t.q(".rtn-d").textContent, /^3,848 videos from 5 cities in 54 countries\. See what an event is like before you go\.$/);
+  assert.match(t.q(".rtn-e").textContent, /Live: new videos every day/);
+  t.q(".rtn-v a").addEventListener("click", (e) => e.preventDefault());
+  t.click(".rtn-v a");
+  assert.ok(t.events.includes("live_push_invite_globe_click"));
+  t.click(".rtn-y"); await wait(30);
+  assert.match(t.q(".rtn-t").textContent, /Notifications are on/);
+  assert.equal(t.q(".rtn-b").textContent, "Watch Christmas Live now", "turned on: the card offers the page instead of a dead end");
+  assert.ok(t.q(".rtn-v a"), "the videos stay");
+  // kept for the visit: a second card on the next page does not ask again
+  assert.ok(JSON.parse(t.w.sessionStorage.getItem("rtl-bell-live")).d.latest.length === 3);
+  t.w.close();
+  // the numbers cannot be had: the card carries on without the videos row
+  t = await bell(withLive("default", "granted", false));
+  t.click(".rtb-b"); await wait(30);
+  assert.ok(!t.q(".rtn-v") && /more than 900 cities/.test(t.q(".rtn-d").textContent) && t.q(".rtn-y"));
+  t.w.close();
+  // an iPhone in Safari cannot turn notifications on from the card: "Watch now" is the gold button there
+  t = await bell(null);
+  t.click(".rtb-b");
+  assert.ok(t.q(".rtn-b").firstChild.matches("a.rtn-w.rtn-g") && t.d.querySelectorAll("a.rtn-w").length === 1);
   t.w.close();
 
   // not shown: already on, a reminder saved, No thanks, the kids view, checkout

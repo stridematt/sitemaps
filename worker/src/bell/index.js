@@ -8,7 +8,7 @@
    as soon as the browser answered anything but Allow, so most visitors saw it flash and go.
 
    Now: a bell in the bottom left corner of every page. It is one small file (bell.js, minified into bell-assets.js,
-   about 6 KB compressed), named by its content and kept by the browser for a year, and it loads a moment after the page
+   about 7 KB compressed), named by its content and kept by the browser for a year, and it loads a moment after the page
    has finished loading. Pressing the bell opens the same card; the browser's own question only comes after a press on
    "Turn on notifications". Full write-up: docs/browser-notifications.md.
 
@@ -38,4 +38,21 @@ export function bellInject(html, path) {
 // the script itself: named by its content, so kept a year; an older name (from a page cached before a change) gets today's script, briefly
 export function bellAsset(pathname, method) {
   return new Response(method === "HEAD" ? null : BELL_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": pathname === BELL_JS_PATH ? "public, max-age=31536000, immutable" : "public, max-age=600", "x-robots-tag": "noindex" } });
+}
+// Dec 8 2026 (Matt: "you are an expert mobile designer and user engagement specialist. make this better"): the card shows
+// Christmas Live itself, the three newest videos (each from a different city) and today's numbers. They come from the
+// globe list the Worker already keeps (livelink.js getGlobe), as one small answer the browser may keep for 10 minutes.
+// The pictures are the Worker's own small copies (/rtt/live-thumb/<id>.webp, serveLiveThumb in index.js).
+export const BELL_LIVE_PATH = "/rtt/bell-live.json";
+export function bellLive(G) {
+  if (!G || !G.list || !G.list.length) return { ok: 0 };
+  const seen = new Set(), latest = [];
+  for (const x of G.latest || []) {
+    const city = x.city || (G.by.get(x.hub) || {}).city;
+    if (!/^\d{5,25}$/.test(String(x.id)) || !/^[a-z0-9-]+$/.test(String(x.hub)) || !city || seen.has(x.hub)) continue;
+    seen.add(x.hub); latest.push({ id: String(x.id), hub: x.hub, city: String(city).slice(0, 40) });
+    if (latest.length === 3) break;
+  }
+  const t = G.totals || {};
+  return { ok: 1, v: t.videos || t.posts || G.list.reduce((n, c) => n + (c.n || 0), 0), c: t.cities || G.cities || G.list.length, n: t.countries || new Set(G.list.map((c) => c.cc).filter(Boolean)).size, latest };
 }

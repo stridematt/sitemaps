@@ -35,7 +35,7 @@ import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
-import { bellInject, bellAsset, BELL_JS_PREFIX } from "./bell/index.js";   // Dec 8 2026: the Christmas Live notification bell
+import { bellInject, bellAsset, BELL_JS_PREFIX, bellLive, BELL_LIVE_PATH } from "./bell/index.js";   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
@@ -11722,6 +11722,12 @@ var index_default = {
       }
       // Dec 8 2026: the Christmas Live notification bell's script (src/bell/index.js)
       if (du.pathname.startsWith(BELL_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return bellAsset(du.pathname, request.method);
+      // Dec 8 2026: the bell card's three newest Christmas Live videos and today's numbers (bellLive, src/bell/index.js)
+      if (du.pathname === BELL_LIVE_PATH && (request.method === "GET" || request.method === "HEAD")) {
+        let bG = null; try { bG = await getGlobe(ctx); } catch (e) { bG = null; }
+        const bj = bellLive(bG);
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(bj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": bj.ok ? "public, max-age=600" : "no-store", "x-robots-tag": "noindex" } });
+      }
       if (du.pathname === FIND_PATH && (request.method === "GET" || request.method === "HEAD")) {
         const j = await findJson(request, env, ctx);
         return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": du.searchParams.has("lat") ? "public, max-age=600" : "private, max-age=600", "access-control-allow-origin": "*" } });

@@ -78,31 +78,50 @@
     + ".rtb.tip .rtb-tip,.rtb-b:focus-visible+.rtb-tip{opacity:1;transform:translate(0,-50%)}"
     + "@media (hover:hover){.rtb-b:hover+.rtb-tip{opacity:1;transform:translate(0,-50%)}}"
     + ".rtb.open .rtb-tip{opacity:0!important}"
-    + ".rtn{position:absolute;left:0;bottom:62px;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;width:372px;max-width:calc(100vw - 32px);max-height:calc(100vh - 110px);overflow:auto;padding:14px 40px 14px 14px;border-radius:18px;background:radial-gradient(ellipse at 20% 0,#1d3470," + NAVY + " 70%);border:1px solid " + GOLD + ";box-shadow:0 18px 44px rgba(0,0,0,.45);color:#fff;text-align:left;transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.2,1.2,.3,1),opacity .3s,visibility 0s .4s}"
+    // The card (Dec 8, Matt: "you are an expert mobile designer and user engagement specialist. make this better"): it shows
+    // Christmas Live itself. A red "live" dot, the three newest videos to tap, today's numbers, then one gold button.
+    + ".rtn{position:absolute;left:0;bottom:62px;box-sizing:border-box;width:372px;max-width:calc(100vw - 32px);max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain;padding:16px;border-radius:20px;background:radial-gradient(ellipse at 20% 0,#1d3470," + NAVY + " 70%);border:1px solid " + GOLD + ";box-shadow:0 18px 44px rgba(0,0,0,.45);color:#fff;text-align:left;transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.2,1.2,.3,1),opacity .3s,visibility 0s .4s}"
     + ".rtb.open .rtn{transform:none;opacity:1;visibility:visible;transition:transform .4s cubic-bezier(.2,1.2,.3,1),opacity .3s}"
+    + ".rtn-h{display:flex;gap:11px;align-items:center;padding-right:30px}"
     + ".rtn-i{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid " + GOLD + ";background:radial-gradient(ellipse at 30% 0,#2c4c96,#14234c 80%);color:" + GOLD + "}"
     + ".rtn-i svg{width:29px;height:33px;margin-top:-4px;overflow:visible}"
-    + ".rtn b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.25;color:#fff}"
+    + ".rtn-e{display:flex;align-items:center;gap:6px;margin:0 0 3px;font-weight:900;font-size:11px;line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:" + GOLD + "}"
+    + ".rtn-e i{flex:none;width:8px;height:8px;border-radius:50%;background:#ff4d42;animation:rtn-live 1.4s ease-in-out infinite}"
+    + "@keyframes rtn-live{50%{opacity:.3}}"
+    + ".rtn b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;line-height:1.22;color:#fff}"
     + ".rtn b a{color:" + GOLD + "!important;text-decoration:none!important;font-style:italic}"
-    + ".rtn-t{display:block;margin:6px 0 10px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.86)}"
-    + ".rtn-b{display:flex;flex-wrap:wrap;gap:8px}"
+    + ".rtn-v{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}"
+    + ".rtn-v a,.rtn-v i{position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#22386f;color:#fff!important;text-decoration:none!important}"
+    + ".rtn-v img{display:block;width:100%;height:100%;object-fit:cover}"
+    + ".rtn-v span{position:absolute;left:0;right:0;bottom:0;padding:20px 7px 6px;background:linear-gradient(transparent,rgba(5,10,25,.92));font-weight:800;font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + ".rtn-v a:after{content:'';position:absolute;top:42%;left:50%;margin:-9px 0 0 -6px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent rgba(255,255,255,.94);filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}"
+    + ".rtn-v a:first-child:before{content:'NEW';position:absolute;top:6px;left:6px;z-index:1;padding:3px 6px;border-radius:6px;background:#e0241b;font-weight:900;font-size:10px;line-height:1;letter-spacing:.08em}"
+    + ".rtn-d{display:block;margin:10px 0 0;font-size:13.5px;line-height:1.4;color:#fff}"
+    + ".rtn-d strong{font-weight:800;color:" + GOLD + "}"
+    + ".rtn-t{display:block;margin:6px 0 12px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.84)}"
+    + ".rtn-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px}"
     + ".rtn button{margin:0;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}"
-    + ".rtn-y{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:" + GOLD + ";color:" + NAVY + ";font-weight:900;font-size:14px}"
-    + ".rtn-y:disabled{opacity:.6;cursor:default}"
-    + ".rtn-n{min-height:44px;padding:0 10px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:700;font-size:13.5px;text-align:left;text-decoration:underline}"
-    + ".rtn-d{display:block;margin:5px 0 0;font-size:13.5px;line-height:1.45;color:#fff}"
+    + ".rtn .rtn-n{min-height:44px;padding:0 10px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:700;font-size:13.5px;text-align:left;text-decoration:underline}"
     + "a.rtn-c,a.rtn-w{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff!important;font-weight:800;font-size:13.5px;text-decoration:none!important}"
-    + ".rtn-x{position:absolute;top:0;right:0;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:20px;line-height:44px}"
-    + "@media (max-width:759px){.rtb{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.rtn{max-width:calc(100vw - 20px)}}"
+    + ".rtn .rtn-y,.rtn a.rtn-g{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffd978," + GOLD + ");color:" + NAVY + "!important;font-weight:900;font-size:15px;box-shadow:0 6px 16px rgba(242,193,78,.28)}"
+    + ".rtn-y:disabled{opacity:.6;cursor:default}"
+    + ".rtn-x{position:absolute;top:2px;right:2px;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:22px;line-height:44px}"
+    // A phone: the card is a sheet across the bottom of the screen, where a thumb reaches. It takes the bell's place while it
+    // is open, the gold button runs the full width, and a swipe down closes it.
+    + "@media (max-width:759px){.rtb{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}"
+    + ".rtn{bottom:0!important;width:calc(100vw - 20px);max-width:none;padding:20px 16px 12px;border-radius:22px}"
+    + ".rtn:before{content:'';position:absolute;top:8px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(255,255,255,.32)}"
+    + ".rtb.open .rtb-b{opacity:0;pointer-events:none}"
+    + ".rtn .rtn-y,.rtn a.rtn-g{flex:1 1 100%;min-height:52px;font-size:16px}}"
     // phones and tablets (Matt, Dec 8: "it pulses and looks like it is shaking on mobile so they want to click it"): a bigger
     // bell that shakes every few seconds inside a gold ring that keeps pulsing, until the bell has been pressed once on this page
     + "@keyframes rtb-shake{0%,32%,100%{transform:rotate(0)}4%{transform:rotate(20deg)}9%{transform:rotate(-18deg)}14%{transform:rotate(14deg)}19%{transform:rotate(-10deg)}24%{transform:rotate(6deg)}28%{transform:rotate(-3deg)}}"
     + "@keyframes rtb-pulse{0%{transform:scale(1);opacity:.85}80%,100%{transform:scale(1.75);opacity:0}}"
-    + "@media (max-width:759px),(hover:none){.rtb,.rtb-b{width:58px;height:58px}.rtb-tip{left:68px}.rtn{bottom:68px}.rtb-b svg{width:37px;height:42px}"
+    + "@media (max-width:759px),(hover:none){.rtb,.rtb-b{width:58px;height:58px}.rtb-tip{left:68px}.rtn{bottom:68px}.rtb-b svg{width:37px;height:42px}.rtb-b{transition:opacity .2s}"
     + ".rtb-b:before{content:'';position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:50%;border:2px solid " + GOLD + ";opacity:0;pointer-events:none}"
     + ".rtb.in:not(.seen) .rtb-b:before{animation:rtb-pulse 1.9s ease-out 1s infinite}"
     + ".rtb.in:not(.seen) .rtb-b svg{animation:rtb-shake 3.4s ease-in-out 1s infinite}}"
-    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.in .rtb-b:before{animation:none!important}}"
+    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.in .rtb-b:before,.rtn-e i{animation:none!important}}"
     // out of the way of the Christmas Live pop-up and the open phone menu; never on the kids view or on paper
     + "html:has(.rtl.in) .rtb,body.header--menu-open .rtb{opacity:0!important;pointer-events:none!important}"
     + "html.rtt-kids-mode .rtb{display:none!important}@media print{.rtb{display:none}}";
@@ -110,7 +129,8 @@
   var wrap = D.createElement("div");
   wrap.className = "rtb";
   wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card">' + ICON + '</button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
-  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0;
+  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0, live = null, asked = 0,
+    GO = LIVE + "?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live";
 
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
@@ -156,7 +176,7 @@
       text = "Save a reminder in your calendar. It comes every day at 6:00 pm until Christmas Day.";
       btns = cal();
     } else if (s === "ask") {
-      text = "Get one notification a day through Dec 25, when new videos arrive." + (Notification.permission === "granted" ? "" : " Your browser will ask you to allow it.");
+      text = "Get one notification a day through Dec 25, when new videos arrive. " + (Notification.permission === "granted" ? "Y" : "Your browser will ask first, and y") + "ou can turn them off any time.";
       btns = on;
     } else if (s === "blocked") {
       text = "Your browser is blocking notifications from this site. To allow them, " + unblock() + ". Then press Turn on notifications.";
@@ -166,16 +186,45 @@
         : "This browser cannot show notifications from websites. Open this page in Chrome, Edge, Firefox or Safari to turn them on.";
       btns = alt;
     }
-    // What Christmas Live is, and a way to it, on every card (Matt, Dec 8: "make this notification more descriptive of what
-    // christmas live is and link to it so it drives them to the page"). "More than 900 cities" is a floor: on Dec 8 the
-    // globe had videos from 922 cities in 54 countries (rally-social /api/globe), and it grows every day.
-    var go = LIVE + "?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live", onLive = !location.pathname.indexOf(LIVE);
+    // What Christmas Live is, and three ways to it (the title, the videos, "Watch now"), on every card (Matt, Dec 8:
+    // "make this notification more descriptive of what christmas live is and link to it so it drives them to the page").
+    // Where notifications cannot be turned on from the card (an iPhone in Safari), "Watch now" is the gold button.
+    var onLive = !location.pathname.indexOf(LIVE), noPush = s === "nopush" && !calendar;
     card.setAttribute("data-state", calendar ? "calendar" : s);
-    card.innerHTML = '<span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><b>Watch Christmas happen in real time on <a href="' + go + '">Christmas Live</a></b>'
-      + (calendar ? "" : '<span class="rtn-d">Videos from Christmas events in more than 900 cities around the world. See what an event is like before you go.</span>')
-      + '<span class="rtn-t" aria-live="polite">' + text + '</span><div class="rtn-b">' + btns
-      + (calendar || onLive ? "" : '<a class="rtn-w" href="' + go + '">Watch now</a>')
-      + '<button type="button" class="rtn-n">No thanks</button></div></div><button type="button" class="rtn-x" aria-label="Close">&times;</button>';
+    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>Live: new videos every day</span><b>Watch Christmas happen in real time on <a href="' + GO + '">Christmas Live</a></b></div></div>'
+      + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>")
+      + '<span class="rtn-t" aria-live="polite">' + text + '</span><div class="rtn-b">' + (noPush && !onLive ? '<a class="rtn-w rtn-g" href="' + GO + '">Watch now</a>' : "") + btns
+      + (calendar || onLive || noPush ? "" : '<a class="rtn-w" href="' + GO + '">Watch now</a>')
+      + '<button type="button" class="rtn-n">No thanks</button></div>';
+  }
+  // Today's numbers and the three newest videos come from the Worker (/rtt/bell-live.json, kept 10 minutes), asked for
+  // only when the card opens. Until they arrive the card holds their place; if they do not, it carries on without them.
+  // "More than 900 cities" is the line without them: a floor (922 cities in 54 countries on Dec 8).
+  function fmt(n) { try { return Number(n).toLocaleString("en-US"); } catch (e) { return String(n); } }
+  function numbers() {
+    return (live ? "<strong>" + fmt(live.v) + "</strong> videos from <strong>" + fmt(live.c) + "</strong> cities in " + fmt(live.n) + " countries." : "Videos from Christmas events in more than 900 cities around the world.") + " See what an event is like before you go.";
+  }
+  function videos() {
+    if (!live) return "<i></i><i></i><i></i>";
+    return live.latest.map(function (x) {
+      return '<a href="' + LIVE + "?city=" + encodeURIComponent(x.hub) + '&amp;utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live"><img src="/rtt/live-thumb/' + x.id + '.webp" alt="" width="240" height="320" decoding="async"><span>' + String(x.city).replace(/[&<>"]/g, "") + "</span></a>";
+    }).join("");
+  }
+  function showLive() {
+    var v = card && card.querySelector(".rtn-v"), d = card && card.querySelector(".rtn-d");
+    if (!v) return;
+    if (!live) return v.remove();
+    v.innerHTML = videos(); if (d) d.innerHTML = numbers();
+  }
+  function loadLive() {
+    if (live || asked) return;
+    asked = 1;
+    try { var c = JSON.parse(sessionStorage.getItem("rtl-bell-live") || "null"); if (c && Date.now() - c.t < 6e5) { live = c.d; return showLive(); } } catch (e) {}
+    if (!W.fetch) return showLive();
+    fetch("/rtt/bell-live.json").then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok && d.c && d.latest && d.latest.length === 3) { live = d; try { sessionStorage.setItem("rtl-bell-live", JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
+      showLive();
+    }).catch(function () { showLive(); });
   }
   // while the card says "blocked": the moment the visitor allows notifications in the browser, carry on without another press
   function watch() {
@@ -202,8 +251,9 @@
     say("Press Allow when your browser asks. If nothing appears, look for a bell icon in the address bar and choose Allow.");
     subscribe(source).then(function () {
       say("Notifications are on. See you at 6:00 pm for today's new videos.");
-      var b = card.querySelector(".rtn-b"); if (b) b.remove();
-      setTimeout(leave, 4500);
+      var b = card.querySelector(".rtn-b"), onLive = !location.pathname.indexOf(LIVE);
+      if (b) b.innerHTML = onLive ? "" : '<a class="rtn-w rtn-g" href="' + GO + '">Watch Christmas Live now</a>';
+      setTimeout(leave, onLive ? 4500 : 9e3);
     }, function () {
       var perm = "default"; try { perm = Notification.permission; } catch (x) {}
       if (perm === "denied") { fill(); watch(); return; }
@@ -218,9 +268,17 @@
       card.className = "rtn"; card.id = "rtb-card";
       card.setAttribute("role", "region"); card.setAttribute("aria-label", "Christmas Live notifications");
       card.addEventListener("click", onCard);
+      // a phone: a swipe down on the sheet closes it
+      var y0 = null, opt = { passive: !0 };
+      card.addEventListener("touchstart", function (e) { y0 = card.scrollTop <= 0 && W.innerWidth < 760 ? e.touches[0].clientY : null; }, opt);
+      card.addEventListener("touchmove", function (e) { var dy = y0 === null ? 0 : e.touches[0].clientY - y0; if (dy > 0) { card.style.transition = "none"; card.style.transform = "translateY(" + dy + "px)"; } }, opt);
+      card.addEventListener("touchend", function (e) { if (y0 === null) return; var dy = e.changedTouches[0].clientY - y0; y0 = null; card.style.transition = card.style.transform = ""; if (dy > 70) close("swipe"); }, opt);
       wrap.appendChild(card);
     }
     how = by; fill();
+    // never taller than the room above whatever is pinned to the bottom of the screen
+    try { var wr = wrap.getBoundingClientRect(); card.style.maxHeight = Math.max(240, (W.innerWidth < 760 ? wr.bottom : wr.top - 10) - 12) + "px"; } catch (e) {}
+    loadLive();
     isOpen = !0; wrap.classList.remove("tip"); wrap.classList.add("seen");
     watch();
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (isOpen) wrap.classList.add("open"); }); });
@@ -251,7 +309,7 @@
       setTimeout(leave, 6e3);
       return;
     }
-    if ((c = t.closest("b a,a.rtn-w"))) return ev("live_push_invite_globe_click", { link: c.className ? "watch_now" : "title" });
+    if ((c = t.closest("b a,a.rtn-w,.rtn-v a"))) return ev("live_push_invite_globe_click", { link: /rtn-w/.test(c.className) ? "watch_now" : c.parentNode.className === "rtn-v" ? "video" : "title" });
     turnOn(t.closest(".rtn-y"));
   }
 

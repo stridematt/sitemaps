@@ -57,6 +57,25 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   page itself. Matt's draft said 4,000 cities; on Dec 8 `rally-social` `/api/globe` had videos from 922 cities in 54
   countries (about 3,800 videos; 4,000 is close to the events hub's city count), so the card says "more than 900".
   It is a fixed floor in `bell.js`: raise it when the globe passes the next round number.
+- **The card shows Christmas Live itself** (Matt, Dec 8: "you are an expert mobile designer and user engagement
+  specialist. make this better"). The earlier card was three paragraphs of text. Now, top to bottom:
+  - a red "live" dot and "Live: new videos every day" over the title;
+  - the three newest videos, each from a different city, as pictures with the city's name and a play mark. A tap opens
+    Christmas Live on that city (`?city=<hub>`);
+  - today's numbers ("3,846 videos from 922 cities in 54 countries"), then "See what an event is like before you go.";
+  - one line on the notification ("one a day through Dec 25 ... you can turn them off any time");
+  - one gold button. It is "Turn on notifications" where the browser can take them, and "Watch now" on an iPhone in
+    Safari, where it cannot from the card. After notifications are turned on the card stays a few seconds with a gold
+    "Watch Christmas Live now" instead of closing on a dead end.
+  On a phone the card is a sheet across the bottom of the screen, just above the plan bar: it takes the bell's place
+  while open, the gold button runs the full width (52px tall), and a swipe down closes it. It is never taller than
+  the room above whatever is pinned to the bottom of the screen.
+  The videos and numbers come from `/rtt/bell-live.json` (the Worker's `bellLive`, from the globe list it already
+  keeps; the browser may keep the answer 10 minutes, and the tab keeps it in `sessionStorage` `rtl-bell-live`). It is
+  asked for only when the card opens. The pictures are the Worker's own small copies (`/rtt/live-thumb/<id>.webp`,
+  240 by 320). If the numbers cannot be had, the card drops the videos row and says "more than 900 cities".
+  `live_push_invite_globe_click` carries `link`: `title`, `watch_now` or `video`; `live_push_invite_close` also has
+  `method: swipe`.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
@@ -73,7 +92,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
 
 | | Before | Now |
 |---|---|---|
-| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 16 KB, 6 KB compressed, named by its content and kept for a year; no image |
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 21 KB, 7 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
 | On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
 | `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
 
