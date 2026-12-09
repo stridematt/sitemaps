@@ -170,7 +170,11 @@ rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08"'
     f'"datePublished": "{PUB}", "dateModified": "{PUB}"')
 
 # contrast: the breadcrumb's current page (axe, as on the Arcade & Attica and Lebanon pages; board, lead 00:05)
-rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}</style><nav class="rtt-mp-crumb"')
+rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}.rtt-post.rtt-post.amx-page button.amx-link{min-height:24px}.rtt-post.rtt-post .rtt-mu-k{font-size:12px!important}</style><nav class="rtt-mp-crumb"')
+# contrast: the seat board's full and not-listed chips were faded to 2.1 to 1 (axe, Dec 9); mute ink, still struck out
+rep('.rtt-post.rtt-post.amx-page .amx-chip.pex-full{opacity:.55;text-decoration:line-through;cursor:default;background:#e9e2d8!important;color:#6b5f55!important;border-color:#e9e2d8!important}',
+    '.rtt-post.rtt-post.amx-page .amx-chip.pex-full{opacity:1;text-decoration:line-through;cursor:default;background:#e9e2d8!important;color:#5f554f!important;border-color:#e9e2d8!important}')
+# small targets: the 24px rule above covers the alert buttons (Alert me to holiday specials, 2027 North Pole Express)
 
 # every structured data block must still parse
 import json
