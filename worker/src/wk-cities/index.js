@@ -116,6 +116,9 @@ import inlandEmpireCa from "./inland-empire-ca.js";
 import northCountySanDiegoCa from "./north-county-san-diego-ca.js";
 import chulaVistaCa from "./chula-vista-ca.js";
 import venturaCountyCa from "./ventura-county-ca.js";
+import eastBayCa from "./east-bay-ca.js";
+import triValleyCa from "./tri-valley-ca.js";
+import montereyBayCa from "./monterey-bay-ca.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -232,3 +235,5 @@ export const WK_CITIES = [
 // Dec 9 2026: Texas pass 1 region guides (docs/texas-regions.md), registered after every other city (a guide added mid-list
 // shifts other cities' wording). Pushed here, apart from the list, so other states' branches that add to the list merge cleanly.
 WK_CITIES.push(midCitiesTx, friscoMckinneyTx, dentonLewisvilleTx, rockwallGarlandTx, waxahachieCedarHillTx);
+// Dec 9 2026: California pass 2 region guides (docs/california-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(eastBayCa, triValleyCa, montereyBayCa);

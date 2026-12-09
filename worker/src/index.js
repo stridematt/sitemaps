@@ -11179,6 +11179,17 @@ guardMerge("ca", {
   "/california-events/los-angeles/best-christmas-activities": ["beverly-hills"],
   "/california-events/riverside/best-christmas-activities": ["norco", "perris", "jurupa-valley", "moreno-valley", "corona", "temecula", "lake-elsinore", "hemet", "murrieta", "beaumont"]
 });
+/* Dec 9 2026 (state autopilot pass 2, the Bay Area and the coast; docs/california-regions.md): 64 more town pages go to three
+   region guides and the San Francisco, San Jose and Santa Rosa city guides, each redirect waiting until its guide is live. */
+guardMerge("ca", {
+  "/california-events/east-bay/best-christmas-activities": ["oakland", "berkeley", "alameda", "albany", "san-leandro", "castro-valley", "hayward", "fremont", "newark", "union-city", "richmond", "san-pablo", "pinole", "hercules"],
+  "/california-events/tri-valley/best-christmas-activities": ["walnut-creek", "concord", "pleasant-hill", "lafayette", "moraga", "martinez", "danville", "san-ramon", "dublin", "pleasanton", "livermore", "pittsburg", "antioch", "oakley", "brentwood"],
+  "/california-events/monterey-bay/best-christmas-activities": ["monterey", "pacific-grove", "carmel-by-the-sea", "seaside", "salinas", "santa-cruz", "watsonville", "gilroy", "hollister", "morgan-hill"],
+  "/california-events/san-francisco/best-christmas-activities": ["san-rafael", "sausalito", "mill-valley", "larkspur", "novato", "daly-city", "south-san-francisco", "san-bruno", "millbrae"],
+  "/california-events/san-jose/best-christmas-activities": ["mountain-view", "los-altos", "cupertino", "campbell", "saratoga", "los-gatos", "milpitas", "menlo-park", "east-palo-alto", "redwood-city", "san-carlos", "belmont", "san-mateo", "foster-city", "burlingame"],
+  "/california-events/santa-rosa/best-christmas-activities": ["petaluma", "sonoma", "sebastopol", "windsor", "rohnert-park", "napa", "st-helena", "calistoga", "american-canyon", "vallejo", "benicia", "fairfield", "vacaville", "suisun-city", "ukiah"]
+});
+Object.assign(VA_GUIDE_NAMES, {"/california-events/east-bay/best-christmas-activities": "Oakland, Berkeley and the East Bay", "/california-events/tri-valley/best-christmas-activities": "Walnut Creek, Concord and the Tri-Valley", "/california-events/monterey-bay/best-christmas-activities": "Monterey Bay and Santa Cruz", "/california-events/san-francisco/best-christmas-activities": "San Francisco", "/california-events/san-jose/best-christmas-activities": "San Jose", "/california-events/santa-rosa/best-christmas-activities": "Santa Rosa"});
 Object.assign(VA_GUIDE_NAMES, {"/california-events/orange-county/best-christmas-activities": "Orange County", "/california-events/long-beach/best-christmas-activities": "Long Beach and the South Bay", "/california-events/san-gabriel-valley/best-christmas-activities": "Pasadena and the San Gabriel Valley", "/california-events/inland-empire/best-christmas-activities": "Rancho Cucamonga and the Inland Empire", "/california-events/north-county-san-diego/best-christmas-activities": "North County San Diego", "/california-events/chula-vista/best-christmas-activities": "Chula Vista and East County", "/california-events/ventura-county/best-christmas-activities": "Ventura County and Santa Barbara", "/california-events/los-angeles/best-christmas-activities": "Los Angeles", "/california-events/riverside/best-christmas-activities": "Riverside"});
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {

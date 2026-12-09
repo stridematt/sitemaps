@@ -8,8 +8,16 @@ ST = 'CA'
 GK = {'/california-events/orange-county/best-christmas-activities': 'oc', '/california-events/long-beach/best-christmas-activities': 'lb',
       '/california-events/san-gabriel-valley/best-christmas-activities': 'sgv', '/california-events/inland-empire/best-christmas-activities': 'ie',
       '/california-events/north-county-san-diego/best-christmas-activities': 'ncsd', '/california-events/chula-vista/best-christmas-activities': 'cv',
-      '/california-events/ventura-county/best-christmas-activities': 'vc'}
+      '/california-events/ventura-county/best-christmas-activities': 'vc',
+      # pass 2 (Bay Area and the coast)
+      '/california-events/east-bay/best-christmas-activities': 'eb', '/california-events/tri-valley/best-christmas-activities': 'tv',
+      '/california-events/monterey-bay/best-christmas-activities': 'mb'}
 _RC = json.load(open(os.path.join(H, 'recheck.json'))) if os.path.exists(os.path.join(H, 'recheck.json')) else {'dropped': {}, 'carried': [], 'no_free': [], 'checked': '2026-12-09'}
+
+# pass 2 has its own recheck file; both are read here
+if os.path.exists(os.path.join(H, 'recheck2.json')):
+    _R2 = json.load(open(os.path.join(H, 'recheck2.json')))
+    _RC = dict(_RC, dropped={**_RC['dropped'], **_R2['dropped']}, carried=_RC['carried'] + _R2['carried'], no_free=_RC['no_free'] + _R2['no_free'])
 
 def recheck(x):
     if x['slug'] in _RC['dropped']: return None
@@ -19,7 +27,9 @@ def recheck(x):
     return x
 
 A = []
-for _cp, _xs in json.load(open(os.path.join(H, 'events_import.json'))).items():
+_IMP = json.load(open(os.path.join(H, 'events_import.json')))
+if os.path.exists(os.path.join(H, 'events_import_p2.json')): _IMP.update(json.load(open(os.path.join(H, 'events_import_p2.json'))))
+for _cp, _xs in _IMP.items():
     if _cp not in GK: continue
     for _x in filter(None, map(recheck, _xs)):
         A.append(dict(g=GK[_cp], slug=_x['slug'], n=_x['n'], town=_x['town'], tag=_x['tag'], ty=_x['ty'], venue=_x['venue'], street=_x['street'],
