@@ -187,7 +187,12 @@ export function hnInject(html, path) {
   // Dec 6 2026, Matt: the Christmas Eve tracker is "Rally's Christmas Countdown" in the menus (its Squarespace
   // navigation title); the footer's code block still says "Christmas Eve Tracker", so its link label is swapped here
   html = html.replace(/(<a data-k="tracker" href="\/christmas-eve-tracker">)Christmas Eve Tracker(<\/a>)/g, "$1Rally\u2019s Christmas Countdown$2");
-  const b = html.lastIndexOf("</body>");
+  // Dec 8 2026 (accessibility audit): Squarespace's phone menu button has no text a screen reader can announce (axe
+  // "button-name", critical, on every page); it gets a name here
+  html = html.replace(/<button class="header-burger-btn burger"(?![^>]*aria-label)/g, '<button class="header-burger-btn burger" aria-label="Open the menu"');
+  // Dec 8 2026 (voice rule, never "magical"): the email sign-up in the site-wide click gate (Squarespace code injection)
+  html = html.replace("Always know what to do with your kids and make it a magical Christmas.", "Always know what to do with your kids this Christmas.");
+  const b =html.lastIndexOf("</body>");
   if (b < 0) return html;
   // Dec 7 2026: the header styles and the rtt-hn class are in place before the header is drawn (the style in <head>, the
   // class on <html>), so the header never changes shape while the page is on screen. The script stays at the end.

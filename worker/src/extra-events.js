@@ -389,7 +389,7 @@ export function extraCard(E) {
 
 /* Dec 8 2026 (Matt): featured events get a gold box, on the guide card, in the top picks and on the weekend page */
 const FEAT_CSS = `.rtt-post section.rtt-pe-ride.rtt-feat{border:2px solid #c99a1e!important;background:#fffaee!important;box-shadow:0 0 0 4px rgba(233,190,72,.22)!important;position:relative}
-.rtt-post .rtt-feat__k,#rtt-big .rb-fk,.rtt-wkf__k{display:inline-block;margin:0 0 8px!important;padding:3px 10px!important;border-radius:999px;background:#e9be48;color:#2b2622!important;font:800 11px/1.4 Nunito,sans-serif!important;letter-spacing:.04em;text-transform:uppercase}
+.rtt-post .rtt-feat__k,#rtt-big .rb-fk,.rtt-wkf__k{display:inline-block;margin:0 0 8px!important;padding:3px 10px!important;border-radius:999px;background:#e9be48;color:#2b2622!important;font:800 12px/1.4 Nunito,sans-serif!important;letter-spacing:.04em;text-transform:uppercase}
 #rtt-big li.rb-feat>a{border:2px solid #c99a1e!important;background:#fffaee!important;box-shadow:0 0 0 3px rgba(233,190,72,.22)}
 #rtt-big .rb-fk{margin:0 6px 0 0!important;padding:1px 8px!important;font-size:10px!important}`;
 export const EXTRA_CSS = `<style id="rtt-vt-css">${FEAT_CSS}.rtt-post p.rtt-vt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 4px!important}
