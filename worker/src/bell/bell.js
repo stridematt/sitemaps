@@ -31,7 +31,14 @@
     SS = sessionStorage;
     for (var sk in STEPS) if (!next && !location.pathname.indexOf(STEPS[sk][0]) && SS.getItem(STEPS[sk][1])) { next = sk; SS.removeItem(STEPS[sk][1]); }
   } catch (e) {}
-  if (done() && !next) return;
+  // Dec 9 2026 (Matt, on "what can make it even better": do all four). The bell is now on every page for everyone, also
+  // after notifications are on, a reminder is saved or "No thanks": those visitors get it as a way to Christmas Live
+  // (nav: no notification part), so it no longer disappears for the most engaged visitors.
+  // What the visitor has seen, kept for picking the next follow-up card: l Christmas Live, t trains, e events, c countdown.
+  var PATH = location.pathname.replace(/\/+$/, "") || "/",
+    here = PATH === LIVE ? "l" : !PATH.indexOf(TRAINS) ? "t" : !PATH.indexOf("/christmas-events") ? "e" : PATH === "/christmas-eve-tracker" ? "c" : "",
+    vis = get("rtl-bell-v") || "", via = next ? "chain" : "";
+  if (here && vis.indexOf(here) < 0) set("rtl-bell-v", vis += here);
   var mark = function (k, v) { try { v ? SS.setItem(k, v) : SS.removeItem(k); } catch (e) {} };
 
   var PUSH = "https://rally-push.billowing-wave-c5de.workers.dev",
@@ -39,7 +46,7 @@
     ICON = '<svg viewBox="-2 -8 28 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g><g transform="rotate(-10 12 4)"><path d="M6.3 4.6C7-2.6 12.4-6.6 17.4-4.6c3.4 1.4 4.8 4.9 5 8l-2.7.2c-.3-2.2-1.3-3.3-2.8-3.1 1 1.6 1.4 3.1 1.3 4.6z" fill="#e63946"/><rect x="4.6" y="3.4" width="14.8" height="4" rx="2" fill="#fff"/><circle cx="21.3" cy="4.2" r="2.2" fill="#fff"/></g></svg>',
     // Santa's sleigh, for the flight to the bell (fly, below). Drawn here, so there is nothing to download.
     SLEIGH = '<svg viewBox="0 0 170 62" aria-hidden="true"><g fill="#f2c14e"><circle cx="5" cy="44" r="1.6" opacity=".35"/><circle cx="15" cy="38" r="2.2" opacity=".55"/><circle cx="27" cy="45" r="2.8" opacity=".8"/></g><circle cx="47" cy="27" r="9" fill="#8a5a2b"/><circle cx="62" cy="24" r="5.5" fill="#ffd9b8"/><path d="M56 23c0-9 10-11 14-4z" fill="#e63946"/><circle cx="71" cy="18" r="2.4" fill="#fff"/><path d="M57 26c2 7 9 7 11 0z" fill="#fff"/><path d="M34 26c-1 13 6 18 16 18h24c8 0 12-5 12-13h-7c0 4-2 6-6 6H62c-4 0-6-3-6-8z" fill="#e63946"/><path d="M38 52h44c6 0 9-4 9-8M50 44v8M72 44v8" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round"/><path d="M84 32q14-8 24-2M84 32q26-14 48-6" fill="none" stroke="#f2c14e" stroke-width="1.2"/><g id="rtb-rd" fill="#a9713c" stroke="#a9713c" stroke-linecap="round"><ellipse cx="112" cy="32" rx="10" ry="5.5" stroke="none"/><path d="M119 30l5-10 6 1-2 5-5 7z" stroke="none"/><path d="M105 35l-6 9M109 36l-2 10M116 36l3 10M120 34l8 7" stroke-width="2.4" fill="none"/><path d="M125 20l-2-7m2 7l5-6" stroke="#f2c14e" stroke-width="1.6" fill="none"/></g><use href="#rtb-rd" x="27" y="-5"/><circle cx="157.500" cy="16.500" r="2.200" fill="#ff4d42"/></svg>',
-    TIP = "Get Christmas Live notifications",
+    TIP = "Get Christmas Live notifications", TIP_NAV = "See what\u2019s new on Christmas Live",
     ua = navigator.userAgent,
     canPush = "serviceWorker" in navigator && "PushManager" in W && "Notification" in W,
     ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
@@ -157,6 +164,8 @@
     + ".rtn .rtn-n{min-height:44px;padding:0 10px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:700;font-size:13.5px;text-align:left;text-decoration:underline}"
     + "a.rtn-c,a.rtn-w{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff!important;font-weight:800;font-size:13.5px;text-decoration:none!important}"
     + ".rtb.ring .rtb-b svg{animation:rtb-ring 1.1s ease-in-out 2!important}"
+    // a count of cities with new videos today, for a visitor who has been here before
+    + ".rtb-n{position:absolute;top:-6px;right:-6px;box-sizing:border-box;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e0241b;color:#fff;font:800 11px/19px Nunito,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}"
     // A computer (Dec 9, Matt: "make it more obvious on desktop. maybe put it in the header"): the bell is a labelled
     // button in the site header, beside the Christmas Live button, with a gold glow until it has been pressed. The card
     // drops down from it. Where the header has no room for the words it is the round bell alone; with no header button
@@ -210,6 +219,8 @@
     + ".rtb-b:before{content:'';position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:50%;border:2px solid " + GOLD + ";opacity:0;pointer-events:none}"
     + ".rtb.in:not(.seen) .rtb-b:before{animation:rtb-pulse 1.9s ease-out 1s infinite}"
     + ".rtb.in:not(.seen) .rtb-b svg{animation:rtb-shake 3.4s ease-in-out 1s infinite}}"
+    // the bell as a way to Christmas Live only (notifications on, a reminder saved, or "No thanks"): it stays, quietly
+    + ".rtb.q.in .rtb-b,.rtb.q.in .rtb-b svg,.rtb.q.in .rtb-b:before{animation:none!important}"
     + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.ring .rtb-b svg,.rtb.in .rtb-b:before,.rtb.hd.in .rtb-b,.rtn-e i,.rtn-wt i,.rtb-pt{animation:none!important}}"
     // out of the way of the Christmas Live pop-up and the open phone menu; never on the kids view or on paper
     + "html:has(.rtl.in) .rtb,body.header--menu-open .rtb{opacity:0!important;pointer-events:none!important}"
@@ -218,13 +229,29 @@
   var wrap = D.createElement("div");
   wrap.className = "rtb";
   wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card">' + ICON + '<span class="rtb-l">Get notifications</span></button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
-  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0, live = null, asked = 0, waiting = 0, head = !1, ub = 0, pt = null, nav = 0,
+  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0, live = null, asked = 0, waiting = 0, head = !1, ub = 0, pt = null, nav = done() ? 1 : 0, nwN = 0,
     GO = LIVE + "?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live";
 
+  // The bell's words follow what it is for this visitor: asking ("Get notifications") or a way to Christmas Live
+  // ("What's new"). The badge is the number of cities with new videos in the last 24 hours, shown to a visitor who has
+  // been here before and has not opened the card since; opening the card clears it.
+  function tipText() { return nav ? TIP_NAV : TIP; }
+  function label() {
+    wrap.classList.toggle("q", !!nav);
+    wrap.querySelector(".rtb-l").textContent = nav ? "What\u2019s new" : "Get notifications";
+    if (!(next && wrap.classList.contains("tip"))) wrap.querySelector(".rtb-tip").textContent = tipText();
+    bell.setAttribute("aria-label", tipText() + (nwN ? ". New videos from " + nwN + (nwN === 1 ? " city" : " cities") + " today" : ""));
+  }
+  function badge(n) {
+    var b = wrap.querySelector(".rtb-n"); nwN = n > 0 ? n : 0;
+    if (!nwN) { if (b) b.remove(); }
+    else { if (!b) { b = D.createElement("span"); b.className = "rtb-n"; b.setAttribute("aria-hidden", "true"); bell.appendChild(b); } b.textContent = nwN > 99 ? "99+" : String(nwN); }
+    label();
+  }
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
     if (gone || D.hidden) return;
-    if (done() && !isOpen && !next && !nav) return leave();   // turned on from the Christmas Live page's own button
+    if (!nav && !isOpen && done()) { nav = 1; label(); }   // turned on from the Christmas Live page's own button, or the card just closed
     if (inHeader()) return;
     try {
       wrap.style.pointerEvents = "none";
@@ -317,7 +344,7 @@
       btns = '<button type="button" class="rtn-y' + (onLive ? "" : " rtn-o") + '">Turn on notifications</button>';
     }
     card.setAttribute("data-state", calendar ? "calendar" : s);
-    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>Live: new videos every day</span><b>Watch Christmas happen in real time on <a href="' + GO + '">Christmas Live</a></b></div></div>'
+    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>' + eyebrow() + '</span><b>Watch Christmas happen in real time on <a href="' + GO + '">Christmas Live</a></b></div></div>'
       + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>" + (onLive ? "" : '<div class="rtn-b rtn-b1"><a class="rtn-w rtn-g" href="' + GO + '">Watch Christmas Live</a></div>'))
       + (nav ? "" : '<span class="rtn-t" aria-live="polite">' + text + "</span>" + steps + '<div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div>');
     point(s === "blocked" && ub && !calendar);
@@ -326,18 +353,24 @@
   // departure this weekend (the Worker's /rtt/bell-live.json, t). On the trains hub: Christmas events. The number is the
   // events hub's own total (e), said the way Matt wrote it, rounded down to the thousand ("30,000+" at 30,234 on Dec 9).
   // Without a number each card says the same without one.
+  // Local (Dec 9, Matt: "make it local"): where the Worker knows roughly where the visitor is, the trains card counts
+  // the trains running this weekend within 100 miles (tn) and the events card the events near them this weekend (ew,
+  // within er miles), named after their city (where). Without those, the numbers above.
+  function nearTxt(mi) { return live && live.where ? "within " + mi + " miles of " + String(live.where).replace(/[&<>"]/g, "") : "near you"; }
   function fillNext() {
     var tr = how === "trains", evs = how === "events", n = live && +(tr ? live.t : evs ? live.e : 0) || 0, days = Math.ceil((new Date(2026, 11, 25) - Date.now()) / 864e5),
-      utm = "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-";
+      tn = live && +live.tn || 0, ew = live && +live.ew || 0, utm = "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-";
     point(); card.setAttribute("data-state", how);
     card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>'
       + (tr || evs ? "This weekend" : days > 1 ? days + " days to Christmas" : "Christmas is almost here") + "</span><b>" + STEPS[how][2] + '</b></div></div><span class="rtn-d">'
-      + (tr ? (n === 1 ? "There is <strong>1</strong> Christmas train" : n ? "There are <strong>" + fmt(n) + "</strong> Christmas trains" : "Christmas trains are") + " running this weekend. See if there is a Christmas train available near you."
-        : evs ? "We have " + (n >= 1e3 ? "<strong>" + fmt(Math.floor(n / 1e3) * 1e3) + "+</strong>" : "thousands of") + " Christmas events for you to pick from."
+      + (tr ? (tn ? (tn === 1 ? "<strong>1</strong> Christmas train runs " : "<strong>" + fmt(tn) + "</strong> Christmas trains run ") + nearTxt(100) + " this weekend. See the times and tickets."
+          : (n === 1 ? "There is <strong>1</strong> Christmas train" : n ? "There are <strong>" + fmt(n) + "</strong> Christmas trains" : "Christmas trains are") + " running this weekend. See if there is a Christmas train available near you.")
+        : evs ? (ew >= 3 ? "There are <strong>" + fmt(ew) + "</strong> Christmas events " + nearTxt(+live.er || 25) + " this weekend."
+            : "We have " + (n >= 1e3 ? "<strong>" + fmt(Math.floor(n / 1e3) * 1e3) + "+</strong>" : "thousands of") + " Christmas events for you to pick from.")
           : "Join us. Subscribe on YouTube and open your Advent calendar door for today.")
       + '</span><div class="rtn-b"><a class="rtn-g rtn-tr" href="' + (tr ? TRAINS + utm + "trains" : evs ? EVENTS + utm + "events" : "/christmas-eve-tracker" + utm + "countdown")
       + '">' + (tr ? "Find a train near you" : evs ? "Find Christmas events near you" : "Join the countdown") + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
-    ev("live_bell_" + how + "_view", tr ? { trains: n } : evs ? { events: n } : {});
+    ev("live_bell_" + how + "_view", tr ? { trains: tn || n, via: via } : evs ? { events: ew >= 3 ? ew : n, via: via } : { via: via });
   }
   // nothing else in the way: no pop-up, video player or dialog on screen
   function busy() {
@@ -350,22 +383,44 @@
   // The bell rings again and says it (its label, for a moment), then the card opens. It waits for a video to be closed.
   function ring(tries) {
     if (gone || !next) return;
-    if (isOpen || D.hidden || busy()) { if ((tries || 0) < 180) setTimeout(function () { ring((tries || 0) + 1); }, 1e3); else endNext(); return; }
+    var ae = D.activeElement;   // never while the visitor is typing (the hubs' own search boxes)
+    if (isOpen || D.hidden || busy() || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) { if ((tries || 0) < 180) setTimeout(function () { ring((tries || 0) + 1); }, 1e3); else endNext(); return; }
     var tip = wrap.querySelector(".rtb-tip");
     tip.textContent = STEPS[next][2];
     wrap.classList.remove("ring"); void wrap.offsetWidth; wrap.classList.add("ring", "tip");
     loadLive(function () {
-      setTimeout(function () { wrap.classList.remove("tip"); tip.textContent = TIP; if (!gone && !isOpen && next) open(next); }, 1700);
+      setTimeout(function () {
+        wrap.classList.remove("tip"); tip.textContent = tipText();
+        if (gone || isOpen || !next) return;
+        if (via === "auto") {   // one automatic card per visit, and each card by itself twice at most
+          mark("rtl-bell-au", "1");
+          try { var c = JSON.parse(get("rtl-bell-c") || "{}"); c[next] = (c[next] || 0) + 1; set("rtl-bell-c", JSON.stringify(c)); } catch (e) {}
+        }
+        open(next);
+      }, 1700);
     });
   }
-  function endNext() { next = ""; if (done()) setTimeout(leave, 400); }
+  function endNext() { next = ""; }
+  // Dec 9 2026 (Matt: "show follow-up cards to everyone, once per visit"): on the three hubs, a visitor who did not come
+  // through the bell also gets one follow-up, the first in that hub's order for a section they have not seen yet. One
+  // automatic card per visit (sessionStorage rtl-bell-au, shared with the invite), and each card by itself twice at most.
+  function autoNext() {
+    var order = { l: ["trains", "events", "countdown"], t: ["events", "countdown"], e: ["countdown", "trains"] }[PATH === LIVE ? "l" : PATH === TRAINS ? "t" : PATH === EVENTS ? "e" : ""],
+      to = { trains: "t", events: "e", countdown: "c" }, c = {}, i;
+    try { if (!order || SS.getItem("rtl-bell-au")) return ""; c = JSON.parse(get("rtl-bell-c") || "{}"); } catch (e) { return ""; }
+    for (i = 0; i < order.length; i++) if (vis.indexOf(to[order[i]]) < 0 && !(c[order[i]] >= 2)) return order[i];
+    return "";
+  }
   // Today's numbers and the three newest videos come from the Worker (/rtt/bell-live.json, kept 10 minutes), asked for
   // only when the card opens. Until they arrive the card holds their place; if they do not, it carries on without them.
   // "More than 700 cities" is the line without them: a floor (760 cities on the globe, in 54 countries, on Dec 8).
   function fmt(n) { try { return Number(n).toLocaleString("en-US"); } catch (e) { return String(n); } }
   function numbers() {
-    return (live ? "<strong>" + fmt(live.v) + "</strong> videos from <strong>" + fmt(live.c) + "</strong> cities in " + fmt(live.n) + " countries." : "Videos from Christmas events in more than 700 cities around the world.") + " See what an event is like before you go.";
+    return (!live ? "Videos from Christmas events in more than 700 cities around the world."
+      : "<strong>" + fmt(live.v) + "</strong> videos from <strong>" + fmt(live.c) + "</strong> cities"
+        + (live.nv && live.where ? ", <strong>" + fmt(live.nv) + "</strong> of them near " + String(live.where).replace(/[&<>"]/g, "") + "." : " in " + fmt(live.n) + " countries.")) + " See what an event is like before you go.";
   }
+  function eyebrow() { var n = live && +live.nw || 0; return n > 1 ? "Live: new videos from " + n + " cities today" : "Live: new videos every day"; }
   function videos() {
     if (!live) return "<i></i><i></i><i></i>";
     return live.latest.map(function (x) {
@@ -377,6 +432,7 @@
     if (!v) return;
     if (!live) return v.remove();
     v.innerHTML = videos(); if (d) d.innerHTML = numbers();
+    var e = card.querySelector(".rtn-e"); if (e && !isNext() && e.lastChild) e.lastChild.textContent = eyebrow();
   }
   function loadLive(cb) {
     var fin = function () { showLive(); if (cb) cb(); };
@@ -453,6 +509,7 @@
       wrap.appendChild(card);
     }
     how = by; ub = 0; fill();
+    if (!isNext()) { set("rtl-bell-s", String(Date.now())); badge(0); }
     // never taller than the room above whatever is pinned to the bottom of the screen
     try { var wr = wrap.getBoundingClientRect(); card.style.maxHeight = Math.max(240, (head ? W.innerHeight - wr.bottom - 12 : W.innerWidth < 760 ? wr.bottom : wr.top - 10) - 12) + "px"; } catch (e) {}
     loadLive();
@@ -467,11 +524,7 @@
     point();
     if (method) ev(isNext() ? "live_bell_" + how + "_close" : "live_push_invite_close", { method: method });
     if (isNext()) { how = ""; endNext(); }
-  }
-  function leave() {
-    if (gone) return;
-    gone = !0; close(); wrap.classList.remove("in"); clearTimeout(tick); clearInterval(wt);
-    setTimeout(function () { wrap.remove(); }, 500);
+    if (!nav && done()) { nav = 1; label(); }
   }
   function onCard(e) {
     var t = e.target, c;
@@ -491,7 +544,7 @@
       // buttons: the videos, the numbers and the gold Watch Christmas Live. The x closes it; the bell stays on this page
       // and opens the same card.
       set("rtl-bell-off", "1"); ev("live_push_invite_close", { method: "no_thanks" });
-      nav = 1; waiting = ub = 0; clearInterval(wt); mark("rtl-bell-ub");
+      nav = 1; waiting = ub = 0; clearInterval(wt); mark("rtl-bell-ub"); label();
       fill(); loadLive();
       return;
     }
@@ -545,8 +598,14 @@
   function start() {
     if (W.__rtlBell || !D.body) return;
     W.__rtlBell = 1;
-    D.head.appendChild(st); D.body.appendChild(wrap);
+    D.head.appendChild(st); D.body.appendChild(wrap); label();
     requestAnimationFrame(function () { requestAnimationFrame(function () { wrap.classList.add("in"); }); });
+    // A reason to press it again (Dec 9): a visitor who has been here before (first seen more than six hours ago) and has
+    // not opened the card in the last six hours gets the count of cities with new videos today on the bell. That is the
+    // one case where the numbers are asked for before the card opens; a first visit still asks for nothing.
+    var first = +get("rtl-bell-f") || 0;
+    if (!first) set("rtl-bell-f", String(now));
+    else if (now - first > 216e5 && now - (+get("rtl-bell-s") || 0) > 216e5) setTimeout(function () { loadLive(function () { if (live && live.nw > 0 && !isOpen && !gone) badge(+live.nw); }); }, 1500);
     // Look every second for the first half minute, then every 3 seconds. (Dec 8: the plan bar arrives after the bell on a
     // phone, and with a look every 5 seconds the bell could sit behind it for that long.)
     setTimeout(fly, 900);
@@ -577,12 +636,16 @@
     }
     // the follow-ups: five seconds into the Christmas Live page, ten into the trains hub (the script itself arrives a few seconds in)
     if (next) return void setTimeout(ring, Math.max(1500, (next === "trains" ? 5e3 : 1e4) - performance.now()));
-    try {
-      if (!canPush || Notification.permission !== "default") return;
-      if (+get("rtl-bell-n") >= 2 || now - (+get("rtl-bell-t") || 0) < 3 * 864e5) return;
-      // (until Dec 9 the Christmas Live pop-up having been seen also counted; the pop-up is retired and its mark is set for everyone)
-      if (location.pathname.indexOf(LIVE) && pv < 3 && !get("rg-in")) return;
-    } catch (e) { return; }
+    // can the invite (the card opening by itself to ask about notifications) still be shown to this visitor
+    var ask = !1;
+    try { ask = !nav && canPush && Notification.permission === "default" && +get("rtl-bell-n") < 2 && now - (+get("rtl-bell-t") || 0) >= 3 * 864e5 && !SS.getItem("rtl-bell-au"); } catch (e) {}
+    // a follow-up for a visitor who did not come through the bell, ten seconds in. On the Christmas Live page the invite
+    // goes first while it can still be shown: notifications are that page's own ask.
+    var au = autoNext();
+    if (au && !(PATH === LIVE && ask)) { next = au; via = "auto"; return void setTimeout(ring, Math.max(1500, 1e4 - performance.now())); }
+    if (!ask) return;
+    // (until Dec 9 the Christmas Live pop-up having been seen also counted; the pop-up is retired and its mark is set for everyone)
+    if (location.pathname.indexOf(LIVE) && pv < 3 && !get("rg-in")) return;
     var lastBusy = 0, tries = 0, poll = setInterval(function () {
       if (gone || isOpen || done()) return clearInterval(poll);
       if (busy()) { lastBusy = Date.now(); return; }
@@ -591,7 +654,7 @@
       var a = D.activeElement;
       if (/google_vignette/.test(location.hash) || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
       clearInterval(poll);
-      set("rtl-bell-n", String((+get("rtl-bell-n") || 0) + 1)); set("rtl-bell-t", String(Date.now()));
+      set("rtl-bell-n", String((+get("rtl-bell-n") || 0) + 1)); set("rtl-bell-t", String(Date.now())); mark("rtl-bell-au", "1");
       ev("live_push_invite_view", { placement: "site_invite" });
       open("auto");
     }, 1e3);

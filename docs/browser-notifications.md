@@ -197,6 +197,39 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
     a phone. Nothing else does.
   - "When the bell goes away" below still holds, with one change: after "No thanks" it goes on the next page, not at
     once.
+- **For everyone, local, with a reason to come back** (Matt, Dec 9, on "what can make it even better": "do this",
+  all four). This replaces three things written above: the bell going away, the follow-ups only through the chain,
+  and the global numbers.
+  - **The bell stays for everyone.** A visitor with notifications on, a calendar reminder saved or "No thanks" used
+    to lose the bell. They now keep it on every page as a way to Christmas Live: its words are "What's new" (not "Get
+    notifications"), it does not glow or shake, and its card has no notification part (`data-state="nav"`). The loader
+    loads the script for every visitor.
+  - **A follow-up for everyone, once per visit.** On the three hubs a visitor who did not come through the bell also
+    gets one follow-up card, ten seconds in, for the first section in that hub's order they have not seen yet
+    (`localStorage` `rtl-bell-v`: `l` Christmas Live, `t` trains, `e` events, `c` countdown). Christmas Live: trains,
+    events, countdown. Trains hub: events, countdown. Events hub: countdown, trains. One automatic card per visit
+    (`sessionStorage` `rtl-bell-au`, shared with the notification invite), each card by itself twice at most
+    (`rtl-bell-c`), never while the visitor is typing or a video or dialog is open, and only on the hubs themselves
+    (not on a ride's page or a city's page). On the Christmas Live page the notification invite goes first while it
+    can still be shown. A press on a card's button still starts the chain as before. The cards' view events carry
+    `via`: `auto` or `chain`.
+  - **Local.** `/rtt/bell-live.json` is now per visitor (`private`): the Worker reads roughly where the visitor is
+    from Cloudflare (`request.cf`, nothing stored) and adds their city (`where`), one video from each of the three
+    closest cities with videos within 120 miles (first in `latest`), the videos near them (`nv`), the Christmas trains
+    running this weekend within 100 miles (`tn`), and the events near them this weekend (`ew` within `er` miles, from
+    the hub's own "near me" answer, U.S. only). The cards say "214 Christmas events within 25 miles of San Diego this
+    weekend", "7 Christmas trains run within 100 miles of San Diego this weekend" and "48 of them near San Diego".
+    Where a number is missing (another country, nothing near, a slow source) the card says what it said before.
+    The work is in `bellLiveJson` (`worker/src/bell/index.js`), with everything it reads handed in, so it is tested.
+  - **A badge.** A visitor who has been here before (first seen more than six hours ago, `rtl-bell-f`) and has not
+    opened the card in the last six hours (`rtl-bell-s`) sees a red count on the bell: the cities with a new video in
+    the last 24 hours (`nw`). The card's first line says the same ("Live: new videos from 12 cities today"). Opening
+    the card clears it. This is the one case where the numbers are asked for before a card opens; a first visit still
+    asks for nothing.
+  - Script size: about 36 KB, 11.4 KB compressed.
+  - Measured on Dec 9 before this change: the bell had been live since 11 pm on Dec 8, so Google Analytics held only
+    the old pop-up's numbers (Dec 7: shown 319 times, notifications turned on 6 times; Dec 8: 349 and 12). The new
+    events were seen leaving the browser for Google Analytics; the first full day of the new funnel is Dec 9.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
@@ -213,7 +246,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
 
 | | Before | Now |
 |---|---|---|
-| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 34 KB, 10.4 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 36 KB, 11.4 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
 | On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
 | `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
 
