@@ -1,6 +1,6 @@
 # My Old Kentucky Dinner Train (Bardstown) to the Colebrookdale standard, Dec 9 2026 (museum agent 1).
 # Find and replace edits on the stored post body (<slug>.prev.html); every replacement must match exactly once.
-# Usage: python3 my-old-kentucky-dinner-train-bardstown.model.py <prev.html> <out.html> <publish ISO time, Pacific>
+# Usage: python3 my-old-kentucky-dinner-train-bardstown.model.py <prev.html> <out.html> <publish ISO time, Pacific> (published with 2026-12-08T23:59:00-08:00)
 import sys, hashlib
 src = open(sys.argv[1]).read(); s = src
 PUB = sys.argv[3]  # e.g. 2026-12-09T00:30:00-08:00
