@@ -2333,6 +2333,22 @@ var TR_MPX_CSS = `<style id="rtt-mpx-css">
 // every photo is credited on the page and in the structured data. Only real museum photos, no stock pictures.
 var TR_MPHOTO_PATH = "/rtt/img/museum/";
 var MUSEUM_HERO = {
+  // Dec 9 2026 (museum agent C): Santa with his lantern beside steam engine No. 16 and the green coaches, from the
+  // Christmas in Coal Country FareHarbor listing; the 21:9 crop at 50% 58% keeps Santa whole and the engine's face.
+  // Santa waving the train on at dusk and the M-1 motorcar, 100 years old this December, follow
+  "/museums/east-broad-top-railroad-rockhill-furnace-pennsylvania": {
+    variant: "band",
+    credit: { name: "East Broad Top Railroad", url: "https://eastbroadtop.com/" },
+    photos: [
+      { key: "ebt-santa-16", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/CgetrNJqR2moKTCD7qp1",
+        alt: "Santa holding a lantern and waving beside East Broad Top steam locomotive 16 and its green coaches, smoke rising from the stack", cap: "Santa meets the Christmas in Coal Country train" },
+    ],
+    more: [
+      { key: "ebt-santa-dusk", w: 2560, h: 1347, src: "https://cdn.filestackcontent.com/cdM6tFkQXaiszpPZj4Ds", alt: "Santa in his red suit waving beside dark green East Broad Top coaches on a curve of narrow gauge track at dusk", cap: "Santa waves the train on at dusk" },
+      { key: "ebt-m1-snow", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/3S5QpXOS5upAsF2D2re6", alt: "The dark green M-1 motorcar with its headlight on, on snowy narrow gauge track beside a farmhouse", cap: "The M-1 motorcar in the snow" },
+      { key: "ebt-m1-night", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/BLtjYjlSzGPpGgHNUpcQ", alt: "The M-1 motorcar lit at night beside a stone building, a crewman standing at its front step", cap: "The M-1 at night" },
+    ],
+  },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     credit: { name: "Hoosier Valley Railroad Museum", url: "https://www.hoosiervalley.org/" },
     photos: [

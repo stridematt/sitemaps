@@ -162,10 +162,29 @@ export const MUSEUM_XMAS = {
     why: "'danbury railway museum tickets' (47), 'danbury christmas train' (40) and 'danbury santa train' (32) lead." },
   "/museums/east-broad-top-railroad-rockhill-furnace-pennsylvania": {
     rides: ["pa-ebt"],
-    titles: ["East Broad Top Railroad Tickets {year}: Christmas Train", "East Broad Top {year}: Christmas in Coal Country"],
-    h1: "East Broad Top Railroad: Christmas in Coal Country ({year})",
+    // Dec 9 2026 (museum agent C, to the Colebrookdale standard). Search Console, 90 days: 1,388 impressions at an
+    // average position of 26.4 and 2 clicks, nearly all on queries too small to be listed; no single query reached 20
+    // impressions, so no CTR line applies. The listed ones are the railroad's own name and its schedule ('east broad
+    // top railroad schedule', 'east broad top railroad christmas', 'east broad top railroad and coal company upcoming
+    // events', 'ebt railroad'). The ride page /christmas-train-rides/pennsylvania/christmas-in-coal-country-rockhill-furnace
+    // is titled "Christmas in Coal Country Train Ride {year}: East Broad Top" and owns the train's name (158 impressions
+    // at 7.4), so this page leads with the railroad's name, Tickets and Schedule. Old title "East Broad Top Railroad
+    // Tickets {year}: Christmas Train", old H1 "East Broad Top Railroad: Christmas in Coal Country ({year})".
+    titles: ["East Broad Top Railroad Tickets {year}: Christmas Trains", "East Broad Top Tickets {year}: Christmas and Steam Trains"],
+    h1: "East Broad Top Railroad Tickets and Schedule: Christmas, Steam Excursions and Shop Tours ({year})",
+    desc: "East Broad Top Railroad tickets for {year}: every Christmas train, steam excursion and shop tour with dates, cars and live prices, from Orbisonia Station.",
     lead: "Christmas in Coal Country: an hour behind a century-old steam engine in coal-stove-heated cars, with Santa visiting every family.",
-    why: "'east broad top railroad tickets' (65) leads, then the railroad's name and schedule." },
+    // facts: eastbroadtop.com History (abandonment filed November 1955; the last main line runs, pulled by No. 17, on
+    // April 6, 1956; the Kovalchick Salvage Company bought the railroad and "almost nothing is scrapped"; the Orbisonia
+    // station built in 1906; the EBT Foundation bought the railroad in 2020). National Register of Historic Places /
+    // National Historic Landmark nomination, East Broad Top Railroad (NRIS 66000666, NPGallery): "with one exception,
+    // the approximately thirty-three miles of the main line are intact", the Rockhill shops still house their original
+    // belt-driven machinery, six Baldwin Mikados survive. The 1960 bicentennial restart and the 1964 landmark designation
+    // from the railroad's site and the page's own history. Christmas in Coal Country: coal-stove-heated cars, Santa at
+    // every family (the FareHarbor listing and the railroad's event page).
+    histLine: "The coal railroad a scrap dealer bought in 1956 and never cut up: 33 miles, six steam engines and the shops left where they stood",
+    hook: "In November 1955, with its coal business all but gone, the East Broad Top filed to abandon the line, and on April 6, 1956 engine No. 17 pulled its last main line train. A salvage company bought the whole railroad for scrap, and then almost nothing was scrapped. The crews left the six Baldwin steam engines in the roundhouse and the belt-driven tools in the shops, and when the National Park Service wrote up the line for the National Register it found nearly all 33 miles of main line still in place. The Kovalchick family put trains back on a few miles of it for the twin boroughs' bicentennial in 1960, it became a National Historic Landmark in 1964, and the nonprofit EBT Foundation bought it in 2020. Today your family boards at the same 1906 Orbisonia station for an hour in coaches warmed by coal stoves, with Santa coming through the train.",
+    why: "Dec 9 2026, Search Console 90 days: museum page 2 clicks from 1,388 impressions at position 26.4; no query had 20 impressions (all under the CTR table's floor), so nothing to measure against its line. Listed: 'east broad top railroad schedule' (1, 54), 'east broad top railroad christmas' (1, 49), 'east broad top railroad and coal company upcoming events' (1, 20), 'east broad top 10' (3, 92). Ride page (Christmas in Coal Country) 158 impressions at 7.4, no clicks. Last 28 days: museum 1 click from 672 impressions (34.7); ride page 0 from 144 (7.1). Recheck the railroad's name and 'east broad top railroad tickets' 28 days after this ships." },
   "/museums/everett-railroad-hollidaysburg-pennsylvania": {
     rides: ["pa-hollidaysburg"],
     titles: ["Everett Railroad {year}: Santa Express from Hollidaysburg", "Everett Railroad Santa Express {year}"],
