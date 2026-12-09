@@ -291,6 +291,11 @@ html body aside.rtt-ad p.rtt-ad__label,html body .rtt-ad.rtt-ad--ftop p.rtt-ad__
  html body .rtt-post.rtt-post .amx-tbl--stack td{display:block!important;padding:9px 0!important;border:0!important;border-top:1px solid #e2d9cc!important;background:none!important;text-align:left!important;font:800 16px/1.35 "Nunito",sans-serif!important;font-stretch:100%!important;color:#231c19!important;letter-spacing:0!important}
  html body .rtt-post.rtt-post .amx-tbl--stack td::before{content:attr(data-label);display:block;margin:0 0 2px;font:700 13px/1.3 "Nunito",sans-serif;color:#5f554f}
 }
+/* Dec 9 2026 (Leadville museum QA on a phone): the contact links (address, phone, email, website) were 21px tall and the
+   official links 23px in 27px rows. An invisible pad makes each about 37px to tap, inside the row's own spacing. */
+html body .rtt-post .rtt-mp2__cl a,html body .rtt-post .rtt-mu-src li>a{position:relative}
+html body .rtt-post .rtt-mp2__cl a::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+html body .rtt-post .rtt-mu-src li>a::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
 </style>`;
 /* Dec 8 2026 (Matt: "when a collapsed section is opened I would like a ad to appear at the bottom of the section"):
    the first time a reader opens a section (a section open when the page loads gets none until the reader opens it), one in-article AdSense unit (fluid, slot 8923300643) goes at the bottom of
