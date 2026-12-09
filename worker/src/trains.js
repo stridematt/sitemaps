@@ -2601,10 +2601,15 @@ var MUSEUM_HERO = {
   "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
     variant: "band",
     credit: { name: "Northern Central Railway of York", url: "https://northerncentralrailway.com/" },
+    // Dec 9 2026 (Christmas photo first): Santa aboard a Santa Express coach with a conductor, the main photo of the
+    // railroad's Santa Express item on FareHarbor (407206); its 21:9 crop at 50% 58% keeps both faces. The old first photo
+    // and the snowy No. 17 at the New Freedom station (same item) move to the gallery.
     photos: [
-      { key: "ncry-1", w: 1480, h: 778, src: "https://cdn.filestackcontent.com/kmmCcOwoS5qnj4c6iPQB", alt: "The steam locomotive York and its wooden coaches at the yellow New Freedom station", cap: "The York at New Freedom" },
+      { key: "ncry-5", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/FfZcGzrQWSOI4UAooZzg", alt: "Santa in his red suit and a smiling conductor in his cap side by side in a Santa Express coach strung with Christmas lights", cap: "Santa aboard the Santa Express" },
     ],
     more: [
+      { key: "ncry-6", w: 1200, h: 1200, src: "https://cdn.filestackcontent.com/GFt2PKSSPuwDMj8racXQ", alt: "Steam engine No. 17 with flags on its pilot beside the yellow New Freedom station after a snowfall", cap: "No. 17 at the New Freedom station in the snow" },
+      { key: "ncry-1", w: 1480, h: 778, src: "https://cdn.filestackcontent.com/kmmCcOwoS5qnj4c6iPQB", alt: "The steam locomotive York and its wooden coaches at the yellow New Freedom station", cap: "The York at New Freedom" },
       { key: "ncry-2", w: 2020, h: 1063, src: "https://cdn.filestackcontent.com/aHLac5J9S2iWJX7gdH9B", alt: "Northern Central diesel 6076 pulling a train through fall woods on the Heritage Rail Trail", cap: "Northern Central diesel 6076 pulling a train through fall woods on the Heritage Rail Trail" },
       { key: "ncry-3", w: 2560, h: 1347, src: "https://cdn.filestackcontent.com/5qntYdQSgqbCYEILwo66", alt: "A crew member beside the red wheels of the replica steam locomotive York", cap: "A crew member beside the red wheels of the replica steam locomotive York" },
       { key: "ncry-4", w: 1600, h: 842, src: "https://cdn.filestackcontent.com/mS8LGNWQSa4waAS6e6fu", alt: "The ornate green N.C.R.Y. tender and locomotive cab in summer", cap: "The ornate green N.C.R.Y. tender and locomotive cab in summer" },
@@ -2653,6 +2658,37 @@ var MUSEUM_HERO = {
       { key: "stourbridge-2", w: 1981, h: 1522, src: "https://cdn.filestackcontent.com/ZvopoB9RXmrxsyu0XzMW", alt: "Families around a fire pit at the Christmas venue at dusk, with string lights, trees for sale and a white tent", cap: "Families around a fire pit at the Christmas venue at dusk, with string lights, trees for sale and a white tent" },
       { key: "stourbridge-3", w: 2560, h: 1347, src: "https://cdn.filestackcontent.com/DMbKGMbUTM2EZv9QhrRT", alt: "Cut Christmas trees under string lights at the trackside tree lot", cap: "Cut Christmas trees under string lights at the trackside tree lot" },
       { key: "stourbridge-4", w: 1387, h: 780, src: "https://cdn.filestackcontent.com/rkAqnN12SVKvVW6WrWBK", alt: "Black and gold FP7A No. 9880 in Pennsylvania lettering speeding past summer trees", cap: "Black and gold FP7A No. 9880 in Pennsylvania lettering speeding past summer trees" },
+    ],
+  },
+  "/museums/tennessee-valley-railroad-museum-chattanooga": {
+    variant: "band",
+    credit: { name: "Tennessee Valley Railroad Museum", url: "https://www.tvrail.com/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): Santa waving under the lit North Pole arch at the North Pole
+    // Limited's stop, the decorated platform behind him (FareHarbor item 257268, the North Pole Limited's own photos).
+    // The 21:9 band at 50% 58% keeps Santa and the arch in frame on desktop and phone (checked Dec 9).
+    photos: [
+      { key: "tvrm-npl-arch", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/hvCGgKk7SmGCeHzlJ7Rf", alt: "Santa waving under a glowing red and blue North Pole arch at night, the North Pole Limited's lit platform behind him", cap: "Santa at the North Pole stop of the North Pole Limited" },
+    ],
+    more: [
+      { key: "tvrm-npl-platform", w: 1052, h: 553, src: "https://cdn.filestackcontent.com/7eKDkLpbSQh1c9DqWKsT", alt: "The North Pole Limited's headlight beside the North Pole platform at night, its roof strung with white lights and two snowmen on the platform", cap: "The North Pole Limited arriving at the North Pole" },
+      { key: "tvrm-lights-ec", w: 2560, h: 1440, src: "https://cdn.filestackcontent.com/PHC6Tq6KQGnmmRcxP6Tg", alt: "A vintage coach wrapped in colored lights at the East Chattanooga platform, the station sign and a garlanded post beside it", cap: "East Chattanooga station on a holiday lights night" },
+      { key: "tvrm-mrl-steam", w: 1280, h: 800, src: "https://www.tvrail.com/wp-content/uploads/sites/4651/2021/02/missionary-ridge-local-train-photo-bridge-4.jpg", alt: "A black steam locomotive trailing smoke crosses a wooden bridge between green trees, pulling maroon passenger coaches", cap: "Steam on a Missionary Ridge bridge" },
+    ],
+  },
+  "/museums/sugar-express-clewiston-florida": {
+    variant: "band",
+    credit: { name: "Sugar Express", url: "https://sugarexpress.com/" },
+    // Dec 9 2026 (Christmas photo first): Santa waving from a coach window on a steam-hauled Santa Express, the railroad's
+    // own Santa Express photo (sugarexpress.com); the 21:9 crop at 50% 58% keeps Santa and No. 148's smoke in frame
+    photos: [
+      { key: "sugx-santa", w: 2048, h: 1380, src: "https://sugarexpress.com/wp-content/uploads/sites/8537/2026/04/florida-santa-train-ride.jpg",
+        alt: "Santa in his red suit leaning out of a silver Sugar Express coach window and waving, with steam engine No. 148 and its smoke ahead", cap: "Santa aboard the Santa Express" },
+    ],
+    more: [
+      { key: "sugx-wreath", w: 2100, h: 1384, src: "https://sugarexpress.com/wp-content/uploads/sites/8537/2026/04/moore-haven-train-ride-bridge.jpg",
+        alt: "The front of steam engine 148 wearing a Christmas wreath with a red bow, crossing a bridge over wide water at Moore Haven", cap: "No. 148 in its holiday wreath at Moore Haven" },
+      { key: "sugx-cane", w: 2100, h: 1512, src: "https://sugarexpress.com/wp-content/uploads/sites/8537/2024/12/sugar-express-cane-train-2024.jpg",
+        alt: "Steam locomotive 148 trailing white smoke as it pulls yellow passenger cars across a flat green cane field", cap: "Steam across the cane fields" },
     ],
   },
   "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {

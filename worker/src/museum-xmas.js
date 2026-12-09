@@ -298,10 +298,27 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (28 days: 8 clicks, 1,248 impressions, position 14.7, 0.64% CTR). Museum page queries with 20+ impressions: 'bardstown dinner train schedule and prices' (152, position 8.2, 1.3% vs 3%, under), 'my old kentucky dinner train prices' (138, 5.7, 0% vs 7%, under), 'old kentucky dinner train' (130, 33.0), 'bardstown dinner train' (129, 34.5), 'train ride louisville' (90, 42.9), 'train ride kentucky' (43, 41.7), 'bardstown train ride schedule and prices' (28, 7.8, 0% vs 3%, under), 'train tours kentucky' (27, 57.9), 'ky dinner train promo code' (22, 9.3, 0% vs 3%, under; the FAQ answers it), 'bardstown christmas train' (21, 10.0, 0%; the ride page ranks 5.2 for it). Under 20: 'kydinnertrain' (19, 7.8), 'my old kentucky dinner train' (15, 17.6), 'bardstown ky christmas train' (15, 10.2). The North Pole Express page (28 days: 13 clicks, 773 impressions) owns 'polar express bardstown' (41, 7.1) and 'bardstown polar express' (33, 8.6). Recheck the two prices and schedule searches 28 days after this ships." },
   "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
     rides: ["pa-newfreedom"],
-    titles: ["New Freedom Train Ride {year}: Northern Central Railway", "Northern Central Railway of York {year}: New Freedom Trains", "New Freedom Train Ride {year}: Santa Express"],
-    h1: "Northern Central Railway of York: New Freedom Train Rides and the Santa Express ({year})",
+    // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days: this page owns the town's
+    // train ride searches ('new freedom train ride' 167 impressions at 9.0, 'new freedom pa train ride' 36 at 9.0, 'new
+    // freedom railroad tickets' 32 at 5.6, 'new freedom train schedule' 26 at 6.5, 'new freedom train rides' 27 at 9.5),
+    // every one at 0% CTR, under its line (3% at 8 to 10, 5% at 6 to 7). The railroad's own name ranks 19 to 32. The
+    // Santa Express ride page owns 'new freedom santa train' (28 at 6.0) and 'new freedom christmas train' (24 at 7.1), so
+    // the title, H1 and description never say "New Freedom Christmas" or the train's name. The title puts the searchers'
+    // words first and promises tickets and schedule; the H1 carries the railroad's name.
+    titles: ["New Freedom Train Ride {year}: Tickets and Schedule", "Northern Central Railway Tickets {year}: New Freedom Trains"],
+    h1: "Northern Central Railway Tickets and Schedule: New Freedom Train Rides, Christmas and Steam Trains ({year})",
+    desc: "New Freedom train ride schedule and tickets for {year}: every Christmas, steam and tunnel trip on the Northern Central Railway, with cars and live prices.",
     lead: "New Freedom train rides on the Northern Central Railway of York: the one-hour Santa Express to Glen Rock, most trips behind steam engine No. 17.",
-    why: "Dec 8 2026, Search Console 90 days: 'new freedom train ride' (166 impressions, position 9.0), 'northern central railway of york' (46), 'northern central railway' (45), 'new freedom pa train ride' (36), 'new freedom railroad tickets' (32, position 5.6), 'new freedom railroad' (28), 'new freedom railroad museum' (27), 'new freedom train schedule' (26), 'steam into history' variants; no clicks outside unknown queries, so the title leads with the train ride and adds the railroad's name, and the H1 keeps the Santa Express." },
+    // facts: ExplorePAHistory.com, Hanover Junction state historical marker (Lincoln's special left Washington 12:10 pm on
+    // November 18, 1863, Northern Central from Baltimore's Bolton Station at 2 pm, switched to the Hanover Branch at Hanover
+    // Junction when Governor Curtin's train was late); northerncentralrailway.com rail line history (Agnes 1972, the
+    // Stewartstown Railroad's efforts saved the northern portion), about us (John Hope Anderson Sr., Stewartstown Railroad
+    // president and state representative, instrumental in restoring the rails after Agnes; founders Simpson and Reed
+    // Anderson), organization history (Jody Anderson Leighty president March 2023, fifth generation of her family to lead a
+    // railroad), William H. Simpson No. 17 page
+    histLine: "Lincoln's 1863 ride to Gettysburg, the family that saved the line after Agnes, and the replica steam engine you ride behind",
+    hook: "On November 18, 1863, Abraham Lincoln's special train ran north from Baltimore on this line to Hanover Junction, where it switched to the Hanover Branch for Gettysburg and the address he gave the next day. When Tropical Storm Agnes wrecked the line in 1972, the little Stewartstown Railroad saved the Pennsylvania end, and state representative John Hope Anderson Sr. helped restore its rails. His son Reed and Bill Simpson later dreamed up a steam railroad for it, and in 2023 Jody Anderson Leighty became the railroad's president, the fifth generation of her family to lead a railroad. Today your family rides 1800s style coaches from New Freedom behind No. 17, a replica 1860s steam engine named for Simpson.",
+    why: "Dec 9 2026, Search Console 90 days (position, CTR against the 3a line): 'new freedom train ride' (167, 9.0, 0% vs 3%), 'northern central railway of york' (46, 19.1, 0%), 'northern central railway' (45, 32.3), 'new freedom pa train ride' (36, 9.0, 0% vs 3%), 'new freedom railroad tickets' (32, 5.6, 0% vs 7%), 'new freedom railroad' (28, 12.3, 0% vs 1.5%), 'new freedom train' (28, 13.1, 0% vs 1.5%), 'northern central railway of york reviews' (28, 15.5, 0%), 'new freedom railroad museum' (27, 12.6, 0% vs 1.5%), 'new freedom train rides' (27, 9.5, 0% vs 3%), 'new freedom train schedule' (26, 6.5, 0% vs 5%), 'york railway' (22, 16). Every query with 20 or more impressions was under its line. 28 days: museum page 12 clicks from 1,095 impressions (position 19.6), Santa Express page 7 from 504 (6.4); 'new freedom train ride' 79 at 9.4. Recheck the train ride, tickets and schedule queries 28 days after Dec 9." },
   "/museums/oregon-coast-scenic-railroad-garibaldi": {
     rides: ["or-garibaldi"],
     titles: ["Oregon Coast Scenic Railroad {year}: Garibaldi Train Schedule", "Oregon Coast Scenic Railroad {year}: Schedule, Depots, Fares", "Oregon Coast Scenic Railroad {year}: Candy Cane Express"],
@@ -387,16 +404,50 @@ export const MUSEUM_XMAS = {
     why: "'south carolina railroad museum' (78) and 'winnsboro train ride' (74) lead. The rides were mapped to the cotton museum page by mistake; fixed in museum_fix.json." },
   "/museums/sugar-express-clewiston-florida": {
     rides: ["fl-clewiston", "fl-sebring-santa-express"],
-    titles: ["Sugar Express Clewiston {year}: Santa Express Tickets", "Sugar Express Santa Express {year}: Clewiston"],
-    h1: "Sugar Express: Santa Express in Clewiston and Sebring ({year})",
-    lead: "The Sugar Express Santa Express: a two-hour train through Florida's sugarcane fields from Clewiston, and new this year from Sebring.",
-    why: "'sugar express tickets' variants, 'sugar express clewiston' and 'clewiston christmas train' lead." },
+    // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days (Sept 10 to Dec 8): the page shows for the railroad and its town, and almost
+    // nobody picks it (14 clicks from 1,732 impressions, 0.8% at 8.4). The ride pages own the train's own name ("Clewiston
+    // Santa Express Train", "Sebring Christmas Train"), so the title and H1 lead with Sugar Express, Clewiston, tickets,
+    // schedule and fares, never "Santa Express". The description answers the price searches (seniors included) first.
+    titles: ["Sugar Express Clewiston Train Tickets {year}: Schedule, Fares", "Sugar Express Tickets {year}: Clewiston Schedule and Fares"],
+    h1: "Sugar Express Tickets and Schedule: Christmas, Brunch, Steam and Lake Placid Trains from Clewiston ({year})",
+    desc: "Sugar Express tickets and prices for {year}: every Christmas, brunch, steam and Lake Placid day train from Clewiston, with dates, fares by car and live prices.",
+    lead: "Sugar Express tickets from Clewiston: Santa Express trains from Clewiston and Sebring, brunch and ice cream trains, and the Lake Placid Limited behind steam engine No. 148.",
+    // facts: sugarexpress.com "U.S. Sugar 148" history page (ALCO Richmond, April 1920, for the FEC; Overseas Railroad,
+    // 1935 Labor Day Hurricane; U.S. Sugar 1952; Sam Freeman 1969, Black River & Western, New Hope & Ivyland; Connecticut
+    // Valley Railroad Museum 1982; private owners, Michigan, Monte Vista, Colorado 2005; bought back 2016; employees and
+    // preservation experts, April 2020) and its route map page ("the first regular passenger trains over this route
+    // since the Atlantic Coast Line and Florida East Coast Railways abandoned passenger service more than 50 years ago").
+    // Flagler and the Overseas Railroad's first train into Key West (January 22, 1912): State Archives of Florida,
+    // Florida Memory, item 26696.
+    histLine: "The 1920 steam engine that worked Flagler's Overseas Railroad to Key West, and the cane line it came home to",
+    hook: "Sugar Express's steam engine was built in 1920 for Henry Flagler's Florida East Coast Railway and hauled trains over the Overseas Railroad to Key West, until the Labor Day Hurricane of 1935 ended the line. U.S. Sugar bought No. 148 in 1952 to pull cane, sold it in 1969, and watched it drift through New Jersey, a Connecticut museum and owners as far off as Colorado. In 2016 the company bought it back, and four years of work by its own employees and outside experts returned it to steam in April 2020, the month it turned 100. Today it leads some of the first regular passenger trains on this route in more than 50 years, out through the cane fields around Lake Okeechobee.",
+    why: "Dec 9 2026, Search Console 90 days, with each query's CTR against the line for its position (playbook 3a): 'sugarexpress' 110 impressions at 10.1, 0% (line 3%); 'sugar express tickets for seniors price' 91 at 6.7, 1.1% (line 5%); 'santa express clewiston' 65 at 10.7, 0% (line 1.5 to 3%, the ride page's search); 'sugar express clewiston' 41 at 8.1, 0% (line 3%); '165 basilan crescent, clewiston, fl 33440, us' 38 at 7.1, 0% (line 5%); 'clewiston train' 37 at 8.1, 0% (line 3%); 'sugar express train' 34 at 16.3, 2.9% (over its line); 'sugar express christmas train' 24 at 10.9, 0% (line 1.5 to 3%); 'clewiston train ride' 22 at 8, 0% (line 3%); 'sugar express' 22 at 11.4, 0% (line 1.5%). Every query but one was under its line with the old title 'Sugar Express Clewiston 2026: Santa Express Tickets'. Last 28 days: this page 9 clicks from 831 impressions (1.1%, position 9.3); the Sebring ride page 3 from 379, the Clewiston ride page 2 from 133. Recheck the tickets, Clewiston and senior price searches 28 days after this ships." },
   "/museums/tennessee-valley-railroad-museum-chattanooga": {
-    rides: ["tn-chattanooga", "tn-chattanooga-holiday-lights-train", "tn-chattanooga-christmas-dinner-train", "tn-delano-hiwassee-holiday"],
-    titles: ["Tennessee Valley Railroad Museum {year}: Christmas Trains", "Chattanooga Christmas Train {year}: North Pole Limited"],
-    h1: "Tennessee Valley Railroad Museum: Christmas Trains ({year})",
+    rides: ["tn-chattanooga", "tn-delano-hiwassee-holiday", "ga-summerville-santa-special", "tn-chattanooga-christmas-dinner-train", "tn-chattanooga-holiday-lights-train"],
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard). Search Console, 90 days: this page owns the
+    // museum's name and its tickets ('tennessee valley railroad museum tickets' 165 impressions at 8.5 with no click,
+    // 'tennessee valley railroad museum' 52 at 16.8) and the town's train ride searches ('chattanooga choo choo train
+    // ride tickets price' 58 at 7.2, 'chattanooga train ride schedule today' 23 at 9.8, 'grand junction depot
+    // chattanooga tn' 25 at 9.7). The North Pole Limited's searches go to its event and ride pages
+    // (/christmas-events/north-pole-limited-chattanooga-tn: 6,333 impressions at 7.5 in 28 days), so the old fallback
+    // title "Chattanooga Christmas Train {year}: North Pole Limited" only competed with them. Title, H1 and description
+    // lead with the museum's name, Tickets and Schedule; the opener links each Christmas train to its ride page.
+    titles: ["Tennessee Valley Railroad Museum Tickets {year} and Schedule", "Chattanooga Train Ride Tickets {year}: TVRM Schedule"],
+    h1: "Tennessee Valley Railroad Museum Tickets and Schedule: Christmas, Dinner and Missionary Ridge Trains ({year})",
+    desc: "Tennessee Valley Railroad Museum tickets for {year}: the Chattanooga train ride schedule, every Christmas, dinner and Missionary Ridge train, with live prices.",
     lead: "The Tennessee Valley Railroad Museum's Christmas trains: the North Pole Limited, a Holiday Lights Train, a Christmas dinner train and Santa's Hiwassee Holiday.",
-    why: "'tennessee valley railroad museum tickets' (110) and 'chattanooga choo choo train ride tickets price' lead." },
+    // facts: National Register of Historic Places nomination and additional documentation for the Chattanooga,
+    // Harrison, Georgetown & Charleston Railroad Tunnel (the Missionary Ridge Tunnel; listed August 24, 1978): enslaved
+    // workers with white laborers "probably" cut it about 1854 to 1856 by hand-drilling the rock and firing black powder;
+    // one of the earliest, if not the earliest, railroad tunnels in Tennessee; Confederate artillery on top of it on
+    // November 25, 1863, and Fifth Iowa soldiers crying "They're coming through the tunnel" (Byers, via Cozzens);
+    // Southern Railway abandoned it in 1954 and gave the right-of-way to the museum. tvrail.com About Us: founded
+    // August 11, 1961; the East Chattanooga site opened May 7, 1972 after volunteers relaid track through the tunnel.
+    // The Holiday Lights Train runs through the tunnel (its ride data).
+    histLine: "The 1850s tunnel cut by hand through Missionary Ridge, fought over in 1863, that your train still runs through",
+    hook: "In the 1850s, workers who were most likely enslaved men alongside hired laborers cut a tunnel through Missionary Ridge by hand, drilling the rock, packing the holes with black powder and running for cover, in what may be the oldest railroad tunnel in Tennessee. In November 1863 Confederate cannon stood on top of it in the Battle of Missionary Ridge, and Union soldiers below, fooled by a fold in the hill, cried that the enemy was coming through the tunnel. Southern Railway closed it in 1954, and the volunteers of the Tennessee Valley Railroad Museum, founded in 1961, relaid the track through it and opened their line in 1972. Today your family rides through that same dark bore on the Missionary Ridge Local and on the Holiday Lights Train after Christmas.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'tennessee valley railroad museum tickets' (165 impressions, position 8.5, 0% CTR against a 3% line), 'chattanooga choo choo train ride tickets price' (58, 7.2, 1.7% against 5%), 'tennessee valley railroad museum' (52, 16.8, 0% against about 1%), 'grand junction depot chattanooga tn' (25, 9.7, 0% against 3%), 'chattanooga train ride schedule today' (23, 9.8, 0% against 3%), 'grand junction station chattanooga' (20, 10.9, 0% against 1.5%), 'railroad museum chattanooga' (20, 17.7, 0%). Every one is under its line. Smaller: 'chattanooga choo choo train tickets' (19, 10), 'tennessee valley railroad museum events' (19, 12.5), 'chattanooga train museum' (18, 9.9), 'tvrail.com chattanooga' (17, 6.8). Last 28 days: this page 4 clicks from 1,177 impressions at 9.8 ('tennessee valley railroad museum tickets' 101 at 9.0, 0%); the North Pole Limited event page 81 from 6,333 at 7.5; Holiday Lights Train page 21 from 1,070 at 8.8; Hiwassee Holiday page 8 from 307; Christmas Dinner Train page 4 from 329. Before: title 'Tennessee Valley Railroad Museum 2026: Christmas Trains', H1 'Tennessee Valley Railroad Museum: Christmas Trains (2026)'. Recheck the tickets and Chattanooga train ride searches 28 days after it ships." },
   "/museums/walkersville-southern-railroad-and-museum-maryland": {
     rides: ["md-walkersville", "md-walkersville-christmas-lights-train"],
     titles: ["Walkersville Santa Train {year}: Walkersville Southern", "Walkersville Southern Railroad {year}: Santa Trains"],

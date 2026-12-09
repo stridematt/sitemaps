@@ -372,6 +372,10 @@ _dev = {e['id'][3:]: {'w': _shw(e), 'c': plain(e['town']), 'f': 1 if e['free'] e
 out = re.sub(r'D=\{"ev": \{[\s\S]*?\}\}, "img"', lambda m: 'D={"ev": ' + json.dumps(_dev) + ', "img"', out, count=1)
 _tag = '#' + re.sub(r'[^A-Za-z]', '', R['name'].title()) + 'Christmas'
 if R.get('state'): out = out.replace('<a href="/christmas-events/virginia"><span aria-hidden="true">&larr;</span> Christmas events for kids in Virginia</a>', '<a href="/christmas-events-for-kids"><span aria-hidden="true">&larr;</span> Christmas events for kids across the US</a>')
+# Dec 9 2026 (Matt): the state guide drops the December calendar, the town search and the "Looking further afield" list
+if R.get('state'):
+    i = out.index('<details class="rtt-xp">'); k = out.index('<p>Looking further afield?', i); j = out.index('</p>', k) + 4
+    out = out[:i] + out[j:]
 if R.get('around'): out = out.replace(f'in and around {R["say"]}', R['around'])
 if R.get('area'): out = out.replace(f'{R["say"]}-area', R['area'])
 out = out.replace('#RoanokeChristmas', _tag).replace('placeholder="Your town, like Roanoke"', f'placeholder="Your town, like {R["towns"][0]}"')
