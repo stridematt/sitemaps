@@ -6902,6 +6902,10 @@ async function trRescue(path, ctx, env) {
   return trGuideUrl(st);
 }
 export { trRescue };
+// Dec 8 2026: how many Christmas trains have a departure this weekend, as the hub's own FAQ counts them (trHubFaq), for the
+// notification bell's card on the Christmas Live page (src/bell/index.js bellLive)
+function trWeekendN(T, day) { return T && T.uniq ? T.uniq.filter((t) => trRunsOn(t, trWeekend(day)).length).length : 0; }
+export { trWeekendN };
 export { trMediaHtml, trMediaLd, trVideoLd, trSeatsHtml, trExpectHtml, trExpectLd, TR_MEDIA_RE, trGuideRideAcc, trMuseumLayer, trBuyRow };
 
 /* Dec 7 2026 (Matt: "emphasize Christmas trains they can book and drive them there"): the Christmas trains that run

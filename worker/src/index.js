@@ -4,7 +4,7 @@ import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, homeFind } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -11733,8 +11733,10 @@ var index_default = {
       // Dec 8 2026: the bell card's three newest Christmas Live videos and today's numbers (bellLive, src/bell/index.js)
       if (du.pathname === BELL_LIVE_PATH && (request.method === "GET" || request.method === "HEAD")) {
         let bG = null; try { bG = await getGlobe(ctx); } catch (e) { bG = null; }
-        const bj = bellLive(bG);
-        return new Response(request.method === "HEAD" ? null : JSON.stringify(bj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": bj.ok ? "public, max-age=600" : "no-store", "x-robots-tag": "noindex" } });
+        // the trains running this weekend, for the card on the Christmas Live page; never held up more than a moment for it
+        let bT = 0; try { const T = await Promise.race([getTrains(ctx, env), new Promise((r) => setTimeout(() => r(null), 1500))]); bT = T ? trWeekendN(T, trLocal("-05:00").day) : 0; } catch (e) { bT = 0; }
+        const bj = bellLive(bG, bT);
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(bj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": bj.ok && bj.t ? "public, max-age=600" : bj.ok ? "public, max-age=60" : "no-store", "x-robots-tag": "noindex" } });
       }
       if (du.pathname === FIND_PATH && (request.method === "GET" || request.method === "HEAD")) {
         const j = await findJson(request, env, ctx);
