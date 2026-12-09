@@ -43,15 +43,15 @@ R = dict(MA, key='massachusetts', lat=42.3, lng=-71.8, path=STATE, name='Massach
 
 LEDE = ('Massachusetts does Christmas from the Berkshires to the South Shore. Springfield drives through Bright Nights at Forest Park, half a million lights fill the New England Botanic Garden in Boylston, '
         'and the Hanover Theatre in Worcester stages A Christmas Carol with a free winter festival outside. The biggest events from every region are here too, from La Salette&rsquo;s million lights in Attleboro to Edaville&rsquo;s trains in Carver. '
-        'We checked every event here on its host&rsquo;s page, so this guide lists only what is still to come.')
+        'We verified every event with the people who run it, so the page holds only dates still to come.')
 WHO = [('With our kids', 'An evening walk through <a href="/christmas-events/night-lights-fantastical-forest-boylston-ma">Night Lights at the New England Botanic Garden</a>.'),
        ('With the grandparents and cousins', 'One car through <a href="/christmas-events/bright-nights-at-forest-park-springfield-ma">Bright Nights at Forest Park</a>, priced by the car.'),
        ('Just the two of us', '<a href="/christmas-events/a-christmas-carol-worcester-ma">A Christmas Carol at the Hanover Theatre</a>, then dinner in downtown Worcester.')]
 HOW_H = 'How we&rsquo;d plan a Massachusetts Christmas with this guide'
 HOW = ['<strong><a href="#find">Sort with the filters</a></strong>. Massachusetts is three hours end to end, so pick a town first; Weekend shows what runs on Saturday and Sunday.',
-       '<strong>Open an event</strong> for times, prices, ages and a map. A short note for parents from us sits inside each one, with a calendar button below it.',
+       '<strong>Open an event</strong>. Every card expands with hours, prices, ages and a map, along with a line of advice from us and a calendar link.',
        '<strong>Use the region guides.</strong> Each region near Boston has its own guide with every event we checked there; this page carries the biggest of them.']
-BIG_P = 'The twelve we would build a Massachusetts December around, from Springfield to Carver. Every date is confirmed on the host&rsquo;s own page. Tap one for times, cost and a parent tip.'
+BIG_P = 'The twelve we would build a Massachusetts December around, from Springfield to Carver. Each one is confirmed with its organizer; tap for hours, prices and our advice.'
 FOUND_WHERE = 'in Springfield, Worcester, Boylston and Pittsfield and the biggest events of our region guides'
 DAYS_H = 'Our perfect Christmas day in Massachusetts, three ways'
 DAYS_P = 'A Saturday, a Sunday and a Friday: Worcester and Boylston with our kids, Springfield with the whole family, and the Hanover Theatre for the two of us. The linked stops open their cards.'

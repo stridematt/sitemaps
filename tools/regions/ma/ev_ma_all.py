@@ -370,7 +370,7 @@ A = [
             'Santa takes photos in the Welcome Center every Friday, Saturday and Sunday from 5 to 9 pm, and the free International Creche Museum is open 10 am to 9 pm.'],
       tip='The shrine says traffic builds 30 minutes to an hour before the lights come on, so arrive early on weekends near Christmas.',
       host=('National Shrine of Our Lady of La Salette', 'https://lasaletteattleboroshrine.org/christmas-festival'), signup='No tickets'),
- dict(g='se', slug='breakfast-with-santa-new-bedford-ma', n='Breakfast with Santa and the Grinch at Buttonwood Park Zoo', town='New Bedford', tag='Santa visit', ty='santa food animals',
+ dict(g='se', slug='breakfast-with-santa-new-bedford-ma', n='Breakfast with Santa at Buttonwood Park Zoo', town='New Bedford', tag='Santa visit', ty='santa food animals',
       venue='Buttonwood Park Zoo', street='Buttonwood Park Zoo', loc='New Bedford', zip='', geo='Buttonwood Park Zoo, New Bedford, MA',
       d=slots(('2026-12-12', '2026-12-13', '2026-12-19', '2026-12-20'), ('10:00', '11:30', '13:00')),
       when='Breakfast with Santa December 12, 13 and 19; Breakfast with the Grinch December 20; seatings at 10, 11:30 am and 1 pm',

@@ -25,15 +25,15 @@ R = dict(MA, key='south-shore', lat=42.08, lng=-70.8, path=G.format('south-shore
 
 LEDE = ('The South Shore&rsquo;s Christmas runs from Weymouth down to Plymouth and Carver. Marshfield&rsquo;s fairgrounds become a mile of drive-through lights, Edaville runs its Holiday Express train every weekend, '
         'and Plimoth Patuxet opens its village by firelight for one night. Plymouth lights Brewster Gardens for free all month, the Daniel Webster Estate opens its Christmas Show House, and Scituate has the Holiday Pops and the Lawson Tower bells. '
-        'We checked every event here on its host&rsquo;s page, so this guide lists only what is still to come.')
+        'We looked up every event on its organizer&rsquo;s site before adding it, and only what is still ahead made the list.')
 WHO = [('With our kids', 'Unlimited train rides and Santa at <a href="/christmas-events/edavilles-winter-wonderland-carver-ma">Edaville&rsquo;s Winter Wonderland</a> on a Saturday afternoon.'),
        ('With the grandparents and cousins', 'One car through the <a href="/christmas-events/south-shore-celebration-of-lights-at-the-marshfield-fairgrounds-ma">South Shore Celebration of Lights</a>, priced by the car.'),
        ('Just the two of us', '<a href="/christmas-events/firelight-and-candlelight-winter-after-dark-at-plimoth-patuxet-plymouth-ma">Plimoth Patuxet by firelight</a> on Friday, December 11, then dinner in Plymouth.')]
 HOW_H = 'How we&rsquo;d plan a South Shore Christmas with this guide'
 HOW = ['<strong><a href="#find">Sort with the filters</a></strong>. The South Shore is a long drive from Weymouth to Plymouth, so pick a town first; Weekend shows what runs on Saturday and Sunday.',
-       '<strong>Open an event</strong> for times, prices, ages and a map. A short note for parents from us sits inside each one, with a calendar button below it.',
+       '<strong>Open an event</strong>. A card opens to the schedule, prices, ages and directions, with our parent tip inside and a calendar button underneath.',
        '<strong>Mind the days.</strong> Edaville is open Fridays to Sundays only, Plimoth&rsquo;s firelight night is just December 11, and the Marshfield lights cost less online and on weeknights.']
-BIG_P = 'The eleven we would build a South Shore December around, from Weymouth to Carver. Every date is confirmed on the host&rsquo;s own page. Tap one for times, cost and a parent tip.'
+BIG_P = 'The eleven we would build a South Shore December around, from Weymouth to Carver. Confirmed with each organizer; every card has hours, prices and a tip for parents.'
 FOUND_WHERE = 'in Weymouth, Scituate, Marshfield, Duxbury, Plymouth and Carver'
 DAYS_H = 'Our perfect Christmas day on the South Shore, three ways'
 DAYS_P = 'A Saturday, a Sunday and a Friday night: Edaville and Plymouth with our kids, Marshfield with the whole family, and Plimoth Patuxet for the two of us. The linked stops open their cards.'

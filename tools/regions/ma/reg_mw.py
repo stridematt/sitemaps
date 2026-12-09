@@ -23,15 +23,15 @@ R = dict(MA, key='metrowest', lat=42.34, lng=-71.35, path=G.format('metrowest'),
 
 LEDE = ('MetroWest&rsquo;s Christmas is stories and stages. The Concord Museum turns picture books into decorated trees, the Garden at Elm Bank in Wellesley fills with lights and model trains, '
         'and the Wayside Inn in Sudbury reads A Christmas Carol in its chapel. There are two Nutcrackers, in Weston and a shorter narrated one in Natick, and Reagle&rsquo;s ChristmasTime in Waltham. '
-        'We checked every event here on its host&rsquo;s page, so this guide lists only what is still to come.')
+        'Each one was confirmed on the page of the museum, theater or inn that runs it, and past dates are left out.')
 WHO = [('With our kids', 'Story trees and a scavenger hunt at <a href="/christmas-events/family-trees-a-celebration-of-childrens-literature-concord-ma">Family Trees at the Concord Museum</a>.'),
        ('With the grandparents and cousins', 'A big cast and a live orchestra at <a href="/christmas-events/christmastime-at-reagle-music-theatre-waltham-ma">Reagle&rsquo;s ChristmasTime</a> in Waltham.'),
        ('Just the two of us', '<a href="/christmas-events/a-christmas-carol-at-longfellows-wayside-inn-sudbury-ma">A Christmas Carol at the Wayside Inn</a>, then dinner in the inn&rsquo;s dining room.')]
 HOW_H = 'How we&rsquo;d plan a MetroWest Christmas with this guide'
 HOW = ['<strong><a href="#find">Sort with the filters</a></strong>. MetroWest runs from Waltham out to Sudbury and Natick, so pick a town first; Weekend shows what runs on Saturday and Sunday.',
-       '<strong>Open an event</strong> for times, prices, ages and a map. A short note for parents from us sits inside each one, with a calendar button below it.',
+       '<strong>Open an event</strong>. Open any card to see the hours, cost and ages, a map link, a tip from us for parents and an add-to-calendar button.',
        '<strong>Get timed tickets for Elm Bank.</strong> Every visit to the Festival of Trees needs one, and peak days sell out; off-peak saves $5 an adult.']
-BIG_P = 'The eight we would build a MetroWest December around, from Waltham to Sudbury. Every date is confirmed on the host&rsquo;s own page. Tap one for times, cost and a parent tip.'
+BIG_P = 'The eight we would build a MetroWest December around, from Waltham to Sudbury. Checked against each organizer this week; open a card for cost and our tip.'
 FOUND_WHERE = 'in Wellesley, Concord, Sudbury, Weston, Waltham and Natick'
 DAYS_H = 'Our perfect Christmas day in MetroWest, three ways'
 DAYS_P = 'Two Saturdays and a Sunday: Concord with our kids, Waltham and Elm Bank with the whole family, and Sudbury for the two of us. The linked stops open their cards.'

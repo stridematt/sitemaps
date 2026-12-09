@@ -11039,7 +11039,7 @@ RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-
 Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
   "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
-var GUIDE_STATE_RE = /\/(?:virginia|alabama)-events\//;   // states whose guides took in their town pages (crumbTidy)
+var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
   if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
@@ -11121,6 +11121,22 @@ function guardedLinks(html) {
   return out;
 }
 __name(guardedLinks, "guardedLinks");
+/* Dec 9 2026 (Matt, state autopilot; docs/massachusetts-regions.md): Massachusetts' 88 town pages and the old state page go
+   to the Massachusetts guides, each redirect waiting until its guide is live (guardMerge). The inner suburbs go to the Boston
+   city guide; Springfield, Worcester and the Berkshires to the state guide. */
+guardMerge("ma", {
+  "/massachusetts-events/boston/best-christmas-activities": ["cambridge", "somerville", "brookline", "chelsea", "everett", "revere", "milton", "watertown", "belmont", "arlington", "medford", "malden", "newton"],
+  "/massachusetts-events/north-shore/best-christmas-activities": ["salem", "beverly", "peabody", "lynn", "swampscott", "marblehead", "danvers", "gloucester", "rockport", "ipswich", "newburyport", "saugus", "lynnfield"],
+  "/massachusetts-events/merrimack-valley/best-christmas-activities": ["lowell", "lawrence", "methuen", "haverhill", "andover", "north-andover", "dracut", "billerica", "chelmsford", "tewksbury", "westford", "wilmington", "woburn", "burlington", "stoneham", "winchester", "reading", "melrose"],
+  "/massachusetts-events/metrowest/best-christmas-activities": ["natick", "framingham", "wellesley", "weston", "sudbury", "concord", "acton", "lexington", "hopkinton", "milford", "needham", "waltham"],
+  "/massachusetts-events/south-shore/best-christmas-activities": ["quincy", "weymouth", "hingham", "braintree", "hull", "scituate", "marshfield", "duxbury", "plymouth"],
+  "/massachusetts-events/southeastern-massachusetts/best-christmas-activities": ["new-bedford", "taunton", "attleboro", "seekonk", "rehoboth", "mansfield", "foxborough", "easton", "brockton", "stoughton", "norwood", "westwood", "walpole", "dedham", "franklin"],
+  "/massachusetts-events/best-christmas-activities": ["springfield", "pittsfield", "amherst", "barnstable", "worcester", "auburn", "millbury", "gardner"]
+}, "massachusetts", "/massachusetts-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/massachusetts-events/best-christmas-activities": "Massachusetts", "/massachusetts-events/north-shore/best-christmas-activities": "Salem and the North Shore",
+  "/massachusetts-events/merrimack-valley/best-christmas-activities": "Lowell and the Merrimack Valley", "/massachusetts-events/metrowest/best-christmas-activities": "MetroWest",
+  "/massachusetts-events/south-shore/best-christmas-activities": "Quincy and the South Shore", "/massachusetts-events/southeastern-massachusetts/best-christmas-activities": "Southeastern Massachusetts",
+  "/massachusetts-events/boston/best-christmas-activities": "Boston" });
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

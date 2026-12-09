@@ -23,15 +23,15 @@ R = dict(MA, key='north-shore', lat=42.6, lng=-70.85, path=G.format('north-shore
 
 LEDE = ('The North Shore does Christmas in its old harbor towns. In Salem the trolley carries Scrooge through the city and the Peabody Essex Museum has the kids folding paper ornaments, '
         'Castle Hill in Ipswich dresses its Great House in Monet and Van Gogh, and Newburyport fills a church with gingerbread ships and lighthouses. Beverly has The Polar Express with Santa and a musical Christmas Carol. '
-        'We checked every event here on its host&rsquo;s page, so this guide lists only what is still to come.')
+        'Every listing was checked on the organizer&rsquo;s own site this week, and anything already over is off the page.')
 WHO = [('With our kids', f'Free gingerbread at the <a href="/christmas-events/port-gingerbread-festival-at-central-congregational-church-newburyport-ma">Port Gingerbread Festival</a>, then Santa on Brown Square.'),
        ('With the grandparents and cousins', 'Pajamas and Santa at <a href="/christmas-events/the-polar-express-with-santa-at-the-cabot-beverly-ma">The Polar Express at The Cabot</a>.'),
        ('Just the two of us', 'An evening hour at <a href="/christmas-events/an-artful-christmas-at-castle-hill-on-the-crane-estate-ipswich-ma">An Artful Christmas at Castle Hill</a>, then dinner in Ipswich.')]
 HOW_H = 'How we&rsquo;d plan a North Shore Christmas with this guide'
 HOW = ['<strong><a href="#find">Sort with the filters</a></strong>. The North Shore runs from Peabody to Newburyport, so pick a town first; Weekend shows what runs on Saturday and Sunday.',
-       '<strong>Open an event</strong> for times, prices, ages and a map. A short note for parents from us sits inside each one, with a calendar button below it.',
+       '<strong>Open an event</strong>. Tap an event for its times, prices, ages and map, plus our note for parents and a calendar button.',
        '<strong>Book the shows early.</strong> The Salem trolley, The Polar Express at The Cabot and Castle Hill&rsquo;s timed entry all sell out, and Saturday, December 12 is the busiest day on the list.']
-BIG_P = 'The ten we would build a North Shore December around, from Salem to Newburyport. Every date is confirmed on the host&rsquo;s own page. Tap one for times, cost and a parent tip.'
+BIG_P = 'The ten we would build a North Shore December around, from Salem to Newburyport. Each date matches the organizer&rsquo;s site; tap a card for prices and our note.'
 FOUND_WHERE = 'in Salem, Beverly, Peabody, Ipswich, Gloucester and Newburyport'
 DAYS_H = 'Our perfect Christmas day on the North Shore, three ways'
 DAYS_P = 'One Saturday and two Sundays: Newburyport and Gloucester with our kids, Beverly with the whole family, and Salem for the two of us. The linked stops open their cards.'

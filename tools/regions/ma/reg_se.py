@@ -23,15 +23,15 @@ R = dict(MA, key='southeastern-massachusetts', lat=41.9, lng=-71.1, path=G.forma
 
 LEDE = ('Southeastern Massachusetts has a free light show of more than a million lights at the La Salette shrine in Attleboro, every night into January. '
         'New Bedford has breakfast with Santa and the Grinch at Buttonwood Park Zoo and The Muppet Christmas Carol at the Zeiterion, Easton&rsquo;s children&rsquo;s museum brings in the Grinch, '
-        'and Foxborough has a Nutcracker, a musical Christmas Carol and brunch with Santa at Patriot Place. We checked every event here on its host&rsquo;s page, so this guide lists only what is still to come.')
+        'and Foxborough has a Nutcracker, a musical Christmas Carol and brunch with Santa at Patriot Place. Before listing anything we checked the shrine&rsquo;s, zoo&rsquo;s or theater&rsquo;s own page, and we left out what has already happened.')
 WHO = [('With our kids', 'Breakfast with Santa at <a href="/christmas-events/breakfast-with-santa-new-bedford-ma">Buttonwood Park Zoo</a> on a Saturday morning.'),
        ('With the grandparents and cousins', 'A free night at the <a href="/christmas-events/la-salette-christmas-festival-of-lights-attleboro-ma">La Salette Festival of Lights</a>, with Santa photos on weekends.'),
        ('Just the two of us', '<a href="/christmas-events/a-christmas-carol-the-musical-at-the-marilyn-rodman-performing-foxborough-ma">A Christmas Carol, The Musical</a> in Foxborough, then dinner at Patriot Place.')]
 HOW_H = 'How we&rsquo;d plan a Southeastern Massachusetts Christmas with this guide'
 HOW = ['<strong><a href="#find">Sort with the filters</a></strong>. The towns here are spread from Foxborough to New Bedford, so pick one first; Weekend shows what runs on Saturday and Sunday.',
-       '<strong>Open an event</strong> for times, prices, ages and a map. A short note for parents from us sits inside each one, with a calendar button below it.',
+       '<strong>Open an event</strong>. Click into an event for the date and hours, prices, ages and a map, with a short tip from us and a way to save it to your calendar.',
        '<strong>Go early to La Salette.</strong> The shrine says traffic builds 30 minutes to an hour before the lights come on at 5, and up to a quarter mile each way on weekends near Christmas.']
-BIG_P = 'The seven we would build a December around, from Attleboro to New Bedford. Every date is confirmed on the host&rsquo;s own page. Tap one for times, cost and a parent tip.'
+BIG_P = 'The seven we would build a December around, from Attleboro to New Bedford. Hosts&rsquo; own pages confirm each date; open one for hours and our note.'
 FOUND_WHERE = 'in Attleboro, Foxborough, North Easton and New Bedford'
 DAYS_H = 'Our perfect Christmas day in Southeastern Massachusetts, three ways'
 DAYS_P = 'Two Saturdays and a Sunday: Easton and Attleboro with our kids, New Bedford with the whole family, and Foxborough for the two of us. The linked stops open their cards.'
@@ -71,5 +71,5 @@ HIST = dict(h='The story of Christmas in Southeastern Massachusetts',
 HIST_FAQ = [('Is La Salette&rsquo;s Festival of Lights free in 2026?', 'Yes. Entry is free, with places to give a donation. The lights are on every night from 5 to 9 pm through January 3, 2027, and Santa takes photos Fridays to Sundays from 5 to 9 pm.'),
             ('When is breakfast with Santa at Buttonwood Park Zoo?', 'December 12, 13 and 19, with seatings at 10, 11:30 am and 1 pm; Breakfast with the Grinch is December 20. Nonmembers pay $25 adults and $20 children 1 to 12.'),
             ('Which towns does this guide cover?', 'Attleboro, Seekonk, Rehoboth, Taunton, New Bedford, Mansfield, Foxborough, Easton, Brockton and Stoughton, with Norwood, Westwood, Walpole, Dedham and Franklin to the north.'),
-            ('Is there a Christmas train near Attleboro?', 'The closest are Edaville&rsquo;s Winter Wonderland in Carver and THE POLAR EXPRESS on the Cape Cod Central in Buzzards Bay.')]
+            ('Is there a Christmas train near Attleboro?', 'Not in Attleboro itself. Head east to Carver for Edaville&rsquo;s weekend Holiday Express, or to Buzzards Bay for THE POLAR EXPRESS on the Cape Cod Central, which runs through December 23.')]
 EXTRA_SQL = []

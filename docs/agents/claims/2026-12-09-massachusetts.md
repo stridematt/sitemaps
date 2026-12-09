@@ -7,4 +7,4 @@
 - Files I will change: tools/regions/ma/*, worker/src/wk-cities/*-ma.js, worker/src/wk-cities/index.js,
   worker/src/flagship-pages.js, worker/src/index.js (guardMerge for MA, guide names, RTT_NOINDEX for new event pages),
   worker/test/*-ma*, docs/weekend-cities/*-ma.md
-- Status: split done; research in progress
+- Status: research, build, SQL, Worker settings, tests and gate done Dec 9; PR open; publish after Matt merges and runs the SQL

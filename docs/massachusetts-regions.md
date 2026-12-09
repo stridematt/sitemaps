@@ -21,8 +21,8 @@ upcoming events, Search Console queries for the last 28 days), not sent for appr
 Pittsfield, Amherst and Barnstable) is under that, so it goes to the state guide. Boston's guide is 0.87 MB with 40 cards,
 so it only takes the inner suburbs (about 20 cards keeps it under 1.5 MB); the northern and I-95 suburbs go to regions.
 
-Dec 9 change: Worcester folded into the state guide. Its 16 upcoming events had only 4 we could confirm on hosts&rsquo; pages
-(Night Lights in Boylston, the Hanover Theatre&rsquo;s A Christmas Carol and free winter festival, Worcester Wonderland), too
+Dec 9 change: Worcester folded into the state guide. Its 16 upcoming events had only 4 we could confirm on hosts' pages
+(Night Lights in Boylston, the Hanover Theatre's A Christmas Carol and free winter festival, Worcester Wonderland), too
 thin for a guide of its own.
 
 ## What people search (Search Console, 28 days to Dec 9)
@@ -39,5 +39,27 @@ Stone Zoo (Stoneham), Crane Estate (Ipswich), Bright Nights at Forest Park (Spri
 |---|---|
 | Split | done Dec 9 |
 | Research and host checks | done Dec 9 (`tools/regions/ma/ma-notes.md`) |
-| Build, SEO table, gate | to do |
+| Build, SEO table, gate | done Dec 9; gate 10 of 11 (phone check runs on the live pages after publishing) |
 | PR, SQL, publish, live check | to do |
+
+## Head terms (one per page; Search Console, 28 days to Dec 9 2026)
+
+| Page | Title names | Guide leads with | Weekend page leads with |
+|---|---|---|---|
+| Salem and the North Shore | Salem | A Christmas Carol on the Salem Trolley | Port Gingerbread Festival |
+| Lowell and the Merrimack Valley | Lowell | Mann Orchards lights | Buttonwoods Festival of Trees |
+| MetroWest | MetroWest | Family Trees at the Concord Museum | Festival of Trees at Elm Bank |
+| Quincy and the South Shore | South Shore | South Shore Celebration of Lights | Edaville |
+| Southeastern Massachusetts | Attleboro | La Salette | Breakfast with Santa at Buttonwood Park Zoo |
+| Massachusetts | Massachusetts | Bright Nights at Forest Park | La Salette |
+| Boston (existing) | Boston | (unchanged) | (unchanged) |
+
+Names our pages already win stay out of the guides' descriptions (`guideSkip` in each `wk-cities/<key>-ma.js`): the past
+parades and tree lightings (Haverhill, Quincy, Beverly, Salem, Waltham), the Tyngsboro Festival of Trees (ended Dec 5) and,
+on the state guide, the region guides' own lead events. The gate checks that no two pages share a head term and that
+every guide's prose is at least 80% unique against the other Massachusetts, Alabama and Virginia guides.
+
+## Files
+
+`tools/regions/ma/`: `ev_ma_all.py` (every card), `reg_*.py` (one per guide), `reg_ma_base.py`, `mk_wk.py` (weekend
+settings), `merge.json`, `gate.json`, `ma-all.sql` (the one SQL file), `pages/` (built guides), `ma-notes.md` (host checks).

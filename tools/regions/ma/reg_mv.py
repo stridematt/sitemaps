@@ -24,15 +24,15 @@ R = dict(MA, key='merrimack-valley', lat=42.68, lng=-71.2, path=G.format('merrim
 
 LEDE = ('The Merrimack Valley&rsquo;s Christmas is farms and lights. Mann Orchards in Methuen has more than a mile of drive-through lights and the longest light tunnel in New England, '
         'Krochmal Farms takes families by horse drawn wagon to meet Santa, and Smolak Farms has a Santa&rsquo;s Workshop in its barn. Stone Zoo lights up in Stoneham, '
-        'and Lowell&rsquo;s Memorial Auditorium has the Salvation Army&rsquo;s Sounds of Christmas and the Boston Pops. We checked every event here on its host&rsquo;s page, so this guide lists only what is still to come.')
+        'and Lowell&rsquo;s Memorial Auditorium has the Salvation Army&rsquo;s Sounds of Christmas and the Boston Pops. We read each host&rsquo;s own page before listing an event, and dropped the ones that are already past.')
 WHO = [('With our kids', 'Crafts and Mrs. Claus at <a href="/christmas-events/santas-workshop-at-smolak-farms-north-andover-ma">Santa&rsquo;s Workshop at Smolak Farms</a> on a Saturday morning.'),
        ('With the grandparents and cousins', 'A wagon side for ten at the <a href="/christmas-events/santa-social-at-krochmal-farms-tewksbury-ma">Santa Social at Krochmal Farms</a>.'),
        ('Just the two of us', 'One car through the <a href="/christmas-events/merrimack-valley-celebration-of-lights-at-mann-orchards-methuen-ma">Mann Orchards lights</a> on a weeknight.')]
 HOW_H = 'How we&rsquo;d plan a Merrimack Valley Christmas with this guide'
 HOW = ['<strong><a href="#find">Sort with the filters</a></strong>. The valley runs from Westford to Haverhill with Stoneham to the south, so pick a town first; Weekend shows what runs on Saturday and Sunday.',
-       '<strong>Open an event</strong> for times, prices, ages and a map. A short note for parents from us sits inside each one, with a calendar button below it.',
+       '<strong>Open an event</strong>. Each event opens to show when, where, what it costs and who it suits, with a parent tip from us and a button for your calendar.',
        '<strong>Buy the lights online.</strong> Mann Orchards costs $7 to $8 more a car at the gate, and Krochmal&rsquo;s Santa Social sells only online.']
-BIG_P = 'The ten we would build a Merrimack Valley December around, from Westford to Haverhill. Every date is confirmed on the host&rsquo;s own page. Tap one for times, cost and a parent tip.'
+BIG_P = 'The ten we would build a Merrimack Valley December around, from Westford to Haverhill. Dates come straight from each farm, theater and zoo; open one for the details.'
 FOUND_WHERE = 'in Lowell, Methuen, Haverhill, North Andover, Tewksbury, Westford, Billerica and Stoneham'
 DAYS_H = 'Our perfect Christmas day in the Merrimack Valley, three ways'
 DAYS_P = 'A Saturday and two Sundays: Smolak and Haverhill with our kids, Krochmal Farms with the whole family, and Lowell and the lights for the two of us. The linked stops open their cards.'
@@ -74,5 +74,5 @@ HIST = dict(h='The story of Christmas in the Merrimack Valley',
 HIST_FAQ = [('When are the Mann Orchards Christmas lights open in 2026?', 'Every night through December 30, 2026, with entry slots from 5 to 9 pm (last admission 8:15). Tickets are per car: $22.99 online Monday to Thursday and $26.99 online Friday to Sunday and on December 24 and 25.'),
             ('When does ZooLights at Stone Zoo close?', 'January 3, 2027. It is open 4 to 9:30 pm every night except Christmas Day, with member and nonmember tickets online and $10 tickets for Massachusetts EBT and WIC cardholders.'),
             ('Which towns does this guide cover?', 'Lowell, Lawrence, Methuen, Haverhill, Andover, North Andover, Dracut, Billerica, Chelmsford, Tewksbury, Westford and Wilmington, with Woburn, Burlington, Stoneham, Winchester, Reading and Melrose to the south.'),
-            ('Is there a Christmas train near Lowell?', 'Not in the valley. The closest are Edaville&rsquo;s Winter Wonderland in Carver and THE POLAR EXPRESS on the Cape Cod Central in Buzzards Bay.')]
+            ('Is there a Christmas train near Lowell?', 'None runs in the Merrimack Valley this year. The Santa trains are all south of Boston or out west: Edaville in Carver, the Cape Cod Central from Buzzards Bay and the Tinseliner in Adams.')]
 EXTRA_SQL = []
