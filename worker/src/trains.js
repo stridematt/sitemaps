@@ -1955,6 +1955,80 @@ function fromHash(){var h=location.hash.slice(1);if(h&&openFor(h)){var t=d.getEl
 fromHash();w.addEventListener("hashchange",fromHash);sync();
 })(document,window);</script>`;
 export { trMuseumFold };
+// Dec 8 2026 (Matt: "these cards have good design but dont flow on the page ... not ai slop"): on the upgraded (A&M)
+// museum pages, the two blocks that close the page, "Next stops from ..." (rtt-nx2, the Worker's) and "More family
+// train guides from Rally" (rtt-xl, the site's code block), are redrawn in the page's own design: ink rules instead of
+// cream rounded boxes, Archivo headings, the line of stops kept as a real line with the miles set like the trip
+// numbers, the nearby Christmas trains as ruled rows, and the guides as a quiet two-column index without category
+// eyebrows or "Explore" arrows. Same links, same words otherwise; other pages keep their look.
+function trMuseumTail(html) {
+  if (!html || !html.includes("amx-page") || html.includes('id="rtt-amxt-css"')) return html;
+  let out = html, hit = false;
+  out = out.replace(/<section class="rtt-xl"([^>]*)>([\s\S]*?)<\/section>/, (m, at, inner) => {
+    hit = true;
+    inner = inner.replace(/<p class="rtt-xl__eyebrow">[\s\S]*?<\/p>/, "")
+      .replace(/<span class="rtt-xl__tag">[\s\S]*?<\/span>/g, "")
+      .replace(/<span class="rtt-xl__go"[^>]*>[\s\S]*?<\/span>/g, "");
+    return `<section class="rtt-xl rtt-amxt"${at}>${inner}</section>`;
+  });
+  out = out.replace('<nav class="rtt-nx2" ', () => { hit = true; return '<nav class="rtt-nx2 rtt-amxt" '; });
+  if (!hit) return html;
+  return out.replace("</head>", () => TR_AMXT_CSS + "</head>");
+}
+const TR_AMXT_CSS = `<style id="rtt-amxt-css">
+html body .rtt-amxt{--ink:#231c19;--red:#8c1005;--pine:#1f3326;--brass:#b8862a;--mute:#5f554f;--rule:#e2d9cc;--tint:#f8f4ee;box-sizing:border-box;margin:34px 0 0!important;padding:16px 0 0!important;background:none!important;border:0!important;border-top:6px solid var(--red)!important;border-radius:0!important;box-shadow:none!important;font-family:"Nunito",sans-serif;color:var(--ink)}
+html body .rtt-amxt *{box-sizing:border-box}
+html body .rtt-amxt :is(.rtt-nx2__h,.rtt-xl__h){font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%!important;font-weight:800!important;font-size:clamp(26px,4.4vw,36px)!important;line-height:1.04!important;letter-spacing:-.005em!important;color:var(--ink)!important;margin:0 0 8px!important;text-transform:none!important}
+html body .rtt-amxt .rtt-nx2__p{margin:0 0 18px!important;font-size:15.5px!important;line-height:1.5!important;color:var(--mute)!important}
+/* the line of stops */
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line{list-style:none!important;margin:0 0 6px!important;padding:0!important;position:relative}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line::before{content:"";position:absolute;left:73px;top:30px;bottom:30px;width:3px;background:var(--ink)!important;opacity:1!important}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line>li{position:relative;display:grid!important;grid-template-columns:58px minmax(0,1fr)!important;gap:0 40px!important;align-items:center;margin:0!important;padding:0!important;border:0!important}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line>li::before{content:""!important;display:block!important;position:absolute;left:67px;top:50%;width:15px;height:15px;margin-top:-7.5px;border:3px solid var(--ink);border-radius:0;background:#fff}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line>li.rtt-nx2__here::before{background:var(--red);border-color:var(--red)}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line>li::after{display:none!important}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__mi{justify-self:end;font:800 30px/1 "Archivo",sans-serif!important;font-stretch:62%!important;color:var(--red)!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__mi small{font:800 12px/1 "Nunito",sans-serif!important;color:var(--mute)!important;margin-left:2px}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line>li>:is(a,p){grid-column:2!important;display:block!important;text-align:left!important;margin:0!important;padding:11px 0!important;border-radius:0!important;text-decoration:none!important;color:var(--ink)!important;background:none!important;border:0!important;border-bottom:1px solid var(--rule)!important}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line>li:last-child>:is(a,p){border-bottom:0!important}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__mi{grid-column:1!important}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line b{display:block;font:800 16.5px/1.25 "Nunito",sans-serif!important;color:var(--ink)!important;text-decoration:none!important}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line a:hover b{color:var(--red)!important;text-decoration:underline!important;text-underline-offset:3px}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line span:not(.rtt-nx2__mi){display:block;font-size:14px!important;line-height:1.4!important;color:var(--mute)!important}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__here span{color:var(--red)!important;font-weight:800!important}
+html body .rtt-nx2.rtt-amxt .rtt-nx2__line a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+/* nearby Christmas trains: ruled rows */
+html body .rtt-amxt .rtt-nx2__h3{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:80%!important;font-weight:800!important;font-size:22px!important;line-height:1.1!important;margin:26px 0 8px!important;padding:12px 0 0!important;border-top:2px solid var(--ink)!important;color:var(--ink)!important}
+html body .rtt-amxt .rtt-nx2__xm{list-style:none!important;margin:0!important;padding:0!important;display:block!important}
+html body .rtt-amxt .rtt-nx2__xm>li{margin:0!important;padding:0!important;border-bottom:1px solid var(--rule)}
+html body .rtt-amxt .rtt-nx2__xm>li::before{content:none!important;display:none!important}
+html body .rtt-amxt .rtt-nx2__xm a{display:block!important;margin:0!important;padding:11px 0 11px 16px!important;background:none!important;border:0!important;border-left:4px solid var(--pine)!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)!important;text-decoration:none!important}
+html body .rtt-amxt .rtt-nx2__xm a:hover{background:var(--tint)!important}
+html body .rtt-amxt .rtt-nx2__xm b{display:block;font:800 16.5px/1.25 "Nunito",sans-serif!important;color:var(--ink)!important}
+html body .rtt-amxt .rtt-nx2__xm span{display:block;font-size:14px!important;line-height:1.4!important;color:var(--mute)!important}
+html body .rtt-amxt .rtt-nx2__xm em{display:inline-block!important;margin:6px 0 0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;font:800 13px/1.2 "Nunito",sans-serif!important;font-style:normal!important;color:var(--red)!important;text-decoration:underline;text-underline-offset:3px}
+/* state and directory links as the page's chips */
+html body .rtt-amxt .rtt-nx2__more{list-style:none!important;display:flex!important;flex-wrap:wrap;gap:8px;margin:18px 0 0!important;padding:0!important;border:0!important}
+html body .rtt-amxt .rtt-nx2__more>li{margin:0!important;padding:0!important}
+html body .rtt-amxt .rtt-nx2__more>li::before{content:none!important;display:none!important}
+html body .rtt-amxt .rtt-nx2__more a{display:inline-flex!important;align-items:center;min-height:42px;padding:8px 12px!important;border:1.5px solid var(--rule)!important;border-radius:3px!important;background:var(--tint)!important;box-shadow:none!important;font:800 14px/1.2 "Nunito",sans-serif!important;color:var(--ink)!important;text-decoration:none!important}
+html body .rtt-amxt .rtt-nx2__more a:hover{border-color:var(--ink)!important;background:#fff!important}
+html body .rtt-amxt .rtt-nx2__teach{margin:16px 0 0!important;padding:0!important;border:0!important;font-size:14px!important;line-height:1.55!important;color:var(--mute)!important}
+html body .rtt-amxt .rtt-nx2__teach a{color:var(--red)!important;font-weight:800}
+/* the guides index */
+html body .rtt-xl.rtt-amxt .rtt-xl__grid{list-style:none!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:0 28px!important;margin:6px 0 0!important;padding:0!important}
+html body .rtt-xl.rtt-amxt .rtt-xl__grid>li{margin:0!important;padding:0!important;border-bottom:1px solid var(--rule)}
+html body .rtt-xl.rtt-amxt .rtt-xl__grid>li::before{content:none!important;display:none!important}
+html body .rtt-xl.rtt-amxt .rtt-xl__card{display:block!important;height:auto!important;margin:0!important;padding:12px 0 13px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;text-decoration:none!important;color:var(--ink)!important}
+html body .rtt-xl.rtt-amxt .rtt-xl__t{display:block;font:800 19px/1.15 "Archivo","Nunito",sans-serif!important;font-stretch:80%!important;color:var(--ink)!important;margin:0 0 3px!important}
+html body .rtt-xl.rtt-amxt .rtt-xl__d{display:block;font-size:14px!important;line-height:1.45!important;color:var(--mute)!important}
+html body .rtt-xl.rtt-amxt .rtt-xl__card:hover .rtt-xl__t{color:var(--red)!important;text-decoration:underline;text-underline-offset:3px}
+html body .rtt-xl.rtt-amxt .rtt-xl__card:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+html body .rtt-xl.rtt-amxt{border-top-width:2px!important;border-top-color:var(--ink)!important}
+html body .rtt-xl.rtt-amxt .rtt-xl__h{font-size:clamp(22px,3.6vw,28px)!important}
+@media (max-width:480px){html body .rtt-nx2.rtt-amxt .rtt-nx2__line>li{grid-template-columns:46px minmax(0,1fr)!important;gap:0 36px!important}html body .rtt-nx2.rtt-amxt .rtt-nx2__line::before{left:59px}html body .rtt-nx2.rtt-amxt .rtt-nx2__line>li::before{left:53px}html body .rtt-nx2.rtt-amxt .rtt-nx2__mi{font-size:24px!important}html body .rtt-nx2.rtt-amxt .rtt-nx2__mi small{font-size:11px!important;margin-left:1px}}
+</style>`;
+export { trMuseumTail };
 function trMuseumPanel2(html, path, T) {
   if (!html || !html.includes("amx-page") || html.includes('class="rtt-mp2"')) return null;
   // the glance and contact blocks are replaced; the panel wrapper and anything else inside it stay where they are
@@ -6669,7 +6743,7 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel2(out || html, path, T) || trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } try { const b1 = out || html, p6 = trMuseumNoStore(b1); if (p6 !== b1) out = p6; } catch (e) { console.log("museum no store", e && e.message); } try { const b2 = out || html, p7 = trMuseumFold(b2); if (p7 !== b2) out = p7; } catch (e) { console.log("museum fold", e && e.message); } kind = out ? "museum" : ""; }
+      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel2(out || html, path, T) || trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } try { const b1 = out || html, p6 = trMuseumNoStore(b1); if (p6 !== b1) out = p6; } catch (e) { console.log("museum no store", e && e.message); } try { const b2 = out || html, p7 = trMuseumFold(b2); if (p7 !== b2) out = p7; } catch (e) { console.log("museum fold", e && e.message); } try { const b3 = out || html, p8 = trMuseumTail(b3); if (p8 !== b3) out = p8; } catch (e) { console.log("museum tail", e && e.message); } kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
