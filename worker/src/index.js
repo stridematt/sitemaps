@@ -9069,6 +9069,7 @@ ${dst ? `<p class="rtt-mus__go"><a href="${mdEsc(vbDestUrl(dst) + "?" + VIATOR_P
   return out;
 }
 const MU_STAY_CSS = `<style id="rtt-mus-css">
+html body #rtt-mu-stay{max-width:740px;margin:0 auto}
 html body .rtt-mus{--ink:#231c19;--red:#8c1005;--pine:#1f3326;--mute:#5f554f;--rule:#e2d9cc;margin:34px 0 0!important;padding:16px 0 0!important;background:none!important;border:0!important;border-top:6px solid var(--red)!important;border-radius:0!important;text-align:left;color:var(--ink);font-family:"Nunito",sans-serif}
 html body .rtt-mus--do{border-top:2px solid var(--ink)!important}
 html body .rtt-mus h2{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%!important;font-weight:800!important;font-size:clamp(26px,4.4vw,36px)!important;line-height:1.04!important;color:var(--ink)!important;margin:0 0 10px!important;text-transform:none!important;letter-spacing:-.005em!important}
