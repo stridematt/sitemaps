@@ -778,12 +778,12 @@
  "fl-sebring-santa-express": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 4 days listed, December 6 to December 20 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged). price_high is the top seat fare, as on the Clewiston ride; the private car for up to 14 is $1,800.",
+  "tickets": "On sale: seats on every one of the 3 days left, December 18 to December 20 (checked December 9, 2026)",
   "price": "Deluxe Coach $60 ages 15 and up, $50 ages 4 to 14; Open Air Car $60; First Class Fort Mitchell $75 a seat or $300 a table for 4; Palmdale family table for 4 $340; Tavern (21+) $95; Observation (21+) $105; private car for up to 14 $1,800",
   "price_low": 50,
-  "price_high": 1800,
+  "price_high": 105,
   "tiers": [
    [
     "Open Air Car 2374",
@@ -1144,9 +1144,9 @@
  "tn-chattanooga-holiday-lights-train": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 9 days listed, December 26 to January 3 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: on December 9, 2026 every date from December 26 to January 3 and January 8 to 10 had seats; the 8:00 pm train on December 26 and the 5:00 pm train on December 27 were full",
   "price": "Coach: adults 13 and up $26; children 2 to 12 $17; under 2 free on a lap",
   "price_low": 17,
   "price_high": 26,
@@ -1172,9 +1172,9 @@
  "tn-delano-hiwassee-holiday": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-  "checked": "2026-12-07",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 7, 2026 every remaining day (December 12, 13, 19, 20, 21 and 22) had seats",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: on December 9, 2026 every remaining day (December 12, 13, 19, 20, 21 and 22) had seats on every train",
   "price": "Mistletoe Class $30 a seat; Holly Class dome, observation or lounge $45 a seat; ages 1 and up; under 1 free on a lap",
   "price_low": 30,
   "price_high": 45,
@@ -1346,9 +1346,9 @@
  "tn-chattanooga": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-  "checked": "2026-12-07",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 7, 2026 the booking calendar had seats on December 11, 19, 21, 22 and 23; December 10, 12, 13, 18 and 20 were full",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page (December 21, 12:30 pm) on December 9, 2026.",
+  "tickets": "On sale: on December 9, 2026 the booking calendar had seats only on December 11 (4:30 pm), December 21 (12:30 and 1:30 pm), December 22 (2:30 pm) and December 23 (12:30, 1:30 and 2:30 pm); every other remaining train was full or waitlist only",
   "price": "Traditional $38 a person by day, $45 in the evening (ages 1 and up); Elves & Bells private table $100 to $175 per party (day only); Santa's Private Car $190 to $240 by day, $230 to $280 in the evening per party; babies under 1 free on a lap",
   "price_low": 38,
   "price_high": 280,
@@ -1364,19 +1364,49 @@
     "per person"
    ],
    [
-    "Santa's Private Car, Day",
-    190.0,
-    "whole private quad: $190 for 1 to 2 guests, $205 for 3, $240 for 4"
-   ],
-   [
-    "Santa's Private Car, Evening",
-    230.0,
-    "whole private quad: $230 for 1 to 2 guests, $240 for 3, $280 for 4"
-   ],
-   [
-    "Elves & Bells, Day only",
+    "Elves & Bells table, Day, 1 to 2 guests",
     100.0,
-    "whole private dining-car table: $100 for 1 to 2 guests, $145 for 3, $175 for 4"
+    "whole private dining-car table"
+   ],
+   [
+    "Elves & Bells table, Day, 3 guests",
+    145.0,
+    "whole private dining-car table"
+   ],
+   [
+    "Elves & Bells table, Day, 4 guests",
+    175.0,
+    "whole private dining-car table"
+   ],
+   [
+    "Santa's Private Car, Day, 1 to 2 guests",
+    190.0,
+    "whole private quad"
+   ],
+   [
+    "Santa's Private Car, Day, 3 guests",
+    205.0,
+    "whole private quad"
+   ],
+   [
+    "Santa's Private Car, Day, 4 guests",
+    240.0,
+    "whole private quad"
+   ],
+   [
+    "Santa's Private Car, Evening, 1 to 2 guests",
+    230.0,
+    "whole private quad"
+   ],
+   [
+    "Santa's Private Car, Evening, 3 guests",
+    240.0,
+    "whole private quad"
+   ],
+   [
+    "Santa's Private Car, Evening, 4 guests",
+    280.0,
+    "whole private quad"
    ],
    [
     "Infant under 1 (lap)",
@@ -2279,9 +2309,9 @@
  "fl-clewiston": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 5 days listed, December 11 to December 23 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged; December 12 is the steam date).",
+  "tickets": "On sale: seats on every one of the 5 days listed, December 11 to December 23 (checked December 9, 2026)",
   "tiers": [
    [
     "Open Air Car (car 2374), all ages",
@@ -2668,9 +2698,13 @@
  "pa-newfreedom": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/northerncentralrailway/items/407206/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 10 days listed, December 5 to December 23 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "drop_dates": [
+   "2026-12-05",
+   "2026-12-06"
+  ],
+  "note": "Read from the ride's FareHarbor calendar (item 407206) on December 9, 2026: 30 departures December 11 to 23, all bookable; 28 behind steam engine No. 17 (Saturdays, Sundays, December 22 and 23), the two Friday 6:00 pm trains behind a diesel. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: every one of the 30 departures left, December 11 to 23 (checked December 9, 2026)",
   "tiers": [
    [
     "Adult (13+)",
@@ -2685,7 +2719,9 @@
   ],
   "price": "Adults (13+) $44.99; children 2 to 12 $29.99; under 2 on a lap free (buy a ticket if they need a seat)",
   "price_low": 29.99,
-  "price_high": 44.99
+  "price_high": 44.99,
+  "season": "Santa Express Saturdays and Sundays December 12 and 13, 19 and 20, 2026, at 10:00 and 11:30 am, 1:00, 2:30, 4:00 and 5:30 pm; Fridays December 11 and 18 at 6:00 pm; Tuesday and Wednesday, December 22 and 23, at 3:00 and 5:00 pm",
+  "steam": true
  },
  "pa-steamtown": {
   "status": "update",
@@ -2756,11 +2792,11 @@
   "sold_dates": []
  },
  "tn-chattanooga-christmas-dinner-train": {
-  "status": "soldout",
+  "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
-  "checked": "2026-12-07",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Nearly sold out: on December 7, 2026 the booking calendar had tables only on Friday, December 11; every other remaining evening was full",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing on December 7, 2026.",
+  "tickets": "Nearly sold out: on December 9, 2026 the booking calendar had tables only on Friday, December 11; every other remaining evening was full or waitlist only",
   "tiers": [
    [
     "Dining Car table, 1 to 2 guests",
@@ -2792,7 +2828,6 @@
   "price_low": 280,
   "price_high": 2600,
   "sold_dates": [
-   "2026-11-06",
    "2026-12-13",
    "2026-12-18",
    "2026-12-19",
