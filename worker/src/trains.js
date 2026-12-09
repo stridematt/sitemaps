@@ -2757,6 +2757,25 @@ var MUSEUM_HERO = {
         alt: "Santa pointing toward the camera in a long First Class dining car with set tables and garland along the windows", cap: "Santa in a First Class dining car" },
     ],
   },
+  "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
+    variant: "band",
+    credit: { name: "Zanesville & Western Scenic Railroad", url: "https://zwsr.org/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): the green locomotive trimmed with Christmas lights pulling into
+    // the snowy boarding area at night, the railroad's own Santa Train photo (zwsr.org, used in the post). The 21:9 band
+    // at 50% 58% keeps the locomotive and its lights in frame (checked Dec 9). The lit train along Route 204 (896 wide)
+    // and Santa on the locomotive (640 wide) are too narrow for the header, so they follow in "more". The page had no
+    // photo header before.
+    photos: [
+      { key: "zwsr-santa-arrival", w: 1500, h: 903, src: "https://zwsr-cdn.s3.us-east-2.amazonaws.com/images/events/christmas-train/train-coming-to-station.jpeg",
+        alt: "The green Zanesville and Western locomotive, trimmed with Christmas lights, pulling into the snowy boarding area at night past a crossing sign", cap: "The Santa Train arriving at Mt. Perry after dark" },
+    ],
+    more: [
+      { key: "zwsr-santa-night", w: 896, h: 474, src: "https://zwsr-cdn.s3.us-east-2.amazonaws.com/images/events/christmas-train/train-at-night.jpeg",
+        alt: "The Zanesville and Western train at night, its coaches outlined in blue, red and white Christmas lights beside a dark country road", cap: "The Santa Train lit up along Route 204" },
+      { key: "zwsr-santa-loco", w: 640, h: 960, src: "https://zwsr-cdn.s3.us-east-2.amazonaws.com/images/events/christmas-train/santa-on-train.jpeg",
+        alt: "Santa standing on the front platform of the green diesel locomotive, waving, with a wreath on the engine", cap: "Santa up front on the locomotive" },
+    ],
+  },
   "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {
     variant: "band",
     credit: { name: "Virginia & Truckee Railroad", url: "https://www.virginiatruckee.com/" },
