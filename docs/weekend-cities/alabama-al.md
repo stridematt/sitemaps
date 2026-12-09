@@ -24,4 +24,4 @@ Mobile and the Gulf Coast; Dothan and the Wiregrass.
 `guideSkip` keeps out names that rank on their own pages or another guide; `landmark` "Tuscaloosa Holidays on the Plaza",
 `wkLandmark` "Opelika Victorian Front Porch Tour" (December 9 to 13).
 
-**5. Status.** Built Dec 9 2026, held in `RTT_NOINDEX` and `FLAGSHIP_HOLD` until Matt reviews it.
+**5. Status.** Published Dec 9 2026 (PR #921). Matt approved it and released the guide and its weekend page for indexing the same day; the two new event pages stay in `RTT_NOINDEX` for good.

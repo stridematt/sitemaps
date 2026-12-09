@@ -517,6 +517,8 @@ Also check the page at 390 px wide (an iframe in the tab; resizing the window do
 
 ### 11.4 Release (after Matt approves, its own PR)
 
+Event pages are never released, new or old: they stay in `RTT_NOINDEX` for good (Matt, Dec 9 2026: Google's scaled content policy). Only guides and their weekend pages get indexed.
+
 ```js
 // worker/src/index.js: remove the guide and /this-weekend from RTT_NOINDEX (event pages stay), and the guide from FLAGSHIP_HOLD
 var FLAGSHIP_HOLD = new Set([]);
