@@ -355,6 +355,23 @@ out = out.replace('gift-christmas-events-roanoke-va', f'gift-{R["key"]}')
 if R.get('nb'):
     out = re.sub(r'(<nav class="rtt-nb"[^>]*>\s*<p class="rtt-nb__k">[^<]*</p>\s*<ul>)[\s\S]*?(</ul>\s*</nav>)',
                  lambda m: m.group(1) + ''.join(f'<li><a href="{a(u)}">Christmas Events for Kids in {t(n)}</a></li>' for u, n in R['nb']) + m.group(2), out, count=1)
+# Dec 9 2026 (Hampton Roads QA): the share popup's per-event data (D.ev: when, town, free) and hashtag were still the
+# Roanoke guide's, and the filter gate said "the perfect Roanoke Christmas outing". Rebuilt from this page's cards.
+def _shw(e):
+    m, d, sub = tile(e)
+    return (f'runs {m} {d} {sub}' if sub.startswith('to ') else f'is on {m} {d}' if e['next'] > TODAY else f'is on today')
+_dev = {e['id'][3:]: {'w': _shw(e), 'c': plain(e['town']), 'f': 1 if e['free'] else 0} for e in EV}
+out = re.sub(r'D=\{"ev": \{[\s\S]*?\}\}, "img"', lambda m: 'D={"ev": ' + json.dumps(_dev) + ', "img"', out, count=1)
+_tag = '#' + re.sub(r'[^A-Za-z]', '', R['name'].title()) + 'Christmas'
+out = out.replace('#RoanokeChristmas', _tag).replace('placeholder="Your town, like Roanoke"', f'placeholder="Your town, like {R["towns"][0]}"')
+out = out.replace('find the perfect Roanoke Christmas outing in one tap', f'find a {R.get("say", "Roanoke")} Christmas outing in one tap')
+for x, y in [('"Adding this to our Christmas list! ', '"Adding this to our Christmas list. '), ('is officially planned! ', 'is officially planned. '),
+             ('"Caption copied!"', '"Caption copied."'), ('"Link copied!"', '"Link copied."'), ('"Unlock the Christmas magic"', '"Unlock every filter"'),
+             ('"Filters unlocked! Check', '"Filters unlocked. Check'), ('"Your map is ready!"', '"Your map is ready."'), ('"You\'re on the nice list!"', '"You\'re on the nice list."'),
+             ('Post it anywhere!"', 'Post it anywhere."'), ('"Share the Christmas magic"', '"Share with a friend"'), ('when you post!"', 'when you post."'),
+             ('"The elves are on it!"', '"The elves are on it."'), ('just sent a magic link to', 'just sent a link to'), ('"You unlocked a bonus door!"', '"You unlocked a bonus door."'),
+             ('"Ho ho ho!"', '"Ho ho ho."')]:
+    out = out.replace(x, y)
 # leftovers between the old faq box and the parents' faq: keep only what is not Roanoke content
 assert 'city-roanoke' not in out, 'old anchor left'
 vis = re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', out[out.index('<div class="rtt-post"'):])
