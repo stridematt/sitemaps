@@ -606,6 +606,7 @@ const out = []; for (const p of ['/christmas-events/manassas-va', '/christmas-ev
 | Symptom | Cause | Fix |
 |---|---|---|
 | Weekend page 404 right after publishing | `MOVES` and page caches | wait 5 minutes |
+| Guide title still "Today & This Weekend" and weekend page 404 about 20 minutes after the SQL ran (North Alabama) | every edge copy has to reload `MOVES`; the weekend page also needs one visit to the base so a copy is saved | wait, then open the weekend page twice (the first visit may bounce to the guide) |
 | Weekend schema started an event in January | a range row starting in the future | per-day rows (`days()`) |
 | Share captions had Roanoke's dates and #RoanokeChristmas | skeleton share data | `build_region.py` rebuilds `D.ev`, hashtag, placeholders from the page's cards |
 | "magic" and "!" in popup copy | skeleton microcopy | replacements list at the end of `build_region.py` |
