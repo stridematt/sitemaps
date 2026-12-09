@@ -3150,6 +3150,33 @@
   "steam": true,
   "tickets": "On sale: on December 9, 2026, 25 of the 26 remaining departures were open and the Saturday, December 12 4:00 pm train was sold out; Fridays run at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sundays at 1:00, 2:30, 4:00 and 5:30 pm"
  },
+ "pa-rockhill-santas-trolley": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/rockhilltrolley/items/414978/",
+  "checked": "2026-12-09",
+  "price": "$5 for everyone 2 and up (adults 13 and up and children 2 to 12 alike); under 2 free",
+  "price_low": 5,
+  "price_high": 5,
+  "tiers": [
+   [
+    "Adult (13+)",
+    5.0,
+    ""
+   ],
+   [
+    "Child (2-12)",
+    5.0,
+    ""
+   ],
+   [
+    "Infant (1 and under)",
+    0.0,
+    ""
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 9, 2026; the museum's Santa's Trolley page also lists all tickets at $5.",
+  "tickets": "On sale: on December 9, 2026, all nine Saturday, December 12 trips (every half hour, 10:00 am to 2:00 pm) were bookable on FareHarbor; tickets are also sold at the ticket counter on the day, no reservation needed"
+ },
  "ct-danbury": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
