@@ -19,4 +19,8 @@ assert.equal(C.areas("24153", "Salem"), "Roanoke, Salem and Vinton");
 assert.equal(C.areas("24502", "Lynchburg"), "Lynchburg and Forest");
 assert.ok(C.areas("99999", "Nowhere") === C.order[C.order.length - 1], "the fallback is the last area");
 assert.ok(p.includes("valleymetro.com"), "the local transit note");
+// Dec 9 2026 (Matt): no bookable offers -> Viator's search widget for the city in the booking slot
+assert.ok(p.includes('data-vi-search-term="Roanoke, Virginia"') && p.includes('data-vi-widget-ref="W-ee67ff2c-6488-4e1e-83bb-0b0d8e7f0a0b"'), "Viator widget when there are no offers");
+assert.equal((p.match(/id="book"/g) || []).length, 1, "one booking section");
+assert.ok(p.includes('data-vi-travel-date-from="2026-12-1'), "the widget searches the weekend's dates");
 console.log("ok   Roanoke and the Blue Ridge this-weekend page");

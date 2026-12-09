@@ -24,6 +24,7 @@ import { ptMdJs, ptRail, ptWkJs } from "./pt-client.js";
 import { bannerNote as _bn, churchLayer } from "./church-edge.js";
 import { cityGuideLayer, tidyGuidePost, NYC_GUIDE } from "./city-guide-edge.js";
 import { bookAhead, baAvail, BA_AVAIL_PATH, baFromDb } from "./bookahead.js";
+import { vfSection, vfTermFromPath } from "./viator-fallback.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
 import { hubFeatured } from "./featured.js";
 import { sharedRows } from "./dbcache.js";
@@ -4163,6 +4164,9 @@ function wkPlus(o) {
   let book = "";
   if (offs.length) book = `<section class="rtt-wk__sec rtt-wk__xp" id="book" aria-labelledby="wk-book"><h2 class="rtt-wk__h2" id="wk-book">Christmas experiences to book in ${CT} this weekend</h2><p class="rtt-wk__p">${offs.length === 1 ? "One experience" : `${offs.length} experiences`} near ${CT} still ${offs.length === 1 ? "has" : "have"} open spots on ${dd}, including ${mdEsc(offs[0].nm)}${offs[0].price ? ` (${mdEsc(offs[0].price)})` : ""}. ${V("book", [`If we were booking one thing in ${CT} this weekend, we'd start here.`, `These are the ${CT} ones we'd book before Friday.`, `Tickets for these go first in ${CT}, so we'd look here early.`, `Book one of these and the rest of a ${CT} weekend plans itself.`])} Spots are checked with the seller every day; the seller's page has the final word.</p><ul class="rtt-wk__xs" role="list">`
     + offs.map((x, i) => card(x, "Book now", i + 1)).join("") + `</ul><p class="rtt-wk__fine">Partner listings. We earn a commission when you book, at no extra cost to you.</p></section>`;
+  // Dec 9 2026 (Matt): no bookable offers this weekend -> Viator's search widget for the city (viator-fallback.js);
+  // only when the offers were read (a failed read is not "no offers")
+  else if (C.stayCity && o.xd && Array.isArray(o.xd.offers)) book = vfSection({ id: "book", place: String(C.stayCity).split(",")[0], term: C.stayCity, from: wkDays[0], to: wEnd, cls: "rtt-wk__sec rtt-wk__xp", hcls: "rtt-wk__h2", pcls: "rtt-wk__p", fcls: "rtt-wk__fine" });
   // 3. watch it live: the city's videos on Christmas Live, as on the events hub, so families know what to expect
   const posts = (xd.live || []).filter((p) => p && p.id && p.event).slice(0, 6);
   for (const p of xd.live || []) if (p && bySlug.has(p.page) && !vids.has(p.page)) vids.set(p.page, p);
@@ -11392,12 +11396,29 @@ async function flagshipBookAhead(resp, path, env) {
   if (!resp || resp.status !== 200 || !EXT_PAGES.has(normPath(path)) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
   let src = null;
   try { src = await baGuideCached(env, normPath(path)); } catch (e) { src = null; }
-  const t = await resp.text(), out = bookAhead(t, normPath(path), refToday(), src);
+  const t = await resp.text(); let out = bookAhead(t, normPath(path), refToday(), src);
+  if (out === t) { try { out = guideViatorFallback(t, normPath(path)); } catch (e) { console.log("viator fallback", e && e.message); } }
   const headers = new Headers(resp.headers);
   if (out !== t) { headers.delete("content-length"); headers.set("x-rtt-book", "1"); }
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(flagshipBookAhead, "flagshipBookAhead");
+// Dec 9 2026 (Matt): a US guide with no "Book ahead" picks gets Viator's search widget for its city in the same slot
+function guideViatorFallback(html, path) {
+  if (html.includes('id="rtt-book"') || html.includes('data-vf="1"') || !/<html[^>]*\blang="en/i.test(html.slice(0, 3000))) return html;
+  const C = WK_CITIES.find((c) => c.guide === path) || WK_CITY[MOVES.from.get(path)] || null;
+  const term = (C && C.stayCity) || vfTermFromPath(path); if (!term) return html;
+  const today = refToday(), to = new Date(Date.parse(today + "T12:00:00Z") + 3 * 864e5).toISOString().slice(0, 10);
+  const sec = vfSection({ id: "rtt-book", place: term.split(",")[0], term, from: today, to, cls: "rtt-vf" });
+  let at = html.indexOf('<section class="rtt-conf');
+  if (at < 0) at = html.indexOf('<aside class="rtt-conf');
+  if (at < 0) { const f = html.indexOf('id="find"'); at = f < 0 ? -1 : html.lastIndexOf("<", f); }
+  if (at < 0) { const f = html.indexOf("rtt-fp__h--free"); at = f < 0 ? -1 : html.lastIndexOf("<h2", f); }
+  if (at < 0) return html;
+  const css = `<style id="rtt-vf-css">section.rtt-vf{margin:22px 0;padding:16px 16px 10px;border:1px solid #ecdcc6;border-radius:18px;background:#fffaf2;font-family:Nunito,-apple-system,"Segoe UI",sans-serif}section.rtt-vf h2{margin:0 0 6px;font:800 21px/1.25 Nunito,sans-serif;color:#2b2622}section.rtt-vf p{margin:0 0 10px;font-size:15.5px;line-height:1.5;color:#4a423b}section.rtt-vf p[data-nosnippet]{font-size:13px;color:#6b6157}</style>`;
+  return html.slice(0, at) + css + sec + " " + html.slice(at);
+}
+__name(guideViatorFallback, "guideViatorFallback");
 // the guide's offers, cached 10 minutes per guide at the edge (null when rally-offers has none for it)
 async function baGuideCached(env, path) {
   if (!env || !env.OFFERS_DB) return null;
@@ -11782,6 +11803,7 @@ export {
   disableScriptHreflang,
   fixSitemapIndex,
   healerFor,
+  guideViatorFallback,
   isSitemapPath,
   looksLikeLlms,
   newPagesSitemap,
