@@ -1,0 +1,117 @@
+{
+ "/texas-events/mid-cities/best-christmas-activities": [
+  {
+   "cls": 0,
+   "big": [],
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/texas-events/mid-cities/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "big": [],
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/texas-events/frisco-mckinney/best-christmas-activities": [
+  {
+   "cls": 0.05,
+   "big": [],
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/texas-events/frisco-mckinney/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "big": [],
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/texas-events/denton-lewisville/best-christmas-activities": [
+  {
+   "cls": 0,
+   "big": [],
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/texas-events/denton-lewisville/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "big": [],
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/texas-events/rockwall-garland/best-christmas-activities": [
+  {
+   "cls": 0.01,
+   "big": [],
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/texas-events/rockwall-garland/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "big": [],
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/texas-events/waxahachie-cedar-hill/best-christmas-activities": [
+  {
+   "cls": 0.25,
+   "big": [
+    "3548:0.24:h rtt-plan"
+   ],
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  },
+  {
+   "cls": 1.24,
+   "big": [
+    "3556:0.59:h rtt-plan",
+    "16954:0.64:rtt-faq-cp"
+   ],
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0.75,
+   "big": [
+    "17060:0.75:rtt-faq-cp"
+   ],
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/texas-events/waxahachie-cedar-hill/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "big": [],
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ]
+}

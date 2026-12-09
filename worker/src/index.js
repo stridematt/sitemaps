@@ -10790,6 +10790,9 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 9 2026: the Texas Waxahachie, Cedar Hill and Ellis County guide shifts while scrolling on phones (CLS 0.25 to 1.24 on
+  // three 390px loads; tools/regions/tx/phone-notes.md). Held from Google until fixed (state-autopilot section 7.7); its weekend page passed.
+  "/texas-events/waxahachie-cedar-hill/best-christmas-activities",
   // Dec 9 2026: the Alabama state guide's 2 new event pages stay held (event pages are never indexed: Google's scaled
   // content policy, Matt); Matt released the guide and its weekend page the same day
   "/christmas-events/victorian-front-porch-christmas-tour-opelika-al", "/christmas-events/holidays-on-the-plaza-tuscaloosa-al",
@@ -11607,6 +11610,7 @@ __name(flagshipIndexable, "flagshipIndexable");
 /* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
    Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
 var FLAGSHIP_HOLD = new Set([]);   // Dec 9 2026: Roanoke and the Blue Ridge, Northern Virginia, Hampton Roads, the Virginia state flagship, North Alabama, Mobile and the Gulf Coast and the Alabama state guide released
+FLAGSHIP_HOLD.add("/texas-events/waxahachie-cedar-hill/best-christmas-activities");   // Dec 9 2026: held with its RTT_NOINDEX line (phone check: shifts while scrolling)
 async function keepFlagshipIndexable(resp, path) {
   if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";
