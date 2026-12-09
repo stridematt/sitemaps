@@ -1688,10 +1688,10 @@ function trMuseumXmasQs(live, main) {
   // the railroad's season line, unless it is a placeholder ("tickets on sale soon"): then the dates on sale now
   // Dec 9 2026 (Minnesota Transportation Museum review): once some listed dates have passed, a season line that names
   // them ("December 5 and 6, 12 and 13 ...") reads wrong; a ride with exact dates then lists the dates still to come
-  const left = (t) => { if (!t.exact || !(t.dates || []).length) return ""; const d = trLocal(t.tz).day, ds = t.dates.filter(Boolean).sort(), up = ds.filter((x) => x >= d);
-    if (!up.length || up.length === ds.length) return ""; const ts = [...new Set((t.times || []).filter(Boolean))].sort();
+  const left = (t) => { if (!t.exact || !(t.dates || []).length) return ""; const d = trLocal(t.tz).day, ds = t.dates.filter(Boolean).sort(), so = t.sold_dates || [], all = ds.filter((x) => x >= d), up = all.filter((x) => !so.includes(x));
+    if (!up.length || all.length === ds.length && up.length === all.length) return ""; const full = all.length - up.length; const ts = [...new Set((t.times || []).filter(Boolean))].sort();
     const dl = up.length <= 6 ? trList(up.map((x) => x === d ? "today" : trDateLong(x))) : `${up.length} more dates through ${trDateLong(up[up.length - 1])}`;
-    return `Still to run in ${Y}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}`; };
+    return `${full ? `Dates with seats left in ${Y}` : `Still to run in ${Y}`}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}${full ? ` (${full === 1 ? "one other date is" : `${full} other dates are`} sold out)` : ""}`; };
   const when = (t) => { const lf = left(t); if (lf) return lf;
     if (t.season && /\d/.test(t.season) && !/\bsoon\b|\bTBA\b|to be announced/i.test(t.season)) return t.season;
     const d = trLocal(t.tz).day, sp = trSpan(t), n = trNextRun(t, d);
