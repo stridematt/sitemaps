@@ -52,7 +52,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Tool | What for | Notes |
 |---|---|---|
 | Cloud workspace shell | the repo, tests, building files | repo at `/home/claude/stridematt/sitemaps` (`gh` works through the REST API only). **The shell cannot fetch rallytakesthetrain.com** (403): check the live site from Chrome or with Firecrawl. fareharbor.com and rally-social are reachable. |
-| Claude in Chrome (Matt's Chrome) | the live site (`fetch()` in the console), Squarespace admin, GA4, FareHarbor partner dashboard, PageSpeed | Squarespace and FareHarbor are signed in as hello@rallytakesthetrain.com; GA4 is under matthewccecil@gmail.com (`authuser=3`), property "Rally Takes The Train" (a411123320 p557888753, `G-XZGK9M350Q`). Tool output shows about 1,000 characters: read long text in slices. |
+| Claude in Chrome (Matt's Chrome) | the live site (`fetch()` in the console), Squarespace admin, GA4, FareHarbor partner dashboard, PageSpeed | Squarespace and FareHarbor are signed in as hello@rallytakesthetrain.com; GA4 is under matthewccecil@gmail.com (`authuser=1` as of Dec 9 2026; the index changes when accounts are added, so try 0 to 4), property "Rally Takes The Train" (a411123320 p557888753, `G-XZGK9M350Q`). Tool output shows about 1,000 characters: read long text in slices. |
 | Supermetrics | Search Console (`GW`, account `sc-domain:rallytakesthetrain.com`, report `STANDARD`) | the trial was ending Dec 8 2026; Search Console in Chrome is the fallback |
 | Firecrawl | research and the rare raw page (`rawHtml`, 1 credit) | budget rules in the `rally-country-builder` skill |
 | Device bridge (Matt's Mac) | the `sa/` country pipeline (`/Users/matt/Downloads/sa`) | used by the country builder skills |
