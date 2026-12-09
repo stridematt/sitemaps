@@ -35,7 +35,8 @@ rep('<p class="amx-trip__fare">2026 fares: $38 ages 13 and up, $33 ages 1 to 12,
 rep('<div class="amx-tbl cm-board"><table>', '<div class="amx-tbl cm-board" tabindex="0" role="region" aria-label="Santa Train departures, 2026"><table>')
 rep('.cm-slot--ran{background:#f8f4ee;color:#9a8f85;', '.cm-slot--ran{background:#f8f4ee;color:#5f554f;')
 # axe and target size on the served page (Dec 8 QA): the post's own breadcrumb, the inline alert button, the line sketch
-rep('.cm-slot--ran{background:#f8f4ee;color:#5f554f;', '.rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}.rtt-post.rtt-post.amx-page .amx-dos button.amx-link{min-height:24px}.rtt-post.rtt-post.amx-page .cm-slot--ran{background:#f8f4ee;color:#5f554f;')
+# (the breadcrumb sits in the outer post div, which has no amx-page class)
+rep('.rtt-post.rtt-post.amx-page .cm-slot--ran{background:#f8f4ee;color:#5f554f;', '.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}.rtt-post.rtt-post.amx-page .amx-dos button.amx-link{min-height:24px}.rtt-post.rtt-post.amx-page .cm-slot--ran{background:#f8f4ee;color:#5f554f;')
 rep('<figure class="amx-prof cm-line" aria-labelledby="cm-line-c">', '<figure class="amx-prof cm-line" aria-labelledby="cm-line-c" tabindex="0">')
 # nearest Christmas trains with seats, each named and linked to its ride page (9b; Hesston checked in FareHarbor Dec 8)
 rep('<li><b>Another Santa train this month.</b> Several other Michigan Santa trains, including Owosso, Coldwater and Clinton, were also sold out or nearly so in early December. Every option still running is in <a href="/blog/christmas-train-ride-michigan">our Michigan Christmas train guide</a>',
