@@ -56,6 +56,8 @@ t("polish: unrelated Previous/Next, read time, duplicate links box and card eyeb
   assert.ok(o.includes('id="rtt-amxp-css"') && o.includes('id="rtt-amxp-js"') && o.includes(".rtt-rv{opacity:1!important"), "styles, script, no scroll fade");
   assert.ok(o.includes("Updated <time>December 8</time>"), "the rest of the header stays");
   assert.ok(o.includes(`id="rtt-mfad-js"`) && o.includes(`data-ad-slot="'+SLOT+'"`) && o.includes(`SLOT="8923300643"`), "an ad for each section the reader opens");
+  const kb = museumPolish('<html><head></head><body><div class="amx-tbl" tabindex="0" role="region" aria-label="Fares"><table><thead><tr><th>Car</th><th>Adult</th></tr></thead><tbody><tr><th>Coach</th><td>$5</td></tr></tbody></table></div></body></html>');
+  assert.ok(kb.includes('<div class="amx-tbl amx-tbl--stack" tabindex="0" role="region" aria-label="Fares">') && kb.includes('data-label="Adult"'), "a fare table with keyboard attributes still stacks");
   assert.ok(o.includes(`id="rtt-amxt-js"`) && o.includes("museum_partner_click"), "partner sections measured");
 });
 t("schema: one graph, Events sell tickets with prices and place, no off-topic or dangling nodes", () => {

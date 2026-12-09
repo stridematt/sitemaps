@@ -337,7 +337,8 @@ Arkansas & Missouri (Dec 9) was done with exactly these steps; its post builder 
    - Voice scan: no em or en dashes, no exclamation marks outside the kids section, no "magical".
 10. **Publish date to today** (Matt, Dec 9): with the post body, set the BlogPosting's `datePublished` and
     `dateModified` in the post's JSON-LD to the moment of publishing (`2026-12-09T09:15:00-08:00`, Pacific time) and the
-    post's `publishOn` in Squarespace to the same moment (the text-post JSON's `publishOn`, milliseconds). Done for
+    post's `publishOn` in Squarespace to the same moment (the text-post JSON's `publishOn`, milliseconds). Never a moment
+    in the future: Squarespace then schedules the post instead of publishing it. Done for
     Colebrookdale, Arkansas & Missouri and Arcade & Attica on Dec 8 at 23:31 Pacific.
 11. **Publish the post**: commit the old and new bodies to the branch (`tools/museum-posts/<slug>.prev.html` and
     `.html`), push, and in the Squarespace tab fetch both from `raw.githubusercontent.com/stridematt/sitemaps/<full commit
@@ -408,7 +409,10 @@ it needs a way to get on next year, a train with seats this year, and the rest o
 The A&A's own times table used light gray for "no train" and the struck-out sold times (2.6 and 3.9 to 1), its
 breadcrumb's current page was 3.9 to 1, and the table scrolled sideways on phones without being reachable by keyboard.
 Run the axe script on every page, not only the model: fix colors in the post's own CSS to the mute ink `#5f554f`, and
-give any table that scrolls `tabindex="0" role="region" aria-label="..."`.
+give any table or sketch that scrolls sideways `tabindex="0" role="region" aria-label="..."` (a plain fare table,
+`<div class="amx-tbl">`, may carry them too: the Worker still stacks it into cards on phones). Scope the breadcrumb fix
+as `.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}`: the breadcrumb sits outside the
+`.amx-page` wrapper, so a rule that names `.amx-page` never applies.
 
 ## 9. Mistakes made, so they are not made again
 

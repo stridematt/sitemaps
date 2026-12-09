@@ -204,11 +204,12 @@ function museumPolish(html) {
   out = out.replace(/<div class="rtt-route-more"[\s\S]*?<\/ul>\s*<\/div>/, "");
   out = out.replace(/<p class="rtt-mx__k">[\s\S]*?<\/p>/, "");
   out = out.replace(/(<a class="rtt-mp-cb"[^>]*?) aria-label="[^"]*"([^>]*>[\s\S]*?<span>[^<]*<\/span>)/, '$1$2<span class="rtt-sr"> (PDF, no email needed)</span>');
-  out = out.replace(/<div class="amx-tbl">([\s\S]*?)<\/div>/g, (m, inner) => {
+  // Dec 9 2026: a fare table may carry attributes (tabindex, role, aria-label for keyboard access); it still stacks
+  out = out.replace(/<div class="amx-tbl"((?:\s+[a-z-]+(?:="[^"]*")?)*)>([\s\S]*?)<\/div>/g, (m, attrs, inner) => {
     const heads = [...((inner.match(/<thead>([\s\S]*?)<\/thead>/) || [])[1] || "").matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((x) => x[1].replace(/<[^>]+>/g, "").replace(/"/g, "&quot;"));
     if (!heads.length) return m;
     const body = inner.replace(/<tr>([\s\S]*?)<\/tr>/g, (r, cells) => { let i = 0; return "<tr>" + cells.replace(/<(td|th)(\s[^>]*)?>/g, (c, tag, at) => { const lab = heads[i++] || ""; return `<${tag}${at || ""}${lab && tag === "td" ? ` data-label="${lab}"` : ""}>`; }) + "</tr>"; });
-    return `<div class="amx-tbl amx-tbl--stack">${body}</div>`;
+    return `<div class="amx-tbl amx-tbl--stack"${attrs || ""}>${body}</div>`;
   });
   return out.replace("</head>", () => POLISH_CSS + "</head>").replace(/<\/body>(?![\s\S]*<\/body>)/, () => POLISH_JS + FOLD_AD_JS + TRACK_JS + "</body>");
 }

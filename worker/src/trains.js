@@ -1625,11 +1625,17 @@ function trMuseumXmas(html, path, T) {
   // the opener: the researched lead, then when each train runs, then where to book
   const dates = live.length === 1 ? `It runs ${when(main)}.` : `${live.map((t) => `${nm(t)}${town(t) && !/ from /.test(nm(t)) && live.some((x) => town(x) !== town(t)) ? ` from ${town(t)}` : ""}: ${when(t)}`).join("; ")}.`;
   const nBk = live.filter((t) => trBk(t)).length;
-  const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly through Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? ` Every ${Y} train is sold out; get an email when ${Number(Y) + 1} tickets go on sale.` : "";
+  const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly through Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? (live.length === 1
+    // Dec 9 2026: name the sold-out train; the railroad may sell other things this season (Bardstown's Santa Streamliner)
+    ? ` It is sold out for ${Y}; get an email when ${Number(Y) + 1} tickets go on sale.`
+    : ` Every ${Y} Christmas train listed here is sold out; get an email when ${Number(Y) + 1} tickets go on sale.`) : "";
   // a page with a hook (its history) opens with it; the trains and booking follow in one line
   // a sold-out train has no "next train" to offer (Arcade & Attica, Dec 9 2026)
   const soldT = (t) => t.sold_out || trCmpState(t, trLocal(t.tz).day)[2] === "sold";
-  const runs = (t) => { const w = when(t), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? (soldT(t) ? m[1] : `${m[1]} (next train ${m[2]})`) : w}`; };
+  // Dec 9 2026: a season that began before today reads "runs through Dec 23", not a start date taken from the trains
+  // left in the data (Lebanon's began Nov 20 and read "Dec 4 to Dec 23")
+  const thru = (t, w) => { const ds = (t.dates || []).filter(Boolean).sort(), first = t.start || ds[0], last = t.end || ds[ds.length - 1]; return first && last && first < day && last >= day ? w.replace(/^[A-Z][a-z]{2} \d{1,2} to /, "through ") : w; };
+  const runs = (t) => { const w = thru(t, when(t)), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? (soldT(t) ? m[1] : `${m[1]} (next train ${m[2]})`) : w}`; };
   const rl = live.map(runs), rj = rl.length <= 2 ? rl.join(" and ") : `${rl.slice(0, -1).join(", ")}, and ${rl[rl.length - 1]}`;
   const opener = M.hook ? `${M.hook} This Christmas, ${rj}.${book}` : `${M.lead} ${dates}${book}`;
   // with a hook, each train's name links to its ride page: Christmas readers go on to the page that books it, and the
@@ -1667,7 +1673,10 @@ function trMuseumXmas(html, path, T) {
 // Search Console (tickets, prices, schedule, the train by name). The 20 stay as they are, in the page and in FAQPage.
 function trMuseumXmasQs(live, main) {
   // the train's own name without "at the Danbury Railway Museum" (the question adds the railroad once)
-  const Y = TR_YEAR, nm0 = (t) => { const a = trShortName(t).replace(/^Magical /, ""), b = a.replace(/\s+(?:at|on|from) (?:the )?[A-Z].*$/, "").trim(); return b.length > 3 ? b : a; };
+  // Dec 9 2026: only the railroad's own name is cut ("Christmas at the Station" stays whole at Heart of Dixie)
+  const esc = (x) => String(x || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const Y = TR_YEAR, nm0 = (t) => { const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
+    const b = r ? a.replace(new RegExp(`\\s+(?:at|on|from) (?:the )?${esc(r)}.*$`, "i"), "").trim() : a; return b.length > 3 ? b : a; };
   const town = (t) => String(t.town || "").split(" to ")[0];
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
   const the = (t) => /^the /i.test(nm(t)) ? nm(t) : `the ${nm(t)}`;
@@ -2349,6 +2358,38 @@ var MUSEUM_HERO = {
       { key: "aa-cars", w: 1255, h: 956, src: "https://cdn.filestackcontent.com/tdaocsSfRy2418Szobrn", alt: "Snow falling at night on the Arcade yard, with Christmas lights on the station and a lit coach on the track", cap: "The yard on a December night" },
     ],
   },
+  // Dec 9 2026 (museum agent 2): the Calera & Shelby locomotive in Christmas lights at dusk, from the North Pole Express
+  // FareHarbor listing; the 21:9 crop at 50% 58% keeps the whole engine and the lit coaches. Santa aboard, the 1910
+  // Frisco coach and the fall woods follow
+  "/museums/heart-of-dixie-railroad-museum-calera-alabama": {
+    variant: "band",
+    credit: { name: "Heart of Dixie Railroad Museum", url: "https://www.hodrrm.org/" },
+    photos: [
+      { key: "hod-npe-night", w: 1900, h: 1080, src: "https://cdn.filestackcontent.com/gY2zZZK9RrO4ImGIlhP8",
+        alt: "The black Calera and Shelby locomotive strung with Christmas lights and a wreath, pulling lit coaches past snow at dusk", cap: "The North Pole Express leaving Calera at dusk" },
+    ],
+    more: [
+      { key: "hod-npe-santa", w: 2559, h: 1347, src: "https://cdn.filestackcontent.com/NrQZANEST3WAXFxozR2U", alt: "Santa and Mrs. Claus greeting a boy in striped Christmas pajamas inside a decorated coach while an elf claps", cap: "Santa and Mrs. Claus aboard the North Pole Express" },
+      { key: "hod-frisco-1062", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/a3c62OkETJyZxbvYgzTo", alt: "The yellow number 1062 on the black end door of a vintage coach, with riders seated down the aisle behind it", cap: "Frisco coach No. 1062, built in 1910" },
+      { key: "hod-foliage", w: 2001, h: 1137, src: "https://cdn.filestackcontent.com/FkLrivmDT2OrUpPuB4ng", alt: "A black Calera and Shelby diesel locomotive with yellow stripes pulling red coaches over a low trestle through autumn woods", cap: "The Calera & Shelby in the fall woods" },
+    ],
+  },
+  "/museums/saratoga-corinth-and-hudson-railway-new-york": {
+    variant: "band",
+    credit: { name: "Saratoga Corinth & Hudson Railway", url: "https://corinthtrain.com/" },
+    // Dec 9 2026 (Matt: the first photo on these pages is a Christmas train photo): the lit observation car in the snow
+    // with Santa on the back platform, from the Candy Cane Express FareHarbor listing (item 406203); the 21:9 crop at
+    // 50% 58% keeps the whole car. The snowy Alco and two Candy Cane photos from the same listing follow
+    photos: [
+      { key: "sch-ccx", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/resize=width:2048/rotate=deg:exif/YzHgNinBTdulfgri5YGW",
+        alt: "The railway's dark green observation car trimmed with Christmas lights and candy cane garland, standing in falling snow with Santa on the rear platform", cap: "The Candy Cane Express in the snow at Corinth" },
+    ],
+    more: [
+      { key: "sch-alco", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/resize=width:2048/rotate=deg:exif/3Mqh6cJuQWm5lvNiucoC", alt: "A green and yellow striped Alco switcher leading a passenger train through deep snow in the woods near Corinth", cap: "An Alco on the snowy line south of Corinth" },
+      { key: "sch-santa", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/resize=width:2048/rotate=deg:exif/YBlSkZxDTuNyvJcBOx0u", alt: "Santa leaning over a First Class table to talk with two small boys holding cookies and cocoa on the Candy Cane Express", cap: "Santa at a First Class table" },
+      { key: "sch-open", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/resize=width:2048/rotate=deg:exif/v7dMPz4bQQuGETXaaKcS", alt: "The conductor in his cap giving a thumbs up beside Santa on the snowy open air car", cap: "The conductor and Santa on the open air car" },
+    ],
+  },
   "/museums/arkansas-and-missouri-railroad-springdale": {
     variant: "band",
     credit: { name: "Arkansas & Missouri Railroad", url: "https://www.amrailroad.com/" },
@@ -2364,6 +2405,24 @@ var MUSEUM_HERO = {
       { key: "am-trestle", w: 1600, h: 1148, src: "https://www.amrailroad.com/images/com_droppics/13/full/am-france70-copy.jpg", alt: "The A&M passenger train crossing a low steel trestle over a still river", cap: "A river trestle" },
       { key: "am-dome", w: 768, h: 512, src: "https://www.amrailroad.com/images/fleet/Silver-Feather-Premium-Dome-Railroad-Car.jpg", alt: "Passengers at tables under the glass roof of the Silver Feather dome car", cap: "The Silver Feather dome" },
       { key: "am-coach", w: 792, h: 615, src: "https://www.amrailroad.com/images/106_1_optimized_1000.png", alt: "Red velvet seats in vintage coach 106 Mountain View", cap: "Coach 106 Mountain View" },
+    ],
+  },
+  // Dec 9 2026 (museum agent 1): Santa on board the Santa Train with a young rider, from the railroad's FareHarbor
+  // listing (the 21:9 band at 50% 58% keeps Santa, the girl and the coach seats); Santa on the caboose is in the post
+  "/museums/coopersville-and-marne-railway-michigan": {
+    variant: "band",
+    credit: { name: "Friends of the Coopersville & Marne Railway", url: "https://mitrain.net/" },
+    photos: [
+      { key: "cm-santa-aboard", w: 2560, h: 1153, src: "https://cdn.filestackcontent.com/NH5R6aHXRdeYRayE8MlV",
+        alt: "Santa in a vintage coach seat on the Coopersville & Marne Santa Train holding a small girl in a pink coat while parents and children watch", cap: "Santa aboard the Santa Train" },
+    ],
+    more: [
+      { key: "cm-flagging", w: 4000, h: 1848, src: "https://mitrain.net/wp-content/uploads/sites/5279/2026/03/Flagging-Eastmanville.jpg",
+        alt: "A black switcher locomotive stopped at a downtown Coopersville street crossing while a crew member holds an orange flag", cap: "Flagging a downtown Coopersville crossing" },
+      { key: "cm-coaches", w: 4000, h: 1800, src: "https://mitrain.net/wp-content/uploads/sites/5279/2024/06/20240603_155505.jpg",
+        alt: "Green vintage passenger coaches beside the long Danforth Street boarding platform", cap: "The coaches at the Danforth Street platform" },
+      { key: "cm-caboose", w: 2560, h: 1183, src: "https://mitrain.net/wp-content/uploads/sites/5279/2024/04/Caboose-leaving-scaled.jpg",
+        alt: "The red caboose at the end of a Coopersville & Marne train heading away between summer trees", cap: "The red caboose on the way to Marne" },
     ],
   },
   // Dec 8 2026: the band header for the museum pages rebuilt in the A&M design that day. One wide photo from each
@@ -2454,6 +2513,39 @@ var MUSEUM_HERO = {
       { key: "kyrail-2", w: 1798, h: 946, src: "https://cdn.filestackcontent.com/TKPOS4ZlSvike1ZZYCy7", alt: "Black L&N diesel No. 41 rolling through farm fields near New Haven, Kentucky", cap: "Black L&N diesel No. 41 rolling through farm fields near New Haven, Kentucky" },
       { key: "kyrail-3", w: 1727, h: 908, src: "https://cdn.filestackcontent.com/7tRXpBXRGC1FBKD447z9", alt: "A conductor punches a little girl's ticket aboard the North Pole Express while her mother holds her", cap: "A conductor punches a little girl's ticket aboard the North Pole Express while her mother holds her" },
       { key: "kyrail-4", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/sFsyx0PYTSTKWnf92riw", alt: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum", cap: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum" },
+    ],
+  },
+  "/museums/lebanon-mason-monroe-railroad-ohio": {
+    variant: "band",
+    credit: { name: "LM&M Railroad", url: "https://lebanonrr.com/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): families boarding the North Pole Express at Lebanon Station at
+    // night, the old crossing tower and its tree strung with lights (from the railroad's own North Pole Express page)
+    photos: [
+      { key: "lmm-npe-station", w: 2048, h: 1252, src: "https://lebanonrr.com/wp-content/uploads/sites/6132/2022/12/download-1.jpg", alt: "Families boarding the red Lackawanna coaches at Lebanon Station on a North Pole Express night, the old crossing tower and the tree beside it strung with lights", cap: "Boarding the North Pole Express at Lebanon Station" },
+    ],
+    more: [
+      { key: "lmm-dusk-station", w: 1126, h: 750, src: "https://cdn.filestackcontent.com/tfWJRgbDTbux45p9tnHu", alt: "Coach 103 and the Lebanon Station depot at dusk in December, a wreath on the crossing tower and snow on the ground", cap: "Lebanon Station at dusk in December" },
+      { key: "lmm-901-fall", w: 2048, h: 1222, src: "https://cdn.filestackcontent.com/oEPrIHJSyauRcajrAOQw", alt: "Nickel Plate diesel 901 leading the LM&M train past a curving country road on a sunny fall day", cap: "GP30 901 on the line to Hageman Junction" },
+      { key: "lmm-deluxe", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/CEE52v30TKShyCfN0KGz", alt: "Riders in tall cushioned seats inside a vintage long distance coach, green fields in the windows", cap: "Inside a Deluxe coach" },
+    ],
+  },
+  // Dec 9 2026 (museum agent 1): Santa waving from one of R. J. Corman's 50th anniversary locomotives at the Bardstown
+  // depot, from the railroad's Santa Streamliner FareHarbor listing (the 21:9 band at 50% 58% keeps Santa head to
+  // boots and the R. J. Corman name); Santa with a cookie at a dining table is already in the post's Christmas section
+  "/museums/my-old-kentucky-dinner-train-bardstown": {
+    variant: "band",
+    credit: { name: "My Old Kentucky Dinner Train", url: "https://www.kydinnertrain.com/" },
+    photos: [
+      { key: "kydt-santa-engine", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/eF73zJxjQe26UPFyTKkg",
+        alt: "Santa waving from the walkway of a red and silver R. J. Corman 50th anniversary diesel locomotive at the Bardstown depot", cap: "Santa on an R. J. Corman locomotive in Bardstown" },
+    ],
+    more: [
+      { key: "kydt-santa-aisle", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/00WqlGkUSfGXw9YayACo",
+        alt: "Santa with his arms spread wide in the aisle of a 1940s dining car, tables set with black cloths and red napkins", cap: "Santa in a dining car aisle" },
+      { key: "kydt-cocoa", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/Jw0fXdJBRwCjRpu5qGkb",
+        alt: "Santa sipping hot chocolate beside a laughing boy in a blue robe at a dining car table", cap: "Hot chocolate with Santa on the Santa Streamliner" },
+      { key: "kydt-diner", w: 1434, h: 956, src: "https://cdn.filestackcontent.com/cN0MbgAQQzidMpadfmLs",
+        alt: "Aisle of a vintage 1940s dining car with dark wood paneling, brass lamps, red curtains and tables of four set with linens and glassware", cap: "A dining car set for supper" },
     ],
   },
   "/museums/minnesota-transportation-museum-st-paul": {

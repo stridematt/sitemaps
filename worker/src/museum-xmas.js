@@ -126,10 +126,28 @@ export const MUSEUM_XMAS = {
     why: "'cooperstown and charlotte valley railroad' is the only query so far." },
   "/museums/coopersville-and-marne-railway-michigan": {
     rides: ["mi-coopersville"],
-    titles: ["Coopersville Christmas Train {year}: Santa Train Tickets", "Coopersville & Marne Railway Santa Train {year}"],
-    h1: "Coopersville & Marne Railway: Santa Train ({year})",
+    // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page
+    // owns the town's train ride and the railroad's name ('coopersville train' 400 impressions at position 8.2, 0.75%
+    // CTR; 'coopersville train ride' 258 at 6.8, 0%; 'coopersville train schedule and prices' 102 at 6.0, 0%), every
+    // one far under its CTR line, while the Christmas searches already go to the ride page and the Christmas event page
+    // ('coopersville santa train 2026' at 1.3 on the ride page and 4.5 on the event page; 'santa train coopersville'
+    // 426 at 5.6 on the event page). The old title ("Coopersville Christmas Train...: Santa Train Tickets") reached
+    // into those; the new one leads with the searcher's words for the ride, schedule and prices. The Santa Train is
+    // sold out for 2026 (all 12 departures left, FareHarbor, Dec 8), so the title and H1 do not name it.
+    titles: ["Coopersville Train Ride {year}: Schedule, Prices and Tickets", "Coopersville & Marne Railway Tickets {year}: Train Schedule"],
+    h1: "Coopersville & Marne Railway Tickets and Schedule: Christmas, Pumpkin and Theme Train Rides ({year})",
+    desc: "Coopersville train ride schedule and prices for {year}: every Christmas, fall and theme train to Marne, with dates, seat classes, live prices and history.",
     lead: "Coopersville & Marne's Santa Train, west of Grand Rapids: Santa on board with a gift for every child, and elves in every car.",
-    why: "1,019 impressions: 'coopersville train' (344) and 'coopersville train ride' (190) lead; 'coopersville christmas train' (37) and 'christmas train coopersville' (20) are the Christmas queries." },
+    // facts: mitrain.net About Us history (track laid through Coopersville and Marne in summer 1858 by the Detroit and
+    // Milwaukee; Central Michigan planned to abandon Coopersville to Marne in 1989; company incorporated July 13, 1989;
+    // all-volunteer crews; coaches over 100 years old); Michigan Department of Transportation, "Michigan's Railroad
+    // History" (July 4, 1858 first regularly scheduled passenger train into Grand Rapids; 1989 Coopersville and Marne
+    // Railway bought the line from Central Michigan; July 4, 1990 its first revenue passenger run); Grand Rapids
+    // Historical Commission, "Taking the Train" (the Detroit, Grand Haven and Milwaukee gave Grand Rapids its first rails
+    // in 1858 and its only rails until 1869; Detroit to Grand Haven, then a steamboat across Lake Michigan to Milwaukee)
+    histLine: "The first railroad into Grand Rapids, and the volunteers who saved six miles of it in 1989",
+    hook: "Grand Rapids got its first railroad on this line. The Detroit and Milwaukee laid its track through Coopersville and Marne in the summer of 1858, and on July 4 of that year the first scheduled passenger train reached the city; for eleven years it was the only railroad there, running on to Grand Haven, where a steamboat crossed Lake Michigan to Milwaukee. In 1989 a later owner planned to abandon the six miles from Coopersville to Marne, so local railroaders formed a company and bought them, and on July 4, 1990, 132 years to the day after that first train, they carried their first paying passengers. Volunteers still crew every train, and today your family rides coaches more than a century old over the line laid in 1858.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 15 clicks, 1,799 impressions, position 8.4, 0.83% CTR). Museum page queries with 20+ impressions, all under their CTR line: 'coopersville train' (400, position 8.2, 0.75% vs 3%), 'coopersville train ride' (258, 6.8, 0% vs 5%), 'coopersville train schedule and prices' (102, 6.0, 0% vs 5%), 'coopersville christmas train' (79, 9.5, 0%; a ride page search), 'marne train' (51, 6.9, 0%), 'coopersville & marne railway tickets' (49, 7.0, 4.1% vs 5%), 'coopersville & marne railway' (43, 8.4, 0%), '311 danforth street, coopersville' (29, 7.5, 0%), 'mitrain mi' (29, 7.1, 0%), 'christmas train coopersville' (26, 10.1, 0%), 'coopersville and marne railway' (25, 14.5, 0%), 'coopersville marne train' (25, 7.6, 0%), 'marne christmas train' (24, 8.9, 0%), 'train in coopersville' (21, 7.4, 4.8%), 'coopersville train ride schedule' (20, 7.1, 0%), 'santa train coopersville' (20, 11.2, 0%). The ride page and the event page own the Santa searches. Recheck 'coopersville train ride' and 'coopersville train schedule and prices' 28 days after this ships." },
   "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado": {
     rides: ["co-antonito"],
     titles: ["Cumbres & Toltec Santa Train {year}: Antonito Holiday Express", "Cumbres & Toltec Holiday Express {year}"],
@@ -174,10 +192,28 @@ export const MUSEUM_XMAS = {
     why: "'hobo railroad tickets' (59), 'hobo railroad reviews' (55) and 'hobo railroad lincoln nh' lead: people still search the old name." },
   "/museums/heart-of-dixie-railroad-museum-calera-alabama": {
     rides: ["al-calera-day", "al-calera-npe"],
-    titles: ["Heart of Dixie Railroad Museum {year}: Christmas Train", "Calera Christmas Train {year}: Heart of Dixie Railroad"],
-    h1: "Heart of Dixie Railroad Museum: Christmas Trains in Calera ({year})",
-    lead: "Christmas at the Heart of Dixie Railroad Museum in Calera: Christmas at the Station by day, with a steam run down Candy Cane Lane and Santa at the depot.",
-    why: "562 impressions: 'heart of dixie railroad museum' (141) and 'calera train ride' (94) lead; 'heart of dixie north pole express' is the Christmas query." },
+    // Dec 9 2026 (museum agent 2, to the Colebrookdale standard). Search Console, 90 days to Dec 8: this page owns the
+    // museum's name and the town's everyday train ride, and every one of those queries sits far under its CTR line:
+    // 'heart of dixie railroad museum' 601 impressions at 4.8 with 0.33% CTR (line 7%), 'calera train ride' 229 at 5.3
+    // with 0.44% (7%), 'heart of dixie railroad' 107 at 4.1 with 0% (8%), 'heart of dixie railroad museum tickets' 105 at
+    // 8.2 with 0.95% (3%), 'dixie railroad museum' 87 at 5.5 with 0% (7%), 'calera railroad museum' 74 at 5.2 with 0%,
+    // 'calera al train ride' 63 at 4.6 with 0% (8%), 'calera train museum' 56 at 5.5 with 0%, 'calera train' 49 at 4.7
+    // with 0%. The old title ("Heart of Dixie Railroad Museum 2026: Christmas Train") promised a train that is now sold
+    // out and none of the town searches; the new one keeps the museum's exact name, the year and "Calera Train
+    // Tickets". The North Pole Express ride page owns 'polar express calera al' and 'north pole express calera al' (it
+    // gets the clicks: 22 of 635 in 28 days, against 7 of 1,425 here), so no train name goes in the title,
+    // H1 or description; the opener and the Christmas cards link each train to its ride page instead.
+    titles: ["Heart of Dixie Railroad Museum {year}: Calera Train Tickets", "Heart of Dixie Railroad Museum: Calera Train Ride Tickets"],
+    h1: "Heart of Dixie Railroad Museum Tickets and Schedule: Calera & Shelby, Christmas and Pumpkin Trains ({year})",
+    desc: "Heart of Dixie Railroad Museum tickets and schedule for {year}: every Calera train ride, Christmas and pumpkin train, with dates, cars, live prices and history.",
+    lead: "Christmas at the Heart of Dixie Railroad Museum in Calera: the North Pole Express by night, and Christmas at the Station by day with a steam run down Candy Cane Lane.",
+    // facts: hodrrm.org Our History (November 1962, The General's L&N tour, thirty members at the Transportation
+    // Building, the Frisco team track at $7.50 a month, 10 miles of Alabama Mineral Railroad roadbed with one mile of
+    // track left, five more laid to Springs Junction); Encyclopedia of Alabama, "Heart of Dixie Railroad Museum" and
+    // "Shelby Iron Works Park" (armor plate for Confederate ironclads, wrecked by Wilson's Raid on March 31, 1865)
+    histLine: "The Civil War engine that brought Birmingham's rail fans together in 1962, and the mineral line they rebuilt",
+    hook: "In November 1962 the L&N toured The General, the Civil War locomotive it had restored to run again, through Birmingham, and the visit brought the city's rail fans together. Thirty of them met that month to start the Heart of Dixie Railroad Club, and they rented their first yard from the Frisco for $7.50 a month. Driven from downtown by fires and vandals, the club bought ten miles of the old L&N Alabama Mineral line out of Calera, built in 1891 and headed for the Shelby Iron Works, which had rolled armor plate for Confederate ironclads. One mile of track was left. Volunteers have laid five more, and today your family rides vintage coaches over the rails they put back, at what is now Alabama's official railroad museum.",
+    why: "Dec 9 2026, Search Console 90 days (CTR line in brackets): 'heart of dixie railroad museum' 601 impressions, position 4.8, CTR 0.33% [7%]; 'calera train ride' 229, 5.3, 0.44% [7%]; 'heart of dixie railroad' 107, 4.1, 0% [8%]; 'heart of dixie railroad museum tickets' 105, 8.2, 0.95% [3%]; 'dixie railroad museum' 87, 5.5, 0% [7%]; 'calera railroad museum' 74, 5.2, 0% [7%]; 'calera al train ride' 63, 4.6, 0% [8%]; 'calera train museum' 56, 5.5, 0% [7%]; 'calera train' 49, 4.7, 0% [7%]; 'heart of dixie train ride' 30, 6.2, 0% [5%]; 'hodrrm' 30, 5.2, 0% [7%]; 'dixie railroad' 24, 3.0, 0% [11%]. Every one is under its line. 28 days: page 7 clicks from 1,425 impressions (0.49%, position 9.9). Christmas train searches ('polar express calera al' 68 at 1.6, 'north pole express calera al' 62 at 4.0, 0 clicks here) belong to the North Pole Express ride page (22 clicks from 635 in 28 days). Recheck these lines 28 days after the title ships." },
   "/museums/hesston-steam-museum-la-porte-indiana": {
     rides: ["in-hesston"],
     titles: ["Hesston Steam Museum Tickets {year}: Candy Cane Express", "Hesston Steam Museum {year}: Candy Cane Express"],
@@ -204,10 +240,26 @@ export const MUSEUM_XMAS = {
     why: "'leadville train tickets' (51) and 'leadville railroad tickets' (41) lead." },
   "/museums/lebanon-mason-monroe-railroad-ohio": {
     rides: ["oh-lebanon"],
-    titles: ["North Pole Express Lebanon Ohio {year}: LM&M Railroad", "Lebanon Ohio Christmas Train {year}: North Pole Express"],
-    h1: "Lebanon Mason Monroe Railroad: North Pole Express ({year})",
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard). Search Console, 90 days: the North Pole Express
+    // ride page owns the Christmas searches ('north pole express lebanon ohio' 307 impressions at 7.9 there against 124
+    // at 13.8 here; 'lebanon polar express' 188 at 5.8; 'lebanon christmas train' 155 at 7.8), so the old title, which
+    // led with the train's name, only competed with it. This page's own searches are the town's train ride and the
+    // railroad ('lebanon train ride' 95 at 8.1, 'lebanon train' 72 at 9.3, 'lebanon train ride schedule' 27 at 7.3,
+    // 'lebanon mason monroe railroad tickets' 21 at 9.5), all under their CTR line, so the title leads with "Lebanon
+    // Train Ride" and the railroad, and the opener links the North Pole Express to its ride page.
+    titles: ["Lebanon Train Ride {year}: LM&M Railroad Tickets and Schedule", "Lebanon Mason Monroe Railroad {year}: Tickets and Schedule"],
+    h1: "Lebanon Mason Monroe Railroad Tickets and Schedule: Christmas, Pumpkin and Character Train Rides ({year})",
+    desc: "Lebanon train rides on the LM&M Railroad in {year}: every Christmas, pumpkin and character train from downtown Lebanon, Ohio, with dates, seats and live prices.",
     lead: "The North Pole Express: a 75-minute Christmas train from downtown Lebanon, Ohio, with Santa and his elves aboard and a souvenir bell for every child.",
-    why: "'north pole express lebanon ohio' (87), 'the north pole express lebanon ohio' (33) and 'christmas train lebanon ohio' (22) lead." },
+    // facts: lebanonrr.com History (1845 Little Miami bypass for the 0.63% grade; much of the Miami Valley Railway's
+    // money from Lebanon's citizens; first train 1881; three commuter trains every morning to Court Street; the one-day
+    // change to standard gauge in 1894; Conrail 1976 and the city's purchase of six miles; coaches 101 to 104 built in
+    // 1930 for the Delaware, Lackawanna and Western as electric cars); Norwood Historical Society, "Transportation"
+    // (the whole C., L. & N. switched to standard gauge on September 16, 1894); National Park Service, Thomas Edison
+    // NHP photo archive (Edison driving the first electric train on the Lackawanna, Hoboken, September 3, 1930)
+    histLine: "The town that paid for its own railroad twice, and the 1930 Lackawanna coaches you ride today",
+    hook: "In 1845 the railroad from Cincinnati swung around Lebanon, because the climb into town was too steep for the engines of the day. So the town paid for its own: Lebanon's citizens raised much of the money for a narrow gauge line that arrived in 1881 and ran three commuter trains to Cincinnati every morning, and on September 16, 1894 its whole length was moved to standard gauge in a single day. When Conrail took over the region's railroads in 1976 and this line faced abandonment, the city bought six miles of it. Today your family rides those rails in 1930 Lackawanna coaches, built for the electric commuter line whose first train Thomas Edison drove himself.",
+    why: "Dec 9 2026, Search Console 90 days, this page: 'north pole express lebanon ohio' (124 impressions, position 13.8, 0% CTR; the ride page has it at 7.9), 'lebanon train ride' (95, 8.1, 1.05% against a 3% line), 'lebanon train' (72, 9.3, 0% against 3%), 'the north pole express lebanon ohio' (33, 9.9, 0%), 'lebanon mason monroe railroad' (30, 37.3), 'christmas train lebanon ohio' (27, 16.7), 'lebanon train ride schedule' (27, 7.3, 0% against 5%), 'polar express lebanon ohio' (22, 14.4, 4.5%, over its 1.5% line), 'lm&m railroad' (22, 38.6), 'lebanon mason monroe railroad tickets' (21, 9.5, 0% against 3%), 'lebanon ohio christmas train' (20, 15.3, 0%). Last 28 days: this page 15 clicks from 1,752 impressions at 15.9; the North Pole Express page 46 from 3,302 at 7.3. Before: title 'North Pole Express Lebanon Ohio 2026: LM&M Railroad'. Recheck 'lebanon train ride', 'lebanon train' and the tickets search on January 6, 2027." },
   "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania": {
     rides: ["pa-muddycreekforks"],
     titles: ["Ma & Pa Railroad {year}: Christmas City Express", "Muddy Creek Forks Christmas Train {year}"],
@@ -222,10 +274,28 @@ export const MUSEUM_XMAS = {
     why: "'minnesota transportation museum' (142) and 'jackson street roundhouse' (52) lead." },
   "/museums/my-old-kentucky-dinner-train-bardstown": {
     rides: ["ky-bardstown"],
-    titles: ["Bardstown Dinner Train {year}: North Pole Express", "My Old Kentucky Dinner Train {year}: North Pole Express"],
-    h1: "My Old Kentucky Dinner Train: North Pole Express ({year})",
+    // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page
+    // owns the railroad's name with prices and the town's dinner train schedule ('bardstown dinner train schedule and
+    // prices' 152 impressions at position 8.2, 1.3% CTR; 'my old kentucky dinner train prices' 138 at 5.7, 0%), both
+    // under their CTR line, while the Christmas searches belong to the North Pole Express ride page ('bardstown
+    // christmas train' at 5.2 there, 'polar express bardstown' at 7.1). The old title ("Bardstown Dinner Train
+    // {year}: North Pole Express") named a train that is sold out for 2026 and whose ride page owns its name, so the
+    // new title and description lead with the searchers' own words: prices and schedule.
+    titles: ["My Old Kentucky Dinner Train Prices and Schedule {year}", "Bardstown Dinner Train Schedule and Prices {year}"],
+    h1: "My Old Kentucky Dinner Train Prices and Schedule: Bardstown Lunch, Dinner, Mystery and Christmas Trains ({year})",
+    desc: "Bardstown dinner train schedule and prices for {year}: every lunch, dinner, murder mystery, bourbon and Christmas train, with dates, live seats and history.",
     lead: "The North Pole Express on My Old Kentucky Dinner Train in Bardstown: a three-course meal at your table, with Santa visiting every car.",
-    why: "'bardstown dinner train' (65) and 'my old kentucky dinner train prices' (61) lead; 'bardstown christmas train ride' and 'bardstown christmas train' are the Christmas queries." },
+    // facts: Kentucky Heritage Council, Kentucky Historic Resources Inventory form NE-B-126 for the Old L & N Station
+    // (December 1983, in National Register file 87002613: "Only known dry-stone railroad station in Kentucky"; freight
+    // room raised three feet for loading, original scales still there); Kentucky Transportation Cabinet, State Rail Plan
+    // chapter 2 (line built by the Bardstown and Louisville Railroad in 1860, bought by the L&N in 1864, R. J. Corman
+    // bought the 20-mile branch from CSXT in 1987 and started the dinner train in 1988, depot built 1860, Bernheim Forest
+    // and Jim Beam); Bullitt County History Museum, "Louisville & Nashville Railroad", after Kincaid Herr's L&N history
+    // (Bardstown's bond issue for the L&N main line narrowly defeated, the Elizabethtown route chosen, Bardstown later
+    // voted bonds for its own line to Bardstown Junction, completed March 1860); kydinnertrain.com ride pages (route)
+    histLine: "The town that voted down the L&N main line, then built its own branch and Kentucky's only dry-stone depot",
+    hook: "When the Louisville & Nashville chose its route south in the 1850s, Bardstown's voters narrowly turned down the bonds to pay for it, and the main line went through Elizabethtown instead. The town soon changed its mind and built its own branch to the L&N, finished in March 1860, with a depot of dry-laid stone that the Kentucky Heritage Council lists as the only known dry-stone railroad station in the state. Freight kept the branch alive through the L&N and CSX years until R. J. Corman bought it in 1987 and, the next year, started serving meals on it. Today your family boards at that same stone depot for a meal cooked aboard 1940s dining cars, rolling past Jim Beam and over the Jackson Hollow Trestle in Bernheim Forest.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 8 clicks, 1,248 impressions, position 14.7, 0.64% CTR). Museum page queries with 20+ impressions: 'bardstown dinner train schedule and prices' (152, position 8.2, 1.3% vs 3%, under), 'my old kentucky dinner train prices' (138, 5.7, 0% vs 7%, under), 'old kentucky dinner train' (130, 33.0), 'bardstown dinner train' (129, 34.5), 'train ride louisville' (90, 42.9), 'train ride kentucky' (43, 41.7), 'bardstown train ride schedule and prices' (28, 7.8, 0% vs 3%, under), 'train tours kentucky' (27, 57.9), 'ky dinner train promo code' (22, 9.3, 0% vs 3%, under; the FAQ answers it), 'bardstown christmas train' (21, 10.0, 0%; the ride page ranks 5.2 for it). Under 20: 'kydinnertrain' (19, 7.8), 'my old kentucky dinner train' (15, 17.6), 'bardstown ky christmas train' (15, 10.2). The North Pole Express page (28 days: 13 clicks, 773 impressions) owns 'polar express bardstown' (41, 7.1) and 'bardstown polar express' (33, 8.6). Recheck the two prices and schedule searches 28 days after this ships." },
   "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
     rides: ["pa-newfreedom"],
     titles: ["New Freedom Train Ride {year}: Northern Central Railway", "Northern Central Railway of York {year}: New Freedom Trains", "New Freedom Train Ride {year}: Santa Express"],
@@ -282,10 +352,27 @@ export const MUSEUM_XMAS = {
     why: "'cordele ga train ride' (19) and 'sam shortline' lead." },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
     rides: ["ny-corinth"],
-    titles: ["Candy Cane Express Saratoga {year}: Corinth Santa Train", "Candy Cane Express {year}: Saratoga Corinth & Hudson"],
-    h1: "Saratoga Corinth & Hudson Railway: Candy Cane Express ({year})",
-    lead: "The Candy Cane Express: a 60-minute Santa train from Corinth through the Southern Adirondacks, with cookies, hot chocolate and candy canes.",
-    why: "915 impressions: 'candy cane express' (431), 'candy cane express saratoga' (163) and 'candy cane express corinth' (65) lead." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: most of this page's impressions were the Christmas train's own name ('candy cane
+    // express' 610 at 8.7, 'candy cane express saratoga' 249 at 9.6, 'candy cane express corinth' 97 at 11.1), every one
+    // far under its CTR line (0 to 0.2% where 1.5 to 3% is usual), while the ride page ranks higher for the same searches
+    // (4.5 to 6) and owns them. The old title led with "Candy Cane Express" and only competed with it. The one query on
+    // its line is the railroad's own: 'saratoga corinth & hudson railway prices' (39 at 5.2, 7.7% against 7%). So the
+    // title and H1 lead with the railroad's name, its prices and tickets, and the opener links the Candy Cane Express to
+    // its ride page by name.
+    titles: ["Saratoga Corinth & Hudson Railway Prices and Tickets {year}", "Saratoga Corinth & Hudson Railway Tickets {year}: Schedule"],
+    h1: "Saratoga Corinth & Hudson Railway Tickets, Prices and Schedule: Christmas, Scenic and Fall Trains ({year})",
+    desc: "Saratoga Corinth & Hudson Railway tickets and prices for {year}: every Christmas, scenic and fall train from Corinth, NY, with dates, cars and live prices.",
+    lead: "Saratoga Corinth & Hudson Railway tickets from Corinth: the Candy Cane Express with Santa in December, and scenic, fall and pumpkin trains the rest of the year.",
+    // facts: North Creek Depot Museum, About (the station on the State and National Registers; Roosevelt learned there on
+    // September 14, 1901 of McKinley's death and his own succession; Dr. Thomas C. Durant, vice president of the Union
+    // Pacific, built the Adirondack line from Saratoga to North Creek, 1866 to 1871; North Creek its northern end until
+    // the 1944 Tahawus extension; his "Night Ride to the Presidency"; the D&H's 1930s ski trains); corinthtrain.com
+    // About Us (the 1864 date, Durant, the family's rides from 2022 with friends and family rehabilitating the line).
+    // North Creek was the end of the track in 1901, so the train Roosevelt left on ran south over the Corinth section
+    histLine: "The line Theodore Roosevelt rode out of the mountains in 1901 to become President, and the family that brought it back",
+    hook: "On September 14, 1901, at the end of a night ride through the mountains, Vice President Theodore Roosevelt reached the station at the far end of this line, in North Creek, and learned there that President McKinley had died and that he was President. The track he left on runs south through Corinth. Dr. Thomas Durant of the Union Pacific had pushed it up from Saratoga Springs by 1871, and the Delaware & Hudson later ran ski trains on it. After years with no trains, a family rebuilt the southern end with friends and relatives and began rides in 2022, and today your family rides it behind historic Alco diesels into the Southern Adirondacks.",
+    why: "Dec 9 2026, Search Console 90 days: 'candy cane express' (610 impressions, position 8.7, CTR 0.16%, line 3%), 'candy cane express saratoga' (249, 9.6, 0%, line 3%), 'candy cane express corinth' (97, 11.1, 0%, line 1.5%), 'corinth christmas train' (72, 8.6, 0%), 'candy cane express train' (55, 8.9, 0%), 'the candy cane express' (54, 9.1, 0%), 'christmas train saratoga springs ny' (44, 8.5, 0%), 'saratoga christmas train' (43, 9.6, 0%), 'corinth holiday train' (31, 10, 0%), 'candy cane express corinth ny' (30, 9.1, 0%), 'candy cane express train ride' (30, 7.9, 0%), 'saratoga corinth & hudson railway photos' (27, 10.1, 0%, line 3%), 'corinth candy cane express' (24, 8.0, 0%): all under their lines, and the ride page ranks 4.5 to 6 for the Candy Cane names. On the line: 'saratoga corinth & hudson railway prices' (39, 5.2, 7.7%, line 7%). Smaller railroad searches: 'saratoga corinth & hudson railway' (15, 21.9), 'saratoga corinth & hudson railway roster' (10, 7), '9 railroad place corinth ny' (17, 11.5), 'corinth train ride' (15, 7.6). Last 28 days: museum 13 clicks from 2,026 impressions (position 11.1); Candy Cane Express ride page 15 from 1,692 (6.0). Old title 'Candy Cane Express Saratoga {year}: Corinth Santa Train'. Recheck 'saratoga corinth & hudson railway prices' and the railroad's name 28 days after this ships." },
   "/museums/sky-railway-santa-fe-new-mexico": {
     rides: ["nm-lamy"],
     titles: ["Pablo's Holiday Express {year}: Santa Fe Christmas Train", "Sky Railway {year}: Pablo's Holiday Express"],
