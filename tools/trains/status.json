@@ -3535,14 +3535,14 @@
   "lat": 38.67438,
   "lng": -121.62921,
   "geo_src": "station",
-  "price": "Standard ages 13 and up $79.95 to $89.95 (weekday trains $79.95 on December 15 and 23, $89.95 on Sunday, December 20); children 3 to 12 $30; VIP $129, VIP child $30; lap infants free",
+  "price": "Standard ages 13 and up $79.95 on weekday trains (December 15, 21 and 23 checked) and $89.95 on weekend trains (Saturday, December 19 and Sunday, December 20 checked); children 3 to 12 $30; VIP $129, VIP child $30; lap infants free",
   "price_low": 30.0,
   "price_high": 129.0,
   "tiers": [
    [
     "Standard (13+)",
     79.95,
-    "$89.95 on some trains, such as Sunday, December 20 at 6 pm"
+    "$89.95 on weekend trains (December 19 and 20)"
    ],
    [
     "Child (3-12)",

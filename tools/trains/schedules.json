@@ -1987,7 +1987,6 @@
 "2026-12-09": [
 "10:00",
 "12:00",
-"14:00",
 "16:00",
 "18:00"
 ],
@@ -2109,12 +2108,11 @@
 "source": "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-08",
-"departures": 102,
+"checked": "2026-12-09",
+"departures": 101,
 "sold_times": {
 "2026-12-09": [
-"10:00",
-"14:00"
+"10:00"
 ],
 "2026-12-12": [
 "16:00"
