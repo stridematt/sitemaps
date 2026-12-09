@@ -392,11 +392,30 @@ export const MUSEUM_XMAS = {
     lead: "The Sugar Express Santa Express: a two-hour train through Florida's sugarcane fields from Clewiston, and new this year from Sebring.",
     why: "'sugar express tickets' variants, 'sugar express clewiston' and 'clewiston christmas train' lead." },
   "/museums/tennessee-valley-railroad-museum-chattanooga": {
-    rides: ["tn-chattanooga", "tn-chattanooga-holiday-lights-train", "tn-chattanooga-christmas-dinner-train", "tn-delano-hiwassee-holiday"],
-    titles: ["Tennessee Valley Railroad Museum {year}: Christmas Trains", "Chattanooga Christmas Train {year}: North Pole Limited"],
-    h1: "Tennessee Valley Railroad Museum: Christmas Trains ({year})",
+    rides: ["tn-chattanooga", "tn-delano-hiwassee-holiday", "ga-summerville-santa-special", "tn-chattanooga-christmas-dinner-train", "tn-chattanooga-holiday-lights-train"],
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard). Search Console, 90 days: this page owns the
+    // museum's name and its tickets ('tennessee valley railroad museum tickets' 165 impressions at 8.5 with no click,
+    // 'tennessee valley railroad museum' 52 at 16.8) and the town's train ride searches ('chattanooga choo choo train
+    // ride tickets price' 58 at 7.2, 'chattanooga train ride schedule today' 23 at 9.8, 'grand junction depot
+    // chattanooga tn' 25 at 9.7). The North Pole Limited's searches go to its event and ride pages
+    // (/christmas-events/north-pole-limited-chattanooga-tn: 6,333 impressions at 7.5 in 28 days), so the old fallback
+    // title "Chattanooga Christmas Train {year}: North Pole Limited" only competed with them. Title, H1 and description
+    // lead with the museum's name, Tickets and Schedule; the opener links each Christmas train to its ride page.
+    titles: ["Tennessee Valley Railroad Museum Tickets {year} and Schedule", "Chattanooga Train Ride Tickets {year}: TVRM Schedule"],
+    h1: "Tennessee Valley Railroad Museum Tickets and Schedule: Christmas, Dinner and Missionary Ridge Trains ({year})",
+    desc: "Tennessee Valley Railroad Museum tickets for {year}: the Chattanooga train ride schedule, every Christmas, dinner and Missionary Ridge train, with live prices.",
     lead: "The Tennessee Valley Railroad Museum's Christmas trains: the North Pole Limited, a Holiday Lights Train, a Christmas dinner train and Santa's Hiwassee Holiday.",
-    why: "'tennessee valley railroad museum tickets' (110) and 'chattanooga choo choo train ride tickets price' lead." },
+    // facts: National Register of Historic Places nomination and additional documentation for the Chattanooga,
+    // Harrison, Georgetown & Charleston Railroad Tunnel (the Missionary Ridge Tunnel; listed August 24, 1978): enslaved
+    // workers with white laborers "probably" cut it about 1854 to 1856 by hand-drilling the rock and firing black powder;
+    // one of the earliest, if not the earliest, railroad tunnels in Tennessee; Confederate artillery on top of it on
+    // November 25, 1863, and Fifth Iowa soldiers crying "They're coming through the tunnel" (Byers, via Cozzens);
+    // Southern Railway abandoned it in 1954 and gave the right-of-way to the museum. tvrail.com About Us: founded
+    // August 11, 1961; the East Chattanooga site opened May 7, 1972 after volunteers relaid track through the tunnel.
+    // The Holiday Lights Train runs through the tunnel (its ride data).
+    histLine: "The 1850s tunnel cut by hand through Missionary Ridge, fought over in 1863, that your train still runs through",
+    hook: "In the 1850s, workers who were most likely enslaved men alongside hired laborers cut a tunnel through Missionary Ridge by hand, drilling the rock, packing the holes with black powder and running for cover, in what may be the oldest railroad tunnel in Tennessee. In November 1863 Confederate cannon stood on top of it in the Battle of Missionary Ridge, and Union soldiers below, fooled by a fold in the hill, cried that the enemy was coming through the tunnel. Southern Railway closed it in 1954, and the volunteers of the Tennessee Valley Railroad Museum, founded in 1961, relaid the track through it and opened their line in 1972. Today your family rides through that same dark bore on the Missionary Ridge Local and on the Holiday Lights Train after Christmas.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'tennessee valley railroad museum tickets' (165 impressions, position 8.5, 0% CTR against a 3% line), 'chattanooga choo choo train ride tickets price' (58, 7.2, 1.7% against 5%), 'tennessee valley railroad museum' (52, 16.8, 0% against about 1%), 'grand junction depot chattanooga tn' (25, 9.7, 0% against 3%), 'chattanooga train ride schedule today' (23, 9.8, 0% against 3%), 'grand junction station chattanooga' (20, 10.9, 0% against 1.5%), 'railroad museum chattanooga' (20, 17.7, 0%). Every one is under its line. Smaller: 'chattanooga choo choo train tickets' (19, 10), 'tennessee valley railroad museum events' (19, 12.5), 'chattanooga train museum' (18, 9.9), 'tvrail.com chattanooga' (17, 6.8). Last 28 days: this page 4 clicks from 1,177 impressions at 9.8 ('tennessee valley railroad museum tickets' 101 at 9.0, 0%); the North Pole Limited event page 81 from 6,333 at 7.5; Holiday Lights Train page 21 from 1,070 at 8.8; Hiwassee Holiday page 8 from 307; Christmas Dinner Train page 4 from 329. Before: title 'Tennessee Valley Railroad Museum 2026: Christmas Trains', H1 'Tennessee Valley Railroad Museum: Christmas Trains (2026)'. Recheck the tickets and Chattanooga train ride searches 28 days after it ships." },
   "/museums/walkersville-southern-railroad-and-museum-maryland": {
     rides: ["md-walkersville", "md-walkersville-christmas-lights-train"],
     titles: ["Walkersville Santa Train {year}: Walkersville Southern", "Walkersville Southern Railroad {year}: Santa Trains"],
