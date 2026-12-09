@@ -64,7 +64,14 @@ Voice and facts
 Booking
 - Every train links to its own FareHarbor item, commission format:
   `https://fareharbor.com/embeds/book/<co>/items/<pk>/?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd&full-items=yes&flow=no`
-  with `target="_blank" rel="noopener sponsored" data-ke-skip="" data-no-rbo=""`. Buttons say "See live prices and book".
+  with `target="_blank" rel="noopener sponsored" data-ke-skip="" data-no-rbo=""`.
+- Trip cards (Dec 8): the price line reads "**$65 to $102** projected price. Select the button below to see live
+  pricing." (with detail: "**$65**, adults in coach, $55 ages 2 to 12. Projected price; select the button below to see
+  live pricing."; "a button below" when a card has several). A single button says "See live pricing"; cards with
+  several trains keep their labels (Dinner, Lunch, Brunch).
+- The booking disclosure is two short sentences, no more: "Dates checked <date>. The buttons open the railroad's
+  FareHarbor booking page in a new tab, and Rally may earn a commission at no cost to you." Senior fares, gift cards
+  and the state guide link do not belong in it (the state guide is already in Next stops).
 - FAQ answers about prices link to `#fares`.
 
 Ads and Rally promotion
