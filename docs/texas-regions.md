@@ -69,7 +69,7 @@ and the past parades and drone show.
 |---|---|
 | Split, import, recheck | done Dec 9 |
 | Guides, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages) |
-| PR | pass 1 PR opened Dec 9 |
+| PR | pass 1 #967 opened Dec 9 |
 | SQL, publish, live check, phone check | to do after Matt merges and runs `tools/regions/tx/tx-pass1.sql` |
 | Passes 2 to 4 | to do |
 
