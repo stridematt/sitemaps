@@ -1,0 +1,244 @@
+{
+ "slug": "the-gift-christmas-at-thomas-road-lynchburg-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "The Gift: Christmas at Thomas Road",
+  "start_date": "2026-12-11",
+  "end_date": "2026-12-13",
+  "start_time": "19:00",
+  "end_time": "",
+  "timezone": "America/New_York",
+  "website": "https://trbc.org/",
+  "ticket_link": "https://trbc.org/christmas-show-2026/",
+  "venue_name": "Thomas Road Baptist Church",
+  "venue_city": "Lynchburg",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Thomas Road Baptist Church",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "The Gift: Christmas at Thomas Road",
+  "title": "The Gift: Christmas at Thomas Road 2026 | Lynchburg, VA",
+  "description": "The Gift: Christmas at Thomas Road: Dec 11 (3 dates), Thomas Road Baptist Church, Lynchburg, VA. $4 to $10.",
+  "where_short": "Thomas Road Baptist Church, Lynchburg",
+  "when_long": "Friday, December 11 at 7 pm; Saturday, December 12 at 11 am and 3 pm; Sunday, December 13 at 4 pm",
+  "when_short": "Dec 11 (3 dates)",
+  "cost_short": "$4 to $10",
+  "ages_short": "All ages",
+  "about": [
+   "Thomas Road Baptist Church’s Christmas show brings back its Living Christmas Tree, with musicians, actors and dancers on stage. There are four performances over the weekend.",
+   "Tickets run from $4 to $10."
+  ],
+  "ld_description": "Thomas Road Baptist Church’s Christmas show brings back its Living Christmas Tree, with musicians, actors and dancers on stage. There are four performances over the weekend. Tickets run from $4 to $10.",
+  "schedule_note": "Dates and times come from Thomas Road Baptist Church's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "$4 to $10"
+   ]
+  ],
+  "price_note": "Prices are set by Thomas Road Baptist Church and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Thomas Road Baptist Church",
+    "name": "Thomas Road Baptist Church",
+    "street": "1 Mountain View Rd",
+    "city": "Lynchburg",
+    "zip": "24502",
+    "geo": [
+     37.3587,
+     -79.17597
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "The Saturday 11 am show is the easiest fit for nap schedules and early bedtimes.",
+  "faq": [
+   [
+    "When is The Gift: Christmas at Thomas Road in 2026?",
+    "Friday, December 11 at 7 pm; Saturday, December 12 at 11 am and 3 pm; Sunday, December 13 at 4 pm."
+   ],
+   [
+    "Where is The Gift: Christmas at Thomas Road?",
+    "Thomas Road Baptist Church, 1 Mountain View Rd, Lynchburg, VA 24502."
+   ],
+   [
+    "How much does The Gift: Christmas at Thomas Road cost?",
+    "$4 to $10."
+   ],
+   [
+    "What ages is The Gift: Christmas at Thomas Road for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for The Gift: Christmas at Thomas Road?",
+    "Sign-up: required ahead of time. Details are on Thomas Road Baptist Church's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "show",
+   "fl": "",
+   "town": "Lynchburg"
+  },
+  "hero_sub": "Thomas Road Baptist Church’s Christmas show brings back its Living Christmas Tree, with musicians, actors and dancers on stage.",
+  "card": {
+   "tag": "Christmas show",
+   "date_badge": [
+    "Dec",
+    "11",
+    "to Dec 13"
+   ],
+   "when": "Friday, December 11 at 7 pm; Saturday, December 12 at 11 am and 3 pm; Sunday, December 13 at 4 pm",
+   "where": "Thomas Road Baptist Church, Lynchburg",
+   "cost": "$4 to $10",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Lynchburg, VA",
+  "hero_chips": [
+   "Dec 11 (3 dates)",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Thomas Road Baptist Church.",
+  "card_pills": [
+   "Christmas show"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Friday, December 11 at 7 pm; Saturday, December 12 at 11 am and 3 pm; Sunday, December 13 at 4 pm",
+    "4 dates listed below"
+   ],
+   [
+    "where",
+    "Thomas Road Baptist Church",
+    "1 Mountain View Rd, Lynchburg"
+   ],
+   [
+    "cost",
+    "$4 to $10",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Thomas Road Baptist Church"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Thomas Road Baptist Church.",
+  "organizer_url": "https://trbc.org/",
+  "dates_list": [
+   [
+    "Friday, December 11, 2026",
+    "7 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "11 am"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "3 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "4 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/childrens-holiday-festival-at-amazement-square-lynchburg-va",
+    "tag": "Santa visit",
+    "name": "Children’s Holiday Festival: Walking in a Winter Wonder Lab",
+    "when": "Dec 12",
+    "where": "Lynchburg",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/gingerbread-storytime-and-craft-lynchburg-va",
+    "tag": "Story time",
+    "name": "Gingerbread Storytime and Craft",
+    "when": "Dec 16",
+    "where": "Lynchburg",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is The Gift: Christmas at Thomas Road in 2026?",
+    "Friday, December 11 at 7 pm; Saturday, December 12 at 11 am and 3 pm; Sunday, December 13 at 4 pm."
+   ],
+   [
+    "Where is The Gift: Christmas at Thomas Road?",
+    "Thomas Road Baptist Church, 1 Mountain View Rd, Lynchburg, VA 24502."
+   ],
+   [
+    "How much does The Gift: Christmas at Thomas Road cost?",
+    "$4 to $10."
+   ],
+   [
+    "What ages is The Gift: Christmas at Thomas Road for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for The Gift: Christmas at Thomas Road?",
+    "Sign-up: required ahead of time. Details are on Thomas Road Baptist Church's page, linked on this page."
+   ],
+   [
+    "Who runs The Gift: Christmas at Thomas Road?",
+    "The Gift: Christmas at Thomas Road is hosted by Thomas Road Baptist Church. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://trbc.org/christmas-show-2026/",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 4,
+    "highPrice": 10,
+    "priceCurrency": "USD",
+    "url": "https://trbc.org/christmas-show-2026/",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}

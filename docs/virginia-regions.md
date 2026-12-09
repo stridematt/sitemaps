@@ -1,0 +1,26 @@
+# Virginia region flagships (Dec 8 2026, Matt)
+
+Regions are flagship guides of their own, with a weekend page, inside the state collection. Matt's decisions:
+
+| Page | Address | Takes in (301 after Matt's review) |
+|---|---|---|
+| Roanoke and the Blue Ridge | `/virginia-events/roanoke-blue-ridge/best-christmas-activities` | the Roanoke flagship, Bedford, Lynchburg, Blacksburg, Floyd, Salem, Shawsville, Christiansburg, Vinton, Forest, Appomattox |
+| Northern Virginia | `/virginia-events/northern-virginia/best-christmas-activities` | Manassas, Alexandria, Fairfax, Occoquan, Arlington, Woodbridge, Middleburg, Reston, Herndon, Stafford, Chantilly, South Riding, Warrenton, Leesburg, McLean, Vienna, Ashburn, Centreville, Dale City, Sterling, Front Royal |
+| Hampton Roads | `/virginia-events/hampton-roads/best-christmas-activities` | Franklin, Chesapeake, Newport News, Yorktown, Hampton, Suffolk, Williamsburg, Portsmouth, Smithfield |
+| Virginia (state flagship) | `/virginia-events/best-christmas-activities` | `/christmas-events/virginia`, Ashland, Powhatan, Charlottesville, Harrisonburg, Waynesboro, Fredericksburg, Spotsylvania Courthouse, Culpeper, Danville |
+
+Each has a weekend page at `<flagship>/this-weekend`.
+
+- **Stay as city flagships:** Norfolk, Virginia Beach and Richmond. The Hampton Roads page links to Norfolk and Virginia Beach.
+- **Washington DC** stays on its own guide. It links to and from Northern Virginia.
+- **Indexing:** pages are built noindex. When Matt approves a page, it is released for indexing and its move SQL is
+  handed over in the same step, so no 301 ever points at a noindex page.
+- **Accuracy:** every event is checked on the host's own site (2026 dates, price, address) before it goes on a page.
+- **Worker:** the move system (`MOVES`, the `place_id` join in `loadMoves1`) is one city to one city, and
+  `MOVES.from` is used as each guide's identity key in about 20 places, so regions don't go through it.
+  - Northern Virginia, Hampton Roads and the state flagship are guides with no old address. Like Frankfurt
+    (playbook 14.y), each goes in `FLAGSHIP_OWN` in the same PR as its routes.
+  - The Blue Ridge region takes over Roanoke's move row (same `place_id` `US-VA/roanoke`), so it keeps Roanoke's
+    identity key and weekend settings.
+  - Member town pages 301 through `RTT_REDIRECTS` pairs, added only after Matt's review.
+  - The member towns' events are repointed (`city_path`, `page_listings`) to the region by one SQL file per region.

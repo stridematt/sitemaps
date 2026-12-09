@@ -1,0 +1,224 @@
+{
+ "slug": "childrens-holiday-festival-at-amazement-square-lynchburg-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Children’s Holiday Festival: Walking in a Winter Wonder Lab",
+  "start_date": "2026-12-12",
+  "end_date": "2026-12-12",
+  "start_time": "09:00",
+  "end_time": "12:00",
+  "timezone": "America/New_York",
+  "website": "https://www.amazementsquare.org/",
+  "ticket_link": "https://www.amazementsquare.org/calendar",
+  "venue_name": "Amazement Square",
+  "venue_city": "Lynchburg",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Amazement Square",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Children’s Holiday Festival: Walking in a Winter Wonder Lab",
+  "title": "Children’s Holiday Festival: Walking in a Winter Wonder Lab 20",
+  "description": "Children’s Holiday Festival: Walking in a Winter Wonder Lab: Dec 12, Amazement Square, Lynchburg, VA. Registration through the museum; price on the registr",
+  "where_short": "Amazement Square, Lynchburg",
+  "when_long": "Saturday, December 12, 2026, 9 am to noon",
+  "when_short": "Dec 12",
+  "cost_short": "Registration through the museum; price on the registration page",
+  "ages_short": "All ages",
+  "about": [
+   "Amazement Square’s holiday morning brings Santa to the children’s museum, with a pancake breakfast from the Kiwanis, a keepsake ornament to make, an indoor sock-skating rink and a make-your-own blizzard station.",
+   "Families register in advance through the museum."
+  ],
+  "ld_description": "Amazement Square’s holiday morning brings Santa to the children’s museum, with a pancake breakfast from the Kiwanis, a keepsake ornament to make, an indoor sock-skating rink and a make-your-own blizzard station. Families register in advance through the museum.",
+  "schedule_note": "Dates and times come from Amazement Square's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Registration through the museum; price on the registration page"
+   ]
+  ],
+  "price_note": "Prices are set by Amazement Square and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Amazement Square",
+    "name": "Amazement Square",
+    "street": "27 9th St",
+    "city": "Lynchburg",
+    "zip": "24504",
+    "geo": [
+     37.41604,
+     -79.14025
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Wear socks with some grip for the sock rink, and register early: this is the museum’s big holiday morning.",
+  "faq": [
+   [
+    "When is Children’s Holiday Festival: Walking in a Winter Wonder Lab in 2026?",
+    "Saturday, December 12, 2026, 9 am to noon."
+   ],
+   [
+    "Where is Children’s Holiday Festival: Walking in a Winter Wonder Lab?",
+    "Amazement Square, 27 9th St, Lynchburg, VA 24504."
+   ],
+   [
+    "How much does Children’s Holiday Festival: Walking in a Winter Wonder Lab cost?",
+    "Registration through the museum; price on the registration page."
+   ],
+   [
+    "What ages is Children’s Holiday Festival: Walking in a Winter Wonder Lab for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Children’s Holiday Festival: Walking in a Winter Wonder Lab?",
+    "Sign-up: required ahead of time. Details are on Amazement Square's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "santa food crafts",
+   "fl": "",
+   "town": "Lynchburg"
+  },
+  "hero_sub": "Amazement Square’s holiday morning brings Santa to the children’s museum, with a pancake breakfast from the Kiwanis, a keepsake ornament to make, an indoor sock-skating rink and a make-your-own blizzard station..",
+  "card": {
+   "tag": "Santa visit",
+   "date_badge": [
+    "Dec",
+    "12",
+    "Sat"
+   ],
+   "when": "Saturday, December 12, 2026, 9 am to noon",
+   "where": "Amazement Square, Lynchburg",
+   "cost": "Registration through the museum; price on the registration page",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Lynchburg, VA",
+  "hero_chips": [
+   "Dec 12",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Amazement Square.",
+  "card_pills": [
+   "Santa visit"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, December 12, 2026, 9 am to noon",
+    ""
+   ],
+   [
+    "where",
+    "Amazement Square",
+    "27 9th St, Lynchburg"
+   ],
+   [
+    "cost",
+    "Registration through the museum; price on the registration page",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Amazement Square"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Amazement Square.",
+  "organizer_url": "https://www.amazementsquare.org/",
+  "dates_list": [
+   [
+    "Saturday, December 12, 2026",
+    "9 am to 12 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/the-gift-christmas-at-thomas-road-lynchburg-va",
+    "tag": "Christmas show",
+    "name": "The Gift: Christmas at Thomas Road",
+    "when": "Dec 11",
+    "where": "Lynchburg",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/gingerbread-storytime-and-craft-lynchburg-va",
+    "tag": "Story time",
+    "name": "Gingerbread Storytime and Craft",
+    "when": "Dec 16",
+    "where": "Lynchburg",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Children’s Holiday Festival: Walking in a Winter Wonder Lab in 2026?",
+    "Saturday, December 12, 2026, 9 am to noon."
+   ],
+   [
+    "Where is Children’s Holiday Festival: Walking in a Winter Wonder Lab?",
+    "Amazement Square, 27 9th St, Lynchburg, VA 24504."
+   ],
+   [
+    "How much does Children’s Holiday Festival: Walking in a Winter Wonder Lab cost?",
+    "Registration through the museum; price on the registration page."
+   ],
+   [
+    "What ages is Children’s Holiday Festival: Walking in a Winter Wonder Lab for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Children’s Holiday Festival: Walking in a Winter Wonder Lab?",
+    "Sign-up: required ahead of time. Details are on Amazement Square's page, linked on this page."
+   ],
+   [
+    "Who runs Children’s Holiday Festival: Walking in a Winter Wonder Lab?",
+    "Children’s Holiday Festival: Walking in a Winter Wonder Lab is hosted by Amazement Square. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.amazementsquare.org/calendar"
+  }
+ }
+}

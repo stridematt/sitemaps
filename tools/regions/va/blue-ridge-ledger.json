@@ -1,0 +1,442 @@
+{
+ "_about": "Roanoke and the Blue Ridge: every stored listing from Dec 8 on, plus verified new ones. status: confirmed | fix | hold | past | new. src = the host's own event page.",
+ "stored": [
+  {
+   "slug": "photos-with-santa-at-valley-view-mall-roanoke-va",
+   "status": "confirmed",
+   "dates": "2026-11-15..2026-12-24",
+   "venue": "Valley View Mall, 4802 Valley View Blvd NW, Roanoke",
+   "price": "paid, reserve online",
+   "src": "https://vipholidayphotos.com/mall/H-VVM"
+  },
+  {
+   "slug": "grinch-toilet-paper-rolls-roanoke-va",
+   "status": "omit",
+   "start": "2026-12-08 15:00",
+   "end": "16:00",
+   "venue": "Melrose Library, 2607 Salem Tpke NW",
+   "fix": "address was Main Library",
+   "src": "https://roanokeva.libcal.com/event/17987272",
+   "why": "already happened"
+  },
+  {
+   "slug": "dinner-with-santa-roanoke-va",
+   "status": "fix",
+   "name": "Dinner & Songs with Santa",
+   "start": "2026-12-09 17:00",
+   "venue": "Melrose Library, 2607 Salem Tpke NW",
+   "fix": "address and name",
+   "src": "https://roanokeva.libcal.com/event/15672540"
+  },
+  {
+   "slug": "gainsboro-community-tree-lighting-roanoke-va",
+   "status": "confirmed",
+   "start": "2026-12-10 17:00",
+   "venue": "Gainsboro Library, 15 Patton Ave NW",
+   "src": "https://roanokeva.libcal.com/event/17932974"
+  },
+  {
+   "slug": "gingerbread-houses-roanoke-va",
+   "status": "fix",
+   "start": "2026-12-10 18:00",
+   "venue": "Raleigh Court Library, 2112 Grandin Rd SW",
+   "fix": "address (stored 1901 Memorial Ave)",
+   "src": "https://roanokeva.libcal.com/event/17863245"
+  },
+  {
+   "slug": "christmas-stocking-craft-roanoke-va",
+   "status": "fix",
+   "start": "2026-12-11 14:00",
+   "venue": "Melrose Library, 2607 Salem Tpke NW",
+   "fix": "address",
+   "src": "https://roanokeva.libcal.com/event/17987419"
+  },
+  {
+   "slug": "hot-coco-roanoke-va",
+   "status": "fix",
+   "name": "Hot Cocoa",
+   "start": "2026-12-11 18:00",
+   "venue": "Main Library, 706 S Jefferson St",
+   "fix": "name spelling",
+   "src": "https://roanokeva.libcal.com/event/17737318"
+  },
+  {
+   "slug": "the-grinch-at-main-roanoke-va",
+   "status": "fix",
+   "name": "Meet the Gri-NCH",
+   "start": "2026-12-12 10:00",
+   "venue": "Main Library, 706 S Jefferson St",
+   "price": "free photo; Toys for Tots donation asked",
+   "src": "https://roanokeva.libcal.com/event/17441706"
+  },
+  {
+   "slug": "storytime-with-santa-roanoke-va",
+   "status": "fix",
+   "start": "2026-12-15 18:00",
+   "venue": "Raleigh Court Library, 2112 Grandin Rd SW",
+   "fix": "address",
+   "src": "https://roanokeva.libcal.com/event/17837850"
+  },
+  {
+   "slug": "meet-santa-at-main-roanoke-va",
+   "status": "confirmed",
+   "start": "2026-12-16 10:00",
+   "venue": "Main Library, 706 S Jefferson St",
+   "ages": "under 5",
+   "src": "https://roanokeva.libcal.com/event/17851534"
+  },
+  {
+   "slug": "family-movie-night-the-polar-express-roanoke-va",
+   "status": "fix",
+   "start": "2026-12-16 18:00",
+   "venue": "Williamson Road Library, 3837 Williamson Rd NW",
+   "fix": "address (stored 3437 Hershberger Rd) [library's own Facebook page, Apple Maps, 211 Virginia]",
+   "src": "https://roanokeva.libcal.com/event/17185637"
+  },
+  {
+   "slug": "christmas-cookie-decorating-roanoke-va",
+   "status": "confirmed",
+   "start": "2026-12-22 15:00",
+   "venue": "Melrose Library, 2607 Salem Tpke NW",
+   "ages": "children 5-11, teens",
+   "src": "https://roanokeva.libcal.com/event/17554665"
+  },
+  {
+   "slug": "santa-at-the-library-at-vinton-library-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-09 11:00",
+    "2026-12-12 11:00"
+   ],
+   "venue": "Vinton Library, 300 S Pollard St, Vinton",
+   "fix": "address and two sessions, not a Dec 9-12 run",
+   "src": "https://roanokecountyva.libcal.com/event/17161163"
+  },
+  {
+   "slug": "holiday-party-with-santa-roanoke-va",
+   "status": "fix",
+   "start": "2026-12-14 18:00",
+   "venue": "Hollins Express Library, Green Ridge Recreation Center, 7415 Wood Haven Rd, Roanoke",
+   "fix": "address",
+   "src": "https://roanokecountyva.libcal.com/event/17456607"
+  },
+  {
+   "slug": "holiday-puppet-show-roanoke-va",
+   "status": "confirmed",
+   "start": "2026-12-14 11:00",
+   "venue": "South County Library, 6303 Merriman Rd",
+   "ages": "babies, toddlers, preschool",
+   "src": "https://roanokecountyva.libcal.com/event/16849397"
+  },
+  {
+   "slug": "santa-at-the-library-at-glenvar-library-salem-va",
+   "status": "fix",
+   "start": "2026-12-15 10:30",
+   "venue": "Glenvar Library, 3917 Daugherty Rd, Salem",
+   "fix": "address",
+   "src": "https://roanokecountyva.libcal.com/event/17123652"
+  },
+  {
+   "slug": "gingerbread-houses-at-south-county-library-roanoke-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-16 15:30",
+    "2026-12-16 18:00"
+   ],
+   "venue": "South County Library, 6303 Merriman Rd",
+   "fix": "two sessions",
+   "src": "https://roanokecountyva.libcal.com/event/16850398"
+  },
+  {
+   "slug": "lego-challenge-holiday-edition-vinton-va",
+   "status": "confirmed",
+   "start": "2026-12-16 16:00",
+   "venue": "Vinton Library, 300 S Pollard St",
+   "src": "https://roanokecountyva.libcal.com/event/17280871"
+  },
+  {
+   "slug": "gingerbread-house-engineering-roanoke-va",
+   "status": "confirmed",
+   "start": "2026-12-17 18:00",
+   "venue": "Mt. Pleasant Library, 2918 Jae Valley Rd",
+   "ages": "teens",
+   "src": "https://roanokecountyva.libcal.com/event/16092385"
+  },
+  {
+   "slug": "gingerbread-houses-at-glenvar-library-salem-va",
+   "status": "fix",
+   "start": "2026-12-17 17:30",
+   "venue": "Glenvar Library, 3917 Daugherty Rd, Salem",
+   "fix": "address",
+   "src": "https://roanokecountyva.libcal.com/event/17405915"
+  },
+  {
+   "slug": "lego-challenge-holiday-edition-roanoke-va",
+   "status": "confirmed",
+   "start": "2026-12-21 15:00",
+   "venue": "South County Library, 6303 Merriman Rd",
+   "src": "https://roanokecountyva.libcal.com/event/16912115"
+  },
+  {
+   "slug": "nutcracker-tea-party-roanoke-va",
+   "status": "fix",
+   "start": "2026-12-10 16:00",
+   "venue": "Blue Ridge Library, 28 Avery Row, Roanoke",
+   "fix": "address (stored 28 State Rte 1400); Roanoke is the branch's own mailing town [botetourtva.gov resource directory]",
+   "ages": "6-11",
+   "src": "https://botetourtva.libcal.com/event/17658915"
+  },
+  {
+   "slug": "painting-in-pjs-roanoke-va",
+   "status": "fix",
+   "start": "2026-12-21 18:00",
+   "venue": "Blue Ridge Library, 28 Avery Row, Roanoke",
+   "fix": "address (stored 28 State Rte 1400); Roanoke is the branch's own mailing town [botetourtva.gov resource directory]",
+   "src": "https://botetourtva.libcal.com/event/17658490"
+  },
+  {
+   "slug": "curiosity-board-holiday-movie-land-floyd-va",
+   "status": "omit",
+   "why": "a passive display board for adults and teens; not useful to plan around"
+  },
+  {
+   "slug": "gingerbread-adventure-shawsville-va",
+   "status": "fix",
+   "dates": "2026-12-01..2026-12-31",
+   "venue": "Meadowbrook Public Library, 267 Alleghany Spring Rd, Shawsville",
+   "fix": "runs to Dec 31, not Dec 16",
+   "src": "https://mfrl.libcal.com/event/17843883"
+  },
+  {
+   "slug": "gingerbread-houses-shawsville-va",
+   "status": "confirmed",
+   "start": "2026-12-28 14:00",
+   "venue": "Meadowbrook Public Library",
+   "src": "https://mfrl.libcal.com/event/17631084"
+  },
+  {
+   "slug": "christiansburg-christmas-parade-va",
+   "status": "fix",
+   "start": "2026-12-11 19:00",
+   "name": "Christmas on Main and Christmas Parade",
+   "venue": "Main St, Pepper St to Phlegar St, Christiansburg",
+   "fix": "source was the library; town page says parade 7 pm, Christmas on Main 5 to 8 pm with market and tree lighting",
+   "src": "https://www.christiansburg.org/1101/The-Joys-of-Christmas"
+  },
+  {
+   "slug": "blacksburg-ballets-the-nutcracker-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-19 13:00",
+    "2026-12-19 18:00"
+   ],
+   "venue": "Moss Arts Center (Center for the Arts at Virginia Tech), 190 Alumni Mall, Blacksburg",
+   "price": "adults $30, children and students $15 in advance; $35 and $18 at the door; about 2 hours with a 15-minute intermission",
+   "src": "https://artscenter.vt.edu/all-events/guest-event-blacksburg-ballet-nutcracker.html"
+  },
+  {
+   "slug": "christmas-angel-palette-painting-lynchburg-va",
+   "status": "confirmed",
+   "start": "2026-12-13 13:00",
+   "end": "15:00",
+   "venue": "The Scrappy Elephant, 400 12th St, Lynchburg",
+   "price": "$35, supplies included; teens and adults",
+   "src": "https://www.scrappyelephant.com/lyh-classes-2026/christmas-angel-palette-painting"
+  },
+  {
+   "slug": "beads-and-baubles-diy-christmas-ornaments-bedford-va",
+   "status": "confirmed",
+   "start": "2026-12-09 17:30",
+   "venue": "Bedford Central Library, 321 N Bridge St",
+   "ages": "teens, adults",
+   "src": "https://bedford.librarycalendar.com/event/beads-baubles-diy-christmas-ornaments-97350"
+  },
+  {
+   "slug": "christmas-concert-with-riddle-on-the-harp-forest-va",
+   "status": "fix",
+   "start": "2026-12-09 13:30",
+   "venue": "Forest Library, 15583 Forest Rd",
+   "fix": "registration required",
+   "src": "https://bedford.librarycalendar.com/event/christmas-concert-riddle-harp-92877"
+  },
+  {
+   "slug": "breakfast-with-santa-bedford-va",
+   "status": "confirmed",
+   "start": "2026-12-12 10:00",
+   "end": "12:00",
+   "venue": "Bedford Central Library",
+   "src": "https://bedford.librarycalendar.com/event/breakfast-santa-97305"
+  },
+  {
+   "slug": "grinch-costume-contest-bedford-va",
+   "status": "confirmed",
+   "start": "2026-12-12 12:00",
+   "venue": "Bedford Central Library",
+   "src": "https://bedford.librarycalendar.com/event/grinch-costume-contest-97310"
+  },
+  {
+   "slug": "whos-ready-for-reptiles-a-christmas-petting-zoo-bedford-va",
+   "status": "confirmed",
+   "start": "2026-12-12 13:00",
+   "venue": "Bedford Central Library",
+   "src": "https://bedford.librarycalendar.com/event/whos-ready-reptiles-christmas-petting-zoo-97354"
+  },
+  {
+   "slug": "family-movie-the-nightmare-before-christmas-vinton-va",
+   "status": "confirmed",
+   "start": "2026-12-15 17:00",
+   "venue": "Stewartsville Library, 45 Cascade Dr, Vinton",
+   "src": "https://bedford.librarycalendar.com/event/family-movie-nightmare-christmas-95874",
+   "note": "Vinton is the branch's own mailing town (Bedford County branch)"
+  },
+  {
+   "slug": "saturday-with-santa-forest-va",
+   "status": "confirmed",
+   "start": "2026-12-19 10:00",
+   "end": "12:00",
+   "venue": "Forest Library",
+   "src": "https://bedford.librarycalendar.com/event/saturday-santa-79782"
+  },
+  {
+   "slug": "gingerbread-storytime-and-craft-lynchburg-va",
+   "status": "confirmed",
+   "start": "2026-12-16 10:30",
+   "venue": "Miller Center, 301 Grove St, Lynchburg",
+   "ages": "toddlers to elementary",
+   "src": "https://lynchburg.librarycalendar.com/event/gingerbread-storytime-craft-9762"
+  },
+  {
+   "slug": "celebracion-de-navidad-appomattox-va",
+   "status": "confirmed",
+   "start": "2026-12-18 18:00",
+   "end": "20:30",
+   "venue": "Liberty Baptist Church, 1709 Church St, Appomattox",
+   "src": "https://www.libertybconline.org/events/2026/12/18/celebracin-de-navidad"
+  },
+  {
+   "slug": "churchwide-christmas-caroling-appomattox-va",
+   "status": "confirmed",
+   "start": "2026-12-20 16:00",
+   "end": "17:30",
+   "venue": "Liberty Baptist Church, 1709 Church St, Appomattox",
+   "src": "https://www.libertybconline.org/events/2026/12/20/churchwide-christmas-caroling"
+  },
+  {
+   "slug": "yuletide-at-historic-smithfield-blacksburg-va",
+   "status": "fix",
+   "start": "2026-12-12 11:00",
+   "end": "15:00",
+   "venue": "Historic Smithfield, 1000 Merry Oak Way, Blacksburg",
+   "price": "free (no admission fee)",
+   "fix": "add time and free",
+   "src": "https://www.historicsmithfield.org/events/yuletide-at-historic-smithfield"
+  }
+ ],
+ "new": [
+  {
+   "name": "Dickens of a Christmas: City of Roanoke Christmas Parade",
+   "start": "2026-12-11 18:00",
+   "end": "22:00",
+   "note": "parade 6:30 pm, Jefferson St at Elm Ave; free",
+   "src": "https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas"
+  },
+  {
+   "name": "Dickens of a Christmas: Night 3 (s'mores kits 6 to 9 pm)",
+   "start": "2026-12-18 18:00",
+   "end": "22:00",
+   "note": "free",
+   "src": "https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas"
+  },
+  {
+   "name": "Illuminights, Explore Park",
+   "dates": "2026-11-21..2027-01-03",
+   "note": "select nights from 5 pm; 725,000 lights on a half-mile trail; adults 16+ $18, ages 3-15 $8, advance only, no walk-ups",
+   "venue": "3900 Rutrough Rd SE, Roanoke (ticket page)",
+   "src": "https://www.roanokecountyparks.com/545/Illuminights"
+  },
+  {
+   "name": "Land of Lights, Franklin County Recreation Park",
+   "dates": "2026-11-26..2026-12-25",
+   "note": "5 to 9 pm nightly; free, donations accepted",
+   "venue": "2150 Sontag Rd, Rocky Mount",
+   "src": "https://www.playfranklincounty.com/267/Land-Of-Lights"
+  },
+  {
+   "name": "S'mores on the Courtyard, The Hotel Roanoke",
+   "dates": "Fridays and Saturdays in December",
+   "note": "6 to 9 pm; kit from STEAM Coffee + Eatery; weather permitting; price not listed",
+   "src": "https://www.hotelroanoke.com/the-holidays-2026/holiday-happenings/"
+  },
+  {
+   "name": "Salem Holiday Market, Salem Civic Center",
+   "dates": "2026-12-12..2026-12-13",
+   "note": "100+ vendors; free admission and parking",
+   "src": "https://www.salemciviccenter.com/Calendar.aspx?EID=1728"
+  },
+  {
+   "name": "Children's Holiday Festival: Walking in a Winter Wonder Lab, Amazement Square",
+   "start": "2026-12-12 09:00",
+   "end": "12:00",
+   "venue": "27 9th St, Lynchburg",
+   "src": "https://www.amazementsquare.org/calendar"
+  },
+  {
+   "name": "The Gift: Thomas Road's 2026 Christmas Show",
+   "sessions": [
+    "2026-12-11 19:00",
+    "2026-12-12 11:00",
+    "2026-12-12 15:00",
+    "2026-12-13 16:00"
+   ],
+   "note": "$4 to $10",
+   "src": "https://trbc.org/christmas-show-2026/"
+  },
+  {
+   "name": "Pictures with Santa, Gainsboro Library",
+   "start": "2026-12-10 17:30",
+   "src": "https://roanokeva.libcal.com/event/18187900"
+  },
+  {
+   "name": "Santa at the Library, Bent Mountain Library",
+   "start": "2026-12-11 15:00",
+   "src": "https://roanokecountyva.libcal.com/event/17406656"
+  },
+  {
+   "name": "Santa at the Library, Mt. Pleasant Library",
+   "start": "2026-12-18 15:00",
+   "src": "https://roanokecountyva.libcal.com/event/17406769"
+  },
+  {
+   "name": "Crafts with Santa, Big Island Library",
+   "start": "2026-12-15 14:30",
+   "end": "16:30",
+   "note": "registration",
+   "src": "https://bedford.librarycalendar.com/event/crafts-santa-96564"
+  },
+  {
+   "name": "Gingerbread House Decorating, Moneta/SML Library",
+   "start": "2026-12-21 15:30",
+   "src": "https://bedford.librarycalendar.com/event/gingerbread-house-decorating-88017"
+  },
+  {
+   "name": "Gingerbread Houses, Christiansburg Library",
+   "start": "2026-12-17 17:30",
+   "src": "https://mfrl.libcal.com/event/17354542"
+  },
+  {
+   "name": "Nutcracker Tea Party, Eagle Rock Library",
+   "start": "2026-12-18 14:30",
+   "ages": "6-11",
+   "src": "https://botetourtva.libcal.com/event/17658956"
+  },
+  {
+   "name": "Doves & Dragons: Harps and Harpsichord Holiday Special, Forest Library",
+   "start": "2026-12-19 10:00",
+   "src": "https://bedford.librarycalendar.com/event/doves-dragons-harps-and-harpsichord-music-holiday-special-97680"
+  }
+ ],
+ "_rule": "Matt, Dec 8: an event with no 2026 date on its host's page is removed, not held.",
+ "_rule2": "Matt, Dec 8: no event whose 2026 dates have all passed. Cut-off: now (Dec 8, 7:30 pm Eastern); ongoing runs stay.",
+ "past_in_d1": "26 stored Blue Ridge listings dated Nov 15 to Dec 7 are removed as past",
+ "_rule3": "Matt, Dec 8: past events stay in the database. 'remove' means left off the region, today and state pages only; no D1 rows are deleted or set gone."
+}

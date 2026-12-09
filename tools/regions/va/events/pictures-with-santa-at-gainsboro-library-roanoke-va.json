@@ -1,0 +1,239 @@
+{
+ "slug": "pictures-with-santa-at-gainsboro-library-roanoke-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Pictures with Santa at Gainsboro Library",
+  "start_date": "2026-12-10",
+  "end_date": "2026-12-10",
+  "start_time": "17:30",
+  "end_time": "18:30",
+  "timezone": "America/New_York",
+  "website": "https://roanokeva.libcal.com/",
+  "ticket_link": "https://roanokeva.libcal.com/event/18187900",
+  "venue_name": "Gainsboro Library",
+  "venue_city": "Roanoke",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Roanoke Public Libraries",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Pictures with Santa at Gainsboro Library",
+  "title": "Pictures with Santa at Gainsboro Library 2026 | Roanoke, VA",
+  "description": "Pictures with Santa at Gainsboro Library: Dec 10, Gainsboro Library, Roanoke, VA. Free.",
+  "where_short": "Gainsboro Library, Roanoke",
+  "when_long": "Thursday, December 10, 2026, 5:30 to 6:30 pm",
+  "when_short": "Dec 10",
+  "cost_short": "Free",
+  "ages_short": "All ages",
+  "about": [
+   "Santa sits in the children’s area of the Gainsboro Library for an hour of pictures, with hot chocolate. It follows the Gainsboro Community Tree Lighting the same evening."
+  ],
+  "ld_description": "Santa sits in the children’s area of the Gainsboro Library for an hour of pictures, with hot chocolate. It follows the Gainsboro Community Tree Lighting the same evening.",
+  "schedule_note": "Dates and times come from Roanoke Public Libraries's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Prices are set by Roanoke Public Libraries and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Gainsboro Library",
+    "name": "Gainsboro Library",
+    "street": "15 Patton Ave NW",
+    "city": "Roanoke",
+    "zip": "24016",
+    "geo": [
+     37.27708,
+     -79.94057
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Come at 5 pm for the tree lighting on Patton Avenue, then walk inside for the Santa photos.",
+  "faq": [
+   [
+    "When is Pictures with Santa at Gainsboro Library in 2026?",
+    "Thursday, December 10, 2026, 5:30 to 6:30 pm."
+   ],
+   [
+    "Where is Pictures with Santa at Gainsboro Library?",
+    "Gainsboro Library, 15 Patton Ave NW, Roanoke, VA 24016."
+   ],
+   [
+    "How much does Pictures with Santa at Gainsboro Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Pictures with Santa at Gainsboro Library for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Pictures with Santa at Gainsboro Library?",
+    "Sign-up: not needed. Details are on Roanoke Public Libraries's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "santa",
+   "fl": "free",
+   "town": "Roanoke"
+  },
+  "hero_sub": "Santa sits in the children’s area of the Gainsboro Library for an hour of pictures, with hot chocolate.",
+  "card": {
+   "tag": "Santa visit",
+   "date_badge": [
+    "Dec",
+    "10",
+    "Thu"
+   ],
+   "when": "Thursday, December 10, 2026, 5:30 to 6:30 pm",
+   "where": "Gainsboro Library, Roanoke",
+   "cost": "Free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Roanoke, VA",
+  "hero_chips": [
+   "Dec 10",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Roanoke Public Libraries.",
+  "card_pills": [
+   "Santa visit"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Thursday, December 10, 2026, 5:30 to 6:30 pm",
+    ""
+   ],
+   [
+    "where",
+    "Gainsboro Library",
+    "15 Patton Ave NW, Roanoke"
+   ],
+   [
+    "cost",
+    "Free",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Roanoke Public Libraries"
+   ],
+   [
+    "Sign-up",
+    "Not needed"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Roanoke Public Libraries.",
+  "organizer_url": "https://roanokeva.libcal.com/",
+  "dates_list": [
+   [
+    "Thursday, December 10, 2026",
+    "5:30 pm to 6:30 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va",
+    "tag": "Christmas parade",
+    "name": "City of Roanoke Christmas Parade at Dickens of a Christmas",
+    "when": "Dec 11",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-night-3-roanoke-va",
+    "tag": "Holiday festival",
+    "name": "Dickens of a Christmas: the third Friday downtown",
+    "when": "Dec 18",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/illuminights-at-explore-park-roanoke-va",
+    "tag": "Christmas lights",
+    "name": "Illuminights at Explore Park",
+    "when": "Dec 9",
+    "where": "Roanoke",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Pictures with Santa at Gainsboro Library in 2026?",
+    "Thursday, December 10, 2026, 5:30 to 6:30 pm."
+   ],
+   [
+    "Where is Pictures with Santa at Gainsboro Library?",
+    "Gainsboro Library, 15 Patton Ave NW, Roanoke, VA 24016."
+   ],
+   [
+    "How much does Pictures with Santa at Gainsboro Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Pictures with Santa at Gainsboro Library for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Pictures with Santa at Gainsboro Library?",
+    "Sign-up: not needed. Details are on Roanoke Public Libraries's page, linked on this page."
+   ],
+   [
+    "Who runs Pictures with Santa at Gainsboro Library?",
+    "Pictures with Santa at Gainsboro Library is hosted by Roanoke Public Libraries. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://roanokeva.libcal.com/event/18187900",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://roanokeva.libcal.com/event/18187900"
+  }
+ }
+}

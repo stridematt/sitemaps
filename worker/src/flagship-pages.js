@@ -72,6 +72,7 @@ export const FLAGSHIP_PAGES = [
   "/colorado-events/aurora/best-christmas-activities",
   "/illinois-events/waukegan/best-christmas-activities",
   "/virginia-events/roanoke/best-christmas-activities",
+  "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
   "/north-carolina-events/durham/best-christmas-activities",
   "/alabama-events/birmingham/best-christmas-activities",
   "/georgia-events/athens/best-christmas-activities",

@@ -1,0 +1,240 @@
+{
+ "slug": "gingerbread-house-decorating-at-moneta-sml-library-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Gingerbread House Decorating at Moneta/SML Library",
+  "start_date": "2026-12-21",
+  "end_date": "2026-12-21",
+  "start_time": "15:30",
+  "end_time": "",
+  "timezone": "America/New_York",
+  "website": "https://bedford.librarycalendar.com/",
+  "ticket_link": "https://bedford.librarycalendar.com/event/gingerbread-house-decorating-88017",
+  "venue_name": "Moneta/SML Library",
+  "venue_city": "Moneta",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Bedford Public Library System",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Gingerbread House Decorating at Moneta/SML Library",
+  "title": "Gingerbread House Decorating at Moneta/SML Library 2026 | Mone",
+  "description": "Gingerbread House Decorating at Moneta/SML Library: Dec 21, Moneta/SML Library, Moneta, VA. Free.",
+  "where_short": "Moneta/SML Library, Moneta",
+  "when_long": "Monday, December 21, 2026, from 3:30 pm",
+  "when_short": "Dec 21",
+  "cost_short": "Free",
+  "ages_short": "Ages 5 and up",
+  "about": [
+   "Kids and teens build and decorate their own gingerbread houses at the Smith Mountain Lake branch of the Bedford library system. All supplies are provided.",
+   "Registration is for the children and teens; children under 12 need an adult with them."
+  ],
+  "ld_description": "Kids and teens build and decorate their own gingerbread houses at the Smith Mountain Lake branch of the Bedford library system. All supplies are provided. Registration is for the children and teens; children under 12 need an adult with them.",
+  "schedule_note": "Dates and times come from Bedford Public Library System's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Prices are set by Bedford Public Library System and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Moneta/SML Library",
+    "name": "Moneta/SML Library",
+    "street": "13641 Moneta Rd",
+    "city": "Moneta",
+    "zip": "24121",
+    "geo": [
+     37.17821,
+     -79.62341
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Only the kids register, so a parent can come along without a spot of their own.",
+  "faq": [
+   [
+    "When is Gingerbread House Decorating at Moneta/SML Library in 2026?",
+    "Monday, December 21, 2026, from 3:30 pm."
+   ],
+   [
+    "Where is Gingerbread House Decorating at Moneta/SML Library?",
+    "Moneta/SML Library, 13641 Moneta Rd, Moneta, VA 24121."
+   ],
+   [
+    "How much does Gingerbread House Decorating at Moneta/SML Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Gingerbread House Decorating at Moneta/SML Library for?",
+    "Ages 5 and up."
+   ],
+   [
+    "Do you need to sign up for Gingerbread House Decorating at Moneta/SML Library?",
+    "Sign-up: required ahead of time. Details are on Bedford Public Library System's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "crafts",
+   "fl": "free",
+   "town": "Moneta"
+  },
+  "hero_sub": "Kids and teens build and decorate their own gingerbread houses at the Smith Mountain Lake branch of the Bedford library system.",
+  "card": {
+   "tag": "Holiday crafts",
+   "date_badge": [
+    "Dec",
+    "21",
+    "Mon"
+   ],
+   "when": "Monday, December 21, 2026, from 3:30 pm",
+   "where": "Moneta/SML Library, Moneta",
+   "cost": "Free",
+   "ages": "Ages 5 and up",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Moneta, VA",
+  "hero_chips": [
+   "Dec 21",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Bedford Public Library System.",
+  "card_pills": [
+   "Holiday crafts"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Monday, December 21, 2026, from 3:30 pm",
+    ""
+   ],
+   [
+    "where",
+    "Moneta/SML Library",
+    "13641 Moneta Rd, Moneta"
+   ],
+   [
+    "cost",
+    "Free",
+    ""
+   ],
+   [
+    "ages",
+    "Ages 5 and up",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Bedford Public Library System"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Bedford Public Library System.",
+  "organizer_url": "https://bedford.librarycalendar.com/",
+  "dates_list": [
+   [
+    "Monday, December 21, 2026",
+    "3:30 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va",
+    "tag": "Christmas parade",
+    "name": "City of Roanoke Christmas Parade at Dickens of a Christmas",
+    "when": "Dec 11",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-night-3-roanoke-va",
+    "tag": "Holiday festival",
+    "name": "Dickens of a Christmas: the third Friday downtown",
+    "when": "Dec 18",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/illuminights-at-explore-park-roanoke-va",
+    "tag": "Christmas lights",
+    "name": "Illuminights at Explore Park",
+    "when": "Dec 9",
+    "where": "Roanoke",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Gingerbread House Decorating at Moneta/SML Library in 2026?",
+    "Monday, December 21, 2026, from 3:30 pm."
+   ],
+   [
+    "Where is Gingerbread House Decorating at Moneta/SML Library?",
+    "Moneta/SML Library, 13641 Moneta Rd, Moneta, VA 24121."
+   ],
+   [
+    "How much does Gingerbread House Decorating at Moneta/SML Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Gingerbread House Decorating at Moneta/SML Library for?",
+    "Ages 5 and up."
+   ],
+   [
+    "Do you need to sign up for Gingerbread House Decorating at Moneta/SML Library?",
+    "Sign-up: required ahead of time. Details are on Bedford Public Library System's page, linked on this page."
+   ],
+   [
+    "Who runs Gingerbread House Decorating at Moneta/SML Library?",
+    "Gingerbread House Decorating at Moneta/SML Library is hosted by Bedford Public Library System. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://bedford.librarycalendar.com/event/gingerbread-house-decorating-88017",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://bedford.librarycalendar.com/event/gingerbread-house-decorating-88017"
+  }
+ }
+}

@@ -1,0 +1,485 @@
+{
+ "_about": "Hampton Roads audit (Dec 8 2026). Same rules: 2026 date on the host's page, upcoming only on pages, nothing deleted.",
+ "stored": [
+  {
+   "slug": "grinch-and-polar-express-programs-at-chesapeake-public-library-va",
+   "status": "omit",
+   "why": "a bundle of different library programs, not one event; the real programs are listed one by one below"
+  },
+  {
+   "slug": "craft-and-wrap-elves-workshop-chesapeake-va",
+   "status": "fix",
+   "start": "2026-12-09 16:00",
+   "venue": "Central Library, 298 Cedar Rd, Chesapeake",
+   "ages": "elementary",
+   "src": "https://events.chesapeakelibrary.org/event/17843957"
+  },
+  {
+   "slug": "holiday-storytime-with-santa-chesapeake-va",
+   "status": "fix",
+   "start": "2026-12-10 10:15",
+   "ages": "preschool",
+   "src": "https://events.chesapeakelibrary.org/event/16885950"
+  },
+  {
+   "slug": "steam-team-nature-detectives-build-a-reindeer-habitat-chesapeake-va",
+   "status": "fix",
+   "start": "2026-12-10 16:00",
+   "src": "https://events.chesapeakelibrary.org/event/17616215"
+  },
+  {
+   "slug": "christmas-around-the-world-holiday-traditions-from-near-and-far-chesapeake-va",
+   "status": "fix",
+   "start": "2026-12-16 15:00",
+   "src": "https://events.chesapeakelibrary.org/event/17347428"
+  },
+  {
+   "slug": "tween-scene-holiday-gift-lab-chesapeake-va",
+   "status": "fix",
+   "start": "2026-12-16 16:00",
+   "src": "https://events.chesapeakelibrary.org/event/17618507"
+  },
+  {
+   "slug": "dinner-and-a-story-soup-and-gingerbread-suffolk-va",
+   "status": "fix",
+   "start": "2026-12-10 18:00",
+   "src": "https://suffolkpubliclibrary.libcal.com/event/16894186"
+  },
+  {
+   "slug": "downtown-librarys-frosty-fest-suffolk-va",
+   "status": "fix",
+   "start": "2026-12-12 14:00",
+   "venue": "Downtown Suffolk Library, 325 W Washington St",
+   "fix": "name and venue were empty",
+   "src": "https://suffolkpubliclibrary.libcal.com/event/17058981"
+  },
+  {
+   "slug": "3d-pen-gingerbread-houses-williamsburg-va",
+   "status": "fix",
+   "start": "2026-12-11 11:00",
+   "ages": "6 and up",
+   "src": "https://libcal.wrl.org/event/17855405"
+  },
+  {
+   "slug": "twas-the-night-before-christmas-exhibit-and-craft-williamsburg-va",
+   "status": "fix",
+   "start": "2026-12-12 10:00",
+   "ages": "3 and up",
+   "src": "https://libcal.wrl.org/event/17823494"
+  },
+  {
+   "slug": "christmas-town-at-busch-gardens-williamsburg-va",
+   "status": "confirmed",
+   "dates": "2026-11-26..2027-01-03",
+   "note": "select days; Dec hours vary (weekdays from 2-4 pm, weekends noon-10 pm); separate ticket",
+   "src": "https://buschgardens.com/williamsburg/park-info/theme-park-hours/"
+  },
+  {
+   "slug": "celebration-in-lights-newport-news-va",
+   "status": "fix",
+   "dates": "2026-11-26..2027-01-01",
+   "hours": "nightly 5:30-10 pm",
+   "price": "cars $15 Mon-Thu, $20 Fri-Sun; $12 advance car tickets at the Newport News Visitor Center",
+   "fix": "add hours and prices",
+   "src": "https://nnparksandrec.org/event/celebration-in-lights/2026-11-26/"
+  },
+  {
+   "slug": "grand-illumination-at-colonial-williamsburg-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-05 17:00",
+    "2026-12-12 17:00",
+    "2026-12-19 17:00"
+   ],
+   "fix": "three Saturdays, 5-7 pm, fireworks at the Governor's Palace and the Capitol; not a Dec 5-19 run",
+   "src": "https://www.colonialwilliamsburg.org/visit/through-the-seasons/grand-illumination/"
+  },
+  {
+   "slug": "festival-of-lights-at-sleepy-hole-park-suffolk-va",
+   "status": "fix",
+   "dates": "2026-11-27..2026-12-30",
+   "hours": "5-9 pm, select nights; closed Dec 24-25; Dec 19 is walk-through only",
+   "price": "free",
+   "src": "https://www.visitsuffolkva.com/events/festival-of-lights-3/"
+  },
+  {
+   "slug": "williamsburg-christmas-market-on-court-street-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-10 11:00",
+    "2026-12-11 11:00",
+    "2026-12-12 10:00",
+    "2026-12-13 11:00",
+    "2026-12-17 11:00",
+    "2026-12-18 11:00",
+    "2026-12-19 10:00",
+    "2026-12-20 11:00"
+   ],
+   "price": "Thursdays free; one-time $6 fee Fri-Sun; 18 and under free",
+   "note": "Santa photos every day, train rides, petting zoo",
+   "src": "https://www.culture-fix.org/christmasmarket"
+  },
+  {
+   "slug": "snow-wonders-at-the-childrens-museum-of-virginia-portsmouth-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-12 18:00",
+    "2026-12-19 18:00"
+   ],
+   "fix": "Saturdays, 6-6:30 pm (falling snow outside); museum tickets needed to go inside",
+   "src": "https://childrensmuseumvirginia.com/events/49636"
+  },
+  {
+   "slug": "winter-wonderland-at-portsmouth-art-and-cultural-center-va",
+   "status": "fix",
+   "dates": "2026-11-20..2026-12-31",
+   "hours": "Wed, Thu, Sun 10 am-4 pm; Fri, Sat 11 am-7 pm",
+   "price": "$1; under 2 free",
+   "src": "https://www.portsmouthartcenter.com/events/49671"
+  },
+  {
+   "slug": "winter-whimsy-at-the-hampton-carousel-va",
+   "status": "fix",
+   "hours": "Tue-Sun 11 am-8 pm; closed Mondays and Christmas",
+   "fix": "hours from the carousel's 2026 event; season end date not stated",
+   "src": "https://www.facebook.com/events/hampton-carousel/winter-whimsy-at-the-hampton-carousel/1170578465415809/"
+  },
+  {
+   "slug": "lights-at-the-fountain-newport-news-va",
+   "status": "fix",
+   "dates": "2026-12-06..2027-01-01",
+   "hours": "nightly from 5 pm; light show every half hour with Timber the 50-foot talking tree",
+   "price": "free; free garage parking",
+   "venue": "City Center at Oyster Point, 701 Town Center Dr, Newport News",
+   "fix": "address was empty",
+   "src": "https://nnparksandrec.org/event/lights-at-the-fountain/2026-12-06/"
+  },
+  {
+   "slug": "winter-wonderland-at-denbigh-community-center-newport-news-va",
+   "status": "omit",
+   "why": "the city lists it as 'programming schedule and dates vary' with no set times; nothing a family can plan around"
+  },
+  {
+   "slug": "lighted-boat-parade-and-santas-boathouse-hampton-va",
+   "status": "fix",
+   "start": "2026-12-12 18:00",
+   "end": "19:30",
+   "note": "free; awards at 8 pm; Santa joins. Downtown Hampton says 6-7:30 pm, the city page says the parade begins at 7 pm",
+   "src": "https://www.downtownhampton.com/lightedboatparade"
+  },
+  {
+   "slug": "disney-on-ice-presents-magic-in-the-stars-at-hampton-coliseum-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-10 19:00",
+    "2026-12-11 19:00",
+    "2026-12-12 11:00",
+    "2026-12-12 15:00",
+    "2026-12-12 19:00",
+    "2026-12-13 11:00",
+    "2026-12-13 15:00"
+   ],
+   "venue": "Hampton Coliseum, 1000 Coliseum Dr, Hampton",
+   "fix": "name, venue and times were empty",
+   "src": "https://www.hamptoncoliseum.org/events/detail/disney-on-ice-2"
+  },
+  {
+   "slug": "german-christmas-market-weihnachtsmarkt-newport-news-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-11 15:00",
+    "2026-12-12 15:00"
+   ],
+   "venue": "City Center at Oyster Point, 701 Town Center Dr, Newport News",
+   "price": "free",
+   "note": "3-9 pm both days; 30+ vendors; Gluhwein mugs",
+   "src": "https://www.sistercities-nn.com/german-market.html"
+  },
+  {
+   "slug": "holiday-frost-polar-express-experience-newport-news-va",
+   "status": "fix",
+   "start": "2026-12-11 17:00",
+   "end": "20:00",
+   "note": "RSVP requested",
+   "src": "https://nnparksandrec.org/event/holiday-frost-3/"
+  },
+  {
+   "slug": "let-it-glow-newport-news-va",
+   "status": "fix",
+   "start": "2026-12-12 17:00",
+   "end": "21:00",
+   "note": "glow roller-skating rink",
+   "src": "https://nnparksandrec.org/event/let-it-glow/"
+  },
+  {
+   "slug": "winter-nature-nights-at-virginia-living-museum-newport-news-va",
+   "status": "fix",
+   "dates": "2026-12-18..2026-12-23",
+   "hours": "5:30-8:15 pm",
+   "src": "https://thevlm.org/winter-nature-nights/"
+  },
+  {
+   "slug": "holiday-wonder-walk-on-the-water-walk-trail-at-coliseum-central-hampton-va",
+   "status": "fix",
+   "dates": "2026-12-19..2026-12-24",
+   "hours": "5-8 pm nightly",
+   "venue": "Water Walk Trail behind Hampton Coliseum",
+   "fix": "name, venue and dates were empty; nightly Dec 19 to 24",
+   "src": "https://www.hampton.gov/3812/Wonder-Walk"
+  },
+  {
+   "slug": "deck-the-hall-and-fa-la-la-land-chesapeake-va",
+   "status": "fix",
+   "dates": "2026-11-26..2027-01-02",
+   "hours": "dusk to 10 pm nightly",
+   "fix": "runs nightly Nov 26 to Jan 2, not Dec 12 to 19; Fa La La Land night Dec 12 from 4 pm",
+   "src": "https://www.cityofchesapeake.net/809/Deck-the-Hall-Fa-La-La-Land"
+  },
+  {
+   "slug": "pjs-and-pancakes-with-the-grinch-hampton-va",
+   "status": "fix",
+   "start": "2026-12-12 08:00",
+   "end": "10:00",
+   "venue": "Virginia Air and Space Science Center, 600 Settlers Landing Rd, Hampton",
+   "price": "$25; members $20",
+   "fix": "add time, price and address",
+   "src": "https://sales.vasc.org/Performance.aspx?pid=39209"
+  },
+  {
+   "slug": "breakfast-with-santa-yorktown-va",
+   "status": "fix",
+   "start": "2026-12-12 08:30",
+   "venue": "Riverwalk Restaurant, Riverwalk Landing, Yorktown",
+   "src": "https://visityorktown.org/976/Holidays-2026"
+  },
+  {
+   "slug": "yorktown-market-days-mistletoe-market-and-toyland-parade-va",
+   "status": "fix",
+   "start": "2026-12-12 09:00",
+   "end": "15:00",
+   "venue": "Riverwalk Landing, 331 Water St, Yorktown",
+   "src": "https://www.yorkcounty.gov/m/newsflash/Home/Detail/5063"
+  },
+  {
+   "slug": "family-day-winter-traditions-at-american-revolution-museum-at-yorktown-va",
+   "status": "fix",
+   "start": "2026-12-12 10:00",
+   "end": "15:00",
+   "price": "included with museum admission",
+   "src": "https://www.jyfmuseums.org/events/programs-activities/family-days-winter-traditions"
+  },
+  {
+   "slug": "smithfield-christmas-parade-va",
+   "status": "fix",
+   "start": "2026-12-12 10:30",
+   "end": "12:00",
+   "price": "free",
+   "src": "https://www.genuinesmithfieldva.com/events/christmas-parade/"
+  },
+  {
+   "slug": "suffolk-holiday-parade-va",
+   "status": "fix",
+   "start": "2026-12-12 19:00",
+   "price": "free",
+   "note": "theme: Christmas carols",
+   "src": "https://www.visitsuffolkva.com/events/suffolk-holiday-parade/"
+  },
+  {
+   "slug": "olde-towne-holiday-music-festival-portsmouth-va",
+   "status": "fix",
+   "start": "2026-12-12 11:00",
+   "end": "15:00",
+   "venue": "High St, Olde Towne Portsmouth",
+   "fix": "name, venue and time were empty",
+   "src": "https://www.portsmouthva.gov/olde-towne-holiday-music-festival"
+  },
+  {
+   "slug": "breakfast-with-santa-suffolk-va",
+   "status": "fix",
+   "start": "2026-12-12 08:00",
+   "end": "10:00",
+   "price": "$12 to $17",
+   "src": "https://suffolkcenter.org/performances_events/breakfast-with-santa/"
+  },
+  {
+   "slug": "franklin-holiday-happening-va",
+   "status": "fix",
+   "start": "2026-12-15 19:00",
+   "end": "21:00",
+   "price": "free",
+   "note": "community Christmas concert with a carol sing-along",
+   "src": "https://visitfranklinsouthamptonva.com/event/franklin-holiday-happening/"
+  },
+  {
+   "slug": "holiday-brass-concert-by-the-virginia-symphony-orchestra-at-chesapeake-va",
+   "status": "fix",
+   "start": "2026-12-10 19:00",
+   "end": "21:00",
+   "venue": "Chesapeake Conference Center",
+   "price": "free",
+   "fix": "name, venue and time were empty; conference center address to confirm",
+   "src": "https://www.cityofchesapeake.net/CivicAlerts.aspx?AID=802"
+  },
+  {
+   "slug": "hampton-roads-philharmonic-winter-classics-and-holiday-favorites-va",
+   "status": "fix",
+   "start": "2026-12-13 14:30",
+   "venue": "The American Theatre, Hampton",
+   "fix": "name, venue and time were empty; child price only at the box office",
+   "src": "https://www.hamptonarts.org/events/detail/hampton-roads-philharmonic-holiday-classics-1"
+  },
+  {
+   "slug": "cookies-with-the-grinch-at-tabernacle-umc-in-poquoson-va",
+   "status": "fix",
+   "start": "2026-12-12 12:00",
+   "end": "16:00",
+   "venue": "Tabernacle UMC, 831 Poquoson Ave, Poquoson",
+   "price": "$8 per child over 3",
+   "fix": "name, venue and time were empty",
+   "src": "https://www.visitpoquoson.com/holiday-events"
+  },
+  {
+   "slug": "a-magical-evening-with-singing-santa-and-friends-at-newsoms-united-methodist-va",
+   "status": "fix",
+   "start": "2026-12-09 18:00",
+   "end": "19:30",
+   "venue": "Newsoms United Methodist Church, 29193 S Main St, Newsoms",
+   "price": "$20",
+   "fix": "name, venue and time were empty",
+   "src": "https://visitfranklinsouthamptonva.com/event/a-magical-evening-with-singing-santa-friends/"
+  },
+  {
+   "slug": "free-pictures-with-santa-claus-in-downtown-franklin-va",
+   "status": "fix",
+   "start": "2026-12-13 12:00",
+   "end": "17:00",
+   "price": "free",
+   "src": "https://visitfranklinsouthamptonva.com/event/free-pictures-with-santa-franklin-va/"
+  },
+  {
+   "slug": "singing-santa-holiday-brunch-at-serve-franklin-va",
+   "status": "fix",
+   "start": "2026-12-13 11:00",
+   "end": "13:30",
+   "price": "$50",
+   "src": "https://visitfranklinsouthamptonva.com/event/singing-santa-holiday-brunch-at-serve/"
+  },
+  {
+   "slug": "boykins-christmas-parade-va",
+   "status": "fix",
+   "start": "2026-12-13 15:00",
+   "end": "17:00",
+   "venue": "Town of Boykins, 18206 Virginia Ave",
+   "price": "free",
+   "fix": "name, venue and time were empty",
+   "src": "https://visitfranklinsouthamptonva.com/event/boykins-christmas-parade/"
+  },
+  {
+   "slug": "santas-barn-at-gatherings-in-soco-franklin-va",
+   "status": "fix",
+   "start": "2026-12-18 14:00",
+   "end": "17:00",
+   "venue": "Gatherings at SoCo, 31001 Smiths Ferry Rd",
+   "price": "free",
+   "fix": "name, venue and time were empty",
+   "src": "https://visitfranklinsouthamptonva.com/event/santas-barn-at-gatherings-in-soco/"
+  },
+  {
+   "slug": "pugh-family-christmas-light-show-chesapeake-va",
+   "status": "fix",
+   "hours": "5:30-9 pm Sun-Thu, 5:30-10 pm Fri-Sat",
+   "note": "a family's home light show; 2026 season running per their page",
+   "fix": "venue and street were empty",
+   "src": "https://www.facebook.com/PughFamilyChristmasLightShow/"
+  },
+  {
+   "slug": "holiday-nights-at-the-park-portsmouth-va",
+   "status": "fix",
+   "dates": "2026-11-28..2026-12-20",
+   "hours": "Fridays, Saturdays and select Sundays, 5-9 pm",
+   "price": "train tickets $2",
+   "fix": "venue and dates were empty",
+   "src": "https://eventcreate.com/e/holiday-nights-at-the-park-667276-def5ef"
+  },
+  {
+   "slug": "holiday-market-on-high-street-portsmouth-va",
+   "status": "fix",
+   "start": "2026-12-12 10:00",
+   "end": "19:00",
+   "note": "last Saturday of the market; artisan demos, music, Coleman Collection windows",
+   "src": "https://portsvaevents.com/event/holiday-market-on-high-street/2026-11-28/"
+  },
+  {
+   "slug": "coleman-collection-nativity-scene-at-monumental-united-methodist-portsmouth-va",
+   "status": "fix",
+   "note": "open weekly through Dec 20, 2026 (see the church's schedule)",
+   "fix": "venue and dates were empty",
+   "src": "https://portsvaevents.com/event/coleman-collection-nativity-scene-at-monumental-methodist-church/2026-12-06/"
+  },
+  {
+   "slug": "3rd-annual-magical-christmas-tree-tour-at-the-suffolk-center-for-cultural-va",
+   "status": "fix",
+   "dates": "2026-11-28..2027-01-02",
+   "hours": "Tue-Sat 10 am-5 pm; closed Dec 24-26, Dec 31 and Jan 1",
+   "price": "free",
+   "src": "https://suffolkcenter.org/exhibit/mctt/"
+  }
+ ],
+ "new": [
+  {
+   "name": "Here Comes Santa Claus, Major Hillard Library (Chesapeake)",
+   "start": "2026-12-09 11:00",
+   "src": "https://events.chesapeakelibrary.org/event/17967900"
+  },
+  {
+   "name": "Here Comes Santa Claus, Russell Memorial Library (Chesapeake)",
+   "start": "2026-12-19 10:00",
+   "src": "https://events.chesapeakelibrary.org/event/18031064"
+  },
+  {
+   "name": "Big Kid Storytime: Polar Express, Russell Memorial Library",
+   "start": "2026-12-19 10:30",
+   "src": "https://events.chesapeakelibrary.org/event/17803393"
+  },
+  {
+   "name": "Here Comes Santa Claus, Indian River Library (Chesapeake)",
+   "start": "2026-12-20 14:00",
+   "src": "https://events.chesapeakelibrary.org/event/17996171"
+  },
+  {
+   "name": "Meet & Greet with Santa, Blackwater Regional Library (Courtland)",
+   "start": "2026-12-09 17:00",
+   "end": "18:30",
+   "price": "free",
+   "src": "https://visitfranklinsouthamptonva.com/event/meet-greet-with-santa-courtland/"
+  },
+  {
+   "name": "Visit Santa at Ivor Volunteer Fire Department",
+   "start": "2026-12-13 14:00",
+   "end": "16:00",
+   "price": "free",
+   "src": "https://visitfranklinsouthamptonva.com/event/visit-santa-ivor-fire-department/"
+  },
+  {
+   "name": "Tinsel & Tales: Family Reading Night, StoreHouse Coffee (Franklin)",
+   "start": "2026-12-17 18:00",
+   "end": "20:00",
+   "price": "free",
+   "src": "https://visitfranklinsouthamptonva.com/event/tinsel-tales-reading-night-storehouse-coffee/"
+  },
+  {
+   "name": "Newsoms Christmas Parade",
+   "start": "2026-12-19 17:00",
+   "end": "19:00",
+   "price": "free",
+   "src": "https://visitfranklinsouthamptonva.com/event/newsoms-christmas-parade/"
+  },
+  {
+   "name": "Pictures with Santa and the Grinch, Boykins Fire & Rescue",
+   "start": "2026-12-20 17:00",
+   "end": "20:00",
+   "price": "free",
+   "src": "https://visitfranklinsouthamptonva.com/event/pictures-with-santa-and-the-grinch-boykins-va/"
+  }
+ ]
+}
