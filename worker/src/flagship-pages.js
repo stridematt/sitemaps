@@ -95,6 +95,7 @@ export const FLAGSHIP_PAGES = [
   "/california-events/east-bay/best-christmas-activities",
   "/california-events/tri-valley/best-christmas-activities",
   "/california-events/monterey-bay/best-christmas-activities",
+  "/california-events/best-christmas-activities",
   "/oregon-events/beaverton-hillsboro/best-christmas-activities",
   "/oregon-events/salem/best-christmas-activities",
   "/oregon-events/eugene/best-christmas-activities",
