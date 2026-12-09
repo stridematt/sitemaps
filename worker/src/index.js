@@ -10717,8 +10717,7 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
-  // Dec 9 2026: the Virginia state flagship guide, its weekend page and its 3 new event pages, held until Matt reviews them (event pages stay held after release)
-  "/virginia-events/best-christmas-activities", "/virginia-events/best-christmas-activities/this-weekend",
+  // Dec 9 2026: the Virginia state flagship's 3 new event pages stay held (Matt released the guide and its weekend page)
   "/christmas-events/historic-fredericksburg-foundation-candlelight-tour-va", "/christmas-events/family-holiday-tour-at-monticello-charlottesville-va", "/christmas-events/winter-wander-at-boars-head-resort-charlottesville-va",
   // Dec 9 2026: Northern Virginia's 8 new event pages stay held (event pages are not being indexed yet); Matt released
   // the guide and its weekend page for indexing the same day
@@ -11247,7 +11246,7 @@ function flagshipIndexable(html) {
 __name(flagshipIndexable, "flagshipIndexable");
 /* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
    Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
-var FLAGSHIP_HOLD = new Set(["/virginia-events/best-christmas-activities"]);   // Dec 9 2026: Roanoke and the Blue Ridge, Northern Virginia and Hampton Roads released; the Virginia state flagship held for review
+var FLAGSHIP_HOLD = new Set([]);   // Dec 9 2026: Roanoke and the Blue Ridge, Northern Virginia, Hampton Roads and the Virginia state flagship released
 async function keepFlagshipIndexable(resp, path) {
   if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";
