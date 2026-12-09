@@ -1,6 +1,6 @@
 """Event JSONs (listed-event format) for the new events of a Virginia region guide. Usage: python3 mk_evjson.py reg_br"""
 import json, sys, re, html as H, datetime, importlib
-sys.path.insert(0, '/home/claude/va')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 RM = importlib.import_module(sys.argv[1]); R = RM.R
 plain = lambda s: H.unescape(re.sub(r'<[^>]+>', '', s))
 MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -70,5 +70,5 @@ for e in ALL:
     j['page']['ld_extra'].pop('location')
     pr = re.findall(r'\$(\d+)', cost)
     if not free and pr: j['page']['ld_extra']['offers'] = {'@type': 'AggregateOffer', 'lowPrice': min(map(int, pr)), 'highPrice': max(map(int, pr)), 'priceCurrency': 'USD', 'url': e['src'], 'availability': 'https://schema.org/InStock'}
-    json.dump(j, open(f'/home/claude/evp/events/{e["slug"]}.json', 'w'), indent=1, ensure_ascii=False)
+    json.dump(j, open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'events', e['slug'] + '.json'), 'w'), indent=1, ensure_ascii=False)
     print(e['slug'])
