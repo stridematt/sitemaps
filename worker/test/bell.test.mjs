@@ -12,7 +12,7 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 {
   assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
   new Function(BELL_JS);
-  assert.ok(BELL_JS.length < 38000, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 39000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");
@@ -588,7 +588,40 @@ const push = (perm, answer) => (w) => {
   // not shown: already on, a reminder saved, No thanks, the kids view, checkout
   // Dec 9 2026: already on, a reminder saved, "No thanks": the bell is there for them too, as a way to Christmas Live
   for (const k of ["rg-push", "rg-rem", "rtl-bell-off"]) { t = await bell((w) => { push("granted", "granted")(w); w.localStorage.setItem(k, "1"); }); assert.ok(t.q(".rtb.q"), k);
-    assert.equal(t.q(".rtb-l").textContent, "What\u2019s new"); t.click(".rtb-b"); assert.equal(t.q(".rtn").getAttribute("data-state"), "nav", k); assert.ok(!t.q(".rtn-y") && !t.q(".rtn-n") && t.q(".rtn-b1 a.rtn-g")); assert.equal(t.w.__asked || 0, 0); t.w.close(); }
+    assert.equal(t.q(".rtb-l").textContent, "What\u2019s new"); t.click(".rtb-b"); assert.equal(t.q(".rtn").getAttribute("data-state"), "nav", k); assert.ok(!t.q(".rtn-y") && !t.q(".rtn-n") && t.q(".rtn-b1 a.rtn-g")); assert.equal(t.w.__asked || 0, 0);
+    assert.ok(!t.w.document.documentElement.classList.contains("rtb-ask"), "no Get notifications button in the phone menu for them"); t.w.close(); }
+  // Dec 9 2026 (Matt's phone: "on mobile bell is hidden when you hide google ads move it up"). A collapsed anchor ad is
+  // a pinned bar 25px tall with a tab sticking out 25px above it at the left, over the bell. The bell clears the tab,
+  // whether the tab has a box of its own or not (then it steps up until nothing pinned is under it).
+  const adPage = page.replace("<main>x</main>", '<main>x</main><ins id="ad" style="position:fixed"><div id="tab"></div></ins>');
+  const anchor = (tabBox, shown = true) => (w) => {
+    push("default", "default")(w); w.innerWidth = 390; w.innerHeight = 800;
+    const box = (l, tp, wd, h) => ({ left: l, top: tp, width: wd, height: h, right: l + wd, bottom: tp + h });
+    w.Element.prototype.getBoundingClientRect = function () {
+      if (this.id === "ad") return box(0, 775, 390, 25);
+      if (this.id === "tab") return tabBox ? box(0, 750, 57, 25) : box(0, 0, 0, 0);
+      if (this.classList.contains("rtb")) { const b = parseFloat(this.style.bottom) || 10; return box(10, 800 - b - 58, 58, 58); }
+      return box(0, 0, 0, 0);
+    };
+    w.document.elementFromPoint = (x, y) => !shown ? null : y >= 750 && y < 775 && x <= 57 ? w.document.getElementById("tab") : y >= 775 ? w.document.getElementById("ad") : null;
+  };
+  t = await bell(anchor(true), "/our-story", adPage); assert.equal(t.q(".rtb").style.bottom, "60px", "10px above the tab"); t.w.close();
+  t = await bell(anchor(false), "/our-story", adPage); assert.equal(t.q(".rtb").style.bottom, "63px", "stepped up clear of a tab with no box"); t.w.close();
+  t = await bell(anchor(true, false), "/our-story", adPage); assert.equal(t.q(".rtb").style.bottom, "", "nothing pinned: where it was"); t.w.close();
+  // Dec 9 2026: the phone menu's own "Get notifications" button (src/menu.js). It shows while the bell is asking
+  // (html.rtb-ask) and opens the card through the rtl-bell-open event, once the menu has closed.
+  t = await bell(push("default", "default"));
+  assert.ok(t.w.document.documentElement.classList.contains("rtb-ask"), "asking: the phone menu shows its button");
+  t.w.document.body.classList.add("header--menu-open");
+  t.w.document.dispatchEvent(new t.w.Event("rtl-bell-open")); await wait(150);
+  assert.ok(!t.q(".rtn"), "not while the menu is still open");
+  t.w.document.body.classList.remove("header--menu-open"); await wait(250);
+  assert.ok(t.q(".rtn") && t.q(".rtn-y"), "the card opens with its notification part");
+  assert.ok(t.events.includes("live_push_bell_click:ask"), String(t.events));
+  assert.ok(t.w.localStorage.getItem("rtl-bell-s"), "counted as a press on the bell");
+  t.click(".rtn-n"); await wait(50);
+  assert.ok(!t.w.document.documentElement.classList.contains("rtb-ask"), "No thanks: the menu button goes with it");
+  t.w.close();
   t = await bell(null, "/museums/x", page.replace('<html lang="en">', '<html lang="en" class="rtt-kids-mode">')); assert.ok(!t.q(".rtb"), "kids view"); t.w.close();
   t = await bell(null, "/checkout"); assert.ok(!t.q(".rtb"), "checkout"); t.w.close();
   // ---- Dec 9 2026 (Matt: do all four): local numbers, a follow-up for everyone once per visit, and the badge ----

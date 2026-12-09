@@ -113,6 +113,20 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   the bell keeps its words from about 1,330px up; narrower, it is the round bell (46px). Phones are unchanged: the
   floating bell (58px) on the page, and in the phone menu the Christmas Live card (`src/menu.js`), where the chat
   bubble is now hidden while the menu is open because it sat on the card.
+- **A "Get notifications" button in the phone menu** (Matt, Dec 9, asked whether he wanted one under the Christmas Live
+  card there: "yes"). `src/menu.js` adds a navy, gold-edged button (46px, 16px lettering, a gold bell) under the card.
+  It shows only while the bell is asking: `bell.js` puts `rtb-ask` on `<html>` then, and takes it away for a visitor
+  with notifications on, a reminder saved or "No thanks". A press closes the menu and sends the document event
+  `rtl-bell-open`; the bell opens its full card once the menu is out of the way, counted as a press on the bell
+  (`live_push_bell_click` with `from: "menu"`). GA4 for the button itself: `live_menu_notify_click`. Not on the
+  Christmas Live page, where the menu has no card and the page has its own button.
+- **Clear of a collapsed Google ad** (Matt, Dec 9, a screenshot from his iPhone: "on mobile bell is hidden when you
+  hide google ads move it up"). A collapsed anchor ad leaves a thin bar at the bottom with a tab (the arrow that
+  brings the ad back) sticking out above the bar at the left, on top of the bell. The bell already rose above pinned
+  things, but it measured the pinned element's own box (the bar), not the tab outside it. `lift()` now takes the
+  highest box of everything from the element under the bell up to the pinned one, and where the tab has no box to
+  measure it steps up 14px at a time until nothing pinned is under it. It looks again every second for the first
+  half minute and every three seconds after that, so it follows the ad as it is collapsed and brought back.
 - **Turning notifications on, step by step, with proof** (Matt, Dec 9: "on chrome when i clicked it i dont think it
   actually subscribed my browser ... make sure it connects to their browser"). The steps are: the browser's
   permission, the service worker, the browser's push subscription, saving it with `rally-push`.

@@ -251,6 +251,7 @@
   function tipText() { return nav ? TIP_NAV : TIP; }
   function label() {
     wrap.classList.toggle("q", !!nav);
+    H.classList.toggle("rtb-ask", !nav);   // the phone menu shows its own "Get notifications" button while the bell is asking (src/menu.js)
     wrap.querySelector(".rtb-l").textContent = nav ? "What\u2019s new" : "Get notifications";
     if (!(next && wrap.classList.contains("tip"))) wrap.querySelector(".rtb-tip").textContent = tipText();
     bell.setAttribute("aria-label", tipText() + (nwN && nwReal ? ". New videos from " + nwN + (nwN === 1 ? " city" : " cities") + " today" : ""));
@@ -271,19 +272,34 @@
     if (inHeader()) return;
     try {
       wrap.style.pointerEvents = "none";
-      for (var hh = W.innerHeight, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = base, k = 0; k < 4; k++) {
-        var top = null;
-        // the bell's own box, plus the very bottom edge on the first pass. (Dec 8: the first pass only looked at the edge,
-        // so a pill floating 10px above it, the owner's "Ads off" note, sat on top of the bell.)
-        [hh - b - 8, hh - b - br.height * .35, hh - b - br.height * .7, hh - b - br.height + 8].concat(k ? [] : [hh - 6]).forEach(function (y) {
+      for (var hh = W.innerHeight, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = base, k = 0; k < 12; k++) {
+        var top = null, hit = 0;
+        // the bell's own box, plus a little below it: the very bottom edge on the first pass. (Dec 8: the first pass only
+        // looked at the edge, so a pill floating 10px above it, the owner's "Ads off" note, sat on top of the bell.)
+        [hh - b + 6, hh - b - 8, hh - b - br.height * .35, hh - b - br.height * .7, hh - b - br.height + 8].forEach(function (y) {
           [br.left + 12, br.left + 26, br.right - 12].forEach(function (x) {
-            for (var pin = null, n = D.elementFromPoint(x, y); n && n !== D.body && n !== H; n = n.parentElement) if (getComputedStyle(n).position === "fixed" && !wrap.contains(n)) pin = n;
-            var r = pin && pin.getBoundingClientRect();
-            if (r && r.height < hh * .45 && r.top > hh * .25 && (top === null || r.top < top)) top = r.top;
+            for (var pin = null, at = 0, chain = [], n = D.elementFromPoint(x, y); n && n !== D.body && n !== H; n = n.parentElement) {
+              chain.push(n);
+              if (getComputedStyle(n).position === "fixed" && !wrap.contains(n)) { pin = n; at = chain.length; }
+            }
+            var pr = pin && pin.getBoundingClientRect();
+            if (!pr || pr.height >= hh * .45 || pr.top <= hh * .25) return;
+            hit = 1;
+            // Dec 9 2026 (Matt, a phone screenshot: "on mobile bell is hidden when you hide google ads move it up"). A
+            // collapsed Google anchor ad leaves a thin bar with a tab (the arrow that brings it back) sticking out above
+            // the bar, right where the bell is. The bar is the pinned element; the tab is a child outside the bar's own
+            // box. So the highest box counts, of everything from the element under the point up to the pinned one.
+            chain.slice(0, at).forEach(function (el) {
+              var r = el.getBoundingClientRect();
+              if (r.width > 0 && r.height > 0 && r.height < hh * .45 && r.top > hh * .25 && (top === null || r.top < top)) top = r.top;
+            });
           });
         });
-        if (top === null) break;
-        b = Math.round(hh - top + 10);
+        if (!hit) break;
+        // no box that says how high it reaches (a tab drawn inside a closed part of the ad): step up until clear of it
+        var nb = top === null ? 0 : Math.round(hh - top + 10);
+        b = nb > b ? nb : b + 14;
+        if (b > hh * .5) { b = base; break; }
       }
       wrap.style.bottom = b === base ? "" : b + "px";
     } catch (e) {}
@@ -590,6 +606,19 @@
   });
   D.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && isOpen && !gone) { close("esc"); bell.focus(); }
+  });
+  // Dec 9 2026 (Matt, asked whether the phone menu should have a "Get notifications" button under its Christmas Live
+  // card: "yes"). That button (src/menu.js) closes the menu and sends rtl-bell-open; the card opens as for a press on
+  // the bell, once the menu is out of the way (the bell is hidden while the menu is open).
+  D.addEventListener("rtl-bell-open", function () {
+    var n = 0, go = function () {
+      if (gone) return;
+      if (D.body.classList.contains("header--menu-open") && ++n < 20) return void setTimeout(go, 100);
+      if (isOpen && how === "bell") return;
+      ev("live_push_bell_click", { state: nav ? "nav" : state(), from: "menu" });
+      open("bell");
+    };
+    go();
   });
 
   // Dec 9 2026 (Matt: "on first visit when the bell rings i want there to be an animation that goes across the screen
