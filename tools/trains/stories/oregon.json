@@ -728,15 +728,8 @@
   "book": "https://santiamexcursions.com/all-rides/"
  },
  "or-mcewen": {
-  "lede": "Sumpter Valley Railroad's Christmas Train is a 12-mile, two-and-a-half-hour round trip from the McEwen Depot, 12259 Huckleberry Loop, about 24 miles southwest of Baker City on Highway 7, in stove-warmed vintage coaches with Santa, carols and hot cocoa. The added December 5 and 6 trains have now run, and on December 7, 2026 the booking calendar showed no availability left for December, including the advertised December 11 to 13 trains.",
+  "lede": "Sumpter Valley Railroad's Christmas Train is a 12-mile, two-and-a-half-hour round trip from the McEwen Depot, 12259 Huckleberry Loop, about 24 miles southwest of Baker City on Highway 7, in stove-warmed vintage coaches with Santa, carols and hot cocoa. The 2026 Christmas Trains run December 11 to 13 only, and on December 8, 2026 every one of them was sold out.",
   "sections": [
-   {
-    "h": "Which dates you can still get",
-    "p": [
-     "The railroad's events page lists trains from Friday, December 11 at 4:00 pm through Sunday, December 13 at 1:30 pm. When we checked in early November, the Saturday 11:00 am train was down to its last seat, and on December 2 none of those three days could be booked online. The same booking item was instead selling Saturday, December 5 and Sunday, December 6, with both the 11:00 am and 1:30 pm departures available each day.",
-     "If you were hoping for the later weekend, contact the railroad to ask about cancellations; otherwise take the December 5 or 6 trains while they last."
-    ]
-   },
    {
     "h": "Prices",
     "p": [
@@ -746,7 +739,7 @@
    {
     "h": "What to expect",
     "p": [
-     "This is Oregon's only narrow-gauge, steam-powered railroad, though during high fire danger it may use a diesel engine. The coaches are heated by stoves, and the ride runs through the Sumpter Valley in winter. There are no bathrooms on the train, so use the facilities before boarding. Well-behaved pets may ride on a lap or with a restraint. All times are Pacific.",
+     "This is Oregon's only narrow-gauge, steam-powered railroad, though during high fire danger it may use a diesel engine. The coaches are heated by stoves, and the ride runs through the Sumpter Valley in winter. There are no bathrooms on the train, so use the facilities before boarding. Pets do not ride on the Christmas trains. All times are Pacific.",
      "Dress warmly for the walk to the coaches and the waits at the depot. The railroad notes that all dates, events and prices are subject to change, another reason to book through the calendar and keep your confirmation."
     ]
    },
@@ -760,11 +753,11 @@
   "qa": [
    [
     "When is the Sumpter Valley Christmas Train in 2026?",
-    "The last trains are December 11 to 13, 2026, from the McEwen Depot near Baker City, and on December 7 the booking calendar showed no seats left on them. The added December 5 and 6 trains have run."
+    "December 11 to 13, 2026, from the McEwen Depot near Baker City. On December 8 every one of those trains was sold out."
    ],
    [
     "Is the Sumpter Valley Christmas Train sold out?",
-    "Yes. On December 7, 2026, the booking calendar showed no availability left for December."
+    "Yes. On December 8, 2026, every Christmas train was sold out."
    ],
    [
     "How much is the Sumpter Valley Christmas Train?",
@@ -779,11 +772,11 @@
     "No. Use the facilities before you board."
    ],
    [
-    "Can dogs ride the Sumpter Valley Christmas Train?",
-    "Yes, well-behaved pets on a lap or with a restraint."
+    "Can dogs ride the Sumpter Valley Christmas Trains?",
+    "No. Pets do not ride on the Christmas trains."
    ]
   ],
-  "teaser": "A two-and-a-half-hour narrow-gauge Christmas train near Baker City with Santa and cocoa. The December 11 to 13 trains can no longer be booked; December 5 and 6 can.",
+  "teaser": "Sumpter Valley's Christmas Trains, December 11 to 13, are sold out for 2026.",
   "sources": [
    "https://www.sumptervalleyrailroad.org/special-events/christmastrains",
    "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",

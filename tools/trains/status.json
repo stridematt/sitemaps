@@ -9,10 +9,13 @@
  },
  "tn-nashville": {
   "status": "soldout",
-  "tickets": "Sold out: every 2026 Santa Express departure is sold out (checked December 3, 2026)",
+  "tickets": "Sold out: every 2026 Santa Express departure is sold out (checked December 8, 2026)",
   "note": "The museum's site shows every December 5, 12 and 19 Santa Express train as sold out.",
   "source": "https://www.tcry.org/train-rides",
-  "checked": "2026-12-03"
+  "checked": "2026-12-08",
+  "price": "$70 adults and $38 children under 12 in Coach or the Dining Car; dome car $120; plus a convenience fee",
+  "price_low": 38.0,
+  "price_high": 120.0
  },
  "wa-north-bend": {
   "status": "soldout",
@@ -64,11 +67,23 @@
   "checked": "2026-12-03"
  },
  "wa-chehalis": {
-  "status": "soldout",
-  "tickets": "Sold out for 2026; the railroad's Polar Express page now sells 2027 tickets (checked December 3, 2026)",
-  "note": "The Chehalis-Centralia Railroad's page only advertises 2027 tickets.",
-  "source": "https://steamtrainride.com/the-polar-express/",
-  "checked": "2026-12-03"
+  "status": "update",
+  "tickets": "Nearly sold out: single seats left on 8 departures from December 11 to 20 on the FareHarbor calendar, as returned seats reappear (checked December 8, 2026)",
+  "note": "Single seats reappear on the FareHarbor calendar as other riders cancel.",
+  "source": "https://fareharbor.com/embeds/book/steamtrainride/items/665169/calendar/",
+  "checked": "2026-12-08",
+  "few_left": true,
+  "sold_dates": [
+   "2026-11-14",
+   "2026-11-15",
+   "2026-11-21",
+   "2026-11-22",
+   "2026-11-28",
+   "2026-11-29",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06"
+  ]
  },
  "ak-anchorage": {
   "status": "soldout",
@@ -79,10 +94,11 @@
  },
  "hi-ewa": {
   "status": "soldout",
-  "tickets": "Sold out for 2026 (checked December 3, 2026)",
+  "tickets": "Sold out for 2026 (checked December 8, 2026)",
   "note": "The Hawaiian Railway Society's homepage says the 2026 Holiday Express is sold out, and its booking calendar shows no December availability.",
   "source": "https://www.hawaiianrailway.com/",
-  "checked": "2026-12-03"
+  "checked": "2026-12-08",
+  "season": "Fridays and Saturdays, November 27 to December 19, 2026; check in from 5:45 pm, train leaves 7:00 pm; the 2026 Holiday Express is sold out"
  },
  "mo-jackson": {
   "status": "soldout",
@@ -94,9 +110,9 @@
  "wi-north-freedom": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out: the last day, Saturday, December 12, was unavailable on the booking calendar (checked December 7, 2026)",
+  "tickets": "Sold out: every December 12 train was full with a waitlist (checked December 8, 2026)",
   "sold_dates": [
    "2026-12-05",
    "2026-12-06",
@@ -119,10 +135,13 @@
     ""
    ]
   ],
-  "price": "Coach: adults 16+ $30; children 3 to 15 $18; 2 and under free. Includes museum display admission.",
+  "price": "Coach: adults and seniors 16 and up $30; children 3 to 15 $18; 2 and under free. Includes museum display admission.",
   "price_low": 18,
   "price_high": 30,
-  "santa": true
+  "santa": true,
+  "steam": false,
+  "tag": "Santa train",
+  "season": "November 28 and 29, December 5 and 6, and December 12, 2026, at 10:00 am, 11:30 am, 1:00 pm and 2:30 pm, plus 4:00, 5:30 and 7:00 pm on December 12"
  },
  "mt-lewistown": {
   "status": "soldout",
@@ -464,9 +483,9 @@
  "ca-ranchocordova": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 4 days listed, December 5 to December 13 (checked December 4, 2026)",
+  "tickets": "Sold out online: no seats were bookable for the last two days, December 12 and 13 (checked December 8, 2026)",
   "price": "Adults 11 and up $12.72; children 3 to 10 $12.72; children 2 and under free",
   "price_low": 12.72,
   "price_high": 12.72,
@@ -486,6 +505,12 @@
     0.0,
     "free"
    ]
+  ],
+  "sold_dates": [
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  "co-leadville": {
@@ -721,12 +746,12 @@
  "fl-parrish": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on 14 of the 15 days listed; no online seats on December 19 (checked December 4, 2026)",
-  "price": "Coach adults 12 and up $43; children 1 to 11 $36.50; babies under 1 free on a lap",
+  "tickets": "On sale: on December 8, 2026, 17 of the 23 remaining departures had seats; the 5:15 pm trains on December 12 and 18 to 22 were full, and the private cabooses were sold out",
+  "price": "Coach adults 12 and up $43, children 1 to 11 $36.50; First Class $79.50 and $70; Excursion $83 and $68; tables $165, $459 and $689; babies under 1 free on a lap",
   "price_low": 36.5,
-  "price_high": 43,
+  "price_high": 689.0,
   "tiers": [
    [
     "Coach adult (12 and up)",
@@ -744,9 +769,8 @@
     "free on a lap"
    ]
   ],
-  "sold_dates": [
-   "2026-12-19"
-  ]
+  "sold_dates": [],
+  "few_left": true
  },
  "fl-sebring-santa-express": {
   "status": "update",
@@ -905,12 +929,12 @@
  "ny-milford": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on 4 of the 6 days listed; no online seats on December 5 and 6 (checked December 4, 2026)",
-  "price": "Standard Coach (Gold Car): adults (13+) $32; seniors (62+) $27; children 2 to 12 $27; under 2 free on a lap",
+  "tickets": "Nearly sold out: on December 8, 2026 only six trains had seats left (December 12 at 11 am in the Lounge and 3 pm in the Blue car, December 13 at 3 pm in Premium, December 19 at 3 pm in the Blue car, December 20 at 11 am in the Gold and Premium cars); the Red Car tables were sold out",
+  "price": "Standard Coach (Gold Car): adults (13+) $32, seniors (62+) and children 2 to 12 $27; Premium Coach and Lounge: $40 adults, $35 seniors and children; Red Car tables; under 2 free on a lap",
   "price_low": 27,
-  "price_high": 32,
+  "price_high": 40.0,
   "tiers": [
    [
     "Standard Coach (Gold Car), Adult (13+)",
@@ -937,7 +961,11 @@
    "2026-12-05",
    "2026-12-06"
   ],
-  "town": "Milford"
+  "town": "Milford",
+  "museum_verified": true,
+  "few_left": true,
+  "length": "About 2 hours, a round trip of about 10 miles with no stops",
+  "minutes": 120
  },
  "ny-gowanda": {
   "status": "update",
@@ -1066,11 +1094,11 @@
   ]
  },
  "or-mcewen": {
-  "status": "update",
+  "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "Sold out: on December 7, 2026 the booking calendar showed no availability left for December, including the December 11 to 13 trains",
+  "tickets": "Sold out: every 2026 Christmas train, December 11 to 13, was sold out on the booking calendar (checked December 8, 2026)",
   "price": "$30.57 adults 18 to 64, $27.29 seniors 65 and up and military, $20.74 children 3 to 17; infants free",
   "price_low": 20.74,
   "price_high": 30.57,
@@ -1092,7 +1120,13 @@
    "2026-12-11",
    "2026-12-12",
    "2026-12-13"
-  ]
+  ],
+  "drop_dates": [
+   "2026-12-05",
+   "2026-12-06"
+  ],
+  "steam": true,
+  "season": "Friday, December 11 at 4:00 pm; Saturday, December 12 at 11:00 am, 1:30 and 4:00 pm; Sunday, December 13 at 11:00 am and 1:30 pm, 2026"
  },
  "tn-chattanooga-holiday-lights-train": {
   "status": "update",
@@ -1119,7 +1153,8 @@
     0.0,
     "free on an adult's lap, no reserved seat"
    ]
-  ]
+  ],
+  "tz": "-05:00"
  },
  "tn-delano-hiwassee-holiday": {
   "status": "update",
@@ -1161,7 +1196,8 @@
     45.0,
     "lounge seating, age 1 and up"
    ]
-  ]
+  ],
+  "tz": "-05:00"
  },
  "wv-romney": {
   "status": "update",
@@ -1342,7 +1378,8 @@
    "2026-12-13",
    "2026-12-18",
    "2026-12-20"
-  ]
+  ],
+  "tz": "-05:00"
  },
  "ky-new-haven-brunch-with-santa": {
   "status": "update",
@@ -1370,9 +1407,9 @@
  "nm-chama": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/cumbrestoltec/items/580730/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "On sale: seats on every one of the 2 days listed, December 5 to December 6 (checked December 4, 2026)",
+  "tickets": "The 2026 Santa trains ran December 5 and 6; the season is over",
   "price": "$26.40 adults (11 and up) and $15.84 children 2 to 10; under 2 free",
   "price_low": 15.84,
   "price_high": 26.4,
@@ -1385,15 +1422,17 @@
     "Adult (11+)",
     26.4
    ]
-  ]
+  ],
+  "steam": true,
+  "length": "A short ride through the historic Chama rail yard and railroad grounds; weather damage kept the 2026 trains from running to Dalton"
  },
  "ny-corinth": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on every one of the 11 days listed, December 4 to December 20 (checked December 4, 2026)",
-  "price": "First Class $50 adults, $40 children 12 and under, $200 private table for 4; Lounge Car and Deluxe Coach $45 adults, $35 children, $18 lap children 1 to 3; under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200",
+  "price": "First Class $50 adults, $40 children 12 and under, $200 private table for 4; Lounge Car and Deluxe Coach $45 adults, $35 children; lap children 1 to 3 $18 in every car; under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200",
   "price_low": 18,
   "price_high": 890,
   "tiers": [
@@ -1468,9 +1507,9 @@
  "or-portland": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 14 days listed, December 4 to December 27 (checked December 4, 2026)",
+  "tickets": "On sale: on December 8, 2026, 50 of the 57 remaining departures had seats; sold out were December 12 at 10:00 am and 4:00 pm, December 13 and 19 at 4:00 and 5:30 pm, and December 23 at 4:00 pm",
   "price": "Adults $35; children 3 to 13 $25; seniors and military $32; Family Pass for two adults and two children $105; under 3 free on a lap; service charge added per ticket",
   "price_low": 25,
   "price_high": 105,
@@ -1500,15 +1539,20 @@
     0.0,
     ""
    ]
-  ]
+  ],
+  "lat": 45.5077,
+  "lng": -122.6633,
+  "geo_src": "station",
+  "evening": true,
+  "included": "A steam train ride along the Willamette River behind Polson No. 2 in 2026, with Santa and his elves, plus admission to the Oregon Rail Heritage Center"
  },
  "pa-muddycreekforks": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/maandparailroad/items/670044/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 6 days listed, December 5 to December 20 (checked December 4, 2026)",
-  "price": "Adults $20; children $15; plus a booking fee",
+  "tickets": "On sale: on December 8, 2026 all 10 remaining trains had seats; few were left on December 13 at 1:30 pm, December 19 at 3:30 pm and December 20 at 5:30 pm",
+  "price": "Adults 13 and up $20; children 3 to 12 $15; plus a booking fee",
   "price_low": 15,
   "price_high": 20,
   "tiers": [
@@ -1522,17 +1566,20 @@
     15.0,
     "plus booking fee"
    ]
-  ]
+  ],
+  "few_left": true,
+  "length": "About 2 hours",
+  "minutes": 120
  },
  "pa-hollidaysburg": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/everettrailroad/items/329746/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 8 days listed, December 5 to December 20 (checked December 4, 2026)",
-  "price": "Coach: adults $32, seniors $28, youth $24; First Class $49 per guest 2 and up; under 2 free on a lap",
+  "tickets": "On sale: on December 8, 2026 all 22 remaining departures, December 11 to 13 and 18 to 20, had seats, several Saturday trains with fewer than 10 left",
+  "price": "Coach: adults 13 to 64 $32, seniors $28, youth $24; First Class $49 per guest 2 and up; First Class tables $98 for two, $147 for three (Car 1183 only), $196 for four; under 2 free on a lap",
   "price_low": 24,
-  "price_high": 49,
+  "price_high": 196.0,
   "tiers": [
    [
     "Coach, Adult",
@@ -1559,14 +1606,17 @@
     0.0,
     "no separate seat"
    ]
-  ]
+  ],
+  "steam": true,
+  "few_left": true,
+  "season": "November 27 to 29, December 5 and 6, 11 to 13, and 18 to 20, 2026; departures between 10:00 am and 6:30 pm, with evening trains December 11 and 18; pulled by steam locomotive No. 11 when it is available"
  },
  "in-hesston": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/hesston/items/715919/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 4 days listed, December 5 to December 13 (checked December 4, 2026)",
+  "tickets": "On sale for the last two days, December 12 and 13, 2026; no admission charge",
   "price": "Each train ride: adults 13+ $9; children 4 to 12 $5; 3 and under free. Three trains to choose from: the narrow gauge, the vintage amusement steam train and the small train. No admission charge.",
   "price_low": 5,
   "price_high": 9,
@@ -1616,7 +1666,10 @@
     0.0,
     "children under 1 and expectant mothers may not ride the little trains"
    ]
-  ]
+  ],
+  "lat": 41.7534,
+  "lng": -86.6779,
+  "geo_src": "station"
  },
  "nh-lincoln-day": {
   "status": "update",
@@ -1647,11 +1700,11 @@
  },
  "oh-nelsonville": {
   "status": "update",
-  "few_left": null,
-  "tickets": "Sold out online: every remaining Santa Train, December 10 to 20, was unavailable on the booking calendar (checked December 7, 2026)",
+  "few_left": true,
+  "tickets": "Nearly sold out: on December 8, 2026 only the 2:00 pm train on Sunday, December 13 had seats left; every other Santa Train from December 10 to 20 and the New Year's Eve train were sold out",
   "note": "Hocking Valley's FareHarbor calendar lists every other Santa Train as call to book. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "tiers": [
    [
     "Adults (13+)",
@@ -1692,7 +1745,6 @@
    "2026-12-10",
    "2026-12-11",
    "2026-12-12",
-   "2026-12-13",
    "2026-12-17",
    "2026-12-18",
    "2026-12-19",
@@ -1751,10 +1803,10 @@
  },
  "ca-santacruz": {
   "status": "update",
-  "tickets": "On sale: on December 7, 2026 the Standard Class calendar had seats every evening from December 13 to 23; Saturday, December 12 had none",
+  "tickets": "On sale: on December 8, 2026 seats were left from December 12 to 23, including the 6:30 pm canopy cars and the 5:00 pm coach cars on December 12",
   "note": "Roaring Camp's FareHarbor calendar shows open trains on 13 evenings; December 6 has none. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "tiers": [
    [
     "Standard Class canopy car, Adult (13+)",
@@ -1786,16 +1838,32 @@
   "price_low": 38.11,
   "price_high": 74.15,
   "sold_dates": [
-   "2026-12-06",
-   "2026-12-12"
-  ]
+   "2026-12-06"
+  ],
+  "season": "December 5 and 6, and December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on some Saturdays"
  },
  "co-golden": {
   "status": "soldout",
-  "tickets": "Sold out: every remaining 2026 show was waitlist only (checked December 4, 2026)",
+  "tickets": "Sold out for 2026 (checked December 8, 2026)",
   "note": "The Colorado Railroad Museum's FareHarbor calendar lists every show from December 4 to 23 as waitlist.",
   "source": "https://fareharbor.com/embeds/book/coloradorailroadmuseum/items/334118/calendar/",
-  "checked": "2026-12-04"
+  "checked": "2026-12-08",
+  "drop_dates": [
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-25",
+   "2026-11-26"
+  ],
+  "price": "$100 ages 16 and up, $80 ages 2 to 15; First Class $475 a table of four; Preferred Viewing $505 a table",
+  "price_low": 80.0,
+  "price_high": 505.0,
+  "season": "November 6 to 8, 13 to 15 and 20 to 24, then nightly November 27 to December 23, 2026; shows at 5:00, 6:30 and 8:00 pm"
  },
  "in-north-judson": {
   "status": "update",
@@ -2230,9 +2298,9 @@
  "ga-blueridge": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 10 days listed, December 5 to December 24 (checked December 4, 2026)",
+  "tickets": "On sale: on December 8, 2026 Closed Coach had seats on 8 departures and Open Air on 20; the caboose was sold out",
   "tiers": [
    [
     "Adult, Closed Coach (13+)",
@@ -2371,9 +2439,11 @@
  "ky-versailles": {
   "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/bluegrassrailroadmuseum/items/749781/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "Sold out: every remaining train is waitlist only (checked December 4, 2026)"
+  "tickets": "Sold out: the last three trains, December 12 at 11:00 am and 2:00 pm and December 13 at 2:00 pm, were waitlist only (checked December 8, 2026)",
+  "price": "Coach $20 ages 12 and up, $18 children 2 to 11; First Class $25 and $23",
+  "price_high": 25.0
  },
  "md-walkersville": {
   "status": "update",
@@ -2472,9 +2542,9 @@
  "mi-coldwater": {
   "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/littleriverrailroad/items/533515/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out: the railroad's FareHarbor listing says sold out for 2026 (checked December 4, 2026)",
+  "tickets": "Sold out: every 2026 Christmas Express was sold out on the booking calendar (checked December 8, 2026)",
   "tiers": [
    [
     "Adult (12+)",
@@ -2695,14 +2765,18 @@
    "2026-12-30",
    "2027-01-03"
   ],
-  "few_left": true
+  "few_left": true,
+  "tz": "-05:00"
  },
  "tn-knoxville": {
   "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/threeriversrambler/items/335543/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "Sold out: every remaining departure, December 12 to 23, was unavailable on the booking calendar (checked December 7, 2026)"
+  "tickets": "Sold out: all 22 remaining departures were sold out, each with a FareHarbor waitlist (checked December 8, 2026); check in 30 minutes before departure",
+  "steam": true,
+  "price": "$60 adults, $55 seniors 55 and up, $40 children 5 to 14, $20 toddlers 2 to 4, under 2 free",
+  "season": "November 27 to 29, December 5 and 6, 12 and 13, and 18 to 23, 2026; departures at 9:15 am, 12:30 pm and 3:45 pm on most days. Steam locomotive No. 203 pulls the December 12, 13, 19 and 20 trains; December 18 and 21 to 23 are diesel"
  },
  "al-calera-day": {
   "status": "update",
@@ -2914,7 +2988,7 @@
  "pa-ebt": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "price": "Coach $28 adults, $22 children 2 to 12; caboose $32 and $26; 1 and under free on a lap",
   "price_low": 22,
   "price_high": 32,
@@ -2945,13 +3019,15 @@
     ""
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "steam": true,
+  "tickets": "On sale on the railroad's FareHarbor calendar; Sunday trains leave at 1:00, 2:30, 4:00 and 5:30 pm"
  },
  "ct-danbury": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
-  "checked": "2026-12-07",
-  "price": "$31.80 for adults and children 2 to 17; under 2 free",
+  "checked": "2026-12-08",
+  "price": "$30 for adults and children 2 to 17 ($31.80 with fees); under 2 free; museum admission included; bring a wrapped gift for each child or order one from the museum",
   "price_low": 31.8,
   "price_high": 31.8,
   "tiers": [
@@ -2971,7 +3047,18 @@
     ""
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "few_left": true,
+  "season": "The First Gift Express, weekends from November 28 to December 20, 2026, plus Monday, December 21; trains from 2:00 pm",
+  "tickets": "Nearly sold out: on December 8, 2026 only Monday, December 21 at 2:00 and 3:30 pm had seats left",
+  "sold_dates": [
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-19",
+   "2026-12-20"
+  ]
  },
  "ny-utica-return-santa": {
   "status": "update",
@@ -3150,5 +3237,275 @@
   ],
   "season": "November 20, 2026 to January 2, 2027, except Thanksgiving and Christmas Day; mostly 4:55, 6:30 and 8:00 pm, and 4:25, 6:00, 7:35 and 9:10 pm on the busiest nights",
   "note": "Departure calendar and 2026 fare chart read from the railroad's Polar Express page on December 8, 2026."
+ },
+ "fl-milton-santa-express": {
+  "status": "update",
+  "tz": "-06:00",
+  "source": "https://wfrm.org/event/santa-express-2/",
+  "length": "The museum's 2026 flyer lists pictures with Santa and the museum, not train rides; ask the museum before you count on a ride",
+  "note": "Milton is in the Central time zone. The 2026 Santa Express flyer does not list train rides (lead check, December 8, 2026).",
+  "checked": "2026-12-08"
+ },
+ "pa-jimthorpe": {
+  "status": "update",
+  "source": "https://www.lgsry.com/holiday-trains",
+  "season": "December 5 and 6, 11 to 13, and 18 to 24, 2026, at 10:30 am, 1:00 and 3:30 pm, from Jim Thorpe",
+  "tickets": "On sale on the railroad's holiday trains page; every 2026 Santa Claus Special boards in Jim Thorpe",
+  "note": "Dates read from the railroad's holiday trains page (lead check, December 8, 2026); the November dates and the early Nesquehoning boarding are not part of the 2026 Santa Claus Specials.",
+  "checked": "2026-12-08"
+ },
+ "nc-brysoncity": {
+  "status": "update",
+  "steam": true,
+  "source": "https://gsmr.com/train-schedule",
+  "season": "November 6, 2026 to January 3, 2027; most nights at 5:00, 6:40 and 8:20 pm, plus 11:00 am and 1:00 pm on Saturdays and 1:00 pm on Sundays; 3:00 pm trains December 21 to 23; December 24 at 1:00, 3:00, 5:00 and 6:40 pm; December 31 at 5:30 and 7:05 pm; no trains December 25. Steam on the nights of December 11 to 26 and 31",
+  "tickets": "Sold out December 10 to 13 and December 17 to 27 on the railroad's booking calendar (checked December 8, 2026); other dates to January 3 had tickets left",
+  "sold_dates": [
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-26",
+   "2026-12-27"
+  ],
+  "note": "Read from gsmr.com/train-schedule on December 8, 2026 (lead check).",
+  "checked": "2026-12-08"
+ },
+ "wa-elbe": {
+  "status": "update",
+  "price": "Coach about $48 adults and $38 kids, $54 and $44 on peak days; First Class $256 to $275 per table of four with a souvenir mug; under 2 free on a lap",
+  "price_low": 38.0,
+  "price_high": 275.0,
+  "tickets": "On sale: on December 8, 2026 the 1:30 and 3:30 pm trains from December 10 on and every train on December 12 and 19 were sold out; the 5:30 and 7:30 pm trains on other days had seats",
+  "source": "https://book.peek.com/s/68bcf0ec-b5a6-41cd-831f-76c83794b135/A0py1",
+  "checked": "2026-12-08"
+ },
+ "ga-cordele": {
+  "status": "update",
+  "tickets": "On sale: on December 8, 2026 the 3:30 pm train on December 12 and the 3:30 and 5:00 pm trains on December 19 were gone from the booking calendar (likely full); the other trains had seats",
+  "source": "https://fareharbor.com/embeds/book/samshortline/items/664226/calendar/",
+  "checked": "2026-12-08"
+ },
+ "md-cumberland": {
+  "status": "update",
+  "few_left": true,
+  "source": "https://wmsr.com/the-polar-express-train-ride",
+  "tickets": "On sale: on December 8, 2026 Coach was gone on most weekend trains; Table, First and Dome Class still had seats",
+  "season": "November 21 and 22, 27 to 29; December 4 to 6, 11 to 13, and 18 to 24, 2026; steam locomotive No. 1309 has been in inspection since November 2, so the December trains run with a diesel",
+  "checked": "2026-12-08"
+ },
+ "wa-yacolt": {
+  "status": "soldout",
+  "tickets": "Sold out: every remaining Santa train, December 12 to 20, was sold out (checked December 8, 2026)",
+  "length": "About 1 hour 45 minutes with the stop at Moulton Station; arrive 30 minutes early to collect tickets",
+  "minutes": 105,
+  "source": "https://tickets.bycx.org/tickets/Christmas",
+  "checked": "2026-12-08"
+ },
+ "wi-east-troy": {
+  "status": "update",
+  "source": "https://www.easttroyrr.org/daytime-christmas-trains1.html",
+  "season": "Daytime trains November 28 and 29 and December 5 and 6, 12 and 13, and 19 and 20, 2026, at 9:00, 10:30 am, noon, 1:30 and 3:00 pm (no 3:00 pm train December 5); evening Santa trains at 5:00 pm on November 28 and December 4, 11, 12, 18 and 19",
+  "price": "Daytime trains, fees included: adults 15 and up $41 Sundays, $43 Saturdays; children 3 to 14 $36 and $39; infants $13 and $16; members pay less; evening Santa trains in the dining cars cost more",
+  "price_low": 13.0,
+  "price_high": 43.0,
+  "tickets": "Advance online reservations required; check the museum's ticket page for seats",
+  "checked": "2026-12-08"
+ },
+ "ky-bardstown": {
+  "status": "soldout",
+  "price": "$89 adults, $69 children, meal included; private table $158 a person",
+  "price_low": 69.0,
+  "price_high": 158.0,
+  "tickets": "Sold out: every North Pole Express departure is full; join the waitlist on the booking calendar (checked December 8, 2026)",
+  "source": "https://fareharbor.com/embeds/book/kydinnertrain/items/351825/calendar/",
+  "checked": "2026-12-08"
+ },
+ "or-lebanon": {
+  "status": "update",
+  "source": "https://santiamexcursions.com/all-rides/",
+  "season": "Candy Cane Express at 11:00 am, 1:00 and 3:00 pm; the last dates are December 12, 13, 19, 21, 22 and 23, 2026. VIP Candy Cane Express with dinner at 6:00 pm on December 11, 18, 22 and 23, and a Christmas Eve Pajama Train on December 24 at 2:00 and 4:30 pm",
+  "price": "$29 adults, $24 children 4 to 16, $22 seniors, $7 military, 3 and under free",
+  "tickets": "On sale on the railroad's ride page",
+  "checked": "2026-12-08"
+ },
+ "or-lebanon-grouchy-christmas": {
+  "status": "update",
+  "price": "$30 adults; $23 children, seniors and military; lap toddlers $3",
+  "price_low": 3.0,
+  "price_high": 30.0,
+  "checked": "2026-12-08"
+ },
+ "oh-wellington": {
+  "status": "update",
+  "price": "Adults $25.70; children under 12 and seniors 60 and up $18.92; under 2 $5.65",
+  "price_low": 5.65,
+  "price_high": 25.7,
+  "length": "30 to 45 minutes",
+  "tickets": "On sale on Etix; check the railway's ticket page for seats",
+  "season": "November 28 and 29, December 5 and 6, and December 12 and 13, 2026; Saturdays at 12:30, 2:00, 3:30, 5:00 and 6:30 pm, Sundays at 12:30, 2:00, 3:30 and 5:00 pm",
+  "checked": "2026-12-08"
+ },
+ "me-unity": {
+  "status": "update",
+  "price": "$30 for adults 13 and up and $15 for ages 3 to 12, plus fees",
+  "tickets": "On sale on Etix, the railroad's ticket seller, or by phone",
+  "source": "https://www.etix.com/ticket/p/53101238/kringle-flyer-unity-belfast-and-moosehead-lake-railroad",
+  "note": "The railroad now sells through Etix; its old FareHarbor link no longer works.",
+  "checked": "2026-12-08"
+ },
+ "ct-essex": {
+  "status": "update",
+  "source": "https://essexsteamtrain.com/",
+  "season": "Friday to Sunday November 20 to 22 and 27 to 29; Tuesday to Sunday December 1 to 20; Monday December 21 (one train at 5:00 pm); and December 22 and 23, 2026. Trains every half hour from 4:00 to 8:00 pm on weekdays and from 2:00 to 8:00 pm on weekends, November 27 and December 23",
+  "tickets": "Online only through the railroad's own store; no phone or walk-up sales; all sales final",
+  "checked": "2026-12-08"
+ },
+ "pa-titusville": {
+  "status": "soldout",
+  "tickets": "Sold out: all four 2026 Santa Train dates were sold out, and the last train ran December 6. The 2027 schedule is due in late December or early January",
+  "source": "https://octrr.org/special-events-tours/santa-trains/",
+  "checked": "2026-12-08"
+ },
+ "nc-spencer": {
+  "status": "update",
+  "few_left": true,
+  "source": "https://www.nctransportationmuseum.org/the-polar-express-train-ride/",
+  "tickets": "Nearly sold out on Etix: on December 8, 2026 seats left only on weeknights, December 10 at 7:45 pm and December 14 to 17; weekends and December 18 to 23 were full or down to single seats",
+  "sold_dates": [
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23"
+  ],
+  "checked": "2026-12-08"
+ },
+ "ca-fishcamp": {
+  "status": "update",
+  "tickets": "On sale on the railroad's booking calendar; the 5:30 pm trains on December 12 and 26 were sold out (checked December 8, 2026); arrive 45 minutes early",
+  "source": "https://fareharbor.com/embeds/book/ymsprr/items/678093/calendar/",
+  "checked": "2026-12-08"
+ },
+ "co-antonito": {
+  "status": "update",
+  "tickets": "On sale: on December 8, 2026 Coach had seats on all six trains; Deluxe was sold out on the 3:00 pm trains both days and had seats on Sunday at 10:00 am and 1:00 pm",
+  "source": "https://fareharbor.com/embeds/book/cumbrestoltec/items/581334/calendar/",
+  "checked": "2026-12-08"
+ },
+ "nj-flemington": {
+  "status": "update",
+  "few_left": true,
+  "sold_dates": [
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-19",
+   "2026-12-20"
+  ],
+  "tickets": "Nearly sold out online: on December 8, 2026 only Friday, December 18 had seats left online (11:45 am, 2:00 pm and 6:30 pm); December 12, 13, 19 and 20 had none online",
+  "season": "November 21 and 22, 27 to 29; December 5 and 6, 12 and 13, and 18 to 20, 2026; departures between 9:30 am and 6:30 pm, including 11:45 am and 2:00 pm trains, with evening trains on some Fridays and Saturdays",
+  "checked": "2026-12-08"
+ },
+ "wi-trego": {
+  "status": "soldout",
+  "price": "$50 adults 13 and up, $40 children 2 to 12",
+  "price_low": 40.0,
+  "price_high": 50.0,
+  "season": "Weekends, November 14 to December 20, 2026; Saturdays at 11:00 am, 2:00 and 5:00 pm, Sundays at 11:00 am and 2:00 pm",
+  "tickets": "Sold out: every remaining Santa Pizza Train, December 12 to 20, was sold out (checked December 8, 2026)",
+  "source": "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/",
+  "checked": "2026-12-08"
+ },
+ "pa-middletown": {
+  "status": "update",
+  "price": "$25 ages 12 and up, $20 ages 2 to 11, $7 for a lap child under 2",
+  "price_low": 7.0,
+  "price_high": 25.0,
+  "season": "Santa's Surprise Train at 1:00 pm and the Polar Bear Express at 5:00 pm on November 28 and 29, December 5 and 6, 12 and 13, and 19 and 20, 2026; on Friday, December 18 only a 6:00 pm Polar Bear Express",
+  "tickets": "On sale; reservations required. On December 8, 2026 the 5:00 pm Polar Bear Express on December 12 was gone from the booking calendar (likely sold out)",
+  "checked": "2026-12-08"
+ },
+ "mi-coopersville": {
+  "status": "soldout",
+  "tickets": "Sold out: all 12 remaining departures, December 12, 13, 19 and 20, were sold out (checked December 8, 2026); returned seats reappear on the booking calendar in real time, with no waitlist",
+  "source": "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/",
+  "checked": "2026-12-08"
+ },
+ "ca-wsac": {
+  "status": "update",
+  "drop_dates": [
+   "2026-11-27"
+  ],
+  "lat": 38.67438,
+  "lng": -121.62921,
+  "geo_src": "station",
+  "price": "Standard ages 13 and up $89.95; children 3 to 12 $30; VIP $129, VIP child $30; lap infants free",
+  "price_low": 30.0,
+  "price_high": 129.0,
+  "tiers": [
+   [
+    "Standard (13+)",
+    89.95,
+    ""
+   ],
+   [
+    "Child (3-12)",
+    30.0,
+    ""
+   ],
+   [
+    "VIP (13+)",
+    129.0,
+    ""
+   ],
+   [
+    "VIP child (3-12)",
+    30.0,
+    ""
+   ],
+   [
+    "Lap infant",
+    0.0,
+    "free"
+   ]
+  ],
+  "season": "November 28 to December 24, 2026",
+  "tickets": "On sale: on December 8, 2026 the December 10 10:00 am and December 12 6:00 pm trains were phone only, and the December 9 10:00 am, December 12 4:00 pm and December 19 4:00 and 6:00 pm trains were waitlist only",
+  "source": "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/calendar/",
+  "checked": "2026-12-08"
+ },
+ "nj-allaire": {
+  "status": "update",
+  "evening": true,
+  "price": "$7 a person",
+  "price_low": 7.0,
+  "price_high": 7.0,
+  "season": "Friday, November 27, then Saturdays and Sundays to December 20, 2026, 11:00 am to 4:00 pm; night trains December 12 and 19, 6:00 to 7:30 pm",
+  "tickets": "Sold in person only at the museum's ticket office; no online sales",
+  "source": "https://www.njmt.org/",
+  "checked": "2026-12-08"
+ },
+ "nm-lamy": {
+  "status": "update",
+  "price": "$64 adults, $34 children 3 to 12 ($59 and $29 for New Mexico residents with photo ID); December 20 to 24 $74 and $44 ($69 and $39 for residents); 2 and under free on a lap",
+  "price_high": 74.0,
+  "tickets": "On sale: on December 8, 2026, 38 of the 46 remaining departures had seats; December 12 was sold out except 10:15 am, December 13 was sold out, and the 4:15 pm train on December 19 was full; arrive 40 minutes early",
+  "checked": "2026-12-08"
+ },
+ "mi-clinton": {
+  "status": "soldout",
+  "tickets": "Sold out: every 2026 Santa Express departure was sold out (checked December 8, 2026)",
+  "checked": "2026-12-08"
  }
 }
