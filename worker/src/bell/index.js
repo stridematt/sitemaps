@@ -19,6 +19,8 @@
    - carries a "No thanks" on the old card over (rtl-bell-n = 2: the bell stays, the card no longer opens by itself).
      Chrome is left out of that: there the old count only ever recorded the card that closed by itself;
    - loads the bell unless the visitor has notifications on, saved a calendar reminder, or said "No thanks".
+     One exception: a visitor who has just come to the Christmas Live page from the bell's card (sessionStorage
+     rtl-bell-go) gets the bell there for its Christmas trains follow-up, whatever they answered.
    Safe to delete, with its call in siteDiet and its route, after Christmas Day 2026. */
 import { BELL_JS } from "./bell-assets.js";
 export { BELL_JS };
@@ -26,7 +28,7 @@ function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= 
 export const BELL_JS_PREFIX = "/rtt/bell.";
 export const BELL_JS_PATH = BELL_JS_PREFIX + fnv(BELL_JS) + ".js";
 // data-rtt-inline: stays in the page (the Worker's externalize step leaves it alone)
-export const BELL_LOADER = `<script id="rtt-bell0" data-rtt-inline>(function(){try{var w=window,d=document,L=localStorage,g=function(k){return L.getItem(k)};w.__rtlAsk=1;if(!g("rtl-bell-m")){L.setItem("rtl-bell-m","1");+g("rtl-ask-n")>=2&&!w.chrome&&L.setItem("rtl-bell-n","2")}L.setItem("rtl-ask-n","2");if(w.top!==w||g("rg-push")==1||g("rg-rem")==1||g("rtl-bell-off")==1||Date.now()>new Date(2026,11,25,12))return;var go=function(){setTimeout(function(){var s=d.createElement("script");s.src="${BELL_JS_PATH}";s.async=!0;d.head.appendChild(s)},2500)};d.readyState=="complete"?go():w.addEventListener("load",go)}catch(e){}})();</script>`;
+export const BELL_LOADER = `<script id="rtt-bell0" data-rtt-inline>(function(){try{var w=window,d=document,L=localStorage,g=function(k){return L.getItem(k)};w.__rtlAsk=1;if(!g("rtl-bell-m")){L.setItem("rtl-bell-m","1");+g("rtl-ask-n")>=2&&!w.chrome&&L.setItem("rtl-bell-n","2")}L.setItem("rtl-ask-n","2");var T=0;try{T=sessionStorage.getItem("rtl-bell-go")&&!location.pathname.indexOf("/christmas-live-around-the-world")}catch(e){}if(w.top!==w||Date.now()>new Date(2026,11,25,12)||!T&&(g("rg-push")==1||g("rg-rem")==1||g("rtl-bell-off")==1))return;var go=function(){setTimeout(function(){var s=d.createElement("script");s.src="${BELL_JS_PATH}";s.async=!0;d.head.appendChild(s)},2500)};d.readyState=="complete"?go():w.addEventListener("load",go)}catch(e){}})();</script>`;
 
 export function bellInject(html, path) {
   if (!html || html.includes('id="rtt-bell0"')) return html;
@@ -44,8 +46,11 @@ export function bellAsset(pathname, method) {
 // globe list the Worker already keeps (livelink.js getGlobe), as one small answer the browser may keep for 10 minutes.
 // The pictures are the Worker's own small copies (/rtt/live-thumb/<id>.webp, serveLiveThumb in index.js).
 export const BELL_LIVE_PATH = "/rtt/bell-live.json";
-export function bellLive(G) {
-  if (!G || !G.list || !G.list.length) return { ok: 0 };
+// t: how many Christmas trains run this weekend, as the trains hub counts them (trWeekendN in trains.js), for the card the
+// bell shows on the Christmas Live page ("Christmas trains sell out fast")
+export function bellLive(G, trains) {
+  const tr = trains > 0 ? { t: trains } : {};
+  if (!G || !G.list || !G.list.length) return { ok: 0, ...tr };
   const seen = new Set(), latest = [];
   for (const x of G.latest || []) {
     const city = x.city || (G.by.get(x.hub) || {}).city;
@@ -54,5 +59,5 @@ export function bellLive(G) {
     if (latest.length === 3) break;
   }
   const t = G.totals || {};
-  return { ok: 1, v: t.videos || t.posts || G.list.reduce((n, c) => n + (c.n || 0), 0), c: t.cities || G.cities || G.list.length, n: t.countries || new Set(G.list.map((c) => c.cc).filter(Boolean)).size, latest };
+  return { ok: 1, v: t.videos || t.posts || G.list.reduce((n, c) => n + (c.n || 0), 0), c: t.cities || G.cities || G.list.length, n: t.countries || new Set(G.list.map((c) => c.cc).filter(Boolean)).size, latest, ...tr };
 }

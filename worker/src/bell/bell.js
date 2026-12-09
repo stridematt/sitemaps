@@ -14,7 +14,13 @@
     set = function (k, v) { try { LS.setItem(k, v); } catch (e) {} },
     // subscribed, a calendar reminder saved, or "No thanks": the bell is not shown
     done = function () { return get("rg-push") === "1" || get("rg-rem") === "1" || get("rtl-bell-off") === "1"; };
-  if (done()) return;
+  // Dec 8 2026 (Matt: "if they navigate to the live from the bell ... the bell rings again after 5 seconds on the live page
+  // and says Christmas trains sell out fast, there are x trains running this weekend ... and send them to
+  // /christmas-train-rides"). A press on any of the card's links to Christmas Live leaves a mark for the tab
+  // (sessionStorage rtl-bell-go). On the Christmas Live page that mark, used once, starts the follow-up below (trains).
+  var trainGo = !1;
+  try { if (!location.pathname.indexOf("/christmas-live-around-the-world") && sessionStorage.getItem("rtl-bell-go")) { trainGo = !0; sessionStorage.removeItem("rtl-bell-go"); } } catch (e) {}
+  if (done() && !trainGo) return;
 
   var PUSH = "https://rally-push.billowing-wave-c5de.workers.dev",
     LIVE = "/christmas-live-around-the-world",
@@ -99,11 +105,12 @@
     + ".rtn-d{display:block;margin:10px 0 0;font-size:13.5px;line-height:1.4;color:#fff}"
     + ".rtn-d strong{font-weight:800;color:" + GOLD + "}"
     + ".rtn-t{display:block;margin:6px 0 12px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.84)}"
-    + ".rtn-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px}"
+    + ".rtn-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rtn-d+.rtn-b{margin-top:12px}"
     + ".rtn button{margin:0;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}"
     + ".rtn .rtn-n{min-height:44px;padding:0 10px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:700;font-size:13.5px;text-align:left;text-decoration:underline}"
     + "a.rtn-c,a.rtn-w{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff!important;font-weight:800;font-size:13.5px;text-decoration:none!important}"
-    + ".rtn .rtn-y,.rtn a.rtn-g{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffd978," + GOLD + ");color:" + NAVY + "!important;font-weight:900;font-size:15px;box-shadow:0 6px 16px rgba(242,193,78,.28)}"
+    + ".rtb.ring .rtb-b svg{animation:rtb-ring 1.1s ease-in-out 2!important}"
+    + ".rtn .rtn-y,.rtn a.rtn-g{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;text-decoration:none!important;border-radius:999px;background:linear-gradient(180deg,#ffd978," + GOLD + ");color:" + NAVY + "!important;font-weight:900;font-size:15px;box-shadow:0 6px 16px rgba(242,193,78,.28)}"
     + ".rtn-y:disabled{opacity:.6;cursor:default}"
     + ".rtn-x{position:absolute;top:2px;right:2px;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:22px;line-height:44px}"
     // A phone: the card is a sheet across the bottom of the screen, where a thumb reaches. It takes the bell's place while it
@@ -121,7 +128,7 @@
     + ".rtb-b:before{content:'';position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:50%;border:2px solid " + GOLD + ";opacity:0;pointer-events:none}"
     + ".rtb.in:not(.seen) .rtb-b:before{animation:rtb-pulse 1.9s ease-out 1s infinite}"
     + ".rtb.in:not(.seen) .rtb-b svg{animation:rtb-shake 3.4s ease-in-out 1s infinite}}"
-    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.in .rtb-b:before,.rtn-e i{animation:none!important}}"
+    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.ring .rtb-b svg,.rtb.in .rtb-b:before,.rtn-e i{animation:none!important}}"
     // out of the way of the Christmas Live pop-up and the open phone menu; never on the kids view or on paper
     + "html:has(.rtl.in) .rtb,body.header--menu-open .rtb{opacity:0!important;pointer-events:none!important}"
     + "html.rtt-kids-mode .rtb{display:none!important}@media print{.rtb{display:none}}";
@@ -135,7 +142,7 @@
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
     if (gone || D.hidden) return;
-    if (done() && !isOpen) return leave();   // turned on from the Christmas Live page's own button
+    if (done() && !isOpen && !trainGo) return leave();   // turned on from the Christmas Live page's own button
     try {
       wrap.style.pointerEvents = "none";
       for (var hh = W.innerHeight, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = base, k = 0; k < 4; k++) {
@@ -170,6 +177,7 @@
   // The card is about notifications in the visitor's own browser in every state (Matt, Dec 8: "i want this to be for
   // notifications in their browsers, not just google calendar"). The calendar reminder is one press away, never the first thing.
   function fill(calendar) {
+    if (how === "trains") return fillTrains();
     var s = state(), text, btns, on = '<button type="button" class="rtn-y">Turn on notifications</button>',
       alt = '<button type="button" class="rtn-n rtn-k">Calendar reminder instead</button>';
     if (calendar) {
@@ -197,6 +205,36 @@
       + (calendar || onLive || noPush ? "" : '<a class="rtn-w" href="' + GO + '">Watch now</a>')
       + '<button type="button" class="rtn-n">No thanks</button></div>';
   }
+  // The follow-up on the Christmas Live page. The number is the trains hub's own count of rides with a departure this
+  // weekend (the Worker's /rtt/bell-live.json, t). Without it the card says the same without a number.
+  function fillTrains() {
+    var n = live && +live.t || 0;
+    card.setAttribute("data-state", "trains");
+    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>This weekend</span><b>Christmas trains sell out fast</b></div></div>'
+      + '<span class="rtn-d">' + (n === 1 ? "There is <strong>1</strong> Christmas train" : n ? "There are <strong>" + fmt(n) + "</strong> Christmas trains" : "Christmas trains are") + ' running this weekend. See if there is a Christmas train available near you.</span>'
+      + '<div class="rtn-b"><a class="rtn-g rtn-tr" href="/christmas-train-rides?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-trains">Find a train near you</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
+    ev("live_bell_trains_view", { trains: n });
+  }
+  // nothing else in the way: no pop-up, video player or dialog on screen
+  function busy() {
+    return [].some.call(D.querySelectorAll('.rtl,.rgm,#rxp.on,[aria-modal="true"],[role="dialog"],[data-rtl-hold]'), function (el) {
+      if (el.hasAttribute("data-rtl-hold")) return !0;
+      var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      return r.width > 40 && r.height > 40 && r.bottom > 0 && r.top < W.innerHeight && cs.visibility !== "hidden" && +cs.opacity > .1;
+    });
+  }
+  // The bell rings again and says it (its label, for a moment), then the card opens. It waits for a video to be closed.
+  function trains(tries) {
+    if (gone || !trainGo) return;
+    if (isOpen || D.hidden || busy()) { if ((tries || 0) < 180) setTimeout(function () { trains((tries || 0) + 1); }, 1e3); else endTrains(); return; }
+    var tip = wrap.querySelector(".rtb-tip");
+    tip.textContent = "Christmas trains sell out fast";
+    wrap.classList.remove("ring"); void wrap.offsetWidth; wrap.classList.add("ring", "tip");
+    loadLive(function () {
+      setTimeout(function () { wrap.classList.remove("tip"); tip.textContent = TIP; if (!gone && !isOpen) open("trains"); }, 1700);
+    });
+  }
+  function endTrains() { trainGo = !1; if (done()) setTimeout(leave, 400); }
   // Today's numbers and the three newest videos come from the Worker (/rtt/bell-live.json, kept 10 minutes), asked for
   // only when the card opens. Until they arrive the card holds their place; if they do not, it carries on without them.
   // "More than 900 cities" is the line without them: a floor (922 cities in 54 countries on Dec 8).
@@ -216,15 +254,16 @@
     if (!live) return v.remove();
     v.innerHTML = videos(); if (d) d.innerHTML = numbers();
   }
-  function loadLive() {
-    if (live || asked) return;
+  function loadLive(cb) {
+    var fin = function () { showLive(); if (cb) cb(); };
+    if (live || asked) return fin();
     asked = 1;
-    try { var c = JSON.parse(sessionStorage.getItem("rtl-bell-live") || "null"); if (c && Date.now() - c.t < 6e5) { live = c.d; return showLive(); } } catch (e) {}
-    if (!W.fetch) return showLive();
+    try { var c = JSON.parse(sessionStorage.getItem("rtl-bell-live") || "null"); if (c && Date.now() - c.t < 6e5) { live = c.d; return fin(); } } catch (e) {}
+    if (!W.fetch) return fin();
     fetch("/rtt/bell-live.json").then(function (r) { return r.json(); }).then(function (d) {
       if (d && d.ok && d.c && d.latest && d.latest.length === 3) { live = d; try { sessionStorage.setItem("rtl-bell-live", JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
-      showLive();
-    }).catch(function () { showLive(); });
+      fin();
+    }).catch(fin);
   }
   // while the card says "blocked": the moment the visitor allows notifications in the browser, carry on without another press
   function watch() {
@@ -287,7 +326,8 @@
   function close(method) {
     if (!isOpen) return;
     isOpen = !1; wrap.classList.remove("open"); bell.setAttribute("aria-expanded", "false");
-    if (method) ev("live_push_invite_close", { method: method });
+    if (method) ev(how === "trains" ? "live_bell_trains_close" : "live_push_invite_close", { method: method });
+    if (how === "trains") { how = ""; endTrains(); }
   }
   function leave() {
     if (gone) return;
@@ -297,6 +337,8 @@
   function onCard(e) {
     var t = e.target, c;
     if (t.closest(".rtn-x")) { close("x"); bell.focus(); return; }
+    if (t.closest(".rtn-l")) return close("not_now");
+    if (t.closest("a.rtn-tr")) return ev("live_bell_trains_click", { trains: live && +live.t || 0 });
     if (t.closest(".rtn-k")) { ev("live_push_bell_calendar", { calendar: "open" }); return fill(!0); }
     if (t.closest(".rtn-n")) {
       // "No thanks" puts the bell away for good; the Christmas Live page keeps its own reminder button
@@ -309,7 +351,8 @@
       setTimeout(leave, 6e3);
       return;
     }
-    if ((c = t.closest("b a,a.rtn-w,.rtn-v a"))) return ev("live_push_invite_globe_click", { link: /rtn-w/.test(c.className) ? "watch_now" : c.parentNode.className === "rtn-v" ? "video" : "title" });
+    if ((c = t.closest("b a,a.rtn-w,.rtn-v a"))) try { sessionStorage.setItem("rtl-bell-go", "1"); } catch (x) {}
+    if (c) return ev("live_push_invite_globe_click", { link: /rtn-w/.test(c.className) ? "watch_now" : c.parentNode.className === "rtn-v" ? "video" : "title" });
     turnOn(t.closest(".rtn-y"));
   }
 
@@ -341,6 +384,8 @@
 
     // the invite: the card opens by itself at most twice, three days apart, once the visitor has settled in.
     // It only shows the card. The browser's question still waits for a press on "Turn on notifications".
+    // five seconds into the Christmas Live page (the script itself arrives a few seconds in)
+    if (trainGo) return void setTimeout(trains, Math.max(1500, 5e3 - performance.now()));
     try {
       if (!canPush || Notification.permission !== "default") return;
       if (+get("rtl-bell-n") >= 2 || now - (+get("rtl-bell-t") || 0) < 3 * 864e5) return;
@@ -348,12 +393,7 @@
     } catch (e) { return; }
     var lastBusy = 0, tries = 0, poll = setInterval(function () {
       if (gone || isOpen || done()) return clearInterval(poll);
-      var busy = [].some.call(D.querySelectorAll('.rtl,.rgm,#rxp.on,[aria-modal="true"],[role="dialog"],[data-rtl-hold]'), function (el) {
-        if (el.hasAttribute("data-rtl-hold")) return !0;
-        var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-        return r.width > 40 && r.height > 40 && r.bottom > 0 && r.top < W.innerHeight && cs.visibility !== "hidden" && +cs.opacity > .1;
-      });
-      if (busy) { lastBusy = Date.now(); return; }
+      if (busy()) { lastBusy = Date.now(); return; }
       if (D.hidden || performance.now() < 2e4 || Date.now() - lastBusy < 2e4) return;
       if (++tries > 90) return clearInterval(poll);
       var a = D.activeElement;

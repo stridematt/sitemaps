@@ -12,7 +12,7 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 {
   assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
   new Function(BELL_JS);
-  assert.ok(BELL_JS.length < 22000, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 24000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");
@@ -58,6 +58,10 @@ const GLOBE = { totals: { posts: 3848, countries: 54 }, cities: [
   assert.deepEqual(L, { ok: 1, v: 3848, c: 5, n: 54, latest: [{ id: "18141416065647805", hub: "richmond-ca", city: "Richmond" }, { id: "17999000808104636", hub: "gallatin-tn", city: "Gallatin" }, { id: "17918694168589704", hub: "sacramento-ca", city: "Sacramento" }] },
     "three newest videos, one per city, numeric ids only, the city's name from the list when the video has none; every city with videos is counted");
   assert.deepEqual(bellLive(null), { ok: 0 });
+  // Dec 8 2026: the trains running this weekend ride along, for the card on the Christmas Live page
+  assert.equal(bellLive(globeIndex(GLOBE), 193).t, 193);
+  assert.deepEqual(bellLive(null, 193), { ok: 0, t: 193 });
+  assert.ok(!("t" in bellLive(globeIndex(GLOBE), 0)));
   assert.equal(BELL_LIVE_PATH, "/rtt/bell-live.json");
   assert.ok(BELL_JS.includes(BELL_LIVE_PATH) && BELL_JS.includes("/rtt/live-thumb/"));
   console.log("ok bell live numbers");
@@ -94,14 +98,25 @@ function load(ls, opt = {}) {
     assert.equal(w.__rtlAsk, 1);
     w.close();
   }
+  // Dec 8 2026: come to Christmas Live from the bell's card: the bell loads there for its trains follow-up, even for a subscriber
+  {
+    const mk = (path, go) => new JSDOM(bellInject(page, path), { url: "https://www.rallytakesthetrain.com" + path, runScripts: "dangerously", pretendToBeVisual: true,
+      beforeParse(x) { x.localStorage.setItem("rg-push", "1"); if (go) x.sessionStorage.setItem("rtl-bell-go", "1"); } }).window;
+    w = mk("/christmas-live-around-the-world", true); await wait(2700);
+    assert.ok(w.document.querySelector("script[src*='/rtt/bell.']"), "the follow-up loads the bell"); w.close();
+    w = mk("/christmas-live-around-the-world", false); await wait(2700);
+    assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), "not without the mark"); w.close();
+    w = mk("/our-story", true); await wait(2700);
+    assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), "only on the Christmas Live page"); w.close();
+  }
   console.log("ok bell loader");
 }
 // the bell in a browser
-async function bell(setup, path = "/our-story", html = page) {
+async function bell(setup, path = "/our-story", html = page, after = 60) {
   const events = [];
   const dom = new JSDOM(html, { url: "https://www.rallytakesthetrain.com" + path, runScripts: "dangerously", pretendToBeVisual: true,
     beforeParse(w) { w.gtag = (a, name, p) => events.push(name + (p && (p.state || p.method || p.source || p.answer) ? ":" + (p.state || p.method || p.source || p.answer) : "")); setup && setup(w); } });
-  const w = dom.window; w.eval(BELL_JS); await wait(60);
+  const w = dom.window; w.eval(BELL_JS); await wait(after);
   w.document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("a")) e.preventDefault(); });   // jsdom cannot follow links
   return { w, d: w.document, events, q: (s) => w.document.querySelector(s), click: (s) => w.document.querySelector(s).dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true })) };
 }
@@ -245,6 +260,53 @@ const push = (perm, answer) => (w) => {
   t.click(".rtb-b");
   assert.ok(t.q(".rtn-b").firstChild.matches("a.rtn-w.rtn-g") && t.d.querySelectorAll("a.rtn-w").length === 1);
   t.w.close();
+
+  // Dec 8 2026, the trains follow-up: a press on a link to Christmas Live in the card leaves a mark for the tab ...
+  t = await bell(withLive("default", "granted"));
+  t.click(".rtb-b"); await wait(30);
+  t.click("a.rtn-w");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-go"), "1");
+  t.w.close();
+  // ... and on the Christmas Live page the bell rings again and says it, for a subscriber too, once
+  const LIVE_T = { ...LIVE3, t: 193 };
+  const trainsSetup = (lv, subscribed = true) => (w) => { push("granted", "granted")(w); if (subscribed) w.localStorage.setItem("rg-push", "1"); w.sessionStorage.setItem("rtl-bell-go", "1");
+    w.performance.now = () => 9e3; const f = w.fetch; w.fetch = async (u, o) => String(u) === "/rtt/bell-live.json" ? { ok: true, json: async () => lv } : f(u, o); };
+  t = await bell(trainsSetup(LIVE_T), "/christmas-live-around-the-world", page, 1700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn"), "the bell is there, the card not yet");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-go"), null, "the mark is used once");
+  assert.equal(t.q(".rtb-tip").textContent, "Christmas trains sell out fast");
+  assert.ok(t.q(".rtb").classList.contains("ring") && t.q(".rtb").classList.contains("tip"), "it rings and says it");
+  await wait(1900);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "trains");
+  assert.equal(t.q(".rtn b").textContent, "Christmas trains sell out fast");
+  assert.equal(t.q(".rtn-d").textContent, "There are 193 Christmas trains running this weekend. See if there is a Christmas train available near you.");
+  assert.equal(t.q("a.rtn-tr").getAttribute("href"), "/christmas-train-rides?utm_source=site&utm_medium=bell&utm_campaign=christmas-trains");
+  assert.equal(t.q(".rtb-tip").textContent, "Get Christmas Live notifications", "the label is the bell's own again");
+  t.click("a.rtn-tr");
+  assert.ok(t.events.includes("live_bell_trains_view") && t.events.includes("live_bell_trains_click"), String(t.events));
+  t.click(".rtn-l"); await wait(1000);
+  assert.ok(!t.q(".rtb"), "Not now: a subscriber's bell goes away again");
+  assert.equal(t.w.localStorage.getItem("rtl-bell-off"), null, "and it is not a No thanks");
+  t.w.close();
+  // no number to be had: the same card without one; one train: singular
+  t = await bell(trainsSetup({ ok: 0 }), "/christmas-live-around-the-world", page, 3700);
+  assert.equal(t.q(".rtn-d").textContent, "Christmas trains are running this weekend. See if there is a Christmas train available near you.");
+  t.w.close();
+  t = await bell(trainsSetup({ ...LIVE3, t: 1 }), "/christmas-live-around-the-world", page, 3700);
+  assert.match(t.q(".rtn-d").textContent, /^There is 1 Christmas train running this weekend\./);
+  t.w.close();
+  // a visitor who has not turned notifications on keeps the bell after the trains card, and the bell opens its own card again
+  t = await bell(trainsSetup(LIVE_T, false), "/christmas-live-around-the-world", page, 3700);
+  t.click(".rtn-x"); await wait(600);
+  assert.ok(t.q(".rtb"));
+  t.click(".rtb-b");
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "ask");
+  t.w.close();
+  // not from the bell, or on another page: no follow-up
+  t = await bell((w) => { push("granted", "granted")(w); w.localStorage.setItem("rg-push", "1"); }, "/christmas-live-around-the-world", page, 200);
+  assert.ok(!t.q(".rtb")); t.w.close();
+  t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-go", "1"); w.performance.now = () => 9e3; }, "/our-story", page, 3700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.sessionStorage.getItem("rtl-bell-go") === "1", "the mark waits for the Christmas Live page"); t.w.close();
 
   // not shown: already on, a reminder saved, No thanks, the kids view, checkout
   for (const k of ["rg-push", "rg-rem", "rtl-bell-off"]) { t = await bell((w) => w.localStorage.setItem(k, "1")); assert.ok(!t.q(".rtb"), k); t.w.close(); }

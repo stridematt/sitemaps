@@ -76,6 +76,21 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   240 by 320). If the numbers cannot be had, the card drops the videos row and says "more than 900 cities".
   `live_push_invite_globe_click` carries `link`: `title`, `watch_now` or `video`; `live_push_invite_close` also has
   `method: swipe`.
+- **From the bell to Christmas Live, then to the trains** (Matt, Dec 8: "if they navigate to the live from the bell ...
+  the bell rings again after 5 seconds on the live page and says Christmas trains sell out fast, there are x trains
+  running this weekend ... and send them to /christmas-train-rides"). A press on any of the card's links to Christmas
+  Live (the title, a video, "Watch now") leaves a mark for the tab (`sessionStorage` `rtl-bell-go`). On the Christmas
+  Live page, five seconds in, the bell rings, its label says "Christmas trains sell out fast" for a moment, and a small
+  card opens: "There are 193 Christmas trains running this weekend. See if there is a Christmas train available near
+  you.", a gold "Find a train near you" to `/christmas-train-rides` (`utm_medium=bell`,
+  `utm_campaign=christmas-trains`) and "Not now".
+  - The number is the trains hub's own count of rides with a departure this weekend (`trWeekendN` in `trains.js`),
+    sent as `t` in `/rtt/bell-live.json`. Without it the card says "Christmas trains are running this weekend."
+  - It waits while a video, a pop-up or a dialog is on screen, and shows once per arrival from the bell.
+  - It shows for a subscriber too (the loader makes that one exception); their bell goes away again when the card is
+    closed. "Not now" only closes this card. It is not a "No thanks".
+  - GA4: `live_bell_trains_view` and `live_bell_trains_click` (`trains`: the number shown), `live_bell_trains_close`
+    (`method`: `x`, `not_now`, `esc`, `swipe`, `bell`).
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
@@ -92,7 +107,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
 
 | | Before | Now |
 |---|---|---|
-| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 21 KB, 7 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 23 KB, 7.4 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
 | On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
 | `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
 
