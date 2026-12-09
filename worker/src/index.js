@@ -11021,11 +11021,30 @@ RTT_REDIRECTS["/virginia-events/roanoke/best-christmas-activities/this-weekend"]
 var VA_GUIDE_NAMES = { "/virginia-events/best-christmas-activities": "Virginia", "/virginia-events/northern-virginia/best-christmas-activities": "Northern Virginia",
   "/virginia-events/hampton-roads/best-christmas-activities": "Hampton Roads", "/virginia-events/roanoke-blue-ridge/best-christmas-activities": "Roanoke and the Blue Ridge",
   "/virginia-events/richmond/best-christmas-activities": "Richmond", "/virginia-events/norfolk/best-christmas-activities": "Norfolk", "/virginia-events/virginia-beach/best-christmas-activities": "Virginia Beach" };
+/* Dec 9 2026 (Matt): Alabama's town pages and the old state page 301 to the Alabama guides that took them in
+   (docs/alabama-regions.md). Huntsville and Mobile searchers land on their region guides; Alabaster, Homewood and Vestavia
+   Hills now live on the Birmingham guide, Prattville and Millbrook on the Montgomery guide. */
+var AL_GUIDES = {
+  "/alabama-events/north-alabama/best-christmas-activities": ["albertville", "decatur", "gadsden", "huntsville"],
+  "/alabama-events/mobile-gulf-coast/best-christmas-activities": ["daphne", "foley", "mobile", "saraland"],
+  "/alabama-events/birmingham/best-christmas-activities": ["alabaster", "homewood", "vestavia-hills"],
+  "/alabama-events/montgomery/best-christmas-activities": ["millbrook", "prattville"],
+  "/alabama-events/best-christmas-activities": ["auburn", "dothan", "enterprise", "opelika", "tuscaloosa"]
+};
+for (const [g, towns] of Object.entries(AL_GUIDES)) for (const t of towns) {
+  RTT_REDIRECTS[`/christmas-events/${t}-al`] = g; RTT_REDIRECTS[`/christmas-events/${t}-al/this-weekend`] = g + "/this-weekend";
+}
+RTT_REDIRECTS["/christmas-events/alabama"] = "/alabama-events/best-christmas-activities";
+RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-christmas-activities/this-weekend";
+Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
+  "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
+  "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
+var GUIDE_STATE_RE = /\/(?:virginia|alabama)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
-  if (!html || !html.includes("/virginia-events/")) return html;
+  if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
   let out = html.replace(/<ol class="rvx-crumb">([\s\S]*?)<\/ol>/g, (m, inner) => {
-    if (!inner.includes("/virginia-events/")) return m;
+    if (!GUIDE_STATE_RE.test(inner)) return m;
     let last = ""; const keep = [];
     for (const li of inner.match(/<li\b[\s\S]*?<\/li>/g) || []) {
       const k = key((li.match(/href="([^"]+)"/) || [])[1]);
@@ -11035,7 +11054,7 @@ function crumbTidy(html) {
     return `<ol class="rvx-crumb">${keep.join("")}</ol>`;
   });
   out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => {
-    if (!j.includes('"BreadcrumbList"') || !j.includes("/virginia-events/")) return m;
+    if (!j.includes('"BreadcrumbList"') || !GUIDE_STATE_RE.test(j)) return m;
     let o; try { o = JSON.parse(j); } catch (e) { return m; }
     let ch = false;
     for (const n of (Array.isArray(o["@graph"]) ? o["@graph"] : [o])) {

@@ -621,8 +621,14 @@ var VA_GUIDE_NAMES = { "/virginia-events/best-christmas-activities": "Virginia",
   (`VA_GUIDE_NAMES`) and drops a step that repeats the one before. Old event breadcrumbs were Christmas Events > Virginia
   > Town; they become Christmas Events > Virginia > Region > event, or Christmas Events > Virginia > event when the town
   went to the state guide. Both the visible `ol.rvx-crumb` and the `BreadcrumbList`.
-- For the next state: copy this block with that state's names (or generalize `VA_GUIDES` into a map by state) and extend
-  `crumbTidy`'s `"/virginia-events/"` check.
+- For the next state: copy the `AL_GUIDES` block (Alabama, Dec 9) with that state's names, add its guides to
+  `VA_GUIDE_NAMES` with `Object.assign`, and add the state to `GUIDE_STATE_RE` (the check `crumbTidy` runs first).
+- City-flagship guides can take in suburbs too (Alabama: Birmingham and Montgomery). First add the suburbs' upcoming
+  events as cards: `tools/regions/al/suburb_cards.py` builds them in the guide's own card layout (its first card is the
+  template) and `tools/flagship/batch/add_cards.py` inserts them with their Event data. The stored post body is exactly
+  the served `ke-gated` region, so save it whole from the admin tab after a backup (check the stored copy equals the
+  served region first). Counts in the text heal themselves from the cards. Check the guide does not already list an
+  event under another name (Vestavia Hills' Breakfast with Santa was already there).
 - SQL (`va-merge.sql`, written from the same map): each town's events get `city_path` = their guide, the town's listings
   are copied to the guide, and the town rows (and the old Roanoke guide) become `gone`:
 
