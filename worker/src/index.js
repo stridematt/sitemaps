@@ -3,6 +3,7 @@ import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, n
 import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, homeFind } from "./livelink.js";
+import { addKirkus, isKirkusPath } from "./kirkus.js";
 import { cookieSlim } from "./cookiebar.js";
 import { noSticky } from "./nosticky.js";
 import { hubPill } from "./hubpill.js";
@@ -10495,7 +10496,7 @@ function runHealer0(kind, html, live, path, today, cardDb) {
   const mod = live.mod && live.mod[path];
   let out = null;
   if (kind === "hub") { out = healHub(html, live, { day: today, mod }); const hp = hubPill(out || html); if (hp !== (out || html)) out = hp; }   // Dec 9 2026: the main search opens the header search (hubpill.js)
-  else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
+  else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") { out = healHome(html, live); if (isKirkusPath(path)) { try { const k = addKirkus(out || html); if (k) out = k; } catch (e) { console.log("kirkus", e && e.message); } } }   // Dec 9 2026: Kirkus quote, home page only (kirkus.js)
   else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } try { const t12 = mdFaqLocal(out || html, today); if (t12) out = t12; } catch (e) { console.log("faq local", e && e.message); } try { const t10 = mdShareCounts(out || html); if (t10) out = t10; } catch (e) { console.log("share counts", e && e.message); } try { const t11 = mdDropSoonHead(out || html); if (t11 !== (out || html)) out = t11; } catch (e) { console.log("soon head", e && e.message); } }
   else return null;
   const base = out || html;
