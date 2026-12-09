@@ -1,7 +1,8 @@
 // Render the Worker's museum layer locally: node xm.mjs <worktree> <slug>
 // Prints title, description, H1, the opener, the Christmas FAQ answers and the Events the Worker would add.
 import fs from "fs";
-const [wt, slug] = process.argv.slice(2);
+import { resolve as __res } from "node:path";
+const [wt0, slug] = process.argv.slice(2), wt = __res(wt0 || ".");  // Dec 9 2026: "." works too
 const TR = await import(wt + "/worker/src/trains.js");
 const D = JSON.parse(fs.readFileSync(wt + "/tools/trains/trains.json"));
 const T = TR.trIndex(D, null); TR.trState.data = D; TR.trState.ix = T; TR.trState.at = Date.now();

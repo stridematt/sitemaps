@@ -51,12 +51,12 @@ with Playwright (`/opt/node-tools/node_modules/playwright`; elsewhere `npm i pla
 `axe-core` in `tools/ce/audit/node_modules`. Curl to rallytakesthetrain.com needs a browser user agent
 (`-A "Mozilla/5.0 Chrome/131"`). Not needed and not to be touched: Cloudflare's dashboard, account settings (ask Matt).
 
-**State on Dec 9, 2026, 09:30 Pacific.** 30 of 46 done. 24 are merged and live (batch 5, #912, merged at 08:11 and
-checked live after the merge), and the batch 6 PR (`museums/batch-6`) adds the Worker layer for six more whose posts are
-already published (River Fox Train, Hesston, Wilmington & Western, Granite State, SAM Shortline, Age of Steam). 16 are
-left, in `tools/museum/agent/queue.txt` (a page is done when its `MUSEUM_XMAS` entry has a `hook` on `origin/main`). No
-post is half published (all six checked with `stored.js` and read back after `publish.js`). Start the next session at
-section 10, "Resume here".
+**State on Dec 9, 2026, 10:20 Pacific.** 36 of 46 done. 30 are merged and live (batch 6, #919, checked live after the
+merge; #926 retitled six ride pages for this weekend's Christmas and Santa searches), and the batch 7 PR
+(`museums/batch-7`) adds the Worker layer for six more whose posts are already published (Danbury, Cooperstown &
+Charlotte Valley, Berkshire Scenic, Roaring Camp, Hoosier Valley, Florida Railroad Museum). 10 are left, in
+`tools/museum/agent/queue.txt` (a page is done when its `MUSEUM_XMAS` entry has a `hook` on `origin/main`). No post is
+half published (each read back equal after `publish.js`). Start the next session at section 10, "Resume here".
 
 **How to work.**
 - *One agent, one page*: follow `tools/museum/agent/BRIEF.md` from top to bottom. It ends with a PR for Matt.
@@ -80,7 +80,7 @@ why. No em dashes, no exclamation marks, never "magical", in reports as on pages
 | Pages with coordinates in their structured data | 106 of 106 |
 | Pages with a nearby Viator city (within 160 km) | 100 (no widget on the other 6) |
 | Pages with a YouTube video (now a tap-to-play poster) | 20 |
-| Pages with every step below done, including a history hook | 30 of the 46 FareHarbor commission guides (24 live, 6 in the batch 6 PR; section 0 and section 10) |
+| Pages with every step below done, including a history hook | 36 of the 46 FareHarbor commission guides (30 live, 6 in the batch 7 PR; section 0 and section 10) |
 
 Colebrookdale is the reference. When in doubt, open it and match it.
 
@@ -644,6 +644,32 @@ create it once (`indexedDB.open('rtt-backups', 1)`, object store `backups`, keyP
 titles say "Christmas Train", "Santa Train" or the train's name (SAM Shortline: "Cordele GA Train Ride 2026: SAM
 Shortline Tickets"; Zanesville set the pattern).
 
+## 9h. What batch 7 taught (Dec 9, six agents, the lead publishes)
+
+**The pre-report scan works.** The board listed what the lead caught in batch 6 (untagged FareHarbor URLs in JSON-LD,
+book art, countdowns, unsupported lines, contrast); every agent ran it and the lead found none of them this time. Keep
+the scan on the board for every batch. The agents also found what no checklist named: stale "left" counts in headings
+and teasers, a visit claim ("When we visited"), copy that pointed at the Worker ("The Worker block above").
+
+**`names` can carry the article.** `names: { "<ride id>": "the Santa Train" }` makes the opener read "This Christmas,
+the Santa Train runs"; the questions and the ride page drop the article. Use it for any train named with a common noun
+(Santa Train, North Pole Express, First Gift Express). A name that starts with "The" in the ride data ("The Tinseliner")
+is lowercased after "This Christmas,". A one-day train no longer repeats its date ("runs Dec 12, 2026").
+
+**Shared fixes in this batch (now the baseline).** `trMuseumHero`'s "next train" skips sold-out dates and uses the
+page's name; the Christmas schedule answer takes its times from the open dates' own departures (`sched` less
+`sold_times`); `xm.mjs` takes a relative worktree path.
+
+**Ride page titles go with the page (#926, and three more here).** Search Console shows the Christmas and Santa train
+searches on the ride pages at positions 6 to 10 with CTRs far under the line, mostly in the last 7 days. A ride's
+`seo` block in `tools/trains/stories/<state>.json` (titles of 60 or fewer, a short `lead` so the next train's date still
+fits the description) leads with those searches; it reaches the page at the next ride data build. Agents may propose
+one for their own rides (Cooperstown Christmas Train, Santa Cruz Christmas Train, North Pole Express Parrish FL here).
+Never "Polar Express" for a train that is not licensed.
+
+**If the admin tab moves.** Someone used the tab between publishes and it ended on a public page, where the admin API
+answers 401 and `window.__pub` is gone. Ask before taking it back to `/config/`, then load `__pub` again.
+
 ## 10. Status and open items
 
 - **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, only museums whose Christmas train books on
@@ -659,21 +685,25 @@ Shortline Tickets"; Zanesville set the pattern).
   Heritage Center. After the merge: `audit_page.py` all passed, `buttons.mjs` ok, every own ride page shows its history
   link, screenshots looked at. Oregon Rail Heritage Center had two post-CSS faults (sold date chips 4.29 to 1 from
   `opacity:.6`; `button.amx-link` 20px tall); fixed in its builder and republished (commit 451932e, publish date kept).
-- **Batch 6 (PR `museums/batch-6`), posts published Dec 9 08:53 to 09:05 Pacific, Worker layer in the PR:** River Fox
-  Train, Hesston Steam Museum, Wilmington & Western, Granite State Railway, SAM Shortline, Age of Steam Roundhouse. The
-  agents built and pushed; the lead reviewed each, set `PUBLISH_AT`, rebuilt, committed and published every post with
-  `publish.js`. Live before the merge: `audit_page.py` passes every line except the hook (needs the merge) and River
-  Fox's "Magical" in the Book instantly label (shared fix in the PR); `qa.mjs` clean on all six; screenshots looked at.
-  After the merge: section 11 step 5 on all six.
+- **Batch 6 (#919, merged Dec 9 09:18), live and checked:** River Fox Train, Hesston, Wilmington & Western, Granite State,
+  SAM Shortline, Age of Steam. After the merge: `audit_page.py` all passed on all six, `buttons.mjs` ok, all 10 ride
+  pages show their history link, one JSON-LD block with no book art. #926 (merged 09:43) gave six of their ride pages
+  titles for this weekend's Christmas and Santa searches (section 9h).
+- **Batch 7 (PR `museums/batch-7`), posts published Dec 9 10:03 to 10:07 Pacific, Worker layer in the PR:** Danbury,
+  Cooperstown & Charlotte Valley, Berkshire Scenic, Roaring Camp, Hoosier Valley, Florida Railroad Museum. Same flow as
+  batch 6 (section 9g). Live before the merge: `audit_page.py` passes every line except the hook (needs the merge),
+  `qa.mjs` clean apart from Cooperstown's Museum Verified seal text (11.5px, as on Colebrookdale) and Hoosier's Instagram
+  fallback link (replaced by the embed). After the merge: section 11 step 5 on all six.
 - **Resume here (the next pages, in order):** `tools/museum/agent/queue.txt`, starting with
-  `danbury-railway-museum-connecticut`. None of the 16 has been started.
-  The Dec 9 batch 6 claims folder (`/home/claude/museum-queue6/claims/`) lived in one session's workspace only; a new
-  session makes its own (section 11).
-- **Shared items still open (batch 6 reports):** the Christmas Event's `subEvent` list still includes dates that have
-  passed (Hesston's Dec 5 and 6, from the ride data's `dates`; `trMuseumXmasEvents` could leave them out); the panel's
-  Christmas card starts its range at the ride data's first date even after it passed (Wilmington: "Dec 3 to Dec 31";
-  the opener already says "through"); the local preview the agents built (`/tmp/granite/sim/sim.mjs`, the River Fox
-  Miniflare run) is worth turning into `tools/museum/agent/preview.mjs`, since agents could not publish this batch.
+  `leadville-colorado-and-southern-railroad`. None of the 10 has been started. Claims folders live in one session's
+  workspace only; a new session makes its own (section 11).
+- **Shared items still open:** the Christmas Event's `subEvent` list still includes dates that have passed (Hesston,
+  Berkshire, Danbury; `trMuseumXmasEvents` could leave them out); the panel's Christmas card starts its range at the ride
+  data's first date even after it passed (Wilmington: "Dec 3 to Dec 31"); a repo preview tool
+  (`tools/museum/agent/preview.mjs`): four agents each rebuilt one in /tmp (the newest, `/tmp/roaring/sim/`, generates
+  the exports from current `trains.js`); the ny-milford ride data's `about` says "up to Cooperstown and back" (the
+  railroad gives a 10-mile round trip from Milford); Cooperstown's ride cards' "May" numeral touches its heading at
+  1360px (the post's own `ccv-css`).
 - **Questions waiting for Matt (put them in each PR until he answers):** facts sourced only to Wikipedia, a travel blog
   or a newspaper (Minnesota's older history, Ma & Pa's 77-mile route length, Zanesville & Western's founding story; Age
   of Steam, Hesston, River Fox and Wilmington & Western still list Wikipedia in Sources; River Fox's "cut off from the
@@ -681,7 +711,12 @@ Shortline Tickets"; Zanesville set the pattern).
   "restored", East Broad Top's April 14, 1956); whether to add Minnesota's sensory-friendly Santa day (Dec 21) to the
   ride data; sources that disagree (Granite State's own history dates the Lincoln end to 1848, the NH DOT history to
   1895, both kept and attributed; SAM Shortline's Deluxe "all ages" on its site and "13+" on FareHarbor; Age of Steam's
-  site says children 3 to 17, FareHarbor sells 3 to 16, the page follows FareHarbor).
+  site says children 3 to 17, FareHarbor sells 3 to 16, the page follows FareHarbor); batch 7: Danbury, Cooperstown and
+  Hoosier Valley still list Wikipedia in Sources; Danbury's turntable 1916 (National Register) or 1917 (museum), both
+  attributed; Berkshire's Lenox Station donation 1986 or 1987 and first Hoosac Valley rides 2015 or 2016, both
+  attributed; Berkshire's marker text read on hmdb.org (a transcription); "Mistletoe Magic" shown as "the Mistletoe
+  Cabaret Train" because of the house ban on "magic" (keep, or use the railroad's name?); Florida Railroad Museum's
+  founding year left out (sources say 1981, 1982 or 1984).
 - **D1:** after each merge, once the next ride data build has run, Matt runs
   `cd ~/sitemaps && git pull && npx wrangler d1 execute rally-events --remote --file tools/trains/seed.sql`.
 - Every page gets its own researched history `hook` and `histLine` (section 8, steps 5 and 7) and its own `desc` (section 3a).
