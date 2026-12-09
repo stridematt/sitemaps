@@ -26,7 +26,7 @@ src = open(sys.argv[1]).read()
 AM = open(__file__.rsplit("/", 1)[0] + "/arkansas-and-missouri-railroad-springdale.html").read()
 URL = "https://www.rallytakesthetrain.com/museums/" + SLUG
 CHECKED = "December 9, 2026"
-PUB = sys.argv[3] if len(sys.argv) > 3 else "2026-12-09T02:30:00-08:00"
+PUB = sys.argv[3] if len(sys.argv) > 3 else "2026-12-09T01:45:00-08:00"
 
 
 def one(hay, a, b, incl_b=True):
