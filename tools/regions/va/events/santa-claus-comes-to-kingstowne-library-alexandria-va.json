@@ -1,0 +1,223 @@
+{
+ "slug": "santa-claus-comes-to-kingstowne-library-alexandria-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Santa Claus Comes to Kingstowne",
+  "start_date": "2026-12-11",
+  "end_date": "2026-12-11",
+  "start_time": "15:00",
+  "end_time": "17:00",
+  "timezone": "America/New_York",
+  "website": "https://librarycalendar.fairfaxcounty.gov/",
+  "ticket_link": "https://librarycalendar.fairfaxcounty.gov/event/17094483",
+  "venue_name": "Kingstowne Regional Library",
+  "venue_city": "Alexandria",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Fairfax County Public Library",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Santa Claus Comes to Kingstowne",
+  "title": "Santa Claus Comes to Kingstowne 2026 | Alexandria, VA",
+  "description": "Santa Claus Comes to Kingstowne: Dec 11, Kingstowne Regional Library, Alexandria, VA. No fee listed by the library.",
+  "where_short": "Kingstowne Regional Library, Alexandria",
+  "when_long": "Friday, December 11, 2026, 3 to 5 pm",
+  "when_short": "Dec 11",
+  "cost_short": "No fee listed by the library",
+  "ages_short": "Birth to age 5",
+  "about": [
+   "Kingstowne Regional Library welcomes Santa for visits and pictures, with festive activities around the room. It is for children from birth to five."
+  ],
+  "ld_description": "Kingstowne Regional Library welcomes Santa for visits and pictures, with festive activities around the room. It is for children from birth to five.",
+  "schedule_note": "Dates and times come from Fairfax County Public Library's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "No fee listed by the library"
+   ]
+  ],
+  "price_note": "Prices are set by Fairfax County Public Library and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Kingstowne Regional Library",
+    "name": "Kingstowne Regional Library",
+    "street": "7130 Silver Lake Blvd",
+    "city": "Alexandria",
+    "zip": "22315",
+    "geo": [
+     38.76346,
+     -77.15542
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "The library asks for one registration per family, under one name.",
+  "faq": [
+   [
+    "When is Santa Claus Comes to Kingstowne in 2026?",
+    "Friday, December 11, 2026, 3 to 5 pm."
+   ],
+   [
+    "Where is Santa Claus Comes to Kingstowne?",
+    "Kingstowne Regional Library, 7130 Silver Lake Blvd, Alexandria, VA 22315."
+   ],
+   [
+    "How much does Santa Claus Comes to Kingstowne cost?",
+    "No fee listed by the library."
+   ],
+   [
+    "What ages is Santa Claus Comes to Kingstowne for?",
+    "Birth to age 5."
+   ],
+   [
+    "Do you need to sign up for Santa Claus Comes to Kingstowne?",
+    "Sign-up: required ahead of time. Details are on Fairfax County Public Library's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Northern Virginia",
+    "url": "/virginia-events/northern-virginia/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "santa crafts",
+   "fl": "",
+   "town": "Alexandria"
+  },
+  "hero_sub": "Kingstowne Regional Library welcomes Santa for visits and pictures, with festive activities around the room.",
+  "card": {
+   "tag": "Santa visit",
+   "date_badge": [
+    "Dec",
+    "11",
+    "Fri"
+   ],
+   "when": "Friday, December 11, 2026, 3 to 5 pm",
+   "where": "Kingstowne Regional Library, Alexandria",
+   "cost": "No fee listed by the library",
+   "ages": "Birth to age 5",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Alexandria, VA",
+  "hero_chips": [
+   "Dec 11",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Fairfax County Public Library.",
+  "card_pills": [
+   "Santa visit"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Friday, December 11, 2026, 3 to 5 pm",
+    ""
+   ],
+   [
+    "where",
+    "Kingstowne Regional Library",
+    "7130 Silver Lake Blvd, Alexandria"
+   ],
+   [
+    "cost",
+    "No fee listed by the library",
+    ""
+   ],
+   [
+    "ages",
+    "Birth to age 5",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Fairfax County Public Library"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Fairfax County Public Library.",
+  "organizer_url": "https://librarycalendar.fairfaxcounty.gov/",
+  "dates_list": [
+   [
+    "Friday, December 11, 2026",
+    "3 pm to 5 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/bright-nights-at-cameron-run-alexandria-va",
+    "tag": "Christmas lights",
+    "name": "Bright Nights: the Winter Village at Cameron Run",
+    "when": "Dec 9",
+    "where": "Alexandria",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/waterskiing-santa-show-at-the-alexandria-waterfront-va",
+    "tag": "Holiday show",
+    "name": "Waterskiing Santa Show at the Alexandria Waterfront",
+    "when": "Dec 24",
+    "where": "Alexandria",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Northern Virginia",
+  "quick": [
+   [
+    "When is Santa Claus Comes to Kingstowne in 2026?",
+    "Friday, December 11, 2026, 3 to 5 pm."
+   ],
+   [
+    "Where is Santa Claus Comes to Kingstowne?",
+    "Kingstowne Regional Library, 7130 Silver Lake Blvd, Alexandria, VA 22315."
+   ],
+   [
+    "How much does Santa Claus Comes to Kingstowne cost?",
+    "No fee listed by the library."
+   ],
+   [
+    "What ages is Santa Claus Comes to Kingstowne for?",
+    "Birth to age 5."
+   ],
+   [
+    "Do you need to sign up for Santa Claus Comes to Kingstowne?",
+    "Sign-up: required ahead of time. Details are on Fairfax County Public Library's page, linked on this page."
+   ],
+   [
+    "Who runs Santa Claus Comes to Kingstowne?",
+    "Santa Claus Comes to Kingstowne is hosted by Fairfax County Public Library. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://librarycalendar.fairfaxcounty.gov/event/17094483"
+  }
+ }
+}

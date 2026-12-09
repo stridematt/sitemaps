@@ -1,0 +1,231 @@
+{
+ "slug": "grinch-movie-matinee-at-oakton-library-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Movie Matinee and Grinch Activities at Oakton Library",
+  "start_date": "2026-12-21",
+  "end_date": "2026-12-21",
+  "start_time": "14:30",
+  "end_time": "16:00",
+  "timezone": "America/New_York",
+  "website": "https://librarycalendar.fairfaxcounty.gov/",
+  "ticket_link": "https://librarycalendar.fairfaxcounty.gov/event/18000937",
+  "venue_name": "Oakton Library",
+  "venue_city": "Oakton",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Fairfax County Public Library",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Movie Matinee and Grinch Activities at Oakton Library",
+  "title": "Movie Matinee and Grinch Activities at Oakton Library 2026",
+  "description": "Movie Matinee and Grinch Activities at Oakton Library: Dec 21, Oakton Library, Oakton, VA. No fee listed by the library.",
+  "where_short": "Oakton Library, Oakton",
+  "when_long": "Monday, December 21, 2026, 2:30 to 4 pm",
+  "when_short": "Dec 21",
+  "cost_short": "No fee listed by the library",
+  "ages_short": "All ages",
+  "about": [
+   "How the Grinch Stole Christmas on the big screen, with Grinch activities and light refreshments, part of the library’s Winter Reading Adventure."
+  ],
+  "ld_description": "How the Grinch Stole Christmas on the big screen, with Grinch activities and light refreshments, part of the library’s Winter Reading Adventure.",
+  "schedule_note": "Dates and times come from Fairfax County Public Library's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "No fee listed by the library"
+   ]
+  ],
+  "price_note": "Prices are set by Fairfax County Public Library and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Oakton Library",
+    "name": "Oakton Library",
+    "street": "10304 Lynnhaven Pl",
+    "city": "Oakton",
+    "zip": "22124",
+    "geo": [
+     38.88396,
+     -77.30255
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "The Monday of winter break is a long afternoon at home; this fills it.",
+  "faq": [
+   [
+    "When is Movie Matinee and Grinch Activities at Oakton Library in 2026?",
+    "Monday, December 21, 2026, 2:30 to 4 pm."
+   ],
+   [
+    "Where is Movie Matinee and Grinch Activities at Oakton Library?",
+    "Oakton Library, 10304 Lynnhaven Pl, Oakton, VA 22124."
+   ],
+   [
+    "How much does Movie Matinee and Grinch Activities at Oakton Library cost?",
+    "No fee listed by the library."
+   ],
+   [
+    "What ages is Movie Matinee and Grinch Activities at Oakton Library for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Movie Matinee and Grinch Activities at Oakton Library?",
+    "Sign-up: check the host’s page. Details are on Fairfax County Public Library's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Northern Virginia",
+    "url": "/virginia-events/northern-virginia/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "show crafts",
+   "fl": "",
+   "town": "Oakton"
+  },
+  "hero_sub": "How the Grinch Stole Christmas on the big screen, with Grinch activities and light refreshments, part of the library’s Winter Reading Adventure..",
+  "card": {
+   "tag": "Holiday movie",
+   "date_badge": [
+    "Dec",
+    "21",
+    "Mon"
+   ],
+   "when": "Monday, December 21, 2026, 2:30 to 4 pm",
+   "where": "Oakton Library, Oakton",
+   "cost": "No fee listed by the library",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Oakton, VA",
+  "hero_chips": [
+   "Dec 21",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Fairfax County Public Library.",
+  "card_pills": [
+   "Holiday movie"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Monday, December 21, 2026, 2:30 to 4 pm",
+    ""
+   ],
+   [
+    "where",
+    "Oakton Library",
+    "10304 Lynnhaven Pl, Oakton"
+   ],
+   [
+    "cost",
+    "No fee listed by the library",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Fairfax County Public Library"
+   ],
+   [
+    "Sign-up",
+    "Check the host’s page"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Fairfax County Public Library.",
+  "organizer_url": "https://librarycalendar.fairfaxcounty.gov/",
+  "dates_list": [
+   [
+    "Monday, December 21, 2026",
+    "2:30 pm to 4 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/bull-run-festival-of-lights-and-holiday-village-centreville-va",
+    "tag": "Christmas lights",
+    "name": "Bull Run Festival of Lights and Holiday Village",
+    "when": "Dec 9",
+    "where": "Centreville",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/bright-nights-at-cameron-run-alexandria-va",
+    "tag": "Christmas lights",
+    "name": "Bright Nights: the Winter Village at Cameron Run",
+    "when": "Dec 9",
+    "where": "Alexandria",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/holiday-walk-of-lights-at-neabsco-regional-park-woodbridge-va",
+    "tag": "Christmas lights",
+    "name": "Holiday Walk of Lights at Neabsco Regional Park",
+    "when": "Dec 9",
+    "where": "Woodbridge",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More Christmas events in Northern Virginia",
+  "quick": [
+   [
+    "When is Movie Matinee and Grinch Activities at Oakton Library in 2026?",
+    "Monday, December 21, 2026, 2:30 to 4 pm."
+   ],
+   [
+    "Where is Movie Matinee and Grinch Activities at Oakton Library?",
+    "Oakton Library, 10304 Lynnhaven Pl, Oakton, VA 22124."
+   ],
+   [
+    "How much does Movie Matinee and Grinch Activities at Oakton Library cost?",
+    "No fee listed by the library."
+   ],
+   [
+    "What ages is Movie Matinee and Grinch Activities at Oakton Library for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Movie Matinee and Grinch Activities at Oakton Library?",
+    "Sign-up: check the host’s page. Details are on Fairfax County Public Library's page, linked on this page."
+   ],
+   [
+    "Who runs Movie Matinee and Grinch Activities at Oakton Library?",
+    "Movie Matinee and Grinch Activities at Oakton Library is hosted by Fairfax County Public Library. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://librarycalendar.fairfaxcounty.gov/event/18000937"
+  }
+ }
+}

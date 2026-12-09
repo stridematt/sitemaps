@@ -30,7 +30,7 @@ for e in ALL:
     n = plain(e['n']); host, hurl = e['host']; d0 = e['d'][0]; dl = e['d'][-1]
     start, end = d0[0], (dl[3] or dl[0])
     when_short = shortd(start) + (f' to {shortd(end)}' if end != start else '')
-    if len(e['d']) > 1 and not d0[3]: when_short = shortd(start) + f' ({len({x[0] for x in e["d"]})} dates)'
+    if 1 < len({x[0] for x in e['d']}) <= 7 and not d0[3]: when_short = shortd(start) + f' ({len({x[0] for x in e["d"]})} dates)'
     free = e['free']; cost = plain(e['cost'])
     rows = []
     for x in e['d']:
@@ -46,7 +46,8 @@ for e in ALL:
            [f'Do you need to sign up for {n}?', f'Sign-up: {plain(signup).lower()}. Details are on {plain(host)}&rsquo;s page, linked on this page.']]
     j = {'slug': e['slug'], 'status': 'listed', 'plan': 'free', 'checked': '2026-12-08', 'published': '2026-12-09', 'lang': 'en-US', 'source_card': e.get('id', ''),
          'survey': {'event_name': n, 'start_date': start, 'end_date': end, 'start_time': d0[1], 'end_time': d0[2], 'timezone': 'America/New_York', 'website': hurl, 'ticket_link': e['src'],
-                    'venue_name': plain(e['venue']), 'venue_city': e['loc'], 'venue_state': 'VA', 'venue_country': 'United States', 'cost': 'Free' if free else 'Paid', 'currency': 'USD',
+                    'venue_name': plain(e['venue']), 'venue_city': e['loc'], 'venue_state': 'VA', 'venue_country': 'United States', 'cost': 'Free' if free else ('Paid' if re.search(r'\$\d', cost) else ''),   # Dec 9 2026: no Paid pill or free=false where the host lists no price
+                    'currency': 'USD',
                     'availability': 'Available', 'audience': 'Families with kids', 'languages': 'English', 'organizer_name': plain(host), 'public_contact': '', 'phone': ''},
          'page': {'h1': n, 'title': ttl(n, e['town']), 'description': cut(f'{n}: {when_short}, {plain(e["venue"])}, {e["loc"]}, VA. {cost}.', 155),
                   'where_short': f'{plain(e["venue"])}, {e["loc"]}', 'when_long': plain(e['when']), 'when_short': when_short, 'cost_short': cost, 'ages_short': plain(e['ages']),

@@ -1,0 +1,219 @@
+{
+ "slug": "gingerbread-house-maker-session-at-kings-park-library-burke-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Gingerbread House Maker Session at Kings Park Library",
+  "start_date": "2026-12-12",
+  "end_date": "2026-12-12",
+  "start_time": "10:00",
+  "end_time": "11:00",
+  "timezone": "America/New_York",
+  "website": "https://librarycalendar.fairfaxcounty.gov/",
+  "ticket_link": "https://librarycalendar.fairfaxcounty.gov/event/17315053",
+  "venue_name": "Kings Park Library",
+  "venue_city": "Burke",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Fairfax County Public Library",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Gingerbread House Maker Session at Kings Park Library",
+  "title": "Gingerbread House Maker Session at Kings Park Library 2026",
+  "description": "Gingerbread House Maker Session at Kings Park Library: Dec 12, Kings Park Library, Burke, VA. No fee listed by the library.",
+  "where_short": "Kings Park Library, Burke",
+  "when_long": "Saturday, December 12, 2026, sessions at 10 and 11:30 am",
+  "when_short": "Dec 12",
+  "cost_short": "No fee listed by the library",
+  "ages_short": "All ages, as a family",
+  "about": [
+   "Families build a gingerbread house together in one of two sessions. One registration per group gets one house, and supplies are limited."
+  ],
+  "ld_description": "Families build a gingerbread house together in one of two sessions. One registration per group gets one house, and supplies are limited.",
+  "schedule_note": "Dates and times come from Fairfax County Public Library's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "No fee listed by the library"
+   ]
+  ],
+  "price_note": "Prices are set by Fairfax County Public Library and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Kings Park Library",
+    "name": "Kings Park Library",
+    "street": "9000 Burke Lake Rd",
+    "city": "Burke",
+    "zip": "22015",
+    "geo": [
+     38.80743,
+     -77.25653
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Come ready to get sticky, and note the library’s warning that the ingredients may contain allergens.",
+  "faq": [
+   [
+    "When is Gingerbread House Maker Session at Kings Park Library in 2026?",
+    "Saturday, December 12, 2026, sessions at 10 and 11:30 am."
+   ],
+   [
+    "Where is Gingerbread House Maker Session at Kings Park Library?",
+    "Kings Park Library, 9000 Burke Lake Rd, Burke, VA 22015."
+   ],
+   [
+    "How much does Gingerbread House Maker Session at Kings Park Library cost?",
+    "No fee listed by the library."
+   ],
+   [
+    "What ages is Gingerbread House Maker Session at Kings Park Library for?",
+    "All ages, as a family."
+   ],
+   [
+    "Do you need to sign up for Gingerbread House Maker Session at Kings Park Library?",
+    "Sign-up: required ahead of time. Details are on Fairfax County Public Library's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Northern Virginia",
+    "url": "/virginia-events/northern-virginia/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "crafts food",
+   "fl": "",
+   "town": "Burke"
+  },
+  "hero_sub": "Families build a gingerbread house together in one of two sessions.",
+  "card": {
+   "tag": "Holiday crafts",
+   "date_badge": [
+    "Dec",
+    "12",
+    "Sat"
+   ],
+   "when": "Saturday, December 12, 2026, sessions at 10 and 11:30 am",
+   "where": "Kings Park Library, Burke",
+   "cost": "No fee listed by the library",
+   "ages": "All ages, as a family",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Burke, VA",
+  "hero_chips": [
+   "Dec 12",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Fairfax County Public Library.",
+  "card_pills": [
+   "Holiday crafts"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, December 12, 2026, sessions at 10 and 11:30 am",
+    "2 dates listed below"
+   ],
+   [
+    "where",
+    "Kings Park Library",
+    "9000 Burke Lake Rd, Burke"
+   ],
+   [
+    "cost",
+    "No fee listed by the library",
+    ""
+   ],
+   [
+    "ages",
+    "All ages, as a family",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Fairfax County Public Library"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Fairfax County Public Library.",
+  "organizer_url": "https://librarycalendar.fairfaxcounty.gov/",
+  "dates_list": [
+   [
+    "Saturday, December 12, 2026",
+    "10 am to 11 am"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "11:30 am"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/winter-festival-at-pohick-regional-library-burke-va",
+    "tag": "Holiday party",
+    "name": "Winter Festival at Pohick Regional Library",
+    "when": "Dec 13",
+    "where": "Burke",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Northern Virginia",
+  "quick": [
+   [
+    "When is Gingerbread House Maker Session at Kings Park Library in 2026?",
+    "Saturday, December 12, 2026, sessions at 10 and 11:30 am."
+   ],
+   [
+    "Where is Gingerbread House Maker Session at Kings Park Library?",
+    "Kings Park Library, 9000 Burke Lake Rd, Burke, VA 22015."
+   ],
+   [
+    "How much does Gingerbread House Maker Session at Kings Park Library cost?",
+    "No fee listed by the library."
+   ],
+   [
+    "What ages is Gingerbread House Maker Session at Kings Park Library for?",
+    "All ages, as a family."
+   ],
+   [
+    "Do you need to sign up for Gingerbread House Maker Session at Kings Park Library?",
+    "Sign-up: required ahead of time. Details are on Fairfax County Public Library's page, linked on this page."
+   ],
+   [
+    "Who runs Gingerbread House Maker Session at Kings Park Library?",
+    "Gingerbread House Maker Session at Kings Park Library is hosted by Fairfax County Public Library. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://librarycalendar.fairfaxcounty.gov/event/17315053"
+  }
+ }
+}

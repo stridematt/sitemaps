@@ -12,6 +12,7 @@ Regions are flagship guides of their own, with a weekend page, inside the state 
 Each has a weekend page at `<flagship>/this-weekend`.
 
 - **Stay as city flagships:** Norfolk, Virginia Beach and Richmond. The Hampton Roads page links to Norfolk and Virginia Beach.
+- **Status (Dec 9 2026):** Roanoke and the Blue Ridge is live and released for indexing (guide and weekend page). Northern Virginia is built and held for review ([weekend-cities/northern-virginia-va.md](weekend-cities/northern-virginia-va.md)): 50 events in 24 towns (none of the stored events in Occoquan, Leesburg, Vienna, Ashburn or Front Royal has a 2026 date still to come; those towns have not been searched for new events yet). Hampton Roads is next.
 - **Washington DC** stays on its own guide. It links to and from Northern Virginia.
 - **Indexing:** pages are built noindex. When Matt approves a page, it is released for indexing and its move SQL is
   handed over in the same step, so no 301 ever points at a noindex page.

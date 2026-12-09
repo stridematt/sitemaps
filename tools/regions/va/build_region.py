@@ -274,7 +274,10 @@ def gen_faq():
     for s in R['faq_events']:
         e = C(s); qs.append((f'When is {t(e["n"])} in 2026?', f'{t(e["when"])}, at {t(e["venue"])} in {t(e["loc"])}. Cost: {t(e["cost"])[0].lower() + t(e["cost"])[1:] if not t(e["cost"]).startswith("$") else t(e["cost"])}. ' + t(e['tip']).split('. ')[0].rstrip('.') + '.'))   # Dec 9 2026: the event's own parent tip, not one stock line eight times
     santa = [e for e in EV if 'santa' in e['ty'].split()]
-    qs.append((f'Where can kids see Santa {t(IN)} in 2026?', f'{", ".join(t(e["n"]) for e in santa[:4])} and {len(santa) - 4} more Santa visits are on this page, most of them free at the libraries.'))
+    # Dec 9 2026: "most of them free" only when the hosts say so (Northern Virginia's libraries do not state a fee)
+    sfree = sum(1 for e in santa if e['free'])
+    tail = ', most of them free at the libraries.' if sfree * 2 > len(santa) else f', {sfree} of them free.'
+    qs.append((f'Where can kids see Santa {t(IN)} in 2026?', f'{", ".join(t(e["n"]) for e in santa[:4])} and {len(santa) - 4} more Santa visits are on this page{tail}'))
     qs.append((f'What are the free Christmas events {t(IN)}?', f'{len(FREE)} of the {N} events here are free, including {t(FREE[0]["n"])}, {t(FREE[1]["n"])} and {t(FREE[2]["n"])}. They are listed first.'))
     return qs
 
@@ -341,6 +344,13 @@ out = (b[:p_post] + post_open + meta + b[p_lede_end:p_how] + how + big() + b[p_b
        + ''.join(paid_cards) + b[p_fp:p_break] + brk() + b[b.index('<style', p_break) if False else p_xp - 0:p_xp] + xp() + b[p_xp_end:p_hist] + hist() + ROA(b[blk(b, b.index('<details class="rtt-faqbox"'), 'details'):p_faq_style])
        + b[p_faq_style:b.index('<h2 id="faq"')] + f'<h2 id="faq">{t(R["say"])}-area Christmas events for kids: <em>questions parents ask</em></h2><div class="rtt-post__faq">{faq_html(gen_faq())}</div>'
        + ROA(b[p_faq_end:p_ld]) + ld() + ROA(b[p_ld_end:p_src]) + src() + ROA(b[p_src_end:p_pl]) + plan_ld() + b[p_pl_end:])
+# Dec 9 2026 (Northern Virginia): the skeleton's promise box heading, shop keepsake line and nearby-cities strip were Roanoke's
+SAY = R.get('say', 'Roanoke')
+out = out.replace('Every Roanoke event has to earn', f'Every {SAY} event has to earn').replace('your Roanoke Christmas outing', f'your {SAY} Christmas outing')
+out = out.replace('gift-christmas-events-roanoke-va', f'gift-{R["key"]}')
+if R.get('nb'):
+    out = re.sub(r'(<nav class="rtt-nb"[^>]*>\s*<p class="rtt-nb__k">[^<]*</p>\s*<ul>)[\s\S]*?(</ul>\s*</nav>)',
+                 lambda m: m.group(1) + ''.join(f'<li><a href="{a(u)}">Christmas Events for Kids in {t(n)}</a></li>' for u, n in R['nb']) + m.group(2), out, count=1)
 # leftovers between the old faq box and the parents' faq: keep only what is not Roanoke content
 assert 'city-roanoke' not in out, 'old anchor left'
 vis = re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', out[out.index('<div class="rtt-post"'):])

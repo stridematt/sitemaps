@@ -64,6 +64,7 @@ import raleighNc from "./raleigh-nc.js";
 import renoNv from "./reno-nv.js";
 import richmondVa from "./richmond-va.js";
 import roanokeBlueRidgeVa from "./roanoke-blue-ridge-va.js";
+import northernVirginiaVa from "./northern-virginia-va.js";
 import riversideCa from "./riverside-ca.js";
 import sacramentoCa from "./sacramento-ca.js";
 import saintPaulMn from "./saint-paul-mn.js";
@@ -185,4 +186,5 @@ export const WK_CITIES = [
   winstonSalemNc,
   // Dec 8 2026: region guides go last, so adding one never shifts the other cities' wording
   roanokeBlueRidgeVa,
+  northernVirginiaVa,
 ];
