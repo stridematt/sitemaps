@@ -11047,7 +11047,7 @@ RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-
 Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
   "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
-var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|oregon|north-carolina)-events\//;   // states whose guides took in their town pages (crumbTidy)
+var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|oregon|north-carolina|washington)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
   if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
@@ -11238,6 +11238,23 @@ Object.assign(VA_GUIDE_NAMES, { "/north-carolina-events/best-christmas-activitie
   "/north-carolina-events/concord-lake-norman/best-christmas-activities": "Concord and Lake Norman", "/north-carolina-events/raleigh/best-christmas-activities": "Raleigh",
   "/north-carolina-events/charlotte/best-christmas-activities": "Charlotte", "/north-carolina-events/durham/best-christmas-activities": "Durham",
   "/north-carolina-events/greensboro/best-christmas-activities": "Greensboro", "/north-carolina-events/winston-salem/best-christmas-activities": "Winston-Salem" });
+/* Dec 9 2026 (state autopilot; docs/washington-regions.md): Washington State's town pages and the old state page go to the
+   Washington guides, each redirect waiting until its guide is live (guardMerge). Seattle and Tacoma take their nearest suburbs;
+   Olympia, Vancouver and Spokane go to the state guide. Only the towns listed move: the "-wa" pages of Western Australia
+   (Perth, Mandurah, Bunbury) and Washington, DC (/christmas-events/washington-dc) are untouched. */
+guardMerge("wa", {
+  "/washington-events/seattle/best-christmas-activities": ["shoreline", "burien", "tukwila", "seatac"],
+  "/washington-events/tacoma/best-christmas-activities": ["lakewood", "puyallup", "bonney-lake", "federal-way"],
+  "/washington-events/eastside/best-christmas-activities": ["bellevue", "redmond", "kirkland", "issaquah", "sammamish", "mercer-island", "bothell", "woodinville", "kenmore", "snoqualmie", "north-bend"],
+  "/washington-events/north-sound/best-christmas-activities": ["everett", "edmonds", "lynnwood", "mill-creek", "mountlake-terrace", "mukilteo", "snohomish", "monroe", "marysville", "lake-stevens", "arlington", "oak-harbor", "bellingham"],
+  "/washington-events/south-king-county/best-christmas-activities": ["kent", "auburn", "renton", "covington", "maple-valley", "des-moines"],
+  "/washington-events/central-washington/best-christmas-activities": ["leavenworth", "yakima", "tri-cities", "kennewick", "pasco"],
+  "/washington-events/best-christmas-activities": ["olympia", "lacey", "vancouver", "camas", "washougal", "battle-ground", "yacolt", "longview", "spokane", "spokane-valley"]
+}, "washington", "/washington-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/washington-events/best-christmas-activities": "Washington", "/washington-events/eastside/best-christmas-activities": "Bellevue and the Eastside",
+  "/washington-events/north-sound/best-christmas-activities": "Everett and the North Sound", "/washington-events/south-king-county/best-christmas-activities": "Kent and South King County",
+  "/washington-events/central-washington/best-christmas-activities": "Leavenworth and Central Washington", "/washington-events/seattle/best-christmas-activities": "Seattle",
+  "/washington-events/tacoma/best-christmas-activities": "Tacoma" });
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

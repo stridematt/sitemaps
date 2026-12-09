@@ -1,12 +1,13 @@
 """Insert extra cards + LD nodes into a live flagship's stored html.
 usage: add_cards.py live.json extras_key PAGE ST out.html"""
-import json, re, sys, html as H
+import json, re, sys, os, html as H
 src, key, PAGE, ST, out_f = sys.argv[1:6]
 j = json.load(open(src)); body = j['item']['body']
 i = body.find('<div class="ke-gated"'); e = body.find('\n  \n  \n\n\n\n</div>\n\n<style class="transform-vars">')
 h = body[i:e] if e > 0 else body[i:]
-X = json.load(open('/home/claude/extra/cards.json'))[key]
-EV = '/home/claude/evcache/'
+# Dec 9 2026: RTT_EXTRA and RTT_EVCACHE let parallel state runs keep their own scratch files (defaults unchanged)
+X = json.load(open(os.environ.get('RTT_EXTRA', '/home/claude/extra/cards.json')))[key]
+EV = os.environ.get('RTT_EVCACHE', '/home/claude/evcache/')
 def first_date(card):
     c = re.search(r'data-cal="([^"]*)"', card)
     try: return json.loads(H.unescape(c.group(1)))['d'][0][0]

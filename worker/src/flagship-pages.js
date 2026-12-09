@@ -102,6 +102,12 @@ export const FLAGSHIP_PAGES = [
   "/north-carolina-events/wake-county/best-christmas-activities",
   "/north-carolina-events/concord-lake-norman/best-christmas-activities",
   "/north-carolina-events/best-christmas-activities",
+  // Dec 9 2026: Washington region and state guides (docs/washington-regions.md)
+  "/washington-events/eastside/best-christmas-activities",
+  "/washington-events/north-sound/best-christmas-activities",
+  "/washington-events/south-king-county/best-christmas-activities",
+  "/washington-events/central-washington/best-christmas-activities",
+  "/washington-events/best-christmas-activities",
   "/north-carolina-events/durham/best-christmas-activities",
   "/alabama-events/birmingham/best-christmas-activities",
   "/georgia-events/athens/best-christmas-activities",
