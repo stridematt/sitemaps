@@ -829,7 +829,7 @@
     "h": "Friday night or Saturday morning",
     "p": [
      "Friday December 11 runs from 5 to 9 pm, and the roundhouse is lit with Christmas lights for the night ride. Saturday December 12 runs from 9 am to 1 pm, with the visitor center opening at 8:30. Pick Friday for the lights, Saturday for little ones who are better in the morning.",
-     "Regular admission is $25 for adults and $15 for children 3 to 17, and children under 3 are free. A limited number of caboose seats cost $31 for adults and $21 for children 3 to 17, with children under 2 free. Every child needs a ticket. Buy online in advance: the museum expects to sell out. The event does not include a tour of the roundhouse itself."
+     "Regular admission is $25 for adults 17 and up and $15 for youths 3 to 16, and children 2 and under are free. A limited number of caboose seats cost $31 for adults and $21 for kids, with children 2 and under free. Every child needs a ticket. Buy online in advance: the museum expects to sell out. The event does not include a tour of the roundhouse itself."
     ]
    },
    {
@@ -853,7 +853,7 @@
    ],
    [
     "How much is Santa Comes to the Roundhouse?",
-    "$25 for adults and $15 for children 3 to 17; under 3 free. Caboose seats are $31 and $21."
+    "$25 for adults 17 and up and $15 for youths 3 to 16; 2 and under free. Caboose seats are $31 and $21."
    ],
    [
     "Do I need to buy Age of Steam Santa tickets in advance?",
@@ -879,7 +879,7 @@
     "Santa Comes to the Roundhouse Sugarcreek {year}",
     "Sugarcreek Ohio Santa Train {year}"
    ],
-   "lead": "Sugarcreek's Santa train: a 15-minute caboose ride to the Age of Steam Roundhouse to meet Santa, with a craft, cookies, cocoa and a gift bag."
+   "lead": "Sugarcreek's Santa train: a 15-minute steam train ride to the Age of Steam Roundhouse to meet Santa, with a craft, cookies, cocoa and a gift bag."
   },
   "share_pitch": "A caboose ride behind a steam-powered train to the Age of Steam Roundhouse in Sugarcreek to meet Santa among the old engines, with a craft, cookies, hot chocolate and a gift bag for the kids.",
   "expect": {

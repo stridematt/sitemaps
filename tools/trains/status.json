@@ -690,9 +690,9 @@
  "de-santa": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 7 days listed, December 5 to December 24 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: seats on all 5 remaining days, December 12 to December 24; on December 9, 2026 the 12:30 pm train on December 12 had a waitlist and the 3:30 pm train on December 13 was sold out",
   "price": "Coach $29 adults 13 to 59, $28 seniors 60 and up, $25 children 2 to 12; toddlers under 2 free",
   "price_low": 25,
   "price_high": 29,
@@ -722,9 +722,9 @@
  "de-lights": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 18 days listed, December 4 to December 31 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: seats on all 15 remaining evenings, December 10 to December 31 (checked December 9, 2026); some single departures were full",
   "price": "Adults $20; seniors $19; children 2 to 12 $18; toddlers on a lap free",
   "price_low": 18,
   "price_high": 20,
@@ -1747,12 +1747,12 @@
  "nh-lincoln-day": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 10 days listed, December 5 to December 23 (checked December 4, 2026)",
-  "price": "Coach: adults 13 and up $29.79; children 3 to 12 $26.96; toddlers free. Prices include fees.",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the four class listings (Coach 672306, First Class 672311, Crown 761816, Premier 672314) on December 9, 2026.",
+  "tickets": "On sale: 13 departures on 8 days left, December 11 to December 23; Coach is sold out on both December 12 trains (waitlist), and Premier on December 12 at noon, December 13 at 2 pm and December 19 at noon (checked December 9, 2026)",
+  "price": "Coach: adults 13 and up $29.79; children 3 to 12 $26.96; toddlers free. First Class $45.53 and $40.30 (12 and under); Crown $49.73 and $43.24; Premier $54.99 and $50.80. Prices include fees.",
   "price_low": 26.96,
-  "price_high": 29.79,
+  "price_high": 54.99,
   "tiers": [
    [
     "Coach Adult (13+)",
@@ -1768,6 +1768,36 @@
     "Coach Toddler (under 3)",
     0.0,
     "free"
+   ],
+   [
+    "First Class Adult (13+)",
+    45.53,
+    "prices include fees"
+   ],
+   [
+    "First Class Child (12 and under)",
+    40.3,
+    "prices include fees"
+   ],
+   [
+    "Crown Class Adult",
+    49.73,
+    "prices include fees"
+   ],
+   [
+    "Crown Class Child (12 and under)",
+    43.24,
+    "prices include fees"
+   ],
+   [
+    "Premier Adult (13+)",
+    54.99,
+    "prices include fees"
+   ],
+   [
+    "Premier Child (12 and under)",
+    50.8,
+    "prices include fees"
    ]
   ]
  },
@@ -2978,7 +3008,8 @@
  "nh-lincoln-evening": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
+  "tickets": "On sale now; on December 9, 2026 the booking calendar listed 13 shows left on 8 dates, December 11 to 23: early shows every date and late shows on December 11, 12, 18 and 19",
   "price": "Coach $75, First Class $90, Premier $95, Presidential $105",
   "price_low": 75,
   "price_high": 105,
@@ -3036,23 +3067,23 @@
  "oh-sugarcreek": {
   "status": "update",
   "source": "https://ageofsteamroundhouse.org/event-details/santa-comes-to-the-roundhouse-2/",
-  "checked": "2026-12-08",
-  "price": "Admission with the train ride to the roundhouse: adults $25, children 3 to 17 $15, under 3 free. Caboose seats: adults $31, children 3 to 17 $21",
+  "checked": "2026-12-09",
+  "price": "Admission with the train ride to the roundhouse: adults 17 and up $25, youths 3 to 16 $15, 2 and under free. Caboose seats: adults $31, kids $21, 2 and under free",
   "price_low": 15,
   "price_high": 31,
   "tiers": [
    [
-    "Adult",
+    "Adult (17+)",
     25.0,
     ""
    ],
    [
-    "Child (3 to 17)",
+    "Youth (3 to 16)",
     15.0,
     ""
    ],
    [
-    "Under 3",
+    "2 and under",
     0.0,
     "free"
    ],
@@ -3062,12 +3093,12 @@
     "limited"
    ],
    [
-    "Child caboose seat (3 to 17)",
+    "Kid caboose seat",
     21.0,
     "limited"
    ]
   ],
-  "note": "Read from the museum's event page and FareHarbor calendar (item 607250) on December 8, 2026: Friday December 11, 5:00 to 9:00 pm, and Saturday December 12, 9:00 am to 1:00 pm, in 15-minute boarding slots; no event on December 9.",
+  "note": "Read from FareHarbor (item 607250) on December 9, 2026: Friday December 11, starting times every 15 minutes 5:00 to 8:30 pm (5:00 sold out), and Saturday December 12, 9:00 am to 12:30 pm; caboose runs Dec 11 5:30, 7:45 and 8:30 open (6:15, 6:45, 7:00 sold out), Dec 12 9:30 and 10:15 open (11:30, 11:45, 12:30 sold out). Fares from FareHarbor's book pages: Adults 17+ $25, Youths 3-16 $15, Free Children 2 & under; Adult Caboose $31, Kids Caboose $21, Free Child Caboose Ride 2 & under. The museum's event page says children 3 to 17; FareHarbor's ages are used.",
   "tickets": "Online only, in advance; the museum expects to sell out"
  },
  "pa-ebt": {
@@ -3375,9 +3406,30 @@
  },
  "ga-cordele": {
   "status": "update",
-  "tickets": "On sale: on December 8, 2026 the 3:30 pm train on December 12 and the 3:30 and 5:00 pm trains on December 19 were gone from the booking calendar (likely full); the other trains had seats",
+  "tickets": "On sale: on December 9, 2026 the 3:30 pm train on December 12 and the 3:30 and 5:00 pm trains on December 19 were gone from the booking calendar (likely full); the other 11 trains had seats",
   "source": "https://fareharbor.com/embeds/book/samshortline/items/664226/calendar/",
-  "checked": "2026-12-08"
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar and booking page on December 9, 2026: Fridays have no 3:30 pm train (5:00, 6:30 and 8:00 pm, as samshortline.com lists them); coach $29 ages 13 and up, $19 ages 2 to 12, under 2 free on a lap, Deluxe $39 any age, plus tax and handling.",
+  "price": "Coach $29 ages 13 and up, $19 ages 2 to 12, under 2 free on a lap; Deluxe $39 any age; plus tax and handling",
+  "price_low": 19.0,
+  "price_high": 39.0,
+  "tiers": [
+   [
+    "Coach, children (2 to 12)",
+    19.0,
+    ""
+   ],
+   [
+    "Coach, adults (13+)",
+    29.0,
+    ""
+   ],
+   [
+    "Deluxe (all ages)",
+    39.0,
+    ""
+   ]
+  ]
  },
  "md-cumberland": {
   "status": "update",
@@ -3535,14 +3587,14 @@
   "lat": 38.67438,
   "lng": -121.62921,
   "geo_src": "station",
-  "price": "Standard ages 13 and up $89.95; children 3 to 12 $30; VIP $129, VIP child $30; lap infants free",
+  "price": "Standard ages 13 and up $79.95 on weekday trains (December 15, 21 and 23 checked) and $89.95 on weekend trains (Saturday, December 19 and Sunday, December 20 checked); children 3 to 12 $30; VIP $129, VIP child $30; lap infants free",
   "price_low": 30.0,
   "price_high": 129.0,
   "tiers": [
    [
     "Standard (13+)",
-    89.95,
-    ""
+    79.95,
+    "$89.95 on weekend trains (December 19 and 20)"
    ],
    [
     "Child (3-12)",
@@ -3566,9 +3618,9 @@
    ]
   ],
   "season": "November 28 to December 24, 2026",
-  "tickets": "On sale: on December 8, 2026 the December 10 10:00 am and December 12 6:00 pm trains were phone only, and the December 9 10:00 am, December 12 4:00 pm and December 19 4:00 and 6:00 pm trains were waitlist only",
+  "tickets": "On sale: on December 8 and 9, 2026 the December 10 10:00 am and December 12 6:00 pm trains were phone only, and the December 9 10:00 am, December 12 4:00 pm and December 19 4:00 and 6:00 pm trains were waitlist only",
   "source": "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/calendar/",
-  "checked": "2026-12-08"
+  "checked": "2026-12-09"
  },
  "nj-allaire": {
   "status": "update",

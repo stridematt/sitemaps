@@ -21,10 +21,29 @@ export const MUSEUM_XMAS = {
     why: "Dec 8 2026, Search Console 90 days: 'adirondack railroad' (33 impressions, position 9.1) leads; 'adirondack scenic railroad schedule and prices' (5), 'adirondack railroad tickets price' and 'adirondack railroad tickets'; about 25 impressions across Polar Express Utica variants ('polar express utica', 'utica polar express', 'polar express adirondack railroad', 'the polar express utica ny'); 'thendara station', 'tupper lake train ride', 'old forge train ride', 'adirondack mountaineer train', 'big moose explorer train', 'tupper lake explorer train'. The title leads with the railroad, keeps the Polar Express, and adds trips and tickets; the H1 names Utica, Old Forge and Tupper Lake." },
   "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
     rides: ["oh-sugarcreek"],
-    titles: ["Age of Steam Roundhouse Tickets {year}: Santa Train", "Age of Steam Roundhouse {year}: Santa Train"],
-    h1: "Age of Steam Roundhouse: Santa Comes to the Roundhouse ({year})",
-    lead: "Santa Comes to the Roundhouse: a short caboose ride into the Age of Steam Roundhouse in Sugarcreek to meet Santa among the steam engines.",
-    why: "'age of steam roundhouse tickets' (44 impressions) leads, then the museum's name." },
+    // Dec 9 2026 (batch 6, museum agent F, to the Colebrookdale standard). Search Console, 90 days: this page owns the
+    // museum's name with tickets ('age of steam roundhouse tickets' 84 impressions at 9.6, 'age of steam roundhouse
+    // museum' 37 at 11.0, 'age of steam roundhouse' 20 at 13.9), all without a click and under their CTR lines, plus
+    // small town and museum searches ('sugarcreek train museum', 'sugarcreek ohio train ride schedule'). The ride page
+    // has almost no searches of its own yet (71 impressions in 28 days, none over 7 for one query). The old title ended
+    // on "Santa Train", the ride page's own words ("Sugarcreek, OH Santa Train"); the new one leads with the exact
+    // tickets search and promises tours and Christmas, and the H1 adds the museum's full name and Schedule.
+    titles: ["Age of Steam Roundhouse Tickets {year}: Tours and Christmas", "Age of Steam Roundhouse Museum {year}: Tickets and Tours"],
+    h1: "Age of Steam Roundhouse Museum Tickets and Schedule: Christmas Train, Roundhouse and Yard Tours ({year})",
+    desc: "Age of Steam Roundhouse Museum tickets for {year} in Sugarcreek, Ohio: the Christmas train to Santa and every roundhouse tour, with dates and live prices.",
+    lead: "Santa Comes to the Roundhouse: a short ride on a steam-powered train to the Age of Steam Roundhouse near Sugarcreek, to meet Santa among the steam locomotives.",
+    // facts: ageofsteamroundhouse.org About us (Jerry Joe Jacobson, board-certified nurse anesthetist from St. Luke's
+    // Hospital, Lancaster, 1964 to 1968; bought Ohi-Rail May 1, 1984; the Ohio Central System sold to Genesee & Wyoming
+    // September 30, 2008, when construction of the roundhouse began; completed 2010; the Jerry & Laura Jacobson
+    // Foundation develops, owns and operates the museum) and the museum's home and collection pages (18-stall brick
+    // roundhouse, 115-foot turntable, a working restoration shop, 25 steam locomotives listed); Surface Transportation
+    // Board, Finance Docket No. 35177, Federal Register vol. 73 no. 250, December 30, 2008 (decided December 22, 2008:
+    // Genesee & Wyoming may acquire control of Summit View, Inc. and its 10 Class III railroads under a stock purchase
+    // agreement with Jerry Joe Jacobson, owner of all Summit View shares); the event page (a steam-powered train to the
+    // roundhouse). Read December 9, 2026.
+    histLine: "The nurse anesthetist who built ten short lines, then a new roundhouse for steam",
+    hook: "Jerry Joe Jacobson trained as a nurse anesthetist, then in 1984 bought a small Ohio railroad, Ohi-Rail, and kept adding more. By 2008 he owned every share of the company that controlled ten short lines, and when he sold his Ohio Central System to Genesee & Wyoming that year, work began on something new built for steam: an 18-stall brick roundhouse around a 115-foot turntable near Sugarcreek. Finished in 2010, it is a working shop where the Jerry & Laura Jacobson Foundation cares for a collection of 25 steam locomotives, and at Christmas your family rides a steam-powered train to it to find Santa waiting among the engines.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'age of steam roundhouse tickets' (84 impressions, position 9.6, 0% against a 3% line), 'age of steam roundhouse museum' (37, 11.0, 0% against 1.5%), 'age of steam roundhouse' (20, 13.9, 0% against 1.5%): all under their lines. Smaller: 'sugarcreek train museum' (8, 9.5), 'sugar creek train museum' (7, 11.4), 'sugarcreek ohio train ride schedule' (7, 8.1), 'train museum sugarcreek ohio' (7, 11.0), 'round house museum' (5, 12.0), 'sugarcreek roundhouse' (5, 12.8). 28 days: 'age of steam roundhouse tickets' (45, 9.7), 'age of steam roundhouse museum' (21, 11.0), 'age of steam roundhouse' (12, 16.9). Ride page /christmas-train-rides/ohio/santa-comes-to-the-roundhouse-sugarcreek, 90 days: 'roundhouse' (7, 39) and single searches. Last 28 days: museum 4 clicks from 289 impressions (position 9.8); ride page 2 from 71 (10.5). Old title 'Age of Steam Roundhouse Tickets {year}: Santa Train'. Recheck 'age of steam roundhouse tickets' and the museum's name 28 days after this ships." },
   "/museums/arcade-and-attica-railroad-new-york": {
     rides: ["ny-arcade"],
     // Dec 9 2026 (Matt: the next page to the Colebrookdale standard). Search Console, 90 days: this page owns the
@@ -256,10 +275,33 @@ export const MUSEUM_XMAS = {
     why: "'grand canyon railway' and 'grand canyon railroad tickets' lead." },
   "/museums/granite-state-railway-lincoln-new-hampshire": {
     rides: ["nh-lincoln-day", "nh-lincoln-evening"],
-    titles: ["Hobo Railroad Tickets {year}: Lincoln NH Christmas Trains", "Hobo Railroad {year}: Lincoln NH Christmas Trains"],
-    h1: "Granite State Railway (Hobo Railroad): Christmas Trains ({year})",
+    // Dec 9 2026 (batch 6, museum agent D, to the Colebrookdale standard). Search Console, 90 days to Dec 8: people
+    // still search the old name, and every such query with 20 or more impressions sits under its CTR line: 'hobo
+    // railroad tickets' 87 impressions at 9.9 with 0% CTR (line 3%), 'hobo railroad reviews' 86 at 11.4 with 0% (1.5%),
+    // 'hobo railroad lincoln nh' 66 at 9.3 with 1.5% (3%), 'hobo railroad' 48 at 10.9 with 0% (3%). The ride pages own
+    // the trains' names ('journey to the north pole lincoln nh' 100 at 6.6 on its ride page; 'lincoln nh santa express'
+    // on the Santa Express page), so the old title's "Lincoln NH Christmas Trains" came out: the title now answers the
+    // three searches the page shows for (tickets, Lincoln NH, reviews; the FAQ carries the Google rating) and no train is
+    // named in the title, H1 or description. Old title "Hobo Railroad Tickets {year}: Lincoln NH Christmas Trains", old
+    // H1 "Granite State Railway (Hobo Railroad): Christmas Trains ({year})".
+    titles: ["Hobo Railroad Tickets {year}: Lincoln NH Schedule and Reviews", "Hobo Railroad Tickets {year}: Schedule and Reviews"],
+    h1: "Hobo Railroad (Granite State Railway) Tickets and Schedule: Christmas, River and Rail Bike Rides ({year})",
+    desc: "Hobo Railroad tickets, now Granite State Railway: {year} dates, cars, reviews and live prices for every Christmas train, river ride and rail bike in Lincoln.",
     lead: "Christmas on the Granite State Railway in Lincoln: the Santa Express by day, and Journey to the North Pole by night.",
-    why: "'hobo railroad tickets' (59), 'hobo railroad reviews' (55) and 'hobo railroad lincoln nh' lead: people still search the old name." },
+    // facts: New Hampshire Department of Transportation, "New Hampshire Railroads: Historic Context Statement" (R. Stuart
+    // Wallace and Lisa Mausolf, April 2001, 2021 update): the Pemigewasset Valley Railroad, incorporated 1874 to run from
+    // Plymouth to Lincoln, built to North Woodstock in 1883 and leased to the Boston, Concord & Montreal, completed to
+    // Lincoln in 1895; "built to bring tourists to the southern end of Franconia Notch", it "became the most successful
+    // component of the line when it started carrying freight for the mills in Lincoln and Campton. Today it survives,
+    // thanks again to the tourists"; the East Branch & Lincoln logging railroad ran out of Lincoln 1893 to 1948 and the
+    // town depended almost entirely on it for its logs. Upper Pemigewasset Historical Society, The East Branch & Lincoln
+    // Railroad: built by James E. Henry, the largest logging railroad in New England (about 72 miles with sidings),
+    // Henry's sawmill, pulp and paper mills made Lincoln "a large municipality ... arising from a wilderness home site
+    // in the 1890s", the paper mill ran until 1980. gsscenic.com Our History: Ed and Brenda Clark opened the Hobo
+    // Railroad on June 15, 1987 on the state-owned line; Granite State Railway since 2024. All read December 9, 2026.
+    histLine: "The branch built in 1895 for a logging town, and the couple who brought tourists back to it in 1987",
+    hook: "Lincoln was still a stretch of wilderness in the early 1890s. The Pemigewasset Valley Railroad, incorporated in 1874 to run up the river from Plymouth, got as far as North Woodstock in 1883 to carry summer visitors toward Franconia Notch, and in 1895 its rails arrived in Lincoln, where the lumberman James E. Henry was building a mill town around his own logging line, the largest in New England. The branch laid for tourists made its living hauling the mills' freight until the paper mill closed in 1980. Then the tourists came back: since Ed and Brenda Clark opened the Hobo Railroad in 1987, your family can ride that same track out of the Lincoln depot along the Pemigewasset, now aboard the Granite State Railway.",
+    why: "Dec 9 2026, Search Console 90 days: museum page 'hobo railroad tickets' 87 impressions at 9.9 (0% CTR, line 3%), 'hobo railroad reviews' 86 at 11.4 (0%, line 1.5%), 'hobo railroad lincoln nh' 66 at 9.3 (1.52%, line 3%), 'hobo railroad' 48 at 10.9 (0%, line 3%): all four under their line. Under 20: 'hobo train' 17 at 12.5, 'how long is the hobo railroad train ride' 10 at 4.8, 'hobo railroad lincoln new hampshire' 8. Ride pages: 'journey to the north pole lincoln nh' 100 at 6.6 (1%) on the Journey to the North Pole page. Last 28 days: museum 8 clicks from 403 impressions (11.7); Journey to the North Pole page 9 from 470 (11.0); Santa Express page 8 from 325 (7.9). Recheck 'hobo railroad tickets' and 'hobo railroad reviews' 28 days after this ships." },
   "/museums/heart-of-dixie-railroad-museum-calera-alabama": {
     rides: ["al-calera-day", "al-calera-npe"],
     // Dec 9 2026 (museum agent 2, to the Colebrookdale standard). Search Console, 90 days to Dec 8: this page owns the
@@ -286,10 +328,29 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (CTR line in brackets): 'heart of dixie railroad museum' 601 impressions, position 4.8, CTR 0.33% [7%]; 'calera train ride' 229, 5.3, 0.44% [7%]; 'heart of dixie railroad' 107, 4.1, 0% [8%]; 'heart of dixie railroad museum tickets' 105, 8.2, 0.95% [3%]; 'dixie railroad museum' 87, 5.5, 0% [7%]; 'calera railroad museum' 74, 5.2, 0% [7%]; 'calera al train ride' 63, 4.6, 0% [8%]; 'calera train museum' 56, 5.5, 0% [7%]; 'calera train' 49, 4.7, 0% [7%]; 'heart of dixie train ride' 30, 6.2, 0% [5%]; 'hodrrm' 30, 5.2, 0% [7%]; 'dixie railroad' 24, 3.0, 0% [11%]. Every one is under its line. 28 days: page 7 clicks from 1,425 impressions (0.49%, position 9.9). Christmas train searches ('polar express calera al' 68 at 1.6, 'north pole express calera al' 62 at 4.0, 0 clicks here) belong to the North Pole Express ride page (22 clicks from 635 in 28 days). Recheck these lines 28 days after the title ships." },
   "/museums/hesston-steam-museum-la-porte-indiana": {
     rides: ["in-hesston"],
-    titles: ["Hesston Steam Museum Tickets {year}: Candy Cane Express", "Hesston Steam Museum {year}: Candy Cane Express"],
-    h1: "Hesston Steam Museum: Santa's Candy Cane Express ({year})",
+    // Dec 9 2026 (batch 6, museum agent B, to the Colebrookdale standard). Search Console, 90 days: the page owns the
+    // museum's name with tickets, hours, train rides and train museum, and the common misspelling "heston" ('hesston
+    // steam museum tickets' 94 impressions at 9.2, 'hesston steam museum' 90 at 12.2, 'heston train museum' 71 at 8.9,
+    // 'heston train rides' 55 at 6.2), with no click on any of them. The ride page
+    // (/christmas-train-rides/indiana/santas-candy-cane-express-hesston) owns the train's name, so "Candy Cane Express"
+    // leaves the title and H1, and the opener links the train to its ride page by name. Old title "Hesston Steam Museum
+    // Tickets {year}: Candy Cane Express", old H1 "Hesston Steam Museum: Santa's Candy Cane Express ({year})".
+    titles: ["Hesston Steam Museum Tickets {year}: Train Rides and Hours", "Hesston Steam Museum {year}: Tickets, Train Rides, Hours"],
+    h1: "Hesston Steam Museum Tickets, Hours and Train Rides: Christmas, Summer Weekends and the Steam Show ({year})",
+    desc: "Hesston Steam Museum tickets and train rides for {year}: hours, dates and live prices for every Christmas, summer and Halloween train, near La Porte, Indiana.",
     lead: "Santa's Candy Cane Express: short steam train rides and a visit with Santa in a real caboose at the Hesston Steam Museum.",
-    why: "'hesston steam museum tickets' (72) leads, then the museum's name and its misspellings." },
+    // facts: hesston.org Shay 7 page (Lima Locomotive Works shop number 3345, completed November 1929, the last three
+    // foot gauge Shay built, 2,759th of 2,767; New Mexico Lumber Company, repossessed, then the Oregon Lumber Company on
+    // its Sumpter Valley Railroad; sold in 1960 to Elliott Donnelley, "Chicago Printing magnate"; restored and unveiled
+    // in 1975; badly damaged in the 1985 engine house fire; back on the rails in 2006); hesston.org History (first
+    // threshermen's reunion 1957; the rest of the 155 acres bought 1965 to 1968 with Donnelley's help and a dual gauge,
+    // 24 and 36 inch, railroad built); National Register of Historic Places nomination, Wright House, Sumpter, Oregon
+    // (NPGallery: David Eccles and associates incorporated the Oregon Lumber Company in 1889 and began the narrow gauge
+    // Sumpter Valley Railroad out of Baker City in 1890 to reach its timber). FareHarbor item 715919 (Santa in a real
+    // railroad caboose this December). Read December 9, 2026.
+    histLine: "The last three foot gauge Shay ever built, and the threshermen's club that laid a railroad through the woods",
+    hook: "The biggest engine at Hesston was built for a forest out West. Shay No. 7 left the Lima Locomotive Works in Ohio in November 1929, the last three foot gauge Shay ever built, and hauled logs for the Oregon Lumber Company on its Sumpter Valley Railroad, a narrow gauge line the company's founders began building out of Baker City in 1890. In 1960 Elliott Donnelley, a Chicago printing magnate, bought it, and with his help a club of La Porte County threshermen, who had held their first steam reunion here in 1957, bought the woods around their show grounds and laid a railroad with three rails, so two sizes of narrow gauge train could share one track. A fire in 1985 nearly finished the Shay, and volunteers had it steaming again in 2006. Today your family rides on three railroads of different sizes, and in December Santa waits in a real caboose.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table in brackets): 'hesston steam museum tickets' 94 impressions, position 9.2, 0% [3%]; 'hesston steam museum' 90, 12.2, 0% [1.5%]; 'heston train museum' 71, 8.9, 0% [3%]; 'heston train rides' 55, 6.2, 0% [5%]; 'heston train' 47, 8.0, 0% [3%]; 'hesston train museum' 37, 10.8, 0% [1.5%]; 'hesston train rides' 28, 7.3, 0% [5%]. Every one is under its line. Smaller: 'hesston steam museum hours' 19 at 10.9, 'heston steam show' 12 at 7.6, 'hesston train' 10 at 8.5. Page totals: 90 days 2 clicks from 1,108 impressions (0.18%, position 8.8); 28 days 2 from 520 (position 10.0). Ride page /christmas-train-rides/indiana/santas-candy-cane-express-hesston: 7 clicks from 181 (3.9%, position 11.0), 'santas candy cane express' 2 at 8.5. Recheck the tickets, hours and train rides lines 28 days after this ships." },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     rides: ["in-north-judson"],
     titles: ["North Judson Train Rides {year}: Hoosier Valley Santa Train", "Hoosier Valley Railroad Museum {year}: North Judson Trains", "North Judson Santa Train {year}: Hoosier Valley Railroad"],
@@ -349,7 +410,7 @@ export const MUSEUM_XMAS = {
     // declined after World War II and the York County section was abandoned in the 1970s). Read December 9, 2026.
     histLine: "How a narrow gauge railroad turned a mill hamlet into a village of store, mill and telephone company",
     hook: "In December 1874 the narrow gauge Peach Bottom Railway reached Muddy Creek Forks, and a farm hamlet that could barely get its grain to market was suddenly a short ride from York. In 1888 Alexander M. Grove bought 160 acres here and rebuilt it around the track: a roller mill and grain elevator, a four-floor store that sold everything from fabric to dynamite, and later his own telephone company. The line became the Maryland & Pennsylvania in 1901, the Ma & Pa that wound from York to Baltimore. Freight faded after World War II and the track through southern York County was abandoned in the 1970s, but the village stayed, and today volunteers run motorcars on the original main line past the store and the mill.",
-    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'ma and pa railroad' 72 impressions at 11.6, 0% (line 1.5%); 'ma and pa railroad heritage village' 28 at 5.2, 0% (line 7%); 'muddy creek forks' 25 at 11.4, 0% (line 1.5%); 'ma & pa railroad heritage village' 24 at 5.9, 0% (line 7%); 'muddy creek forks pa' 22 at 9.3, 0% (line 3%): all under their lines with the old title 'Ma & Pa Railroad {year}: Christmas City Express'. Smaller: 'maandparailroad' 15 at 8.4, 'muddy creek train rides' 12 at 8.9, 'ma & pa railroad' 11 at 13.4, all 0%. Last 28 days: this page 3 clicks from 685 impressions (position 24.3); the Christmas City Express ride page 5 from 97 (11.6). Recheck 'ma and pa railroad' and 'ma and pa railroad heritage village' 28 days after this ships." },
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'sacramento rivertrain tickets' 493 impressions at 5.4, 0.41% (line 7%); 'river fox train sacramento' 79 at 9.9, 0% (line 3%); 'river fox train cost' 66 at 4.9, 0% (line 7%): all under their lines with the old title 'Sacramento RiverTrain Tickets {year}: Christmas Train'. 'river fox train' 20 at 37.2, 0% (past 15, no line). Smaller, all 0%: 'river fox train route' 18 at 14.1, 'river fox' 16 at 44.9, 'red fox train' 15 at 8, 'foxtrain' 12 at 9.5, 'sacramento rivertrain' 12 at 8.8, 'river fox train tickets' 11 at 10.7, 'river fox train prices' 8 at 5.6. Last 28 days: 'sacramento rivertrain tickets' 284 at 6.2, 0.35%; 'river fox train cost' 18 at 5.5, 0%. So the title keeps the searched old name and Tickets first and adds the new name and Prices, and the description answers cost in its first 100 characters. The ride page /christmas-train-rides/california/magical-christmas-train-west-sacramento owns the train's own name ('river fox christmas train sacramento' 175 at 8.7, 'river fox train magical christmas train' 52 at 8.4, 'magical christmas train sacramento' 49 at 7.7, 'magical christmas train' 45 at 7.8, 'riverfox magical christmas train' 31 at 8.0, 'sacramento christmas train' 26 at 10.2), so that name stays out of the title, H1 and description. Last 28 days: this page 3 clicks from 585 impressions (position 13.4); the ride page 12 from 1,234 (7.5). Recheck 'sacramento rivertrain tickets' and 'river fox train cost' 28 days after this ships." },
   "/museums/minnesota-transportation-museum-st-paul": {
     rides: ["mn-st-paul"],
     // Dec 9 2026 (museum agent A, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page owns
@@ -499,10 +560,27 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'potomac eagle scenic railroad tickets' (177 impressions, position 9.8, 0% against a 3% line), 'romney train' (30, 6.3, 0% against 5%), 'romney train ride' (29, 6.5, 0% against 5%), 'potomac eagle train ride' (26, 7.7, 0% against 5%), 'potomac eagle train ride tickets price' (26, 7.4, 0% against 5%), 'potomac eagle train schedule' (26, 9.8, 0% against 3%): all under their lines. Past position 15 (no line): 'potomac eagle scenic railroad' (95, 30.3, 1.1%), 'potomac eagle' (34, 19.1, 2.9%), 'potomac eagle train' (23, 22.0, 0%). Smaller: 'trough canyon train ride' (18, 7.6), 'romney wv train ride' (14, 28.1), 'potomac eagle scenic railroad schedule' (8, 14.1). Ride page /christmas-train-rides/west-virginia/north-pole-express-romney owns the Christmas searches: 'polar express romney wv' (126, 5.1), 'romney polar express' (66, 4.7), 'romney christmas train' (35, 5.8), 'north pole express west virginia' (27, 8.8), 'romney wv polar express' (25, 4.6). Last 28 days: museum 6 clicks from 715 impressions (position 20.2); ride page 6 from 1,098 (6.5). Old title 'Potomac Eagle Scenic Railroad {year}: North Pole Express'. Recheck 'potomac eagle scenic railroad tickets' and the train ride and schedule searches 28 days after this ships." },
   "/museums/river-fox-train-west-sacramento-california": {
     rides: ["ca-wsac"],
-    titles: ["Sacramento RiverTrain Tickets {year}: Christmas Train", "River Fox Train {year}: West Sacramento Christmas Train"],
-    h1: "River Fox Train: Christmas Train in West Sacramento ({year})",
-    lead: "The River Fox Train's Christmas train from West Sacramento: elves in every car, songs, letters to Santa and hot cocoa.",
-    why: "'sacramento rivertrain tickets' (279) leads: people still search the old name." },
+    names: { "ca-wsac": "River Fox Christmas Train" },
+    // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). The page ranks well for the railroad's old name and its prices and almost nobody picks it, so the title
+    // keeps the searched name first ("sacramento rivertrain tickets") and adds the new name and "Prices" for the cost
+    // searches. The ride page owns the Christmas train's own name, so it is not in the title, H1 or description.
+    titles: ["Sacramento RiverTrain Tickets {year}: River Fox Train Prices", "River Fox Train Tickets {year}: Prices and Schedule"],
+    h1: "River Fox Train (Sacramento RiverTrain) Tickets and Schedule: Christmas, Railbike and Family Trains ({year})",
+    desc: "Sacramento RiverTrain, now the River Fox Train: {year} tickets, cost and dates for every Christmas, Railbike, tea and family trip, with live prices.",
+    lead: "Sacramento RiverTrain, now the River Fox Train: the Christmas train with Santa to Christmas Eve, plus Railbikes, the Yolo Explorer and themed trains from the riverside station.",
+    // facts: riverfoxtrain.com Train Info (built 1911 by Northern Electric Co., the 14-mile track carried passengers in
+    // the Sacramento area; electric passenger travel ended 1941, then diesel freight linked the Sacramento Valley's
+    // farmland with the rest of California; the 2003 Sierra Railroad and Yolo Short Line merger continued freight and
+    // revived passenger excursions as the Sacramento River Train; Mendocino Railway, the Skunk Train of 1885) and the
+    // Surface Transportation Board's notice, Federal Register April 8, 2020 (85 FR 19791: on March 19, 2020 Sierra
+    // Northern petitioned to abandon about 0.70 mile, part of it atop the Sacramento Weir, the flood safety valve for
+    // Sacramento and West Sacramento, so the Corps of Engineers and SAFCA could widen the weir; its three Woodland
+    // customers planned to use trucks). The notice does not say when the track came up or that the line is now cut off
+    // (only Wikipedia does), so the hook says neither. Read December 9, 2026.
+    histLine: "The 1911 Northern Electric line that went from electric cars to valley freight to Santa's Christmas train",
+    hook: "The track under the River Fox was laid in 1911 by the Northern Electric company for electric passenger cars around Sacramento. The electrics stopped in 1941, but diesel freight kept the line going as a link between the Sacramento Valley's farmland and the rest of California, and in 2003 its owners brought passengers back as the Sacramento River Train. In 2020 the railroad asked federal regulators to let it give up 0.7 mile of track, part of it running across the top of the Sacramento Weir, the flood safety valve that protects the city, so the weir could be widened; its three freight customers in Woodland planned to switch to trucks. Today your family rides the line out from its riverside station into the Yolo County fields.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'sacramento rivertrain tickets' 493 impressions at 5.4, 0.4% (line 7%); 'river fox train sacramento' 79 at 9.9, 0% (line 3%); 'river fox train cost' 66 at 4.9, 0% (line 7 to 8%): all under their lines with the old title 'Sacramento RiverTrain Tickets {year}: Christmas Train'. Smaller, all 0%: 'river fox train' 20 at 37.2, 'river fox train route' 18 at 14.1, 'river fox' 16 at 44.9, 'red fox train' 15 at 8, 'foxtrain' 12 at 9.5, 'sacramento rivertrain' 12 at 8.8, 'river fox train tickets' 11 at 10.7, 'river fox train prices' 8 at 5.6. The ride page owns the train's own name ('river fox train magical christmas train' 52 at 8.4, 'magical christmas train sacramento' 49 at 7.7, 'river fox christmas train sacramento' 173 at 8.7). Last 28 days: this page 3 clicks from 583 impressions (position 13.4); the Christmas train ride page 11 from 1,182 (7.6). Recheck 'sacramento rivertrain tickets' and 'river fox train cost' 28 days after this ships." },
   "/museums/roaring-camp-railroads-felton-california": {
     rides: ["ca-santacruz"],
     titles: ["Roaring Camp Railroads {year}: Holiday Lights Train", "Santa Cruz Holiday Lights Train {year}: Roaring Camp"],
@@ -516,11 +594,28 @@ export const MUSEUM_XMAS = {
     lead: "Santa's Trolley: a heated antique trolley out to Blacklog Narrows, and Santa greets every child on board.",
     why: "'rockhill trolley museum' (84) leads." },
   "/museums/sam-shortline-excursion-train-cordele-georgia": {
-    rides: ["ga-cordele"],
-    titles: ["SAM Shortline Cordele Train Ride {year}: Holiday Train", "SAM Shortline {year}: Cordele Holiday Train"],
-    h1: "SAM Shortline: Cordele Holiday Train ({year})",
+    rides: ["ga-cordele", "ga-candycane", "ga-plains"],
+    // Dec 9 2026 (batch 6, museum agent E; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
+    // Console, 90 days: the page's one search with 20 or more impressions is 'cordele ga train ride' (20 at 10.6, no
+    // click, under its 2 to 3% line); the railroad's name follows ('sam shortline' 7 at 9.0, 'sam shortline excursion
+    // train' 7 at 12.0, no clicks). The ride page owns 'cordele holiday train' (35 at 8.3, 5.7%). The old title ended on
+    // "Holiday Train", the Christmas train's own name. The title now leads with the searcher's words, then the railroad
+    // and Tickets; the H1 and description cover every kind of train; the opener links each Christmas train by name.
+    titles: ["Cordele GA Train Ride {year}: SAM Shortline Tickets", "SAM Shortline Tickets {year}: Cordele Train Rides"],
+    h1: "SAM Shortline Excursion Train Tickets and Schedule: Cordele Train Rides to Plains, Christmas and Thomas ({year})",
+    desc: "Cordele, GA train ride tickets for {year}: every SAM Shortline trip to Plains, plus Christmas, Thomas and dinner trains, with dates, classes and live prices.",
     lead: "The Cordele Holiday Train: a one-hour SAM Shortline ride from downtown Cordele, with Santa and a gift for every passenger.",
-    why: "'cordele ga train ride' (19) and 'sam shortline' lead." },
+    // facts: samshortline.com, History of the SAM (read December 9, 2026): the South Western and its lessee the Central
+    // charged rates Americus called exorbitant and discriminatory, and the Central "allegedly retaliated" by taking
+    // Americus off its system maps as "Way Station No. 9"; Samuel Hugh Hawkins, an Americus lawyer and banker, led local
+    // investors in forming the Americus, Preston & Lumpkin in 1884; renamed the Savannah, Americus & Montgomery in 1888;
+    // its holding company laid out towns east of Americus, Cordele among them. New Georgia Encyclopedia, "Cordele"
+    // (Carlise E. Womack, last edited June 22, 2022): Cordele founded in 1888, named after Cordelia, the eldest daughter
+    // of Colonel Samuel Hawkins (1835 to 1905), president of the SAM; in 1999 the state began buying portions of the old
+    // SAM main line, and the SAM Shortline began to run again in 2002 from Georgia Veterans Memorial State Park to Plains.
+    histLine: "Why Americus built its own railroad in 1884, and the towns it laid out along the track, Cordele among them",
+    hook: "The SAM Shortline rides a railroad that a snubbed town built for itself. In the early 1880s the merchants of Americus said the only line through town charged them unfair rates, and its owners reportedly struck the name Americus from their maps and called it Way Station No. 9. So in 1884 Samuel Hugh Hawkins, an Americus lawyer and banker, led local investors in building their own railroad, and as it pushed east it laid out new towns along the track. Cordele, founded in 1888, is named for his eldest daughter, Cordelia. The state began buying back the old main line in 1999, and since 2002 your family can ride its vintage coaches across Lake Blackshear to Plains.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'cordele ga train ride' (20 impressions, position 10.6, 0% against a 2 to 3% line), under its line. Smaller: 'sam shortline' (7, 9.0, 0%), 'sam shortline excursion train' (7, 12.0, 0%), 'cordele ga train' (2, 19), 'thomas the train cordele ga' (2, 19.5), 'sam train' (2, 13.5), 'sam shortline excursion train tickets' (1, 17). Page total 5 clicks from 483 impressions (position 11.1). Ride page /christmas-train-rides/georgia/cordele-holiday-train: 'cordele holiday train' (35, 8.3, 5.7%, over its line). Last 28 days: museum 1 click from 305 impressions (11.2); Cordele Holiday Train page 7 from 258 (8.2); Candy Cane Express page 4 from 194 (9.6); Plains Christmas Lighting page 1 from 112 (10.9). Old title 'SAM Shortline Cordele Train Ride {year}: Holiday Train'. Recheck 'cordele ga train ride' and the railroad's name 28 days after this ships." },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
     rides: ["ny-corinth"],
     // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
@@ -664,10 +759,23 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'walkersville santa train' (139 impressions, position 8.4, 2.2% against a 3% line), 'santa train walkersville' (52, 9.2, 3.8% against 3%), 'walkersville christmas train' (15, 10.0, 0%), 'santa train walkersville md' (10, 8.8, 0%); the ride pages own these: 'walkersville santa train' (51, 4.9, 3.9%), 'walkersville christmas train' (17, 4.5, 11.8%), 'santa train frederick md' (21, 8.3, 9.5%). The railroad's own searches: 'walkersville southern railroad' (39, 31.5, 0%, past the table), 'walkersville southern railroad tickets' (14, 14.6, 0%), 'walkersville train station' (9, 15.0), 'walkersville train ride' (8, 15.6). Last 28 days: museum 9 clicks from 627 impressions (position 20.0); Santa Trains ride page 23 from 365 (5.7); Christmas Lights Train page 22 from 366 (6.3). Old title 'Walkersville Santa Train {year}: Walkersville Southern'. Recheck 'walkersville southern railroad' and its tickets search 28 days after this ships." },
   "/museums/wilmington-and-western-railroad-delaware": {
     rides: ["de-santa", "de-lights"],
-    titles: ["Wilmington & Western Railroad Schedule {year}: Santa Train", "Wilmington & Western Railroad {year}: Santa Train Schedule", "Wilmington Santa Train {year}: Wilmington & Western"],
-    h1: "Wilmington & Western Railroad Schedule: Santa Claus Special and Holiday Lights Express ({year})",
+    titles: ["Wilmington & Western Railroad Schedule {year}: Dates and Fares", "Wilmington & Western Railroad Schedule {year}: Every Train", "Wilmington & Western Railroad Schedule {year}"],
+    h1: "Wilmington & Western Railroad Schedule and Tickets: Christmas, Doodlebug and Red Clay Valley Trains ({year})",
+    desc: "Wilmington & Western Railroad schedule for {year}: every Christmas departure from Greenbank, by day and after dark, with dates, cars, live prices and history.",
     lead: "The Wilmington & Western's Christmas trains from Greenbank Station: the Santa Claus Special by day, with Santa greeting every child, and the Holiday Lights Express after dark.",
-    why: "Dec 8 2026, Search Console 90 days: 'wilmington western railroad schedule' (64), 'wilmington and western railroad schedule today' (43), 'wilmington christmas train' (29), 'wilmington western railroad' (20), 'wilmington and western railroad' (14), 'wilmington santa train' (13), 'wilmington and western railroad schedule' (10). The title and H1 lead with the railroad's name and Schedule; the post opens with a day-by-day December calendar." },
+    // Sources for the hook and histLine: the National Register of Historic Places nomination, "Wilmington and Western
+    // Railroad" (John C. Rumm, University of Delaware, 1978; listed 1980; NPGallery): groundbreaking by director Joshua T.
+    // Heald before hundreds of onlookers on July 8, 1871; a force of 200 men at work in 16 places by August 1871;
+    // cuts blasted through the granite hills, the Wooddale Cut a path "eleven feet wide" where "there was danger of the
+    // swaying cars scraping against the sides"; the 1870 prospectus's freight from Garrett's snuff mills, C. Fell's
+    // spice mill, the kaolin works and the rolling mills; opened October 19, 1872; the Greenbank station house is the
+    // old Yorklyn station, moved there in 1968 by Historic Red Clay Valley, "the only surviving building from the time
+    // of the original Wilmington and Western Railroad". wwrr.com/history (the 1982 purchase of the remaining 10.2
+    // miles; the floods of 1999 and 2003). Coaches: the Boonton coaches of 1914 and 1915 (wwrr.com/equipment,
+    // FareHarbor's "100-Year-Old Heated Coaches"). Read December 9, 2026.
+    histLine: "The cuts blasted through granite in 1871, and the volunteers who bought the whole railroad in 1982",
+    hook: "On July 8, 1871, hundreds of people watched ground broken for the railroad the Red Clay Valley's mill owners had long wanted, a line to carry their snuff, spice, kaolin clay and iron to the port of Wilmington. Some 200 men blasted cuts through the granite hills, one only eleven feet wide, so narrow that swaying cars risked scraping the rock, and the Wilmington & Western opened on October 19, 1872. At Greenbank, look for the old Yorklyn station, which a 1978 National Register survey found to be the only building left from the original line. Volunteers moved it there in 1968, and in 1982 they bought the railroad itself. Today your family rides their century-old coaches through those same cuts.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'wilmington western railroad schedule' (65 impressions, position 8.3, 0% against a 3% line), 'wilmington and western railroad schedule today' (45, 8.8, 0% against 3%), 'wilmington christmas train' (29, 8.8, 0% against 3%), 'wilmington western railroad' (20, 12.1, 0% against 1.5%); under 20: 'wilmington and western railroad' (14, 12.6), 'wilmington santa train' (14, 9.6), 'wilmington and western railroad schedule' (10, 7.7), 'wilmington train ride' (9, 11.3), 'wilmington and western railroad reviews' (7, 8.9). Every query is under its line: the page shows and nobody picks it, so the title leads with the searchers' words (railroad name, then Schedule) and promises what wwrr.com does not show at a glance (every date and every fare). The ride pages own the Christmas searches and keep them: 'wilmington christmas train' (Santa page 24 at 8.5, Lights page 17 at 8.5), 'wilmington santa train' (Santa page 28 at 6.6), 'wilmington railroad santa' (Santa page 69 at 8.2, 1.4%), 'holiday lights express' (Lights page 32 at 8.9); so 'Santa Train' comes out of this page's title (old: 'Wilmington & Western Railroad Schedule {year}: Santa Train', set Dec 8). Last 28 days: museum 5 clicks from 416 impressions (position 9.6); Santa Claus Special page 8 from 541 (6.7); Holiday Lights Express page 8 from 554 (7.7). Recheck the two schedule searches 28 days after this ships." },
   "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
     rides: ["oh-mount-perry-santa-train"],
     // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize

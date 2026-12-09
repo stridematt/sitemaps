@@ -83,6 +83,11 @@ rep('"datePublished": "2026-10-19", "dateModified": "2026-12-08", "lastReviewed"
 rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08T17:00:00-08:00"',
     f'"datePublished": "{PUB}", "dateModified": "{PUB}"')
 rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}</style><nav class="rtt-mp-crumb"')
+# Dec 9 after-merge QA (batch 6 lead): the sold "gone" chips were 4.29 to 1 (opacity .6) and the alert buttons 20px tall.
+rep('.amx-chip.orh-gone{text-decoration:line-through!important;opacity:.6;cursor:default}',
+    '.amx-chip.orh-gone{text-decoration:line-through!important;color:#5f554f!important;cursor:default}')
+rep('button.amx-link{border:0!important;background:none!important;padding:0!important;cursor:pointer}',
+    'button.amx-link{border:0!important;background:none!important;padding:0!important;cursor:pointer;min-height:44px!important}')
 
 def vis(x):
     x = re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', x)
