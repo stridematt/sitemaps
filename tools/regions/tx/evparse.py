@@ -6,6 +6,7 @@ runs are not touched.
 - A row with no year ("Friday, November 20") takes 2026 for July to December and 2027 for January to June.
 - When the page's own list has no upcoming day but its Event data ends on or after the publish day, the Event's start and
   end become one range row (Texas Christkindl Market: the list showed two Fridays, the Event runs to December 23).
+- A start time inside the bold date ("Saturday, December 12, 2026, 7 pm") is kept from the original reader.
 - A page with no date list but an Event with a start and end on different days gets a range row, as before."""
 import re, json, datetime
 import ev_import as I
@@ -43,6 +44,9 @@ def _rows(t):
 
 def parse(t, slug):
     e, why = _orig(t, slug)
+    # Dec 9 2026 (found on the California pass): a start time written inside the bold date ("Saturday, December 12, 2026,
+    # 7 pm") is read by the original reader but not by _rows(); keep the original reader's times for the same day
+    ot = {r[0]: (r[1], r[2]) for r in e['d'] if r[1]} if e else {}
     rows = _rows(t)
     ld = None
     for b in re.findall(r'<script[^>]*ld\+json[^>]*>([\s\S]*?)</script>', t):
@@ -63,6 +67,7 @@ def parse(t, slug):
             fake = re.sub(r'<ul class="rvx-dl"[\s\S]*?</ul>', '<ul class="rvx-dl"><li><b>December 31, 2099</b></li></ul>', t, count=1)
             e, why = _orig(fake, slug)
             if not e: return None, why
+        rows = [(r[0], *ot[r[0]], r[3]) if (not r[1] and not r[3] and r[0] in ot) else r for r in rows]
         if e: e['d'] = [list(r) for r in rows]
     return e, why
 I.parse = parse

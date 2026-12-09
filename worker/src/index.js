@@ -3,6 +3,7 @@ import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, n
 import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, homeFind } from "./livelink.js";
+import { addKirkus, isKirkusPath } from "./kirkus.js";
 import { cookieSlim } from "./cookiebar.js";
 import { noSticky } from "./nosticky.js";
 import { hubPill } from "./hubpill.js";
@@ -10495,7 +10496,7 @@ function runHealer0(kind, html, live, path, today, cardDb) {
   const mod = live.mod && live.mod[path];
   let out = null;
   if (kind === "hub") { out = healHub(html, live, { day: today, mod }); const hp = hubPill(out || html); if (hp !== (out || html)) out = hp; }   // Dec 9 2026: the main search opens the header search (hubpill.js)
-  else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
+  else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") { out = healHome(html, live); if (isKirkusPath(path)) { try { const k = addKirkus(out || html); if (k) out = k; } catch (e) { console.log("kirkus", e && e.message); } } }   // Dec 9 2026: Kirkus quote, home page only (kirkus.js)
   else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } try { const t12 = mdFaqLocal(out || html, today); if (t12) out = t12; } catch (e) { console.log("faq local", e && e.message); } try { const t10 = mdShareCounts(out || html); if (t10) out = t10; } catch (e) { console.log("share counts", e && e.message); } try { const t11 = mdDropSoonHead(out || html); if (t11 !== (out || html)) out = t11; } catch (e) { console.log("soon head", e && e.message); } }
   else return null;
   const base = out || html;
@@ -10789,6 +10790,9 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 9 2026: the Texas Waxahachie, Cedar Hill and Ellis County guide shifts while scrolling on phones (CLS 0.25 to 1.24 on
+  // three 390px loads; tools/regions/tx/phone-notes.md). Held from Google until fixed (state-autopilot section 7.7); its weekend page passed.
+  "/texas-events/waxahachie-cedar-hill/best-christmas-activities",
   // Dec 9 2026: the Alabama state guide's 2 new event pages stay held (event pages are never indexed: Google's scaled
   // content policy, Matt); Matt released the guide and its weekend page the same day
   "/christmas-events/victorian-front-porch-christmas-tour-opelika-al", "/christmas-events/holidays-on-the-plaza-tuscaloosa-al",
@@ -11046,7 +11050,7 @@ RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-
 Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
   "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
-var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|oregon|north-carolina)-events\//;   // states whose guides took in their town pages (crumbTidy)
+var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|oregon|north-carolina|washington)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
   if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
@@ -11247,6 +11251,23 @@ Object.assign(VA_GUIDE_NAMES, { "/north-carolina-events/best-christmas-activitie
   "/north-carolina-events/concord-lake-norman/best-christmas-activities": "Concord and Lake Norman", "/north-carolina-events/raleigh/best-christmas-activities": "Raleigh",
   "/north-carolina-events/charlotte/best-christmas-activities": "Charlotte", "/north-carolina-events/durham/best-christmas-activities": "Durham",
   "/north-carolina-events/greensboro/best-christmas-activities": "Greensboro", "/north-carolina-events/winston-salem/best-christmas-activities": "Winston-Salem" });
+/* Dec 9 2026 (state autopilot; docs/washington-regions.md): Washington State's town pages and the old state page go to the
+   Washington guides, each redirect waiting until its guide is live (guardMerge). Seattle and Tacoma take their nearest suburbs;
+   Olympia, Vancouver and Spokane go to the state guide. Only the towns listed move: the "-wa" pages of Western Australia
+   (Perth, Mandurah, Bunbury) and Washington, DC (/christmas-events/washington-dc) are untouched. */
+guardMerge("wa", {
+  "/washington-events/seattle/best-christmas-activities": ["shoreline", "burien", "tukwila", "seatac"],
+  "/washington-events/tacoma/best-christmas-activities": ["lakewood", "puyallup", "bonney-lake", "federal-way"],
+  "/washington-events/eastside/best-christmas-activities": ["bellevue", "redmond", "kirkland", "issaquah", "sammamish", "mercer-island", "bothell", "woodinville", "kenmore", "snoqualmie", "north-bend"],
+  "/washington-events/north-sound/best-christmas-activities": ["everett", "edmonds", "lynnwood", "mill-creek", "mountlake-terrace", "mukilteo", "snohomish", "monroe", "marysville", "lake-stevens", "arlington", "oak-harbor", "bellingham"],
+  "/washington-events/south-king-county/best-christmas-activities": ["kent", "auburn", "renton", "covington", "maple-valley", "des-moines"],
+  "/washington-events/central-washington/best-christmas-activities": ["leavenworth", "yakima", "tri-cities", "kennewick", "pasco"],
+  "/washington-events/best-christmas-activities": ["olympia", "lacey", "vancouver", "camas", "washougal", "battle-ground", "yacolt", "longview", "spokane", "spokane-valley"]
+}, "washington", "/washington-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/washington-events/best-christmas-activities": "Washington", "/washington-events/eastside/best-christmas-activities": "Bellevue and the Eastside",
+  "/washington-events/north-sound/best-christmas-activities": "Everett and the North Sound", "/washington-events/south-king-county/best-christmas-activities": "Kent and South King County",
+  "/washington-events/central-washington/best-christmas-activities": "Leavenworth and Central Washington", "/washington-events/seattle/best-christmas-activities": "Seattle",
+  "/washington-events/tacoma/best-christmas-activities": "Tacoma" });
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
@@ -11599,6 +11620,7 @@ __name(flagshipIndexable, "flagshipIndexable");
 /* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
    Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
 var FLAGSHIP_HOLD = new Set([]);   // Dec 9 2026: Roanoke and the Blue Ridge, Northern Virginia, Hampton Roads, the Virginia state flagship, North Alabama, Mobile and the Gulf Coast and the Alabama state guide released
+FLAGSHIP_HOLD.add("/texas-events/waxahachie-cedar-hill/best-christmas-activities");   // Dec 9 2026: held with its RTT_NOINDEX line (phone check: shifts while scrolling)
 async function keepFlagshipIndexable(resp, path) {
   if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";

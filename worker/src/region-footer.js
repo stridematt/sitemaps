@@ -32,10 +32,13 @@ a.rtt-stay-go:hover,a.rtt-stay-go:focus-visible{background:#f6f1e8;outline:2px s
 </style>`;
 
 // the state's cities on Christmas Live (the globe), most videos first
+// Dec 9 2026: "-wa" is both Washington State and Western Australia (Perth, Mandurah, Bunbury and the rest); a Washington
+// guide must not offer Perth's Christmas Live videos as Washington's
+const AU_WA = /^(?:perth|mandurah|bunbury|fremantle|joondalup|rockingham|busselton|geraldton|kalgoorlie|broome|albany|margaret-river|esperance|karratha|port-hedland|armadale|midland|cottesloe|scarborough|subiaco)-wa$/;
 export function rfLiveCities(G, suffix, own) {
   const list = G && (G.cities || G.list || []);
   const arr = Array.isArray(list) ? list : Object.values(list || {});
-  return arr.filter((c) => c && c.hub && String(c.hub).endsWith(suffix) && Number(c.n) > 0).sort((a, b) => (b.hub === own) - (a.hub === own) || b.n - a.n || String(a.city).localeCompare(b.city)).slice(0, 8);
+  return arr.filter((c) => c && c.hub && String(c.hub).endsWith(suffix) && !(suffix === "-wa" && AU_WA.test(String(c.hub))) && Number(c.n) > 0).sort((a, b) => (b.hub === own) - (a.hub === own) || b.n - a.n || String(a.city).localeCompare(b.city)).slice(0, 8);
 }
 
 export function rfLinksHtml(F, live, skip) {

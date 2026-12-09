@@ -41,3 +41,10 @@ test("opening a card adds one place-to-stay button", () => {
   assert.deepEqual([...d.querySelectorAll("section.rtt-pe-ride")].map((s) => s.querySelectorAll(".rtt-stay-go").length), [1, 0]);
   assert.equal(d.querySelector("a.rtt-pe-ride__book").nextElementSibling.getAttribute("href"), "#hotels");
 });
+// Dec 9 2026: Washington guides never list Western Australia's live cities (both use the "-wa" suffix)
+{
+  const W = { cities: [{ hub: "perth-wa", city: "Perth", n: 9 }, { hub: "seattle-wa", city: "Seattle", n: 4 }, { hub: "bunbury-wa", city: "Bunbury", n: 2 }, { hub: "spokane-wa", city: "Spokane", n: 1 }] };
+  const got = rfLiveCities(W, "-wa", "seattle-wa").map((c) => c.hub);
+  if (JSON.stringify(got) !== JSON.stringify(["seattle-wa", "spokane-wa"])) throw new Error("Western Australia in Washington live cities: " + got);
+  console.log("ok   Washington live cities leave out Western Australia");
+}

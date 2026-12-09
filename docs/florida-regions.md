@@ -71,7 +71,8 @@ events in The Villages, Lady Lake, Mount Dora and Clermont (all past).
 |---|---|
 | Split, import, recheck | done Dec 9 |
 | Guides, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages) |
-| PR, SQL, publish, live check | to do |
+| PR, SQL, publish, live check | done Dec 9: #968 merged, `fl-pass1.sql` run; the three guides created published (template: the Port Saint Lucie guide, no tags), the Orlando and Port Orange blocks saved after a backup and a check that the stored blocks were unchanged; live check passed (guides and weekend pages 200 and indexable, redirects land on their guides, breadcrumbs name the guide) |
+| Phone check | done Dec 9 (`tools/regions/fl/phone.json`): every guide and weekend page at 390px measured CLS 0 to 0.01, nothing wider than the screen, no text under 12px. Three loads for the Sanford and Lake County guides and the Sanford weekend page, two for the rest (a background tab ran each load in two to five minutes). Gate 11 of 11. |
 
 ## Files
 
