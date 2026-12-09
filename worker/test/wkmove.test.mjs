@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import * as M from "../src/index.js";
 import W, { rewriteMoves, loadMoves } from "../src/index.js";
+import { HUB_MORE_JS } from "../src/hubnet.js";
 
 const SITE = "https://www.rallytakesthetrain.com";
 const OLD = "/christmas-events/new-york-ny", NEW = "/new-york-events/new-york-city/best-christmas-activities";
@@ -269,7 +270,25 @@ await t("links in: NYC event pages, the New York state guide and the hub's weeke
   const st = M.wkInbound(`<html><head></head><body><div class="blog-item-title"><h1>Christmas Events for Kids in New York (2026)</h1></div></body></html>`, "/christmas-events/new-york");
   assert.ok(st.includes('data-wkx="state"') && st.indexOf('class="rtt-wkx"') > st.indexOf("</h1>"));
   const hub = M.wkHubLinks(`<section class="rtt-hx__sec xn-wk" id="this-weekend"><ul class="xn-wk__l" role="list"><li>x</li></ul><p class="rtt-hx__p"><button>go</button></p></section>`);
-  assert.ok(hub.includes(`<a href="${NEW}/this-weekend">Christmas events in New York City this weekend</a>`) && hub.indexOf('data-wkx="hub"') < hub.indexOf("<button>"));
+  // Dec 9 2026 (Matt: "this is broken on main christmas events page"): the links are a list the hub folds to three, not one long sentence
+  assert.ok(hub.includes(`<li><a href="${NEW}/this-weekend"><span class="rtt-sr">Christmas events in </span><span class="rtt-wkc__n">New York City</span><span class="rtt-sr"> this weekend</span></a></li>`), "the link keeps its full words");
+  assert.ok(hub.indexOf('data-wkx="hub"') > hub.indexOf("</ul>") && hub.indexOf('data-wkx="hub"') < hub.indexOf("<button>"), "after the events, before the near me button");
+  assert.ok(!/data-wkx="hub"[^>]*>City by city/.test(hub) && !hub.includes("City by city: <a"), "no sentence of links");
+  { const ul = hub.slice(hub.indexOf('<ul class="rtt-wkc__l"'), hub.indexOf("</ul>", hub.indexOf('<ul class="rtt-wkc__l"'))), names = [...ul.matchAll(/rtt-wkc__n">([^<]+)</g)].map((x) => x[1]);
+    assert.equal(names.length, M.wkCities().moved.length, "every moved city, once");
+    assert.equal(new Set(names).size, names.length);
+    assert.equal((ul.match(/<li>/g) || []).length, names.length, "one row per city, so the fold can cut it");
+    const lead = names.filter((n) => ["New York City", "Los Angeles", "Chicago"].includes(n)), rest = names.slice(lead.length);
+    assert.deepEqual(names.slice(0, lead.length), ["New York City", "Los Angeles", "Chicago"].filter((n) => lead.includes(n)), "the best-known cities lead");
+    assert.deepEqual(rest, [...rest].sort((x, y) => x.localeCompare(y, "en")), "then A to Z");
+    assert.ok(!/[\u2013\u2014!]/.test(ul)); }
+  assert.ok(hub.includes('id="rtt-wkc-css"') && hub.split('id="rtt-wkc-css"').length === 2 && /<h3 class="rtt-wkc__h" id="xn-wkc-h">This weekend, city by city<\/h3><ul class="rtt-wkc__l" role="list" aria-labelledby="xn-wkc-h"/.test(hub));
+  assert.equal(M.wkHubLinks(hub), hub, "once");
+  assert.ok(hub.includes("#rtt-hx .rtt-hx__p a:not([class]){color:#b8443a!important;text-decoration:underline!important"), "plain links in hub paragraphs are readable, not the theme's pale grey");
+  { const page = M.wkHubLinks(`<html><head><title>x</title></head><body><section class="rtt-hx__sec xn-wk" id="this-weekend"><ul class="xn-wk__l" role="list"><li>x</li></ul></section></body></html>`);
+    assert.ok(page.indexOf('id="rtt-wkc-css"') < page.indexOf("</head>"), "styles in the head"); }
+  // the hub's fold knows the list: three cities show, the button names the next ones
+  assert.ok(HUB_MORE_JS.includes('["ul.rtt-wkc__l","cities this weekend","wkcities"]') && HUB_MORE_JS.includes(".rtt-wkc__n") && HUB_MORE_JS.includes('"wkcities":"'));
 });
 await t("lighter: list Events are slim and Christmas Live thumbnails come from R2", async () => {
   const src = { "@type": "Event", name: "A", alternateName: "A2", description: "Holiday event. " + "Word ".repeat(120), image: ["i1", "i2", "i3"], audience: { "@type": "PeopleAudience" }, typicalAgeRange: "0-12", sameAs: ["s"], organizer: { "@type": "Organization", name: "O", url: "u", logo: "l" }, performer: { name: "P" }, offers: { price: "0" }, location: { name: "L" }, subjectOf: [{ "@id": "v" }], mainEntityOfPage: "m", startDate: "2026-12-12", endDate: "2026-12-12", eventStatus: "s", eventAttendanceMode: "a" };
