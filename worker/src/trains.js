@@ -1,4 +1,5 @@
 import { FHDN_RIDES, fhdnLink } from "./fhdn.js";
+import { trSheet } from "./trainsheet.js";
 import { MUSEUM_XMAS } from "./museum-xmas.js";
 import { getGlobe, liveFor } from "./livelink.js";
 import { XN_Z3 } from "./hubsearch.js";
@@ -6525,6 +6526,7 @@ function trHubLayer(html, T) {
   out = trHubSearchData(out, T);
   out = trHubSearchJs(out);
   out = trHubNight(out, T, c, nS, day);
+  out = trSheet(out);   // Dec 9 2026: the header search's design, quick pickers, partner rides first (trainsheet.js)
   out = trStateCards(out, T, day, { toGuide: true });
   // near you, running today, this weekend, watch live: before the map (where the kids' page has them)
   const wk = trWeekend(day), wkL = T.uniq.filter((t) => trRunsOn(t, wk).length && !t.sold_out).sort((a, b) => (b.licensed - a.licensed) || (b.santa - a.santa) || a.name.localeCompare(b.name));
