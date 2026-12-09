@@ -2420,6 +2420,23 @@ var MUSEUM_HERO = {
       { key: "scrm-open-air", w: 960, h: 463, src: "https://www.rallytakesthetrain.com/s/hvpvjvmb0zk545t5yhuho7nwaskl42", alt: "Riders in a roofed open-air car with a red caboose coupled behind it", cap: "The open-air car on the Rockton, Rion and Western" },
     ],
   },
+  "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania": {
+    variant: "band",
+    credit: { name: "Maryland and Pennsylvania Railroad Preservation Society", url: "https://maandparailroad.com/" },
+    // Dec 9 2026 (Matt: the first photo is a Christmas photo): the A.M. Grove store dressed for the Christmas City
+    // Express, with the tree and the pickle ornament sign, from the society's photos already in the post. The Christmas
+    // City Express FareHarbor item (670044) has only a painted title card, not a photo, and no photo of the motorcar at
+    // Christmas could be found, so the store comes first; the 21:9 crop at 50% 58% keeps the tree, the ornament and the
+    // girl in frame. The motorcar on the creek and in the fall woods (FareHarbor 690381 and 670040) follow
+    photos: [
+      { key: "mapa-xmas-store", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/nohmeq57ixkzkr59wt9rgwu4gl7mlm",
+        alt: "A girl smiling beside a decorated Christmas tree inside the old A.M. Grove general store at Muddy Creek Forks, with a pickle ornament sign on the counter", cap: "Christmas in the A.M. Grove store at Muddy Creek Forks" },
+    ],
+    more: [
+      { key: "mapa-motorcar", w: 1600, h: 1286, src: "https://cdn.filestackcontent.com/resize=width:1600/ufkwsSKNTVmFLtuIjJBA", alt: "Riders on an open yellow motorcar train rolling along Muddy Creek, trees on both banks", cap: "The motorcar train along Muddy Creek" },
+      { key: "mapa-foliage", w: 1600, h: 900, src: "https://cdn.filestackcontent.com/resize=width:1600/gqnbPMyyTc2jXOkDk3eR", alt: "A yellow motorcar train beside the creek under orange and gold autumn trees", cap: "A fall foliage run on the old Ma & Pa main line" },
+    ],
+  },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
     variant: "band",
     credit: { name: "Saratoga Corinth & Hudson Railway", url: "https://corinthtrain.com/" },

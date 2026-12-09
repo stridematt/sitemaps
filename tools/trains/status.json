@@ -1618,9 +1618,9 @@
  "pa-muddycreekforks": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/maandparailroad/items/670044/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 8, 2026 all 10 remaining trains had seats; few were left on December 13 at 1:30 pm, December 19 at 3:30 pm and December 20 at 5:30 pm",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026 (adults $20, children 3 to 12 $15, infants free).",
+  "tickets": "Nearly sold out: on December 9, 2026 only three of the 10 remaining trains showed seats, December 13 at 1:30 pm (four), December 19 at 3:30 pm (two) and December 20 at 5:30 pm (one)",
   "price": "Adults 13 and up $20; children 3 to 12 $15; plus a booking fee",
   "price_low": 15,
   "price_high": 20,
