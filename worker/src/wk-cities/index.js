@@ -76,6 +76,9 @@ import metrowestMa from "./metrowest-ma.js";
 import southShoreMa from "./south-shore-ma.js";
 import southeasternMassachusettsMa from "./southeastern-massachusetts-ma.js";
 import massachusettsMa from "./massachusetts-ma.js";
+import wakeCountyNc from "./wake-county-nc.js";
+import concordLakeNormanNc from "./concord-lake-norman-nc.js";
+import northCarolinaNc from "./north-carolina-nc.js";
 import riversideCa from "./riverside-ca.js";
 import sacramentoCa from "./sacramento-ca.js";
 import saintPaulMn from "./saint-paul-mn.js";
@@ -209,4 +212,7 @@ export const WK_CITIES = [
   southShoreMa,
   southeasternMassachusettsMa,
   massachusettsMa,
+  wakeCountyNc,
+  concordLakeNormanNc,
+  northCarolinaNc,
 ];
