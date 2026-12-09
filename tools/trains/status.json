@@ -1215,9 +1215,9 @@
  "wv-romney": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/potomaceagle/items/368992/calendar/",
-  "checked": "2026-12-07",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: every remaining day, December 11 to 23 and 27 to 30, had seats (checked December 7, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendars (Standard Coach 368992 and First Class 369003) on December 9, 2026. Ticket prices read from both FareHarbor booking pages (December 21, 1:00 pm) on December 9, 2026.",
+  "tickets": "On sale: every remaining day, December 11 to 23 and 27 to 30, had seats; only the 5:00 pm Standard Coach on December 19 was sold out (checked December 9, 2026)",
   "price": "Standard Coach $77 adults, $67 children 2 to 16; First Class $87 adults, $77 children; children under 2 free on a lap",
   "price_low": 67,
   "price_high": 87,
