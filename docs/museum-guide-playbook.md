@@ -756,6 +756,12 @@ lead opened its own admin tab and loaded `__pub` there. Ask before taking or ope
   `audit_page.py` passes every line except the hook (needs the merge) and Grand Canyon's "Magical" in the nearby list
   (fixed in the PR). `qa.mjs` is clean apart from Cape May's SVG labels, fixed and republished. Ride `seo` blocks for
   Leadville, Everett, Adirondack, Grand Canyon and Cape May's Seashore Lines Santa Express are in the PR.
+- **Publish dates (Dec 9, 11:52 Pacific, Matt: "today", for freshness):** all 46 guides show Dec 9 in Squarespace
+  (`publishOn`) and in every WebPage and BlogPosting date in the post's JSON-LD. Seven were behind (the six Dec 8 pages,
+  and old WebPage dates of Oct 19 on Coopersville, My Old Kentucky and Northern Central). `tools/museum-posts/_restamp.py`
+  sets them in place; publish with `SET_PUBLISH_NOW = true`. Colebrookdale's and Arkansas & Missouri's stored bodies had
+  been edited in Squarespace, so their repo record was refreshed first (the public `?format=json` body holds the stored
+  HTML verbatim after a fixed 1691-character wrapper).
 - **Resume here:** all 46 FareHarbor commission guides are done; `queue.txt` is empty. After the batch 8 merge: section 11
   step 5 on its ten pages (`audit_page.py`, `buttons.mjs`, every ride page's history link, one JSON-LD block, hotels and
   Viator live on the two full conversions), then the D1 command. Then the shared items below.
