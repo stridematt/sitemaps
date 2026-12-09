@@ -256,7 +256,7 @@ export const EXTRA_EVENTS = [{
   lat: 40.7536, lng: -73.9832,
   host: { name: "Bryant Park Corporation", url: "https://bryantpark.org/activities/the-rink", home: "https://bryantpark.org/" },
   checked: "2026-12-08",
-  img: { url: "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_16:9,g_auto,w_1600/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1600, h: 900, alt: "Rally the corgi riding the Christmas train, from the picture book Rally Takes the Train" },
+  hero: "night",   // Matt: the guide's own header, Rally's train under the night sky (no event photo)
   stay22: { lat: "40.7536", lng: "-73.9832", v: "Bryant Park", c: "nyc-bryant-park-map" },
   related: [
     ["/new-york-events/new-york-city/best-christmas-activities/wollman-rink-ice-skating-in-central-park", "Ice skating at Wollman Rink in Central Park", "Our date night guide, if you want skating with a park around it"],
@@ -268,7 +268,7 @@ export const EXTRA_EVENTS = [{
     h1: ["Bank of America Winter Village at Bryant Park", "Free Skating, the Shops and Our Tips"],
     deck: "Free ice skating in the middle of Manhattan, holiday music, lights, and a village of little shops around the rink. This is how we would plan your visit.",
     by: "who love it here",
-    colors: "--n:#10291f;--d:#1a4031;--i:#eef4f0",
+    colors: "--n:#152033;--d:#22324a;--i:#eef2f8",
     section: "Christmas in New York City",
     short: [
       ["Best for", "Families with kids who skate, and anyone who wants a festive night in Midtown without spending much."],
