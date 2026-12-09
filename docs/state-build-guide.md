@@ -448,7 +448,7 @@ python3 -B dryrun_sql.py ev_hr hr-region.sql hr-fixes.sql   # must print "ok" fo
 - `mk_region_sql.py`: place `US-VA/<key>`, a `gone` row at `/christmas-events/<key>-va`, a `live` `main` row at the guide
   (same place, so `MOVES` joins them), new events (venue, event, 2026 edition, occurrences, event page, page_detail)
   numbered from the number you pass, and listings for every card. Record the next free number in
-  `region-guide-playbook.md` (after Mobile and the Gulf Coast: **RTT-0099034**).
+  `region-guide-playbook.md` (after the Alabama state guide: **RTT-0099036**).
 - `mk_fix_region.py`: for each stored card: venue and coordinates, edition dates (keeps an earlier start), price text,
   source, free flag (1 host says free, 0 a $ price, NULL none), page_detail, and the coming dates (future rows the host no
   longer lists are deleted, the checked rows inserted; past rows are never touched).
@@ -619,6 +619,7 @@ const out = []; for (const p of ['/christmas-events/manassas-va', '/christmas-ev
 | `wkcity` failed: guide path, `r`, intro length | state address, `r` > 1, intro < 200 | test accepts no-segment paths; `r: 1`; longer intro |
 | A merged PR missed the last commit | pushed after Matt merged | follow-up PR with the missing commit (check `gh api .../pulls/<n> --jq .merged` before pushing more) |
 | Squarespace 400 on create | `excerpt.raw` set | set only `excerpt.html` |
+| `createGuide`/`createEvent` return 200 but nothing is created; a PUT says "Access Denied: Invalid session crumb" (Dec 9 2026) | Squarespace fails the first write after a page load with `crumbFail` and rotates the crumb cookie | `squarespace-publish.js` now retries on `crumbFail` and returns `ok`/`error`; check `ok` and `?format=json` after every create. Signing out and in is not needed. The built-in browser works as well as Chrome |
 | Overwrote an older SQL file | same name | new name (`va-state-fixes.sql`); restore the old from `main` |
 | Matt's tab was on another site | he was using it | don't hijack it; Firecrawl `firecrawl_scrape` with `maxAge: 0` for a read, or ask |
 | Live page had another session's changes | parallel session republished | check `git log origin/main -- tools/regions/<st>/pages/`; build from `main` |
@@ -650,7 +651,9 @@ grep -c 'Virginia\|, VA\|-va"' ../al/pages/north-alabama-guide.html     # 0
 
 - Set the time zone: the guide's JSON-LD times and schedule time zone come from `tz` and `off`.
 - A guide with fewer than three free events works (the free lists say "1 free event: ...").
-- `regions_nav.apply(html, cfg)` takes a state's own region list for its state guide (see `VA` in `regions_nav.py`).
+- `regions_nav.apply(html, cfg)` takes a state's own region list for its state guide (see `VA` in `regions_nav.py`; Alabama passes `NAV` from `reg_al.py` as `R['nav']`).
+- A state guide reuses city-flagship cards (Birmingham, Montgomery) by reading When/Where/Cost/tip from the live guide (section 4.4); their D1 editions often have no occurrences, so the date rows come from the card's own date list.
+- Dec 9 2026 (Matt): weekend pages open FareHarbor in a new tab, not the in-page sheet (`WK_BOOK_JS` in `index.js`); the `/__rtt/book/` redirect still adds `rallytakesthetrain-usd`.
 
 ## 15. Checklist for the next state
 

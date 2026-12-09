@@ -6,7 +6,7 @@ the page (`data-rtt-inline`, which `externalize` skips), so a script file that f
 
 | Where | Window | Code |
 |---|---|---|
-| Weekend pages (11 flagship cities), experience cards, time buttons and train cards | our sheet, every screen size | `WK_BOOK_JS` in `worker/src/index.js` |
+| Weekend pages (every city, region and state), experience cards, time buttons and train cards | a new tab (Dec 9 2026, Matt; was our sheet), with `booking_open`, `select_item` and `booking_new_tab`, `lightframe=new_tab` | `WK_BOOK_JS` in `worker/src/index.js` |
 | Site search, partner experiences | none since Dec 9 2026: a new tab, `fareharbor_paid_click` (`from: site_search`) | `bookTab` in `worker/src/sitesearch.js` |
 | Train ride pages | FareHarbor's Lightframe on wider screens, our sheet on phones | `TR_LF` in `worker/src/trains.js` |
 

@@ -78,6 +78,7 @@ export const FLAGSHIP_PAGES = [
   "/virginia-events/best-christmas-activities",
   "/alabama-events/north-alabama/best-christmas-activities",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities",
+  "/alabama-events/best-christmas-activities",
   "/north-carolina-events/durham/best-christmas-activities",
   "/alabama-events/birmingham/best-christmas-activities",
   "/georgia-events/athens/best-christmas-activities",
