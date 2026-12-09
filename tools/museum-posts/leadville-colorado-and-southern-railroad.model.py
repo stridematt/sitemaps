@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # publish moment, Pacific (playbook section 8, step 10); the lead sets it
+PUBLISH_AT = "2026-12-09T11:19:00-08:00"   # publish moment, Pacific (playbook section 8, step 10); the lead sets it
 # Leadville, Colorado & Southern Railroad guide to the Colebrookdale standard (Dec 9 2026, batch 8, museum agent A). Every
 # edit is a find and replace on the stored post body (leadville-colorado-and-southern-railroad.prev.html, built from the
 # public ?format=json item.body stored part) that must match exactly as many times as given. Run:
