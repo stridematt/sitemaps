@@ -21,11 +21,15 @@
   // Dec 9 2026 (Matt: "the next step is if they land on christmas trains. 10 seconds later have the bell ring again and
   // say Have plans this weekend? We have 30,000+ christmas events for you to pick from. Find christmas events near you").
   // A press on the trains card's button leaves the next mark (rtl-bell-ev); on the trains hub it starts the events card.
-  var LIVE = "/christmas-live-around-the-world", TRAINS = "/christmas-train-rides", next = "", SS = null;
+  // Then (Matt, Dec 9: "add another step after christmas events if they get to that page that says join us join our
+  // christmas countdown, subscribe on youtube, and open your advent calendar door for today", to /christmas-eve-tracker):
+  // a press on the events card's button leaves rtl-bell-cd; on the events hub it starts the countdown card.
+  // STEPS: the card, the page it shows on, the mark that starts it there, its title (also the bell's label as it rings).
+  var LIVE = "/christmas-live-around-the-world", TRAINS = "/christmas-train-rides", EVENTS = "/christmas-events-for-kids", next = "", SS = null,
+    STEPS = { trains: [LIVE, "rtl-bell-go", "Christmas trains sell out fast"], events: [TRAINS, "rtl-bell-ev", "Have plans this weekend?"], countdown: [EVENTS, "rtl-bell-cd", "Join our Christmas countdown"] };
   try {
     SS = sessionStorage;
-    if (!location.pathname.indexOf(LIVE) && SS.getItem("rtl-bell-go")) { next = "trains"; SS.removeItem("rtl-bell-go"); }
-    else if (!location.pathname.indexOf(TRAINS) && SS.getItem("rtl-bell-ev")) { next = "events"; SS.removeItem("rtl-bell-ev"); }
+    for (var sk in STEPS) if (!next && !location.pathname.indexOf(STEPS[sk][0]) && SS.getItem(STEPS[sk][1])) { next = sk; SS.removeItem(STEPS[sk][1]); }
   } catch (e) {}
   if (done() && !next) return;
   var mark = function (k, v) { try { v ? SS.setItem(k, v) : SS.removeItem(k); } catch (e) {} };
@@ -33,6 +37,8 @@
   var PUSH = "https://rally-push.billowing-wave-c5de.workers.dev",
     // the bell in its Santa hat: on the button and in the card's circle (Dec 8, Matt: "replace the image of rally with the bell")
     ICON = '<svg viewBox="-2 -8 28 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g><g transform="rotate(-10 12 4)"><path d="M6.3 4.6C7-2.6 12.4-6.6 17.4-4.6c3.4 1.4 4.8 4.9 5 8l-2.7.2c-.3-2.2-1.3-3.3-2.8-3.1 1 1.6 1.4 3.1 1.3 4.6z" fill="#e63946"/><rect x="4.6" y="3.4" width="14.8" height="4" rx="2" fill="#fff"/><circle cx="21.3" cy="4.2" r="2.2" fill="#fff"/></g></svg>',
+    // Santa's sleigh, for the flight to the bell (fly, below). Drawn here, so there is nothing to download.
+    SLEIGH = '<svg viewBox="0 0 170 62" aria-hidden="true"><g fill="#f2c14e"><circle cx="5" cy="44" r="1.6" opacity=".35"/><circle cx="15" cy="38" r="2.2" opacity=".55"/><circle cx="27" cy="45" r="2.8" opacity=".8"/></g><circle cx="47" cy="27" r="9" fill="#8a5a2b"/><circle cx="62" cy="24" r="5.5" fill="#ffd9b8"/><path d="M56 23c0-9 10-11 14-4z" fill="#e63946"/><circle cx="71" cy="18" r="2.4" fill="#fff"/><path d="M57 26c2 7 9 7 11 0z" fill="#fff"/><path d="M34 26c-1 13 6 18 16 18h24c8 0 12-5 12-13h-7c0 4-2 6-6 6H62c-4 0-6-3-6-8z" fill="#e63946"/><path d="M38 52h44c6 0 9-4 9-8M50 44v8M72 44v8" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round"/><path d="M84 32q14-8 24-2M84 32q26-14 48-6" fill="none" stroke="#f2c14e" stroke-width="1.2"/><g id="rtb-rd" fill="#a9713c" stroke="#a9713c" stroke-linecap="round"><ellipse cx="112" cy="32" rx="10" ry="5.5" stroke="none"/><path d="M119 30l5-10 6 1-2 5-5 7z" stroke="none"/><path d="M105 35l-6 9M109 36l-2 10M116 36l3 10M120 34l8 7" stroke-width="2.4" fill="none"/><path d="M125 20l-2-7m2 7l5-6" stroke="#f2c14e" stroke-width="1.6" fill="none"/></g><use href="#rtb-rd" x="27" y="-5"/><circle cx="157.500" cy="16.500" r="2.200" fill="#ff4d42"/></svg>',
     TIP = "Get Christmas Live notifications",
     ua = navigator.userAgent,
     canPush = "serviceWorker" in navigator && "PushManager" in W && "Notification" in W,
@@ -184,6 +190,8 @@
     + ".rtb-pt{position:fixed;top:10px;left:108px;z-index:2147481501;padding:9px 13px;border-radius:12px;background:" + NAVY + ";border:1px solid " + GOLD + ";color:#fff;font:800 13.5px/1.2 Nunito,system-ui,-apple-system,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.35);pointer-events:none;animation:rtb-pt 1.1s ease-in-out infinite}"
     + ".rtb-pt:before{content:'';position:absolute;top:-10px;left:16px;border-style:solid;border-width:0 8px 10px;border-color:transparent transparent " + GOLD + "}"
     + "@keyframes rtb-pt{50%{transform:translateY(7px)}}"
+    // the sleigh: just under the bell, so it flies in behind it; never in the way of a click
+    + ".rtb-fly{position:fixed;left:0;top:0;z-index:2147481499;width:230px;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 4px rgba(11,21,48,.28))}.rtb-fly svg{display:block;width:100%;overflow:visible}"
     + ".rtn-x{position:absolute;top:2px;right:2px;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:22px;line-height:44px}"
     // A phone: the card is a sheet across the bottom of the screen, where a thumb reaches. It takes the bell's place while it
     // is open, the gold button runs the full width, and a swipe down closes it.
@@ -203,7 +211,7 @@
     + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.ring .rtb-b svg,.rtb.in .rtb-b:before,.rtb.hd.in .rtb-b,.rtn-e i,.rtn-wt i,.rtb-pt{animation:none!important}}"
     // out of the way of the Christmas Live pop-up and the open phone menu; never on the kids view or on paper
     + "html:has(.rtl.in) .rtb,body.header--menu-open .rtb{opacity:0!important;pointer-events:none!important}"
-    + "html.rtt-kids-mode .rtb{display:none!important}@media print{.rtb,.rtb-pt{display:none}}";
+    + "html.rtt-kids-mode .rtb{display:none!important}@media print{.rtb,.rtb-pt,.rtb-fly{display:none}}";
 
   var wrap = D.createElement("div");
   wrap.className = "rtb";
@@ -277,7 +285,7 @@
     pt.textContent = "Click the icon up here, at the left of the address bar";
     D.body.appendChild(pt);
   }
-  function isNext() { return how === "trains" || how === "events"; }
+  function isNext() { return !!STEPS[how]; }
   // The first ring (Dec 9, Matt: "i want them to do the notifications but i really want them to go to christmas live to
   // make this navigational to drive page views and tell the users what to do. make the check out christmas live cta the
   // main one on the first ring"): the gold button, the full width of the card, is Watch Christmas Live. Turning
@@ -314,14 +322,17 @@
   // events hub's own total (e), said the way Matt wrote it, rounded down to the thousand ("30,000+" at 30,234 on Dec 9).
   // Without a number each card says the same without one.
   function fillNext() {
-    var tr = how === "trains", n = live && +(tr ? live.t : live.e) || 0;
+    var tr = how === "trains", evs = how === "events", n = live && +(tr ? live.t : evs ? live.e : 0) || 0, days = Math.ceil((new Date(2026, 11, 25) - Date.now()) / 864e5),
+      utm = "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-";
     point(); card.setAttribute("data-state", how);
-    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>This weekend</span><b>' + (tr ? "Christmas trains sell out fast" : "Have plans this weekend?") + '</b></div></div><span class="rtn-d">'
+    card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>'
+      + (tr || evs ? "This weekend" : days > 1 ? days + " days to Christmas" : "Christmas is almost here") + "</span><b>" + STEPS[how][2] + '</b></div></div><span class="rtn-d">'
       + (tr ? (n === 1 ? "There is <strong>1</strong> Christmas train" : n ? "There are <strong>" + fmt(n) + "</strong> Christmas trains" : "Christmas trains are") + " running this weekend. See if there is a Christmas train available near you."
-        : "We have " + (n >= 1e3 ? "<strong>" + fmt(Math.floor(n / 1e3) * 1e3) + "+</strong>" : "thousands of") + " Christmas events for you to pick from.")
-      + '</span><div class="rtn-b"><a class="rtn-g rtn-tr" href="' + (tr ? TRAINS + "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-trains" : "/christmas-events-for-kids?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-events")
-      + '">' + (tr ? "Find a train near you" : "Find Christmas events near you") + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
-    ev("live_bell_" + how + "_view", tr ? { trains: n } : { events: n });
+        : evs ? "We have " + (n >= 1e3 ? "<strong>" + fmt(Math.floor(n / 1e3) * 1e3) + "+</strong>" : "thousands of") + " Christmas events for you to pick from."
+          : "Join us. Subscribe on YouTube and open your Advent calendar door for today.")
+      + '</span><div class="rtn-b"><a class="rtn-g rtn-tr" href="' + (tr ? TRAINS + utm + "trains" : evs ? EVENTS + utm + "events" : "/christmas-eve-tracker" + utm + "countdown")
+      + '">' + (tr ? "Find a train near you" : evs ? "Find Christmas events near you" : "Join the countdown") + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
+    ev("live_bell_" + how + "_view", tr ? { trains: n } : evs ? { events: n } : {});
   }
   // nothing else in the way: no pop-up, video player or dialog on screen
   function busy() {
@@ -336,7 +347,7 @@
     if (gone || !next) return;
     if (isOpen || D.hidden || busy()) { if ((tries || 0) < 180) setTimeout(function () { ring((tries || 0) + 1); }, 1e3); else endNext(); return; }
     var tip = wrap.querySelector(".rtb-tip");
-    tip.textContent = next === "trains" ? "Christmas trains sell out fast" : "Have plans this weekend?";
+    tip.textContent = STEPS[next][2];
     wrap.classList.remove("ring"); void wrap.offsetWidth; wrap.classList.add("ring", "tip");
     loadLive(function () {
       setTimeout(function () { wrap.classList.remove("tip"); tip.textContent = TIP; if (!gone && !isOpen && next) open(next); }, 1700);
@@ -462,8 +473,9 @@
     if (t.closest(".rtn-x")) { close("x"); bell.focus(); return; }
     if (t.closest(".rtn-l")) return close("not_now");
     if (t.closest("a.rtn-tr")) {
-      if (how === "trains") mark("rtl-bell-ev", "1");   // on to the trains hub: the events card follows there
-      return ev("live_bell_" + how + "_click", how === "trains" ? { trains: live && +live.t || 0 } : { events: live && +live.e || 0 });
+      // on to the next page of the chain: the trains card leaves the events card's mark, the events card the countdown's
+      if (how !== "countdown") mark(how === "trains" ? "rtl-bell-ev" : "rtl-bell-cd", "1");
+      return ev("live_bell_" + how + "_click", how === "trains" ? { trains: live && +live.t || 0 } : how === "events" ? { events: live && +live.e || 0 } : {});
     }
     if (t.closest(".rtn-k")) { ev("live_push_bell_calendar", { calendar: "open" }); return fill(!0); }
     if (t.closest(".rtn-n")) {
@@ -491,6 +503,34 @@
     if ((e.key === "Escape" || e.key === "Esc") && isOpen && !gone) { close("esc"); bell.focus(); }
   });
 
+  // Dec 9 2026 (Matt: "on first visit when the bell rings i want there to be an animation that goes across the screen
+  // like santas sleigh flying across the screen (on any page to the bell in its direction) on desktop only to point the
+  // users eyes to it ... not make it super heavy"). Once per visitor, on a computer with a mouse: the sleigh comes in
+  // from the far side of the screen, dips and climbs, shrinks into the bell, and the bell rings. It is the drawing above
+  // moved by the browser's own animation (one element, transform and opacity only), and it is gone three seconds later.
+  // Not for reduced motion, not while a video or dialog is open, not on the follow-up pages.
+  function fly() {
+    try {
+      if (get("rtl-bell-fly") || next || gone || isOpen || D.hidden || W.innerWidth < 800 || !wrap.animate || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion:reduce)").matches || busy()) return;
+      var r = bell.getBoundingClientRect(), vw = W.innerWidth, x1 = r.left + r.width / 2, y1 = r.top + r.height / 2, dir = x1 > vw / 2 ? 1 : -1,
+        x0 = dir > 0 ? -260 : vw + 260, y0 = Math.max(140, Math.min(W.innerHeight * .55, 460)), kf = [], i, t, x, y, px, py, a, k;
+      if (!r.width) return;
+      set("rtl-bell-fly", "1");
+      var s = D.createElement("div"); s.className = "rtb-fly"; s.setAttribute("aria-hidden", "true"); s.innerHTML = SLEIGH;
+      for (i = 0; i <= 8; i++) {
+        t = i / 8; x = x0 + (x1 - x0) * t; y = y0 + (y1 - y0) * t * t - Math.sin(t * Math.PI * 2) * 46 * (1 - t);
+        a = i ? Math.max(-24, Math.min(24, Math.atan2(y - py, (x - px) * dir) * 57.3)) : 0; k = t > .75 ? 1 - (t - .75) * 2.8 : 1;
+        kf.push({ transform: "translate(" + Math.round(x) + "px," + Math.round(y) + "px) translate(-50%,-50%) rotate(" + Math.round(a * dir) + "deg) scale(" + dir * k + "," + k + ")", opacity: t === 1 ? 0 : 1 });
+        px = x; py = y;
+      }
+      D.body.appendChild(s);
+      ev("live_push_bell_sleigh");
+      s.animate(kf, { duration: 3200, easing: "cubic-bezier(.45,.05,.35,1)", fill: "both" }).onfinish = function () {
+        s.remove();
+        if (!gone && !isOpen) { wrap.classList.remove("ring"); void wrap.offsetWidth; wrap.classList.add("ring"); }
+      };
+    } catch (e) {}
+  }
   function start() {
     if (W.__rtlBell || !D.body) return;
     W.__rtlBell = 1;
@@ -498,6 +538,7 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { wrap.classList.add("in"); }); });
     // Look every second for the first half minute, then every 3 seconds. (Dec 8: the plan bar arrives after the bell on a
     // phone, and with a look every 5 seconds the bell could sit behind it for that long.)
+    setTimeout(fly, 900);
     var looks = 0;
     (function look() { if (gone) return; lift(); tick = setTimeout(look, ++looks < 30 ? 1e3 : 3e3); })();
     W.addEventListener("resize", lift);

@@ -12,7 +12,7 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 {
   assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
   new Function(BELL_JS);
-  assert.ok(BELL_JS.length < 32000, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 35000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");
@@ -121,6 +121,13 @@ function load(ls, opt = {}) {
     assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), "not without the mark"); w.close();
     w = mk2("/christmas-live-around-the-world", true); await wait(2700);
     assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), "only on the trains hub"); w.close();
+    // ... and on the events hub for a visitor the events card sent there
+    const mk3 = (path) => new JSDOM(bellInject(page, path), { url: "https://www.rallytakesthetrain.com" + path, runScripts: "dangerously", pretendToBeVisual: true,
+      beforeParse(x) { x.localStorage.setItem("rg-push", "1"); x.sessionStorage.setItem("rtl-bell-cd", "1"); } }).window;
+    w = mk3("/christmas-events-for-kids"); await wait(2700);
+    assert.ok(w.document.querySelector("script[src*='/rtt/bell.']"), "the countdown follow-up loads the bell"); w.close();
+    w = mk3("/christmas-train-rides"); await wait(2700);
+    assert.ok(!w.document.querySelector("script[src*='/rtt/bell.']"), "only on the events hub"); w.close();
   }
   console.log("ok bell loader");
 }
@@ -421,7 +428,7 @@ const push = (perm, answer) => (w) => {
   assert.ok(!t.q(".rtn-y") && !t.q("a.rtn-w"), "one thing to do");
   t.click("a.rtn-tr");
   assert.ok(t.events.includes("live_bell_events_view") && t.events.includes("live_bell_events_click"), String(t.events));
-  assert.equal(t.w.sessionStorage.getItem("rtl-bell-ev"), null, "the chain ends here");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-cd"), "1", "on to the events hub: a mark for the countdown card there");
   t.click(".rtn-l"); await wait(1000);
   assert.ok(t.events.includes("live_bell_events_close:not_now"), String(t.events));
   assert.ok(!t.q(".rtb"), "Not now: a subscriber's bell goes away again");
@@ -434,9 +441,63 @@ const push = (perm, answer) => (w) => {
   t = await bell(eventsSetup({ ok: 0 }), "/christmas-train-rides", page, 3700);
   assert.equal(t.q(".rtn-d").textContent, "We have thousands of Christmas events for you to pick from.");
   t.w.close();
+  // Dec 9 2026, one more step: sent to the events hub by the events card, the bell rings there ten seconds in and says
+  // "Join our Christmas countdown" (YouTube, today's Advent calendar door), with a button to the Christmas Eve tracker
+  const cdSetup = (at = 9e3) => (w) => { push("granted", "granted")(w); w.localStorage.setItem("rg-push", "1"); w.sessionStorage.setItem("rtl-bell-cd", "1");
+    w.performance.now = () => at; const f = w.fetch; w.fetch = async (u, o) => String(u) === "/rtt/bell-live.json" ? { ok: true, json: async () => LIVE_E } : f(u, o); };
+  t = await bell(cdSetup(), "/christmas-events-for-kids", page, 1700);
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-cd"), null, "the mark is used once");
+  assert.equal(t.q(".rtb-tip").textContent, "Join our Christmas countdown");
+  assert.ok(t.q(".rtb").classList.contains("ring") && !t.q(".rtn"));
+  await wait(1900);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "countdown");
+  assert.equal(t.q(".rtn b").textContent, "Join our Christmas countdown");
+  assert.match(t.q(".rtn-e").textContent, /^(\d+ days to Christmas|Christmas is almost here)$/);
+  assert.equal(t.q(".rtn-d").textContent, "Join us. Subscribe on YouTube and open your Advent calendar door for today.");
+  assert.equal(t.q("a.rtn-tr").textContent, "Join the countdown");
+  assert.equal(t.q("a.rtn-tr").getAttribute("href"), "/christmas-eve-tracker?utm_source=site&utm_medium=bell&utm_campaign=christmas-countdown");
+  t.click("a.rtn-tr");
+  assert.ok(t.events.includes("live_bell_countdown_view") && t.events.includes("live_bell_countdown_click"), String(t.events));
+  assert.ok(!["rtl-bell-go", "rtl-bell-ev", "rtl-bell-cd"].some((k) => t.w.sessionStorage.getItem(k)), "the chain ends here");
+  t.click(".rtn-x"); await wait(1000);
+  assert.ok(t.events.includes("live_bell_countdown_close:x") && !t.q(".rtb"));
+  t.w.close();
+  // ten seconds in, like the events card; and only on the events hub, not on a city's page
+  t = await bell(cdSetup(4e3), "/christmas-events-for-kids", page, 3700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn") && !t.q(".rtb").classList.contains("ring")); t.w.close();
+  t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-cd", "1"); w.performance.now = () => 9e3; }, "/christmas-events/austin-tx", page, 3700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.sessionStorage.getItem("rtl-bell-cd") === "1"); t.w.close();
   // the mark waits for the trains hub, and the Christmas Live mark does nothing there
   t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-ev", "1"); w.performance.now = () => 9e3; }, "/christmas-live-around-the-world", page, 3700);
   assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.sessionStorage.getItem("rtl-bell-ev") === "1"); t.w.close();
+
+  // Dec 9 2026, the sleigh: once per visitor, on a computer with a mouse, Santa's sleigh flies in from the far side of the
+  // screen to the bell, and the bell rings when it lands. One element, moved by the browser's own animation.
+  const desk = (hover = true, calm = false) => (w) => { push("default", "default")(w);
+    w.matchMedia = (q) => ({ matches: /reduced-motion/.test(q) ? calm : hover });
+    w.HTMLElement.prototype.getBoundingClientRect = function () { return this.classList.contains("rtb-b") ? { left: 850, top: 20, right: 1000, bottom: 60, width: 150, height: 40 } : { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }; };
+    w.Element.prototype.animate = function (kf, o) { w.__fly = { el: this, kf, o }; return (w.__anim = {}); }; };
+  t = await bell(desk(), "/our-story", page, 1100);
+  assert.ok(t.w.__fly && t.q(".rtb-fly svg") && t.q(".rtb-fly").getAttribute("aria-hidden") === "true", "the sleigh flies");
+  assert.equal(t.w.localStorage.getItem("rtl-bell-fly"), "1", "once per visitor");
+  assert.ok(t.w.__fly.o.duration <= 3500 && t.w.__fly.kf.every((k) => Object.keys(k).join() === "transform,opacity"), "transform and opacity only, about three seconds");
+  assert.match(t.w.__fly.kf[0].transform, /^translate\(-260px,/, "the bell is on the right: it comes in from the left");
+  assert.match(t.w.__fly.kf.at(-1).transform, /^translate\(925px,40px\)/, "and ends on the bell");
+  assert.equal(t.w.__fly.kf.at(-1).opacity, 0);
+  assert.ok(t.events.includes("live_push_bell_sleigh"));
+  t.q(".rtb").classList.remove("ring"); t.w.__anim.onfinish();
+  assert.ok(!t.q(".rtb-fly") && t.q(".rtb").classList.contains("ring"), "landed: the sleigh is gone and the bell rings");
+  t.w.close();
+  // the bell on the left (no header button to sit beside): the sleigh comes from the right, facing left
+  t = await bell((w) => { desk()(w); w.HTMLElement.prototype.getBoundingClientRect = function () { return this.classList.contains("rtb-b") ? { left: 16, top: 700, right: 68, bottom: 752, width: 52, height: 52 } : { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }; }; }, "/our-story", page, 1100);
+  assert.match(t.w.__fly.kf[0].transform, /^translate\(1284px,.*scale\(-1,1\)$/);
+  t.w.close();
+  // not a second time, not without a mouse, not for reduced motion, not on a follow-up page, not on a phone
+  t = await bell((w) => { desk()(w); w.localStorage.setItem("rtl-bell-fly", "1"); }, "/our-story", page, 1100); assert.ok(!t.w.__fly && t.q(".rtb")); t.w.close();
+  t = await bell(desk(false), "/our-story", page, 1100); assert.ok(!t.w.__fly && !t.w.localStorage.getItem("rtl-bell-fly"), "touch only: no sleigh, and it is not used up"); t.w.close();
+  t = await bell(desk(true, true), "/our-story", page, 1100); assert.ok(!t.w.__fly, "reduced motion"); t.w.close();
+  t = await bell((w) => { desk()(w); w.sessionStorage.setItem("rtl-bell-go", "1"); }, "/christmas-live-around-the-world", page, 1100); assert.ok(!t.w.__fly, "follow-up page"); t.w.close();
+  t = await bell((w) => { desk()(w); w.innerWidth = 390; }, "/our-story", page, 1100); assert.ok(!t.w.__fly, "a phone"); t.w.close();
 
   // not shown: already on, a reminder saved, No thanks, the kids view, checkout
   for (const k of ["rg-push", "rg-rem", "rtl-bell-off"]) { t = await bell((w) => w.localStorage.setItem(k, "1")); assert.ok(!t.q(".rtb"), k); t.w.close(); }

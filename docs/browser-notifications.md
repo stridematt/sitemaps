@@ -151,6 +151,27 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   - Like the trains card: once per arrival from the card before it, for a subscriber too, after any video or dialog
     has closed. A visitor who comes to the trains hub any other way does not get it.
   - GA4: `live_bell_events_view`, `live_bell_events_click` (`events`: the hub's total), `live_bell_events_close`.
+- **From the events hub to the countdown** (Matt, Dec 9: "add another step after christmas events if they get to that
+  page that says join us join our christmas countdown, subscribe on youtube, and open your advent calendar door for
+  today", to `/christmas-eve-tracker`). A press on the events card's button leaves `rtl-bell-cd`. On
+  `/christmas-events-for-kids`, ten seconds in, the bell rings, its label says "Join our Christmas countdown", and
+  the card opens: the days left to Christmas over that title, "Join us. Subscribe on YouTube and open your Advent
+  calendar door for today.", a gold "Join the countdown" (`utm_campaign=christmas-countdown`) and "Not now". The chain
+  ends there. The tracker page has the YouTube subscribe link and the calendar; the page itself calls it "Rally's
+  countdown calendar". GA4: `live_bell_countdown_view`, `_click`, `_close`. The three follow-ups are one table in
+  `bell.js` (`STEPS`: the card, its page, its mark, its title).
+- **Santa's sleigh flies to the bell** (Matt, Dec 9: "on first visit when the bell rings i want there to be an animation
+  that goes across the screen like santas sleigh flying across the screen (on any page to the bell in its direction)
+  on desktop only to point the users eyes to it ... not make it super heavy"). Once per visitor (`localStorage`
+  `rtl-bell-fly`), on a computer with a mouse (800px and wider), just after the bell arrives: the sleigh comes in from
+  the far side of the screen, dips and climbs, shrinks into the bell, and the bell rings as it lands. About three
+  seconds.
+  - Weight: the drawing is about 1.2 KB of SVG inside the bell's script, so there is no picture or library to
+    download. It is one element moved by the browser's own animation (`Element.animate`, transform and opacity only),
+    removed when it lands. It cannot be clicked and nothing on the page moves for it.
+  - Not for a visitor whose device asks for reduced motion, not while a video or dialog is open (it waits for the
+    next page), not on phones or tablets, not on the follow-up pages.
+  - GA4: `live_push_bell_sleigh`.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
@@ -167,7 +188,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
 
 | | Before | Now |
 |---|---|---|
-| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 31 KB, 9.5 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 34 KB, 10.4 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
 | On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
 | `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
 

@@ -8,7 +8,7 @@
    as soon as the browser answered anything but Allow, so most visitors saw it flash and go.
 
    Now: a bell in the bottom left corner of every page. It is one small file (bell.js, minified into bell-assets.js,
-   about 9.5 KB compressed), named by its content and kept by the browser for a year, and it loads a moment after the page
+   about 10.4 KB compressed), named by its content and kept by the browser for a year, and it loads a moment after the page
    has finished loading. Pressing the bell opens the same card; the browser's own question only comes after a press on
    "Turn on notifications". Full write-up: docs/browser-notifications.md.
 
@@ -21,7 +21,8 @@
    - loads the bell unless the visitor has notifications on, saved a calendar reminder, or said "No thanks".
      One exception: a visitor who has just come to the Christmas Live page from the bell's card (sessionStorage
      rtl-bell-go) gets the bell there for its Christmas trains follow-up, whatever they answered. The same on the
-     trains hub for a visitor sent there by that follow-up (rtl-bell-ev): the Christmas events card (Dec 9).
+     trains hub for a visitor sent there by that follow-up (rtl-bell-ev): the Christmas events card (Dec 9), and on
+     the events hub for a visitor sent there by that card (rtl-bell-cd): the Christmas countdown card.
    Safe to delete, with its call in siteDiet and its route, after Christmas Day 2026. */
 import { BELL_JS } from "./bell-assets.js";
 export { BELL_JS };
@@ -29,7 +30,7 @@ function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= 
 export const BELL_JS_PREFIX = "/rtt/bell.";
 export const BELL_JS_PATH = BELL_JS_PREFIX + fnv(BELL_JS) + ".js";
 // data-rtt-inline: stays in the page (the Worker's externalize step leaves it alone)
-export const BELL_LOADER = `<script id="rtt-bell0" data-rtt-inline>(function(){try{var w=window,d=document,L=localStorage,g=function(k){return L.getItem(k)};w.__rtlAsk=1;if(!g("rtl-bell-m")){L.setItem("rtl-bell-m","1");+g("rtl-ask-n")>=2&&!w.chrome&&L.setItem("rtl-bell-n","2")}L.setItem("rtl-ask-n","2");var T=0;try{var S=sessionStorage,P=location.pathname;T=S.getItem("rtl-bell-go")&&!P.indexOf("/christmas-live-around-the-world")||S.getItem("rtl-bell-ev")&&!P.indexOf("/christmas-train-rides")}catch(e){}if(w.top!==w||Date.now()>new Date(2026,11,25,12)||!T&&(g("rg-push")==1||g("rg-rem")==1||g("rtl-bell-off")==1))return;var go=function(){setTimeout(function(){var s=d.createElement("script");s.src="${BELL_JS_PATH}";s.async=!0;d.head.appendChild(s)},2500)};d.readyState=="complete"?go():w.addEventListener("load",go)}catch(e){}})();</script>`;
+export const BELL_LOADER = `<script id="rtt-bell0" data-rtt-inline>(function(){try{var w=window,d=document,L=localStorage,g=function(k){return L.getItem(k)};w.__rtlAsk=1;if(!g("rtl-bell-m")){L.setItem("rtl-bell-m","1");+g("rtl-ask-n")>=2&&!w.chrome&&L.setItem("rtl-bell-n","2")}L.setItem("rtl-ask-n","2");var T=0;try{var S=sessionStorage,P=location.pathname;T=S.getItem("rtl-bell-go")&&!P.indexOf("/christmas-live-around-the-world")||S.getItem("rtl-bell-ev")&&!P.indexOf("/christmas-train-rides")||S.getItem("rtl-bell-cd")&&!P.indexOf("/christmas-events-for-kids")}catch(e){}if(w.top!==w||Date.now()>new Date(2026,11,25,12)||!T&&(g("rg-push")==1||g("rg-rem")==1||g("rtl-bell-off")==1))return;var go=function(){setTimeout(function(){var s=d.createElement("script");s.src="${BELL_JS_PATH}";s.async=!0;d.head.appendChild(s)},2500)};d.readyState=="complete"?go():w.addEventListener("load",go)}catch(e){}})();</script>`;
 
 export function bellInject(html, path) {
   if (!html || html.includes('id="rtt-bell0"')) return html;
