@@ -2647,6 +2647,7 @@ __name(getServices, "getServices");
   if (!live) return null;
   if (path === "/christmas-events-for-kids") return "hub"; if (path === "/list-your-christmas-event") return "list"; if (path === "/" || path === "/home" || path === "/merry-christmas-in-different-languages") return "home";
   if (FLAGSHIP_OWN_SET.has(path)) return "city";   // Dec 4 2026: a flagship with no /christmas-events/ address
+  if (WK_MOVED.has(path)) return "city";   // Dec 9 2026: a region guide's placeholder base (never a page, so not in the crawl) still builds its weekend page
   if (!path.startsWith("/christmas-events/")) return null;
   if (live.guides && live.guides[path]) return "guide";
   if (live.pages && live.pages[path]) return "city";
