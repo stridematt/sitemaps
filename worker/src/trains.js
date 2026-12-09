@@ -1732,7 +1732,10 @@ function trMuseumXmasQs(live, main) {
   const anyBk = live.some((t) => trBk(t));
   if (sched) q.push([`What is the ${many ? "Christmas train" : nm(main)} schedule${at(main)} for ${Y}?`, `${sched} ${anyBk ? "Dates and departure times can change, so the live calendar on the Book instantly button is the one to trust." : "Dates and departure times can change, so the railroad's own calendar is the one to trust."}`]);
   const price = per((t) => t.free ? "Free to ride" : t.price);
-  if (price) q.push([`How much are ${many ? "Christmas train" : nm(main)} tickets${at(main)}?`, `${price} Booking on Rally Takes the Train adds no extra charge.`]);
+  // Dec 9 2026 (Napa Valley Wine Train): the no-extra-charge line only where a train books through Rally's FareHarbor
+  // link (or would, but for the seat check); a train sold only on the railroad's own site is not booked on Rally
+  const viaRally = live.some((t) => t.fhdn || t.fh_block);
+  if (price) q.push([`How much are ${many ? "Christmas train" : nm(main)} tickets${at(main)}?`, `${price}${viaRally ? " Booking on Rally Takes the Train adds no extra charge." : ""}`]);
   const ages = per((t) => t.best_ages);
   if (ages) q.push([`What ages ${many ? "are the Christmas trains" : `is ${the(main)}`}${at(main)} best for?`, ages]);
   const bk = live.filter((t) => trBk(t)), sold = live.filter((t) => !trBk(t) && t.sold_out);
@@ -1803,7 +1806,10 @@ function trMuseumXmasCard(live, main, Y) {
     const go = trBookOrAlert(t, d, "museum_card", "rtt-bi--lg");
     return `<li class="rtt-mx__c${trBk(t) ? " is-bk" : ""}"><p class="rtt-mx__n"><a href="${trEsc(t.page)}">${trEsc(trShortName(t).replace(/^Magical /, ""))}</a></p><p class="rtt-mx__w">${trEsc(String(t.town || "").split(" to ")[0])}${t.licensed ? " · Licensed Polar Express" : ""}</p>${line ? `<p class="rtt-mx__l">${line}</p>` : ""}<div class="rtt-mx__go">${go || `<a class="rtt-mx__more rtt-mx__more--main" href="${trEsc(t.page)}">${trEsc(trShortName(t).replace(/^Magical /, ""))} dates and tickets</a>`}${go ? `<a class="rtt-mx__more" href="${trEsc(t.page)}">${trEsc(trShortName(t).replace(/^Magical /, ""))} dates and times<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ""}</div></li>`;
   };
-  return `<section class="rtt-mx" id="christmas-train" aria-labelledby="rtt-mx-h"><p class="rtt-mx__k">Christmas ${Y}${trBk(main) ? " · Book instantly on Rally Takes the Train" : ""}</p><h2 class="rtt-mx__h" id="rtt-mx-h">${live.length === 1 ? `Book ${trEsc(trShortName(main).replace(/^Magical /, ""))}` : "Book their Christmas trains"}</h2><ul class="rtt-mx__list" role="list">${live.map(card).join("")}</ul><p class="rtt-mx__aff">Tickets are sold by the railroad through FareHarbor. Rally may earn a commission, at no cost to you.</p></section>`;
+  // Dec 9 2026 (Napa Valley Wine Train): the "Book" heading and the FareHarbor commission line only where a train books
+  // through Rally's link (or would, but for the seat check); a train sold only on the railroad's own site gets the
+  // heading the other museum cards use (trMuseumTrains) and says who sells it
+  return `<section class="rtt-mx" id="christmas-train" aria-labelledby="rtt-mx-h"><p class="rtt-mx__k">Christmas ${Y}${trBk(main) ? " · Book instantly on Rally Takes the Train" : ""}</p><h2 class="rtt-mx__h" id="rtt-mx-h">${!live.some((t) => t.fhdn || t.fh_block) ? (live.length === 1 ? `Their Christmas train: ${trEsc(trShortName(main).replace(/^Magical /, ""))}` : "Their Christmas trains") : live.length === 1 ? `Book ${trEsc(trShortName(main).replace(/^Magical /, ""))}` : "Book their Christmas trains"}</h2><ul class="rtt-mx__list" role="list">${live.map(card).join("")}</ul>${live.some((t) => t.fhdn || t.fh_block) ? `<p class="rtt-mx__aff">Tickets are sold by the railroad through FareHarbor. Rally may earn a commission, at no cost to you.</p>` : `<p class="rtt-mx__aff">Tickets are sold on the railroad&rsquo;s own site. Rally does not sell them.</p>`}</section>`;
 }
 // Dec 8 2026: the same bar on museum pages whose Christmas train does not book instantly, linking to the train's own
 // page ("See Christmas train details") instead of booking
@@ -3284,6 +3290,28 @@ var MUSEUM_HERO = {
       { key: "wwrr-1", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-equipment.jpg", alt: "Wilmington & Western steam locomotive 98 with steam rising among autumn trees", cap: "Locomotive 98 in autumn" },
       { key: "wwrr-3", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-events-fares.jpg", alt: "A blue W&W diesel beside the Greenbank station and its semaphore signal", cap: "A blue W&W diesel beside the Greenbank station and its semaphore signal" },
       { key: "wwrr-4", w: 1200, h: 631, src: "https://cdn.filestackcontent.com/TFDE80KpQlV9C7BKc864", alt: "The Red Clay Creek under bright yellow fall leaves along the line", cap: "The Red Clay Creek under bright yellow fall leaves along the line" },
+    ],
+  },
+  // Dec 9 2026 (Napa Valley Wine Train, full conversion; Matt: a Christmas photo first): Santa waving from the steps of a
+  // Wine Train car, the railroad's own photo on its Santa's Cookie Car listing (FareHarbor item 381604, Filestack), 2560 x
+  // 1707. The railroad's wreathed locomotive 69 at dusk, its holiday dining car and the Vista Dome follow; its own home
+  // page photo (locomotive 1864 at the Napa Valley welcome sign) is last.
+  "/museums/napa-valley-wine-train-california": {
+    variant: "band",
+    credit: { name: "Napa Valley Wine Train", url: "https://www.winetrain.com/" },
+    photos: [
+      { key: "nvwt-santa-wave", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/Ejq1QklvRRubJf9WnGky",
+        alt: "Santa in his red suit and hat leaning out from the steps of a Napa Valley Wine Train car and waving", cap: "Santa waves from the Wine Train" },
+    ],
+    more: [
+      { key: "nvwt-santa-69", w: 1200, h: 800, src: "https://www.winetrain.com/wp-content/uploads/2023/10/Wine-Train-Santa-Train-Napa-Courtesy-photo.jpg",
+        alt: "Orange Wine Train locomotive 69 with a Christmas wreath on its nose, leading the train at dusk", cap: "Locomotive 69 dressed for the Santa Train" },
+      { key: "nvwt-holiday-diner", w: 2048, h: 1504, src: "https://cdn.filestackcontent.com/vXk8di0VSExmfWgWyYFw",
+        alt: "A Pullman dining car set for the holidays, with garland over the window and poinsettias on white tablecloths", cap: "A dining car dressed for the holidays" },
+      { key: "nvwt-dome", w: 1080, h: 661, src: "https://cdn.filestackcontent.com/qIubeu1jS1iHSVoL2ErY",
+        alt: "Two riders toasting upstairs in the Vista Dome under curved glass, with red booths around them", cap: "Upstairs in the 1952 Vista Dome" },
+      { key: "nvwt-1864-sign", w: 2560, h: 1706, src: "https://www.winetrain.com/wp-content/uploads/2025/05/NVWT_Locomotive_2023-95-scaled.jpg",
+        alt: "Locomotive 1864 beside the Welcome to Napa Valley sign with yellow fall vineyards and hills behind", cap: "Locomotive 1864 at the Napa Valley welcome sign" },
     ],
   },
 };

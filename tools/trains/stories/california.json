@@ -652,7 +652,7 @@
    ],
    [
     "How much is the Wine Train Santa Train?",
-    "Fares vary by experience, car and date, and the Wine Train adjusts prices with demand. Check availability for the journey you want."
+    "Fares change with demand and by car. On December 9, 2026 the Wine Train's starting prices were $143.59 a person in Santa's Cookie Car, $213.44 for the Gourmet Holiday Express and Jingle on the Rails dinners and $266.48 in the Very Merry Vista Dome, fees included. Check availability on the Wine Train's site for the journey and date you want."
    ],
    [
     "Are kids allowed on the Wine Train Santa journeys?",
@@ -672,7 +672,7 @@
    "https://www.winetrain.com/our-experiences/santa-train-jolly-journeys/",
    "https://www.winetrain.com/faq/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-09",
   "lightframe": true
  },
  "ca-niles": {
