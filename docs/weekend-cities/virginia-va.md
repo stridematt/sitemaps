@@ -20,7 +20,7 @@ the `US-VA` state hub row). `wkcity.test.mjs` now accepts a guide path without a
 Left off: VRE Santa Train (sold out), Santa's Little Helpers (no 2026 date), A Country Polar Express (ends Dec 9), and the
 parades already past (Richmond, Ashland, Colonial Heights, Danville, the Oceanfront).
 
-**3. SQL.** `va-region.sql` (place, page rows, the 3 new events, listings for all 38) and `va-fixes.sql` (made with
+**3. SQL.** `va-region.sql` (place, page rows, the 3 new events, listings for all 38) and `va-state-fixes.sql` (made with
 `mk_fix_region.py ev_va_fix`: only the 9 stored events in the state guide's own towns; the other cards' events belong to
 their own guides' fixes).
 
