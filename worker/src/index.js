@@ -9410,6 +9410,9 @@ function guideSeo(html) {
     let tops = []; try { tops = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 40).picks.map((x) => mdSponsorless(mdText(x[1]))); } catch (e) { }
     // Dec 7 2026 (Matt: optimize for clicks): the city's headline event (its landmark in wk-cities) leads, so Austin
     // names the Trail of Lights rather than a light show in the next town
+    // Dec 9 2026 (Virginia state guide, Search Console): events whose own pages or region guides already rank are left
+    // out of the season description (wk-cities guideSkip), so the state guide doesn't compete with them
+    if (S.guideSkip) tops = tops.filter((t) => !S.guideSkip.test(t));
     if (S.landmark) { const lm = (t) => (S.landmark.re && S.landmark.re.test(t) ? (S.landmark.main && S.landmark.main.test(t) ? 2 : 1) : 0); tops = tops.map((t, i) => [t, i]).sort((a, b) => lm(b[0]) - lm(a[0]) || a[1] - b[1]).map((x) => x[0]); }
     // Dec 7 2026 (Search Console): then the events people in this city search by name (wk-cities demand), still behind the landmark
     if (S.demand) { const lm = (t) => (S.landmark && S.landmark.re && S.landmark.re.test(t) ? 1 : 0), dm = (t) => (S.demand.test(t) ? 1 : 0); tops = tops.map((t, i) => [t, i]).sort((a, b) => lm(b[0]) - lm(a[0]) || dm(b[0]) - dm(a[0]) || a[1] - b[1]).map((x) => x[0]); }
@@ -9437,7 +9440,7 @@ function guideSeo(html) {
        full lead and tail first, then a shorter tail, then a shorter lead, and keeps whichever names the most events. */
     // Dec 8 2026: "near me" is 55% of the guides' impressions and the guides cover the towns around the city, so the
     // first lead says "in and near" and "activities" (bolded for those searches); it only wins when it names as many events
-    const leadA = `All ${n} Christmas events and activities in and near ${city} for ${yr}${fr ? `, ${fr} free` : ""}`;
+    const leadA = `All ${n} Christmas events and activities ${S.placeWord === "state" ? "across" : "in and near"} ${city} for ${yr}${fr ? `, ${fr} free` : ""}`;   // Dec 9 2026: a state guide is "across Virginia"
     const leadL = `All ${n} Christmas events in ${city} for ${yr}${fr ? `, ${fr} of them free` : ""}, researched by Matt and Kelsey`;
     const leadS = `All ${n} Christmas events in ${city} for ${yr}${fr ? `, ${fr} free` : ""}`;
     const tailL = ". Dates, prices and day plans for the whole season.", tailS = ". Dates, prices and day plans.";
