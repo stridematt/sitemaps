@@ -44,9 +44,13 @@ export default {
   demand: /nights in lights|magic christmas in lights|christmas at owa|coastal christmas walk|nutcracker|semmes christmas parade|swing into the holidays|mistletoe market/i,
   guideWord: "Lights",
   guideSkip: /semmes christmas parade|polar express/i,
-  wkLandmark: { name: "Dauphin Way Nights in Lights", re: /christmas nights in lights at dauphin way/i, main: /christmas nights in lights at dauphin way/i },
-  landmark: { name: "Bellingrath Christmas Lights", re: /magic christmas in lights at bellingrath/i, main: /magic christmas in lights at bellingrath/i,
-    tip: "Bellingrath sells garden tickets from 5 to 9 pm every night through January 9 except December 25 and January 1, and no timed ticket is needed" },
+  // Dec 9 2026 (Search Console, second pass): the area searches Christmas Nights in Lights by name ("christmas nights of
+  // lights mobile al", "drive through christmas lights mobile al", ~100 impressions at position 10; its event page has a
+  // 0.7% click rate), and Bellingrath almost not at all, so the season guide leads with Nights in Lights and the weekend
+  // page with Bellingrath, still two different events first
+  wkLandmark: { name: "Bellingrath Christmas Lights", re: /magic christmas in lights at bellingrath/i, main: /magic christmas in lights at bellingrath/i },
+  landmark: { name: "Christmas Nights in Lights Mobile", re: /christmas nights in lights at dauphin way/i, main: /christmas nights in lights at dauphin way/i,
+    tip: "The drive-through at Dauphin Way Baptist Church is open every night from 6 to 9 pm through December 27, priced per person, with children 3 and under free" },
   areas: (pc, loc) => { const z = zip(pc), l = String(loc || "").toLowerCase();
     if (!z) return /semmes|saraland|citronelle|satsuma|chickasaw|creola/.test(l) ? "Saraland, Semmes and Citronelle"
       : /daphne|fairhope|foley|spanish fort|gulf shores|orange beach|silverhill|point clear|robertsdale/.test(l) ? "The Eastern Shore and Foley" : "Mobile, Theodore and Grand Bay";

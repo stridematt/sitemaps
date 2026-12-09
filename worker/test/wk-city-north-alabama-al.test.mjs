@@ -21,7 +21,7 @@ assert.equal(C.areas("35601", "Decatur"), "Decatur and Athens");
 assert.equal(C.areas("35611", "Athens"), "Decatur and Athens");
 assert.equal(C.areas("35904", "Gadsden"), "Gadsden and Albertville");
 assert.equal(C.areas("35950", "Albertville"), "Gadsden and Albertville");
-assert.match(p, /<h1 class="rtt-wk__h1">\d+ Christmas Events in North Alabama Today and This Weekend \(Dec 12 and 13\)<\/h1>/);
+assert.match(p, /<h1 class="rtt-wk__h1">\d+ Christmas Events in Huntsville and North Alabama Today and This Weekend \(Dec 12 and 13\)<\/h1>/);
 assert.equal((p.match(/id="book"/g) || []).length, 1, "one booking section");
 console.log("ok   North Alabama this-weekend page");
 { const g = JSON.parse((p.match(/<script type="application\/ld\+json"[^>]*>(\{[\s\S]*?"BreadcrumbList"[\s\S]*?)<\/script>/) || [])[1] || "{}");
