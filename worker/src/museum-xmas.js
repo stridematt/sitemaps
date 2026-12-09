@@ -85,7 +85,7 @@ export const MUSEUM_XMAS = {
     rides: ["ma-adams", "ma-adams-mistletoe-magic", "ma-adams-silent-night"],
     // the adults-only cabaret train is sold as "Mistletoe Magic"; the house rules keep "magic" off the page, so the
     // opener and the Christmas questions call it by what it is (the structured data keeps the event's real name)
-    names: { "ma-adams-mistletoe-magic": "Mistletoe Cabaret Train", "ma-adams-silent-night": "Silent Night on the Rails" },
+    names: { "ma-adams-mistletoe-magic": "the Mistletoe Cabaret Train", "ma-adams-silent-night": "Silent Night on the Rails" },
     // Dec 9 2026 (batch 7, museum agent C, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the page
     // shows for the museum's name and for train rides in Adams and the Berkshires, and no query clicks: 'berkshire
     // scenic railway museum' 30 impressions at 8.2 with 0% CTR (line 3%) and 'berkshire train rides' 23 at 10.0 with 0%
@@ -282,7 +282,7 @@ export const MUSEUM_XMAS = {
     titles: ["Danbury Railway Museum Tickets {year}: Santa Train and Hours", "Danbury Railway Museum Tickets {year}: Christmas Trains"],
     h1: "Danbury Railway Museum Tickets and Schedule: Santa Trains, Yard Rides and Cab Rides ({year})",
     desc: "Danbury Railway Museum tickets for {year}: Santa train dates, weekend yard rides, cab rides, hours, admission and live prices at the 1903 Union Station.",
-    names: { "ct-danbury": "First Gift Express" },
+    names: { "ct-danbury": "the First Gift Express" },
     lead: "The Danbury Railway Museum's Santa train: a ride through the lit rail yard, then the first gift of Christmas from Santa and Mrs. Claus.",
     // facts: National Register of Historic Places nomination, "New Haven Railroad Danbury Turntable" (NRIS 05001048,
     // listed September 15, 2005; prepared by Bruce Clouette for the Connecticut Commission on Culture & Tourism): the
@@ -423,7 +423,7 @@ export const MUSEUM_XMAS = {
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     rides: ["in-north-judson"],
     // the ride data calls it "Santa Trains", which read "This Christmas, Santa Trains runs"; one train, one name (names, playbook 9g)
-    names: { "in-north-judson": "Santa Train" },
+    names: { "in-north-judson": "the Santa Train" },
     // Dec 9 2026 (batch 7, museum agent E; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
     // Console, 90 days: the page's searches are the town's train rides ('north judson train ride' 96 at 6.4, 'north
     // judson train rides' 31 at 6.6, 'north judson train' 28 at 9.0) and the museum's name ('hoosier valley railroad
@@ -652,7 +652,7 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'potomac eagle scenic railroad tickets' (177 impressions, position 9.8, 0% against a 3% line), 'romney train' (30, 6.3, 0% against 5%), 'romney train ride' (29, 6.5, 0% against 5%), 'potomac eagle train ride' (26, 7.7, 0% against 5%), 'potomac eagle train ride tickets price' (26, 7.4, 0% against 5%), 'potomac eagle train schedule' (26, 9.8, 0% against 3%): all under their lines. Past position 15 (no line): 'potomac eagle scenic railroad' (95, 30.3, 1.1%), 'potomac eagle' (34, 19.1, 2.9%), 'potomac eagle train' (23, 22.0, 0%). Smaller: 'trough canyon train ride' (18, 7.6), 'romney wv train ride' (14, 28.1), 'potomac eagle scenic railroad schedule' (8, 14.1). Ride page /christmas-train-rides/west-virginia/north-pole-express-romney owns the Christmas searches: 'polar express romney wv' (126, 5.1), 'romney polar express' (66, 4.7), 'romney christmas train' (35, 5.8), 'north pole express west virginia' (27, 8.8), 'romney wv polar express' (25, 4.6). Last 28 days: museum 6 clicks from 715 impressions (position 20.2); ride page 6 from 1,098 (6.5). Old title 'Potomac Eagle Scenic Railroad {year}: North Pole Express'. Recheck 'potomac eagle scenic railroad tickets' and the train ride and schedule searches 28 days after this ships." },
   "/museums/river-fox-train-west-sacramento-california": {
     rides: ["ca-wsac"],
-    names: { "ca-wsac": "River Fox Christmas Train" },
+    names: { "ca-wsac": "the River Fox Christmas Train" },
     // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
     // CTRs"). The page ranks well for the railroad's old name and its prices and almost nobody picks it, so the title
     // keeps the searched name first ("sacramento rivertrain tickets") and adds the new name and "Prices" for the cost

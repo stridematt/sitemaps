@@ -1684,7 +1684,7 @@ function trMuseumXmasQs(live, main) {
   // the train's own name without "at the Danbury Railway Museum" (the question adds the railroad once)
   // Dec 9 2026: only the railroad's own name is cut ("Christmas at the Station" stays whole at Heart of Dixie)
   const esc = (x) => String(x || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const Y = TR_YEAR, nm0 = (t) => { if (TR_XNAMES[t.id]) return TR_XNAMES[t.id]; const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
+  const Y = TR_YEAR, nm0 = (t) => { if (TR_XNAMES[t.id]) return TR_XNAMES[t.id].replace(/^the /, ""); const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
     const b = r ? a.replace(new RegExp(`\\s+(?:at|on|from) (?:the )?${esc(r)}.*$`, "i"), "").trim() : a; return b.length > 3 ? b : a; };
   const town = (t) => String(t.town || "").split(" to ")[0];
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
@@ -1695,7 +1695,10 @@ function trMuseumXmasQs(live, main) {
   // Dec 9 2026 (Minnesota Transportation Museum review): once some listed dates have passed, a season line that names
   // them ("December 5 and 6, 12 and 13 ...") reads wrong; a ride with exact dates then lists the dates still to come
   const left = (t) => { if (!t.exact || !(t.dates || []).length) return ""; const d = trLocal(t.tz).day, ds = t.dates.filter(Boolean).sort(), so = t.sold_dates || [], all = ds.filter((x) => x >= d), up = all.filter((x) => !so.includes(x));
-    if (!up.length || all.length === ds.length && up.length === all.length) return ""; const full = all.length - up.length; const ts = [...new Set((t.times || []).filter(Boolean))].sort();
+    if (!up.length || all.length === ds.length && up.length === all.length) return ""; const full = all.length - up.length;
+    // Dec 9 2026 (Danbury): the times of the open dates themselves (sched), less sold departures; else the season's times
+    const sc = t.sched || {}, st0 = t.sold_times || {}, own = up.flatMap((x) => (sc[x] || []).filter((hm) => !(st0[x] || []).includes(hm)));
+    const ts = [...new Set((own.length ? own : t.times || []).filter(Boolean))].sort();
     const dl = up.length <= 6 ? trList(up.map((x) => x === d ? "today" : trDateLong(x))) : `${up.length} more dates through ${trDateLong(up[up.length - 1])}`;
     return `${full ? `Dates with seats left in ${Y}` : `Still to run in ${Y}`}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}${full ? ` (${full === 1 ? "one other date is" : `${full} other dates are`} sold out)` : ""}`; };
   const when = (t) => { const lf = left(t); if (lf) return lf;
@@ -3155,8 +3158,9 @@ function trMuseumHero(html, path, T) {
   const rides = ((typeof MUSEUM_XMAS !== "undefined" && MUSEUM_XMAS[path] && MUSEUM_XMAS[path].rides) || []).map((id) => T && T.byId && T.byId.get(id)).filter(Boolean);
   for (const t of rides) {
     const d = trLocal(t.tz).day; if (trDayState(t, d) === "ended" || t.status === "cancelled") continue;
-    const n = trNextRun(t, d); if (!n || !t.exact) continue;
-    const nm = trShortName(t).replace(/^Magical /, "").replace(/ at .*$/, "");
+    // Dec 9 2026 (Danbury): the next date with seats, as the opener does since #891, and the museum page's name
+    const so = t.sold_dates || [], n = t.exact && t.dates ? t.dates.filter(Boolean).sort().find((x) => x >= d && !so.includes(x)) || trNextRun(t, d) : trNextRun(t, d); if (!n || !t.exact) continue;
+    const xn = (TR_XNAMES[t.id] || "").replace(/^the /, ""), nm = xn || trShortName(t).replace(/^Magical /, "").replace(/ at .*$/, "");
     // Dec 9 2026: a train with every seat gone says so (the Arcade & Attica's Wonderland Express), not "next train"
     const sold = t.sold_out || trCmpState(t, d)[2] === "sold";
     now = `<p class="rtt-mh__now"><i aria-hidden="true"></i><a href="${html.includes('id="trains"') ? "#trains" : E(t.page)}">${E(nm)}: ${sold ? `sold out for ${TR_YEAR}` : `next train ${n === d ? "today" : E(trDateLong(n))}`}</a></p>`;
@@ -5097,7 +5101,7 @@ var sx=null,sy=0;D.addEventListener("touchstart",function(e){if(e.touches.length
 D.addEventListener("touchend",function(e){if(sx==null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1))},{passive:true})})})();</script>`;
 function trRidePage(guideHtml, t, T, day, deps, img, out) {
   // Dec 9 2026: a ride with a museum-page name (MUSEUM_XMAS `names`, River Fox) uses it here too: H1, title, description
-  const url = TR_SITE + t.page, sn = trStateName(t), nm = TR_XNAMES[t.id] || trShortName(t), st = trStatus(t, day), nmB = trBodyName(t);
+  const url = TR_SITE + t.page, sn = trStateName(t), nm = (TR_XNAMES[t.id] || "").replace(/^the /, "") || trShortName(t), st = trStatus(t, day), nmB = trBodyName(t);
   // more rides: the rest of the state first, nearest first (Matt: an Alabama page lists Alabama trains); a state with
   // fewer than two other rides falls back to the nearest rides across state lines
   const sisIds = new Set(trSisters(t, T).map((x) => x.id));
