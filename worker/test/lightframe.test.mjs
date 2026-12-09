@@ -130,8 +130,8 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     const pg = `<html><head><title>Old</title><meta name="description" content="old"/></head><body><h1 class="entry-title">Northern Central Railway of York in New Freedom, Pennsylvania</h1><div class="rtt-post rtt-mu-page"><p class="rtt-post__lede">Old lede.</p></div></body></html>`;
     const on = TR.trMuseumXmas(pg, np, T);
     if (on) { assert.match(on, /<title>New Freedom Train Ride 20\d\d: Tickets and Schedule<\/title>/, "title leads with the train ride");
-      assert.match(on, /<h1 class="entry-title">Northern Central Railway of York: New Freedom Train Rides and the Santa Express \(20\d\d\)<\/h1>/, "H1");
-      const d = (/<meta name="description" content="([^"]*)"/.exec(on) || [])[1] || ""; assert.ok(d.length <= 160 && /New Freedom train rides/.test(d) && !/\$\d/.test(d), "description: no prices"); }
+      assert.match(on, /<h1 class="entry-title">Northern Central Railway Tickets and Schedule: New Freedom Train Rides, Christmas and Steam Trains \(20\d\d\)<\/h1>/, "H1");
+      const d = (/<meta name="description" content="([^"]*)"/.exec(on) || [])[1] || ""; assert.ok(d.length <= 160 && /New Freedom train ride/i.test(d) && !/\$\d/.test(d), "description: no prices"); }
     assert.ok(nx.titles.every((x) => !/\$\d/.test(x)), "no prices in the titles"); }
   // Dec 8 2026: Adirondack Railroad, search title from Search Console ('adirondack railroad' leads, Polar Express kept)
   { const ap = "/museums/adirondack-railroad-utica-new-york", ax = MUSEUM_XMAS[ap];
