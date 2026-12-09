@@ -80,6 +80,9 @@ import metrowestMa from "./metrowest-ma.js";
 import southShoreMa from "./south-shore-ma.js";
 import southeasternMassachusettsMa from "./southeastern-massachusetts-ma.js";
 import massachusettsMa from "./massachusetts-ma.js";
+import wakeCountyNc from "./wake-county-nc.js";
+import concordLakeNormanNc from "./concord-lake-norman-nc.js";
+import northCarolinaNc from "./north-carolina-nc.js";
 import riversideCa from "./riverside-ca.js";
 import sacramentoCa from "./sacramento-ca.js";
 import saintPaulMn from "./saint-paul-mn.js";
@@ -122,6 +125,10 @@ import venturaCountyCa from "./ventura-county-ca.js";
 import eastBayCa from "./east-bay-ca.js";
 import triValleyCa from "./tri-valley-ca.js";
 import montereyBayCa from "./monterey-bay-ca.js";
+import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
+import salemMidValleyOr from "./salem-mid-valley-or.js";
+import eugeneSpringfieldOr from "./eugene-springfield-or.js";
+import oregonOr from "./oregon-or.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -237,6 +244,13 @@ export const WK_CITIES = [
   northCountySanDiegoCa,
   chulaVistaCa,
   venturaCountyCa,
+  beavertonHillsboroOr,
+  salemMidValleyOr,
+  eugeneSpringfieldOr,
+  oregonOr,
+  wakeCountyNc,
+  concordLakeNormanNc,
+  northCarolinaNc,
 ];
 // Dec 9 2026: Texas pass 1 region guides (docs/texas-regions.md), registered after every other city (a guide added mid-list
 // shifts other cities' wording). Pushed here, apart from the list, so other states' branches that add to the list merge cleanly.

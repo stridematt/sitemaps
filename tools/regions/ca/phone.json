@@ -1,0 +1,25 @@
+{
+ "/california-events/east-bay/best-christmas-activities": [
+  {
+   "cls": 0.134,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/california-events/tri-valley/best-christmas-activities": [
+  {
+   "cls": 0.073,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/california-events/monterey-bay/best-christmas-activities": [
+  {
+   "cls": 0.0,
+   "wide": 0,
+   "small": [
+    "rtl-mmc__live:11"
+   ]
+  }
+ ]
+}
