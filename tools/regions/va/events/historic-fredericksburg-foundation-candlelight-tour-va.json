@@ -1,0 +1,228 @@
+{
+ "slug": "historic-fredericksburg-foundation-candlelight-tour-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Historic Fredericksburg Foundation Candlelight Tour",
+  "start_date": "2026-12-12",
+  "end_date": "2026-12-13",
+  "start_time": "11:00",
+  "end_time": "16:00",
+  "timezone": "America/New_York",
+  "website": "https://hffi.org/",
+  "ticket_link": "https://hffi.org/events/candlelight-tour/",
+  "venue_name": "Memorial Park (check-in)",
+  "venue_city": "Fredericksburg",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Historic Fredericksburg Foundation",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Historic Fredericksburg Foundation Candlelight Tour",
+  "title": "Historic Fredericksburg Foundation Candlelight Tour 2026",
+  "description": "Historic Fredericksburg Foundation Candlelight Tour: Dec 12 (2 dates), Memorial Park (check-in), Fredericksburg, VA. $40; members $35; under 12 free.",
+  "where_short": "Memorial Park (check-in), Fredericksburg",
+  "when_long": "Saturday, December 12, 11 am to 4 pm, and Sunday, December 13, noon to 4 pm",
+  "when_short": "Dec 12 (2 dates)",
+  "cost_short": "$40; members $35; under 12 free",
+  "ages_short": "All ages; under 12 free",
+  "about": [
+   "The Historic Fredericksburg Foundation’s 56th Candlelight Tour opens decorated historic homes in Fredericksburg for one weekend. This year’s tour honors Peck Heflin, the local builder behind many of the city’s early 20th-century houses.",
+   "Check in at Memorial Park on Kenmore Avenue. Proceeds support the foundation’s work to preserve the city’s historic buildings."
+  ],
+  "ld_description": "The Historic Fredericksburg Foundation’s 56th Candlelight Tour opens decorated historic homes in Fredericksburg for one weekend. This year’s tour honors Peck Heflin, the local builder behind many of the city’s early 20th-century houses. Check in at Memorial Park on Kenmore Avenue. Proceeds support the foundation’s work to preserve the city’s historic buildings.",
+  "schedule_note": "Dates and times come from Historic Fredericksburg Foundation's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "$40; members $35; under 12 free"
+   ]
+  ],
+  "price_note": "Prices are set by Historic Fredericksburg Foundation and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Memorial Park (check-in)",
+    "name": "Memorial Park (check-in)",
+    "street": "1401 Kenmore Ave",
+    "city": "Fredericksburg",
+    "zip": "22401",
+    "geo": [
+     38.30505,
+     -77.47041
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Children under 12 are free, so it costs the same for the grown-ups whether the kids come or not.",
+  "faq": [
+   [
+    "When is Historic Fredericksburg Foundation Candlelight Tour in 2026?",
+    "Saturday, December 12, 11 am to 4 pm, and Sunday, December 13, noon to 4 pm."
+   ],
+   [
+    "Where is Historic Fredericksburg Foundation Candlelight Tour?",
+    "Memorial Park (check-in), 1401 Kenmore Ave, Fredericksburg, VA 22401."
+   ],
+   [
+    "How much does Historic Fredericksburg Foundation Candlelight Tour cost?",
+    "$40; members $35; under 12 free."
+   ],
+   [
+    "What ages is Historic Fredericksburg Foundation Candlelight Tour for?",
+    "All ages; under 12 free."
+   ],
+   [
+    "Do you need to sign up for Historic Fredericksburg Foundation Candlelight Tour?",
+    "Sign-up: required ahead of time. Details are on Historic Fredericksburg Foundation's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Virginia",
+    "url": "/virginia-events/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "history",
+   "fl": "",
+   "town": "Fredericksburg"
+  },
+  "hero_sub": "The Historic Fredericksburg Foundation’s 56th Candlelight Tour opens decorated historic homes in Fredericksburg for one weekend.",
+  "card": {
+   "tag": "Historic Christmas",
+   "date_badge": [
+    "Dec",
+    "12",
+    "to Dec 13"
+   ],
+   "when": "Saturday, December 12, 11 am to 4 pm, and Sunday, December 13, noon to 4 pm",
+   "where": "Memorial Park (check-in), Fredericksburg",
+   "cost": "$40; members $35; under 12 free",
+   "ages": "All ages; under 12 free",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Fredericksburg, VA",
+  "hero_chips": [
+   "Dec 12 (2 dates)",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Historic Fredericksburg Foundation.",
+  "card_pills": [
+   "Historic Christmas"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, December 12, 11 am to 4 pm, and Sunday, December 13, noon to 4 pm",
+    "2 dates listed below"
+   ],
+   [
+    "where",
+    "Memorial Park (check-in)",
+    "1401 Kenmore Ave, Fredericksburg"
+   ],
+   [
+    "cost",
+    "$40; members $35; under 12 free",
+    ""
+   ],
+   [
+    "ages",
+    "All ages; under 12 free",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Historic Fredericksburg Foundation"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Historic Fredericksburg Foundation.",
+  "organizer_url": "https://hffi.org/",
+  "dates_list": [
+   [
+    "Saturday, December 12, 2026",
+    "11 am to 4 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "12 pm to 4 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/pictures-with-santa-at-the-fredericksburg-visitor-center-va",
+    "tag": "Santa visit",
+    "name": "Pictures with Santa at the Fredericksburg Visitor Center",
+    "when": "Dec 13",
+    "where": "Fredericksburg",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Virginia",
+  "quick": [
+   [
+    "When is Historic Fredericksburg Foundation Candlelight Tour in 2026?",
+    "Saturday, December 12, 11 am to 4 pm, and Sunday, December 13, noon to 4 pm."
+   ],
+   [
+    "Where is Historic Fredericksburg Foundation Candlelight Tour?",
+    "Memorial Park (check-in), 1401 Kenmore Ave, Fredericksburg, VA 22401."
+   ],
+   [
+    "How much does Historic Fredericksburg Foundation Candlelight Tour cost?",
+    "$40; members $35; under 12 free."
+   ],
+   [
+    "What ages is Historic Fredericksburg Foundation Candlelight Tour for?",
+    "All ages; under 12 free."
+   ],
+   [
+    "Do you need to sign up for Historic Fredericksburg Foundation Candlelight Tour?",
+    "Sign-up: required ahead of time. Details are on Historic Fredericksburg Foundation's page, linked on this page."
+   ],
+   [
+    "Who runs Historic Fredericksburg Foundation Candlelight Tour?",
+    "Historic Fredericksburg Foundation Candlelight Tour is hosted by Historic Fredericksburg Foundation. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://hffi.org/events/candlelight-tour/",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 35,
+    "highPrice": 40,
+    "priceCurrency": "USD",
+    "url": "https://hffi.org/events/candlelight-tour/",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}

@@ -12,7 +12,7 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 {
   assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
   new Function(BELL_JS);
-  assert.ok(BELL_JS.length < 24000, "the bell stays small: " + BELL_JS.length);
+  assert.ok(BELL_JS.length < 29000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");
@@ -152,19 +152,45 @@ const push = (perm, answer) => (w) => {
   assert.equal(t.w.localStorage.getItem("rg-push"), "1");
   assert.ok(t.w.__calls.some((c) => /\/sub /.test(c) && /"endpoint":"https:\/\/fcm/.test(c) && /"tzo":/.test(c)), "the subscription is saved with rally-push");
   assert.match(t.q(".rtn-t").textContent, /Notifications are on/);
-  assert.deepEqual(t.events, ["live_push_bell_click:ask", "live_push_invite_click:site_bell", "live_push_invite_answer:site_bell", "live_push_invite_on:site_bell", "live_notifications_on:site_bell"]);
+  assert.deepEqual(t.events.filter((e) => e !== "live_push_invite_test"), ["live_push_bell_click:ask", "live_push_invite_click:site_bell", "live_push_invite_answer:site_bell", "live_push_invite_on:site_bell", "live_notifications_on:site_bell"]);
+  // Dec 9 2026: proof that the browser is connected: one notification is sent to this subscription straight away
+  assert.ok(t.w.__calls.some((c) => /\/test /.test(c) && /"endpoint":"https:\/\/fcm/.test(c)), "rally-push is asked to send one now");
+  assert.match(t.q(".rtn-t").textContent, /we just sent one to this browser/);
   t.w.close();
 
   // the browser does not say yes: the card stays, with what to do next
   t = await bell(push("default", "default"));
   t.click(".rtb-b"); t.click(".rtn-y"); await wait(30);
   assert.ok(t.q(".rtb.open") || t.q(".rtn"), "the card is still there");
-  assert.match(t.q(".rtn-t").textContent, /has not allowed notifications yet/);
+  assert.match(t.q(".rtn-t").textContent, /Your browser hid the question\. Look for a bell icon at the end of the address bar/, "an answer of nothing inside a second is the browser hiding the question");
   assert.equal(t.q(".rtn-y").disabled, false);
   assert.equal(t.w.localStorage.getItem("rg-push"), null);
+  assert.ok(t.events.some((e) => e.startsWith("live_push_invite_fail")), "counted");
+  // ... and the card carries on by itself once the visitor allows it from the address bar
+  t.w.__perm("granted"); await wait(1800);
+  assert.equal(t.w.localStorage.getItem("rg-push"), "1", "allowed from the address bar: subscribed without another press");
+  assert.match(t.q(".rtn-t").textContent, /Notifications are on/);
+  t.w.close();
+  t = await bell(push("default", "default"));
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(30);
   t.click(".rtn-x");
   assert.equal(t.q(".rtb-b").getAttribute("aria-expanded"), "false");
   assert.ok(t.q(".rtb"), "closing the card keeps the bell");
+  t.w.close();
+
+  // the two network steps try twice: one failed save does not lose the visitor
+  t = await bell((w) => { push("default", "granted")(w); const f = w.fetch; let n = 0; w.fetch = async (u, o) => /\/sub$/.test(String(u)) && !n++ ? { ok: false, status: 500, json: async () => ({}) } : f(u, o); });
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(1200);
+  assert.equal(t.w.localStorage.getItem("rg-push"), "1", "saved on the second try");
+  t.w.close();
+  // the browser cannot reach its push service, twice: the card says so, stays, and the failure is counted with its step
+  t = await bell((w) => { push("default", "granted")(w); const reg = { pushManager: { subscribe: async () => { throw Object.assign(new Error("Registration failed - push service error"), { name: "AbortError" }); }, getSubscription: async () => null } };
+    Object.defineProperty(w.navigator, "serviceWorker", { value: { register: async () => reg, ready: Promise.resolve(reg) }, configurable: true }); });
+  t.click(".rtb-b"); t.click(".rtn-y"); await wait(1200);
+  assert.match(t.q(".rtn-t").textContent, /could not reach its notification service/);
+  assert.equal(t.w.localStorage.getItem("rg-push"), null);
+  assert.equal(t.q(".rtn-y").disabled, false);
+  assert.ok(t.events.some((e) => e.startsWith("live_push_invite_fail")));
   t.w.close();
 
   // blocked in the browser: the card is still about browser notifications (how to allow them, and Turn on notifications);

@@ -1,0 +1,300 @@
+{
+ "slug": "winter-wander-at-boars-head-resort-charlottesville-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Winter Wander at Boar’s Head Resort",
+  "start_date": "2026-12-10",
+  "end_date": "2027-01-02",
+  "start_time": "16:30",
+  "end_time": "21:00",
+  "timezone": "America/New_York",
+  "website": "https://www.boarsheadresort.com/",
+  "ticket_link": "https://boarsheadresort.ticketspice.com/winter-wander-2026-at-boars-head-resort",
+  "venue_name": "Boar’s Head Resort",
+  "venue_city": "Charlottesville",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Boar’s Head Resort",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Winter Wander at Boar’s Head Resort",
+  "title": "Winter Wander at Boar’s Head Resort 2026, Charlottesville",
+  "description": "Winter Wander at Boar’s Head Resort: Dec 10 to Jan 2, Boar’s Head Resort, Charlottesville, VA.",
+  "where_short": "Boar’s Head Resort, Charlottesville",
+  "when_long": "Select nights through January 2, 2027: December 10 to 13 and 17 to 24 from 4:30 pm; December 26 to 31 and January 1 and 2 from 5 pm; closed on nights not listed",
+  "when_short": "Dec 10 to Jan 2",
+  "cost_short": "Adults $15 to $25 online by night, youth $15; same day $30 and $20; 3 and under free",
+  "ages_short": "All ages",
+  "about": [
+   "A half-mile outdoor trail of lights and music along Heritage Lake at Boar’s Head Resort, one of Charlottesville’s favorite holiday traditions. New this year are a grove of light poles synchronized to music and two live shows on select nights.",
+   "Most families spend 60 to 90 minutes on the trail. Parking is free, and children 3 and under are always free."
+  ],
+  "ld_description": "A half-mile outdoor trail of lights and music along Heritage Lake at Boar’s Head Resort, one of Charlottesville’s favorite holiday traditions. New this year are a grove of light poles synchronized to music and two live shows on select nights. Most families spend 60 to 90 minutes on the trail. Parking is free, and children 3 and under are always free.",
+  "schedule_note": "Dates and times come from Boar’s Head Resort's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Adults $15 to $25 online by night, youth $15; same day $30 and $20; 3 and under free"
+   ]
+  ],
+  "price_note": "Prices are set by Boar’s Head Resort and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Boar’s Head Resort",
+    "name": "Boar’s Head Resort",
+    "street": "200 Ednam Dr",
+    "city": "Charlottesville",
+    "zip": "22903",
+    "geo": [
+     38.04877,
+     -78.54114
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Buy online the day before: same-day tickets are $30 for adults and $20 for children.",
+  "faq": [
+   [
+    "When is Winter Wander at Boar’s Head Resort in 2026?",
+    "Select nights through January 2, 2027: December 10 to 13 and 17 to 24 from 4:30 pm; December 26 to 31 and January 1 and 2 from 5 pm; closed on nights not listed."
+   ],
+   [
+    "Where is Winter Wander at Boar’s Head Resort?",
+    "Boar’s Head Resort, 200 Ednam Dr, Charlottesville, VA 22903."
+   ],
+   [
+    "How much does Winter Wander at Boar’s Head Resort cost?",
+    "Adults $15 to $25 online by night, youth $15; same day $30 and $20; 3 and under free."
+   ],
+   [
+    "What ages is Winter Wander at Boar’s Head Resort for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Winter Wander at Boar’s Head Resort?",
+    "Sign-up: required ahead of time. Details are on Boar’s Head Resort's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Virginia",
+    "url": "/virginia-events/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "lights show",
+   "fl": "",
+   "town": "Charlottesville"
+  },
+  "hero_sub": "A half-mile outdoor trail of lights and music along Heritage Lake at Boar’s Head Resort, one of Charlottesville’s favorite holiday traditions.",
+  "card": {
+   "tag": "Christmas lights",
+   "date_badge": [
+    "Dec",
+    "10",
+    "to Jan 2"
+   ],
+   "when": "Select nights through January 2, 2027: December 10 to 13 and 17 to 24 from 4:30 pm; December 26 to 31 and January 1 and 2 from 5 pm; closed on nights not listed",
+   "where": "Boar’s Head Resort, Charlottesville",
+   "cost": "Adults $15 to $25 online by night, youth $15; same day $30 and $20; 3 and under free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Charlottesville, VA",
+  "hero_chips": [
+   "Dec 10 to Jan 2",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Boar’s Head Resort.",
+  "card_pills": [
+   "Christmas lights"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Select nights through January 2, 2027: December 10 to 13 and 17 to 24 from 4:30 pm; December 26 to 31 and January 1 and 2 from 5 pm; closed on nights not listed",
+    "20 dates listed below"
+   ],
+   [
+    "where",
+    "Boar’s Head Resort",
+    "200 Ednam Dr, Charlottesville"
+   ],
+   [
+    "cost",
+    "Adults $15 to $25 online by night, youth $15; same day $30 and $20; 3 and under free",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Boar’s Head Resort"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Boar’s Head Resort.",
+  "organizer_url": "https://www.boarsheadresort.com/",
+  "dates_list": [
+   [
+    "Thursday, December 10, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Friday, December 11, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Thursday, December 17, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "4:30 pm to 9 pm"
+   ],
+   [
+    "Thursday, December 24, 2026",
+    "4:30 pm to 8:30 pm"
+   ],
+   [
+    "Saturday, December 26, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 27, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Monday, December 28, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 29, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 30, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Thursday, December 31, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Friday, January 1, 2027",
+    "5 pm to 8:30 pm"
+   ],
+   [
+    "Saturday, January 2, 2027",
+    "5 pm to 8:30 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/family-holiday-tour-at-monticello-charlottesville-va",
+    "tag": "Historic Christmas",
+    "name": "Family Holiday Tour at Monticello",
+    "when": "Dec 18",
+    "where": "Charlottesville",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Virginia",
+  "quick": [
+   [
+    "When is Winter Wander at Boar’s Head Resort in 2026?",
+    "Select nights through January 2, 2027: December 10 to 13 and 17 to 24 from 4:30 pm; December 26 to 31 and January 1 and 2 from 5 pm; closed on nights not listed."
+   ],
+   [
+    "Where is Winter Wander at Boar’s Head Resort?",
+    "Boar’s Head Resort, 200 Ednam Dr, Charlottesville, VA 22903."
+   ],
+   [
+    "How much does Winter Wander at Boar’s Head Resort cost?",
+    "Adults $15 to $25 online by night, youth $15; same day $30 and $20; 3 and under free."
+   ],
+   [
+    "What ages is Winter Wander at Boar’s Head Resort for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Winter Wander at Boar’s Head Resort?",
+    "Sign-up: required ahead of time. Details are on Boar’s Head Resort's page, linked on this page."
+   ],
+   [
+    "Who runs Winter Wander at Boar’s Head Resort?",
+    "Winter Wander at Boar’s Head Resort is hosted by Boar’s Head Resort. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://boarsheadresort.ticketspice.com/winter-wander-2026-at-boars-head-resort",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 15,
+    "highPrice": 30,
+    "priceCurrency": "USD",
+    "url": "https://boarsheadresort.ticketspice.com/winter-wander-2026-at-boars-head-resort",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}

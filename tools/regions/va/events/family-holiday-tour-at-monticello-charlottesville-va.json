@@ -1,0 +1,284 @@
+{
+ "slug": "family-holiday-tour-at-monticello-charlottesville-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Family Holiday Tour at Monticello",
+  "start_date": "2026-12-18",
+  "end_date": "2026-12-27",
+  "start_time": "16:45",
+  "end_time": "",
+  "timezone": "America/New_York",
+  "website": "https://www.monticello.org/",
+  "ticket_link": "https://www.monticello.org/tours/family-holiday-evening-tour",
+  "venue_name": "Monticello Visitor Center",
+  "venue_city": "Charlottesville",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Monticello",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Family Holiday Tour at Monticello",
+  "title": "Family Holiday Tour at Monticello 2026 | Charlottesville, VA",
+  "description": "Family Holiday Tour at Monticello: Dec 18 to Dec 27, Monticello Visitor Center, Charlottesville, VA.",
+  "where_short": "Monticello Visitor Center, Charlottesville",
+  "when_long": "December 18 to 23 and 26 to 27, 2026, at 4:45 and 5 pm; 45 minutes",
+  "when_short": "Dec 18 to Dec 27",
+  "cost_short": "Adults $42; ages 12 to 18 $13; ages 5 to 11 $4; under 5 free",
+  "ages_short": "Made for ages 5 to 11",
+  "about": [
+   "A 45-minute evening tour of Monticello’s first floor, decorated with greenery the way Jefferson’s household would have known it. It is built for families with children 5 to 11, with hands-on learning about how everyone on the mountaintop, enslaved and free, kept the holidays.",
+   "Tours meet outside the Museum Shop at the visitor center and ride the shuttle up the mountain. Hot cider and cookies are included, and the Griffin Discovery Room has activities for kids from 4 to 6 pm."
+  ],
+  "ld_description": "A 45-minute evening tour of Monticello’s first floor, decorated with greenery the way Jefferson’s household would have known it. It is built for families with children 5 to 11, with hands-on learning about how everyone on the mountaintop, enslaved and free, kept the holidays. Tours meet outside the Museum Shop at the visitor center and ride the shuttle up the mountain. Hot cider and cookies are included, and the Griffin Discovery Room has activities for kids from 4 to 6 pm.",
+  "schedule_note": "Dates and times come from Monticello's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Adults $42; ages 12 to 18 $13; ages 5 to 11 $4; under 5 free"
+   ]
+  ],
+  "price_note": "Prices are set by Monticello and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Monticello Visitor Center",
+    "name": "Monticello Visitor Center",
+    "street": "931 Thomas Jefferson Pkwy",
+    "city": "Charlottesville",
+    "zip": "22902",
+    "geo": [
+     38.01032,
+     -78.45233
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Kids 5 to 11 are $4, so this is the cheapest way into the house all year; the 4:45 tour leaves time for the Discovery Room first.",
+  "faq": [
+   [
+    "When is Family Holiday Tour at Monticello in 2026?",
+    "December 18 to 23 and 26 to 27, 2026, at 4:45 and 5 pm; 45 minutes."
+   ],
+   [
+    "Where is Family Holiday Tour at Monticello?",
+    "Monticello Visitor Center, 931 Thomas Jefferson Pkwy, Charlottesville, VA 22902."
+   ],
+   [
+    "How much does Family Holiday Tour at Monticello cost?",
+    "Adults $42; ages 12 to 18 $13; ages 5 to 11 $4; under 5 free."
+   ],
+   [
+    "What ages is Family Holiday Tour at Monticello for?",
+    "Made for ages 5 to 11."
+   ],
+   [
+    "Do you need to sign up for Family Holiday Tour at Monticello?",
+    "Sign-up: required ahead of time. Details are on Monticello's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Virginia",
+    "url": "/virginia-events/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "history",
+   "fl": "",
+   "town": "Charlottesville"
+  },
+  "hero_sub": "A 45-minute evening tour of Monticello’s first floor, decorated with greenery the way Jefferson’s household would have known it.",
+  "card": {
+   "tag": "Historic Christmas",
+   "date_badge": [
+    "Dec",
+    "18",
+    "to Dec 27"
+   ],
+   "when": "December 18 to 23 and 26 to 27, 2026, at 4:45 and 5 pm; 45 minutes",
+   "where": "Monticello Visitor Center, Charlottesville",
+   "cost": "Adults $42; ages 12 to 18 $13; ages 5 to 11 $4; under 5 free",
+   "ages": "Made for ages 5 to 11",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Charlottesville, VA",
+  "hero_chips": [
+   "Dec 18 to Dec 27",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Monticello.",
+  "card_pills": [
+   "Historic Christmas"
+  ],
+  "facts2": [
+   [
+    "when",
+    "December 18 to 23 and 26 to 27, 2026, at 4:45 and 5 pm; 45 minutes",
+    "16 dates listed below"
+   ],
+   [
+    "where",
+    "Monticello Visitor Center",
+    "931 Thomas Jefferson Pkwy, Charlottesville"
+   ],
+   [
+    "cost",
+    "Adults $42; ages 12 to 18 $13; ages 5 to 11 $4; under 5 free",
+    ""
+   ],
+   [
+    "ages",
+    "Made for ages 5 to 11",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Monticello"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Monticello.",
+  "organizer_url": "https://www.monticello.org/",
+  "dates_list": [
+   [
+    "Friday, December 18, 2026",
+    "4:45 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "5 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "4:45 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "5 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "4:45 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "5 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "4:45 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "5 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "4:45 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "5 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "4:45 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "5 pm"
+   ],
+   [
+    "Saturday, December 26, 2026",
+    "4:45 pm"
+   ],
+   [
+    "Saturday, December 26, 2026",
+    "5 pm"
+   ],
+   [
+    "Sunday, December 27, 2026",
+    "4:45 pm"
+   ],
+   [
+    "Sunday, December 27, 2026",
+    "5 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/winter-wander-at-boars-head-resort-charlottesville-va",
+    "tag": "Christmas lights",
+    "name": "Winter Wander at Boar’s Head Resort",
+    "when": "Dec 10",
+    "where": "Charlottesville",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Virginia",
+  "quick": [
+   [
+    "When is Family Holiday Tour at Monticello in 2026?",
+    "December 18 to 23 and 26 to 27, 2026, at 4:45 and 5 pm; 45 minutes."
+   ],
+   [
+    "Where is Family Holiday Tour at Monticello?",
+    "Monticello Visitor Center, 931 Thomas Jefferson Pkwy, Charlottesville, VA 22902."
+   ],
+   [
+    "How much does Family Holiday Tour at Monticello cost?",
+    "Adults $42; ages 12 to 18 $13; ages 5 to 11 $4; under 5 free."
+   ],
+   [
+    "What ages is Family Holiday Tour at Monticello for?",
+    "Made for ages 5 to 11."
+   ],
+   [
+    "Do you need to sign up for Family Holiday Tour at Monticello?",
+    "Sign-up: required ahead of time. Details are on Monticello's page, linked on this page."
+   ],
+   [
+    "Who runs Family Holiday Tour at Monticello?",
+    "Family Holiday Tour at Monticello is hosted by Monticello. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.monticello.org/tours/family-holiday-evening-tour",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 4,
+    "highPrice": 42,
+    "priceCurrency": "USD",
+    "url": "https://www.monticello.org/tours/family-holiday-evening-tour",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}

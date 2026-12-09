@@ -75,7 +75,8 @@ export function commonChecks(assert, base, events, data) {
   if (C.stay22) assert.ok(p.includes('id="rtt-wk-stay22"') && p.includes(`"v":"${C.stay22.v}"`), "Stay22 from the city's settings");
   const others = Object.values(M.wkCities().cities).filter((x) => x.base !== base);
   const faq = nodes(p).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => q.name + " " + q.acceptedAnswer.text).join(" ");
-  for (const o of others) { if (o.short !== C.short) assert.ok(!faq.includes(o.short + " this weekend"), "nothing from " + o.city); if (o.landmark && (!C.landmark || o.landmark.name !== C.landmark.name)) assert.ok(!faq.includes(o.landmark.name), "no " + o.landmark.name); }
+  // Dec 9 2026: "Northern Virginia" contains the state guide's "Virginia", so a name inside this city's own name is not a leak
+  for (const o of others) { if (o.short !== C.short && ![C.inName, C.seo, C.city].some((n) => n && n !== o.short && n.includes(o.short))) assert.ok(!faq.includes(o.short + " this weekend"), "nothing from " + o.city); if (o.landmark && (!C.landmark || o.landmark.name !== C.landmark.name)) assert.ok(!faq.includes(o.landmark.name), "no " + o.landmark.name); }
   // Dec 7 2026: the share row's hidden labels stay inside their buttons (they made phones scroll sideways)
   assert.ok(p.includes(".rtt-wk__shr{position:relative}") && p.includes(".rtt-wk__shb{position:relative}"), "share row contains its hidden labels");
   // Dec 7 2026: 44px tap targets and 12px labels on phones (QA)

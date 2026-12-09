@@ -127,8 +127,10 @@ def ROA(s):
     Dec 9 2026: one pass (the old chain of replaces rewrote its own output into "Roanoke and Blue Ridge and the Blue
     Ridge and the Blue Ridge"), worded the way Matt and Kelsey say it: "in and around Roanoke"."""
     say = R.get('say', 'Roanoke')
-    sub = {'events in Roanoke': f'events in and around {say}', 'in Roanoke': f'in and around {say}',
-           'Roanoke Christmas events': f'{say}-area Christmas events', 'Roanoke events': f'{say}-area events'}
+    # Dec 9 2026 (Virginia state flagship): a state is "across Virginia", not "in and around Virginia"
+    aro, adj = R.get('around', f'in and around {say}'), R.get('area', f'{say}-area')
+    sub = {'events in Roanoke': f'events {aro}', 'in Roanoke': aro,
+           'Roanoke Christmas events': f'{adj} Christmas events', 'Roanoke events': f'{adj} events'}
     s = re.sub(r'events in Roanoke\b|\bin Roanoke\b|\bRoanoke Christmas events\b|\bRoanoke events\b', lambda m: sub[m.group(0)], s)
     # the share captions carried the old Roanoke guide's counts
     s = re.sub(r'There are \d+ Christmas events', f'There are {N} Christmas events', s)
@@ -200,7 +202,8 @@ def big():
             f'<h3>Free Christmas events {t(IN)}</h3><p class="rb-n rb-c">{"".join(f"<a href=\"#{e["id"]}\">{t(e["n"])} · {short_when(e)}</a>" for e in fr)}<a href="#free-events">See all {len(FREE)} free events</a></p>'
             f'<dl><div><dt>What are the biggest Christmas events for kids {t(IN)} in 2026?</dt><dd>{t(pk[0]["n"])}, {t(pk[1]["n"])} and {t(pk[2]["n"])} lead the list above.</dd></div>'
             f'<div><dt>Are there free Christmas activities for kids {t(IN)}?</dt><dd>Yes. {len(FREE)} of the {N} events on this page are free, and they are listed first. <a href="#free-events">Jump to the free events</a>.</dd></div></dl>'
-            f'<p class="rb-q">Looking for more Christmas things to do with kids? Every {t(R["say"])}-area event is below, and the rest of the state is in the <a href="/christmas-events/virginia">Virginia Christmas events guide</a>.</p>'
+            + (f'<p class="rb-q">Looking for more Christmas things to do with kids? Our guides have every event in <a href="/virginia-events/northern-virginia/best-christmas-activities">Northern Virginia</a>, <a href="/virginia-events/richmond/best-christmas-activities">Richmond</a>, <a href="/virginia-events/hampton-roads/best-christmas-activities">Hampton Roads</a> and <a href="/virginia-events/roanoke-blue-ridge/best-christmas-activities">Roanoke and the Blue Ridge</a>, and our city guides cover <a href="/virginia-events/norfolk/best-christmas-activities">Norfolk</a> and <a href="/virginia-events/virginia-beach/best-christmas-activities">Virginia Beach</a>.</p>' if R.get('state') else
+             f'<p class="rb-q">Looking for more Christmas things to do with kids? Every {t(R["say"])}-area event is below, and the rest of the state is in the <a href="/christmas-events/virginia">Virginia Christmas events guide</a>.</p>') +
             f'<p class="rb-q">{P.EVE}</p><p class="rb-n"><b>Also in this guide:</b>{"".join(f"<a href=\"#{next(e['id'] for e in EV if e['town'] == x)}\" data-card=\"\">{t(x)}</a>" for x in R["towns"] if any(e["town"] == x for e in EV))}</p></details></nav>')
 
 def plan_card(cid_or_text, label=None):
@@ -312,7 +315,7 @@ def ld():
           'datePublished': '2026-12-09', 'dateModified': '2026-12-09', 'inLanguage': 'en-US', 'author': {'@id': SITE + '/#matt-and-kelsey'},
           'about': [{'@type': 'Place', 'name': NAME, 'containedInPlace': {'@type': 'State', 'name': 'Virginia'}}], 'mentions': [{'@id': n['@id']} for n in ev_nodes[:12]]},
          {'@type': 'BreadcrumbList', '@id': PAGE + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Christmas Events for Kids', 'item': SITE + '/christmas-events-for-kids'},
-                                                                                     {'@type': 'ListItem', 'position': 3, 'name': 'Virginia', 'item': SITE + '/christmas-events/virginia'}, {'@type': 'ListItem', 'position': 4, 'name': NAME, 'item': PAGE}]},
+                                                                                     ] + ([] if R.get('state') else [{'@type': 'ListItem', 'position': 3, 'name': 'Virginia', 'item': SITE + '/christmas-events/virginia'}]) + [{'@type': 'ListItem', 'position': 3 if R.get('state') else 4, 'name': NAME, 'item': PAGE}]},
          {'@type': 'ItemList', '@id': PAGE + '#events', 'name': f'Christmas events for kids {IN}, 2026', 'numberOfItems': N, 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': {'@id': n['@id']}, 'url': n['url']} for i, n in enumerate(ev_nodes)]},
          {'@type': 'FAQPage', '@id': PAGE + '#faq', 'mainEntity': [{'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(an)}} for q, an in hq]},
          {'@type': 'Person', '@id': SITE + '/#matt-and-kelsey', 'name': 'Matt and Kelsey Cecil', 'url': SITE + '/about'}] + ev_nodes
@@ -343,7 +346,7 @@ meta = f'<p class="rtt-post__meta"><span>Updated <time datetime="2026-12-09T08:0
 post_open = b[p_post:p_meta].replace('id="rtt-post-christmas-events-roanoke-va"', f'id="rtt-post-{R["key"]}"')
 out = (b[:p_post] + post_open + meta + b[p_lede_end:p_how] + how + big() + b[p_big_end:p_days] + days() + ROA(b[p_vf:p_xf]) + xf() + gate(b[p_xf_end:p_free])
        + f'<h2 id="free-h" class=""rtt-fp__h rtt-fp__h--first rtt-fp__h--free" data-n="{len(FREE)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--free">Free</span> Christmas events for kids {t(IN)}</h2>\n<p class="rtt-fp__note">Free to attend, as the host lists it. {towns_line(FREE)}</p>\n\n'
-       + first_free + gate(b[p_ulo:p_ulo_style_end]) + '\n' + ''.join(free_cards[1:]) + ROA(b[p_book:p_paid])
+       + first_free + ('' if R.get('state') else gate(b[p_ulo:p_ulo_style_end])) + '\n' + ''.join(free_cards[1:]) + ROA(b[p_book:p_paid])
        + f'<h2 id="town-paid-events" class="rtt-fp__h rtt-fp__h--paid" data-n="{len(PAID)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--paid">Ticketed and paid</span> Christmas events for kids {t(IN)}</h2>\n<p class="rtt-fp__note">Admission, tickets or a fee apply. Where a host has not posted a price yet, the listing says so. {towns_line(PAID)}</p>\n\n'
        + ''.join(paid_cards) + b[p_fp:p_break] + brk() + b[b.index('<style', p_break) if False else p_xp - 0:p_xp] + xp() + b[p_xp_end:p_hist] + hist() + ROA(b[blk(b, b.index('<details class="rtt-faqbox"'), 'details'):p_faq_style])
        + b[p_faq_style:b.index('<h2 id="faq"')] + f'<h2 id="faq">{t(R["say"])}-area Christmas events for kids: <em>questions parents ask</em></h2><div class="rtt-post__faq">{faq_html(gen_faq())}</div>'
@@ -363,6 +366,9 @@ def _shw(e):
 _dev = {e['id'][3:]: {'w': _shw(e), 'c': plain(e['town']), 'f': 1 if e['free'] else 0} for e in EV}
 out = re.sub(r'D=\{"ev": \{[\s\S]*?\}\}, "img"', lambda m: 'D={"ev": ' + json.dumps(_dev) + ', "img"', out, count=1)
 _tag = '#' + re.sub(r'[^A-Za-z]', '', R['name'].title()) + 'Christmas'
+if R.get('state'): out = out.replace('<a href="/christmas-events/virginia"><span aria-hidden="true">&larr;</span> Christmas events for kids in Virginia</a>', '<a href="/christmas-events-for-kids"><span aria-hidden="true">&larr;</span> Christmas events for kids across the US</a>')
+if R.get('around'): out = out.replace(f'in and around {R["say"]}', R['around'])
+if R.get('area'): out = out.replace(f'{R["say"]}-area', R['area'])
 out = out.replace('#RoanokeChristmas', _tag).replace('placeholder="Your town, like Roanoke"', f'placeholder="Your town, like {R["towns"][0]}"')
 out = out.replace('find the perfect Roanoke Christmas outing in one tap', f'find a {R.get("say", "Roanoke")} Christmas outing in one tap')
 for x, y in [('"Adding this to our Christmas list! ', '"Adding this to our Christmas list. '), ('is officially planned! ', 'is officially planned. '),
@@ -380,7 +386,7 @@ out = out.replace('{MIN}', str(max(5, round(words / 230))))
 open(sys.argv[2], 'w').write(out)
 txt = H.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', out)))
 print(f'{NAME}: {N} events ({len(FREE)} free, {len(PAID)} paid), {words} words, {len(out)//1024} KB')
-bad = [w for w in ['—', '–', 'magical', 'Magical', ' magic'] if w in txt]
+bad = [w for w in ['—', '–', 'magical', 'Magical'] if w in txt] + (['magic'] if re.search(r'\bmagic\b', txt, re.I) else [])
 left = re.findall(r'[^.]{0,60}\bRoanoke\b[^.]{0,40}', txt) if R['short'] != 'Roanoke' else []
 print('voice issues:', bad, '| exclamations:', len(re.findall(r'[a-z]!\s', txt)))
 print('Roanoke mentions (check):', len(left))
