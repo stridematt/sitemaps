@@ -179,11 +179,29 @@ export const MUSEUM_XMAS = {
     hook: "Blue Ridge exists because of this railroad. The Marietta and North Georgia reached the mountains in the summer of 1886, the town was incorporated at the end of its track the next year, and because judges and lawyers found it so hard to get from the train station to the old courthouse in Morganton, Fannin County voted to move its county seat here, approved in 1895. East of town the line bent into a horseshoe curve so sharp that crews called it the Hook, and swore a conductor whose cigar went out could lean from the caboose and get a light from the engineer. Passenger trains ended in 1951 and freight in 1987, people in Blue Ridge began bringing the line back in 1990, and today your family boards at the 1905 depot on Depot Street.",
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'blue ridge scenic railway tickets' (80 impressions, position 13.2, 0% against a 1.5% line), 'blue ridge scenic railway tickets price' (25, 10.4, 0% against 1.5 to 3%): under their lines. On the line: 'blue ridge scenic railway tickets 2026 price' (25, 8.0, 4% against 3%). Past position 15 (no line): 'blue ridge scenic railway' (24, 31.8, 0%), 'blue ridge train' (20, 26.5, 0%), 'blue ridge train tickets' (20, 25.8, 0%). Smaller: 'blue ridge scenic railway tickets 2026' (17, 14.8), 'toccoa river train ride' (16, 21.6), 'blue ridge railway tickets' (14, 20.1), 'blue ridge ga train ride' (12, 31.7), 'is the blue ridge train running today' (6, 5.5). Ride page /christmas-train-rides/georgia/holiday-express-blue-ridge: 'blue ridge christmas train' (11, 8.3). Last 28 days: museum 7 clicks from 702 impressions (position 14.3); ride page 7 from 449 (13.4). Old title 'Blue Ridge Scenic Railway Tickets {year}: Holiday Express'. Recheck 'blue ridge scenic railway tickets' and the price searches 28 days after this ships." },
   "/museums/buckingham-branch-railroad-dillwyn-virginia": {
-    rides: ["va-staunton"],
-    titles: ["Buckingham Branch Railroad {year}: Santa Express", "Virginia Scenic Railway Santa Express {year}"],
-    h1: "Buckingham Branch Railroad: The Santa Express ({year})",
-    lead: "The Virginia Scenic Railway's Santa Express on the Buckingham Branch: a holiday train from Staunton with hot chocolate, a cookie, music and Santa.",
-    why: "'buckingham branch railroad excursions' (16) and the railroad's name." },
+    rides: ["va-staunton", "va-louisa"],
+    // Dec 9 2026 (batch 8, museum agent C, to the Colebrookdale standard). Search Console, 90 days: this page owns the
+    // railroad's own name. The Virginia Scenic Railway and Staunton searches belong to /museums/virginia-scenic-railway-
+    // staunton and the ride pages, so neither the title, the H1 nor the description names the Santa Express, Staunton's
+    // Christmas train or the Virginia Scenic Railway; the opener links each Santa Express to its ride page instead.
+    titles: ["Buckingham Branch Railroad Excursions {year}: Christmas Trains", "Buckingham Branch Railroad {year}: Excursions and Tickets"],
+    h1: "Buckingham Branch Railroad Excursions and Schedule: Christmas, Scenic and Dining Trains ({year})",
+    desc: "Buckingham Branch Railroad excursions for {year}: every Christmas, scenic and dining train it runs, with dates, seats left and live prices, and its history.",
+    lead: "The Santa Express, the railroad's own Christmas train: about an hour with cookies, hot chocolate, holiday music and a personal visit from Santa.",
+    names: { "va-staunton": "the Santa Express", "va-louisa": "the Santa Express" },
+    // facts: buckinghambranch.com History (Bob Bryant joined the C&O the day after graduating from high school in the
+    // early 1950s; retired after more than 30 years and came home from Baltimore to Buckingham County with Annie; the BB
+    // created in 1988, the 17-mile Bremo to Dillwyn branch bought from CSXT, first train March 6, 1989, one locomotive and
+    // two employees; the 199-mile Richmond & Alleghany Division leased from CSXT in 2004, hosting Amtrak's Cardinal for
+    // 125 miles; dispatching from 2007; Virginia Southern 2009; Norfolk Division 2018; 275 miles, 14 locomotives today),
+    // its Buckingham Division page (a rented locomotive; the office beside the restored Dillwyn Station), the Virginia
+    // Scenic Railway's press room (began operations in 2022, owned and operated by the Buckingham Branch) and the Surface
+    // Transportation Board's notice in the Federal Register, 69 FR 35704, June 25, 2004 (the lease application filed May
+    // 26, 2004 for an approximately 199.7-mile CSXT line between Clifton Forge and AM Junction near Richmond, called the
+    // C&O Line). Read December 9, 2026.
+    histLine: "A retired C&O railroader, 17 miles of branch line and a first train pulled by a rented locomotive",
+    hook: "Bob Bryant went to work for the Chesapeake & Ohio the day after he finished high school in the early 1950s. More than 30 years later he and his wife, Annie, came home to Buckingham County, and in 1988 they bought 17 miles of branch line between Bremo and Dillwyn from CSX. Their first train ran on March 6, 1989, with a rented locomotive and two employees. In 2004 the family railroad leased 199 miles of the old C&O line between Richmond and Clifton Forge, which also carries Amtrak's Cardinal, and in 2022 it began running passenger trains of its own, the Virginia Scenic Railway, from Staunton and Louisa.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'buckingham branch railroad excursions' (27 impressions, position 8.4, 0% against a 3% line): under its line, so the title and H1 lead with it. 'buckingham branch railroad' (24, 12.5, 4.2% against 1.5%): on its line. Smaller: 'buckingham branch dilywn va' (13, 10.5, 0%), 'buckingham train station' (9, 6.7, 11%), 'buckingham branch' (5, 9.4), 'buckingham railroad' (5, 7.6), 'buckingham train' (4, 8.8). Last 28 days: 'buckingham branch railroad excursions' (17, 8.1, 0%); the page 4 clicks from 225 impressions (8.9). The ride pages /christmas-train-rides/virginia/santa-express-staunton and santa-express-louisa had no Search Console rows in 90 days; the Staunton and Santa Express searches ('staunton christmas train' 42 at 10.0, 'santa train staunton va' 22 at 12.8) land on /museums/virginia-scenic-railway-staunton. Old title 'Buckingham Branch Railroad {year}: Santa Express'. Recheck 'buckingham branch railroad excursions' 28 days after this ships." },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     rides: ["nj-cape-may-county"],
     // Dec 9 2026 (batch 8, museum agent D, to the Colebrookdale standard). Search Console, 90 days: the page's own search,
