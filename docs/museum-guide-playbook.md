@@ -1,15 +1,77 @@
 # Museum guide pages: the upgrade playbook
 
-Written December 8, 2026, after finishing the Colebrookdale Railroad guide
-(`/museums/colebrookdale-railroad-boyertown-pennsylvania`) end to end. It records what an upgraded museum guide is, how
-each part is built, the rules Matt set along the way, the mistakes made and how they were fixed, and the checklist to
-bring the next page to the same standard. Read it before changing any museum guide.
+First written December 8, 2026, after finishing the Colebrookdale Railroad guide
+(`/museums/colebrookdale-railroad-boyertown-pennsylvania`) end to end, and kept current through the rollout (last update
+Dec 9, 2026, after 11 pages). It records what an upgraded museum guide is, how each part is built, the rules Matt set,
+the mistakes made and how they were fixed, and the checklist for the next page. Section 0 is the cold start for an agent
+with no other context; the rest is the reference. Read it before changing any museum guide.
 
 Related: [train-ride-conversion-playbook.md](train-ride-conversion-playbook.md) (the FareHarbor booking model the
 museum pages reuse), [squarespace-code-injection.md](squarespace-code-injection.md) (what the site-wide injection
 holds), [train-pages.md](train-pages.md).
 
 ---
+
+## 0. Start here (any agent, cold)
+
+This section is enough to pick the work up with no other context. Read it, then sections 3 to 9e.
+
+**The project.** rallytakesthetrain.com is Rally Takes the Train, a children's book site run by Matt Cecil (owner; he
+reviews and merges every pull request himself). Among its pages are 112 train museum guides (`/museums/<slug>`). The 46
+whose Christmas train books through a FareHarbor company that pays Rally a commission are being brought, one at a time,
+to the standard of the model page,
+https://www.rallytakesthetrain.com/museums/colebrookdale-railroad-boyertown-pennsylvania :
+- an opener that starts with the railroad's history (a researched `hook`), then this Christmas's trains, linked by name;
+- an SEO title, H1 and description written from Search Console data to win more clicks, without taking searches from
+  the railroad's own Christmas train ride pages (`/christmas-train-rides/<state>/<ride>`, section 3a);
+- a Christmas train photo first in the header;
+- every trip with a "**$X to $Y** projected price" line and a "See live pricing" button to its own FareHarbor item with
+  Rally's commission tags, and a two-sentence disclosure;
+- links to each ride page that name the train, and a "Learn the history of <railroad>" link back from each ride page;
+- clean structured data (one graph, every Christmas Event priced and placed);
+- the post's publish date (`publishOn` in Squarespace and `datePublished`/`dateModified` in the post's JSON-LD) set to
+  the day of the upgrade (Matt, Dec 9).
+
+**Where things are.**
+
+| What | Where |
+|---|---|
+| Repo | `stridematt/sitemaps` (GitHub). `worker/` is the Cloudflare Worker `rtt-hreflang` that rewrites every page; Workers Builds deploys `main` in about 3 minutes after a merge |
+| Page text | the Squarespace post body (one code block per post), edited through the admin API from a signed-in Chrome tab (section 6, `tools/museum/agent/publish.js`) |
+| Per-page Worker settings | `worker/src/museum-xmas.js` (`MUSEUM_XMAS`: rides, titles, h1, desc, lead, hook, histLine, why) and `MUSEUM_HERO` in `worker/src/trains.js` (header photos) |
+| Ride data | `tools/trains/trains.json` (rebuilt every 3 hours by `build_trains.py`; never edit it), with fixes in `status.json`, `stories/<state>.json`, `museum_fix.json`, `extra_rides.json`; prices and sold-out flags also load into D1 (section 9e) |
+| Each finished page's record | `tools/museum-posts/<slug>.prev.html` (stored body before), `.html` (after), `.model.py` (the edits) |
+| Agent kit | `tools/museum/agent/`: `BRIEF.md` (one page, start to finish, definition of done), `queue.txt` (the pages left, in order), `xm.mjs`, `hero.mjs`, `qa.mjs`, `shot.mjs`, `buttons.mjs`, `stored.js`, `publish.js`; `tools/museum/audit_page.py` |
+| Repo rules | `AGENTS.md`, `docs/AGENTS.md`, `docs/agents/parallel-work.md` (claims, several agents at once) |
+
+**Access an agent needs.** The repo with push access (`gh` CLI); the Supermetrics MCP (Search Console, data source
+`GW`); Firecrawl MCP (fares and research); Chrome through Claude in Chrome with a tab signed in to the Squarespace admin
+of rallytakesthetrain.com (scripts only, never navigate that tab, never open new tabs; Matt approves new ones); Node 22
+with Playwright (`/opt/node-tools/node_modules/playwright`; elsewhere `npm i playwright` and change the import) and
+`axe-core` in `tools/ce/audit/node_modules`. Curl to rallytakesthetrain.com needs a browser user agent
+(`-A "Mozilla/5.0 Chrome/131"`). Not needed and not to be touched: Cloudflare's dashboard, account settings (ask Matt).
+
+**State on Dec 9, 2026, 01:30 Pacific.** 11 of 46 done and live: Colebrookdale, Arkansas & Missouri, Arcade & Attica,
+Coopersville & Marne, Lebanon Mason Monroe, My Old Kentucky Dinner Train, Heart of Dixie, Saratoga Corinth & Hudson,
+Tennessee Valley, Northern Central, Sugar Express (PRs #871 and #878 and earlier). 35 left, in `tools/museum/agent/queue.txt`,
+next: Minnesota Transportation Museum, South Carolina Railroad Museum, Sky Railway. A page is done when its
+`MUSEUM_XMAS` entry has a `hook` on `origin/main`. The claim files `docs/agents/claims/2026-12-08-museum-*.md`
+(Adirondack, Cape May, Wilmington & Western) are from the Dec 8 design round, finished; those three pages are still in the
+queue for this standard.
+
+**How to work.**
+- *One agent, one page*: follow `tools/museum/agent/BRIEF.md` from top to bottom. It ends with a PR for Matt.
+- *A lead with several agents* (four worked well on Dec 9, about 20 minutes a page each): section 9d. The lead hands each
+  agent the brief and a shared notes board and claims folder, reviews every page against the model with `xm.mjs` and
+  the live checks, merges the agents' branches by full sha into one `museums/batch-N` branch (resolve the `MUSEUM_HERO`
+  conflict by keeping both), runs the full test suite against a clean `origin/main`, opens one PR with every page's
+  link and what was checked, and owns all shared code and this playbook.
+- *After every merge*: wait for the deploy, then `audit_page.py` and `buttons.mjs` on each page, check each ride page's
+  history link, and when the next ride data build has run, give Matt the D1 command (section 9e).
+- *If an agent was stopped*: `stored.js` on its claimed pages before anything else (section 9e).
+
+**What Matt expects in a report.** The PR link, each page's link, what was checked and how, anything not done yet and
+why. No em dashes, no exclamation marks, never "magical", in reports as on pages.
 
 ## 1. Where we are
 
@@ -19,7 +81,7 @@ holds), [train-pages.md](train-pages.md).
 | Pages with coordinates in their structured data | 106 of 106 |
 | Pages with a nearby Viator city (within 160 km) | 100 (no widget on the other 6) |
 | Pages with a YouTube video (now a tap-to-play poster) | 20 |
-| Pages with every step below done, including a history hook | Colebrookdale (the model page, Dec 8), Arkansas & Missouri (Dec 9), Arcade & Attica (Dec 9) |
+| Pages with every step below done, including a history hook | 11 of the 46 FareHarbor commission guides (section 0 and section 10) |
 
 Colebrookdale is the reference. When in doubt, open it and match it.
 
@@ -296,8 +358,8 @@ touches every page, so it gets its own pass.
 Arkansas & Missouri (Dec 9) was done with exactly these steps; its post builder is
 `tools/museum-posts/arkansas-and-missouri-railroad-springdale.model.py` (the edits, as find and replace on the old body).
 
-1. **Pick** the next page: `MUSEUM_XMAS` pages (FareHarbor commission rides only) by Search Console impressions, 28
-   days (section 10). One page at a time.
+1. **Pick** the next page: the first slug in `tools/museum/agent/queue.txt` that is not done (no `hook` on
+   `origin/main`) and not claimed (section 0). One page per agent.
 2. **Read the served page** and its post body: `curl -s -A "Mozilla/5.0" https://www.rallytakesthetrain.com/museums/<slug>?format=json`,
    `item.body`. The stored post is the part from `<div class="rtt-post rtt-mu-page` to the marker
    `\n  \n  \n\n\n\n</div>\n\n<style class="transform-vars">`. Run `python3 tools/museum/audit_page.py <slug>` for the starting point.
@@ -340,16 +402,21 @@ Arkansas & Missouri (Dec 9) was done with exactly these steps; its post builder 
     post's `publishOn` in Squarespace to the same moment (the text-post JSON's `publishOn`, milliseconds). Never a moment
     in the future: Squarespace then schedules the post instead of publishing it. Done for
     Colebrookdale, Arkansas & Missouri and Arcade & Attica on Dec 8 at 23:31 Pacific.
-11. **Publish the post**: commit the old and new bodies to the branch (`tools/museum-posts/<slug>.prev.html` and
-    `.html`), push, and in the Squarespace tab fetch both from `raw.githubusercontent.com/stridematt/sitemaps/<full commit
-    sha>/...` (a branch name is cached for about five minutes and serves the old file).
-    Check that the stored `value.html` has the same SHA-256 as `.prev.html`, back up to IndexedDB, PUT the new body in
-    `value.html` and `value.wysiwyg.source`, and read it back (section 6).
-12. **Worker PR**: tests (`museumlean`, `lightframe`, `trains`, plus the full suite), `mergeable_state`, PR link to Matt.
-13. **QA** the served page before and after the merge: `audit_page.py` (every line ok), the layout and axe script at
-    320 to 1360px with every fold open (no overflow, no violations), screenshots of the Christmas, history and trips
-    sections at 390 and 1360, the structured data (one block, every Event with offers and its own place, zero dangling
-    references), and both directions of the links (section 3c).
+11. **Publish the post** with `tools/museum/agent/publish.js` in the Squarespace tab: commit the old and new bodies
+    (`tools/museum-posts/<slug>.prev.html`, the stored body exactly as `stored.js` hashed it, and `.html`), push, and fill
+    the script's full commit sha and both SHA-256s. It refuses when the stored body changed since you read it (someone
+    else published) or the fetched file differs, backs up to IndexedDB, PUTs `value.html` and `value.wysiwyg.source`,
+    sets `publishOn`, and reads it back (section 6). Files come from `raw.githubusercontent.com` by full commit sha only
+    (a branch name is cached for about five minutes and serves the old file).
+12. **Worker PR**: the full worker suite (`for t in worker/test/*.test.mjs; do node $t; done`), compared with a clean
+    `origin/main` worktree; a test that pins the page's old title or H1 gets updated in the same branch;
+    `mergeable_state`; PR link to Matt with every page link and what was checked.
+13. **QA** the served page before and after the merge: `audit_page.py` (every line ok), `qa.mjs` at 320 to 1360px with
+    every fold open (no overflow, zero axe violations on the post's own parts), `shot.mjs` screenshots of the
+    Christmas, history and trips sections at 390 and 1360 (look at them), the structured data (one block, every Event
+    with offers and its own place, zero dangling references), both directions of the links (section 3c), and after the
+    merge `buttons.mjs` (alert buttons, sold-out dialog, quick nav). Before the merge, `xm.mjs` shows what the Worker
+    will render with the new entries.
 
 ## 9a. What the second page taught (Arkansas & Missouri, Dec 9)
 
@@ -441,9 +508,11 @@ as `.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!impor
 
 ## 9d. Running several agents (Dec 9)
 
-Four agents at a time, each on one page, with a lead. Notes go to `/home/claude/museum-queue/board2.md` (one line each,
-`- [agent N HH:MM] note`); claims are `mkdir /home/claude/museum-queue/claims2/<slug>`; the order is
-`/home/claude/museum-queue/queue2.txt` (impressions, 28 days). Each agent works in its own git worktree and branch
+Four agents at a time, each on one page, with a lead. The lead makes a shared folder outside the repo (on Dec 9:
+`/home/claude/museum-queue/`) with a notes board (`board.md`, one line each, `- [agent N HH:MM] note`) and a claims
+folder (claims are `mkdir <folder>/claims/<slug>`, so two agents can never take one page); the order is
+`tools/museum/agent/queue.txt` (impressions, 28 days). Each agent gets `tools/museum/agent/BRIEF.md` plus the folder's
+path. Each agent works in its own git worktree and branch
 (`museums/<slug>`), changes only its page's post, its `MUSEUM_XMAS` and `MUSEUM_HERO` entries, its ride data lines and
 its builder files, and does not open a PR: the lead reviews the page against the model, merges the branches into one
 PR and owns every change to shared code (`museum-lean.js`, functions in `trains.js`, tests, this playbook). The shared
@@ -485,16 +554,19 @@ Chrome tab is for short fetch-based scripts only: never navigate it, and write o
 
 - **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, only museums whose Christmas train books on
   a FareHarbor commission partner (`MUSEUM_XMAS`, 46 pages), most Search Console impressions first (28 days,
-  Supermetrics `GW`, page filter `/museums/`; queue in `/home/claude/museum-queue/queue2.txt`).
+  Supermetrics `GW`, page filter `/museums/`; queue in `tools/museum/agent/queue.txt`).
 - **Done and live (Dec 9):** Colebrookdale, Arkansas & Missouri, Arcade & Attica; batch 1 (PR #871): Coopersville &
   Marne, Lebanon Mason Monroe, My Old Kentucky Dinner Train, Heart of Dixie, Saratoga Corinth & Hudson; batch 2 (PR
   #878): Tennessee Valley, Northern Central, Sugar Express.
-- **Open:** live QA of Northern Central and Sugar Express (their agents were stopped before the final check; posts are
-  published and match the branch); the D1 seed load after the next build (Lebanon top fare, Heart of Dixie NPE sold
-  out, Saratoga coach fares, Tennessee Valley tiers); Summerville's ride page history link after the build.
-- **Next in the queue:** South Carolina Railroad Museum and Minnesota Transportation Museum (both untouched, claims
-  released), then Sky Railway, Potomac Eagle, Black River & Western, Blue Ridge Scenic.
-- Every page gets its own researched history `hook` and `histLine` (section 8, step 4) and its own `desc` (section 3a).
+- **Checked live after the merges (Dec 9, 01:30):** `audit_page.py` all ok on all 11; `buttons.mjs` ok (alert button,
+  sold-out dialog, quick nav); each ride page shows "Learn the history of <railroad>".
+- **Open:** the D1 seed load once the next ride data build has run (Lebanon top fare, Heart of Dixie North Pole Express
+  sold out, Saratoga coach fares, Tennessee Valley tiers); after that build, check the Summerville Santa Special ride
+  page's history link to Tennessee Valley (its museum link was just added in `extra_rides.json`).
+- **Next in the queue:** Minnesota Transportation Museum and South Carolina Railroad Museum (both untouched; the Dec 9
+  agents were stopped before they changed anything), then Sky Railway, Potomac Eagle, Black River & Western, Blue Ridge
+  Scenic (`tools/museum/agent/queue.txt`).
+- Every page gets its own researched history `hook` and `histLine` (section 8, steps 5 and 7) and its own `desc` (section 3a).
 - Kids section voice: decided, leave it as is (section 3).
 - GA4: `fareharbor_paid_click` is a key event since Dec 9; `museum_partner_click` is still a candidate (section 3c).
 - Site-wide Code Injection pass (section 5).
