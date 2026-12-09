@@ -7,4 +7,4 @@
   worker/test/popup.test.mjs (new), worker/src/index.js (siteDiet call, imports, routes), .github/workflows/worker.yml
   (unit test list), docs/popup.md (new)
 - Files I will regenerate: worker/src/popup/popup-assets.js
-- Status: PR (see branch popup/family-v10)
+- Status: PR #971
