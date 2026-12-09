@@ -339,10 +339,29 @@ export const MUSEUM_XMAS = {
     why: "'pennsylvania trolley museum tickets' (41) leads, then hours and events." },
   "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
     rides: ["wv-romney"],
-    titles: ["Potomac Eagle Scenic Railroad {year}: North Pole Express", "Romney Christmas Train {year}: North Pole Express"],
-    h1: "Potomac Eagle Scenic Railroad: North Pole Express ({year})",
-    lead: "The North Pole Express: a 75-minute Potomac Eagle train from Romney to the North Pole, where Santa boards, with milk and cookies.",
-    why: "'potomac eagle scenic railroad' (57) leads; 'romney christmas train' is the Christmas query." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: the page's biggest search is the railroad's name with tickets ('potomac eagle
+    // scenic railroad tickets' 177 impressions at 9.8 with no click), then train ride, price and schedule searches at 6
+    // to 10, every one at 0% where 3 to 5% is usual. The Christmas train's own searches ('romney polar express', 'polar
+    // express romney wv', 'romney christmas train', 'north pole express west virginia') belong to the ride page, which
+    // ranks 4 to 9 for them; the old title "Potomac Eagle Scenic Railroad {year}: North Pole Express" only competed
+    // with it. Title, H1 and description lead with the railroad's name, Tickets and Schedule, and the opener links the
+    // North Pole Express to its ride page by name.
+    titles: ["Potomac Eagle Scenic Railroad Tickets {year}: Train Schedule", "Potomac Eagle Train Ride Tickets {year}: Romney Schedule"],
+    h1: "Potomac Eagle Scenic Railroad Tickets and Schedule: Christmas, Trough Canyon and Dining Train Rides ({year})",
+    desc: "Potomac Eagle Scenic Railroad tickets and train schedule for {year}: every Christmas, eagle and dining train ride from Romney, WV, with dates and live prices.",
+    lead: "The Potomac Eagle's Christmas trains from Romney: the North Pole Express with Santa, and the Holiday Trough dining train through the eagle canyon.",
+    // facts: e-WV, The West Virginia Encyclopedia, "The Trough" (revised February 14, 2024): Washington's 1748 journal
+    // line ("a couple of Ledges of Mountains, Impassable, running side and side together for above 7 or 8 miles and ye
+    // River down between them"), the young surveyor "supposed to have raced through in a canoe", historically reached
+    // only by water or on foot, a B&O branch through it about 1910, the State Rail Authority from 1978, bald eagles back
+    // in the early 1980s, the 1985 flood backing water up 90 feet at the head of the canyon. potomaceagle.com/history
+    // (from the Hampshire Review's Eagle Extra, August 2005): the Hampshire Southern's first trains Romney to Moorefield
+    // in 1910, the B&O from 1913, the state's takeover on October 11, 1978, the 1985 flood leaving rails and ties hanging
+    // in mid-air in the Trough, the first Potomac Eagle out of Romney in 1991. Read December 9, 2026.
+    histLine: "The canyon George Washington called impassable in 1748, the 1985 flood and the eagles that came back",
+    hook: "In 1748 a young surveyor named George Washington wrote in his journal that the Trough was a couple of mountain ledges, impassable, running side by side for seven or eight miles with the river down between them, and he is said to have raced through it in a canoe. For more than 150 years only boats and walkers got in, until about 1910 a railroad was cut through the canyon on a line the B&O took over in 1913. The flood of 1985 left its rails hanging in the air there, the state rebuilt it, and bald eagles came back to nest on the cliffs. Today your family rides it from Romney: south into the Trough for the eagles, or north to meet Santa.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'potomac eagle scenic railroad tickets' (177 impressions, position 9.8, 0% against a 3% line), 'romney train' (30, 6.3, 0% against 5%), 'romney train ride' (29, 6.5, 0% against 5%), 'potomac eagle train ride' (26, 7.7, 0% against 5%), 'potomac eagle train ride tickets price' (26, 7.4, 0% against 5%), 'potomac eagle train schedule' (26, 9.8, 0% against 3%): all under their lines. Past position 15 (no line): 'potomac eagle scenic railroad' (95, 30.3, 1.1%), 'potomac eagle' (34, 19.1, 2.9%), 'potomac eagle train' (23, 22.0, 0%). Smaller: 'trough canyon train ride' (18, 7.6), 'romney wv train ride' (14, 28.1), 'potomac eagle scenic railroad schedule' (8, 14.1). Ride page /christmas-train-rides/west-virginia/north-pole-express-romney owns the Christmas searches: 'polar express romney wv' (126, 5.1), 'romney polar express' (66, 4.7), 'romney christmas train' (35, 5.8), 'north pole express west virginia' (27, 8.8), 'romney wv polar express' (25, 4.6). Last 28 days: museum 6 clicks from 715 impressions (position 20.2); ride page 6 from 1,098 (6.5). Old title 'Potomac Eagle Scenic Railroad {year}: North Pole Express'. Recheck 'potomac eagle scenic railroad tickets' and the train ride and schedule searches 28 days after this ships." },
   "/museums/river-fox-train-west-sacramento-california": {
     rides: ["ca-wsac"],
     titles: ["Sacramento RiverTrain Tickets {year}: Christmas Train", "River Fox Train {year}: West Sacramento Christmas Train"],

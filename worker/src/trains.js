@@ -2691,6 +2691,24 @@ var MUSEUM_HERO = {
         alt: "Steam locomotive 148 trailing white smoke as it pulls yellow passenger cars across a flat green cane field", cap: "Steam across the cane fields" },
     ],
   },
+  "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
+    variant: "band",
+    credit: { name: "Potomac Eagle Scenic Railroad", url: "https://potomaceagle.com/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): Santa with his sack beside two children at the nose of No. 722,
+    // wreathed for the North Pole Express, the railroad's own photo on the North Pole Express Standard Coach FareHarbor
+    // item (368992). The 21:9 band at 50% 58% keeps Santa, the children and both 722 number boards in frame (checked
+    // Dec 9). The page had no photo header before.
+    photos: [
+      { key: "pe-npe-722", w: 1691, h: 1200, src: "https://cdn.filestackcontent.com/RX2YgGz0QAS9decjlV5k",
+        alt: "Santa carrying a red sack walks beside two children at the nose of locomotive 722, which wears a Christmas wreath with a red bow, on a snowy night", cap: "Santa beside No. 722 on the North Pole Express" },
+    ],
+    more: [
+      { key: "pe-npe-santa-mrs", w: 1938, h: 1292, src: "https://cdn.filestackcontent.com/btAmwJJiQvKEpgwyxGXd",
+        alt: "Santa and Mrs. Claus waving from the end of a Potomac Eagle dining car decorated with garland and red ribbons", cap: "Santa and Mrs. Claus in a dining car" },
+      { key: "pe-npe-first", w: 1280, h: 960, src: "https://cdn.filestackcontent.com/7C2mJrJUQ1mEcSxpCxUg",
+        alt: "Santa pointing toward the camera in a long First Class dining car with set tables and garland along the windows", cap: "Santa in a First Class dining car" },
+    ],
+  },
   "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {
     variant: "band",
     credit: { name: "Virginia & Truckee Railroad", url: "https://www.virginiatruckee.com/" },
