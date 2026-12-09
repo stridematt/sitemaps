@@ -243,6 +243,13 @@ function browser(html, path, opt = {}) {
   assert.equal(p.get("email"), "parent@example.com"); assert.equal(p.get("city"), "San Diego"); assert.equal(p.get("state"), "CA"); assert.equal(p.get("country"), "US");
   assert.equal(p.get("list"), "christmas-weekly-event-alerts"); assert.equal(p.get("popup_copy"), "v10_family"); assert.equal(p.get("city_source"), "ip");
   assert.equal(p.get("geo_city"), "San Diego");
+  // every column v8 sent is still there (the Zap and the research agent read them), with the same tags
+  for (const k of ["email", "city", "lang", "country", "state", "page", "page_url", "page_title", "list", "subscribe", "source", "popup_trigger", "popup_variant", "popup_copy", "popup_locale", "privacy_policy", "device", "city_prefilled", "popup_page_type", "time_on_page_s", "time_in_popup_s", "consent", "lead_id", "submitted_at", "user_agent"]) assert.ok(p.get(k), "lead column: " + k);
+  assert.equal(p.get("source"), "site-wide christmas pop-up"); assert.equal(p.get("subscribe"), "christmas-weekly-alerts");
+  const lead = gtag.find((a) => a[0] === "event" && a[1] === "generate_popup_lead")[2];
+  assert.equal(lead.send_to, "G-XZGK9M350Q"); assert.equal(lead.lead_source, "site-wide christmas pop-up"); assert.equal(lead.popup_copy, "v10_family");
+  assert.ok(Object.keys(lead).length <= 25, "GA4 takes 25 parameters an event: " + Object.keys(lead).length);
+  for (const [ev, , q] of gtag.filter((a) => a[0] === "event")) assert.ok(ev.length <= 40 && Object.keys(q).length <= 25, "GA4 limits: " + ev);
   assert.ok(gtag.some((a) => a[0] === "event" && a[1] === "generate_popup_lead"), "GA4 lead event (the ad-free offer listens for it)");
   assert.ok(!d.querySelector(".rxp-ok").hidden && d.querySelector(".rxp-f").hidden, "thank you, with the four ways in below");
   assert.equal(w.localStorage.getItem("ke-sub-v1"), "1", "the whole site unlocks, as in v8");
@@ -308,6 +315,7 @@ function browser(html, path, opt = {}) {
   assert.ok(!d.querySelector(".rxp-loc"), "no more asking once shared");
   assert.equal(w.localStorage.getItem("ke-city"), "Encinitas", "the site remembers the city");
   d.getElementById("rxp-em").value = "a@b.co"; d.querySelector(".rxp-b").click(); await wait(60);
+  assert.equal(posts[0].get("page_slug"), "denver-co"); assert.equal(posts[0].get("popup_page_type"), "christmas_events_city"); assert.equal(posts[0].get("city_edited"), "yes");
   assert.equal(posts[0].get("city"), "Encinitas"); assert.equal(posts[0].get("city_source"), "gps"); assert.equal(posts[0].get("location_shared"), "yes");
   const no = browser(popupInject(page(), "/our-story"), "/our-story", { resume: true, geo: null });
   await wait(80); no.d.querySelector(".rxp-pk").click(); await wait(20);
