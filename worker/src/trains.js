@@ -2349,6 +2349,22 @@ var MUSEUM_HERO = {
       { key: "aa-cars", w: 1255, h: 956, src: "https://cdn.filestackcontent.com/tdaocsSfRy2418Szobrn", alt: "Snow falling at night on the Arcade yard, with Christmas lights on the station and a lit coach on the track", cap: "The yard on a December night" },
     ],
   },
+  "/museums/saratoga-corinth-and-hudson-railway-new-york": {
+    variant: "band",
+    credit: { name: "Saratoga Corinth & Hudson Railway", url: "https://corinthtrain.com/" },
+    // Dec 9 2026 (Matt: the first photo on these pages is a Christmas train photo): the lit observation car in the snow
+    // with Santa on the back platform, from the Candy Cane Express FareHarbor listing (item 406203); the 21:9 crop at
+    // 50% 58% keeps the whole car. The snowy Alco and two Candy Cane photos from the same listing follow
+    photos: [
+      { key: "sch-ccx", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/resize=width:2048/rotate=deg:exif/YzHgNinBTdulfgri5YGW",
+        alt: "The railway's dark green observation car trimmed with Christmas lights and candy cane garland, standing in falling snow with Santa on the rear platform", cap: "The Candy Cane Express in the snow at Corinth" },
+    ],
+    more: [
+      { key: "sch-alco", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/resize=width:2048/rotate=deg:exif/3Mqh6cJuQWm5lvNiucoC", alt: "A green and yellow striped Alco switcher leading a passenger train through deep snow in the woods near Corinth", cap: "An Alco on the snowy line south of Corinth" },
+      { key: "sch-santa", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/resize=width:2048/rotate=deg:exif/YBlSkZxDTuNyvJcBOx0u", alt: "Santa leaning over a First Class table to talk with two small boys holding cookies and cocoa on the Candy Cane Express", cap: "Santa at a First Class table" },
+      { key: "sch-open", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/resize=width:2048/rotate=deg:exif/v7dMPz4bQQuGETXaaKcS", alt: "The conductor in his cap giving a thumbs up beside Santa on the snowy open air car", cap: "The conductor and Santa on the open air car" },
+    ],
+  },
   "/museums/arkansas-and-missouri-railroad-springdale": {
     variant: "band",
     credit: { name: "Arkansas & Missouri Railroad", url: "https://www.amrailroad.com/" },

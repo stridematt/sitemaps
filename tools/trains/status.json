@@ -1432,13 +1432,38 @@
  "ny-corinth": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 11 days listed, December 4 to December 20 (checked December 4, 2026)",
-  "price": "First Class $50 adults, $40 children 12 and under, $200 private table for 4; Lounge Car and Deluxe Coach $45 adults, $35 children; lap children 1 to 3 $18 in every car; under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026.",
+  "tickets": "On sale: all 24 remaining departures, December 9 to December 20, were open for booking on FareHarbor (checked December 9, 2026)",
+  "price": "Standard coaches Polar Palace and Adirondack Lodge $40 adults 13 and up, $30 children 12 and under; Lounge Car Spier Falls and Deluxe Coach Macoy Hicks $45 and $35; First Class $50 and $40, $200 private table for 4; lap children 1 to 3 $18 in the coaches and the lounge car (no lap fare in First Class); under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200",
   "price_low": 18,
   "price_high": 890,
   "tiers": [
+   [
+    "Polar Palace standard coach, adult",
+    40.0,
+    "bus style seats, no open air car access"
+   ],
+   [
+    "Polar Palace standard coach, child 12 and under",
+    30.0,
+    ""
+   ],
+   [
+    "Adirondack Lodge standard coach, adult",
+    40.0,
+    "no open air car access"
+   ],
+   [
+    "Adirondack Lodge standard coach, child 12 and under",
+    30.0,
+    ""
+   ],
+   [
+    "Standard coach, lap child 1 to 3",
+    18.0,
+    "added after an adult ticket"
+   ],
    [
     "First Class, adult",
     50.0,
