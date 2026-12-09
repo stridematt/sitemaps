@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T02:07Z",
+ "generated": "2026-12-09T03:24Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -147,7 +147,7 @@
    "first": "2026-11-21",
    "last": "2026-12-24",
    "low": 12.5,
-   "title": "Georgia Christmas Train Rides 2026: Kingsland, Blue Ridge & More"
+   "title": "Georgia Christmas Train Rides 2026: Blue Ridge, Kingsland & More"
   },
   "hawaii": {
    "st": "HI",
@@ -420,7 +420,7 @@
    "first": "2026-12-05",
    "last": "2026-12-24",
    "low": 15.84,
-   "title": "New Mexico Christmas Train Rides 2026: Lamy, Chama & More"
+   "title": "New Mexico Christmas Train Rides 2026: Chama, Lamy & More"
   },
   "new-york": {
    "st": "NY",
@@ -511,7 +511,7 @@
    "first": "2026-11-21",
    "last": "2027-01-02",
    "low": 2.0,
-   "title": "Pennsylvania Christmas Train Rides 2026: Scranton & More"
+   "title": "Pennsylvania Christmas Train Rides 2026: Hollidaysburg & More"
   },
   "rhode-island": {
    "st": "RI",
@@ -563,7 +563,7 @@
    "first": "2026-11-06",
    "last": "2027-01-10",
    "low": 17,
-   "title": "Tennessee Christmas Train Rides 2026: Chattanooga, Delano & More"
+   "title": "Tennessee Christmas Trains 2026: Knoxville, Chattanooga & More"
   },
   "texas": {
    "st": "TX",
@@ -11406,7 +11406,7 @@
    "lng": -72.41338,
    "image": "https://www.rallytakesthetrain.com/img/events/north-pole-express-at-essex-steam-train-ct-christmas-nov-20-to-dec-23-2026-16x9.jpg",
    "ev_name": "North Pole Express at Essex Steam Train & Riverboat (Valley Railroad Company)",
-   "ev_start": "2026-11-20T14:00:00-05:00",
+   "ev_start": "2026-11-20T16:00:00-05:00",
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
@@ -18289,10 +18289,18 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
+   "museum": "/museums/georgia-state-railroad-museum-savannah",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
+   "museum_address": {
+    "name": "Georgia State Railroad Museum",
+    "streetAddress": "655 Louisville Road",
+    "addressLocality": "Savannah",
+    "addressRegion": "GA",
+    "postalCode": "31401",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -25100,7 +25108,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -34187,10 +34195,18 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
+   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
+   "museum_address": {
+    "name": "Belton, Grandview & Kansas City Railroad",
+    "streetAddress": "502 E. Walnut Street",
+    "addressLocality": "Belton",
+    "addressRegion": "MO",
+    "postalCode": "64012",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -54167,7 +54183,7 @@
    "lng": -75.77634,
    "image": "https://www.rallytakesthetrain.com/img/events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa-christmas-nov-27-to-dec-24-2026-16x9.jpg",
    "ev_name": "Santa Claus Specials at Lehigh Gorge Scenic Railway (Reading & Northern)",
-   "ev_start": "2026-11-27T10:30:00-05:00",
+   "ev_start": "2026-12-05T10:30:00-05:00",
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
@@ -58680,7 +58696,7 @@
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-v2-1-1280.jpg",
    "ev_name": "North Pole Limited at Tennessee Valley Railroad Museum",
-   "ev_start": "2026-11-20T18:30:00-06:00",
+   "ev_start": "2026-11-20T18:30:00-05:00",
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
@@ -67157,7 +67173,7 @@
    "lng": -88.39557,
    "image": "https://www.rallytakesthetrain.com/img/events/daytime-christmas-trains-at-east-troy-railroad-museum-wi-nov-28-to-dec-20-2026-16x9.jpg",
    "ev_name": "Christmas Trains at East Troy Railroad Museum",
-   "ev_start": "2026-11-28T17:00:00-06:00",
+   "ev_start": "2026-11-28T09:00:00-06:00",
    "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
@@ -90385,7 +90401,7 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/thronateeska-heritage-center-albany-georgia",
+     "/museums/georgia-state-railroad-museum-savannah",
      "Coastal Heritage Society"
     ]
    ],
@@ -90967,12 +90983,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -91549,7 +91560,7 @@
      "St. Louis Iron Mountain & Southern Railway"
     ],
     [
-     "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
+     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
      "Union Station Kansas City"
     ]
    ],

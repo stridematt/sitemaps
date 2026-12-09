@@ -436,6 +436,43 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.ok(gcss && gcss.parentNode === dom.head && /#ke-gate #ke-gate-book,#ke-gate #ke-gate-gift,#ke-gate #ke-gate-amz/.test(gcss.textContent) && /display:none!important/.test(gcss.textContent), "book preview, book offer and Amazon cart button never show");
     assert.ok(!/#ke-gate-(form|ask|ok|story|vol)\b/.test(gcss.textContent), "the form, volunteer box, thank-you screen and story still show");
     assert.equal(TR.trMuseumNoStore(o), o, "runs once: " + mp);
+    const lds = [...o.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    for (const b of lds) { JSON.parse(b); assert.ok(!/amazon\.[a-z.]+\//i.test(b), "no Amazon in structured data: " + mp); }
+  }
+  // structured data: Amazon leaves sameAs, the Amazon edition node and its references go, everything else stays
+  { const ld = { "@context": "https://schema.org", "@graph": [
+      { "@type": "Organization", "@id": "#org", sameAs: ["https://www.amazon.com/dp/B0BLJG8VKL", "https://www.facebook.com/rallytakesthetrain"] },
+      { "@type": "Book", "@id": "#book", sameAs: ["https://www.wikidata.org/wiki/Q1", "https://www.amazon.com/dp/B0BLJG8VKL", "https://www.barnesandnoble.com/w/x"], workExample: [{ "@id": "#edition-paperback-amazon" }, { "@id": "#edition-paperback-barnes-noble" }] },
+      { "@type": "Book", "@id": "#edition-paperback-amazon", url: "https://www.amazon.com/dp/B0BLJG8VKL" },
+      { "@type": "Book", "@id": "#edition-paperback-barnes-noble", url: "https://www.barnesandnoble.com/w/x" },
+      { "@type": "Person", "@id": "#kelsey", sameAs: ["https://www.amazon.com/stores/author/B0BLKPR1XR"] } ] };
+    const h = `<head><script type="application/ld+json">${JSON.stringify(ld)}</script><script type="application/ld+json">{"@type":"Museum","name":"A"}</script><script type="application/ld+json">{bad amazon.com/x</script></head>`;
+    const o = TR.trNoAmazonLd(h), g = JSON.parse(o.match(/<script[^>]*>([\s\S]*?)<\/script>/)[1])["@graph"];
+    assert.deepEqual(g.map((n) => n["@id"]), ["#org", "#book", "#edition-paperback-barnes-noble", "#kelsey"], "Amazon edition node gone, the rest kept");
+    assert.deepEqual(g[0].sameAs, ["https://www.facebook.com/rallytakesthetrain"]);
+    assert.deepEqual(g[1].sameAs, ["https://www.wikidata.org/wiki/Q1", "https://www.barnesandnoble.com/w/x"]);
+    assert.deepEqual(g[1].workExample, [{ "@id": "#edition-paperback-barnes-noble" }], "reference to the Amazon edition gone");
+    assert.ok(!("sameAs" in g[3]), "an all-Amazon sameAs list is dropped, not left empty");
+    assert.ok(o.includes('{"@type":"Museum","name":"A"}') && o.includes("{bad amazon.com/x"), "blocks without Amazon, or that do not parse, are left as they were");
+    assert.equal(TR.trNoAmazonLd(o), o, "runs once");
+  }
+  // the "We're sorry about the ads" house card: off the upgraded (A&M) museum pages, kept elsewhere
+  { const hs = '<script data-cfasync="false">(function(){var p=location.pathname,d=document.documentElement;if(p==="/")return;d.classList.add("rtt-ha-ftop");var S="";})();</script>';
+    const up = TR.trMuseumNoStore(`<html><head>${hs}</head><body><div class="rtt-post amx-page"></div></body></html>`);
+    assert.ok(!up.includes('d.classList.add("rtt-ha-ftop")') && up.includes("if(p===\"/\")return;return;var S"), "header script exits before the house card");
+    assert.ok(up.includes('<style id="rtt-mu-nohouse">.rtt-house-ad{display:none!important}</style></head>'), "card hidden as a backstop");
+    assert.equal(TR.trMuseumNoStore(up), up, "runs once");
+    const old = TR.trMuseumNoStore(`<html><head>${hs}</head><body><div class="rtt-post"></div></body></html>`);
+    assert.ok(old.includes('d.classList.add("rtt-ha-ftop")') && !old.includes("rtt-mu-nohouse"), "pages not yet upgraded keep it");
+  }
+  // kids coloring card: the Rally book watercolor goes, a railroad photo stays
+  { const book = '<div class="kz-rally"><img src="https://res.cloudinary.com/x/v1/Rally_Takes_The_Train_Page_10.png" alt="Watercolor" width="300" height="300"><div><h2>Color the trains</h2></div></div>';
+    const rail = '<div class="kz-rally"><img src="https://cdn.example.com/caboose.jpg" alt="A red caboose"><div><h2>Color the trains</h2></div></div>';
+    const o = TR.trMuseumNoStore(`<html><head></head><body>${book}${rail}</body></html>`);
+    assert.ok(!/Rally_Takes_The_Train/.test(o), "book watercolor gone");
+    assert.ok(o.includes('<div class="kz-rally" style="grid-template-columns:minmax(0,1fr)"><div><h2>Color the trains</h2>'), "card keeps its words, full width");
+    assert.ok(o.includes("caboose.jpg"), "railroad photo kept");
+    assert.equal(TR.trMuseumNoStore(o), o, "runs once");
   }
   // the guard script removes a Signed Copy item that a menu swap adds after load
   { const o = await serve("/museums/arkansas-and-missouri-railroad-springdale");
@@ -450,5 +487,20 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.ok(o.includes('href="https://www.amazon.com/dp/B0BLJG8VKL"') && o.includes(">Get a Signed Copy<") && (o.match(/>Signed Copy</g) || []).length === 2 && o.includes('<p class="rtt-ft__buy">'), "kept on " + op);
     assert.ok(!o.includes("rtt-mu-nostore") && !o.includes("rtt-mu-nobook-gate"), "no guard script or gate style on " + op);
     assert.ok(o.includes('class="rtt-post__cta"') && (o.match(/class="ke-gate__st[ "]/g) || []).length === 6, "post book box and gate stores kept on " + op);
+  }  // the redrawn panel on A&M pages: glance and contact replaced, wrapper and the rest kept, every contact row kept
+  { const glance = '<div class="rtt-route-facts rtt-mp-glance"><p class="rtt-route-facts__k">Test Railroad at a glance</p><dl><dt>Hours</dt><dd>Weekends</dd><dt>Admission</dt><dd>$10</dd><dt>Seasonal events</dt><dd>Santa Train (one hour, Santa aboard); Pumpkin Train (fall); Easter Train (spring)</dd><dt>Plan for</dt><dd>2 hours</dd><dt>Best ages</dt><dd>All ages</dd></dl><p class="rtt-mp-checked">Checked December 8, 2026.</p></div>';
+    const contact = '<div class="rtt-mp-contact" id="contact"><p class="rtt-mu-k">Contact and directions</p><ul class="rtt-mp-contact__list"><li><span>Address</span><a href="https://maps.example/x" target="_blank" rel="noopener">1 Main St, Town, ST 00000</a></li><li><span>Phone</span><a href="tel:+15550000000">(555) 000-0000</a></li><li><span>Also</span><a href="tel:+15551111111">(555) 111-1111</a></li><li><span>Website</span><a href="https://rail.example/" target="_blank" rel="noopener">rail.example</a></li></ul><div class="rtt-mp-acts"><a class="rtt-mp-act" href="https://rail.example/">Museum website</a></div>';
+    for (const close of ["</div>", ""]) {
+      const h = `<html><head></head><body><div class="rtt-post amx-page"><section><div class="rtt-mp-panel amx-glance">${glance}${contact}${close}<section id="people"><h2>People</h2></section></div></section></div></body></html>`;
+      const o = TR.trMuseumPanel2(h, "/museums/test-railroad", null);
+      assert.ok(o && o.includes('class="rtt-mp2"') && o.includes("Plan your visit to Test Railroad"), "panel redrawn: " + (close || "no closing div"));
+      assert.ok(o.includes('class="rtt-mp-panel amx-glance"') && o.includes('id="people"') && o.includes('id="contact"'), "wrapper, following section and #contact kept");
+      for (const x of ["tel:+15550000000", "tel:+15551111111", "rail.example", "Weekends", "Checked December 8, 2026."]) assert.ok(o.includes(x), "kept: " + x);
+      assert.ok(o.includes('<ul class="rtt-mp2__ev" role="list"><li><b>Santa Train</b><span>one hour, Santa aboard</span></li>'), "seasonal events as a list");
+      assert.ok(!o.includes("rtt-mp-glance") && !o.includes('class="rtt-mp-contact"'), "old blocks gone");
+      assert.equal(TR.trMuseumPanel2(o, "/museums/test-railroad", null), null, "runs once");
+    }
+    assert.equal(TR.trMuseumPanel2(`<div class="rtt-mp-panel">${glance}${contact}</div></div>`, "/museums/test-railroad", null), null, "only on A&M pages");
   }
+
   console.log("ok   museum pages: no Buy on Amazon / Get a Signed Copy in the footer, no Signed Copy in the header menu, no book box, no gate book preview or stores; other pages keep them"); }

@@ -1018,7 +1018,7 @@ function openTo(h){if(!h)return;var t=document.getElementById(h);var d=t&&(t.clo
 openTo(location.hash.slice(1));window.addEventListener("hashchange",function(){openTo(location.hash.slice(1))});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute("href").slice(1))},true);
 })();</script>`;
-function trUnEnt(x) { return String(x || "").replace(/&rsquo;|&#8217;/g, "’").replace(/&lsquo;/g, "‘").replace(/&ldquo;/g, "“").replace(/&rdquo;/g, "”").replace(/&nbsp;/g, " ").replace(/&middot;/g, "·").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&"); }
+function trUnEnt(x) { return String(x || "").replace(/&rsquo;|&#8217;/g, "’").replace(/&lsquo;/g, "‘").replace(/&ldquo;/g, "“").replace(/&rdquo;/g, "”").replace(/&nbsp;/g, " ").replace(/&middot;/g, "·").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&"); }
 // end of the element that opens at i (same tag, nesting counted); -1 if unbalanced
 function trElEnd(html, i) {
   const tag = (/^<([a-z0-9]+)/i.exec(html.slice(i)) || [])[1]; if (!tag) return -1;
@@ -1561,9 +1561,51 @@ function trMuseumNoStore(html) {
       .replace(/(<a\b[^>]*\bid="ke-gate-amz"[^>]*\bhref=")[^"]*"/, '$1#"').replace(/(<a\b[^>]*\bhref=")[^"]*("[^>]*\bid="ke-gate-amz")/, '$1#$2');
     out = out.slice(0, ts) + tp + out.slice(te);
   }
+  // structured data: no Amazon in any ld+json block (the post body's Book node and the site-wide graph alike)
+  out = trNoAmazonLd(out);
+  // the site-wide "We're sorry about the ads" house card (Remove ads for $1) stays off the upgraded museum pages
+  // (Matt, Dec 8): its header script exits before it reserves room under the top ad or loads the card's script, and
+  // the card itself is hidden should it arrive another way. Other pages keep it.
+  if (out.includes("amx-page")) {
+    out = out.replace('d.classList.add("rtt-ha-ftop");', "return;");
+    if (!out.includes('id="rtt-mu-nohouse"')) out = out.replace(/<\/head>/, () => '<style id="rtt-mu-nohouse">.rtt-house-ad{display:none!important}</style></head>');
+  }
+  // kids coloring card: no Rally book watercolor (Matt, Dec 8); the card's words take the full width
+  out = out.replace(/<div class="kz-rally">\s*<img\b[^>]*Rally_Takes_The_Train(?:_Page_\d+)?\.(?:png|jpe?g)[^>]*>/g, '<div class="kz-rally" style="grid-template-columns:minmax(0,1fr)">');
   if (out.includes('id="ke-gate-tpl"') && !out.includes('id="rtt-mu-nobook-gate"')) out = out.replace(/<\/head>/, () => TR_MU_GATE_CSS + "</head>");
   if (out.includes("</body>") && !out.includes('id="rtt-mu-nostore"')) out = out.replace(/<\/body>/, () => TR_MU_NOSTORE_JS + "</body>");
   return out;
+}
+// Dec 8 2026 (Matt): museum pages carry no Amazon in their structured data. Amazon urls leave every sameAs list,
+// nodes whose @id or url is an Amazon edition (and references to them) leave the graph, and an Amazon url field goes.
+// A block that does not parse, or has no Amazon in it, is left exactly as it was.
+const TR_AMZ = /(^|[\/.])amazon\.[a-z.]+\//i;
+function trNoAmazonLd(html) {
+  return html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (all, a, body, c) => {
+    if (!/amazon/i.test(body)) return all;
+    let j; try { j = JSON.parse(body); } catch (e) { return all; }
+    const gone = new Set();
+    const isAmzNode = (n) => n && typeof n === "object" && !Array.isArray(n) && ((typeof n["@id"] === "string" && /amazon/i.test(n["@id"])) || (typeof n.url === "string" && TR_AMZ.test(n.url) && /Book|Product|Offer/.test(String(n["@type"]))));
+    const collect = (v) => { if (Array.isArray(v)) v.forEach(collect); else if (v && typeof v === "object") { if (isAmzNode(v) && v["@id"]) gone.add(v["@id"]); Object.values(v).forEach(collect); } };
+    collect(j);
+    const clean = (v) => {
+      if (Array.isArray(v)) return v.filter((x) => !(typeof x === "string" && TR_AMZ.test(x)) && !isAmzNode(x) && !(x && typeof x === "object" && Object.keys(x).length === 1 && gone.has(x["@id"]))).map(clean);
+      if (v && typeof v === "object") {
+        const o = {};
+        for (const [k, x] of Object.entries(v)) {
+          if (typeof x === "string" && TR_AMZ.test(x)) continue;
+          if (x && typeof x === "object" && !Array.isArray(x) && (isAmzNode(x) || (Object.keys(x).length === 1 && gone.has(x["@id"])))) continue;
+          const y = clean(x);
+          if (Array.isArray(y) && !y.length && Array.isArray(x) && x.length) continue;
+          o[k] = y;
+        }
+        return o;
+      }
+      return v;
+    };
+    const out = JSON.stringify(clean(j));
+    return /amazon\.[a-z.]+\//i.test(out) ? all : a + out + c;
+  });
 }
 const TR_MU_GATE_CSS = `<style id="rtt-mu-nobook-gate">#ke-gate #ke-gate-book,#ke-gate #ke-gate-gift,#ke-gate #ke-gate-amz,#ke-gate #ke-gate-apple,#ke-gate #ke-gate-stores{display:none!important}</style>`;
 function trMuseumXmas(html, path, T) {
@@ -1758,6 +1800,152 @@ function trMpxBlock(html, start) {
   while ((m = re.exec(html))) { depth += m[0] === "</div>" ? -1 : 1; if (!depth) return [start, re.lastIndex]; }
   return null;
 }
+// Dec 8 2026 (Matt): the "at a glance" and contact panel on the A&M museum pages, redrawn in the page's own design
+// (square edges, ink rules, the red top rule, Archivo headings) and made more useful: the Christmas train button
+// first (from the ride data, so its name, dates and fare stay current), then Directions, Call and Website, the three
+// facts families decide on, the rest as ruled rows, seasonal events as a list and the contact details in an
+// <address>. Every fact and link comes from the panel the post already has; nothing is invented. Kids mode still
+// hides it (the wrapper keeps class rtt-mp-panel) and the #contact anchor stays.
+function trMp2Ride(path, T) {
+  if (!T || !T.uniq) return null;
+  const all = T.uniq.filter((t) => t.museum === path && t.page && t.status !== "cancelled" && t.status !== "postponed");
+  if (!all.length) return null;
+  const run = all.filter((t) => trDayState(t, trLocal(t.tz).day) !== "ended"), live = run.length ? run : all;
+  const nextOf = (t) => trNextRun(t, trLocal(t.tz).day) || "9999";
+  const open = live.filter((t) => trCmpState(t, trLocal(t.tz).day)[2] !== "sold");
+  const t = [...(open.length ? open : live)].sort((a, b) => nextOf(a) < nextOf(b) ? -1 : nextOf(a) > nextOf(b) ? 1 : 0)[0];
+  const d = trLocal(t.tz).day, s = trCmpState(t, d), ended = !run.length, fp = trFromPrice(t);
+  const sub = ended ? `Finished for ${TR_YEAR}, see 2027 news` : [trSpan(t), s[2] === "sold" ? "Sold out" : s[2] === "few" ? "Few seats left" : "", t.free ? "Free" : fp ? `from ${trMoney(fp)}` : ""].filter(Boolean).join(", ");
+  return { t, name: trShortName(t).replace(/\bMagical\s+/g, ""), sub, more: all.length > 1 };
+}
+function trMuseumPanel2(html, path, T) {
+  if (!html || !html.includes("amx-page") || html.includes('class="rtt-mp2"')) return null;
+  // the glance and contact blocks are replaced; the panel wrapper and anything else inside it stay where they are
+  const pi = html.search(/<div class="rtt-mp-panel[ "]/); if (pi < 0) return null;
+  const gi = html.indexOf('<div class="rtt-route-facts rtt-mp-glance">', pi); if (gi < 0) return null;
+  const gb = trMpxBlock(html, gi); if (!gb) return null;
+  // the contact card ends with its action buttons; some bodies close the card with </div>, some let </section> do it
+  const ci0 = html.indexOf('<div class="rtt-mp-contact"', gb[1]); if (ci0 < 0 || html.slice(gb[1], ci0).trim()) return null;
+  let cb0 = null; const ai = html.indexOf('<div class="rtt-mp-acts"', ci0), ab = ai >= 0 ? trMpxBlock(html, ai) : null;
+  if (ab && !/<(?:section|h2)\b/.test(html.slice(ci0, ab[1]))) { const m = /^\s*<\/div>/.exec(html.slice(ab[1])); cb0 = [ci0, ab[1] + (m ? m[0].length : 0)]; }
+  else { const b0 = trMpxBlock(html, ci0); if (b0 && !/<(?:section|h2)\b/.test(html.slice(ci0, b0[1]))) cb0 = b0; }
+  if (!cb0) return null;
+  const P = html.slice(gb[0], cb0[1]), E = trEsc;
+  const txt = (h) => String(h || "").replace(/<span class="rtt-sr">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const title = trUnEnt(txt((P.match(/<p class="rtt-route-facts__k">([\s\S]*?)<\/p>/) || [])[1]));
+  const dl = (P.match(/<dl>([\s\S]*?)<\/dl>/) || [])[1]; if (!dl || !title) return null;
+  const rows = [...dl.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map((m) => [trUnEnt(txt(m[1])), m[2].trim()]);
+  if (rows.length < 3) return null;
+  const checked = (P.match(/<p class="rtt-mp-checked">([\s\S]*?)<\/p>/) || [])[1] || "";
+  const C = html.slice(cb0[0], cb0[1]);
+  const items = {}, clist = [];
+  for (const m of C.matchAll(/<li><span>([\s\S]*?)<\/span>([\s\S]*?)<\/li>/g)) { const k = txt(m[1]); clist.push([k, m[2].trim()]); const a = (m[2].match(/<a\b[\s\S]*?<\/a>/) || [])[0]; if (a && !items[k.toLowerCase()]) items[k.toLowerCase()] = a; }
+  const socs = [...C.matchAll(/<a class="rtt-mp-soc rtt-mp-soc--(\w+)"([^>]*)>([\s\S]*?)<\/a>/g)];
+  const href = (a) => ((a || "").match(/href="([^"]*)"/) || [])[1] || "";
+  const name = title.replace(/ at a glance$/i, "");
+  const ext = (h) => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : "";
+  const sr = (h) => /^https?:/.test(h) ? '<span class="rtt-sr"> (opens in a new tab)</span>' : "";
+  const I = {
+    dir: '<path d="M12 21.5s6.8-5.9 6.8-11.6a6.8 6.8 0 1 0-13.6 0c0 5.7 6.8 11.6 6.8 11.6z"/><circle cx="12" cy="9.9" r="2.5"/>',
+    call: '<path d="M21 16.4v2.9a2 2 0 0 1-2.2 2A19.4 19.4 0 0 1 2.7 5.2 2 2 0 0 1 4.7 3h2.9a2 2 0 0 1 2 1.7l.6 2.9a2 2 0 0 1-.6 1.9l-1.3 1.3a15.6 15.6 0 0 0 5.8 5.8l1.3-1.3a2 2 0 0 1 1.9-.6l2.9.6a2 2 0 0 1 1.8 2z"/>',
+    web: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/>',
+    tree: '<path d="M12 2.5l5 6.5h-3l4.5 6h-3.5l3 4.5H6l3-4.5H5.5l4.5-6H7z"/><path d="M12 19.5v2"/>',
+  };
+  const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+  const R = trMp2Ride(path, T);
+  const xmas = R ? `<a class="rtt-mp2__x" href="${E(R.t.page)}" data-mx-go="museum_panel"><span class="rtt-mp2__xi">${ic("tree")}</span><span class="rtt-mp2__xt"><span class="rtt-mp2__xk">Christmas train</span><b>${E(R.name)}</b><span>${E(R.sub)}</span></span><span class="rtt-mp2__xa">See dates and fares</span></a>` : "";
+  const btn = (h, k, lab) => h ? `<a class="rtt-mp2__b" href="${E(h)}"${ext(h)}>${ic(k)}<span>${lab}</span>${sr(h)}</a>` : "";
+  const acts = [btn(href(items.address), "dir", "Directions"), btn(href(items.phone), "call", "Call"), btn(href(items.website), "web", "Website")].filter(Boolean);
+  const KEY = ["Admission", "Plan for", "Best ages"], byL = new Map(rows);
+  const key = KEY.filter((k) => byL.has(k));
+  const keyLab = { Admission: "Fares", "Plan for": "Time to allow", "Best ages": "Best ages" };
+  // seasonal events: "Name (detail), Name (detail)" becomes a list; anything else stays as written
+  const evList = (v) => {
+    // only when every item reads "Name (detail)" or the items are split by semicolons; commas inside names stay
+    const t = trUnEnt(txt(v));
+    let parts = /;/.test(t) ? t.split(/\s*;\s*/) : t.split(/\)\s*,\s*/).map((x, k, a) => (k < a.length - 1 ? x + ")" : x));
+    parts = parts.map((x) => x.trim()).filter(Boolean);
+    if (parts.length < 3 || (!/;/.test(t) && !parts.every((x) => /^[^(]+\(.+\)$/.test(x)))) return v;
+    return `<ul class="rtt-mp2__ev" role="list">${parts.map((p) => { const m = p.match(/^([^(]+?)\s*\((.+)\)$/); return m ? `<li><b>${E(m[1])}</b><span>${E(m[2])}</span></li>` : `<li><b>${E(p)}</b></li>`; }).join("")}</ul>`;
+  };
+  const rest = rows.filter(([l]) => !key.includes(l));
+  const glance = `<h2 class="rtt-mp2__h" id="rtt-mp2-h">Plan your visit to ${E(name)}</h2>`
+    + (xmas || acts.length ? `<div class="rtt-mp2__acts">${xmas}${acts.length ? `<div class="rtt-mp2__bs rtt-mp2__bs--${acts.length}">${acts.join("")}</div>` : ""}</div>` : "")
+    + (key.length ? `<dl class="rtt-mp2__key rtt-mp2__key--${key.length}">${key.map((k) => `<div><dt>${E(keyLab[k])}</dt><dd>${byL.get(k)}</dd></div>`).join("")}</dl>` : "")
+    + `<dl class="rtt-mp2__rows">${rest.map(([l, v]) => `<div${/^seasonal events$/i.test(l) ? ' class="rtt-mp2__wide"' : ""}><dt>${E(l)}</dt><dd>${/^seasonal events$/i.test(l) ? evList(v) : v}</dd></div>`).join("")}</dl>`;
+  const line = (k, a) => a ? `<div><dt>${k}</dt><dd>${a}</dd></div>` : "";
+  const contact = `<div class="rtt-mp2__c" id="contact"><h3 class="rtt-mp2__ch">Contact ${E(name)}</h3><address><dl class="rtt-mp2__cl">${clist.map(([k, v]) => line(E(k), v)).join("")}</dl></address>`
+    + (socs.length ? `<p class="rtt-mp2__sl">Follow on</p><ul class="rtt-mp2__so" role="list">${socs.map((m) => `<li><a class="rtt-mp2__s"${m[2]}>${m[3].replace(/<span class="rtt-mp-soc__t">([\s\S]*?)<\/span>/, "<span>$1</span>")}</a></li>`).join("")}</ul>` : "")
+    + `</div>`;
+  const stamp = checked ? `<p class="rtt-mp2__chk">${checked}</p>` : "";
+  const sec = `<div class="rtt-mp2"><section class="rtt-mp2__in" aria-labelledby="rtt-mp2-h"><div class="rtt-mp2__main">${glance}</div>${contact}${stamp}</section></div>`;
+  const out = html.slice(0, gb[0]) + sec + html.slice(cb0[1]);
+  return out.replace("</head>", () => TR_MP2_CSS + "</head>");
+}
+export { trMuseumPanel2 };
+const TR_MP2_CSS = `<style id="rtt-mp2-css">
+.rtt-mp2{--ink:#231c19;--red:#8c1005;--red2:#a8170b;--pine:#1f3326;--brass:#b8862a;--mute:#5f554f;--rule:#e2d9cc;--tint:#f8f4ee;margin:22px 0 26px;font-family:"Nunito",sans-serif;color:var(--ink)}
+.rtt-post .rtt-mp2{grid-column:1/-1;width:100%;container-type:inline-size}
+.rtt-mp2 *{box-sizing:border-box}
+.rtt-mp2__in{display:grid;gap:0 32px;border-top:6px solid var(--red);padding-top:16px}
+@container (min-width:820px){.rtt-mp2__in{grid-template-columns:minmax(0,1fr) 290px}.rtt-mp2__chk{grid-column:1/-1}}
+.rtt-post.rtt-post .rtt-mp2__h{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%;font-weight:800!important;font-size:clamp(28px,4.4vw,38px)!important;line-height:1.02!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 16px!important;padding:0!important;border:0!important}
+.rtt-mp2__acts{display:grid;gap:10px;margin:0 0 18px}
+.rtt-post a.rtt-mp2__x{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 14px;padding:14px 16px;background:var(--pine);color:#fff!important;text-decoration:none!important;border-radius:3px;border:2px solid var(--pine)}
+.rtt-post a.rtt-mp2__x:hover{background:#16261c}
+.rtt-post a.rtt-mp2__x:focus-visible,.rtt-post a.rtt-mp2__b:focus-visible,.rtt-post a.rtt-mp2__s:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.rtt-mp2__xi{grid-row:1/3;display:flex;width:44px;height:44px;align-items:center;justify-content:center;border:2px solid var(--brass);border-radius:3px;color:var(--brass)}
+.rtt-mp2__xi svg{width:24px;height:24px}
+.rtt-mp2__xt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.rtt-mp2__xk{font:800 13px/1.2 "Nunito",sans-serif;color:#e6cf9c}
+.rtt-mp2__xt b{font:800 22px/1.1 "Archivo",sans-serif;font-stretch:80%;margin:2px 0}
+.rtt-mp2__xt>span:last-child{font-size:14.5px;color:rgba(255,255,255,.86)}
+.rtt-mp2__xa{grid-column:2;justify-self:start;margin-top:8px;padding:9px 14px;min-height:42px;display:inline-flex;align-items:center;background:var(--red);border-radius:3px;font:800 15px/1.2 "Nunito",sans-serif;color:#fff}
+@container (min-width:560px){.rtt-post a.rtt-mp2__x{grid-template-columns:auto minmax(0,1fr) auto}.rtt-mp2__xa{grid-column:3;grid-row:1/3;margin:0;justify-self:end}}
+.rtt-mp2__bs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rtt-mp2__bs--2{grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-mp2__bs--1{grid-template-columns:1fr}
+.rtt-post a.rtt-mp2__b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 8px;border:2px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink)!important;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none!important}
+.rtt-post a.rtt-mp2__b:hover{background:var(--ink);color:#fff!important}
+.rtt-mp2__b svg{width:19px;height:19px;flex:none}
+.rtt-mp2__key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:0 0 6px!important;border:2px solid var(--ink)}
+.rtt-mp2__key>div{padding:12px 14px 14px;border-bottom:1px solid var(--rule)}
+@container (min-width:560px){.rtt-mp2__key>div{border-bottom:0}.rtt-mp2__key>div+div{border-left:1px solid var(--rule)}}
+.rtt-mp2__key>div:last-child{border-bottom:0}
+.rtt-mp2 dt{font:800 13.5px/1.3 "Nunito",sans-serif;color:var(--mute);margin:0}
+.rtt-mp2 dd{margin:0;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.rtt-mp2__key dd{margin-top:4px;font-size:16.5px;font-weight:700;line-height:1.4}
+.rtt-mp2__rows{margin:0!important}
+.rtt-mp2__rows>div{display:grid;gap:3px 18px;padding:12px 0;border-bottom:1px solid var(--rule)}
+@container (min-width:520px){.rtt-mp2__rows>div{grid-template-columns:150px minmax(0,1fr)}}
+.rtt-post.rtt-post ul.rtt-mp2__ev,.rtt-post.rtt-post ul.rtt-mp2__so{list-style:none!important;margin:2px 0 0!important;padding:0!important}
+.rtt-post.rtt-post .rtt-mp2__ev>li,.rtt-post.rtt-post .rtt-mp2__so>li{margin:0!important;padding:0!important}
+.rtt-post.rtt-post .rtt-mp2__ev>li::before,.rtt-post.rtt-post .rtt-mp2__so>li::before{content:none!important;display:none!important}
+.rtt-mp2__ev>li{padding:7px 0 7px 14px!important;border-left:3px solid var(--brass);margin-bottom:6px!important}
+.rtt-mp2__ev b{display:block;font-weight:800}
+.rtt-mp2__ev span{display:block;font-size:14.5px;color:var(--mute)}
+.rtt-mp2__c{margin-top:20px;padding:16px 18px 18px;border:2px solid var(--ink);background:var(--tint);align-self:start}
+@container (min-width:820px){.rtt-mp2__c{margin-top:0}}
+.rtt-post.rtt-post .rtt-mp2__ch{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:80%;font-weight:800!important;font-size:21px!important;line-height:1.15!important;margin:0 0 10px!important;text-transform:none!important;color:var(--ink)!important}
+.rtt-mp2 address{font-style:normal;margin:0}
+.rtt-mp2__cl>div{padding:8px 0;border-bottom:1px solid var(--rule)}
+.rtt-mp2__cl>div:last-child{border-bottom:0}
+.rtt-post .rtt-mp2__cl a{color:var(--red)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.rtt-mp2__sl{margin:12px 0 6px!important;font:800 13.5px/1.3 "Nunito",sans-serif;color:var(--mute)}
+.rtt-mp2__so{display:flex;flex-wrap:wrap;gap:8px}
+.rtt-post a.rtt-mp2__s{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink)!important;font:800 14px/1.2 "Nunito",sans-serif;text-decoration:none!important}
+.rtt-post a.rtt-mp2__s:hover{background:var(--ink);color:#fff!important}
+.rtt-mp2__s svg{width:16px;height:16px}
+.rtt-mp2__chk{margin:14px 0 0!important;font-size:13.5px!important;line-height:1.5!important;color:var(--mute)!important}
+@media (prefers-reduced-motion:reduce){.rtt-mp2 *{transition:none!important}}
+
+/* older panel styles on some pages (.amx-glance dl/dt/dd with !important) do not reach the new panel */
+.rtt-post.rtt-post.rtt-post .rtt-mp2.rtt-mp2 dl{display:block!important;grid-template-columns:none!important;gap:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+.rtt-post.rtt-post.rtt-post .rtt-mp2.rtt-mp2 dt{margin:0!important;padding:0!important;border:0!important;font:800 13.5px/1.3 "Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--mute)!important}
+.rtt-post.rtt-post.rtt-post .rtt-mp2.rtt-mp2 dd{margin:0!important;padding:0!important;border:0!important;font-size:15.5px!important;line-height:1.5!important;color:var(--ink)!important}
+.rtt-post.rtt-post.rtt-post .rtt-mp2.rtt-mp2 dl.rtt-mp2__key{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important;margin:0 0 6px!important;border:2px solid var(--ink)!important}
+.rtt-post.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__key dd{margin-top:4px!important;font-size:16.5px!important;font-weight:700!important;line-height:1.4!important}
+.rtt-post.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__xt b{color:#fff!important}
+</style>`;
 function trMuseumPanel(html, path) {
   if (!TR_MPX_ON.has(path) || !html || html.includes('class="rtt-mpx"')) return null;
   const i = html.indexOf('<div class="rtt-mp-panel">'); if (i < 0) return null;
@@ -6325,7 +6513,7 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } try { const b1 = out || html, p6 = trMuseumNoStore(b1); if (p6 !== b1) out = p6; } catch (e) { console.log("museum no store", e && e.message); } kind = out ? "museum" : ""; }
+      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel2(out || html, path, T) || trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } try { const b0 = out || html, p5 = trMuseumNoBook(b0); if (p5 !== b0) out = p5; } catch (e) { console.log("museum no book", e && e.message); } try { const b1 = out || html, p6 = trMuseumNoStore(b1); if (p6 !== b1) out = p6; } catch (e) { console.log("museum no store", e && e.message); } kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
@@ -6438,4 +6626,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
-export { trMuseumXmas, trMuseumNoBook, trMuseumNoStore, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };
+export { trMuseumXmas, trMuseumNoBook, trMuseumNoStore, trNoAmazonLd, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };
