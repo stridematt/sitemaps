@@ -51,8 +51,8 @@ ads" house ad, the book boarding pass popup (`data-no-rbo` on `<body>`), and 13 
 Voice and facts
 - No em or en dashes, no exclamation marks, never "magical". Applies to every visible word, the hook included.
   The one exception is the kids section ("Rally's Train Explorer": "Hi! I'm Rally the corgi", "All aboard!"): Matt
-  keeps its kids voice, exclamation marks included (Dec 8). Do not edit it, and read the audit's exclamation count as
-  coming from there.
+  keeps its kids voice, exclamation marks included (Dec 8). Do not edit it; the audit leaves it out of the voice
+  checks.
 - Facts only from the railroad's own site, FareHarbor listing or FAQ, read this season. Say when they were checked
   ("Facts from the railroad's FAQ and FareHarbor pages, checked December 8, 2026").
 - Upgrades are additive. Keep every bit of existing history, the kids section and Museum Verified. Never turn a
