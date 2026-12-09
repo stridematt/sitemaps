@@ -38,11 +38,11 @@ old = re.search(r"On December 8, 2026, 81 of the 83 remaining windows were open 
 assert old, "count line"
 n_open = sum(1 for r in up if not r[3]); n_sold = len(up) - n_open
 s = s.replace(old.group(0), f"On {CHECKED}, {n_open} of the {len(up)} remaining windows were open" + (f" and {n_sold} had sold out (struck through)." if n_sold else ".") + " Tap a time to book that window on FareHarbor.")
-css = ('a.gpx-t{display:inline-flex;align-items:center;min-height:30px;padding:4px 11px;cursor:pointer}'
-       'a.gpx-t--open:hover,a.gpx-t--open:focus-visible{background:#2f5a3e;border-color:#2f5a3e;color:#fff}'
-       'a.gpx-t--open:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}'
+css = ('.rtt-post.rtt-post.amx-page a.gpx-t{display:inline-flex;align-items:center;min-height:30px;padding:4px 11px;cursor:pointer}'
+       '.rtt-post.rtt-post.amx-page a.gpx-t--open:hover,.rtt-post.rtt-post.amx-page a.gpx-t--open:focus-visible{background:#2f5a3e;border-color:#2f5a3e;color:#fff}'
+       '.rtt-post.rtt-post.amx-page a.gpx-t--open:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}'
        # lead QA: the struck-through sold chip and the breadcrumb's current page reach 4.5 to 1 (axe), as on the other guides
-       '.gpx-board .gpx-t:not(.gpx-t--open){color:#5f554f;border-color:#b9aea4}'
+       '.rtt-post.rtt-post.amx-page .gpx-board .gpx-t:not(.gpx-t--open){color:#5f554f;border-color:#b9aea4}'
        '.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}')
 i = s.find(".gpx-t--open{"); j = s.find("}", i); assert i > 0
 s = s[:j + 1] + css + s[j + 1:]
