@@ -1,0 +1,15 @@
+{"_about": "Statewide towns going on the Virginia state flagship (Dec 8 2026). Same rules as the region ledgers.",
+ "stored": [
+  {"slug": "pictures-with-santa-at-the-fredericksburg-visitor-center-va", "status": "fix", "sessions": ["2026-12-13 10:00", "2026-12-19 10:00", "2026-12-20 10:00", "2026-12-21 10:00"], "fix": "set days, 10 am-2 pm, ticketed; not a Dec 4-21 run", "src": "https://fxbg.com/pictures-with-santa/"},
+  {"slug": "gingerbread-houses-make-your-own-ashland-va", "status": "fix", "start": "2026-12-10 16:30", "end": "17:30", "ages": "6 to 12", "src": "https://pamunkeylibrary.libcal.com/event/16532250"},
+  {"slug": "santa-visits-the-library-ashland-va", "status": "fix", "start": "2026-12-12 11:00", "end": "12:00", "src": "https://pamunkeylibrary.libcal.com/event/16250644"},
+  {"slug": "christmas-market-ashland-va", "status": "fix", "dates": "2026-12-11..2026-12-12", "price": "free", "note": "Saturday 11 am-5 pm", "src": "https://www.hanoverarts.net/events/christmas-market-dec-11"},
+  {"slug": "vre-santa-train-from-the-fredericksburg-station-va", "status": "confirmed", "start": "2026-12-12", "note": "SOLD OUT per VRE", "src": "https://www.vre.org/events/santa-trains/"},
+  {"slug": "breakfast-with-the-grinch-spotsylvania-courthouse-va", "status": "fix", "start": "2026-12-20 09:30", "end": "11:30", "price": "$10 per person", "note": "breakfast, crafts, a magic show and story time with the Grinch", "src": "https://www.spotsylvania.va.us/Calendar.aspx?EID=4241"},
+  {"slug": "santas-little-helpers-kids-day-camp-spotsylvania-courthouse-va", "status": "omit", "why": "no 2026 date on the resort's own event page"}
+ ],
+ "new": [
+  {"name": "Historic Fredericksburg Foundation 56th Annual Candlelight Tour", "sessions": ["2026-12-12 11:00", "2026-12-13 12:00"], "price": "$40; members $35; under 12 free", "venue": "check-in at Memorial Park, 1401 Kenmore Ave, Fredericksburg", "src": "https://hffi.org/events/candlelight-tour/"},
+  {"name": "Winter Wander at Boar's Head Resort (Charlottesville)", "dates": "2026-11-13..2027-01-02", "note": "select nights; adults $20-25 by night online, youth $15; same-day $30 and $20; closed on unlisted dates", "src": "https://boarsheadresort.ticketspice.com/winter-wander-2026-at-boars-head-resort"},
+  {"name": "Family Holiday Tour at Monticello", "dates": "2026-12-18..2026-12-27", "note": "Dec 18-23 and 26-27 at 4:45 and 5 pm", "src": "https://www.monticello.org/tours/family-holiday-evening-tour"}
+ ]}
