@@ -5,7 +5,7 @@
 - every event on the guide listed under the guide (page_listings), old member town listings are left as they are
 Nothing is deleted. Member-town 301s and city_path moves come later, after Matt's review."""
 import json, re, sys, html as H, importlib, datetime
-sys.path.insert(0, '/home/claude/va')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 RM = importlib.import_module(sys.argv[1]); R = RM.R; n0 = int(sys.argv[2]); OUT = sys.argv[3]
 plain = lambda s: H.unescape(re.sub(r'<[^>]+>', '', s))
 q = lambda s: 'NULL' if s is None or s == '' else "'" + str(s).replace("'", "''") + "'"

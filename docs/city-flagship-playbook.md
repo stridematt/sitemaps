@@ -760,6 +760,11 @@ So a city build never fights it:
 - **Ads**: no banners, house ad or live globe promo on the hub; Google's script loads only when a visitor uses a
   feature, and one in-feed unit (slot 8923300643) goes after the first group of results (`hubads.js`). Auto ads should
   be excluded for this URL in AdSense.
+- Since Dec 9 2026 the hub also has one in-feed ad on the first view, between the night scene and the search ticket
+  (Matt: "install this ad on the main christmas events page between the blue section and where they search"; the
+  same unit, `HUB_TOP_AD` in `hubads.js`). Google's script still does not download with the page: the ad is asked
+  for after the page has loaded, once the spot is within 600px of the screen. Its space (130px) is kept from the
+  first paint on a computer. Pass holders and the kids view never get it. GA4: `hub_top_ad`.
 - **Schema and AI**: Dataset node with every count, weekend ItemList, Organization `knowsAbout`, FAQ with "this
   weekend", "free" and "watch live" questions; `/christmas-events-for-kids.md` and a "Christmas network by the
   numbers" block in llms.txt (`hubnet.js`).

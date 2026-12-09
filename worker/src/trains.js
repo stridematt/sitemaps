@@ -5,6 +5,7 @@ import { XN_Z3 } from "./hubsearch.js";
 import { BK_TRACK } from "./bktrack.js";
 import { TR_NIGHT_CSS, TR_NIGHT_SCENE, TR_NIGHT_STILL, TR_NIGHT_STAMP, TR_NIGHT_ICONS, TR_NIGHT_JS } from "./trains-night.js";
 import { sharedRows } from "./dbcache.js";
+import { adSpot } from "./adspot.js";
 // Christmas trains (Dec 1 2026): one dataset for every Christmas train page on the site.
 //
 // Source of truth: tools/trains/trains.json (built from the 50 state guides by tools/trains/build_trains.py every 3 hours),
@@ -6388,7 +6389,10 @@ function trHubNight(html, T, c, nS, day) {
       <ul class="xn-stat" id="xn-stat" role="list"><li><b>${c.departures ? c.departuresLeft.toLocaleString("en-US") : c.trains}</b>${c.departures ? "departures left" : "Christmas trains"}</li><li><b>${c.trains}</b>trains</li><li><b>${nS}</b>states</li></ul>
     </div>
   </div>`;
-  let out = html.slice(0, crumb) + night + TR_TICKET_CSS + `<style id="rtt-tr-night-css">${TR_NIGHT_CSS}</style>` + ticket + html.slice(hero[1]);
+  // Dec 9 2026 (Matt, a screenshot of the ticket above the results: "put an ad between book christmas train instantly
+  // and the main box"): one in-feed ad between the search ticket and the list of trains (adspot.js)
+  const ad = adSpot({ id: "rtt-tr-ad", cls: "rtt-ad--trh", css: "margin:clamp(24px,3.4vw,40px) 0 0", event: "trains_top_ad" });
+  let out = html.slice(0, crumb) + night + TR_TICKET_CSS + `<style id="rtt-tr-night-css">${TR_NIGHT_CSS}</style>` + ticket + ad + html.slice(hero[1]);
   // the search script: a hook for the state menu (pick a whole state, or all of them)
   out = out.replace("$('xm-go').addEventListener('click', submit);", "window.rttTrainState = function (st) { if (!st) { state.stateFilter = null; state.origin = null; state.label = ''; input.value = ''; state.sort = 'soon'; sortSel.value = 'soon'; state.shown = 12; render(true); return; } if (G.s[st]) pick({ type: 'state', st: st, label: G.s[st] }); };\n  $('xm-go').addEventListener('click', submit);");
   const b = out.lastIndexOf("</body>");
