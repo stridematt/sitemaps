@@ -2483,6 +2483,20 @@ var MUSEUM_HERO = {
       { key: "kyrail-4", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/sFsyx0PYTSTKWnf92riw", alt: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum", cap: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum" },
     ],
   },
+  "/museums/lebanon-mason-monroe-railroad-ohio": {
+    variant: "band",
+    credit: { name: "LM&M Railroad", url: "https://lebanonrr.com/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): families boarding the North Pole Express at Lebanon Station at
+    // night, the old crossing tower and its tree strung with lights (from the railroad's own North Pole Express page)
+    photos: [
+      { key: "lmm-npe-station", w: 2048, h: 1252, src: "https://lebanonrr.com/wp-content/uploads/sites/6132/2022/12/download-1.jpg", alt: "Families boarding the red Lackawanna coaches at Lebanon Station on a North Pole Express night, the old crossing tower and the tree beside it strung with lights", cap: "Boarding the North Pole Express at Lebanon Station" },
+    ],
+    more: [
+      { key: "lmm-dusk-station", w: 1126, h: 750, src: "https://cdn.filestackcontent.com/tfWJRgbDTbux45p9tnHu", alt: "Coach 103 and the Lebanon Station depot at dusk in December, a wreath on the crossing tower and snow on the ground", cap: "Lebanon Station at dusk in December" },
+      { key: "lmm-901-fall", w: 2048, h: 1222, src: "https://cdn.filestackcontent.com/oEPrIHJSyauRcajrAOQw", alt: "Nickel Plate diesel 901 leading the LM&M train past a curving country road on a sunny fall day", cap: "GP30 901 on the line to Hageman Junction" },
+      { key: "lmm-deluxe", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/CEE52v30TKShyCfN0KGz", alt: "Riders in tall cushioned seats inside a vintage long distance coach, green fields in the windows", cap: "Inside a Deluxe coach" },
+    ],
+  },
   "/museums/minnesota-transportation-museum-st-paul": {
     variant: "band",
     credit: { name: "Minnesota Transportation Museum", url: "https://trainride.org/" },
