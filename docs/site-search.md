@@ -17,6 +17,10 @@ Squarespace's own header code injection still sends some older search events (`e
 
 ## 1. Site search (the header search)
 
+Since Dec 9 2026 the events hub (`/christmas-events-for-kids`) has the header search too (Matt: "the main navigation
+is wrong on the main christmas events page it should look like the christmas trains page where there is search and it
+is centered"). It had been left out because it has its own finder, which left it with the one-row header.
+
 **What a parent sees.** A search button in the header (desktop next to Login, phone beside the menu button). It opens
 a sheet: type a city, ZIP, event or kind ("santa austin", "polar express", "nutcracker near me"). Results come back
 grouped, partner experiences first:

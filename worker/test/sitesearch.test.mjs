@@ -55,7 +55,8 @@ assert.ok(ssInject(page("en-US"), "/christmas-events/austin-tx").includes('id="r
 assert.ok(!ssInject(page("de-DE"), "/weihnachten-mit-kindern/frankfurt").includes('id="rtt-ss0"'), "English pages only");
 assert.ok(!ssInject(page("en-US"), "/christmas-events/weihnachten-mit-kindern-deutschland").includes('id="rtt-ss0"'), "German guide, even before its lang tag is set");
 assert.ok(!ssInject(page("en-US"), "/weihnachten-mit-kindern/frankfurt").includes('id="rtt-ss0"'));
-assert.ok(!ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="rtt-ss0"'), "not on the hub, which has its own finder");
+// Dec 9 2026 (Matt): the events hub gets the header search too, so its header matches the trains hub's
+assert.ok(ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="rtt-ss0"') && /<html[^>]*class="[^"]*rtt-ss-on/.test(ssInject(page("en-US"), "/christmas-events-for-kids")), "on the events hub too");
 assert.ok(!ssInject(page("en-US"), "/checkout").includes('id="rtt-ss0"'));
 const once = ssInject(ssInject(page("en-US"), "/x"), "/x");
 assert.equal((once.match(/id="rtt-ss0"/g) || []).length, 1, "added once");
