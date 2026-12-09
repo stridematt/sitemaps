@@ -20,6 +20,7 @@ test("region guide footer: map, Viator, Virginia links, before the nearby cities
   assert.ok(!o.includes("raleigh-nc"), "only Virginia cities");
   assert.ok(!/[\u2013\u2014!]/.test(o.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, "")), "no dashes or exclamation marks");
   assert.ok(o.includes('id="hotels"'), "the hotels section is #hotels, the cards link to it");
+  assert.equal((o.match(/class="rtt-stay-go"/g) || []).length, 1, "one place-to-stay button on the page, copied into a card when it opens");
   assert.equal(W.regionFooterHtml(o, P, G), o, "added once");
   assert.equal(W.regionFooterHtml(page, "/virginia-events/richmond/best-christmas-activities", G), page, "only guides with a footer");
 });
