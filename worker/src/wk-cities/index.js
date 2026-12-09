@@ -122,6 +122,10 @@ import venturaCountyCa from "./ventura-county-ca.js";
 import eastBayCa from "./east-bay-ca.js";
 import triValleyCa from "./tri-valley-ca.js";
 import montereyBayCa from "./monterey-bay-ca.js";
+import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
+import salemMidValleyOr from "./salem-mid-valley-or.js";
+import eugeneSpringfieldOr from "./eugene-springfield-or.js";
+import oregonOr from "./oregon-or.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -237,6 +241,10 @@ export const WK_CITIES = [
   northCountySanDiegoCa,
   chulaVistaCa,
   venturaCountyCa,
+  beavertonHillsboroOr,
+  salemMidValleyOr,
+  eugeneSpringfieldOr,
+  oregonOr,
 ];
 // Dec 9 2026: Texas pass 1 region guides (docs/texas-regions.md), registered after every other city (a guide added mid-list
 // shifts other cities' wording). Pushed here, apart from the list, so other states' branches that add to the list merge cleanly.

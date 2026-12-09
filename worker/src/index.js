@@ -11045,7 +11045,7 @@ RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-
 Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
   "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
-var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california)-events\//;   // states whose guides took in their town pages (crumbTidy)
+var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|oregon)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
   if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
@@ -11204,6 +11204,21 @@ guardMerge("ca", {
 });
 Object.assign(VA_GUIDE_NAMES, {"/california-events/east-bay/best-christmas-activities": "Oakland, Berkeley and the East Bay", "/california-events/tri-valley/best-christmas-activities": "Walnut Creek, Concord and the Tri-Valley", "/california-events/monterey-bay/best-christmas-activities": "Monterey Bay and Santa Cruz", "/california-events/san-francisco/best-christmas-activities": "San Francisco", "/california-events/san-jose/best-christmas-activities": "San Jose", "/california-events/santa-rosa/best-christmas-activities": "Santa Rosa"});
 Object.assign(VA_GUIDE_NAMES, {"/california-events/orange-county/best-christmas-activities": "Orange County", "/california-events/long-beach/best-christmas-activities": "Long Beach and the South Bay", "/california-events/san-gabriel-valley/best-christmas-activities": "Pasadena and the San Gabriel Valley", "/california-events/inland-empire/best-christmas-activities": "Rancho Cucamonga and the Inland Empire", "/california-events/north-county-san-diego/best-christmas-activities": "North County San Diego", "/california-events/chula-vista/best-christmas-activities": "Chula Vista and East County", "/california-events/ventura-county/best-christmas-activities": "Ventura County and Santa Barbara", "/california-events/los-angeles/best-christmas-activities": "Los Angeles", "/california-events/riverside/best-christmas-activities": "Riverside"});
+/* Dec 9 2026 (Matt, state autopilot; docs/oregon-regions.md): every Oregon town page goes to a region guide, the Portland
+   city guide or the Oregon state guide, and /christmas-events/oregon to the state guide, each redirect waiting until its
+   guide is live (guardMerge). */
+guardMerge("or", {
+  "/oregon-events/beaverton-hillsboro/best-christmas-activities": ["beaverton", "hillsboro", "tigard", "forest-grove", "tualatin", "sherwood", "wilsonville"],
+  "/oregon-events/salem/best-christmas-activities": ["salem", "keizer", "silverton", "woodburn", "dallas", "mcminnville", "newberg", "albany", "corvallis", "philomath", "lebanon"],
+  "/oregon-events/eugene/best-christmas-activities": ["eugene", "springfield", "cottage-grove"],
+  "/oregon-events/portland/best-christmas-activities": ["gresham", "happy-valley", "milwaukie", "oregon-city", "sandy", "lake-oswego", "west-linn"],
+  "/oregon-events/best-christmas-activities": ["coos-bay", "florence", "medford", "bend", "redmond", "gold-hill"]
+}, "oregon", "/oregon-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, {"/oregon-events/best-christmas-activities": "Oregon",
+  "/oregon-events/beaverton-hillsboro/best-christmas-activities": "Beaverton and Hillsboro",
+  "/oregon-events/salem/best-christmas-activities": "Salem and the Mid-Valley",
+  "/oregon-events/eugene/best-christmas-activities": "Eugene and Springfield",
+  "/oregon-events/portland/best-christmas-activities": "Portland"});
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
