@@ -33,6 +33,7 @@ import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
+import { museumLean } from "./museum-lean.js";
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
@@ -4274,15 +4275,15 @@ function wkCrumbs(html) {
    Booking.com links in "Where to stay" into affiliate links; the map goes under the hotel cards for Saturday night. */
 function wkStay22(S) {
   if (!S || !S.lat || !S.lng) return "";
-  const K = JSON.stringify({ lat: String(S.lat), lng: String(S.lng), v: String(S.v || ""), c: String(S.c || "") }).replace(/</g, "\\u003c");
+  const K = JSON.stringify({ lat: String(S.lat), lng: String(S.lng), v: String(S.v || ""), c: String(S.c || ""), ...(S.vn ? { vn: String(S.vn) } : {}) }).replace(/</g, "\\u003c");
   return `<script id="rtt-wk-stay22">(function(w,d){if(w.Stay22&&w.Stay22.params)return;var K=${K};
 (function(s,t,a,y,e,f){s.Stay22=s.Stay22||{};s.Stay22.params={lmaID:'6b170dcaf342616f8850c21d'};e=t.createElement(a);f=t.getElementsByTagName(a)[0];e.async=1;e.src=y;f.parentNode.insertBefore(e,f)})(w,d,'script','https://lma.stay22.com/letmeallez.js');
 function map(){try{var sec=d.querySelector('.rtt-wk__stay');if(!sec||sec.querySelector('.rtt-s22'))return;
 var t=new Date();t.setHours(12,0,0,0);var day=t.getDay(),ci=new Date(t);if(day!==0){ci.setDate(t.getDate()+((6-day+7)%7))}var co=new Date(ci);co.setDate(ci.getDate()+1);
 var f=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)};
-var q=new URLSearchParams({aid:'rallytakesthetrain',lat:K.lat,lng:K.lng,venue:'Christmas in '+K.v,checkin:f(ci),checkout:f(co),adults:'2',campaign:K.c});
+var q=new URLSearchParams({aid:'rallytakesthetrain',lat:K.lat,lng:K.lng,venue:K.vn||('Christmas in '+K.v),checkin:f(ci),checkout:f(co),adults:'2',campaign:K.c});
 var box=d.createElement('div');box.className='rtt-s22';box.style.cssText='margin:20px 0 16px';var fr=d.createElement('iframe');fr.src='https://www.stay22.com/embed/gm?'+q.toString();
-fr.title='Map of hotels near Christmas events in '+K.v;fr.loading='lazy';fr.setAttribute('frameborder','0');fr.style.cssText='width:100%;height:440px;border:0;border-radius:12px';box.appendChild(fr);
+fr.title=K.vn?'Map of hotels near '+K.vn:'Map of hotels near Christmas events in '+K.v;fr.loading='lazy';fr.setAttribute('frameborder','0');fr.style.cssText='width:100%;height:440px;border:0;border-radius:12px';box.appendChild(fr);
 var ul=sec.querySelector('.rtt-wk__sts');if(ul&&ul.nextSibling)sec.insertBefore(box,ul.nextSibling);else sec.appendChild(box)}catch(e){}}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',map);else map()})(window,document);</script>`;
 }
@@ -9007,6 +9008,83 @@ ${dst ? `<p class="rtt-evw__go"><a href="${mdEsc(vbDestUrl(dst) + "?" + VIATOR_P
   return b > 0 ? out.slice(0, b) + '<script async src="https://www.viator.com/orion/partner/widget.js"></script>' + out.slice(b) : out;
 }
 export { evViatorWidget };
+/* Dec 8 2026 (Matt: "make sure that the pages have the coordinates on it then add our stay 22 hotel map and viator
+   dynamic widget ... then in the quick links section add a link to book a hotel nearby that links to this section at
+   the bottom before our internal links"): on the upgraded museum guides (amx-page), two sections close the guide,
+   just before "More family train guides": hotels near the museum with our Stay22 map (wkStay22, centered on the
+   museum's own coordinates from the page's structured data; all 106 upgraded pages carry them), then Viator's dynamic
+   widget for the nearest Viator destination (within 40 km, else the town's name). The quick nav gets "Book a hotel
+   nearby" (#hotels). Drawn in the page's design: red rule, Archivo headings. */
+function muGeoFromLd(html) {
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    const g = m[1].match(/"latitude"\s*:\s*"?(-?[\d.]+)"?\s*,\s*"longitude"\s*:\s*"?(-?[\d.]+)/);
+    if (g) { const lat = +g[1], lng = +g[2]; if (isFinite(lat) && isFinite(lng) && (lat || lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return { lat, lng }; }
+  }
+  return null;
+}
+function muViatorPick(dests, lat, lng) {
+  const k = (d) => { const p = Math.PI / 180, x = Math.sin((d.lat - lat) * p / 2), y = Math.sin((d.lng - lng) * p / 2); return 2 * 6371 * Math.asin(Math.sqrt(x * x + Math.cos(lat * p) * Math.cos(d.lat * p) * y * y)); };
+  const c = (dests || []).filter((d) => d && /^\d+$/.test(String(d.id)) && String(d.cc || "").toUpperCase() === "US" && d.type !== "REGION" && Number.isFinite(d.lat) && Number.isFinite(d.lng))
+    .map((d) => [k(d), d]).filter((x) => x[0] <= 160).sort((a, b) => a[0] - b[0]);
+  if (!c.length) return null;
+  const lim = Math.max(c[0][0] * 1.5, c[0][0] + 25);
+  return c.filter((x) => x[0] <= lim).sort((a, b) => ((b[1].cities || 0) - (a[1].cities || 0)) || (a[0] - b[0]))[0][1];
+}
+function muStayDo(html, path, dests, today) {
+  if (!html || !/^\/museums\/(?!train-museums-)[a-z0-9-]+$/.test(path || "") || !html.includes("amx-page") || html.includes('id="rtt-mu-stay"')) return html;
+  const at = muGeoFromLd(html); if (!at) return html;
+  const tx = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;|&#39;|&rsquo;/g, "'").replace(/\s+/g, " ").trim();
+  const crumb = (html.match(/<nav class="rtt-mp-crumb"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || "";
+  const name = tx((crumb.match(/<li aria-current="page">([\s\S]*?)<\/li>/) || [])[1]) || tx((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]);
+  const town = tx((crumb.match(/<a href="[^"]*#city-[^"]*">([\s\S]*?)<\/a>/) || [])[1]) || tx((html.match(/"addressLocality"\s*:\s*"([^"]+)"/) || [])[1]);
+  if (!name) return html;
+  const N = mdEsc(name), T = mdEsc(town || name);
+  // the nearest Viator city (never a whole state or region) within 160 km; when a few are about as near, the one
+  // that covers the most of our city guides (the bigger place). No city that near (6 of 106): no widget, since a
+  // search by the town's name can land in another country (Durango, Colorado gave Durango, Mexico)
+  let dst = null; try { dst = muViatorPick(dests, at.lat, at.lng); } catch (e) { dst = null; }
+  const term = dst ? String(dst.id) : "";
+  const stayLine = evPick(path, [
+    `Sleep close to ${N} and the ride home after the train is a few minutes, not a long drive with tired kids in the back seat.`,
+    `Turn the train ride into a weekend away. Book a room near ${N}, be at the depot early, and skip the drive home when the little ones are done.`,
+    `A night nearby makes ${N} easy with kids: no early alarm to beat traffic and no rush to leave when they want one more look at the engines.`,
+  ]);
+  const todoLine = evPick(path + "todo", [
+    `Make a day of it. These are the tours, tickets and activities families book most around ${mdEsc(dst ? dst.name : town || name)}, with prices and reviews from other travelers.`,
+    `Got time before or after the train? These are the most-booked family activities around ${mdEsc(dst ? dst.name : town || name)}, and many have free cancellation.`,
+  ]);
+  let from = today || new Date().toISOString().slice(0, 10);
+  const to = new Date(Date.parse(from + "T12:00:00Z") + 3 * 864e5).toISOString().slice(0, 10);
+  const sec = `<section class="rtt-wk__stay rtt-mus" id="hotels" aria-labelledby="rtt-mus-h"><h2 id="rtt-mus-h">Family hotels near ${N}</h2><p>${stayLine} The map shows hotels around ${N} with prices for the weekend; tap a price to see rooms that fit the whole family.</p><p class="rtt-mus__n" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>`
+    + (term ? `<section class="rtt-mus rtt-mus--do" id="things-to-do" aria-labelledby="rtt-musd-h"><h2 id="rtt-musd-h">More things to do around ${T}</h2><p>${todoLine}</p>
+<div data-vi-partner-id="P00336553" data-vi-widget-ref="${EV_VWIDGET_REF}" data-vi-search-term="${mdEsc(term)}" data-vi-currency="USD" data-vi-language="EN" data-vi-travel-date-from="${from}" data-vi-travel-date-to="${to}" data-vi-travellers-adults="2"></div>
+${dst ? `<p class="rtt-mus__go"><a href="${mdEsc(vbDestUrl(dst) + "?" + VIATOR_PID)}" target="_blank" rel="sponsored nofollow noopener" data-partner="viator" data-place="museum_todo_all">See more things to do in ${mdEsc(dst.name)} on Viator<span class="rtt-sr"> (opens in a new tab)</span></a></p>` : ""}
+<p class="rtt-mus__n" data-nosnippet>We earn a commission if you book through Viator, at no cost to you.</p></section>` : "");
+  let i = html.indexOf('<section class="rtt-xl'); if (i < 0) i = html.indexOf('<nav class="rtt-nx2'); if (i < 0) return html;
+  let out = html.slice(0, i) + `<div id="rtt-mu-stay">${sec}</div>` + html.slice(i);
+  out = out.replace(/(<ul class="rtt-qn__l"[^>]*>[\s\S]*?)(<\/ul>)/, (m, a, b) => a + `<li><a class="rtt-qn__a rtt-qn__a--stay" href="#hotels" data-qn="hotels">Book a hotel nearby</a></li>` + b);
+  out = out.replace("</head>", () => MU_STAY_CSS + "</head>");
+  const b = out.lastIndexOf("</body>");
+  if (b > 0) out = out.slice(0, b) + wkStay22({ lat: at.lat.toFixed(4), lng: at.lng.toFixed(4), v: town || name, vn: name, c: "museum-page-hotels" }) + (term ? '<script async src="https://www.viator.com/orion/partner/widget.js"></script>' : "") + out.slice(b);
+  return out;
+}
+const MU_STAY_CSS = `<style id="rtt-mus-css">
+html body .rtt-mus{--ink:#231c19;--red:#8c1005;--pine:#1f3326;--mute:#5f554f;--rule:#e2d9cc;margin:34px 0 0!important;padding:16px 0 0!important;background:none!important;border:0!important;border-top:6px solid var(--red)!important;border-radius:0!important;text-align:left;color:var(--ink);font-family:"Nunito",sans-serif}
+html body .rtt-mus--do{border-top:2px solid var(--ink)!important}
+html body .rtt-mus h2{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%!important;font-weight:800!important;font-size:clamp(26px,4.4vw,36px)!important;line-height:1.04!important;color:var(--ink)!important;margin:0 0 10px!important;text-transform:none!important;letter-spacing:-.005em!important}
+html body .rtt-mus--do h2{font-size:clamp(22px,3.6vw,28px)!important}
+html body .rtt-mus p{margin:0 0 8px!important;font-size:16px!important;line-height:1.55!important;color:var(--ink)!important}
+html body .rtt-mus .rtt-mus__n{font-size:13px!important;color:var(--mute)!important}
+html body .rtt-mus .rtt-s22{margin:16px 0 10px!important}
+html body .rtt-mus .rtt-s22 iframe{border-radius:0!important;border:1px solid var(--rule)!important}
+html body .rtt-mus__go{margin:14px 0 8px!important}
+html body .rtt-mus__go a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:3px;background:var(--pine);color:#fff!important;font:800 15.5px/1.2 "Nunito",sans-serif;text-decoration:none!important}
+html body .rtt-mus__go a:hover{background:#142219}
+html body .rtt-mus__go a:focus-visible{outline:3px solid #b8862a;outline-offset:3px}
+html body .rtt-mus [data-vi-widget-ref]{margin:14px 0 6px}
+</style>`;
+export { muStayDo, muGeoFromLd };
+
 function evAddRail(html) {
   if (!html || html.includes('id="rtt-rail-js"') || !html.includes('id="rvx"') || !/<html[^>]*\blang="en/i.test(html.slice(0, 3000))) return html;
   const e = html.lastIndexOf("</body>");
@@ -10716,7 +10794,8 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(siteDietOnly(html, p), p), p), p), p)));   // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
+  return bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p)));   // Dec 8 2026: museumLean (src/museum-lean.js) on the upgraded museum guides
+     // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
 // the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
 // same diet runs on them (Dec 4 2026: the house promos are off the train pages); nothing else changes on them
@@ -11692,6 +11771,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             // Dec 8 2026: the dynamic Viator widget under the map, on every English event page
             { const lp = normPath(new URL(req.url).pathname); try { out = evViatorWidget(out, MOVES.from.get(lp) || lp, hp, VIATOR_DEST_FILE.destinations, refToday()); } catch (e) { console.log("event widget", e && e.message); } }
             } catch (e) { console.log("event hotels", e && e.message); } }
+          // Dec 8 2026 (Matt): upgraded museum guides end with hotels near the museum (Stay22) and Viator things to do
+          if (out.includes("amx-page")) { try { out = muStayDo(out, normPath(new URL(req.url).pathname), VIATOR_DEST_FILE.destinations, refToday()); } catch (e) { console.log("museum stay", e && e.message); } }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
