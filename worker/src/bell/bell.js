@@ -36,23 +36,54 @@
     u8 = function (b) { for (var r = atob((b + "===".slice((b.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(r.length), i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; };
 
   // the browser's own question comes only from here, and this only runs from a press on "Turn on notifications"
-  function subscribe(source) {
+  // Turning notifications on, one step at a time (Dec 9, Matt: "on chrome when i clicked it i dont think it actually
+  // subscribed my browser ... make sure it connects to their browser"). Each step that can fail says which one it was
+  // (counted as live_push_invite_fail), the two network steps try twice, and the end is proof: one notification, sent now.
+  function stepErr(step, e) { var x = e instanceof Error ? e : new Error(String(e)); if (!x.step) x.step = step; return x; }
+  function later(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function post(path, body) { return fetch(PUSH + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+  function allow() {
     return new Promise(function (ok, no) {
-      try { var r = Notification.requestPermission(ok); r && r.then && r.then(ok, no); } catch (e) { no(e); }
-    }).then(function (perm) {
+      var n = 0, iv = 0, end = function (v) { clearInterval(iv); ok(v); };
+      try { var r = Notification.requestPermission(end); if (r && r.then) r.then(end, no); } catch (e) { return no(e); }
+      // Chrome can hide the question behind an icon in the address bar and never answer here: watch for the answer itself
+      iv = setInterval(function () { if (Notification.permission === "granted") end("granted"); else if (++n > 400) clearInterval(iv); }, 700);
+    });
+  }
+  function worker() {
+    return navigator.serviceWorker.register("/rtl-sw.js").then(function () {
+      return Promise.race([navigator.serviceWorker.ready, later(1e4).then(function () { throw new Error("timeout"); })]);
+    });
+  }
+  function pushSub(reg, again) {
+    return fetch(PUSH + "/key").then(function (r) { return r.json(); }).then(function (k) {
+      return reg.pushManager.subscribe({ userVisibleOnly: !0, applicationServerKey: u8(k.key) });
+    }).catch(function (e) {
+      if (again || (e && e.name === "NotAllowedError")) throw e;
+      // a subscription left over from another key, or the browser's push service not answering: clear it and try once more
+      return reg.pushManager.getSubscription().then(function (x) { return x && x.unsubscribe(); }).catch(function () {}).then(function () { return later(900); }).then(function () { return pushSub(reg, 1); });
+    });
+  }
+  function save(sub, again) {
+    return post("/sub", { endpoint: sub.endpoint, tzo: new Date().getTimezoneOffset(), lang: (H.lang || "en").slice(0, 2) }).then(function (r) {
+      if (!r.ok) throw new Error("status " + r.status);
+      return sub;
+    }).catch(function (e) { if (again) throw e; return later(900).then(function () { return save(sub, 1); }); });
+  }
+  function subscribe(source) {
+    return allow().then(function (perm) {
       ev("live_push_invite_answer", { answer: perm, source: source });
-      if (perm !== "granted") throw new Error(perm);
-      return navigator.serviceWorker.register("/rtl-sw.js");
-    }).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
-      return fetch(PUSH + "/key").then(function (r) { return r.json(); }).then(function (k) {
-        return reg.pushManager.subscribe({ userVisibleOnly: !0, applicationServerKey: u8(k.key) });
-      });
+      if (perm !== "granted") throw stepErr("permission", perm);
+      return worker().catch(function (e) { throw stepErr("worker", e); });
+    }).then(function (reg) {
+      return pushSub(reg).catch(function (e) { throw stepErr("push", e); });
     }).then(function (sub) {
-      return fetch(PUSH + "/sub", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint, tzo: new Date().getTimezoneOffset(), lang: (H.lang || "en").slice(0, 2) }) });
-    }).then(function (r) {
-      if (!r.ok) throw new Error("save");
+      return save(sub).catch(function (e) { throw stepErr("save", e); });
+    }).then(function (sub) {
       set("rg-push", "1");
       ev("live_push_invite_on", { source: source }); ev("live_notifications_on", { source: source });
+      // the proof: rally-push sends one notification to this subscription, now
+      post("/test", { endpoint: sub.endpoint }).then(function (r) { return r.json(); }).then(function (x) { ev("live_push_invite_test", { status: x && x.status }); }).catch(function () {});
     });
   }
 
@@ -110,6 +141,25 @@
     + ".rtn .rtn-n{min-height:44px;padding:0 10px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:700;font-size:13.5px;text-align:left;text-decoration:underline}"
     + "a.rtn-c,a.rtn-w{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff!important;font-weight:800;font-size:13.5px;text-decoration:none!important}"
     + ".rtb.ring .rtb-b svg{animation:rtb-ring 1.1s ease-in-out 2!important}"
+    // A computer (Dec 9, Matt: "make it more obvious on desktop. maybe put it in the header"): the bell is a labelled
+    // button in the site header, beside the Christmas Live button, with a gold glow until it has been pressed. The card
+    // drops down from it. Where the header has no room for the words it is the round bell alone; with no header button
+    // to sit beside, it is the floating bell.
+    + ".rtb-l{display:none}"
+    + ".rtb.hd{left:auto;bottom:auto;width:auto;height:40px;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s}"
+    + ".rtb.hd .rtb-b{width:auto;height:40px;gap:7px;padding:0 15px 0 9px;border-radius:999px;color:#fff;font:800 13.5px/1 Nunito,system-ui,-apple-system,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(11,21,48,.28)}"
+    + ".rtb.hd .rtb-b svg{flex:none;width:26px;height:30px;margin-top:-5px;color:" + GOLD + "}"
+    + ".rtb.hd .rtb-l{display:inline}"
+    + ".rtb.hd.ic .rtb-b{width:40px;padding:0}.rtb.hd.ic .rtb-l{display:none}"
+    + ".rtb.hd .rtb-b:before{display:none}"
+    + "@keyframes rtb-glow{0%{box-shadow:0 0 0 0 rgba(242,193,78,.75),0 4px 14px rgba(11,21,48,.28)}70%,100%{box-shadow:0 0 0 11px rgba(242,193,78,0),0 4px 14px rgba(11,21,48,.28)}}"
+    + ".rtb.hd.in:not(.seen) .rtb-b{animation:rtb-glow 2.2s ease-out 1.2s infinite}"
+    + ".rtb.hd.in:not(.seen) .rtb-b svg{animation:rtb-shake 5s ease-in-out 1s infinite}"
+    + ".rtb.hd .rtb-tip{left:auto;right:0;top:calc(100% + 10px);transform:translateY(-6px)}"
+    + ".rtb.hd.tip .rtb-tip,.rtb.hd .rtb-b:focus-visible+.rtb-tip,.rtb.hd.ic .rtb-b:hover+.rtb-tip{opacity:1;transform:none}"
+    + ".rtb.hd:not(.ic):not(.tip) .rtb-b:hover+.rtb-tip{opacity:0}"
+    + ".rtb.hd .rtn{left:auto;right:0;bottom:auto;top:calc(100% + 12px);transform:translateY(-12px)}"
+    + ".rtb.hd.open .rtn{transform:none}"
     + ".rtn .rtn-y,.rtn a.rtn-g{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;text-decoration:none!important;border-radius:999px;background:linear-gradient(180deg,#ffd978," + GOLD + ");color:" + NAVY + "!important;font-weight:900;font-size:15px;box-shadow:0 6px 16px rgba(242,193,78,.28)}"
     + ".rtn-y:disabled{opacity:.6;cursor:default}"
     + ".rtn-x{position:absolute;top:2px;right:2px;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:22px;line-height:44px}"
@@ -128,21 +178,22 @@
     + ".rtb-b:before{content:'';position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:50%;border:2px solid " + GOLD + ";opacity:0;pointer-events:none}"
     + ".rtb.in:not(.seen) .rtb-b:before{animation:rtb-pulse 1.9s ease-out 1s infinite}"
     + ".rtb.in:not(.seen) .rtb-b svg{animation:rtb-shake 3.4s ease-in-out 1s infinite}}"
-    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.ring .rtb-b svg,.rtb.in .rtb-b:before,.rtn-e i{animation:none!important}}"
+    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.ring .rtb-b svg,.rtb.in .rtb-b:before,.rtb.hd.in .rtb-b,.rtn-e i{animation:none!important}}"
     // out of the way of the Christmas Live pop-up and the open phone menu; never on the kids view or on paper
     + "html:has(.rtl.in) .rtb,body.header--menu-open .rtb{opacity:0!important;pointer-events:none!important}"
     + "html.rtt-kids-mode .rtb{display:none!important}@media print{.rtb{display:none}}";
 
   var wrap = D.createElement("div");
   wrap.className = "rtb";
-  wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card">' + ICON + '</button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
-  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0, live = null, asked = 0,
+  wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card">' + ICON + '<span class="rtb-l">Get notifications</span></button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
+  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0, live = null, asked = 0, waiting = 0, head = !1,
     GO = LIVE + "?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live";
 
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
     if (gone || D.hidden) return;
     if (done() && !isOpen && !trainGo) return leave();   // turned on from the Christmas Live page's own button
+    if (inHeader()) return;
     try {
       wrap.style.pointerEvents = "none";
       for (var hh = W.innerHeight, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = base, k = 0; k < 4; k++) {
@@ -164,6 +215,22 @@
     wrap.style.pointerEvents = "";
   }
 
+  // A computer: sit in the site header, just left of its Christmas Live button (.rtt-hn-live, src/headnav.js), in the room
+  // between that and the search box. Placed over the header, not in it, so nothing in the header moves.
+  function inHeader() {
+    var was = head, at = W.innerWidth >= 800 && D.querySelector(".header-display-desktop .rtt-hn-live"), r = at && at.getBoundingClientRect();
+    head = !!(r && r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom < 300);
+    if (head) {
+      var sb = D.querySelector(".header-display-desktop .rtt-ss-btn"), sr = sb && sb.getBoundingClientRect(), tl = D.querySelector(".header-display-desktop .header-title"), tr = tl && tl.getBoundingClientRect(),
+        from = Math.max(sr && sr.width ? sr.right : 0, tr && tr.width ? tr.right : 0) + 16;
+      wrap.classList.add("hd"); wrap.classList.remove("ic");
+      if (r.left - 12 - wrap.offsetWidth < from) wrap.classList.add("ic");
+      if (r.left - 12 - wrap.offsetWidth < from) head = !1;
+      else { wrap.style.left = Math.round(r.left - 12 - wrap.offsetWidth) + "px"; wrap.style.top = Math.round(r.top + (r.height - wrap.offsetHeight) / 2) + "px"; wrap.style.bottom = "auto"; }
+    }
+    if (!head && (was || wrap.classList.contains("hd"))) { wrap.classList.remove("hd", "ic"); wrap.style.left = wrap.style.top = wrap.style.bottom = ""; }
+    return head;
+  }
   function state() { return !canPush ? "nopush" : Notification.permission === "denied" ? "blocked" : "ask"; }
   function say(msg) { var t = card.querySelector(".rtn-t"); if (t) t.textContent = msg; }
   // where the browser is blocking notifications: how to allow them again, in that browser's own words
@@ -268,36 +335,43 @@
   // while the card says "blocked": the moment the visitor allows notifications in the browser, carry on without another press
   function watch() {
     clearInterval(wt);
-    if (state() !== "blocked") return;
+    if (state() !== "blocked" && !waiting) return;
     wt = setInterval(function () {
       if (!isOpen || gone) return clearInterval(wt);
-      if (Notification.permission === "denied") return;
-      clearInterval(wt);
-      if (card.getAttribute("data-state") === "calendar") return;
-      fill();
-      if (Notification.permission === "granted") turnOn(card.querySelector(".rtn-y"));
+      var p = Notification.permission, st8 = card.getAttribute("data-state");
+      if (p === "granted") { clearInterval(wt); waiting = 0; if (st8 === "calendar" || st8 === "trains") return; fill(); return turnOn(card.querySelector(".rtn-y")); }
+      if (p === "default" && st8 === "blocked") { fill(); waiting = 1; }   // unblocked back to "ask": the plain question, and keep watching
     }, 1500);
   }
   function turnOn(y) {
     if (!y || y.disabled) return;
-    var source = how === "auto" ? "site_invite" : "site_bell";
+    var source = how === "auto" ? "site_invite" : "site_bell", t0 = Date.now();
     if (Notification.permission === "denied") {   // still blocked: the browser would not ask
       ev("live_push_invite_click", { source: source, answer: "still_blocked" });
       say("Notifications are still blocked. To allow them, " + unblock() + ". Then press Turn on notifications again.");
       return;
     }
     y.disabled = !0; ev("live_push_invite_click", { source: source });
-    say("Press Allow when your browser asks. If nothing appears, look for a bell icon in the address bar and choose Allow.");
+    say("Press Allow when your browser asks. If nothing appears, look for a bell icon at the end of the address bar, click it and choose Allow.");
     subscribe(source).then(function () {
-      say("Notifications are on. See you at 6:00 pm for today's new videos.");
+      say("Notifications are on, and we just sent one to this browser so you can see it. If it does not show, check that your browser may show notifications in your device's settings. The next one comes at 6:00 pm.");
       var b = card.querySelector(".rtn-b"), onLive = !location.pathname.indexOf(LIVE);
       if (b) b.innerHTML = onLive ? "" : '<a class="rtn-w rtn-g" href="' + GO + '">Watch Christmas Live now</a>';
-      setTimeout(leave, onLive ? 4500 : 9e3);
-    }, function () {
-      var perm = "default"; try { perm = Notification.permission; } catch (x) {}
+      setTimeout(leave, onLive ? 8e3 : 12e3);
+    }, function (e) {
+      var perm = "default", step = e && e.step || "", name = e && e.name || ""; try { perm = Notification.permission; } catch (x) {}
+      ev("live_push_invite_fail", { source: source, step: step, error: (name + " " + (e && e.message || "")).slice(0, 80), permission: perm });
       if (perm === "denied") { fill(); watch(); return; }
       y.disabled = !1;
-      say(perm === "granted" ? "That did not save. Please press Turn on notifications again." : "Your browser has not allowed notifications yet. If it did not ask, look for a bell icon in the address bar and choose Allow, or press Turn on notifications again.");
+      if (step === "permission") {
+        // no answer from the browser. Within a second or two it was the browser, not the visitor: Chrome hid the question.
+        say((Date.now() - t0 < 1500 ? "Your browser hid the question." : "Your browser has not allowed notifications yet.") + " Look for a bell icon at the end of the address bar, click it and choose Allow. This card carries on by itself when you do. Or press Turn on notifications again.");
+        waiting = 1; watch();
+      } else if (step === "push") {
+        say(name === "NotAllowedError" ? "This window cannot take notifications (a private window cannot). Open the site in a normal window and press the bell there." : "Your browser could not reach its notification service. Check your connection and press Turn on notifications again.");
+      } else {
+        say("We could not finish turning notifications on. Please press Turn on notifications again.");
+      }
     });
   }
   function open(by) {
@@ -316,7 +390,7 @@
     }
     how = by; fill();
     // never taller than the room above whatever is pinned to the bottom of the screen
-    try { var wr = wrap.getBoundingClientRect(); card.style.maxHeight = Math.max(240, (W.innerWidth < 760 ? wr.bottom : wr.top - 10) - 12) + "px"; } catch (e) {}
+    try { var wr = wrap.getBoundingClientRect(); card.style.maxHeight = Math.max(240, (head ? W.innerHeight - wr.bottom - 12 : W.innerWidth < 760 ? wr.bottom : wr.top - 10) - 12) + "px"; } catch (e) {}
     loadLive();
     isOpen = !0; wrap.classList.remove("tip"); wrap.classList.add("seen");
     watch();
@@ -375,11 +449,12 @@
     var looks = 0;
     (function look() { if (gone) return; lift(); tick = setTimeout(look, ++looks < 30 ? 1e3 : 3e3); })();
     W.addEventListener("resize", lift);
+    var sc = 0; W.addEventListener("scroll", function () { if (head && !sc) sc = requestAnimationFrame(function () { sc = 0; inHeader(); }); }, { passive: !0 });
     var pv = 1;
     try {
       pv = (+sessionStorage.getItem("rtl-bell-pv") || 0) + 1; sessionStorage.setItem("rtl-bell-pv", String(pv));
       // say what the bell is once per visit, for phones where there is nothing to hover
-      if (pv === 1) { setTimeout(function () { if (!isOpen && !gone) wrap.classList.add("tip"); }, 900); setTimeout(function () { wrap.classList.remove("tip"); }, 7e3); }
+      if (pv === 1) { setTimeout(function () { if (!isOpen && !gone && !(head && !wrap.classList.contains("ic"))) wrap.classList.add("tip"); }, 900); setTimeout(function () { wrap.classList.remove("tip"); }, 7e3); }
     } catch (e) {}
 
     // the invite: the card opens by itself at most twice, three days apart, once the visitor has settled in.

@@ -93,6 +93,27 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
     closed. "Not now" only closes this card. It is not a "No thanks".
   - GA4: `live_bell_trains_view` and `live_bell_trains_click` (`trains`: the number shown), `live_bell_trains_close`
     (`method`: `x`, `not_now`, `esc`, `swipe`, `bell`).
+- **In the header on a computer** (Matt, Dec 9: "make it more obvious on desktop. maybe put it in the header").
+  At 800px and wider the bell is a labelled button, "Get notifications", in the site header just left of the
+  Christmas Live button, with a gold glow and a ringing bell until it has been pressed. The card drops down from it.
+  It is laid over the header, not put into it, so nothing in the header moves when it arrives (`inHeader` in
+  `bell.js` reads the place of `.rtt-hn-live` from `src/headnav.js`, and follows it as the header shrinks on scroll).
+  Where there is no room for the words between the search box and Christmas Live it is the round bell alone, and
+  with no room for that, or no header button to sit beside, it is the floating bell as before.
+- **Turning notifications on, step by step, with proof** (Matt, Dec 9: "on chrome when i clicked it i dont think it
+  actually subscribed my browser ... make sure it connects to their browser"). The steps are: the browser's
+  permission, the service worker, the browser's push subscription, saving it with `rally-push`.
+  - Chrome can hide the permission question behind an icon in the address bar and never answer. The card watches the
+    permission itself, so allowing it from that icon carries on without another press, and an answer of nothing
+    within a second and a half is reported as "Your browser hid the question" with where to click.
+  - The push subscription and the save each try twice (a subscription left over from another key is cleared first).
+  - The end is proof: `rally-push` `/test` sends one notification to that subscription straight away, and the card
+    says so, with what to check if it does not show (the device's own notification settings for the browser).
+  - Every failure is counted: `live_push_invite_fail` with `step` (`permission`, `worker`, `push`, `save`), `error`
+    and `permission`. `live_push_invite_test` carries the push service's answer (`status`).
+  - Run for real on the live site on Dec 9 in Matt's Chrome (permission already allowed): `/key` 200, `/sub` 200,
+    `/test` 200, and the notification "New Christmas videos from Richmond, Gallatin and Sacramento" was on screen a
+    second later. Not run for real: the permission question itself, which a browser only asks once.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
@@ -109,7 +130,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
 
 | | Before | Now |
 |---|---|---|
-| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 23 KB, 7.4 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 27 KB, 8.5 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
 | On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
 | `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
 
