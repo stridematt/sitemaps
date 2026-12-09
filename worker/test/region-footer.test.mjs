@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as W from "../src/index.js";
+import { rfLinksHtml, rfLiveCities } from "../src/region-footer.js";
+import { WK_CITIES } from "../src/wk-cities/index.js";
+
+// Dec 9 2026 (Matt): the region guide ends with hotels, things to book and the rest of Virginia, before the nearby cities
+const P = "/virginia-events/roanoke-blue-ridge/best-christmas-activities";
+const G = { list: [{ hub: "warrenton-va", city: "Warrenton", n: 6 }, { hub: "roanoke-va", city: "Roanoke", n: 4 }, { hub: "raleigh-nc", city: "Raleigh", n: 9 }] };
+const page = '<!doctype html><html lang="en-US"><head></head><body><article><p>guide</p><nav class="rtt-nb"><a href="/x">x</a></nav></article></body></html>';
+
+test("region guide footer: map, Viator, Virginia links, before the nearby cities", () => {
+  const o = W.regionFooterHtml(page, P, G);
+  const i = o.indexOf('id="rtt-rf"'), n = o.indexOf('<nav class="rtt-nb"');
+  assert.ok(i > 0 && i < n, "before the nearby cities strip");
+  assert.ok(o.includes('class="rtt-rf__box rtt-wk__stay"') && o.includes('id="rtt-wk-stay22"'), "Stay22 map");
+  assert.ok(o.includes('data-vi-search-term="Roanoke, Virginia"'), "Viator widget");
+  for (const h of ["/blog/christmas-train-ride-virginia", "/museums/train-museums-virginia", "/museums/virginia-museum-of-transportation-roanoke", "/christmas-events/virginia"]) assert.ok(o.includes(`href="${h}"`), h);
+  assert.ok(o.indexOf("city=roanoke-va") < o.indexOf("city=warrenton-va"), "the page's own city first");
+  assert.ok(!o.includes("raleigh-nc"), "only Virginia cities");
+  assert.ok(!/[\u2013\u2014!]/.test(o.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, "")), "no dashes or exclamation marks");
+  assert.ok(o.includes('id="hotels"'), "the hotels section is #hotels, the cards link to it");
+  assert.equal((o.match(/class="rtt-stay-go"/g) || []).length, 1, "one place-to-stay button on the page, copied into a card when it opens");
+  assert.equal(W.regionFooterHtml(o, P, G), o, "added once");
+  assert.equal(W.regionFooterHtml(page, "/virginia-events/richmond/best-christmas-activities", G), page, "only guides with a footer");
+});
+
+test("the weekend page's links skip the weekend page itself", () => {
+  const C = WK_CITIES.find((c) => c.footer);
+  const h = rfLinksHtml(C.footer, rfLiveCities(G, C.footer.state, C.hub), P + "/this-weekend");
+  assert.ok(!h.includes(`href="${P}/this-weekend"`) && h.includes("/blog/christmas-train-ride-virginia"));
+});
