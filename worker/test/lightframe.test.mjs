@@ -456,6 +456,15 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.ok(o.includes('{"@type":"Museum","name":"A"}') && o.includes("{bad amazon.com/x"), "blocks without Amazon, or that do not parse, are left as they were");
     assert.equal(TR.trNoAmazonLd(o), o, "runs once");
   }
+  // kids coloring card: the Rally book watercolor goes, a railroad photo stays
+  { const book = '<div class="kz-rally"><img src="https://res.cloudinary.com/x/v1/Rally_Takes_The_Train_Page_10.png" alt="Watercolor" width="300" height="300"><div><h2>Color the trains</h2></div></div>';
+    const rail = '<div class="kz-rally"><img src="https://cdn.example.com/caboose.jpg" alt="A red caboose"><div><h2>Color the trains</h2></div></div>';
+    const o = TR.trMuseumNoStore(`<html><head></head><body>${book}${rail}</body></html>`);
+    assert.ok(!/Rally_Takes_The_Train/.test(o), "book watercolor gone");
+    assert.ok(o.includes('<div class="kz-rally" style="grid-template-columns:minmax(0,1fr)"><div><h2>Color the trains</h2>'), "card keeps its words, full width");
+    assert.ok(o.includes("caboose.jpg"), "railroad photo kept");
+    assert.equal(TR.trMuseumNoStore(o), o, "runs once");
+  }
   // the guard script removes a Signed Copy item that a menu swap adds after load
   { const o = await serve("/museums/arkansas-and-missouri-railroad-springdale");
     const w = new JSDOM(o, { runScripts: "dangerously" }).window;

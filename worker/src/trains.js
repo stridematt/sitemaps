@@ -1563,6 +1563,8 @@ function trMuseumNoStore(html) {
   }
   // structured data: no Amazon in any ld+json block (the post body's Book node and the site-wide graph alike)
   out = trNoAmazonLd(out);
+  // kids coloring card: no Rally book watercolor (Matt, Dec 8); the card's words take the full width
+  out = out.replace(/<div class="kz-rally">\s*<img\b[^>]*Rally_Takes_The_Train(?:_Page_\d+)?\.(?:png|jpe?g)[^>]*>/g, '<div class="kz-rally" style="grid-template-columns:minmax(0,1fr)">');
   if (out.includes('id="ke-gate-tpl"') && !out.includes('id="rtt-mu-nobook-gate"')) out = out.replace(/<\/head>/, () => TR_MU_GATE_CSS + "</head>");
   if (out.includes("</body>") && !out.includes('id="rtt-mu-nostore"')) out = out.replace(/<\/body>/, () => TR_MU_NOSTORE_JS + "</body>");
   return out;
