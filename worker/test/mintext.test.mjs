@@ -13,6 +13,8 @@ assert.ok(/body \.rtt-post__meta[^{]*\{font-size:12px!important\}/.test(out), "1
 assert.equal(minText(out), out, "adds it once");
 // Dec 9 2026: the labels the page's own styles shrink with !important get a selector one class stronger
 for (const s of ["aside.rtt-ad.rtt-ad p.rtt-bk__d.rtt-bk__d", "aside.rtt-ad.rtt-ad p.rtt-ad__label.rtt-ad__label", ".rtt-py__badge.rtt-py__badge span"]) assert.ok(out.includes("html body " + s), s);
+// Dec 9 2026 (Alabama weekend pages at 390px): the "Watch live" pill on every weekend page was 11.5px
+assert.ok(/a\.rtt-ag__w\{[^}]*font:800 12px\/1 /.test(src), "the Watch live pill is 12px");
 const plain = "<html><head></head><body><p>hi</p></body></html>";
 assert.equal(minText(plain), plain, "pages without site blocks are left alone");
 console.log("mintext ok");

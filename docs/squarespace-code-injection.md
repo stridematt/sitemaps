@@ -43,7 +43,7 @@ before touching a block.
 | 70k | script | Owner preview v1 (Nov 25): the site owner browses with no ads loading |
 | 72k | script | Ad speed-up v1 (Nov 24): preloads Google's ad script and connections |
 | 73k | script | Consent v2 (Nov 16): follows the Squarespace cookie banner for analytics and ads |
-| 80k | script | Europe: one consent prompt v1 (Nov 24) |
+| 80k | script | Europe: one consent prompt v1 (Nov 24). Since Dec 9 2026 the Worker shows its banner (`#rtt-cc`) as one slim line: `worker/src/cookiebar.js` swaps the banner's words inside this block and adds `<style id="rtt-cc-slim">`. If you edit the banner text here, update `CC_OLD` in that file (until then the old words show in the new shape) |
 | 82k | script | After-signup route (Nov 24): weekly-alerts pop-up sends new subscribers on |
 | 83k | script | Kids-view ad guard (Nov 24): no ads on the `/museums/` "For kids" view |
 | 85k | script | Ad-Free Season Pass check (Nov 24): Squarespace member site pass holders see no ads |
