@@ -285,8 +285,9 @@ var on = (b._rpl || []).filter(function (d) { return plan.items[d.k]; }).length;
 b.setAttribute('aria-pressed', on ? 'true' : 'false');
 b.innerHTML = on ? ICON.check + '<span>' + T('on_my_plan') + (b._rpl.length > 1 ? ' (' + on + ')' : '') + '</span>' : ICON.plus + '<span>' + T('add_to_my_plan') + '</span>';
 }
+function dropSlot() { var s = document.querySelector('[data-rpl-slot]'); if (s && s.parentNode) s.parentNode.removeChild(s); }
 function ldInit(page) {
-var r = ldList(document, page), list = r.list; if (!list.length) return 0;
+var r = ldList(document, page), list = r.list; if (!list.length) { dropSlot(); return 0; }
 list.forEach(function (d) { onPage[d.k] = d; }); pickList = list; cityList = list; curCity = page;
 var cards = document.querySelectorAll('article.c2-card, li.cg-card'), used = {};
 if (cards.length) {   // Christmas Eve services: a button on each church's card, for that church's services
@@ -303,8 +304,10 @@ var h1 = document.querySelector('main h1, article h1, h1'), rest = list.filter(f
 if (h1 && (!cards.length || rest.length === list.length)) {   // one button under the title: adds the event, or opens the chooser
 var b2 = list.length === 1 ? addBtn(list[0], 'rpl-add--pg') : groupBtn(list, 'rpl-add--pg'), af = h1.nextElementSibling;
 if (list.length === 1) cur = list[0];
-(af && /tags|meta/.test(af.className || '') ? af : h1).insertAdjacentElement('afterend', b2);
+var slot = document.querySelector('[data-rpl-slot]');   // a box the page kept for this button: no shift when it lands
+if (slot && slot.parentNode) slot.parentNode.replaceChild(b2, slot); else (af && /tags|meta/.test(af.className || '') ? af : h1).insertAdjacentElement('afterend', b2);
 }
+dropSlot();
 addVisited(page, (h1 && h1.textContent.trim().slice(0, 80)) || crumbCity());
 return list.length;
 }
