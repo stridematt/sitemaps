@@ -23,21 +23,25 @@ The how (code, file layouts, scripts) is in state-build-guide.md. This file is t
 
 ---
 
-## 0. One-time tooling (before the first autopilot state)
+## 0. Tooling (built Dec 9 2026)
 
-Three things the one-PR flow needs that Virginia and Alabama did by hand. Build them once, in their own PR.
-
-1. **Guarded merge redirects.** With one PR, the Worker deploys the redirects when Matt merges, before the guides are
-   published, so a town page would 301 to a 404 for a few minutes. `<ST>_GUIDES` redirects fire only when the target
-   guide answers 200 from Squarespace (checked from the Worker, cached 5 minutes). Until then the town page keeps
-   serving. Test: a target that 404s does not redirect; one that answers 200 does.
-2. **Draft publishing.** `squarespace-publish.js` gets `draft: true` on `createGuide` and `createEvent` (workflowState
-   draft, not public) and `publishAll(paths)` to flip a list to published in one call. Posts are created as drafts
-   while the PR is open, so the content is checked inside Squarespace before the merge, and going live after the SQL
-   takes about a minute.
-3. **The gate script**, `tools/regions/gate.py <st>`: runs every check in section 5 over the built pages in
-   `tools/regions/<st>/pages/` and the planned titles, prints one line per check, exits non-zero on any failure. The
-   PR body pastes its output. A PR is never opened while the gate fails.
+1. **Guarded merge redirects** (`worker/src/index.js`: `guardMerge`, `RTT_GUARDED`, `guideLive`). With one PR the
+   Worker deploys the redirects before the guides are published. A state registered with
+   `guardMerge("ma", { "<guide path>": ["<town>", ...] }, "massachusetts", "<state guide path>")` 301s a town page (and
+   rewrites links to it) only once its guide answers 200 from Squarespace, checked at most every 5 minutes; until then
+   the town page keeps serving. Add the state to `GUIDE_STATE_RE` for breadcrumbs and its guides to `VA_GUIDE_NAMES`.
+   Test: `worker/test/guardmerge.test.mjs`.
+2. **Draft publishing** (`tools/regions/squarespace-publish.js`): `createGuide({..., draft: true})` and
+   `createEvent({..., draft: true})` create the post unpublished and return `{ cid, id, publicStatus }` (a draft
+   answers 404 to the public). Save every result to `tools/regions/<st>/drafts.json`: the text-posts list endpoint
+   answers 405, so those ids are the only handle. After the SQL runs, `RRP.publishAll(drafts)` flips them live and
+   reports each page's public status. Republishing an existing post (city flagship cards) stays `republish` or the
+   whole-region save in state-build-guide section 13, done after the SQL.
+3. **The gate**, `python3 tools/regions/gate.py <st>` with `tools/regions/<st>/gate.json` (format at the top of the
+   script): voice, leaks, past events, host facts, data, FareHarbor code, 80% uniqueness of each guide's prose (event
+   cards are left out: the state guide reuses region cards by design), the SEO table (head terms, served titles from
+   `guideSeo`, H1s), indexing, the merge map, and the phone check (`phone.json`: measured on the drafts where the logged-in admin can open them; otherwise
+   the gate runs without it before the PR, and the phone check runs again right after `publishAll`). It exits non-zero on any failure; paste its output in the PR body.
 
 ## 1. Pick the state
 
