@@ -1,0 +1,56 @@
+{
+ "/california-events/orange-county/best-christmas-activities": [
+  {
+   "cls": 0.078,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/california-events/long-beach/best-christmas-activities": [
+  {
+   "cls": 0.07,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/california-events/san-gabriel-valley/best-christmas-activities": [
+  {
+   "cls": 0.134,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0.076,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/california-events/inland-empire/best-christmas-activities": [
+  {
+   "cls": 0.134,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/california-events/north-county-san-diego/best-christmas-activities": [
+  {
+   "cls": 0.134,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/california-events/chula-vista/best-christmas-activities": [
+  {
+   "cls": 0.07,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/california-events/ventura-county/best-christmas-activities": [
+  {
+   "cls": 0.134,
+   "wide": 0,
+   "small": []
+  }
+ ]
+}

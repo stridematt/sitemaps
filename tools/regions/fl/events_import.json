@@ -1,0 +1,5524 @@
+{
+"/florida-events/sanford/best-christmas-activities": [
+{
+"slug": "holiday-movie-night-how-the-grinch-stole-christmas-altamonte-springs-fl",
+"raw_name": "Holiday Movie Night: How the Grinch Stole Christmas",
+"town": "Altamonte Springs",
+"tag": "Outdoor movie",
+"venue": "Cranes Roost Park",
+"street": "plaza near the fountain and tower, 274 Cranes Roost Blvd",
+"loc": "Altamonte Springs",
+"zip": "32701",
+"d": [
+[
+"2026-12-17",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 7 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families spread out on the lawn near the fountain, with the lake lights still on for a walk after the credits."
+],
+"tip": "The 2000 film has some scary-ish Grinch moments for preschoolers. Older kids usually love it.",
+"host": [
+"City of Altamonte Springs Leisure Services",
+"https://www.altamonte.org/Calendar.aspx?EID=12212"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Movie Night: How the Grinch Stole Christmas in Altamonte Springs",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "plaza near the fountain and tower, 274 Cranes Roost Blvd, Altamonte Springs, FL 32701",
+"from": "/christmas-events/altamonte-springs-fl"
+},
+{
+"slug": "holiday-movie-night-the-polar-express-altamonte-springs-fl",
+"raw_name": "Holiday Movie Night: The Polar Express",
+"town": "Altamonte Springs",
+"tag": "Outdoor movie",
+"venue": "Cranes Roost Park",
+"street": "plaza near the fountain and tower, 274 Cranes Roost Blvd",
+"loc": "Altamonte Springs",
+"zip": "32701",
+"d": [
+[
+"2026-12-10",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 7 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"It is a perfect pick for train-loving kids, and the park lights are still glowing all around the lake while you watch."
+],
+"tip": "Bring blankets and lawn chairs, as the city suggests. Pajamas fit the theme.",
+"host": [
+"City of Altamonte Springs Leisure Services",
+"https://www.altamonte.org/Calendar.aspx?EID=12211"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Movie Night: The Polar Express in Altamonte Springs",
+"ty": "show train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "plaza near the fountain and tower, 274 Cranes Roost Blvd, Altamonte Springs, FL 32701",
+"from": "/christmas-events/altamonte-springs-fl"
+},
+{
+"slug": "casselberry-holiday-art-and-music-in-the-park-and-berry-bazaar-fl",
+"raw_name": "Casselberry Holiday Art and Music in the Park and Berry Bazaar",
+"town": "Casselberry",
+"tag": "Christmas event",
+"venue": "Lake Concord Park",
+"street": "95 Triplet Lake Dr",
+"loc": "Casselberry",
+"zip": "32707",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 to 9 pm (Friday, December 11, 6 to 9 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Casselberry hosts a special Holiday Art &amp; Music in the Park and Food Trucks night, also called the Berry Bazaar, on Friday, December 11, 2026, from 6 to 9 PM at Lake Concord Park, 95 Triplet Lake Drive. The city lists the cost as free.",
+"The city says there will be live music, Santa Claus available for photos, 10 food trucks and many holiday vendors."
+],
+"tip": "Come hungry for the food trucks and plan your photo with Santa early in the evening.",
+"host": [
+"City of Casselberry",
+"https://www.casselberry.org/Calendar.aspx?EID=18918&month=12&year=2026&day=17&calType=0"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Casselberry Holiday Art and Music in the Park and Berry Bazaar",
+"ty": "market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "95 Triplet Lake Dr, Casselberry, FL 32707",
+"from": "/christmas-events/casselberry-fl"
+},
+{
+"slug": "santa-run-in-casselberry-fl",
+"raw_name": "Santa Run in Casselberry",
+"town": "Casselberry",
+"tag": "Christmas parade",
+"venue": "Starts and ends at Casselberry City Hall",
+"street": "95 Triplet Lake Dr",
+"loc": "Casselberry",
+"zip": "32707",
+"d": [
+[
+"2026-12-07",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-08",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-09",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-10",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Monday, December 7, 2026, 6 to 9 pm; Tuesday, December 8, 2026, 6 to 9 pm; Wednesday, December 9, 2026, 6 to 9 pm; Thursday, December 10, 2026, 6 to 9 pm (Each night&rsquo;s route is posted at casselberry.org and may change for weather or road conditions.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Casselberry, its police department and the Seminole County Fire Department escort Santa and his elves through city streets on four nights, December 7 to 10, 2026. The city&rsquo;s calendar lists 6 to 9 pm and a free event that starts at 95 Triplet Lake Drive.",
+"Santa and his elves toss candy to the good girls and boys, and maybe a few grown-ups too, according to the city. Routes are posted at casselberry.org and might change the night of the event because of weather or road conditions, so check the page before you head out."
+],
+"tip": "Look up your street on the city&rsquo;s route list before the night you plan to watch.",
+"host": [
+"City of Casselberry",
+"https://www.casselberry.org/Calendar.aspx?EID=18917"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Run in Casselberry",
+"ty": "santa parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "95 Triplet Lake Dr, Casselberry, FL 32707",
+"from": "/christmas-events/casselberry-fl"
+},
+{
+"slug": "debary-christmas-parade-fl",
+"raw_name": "DeBary Christmas Parade",
+"town": "DeBary",
+"tag": "Christmas parade",
+"venue": "U.S. Highway 17-92",
+"street": "Spring Vista Drive to Poinsettia Drive",
+"loc": "DeBary",
+"zip": "32713",
+"d": [
+[
+"2026-12-13",
+"15:00",
+"",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Highway 17-92.",
+"It starts at Spring Vista Drive and ends at Poinsettia Drive, and Santa has already confirmed he will be there."
+],
+"tip": "U.S. 17-92 closes from Dirksen Drive to Highbanks Road from 2 to about 5 pm, so use the South Shell Road detour and arrive early.",
+"host": [
+"City of DeBary Parks and Recreation",
+"https://www.debary.org/332/Christmas-Parade"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "DeBary Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Spring Vista Drive to Poinsettia Drive, DeBary, FL 32713",
+"from": "/christmas-events/debary-fl"
+},
+{
+"slug": "holiday-candlelight-tours-at-debary-hall-fl",
+"raw_name": "Holiday Candlelight Tours at DeBary Hall",
+"town": "DeBary",
+"tag": "Christmas event",
+"venue": "DeBary Hall Historic Site",
+"street": "198 Sunrise Blvd",
+"loc": "DeBary",
+"zip": "32713",
+"d": [
+[
+"2026-12-11",
+"17:30",
+"19:30",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"19:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5:30 to 7:30 pm; Saturday, December 12, 2026, 5:30 to 7:30 pm (Tours last about 30 minutes. The county&rsquo;s December 11 listing shows tours at 5:30, 6, 6:30 and 7 pm, and its December 12 entries show tours at 5:30, 6 and 7 pm.)",
+"cost": "$10 adults, $5 children ages 3 to 12",
+"free": false,
+"ages": "Families",
+"body": [
+"DeBary Hall Historic Site opens its mansion for Holiday Candlelight Tours on Friday and Saturday, December 11 and 12, 2026, with evening tours starting at 5:30 pm. Candlelight fills the home, highlighting its historic treasures and holiday decorations. The county says DeBary Hall was the winter retreat of Frederick deBary, a European born champagne merchant.",
+"Guests are escorted to the mansion for an open style tour, where they can see its many Christmas trees and festive adornments. Refreshments are served. Tickets are $10 for adults and $5 for children ages 3 to 12, they are required in advance and nonrefundable, and families call 386-668-3840 to reserve a tour time."
+],
+"tip": "Call 386-668-3840 ahead to pick a tour time, since advance tickets are required.",
+"host": [
+"Volusia County, DeBary Hall Historic Site",
+"https://www.volusia.org/about-us/county-calendar.stml?portalProcess_dd_0_1_1=showPublicEvent&calendar_entry_id=91686"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Candlelight Tours at DeBary Hall",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "198 Sunrise Blvd, DeBary, FL 32713",
+"from": "/christmas-events/debary-fl"
+},
+{
+"slug": "holiday-programs-at-debary-public-library-fl",
+"raw_name": "Holiday Programs at DeBary Public Library",
+"town": "DeBary",
+"tag": "Christmas crafts",
+"venue": "DeBary Public Library",
+"street": "200 N Charles R Beall Blvd",
+"loc": "DeBary",
+"zip": "32713",
+"d": [
+[
+"2026-12-10",
+"15:30",
+"16:30",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-21",
+"15:30",
+"16:30",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 3:30 to 4:30 pm; Saturday, December 12, 2026, 11 am to 2 pm; Monday, December 21, 2026, 3:30 to 4:30 pm (Family Holiday Singalong, Hot Cocoa and Green Screen Photos is December 10, 3:30 to 4:30 pm, for ages 0 to 12. On December 12, Holiday Crafts and Games for ages 2 to 8 runs 11 am to noon and Holiday Green Screen for all ages runs 11 am to 2 pm. Holiday Hoopla for ages 2 to 9 is December 21, 3:30 to 4:30 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages 0 to 12, families",
+"body": [
+"Volusia County Public Library schedules four holiday programs at DeBary Public Library in December 2026. The Family Holiday Singalong with seasonal songs, hot cocoa and green screen holiday photos is Thursday, December 10, from 3:30 to 4:30 pm. Children are encouraged to dress in holiday attire. The library is at 200 N Charles R Beall Blvd, and its phone number is 386-668-3835.",
+"Imagine and Explore: Holiday Crafts and Games for ages 2 to 8 and Tech Time: Holiday Green Screen both run Saturday, December 12. Imagine and Explore: Holiday Hoopla for ages 2 to 9, with stories, activities and crafts, is Monday, December 21. The library calendar says no registration is required and prints no price."
+],
+"tip": "Wear holiday clothes to the singalong, but skip green shirts, since the green screen photo software can mistake them for the backdrop.",
+"host": [
+"Volusia County Public Library",
+"https://volusialibrary.libcal.com/event/17317273"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Programs at DeBary Public Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "200 N Charles R Beall Blvd, DeBary, FL 32713",
+"from": "/christmas-events/debary-fl"
+},
+{
+"slug": "santa-claus-is-coming-to-town-debary-fl",
+"raw_name": "Santa Claus Is Coming to Town",
+"town": "DeBary",
+"tag": "Santa ride-through",
+"venue": "Rob Sullivan Park (Dec 15) and Bill Keller Park (Dec 17)",
+"street": "Rob Sullivan Park (Dec 15) and Bill Keller Park (Dec 17)",
+"loc": "DeBary",
+"zip": "32713",
+"d": [
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+]
+],
+"when": "Tuesday, December 15 (north) and Thursday, December 17, 2026 (south), starting 5:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Claus ride through DeBary neighborhoods on two evenings, the Elf Dash in the north quadrant and the Reindeer Run in the south.",
+"If the route misses your street, wave them off at the starting park, Rob Sullivan Park on December 15 or Bill Keller Park on December 17."
+],
+"tip": "The route changes every year. Be at the starting park by 5:30 pm if you want a guaranteed look.",
+"host": [
+"City of DeBary Parks and Recreation",
+"https://www.debary.org/335/Santa-Claus-Is-Coming-to-Town"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa Claus Is Coming to Town in DeBary",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Rob Sullivan Park (Dec 15) and Bill Keller Park (Dec 17), DeBary, FL 32713",
+"from": "/christmas-events/debary-fl"
+},
+{
+"slug": "winter-walk-of-lights-debary-fl",
+"raw_name": "Winter Walk of Lights",
+"town": "DeBary",
+"tag": "Lights walk",
+"venue": "Gateway Park",
+"street": "860 U.S. Hwy 17-92",
+"loc": "DeBary",
+"zip": "32713",
+"d": [
+[
+"2026-12-06",
+"18:00",
+"",
+"2026-12-20"
+]
+],
+"when": "Nightly December 6 to 20, 2026 (closed December 10), 6 to 8 pm Sunday to Thursday, 6 to 9 pm Friday and Saturday",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"On Friday, Saturday and Sunday nights the city hands out free hot cocoa and candy canes while supplies last."
+],
+"tip": "Go on a Friday to Sunday night for the free cocoa, and arrive early because parking is limited.",
+"host": [
+"City of DeBary Parks and Recreation",
+"https://www.debary.org/334/Winter-Walk-of-Lights"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Walk of Lights in DeBary",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "860 U.S. Hwy 17-92, DeBary, FL 32713",
+"from": "/christmas-events/debary-fl"
+},
+{
+"slug": "gingerbread-decorating-contest-at-first-church-deland-fl",
+"raw_name": "Gingerbread Decorating Contest at First Church DeLand",
+"town": "DeLand",
+"tag": "Christmas crafts",
+"venue": "First Church DeLand",
+"street": "135 E Howry Ave",
+"loc": "DeLand",
+"zip": "32724",
+"d": [
+[
+"2026-12-13",
+"16:00",
+"18:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 4 to 6 pm (Sunday, December 13, 4 to 6 PM; register by December 6)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families",
+"body": [
+"First Church DeLand holds its annual Gingerbread contest on Sunday, December 13, 2026, from 4 to 6 PM, and asks families to register by December 6.",
+"The church provides the gingerbread houses and families bring their own decorations, with the rule that every element must be edible."
+],
+"tip": "The church provides the gingerbread houses and families bring their own decorations, with the rule that every element must be edible.",
+"host": [
+"the First Church DeLand digital bulletin",
+"https://www.firstchurchdeland.org/digital-bulletin"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Gingerbread Decorating Contest at First Church DeLand",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "135 E Howry Ave, DeLand, FL 32724",
+"from": "/christmas-events/deland-fl"
+},
+{
+"slug": "mistletoe-march-deland-fl",
+"raw_name": "Mistletoe March",
+"town": "DeLand",
+"tag": "Holiday event",
+"venue": "Downtown DeLand (participating shops)",
+"street": "100 N Woodland Blvd",
+"loc": "DeLand",
+"zip": "32720",
+"d": [
+[
+"2026-11-30",
+"",
+"",
+"2026-12-30"
+]
+],
+"when": "Monday, November 30, 2026 to Wednesday, December 30, 2026 (Self-paced hunt running daily from November 30 to December 30 at participating downtown shops. The prize drawing is at 6:00 p.m. on January 7 at The Muse Book Shop.)",
+"cost": "No price listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Mistletoe March is a downtown DeLand scavenger hunt run by MainStreet DeLand. Toy soldiers are hiding in participating businesses, and families carry a Mistletoe March passport to collect a stamp or signature each time they spot one. The host&rsquo;s page title lists November 20 through December 30, 2026, while its calendar entry begins November 30, so the hunt is on for the whole of that stretch.",
+"Collect at least 25 stamps or signatures and bring the passport to The Muse Book Shop for a prize drawing, with prizes donated by the businesses. Visit every participating store and the host adds $2 in MainStreet Bucks. Winners are announced at the Soldier Salute celebration at 6 p.m. on January 7."
+],
+"tip": "Twenty-five stamps is a lot for small legs in one outing, so spread the hunt over several downtown trips during the month. Print your name and phone number clearly on the passport, because winners who miss the drawing are contacted by phone.",
+"host": [
+"MainStreet DeLand Association",
+"https://mainstreetdeland.org/events-list/mistletoe-march-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Mistletoe March in DeLand",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 N Woodland Blvd, DeLand, FL 32720",
+"from": "/christmas-events/deland-fl"
+},
+{
+"slug": "the-deland-christmas-light-show-fl",
+"raw_name": "The DeLand Christmas Light Show",
+"town": "DeLand",
+"tag": "Light show",
+"venue": "1025 West Minnesota Avenue",
+"street": "1025 West Minnesota Avenue",
+"loc": "DeLand",
+"zip": "32720",
+"d": [
+[
+"2026-12-01",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-02",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-03",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-04",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-05",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-06",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-07",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-08",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-09",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-10",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-11",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-13",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-14",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-15",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-16",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-17",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-20",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-21",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-22",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-23",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-24",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-25",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-26",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-27",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-28",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-29",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-30",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-31",
+"17:30",
+"21:30",
+""
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 31, 2026 (31 dates)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The DeLand Christmas Light Show runs December 1 through 31, 2026, at 1025 West Minnesota Avenue, with a music-synced display. Shows begin each night at 5:30 p.m., last about 30 minutes, and repeat through the evening until about 9:30 p.m.",
+"The listing&rsquo;s tagline is Enjoy the Music, See the Lights, Hear the Story. It does not describe the story or say where to park, so plan to arrive a few minutes before a start time and stay for a full cycle."
+],
+"tip": "Arrive early and bring a blanket or chairs for the best view from the outdoor seating area.",
+"host": [
+"Stetson Baptist Church",
+"https://www.eventbrite.com/e/the-deland-christmas-light-show-tickets-2004319471494"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "The DeLand Christmas Light Show",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1025 West Minnesota Avenue, DeLand, FL 32720",
+"from": "/christmas-events/deland-fl"
+},
+{
+"slug": "deltona-holiday-parade-fl",
+"raw_name": "Deltona Holiday Parade",
+"town": "Deltona",
+"tag": "Christmas parade",
+"venue": "City of Deltona, Deltona Blvd",
+"street": "Deltona",
+"loc": "Deltona",
+"zip": "32725",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Deltona Holiday Parade, themed Sounds of the Season, rolls down Deltona Boulevard on Saturday, December 12, 2026, starting at 6 pm. The city&rsquo;s calendar entry is still taking parade registrations from businesses, community groups, schools and dance groups. Visit West Volusia also lists the parade for 6 pm.",
+"News reports say the city canceled the parade on November 22 over Amendment 3 budget cuts, then City Manager Doc Dougherty reversed that on November 23 after community organizations offered to help with the cost. Public parades are free to watch. The city&rsquo;s page prints no end time or price for spectators."
+],
+"tip": "Bring folding chairs and arrive early for a spot along Deltona Boulevard, and check the city&rsquo;s page for any last minute change.",
+"host": [
+"City of Deltona",
+"https://deltonafl.gov/Calendar.aspx?EID=1636"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Deltona Holiday Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Deltona, FL 32725",
+"from": "/christmas-events/deltona-fl"
+},
+{
+"slug": "holiday-programs-at-deltona-regional-library-fl",
+"raw_name": "Holiday Programs at Deltona Regional Library",
+"town": "Deltona",
+"tag": "Christmas crafts",
+"venue": "Deltona Regional Library",
+"street": "2150 Eustace Ave",
+"loc": "Deltona",
+"zip": "32725",
+"d": [
+[
+"2026-12-03",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-04",
+"11:00",
+"13:00",
+""
+],
+[
+"2026-12-05",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-15",
+"15:00",
+"16:00",
+""
+],
+[
+"2026-12-16",
+"15:00",
+"16:00",
+""
+]
+],
+"when": "Thursday, December 3, 2026 to Wednesday, December 16, 2026 (5 dates) (The Holiday Party is December 3, 3 to 6 pm. Holiday Green Screen is December 4, 11 am to 1 pm, and December 5, 1 to 3 pm. Quick Crafts: Holiday Gifts is December 15 and Quick Crafts: Holiday Gift Bags is December 16, both 3 to 4 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Deltona Regional Library hosts Spotlight: Holiday Party on Thursday, Dec. 3, 2026, in the Scrub Jay Auditorium at 2150 Eustace Ave. From 3 to 5 p.m. there are holiday green screen photos, crafts and face painting, followed by Barry and Tina&rsquo;s Holiday Concert from 5 to 6 p.m.",
+"No registration is required, and the library lists every age group from babies to adults. Volusia County Public Library and Friends of Deltona Library cosponsor it. The listing does not state a price."
+],
+"tip": "Skip green clothing at the green screen sessions, which the library says can interfere with the backdrop software.",
+"host": [
+"Volusia County Public Library",
+"https://volusialibrary.libcal.com/event/17834420"
+],
+"checked": "2026-11-26",
+"ld_free": null,
+"n": "Holiday Programs at Deltona Regional Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2150 Eustace Ave, Deltona, FL 32725",
+"from": "/christmas-events/deltona-fl"
+},
+{
+"slug": "parrandas-at-deltona-regional-library-amphitheatre-fl",
+"raw_name": "Parrandas at Deltona Regional Library Amphitheatre",
+"town": "Deltona",
+"tag": "Holiday show",
+"venue": "Deltona Regional Library Amphitheatre",
+"street": "2150 Eustace Ave",
+"loc": "Deltona",
+"zip": "32725",
+"d": [
+[
+"2026-12-19",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 7 to 9 pm (VIP admission starts at 6 pm and general admission starts at 7 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Volusia County Hispanic Association hosts Parrandas, a traditional Puerto Rican holiday celebration, on Saturday, December 19, 2026, at the Deltona Regional Library Amphitheatre, 2150 Eustace Avenue. The association&rsquo;s page calls it a free celebration, with general admission starting at 7 pm and VIP admission at 6 pm. The city calendar lists it from 7 to 9 pm.",
+"The evening features live music, traditional food, dancing and Christmas bags. The listed entertainers are Felix Nieves, known as El Caballero de la Trova, Efrain Jataca and Tropical Vibes. The page does not describe activities for children, so treat it as a family community party, and bring your own seating since the page lists none."
+],
+"tip": "Plan to arrive by 7 pm for general admission, since the association sets 6 pm for VIP entry.",
+"host": [
+"Volusia County Hispanic Association",
+"https://volusiahispanics.com/parrandas/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Parrandas at Deltona Regional Library Amphitheatre",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2150 Eustace Ave, Deltona, FL 32725",
+"from": "/christmas-events/deltona-fl"
+},
+{
+"slug": "holiday-movie-in-the-park-lake-mary-fl",
+"raw_name": "Holiday Movie in the Park",
+"town": "Lake Mary",
+"tag": "Holiday movie night",
+"venue": "Central Park at City Hall",
+"street": "100 N Country Club Road",
+"loc": "Lake Mary",
+"zip": "32746",
+"d": [
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 6 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"It falls on the last Friday before Christmas break, an easy way to start the school holidays with the whole family."
+],
+"tip": "Bring blankets and lawn chairs, and check the city calendar the week of the show for the movie title.",
+"host": [
+"City of Lake Mary Parks and Recreation",
+"https://www.lakemaryfl.com/Calendar.aspx?EID=2074"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Movie in the Park in Lake Mary",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "100 N Country Club Road, Lake Mary, FL 32746",
+"from": "/christmas-events/lake-mary-fl"
+},
+{
+"slug": "santas-sleigh-ride-through-lake-mary-fl",
+"raw_name": "Santa's Sleigh Ride Through Lake Mary",
+"town": "Lake Mary",
+"tag": "Santa visit",
+"venue": "City of Lake Mary, Neighborhoods across Lake Mary",
+"street": "Lake Mary",
+"loc": "Lake Mary",
+"zip": "32746",
+"d": [
+[
+"2026-12-05",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 9 am to 5 pm; Saturday, December 12, 2026, 9 am to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa takes a sleigh ride through Lake Mary on two Saturdays, December 5 and December 12, 2026, from 9 am to 5 pm. The City of Lake Mary announced the tour in a News Flash posted November 17, 2026, with a flyer titled Santa&rsquo;s Sleigh Ride Through Lake Mary and a second image that maps the route with dates and times.",
+"The flyer sends families to the Lake Mary Santa Tracker, with a QR code to scan for route information. Because the route runs through neighborhoods, the tracker is the way to learn when Santa is coming near your street. Lake Mary also holds Holiday in the Park on December 4 and a holiday movie night at Central Park on December 18."
+],
+"tip": "Scan the QR code on the city&rsquo;s flyer or open the Lake Mary Santa Tracker before you head out, since the route and times are posted there.",
+"host": [
+"City of Lake Mary",
+"https://www.lakemaryfl.com/CivicAlerts.aspx?AID=174"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa&rsquo;s Sleigh Ride Through Lake Mary",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Lake Mary, FL 32746",
+"from": "/christmas-events/lake-mary-fl"
+},
+{
+"slug": "breakfast-with-santa-and-santa-visits-longwood-fl",
+"raw_name": "Breakfast with Santa and Santa Visits Longwood",
+"town": "Longwood",
+"tag": "Santa visit",
+"venue": "Longwood Community Building and city streets",
+"street": "200 W Warren Ave",
+"loc": "Longwood",
+"zip": "32750",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"10:30",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"13:00",
+""
+],
+[
+"2026-12-20",
+"11:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 to 10:30 am; Saturday, December 19, 2026, 11 am to 1 pm; Sunday, December 20, 2026, 11 am to 1 pm (Breakfast with Santa is Saturday, December 12 at the Community Building. Santa then tours the streets of Longwood on Saturday, December 19 and Sunday, December 20, starting at 11 am each day.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Longwood offers Santa three times in December 2026. Breakfast with Santa is Saturday, December 12, from 9 to 10:30 am at the Longwood Community Building, 200 W Warren Avenue. Santa then rides through town on Saturday, December 19, and Sunday, December 20, starting at 11 am.",
+"The city says his routes stay within city limits. The calendar prints no price, menu, sign-up steps or street list, so check longwoodfl.org or call the city&rsquo;s Leisure Services before you plan."
+],
+"tip": "Ask Leisure Services about breakfast sign-up, and watch the city&rsquo;s page for the street routes.",
+"host": [
+"City of Longwood",
+"https://www.longwoodfl.org/calendar.aspx?view=list&year=2026&month=12&CID=23"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa and Santa Visits Longwood",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "200 W Warren Ave, Longwood, FL 32750",
+"from": "/christmas-events/longwood-fl"
+},
+{
+"slug": "christmas-in-the-park-and-celebrate-the-season-longwood-fl",
+"raw_name": "Christmas in the Park and Celebrate the Season",
+"town": "Longwood",
+"tag": "Santa visit",
+"venue": "Reiter Park",
+"street": "311 Warren Ave",
+"loc": "Longwood",
+"zip": "32750",
+"d": [
+[
+"2026-12-03",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Thursday, December 3, 2026, 7 to 9 pm; Friday, December 11, 2026, 6 to 9 pm (Christmas in the Park, the Holiday Concert and Tree Lighting, is Thursday, December 3 from 7 to 9 pm. Celebrate the Season, the holiday street party, is Friday, December 11 from 6 to 9 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Longwood&rsquo;s Holiday Concert and Tree Lighting is 7 to 9 p.m. on Thursday, December 3, 2026, at Reiter Park, 311 Warren Ave. The City of Longwood&rsquo;s calendar bills it as the start of the season and lists no price.",
+"The city has two more nights at the same park. Celebrate the Season, its annual festival, is Friday, December 11, from 6 to 9 p.m., and the Christmas Parade rolls on Saturday, December 5, from 3 to 5 p.m. on Ronald Reagan Blvd. north of SR 434. A Saturday Farmers Market also runs at Reiter Park that morning, 9 a.m. to 1:30 p.m. For details on the concert program, check the city calendar listing."
+],
+"tip": "Stay for the laser light show that ends the December 11 party.",
+"host": [
+"City of Longwood",
+"https://www.longwoodfl.org/calendar.aspx?view=list&year=2026&month=12&CID=23"
+],
+"checked": "2026-11-26",
+"ld_free": null,
+"n": "Christmas in the Park and Celebrate the Season in Longwood",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "311 Warren Ave, Longwood, FL 32750",
+"from": "/christmas-events/longwood-fl"
+},
+{
+"slug": "orange-city-christmas-parade-lights-camera-christmas-fl",
+"raw_name": "Orange City Christmas Parade: Lights, Camera, Christmas",
+"town": "Orange City",
+"tag": "Christmas parade",
+"venue": "City of Orange City, Volusia Avenue and French Avenue",
+"street": "Orange City",
+"loc": "Orange City",
+"zip": "32763",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 pm",
+"cost": "Free to watch",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Orange City Christmas Parade is the city&rsquo;s annual holiday parade, a few minutes from Deltona. This year&rsquo;s theme is Lights, Camera, Christmas, a celebration of Christmas movie wonder. It starts at dusk on a Saturday.",
+"Kids find a spot along Volusia Avenue and watch festive floats and decorated vehicles go by. Walkers in the parade may hand out or gently toss candy. Candy is not thrown from vehicles, under city policy."
+],
+"tip": "Get to Volusia Avenue before roads close at 4 PM.",
+"host": [
+"City of Orange City",
+"https://www.orangecityfl.gov/special-events/christmas-light-up-village-and-parade/"
+],
+"checked": "2026-11-22",
+"ld_free": true,
+"n": "Orange City Christmas Parade: Lights, Camera, Christmas",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Orange City, FL 32763",
+"from": "/christmas-events/orange-city-fl"
+},
+{
+"slug": "orange-city-holiday-lighting-contest-display-nights-fl",
+"raw_name": "Orange City Holiday Lighting Contest Display Nights",
+"town": "Orange City",
+"tag": "Christmas lights",
+"venue": "City of Orange City, Homes and businesses across Orange City",
+"street": "Orange City",
+"loc": "Orange City",
+"zip": "32763",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Friday, December 18, 2026, 6 to 10 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The City of Orange City runs a Holiday Lighting Contest for residents and businesses, and the decorations can be viewed nightly from 6 to 10 pm, Friday, December 11, through Friday, December 18, 2026. Entries were due online by December 4, and winners are notified after Monday, December 21.",
+"The city&rsquo;s categories are Clark W. Griswold, Santa&rsquo;s Helpers, Timeless Tradition, Rudolph Rookie for first-time entries and Santa&rsquo;s Commercial Stop for the best business display. The page prints no price and no address list, so check the city&rsquo;s page for the entries before you drive around."
+],
+"tip": "Check the city&rsquo;s page for the entry list before you set out, since the page names no addresses.",
+"host": [
+"City of Orange City",
+"https://www.orangecityfl.gov/special-events/christmas-light-up-village-and-parade/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Orange City Holiday Lighting Contest Display Nights",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Orange City, FL 32763",
+"from": "/christmas-events/orange-city-fl"
+},
+{
+"slug": "campfire-christmas-at-university-carillon-oviedo-fl",
+"raw_name": "Campfire Christmas at University Carillon",
+"town": "Oviedo",
+"tag": "Christmas event",
+"venue": "University Carillon",
+"street": "1395 Campus View Ct",
+"loc": "Oviedo",
+"zip": "32765",
+"d": [
+[
+"2026-12-21",
+"17:30",
+"20:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 5:30 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"University Carillon holds Campfire Christmas on Monday, December 21, 2026, from 5:30 to 8 pm at 1395 Campus View Court. The church&rsquo;s event page lists it as free to attend. The evening is outside on the church&rsquo;s field by the pond, with fire pits for roasting marshmallows, Christmas carols, games and miniature horses.",
+"The church promises free food and says all you need to bring is friends and family and either lawn chairs or picnic blankets. The page calls the evening a way to prepare hearts for the gift of Christmas. Questions go to April Lattimer at the church, and volunteers can sign up through a link on the event page."
+],
+"tip": "Bring lawn chairs or picnic blankets, since the event is on an open field by the pond.",
+"host": [
+"University Carillon",
+"https://universitycarillon.net/event/campfire-christmas/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Campfire Christmas at University Carillon in Oviedo",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1395 Campus View Ct, Oviedo, FL 32765",
+"from": "/christmas-events/oviedo-fl"
+},
+{
+"slug": "oviedo-santa-run-fl",
+"raw_name": "Oviedo Santa Run",
+"town": "Oviedo",
+"tag": "Santa visit",
+"venue": "City of Oviedo, Neighborhoods across Oviedo",
+"street": "Oviedo",
+"loc": "Oviedo",
+"zip": "32765",
+"d": [
+[
+"2026-12-14",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-15",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-16",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-17",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"20:30",
+""
+]
+],
+"when": "Monday, December 14, 2026 to Friday, December 18, 2026 (5 dates)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa rides through Oviedo neighborhoods with the Fire and Police Departments on five nights, Monday, December 14 through Friday, December 18, 2026, from 5:30 to 8:30 pm. The City of Oviedo calendar lists each night as its own Santa Run, and the Monday listing names the neighborhoods on that night&rsquo;s route.",
+"Monday&rsquo;s route starts at Whispering Woods and South Lake Jessup Avenue, passes Evans Square, Lincoln Park, the Isles of Oviedo and Hammock Park, and ends at Townes at Northlake. The city says the fire engine does not drive down every street or subdivision, so families should check the Santa App each night to track his location."
+],
+"tip": "Open the city&rsquo;s Santa App each evening to see where Santa is, and keep children on the sidewalk as the city asks.",
+"host": [
+"City of Oviedo",
+"https://www.cityofoviedo.net/Calendar.aspx?EID=2377"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Oviedo Santa Run",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Oviedo, FL 32765",
+"from": "/christmas-events/oviedo-fl"
+},
+{
+"slug": "smile-with-santa-at-the-oviedo-amphitheatre-fl",
+"raw_name": "Smile With Santa at the Oviedo Amphitheatre",
+"town": "Oviedo",
+"tag": "Santa photos",
+"venue": "357 Center Lake Lane",
+"street": "357 Center Lake Lane",
+"loc": "Oviedo",
+"zip": "32765",
+"d": [
+[
+"2026-12-19",
+"15:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 3 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Smile With Santa is a free holiday afternoon at the Oviedo Amphitheatre in Center Lake Park, with Santa photos and Mrs. Claus on the violin. Families reserve a photo time slot ahead. Hot cocoa and cookies are served.",
+"Kids pose with Santa, make Christmas crafts, color, drop letters in Santa&rsquo;s special mailbox and pick up holiday goodies and teddy bears while Mrs. Claus plays classical violin."
+],
+"tip": "Book a photo slot before you go.",
+"host": [
+"Karla Salmon Insurance and Salmon Agency",
+"https://www.eventbrite.com/e/smile-with-santa-tickets-2004378471966"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Smile With Santa at the Oviedo Amphitheatre",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "357 Center Lake Lane, Oviedo, FL 32765",
+"from": "/christmas-events/oviedo-fl"
+},
+{
+"slug": "winterfest-oviedo-fl",
+"raw_name": "Winterfest 2026",
+"town": "Oviedo",
+"tag": "Winter festival",
+"venue": "Center Lake Park",
+"street": "299 Center Lake Lane",
+"loc": "Oviedo",
+"zip": "32765",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 4 pm",
+"cost": "$25 all-inclusive wristband, kids 2 and under free with a paid adult",
+"free": false,
+"ages": "All ages, best for 3 to 12",
+"body": [
+"One wristband covers every ride and activity, and there is also face painting, a police car to paint and holiday bingo."
+],
+"tip": "Buy wristbands online ahead of time. Every ride and activity needs one, so there is no pay-per-ride option.",
+"host": [
+"City of Oviedo Recreation and Parks",
+"https://www.cityofoviedo.net/Calendar.aspx?EID=2371"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winterfest in Oviedo",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "299 Center Lake Lane, Oviedo, FL 32765",
+"from": "/christmas-events/oviedo-fl"
+},
+{
+"slug": "5th-annual-holly-jolly-holiday-market-sanford-fl",
+"raw_name": "5th Annual Holly Jolly Holiday Market",
+"town": "Sanford",
+"tag": "Holiday event",
+"venue": "Sanford Civic Center",
+"street": "401 E Seminole Blvd",
+"loc": "Sanford",
+"zip": "32771",
+"d": [
+[
+"2026-12-20",
+"10:30",
+"15:30",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 10:30 am to 3:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Sanford Civic Center hosts its fifth Holly Jolly Holiday Market on Sunday, December 20, from 10:30 am to 3:30 pm. Local artisans, boutique sellers and farmers market vendors fill the hall, and food trucks serve on site.",
+"The city describes it as a day for the whole family. There is holiday music and face painting, and the Grinch makes an appearance from 11 am to 3 pm. The event is indoors, so weather is not a concern, and entry is free. Sunday falls just before Christmas, so it works well for last-minute gifts."
+],
+"tip": "The Grinch is only there from 11 am to 3 pm. The event is indoors.",
+"host": [
+"City of Sanford",
+"https://sanfordfl.gov/events/5th-annual-holly-jolly-holiday-market/"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "5th Annual Holly Jolly Holiday Market in Sanford",
+"ty": "market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "401 E Seminole Blvd, Sanford, FL 32771",
+"from": "/christmas-events/sanford-fl"
+},
+{
+"slug": "breakfast-with-santa-and-mrs-claus-at-texas-roadhouse-in-sanford-fl",
+"raw_name": "Breakfast with Santa and Mrs. Claus at Texas Roadhouse in Sanford",
+"town": "Sanford",
+"tag": "Santa visit",
+"venue": "Texas Roadhouse",
+"street": "100 Towne Center Blvd",
+"loc": "Sanford",
+"zip": "32771",
+"d": [
+[
+"2026-12-12",
+"08:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8 to 11 am (Saturday, December 12, seatings from 8 AM to 11 AM)",
+"cost": "$15 per child ages 2 to 12, $20 adult seating, plus a small ticket service fee",
+"free": false,
+"ages": "Children ages 2 to 12 with an adult",
+"body": [
+"Ladies 327 hosts Breakfast with Santa and Mrs. Claus at the Texas Roadhouse in Sanford on Saturday, December 12, 2026, from 8 AM to 11 AM. The group describes a morning of breakfast, Christmas activities and a visit with Santa and Mrs. Claus.",
+"Families pick a seating time on the Ladies 327 event page, with half hour seatings that start at 8:00, 8:30, 9:00, 9:30, 10:00 and 10:30 AM."
+],
+"tip": "Pick a seating on the Ladies 327 page by Friday night, December 11, when ticket sales close.",
+"host": [
+"Ladies 327",
+"https://www.ladies327.org/event-details/breakfast-with-santa-mrs-clause-at-texas-roadhouse-sanford-2"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa and Mrs. Claus at Texas Roadhouse in Sanford",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 Towne Center Blvd, Sanford, FL 32771",
+"from": "/christmas-events/sanford-fl"
+},
+{
+"slug": "cookies-and-milk-with-santa-and-mrs-claus-at-dees-brothers-brewery-in-sanford-fl",
+"raw_name": "Cookies and Milk with Santa and Mrs. Claus at Dees Brothers Brewery in Sanford",
+"town": "Sanford",
+"tag": "Santa visit",
+"venue": "Dees Brothers Brewery",
+"street": "210 S. Magnolia Ave",
+"loc": "Sanford",
+"zip": "32771",
+"d": [
+[
+"2026-12-19",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 11 am to 3 pm (Saturday, December 19, 11 AM to 3 PM)",
+"cost": "Free to attend, photos with Santa from $15",
+"free": true,
+"ages": "Families with children",
+"body": [
+"Ladies 327 holds Cookies and Milk with Santa and Mrs. Claus at Dees Brothers Brewery in Sanford on Saturday, December 19, 2026, from 11 AM to 3 PM. The group calls the event free to attend and aimed at families making holiday memories.",
+"Photos with Santa and Mrs. Claus are sold separately at $15 for one child, $25 for two children and $30 for three children, with a small ticket service fee added at checkout."
+],
+"tip": "Book a photo hour on the Ladies 327 page before Friday night, December 18.",
+"host": [
+"Ladies 327",
+"https://www.ladies327.org/event-details/cookies-milk-with-santa-mrs-claus-2"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Cookies and Milk with Santa and Mrs. Claus at Dees Brothers Brewery in Sanford",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "210 S. Magnolia Ave, Sanford, FL 32771",
+"from": "/christmas-events/sanford-fl"
+},
+{
+"slug": "high-tea-with-santa-and-mrs-claus-on-the-barbara-lee-sanford-fl",
+"raw_name": "High Tea with Santa and Mrs. Claus on the Barbara Lee",
+"town": "Sanford",
+"tag": "Santa tea cruise",
+"venue": "433 North Palmetto Avenue",
+"street": "433 North Palmetto Avenue",
+"loc": "Sanford",
+"zip": "32771",
+"d": [
+[
+"2026-12-21",
+"11:30",
+"14:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 11:30 am to 2 pm",
+"cost": "$62 adults, $34 children 4 to 12, 3 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The High Tea with Santa and Mrs. Claus is a winter break tea cruise aboard the Barbara Lee on Lake Monroe and the St. Johns River. Unlimited sandwiches, scones, sweets and tea are served at reserved tables. It falls on the Monday of Christmas week, when most kids are out of school.",
+"Kids meet Santa and Mrs. Claus at a meet and greet, nibble scones and holiday desserts, and step onto the outdoor viewing decks for photos on the water."
+],
+"tip": "Book early; there is one sailing.",
+"host": [
+"St. Johns Rivership Company",
+"https://www.eventbrite.com/e/high-tea-w-santa-and-mrs-claus-aboard-the-barbara-lee-tickets-1983388216547"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "High Tea with Santa and Mrs. Claus on the Barbara Lee in Sanford",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "433 North Palmetto Avenue, Sanford, FL 32771",
+"from": "/christmas-events/sanford-fl"
+},
+{
+"slug": "how-the-grinch-stole-christmas-movie-night-at-elev8-fun-sanford-fl",
+"raw_name": "How the Grinch Stole Christmas Movie Night at Elev8 Fun",
+"town": "Sanford",
+"tag": "Christmas movie",
+"venue": "320 Towne Center Circle",
+"street": "320 Towne Center Circle",
+"loc": "Sanford",
+"zip": "32771",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 to 9 pm",
+"cost": "Free movie",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Grinch Movie Night is a free family screening of How the Grinch Stole Christmas at Elev8 Fun in Sanford, with an optional Whoville themed dinner. Families reserve free seats in advance. It runs on a Friday night in mid December.",
+"Kids watch the Grinch on the big screen. Those who come dressed as the Grinch, Cindy Lou Who or Max, or in festive clothes, get a free $5 arcade credit at check in."
+],
+"tip": "Reserve both the seat and the menu ahead.",
+"host": [
+"Elev8 Fun Orlando",
+"https://www.eventbrite.com/e/elev8-movie-night-how-the-grinch-stole-christmas-tickets-2003692903412"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "How the Grinch Stole Christmas Movie Night at Elev8 Fun in Sanford",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "320 Towne Center Circle, Sanford, FL 32771",
+"from": "/christmas-events/sanford-fl"
+},
+{
+"slug": "polar-express-pop-up-holiday-food-and-toy-drive-sanford-fl",
+"raw_name": "Polar Express Pop Up Holiday Food and Toy Drive",
+"town": "Sanford",
+"tag": "Toy giveaway",
+"venue": "2530 Sanford Avenue",
+"street": "2530 Sanford Avenue",
+"loc": "Sanford",
+"zip": "32773",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Polar Express Pop Up is a free Saturday holiday giveaway on Sanford Avenue, now in its second year. Families pick up toys and holiday food and stay for music and games. It is open to the public.",
+"Kids choose a free toy at the giveaway, then play games and dance to music while parents visit community resource tables."
+],
+"tip": "Arrive near 11 AM for the best toy choice.",
+"host": [
+"Clara&rsquo;s Heart Foundation",
+"https://www.eventbrite.com/e/2nd-annual-polar-express-pop-up-holiday-food-toy-drive-tickets-2004650605926"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Polar Express Pop Up Holiday Food and Toy Drive in Sanford",
+"ty": "train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2530 Sanford Avenue, Sanford, FL 32773",
+"from": "/christmas-events/sanford-fl"
+},
+{
+"slug": "sanford-holiday-parade-of-lights-fl",
+"raw_name": "Sanford Holiday Parade of Lights",
+"town": "Sanford",
+"tag": "Parade",
+"venue": "Downtown Sanford",
+"street": "First St, Downtown Sanford",
+"loc": "Sanford",
+"zip": "32771",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 8 pm",
+"cost": "Free to watch",
+"free": true,
+"ages": "All ages",
+"body": [
+"It is a Saturday evening parade, so kids can stay up for it without a school morning. Downtown&rsquo;s brick streets and old storefronts make it feel like a hometown parade from another era."
+],
+"tip": "Find a curb spot on First Street early and bring a blanket. Downtown streets close ahead of the 6 pm start.",
+"host": [
+"City of Sanford Parks and Recreation",
+"https://sanfordfl.gov/?p=73202"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Sanford Holiday Parade of Lights",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "First St, Downtown Sanford, Sanford, FL 32771",
+"from": "/christmas-events/sanford-fl"
+},
+{
+"slug": "sensory-friendly-photos-with-santa-at-success-on-the-spectrum-sanford-fl",
+"raw_name": "Sensory Friendly Photos with Santa at Success On The Spectrum Sanford",
+"town": "Sanford",
+"tag": "Sensory Santa",
+"venue": "5739 Byron Anthony Place",
+"street": "Suite 1001",
+"loc": "Sanford",
+"zip": "32771",
+"d": [
+[
+"2026-12-13",
+"14:00",
+"17:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 2 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children of all abilities",
+"body": [
+"Sensory Friendly Photos with Santa is a free, calm Santa visit built for children with autism and other sensory needs, open to kids of all abilities. There are no crowds, music or long lines of a mall set. Families get time to warm up to Santa.",
+"Kids sit with Santa at their own pace for a holiday photo, in a quiet room with staff who understand sensory needs. Siblings are welcome in the photo."
+],
+"tip": "Bring a comfort item to help your child settle in.",
+"host": [
+"Success On The Spectrum Sanford",
+"https://www.eventbrite.com/e/free-autism-photos-with-santa-tickets-1984632042865"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Sensory Friendly Photos with Santa at Success On The Spectrum Sanford",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Suite 1001, Sanford, FL 32771",
+"from": "/christmas-events/sanford-fl"
+},
+{
+"slug": "st-lucia-festival-at-the-museum-of-seminole-county-history-sanford-fl",
+"raw_name": "St. Lucia Festival at the Museum of Seminole County History",
+"town": "Sanford",
+"tag": "Christmas crafts",
+"venue": "Museum of Seminole County History",
+"street": "300 Eslinger Way",
+"loc": "Sanford",
+"zip": "32773",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The 2026 St. Lucia Festival runs Saturday, December 12, from noon to 4 pm at the Museum of Seminole County History, 300 Eslinger Way in Sanford. The City of Sanford&rsquo;s event page says it is free and open to the public and meant for the entire family.",
+"The program lists a children&rsquo;s craft area, dance and choral performances, a St. Lucia Processional, food trucks and free Swedish dessert and beverage sampling. The festival celebrates the Swedish heritage of Seminole County, with the museum grounds as its setting."
+],
+"tip": "Plan to arrive before the St. Lucia Processional and check the festival site for the performance times.",
+"host": [
+"City of Sanford",
+"https://sanfordfl.gov/events/2026-st-lucia-festival/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "St. Lucia Festival at the Museum of Seminole County History in Sanford",
+"ty": "crafts history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "300 Eslinger Way, Sanford, FL 32773",
+"from": "/christmas-events/sanford-fl"
+},
+{
+"slug": "winter-springs-police-department-santa-run-fl",
+"raw_name": "Winter Springs Police Department Santa Run",
+"town": "Winter Springs",
+"tag": "Santa visit",
+"venue": "City of Winter Springs, Neighborhood routes in Winter Springs",
+"street": "Winter Springs",
+"loc": "Winter Springs",
+"zip": "32708",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"19:00",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 7 pm; Sunday, December 13, 2026, 1 to 7 pm (Santa&rsquo;s Run begins at 1 PM each day. Maps for each day are on the city&rsquo;s page, and the police department&rsquo;s Facebook page posts updates during the run.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa rides through Winter Springs neighborhoods on Saturday, December 12, and Sunday, December 13, 2026, with the Winter Springs Police Department. The city&rsquo;s page says the Santa Run begins at 1 pm and lists 1 to 7 pm each day.",
+"The page links a map for each day so families can see when and where Santa will be in their neighborhood, and says the police department&rsquo;s Facebook page gives updates during the run. No price is printed on the city&rsquo;s page."
+],
+"tip": "Open the day&rsquo;s map on the city&rsquo;s page to see when Santa reaches your neighborhood.",
+"host": [
+"City of Winter Springs",
+"https://www.winterspringsfl.org/Calendar.aspx?EID=856"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Springs Police Department Santa Run",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Winter Springs, FL 32708",
+"from": "/christmas-events/winter-springs-fl"
+},
+{
+"slug": "winter-wonderland-and-light-up-central-winds-winter-springs-fl",
+"raw_name": "Winter Wonderland and Light Up Central Winds",
+"town": "Winter Springs",
+"tag": "Christmas parade",
+"venue": "Central Winds Park",
+"street": "1000 Central Winds Drive",
+"loc": "Winter Springs",
+"zip": "32708",
+"d": [
+[
+"2026-12-05",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-07",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-08",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-09",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-10",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026 to Friday, December 11, 2026 (7 dates) (Winter Wonderland, with the Holiday Parade and tree lighting, is Saturday, December 5 from 4 to 8 pm. Light Up Central Winds, a drive-through light display, runs nightly from 6 to 9 pm, December 6 through 11.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The holiday parade steps off at 4 p.m. on Saturday, December 5, 2026, at Winter Springs&rsquo; 44th Annual Winter Wonderland, with prime viewing along Central Winds Parkway. The city&rsquo;s event, presented by AdventHealth, runs 4 to 8 p.m. at Central Winds Park, 1000 Central Winds Drive.",
+"The Christmas tree lighting is around 5:30 p.m., timed near sunset. Championship Martial Arts and Integrity Dance perform, and the city lists food trucks, vendors, kids&rsquo; activities and a visit from Santa Claus. The Light Up Trail display opens for walking traffic only during the event. The City of Winter Springs lists admission as free."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"City of Winter Springs",
+"https://www.instagram.com/cityofwintersprings/"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Winter Wonderland and Light Up Central Winds in Winter Springs",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1000 Central Winds Drive, Winter Springs, FL 32708",
+"from": "/christmas-events/winter-springs-fl"
+},
+{
+"slug": "winter-wonderland-at-wekiva-island-longwood-fl",
+"raw_name": "Winter Wonderland at Wekiva Island",
+"town": "Longwood",
+"tag": "Santa visit",
+"venue": "Wekiva Island",
+"street": "1014 Miami Springs Dr",
+"loc": "Longwood",
+"zip": "32779",
+"d": [
+[
+"2026-11-29",
+"",
+"",
+"2026-12-21"
+]
+],
+"when": "Sunday, November 29, 2026 to Monday, December 21, 2026 (Opening night is Sunday, November 29 with a tree lighting from 6:30 to 9 pm. Santa&rsquo;s Workshop is open Fridays 7 to 9 pm, Saturdays 1 to 8 pm and Sundays 1 to 7 pm through December 20. Donuts with Santa is December 6 and 20 from 9 to 11 am ($15). The Grinch, Cindy Lou Who and the Whoville Elves visit December 13 from 1 to 5 pm, with The Grinch outdoor movie from 7 to 9 pm.)",
+"cost": "$5 admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wekiva Island in Longwood, FL, just north of Orlando, hosts Winter Wonderland from Sunday, Nov 29, 2026, through Dec 21, with select hours on Christmas Eve and Christmas Day. Opening night on Nov 29 lists a Holiday Market from 1 to 5 p.m., Holiday Stilt Walkers from 6 to 8 p.m., a Christmas Tree Lighting Ceremony from 6:30 to 9 p.m. and Santa&rsquo;s Workshop from 7:30 to 9 p.m.",
+"General admission is $5 and covers the Christmas Tree Forest, nightly snow flurries and general grounds access. Ticketed extras include Ornament Decorating with Santa&rsquo;s Elves ($15), Make Reindeer Feed with Mrs. Claus ($15), Stories with Mrs. Claus ($10) and Donuts with Santa ($15). On-site parking is available."
+],
+"tip": "Buy tickets for the extra activities through the Wekiva Island event calendar before you go.",
+"host": [
+"Wekiva Island",
+"https://wekivaisland.com/winter-wonderland-wekiva-island/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Wonderland at Wekiva Island in Longwood",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1014 Miami Springs Dr, Longwood, FL 32779",
+"from": "/christmas-events/longwood-fl"
+}
+],
+"/florida-events/orlando/best-christmas-activities": [
+{
+"slug": "50th-annual-apopka-christmas-parade-fl",
+"raw_name": "50th Annual Apopka Christmas Parade",
+"town": "Apopka",
+"tag": "Christmas parade",
+"venue": "City of Apopka and Foliage Sertoma Club, Park Avenue",
+"street": "Apopka",
+"loc": "Apopka",
+"zip": "32703",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon (Saturday, December 12, 10 am to noon. Road closures run from 8 am to 1 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The 50th Annual Apopka Christmas Parade, titled A Star Spangled Christmas and celebrating 250 years of the USA, rolls on Saturday, December 12, 2026. The City of Apopka lists it from 10 am to noon on Park Avenue, and says the route runs northbound on Park Avenue from First Methodist Church of Apopka to Votaw Road.",
+"The city&rsquo;s calendar points parade entry and sponsor questions to the Foliage Sertoma Club of Apopka. A city notice lists a road closure from 8 am to 1 pm that includes Park Avenue and nearby streets such as 3rd, 2nd, Magnolia and Oak. A public parade is free to watch, and the city&rsquo;s holiday events page also lists it for December 12."
+],
+"tip": "Plan to park early, because the city&rsquo;s notice closes Park Avenue and nearby streets from 8 am to 1 pm.",
+"host": [
+"City of Apopka and Foliage Sertoma Club",
+"https://www.apopka.gov/Calendar.aspx?EID=2475"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "50th Annual Apopka Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Apopka, FL 32703",
+"from": "/christmas-events/apopka-fl"
+},
+{
+"slug": "apopka-holiday-concert-with-johnny-wild-and-the-delights-fl",
+"raw_name": "Apopka Holiday Concert with Johnny Wild and The Delights",
+"town": "Apopka",
+"tag": "Holiday show",
+"venue": "City of Apopka, Kit Land Nelson Park",
+"street": "Apopka",
+"loc": "Apopka",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Apopka lists a free holiday concert on Saturday, December 12, 2026 from 5 PM to 7 PM at Kit Land Nelson Park. The performers are Johnny Wild and The Delights with their Christmas Spectacular.",
+"The city describes an action packed romp through vintage Christmas and holiday favorites. The same day also hosts the city&rsquo;s 50th annual Christmas parade, which runs from 10 AM to noon."
+],
+"tip": "Pair it with the morning Christmas parade for a full day in Apopka.",
+"host": [
+"City of Apopka",
+"https://www.apopka.gov/Calendar.aspx?EID=2474"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Apopka Holiday Concert with Johnny Wild and The Delights",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Apopka, FL ",
+"from": "/christmas-events/apopka-fl"
+},
+{
+"slug": "west-o-winterfest-at-west-osceola-branch-library-celebration-fl",
+"raw_name": "West O Winterfest at West Osceola Branch Library",
+"town": "Celebration",
+"tag": "Christmas crafts",
+"venue": "West Osceola Branch Library",
+"street": "305 Campus St",
+"loc": "Celebration",
+"zip": "34747",
+"d": [
+[
+"2026-12-15",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 6:30 to 7:30 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"West O Winterfest is a library program on Tuesday, December 15, 2026, from 6:30 to 7:30 pm at the West Osceola Branch Library, 305 Campus Street. The Osceola Library System calendar lists it for all ages in the branch Multipurpose Room and describes winter crafts, seasonal snacks and a community book exchange.",
+"The library&rsquo;s event page says all craft supplies are provided and calls the evening fun for all ages and a way to share stories, creativity and holiday cheer. The calendar entry does not print a price or a registration requirement, so check the library before you go if you want to be sure."
+],
+"tip": "Bring a book you have finished if you want to join the community book exchange.",
+"host": [
+"Osceola Library System",
+"https://osceolalib.librarycalendar.com/event/west-o-winterfest-5235"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "West O Winterfest at West Osceola Branch Library in Celebration",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "305 Campus St, Celebration, FL 34747",
+"from": "/christmas-events/celebration-fl"
+},
+{
+"slug": "davenport-christmas-parade-and-winterfest-fl",
+"raw_name": "Davenport Christmas Parade and WinterFest",
+"town": "Davenport",
+"tag": "Christmas parade",
+"venue": "Tom Fellows Community Center",
+"street": "207 North Blvd W",
+"loc": "Davenport",
+"zip": "33837",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 pm (WinterFest starts at 4 pm and the Christmas Parade starts at 6 pm, according to the city calendar.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Davenport community calendar lists WinterFest at 4 pm and the Christmas Parade at 6 pm on Saturday, December 12, 2026, both at the Tom Fellows Community Center, 207 North Blvd W. The calendar gives no end time and no admission wording, and we list the public parade as free.",
+"The calendar entries are short, so the city&rsquo;s Facebook page is the place to look for the activity list and the parade route. The community center is the same place where the city holds its tree lighting ten days earlier, on December 2, so families can plan both nights around one location."
+],
+"tip": "Come for the 4 pm WinterFest and stay for the 6 pm parade so the kids see both.",
+"host": [
+"City of Davenport",
+"https://www.mydavenport.org/index.asp?SEC=90C689C4-D13B-4C58-A818-54DFE0A7617B"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Davenport Christmas Parade and WinterFest",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "207 North Blvd W, Davenport, FL 33837",
+"from": "/christmas-events/davenport-fl"
+},
+{
+"slug": "breakfast-with-santa-in-pajamas-kissimmee-fl",
+"raw_name": "Breakfast with Santa in Pajamas",
+"town": "Kissimmee",
+"tag": "Santa visit",
+"venue": "Chambers Park Community Center",
+"street": "2380 Smith St",
+"loc": "Kissimmee",
+"zip": "34744",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Kissimmee holds its 22nd annual Breakfast with Santa in Pajamas on Saturday, December 19, 2026, from 10 am to 2 pm at the Chambers Park Community Center, 2380 Smith Street. The city&rsquo;s event page lists the morning as free for all ages and invites families to wear their favorite holiday pajamas.",
+"Free hot breakfast is served in group seatings on a first-come, first-served basis, and the first seating begins at 10:15 am. A professional photographer takes each family&rsquo;s photo with Santa and sends a link to view and download it. Raffle tickets come from the welcome tent, and winners must be present."
+],
+"tip": "Get in line for the first breakfast seating at 10:15 am, since seatings are first come, first served.",
+"host": [
+"City of Kissimmee",
+"https://www.kissimmee.gov/Parks-Recreation-Events/Events-Festivals/Breakfast-with-Santa-in-Pajamas"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Breakfast with Santa in Pajamas in Kissimmee",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2380 Smith St, Kissimmee, FL 34744",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "elf-tastic-holiday-adventure-kissimmee-fl",
+"raw_name": "Elf-tastic Holiday Adventure",
+"town": "Kissimmee",
+"tag": "Holiday crafts",
+"venue": "Buenaventura Lakes Library",
+"street": "Multipurpose Room, 405 Buenaventura Blvd",
+"loc": "Kissimmee",
+"zip": "34743",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 2 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Kids and families",
+"body": [
+"It is set up for kids and their families to do together in the branch&rsquo;s multipurpose room.",
+"The library lists it for Saturday, December 12, 2026, from 1:00 pm to 2:00 pm at the Buenaventura Lakes branch. The page gives no price and does not mention registration."
+],
+"tip": "Crafts, games and activities are all packed into a single hour, so arrive on time to get to each of them. The description calls it a night, but the listed time is 1:00 pm, so go by the afternoon slot.",
+"host": [
+"Osceola Library System",
+"https://osceolalibrary.libcal.com/event/16679527"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Elf-tastic Holiday Adventure in Kissimmee",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Multipurpose Room, 405 Buenaventura Blvd, Kissimmee, FL 34743",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "festival-of-lights-parade-and-holiday-festival-kissimmee-fl",
+"raw_name": "Festival of Lights Parade and Holiday Festival",
+"town": "Kissimmee",
+"tag": "Holiday parade",
+"venue": "Kissimmee City Hall and Historic Downtown Kissimmee",
+"street": "101 Church Street",
+"loc": "Kissimmee",
+"zip": "34741",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"20:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 8:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Holiday Festival at City Hall has the KUA Kids Power Zone and Letters to Santa."
+],
+"tip": "Road closures begin at 2 pm; free parking at the Civic Center, Toho Square garage and County Courthouse garage.",
+"host": [
+"City of Kissimmee",
+"https://www.kissimmee.gov/Parks-Recreation-Events/Events-Festivals/Festival-of-Lights-Parade"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Festival of Lights Parade and Holiday Festival in Kissimmee",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "101 Church Street, Kissimmee, FL 34741",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "happy-noon-year-kids-party-kissimmee-fl",
+"raw_name": "Happy Noon Year Kids' Party",
+"town": "Kissimmee",
+"tag": "Holiday show",
+"venue": "Promenade at Sunset Walk",
+"street": "3251 Margaritaville Blvd",
+"loc": "Kissimmee",
+"zip": "34747",
+"d": [
+[
+"2026-12-31",
+"11:30",
+"13:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 11:30 am to 1 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Promenade at Sunset Walk holds a Happy Noon Year Kids&rsquo; Party on Thursday, December 31, 2026, from 11:30 am to 1 pm in its North Roundabout. The Experience Kissimmee listing says admission and parking are free and the public is welcome, so families can ring in a daytime new year without staying up late.",
+"The listing names DJ Scotty B, sing-alongs with Mr. Harley, street performers, complimentary party favors and bubbles. The Noon Year&rsquo;s Eve confetti blast goes off at noon. The Promenade is also the home of Holiday Nights, which runs on select evenings through December 25 with a train that leaves from the North Pole Roundabout, according to Experience Kissimmee."
+],
+"tip": "Be in the roundabout by noon for the confetti blast, and keep some time for the sing-alongs first.",
+"host": [
+"Promenade at Sunset Walk",
+"https://sunsetwalk.com/events/happy-noon-year-kids-party/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Happy Noon Year Kids&rsquo; Party in Kissimmee",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3251 Margaritaville Blvd, Kissimmee, FL 34747",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "holiday-nights-celebration-kissimmee-fl",
+"raw_name": "Holiday Nights Celebration",
+"town": "Kissimmee",
+"tag": "Tree lighting",
+"venue": "Promenade at Sunset Walk",
+"street": "3251 Margaritaville Blvd",
+"loc": "Kissimmee",
+"zip": "34747",
+"d": [
+[
+"2026-11-19",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-11-20",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-11-21",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-11-22",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-11-27",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-11-28",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-11-29",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-12-03",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-12-06",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-12-10",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"22:00",
+""
+]
+],
+"when": "Thu November 19, Fri November 20, Sat November 21, Sun November 22, Fri November 27, Sat November 28, Sun November 29, Thu December 3, Fri December 4, Sat December 5, Sun December 6, Thu December 10, Fri December 11, Sat December 12, Sun December 13, Thu December 17, Fri December 18, Sat December 19, Sun December 20, Mon December 21, Tue December 22, Wed December 23, Thu December 24 and Fri December 25, 2026, 6 to 10 pm",
+"cost": "Free admission and parking",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Promenade at Sunset Walk hosts Holiday Nights on select evenings from November 19 to December 25, between 6 and 10 pm. Santa and his elves are on hand, along with tall toy soldier figures, and a 40-foot animated Christmas tree is lit each night at 6:30.",
+"Planned nights include simulated snow falls and s&rsquo;more fire pits near the restaurants. A local dance studio performs holiday numbers from 6 to 7:15 pm on December 14, 16 and 21. Some nights also bring craft and street markets or car shows. Admission and parking are free and the public is welcome. Paid extras include a small train tour and a trampoline ride."
+],
+"tip": "Nights run Thursday through Sunday in most weeks, then daily Dec 17 to 25. Check the date list before you go.",
+"host": [
+"Promenade at Sunset Walk",
+"https://sunsetwalk.com/events/holiday-nights/"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "Holiday Nights Celebration in Kissimmee",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3251 Margaritaville Blvd, Kissimmee, FL 34747",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "ice-featuring-the-polar-express-at-christmas-at-gaylord-palms-kissimmee-fl",
+"raw_name": "ICE! featuring The Polar Express at Christmas at Gaylord Palms",
+"town": "Kissimmee",
+"tag": "Santa visit",
+"venue": "Gaylord Palms Resort and Convention Center",
+"street": "6000 West Osceola Parkway",
+"loc": "Kissimmee",
+"zip": "",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Nov 13, 2026 to Jan 3, 2027",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"It includes a slide room with five two story ice slides."
+],
+"tip": "The attraction is kept at 9 degrees; Alpine Village also has ice tubing, a carousel and photos with Santa.",
+"host": [
+"Gaylord Palms Resort and Convention Center",
+"https://www.gaylordhotels.com/the-polar-express-featured-in-ice-the-immersive-christmas-attraction-at-gaylord-palms"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "ICE. featuring The Polar Express at Christmas at Gaylord Palms in Kissimmee",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6000 West Osceola Parkway, Kissimmee, FL ",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "pajama-jingles-kissimmee-fl",
+"raw_name": "Pajama Jingles",
+"town": "Kissimmee",
+"tag": "Holiday story time",
+"venue": "Hart Memorial Central Library",
+"street": "Lillie Room, 211 E Dakin Ave",
+"loc": "Kissimmee",
+"zip": "34741",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 to 11:30 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Preschool, ages 0 to 5",
+"body": [
+"The morning in the Lillie Room mixes festive stories with songs.",
+"Pajama Jingles is on Saturday, December 19, 2026, from 10:00 am to 11:30 am. The library lists it for ages 0 to 5, and the page gives no price and does not mention registration."
+],
+"tip": "Ninety minutes is a long sit for a baby or toddler, so bring a snack for afterward and be ready to step out if yours runs out of steam. Pajamas are the dress code, which makes for an easy Saturday morning.",
+"host": [
+"Osceola Library System",
+"https://osceolalibrary.libcal.com/event/16473079"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Pajama Jingles in Kissimmee",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Lillie Room, 211 E Dakin Ave, Kissimmee, FL 34741",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "santas-toy-drive-and-car-and-truck-show-kissimmee-fl",
+"raw_name": "Santa's Toy Drive and Car and Truck Show",
+"town": "Kissimmee",
+"tag": "Santa visit",
+"venue": "Promenade at Sunset Walk",
+"street": "3251 Margaritaville Blvd",
+"loc": "Kissimmee",
+"zip": "34747",
+"d": [
+[
+"2026-12-13",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 11 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Promenade at Sunset Walk hosts Santa&rsquo;s Toy Drive and Car and Truck Show on Sunday, December 13, 2026, from 11 am to 2 pm. The event listing on Experience Kissimmee, the county tourism site, says admission and parking are free and that Santa Claus makes special appearances from noon to 2 pm.",
+"It runs with the Osceola County Sheriff&rsquo;s Office Toy Drive Campaign, and the goal is 1,000 toys for children and families in need. Two new, unwrapped toys are suggested for car and truck owners and spectators, and cash gifts are accepted. The show also has music by DJ Jennifer and raffle prizes for show car owners."
+],
+"tip": "Bring two new, unwrapped toys and plan to see Santa between noon and 2 pm.",
+"host": [
+"Promenade at Sunset Walk",
+"https://sunsetwalk.com/events/santas-toy-drive-car-truck-show/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa&rsquo;s Toy Drive and Car and Truck Show in Kissimmee",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3251 Margaritaville Blvd, Kissimmee, FL 34747",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "steamworks-gingerbread-engineering-kissimmee-fl",
+"raw_name": "STEAMworks: Gingerbread Engineering",
+"town": "Kissimmee",
+"tag": "Holiday crafts",
+"venue": "West Osceola Library",
+"street": "Multipurpose Room, 305 Campus St",
+"loc": "Kissimmee",
+"zip": "34747",
+"d": [
+[
+"2026-12-23",
+"16:30",
+"17:30",
+""
+],
+[
+"2026-12-30",
+"16:30",
+"17:30",
+""
+]
+],
+"when": "Wed December 23 and Wed December 30, 2026, 4:30 to 5:30 pm (The library&rsquo;s page lists December 23 and shows December 30 as a further date for the same program.)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "School age, 6 to 11",
+"body": [
+"School age children explore the winter tradition of gingerbread houses and the engineering it takes to put one together.",
+"The session is on Wednesday, December 23, 2026, from 4:30 pm to 5:30 pm, and the page shows Wednesday, December 30 as a further date. It is for ages 6 to 11 and registration is required, with sign-up opening at 4:30 pm on Wednesday, November 25, 2026."
+],
+"tip": "Registration does not open until 4:30 pm on November 25, so set a reminder for that afternoon and sign up then. It is aimed at ages 6 to 11, and preschool siblings are better served by Pajama Jingles on December 19.",
+"host": [
+"Osceola Library System",
+"https://osceolalibrary.libcal.com/event/15079203"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "STEAMworks: Gingerbread Engineering in Kissimmee",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Multipurpose Room, 305 Campus St, Kissimmee, FL 34747",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "family-fun-ornament-painting-eatonville-fl",
+"raw_name": "Family Fun: Ornament Painting",
+"town": "Eatonville",
+"tag": "Holiday crafts",
+"venue": "Eatonville Branch Library",
+"street": "200 E. Kennedy Blvd.",
+"loc": "Eatonville",
+"zip": "32751",
+"d": [
+[
+"2026-12-21",
+"13:30",
+"14:30",
+""
+]
+],
+"when": "Monday, December 21, 2026, 1:30 to 2:30 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Recommended for families",
+"body": [
+"The Eatonville Branch hosts a festive family craft on Monday, December 21, from 1:30 to 2:30 pm. Families paint and decorate their own ornaments to take home and enjoy, a relaxed activity for the first days of school winter break.",
+"The program is recommended for families, and the library calendar takes registrations for it, so it is best to sign up ahead. No fee is listed. Eatonville is just north of Orlando near Maitland and Winter Park, and the branch is on East Kennedy Boulevard. Painting can get messy, so dressing kids in clothes that can handle a little paint is a good idea. The library recommends this program for families, so parents and caregivers can paint alongside their children."
+],
+"tip": "Sign up ahead through the library calendar, and dress kids for paint.",
+"host": [
+"Orange County Library System",
+"https://attend.ocls.org/event/17614036"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "Family Fun: Ornament Painting in Eatonville",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "200 E. Kennedy Blvd., Eatonville, FL 32751",
+"from": "/christmas-events/maitland-fl"
+},
+{
+"slug": "holiday-heatwave-maitland-fl",
+"raw_name": "Holiday Heatwave",
+"town": "Maitland",
+"tag": "Holiday event",
+"venue": "Maitland Public Library",
+"street": "Meeting Room, 501 S Maitland Ave",
+"loc": "Maitland",
+"zip": "32751",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 4 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Babies and toddlers, preschoolers and children",
+"body": [
+"Special guests from the North Pole are there for a meet and greet, and the afternoon also has crafts and activities for young children.",
+"It is Saturday, December 12, 2026 from 2:00 to 4:00 pm in the library&rsquo;s meeting room at 501 South Maitland Avenue, and it is listed for babies, toddlers, preschoolers and children. The page mentions no price and no registration. The library notes that it cannot guarantee the food served is free of nuts, soy or other allergens."
+],
+"tip": "If your child has a food allergy, plan around the sno-cones, since the library says it cannot promise the food is allergen free. Photos may be taken at library programs, so tell a staff member when you arrive if you do not want your family photographed.",
+"host": [
+"Maitland Public Library",
+"https://www.maitlandpubliclibrary.org/event/winter-wonderland-1591"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Heatwave in Maitland",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Meeting Room, 501 S Maitland Ave, Maitland, FL 32751",
+"from": "/christmas-events/maitland-fl"
+},
+{
+"slug": "jolly-jamboree-and-tree-lighting-in-downtown-ocoee-fl",
+"raw_name": "Jolly Jamboree and Tree Lighting in Downtown Ocoee",
+"town": "Ocoee",
+"tag": "Christmas parade",
+"venue": "City of Ocoee Parks and Leisure Services, Downtown Ocoee",
+"street": "Ocoee",
+"loc": "Ocoee",
+"zip": "34761",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 7 pm (Saturday, December 12, 1 to 7 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"City of Ocoee Parks and Leisure Services hosts its annual Jolly Jamboree and Tree Lighting on Saturday, December 12, 2026, from 1 to 7 pm in Downtown Ocoee. The city&rsquo;s calendar calls it a free event with a kids&rsquo; zone, special guests, a tree lighting and much more. The listing says Parks and Leisure Services will host the event.",
+"The city&rsquo;s special events page lists the Jolly Jamboree and Tree Lighting with a downloadable flyer and gives Parks and Leisure Services at 407-905-3180 for questions about the event. The city&rsquo;s calendar gives the location only as Downtown Ocoee, so check the flyer for the exact spot and the schedule."
+],
+"tip": "Open the city&rsquo;s flyer before you go for the schedule, since the calendar entry only lists the 1 to 7 pm window.",
+"host": [
+"City of Ocoee Parks and Leisure Services",
+"https://www.ocoee.org/calendar.aspx?EID=7278"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Jolly Jamboree and Tree Lighting in Downtown Ocoee",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Ocoee, FL 34761",
+"from": "/christmas-events/ocoee-fl"
+},
+{
+"slug": "gingerbread-at-the-alfond-inn-winter-park-fl",
+"raw_name": "Gingerbread at The Alfond Inn",
+"town": "Winter Park",
+"tag": "Gingerbread houses",
+"venue": "300 East New England Avenue",
+"street": "300 East New England Avenue",
+"loc": "Winter Park",
+"zip": "32789",
+"d": [
+[
+"2026-12-20",
+"15:00",
+"17:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 3 to 5 pm",
+"cost": "$47.41",
+"free": false,
+"ages": "All ages",
+"body": [
+"Gingerbread at The Alfond Inn is a Sunday afternoon decorating session in the hotel&rsquo;s Cafe, part of the inn&rsquo;s 12 Days of Alfond holiday program.",
+"Kids decorate a gingerbread house modeled on the inn with candy and icing, sip hot cocoa or cider to holiday music, and post wishes in Santa&rsquo;s mailbox at the Letters to Santa station."
+],
+"tip": "Arrive at 2:45 PM to settle in before decorating starts.",
+"host": [
+"The Alfond Inn at Rollins",
+"https://www.eventbrite.com/e/gingerbread-at-the-alfond-inn-tickets-2003271675508"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Gingerbread at The Alfond Inn in Winter Park",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "300 East New England Avenue, Winter Park, FL 32789",
+"from": "/christmas-events/winter-park-fl"
+},
+{
+"slug": "christmas-at-gaylord-palms-kissimmee-fl",
+"raw_name": "Christmas at Gaylord Palms",
+"town": "Kissimmee",
+"tag": "Story time with Mrs. Claus",
+"venue": "Gaylord Palms Resort",
+"street": "6000 W Osceola Pkwy",
+"loc": "Kissimmee",
+"zip": "34746",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027 (daily run; activity hours vary)",
+"cost": "Ticketed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Gaylord Palms turns its indoor atrium and Alpine Village into a holiday playground for the entire season. Kids can have their photo taken with Santa, decorate a gingerbread house at the decorating corner, throw real snowballs at targets, and slide down a snow hill. Mrs. Claus hosts a session of stories, sing-alongs and fresh cookies.",
+"The resort also builds a walk-through attraction of ice sculptures and runs a live holiday show, listed separately in this guide. Each activity is ticketed on its own, and the resort sells bundled passes that combine several of them, so families can pick the pieces that suit their kids. The Coca-Cola Christmas Caravan, with a polar bear meet and giveaways, visits for four days only, Nov 23 to 26. Day visitors and overnight guests are both welcome."
+],
+"tip": "Compare the bundle passes against single tickets before buying, and check each activity page for session times.",
+"host": [
+"Gaylord Palms Resort",
+"https://www.christmasatgaylordpalms.com/"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Christmas at Gaylord Palms in Kissimmee",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6000 W Osceola Pkwy, Kissimmee, FL 34746",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "pomp-snow-and-cirqueumstance-kissimmee-fl",
+"raw_name": "POMP, SNOW & CIRQUEumstance",
+"town": "Kissimmee",
+"tag": "Holiday show",
+"venue": "Gaylord Palms Resort",
+"street": "6000 W Osceola Pkwy",
+"loc": "Kissimmee",
+"zip": "34746",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027 (showtimes vary; check ticket page)",
+"cost": "Ticketed",
+"free": false,
+"ages": "All ages; children 3 and under free with a ticket",
+"body": [
+"This stage show runs through the whole Christmas season at the resort. It follows three friends named Pomp, Snow and Cirqueumstance, who bring music, wonder and acrobatics to a holiday celebration. The performance lasts about 35 minutes, which suits younger attention spans, and it combines live performers with animation.",
+"The cast includes 24 performers, and the host describes new acrobatic acts, illusions, original songs and a large costume wardrobe. The show is based on a storybook and TV special, so some children may recognize the characters. Little ones under four do not pay for admission when an adult buys a ticket, though they still need a ticket of their own. Tickets can also be added to a bundle pass or an overnight package, sold separately from the resort stay."
+],
+"tip": "Reserve a ticket for toddlers too, even though theirs is free. Showtimes are chosen when you buy.",
+"host": [
+"Gaylord Palms Resort",
+"https://www.christmasatgaylordpalms.com/cirque"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "POMP, SNOW &amp; CIRQUEumstance in Kissimmee",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6000 W Osceola Pkwy, Kissimmee, FL 34746",
+"from": "/christmas-events/kissimmee-fl"
+}
+],
+"/florida-events/lake-county/best-christmas-activities": [
+{
+"slug": "family-movie-day-holiday-double-feature-clermont-fl",
+"raw_name": "Family Movie Day: Holiday Double Feature",
+"town": "Clermont",
+"tag": "Holiday event",
+"venue": "Cooper Memorial Library",
+"street": "Community Room (108A and 108B), 2525 Oakley Seaver Dr",
+"loc": "Clermont",
+"zip": "34711",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Rudolph&rsquo;s Shiny New Year (1976) follows Rudolph as he searches for Happy, the baby New Year, before midnight on New Year&rsquo;s Eve, and Nestor the Long-Eared Christmas Donkey (1977) tells of a donkey with extra long ears on the road to Bethlehem. The Cooper Memorial Friends of the Library sponsor the screening.",
+"The movies play on Saturday, December 12, 2026, from 10:00 a.m. to 12:00 p.m. in Community Room 108A and 108B at Cooper Memorial Library. The event is listed for all ages. No price or sign-up appears on the library&rsquo;s page."
+],
+"tip": "Two films back to back fill the full two hours, which is a long sit for little ones. If your child tires easily, plan on one film and slip out between the two.",
+"host": [
+"Lake County Library System",
+"https://mylakelibrary.libcal.com/event/15069926"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Family Movie Day: Holiday Double Feature in Clermont",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Community Room (108A and 108B), 2525 Oakley Seaver Dr, Clermont, FL 34711",
+"from": "/christmas-events/clermont-fl"
+},
+{
+"slug": "moonlight-christmas-parade-and-santas-workshop-in-minneola-fl",
+"raw_name": "Moonlight Christmas Parade and Santa's Workshop in Minneola",
+"town": "Minneola",
+"tag": "Christmas parade",
+"venue": "the City of Minneola events page, South Main Avenue and Minneola Library",
+"street": "Minneola",
+"loc": "Minneola",
+"zip": "34715",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 9 pm (Saturday, December 12, parade at 6 PM and Santa&rsquo;s Workshop from 7 to 9 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Minneola&rsquo;s Moonlight Parade and Santa&rsquo;s Workshop takes over South Main Avenue on Saturday, December 12, 2026, with the city&rsquo;s events page listing 6 to 9 PM.",
+"The 9th Annual Moonlight Christmas Parade begins at 6 PM and travels along South Main Avenue from Virginia Street to Pearl Street, and viewers are asked to bring an unwrapped toy for Santa&rsquo;s sleigh."
+],
+"tip": "Bring an unwrapped toy for Santa&rsquo;s sleigh and plan to walk to the library after the parade.",
+"host": [
+"the City of Minneola events page",
+"https://www.minneola.us/recreation/events/26131"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Moonlight Christmas Parade and Santa&rsquo;s Workshop in Minneola",
+"ty": "santa lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Minneola, FL 34715",
+"from": "/christmas-events/clermont-fl"
+},
+{
+"slug": "santa-visits-cooper-memorial-library-clermont-fl",
+"raw_name": "Santa Visits Cooper Memorial Library",
+"town": "Clermont",
+"tag": "Story time with Santa",
+"venue": "Cooper Memorial Library",
+"street": "Community Room (108A and 108B), 2525 Oakley Seaver Dr",
+"loc": "Clermont",
+"zip": "34711",
+"d": [
+[
+"2026-12-10",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 11 am to noon",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages, with children 0 to 11 in mind",
+"body": [
+"The visit takes place in the library&rsquo;s two-part Community Room and is part of the Lake County Library System&rsquo;s youth programming.",
+"Santa&rsquo;s visit is on Thursday, December 10, 2026, from 11:00 a.m. to 12:00 p.m. in Community Room 108A and 108B at Cooper Memorial Library. The library lists it for all ages, naming children from birth to 5 and 6 to 11. The page shows no price and no registration step."
+],
+"tip": "This is a weekday late-morning visit, so it fits toddlers and preschoolers best unless school is out. Stories come with the photos and the whole thing lasts one hour, so arrive at 11:00 to hear the reading and bring your own camera or phone.",
+"host": [
+"Lake County Library System",
+"https://mylakelibrary.libcal.com/event/17240900"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Visits Cooper Memorial Library in Clermont",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Community Room (108A and 108B), 2525 Oakley Seaver Dr, Clermont, FL 34711",
+"from": "/christmas-events/clermont-fl"
+},
+{
+"slug": "storytime-with-santa-and-mrs-claus-at-minneola-library-fl",
+"raw_name": "Storytime with Santa and Mrs. Claus at Minneola Library",
+"town": "Minneola",
+"tag": "Santa visit",
+"venue": "Minneola Schoolhouse Library",
+"street": "302 W Pearl St",
+"loc": "Minneola",
+"zip": "34715",
+"d": [
+[
+"2026-12-10",
+"10:30",
+"11:00",
+""
+],
+[
+"2026-12-11",
+"10:30",
+"11:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 10:30 to 11 am; Friday, December 11, 2026, 10:30 to 11 am",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children 0 to 5",
+"body": [
+"The Minneola Library lists Storytime with Santa and Mrs. Claus for children ages 0 to 5 on the Lake County Library System calendar. The entry shows 10:30 to 11 am on Thursday, December 10, 2026, and carries through to Friday, December 11, so families can pick either morning.",
+"The library is the Minneola Schoolhouse Library at 302 West Pearl Street, a few miles from downtown Clermont, and Minneola has no separate page, so the event sits with Clermont. The calendar shows no price and no registration step, so call the library to confirm before coming."
+],
+"tip": "Pick the morning that suits nap time, since the calendar entry spans Thursday and Friday.",
+"host": [
+"Lake County Library System, Minneola Schoolhouse Library",
+"https://mylakelibrary.libcal.com/event/17944227"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Storytime with Santa and Mrs. Claus at Minneola Library",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "302 W Pearl St, Minneola, FL 34715",
+"from": "/christmas-events/clermont-fl"
+},
+{
+"slug": "51st-annual-cracker-christmas-parade-and-festival-in-umatilla-fl",
+"raw_name": "51st Annual Cracker Christmas Parade and Festival in Umatilla",
+"town": "Umatilla",
+"tag": "Christmas parade",
+"venue": "Downtown Umatilla",
+"street": "23 South Central Avenue",
+"loc": "Umatilla",
+"zip": "32784",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am to 2 pm (Saturday, December 12, 9 AM to 2 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Umatilla Chamber of Commerce lists the 51st Annual Cracker Christmas Parade and Festival on Saturday, December 12, 2026 from 9 AM to 2 PM, with the theme ORANGE you glad it&rsquo;s Christmas.",
+"The chamber&rsquo;s calendar asks parade participants and festival vendors to email the chamber at Umatilla@UmatillaChamber.org for details."
+],
+"tip": "Arrive early since parade line-up starts at dawn and the route fills quickly.",
+"host": [
+"the Umatilla Chamber of Commerce events calendar",
+"https://www.umatillachamber.org/umatillaevents/events"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "51st Annual Cracker Christmas Parade and Festival in Umatilla",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "23 South Central Avenue, Umatilla, FL 32784",
+"from": "/christmas-events/eustis-fl"
+},
+{
+"slug": "festive-friday-in-ferran-eustis-fl",
+"raw_name": "Festive Friday in Ferran",
+"town": "Eustis",
+"tag": "Santa visit",
+"venue": "Ferran Park",
+"street": "250 Ferran Park Dr",
+"loc": "Eustis",
+"zip": "32726",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Festive Friday in Ferran is a free family night on Friday, December 11, 2026, from 6 to 9 pm at Ferran Park. The Eustis Events team and the Parks and Recreation Department show a Movie in the Park of The Grinch, with free popcorn for people watching the movie.",
+"Kids can ride the trackless train, get photos with Santa on the bandshell, jump in the inflatables and play on the Extreme Game Truck. Cottage food vendors are on site too. The city&rsquo;s event page lists the cost as free and gives the Eustis Events office phone as 352-483-5491."
+],
+"tip": "Bring a blanket or low chairs for The Grinch and go to the train and Santa first while the lines are short.",
+"host": [
+"City of Eustis Events and Communication",
+"https://www.eustis.org/Residents/Events/Festive-Friday-in-Ferran"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Festive Friday in Ferran in Eustis",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "250 Ferran Park Dr, Eustis, FL 32726",
+"from": "/christmas-events/eustis-fl"
+},
+{
+"slug": "winter-fest-and-christmas-parade-at-carver-park-eustis-fl",
+"raw_name": "Winter Fest and Christmas Parade at Carver Park",
+"town": "Eustis",
+"tag": "Santa visit",
+"venue": "Carver Park",
+"street": "2214 E Bates Ave",
+"loc": "Eustis",
+"zip": "32726",
+"d": [
+[
+"2026-12-19",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 5 to 9 pm (The parade starts at 5 pm and Winter Fest starts at 6 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Eustis Parks and Recreation holds Winter Fest at Carver Park on Saturday, December 19, 2026. A holiday parade, put on with the Eustis Community Alliance, starts at 5 pm, and Winter Fest follows at 6 pm. The city lists free admission.",
+"Santa gives a special gift to every child. The evening also has snow in Florida, hot cocoa, a DJ with holiday music, carnival games, holiday crafts, food trucks and holiday photo spots. The park is at 2214 East Bates Avenue. The page names no age limit, so it reads as an all ages event."
+],
+"tip": "Plan to be at the park by 5 pm so you can see the parade and still have time for crafts and games before Santa&rsquo;s gifts.",
+"host": [
+"City of Eustis Parks and Recreation",
+"https://www.eustis.org/Residents/Events/Winter-Fest"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Winter Fest and Christmas Parade at Carver Park in Eustis",
+"ty": "santa parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2214 E Bates Ave, Eustis, FL 32726",
+"from": "/christmas-events/eustis-fl"
+},
+{
+"slug": "fruitland-park-hometown-christmas-fl",
+"raw_name": "Fruitland Park Hometown Christmas",
+"town": "Fruitland Park",
+"tag": "Santa visit",
+"venue": "Fruitland Park City Hall",
+"street": "506 W. Berckman Street",
+"loc": "Fruitland Park",
+"zip": "34731",
+"d": [
+[
+"2026-12-11",
+"17:30",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5:30 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Berckman Street. The Fruitland Park Parks and Recreation Department runs it.",
+"Planned activities include local entertainment, a live DJ and holiday music, bounce houses, laser tag, free children&rsquo;s activities, holiday photo spots and a visit from Mr. and Mrs. Claus, who traditionally arrive by fire truck. Food trucks and vendors sell food, drinks and merchandise, and the outdoor event may change for severe weather."
+],
+"tip": "Be there near the 5:30 pm start to see Mr. and Mrs. Claus arrive by fire truck.",
+"host": [
+"Fruitland Park Parks and Recreation Department",
+"https://www.fruitlandpark.org/arts-recreation-and-culture/events/signature-events/hometown-christmas-marketplace/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Fruitland Park Hometown Christmas",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "506 W. Berckman Street, Fruitland Park, FL 34731",
+"from": "/christmas-events/fruitland-park-fl"
+},
+{
+"slug": "2nd-friday-block-party-and-tree-lighting-at-lake-david-park-groveland-fl",
+"raw_name": "2nd Friday Block Party and Tree Lighting at Lake David Park",
+"town": "Groveland",
+"tag": "Christmas lights",
+"venue": "Lake David Park",
+"street": "243 S Lake Ave",
+"loc": "Groveland",
+"zip": "34736",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 to 9 pm (The tree lighting ceremony is at 7 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The City of Groveland combines its 2nd Friday Block Party with a Christmas tree lighting on Friday, December 11, 2026, from 5 to 9 pm at Lake David Park. The city&rsquo;s calendar describes a festive evening of holiday cheer, live music and Christmas fun for the whole family.",
+"The city&rsquo;s calendar puts the tree lighting ceremony at 7 pm, in the heart of Groveland. The listings we found do not print a price or an age limit, so it reads as an all ages event. The park&rsquo;s Lake Avenue address appears as 243 South Lake Avenue on the city&rsquo;s event pages."
+],
+"tip": "Come for the live music early in the evening and stake out a spot near the tree well before the 7 pm lighting.",
+"host": [
+"City of Groveland",
+"https://www.groveland-fl.gov/839/Christmas-Tree-Lighting-Block-Party---12"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "2nd Friday Block Party and Tree Lighting at Lake David Park in Groveland",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "243 S Lake Ave, Groveland, FL 34736",
+"from": "/christmas-events/groveland-fl"
+},
+{
+"slug": "a-visit-with-santa-storytime-and-muppet-christmas-carol-at-marion-groveland-fl",
+"raw_name": "A Visit with Santa Storytime and Muppet Christmas Carol at Marion Baysinger Memorial Library",
+"town": "Groveland",
+"tag": "Santa visit",
+"venue": "Marion Baysinger Memorial County Library",
+"street": "756 W Broad St",
+"loc": "Groveland",
+"zip": "34736",
+"d": [
+[
+"2026-12-09",
+"10:30",
+"11:00",
+""
+],
+[
+"2026-12-21",
+"13:00",
+"14:30",
+""
+]
+],
+"when": "Wednesday, December 9, 2026, 10:30 to 11 am; Monday, December 21, 2026, 1 to 2:30 pm (A Visit with Santa Storytime is Wednesday, December 9, for ages 0 to 5. Movie Monday shows The Muppet Christmas Carol on Monday, December 21, for all ages.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Storytime ages 0 to 5; movie all ages",
+"body": [
+"The Marion Baysinger Memorial County Library lists two Christmas programs on the Lake County Library System calendar. A Visit with Santa Storytime is Wednesday, December 9, 2026, from 10:30 to 11 am for children ages 0 to 5. Movie Monday is Monday, December 21, from 1 to 2:30 pm.",
+"Movie Monday shows The Muppet Christmas Carol and is listed for all ages. Both programs are in the library&rsquo;s main area at 756 West Broad Street. The calendar entries we found do not print a price or mention registration, so call the library if you want to confirm."
+],
+"tip": "Santa&rsquo;s storytime is short at half an hour, so arrive on time and sit near the front with little ones.",
+"host": [
+"Lake County Library System, Marion Baysinger Memorial County Library",
+"https://mylakelibrary.libcal.com/event/17100314"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Visit with Santa Storytime and Muppet Christmas Carol at Marion Baysinger Memorial Library in Groveland",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "756 W Broad St, Groveland, FL 34736",
+"from": "/christmas-events/groveland-fl"
+},
+{
+"slug": "groveland-35th-annual-christmas-parade-fl",
+"raw_name": "Groveland 35th Annual Christmas Parade",
+"town": "Groveland",
+"tag": "Christmas parade",
+"venue": "Lake David Park",
+"street": "243 S Lake Ave",
+"loc": "Groveland",
+"zip": "34736",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Groveland holds its 35th Annual Christmas Parade on Saturday, December 12, 2026, from 10 am to noon, at Lake David Park. The city&rsquo;s calendar lists the parade as a city event, and public parades are free to watch.",
+"The city page says the parade takes place at Lake David Park on South Lake Avenue. It sits the morning after the 2nd Friday Block Party and tree lighting at the same park, so families can plan two Groveland holiday outings in one weekend."
+],
+"tip": "Groveland&rsquo;s block party and tree lighting is the night before at the same park, so you can do both on one weekend.",
+"host": [
+"City of Groveland",
+"https://www.groveland-fl.gov/741/Groveland-Christmas-Parade"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Groveland 35th Annual Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "243 S Lake Ave, Groveland, FL 34736",
+"from": "/christmas-events/groveland-fl"
+},
+{
+"slug": "lake-county-christmas-at-nathaniel-community-gymnasium-groveland-fl",
+"raw_name": "Lake County Christmas at Nathaniel Community Gymnasium",
+"town": "Groveland",
+"tag": "Santa visit",
+"venue": "Nathaniel Community Gymnasium",
+"street": "13806 SR-33",
+"loc": "Groveland",
+"zip": "34736",
+"d": [
+[
+"2026-12-19",
+"16:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 4 to 8 pm (Families register for toys ahead of time through a link on the host&rsquo;s page.)",
+"cost": "Free",
+"free": true,
+"ages": "Toy recipients are newborn to 18",
+"body": [
+"Empowering Young People holds Lake County Christmas on Saturday, December 19, 2026, from 4 to 8 pm at the Nathaniel Community Gymnasium on State Road 33. The host&rsquo;s page describes a free Christmas for Lake County families with gifts, Santa photos, performances, pizza and hot chocolate.",
+"Children from newborn to age 18 can receive a toy, and families register for a toy through a link on the host&rsquo;s page. The page says volunteers must be 13 or older. Pizza comes from Marco&rsquo;s and the hot chocolate from Nana&rsquo;s, according to the host."
+],
+"tip": "Register for a toy on the host&rsquo;s page before the day, since the gifts are matched to registrations.",
+"host": [
+"Empowering Young People",
+"https://empoweringyp.com/lake-county-christmas/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Lake County Christmas at Nathaniel Community Gymnasium in Groveland",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "13806 SR-33, Groveland, FL 34736",
+"from": "/christmas-events/groveland-fl"
+},
+{
+"slug": "elf-university-at-cottom-farms-christmas-village-lady-lake-fl",
+"raw_name": "Elf University at Cottom Farm's Christmas Village",
+"town": "Lady Lake",
+"tag": "Elf school",
+"venue": "4650 Marion County Road",
+"street": "4650 Marion County Road",
+"loc": "Lady Lake",
+"zip": "32159",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"10:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 to 10 am",
+"cost": "$20 per child",
+"free": false,
+"ages": "Ages 1 to 12",
+"body": [
+"Elf University is a one hour elf training morning at Cottom Farm&rsquo;s Christmas Village, a holiday farm on Marion County Road in Lady Lake. Kids come in holiday outfits to become Santa&rsquo;s newest helpers. Space is limited and registration is required.",
+"Kids ride a festive hayride, make holiday crafts, play elf training games and challenges, eat a snack, pose for photos and hear story time with Mrs. Claus, then receive an official Elf Graduation Certificate."
+],
+"tip": "Dress kids in holiday outfits for the graduation photo.",
+"host": [
+"Cottom Farm&rsquo;s Christmas Village",
+"https://www.eventbrite.com/e/cottom-farms-christmas-village-presents-elf-university-tickets-2000420799461"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Elf University at Cottom Farm&rsquo;s Christmas Village in Lady Lake",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4650 Marion County Road, Lady Lake, FL 32159",
+"from": "/christmas-events/lady-lake-fl"
+},
+{
+"slug": "christmas-programs-at-leesburg-public-library-fl",
+"raw_name": "Christmas Programs at Leesburg Public Library",
+"town": "Leesburg",
+"tag": "Christmas crafts",
+"venue": "Leesburg Public Library",
+"street": "100 E Main St",
+"loc": "Leesburg",
+"zip": "34748",
+"d": [
+[
+"2026-12-05",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-11",
+"13:00",
+"14:30",
+""
+],
+[
+"2026-12-16",
+"10:30",
+"12:30",
+""
+],
+[
+"2026-12-18",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 2 to 4 pm; Friday, December 11, 2026, 1 to 2:30 pm; Wednesday, December 16, 2026, 10:30 am to 12:30 pm; Friday, December 18, 2026, 1 to 2 pm (The Ornament Workshop for Christmas at Fire Station 61 is Saturday, December 5. A Christmas Carol with Duffy Hudson is Friday, December 11. Christmas at Fire Station 61 is Wednesday, December 16. Christmas: Past and Present with Mollie Magee is Friday, December 18.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Leesburg Public Library has four all ages Christmas programs in December 2026. An Ornament Workshop for Christmas at Fire Station 61 is Saturday, December 5, from 2 to 4 pm, and Christmas at Fire Station 61 follows on Wednesday, December 16, from 10:30 am to 12:30 pm.",
+"A Christmas Carol with Duffy Hudson is Friday, December 11, from 1 to 2:30 pm, and Christmas: Past and Present with Mollie Magee is Friday, December 18, from 1 to 2 pm. The Lake County Library System calendar prints no price for these programs and does not mention registration."
+],
+"tip": "Make the ornament on December 5 and bring it to Christmas at Fire Station 61 on December 16.",
+"host": [
+"Lake County Library System, Leesburg Public Library",
+"https://mylakelibrary.libcal.com/event/18002524"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Programs at Leesburg Public Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 E Main St, Leesburg, FL 34748",
+"from": "/christmas-events/leesburg-fl"
+},
+{
+"slug": "every-christmas-story-ever-told-and-then-some-leesburg-fl",
+"raw_name": "Every Christmas Story Ever Told (And Then Some)",
+"town": "Leesburg",
+"tag": "Holiday show",
+"venue": "Melon Patch Players, Melon Patch Theatre",
+"street": "122 W. Main St",
+"loc": "Leesburg",
+"zip": "34748",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "2026: Dec 4 to 20, Fri and Sat 7 pm, Sun 2 pm (Sat Dec 12 at 2 pm)",
+"cost": "$25 adults, $15 students with ID",
+"free": false,
+"ages": "All ages",
+"body": [
+"Melon Patch Players opens Every Christmas Story Ever Told (And Then Some) on Friday, Dec. 4, 2026, at 7 p.m. at Melon Patch Theatre, 122 W. Main Street in Leesburg. Tickets are $25 for adults and $15 for students with ID.",
+"The run covers three weekends. Evening shows are at 7 p.m. on Dec. 4, 5, 11, 18 and 19. Matinees at 2 p.m. fall on Dec. 6, 12, 13 and 20. Groups of 15 or more pay $22 each and book through the box office at (352) 787-3013. The theater sits on West Main Street in Leesburg, and the Dec. 4 opener is the first of nine listed performances."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Melon Patch Players",
+"https://melonpatchplayers.org/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Every Christmas Story Ever Told (And Then Some) in Leesburg",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "122 W. Main St, Leesburg, FL 34748",
+"from": "/christmas-events/leesburg-fl"
+},
+{
+"slug": "leesburg-christmas-festival-and-59th-annual-christmas-parade-fl",
+"raw_name": "Leesburg Christmas Festival and 59th Annual Christmas Parade",
+"town": "Leesburg",
+"tag": "Holiday parade",
+"venue": "Towne Square and Main Street",
+"street": "Historic Downtown Leesburg, Main Street",
+"loc": "Leesburg",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The festival begins at 1 pm in Towne Square in Historic Downtown Leesburg, and the parade starts at 6 pm along Main Street.",
+"Festival activities include an ice skating rink, a snow slide, local craft vendors, food and holiday treats, a visit with Santa Claus and live music from The 789&rsquo;s. This year&rsquo;s parade theme is Let It Snow, with floats and marching groups, and families and community groups can apply to march."
+],
+"tip": "Come for the afternoon rink and snow slide, then find a spot on Main Street before the 6 pm parade.",
+"host": [
+"City of Leesburg Special Events",
+"https://www.leesburgflorida.gov/activities/recreation/christmas_festival___parade.php"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Leesburg Christmas Festival and 59th Annual Christmas Parade",
+"ty": "parade",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Historic Downtown Leesburg, Main Street, Leesburg, FL ",
+"from": "/christmas-events/leesburg-fl"
+},
+{
+"slug": "snow-in-the-park-mount-dora-fl",
+"raw_name": "Snow in the Park",
+"town": "Mount Dora",
+"tag": "Holiday event",
+"venue": "Elizabeth Evans Park",
+"street": "100 North Donnelly Street",
+"loc": "Mount Dora",
+"zip": "32757",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The city lists it as an all-day event. Check the city calendar closer to the date for the schedule."
+],
+"tip": "The city lists it as all day without set times, so check the calendar listing the week before.",
+"host": [
+"City of Mount Dora",
+"https://www.mountdora.gov/Calendar.aspx?EID=18601"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Snow in the Park in Mount Dora",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "100 North Donnelly Street, Mount Dora, FL 32757",
+"from": "/christmas-events/mount-dora-fl"
+},
+{
+"slug": "cookies-with-santa-at-the-tavares-public-works-operation-center-fl",
+"raw_name": "Cookies with Santa at the Tavares Public Works Operation Center",
+"town": "Tavares",
+"tag": "Santa visit",
+"venue": "Public Works Operation Center",
+"street": "920 Captain Haynes Rd",
+"loc": "Tavares",
+"zip": "32778",
+"d": [
+[
+"2026-12-17",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 5 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Tavares hosts Cookies with Santa on Thursday, December 17, 2026, from 5 to 7 pm at the Public Works Operation Center on Captain Haynes Road. The city&rsquo;s calendar lists the event as free and describes cookies and a visit with Santa.",
+"The calendar page links a 2026 flyer but names no age limit and no registration step. The Operation Center is the city&rsquo;s public works building, so it is a different spot from the downtown Tavares Christmas parade and festival in Wooton Park."
+],
+"tip": "Check the city&rsquo;s flyer link on the calendar page for any registration or arrival details before you go.",
+"host": [
+"City of Tavares",
+"https://www.tavaresfl.gov/Calendar.aspx?EID=5292"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Cookies with Santa at the Tavares Public Works Operation Center",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "920 Captain Haynes Rd, Tavares, FL 32778",
+"from": "/christmas-events/tavares-fl"
+},
+{
+"slug": "spanish-story-time-christmas-edition-at-tavares-public-library-fl",
+"raw_name": "Spanish Story Time Christmas Edition at Tavares Public Library",
+"town": "Tavares",
+"tag": "Storytime",
+"venue": "Tavares Public Library, Children's Program Room",
+"street": "314 N New Hampshire Ave",
+"loc": "Tavares",
+"zip": "32778",
+"d": [
+[
+"2026-12-18",
+"10:00",
+"10:45",
+""
+]
+],
+"when": "Friday, December 18, 2026, 10 to 10:45 am",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children 0 to 5",
+"body": [
+"Tavares Public Library offers a Spanish Story Time Christmas Edition on Friday, December 18, 2026, from 10 to 10:45 am in the Children&rsquo;s Program Room. The Lake County Library System calendar lists it for children from babies to age 5.",
+"The listing prints no price and does not mention registration, so families may want to ask the library before coming. The library is at 314 North New Hampshire Avenue, near downtown Tavares, and the calendar shows it as an in person story time."
+],
+"tip": "Story times for this age are short, so arrive a few minutes early to get a spot in the program room.",
+"host": [
+"Lake County Library System, Tavares Public Library",
+"https://mylakelibrary.libcal.com/event/17752797"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Spanish Story Time Christmas Edition at Tavares Public Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "314 N New Hampshire Ave, Tavares, FL 32778",
+"from": "/christmas-events/tavares-fl"
+},
+{
+"slug": "cookies-with-santa-wildwood-fl",
+"raw_name": "Cookies with Santa",
+"town": "Wildwood",
+"tag": "Santa visit",
+"venue": "Wildwood Community Center",
+"street": "6500 Powell Rd",
+"loc": "Wildwood",
+"zip": "34785",
+"d": [
+[
+"2026-12-18",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 6 pm to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Cookies with Santa is a free holiday evening at the Wildwood Community Center, 6500 Powell Rd, on Friday, December 18, 2026, from 6 to 8 pm, with a sensory-friendly hour starting at 5 pm. The City of Wildwood Parks and Recreation Department hosts it, and it is also listed by Discover Sumter, Sumter County&rsquo;s tourism site.",
+"Children can meet Santa and take a picture, decorate Christmas cookies and have their faces painted. There is a hot cocoa bar, free giveaways and raffles for all ages."
+],
+"tip": "Bring a camera or phone for the Santa picture; cookie decorating and cocoa are part of the free evening.",
+"host": [
+"City of Wildwood Parks and Recreation",
+"https://www.discoversumterfl.com/site-map/events/p/event/40802/cookies-with-santa"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Cookies with Santa in Wildwood",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "6500 Powell Rd, Wildwood, FL 34785",
+"from": "/christmas-events/the-villages-fl"
+},
+{
+"slug": "holly-jolly-arts-and-crafts-festival-the-villages-fl",
+"raw_name": "Holly Jolly Arts and Crafts Festival",
+"town": "The Villages",
+"tag": "Christmas market",
+"venue": "Lake Sumter Landing Market Square",
+"street": "1020 Lake Sumter Landing",
+"loc": "The Villages",
+"zip": "32162",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"",
+"2026-12-13"
+]
+],
+"when": "Saturday, December 12, 2026 to Sunday, December 13, 2026, 10 am to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"It is run by The Villages Entertainment and admission is free.",
+"Families can browse handmade work from local artisans, eat from food trucks and listen to live entertainment on the square. The organizer describes it as suited to friends and families."
+],
+"tip": "It runs both days with the same hours, so Sunday can be a calmer choice with little ones.",
+"host": [
+"The Villages Entertainment",
+"https://www.thevillagesentertainment.com/seasonal-events/lake-sumter-landing-holly-jolly-arts-and-crafts-festival/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holly Jolly Arts and Crafts Festival in The Villages",
+"ty": "crafts market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1020 Lake Sumter Landing, The Villages, FL 32162",
+"from": "/christmas-events/the-villages-fl"
+},
+{
+"slug": "fiber-arts-junior-macrame-a-holiday-tree-winter-garden-fl",
+"raw_name": "Fiber Arts Junior: Macramé a Holiday Tree",
+"town": "Winter Garden",
+"tag": "Holiday crafts",
+"venue": "Horizon West Branch Library",
+"street": "Training Room 2, 4657 Hamlin Groves Trail",
+"loc": "Winter Garden",
+"zip": "34787",
+"d": [
+[
+"2026-12-19",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10:30 to 11:30 am",
+"cost": "No price listed, registration required",
+"free": false,
+"ages": "Ages 6 to 12",
+"body": [
+"The class calls for some fine motor control plus simple cutting and threading. Cord comes from a limited library supply, and children may bring their own if they want a particular color.",
+"The class meets on Saturday, December 19, 2026, from 10:30 to 11:30 a.m. in Training Room 2 at the Horizon West Branch, 4657 Hamlin Groves Trail. It is recommended for ages 6 to 12 and registration is required. The listing showed the class as full when it was checked and does not give a price."
+],
+"tip": "Children 10 and under need a caregiver in the library; you can sit in if there is room or wait where you can see the classroom door. Because the class was listed as full, look at the page again for openings before you promise it to your child.",
+"host": [
+"Orange County Library System",
+"https://attend.ocls.org/event/17542404"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Fiber Arts Junior: Macramé a Holiday Tree in Winter Garden",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Training Room 2, 4657 Hamlin Groves Trail, Winter Garden, FL 34787",
+"from": "/christmas-events/winter-garden-fl"
+},
+{
+"slug": "holiday-cookie-decorating-winter-garden-fl",
+"raw_name": "Holiday Cookie Decorating",
+"town": "Winter Garden",
+"tag": "Holiday crafts",
+"venue": "Horizon West Branch Library",
+"street": "4657 Hamlin Groves Trail",
+"loc": "Winter Garden",
+"zip": "34787",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 2 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Recommended for ages 6 to 12",
+"body": [
+"The Horizon West Branch library in Winter Garden hosts Holiday Cookie Decorating on Saturday, December 12, from 1 to 2 pm. Kids learn simple techniques to dress up holiday cookies for the season and get to decorate their own.",
+"The program is recommended for ages 6 to 12, and registration is required. Food is served, so the library asks families to speak with staff about any food allergies. A responsible adult or caregiver must accompany children age 10 and under while they are in the library. No fee is listed for the program. The Horizon West Branch is on Hamlin Groves Trail in Winter Garden, west of Orlando. Spots in hands on food programs tend to fill, so registering early is a good idea."
+],
+"tip": "Register ahead and tell staff about any food allergies. Children 10 and under need an adult with them in the library.",
+"host": [
+"Orange County Library System",
+"https://attend.ocls.org/event/17522791"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "Holiday Cookie Decorating in Winter Garden",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4657 Hamlin Groves Trail, Winter Garden, FL 34787",
+"from": "/christmas-events/winter-garden-fl"
+},
+{
+"slug": "in-his-name-we-dance-winter-garden-fl",
+"raw_name": "In His Name...We Dance",
+"town": "Winter Garden",
+"tag": "Holiday show",
+"venue": "Garden Theatre on Plant",
+"street": "160 West Plant Street",
+"loc": "Winter Garden",
+"zip": "34787",
+"d": [
+[
+"2026-12-23",
+"14:00",
+"",
+""
+],
+[
+"2026-12-23",
+"17:00",
+"",
+""
+],
+[
+"2026-12-23",
+"20:00",
+"",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 2 pm; Wednesday, December 23, 2026, 5 pm; Wednesday, December 23, 2026, 8 pm, 2 pm; Wednesday, December 23, 2026, 2 pm; Wednesday, December 23, 2026, 5 pm; Wednesday, December 23, 2026, 8 pm, 5 pm; Wednesday, December 23, 2026, 2 pm; Wednesday, December 23, 2026, 5 pm; Wednesday, December 23, 2026, 8 pm, 8 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"The show runs just over an hour."
+],
+"tip": "Tickets are sold online only, with pre-sale opening Nov 15, 2026. The show is just over an hour, a manageable length for young kids.",
+"host": [
+"CDPA Performing Ensemble at Garden Theatre on Plant",
+"https://dnaproductions.thundertix.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "In His Name.We Dance in Winter Garden",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "160 West Plant Street, Winter Garden, FL 34787",
+"from": "/christmas-events/winter-garden-fl"
+},
+{
+"slug": "movie-and-a-craft-windermere-fl",
+"raw_name": "Movie and a Craft",
+"town": "Windermere",
+"tag": "Holiday crafts",
+"venue": "Windermere Branch Library",
+"street": "530 Main St.",
+"loc": "Windermere",
+"zip": "34786",
+"d": [
+[
+"2026-12-23",
+"14:00",
+"15:30",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 2 to 3:30 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Recommended for ages 6 to 12",
+"body": [
+"The Windermere Branch hosts Movie and a Craft on Wednesday, December 23, from 2 to 3:30 pm. Kids watch a seasonal film while making a festive craft to take home, a calm indoor afternoon during the busy days just before Christmas.",
+"The program is recommended for ages 6 to 12, and registration is required. Food is served, and the library can provide a list of ingredients on request for families managing allergies. No fee is listed. The Windermere Branch is on Main Street in the town of Windermere, west of Orlando near Dr. Phillips. It is a nice option for a low key afternoon when kids are out of school and a short program helps break up the day."
+],
+"tip": "Registration is required. Ask staff for the ingredient list if your child has food allergies.",
+"host": [
+"Orange County Library System",
+"https://attend.ocls.org/event/17620920"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "Movie and a Craft in Windermere",
+"ty": "show crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "530 Main St., Windermere, FL 34786",
+"from": "/christmas-events/winter-garden-fl"
+},
+{
+"slug": "the-nutcracker-suite-by-orlando-dance-conservatory-winter-garden-fl",
+"raw_name": "The Nutcracker Suite by Orlando Dance Conservatory",
+"town": "Winter Garden",
+"tag": "The Nutcracker",
+"venue": "10393 Seidel Road",
+"street": "10393 Seidel Road",
+"loc": "Winter Garden",
+"zip": "34787",
+"d": [
+[
+"2026-12-19",
+"18:00",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 6 pm",
+"cost": "Ticketed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Nutcracker Suite is a holiday ballet by the students of Orlando Dance Conservatory, staged in the Horizon High School auditorium in Horizon West. It follows Clara from Drosselmeyer&rsquo;s gift to the Land of Sweets. Tchaikovsky&rsquo;s score carries the story.",
+"Kids watch the battle of toy soldiers and mice, the Snow Forest and the Sugar Plum Fairy&rsquo;s court, danced by young performers close to their own age. The program is a good first ballet for young children because the dancers are students, and the show keeps the familiar order of party scene, battle, snow and sweets."
+],
+"tip": "Arrive at 5:15 PM for good seats.",
+"host": [
+"Orlando Dance Conservatory",
+"https://www.eventbrite.com/e/the-nutcracker-suite-tickets-2002970401389"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "The Nutcracker Suite by Orlando Dance Conservatory in Winter Garden",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10393 Seidel Road, Winter Garden, FL 34787",
+"from": "/christmas-events/winter-garden-fl"
+},
+{
+"slug": "the-magic-of-christmas-at-the-orange-blossom-opry-weirsdale-fl",
+"raw_name": "The Magic of Christmas at the Orange Blossom Opry",
+"town": "Weirsdale",
+"tag": "Holiday show",
+"venue": "Orange Blossom Opry",
+"street": "16439 SE 138th Terrace",
+"loc": "Weirsdale",
+"zip": "32195",
+"d": [
+[
+"2026-12-04",
+"19:00",
+"",
+""
+],
+[
+"2026-12-10",
+"19:00",
+"",
+""
+],
+[
+"2026-12-11",
+"19:00",
+"",
+""
+],
+[
+"2026-12-13",
+"14:30",
+"",
+""
+],
+[
+"2026-12-13",
+"19:00",
+"",
+""
+],
+[
+"2026-12-17",
+"19:00",
+"",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"",
+""
+],
+[
+"2026-12-19",
+"14:30",
+"",
+""
+],
+[
+"2026-12-19",
+"19:00",
+"",
+""
+],
+[
+"2026-12-20",
+"14:30",
+"",
+""
+]
+],
+"when": "Friday, December 4, 2026, 7 pm; Thursday, December 10, 2026, 7 pm; Friday, December 11, 2026, 7 pm; Sunday, December 13, 2026, 2:30 pm; Sunday, December 13, 2026, 7 pm; Thursday, December 17, 2026, 7 pm; Thursday, December 10, 2026, 7 pm; Friday, December 11, 2026, 7 pm; Sunday, December 13, 2026, 2:30 pm; Sunday, December 13, 2026, 7 pm; Thursday, December 17, 2026, 7 pm",
+"cost": "$28 to $43",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tickets for The Magic of Christmas at the Orange Blossom Opry run $28 to $43 depending on seating. The show is Friday, Dec. 4, 2026 at 7 p.m. at 16439 SE 138th Terrace in Weirsdale, and stars Bobby Randall and the OBO Band.",
+"The Ocala/Marion County tourism listing describes a blend of classic and contemporary Christmas music with some comedy, plus special guests. It is a ticketed evening show rather than a drop-in festival. The listing calls it a brand-new holiday show. The listing does not give age guidance, so check with the Opry if you plan to bring children."
+],
+"tip": "Seven evening shows start at 7 pm, but matinees at 2:30 pm on Dec 13, 19 and 20 suit younger children better.",
+"host": [
+"Orange Blossom Opry",
+"https://www.ocalamarion.com/events/the-magic-of-christmas/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Magic of Christmas at the Orange Blossom Opry in Weirsdale",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "16439 SE 138th Terrace, Weirsdale, FL 32195",
+"from": "/christmas-events/the-villages-fl"
+}
+],
+"/florida-events/space-coast/best-christmas-activities": [
+{
+"slug": "cocoa-beach-christmas-boat-parade-fl",
+"raw_name": "Cocoa Beach Christmas Boat Parade",
+"town": "Cocoa Beach",
+"tag": "Christmas parade",
+"venue": "State Road 520",
+"street": "State Road 520",
+"loc": "Cocoa Beach",
+"zip": "32931",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 pm (The parade starts at 6 PM on the second Saturday of December.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Decorated boats leave Marker 101 near Centennial Park on State Road 520, across from Cape Canaveral Hospital, and travel south through the canals off the Banana River. The Rotary Club of Cocoa Beach runs the parade, and registered captains compete for awards with a boat number that must be easy to read from shore.",
+"Watchers can line up at State Road 520 and Banana River Road, at the end of South Banana River Boulevard, or at Cove Park on McNabb Parkway. Anyone who lives on a canal can watch from the back dock."
+],
+"tip": "Pick your spot early and bring a blanket, because the canal viewing points fill before the 6 PM start.",
+"host": [
+"Rotary Club of Cocoa Beach",
+"https://cocoabeachrotary.org/cocoa-beach-boat-parade/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Cocoa Beach Christmas Boat Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "State Road 520, Cocoa Beach, FL 32931",
+"from": "/christmas-events/cocoa-fl"
+},
+{
+"slug": "holiday-bike-parade-in-historic-cocoa-village-fl",
+"raw_name": "Holiday Bike Parade in Historic Cocoa Village",
+"town": "Cocoa",
+"tag": "Christmas parade",
+"venue": "Cocoa Riverfront Park",
+"street": "Historic Cocoa Village",
+"loc": "Cocoa",
+"zip": "32922",
+"d": [
+[
+"2026-12-18",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 5 to 9 pm (Check-in 5 to 6:15 PM, parade starts at 6:30 PM, music and awards until 9 PM)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Historic Cocoa Village hosts its Holiday Bike Parade on Friday, December 18, 2026, presented by Village Cycle Shoppe. Riders check in at the Cocoa Riverfront Park bandshell from 5 PM to 6:15 PM, where judges look over the decorated bikes for trophies such as best young family entry. The parade starts at 6:30 PM and Santa leads the way on his penny-farthing.",
+"The route is a little less than two miles, takes about 30 minutes and makes two loops through the Village before ending back at the park. Families who want a shorter ride can loop once. Afterward there is hot cocoa, a photo booth, live music and an awards ceremony until 9 PM. Every rider needs their own registration form, the village asks that only confident young bike riders join, and food donations for the Central Brevard Sharing Center are collected at check-in."
+],
+"tip": "Register every rider ahead and loop the route once with little ones.",
+"host": [
+"Historic Cocoa Village",
+"https://visitcocoavillage.com/event/holiday-bike-parade"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Bike Parade in Historic Cocoa Village",
+"ty": "parade history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Historic Cocoa Village, Cocoa, FL 32922",
+"from": "/christmas-events/cocoa-fl"
+},
+{
+"slug": "holiday-tree-lighting-and-movie-in-the-park-cocoa-fl",
+"raw_name": "Holiday Tree Lighting and Movie in the Park",
+"town": "Cocoa",
+"tag": "Tree lighting",
+"venue": "Cocoa Riverfront Park",
+"street": "401 Riveredge Blvd.",
+"loc": "Cocoa",
+"zip": "32922",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"20:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 to 8:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The official lighting and a holiday movie on the big screen start right after the boat parade passes, at about 7:30 pm."
+],
+"tip": "Bring blankets and lawn chairs for the movie, and arrive before 7 pm to watch the boat parade on the river first.",
+"host": [
+"City of Cocoa Leisure Services",
+"https://www.cocoafl.gov/Calendar.aspx?EID=6349"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Tree Lighting and Movie in the Park in Cocoa",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "401 Riveredge Blvd., Cocoa, FL 32922",
+"from": "/christmas-events/cocoa-fl"
+},
+{
+"slug": "hot-cocoa-crawl-in-historic-cocoa-village-fl",
+"raw_name": "Hot Cocoa Crawl in Historic Cocoa Village",
+"town": "Cocoa",
+"tag": "Breakfast with Santa",
+"venue": "Myrt Tharpe Square",
+"street": "12 Stone St",
+"loc": "Cocoa",
+"zip": "32922",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 4 pm (Cookie tins sold 12 to 3 PM at the gazebo, crawl runs to 4 PM)",
+"cost": "$15 per cookie tin",
+"free": false,
+"ages": "All ages",
+"body": [
+"Historic Cocoa Village marks National Hot Cocoa Day with its Hot Cocoa Crawl on Saturday, December 12, 2026, from noon to 4 PM. Families buy a $15 cookie tin at the Myrt Tharpe Square gazebo at 12 Stone St between noon and 3 PM, and the village recommends one tin per family.",
+"The tin and a map take you to participating Village businesses, where each shop hands over a hot cocoa themed treat and signs the map. Visitors who collect every signature enter a drawing for a grand prize. The village&rsquo;s Hot Cocoa Holidays series runs from November 28 through December 23."
+],
+"tip": "Pick up the tin before 3 PM so there is time to visit every shop.",
+"host": [
+"Historic Cocoa Village",
+"https://visitcocoavillage.com/event/hot-cocoa-crawl"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Hot Cocoa Crawl in Historic Cocoa Village",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "12 Stone St, Cocoa, FL 32922",
+"from": "/christmas-events/cocoa-fl"
+},
+{
+"slug": "surfing-santas-of-cocoa-beach-fl",
+"raw_name": "Surfing Santas of Cocoa Beach",
+"town": "Cocoa Beach",
+"tag": "Christmas event",
+"venue": "2 Minutemen Causeway",
+"street": "2 Minutemen Causeway",
+"loc": "Cocoa Beach",
+"zip": "32931",
+"d": [
+[
+"2026-12-24",
+"07:30",
+"12:00",
+""
+]
+],
+"when": "Thursday, December 24, 2026, 7:30 am to noon (It runs on Christmas Eve morning.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Surfers and paddleboarders in Santa suits and other Christmas costumes hit the water in front of Coconuts on the Beach on Christmas Eve morning. The organizers invite families to bring their own Santa outfit, join the surf or paddle, and pose for a picture with a Surfing Santa.",
+"The event has run since 2009 and benefits local charities including Grind for Life and the Florida Surf Museum. Organizers post a parking guide for the day, and the host page encourages visitors to share photos with the hashtag surfingsantas."
+],
+"tip": "Check the organizers&rsquo; parking guide before you go, since the beach area is busy on Christmas Eve.",
+"host": [
+"Surfing Santas",
+"https://surfingsantas.org/event/surfing-santas-of-cocoa-beach-main-event-2026/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Surfing Santas of Cocoa Beach",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2 Minutemen Causeway, Cocoa Beach, FL 32931",
+"from": "/christmas-events/cocoa-fl"
+},
+{
+"slug": "titusville-christmas-parade-fl",
+"raw_name": "Titusville Christmas Parade",
+"town": "Titusville",
+"tag": "Christmas parade",
+"venue": "Indian River Church, Titusville",
+"street": "Titusville",
+"loc": "Titusville",
+"zip": "32780",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Titusville Christmas Parade has run since 1962 and returns on Saturday, December 12, 2026, at 6 pm. This year&rsquo;s theme is Christmas Among the Stars.",
+"Indian River Church hosts the parade, and the tourism site lists the evening as running until 9 pm."
+],
+"tip": "Call 321-267-7922 with parade questions.",
+"host": [
+"Indian River Church",
+"https://www.discovertitusville.com/events/2026-titusville-christmas-parade"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Titusville Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Titusville, FL 32780",
+"from": "/christmas-events/cocoa-fl"
+},
+{
+"slug": "a-very-american-christmas-parade-in-downtown-melbourne-fl",
+"raw_name": "A Very American Christmas Parade in Downtown Melbourne",
+"town": "Melbourne",
+"tag": "Christmas parade",
+"venue": "Downtown Melbourne Christmas Parade organizers, East New Haven Avenue parade route",
+"street": "Melbourne",
+"loc": "Melbourne",
+"zip": "32901",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 1 pm (Saturday, December 12, 10 AM to 1 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Downtown Melbourne lists A Very American Christmas Parade on Saturday, December 12, 2026 from 10 AM to 1 PM, and marks the event Free on its calendar.",
+"The host describes a day of holiday wonder in Historic Downtown Melbourne with festive floats, bands, performers and Santa, and invites the whole family."
+],
+"tip": "The host describes a day of holiday wonder in Historic Downtown Melbourne with festive floats, bands, performers and Santa, and invites the whole family.",
+"host": [
+"Downtown Melbourne Christmas Parade organizers",
+"https://downtownmelbourne.com/event/a-very-american-christmas-parade/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "A Very American Christmas Parade in Downtown Melbourne",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Melbourne, FL 32901",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "candlelight-shopping-cookie-crawl-in-downtown-melbourne-fl",
+"raw_name": "Candlelight Shopping Cookie Crawl in Downtown Melbourne",
+"town": "Melbourne",
+"tag": "Santa visit",
+"venue": "Melbourne Main Street, Shops of Historic Downtown Melbourne",
+"street": "Melbourne",
+"loc": "Melbourne",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 8 pm (Saturday, December 12, 4 to 8 PM)",
+"cost": "$25",
+"free": false,
+"ages": "All ages",
+"body": [
+"Melbourne Main Street holds the 3rd annual Cookie Crawl in Historic Downtown Melbourne on Saturday, December 12, 2026 from 4 to 8 PM. Cost is $25.",
+"Guests pick up a keepsake tin at 2004 Vernon Place and stroll from shop to shop collecting cookies from participating downtown businesses."
+],
+"tip": "Guests pick up a keepsake tin at 2004 Vernon Place and stroll from shop to shop collecting cookies from participating downtown businesses.",
+"host": [
+"Melbourne Main Street",
+"https://melbournemainstreet.wildapricot.org/event-6903143"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Candlelight Shopping Cookie Crawl in Downtown Melbourne",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Melbourne, FL ",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "carols-in-the-park-at-the-avenue-viera-melbourne-fl",
+"raw_name": "Carols in the Park at The Avenue Viera",
+"town": "Melbourne",
+"tag": "Holiday show",
+"venue": "Central Park at The Avenue Viera",
+"street": "2261 Town Center Ave",
+"loc": "Melbourne",
+"zip": "32940",
+"d": [
+[
+"2026-12-01",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-02",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-03",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-07",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-08",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-09",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-10",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-14",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-15",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-16",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-17",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-20",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-21",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-22",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-23",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-24",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 24, 2026 (24 dates) (December 1 to 24, performances at 6 PM and 7 PM)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Carols in the Park at The Avenue Viera runs every evening from December 1 through December 24, 2026, from 6 to 8 p.m. in Central Park. Performances are scheduled at 6 p.m. and 7 p.m., so you can catch one set and head to dinner or stay for both.",
+"Local schools, choirs and community talent take the stage with holiday favorites. Because the series covers 24 nights, the lineup changes from one evening to the next, and Viera lists each date on its own page. The Avenue sits at 2261 Town Center Ave in Viera, just north of Melbourne. The host does not publish a ticket price on the event page."
+],
+"tip": "Check the host calendar for the group singing on your night.",
+"host": [
+"Viera",
+"https://viera.com/events/carols-in-the-park/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Carols in the Park at The Avenue Viera in Melbourne",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2261 Town Center Ave, Melbourne, FL 32940",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "holiday-lights-melbourne-fl",
+"raw_name": "Holiday Lights",
+"town": "Melbourne",
+"tag": "Holiday lights",
+"venue": "Brevard Zoo",
+"street": "8225 N Wickham Rd",
+"loc": "Melbourne",
+"zip": "32940",
+"d": [
+[
+"2026-11-20",
+"18:00",
+"",
+"2027-01-02"
+]
+],
+"when": "Friday, November 20, 2026 to Saturday, January 2, 2027 (select nights, see the organizer for the schedule), 6 to 9 pm",
+"cost": "Tickets required",
+"free": false,
+"ages": "All ages",
+"body": [
+"Scenes include sugar plums, an enchanted forest and the North Pole, and kids can climb inside a glowing ornament, wander a lit-up tree farm and stand next to a snowman almost 11 feet tall. Carolers and stage performances add to the evening, and there is a seasonal food menu.",
+"The event runs from November 20, 2026 through January 2, 2027, with hours of 6 PM to 9 PM. It is a ticketed nighttime experience, and the event page links to ticket sales without showing prices."
+],
+"tip": "This is a nighttime event with its own tickets, separate from a regular daytime zoo visit, so do not count on seeing both with one entry. With a 6 PM start, an early dinner beforehand helps younger kids last through the displays.",
+"host": [
+"Brevard Zoo",
+"https://brevardzoo.org/event/holiday-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Lights in Melbourne",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8225 N Wickham Rd, Melbourne, FL 32940",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "holly-jolly-brunch-melbourne-fl",
+"raw_name": "Holly Jolly Brunch",
+"town": "Melbourne",
+"tag": "Holiday event",
+"venue": "Nyami Nyami River Lodge",
+"street": "Brevard Zoo, 8225 N Wickham Rd",
+"loc": "Melbourne",
+"zip": "32940",
+"d": [
+[
+"2026-12-20",
+"09:30",
+"14:45",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 9:30 am to 2:45 pm (Seatings at 9:30, 10:15, 11:00 and 11:45 AM and 12:30 and 1:15 PM; each lasts about 90 minutes)",
+"cost": "$55 adults, $45 children ages 3 to 11, children under 2 free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The morning includes live animal encounters with one or two of the zoo&rsquo;s animal ambassadors up close, and kids can make an oyster shell ornament with the Restore Our Shores program while learning how recycled shells help the coast. The menu includes a build-your-own French toast station, a prime rib carving station, a kids&rsquo; selection and a hot cocoa bar.",
+"The brunch is Sunday, December 20, 2026, with six seatings between 9:30 AM and 1:15 PM, each about 90 minutes. Tickets are $55 for adults and $45 for children ages 3 to 11, children under 2 are free, and members save $5 per membership. Brunch guests can add discounted Zoo admission to join Jolly Days and meet Santa the same day."
+],
+"tip": "Santa is not part of the brunch itself; he is at Jolly Days, so add the discounted Zoo admission if a Santa visit matters to your kids. Jolly Days ends at 3 PM, so an early seating leaves the most time for it afterward.",
+"host": [
+"Brevard Zoo",
+"https://brevardzoo.org/event/dining-event-holly-jolly-brunch/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holly Jolly Brunch in Melbourne",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Brevard Zoo, 8225 N Wickham Rd, Melbourne, FL 32940",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "jolly-days-melbourne-fl",
+"raw_name": "Jolly Days",
+"town": "Melbourne",
+"tag": "Santa and Mrs. Claus",
+"venue": "Brevard Zoo",
+"street": "8225 N Wickham Rd",
+"loc": "Melbourne",
+"zip": "32940",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"",
+"2026-12-23"
+]
+],
+"when": "Saturday, December 19, 2026 to Wednesday, December 23, 2026 (daily), 10 am to 3 pm",
+"cost": "Included with daytime Zoo admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"Claus greet families at Brevard Zoo. There are holiday activities and music through the day, and the animals get holiday treats of their own to unwrap.",
+"Jolly Days runs December 19 to 23, 2026, from 10 AM to 3 PM each day. The activities come with regular daytime Zoo admission, so there is no extra event ticket. The page does not list the admission price."
+],
+"tip": "The festivities are listed until 3 PM, so see Santa and Mrs. Claus first and save the regular exhibits for later in the day. It falls in the last days before Christmas, so expect school-break crowds.",
+"host": [
+"Brevard Zoo",
+"https://brevardzoo.org/event/jolly-days/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Jolly Days in Melbourne",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8225 N Wickham Rd, Melbourne, FL 32940",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "kids-holiday-hangout-at-brevard-zoo-melbourne-fl",
+"raw_name": "Kids' Holiday Hangout at Brevard Zoo",
+"town": "Melbourne",
+"tag": "Christmas crafts",
+"venue": "Brevard Zoo",
+"street": "8225 N Wickham Rd",
+"loc": "Melbourne",
+"zip": "32940",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 to 8 pm (Saturday, December 12, 5 to 8 PM)",
+"cost": "Members $34, nonmembers $40",
+"free": false,
+"ages": "Kids",
+"body": [
+"Brevard Zoo invites parents to drop kids off for a Kids&rsquo; Holiday Hangout on Saturday, December 12, 2026 from 5 to 8 PM while they enjoy a night out.",
+"The zoo lists up-close animal encounters, holiday themed games, crafts and a pizza dinner."
+],
+"tip": "The zoo lists up-close animal encounters, holiday themed games, crafts and a pizza dinner.",
+"host": [
+"Brevard Zoo",
+"https://brevardzoo.doubleknot.com/event/kids-holiday-hang-out-121226/3153034"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Kids&rsquo; Holiday Hangout at Brevard Zoo in Melbourne",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8225 N Wickham Rd, Melbourne, FL 32940",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "pancakes-with-the-grinch-at-verdi-ecoschool-melbourne-fl",
+"raw_name": "Pancakes with the Grinch at Verdi EcoSchool",
+"town": "Melbourne",
+"tag": "Grinch pancakes",
+"venue": "1851 Highland Avenue",
+"street": "1851 Highland Avenue",
+"loc": "Melbourne",
+"zip": "32935",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am to noon",
+"cost": "$30 per child",
+"free": false,
+"ages": "All ages",
+"body": [
+"Pancakes with the Grinch is a hands on holiday morning at Verdi EcoSchool. Children learn to make pancakes, eat their own stack, join storytime and a craft, and finish with a photo with the Grinch.",
+"The morning starts in the kitchen, where kids mix and cook pancakes. After eating, they hear a holiday story, make a craft and line up for a Grinch photo before noon."
+],
+"tip": "Buy one ticket per child; parents and siblings 1 and under get in free.",
+"host": [
+"Verdi EcoSchool",
+"https://www.eventbrite.com/e/pancakes-with-the-grinch-tickets-2004981668142"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Pancakes with the Grinch at Verdi EcoSchool in Melbourne",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1851 Highland Avenue, Melbourne, FL 32935",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "santa-visits-at-the-avenue-viera-melbourne-fl",
+"raw_name": "Santa Visits at The Avenue Viera",
+"town": "Melbourne",
+"tag": "Santa visit",
+"venue": "Central Park at The Avenue Viera",
+"street": "2261 Town Center Ave",
+"loc": "Melbourne",
+"zip": "32940",
+"d": [
+[
+"2026-11-28",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-11-29",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-12-05",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-12-06",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-12-10",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"14:30",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-20",
+"12:00",
+"14:30",
+""
+],
+[
+"2026-12-21",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-22",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-23",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-24",
+"12:00",
+"14:30",
+""
+]
+],
+"when": "Saturday, November 28, 2026 to Thursday, December 24, 2026 (15 dates) (Weekend afternoons in late November and early December, then most evenings from December 10 to 24)",
+"cost": "Santa Mini Sessions $155 per 10 minutes",
+"free": false,
+"ages": "All ages",
+"body": [
+"On Saturday, Nov 28, 2026, Santa and Mrs. Claus are in Central Park at The Avenue Viera for a professional photo session, 2 to 5 p.m. Each slot is a 10 minute Santa Mini Session with Alyssa Dougherty Photography, priced at $155, and reservations are required.",
+"The fee covers a dedicated session with Santa, five professionally edited photos of your choice and an online proofing gallery delivered within seven days. Santa&rsquo;s schedule at The Avenue runs from Nov 14 through Dec 24 and mixes paid photo days with free visits where you take your own pictures. A Sensory Santa day is set for Dec 10, 3 to 6 p.m., by reservation. Nov 28 is a paid photo day, so the free walk-up visits come later in December."
+],
+"tip": "Mini sessions are booked ahead through the host&rsquo;s registration link.",
+"host": [
+"The Avenue Viera",
+"https://www.avenueviera.com/event/santa-visits/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Visits at The Avenue Viera in Melbourne",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2261 Town Center Ave, Melbourne, FL 32940",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "sensory-santa-visits-at-the-avenue-viera-melbourne-fl",
+"raw_name": "Sensory Santa Visits at The Avenue Viera",
+"town": "Melbourne",
+"tag": "Sensory Santa",
+"venue": "2261 Town Center Avenue",
+"street": "2261 Town Center Avenue",
+"loc": "Melbourne",
+"zip": "32940",
+"d": [
+[
+"2026-12-10",
+"15:00",
+"18:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 3 to 6 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children and adults with autism and other learning differences",
+"body": [
+"Sensory Santa Visits give families a calm, reserved time with Santa and Mrs. Claus. Each session is 10 minutes, for children and adults with autism and other learning differences.",
+"Families arrive at their time, spend 10 minutes with Santa and Mrs. Claus and take photos on their own phones. Anyone who prefers not to be photographed can tell the staff."
+],
+"tip": "Cancel your slot if plans change so another family can use it.",
+"host": [
+"The Avenue Viera with Health First",
+"https://www.eventbrite.com/e/sensory-santa-visits-tickets-2003162687522"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Sensory Santa Visits at The Avenue Viera in Melbourne",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2261 Town Center Avenue, Melbourne, FL 32940",
+"from": "/christmas-events/melbourne-fl"
+},
+{
+"slug": "breakfast-with-santa-at-the-ted-whitlock-community-center-palm-bay-fl",
+"raw_name": "Breakfast with Santa at the Ted Whitlock Community Center",
+"town": "Palm Bay",
+"tag": "Santa visit",
+"venue": "Ted Whitlock Community Center",
+"street": "370 Championship Circle NW",
+"loc": "Palm Bay",
+"zip": "32907",
+"d": [
+[
+"2026-12-12",
+"08:30",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8:30 to 11 am",
+"cost": "$5 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Pancakes and sausage are on the menu for Breakfast with Santa on Saturday, December 12, 2026, from 8:30 to 11 am at the Ted Whitlock Community Center. Coffee, hot chocolate, orange juice and pastries come with it, and the cost is $5 a person, with children 2 and under free when they arrive with a paying adult.",
+"Between bites, kids get inflatables, games and crafts, and Santa and his friends are around for photos, so parents are reminded to bring a camera. It is one of several holiday events the City of Palm Bay lays out for December, and this one is the sit-down meal."
+],
+"tip": "Bring a camera and plan on the whole 8:30 to 11 am window, since the food, games and photos all happen inside it.",
+"host": [
+"City of Palm Bay",
+"https://www.palmbayfl.gov/Home/Components/News/News/13822/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at the Ted Whitlock Community Center in Palm Bay",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "370 Championship Circle NW, Palm Bay, FL 32907",
+"from": "/christmas-events/palm-bay-fl"
+},
+{
+"slug": "christmas-events-for-kids-at-city-church-space-coast-palm-bay-fl",
+"raw_name": "Christmas Events for Kids at City Church Space Coast",
+"town": "Palm Bay",
+"tag": "Christmas event",
+"venue": "City Church Space Coast",
+"street": "344 Emerson Dr NW",
+"loc": "Palm Bay",
+"zip": "32907",
+"d": [
+[
+"2026-12-02",
+"18:30",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"16:00",
+"18:00",
+""
+]
+],
+"when": "Wednesday, December 2, 2026, 6:30 to 8 pm; Saturday, December 12, 2026, 4 to 6 pm (Christmas Under the Stars is Wednesday, December 2, 6:30 to 8 pm. The Gingerbread Bash is Saturday, December 12, 4 to 6 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"City Church Space Coast hosts Christmas Under The Stars on Wednesday, December 2, 2026, from 6:30 to 8 p.m. at 344 Emerson Dr NW in Palm Bay, FL. The church describes a night of fellowship, caroling and family fun, and says all are welcome.",
+"Two practical notes from the church: bring your own chairs, and cocoa will be provided. The youth ministry is selling dinner as a fundraiser for summer camps, with hot dogs at $6 or pulled pork sandwiches at $9, each served with chips and a bottled water, available until the event starts. Registration is open on the church&rsquo;s Church Center page, where adult and child spots are listed as free."
+],
+"tip": "Bring a folding chair for the December 2 night, and plan to stay the full two hours on December 12.",
+"host": [
+"City Church Space Coast",
+"https://citychurchspacecoast.churchcenter.com/registrations/events/4012221"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas Events for Kids at City Church Space Coast in Palm Bay",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "344 Emerson Dr NW, Palm Bay, FL 32907",
+"from": "/christmas-events/palm-bay-fl"
+},
+{
+"slug": "christmas-wonderland-in-palm-bay-fl",
+"raw_name": "Christmas Wonderland in Palm Bay",
+"town": "Palm Bay",
+"tag": "Santa visit",
+"venue": "Christmas Wonderland in Palm Bay",
+"street": "1440 Sportsman Ln NE",
+"loc": "Palm Bay",
+"zip": "32905",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 4 pm",
+"cost": "Free to attend",
+"free": true,
+"ages": "All ages",
+"body": [
+"The 2026 date is Saturday, December 12, from 11 am to 4 pm on Sportsman Lane.",
+"Kids can have photos taken with Santa and all of his friends, and there are rows of vendors and crafters to wander. Entry is free, though the listing notes that some activities might have a charge."
+],
+"tip": "Bring a little cash for the activities that are not free and for lunch. It is a midday event in the Florida sun, so pack hats and water even in December.",
+"host": [
+"The Sagi &amp; Kiquo Experience",
+"https://www.visitspacecoast.com/event/christmas-wonderland-in-palm-bay/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Wonderland in Palm Bay",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1440 Sportsman Ln NE, Palm Bay, FL 32905",
+"from": "/christmas-events/palm-bay-fl"
+},
+{
+"slug": "family-christmas-extravaganza-palm-bay-fl",
+"raw_name": "Family Christmas Extravaganza",
+"town": "Palm Bay",
+"tag": "Holiday event",
+"venue": "Fred Poppe Regional Park",
+"street": "1951 Malabar Rd NW",
+"loc": "Palm Bay",
+"zip": "32907",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 3 pm",
+"cost": "Free, including food, activities and parking",
+"free": true,
+"ages": "All ages",
+"body": [
+"There is no charge for parking, and the popcorn, cotton candy, hot dogs and drinks are free too.",
+"It fills Fred Poppe Regional Park on the Saturday before Christmas with live entertainment, bounce houses, horse rides, face painting and giveaways. Traffic flows one way through the park, so follow the signs once you turn in from Malabar Road."
+],
+"tip": "Arrive close to the 10 am start, since free food and horse rides draw long lines by noon. Bring a wagon or stroller, because the park is large.",
+"host": [
+"Family Christmas Extravaganza",
+"https://familychristmasextravaganza.com/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Christmas Extravaganza in Palm Bay",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1951 Malabar Rd NW, Palm Bay, FL 32907",
+"from": "/christmas-events/palm-bay-fl"
+},
+{
+"slug": "movie-in-the-park-the-grinch-at-fred-poppe-regional-park-palm-bay-fl",
+"raw_name": "Movie in the Park: The Grinch at Fred Poppe Regional Park",
+"town": "Palm Bay",
+"tag": "Christmas event",
+"venue": "Fred Poppe Regional Park",
+"street": "1951 Malabar Road NW",
+"loc": "Palm Bay",
+"zip": "32907",
+"d": [
+[
+"2026-12-19",
+"16:30",
+"19:30",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 4:30 to 7:30 pm (Seating at 4:30 pm; the movie starts at 5:30 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Fred Poppe Regional Park turns into an open-air theater on the evening of Saturday, December 19, 2026, for a free showing of The Grinch. Seating opens at 4:30 pm and the movie starts at 5:30 pm on a large outdoor screen.",
+"Families are encouraged to bring chairs, blankets and snacks. The movie follows the 18th annual Family Christmas Extravaganza, which runs from 10 am to 3 pm at the same park, so the day is easy to turn into a double."
+],
+"tip": "Bring chairs and blankets, since the movie is outdoors and the screen goes on at 5:30 pm.",
+"host": [
+"City of Palm Bay",
+"https://www.palmbayfl.gov/Home/Components/News/News/13822/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Movie in the Park: The Grinch at Fred Poppe Regional Park in Palm Bay",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1951 Malabar Road NW, Palm Bay, FL 32907",
+"from": "/christmas-events/palm-bay-fl"
+},
+{
+"slug": "santa-calling-by-phone-palm-bay-fl",
+"raw_name": "Santa Calling by Phone",
+"town": "Palm Bay",
+"tag": "Santa visit",
+"venue": "Phone call from the North Pole (register at Tony Rosa Community Center)",
+"street": "1502 Port Malabar Blvd NE",
+"loc": "Palm Bay",
+"zip": "32905",
+"d": [
+[
+"2026-12-15",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-16",
+"17:00",
+"19:30",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 5 to 7:30 pm; Wednesday, December 16, 2026, 5 to 7:30 pm (Santa calls on the evening of December 15 or December 16, between 5 and 7:30 pm. Registration closes December 12 at 4 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "Kids in Palm Bay",
+"body": [
+"Palm Bay Recreation lets Santa phone your child at home on the evening of December 15 or 16, with calls going out between 5 and 7:30 pm. There is nothing to attend, which makes it an easy pick for families with a busy week or a child who is shy around a big beard.",
+"Families register for a call window online or by picking up a form at the Tony Rosa Community Center on Port Malabar Boulevard. The city asks that registration be in by 4 pm on Saturday, December 12, so sign up early."
+],
+"tip": "Register before the December 12 4 pm cutoff and keep the phone nearby during your window.",
+"host": [
+"City of Palm Bay Recreation",
+"https://www.palmbayfl.gov/Home/Components/Calendar/Event/21920/1373"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Calling by Phone in Palm Bay",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1502 Port Malabar Blvd NE, Palm Bay, FL 32905",
+"from": "/christmas-events/palm-bay-fl"
+},
+{
+"slug": "cocoa-rockledge-holiday-parade-and-festival-fl",
+"raw_name": "Cocoa/Rockledge Holiday Parade and Festival",
+"town": "Rockledge",
+"tag": "Parade and festival",
+"venue": "Rockledge High School on Florida Ave to Cocoa Riverfront Park",
+"street": "401 Riveredge Blvd.",
+"loc": "Rockledge",
+"zip": "32922",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, parade 10 am, festival 11 am to 3 pm",
+"cost": "Parade, stage shows and Santa free",
+"free": true,
+"ages": "All ages",
+"body": [
+"At the park, families get stage entertainment and free visits with Santa, plus a bounce house, face painting and balloon art with a $5 or food-donation wristband."
+],
+"tip": "Rockledge families can watch near the start at Rockledge High School, then drive over to Riverfront Park for the festival.",
+"host": [
+"Brevard County Parks and Recreation with the Cities of Cocoa and Rockledge",
+"https://www.cocoafl.gov/Calendar.aspx?EID=6348"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Cocoa/Rockledge Holiday Parade and Festival",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "401 Riveredge Blvd., Rockledge, FL 32922",
+"from": "/christmas-events/rockledge-fl"
+},
+{
+"slug": "holiday-gnome-scavenger-hunt-at-rockledge-gardens-fl",
+"raw_name": "Holiday Gnome Scavenger Hunt at Rockledge Gardens",
+"town": "Rockledge",
+"tag": "Christmas event",
+"venue": "Rockledge Gardens, Rockledge Gardens",
+"street": "Rockledge",
+"loc": "Rockledge",
+"zip": "",
+"d": [
+[
+"2026-12-01",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-02",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-03",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-04",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-05",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-06",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-07",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-08",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-09",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-10",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-11",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-13",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-14",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-15",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-16",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-17",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-18",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-19",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-20",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-21",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-22",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-23",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-24",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-25",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-26",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-27",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-28",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-29",
+"09:00",
+"17:00",
+""
+],
+[
+"2026-12-30",
+"09:00",
+"17:00",
+""
+]
+],
+"when": "Tuesday, December 1, 2026 to Wednesday, December 30, 2026 (30 dates) (Daily 9 AM to 5 PM, excluding holidays)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Rockledge Gardens hides garden gnomes around its grounds in Rockledge, FL, and kids can hunt for them all December long, Dec 1 through Dec 30, 2026. The hunt is open from 9 a.m. to 5 p.m., excluding holidays, and during special events.",
+"Ask for a map and a pencil at the front entrance, then explore the gardens until every gnome is found. List the name of each gnome on the map, and when it is complete, take it to the pink checkout building to claim a prize. The garden calls the hunt suitable for all ages. Because it runs for a month, there is no fixed start time, so families can fit it into any weekday or weekend visit."
+],
+"tip": "Pick up the map and pencil at the front entrance.",
+"host": [
+"Rockledge Gardens",
+"https://rockledgegardens.com/events/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Gnome Scavenger Hunt at Rockledge Gardens",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Rockledge, FL ",
+"from": "/christmas-events/rockledge-fl"
+},
+{
+"slug": "jingle-mingle-at-rockledge-gardens-fl",
+"raw_name": "Jingle Mingle at Rockledge Gardens",
+"town": "Rockledge",
+"tag": "Christmas lights",
+"venue": "Rockledge Gardens, Rockledge Gardens",
+"street": "Rockledge",
+"loc": "Rockledge",
+"zip": "",
+"d": [
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 6 to 9 pm (Film under the stars at 7 PM)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Jingle Mingle is an evening stroll through Rockledge Gardens on Friday, December 18, from 6 PM to 9 PM. The host lists sparkling decor, twinkling lights, a fire pit, live carolers playing festive jazz and a hidden gnome scavenger hunt.",
+"A classic holiday film starts under the stars at 7 PM, so bring a blanket or chair. Guests who bring a new, unwrapped toy for Toys for Tots of Brevard get a coupon for a free cup of hot chocolate. The host says outside food and drinks are not permitted."
+],
+"tip": "Bring a blanket or chair for the 7 PM movie.",
+"host": [
+"Rockledge Gardens",
+"https://rockledgegardens.com/events/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Jingle Mingle at Rockledge Gardens",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Rockledge, FL ",
+"from": "/christmas-events/rockledge-fl"
+},
+{
+"slug": "christmas-at-the-farm-at-harris-establishment-farms-palm-bay-fl",
+"raw_name": "Christmas at the Farm at Harris Establishment Farms",
+"town": "Palm Bay",
+"tag": "Christmas event",
+"venue": "Harris Establishment Farms",
+"street": "1950 Vars St NW",
+"loc": "Palm Bay",
+"zip": "32907",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"16:00",
+"2026-12-21"
+]
+],
+"when": "Friday, November 27, 2026 to Monday, December 21, 2026, 10 am to 4 pm (Open Friday through Sunday, 10 am to 4 pm, from November 27 through December 21, 2026. The Christmas market is December 12 and 13.)",
+"cost": "$10 per person plus tax",
+"free": false,
+"ages": "Family friendly",
+"body": [
+"Harris Establishment Farms turns into a Christmas festival from November 27 through December 21, 2026, open Friday through Sunday from 10 am to 4 pm. Entry is $10 per person plus tax, children 2 and under are free, and wagon rides come with entry.",
+"Kids can visit the farm animals, play in the Florida snowball pit, decorate an ornament and use the playground. A Christmas market with vendors joins the farm on December 12 and 13, and gem mining costs extra."
+],
+"tip": "Bring quarters for the animal feeders, wear closed toe shoes and note that last entry is one hour before closing.",
+"host": [
+"Harris Establishment Farms",
+"https://www.harrisestablishmentfarms.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas at the Farm at Harris Establishment Farms in Palm Bay",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1950 Vars St NW, Palm Bay, FL 32907",
+"from": "/christmas-events/palm-bay-fl"
+}
+],
+"/florida-events/port-orange/best-christmas-activities": [
+{
+"slug": "bingo-with-buddy-at-gametime-daytona-beach-fl",
+"raw_name": "Bingo with Buddy at GameTime",
+"town": "Daytona Beach",
+"tag": "Christmas event",
+"venue": "GameTime, ONE DAYTONA",
+"street": "250 Daytona Blvd",
+"loc": "Daytona Beach",
+"zip": "32114",
+"d": [
+[
+"2026-12-01",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-08",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-15",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Tuesday, December 1, 2026, 6 to 8 pm; Tuesday, December 8, 2026, 6 to 8 pm; Tuesday, December 15, 2026, 6 to 8 pm (Tuesdays, December 1, 8 and 15, 6 to 8 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Bingo with Buddy runs inside GameTime at ONE DAYTONA, 250 Daytona Blvd, on three Tuesday evenings: December 1, 8 and 15, 2026, from 6 to 8 p.m. Buddy the Elf hosts, and the game is free to play.",
+"Since the bingo is free, the night is easy to stretch. GameTime has bowling lanes, an arcade and dinner and drinks, and the property&rsquo;s nightly fountain shows run in Victory Circle. The host does not list an age limit or a sign-up step, so check the ONE DAYTONA events page if you plan a larger group. December 1 is the first of the three dates, which makes it a good pick for families who want to catch more than one round."
+],
+"tip": "Guests join Buddy the Elf for North Pole wonder, holiday cheer and bingo, and the property says bingo is free to play.",
+"host": [
+"ONE DAYTONA",
+"https://www.onedaytona.com/events-calendar/bingo-with-buddy-at-gametime-2/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Bingo with Buddy at GameTime in Daytona Beach",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "250 Daytona Blvd, Daytona Beach, FL 32114",
+"from": "/christmas-events/daytona-beach-fl"
+},
+{
+"slug": "christmas-celebration-at-barnes-and-noble-tomoka-town-center-daytona-beach-fl",
+"raw_name": "Christmas Celebration at Barnes and Noble Tomoka Town Center",
+"town": "Daytona Beach",
+"tag": "Storytime",
+"venue": "Barnes and Noble, Daytona Tomoka Town Center",
+"street": "1115 Cornerstone Blvd Suite C",
+"loc": "Daytona Beach",
+"zip": "32117",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 5 pm (Saturday, December 12, 2 to 5 PM)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Barnes and Noble store at Tomoka Town Center lists a Christmas Celebration Event on Saturday, December 12, 2026, from 2 to 5 PM.",
+"The store invites families and friends to a day of Christmas activities: story time, letters to Santa, snowflake crafts, bingo, and cookies and hot cocoa."
+],
+"tip": "The store invites families and friends to a day of Christmas activities: story time, letters to Santa, snowflake crafts, bingo, and cookies and hot cocoa.",
+"host": [
+"the Barnes and Noble store events listing",
+"https://stores.barnesandnoble.com/event/9780062226587-0"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Celebration at Barnes and Noble Tomoka Town Center in Daytona Beach",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1115 Cornerstone Blvd Suite C, Daytona Beach, FL 32117",
+"from": "/christmas-events/daytona-beach-fl"
+},
+{
+"slug": "holiday-grinch-fest-at-tomoka-town-center-daytona-beach-fl",
+"raw_name": "Holiday Grinch-Fest at Tomoka Town Center",
+"town": "Daytona Beach",
+"tag": "Santa visit",
+"venue": "Tomoka Town Center",
+"street": "1401 Cornerstone Blvd",
+"loc": "Daytona Beach",
+"zip": "32114",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 4 pm (Saturday, December 12, 11 AM to 4 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Tomoka Town Center in Daytona Beach hosts a Holiday Grinch-Fest on Saturday, December 12, 2026, from 11 AM to 4 PM, and calls it a free family event.",
+"Families can meet and take photos with the Grinch, and the center lists a special appearance by Santa."
+],
+"tip": "Families can meet and take photos with the Grinch, and the center lists a special appearance by Santa.",
+"host": [
+"the Tomoka Town Center events page",
+"https://www.shoptomokatowncenter.com/event/44867-holiday-grinch-fest"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Holiday Grinch-Fest at Tomoka Town Center in Daytona Beach",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1401 Cornerstone Blvd, Daytona Beach, FL 32114",
+"from": "/christmas-events/daytona-beach-fl"
+},
+{
+"slug": "rustic-christmas-at-the-lighthouse-childrens-workshop-ponce-inlet-fl",
+"raw_name": "Rustic Christmas at the Lighthouse Children's Workshop",
+"town": "Ponce Inlet",
+"tag": "Christmas crafts",
+"venue": "Education Building, Ponce Inlet Lighthouse",
+"street": "4931 S. Peninsula Drive",
+"loc": "Ponce Inlet",
+"zip": "32127",
+"d": [
+[
+"2026-12-02",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-09",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-15",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-17",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Wednesday, December 2, 2026, 11 am to noon; Wednesday, December 9, 2026, 11 am to noon; Tuesday, December 15, 2026, 11 am to noon; Thursday, December 17, 2026, 11 am to noon (December 2, 9, 15 and 17 at 11 AM)",
+"cost": "Adults $11.95, participating children $4.95",
+"free": false,
+"ages": "Children",
+"body": [
+"Ponce Inlet Lighthouse &amp; Museum hosts Rustic Christmas at the Lighthouse, a children&rsquo;s workshop, in its Education Building on Wednesday, December 2, 2026, at 11 a.m. Children make something for the season in a hands-on holiday session. The lighthouse lists other workshop dates on December 9, 15 and 17.",
+"Tickets are $4.95 for each participating child and $11.95 for adults, sold through Lighthouse Locker. Space is limited to 15 participating children per date, and the page notes tickets went on sale October 12, so availability may be tight. The lighthouse&rsquo;s page does not list an age range. The grounds are at 4931 S. Peninsula Drive in Ponce Inlet."
+],
+"tip": "The remaining December dates are Wednesday, December 2, Wednesday, December 9, Tuesday, December 15 and Thursday, December 17, 2026, with every workshop starting at 11 AM.",
+"host": [
+"the Ponce Inlet Lighthouse events calendar",
+"https://www.ponceinlet.org/event/3795/"
+],
+"checked": "2026-11-26",
+"ld_free": null,
+"n": "Rustic Christmas at the Lighthouse Children&rsquo;s Workshop in Ponce Inlet",
+"ty": "lights crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4931 S. Peninsula Drive, Ponce Inlet, FL 32127",
+"from": "/christmas-events/daytona-beach-fl"
+},
+{
+"slug": "s-t-r-e-a-m-holiday-ornaments-daytona-beach-fl",
+"raw_name": "S.T.R.E.A.M.: Holiday Ornaments",
+"town": "Daytona Beach",
+"tag": "Christmas crafts",
+"venue": "Hope Place Public Library",
+"street": "1310 Wright St",
+"loc": "Daytona Beach",
+"zip": "",
+"d": [
+[
+"2026-12-14",
+"15:00",
+"16:30",
+""
+]
+],
+"when": "Monday, December 14, 2026, 3 to 4:30 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Volusia County Public Library lists S.T.R.E.A.M.: Holiday Ornaments on Monday, December 14, from 3 PM to 4:30 PM in the Hope Place Library meeting room, for school age children.",
+"Kids learn about the melting points of crayons and plastic while they design and make crayon speckled ornaments. The listing says supplies may be limited and that no registration is required."
+],
+"tip": "Supplies may be limited, so arrive early.",
+"host": [
+"Volusia County Public Library",
+"https://volusialibrary.libcal.com/event/17839657"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "S.T.R.E.A.M.: Holiday Ornaments in Daytona Beach",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1310 Wright St, Daytona Beach, FL ",
+"from": "/christmas-events/daytona-beach-fl"
+},
+{
+"slug": "spotlight-launchpad-holiday-extravaganza-daytona-beach-fl",
+"raw_name": "Spotlight: LaunchPad Holiday Extravaganza",
+"town": "Daytona Beach",
+"tag": "Christmas crafts",
+"venue": "Daytona Beach Regional Library LaunchPad",
+"street": "105 Jackie Robinson Parkway",
+"loc": "Daytona Beach",
+"zip": "",
+"d": [
+[
+"2026-12-14",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 2 to 4 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Daytona Beach Regional Library LaunchPad hosts a holiday themed program on Monday, December 14, from 2 PM to 4 PM. The audience is listed as all ages.",
+"Visitors take part in activities, games and craft making using LaunchPad equipment and materials. The listing says no registration is required."
+],
+"tip": "No registration is needed, so you can drop in during the two hour window.",
+"host": [
+"Volusia County Public Library",
+"https://volusialibrary.libcal.com/event/17864627"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Spotlight: LaunchPad Holiday Extravaganza in Daytona Beach",
+"ty": "lights crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "105 Jackie Robinson Parkway, Daytona Beach, FL ",
+"from": "/christmas-events/daytona-beach-fl"
+},
+{
+"slug": "2nd-annual-wilkie-wonka-christmas-festival-in-edgewater-fl",
+"raw_name": "2nd Annual Wilkie Wonka Christmas Festival in Edgewater",
+"town": "Edgewater",
+"tag": "Santa visit",
+"venue": "Hawks Park",
+"street": "1108 S. Ridgewood Ave",
+"loc": "Edgewater",
+"zip": "32132",
+"d": [
+[
+"2026-12-13",
+"11:00",
+"17:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 11 am to 5 pm (Sunday, December 13, 11 AM to 5 PM)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Strong4You.org lists the 2nd Annual Wilkie Wonka Christmas Festival and Community Giveaway at Hawks Park, 1108 S. Ridgewood Ave in Edgewater, on Sunday, December 13, 2026 from 11 AM to 5 PM.",
+"The festival lists holiday photos with Santa, a petting zoo, free games, live local entertainment, bounce houses, face painting, food trucks and local vendors."
+],
+"tip": "The festival lists holiday photos with Santa, a petting zoo, free games, live local entertainment, bounce houses, face painting, food trucks and local vendors.",
+"host": [
+"Strong4You.org",
+"https://strong4you.org/events/2nd-annual-wilkie-wonka-christmas-festival-community-giveaway/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "2nd Annual Wilkie Wonka Christmas Festival in Edgewater",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1108 S. Ridgewood Ave, Edgewater, FL 32132",
+"from": "/christmas-events/edgewater-fl"
+},
+{
+"slug": "presents-in-the-park-scavenger-hunt-in-new-smyrna-beach-fl",
+"raw_name": "Presents in the Park Scavenger Hunt in New Smyrna Beach",
+"town": "New Smyrna Beach",
+"tag": "Christmas event",
+"venue": "Live Oak Center Park Area",
+"street": "1101 Live Oak St",
+"loc": "New Smyrna Beach",
+"zip": "32168",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 pm (Friday, December 11, 5 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"New Smyrna Beach Leisure Services hosts Presents in the Park, a scavenger hunt, on Friday, December 11, 2026 at 5 PM in the Live Oak Center park area.",
+"The city&rsquo;s December calendar marks it as a free event with no set end time, under its Special Events category."
+],
+"tip": "The city&rsquo;s December calendar marks it as a free event with no set end time, under its Special Events category.",
+"host": [
+"the City of New Smyrna Beach event calendar",
+"https://www.cityofnsb.com/calendar.aspx?CID=0&month=12&view=list&year=2026"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Presents in the Park Scavenger Hunt in New Smyrna Beach",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1101 Live Oak St, New Smyrna Beach, FL 32168",
+"from": "/christmas-events/new-smyrna-beach-fl"
+},
+{
+"slug": "southeast-volusia-holiday-boat-parade-new-smyrna-beach-fl",
+"raw_name": "Southeast Volusia Holiday Boat Parade",
+"town": "New Smyrna Beach",
+"tag": "Christmas parade",
+"venue": "Canal Street Historic District, Intracoastal Waterway, Riverside Park area",
+"street": "New Smyrna Beach",
+"loc": "New Smyrna Beach",
+"zip": "32168",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 pm (Saturday, December 12, at dusk (city calendar lists 6 PM))",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Canal Street Historic District lists a Christmas Boat Parade on Saturday, December 12, 2026, on the Intracoastal Waterway at dusk.",
+"The City of New Smyrna Beach calendar names it the Southeast Volusia Holiday Boat Parade and lists a 6 PM start."
+],
+"tip": "The City of New Smyrna Beach calendar names it the Southeast Volusia Holiday Boat Parade and lists a 6 PM start.",
+"host": [
+"Canal Street Historic District",
+"https://www.canalstreetnsb.com/event-6890827"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Southeast Volusia Holiday Boat Parade in New Smyrna Beach",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "New Smyrna Beach, FL 32168",
+"from": "/christmas-events/new-smyrna-beach-fl"
+},
+{
+"slug": "winter-wonderland-new-smyrna-beach-fl",
+"raw_name": "Winter Wonderland",
+"town": "New Smyrna Beach",
+"tag": "Winter Wonderland",
+"venue": "New Smyrna Beach Sports Complex",
+"street": "1800 Turnbull Bay Rd",
+"loc": "New Smyrna Beach",
+"zip": "32168",
+"d": [
+[
+"2026-12-18",
+"18:00",
+"",
+"2026-12-21"
+]
+],
+"when": "Friday, December 18, 2026 to Monday, December 21, 2026, 6 pm to 9 pm",
+"cost": "See the city calendar listing for details",
+"free": false,
+"ages": "All ages",
+"body": [
+"Winter Wonderland takes over the New Smyrna Beach Sports Complex for four evenings in the week before Christmas.",
+"It runs 6 to 9 pm each night from Friday, December 18 to Monday, December 21, which makes it an easy after-dinner outing once school lets out."
+],
+"tip": "Go on Monday, December 21, the last night, for a calmer visit than the opening weekend.",
+"host": [
+"City of New Smyrna Beach Leisure Services",
+"https://www.cityofnsb.com/Calendar.aspx?EID=3547"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winter Wonderland in New Smyrna Beach",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1800 Turnbull Bay Rd, New Smyrna Beach, FL 32168",
+"from": "/christmas-events/new-smyrna-beach-fl"
+}
+]
+}

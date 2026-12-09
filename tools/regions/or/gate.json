@@ -1,0 +1,138 @@
+{
+ "st": "or",
+ "state": "Oregon",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Washington",
+  "California",
+  "Idaho",
+  "Nevada"
+ ],
+ "guides": {
+  "beaverton-hillsboro": {
+   "file": "pages/beaverton-hillsboro-guide.html",
+   "path": "/oregon-events/beaverton-hillsboro/best-christmas-activities",
+   "head": "christmas events beaverton",
+   "wk_head": "christmas events this weekend beaverton",
+   "h1": "Christmas Events in Beaverton, Hillsboro and Tigard for Kids, Families and Couples (2026)"
+  },
+  "salem": {
+   "file": "pages/salem-guide.html",
+   "path": "/oregon-events/salem/best-christmas-activities",
+   "head": "christmas events salem",
+   "wk_head": "christmas events this weekend salem",
+   "h1": "Christmas Events in Salem, Albany and Corvallis for Kids, Families and Couples (2026)"
+  },
+  "eugene": {
+   "file": "pages/eugene-guide.html",
+   "path": "/oregon-events/eugene/best-christmas-activities",
+   "head": "christmas events eugene",
+   "wk_head": "christmas events this weekend eugene",
+   "h1": "Christmas Events in Eugene, Springfield and Cottage Grove for Kids, Families and Couples (2026)"
+  },
+  "oregon": {
+   "file": "pages/oregon-guide.html",
+   "path": "/oregon-events/best-christmas-activities",
+   "head": "christmas events oregon",
+   "wk_head": "christmas events this weekend oregon",
+   "h1": "Oregon Christmas Events for Kids, Families and Couples (2026): the Coast, Medford and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events portland": "/oregon-events/portland/best-christmas-activities",
+  "portland christmas events": "/oregon-events/portland/best-christmas-activities"
+ },
+ "new_events": [],
+ "towns": [
+  "albany",
+  "beaverton",
+  "bend",
+  "coos-bay",
+  "corvallis",
+  "cottage-grove",
+  "dallas",
+  "eugene",
+  "florence",
+  "forest-grove",
+  "gold-hill",
+  "gresham",
+  "happy-valley",
+  "hillsboro",
+  "keizer",
+  "lake-oswego",
+  "lebanon",
+  "mcminnville",
+  "medford",
+  "milwaukie",
+  "newberg",
+  "oregon-city",
+  "philomath",
+  "redmond",
+  "salem",
+  "sandy",
+  "sherwood",
+  "silverton",
+  "springfield",
+  "tigard",
+  "tualatin",
+  "west-linn",
+  "wilsonville",
+  "woodburn"
+ ],
+ "merge": {
+  "/oregon-events/beaverton-hillsboro/best-christmas-activities": [
+   "beaverton",
+   "hillsboro",
+   "tigard",
+   "forest-grove",
+   "tualatin",
+   "sherwood",
+   "wilsonville"
+  ],
+  "/oregon-events/salem/best-christmas-activities": [
+   "salem",
+   "keizer",
+   "silverton",
+   "woodburn",
+   "dallas",
+   "mcminnville",
+   "newberg",
+   "albany",
+   "corvallis",
+   "philomath",
+   "lebanon"
+  ],
+  "/oregon-events/eugene/best-christmas-activities": [
+   "eugene",
+   "springfield",
+   "cottage-grove"
+  ],
+  "/oregon-events/portland/best-christmas-activities": [
+   "gresham",
+   "happy-valley",
+   "milwaukie",
+   "oregon-city",
+   "sandy",
+   "lake-oswego",
+   "west-linn"
+  ],
+  "/oregon-events/best-christmas-activities": [
+   "coos-bay",
+   "florence",
+   "medford",
+   "bend",
+   "redmond",
+   "gold-hill"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/ma/pages",
+  "tools/regions/al/pages",
+  "tools/regions/va/pages"
+ ],
+ "allow_magic": [
+  "Nighttime Magic Holiday Light Contest",
+  "A Magical Cirque Christmas"
+ ],
+ "recheck": "recheck.json"
+}
