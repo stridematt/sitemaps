@@ -3364,7 +3364,7 @@ a.rtt-bi.rtt-bi--lg{min-height:46px;padding:0 20px;font-size:15px!important}
 // script is exported as FH_TRACK for pages outside the trains layer (index.js adds it with the referral tags)
 var TR_FH_TRACK = `<script id="rtt-lf-js">(function(){if(window.__rttFh)return;window.__rttFh=1;window.__rttLf=1;
 var SEL='a[href*="fareharbor.com/embeds/book/"]';
-function tab(a){if(a.getAttribute("target")!=="_blank")a.setAttribute("target","_blank");var r=(a.getAttribute("rel")||"").split(/\\s+/);["noopener","sponsored"].forEach(function(x){if(r.indexOf(x)<0)r.push(x)});a.setAttribute("rel",r.join(" ").trim());a.setAttribute("data-ke-skip","");a.setAttribute("data-no-rbo","")}
+function tab(a){if(a.getAttribute("target")!=="_blank")a.setAttribute("target","_blank");var r0=a.getAttribute("rel")||"",r=r0.split(/\\s+/);["noopener","sponsored"].forEach(function(x){if(r.indexOf(x)<0)r.push(x)});r=r.join(" ").trim();if(r!==r0)a.setAttribute("rel",r);if(!a.hasAttribute("data-ke-skip"))a.setAttribute("data-ke-skip","");if(!a.hasAttribute("data-no-rbo"))a.setAttribute("data-no-rbo","")}
 function all(){[].forEach.call(document.querySelectorAll(SEL),tab)}
 function from(a){return a.getAttribute("data-buy-go")||a.getAttribute("data-mx-go")||(a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":a.hasAttribute("data-rtt-ba")?"book_ahead":"link")}
 var last=0;function hit(e){var a=e.target.closest&&e.target.closest(SEL);if(!a)return;if(e.type==="auxclick"&&e.button!==1)return;tab(a);var n=Date.now();if(n-last<800)return;last=n;
@@ -3373,7 +3373,7 @@ if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAtt
 try{window.gtag&&gtag("event","fareharbor_paid_click",o)}catch(x){}}
 document.addEventListener("click",hit,true);document.addEventListener("auxclick",hit,true);
 all();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",all);
-try{new MutationObserver(function(){all()}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}})();</script>`;
+var q=0;try{new MutationObserver(function(ms){if(q)return;for(var i=0;i<ms.length;i++){var ad=ms[i].addedNodes;for(var j=0;j<ad.length;j++)if(ad[j].nodeType===1){q=requestAnimationFrame(function(){q=0;all()});return}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}})();</script>`;
 var TR_BUY_JS = `<script id="rtt-buy-js">(function(){if(window.__rttBuy)return;window.__rttBuy=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy-go]");if(a&&/fareharbor\\.com\\/embeds\\/book\\//.test(a.href||""))return;if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:a.getAttribute("data-ride"),from:a.getAttribute("data-buy-go")})}catch(x){}})})();</script>`;
 // Dec 7 2026 (Matt: Search Console, 5,737 impressions at 0.7% on the A&M page): a railroad's museum page gets a strip of
 // its Christmas trains with prices, next train and ticket buttons at the top of the post, and during the season a

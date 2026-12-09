@@ -8461,6 +8461,11 @@ function mdAddCouplesFaq(html, path, today) {
    hold ads).
    A small train rides a track under the header as the page scrolls; dots are the page's sections, the red runs as far
    as you have read, and the bar names the next stop and jumps there when tapped. Nothing shows without JavaScript. */
+/* Dec 9 2026 (Matt: the events hub "is flashing a little bit on scroll"). In this bar and its two copies (MD_RAIL_EV,
+   MD_RAIL_HUB) the train dot moves with transform, not left: left with a transition that restarted on every scroll frame
+   meant a layout and a fresh backdrop blur of the fixed bar on every frame, which phones show as flicker. The bar's
+   progress and its "3 of 9" counter are written only when they change (the counter's rewrite on every frame also woke
+   the FareHarbor link tagger, TR_FH_TRACK in src/trains.js). test/scrollflash.test.mjs */
 var MD_RAIL = `<style id="rtt-rail-css">
 .rhj{position:fixed;left:0;right:0;top:var(--rhj-top,44px);z-index:9;height:48px;background:rgba(255,253,248,.96);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 14px 22px -20px rgba(43,38,34,.5);transform:translate3d(0,-100%,0);opacity:0;visibility:hidden;will-change:transform,opacity;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s linear .45s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622}
 .rhj.is-on{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s}
@@ -8476,7 +8481,8 @@ var MD_RAIL = `<style id="rtt-rail-css">
 .rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
 .rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
 .rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
-.rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28);transition:left .25s cubic-bezier(.22,1,.36,1)}
+.rhj__train{position:absolute;left:0;top:-5px;width:calc(100% - 12px);height:12px;pointer-events:none;transform:translate3d(calc(var(--rhj-p,0) * 100%),0,0);transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
+.rhj__train::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28)}
 .header--menu-open .rhj{display:none}
 .rhj--f .rhj__next{padding-right:calc(max(16px,env(safe-area-inset-right)) + 96px)}
 .rhj__f{position:absolute;right:max(12px,env(safe-area-inset-right));top:8px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:999px;background:#2b2622;color:#fffdf8!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
@@ -8506,7 +8512,8 @@ var MD_RAIL = `<style id="rtt-rail-css">
   .rhj__stop:hover{transform:scale(1.35)}
   .rhj__stop::after{content:attr(data-n);position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:#2b2622;color:#fffdf8;font:700 12px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
   .rhj__stop:hover::after{opacity:1}
-  .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));transition:left .25s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
+  .rhj__train{top:-6px;width:calc(100% - 15px);height:15px}
+  .rhj__train::before{width:15px;height:15px;box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
 }
 /* the tour: a short tip about each section the first time you reach it (how this guide works, as you go) */
 .rhj__tip{position:absolute;top:calc(100% + 12px);left:12px;right:12px;z-index:2;padding:13px 14px 12px;border-radius:16px;background:#2b2622;color:#fffdf8;box-shadow:0 22px 40px -22px rgba(43,38,34,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
@@ -8592,7 +8599,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
     [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden'){var bt=r.bottom;
       /* its pull-down tab hangs below it: on phones the bar's text sits right under it, so clear the tab too */
       if(innerWidth<=860)[].forEach.call(b.querySelectorAll('*'),function(k){var q=k.getBoundingClientRect();if(q.height>0&&q.top<r.bottom&&q.bottom>bt&&q.bottom-r.bottom<40)bt=q.bottom});hb=Math.round(bt)}});return hb}
-  var pos=null,stale=true,lastHb=-1,done=[];
+  var pos=null,stale=true,lastHb=-1,done=[],lastP='',lastC='';
   function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
     var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
     /* stops are evenly spaced, so short sections never bunch up; the train moves between two stops in step with how far
@@ -8608,8 +8615,8 @@ var MD_RAIL = `<style id="rtt-rail-css">
     var line=y+hb+(innerWidth>860?100:86);   /* just under the bar (taller on computers) */
     var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
     var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
-    rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
-    cEl.textContent=(h+1)+' of '+stops.length;
+    var pv=(fi/(stops.length-1)).toFixed(3);if(pv!==lastP){lastP=pv;rail.style.setProperty('--rhj-p',pv)}
+    var ct=(h+1)+' of '+stops.length;if(ct!==lastC){lastC=ct;cEl.textContent=ct}
     /* offer a section's tip once you have settled in it (not while racing past) */
     if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
     if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
@@ -8833,7 +8840,8 @@ var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
 .rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
 .rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
 .rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
-.rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28);transition:left .25s cubic-bezier(.22,1,.36,1)}
+.rhj__train{position:absolute;left:0;top:-5px;width:calc(100% - 12px);height:12px;pointer-events:none;transform:translate3d(calc(var(--rhj-p,0) * 100%),0,0);transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
+.rhj__train::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28)}
 .header--menu-open .rhj{display:none}
 .rhj--f .rhj__next{padding-right:calc(max(16px,env(safe-area-inset-right)) + 96px)}
 .rhj__f{position:absolute;right:max(12px,env(safe-area-inset-right));top:8px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:999px;background:#2b2622;color:#fffdf8!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
@@ -8863,7 +8871,8 @@ var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
   .rhj__stop:hover{transform:scale(1.35)}
   .rhj__stop::after{content:attr(data-n);position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:#2b2622;color:#fffdf8;font:700 12px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
   .rhj__stop:hover::after{opacity:1}
-  .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));transition:left .25s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
+  .rhj__train{top:-6px;width:calc(100% - 15px);height:15px}
+  .rhj__train::before{width:15px;height:15px;box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
 }
 /* the tour: a short tip about each section the first time you reach it (how this guide works, as you go) */
 .rhj__tip{position:absolute;top:calc(100% + 12px);left:12px;right:12px;z-index:2;padding:13px 14px 12px;border-radius:16px;background:#2b2622;color:#fffdf8;box-shadow:0 22px 40px -22px rgba(43,38,34,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
@@ -8949,7 +8958,7 @@ var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
     [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden'){var bt=r.bottom;
       /* its pull-down tab hangs below it: on phones the bar's text sits right under it, so clear the tab too */
       if(innerWidth<=860)[].forEach.call(b.querySelectorAll('*'),function(k){var q=k.getBoundingClientRect();if(q.height>0&&q.top<r.bottom&&q.bottom>bt&&q.bottom-r.bottom<40)bt=q.bottom});hb=Math.round(bt)}});return hb}
-  var pos=null,stale=true,lastHb=-1,done=[];
+  var pos=null,stale=true,lastHb=-1,done=[],lastP='',lastC='';
   function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
     var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
     /* stops are evenly spaced, so short sections never bunch up; the train moves between two stops in step with how far
@@ -8965,8 +8974,8 @@ var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
     var line=y+hb+(innerWidth>860?100:86);   /* just under the bar (taller on computers) */
     var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
     var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
-    rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
-    cEl.textContent=(h+1)+' of '+stops.length;
+    var pv=(fi/(stops.length-1)).toFixed(3);if(pv!==lastP){lastP=pv;rail.style.setProperty('--rhj-p',pv)}
+    var ct=(h+1)+' of '+stops.length;if(ct!==lastC){lastC=ct;cEl.textContent=ct}
     /* offer a section's tip once you have settled in it (not while racing past) */
     if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
     if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
@@ -9188,7 +9197,8 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
 .rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
 .rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
 .rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
-.rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28);transition:left .25s cubic-bezier(.22,1,.36,1)}
+.rhj__train{position:absolute;left:0;top:-5px;width:calc(100% - 12px);height:12px;pointer-events:none;transform:translate3d(calc(var(--rhj-p,0) * 100%),0,0);transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
+.rhj__train::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28)}
 .header--menu-open .rhj{display:none}
 .rhj--f .rhj__next{padding-right:calc(max(16px,env(safe-area-inset-right)) + 96px)}
 .rhj__f{position:absolute;right:max(12px,env(safe-area-inset-right));top:8px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:999px;background:#2b2622;color:#fffdf8!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
@@ -9218,7 +9228,8 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
   .rhj__stop:hover{transform:scale(1.35)}
   .rhj__stop::after{content:attr(data-n);position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:#2b2622;color:#fffdf8;font:700 12px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
   .rhj__stop:hover::after{opacity:1}
-  .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));transition:left .25s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
+  .rhj__train{top:-6px;width:calc(100% - 15px);height:15px}
+  .rhj__train::before{width:15px;height:15px;box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
 }
 /* the tour: a short tip about each section the first time you reach it (how this guide works, as you go) */
 .rhj__tip{position:absolute;top:calc(100% + 12px);left:12px;right:12px;z-index:2;padding:13px 14px 12px;border-radius:16px;background:#2b2622;color:#fffdf8;box-shadow:0 22px 40px -22px rgba(43,38,34,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
@@ -9306,7 +9317,7 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
     [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden'){var bt=r.bottom;
       /* its pull-down tab hangs below it: on phones the bar's text sits right under it, so clear the tab too */
       if(innerWidth<=860)[].forEach.call(b.querySelectorAll('*'),function(k){var q=k.getBoundingClientRect();if(q.height>0&&q.top<r.bottom&&q.bottom>bt&&q.bottom-r.bottom<40)bt=q.bottom});hb=Math.round(bt)}});return hb}
-  var pos=null,stale=true,lastHb=-1,done=[];
+  var pos=null,stale=true,lastHb=-1,done=[],lastP='',lastC='';
   function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
     var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
     /* stops are evenly spaced, so short sections never bunch up; the train moves between two stops in step with how far
@@ -9322,8 +9333,8 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
     var line=y+hb+(innerWidth>860?100:86);   /* just under the bar (taller on computers) */
     var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
     var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
-    rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
-    cEl.textContent=(h+1)+' of '+stops.length;
+    var pv=(fi/(stops.length-1)).toFixed(3);if(pv!==lastP){lastP=pv;rail.style.setProperty('--rhj-p',pv)}
+    var ct=(h+1)+' of '+stops.length;if(ct!==lastC){lastC=ct;cEl.textContent=ct}
     /* offer a section's tip once you have settled in it (not while racing past) */
     if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
     if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
@@ -10766,6 +10777,9 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 9 2026: Alabama region guide Mobile and the Gulf Coast, its weekend page and its 2 new event pages, held until Matt reviews them
+  "/alabama-events/mobile-gulf-coast/best-christmas-activities", "/alabama-events/mobile-gulf-coast/best-christmas-activities/this-weekend",
+  "/christmas-events/christmas-at-owa-foley-al", "/christmas-events/coastal-christmas-walk-daphne-al",
   // Dec 9 2026: North Alabama's new event page stays held (event pages are not being indexed yet); Matt released the
   // guide and its weekend page for indexing the same day
   "/christmas-events/santa-and-holiday-light-shows-at-bridge-street-huntsville-al",
@@ -11378,7 +11392,7 @@ function flagshipIndexable(html) {
 __name(flagshipIndexable, "flagshipIndexable");
 /* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
    Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
-var FLAGSHIP_HOLD = new Set([]);   // Dec 9 2026: Roanoke and the Blue Ridge, Northern Virginia, Hampton Roads, the Virginia state flagship and North Alabama released
+var FLAGSHIP_HOLD = new Set(["/alabama-events/mobile-gulf-coast/best-christmas-activities"]);   // Dec 9 2026: Roanoke and the Blue Ridge, Northern Virginia, Hampton Roads, the Virginia state flagship and North Alabama released; Mobile and the Gulf Coast held for review
 async function keepFlagshipIndexable(resp, path) {
   if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";
