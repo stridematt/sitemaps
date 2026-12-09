@@ -5425,6 +5425,7 @@ svg.rtt-lights{display:none!important}
 .rtt-post ul.rtt-wkh li::before{content:none!important;display:none!important}
 .rtt-wkh b{display:inline-block;min-width:118px;margin-right:6px;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a5643}
 .rtt-post .rtt-wkh a,.rtt-post .rtt-wkp .rtt-wk__a a,.rtt-post .rtt-wkq a{color:var(--co)!important;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.rtt-wkh a{position:relative}.rtt-wkh a:after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
 .rtt-wkf{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
 .rtt-wkf button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid rgba(43,38,34,.18);color:#2b2622;font:800 13px/1 "Nunito",sans-serif;cursor:pointer}
 .rtt-wkf button b{color:var(--co)}
@@ -5627,8 +5628,7 @@ ${LK.museum_guide ? `<li><a href="${trEsc(LK.museum_guide)}" data-wk-go="museum"
   const body = `${trPageCss(deps)}${TR_CSS}${TR_FOLD_CSS}${TR_UX_CSS}${TR_WKP_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk rtt-wkp" data-wk-page data-day="${day}" data-tr-wk="${trEsc(st)}">
 <nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(st)}">${trEsc(sn)}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>
 <h1 class="rtt-wk__h1">Christmas Trains in ${trEsc(sn)} This Weekend<small>${trEsc(h1sub)}</small></h1>
-<div class="rpl-slot" data-rpl-slot aria-hidden="true"></div>
-<p class="rtt-ag__sum" data-md-sum><time datetime="${new Date().toISOString()}">Updated ${trDateLong(day)}</time>${trEsc(sum)}</p>
+${wkL.length ? `<div class="rpl-slot" data-rpl-slot aria-hidden="true"></div>\n` : ""}<p class="rtt-ag__sum" data-md-sum><time datetime="${new Date().toISOString()}">Updated ${trDateLong(day)}</time>${trEsc(sum)}</p>
 <dl class="rtt-wkg">${glance.map(([k, v]) => `<div><dt>${trEsc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
 ${hl.length ? `<ul class="rtt-wkh" role="list">${hl.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join("")}</ul>` : ""}
 ${trStateNoteHtml(st)}${filters}${board}
