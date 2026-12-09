@@ -179,6 +179,11 @@ rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08"'
 # contrast: the breadcrumb's current page (axe, as on the Arcade & Attica and Lebanon pages)
 rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}</style><nav class="rtt-mp-crumb"')
 
+# contrast (axe, Dec 9): the legend's open chip took the ink color from .amx-chip's !important rule (1.2 to 1 on pine),
+# and struck sold-out times were 4.4 to 1; both now meet AA
+rep('.rtt-post.rtt-post.amx-page .tvx-full s{text-decoration-thickness:1.5px}',
+    '.rtt-post.rtt-post.amx-page .tvx-full s{text-decoration-thickness:1.5px}\n.rtt-post.rtt-post.amx-page .tvx-full{color:#5f554f}\n.rtt-post.rtt-post.amx-page .amx-chip.tvx-open{color:#fff!important}')
+
 # voice scan: the edits add no dash, exclamation mark or banned word
 def vis(x):
     x = re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', x)
