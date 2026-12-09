@@ -255,7 +255,8 @@ src = src.replace('</ul>', ''.join(f'<li><a href="{u}" target="_blank" rel="noop
     (S + '/our-depot/', 'Hocking Valley Scenic Railway: Nelsonville Depot'), (S + '/faq/', 'Hocking Valley Scenic Railway: FAQ'),
     (S + '/accessibility/', 'Hocking Valley Scenic Railway: Accessibility'), (S + '/groups/', 'Hocking Valley Scenic Railway: Groups and charters'),
     (S + '/robbins-crossing-historical-village/', 'Hocking Valley Scenic Railway: Robbins Crossing Historical Village'),
-    ('https://fareharbor.com/embeds/book/hvsry/items/?full-items=yes&amp;flow=no', 'Hocking Valley Scenic Railway on FareHarbor: rides, fares and seat calendar')]) + '</ul>', 1)
+    ('https://fareharbor.com/embeds/book/hvsry/items/?full-items=yes&amp;flow=no&amp;' + TAGS, 'Hocking Valley Scenic Railway on FareHarbor: rides, fares and seat calendar')]) + '</ul>', 1)
+src = src.replace('<a href="https://fareharbor.com/embeds/book/hvsry/items/?', '<a href="https://fareharbor.com/embeds/book/hvsry/items/?', 1)
 OLD = 'Everything on this page comes from the museum&rsquo;s own website and social pages and, for history, Wikipedia, checked October 19, 2026.'
 assert OLD in src
 src = src.replace(OLD, 'Ride details, fares, rules, roster and history come from the railroad&rsquo;s own website and its FareHarbor listings, and seat status from its FareHarbor calendar, all checked December 8, 2026. Background from Wikipedia. First written October 19, 2026. Photos are the railroad&rsquo;s own, from its website, with the photographers it credits.')
