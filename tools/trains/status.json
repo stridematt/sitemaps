@@ -840,9 +840,9 @@
  "md-walkersville-christmas-lights-train": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-09",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: the listing does not mention Santa on this train.",
-  "tickets": "On sale: seats on every one of the 2 days listed, December 11 to December 18 (checked December 4, 2026)",
+  "tickets": "On sale: seats on both remaining Fridays, December 11 and 18 (checked December 9, 2026)",
   "price": "Coach: adults (13+) $30, children 2 to 12 $28, under 2 free on a lap; Table Car $150 per table of 4; Private Caboose $500 (up to 15); Caboose XL $600 (up to 20); Lounge Car $850 (up to 20)",
   "price_low": 28,
   "price_high": 850,
@@ -2522,9 +2522,9 @@
  "md-walkersville": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 7 days listed, December 5 to December 24 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: seats on every remaining day, December 12 to 24; on December 12 only the 1:30 pm train still listed (checked December 9, 2026)",
   "tiers": [
    [
     "Adult - Coach",

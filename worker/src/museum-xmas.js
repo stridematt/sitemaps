@@ -608,10 +608,29 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'tennessee valley railroad museum tickets' (165 impressions, position 8.5, 0% CTR against a 3% line), 'chattanooga choo choo train ride tickets price' (58, 7.2, 1.7% against 5%), 'tennessee valley railroad museum' (52, 16.8, 0% against about 1%), 'grand junction depot chattanooga tn' (25, 9.7, 0% against 3%), 'chattanooga train ride schedule today' (23, 9.8, 0% against 3%), 'grand junction station chattanooga' (20, 10.9, 0% against 1.5%), 'railroad museum chattanooga' (20, 17.7, 0%). Every one is under its line. Smaller: 'chattanooga choo choo train tickets' (19, 10), 'tennessee valley railroad museum events' (19, 12.5), 'chattanooga train museum' (18, 9.9), 'tvrail.com chattanooga' (17, 6.8). Last 28 days: this page 4 clicks from 1,177 impressions at 9.8 ('tennessee valley railroad museum tickets' 101 at 9.0, 0%); the North Pole Limited event page 81 from 6,333 at 7.5; Holiday Lights Train page 21 from 1,070 at 8.8; Hiwassee Holiday page 8 from 307; Christmas Dinner Train page 4 from 329. Before: title 'Tennessee Valley Railroad Museum 2026: Christmas Trains', H1 'Tennessee Valley Railroad Museum: Christmas Trains (2026)'. Recheck the tickets and Chattanooga train ride searches 28 days after it ships." },
   "/museums/walkersville-southern-railroad-and-museum-maryland": {
     rides: ["md-walkersville", "md-walkersville-christmas-lights-train"],
-    titles: ["Walkersville Santa Train {year}: Walkersville Southern", "Walkersville Southern Railroad {year}: Santa Trains"],
-    h1: "Walkersville Southern Railroad: Santa Trains ({year})",
-    lead: "The Walkersville Southern's Santa Trains: a 70-minute ride near Frederick with Santa and his helpers, plus a new Christmas Lights Train on Friday nights.",
-    why: "'walkersville santa train' (51) and 'santa train walkersville' (21) lead." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: most of this page's impressions are the Santa Train's own searches ('walkersville
+    // santa train' 139 at 8.4, 2.2%, under its 3% line), but the ride page ranks higher for the same search (51 at 4.9)
+    // and earns more of its clicks, so it owns them, as the ride pages own 'walkersville christmas train' (17 at 4.5).
+    // The old title led with "Walkersville Santa Train" and only competed with it. The museum page's own searches are the
+    // railroad's name ('walkersville southern railroad' 39 at 31.5, 'walkersville southern railroad tickets' 14 at 14.6,
+    // 'walkersville train ride', 'walkersville train station'), so title, H1 and description lead with the railroad's
+    // name, Tickets and Schedule, and the opener links both Christmas trains to their ride pages by name.
+    titles: ["Walkersville Southern Railroad Tickets {year}: Train Schedule", "Walkersville Train Ride Tickets {year}: Southern Railroad"],
+    h1: "Walkersville Southern Railroad Tickets and Schedule: Christmas, Steam and Excursion Train Rides ({year})",
+    desc: "Walkersville Southern Railroad tickets and schedule for {year}: every Christmas, steam and excursion train from the depot near Frederick, MD, with live prices.",
+    lead: "The Walkersville Southern's Christmas trains: the 70-minute Santa Train near Frederick, and the Christmas Lights Train on Friday nights.",
+    // facts: Maryland Historical Trust, Determination of Eligibility for the Walkersville Railroad Station (F-8-39,
+    // Dovetail Cultural Resource Group for the MTA, 2017): the Frederick and Pennsylvania Line chartered March 1867,
+    // built from summer 1869, opened October 1872, leased by the Pennsylvania Railroad in 1875; the circa 1872 depot
+    // stood in "Georgetown" in a local paper and the 1873 atlas, and the two villages grew together as Walkersville
+    // because Walkersville had a post office and Georgetown did not (Trout et al. 1977); the depot as "a great shipping
+    // point for grain and agricultural implements, fertilizers" (The Citizen 1904), with public auctions and at least
+    // one funeral; an early 20th century fire, its charred studs found in recent repairs. wsrr.org (excursions since the
+    // early 1990s on state-owned track; the critter collection). Read December 9, 2026.
+    histLine: "The 1872 depot that stood in a village called Georgetown, and how a post office gave the town its name",
+    hook: "When the Frederick and Pennsylvania Line opened in October 1872, the little frame depot you board at stood in a village the local paper and the 1873 atlas called Georgetown. The settlement down the road had a post office and Georgetown did not, so letters came addressed to Walkersville, and the two villages grew together under that name. The depot shipped grain, farm machinery and fertilizer, held public auctions and at least one funeral, and came through an early 1900s fire whose charred studs turned up in recent repairs. Today volunteers run vintage coaches from it over the 1872 line behind their little critter locomotives, and your family checks in at the same depot.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'walkersville santa train' (139 impressions, position 8.4, 2.2% against a 3% line), 'santa train walkersville' (52, 9.2, 3.8% against 3%), 'walkersville christmas train' (15, 10.0, 0%), 'santa train walkersville md' (10, 8.8, 0%); the ride pages own these: 'walkersville santa train' (51, 4.9, 3.9%), 'walkersville christmas train' (17, 4.5, 11.8%), 'santa train frederick md' (21, 8.3, 9.5%). The railroad's own searches: 'walkersville southern railroad' (39, 31.5, 0%, past the table), 'walkersville southern railroad tickets' (14, 14.6, 0%), 'walkersville train station' (9, 15.0), 'walkersville train ride' (8, 15.6). Last 28 days: museum 9 clicks from 627 impressions (position 20.0); Santa Trains ride page 23 from 365 (5.7); Christmas Lights Train page 22 from 366 (6.3). Old title 'Walkersville Santa Train {year}: Walkersville Southern'. Recheck 'walkersville southern railroad' and its tickets search 28 days after this ships." },
   "/museums/wilmington-and-western-railroad-delaware": {
     rides: ["de-santa", "de-lights"],
     titles: ["Wilmington & Western Railroad Schedule {year}: Santa Train", "Wilmington & Western Railroad {year}: Santa Train Schedule", "Wilmington Santa Train {year}: Wilmington & Western"],
