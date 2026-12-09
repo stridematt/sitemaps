@@ -35,6 +35,7 @@ import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
+import { bellInject, bellAsset, BELL_JS_PREFIX } from "./bell/index.js";   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
@@ -10809,7 +10810,8 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p)));   // Dec 8 2026: museumLean (src/museum-lean.js) on the upgraded museum guides
+  return bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p);   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
+     // Dec 8 2026: museumLean (src/museum-lean.js) on the upgraded museum guides
      // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
 // the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
@@ -11710,6 +11712,8 @@ var index_default = {
         // named by its content: kept a year; an older name (from a page cached before a change) gets today's script, briefly
         return new Response(request.method === "HEAD" ? null : SS_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": du.pathname === SS_JS_PATH ? "public, max-age=31536000, immutable" : "public, max-age=600", "x-robots-tag": "noindex" } });
       }
+      // Dec 8 2026: the Christmas Live notification bell's script (src/bell/index.js)
+      if (du.pathname.startsWith(BELL_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return bellAsset(du.pathname, request.method);
       if (du.pathname === FIND_PATH && (request.method === "GET" || request.method === "HEAD")) {
         const j = await findJson(request, env, ctx);
         return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": du.searchParams.has("lat") ? "public, max-age=600" : "private, max-age=600", "access-control-allow-origin": "*" } });
@@ -11763,7 +11767,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             let eo = eh;
             try { eo = mdCyberOff(mdTopBar(eh)); } catch (e) { eo = eh; }
             // Dec 7 2026: dead ends lead to search: the broken address as a search, the header search and layout (src/notfound.js)
-            if (res.status === 404) { try { const np = new URL(req.url).pathname; eo = hnInject(ssInject(nfInject(eo, np), np), np); } catch (e) { console.log("404 search", e && e.message); } }
+            if (res.status === 404) { try { const np = new URL(req.url).pathname; eo = bellInject(hnInject(ssInject(nfInject(eo, np), np), np), np); } catch (e) { console.log("404 search", e && e.message); } }
             const er = new Response(eo, res);
             er.headers.delete("content-length");
             return er;
