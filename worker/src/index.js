@@ -2995,7 +2995,7 @@ section.rtt-conf.rtt-conf{margin:0 0 28px;padding:18px 20px;border:1.5px solid #
 .rtt-post.rtt-post .rtt-ag a.rtt-ag__all{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:14px 18px;border-radius:14px;background:#2b2622;color:#fff!important;font:800 15px/1.3 "Nunito",sans-serif!important;text-decoration:none!important;transition:background .15s ease,transform .15s ease}
 .rtt-post.rtt-post .rtt-ag a.rtt-ag__all:hover{background:#b8443a;transform:translateY(-1px)}
 .rtt-ag__all-go{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);font-size:17px}
-.rtt-post.rtt-post .rtt-ag .rtt-ag__sum{margin:0 0 16px!important;max-width:62ch;font:400 15px/1.55 "Nunito",sans-serif!important;color:#5a514a!important}.rtt-post.rtt-post .rtt-ag .rtt-ag__sum time{display:block;margin:0 0 2px;font:800 11.5px/1.4 "Nunito",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#b8443a}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__sum{margin:0 0 16px!important;max-width:62ch;font:400 15px/1.55 "Nunito",sans-serif!important;color:#5a514a!important}.rtt-post.rtt-post .rtt-ag .rtt-ag__sum time{display:block;margin:0 0 2px;font:800 12px/1.4 "Nunito",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#b8443a}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__h{margin:0 0 8px!important;font:600 clamp(21px,3.6vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622}
 .rtt-ag__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.rtt-ag__col{min-width:0;padding:14px 14px 10px;border-radius:14px;background:#fbf8f2}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__d{margin:0 0 2px!important;font:800 16px/1.3 "Nunito",sans-serif!important;color:#2b2622}.rtt-post.rtt-post .rtt-ag .rtt-ag__d span{font-weight:600!important;color:#6b625b}
@@ -11040,7 +11040,7 @@ RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-
 Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
   "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
-var GUIDE_STATE_RE = /\/(?:virginia|alabama)-events\//;   // states whose guides took in their town pages (crumbTidy)
+var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
   if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
@@ -11122,6 +11122,22 @@ function guardedLinks(html) {
   return out;
 }
 __name(guardedLinks, "guardedLinks");
+/* Dec 9 2026 (Matt, state autopilot; docs/massachusetts-regions.md): Massachusetts' 88 town pages and the old state page go
+   to the Massachusetts guides, each redirect waiting until its guide is live (guardMerge). The inner suburbs go to the Boston
+   city guide; Springfield, Worcester and the Berkshires to the state guide. */
+guardMerge("ma", {
+  "/massachusetts-events/boston/best-christmas-activities": ["cambridge", "somerville", "brookline", "chelsea", "everett", "revere", "milton", "watertown", "belmont", "arlington", "medford", "malden", "newton"],
+  "/massachusetts-events/north-shore/best-christmas-activities": ["salem", "beverly", "peabody", "lynn", "swampscott", "marblehead", "danvers", "gloucester", "rockport", "ipswich", "newburyport", "saugus", "lynnfield"],
+  "/massachusetts-events/merrimack-valley/best-christmas-activities": ["lowell", "lawrence", "methuen", "haverhill", "andover", "north-andover", "dracut", "billerica", "chelmsford", "tewksbury", "westford", "wilmington", "woburn", "burlington", "stoneham", "winchester", "reading", "melrose"],
+  "/massachusetts-events/metrowest/best-christmas-activities": ["natick", "framingham", "wellesley", "weston", "sudbury", "concord", "acton", "lexington", "hopkinton", "milford", "needham", "waltham"],
+  "/massachusetts-events/south-shore/best-christmas-activities": ["quincy", "weymouth", "hingham", "braintree", "hull", "scituate", "marshfield", "duxbury", "plymouth"],
+  "/massachusetts-events/southeastern-massachusetts/best-christmas-activities": ["new-bedford", "taunton", "attleboro", "seekonk", "rehoboth", "mansfield", "foxborough", "easton", "brockton", "stoughton", "norwood", "westwood", "walpole", "dedham", "franklin"],
+  "/massachusetts-events/best-christmas-activities": ["springfield", "pittsfield", "amherst", "barnstable", "worcester", "auburn", "millbury", "gardner"]
+}, "massachusetts", "/massachusetts-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/massachusetts-events/best-christmas-activities": "Massachusetts", "/massachusetts-events/north-shore/best-christmas-activities": "Salem and the North Shore",
+  "/massachusetts-events/merrimack-valley/best-christmas-activities": "Lowell and the Merrimack Valley", "/massachusetts-events/metrowest/best-christmas-activities": "MetroWest",
+  "/massachusetts-events/south-shore/best-christmas-activities": "Quincy and the South Shore", "/massachusetts-events/southeastern-massachusetts/best-christmas-activities": "Southeastern Massachusetts",
+  "/massachusetts-events/boston/best-christmas-activities": "Boston" });
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
