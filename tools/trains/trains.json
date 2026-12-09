@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T15:22Z",
+ "generated": "2026-12-09T18:25Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -9,7 +9,7 @@
   "steam": 32,
   "with_event_page": 46,
   "dated": 268,
-  "departures": 6672
+  "departures": 6671
  },
  "states": {
   "alabama": {
@@ -1822,10 +1822,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/foley-al",
-    "Foley",
-    0,
-    11
+    "/christmas-events/daphne-al",
+    "Daphne",
+    4,
+    9
    ]
   },
   {
@@ -5593,10 +5593,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/milpitas-ca",
-    "Milpitas",
-    0,
-    5
+    "/christmas-events/fremont-ca",
+    "Fremont",
+    2,
+    0
    ]
   },
   {
@@ -5616,7 +5616,7 @@
    "railroad": "Roaring Camp Railroads",
    "railroad_url": "https://roaringcamp.com/",
    "station": "Santa Cruz Beach Boardwalk (in front of the Merry Go Round), Santa Cruz",
-   "season": "December 5 and 6, and December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on some Saturdays",
+   "season": "December 5 and 6, and December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on December 5, 19 and 23",
    "times": [
     "17:00",
     "18:30",
@@ -5650,7 +5650,7 @@
    "price_low": 38.11,
    "price_high": 74.15,
    "free": false,
-   "tickets": "On sale: on December 8, 2026 seats were left from December 12 to 23, including the 6:30 pm canopy cars and the 5:00 pm coach cars on December 12",
+   "tickets": "On sale: on December 9, 2026 seats were left from December 12 to 23 in both classes, including a new 8:00 pm train on December 23",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 ride free",
@@ -5735,7 +5735,8 @@
     ],
     "2026-12-23": [
      "17:00",
-     "18:30"
+     "18:30",
+     "20:00"
     ]
    },
    "sold_dates": [
@@ -5769,18 +5770,18 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-   "sched_checked": "2026-12-07",
-   "departures": 30,
-   "status_note": "Roaring Camp's FareHarbor calendar shows open trains on 13 evenings; December 6 has none. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "sched_checked": "2026-12-09",
+   "departures": 31,
+   "status_note": "Roaring Camp's FareHarbor calendar showed open trains on all 12 evenings from December 12 to 23 on December 9, 2026 (15 canopy and 16 coach departures, an 8:00 pm train added on December 23). Fares read from the FareHarbor book pages on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "Roaring Camp's Santa Cruz Holiday Lights Train leaves from in front of the Merry Go Round on the Santa Cruz Beach Boardwalk for a 60-minute round trip in vintage cars strung with thousands of lights, rolling through city streets past Santa Cruz homes to the edge of the forest at Highway 9. Santa and his elves are on board, Steve Bennett plays holiday songs to sing along to, and there is hot cider.",
     "sections": [
      {
       "h": "Dates, times and the two classes",
       "p": [
-       "The Holiday Lights Train runs December 5 and 6, then every evening from December 12 to 23, at 5:00 and 6:30 pm, with a later 8:00 pm train on Saturdays December 5 and 19; Roaring Camp says it may add departures without notice. From December 26 to 31 the same cars run as the New Year's Train with light-up hula hoopers and a live DJ.",
+       "The Holiday Lights Train runs December 5 and 6, then every evening from December 12 to 23, at 5:00 and 6:30 pm, with a later 8:00 pm train on Saturdays December 5 and 19 and on Wednesday, December 23; Roaring Camp says it may add departures without notice. From December 26 to 31 the same cars run as the New Year's Train with light-up hula hoopers and a live DJ.",
        "Standard class rides the open canopy cars at $58.25 for adults 13 and up and $38.11 for children 2 to 12. First class rides the enclosed coach cars at $74.15 and $48.71. Children under 2 ride free; everyone 2 and up needs a ticket. Every ticket includes a $10 Boardwalk card for games and activities, so plan a little time at the Boardwalk before or after. A private coach for up to 40 costs $3,000."
       ]
      },
@@ -5952,13 +5953,13 @@
     "share_pitch": "An hour-long evening ride from the Santa Cruz Beach Boardwalk in vintage cars covered in lights, through town to the edge of the forest and back, with carols, hot cider, Santa and a $10 Boardwalk card for each rider.",
     "lightframe": true,
     "seo": {
-     "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Santa Cruz, Christmas train and the ride's name, Holiday Lights Train.",
+     "why": "Dec 9 2026, Search Console 90 days: 'christmas train santa cruz' 70 impressions at 7.3, 1.4% (line 5%); 'santa cruz christmas train' 29 at 9.6, 0%; 'santa cruz train christmas' 13 at 8.1, 0%; 'santa cruz train ride christmas' 9 at 8.6; 'santa train santa cruz' 8 at 9.9; 'santa cruz holiday train' 7 at 9.3; 'santa cruz christmas train tickets' 7 at 8.1: no click on any, all under their lines. Last 28 days 8 clicks from 471 impressions at 8.4. The old first title ('Santa Cruz Holiday Lights Train {year}: {from}') did not say Christmas Train; it stays as the fallback. Searches with the railroad's name ('roaring camp christmas train tickets' 28 at 8.3) belong to the Roaring Camp museum guide, so the titles leave the name out. Earlier: no queries yet (Springdale's pattern).",
      "titles": [
-      "Santa Cruz Holiday Lights Train {year}: {from}",
-      "Santa Cruz Holiday Lights Train {year}",
-      "Santa Cruz Christmas Train {year}: Holiday Lights"
+      "Santa Cruz Christmas Train {year}: Holiday Lights {from}",
+      "Santa Cruz Christmas Train {year}: Holiday Lights Train",
+      "Santa Cruz Holiday Lights Train {year}: {from}"
      ],
-     "lead": "A 60-minute round trip from the Santa Cruz Beach Boardwalk on a train strung with lights."
+     "lead": "The Santa Cruz Christmas train: an hour from the Boardwalk on a train strung with lights."
     }
    },
    "notes": [],
@@ -6262,10 +6263,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/tustin-ca",
-    "Tustin",
-    2,
-    5
+    "/christmas-events/orange-ca",
+    "Orange",
+    6,
+    0
    ]
   },
   {
@@ -7199,11 +7200,11 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Elves lead songs and help kids write letters to Santa, hot cocoa and a cookie, Santa on board, then a stop at Santa’s Village",
-   "price": "Standard ages 13 and up $89.95; children 3 to 12 $30; VIP $129, VIP child $30; lap infants free",
+   "price": "Standard ages 13 and up $79.95 on weekday trains (December 15, 21 and 23 checked) and $89.95 on weekend trains (Saturday, December 19 and Sunday, December 20 checked); children 3 to 12 $30; VIP $129, VIP child $30; lap infants free",
    "price_low": 30.0,
    "price_high": 129.0,
    "free": false,
-   "tickets": "On sale: on December 8, 2026 the December 10 10:00 am and December 12 6:00 pm trains were phone only, and the December 9 10:00 am, December 12 4:00 pm and December 19 4:00 and 6:00 pm trains were waitlist only",
+   "tickets": "On sale: on December 8 and 9, 2026 the December 10 10:00 am and December 12 6:00 pm trains were phone only, and the December 9 10:00 am, December 12 4:00 pm and December 19 4:00 and 6:00 pm trains were waitlist only",
    "sold_out": false,
    "few_left": false,
    "best_ages": "Built for ages 2 to 8",
@@ -7277,7 +7278,6 @@
     "2026-12-09": [
      "10:00",
      "12:00",
-     "14:00",
      "16:00",
      "18:00"
     ],
@@ -7386,8 +7386,7 @@
    },
    "sold_times": {
     "2026-12-09": [
-     "10:00",
-     "14:00"
+     "10:00"
     ],
     "2026-12-12": [
      "16:00"
@@ -7400,8 +7399,8 @@
    "tiers": [
     [
      "Standard (13+)",
-     89.95,
-     ""
+     79.95,
+     "$89.95 on weekend trains (December 19 and 20)"
     ],
     [
      "Child (3-12)",
@@ -7425,11 +7424,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/calendar/",
-   "sched_checked": "2026-12-08",
-   "departures": 102,
+   "sched_checked": "2026-12-09",
+   "departures": 101,
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/calendar/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "River Fox Train's Magical Christmas Train is a one-hour ride from 18095 County Road 117 in West Sacramento, off I-5 at exit 531, through the Yolo countryside to Santa's Village at Elkhorn Station. Elves lead songs and help children write letters to Santa, everyone gets hot chocolate and a cookie, there is a snowball fight on board, and Santa walks through every car. It runs every day until Christmas Eve.",
     "sections": [
@@ -7483,7 +7482,16 @@
      "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/?full-items=yes&flow=145013"
     ],
     "checked": "2026-12-02",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Dec 9 2026, Search Console 28 days (nearly all the last 7): 'river fox christmas train sacramento' 175 impressions at 8.7, 0.6%; 'river fox train magical christmas train' 52 at 8.4, 0%; 'magical christmas train sacramento' 49 at 7.7, 0%; 'magical christmas train' 45 at 7.8, 0%; 'riverfox magical christmas train' 31; 'sacramento christmas train' 26 at 10.2. The old title ('West Sacramento, CA Santa Train') named neither River Fox nor the Christmas train. House voice keeps 'Magical' out.",
+     "titles": [
+      "River Fox Christmas Train Sacramento {year}: {from}",
+      "River Fox Christmas Train Sacramento {year}",
+      "Sacramento Christmas Train {year}: River Fox"
+     ],
+     "lead": "The River Fox Christmas Train in West Sacramento: Santa, cocoa and carols on an hour-long ride."
+    }
    },
    "notes": [
     [
@@ -13143,7 +13151,7 @@
    "price_low": 31.8,
    "price_high": 31.8,
    "free": false,
-   "tickets": "Nearly sold out: on December 8, 2026 only Monday, December 21 at 2:00 and 3:30 pm had seats left",
+   "tickets": "Nearly sold out: on December 9, 2026 only Monday, December 21 at 2:00 and 3:30 pm had seats left",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; best for preschoolers",
@@ -13252,9 +13260,9 @@
      ""
     ]
    ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Ticket prices read from the FareHarbor listing on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Danbury Railway Museum's Santa Trains this year are the First Gift Express: a very short ride through the historic Danbury rail yard in a restored 1950s Rail Diesel Car called the Snow Clipper, then an unhurried meet-and-greet at the restored 1903 station where Santa and Mrs. Claus hand your children the first gift of Christmas, one you bring or order through the museum. It runs weekends through December 20, plus Monday December 21, 2026, at 120 White Street.",
     "sections": [
@@ -13268,21 +13276,21 @@
      {
       "h": "Dates and departure times",
       "p": [
-       "Remaining Saturdays are December 5, 12 and 19, with departures at 2:00, 3:30, 5:00, 6:30 and 8:00 pm. Sundays December 6, 13 and 20 have the same times but no 8 pm train. Monday December 21 also runs without an 8 pm train, with tickets released later in the season. The 5:00, 6:30 and 8:00 pm trains run after dark, when the lighted rail yard shows best.",
+       "The First Gift Express runs Saturdays and Sundays from November 28 to December 20, plus Monday, December 21, 2026, with departures at 2:00, 3:30, 5:00, 6:30 and 8:00 pm; Sundays and December 21 have no 8 pm train. On December 9 every weekend train was sold out, and only the 2:00 and 3:30 pm trains on Monday, December 21 still had seats. The 5:00, 6:30 and 8:00 pm trains run after dark, when the lighted rail yard shows best.",
        "In December the museum is open only to Santa ticket holders, from 1:30 to 9 pm on those dates. Your ticket includes full admission to the museum and rail yard."
       ]
      },
      {
       "h": "The museum",
       "p": [
-       "The Danbury Railway Museum fills the fully restored 1903 Danbury train station, with artifacts and a research library on New England and northeastern railroading. Behind it is a large rail yard with more than 60 pieces of historic equipment. In season, family train rides run on weekends from early spring to October, with special event trains through the year."
+       "The Danbury Railway Museum fills the fully restored 1903 Danbury train station, with artifacts and a research library on New England and northeastern railroading. Behind it is a 10-acre rail yard with more than 70 pieces of historic equipment and Connecticut's only intact railroad turntable. Family train rides run on weekends from early spring through September, Pumpkin Patch Trains in October, and Santa trains in December."
       ]
      }
     ],
     "qa": [
      [
       "When are the Danbury Railway Museum Santa Trains in 2026?",
-      "Saturdays and Sundays through December 20, plus Monday December 21, 2026, from 2 pm to 8 pm, at 120 White Street, Danbury."
+      "Saturdays and Sundays from November 28 to December 20, plus Monday December 21, 2026, from 2 pm to 8 pm, at 120 White Street, Danbury. On December 9 only the 2 pm and 3:30 pm trains on December 21 had seats."
      ],
      [
       "How does the First Gift Express work?",
@@ -13300,9 +13308,11 @@
     "teaser": "A short ride in a 1950s Rail Diesel Car through Danbury's rail yard, then Santa and Mrs. Claus hand your child the first gift of Christmas, one you bring or order. Weekends to December 21; reservation only.",
     "sources": [
      "https://www.danburyrail.org/santa",
-     "https://www.danburyrail.org/"
+     "https://www.danburyrail.org/",
+     "https://www.danburyrail.org/rides",
+     "https://www.danburyrail.org/hours"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-09",
     "book": "https://www.danburyrail.org/santa",
     "lightframe": true,
     "seo": {
@@ -13482,16 +13492,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -13788,16 +13798,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -13957,7 +13967,7 @@
    "price_low": 25,
    "price_high": 29,
    "free": false,
-   "tickets": "On sale: seats on every one of the 7 days listed, December 5 to December 24 (checked December 4, 2026)",
+   "tickets": "On sale: seats on all 5 remaining days, December 12 to December 24; on December 9, 2026 the 12:30 pm train on December 12 had a waitlist and the 3:30 pm train on December 13 was sold out",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; toddlers under 2 free",
@@ -13976,7 +13986,7 @@
    "lng": -75.5321,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/de-santa-v2-1-800.jpg",
    "museum_address": {
-    "name": "Greenbank Station",
+    "name": "Wilmington & Western Railroad",
     "streetAddress": "2201 Newport Gap Pike",
     "addressLocality": "Wilmington",
     "addressRegion": "DE",
@@ -14003,7 +14013,8 @@
     ],
     "2026-12-13": [
      "12:30",
-     "14:00"
+     "14:00",
+     "15:30"
     ],
     "2026-12-19": [
      "12:30",
@@ -14023,9 +14034,17 @@
      "17:30"
     ]
    },
+   "sold_times": {
+    "2026-12-12": [
+     "12:30"
+    ],
+    "2026-12-13": [
+     "15:30"
+    ]
+   },
    "sched_src": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/",
-   "sched_checked": "2026-12-04",
-   "departures": 22,
+   "sched_checked": "2026-12-09",
+   "departures": 23,
    "tiers": [
     [
      "Adults (13 to 59)",
@@ -14048,22 +14067,22 @@
      ""
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
-    "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. The trains still to come are December 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm (only 12:30 and 2:00 on December 13), plus five on Christmas Eve, December 24.",
+    "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. The trains still to come are December 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, plus five on Christmas Eve, December 24. On December 9 the 12:30 pm train on December 12 had a waitlist and the 3:30 pm train on December 13 was sold out.",
     "sections": [
      {
       "h": "Prices",
       "p": [
-       "Coach is $29 for adults 13 to 59, $28 for seniors 60 and up, and $25 for children 2 to 12. Children under 2 ride free. A private parlor car starts at $700, and private cabooses are also offered."
+       "Coach is $29 for adults 13 to 59, $28 for seniors 60 and up, and $25 for children 2 to 12. Children under 2 ride free. The private parlor car is $700 a trip, and on December 9, 2026 it was offered only on Christmas Eve; no Santa caboose trips were listed that day."
       ]
      },
      {
       "h": "Times",
       "p": [
-       "Weekend trains leave at 12:30, 2:00 and 3:30 pm, except Sunday, December 13, which runs only at 12:30 and 2:00 pm. Christmas Eve has five departures: 10:30 am, 12:30, 2:00, 3:30 and 5:30 pm. The train is pulled by the railroad's historic first-generation diesel or one of its antique steam locomotives."
+       "Weekend trains leave at 12:30, 2:00 and 3:30 pm. Christmas Eve has five departures: 10:30 am, 12:30, 2:00, 3:30 and 5:30 pm. The train is pulled by the railroad's historic first-generation diesel or one of its antique steam locomotives."
       ]
      },
      {
@@ -14286,10 +14305,10 @@
     "share_pitch": "A one-hour round trip from Greenbank Station on a historic train where Santa walks through the cars, greets every child with a treat and poses for photos.",
     "lightframe": true,
     "seo": {
-     "why": "Search Console, last 90 days: wilmington railroad santa is the main query (46 impressions, 1 click, position 8.4), plus santa train rides near me (8 impressions), so titles lead with Wilmington Railroad and the ride's name.",
+     "why": "Dec 9 2026, Search Console 28 days (most of it the last 7): 'wilmington railroad santa' 69 impressions at 8.2, 1.5% CTR; 'wilmington santa train' 28 at 6.6, 0%; 'wilmington christmas train' 24 at 8.5, 0%; 'santa train rides near me' 15 at 6.8. All but the last under their CTR line, so the title leads with 'Wilmington Railroad Santa Train' (both searches in one) and keeps the price. Earlier (90 days): 'wilmington railroad santa' 46 at 8.4.",
      "titles": [
-      "Wilmington Railroad Santa Claus Special {year}: {from}",
-      "Wilmington Railroad Santa Claus Special {year}",
+      "Wilmington Railroad Santa Train {year}: Tickets {from}",
+      "Wilmington Railroad Santa Train {year}: Santa Claus Special",
       "Wilmington Santa Train {year}: Santa Claus Special"
      ],
      "lead": "An hour-long Santa train from Greenbank Station in Wilmington through the Red Clay Valley."
@@ -14359,7 +14378,7 @@
    "price_low": 18,
    "price_high": 20,
    "free": false,
-   "tickets": "On sale: seats on every one of the 18 days listed, December 4 to December 31 (checked December 4, 2026)",
+   "tickets": "On sale: seats on all 15 remaining evenings, December 10 to December 31 (checked December 9, 2026); some single departures were full",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; lap toddlers free, car seats need a free toddler seat",
@@ -14378,7 +14397,7 @@
    "lng": -75.5321,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/de-lights-v2-1-1280.jpg",
    "museum_address": {
-    "name": "Greenbank Station",
+    "name": "Wilmington & Western Railroad",
     "streetAddress": "2201 Newport Gap Pike",
     "addressLocality": "Wilmington",
     "addressRegion": "DE",
@@ -14482,8 +14501,28 @@
      "20:30"
     ]
    },
+   "sold_times": {
+    "2026-12-10": [
+     "17:30"
+    ],
+    "2026-12-12": [
+     "19:00"
+    ],
+    "2026-12-18": [
+     "19:00"
+    ],
+    "2026-12-19": [
+     "17:30"
+    ],
+    "2026-12-29": [
+     "20:30"
+    ],
+    "2026-12-30": [
+     "20:30"
+    ]
+   },
    "sched_src": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-09",
    "departures": 55,
    "tiers": [
     [
@@ -14507,16 +14546,16 @@
      "free; book a free toddler seat for a baby car seat"
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Wilmington & Western Railroad's Holiday Lights Express is a 60 minute evening round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, in 100-year-old heated coaches covered in thousands of lights, through the Red Clay Valley past trackside homes that neighbors decorate for passengers. Trains leave at 5:30, 7:00 and 8:30 pm on most nights from December 3 to 31, 2026; the nights still to come start Thursday, December 10. Coach is $20 for adults and $18 for children 2 to 12. Santa is not on this train.",
     "sections": [
      {
       "h": "Dates",
       "p": [
-       "Holiday Lights trains run December 3 to 6, 10 to 13, 17 to 20, 23 and 26 to 31. On December 12 there is no 5:30 pm train. Every date still had seats when this page was checked. The train is pulled by one of the railroad's historic first-generation diesels."
+       "Holiday Lights trains run December 3 to 6, 10 to 13, 17 to 20, 23 and 26 to 31. On December 9, 2026 every evening still had seats, though some single trains were full: on December 12 only the 8:30 pm train was left, and on December 18 only the 8:30 pm. The train is pulled by one of the railroad's historic first-generation diesels."
       ]
      },
      {
@@ -14528,7 +14567,7 @@
      {
       "h": "Want Santa",
       "p": [
-       "Santa rides only the Santa Claus Special, on December 5, 6, 12, 13, 19, 20 and 24, a daytime train with coach at $29 for adults and $25 for children. On those days lights trains also run in the evening, so you can do both."
+       "Santa rides only the Santa Claus Special, a daytime train still running December 12, 13, 19, 20 and 24, with coach at $29 for adults and $25 for children. On the four weekend days lights trains also run in the evening, so you can do both."
       ]
      },
      {
@@ -14751,11 +14790,11 @@
     "share_pitch": "An hour-long evening ride from Greenbank Station in heated old coaches covered in Christmas lights, past houses neighbors decorate for the train.",
     "lightframe": true,
     "seo": {
-     "why": "Search Console, last 90 days: the top query is the ride's full name, holiday lights express on the wilmington & western railroad (28 impressions, position 10), then wilmington train christmas (5 impressions, 1 click, position 6).",
+     "why": "Dec 9 2026, Search Console 28 days: 'holiday lights express' 32 impressions at 8.9, 0%; 'holiday lights express on the wilmington & western railroad' 32 at 10.2, 3.1%; 'wilmington christmas train' 17 at 8.5, 0%; 'christmas train rides near me' 11 at 6.2, 0%. The title leads with the train's name and adds 'Wilmington Christmas Train'. Earlier: the ride's full name led (28 at 10).",
      "titles": [
+      "Holiday Lights Express {year}: Wilmington Christmas Train",
       "Wilmington Holiday Lights Express {year}: {from}",
-      "Holiday Lights Express, Wilmington & Western Railroad {year}",
-      "Wilmington Christmas Train {year}: Holiday Lights Express"
+      "Holiday Lights Express, Wilmington & Western Railroad {year}"
      ],
      "lead": "An hour-long evening ride in coaches covered in lights from Greenbank, Wilmington."
     }
@@ -14991,11 +15030,11 @@
    "length": "About 3 hours 45 minutes in all: 45 minutes each way plus about 2 and a half hours at the North Pole",
    "minutes": 225,
    "included": "Unlimited cookies and hot chocolate, campfires, holiday entertainment, a visit with Santa and a gift for every child",
-   "price": "Coach adults 12 and up $43, children 1 to 11 $36.50; First Class $79.50 and $70; Excursion $83 and $68; tables $165, $459 and $689; babies under 1 free on a lap",
-   "price_low": 36.5,
-   "price_high": 689.0,
+   "price": "Coach $37 to $57 ages 12 and up, $30.50 to $48 ages 1 to 11; First Class $79.50 to $109 and $70 to $96; First Class tables and booths $165 to $779 for the whole table; babies under 1 free on a lap; prices change by date and departure",
+   "price_low": 30.5,
+   "price_high": 779.0,
    "free": false,
-   "tickets": "On sale: on December 8, 2026, 17 of the 23 remaining departures had seats; the 5:15 pm trains on December 12 and 18 to 22 were full, and the private cabooses were sold out",
+   "tickets": "On sale: on December 9, 2026, every evening through December 22 still had seats in at least one class (Coach on 15 of the 23 departures, First Class on 18); the 5:15 pm trains on December 20, 21 and 22 were full in every class, and Excursion Class and the private cabooses were sold out",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 3 to 10; it is a long night for toddlers",
@@ -15088,15 +15127,6 @@
     ]
    },
    "sold_times": {
-    "2026-12-12": [
-     "17:15"
-    ],
-    "2026-12-18": [
-     "17:15"
-    ],
-    "2026-12-19": [
-     "17:15"
-    ],
     "2026-12-20": [
      "17:15"
     ],
@@ -15108,18 +15138,28 @@
     ]
    },
    "sched_src": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
-   "sched_checked": "2026-12-08",
+   "sched_checked": "2026-12-09",
    "departures": 29,
    "tiers": [
     [
      "Coach adult (12 and up)",
-     43.0,
-     "open-air or open-window coach cars"
+     37.0,
+     "open-air or open-window cars; $37 to $57 by date and departure"
     ],
     [
      "Coach child (1 to 11)",
-     36.5,
-     "open-air or open-window coach cars"
+     30.5,
+     "open-air or open-window cars; $30.50 to $48 by date and departure"
+    ],
+    [
+     "First Class adult (12 and up)",
+     79.5,
+     "assigned seats in climate-controlled cars; $79.50 to $109 by date"
+    ],
+    [
+     "First Class child (1 to 11)",
+     70.0,
+     "assigned seats in climate-controlled cars; $70 to $96 by date"
     ],
     [
      "Lap child (under 1)",
@@ -15128,9 +15168,9 @@
     ]
    ],
    "sold_dates": [],
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendars (Coach 400247, Excursion 400246, First Class 400245, Private Caboose 400248) on December 9, 2026. Fares read at FareHarbor checkout on December 9, 2026: they change by date and departure (Coach $37 and $30.50 on the Thursday December 10 and 17 late trains, $51 and $43 on December 16 and 22, $57 and $48 on Saturday December 19; First Class $79.50 and $70 on December 10, $96.50 and $85 on December 12, $109 and $96 on December 18; tables $165 to $259, booths for 4 $459 to $519, booths for 6 $689 to $779).",
    "status_source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Florida Railroad Museum's North Pole Express is an evening, not just a ride: a 45-minute train trip from Parrish to the museum's North Pole, about two and a half hours there with campfires, unlimited cookies and hot chocolate, activities and Santa in his private office, then the train back. Allow about 3 hours 45 minutes. The evenings still to come run from December 9 to 22, 2026, most with trains at 5:15 and 7:15 pm; on the December 4 check every evening but December 19 still had seats, and the private cabooses had sold out.",
     "sections": [
@@ -15174,20 +15214,20 @@
      ],
      [
       "Is the Parrish North Pole Express sold out?",
-      "Not entirely. When the calendar was checked on December 4, every evening still to come had seats except December 19, and the private cabooses were sold out."
+      "Not entirely. When the museum's calendar was checked on December 9, 2026, every evening through December 22 still had seats in at least one class (Coach on 15 of the 23 departures, First Class on 18); the 5:15 pm trains on December 20, 21 and 22 were full, and Excursion Class and the private cabooses were sold out. Canceled seats go straight back on sale."
      ],
      [
       "Is the Parrish train air conditioned?",
       "First Class is enclosed and climate-controlled. Coach uses open-air cars, and Excursion Class depends on the car."
      ]
     ],
-    "teaser": "A 45-minute train to a campfire North Pole with Santa, cookies and cocoa, about 3 hours 45 minutes in all. Coach and First Class still had dates.",
+    "teaser": "A 45-minute train to a campfire North Pole with Santa, cookies and cocoa, about 3 hours 45 minutes in all. Coach and First Class still had seats on every evening.",
     "sources": [
      "https://www.frrm.org/north-pole-express/",
      "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
      "https://fareharbor.com/embeds/book/frrm/items/400247/?full-items=yes&flow=no"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-09",
     "book": "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
     "media": {
      "credit": "Florida Railroad Museum",
@@ -15287,13 +15327,13 @@
     "share_pitch": "A 45-minute train ride from Parrish to the museum's North Pole for a private Santa visit, a gift for each child, cookies, cocoa and campfires, then the train back, about 3 hours 45 minutes in all.",
     "lightframe": true,
     "seo": {
-     "why": "Search Console, last 90 days: 'parrish north pole express' (9 impressions, 1 click, position 6.8) and 'north pole express' (8 impressions, 1 click) are the only queries, so the titles lead with Parrish North Pole Express.",
+     "why": "Dec 9 2026, Search Console 90 days (all within the last 28): this page 34 clicks from 2,039 impressions (1.7%, position 8.1). 'north pole express parrish fl' 196 impressions at 9.7, 0% (line 3%); 'polar express parrish fl' 87 at 9.1, 0%; 'polar express parrish' 54 at 9.4, 0%; 'parrish christmas train' 35 at 9.3, 0%; 'polar express train ride parrish, fl' 31 at 8.9, 0%; 'parrish polar express' 30 at 7.5, 0% (line 5%); 'parrish north pole express' 26 at 7.7, 7.7% (over); 'polar express sarasota' 29 at 8.0, 6.9% (over). The old title 'Parrish North Pole Express {year}: From $36.50' put the town before the train's name; searchers type the train's name, then Parrish FL. Not a licensed Polar Express, so the title says Christmas Train, not Polar Express.",
      "titles": [
-      "Parrish North Pole Express {year}: {from}",
-      "Parrish North Pole Express {year}",
+      "North Pole Express Parrish FL {year}: {from}",
+      "North Pole Express Parrish FL {year}: Christmas Train",
       "Parrish Christmas Train {year}: North Pole Express"
      ],
-     "lead": "A 45-minute train ride from Parrish to the museum's North Pole to see Santa, and back."
+     "lead": "The North Pole Express in Parrish, FL: a 45-minute Christmas train to the Florida Railroad Museum's North Pole for Santa, campfires, cookies and cocoa."
     }
    },
    "notes": [],
@@ -17349,6 +17389,12 @@
      "no_refund",
      "No refunds"
     ]
+   ],
+   "near_city": [
+    "/christmas-events/fernandina-beach-fl",
+    "Fernandina Beach",
+    3,
+    24
    ]
   },
   {
@@ -17389,11 +17435,11 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Santa on board with a gift for every passenger, holiday music, hot chocolate and cookies",
-   "price": "From $19 plus tax and handling; under 2 free on a lap",
+   "price": "Coach $29 ages 13 and up, $19 ages 2 to 12, under 2 free on a lap; Deluxe $39 any age; plus tax and handling",
    "price_low": 19.0,
-   "price_high": 19.0,
+   "price_high": 39.0,
    "free": false,
-   "tickets": "On sale: on December 8, 2026 the 3:30 pm train on December 12 and the 3:30 and 5:00 pm trains on December 19 were gone from the booking calendar (likely full); the other trains had seats",
+   "tickets": "On sale: on December 9, 2026 the 3:30 pm train on December 12 and the 3:30 and 5:00 pm trains on December 19 were gone from the booking calendar (likely full); the other 11 trains had seats",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -17423,7 +17469,6 @@
    "page": "/christmas-train-rides/georgia/cordele-holiday-train",
    "sched": {
     "2026-12-11": [
-     "15:30",
      "17:00",
      "18:30",
      "20:00"
@@ -17435,7 +17480,6 @@
      "20:00"
     ],
     "2026-12-18": [
-     "15:30",
      "17:00",
      "18:30",
      "20:00"
@@ -17457,11 +17501,28 @@
     ]
    },
    "sched_src": "https://www.samshortline.com/cordeleholidaytrain",
-   "sched_checked": "2026-12-08",
-   "departures": 16,
-   "status_note": null,
+   "sched_checked": "2026-12-09",
+   "departures": 14,
+   "tiers": [
+    [
+     "Coach, children (2 to 12)",
+     19.0,
+     ""
+    ],
+    [
+     "Coach, adults (13+)",
+     29.0,
+     ""
+    ],
+    [
+     "Deluxe (all ages)",
+     39.0,
+     ""
+    ]
+   ],
+   "status_note": "Read from the ride's FareHarbor calendar and booking page on December 9, 2026: Fridays have no 3:30 pm train (5:00, 6:30 and 8:00 pm, as samshortline.com lists them); coach $29 ages 13 and up, $19 ages 2 to 12, under 2 free on a lap, Deluxe $39 any age, plus tax and handling.",
    "status_source": "https://fareharbor.com/embeds/book/samshortline/items/664226/calendar/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The SAM Shortline's Cordele Holiday Train is a one-hour evening Christmas ride for kids from the downtown Cordele depot at 105 9th Avenue East, with Santa on board handing a gift to every passenger, holiday music, and hot chocolate and cookies. It runs on two weekends only, Friday and Saturday December 11 and 12 and December 18 and 19, 2026.",
     "sections": [
@@ -18308,18 +18369,10 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-coastal-railway-kingsland",
+   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
-   "museum_address": {
-    "name": "Georgia Coastal Railway",
-    "streetAddress": "440 S. Lee St",
-    "addressLocality": "Kingsland",
-    "addressRegion": "GA",
-    "postalCode": "31548",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -18572,6 +18625,12 @@
      "restroom_no",
      "No restroom on the train"
     ]
+   ],
+   "near_city": [
+    "/christmas-events/ewa-beach-hi",
+    "Ewa Beach",
+    2,
+    0
    ]
   },
   {
@@ -19710,10 +19769,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/elgin-il",
-    "Elgin",
-    3,
-    3
+    "/christmas-events/south-elgin-il",
+    "South Elgin",
+    1,
+    0
    ]
   },
   {
@@ -21061,11 +21120,11 @@
    "length": "About 60 minutes",
    "minutes": 60,
    "included": "A visit with Santa, family photos and a gift from Santa for every child",
-   "price": "Economy Coach $25 adults, $20 children 3 to 15; Coach $30 adults, $25 children; toddlers 2 and under free on a lap; online booking fee extra",
+   "price": "Economy Coach $25 adults, $20 children 3 to 15; Coach $30 adults, $25 children; First Class lounge $35 and private room for up to 3 $110; toddlers 2 and under free on a lap; online booking fee extra",
    "price_low": 20,
    "price_high": 30,
    "free": false,
-   "tickets": "On sale: both remaining Saturdays, December 12 and 19, had Coach and Economy Coach seats (checked December 7, 2026); First Class was sold out",
+   "tickets": "On sale: Economy Coach seats on both remaining Saturdays, December 12 and 19 (checked December 9, 2026); Coach was sold out, and the only First Class seats left were on the 4:00 pm train on December 12",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; up to age 2 free on a lap",
@@ -21161,11 +21220,11 @@
    "sched_src": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 25,
-   "status_note": "Hoosier Valley's FareHarbor calendar shows December 5 from 2 pm, and every train on December 12 and 19. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Hoosier Valley's FareHarbor calendar lists all five trains on December 12 and 19 and nothing after December 19. Fares read from the FareHarbor booking pages for December 12 at 4:00 pm and December 19 at noon, December 9, 2026; the museum's Santa Trains page lists Coach and First Class sold out apart from the December 12, 4 pm private room.",
    "status_source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-09",
    "story": {
-    "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. All the First Class options were sold out when this page was checked on December 7, but both Saturdays still had Coach and Economy Coach seats.",
+    "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. When this page was checked on December 9, Economy Coach seats were on sale on both Saturdays; Coach was sold out, and the only First Class seats left were on the 4:00 pm train on December 12.",
     "sections": [
      {
       "h": "Prices",
@@ -21196,7 +21255,7 @@
      {
       "h": "Seats on the Santa Train",
       "p": [
-       "The museum sells four kinds of seat: Coach, Economy Coach, a First Class lounge, First Class private rooms and a First Class private car. Every First Class option was sold out when we checked on December 3, so families booking now are choosing between Coach and Economy Coach. Buy everyone in your group into the same car, because that is the only way to sit together."
+       "The museum sells four kinds of seat: Coach, Economy Coach, a First Class lounge, First Class private rooms and a First Class private car. When we checked on December 9, Coach was sold out and the only First Class seats left were on the 4:00 pm train on December 12, so most families booking now are choosing Economy Coach. Buy everyone in your group into the same car, because that is the only way to sit together."
       ]
      },
      {
@@ -21238,7 +21297,7 @@
       "Chesapeake & Ohio No. 2789, a 2-8-4 Kanawha retired in 1955. It is on display and does not pull the Santa Trains."
      ]
     ],
-    "teaser": "One-hour Santa trains on three more Saturdays from North Judson, with a gift for every child. Coach from $20; First Class is sold out.",
+    "teaser": "One-hour Santa trains on Saturdays, December 12 and 19, from North Judson, with a gift for every child. Economy Coach from $20.",
     "sources": [
      "https://www.hoosiervalley.org/train-rides/special-events/santa-trains",
      "https://www.hoosiervalley.org/about-us/policies",
@@ -21248,7 +21307,7 @@
      "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/?full-items=yes&flow=no",
      "https://www.hoosiervalley.org/"
     ],
-    "checked": "2026-12-04",
+    "checked": "2026-12-09",
     "media": {
      "credit": "Hoosier Valley Railroad Museum",
      "credit_url": "https://www.hoosiervalley.org/",
@@ -21293,7 +21352,7 @@
     },
     "seats": {
      "title": "Which seats to book",
-     "note": "Seat types and prices on the museum's FareHarbor booking page and Santa Train page (checked December 7, 2026). Online tickets carry a booking fee. All First Class options were sold out.",
+     "note": "Seat types and prices on the museum's FareHarbor booking page and Santa Train page (checked December 9, 2026). Online tickets carry a booking fee. Coach was sold out, and the only First Class seats left were on the 4:00 pm train on December 12.",
      "lap": "Children 2 and under ride free on a parent's lap.",
      "cards": [
       {
@@ -21662,10 +21721,10 @@
      ]
     },
     "seo": {
-     "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Hesston, Santa train and the ride's name, Santa's Candy Cane Express.",
+     "why": "Dec 9 2026, Search Console 28 days: 15 impressions, no query over 5. Santa train searches near La Porte this weekend: the title leads with 'Hesston Santa Train' and keeps the train's name and price.",
      "titles": [
+      "Hesston Santa Train {year}: Candy Cane Express {from}",
       "Hesston Santa's Candy Cane Express {year}: {from}",
-      "Hesston Santa's Candy Cane Express {year}",
       "Hesston Santa Train {year}: Candy Cane Express"
      ],
      "lead": "Short steam train rides and a visit with Santa in a caboose at the Hesston Steam Museum."
@@ -25127,7 +25186,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-streetcars-louisiana",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -28996,10 +29055,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/new-bedford-ma",
-    "New Bedford",
-    7,
-    18
+    "/christmas-events/plymouth-ma",
+    "Plymouth",
+    3,
+    14
    ]
   },
   {
@@ -29178,10 +29237,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/new-bedford-ma",
-    "New Bedford",
-    7,
-    18
+    "/christmas-events/plymouth-ma",
+    "Plymouth",
+    3,
+    7
    ]
   },
   {
@@ -30992,10 +31051,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/ann-arbor-mi",
-    "Ann Arbor",
-    2,
-    19
+    "/christmas-events/clinton-township-mi",
+    "Clinton Township",
+    3,
+    1
    ]
   },
   {
@@ -35478,10 +35537,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/henderson-nv",
-    "Henderson",
-    12,
-    13
+    "/christmas-events/boulder-city-nv",
+    "Boulder City",
+    3,
+    0
    ]
   },
   {
@@ -35768,10 +35827,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/henderson-nv",
-    "Henderson",
-    12,
-    13
+    "/christmas-events/boulder-city-nv",
+    "Boulder City",
+    3,
+    0
    ]
   },
   {
@@ -36534,11 +36593,11 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Christmas music, decorations, cookies, elves, and a visit from Santa and Mrs. Claus",
-   "price": "Coach: adults 13 and up $29.79; children 3 to 12 $26.96; toddlers free. Prices include fees.",
+   "price": "Coach: adults 13 and up $29.79; children 3 to 12 $26.96; toddlers free. First Class $45.53 and $40.30 (12 and under); Crown $49.73 and $43.24; Premier $54.99 and $50.80. Prices include fees.",
    "price_low": 26.96,
-   "price_high": 29.79,
+   "price_high": 54.99,
    "free": false,
-   "tickets": "On sale: seats on every one of the 10 days listed, December 5 to December 23 (checked December 4, 2026)",
+   "tickets": "On sale: 13 departures on 8 days left, December 11 to December 23; Coach is sold out on both December 12 trains (waitlist), and Premier on December 12 at noon, December 13 at 2 pm and December 19 at noon (checked December 9, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -36625,11 +36684,41 @@
      "Coach Toddler (under 3)",
      0.0,
      "free"
+    ],
+    [
+     "First Class Adult (13+)",
+     45.53,
+     "prices include fees"
+    ],
+    [
+     "First Class Child (12 and under)",
+     40.3,
+     "prices include fees"
+    ],
+    [
+     "Crown Class Adult",
+     49.73,
+     "prices include fees"
+    ],
+    [
+     "Crown Class Child (12 and under)",
+     43.24,
+     "prices include fees"
+    ],
+    [
+     "Premier Adult (13+)",
+     54.99,
+     "prices include fees"
+    ],
+    [
+     "Premier Child (12 and under)",
+     50.8,
+     "prices include fees"
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the four class listings (Coach 672306, First Class 672311, Crown 761816, Premier 672314) on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Granite State Railway's Santa Express is a 60-minute train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Trains run Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm. Coach is about $27 for children.",
     "sections": [
@@ -36806,11 +36895,11 @@
     "share_pitch": "An hour-long train ride from Lincoln Station along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus in every car.",
     "lightframe": true,
     "seo": {
-     "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town, Santa Express and Christmas train.",
+     "why": "Dec 9 2026, Search Console 28 days: 'santa train lincoln nh' 42 impressions at 8.5, 0%; 'santa express lincoln nh' 21 at 8.4, 0%; 'granite state railway santa express' 8; 'lincoln santa train' 7. The title leads with the bigger search, 'Santa Train Lincoln NH', then the train's name and price.",
      "titles": [
-      "Lincoln NH Santa Express Train {year}: {from}",
-      "Lincoln NH Santa Express Train {year}",
-      "Lincoln NH Christmas Train {year}: Granite State Santa Express"
+      "Santa Train Lincoln NH {year}: Santa Express {from}",
+      "Santa Train Lincoln NH {year}: Santa Express",
+      "Lincoln NH Santa Express Train {year}: {from}"
      ],
      "lead": "A one-hour Santa train from Lincoln Station along the Pemigewasset River in New Hampshire."
     }
@@ -37348,7 +37437,7 @@
    "price_low": 75,
    "price_high": 105,
    "free": false,
-   "tickets": "On sale now; seats left on every show as of Nov 2, 2026, but the early shows on Dec 5 and 12 are nearly full",
+   "tickets": "On sale now; on December 9, 2026 the booking calendar listed 13 shows left on 8 dates, December 11 to 23: early shows every date and late shows on December 11, 12, 18 and 19",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -37452,7 +37541,7 @@
    "departures": 21,
    "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "In Lincoln, Journey to the North Pole boards at Lincoln Station on the Granite State Railway and runs as an evening outing of about two and a half hours, with a stop at Santa's Workshop before the ride back. It is put on by the Believe in Books Literacy Foundation, so ticket money goes to a children's literacy charity. Lincoln shows run on November 27 and 28 and December 4 to 6, 11 to 13, 18 to 20, 22 and 23, at 4:30 pm (boarding from 4:15 pm) and 7:10 pm.",
     "sections": [
@@ -37649,13 +37738,13 @@
     "checked": "2026-12-03",
     "lightframe": true,
     "seo": {
-     "why": "Search Console, 28 days to Dec 7 2026: 388 impressions, 1.8% CTR at position 11.3. 'journey to the north pole lincoln nh' (77) leads, so the title starts with it and adds Christmas train tickets.",
+     "why": "Dec 9 2026, Search Console 28 days: 'journey to the north pole lincoln nh' 100 impressions at 6.6, 1.0% (line 5%). The title already matches the search; the description now names the next show (the old lead was too long for the date to fit). Dec 7: 77 impressions, 1.8% CTR at 11.3.",
      "titles": [
+      "Journey to the North Pole Lincoln NH {year}: Dates and Tickets",
       "Journey to the North Pole Lincoln NH {year}: Tickets",
-      "Journey to the North Pole Lincoln NH {year}",
-      "Lincoln NH North Pole Christmas Train {year}"
+      "Journey to the North Pole Lincoln NH {year}"
      ],
-     "lead": "Journey to the North Pole from Lincoln, NH: a Christmas train to Santa's Workshop with elves, treats and Santa."
+     "lead": "Journey to the North Pole from Lincoln, NH: a Christmas train to Santa's Workshop."
     },
     "share_pitch": "A 2.5-hour Christmas train from Lincoln, New Hampshire to the North Pole, with treats on board, elves and a reading of The Night Before Christmas in Santa's Workshop, and a gift for every child.",
     "seats": {
@@ -39578,9 +39667,9 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/point-pleasant-beach-nj",
-    "Point Pleasant Beach",
-    1,
+    "/christmas-events/asbury-park-nj",
+    "Asbury Park",
+    3,
     6
    ]
   },
@@ -41110,10 +41199,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/southold-ny",
-    "Southold",
+    "/christmas-events/riverhead-ny",
+    "Riverhead",
     3,
-    21
+    6
    ]
   },
   {
@@ -41988,7 +42077,7 @@
    "price_low": 27,
    "price_high": 40.0,
    "free": false,
-   "tickets": "Nearly sold out: on December 8, 2026 only six trains had seats left (December 12 at 11 am in the Lounge and 3 pm in the Blue car, December 13 at 3 pm in Premium, December 19 at 3 pm in the Blue car, December 20 at 11 am in the Gold and Premium cars); the Red Car tables were sold out",
+   "tickets": "Nearly sold out: on December 9, 2026 seats were left only on December 12 at 11 am in the Lounge and 3 pm in the Blue car, December 13 at 3 pm in Premium, December 19 at 3 pm in the Blue car, and December 20 at 11 am in the Gold and Premium cars; the Red Car tables were sold out",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 4 and up",
@@ -42072,9 +42161,9 @@
     "2026-12-05",
     "2026-12-06"
    ],
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar (all five car items). Ticket prices read from the FareHarbor booking pages on December 9, 2026, unchanged from December 7.",
    "status_source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/calendar/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Cooperstown and Charlotte Valley Railroad's Santa Claus Express is a two and a half hour daytime ride from the restored 1869 depot at 136 East Main Street in Milford, 10 miles round trip along the upper Susquehanna, with Santa, Mrs. Claus and their helpers entertaining the children in a train lit and decorated inside and out. One detail to plan for: you can bring your own small gift for Santa to hand your child on board.",
     "sections": [
@@ -42202,13 +42291,13 @@
      ]
     },
     "seo": {
-     "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town, the ride's name and Christmas train.",
+     "why": "Dec 9 2026, Search Console 90 days (page total 8 clicks from 283 impressions, position 7.8): 'cooperstown christmas train' 23 impressions at 9.0, 0% against a 3% line (under); 'cooperstown santa train' 15 at 8.6, 0%; 'santa train cooperstown ny' 12 at 9.7, 0%; 'santa claus express milford ny' 5 at 6.4; 'santa express cooperstown' 4 at 9.5; 'milford train ride' 3 at 9.7. Searchers name Cooperstown, not Milford, and the old titles ('Milford NY Santa Claus Express') did not, so the titles lead with 'Cooperstown Christmas Train' and 'Cooperstown Santa Train'; the lead says the train boards at the Milford depot. Earlier: no queries.",
      "titles": [
-      "Milford NY Santa Claus Express {year}: {from}",
-      "Milford NY Santa Claus Express Train {year}",
-      "Milford NY Christmas Train {year}: Santa Claus Express"
+      "Cooperstown Christmas Train {year}: Santa Claus Express",
+      "Cooperstown Santa Train {year}: Santa Claus Express",
+      "Milford NY Santa Claus Express {year}: {from}"
      ],
-     "lead": "A 2.5-hour daytime Santa train from the Milford depot along the upper Susquehanna."
+     "lead": "A 2.5-hour daytime Santa train from the Milford depot, south of Cooperstown, along the upper Susquehanna."
     }
    },
    "notes": []
@@ -44228,10 +44317,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/kannapolis-nc",
-    "Kannapolis",
-    5,
-    20
+    "/christmas-events/salisbury-nc",
+    "Salisbury",
+    4,
+    5
    ]
   },
   {
@@ -44700,9 +44789,9 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/asheboro-nc",
-    "Asheboro",
-    1,
+    "/christmas-events/thomasville-nc",
+    "Thomasville",
+    2,
     17
    ]
   },
@@ -46453,10 +46542,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/lorain-oh",
-    "Lorain",
-    4,
-    20
+    "/christmas-events/elyria-oh",
+    "Elyria",
+    1,
+    16
    ]
   },
   {
@@ -46493,7 +46582,7 @@
    "length": "About 1 hour, with a 15-minute train ride",
    "minutes": 60,
    "included": "A steam train ride to the roundhouse, a photo with Santa among the locomotives, a craft, cookies, cocoa and a gift bag for each child",
-   "price": "Admission with the train ride to the roundhouse: adults $25, children 3 to 17 $15, under 3 free. Caboose seats: adults $31, children 3 to 17 $21",
+   "price": "Admission with the train ride to the roundhouse: adults 17 and up $25, youths 3 to 16 $15, 2 and under free. Caboose seats: adults $31, kids $21, 2 and under free",
    "price_low": 15,
    "price_high": 31,
    "free": false,
@@ -46538,17 +46627,17 @@
    "departures": 2,
    "tiers": [
     [
-     "Adult",
+     "Adult (17+)",
      25.0,
      ""
     ],
     [
-     "Child (3 to 17)",
+     "Youth (3 to 16)",
      15.0,
      ""
     ],
     [
-     "Under 3",
+     "2 and under",
      0.0,
      "free"
     ],
@@ -46558,14 +46647,14 @@
      "limited"
     ],
     [
-     "Child caboose seat (3 to 17)",
+     "Kid caboose seat",
      21.0,
      "limited"
     ]
    ],
-   "status_note": "Read from the museum's event page and FareHarbor calendar (item 607250) on December 8, 2026: Friday December 11, 5:00 to 9:00 pm, and Saturday December 12, 9:00 am to 1:00 pm, in 15-minute boarding slots; no event on December 9.",
+   "status_note": "Read from FareHarbor (item 607250) on December 9, 2026: Friday December 11, starting times every 15 minutes 5:00 to 8:30 pm (5:00 sold out), and Saturday December 12, 9:00 am to 12:30 pm; caboose runs Dec 11 5:30, 7:45 and 8:30 open (6:15, 6:45, 7:00 sold out), Dec 12 9:30 and 10:15 open (11:30, 11:45, 12:30 sold out). Fares from FareHarbor's book pages: Adults 17+ $25, Youths 3-16 $15, Free Children 2 & under; Adult Caboose $31, Kids Caboose $21, Free Child Caboose Ride 2 & under. The museum's event page says children 3 to 17; FareHarbor's ages are used.",
    "status_source": "https://ageofsteamroundhouse.org/event-details/santa-comes-to-the-roundhouse-2/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "Santa Comes to the Roundhouse is the Age of Steam Roundhouse Museum's Christmas event near Sugarcreek: a steam-powered train carries families to the museum's working roundhouse, where Santa waits among the historic steam locomotives for photos, with a holiday craft, cookies and hot chocolate and a gift bag for every child. It runs on just two days, Friday evening December 11 and Saturday morning December 12, 2026.",
     "sections": [
@@ -46573,7 +46662,7 @@
       "h": "Friday night or Saturday morning",
       "p": [
        "Friday December 11 runs from 5 to 9 pm, and the roundhouse is lit with Christmas lights for the night ride. Saturday December 12 runs from 9 am to 1 pm, with the visitor center opening at 8:30. Pick Friday for the lights, Saturday for little ones who are better in the morning.",
-       "Regular admission is $25 for adults and $15 for children 3 to 17, and children under 3 are free. A limited number of caboose seats cost $31 for adults and $21 for children 3 to 17, with children under 2 free. Every child needs a ticket. Buy online in advance: the museum expects to sell out. The event does not include a tour of the roundhouse itself."
+       "Regular admission is $25 for adults 17 and up and $15 for youths 3 to 16, and children 2 and under are free. A limited number of caboose seats cost $31 for adults and $21 for kids, with children 2 and under free. Every child needs a ticket. Buy online in advance: the museum expects to sell out. The event does not include a tour of the roundhouse itself."
       ]
      },
      {
@@ -46597,7 +46686,7 @@
      ],
      [
       "How much is Santa Comes to the Roundhouse?",
-      "$25 for adults and $15 for children 3 to 17; under 3 free. Caboose seats are $31 and $21."
+      "$25 for adults 17 and up and $15 for youths 3 to 16; 2 and under free. Caboose seats are $31 and $21."
      ],
      [
       "Do I need to buy Age of Steam Santa tickets in advance?",
@@ -46623,7 +46712,7 @@
       "Santa Comes to the Roundhouse Sugarcreek {year}",
       "Sugarcreek Ohio Santa Train {year}"
      ],
-     "lead": "Sugarcreek's Santa train: a 15-minute caboose ride to the Age of Steam Roundhouse to meet Santa, with a craft, cookies, cocoa and a gift bag."
+     "lead": "Sugarcreek's Santa train: a 15-minute steam train ride to the Age of Steam Roundhouse to meet Santa, with a craft, cookies, cocoa and a gift bag."
     },
     "share_pitch": "A caboose ride behind a steam-powered train to the Age of Steam Roundhouse in Sugarcreek to meet Santa among the old engines, with a craft, cookies, hot chocolate and a gift bag for the kids.",
     "expect": {
@@ -47518,7 +47607,7 @@
    "price_low": 7,
    "price_high": 10,
    "free": false,
-   "tickets": "On sale: seats on every one of the 6 days listed, December 5 to December 20 (checked December 4, 2026)",
+   "tickets": "On sale: every remaining train, hourly 1 to 6 pm on December 12, 13, 19 and 20, had seats (checked December 9, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 2 and under free",
@@ -47632,9 +47721,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/zwsr/items/539852/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 36,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing (December 7) and the railroad's Santa Train page (December 9, 2026).",
    "status_source": "https://fareharbor.com/embeds/book/zwsr/items/539852/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Zanesville and Western Scenic Railroad's Santa Train is a 40-minute out-and-back ride from 5700 State Route 204 in Mount Perry, with Santa on board and treats and gifts for the children. It is inexpensive, with all proceeds going to charity, and cheaper still if you bring a new toy or a food donation. It runs on three December weekends, 1 to 6 pm; the days still to come are December 12 and 13 and 19 and 20, 2026.",
     "sections": [
@@ -49075,7 +49164,7 @@
    "price_low": 25,
    "price_high": 105,
    "free": false,
-   "tickets": "On sale: on December 8, 2026, 50 of the 57 remaining departures had seats; sold out were December 12 at 10:00 am and 4:00 pm, December 13 and 19 at 4:00 and 5:30 pm, and December 23 at 4:00 pm",
+   "tickets": "On sale: on December 9, 2026, 49 of the 57 remaining departures had seats; sold out were December 12 at 10:00 am, 4:00 and 5:30 pm, December 13 and 19 at 4:00 and 5:30 pm, and December 23 at 4:00 pm",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 3 free on a lap",
@@ -49237,7 +49326,8 @@
    "sold_times": {
     "2026-12-12": [
      "10:00",
-     "16:00"
+     "16:00",
+     "17:30"
     ],
     "2026-12-13": [
      "16:00",
@@ -49280,11 +49370,11 @@
    ],
    "fee_note": "Service charges apply to each ticket.",
    "sched_src": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
-   "sched_checked": "2026-12-08",
+   "sched_checked": "2026-12-09",
    "departures": 95,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9.",
    "status_source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Holiday Express is Portland's Santa train, run since 2005 by the Oregon Rail Heritage Foundation: a historic steam locomotive pulls heated, decorated vintage cars along the Willamette River from the Oregon Rail Heritage Center, 2250 SE Water Ave., while Santa and his elves walk through every car. The trains still to come run December 11 to 13, 18 to 23 and 26 and 27, 2026.",
     "sections": [
@@ -49519,7 +49609,7 @@
    "price_low": 23,
    "price_high": 48,
    "free": false,
-   "tickets": "On sale: seats on every one of the 12 days listed, December 4 to December 23 (checked December 4, 2026)",
+   "tickets": "On sale: on December 9, 2026 all 21 remaining departures, December 11 to 23, still had seats on the booking calendar",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; 2 and under free on a lap",
@@ -49640,9 +49730,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 27,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026; calendar checked again December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Candy Cane Express is the Oregon Coast Scenic Railroad's one-hour steam train from Garibaldi to Rockaway Beach and back, with cocoa and locally baked cookies brought to your seat, letters to Santa, a visit and a candy cane from Santa, and a live musician leading carols. The days still to come are December 11 to 13 and 18 to 23, 2026.",
     "sections": [
@@ -51179,18 +51269,10 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": "/museums/new-hope-railroad-pennsylvania",
+   "museum": null,
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
-   "museum_address": {
-    "name": "New Hope Railroad",
-    "streetAddress": "32 West Bridge Street",
-    "addressLocality": "New Hope",
-    "addressRegion": "PA",
-    "postalCode": "18938",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -51960,10 +52042,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/reading-pa",
-    "Reading",
-    0,
-    15
+    "/christmas-events/pottstown-pa",
+    "Pottstown",
+    1,
+    6
    ]
   },
   {
@@ -52123,10 +52205,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/reading-pa",
-    "Reading",
-    0,
-    15
+    "/christmas-events/pottstown-pa",
+    "Pottstown",
+    1,
+    6
    ]
   },
   {
@@ -57656,10 +57738,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/providence-ri",
-    "Providence",
-    6,
-    13
+    "/christmas-events/milford-ma",
+    "Milford",
+    2,
+    10
    ]
   },
   {
@@ -62260,10 +62342,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/georgetown-tx",
-    "Georgetown",
-    9,
-    22
+    "/christmas-events/leander-tx",
+    "Leander",
+    3,
+    17
    ]
   },
   {
@@ -62435,10 +62517,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/league-city-tx",
-    "League City",
-    4,
-    8
+    "/christmas-events/alvin-tx",
+    "Alvin",
+    0,
+    0
    ]
   },
   {
@@ -65502,10 +65584,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/issaquah-wa",
-    "Issaquah",
+    "/christmas-events/north-bend-wa",
+    "North Bend",
     3,
-    14
+    0
    ]
   },
   {
@@ -65702,10 +65784,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/issaquah-wa",
-    "Issaquah",
+    "/christmas-events/snoqualmie-wa",
+    "Snoqualmie",
     3,
-    8
+    0
    ]
   },
   {
@@ -67284,6 +67366,12 @@
      "santa_seat",
      "Santa visits each family"
     ]
+   ],
+   "near_city": [
+    "/christmas-events/baraboo-wi",
+    "Baraboo",
+    7,
+    6
    ]
   },
   {
@@ -67511,10 +67599,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/new-berlin-wi",
-    "New Berlin",
+    "/christmas-events/east-troy-wi",
+    "East Troy",
     2,
-    19
+    0
    ]
   },
   {
@@ -67794,10 +67882,19 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
-   "lat": null,
-   "lng": null,
+   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
+   "lat": 41.78513,
+   "lng": -107.22465,
    "image": null,
+   "museum_address": {
+    "name": "Historic Rawlins Union Pacific Depot",
+    "streetAddress": "400 W. Front Street",
+    "addressLocality": "Rawlins",
+    "addressRegion": "WY",
+    "postalCode": "82301",
+    "addressCountry": "US"
+   },
+   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -69883,10 +69980,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/hanover-pa",
-    "Hanover",
+    "/christmas-events/hampton-pa",
+    "Hampton",
     1,
-    13
+    12
    ]
   },
   {
@@ -70593,10 +70690,10 @@
    "length": "About 1 hour, from the Boardwalk to the edge of the forest at Highway 9 and back",
    "minutes": 60,
    "included": "Vintage cars lit for the holidays, a live DJ and light-up hula hoopers to see the new year in",
-   "price": "Standard Class canopy cars, fees included: adults 13 and up $58.25, children 2 to 12 $38.11; under 2 free",
+   "price": "Standard Class canopy cars, fees included: adults 13 and up $58.25, children 2 to 12 $38.11; First Class coach cars $74.15 and $48.71; under 2 free",
    "price_low": 38.11,
-   "price_high": 58.25,
-   "tickets": "On sale: every night, December 26 to 31, had seats on the booking calendar (checked December 8, 2026)",
+   "price_high": 74.15,
+   "tickets": "On sale: every night, December 26 to 31, had seats in both classes on the booking calendar (checked December 9, 2026)",
    "best_ages": "All ages; under 2 free",
    "book": "https://fareharbor.com/embeds/book/roaringcamp/items/348274/calendar/",
    "about": [
@@ -70626,11 +70723,11 @@
     "18:30"
    ],
    "departures": 6,
-   "museum": null,
+   "museum": "/museums/roaring-camp-railroads-felton-california",
    "extra_src": [
     "https://fareharbor.com/embeds/book/roaringcamp/items/348274/"
    ],
-   "extra_checked": "2026-12-08",
+   "extra_checked": "2026-12-09",
    "geo_src": "town",
    "page": "/christmas-train-rides/california/new-years-holiday-lights-train-santa-cruz",
    "near_city": [
@@ -72967,6 +73064,12 @@
    [
     "az-scottsdale",
     54
+   ]
+  ],
+  "/christmas-events/casper-wy": [
+   [
+    "wy-cheyenne",
+    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -78401,11 +78504,11 @@
     87
    ],
    [
-    "co-golden",
-    110
+    "wy-cheyenne",
+    90
    ],
    [
-    "co-georgetown-day",
+    "co-golden",
     110
    ]
   ],
@@ -83085,6 +83188,12 @@
    [
     "nc-spencer",
     63
+   ]
+  ],
+  "/christmas-events/rock-springs-wy": [
+   [
+    "wy-cheyenne",
+    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -89708,15 +89817,5417 @@
     "mi-owosso",
     59
    ]
+  ],
+  "/christmas-events/abington-pa": [
+   [
+    "pa-newhope",
+    19
+   ],
+   [
+    "pa-westchester",
+    28
+   ],
+   [
+    "nj-flemington",
+    30
+   ]
+  ],
+  "/christmas-events/acton-ma": [
+   [
+    "ri-woonsocket",
+    33
+   ],
+   [
+    "ma-carver",
+    55
+   ],
+   [
+    "ma-buzzards-bay",
+    66
+   ]
+  ],
+  "/christmas-events/addison-tx": [
+   [
+    "tx-grapevine",
+    14
+   ],
+   [
+    "tx-denison",
+    57
+   ],
+   [
+    "tx-palestine",
+    109
+   ]
+  ],
+  "/christmas-events/aiea-hi": [
+   [
+    "hi-ewa",
+    7
+   ]
+  ],
+  "/christmas-events/albany-ca": [
+   [
+    "ca-napa",
+    28
+   ],
+   [
+    "ca-niles",
+    34
+   ],
+   [
+    "ca-losgatos",
+    50
+   ]
+  ],
+  "/christmas-events/albertville-al": [
+   [
+    "al-huntsville-northstar",
+    40
+   ],
+   [
+    "al-huntsville-santa",
+    40
+   ],
+   [
+    "ga-summerville-santa-special",
+    51
+   ]
+  ],
+  "/christmas-events/algonquin-il": [
+   [
+    "il-southelgin",
+    12
+   ],
+   [
+    "il-union",
+    12
+   ],
+   [
+    "il-wheaton",
+    24
+   ]
+  ],
+  "/christmas-events/aliso-viejo-ca": [
+   [
+    "ca-irvine",
+    16
+   ],
+   [
+    "ca-perris",
+    33
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    50
+   ]
+  ],
+  "/christmas-events/alvin-tx": [
+   [
+    "tx-alvin",
+    0
+   ],
+   [
+    "tx-galveston",
+    23
+   ]
+  ],
+  "/christmas-events/antioch-ca": [
+   [
+    "ca-niles",
+    34
+   ],
+   [
+    "ca-napa",
+    35
+   ],
+   [
+    "ca-sacramento",
+    44
+   ]
+  ],
+  "/christmas-events/apopka-fl": [
+   [
+    "fl-williston",
+    73
+   ],
+   [
+    "fl-sebring-santa-express",
+    85
+   ],
+   [
+    "fl-parrish",
+    90
+   ]
+  ],
+  "/christmas-events/archdale-nc": [
+   [
+    "nc-denton-country-christmas-train",
+    20
+   ],
+   [
+    "nc-spencer",
+    29
+   ],
+   [
+    "nc-aberdeen",
+    36
+   ]
+  ],
+  "/christmas-events/arlington-ma": [
+   [
+    "ri-woonsocket",
+    34
+   ],
+   [
+    "ma-carver",
+    43
+   ],
+   [
+    "ma-buzzards-bay",
+    54
+   ]
+  ],
+  "/christmas-events/arlington-wa": [
+   [
+    "wa-snoqualmie",
+    45
+   ],
+   [
+    "wa-north-bend",
+    50
+   ],
+   [
+    "wa-elbe",
+    97
+   ]
+  ],
+  "/christmas-events/asbury-park-nj": [
+   [
+    "nj-allaire",
+    6
+   ],
+   [
+    "ny-nyc",
+    31
+   ],
+   [
+    "nj-whippany",
+    47
+   ]
+  ],
+  "/christmas-events/atascocita-tx": [
+   [
+    "tx-alvin",
+    38
+   ],
+   [
+    "tx-galveston",
+    56
+   ]
+  ],
+  "/christmas-events/attleboro-ma": [
+   [
+    "ri-woonsocket",
+    12
+   ],
+   [
+    "ma-carver",
+    28
+   ],
+   [
+    "ma-buzzards-bay",
+    37
+   ]
+  ],
+  "/christmas-events/auburn-hills-mi": [
+   [
+    "mi-flint",
+    33
+   ],
+   [
+    "mi-owosso",
+    52
+   ],
+   [
+    "mi-clinton",
+    56
+   ]
+  ],
+  "/christmas-events/aventura-fl": [
+   [
+    "fl-clewiston",
+    74
+   ]
+  ],
+  "/christmas-events/avon-lake-oh": [
+   [
+    "oh-cvsr",
+    21
+   ],
+   [
+    "oh-wellington",
+    26
+   ],
+   [
+    "oh-bellevue",
+    45
+   ]
+  ],
+  "/christmas-events/avon-oh": [
+   [
+    "oh-cvsr",
+    20
+   ],
+   [
+    "oh-wellington",
+    23
+   ],
+   [
+    "oh-orrville",
+    43
+   ]
+  ],
+  "/christmas-events/baraboo-wi": [
+   [
+    "wi-north-freedom",
+    6
+   ],
+   [
+    "wi-east-troy",
+    83
+   ],
+   [
+    "il-union",
+    105
+   ]
+  ],
+  "/christmas-events/bartow-fl": [
+   [
+    "fl-parrish",
+    35
+   ],
+   [
+    "fl-sebring-santa-express",
+    37
+   ],
+   [
+    "fl-clewiston",
+    95
+   ]
+  ],
+  "/christmas-events/battle-ground-wa": [
+   [
+    "wa-yacolt",
+    9
+   ],
+   [
+    "or-portland",
+    20
+   ],
+   [
+    "or-hood-river",
+    49
+   ]
+  ],
+  "/christmas-events/bay-shore-ny": [
+   [
+    "ny-calverton",
+    28
+   ],
+   [
+    "ny-nyc",
+    36
+   ],
+   [
+    "ct-easthaven",
+    44
+   ]
+  ],
+  "/christmas-events/beaver-pa": [
+   [
+    "pa-trolley",
+    36
+   ],
+   [
+    "oh-dennison",
+    57
+   ],
+   [
+    "oh-sugarcreek",
+    71
+   ]
+  ],
+  "/christmas-events/beaverton-or": [
+   [
+    "or-portland",
+    8
+   ],
+   [
+    "wa-yacolt",
+    33
+   ],
+   [
+    "or-garibaldi",
+    53
+   ]
+  ],
+  "/christmas-events/belmont-ca": [
+   [
+    "ca-niles",
+    19
+   ],
+   [
+    "ca-losgatos",
+    27
+   ],
+   [
+    "ca-santacruz",
+    40
+   ]
+  ],
+  "/christmas-events/belmont-ma": [
+   [
+    "ri-woonsocket",
+    32
+   ],
+   [
+    "ma-carver",
+    42
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/belmont-nc": [
+   [
+    "nc-spencer",
+    48
+   ],
+   [
+    "sc-winnsboro-day",
+    59
+   ],
+   [
+    "sc-winnsboro-twilight",
+    59
+   ]
+  ],
+  "/christmas-events/berkeley-ca": [
+   [
+    "ca-napa",
+    30
+   ],
+   [
+    "ca-niles",
+    32
+   ],
+   [
+    "ca-losgatos",
+    48
+   ]
+  ],
+  "/christmas-events/berwyn-il": [
+   [
+    "il-wheaton",
+    16
+   ],
+   [
+    "il-southelgin",
+    29
+   ],
+   [
+    "il-union",
+    47
+   ]
+  ],
+  "/christmas-events/bethel-park-pa": [
+   [
+    "pa-trolley",
+    15
+   ],
+   [
+    "oh-dennison",
+    68
+   ],
+   [
+    "md-cumberland",
+    82
+   ]
+  ],
+  "/christmas-events/beverly-ma": [
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ri-woonsocket",
+    51
+   ],
+   [
+    "ma-buzzards-bay",
+    57
+   ]
+  ],
+  "/christmas-events/billerica-ma": [
+   [
+    "ri-woonsocket",
+    40
+   ],
+   [
+    "ma-carver",
+    54
+   ],
+   [
+    "ma-buzzards-bay",
+    65
+   ]
+  ],
+  "/christmas-events/birmingham-mi": [
+   [
+    "mi-flint",
+    41
+   ],
+   [
+    "mi-clinton",
+    50
+   ],
+   [
+    "mi-owosso",
+    58
+   ]
+  ],
+  "/christmas-events/bolingbrook-il": [
+   [
+    "il-wheaton",
+    12
+   ],
+   [
+    "il-southelgin",
+    24
+   ],
+   [
+    "il-union",
+    44
+   ]
+  ],
+  "/christmas-events/bothell-wa": [
+   [
+    "wa-snoqualmie",
+    22
+   ],
+   [
+    "wa-north-bend",
+    28
+   ],
+   [
+    "wa-elbe",
+    70
+   ]
+  ],
+  "/christmas-events/boulder-city-nv": [
+   [
+    "nv-boulder-day",
+    0
+   ],
+   [
+    "nv-boulder-evening",
+    0
+   ]
+  ],
+  "/christmas-events/brandon-fl": [
+   [
+    "fl-parrish",
+    25
+   ],
+   [
+    "fl-sebring-santa-express",
+    61
+   ],
+   [
+    "fl-williston",
+    101
+   ]
+  ],
+  "/christmas-events/brentwood-ca": [
+   [
+    "ca-niles",
+    33
+   ],
+   [
+    "ca-napa",
+    40
+   ],
+   [
+    "ca-sacramento",
+    46
+   ]
+  ],
+  "/christmas-events/brook-park-oh": [
+   [
+    "oh-cvsr",
+    10
+   ],
+   [
+    "oh-wellington",
+    27
+   ],
+   [
+    "oh-orrville",
+    38
+   ]
+  ],
+  "/christmas-events/brookfield-il": [
+   [
+    "il-wheaton",
+    14
+   ],
+   [
+    "il-southelgin",
+    27
+   ],
+   [
+    "il-union",
+    45
+   ]
+  ],
+  "/christmas-events/brookline-ma": [
+   [
+    "ri-woonsocket",
+    29
+   ],
+   [
+    "ma-carver",
+    37
+   ],
+   [
+    "ma-buzzards-bay",
+    48
+   ]
+  ],
+  "/christmas-events/brunswick-oh": [
+   [
+    "oh-cvsr",
+    13
+   ],
+   [
+    "oh-wellington",
+    22
+   ],
+   [
+    "oh-orrville",
+    28
+   ]
+  ],
+  "/christmas-events/buda-tx": [
+   [
+    "tx-bertram",
+    47
+   ],
+   [
+    "tx-sanantonio",
+    59
+   ]
+  ],
+  "/christmas-events/buffalo-grove-il": [
+   [
+    "il-southelgin",
+    22
+   ],
+   [
+    "il-wheaton",
+    23
+   ],
+   [
+    "il-union",
+    30
+   ]
+  ],
+  "/christmas-events/burien-wa": [
+   [
+    "wa-snoqualmie",
+    23
+   ],
+   [
+    "wa-north-bend",
+    27
+   ],
+   [
+    "wa-elbe",
+    50
+   ]
+  ],
+  "/christmas-events/burlingame-ca": [
+   [
+    "ca-niles",
+    24
+   ],
+   [
+    "ca-losgatos",
+    33
+   ],
+   [
+    "ca-santacruz",
+    46
+   ]
+  ],
+  "/christmas-events/burlington-ma": [
+   [
+    "ri-woonsocket",
+    38
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    60
+   ]
+  ],
+  "/christmas-events/burton-oh": [
+   [
+    "oh-cvsr",
+    26
+   ],
+   [
+    "oh-orrville",
+    54
+   ],
+   [
+    "oh-wellington",
+    60
+   ]
+  ],
+  "/christmas-events/butler-pa": [
+   [
+    "pa-trolley",
+    51
+   ],
+   [
+    "pa-titusville",
+    54
+   ],
+   [
+    "oh-dennison",
+    82
+   ]
+  ],
+  "/christmas-events/calumet-city-il": [
+   [
+    "il-wheaton",
+    34
+   ],
+   [
+    "in-hesston",
+    46
+   ],
+   [
+    "in-north-judson",
+    47
+   ]
+  ],
+  "/christmas-events/camas-wa": [
+   [
+    "or-portland",
+    13
+   ],
+   [
+    "wa-yacolt",
+    18
+   ],
+   [
+    "or-hood-river",
+    44
+   ]
+  ],
+  "/christmas-events/cambridge-ma": [
+   [
+    "ri-woonsocket",
+    32
+   ],
+   [
+    "ma-carver",
+    40
+   ],
+   [
+    "ma-buzzards-bay",
+    50
+   ]
+  ],
+  "/christmas-events/camden-nj": [
+   [
+    "nj-woodstown",
+    23
+   ],
+   [
+    "pa-westchester",
+    26
+   ],
+   [
+    "de-lights",
+    27
+   ]
+  ],
+  "/christmas-events/carlsbad-ca": [
+   [
+    "ca-perris",
+    46
+   ],
+   [
+    "ca-irvine",
+    56
+   ],
+   [
+    "ca-campo",
+    58
+   ]
+  ],
+  "/christmas-events/carnegie-pa": [
+   [
+    "pa-trolley",
+    18
+   ],
+   [
+    "oh-dennison",
+    65
+   ],
+   [
+    "oh-sugarcreek",
+    82
+   ]
+  ],
+  "/christmas-events/carpentersville-il": [
+   [
+    "il-southelgin",
+    9
+   ],
+   [
+    "il-union",
+    15
+   ],
+   [
+    "il-wheaton",
+    21
+   ]
+  ],
+  "/christmas-events/celebration-fl": [
+   [
+    "fl-sebring-santa-express",
+    58
+   ],
+   [
+    "fl-parrish",
+    67
+   ],
+   [
+    "fl-williston",
+    92
+   ]
+  ],
+  "/christmas-events/chadds-ford-pa": [
+   [
+    "pa-westchester",
+    6
+   ],
+   [
+    "de-yorklyn-holiday-trains",
+    7
+   ],
+   [
+    "de-lights",
+    11
+   ]
+  ],
+  "/christmas-events/chagrin-falls-oh": [
+   [
+    "oh-cvsr",
+    13
+   ],
+   [
+    "oh-orrville",
+    45
+   ],
+   [
+    "oh-wellington",
+    48
+   ]
+  ],
+  "/christmas-events/chalmette-la": [
+   [
+    "la-new-orleans",
+    8
+   ],
+   [
+    "la-city-park",
+    8
+   ],
+   [
+    "la-cringles",
+    8
+   ]
+  ],
+  "/christmas-events/chelmsford-ma": [
+   [
+    "ri-woonsocket",
+    42
+   ],
+   [
+    "ma-carver",
+    59
+   ],
+   [
+    "vt-bellows-falls",
+    67
+   ]
+  ],
+  "/christmas-events/chelsea-ma": [
+   [
+    "ri-woonsocket",
+    36
+   ],
+   [
+    "ma-carver",
+    39
+   ],
+   [
+    "ma-buzzards-bay",
+    49
+   ]
+  ],
+  "/christmas-events/chesterfield-mi": [
+   [
+    "mi-flint",
+    51
+   ],
+   [
+    "mi-clinton",
+    73
+   ],
+   [
+    "mi-owosso",
+    73
+   ]
+  ],
+  "/christmas-events/cicero-il": [
+   [
+    "il-wheaton",
+    18
+   ],
+   [
+    "il-southelgin",
+    30
+   ],
+   [
+    "il-union",
+    48
+   ]
+  ],
+  "/christmas-events/cleveland-heights-oh": [
+   [
+    "oh-cvsr",
+    10
+   ],
+   [
+    "oh-wellington",
+    42
+   ],
+   [
+    "oh-orrville",
+    47
+   ]
+  ],
+  "/christmas-events/clinton-township-mi": [
+   [
+    "mi-clinton",
+    1
+   ],
+   [
+    "mi-coldwater",
+    55
+   ],
+   [
+    "in-pleasant-lake",
+    64
+   ]
+  ],
+  "/christmas-events/collingswood-nj": [
+   [
+    "nj-woodstown",
+    23
+   ],
+   [
+    "de-lights",
+    27
+   ],
+   [
+    "de-santa",
+    27
+   ]
+  ],
+  "/christmas-events/concord-ma": [
+   [
+    "ri-woonsocket",
+    33
+   ],
+   [
+    "ma-carver",
+    51
+   ],
+   [
+    "ma-buzzards-bay",
+    62
+   ]
+  ],
+  "/christmas-events/concord-nc": [
+   [
+    "nc-spencer",
+    24
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    34
+   ],
+   [
+    "nc-aberdeen",
+    48
+   ]
+  ],
+  "/christmas-events/cooper-city-fl": [
+   [
+    "fl-clewiston",
+    63
+   ]
+  ],
+  "/christmas-events/coral-gables-fl": [
+   [
+    "fl-clewiston",
+    85
+   ]
+  ],
+  "/christmas-events/coronado-ca": [
+   [
+    "ca-campo",
+    40
+   ],
+   [
+    "ca-perris",
+    78
+   ],
+   [
+    "ca-irvine",
+    88
+   ]
+  ],
+  "/christmas-events/corydon-in": [
+   [
+    "in-french-lick",
+    35
+   ],
+   [
+    "ky-bardstown",
+    46
+   ],
+   [
+    "ky-new-haven-brunch-with-santa",
+    48
+   ]
+  ],
+  "/christmas-events/costa-mesa-ca": [
+   [
+    "ca-irvine",
+    9
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    39
+   ],
+   [
+    "ca-perris",
+    41
+   ]
+  ],
+  "/christmas-events/covington-la": [
+   [
+    "la-new-orleans",
+    31
+   ],
+   [
+    "la-city-park",
+    31
+   ],
+   [
+    "la-cringles",
+    31
+   ]
+  ],
+  "/christmas-events/covington-wa": [
+   [
+    "wa-snoqualmie",
+    17
+   ],
+   [
+    "wa-north-bend",
+    18
+   ],
+   [
+    "wa-elbe",
+    42
+   ]
+  ],
+  "/christmas-events/cranberry-township-pa": [
+   [
+    "pa-trolley",
+    38
+   ],
+   [
+    "pa-titusville",
+    67
+   ],
+   [
+    "oh-dennison",
+    68
+   ]
+  ],
+  "/christmas-events/cutler-bay-fl": [
+   [
+    "fl-clewiston",
+    90
+   ]
+  ],
+  "/christmas-events/cuyahoga-falls-oh": [
+   [
+    "oh-cvsr",
+    14
+   ],
+   [
+    "oh-orrville",
+    26
+   ],
+   [
+    "oh-wellington",
+    35
+   ]
+  ],
+  "/christmas-events/cypress-ca": [
+   [
+    "ca-irvine",
+    10
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    26
+   ],
+   [
+    "ca-travel-town-north-pole-railway",
+    28
+   ]
+  ],
+  "/christmas-events/daly-city-ca": [
+   [
+    "ca-niles",
+    32
+   ],
+   [
+    "ca-napa",
+    42
+   ],
+   [
+    "ca-losgatos",
+    43
+   ]
+  ],
+  "/christmas-events/dania-beach-fl": [
+   [
+    "fl-clewiston",
+    68
+   ]
+  ],
+  "/christmas-events/danvers-ma": [
+   [
+    "ri-woonsocket",
+    49
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    59
+   ]
+  ],
+  "/christmas-events/daphne-al": [
+   [
+    "al-silverhill-arctic",
+    9
+   ],
+   [
+    "fl-milton-santa-express",
+    49
+   ],
+   [
+    "ms-gulfport",
+    73
+   ]
+  ],
+  "/christmas-events/darien-il": [
+   [
+    "il-wheaton",
+    10
+   ],
+   [
+    "il-southelgin",
+    24
+   ],
+   [
+    "il-union",
+    44
+   ]
+  ],
+  "/christmas-events/davenport-fl": [
+   [
+    "fl-sebring-santa-express",
+    49
+   ],
+   [
+    "fl-parrish",
+    57
+   ],
+   [
+    "fl-williston",
+    99
+   ]
+  ],
+  "/christmas-events/davidson-nc": [
+   [
+    "nc-spencer",
+    27
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    41
+   ],
+   [
+    "nc-aberdeen",
+    59
+   ]
+  ],
+  "/christmas-events/davie-fl": [
+   [
+    "fl-clewiston",
+    62
+   ],
+   [
+    "fl-sebring-santa-express",
+    120
+   ]
+  ],
+  "/christmas-events/dearborn-heights-mi": [
+   [
+    "mi-clinton",
+    39
+   ],
+   [
+    "mi-flint",
+    52
+   ],
+   [
+    "mi-owosso",
+    64
+   ]
+  ],
+  "/christmas-events/dedham-ma": [
+   [
+    "ri-woonsocket",
+    24
+   ],
+   [
+    "ma-carver",
+    34
+   ],
+   [
+    "ma-buzzards-bay",
+    45
+   ]
+  ],
+  "/christmas-events/deerfield-il": [
+   [
+    "il-wheaton",
+    25
+   ],
+   [
+    "il-southelgin",
+    27
+   ],
+   [
+    "il-union",
+    36
+   ]
+  ],
+  "/christmas-events/deforest-wi": [
+   [
+    "wi-north-freedom",
+    30
+   ],
+   [
+    "wi-east-troy",
+    57
+   ],
+   [
+    "il-union",
+    80
+   ]
+  ],
+  "/christmas-events/del-mar-ca": [
+   [
+    "ca-campo",
+    51
+   ],
+   [
+    "ca-perris",
+    57
+   ],
+   [
+    "ca-irvine",
+    67
+   ]
+  ],
+  "/christmas-events/des-moines-wa": [
+   [
+    "wa-snoqualmie",
+    24
+   ],
+   [
+    "wa-north-bend",
+    27
+   ],
+   [
+    "wa-elbe",
+    43
+   ]
+  ],
+  "/christmas-events/des-plaines-il": [
+   [
+    "il-wheaton",
+    16
+   ],
+   [
+    "il-southelgin",
+    21
+   ],
+   [
+    "il-union",
+    36
+   ]
+  ],
+  "/christmas-events/dickinson-tx": [
+   [
+    "tx-alvin",
+    10
+   ],
+   [
+    "tx-galveston",
+    19
+   ]
+  ],
+  "/christmas-events/doral-fl": [
+   [
+    "fl-clewiston",
+    74
+   ]
+  ],
+  "/christmas-events/dormont-pa": [
+   [
+    "pa-trolley",
+    19
+   ],
+   [
+    "oh-dennison",
+    68
+   ],
+   [
+    "md-cumberland",
+    85
+   ]
+  ],
+  "/christmas-events/downingtown-pa": [
+   [
+    "pa-westchester",
+    6
+   ],
+   [
+    "de-yorklyn-holiday-trains",
+    16
+   ],
+   [
+    "de-lights",
+    21
+   ]
+  ],
+  "/christmas-events/doylestown-pa": [
+   [
+    "pa-newhope",
+    10
+   ],
+   [
+    "nj-flemington",
+    19
+   ],
+   [
+    "nj-phillipsburg",
+    26
+   ]
+  ],
+  "/christmas-events/dracut-ma": [
+   [
+    "ri-woonsocket",
+    48
+   ],
+   [
+    "ma-carver",
+    62
+   ],
+   [
+    "me-kennebunkport-prelude",
+    64
+   ]
+  ],
+  "/christmas-events/duxbury-ma": [
+   [
+    "ma-carver",
+    12
+   ],
+   [
+    "ma-buzzards-bay",
+    20
+   ],
+   [
+    "ri-woonsocket",
+    42
+   ]
+  ],
+  "/christmas-events/east-palo-alto-ca": [
+   [
+    "ca-niles",
+    11
+   ],
+   [
+    "ca-losgatos",
+    19
+   ],
+   [
+    "ca-santacruz",
+    35
+   ]
+  ],
+  "/christmas-events/east-troy-wi": [
+   [
+    "wi-east-troy",
+    0
+   ],
+   [
+    "il-union",
+    39
+   ],
+   [
+    "il-southelgin",
+    55
+   ]
+  ],
+  "/christmas-events/easton-ma": [
+   [
+    "ri-woonsocket",
+    20
+   ],
+   [
+    "ma-carver",
+    22
+   ],
+   [
+    "ma-buzzards-bay",
+    32
+   ]
+  ],
+  "/christmas-events/eastpointe-mi": [
+   [
+    "mi-flint",
+    54
+   ],
+   [
+    "mi-clinton",
+    59
+   ],
+   [
+    "mi-owosso",
+    72
+   ]
+  ],
+  "/christmas-events/eden-nc": [
+   [
+    "nc-denton-country-christmas-train",
+    63
+   ],
+   [
+    "nc-spencer",
+    67
+   ],
+   [
+    "nc-newhill",
+    73
+   ]
+  ],
+  "/christmas-events/edgerton-wi": [
+   [
+    "wi-east-troy",
+    34
+   ],
+   [
+    "il-union",
+    50
+   ],
+   [
+    "wi-north-freedom",
+    58
+   ]
+  ],
+  "/christmas-events/el-cajon-ca": [
+   [
+    "ca-campo",
+    30
+   ],
+   [
+    "ca-perris",
+    70
+   ],
+   [
+    "ca-irvine",
+    86
+   ]
+  ],
+  "/christmas-events/elizabeth-nj": [
+   [
+    "ny-nyc",
+    13
+   ],
+   [
+    "nj-whippany",
+    16
+   ],
+   [
+    "nj-wayne",
+    19
+   ]
+  ],
+  "/christmas-events/elk-grove-village-il": [
+   [
+    "il-wheaton",
+    12
+   ],
+   [
+    "il-southelgin",
+    17
+   ],
+   [
+    "il-union",
+    32
+   ]
+  ],
+  "/christmas-events/elyria-oh": [
+   [
+    "oh-wellington",
+    16
+   ],
+   [
+    "oh-cvsr",
+    25
+   ],
+   [
+    "oh-bellevue",
+    39
+   ]
+  ],
+  "/christmas-events/encinitas-ca": [
+   [
+    "ca-perris",
+    51
+   ],
+   [
+    "ca-campo",
+    54
+   ],
+   [
+    "ca-irvine",
+    61
+   ]
+  ],
+  "/christmas-events/ennis-tx": [
+   [
+    "tx-grapevine",
+    49
+   ],
+   [
+    "tx-palestine",
+    70
+   ],
+   [
+    "tx-denison",
+    100
+   ]
+  ],
+  "/christmas-events/euclid-oh": [
+   [
+    "oh-cvsr",
+    16
+   ],
+   [
+    "oh-wellington",
+    48
+   ],
+   [
+    "oh-orrville",
+    53
+   ]
+  ],
+  "/christmas-events/eustis-fl": [
+   [
+    "fl-williston",
+    59
+   ],
+   [
+    "fl-parrish",
+    95
+   ],
+   [
+    "fl-sebring-santa-express",
+    97
+   ]
+  ],
+  "/christmas-events/everett-ma": [
+   [
+    "ri-woonsocket",
+    36
+   ],
+   [
+    "ma-carver",
+    40
+   ],
+   [
+    "ma-buzzards-bay",
+    50
+   ]
+  ],
+  "/christmas-events/evergreen-park-il": [
+   [
+    "il-wheaton",
+    23
+   ],
+   [
+    "il-southelgin",
+    37
+   ],
+   [
+    "in-hesston",
+    53
+   ]
+  ],
+  "/christmas-events/ewa-beach-hi": [
+   [
+    "hi-ewa",
+    0
+   ]
+  ],
+  "/christmas-events/fallbrook-ca": [
+   [
+    "ca-perris",
+    29
+   ],
+   [
+    "ca-irvine",
+    47
+   ],
+   [
+    "ca-campo",
+    67
+   ]
+  ],
+  "/christmas-events/farmers-branch-tx": [
+   [
+    "tx-grapevine",
+    11
+   ],
+   [
+    "tx-denison",
+    60
+   ],
+   [
+    "tx-palestine",
+    108
+   ]
+  ],
+  "/christmas-events/farmington-hills-mi": [
+   [
+    "mi-flint",
+    41
+   ],
+   [
+    "mi-clinton",
+    42
+   ],
+   [
+    "mi-owosso",
+    54
+   ]
+  ],
+  "/christmas-events/federal-way-wa": [
+   [
+    "wa-snoqualmie",
+    27
+   ],
+   [
+    "wa-north-bend",
+    29
+   ],
+   [
+    "wa-elbe",
+    38
+   ]
+  ],
+  "/christmas-events/fernandina-beach-fl": [
+   [
+    "ga-kingsland",
+    24
+   ],
+   [
+    "ga-savannah",
+    95
+   ],
+   [
+    "fl-williston",
+    106
+   ]
+  ],
+  "/christmas-events/fleming-island-fl": [
+   [
+    "ga-kingsland",
+    52
+   ],
+   [
+    "fl-williston",
+    66
+   ],
+   [
+    "ga-nashville-santa-train",
+    119
+   ]
+  ],
+  "/christmas-events/forest-grove-or": [
+   [
+    "or-portland",
+    22
+   ],
+   [
+    "or-garibaldi",
+    39
+   ],
+   [
+    "or-garibaldi-tree-lighting",
+    39
+   ]
+  ],
+  "/christmas-events/fort-mill-sc": [
+   [
+    "sc-winnsboro-day",
+    45
+   ],
+   [
+    "sc-winnsboro-twilight",
+    45
+   ],
+   [
+    "nc-spencer",
+    56
+   ]
+  ],
+  "/christmas-events/fountain-valley-ca": [
+   [
+    "ca-irvine",
+    7
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    35
+   ],
+   [
+    "ca-travel-town-north-pole-railway",
+    37
+   ]
+  ],
+  "/christmas-events/foxborough-ma": [
+   [
+    "ri-woonsocket",
+    14
+   ],
+   [
+    "ma-carver",
+    29
+   ],
+   [
+    "ma-buzzards-bay",
+    39
+   ]
+  ],
+  "/christmas-events/frankfort-il": [
+   [
+    "il-wheaton",
+    27
+   ],
+   [
+    "il-southelgin",
+    40
+   ],
+   [
+    "in-north-judson",
+    60
+   ]
+  ],
+  "/christmas-events/freehold-nj": [
+   [
+    "nj-allaire",
+    11
+   ],
+   [
+    "ny-nyc",
+    33
+   ],
+   [
+    "nj-flemington",
+    35
+   ]
+  ],
+  "/christmas-events/fremont-ca": [
+   [
+    "ca-niles",
+    0
+   ],
+   [
+    "ca-losgatos",
+    18
+   ],
+   [
+    "ca-santacruz",
+    36
+   ]
+  ],
+  "/christmas-events/friendswood-tx": [
+   [
+    "tx-alvin",
+    6
+   ],
+   [
+    "tx-galveston",
+    26
+   ]
+  ],
+  "/christmas-events/fullerton-ca": [
+   [
+    "ca-irvine",
+    8
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    26
+   ],
+   [
+    "ca-travel-town-north-pole-railway",
+    29
+   ]
+  ],
+  "/christmas-events/fulshear-tx": [
+   [
+    "tx-alvin",
+    44
+   ],
+   [
+    "tx-galveston",
+    66
+   ]
+  ],
+  "/christmas-events/garden-city-ny": [
+   [
+    "ny-nyc",
+    16
+   ],
+   [
+    "nj-wayne",
+    35
+   ],
+   [
+    "nj-whippany",
+    41
+   ]
+  ],
+  "/christmas-events/glassboro-nj": [
+   [
+    "nj-woodstown",
+    12
+   ],
+   [
+    "nj-cape-may-county",
+    19
+   ],
+   [
+    "de-lights",
+    22
+   ]
+  ],
+  "/christmas-events/glen-cove-ny": [
+   [
+    "ny-nyc",
+    22
+   ],
+   [
+    "nj-wayne",
+    32
+   ],
+   [
+    "ct-danbury",
+    37
+   ]
+  ],
+  "/christmas-events/gloucester-township-nj": [
+   [
+    "nj-woodstown",
+    18
+   ],
+   [
+    "nj-cape-may-county",
+    22
+   ],
+   [
+    "de-lights",
+    27
+   ]
+  ],
+  "/christmas-events/grayslake-il": [
+   [
+    "il-union",
+    27
+   ],
+   [
+    "il-southelgin",
+    28
+   ],
+   [
+    "il-wheaton",
+    34
+   ]
+  ],
+  "/christmas-events/greensburg-pa": [
+   [
+    "pa-trolley",
+    38
+   ],
+   [
+    "pa-hollidaysburg",
+    61
+   ],
+   [
+    "md-cumberland",
+    62
+   ]
+  ],
+  "/christmas-events/greenwich-ct": [
+   [
+    "ct-danbury",
+    27
+   ],
+   [
+    "ny-nyc",
+    30
+   ],
+   [
+    "nj-wayne",
+    33
+   ]
+  ],
+  "/christmas-events/gresham-or": [
+   [
+    "or-portland",
+    11
+   ],
+   [
+    "wa-yacolt",
+    25
+   ],
+   [
+    "or-hood-river",
+    47
+   ]
+  ],
+  "/christmas-events/gretna-la": [
+   [
+    "la-new-orleans",
+    12
+   ],
+   [
+    "la-city-park",
+    12
+   ],
+   [
+    "la-cringles",
+    12
+   ]
+  ],
+  "/christmas-events/groveland-fl": [
+   [
+    "fl-williston",
+    66
+   ],
+   [
+    "fl-parrish",
+    76
+   ],
+   [
+    "fl-sebring-santa-express",
+    82
+   ]
+  ],
+  "/christmas-events/gulfport-fl": [
+   [
+    "fl-parrish",
+    30
+   ],
+   [
+    "fl-sebring-santa-express",
+    79
+   ],
+   [
+    "fl-williston",
+    115
+   ]
+  ],
+  "/christmas-events/haleiwa-hi": [
+   [
+    "hi-ewa",
+    21
+   ]
+  ],
+  "/christmas-events/hallandale-beach-fl": [
+   [
+    "fl-clewiston",
+    73
+   ]
+  ],
+  "/christmas-events/hammond-la": [
+   [
+    "la-new-orleans",
+    44
+   ],
+   [
+    "la-city-park",
+    44
+   ],
+   [
+    "la-cringles",
+    44
+   ]
+  ],
+  "/christmas-events/hampton-pa": [
+   [
+    "pa-gettysburg-santa-express",
+    12
+   ],
+   [
+    "pa-williamsgrove",
+    20
+   ],
+   [
+    "pa-newfreedom",
+    23
+   ]
+  ],
+  "/christmas-events/hanover-park-il": [
+   [
+    "il-southelgin",
+    9
+   ],
+   [
+    "il-wheaton",
+    9
+   ],
+   [
+    "il-union",
+    27
+   ]
+  ],
+  "/christmas-events/happy-valley-or": [
+   [
+    "or-portland",
+    9
+   ],
+   [
+    "wa-yacolt",
+    30
+   ],
+   [
+    "or-hood-river",
+    51
+   ]
+  ],
+  "/christmas-events/harrisburg-nc": [
+   [
+    "nc-spencer",
+    30
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    38
+   ],
+   [
+    "nc-aberdeen",
+    49
+   ]
+  ],
+  "/christmas-events/harrison-township-mi": [
+   [
+    "mi-owosso",
+    77
+   ],
+   [
+    "mi-coopersville",
+    86
+   ],
+   [
+    "mi-flint",
+    88
+   ]
+  ],
+  "/christmas-events/hempstead-ny": [
+   [
+    "ny-nyc",
+    17
+   ],
+   [
+    "nj-wayne",
+    37
+   ],
+   [
+    "nj-whippany",
+    43
+   ]
+  ],
+  "/christmas-events/hercules-ca": [
+   [
+    "ca-napa",
+    19
+   ],
+   [
+    "ca-niles",
+    41
+   ],
+   [
+    "ca-sacramento",
+    58
+   ]
+  ],
+  "/christmas-events/hesston-ks": [
+   [
+    "ks-wichita",
+    31
+   ],
+   [
+    "ks-abilene",
+    55
+   ],
+   [
+    "ks-abilene-christmas-dinner",
+    55
+   ]
+  ],
+  "/christmas-events/hialeah-gardens-fl": [
+   [
+    "fl-clewiston",
+    70
+   ]
+  ],
+  "/christmas-events/highland-park-il": [
+   [
+    "il-wheaton",
+    27
+   ],
+   [
+    "il-southelgin",
+    29
+   ],
+   [
+    "il-union",
+    38
+   ]
+  ],
+  "/christmas-events/hillsboro-or": [
+   [
+    "or-portland",
+    13
+   ],
+   [
+    "wa-yacolt",
+    35
+   ],
+   [
+    "or-garibaldi",
+    47
+   ]
+  ],
+  "/christmas-events/hinsdale-il": [
+   [
+    "il-wheaton",
+    10
+   ],
+   [
+    "il-southelgin",
+    24
+   ],
+   [
+    "il-union",
+    43
+   ]
+  ],
+  "/christmas-events/hoboken-nj": [
+   [
+    "ny-nyc",
+    7
+   ],
+   [
+    "nj-wayne",
+    18
+   ],
+   [
+    "nj-whippany",
+    21
+   ]
+  ],
+  "/christmas-events/hoffman-estates-il": [
+   [
+    "il-southelgin",
+    10
+   ],
+   [
+    "il-wheaton",
+    14
+   ],
+   [
+    "il-union",
+    24
+   ]
+  ],
+  "/christmas-events/hollywood-fl": [
+   [
+    "fl-clewiston",
+    69
+   ]
+  ],
+  "/christmas-events/homewood-il": [
+   [
+    "il-wheaton",
+    31
+   ],
+   [
+    "il-southelgin",
+    45
+   ],
+   [
+    "in-north-judson",
+    52
+   ]
+  ],
+  "/christmas-events/hopkinton-ma": [
+   [
+    "ri-woonsocket",
+    16
+   ],
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ma-buzzards-bay",
+    57
+   ]
+  ],
+  "/christmas-events/hull-ma": [
+   [
+    "ma-carver",
+    33
+   ],
+   [
+    "ri-woonsocket",
+    39
+   ],
+   [
+    "ma-buzzards-bay",
+    43
+   ]
+  ],
+  "/christmas-events/huntersville-nc": [
+   [
+    "nc-spencer",
+    32
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    46
+   ],
+   [
+    "nc-aberdeen",
+    61
+   ]
+  ],
+  "/christmas-events/huntington-ny": [
+   [
+    "ny-nyc",
+    32
+   ],
+   [
+    "ny-calverton",
+    33
+   ],
+   [
+    "ct-danbury",
+    36
+   ]
+  ],
+  "/christmas-events/imperial-beach-ca": [
+   [
+    "ca-campo",
+    38
+   ],
+   [
+    "ca-perris",
+    85
+   ],
+   [
+    "ca-irvine",
+    95
+   ]
+  ],
+  "/christmas-events/ipswich-ma": [
+   [
+    "me-kennebunkport-prelude",
+    51
+   ],
+   [
+    "me-kennebunkport-santa",
+    51
+   ],
+   [
+    "ma-carver",
+    55
+   ]
+  ],
+  "/christmas-events/irving-tx": [
+   [
+    "tx-grapevine",
+    8
+   ],
+   [
+    "tx-denison",
+    67
+   ],
+   [
+    "tx-palestine",
+    109
+   ]
+  ],
+  "/christmas-events/jacksonville-beach-fl": [
+   [
+    "ga-kingsland",
+    46
+   ],
+   [
+    "fl-williston",
+    88
+   ]
+  ],
+  "/christmas-events/julian-ca": [
+   [
+    "ca-campo",
+    31
+   ],
+   [
+    "ca-perris",
+    62
+   ],
+   [
+    "ca-irvine",
+    88
+   ]
+  ],
+  "/christmas-events/kaneohe-hi": [
+   [
+    "hi-ewa",
+    15
+   ]
+  ],
+  "/christmas-events/kapolei-hi": [
+   [
+    "hi-ewa",
+    4
+   ]
+  ],
+  "/christmas-events/katy-tx": [
+   [
+    "tx-alvin",
+    45
+   ],
+   [
+    "tx-galveston",
+    67
+   ]
+  ],
+  "/christmas-events/kendall-fl": [
+   [
+    "fl-clewiston",
+    83
+   ]
+  ],
+  "/christmas-events/kenmore-wa": [
+   [
+    "wa-snoqualmie",
+    23
+   ],
+   [
+    "wa-north-bend",
+    29
+   ],
+   [
+    "wa-elbe",
+    68
+   ]
+  ],
+  "/christmas-events/kent-oh": [
+   [
+    "oh-cvsr",
+    21
+   ],
+   [
+    "oh-orrville",
+    30
+   ],
+   [
+    "oh-wellington",
+    45
+   ]
+  ],
+  "/christmas-events/key-biscayne-fl": [
+   [
+    "fl-clewiston",
+    88
+   ]
+  ],
+  "/christmas-events/kirkland-wa": [
+   [
+    "wa-snoqualmie",
+    19
+   ],
+   [
+    "wa-north-bend",
+    25
+   ],
+   [
+    "wa-elbe",
+    64
+   ]
+  ],
+  "/christmas-events/kirtland-oh": [
+   [
+    "oh-cvsr",
+    21
+   ],
+   [
+    "oh-wellington",
+    55
+   ],
+   [
+    "oh-orrville",
+    56
+   ]
+  ],
+  "/christmas-events/la-habra-ca": [
+   [
+    "ca-irvine",
+    11
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    24
+   ],
+   [
+    "ca-travel-town-north-pole-railway",
+    26
+   ]
+  ],
+  "/christmas-events/lafayette-ca": [
+   [
+    "ca-niles",
+    29
+   ],
+   [
+    "ca-napa",
+    30
+   ],
+   [
+    "ca-losgatos",
+    47
+   ]
+  ],
+  "/christmas-events/lake-forest-il": [
+   [
+    "il-southelgin",
+    29
+   ],
+   [
+    "il-wheaton",
+    29
+   ],
+   [
+    "il-union",
+    35
+   ]
+  ],
+  "/christmas-events/lake-geneva-wi": [
+   [
+    "wi-east-troy",
+    14
+   ],
+   [
+    "il-union",
+    25
+   ],
+   [
+    "il-southelgin",
+    41
+   ]
+  ],
+  "/christmas-events/lake-in-the-hills-il": [
+   [
+    "il-union",
+    12
+   ],
+   [
+    "il-southelgin",
+    13
+   ],
+   [
+    "il-wheaton",
+    25
+   ]
+  ],
+  "/christmas-events/lake-jackson-tx": [
+   [
+    "tx-alvin",
+    29
+   ],
+   [
+    "tx-galveston",
+    31
+   ]
+  ],
+  "/christmas-events/lake-orion-mi": [
+   [
+    "mi-flint",
+    28
+   ],
+   [
+    "mi-owosso",
+    49
+   ],
+   [
+    "mi-clinton",
+    62
+   ]
+  ],
+  "/christmas-events/lake-oswego-or": [
+   [
+    "or-portland",
+    7
+   ],
+   [
+    "wa-yacolt",
+    34
+   ],
+   [
+    "or-hood-river",
+    60
+   ]
+  ],
+  "/christmas-events/lake-stevens-wa": [
+   [
+    "wa-snoqualmie",
+    34
+   ],
+   [
+    "wa-north-bend",
+    39
+   ],
+   [
+    "wa-elbe",
+    86
+   ]
+  ],
+  "/christmas-events/lake-wylie-sc": [
+   [
+    "sc-winnsboro-day",
+    50
+   ],
+   [
+    "sc-winnsboro-twilight",
+    50
+   ],
+   [
+    "nc-spencer",
+    55
+   ]
+  ],
+  "/christmas-events/lakeside-ca": [
+   [
+    "ca-travel-town-north-pole-railway",
+    87
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    89
+   ]
+  ],
+  "/christmas-events/lakewood-oh": [
+   [
+    "oh-cvsr",
+    11
+   ],
+   [
+    "oh-wellington",
+    32
+   ],
+   [
+    "oh-orrville",
+    44
+   ]
+  ],
+  "/christmas-events/laplace-la": [
+   [
+    "la-new-orleans",
+    32
+   ],
+   [
+    "la-city-park",
+    32
+   ],
+   [
+    "la-cringles",
+    32
+   ]
+  ],
+  "/christmas-events/largo-fl": [
+   [
+    "fl-parrish",
+    39
+   ],
+   [
+    "fl-sebring-santa-express",
+    86
+   ],
+   [
+    "fl-williston",
+    105
+   ]
+  ],
+  "/christmas-events/larkspur-ca": [
+   [
+    "ca-napa",
+    28
+   ],
+   [
+    "ca-niles",
+    45
+   ],
+   [
+    "ca-losgatos",
+    58
+   ]
+  ],
+  "/christmas-events/leander-tx": [
+   [
+    "tx-bertram",
+    17
+   ],
+   [
+    "tx-sanantonio",
+    86
+   ]
+  ],
+  "/christmas-events/leesburg-fl": [
+   [
+    "fl-williston",
+    57
+   ],
+   [
+    "fl-parrish",
+    82
+   ],
+   [
+    "fl-sebring-santa-express",
+    90
+   ]
+  ],
+  "/christmas-events/lemon-grove-ca": [
+   [
+    "ca-campo",
+    33
+   ],
+   [
+    "ca-perris",
+    74
+   ],
+   [
+    "ca-irvine",
+    87
+   ]
+  ],
+  "/christmas-events/levittown-ny": [
+   [
+    "ny-nyc",
+    23
+   ],
+   [
+    "ny-calverton",
+    41
+   ],
+   [
+    "nj-wayne",
+    41
+   ]
+  ],
+  "/christmas-events/levittown-pa": [
+   [
+    "pa-newhope",
+    15
+   ],
+   [
+    "nj-flemington",
+    25
+   ],
+   [
+    "nj-allaire",
+    40
+   ]
+  ],
+  "/christmas-events/lewisville-tx": [
+   [
+    "tx-grapevine",
+    10
+   ],
+   [
+    "tx-denison",
+    54
+   ],
+   [
+    "tx-palestine",
+    118
+   ]
+  ],
+  "/christmas-events/libertyville-il": [
+   [
+    "il-southelgin",
+    27
+   ],
+   [
+    "il-union",
+    30
+   ],
+   [
+    "il-wheaton",
+    30
+   ]
+  ],
+  "/christmas-events/lincoln-park-mi": [
+   [
+    "mi-clinton",
+    42
+   ],
+   [
+    "mi-flint",
+    60
+   ],
+   [
+    "oh-bellevue",
+    69
+   ]
+  ],
+  "/christmas-events/lincolnton-nc": [
+   [
+    "nc-spencer",
+    49
+   ],
+   [
+    "nc-tweetsie",
+    51
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    64
+   ]
+  ],
+  "/christmas-events/lindenhurst-ny": [
+   [
+    "ny-nyc",
+    30
+   ],
+   [
+    "ny-calverton",
+    35
+   ],
+   [
+    "nj-wayne",
+    49
+   ]
+  ],
+  "/christmas-events/lisle-il": [
+   [
+    "il-wheaton",
+    5
+   ],
+   [
+    "il-southelgin",
+    18
+   ],
+   [
+    "il-union",
+    38
+   ]
+  ],
+  "/christmas-events/lombard-il": [
+   [
+    "il-wheaton",
+    5
+   ],
+   [
+    "il-southelgin",
+    17
+   ],
+   [
+    "il-union",
+    37
+   ]
+  ],
+  "/christmas-events/longwood-fl": [
+   [
+    "fl-williston",
+    82
+   ],
+   [
+    "fl-sebring-santa-express",
+    85
+   ],
+   [
+    "fl-parrish",
+    96
+   ]
+  ],
+  "/christmas-events/lynn-ma": [
+   [
+    "ri-woonsocket",
+    43
+   ],
+   [
+    "ma-carver",
+    43
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/lynnfield-ma": [
+   [
+    "ri-woonsocket",
+    44
+   ],
+   [
+    "ma-carver",
+    48
+   ],
+   [
+    "ma-buzzards-bay",
+    58
+   ]
+  ],
+  "/christmas-events/macomb-township-mi": [
+   [
+    "mi-flint",
+    46
+   ],
+   [
+    "mi-clinton",
+    68
+   ],
+   [
+    "mi-owosso",
+    68
+   ]
+  ],
+  "/christmas-events/madisonville-la": [
+   [
+    "la-new-orleans",
+    28
+   ],
+   [
+    "la-city-park",
+    28
+   ],
+   [
+    "la-cringles",
+    28
+   ]
+  ],
+  "/christmas-events/malden-ma": [
+   [
+    "ri-woonsocket",
+    37
+   ],
+   [
+    "ma-carver",
+    41
+   ],
+   [
+    "ma-buzzards-bay",
+    52
+   ]
+  ],
+  "/christmas-events/mandeville-la": [
+   [
+    "la-new-orleans",
+    24
+   ],
+   [
+    "la-city-park",
+    24
+   ],
+   [
+    "la-cringles",
+    24
+   ]
+  ],
+  "/christmas-events/manor-tx": [
+   [
+    "tx-bertram",
+    40
+   ],
+   [
+    "tx-sanantonio",
+    85
+   ]
+  ],
+  "/christmas-events/mansfield-ma": [
+   [
+    "ri-woonsocket",
+    15
+   ],
+   [
+    "ma-carver",
+    26
+   ],
+   [
+    "ma-buzzards-bay",
+    36
+   ]
+  ],
+  "/christmas-events/marshfield-ma": [
+   [
+    "ma-carver",
+    16
+   ],
+   [
+    "ma-buzzards-bay",
+    24
+   ],
+   [
+    "ri-woonsocket",
+    42
+   ]
+  ],
+  "/christmas-events/martinez-ca": [
+   [
+    "ca-napa",
+    23
+   ],
+   [
+    "ca-niles",
+    36
+   ],
+   [
+    "ca-sacramento",
+    53
+   ]
+  ],
+  "/christmas-events/massapequa-ny": [
+   [
+    "ny-nyc",
+    24
+   ],
+   [
+    "ny-calverton",
+    40
+   ],
+   [
+    "nj-wayne",
+    45
+   ]
+  ],
+  "/christmas-events/matthews-nc": [
+   [
+    "nc-spencer",
+    43
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    49
+   ],
+   [
+    "nc-aberdeen",
+    56
+   ]
+  ],
+  "/christmas-events/mayfield-heights-oh": [
+   [
+    "oh-cvsr",
+    13
+   ],
+   [
+    "oh-wellington",
+    47
+   ],
+   [
+    "oh-orrville",
+    49
+   ]
+  ],
+  "/christmas-events/mcminnville-or": [
+   [
+    "or-portland",
+    33
+   ],
+   [
+    "or-garibaldi",
+    42
+   ],
+   [
+    "or-garibaldi-tree-lighting",
+    42
+   ]
+  ],
+  "/christmas-events/mcpherson-ks": [
+   [
+    "ks-abilene",
+    45
+   ],
+   [
+    "ks-abilene-christmas-dinner",
+    45
+   ],
+   [
+    "ks-wichita",
+    50
+   ]
+  ],
+  "/christmas-events/medford-ma": [
+   [
+    "ri-woonsocket",
+    35
+   ],
+   [
+    "ma-carver",
+    42
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/media-pa": [
+   [
+    "pa-westchester",
+    12
+   ],
+   [
+    "de-lights",
+    15
+   ],
+   [
+    "de-santa",
+    15
+   ]
+  ],
+  "/christmas-events/medina-oh": [
+   [
+    "oh-wellington",
+    19
+   ],
+   [
+    "oh-orrville",
+    20
+   ],
+   [
+    "oh-cvsr",
+    21
+   ]
+  ],
+  "/christmas-events/menlo-park-ca": [
+   [
+    "ca-niles",
+    11
+   ],
+   [
+    "ca-losgatos",
+    20
+   ],
+   [
+    "ca-santacruz",
+    35
+   ]
+  ],
+  "/christmas-events/mesquite-nv": [
+   [
+    "nv-boulder-day",
+    80
+   ],
+   [
+    "nv-boulder-evening",
+    80
+   ]
+  ],
+  "/christmas-events/methuen-ma": [
+   [
+    "ri-woonsocket",
+    54
+   ],
+   [
+    "me-kennebunkport-prelude",
+    56
+   ],
+   [
+    "me-kennebunkport-santa",
+    56
+   ]
+  ],
+  "/christmas-events/miami-beach-fl": [
+   [
+    "fl-clewiston",
+    81
+   ]
+  ],
+  "/christmas-events/miami-gardens-fl": [
+   [
+    "fl-clewiston",
+    70
+   ]
+  ],
+  "/christmas-events/miami-lakes-fl": [
+   [
+    "fl-clewiston",
+    70
+   ]
+  ],
+  "/christmas-events/miami-springs-fl": [
+   [
+    "fl-clewiston",
+    76
+   ]
+  ],
+  "/christmas-events/middleburg-fl": [
+   [
+    "ga-kingsland",
+    55
+   ],
+   [
+    "fl-williston",
+    56
+   ],
+   [
+    "ga-nashville-santa-train",
+    113
+   ]
+  ],
+  "/christmas-events/middleburg-heights-oh": [
+   [
+    "oh-cvsr",
+    9
+   ],
+   [
+    "oh-wellington",
+    26
+   ],
+   [
+    "oh-orrville",
+    36
+   ]
+  ],
+  "/christmas-events/middletown-de": [
+   [
+    "de-lights",
+    22
+   ],
+   [
+    "de-santa",
+    22
+   ],
+   [
+    "de-yorklyn-holiday-trains",
+    24
+   ]
+  ],
+  "/christmas-events/milford-ma": [
+   [
+    "ri-woonsocket",
+    10
+   ],
+   [
+    "ma-carver",
+    44
+   ],
+   [
+    "ma-buzzards-bay",
+    54
+   ]
+  ],
+  "/christmas-events/milford-mi": [
+   [
+    "mi-flint",
+    30
+   ],
+   [
+    "mi-clinton",
+    40
+   ],
+   [
+    "mi-owosso",
+    40
+   ]
+  ],
+  "/christmas-events/mill-creek-wa": [
+   [
+    "wa-snoqualmie",
+    27
+   ],
+   [
+    "wa-north-bend",
+    33
+   ],
+   [
+    "wa-elbe",
+    76
+   ]
+  ],
+  "/christmas-events/mill-valley-ca": [
+   [
+    "ca-napa",
+    30
+   ],
+   [
+    "ca-niles",
+    44
+   ],
+   [
+    "ca-losgatos",
+    57
+   ]
+  ],
+  "/christmas-events/millbrae-ca": [
+   [
+    "ca-niles",
+    26
+   ],
+   [
+    "ca-losgatos",
+    35
+   ],
+   [
+    "ca-santacruz",
+    48
+   ]
+  ],
+  "/christmas-events/milton-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    31
+   ],
+   [
+    "ma-buzzards-bay",
+    41
+   ]
+  ],
+  "/christmas-events/milton-wi": [
+   [
+    "wi-east-troy",
+    28
+   ],
+   [
+    "il-union",
+    43
+   ],
+   [
+    "il-southelgin",
+    63
+   ]
+  ],
+  "/christmas-events/miramar-fl": [
+   [
+    "fl-clewiston",
+    65
+   ]
+  ],
+  "/christmas-events/missouri-city-tx": [
+   [
+    "tx-alvin",
+    21
+   ],
+   [
+    "tx-galveston",
+    43
+   ]
+  ],
+  "/christmas-events/mokena-il": [
+   [
+    "il-wheaton",
+    26
+   ],
+   [
+    "il-southelgin",
+    39
+   ],
+   [
+    "il-union",
+    59
+   ]
+  ],
+  "/christmas-events/monroe-nc": [
+   [
+    "nc-spencer",
+    49
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    51
+   ],
+   [
+    "nc-aberdeen",
+    52
+   ]
+  ],
+  "/christmas-events/mooresville-nc": [
+   [
+    "nc-spencer",
+    24
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    40
+   ],
+   [
+    "nc-aberdeen",
+    60
+   ]
+  ],
+  "/christmas-events/morgan-city-la": [
+   [
+    "la-new-orleans",
+    79
+   ],
+   [
+    "la-city-park",
+    79
+   ],
+   [
+    "la-cringles",
+    79
+   ]
+  ],
+  "/christmas-events/morton-grove-il": [
+   [
+    "il-wheaton",
+    21
+   ],
+   [
+    "il-southelgin",
+    27
+   ],
+   [
+    "il-union",
+    41
+   ]
+  ],
+  "/christmas-events/mount-airy-nc": [
+   [
+    "nc-spencer",
+    57
+   ],
+   [
+    "nc-tweetsie",
+    64
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    66
+   ]
+  ],
+  "/christmas-events/mount-dora-fl": [
+   [
+    "fl-williston",
+    63
+   ],
+   [
+    "fl-sebring-santa-express",
+    93
+   ],
+   [
+    "fl-parrish",
+    94
+   ]
+  ],
+  "/christmas-events/mount-holly-nc": [
+   [
+    "nc-spencer",
+    42
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    55
+   ],
+   [
+    "sc-winnsboro-day",
+    66
+   ]
+  ],
+  "/christmas-events/mount-horeb-wi": [
+   [
+    "wi-north-freedom",
+    32
+   ],
+   [
+    "wi-east-troy",
+    69
+   ],
+   [
+    "il-union",
+    81
+   ]
+  ],
+  "/christmas-events/mountlake-terrace-wa": [
+   [
+    "wa-snoqualmie",
+    27
+   ],
+   [
+    "wa-north-bend",
+    33
+   ],
+   [
+    "wa-elbe",
+    71
+   ]
+  ],
+  "/christmas-events/mukilteo-wa": [
+   [
+    "wa-snoqualmie",
+    33
+   ],
+   [
+    "wa-north-bend",
+    38
+   ],
+   [
+    "wa-elbe",
+    79
+   ]
+  ],
+  "/christmas-events/national-city-ca": [
+   [
+    "ca-campo",
+    36
+   ],
+   [
+    "ca-perris",
+    78
+   ],
+   [
+    "ca-irvine",
+    89
+   ]
+  ],
+  "/christmas-events/needham-ma": [
+   [
+    "ri-woonsocket",
+    23
+   ],
+   [
+    "ma-carver",
+    38
+   ],
+   [
+    "ma-buzzards-bay",
+    49
+   ]
+  ],
+  "/christmas-events/new-brunswick-nj": [
+   [
+    "nj-flemington",
+    22
+   ],
+   [
+    "nj-whippany",
+    23
+   ],
+   [
+    "pa-newhope",
+    28
+   ]
+  ],
+  "/christmas-events/new-castle-pa": [
+   [
+    "pa-titusville",
+    56
+   ],
+   [
+    "pa-trolley",
+    57
+   ],
+   [
+    "oh-dennison",
+    66
+   ]
+  ],
+  "/christmas-events/new-glarus-wi": [
+   [
+    "wi-north-freedom",
+    46
+   ],
+   [
+    "wi-east-troy",
+    63
+   ],
+   [
+    "il-union",
+    68
+   ]
+  ],
+  "/christmas-events/new-lenox-il": [
+   [
+    "il-wheaton",
+    25
+   ],
+   [
+    "il-southelgin",
+    38
+   ],
+   [
+    "il-union",
+    58
+   ]
+  ],
+  "/christmas-events/new-port-richey-fl": [
+   [
+    "fl-parrish",
+    54
+   ],
+   [
+    "fl-williston",
+    81
+   ],
+   [
+    "fl-sebring-santa-express",
+    94
+   ]
+  ],
+  "/christmas-events/newark-ca": [
+   [
+    "ca-niles",
+    5
+   ],
+   [
+    "ca-losgatos",
+    19
+   ],
+   [
+    "ca-santacruz",
+    37
+   ]
+  ],
+  "/christmas-events/newark-de": [
+   [
+    "de-yorklyn-holiday-trains",
+    9
+   ],
+   [
+    "de-lights",
+    13
+   ],
+   [
+    "de-santa",
+    13
+   ]
+  ],
+  "/christmas-events/newberg-or": [
+   [
+    "or-portland",
+    20
+   ],
+   [
+    "wa-yacolt",
+    47
+   ],
+   [
+    "or-garibaldi",
+    49
+   ]
+  ],
+  "/christmas-events/newton-ks": [
+   [
+    "ks-wichita",
+    24
+   ],
+   [
+    "ks-abilene",
+    62
+   ],
+   [
+    "ks-abilene-christmas-dinner",
+    62
+   ]
+  ],
+  "/christmas-events/newton-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    39
+   ],
+   [
+    "ma-buzzards-bay",
+    50
+   ]
+  ],
+  "/christmas-events/north-andover-ma": [
+   [
+    "ri-woonsocket",
+    51
+   ],
+   [
+    "me-kennebunkport-prelude",
+    57
+   ],
+   [
+    "me-kennebunkport-santa",
+    57
+   ]
+  ],
+  "/christmas-events/north-bend-wa": [
+   [
+    "wa-north-bend",
+    0
+   ],
+   [
+    "wa-snoqualmie",
+    6
+   ],
+   [
+    "wa-elbe",
+    54
+   ]
+  ],
+  "/christmas-events/north-las-vegas-nv": [
+   [
+    "nv-boulder-day",
+    32
+   ],
+   [
+    "nv-boulder-evening",
+    32
+   ]
+  ],
+  "/christmas-events/north-miami-beach-fl": [
+   [
+    "fl-clewiston",
+    74
+   ]
+  ],
+  "/christmas-events/north-miami-fl": [
+   [
+    "fl-clewiston",
+    76
+   ]
+  ],
+  "/christmas-events/north-olmsted-oh": [
+   [
+    "oh-cvsr",
+    15
+   ],
+   [
+    "oh-wellington",
+    24
+   ],
+   [
+    "oh-orrville",
+    40
+   ]
+  ],
+  "/christmas-events/north-royalton-oh": [
+   [
+    "oh-cvsr",
+    7
+   ],
+   [
+    "oh-wellington",
+    27
+   ],
+   [
+    "oh-orrville",
+    32
+   ]
+  ],
+  "/christmas-events/norwalk-ct": [
+   [
+    "ct-danbury",
+    21
+   ],
+   [
+    "ct-easthaven",
+    32
+   ],
+   [
+    "ny-calverton",
+    36
+   ]
+  ],
+  "/christmas-events/novato-ca": [
+   [
+    "ca-napa",
+    20
+   ],
+   [
+    "ca-niles",
+    53
+   ],
+   [
+    "ca-wsac",
+    64
+   ]
+  ],
+  "/christmas-events/oak-brook-il": [
+   [
+    "il-wheaton",
+    8
+   ],
+   [
+    "il-southelgin",
+    21
+   ],
+   [
+    "il-union",
+    41
+   ]
+  ],
+  "/christmas-events/ocoee-fl": [
+   [
+    "fl-sebring-santa-express",
+    77
+   ],
+   [
+    "fl-williston",
+    79
+   ],
+   [
+    "fl-parrish",
+    82
+   ]
+  ],
+  "/christmas-events/oldsmar-fl": [
+   [
+    "fl-parrish",
+    41
+   ],
+   [
+    "fl-sebring-santa-express",
+    85
+   ],
+   [
+    "fl-williston",
+    94
+   ]
+  ],
+  "/christmas-events/olmsted-falls-oh": [
+   [
+    "oh-cvsr",
+    14
+   ],
+   [
+    "oh-wellington",
+    22
+   ],
+   [
+    "oh-orrville",
+    36
+   ]
+  ],
+  "/christmas-events/orange-ca": [
+   [
+    "ca-irvine",
+    0
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    34
+   ],
+   [
+    "ca-travel-town-north-pole-railway",
+    36
+   ]
+  ],
+  "/christmas-events/orange-park-fl": [
+   [
+    "ga-kingsland",
+    47
+   ],
+   [
+    "fl-williston",
+    70
+   ],
+   [
+    "ga-nashville-santa-train",
+    116
+   ]
+  ],
+  "/christmas-events/oregon-city-or": [
+   [
+    "or-portland",
+    12
+   ],
+   [
+    "wa-yacolt",
+    37
+   ],
+   [
+    "or-hood-river",
+    58
+   ]
+  ],
+  "/christmas-events/pahrump-nv": [
+   [
+    "nv-boulder-day",
+    66
+   ],
+   [
+    "nv-boulder-evening",
+    66
+   ]
+  ],
+  "/christmas-events/painesville-oh": [
+   [
+    "oh-cvsr",
+    31
+   ],
+   [
+    "oh-wellington",
+    64
+   ],
+   [
+    "oh-orrville",
+    66
+   ]
+  ],
+  "/christmas-events/palatka-fl": [
+   [
+    "fl-williston",
+    49
+   ],
+   [
+    "ga-kingsland",
+    83
+   ]
+  ],
+  "/christmas-events/palmer-ak": [
+   [
+    "ak-anchorage",
+    30
+   ]
+  ],
+  "/christmas-events/palmetto-bay-fl": [
+   [
+    "fl-clewiston",
+    87
+   ]
+  ],
+  "/christmas-events/parma-oh": [
+   [
+    "oh-cvsr",
+    5
+   ],
+   [
+    "oh-wellington",
+    30
+   ],
+   [
+    "oh-orrville",
+    37
+   ]
+  ],
+  "/christmas-events/peabody-ma": [
+   [
+    "ri-woonsocket",
+    46
+   ],
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ma-buzzards-bay",
+    57
+   ]
+  ],
+  "/christmas-events/pearl-city-hi": [
+   [
+    "hi-ewa",
+    7
+   ]
+  ],
+  "/christmas-events/pembroke-pines-fl": [
+   [
+    "fl-clewiston",
+    63
+   ]
+  ],
+  "/christmas-events/perkasie-pa": [
+   [
+    "pa-colebrookdale",
+    18
+   ],
+   [
+    "pa-colebrookdale-night",
+    18
+   ],
+   [
+    "pa-newhope",
+    18
+   ]
+  ],
+  "/christmas-events/pflugerville-tx": [
+   [
+    "tx-bertram",
+    34
+   ],
+   [
+    "tx-sanantonio",
+    88
+   ]
+  ],
+  "/christmas-events/pinecrest-fl": [
+   [
+    "fl-clewiston",
+    85
+   ]
+  ],
+  "/christmas-events/pittsburg-ca": [
+   [
+    "ca-napa",
+    29
+   ],
+   [
+    "ca-niles",
+    36
+   ],
+   [
+    "ca-sacramento",
+    45
+   ]
+  ],
+  "/christmas-events/plainfield-il": [
+   [
+    "il-wheaton",
+    17
+   ],
+   [
+    "il-southelgin",
+    25
+   ],
+   [
+    "il-union",
+    44
+   ]
+  ],
+  "/christmas-events/plant-city-fl": [
+   [
+    "fl-parrish",
+    32
+   ],
+   [
+    "fl-sebring-santa-express",
+    55
+   ],
+   [
+    "fl-williston",
+    97
+   ]
+  ],
+  "/christmas-events/plantation-fl": [
+   [
+    "fl-clewiston",
+    60
+   ],
+   [
+    "fl-sebring-santa-express",
+    118
+   ]
+  ],
+  "/christmas-events/plymouth-ma": [
+   [
+    "ma-carver",
+    7
+   ],
+   [
+    "ma-buzzards-bay",
+    14
+   ],
+   [
+    "ri-woonsocket",
+    43
+   ]
+  ],
+  "/christmas-events/pottstown-pa": [
+   [
+    "pa-colebrookdale",
+    6
+   ],
+   [
+    "pa-colebrookdale-night",
+    6
+   ],
+   [
+    "pa-reading-santa-claus-special",
+    16
+   ]
+  ],
+  "/christmas-events/princeton-tx": [
+   [
+    "tx-grapevine",
+    37
+   ],
+   [
+    "tx-denison",
+    40
+   ],
+   [
+    "tx-palestine",
+    111
+   ]
+  ],
+  "/christmas-events/quincy-ma": [
+   [
+    "ma-carver",
+    30
+   ],
+   [
+    "ri-woonsocket",
+    31
+   ],
+   [
+    "ma-buzzards-bay",
+    40
+   ]
+  ],
+  "/christmas-events/radcliff-ky": [
+   [
+    "ky-new-haven-brunch-with-santa",
+    22
+   ],
+   [
+    "ky-new-haven-day",
+    22
+   ],
+   [
+    "ky-new-haven-evening",
+    22
+   ]
+  ],
+  "/christmas-events/ramona-ca": [
+   [
+    "ca-campo",
+    36
+   ],
+   [
+    "ca-perris",
+    55
+   ],
+   [
+    "ca-irvine",
+    76
+   ]
+  ],
+  "/christmas-events/reading-ma": [
+   [
+    "ri-woonsocket",
+    42
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    59
+   ]
+  ],
+  "/christmas-events/redwood-city-ca": [
+   [
+    "ca-niles",
+    15
+   ],
+   [
+    "ca-losgatos",
+    24
+   ],
+   [
+    "ca-santacruz",
+    39
+   ]
+  ],
+  "/christmas-events/renton-wa": [
+   [
+    "wa-snoqualmie",
+    16
+   ],
+   [
+    "wa-north-bend",
+    20
+   ],
+   [
+    "wa-elbe",
+    49
+   ]
+  ],
+  "/christmas-events/revere-ma": [
+   [
+    "ri-woonsocket",
+    39
+   ],
+   [
+    "ma-carver",
+    40
+   ],
+   [
+    "ma-buzzards-bay",
+    50
+   ]
+  ],
+  "/christmas-events/riverhead-ny": [
+   [
+    "ny-calverton",
+    6
+   ],
+   [
+    "ct-easthaven",
+    25
+   ],
+   [
+    "ct-essex",
+    31
+   ]
+  ],
+  "/christmas-events/riverview-fl": [
+   [
+    "fl-parrish",
+    17
+   ],
+   [
+    "fl-sebring-santa-express",
+    58
+   ],
+   [
+    "fl-williston",
+    109
+   ]
+  ],
+  "/christmas-events/rockport-ma": [
+   [
+    "me-kennebunkport-prelude",
+    51
+   ],
+   [
+    "me-kennebunkport-santa",
+    51
+   ],
+   [
+    "ma-carver",
+    53
+   ]
+  ],
+  "/christmas-events/rockwall-tx": [
+   [
+    "tx-grapevine",
+    37
+   ],
+   [
+    "tx-denison",
+    59
+   ],
+   [
+    "tx-palestine",
+    93
+   ]
+  ],
+  "/christmas-events/rocky-river-oh": [
+   [
+    "oh-cvsr",
+    13
+   ],
+   [
+    "oh-wellington",
+    29
+   ],
+   [
+    "oh-orrville",
+    43
+   ]
+  ],
+  "/christmas-events/romulus-mi": [
+   [
+    "mi-clinton",
+    33
+   ],
+   [
+    "mi-flint",
+    58
+   ],
+   [
+    "mi-owosso",
+    67
+   ]
+  ],
+  "/christmas-events/rosenberg-tx": [
+   [
+    "tx-alvin",
+    37
+   ],
+   [
+    "tx-galveston",
+    57
+   ]
+  ],
+  "/christmas-events/sachse-tx": [
+   [
+    "tx-grapevine",
+    29
+   ],
+   [
+    "tx-denison",
+    55
+   ],
+   [
+    "tx-palestine",
+    100
+   ]
+  ],
+  "/christmas-events/salem-ma": [
+   [
+    "ma-carver",
+    44
+   ],
+   [
+    "ri-woonsocket",
+    46
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/salisbury-nc": [
+   [
+    "nc-spencer",
+    5
+   ],
+   [
+    "nc-denton-country-christmas-train",
+    22
+   ],
+   [
+    "nc-aberdeen",
+    44
+   ]
+  ],
+  "/christmas-events/sammamish-wa": [
+   [
+    "wa-snoqualmie",
+    9
+   ],
+   [
+    "wa-north-bend",
+    15
+   ],
+   [
+    "wa-elbe",
+    58
+   ]
+  ],
+  "/christmas-events/san-carlos-ca": [
+   [
+    "ca-niles",
+    18
+   ],
+   [
+    "ca-losgatos",
+    25
+   ],
+   [
+    "ca-santacruz",
+    38
+   ]
+  ],
+  "/christmas-events/san-juan-capistrano-ca": [
+   [
+    "ca-irvine",
+    23
+   ],
+   [
+    "ca-perris",
+    32
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    57
+   ]
+  ],
+  "/christmas-events/san-leandro-ca": [
+   [
+    "ca-niles",
+    19
+   ],
+   [
+    "ca-losgatos",
+    35
+   ],
+   [
+    "ca-napa",
+    42
+   ]
+  ],
+  "/christmas-events/san-mateo-ca": [
+   [
+    "ca-niles",
+    21
+   ],
+   [
+    "ca-losgatos",
+    30
+   ],
+   [
+    "ca-santacruz",
+    43
+   ]
+  ],
+  "/christmas-events/san-pablo-ca": [
+   [
+    "ca-napa",
+    23
+   ],
+   [
+    "ca-niles",
+    39
+   ],
+   [
+    "ca-losgatos",
+    55
+   ]
+  ],
+  "/christmas-events/san-ramon-ca": [
+   [
+    "ca-niles",
+    19
+   ],
+   [
+    "ca-losgatos",
+    37
+   ],
+   [
+    "ca-napa",
+    42
+   ]
+  ],
+  "/christmas-events/sandy-or": [
+   [
+    "or-portland",
+    21
+   ],
+   [
+    "wa-yacolt",
+    33
+   ],
+   [
+    "or-hood-river",
+    42
+   ]
+  ],
+  "/christmas-events/santa-ana-ca": [
+   [
+    "ca-irvine",
+    4
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    36
+   ],
+   [
+    "ca-perris",
+    38
+   ]
+  ],
+  "/christmas-events/santee-ca": [
+   [
+    "ca-campo",
+    33
+   ],
+   [
+    "ca-perris",
+    66
+   ],
+   [
+    "ca-irvine",
+    82
+   ]
+  ],
+  "/christmas-events/saugus-ma": [
+   [
+    "ri-woonsocket",
+    41
+   ],
+   [
+    "ma-carver",
+    43
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/sausalito-ca": [
+   [
+    "ca-napa",
+    32
+   ],
+   [
+    "ca-niles",
+    39
+   ],
+   [
+    "ca-losgatos",
+    52
+   ]
+  ],
+  "/christmas-events/scituate-ma": [
+   [
+    "ma-carver",
+    21
+   ],
+   [
+    "ma-buzzards-bay",
+    30
+   ],
+   [
+    "ri-woonsocket",
+    41
+   ]
+  ],
+  "/christmas-events/seal-beach-ca": [
+   [
+    "ca-irvine",
+    12
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    29
+   ],
+   [
+    "ca-travel-town-north-pole-railway",
+    31
+   ]
+  ],
+  "/christmas-events/seatac-wa": [
+   [
+    "wa-snoqualmie",
+    21
+   ],
+   [
+    "wa-north-bend",
+    25
+   ],
+   [
+    "wa-elbe",
+    47
+   ]
+  ],
+  "/christmas-events/sewell-nj": [
+   [
+    "nj-woodstown",
+    13
+   ],
+   [
+    "de-lights",
+    21
+   ],
+   [
+    "de-santa",
+    21
+   ]
+  ],
+  "/christmas-events/sewickley-pa": [
+   [
+    "pa-trolley",
+    26
+   ],
+   [
+    "oh-dennison",
+    61
+   ],
+   [
+    "oh-sugarcreek",
+    77
+   ]
+  ],
+  "/christmas-events/shaker-heights-oh": [
+   [
+    "oh-cvsr",
+    8
+   ],
+   [
+    "oh-wellington",
+    42
+   ],
+   [
+    "oh-orrville",
+    45
+   ]
+  ],
+  "/christmas-events/shelby-township-mi": [
+   [
+    "mi-coopersville",
+    42
+   ],
+   [
+    "wi-green-bay",
+    104
+   ],
+   [
+    "mi-owosso",
+    116
+   ]
+  ],
+  "/christmas-events/sherwood-or": [
+   [
+    "or-portland",
+    13
+   ],
+   [
+    "wa-yacolt",
+    41
+   ],
+   [
+    "or-garibaldi",
+    54
+   ]
+  ],
+  "/christmas-events/shoreline-wa": [
+   [
+    "wa-snoqualmie",
+    27
+   ],
+   [
+    "wa-north-bend",
+    33
+   ],
+   [
+    "wa-elbe",
+    69
+   ]
+  ],
+  "/christmas-events/snohomish-wa": [
+   [
+    "wa-snoqualmie",
+    29
+   ],
+   [
+    "wa-north-bend",
+    34
+   ],
+   [
+    "wa-elbe",
+    81
+   ]
+  ],
+  "/christmas-events/snoqualmie-wa": [
+   [
+    "wa-snoqualmie",
+    0
+   ],
+   [
+    "wa-north-bend",
+    6
+   ],
+   [
+    "wa-elbe",
+    56
+   ]
+  ],
+  "/christmas-events/solana-beach-ca": [
+   [
+    "ca-campo",
+    52
+   ],
+   [
+    "ca-perris",
+    55
+   ],
+   [
+    "ca-irvine",
+    65
+   ]
+  ],
+  "/christmas-events/somerville-ma": [
+   [
+    "ri-woonsocket",
+    34
+   ],
+   [
+    "ma-carver",
+    40
+   ],
+   [
+    "ma-buzzards-bay",
+    51
+   ]
+  ],
+  "/christmas-events/south-elgin-il": [
+   [
+    "il-southelgin",
+    0
+   ],
+   [
+    "il-wheaton",
+    14
+   ],
+   [
+    "il-union",
+    20
+   ]
+  ],
+  "/christmas-events/south-euclid-oh": [
+   [
+    "oh-cvsr",
+    11
+   ],
+   [
+    "oh-wellington",
+    45
+   ],
+   [
+    "oh-orrville",
+    48
+   ]
+  ],
+  "/christmas-events/south-miami-fl": [
+   [
+    "fl-clewiston",
+    82
+   ]
+  ],
+  "/christmas-events/southfield-mi": [
+   [
+    "mi-flint",
+    44
+   ],
+   [
+    "mi-clinton",
+    46
+   ],
+   [
+    "mi-owosso",
+    59
+   ]
+  ],
+  "/christmas-events/spring-green-wi": [
+   [
+    "wi-north-freedom",
+    22
+   ],
+   [
+    "wi-east-troy",
+    89
+   ],
+   [
+    "il-union",
+    101
+   ]
+  ],
+  "/christmas-events/spring-tx": [
+   [
+    "tx-alvin",
+    45
+   ],
+   [
+    "tx-galveston",
+    66
+   ],
+   [
+    "tx-palestine",
+    118
+   ]
+  ],
+  "/christmas-events/spring-valley-ca": [
+   [
+    "ca-willits",
+    47
+   ],
+   [
+    "ca-napa",
+    56
+   ],
+   [
+    "ca-wsac",
+    58
+   ]
+  ],
+  "/christmas-events/st-augustine-fl": [
+   [
+    "ga-kingsland",
+    72
+   ],
+   [
+    "fl-williston",
+    76
+   ]
+  ],
+  "/christmas-events/st-clair-shores-mi": [
+   [
+    "mi-flint",
+    55
+   ],
+   [
+    "mi-clinton",
+    62
+   ],
+   [
+    "mi-owosso",
+    74
+   ]
+  ],
+  "/christmas-events/st-cloud-fl": [
+   [
+    "fl-sebring-santa-express",
+    54
+   ],
+   [
+    "fl-parrish",
+    75
+   ],
+   [
+    "fl-clewiston",
+    105
+   ]
+  ],
+  "/christmas-events/stanton-ca": [
+   [
+    "ca-irvine",
+    8
+   ],
+   [
+    "ca-griffith-park-holiday-lights",
+    28
+   ],
+   [
+    "ca-travel-town-north-pole-railway",
+    30
+   ]
+  ],
+  "/christmas-events/stoughton-ma": [
+   [
+    "ri-woonsocket",
+    22
+   ],
+   [
+    "ma-carver",
+    25
+   ],
+   [
+    "ma-buzzards-bay",
+    36
+   ]
+  ],
+  "/christmas-events/stoughton-wi": [
+   [
+    "wi-east-troy",
+    43
+   ],
+   [
+    "wi-north-freedom",
+    49
+   ],
+   [
+    "il-union",
+    59
+   ]
+  ],
+  "/christmas-events/strongsville-oh": [
+   [
+    "oh-cvsr",
+    11
+   ],
+   [
+    "oh-wellington",
+    23
+   ],
+   [
+    "oh-orrville",
+    32
+   ]
+  ],
+  "/christmas-events/sudbury-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    60
+   ]
+  ],
+  "/christmas-events/sugar-land-tx": [
+   [
+    "tx-alvin",
+    27
+   ],
+   [
+    "tx-galveston",
+    49
+   ]
+  ],
+  "/christmas-events/summerfield-nc": [
+   [
+    "nc-denton-country-christmas-train",
+    40
+   ],
+   [
+    "nc-spencer",
+    45
+   ],
+   [
+    "nc-aberdeen",
+    56
+   ]
+  ],
+  "/christmas-events/sun-prairie-wi": [
+   [
+    "wi-north-freedom",
+    36
+   ],
+   [
+    "wi-east-troy",
+    51
+   ],
+   [
+    "il-union",
+    75
+   ]
+  ],
+  "/christmas-events/sunrise-fl": [
+   [
+    "fl-clewiston",
+    58
+   ],
+   [
+    "fl-sebring-santa-express",
+    116
+   ]
+  ],
+  "/christmas-events/swampscott-ma": [
+   [
+    "ma-carver",
+    42
+   ],
+   [
+    "ri-woonsocket",
+    45
+   ],
+   [
+    "ma-buzzards-bay",
+    51
+   ]
+  ],
+  "/christmas-events/tarpon-springs-fl": [
+   [
+    "fl-parrish",
+    51
+   ],
+   [
+    "fl-williston",
+    88
+   ],
+   [
+    "fl-sebring-santa-express",
+    94
+   ]
+  ],
+  "/christmas-events/taunton-ma": [
+   [
+    "ma-carver",
+    18
+   ],
+   [
+    "ri-woonsocket",
+    22
+   ],
+   [
+    "ma-buzzards-bay",
+    27
+   ]
+  ],
+  "/christmas-events/tavares-fl": [
+   [
+    "fl-williston",
+    60
+   ],
+   [
+    "fl-parrish",
+    88
+   ],
+   [
+    "fl-sebring-santa-express",
+    91
+   ]
+  ],
+  "/christmas-events/tewksbury-ma": [
+   [
+    "ri-woonsocket",
+    44
+   ],
+   [
+    "ma-carver",
+    57
+   ],
+   [
+    "me-kennebunkport-prelude",
+    65
+   ]
+  ],
+  "/christmas-events/thomasville-nc": [
+   [
+    "nc-denton-country-christmas-train",
+    17
+   ],
+   [
+    "nc-spencer",
+    23
+   ],
+   [
+    "nc-aberdeen",
+    37
+   ]
+  ],
+  "/christmas-events/tigard-or": [
+   [
+    "or-portland",
+    8
+   ],
+   [
+    "wa-yacolt",
+    36
+   ],
+   [
+    "or-garibaldi",
+    55
+   ]
+  ],
+  "/christmas-events/tualatin-or": [
+   [
+    "or-portland",
+    11
+   ],
+   [
+    "wa-yacolt",
+    38
+   ],
+   [
+    "or-garibaldi",
+    57
+   ]
+  ],
+  "/christmas-events/tukwila-wa": [
+   [
+    "wa-snoqualmie",
+    20
+   ],
+   [
+    "wa-north-bend",
+    24
+   ],
+   [
+    "wa-elbe",
+    49
+   ]
+  ],
+  "/christmas-events/union-city-ca": [
+   [
+    "ca-niles",
+    9
+   ],
+   [
+    "ca-losgatos",
+    26
+   ],
+   [
+    "ca-santacruz",
+    43
+   ]
+  ],
+  "/christmas-events/university-park-tx": [
+   [
+    "tx-grapevine",
+    17
+   ],
+   [
+    "tx-denison",
+    65
+   ],
+   [
+    "tx-palestine",
+    101
+   ]
+  ],
+  "/christmas-events/vernon-hills-il": [
+   [
+    "il-southelgin",
+    25
+   ],
+   [
+    "il-wheaton",
+    27
+   ],
+   [
+    "il-union",
+    30
+   ]
+  ],
+  "/christmas-events/verona-wi": [
+   [
+    "wi-north-freedom",
+    36
+   ],
+   [
+    "wi-east-troy",
+    60
+   ],
+   [
+    "il-union",
+    73
+   ]
+  ],
+  "/christmas-events/voorhees-nj": [
+   [
+    "nj-flemington",
+    19
+   ],
+   [
+    "nj-whippany",
+    24
+   ],
+   [
+    "pa-newhope",
+    26
+   ]
+  ],
+  "/christmas-events/waianae-hi": [
+   [
+    "hi-ewa",
+    15
+   ]
+  ],
+  "/christmas-events/waipahu-hi": [
+   [
+    "hi-ewa",
+    5
+   ]
+  ],
+  "/christmas-events/walnut-creek-ca": [
+   [
+    "ca-niles",
+    29
+   ],
+   [
+    "ca-napa",
+    31
+   ],
+   [
+    "ca-losgatos",
+    47
+   ]
+  ],
+  "/christmas-events/walpole-ma": [
+   [
+    "ri-woonsocket",
+    16
+   ],
+   [
+    "ma-carver",
+    31
+   ],
+   [
+    "ma-buzzards-bay",
+    41
+   ]
+  ],
+  "/christmas-events/waltham-ma": [
+   [
+    "ri-woonsocket",
+    30
+   ],
+   [
+    "ma-carver",
+    44
+   ],
+   [
+    "ma-buzzards-bay",
+    54
+   ]
+  ],
+  "/christmas-events/washougal-wa": [
+   [
+    "or-portland",
+    16
+   ],
+   [
+    "wa-yacolt",
+    20
+   ],
+   [
+    "or-hood-river",
+    41
+   ]
+  ],
+  "/christmas-events/watertown-ma": [
+   [
+    "ri-woonsocket",
+    30
+   ],
+   [
+    "ma-carver",
+    41
+   ],
+   [
+    "ma-buzzards-bay",
+    51
+   ]
+  ],
+  "/christmas-events/watertown-wi": [
+   [
+    "wi-east-troy",
+    33
+   ],
+   [
+    "wi-north-freedom",
+    60
+   ],
+   [
+    "il-union",
+    67
+   ]
+  ],
+  "/christmas-events/waxhaw-nc": [
+   [
+    "sc-winnsboro-day",
+    44
+   ],
+   [
+    "sc-winnsboro-twilight",
+    44
+   ],
+   [
+    "nc-spencer",
+    56
+   ]
+  ],
+  "/christmas-events/wellesley-ma": [
+   [
+    "ri-woonsocket",
+    24
+   ],
+   [
+    "ma-carver",
+    41
+   ],
+   [
+    "ma-buzzards-bay",
+    51
+   ]
+  ],
+  "/christmas-events/wesley-chapel-fl": [
+   [
+    "fl-parrish",
+    44
+   ],
+   [
+    "fl-sebring-santa-express",
+    73
+   ],
+   [
+    "fl-williston",
+    82
+   ]
+  ],
+  "/christmas-events/west-linn-or": [
+   [
+    "or-portland",
+    10
+   ],
+   [
+    "wa-yacolt",
+    36
+   ],
+   [
+    "or-hood-river",
+    59
+   ]
+  ],
+  "/christmas-events/westford-ma": [
+   [
+    "ri-woonsocket",
+    40
+   ],
+   [
+    "ma-carver",
+    61
+   ],
+   [
+    "vt-bellows-falls",
+    64
+   ]
+  ],
+  "/christmas-events/westlake-oh": [
+   [
+    "oh-cvsr",
+    16
+   ],
+   [
+    "oh-wellington",
+    26
+   ],
+   [
+    "oh-orrville",
+    42
+   ]
+  ],
+  "/christmas-events/weston-fl": [
+   [
+    "fl-clewiston",
+    56
+   ],
+   [
+    "fl-sebring-santa-express",
+    115
+   ]
+  ],
+  "/christmas-events/weston-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    44
+   ],
+   [
+    "ma-buzzards-bay",
+    55
+   ]
+  ],
+  "/christmas-events/whitewater-wi": [
+   [
+    "wi-east-troy",
+    18
+   ],
+   [
+    "il-union",
+    43
+   ],
+   [
+    "il-southelgin",
+    62
+   ]
+  ],
+  "/christmas-events/willoughby-oh": [
+   [
+    "oh-cvsr",
+    22
+   ],
+   [
+    "oh-wellington",
+    54
+   ],
+   [
+    "oh-orrville",
+    58
+   ]
+  ],
+  "/christmas-events/wilmington-ma": [
+   [
+    "ri-woonsocket",
+    43
+   ],
+   [
+    "ma-carver",
+    52
+   ],
+   [
+    "ma-buzzards-bay",
+    63
+   ]
+  ],
+  "/christmas-events/winchester-ma": [
+   [
+    "ri-woonsocket",
+    36
+   ],
+   [
+    "ma-carver",
+    45
+   ],
+   [
+    "ma-buzzards-bay",
+    55
+   ]
+  ],
+  "/christmas-events/winnetka-il": [
+   [
+    "il-wheaton",
+    25
+   ],
+   [
+    "il-southelgin",
+    30
+   ],
+   [
+    "il-union",
+    42
+   ]
+  ],
+  "/christmas-events/winter-haven-fl": [
+   [
+    "fl-sebring-santa-express",
+    43
+   ],
+   [
+    "fl-parrish",
+    46
+   ],
+   [
+    "fl-clewiston",
+    102
+   ]
+  ],
+  "/christmas-events/winter-springs-fl": [
+   [
+    "fl-sebring-santa-express",
+    85
+   ],
+   [
+    "fl-williston",
+    86
+   ],
+   [
+    "fl-parrish",
+    98
+   ]
+  ],
+  "/christmas-events/woburn-ma": [
+   [
+    "ri-woonsocket",
+    38
+   ],
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ma-buzzards-bay",
+    58
+   ]
+  ],
+  "/christmas-events/woodinville-wa": [
+   [
+    "wa-snoqualmie",
+    20
+   ],
+   [
+    "wa-north-bend",
+    26
+   ],
+   [
+    "wa-elbe",
+    69
+   ]
+  ],
+  "/christmas-events/woodridge-il": [
+   [
+    "il-wheaton",
+    9
+   ],
+   [
+    "il-southelgin",
+    22
+   ],
+   [
+    "il-union",
+    43
+   ]
+  ],
+  "/christmas-events/zephyrhills-fl": [
+   [
+    "fl-parrish",
+    46
+   ],
+   [
+    "fl-sebring-santa-express",
+    69
+   ],
+   [
+    "fl-williston",
+    81
+   ]
   ]
  },
  "state_links": {
   "alabama": {
    "events": [
     "/christmas-events/alabama",
-    83,
-    31,
-    15
+    90,
+    33,
+    17
    ],
    "cities": [
     [
@@ -89733,6 +95244,11 @@
      "/christmas-events/decatur-al",
      "Decatur",
      5
+    ],
+    [
+     "/christmas-events/daphne-al",
+     "Daphne",
+     4
     ],
     [
      "/christmas-events/alabaster-al",
@@ -89770,14 +95286,9 @@
      3
     ],
     [
-     "/christmas-events/gadsden-al",
-     "Gadsden",
-     2
-    ],
-    [
-     "/christmas-events/millbrook-al",
-     "Millbrook",
-     2
+     "/christmas-events/albertville-al",
+     "Albertville",
+     3
     ]
    ],
    "museum_guide": "/museums/train-museums-alabama",
@@ -89800,9 +95311,9 @@
   "alaska": {
    "events": [
     "/christmas-events/alaska",
-    47,
-    22,
-    9
+    52,
+    23,
+    10
    ],
    "cities": [
     [
@@ -89814,6 +95325,11 @@
      "/christmas-events/wasilla-ak",
      "Wasilla",
      10
+    ],
+    [
+     "/christmas-events/palmer-ak",
+     "Palmer",
+     5
     ],
     [
      "/christmas-events/kenai-ak",
@@ -90026,9 +95542,9 @@
   "california": {
    "events": [
     "/christmas-events/california",
-    815,
-    311,
-    185
+    951,
+    353,
+    231
    ],
    "cities": [
     [
@@ -90087,9 +95603,9 @@
      8
     ],
     [
-     "/christmas-events/san-bernardino-ca",
-     "San Bernardino",
-     7
+     "/christmas-events/costa-mesa-ca",
+     "Costa Mesa",
+     8
     ]
    ],
    "museum_guide": "/museums/train-museums-california",
@@ -90242,9 +95758,9 @@
   "connecticut": {
    "events": [
     "/christmas-events/connecticut",
-    73,
-    19,
-    16
+    78,
+    21,
+    18
    ],
    "cities": [
     [
@@ -90288,6 +95804,11 @@
      3
     ],
     [
+     "/christmas-events/norwalk-ct",
+     "Norwalk",
+     3
+    ],
+    [
      "/christmas-events/glastonbury-ct",
      "Glastonbury",
      2
@@ -90300,11 +95821,6 @@
     [
      "/christmas-events/norwich-ct",
      "Norwich",
-     2
-    ],
-    [
-     "/christmas-events/somers-ct",
-     "Somers",
      2
     ]
    ],
@@ -90321,6 +95837,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -90328,15 +95848,25 @@
   "delaware": {
    "events": [
     "/christmas-events/delaware",
-    26,
-    0,
-    6
+    30,
+    1,
+    8
    ],
    "cities": [
     [
      "/christmas-events/wilmington-de",
      "Wilmington",
      11
+    ],
+    [
+     "/christmas-events/middletown-de",
+     "Middletown",
+     3
+    ],
+    [
+     "/christmas-events/newark-de",
+     "Newark",
+     1
     ],
     [
      "/christmas-events/dover-de",
@@ -90380,9 +95910,9 @@
   "florida": {
    "events": [
     "/christmas-events/florida",
-    602,
-    253,
-    86
+    787,
+    334,
+    139
    ],
    "cities": [
     [
@@ -90406,9 +95936,19 @@
      7
     ],
     [
+     "/christmas-events/brandon-fl",
+     "Brandon",
+     7
+    ],
+    [
      "/christmas-events/ocala-fl",
      "Ocala",
      5
+    ],
+    [
+     "/christmas-events/riverview-fl",
+     "Riverview",
+     4
     ],
     [
      "/christmas-events/ellenton-fl",
@@ -90434,16 +95974,6 @@
      "/christmas-events/st-petersburg-fl",
      "St. Petersburg",
      32
-    ],
-    [
-     "/christmas-events/west-palm-beach-fl",
-     "West Palm Beach",
-     26
-    ],
-    [
-     "/christmas-events/jacksonville-fl",
-     "Jacksonville",
-     24
     ]
    ],
    "museum_guide": "/museums/train-museums-florida",
@@ -90559,6 +96089,10 @@
      "SAM Shortline Excursion Train"
     ],
     [
+     "/museums/thronateeska-heritage-center-albany-georgia",
+     "Coastal Heritage Society"
+    ],
+    [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ]
@@ -90568,15 +96102,70 @@
   "hawaii": {
    "events": [
     "/christmas-events/hawaii",
-    15,
-    5,
-    1
+    35,
+    17,
+    12
    ],
    "cities": [
+    [
+     "/christmas-events/aiea-hi",
+     "Aiea",
+     4
+    ],
+    [
+     "/christmas-events/haleiwa-hi",
+     "Haleiwa",
+     3
+    ],
+    [
+     "/christmas-events/ewa-beach-hi",
+     "Ewa Beach",
+     2
+    ],
+    [
+     "/christmas-events/kapolei-hi",
+     "Kapolei",
+     2
+    ],
+    [
+     "/christmas-events/waianae-hi",
+     "Waianae",
+     2
+    ],
+    [
+     "/christmas-events/kaneohe-hi",
+     "Kaneohe",
+     1
+    ],
+    [
+     "/christmas-events/waipahu-hi",
+     "Waipahu",
+     1
+    ],
     [
      "/christmas-events/honolulu-hi",
      "Honolulu",
      15
+    ],
+    [
+     "/christmas-events/kauai-hi",
+     "Kauai",
+     2
+    ],
+    [
+     "/christmas-events/hawaii-kai-hi",
+     "Hawaii Kai",
+     1
+    ],
+    [
+     "/christmas-events/hilo-hi",
+     "Hilo",
+     1
+    ],
+    [
+     "/christmas-events/kailua-hi",
+     "Kailua",
+     1
     ]
    ],
    "museum_guide": "/museums/train-museums-hawaii",
@@ -90644,9 +96233,9 @@
   "illinois": {
    "events": [
     "/christmas-events/illinois",
-    433,
-    151,
-    75
+    500,
+    177,
+    107
    ],
    "cities": [
     [
@@ -90730,9 +96319,9 @@
   "indiana": {
    "events": [
     "/christmas-events/indiana",
-    177,
+    179,
     41,
-    38
+    39
    ],
    "cities": [
     [
@@ -90906,9 +96495,9 @@
   "kansas": {
    "events": [
     "/christmas-events/kansas",
-    87,
-    23,
-    15
+    92,
+    24,
+    17
    ],
    "cities": [
     [
@@ -90942,6 +96531,11 @@
      1
     ],
     [
+     "/christmas-events/newton-ks",
+     "Newton",
+     1
+    ],
+    [
      "/christmas-events/topeka-ks",
      "Topeka",
      13
@@ -90957,18 +96551,13 @@
      7
     ],
     [
+     "/christmas-events/mcpherson-ks",
+     "McPherson",
+     4
+    ],
+    [
      "/christmas-events/hutchinson-ks",
      "Hutchinson",
-     3
-    ],
-    [
-     "/christmas-events/leawood-ks",
-     "Leawood",
-     3
-    ],
-    [
-     "/christmas-events/shawnee-ks",
-     "Shawnee",
      3
     ]
    ],
@@ -90984,9 +96573,9 @@
   "kentucky": {
    "events": [
     "/christmas-events/kentucky",
-    78,
+    79,
     28,
-    18
+    19
    ],
    "cities": [
     [
@@ -91007,6 +96596,11 @@
     [
      "/christmas-events/shepherdsville-ky",
      "Shepherdsville",
+     1
+    ],
+    [
+     "/christmas-events/radcliff-ky",
+     "Radcliff",
      1
     ],
     [
@@ -91043,11 +96637,6 @@
      "/christmas-events/hopkinsville-ky",
      "Hopkinsville",
      2
-    ],
-    [
-     "/christmas-events/jeffersontown-ky",
-     "Jeffersontown",
-     2
     ]
    ],
    "museum_guide": "/museums/train-museums-kentucky",
@@ -91074,9 +96663,9 @@
   "louisiana": {
    "events": [
     "/christmas-events/louisiana",
-    136,
-    40,
-    16
+    161,
+    51,
+    24
    ],
    "cities": [
     [
@@ -91095,9 +96684,24 @@
      7
     ],
     [
+     "/christmas-events/mandeville-la",
+     "Mandeville",
+     5
+    ],
+    [
      "/christmas-events/kenner-la",
      "Kenner",
      3
+    ],
+    [
+     "/christmas-events/chalmette-la",
+     "Chalmette",
+     2
+    ],
+    [
+     "/christmas-events/gretna-la",
+     "Gretna",
+     1
     ],
     [
      "/christmas-events/baton-rouge-la",
@@ -91110,43 +96714,23 @@
      20
     ],
     [
+     "/christmas-events/covington-la",
+     "Covington",
+     6
+    ],
+    [
+     "/christmas-events/laplace-la",
+     "LaPlace",
+     6
+    ],
+    [
      "/christmas-events/houma-la",
      "Houma",
      3
-    ],
-    [
-     "/christmas-events/new-iberia-la",
-     "New Iberia",
-     1
-    ],
-    [
-     "/christmas-events/lafayette-la",
-     "Lafayette",
-     14
-    ],
-    [
-     "/christmas-events/natchitoches-la",
-     "Natchitoches",
-     9
-    ],
-    [
-     "/christmas-events/bossier-city-la",
-     "Bossier City",
-     8
-    ],
-    [
-     "/christmas-events/minden-la",
-     "Minden",
-     6
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/new-orleans-streetcars-louisiana",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -91300,9 +96884,9 @@
   "massachusetts": {
    "events": [
     "/christmas-events/massachusetts",
-    111,
-    35,
-    24
+    208,
+    67,
+    71
    ],
    "cities": [
     [
@@ -91316,9 +96900,44 @@
      3
     ],
     [
+     "/christmas-events/marshfield-ma",
+     "Marshfield",
+     3
+    ],
+    [
+     "/christmas-events/plymouth-ma",
+     "Plymouth",
+     3
+    ],
+    [
      "/christmas-events/pittsfield-ma",
      "Pittsfield",
      2
+    ],
+    [
+     "/christmas-events/duxbury-ma",
+     "Duxbury",
+     2
+    ],
+    [
+     "/christmas-events/scituate-ma",
+     "Scituate",
+     2
+    ],
+    [
+     "/christmas-events/easton-ma",
+     "Easton",
+     1
+    ],
+    [
+     "/christmas-events/stoughton-ma",
+     "Stoughton",
+     1
+    ],
+    [
+     "/christmas-events/taunton-ma",
+     "Taunton",
+     1
     ],
     [
      "/christmas-events/boston-ma",
@@ -91329,41 +96948,6 @@
      "/christmas-events/worcester-ma",
      "Worcester",
      12
-    ],
-    [
-     "/christmas-events/springfield-ma",
-     "Springfield",
-     8
-    ],
-    [
-     "/christmas-events/lowell-ma",
-     "Lowell",
-     7
-    ],
-    [
-     "/christmas-events/seekonk-ma",
-     "Seekonk",
-     6
-    ],
-    [
-     "/christmas-events/andover-ma",
-     "Andover",
-     5
-    ],
-    [
-     "/christmas-events/natick-ma",
-     "Natick",
-     5
-    ],
-    [
-     "/christmas-events/newburyport-ma",
-     "Newburyport",
-     5
-    ],
-    [
-     "/christmas-events/framingham-ma",
-     "Framingham",
-     4
     ]
    ],
    "museum_guide": "/museums/train-museums-massachusetts",
@@ -91390,9 +96974,9 @@
   "michigan": {
    "events": [
     "/christmas-events/michigan",
-    195,
-    77,
-    48
+    215,
+    82,
+    59
    ],
    "cities": [
     [
@@ -91418,6 +97002,11 @@
     [
      "/christmas-events/muskegon-mi",
      "Muskegon",
+     3
+    ],
+    [
+     "/christmas-events/clinton-township-mi",
+     "Clinton Township",
      3
     ],
     [
@@ -91448,11 +97037,6 @@
     [
      "/christmas-events/ortonville-mi",
      "Ortonville",
-     2
-    ],
-    [
-     "/christmas-events/holly-mi",
-     "Holly",
      2
     ]
    ],
@@ -91848,9 +97432,9 @@
   "nevada": {
    "events": [
     "/christmas-events/nevada",
-    60,
-    33,
-    4
+    76,
+    41,
+    8
    ],
    "cities": [
     [
@@ -91864,6 +97448,11 @@
      12
     ],
     [
+     "/christmas-events/boulder-city-nv",
+     "Boulder City",
+     3
+    ],
+    [
      "/christmas-events/carson-city-nv",
      "Carson City",
      2
@@ -91872,6 +97461,21 @@
      "/christmas-events/las-vegas-nv",
      "Las Vegas",
      22
+    ],
+    [
+     "/christmas-events/north-las-vegas-nv",
+     "North Las Vegas",
+     7
+    ],
+    [
+     "/christmas-events/mesquite-nv",
+     "Mesquite",
+     3
+    ],
+    [
+     "/christmas-events/pahrump-nv",
+     "Pahrump",
+     3
     ]
    ],
    "museum_guide": "/museums/train-museums-nevada",
@@ -91955,9 +97559,9 @@
   "new-jersey": {
    "events": [
     "/christmas-events/new-jersey",
-    99,
-    27,
-    43
+    122,
+    33,
+    54
    ],
    "cities": [
     [
@@ -92121,9 +97725,9 @@
   "new-york": {
    "events": [
     "/christmas-events/new-york",
-    232,
-    83,
-    48
+    247,
+    85,
+    55
    ],
    "cities": [
     [
@@ -92235,9 +97839,9 @@
   "north-carolina": {
    "events": [
     "/christmas-events/north-carolina",
-    237,
-    94,
-    43
+    271,
+    109,
+    55
    ],
    "cities": [
     [
@@ -92286,6 +97890,11 @@
      4
     ],
     [
+     "/christmas-events/salisbury-nc",
+     "Salisbury",
+     4
+    ],
+    [
      "/christmas-events/apex-nc",
      "Apex",
      3
@@ -92294,11 +97903,6 @@
      "/christmas-events/fuquay-varina-nc",
      "Fuquay-Varina",
      3
-    ],
-    [
-     "/christmas-events/chapel-hill-nc",
-     "Chapel Hill",
-     2
     ]
    ],
    "museum_guide": "/museums/train-museums-north-carolina",
@@ -92367,9 +97971,9 @@
   "ohio": {
    "events": [
     "/christmas-events/ohio",
-    170,
-    68,
-    42
+    204,
+    80,
+    62
    ],
    "cities": [
     [
@@ -92398,6 +98002,11 @@
      9
     ],
     [
+     "/christmas-events/kirtland-oh",
+     "Kirtland",
+     5
+    ],
+    [
      "/christmas-events/canton-oh",
      "Canton",
      4
@@ -92413,6 +98022,11 @@
      4
     ],
     [
+     "/christmas-events/medina-oh",
+     "Medina",
+     4
+    ],
+    [
      "/christmas-events/centerville-oh",
      "Centerville",
      3
@@ -92420,16 +98034,6 @@
     [
      "/christmas-events/beavercreek-oh",
      "Beavercreek",
-     2
-    ],
-    [
-     "/christmas-events/bellevue-oh",
-     "Bellevue",
-     2
-    ],
-    [
-     "/christmas-events/fairfield-oh",
-     "Fairfield",
      2
     ]
    ],
@@ -92559,9 +98163,9 @@
   "oregon": {
    "events": [
     "/christmas-events/oregon",
-    96,
-    27,
-    20
+    135,
+    43,
+    32
    ],
    "cities": [
     [
@@ -92570,9 +98174,29 @@
      23
     ],
     [
+     "/christmas-events/beaverton-or",
+     "Beaverton",
+     7
+    ],
+    [
      "/christmas-events/albany-or",
      "Albany",
      6
+    ],
+    [
+     "/christmas-events/tigard-or",
+     "Tigard",
+     6
+    ],
+    [
+     "/christmas-events/gresham-or",
+     "Gresham",
+     4
+    ],
+    [
+     "/christmas-events/hillsboro-or",
+     "Hillsboro",
+     4
     ],
     [
      "/christmas-events/corvallis-or",
@@ -92585,44 +98209,24 @@
      3
     ],
     [
+     "/christmas-events/forest-grove-or",
+     "Forest Grove",
+     3
+    ],
+    [
+     "/christmas-events/newberg-or",
+     "Newberg",
+     3
+    ],
+    [
+     "/christmas-events/sandy-or",
+     "Sandy",
+     3
+    ],
+    [
      "/christmas-events/wilsonville-or",
      "Wilsonville",
      2
-    ],
-    [
-     "/christmas-events/philomath-or",
-     "Philomath",
-     2
-    ],
-    [
-     "/christmas-events/milwaukie-or",
-     "Milwaukie",
-     1
-    ],
-    [
-     "/christmas-events/eugene-or",
-     "Eugene",
-     15
-    ],
-    [
-     "/christmas-events/salem-or",
-     "Salem",
-     11
-    ],
-    [
-     "/christmas-events/springfield-or",
-     "Springfield",
-     7
-    ],
-    [
-     "/christmas-events/keizer-or",
-     "Keizer",
-     5
-    ],
-    [
-     "/christmas-events/cottage-grove-or",
-     "Cottage Grove",
-     4
     ]
    ],
    "museum_guide": "/museums/train-museums-oregon",
@@ -92653,9 +98257,9 @@
   "pennsylvania": {
    "events": [
     "/christmas-events/pennsylvania",
-    167,
-    32,
-    35
+    207,
+    41,
+    52
    ],
    "cities": [
     [
@@ -92704,18 +98308,18 @@
      4
     ],
     [
+     "/christmas-events/chadds-ford-pa",
+     "Chadds Ford",
+     4
+    ],
+    [
+     "/christmas-events/doylestown-pa",
+     "Doylestown",
+     4
+    ],
+    [
      "/christmas-events/bridgeville-pa",
      "Bridgeville",
-     3
-    ],
-    [
-     "/christmas-events/lansdale-pa",
-     "Lansdale",
-     3
-    ],
-    [
-     "/christmas-events/washington-pa",
-     "Washington",
      3
     ]
    ],
@@ -92724,10 +98328,6 @@
     [
      "/museums/strasburg-rail-road-pennsylvania",
      "Strasburg Rail Road"
-    ],
-    [
-     "/museums/new-hope-railroad-pennsylvania",
-     "New Hope Railroad"
     ],
     [
      "/museums/west-chester-railroad-pennsylvania",
@@ -92760,6 +98360,10 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
+    ],
+    [
+     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
+     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -92810,9 +98414,9 @@
   "south-carolina": {
    "events": [
     "/christmas-events/south-carolina",
-    97,
-    41,
-    26
+    101,
+    43,
+    28
    ],
    "cities": [
     [
@@ -93022,9 +98626,9 @@
   "texas": {
    "events": [
     "/christmas-events/texas",
-    618,
-    210,
-    102
+    680,
+    244,
+    123
    ],
    "cities": [
     [
@@ -93083,9 +98687,9 @@
      7
     ],
     [
-     "/christmas-events/deer-park-tx",
-     "Deer Park",
-     6
+     "/christmas-events/irving-tx",
+     "Irving",
+     7
     ]
    ],
    "museum_guide": "/museums/train-museums-texas",
@@ -93309,9 +98913,9 @@
   "washington": {
    "events": [
     "/christmas-events/washington",
-    181,
-    64,
-    29
+    240,
+    89,
+    51
    ],
    "cities": [
     [
@@ -93345,6 +98949,11 @@
      6
     ],
     [
+     "/christmas-events/kirkland-wa",
+     "Kirkland",
+     6
+    ],
+    [
      "/christmas-events/kent-wa",
      "Kent",
      5
@@ -93355,24 +98964,19 @@
      5
     ],
     [
+     "/christmas-events/covington-wa",
+     "Covington",
+     4
+    ],
+    [
+     "/christmas-events/renton-wa",
+     "Renton",
+     4
+    ],
+    [
      "/christmas-events/issaquah-wa",
      "Issaquah",
      3
-    ],
-    [
-     "/christmas-events/monroe-wa",
-     "Monroe",
-     3
-    ],
-    [
-     "/christmas-events/maple-valley-wa",
-     "Maple Valley",
-     1
-    ],
-    [
-     "/christmas-events/tacoma-wa",
-     "Tacoma",
-     18
     ]
    ],
    "museum_guide": "/museums/train-museums-washington",
@@ -93445,9 +99049,9 @@
   "wisconsin": {
    "events": [
     "/christmas-events/wisconsin",
-    128,
-    39,
-    27
+    155,
+    50,
+    39
    ],
    "cities": [
     [
@@ -93456,8 +99060,23 @@
      14
     ],
     [
+     "/christmas-events/baraboo-wi",
+     "Baraboo",
+     7
+    ],
+    [
+     "/christmas-events/whitewater-wi",
+     "Whitewater",
+     4
+    ],
+    [
      "/christmas-events/de-pere-wi",
      "De Pere",
+     3
+    ],
+    [
+     "/christmas-events/lake-geneva-wi",
+     "Lake Geneva",
      3
     ],
     [
@@ -93486,29 +99105,14 @@
      2
     ],
     [
+     "/christmas-events/east-troy-wi",
+     "East Troy",
+     2
+    ],
+    [
      "/christmas-events/howard-wi",
      "Howard",
      1
-    ],
-    [
-     "/christmas-events/milwaukee-wi",
-     "Milwaukee",
-     26
-    ],
-    [
-     "/christmas-events/madison-wi",
-     "Madison",
-     19
-    ],
-    [
-     "/christmas-events/eau-claire-wi",
-     "Eau Claire",
-     14
-    ],
-    [
-     "/christmas-events/janesville-wi",
-     "Janesville",
-     5
     ]
    ],
    "museum_guide": "/museums/train-museums-wisconsin",
@@ -93546,11 +99150,6 @@
      14
     ],
     [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
-    ],
-    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -93559,12 +99158,17 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
+    ],
+    [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+     "/museums/historic-rawlins-union-pacific-depot-wyoming",
      "Union Pacific Railroad"
     ]
    ],
@@ -93574,18 +99178,26 @@
  "city_pages": [
   "aberdeen-sd",
   "abilene-tx",
+  "abington-pa",
+  "acton-ma",
   "adamstown-pa",
   "addison-il",
+  "addison-tx",
   "ahmedabad-in",
+  "aiea-hi",
   "aiken-sc",
   "akron-oh",
   "alabaster-al",
   "alameda-ca",
+  "albany-ca",
   "albany-ny",
   "albany-or",
+  "albertville-al",
   "albuquerque-nm",
   "alexandria-la",
   "alexandria-va",
+  "algonquin-il",
+  "aliso-viejo-ca",
   "allen-tx",
   "allendale-mi",
   "allentown-pa",
@@ -93595,6 +99207,7 @@
   "alton-il",
   "altoona-ia",
   "altoona-pa",
+  "alvin-tx",
   "amana-ia",
   "amarillo-tx",
   "american-canyon-ca",
@@ -93612,28 +99225,37 @@
   "anna-tx",
   "annapolis-md",
   "anoka-mn",
+  "antioch-ca",
   "apache-junction-az",
   "apex-nc",
+  "apopka-fl",
   "apple-valley-mn",
   "appleton-wi",
   "appomattox-va",
   "arcadia-ca",
+  "archdale-nc",
   "ardmore-ok",
   "arlington-heights-il",
+  "arlington-ma",
   "arlington-tn",
   "arlington-tx",
   "arlington-va",
+  "arlington-wa",
   "arvada-co",
+  "asbury-park-nj",
   "ashburn-va",
   "asheboro-nc",
   "asheville-nc",
   "ashland-va",
   "atascadero-ca",
+  "atascocita-tx",
   "athens-ga",
   "atlanta-ga",
   "atlantic-city-nj",
+  "attleboro-ma",
   "auburn-al",
   "auburn-ca",
+  "auburn-hills-mi",
   "auburn-ma",
   "auburn-ny",
   "auburn-wa",
@@ -93643,27 +99265,36 @@
   "aurora-il",
   "austin-mn",
   "austin-tx",
+  "aventura-fl",
   "avon-in",
+  "avon-lake-oh",
+  "avon-oh",
   "avondale-az",
   "bakersfield-ca",
   "baldwin-park-ca",
   "ballwin-mo",
   "baltimore-md",
   "bangor-me",
+  "baraboo-wi",
   "bardstown-ky",
   "barnegat-nj",
   "barnstable-ma",
   "bartlesville-ok",
   "bartlett-il",
   "bartlett-tn",
+  "bartow-fl",
   "batavia-il",
   "baton-rouge-la",
   "battle-creek-mi",
+  "battle-ground-wa",
+  "bay-shore-ny",
   "baytown-tx",
   "beaumont-ca",
   "beaumont-tx",
   "beaver-dam-wi",
+  "beaver-pa",
   "beavercreek-oh",
+  "beaverton-or",
   "bedford-nh",
   "bedford-tx",
   "bedford-va",
@@ -93677,6 +99308,9 @@
   "bellevue-oh",
   "bellevue-wa",
   "bellingham-wa",
+  "belmont-ca",
+  "belmont-ma",
+  "belmont-nc",
   "beloit-wi",
   "bend-or",
   "bengaluru-in",
@@ -93686,16 +99320,22 @@
   "benton-ar",
   "bentonville-ar",
   "bergenfield-nj",
+  "berkeley-ca",
   "bernalillo-nm",
+  "berwyn-il",
+  "bethel-park-pa",
   "bethesda-md",
   "bethlehem-pa",
   "bettendorf-ia",
   "beverly-hills-ca",
+  "beverly-ma",
   "big-bear-lake-ca",
   "big-lake-mn",
+  "billerica-ma",
   "billings-mt",
   "binghamton-ny",
   "birmingham-al",
+  "birmingham-mi",
   "bisbee-az",
   "bismarck-nd",
   "blacksburg-va",
@@ -93713,12 +99353,15 @@
   "bogart-ga",
   "bohemia-ny",
   "boise-id",
+  "bolingbrook-il",
   "bonita-springs-fl",
   "bonner-springs-ks",
   "bonney-lake-wa",
   "boothbay-me",
   "bossier-city-la",
   "boston-ma",
+  "bothell-wa",
+  "boulder-city-nv",
   "boulder-co",
   "bowdon-ga",
   "bowie-md",
@@ -93726,8 +99369,11 @@
   "boynton-beach-fl",
   "bozeman-mt",
   "bradenton-fl",
+  "braintree-ma",
+  "brandon-fl",
   "branson-mo",
   "brea-ca",
+  "brentwood-ca",
   "brentwood-tn",
   "brewerton-ny",
   "brick-nj",
@@ -93742,9 +99388,12 @@
   "brogue-pa",
   "broken-arrow-ok",
   "bronx-ny",
+  "brook-park-oh",
+  "brookfield-il",
   "brookfield-wi",
   "brookhaven-ga",
   "brookings-sd",
+  "brookline-ma",
   "brooklyn-ny",
   "brooklyn-park-md",
   "brooklyn-park-mn",
@@ -93753,21 +99402,33 @@
   "brownsburg-in",
   "brownstown-mi",
   "brownsville-tx",
+  "brunswick-oh",
   "bryan-tx",
   "bryant-ar",
   "buckeye-az",
+  "buda-tx",
   "buena-park-ca",
+  "buffalo-grove-il",
   "buffalo-ny",
   "bunbury-wa",
+  "burien-wa",
   "burleson-tx",
+  "burlingame-ca",
+  "burlington-ma",
   "burlington-nc",
   "burlington-vt",
   "burnsville-mn",
+  "burton-oh",
+  "butler-pa",
   "butte-mt",
   "byron-mi",
   "caldwell-id",
   "calistoga-ca",
+  "calumet-city-il",
   "camarillo-ca",
+  "camas-wa",
+  "cambridge-ma",
+  "camden-nj",
   "cameron-tx",
   "camp-hill-pa",
   "campbell-ca",
@@ -93779,11 +99440,14 @@
   "cape-coral-fl",
   "cape-girardeau-mo",
   "carbondale-il",
+  "carlsbad-ca",
   "carlsbad-nm",
   "carmel-by-the-sea-ca",
   "carmel-in",
   "carmichael-ca",
+  "carnegie-pa",
   "carol-stream-il",
+  "carpentersville-il",
   "carrboro-nc",
   "carrollton-tx",
   "carson-ca",
@@ -93802,11 +99466,15 @@
   "cedar-hill-tx",
   "cedar-park-tx",
   "cedar-rapids-ia",
+  "celebration-fl",
   "celina-tx",
   "centennial-co",
   "centerville-oh",
   "centerville-ut",
   "centreville-va",
+  "chadds-ford-pa",
+  "chagrin-falls-oh",
+  "chalmette-la",
   "chamblee-ga",
   "champaign-il",
   "champlin-mn",
@@ -93822,9 +99490,12 @@
   "chaska-mn",
   "chattanooga-tn",
   "cheektowaga-ny",
+  "chelmsford-ma",
+  "chelsea-ma",
   "chennai-in",
   "cherry-hill-nj",
   "chesapeake-va",
+  "chesterfield-mi",
   "chestertown-md",
   "cheyenne-wy",
   "chicago-il",
@@ -93834,6 +99505,7 @@
   "christiansburg-va",
   "chula-vista-ca",
   "cibolo-tx",
+  "cicero-il",
   "cincinnati-oh",
   "citrus-heights-ca",
   "claremont-ca",
@@ -93845,15 +99517,18 @@
   "cleburne-tx",
   "clemmons-nc",
   "clermont-fl",
+  "cleveland-heights-oh",
   "cleveland-oh",
   "clifton-nj",
   "climax-springs-mo",
+  "clinton-township-mi",
   "clovis-ca",
   "cocoa-fl",
   "coeur-d-alene-id",
   "college-park-md",
   "college-station-tx",
   "collierville-tn",
+  "collingswood-nj",
   "colorado-springs-co",
   "colton-ca",
   "columbia-md",
@@ -93865,7 +99540,10 @@
   "columbus-oh",
   "commerce-city-co",
   "commerce-ga",
+  "commerce-township-mi",
   "concord-ca",
+  "concord-ma",
+  "concord-nc",
   "concord-nh",
   "conroe-tx",
   "converse-tx",
@@ -93874,21 +99552,29 @@
   "conyers-ga",
   "cookeville-tn",
   "coon-rapids-mn",
+  "cooper-city-fl",
   "coos-bay-or",
   "coppell-tx",
   "copperas-cove-tx",
+  "coral-gables-fl",
   "coral-springs-fl",
   "cornelius-nc",
   "corona-ca",
+  "coronado-ca",
   "corpus-christi-tx",
   "corrales-nm",
   "corunna-mi",
   "corvallis-or",
+  "corydon-in",
+  "costa-mesa-ca",
   "cottage-grove-mn",
   "cottage-grove-or",
   "council-bluffs-ia",
   "covina-ca",
+  "covington-la",
+  "covington-wa",
   "cramerton-nc",
+  "cranberry-township-pa",
   "crestwood-ky",
   "croton-falls-ny",
   "crown-point-in",
@@ -93898,31 +99584,48 @@
   "cumberland-md",
   "cumming-ga",
   "cupertino-ca",
+  "cutler-bay-fl",
+  "cuyahoga-falls-oh",
+  "cypress-ca",
+  "cypress-tx",
   "dale-city-va",
   "dallas-or",
   "dallas-tx",
+  "daly-city-ca",
   "dana-point-ca",
   "danbury-ct",
+  "dania-beach-fl",
   "dansville-ny",
+  "danvers-ma",
   "danville-ca",
   "danville-in",
   "danville-ky",
   "danville-va",
+  "daphne-al",
   "darien-ct",
+  "darien-il",
+  "davenport-fl",
   "davenport-ia",
+  "davidson-nc",
+  "davie-fl",
   "davis-ca",
   "dayton-oh",
   "daytona-beach-fl",
   "de-pere-wi",
+  "dearborn-heights-mi",
   "dearborn-mi",
   "debary-fl",
   "decatur-al",
   "decatur-ga",
   "decatur-il",
+  "dedham-ma",
   "deer-park-tx",
   "deerfield-beach-fl",
+  "deerfield-il",
   "deerwood-mn",
+  "deforest-wi",
   "dekalb-il",
+  "del-mar-ca",
   "delafield-wi",
   "deland-fl",
   "delano-ca",
@@ -93934,13 +99637,21 @@
   "denver-co",
   "derby-ks",
   "des-moines-ia",
+  "des-moines-wa",
+  "des-plaines-il",
   "desoto-tx",
   "detroit-mi",
+  "dickinson-tx",
   "dinuba-ca",
+  "doral-fl",
+  "dormont-pa",
   "dothan-al",
   "douglas-az",
   "dover-de",
   "downers-grove-il",
+  "downingtown-pa",
+  "doylestown-pa",
+  "dracut-ma",
   "draper-ut",
   "dublin-ca",
   "dublin-ga",
@@ -93952,15 +99663,22 @@
   "dunedin-fl",
   "dunwoody-ga",
   "durham-nc",
+  "duxbury-ma",
   "eagan-mn",
   "eagle-river-ak",
   "easley-sc",
   "east-haven-ct",
+  "east-palo-alto-ca",
   "east-peoria-il",
+  "east-troy-wi",
+  "easton-ma",
   "easton-pa",
+  "eastpointe-mi",
   "eatonton-ga",
   "eau-claire-wi",
+  "eden-nc",
   "eden-prairie-mn",
+  "edgerton-wi",
   "edgewater-fl",
   "edgewood-nm",
   "edina-mn",
@@ -93969,12 +99687,15 @@
   "edmond-ok",
   "edmonds-wa",
   "edwardsville-il",
+  "el-cajon-ca",
   "el-dorado-hills-ca",
   "el-paso-tx",
   "el-reno-ok",
   "elgin-il",
+  "elizabeth-nj",
   "elizabethtown-ky",
   "elk-grove-ca",
+  "elk-grove-village-il",
   "elk-river-mn",
   "elkhart-in",
   "ellenton-fl",
@@ -93983,23 +99704,31 @@
   "elmhurst-il",
   "elmira-ny",
   "elmont-ny",
+  "elyria-oh",
   "emporia-ks",
+  "encinitas-ca",
   "endicott-ny",
   "englewood-co",
   "englewood-fl",
   "enid-ok",
+  "ennis-tx",
   "enola-pa",
   "enterprise-al",
   "erie-co",
   "erie-pa",
   "escondido-ca",
   "estes-park-co",
+  "euclid-oh",
   "eugene-or",
   "eureka-ca",
+  "eustis-fl",
   "evanston-il",
   "evansville-in",
+  "everett-ma",
   "everett-wa",
   "evergreen-co",
+  "evergreen-park-il",
+  "ewa-beach-hi",
   "excelsior-springs-mo",
   "exeter-ca",
   "fair-oaks-ca",
@@ -94010,20 +99739,26 @@
   "fairfield-ct",
   "fairfield-oh",
   "fairview-tn",
+  "fallbrook-ca",
   "fargo-nd",
   "faribault-mn",
+  "farmers-branch-tx",
+  "farmington-hills-mi",
   "farmington-mi",
   "farmington-mn",
   "farmington-nm",
   "farragut-tn",
   "fayetteville-ar",
   "fayetteville-nc",
+  "federal-way-wa",
   "fenton-mi",
+  "fernandina-beach-fl",
   "findlay-oh",
   "firestone-co",
   "fishers-in",
   "fitchburg-wi",
   "flagstaff-az",
+  "fleming-island-fl",
   "flint-mi",
   "florence-or",
   "florence-sc",
@@ -94033,11 +99768,13 @@
   "folly-beach-sc",
   "folsom-ca",
   "fontana-ca",
+  "forest-grove-or",
   "forest-va",
   "forney-tx",
   "forsyth-ga",
   "fort-collins-co",
   "fort-lauderdale-fl",
+  "fort-mill-sc",
   "fort-myers-fl",
   "fort-pierce-fl",
   "fort-smith-ar",
@@ -94047,24 +99784,33 @@
   "foster-city-ca",
   "fountain-co",
   "fountain-hills-az",
+  "fountain-valley-ca",
   "fowler-ca",
+  "foxborough-ma",
   "framingham-ma",
   "frankford-de",
+  "frankfort-il",
   "frankfort-ky",
   "franklin-ga",
   "franklin-in",
+  "franklin-ma",
   "franklin-tn",
   "franklin-va",
   "frederick-co",
   "frederick-md",
   "fredericksburg-va",
+  "freehold-nj",
   "freeport-il",
   "freeport-ny",
+  "fremont-ca",
   "fremont-ne",
   "fresno-ca",
+  "friendswood-tx",
   "frisco-tx",
   "front-royal-va",
   "fruitland-park-fl",
+  "fullerton-ca",
+  "fulshear-tx",
   "fuquay-varina-nc",
   "gadsden-al",
   "gahanna-oh",
@@ -94075,6 +99821,7 @@
   "galt-ca",
   "galveston-tx",
   "garden-city-mi",
+  "garden-city-ny",
   "gardena-ca",
   "gardner-ma",
   "garfield-heights-oh",
@@ -94091,8 +99838,10 @@
   "gilroy-ca",
   "girdwood-ak",
   "gladstone-mo",
+  "glassboro-nj",
   "glastonbury-ct",
   "glen-burnie-md",
+  "glen-cove-ny",
   "glen-ellyn-il",
   "glen-ridge-nj",
   "glendale-az",
@@ -94100,6 +99849,7 @@
   "glendale-heights-il",
   "glenview-il",
   "gloucester-ma",
+  "gloucester-township-nj",
   "goa-in",
   "gold-hill-or",
   "golden-co",
@@ -94118,6 +99868,7 @@
   "granville-oh",
   "grapevine-tx",
   "grass-valley-ca",
+  "grayslake-il",
   "great-falls-mt",
   "greater-upper-marlboro-md",
   "greeley-co",
@@ -94130,30 +99881,44 @@
   "greenfield-wi",
   "greensboro-nc",
   "greensburg-in",
+  "greensburg-pa",
   "greenville-sc",
+  "greenwich-ct",
   "greenwich-nj",
   "greenwood-de",
   "greenwood-in",
+  "gresham-or",
+  "gretna-la",
   "grosse-pointe-farms-mi",
   "grosse-pointe-mi",
   "grove-city-oh",
+  "groveland-fl",
+  "gulfport-fl",
   "gulfport-ms",
   "gurnee-il",
   "hagerstown-md",
   "haines-city-fl",
+  "haleiwa-hi",
+  "hallandale-beach-fl",
   "haltom-city-tx",
   "hamilton-oh",
+  "hammond-la",
   "hammond-wi",
   "hampton-ga",
+  "hampton-pa",
   "hampton-va",
   "hanahan-sc",
   "hanford-ca",
   "hannibal-mo",
   "hanover-pa",
+  "hanover-park-il",
+  "happy-valley-or",
   "harker-heights-tx",
   "harlingen-tx",
   "harrington-de",
+  "harrisburg-nc",
   "harrisburg-pa",
+  "harrison-township-mi",
   "harrisonburg-va",
   "hartford-ct",
   "hartland-mi",
@@ -94164,7 +99929,9 @@
   "haughton-la",
   "havelock-nc",
   "haverhill-ma",
+  "havertown-pa",
   "havre-de-grace-md",
+  "hawaii-kai-hi",
   "hawkinsville-ga",
   "hawthorne-nj",
   "hays-ks",
@@ -94173,38 +99940,51 @@
   "helena-mt",
   "helotes-tx",
   "hemet-ca",
+  "hempstead-ny",
   "henderson-ky",
   "henderson-nv",
   "hendersonville-tn",
   "henrietta-ny",
+  "hercules-ca",
   "hermosa-beach-ca",
   "hernando-ms",
   "herndon-va",
   "herriman-ut",
   "hesperia-ca",
+  "hesston-ks",
   "hewitt-tx",
   "hewlett-ny",
   "hialeah-fl",
+  "hialeah-gardens-fl",
   "hickory-nc",
   "high-point-nc",
+  "highland-park-il",
   "highland-village-tx",
   "highlands-ranch-co",
   "hilliard-oh",
+  "hillsboro-or",
   "hillsborough-nc",
+  "hilo-hi",
   "hilton-head-island-sc",
   "hingham-ma",
+  "hinsdale-il",
   "hiram-ga",
+  "hoboken-nj",
+  "hoffman-estates-il",
   "holland-mi",
   "hollister-ca",
   "holly-mi",
   "holly-springs-nc",
+  "hollywood-fl",
   "holmes-beach-fl",
   "homestead-fl",
   "homewood-al",
+  "homewood-il",
   "honolulu-hi",
   "hooksett-nh",
   "hope-mills-nc",
   "hopkinsville-ky",
+  "hopkinton-ma",
   "horn-lake-ms",
   "hot-springs-ar",
   "houma-la",
@@ -94214,7 +99994,10 @@
   "hudson-nh",
   "hudson-oh",
   "hudson-wi",
+  "hull-ma",
+  "huntersville-nc",
   "huntington-beach-ca",
+  "huntington-ny",
   "huntington-wv",
   "huntley-il",
   "huntsville-al",
@@ -94224,6 +100007,7 @@
   "hyattsville-md",
   "hyderabad-in",
   "idaho-falls-id",
+  "imperial-beach-ca",
   "independence-mo",
   "indian-trail-nc",
   "indianapolis-in",
@@ -94231,12 +100015,15 @@
   "inver-grove-heights-mn",
   "inverness-fl",
   "iowa-city-ia",
+  "ipswich-ma",
   "irvine-ca",
+  "irving-tx",
   "isle-of-palms-sc",
   "issaquah-wa",
   "ithaca-ny",
   "jackson-ms",
   "jackson-nh",
+  "jacksonville-beach-fl",
   "jacksonville-fl",
   "jacksonville-nc",
   "jamestown-ny",
@@ -94252,28 +100039,38 @@
   "joliet-il",
   "jonesboro-ar",
   "joplin-mo",
+  "julian-ca",
   "juneau-ak",
   "jupiter-fl",
   "jurupa-valley-ca",
+  "kailua-hi",
   "kalamazoo-mi",
   "kalispell-mt",
+  "kaneohe-hi",
   "kankakee-il",
   "kannapolis-nc",
   "kanpur-in",
   "kansas-city-ks",
   "kansas-city-mo",
+  "kapolei-hi",
+  "katy-tx",
+  "kauai-hi",
   "kearney-ne",
   "keizer-or",
   "keller-tx",
   "kenai-ak",
+  "kendall-fl",
+  "kenmore-wa",
   "kenner-la",
   "kennesaw-ga",
   "kennett-square-pa",
   "kennewick-wa",
   "kenosha-wi",
+  "kent-oh",
   "kent-wa",
   "kernersville-nc",
   "kettering-oh",
+  "key-biscayne-fl",
   "keystone-heights-fl",
   "kiawah-island-sc",
   "killeen-tx",
@@ -94282,6 +100079,8 @@
   "kingsburg-ca",
   "kingsport-tn",
   "kingsville-tx",
+  "kirkland-wa",
+  "kirtland-oh",
   "kissimmee-fl",
   "kittery-me",
   "knightdale-nc",
@@ -94295,6 +100094,7 @@
   "la-crosse-wi",
   "la-grange-il",
   "la-grange-ky",
+  "la-habra-ca",
   "la-mesa-ca",
   "la-mirada-ca",
   "la-porte-tx",
@@ -94305,6 +100105,7 @@
   "lacey-wa",
   "ladera-ranch-ca",
   "lady-lake-fl",
+  "lafayette-ca",
   "lafayette-co",
   "lafayette-in",
   "lafayette-la",
@@ -94314,15 +100115,25 @@
   "lake-charles-la",
   "lake-elsinore-ca",
   "lake-forest-ca",
+  "lake-forest-il",
+  "lake-geneva-wi",
   "lake-havasu-city-az",
+  "lake-in-the-hills-il",
+  "lake-jackson-tx",
   "lake-mary-fl",
+  "lake-orion-mi",
+  "lake-oswego-or",
+  "lake-stevens-wa",
   "lake-wales-fl",
+  "lake-wylie-sc",
   "lake-zurich-il",
   "lakeland-fl",
+  "lakeside-ca",
   "lakeville-mn",
   "lakeway-tx",
   "lakewood-ca",
   "lakewood-co",
+  "lakewood-oh",
   "lakewood-wa",
   "lampasas-tx",
   "lancaster-ca",
@@ -94331,8 +100142,11 @@
   "lancaster-tx",
   "lansdale-pa",
   "lansing-mi",
+  "laplace-la",
   "laramie-wy",
   "laredo-tx",
+  "largo-fl",
+  "larkspur-ca",
   "las-cruces-nm",
   "las-vegas-nv",
   "lathrop-ca",
@@ -94345,6 +100159,7 @@
   "lawrenceville-ga",
   "lawton-ok",
   "league-city-tx",
+  "leander-tx",
   "leavenworth-ks",
   "leavenworth-wa",
   "leawood-ks",
@@ -94354,19 +100169,29 @@
   "lebanon-tn",
   "lee-nh",
   "lees-summit-mo",
+  "leesburg-fl",
   "leesburg-va",
   "leland-nc",
+  "lemon-grove-ca",
   "lemont-il",
   "lenexa-ks",
   "lenoir-nc",
+  "levittown-ny",
+  "levittown-pa",
+  "lewisville-tx",
   "lexington-ky",
   "lexington-ma",
   "lexington-sc",
   "liberty-mo",
+  "libertyville-il",
   "lilburn-ga",
   "lincoln-ca",
   "lincoln-ne",
+  "lincoln-park-mi",
+  "lincolnton-nc",
+  "lindenhurst-ny",
   "lino-lakes-mn",
+  "lisle-il",
   "litchfield-park-az",
   "little-elm-tx",
   "little-rock-ar",
@@ -94378,6 +100203,7 @@
   "lockport-ny",
   "lodi-ca",
   "logan-ut",
+  "lombard-il",
   "lomita-ca",
   "lone-tree-co",
   "long-beach-ca",
@@ -94386,6 +100212,7 @@
   "longmont-co",
   "longview-tx",
   "longview-wa",
+  "longwood-fl",
   "lorain-oh",
   "los-alamos-nm",
   "los-altos-ca",
@@ -94402,22 +100229,30 @@
   "lufkin-tx",
   "lynchburg-va",
   "lyndhurst-nj",
+  "lynn-ma",
+  "lynnfield-ma",
   "lynnwood-wa",
+  "macomb-township-mi",
   "macon-ga",
   "madera-ca",
   "madison-ms",
   "madison-wi",
+  "madisonville-la",
   "magnolia-tx",
   "mahwah-nj",
   "maitland-fl",
+  "malden-ma",
   "malvern-pa",
   "manassas-va",
   "manchester-nh",
+  "mandeville-la",
   "mandurah-wa",
   "manhattan-ks",
   "manitou-springs-co",
   "manitowoc-wi",
   "manlius-ny",
+  "manor-tx",
+  "mansfield-ma",
   "mansfield-oh",
   "mansfield-tx",
   "manteca-ca",
@@ -94430,28 +100265,39 @@
   "marietta-oh",
   "marion-ar",
   "marshall-tx",
+  "marshfield-ma",
+  "martinez-ca",
   "martinsburg-wv",
   "martinsville-in",
   "maryland-heights-mo",
   "marysville-wa",
   "maryville-tn",
+  "massapequa-ny",
+  "matthews-nc",
   "mauldin-sc",
   "maumelle-ar",
+  "mayfield-heights-oh",
   "maywood-nj",
   "mcallen-tx",
   "mcdonough-ga",
   "mchenry-il",
   "mckinney-tx",
   "mclean-va",
+  "mcminnville-or",
+  "mcpherson-ks",
   "meadville-pa",
   "mebane-nc",
   "mechanicsburg-pa",
+  "medford-ma",
   "medford-or",
+  "media-pa",
+  "medina-oh",
   "melbourne-fl",
   "melissa-tx",
   "melrose-ma",
   "melrose-park-il",
   "memphis-tn",
+  "menlo-park-ca",
   "menomonee-falls-wi",
   "mentor-oh",
   "merced-ca",
@@ -94461,12 +100307,21 @@
   "meridian-ms",
   "merrick-ny",
   "mesa-az",
+  "mesquite-nv",
   "mesquite-tx",
   "metairie-la",
+  "methuen-ma",
+  "miami-beach-fl",
   "miami-fl",
+  "miami-gardens-fl",
+  "miami-lakes-fl",
+  "miami-springs-fl",
   "middle-river-md",
+  "middleburg-fl",
+  "middleburg-heights-oh",
   "middleburg-va",
   "middleton-wi",
+  "middletown-de",
   "middletown-nj",
   "middletown-ny",
   "middletown-oh",
@@ -94475,12 +100330,20 @@
   "midlothian-tx",
   "midwest-city-ok",
   "milan-oh",
+  "milford-ma",
+  "milford-mi",
+  "mililani-hi",
+  "mill-creek-wa",
+  "mill-valley-ca",
+  "millbrae-ca",
   "millbrook-al",
   "millbury-ma",
   "milledgeville-ga",
   "milliken-co",
   "milpitas-ca",
   "milton-ga",
+  "milton-ma",
+  "milton-wi",
   "milwaukee-wi",
   "milwaukie-or",
   "minden-la",
@@ -94489,17 +100352,21 @@
   "minnetonka-mn",
   "minot-nd",
   "mint-hill-nc",
+  "miramar-fl",
   "mishawaka-in",
   "mission-viejo-ca",
   "missoula-mt",
+  "missouri-city-tx",
   "mitchell-sd",
   "mobile-al",
   "modesto-ca",
+  "mokena-il",
   "moline-il",
   "moncks-corner-sc",
   "monkton-md",
   "monroe-la",
   "monroe-mi",
+  "monroe-nc",
   "monroe-nj",
   "monroe-wa",
   "monroeville-pa",
@@ -94510,20 +100377,29 @@
   "montgomery-tx",
   "montpelier-vt",
   "monument-co",
+  "mooresville-nc",
   "moorpark-ca",
   "moraga-ca",
   "moreno-valley-ca",
+  "morgan-city-la",
   "morgan-hill-ca",
   "morristown-nj",
   "morrisville-nc",
   "morrisville-ny",
+  "morton-grove-il",
   "mount-airy-md",
+  "mount-airy-nc",
+  "mount-dora-fl",
+  "mount-holly-nc",
+  "mount-horeb-wi",
   "mount-juliet-tn",
   "mount-laurel-nj",
   "mount-lebanon-pa",
   "mount-pleasant-sc",
   "mount-prospect-il",
   "mountain-view-ca",
+  "mountlake-terrace-wa",
+  "mukilteo-wa",
   "mumbai-in",
   "muncie-in",
   "mundelein-il",
@@ -94544,6 +100420,7 @@
   "natchez-ms",
   "natchitoches-la",
   "natick-ma",
+  "national-city-ca",
   "navarre-fl",
   "navidad-con-ninos-alderetes-ar",
   "navidad-con-ninos-almirante-brown-ar",
@@ -94683,6 +100560,7 @@
   "navidad-con-ninos-yerba-buena-ar",
   "navidad-con-ninos-zarate-ar",
   "nebraska-city-ne",
+  "needham-ma",
   "neenah-wi",
   "neosho-mo",
   "new-albany-in",
@@ -94691,8 +100569,11 @@
   "new-berlin-wi",
   "new-braunfels-tx",
   "new-brighton-mn",
+  "new-brunswick-nj",
+  "new-castle-pa",
   "new-cumberland-pa",
   "new-delhi-in",
+  "new-glarus-wi",
   "new-hartford-ny",
   "new-haven-ct",
   "new-haven-in",
@@ -94700,19 +100581,26 @@
   "new-hope-mn",
   "new-hope-pa",
   "new-iberia-la",
+  "new-lenox-il",
   "new-london-ct",
   "new-orleans-la",
   "new-philadelphia-oh",
+  "new-port-richey-fl",
   "new-rochelle-ny",
   "new-smyrna-beach-fl",
   "new-york-ny",
+  "newark-ca",
+  "newark-de",
   "newark-nj",
+  "newberg-or",
   "newburyport-ma",
   "newnan-ga",
   "newport-beach-ca",
   "newport-news-va",
   "newport-ri",
   "newton-ia",
+  "newton-ks",
+  "newton-ma",
   "newton-nc",
   "newtown-pa",
   "niagara-falls-ny",
@@ -94728,26 +100616,36 @@
   "normal-il",
   "norman-ok",
   "norristown-pa",
+  "north-andover-ma",
+  "north-bend-wa",
   "north-charleston-sc",
   "north-east-md",
   "north-fort-myers-fl",
   "north-highlands-ca",
+  "north-las-vegas-nv",
   "north-little-rock-ar",
+  "north-miami-beach-fl",
+  "north-miami-fl",
   "north-myrtle-beach-sc",
   "north-ogden-ut",
+  "north-olmsted-oh",
   "north-plainfield-nj",
   "north-platte-ne",
   "north-port-fl",
+  "north-royalton-oh",
   "northbrook-il",
   "northfield-mn",
   "northglenn-co",
   "northville-mi",
   "norwalk-ca",
+  "norwalk-ct",
   "norwich-ct",
   "norwood-ma",
   "notre-dame-in",
+  "novato-ca",
   "novi-mi",
   "nutley-nj",
+  "oak-brook-il",
   "oak-creek-wi",
   "oak-forest-il",
   "oak-harbor-wa",
@@ -94763,20 +100661,26 @@
   "ocean-nj",
   "ocean-view-hi",
   "oceanside-ca",
+  "ocoee-fl",
   "oconomowoc-wi",
   "odessa-tx",
   "ofallon-mo",
   "ogden-ut",
   "oklahoma-city-ok",
   "olathe-ks",
+  "oldsmar-fl",
   "olive-branch-ms",
+  "olmsted-falls-oh",
   "olympia-wa",
   "omaha-ne",
   "ontario-ca",
   "opelika-al",
+  "orange-ca",
   "orange-city-fl",
+  "orange-park-fl",
   "orangeburg-ny",
   "orangevale-ca",
+  "oregon-city-or",
   "orem-ut",
   "orland-park-il",
   "orlando-fl",
@@ -94800,7 +100704,10 @@
   "ozark-mo",
   "pacific-grove-ca",
   "paducah-ky",
+  "pahrump-nv",
+  "painesville-oh",
   "palatine-il",
+  "palatka-fl",
   "palm-bay-fl",
   "palm-beach-fl",
   "palm-beach-gardens-fl",
@@ -94809,6 +100716,8 @@
   "palm-harbor-fl",
   "palm-springs-ca",
   "palmdale-ca",
+  "palmer-ak",
+  "palmetto-bay-fl",
   "panama-city-fl",
   "papillion-ne",
   "paradise-ca",
@@ -94818,42 +100727,54 @@
   "park-ridge-il",
   "parker-co",
   "parkville-mo",
+  "parma-oh",
   "pasadena-ca",
   "pasadena-md",
   "pasadena-tx",
   "pasco-wa",
   "paso-robles-ca",
   "pathanamthitta-in",
+  "peabody-ma",
+  "pearl-city-hi",
   "pearland-tx",
   "pekin-il",
+  "pembroke-pines-fl",
   "pensacola-fl",
   "peoria-az",
   "peoria-il",
+  "perkasie-pa",
   "perris-ca",
   "perry-ga",
   "perth-wa",
   "petaluma-ca",
+  "pflugerville-tx",
   "philadelphia-pa",
   "philomath-or",
   "phoenix-az",
   "pickerington-oh",
   "pico-rivera-ca",
   "pierre-sd",
+  "pinecrest-fl",
   "pinellas-park-fl",
   "pinole-ca",
   "piqua-oh",
   "pitman-nj",
   "pittsboro-nc",
+  "pittsburg-ca",
   "pittsburgh-pa",
   "pittsfield-ma",
   "placerville-ca",
+  "plainfield-il",
   "plainfield-in",
   "plano-tx",
+  "plant-city-fl",
+  "plantation-fl",
   "pleasant-grove-ut",
   "pleasant-hill-ca",
   "pleasanton-ca",
   "pleasantville-ny",
   "plumsted-nj",
+  "plymouth-ma",
   "plymouth-mi",
   "plymouth-mn",
   "pocatello-id",
@@ -94861,10 +100782,12 @@
   "pomona-ca",
   "pompano-beach-fl",
   "ponca-city-ok",
+  "ponte-vedra-fl",
   "pontiac-mi",
   "port-arthur-tx",
   "port-charlotte-fl",
   "port-huron-mi",
+  "port-jefferson-ny",
   "port-orange-fl",
   "port-saint-lucie-fl",
   "port-washington-ny",
@@ -94876,6 +100799,7 @@
   "portland-tx",
   "portsmouth-nh",
   "portsmouth-va",
+  "pottstown-pa",
   "pottsville-pa",
   "poway-ca",
   "powell-oh",
@@ -94884,6 +100808,7 @@
   "prattville-al",
   "prescott-az",
   "princeton-nj",
+  "princeton-tx",
   "princeton-wv",
   "prior-lake-mn",
   "prospect-heights-il",
@@ -94896,9 +100821,12 @@
   "queen-creek-az",
   "queens-ny",
   "queensbury-ny",
+  "quincy-ma",
   "racine-wi",
+  "radcliff-ky",
   "rahway-nj",
   "raleigh-nc",
+  "ramona-ca",
   "ramsey-mn",
   "rancho-cordova-ca",
   "rancho-cucamonga-ca",
@@ -94906,6 +100834,7 @@
   "rancho-santa-margarita-ca",
   "randolph-nj",
   "rapid-city-sd",
+  "reading-ma",
   "reading-pa",
   "red-bank-nj",
   "redding-ca",
@@ -94913,10 +100842,13 @@
   "redlands-ca",
   "redmond-or",
   "redmond-wa",
+  "redwood-city-ca",
   "reedley-ca",
   "rehoboth-ma",
   "reno-nv",
+  "renton-wa",
   "reston-va",
+  "revere-ma",
   "reynoldsburg-oh",
   "rialto-ca",
   "richardson-tx",
@@ -94926,7 +100858,9 @@
   "ridgeland-ms",
   "rio-rancho-nm",
   "ripon-ca",
+  "riverhead-ny",
   "riverside-ca",
+  "riverview-fl",
   "roanoke-va",
   "rochester-hills-mi",
   "rochester-mi",
@@ -94939,18 +100873,23 @@
   "rockford-il",
   "rockledge-fl",
   "rocklin-ca",
+  "rockport-ma",
   "rockport-tx",
   "rockville-centre-ny",
   "rockville-md",
+  "rockwall-tx",
   "rocky-mount-nc",
+  "rocky-river-oh",
   "rogers-ar",
   "rogers-mn",
   "rohnert-park-ca",
   "rome-ny",
   "romeoville-il",
+  "romulus-mi",
   "roseland-nj",
   "rosemead-ca",
   "rosemount-mn",
+  "rosenberg-tx",
   "roseville-ca",
   "roseville-mi",
   "roseville-mn",
@@ -94964,6 +100903,7 @@
   "royston-ga",
   "ruston-la",
   "rutland-vt",
+  "sachse-tx",
   "sacramento-ca",
   "safety-harbor-fl",
   "safford-az",
@@ -94977,49 +100917,66 @@
   "saint-matthews-ky",
   "saint-paul-mn",
   "salado-tx",
+  "salem-ma",
   "salem-or",
   "salem-va",
   "salinas-ca",
   "salisbury-md",
+  "salisbury-nc",
   "salt-lake-city-ut",
+  "sammamish-wa",
   "san-angelo-tx",
   "san-antonio-tx",
   "san-bernardino-ca",
   "san-bruno-ca",
+  "san-carlos-ca",
   "san-clemente-ca",
   "san-diego-ca",
   "san-francisco-ca",
   "san-gabriel-ca",
   "san-jose-ca",
+  "san-juan-capistrano-ca",
+  "san-leandro-ca",
   "san-luis-obispo-ca",
   "san-marcos-ca",
   "san-marcos-tx",
+  "san-mateo-ca",
+  "san-pablo-ca",
   "san-rafael-ca",
+  "san-ramon-ca",
   "san-tan-valley-az",
+  "sandy-or",
   "sandy-springs-ga",
   "sanford-fl",
   "sanger-ca",
+  "santa-ana-ca",
   "santa-barbara-ca",
   "santa-clarita-ca",
   "santa-cruz-ca",
   "santa-fe-nm",
   "santa-maria-ca",
   "santa-rosa-ca",
+  "santee-ca",
   "sapulpa-ok",
   "saraland-al",
   "sarasota-fl",
   "saratoga-ca",
   "saratoga-springs-ny",
+  "saugus-ma",
+  "sausalito-ca",
   "savage-mn",
   "savannah-ga",
   "schaumburg-il",
   "schenectady-ny",
   "schertz-tx",
+  "scituate-ma",
   "scottsdale-az",
   "scranton-pa",
   "seaford-de",
+  "seal-beach-ca",
   "searcy-ar",
   "seaside-ca",
+  "seatac-wa",
   "seattle-wa",
   "sebastopol-ca",
   "secaucus-nj",
@@ -95031,13 +100988,19 @@
   "severna-park-md",
   "sevierville-tn",
   "seward-ak",
+  "sewell-nj",
+  "sewickley-pa",
+  "shaker-heights-oh",
   "shakopee-mn",
   "shawnee-ks",
   "shawnee-ok",
   "shawsville-va",
+  "shelby-township-mi",
   "shelbyville-in",
   "shepherdsville-ky",
+  "sherwood-or",
   "shippensburg-pa",
+  "shoreline-wa",
   "shoreview-mn",
   "shorewood-il",
   "shreveport-la",
@@ -95058,17 +101021,25 @@
   "smithtown-ny",
   "smithville-mo",
   "smyrna-tn",
+  "snohomish-wa",
+  "snoqualmie-wa",
+  "solana-beach-ca",
   "somers-ct",
+  "somerville-ma",
   "sonoma-ca",
   "south-barrington-il",
   "south-bend-in",
+  "south-elgin-il",
+  "south-euclid-oh",
   "south-kingstown-ri",
   "south-lyon-mi",
+  "south-miami-fl",
   "south-pasadena-ca",
   "south-riding-va",
   "south-saint-paul-mn",
   "south-san-francisco-ca",
   "southaven-ms",
+  "southfield-mi",
   "southgate-mi",
   "southington-ct",
   "southold-ny",
@@ -95077,8 +101048,11 @@
   "spokane-valley-wa",
   "spokane-wa",
   "spotsylvania-courthouse-va",
+  "spring-green-wi",
   "spring-hill-fl",
   "spring-hill-tn",
+  "spring-tx",
+  "spring-valley-ca",
   "springdale-ar",
   "springfield-il",
   "springfield-ma",
@@ -95086,12 +101060,16 @@
   "springfield-or",
   "springfield-tn",
   "springville-ut",
+  "st-augustine-fl",
   "st-charles-il",
+  "st-clair-shores-mi",
+  "st-cloud-fl",
   "st-helena-ca",
   "st-louis-mo",
   "st-petersburg-fl",
   "stafford-va",
   "stamford-ct",
+  "stanton-ca",
   "staten-island-ny",
   "sterling-heights-mi",
   "sterling-va",
@@ -95101,15 +101079,24 @@
   "stockton-ca",
   "stoneham-ma",
   "stony-point-ny",
+  "stoughton-ma",
+  "stoughton-wi",
   "stow-oh",
   "streamwood-il",
+  "strongsville-oh",
   "stuart-fl",
+  "sudbury-ma",
   "suffolk-va",
+  "sugar-land-tx",
   "suisun-city-ca",
+  "summerfield-nc",
   "summerville-sc",
   "sumter-sc",
+  "sun-prairie-wi",
+  "sunrise-fl",
   "surprise-az",
   "sutter-creek-ca",
+  "swampscott-ma",
   "swedesboro-nj",
   "syracuse-ny",
   "syracuse-ut",
@@ -95118,7 +101105,10 @@
   "tamarac-fl",
   "tampa-fl",
   "tappan-ny",
+  "tarpon-springs-fl",
   "tarrytown-ny",
+  "taunton-ma",
+  "tavares-fl",
   "taylor-mi",
   "taylors-falls-mn",
   "temecula-ca",
@@ -95127,12 +101117,15 @@
   "temple-tx",
   "terre-haute-in",
   "terrell-tx",
+  "tewksbury-ma",
   "texas-city-tx",
   "the-colony-tx",
   "the-villages-fl",
   "the-woodlands-tx",
+  "thomasville-nc",
   "thornton-co",
   "thousand-oaks-ca",
+  "tigard-or",
   "tinley-park-il",
   "toledo-oh",
   "tombstone-az",
@@ -95148,8 +101141,10 @@
   "troy-mi",
   "troy-ny",
   "truckee-ca",
+  "tualatin-or",
   "tucker-ga",
   "tucson-az",
+  "tukwila-wa",
   "tulare-ca",
   "tulsa-ok",
   "tupelo-ms",
@@ -95157,8 +101152,10 @@
   "tustin-ca",
   "tyler-tx",
   "ukiah-ca",
+  "union-city-ca",
   "union-ky",
   "universal-city-tx",
+  "university-park-tx",
   "upland-ca",
   "upper-arlington-oh",
   "utica-ny",
@@ -95170,6 +101167,8 @@
   "vancouver-wa",
   "vandalia-oh",
   "venice-fl",
+  "vernon-hills-il",
+  "verona-wi",
   "vestal-ny",
   "vestavia-hills-al",
   "victoria-tx",
@@ -95184,9 +101183,15 @@
   "virginia-beach-va",
   "visalia-ca",
   "vista-ca",
+  "voorhees-nj",
   "waco-tx",
+  "waianae-hi",
+  "waipahu-hi",
   "wake-forest-nc",
   "wallington-nj",
+  "walnut-creek-ca",
+  "walpole-ma",
+  "waltham-ma",
   "wantage-nj",
   "wantagh-ny",
   "warner-robins-ga",
@@ -95195,20 +101200,26 @@
   "warrenton-va",
   "warwick-ri",
   "washington-pa",
+  "washougal-wa",
   "wasilla-ak",
   "waterford-ct",
   "waterloo-ia",
+  "watertown-ma",
+  "watertown-wi",
   "watsonville-ca",
   "waukee-ia",
   "waukegan-il",
   "waunakee-wi",
   "waxahachie-tx",
+  "waxhaw-nc",
   "wayne-nj",
   "wayne-pa",
   "waynesboro-va",
+  "wellesley-ma",
   "wellington-co",
   "wellington-fl",
   "wentzville-mo",
+  "wesley-chapel-fl",
   "west-chester-pa",
   "west-chicago-il",
   "west-covina-ca",
@@ -95216,6 +101227,7 @@
   "west-fargo-nd",
   "west-hartford-ct",
   "west-islip-ny",
+  "west-linn-or",
   "west-memphis-ar",
   "west-orange-nj",
   "west-palm-beach-fl",
@@ -95224,12 +101236,16 @@
   "westerly-ri",
   "westfield-in",
   "westfield-nj",
+  "westford-ma",
+  "westlake-oh",
   "westland-mi",
   "westminster-ca",
   "westminster-co",
   "westminster-md",
   "westminster-sc",
   "westmont-il",
+  "weston-fl",
+  "weston-ma",
   "westwood-ma",
   "weymouth-ma",
   "wheat-ridge-co",
@@ -95241,27 +101257,37 @@
   "white-marsh-md",
   "white-plains-ny",
   "white-settlement-tx",
+  "whitewater-wi",
   "wichita-falls-tx",
   "wichita-ks",
   "williamsburg-va",
   "willingboro-nj",
+  "willoughby-oh",
   "wilmette-il",
   "wilmington-de",
+  "wilmington-ma",
   "wilmington-nc",
   "wilsonville-or",
+  "winchester-ma",
   "windsor-ca",
   "windsor-co",
   "windsor-ct",
+  "winnetka-il",
   "winston-salem-nc",
   "winter-garden-fl",
+  "winter-haven-fl",
   "winter-park-fl",
+  "winter-springs-fl",
+  "woburn-ma",
   "woodbridge-nj",
   "woodbridge-va",
   "woodburn-or",
   "woodbury-ct",
   "woodbury-mn",
+  "woodinville-wa",
   "woodland-ca",
   "woodland-park-co",
+  "woodridge-il",
   "woodstock-il",
   "worcester-ma",
   "wyandotte-mi",
@@ -95279,6 +101305,7 @@
   "yucaipa-ca",
   "yukon-ok",
   "yuma-az",
+  "zephyrhills-fl",
   "zionsville-in"
  ]
 }
