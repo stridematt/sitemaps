@@ -94,6 +94,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Events hub `/christmas-events-for-kids` | `index.js` (`healHub`), `hubnet.js`, `hubsearch.js`, `nearall.js`, `featured.js`, `hubads.js` | [site-search.md](site-search.md) | `hubguides`, `hubdata`, `hubsearch`, `hubnet`, `hubads`, `featured` |
 | Site search, 404 search | `sitesearch.js`, `notfound.js`, `rescue.js` | [site-search.md](site-search.md) | `sitesearch`, `notfound`, `rescue` |
 | Christmas trains (ride, state, metro pages; train finder; on-page booking) | `trains.js`, `fhdn.js`, `tools/trains/` | [train-pages.md](train-pages.md), [train-ride-pages-playbook.md](train-ride-pages-playbook.md), [train-ride-conversion-playbook.md](train-ride-conversion-playbook.md), [ride-page-qa.md](ride-page-qa.md) | `trains`, `lightframe` |
+| Museum guides (106 upgraded to the A&M design: opener and hook, panel, folds and quick nav, hotels and Viator, Next stops, lean pages) | `trains.js` (`trMuseum*`), `museum-xmas.js` (`MUSEUM_XMAS`), `museum-lean.js`, `index.js` (`muStayDo`), post bodies in Squarespace; `tools/museum/audit_page.py` | [museum-guide-playbook.md](museum-guide-playbook.md) | `lightframe`, `museumlean` |
 | FareHarbor offers (book ahead, featured, weekend cards, search) | `offers.js`, `bookahead.js`, `featured.js`, `tools/offers/` | weekend playbook section 8, flagship playbook 14.x | `offers`, `bookahead`, `featured` |
 | Christmas Eve services, church pages | `index.js` (services healers), `church-edge.js`, `church-page.js`, `city-guide-edge.js`, `guide-page.js`, `guide-watch.js`, `tools/ce/`, `tools/services/` | [christmas-eve-services-system.md](christmas-eve-services-system.md), [church-pages-playbook.md](church-pages-playbook.md) | `services`, `church`, `guidepage` |
 | Create Your Christmas (planner) | `plan.js`, `plan-core.js` | [create-your-christmas.md](create-your-christmas.md) | `plan`, `planev` |
@@ -121,6 +122,7 @@ Run every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/
 | Find new events for a country | the `rally-find-new-events` and `rally-country-builder` skills, [international.md](international.md) |
 | Work on search | [site-search.md](site-search.md) |
 | Train pages | [train-pages.md](train-pages.md) and the ride playbooks |
+| Upgrade or finish a museum guide | [museum-guide-playbook.md](museum-guide-playbook.md) (Colebrookdale is the model page) |
 | Christmas Eve services | [christmas-eve-services-system.md](christmas-eve-services-system.md) |
 | Gift guides, the gift list, gifts in the planner | [agents/gifts-handoff.md](agents/gifts-handoff.md) |
 | A site-wide widget, ad or analytics change | [squarespace-code-injection.md](squarespace-code-injection.md) first; prefer the Worker |
