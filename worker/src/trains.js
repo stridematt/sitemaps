@@ -2404,6 +2404,21 @@ var MUSEUM_HERO = {
       { key: "scrm-open-air", w: 960, h: 463, src: "https://www.rallytakesthetrain.com/s/hvpvjvmb0zk545t5yhuho7nwaskl42", alt: "Riders in a roofed open-air car with a red caboose coupled behind it", cap: "The open-air car on the Rockton, Rion and Western" },
     ],
   },
+  "/museums/river-fox-train-west-sacramento-california": {
+    variant: "band",
+    credit: { name: "River Fox Train", url: "https://www.riverfoxtrain.com/" },
+    // Dec 9 2026 (Matt: the first photo is a Christmas train photo): Santa in a garland-trimmed booth aboard the
+    // Christmas train with three boys in matching Christmas shirts, from the train's FareHarbor item (134604); the 21:9
+    // crop at 50% 58% keeps Santa and all three faces. The lit train at night and an elf in the aisle follow
+    photos: [
+      { key: "rfx-santa-booth", w: 1600, h: 1066, src: "https://cdn.filestackcontent.com/rotate=deg:exif/resize=width:1600/5ulGFryLQNCXl633AZIo",
+        alt: "Santa sitting in a garland-trimmed booth aboard the River Fox Christmas train beside three young boys in matching red Christmas shirts", cap: "Santa aboard the River Fox Christmas train" },
+    ],
+    more: [
+      { key: "rfx-night", w: 1600, h: 1067, src: "https://cdn.filestackcontent.com/rotate=deg:exif/resize=width:1600/oqHRsgqoTvmDQwuhILMz", alt: "A family in matching red pajamas standing on the gravel beside the River Fox train, its cars edged in Christmas lights at night", cap: "Pajama night at the station" },
+      { key: "rfx-elf", w: 1600, h: 1066, src: "https://cdn.filestackcontent.com/rotate=deg:exif/resize=width:1600/Dqs9bI8WSJibWg0qN1xL", alt: "An elf in a green coat holding up a cookie in the aisle of a decorated coach full of families", cap: "An elf working the aisle" },
+    ],
+  },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
     variant: "band",
     credit: { name: "Saratoga Corinth & Hudson Railway", url: "https://corinthtrain.com/" },
