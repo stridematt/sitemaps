@@ -51,12 +51,12 @@ with Playwright (`/opt/node-tools/node_modules/playwright`; elsewhere `npm i pla
 `axe-core` in `tools/ce/audit/node_modules`. Curl to rallytakesthetrain.com needs a browser user agent
 (`-A "Mozilla/5.0 Chrome/131"`). Not needed and not to be touched: Cloudflare's dashboard, account settings (ask Matt).
 
-**State on Dec 9, 2026, 08:15 Pacific (handoff).** 24 of 46 done. 21 are merged and live (PRs #871, #878, #891, #897
-and earlier), and the batch 5 PR adds the Worker layer for the other three (Zanesville & Western, Oregon Coast Scenic,
-Oregon Rail Heritage Center), whose posts are already published. 22 are left, in `tools/museum/agent/queue.txt` (a page
-is done when its `MUSEUM_XMAS` entry has a `hook` on `origin/main`). The work paused at Matt's request at 02:37; every
-agent was stopped. The posts of every page that was in progress were checked at 08:10 (`stored.js`): none is half
-published. Details per page are in section 10. Start the next session at section 10, "Resume here".
+**State on Dec 9, 2026, 09:30 Pacific.** 30 of 46 done. 24 are merged and live (batch 5, #912, merged at 08:11 and
+checked live after the merge), and the batch 6 PR (`museums/batch-6`) adds the Worker layer for six more whose posts are
+already published (River Fox Train, Hesston, Wilmington & Western, Granite State, SAM Shortline, Age of Steam). 16 are
+left, in `tools/museum/agent/queue.txt` (a page is done when its `MUSEUM_XMAS` entry has a `hook` on `origin/main`). No
+post is half published (all six checked with `stored.js` and read back after `publish.js`). Start the next session at
+section 10, "Resume here".
 
 **How to work.**
 - *One agent, one page*: follow `tools/museum/agent/BRIEF.md` from top to bottom. It ends with a PR for Matt.
@@ -80,7 +80,7 @@ why. No em dashes, no exclamation marks, never "magical", in reports as on pages
 | Pages with coordinates in their structured data | 106 of 106 |
 | Pages with a nearby Viator city (within 160 km) | 100 (no widget on the other 6) |
 | Pages with a YouTube video (now a tap-to-play poster) | 20 |
-| Pages with every step below done, including a history hook | 11 of the 46 FareHarbor commission guides (section 0 and section 10) |
+| Pages with every step below done, including a history hook | 30 of the 46 FareHarbor commission guides (24 live, 6 in the batch 6 PR; section 0 and section 10) |
 
 Colebrookdale is the reference. When in doubt, open it and match it.
 
@@ -606,6 +606,44 @@ new local name (`r3/<slug>`) and push to the remote `museums/<slug>`; report the
 `publish.js` refuses to write when the stored body changed. Each page took 13 to 38 minutes (a full conversion is the
 long end). The lead's review of a finished page takes about two minutes when the report follows the brief.
 
+## 9g. What batch 6 taught (Dec 9, six agents, the lead publishes)
+
+**The lead can publish for everyone.** This session first had no Squarespace tab, so agents stopped at a pushed branch
+with `PUBLISH_AT = "<placeholder>"` at the top of the builder. The lead then, per page: `stored.js` (one call for all six
+slugs), merge the agent's sha into the batch branch, review, set `PUBLISH_AT` to now, rerun the builder, commit, push,
+check the raw file's SHA-256 at that commit, then `publish.js`. Six posts went out in about 12 minutes with no
+collisions. It also leaves the lead's review fixes in the builder, where they belong. To keep each call short, load
+`publish.js`'s body once as `window.__pub(slug, commit, prevSha, newSha, setPublishNow, backupTag)` in the tab.
+A follow-up fix on a page published the same day keeps its publish date (`SET_PUBLISH_NOW = false`).
+
+**A new admin tab has no backup store.** The admin opened at `rally-takes-the-train-site.squarespace.com`, whose
+IndexedDB had no `rtt-backups`; `publish.js` then fails before writing anything. Check with `indexedDB.databases()` and
+create it once (`indexedDB.open('rtt-backups', 1)`, object store `backups`, keyPath `id`).
+
+**What the lead's review caught that the agents' QA did not.**
+- FareHarbor URLs without commission tags in Sources links and in the post's JSON-LD offers (Age of Steam), carried
+  over from the old post. Scan every `https://fareharbor.com/` URL in the built body, not only the `href`s you wrote:
+  each must carry `asn-ref=rallytakesthetrain-usd` and `ref=rallytakesthetrain-usd`.
+- Rally's book art (`Rally_Takes_The_Train_Page_*`) as the share card image (Wilmington & Western). Every other guide
+  uses a railroad photo there.
+- A fixed countdown ("16 days left", River Fox) carried over from the old post: true only on the day it was written.
+  Scan card numerals (`<b>N</b><span>...</span>`) for counts of days, seats or runs left.
+- A sentence no source supports ("the seat older kids fight over", Age of Steam).
+- A page-specific contrast fault in the post's own CSS (Oregon Rail Heritage Center, River Fox's breadcrumb). Run
+  `qa.mjs` on the live page right after publishing, not only on the agent's preview.
+
+**Shared fixes in this batch (now the baseline).**
+- `MUSEUM_XMAS` entries may name a ride for the museum page: `names: { "<ride id>": "<name>" }`. Use it when the ride's
+  own name is generic once "Magical" comes off (River Fox's "Magical Christmas Train" read "This Christmas, Christmas
+  Train runs..."). The opener and the Christmas questions use it; the structured data keeps the event's real name.
+- `trBookBtn` drops "Magical" from the Book instantly button's `data-name` and screen-reader label, site-wide.
+- `museumLd` replaces a BlogPosting `image` or `thumbnailUrl` that is Rally's book art with the first photo (every
+  upgraded guide's post carried it; Granite State and Hesston reported it).
+
+**Titles that lead with "<Town> Train Ride" are fine** when that is the museum page's own top query and the ride pages'
+titles say "Christmas Train", "Santa Train" or the train's name (SAM Shortline: "Cordele GA Train Ride 2026: SAM
+Shortline Tickets"; Zanesville set the pattern).
+
 ## 10. Status and open items
 
 - **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, only museums whose Christmas train books on
@@ -617,34 +655,33 @@ long end). The lead's review of a finished page takes about two minutes when the
   Potomac Eagle, Sky Railway, South Carolina Railroad Museum; batch 4 (#897): Black River & Western, Blue Ridge Scenic,
   East Broad Top, Ma & Pa, Conway Scenic, Walkersville Southern. All 21 checked live: `audit_page.py` all checks
   passed, `buttons.mjs` ok, every ride page shows its history link.
-- **Batch 5 (PR `museums/batch-5`), posts published, Worker layer in the PR:** Zanesville & Western (reviewed), Oregon
-  Coast Scenic and Oregon Rail Heritage Center. The last two were published by their agents at 02:14 and 02:16 and their
-  branches pushed, but the agents were stopped during QA, before their reports. The lead checked the render (`xm.mjs`),
-  the stored bodies (equal to the committed `.html`), trimmed Oregon Coast's description to 150 characters and updated
-  the Oregon Coast assertions in `lightframe.test.mjs`. After the merge, run the full live QA on these three
-  (`audit_page.py`, `qa.mjs`, `shot.mjs`, `buttons.mjs`, ride page history links) before calling them done.
-- **Resume here (the next pages, in order):**
-  1. `river-fox-train-west-sacramento-california`: half done, NOT published (the post still equals `.prev.html`,
-     sha256 8ce4d502...). The unreviewed work is on the branch `museums/river-fox-train-west-sacramento-california-wip`
-     (Worker entries, ride data, builder, `.prev.html` and `.html`). Start from that branch, check every line against the
-     brief, finish QA, publish with `publish.js`, then push to `museums/river-fox-train-west-sacramento-california`.
-  2. `age-of-steam-roundhouse-museum-sugarcreek-ohio`: untouched. Research already done on Dec 9: Santa Comes to the
-     Roundhouse is FareHarbor `ageofsteamroundhouse` item 607250; Dec 11 times every 15 minutes 5:15 to 8:30 pm (5:00
-     sold out), Dec 12 9:00 am to 12:30 pm; caboose Dec 11 5:30, 7:45, 8:30 open (6:15, 6:45, 7:00 sold out), Dec 12
-     9:30, 10:15, 12:30 open (11:30, 11:45 sold out; the page still links 11:30); fares adults 17+ $25, youths 3 to 16
-     $15, 2 and under free, caboose $31 and $21 (the ride data says children "3 to 17": fix in `status.json`). The
-     museum's About page confirms the Jacobson facts; no second history reference found yet; Search Console not pulled.
-  3. `hesston-steam-museum-la-porte-indiana`, `wilmington-and-western-railroad-delaware`,
-     `granite-state-railway-lincoln-new-hampshire`, `sam-shortline-excursion-train-cordele-georgia`: claimed at 02:16 and
-     stopped before any change (posts last changed Dec 8). Start fresh. Granite State's Journey to the North Pole now
-     reads "at Granite State Railway" in the ride data (#897).
-  4. Then the rest of `queue.txt` in order.
-  The Dec 9 claims folder (`/home/claude/museum-queue/claims2/`) lived on one machine only; a new session makes its own
-  (section 11).
+- **Batch 5 (#912, merged Dec 9 08:11), live and checked:** Zanesville & Western, Oregon Coast Scenic, Oregon Rail
+  Heritage Center. After the merge: `audit_page.py` all passed, `buttons.mjs` ok, every own ride page shows its history
+  link, screenshots looked at. Oregon Rail Heritage Center had two post-CSS faults (sold date chips 4.29 to 1 from
+  `opacity:.6`; `button.amx-link` 20px tall); fixed in its builder and republished (commit 451932e, publish date kept).
+- **Batch 6 (PR `museums/batch-6`), posts published Dec 9 08:53 to 09:05 Pacific, Worker layer in the PR:** River Fox
+  Train, Hesston Steam Museum, Wilmington & Western, Granite State Railway, SAM Shortline, Age of Steam Roundhouse. The
+  agents built and pushed; the lead reviewed each, set `PUBLISH_AT`, rebuilt, committed and published every post with
+  `publish.js`. Live before the merge: `audit_page.py` passes every line except the hook (needs the merge) and River
+  Fox's "Magical" in the Book instantly label (shared fix in the PR); `qa.mjs` clean on all six; screenshots looked at.
+  After the merge: section 11 step 5 on all six.
+- **Resume here (the next pages, in order):** `tools/museum/agent/queue.txt`, starting with
+  `danbury-railway-museum-connecticut`. None of the 16 has been started.
+  The Dec 9 batch 6 claims folder (`/home/claude/museum-queue6/claims/`) lived in one session's workspace only; a new
+  session makes its own (section 11).
+- **Shared items still open (batch 6 reports):** the Christmas Event's `subEvent` list still includes dates that have
+  passed (Hesston's Dec 5 and 6, from the ride data's `dates`; `trMuseumXmasEvents` could leave them out); the panel's
+  Christmas card starts its range at the ride data's first date even after it passed (Wilmington: "Dec 3 to Dec 31";
+  the opener already says "through"); the local preview the agents built (`/tmp/granite/sim/sim.mjs`, the River Fox
+  Miniflare run) is worth turning into `tools/museum/agent/preview.mjs`, since agents could not publish this batch.
 - **Questions waiting for Matt (put them in each PR until he answers):** facts sourced only to Wikipedia, a travel blog
-  or a newspaper (Minnesota's older history, Ma & Pa's 77-mile route length, Zanesville & Western's founding story);
-  kids-section facts that are out of date (South Carolina's No. 44 "restored", East Broad Top's April 14, 1956); whether
-  to add Minnesota's sensory-friendly Santa day (Dec 21) to the ride data.
+  or a newspaper (Minnesota's older history, Ma & Pa's 77-mile route length, Zanesville & Western's founding story; Age
+  of Steam, Hesston, River Fox and Wilmington & Western still list Wikipedia in Sources; River Fox's "cut off from the
+  rail network in 2020" rests on Wikipedia only); kids-section facts that are out of date (South Carolina's No. 44
+  "restored", East Broad Top's April 14, 1956); whether to add Minnesota's sensory-friendly Santa day (Dec 21) to the
+  ride data; sources that disagree (Granite State's own history dates the Lincoln end to 1848, the NH DOT history to
+  1895, both kept and attributed; SAM Shortline's Deluxe "all ages" on its site and "13+" on FareHarbor; Age of Steam's
+  site says children 3 to 17, FareHarbor sells 3 to 16, the page follows FareHarbor).
 - **D1:** after each merge, once the next ride data build has run, Matt runs
   `cd ~/sitemaps && git pull && npx wrangler d1 execute rally-events --remote --file tools/trains/seed.sql`.
 - Every page gets its own researched history `hook` and `histLine` (section 8, steps 5 and 7) and its own `desc` (section 3a).

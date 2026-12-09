@@ -1609,6 +1609,9 @@ function trNoAmazonLd(html) {
   });
 }
 const TR_MU_GATE_CSS = `<style id="rtt-mu-nobook-gate">#ke-gate #ke-gate-book,#ke-gate #ke-gate-gift,#ke-gate #ke-gate-amz,#ke-gate #ke-gate-apple,#ke-gate #ke-gate-stores{display:none!important}</style>`;
+// Dec 9 2026 (batch 6): a ride whose own name is generic once "Magical" comes off ("Magical Christmas Train" at the
+// River Fox Train) gets the name the museum page uses, from its MUSEUM_XMAS entry's `names` ({ rideId: "name" }).
+const TR_XNAMES = Object.values(MUSEUM_XMAS).reduce((o, m) => Object.assign(o, m.names || {}), {});
 function trMuseumXmas(html, path, T) {
   const M = MUSEUM_XMAS[path]; if (!M || !html.includes('class="rtt-post__lede"')) return null;
   const res = (id) => { const t0 = T.byId.get(id); return t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; };
@@ -1618,7 +1621,7 @@ function trMuseumXmas(html, path, T) {
   const day = trLocal(live[0].tz).day, Y = String(TR_YEAR), fill = (x) => x.replace(/\{year\}/g, Y);
   const town = (t) => String(t.town || "").split(" to ")[0];
   // two trains with one name (the A&M's Holiday Express from Springdale and from Van Buren) are told apart by town
-  const nm0 = (t) => trShortName(t).replace(/^Magical /, "");
+  const nm0 = (t) => TR_XNAMES[t.id] || trShortName(t).replace(/^Magical /, "");
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
   const main = live.find((t) => trBk(t)) || live[0];
   // Dec 9 2026 (South Carolina Railroad Museum): "next train" skips dates already sold out (the Twilight Express said
@@ -1679,7 +1682,7 @@ function trMuseumXmasQs(live, main) {
   // the train's own name without "at the Danbury Railway Museum" (the question adds the railroad once)
   // Dec 9 2026: only the railroad's own name is cut ("Christmas at the Station" stays whole at Heart of Dixie)
   const esc = (x) => String(x || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const Y = TR_YEAR, nm0 = (t) => { const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
+  const Y = TR_YEAR, nm0 = (t) => { if (TR_XNAMES[t.id]) return TR_XNAMES[t.id]; const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
     const b = r ? a.replace(new RegExp(`\\s+(?:at|on|from) (?:the )?${esc(r)}.*$`, "i"), "").trim() : a; return b.length > 3 ? b : a; };
   const town = (t) => String(t.town || "").split(" to ")[0];
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
@@ -2360,6 +2363,27 @@ var MUSEUM_HERO = {
       { key: "ebt-m1-night", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/BLtjYjlSzGPpGgHNUpcQ", alt: "The M-1 motorcar lit at night beside a stone building, a crewman standing at its front step", cap: "The M-1 at night" },
     ],
   },
+  "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
+    variant: "band",
+    credit: { name: "Age of Steam Roundhouse Museum", url: "https://ageofsteamroundhouse.org/" },
+    // Dec 9 2026 (batch 6, museum agent F; Matt: a Christmas photo first): Santa on his bench between two lit trees in
+    // front of locomotive No. 13 inside the roundhouse, the museum's own Santa Comes to the Roundhouse photo (FareHarbor
+    // item 607250, also in the post). The 21:9 band at 50% 58% keeps Santa, the child and both trees in frame (checked
+    // Dec 9). The wider view of families waiting for Santa, No. 12 with its wreath and the snowy Wheeling & Lake Erie
+    // caboose follow. The page had no photo header before.
+    photos: [
+      { key: "aos-santa-13", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/JNuTXyGSsyOEgk2kyvqV",
+        alt: "Santa on a wooden bench between two lit Christmas trees with a child on his lap, in front of steam locomotive No. 13 inside the roundhouse", cap: "Santa in the stalls at Santa Comes to the Roundhouse" },
+    ],
+    more: [
+      { key: "aos-santa-line", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/N82xq3c6Tny2kAoCzdZd",
+        alt: "Families lined up inside the roundhouse while a child sits with Santa between two Christmas trees beside Buffalo Creek and Gauley locomotive No. 13", cap: "Waiting for Santa beside No. 13" },
+      { key: "aos-12-wreath", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/mZN8nilOTaOdccKvcaZZ",
+        alt: "The headlight and number plates of steam locomotive No. 12 with a Christmas wreath and bells on its smokebox door", cap: "No. 12 dressed for the holidays" },
+      { key: "aos-caboose-snow", w: 1920, h: 1080, src: "https://cdn.filestackcontent.com/OrCFA8H4Tr6C0ManQGLA",
+        alt: "A red Wheeling and Lake Erie caboose, No. 0222, on snowy track beside the red roundhouse", cap: "A Wheeling & Lake Erie caboose in the snow" },
+    ],
+  },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     credit: { name: "Hoosier Valley Railroad Museum", url: "https://www.hoosiervalley.org/" },
     photos: [
@@ -2436,6 +2460,21 @@ var MUSEUM_HERO = {
     more: [
       { key: "mapa-motorcar", w: 1600, h: 1286, src: "https://cdn.filestackcontent.com/resize=width:1600/ufkwsSKNTVmFLtuIjJBA", alt: "Riders on an open yellow motorcar train rolling along Muddy Creek, trees on both banks", cap: "The motorcar train along Muddy Creek" },
       { key: "mapa-foliage", w: 1600, h: 900, src: "https://cdn.filestackcontent.com/resize=width:1600/gqnbPMyyTc2jXOkDk3eR", alt: "A yellow motorcar train beside the creek under orange and gold autumn trees", cap: "A fall foliage run on the old Ma & Pa main line" },
+    ],
+  },
+  "/museums/river-fox-train-west-sacramento-california": {
+    variant: "band",
+    credit: { name: "River Fox Train", url: "https://www.riverfoxtrain.com/" },
+    // Dec 9 2026 (Matt: the first photo is a Christmas train photo): Santa in a garland-trimmed booth aboard the
+    // Christmas train with three boys in matching Christmas shirts, from the train's FareHarbor item (134604); the 21:9
+    // crop at 50% 58% keeps Santa and all three faces. The lit train at night and an elf in the aisle follow
+    photos: [
+      { key: "rfx-santa-booth", w: 1600, h: 1066, src: "https://cdn.filestackcontent.com/rotate=deg:exif/resize=width:1600/5ulGFryLQNCXl633AZIo",
+        alt: "Santa sitting in a garland-trimmed booth aboard the River Fox Christmas train beside three young boys in matching red Christmas shirts", cap: "Santa aboard the River Fox Christmas train" },
+    ],
+    more: [
+      { key: "rfx-night", w: 1600, h: 1067, src: "https://cdn.filestackcontent.com/rotate=deg:exif/resize=width:1600/oqHRsgqoTvmDQwuhILMz", alt: "A family in matching red pajamas standing on the gravel beside the River Fox train, its cars edged in Christmas lights at night", cap: "Pajama night at the station" },
+      { key: "rfx-elf", w: 1600, h: 1066, src: "https://cdn.filestackcontent.com/rotate=deg:exif/resize=width:1600/Dqs9bI8WSJibWg0qN1xL", alt: "An elf in a green coat holding up a cookie in the aisle of a decorated coach full of families", cap: "An elf working the aisle" },
     ],
   },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
@@ -2543,6 +2582,24 @@ var MUSEUM_HERO = {
       { key: "csr-santa", w: 1920, h: 1616, src: "https://cdn.filestackcontent.com/rotate=deg:exif/0t7O8H4VR9yIZVPWOuOa", alt: "Santa in his red suit and hat smiling in a decorated railroad car", cap: "Santa aboard Santa's Holiday Special" },
       { key: "csr-depot-snow", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/rotate=deg:exif/xbzlxLDVTwKX3vRSmuRP", alt: "A red diesel with a snowplow beside the yellow North Conway station at sunrise after a snowfall", cap: "The North Conway station on a winter morning" },
       { key: "csr-notch-252", w: 1800, h: 1140, src: "https://cdn.filestackcontent.com/rotate=deg:exif/SKObkOpHRQ2usNm1Mv7D", alt: "A yellow and green diesel, number 252, leading a train through snow with Mount Washington white behind it", cap: "The Mountaineer in winter, Mount Washington behind" },
+    ],
+  },
+  // Dec 9 2026 (batch 6, museum agent D): Santa and Mrs. Claus waving beside the red dining car on a snowy Lincoln
+  // platform, the photo on the Santa Express Premier FareHarbor item (672314). The original is 2560x1708 and the band's
+  // 21:9 crop at 50% 58% cut both their hats and faces, so the source is cropped to 2560x1097 from y=150 (21:9 already):
+  // both faces, Santa's wave and the car's "Dining" lettering stay in frame. The two of them in the snow, the
+  // Lincoln train on a truss bridge and the new Crown Class car follow
+  "/museums/granite-state-railway-lincoln-new-hampshire": {
+    variant: "band",
+    credit: { name: "Granite State Railway", url: "https://gsscenic.com/granite-state-railway/" },
+    photos: [
+      { key: "gsr-santa-dining", w: 2560, h: 1097, src: "https://cdn.filestackcontent.com/crop=dim:[0,150,2560,1097]/QTldA2e5TriDpcbzw4mR",
+        alt: "Santa and Mrs. Claus in red suits laughing and waving beside a red Granite State Railway dining car, bare winter woods behind them", cap: "Santa and Mrs. Claus meet the Santa Express in Lincoln" },
+    ],
+    more: [
+      { key: "gsr-santa-snow", w: 2560, h: 1952, src: "https://cdn.filestackcontent.com/SOl83vZUSlWpgd5vRBjN", alt: "Santa and Mrs. Claus walking and waving on a snowy road in front of a tall evergreen and a split-rail fence, a red mailbox and candy canes beside them", cap: "Santa and Mrs. Claus in the Lincoln snow" },
+      { key: "gsr-pemi-bridge", w: 2560, h: 1636, src: "https://cdn.filestackcontent.com/zj4SIOZ4S2mk2yyBtuxR", alt: "Red Granite State Scenic Railway coaches crossing a steel truss bridge above a rocky riverbed, a green mountain behind", cap: "A Lincoln train on a river bridge in summer" },
+      { key: "gsr-crown-car", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/AYsf5kAqQHejvpUKKvXB", alt: "The Crown Class car set for the Santa Express, with wooden tables for four, dark chairs and evergreen garland above the windows", cap: "The Crown Class car, redone for 2026" },
     ],
   },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
@@ -2736,6 +2793,23 @@ var MUSEUM_HERO = {
       { key: "orhc-santa-window", w: 2560, h: 1458, src: "https://cdn.filestackcontent.com/NHT1FF8yRuaHOJ0rBICa", alt: "Santa and a smiling blond boy side by side at a coach window", cap: "A ride along the Willamette with Santa" },
     ],
   },
+  // Dec 9 2026 (batch 6, museum agent B): engine 242 with a Christmas wreath on its smokebox in the snow, the main
+  // image of the museum's Santa's Candy Cane Express page (hesston.org/ccx; the museum's own title is set over the
+  // middle of the photo). The 21:9 crop at 50% 58% keeps the wreath, the cab and the red pilot. The two narrow gauge
+  // engines doubleheading, the depot on an event day and the thresher follow, from the museum's FareHarbor listings.
+  "/museums/hesston-steam-museum-la-porte-indiana": {
+    variant: "band",
+    credit: { name: "Hesston Steam Museum", url: "https://hesston.org/" },
+    photos: [
+      { key: "hesston-ccx-wreath", w: 4024, h: 4320, src: "https://siteassets.pagecloud.com/hesston-steam-museum/CCX_Steam_headline.jpg",
+        alt: "A small black and blue steam engine with a Christmas wreath on its smokebox, a red pilot and flags, on a snowy track in bare winter woods, under the words Santa's Candy Cane Express", cap: "Santa's Candy Cane Express in the snow" },
+    ],
+    more: [
+      { key: "hesston-doublehead", w: 2048, h: 1240, src: "https://cdn.filestackcontent.com/z1rxnB1nSDOWTzByGC1t", alt: "Two dark green narrow gauge steam locomotives working together on a curve through green woods, gray smoke trailing over the trees", cap: "Two narrow gauge engines doubleheading through the woods" },
+      { key: "hesston-depot", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/yCNJdtktSSELpKXFYbU8", alt: "A green narrow gauge steam locomotive with a plume of white smoke stopped beside a tan wooden depot while families wait on the grass", cap: "Boarding at the Hesston depot" },
+      { key: "hesston-thresher", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/N5GSZBvRWG4YF6QLpEdg", alt: "A green vintage farm tractor with large red spoked wheels hitched to a wooden threshing machine on a gravel path under autumn trees", cap: "Farm power on the show grounds" },
+    ],
+  },
   "/museums/rochester-and-genesee-valley-railroad-museum-rush-new-york": {
     variant: "band",
     credit: { name: "Rochester & Genesee Valley Railroad Museum", url: "https://rochestertrainrides.com/" },
@@ -2855,6 +2929,24 @@ var MUSEUM_HERO = {
         alt: "Santa and Mrs. Claus with two children in matching red plaid pajamas and a conductor inside a decorated caboose", cap: "Santa and Mrs. Claus in a private caboose" },
     ],
   },
+  "/museums/sam-shortline-excursion-train-cordele-georgia": {
+    variant: "band",
+    credit: { name: "SAM Shortline Excursion Train", url: "https://www.samshortline.com/" },
+    // Dec 9 2026 (batch 6, museum agent E): no Christmas train photo exists. The railroad's Christmas pages
+    // (cordeleholidaytrain, candycaneexpress, plainschristmaslighting) carry only stock backgrounds (a snowflake frame,
+    // a candy cane pattern, a decorated tree) and the site-wide header photo, and every FareHarbor item image,
+    // the Christmas ones included, is a daytime train under 650px wide. So the header is the railroad's own lead photo,
+    // the train crossing the Lake Blackshear trestle (used in the post); the 21:9 band at 50% 58% keeps both
+    // locomotives, the coaches and the reflection (checked Dec 9). The Plains Express aerial follows in "more".
+    photos: [
+      { key: "sam-blackshear-trestle", w: 2400, h: 1349, src: "https://static.wixstatic.com/media/7d05f5_cfb0c9ceda4543ce9e10c1d7e5f0f44c~mv2.jpg/v1/fit/w_2400,h_1350,al_c,q_85/7d05f5_cfb0c9ceda4543ce9e10c1d7e5f0f44c~mv2.jpg",
+        alt: "Two orange SAM Shortline locomotives pulling green, red and blue coaches across a low wooden trestle over Lake Blackshear, reflected in still water", cap: "Crossing Lake Blackshear on the way to Plains" },
+    ],
+    more: [
+      { key: "sam-plains-aerial", w: 1200, h: 675, src: "https://cdn.filestackcontent.com/resize=width:1200/zd9QITWhSzmxvhTOMqcO",
+        alt: "Aerial view of the SAM Shortline train with two orange locomotives passing through a small Georgia town on a sunny day", cap: "The train in town on a Plains trip" },
+    ],
+  },
   "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
     variant: "band",
     credit: { name: "Zanesville & Western Scenic Railroad", url: "https://zwsr.org/" },
@@ -2903,11 +2995,14 @@ var MUSEUM_HERO = {
   "/museums/wilmington-and-western-railroad-delaware": {
     variant: "band",
     credit: { name: "Wilmington & Western Railroad", url: "https://wwrr.com/" },
+    // Dec 9 2026: the Holiday Lights Express coaches first (FareHarbor item 707402's own photo, 1800px; the 21:9 crop at
+    // 50% 58% keeps the lit coaches and the CHRISTMAS sign); locomotive 98 moves to the gallery; Santa aboard from item 707399
     photos: [
-      { key: "wwrr-1", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-equipment.jpg", alt: "Wilmington & Western steam locomotive 98 with steam rising among autumn trees", cap: "Locomotive 98 in autumn" },
+      { key: "wwrr-2", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/rhuB7gQQU2r8hje8N7tG", alt: "Wilmington & Western coaches 410 and 581 wrapped in Christmas lights at Greenbank Station at night", cap: "The Holiday Lights Express coaches at Greenbank" },
     ],
     more: [
-      { key: "wwrr-2", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/rhuB7gQQU2r8hje8N7tG", alt: "Wilmington & Western coaches wrapped in purple and white Christmas lights at night", cap: "Wilmington & Western coaches wrapped in purple and white Christmas lights at night" },
+      { key: "wwrr-5", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/FijMMwhWQoKowFo59vm7", alt: "A girl in a knit hat leaning in to Santa aboard a Wilmington & Western coach", cap: "Santa aboard the Santa Claus Special" },
+      { key: "wwrr-1", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-equipment.jpg", alt: "Wilmington & Western steam locomotive 98 with steam rising among autumn trees", cap: "Locomotive 98 in autumn" },
       { key: "wwrr-3", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-events-fares.jpg", alt: "A blue W&W diesel beside the Greenbank station and its semaphore signal", cap: "A blue W&W diesel beside the Greenbank station and its semaphore signal" },
       { key: "wwrr-4", w: 1200, h: 631, src: "https://cdn.filestackcontent.com/TFDE80KpQlV9C7BKc864", alt: "The Red Clay Creek under bright yellow fall leaves along the line", cap: "The Red Clay Creek under bright yellow fall leaves along the line" },
     ],
@@ -3196,7 +3291,7 @@ function trBookBtn(t0, day, from, cls) {
   const ix = trState && trState.ix, t = t0 && t0.dup_of && ix && ix.byId ? ix.byId.get(t0.dup_of) || t0 : t0;
   if (!t || !t.fhdn || !t.book || t.status === "postponed" || t.status === "cancelled") return "";
   const s = trCmpState(t, day || trLocal(t.tz).day); if (s[2] === "ended" || s[2] === "sold") return "";
-  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book<span class="rtt-bi__x"> instantly</span><span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
+  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t).replace(/\bMagical\s+/g, ""))}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book<span class="rtt-bi__x"> instantly</span><span class="rtt-tr-sr"> for ${trEsc(trShortName(t).replace(/\bMagical\s+/g, ""))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
 }
 // Dec 7 2026 (Matt: put the trains Rally earns on first): true when a ride gets the Book instantly button, and a stable
 // reorder that moves those rides to the top of a list while keeping the list's own order within each group

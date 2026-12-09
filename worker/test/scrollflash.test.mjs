@@ -73,3 +73,12 @@ test('bell docked in the header: a scroll moves its top only, the full fit runs 
   const built = readFileSync(new URL('../src/bell/bell-assets.js', import.meta.url), 'utf8');
   assert.ok(built.length > 1000 && /scripts\/build_bell\.mjs/.test(built), 'bell-assets.js rebuilt from bell.js');
 });
+
+test('the language copies of the section bar still find the counter line they translate', () => {
+  for (const l of ['de', 'es', 'fr', 'it', 'nl', 'pt']) {
+    const c = readFileSync(new URL(`../src/${l}-client.js`, import.meta.url), 'utf8');
+    const m = c.match(/\["(var ct=\(h\+1\)\+' of '\+stops\.length;)", "var ct=\(h\+1\)\+' [a-z]+ '\+stops\.length;"\]/);
+    assert.ok(m, l + ': translates the counter');
+    for (const r of rails) assert.equal(r.split(m[1]).length - 1, 1, l + ': the English line is in every bar exactly once');
+  }
+});
