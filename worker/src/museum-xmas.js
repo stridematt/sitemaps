@@ -398,10 +398,26 @@ export const MUSEUM_XMAS = {
     why: "'pablo's holiday express' (30), 'santa fe christmas train' (13) and 'christmas train santa fe' lead." },
   "/museums/south-carolina-railroad-museum-winnsboro": {
     rides: ["sc-winnsboro-day", "sc-winnsboro-twilight"],
-    titles: ["South Carolina Railroad Museum {year}: Santa Trains", "Winnsboro Train Ride {year}: Santa's North Pole Express"],
-    h1: "South Carolina Railroad Museum: Santa Trains in Winnsboro ({year})",
-    lead: "Santa trains at the South Carolina Railroad Museum in Winnsboro: Santa's North Pole Express by day, and the Twilight Express on December evenings.",
-    why: "'south carolina railroad museum' (78) and 'winnsboro train ride' (74) lead. The rides were mapped to the cotton museum page by mistake; fixed in museum_fix.json." },
+    // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). The page shows for the town's train ride searches and the museum's name and almost nobody picks it, so the
+    // title leads with the searcher's words ("winnsboro train ride") and the museum's name follows. The ride pages own
+    // the Christmas train names ("north pole express winnsboro sc", "polar express winnsboro", "winnsboro christmas
+    // train"), so no train name goes in the title, H1 or description.
+    titles: ["Winnsboro Train Ride {year}: South Carolina Railroad Museum", "South Carolina Railroad Museum {year}: Train Ride Schedule"],
+    h1: "South Carolina Railroad Museum Tickets and Schedule: Winnsboro Train Rides, Santa and Pumpkin Trains ({year})",
+    desc: "Winnsboro train rides at the South Carolina Railroad Museum in {year}: every Santa, pumpkin, Easter and summer train with dates, cars, live prices and history.",
+    lead: "Train rides at the South Carolina Railroad Museum in Winnsboro: Santa trains by day and by twilight in December, and pumpkin, Easter and summer trains the rest of the year.",
+    // facts: National Register of Historic Places nomination, Rockton and Rion Railroad Historic District (South Carolina
+    // Department of Archives and History, listed December 6, 1984): Winnsboro blue granite, the "Silk of the Trade"; the
+    // Winnsboro Granite Company's stone in the Flat-Iron Building in New York and the Land Title and Trust Building in
+    // Philadelphia; the 1883 steam tramway from Woodward's Rock City (Rion) quarry to the Southern at Rockton; the standard
+    // gauge line from Anderson Quarry through Rion to Rockton, about 1893 to 1897; stonecutters recruited from Scotland and
+    // Italy; one of the last railroads in the Southeast on steam, diesel in 1967. scrm.org Our History and home page (1973;
+    // Martin Marietta Aggregates' donation of the 11.5-mile line in October 1983; the RR&W name); scrm.org Blue Granite
+    // Express (the ride passes buildings made of the granite hauled on this railroad). All read December 9, 2026.
+    histLine: "The railroad that carried the granite for New York's Flatiron Building, rebuilt by volunteers",
+    hook: "Winnsboro blue granite, known in the stone business as the Silk of the Trade, went into New York's Flatiron Building, and this railroad is how it left Fairfield County. A steam tramway reached the Rion quarry in 1883, and by about 1897 the Winnsboro Granite Company had a standard gauge line from its Anderson Quarry through Rion to the Southern line at Rockton, with stonecutters brought over from Scotland and Italy. The Rockton and Rion ran on steam until 1967, one of the last railroads in the Southeast to give it up. In 1983 Martin Marietta gave the line to the South Carolina Railroad Museum, its volunteers rebuilt it, and today your family rides it past buildings made of that same granite.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'south carolina railroad museum' 137 impressions at 11.0, 0% (line 1.5%); 'winnsboro train ride' 129 at 8.0, 0% (line 3%); 'scrm.org' 70 at 5.4, 1.4% (line 7%); 'winnsboro train' 62 at 6.1, 0% (line 5%); 'winnsboro sc train ride' 46 at 8.9, 0% (line 3%); 'what can visitors do at the south carolina railroad museum?' 34 at 3.9, 0% (line 8%); 'winnsboro train museum' 33 at 8.9, 0% (line 3%); 'sc train museum' 26 at 10.1, 0% (line 3%); 'train museum columbia sc' 20 at 7.6, 0% (line 5%): all under their lines with the old title 'South Carolina Railroad Museum {year}: Santa Trains'. On the line: 'winnsboro train ride schedule today' 20 at 7.5, 5%. The ride pages own the train names: 'polar express winnsboro' 28 at 4.1 and 'winnsboro christmas train' 19 at 5.3 (North Pole Express page). Last 28 days: this page 8 clicks from 777 impressions (position 11.0); Santa's North Pole Express page 25 from 875 (7.2); Santa's Twilight Express page 8 from 184 (8.7). Recheck 'winnsboro train ride' and 'south carolina railroad museum' 28 days after this ships." },
   "/museums/sugar-express-clewiston-florida": {
     rides: ["fl-clewiston", "fl-sebring-santa-express"],
     // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
