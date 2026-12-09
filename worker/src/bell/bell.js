@@ -222,8 +222,15 @@
     + ".rtn:before{content:'';position:absolute;top:8px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(255,255,255,.32)}"
     + ".rtb.open .rtb-b{opacity:0;pointer-events:none}"
     + ".rtn .rtn-y,.rtn a.rtn-g{flex:1 1 100%;min-height:52px;font-size:16px}"
-    // the card that opened by itself is short on a phone, so it never covers the page: no videos, numbers or small print
-    + ".rtn.mini .rtn-v,.rtn.mini .rtn-d,.rtn.mini .rtn-t,.rtn.mini .rtn-s,.rtn.mini .rtn-wt{display:none}.rtn.mini .rtn-t+.rtn-b{margin-top:10px}}"
+    // Dec 9 2026 (Matt: "make the mobile experience perfect"): a card that opens by itself on a phone (the invite and the
+    // follow-ups) is one slim line where the bell was, about 60px tall instead of 223: the bell, one short line, a short
+    // gold button and the x. A tap anywhere else on it opens the whole card (onCard drops .mini), a swipe down closes it.
+    // The invite's line is its "Live: new videos from 86 cities today"; a follow-up's is its title. The buttons' short
+    // words are their data-s; their aria-label keeps the full words for screen readers.
+    + ".rtn.mini{display:flex;align-items:center;gap:10px;padding:10px 44px 10px 10px;border-radius:18px;cursor:pointer}.rtn.mini:before,.rtn.mini .rtn-v,.rtn.mini .rtn-d,.rtn.mini .rtn-t,.rtn.mini .rtn-t~*,.rtn.mini .rtn-s,.rtn.mini .rtn-wt,.rtn.mini .rtn-l,.rtn.mini:has(.rtn-w) b,.rtn.mini:has(.rtn-tr) .rtn-e{display:none}"
+    + ".rtn.mini .rtn-h{flex:1 1 auto;min-width:0;padding:0;gap:10px}.rtn.mini .rtn-i{width:36px;height:36px}.rtn.mini .rtn-i svg{width:22px;height:22px}"
+    + ".rtn.mini b,.rtn.mini .rtn-e{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0;font:800 14px/1.25 Nunito,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#fff}.rtn.mini .rtn-e i{display:none}"
+    + ".rtn.mini .rtn-b{flex:none;flex-wrap:nowrap;margin:0!important}.rtn.mini a.rtn-g{flex:none;min-height:40px;padding:0 14px;font-size:0}.rtn.mini a.rtn-g:after{content:attr(data-s);font-size:14px}.rtn.mini .rtn-x{top:50%;margin-top:-22px}}"
     // phones and tablets (Matt, Dec 8: "it pulses and looks like it is shaking on mobile so they want to click it"): a bigger
     // bell that shakes every few seconds inside a gold ring that keeps pulsing, until the bell has been pressed once on this page
     + "@keyframes rtb-shake{0%,32%,100%{transform:rotate(0)}4%{transform:rotate(20deg)}9%{transform:rotate(-18deg)}14%{transform:rotate(14deg)}19%{transform:rotate(-10deg)}24%{transform:rotate(6deg)}28%{transform:rotate(-3deg)}}"
@@ -428,7 +435,7 @@
     }
     card.setAttribute("data-state", calendar ? "calendar" : s);
     card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>' + eyebrow() + '</span><b>Watch Christmas happen in real time on <a href="' + GO + '">Christmas Live</a></b></div></div>'
-      + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>" + (onLive ? "" : '<div class="rtn-b rtn-b1"><a class="rtn-w rtn-g" href="' + GO + '">Watch Christmas Live</a></div>'))
+      + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>" + (onLive ? "" : '<div class="rtn-b rtn-b1"><a class="rtn-w rtn-g" data-s="Watch" aria-label="Watch Christmas Live" href="' + GO + '">Watch Christmas Live</a></div>'))
       + (nav ? "" : '<span class="rtn-t" aria-live="polite">' + text + "</span>" + steps + '<div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div>');
     point(s === "blocked" && ub && !calendar);
   }
@@ -442,7 +449,8 @@
   function nearTxt(mi) { return live && live.where ? "within " + mi + " miles of " + String(live.where).replace(/[&<>"]/g, "") : "near you"; }
   function fillNext() {
     var tr = how === "trains", evs = how === "events", gf = how === "gifts", n = live && +(tr ? live.t : evs ? live.e : 0) || 0, days = Math.ceil((new Date(2026, 11, 25) - Date.now()) / 864e5),
-      tn = live && +live.tn || 0, ew = live && +live.ew || 0, utm = "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-";
+      tn = live && +live.tn || 0, ew = live && +live.ew || 0, utm = "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-",
+      bl = tr ? "Find a train near you" : evs ? "Find Christmas events near you" : gf ? "Find Christmas gifts for kids" : "Join the countdown";
     point(); card.setAttribute("data-state", how);
     card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>'
       + (tr || evs ? "This weekend" : days > 1 ? days + " days to Christmas" : "Christmas is almost here") + "</span><b>" + STEPS[how][2] + '</b></div></div><span class="rtn-d">'
@@ -453,7 +461,7 @@
           : gf ? "See the best Christmas gifts for kids, picked by age from 1 to 10. Trains, books, STEM, art and stocking stuffers."
             : "Join us. Subscribe on YouTube and open your Advent calendar door for today.")
       + '</span><div class="rtn-b"><a class="rtn-g rtn-tr" href="' + (tr ? TRAINS + utm + "trains" : evs ? EVENTS + utm + "events" : gf ? GIFTS + utm + "gifts" : "/christmas-eve-tracker" + utm + "countdown")
-      + '">' + (tr ? "Find a train near you" : evs ? "Find Christmas events near you" : gf ? "Find Christmas gifts for kids" : "Join the countdown") + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
+      + '" data-s="' + (tr ? "See trains" : evs ? "See events" : gf ? "See gifts" : "Join") + '" aria-label="' + bl + '">' + bl + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
     ev("live_bell_" + how + "_view", tr ? { trains: tn || n, via: via } : evs ? { events: ew >= 3 ? ew : n, via: via } : { via: via });
   }
   // nothing else in the way: no pop-up, video player or dialog on screen
@@ -597,7 +605,7 @@
     // a press on the bell is the visitor reading it: no badge and no opening by itself for a while. A card that opened by
     // itself leaves the badge. On a phone that card is short (card.mini): the title and the buttons, not half the screen.
     if (by === "bell") { set("rtl-bell-s", String(Date.now())); set("rtl-bell-t", String(Date.now())); badge(0); }
-    card.classList.toggle("mini", by === "auto");
+    card.classList.toggle("mini", by !== "bell");
     // never taller than the room above whatever is pinned to the bottom of the screen
     try { var wr = wrap.getBoundingClientRect(); card.style.maxHeight = Math.max(240, (head ? W.innerHeight - wr.bottom - 12 : W.innerWidth < 760 ? wr.bottom : wr.top - 10) - 12) + "px"; } catch (e) {}
     loadLive();
