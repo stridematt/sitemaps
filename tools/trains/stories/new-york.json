@@ -1255,13 +1255,13 @@
    ]
   },
   "seo": {
-   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town, the ride's name and Christmas train.",
+   "why": "Dec 9 2026, Search Console 90 days (page total 8 clicks from 283 impressions, position 7.8): 'cooperstown christmas train' 23 impressions at 9.0, 0% against a 3% line (under); 'cooperstown santa train' 15 at 8.6, 0%; 'santa train cooperstown ny' 12 at 9.7, 0%; 'santa claus express milford ny' 5 at 6.4; 'santa express cooperstown' 4 at 9.5; 'milford train ride' 3 at 9.7. Searchers name Cooperstown, not Milford, and the old titles ('Milford NY Santa Claus Express') did not, so the titles lead with 'Cooperstown Christmas Train' and 'Cooperstown Santa Train'; the lead says the train boards at the Milford depot. Earlier: no queries.",
    "titles": [
-    "Milford NY Santa Claus Express {year}: {from}",
-    "Milford NY Santa Claus Express Train {year}",
-    "Milford NY Christmas Train {year}: Santa Claus Express"
+    "Cooperstown Christmas Train {year}: Santa Claus Express",
+    "Cooperstown Santa Train {year}: Santa Claus Express",
+    "Milford NY Santa Claus Express {year}: {from}"
    ],
-   "lead": "A 2.5-hour daytime Santa train from the Milford depot along the upper Susquehanna."
+   "lead": "A 2.5-hour daytime Santa train from the Milford depot, south of Cooperstown, along the upper Susquehanna."
   }
  },
  "ny-nyc": {

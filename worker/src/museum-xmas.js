@@ -190,10 +190,30 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (28 days: 3 clicks, 637 impressions, position 11.4; Journey to the North Pole page 3 from 413, Santa's Holiday Special page 3 from 224). Museum page queries with 20+ impressions: 'conway scenic railroad tickets' (334, position 8.3, 0% vs 3%, under), 'conway scenic railroad' (35, 13.5, 0% vs 1.5%, under). Under 20: 'north conway scenic railroad ticket prices' (16, 5.3), 'north conway scenic railroad tickets' (13, 7.5), 'conway scenic railroad ticket prices for seniors' (12, 3.2, 1 click), 'conway scenic railroad prices' (6, 5.7), 'conway railroad tickets' (6, 5.8). The old title ('Conway Scenic Railroad Tickets {year}: Christmas Trains') was under its line on the tickets search, so the new one promises the prices and the schedule. Recheck 'conway scenic railroad tickets' 28 days after this ships." },
   "/museums/cooperstown-and-charlotte-valley-railroad-milford-new-york": {
     rides: ["ny-milford"],
-    titles: ["Cooperstown & Charlotte Valley Railroad {year}: Santa Train", "Milford NY Santa Claus Express {year}"],
-    h1: "Cooperstown & Charlotte Valley Railroad: Santa Claus Express ({year})",
+    // Dec 9 2026 (batch 7, museum agent B; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
+    // Console, 90 days: no query on this page reaches 20 impressions. The railroad's name sits on page three
+    // ('cooperstown and charlotte valley railroad' 13 at 25.8 and its spellings about 11 more at 22 to 33), while the
+    // train ride searches sit near page one ('milford train ride' 9 at 9.6, 'cooperstown train ride' 7 at 10.7,
+    // 'cooperstown train schedule today' 3 at 7.7, 'cooperstown railroad ride tickets' 1 at 8). The ride page owns the
+    // Christmas searches ('cooperstown christmas train' 23 at 9.0, 'cooperstown santa train' 15 at 8.6). So the title
+    // leads with the train ride search and keeps the railroad's name; the old one ended on "Santa Train".
+    titles: ["Cooperstown Train Ride {year}: Charlotte Valley Railroad", "Cooperstown & Charlotte Valley Railroad Tickets {year}"],
+    h1: "Cooperstown & Charlotte Valley Railroad Tickets and Schedule: Santa, Themed and Fall Foliage Trains ({year})",
+    desc: "Cooperstown train ride tickets for {year}: every Santa, Easter, dinosaur, pirate and fall train from the Milford depot, with dates, cars and live prices.",
     lead: "The Santa Claus Express: a 2.5-hour daytime Santa train from the Milford depot along the upper Susquehanna, with goodies and holiday lights.",
-    why: "'cooperstown and charlotte valley railroad' is the only query so far." },
+    // facts: cooperstowntrain.com, History of the CACV (read December 9, 2026): Articles of Association for the
+    // Cooperstown and Susquehanna Valley in 1865; first train July 14, 1869, broad gauge (6 feet) to match the Albany &
+    // Susquehanna; on May 28, 1876 the entire 16 miles "narrowed up", "the work being completed by 4 p.m."; the
+    // Cooperstown and Charlotte Valley formed in 1888 by "men in Cooperstown" because Thomas Cornell was "procrastinating"
+    // in extending the Ulster & Delaware west; the planned route ran up the Charlotte Valley to a connection with the West
+    // Shore Railroad; tracklayers reached Davenport Center early in February 1890; Cornell died March 30, 1890, further
+    // work stopped, and the track "ended at Davenport Center and there it remained for many a year"; the Leatherstocking
+    // Chapter NRHS bought the line in 1996 and reopened it for excursions in 1999. William G. Pomeroy Foundation historic
+    // marker "Railroad Junction" (2025, grant to the Leatherstocking Railway Historical Society): the 16-mile line met
+    // the Albany & Susquehanna at Cooperstown Junction on a wye; excursions run on 8 miles of the northern portion.
+    histLine: "The 1888 railroad that stopped when Thomas Cornell died, and 16 miles regauged in a single day in 1876",
+    hook: "In 1888 a group of Cooperstown men grew tired of waiting for Thomas Cornell to push his Ulster and Delaware Railroad west, so they set out to build their own line up the Charlotte Valley toward a connection with the West Shore Railroad. Their tracklayers reached Davenport Center in February 1890. Cornell died that March, the work stopped, and the rails stayed where they ended for years. The line they built from was older still: its first train ran on July 14, 1869, on broad gauge track six feet wide, and on May 28, 1876 crews narrowed all 16 miles to standard gauge, finishing by 4 in the afternoon. Volunteers bought the railroad in 1996, and your family boards at the Milford depot to ride its northern half.",
+    why: "Dec 9 2026, Search Console 90 days (CTR line from the playbook table): page total 3 clicks from 525 impressions at 14.3 (28 days: 2 from 255 at 18.4). No query reaches 20 impressions. Train ride searches: 'milford train ride' 9 at 9.6, 0%; 'cooperstown train ride' 7 at 10.7, 0%; 'cooperstown train schedule today' 3 at 7.7; 'milford train' 2 at 8; 'cooperstown railroad ride tickets' 1 at 8. The railroad's name: 'cooperstown and charlotte valley railroad' 13 at 25.8, 'cooperstown & charlotte valley railroad' 4 at 33.3, 'charlotte valley railroad' 3 at 26, 'charlotte valley railroad cooperstown ny' 2 at 7.5; 'cooperstown and charlotte valley railroad photos' 5 at 9; 'columbia to cooperstown train' 9 at 21.1; 'leatherstocking railway museum' 7 at 29. Ride page /christmas-train-rides/new-york/santa-claus-express-milford (8 clicks from 283 at 7.8): 'cooperstown christmas train' 23 at 9.0, 0% (under its 3% line), 'cooperstown santa train' 15 at 8.6, 'santa train cooperstown ny' 12 at 9.7. Old title 'Cooperstown & Charlotte Valley Railroad {year}: Santa Train'. Recheck 'cooperstown train ride' and 'milford train ride' 28 days after this ships." },
   "/museums/coopersville-and-marne-railway-michigan": {
     rides: ["mi-coopersville"],
     // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page
