@@ -1627,7 +1627,9 @@ function trMuseumXmas(html, path, T) {
   const nBk = live.filter((t) => trBk(t)).length;
   const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly through Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? ` Every ${Y} train is sold out; get an email when ${Number(Y) + 1} tickets go on sale.` : "";
   // a page with a hook (its history) opens with it; the trains and booking follow in one line
-  const runs = (t) => { const w = when(t), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? `${m[1]} (next train ${m[2]})` : w}`; };
+  // a sold-out train has no "next train" to offer (Arcade & Attica, Dec 9 2026)
+  const soldT = (t) => t.sold_out || trCmpState(t, trLocal(t.tz).day)[2] === "sold";
+  const runs = (t) => { const w = when(t), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? (soldT(t) ? m[1] : `${m[1]} (next train ${m[2]})`) : w}`; };
   const rl = live.map(runs), rj = rl.length <= 2 ? rl.join(" and ") : `${rl.slice(0, -1).join(", ")}, and ${rl[rl.length - 1]}`;
   const opener = M.hook ? `${M.hook} This Christmas, ${rj}.${book}` : `${M.lead} ${dates}${book}`;
   // with a hook, each train's name links to its ride page: Christmas readers go on to the page that books it, and the
@@ -1679,7 +1681,8 @@ function trMuseumXmasQs(live, main) {
   const q = [], many = live.length > 1;
   const per = (f) => live.map((t) => f(t) ? `${many ? `${nm(t)}: ` : ""}${dot(f(t))}` : "").filter(Boolean).join(" ");
   const sched = per(when);
-  if (sched) q.push([`What is the ${many ? "Christmas train" : nm(main)} schedule${at(main)} for ${Y}?`, `${sched} Dates and departure times can change, so the live calendar on the Book instantly button is the one to trust.`]);
+  const anyBk = live.some((t) => trBk(t));
+  if (sched) q.push([`What is the ${many ? "Christmas train" : nm(main)} schedule${at(main)} for ${Y}?`, `${sched} ${anyBk ? "Dates and departure times can change, so the live calendar on the Book instantly button is the one to trust." : "Dates and departure times can change, so the railroad's own calendar is the one to trust."}`]);
   const price = per((t) => t.free ? "Free to ride" : t.price);
   if (price) q.push([`How much are ${many ? "Christmas train" : nm(main)} tickets${at(main)}?`, `${price} Booking on Rally Takes the Train adds no extra charge.`]);
   const ages = per((t) => t.best_ages);
@@ -1689,7 +1692,7 @@ function trMuseumXmasQs(live, main) {
     ? `Tap Book instantly${bk.length > 1 ? " under the train you want" : ""} near the top of this page. You pick a date and time and pay in the railroad's secure FareHarbor checkout, which opens in a new tab, and your tickets come by email from the railroad.${sold.length ? ` ${sold.map(nm).join(" and ")} ${sold.length > 1 ? "are" : "is"} sold out for ${Y}; tap Get 2027 alerts to hear when tickets go on sale.` : ""}`
     : sold.length ? `${the(main)} is sold out for ${Y}. Tap Get 2027 alerts near the top of this page and we will email you as soon as ${Y + 1} tickets go on sale.` : "";
   if (how) q.push([`How do I book ${many ? "Christmas train" : nm(main)} tickets${at(main)}?`, how]);
-  return q.map(([a, b]) => [a.replace(/^What ages is the the /i, "What ages is the "), b.replace(/\.\.+/g, ".")]);
+  return q.map(([a, b]) => [a.replace(/^What ages is the the /i, "What ages is the "), b.replace(/\.\.+/g, ".").replace(/^[a-z]/, (c) => c.toUpperCase())]);
 }
 function trMuseumXmasFaq(html, path, live, main) {
   const qs = trMuseumXmasQs(live, main); if (!qs.length) return html;
@@ -2333,6 +2336,19 @@ var MUSEUM_HERO = {
   },
   // Dec 8 2026: one wide photo instead of a mosaic, so the two museum pages do not look alike; the other photos are
   // used inside the post (served from the same R2 route, listed in "more")
+  // Dec 9 2026: the Arcade depot on a snowy Wonderland Express evening (the railroad's FareHarbor listing), then steam
+  "/museums/arcade-and-attica-railroad-new-york": {
+    variant: "band",
+    credit: { name: "Arcade & Attica Railroad", url: "https://www.aarailroad.com/" },
+    photos: [
+      { key: "aa-depot", w: 1274, h: 956, src: "https://cdn.filestackcontent.com/O4D4K5QySgKhEZ65QRIc",
+        alt: "The orange Arcade and Attica depot in falling snow at night, with a lit Christmas tree, a red sleigh and string lights along the roof", cap: "The Arcade depot on a Wonderland Express evening" },
+    ],
+    more: [
+      { key: "aa-steam", w: 2048, h: 1077, src: "https://cdn.filestackcontent.com/2iJ75fQdQyqanljOAAyu", alt: "Steam engine No. 18 pulling orange coaches along a leaf-covered track through autumn woods", cap: "No. 18 in the fall foliage" },
+      { key: "aa-cars", w: 1255, h: 956, src: "https://cdn.filestackcontent.com/tdaocsSfRy2418Szobrn", alt: "Snow falling at night on the Arcade yard, with Christmas lights on the station and a lit coach on the track", cap: "The yard on a December night" },
+    ],
+  },
   "/museums/arkansas-and-missouri-railroad-springdale": {
     variant: "band",
     credit: { name: "Arkansas & Missouri Railroad", url: "https://www.amrailroad.com/" },
@@ -2630,7 +2646,9 @@ function trMuseumHero(html, path, T) {
     const d = trLocal(t.tz).day; if (trDayState(t, d) === "ended" || t.status === "cancelled") continue;
     const n = trNextRun(t, d); if (!n || !t.exact) continue;
     const nm = trShortName(t).replace(/^Magical /, "").replace(/ at .*$/, "");
-    now = `<p class="rtt-mh__now"><i aria-hidden="true"></i><a href="${html.includes('id="trains"') ? "#trains" : E(t.page)}">${E(nm)}: next train ${n === d ? "today" : E(trDateLong(n))}</a></p>`;
+    // Dec 9 2026: a train with every seat gone says so (the Arcade & Attica's Wonderland Express), not "next train"
+    const sold = t.sold_out || trCmpState(t, d)[2] === "sold";
+    now = `<p class="rtt-mh__now"><i aria-hidden="true"></i><a href="${html.includes('id="trains"') ? "#trains" : E(t.page)}">${E(nm)}: ${sold ? `sold out for ${TR_YEAR}` : `next train ${n === d ? "today" : E(trDateLong(n))}`}</a></p>`;
     break;
   }
   const ph = H.photos, cr = H.credit;

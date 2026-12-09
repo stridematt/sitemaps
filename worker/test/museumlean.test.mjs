@@ -92,6 +92,13 @@ t("schema: one graph, Events sell tickets with prices and place, no off-topic or
   const main2 = JSON.parse(JSON.stringify(main)); main2["@graph"].find((n) => n["@id"] === M + "museum").address.addressLocality = "Springdale";
   const o2 = museumLd(h.replace(JSON.stringify(main), JSON.stringify(main2)).replace(JSON.stringify(mx), JSON.stringify(away)));
   const ev2 = JSON.parse(o2.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])["@graph"].find((n) => n["@id"] === M + "ev2");
-  assert.equal(ev2.location.address.addressLocality, "Monett"); assert.ok(!ev2.location.address.streetAddress && !ev2.location.geo, "no museum address on a train from another town");
+  assert.equal(ev2.location.address.addressLocality, "Monett");
+  // a trip priced fare by fare (a list of Offers) still prices the Event, and a sold-out train stays SoldOut (Arcade & Attica)
+  const fh2 = "https://fareharbor.com/embeds/book/co/items/222/?asn=fhdn";
+  const main3 = JSON.parse(JSON.stringify(main)); main3["@graph"].push({ "@type": "TouristTrip", "@id": M + "trip2", offers: [{ "@type": "Offer", price: 40, priceCurrency: "USD", url: fh2 }, { "@type": "Offer", price: 33, priceCurrency: "USD", url: fh2 }] });
+  const sold = { "@context": "https://schema.org", "@graph": [{ "@type": "Event", "@id": M + "ev3", name: "Wonderland", startDate: "2026-12-12", location: { "@type": "Place", name: "Depot" }, offers: { "@type": "Offer", price: 33, url: fh2, availability: "https://schema.org/SoldOut" } }] };
+  const o3 = museumLd(h.replace(JSON.stringify(main), JSON.stringify(main3)).replace(JSON.stringify(mx), JSON.stringify(sold)));
+  const ev3 = JSON.parse(o3.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])["@graph"].find((n) => n["@id"] === M + "ev3");
+  assert.equal(ev3.offers.lowPrice, 33); assert.equal(ev3.offers.highPrice, 40); assert.equal(ev3.offers.availability, "https://schema.org/SoldOut", "sold out stays sold out"); assert.ok(!ev2.location.address.streetAddress && !ev2.location.geo, "no museum address on a train from another town");
 });
 console.log(`${n} museum lean tests passed`);

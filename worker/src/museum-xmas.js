@@ -27,10 +27,22 @@ export const MUSEUM_XMAS = {
     why: "'age of steam roundhouse tickets' (44 impressions) leads, then the museum's name." },
   "/museums/arcade-and-attica-railroad-new-york": {
     rides: ["ny-arcade"],
-    titles: ["Arcade & Attica Railroad {year}: Santa's Wonderland Express", "Arcade Train Ride {year}: Santa's Wonderland Express"],
-    h1: "Arcade & Attica Railroad: Santa's Wonderland Express ({year})",
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard). Search Console, 90 days: this page owns the
+    // railroad and the town ('arcade train ride' 348 impressions at 7.5, 'arcade and attica railroad' 291 at 9.9,
+    // 'attica train ride' 241 at 7.7, 'arcade railroad' 81, schedule and tickets searches near 100 more at 5 to 8).
+    // The Wonderland Express is sold out for 2026 and its ride page owns its name, so the title and H1 lead with the
+    // town's train ride and the railroad, not the Christmas train. 'polar express arcade' searches (about 100) get the
+    // page's own answer: this is not a licensed Polar Express.
+    titles: ["Arcade Train Ride {year}: Arcade & Attica Railroad Tickets", "Arcade & Attica Railroad Train Rides {year}: Tickets, Schedule"],
+    h1: "Arcade & Attica Railroad Tickets and Schedule: Steam, Fall Foliage and Christmas Train Rides ({year})",
+    desc: "Arcade & Attica Railroad train rides from Arcade, NY in {year}: the steam, fall foliage and Christmas trains, with dates, fares and what is still on sale.",
     lead: "Santa's Wonderland Express: a heated train from Arcade to a North Pole at Curriers to see Santa and live reindeer, with cookies and cocoa.",
-    why: "1,128 impressions: 'arcade train ride' (230) and 'arcade and attica railroad' (159) lead; 'polar express arcade ny' (57) is the Christmas query, but this is not a licensed Polar Express, so the title names the real ride." },
+    // facts: aarailroad.com history and ride pages, as researched for the page's story section (1917 purchase by 365
+    // stockholders for $79,000; no layoffs through the Depression; No. 18, a 1920 ALCO 2-8-0 bought in 1962; the only
+    // steam railroad in New York State running regular passenger trips, in the railroad's words)
+    histLine: "The 365 neighbors who bought their railroad in 1917, and the 1920 steam engine you ride behind",
+    hook: "In 1917 the railroad through Arcade was about to be shut down, so the farmers and shopkeepers along it bought it. Some 365 of them raised $79,000, and the little corporation they formed still owns the line. It hauled milk, cheese and coal, kept every employee on through the Depression, and in 1962 brought back steam to win riders. Today your family rides behind No. 18, a 1920 steam engine that burns soft coal, on what the railroad calls the only steam line in New York State running regular passenger trips.",
+    why: "Dec 9 2026, Search Console 90 days: 'arcade train ride' (348, position 7.5), 'arcade and attica railroad' (291, 9.9), 'attica train ride' (241, 7.7), 'arcade railroad' (81), 'attica arcade railroad' (56), 'arcade & attica railroad tickets price' (55, 5). Earlier: 'arcade train ride' (230), 'arcade and attica railroad' (159). Christmas searches are small and the Wonderland Express is sold out." },
   "/museums/arkansas-and-missouri-railroad-springdale": {
     rides: ["ar-springdale", "ar-vanburen", "mo-monett"],
     // Dec 9 2026 (Matt: the next page after Colebrookdale, "as good as the model"). Search Console, 90 days: this page owns

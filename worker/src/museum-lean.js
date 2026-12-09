@@ -121,6 +121,7 @@ function museumLd(html) {
   const photo = G.find((n) => typeOf(n).includes("ImageObject") && n.contentUrl);
   const itemOf = (u) => (String(u || "").match(/\/items\/(\d+)\//) || [])[1] || "";
   const trips = G.filter((n) => typeOf(n).includes("TouristTrip") && n.offers);
+
   const place = (loc) => {
     if (!loc || !museum) return loc;
     const a = museum.address && typeof museum.address === "object" ? museum.address : null;
@@ -131,9 +132,18 @@ function museumLd(html) {
     return { ...loc, ...(a ? { address: { ...a } } : {}), ...(museum.geo ? { geo: { ...museum.geo } } : {}) };
   };
   const seller = byId.get(museum["@id"].replace(/#museum$/, "#operator")) ? { "@id": museum["@id"].replace(/#museum$/, "#operator") } : undefined;
+  // Dec 9 2026: a trip's offers can be one AggregateOffer or a list of Offers (one per fare); the Event keeps its own
+  // availability (a sold-out train stays SoldOut, the Arcade & Attica's Wonderland Express)
+  const offs = (t) => [].concat(t.offers || []).filter((o) => o && typeof o === "object");
+  const tripItem = (t) => offs(t).map((o) => itemOf(o.url)).find(Boolean) || "";
   const tidyEvent = (ev) => {
-    const it = itemOf(ev.offers && ev.offers.url), trip = it && trips.find((t) => itemOf(t.offers.url) === it);
-    if (trip && trip.offers) ev.offers = { "@type": "AggregateOffer", priceCurrency: trip.offers.priceCurrency || "USD", lowPrice: trip.offers.lowPrice, highPrice: trip.offers.highPrice, availability: "https://schema.org/InStock", url: ev.offers.url, ...(seller ? { seller } : {}) };
+    const eo = [].concat(ev.offers || [])[0] || {};
+    const it = itemOf(eo.url), trip = it && trips.find((t) => tripItem(t) === it);
+    if (trip) {
+      const os = offs(trip), nums = os.flatMap((o) => [o.lowPrice, o.highPrice, o.price]).map(Number).filter((x) => Number.isFinite(x));
+      if (nums.length) ev.offers = { "@type": "AggregateOffer", priceCurrency: os[0].priceCurrency || "USD", lowPrice: Math.min(...nums), highPrice: Math.max(...nums),
+        availability: eo.availability || os[0].availability || "https://schema.org/InStock", url: eo.url, ...(seller ? { seller } : {}) };
+    }
     if (!ev.image && photo) ev.image = [photo.contentUrl];
     ev.location = place(ev.location);
     for (const s of [].concat(ev.subEvent || [])) { s.location = place(s.location); if (!s.image && photo) s.image = [photo.contentUrl]; }
