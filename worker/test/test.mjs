@@ -16,6 +16,7 @@ const clustersText = readFileSync(ROOT + 'tools/clusters.json', 'utf8');
 
 import { DYN } from './paths.mjs';
 import { hubAdsLean } from '../src/hubads.js';
+import { stripAds } from '../src/topstrip.js';
 const pages = {
   '/christmas-events-for-kids': 'christmas-events-for-kids.html',
   '/christmas-events/denver-co': DYN + 'christmas-events_denver-co.html',
@@ -144,7 +145,8 @@ await t('tagged pages: every inline script still compiles; only the planned line
     // the stored script that deleted finished events in the browser is removed from city pages on purpose (they now move to a Past section)
     const src0 = readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8');
     // the events hub: banner blocks out, AdSense on first use of a feature (hubAdsLean, test/hubads.test.mjs)
-    const before = inlineScripts(M.siteDiet(M.noDeadline(path === '/christmas-events-for-kids' ? hubAdsLean(src0) : src0), path))   // Dec 3 2026: code injection blocks only where they run (siteDiet)
+    // Dec 9 2026: the phone strip's script says "Remove Ads" and opens /ad-free (stripAds, test/topstrip.test.mjs)
+    const before = inlineScripts(stripAds(M.siteDiet(M.noDeadline(path === '/christmas-events-for-kids' ? hubAdsLean(src0) : src0), path)))   // Dec 3 2026: code injection blocks only where they run (siteDiet)
       .filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
