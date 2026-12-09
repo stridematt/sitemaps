@@ -1,7 +1,7 @@
 // Header layout, More menu, phone menu grouping, and Login and cart in the footer (src/headnav.js)
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { hnInject, HN_HTML } from "../src/headnav.js";
+import { hnInject, hnSteady, HN_HTML, HS_HTML } from "../src/headnav.js";
 const require = createRequire(import.meta.url);
 
 // injection rules
@@ -97,20 +97,85 @@ let opened = 0; d.querySelector("#header .user-accounts-link a").addEventListene
 legal.querySelector('[data-hn="account"]').click();
 assert.equal(opened, 1, "Log in in the footer opens Squarespace's own account panel");
 
-// scrolling down tucks the second row away, scrolling up brings it back
-const R = d.documentElement;
-const scrollTo = async (y) => { Object.defineProperty(window, "scrollY", { value: y, configurable: true }); window.dispatchEvent(new window.Event("scroll")); await new Promise((r) => setTimeout(r, 40)); };
-await scrollTo(300); await scrollTo(600);
-assert.ok(R.classList.contains("rtt-hn-min"), "compact while reading down");
-await scrollTo(450);
-assert.ok(!R.classList.contains("rtt-hn-min"), "full header when scrolling back up");
-await scrollTo(900); await scrollTo(40);
-assert.ok(!R.classList.contains("rtt-hn-min"), "full header at the top");
+// Dec 9 2026 (Matt: "the header shifts on mobile and desktop on scroll ... so it doesnt move around"): nothing in the
+// header reacts to scrolling. The trains bar leaves with the page (the header moves up by the distance scrolled, up to
+// the bar's height) and comes back the same way; no class ever changes the header's shape.
+{ const sized = (w) => { const oh = Object.getOwnPropertyDescriptor(w.HTMLElement.prototype, "offsetHeight"); Object.defineProperty(w.HTMLElement.prototype, "offsetHeight", { configurable: true, get() { return this.classList.contains("rh-bar") ? (this.hidden ? 0 : 34) : this.id === "header" ? (this.querySelector(".rh-bar:not([hidden])") ? 96 : 62) : oh.get.call(this); } }); };
+  const bar = '<div class="rh-bar"><div class="rh-bar__in"><a class="rh-bar__link" href="/christmas-train-rides">Christmas trains sell out fast. <b>Find a ride in your state</b></a></div></div>';
+  const domS = new JSDOM(html.replace('<header id="header">', '<header id="header">' + bar), { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/our-story", pretendToBeVisual: true,
+    beforeParse(w) { sized(w); w.matchMedia = (q) => ({ matches: /max-width:799px/.test(q), addEventListener() {} }); } });
+  await new Promise((r) => setTimeout(r, 60));
+  const wS = domS.window, dS = wS.document, RS = dS.documentElement, hS = dS.getElementById("header"), cls0 = RS.className;
+  const off = () => hS.style.getPropertyValue("--rtt-hn-off");
+  const scrollTo = async (y) => { Object.defineProperty(wS, "scrollY", { value: y, configurable: true }); wS.dispatchEvent(new wS.Event("scroll")); await new Promise((r) => setTimeout(r, 40)); };
+  assert.equal(off(), "0px", "at the top the bar shows");
+  assert.equal(hS.style.getPropertyValue("--rtt-hn-h"), "96px", "the header's height, for the phone menu");
+  await scrollTo(10); assert.equal(off(), "10px", "the header moves up with the page, pixel for pixel");
+  await scrollTo(33.5); assert.equal(off(), "33.5px");
+  await scrollTo(300); assert.equal(off(), "34px", "and stops once the bar is out of view");
+  await scrollTo(600); assert.equal(off(), "34px");
+  await scrollTo(450); assert.equal(off(), "34px", "scrolling back up changes nothing");
+  await scrollTo(900); await scrollTo(20); assert.equal(off(), "20px", "near the top the bar returns the same way");
+  await scrollTo(-30); assert.equal(off(), "0px", "an overscroll bounce never pushes the header down");
+  assert.equal(RS.className, cls0, "no class on <html> changes while scrolling");
+  assert.equal(RS.style.getPropertyValue("--rtt-hn-off"), "", "set on the header, not on <html>, so only the header restyles");
+  // something else rewrites the header's style attribute: the next scroll frame puts the offset back
+  await scrollTo(700); hS.removeAttribute("style"); await scrollTo(701); assert.equal(off(), "34px");
+  // the reader closes the bar: no offset is left behind
+  dS.querySelector(".rh-bar").hidden = true; wS.dispatchEvent(new wS.Event("resize")); await new Promise((r) => setTimeout(r, 40));
+  assert.equal(off(), "0px"); assert.equal(hS.style.getPropertyValue("--rtt-hn-h"), "62px");
+  // phones: the trains bar is one line ("Find a ride"). Until Dec 9 this never ran: "\s" reached the page as "s".
+  assert.equal(dS.querySelector(".rh-bar__link b").textContent, "Find a ride");
+  assert.match(HN_HTML, /replace\(\/\\s\+in your state\/i/);
+  // a page with no bar at all
+  const domN = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/our-story", pretendToBeVisual: true, beforeParse: sized });
+  await new Promise((r) => setTimeout(r, 60));
+  Object.defineProperty(domN.window, "scrollY", { value: 500, configurable: true }); domN.window.dispatchEvent(new domN.window.Event("scroll")); await new Promise((r) => setTimeout(r, 40));
+  assert.equal(domN.window.document.getElementById("header").style.getPropertyValue("--rtt-hn-off"), "0px"); }
+assert.ok(!/rtt-hn-min/.test(HN_HTML), "no compact state: the header has one shape");
+assert.ok(!/lastY|focusin/.test(HN_HTML), "no scroll-direction logic");
+assert.ok(!/max-height:0/.test(HN_HTML) && !/transition:max-height/.test(HN_HTML), "the nav row never tucks away");
+for (const c of ["rtt-hn", "rtt-hs"]) { const css = c === "rtt-hn" ? HN_HTML : HS_HTML;
+  assert.ok(css.includes(`html.${c} header#header{margin-top:calc(-1*var(--rtt-hn-off,0px))!important}`), "the header moves up by the offset");
+  assert.ok(!/header#header\{[^}]*(top:|transition)/.test(css.replace(/margin-top:/g, "")), "its top (the Christmas Live strip, a Google anchor ad) and that rule's slide are left alone");
+  assert.ok(css.includes(`html.${c}.rh-scrolled #header .rh-bar{max-height:60px}`), "the bar is not collapsed after 60px");
+  assert.ok(css.includes(`html.${c} #header .header-announcement-bar-wrapper,html.${c}.rh-scrolled #header .header-announcement-bar-wrapper{padding-top:4px!important;padding-bottom:4px!important`), "same padding at the top and further down");
+  assert.ok(css.includes(`@media (min-width:800px){html.${c} #header .header-display-desktop .header-title-logo img{width:180px!important;height:50px!important}}`), "same logo size at the top and further down");
+  assert.ok(css.includes(`html.${c}.rtl-has-ms #header .header-menu{padding-top:calc(var(--rtt-hn-h,var(--header-height,96px)) + var(--rtt-anch-top,0px) + 42px - var(--rtt-hn-off,0px))!important}`), "the phone menu starts under the header, wherever the header is"); }
 
-// phones: the logo stays in the compact bar, and the search pill has a short label for it
-assert.ok(!/rtt-hn-min[^{]*header-title-nav-wrapper\{display:none/.test(HN_HTML), "the logo never disappears");
-assert.match(HN_HTML, /rtt-hn-min:not\(\.rtt-hn-open\) #header \.header-display-mobile\{grid-template-areas:"logo search burger"/);
-assert.match(HN_HTML, /\.rtt-ss-btn__s\{display:block/);
+// phones: one bar, always: the logo, the short "Search" pill and the menu button
+assert.match(HN_HTML, /html\.rtt-ss-on\.rtt-hn #header \.header-display-mobile\{display:grid!important;grid-template-columns:auto minmax\(0,1fr\) auto;grid-template-areas:"logo search burger"/);
+assert.ok(!/header-title-nav-wrapper\{display:none/.test(HN_HTML), "the logo never disappears");
+assert.match(HN_HTML, /\.rtt-ss-btn--m \.rtt-ss-btn__s\{display:block/);
+assert.match(HN_HTML, /\.rtt-ss-btn--m \.rtt-ss-btn__t\{display:none\}/);
+assert.match(HN_HTML, /\.rtt-ss-btn--m\{[^}]*height:44px;min-height:44px/, "a full-size touch target");
+
+assert.match(HN_HTML, /@media \(max-width:359px\)\{[^@]*\.rtt-ss-btn--m\{padding:0 10px;gap:7px\}[^@]*\.rh-bar__in\{padding:0 34px 0 10px;font-size:12px\}/, "320px phones: Search and the trains bar are not cut off");
+// an iPad held upright (800 to 919px): an older rule in Squarespace's code injection hides every header link with
+// "christmas" in its address there; with the search layout that left only Christmas Gifts For Kids and More
+assert.match(HN_HTML, /@media \(min-width:800px\) and \(max-width:919px\)\{\nhtml\.rtt-ss-on\.rtt-hn #header \.header-display-desktop \.header-nav-list>\.header-nav-item\{display:flex!important\}\nhtml\.rtt-ss-on\.rtt-hn #header \.header-display-desktop \.rtt-hn-live \.header-nav-item\{display:block!important\}/);
+// the More button is not drawn in the current page's colour
+{ const domC = new JSDOM(html.replace('<div class="header-nav-item header-nav-item--collection"><a href="/christmas-train-rides">', '<div class="header-nav-item header-nav-item--collection header-nav-item--active"><a style="color:rgb(184, 68, 58)" href="/christmas-train-rides">').replace('<a href="/christmas-events-for-kids">Christmas Events</a>', '<a style="color:rgb(20, 33, 61)" href="/christmas-events-for-kids">Christmas Events</a>'), { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/christmas-train-rides", pretendToBeVisual: true });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(domC.window.document.querySelector(".rtt-hn-more > button").style.color, "rgb(20, 33, 61)"); }
+
+// the steady header alone, for the ad-free page (it does not get the rest of the layer)
+{ const pg = '<html lang="en-US" class="x"><head></head><body><header id="header"><div class="header-display-desktop"></div></header><main style="height:5000px">x</main></body></html>';
+  const o = hnSteady(pg);
+  assert.match(o, /<html lang="en-US" class="x rtt-hs">/, "the class is on <html> from the first frame");
+  assert.ok(o.indexOf('id="rtt-hs-css"') > -1 && o.indexOf('id="rtt-hs-css"') < o.indexOf("</head>"), "the style is in <head>");
+  assert.ok(/<script data-cfasync="false" id="rtt-hs">[\s\S]*<\/script><\/body><\/html>$/.test(o), "the script is at the end and skips Rocket Loader");
+  assert.equal(hnSteady(o), o, "once");
+  assert.equal(hnSteady(hnInject(pg, "/x")), hnInject(pg, "/x"), "a page with the header layer is left alone");
+  assert.equal(hnSteady("<html><body>no header</body></html>"), "<html><body>no header</body></html>");
+  assert.ok(!/rtt-ss-on|header-nav-list|user-accounts-link/.test(HS_HTML), "nothing but the steady header");
+  const domA = new JSDOM(o.replace('<header id="header">', '<header id="header"><div class="rh-bar"></div>'), { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/ad-free", pretendToBeVisual: true,
+    beforeParse(w) { Object.defineProperty(w.HTMLElement.prototype, "offsetHeight", { configurable: true, get() { return this.classList.contains("rh-bar") ? 52 : this.id === "header" ? 110 : 0; } }); } });
+  await new Promise((r) => setTimeout(r, 60));
+  const hA = domA.window.document.getElementById("header");
+  assert.equal(hA.style.getPropertyValue("--rtt-hn-off"), "0px");
+  Object.defineProperty(domA.window, "scrollY", { value: 400, configurable: true }); domA.window.dispatchEvent(new domA.window.Event("scroll")); await new Promise((r) => setTimeout(r, 40));
+  assert.equal(hA.style.getPropertyValue("--rtt-hn-off"), "52px"); }
 
 // a page without the header search keeps Live in the nav
 const dom2 = new JSDOM(html.replace('<script>document.documentElement.classList.add("rtt-ss-on")</script>', ""), { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/christmas-events-for-kids", pretendToBeVisual: true });
