@@ -118,6 +118,26 @@ the railroad's name and its town), then the page totals for the museum page and 
 | The railroad's name: "<railroad> tickets", "<railroad> schedule", "<railroad> christmas", car names, the line's name | Museum guide | The ride pages never use the railroad's name in their titles |
 | The train's own name ("santa's polar bear express boyertown pa") and "<town> santa train" or "<town> christmas train" | Ride page | Their titles are "<Town>, ST Santa Train {year}" and "<Town>, ST Christmas Train {year}" |
 
+**Maximize CTR (Matt, Dec 9: "make sure we are using Supermetrics to optimize pages so we maximize CTRs").** Pull the
+page's queries with `ctr` and `position` (Supermetrics `GW`, 90 days and 28 days). For every query with 20 or more
+impressions, compare its CTR with what a result at that position usually gets:
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 to 7 | 8 to 10 | 11 to 15 |
+|---|---|---|---|---|---|---|---|---|
+| Typical CTR | 28% | 15% | 11% | 8% | 7% | 5% | 3% | 1.5% |
+
+A query well under its line is a title and description problem, not a ranking problem: the page shows and nobody
+picks it. Rewrite for that query:
+- Put the searcher's own words first, in their order ("Arcade Train Ride 2026", not "Arcade & Attica Railroad 2026:
+  Train Rides"), then the railroad's name if it is not already there.
+- Promise the thing the official site does not show at a glance: every date and departure, every fare, what is still
+  on sale, sold out or the next date. Words that earn clicks on these pages: Tickets, Schedule, Fares, Dates, 2026.
+- The description answers the search in the first 100 characters and ends with what the page has that others do
+  not (live prices, every car, the history). No train names, no prices (rules above).
+- Brand searches where the official site ranks first (CTR under 1% at position 7 to 10 is normal there): win the
+  second click with "Tickets and Schedule" wording rather than chasing the brand.
+Record the queries, positions and CTRs you used in the entry's `why`, so the next check 28 days later has a baseline.
+
 **Write the museum page's fields for its own searches only.**
 - Title (60 or fewer characters): `<Railroad> Tickets {year}: Christmas Trains`. The railroad's name and "Tickets" first
   (that is the search), the season after. Never "<Town> Christmas", never a train's own name, never a price.
@@ -315,13 +335,17 @@ Arkansas & Missouri (Dec 9) was done with exactly these steps; its post builder 
      name.
    - Sources: add the history reference and the railroad's history page; update the checked date.
    - Voice scan: no em or en dashes, no exclamation marks outside the kids section, no "magical".
-10. **Publish the post**: commit the old and new bodies to the branch (`tools/museum-posts/<slug>.prev.html` and
+10. **Publish date to today** (Matt, Dec 9): with the post body, set the BlogPosting's `datePublished` and
+    `dateModified` in the post's JSON-LD to the moment of publishing (`2026-12-09T09:15:00-08:00`, Pacific time) and the
+    post's `publishOn` in Squarespace to the same moment (the text-post JSON's `publishOn`, milliseconds). Done for
+    Colebrookdale, Arkansas & Missouri and Arcade & Attica on Dec 8 at 23:31 Pacific.
+11. **Publish the post**: commit the old and new bodies to the branch (`tools/museum-posts/<slug>.prev.html` and
     `.html`), push, and in the Squarespace tab fetch both from `raw.githubusercontent.com/stridematt/sitemaps/<full commit
     sha>/...` (a branch name is cached for about five minutes and serves the old file).
     Check that the stored `value.html` has the same SHA-256 as `.prev.html`, back up to IndexedDB, PUT the new body in
     `value.html` and `value.wysiwyg.source`, and read it back (section 6).
-11. **Worker PR**: tests (`museumlean`, `lightframe`, `trains`, plus the full suite), `mergeable_state`, PR link to Matt.
-12. **QA** the served page before and after the merge: `audit_page.py` (every line ok), the layout and axe script at
+12. **Worker PR**: tests (`museumlean`, `lightframe`, `trains`, plus the full suite), `mergeable_state`, PR link to Matt.
+13. **QA** the served page before and after the merge: `audit_page.py` (every line ok), the layout and axe script at
     320 to 1360px with every fold open (no overflow, no violations), screenshots of the Christmas, history and trips
     sections at 390 and 1360, the structured data (one block, every Event with offers and its own place, zero dangling
     references), and both directions of the links (section 3c).
@@ -351,8 +375,8 @@ Read this before starting the next page; each point cost time on the A&M.
    that must match once; rerunning it on the old body gives the new one, and it shows the next agent what changed.
 9. **Matt merges within minutes.** Push everything, docs included, before opening the PR. A commit pushed after the
    merge needs its own PR (check `gh api repos/stridematt/sitemaps/pulls/<N> --jq .head.sha`).
-10. **Keep a title that was set the same week** unless Search Console says it is wrong; change the H1, description and
-    opener instead.
+10. **A title set the same week stays only if its CTR is on its line** (the CTR table in section 3a). A title under
+    the line gets rewritten for the query it is missing.
 11. **History from an encyclopedia makes the best hook.** The railroad's own history page gave the company story
     (1986, Burlington Northern, freight); the Encyclopedia of Arkansas gave the human one (300 men, the switchback, the
     renamed town, the date stone brought home in 2007). Use both, cite both in Sources.
@@ -410,6 +434,16 @@ give any table that scrolls `tabindex="0" role="region" aria-label="..."`.
 | Fold ads added after the page settled kept the same "Advertisement" label (axe: landmark-unique) | The fold ad script numbers every ad label when it adds one |
 | A fix to a published post was fetched from a raw.githubusercontent.com branch URL and the old file came back (cached) | Fetch by full commit sha |
 | `museumLd` read a trip's offers only as one AggregateOffer, so a trip priced fare by fare gave the Event no price, and it set every Event InStock | Prices from either shape; the Event's own availability wins |
+
+## 9d. Running several agents (Dec 9)
+
+Four agents at a time, each on one page, with a lead. Notes go to `/home/claude/museum-queue/board2.md` (one line each,
+`- [agent N HH:MM] note`); claims are `mkdir /home/claude/museum-queue/claims2/<slug>`; the order is
+`/home/claude/museum-queue/queue2.txt` (impressions, 28 days). Each agent works in its own git worktree and branch
+(`museums/<slug>`), changes only its page's post, its `MUSEUM_XMAS` and `MUSEUM_HERO` entries, its ride data lines and
+its builder files, and does not open a PR: the lead reviews the page against the model, merges the branches into one
+PR and owns every change to shared code (`museum-lean.js`, functions in `trains.js`, tests, this playbook). The shared
+Chrome tab is for short fetch-based scripts only: never navigate it, and write only to your own post.
 
 ## 10. Status and open items
 
