@@ -25,12 +25,23 @@ window.RRP = (() => {
   };
   // the code block that holds the page (authoritative) and its stale editor copy
   const setBody = (post, html) => { const b = post.body.layout.rows[0].columns[0].blocks[0]; b.value.html = html; if (b.value.wysiwyg) b.value.wysiwyg.source = html; };
-  const put = async (url, post) => (await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': crumb() }, body: JSON.stringify(post) })).status;
+  // Dec 9 2026: Squarespace answers HTTP 200 with {"crumbFail":true} on the first write after a page load and rotates the
+  // crumb cookie; the retry then works. Every write goes through send(), which retries on crumbFail and reports any error.
+  const send = async (url, method, body) => {
+    for (let i = 0; i < 3; i++) {
+      const u = url.replace(/([?&])crumb=[^&]*/, '$1crumb=' + crumb());
+      const r = await fetch(u, { method, headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': crumb() }, body: JSON.stringify(body) });
+      const b = await r.json().catch(() => ({}));
+      if (b.crumbFail) continue;
+      return { status: r.status, ok: !b.error, error: b.error, urlId: b.urlId };
+    }
+    return { status: 0, ok: false, error: 'crumb' };
+  };
+  const put = async (url, post) => send(url, 'PUT', post);
   const clean = (t) => { for (const k of ['id', 'fullUrl', 'addedOn', 'updatedOn', 'publishOn', 'pushedServices', 'pendingPushedServices', 'shareStates', 'commentCount', 'unsaved']) delete t[k]; return t; };
   const post = async (cid, t) => {
     t.publishOn = Date.now() - 60000; t.workflowState = 1;   // published now
-    const r = await fetch('/api/content/blogs/' + cid + '/text-posts?crumb=' + crumb(), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': crumb() }, body: JSON.stringify(t) });
-    const b = await r.json().catch(() => ({})); return { status: r.status, urlId: b.urlId };
+    return send('/api/content/blogs/' + cid + '/text-posts?crumb=' + crumb(), 'POST', t);
   };
   return {
     // replace a live post's page with the file at a commit (guides and event pages alike)

@@ -141,7 +141,7 @@ await t("what families are picking: plans and search opens of events on this pag
 await t("best experiences to book: photo cards with their open days, marked sponsored, above the lists", () => {
   const s = wk.slice(wk.indexOf('id="book"'), wk.indexOf("</section>", wk.indexOf('id="book"')));
   assert.ok(s.includes("Christmas experiences to book in New York City this weekend"));
-  assert.ok(s.includes('href="/__rtt/book/fh-1?from=wk_card" rel="sponsored nofollow"') && s.includes("Spots Saturday") && s.includes("From $59") && s.includes("Book now"));
+  assert.ok(s.includes('href="/__rtt/book/fh-1?from=wk_card" target="_blank" rel="sponsored nofollow noopener"') && s.includes("Spots Saturday") && s.includes("From $59") && s.includes("Book now"));
   assert.ok(s.includes("We earn a commission"));
   assert.ok(wk.indexOf('id="book"') < wk.indexOf('id="today"'));
   assert.match(wk, /<nav class="rtt-wk__nav"[^>]*><a href="#book">Book<\/a><a href="#watch">Watch live<\/a><a href="#today">/);
@@ -326,29 +326,28 @@ await t("parents first: intro, date night and the kids question", () => {
   assert.match(ans["Where can we go for a Christmas date night in NYC this weekend?"], /Winter Village at Bryant Park \(Saturday until 10\Wpm, Manhattan, free\)/);
   assert.ok(wk.includes("Date night and after dark in New York City this weekend"));
 });
-await t("booking stays on the page: the experience cards open FareHarbor in a sheet, counted as before", async () => {
+await t("booking opens FareHarbor in a new tab (Dec 9 2026, Matt), counted as before", async () => {
   const { JSDOM } = await import("jsdom");
   const js = wk.match(/<script id="rtt-wk-book" data-rtt-inline>([\s\S]*?)<\/script>/);
-  assert.ok(js, "the sheet script is on a page with booking cards");
-  assert.ok(wk.includes("#rtt-wkbk{"), "and its styles");
+  assert.ok(js, "the booking script is on a page with booking cards");
   const dom = new JSDOM(`<!doctype html><body><div data-city="New York City"><section id="book"><ul><li><a href="/__rtt/book/fh%3Aco%3A1?from=wk_card" data-wk-book="fh:co:1" data-wk-nm="Santa Cruise" data-wk-pos="2" data-wk-lo="35" data-wk-cur="USD">Book</a><a href="/__rtt/book/fh%3Aco%3A1?from=wk_time&a=7" data-wk-book="fh:co:1" data-wk-slot="7" data-wk-t="2026-12-12 17:30">5:30 pm</a></li></ul></section></div></body>`, { runScripts: "outside-only", url: SITE + NEW + "/this-weekend" });
   const w = dom.window, ev = []; w.gtag = (...a) => ev.push(a); w.eval(js[1]);
-  const c = new w.MouseEvent("click", { bubbles: true, cancelable: true }); w.document.querySelector("a").dispatchEvent(c);
-  assert.ok(c.defaultPrevented);
-  const sh = w.document.getElementById("rtt-wkbk"); assert.ok(sh && !sh.hidden);
-  assert.ok(sh.querySelector("iframe").src.startsWith(SITE + "/__rtt/book/fh%3Aco%3A1?from=wk_card&g4=yes&back="), "through the counted redirect, with FareHarbor's GA4 linking");
-  assert.ok(ev.some((e) => e[1] === "wk_book" && e[2].id === "fh:co:1" && e[2].lightframe === "sheet"));
+  const a = w.document.querySelector("a"), c = new w.MouseEvent("click", { bubbles: true, cancelable: true });
+  a.addEventListener("click", (e) => e.preventDefault());   // jsdom: stop the navigation itself
+  a.dispatchEvent(c);
+  assert.equal(a.target, "_blank", "the link opens in a new tab");
+  assert.ok(!w.document.getElementById("rtt-wkbk"), "no in-page sheet");
+  assert.ok(ev.some((e) => e[1] === "wk_book" && e[2].id === "fh:co:1" && e[2].lightframe === "new_tab"));
   // Dec 7 2026: detailed booking analytics (src/bktrack.js)
   const op = ev.find((e) => e[1] === "booking_open"); assert.ok(op, "booking_open");
   assert.deepEqual([op[2].surface, op[2].placement, op[2].offer_id, op[2].item_name, op[2].partner, op[2].city, op[2].list_position, op[2].value, op[2].currency], ["weekend", "wk_card", "fh:co:1", "Santa Cruise", "co", "New York City", 2, 35, "USD"]);
   const si = ev.find((e) => e[1] === "select_item"); assert.ok(si && si[2].items[0].item_name === "Santa Cruise" && si[2].items[0].item_brand === "co" && si[2].items[0].price === 35, "select_item with the experience");
-  sh.querySelector("iframe").dispatchEvent(new w.Event("load")); sh.querySelector("iframe").dispatchEvent(new w.Event("load"));
-  assert.ok(ev.some((e) => e[1] === "booking_progress" && e[2].fh_pages === 1), "a second page inside FareHarbor is progress");
-  sh.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); assert.ok(sh.hidden, "a tap outside closes it");
-  const cl = ev.find((e) => e[1] === "booking_close"); assert.ok(cl && cl[2].method === "outside" && cl[2].fh_pages === 1 && typeof cl[2].seconds_open === "number", "booking_close with how and how long");
+  assert.ok(ev.some((e) => e[1] === "booking_new_tab"), "booking_new_tab");
   // a time button: placement and slot
-  w.document.querySelector("[data-wk-slot]").dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  const ts = w.document.querySelector("[data-wk-slot]"); ts.addEventListener("click", (e) => e.preventDefault());
+  ts.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
   const op2 = ev.filter((e) => e[1] === "booking_open")[1]; assert.ok(op2 && op2[2].placement === "wk_time" && op2[2].slot_time === "2026-12-12 17:30" && op2[2].item_name === "Santa Cruise", "the time button carries its slot and the card's name");
+  assert.equal(ts.target, "_blank");
 });
 await t("booking cards: real times, spots left, a family-of-four price, and every link tagged by placement", () => {
   const s = wk.slice(wk.indexOf('id="book"'), wk.indexOf("</section>", wk.indexOf('id="book"')));
