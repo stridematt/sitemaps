@@ -108,6 +108,11 @@ const push = (perm, answer) => (w) => {
   assert.equal(b.getAttribute("aria-expanded"), "true");
   assert.ok(t.q(".rtb").classList.contains("seen"), "pressed: the phone pulse stops");
   assert.ok(t.q(".rtn .rtn-i svg") && !t.q(".rtn img") && !/cloudinary|<img/.test(BELL_JS), "the card's circle is the bell in its hat, not a picture to download");
+  // Dec 8 2026: the card says what Christmas Live is and links to it twice (the title and "Watch now")
+  assert.match(t.q(".rtn b").textContent, /^Watch Christmas happen in real time on Christmas Live$/);
+  assert.match(t.q(".rtn-d").textContent, /more than 900 cities around the world\. See what an event is like before you go\./);
+  for (const a of [t.q(".rtn b a"), t.q("a.rtn-w")]) assert.match(a.getAttribute("href"), /^\/christmas-live-around-the-world\?utm_source=site&utm_medium=notify-invite&utm_campaign=christmas-live$/);
+  assert.equal(t.q("a.rtn-w").textContent, "Watch now");
   assert.equal(t.w.__asked || 0, 0, "opening the card never asks the browser");
   t.click(".rtn-y"); await wait(30);
   assert.equal(t.w.__asked, 1);
@@ -174,6 +179,19 @@ const push = (perm, answer) => (w) => {
   t.click("a.rtn-c");
   assert.equal(t.w.localStorage.getItem("rg-rem"), "1");
   assert.match(t.q(".rtn-t").textContent, /Save the event in your calendar/);
+  t.w.close();
+
+  // "Watch now" is a link to the page, not a calendar reminder; the globe page itself does not get it
+  t = await bell(push("default", "default"));
+  t.click(".rtb-b");
+  t.q("a.rtn-w").addEventListener("click", (e) => e.preventDefault());
+  t.click("a.rtn-w");
+  assert.equal(t.w.localStorage.getItem("rg-rem"), null);
+  assert.ok(t.events.includes("live_push_invite_globe_click"), String(t.events));
+  t.w.close();
+  t = await bell(push("default", "default"), "/christmas-live-around-the-world");
+  t.click(".rtb-b");
+  assert.ok(t.q(".rtn-d") && t.q(".rtn-y") && !t.q("a.rtn-w"));
   t.w.close();
 
   // not shown: already on, a reminder saved, No thanks, the kids view, checkout
