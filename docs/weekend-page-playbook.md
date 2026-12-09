@@ -226,7 +226,8 @@ All in `worker/src/index.js` unless noted. Search for these names:
      lead with. Leave it out if the city has no single landmark parents ask about.
 3. Inbound links need nothing extra: `wkInbound` loops over `WK_MOVED`, so every event page that links to the city's guide
    gets "More on this weekend in <short>", the guide at `WK_CITY[...].state` gets the same callout, and `wkHubLinks`
-   adds the city to the hub's "City by city" line.
+   adds the city to the hub's "This weekend, city by city" list (city buttons, folded to three by the hub's "Show N
+   more" button since Dec 9 2026; the list was one sentence of links and became a wall of text at 93 cities).
 4. Add `worker/test/wk-city-<city>.test.mjs` (copy `wk-city-chicago-il.test.mjs`).
 5. Run every test: `for t in worker/test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
    (`heal` and `sqsp` fail on main too; anything else failing is yours).

@@ -1883,11 +1883,30 @@ function wkInbound(html, path) {
   return out;
 }
 // the events hub's "this weekend" section names the cities that have their own weekend page
+/* Dec 9 2026 (Matt, with a screenshot: "this is broken on main christmas events page fix this"): the "City by city"
+   line was one sentence of links. It was written for the first few cities; with 93 it had grown into a grey wall of
+   text over a thousand pixels tall. The same links are now a list of city buttons under their own heading, and the
+   hub's "Show N more" fold (hubnet.js HUB_MORE_JS, Matt's Dec 4 rule: show 3, fold the rest) cuts it to three. Every
+   link is still in the page and still says "Christmas events in <city> this weekend": the city name shows, the other
+   words are rtt-sr text, as on the hub's country rows. The three best-known cities lead, the rest are A to Z.
+   Why the wall was grey: a link with no class inside a hub paragraph (rtt-hx__p) had no colour of its own and took the
+   site theme's pale grey (rgb 168 166 161 on cream, about 2 to 1). The last rule gives those links the hub's red and
+   an underline; on Dec 9 that was three more links, all in the city guides section ("search by town...", "Search for
+   it", "how we check every event"). */
+var WK_HUB_FIRST = ["New York City", "Los Angeles", "Chicago"];
+var WK_HUB_CSS = `<style id="rtt-wkc-css">h3.rtt-wkc__h{margin:18px 0 10px!important;padding:0!important;font:800 17px/1.3 Nunito,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#2b2622!important}ul.rtt-wkc__l{display:flex;flex-wrap:wrap;gap:8px;list-style:none!important;margin:0 0 6px!important;padding:0!important}.rtt-wkc__l li{margin:0!important;padding:0!important}.rtt-wkc__l li::before{display:none!important}.rtt-wkc__l a{position:relative;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid rgba(43,38,34,.2);border-radius:999px;background:#fff;color:#2b2622!important;text-decoration:none!important;font:800 15px/1.2 Nunito,system-ui,sans-serif}.rtt-wkc__l a:hover{border-color:#b8443a;color:#b8443a!important}.rtt-wkc__l a:focus-visible{outline:3px solid #2b2622;outline-offset:2px}.rtt-wkc__l .rtt-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}#rtt-hx .rtt-hx__p a:not([class]){color:#b8443a!important;text-decoration:underline!important;text-underline-offset:2px}</style>`;
 function wkHubLinks(html) {
-  const ls = [...WK_MOVED].map((ob) => [wkNewBase(ob), WK_CITY[ob]]).filter(([nb, C]) => nb && C);
+  const ls = [...WK_MOVED].map((ob) => [wkNewBase(ob), WK_CITY[ob]]).filter(([nb, C]) => nb && C && C.city);
   if (!ls.length || !html.includes('id="this-weekend"') || html.includes('data-wkx="hub"')) return html;
-  const add = `<p class="rtt-hx__p" data-wkx="hub">City by city: ${ls.map(([nb, C]) => `<a href="${nb}/this-weekend">Christmas events in ${C.city} this weekend</a>`).join(", ")}.</p>`;
-  return html.replace(/(<section class="rtt-hx__sec xn-wk" id="this-weekend"[\s\S]*?<\/ul>)/, `$1${add}`);
+  const lead = (C) => { const i = WK_HUB_FIRST.indexOf(C.city); return i < 0 ? WK_HUB_FIRST.length : i; };
+  ls.sort((x, y) => lead(x[1]) - lead(y[1]) || String(x[1].city).localeCompare(String(y[1].city), "en"));
+  const add = `<h3 class="rtt-wkc__h" id="xn-wkc-h">This weekend, city by city</h3><ul class="rtt-wkc__l" role="list" aria-labelledby="xn-wkc-h" data-wkx="hub">${ls.map(([nb, C]) => `<li><a href="${nb}/this-weekend"><span class="rtt-sr">Christmas events in </span><span class="rtt-wkc__n">${C.city}</span><span class="rtt-sr"> this weekend</span></a></li>`).join("")}</ul>`;
+  const m = html.match(/<section class="rtt-hx__sec xn-wk" id="this-weekend"[\s\S]*?<\/ul>/);
+  if (!m) return html;
+  const k = m.index + m[0].length; let out = html.slice(0, k) + add + html.slice(k);
+  // the styles go in the head with the hub's other styles (in front of the list when there is no head)
+  const hd = out.indexOf("</head>");
+  return hd > 0 && hd < k ? out.slice(0, hd) + WK_HUB_CSS + out.slice(hd) : out.slice(0, k) + WK_HUB_CSS + out.slice(k);
 }
 // every city with a moved weekend page and its settings (for test/wkcity.test.mjs, which checks each new city)
 function wkCities() { return { moved: [...WK_MOVED], cities: WK_CITY }; }
