@@ -1673,7 +1673,10 @@ function trMuseumXmas(html, path, T) {
 // Search Console (tickets, prices, schedule, the train by name). The 20 stay as they are, in the page and in FAQPage.
 function trMuseumXmasQs(live, main) {
   // the train's own name without "at the Danbury Railway Museum" (the question adds the railroad once)
-  const Y = TR_YEAR, nm0 = (t) => { const a = trShortName(t).replace(/^Magical /, ""), b = a.replace(/\s+(?:at|on|from) (?:the )?[A-Z].*$/, "").trim(); return b.length > 3 ? b : a; };
+  // Dec 9 2026: only the railroad's own name is cut ("Christmas at the Station" stays whole at Heart of Dixie)
+  const esc = (x) => String(x || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const Y = TR_YEAR, nm0 = (t) => { const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
+    const b = r ? a.replace(new RegExp(`\\s+(?:at|on|from) (?:the )?${esc(r)}.*$`, "i"), "").trim() : a; return b.length > 3 ? b : a; };
   const town = (t) => String(t.town || "").split(" to ")[0];
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
   const the = (t) => /^the /i.test(nm(t)) ? nm(t) : `the ${nm(t)}`;
