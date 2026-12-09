@@ -2349,6 +2349,22 @@ var MUSEUM_HERO = {
       { key: "aa-cars", w: 1255, h: 956, src: "https://cdn.filestackcontent.com/tdaocsSfRy2418Szobrn", alt: "Snow falling at night on the Arcade yard, with Christmas lights on the station and a lit coach on the track", cap: "The yard on a December night" },
     ],
   },
+  // Dec 9 2026 (museum agent 2): the Calera & Shelby locomotive in Christmas lights at dusk, from the North Pole Express
+  // FareHarbor listing; the 21:9 crop at 50% 58% keeps the whole engine and the lit coaches. Santa aboard, the 1910
+  // Frisco coach and the fall woods follow
+  "/museums/heart-of-dixie-railroad-museum-calera-alabama": {
+    variant: "band",
+    credit: { name: "Heart of Dixie Railroad Museum", url: "https://www.hodrrm.org/" },
+    photos: [
+      { key: "hod-npe-night", w: 1900, h: 1080, src: "https://cdn.filestackcontent.com/gY2zZZK9RrO4ImGIlhP8",
+        alt: "The black Calera and Shelby locomotive strung with Christmas lights and a wreath, pulling lit coaches past snow at dusk", cap: "The North Pole Express leaving Calera at dusk" },
+    ],
+    more: [
+      { key: "hod-npe-santa", w: 2559, h: 1347, src: "https://cdn.filestackcontent.com/NrQZANEST3WAXFxozR2U", alt: "Santa and Mrs. Claus greeting a boy in striped Christmas pajamas inside a decorated coach while an elf claps", cap: "Santa and Mrs. Claus aboard the North Pole Express" },
+      { key: "hod-frisco-1062", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/a3c62OkETJyZxbvYgzTo", alt: "The yellow number 1062 on the black end door of a vintage coach, with riders seated down the aisle behind it", cap: "Frisco coach No. 1062, built in 1910" },
+      { key: "hod-foliage", w: 2001, h: 1137, src: "https://cdn.filestackcontent.com/FkLrivmDT2OrUpPuB4ng", alt: "A black Calera and Shelby diesel locomotive with yellow stripes pulling red coaches over a low trestle through autumn woods", cap: "The Calera & Shelby in the fall woods" },
+    ],
+  },
   "/museums/arkansas-and-missouri-railroad-springdale": {
     variant: "band",
     credit: { name: "Arkansas & Missouri Railroad", url: "https://www.amrailroad.com/" },

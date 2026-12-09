@@ -2783,8 +2783,8 @@
  },
  "al-calera-day": {
   "status": "update",
-  "source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
-  "checked": "2026-12-07",
+  "source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/calendar/",
+  "checked": "2026-12-09",
   "price": "Everyone $20 (adults, children 2 to 11, seniors)",
   "price_low": 20,
   "price_high": 20,
@@ -2805,7 +2805,11 @@
     ""
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+  "note": "Read from the ride's FareHarbor calendar and book page on December 9, 2026: December 12 and 19 at 10:00 am and 1:00 pm on sale, $20 for every age. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "On sale: December 12 and 19 at 10:00 am and 1:00 pm were still bookable on December 9, 2026; leftover tickets sold at the depot before boarding",
+  "lat": 33.09882,
+  "lng": -86.75016,
+  "geo_src": "station"
  },
  "mn-st-paul": {
   "status": "update",
@@ -3510,5 +3514,15 @@
   "status": "soldout",
   "tickets": "Sold out: every 2026 Santa Express departure was sold out (checked December 8, 2026)",
   "checked": "2026-12-08"
+ },
+ "al-calera-npe": {
+  "status": "soldout",
+  "source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/332585/calendar/2026/12/",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026: all 21 remaining departures (December 11, 12, 13, 17, 18, 19 and 20 at 5:00, 6:30 and 8:00 pm) show Waitlist. FareHarbor also lists Thursday, December 17, which the schedule data does not have. Fares from hodrrm.org/north-pole-express.",
+  "tickets": "Sold out: every 2026 North Pole Express train is full, with a waitlist on FareHarbor (checked December 9, 2026); 2027 general tickets go on sale the fourth Monday of July at 9:00 am Central",
+  "lat": 33.09882,
+  "lng": -86.75016,
+  "geo_src": "station"
  }
 }

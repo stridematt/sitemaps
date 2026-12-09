@@ -174,10 +174,28 @@ export const MUSEUM_XMAS = {
     why: "'hobo railroad tickets' (59), 'hobo railroad reviews' (55) and 'hobo railroad lincoln nh' lead: people still search the old name." },
   "/museums/heart-of-dixie-railroad-museum-calera-alabama": {
     rides: ["al-calera-day", "al-calera-npe"],
-    titles: ["Heart of Dixie Railroad Museum {year}: Christmas Train", "Calera Christmas Train {year}: Heart of Dixie Railroad"],
-    h1: "Heart of Dixie Railroad Museum: Christmas Trains in Calera ({year})",
-    lead: "Christmas at the Heart of Dixie Railroad Museum in Calera: Christmas at the Station by day, with a steam run down Candy Cane Lane and Santa at the depot.",
-    why: "562 impressions: 'heart of dixie railroad museum' (141) and 'calera train ride' (94) lead; 'heart of dixie north pole express' is the Christmas query." },
+    // Dec 9 2026 (museum agent 2, to the Colebrookdale standard). Search Console, 90 days to Dec 8: this page owns the
+    // museum's name and the town's everyday train ride, and every one of those queries sits far under its CTR line:
+    // 'heart of dixie railroad museum' 601 impressions at 4.8 with 0.33% CTR (line 7%), 'calera train ride' 229 at 5.3
+    // with 0.44% (7%), 'heart of dixie railroad' 107 at 4.1 with 0% (8%), 'heart of dixie railroad museum tickets' 105 at
+    // 8.2 with 0.95% (3%), 'dixie railroad museum' 87 at 5.5 with 0% (7%), 'calera railroad museum' 74 at 5.2 with 0%,
+    // 'calera al train ride' 63 at 4.6 with 0% (8%), 'calera train museum' 56 at 5.5 with 0%, 'calera train' 49 at 4.7
+    // with 0%. The old title ("Heart of Dixie Railroad Museum 2026: Christmas Train") promised a train that is now sold
+    // out and none of the town searches; the new one keeps the museum's exact name, the year and "Calera Train
+    // Tickets". The North Pole Express ride page owns 'polar express calera al' and 'north pole express calera al' (it
+    // gets the clicks: 22 of 635 in 28 days, against 7 of 1,425 here), so no train name goes in the title,
+    // H1 or description; the opener and the Christmas cards link each train to its ride page instead.
+    titles: ["Heart of Dixie Railroad Museum {year}: Calera Train Tickets", "Heart of Dixie Railroad Museum: Calera Train Ride Tickets"],
+    h1: "Heart of Dixie Railroad Museum Tickets and Schedule: Calera & Shelby, Christmas and Pumpkin Trains ({year})",
+    desc: "Heart of Dixie Railroad Museum tickets and schedule for {year}: every Calera train ride, Christmas and pumpkin train, with dates, cars, live prices and history.",
+    lead: "Christmas at the Heart of Dixie Railroad Museum in Calera: the North Pole Express by night, and Christmas at the Station by day with a steam run down Candy Cane Lane.",
+    // facts: hodrrm.org Our History (November 1962, The General's L&N tour, thirty members at the Transportation
+    // Building, the Frisco team track at $7.50 a month, 10 miles of Alabama Mineral Railroad roadbed with one mile of
+    // track left, five more laid to Springs Junction); Encyclopedia of Alabama, "Heart of Dixie Railroad Museum" and
+    // "Shelby Iron Works Park" (armor plate for Confederate ironclads, wrecked by Wilson's Raid on March 31, 1865)
+    histLine: "The Civil War engine that brought Birmingham's rail fans together in 1962, and the mineral line they rebuilt",
+    hook: "In November 1962 the L&N toured The General, the Civil War locomotive it had restored to run again, through Birmingham, and the visit brought the city's rail fans together. Thirty of them met that month to start the Heart of Dixie Railroad Club, and they rented their first yard from the Frisco for $7.50 a month. Driven from downtown by fires and vandals, the club bought ten miles of the old L&N Alabama Mineral line out of Calera, built in 1891 and headed for the Shelby Iron Works, which had rolled armor plate for Confederate ironclads. One mile of track was left. Volunteers have laid five more, and today your family rides vintage coaches over the rails they put back, at what is now Alabama's official railroad museum.",
+    why: "Dec 9 2026, Search Console 90 days (CTR line in brackets): 'heart of dixie railroad museum' 601 impressions, position 4.8, CTR 0.33% [7%]; 'calera train ride' 229, 5.3, 0.44% [7%]; 'heart of dixie railroad' 107, 4.1, 0% [8%]; 'heart of dixie railroad museum tickets' 105, 8.2, 0.95% [3%]; 'dixie railroad museum' 87, 5.5, 0% [7%]; 'calera railroad museum' 74, 5.2, 0% [7%]; 'calera al train ride' 63, 4.6, 0% [8%]; 'calera train museum' 56, 5.5, 0% [7%]; 'calera train' 49, 4.7, 0% [7%]; 'heart of dixie train ride' 30, 6.2, 0% [5%]; 'hodrrm' 30, 5.2, 0% [7%]; 'dixie railroad' 24, 3.0, 0% [11%]. Every one is under its line. 28 days: page 7 clicks from 1,425 impressions (0.49%, position 9.9). Christmas train searches ('polar express calera al' 68 at 1.6, 'north pole express calera al' 62 at 4.0, 0 clicks here) belong to the North Pole Express ride page (22 clicks from 635 in 28 days). Recheck these lines 28 days after the title ships." },
   "/museums/hesston-steam-museum-la-porte-indiana": {
     rides: ["in-hesston"],
     titles: ["Hesston Steam Museum Tickets {year}: Candy Cane Express", "Hesston Steam Museum {year}: Candy Cane Express"],
