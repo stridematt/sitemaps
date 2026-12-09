@@ -1,0 +1,184 @@
+{
+ "st": "wa",
+ "state": "Washington",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Oregon",
+  "Idaho"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "eastside": {
+   "file": "pages/eastside-guide.html",
+   "path": "/washington-events/eastside/best-christmas-activities",
+   "head": "christmas events bellevue",
+   "wk_head": "christmas events this weekend bellevue",
+   "h1": "Christmas Events in Bellevue and the Eastside for Kids, Families and Couples (2026)"
+  },
+  "north-sound": {
+   "file": "pages/north-sound-guide.html",
+   "path": "/washington-events/north-sound/best-christmas-activities",
+   "head": "christmas events everett",
+   "wk_head": "christmas events this weekend everett",
+   "h1": "Christmas Events in Everett and the North Sound for Kids, Families and Couples (2026)"
+  },
+  "south-king-county": {
+   "file": "pages/south-king-county-guide.html",
+   "path": "/washington-events/south-king-county/best-christmas-activities",
+   "head": "christmas events kent",
+   "wk_head": "christmas events this weekend kent",
+   "h1": "Christmas Events in Kent and South King County for Kids, Families and Couples (2026)"
+  },
+  "central-washington": {
+   "file": "pages/central-washington-guide.html",
+   "path": "/washington-events/central-washington/best-christmas-activities",
+   "head": "christmas events leavenworth",
+   "wk_head": "christmas events this weekend leavenworth",
+   "h1": "Christmas Events in Leavenworth and Central Washington for Kids, Families and Couples (2026)"
+  },
+  "washington": {
+   "file": "pages/washington-guide.html",
+   "path": "/washington-events/best-christmas-activities",
+   "head": "christmas events washington",
+   "wk_head": "christmas events this weekend washington",
+   "h1": "Washington State Christmas Events for Kids, Families and Couples (2026): Olympia, Vancouver, Spokane and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events seattle": "/washington-events/seattle/best-christmas-activities",
+  "christmas events tacoma": "/washington-events/tacoma/best-christmas-activities"
+ },
+ "new_events": [],
+ "towns": [
+  "arlington",
+  "auburn",
+  "battle-ground",
+  "bellevue",
+  "bellingham",
+  "bonney-lake",
+  "bothell",
+  "burien",
+  "camas",
+  "covington",
+  "des-moines",
+  "edmonds",
+  "everett",
+  "federal-way",
+  "issaquah",
+  "kenmore",
+  "kennewick",
+  "kent",
+  "kirkland",
+  "lacey",
+  "lake-stevens",
+  "lakewood",
+  "leavenworth",
+  "longview",
+  "lynnwood",
+  "maple-valley",
+  "marysville",
+  "mercer-island",
+  "mill-creek",
+  "monroe",
+  "mountlake-terrace",
+  "mukilteo",
+  "north-bend",
+  "oak-harbor",
+  "olympia",
+  "pasco",
+  "puyallup",
+  "redmond",
+  "renton",
+  "sammamish",
+  "seatac",
+  "shoreline",
+  "snohomish",
+  "snoqualmie",
+  "spokane",
+  "spokane-valley",
+  "tri-cities",
+  "tukwila",
+  "vancouver",
+  "washougal",
+  "woodinville",
+  "yacolt",
+  "yakima"
+ ],
+ "merge": {
+  "/washington-events/seattle/best-christmas-activities": [
+   "shoreline",
+   "burien",
+   "tukwila",
+   "seatac"
+  ],
+  "/washington-events/tacoma/best-christmas-activities": [
+   "lakewood",
+   "puyallup",
+   "bonney-lake",
+   "federal-way"
+  ],
+  "/washington-events/eastside/best-christmas-activities": [
+   "bellevue",
+   "redmond",
+   "kirkland",
+   "issaquah",
+   "sammamish",
+   "mercer-island",
+   "bothell",
+   "woodinville",
+   "kenmore",
+   "snoqualmie",
+   "north-bend"
+  ],
+  "/washington-events/north-sound/best-christmas-activities": [
+   "everett",
+   "edmonds",
+   "lynnwood",
+   "mill-creek",
+   "mountlake-terrace",
+   "mukilteo",
+   "snohomish",
+   "monroe",
+   "marysville",
+   "lake-stevens",
+   "arlington",
+   "oak-harbor",
+   "bellingham"
+  ],
+  "/washington-events/south-king-county/best-christmas-activities": [
+   "kent",
+   "auburn",
+   "renton",
+   "covington",
+   "maple-valley",
+   "des-moines"
+  ],
+  "/washington-events/central-washington/best-christmas-activities": [
+   "leavenworth",
+   "yakima",
+   "tri-cities",
+   "kennewick",
+   "pasco"
+  ],
+  "/washington-events/best-christmas-activities": [
+   "olympia",
+   "lacey",
+   "vancouver",
+   "camas",
+   "washougal",
+   "battle-ground",
+   "yacolt",
+   "longview",
+   "spokane",
+   "spokane-valley"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/ma/pages",
+  "tools/regions/al/pages",
+  "tools/regions/va/pages"
+ ],
+ "allow_magic": [
+  "Magical Strings"
+ ]
+}

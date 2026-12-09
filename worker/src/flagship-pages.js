@@ -85,6 +85,12 @@ export const FLAGSHIP_PAGES = [
   "/massachusetts-events/south-shore/best-christmas-activities",
   "/massachusetts-events/southeastern-massachusetts/best-christmas-activities",
   "/massachusetts-events/best-christmas-activities",
+  // Dec 9 2026: Washington region and state guides (docs/washington-regions.md)
+  "/washington-events/eastside/best-christmas-activities",
+  "/washington-events/north-sound/best-christmas-activities",
+  "/washington-events/south-king-county/best-christmas-activities",
+  "/washington-events/central-washington/best-christmas-activities",
+  "/washington-events/best-christmas-activities",
   "/north-carolina-events/durham/best-christmas-activities",
   "/alabama-events/birmingham/best-christmas-activities",
   "/georgia-events/athens/best-christmas-activities",

@@ -76,6 +76,12 @@ import metrowestMa from "./metrowest-ma.js";
 import southShoreMa from "./south-shore-ma.js";
 import southeasternMassachusettsMa from "./southeastern-massachusetts-ma.js";
 import massachusettsMa from "./massachusetts-ma.js";
+// Dec 9 2026: Washington guides (state autopilot)
+import eastsideWa from "./eastside-wa.js";
+import northSoundWa from "./north-sound-wa.js";
+import southKingCountyWa from "./south-king-county-wa.js";
+import centralWashingtonWa from "./central-washington-wa.js";
+import washingtonWa from "./washington-wa.js";
 import riversideCa from "./riverside-ca.js";
 import sacramentoCa from "./sacramento-ca.js";
 import saintPaulMn from "./saint-paul-mn.js";
@@ -209,4 +215,9 @@ export const WK_CITIES = [
   southShoreMa,
   southeasternMassachusettsMa,
   massachusettsMa,
+  eastsideWa,
+  northSoundWa,
+  southKingCountyWa,
+  centralWashingtonWa,
+  washingtonWa,
 ];
