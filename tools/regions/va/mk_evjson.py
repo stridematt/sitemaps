@@ -72,5 +72,5 @@ for e in ALL:
     j['page']['ld_extra'].pop('location')
     pr = re.findall(r'\$(\d+)', cost)
     if not free and pr: j['page']['ld_extra']['offers'] = {'@type': 'AggregateOffer', 'lowPrice': min(map(int, pr)), 'highPrice': max(map(int, pr)), 'priceCurrency': 'USD', 'url': e['src'], 'availability': 'https://schema.org/InStock'}
-    json.dump(j, open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'events', e['slug'] + '.json'), 'w'), indent=1, ensure_ascii=False)
+    json.dump(j, open(__import__('os').path.join(R.get('evdir') or __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'events'), e['slug'] + '.json'), 'w'), indent=1, ensure_ascii=False)   # evdir: another state's folder
     print(e['slug'])

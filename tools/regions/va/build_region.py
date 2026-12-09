@@ -18,6 +18,8 @@ SITE = 'https://www.rallytakesthetrain.com'; PAGE = SITE + R['path']; NAME = R['
 ST = R.get('st', 'VA'); SN = R.get('state_name', 'Virginia'); HUB = R.get('state_hub', '/christmas-events/virginia')
 TZ = R.get('tz', 'America/New_York'); OFF = R.get('off', '-05:00')   # Alabama: America/Chicago, -06:00
 TRAIN = R.get('train', ('/blog/christmas-train-ride-virginia', 'Virginia Christmas train rides'))
+# Dec 9 2026 (North Alabama has one free event): 'A', 'A and B', 'A, B and C'
+andlist = lambda xs: ', '.join(xs[:-1]) + (' and ' if len(xs) > 1 else '') + xs[-1]
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -235,7 +237,7 @@ def days():
     ml = lambda s: f'{MONL[int(s[5:7]) - 1]} {int(s[8:])}'
     tl = (f'<div class="rtt-post__tldr">\n    <p class="rtt-post__tldr-k">What Rally found {t(IN)}</p>\n    <ul>'
           f'<li><strong>{N} Christmas events for kids</strong> {t(P.FOUND_WHERE)}, across {len(towns) + 1} towns</li>'
-          f'<li><a href="#free-events"><strong>{len(FREE)} free events</strong></a>, including {", ".join(t(e["n"]) for e in FREE[:2])} and {t(FREE[2]["n"])}</li>'
+          f'<li><a href="#free-events"><strong>{len(FREE)} free event{"s" if len(FREE) != 1 else ""}</strong></a>{", including " if len(FREE) > 1 else ": "}{andlist([t(e["n"]) for e in FREE[:3]])}</li>'
           f'<li><strong>Meet Santa:</strong> {len(santa)} chances, from {t(santa[0]["n"])} ({ml(santa[0]["next"])}) to {t(santa[-1]["n"])} ({ml(santa[-1]["next"])})</li>'
           f'<li><strong>Also on the list:</strong> {shows} Christmas shows, {cnt["market"]} Christmas market{"s" if cnt["market"] != 1 else ""}, {cnt["parade"]} parades, {cnt["lights"]} light shows and {crafts} craft workshops</li>'
           f'<li><strong>Season:</strong> to {ml(last(lastev))}{", 2027" if last(lastev) > "2026-12-31" else ""} ({t(lastev["n"])})</li>'
@@ -291,7 +293,7 @@ def gen_faq():
     sfree = sum(1 for e in santa if e['free'])
     tail = ', most of them free at the libraries.' if sfree * 2 > len(santa) else f', {sfree} of them free.'
     qs.append((f'Where can kids see Santa {t(IN)} in 2026?', f'{", ".join(t(e["n"]) for e in santa[:4])} and {len(santa) - 4} more Santa visits are on this page{tail}'))
-    qs.append((f'What are the free Christmas events {t(IN)}?', f'{len(FREE)} of the {N} events here are free, including {t(FREE[0]["n"])}, {t(FREE[1]["n"])} and {t(FREE[2]["n"])}. They are listed first.'))
+    qs.append((f'What are the free Christmas events {t(IN)}?', (f'{len(FREE)} of the {N} events here are free, including {andlist([t(e["n"]) for e in FREE[:3]])}. They are listed first.' if len(FREE) > 1 else f'One of the {N} events here is free: {t(FREE[0]["n"])}. It is listed first.')))
     return qs
 
 def ld():
@@ -381,6 +383,10 @@ _dev = {e['id'][3:]: {'w': _shw(e), 'c': plain(e['town']), 'f': 1 if e['free'] e
 out = re.sub(r'D=\{"ev": \{[\s\S]*?\}\}, "img"', lambda m: 'D={"ev": ' + json.dumps(_dev) + ', "img"', out, count=1)
 _tag = '#' + re.sub(r'[^A-Za-z]', '', R['name'].title()) + 'Christmas'
 # Dec 9 2026 (Alabama): the skeleton's back link is Virginia's; another state's region guide goes back to its own hub
+# and the "Looking further afield" list, the keep-exploring line and the town search id were Virginia's too
+if ST != 'VA':
+    out = re.sub(r'<p>Looking further afield\? Our <a href="/christmas-events/virginia">[\s\S]*?</p>', lambda m: R.get('afield', f'<p>Looking further afield? Our <a href="{HUB}">{SN} Christmas events for kids guide</a> lists every confirmed event in the state. The <a href="/christmas-events-for-kids">national search</a> sorts every event by distance from your town.</p>'), out, count=1)
+    out = out.replace('<a href="/christmas-events/virginia">every Virginia city</a>', f'<a href="{HUB}">every {SN} city</a>').replace('xs-q-roanoke-va', f'xs-q-{R["key"]}')
 if ST != 'VA': out = out.replace('<a href="/christmas-events/virginia"><span aria-hidden="true">&larr;</span> Christmas events for kids in Virginia</a>', f'<a href="{HUB}"><span aria-hidden="true">&larr;</span> Christmas events for kids in {SN}</a>')
 if R.get('state'): out = out.replace(f'<a href="{HUB}"><span aria-hidden="true">&larr;</span> Christmas events for kids in {SN}</a>', '<a href="/christmas-events-for-kids"><span aria-hidden="true">&larr;</span> Christmas events for kids across the US</a>')
 # Dec 9 2026 (Matt): the state guide drops the December calendar, the town search and the "Looking further afield" list

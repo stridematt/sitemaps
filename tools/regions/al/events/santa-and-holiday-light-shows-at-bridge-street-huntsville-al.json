@@ -1,0 +1,264 @@
+{
+ "slug": "santa-and-holiday-light-shows-at-bridge-street-huntsville-al",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Santa and the Holiday Light Shows at Bridge Street Town Centre",
+  "start_date": "2026-12-10",
+  "end_date": "2026-12-23",
+  "start_time": "13:00",
+  "end_time": "15:00",
+  "timezone": "America/Chicago",
+  "website": "https://www.tanger.com/bridgestreet/events",
+  "ticket_link": "https://www.tanger.com/bridgestreet/event/bridge-street-santa-schedule",
+  "venue_name": "Bridge Street Town Centre",
+  "venue_city": "Huntsville",
+  "venue_state": "AL",
+  "venue_country": "United States",
+  "cost": "",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Tanger Bridge Street Town Centre",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Santa and the Holiday Light Shows at Bridge Street Town Centre",
+  "title": "Santa and the Holiday Light Shows at Bridge Street Town",
+  "description": "Santa and the Holiday Light Shows at Bridge Street Town Centre: Dec 10 to Dec 23, Bridge Street Town Centre, Huntsville, AL.",
+  "where_short": "Bridge Street Town Centre, Huntsville",
+  "when_long": "Santa on set days through December 23, 2026; light and music shows on the tree every hour from 4 to 9 pm through January 3, 2027",
+  "when_short": "Dec 10 to Dec 23",
+  "cost_short": "Meeting Santa: no price listed; carousel rides with Santa have a fee",
+  "ages_short": "All ages",
+  "about": [
+   "Bridge Street’s Christmas tree puts on a light and music show every day on the hour from 4 to 9 pm, each one 6 to 10 minutes long, through January 3.",
+   "Santa keeps a set schedule through December 23: meet and greets on the green (December 10, 13, 18, 20, 21, 22 and 23), carousel rides with Santa on some evenings (a fee applies), and visits at Belk on December 12 and 19."
+  ],
+  "ld_description": "Bridge Street’s Christmas tree puts on a light and music show every day on the hour from 4 to 9 pm, each one 6 to 10 minutes long, through January 3. Santa keeps a set schedule through December 23: meet and greets on the green (December 10, 13, 18, 20, 21, 22 and 23), carousel rides with Santa on some evenings (a fee applies), and visits at Belk on December 12 and 19.",
+  "schedule_note": "Dates and times come from Tanger Bridge Street Town Centre's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Meeting Santa: no price listed; carousel rides with Santa have a fee"
+   ]
+  ],
+  "price_note": "Prices are set by Tanger Bridge Street Town Centre and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Bridge Street Town Centre",
+    "name": "Bridge Street Town Centre",
+    "street": "365 The Bridge St NW",
+    "city": "Huntsville",
+    "zip": "35806",
+    "geo": [
+     34.71586,
+     -86.67328
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Time a Santa visit to end just before the hour after 4 pm and the tree show follows.",
+  "faq": [
+   [
+    "When is Santa and the Holiday Light Shows at Bridge Street Town Centre in 2026?",
+    "Santa on set days through December 23, 2026; light and music shows on the tree every hour from 4 to 9 pm through January 3, 2027."
+   ],
+   [
+    "Where is Santa and the Holiday Light Shows at Bridge Street Town Centre?",
+    "Bridge Street Town Centre, 365 The Bridge St NW, Huntsville, AL 35806."
+   ],
+   [
+    "How much does Santa and the Holiday Light Shows at Bridge Street Town Centre cost?",
+    "Meeting Santa: no price listed; carousel rides with Santa have a fee."
+   ],
+   [
+    "What ages is Santa and the Holiday Light Shows at Bridge Street Town Centre for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Santa and the Holiday Light Shows at Bridge Street Town Centre?",
+    "Sign-up: not needed. Details are on Tanger Bridge Street Town Centre's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "North Alabama",
+    "url": "/alabama-events/north-alabama/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Alabama",
+   "url": "/christmas-events/alabama"
+  },
+  "filter": {
+   "ty": "santa lights",
+   "fl": "",
+   "town": "Huntsville"
+  },
+  "hero_sub": "Bridge Street’s Christmas tree puts on a light and music show every day on the hour from 4 to 9 pm, each one 6 to 10 minutes long, through January 3..",
+  "card": {
+   "tag": "Santa visit",
+   "date_badge": [
+    "Dec",
+    "10",
+    "to Dec 23"
+   ],
+   "when": "Santa on set days through December 23, 2026; light and music shows on the tree every hour from 4 to 9 pm through January 3, 2027",
+   "where": "Bridge Street Town Centre, Huntsville",
+   "cost": "Meeting Santa: no price listed; carousel rides with Santa have a fee",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Huntsville, AL",
+  "hero_chips": [
+   "Dec 10 to Dec 23",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Tanger Bridge Street Town Centre.",
+  "card_pills": [
+   "Santa visit"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Santa on set days through December 23, 2026; light and music shows on the tree every hour from 4 to 9 pm through January 3, 2027",
+    "9 dates listed below"
+   ],
+   [
+    "where",
+    "Bridge Street Town Centre",
+    "365 The Bridge St NW, Huntsville"
+   ],
+   [
+    "cost",
+    "Meeting Santa: no price listed; carousel rides with Santa have a fee",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Tanger Bridge Street Town Centre"
+   ],
+   [
+    "Sign-up",
+    "Not needed"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Tanger Bridge Street Town Centre.",
+  "organizer_url": "https://www.tanger.com/bridgestreet/events",
+  "dates_list": [
+   [
+    "Thursday, December 10, 2026",
+    "1 pm to 3 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "12 pm to 4 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "5 pm to 7 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "12 pm to 2:30 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "1 pm to 4 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "1 pm to 4 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "4 pm to 7 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "12 pm to 4 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "12 pm to 3:30 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/galaxy-of-lights-huntsville-al",
+    "tag": "Christmas lights",
+    "name": "Galaxy of Lights at Huntsville Botanical Garden",
+    "when": "Dec 9",
+    "where": "Huntsville",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/skating-in-the-park-huntsville-al",
+    "tag": "Holiday outing",
+    "name": "Skating in the Park at the Huntsville Museum of Art",
+    "when": "Dec 9",
+    "where": "Huntsville",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/the-nutcracker-huntsville-ballet-al",
+    "tag": "Holiday concert",
+    "name": "The Nutcracker by Huntsville Ballet",
+    "when": "Dec 11",
+    "where": "Huntsville",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in North Alabama",
+  "quick": [
+   [
+    "When is Santa and the Holiday Light Shows at Bridge Street Town Centre in 2026?",
+    "Santa on set days through December 23, 2026; light and music shows on the tree every hour from 4 to 9 pm through January 3, 2027."
+   ],
+   [
+    "Where is Santa and the Holiday Light Shows at Bridge Street Town Centre?",
+    "Bridge Street Town Centre, 365 The Bridge St NW, Huntsville, AL 35806."
+   ],
+   [
+    "How much does Santa and the Holiday Light Shows at Bridge Street Town Centre cost?",
+    "Meeting Santa: no price listed; carousel rides with Santa have a fee."
+   ],
+   [
+    "What ages is Santa and the Holiday Light Shows at Bridge Street Town Centre for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Santa and the Holiday Light Shows at Bridge Street Town Centre?",
+    "Sign-up: not needed. Details are on Tanger Bridge Street Town Centre's page, linked on this page."
+   ],
+   [
+    "Who runs Santa and the Holiday Light Shows at Bridge Street Town Centre?",
+    "Santa and the Holiday Light Shows at Bridge Street Town Centre is hosted by Tanger Bridge Street Town Centre. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.tanger.com/bridgestreet/event/bridge-street-santa-schedule"
+  }
+ }
+}

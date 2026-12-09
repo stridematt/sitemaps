@@ -448,7 +448,7 @@ python3 -B dryrun_sql.py ev_hr hr-region.sql hr-fixes.sql   # must print "ok" fo
 - `mk_region_sql.py`: place `US-VA/<key>`, a `gone` row at `/christmas-events/<key>-va`, a `live` `main` row at the guide
   (same place, so `MOVES` joins them), new events (venue, event, 2026 edition, occurrences, event page, page_detail)
   numbered from the number you pass, and listings for every card. Record the next free number in
-  `region-guide-playbook.md` (after the state flagship: **RTT-0099031**).
+  `region-guide-playbook.md` (after North Alabama: **RTT-0099032**).
 - `mk_fix_region.py`: for each stored card: venue and coordinates, edition dates (keeps an earlier start), price text,
   source, free flag (1 host says free, 0 a $ price, NULL none), page_detail, and the coming dates (future rows the host no
   longer lists are deleted, the checked rows inserted; past rows are never touched).
@@ -621,6 +621,35 @@ const out = []; for (const p of ['/christmas-events/manassas-va', '/christmas-ev
 | Overwrote an older SQL file | same name | new name (`va-state-fixes.sql`); restore the old from `main` |
 | Matt's tab was on another site | he was using it | don't hijack it; Firecrawl `firecrawl_scrape` with `maxAge: 0` for a read, or ask |
 | Live page had another session's changes | parallel session republished | check `git log origin/main -- tools/regions/<st>/pages/`; build from `main` |
+
+### Another state (Alabama, Dec 9 2026)
+
+The shared scripts in `tools/regions/va/` read the state from the region module, with Virginia's values as defaults (the
+Virginia guides build byte-identical). A new state keeps its own files in `tools/regions/<st>/` and runs the shared
+scripts with `PYTHONPATH`:
+
+```python
+# tools/regions/al/reg_nal.py
+AL = dict(st='AL', state_name='Alabama', state_hub='/christmas-events/alabama', folder='alabama-events',
+          tz='America/Chicago', off='-06:00', train=('/blog/christmas-train-ride-alabama', 'Alabama Christmas train rides'),
+          evdir='<this folder>/events')          # mk_evjson.py writes the new event JSONs here
+R = dict(AL, key='north-alabama', ...)           # plus, optional: afield (the "Looking further afield" paragraph),
+                                                 # state_line (the state guide's rb-q line), nav (regions_nav config dict)
+# tools/regions/al/ev_nal.py sets ST = 'AL' (mk_fix_region.py reads it)
+```
+```bash
+cd tools/regions/va
+PYTHONPATH=../al python3 -B build_region.py reg_nal /tmp/nal.html ../al/pages/north-alabama-guide.html
+PYTHONPATH=../al python3 -B mk_evjson.py reg_nal
+PYTHONPATH=../al python3 -B mk_region_sql.py reg_nal 99031 ../al/nal-region.sql
+PYTHONPATH=../al python3 -B mk_fix_region.py ev_nal ../al/nal-fixes.sql
+PYTHONPATH=../al python3 -B dryrun_sql.py ev_nal ../al/nal-region.sql ../al/nal-fixes.sql
+grep -c 'Virginia\|, VA\|-va"' ../al/pages/north-alabama-guide.html     # 0
+```
+
+- Set the time zone: the guide's JSON-LD times and schedule time zone come from `tz` and `off`.
+- A guide with fewer than three free events works (the free lists say "1 free event: ...").
+- `regions_nav.apply(html, cfg)` takes a state's own region list for its state guide (see `VA` in `regions_nav.py`).
 
 ## 15. Checklist for the next state
 
