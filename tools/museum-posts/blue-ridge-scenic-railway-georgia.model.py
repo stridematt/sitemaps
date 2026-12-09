@@ -136,6 +136,9 @@ rep('"datePublished": "2026-10-19", "dateModified": "2026-12-08", "lastReviewed"
 rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08"', f'"datePublished": "{PUB}", "dateModified": "{PUB}"')
 rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}.rtt-post.rtt-post.amx-page button.amx-link{min-height:24px}</style><nav class="rtt-mp-crumb"')
 
+# contrast: the seat board's struck car types were #8a7f78 on white, 3.9 to 1 (axe, Dec 9); mute ink
+rep('.rtt-post.rtt-post.amx-page .brs-gone{color:#8a7f78;', '.rtt-post.rtt-post.amx-page .brs-gone{color:#5f554f;')
+
 for m in re.finditer(r'<script type="application/ld\+json"[^>]*>([\s\S]*?)</script>', s):
     json.loads(m.group(1))
 assert 'December 8' not in re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', s), 'a December 8 date is left'
