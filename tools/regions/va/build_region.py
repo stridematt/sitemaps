@@ -91,7 +91,8 @@ def grouped(evs, pre='town-'):
     for town in order + sorted({e['town'] for e in evs} - set(order)):
         g = [e for e in evs if e['town'] == town]
         if not g: continue
-        out.append(f'<p class="rtt-fp__town" id="{pre}{slugify(town)}">Christmas events in {t(town)}</p>\n')
+        # Dec 9 2026 (Matt): no "Christmas events in <town>" line above each town's cards; the towns are named in the
+        # list notes, the "Also in this guide" links (to each town's first card) and the FAQ
         out += [card(e) + '\n' for e in g]
     return out
 
@@ -200,7 +201,7 @@ def big():
             f'<dl><div><dt>What are the biggest Christmas events for kids {t(IN)} in 2026?</dt><dd>{t(pk[0]["n"])}, {t(pk[1]["n"])} and {t(pk[2]["n"])} lead the list above.</dd></div>'
             f'<div><dt>Are there free Christmas activities for kids {t(IN)}?</dt><dd>Yes. {len(FREE)} of the {N} events on this page are free, and they are listed first. <a href="#free-events">Jump to the free events</a>.</dd></div></dl>'
             f'<p class="rb-q">Looking for more Christmas things to do with kids? Every {t(R["say"])}-area event is below, and the rest of the state is in the <a href="/christmas-events/virginia">Virginia Christmas events guide</a>.</p>'
-            f'<p class="rb-q">{P.EVE}</p><p class="rb-n"><b>Also in this guide:</b>{"".join(f"<a href=\"#{"town-" if any(e["town"] == x for e in FREE) else "paid-town-"}{slugify(x)}\">{t(x)}</a>" for x in R["towns"] if any(e["town"] == x for e in EV))}</p></details></nav>')
+            f'<p class="rb-q">{P.EVE}</p><p class="rb-n"><b>Also in this guide:</b>{"".join(f"<a href=\"#{next(e['id'] for e in EV if e['town'] == x)}\" data-card=\"\">{t(x)}</a>" for x in R["towns"] if any(e["town"] == x for e in EV))}</p></details></nav>')
 
 def plan_card(cid_or_text, label=None):
     return cid_or_text
@@ -330,17 +331,20 @@ def src():
     x = b[p_src:p_src_end]; ol = re.search(r'<ol[^>]*>', x).group(0)
     return x[:x.index('<ol')] + ol + ''.join(f'<li><a href="{a(u)}" target="_blank" rel="noopener" style="color:#7a6f63">{t(n)}</a>, {urllib.parse.urlparse(u).netloc.replace("www.", "")}</li>' for u, n in seen) + '</ol></details>'
 
+def towns_line(evs):
+    tw = [x for x in R['towns'] if any(e['town'] == x for e in evs)]
+    return '' if len(tw) < 2 else f"These are in {', '.join(t(x) for x in tw[:-1])} and {t(tw[-1])}."
 # ---------------------------------------------------------------- assemble
 free_cards = grouped(FREE); paid_cards = grouped(PAID, 'paid-town-')
-first_free = free_cards[0] + free_cards[1]   # town heading + first card before the open gate
+first_free = free_cards[0]   # the first card sits before the open gate
 how = (f'<section class="rtt-how rtt-how--own" data-own aria-labelledby="rtt-how-h"><ul class="rtt-how__who">{"".join(f"<li><strong>{k}:</strong> {v}</li>" for k, v in P.WHO)}</ul>'
        f'<h2 class="rtt-how__h" id="rtt-how-h">{P.HOW_H}</h2><ol class="rtt-how__steps">{"".join(f"<li{(" class=\"rtt-how__f\"" if i == 0 else "")}>{s}</li>" for i, s in enumerate(P.HOW))}</ol><p class="rtt-how__more">Written by Matt and Kelsey Cecil, the husband and wife behind Rally Takes the Train.</p></section>\n\n  ')
 meta = f'<p class="rtt-post__meta"><span>Updated <time datetime="2026-12-09T08:00:00-05:00">December 9, 2026</time></span><span aria-hidden="true"> &middot; </span><span>{{MIN}} min read</span></p>\n  <p class="rtt-post__lede" data-own>{P.LEDE}</p>'
 post_open = b[p_post:p_meta].replace('id="rtt-post-christmas-events-roanoke-va"', f'id="rtt-post-{R["key"]}"')
 out = (b[:p_post] + post_open + meta + b[p_lede_end:p_how] + how + big() + b[p_big_end:p_days] + days() + ROA(b[p_vf:p_xf]) + xf() + gate(b[p_xf_end:p_free])
-       + f'<h2 id="free-h" class=""rtt-fp__h rtt-fp__h--first rtt-fp__h--free" data-n="{len(FREE)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--free">Free</span> Christmas events for kids {t(IN)}</h2>\n\n'
-       + first_free + gate(b[p_ulo:p_ulo_style_end]) + '\n' + ''.join(free_cards[2:]) + ROA(b[p_book:p_paid])
-       + f'<h2 id="town-paid-events" class="rtt-fp__h rtt-fp__h--paid" data-n="{len(PAID)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--paid">Ticketed and paid</span> Christmas events for kids {t(IN)}</h2>\n<p class="rtt-fp__note">Admission, tickets or a fee apply. Where a host has not posted a price yet, the listing says so.</p>\n\n'
+       + f'<h2 id="free-h" class=""rtt-fp__h rtt-fp__h--first rtt-fp__h--free" data-n="{len(FREE)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--free">Free</span> Christmas events for kids {t(IN)}</h2>\n<p class="rtt-fp__note">Free to attend, as the host lists it. {towns_line(FREE)}</p>\n\n'
+       + first_free + gate(b[p_ulo:p_ulo_style_end]) + '\n' + ''.join(free_cards[1:]) + ROA(b[p_book:p_paid])
+       + f'<h2 id="town-paid-events" class="rtt-fp__h rtt-fp__h--paid" data-n="{len(PAID)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--paid">Ticketed and paid</span> Christmas events for kids {t(IN)}</h2>\n<p class="rtt-fp__note">Admission, tickets or a fee apply. Where a host has not posted a price yet, the listing says so. {towns_line(PAID)}</p>\n\n'
        + ''.join(paid_cards) + b[p_fp:p_break] + brk() + b[b.index('<style', p_break) if False else p_xp - 0:p_xp] + xp() + b[p_xp_end:p_hist] + hist() + ROA(b[blk(b, b.index('<details class="rtt-faqbox"'), 'details'):p_faq_style])
        + b[p_faq_style:b.index('<h2 id="faq"')] + f'<h2 id="faq">{t(R["say"])}-area Christmas events for kids: <em>questions parents ask</em></h2><div class="rtt-post__faq">{faq_html(gen_faq())}</div>'
        + ROA(b[p_faq_end:p_ld]) + ld() + ROA(b[p_ld_end:p_src]) + src() + ROA(b[p_src_end:p_pl]) + plan_ld() + b[p_pl_end:])
