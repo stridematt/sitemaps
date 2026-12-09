@@ -3577,8 +3577,57 @@
   "status": "update",
   "price": "$64 adults, $34 children 3 to 12 ($59 and $29 for New Mexico residents with photo ID); December 20 to 24 $74 and $44 ($69 and $39 for residents); 2 and under free on a lap",
   "price_high": 74.0,
-  "tickets": "On sale: on December 8, 2026, 38 of the 46 remaining departures had seats; December 12 was sold out except 10:15 am, December 13 was sold out, and the 4:15 pm train on December 19 was full; arrive 40 minutes early",
-  "checked": "2026-12-08"
+  "tickets": "On sale: on December 9, 2026, 38 of the 46 remaining departures had seats; December 12 was sold out except 10:15 am, December 13 was sold out, and the 4:15 pm train on December 19 was full; arrive 40 minutes early",
+  "checked": "2026-12-09",
+  "tiers": [
+   [
+    "Lap child (2 and under)",
+    0.0,
+    "on an adult's lap"
+   ],
+   [
+    "Local child (3-12), Dec 12 to 19",
+    29.0,
+    "New Mexico resident, photo ID"
+   ],
+   [
+    "Child (3-12), Dec 12 to 19",
+    34.0,
+    ""
+   ],
+   [
+    "Local child (3-12), Dec 20 to 24",
+    39.0,
+    "New Mexico resident, photo ID"
+   ],
+   [
+    "Child (3-12), Dec 20 to 24",
+    44.0,
+    ""
+   ],
+   [
+    "Local adult, Dec 12 to 19",
+    59.0,
+    "New Mexico resident, photo ID"
+   ],
+   [
+    "Adult, Dec 12 to 19",
+    64.0,
+    ""
+   ],
+   [
+    "Local adult, Dec 20 to 24",
+    69.0,
+    "New Mexico resident, photo ID"
+   ],
+   [
+    "Adult, Dec 20 to 24",
+    74.0,
+    ""
+   ]
+  ],
+  "price_low": 29.0,
+  "source": "https://fareharbor.com/embeds/book/skyrailway/items/300218/calendar/2026/12/"
  },
  "mi-clinton": {
   "status": "soldout",

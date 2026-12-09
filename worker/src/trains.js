@@ -2638,6 +2638,22 @@ var MUSEUM_HERO = {
       { key: "rgv-3", w: 2279, h: 1391, src: "https://www.rgvrrm.org/wp-content/uploads/2017/01/nrhs_baltohiontrip_nrhsconv_1949.jpg", alt: "A black and white group photo of railroad people beside a passenger train under a station canopy", cap: "A black and white group photo of railroad people beside a passenger train under a station canopy" },
     ],
   },
+  // Dec 9 2026 (museum agent C): engine 93 dressed for Christmas at the Lamy Depot, from the Pablo's Holiday Express
+  // FareHarbor listing; the 21:9 crop at 50% 58% keeps the wreath, the number boards and the depot wall. The lit depot
+  // on a December night (skyrailway.com), Pablito with Mrs. Claus and Santa, and the train in the high desert follow
+  "/museums/sky-railway-santa-fe-new-mexico": {
+    variant: "band",
+    credit: { name: "Sky Railway", url: "https://www.skyrailway.com/" },
+    photos: [
+      { key: "sky-93-wreath", w: 1600, h: 1236, src: "https://cdn.filestackcontent.com/82XWVwtRcyWdzFtFPKQJ",
+        alt: "Sky Railway diesel No. 93, painted in blue and white swirls, with a Christmas wreath and red bows on its nose beside the adobe Lamy Depot", cap: "Engine 93 dressed for Pablo\u2019s Holiday Express at Lamy" },
+    ],
+    more: [
+      { key: "sky-lamy-night", w: 2000, h: 1126, src: "https://www.skyrailway.com/wp-content/uploads/sites/6737/2023/11/20231126_1735571.jpg", alt: "The Lamy Depot at night strung with colored lights, lit Christmas trees and giant presents on the platform, a passenger car at the left", cap: "The Lamy Depot on a December night" },
+      { key: "sky-pablito", w: 1081, h: 1016, src: "https://cdn.filestackcontent.com/5XO87G64Sn2klpuUCNjP", alt: "A purple dragon in a Santa hat waves from the back platform of a silver passenger car beside Mrs. Claus and Santa, snow on the ground", cap: "Pablito, Mrs. Claus and Santa at Lamy" },
+      { key: "sky-desert", w: 1600, h: 899, src: "https://cdn.filestackcontent.com/ryJCGJNMRuWhigHb1Kx4", alt: "A diesel locomotive painted in blue and white swirls leads silver and blue cars across green desert scrub with mountains on the horizon", cap: "Crossing the high desert between Santa Fe and Lamy" },
+    ],
+  },
   "/museums/stewartstown-railroad-pennsylvania": {
     variant: "band",
     credit: { name: "Stewartstown Railroad", url: "https://stewartstownrailroadco.com/" },

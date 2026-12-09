@@ -392,10 +392,29 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days: 'candy cane express' (610 impressions, position 8.7, CTR 0.16%, line 3%), 'candy cane express saratoga' (249, 9.6, 0%, line 3%), 'candy cane express corinth' (97, 11.1, 0%, line 1.5%), 'corinth christmas train' (72, 8.6, 0%), 'candy cane express train' (55, 8.9, 0%), 'the candy cane express' (54, 9.1, 0%), 'christmas train saratoga springs ny' (44, 8.5, 0%), 'saratoga christmas train' (43, 9.6, 0%), 'corinth holiday train' (31, 10, 0%), 'candy cane express corinth ny' (30, 9.1, 0%), 'candy cane express train ride' (30, 7.9, 0%), 'saratoga corinth & hudson railway photos' (27, 10.1, 0%, line 3%), 'corinth candy cane express' (24, 8.0, 0%): all under their lines, and the ride page ranks 4.5 to 6 for the Candy Cane names. On the line: 'saratoga corinth & hudson railway prices' (39, 5.2, 7.7%, line 7%). Smaller railroad searches: 'saratoga corinth & hudson railway' (15, 21.9), 'saratoga corinth & hudson railway roster' (10, 7), '9 railroad place corinth ny' (17, 11.5), 'corinth train ride' (15, 7.6). Last 28 days: museum 13 clicks from 2,026 impressions (position 11.1); Candy Cane Express ride page 15 from 1,692 (6.0). Old title 'Candy Cane Express Saratoga {year}: Corinth Santa Train'. Recheck 'saratoga corinth & hudson railway prices' and the railroad's name 28 days after this ships." },
   "/museums/sky-railway-santa-fe-new-mexico": {
     rides: ["nm-lamy"],
-    titles: ["Pablo's Holiday Express {year}: Santa Fe Christmas Train", "Sky Railway {year}: Pablo's Holiday Express"],
-    h1: "Sky Railway: Pablo's Holiday Express ({year})",
+    // Dec 9 2026 (museum agent C, to the Colebrookdale standard). Search Console, 90 days: the page's Christmas
+    // searches are the city's, not the train's: 'santa fe christmas train' (37 impressions, position 9.5, no click)
+    // and 'christmas train santa fe' (9, 8.1). The ride page /christmas-train-rides/new-mexico/pablos-holiday-express-lamy
+    // is titled with the train's name, so 'pablo's holiday express' (38 at 8.6 on this page) is left to it and the
+    // opener links it by name. The railroad's name is this page's: 'sky railway' (16 at 17.8), 'skyrailway' (7 at 10.7),
+    // 'sky railway prices' (5 at 7.4), 'santa fe train ride to lamy' (10 at 9.5). Old title "Pablo's Holiday Express
+    // {year}: Santa Fe Christmas Train".
+    titles: ["Santa Fe Christmas Train {year}: Sky Railway Tickets", "Sky Railway Tickets {year}: Santa Fe Christmas Train"],
+    h1: "Sky Railway Tickets and Schedule: the Santa Fe Christmas Train, Sunset and Stargazing Trains ({year})",
+    desc: "Santa Fe Christmas train tickets for {year}: Sky Railway's holiday train from the Lamy Depot and every daytime and evening trip, with dates and live prices.",
     lead: "Pablo's Holiday Express: hot cocoa and a story with Mrs. Claus at the Lamy Depot, then a holiday train ride with Santa.",
-    why: "'pablo's holiday express' (30), 'santa fe christmas train' (13) and 'christmas train santa fe' lead." },
+    // facts: National Park Service, Santa Fe National Historic Trail, "Travel the Trail: Map Timeline 1878 - 1880"
+    // (Santa Fe County voters funded the 18-mile spur in an October 1879 bond election; first train into Santa Fe
+    // February 9, 1880; after that the trail served local needs or fell into disuse). Fred Friedman, "Tracks Through
+    // Time, Part 2: The Lamy Branch Line 1880 to present", El Palacio (Museum of New Mexico), Spring 2022 (Teller,
+    // Szilard, Seaborg and Fuchs arrived by train at Lamy; the 18.1-mile branch entered ICC abandonment in May 1991; at
+    // the August 5, 1991 hearing only a salvage company with money in hand and a group of local entrepreneurs, "Dreamers,
+    // some said", wanted it; $300,000 raised in March 1992; named Santa Fe Southern Railway). skyrailway.com History
+    // (Manhattan Project scientists incognito; Sky Railway born in 2020 from the Santa Fe Southern), FAQ (trains ride the
+    // spur between Santa Fe and Lamy) and Locations (every Pablo's Holiday Express train departs and returns to Lamy).
+    histLine: "The 18 miles Santa Fe's voters paid for in 1879 when the main line passed them by, saved from the scrappers in 1992",
+    hook: "The Atchison, Topeka and Santa Fe Railway carried the name of Santa Fe, then built its main line through Galisteo Junction, 18 miles to the south. So Santa Fe County voters paid for a branch themselves in an October 1879 bond election, and on February 9, 1880 the first train climbed into town, ending the Santa Fe Trail as a long-distance road. Manhattan Project scientists later rode the branch on their way to Los Alamos. In 1991 the railroad moved to abandon the branch, with a salvage company ready to buy the rails, until a group of local dreamers raised $300,000 in 1992 and kept it running. Today your family rides it from the old junction, now called Lamy, with Mrs. Claus, Santa and a dragon named Pablito.",
+    why: "Dec 9 2026, Search Console 90 days (museum page 12 clicks from 1,380 impressions at 8.3 in all; the ride page none yet): 'pablo's holiday express' (38 impressions, position 8.6, CTR 0%, line 3%), 'santa fe christmas train' (37, 9.5, 0%, line 3%): both under their lines; the first now goes to the ride page by name, the title leads with the second. Smaller: 'sky railway' (16, 17.8), 'santa fe train' (11, 31.9), 'santa fe train ride to lamy' (10, 9.5), 'christmas train santa fe' (9, 8.1), 'train rides in new mexico' (9, 30.1), 'sky railway santa fe' (9, 30.7), 'skyrailway' (7, 10.7), 'sky railway prices' (5, 7.4). Last 28 days: museum 4 clicks from 741 impressions (position 11.1). Recheck 'santa fe christmas train' and 'sky railway' 28 days after this ships." },
   "/museums/south-carolina-railroad-museum-winnsboro": {
     rides: ["sc-winnsboro-day", "sc-winnsboro-twilight"],
     titles: ["South Carolina Railroad Museum {year}: Santa Trains", "Winnsboro Train Ride {year}: Santa's North Pole Express"],
