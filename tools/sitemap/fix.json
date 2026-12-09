@@ -1,5 +1,5 @@
 {
-"generated":"2026-12-09T18:45Z",
+"generated":"2026-12-09T21:45Z",
 "listed":60961,
 "add":[
 [
@@ -181,10 +181,15 @@
 [
 "/christmas-train-rides/wisconsin/christmas-trains-east-troy",
 "2026-12-08"
+],
+[
+"/massachusetts-events/best-christmas-activities",
+"2026-12-09"
 ]
 ],
 "remove":[
 "/christmas-events/1880-train-holiday-express-hill-city-sd",
+"/christmas-events/alabama",
 "/christmas-events/albertville-al",
 "/christmas-events/all-aboard-with-santa-gaithersburg-md-2",
 "/christmas-events/annual-christmas-tree-lighting-at-city-hall-clovis-ca",
@@ -230,6 +235,7 @@
 "/christmas-events/lightscape-jingle-jam-family-nights-glencoe-il",
 "/christmas-events/lunch-with-santa-on-the-train-monticello-il",
 "/christmas-events/lynchburg-va",
+"/christmas-events/massachusetts",
 "/christmas-events/midwest-city-holiday-lights-spectacular-ok",
 "/christmas-events/nashua-winter-stroll-and-city-tree-lighting-nh",
 "/christmas-events/next-stop-santa-trolley-rides-east-haven-ct",
@@ -279,6 +285,7 @@
 "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
 "/christmas-events/victorian-christmas-festival-puyallup-wa",
 "/christmas-events/vinton-va",
+"/christmas-events/virginia",
 "/christmas-events/waynesboro-va",
 "/christmas-events/winter-in-paradise-at-rhythm-on-rosemary-west-palm-beach-fl",
 "/christmas-events/wir-warten-aufs-christkind-koeln-kinder-de",
