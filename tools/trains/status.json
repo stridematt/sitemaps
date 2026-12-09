@@ -390,7 +390,11 @@
   "season": "November 27 to 29; weekends in December plus December 10, 17, 22 and 23, 2026; departures at 9:30 am, 11:30 am and 1:30 pm",
   "note": "The railroad's booking calendar adds weekday trains on December 10, 17, 22 and 23.",
   "source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-  "checked": "2026-12-03"
+  "checked": "2026-12-09",
+  "price": "Coach $27 adults, $21 ages 4 to 12, 3 and under free; Comfort Class $39, $26 and $16; Observation Dome $53, $45 and $34",
+  "price_low": 21,
+  "price_high": 53,
+  "tickets": "On sale now; on December 9, 2026 every remaining train (December 10 to 23) still had seats in coach, with Comfort Class and the Observation Dome down to a few seats on some trains"
  },
  "ct-east-windsor-storytime-trolley": {
   "status": "update",
@@ -836,9 +840,9 @@
  "md-walkersville-christmas-lights-train": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-09",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: the listing does not mention Santa on this train.",
-  "tickets": "On sale: seats on every one of the 2 days listed, December 11 to December 18 (checked December 4, 2026)",
+  "tickets": "On sale: seats on both remaining Fridays, December 11 and 18 (checked December 9, 2026)",
   "price": "Coach: adults (13+) $30, children 2 to 12 $28, under 2 free on a lap; Table Car $150 per table of 4; Private Caboose $500 (up to 15); Caboose XL $600 (up to 20); Lounge Car $850 (up to 20)",
   "price_low": 28,
   "price_high": 850,
@@ -1618,9 +1622,9 @@
  "pa-muddycreekforks": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/maandparailroad/items/670044/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 8, 2026 all 10 remaining trains had seats; few were left on December 13 at 1:30 pm, December 19 at 3:30 pm and December 20 at 5:30 pm",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026 (adults $20, children 3 to 12 $15, infants free).",
+  "tickets": "Nearly sold out: on December 9, 2026 only three of the 10 remaining trains showed seats, December 13 at 1:30 pm (four), December 19 at 3:30 pm (two) and December 20 at 5:30 pm (one)",
   "price": "Adults 13 and up $20; children 3 to 12 $15; plus a booking fee",
   "price_low": 15,
   "price_high": 20,
@@ -2367,9 +2371,10 @@
  "ga-blueridge": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 8, 2026 Closed Coach had seats on 8 departures and Open Air on 20; the caboose was sold out",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendars (Closed Coach 668055, Open Air 668058, caboose 776540) on December 9, 2026. Ticket prices read from the Closed Coach and Open Air booking pages on December 9, 2026 (the same fares in both).",
+  "season": "November 27 to 29, December 5 and 6, 12 and 13, and 19 to 24, 2026; up to three departures a day at 10:00 am, noon and 2:00 pm, plus 4:00 pm on November 28 and December 5 and 19",
+  "tickets": "On sale: on December 9, 2026 Closed Coach had seats on 7 departures and Open Air on 20; the private caboose was sold out",
   "tiers": [
    [
     "Adult, Closed Coach (13+)",
@@ -2517,9 +2522,9 @@
  "md-walkersville": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 7 days listed, December 5 to December 24 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: seats on every remaining day, December 12 to 24; on December 12 only the 1:30 pm train still listed (checked December 9, 2026)",
   "tiers": [
    [
     "Adult - Coach",
@@ -3004,7 +3009,8 @@
  "nh-conway-evening": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/667101/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
+  "tickets": "On sale now; on December 9, 2026 every remaining show from December 10 to 23 still had seats on the booking calendar",
   "price": "Coach $75, First Class $90, Upper Dome $105",
   "price_low": 75,
   "price_high": 105,
@@ -3067,7 +3073,7 @@
  "pa-ebt": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
-  "checked": "2026-12-08",
+  "checked": "2026-12-09",
   "price": "Coach $28 adults, $22 children 2 to 12; caboose $32 and $26; 1 and under free on a lap",
   "price_low": 22,
   "price_high": 32,
@@ -3100,7 +3106,7 @@
   ],
   "note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "steam": true,
-  "tickets": "On sale on the railroad's FareHarbor calendar; Sunday trains leave at 1:00, 2:30, 4:00 and 5:30 pm"
+  "tickets": "On sale: on December 9, 2026, 25 of the 26 remaining departures were open and the Saturday, December 12 4:00 pm train was sold out; Fridays run at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sundays at 1:00, 2:30, 4:00 and 5:30 pm"
  },
  "ct-danbury": {
   "status": "update",
@@ -3492,9 +3498,9 @@
    "2026-12-19",
    "2026-12-20"
   ],
-  "tickets": "Nearly sold out online: on December 8, 2026 only Friday, December 18 had seats left online (11:45 am, 2:00 pm and 6:30 pm); December 12, 13, 19 and 20 had none online",
+  "tickets": "Nearly sold out online: on December 9, 2026 only Friday, December 18 had seats left online (11:45 am and 6:30 pm; the 2:00 pm train had filled since December 8); December 12, 13, 19 and 20 had none online",
   "season": "November 21 and 22, 27 to 29; December 5 and 6, 12 and 13, and 18 to 20, 2026; departures between 9:30 am and 6:30 pm, including 11:45 am and 2:00 pm trains, with evening trains on some Fridays and Saturdays",
-  "checked": "2026-12-08"
+  "checked": "2026-12-09"
  },
  "wi-trego": {
   "status": "soldout",

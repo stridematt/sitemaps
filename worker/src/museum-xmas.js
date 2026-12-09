@@ -70,16 +70,50 @@ export const MUSEUM_XMAS = {
     why: "'berkshire scenic railway museum' and 'adams ma train ride' lead." },
   "/museums/black-river-and-western-railroad-flemington-new-jersey": {
     rides: ["nj-flemington"],
-    titles: ["Black River & Western Railroad {year}: Santa Express", "Flemington Santa Express {year}: Black River & Western"],
-    h1: "Black River & Western Railroad: Santa Express ({year})",
+    // Dec 9 2026 (museum agent A, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page owns
+    // the town's train ride and station searches ('flemington train ride' 22 impressions at position 7.0, 'flemington
+    // train station' 13 at 11.5, 'black river railroad flemington' 12 at 11.2, 'flemington train' 12 at 11.4, 'black
+    // river train flemington nj' 10 at 6.9, 'flemington railroad' 8 at 5.8, all 0% CTR) and the railroad's name (23 at
+    // 36). The Santa Express ride page owns the Christmas searches ('flemington santa train' 70 at 5.1, 'santa express
+    // flemington nj' 84 at 7.8, 'flemington christmas train' 42 at 5.6), so the old title ("Black River & Western
+    // Railroad {year}: Santa Express") reached into its searches; the new title leads with the town's train rides and
+    // names no train.
+    titles: ["Flemington Train Rides {year}: Black River & Western Railroad", "Black River & Western Railroad Tickets {year}: Train Rides"],
+    h1: "Black River & Western Railroad Tickets and Schedule: Flemington Train Rides, Santa and Pumpkin Trains ({year})",
+    desc: "Black River & Western Railroad train rides from Flemington and Ringoes, NJ in {year}: Christmas, pumpkin, Easter and summer trains, with dates and live prices.",
     lead: "The Black River & Western's Santa Express runs from Flemington to Ringoes and back, with Santa and Mrs. Claus aboard and a golden ticket for every child.",
-    why: "'black river and western railroad' and 'flemington train ride' lead." },
+    // facts: Hunterdon County Cultural and Heritage Commission marker "Flemington Railroad Company" on Church Street,
+    // Flemington ("Opened 1854. First of town's three lines connected to the Bel-Del at Lambertville."); National
+    // Register nomination, Lambertville Historic District (the railroad shops, begun after the Lambertville-Flemington
+    // branch was completed in 1854, built locomotives and freight and passenger cars; in 1871 the Pennsylvania Railroad
+    // took over the Belvidere Delaware and the shops became repair yards); blackriverrailroad.com About (friends with an
+    // interest in steam, early 1960s, first trains Flemington to Ringoes on a lease from the Pennsylvania Railroad, later
+    // bought the line; the 1854 railroad has never ceased serving local businesses) and Equipment Roster (No. 438, 1952;
+    // coaches of 1914, 1923 and 1927)
+    histLine: "The 1854 line that has never stopped hauling freight, and the friends who brought passengers back",
+    hook: "In 1854 the Flemington Railroad opened its line from Flemington through Ringoes to Lambertville, where it met the Belvidere Delaware Railroad by the river; a Hunterdon County marker calls it the first of Flemington's three railroads. Lambertville soon had railroad shops that built locomotives and passenger cars, until the Pennsylvania Railroad took over the Belvidere Delaware in 1871 and turned them to repairs. In the early 1960s a group of friends who loved steam leased the Flemington line from the Pennsylvania for weekend trains to Ringoes, and later bought it. That 1854 track has never stopped carrying freight for local businesses, and today your family rides it behind a 1952 diesel in coaches from the 1910s and 1920s.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 5 clicks, 732 impressions, position 25.2; the Santa Express ride page 16 clicks from 1,117). Museum page queries with 20+ impressions: 'flemington christmas train' (30, position 10.3, 0% vs 3%, under; the ride page ranks 5.6 for it), 'black river and western railroad' (23, 36.0), 'flemington train ride' (22, 7.0, 0% vs 5%, under), 'flemington santa train' (21, 8.6, 0% vs 3%, under; the ride page ranks 5.1), 'santa express flemington nj' (20, 16.8; the ride page ranks 7.8). Under 20: 'flemington train station' (13, 11.5), 'black river and western 60' (13, 40.5), 'black river railroad flemington' (12, 11.2), 'flemington train' (12, 11.4), 'black river train flemington nj' (10, 6.9), 'flemington railroad' (8, 5.8). The title leads with the searchers' own words for the train ride and keeps the railroad's name; the Christmas searches are left to the ride page, linked by name from the opener. Recheck 'flemington train ride' and the station searches 28 days after this ships." },
   "/museums/blue-ridge-scenic-railway-georgia": {
     rides: ["ga-blueridge"],
-    titles: ["Blue Ridge Scenic Railway Tickets {year}: Holiday Express", "Blue Ridge Scenic Railway {year}: Holiday Express"],
-    h1: "Blue Ridge Scenic Railway: Holiday Express ({year})",
-    lead: "The Holiday Express: a one-hour Christmas train from the Blue Ridge depot with Santa, carols and The Night Before Christmas.",
-    why: "'blue ridge scenic railway tickets' (71) leads, with ticket and price variants." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: the page's searches are the railway's name with tickets and prices; the biggest,
+    // 'blue ridge scenic railway tickets' (80 at 13.2), has no click, while the one with "price" in it ('... tickets 2026
+    // price', 25 at 8.0, 4%) is the only one on its CTR line. The old title ended on the Christmas train's own name,
+    // which the ride page owns ('blue ridge christmas train' 11 at 8.3 there). Title, H1 and description lead with the
+    // railway's name, Tickets, Prices and Schedule; the opener links the Holiday Express to its ride page by name.
+    titles: ["Blue Ridge Scenic Railway Tickets {year}: Prices and Schedule", "Blue Ridge Train Tickets {year}: Scenic Railway Schedule"],
+    h1: "Blue Ridge Scenic Railway Tickets, Prices and Schedule: Christmas, Toccoa River and Rail Bike Rides ({year})",
+    desc: "Blue Ridge Scenic Railway tickets and prices for {year}: every Christmas train, Toccoa River ride and rail bike from Blue Ridge, GA, with dates and live prices.",
+    lead: "The Blue Ridge Scenic Railway's Christmas train: the one-hour Holiday Express from the Blue Ridge depot, with Santa, carols and The Night Before Christmas.",
+    // facts: New Georgia Encyclopedia, "Fannin County" (the Marietta and North Georgia Railroad arrived in summer 1886;
+    // Blue Ridge incorporated October 24, 1887 at the terminus of the line; judges and lawyers found it hard to get from
+    // the Blue Ridge station to the Morganton courthouse, so a referendum moved the seat, with a two-thirds majority, and
+    // the legislature approved it December 13, 1895). brscenic.com/about (the Hook, the horseshoe curve east toward
+    // Copperhill, and the conductor's cigar; the line bought twice and run as the L&N by 1905; the 1905 depot; the last
+    // passenger train in 1951; L&N freight to 1987; restoration from 1990; excursions from 1998). Read December 9, 2026.
+    histLine: "The railroad that built the town, moved the county seat and bent into the Hook",
+    hook: "Blue Ridge exists because of this railroad. The Marietta and North Georgia reached the mountains in the summer of 1886, the town was incorporated at the end of its track the next year, and because judges and lawyers found it so hard to get from the train station to the old courthouse in Morganton, Fannin County voted to move its county seat here, approved in 1895. East of town the line bent into a horseshoe curve so sharp that crews called it the Hook, and swore a conductor whose cigar went out could lean from the caboose and get a light from the engineer. Passenger trains ended in 1951 and freight in 1987, people in Blue Ridge began bringing the line back in 1990, and today your family boards at the 1905 depot on Depot Street.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'blue ridge scenic railway tickets' (80 impressions, position 13.2, 0% against a 1.5% line), 'blue ridge scenic railway tickets price' (25, 10.4, 0% against 1.5 to 3%): under their lines. On the line: 'blue ridge scenic railway tickets 2026 price' (25, 8.0, 4% against 3%). Past position 15 (no line): 'blue ridge scenic railway' (24, 31.8, 0%), 'blue ridge train' (20, 26.5, 0%), 'blue ridge train tickets' (20, 25.8, 0%). Smaller: 'blue ridge scenic railway tickets 2026' (17, 14.8), 'toccoa river train ride' (16, 21.6), 'blue ridge railway tickets' (14, 20.1), 'blue ridge ga train ride' (12, 31.7), 'is the blue ridge train running today' (6, 5.5). Ride page /christmas-train-rides/georgia/holiday-express-blue-ridge: 'blue ridge christmas train' (11, 8.3). Last 28 days: museum 7 clicks from 702 impressions (position 14.3); ride page 7 from 449 (13.4). Old title 'Blue Ridge Scenic Railway Tickets {year}: Holiday Express'. Recheck 'blue ridge scenic railway tickets' and the price searches 28 days after this ships." },
   "/museums/buckingham-branch-railroad-dillwyn-virginia": {
     rides: ["va-staunton"],
     titles: ["Buckingham Branch Railroad {year}: Santa Express", "Virginia Scenic Railway Santa Express {year}"],
@@ -114,10 +148,27 @@ export const MUSEUM_XMAS = {
     why: "Dec 8 2026, last 90 days: 'colebrookdale railroad tickets' (916 impressions, position 7.5) leads by far; then 'boyertown christmas train' (59), 'colebrookdale railroad' (53), 'boyertown train ride' (52), 'boyertown train' (50), 'colebrookdale railroad tickets for seniors' (43, position 4), 'boyertown santa train' (37) and 'colebrookdale railroad ticket prices' (36). Dinner and car names ('dining car', 'woodland car', 'beaver car', 'boyertown train dinner tickets') follow, so the H1 names the dinner trains too." },
   "/museums/conway-scenic-railroad-north-conway-new-hampshire": {
     rides: ["nh-conway-day", "nh-conway-evening"],
-    titles: ["Conway Scenic Railroad Tickets {year}: Christmas Trains", "Conway Scenic Railroad {year}: North Conway Christmas"],
-    h1: "Conway Scenic Railroad: Christmas Trains in North Conway ({year})",
+    // Dec 9 2026 (museum agent A, to the Colebrookdale standard; the post was also converted to the A&M design). Search
+    // Console, 90 days to Dec 8: the museum page owns the railroad's name with tickets and prices ('conway scenic
+    // railroad tickets' 334 impressions at position 8.3, 0% CTR; 'north conway scenic railroad ticket prices' 16 at 5.3;
+    // 'north conway scenic railroad tickets' 13 at 7.5; 'conway scenic railroad ticket prices for seniors' 12 at 3.2).
+    // The official site ranks first for the brand, so the title wins the second click with Prices and Schedule. The
+    // Christmas ride pages own their own names ('north conway polar express 2026' 76 at 5.9 on the Journey to the North
+    // Pole page), so no train is named in the title, H1 or description.
+    titles: ["Conway Scenic Railroad Tickets {year}: Prices and Schedule", "North Conway Scenic Railroad Tickets {year}: Prices"],
+    h1: "Conway Scenic Railroad Tickets and Schedule: Valley, Crawford Notch, Snow and Christmas Trains ({year})",
+    desc: "Conway Scenic Railroad tickets for {year}: prices and schedule for every valley, Crawford Notch, snow and Christmas train from North Conway, with live prices.",
     lead: "Conway Scenic Railroad's Christmas trains: Santa's Holiday Special by day, and Journey to the North Pole by night from North Conway.",
-    why: "'conway scenic railroad tickets' (232) leads, then ticket price variants." },
+    // facts: National Register nomination, North Conway Depot and Railroad Yard (listed 1979; station 1874, architect
+    // Nathaniel J. Bradlee, said to have been inspired by a Portsmouth, Great Falls and Conway Railroad official's visit to
+    // Russia, original black walnut wainscoting, terminus for ski trains from Boston from the 1930s to the 1950s, four-stall
+    // roundhouse believed built at the same time by the same carpenters, turntable worked by the locomotives' air
+    // brakes); conwayscenic.com Our Story (lines of 1871 and 1872, Levy and Reed bought the property in 1965, Dwight
+    // Smith arrived on a re-created Snow Train in February 1968, first 94 tickets on August 4, 1974, Mountain Division
+    // since 1995)
+    histLine: "The 1874 station built after a trip to Russia, and the Snow Train that brought its rescuer to town",
+    hook: "North Conway's station went up in 1874 for the Portsmouth, Great Falls and Conway Railroad, designed by Nathaniel J. Bradlee and said to have been inspired by a railroad official's trip to Russia: twin towers, a curved mansard roof and black walnut wainscoting that is still inside. From the 1930s to the 1950s it was the end of the line for ski trains from Boston. In February 1968 a re-created Snow Train brought Dwight Smith to town, and he saw the old station, the roundhouse and the mountains and set out to save them. On August 4, 1974, his railroad sold its first 94 tickets, and your family still boards at that 1874 depot, with the old roundhouse beside the yard.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 3 clicks, 637 impressions, position 11.4; Journey to the North Pole page 3 from 413, Santa's Holiday Special page 3 from 224). Museum page queries with 20+ impressions: 'conway scenic railroad tickets' (334, position 8.3, 0% vs 3%, under), 'conway scenic railroad' (35, 13.5, 0% vs 1.5%, under). Under 20: 'north conway scenic railroad ticket prices' (16, 5.3), 'north conway scenic railroad tickets' (13, 7.5), 'conway scenic railroad ticket prices for seniors' (12, 3.2, 1 click), 'conway scenic railroad prices' (6, 5.7), 'conway railroad tickets' (6, 5.8). The old title ('Conway Scenic Railroad Tickets {year}: Christmas Trains') was under its line on the tickets search, so the new one promises the prices and the schedule. Recheck 'conway scenic railroad tickets' 28 days after this ships." },
   "/museums/cooperstown-and-charlotte-valley-railroad-milford-new-york": {
     rides: ["ny-milford"],
     titles: ["Cooperstown & Charlotte Valley Railroad {year}: Santa Train", "Milford NY Santa Claus Express {year}"],
@@ -162,10 +213,29 @@ export const MUSEUM_XMAS = {
     why: "'danbury railway museum tickets' (47), 'danbury christmas train' (40) and 'danbury santa train' (32) lead." },
   "/museums/east-broad-top-railroad-rockhill-furnace-pennsylvania": {
     rides: ["pa-ebt"],
-    titles: ["East Broad Top Railroad Tickets {year}: Christmas Train", "East Broad Top {year}: Christmas in Coal Country"],
-    h1: "East Broad Top Railroad: Christmas in Coal Country ({year})",
+    // Dec 9 2026 (museum agent C, to the Colebrookdale standard). Search Console, 90 days: 1,388 impressions at an
+    // average position of 26.4 and 2 clicks, nearly all on queries too small to be listed; no single query reached 20
+    // impressions, so no CTR line applies. The listed ones are the railroad's own name and its schedule ('east broad
+    // top railroad schedule', 'east broad top railroad christmas', 'east broad top railroad and coal company upcoming
+    // events', 'ebt railroad'). The ride page /christmas-train-rides/pennsylvania/christmas-in-coal-country-rockhill-furnace
+    // is titled "Christmas in Coal Country Train Ride {year}: East Broad Top" and owns the train's name (158 impressions
+    // at 7.4), so this page leads with the railroad's name, Tickets and Schedule. Old title "East Broad Top Railroad
+    // Tickets {year}: Christmas Train", old H1 "East Broad Top Railroad: Christmas in Coal Country ({year})".
+    titles: ["East Broad Top Railroad Tickets {year}: Christmas Trains", "East Broad Top Tickets {year}: Christmas and Steam Trains"],
+    h1: "East Broad Top Railroad Tickets and Schedule: Christmas, Steam Excursions and Shop Tours ({year})",
+    desc: "East Broad Top Railroad tickets for {year}: every Christmas train, steam excursion and shop tour with dates, cars and live prices, from Orbisonia Station.",
     lead: "Christmas in Coal Country: an hour behind a century-old steam engine in coal-stove-heated cars, with Santa visiting every family.",
-    why: "'east broad top railroad tickets' (65) leads, then the railroad's name and schedule." },
+    // facts: eastbroadtop.com History (abandonment filed November 1955; the last main line runs, pulled by No. 17, on
+    // April 6, 1956; the Kovalchick Salvage Company bought the railroad and "almost nothing is scrapped"; the Orbisonia
+    // station built in 1906; the EBT Foundation bought the railroad in 2020). National Register of Historic Places /
+    // National Historic Landmark nomination, East Broad Top Railroad (NRIS 66000666, NPGallery): "with one exception,
+    // the approximately thirty-three miles of the main line are intact", the Rockhill shops still house their original
+    // belt-driven machinery, six Baldwin Mikados survive. The 1960 bicentennial restart and the 1964 landmark designation
+    // from the railroad's site and the page's own history. Christmas in Coal Country: coal-stove-heated cars, Santa at
+    // every family (the FareHarbor listing and the railroad's event page).
+    histLine: "The coal railroad a scrap dealer bought in 1956 and never cut up: 33 miles, six steam engines and the shops left where they stood",
+    hook: "In November 1955, with its coal business all but gone, the East Broad Top filed to abandon the line, and on April 6, 1956 engine No. 17 pulled its last main line train. A salvage company bought the whole railroad for scrap, and then almost nothing was scrapped. The crews left the six Baldwin steam engines in the roundhouse and the belt-driven tools in the shops, and when the National Park Service wrote up the line for the National Register it found nearly all 33 miles of main line still in place. The Kovalchick family put trains back on a few miles of it for the twin boroughs' bicentennial in 1960, it became a National Historic Landmark in 1964, and the nonprofit EBT Foundation bought it in 2020. Today your family boards at the same 1906 Orbisonia station for an hour in coaches warmed by coal stoves, with Santa coming through the train.",
+    why: "Dec 9 2026, Search Console 90 days: museum page 2 clicks from 1,388 impressions at position 26.4; no query had 20 impressions (all under the CTR table's floor), so nothing to measure against its line. Listed: 'east broad top railroad schedule' (1, 54), 'east broad top railroad christmas' (1, 49), 'east broad top railroad and coal company upcoming events' (1, 20), 'east broad top 10' (3, 92). Ride page (Christmas in Coal Country) 158 impressions at 7.4, no clicks. Last 28 days: museum 1 click from 672 impressions (34.7); ride page 0 from 144 (7.1). Recheck the railroad's name and 'east broad top railroad tickets' 28 days after this ships." },
   "/museums/everett-railroad-hollidaysburg-pennsylvania": {
     rides: ["pa-hollidaysburg"],
     titles: ["Everett Railroad {year}: Santa Express from Hollidaysburg", "Everett Railroad Santa Express {year}"],
@@ -262,10 +332,24 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page: 'north pole express lebanon ohio' (124 impressions, position 13.8, 0% CTR; the ride page has it at 7.9), 'lebanon train ride' (95, 8.1, 1.05% against a 3% line), 'lebanon train' (72, 9.3, 0% against 3%), 'the north pole express lebanon ohio' (33, 9.9, 0%), 'lebanon mason monroe railroad' (30, 37.3), 'christmas train lebanon ohio' (27, 16.7), 'lebanon train ride schedule' (27, 7.3, 0% against 5%), 'polar express lebanon ohio' (22, 14.4, 4.5%, over its 1.5% line), 'lm&m railroad' (22, 38.6), 'lebanon mason monroe railroad tickets' (21, 9.5, 0% against 3%), 'lebanon ohio christmas train' (20, 15.3, 0%). Last 28 days: this page 15 clicks from 1,752 impressions at 15.9; the North Pole Express page 46 from 3,302 at 7.3. Before: title 'North Pole Express Lebanon Ohio 2026: LM&M Railroad'. Recheck 'lebanon train ride', 'lebanon train' and the tickets search on January 6, 2027." },
   "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania": {
     rides: ["pa-muddycreekforks"],
-    titles: ["Ma & Pa Railroad {year}: Christmas City Express", "Muddy Creek Forks Christmas Train {year}"],
-    h1: "Ma & Pa Railroad Heritage Village: Christmas City Express ({year})",
+    // Dec 9 2026 (Matt: every page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). The page shows for the railroad's and the village's names and nobody picks it, so the title leads with the
+    // name as searched ("ma and pa railroad heritage village") and the place ("muddy creek forks"). The ride page owns
+    // the Christmas train's own name, so "Christmas City Express" is not in the title, H1 or description.
+    titles: ["Ma & Pa Railroad Heritage Village: Muddy Creek Forks {year}", "Ma & Pa Railroad {year}: Muddy Creek Forks Train Rides"],
+    h1: "Ma & Pa Railroad Heritage Village Tickets and Schedule: Motorcar, Christmas and Pumpkin Trains ({year})",
+    desc: "Ma & Pa Railroad Heritage Village at Muddy Creek Forks, PA, for {year}: every motorcar, Christmas and pumpkin train with dates, fares, live prices and history.",
     lead: "The Christmas City Express at Muddy Creek Forks: a Christmas story, a motorcar ride and a visit with Santa, with hot chocolate and cookies.",
-    why: "'ma and pa railroad' (33) and 'muddy creek train rides' lead." },
+    // facts: the society's history sheet, maandparailroad.com/homeschool/historypromo.pdf (the narrow gauge Peach Bottom
+    // Railway reached Muddy Creek Forks in December 1874; Alexander M. Grove bought 160 acres in 1888 and built the roller
+    // mill, the store that sold everything "from food and fabric to dynamite and farm equipment", the grain elevator and
+    // the York Eastern Telephone Company; the Baltimore City Dairy milk house; standard gauge and the Ma & Pa in 1901; the
+    // Historic District listing) and the National Register nomination for the Ma & Pa's Muddy Creek Bridge (reference
+    // 95000540: Peach Bottom Railway founded 1858; the Maryland and Pennsylvania Railroad formed February 1901; freight
+    // declined after World War II and the York County section was abandoned in the 1970s). Read December 9, 2026.
+    histLine: "How a narrow gauge railroad turned a mill hamlet into a village of store, mill and telephone company",
+    hook: "In December 1874 the narrow gauge Peach Bottom Railway reached Muddy Creek Forks, and a farm hamlet that could barely get its grain to market was suddenly a short ride from York. In 1888 Alexander M. Grove bought 160 acres here and rebuilt it around the track: a roller mill and grain elevator, a four-floor store that sold everything from fabric to dynamite, and later his own telephone company. The line became the Maryland & Pennsylvania in 1901, the Ma & Pa that wound from York to Baltimore. Freight faded after World War II and the track through southern York County was abandoned in the 1970s, but the village stayed, and today volunteers run motorcars on the original main line past the store and the mill.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'ma and pa railroad' 72 impressions at 11.6, 0% (line 1.5%); 'ma and pa railroad heritage village' 28 at 5.2, 0% (line 7%); 'muddy creek forks' 25 at 11.4, 0% (line 1.5%); 'ma & pa railroad heritage village' 24 at 5.9, 0% (line 7%); 'muddy creek forks pa' 22 at 9.3, 0% (line 3%): all under their lines with the old title 'Ma & Pa Railroad {year}: Christmas City Express'. Smaller: 'maandparailroad' 15 at 8.4, 'muddy creek train rides' 12 at 8.9, 'ma & pa railroad' 11 at 13.4, all 0%. Last 28 days: this page 3 clicks from 685 impressions (position 24.3); the Christmas City Express ride page 5 from 97 (11.6). Recheck 'ma and pa railroad' and 'ma and pa railroad heritage village' 28 days after this ships." },
   "/museums/minnesota-transportation-museum-st-paul": {
     rides: ["mn-st-paul"],
     // Dec 9 2026 (museum agent A, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page owns
@@ -524,10 +608,29 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'tennessee valley railroad museum tickets' (165 impressions, position 8.5, 0% CTR against a 3% line), 'chattanooga choo choo train ride tickets price' (58, 7.2, 1.7% against 5%), 'tennessee valley railroad museum' (52, 16.8, 0% against about 1%), 'grand junction depot chattanooga tn' (25, 9.7, 0% against 3%), 'chattanooga train ride schedule today' (23, 9.8, 0% against 3%), 'grand junction station chattanooga' (20, 10.9, 0% against 1.5%), 'railroad museum chattanooga' (20, 17.7, 0%). Every one is under its line. Smaller: 'chattanooga choo choo train tickets' (19, 10), 'tennessee valley railroad museum events' (19, 12.5), 'chattanooga train museum' (18, 9.9), 'tvrail.com chattanooga' (17, 6.8). Last 28 days: this page 4 clicks from 1,177 impressions at 9.8 ('tennessee valley railroad museum tickets' 101 at 9.0, 0%); the North Pole Limited event page 81 from 6,333 at 7.5; Holiday Lights Train page 21 from 1,070 at 8.8; Hiwassee Holiday page 8 from 307; Christmas Dinner Train page 4 from 329. Before: title 'Tennessee Valley Railroad Museum 2026: Christmas Trains', H1 'Tennessee Valley Railroad Museum: Christmas Trains (2026)'. Recheck the tickets and Chattanooga train ride searches 28 days after it ships." },
   "/museums/walkersville-southern-railroad-and-museum-maryland": {
     rides: ["md-walkersville", "md-walkersville-christmas-lights-train"],
-    titles: ["Walkersville Santa Train {year}: Walkersville Southern", "Walkersville Southern Railroad {year}: Santa Trains"],
-    h1: "Walkersville Southern Railroad: Santa Trains ({year})",
-    lead: "The Walkersville Southern's Santa Trains: a 70-minute ride near Frederick with Santa and his helpers, plus a new Christmas Lights Train on Friday nights.",
-    why: "'walkersville santa train' (51) and 'santa train walkersville' (21) lead." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: most of this page's impressions are the Santa Train's own searches ('walkersville
+    // santa train' 139 at 8.4, 2.2%, under its 3% line), but the ride page ranks higher for the same search (51 at 4.9)
+    // and earns more of its clicks, so it owns them, as the ride pages own 'walkersville christmas train' (17 at 4.5).
+    // The old title led with "Walkersville Santa Train" and only competed with it. The museum page's own searches are the
+    // railroad's name ('walkersville southern railroad' 39 at 31.5, 'walkersville southern railroad tickets' 14 at 14.6,
+    // 'walkersville train ride', 'walkersville train station'), so title, H1 and description lead with the railroad's
+    // name, Tickets and Schedule, and the opener links both Christmas trains to their ride pages by name.
+    titles: ["Walkersville Southern Railroad Tickets {year}: Train Schedule", "Walkersville Train Ride Tickets {year}: Southern Railroad"],
+    h1: "Walkersville Southern Railroad Tickets and Schedule: Christmas, Steam and Excursion Train Rides ({year})",
+    desc: "Walkersville Southern Railroad tickets and schedule for {year}: every Christmas, steam and excursion train from the depot near Frederick, MD, with live prices.",
+    lead: "The Walkersville Southern's Christmas trains: the 70-minute Santa Train near Frederick, and the Christmas Lights Train on Friday nights.",
+    // facts: Maryland Historical Trust, Determination of Eligibility for the Walkersville Railroad Station (F-8-39,
+    // Dovetail Cultural Resource Group for the MTA, 2017): the Frederick and Pennsylvania Line chartered March 1867,
+    // built from summer 1869, opened October 1872, leased by the Pennsylvania Railroad in 1875; the circa 1872 depot
+    // stood in "Georgetown" in a local paper and the 1873 atlas, and the two villages grew together as Walkersville
+    // because Walkersville had a post office and Georgetown did not (Trout et al. 1977); the depot as "a great shipping
+    // point for grain and agricultural implements, fertilizers" (The Citizen 1904), with public auctions and at least
+    // one funeral; an early 20th century fire, its charred studs found in recent repairs. wsrr.org (excursions since the
+    // early 1990s on state-owned track; the critter collection). Read December 9, 2026.
+    histLine: "The 1872 depot that stood in a village called Georgetown, and how a post office gave the town its name",
+    hook: "When the Frederick and Pennsylvania Line opened in October 1872, the little frame depot you board at stood in a village the local paper and the 1873 atlas called Georgetown. The settlement down the road had a post office and Georgetown did not, so letters came addressed to Walkersville, and the two villages grew together under that name. The depot shipped grain, farm machinery and fertilizer, held public auctions and at least one funeral, and came through an early 1900s fire whose charred studs turned up in recent repairs. Today volunteers run vintage coaches from it over the 1872 line behind their little critter locomotives, and your family checks in at the same depot.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'walkersville santa train' (139 impressions, position 8.4, 2.2% against a 3% line), 'santa train walkersville' (52, 9.2, 3.8% against 3%), 'walkersville christmas train' (15, 10.0, 0%), 'santa train walkersville md' (10, 8.8, 0%); the ride pages own these: 'walkersville santa train' (51, 4.9, 3.9%), 'walkersville christmas train' (17, 4.5, 11.8%), 'santa train frederick md' (21, 8.3, 9.5%). The railroad's own searches: 'walkersville southern railroad' (39, 31.5, 0%, past the table), 'walkersville southern railroad tickets' (14, 14.6, 0%), 'walkersville train station' (9, 15.0), 'walkersville train ride' (8, 15.6). Last 28 days: museum 9 clicks from 627 impressions (position 20.0); Santa Trains ride page 23 from 365 (5.7); Christmas Lights Train page 22 from 366 (6.3). Old title 'Walkersville Santa Train {year}: Walkersville Southern'. Recheck 'walkersville southern railroad' and its tickets search 28 days after this ships." },
   "/museums/wilmington-and-western-railroad-delaware": {
     rides: ["de-santa", "de-lights"],
     titles: ["Wilmington & Western Railroad Schedule {year}: Santa Train", "Wilmington & Western Railroad {year}: Santa Train Schedule", "Wilmington Santa Train {year}: Wilmington & Western"],

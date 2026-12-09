@@ -998,7 +998,7 @@
    {
     "h": "When to go and what it costs",
     "p": [
-     "The 2026 season runs Fridays, Saturdays and Sundays from November 27 to December 20, with departures from 11 am to 7 pm on Fridays and Saturdays and at 1:00, 2:30, 4:00 and 5:30 pm on Sundays. The 4 pm train and later ones come back after dark in December; the late morning trains suit toddlers. Trains run rain, snow or shine.",
+     "The 2026 season runs Fridays, Saturdays and Sundays from November 27 to December 20, with trains at 4:00, 5:30 and 7:00 pm on Fridays, six a day from 11:00 am to 7:00 pm on Saturdays, and at 1:00, 2:30, 4:00 and 5:30 pm on Sundays. The 4 pm train and later ones come back after dark in December; the late morning trains suit toddlers. Trains run rain, snow or shine.",
      "Coach seats are $28 for adults 13 and up and $22 for children 2 to 12. Caboose seats are $32 and $26. Children under 2 ride free on the lap of a paying adult 18 or older. Coach seats are assigned, with big windows; the caboose is one the EBT scratch-built in its own shops in the 1920s, and riding in it puts children where the crew used to sit. There are no refunds, but the full value of a ticket can be moved to a credit. Groups of 20 or more book through the station."
     ]
    },
@@ -1020,7 +1020,7 @@
   "qa": [
    [
     "When is Christmas in Coal Country at the East Broad Top in 2026?",
-    "Fridays through Sundays from November 27 to December 20, 2026, from 11 am to 7 pm on Fridays and Saturdays and at 1:00, 2:30, 4:00 and 5:30 pm on Sundays, from Orbisonia Station, 421 Meadow Street, Rockhill Furnace."
+    "Fridays through Sundays from November 27 to December 20, 2026: Fridays at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, and Sundays at 1:00, 2:30, 4:00 and 5:30 pm, from Orbisonia Station, 421 Meadow Street, Rockhill Furnace."
    ],
    [
     "How much is the East Broad Top Santa train?",
@@ -1043,9 +1043,10 @@
   "sources": [
    "https://eastbroadtop.com/events/christmas-coal-country/",
    "https://eastbroadtop.com/ride/faq/",
-   "https://eastbroadtop.com/about/history/"
+   "https://eastbroadtop.com/about/history/",
+   "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-09",
   "lightframe": true,
   "seo": {
    "why": "Search Console, 28 days to Dec 7 2026: 128 impressions and no clicks at position 6.5. 'christmas in coal country' and 'christmas in coal country train ride' lead, so the title uses the full phrase plus East Broad Top steam.",
@@ -1879,7 +1880,7 @@
     "h": "Pick an afternoon or a dark ride",
     "p": [
      "The 2026 dates are three weekends in December. Saturday December 5 has 5 pm and 7 pm programs, and Saturday December 12 the same; Sundays December 6 and 13 have 1:30 and 3:30 pm. Saturday December 19 runs 11:30 am, 1:30 and 3:30 pm, and Sunday December 20 runs 1:30, 3:30 and 5:30 pm. The evening programs give the nighttime ride; the afternoon ones suit families with small children who fade early.",
-     "Tickets are $20 for adults and $15 for children, and children under 3 ride free on a lap. Capacity is small and advance purchase is required, so book online through the railroad's FareHarbor page. The first Saturday evening had one ticket left when this was checked. Tickets are non-refundable unless the railroad cancels, and the event runs rain or shine unless ice makes the rails unsafe."
+     "Tickets are $20 for adults and $15 for children, and children under 3 ride free on a lap. Capacity is small and advance purchase is required, so book online through the railroad's FareHarbor page. When this was checked on December 9, only three programs still showed seats: four at 1:30 pm on December 13, two at 3:30 pm on December 19 and one at 5:30 pm on December 20. Tickets are non-refundable unless the railroad cancels, and the event runs rain or shine unless ice makes the rails unsafe."
     ]
    },
    {

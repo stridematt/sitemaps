@@ -54,7 +54,14 @@ const txt = (els) => [...els].map((e) => e.textContent.trim());
 assert.ok(d.documentElement.classList.contains("rtt-hn"));
 // desktop: four main sections in order, then More; Live beside the search
 const list = d.querySelector(".header-display-desktop .header-nav-list");
-assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Train Rides", "Christmas Events", "Christmas Eve Tracker", "Christmas Gifts For Kids"]);
+// Dec 9 2026 (Matt): "Remove Ads" closes the centre row, before More, and links to the ad-free pass page
+assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Train Rides", "Christmas Events", "Christmas Eve Tracker", "Christmas Gifts For Kids", "Remove Ads"]);
+const afA = list.querySelector(":scope > .rtt-hn-af > a");
+assert.ok(afA && afA.getAttribute("href") === "/ad-free" && afA.getAttribute("data-google-vignette") === "false");
+assert.ok(list.querySelector(":scope > .rtt-hn-af").nextElementSibling.classList.contains("rtt-hn-more"), "just before More");
+assert.match(HN_HTML, /html\.rtt-adfree #header \.rtt-hn-pop \.rtt-hn-af,html\.rtt-adfree \.rtt-hn-af\{display:none!important\}/, "pass holders never see it");
+afA.addEventListener("click", (e) => e.preventDefault()); afA.click();
+assert.ok(calls.includes("nav_remove_ads_click"));
 assert.ok(d.querySelector(".rtt-hn-live a[href*='christmas-live']"), "Christmas Live sits in row 1");
 const more = d.querySelector(".rtt-hn-more > button"), pop = d.querySelector(".rtt-hn-pop");
 assert.deepEqual(txt(pop.querySelectorAll("a")), ["Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
@@ -72,7 +79,8 @@ d.body.click(); assert.ok(pop.hidden, "a click elsewhere closes it");
 // phone menu: main sections first, then More
 const wrap = d.querySelector(".header-menu-nav-wrapper");
 assert.deepEqual([...wrap.children].map((x) => x.classList.contains("rtt-hn-h") ? "#" + x.textContent : x.textContent.trim()),
-  ["Christmas Train Rides", "Christmas Events", "Christmas Eve Tracker", "Christmas Gifts For Kids", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+  ["Christmas Train Rides", "Christmas Events", "Christmas Eve Tracker", "Christmas Gifts For Kids", "Remove Ads", "#More", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+assert.equal(wrap.querySelector(".rtt-hn-af a").getAttribute("href"), "/ad-free");
 
 // Login and cart: hidden in the header and menu by CSS, added to the footer's links row
 assert.match(HN_HTML, /html\.rtt-hn #header \.user-accounts-link/);
@@ -106,5 +114,17 @@ await new Promise((r) => setTimeout(r, 50));
 const l2 = dom2.window.document.querySelector(".header-display-desktop .header-nav-list");
 assert.ok(l2.firstElementChild.querySelector("a[href*='christmas-live']"), "Live leads the nav when there is no search bar");
 assert.ok(!dom2.window.document.querySelector(".rtt-hn-live"));
+// ... and Remove Ads is the first link in its More menu, where there is room
+assert.ok(!l2.querySelector(":scope > .rtt-hn-af"));
+assert.deepEqual([...dom2.window.document.querySelectorAll(".rtt-hn-pop a")].map((a) => a.textContent.trim()), ["Remove Ads", "Train Museums", "Free Lesson Plans", "Our Story", "Blog"]);
+// a narrower computer with the search layout: the link moves into More, and back when the window widens
+{ let narrow = true, onChange = null;
+  const dom3 = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/our-story", pretendToBeVisual: true,
+    beforeParse(w) { w.matchMedia = (q) => ({ get matches() { return /max-width:1199px/.test(q) ? narrow : false; }, addEventListener: (n, f) => { if (/1199/.test(q)) onChange = f; } }); } });
+  await new Promise((r) => setTimeout(r, 50)); const d3 = dom3.window.document, l3 = d3.querySelector(".header-display-desktop .header-nav-list");
+  assert.ok(!l3.querySelector(":scope > .rtt-hn-af") && d3.querySelector(".rtt-hn-pop").firstElementChild.classList.contains("rtt-hn-af"), "in More below 1200px");
+  narrow = false; onChange();
+  assert.ok(l3.querySelector(":scope > .rtt-hn-af") && !d3.querySelector(".rtt-hn-pop .rtt-hn-af"), "back in the row from 1200px");
+  assert.equal(d3.querySelectorAll('#header .header-display-desktop a[href="/ad-free"]').length, 1, "one link, moved"); }
 
 console.log("headnav ok");
