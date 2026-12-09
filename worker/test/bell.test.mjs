@@ -12,7 +12,8 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 {
   assert.equal(BELL_JS, bellMin(), "bell-assets.js matches bell.js (run node scripts/build_bell.mjs after editing it)");
   new Function(BELL_JS);
-  assert.ok(BELL_JS.length < 39000, "the bell stays small: " + BELL_JS.length);
+  // Dec 9 2026: 39,000 to 40,000 for the anchor ad watch (lift follows the ad the moment it moves; about 400 bytes compressed)
+  assert.ok(BELL_JS.length < 40000, "the bell stays small: " + BELL_JS.length);
   // Dec 8 2026: a Santa hat on the bell; on phones it shakes inside a pulsing ring until it has been pressed
   assert.ok(/<svg viewBox="-2 -8 28 32"[^>]*>.*fill="#e63946".*<\/svg>/.test(BELL_JS), "the bell wears its hat");
   assert.ok(/@media \(max-width:759px\),\(hover:none\)\{[^@]*:not\(\.seen\) \.rtb-b:before\{animation:rtb-pulse [^}]*infinite\}[^@]*:not\(\.seen\) \.rtb-b svg\{animation:rtb-shake [^}]*infinite\}/.test(BELL_JS), "phones: pulse and shake");

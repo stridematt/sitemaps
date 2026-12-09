@@ -265,6 +265,37 @@
     else { if (!b) { b = D.createElement("span"); b.className = "rtb-n"; b.setAttribute("aria-hidden", "true"); bell.appendChild(b); } b.textContent = nwN > 99 ? "99+" : String(nwN); }
     label();
   }
+  // Dec 9 2026 (Matt: "audit the mobile on the notification bell ... focus on how it interacts with google adsense bottom
+  // anchor ads"). Measured at 390px with the real bell and an anchor ad laid out as Google's: the bell sat under the ad
+  // for about 2.4 seconds whenever the ad slid in or grew (the bell only looked every 3 seconds after its first half
+  // minute), 10px above it once it moved, and it lost track of the bars under a full-screen layer (search, menu). A tap
+  // meant for a bell under or touching the ad can land on the ad. Now:
+  // - it moves the moment the ad appears, changes size, collapses or comes back, and follows it for half a second;
+  // - it aims for where the ad ends up (its own height from the bottom of the screen, plus the collapse tab above it),
+  //   not where it is mid-slide, so it is never under the ad on the way;
+  // - it keeps 26px clear of the ad and its tab, the same room the plan bar keeps (--rtt-anch-gap), and 10px from
+  //   anything else;
+  // - while a full-screen layer covers it, it stays where it is.
+  var seen = [], lq = 0, MO = W.MutationObserver && new MutationObserver(soon), RO = W.ResizeObserver && new ResizeObserver(soon);
+  // run lift now and on each frame for about half a second, to follow an ad (or a bar) that slides
+  function soon() {
+    if (lq || gone) return;
+    var n = lq = 1;   // busy until the last frame, so a change seen meanwhile does not start a second run
+    (function f() { lift(); if (++n < 31 && !gone) requestAnimationFrame(f); else lq = 0; })();
+  }
+  // the top of Google's bottom anchor ad once it has settled (its own height from the bottom of the screen, not where it
+  // is mid-slide), with its collapse tab; the screen height when there is none
+  function anchorTop(hh) {
+    var t = hh;
+    [].forEach.call(D.querySelectorAll("ins.adsbygoogle[data-anchor-status]"), function (a) {
+      if (seen.indexOf(a) < 0) { seen.push(a); MO && MO.observe(a, { attributes: !0 }); RO && RO.observe(a); }
+      var cs = getComputedStyle(a), r = a.getBoundingClientRect(), h = a.offsetHeight, up = 0;
+      if (a.getAttribute("data-anchor-status") != "displayed" || cs.position != "fixed" || cs.display == "none" || h < 10 || h > hh / 2 || (cs.bottom != "0px" && r.top < hh / 2)) return;
+      [].forEach.call(a.querySelectorAll("*"), function (c) { var q = r.top - c.getBoundingClientRect().top; if (q > up && q < 60) up = q; });
+      t = Math.min(t, hh - h - up);
+    });
+    return t;
+  }
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
     if (gone || D.hidden) return;
@@ -272,8 +303,8 @@
     if (inHeader()) return;
     try {
       wrap.style.pointerEvents = "none";
-      for (var hh = W.innerHeight, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = base, k = 0; k < 12; k++) {
-        var top = null, hit = 0;
+      for (var hh = W.innerHeight, at0 = anchorTop(hh), blind = 0, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = Math.max(base, at0 < hh ? Math.round(hh - at0 + 26) : 0), k = 0; k < 12; k++) {
+        var top = null, hit = 0, gap = 10;
         // the bell's own box, plus a little below it: the very bottom edge on the first pass. (Dec 8: the first pass only
         // looked at the edge, so a pill floating 10px above it, the owner's "Ads off" note, sat on top of the bell.)
         [hh - b + 6, hh - b - 8, hh - b - br.height * .35, hh - b - br.height * .7, hh - b - br.height + 8].forEach(function (y) {
@@ -283,8 +314,10 @@
               if (getComputedStyle(n).position === "fixed" && !wrap.contains(n)) { pin = n; at = chain.length; }
             }
             var pr = pin && pin.getBoundingClientRect();
-            if (!pr || pr.height >= hh * .45 || pr.top <= hh * .25) return;
+            if (pr && pr.height >= hh * .45) { blind = 1; return; }   // a full-screen layer (search, menu): it hides the bars
+            if (!pr || pr.top <= hh * .25) return;
             hit = 1;
+            if (pin.closest("ins.adsbygoogle") || pin.querySelector("ins.adsbygoogle")) gap = 26;
             // Dec 9 2026 (Matt, a phone screenshot: "on mobile bell is hidden when you hide google ads move it up"). A
             // collapsed Google anchor ad leaves a thin bar with a tab (the arrow that brings it back) sticking out above
             // the bar, right where the bell is. The bar is the pinned element; the tab is a child outside the bar's own
@@ -297,11 +330,16 @@
         });
         if (!hit) break;
         // no box that says how high it reaches (a tab drawn inside a closed part of the ad): step up until clear of it
-        var nb = top === null ? 0 : Math.round(hh - top + 10);
+        var nb = top === null ? 0 : Math.round(hh - top + gap);
         b = nb > b ? nb : b + 14;
         if (b > hh * .5) { b = base; break; }
       }
-      wrap.style.bottom = b === base ? "" : b + "px";
+      if (blind && !hit) { wrap.style.pointerEvents = ""; return; }   // keep its place until the layer closes
+      var nv = b === base ? "" : b + "px";
+      // up (out of an ad's way) at once, down with the glide
+      if (wrap.style.bottom !== nv) { wrap.style.transitionProperty = b > (parseFloat(wrap.style.bottom) || base) ? "transform,opacity" : ""; wrap.style.bottom = nv; }
+      // an open card is never taller than the room above the bell's new place
+      if (isOpen && card && W.innerWidth < 760) card.style.maxHeight = Math.max(240, hh - b - 12) + "px";
     } catch (e) {}
     wrap.style.pointerEvents = "";
   }
@@ -677,7 +715,11 @@
     setTimeout(fly, 900);
     var looks = 0;
     (function look() { if (gone) return; lift(); tick = setTimeout(look, ++looks < 30 ? 1e3 : 3e3); })();
-    W.addEventListener("resize", lift);
+    W.addEventListener("resize", soon);
+    // straight away, not at the next look: an ad (or a bar, or the cookie line) added to the page; the anchor ad's height,
+    // which the site's own watcher writes to <html> as --rtt-anch every half second; a layer opening or closing (classes
+    // on <html> and <body>); and each anchor ad itself (anchorTop)
+    if (MO) { MO.observe(D.body, { childList: !0, attributes: !0, attributeFilter: ["class"] }); MO.observe(H, { attributes: !0, attributeFilter: ["style", "class"] }); }
     var sc = 0; W.addEventListener("scroll", function () { if (head && !sc) sc = requestAnimationFrame(function () { sc = 0; inHeader(1); }); }, { passive: !0 });
     var pv = 1;
     try {
