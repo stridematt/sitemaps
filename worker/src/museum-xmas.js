@@ -69,8 +69,16 @@ export const MUSEUM_XMAS = {
     why: "Dec 8 2026, Search Console 90 days: 'cape may seashore lines' (60) leads, then 'cape may christmas train' (7), 'seashore lines railroad' (6), 'cape may seashore lines railroad' (5), 'seashore line' (5), 'cape may santa train' (3), 'cape may train ride' (3), 'cape may seashore lines schedule' (2), 'seashore lines santa express' (2), 'tuckahoe nj train station'. Title keeps the railroad's name and Schedule; the H1 names both boarding stations; the post opens with a station chooser and answers 'train to cape may' in the FAQ." },
   "/museums/colebrookdale-railroad-boyertown-pennsylvania": {
     rides: ["pa-colebrookdale", "pa-colebrookdale-night"],
-    titles: ["Colebrookdale Railroad Tickets {year}: Boyertown Christmas", "Colebrookdale Railroad {year}: Boyertown Train Rides"],
-    h1: "Colebrookdale Railroad Tickets: Boyertown Christmas and Dinner Trains ({year})",
+    // Dec 8 2026 (Matt: "optimize h1, seo title, and description ... as much christmas train bookings as possible ...
+    // without cannibalizing the christmas train ticket page"). Search Console, 90 days: this page owns the railroad's
+    // name ('colebrookdale railroad tickets' 916 impressions at 7.5 but 0.66% CTR; schedule and car-name searches),
+    // while the two ride pages own the event searches ('santa's polar bear express boyertown pa' at 1, 'boyertown santa
+    // train' at 8) with titles "Boyertown, PA Santa Train" and "Boyertown, PA Christmas Train". So this page leads with
+    // Colebrookdale and never with "Boyertown Christmas" or a train's own name, and sends Christmas bookings on to the
+    // ride pages and FareHarbor from the opener, the Christmas card and the year calendar.
+    titles: ["Colebrookdale Railroad Tickets {year}: Christmas Trains", "Colebrookdale Railroad Tickets {year}: Schedule and Fares"],
+    h1: "Colebrookdale Railroad Tickets and Schedule: Christmas, Dinner and Secret Valley Trains ({year})",
+    desc: "Colebrookdale Railroad tickets for {year}: every Christmas, dinner and Secret Valley train with its dates, cars and live prices, from the depot in Boyertown.",
     lead: "Colebrookdale Railroad tickets from Boyertown: Santa's Polar Bear Express, a pajama story train and dinner trains in Edwardian cars.",
     // Dec 8 2026 (Matt: "an engaging hook ... focused on the history not just booking"): the opener on the page. The lead
     // above stays the meta description (it answers 'colebrookdale railroad tickets'). Facts: colebrookdalerailroad.com

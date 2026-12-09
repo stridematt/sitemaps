@@ -58,8 +58,8 @@ Voice and facts
 - Upgrades are additive. Keep every bit of existing history, the kids section and Museum Verified. Never turn a
   guide into a booking page.
 - The opener leads with history that makes a reader want to keep reading; booking comes after, in one line
-  (Dec 8: "focused on the history not just booking"). The ticket-first `lead` stays the meta description where Search
-  Console shows ticket searches (Colebrookdale: "colebrookdale railroad tickets", 916 impressions in 90 days).
+  (Dec 8: "focused on the history not just booking"). The description comes from `desc`
+  (section 3a), written for the searches the museum page owns.
 - No railroad prices in SEO titles or descriptions.
 - Fares are approximate guides: keep them generally correct and send people to the FareHarbor link for live prices.
   For seat-selection items FareHarbor shows no fare until seats are picked; use the railroad's published range.
@@ -96,6 +96,44 @@ Design
 Pages stay independent
 - Each page carries only the code it uses (Dec 8: "keep them clean and light"). Page features go through the Worker
   for that page type, never sitewide Squarespace injection.
+
+## 3a. Title, H1 and description: book Christmas trains without competing with the ride pages
+
+The goal (Matt, Dec 8): as many Christmas train bookings as possible from the museum guide, without taking searches
+from the railroad's Christmas train ride pages (`/christmas-train-rides/<state>/<ride>`), which book directly.
+
+**Split the searches by who owns them.** Pull 90 days of Search Console (Supermetrics `GW`, account
+`sc-domain:rallytakesthetrain.com`, report `STANDARD`, fields `query,page,clicks,impressions,ctr,position`, filter on
+the railroad's name and its town), then the page totals for the museum page and each ride page.
+
+| Searches | Owner | Why |
+|---|---|---|
+| The railroad's name: "<railroad> tickets", "<railroad> schedule", "<railroad> christmas", car names, the line's name | Museum guide | The ride pages never use the railroad's name in their titles |
+| The train's own name ("santa's polar bear express boyertown pa") and "<town> santa train" or "<town> christmas train" | Ride page | Their titles are "<Town>, ST Santa Train {year}" and "<Town>, ST Christmas Train {year}" |
+
+**Write the museum page's fields for its own searches only.**
+- Title (60 or fewer characters): `<Railroad> Tickets {year}: Christmas Trains`. The railroad's name and "Tickets" first
+  (that is the search), the season after. Never "<Town> Christmas", never a train's own name, never a price.
+- H1: `<Railroad> Tickets and Schedule: Christmas, Dinner and <Line> Trains ({year})`. "Schedule" picks up the
+  schedule searches the page ranks 20 to 30 for.
+- Description (158 or fewer, in `MUSEUM_XMAS.desc`): every kind of train, "dates, cars and live prices", and the
+  depot's town. No train names, no prices.
+- The history `hook` opens the page; the trains follow in one sentence, and **each train's name links to its ride
+  page**. That sends Christmas readers to the page that books it, and the link text tells Google which page owns
+  that train's name. The Christmas card, the year calendar and "Our full guide to this train" links do the same.
+
+**Colebrookdale, measured Dec 8 (90 days):** "colebrookdale railroad tickets" 916 impressions at position 7.5 with
+0.66% CTR (the opportunity: a top-five result usually gets several times that); "colebrookdale railroad" 53 at 33;
+schedule and car names (woodland, beaver, parlor, dining, lounge) about 60 more at 20 to 30. The ride pages: "santa's
+polar bear express boyertown pa" at 1, "boyertown santa train" at 8. Last 28 days: museum 16 clicks from 1,264
+impressions; Santa's Polar Bear Express page 8 from 657; 'Twas the Night page 4 from 359.
+
+Before: title "Colebrookdale Railroad Tickets 2026: Boyertown Christmas" and H1 "...: Boyertown Christmas and Dinner
+Trains", both reaching into the ride pages' "Boyertown Christmas train" searches. After: title "Colebrookdale Railroad
+Tickets 2026: Christmas Trains", H1 "Colebrookdale Railroad Tickets and Schedule: Christmas, Dinner and Secret Valley
+Trains (2026)", description "Colebrookdale Railroad tickets for 2026: every Christmas, dinner and Secret Valley train
+with its dates, cars and live prices, from the depot in Boyertown." Recheck the CTR for the tickets search 28 days
+after it ships.
 
 ## 4. The Worker steps (in order) and what each needs
 
@@ -155,8 +193,9 @@ touches every page, so it gets its own pass.
 1. Pick the page from `/home/claude/museum-queue/priority.txt` (scratch queue, not in the repo) and claim it
    ([agents/parallel-work.md](agents/parallel-work.md)).
 2. Read the live page and the railroad's site, FAQ and FareHarbor listing. Note facts with where they came from.
-3. Search Console (Supermetrics, source `GW`): the page's queries for 90 days. They set the title, H1 and `lead`.
-4. `MUSEUM_XMAS` entry if it runs Christmas trains: `titles`, `h1`, `lead` (ticket-first, for the description) and
+3. Search Console (Supermetrics, source `GW`): the page's and its ride pages' queries for 90 days. Split them by
+   owner and write the title, H1 and `desc` for the museum page's own searches (section 3a).
+4. `MUSEUM_XMAS` entry if it runs Christmas trains: `titles`, `h1`, `desc` (section 3a), `lead` (fallback description) and
    `hook` (history-first, for the page). Write the hook from checked facts: the oldest or first thing, a surprising
    person or story, and what families ride today, in three or four sentences.
 5. Post: fares table and year calendar with a FareHarbor link per train, FAQ price answers linking to `#fares`, each
@@ -191,6 +230,6 @@ touches every page, so it gets its own pass.
 - **Not replicating yet (Dec 8).** Matt is still doing QA on Colebrookdale. Do not roll this page's changes out to
   other museum guides until he says the model page is done.
 - When we replicate, every other `MUSEUM_XMAS` page gets its own researched history `hook` (section 8, step 4). The
-  ticket-first `lead` stays as the description.
+  description is written per section 3a.
 - Kids section voice: decided, leave it as is (section 3).
 - Site-wide Code Injection pass (section 5).
