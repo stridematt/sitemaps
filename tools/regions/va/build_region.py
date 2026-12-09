@@ -252,7 +252,7 @@ def hist():
     trad = '<ul>' + ''.join(f'<li><b>{k}:</b> {v}</li>' for k, v in h['today']) + '</ul>'
     fq_go = re.search(r'<span class="rtt-faqbox__go">[\s\S]*?</svg></span>', b).group(0)
     hq = P.HIST_FAQ
-    return (f'<section class="h rtt-hist"><p class="rtt-hist__k">A little Christmas history</p><h2>{h["h"]}</h2><p class="rtt-hist__lede">{h["lede"]}</p><details class="rtt-hist__d" data-open-ad><summary>{ys}{go}</summary><div class="rtt-hist__body">{body}<h3>Traditions today</h3>{trad}<p class="rtt-hist__kid"><b>A fact for kids:</b> {h["kid"]}</p></div></details></section>'
+    return (f'<section class="h rtt-hist"><p class="rtt-hist__k">A little Christmas history</p><h2>{h["h"]}</h2><p class="rtt-hist__lede">{h["lede"]}</p><details class="rtt-hist__d" data-open-ad><summary>{ys}{go}</summary><div class="rtt-hist__body">{body}<h3>Traditions today</h3>{trad}<p class="rtt-hist__kid"><b>A fact for kids:</b> {h["kid"]}</p></div></details>'   # Dec 9 2026: no </section> here; the history FAQ box sits inside the section and the template's own </section> closes it (an extra one closed Squarespace's page section and pushed the FAQ and nearby cities out of the post)
             f'<h2 id="history-faq">Questions about Christmas {t(IN)}</h2><details class="rtt-faqbox" data-open-ad><summary><span class="rtt-faqbox__q">Looking for an answer?</span><span class="rtt-faqbox__n">{len(hq)} questions</span>{fq_go}</summary><div class="rtt-post__faq">{faq_html(hq)}</div></details>')
 
 def gen_faq():
@@ -339,3 +339,16 @@ bad = [w for w in ['—', '–', 'magical', 'Magical', ' magic'] if w in txt]
 left = re.findall(r'[^.]{0,60}\bRoanoke\b[^.]{0,40}', txt) if R['short'] != 'Roanoke' else []
 print('voice issues:', bad, '| exclamations:', len(re.findall(r'[a-z]!\s', txt)))
 print('Roanoke mentions (check):', len(left))
+
+# Dec 9 2026: the block stored in the Squarespace post (sys.argv[3], optional): the sign-up gate wrapper through its own
+# closing </div>. Refuses to write it unless every div, section, details and list tag balances, since a stray closing tag
+# escapes the post's code block and breaks the page layout (it did: the history section closed twice).
+if len(sys.argv) > 3:
+    mark = '\n  \n  \n\n\n\n</div>\n\n<style class="transform-vars">'
+    st = out.index('<div class="ke-gated"'); en = out.index(mark)
+    blk = out[st:en].rstrip() + '\n</div>'
+    bare = re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>|<!--[\s\S]*?-->', '', blk)
+    off = {tg: len(re.findall(r'<%s\b' % tg, bare)) - len(re.findall(r'</%s>' % tg, bare)) for tg in ('div', 'section', 'details', 'ul', 'ol', 'li', 'nav')}
+    off = {k: v for k, v in off.items() if v}
+    if off: sys.exit(f'stored block not balanced: {off}')
+    open(sys.argv[3], 'w').write(blk); print('stored block', sys.argv[3], len(blk))
