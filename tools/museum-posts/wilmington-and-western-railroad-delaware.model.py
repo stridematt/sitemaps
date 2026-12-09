@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # publish moment, Pacific (playbook step 10); the lead sets the real one
+PUBLISH_AT = "2026-12-09T09:05:00-08:00"   # publish moment, Pacific (playbook step 10); the lead sets the real one
 # Wilmington & Western Railroad guide to the Colebrookdale standard (Dec 9 2026, batch 6, museum agent C). Every edit
 # is a find and replace on the stored post body (wilmington-and-western-railroad-delaware.prev.html, the public
 # ?format=json item.body stored part) that must match exactly as many times as given.
@@ -178,6 +178,10 @@ rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[ari
 
 # checks ------------------------------------------------------------------------------------------------------------
 import json
+# Lead review: the share card shows a railroad photo, never Rally's book art (as on every other finished guide).
+rep('<img src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_800/Rally_Takes_The_Train_Page_8.png" alt="" width="800" height="800" loading="lazy" decoding="async">',
+    '<img src="https://cdn.filestackcontent.com/resize=width:800/6AiDQZEmQjWDFhjSpwjR" alt="" width="800" height="533" loading="lazy" decoding="async">')
+
 def vis(x):
     x = re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', x)
     return re.sub(r'<[^>]+>', ' ', x)
