@@ -112,6 +112,13 @@ rep('"datePublished": "2026-10-19", "dateModified": "2026-12-08", "lastReviewed"
 rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08"',
     f'"datePublished": "{PUB}", "dateModified": "{PUB}"')
 
+# accessibility and layout (qa.mjs on the published page, Dec 9): the breadcrumb's current page (3.9 to 1, as on the
+# Arcade & Attica and Tennessee Valley pages), the struck sold-out times on the seat board (4.43 to 1), and the "Every
+# train museum in New Mexico" button, 316px wide in a 301px column at 320px (it overflowed by 15px)
+rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}</style><nav class="rtt-mp-crumb"')
+rep('.rtt-post.rtt-post.amx-page .sky-full s{text-decoration-thickness:1.5px}',
+    '.rtt-post.rtt-post.amx-page .sky-full s{text-decoration-thickness:1.5px}\n.rtt-post.rtt-post.amx-page .sky-full,.rtt-post.rtt-post.amx-page .sky-full s{color:#5f554f!important}\n.rtt-post.rtt-post .rtt-mp-more .rtt-post__btn{max-width:100%;box-sizing:border-box;white-space:normal;text-align:center}')
+
 # voice scan: the edits add no dash, exclamation mark or banned word
 def vis(x):
     x = re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', x)
