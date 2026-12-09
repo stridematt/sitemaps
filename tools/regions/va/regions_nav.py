@@ -39,11 +39,12 @@ CSS = ('<style>#rtt-regions{margin:22px 0 30px;padding:22px 20px 16px;border:1px
        '#rtt-regions .rg-dc{margin:12px 0 0;font-size:14.5px;color:#4a423c}'
        '@media (max-width:640px){#rtt-regions{padding:18px 14px 12px}#rtt-regions ul{grid-template-columns:1fr}#rtt-regions .rg-t{font-size:14px!important}}</style>')
 # town links are resolved in the page: the Worker rewrites #ev- links to event pages and drops cards whose dates have
-# passed, so each town link finds its first card still on the page, and a town with none left comes off the list.
+# passed, so once the page has loaded each town link finds its first card still on the page, and a town with none left comes off the list.
 # the cards below render lazily (content-visibility), so a plain #anchor jump lands short while the page above grows;
 # the jump is corrected until the card stays put, and stops as soon as the reader scrolls
 JS = ('<script data-cfasync="false">(function(){var n=document.getElementById("rtt-regions");if(!n)return;'
-      '[].forEach.call(n.querySelectorAll("a[data-rg-town]"),function(a){var c=document.querySelector(\'section.rtt-pe-ride[id^="\'+a.getAttribute("data-rg-town")+\'"]\');if(c)a.setAttribute("href","#"+c.id);else a.parentNode.removeChild(a)});'
+      'var fix=function(){[].forEach.call(n.querySelectorAll("a[data-rg-town]"),function(a){var c=document.querySelector(\'section.rtt-pe-ride[id^="\'+a.getAttribute("data-rg-town")+\'"]\');if(c)a.setAttribute("href","#"+c.id);else a.parentNode.removeChild(a)})};'
+      'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();'
       'n.addEventListener("click",function(e){'
       'var a=e.target.closest&&e.target.closest(\'a[href^="#"]\');if(!a)return;var id=a.getAttribute("href").slice(1),t=document.getElementById(id);if(!t)return;e.preventDefault();'
       'var u=0,st=function(){u=1};addEventListener("wheel",st,{once:true,passive:true});addEventListener("touchstart",st,{once:true,passive:true});'
