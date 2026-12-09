@@ -530,4 +530,17 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.equal(TR.trMuseumPanel2(`<div class="rtt-mp-panel">${glance}${contact}</div></div>`, "/museums/test-railroad", null), null, "only on A&M pages");
   }
 
+  { // Dec 8 2026: the two closing blocks are redrawn in the A&M design on upgraded pages only
+    const xl = '<section class="rtt-xl" style="--xl-min:280px" aria-labelledby="rtt-xl-h"><p class="rtt-xl__eyebrow">Keep exploring</p><h2 class="rtt-xl__h" id="rtt-xl-h">More family train guides from Rally</h2><ul class="rtt-xl__grid"><li><a class="rtt-xl__card" href="/train-museums"><span class="rtt-xl__tag">Directory</span><span class="rtt-xl__t">Railway Museum Directory</span><span class="rtt-xl__d">650 museums.</span><span class="rtt-xl__go" aria-hidden="true">Explore &rarr;</span></a></li></ul></section>';
+    const nx = '<nav class="rtt-nx2" id="rtt-ns" aria-labelledby="rtt-nx2-h" data-ke-skip><h2 class="rtt-nx2__h" id="rtt-nx2-h">Next stops from Town</h2></nav>';
+    const h = `<html><head></head><body><div class="rtt-post amx-page"></div>${xl}${nx}</body></html>`;
+    const o = TR.trMuseumTail(h);
+    assert.ok(o.includes('class="rtt-xl rtt-amxt"') && o.includes('class="rtt-nx2 rtt-amxt"') && o.includes('id="rtt-amxt-css"'), "both blocks marked and styled");
+    for (const x of ['class="rtt-xl__eyebrow"', 'class="rtt-xl__tag"', 'class="rtt-xl__go"']) assert.ok(!o.includes(x), "dropped: " + x);
+    for (const x of ['href="/train-museums"', "Railway Museum Directory", "650 museums.", "Next stops from Town", 'id="rtt-ns"']) assert.ok(o.includes(x), "kept: " + x);
+    assert.equal(TR.trMuseumTail(o), o, "runs once");
+    const plain = h.replace("amx-page", "");
+    assert.equal(TR.trMuseumTail(plain), plain, "only on upgraded pages");
+  }
+
   console.log("ok   museum pages: no Buy on Amazon / Get a Signed Copy in the footer, no Signed Copy in the header menu, no book box, no gate book preview or stores; other pages keep them"); }
