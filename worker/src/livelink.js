@@ -247,11 +247,33 @@ html.rtt-adfree #rtt-live-gifts{display:none}
 <a class="lg-go" href="/best-christmas-gifts-for-kids" data-lg="all">See all the gift guides <span aria-hidden="true">&rarr;</span></a></div>
 </aside>
 <script data-cfasync="false" id="rtt-live-gifts-js">(function(){try{var b=document.getElementById('rtt-live-gifts');if(!b)return;var n=new Date(),x=new Date(n.getFullYear(),11,25),d=Math.ceil((x-n)/864e5),e=document.getElementById('rtt-live-gifts-d');if(e&&d>0&&d<=45)e.textContent=' \\u00b7 '+d+(d===1?' day':' days')+' to go';b.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-lg]');if(!a)return;try{sessionStorage.setItem('rgs_from','live')}catch(x){}if(typeof gtag==='function')gtag('event','live_gift_cta',{age:a.getAttribute('data-lg')})})}catch(e){}})();</script>`;
+/* Dec 9 2026 (Matt, a screenshot of the gift card above the globe: "put an ad here on christmas live between the gift
+   finder and christmas live"). One in-feed ad (the site's unit 8923300643, the one he installed on the events hub the
+   same day) between the gift card and the globe. On Dec 4 the page's own top banner was swapped for the gift card; that
+   banner stays hidden (the rule above hides whatever follows the gift card's script), so this ad sits before that
+   script. Like the hub's: the spot and its styles are in the page, the <ins> is added and filled after the page has
+   loaded and the spot is within 600px of the screen, through the site's ad gate (never for pass holders or the kids
+   view), and 120px is kept for it so the globe does not jump as far when it arrives. A browser that blocks ads gets
+   the space back. The class is rtt-ad--lf: rtt-ad--top and rtt-ad--live belong to the banner that is hidden here. */
+export const LIVE_AD_HTML = `<style id="rtt-live-ad-css">aside.rtt-ad--lf{display:block;box-sizing:border-box;max-width:900px;min-height:120px;margin:0 auto 22px;padding:0;text-align:left}aside.rtt-ad--lf .rtt-ad__label{margin:0 0 6px!important;font:700 11px/1.6 Nunito,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#8a7f77!important}@media(max-width:959px){aside.rtt-ad--lf{margin:0 12px 18px}}aside.rtt-ad--lf:has(ins[data-ad-status="unfilled"]),html.rtt-adfree aside.rtt-ad--lf,html.rtt-kids-mode aside.rtt-ad--lf,aside.rtt-ad--lf[hidden]{display:none!important}@media print{aside.rtt-ad--lf{display:none!important}}</style>
+<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Advertisement"><p class="rtt-ad__label">Advertisement</p></aside>
+<script data-cfasync="false" id="rtt-live-ad-js">(function(w,d){var b=d.getElementById("rtt-live-ad"),H=d.documentElement,PUB="ca-pub-9969492367151468";if(!b)return;
+function lib(){if(d.querySelector('script[src*="adsbygoogle.js"]'))return;var s=d.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+PUB;d.head.appendChild(s)}
+function go(){(w.rttAdGate||function(f){f()})(function(){if(b.getAttribute("data-on")||H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode"))return;b.setAttribute("data-on","1");
+b.insertAdjacentHTML("beforeend",'<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-hh+z+68-1u-8p" data-ad-client="'+PUB+'" data-ad-slot="8923300643"></ins>');lib();
+try{if(w.rttAdPush)w.rttAdPush(b);else(w.adsbygoogle=w.adsbygoogle||[]).push({})}catch(e){}
+try{w.gtag&&w.gtag("event","live_top_ad")}catch(e){}
+setTimeout(function(){var i=b.querySelector("ins");if(i&&!i.getAttribute("data-adsbygoogle-status")&&!i.firstChild)b.hidden=true},9000)})}
+function arm(){if(!w.IntersectionObserver)return go();var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){io.disconnect();go();return}},{rootMargin:"600px 0px"});io.observe(b)}
+if(d.readyState==="complete")arm();else w.addEventListener("load",arm)})(window,document);</script>`;
+const LIVE_GIFTS_AT = '</aside>\n<script data-cfasync="false" id="rtt-live-gifts-js">';
 export function liveGifts(html) {
   const out = String(html);
   if (out.includes('id="rtt-live-gifts"')) return out;
   const m = /<header id="rlg-top">[\s\S]{0,20000}?<\/header>/.exec(out);
   if (!m) return out;
   const at = m.index + m[0].length;
-  return out.slice(0, at) + "\n" + LIVE_GIFTS_HTML + out.slice(at);
+  // the ad goes between the gift card and its script (what follows that script, up to the globe, is hidden)
+  const block = LIVE_GIFTS_HTML.includes(LIVE_GIFTS_AT) ? LIVE_GIFTS_HTML.replace(LIVE_GIFTS_AT, "</aside>\n" + LIVE_AD_HTML + LIVE_GIFTS_AT.slice(8)) : LIVE_GIFTS_HTML;
+  return out.slice(0, at) + "\n" + block + out.slice(at);
 }

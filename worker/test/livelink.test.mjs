@@ -81,4 +81,36 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
   assert.equal(liveGifts(o), o, "once");
   assert.equal(liveGifts("<html><body><p>x</p></body></html>"), "<html><body><p>x</p></body></html>", "no header: untouched");
 });
+// Dec 9 2026 (Matt): one in-feed ad between the gift card and the globe
+{
+  const { JSDOM } = await import("jsdom");
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
+  const o = liveGifts(pg);
+  t("Christmas Live: the ad spot sits between the gift card and the globe, before the gift card's script", () => {
+    assert.match(o, /<\/aside>\n<style id="rtt-live-ad-css">[\s\S]*?<\/style>\n<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Advertisement"><p class="rtt-ad__label">Advertisement<\/p><\/aside>\n<script data-cfasync="false" id="rtt-live-ad-js">[\s\S]*?<\/script>\n<script data-cfasync="false" id="rtt-live-gifts-js">/);
+    assert.equal(o.split('id="rtt-live-ad"').length, 2, "once");
+    assert.ok(!/<ins/.test(o.replace(/<script[\s\S]*?<\/script>/g, "")), "no <ins> waiting in the page");
+    assert.match(o, /html\.rtt-adfree aside\.rtt-ad--lf,html\.rtt-kids-mode aside\.rtt-ad--lf/, "hidden for pass holders and the kids view");
+    assert.ok(!/class="rtt-ad rtt-ad--(top|live)/.test(o), "not the classes of the banner that is hidden on this page");
+  });
+  const open = async (cls, setup) => { const dom = new JSDOM(o.replace('<html lang="en-US">', `<html lang="en-US"${cls ? ` class="${cls}"` : ""}>`), { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/christmas-live-around-the-world", pretendToBeVisual: true,
+    beforeParse(w) { w.__push = []; w.rttAdPush = (b) => w.__push.push(b.id); w.gtag = (a, name) => (w.__ev = w.__ev || []).push(name); setup && setup(w); } }); await sleep(150); return dom.window; };
+  let w = await open();
+  t("Christmas Live: the ad is asked for after the page has loaded, once, with the in-feed unit", () => {
+    const ins = w.document.querySelector("#rtt-live-ad ins.adsbygoogle");
+    assert.ok(ins && ins.getAttribute("data-ad-slot") === "8923300643" && ins.getAttribute("data-ad-format") === "fluid" && ins.getAttribute("data-ad-layout-key") === "-hh+z+68-1u-8p" && ins.getAttribute("data-ad-client") === "ca-pub-9969492367151468");
+    assert.deepEqual(w.__push, ["rtt-live-ad"]); assert.ok(w.__ev.includes("live_top_ad"));
+    assert.equal(w.document.querySelectorAll('script[src*="adsbygoogle.js"]').length, 1, "Google's script is added when it is not there yet");
+    assert.equal(w.document.getElementById("rtt-live-ad").nextElementSibling.id, "rtt-live-ad-js");
+    assert.equal(w.document.getElementById("rtt-live-gifts-js").nextElementSibling.className, "rally-globe", "nothing new between the gift card's script and the globe");
+  });
+  let cb = null; w = await open("", (x) => { x.IntersectionObserver = function (f, op) { cb = f; x.__io = op; this.observe = () => {}; this.disconnect = () => {}; }; });
+  t("Christmas Live: the ad waits until its spot is near the screen", () => {
+    assert.ok(!w.document.querySelector("#rtt-live-ad ins")); assert.equal(w.__io.rootMargin, "600px 0px");
+    cb([{ isIntersecting: true }]); assert.ok(w.document.querySelector("#rtt-live-ad ins"));
+  });
+  for (const c of ["rtt-adfree", "rtt-kids-mode"]) { const x = await open(c); t("Christmas Live: no ad for " + c, () => { assert.ok(!x.document.querySelector("#rtt-live-ad ins")); assert.deepEqual(x.__push, []); }); }
+  const g = await open("", (x) => { x.rttAdGate = () => {}; }); t("Christmas Live: no ad when the site's ad gate says no", () => assert.ok(!g.document.querySelector("#rtt-live-ad ins")));
+}
 console.log(n, "live link tests passed");
