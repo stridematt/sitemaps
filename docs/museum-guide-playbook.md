@@ -19,7 +19,7 @@ holds), [train-pages.md](train-pages.md).
 | Pages with coordinates in their structured data | 106 of 106 |
 | Pages with a nearby Viator city (within 160 km) | 100 (no widget on the other 6) |
 | Pages with a YouTube video (now a tap-to-play poster) | 20 |
-| Page with every step below done, including a history hook | Colebrookdale (the model page) |
+| Pages with every step below done, including a history hook | Colebrookdale (the model page, Dec 8), Arkansas & Missouri (Dec 9) |
 
 Colebrookdale is the reference. When in doubt, open it and match it.
 
@@ -54,7 +54,9 @@ Voice and facts
   keeps its kids voice, exclamation marks included (Dec 8). Do not edit it; the audit leaves it out of the voice
   checks.
 - Facts only from the railroad's own site, FareHarbor listing or FAQ, read this season. Say when they were checked
-  ("Facts from the railroad's FAQ and FareHarbor pages, checked December 8, 2026").
+  ("Facts from the railroad's FAQ and FareHarbor pages, checked December 8, 2026"). History may also come from an
+  authoritative reference (a state encyclopedia such as the Encyclopedia of Arkansas, a National Register nomination),
+  listed in the page's Sources. Never from forums, Facebook groups or other train sites.
 - Upgrades are additive. Keep every bit of existing history, the kids section and Museum Verified. Never turn a
   guide into a booking page.
 - The opener leads with history that makes a reader want to keep reading; booking comes after, in one line
@@ -125,7 +127,10 @@ the railroad's name and its town), then the page totals for the museum page and 
   depot's town. No train names, no prices.
 - The history `hook` opens the page; the trains follow in one sentence, and **each train's name links to its ride
   page**. That sends Christmas readers to the page that books it, and the link text tells Google which page owns
-  that train's name. The Christmas card, the year calendar and "Our full guide to this train" links do the same.
+  that train's name. The Christmas card, the year calendar and the fares section link to the ride page too.
+- **Every link to a ride page names the train** ("Santa's Polar Bear Express in Boyertown: our full guide", not "Our
+  full guide to this train"). Generic link text passes no meaning. Colebrookdale links to each ride page five times:
+  opener, Christmas card, "dates and times", panel, fares. The ride pages link back from the top (section 3c).
 
 **Colebrookdale, measured Dec 8 (90 days):** "colebrookdale railroad tickets" 916 impressions at position 7.5 with
 0.66% CTR (the opportunity: a top-five result usually gets several times that); "colebrookdale railroad" 53 at 33;
@@ -268,22 +273,57 @@ touches every page, so it gets its own pass.
 
 ## 8. Checklist for the next page
 
-1. Pick the page from `/home/claude/museum-queue/priority.txt` (scratch queue, not in the repo) and claim it
-   ([agents/parallel-work.md](agents/parallel-work.md)).
-2. Read the live page and the railroad's site, FAQ and FareHarbor listing. Note facts with where they came from.
-3. Search Console (Supermetrics, source `GW`): the page's and its ride pages' queries for 90 days. Split them by
-   owner and write the title, H1 and `desc` for the museum page's own searches (section 3a).
-4. `MUSEUM_XMAS` entry if it runs Christmas trains: `titles`, `h1`, `desc` (section 3a), `lead` (fallback description) and
-   `hook` (history-first, for the page). Write the hook from checked facts: the oldest or first thing, a surprising
-   person or story, and what families ride today, in three or four sentences. Add `histLine` with it: adding the hook
-   turns on the history link on the museum's Christmas train pages (section 3c).
-5. Post: fares table and year calendar with a FareHarbor link per train, FAQ price answers linking to `#fares`, each
-   section's teaser, photos with credit.
-6. Open a PR for any Worker change; Matt merges. Check the PR's head commit is the one merged before saying it is
-   live (`gh api repos/stridematt/sitemaps/pulls/<N> --jq .head.sha`); commits pushed after a merge need a new PR.
-7. Audit the served page: `python3 tools/museum/audit_page.py <slug>`. Every line must say ok.
-8. Look at it at 390, 1360 and 1920px: the quick nav, the panel, each fold, the hotel map, the Viator widget, Next
-   stops. Nothing wider than the column, everything centered, no script errors.
+Arkansas & Missouri (Dec 9) was done with exactly these steps; its post builder is
+`tools/museum-posts/arkansas-and-missouri-railroad-springdale.model.py` (the edits, as find and replace on the old body).
+
+1. **Pick** the next page: `MUSEUM_XMAS` pages (FareHarbor commission rides only) by Search Console impressions, 28
+   days (section 10). One page at a time.
+2. **Read the served page** and its post body: `curl -s -A "Mozilla/5.0" https://www.rallytakesthetrain.com/museums/<slug>?format=json`,
+   `item.body`. The stored post is the part from `<div class="rtt-post rtt-mu-page` to the marker
+   `\n  \n  \n\n\n\n</div>\n\n<style class="transform-vars">`. Run `python3 tools/museum/audit_page.py <slug>` for the starting point.
+3. **FareHarbor, every item** of the railroad's company: `/api/v1/companies/<co>/items/`, then each item's calendar
+   for this month and the next twelve (section 7). Look for Christmas trains the ride data does not have (the A&M's
+   Monett Holiday Express) and dates the ride data still lists but FareHarbor no longer does (its Springdale December
+   22). Fares: Firecrawl scrape of one availability's book page,
+   `/embeds/book/<co>/items/<pk>/availability/<availability pk>/book/?full-items=yes&flow=no`, `waitFor` 6000 (the API
+   has no prices). One scrape per item is enough unless evening and day fares differ.
+4. **Ride data fixes** (`tools/trains/`): a dropped date or changed season goes in `status.json` (`drop_dates`,
+   `season`, `tickets`, `checked`); the ride page story in `stories/<state>.json`; a ride's museum page in
+   `museum_fix.json`. Every Christmas ride of the railroad goes in its `MUSEUM_XMAS` `rides` list, other states too.
+5. **History**: the railroad's own history page, then one authoritative reference for the line (rule above). Find the
+   oldest or hardest thing (a tunnel, a furnace), a surprising person or story, and what families ride today.
+6. **Search Console** (Supermetrics `GW`, 90 days, page filter on the slug and the ride pages): split the searches by
+   owner (section 3a). Write `titles`, `h1` (110 characters or fewer, so it is also the article headline), `desc`
+   (158 or fewer, no train names, no prices) for the museum page's own searches. Keep a title written the same week
+   unless the data says otherwise: changing it again resets the measurement.
+7. **`MUSEUM_XMAS` entry**: `rides`, `titles`, `h1`, `desc`, `lead`, `hook`, `histLine`, a comment with the facts'
+   sources, `why` with the queries. Adding `hook` turns on the history link on every ride page of the museum.
+8. **Christmas photo first** (`MUSEUM_HERO`): look at the FareHarbor item images of the Christmas trains first (the
+   item JSON `images[].image_cdn_url`), then the railroad's gallery. Check the 21:9 crop at 50% 58% before choosing.
+   The old first photo moves to `more` with a caption.
+9. **Post body** (edit as find and replace on the old body, in a builder script; every replacement must match once):
+   - Christmas section: one `amx-trip--xmas` card per Christmas train, by date: the date numeral, what it is, where it
+     boards, every departure time, "**$X to $Y** projected price. Select the button below to see live pricing.", a "See
+     live pricing" button to the FareHarbor item (commission link) and a link to the ride page that names the train.
+     Sold out trains get one line in the intro, not a card.
+   - The two-sentence disclosure after each block of buttons (section 3). Fees, senior ages and discounts move to Know
+     before you go.
+   - Every other trip: projected price line, "See live pricing", its own FareHarbor item (never the company's item
+     list), the next posted date when there is one.
+   - History section: the facts behind the hook, in more depth, with years and names.
+   - FAQ: the price answer links to the fare table; any answer that names a Christmas train links to its ride page by
+     name.
+   - Sources: add the history reference and the railroad's history page; update the checked date.
+   - Voice scan: no em or en dashes, no exclamation marks outside the kids section, no "magical".
+10. **Publish the post**: commit the old and new bodies to the branch (`tools/museum-posts/<slug>.prev.html` and
+    `.html`), push, and in the Squarespace tab fetch both from `raw.githubusercontent.com/stridematt/sitemaps/<branch>/...`.
+    Check that the stored `value.html` has the same SHA-256 as `.prev.html`, back up to IndexedDB, PUT the new body in
+    `value.html` and `value.wysiwyg.source`, and read it back (section 6).
+11. **Worker PR**: tests (`museumlean`, `lightframe`, `trains`, plus the full suite), `mergeable_state`, PR link to Matt.
+12. **QA** the served page before and after the merge: `audit_page.py` (every line ok), the layout and axe script at
+    320 to 1360px with every fold open (no overflow, no violations), screenshots of the Christmas, history and trips
+    sections at 390 and 1360, the structured data (one block, every Event with offers and its own place, zero dangling
+    references), and both directions of the links (section 3c).
 
 ## 9. Mistakes made, so they are not made again
 
@@ -303,12 +343,19 @@ touches every page, so it gets its own pass.
 | Year cards had no inner padding: the post's `.rtt-post.rtt-post .cby-l>li{padding:0!important}` (a list reset) beat the card's own `.cby-c{padding}` | Put padding on the reset's own selector (`.cby-l>li.cby-c`); give cards 18 to 20px (16px on phones) |
 | Headless Chrome got the bot check on the live site | Fetch with curl and serve that HTML to Playwright with `route.fulfill` |
 | A PR was merged before the last two commits were pushed | Check the merged head commit; open a follow-up PR |
+| Two trains with one name (the A&M's Holiday Express from Springdale and from Van Buren) read as one in the opener and the Christmas questions | The Worker adds "from <town>" when two of a museum's trains share a name |
+| `museumLd` gave every Christmas Event the museum's street address, even trains that board in another town | Only trains from the museum's own town get its address and coordinates |
+| A ride in another state than its railroad's page (Monett, Missouri; the A&M page is in Arkansas) lost its museum link at every build | `museum_fix.json` entries skip the state check in `build_trains.py` |
+| Fold ads added after the page settled kept the same "Advertisement" label (axe: landmark-unique) | The fold ad script numbers every ad label when it adds one |
 
 ## 10. Status and open items
 
-- **Not replicating yet (Dec 8).** Matt is still doing QA on Colebrookdale. Do not roll this page's changes out to
-  other museum guides until he says the model page is done.
-- When we replicate, every other `MUSEUM_XMAS` page gets its own researched history `hook` (section 8, step 4). The
-  description is written per section 3a.
+- **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, one page at a time, only museums whose
+  Christmas train books on a FareHarbor commission partner (`MUSEUM_XMAS`, 46 pages). Order: most Search Console
+  impressions first (28 days, Supermetrics `GW`, page filter `/museums/`). Done: Colebrookdale (Dec 8), Arkansas &
+  Missouri (Dec 9, 5,669 impressions). Next by impressions: Arcade & Attica (2,162), Saratoga Corinth & Hudson
+  (2,026), Coopersville & Marne (1,799), Lebanon Mason Monroe (1,744).
+- Every page gets its own researched history `hook` and `histLine` (section 8, step 4) and its own `desc` (section 3a).
 - Kids section voice: decided, leave it as is (section 3).
+- GA4 key events: `fareharbor_paid_click` is not a key event yet; asked Matt (section 3c).
 - Site-wide Code Injection pass (section 5).

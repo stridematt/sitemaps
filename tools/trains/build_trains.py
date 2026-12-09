@@ -504,8 +504,10 @@ def museum_address(r):
         return
     parts = [p.strip() for p in q.split(',')]
     z = re.search(r'\b([A-Z]{2})\s+(\d{5})\b', q)
-    if z and z.group(1) != r['st']:
-        # a railroad page in another state is the wrong railroad (Carson City's V&T once matched Virginia City, MT)
+    if z and z.group(1) != r['st'] and not r.get('museum_fixed'):
+        # a railroad page in another state is the wrong railroad (Carson City's V&T once matched Virginia City, MT).
+        # Dec 9 2026: not when the page was checked by hand (museum_fix.json): the A&M's Monett Holiday Express runs in
+        # Missouri and its railroad's page is in Arkansas
         r['museum'] = None
         return
     if len(parts) >= 3 and z:
@@ -1039,9 +1041,12 @@ def main():
         for r in rides:
             if r['id'] in fix:
                 r['museum'] = fix[r['id']]
+                r['museum_fixed'] = True
         with cf.ThreadPoolExecutor(8) as ex:
             list(ex.map(enrich_from_event, rides))
             list(ex.map(museum_address, rides))
+        for r in rides:
+            r.pop('museum_fixed', None)
     for r in rides:
         for k in ('about', 'tickets', 'price', 'season', 'included', 'station', 'best_ages', 'length'):
             r[k] = scrub(r.get(k))

@@ -253,7 +253,8 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     assert.ok(ah && ah.includes('class="rtt-mh rtt-mh--band"') && ah.includes('<figure class="rtt-mh__band">'), "band header");
     assert.equal((ah.match(/<header class="rtt-mh[\s\S]*?<\/header>/)[0].match(/<img /g) || []).length, 1, "one wide photo");
     assert.ok(ah.includes('Photo courtesy of the <a href="https://www.amrailroad.com/"'), "credited");
-    assert.ok(ah.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/am-tunnel-og.jpg"'));
+    // Dec 9 2026: a Christmas photo leads (Santa at the Holiday Express); the tunnel opens the gallery
+    assert.ok(ah.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/am-santa-og.jpg"'));
     assert.ok(/"@id":"[^"]+#photo-am-dome"/.test(ah), "photos used in the post are credited in the structured data too");
     assert.ok(ah.includes('family=Archivo'), "the band's display face");
     assert.ok(/\.rtt-mh--band \.rtt-mh__tb\{[^}]*text-align:center/.test(ah), "band title block centered");

@@ -326,10 +326,10 @@
  "ar-springdale": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 8 days listed, December 12 to December 22 (checked December 4, 2026)",
-  "season": "November 28 to December 1, December 12 to 16, and December 18, 19 and 22, 2026; two to four departures a day between 9:00 am and 8:00 pm",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026. Dec 9 2026: the calendar no longer lists December 22 (it did on Dec 4), so that date is dropped.",
+  "tickets": "On sale: seats on December 12 to 16, 18 and 19, a few departures already full (checked December 9, 2026)",
+  "season": "November 28 to December 1, December 12 to 16, and December 18 and 19, 2026; two to four departures a day between 9:00 am and 6:00 pm",
   "tiers": [
    [
     "Coach, adult (13 and up)",
@@ -379,7 +379,10 @@
   ],
   "price_low": 17.5,
   "price_high": 38,
-  "price": "Coach $25 adult and $17.50 child (3 to 12); Premium and Silver Feather downstairs $33 and $23.10; Silver Feather dome $38 and $26.60; under 3 on a lap $2"
+  "price": "Coach $25 adult and $17.50 child (3 to 12); Premium and Silver Feather downstairs $33 and $23.10; Silver Feather dome $38 and $26.60; under 3 on a lap $2",
+  "drop_dates": [
+   "2026-12-22"
+  ]
  },
  "nh-conway-day": {
   "status": "update",

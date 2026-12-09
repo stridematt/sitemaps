@@ -39,8 +39,20 @@ check(bool(geo), "coordinates in structured data", str(geo or ""))
 
 for need, label in [('class="rtt-qn"', "quick nav"), ('data-qn="hotels"', "quick nav: Book a hotel nearby"), ('id="hotels"', "hotels section (Stay22)"),
                     ('class="rtt-nx2', "Next stops"), ('class="rtt-xl', "More family train guides"), ("data-rtt-lean", "lean step ran (museumLean)"),
-                    ('class="rtt-mp2"', "glance and contact panel"), ("data-teaser=", "section teasers"), ('id="rtt-kids"', "kids section")]:
+                    ('class="rtt-mp2"', "glance and contact panel"), ("data-teaser=", "section teasers")]:
     check(need in h, label)
+# the kids version (Rally's Train Explorer) is built for Museum Verified museums only (Oct 26 2026)
+verified = bool(re.search(r"Museum Verified|Reviewed and approved by", h))
+if verified:
+    check('id="rtt-kids"' in h, "kids section (Museum Verified)")
+else:
+    print("info kids section: not needed (not Museum Verified)")
+# Dec 9 2026: the house rules the model page set
+body = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", "", h)
+check("See dates and book" not in body, "ticket buttons say See live pricing")
+check("projected price" in body, "trip cards give a projected price")
+check(not re.search(r">\s*Our full guide to this train\s*<", body), "ride page links name the train")
+check('class="rtt-mx__now"' in h, "history hook opener (MUSEUM_XMAS hook)")
 print("info Viator widget:", "yes" if "data-vi-partner-id" in h else "no (no Viator city within 160 km)")
 check("youtube-nocookie.com/embed/" not in re.sub(r"<script[\s\S]*?</script>", "", h) or 'class="rtt-yt"' in h, "no YouTube iframe at load (poster link)")
 
