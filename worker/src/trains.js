@@ -1609,6 +1609,9 @@ function trNoAmazonLd(html) {
   });
 }
 const TR_MU_GATE_CSS = `<style id="rtt-mu-nobook-gate">#ke-gate #ke-gate-book,#ke-gate #ke-gate-gift,#ke-gate #ke-gate-amz,#ke-gate #ke-gate-apple,#ke-gate #ke-gate-stores{display:none!important}</style>`;
+// Dec 9 2026 (batch 6): a ride whose own name is generic once "Magical" comes off ("Magical Christmas Train" at the
+// River Fox Train) gets the name the museum page uses, from its MUSEUM_XMAS entry's `names` ({ rideId: "name" }).
+const TR_XNAMES = Object.values(MUSEUM_XMAS).reduce((o, m) => Object.assign(o, m.names || {}), {});
 function trMuseumXmas(html, path, T) {
   const M = MUSEUM_XMAS[path]; if (!M || !html.includes('class="rtt-post__lede"')) return null;
   const res = (id) => { const t0 = T.byId.get(id); return t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; };
@@ -1618,7 +1621,7 @@ function trMuseumXmas(html, path, T) {
   const day = trLocal(live[0].tz).day, Y = String(TR_YEAR), fill = (x) => x.replace(/\{year\}/g, Y);
   const town = (t) => String(t.town || "").split(" to ")[0];
   // two trains with one name (the A&M's Holiday Express from Springdale and from Van Buren) are told apart by town
-  const nm0 = (t) => trShortName(t).replace(/^Magical /, "");
+  const nm0 = (t) => TR_XNAMES[t.id] || trShortName(t).replace(/^Magical /, "");
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
   const main = live.find((t) => trBk(t)) || live[0];
   // Dec 9 2026 (South Carolina Railroad Museum): "next train" skips dates already sold out (the Twilight Express said
@@ -1679,7 +1682,7 @@ function trMuseumXmasQs(live, main) {
   // the train's own name without "at the Danbury Railway Museum" (the question adds the railroad once)
   // Dec 9 2026: only the railroad's own name is cut ("Christmas at the Station" stays whole at Heart of Dixie)
   const esc = (x) => String(x || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const Y = TR_YEAR, nm0 = (t) => { const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
+  const Y = TR_YEAR, nm0 = (t) => { if (TR_XNAMES[t.id]) return TR_XNAMES[t.id]; const a = trShortName(t).replace(/^Magical /, ""), r = String(t.railroad || "").replace(/^the /i, "").trim();
     const b = r ? a.replace(new RegExp(`\\s+(?:at|on|from) (?:the )?${esc(r)}.*$`, "i"), "").trim() : a; return b.length > 3 ? b : a; };
   const town = (t) => String(t.town || "").split(" to ")[0];
   const nm = (t) => nm0(t) + (town(t) && live.filter((x) => nm0(x) === nm0(t)).length > 1 ? ` from ${town(t)}` : "");
@@ -3285,7 +3288,7 @@ function trBookBtn(t0, day, from, cls) {
   const ix = trState && trState.ix, t = t0 && t0.dup_of && ix && ix.byId ? ix.byId.get(t0.dup_of) || t0 : t0;
   if (!t || !t.fhdn || !t.book || t.status === "postponed" || t.status === "cancelled") return "";
   const s = trCmpState(t, day || trLocal(t.tz).day); if (s[2] === "ended" || s[2] === "sold") return "";
-  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book<span class="rtt-bi__x"> instantly</span><span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
+  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-no-rbo data-buy-go="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t).replace(/\bMagical\s+/g, ""))}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book<span class="rtt-bi__x"> instantly</span><span class="rtt-tr-sr"> for ${trEsc(trShortName(t).replace(/\bMagical\s+/g, ""))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
 }
 // Dec 7 2026 (Matt: put the trains Rally earns on first): true when a ride gets the Book instantly button, and a stable
 // reorder that moves those rides to the top of a list while keeping the list's own order within each group

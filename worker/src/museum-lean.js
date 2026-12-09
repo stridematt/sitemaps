@@ -179,7 +179,10 @@ function museumLd(html) {
   const title = un((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1]), desc = un((html.match(/<meta name="description" content="([^"]*)"/) || [])[1]);
   const h1 = un((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [])[1]);
   if (page) { if (title) page.name = title; if (desc) page.description = desc; if (photo) page.primaryImageOfPage = { "@id": photo["@id"] }; }
-  if (post) { if (h1) post.headline = h1.length <= 110 ? h1 : post.headline; if (desc) post.description = desc; if (photo && !post.image) post.image = [{ "@id": photo["@id"] }]; }
+  if (post) { if (h1) post.headline = h1.length <= 110 ? h1 : post.headline; if (desc) post.description = desc; if (photo) { // Dec 9 2026: the book art (Rally_Takes_The_Train_Page_*) never stands for a museum guide
+    const art = (x) => /Rally_Takes_The_Train_Page/i.test(JSON.stringify(x || ""));
+    if (!post.image || art(post.image)) post.image = [{ "@id": photo["@id"] }];
+    if (post.thumbnailUrl && art(post.thumbnailUrl)) { const u = photo.contentUrl || photo.url; if (u) post.thumbnailUrl = u; else delete post.thumbnailUrl; } } }
   main.j["@graph"] = graph;
   let out = JSON.stringify(main.j).replace(/</g, "\\u003c");
   for (const [from, to] of alias) out = out.split(JSON.stringify(from)).join(JSON.stringify(to));
