@@ -2667,6 +2667,24 @@ var MUSEUM_HERO = {
   // photo on the Standard Class FareHarbor item (188951), 2560x1707; the 21:9 crop at 50% 58% keeps the lit cars, their
   // stars and the palms. Locomotive 2641 wreathed at Neptune's Kingdom (New Year's coach item 348275), riders in a decked
   // coach (188950) and kids leaning out of an open car (348274) follow. The railroad had no header before.
+  // Dec 9 2026 (batch 8, museum agent J; Matt: a Christmas photo first): No. 463 with a wreath and red bows on its
+  // smokebox, steam rising beside the coaches on snowy ground, from the Antonito Santa's Holiday Express FareHarbor
+  // listing (items 581334 and 756341, also in the post). The 21:9 band at 50% 58% keeps the wreath, the number plate and
+  // the line of coaches (checked Dec 9; the photo is 2560 x 1588, so the band crops only top and bottom). The page had
+  // no photo header before. No. 488 in the snow from the same listing, then the post's fall and high country photos.
+  "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado": {
+    variant: "band",
+    credit: { name: "Cumbres & Toltec Scenic Railroad", url: "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/" },
+    photos: [
+      { key: "ctsrr-463-wreath", w: 2560, h: 1588, src: "https://cdn.filestackcontent.com/THWKPvlSFeLpHIavknew",
+        alt: "Narrow gauge steam locomotive 463 with a Christmas wreath and red bows on its smokebox, steam rising, beside a line of passenger cars on snowy ground under a blue sky", cap: "No. 463 dressed for Santa's Holiday Express" },
+    ],
+    more: [
+      { key: "ctsrr-488-snow", w: 1641, h: 2560, src: "https://cdn.filestackcontent.com/iJJZkpz5Ttaej7WhlobB", alt: "Steam locomotive 488 trailing a huge cloud of smoke as it pulls red coaches across snowy flat ground under a deep blue sky", cap: "No. 488 on a snowy winter run" },
+      { key: "ctsrr-fall", w: 2048, h: 1123, src: "https://cdn.filestackcontent.com/eJ46D2T5StKpn1YHmPOr", alt: "A long train of red passenger cars behind a steam locomotive trailing smoke across a sagebrush valley lined with golden autumn aspens, with mountains behind", cap: "Fall color on the Cumbres & Toltec" },
+      { key: "ctsrr-high", w: 1700, h: 1275, src: "https://cdn.filestackcontent.com/zFTwkJvMT6CTZnNsgnql", alt: "A steam locomotive puffing dark smoke pulls a string of red and yellow cars through a broad green mountain valley under big white clouds", cap: "High country between Osier and the pass" },
+    ],
+  },
   "/museums/roaring-camp-railroads-felton-california": {
     variant: "band",
     credit: { name: "Roaring Camp Railroads", url: "https://roaringcamp.com/holiday-lights/" },

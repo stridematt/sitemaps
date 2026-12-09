@@ -266,10 +266,28 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (28 days: 15 clicks, 1,799 impressions, position 8.4, 0.83% CTR). Museum page queries with 20+ impressions, all under their CTR line: 'coopersville train' (400, position 8.2, 0.75% vs 3%), 'coopersville train ride' (258, 6.8, 0% vs 5%), 'coopersville train schedule and prices' (102, 6.0, 0% vs 5%), 'coopersville christmas train' (79, 9.5, 0%; a ride page search), 'marne train' (51, 6.9, 0%), 'coopersville & marne railway tickets' (49, 7.0, 4.1% vs 5%), 'coopersville & marne railway' (43, 8.4, 0%), '311 danforth street, coopersville' (29, 7.5, 0%), 'mitrain mi' (29, 7.1, 0%), 'christmas train coopersville' (26, 10.1, 0%), 'coopersville and marne railway' (25, 14.5, 0%), 'coopersville marne train' (25, 7.6, 0%), 'marne christmas train' (24, 8.9, 0%), 'train in coopersville' (21, 7.4, 4.8%), 'coopersville train ride schedule' (20, 7.1, 0%), 'santa train coopersville' (20, 11.2, 0%). The ride page and the event page own the Santa searches. Recheck 'coopersville train ride' and 'coopersville train schedule and prices' 28 days after this ships." },
   "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado": {
     rides: ["co-antonito"],
-    titles: ["Cumbres & Toltec Santa Train {year}: Antonito Holiday Express", "Cumbres & Toltec Holiday Express {year}"],
-    h1: "Cumbres & Toltec Scenic Railroad: Santa's Holiday Express ({year})",
+    // Dec 9 2026 (batch 8, museum agent J, to the Colebrookdale standard). The old title ("Cumbres & Toltec Santa Train
+    // {year}: Antonito Holiday Express") was the ride page's own title turned around ("Antonito Santa Train 2026: Cumbres
+    // & Toltec Holiday Express"), so the two pages competed for the same search. The museum page now owns the railroad's
+    // name with Tickets and Schedule, as the model page does, and names no train; the ride page keeps the Santa searches.
+    titles: ["Cumbres & Toltec Tickets {year}: Christmas and Steam Trains", "Cumbres & Toltec Scenic Railroad Tickets {year}"],
+    h1: "Cumbres & Toltec Scenic Railroad Tickets and Schedule from Antonito: Christmas and Steam Trains ({year})",
+    desc: "Cumbres & Toltec Scenic Railroad tickets for {year}: every Christmas and steam train from the Antonito depot, with dates, classes, live prices and history.",
     lead: "Santa's Holiday Express: a round trip from Antonito to Lava and back with Santa on board, hot chocolate, cookies and candy canes.",
-    why: "No Search Console data yet for this page; the title names the railroad and its Santa train." },
+    // facts: cumbrestoltec.com Cumbres & Toltec History (built 1880 as part of the Rio Grande's narrow gauge San Juan
+    // Extension to the San Juan silver mines; the 1893 repeal of the Sherman Act kept it from being widened; in 1969 the
+    // ICC let the Rio Grande abandon its remaining narrow gauge main line, "ending the last use of steam locomotives in
+    // general freight service in the United States"; most of the track was dismantled soon after; in 1970 Colorado and
+    // New Mexico jointly bought Antonito to Chama, nine steam locomotives, over 130 freight and work cars and the Chama
+    // yard for $547,120; tourists from the next year) and About page (64 miles, 11 state line crossings, National
+    // Historic Landmark 2012, owned by both states). National Register of Historic Places nomination, "Cumbres and
+    // Toltec Scenic Railroad" (Form 10-300, nominated April 28, 1972, entered February 16, 1973; NPGallery): the line was
+    // "laid out and constructed by men using black powder, mules and dump carts", and "the physical appearance of the
+    // railroad is much the same today as it was in 1880, when the line was built, except for the size of the locomotives
+    // and the weight of the rail". All read December 9, 2026.
+    histLine: "The narrow gauge line two states bought in 1970, when the last steam freight service in the U.S. ended",
+    hook: "In 1969 the Interstate Commerce Commission let the Rio Grande abandon its last narrow gauge main line, and with it ended the last steam locomotives in general freight service in the United States. Most of that track was torn up, but Colorado and New Mexico bought the most scenic 64 miles together in 1970, from Antonito over Cumbres Pass to Chama, with nine steam engines and more than 130 cars, for $547,120. The line had been built in 1880 by men with black powder, mules and dump carts to reach the silver mines of the San Juans, and when it was nominated to the National Register in 1972 it looked much the same as it had in 1880, apart from bigger locomotives and heavier rail. The two states still own it, and today your family boards at the Antonito depot on the Colorado end.",
+    why: "Dec 9 2026, Search Console 90 days: the museum page 107 impressions at an average position of 15.0, 1 click (0.93%); 28 days 31 impressions at 7.8, 1 click. No query has 20 impressions, so none could be measured against the CTR line (playbook 3a). Its own queries are the railroad's name and its calendar and tickets: 'cumbres and toltec calendar' 5 at 38.2, 'cumbres toltec' 5 at 38.6, 'cumbres & toltec scenic railroad tickets' 1 at 3, 'cumbres and toltec dinner train' 1 at 1, 'antonito train' 1 at 9, 'toltec colorado' 2 at 5. The same brand searches show more often on the Chama, New Mexico museum page ('cumbres toltec' 37 at 32.1, 'cumbres and toltec' 35 at 43.9, 'cumbres toltec railroad' 32 at 38.8, 'cumbres & toltec' 30 at 45.7). The Antonito Santa train ride page had no impressions in 90 days. Recheck 'cumbres and toltec calendar' and the tickets search 28 days after this ships." },
   "/museums/danbury-railway-museum-connecticut": {
     rides: ["ct-danbury"],
     // Dec 9 2026 (batch 7, museum agent A, to the Colebrookdale standard). Search Console, 28 days to Dec 8: the page's
