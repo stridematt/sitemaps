@@ -51,6 +51,9 @@
    not get the rest of this layer (/ad-free). The cart, checkout and account pages are not served through the Worker.
    The phone bar's "Find a ride" shortening never ran before this change: "\s" inside this template literal reached
    the page as "s". */
+/* Dec 9 2026 (Leadville museum QA, CLS 0.025 on every page with the "Find a ride in your state" bar): the shortening
+   ran at load and 1.5s later, after the bar was already drawn with the long words, so the link moved 8px. It now also
+   runs from a MutationObserver on the header, which fires before the bar is painted. */
 
 /* Dec 9 2026 (Matt: "fix it", the coloring pages bar on a phone read "Free Rally coloring pages for train-loving kids.
    Get t" and the link was cut off). On a phone the announcement bar (.rh-bar, built by the Squarespace header script,
@@ -251,7 +254,8 @@ if(a)a.addEventListener("click",function(e){var h=d.querySelector("#header .user
 var c=d.querySelector('[data-hn="cart"]');c&&c.addEventListener("click",function(){track("footer_cart_click",{items:qty()})});
 }
 ${STEADY_JS}function slim(){if(!(w.matchMedia&&w.matchMedia("(max-width:799px)").matches))return;[].forEach.call(d.querySelectorAll("#header .rh-bar a.rh-bar__link b"),function(b){if(b.getAttribute("data-hn"))return;b.setAttribute("data-hn","1");b.textContent=b.textContent.replace(/\\s+in your state/i,"")})}
-function run(){desktop();phone();footer();slim();measure();scroll()}
+var slimMO=null;function slimWatch(){var hd=d.getElementById("header");if(slimMO||!hd||!w.MutationObserver)return;slimMO=new MutationObserver(slim);slimMO.observe(hd,{childList:true,subtree:true})}
+function run(){desktop();phone();footer();slim();slimWatch();measure();scroll()}
 run();if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run);
 w.addEventListener("load",function(){run();setTimeout(run,1500)});
 try{new MutationObserver(function(){if(d.body)R.classList.toggle("rtt-hn-open",d.body.classList.contains("header--menu-open"))}).observe(d.body||R,{attributes:true,attributeFilter:["class"]})}catch(e){}

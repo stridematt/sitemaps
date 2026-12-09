@@ -103,4 +103,10 @@ t("schema: one graph, Events sell tickets with prices and place, no off-topic or
   const ev3 = JSON.parse(o3.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])["@graph"].find((n) => n["@id"] === M + "ev3");
   assert.equal(ev3.offers.lowPrice, 33); assert.equal(ev3.offers.highPrice, 40); assert.equal(ev3.offers.availability, "https://schema.org/SoldOut", "sold out stays sold out"); assert.ok(!ev2.location.address.streetAddress && !ev2.location.geo, "no museum address on a train from another town");
 });
+{ const src = (await import("node:fs")).readFileSync(new URL("../src/museum-lean.js", import.meta.url), "utf8");
+  // Dec 9 2026 (Leadville on a phone): the contact links and the official links get an invisible tap pad
+  assert.match(src, /html body \.rtt-post \.rtt-mp2__cl a::after\{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px\}/);
+  assert.match(src, /html body \.rtt-post \.rtt-mu-src li>a::after\{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px\}/);
+  assert.match(src, /html body \.rtt-post \.rtt-mp2__cl a,html body \.rtt-post \.rtt-mu-src li>a\{position:relative\}/);
+  n++; }
 console.log(`${n} museum lean tests passed`);
