@@ -2884,7 +2884,7 @@
  "mn-st-paul": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
   "price": "Adults (16+) $21.40, children 4 to 15 $12.84, infants free; Family of 4 Bundle $58.85; prices include fees",
   "price_low": 12.84,
   "price_high": 58.85,
@@ -2910,7 +2910,8 @@
     "for four"
    ]
   ],
-  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026; prices and caboose ride times checked again on FareHarbor December 9, 2026 (rides every half hour from 10:30 am to 3:30 pm, none at 12:30).",
+  "times": ["10:30", "11:00", "11:30", "12:00", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30"]
  },
  "mo-monett": {
   "status": "update",

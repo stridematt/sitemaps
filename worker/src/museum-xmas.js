@@ -268,10 +268,30 @@ export const MUSEUM_XMAS = {
     why: "'ma and pa railroad' (33) and 'muddy creek train rides' lead." },
   "/museums/minnesota-transportation-museum-st-paul": {
     rides: ["mn-st-paul"],
-    titles: ["Minnesota Transportation Museum {year}: Santa's Train Shop", "Jackson Street Roundhouse {year}: Santa's Train Shop"],
-    h1: "Minnesota Transportation Museum: Santa's Train Shop ({year})",
+    // Dec 9 2026 (museum agent A, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page owns
+    // the museum's and the roundhouse's names ('minnesota transportation museum' 284 impressions at position 8.3,
+    // 'jackson street roundhouse' 78 at 9.7, 'mn transportation museum' 49 at 8.8, all 0% CTR) and its tickets search
+    // ('minnesota transportation museum tickets' 25 at 3.6, 4%), every one under its CTR line. The Santa's Train Shop
+    // ride page owns the event's name ('santa's train shop & caboose rides' 38 at 6.0, 'santas train shop' 30 at 6.4,
+    // 'santas train shop st paul' 17 at 3.5 with 24% CTR), so the old title ("Minnesota Transportation Museum {year}:
+    // Santa's Train Shop") reached into its searches; the new title, H1 and description lead with the museum's name and
+    // Tickets, add the roundhouse's name and hours, and leave the event's name to the opener's link.
+    titles: ["Minnesota Transportation Museum Tickets {year}: Train Rides", "Jackson Street Roundhouse Tickets {year}: Hours, Train Rides"],
+    h1: "Minnesota Transportation Museum Tickets and Hours: Jackson Street Roundhouse, Santa and Osceola Trains ({year})",
+    desc: "Minnesota Transportation Museum tickets for {year}: Jackson Street Roundhouse hours in St. Paul, caboose rides, Christmas and Osceola trains, with live prices.",
     lead: "Santa's Train Shop at the Jackson Street Roundhouse in St. Paul: Christmas caboose rides, Santa on the North Pole Mail Train, crafts and a Lego village.",
-    why: "'minnesota transportation museum' (142) and 'jackson street roundhouse' (52) lead." },
+    // facts: Historic American Buildings Survey, "Jackson Street Shops, Engine House", HABS No. MN-67-K (National Park
+    // Service, March 1985; Library of Congress): built 1907 (permits October 31, 1906) to replace the original 1881
+    // roundhouse the growing railroad had outgrown; 25 stalls in a half circle around a turntable; significant to James
+    // J. Hill's Great Northern, the city's oldest known railroad shop complex; extended for diesels; phased out in 1958
+    // when locomotive repair moved to the Dale Street shops; sold to George Rutman's steel container business, leased to
+    // the Post Office as a mail sorting facility, its machines still in the bays; "recently sold" to the Minnesota
+    // Transportation Museum (owner of record, 1985). National Register: the St. Paul, Minneapolis and Manitoba Railway
+    // Company Shops Historic District (Minnesota SHPO listings). trainride.org (the 115-foot turntable still in service,
+    // the Saturday caboose ride).
+    histLine: "The 1907 Great Northern roundhouse that sorted mail for years before the museum brought engines back",
+    hook: "In 1907 James J. Hill's Great Northern Railway built a brick engine house on Jackson Street in St. Paul, 25 stalls in a half circle around a turntable, to replace an 1881 roundhouse its growing railroad had outgrown. It kept steam locomotives running, was stretched for the longer diesels, and closed in 1958 when the work moved to the Dale Street shops. A steel container business bought it, the Post Office sorted mail in its stalls, and the sorting machines were still there in the 1980s when the Minnesota Transportation Museum bought the building to bring engines back. Today its turntable still turns locomotives, and your family rides a caboose out back.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 5 clicks, 821 impressions, position 9.7, 0.61% CTR; the Santa's Train Shop ride page 13 clicks from 629). Museum page queries with 20+ impressions: 'minnesota transportation museum' (284, position 8.3, 0% vs 3%, under), 'transportation museum' (79, 13.2, 0% vs 1.5%, under), 'jackson street roundhouse' (78, 9.7, 0% vs 3%, under), 'mn transportation museum' (49, 8.8, 0% vs 3%, under), 'minnesota transportation museum tickets' (25, 3.6, 4% vs 11%, under). Under 20: 'jackson street roundhouse museum' (16, 8.3), 'minnesota transportation museum train ride' (15, 5.1), 'train museum st paul' (15, 12.2), 'trainride.org' (14, 4.4), 'transportation museum st paul' (14, 11.6), 'st paul transportation museum' (13, 10.2), 'transportation museum mn' (13, 9.4), hours searches (about 10 at 5 to 8). The official site ranks first for the brand, so the title wins the second click with Tickets and Train Rides. The ride page owns 'santa's train shop & caboose rides' (38, 6.0), 'santas train shop' (30, 6.4) and 'santas train shop st paul' (17, 3.5, 24% CTR). Recheck the brand, roundhouse and tickets searches 28 days after this ships." },
   "/museums/my-old-kentucky-dinner-train-bardstown": {
     rides: ["ky-bardstown"],
     // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page

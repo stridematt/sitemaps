@@ -2554,10 +2554,14 @@ var MUSEUM_HERO = {
   "/museums/minnesota-transportation-museum-st-paul": {
     variant: "band",
     credit: { name: "Minnesota Transportation Museum", url: "https://trainride.org/" },
+    // Dec 9 2026: the Christmas photo first (playbook 3). The FareHarbor photo of the Santa's Train Shop item (661363) is
+    // portrait, so the band uses Filestack's own crop of it at 21:9 (1536 by 658 from y 480), which keeps No. 328's
+    // number plates and headlight between the two lit trees; the plain 50% 58% crop of the portrait cut the headlight off.
     photos: [
-      { key: "mtm-1", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/JSR-Exterior-with-Wagon-IMG_6368.jpeg", alt: "The brick Jackson Street Roundhouse in St. Paul with its Minnesota Transportation Museum sign and an old baggage wagon out front", cap: "The Jackson Street Roundhouse" },
+      { key: "mtm-xmas-328", w: 1536, h: 658, src: "https://cdn.filestackcontent.com/crop=dim:[0,480,1536,658]/LTYhh1h1Q3u0zJKUIP2r", alt: "Northern Pacific steam locomotive 328 with its headlight lit, between two Christmas trees inside the Jackson Street Roundhouse", cap: "No. 328 dressed for Santa's Train Shop" },
     ],
     more: [
+      { key: "mtm-1", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/JSR-Exterior-with-Wagon-IMG_6368.jpeg", alt: "The brick Jackson Street Roundhouse in St. Paul with its Minnesota Transportation Museum sign and an old baggage wagon out front", cap: "The 1907 Jackson Street Roundhouse on Pennsylvania Avenue" },
       { key: "mtm-2", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/325-in-Dresser-IMG_4600.jpeg", alt: "Orange and green Great Northern diesel 325 beside the small depot at Dresser, Wisconsin, on the Osceola and St. Croix Valley Railway", cap: "Orange and green Great Northern diesel 325 beside the small depot at Dresser, Wisconsin, on the Osceola and St. Croix Valley Railway" },
       { key: "mtm-3", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/Nick-On-Board-IMG_7056.jpeg", alt: "A volunteer in a safety vest rides the steps of a green Burlington Northern diesel against fall trees", cap: "A volunteer in a safety vest rides the steps of a green Burlington Northern diesel against fall trees" },
       { key: "mtm-4", w: 4032, h: 2268, src: "https://trainride.org/wp-content/uploads/sites/7832/2025/05/Gary-and-Wayne-IMG_4248.jpeg", alt: "Two museum volunteers in orange shirts stand beside a dark green Northern Pacific railway post office car", cap: "Two museum volunteers in orange shirts stand beside a dark green Northern Pacific railway post office car" },
