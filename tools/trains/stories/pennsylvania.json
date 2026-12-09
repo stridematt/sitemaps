@@ -1355,10 +1355,10 @@
   "share_pitch": "An hour-long steam train ride from Hollidaysburg with hot cocoa and cookies, Santa walking the train for photos, and a small gift for each child.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles use 'Hollidaysburg Christmas Train' and 'Hollidaysburg Santa Express', the Springdale pattern; the railroad's own page title calls it a holiday steam train.",
+   "why": "Dec 9 2026, Search Console 90 days (all of it in the last 7): 'everett railroad santa express' 94 impressions at 8.1, 0% (line 3%); 'santa express everett railroad' 23 at 8.2, 0%; 'santa train rides near me' 20 at 5.8, 0%; 'hollidaysburg christmas train' 18 at 4.3, 0%; 'santa express hollidaysburg pa' 13 at 4.5, 0%; 'hollidaysburg santa train' 12 at 5.7, 0%. Page 7 clicks from 713 impressions at 7.0 in 28 days. The old title ('Hollidaysburg Santa Express Train {year}: {from}') did not name the railroad, and its biggest search does, so the title leads with 'Everett Railroad Santa Express' and keeps the price; the museum page's title no longer names the train. Earlier: no queries.",
    "titles": [
-    "Hollidaysburg Santa Express Train {year}: {from}",
-    "Hollidaysburg Santa Express Steam Train {year}",
+    "Everett Railroad Santa Express {year}: Tickets {from}",
+    "Everett Railroad Santa Express {year}: Hollidaysburg PA",
     "Hollidaysburg Christmas Train {year}: Everett Santa Express"
    ],
    "lead": "A one-hour steam train round trip from Hollidaysburg, with Santa, cocoa and cookies."

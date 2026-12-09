@@ -1657,9 +1657,9 @@
  "pa-hollidaysburg": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/everettrailroad/items/329746/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 8, 2026 all 22 remaining departures, December 11 to 13 and 18 to 20, had seats, several Saturday trains with fewer than 10 left",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: on December 9, 2026 all 22 remaining departures, December 11 to 13 and 18 to 20, were taking bookings, several midday trains with fewer than 10 spots left",
   "price": "Coach: adults 13 to 64 $32, seniors $28, youth $24; First Class $49 per guest 2 and up; First Class tables $98 for two, $147 for three (Car 1183 only), $196 for four; under 2 free on a lap",
   "price_low": 24,
   "price_high": 196.0,

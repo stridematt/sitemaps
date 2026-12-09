@@ -3088,6 +3088,25 @@ var MUSEUM_HERO = {
         alt: "A train covered in colorful holiday lights at night, its reflection glowing in still water", cap: "The train in holiday lights after dark" },
     ],
   },
+  "/museums/everett-railroad-hollidaysburg-pennsylvania": {
+    variant: "band",
+    credit: { name: "Everett Railroad", url: "https://everettrailroad.com/" },
+    // Dec 9 2026 (batch 8, museum agent E; Matt: a Christmas train photo first): No. 11 with a Christmas wreath and bow
+    // on its smokebox, under steam with the Santa Express coaches on a bright December day, from the Santa Express
+    // FareHarbor listing (2048 wide). The 21:9 band at 50% 58% keeps the engine, the wreath and the coaches in frame
+    // (checked Dec 9). Santa with a young rider in a coach (used in the post) and the First Class table room follow.
+    // The page had no photo header before; its share card was Rally's tunnel art.
+    photos: [
+      { key: "everett-santa-no11", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/KNZbiEqTQqKFJgp9kbDC",
+        alt: "Everett Railroad steam locomotive No. 11 with a Christmas wreath and red bow on its smokebox, pulling green coaches past bare winter trees under a cloud of steam", cap: "No. 11, Christmas wreath and all, on a Santa Express run" },
+    ],
+    more: [
+      { key: "everett-santa-coach", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/HiHgICLvQcqH76l868D2",
+        alt: "Santa in a red suit hugging a smiling boy in a red sweater beside blue coach seats, with an elf and other riders behind them", cap: "Santa makes the rounds of a coach" },
+      { key: "everett-first-class", w: 1260, h: 945, src: "https://cdn.filestackcontent.com/nX8gRRyTRXK8NwpcaPfI",
+        alt: "Two girls in matching green holiday sweaters raising red and green cups at a wooden table in a First Class car", cap: "Cocoa at a First Class table" },
+    ],
+  },
   "/museums/sam-shortline-excursion-train-cordele-georgia": {
     variant: "band",
     credit: { name: "SAM Shortline Excursion Train", url: "https://www.samshortline.com/" },
