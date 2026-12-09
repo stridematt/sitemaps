@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
+PUBLISH_AT = "2026-12-09T10:03:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
 # Berkshire Scenic Railway Museum guide to the Colebrookdale standard (batch 7, museum agent C, Dec 9 2026). Every edit
 # is a find and replace on the stored post body (berkshire-scenic-railway-museum-lenox-massachusetts.prev.html, taken
 # from the public ?format=json item.body stored part) that must match exactly as many times as given.

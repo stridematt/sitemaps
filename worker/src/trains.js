@@ -1642,16 +1642,18 @@ function trMuseumXmas(html, path, T) {
   // Dec 9 2026: a season that began before today reads "runs through Dec 23", not a start date taken from the trains
   // left in the data (Lebanon's began Nov 20 and read "Dec 4 to Dec 23")
   const thru = (t, w) => { const ds = (t.dates || []).filter(Boolean).sort(), first = t.start || ds[0], last = t.end || ds[ds.length - 1]; return first && last && first < day && last >= day ? w.replace(/^[A-Z][a-z]{2} \d{1,2} to /, "through ") : w; };
-  const runs = (t) => { const w = thru(t, when(t)), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? (soldT(t) ? m[1] : `${m[1]} (next train ${m[2]})`) : w}`; };
+  // Dec 9 2026 (Berkshire): a one-day train reads "runs Dec 12, 2026", not "(next train December 12)" after it
+  const runs = (t) => { const w = thru(t, when(t)), m = w.match(/^(.*?), next train (.*)$/), one = m && !/ to |^through /.test(m[1]); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? (soldT(t) || one ? m[1] : `${m[1]} (next train ${m[2]})`) : w}`; };
   const rl = live.map(runs), rj = rl.length <= 2 ? rl.join(" and ") : `${rl.slice(0, -1).join(", ")}, and ${rl[rl.length - 1]}`;
-  const opener = M.hook ? `${M.hook} This Christmas, ${rj}.${book}` : `${M.lead} ${dates}${book}`;
+  // Dec 9 2026 (Berkshire): a train named "The ..." reads "This Christmas, the Tinseliner runs"
+  const opener = M.hook ? `${M.hook} This Christmas, ${rj.replace(/^The /, "the ")}.${book}` : `${M.lead} ${dates}${book}`;
   // with a hook, each train's name links to its ride page: Christmas readers go on to the page that books it, and the
   // link text says which page owns that train's searches (Dec 8 2026, no cannibalizing the ride pages)
   const lnk = (t) => t.page ? `<a href="${trEsc(t.page)}">${trEsc(nm(t))}</a>` : trEsc(nm(t));
   const rlH = live.map((t) => { const r = runs(t); return lnk(t) + trEsc(r.slice(nm(t).length)); });
   const rjH = rlH.length <= 2 ? rlH.join(" and ") : `${rlH.slice(0, -1).join(", ")}, and ${rlH[rlH.length - 1]}`;
   // the trains follow the hook as their own short paragraph (Dec 8 2026 polish)
-  const openerHtml = M.hook ? `${trEsc(M.hook)}</p><p class="rtt-mx__now">This Christmas, ${rjH}.${trEsc(book)}` : trEsc(opener);
+  const openerHtml = M.hook ? `${trEsc(M.hook)}</p><p class="rtt-mx__now">This Christmas, ${rjH.replace(/^(<a [^>]*>)?The /, (x, a) => `${a || ""}the `)}.${trEsc(book)}` : trEsc(opener);
   let out = html;
   // the opener replaces the lede; the old lede stays as the next paragraph
   let placed = false;
