@@ -4,7 +4,7 @@ import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, homeFind } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -9344,6 +9344,7 @@ var GUIDE_PARADE = new Set(["/virginia-events/roanoke-blue-ridge/best-christmas-
   "/tennessee-events/memphis/best-christmas-activities",
   "/texas-events/plano/best-christmas-activities",
   "/virginia-events/virginia-beach/best-christmas-activities",
+  "/virginia-events/hampton-roads/best-christmas-activities",   // Dec 9 2026: parade searches are about 70% of the area's impressions (Chesapeake, Portsmouth, Smithfield, Suffolk, Hampton, Yorktown)
   "/wisconsin-events/milwaukee/best-christmas-activities"]);
 /* the parade a GUIDE_PARADE guide still has to come (its card name, sponsor words dropped), else "" */
 function wkGuideParade(html, g) {
@@ -9359,12 +9360,17 @@ function wkGuideParades(html, g) {
   const cp = String(mdCanon(html) || "").replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "");
   if (!GUIDE_PARADE.has(cp) || !g || !g.up) return [];
   const ps = g.up.filter((x) => /\bparade\b/i.test(mdText(x.name || "")));
-  return ps.filter((x) => wkParadeLocal(html, x)).concat(ps.filter((x) => !wkParadeLocal(html, x)));
+  // Dec 9 2026 (Hampton Roads): a region names the parades people search for first (wk-cities paradeFirst)
+  const S = WK_CITY[MOVES.from.get(cp)] || {}, pf = (x) => { const PF = [].concat(S.paradeFirst || []), i = PF.findIndex((r) => r.test(mdText(x.name || ""))); return i < 0 ? PF.length : i; };
+  const lo = ps.filter((x) => wkParadeLocal(html, x)), nl = ps.filter((x) => !wkParadeLocal(html, x));
+  return S.paradeFirst ? lo.map((x, i) => [x, i]).sort((a, b) => pf(a[0]) - pf(b[0]) || a[1] - b[1]).map((x) => x[0]).concat(nl) : lo.concat(nl);
 }
 function wkParadeLocal(html, c) {
   const cp = String(mdCanon(html) || "").replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""), S = WK_CITY[MOVES.from.get(cp)] || {};
   const names = [mdText(mdCity(html)), S.city, S.short, S.seo, S.stayCity].filter((x) => x && x.length > 2).map((x) => x.replace(/,.*$/, "").toLowerCase());
   const txt = (mdText(c.name || "") + " " + (c.facts || []).map((f) => f[1]).join(" ")).toLowerCase();
+  // Dec 9 2026: a region guide's parades are local when they are in one of its towns (wk-cities paradeLocal)
+  if (S.paradeLocal && S.paradeLocal.test(txt)) return true;
   return names.some((n) => new RegExp("(?:^|[^a-z])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:[^a-z]|$)").test(txt));
 }
 /* "Parades" when the guide has two or more still to come */
@@ -10683,6 +10689,8 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 9 2026: Virginia region guide Hampton Roads and its weekend page, held until Matt reviews them (no new event pages)
+  "/virginia-events/hampton-roads/best-christmas-activities", "/virginia-events/hampton-roads/best-christmas-activities/this-weekend",
   // Dec 9 2026: Northern Virginia's 8 new event pages stay held (event pages are not being indexed yet); Matt released
   // the guide and its weekend page for indexing the same day
   "/christmas-events/santa-claus-comes-to-kingstowne-library-alexandria-va", "/christmas-events/gingerbread-house-maker-session-at-kings-park-library-burke-va", "/christmas-events/winter-festival-at-pohick-regional-library-burke-va", "/christmas-events/rufus-the-red-nosed-raindog-puppet-show-centreville-va", "/christmas-events/santa-claus-at-centreville-regional-library-va", "/christmas-events/grinch-movie-matinee-at-oakton-library-va", "/christmas-events/purcellville-holiday-market-and-lego-train-display-va", "/christmas-events/gingerbread-house-exhibit-at-ferry-farm-stafford-va",
@@ -11210,7 +11218,7 @@ function flagshipIndexable(html) {
 __name(flagshipIndexable, "flagshipIndexable");
 /* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
    Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
-var FLAGSHIP_HOLD = new Set([]);   // Dec 9 2026: Roanoke and the Blue Ridge and Northern Virginia released
+var FLAGSHIP_HOLD = new Set(["/virginia-events/hampton-roads/best-christmas-activities"]);   // Dec 9 2026: Roanoke and the Blue Ridge and Northern Virginia released; Hampton Roads held for review
 async function keepFlagshipIndexable(resp, path) {
   if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";
@@ -11725,8 +11733,10 @@ var index_default = {
       // Dec 8 2026: the bell card's three newest Christmas Live videos and today's numbers (bellLive, src/bell/index.js)
       if (du.pathname === BELL_LIVE_PATH && (request.method === "GET" || request.method === "HEAD")) {
         let bG = null; try { bG = await getGlobe(ctx); } catch (e) { bG = null; }
-        const bj = bellLive(bG);
-        return new Response(request.method === "HEAD" ? null : JSON.stringify(bj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": bj.ok ? "public, max-age=600" : "no-store", "x-robots-tag": "noindex" } });
+        // the trains running this weekend, for the card on the Christmas Live page; never held up more than a moment for it
+        let bT = 0; try { const T = await Promise.race([getTrains(ctx, env), new Promise((r) => setTimeout(() => r(null), 1500))]); bT = T ? trWeekendN(T, trLocal("-05:00").day) : 0; } catch (e) { bT = 0; }
+        const bj = bellLive(bG, bT);
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(bj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": bj.ok && bj.t ? "public, max-age=600" : bj.ok ? "public, max-age=60" : "no-store", "x-robots-tag": "noindex" } });
       }
       if (du.pathname === FIND_PATH && (request.method === "GET" || request.method === "HEAD")) {
         const j = await findJson(request, env, ctx);

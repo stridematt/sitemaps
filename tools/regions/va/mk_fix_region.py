@@ -29,7 +29,7 @@ for e in RM.E:
     L.append(f"INSERT OR IGNORE INTO venues(venue_id,name,norm_name,street,postal,place_id,lat,lng) VALUES({q(vid)},{q(plain(e['venue']))},{q(nn)},{q(plain(e['street']))},{q(e['zip'])},{pid},{e['lat']},{e['lng']});")
     L.append(f"UPDATE venues SET name={q(plain(e['venue']))}, street={q(plain(e['street']))}, postal={q(e['zip'])}, lat={e['lat']}, lng={e['lng']} WHERE venue_id={vsel};")
     L.append(f"UPDATE events_v3 SET venue_id=COALESCE({vsel},venue_id) WHERE event_id={eid};")
-    L.append(f"UPDATE editions SET start_date={q(start)}, end_date={q(end)}, is_free={frq}, price_text={q(cost)}, source_url={q(e['src'])}, status='confirmed' WHERE event_id={eid} AND season=2026;")
+    L.append(f"UPDATE editions SET start_date=min(COALESCE(start_date,{q(start)}),{q(start)}), end_date={q(end)}, is_free={frq}, price_text={q(cost)}, source_url={q(e['src'])}, status='confirmed' WHERE event_id={eid} AND season=2026;")
     L.append(f"UPDATE page_detail SET real_name={q(plain(e['n']))}, venue={q(plain(e['venue']))}, street={q(plain(e['street']))}, locality={q(e['loc'])}, postal={q(e['zip'])}, "
              f"first_date={q(start)}, end_date={q(end)}, url={q(e['src'])}, is_free={frq} WHERE slug={q(slug)};")
     up = [x for x in e['d'] if (x[3] or x[0]) >= TODAY]
