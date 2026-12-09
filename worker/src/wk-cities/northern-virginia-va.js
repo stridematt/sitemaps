@@ -32,7 +32,13 @@ export default {
       ["/virginia-events/roanoke-blue-ridge/best-christmas-activities", "Christmas events around Roanoke", "Roanoke and the Blue Ridge"],
     ],
   },
-  demand: /bull run|festival of lights|mount vernon|illuminations|candlelight|bright nights|cameron run|nutcracker|santa|christmas parade|winter wonderland|frying pan|gumdrop|wintermarkt|walk of lights/i,
+  // Dec 9 2026 (Search Console, 28 days): Neabsco boardwalk Christmas lights ~435 impressions, Bull Run ~37, Mount Vernon
+  // Illuminations ~21, Meadowlark ~17, the Manassas Ballet Nutcracker ~43; the area's parades are past for 2026. The season
+  // guide leads with Bull Run and names the lights ("Christmas Lights and Events"); the weekend page leads with the free
+  // Neabsco walk, which is open on weekend nights, so the two snippets name different events first.
+  demand: /walk of lights|illuminations|meadowlark|bright nights|nutcracker/i,
+  guideWord: "Lights",
+  wkLandmark: { name: "Neabsco Boardwalk Christmas Lights", re: /walk of lights at neabsco/i, main: /walk of lights at neabsco/i },
   areas: (pc, loc) => { const z = zip(pc), l = String(loc || "").toLowerCase();
     if (!z) return /alexandria|mount vernon/.test(l) ? "Alexandria and Mount Vernon" : /arlington/.test(l) ? "Arlington" : /manassas|bristow/.test(l) ? "Manassas and Bristow" : /woodbridge|dale city|triangle|occoquan/.test(l) ? "Woodbridge, Dale City and Triangle" : /stafford|fredericksburg/.test(l) ? "Stafford" : /sterling|south riding|middleburg|purcellville|leesburg|ashburn/.test(l) ? "Loudoun" : /reston|herndon|chantilly|centreville/.test(l) ? "Reston, Herndon and Centreville" : "Fairfax, Springfield and McLean";
     if (z === "22121" || inR(z, "22301", "22315")) return "Alexandria and Mount Vernon";

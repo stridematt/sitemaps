@@ -30,3 +30,7 @@ console.log("ok   Northern Virginia this-weekend page");
   const nm = bc.itemListElement.map((x) => x.name); assert.equal(nm[nm.length - 2], "Northern Virginia"); assert.equal(nm[nm.length - 1], "This weekend");
   assert.match(p, /<a href="\/virginia-events\/northern-virginia\/best-christmas-activities">Northern Virginia<\/a><span aria-hidden="true">\/<\/span><span>This weekend<\/span><\/nav>/);
   console.log("ok   Northern Virginia weekend breadcrumb"); }
+// Dec 9 2026 (Search Console): the weekend description leads with the Neabsco lights, not the guide's Bull Run
+{ const dsc = (p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+  assert.ok(/like Neabsco Boardwalk Christmas Lights/.test(dsc), "weekend lead: " + dsc);
+  console.log("ok   Northern Virginia weekend description lead"); }
