@@ -15,10 +15,30 @@
 export const MUSEUM_XMAS = {
   "/museums/adirondack-railroad-utica-new-york": {
     rides: ["ny-utica", "ny-utica-return-santa"],
-    titles: ["Adirondack Railroad {year}: Polar Express, Trips and Tickets", "Adirondack Railroad {year}: Polar Express from Utica", "Adirondack Railroad Polar Express {year}"],
-    h1: "Adirondack Railroad: The Polar Express from Utica, and Every Trip to Old Forge and Tupper Lake ({year})",
-    lead: "The Adirondack Railroad's Polar Express opens with a show in Utica's Union Station, then rides north with hot chocolate, cookies, the story and Santa.",
-    why: "Dec 8 2026, Search Console 90 days: 'adirondack railroad' (33 impressions, position 9.1) leads; 'adirondack scenic railroad schedule and prices' (5), 'adirondack railroad tickets price' and 'adirondack railroad tickets'; about 25 impressions across Polar Express Utica variants ('polar express utica', 'utica polar express', 'polar express adirondack railroad', 'the polar express utica ny'); 'thendara station', 'tupper lake train ride', 'old forge train ride', 'adirondack mountaineer train', 'big moose explorer train', 'tupper lake explorer train'. The title leads with the railroad, keeps the Polar Express, and adds trips and tickets; the H1 names Utica, Old Forge and Tupper Lake." },
+    names: { "ny-utica": "the Polar Express Train Ride" },
+    // Dec 9 2026 (batch 8, museum agent G, to the Colebrookdale standard). Search Console, 90 days: the page's one search
+    // with 20 or more impressions is the railroad's name, 'adirondack railroad' (33 at 9.1, no click, under its 3% line);
+    // the rest are the railroad's name with tickets, schedule and prices ('adirondack railroad tickets price' 3 at 11.3,
+    // 'adirondack scenic railroad schedule and prices' 5 at 9.4), its stations and towns ('thendara station', 'tupper
+    // lake train ride', 'old forge train ride') and its trip names. Every Polar Express search belongs to the ride page
+    // ('polar express utica ny' 635 there at 6.6 in 28 days, 'utica polar express' 173 at 7.7), and this page only showed
+    // for them at positions 15 to 82. The old title and H1 led with the Polar Express (the ride page's train); the new
+    // ones lead with the railroad's name and Tickets, add Schedule, and name the towns the page owns.
+    titles: ["Adirondack Railroad Tickets {year}: Christmas Trains, Schedule", "Adirondack Railroad Tickets {year}: Christmas Trains"],
+    h1: "Adirondack Railroad Tickets and Schedule: Christmas Trains and Day Trips to Old Forge and Tupper Lake ({year})",
+    desc: "Adirondack Railroad tickets for {year}: every Christmas train and every trip from Utica, Old Forge and Tupper Lake, with dates, cars, history and live prices.",
+    lead: "Christmas with the Adirondack Railroad: the Polar Express Train Ride from Utica's Union Station in December, then Return Santa to the North Pole after Christmas.",
+    // facts: adirondackrr.com Our History (Dr. William Seward Webb, physician, president of the Wagner Palace Car Company,
+    // husband of Lila Vanderbilt, financed the railroad in 1890 to reach Nehasane Park, his hunting preserve; work began
+    // the next year and took 18 months; from Remsen the line climbs 1,135 feet to its high point at Big Moose Lake, 2,035
+    // feet, with 17 bridges; it carried the Webb, Morgan, Vanderbilt, Whitney and Roosevelt families to their Great Camps;
+    // scheduled passenger service ended in April 1965; on July 4, 1992 a group of rail enthusiasts ran a four-mile train
+    // out of Thendara; Utica's Union Station opened in May 1914) and New York State's Remsen-Lake Placid Travel Corridor
+    // Unit Management Plan, History of the Corridor (DEC and DOT: "When he was refused a right-of-way by the State, he
+    // bought land himself for the route"; construction began in 1890 and service in 1892). Read December 9, 2026.
+    histLine: "Built in 1892 by a doctor who bought his own route when the state refused him a right-of-way",
+    hook: "In 1890 Dr. William Seward Webb, a physician married to Lila Vanderbilt, wanted a railroad to Nehasane, his hunting preserve deep in the Adirondacks, and when New York State refused him a right-of-way, he bought the land for the route himself. His line opened in 1892 after 18 months of work, climbing 1,135 feet from Remsen over 17 bridges to Big Moose, and it carried the Vanderbilts, Morgans and Roosevelts to their Great Camps until scheduled passenger trains stopped in 1965. On July 4, 1992 a group of rail enthusiasts brought it back with a four-mile ride out of Thendara, and today your family can ride from Utica's 1914 Union Station all the way to Tupper Lake.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'adirondack railroad' 33 impressions at 9.1, 0% (line 3%), the only query with 20 or more; 'adirondack scenic railroad schedule and prices' 5 at 9.4, 0%; 'adirondack railroad tickets price' 3 at 11.3; 'adirondack railroad utica ny' 3 at 28.3; 'thendara station' 3 at 25.7; 'tupper lake train ride' 3 at 21.7; 'tupper lake explorer train' 1 at 21 (1 click); 'old forge train ride' 2 at 30.5. Polar Express searches reached this page only at 15 to 82 ('polar express utica' 4 at 39.5). The Polar Express ride page owns them (28 days): 'polar express utica ny' 635 at 6.6, 1.1% (line 5%), 'utica polar express' 173 at 7.7, 0.6%, 'polar express utica' 155 at 7.1, 0.6%, 'polar express train ride utica' 30 at 7.7, 0%. Last 28 days: this page 1 click from 163 impressions (position 20.3); the Polar Express ride page 27 from 2,285 (6.7); Tupper Lake's Christmas train page 4 from 119; Thendara Santa Train 1 from 94; the Old Forge Christmas train 1 from 79. Old title 'Adirondack Railroad {year}: Polar Express, Trips and Tickets'. Recheck 'adirondack railroad' and the tickets and schedule searches 28 days after this ships." },
   "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
     rides: ["oh-sugarcreek"],
     // Dec 9 2026 (batch 6, museum agent F, to the Colebrookdale standard). Search Console, 90 days: this page owns the
@@ -159,17 +179,54 @@ export const MUSEUM_XMAS = {
     hook: "Blue Ridge exists because of this railroad. The Marietta and North Georgia reached the mountains in the summer of 1886, the town was incorporated at the end of its track the next year, and because judges and lawyers found it so hard to get from the train station to the old courthouse in Morganton, Fannin County voted to move its county seat here, approved in 1895. East of town the line bent into a horseshoe curve so sharp that crews called it the Hook, and swore a conductor whose cigar went out could lean from the caboose and get a light from the engineer. Passenger trains ended in 1951 and freight in 1987, people in Blue Ridge began bringing the line back in 1990, and today your family boards at the 1905 depot on Depot Street.",
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'blue ridge scenic railway tickets' (80 impressions, position 13.2, 0% against a 1.5% line), 'blue ridge scenic railway tickets price' (25, 10.4, 0% against 1.5 to 3%): under their lines. On the line: 'blue ridge scenic railway tickets 2026 price' (25, 8.0, 4% against 3%). Past position 15 (no line): 'blue ridge scenic railway' (24, 31.8, 0%), 'blue ridge train' (20, 26.5, 0%), 'blue ridge train tickets' (20, 25.8, 0%). Smaller: 'blue ridge scenic railway tickets 2026' (17, 14.8), 'toccoa river train ride' (16, 21.6), 'blue ridge railway tickets' (14, 20.1), 'blue ridge ga train ride' (12, 31.7), 'is the blue ridge train running today' (6, 5.5). Ride page /christmas-train-rides/georgia/holiday-express-blue-ridge: 'blue ridge christmas train' (11, 8.3). Last 28 days: museum 7 clicks from 702 impressions (position 14.3); ride page 7 from 449 (13.4). Old title 'Blue Ridge Scenic Railway Tickets {year}: Holiday Express'. Recheck 'blue ridge scenic railway tickets' and the price searches 28 days after this ships." },
   "/museums/buckingham-branch-railroad-dillwyn-virginia": {
-    rides: ["va-staunton"],
-    titles: ["Buckingham Branch Railroad {year}: Santa Express", "Virginia Scenic Railway Santa Express {year}"],
-    h1: "Buckingham Branch Railroad: The Santa Express ({year})",
-    lead: "The Virginia Scenic Railway's Santa Express on the Buckingham Branch: a holiday train from Staunton with hot chocolate, a cookie, music and Santa.",
-    why: "'buckingham branch railroad excursions' (16) and the railroad's name." },
+    rides: ["va-staunton", "va-louisa"],
+    // Dec 9 2026 (batch 8, museum agent C, to the Colebrookdale standard). Search Console, 90 days: this page owns the
+    // railroad's own name. The Virginia Scenic Railway and Staunton searches belong to /museums/virginia-scenic-railway-
+    // staunton and the ride pages, so neither the title, the H1 nor the description names the Santa Express, Staunton's
+    // Christmas train or the Virginia Scenic Railway; the opener links each Santa Express to its ride page instead.
+    titles: ["Buckingham Branch Railroad Excursions {year}: Christmas Trains", "Buckingham Branch Railroad {year}: Excursions and Tickets"],
+    h1: "Buckingham Branch Railroad Excursions and Schedule: Christmas, Scenic and Dining Trains ({year})",
+    desc: "Buckingham Branch Railroad excursions for {year}: every Christmas, scenic and dining train it runs, with dates, seats left and live prices, and its history.",
+    lead: "The Santa Express, the railroad's own Christmas train: about an hour with cookies, hot chocolate, holiday music and a personal visit from Santa.",
+    names: { "va-staunton": "the Santa Express", "va-louisa": "the Santa Express" },
+    // facts: buckinghambranch.com History (Bob Bryant joined the C&O the day after graduating from high school in the
+    // early 1950s; retired after more than 30 years and came home from Baltimore to Buckingham County with Annie; the BB
+    // created in 1988, the 17-mile Bremo to Dillwyn branch bought from CSXT, first train March 6, 1989, one locomotive and
+    // two employees; the 199-mile Richmond & Alleghany Division leased from CSXT in 2004, hosting Amtrak's Cardinal for
+    // 125 miles; dispatching from 2007; Virginia Southern 2009; Norfolk Division 2018; 275 miles, 14 locomotives today),
+    // its Buckingham Division page (a rented locomotive; the office beside the restored Dillwyn Station), the Virginia
+    // Scenic Railway's press room (began operations in 2022, owned and operated by the Buckingham Branch) and the Surface
+    // Transportation Board's notice in the Federal Register, 69 FR 35704, June 25, 2004 (the lease application filed May
+    // 26, 2004 for an approximately 199.7-mile CSXT line between Clifton Forge and AM Junction near Richmond, called the
+    // C&O Line). Read December 9, 2026.
+    histLine: "A retired C&O railroader, 17 miles of branch line and a first train pulled by a rented locomotive",
+    hook: "Bob Bryant went to work for the Chesapeake & Ohio the day after he finished high school in the early 1950s. More than 30 years later he and his wife, Annie, came home to Buckingham County, and in 1988 they bought 17 miles of branch line between Bremo and Dillwyn from CSX. Their first train ran on March 6, 1989, with a rented locomotive and two employees. In 2004 the family railroad leased 199 miles of the old C&O line between Richmond and Clifton Forge, which also carries Amtrak's Cardinal, and in 2022 it began running passenger trains of its own, the Virginia Scenic Railway, from Staunton and Louisa.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'buckingham branch railroad excursions' (27 impressions, position 8.4, 0% against a 3% line): under its line, so the title and H1 lead with it. 'buckingham branch railroad' (24, 12.5, 4.2% against 1.5%): on its line. Smaller: 'buckingham branch dilywn va' (13, 10.5, 0%), 'buckingham train station' (9, 6.7, 11%), 'buckingham branch' (5, 9.4), 'buckingham railroad' (5, 7.6), 'buckingham train' (4, 8.8). Last 28 days: 'buckingham branch railroad excursions' (17, 8.1, 0%); the page 4 clicks from 225 impressions (8.9). The ride pages /christmas-train-rides/virginia/santa-express-staunton and santa-express-louisa had no Search Console rows in 90 days; the Staunton and Santa Express searches ('staunton christmas train' 42 at 10.0, 'santa train staunton va' 22 at 12.8) land on /museums/virginia-scenic-railway-staunton. Old title 'Buckingham Branch Railroad {year}: Santa Express'. Recheck 'buckingham branch railroad excursions' 28 days after this ships." },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     rides: ["nj-cape-may-county"],
-    titles: ["Cape May Seashore Lines {year}: Santa Express Schedule", "Cape May Christmas Train {year}: Seashore Lines Santa Express", "Seashore Lines Santa Express {year}"],
-    h1: "Cape May Seashore Lines: Santa Express Schedule from Richland and Tuckahoe ({year})",
+    // Dec 9 2026 (batch 8, museum agent D, to the Colebrookdale standard). Search Console, 90 days: the page's own search,
+    // 'cape may seashore lines', shows 60 times at position 8.4 with no click (line 3%), the one query over 20 impressions
+    // and under its line. The old title led with "Santa Express Schedule", the train's own name, which the ride page
+    // owns ('seashore lines santa express' at 5.2 with 19% CTR there). So the title answers the railroad's name with
+    // Tickets, as Colebrookdale does, and names no train. Old title "Cape May Seashore Lines {year}: Santa Express
+    // Schedule", old H1 "Cape May Seashore Lines: Santa Express Schedule from Richland and Tuckahoe ({year})".
+    titles: ["Cape May Seashore Lines Tickets {year}: Christmas Trains", "Seashore Lines Railroad Tickets {year}: Christmas Trains", "Cape May Seashore Lines Tickets {year}"],
+    h1: "Cape May Seashore Lines Tickets and Schedule: Christmas and Event Trains on the Old Reading Line ({year})",
+    desc: "Cape May Seashore Lines tickets for {year}: every Christmas and event train with its dates, classes and live prices, from Richland and Tuckahoe stations.",
+    names: { "nj-cape-may-county": "the Seashore Lines Santa Express" },
     lead: "The Seashore Lines Santa Express, the Cape May County Christmas train: 85 minutes from Richland or Tuckahoe, with Santa visiting each child at their seat.",
-    why: "Dec 8 2026, Search Console 90 days: 'cape may seashore lines' (60) leads, then 'cape may christmas train' (7), 'seashore lines railroad' (6), 'cape may seashore lines railroad' (5), 'seashore line' (5), 'cape may santa train' (3), 'cape may train ride' (3), 'cape may seashore lines schedule' (2), 'seashore lines santa express' (2), 'tuckahoe nj train station'. Title keeps the railroad's name and Schedule; the H1 names both boarding stations; the post opens with a station chooser and answers 'train to cape may' in the FAQ." },
+    // facts: seashorelines.org/Passenger/stations (the Woodbine Diamond War: the West Jersey and Seashore posted a night
+    // watchman at sunset on May 16, 1894; before dawn on May 17 an Atlantic City Railroad train left Tuckahoe with the
+    // assembled diamond and 75 track laborers, forced the watchman into a boxcar and locked it; the WJ&S sent a train
+    // with 200 track workers from Belleplain and parked its locomotive on the crossing; ballast, dirt, track tools and
+    // spikes thrown until the police and sheriff broke it up; a trial the next morning let the diamond go ahead; steel
+    // bridge 1898. The Reading's "steel speedway" between Camden and Cape May City; Conrail commuter service suspended
+    // October 2, 1981, freight September 10, 1983; Cape May Seashore Lines began passenger excursion and freight service
+    // May 1, 1996. Tuckahoe's 1897 station; Richland's first passenger stop in 70 years on October 8, 2005).
+    // FareHarbor items 171112, 171108, 564844, 564841 (the 85-minute trip, about 35 minutes each way). Read December 9, 2026.
+    histLine: "The 1894 Woodbine Diamond War, and the steel speedway to the shore brought back in 1996",
+    hook: "Before dawn on May 17, 1894, a Reading train left Tuckahoe with a ready-built rail crossing and 75 track men, locked the rival West Jersey line's night watchman in a boxcar at Woodbine and started laying it across his company's track. The West Jersey answered with 200 men from Belleplain and a locomotive parked on the spot, the two gangs threw ballast, spikes and tools until the sheriff broke it up, and a court let the crossing go ahead. That line became the Reading's steel speedway to the shore. Its last passenger train ran in 1981 and its last freight in 1983, and since May 1, 1996 the Seashore Lines has run both again, boarding families today at Tuckahoe's 1897 station and at Richland Village.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'cape may seashore lines' (60 impressions, position 8.4, 0% against a 3% line): under its line, the only query over 20. Smaller: 'cape may christmas train' (7, 9.7), 'seashore lines railroad' (6, 6.0), 'cape may seashore lines railroad' (5, 14.4), 'seashore line' (5, 18.2), 'cape may santa train' (3, 21.0), 'cape may train ride' (3, 20.3), 'cape may seashore lines schedule' (2, 7.0), 'seashore lines santa express' (2, 15.5). Ride page /christmas-train-rides/new-jersey/seashore-lines-santa-express-richland-and-tuckahoe: 'tuckahoe christmas train' (28, 4.0, 7.1%), 'seashore lines santa express' (26, 5.2, 19.2%), 'tuckahoe train christmas' (20, 3.9, 5.0%), 'cape may santa train' (19, 6.8, 0%), 'richland christmas train' (18, 5.1, 0%). Last 28 days: museum 4 clicks from 216 impressions (position 12.6); ride page 35 from 1,053 (5.9). Old title 'Cape May Seashore Lines {year}: Santa Express Schedule'. Recheck 'cape may seashore lines' 28 days after this ships." },
   "/museums/colebrookdale-railroad-boyertown-pennsylvania": {
     rides: ["pa-colebrookdale", "pa-colebrookdale-night"],
     // Dec 8 2026 (Matt: "optimize h1, seo title, and description ... as much christmas train bookings as possible ...
@@ -266,10 +323,28 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (28 days: 15 clicks, 1,799 impressions, position 8.4, 0.83% CTR). Museum page queries with 20+ impressions, all under their CTR line: 'coopersville train' (400, position 8.2, 0.75% vs 3%), 'coopersville train ride' (258, 6.8, 0% vs 5%), 'coopersville train schedule and prices' (102, 6.0, 0% vs 5%), 'coopersville christmas train' (79, 9.5, 0%; a ride page search), 'marne train' (51, 6.9, 0%), 'coopersville & marne railway tickets' (49, 7.0, 4.1% vs 5%), 'coopersville & marne railway' (43, 8.4, 0%), '311 danforth street, coopersville' (29, 7.5, 0%), 'mitrain mi' (29, 7.1, 0%), 'christmas train coopersville' (26, 10.1, 0%), 'coopersville and marne railway' (25, 14.5, 0%), 'coopersville marne train' (25, 7.6, 0%), 'marne christmas train' (24, 8.9, 0%), 'train in coopersville' (21, 7.4, 4.8%), 'coopersville train ride schedule' (20, 7.1, 0%), 'santa train coopersville' (20, 11.2, 0%). The ride page and the event page own the Santa searches. Recheck 'coopersville train ride' and 'coopersville train schedule and prices' 28 days after this ships." },
   "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado": {
     rides: ["co-antonito"],
-    titles: ["Cumbres & Toltec Santa Train {year}: Antonito Holiday Express", "Cumbres & Toltec Holiday Express {year}"],
-    h1: "Cumbres & Toltec Scenic Railroad: Santa's Holiday Express ({year})",
+    // Dec 9 2026 (batch 8, museum agent J, to the Colebrookdale standard). The old title ("Cumbres & Toltec Santa Train
+    // {year}: Antonito Holiday Express") was the ride page's own title turned around ("Antonito Santa Train 2026: Cumbres
+    // & Toltec Holiday Express"), so the two pages competed for the same search. The museum page now owns the railroad's
+    // name with Tickets and Schedule, as the model page does, and names no train; the ride page keeps the Santa searches.
+    titles: ["Cumbres & Toltec Tickets {year}: Christmas and Steam Trains", "Cumbres & Toltec Scenic Railroad Tickets {year}"],
+    h1: "Cumbres & Toltec Scenic Railroad Tickets and Schedule from Antonito: Christmas and Steam Trains ({year})",
+    desc: "Cumbres & Toltec Scenic Railroad tickets for {year}: every Christmas and steam train from the Antonito depot, with dates, classes, live prices and history.",
     lead: "Santa's Holiday Express: a round trip from Antonito to Lava and back with Santa on board, hot chocolate, cookies and candy canes.",
-    why: "No Search Console data yet for this page; the title names the railroad and its Santa train." },
+    // facts: cumbrestoltec.com Cumbres & Toltec History (built 1880 as part of the Rio Grande's narrow gauge San Juan
+    // Extension to the San Juan silver mines; the 1893 repeal of the Sherman Act kept it from being widened; in 1969 the
+    // ICC let the Rio Grande abandon its remaining narrow gauge main line, "ending the last use of steam locomotives in
+    // general freight service in the United States"; most of the track was dismantled soon after; in 1970 Colorado and
+    // New Mexico jointly bought Antonito to Chama, nine steam locomotives, over 130 freight and work cars and the Chama
+    // yard for $547,120; tourists from the next year) and About page (64 miles, 11 state line crossings, National
+    // Historic Landmark 2012, owned by both states). National Register of Historic Places nomination, "Cumbres and
+    // Toltec Scenic Railroad" (Form 10-300, nominated April 28, 1972, entered February 16, 1973; NPGallery): the line was
+    // "laid out and constructed by men using black powder, mules and dump carts", and "the physical appearance of the
+    // railroad is much the same today as it was in 1880, when the line was built, except for the size of the locomotives
+    // and the weight of the rail". All read December 9, 2026.
+    histLine: "The narrow gauge line two states bought in 1970, when the last steam freight service in the U.S. ended",
+    hook: "In 1969 the Interstate Commerce Commission let the Rio Grande abandon its last narrow gauge main line, and with it ended the last steam locomotives in general freight service in the United States. Most of that track was torn up, but Colorado and New Mexico bought the most scenic 64 miles together in 1970, from Antonito over Cumbres Pass to Chama, with nine steam engines and more than 130 cars, for $547,120. The line had been built in 1880 by men with black powder, mules and dump carts to reach the silver mines of the San Juans, and when it was nominated to the National Register in 1972 it looked much the same as it had in 1880, apart from bigger locomotives and heavier rail. The two states still own it, and today your family boards at the Antonito depot on the Colorado end.",
+    why: "Dec 9 2026, Search Console 90 days: the museum page 107 impressions at an average position of 15.0, 1 click (0.93%); 28 days 31 impressions at 7.8, 1 click. No query has 20 impressions, so none could be measured against the CTR line (playbook 3a). Its own queries are the railroad's name and its calendar and tickets: 'cumbres and toltec calendar' 5 at 38.2, 'cumbres toltec' 5 at 38.6, 'cumbres & toltec scenic railroad tickets' 1 at 3, 'cumbres and toltec dinner train' 1 at 1, 'antonito train' 1 at 9, 'toltec colorado' 2 at 5. The same brand searches show more often on the Chama, New Mexico museum page ('cumbres toltec' 37 at 32.1, 'cumbres and toltec' 35 at 43.9, 'cumbres toltec railroad' 32 at 38.8, 'cumbres & toltec' 30 at 45.7). The Antonito Santa train ride page had no impressions in 90 days. Recheck 'cumbres and toltec calendar' and the tickets search 28 days after this ships." },
   "/museums/danbury-railway-museum-connecticut": {
     rides: ["ct-danbury"],
     // Dec 9 2026 (batch 7, museum agent A, to the Colebrookdale standard). Search Console, 28 days to Dec 8: the page's
@@ -327,10 +402,32 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days: museum page 2 clicks from 1,388 impressions at position 26.4; no query had 20 impressions (all under the CTR table's floor), so nothing to measure against its line. Listed: 'east broad top railroad schedule' (1, 54), 'east broad top railroad christmas' (1, 49), 'east broad top railroad and coal company upcoming events' (1, 20), 'east broad top 10' (3, 92). Ride page (Christmas in Coal Country) 158 impressions at 7.4, no clicks. Last 28 days: museum 1 click from 672 impressions (34.7); ride page 0 from 144 (7.1). Recheck the railroad's name and 'east broad top railroad tickets' 28 days after this ships." },
   "/museums/everett-railroad-hollidaysburg-pennsylvania": {
     rides: ["pa-hollidaysburg"],
-    titles: ["Everett Railroad {year}: Santa Express from Hollidaysburg", "Everett Railroad Santa Express {year}"],
-    h1: "Everett Railroad: Santa Express ({year})",
+    names: { "pa-hollidaysburg": "the Santa Express" },
+    // Dec 9 2026 (batch 8, museum agent E; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
+    // Console, 90 days: the museum page's one search with 20 or more impressions is the railroad's name, 'everett
+    // railroad' (21 at 7.9, no click, under its 3% line); then the town's train ride searches ('hollidaysburg train' 9
+    // at 8.9, 'hollidaysburg train ride' 7 at 8.1, 'train rides altoona pa' 7 at 8.0, 'everett train ride' 6 at 8.8,
+    // 'hollidaysburg train ride schedule' 5 at 10, 'the everett railroad company tickets' 5 at 9.6). Every Santa Express
+    // search goes to the ride page ('everett railroad santa express' 94 at 8.1). The old title and H1 named the Santa
+    // Express, the ride page's train, so they now lead with the railroad's name and Tickets, then Hollidaysburg Train
+    // Rides; the H1 and description cover every kind of train and no train's name.
+    titles: ["Everett Railroad Tickets {year}: Hollidaysburg Train Rides", "Hollidaysburg Train Rides {year}: Everett Railroad Tickets"],
+    h1: "Everett Railroad Tickets and Schedule: Christmas, Steam and Fall Foliage Train Rides from Hollidaysburg ({year})",
+    desc: "Everett Railroad tickets for {year}: every Christmas, steam, summer and fall foliage train from Hollidaysburg near Altoona, with dates, cars and live prices.",
     lead: "The Everett Railroad's Santa Express: a one-hour steam train round trip from Hollidaysburg, near Altoona, with Santa, cocoa and cookies.",
-    why: "No Search Console data yet for this page; the title names the railroad, the ride and the town." },
+    // facts: everettrailroad.com History and Equipment pages (read December 9, 2026): the Huntingdon & Broad Top
+    // Mountain Railroad abandoned operations in March 1954 after 102 years, and No. 38, its last operable engine, was used
+    // by the scrap contractor to dismantle the line; in April 1954 the new Everett Railroad Company bought four miles in
+    // and around the borough of Everett, and its archives show it meant to buy No. 38 but chose a diesel; dormant since
+    // 1982; in 1983 Alan Maples, 21, of Bethesda, Maryland, bought it with the money his parents had saved for his college
+    // education; freight again from August 1984; 23 miles today; No. 38 bought at the Knox & Kane auction in fall 2008;
+    // No. 11 (Alco, 1920, one of 54 engines built for Cuba's sugar cane fields and left unsold) back in service in fall
+    // 2015. ExplorePAHistory.com, Corning and Blossburg Railroad [Bituminous Coal] marker: the Huntingdon and Broad Top
+    // was completed through the western Broad Top coal field in 1856, connecting with the Pennsylvania Railroad at
+    // Huntingdon.
+    histLine: "The short line a 21-year-old bought with his college fund in 1983, and the 1920 steam engine built for Cuba that pulls it",
+    hook: "In March 1954 the Huntingdon & Broad Top Mountain Railroad, which had hauled Broad Top coal for 102 years, shut down, and its last working steam engine, No. 38, was put to work helping the scrap crew pull up the line. That April a brand new company bought four miles of it around the borough of Everett and kept serving the town; its papers show it nearly bought No. 38 too. By 1982 the little Everett Railroad had gone dormant. In 1983 Alan Maples, a 21-year-old from Bethesda, Maryland, who had grown up building model railroads, bought it with the money his parents had saved for his college education, and he grew it into 23 miles of working freight line around Hollidaysburg. In 2008 he bought No. 38 at auction, and since 2015 your family has been able to ride from Hollidaysburg behind No. 11, a 1920 steam engine built for Cuba's sugar cane fields and sold instead to a Rhode Island short line.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'everett railroad' (21 impressions, position 7.9, 0% against a 3% line), under its line. Smaller, no clicks: 'hollidaysburg train' (9, 8.9), 'hollidaysburg train ride' (7, 8.1), 'train rides altoona pa' (7, 8.0), 'everett train ride' (6, 8.8), '244 pullman drive hollidaysburg pa' (6, 10.5, plus 4 more for the full address), 'hollidaysburg train ride schedule' (5, 10), 'the everett railroad company tickets' (5, 9.6). Page total 0 clicks from 484 impressions (8.1). Ride page /christmas-train-rides/pennsylvania/santa-express-hollidaysburg: 'everett railroad santa express' (94, 8.1, 0%, under its 3% line), 'santa express everett railroad' (23, 8.2, 0%), 'santa train rides near me' (20, 5.8, 0%), 'hollidaysburg christmas train' (18, 4.3, 0%), 'santa express hollidaysburg pa' (13, 4.5, 0%), 'hollidaysburg santa train' (12, 5.7, 0%), all in the last 7 days. Last 28 days: museum 0 clicks from 180 impressions (8.4); ride page 7 from 713 (7.0). Old title 'Everett Railroad {year}: Santa Express from Hollidaysburg'. Recheck 'everett railroad' and the Hollidaysburg train ride searches 28 days after this ships." },
   "/museums/florida-railroad-museum-parrish": {
     rides: ["fl-parrish"],
     names: { "fl-parrish": "the North Pole Express" },
@@ -359,10 +456,32 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): no query reached 20 impressions, so none could be measured against its line. Listed: 'frrm' (12 impressions, position 7.1, 0%), 'florida railroad museum upcoming events' (9, 13.3, 0%), 'parrish train ride' (6, 9.7), 'parrish train ride prices' (6, 8.5), 'parrish fl train ride' (6, 10.7), 'parrish railroad museum' (5, 9.6), 'parrish train' (5, 22.6), 'polar express train ride sarasota' (6, 8.2), 'florida railroad museum tickets' (3, 15.7), 'florida railroad museum' (3, 1.0, 1 click). Page totals: 90 days 3 clicks from 453 impressions (0.7%, position 11.2); 28 days 2 from 229 (13.9). Ride page /christmas-train-rides/florida/north-pole-express-parrish, 90 days (all within 28): 34 clicks from 2,039 (1.7%, 8.1); 'north pole express parrish fl' 196 at 9.7, 0% (line 3%); 'polar express parrish fl' 87 at 9.1, 0%; 'polar express parrish' 54 at 9.4, 0%; 'parrish christmas train' 35 at 9.3, 0%; 'polar express train ride parrish, fl' 31 at 8.9, 0%; 'parrish polar express' 30 at 7.5, 0% (line 5%); 'polar express sarasota' 29 at 8.0, 6.9% (over); 'parrish north pole express' 26 at 7.7, 7.7% (over). Old title 'Florida Railroad Museum {year}: North Pole Express, Parrish' named the ride page's train. Recheck 'frrm', the museum's name with tickets and events, and 'parrish train ride' 28 days after this ships." },
   "/museums/grand-canyon-railway-williams-arizona": {
     rides: ["az-williams"],
-    titles: ["Grand Canyon Railway Polar Express {year}: Williams, AZ", "Grand Canyon Railway Polar Express {year}"],
-    h1: "Grand Canyon Railway: The Polar Express in Williams ({year})",
-    lead: "Arizona's only licensed Polar Express: an hour-long night train from the Williams depot to the North Pole and back, with cocoa and the story.",
-    why: "'grand canyon railway' and 'grand canyon railroad tickets' lead." },
+    names: { "az-williams": "the Polar Express" },
+    // Dec 9 2026 (batch 8, museum agent H, to the Colebrookdale standard). Search Console, 90 days: this page owns the
+    // railway's own name ('grand canyon railway' 40 impressions at 47.9, 'grand canyon railroad' 33 at 52.3, then
+    // 'williams train to grand canyon', 'grand canyon railroad tickets', 'grand canyon train schedule', 'timetable',
+    // 'train ride cost' and 'tickets prices for seniors' with a few each), all without a click. The ride page owns every
+    // Polar Express search (2,073 impressions in 28 days against this page's 146). The old title and H1 named the ride
+    // page's train ("Grand Canyon Railway Polar Express {year}: Williams, AZ"); the new ones lead with the railway's name
+    // and Tickets, promise the schedule and fares the searches ask for, and name no train.
+    titles: ["Grand Canyon Railway Tickets {year}: Schedule and Fares", "Grand Canyon Railway Tickets {year}: Train Schedule"],
+    h1: "Grand Canyon Railway Tickets and Schedule: Day Trains to the South Rim, Christmas Trains and Steam Days ({year})",
+    desc: "Grand Canyon Railway tickets for {year}: the daily train from Williams to the South Rim and every Christmas train, with schedules, cars, dates and live prices.",
+    lead: "Arizona's only licensed Polar Express: a night train of a little over an hour from the Williams depot to the North Pole and back, with hot chocolate, a cookie and the story.",
+    // facts: thetrain.com History (Buckey O'Neill, sheriff of Yavapai County and mayor of Prescott; ore from the Anita
+    // mines, 45 miles north of Williams; he sent the Santa Fe ore samples of gold "saying he had mined the samples from
+    // the Grand Canyon" and in the same letter spoke to the scenery; the Santa Fe and Grand Canyon Railroad Company
+    // incorporated 1897; O'Neill died in 1898 with Roosevelt's Rough Riders; the Atchison, Topeka & Santa Fe completed
+    // the line in 1901, the first train September 17, 1901; $3.95 against the $15 eight-hour stagecoach from Flagstaff;
+    // three passengers on the last regular train, July 1968; a company that had failed to restore the line was tearing it
+    // up for salvage; reopened by Max and Thelma Biegert September 17, 1989, 88 years to the day). National Park Service,
+    // Grand Canyon National Park, "Rails and Roads": Grandview was the most popular destination until 1901, and when the
+    // Santa Fe refused to extend its line there, that area lost favor to Grand Canyon Village and the El Tovar and Bright
+    // Angel hotels; the railroad hauled uranium from the Orphan Mine in the fifties. The Polar Express: thetrain.com Polar
+    // Express 2026 page and FareHarbor item 728844 (Polar Express 2026), read December 9, 2026.
+    histLine: "The gold samples that sold a railroad, and the 1901 line that still runs to the South Rim",
+    hook: "In the 1890s Buckey O'Neill, sheriff of Yavapai County and mayor of Prescott, wanted a railroad north from Williams to the Anita mines, and to win over the Santa Fe he mailed it samples of gold he said came from the Grand Canyon, praising the scenery in the same letter. He was killed with Roosevelt's Rough Riders in 1898 and never saw the line, and when the mines did not pay, the Santa Fe ran the track on to the South Rim. The first train arrived on September 17, 1901, and the National Park Service says the rim's most popular spot until then, Grandview, lost its visitors to the village that grew up around the tracks. The last scheduled train, in 1968, carried three passengers; salvage crews were already tearing up the rails when Max and Thelma Biegert stopped them and brought the trains back in 1989, 88 years to the day after the first.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'grand canyon railway' 40 impressions at 47.9, 0%, and 'grand canyon railroad' 33 at 52.3, 0%, the only queries with 20 or more, both past position 15 where the table sets no line (a ranking problem, not a title one); then 'williams train to grand canyon' 7 at 64.9, 'grand canyon railroad tickets' 6 at 13.8, 'train grand canyon' 5 at 15.8, 'grand canyon railway tickets' 4 at 37.8, 'grand canyon railway tickets prices for seniors' 3 at 7.0, 'grand canyon train schedule' 2 at 8.5, 'grand canyon railway timetable' 1 at 23, no clicks. Page totals: 28 days 1 click from 146 impressions (position 20.8). The ride page /christmas-train-rides/arizona/polar-express-train-ride-williams owns the Polar Express searches: 28 days 18 clicks from 2,073 (0.9%, 9.8); 90 days 'polar express arizona 2026' 88 at 9.0, 0% (line 3%), 'polar express tickets' 65 at 7.2, 1.5% (line 5%), 'expreso polar arizona tickets 2026' 51 at 6.5, 0%, 'polar express train' 47 at 6.6, 0%, 'williams polar express train' 46 at 10.9, 0%, 'polar express phoenix' 40 at 9.8, 2.5%, 'williams polar express' 36 at 8.4, 0%, 'polar express williams az tickets' 31 at 11.4, 0%, all under their lines. Old title 'Grand Canyon Railway Polar Express {year}: Williams, AZ' and H1 'Grand Canyon Railway: The Polar Express in Williams ({year})' named the ride page's train. Recheck 'grand canyon railway' and 'grand canyon railroad tickets' 28 days after this ships." },
   "/museums/granite-state-railway-lincoln-new-hampshire": {
     rides: ["nh-lincoln-day", "nh-lincoln-evening"],
     // Dec 9 2026 (batch 6, museum agent D, to the Colebrookdale standard). Search Console, 90 days to Dec 8: people
@@ -472,16 +591,63 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table in brackets): 'north judson train ride' 96 impressions, position 6.4, 0% [5%]; 'hoosier valley railroad museum' 71, 7.8, 0% [3%]; 'north judson train rides' 31, 6.6, 0% [5%]; 'north judson train' 28, 9.0, 0% [3%]. Every one is under its line. Smaller: 'north judson santa train' 17 at 8.7, 'north judson train ride pumpkin patch' 14 at 9.1, 'pumpkin train ride indiana' 14 at 11.1, 'north judson train museum' 12 at 9.3, 'hoosier valley railroad museum tickets' 10 at 12.0, 'north judson christmas train ride' 9 at 9.1. Page totals: 90 days 3 clicks from 860 impressions (0.35%, position 8.2); 28 days 2 from 235 (position 8.8). Ride page /christmas-train-rides/indiana/santa-trains-north-judson (28 and 90 days the same, new page): 3 clicks from 213 (1.4%, position 6.8); 'north judson christmas train' 16 at 8.1 (1 click), 'north judson santa train' 10 at 6.8 (1 click), 'santa train north judson' 9 at 7.9, 'santa train north judson indiana' 9 at 6.8, 'north judson holiday train' 8 at 9.1. Old title 'North Judson Train Rides {year}: Hoosier Valley Santa Train' (Dec 8). Recheck the train ride lines and the museum's name 28 days after this ships." },
   "/museums/kentucky-railway-museum-new-haven": {
     rides: ["ky-new-haven-brunch-with-santa", "ky-new-haven-day", "ky-new-haven-evening"],
-    titles: ["Kentucky Railway Museum Tickets {year}: Santa Trains", "Kentucky Railway Museum {year}: Brunch with Santa"],
-    h1: "Kentucky Railway Museum: Christmas Trains in New Haven ({year})",
-    lead: "Christmas at the Kentucky Railway Museum in New Haven: Brunch with Santa, a short train to Gethsemane for brunch with Santa, plus its Santa trains.",
-    why: "'kentucky railway museum tickets' and 'new haven train ride' lead." },
+    names: { "ky-new-haven-day": "the Santa Claus Express", "ky-new-haven-evening": "the North Pole Express" },
+    // Dec 9 2026 (batch 8, museum agent I, to the Colebrookdale standard). Search Console, 90 days: the page's own
+    // searches are the museum's name with tickets ('kentucky railway museum tickets' 17 impressions at 11.2, no click)
+    // and the town's train ride ('new haven train ride' 8 at 8.6, 'new haven train museum' 5 at 9.8); no query reached
+    // 20 impressions, so no CTR line applies. The Christmas searches belong to the ride pages: 'new haven christmas
+    // train', 'new haven santa train', 'north pole express new haven ky' and the 'polar express new haven' family land on
+    // /christmas-train-rides/kentucky/north-pole-express-new-haven at 4.5 to 9.7. So the title answers the tickets search
+    // and names no train; "Santa Trains" came out of it because the ride pages' titles say "New Haven Santa Train". Old
+    // title "Kentucky Railway Museum Tickets {year}: Santa Trains", old H1 "Kentucky Railway Museum: Christmas Trains in
+    // New Haven ({year})".
+    titles: ["Kentucky Railway Museum Tickets {year}: Christmas Trains", "Kentucky Railway Museum {year}: Tickets and Schedule"],
+    h1: "Kentucky Railway Museum Tickets and Schedule: Christmas, Boston and Gethsemane Trains and Cab Rides ({year})",
+    desc: "Kentucky Railway Museum tickets for {year} in New Haven: every Christmas train, Boston and Gethsemane ride and cab ride, with dates, live prices and history.",
+    lead: "Brunch with Santa: a 30-minute train from New Haven to Gethsemane, brunch and a visit with Santa at The Legacy at Log Still, then the train back.",
+    // facts: National Register of Historic Places nomination, "L & N Steam Locomotive #152" (prepared by David F.
+    // Tagliarino for the Kentucky Railway Museum and the Louisville Chapter, NRHS; state certification October 26,
+    // 1974): built by Rogers Locomotive Works at Paterson, New Jersey, in 1905 for $13,406; furnished the motive power for
+    // Theodore Roosevelt's 1912 campaign train between Louisville and Cincinnati; withdrawn February 17, 1953, the last
+    // "K" class Pacific; John E. Tilford, L&N president 1950 to 1959, who decided to dieselize, sent the Master Mechanic a
+    // personal order not to scrap it. kyrail.org History (NRHS chapter 1948; chartered 1954 with No. 152 donated; River
+    // Road subject to flooding; the Ormsby Village lease not renewed past 1993; 17 miles of the Lebanon Branch bought from
+    // CSX at about $30,000 a mile; New Haven opened July 4, 1990) and FAQ ("In 1855 the first rails were laid on the
+    // Lebanon Branch", "the most historic and oldest portion of the entire Louisville & Nashville Railroad").
+    // Kentucky Historical Society, ExploreKYHistory "Battle at Lebanon" (marker 600, Tim Talbott): Lebanon sat on an L&N
+    // spur line, a ready target for Confederate cavalry; on July 5, 1863 Union troops held Lebanon's L&N depot for about
+    // five hours until John Hunt Morgan's men set fire to it. All read December 9, 2026.
+    histLine: "L&N 152, the engine that pulled Theodore Roosevelt's 1912 campaign train, and the 1855 Lebanon Branch the museum owns",
+    hook: "In 1912 an L&N passenger engine built in 1905, No. 152, pulled Theodore Roosevelt's campaign train between Louisville and Cincinnati. When the railroad gave up steam, its president, John E. Tilford, sent a personal order that this one engine was not to be scrapped, and it became the engine that started the Kentucky Railway Museum, chartered in 1954. After a flood-prone first home on River Road and a lease near Ormsby Village that would not be renewed, the museum bought 17 miles of the L&N's Lebanon Branch in 1990: track first laid in 1855, which the museum calls the oldest part of the whole L&N. The branch was a Civil War target too, and in July 1863 John Hunt Morgan's raiders burned the L&N depot at Lebanon to force out the Union soldiers holding it. Today the museum's trains leave a brick depot in New Haven for the Rolling Fork River valley.",
+    why: "Dec 9 2026, Search Console 90 days: museum page 'kentucky railway museum tickets' 17 impressions at 11.2 (0 clicks), 'new haven train ride' 8 at 8.6, 'new haven train museum' 5 at 9.8, 'kentucky railway museum' 4 at 19, 'kentucky train museum' 3 at 22.7, 'new haven ky train ride' 3 at 6; none reached 20, so no CTR line applies. Ride pages, 90 days: North Pole Express 'polar express new haven ky' 18 at 4.7 (1 click), 'new haven christmas train' 17 at 9.7, 'new haven santa train' 16 at 7.9, 'new haven polar express' 14 at 5.4, 'north pole express new haven ky' 9 at 4.6; Santa Claus Express 'santa train new haven ky' 5 at 7.2. Page totals, 28 days: museum 1 click from 132 impressions (9.2); North Pole Express 7 from 460 (10.1); Santa Claus Express 2 from 138 (10.2); Brunch with Santa 4 from 68 (7.0). Recheck 'kentucky railway museum tickets' 28 days after this ships." },
   "/museums/leadville-colorado-and-southern-railroad": {
     rides: ["co-leadville"],
-    titles: ["Leadville Train Tickets {year}: Holiday Express", "Leadville Railroad Holiday Express {year}"],
-    h1: "Leadville, Colorado & Southern Railroad: Holiday Express ({year})",
-    lead: "The Holiday Express: a two-hour Christmas train round trip from Leadville into the snowy Colorado Rockies, in heated lounge and coach cars.",
-    why: "'leadville train tickets' (51) and 'leadville railroad tickets' (41) lead." },
+    // the opener reads "This Christmas, the Holiday Express runs", as the railroad and the post write it (playbook 9h)
+    names: { "co-leadville": "the Holiday Express" },
+    // Dec 9 2026 (batch 8, museum agent A; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
+    // Console, 90 days: this page's searches are the railroad's tickets ('leadville train tickets' 59 impressions at
+    // 13.0, 'leadville railroad tickets' 54 at 9.9), both without a click and under their CTR lines. The ride page owns
+    // every Christmas and Holiday Express search ('leadville christmas train' 72 at 6.3, 'leadville holiday express' 60
+    // at 7.6), so the old title, which ended on "Holiday Express", only competed with it. The new title leads with the
+    // railroad's name and Tickets, then the schedule and fares the official site does not show at a glance; the H1 and
+    // description cover every season, and the opener links the Holiday Express to its ride page.
+    titles: ["Leadville Railroad Tickets {year}: Train Schedule and Fares", "Leadville Train Tickets {year}: Railroad Schedule and Fares"],
+    h1: "Leadville Railroad Tickets and Schedule: Christmas, Winter, Summer and Fall Trains on the High Line ({year})",
+    desc: "Leadville Railroad tickets and schedule for {year}: every Christmas, winter, summer and fall train on the old High Line, with dates, cars and live prices.",
+    lead: "Leadville Railroad train rides from the depot at 10,152 feet: a two-hour Holiday Express with Santa through the snowy San Isabel National Forest.",
+    // facts: leadvillerailroad.com History (the Denver, South Park & Pacific's "highline" completed in 1884 as a narrow
+    // gauge line, 151 miles from Denver, crossing the Continental Divide twice; the railroad is the last remaining section
+    // of it; in December 1987 Ken and Stephanie Olsen approached Burlington Northern to buy it, "no longer needed to haul
+    // freight", with two GP9 diesel electric locomotives, 8 flat cars, 4 boxcars, 5 cabooses, the roundhouse and over 14
+    // miles of track; opened Memorial Day weekend 1988; the family still owns it; "Cloud City", 10,152 feet); Colorado
+    // Encyclopedia, "Leadville" (the highest incorporated city in the United States; silver found in the black mud in
+    // 1874; about 30,000 people by the end of 1879, nearly the size of Denver) and "Climax Molybdenum Mine" (opened 1918
+    // beside Fremont Pass; half of Lake County's workforce by 1958; production stopped indefinitely in September 1982,
+    // full shutdown ordered in 1987; Lake County lost half its population by the end of the 1980s); Holiday Express page
+    // (Santa boards at Santa's Mountain Outpost); FareHarbor item 632884. Read December 9, 2026.
+    histLine: "A silver town at 10,152 feet, the 1884 High Line and the family who bought it when the mines went quiet",
+    hook: "Leadville sits at 10,152 feet, the highest incorporated city in the country, and silver made it: by the end of 1879 about 30,000 people had crowded in, nearly as many as lived in Denver. In 1884 the Denver, South Park & Pacific finished its narrow gauge High Line into town, 151 miles from Denver and over the Continental Divide twice. A century later the mines had gone quiet. The Climax molybdenum mine on Fremont Pass, which once employed half of Lake County's workers, stopped production in 1982, and by the end of the decade the county had lost half its people. In December 1987, with the High Line no longer needed for freight, Leadville business owners Ken and Stephanie Olsen bought it from Burlington Northern, along with two GP9 diesels, five cabooses, the roundhouse and more than 14 miles of track, and on Memorial Day weekend 1988 they ran their first passenger train. Their family still runs the last remaining stretch of the South Park line, and its conductors tell the town's stories on the way up.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table in brackets): 'leadville train tickets' 59 impressions, position 13.0, 0% [1.5%]; 'leadville railroad tickets' 54, 9.9, 0% [3%]. Both are under their lines. Smaller: 'leadville colorado and southern railroad tickets' 7 at 7.4, 'leadville railroad' 5 at 20.4, 'leadville train ride tickets' 4 at 9.5, 'leadville train route map' 4 at 8.0 (1 click). Page totals: 90 days 1 click from 311 impressions (0.32%, position 9.2); 28 days 1 from 234 (position 9.7). Ride page /christmas-train-rides/colorado/holiday-express-leadville (90 and 28 days the same, new page): 6 clicks from 692 (0.87%, position 8.6); 'leadville christmas train' 72 at 6.3, 'leadville holiday express' 60 at 7.6, 'holiday express leadville' 38 at 8.1, 'leadville holiday express train' 37 at 7.0, 'leadville holiday train' 34 at 6.7, 'holiday express train leadville colorado' 19 at 8.7, 'leadville santa train' 12 at 5.6, all without a click. Old title 'Leadville Train Tickets {year}: Holiday Express'. Recheck the two tickets searches 28 days after this ships." },
   "/museums/lebanon-mason-monroe-railroad-ohio": {
     rides: ["oh-lebanon"],
     // Dec 9 2026 (Matt: the next page to the Colebrookdale standard). Search Console, 90 days: the North Pole Express
@@ -642,10 +808,27 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (museum page 10 clicks from 1,388 impressions in all): 'oregon rail heritage center tickets' (113 impressions, position 8.0, CTR 0.9%, line 3%), 'oregon rail heritage center' (58, 9.6, 0%, line 3%; the official site ranks first), 'train museum portland' (34, 10.6, 0%, line 1.5%), 'portland train museum' (33, 12.7, 0%, line 1.5%): all under their lines. Smaller: 'portland railroad museum' (13, 13.2), 'heritage train museum' (13, 9.8), 'oregon rail' (11, 27.4), 'orhf' (10, 8.9), 'portland rail museum' (10, 11.8), 'oregon heritage rail center' (10, 11.7). Last 28 days: museum 3 clicks from 577 impressions (12.8); ride page 14 from 1,731 (7.3); event page 38 from 2,732 (6.7). Recheck the tickets and train museum searches 28 days after this ships." },
   "/museums/pennsylvania-trolley-museum-washington": {
     rides: ["pa-trolley"],
-    titles: ["Pennsylvania Trolley Museum Tickets {year}: Santa Trolley", "Pennsylvania Trolley Museum {year}: Santa Trolley"],
-    h1: "Pennsylvania Trolley Museum: Santa Trolley ({year})",
+    // Dec 9 2026 (batch 8, museum agent B, to the Colebrookdale standard; the post was also converted to the A&M design).
+    // Search Console, 90 days: the museum page owns the museum's name with tickets ('pennsylvania trolley museum tickets'
+    // 50 impressions at 9.6, no click) and the visit searches (hours, events, upcoming events, 'train museum washington pa');
+    // the Christmas searches ('santa trolley', 'santa trolley washington pa', 'trolley museum santa') land on the event
+    // pages and the ride page, so the title, H1 and description name no train. The old title ended on "Santa Trolley".
+    titles: ["Pennsylvania Trolley Museum Tickets {year}: Hours and Events", "Pennsylvania Trolley Museum Tickets and Hours {year}"],
+    h1: "Pennsylvania Trolley Museum Tickets, Hours and Events: Christmas Trolley Rides and Over 50 Streetcars ({year})",
+    desc: "Pennsylvania Trolley Museum tickets for {year}: hours, admission and every Christmas and seasonal trolley ride with dates and live prices, near Washington, PA.",
     lead: "The Santa Trolley: an antique streetcar ride with Santa near Pittsburgh, with carols and a family photo.",
-    why: "'pennsylvania trolley museum tickets' (41) leads, then hours and events." },
+    names: { "pa-trolley": "the Santa Trolley" },
+    // facts: pa-trolley.org, the museum's own history ("70 Years of History", four posts by Larissa Gula, 2024: the
+    // Pittsburgh Electric Railway Club, M1 bought 1949, West Penn 832 in 1952, 3756 in 1953, a 2,000-foot segment of the
+    // Washington interurban, February 7, 1954 under their own power from Ingram Car House to Arden, the last cars over the
+    // line; first rides under their own power December 8, 1962; opened June 23, 1963 as the Arden Trolley Museum; Santa
+    // first came in 1988; Pennsylvania Trolley Museum from 1992; Arden loop 1995; McClane Loop 2004 and the four-mile round
+    // trip; Trolley Display Building, 28,000 square feet, opened 2005); the collection pages (M1: an 1890 car that was the
+    // United Traction Company's payroll car from 1897, "one of the oldest electric cars in existence at any museum");
+    // the museum's 2025 visitor services training manual (5326 in a 1983 Mister Rogers' Neighborhood episode, aired 1984)
+    histLine: "The 1890 payroll car that started it all, and the last three trolleys ever to run the Washington interurban",
+    hook: "In 1949 a club of Pittsburgh trolley fans bought an 1890 streetcar that had spent half a century as a rolling payroll office, carrying cash and armed guards to every Pittsburgh Railways car house. On February 7, 1954, they drove it and two more cars under their own power out of Pittsburgh to a 2,000-foot stretch of the Washington interurban near Arden, the last cars ever to make that trip. Volunteers built a car barn by hand, ran their first trolleys there in December 1962, and opened the Arden Trolley Museum in June 1963. It is now the Pennsylvania Trolley Museum, with more than 50 cars and a four-mile round trip that still runs on part of that old interurban.",
+    why: "Dec 9 2026, Search Console 90 days (museum page 2 clicks from about 520 impressions; the ride page had no impressions yet; the Christmas searches land on the event pages: 'santa trolley' 158 at 5.1 and 'santa trolley washington pa' 92 at 7.3 on /christmas-events/santa-trolley-washington-pa). Museum page queries with 20+ impressions: 'pennsylvania trolley museum tickets' (50, position 9.6, 0% vs 3%, under). Under 20: 'trolley museum' (17, 20.6), 'pennsylvania trolley museum' (14, 24.8), 'train museum washington pa' (11, 6.7), 'trolley museum hours' (11, 11.2), 'trolley museum events' (8, 6.4), 'pennsylvania trolley museum upcoming events' (5, 8.6), 'pa trolley museum hours' (2, 12). Last 28 days: 'pennsylvania trolley museum tickets' 41 at 9.9, 0 clicks. The old title ('Pennsylvania Trolley Museum Tickets {year}: Santa Trolley') was under its line and named the ride page's train; the new one keeps the tickets search first and promises the hours and events the page now lists. Recheck 'pennsylvania trolley museum tickets' 28 days after this ships." },
   "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
     rides: ["wv-romney"],
     // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
@@ -723,10 +906,31 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'outline roaring camp railroad routes, ride durations, and ticket pricing' 28 impressions at 5.1, 0% (line 7%), the only query with 20 or more; 'roaring camp christmas train tickets' 8 at 10.8, 0%; 'roaring camp railroads felton ca' 6 at 24.0; 'felton christmas train' 3 at 8.3 (1 click); 'train camp' 4 at 3.8; Felton train searches ('felton train ride' 2 at 12, 'felton ca train' 3 at 10, 'felton california train ride' 2 at 10.5, 'felton steam train' 2 at 25.5, 'felton train ride schedule' 1 at 7). The Holiday Lights ride page owns the train's searches: 'christmas train santa cruz' 70 at 7.3, 1.4% (line 5%), 'santa cruz christmas train' 29 at 9.6, 0%, and 'roaring camp christmas train tickets' 28 at 8.3, 0%. Last 28 days: this page 4 clicks from 242 impressions (position 11.5); the Holiday Lights ride page 8 from 471 (8.4). Old title 'Roaring Camp Railroads {year}: Holiday Lights Train'. Recheck 'roaring camp christmas train tickets' and the Felton train searches 28 days after this ships." },
   "/museums/rockhill-trolley-museum-rockhill-furnace-pennsylvania": {
     rides: ["pa-rockhill-santas-trolley"],
-    titles: ["Rockhill Trolley Museum {year}: Santa's Trolley", "Rockhill Trolley Museum Santa's Trolley {year}"],
-    h1: "Rockhill Trolley Museum: Santa's Trolley ({year})",
-    lead: "Santa's Trolley: a heated antique trolley out to Blacklog Narrows, and Santa greets every child on board.",
-    why: "'rockhill trolley museum' (84) leads." },
+    // Dec 9 2026 (batch 8, museum agent F, to the Colebrookdale standard; Matt: "use Supermetrics to optimize pages so we
+    // maximize CTRs"). Search Console, 90 days: the page's searches are the museum's own name ('rockhill trolley museum'
+    // 201 impressions at 7.5, 1.0%, under its 3 to 5% line; 'rockhill trolley' 30 at 8.0, no click, under 3%;
+    // 'rockhill trolley museum tickets' 10 at 8.3; 'rock hill trolley museum' 8 at 7.5; 'trolley museum' 7 at 8.3). No
+    // Santa or Christmas search reaches either page yet. The old title ended on the ride page's train name ("Santa's
+    // Trolley") and promised nothing for a name search; the new one leads with the name and Tickets, then what a name
+    // searcher wants (hours, fares), and keeps the season in one word.
+    titles: ["Rockhill Trolley Museum Tickets {year}: Hours, Fares, Santa", "Rockhill Trolley Museum Tickets {year}: Hours and Fares"],
+    h1: "Rockhill Trolley Museum Tickets and Schedule: Christmas, Trolley Rides and Run-A-Trolley ({year})",
+    desc: "Rockhill Trolley Museum tickets for {year} in Rockhill Furnace, PA: hours, fares, Santa day in December and every trolley ride, with dates and live prices.",
+    lead: "Santa's Trolley: a heated antique trolley out to Blacklog Narrows, where Santa climbs aboard and visits every child.",
+    // facts: rockhilltrolley.org, read December 9, 2026: Johnstown #311 (built by Wason in 1922 for Bangor, Maine, as
+    // No. 14; to Johnstown Traction in 1941; "the last Birney type car to be operated in any United States city on a
+    // regular schedule"; after the last day of service in Johnstown on June 11, 1960 it was "purchased by our newly formed
+    // trolley museum" and became "the first trolley to operate on any museum line in Pennsylvania"); "Celebrating 60
+    // Years" ("the idea and concept of a few gentlemen in 1960"); Porto #172 (built in Porto in 1929, came across the
+    // Atlantic in 1967; "our Museum was the first to import cars from that city"); York #163 (a summer home on
+    // Conewago Creek after York Railways quit on February 4, 1939, until Hurricane Agnes flooded it in 1972) and the
+    // November 14, 2024 release (163 "restored and operating at the museum since 1989"); "Your Visit" (the line runs on
+    // the former Shade Gap Branch of the East Broad Top; the Rockhill Iron Company ran here around the clock with 700
+    // employees); Santa's Trolley page and FareHarbor item 414978 (Saturdays December 5 and 12, 10 am to 2 pm, trips
+    // every half hour, $5 for everyone 2 and up).
+    histLine: "The Johnstown streetcar that became Pennsylvania's first museum trolley in 1960, still on the roster",
+    hook: "On June 11, 1960, Johnstown's streetcars made their last runs, and car 311, the last Birney safety car running on a regular schedule in any American city, was bought by a trolley museum that a few men had just formed in Rockhill Furnace. It became the first trolley to run on any museum line in Pennsylvania, and it is still on the roster here, beside a 1929 car from Porto, Portugal, that made Rockhill the first American museum to bring trolleys from that city, and York Railways 163, a summer cottage on Conewago Creek until Hurricane Agnes flooded it in 1972. The cars run on the old Shade Gap Branch of the East Broad Top, past the ruins of an iron company that once kept 700 people at work around the clock.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'rockhill trolley museum' 201 impressions at 7.5, 1.0%, 2 clicks (line 3 to 5%); 'rockhill trolley' 30 at 8.0, 0% (line 3%); 'hill trolley' 27 at 84.5 (not a real ranking); smaller: 'rockhill trolley museum tickets' 10 at 8.3, 'rock hill trolley museum' 8 at 7.5, 'trolley museum' 7 at 8.3, 'east broad top' 4 at 15.5. The Santa's Trolley ride page has no query of its own over 1 impression. Last 28 days: this page 1 click from 171 impressions (position 15.2); the ride page 1 from 51 (8.3). Old title 'Rockhill Trolley Museum {year}: Santa's Trolley'. Recheck 'rockhill trolley museum' and 'rockhill trolley' 28 days after this ships." },
   "/museums/sam-shortline-excursion-train-cordele-georgia": {
     rides: ["ga-cordele", "ga-candycane", "ga-plains"],
     // Dec 9 2026 (batch 6, museum agent E; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search

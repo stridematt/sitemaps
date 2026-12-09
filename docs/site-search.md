@@ -8,7 +8,7 @@ Five run from this repo; the gift search runs from its own Worker.
 | **Site search** (header) | magnifier in the header of every English page; "/" opens it | `worker/src/sitesearch.js` | `/rtt/search.json`, logs in rally-offers D1 |
 | **Hub finder** | the search box on `/christmas-events-for-kids` (and `?q=`) | `worker/src/hubsearch.js` (+ `nearall.js`, `explorer/`) | the hub's guide list, `/christmas-events-for-kids/near.json`, `/rtt/geo/us/<st>.json` |
 | **City guide explorer** | "Type of event" filter on flagship guides (`#xf-<type>`) | `worker/src/explorer/explorer.js` (built by `scripts/build_explorer.mjs`) | the page's own cards |
-| **Train finder** | ticket search on the Christmas train pages | `worker/src/trains.js` (`tsIntent`, `TS_KIND`, `TS_ALIAS`) | `getTrains` (D1 `rtt_trains`) |
+| **Train finder** | ticket search on the Christmas train pages (on the hub, through the search sheet) | `worker/src/trains.js` (`tsIntent`, `TS_KIND`, `TS_ALIAS`), `worker/src/trainsheet.js` | `getTrains` (D1 `rtt_trains`) |
 | **404 search** | every dead end shows a search row filled from the broken address | `worker/src/notfound.js` (`nfQuery`, `nfInject`) | opens site search |
 | **Gift search** | `/best-christmas-gifts-for-kids` | `gifts/` (the `rally-gift-hub` Worker), see [gift-search.md](gift-search.md) | `gift_` tables |
 
@@ -91,6 +91,31 @@ Featured partner row (rally-offers) when a family searches a town, ZIP or "near 
 at its moved address (`hubFlagshipData`).
 
 ## 3. Train finder (Christmas train pages)
+
+**The hub's search sheet (Dec 9 2026, `worker/src/trainsheet.js`).** Matt: "optimize the search on
+/christmas-train-rides so that it is as good as christmas events for kids ... add quick selectors where they can more
+easily select their state or train ... i like the design of the search in our header", and "more suggestive to drive
+them to the christmas train they should book, prioritizing those that earn commission through fare harbour".
+On `/christmas-train-rides` the ticket's text box is now the header search's pill; it opens a sheet in the header
+search's design, built only from rides the finder can show (no sold-out or finished rides):
+- **Empty:** the top partner ride near the visitor (navy card, Book now), three more to book instantly (gold cards,
+  Book), quick picks (Near me, This weekend, Book instantly, Polar Express, Santa, steam, under $30, sensory-friendly),
+  the visitor's state, every state (rides to book instantly, then every ride), and the Polar Express rides nearby.
+- **Typing:** the finder's own `tsIntent` reads the query (kinds, ZIP, nicknames, states, towns); the sheet answers
+  Book instantly (partner rides near the place or matching the words), Christmas trains, Places, then "See every
+  train" (the finder's own `submit`). When the matches have nothing to book (every Polar Express), "Or book instantly
+  near <town>" follows with the two closest partner rides.
+- **Quick selectors under the pill:** Near me, Book instantly, Pick your state, This weekend, Pick a train, Polar Express.
+- Partner rides (`bk`: open seats through Rally's FareHarbor link) go first wherever they are within 150 miles, the
+  finder's own rule. States and towns go through the finder's `pick`, so the list below and its events are unchanged.
+- The sheet reaches the finder through `window.rttTF` (added right before `window.rttTrainState`), and waits for it,
+  since Rocket Loader can run the finder's script later.
+- GA4: `train_sheet_open` (from, view), `search` (`source: train_sheet`, once per settled query),
+  `train_sheet_select` (type, position, ride, bk, search_term), `train_sheet_quick` (pick). Book buttons carry
+  `data-buy-go="train_sheet"`, so `fareharbor_paid_click` arrives with `from: train_sheet`.
+- Test: `worker/test/trainsheet.test.mjs`.
+
+**The finder itself:**
 
 `trains.js`: `tsIntent` reads ZIP codes, "near me", kinds (`TS_KIND`: licensed Polar Express, steam, Santa, sensory and
 more) and nicknames (`TS_ALIAS`), then lists rides by distance. GA4: `train_search` (q, kinds, zip, near) and, since

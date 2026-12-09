@@ -524,9 +524,9 @@
  "co-leadville": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 31 days listed, December 4 to January 5 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar and booking pages on December 9, 2026.",
+  "tickets": "On sale through January 11, 2027 (checked December 9, 2026): every December 23 train and some December 21, 22 and 26 departures are sold out; other dates had seats",
   "price": "Lounge Car booths $98.10; 1007 Coach $87.50; Holiday Coach $71.60; children 3 and under free on a lap. Prices include fees.",
   "price_low": 71.6,
   "price_high": 98.1,
@@ -1292,22 +1292,22 @@
  "nj-cape-may-county": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-09",
   "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "On sale: seats on every one of the 4 days listed, December 5 to December 23 (checked December 4, 2026)",
-  "price": "Coach $38.95 to $40.95 adults (13 and up) and $34.95 to $36.95 children 2 to 12, depending on the date; under 2 free",
+  "tickets": "On sale: seats on every date still to come, December 11 to December 23; the 10:45 am coach train from Tuckahoe on December 12 is sold out (checked December 9, 2026)",
+  "price": "Coach $38.95 adults (13 and up) and $34.95 children 2 to 12 through December 13, $40.95 and $36.95 from December 18; under 2 free",
   "price_low": 34.95,
   "price_high": 40.95,
   "tiers": [
    [
     "Coach, child (2-12)",
     34.95,
-    "up to $36.95 by date"
+    "$36.95 from December 18"
    ],
    [
     "Coach, adult (13+)",
     38.95,
-    "up to $40.95 by date"
+    "$40.95 from December 18"
    ]
   ]
  },
@@ -1442,20 +1442,20 @@
  "ky-new-haven-brunch-with-santa": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: Santa meets families at the brunch, not on the train.",
-  "tickets": "On sale: seats on every one of the 2 days listed, December 13 to December 20 (checked December 4, 2026)",
-  "price": "Adults $73; children 2 and up $58; reservations required",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: Santa meets families at the brunch, not on the train. Dec 9: calendar and fares reread (Dec 13 and 20 at 9:45 am both open; FareHarbor sells Adult, ages 13+, $73 and Child, ages 2 to 12, $58).",
+  "tickets": "On sale: seats on both Sundays, December 13 and December 20 (checked December 9, 2026)",
+  "price": "Adults (13 and up) $73; children 2 to 12 $58; reservations required",
   "price_low": 58,
   "price_high": 73,
   "tiers": [
    [
-    "Adult",
+    "Adult (13+)",
     73.0,
     ""
    ],
    [
-    "Child (2 and up)",
+    "Child (2 to 12)",
     58.0,
     ""
    ]
@@ -1657,9 +1657,9 @@
  "pa-hollidaysburg": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/everettrailroad/items/329746/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 8, 2026 all 22 remaining departures, December 11 to 13 and 18 to 20, had seats, several Saturday trains with fewer than 10 left",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: on December 9, 2026 all 22 remaining departures, December 11 to 13 and 18 to 20, were taking bookings, several midday trains with fewer than 10 spots left",
   "price": "Coach: adults 13 to 64 $32, seniors $28, youth $24; First Class $49 per guest 2 and up; First Class tables $98 for two, $147 for three (Car 1183 only), $196 for four; under 2 free on a lap",
   "price_low": 24,
   "price_high": 196.0,
@@ -1867,10 +1867,11 @@
  },
  "ny-utica": {
   "status": "update",
-  "tickets": "On sale, selling fast: all nine remaining days, December 10 to 21, had tickets on December 7, 2026, but some classes were down to a seat or sold out (Coach at 4:30 pm on December 10 was gone)",
-  "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "season": "December 4 to 21, 2026; opening shows in Union Station at 4:30 and 7:00 pm, and 1:30 pm on select weekends, with the train leaving half an hour later",
+  "tickets": "On sale, selling fast: on December 9, 2026 every remaining day, December 10 to 21, still had seats in at least one class, but the 4:30 pm shows of December 10 to 13 were sold out in every class and Coach was gone on every 4:30 pm show",
+  "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
   "tiers": [
    [
     "Coach Class adult (13+)",
@@ -2494,9 +2495,9 @@
  "ky-new-haven-day": {
   "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/kyrail/items/129258/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out: every remaining train is waitlist only (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 9: calendar reread; every December 12 to 20 departure and its Premium Seating item sold out.",
+  "tickets": "Sold out: every remaining train, Premium Seating included, is sold out (checked December 9, 2026)",
   "tiers": [
    [
     "Adult (13+)",
@@ -2526,9 +2527,9 @@
  "ky-new-haven-evening": {
   "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/kyrail/items/129262/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out: every remaining train is waitlist only (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 9: calendar reread; every December 12 to 20 departure and its Premium Seating item sold out.",
+  "tickets": "Sold out: every remaining train, Premium Seating included, is sold out (checked December 9, 2026)",
   "tiers": [
    [
     "Adult (13+)",
@@ -2957,7 +2958,18 @@
    ]
   ],
   "note": "Ticket prices read from the FareHarbor listing on December 7, 2026; prices and caboose ride times checked again on FareHarbor December 9, 2026 (rides every half hour from 10:30 am to 3:30 pm, none at 12:30).",
-  "times": ["10:30", "11:00", "11:30", "12:00", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30"]
+  "times": [
+   "10:30",
+   "11:00",
+   "11:30",
+   "12:00",
+   "13:00",
+   "13:30",
+   "14:00",
+   "14:30",
+   "15:00",
+   "15:30"
+  ]
  },
  "mo-monett": {
   "status": "update",
@@ -3149,6 +3161,33 @@
   "steam": true,
   "tickets": "On sale: on December 9, 2026, 25 of the 26 remaining departures were open and the Saturday, December 12 4:00 pm train was sold out; Fridays run at 4:00, 5:30 and 7:00 pm, Saturdays at 11:00 am, 12:30, 2:00, 4:00, 5:30 and 7:00 pm, Sundays at 1:00, 2:30, 4:00 and 5:30 pm"
  },
+ "pa-rockhill-santas-trolley": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/rockhilltrolley/items/414978/",
+  "checked": "2026-12-09",
+  "price": "$5 for everyone 2 and up (adults 13 and up and children 2 to 12 alike); under 2 free",
+  "price_low": 5,
+  "price_high": 5,
+  "tiers": [
+   [
+    "Adult (13+)",
+    5.0,
+    ""
+   ],
+   [
+    "Child (2-12)",
+    5.0,
+    ""
+   ],
+   [
+    "Infant (1 and under)",
+    0.0,
+    ""
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 9, 2026; the museum's Santa's Trolley page also lists all tickets at $5.",
+  "tickets": "On sale: on December 9, 2026, all nine Saturday, December 12 trips (every half hour, 10:00 am to 2:00 pm) were bookable on FareHarbor; tickets are also sold at the ticket counter on the day, no reservation needed"
+ },
  "ct-danbury": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
@@ -3321,8 +3360,8 @@
   "tickets": "Nearly sold out: on December 8 only the 10 am and 1 pm trains on December 9 still had seats left; every train from December 10 to 30 was sold out (checked December 8, 2026)",
   "season": "November 27 to December 30, 2026, up to seven trains a day, no trains December 24 and 25; December 3 trains leave from the Fort Worth Stockyards",
   "about": [
-   "Grapevine calls itself the Christmas Capital of Texas, and its city-owned railroad runs its own trademarked holiday train, Santa’s North Pole Express. It is not a Polar Express ride, which is a good thing if your kids get antsy: the trip is about 45 minutes out and back from the 1888 Cotton Belt depot.",
-   "Seats sell by the bench, two people per bench, so a family of four buys two. On Friday to Sunday nights in December, historic Main Street is closed to cars for the Christmas market, so follow the city’s parking signs and arrive early. On December 3 only, the train starts at the Fort Worth Stockyards."
+   "Grapevine calls itself the Christmas Capital of Texas, and its city-owned railroad runs its own trademarked holiday train, Santa\u2019s North Pole Express. It is not a Polar Express ride, which is a good thing if your kids get antsy: the trip is about 45 minutes out and back from the 1888 Cotton Belt depot.",
+   "Seats sell by the bench, two people per bench, so a family of four buys two. On Friday to Sunday nights in December, historic Main Street is closed to cars for the Christmas market, so follow the city\u2019s parking signs and arrive early. On December 3 only, the train starts at the Fort Worth Stockyards."
   ],
   "note": "Timetable from the railroad's North Pole Express dates page; booking state from the TicketLine calendar on December 8, 2026."
  },
@@ -3547,9 +3586,30 @@
  },
  "co-antonito": {
   "status": "update",
-  "tickets": "On sale: on December 8, 2026 Coach had seats on all six trains; Deluxe was sold out on the 3:00 pm trains both days and had seats on Sunday at 10:00 am and 1:00 pm",
+  "tickets": "On sale: on December 9, 2026 Coach was still selling all six trains; Deluxe was sold out on all three Saturday trains and on Sunday at 3:00 pm, with seats on Sunday at 10:00 am and 1:00 pm. All sales are final on the holiday trains",
+  "price": "Coach $26.40 adults (11 and up) and $15.84 children 2 to 10; Deluxe $52.80 and $36.96; under 2 free on a lap (FareHarbor totals with fees)",
+  "price_low": 15.84,
+  "price_high": 52.8,
+  "tiers": [
+   [
+    "Coach child (2-10)",
+    15.84
+   ],
+   [
+    "Coach adult (11+)",
+    26.4
+   ],
+   [
+    "Deluxe child (2-10)",
+    36.96
+   ],
+   [
+    "Deluxe adult (11+)",
+    52.8
+   ]
+  ],
   "source": "https://fareharbor.com/embeds/book/cumbrestoltec/items/581334/calendar/",
-  "checked": "2026-12-08"
+  "checked": "2026-12-09"
  },
  "nj-flemington": {
   "status": "update",
@@ -3713,5 +3773,56 @@
   "lat": 33.09882,
   "lng": -86.75016,
   "geo_src": "station"
+ },
+ "pa-trolley": {
+  "status": "update",
+  "tickets": "On sale, nearly sold out: the last few seats on the remaining December 12, 13, 19 and 20 times on the FareHarbor calendar (checked December 9, 2026)",
+  "few_left": true,
+  "tiers": [
+   [
+    "Adults",
+    26.0,
+    ""
+   ],
+   [
+    "Seniors",
+    25.0,
+    "ages 62+"
+   ],
+   [
+    "Children",
+    25.0,
+    "ages 3 to 17"
+   ]
+  ],
+  "price": "$26 adults, $25 seniors 62 and up and children 3 to 17; 2 and under free on an adult's lap",
+  "price_low": 25.0,
+  "price_high": 26.0,
+  "note": "FareHarbor lists open Santa Trolley times on December 12, 13, 19 and 20 only, most with a seat or two left; fares from the booking page and the museum's event page.",
+  "source": "https://fareharbor.com/embeds/book/pa-trolley/items/668658/calendar/",
+  "checked": "2026-12-09"
+ },
+ "va-staunton": {
+  "status": "update",
+  "few_left": true,
+  "tickets": "Nearly full: on December 9 the FareHarbor calendar still offered seats only on December 15 at 12:45 and 6:30 pm and December 23 at 6:30 pm; full trains take a waitlist (checked December 9, 2026)",
+  "season": "Tuesdays to Sundays, November 28 to December 23, 2026: 11:00 am, 12:45, 3:00, 4:45 and 6:30 pm Tuesday to Friday; 10:00 am, 11:45, 2:00, 3:45, 5:30 and 7:00 pm on weekends",
+  "price": "Coach $50, Upper Dome $60 and Table seating $65 per person, plus Virginia sales tax and fees; 2 and under free on a lap",
+  "price_low": 50.0,
+  "price_high": 65.0,
+  "note": "Every other remaining Staunton Santa Express train is sold out or past its 48-hour booking cutoff on the FareHarbor calendar; the Holiday Spirits ride for adults 21 and up is a separate FareHarbor item.",
+  "source": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/",
+  "checked": "2026-12-09"
+ },
+ "va-louisa": {
+  "status": "soldout",
+  "tickets": "Sold out: every remaining 2026 Santa Express table in Louisa is sold out on the FareHarbor calendar; full trains take a waitlist (checked December 9, 2026)",
+  "season": "Tuesdays to Sundays, November 28 to December 23, 2026",
+  "price": "$65 per person at reserved tables, plus Virginia sales tax and fees; 2 and under free on a lap",
+  "price_low": 65.0,
+  "price_high": 65.0,
+  "note": "Louisa sells only Table seating for the Santa Express; coach and Upper Dome seats are Staunton only.",
+  "source": "https://fareharbor.com/embeds/book/buckinghambranch/items/643103/calendar/",
+  "checked": "2026-12-09"
  }
 }
