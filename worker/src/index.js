@@ -10581,6 +10581,10 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 8 2026: Virginia region guide Roanoke and the Blue Ridge, its weekend page and its 16 new event pages, held until Matt reviews them (docs/virginia-regions.md)
+  "/virginia-events/roanoke-blue-ridge/best-christmas-activities", "/virginia-events/roanoke-blue-ridge/best-christmas-activities/this-weekend",
+  "/christmas-events/childrens-holiday-festival-at-amazement-square-lynchburg-va", "/christmas-events/crafts-with-santa-at-big-island-library-va", "/christmas-events/dickens-of-a-christmas-night-3-roanoke-va", "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va", "/christmas-events/doves-and-dragons-holiday-special-forest-va", "/christmas-events/gingerbread-house-decorating-at-moneta-sml-library-va", "/christmas-events/gingerbread-houses-at-christiansburg-library-va", "/christmas-events/illuminights-at-explore-park-roanoke-va", "/christmas-events/land-of-lights-rocky-mount-va", "/christmas-events/nutcracker-tea-party-at-eagle-rock-library-va", "/christmas-events/pictures-with-santa-at-gainsboro-library-roanoke-va", "/christmas-events/salem-holiday-market-va", "/christmas-events/santa-at-the-library-at-bent-mountain-library-va", "/christmas-events/santa-at-the-library-at-mt-pleasant-library-roanoke-va", "/christmas-events/smores-on-the-courtyard-at-the-hotel-roanoke-va", "/christmas-events/the-gift-christmas-at-thomas-road-lynchburg-va",
+
   // Dec 6 2026: new Canadian event pages (Ottawa 7, Calgary 2, Edmonton 1), held until Matt reviews them
   "/christmas-events/vintage-village-of-lights-ottawa-on", "/christmas-events/christmas-village-canadian-museum-of-history-gatineau-qc", "/christmas-events/winter-wonders-at-the-canada-science-and-technology-museum-ottawa-on", "/christmas-events/santas-holiday-train-at-the-canada-science-and-technology-museum-ottawa-on", "/christmas-events/the-vinyl-cafe-christmas-musical-ottawa-on", "/christmas-events/winter-wonders-at-the-canada-aviation-and-space-museum-ottawa-on", "/christmas-events/winter-wonders-at-the-canada-agriculture-and-food-museum-ottawa-on", "/christmas-events/once-upon-a-christmas-at-heritage-park-calgary-ab", "/christmas-events/cpkc-holiday-train-in-calgary-ab", "/christmas-events/cpkc-holiday-train-in-edmonton-ab",
 
@@ -11096,8 +11100,11 @@ function flagshipIndexable(html) {
   return head + html.slice(a);
 }
 __name(flagshipIndexable, "flagshipIndexable");
+/* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
+   Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
+var FLAGSHIP_HOLD = new Set(["/virginia-events/roanoke-blue-ridge/best-christmas-activities"]);
 async function keepFlagshipIndexable(resp, path) {
-  if (!resp || !EXT_PAGES.has(normPath(path))) return resp;
+  if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";
   const html = /text\/html/.test(resp.headers.get("content-type") || "") && resp.body;
   if (!/noindex|none/i.test(xr) && !html) return resp;
@@ -11781,6 +11788,7 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
+export { FLAGSHIP_HOLD };
 export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
 export { siteDietOnly };

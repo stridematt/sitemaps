@@ -1,0 +1,235 @@
+{
+ "slug": "salem-holiday-market-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Salem Holiday Market",
+  "start_date": "2026-12-12",
+  "end_date": "2026-12-13",
+  "start_time": "09:00",
+  "end_time": "16:00",
+  "timezone": "America/New_York",
+  "website": "https://www.salemciviccenter.com/",
+  "ticket_link": "https://www.salemciviccenter.com/Calendar.aspx?EID=1728",
+  "venue_name": "Salem Civic Center",
+  "venue_city": "Salem",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Salem Civic Center",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Salem Holiday Market",
+  "title": "Salem Holiday Market 2026 | Salem, VA",
+  "description": "Salem Holiday Market: Dec 12 (2 dates), Salem Civic Center, Salem, VA. Free admission and parking.",
+  "where_short": "Salem Civic Center, Salem",
+  "when_long": "Saturday, December 12, 2026, 9 am to 4 pm, and Sunday, December 13, 10 am to 4 pm",
+  "when_short": "Dec 12 (2 dates)",
+  "cost_short": "Free admission and parking",
+  "ages_short": "All ages",
+  "about": [
+   "More than 100 vendors fill the Salem Civic Center for two days of holiday shopping. The city lists admission and parking as free."
+  ],
+  "ld_description": "More than 100 vendors fill the Salem Civic Center for two days of holiday shopping. The city lists admission and parking as free.",
+  "schedule_note": "Dates and times come from Salem Civic Center's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free admission and parking"
+   ]
+  ],
+  "price_note": "Prices are set by Salem Civic Center and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Salem Civic Center",
+    "name": "Salem Civic Center",
+    "street": "1001 Roanoke Blvd",
+    "city": "Salem",
+    "zip": "24153",
+    "geo": [
+     37.2848,
+     -80.04199
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Sunday opens an hour later than Saturday, at 10 am, which suits a slower morning with small kids.",
+  "faq": [
+   [
+    "When is Salem Holiday Market in 2026?",
+    "Saturday, December 12, 2026, 9 am to 4 pm, and Sunday, December 13, 10 am to 4 pm."
+   ],
+   [
+    "Where is Salem Holiday Market?",
+    "Salem Civic Center, 1001 Roanoke Blvd, Salem, VA 24153."
+   ],
+   [
+    "How much does Salem Holiday Market cost?",
+    "Free admission and parking."
+   ],
+   [
+    "What ages is Salem Holiday Market for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Salem Holiday Market?",
+    "Sign-up: not needed. Details are on Salem Civic Center's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "market",
+   "fl": "free",
+   "town": "Salem"
+  },
+  "hero_sub": "More than 100 vendors fill the Salem Civic Center for two days of holiday shopping.",
+  "card": {
+   "tag": "Christmas market",
+   "date_badge": [
+    "Dec",
+    "12",
+    "to Dec 13"
+   ],
+   "when": "Saturday, December 12, 2026, 9 am to 4 pm, and Sunday, December 13, 10 am to 4 pm",
+   "where": "Salem Civic Center, Salem",
+   "cost": "Free admission and parking",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Salem, VA",
+  "hero_chips": [
+   "Dec 12 (2 dates)",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Salem Civic Center.",
+  "card_pills": [
+   "Christmas market"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, December 12, 2026, 9 am to 4 pm, and Sunday, December 13, 10 am to 4 pm",
+    "2 dates listed below"
+   ],
+   [
+    "where",
+    "Salem Civic Center",
+    "1001 Roanoke Blvd, Salem"
+   ],
+   [
+    "cost",
+    "Free admission and parking",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Salem Civic Center"
+   ],
+   [
+    "Sign-up",
+    "Not needed"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Salem Civic Center.",
+  "organizer_url": "https://www.salemciviccenter.com/",
+  "dates_list": [
+   [
+    "Saturday, December 12, 2026",
+    "9 am to 4 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "10 am to 4 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/santa-at-the-library-at-glenvar-library-salem-va",
+    "tag": "Santa visit",
+    "name": "Santa at the Library at Glenvar Library",
+    "when": "Dec 15",
+    "where": "Salem",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/gingerbread-houses-at-glenvar-library-salem-va",
+    "tag": "Holiday crafts",
+    "name": "Gingerbread Houses at Glenvar Library",
+    "when": "Dec 17",
+    "where": "Salem",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Salem Holiday Market in 2026?",
+    "Saturday, December 12, 2026, 9 am to 4 pm, and Sunday, December 13, 10 am to 4 pm."
+   ],
+   [
+    "Where is Salem Holiday Market?",
+    "Salem Civic Center, 1001 Roanoke Blvd, Salem, VA 24153."
+   ],
+   [
+    "How much does Salem Holiday Market cost?",
+    "Free admission and parking."
+   ],
+   [
+    "What ages is Salem Holiday Market for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Salem Holiday Market?",
+    "Sign-up: not needed. Details are on Salem Civic Center's page, linked on this page."
+   ],
+   [
+    "Who runs Salem Holiday Market?",
+    "Salem Holiday Market is hosted by Salem Civic Center. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://www.salemciviccenter.com/Calendar.aspx?EID=1728",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://www.salemciviccenter.com/Calendar.aspx?EID=1728"
+  }
+ }
+}

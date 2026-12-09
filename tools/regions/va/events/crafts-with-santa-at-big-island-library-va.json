@@ -1,0 +1,239 @@
+{
+ "slug": "crafts-with-santa-at-big-island-library-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Crafts with Santa at Big Island Library",
+  "start_date": "2026-12-15",
+  "end_date": "2026-12-15",
+  "start_time": "14:30",
+  "end_time": "16:30",
+  "timezone": "America/New_York",
+  "website": "https://bedford.librarycalendar.com/",
+  "ticket_link": "https://bedford.librarycalendar.com/event/crafts-santa-96564",
+  "venue_name": "Big Island Library",
+  "venue_city": "Big Island",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Bedford Public Library System",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Crafts with Santa at Big Island Library",
+  "title": "Crafts with Santa at Big Island Library 2026 | Big Island, VA",
+  "description": "Crafts with Santa at Big Island Library: Dec 15, Big Island Library, Big Island, VA. Free.",
+  "where_short": "Big Island Library, Big Island",
+  "when_long": "Tuesday, December 15, 2026, 2:30 to 4:30 pm",
+  "when_short": "Dec 15",
+  "cost_short": "Free",
+  "ages_short": "All ages",
+  "about": [
+   "Santa returns to the Big Island Library in Bedford County for an afternoon of Christmas crafts. The library provides the materials and snacks."
+  ],
+  "ld_description": "Santa returns to the Big Island Library in Bedford County for an afternoon of Christmas crafts. The library provides the materials and snacks.",
+  "schedule_note": "Dates and times come from Bedford Public Library System's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Prices are set by Bedford Public Library System and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Big Island Library",
+    "name": "Big Island Library",
+    "street": "1111 Schooldays Rd",
+    "city": "Big Island",
+    "zip": "24526",
+    "geo": [
+     37.52907,
+     -79.41463
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Registration is required and closes at 2:30 pm on the day, so sign up ahead.",
+  "faq": [
+   [
+    "When is Crafts with Santa at Big Island Library in 2026?",
+    "Tuesday, December 15, 2026, 2:30 to 4:30 pm."
+   ],
+   [
+    "Where is Crafts with Santa at Big Island Library?",
+    "Big Island Library, 1111 Schooldays Rd, Big Island, VA 24526."
+   ],
+   [
+    "How much does Crafts with Santa at Big Island Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Crafts with Santa at Big Island Library for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Crafts with Santa at Big Island Library?",
+    "Sign-up: required ahead of time. Details are on Bedford Public Library System's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "santa crafts",
+   "fl": "free",
+   "town": "Big Island"
+  },
+  "hero_sub": "Santa returns to the Big Island Library in Bedford County for an afternoon of Christmas crafts.",
+  "card": {
+   "tag": "Santa visit",
+   "date_badge": [
+    "Dec",
+    "15",
+    "Tue"
+   ],
+   "when": "Tuesday, December 15, 2026, 2:30 to 4:30 pm",
+   "where": "Big Island Library, Big Island",
+   "cost": "Free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Big Island, VA",
+  "hero_chips": [
+   "Dec 15",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Bedford Public Library System.",
+  "card_pills": [
+   "Santa visit"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Tuesday, December 15, 2026, 2:30 to 4:30 pm",
+    ""
+   ],
+   [
+    "where",
+    "Big Island Library",
+    "1111 Schooldays Rd, Big Island"
+   ],
+   [
+    "cost",
+    "Free",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Bedford Public Library System"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Bedford Public Library System.",
+  "organizer_url": "https://bedford.librarycalendar.com/",
+  "dates_list": [
+   [
+    "Tuesday, December 15, 2026",
+    "2:30 pm to 4:30 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va",
+    "tag": "Christmas parade",
+    "name": "City of Roanoke Christmas Parade at Dickens of a Christmas",
+    "when": "Dec 11",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-night-3-roanoke-va",
+    "tag": "Holiday festival",
+    "name": "Dickens of a Christmas: the third Friday downtown",
+    "when": "Dec 18",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/illuminights-at-explore-park-roanoke-va",
+    "tag": "Christmas lights",
+    "name": "Illuminights at Explore Park",
+    "when": "Dec 9",
+    "where": "Roanoke",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Crafts with Santa at Big Island Library in 2026?",
+    "Tuesday, December 15, 2026, 2:30 to 4:30 pm."
+   ],
+   [
+    "Where is Crafts with Santa at Big Island Library?",
+    "Big Island Library, 1111 Schooldays Rd, Big Island, VA 24526."
+   ],
+   [
+    "How much does Crafts with Santa at Big Island Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Crafts with Santa at Big Island Library for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Crafts with Santa at Big Island Library?",
+    "Sign-up: required ahead of time. Details are on Bedford Public Library System's page, linked on this page."
+   ],
+   [
+    "Who runs Crafts with Santa at Big Island Library?",
+    "Crafts with Santa at Big Island Library is hosted by Bedford Public Library System. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://bedford.librarycalendar.com/event/crafts-santa-96564",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://bedford.librarycalendar.com/event/crafts-santa-96564"
+  }
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "slug": "dickens-of-a-christmas-night-3-roanoke-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Dickens of a Christmas: the third Friday downtown",
+  "start_date": "2026-12-18",
+  "end_date": "2026-12-18",
+  "start_time": "18:00",
+  "end_time": "22:00",
+  "timezone": "America/New_York",
+  "website": "https://www.downtownroanoke.org/",
+  "ticket_link": "https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas",
+  "venue_name": "Historic Roanoke City Market",
+  "venue_city": "Roanoke",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Downtown Roanoke Inc.",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Dickens of a Christmas: the third Friday downtown",
+  "title": "Dickens of a Christmas: the third Friday downtown 2026 | Roano",
+  "description": "Dickens of a Christmas: the third Friday downtown: Dec 18, Historic Roanoke City Market, Roanoke, VA. Free.",
+  "where_short": "Historic Roanoke City Market, Roanoke",
+  "when_long": "Friday, December 18, 2026, 6 to 10 pm",
+  "when_short": "Dec 18",
+  "cost_short": "Free",
+  "ages_short": "All ages",
+  "about": [
+   "The last of the three Dickens of a Christmas Fridays fills the Market area with street performers, shops open late and the fire pits on Salem Avenue behind the City Market Building.",
+   "Free s’mores kits are handed out from 6 to 9 pm while supplies last."
+  ],
+  "ld_description": "The last of the three Dickens of a Christmas Fridays fills the Market area with street performers, shops open late and the fire pits on Salem Avenue behind the City Market Building. Free s’mores kits are handed out from 6 to 9 pm while supplies last.",
+  "schedule_note": "Dates and times come from Downtown Roanoke Inc.'s own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Prices are set by Downtown Roanoke Inc. and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Historic Roanoke City Market",
+    "name": "Historic Roanoke City Market",
+    "street": "1 Market Sq SE",
+    "city": "Roanoke",
+    "zip": "24011",
+    "geo": [
+     37.27175,
+     -79.93926
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Downtown Roanoke Inc. posts the street closures and parking map for each night on its Dickens page; check it before you drive in.",
+  "faq": [
+   [
+    "When is Dickens of a Christmas: the third Friday downtown in 2026?",
+    "Friday, December 18, 2026, 6 to 10 pm."
+   ],
+   [
+    "Where is Dickens of a Christmas: the third Friday downtown?",
+    "Historic Roanoke City Market, 1 Market Sq SE, Roanoke, VA 24011."
+   ],
+   [
+    "How much does Dickens of a Christmas: the third Friday downtown cost?",
+    "Free."
+   ],
+   [
+    "What ages is Dickens of a Christmas: the third Friday downtown for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Dickens of a Christmas: the third Friday downtown?",
+    "Sign-up: not needed. Details are on Downtown Roanoke Inc.'s page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "market food",
+   "fl": "free",
+   "town": "Roanoke"
+  },
+  "hero_sub": "The last of the three Dickens of a Christmas Fridays fills the Market area with street performers, shops open late and the fire pits on Salem Avenue behind the City Market Building..",
+  "card": {
+   "tag": "Holiday festival",
+   "date_badge": [
+    "Dec",
+    "18",
+    "Fri"
+   ],
+   "when": "Friday, December 18, 2026, 6 to 10 pm",
+   "where": "Historic Roanoke City Market, Roanoke",
+   "cost": "Free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Roanoke, VA",
+  "hero_chips": [
+   "Dec 18",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Downtown Roanoke Inc..",
+  "card_pills": [
+   "Holiday festival"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Friday, December 18, 2026, 6 to 10 pm",
+    ""
+   ],
+   [
+    "where",
+    "Historic Roanoke City Market",
+    "1 Market Sq SE, Roanoke"
+   ],
+   [
+    "cost",
+    "Free",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Downtown Roanoke Inc."
+   ],
+   [
+    "Sign-up",
+    "Not needed"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Downtown Roanoke Inc..",
+  "organizer_url": "https://www.downtownroanoke.org/",
+  "dates_list": [
+   [
+    "Friday, December 18, 2026",
+    "6 pm to 10 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va",
+    "tag": "Christmas parade",
+    "name": "City of Roanoke Christmas Parade at Dickens of a Christmas",
+    "when": "Dec 11",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/illuminights-at-explore-park-roanoke-va",
+    "tag": "Christmas lights",
+    "name": "Illuminights at Explore Park",
+    "when": "Dec 9",
+    "where": "Roanoke",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/smores-on-the-courtyard-at-the-hotel-roanoke-va",
+    "tag": "Holiday treats",
+    "name": "S’mores on the Courtyard at The Hotel Roanoke",
+    "when": "Dec 11",
+    "where": "Roanoke",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Dickens of a Christmas: the third Friday downtown in 2026?",
+    "Friday, December 18, 2026, 6 to 10 pm."
+   ],
+   [
+    "Where is Dickens of a Christmas: the third Friday downtown?",
+    "Historic Roanoke City Market, 1 Market Sq SE, Roanoke, VA 24011."
+   ],
+   [
+    "How much does Dickens of a Christmas: the third Friday downtown cost?",
+    "Free."
+   ],
+   [
+    "What ages is Dickens of a Christmas: the third Friday downtown for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Dickens of a Christmas: the third Friday downtown?",
+    "Sign-up: not needed. Details are on Downtown Roanoke Inc.'s page, linked on this page."
+   ],
+   [
+    "Who runs Dickens of a Christmas: the third Friday downtown?",
+    "Dickens of a Christmas: the third Friday downtown is hosted by Downtown Roanoke Inc.. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas"
+  }
+ }
+}

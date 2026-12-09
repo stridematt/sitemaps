@@ -1,0 +1,240 @@
+{
+ "slug": "nutcracker-tea-party-at-eagle-rock-library-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Nutcracker Tea Party at Eagle Rock Library",
+  "start_date": "2026-12-18",
+  "end_date": "2026-12-18",
+  "start_time": "14:30",
+  "end_time": "16:00",
+  "timezone": "America/New_York",
+  "website": "https://botetourtva.libcal.com/",
+  "ticket_link": "https://botetourtva.libcal.com/event/17658956",
+  "venue_name": "Eagle Rock Library",
+  "venue_city": "Eagle Rock",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Botetourt County Libraries",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Nutcracker Tea Party at Eagle Rock Library",
+  "title": "Nutcracker Tea Party at Eagle Rock Library 2026 | Eagle Rock, ",
+  "description": "Nutcracker Tea Party at Eagle Rock Library: Dec 18, Eagle Rock Library, Eagle Rock, VA. Free.",
+  "where_short": "Eagle Rock Library, Eagle Rock",
+  "when_long": "Friday, December 18, 2026, 2:30 to 4 pm",
+  "when_short": "Dec 18",
+  "cost_short": "Free",
+  "ages_short": "Ages 6 to 11",
+  "about": [
+   "A Nutcracker tea party in the Eagle Rock Library meeting room: a reading of the story, crafts, tea and snacks. Dressing up is encouraged.",
+   "It is for ages 6 to 11, with registration limited to 20."
+  ],
+  "ld_description": "A Nutcracker tea party in the Eagle Rock Library meeting room: a reading of the story, crafts, tea and snacks. Dressing up is encouraged. It is for ages 6 to 11, with registration limited to 20.",
+  "schedule_note": "Dates and times come from Botetourt County Libraries's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Prices are set by Botetourt County Libraries and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Eagle Rock Library",
+    "name": "Eagle Rock Library",
+    "street": "55 Eagles Nest Dr",
+    "city": "Eagle Rock",
+    "zip": "24085",
+    "geo": [
+     37.65453,
+     -79.81034
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Register online or call 540-928-2700; the class fills at 20.",
+  "faq": [
+   [
+    "When is Nutcracker Tea Party at Eagle Rock Library in 2026?",
+    "Friday, December 18, 2026, 2:30 to 4 pm."
+   ],
+   [
+    "Where is Nutcracker Tea Party at Eagle Rock Library?",
+    "Eagle Rock Library, 55 Eagles Nest Dr, Eagle Rock, VA 24085."
+   ],
+   [
+    "How much does Nutcracker Tea Party at Eagle Rock Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Nutcracker Tea Party at Eagle Rock Library for?",
+    "Ages 6 to 11."
+   ],
+   [
+    "Do you need to sign up for Nutcracker Tea Party at Eagle Rock Library?",
+    "Sign-up: required ahead of time. Details are on Botetourt County Libraries's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "show crafts",
+   "fl": "free",
+   "town": "Eagle Rock"
+  },
+  "hero_sub": "A Nutcracker tea party in the Eagle Rock Library meeting room: a reading of the story, crafts, tea and snacks.",
+  "card": {
+   "tag": "Holiday show",
+   "date_badge": [
+    "Dec",
+    "18",
+    "Fri"
+   ],
+   "when": "Friday, December 18, 2026, 2:30 to 4 pm",
+   "where": "Eagle Rock Library, Eagle Rock",
+   "cost": "Free",
+   "ages": "Ages 6 to 11",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Eagle Rock, VA",
+  "hero_chips": [
+   "Dec 18",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Botetourt County Libraries.",
+  "card_pills": [
+   "Holiday show"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Friday, December 18, 2026, 2:30 to 4 pm",
+    ""
+   ],
+   [
+    "where",
+    "Eagle Rock Library",
+    "55 Eagles Nest Dr, Eagle Rock"
+   ],
+   [
+    "cost",
+    "Free",
+    ""
+   ],
+   [
+    "ages",
+    "Ages 6 to 11",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Botetourt County Libraries"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Botetourt County Libraries.",
+  "organizer_url": "https://botetourtva.libcal.com/",
+  "dates_list": [
+   [
+    "Friday, December 18, 2026",
+    "2:30 pm to 4 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va",
+    "tag": "Christmas parade",
+    "name": "City of Roanoke Christmas Parade at Dickens of a Christmas",
+    "when": "Dec 11",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-night-3-roanoke-va",
+    "tag": "Holiday festival",
+    "name": "Dickens of a Christmas: the third Friday downtown",
+    "when": "Dec 18",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/illuminights-at-explore-park-roanoke-va",
+    "tag": "Christmas lights",
+    "name": "Illuminights at Explore Park",
+    "when": "Dec 9",
+    "where": "Roanoke",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Nutcracker Tea Party at Eagle Rock Library in 2026?",
+    "Friday, December 18, 2026, 2:30 to 4 pm."
+   ],
+   [
+    "Where is Nutcracker Tea Party at Eagle Rock Library?",
+    "Eagle Rock Library, 55 Eagles Nest Dr, Eagle Rock, VA 24085."
+   ],
+   [
+    "How much does Nutcracker Tea Party at Eagle Rock Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Nutcracker Tea Party at Eagle Rock Library for?",
+    "Ages 6 to 11."
+   ],
+   [
+    "Do you need to sign up for Nutcracker Tea Party at Eagle Rock Library?",
+    "Sign-up: required ahead of time. Details are on Botetourt County Libraries's page, linked on this page."
+   ],
+   [
+    "Who runs Nutcracker Tea Party at Eagle Rock Library?",
+    "Nutcracker Tea Party at Eagle Rock Library is hosted by Botetourt County Libraries. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://botetourtva.libcal.com/event/17658956",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://botetourtva.libcal.com/event/17658956"
+  }
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "slug": "santa-at-the-library-at-bent-mountain-library-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Santa at the Library at Bent Mountain Library",
+  "start_date": "2026-12-11",
+  "end_date": "2026-12-11",
+  "start_time": "15:00",
+  "end_time": "16:00",
+  "timezone": "America/New_York",
+  "website": "https://roanokecountyva.libcal.com/",
+  "ticket_link": "https://roanokecountyva.libcal.com/event/17406656",
+  "venue_name": "Bent Mountain Library",
+  "venue_city": "Bent Mountain",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Roanoke County Public Library",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Santa at the Library at Bent Mountain Library",
+  "title": "Santa at the Library at Bent Mountain Library 2026 | Bent Moun",
+  "description": "Santa at the Library at Bent Mountain Library: Dec 11, Bent Mountain Library, Bent Mountain, VA. Free.",
+  "where_short": "Bent Mountain Library, Bent Mountain",
+  "when_long": "Friday, December 11, 2026, 3 to 4 pm",
+  "when_short": "Dec 11",
+  "cost_short": "Free",
+  "ages_short": "Ages 2 to 6",
+  "about": [
+   "Stories, songs, a craft and a snack, then a visit with Santa, at the small Bent Mountain branch of the Roanoke County Public Library. The library aims it at ages 2 to 6."
+  ],
+  "ld_description": "Stories, songs, a craft and a snack, then a visit with Santa, at the small Bent Mountain branch of the Roanoke County Public Library. The library aims it at ages 2 to 6.",
+  "schedule_note": "Dates and times come from Roanoke County Public Library's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Prices are set by Roanoke County Public Library and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Bent Mountain Library",
+    "name": "Bent Mountain Library",
+    "street": "10148 Tinsley Ln",
+    "city": "Bent Mountain",
+    "zip": "24059",
+    "geo": [
+     37.1544,
+     -80.12239
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Registration is required and seats are limited, so sign up on the library’s page before you make the drive up the mountain.",
+  "faq": [
+   [
+    "When is Santa at the Library at Bent Mountain Library in 2026?",
+    "Friday, December 11, 2026, 3 to 4 pm."
+   ],
+   [
+    "Where is Santa at the Library at Bent Mountain Library?",
+    "Bent Mountain Library, 10148 Tinsley Ln, Bent Mountain, VA 24059."
+   ],
+   [
+    "How much does Santa at the Library at Bent Mountain Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Santa at the Library at Bent Mountain Library for?",
+    "Ages 2 to 6."
+   ],
+   [
+    "Do you need to sign up for Santa at the Library at Bent Mountain Library?",
+    "Sign-up: required ahead of time. Details are on Roanoke County Public Library's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "santa story crafts",
+   "fl": "free",
+   "town": "Bent Mountain"
+  },
+  "hero_sub": "Stories, songs, a craft and a snack, then a visit with Santa, at the small Bent Mountain branch of the Roanoke County Public Library.",
+  "card": {
+   "tag": "Santa visit",
+   "date_badge": [
+    "Dec",
+    "11",
+    "Fri"
+   ],
+   "when": "Friday, December 11, 2026, 3 to 4 pm",
+   "where": "Bent Mountain Library, Bent Mountain",
+   "cost": "Free",
+   "ages": "Ages 2 to 6",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Bent Mountain, VA",
+  "hero_chips": [
+   "Dec 11",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Roanoke County Public Library.",
+  "card_pills": [
+   "Santa visit"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Friday, December 11, 2026, 3 to 4 pm",
+    ""
+   ],
+   [
+    "where",
+    "Bent Mountain Library",
+    "10148 Tinsley Ln, Bent Mountain"
+   ],
+   [
+    "cost",
+    "Free",
+    ""
+   ],
+   [
+    "ages",
+    "Ages 2 to 6",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Roanoke County Public Library"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Roanoke County Public Library.",
+  "organizer_url": "https://roanokecountyva.libcal.com/",
+  "dates_list": [
+   [
+    "Friday, December 11, 2026",
+    "3 pm to 4 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va",
+    "tag": "Christmas parade",
+    "name": "City of Roanoke Christmas Parade at Dickens of a Christmas",
+    "when": "Dec 11",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/dickens-of-a-christmas-night-3-roanoke-va",
+    "tag": "Holiday festival",
+    "name": "Dickens of a Christmas: the third Friday downtown",
+    "when": "Dec 18",
+    "where": "Roanoke",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/illuminights-at-explore-park-roanoke-va",
+    "tag": "Christmas lights",
+    "name": "Illuminights at Explore Park",
+    "when": "Dec 9",
+    "where": "Roanoke",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Santa at the Library at Bent Mountain Library in 2026?",
+    "Friday, December 11, 2026, 3 to 4 pm."
+   ],
+   [
+    "Where is Santa at the Library at Bent Mountain Library?",
+    "Bent Mountain Library, 10148 Tinsley Ln, Bent Mountain, VA 24059."
+   ],
+   [
+    "How much does Santa at the Library at Bent Mountain Library cost?",
+    "Free."
+   ],
+   [
+    "What ages is Santa at the Library at Bent Mountain Library for?",
+    "Ages 2 to 6."
+   ],
+   [
+    "Do you need to sign up for Santa at the Library at Bent Mountain Library?",
+    "Sign-up: required ahead of time. Details are on Roanoke County Public Library's page, linked on this page."
+   ],
+   [
+    "Who runs Santa at the Library at Bent Mountain Library?",
+    "Santa at the Library at Bent Mountain Library is hosted by Roanoke County Public Library. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://roanokecountyva.libcal.com/event/17406656",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://roanokecountyva.libcal.com/event/17406656"
+  }
+ }
+}

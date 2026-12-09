@@ -1,0 +1,231 @@
+{
+ "slug": "doves-and-dragons-holiday-special-forest-va",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Doves & Dragons: Harps and Harpsichord Holiday Special",
+  "start_date": "2026-12-19",
+  "end_date": "2026-12-19",
+  "start_time": "10:00",
+  "end_time": "",
+  "timezone": "America/New_York",
+  "website": "https://bedford.librarycalendar.com/",
+  "ticket_link": "https://bedford.librarycalendar.com/event/doves-dragons-harps-and-harpsichord-music-holiday-special-97680",
+  "venue_name": "Forest Library",
+  "venue_city": "Forest",
+  "venue_state": "VA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Bedford Public Library System",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Doves & Dragons: Harps and Harpsichord Holiday Special",
+  "title": "Doves & Dragons: Harps and Harpsichord Holiday Special 2026 | ",
+  "description": "Doves & Dragons: Harps and Harpsichord Holiday Special: Dec 19, Forest Library, Forest, VA. Free.",
+  "where_short": "Forest Library, Forest",
+  "when_long": "Saturday, December 19, 2026, from 10 am",
+  "when_short": "Dec 19",
+  "cost_short": "Free",
+  "ages_short": "All ages",
+  "about": [
+   "Doves & Dragons, a local harp and harpsichord duo, plays holiday favorites at the Forest Library."
+  ],
+  "ld_description": "Doves & Dragons, a local harp and harpsichord duo, plays holiday favorites at the Forest Library.",
+  "schedule_note": "Dates and times come from Bedford Public Library System's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Prices are set by Bedford Public Library System and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Forest Library",
+    "name": "Forest Library",
+    "street": "15583 Forest Rd",
+    "city": "Forest",
+    "zip": "24551",
+    "geo": [
+     37.36551,
+     -79.28485
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Saturday with Santa is at the same library the same morning, 10 am to noon, so you can do both.",
+  "faq": [
+   [
+    "When is Doves & Dragons: Harps and Harpsichord Holiday Special in 2026?",
+    "Saturday, December 19, 2026, from 10 am."
+   ],
+   [
+    "Where is Doves & Dragons: Harps and Harpsichord Holiday Special?",
+    "Forest Library, 15583 Forest Rd, Forest, VA 24551."
+   ],
+   [
+    "How much does Doves & Dragons: Harps and Harpsichord Holiday Special cost?",
+    "Free."
+   ],
+   [
+    "What ages is Doves & Dragons: Harps and Harpsichord Holiday Special for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Doves & Dragons: Harps and Harpsichord Holiday Special?",
+    "Sign-up: check the host’s page. Details are on Bedford Public Library System's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Roanoke and the Blue Ridge",
+    "url": "/virginia-events/roanoke-blue-ridge/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Virginia",
+   "url": "/christmas-events/virginia"
+  },
+  "filter": {
+   "ty": "show",
+   "fl": "free",
+   "town": "Forest"
+  },
+  "hero_sub": "Doves & Dragons, a local harp and harpsichord duo, plays holiday favorites at the Forest Library..",
+  "card": {
+   "tag": "Holiday concert",
+   "date_badge": [
+    "Dec",
+    "19",
+    "Sat"
+   ],
+   "when": "Saturday, December 19, 2026, from 10 am",
+   "where": "Forest Library, Forest",
+   "cost": "Free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Forest, VA",
+  "hero_chips": [
+   "Dec 19",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Bedford Public Library System.",
+  "card_pills": [
+   "Holiday concert"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, December 19, 2026, from 10 am",
+    ""
+   ],
+   [
+    "where",
+    "Forest Library",
+    "15583 Forest Rd, Forest"
+   ],
+   [
+    "cost",
+    "Free",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Bedford Public Library System"
+   ],
+   [
+    "Sign-up",
+    "Check the host’s page"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Bedford Public Library System.",
+  "organizer_url": "https://bedford.librarycalendar.com/",
+  "dates_list": [
+   [
+    "Saturday, December 19, 2026",
+    "10 am"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/christmas-concert-with-riddle-on-the-harp-forest-va",
+    "tag": "Holiday concert",
+    "name": "Christmas Concert with Riddle on the Harp",
+    "when": "Dec 9",
+    "where": "Forest",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/saturday-with-santa-forest-va",
+    "tag": "Santa visit",
+    "name": "Saturday with Santa at Forest Library",
+    "when": "Dec 19",
+    "where": "Forest",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More Christmas events in Roanoke and the Blue Ridge",
+  "quick": [
+   [
+    "When is Doves & Dragons: Harps and Harpsichord Holiday Special in 2026?",
+    "Saturday, December 19, 2026, from 10 am."
+   ],
+   [
+    "Where is Doves & Dragons: Harps and Harpsichord Holiday Special?",
+    "Forest Library, 15583 Forest Rd, Forest, VA 24551."
+   ],
+   [
+    "How much does Doves & Dragons: Harps and Harpsichord Holiday Special cost?",
+    "Free."
+   ],
+   [
+    "What ages is Doves & Dragons: Harps and Harpsichord Holiday Special for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Doves & Dragons: Harps and Harpsichord Holiday Special?",
+    "Sign-up: check the host’s page. Details are on Bedford Public Library System's page, linked on this page."
+   ],
+   [
+    "Who runs Doves & Dragons: Harps and Harpsichord Holiday Special?",
+    "Doves & Dragons: Harps and Harpsichord Holiday Special is hosted by Bedford Public Library System. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://bedford.librarycalendar.com/event/doves-dragons-harps-and-harpsichord-music-holiday-special-97680",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://bedford.librarycalendar.com/event/doves-dragons-harps-and-harpsichord-music-holiday-special-97680"
+  }
+ }
+}

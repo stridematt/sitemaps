@@ -1,8 +1,10 @@
 // Flagship city pages (EXT_PAGES) are never sent with a noindex, whatever the origin or other rules say.
 import assert from "node:assert/strict";
-import { flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, RTT_NOINDEX, healerFor } from "../src/index.js";
+import { flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, RTT_NOINDEX, healerFor, FLAGSHIP_HOLD } from "../src/index.js";
 let n = 0;
-for (const p of EXT_PAGES) assert.ok(!RTT_NOINDEX.has(p), `flagship ${p} is in RTT_NOINDEX`), n++;
+for (const p of EXT_PAGES) assert.ok(!RTT_NOINDEX.has(p) || FLAGSHIP_HOLD.has(p), `flagship ${p} is in RTT_NOINDEX`), n++;
+// a held guide (new, waiting for Matt) keeps its noindex
+for (const p of FLAGSHIP_HOLD) assert.ok(RTT_NOINDEX.has(p) && EXT_PAGES.has(p), `held guide ${p} is in RTT_NOINDEX and the flagship list`);
 assert.ok(EXT_PAGES.has("/california-events/los-angeles/best-christmas-activities"));
 const h = '<html><head><meta name="robots" content="noindex, follow, max-image-preview:large"><title>x</title></head><body><p>noindex</p></body></html>';
 const o = flagshipIndexable(h);
