@@ -492,6 +492,15 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.equal(TR.trMuseumFold(o), o, "runs once");
     assert.equal(TR.trMuseumFold(h.replace("amx-page", "")), h.replace("amx-page", ""), "only on upgraded pages");
   }
+  // the passport, coloring book and share buttons move into the new contact card, ids kept
+  { const g = '<div class="rtt-route-facts rtt-mp-glance"><p class="rtt-route-facts__k">Test Railroad at a glance</p><dl><dt>Hours</dt><dd>Weekends</dd><dt>Admission</dt><dd>$10</dd><dt>Best ages</dt><dd>All ages</dd></dl></div>';
+    const c = '<div class="rtt-mp-contact" id="contact"><ul class="rtt-mp-contact__list"><li><span>Phone</span><a href="tel:+15550000000">(555) 000-0000</a></li></ul><div class="rtt-mp-acts"><a class="rtt-mp-act" href="https://rail.example/">Museum website</a></div></div>';
+    const row = '<p class="rtt-mp-row"><button type="button" class="rtt-mu-pass" data-pass="ST:test">We have been here</button><a class="rtt-mp-cb" id="coloringbooks" href="/s/x.pdf">Free coloring book</a><span class="rtt-hx-share"><button type="button" class="rtt-hx-share__btn" data-share>Send it</button></span></p>';
+    const o = TR.trMuseumPanel2(`<html><head></head><body><div class="rtt-post amx-page"><div class="rtt-mp-panel">${g}${c}</div>${row}</div></body></html>`, "/museums/test", null);
+    assert.ok(!o.includes('class="rtt-mp-row"'), "row removed from its old spot");
+    const k = o.indexOf('<div class="rtt-mp2__keep">'), ci = o.indexOf('id="contact"');
+    assert.ok(k > ci && o.indexOf('id="coloringbooks"') > k && o.includes('data-pass="ST:test"') && o.includes("data-share"), "buttons inside the contact card, ids and hooks kept");
+  }
   // the guard script removes a Signed Copy item that a menu swap adds after load
   { const o = await serve("/museums/arkansas-and-missouri-railroad-springdale");
     const w = new JSDOM(o, { runScripts: "dangerously" }).window;
