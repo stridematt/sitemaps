@@ -55,3 +55,10 @@ member town pages to this guide.
   new `guideSkip` setting keeps them out of the description, which names Monticello's Family Holiday Tour (the landmark)
   and Winter Wander. The weekend page leads with the Fredericksburg Candlelight Tour (December 12 and 13 only).
 - The description says "across Virginia" (a wk-cities file with `placeWord` "state").
+
+**Dec 9 2026, every Virginia event on the weekend page (Matt):** the state weekend page counted only the state guide's
+own cards. `pool` in `virginia-va.js` lists the other Virginia guides (Richmond, Northern Virginia, Hampton Roads, Norfolk,
+Virginia Beach, Roanoke and the Blue Ridge); `serveWeekend` fetches their guide pages and `wkPoolMerge` adds their cards
+to the state guide's page before the weekend page is built, so the title, heading, day lists, areas and Event schema
+cover the whole state. An event on two guides (same event page or card id) is kept once; other guides' past cards are
+left out. Test: `worker/test/wkpool.test.mjs`.
