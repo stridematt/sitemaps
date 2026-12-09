@@ -1708,7 +1708,7 @@ function trMuseumXmasQs(live, main) {
   if (ages) q.push([`What ages ${many ? "are the Christmas trains" : `is ${the(main)}`}${at(main)} best for?`, ages]);
   const bk = live.filter((t) => trBk(t)), sold = live.filter((t) => !trBk(t) && t.sold_out);
   const how = bk.length
-    ? `Tap Book instantly${bk.length > 1 ? " under the train you want" : ""} near the top of this page. You pick a date and time and pay in the railroad's secure FareHarbor checkout, which opens in a new tab, and your tickets come by email from the railroad.${sold.length ? ` ${sold.map(nm).join(" and ")} ${sold.length > 1 ? "are" : "is"} sold out for ${Y}; tap Get 2027 alerts to hear when tickets go on sale.` : ""}`
+    ? `Tap Book instantly${bk.length > 1 ? " under the train you want" : ""} near the top of this page. You pick a date and time and pay in the railroad's secure FareHarbor checkout, which opens in a new tab, and the railroad emails your booking confirmation.${sold.length ? ` ${sold.map(nm).join(" and ")} ${sold.length > 1 ? "are" : "is"} sold out for ${Y}; tap Get 2027 alerts to hear when tickets go on sale.` : ""}`
     : sold.length ? `${the(main)} is sold out for ${Y}. Tap Get 2027 alerts near the top of this page and we will email you as soon as ${Y + 1} tickets go on sale.` : "";
   if (how) q.push([`How do I book ${many ? "Christmas train" : nm(main)} tickets${at(main)}?`, how]);
   return q.map(([a, b]) => [a.replace(/^What ages is the the /i, "What ages is the "), b.replace(/\.\.+/g, ".").replace(/^[a-z]/, (c) => c.toUpperCase())]);
