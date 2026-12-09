@@ -390,7 +390,11 @@
   "season": "November 27 to 29; weekends in December plus December 10, 17, 22 and 23, 2026; departures at 9:30 am, 11:30 am and 1:30 pm",
   "note": "The railroad's booking calendar adds weekday trains on December 10, 17, 22 and 23.",
   "source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
-  "checked": "2026-12-03"
+  "checked": "2026-12-09",
+  "price": "Coach $27 adults, $21 ages 4 to 12, 3 and under free; Comfort Class $39, $26 and $16; Observation Dome $53, $45 and $34",
+  "price_low": 21,
+  "price_high": 53,
+  "tickets": "On sale now; on December 9, 2026 every remaining train (December 10 to 23) still had seats in coach, with Comfort Class and the Observation Dome down to a few seats on some trains"
  },
  "ct-east-windsor-storytime-trolley": {
   "status": "update",
@@ -3005,7 +3009,8 @@
  "nh-conway-evening": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/667101/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
+  "tickets": "On sale now; on December 9, 2026 every remaining show from December 10 to 23 still had seats on the booking calendar",
   "price": "Coach $75, First Class $90, Upper Dome $105",
   "price_low": 75,
   "price_high": 105,

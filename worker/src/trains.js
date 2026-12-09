@@ -2529,6 +2529,21 @@ var MUSEUM_HERO = {
       { key: "brw-flemington-snow", w: 1179, h: 786, src: "https://cdn.filestackcontent.com/rotate=deg:exif/seTrQSKtSae6guqKSHDp", alt: "The white Flemington station building with a wreath and a green Black River diesel beside it in light snow", cap: "Flemington Station in the snow" },
     ],
   },
+  // Dec 9 2026: the Christmas photo first (playbook 3), from the Journey to the North Pole North Conway FareHarbor
+  // item (667101): Boston & Maine F unit 4266 with a Christmas wreath in the snow beside the North Conway station; the
+  // 21:9 crop at 50% 58% keeps the wreath, the number board and the depot's tower.
+  "/museums/conway-scenic-railroad-north-conway-new-hampshire": {
+    variant: "band",
+    credit: { name: "Conway Scenic Railroad", url: "https://www.conwayscenic.com/" },
+    photos: [
+      { key: "csr-xmas-4266", w: 1642, h: 864, src: "https://cdn.filestackcontent.com/rotate=deg:exif/e9ZrbNMwSXqu4OCTFiHD", alt: "A maroon and gold Boston and Maine diesel, number 4266, with a Christmas wreath on its nose, standing in snow beside the North Conway station", cap: "A wreath on No. 4266 at North Conway" },
+    ],
+    more: [
+      { key: "csr-santa", w: 1920, h: 1616, src: "https://cdn.filestackcontent.com/rotate=deg:exif/0t7O8H4VR9yIZVPWOuOa", alt: "Santa in his red suit and hat smiling in a decorated railroad car", cap: "Santa aboard Santa's Holiday Special" },
+      { key: "csr-depot-snow", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/rotate=deg:exif/xbzlxLDVTwKX3vRSmuRP", alt: "A red diesel with a snowplow beside the yellow North Conway station at sunrise after a snowfall", cap: "The North Conway station on a winter morning" },
+      { key: "csr-notch-252", w: 1800, h: 1140, src: "https://cdn.filestackcontent.com/rotate=deg:exif/SKObkOpHRQ2usNm1Mv7D", alt: "A yellow and green diesel, number 252, leading a train through snow with Mount Washington white behind it", cap: "The Mountaineer in winter, Mount Washington behind" },
+    ],
+  },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     variant: "band",
     credit: { name: "Cape May Seashore Lines", url: "https://www.seashorelines.org/" },

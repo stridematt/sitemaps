@@ -148,10 +148,27 @@ export const MUSEUM_XMAS = {
     why: "Dec 8 2026, last 90 days: 'colebrookdale railroad tickets' (916 impressions, position 7.5) leads by far; then 'boyertown christmas train' (59), 'colebrookdale railroad' (53), 'boyertown train ride' (52), 'boyertown train' (50), 'colebrookdale railroad tickets for seniors' (43, position 4), 'boyertown santa train' (37) and 'colebrookdale railroad ticket prices' (36). Dinner and car names ('dining car', 'woodland car', 'beaver car', 'boyertown train dinner tickets') follow, so the H1 names the dinner trains too." },
   "/museums/conway-scenic-railroad-north-conway-new-hampshire": {
     rides: ["nh-conway-day", "nh-conway-evening"],
-    titles: ["Conway Scenic Railroad Tickets {year}: Christmas Trains", "Conway Scenic Railroad {year}: North Conway Christmas"],
-    h1: "Conway Scenic Railroad: Christmas Trains in North Conway ({year})",
+    // Dec 9 2026 (museum agent A, to the Colebrookdale standard; the post was also converted to the A&M design). Search
+    // Console, 90 days to Dec 8: the museum page owns the railroad's name with tickets and prices ('conway scenic
+    // railroad tickets' 334 impressions at position 8.3, 0% CTR; 'north conway scenic railroad ticket prices' 16 at 5.3;
+    // 'north conway scenic railroad tickets' 13 at 7.5; 'conway scenic railroad ticket prices for seniors' 12 at 3.2).
+    // The official site ranks first for the brand, so the title wins the second click with Prices and Schedule. The
+    // Christmas ride pages own their own names ('north conway polar express 2026' 76 at 5.9 on the Journey to the North
+    // Pole page), so no train is named in the title, H1 or description.
+    titles: ["Conway Scenic Railroad Tickets {year}: Prices and Schedule", "North Conway Scenic Railroad Tickets {year}: Prices"],
+    h1: "Conway Scenic Railroad Tickets and Schedule: Valley, Crawford Notch, Snow and Christmas Trains ({year})",
+    desc: "Conway Scenic Railroad tickets for {year}: prices and schedule for every valley, Crawford Notch, snow and Christmas train from North Conway, with live prices.",
     lead: "Conway Scenic Railroad's Christmas trains: Santa's Holiday Special by day, and Journey to the North Pole by night from North Conway.",
-    why: "'conway scenic railroad tickets' (232) leads, then ticket price variants." },
+    // facts: National Register nomination, North Conway Depot and Railroad Yard (listed 1979; station 1874, architect
+    // Nathaniel J. Bradlee, said to have been inspired by a Portsmouth, Great Falls and Conway Railroad official's visit to
+    // Russia, original black walnut wainscoting, terminus for ski trains from Boston from the 1930s to the 1950s, four-stall
+    // roundhouse believed built at the same time by the same carpenters, turntable worked by the locomotives' air
+    // brakes); conwayscenic.com Our Story (lines of 1871 and 1872, Levy and Reed bought the property in 1965, Dwight
+    // Smith arrived on a re-created Snow Train in February 1968, first 94 tickets on August 4, 1974, Mountain Division
+    // since 1995)
+    histLine: "The 1874 station built after a trip to Russia, and the Snow Train that brought its rescuer to town",
+    hook: "North Conway's station went up in 1874 for the Portsmouth, Great Falls and Conway Railroad, designed by Nathaniel J. Bradlee and said to have been inspired by a railroad official's trip to Russia: twin towers, a curved mansard roof and black walnut wainscoting that is still inside. From the 1930s to the 1950s it was the end of the line for ski trains from Boston. In February 1968 a re-created Snow Train brought Dwight Smith to town, and he saw the old station, the roundhouse and the mountains and set out to save them. On August 4, 1974, his railroad sold its first 94 tickets, and your family still boards at that 1874 depot, with the old roundhouse beside the yard.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 3 clicks, 637 impressions, position 11.4; Journey to the North Pole page 3 from 413, Santa's Holiday Special page 3 from 224). Museum page queries with 20+ impressions: 'conway scenic railroad tickets' (334, position 8.3, 0% vs 3%, under), 'conway scenic railroad' (35, 13.5, 0% vs 1.5%, under). Under 20: 'north conway scenic railroad ticket prices' (16, 5.3), 'north conway scenic railroad tickets' (13, 7.5), 'conway scenic railroad ticket prices for seniors' (12, 3.2, 1 click), 'conway scenic railroad prices' (6, 5.7), 'conway railroad tickets' (6, 5.8). The old title ('Conway Scenic Railroad Tickets {year}: Christmas Trains') was under its line on the tickets search, so the new one promises the prices and the schedule. Recheck 'conway scenic railroad tickets' 28 days after this ships." },
   "/museums/cooperstown-and-charlotte-valley-railroad-milford-new-york": {
     rides: ["ny-milford"],
     titles: ["Cooperstown & Charlotte Valley Railroad {year}: Santa Train", "Milford NY Santa Claus Express {year}"],
