@@ -2384,6 +2384,23 @@ var MUSEUM_HERO = {
       { key: "hod-foliage", w: 2001, h: 1137, src: "https://cdn.filestackcontent.com/FkLrivmDT2OrUpPuB4ng", alt: "A black Calera and Shelby diesel locomotive with yellow stripes pulling red coaches over a low trestle through autumn woods", cap: "The Calera & Shelby in the fall woods" },
     ],
   },
+  "/museums/south-carolina-railroad-museum-winnsboro": {
+    variant: "band",
+    credit: { name: "South Carolina Railroad Museum", url: "https://www.scrm.org/" },
+    // Dec 9 2026 (Matt: the first photo is a Christmas train photo): Santa stepping down from one of the museum's
+    // double-deck coaches with his sleigh bells, the photo on its North Pole Express FareHarbor item (665567). The
+    // original is 2048x1077, and the band's 21:9 crop at 50% 58% cut Santa's face at the eyes, so the source is cropped to
+    // the top 2048x878 (21:9 already): hat, face and bells stay in frame on desktop and phone
+    photos: [
+      { key: "scrm-npe-santa", w: 2048, h: 878, src: "https://cdn.filestackcontent.com/crop=dim:[0,0,2048,878]/jwhAv0uQ7CRbqKKjMwHs",
+        alt: "Santa in a red suit and blue-banded hat holding a strap of sleigh bells as he steps down from the door of a silver, blue and orange double-deck coach", cap: "Santa steps off the North Pole Express at Winnsboro" },
+    ],
+    more: [
+      { key: "scrm-santa-claus", w: 1500, h: 1457, src: "https://www.rallytakesthetrain.com/s/z6smm8tprl51v98yaes4xqxe5mtdwx", alt: "Santa and Mrs. Claus holding two little boys at the South Carolina Railroad Museum", cap: "Santa and Mrs. Claus at the museum in December" },
+      { key: "scrm-diner", w: 1500, h: 1125, src: "https://www.rallytakesthetrain.com/s/qc3r8iosgdgwexop9t28xvq49r7nu2", alt: "The museum's 1924 dining car with red tablecloths and rows of tables for four", cap: "The 1924 Lake Rion dining car" },
+      { key: "scrm-open-air", w: 960, h: 463, src: "https://www.rallytakesthetrain.com/s/hvpvjvmb0zk545t5yhuho7nwaskl42", alt: "Riders in a roofed open-air car with a red caboose coupled behind it", cap: "The open-air car on the Rockton, Rion and Western" },
+    ],
+  },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
     variant: "band",
     credit: { name: "Saratoga Corinth & Hudson Railway", url: "https://corinthtrain.com/" },
