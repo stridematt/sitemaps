@@ -75,8 +75,103 @@ function museumLean(html, path) {
   if (!html || !MUSEUM_GUIDE_RE.test(path || "") || !html.includes("amx-page") || html.includes('id="rtt-yt-css"') || html.includes("data-rtt-lean")) return html;
   let out = museumLeanOnly(html);
   out = out.replace(/<body\b([^>]*)>/, (m, a) => /data-no-rbo/.test(a) ? m : `<body${a} data-no-rbo data-rtt-lean>`);
-  return museumPolish(ytFacade(out));
+  return museumPolish(ytFacade(museumLd(out)));
 }
+/* Dec 8 2026 (Matt: "audit the schema to make sure that these pages signal to ai search engines and that tickets are
+   for sale and that the structured data is 100% perfect"). On an upgraded guide the structured data arrives in several
+   blocks: Squarespace's own WebSite and Article, the post's page graph (museum, trips, FAQ, breadcrumbs), the Worker's
+   Christmas Events (rtt-mx-ld) and photos (rtt-mh-ld), and the site-wide brand graph (the book, its videos). Search
+   engines read each block on its own, so the page ends with one graph that says one thing:
+   - Squarespace's WebSite and Article leave (the graph has the WebPage and BlogPosting), and so does the site-wide
+     brand graph (the book and its videos are off topic on a museum guide; the graph keeps #org).
+   - The photos join the museum node; the first photo is the WebPage's primaryImageOfPage and the article's image.
+   - Each Christmas Event takes its ticket range from the matching trip (same FareHarbor item: lowest to highest fare,
+     in stock, sold by the railroad), the page's lead photo, and the museum's street address and coordinates.
+   - The museum's event list holds only Events that are on the page.
+   - A video described twice is described once.
+   - The WebPage name and description and the article headline follow the page's title, description and H1. */
+function museumLd(html) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json"([^>]*)>([\s\S]*?)<\/script>/g)].map((m) => {
+    let j = null; try { j = JSON.parse(m[2]); } catch (e) { j = null; }
+    return { all: m[0], attrs: m[1], j, nodes: j ? (Array.isArray(j["@graph"]) ? j["@graph"] : Array.isArray(j) ? j : [j]) : [] };
+  });
+  const typeOf = (n) => [].concat(n && n["@type"] || []);
+  const main = blocks.find((b) => b.nodes.some((n) => typeOf(n).includes("Museum") && /#museum$/.test(n["@id"] || "")));
+  if (!main || !main.j || !Array.isArray(main.j["@graph"])) return html;
+  const G = main.j["@graph"], byId = new Map(G.filter((n) => n["@id"]).map((n) => [n["@id"], n]));
+  const museum = G.find((n) => typeOf(n).includes("Museum")), site = "https://www.rallytakesthetrain.com/#";
+  const drop = new Set();
+  for (const b of blocks) {
+    if (b === main || !b.j) continue;
+    const ids = b.nodes.map((n) => n["@id"] || "");
+    if (b.nodes.length === 1 && !ids[0] && /^(WebSite|Article)$/.test(typeOf(b.nodes[0])[0] || "")) { drop.add(b); continue; }
+    if (ids.every((id) => id.startsWith(site)) && byId.has(site + "org")) {
+      const o = b.nodes.find((n) => n["@id"] === site + "org"), mo = byId.get(site + "org");
+      if (o) for (const [k, v] of Object.entries(o)) if (!(k in mo) && !/book|video|subjectOf|owns|brand/i.test(k)) mo[k] = v;
+      drop.add(b); continue;
+    }
+    if (/id="rtt-mh-ld"/.test(b.attrs)) {
+      for (const n of b.nodes) {
+        if (n["@id"] === museum["@id"] && !n["@type"]) { const im = [].concat(n.image || []); museum.image = [...im, ...[].concat(museum.image || []).filter((x) => !im.some((y) => JSON.stringify(y) === JSON.stringify(x)))]; }
+        else if (n["@id"] && !byId.has(n["@id"])) { G.push(n); byId.set(n["@id"], n); }
+      }
+      drop.add(b);
+    }
+  }
+  const photo = G.find((n) => typeOf(n).includes("ImageObject") && n.contentUrl);
+  const itemOf = (u) => (String(u || "").match(/\/items\/(\d+)\//) || [])[1] || "";
+  const trips = G.filter((n) => typeOf(n).includes("TouristTrip") && n.offers);
+  const place = (loc) => {
+    if (!loc || !museum) return loc;
+    const a = museum.address && typeof museum.address === "object" ? museum.address : null;
+    return { ...loc, ...(a ? { address: { ...a } } : {}), ...(museum.geo ? { geo: { ...museum.geo } } : {}) };
+  };
+  const seller = byId.get(museum["@id"].replace(/#museum$/, "#operator")) ? { "@id": museum["@id"].replace(/#museum$/, "#operator") } : undefined;
+  const tidyEvent = (ev) => {
+    const it = itemOf(ev.offers && ev.offers.url), trip = it && trips.find((t) => itemOf(t.offers.url) === it);
+    if (trip && trip.offers) ev.offers = { "@type": "AggregateOffer", priceCurrency: trip.offers.priceCurrency || "USD", lowPrice: trip.offers.lowPrice, highPrice: trip.offers.highPrice, availability: "https://schema.org/InStock", url: ev.offers.url, ...(seller ? { seller } : {}) };
+    if (!ev.image && photo) ev.image = [photo.contentUrl];
+    ev.location = place(ev.location);
+    for (const s of [].concat(ev.subEvent || [])) { s.location = place(s.location); if (!s.image && photo) s.image = [photo.contentUrl]; }
+    return ev;
+  };
+  for (const b of blocks) {
+    if (!/id="rtt-mx-ld"/.test(b.attrs) || !b.j) continue;
+    for (const n of b.nodes) if (typeOf(n).includes("Event") && n["@id"] && !byId.has(n["@id"])) { G.push(tidyEvent(n)); byId.set(n["@id"], n); }
+    drop.add(b);
+  }
+  for (const n of G) if (typeOf(n).includes("Event") && !n.image && photo) n.image = [photo.contentUrl];
+  const events = G.filter((n) => typeOf(n).includes("Event") && n["@id"]);
+  museum.event = events.map((n) => ({ "@id": n["@id"] }));
+  if (!museum.event.length) delete museum.event;
+  // a video described twice: keep the first, point every reference at it
+  const seen = new Map(), alias = new Map();
+  for (const n of G) if (typeOf(n).includes("VideoObject")) { const k = n.embedUrl || n.contentUrl; if (!k) continue; if (seen.has(k)) alias.set(n["@id"], seen.get(k)); else seen.set(k, n["@id"]); }
+  // the book is not promoted on museum guides: its node leaves, and every reference left pointing at nothing goes too
+  let graph = G.filter((n) => !alias.has(n["@id"]) && !typeOf(n).includes("Book"));
+  const defined = new Set(), walkDef = (o) => { if (Array.isArray(o)) return o.forEach(walkDef); if (o && typeof o === "object") { if (o["@id"] && Object.keys(o).length > 1) defined.add(o["@id"]); Object.values(o).forEach(walkDef); } };
+  graph.forEach(walkDef); for (const a of alias.values()) defined.add(a);
+  const isRef = (o) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).length === 1 && o["@id"];
+  const scrub = (o) => {
+    if (Array.isArray(o)) return o.map(scrub).filter((x) => x !== undefined && !(isRef(x) && !defined.has(x["@id"]) && !alias.has(x["@id"])));
+    if (o && typeof o === "object") { const r = {}; for (const [k, v] of Object.entries(o)) { if (isRef(v) && !defined.has(v["@id"]) && !alias.has(v["@id"])) continue; const w = scrub(v); if (Array.isArray(w) && !w.length && Array.isArray(v) && v.length) continue; r[k] = w; } return r; }
+    return o;
+  };
+  graph = graph.map(scrub);
+  const page = graph.find((n) => typeOf(n).includes("WebPage")), post = graph.find((n) => typeOf(n).includes("BlogPosting"));
+  const un = (s) => String(s || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&#x27;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+  const title = un((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1]), desc = un((html.match(/<meta name="description" content="([^"]*)"/) || [])[1]);
+  const h1 = un((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [])[1]);
+  if (page) { if (title) page.name = title; if (desc) page.description = desc; if (photo) page.primaryImageOfPage = { "@id": photo["@id"] }; }
+  if (post) { if (h1) post.headline = h1.length <= 110 ? h1 : post.headline; if (desc) post.description = desc; if (photo && !post.image) post.image = [{ "@id": photo["@id"] }]; }
+  main.j["@graph"] = graph;
+  let out = JSON.stringify(main.j).replace(/</g, "\\u003c");
+  for (const [from, to] of alias) out = out.split(JSON.stringify(from)).join(JSON.stringify(to));
+  let res = html.replace(main.all, () => `<script type="application/ld+json"${main.attrs}>${out}</script>`);
+  for (const b of drop) res = res.replace(b.all, "");
+  return res;
+}
+
 /* Dec 8 2026 (Matt: "mobile responsiveness, ada compliance ... make sure nothing is random ai slop ... polish and put
    final touches on it so it feels modern"): on the upgraded guides, the parts still drawn in the old style are redrawn
    in the A&M design, and the findings of the QA pass are fixed:
@@ -101,7 +196,7 @@ function museumPolish(html) {
     const body = inner.replace(/<tr>([\s\S]*?)<\/tr>/g, (r, cells) => { let i = 0; return "<tr>" + cells.replace(/<(td|th)(\s[^>]*)?>/g, (c, tag, at) => { const lab = heads[i++] || ""; return `<${tag}${at || ""}${lab && tag === "td" ? ` data-label="${lab}"` : ""}>`; }) + "</tr>"; });
     return `<div class="amx-tbl amx-tbl--stack">${body}</div>`;
   });
-  return out.replace("</head>", () => POLISH_CSS + "</head>").replace(/<\/body>(?![\s\S]*<\/body>)/, () => POLISH_JS + "</body>");
+  return out.replace("</head>", () => POLISH_CSS + "</head>").replace(/<\/body>(?![\s\S]*<\/body>)/, () => POLISH_JS + FOLD_AD_JS + TRACK_JS + "</body>");
 }
 const POLISH_CSS = `<style id="rtt-amxp-css">
 html body .rtt-rv{opacity:1!important;transform:none!important;transition:none!important}
@@ -176,10 +271,40 @@ html body aside.rtt-ad p.rtt-ad__label a.rtt-af-link,html body .rtt-ad p.rtt-ad_
  html body .rtt-post.rtt-post .amx-tbl--stack td::before{content:attr(data-label);display:block;margin:0 0 2px;font:700 13px/1.3 "Nunito",sans-serif;color:#5f554f}
 }
 </style>`;
+/* Dec 8 2026 (Matt: "when a collapsed section is opened I would like a ad to appear at the bottom of the section"):
+   the first time a reader opens a section (a section open when the page loads gets none until the reader opens it), one in-article AdSense unit (fluid, slot 8923300643) goes at the bottom of
+   its body, above "Close this section". Made only on open, so a closed section never holds an ad with no width, and
+   never for ad-free pass holders or in the kids view. window.rttNoAds is not read: museum pages are on the site's
+   kids-facing list but take ads in the grown-ups view, as the in-content flow ads do. AdSense loads through the site's consent gate when it is not on
+   the page yet. GA4: museum_fold_ad {section}. */
+const FOLD_AD_JS = `<script id="rtt-mfad-js" data-cfasync="false">(function(w,d){
+var PUB="ca-pub-9969492367151468",SLOT="8923300643",KEY="-hh+z+68-1u-8p",H=d.documentElement;
+function off(){try{if(H.classList.contains("rtt-adfree")||H.classList.contains("rtt-kids-mode")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}
+function lib(){if(d.querySelector('script[src*="adsbygoogle.js"]'))return;var s=d.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+PUB;d.head.appendChild(s)}
+function put(f){if(f._ad||!f.open||off())return;var b=f.querySelector(".rtt-mf__b")||f,end=b.querySelector(".rtt-mf__end");f._ad=1;
+var a=d.createElement("aside");a.className="rtt-ad rtt-ad--fold";a.setAttribute("aria-label","Advertisement");a.innerHTML='<p class="rtt-ad__label">Advertisement</p><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="'+KEY+'" data-ad-client="'+PUB+'" data-ad-slot="'+SLOT+'"></ins>';
+if(end&&end.parentNode)end.parentNode.insertBefore(a,end);else b.appendChild(a);
+(w.rttAdGate||function(g){g()})(function(){lib();try{if(w.rttAdPush)w.rttAdPush(a);else(w.adsbygoogle=w.adsbygoogle||[]).push({})}catch(e){}});
+try{w.gtag&&w.gtag("event","museum_fold_ad",{section:f.getAttribute("data-mf")||""})}catch(e){}}
+[].forEach.call(d.querySelectorAll("details.rtt-mf"),function(f){var pre=f.open;f.addEventListener("toggle",function(){if(pre&&!f._seen){f._seen=1;if(f.open)return}if(f.open)setTimeout(function(){put(f)},60)})});
+})(window,document);</script>
+<style id="rtt-mfad-css">html body .rtt-post.rtt-post aside.rtt-ad--fold{display:block;clear:both;margin:26px 0 0!important;padding:10px 0 12px!important;border-top:1px solid #e2d9cc;border-bottom:1px solid #e2d9cc;background:none!important;min-height:0}html body .rtt-post.rtt-post aside.rtt-ad--fold p.rtt-ad__label{margin:0 0 6px!important;font:700 12px/1.5 "Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#5f554f!important}</style>`;
+/* Dec 8 2026 (Matt: "make sure that google analytics is fully set up to measure this page"): what the page already
+   sends (fareharbor_paid_click on every ticket button, museum_fold_open, quick_nav, museum_video_play, generate_lead)
+   missed the two partner sections. museum_section_view {section} fires once when the hotels map, the things to do
+   widget or the Christmas card is half on screen; museum_partner_click {partner: stay22|viator} fires when a tap goes
+   into the hotel map or the tours widget (both are frames, so the tap is seen as the page losing focus to them). */
+const TRACK_JS = `<script id="rtt-amxt-js" data-cfasync="false">(function(w,d){
+function ev(n,p){try{w.gtag&&w.gtag("event",n,p)}catch(e){}}
+var S=[["hotels","hotels"],["things-to-do","things_to_do"],["christmas-train","christmas"]];
+if(w.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);ev("museum_section_view",{section:e.target.getAttribute("data-tsec")})}})},{threshold:.5});
+S.forEach(function(x){var el=d.getElementById(x[0]);if(el){el.setAttribute("data-tsec",x[1]);io.observe(el)}})}
+var done={};w.addEventListener("blur",function(){setTimeout(function(){var f=d.activeElement;if(!f||f.tagName!=="IFRAME")return;var k=f.closest("[data-vi-widget-ref]")?"viator":/stay22/.test(f.src||"")?"stay22":"";if(!k||done[k])return;done[k]=1;ev("museum_partner_click",{partner:k})},0)});
+})(window,document);</script>`;
 const POLISH_JS = `<script id="rtt-amxp-js" data-cfasync="false">(function(d){
 function t(){[].forEach.call(d.querySelectorAll("[data-vi-widget-ref] iframe:not([title])"),function(f){f.setAttribute("title","Tours and activities from Viator")});[].forEach.call(d.querySelectorAll("aside.rtt-ad[aria-label=\\"Advertisement\\"]"),function(a,i){a.setAttribute("aria-label","Advertisement "+(i+1))})}
 t();if(window.MutationObserver){var n=0,o=new MutationObserver(function(){t();if(++n>40)o.disconnect()});o.observe(d.body,{childList:true,subtree:true});setTimeout(function(){o.disconnect()},30000)}
 })(document);</script>`;
 
 
-export { museumLean, museumLeanOnly, ytFacade, museumPolish, MUSEUM_LEAN, MUSEUM_GUIDE_RE };
+export { museumLean, museumLeanOnly, ytFacade, museumPolish, museumLd, MUSEUM_LEAN, MUSEUM_GUIDE_RE };

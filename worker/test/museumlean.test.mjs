@@ -2,7 +2,7 @@
 // YouTube as a tap-to-play poster, and hotels (Stay22) and things to do (Viator) before the internal links.
 // Run: node test/museumlean.test.mjs
 import assert from "node:assert/strict";
-import { museumLean, museumPolish, MUSEUM_LEAN } from "../src/museum-lean.js";
+import { museumLean, museumPolish, museumLd, MUSEUM_LEAN } from "../src/museum-lean.js";
 import { muStayDo } from "../src/index.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok  ", name); };
 const blocks = MUSEUM_LEAN.map(([sig], i) => i < 10 ? `<style>${sig} x{}</style>` : `<script>(function(){ ${sig} })()</script>`).join("");
@@ -55,5 +55,37 @@ t("polish: unrelated Previous/Next, read time, duplicate links box and card eyeb
   assert.ok(o.includes('<span>Free coloring book</span><span class="rtt-sr"> (PDF, no email needed)</span>'), "link name starts with its visible words");
   assert.ok(o.includes('id="rtt-amxp-css"') && o.includes('id="rtt-amxp-js"') && o.includes(".rtt-rv{opacity:1!important"), "styles, script, no scroll fade");
   assert.ok(o.includes("Updated <time>December 8</time>"), "the rest of the header stays");
+  assert.ok(o.includes(`id="rtt-mfad-js"`) && o.includes(`data-ad-slot="'+SLOT+'"`) && o.includes(`SLOT="8923300643"`), "an ad for each section the reader opens");
+  assert.ok(o.includes(`id="rtt-amxt-js"`) && o.includes("museum_partner_click"), "partner sections measured");
+});
+t("schema: one graph, Events sell tickets with prices and place, no off-topic or dangling nodes", () => {
+  const M = "https://www.rallytakesthetrain.com/museums/x#", S = "https://www.rallytakesthetrain.com/#";
+  const fh = "https://fareharbor.com/embeds/book/co/items/111/?asn=fhdn";
+  const main = { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebPage", "@id": M + "webpage", name: "old" },
+    { "@type": "BlogPosting", "@id": M + "article", headline: "old" },
+    { "@type": ["Museum", "TouristAttraction"], "@id": M + "museum", name: "X", address: { "@type": "PostalAddress", streetAddress: "1 Main" }, geo: { "@type": "GeoCoordinates", latitude: 1, longitude: 2 }, event: [{ "@id": M + "gone" }] },
+    { "@type": "Organization", "@id": M + "operator", name: "X RR" },
+    { "@type": "ImageObject", "@id": M + "photo-1", contentUrl: "https://img/1.webp" },
+    { "@type": "TouristTrip", "@id": M + "trip", offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: 15, highPrice: 100, url: fh } },
+    { "@type": "VideoObject", "@id": M + "v1", embedUrl: "https://yt/1" }, { "@type": "VideoObject", "@id": M + "v2", embedUrl: "https://yt/1" },
+    { "@type": "Book", "@id": S + "book" }, { "@type": "Organization", "@id": S + "org", name: "Rally" },
+    { "@type": "ItemList", "@id": M + "list", itemListElement: [{ "@id": M + "v2" }, { "@id": S + "nope" }] }] };
+  const mx = { "@context": "https://schema.org", "@graph": [{ "@type": "Event", "@id": M + "ev", name: "Santa", startDate: "2026-12-12", location: { "@type": "Place", name: "Depot" }, offers: { "@type": "Offer", price: 15, url: fh } }] };
+  const ld = (o, a = "") => `<script type="application/ld+json"${a}>${JSON.stringify(o)}</script>`;
+  const h = `<html><head><title>New title</title><meta name="description" content="New desc">${ld(main)}${ld({ "@type": "WebSite", name: "sq" })}${ld({ "@type": "Article", headline: "sq" })}${ld({ "@context": "https://schema.org", "@graph": [{ "@type": "Organization", "@id": S + "org", sameAs: ["a"], book: { "@id": S + "book" } }] })}${ld(mx, ' id="rtt-mx-ld"')}</head><body><h1 class="entry-title">The <em>H1</em></h1></body></html>`;
+  const o = museumLd(h), blocks = [...o.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1, "one block");
+  const G = JSON.parse(blocks[0][1])["@graph"], by = (t) => G.find((n) => [].concat(n["@type"]).includes(t));
+  const ev = by("Event");
+  assert.equal(ev.offers["@type"], "AggregateOffer"); assert.equal(ev.offers.lowPrice, 15); assert.equal(ev.offers.highPrice, 100);
+  assert.equal(ev.offers.availability, "https://schema.org/InStock"); assert.deepEqual(ev.offers.seller, { "@id": M + "operator" });
+  assert.equal(ev.location.address.streetAddress, "1 Main"); assert.equal(ev.location.geo.latitude, 1); assert.deepEqual(ev.image, ["https://img/1.webp"]);
+  assert.deepEqual(by("Museum").event, [{ "@id": M + "ev" }], "museum lists only real Events");
+  assert.ok(!by("Book") && !G.some((n) => n["@id"] === M + "v2"), "book and the duplicate video leave");
+  assert.deepEqual(by("Organization") && G.find((n) => n["@id"] === S + "org").sameAs, ["a"], "site org keys merged, minus the book");
+  assert.deepEqual(by("ItemList").itemListElement, [{ "@id": M + "v1" }], "alias kept, dangling ref gone");
+  assert.equal(by("WebPage").name, "New title"); assert.equal(by("WebPage").description, "New desc"); assert.equal(by("BlogPosting").headline, "The H1");
+  assert.equal(museumLd(o), o, "stable on a second pass");
 });
 console.log(`${n} museum lean tests passed`);

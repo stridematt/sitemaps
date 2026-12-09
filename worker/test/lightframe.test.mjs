@@ -158,7 +158,11 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     assert.ok(!/fareharbor\.com/.test(JSON.stringify(ev)) || /asn=fhdn/.test(JSON.stringify(ev)), "offers book through the referral link");
     assert.ok(!/[\u2013\u2014!]/.test(o2.match(/class="rtt-mx__faq"[\s\S]*<\/details>/)[0]), "copy rules");
     const o3 = TR.trMuseumXmas(p2.replace("</head>", '<script type="application/ld+json">{"@type":"Event","name":"x"}</script></head>'), path, T);
-    assert.ok(!o3.includes('id="rtt-mx-ld"'), "a page with its own Event schema keeps it"); }
+    assert.ok(o3.includes('id="rtt-mx-ld"'), "an Event with no FareHarbor item does not stop the train Events");
+    const items = [...new Set([...JSON.stringify(ev).matchAll(/\/items\/(\d+)\//g)].map((m) => m[1]))];
+    if (items.length) { const own = { "@type": "Event", name: "x", offers: { "@type": "Offer", url: `https://fareharbor.com/embeds/book/x/items/${items[0]}/` } };
+      const o5 = TR.trMuseumXmas(p2.replace("</head>", `<script type="application/ld+json">${JSON.stringify(own)}</script></head>`), path, T);
+      assert.ok(!(o5.match(/id="rtt-mx-ld"[^>]*>([\s\S]*?)<\/script>/) || ["", ""])[1].includes(`/items/${items[0]}/`), "a train the page already marks up is not repeated"); } }
   // Dec 8 2026: a museum whose Christmas train does not book instantly links to the ride page, in a card and the bar
   { const mt = T.uniq.find((t) => t.museum && !MUSEUM_XMAS[t.museum] && t.page && !t.status && TR.trDayState(t, TR.trLocal(t.tz).day) !== "ended");
     if (mt) { const pg = `<html><head><title>M</title></head><body><h1 class="entry-title">M</h1><p class="rtt-post__lede">Lede.</p><p>Verified.</p></body></html>`;

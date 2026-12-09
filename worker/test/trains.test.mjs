@@ -532,6 +532,18 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("outbound links only on ride pages");
 }
 
+/* 6h2. Dec 8 2026: a ride whose museum guide is finished (researched hook) links to it under the ticket button */
+{
+  const mus = "/museums/colebrookdale-railroad-boyertown-pennsylvania";
+  const done = TR.trRidePage(GUIDE, { ...DATA.trains[0], museum: mus, railroad: "Colebrookdale Railroad (Boyertown)" }, T, "2026-12-02", deps, null);
+  assert.match(done, new RegExp(`<a class="rtt-hist" href="${mus}" data-hist-go="ride_top"><span class="rtt-hist__t">Learn the history of Colebrookdale Railroad</span><span class="rtt-hist__s">[^<]+</span>`), "history link with its line");
+  assert.ok(done.indexOf('class="rtt-hist"') > done.indexOf('class="rtt-ride-tags"') && done.indexOf('class="rtt-hist"') < done.indexOf("</h1>") + 4000, "at the top, by the ticket button");
+  assert.ok(!/[\u2013\u2014!]/.test(done.match(/<a class="rtt-hist"[\s\S]*?<\/a>/)[0]), "copy rules");
+  const notYet = TR.trRidePage(GUIDE, { ...DATA.trains[0], museum: "/museums/adirondack-railroad-utica-new-york" }, T, "2026-12-02", deps, null);
+  assert.ok(!notYet.includes('class="rtt-hist"'), "a guide not finished yet gets no link");
+  ok("ride pages link to their finished museum guide");
+}
+
 /* 6i. the hub's hero: the kids' page night sky with Rally's train, and the ticket search card, with the search's ids kept */
 {
   const HERO = SHELL(`<main id="page"><article class="rtt-lp rtt-xm" id="rtt-christmas-train-rides"><ol class="rtt-lp__crumb" role="list"><li><a href="/">Home</a></li><li aria-current="page">Christmas Train Rides</li></ol><svg class="rtt-lights"></svg><div class="rtt-lp__hero"><div><p class="rtt-lp__eyebrow">x</p><h1 class="rtt-lp__h1">Find a Christmas train <em>near you</em></h1><p class="rtt-lp__lede">Lede.</p><div class="xm-search" id="find"><div class="xm-search__field"><svg></svg><input class="xm-search__in" id="xm-q" type="text" role="combobox" aria-controls="xm-sug"><ul class="xm-sug" id="xm-sug" role="listbox" hidden></ul></div><button type="button" class="xm-search__go" id="xm-go">Find trains</button><button type="button" class="xm-search__loc" id="xm-loc"><svg></svg><span>Near me</span></button><p class="xm-metros">Popular: <button type="button" data-metro="Los Angeles">Los Angeles</button>, <button type="button" data-metro="Chicago">Chicago</button></p></div><p class="xm-count"><span id="xm-days" hidden></span></p></div><figure class="rtt-lp__media"><img src="x.png"></figure></div><section class="xm-res" id="xm-results"><h2 id="xm-head">r</h2></section><section class="xm-map"></section></article><script>  $('xm-go').addEventListener('click', submit);</script></main>`);
