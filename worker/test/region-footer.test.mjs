@@ -30,3 +30,14 @@ test("the weekend page's links skip the weekend page itself", () => {
   const h = rfLinksHtml(C.footer, rfLiveCities(G, C.footer.state, C.hub), P + "/this-weekend");
   assert.ok(!h.includes(`href="${P}/this-weekend"`) && h.includes("/blog/christmas-train-ride-virginia"));
 });
+
+// Dec 9 2026 (live check): guide cards are <section class="rtt-pe-ride">; opening one adds the button once, after its details link
+import { RF_STAY_BTN } from "../src/region-footer.js";
+import { JSDOM } from "jsdom";
+test("opening a card adds one place-to-stay button", () => {
+  const card = (n) => `<section class="rtt-pe-ride"><details class="rtt-xd"><summary>tip</summary><p>t</p></details><a class="rtt-pe-ride__book" href="/e${n}">See</a></section>`;
+  const dom = new JSDOM(card(1) + card(2) + RF_STAY_BTN, { runScripts: "dangerously" }), d = dom.window.document, ds = d.querySelectorAll("details");
+  ds[0].open = true; ds[0].dispatchEvent(new dom.window.Event("toggle")); ds[0].dispatchEvent(new dom.window.Event("toggle"));
+  assert.deepEqual([...d.querySelectorAll("section.rtt-pe-ride")].map((s) => s.querySelectorAll(".rtt-stay-go").length), [1, 0]);
+  assert.equal(d.querySelector("a.rtt-pe-ride__book").nextElementSibling.getAttribute("href"), "#hotels");
+});

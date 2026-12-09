@@ -49,7 +49,7 @@ export function rfLinksHtml(F, live, skip) {
 // Dec 9 2026 (Matt: "a single element being referenced so we are not making the page heavy"): one template on the page;
 // when a family opens an event card's parent tip, a copy of it goes in after that card's details link, once per card
 export const RF_STAY_BTN = `<template id="rtt-stay-tpl"><a class="rtt-stay-go" href="#hotels" data-rtt-stay="card">Looking for a place to stay?<small>Hotels on our map, with prices for the weekend</small></a></template>`
-  + `<script id="rtt-stay-js">document.addEventListener("toggle",function(e){var d=e.target;if(!d.open||!d.matches||!d.matches("details.rtt-xd"))return;var c=d.closest("li");if(!c||c.querySelector(".rtt-stay-go"))return;var a=c.querySelector("a.rtt-pe-ride__book"),t=document.getElementById("rtt-stay-tpl");if(a&&t)a.insertAdjacentElement("afterend",t.content.firstElementChild.cloneNode(true))},true);</script>`;
+  + `<script id="rtt-stay-js">document.addEventListener("toggle",function(e){var d=e.target;if(!d.open||!d.matches||!d.matches("details.rtt-xd"))return;var c=d.closest("section.rtt-pe-ride,li");if(!c||c.querySelector(".rtt-stay-go"))return;var a=c.querySelector("a.rtt-pe-ride__book"),t=document.getElementById("rtt-stay-tpl");if(a&&t)a.insertAdjacentElement("afterend",t.content.firstElementChild.cloneNode(true))},true);</script>`;
 
 export function rfGuideHtml(F, C, live, today) {
   const to = new Date(Date.parse(today + "T12:00:00Z") + 3 * 864e5).toISOString().slice(0, 10);
