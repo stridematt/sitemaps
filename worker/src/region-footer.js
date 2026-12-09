@@ -1,0 +1,56 @@
+// Dec 9 2026 (Matt, Roanoke and the Blue Ridge): the bottom of a region guide gets what the event pages end with, a
+// Stay22 hotel map and Viator's search widget, each with copy written for that place, then a block of links to the
+// rest of the state on the site: Christmas trains, train museums, Christmas Live in each of the state's cities with
+// videos, the state's events and the other city guides. The guide gets all three; its weekend page, which already has
+// hotels and a booking slot, gets the links.
+// Settings: wk-cities/<city>.js `footer` { stayH, stayP, todoH, todoP, todoTerm, state, stateName, links: [[href, label, note]] }.
+// The map is filled by wkStay22 (the first .rtt-wk__stay section on the page).
+
+const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const VF_REF = "W-ee67ff2c-6488-4e1e-83bb-0b0d8e7f0a0b";
+
+export const RF_CSS = `<style id="rtt-rf-css">
+.rtt-rf{margin:40px 0 18px;text-align:left;font-family:Nunito,-apple-system,"Segoe UI",sans-serif}
+.rtt-rf__box{scroll-margin-top:110px;margin:0 0 22px;padding:22px 20px;border-radius:18px;background:#f6f1e8}
+.rtt-rf__box h2,.rtt-rf__links h2{margin:0 0 8px!important;font-size:clamp(22px,3vw,28px)!important;line-height:1.2!important}
+.rtt-rf__box p{margin:0 0 8px!important;font-size:16px;line-height:1.55}
+.rtt-rf .rtt-rf__n{font-size:13px!important;color:#6b625b!important}
+.rtt-rf__links{padding:20px;border:1px solid #ecdcc6;border-radius:18px;background:#fffaf2}
+.rtt-rf__links ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rtt-rf__links li{margin:0!important;padding:0!important}
+.rtt-rf__links li::before{content:none!important}
+.rtt-rf__links a{display:block;min-height:48px;box-sizing:border-box;padding:11px 14px;border-radius:12px;background:#f4eadb;color:#24392f!important;text-decoration:none!important;font:700 15px/1.35 Nunito,sans-serif}
+.rtt-rf__links a small{display:block;margin-top:2px;font-weight:600;font-size:13px;color:#5b524b}
+.rtt-rf__links a:hover,.rtt-rf__links a:focus-visible{background:#ecdcc4;outline:2px solid #24392f;outline-offset:2px}
+.rtt-rf__live{margin:16px 0 0!important;font-weight:700}
+.rtt-rf__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rtt-rf__chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#b8443a;color:#fff!important;text-decoration:none!important;font:800 14px/1 Nunito,sans-serif}
+.rtt-rf__chips a span{margin-left:6px;font-weight:600;opacity:.85}
+a.rtt-stay-go{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:48px;margin:10px 0 4px;padding:10px 16px;border:2px solid #24392f;border-radius:14px;background:#fff;color:#24392f!important;text-decoration:none!important;font:800 15.5px/1.25 Nunito,-apple-system,"Segoe UI",sans-serif}
+a.rtt-stay-go small{margin-top:2px;font-weight:600;font-size:13px;color:#5b524b}
+a.rtt-stay-go:hover,a.rtt-stay-go:focus-visible{background:#f6f1e8;outline:2px solid #24392f;outline-offset:2px}
+</style>`;
+
+// the state's cities on Christmas Live (the globe), most videos first
+export function rfLiveCities(G, suffix, own) {
+  const list = G && (G.cities || G.list || []);
+  const arr = Array.isArray(list) ? list : Object.values(list || {});
+  return arr.filter((c) => c && c.hub && String(c.hub).endsWith(suffix) && Number(c.n) > 0).sort((a, b) => (b.hub === own) - (a.hub === own) || b.n - a.n || String(a.city).localeCompare(b.city)).slice(0, 8);
+}
+
+export function rfLinksHtml(F, live, skip) {
+  if (!F || !F.links) return "";
+  const items = F.links.filter((l) => l[0] !== skip).map(([h, l, n]) => `<li><a href="${esc(h)}">${esc(l)}${n ? `<small>${esc(n)}</small>` : ""}</a></li>`).join("");
+  const chips = live && live.length ? `<p class="rtt-rf__live">Watch Christmas live in ${esc(F.stateName)}: videos from the people who run these events</p><div class="rtt-rf__chips">`
+    + live.map((c) => `<a href="/christmas-live-around-the-world?city=${encodeURIComponent(c.hub)}" data-rtt-live-cta="region_footer">${esc(c.city)}<span>${c.n} video${c.n === 1 ? "" : "s"}</span></a>`).join("") + `</div>` : "";
+  return `<section class="rtt-rf__links" aria-labelledby="rtt-rf-lh"><h2 id="rtt-rf-lh">More Christmas in ${esc(F.stateName)} from Rally</h2><ul>${items}</ul>${chips}</section>`;
+}
+
+export function rfGuideHtml(F, C, live, today) {
+  const to = new Date(Date.parse(today + "T12:00:00Z") + 3 * 864e5).toISOString().slice(0, 10);
+  const stay = `<section class="rtt-rf__box rtt-wk__stay" id="hotels" aria-labelledby="rtt-rf-sh"><h2 id="rtt-rf-sh">${esc(F.stayH)}</h2><p>${F.stayP}</p><p class="rtt-rf__n" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>`;
+  const todo = `<section class="rtt-rf__box" id="rtt-rf-todo" aria-labelledby="rtt-rf-th"><h2 id="rtt-rf-th">${esc(F.todoH)}</h2><p>${F.todoP}</p>`
+    + `<div data-vi-partner-id="P00336553" data-vi-widget-ref="${VF_REF}" data-vi-search-term="${esc(F.todoTerm || C.stayCity)}" data-vi-currency="USD" data-vi-language="EN" data-vi-travel-date-from="${esc(today)}" data-vi-travel-date-to="${esc(to)}" data-vi-travellers-adults="2"></div>`
+    + `<script async src="https://www.viator.com/orion/partner/widget.js"></script><p class="rtt-rf__n" data-nosnippet>We earn a commission if you book through Viator, at no cost to you.</p></section>`;
+  return `<div class="rtt-rf" id="rtt-rf" data-rf="guide">${stay}${todo}${rfLinksHtml(F, live, C.guide)}</div>`;
+}

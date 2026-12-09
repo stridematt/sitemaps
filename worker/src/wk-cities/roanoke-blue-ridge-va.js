@@ -18,6 +18,27 @@ export default {
   // the heading four lines on a phone
   inName: "the Roanoke Area",
   say: "Roanoke", placeWord: "region",
+  // Dec 9 2026 (Matt): the bottom of the guide, as on the event pages: hotels (Stay22 map), things to book (Viator) and
+  // links to the rest of Virginia on the site (region-footer.js). Every link checked live Dec 9.
+  footer: {
+    stayH: "Coming to Roanoke for a Christmas weekend? Where we would stay",
+    stayP: "We would sleep downtown. The Dickens of a Christmas Fridays, the City of Roanoke Christmas Parade on Jefferson Street and the s&rsquo;mores fire behind the City Market are all close by, so the walk back is short and nobody falls asleep in a car seat on the way. Planning a Lynchburg or Blacksburg day instead? Drag the map east or west. Prices are for the coming Saturday night, for two adults.",
+    todoH: "More to book with the family around Roanoke",
+    todoP: "A Christmas weekend has a lot of daylight between the parade and the lights. These are the tours, tickets and rentals families book around Roanoke, with reviews from other parents and free cancellation on many, so you can plan the hours in between.",
+    todoTerm: "Roanoke, Virginia",
+    state: "-va", stateName: "Virginia",
+    links: [
+      ["/virginia-events/roanoke-blue-ridge/best-christmas-activities/this-weekend", "Christmas events around Roanoke this weekend", "Saturday and Sunday by area, with times and the forecast"],
+      ["/blog/christmas-train-ride-virginia", "Christmas train rides in Virginia", "Santa trains and holiday rides across the state"],
+      ["/museums/virginia-museum-of-transportation-roanoke", "Virginia Museum of Transportation", "Roanoke's train museum, downtown"],
+      ["/museums/train-museums-virginia", "Train museums in Virginia", "Train museums around the state, good for a cold day"],
+      ["/christmas-eve-services/roanoke-va", "Christmas Eve services in Roanoke", "Times and denominations side by side"],
+      ["/christmas-events/virginia", "Christmas events across Virginia", "Every Virginia town we cover"],
+      ["/virginia-events/richmond/best-christmas-activities", "Christmas events in Richmond", "Our Richmond guide"],
+      ["/virginia-events/norfolk/best-christmas-activities", "Christmas events in Norfolk", "Our Norfolk guide"],
+      ["/virginia-events/virginia-beach/best-christmas-activities", "Christmas events in Virginia Beach", "Our Virginia Beach guide"],
+    ],
+  },
   demand: /christmas parade|dickens|illuminights|land of lights|salem holiday market|nutcracker|santa/i,
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
     if (!z) return /blacksburg|christiansburg|shawsville/.test(l) ? "Blacksburg and Christiansburg" : /lynchburg|forest/.test(l) ? "Lynchburg and Forest" : /bedford|moneta|big island/.test(l) ? "Bedford County" : /salem|vinton|roanoke/.test(l) ? "Roanoke, Salem and Vinton" : "Beyond Roanoke";

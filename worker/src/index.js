@@ -25,6 +25,7 @@ import { bannerNote as _bn, churchLayer } from "./church-edge.js";
 import { cityGuideLayer, tidyGuidePost, NYC_GUIDE } from "./city-guide-edge.js";
 import { bookAhead, baAvail, BA_AVAIL_PATH, baFromDb } from "./bookahead.js";
 import { vfSection, vfTermFromPath } from "./viator-fallback.js";
+import { RF_CSS, rfGuideHtml, rfLinksHtml, rfLiveCities } from "./region-footer.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
 import { hubFeatured } from "./featured.js";
 import { sharedRows } from "./dbcache.js";
@@ -4942,6 +4943,8 @@ async function serveWeekend(base, path, request, ctx, env) {
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
   // Dec 4 2026: every Christmas Live link opens on the city, or on each event's own town (livelink.js)
   try { const ob = MOVES.from.get(base) || base; page = livePage(page, ob + "/this-weekend", await getGlobe(ctx), null); } catch (e) { console.log("weekend live", e && e.message); }
+  // Dec 9 2026 (Matt): a region's weekend page links to the rest of its state too (region-footer.js)
+  try { const C = WK_CITY[base]; if (C && C.footer && !page.includes("rtt-rf__links")) { const blk = `<div class="rtt-rf">${rfLinksHtml(C.footer, rfLiveCities(await getGlobe(ctx), C.footer.state, C.hub), (MOVES.to.get(base) || C.guide) + "/this-weekend")}</div>`, at = page.indexOf('class="rtt-wk__more"'), s0 = at > 0 ? page.lastIndexOf("<", at) : -1; if (s0 > 0) page = (page.slice(0, s0) + blk + page.slice(s0)).replace("</head>", RF_CSS + "</head>"); } } catch (e) { console.log("weekend region links", e && e.message); }
   // Dec 7 2026: the shared scripts, styles and icons in cached files, as on the city guides (the HTML goes from about
   // 1 MB to well under half of that; Google reads the first 2 MB of HTML)
   if (env && env.RTT_ASSETS && wkNewBase(base)) {
@@ -11490,6 +11493,29 @@ async function flagshipBookAhead(resp, path, env) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(flagshipBookAhead, "flagshipBookAhead");
+// Dec 9 2026 (Matt): a region guide (wk-cities footer setting) ends with hotels, things to book and the state's links,
+// just before the nearby cities strip (region-footer.js)
+function rfCity(path) { return WK_CITIES.find((c) => c.guide === path && c.footer) || null; }
+function regionFooterHtml(html, path, G) {
+  const C = rfCity(path); if (!C || html.includes('id="rtt-rf"')) return html;
+  const sec = rfGuideHtml(C.footer, C, rfLiveCities(G, C.footer.state, C.hub), refToday());
+  let at = html.indexOf('<nav class="rtt-nb"'); if (at < 0) { const e = html.lastIndexOf("</article>"); at = e; }
+  if (at < 0) return html;
+  let out = html.slice(0, at) + sec + html.slice(at);
+  out = out.replace("</head>", RF_CSS + "</head>");
+  if (!out.includes('id="rtt-wk-stay22"') && C.stay22) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + wkStay22({ ...C.stay22, c: (C.stay22.c || "guide") + "-guide" }) + out.slice(b); }
+  return out;
+}
+__name(regionFooterHtml, "regionFooterHtml");
+async function regionFooter(resp, path, ctx) {
+  const p = normPath(path);
+  if (!resp || resp.status !== 200 || !rfCity(p) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  let G = null; try { G = await getGlobe(ctx); } catch (e) { G = null; }
+  const t = await resp.text(), out = regionFooterHtml(t, p, G);
+  const headers = new Headers(resp.headers); if (out !== t) headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(regionFooter, "regionFooter");
 // Dec 9 2026 (Matt): a US guide with no "Book ahead" picks gets Viator's search widget for its city in the same slot
 function guideViatorFallback(html, path) {
   if (html.includes('id="rtt-book"') || html.includes('data-vf="1"') || !/<html[^>]*\blang="en/i.test(html.slice(0, 3000))) return html;
@@ -11630,6 +11656,7 @@ var index_default = {
     try { out = await eventNoGoogle(out, new URL(request.url).pathname, env, ctx); } catch (e) { }
     try { out = await flagshipPlanPast(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await flagshipBookAhead(out, new URL(request.url).pathname, env); } catch (e) { }
+    try { out = await regionFooter(out, new URL(request.url).pathname, ctx); } catch (e) { console.log("region footer", e && e.message); }
     try { out = await deadlineFix(out, new URL(request.url).pathname); } catch (e) { }
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
     // Dec 8 2026: the plain-text copies (.md) link moved event pages at their new address too
@@ -11893,6 +11920,7 @@ export {
   fixSitemapIndex,
   healerFor,
   guideViatorFallback,
+  regionFooterHtml,
   isSitemapPath,
   looksLikeLlms,
   newPagesSitemap,
