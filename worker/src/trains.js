@@ -2658,6 +2658,21 @@ var MUSEUM_HERO = {
       { key: "ocsr-4", w: 2048, h: 1152, src: "https://cdn.filestackcontent.com/238lPuDCRSyflb38gn3Q", alt: "An aerial view of the train running along the beach on the Oregon coast", cap: "An aerial view of the train running along the beach on the Oregon coast" },
     ],
   },
+  // Dec 9 2026 (museum agent C): Polson No. 2 strung with Holiday Express lights and venting steam at night in front of
+  // the lit enginehouse, from the Holiday Express FareHarbor listing; the 21:9 crop at 50% 58% keeps the engine's lit
+  // face and the Heritage Center sign. Santa in the coaches follows
+  "/museums/oregon-rail-heritage-center-portland": {
+    variant: "band",
+    credit: { name: "Oregon Rail Heritage Center", url: "https://orhf.org/" },
+    photos: [
+      { key: "orhc-polson-lights", w: 2560, h: 1673, src: "https://cdn.filestackcontent.com/H3FkN1YdRl6jjBrzxquG",
+        alt: "Steam locomotive No. 2 wrapped in colored holiday lights, venting steam at night in front of the lit glass front of the Oregon Rail Heritage Center", cap: "Polson No. 2 ready for the Holiday Express" },
+    ],
+    more: [
+      { key: "orhc-santa-coach", w: 2560, h: 1782, src: "https://cdn.filestackcontent.com/e4ctKhMCTt2MK8FrhQqK", alt: "Santa in a red suit and glasses sitting in a vintage coach seat beside a smiling father holding a baby and a toddler in a gray cap", cap: "Santa visits every car" },
+      { key: "orhc-santa-window", w: 2560, h: 1458, src: "https://cdn.filestackcontent.com/NHT1FF8yRuaHOJ0rBICa", alt: "Santa and a smiling blond boy side by side at a coach window", cap: "A ride along the Willamette with Santa" },
+    ],
+  },
   "/museums/rochester-and-genesee-valley-railroad-museum-rush-new-york": {
     variant: "band",
     credit: { name: "Rochester & Genesee Valley Railroad Museum", url: "https://rochestertrainrides.com/" },
