@@ -358,7 +358,9 @@ PAGE_CSS = ('<style id="amx-css-scrm">.rtt-post.rtt-post #christmas .amx-tbl td{
             '.rtt-post.rtt-post section.amx>h2 em,.rtt-post.rtt-post h2#faq em{font-style:normal}'
             '#people .amx-trip__act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}'
             '.amx-dos .amx-link,.amx-dos .amx-btn{margin-top:8px}'
-            '.rtt-post.rtt-post .amx-only{margin:22px 0 0}</style>')
+            '.rtt-post.rtt-post .amx-only{margin:22px 0 0}'
+            # QA Dec 9: the shared "Every train museum in South Carolina" button ran 15px past the column at 320px
+            '.rtt-post.rtt-post .rtt-mp-more .rtt-post__btn{max-width:100%;box-sizing:border-box;white-space:normal;text-align:center}</style>')
 
 # ---------- assemble ----------
 main = ('<div class="rtt-post rtt-mu-page rtt-mp rtt-mp-adult amx-page">\n' + toc + KIDCTA + "\n" + xmas + "\n" + story + ONLY + "\n" + museum + "\n"
