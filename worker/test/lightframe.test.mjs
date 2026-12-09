@@ -450,5 +450,20 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.ok(o.includes('href="https://www.amazon.com/dp/B0BLJG8VKL"') && o.includes(">Get a Signed Copy<") && (o.match(/>Signed Copy</g) || []).length === 2 && o.includes('<p class="rtt-ft__buy">'), "kept on " + op);
     assert.ok(!o.includes("rtt-mu-nostore") && !o.includes("rtt-mu-nobook-gate"), "no guard script or gate style on " + op);
     assert.ok(o.includes('class="rtt-post__cta"') && (o.match(/class="ke-gate__st[ "]/g) || []).length === 6, "post book box and gate stores kept on " + op);
+  }  // the redrawn panel on A&M pages: glance and contact replaced, wrapper and the rest kept, every contact row kept
+  { const glance = '<div class="rtt-route-facts rtt-mp-glance"><p class="rtt-route-facts__k">Test Railroad at a glance</p><dl><dt>Hours</dt><dd>Weekends</dd><dt>Admission</dt><dd>$10</dd><dt>Seasonal events</dt><dd>Santa Train (one hour, Santa aboard); Pumpkin Train (fall); Easter Train (spring)</dd><dt>Plan for</dt><dd>2 hours</dd><dt>Best ages</dt><dd>All ages</dd></dl><p class="rtt-mp-checked">Checked December 8, 2026.</p></div>';
+    const contact = '<div class="rtt-mp-contact" id="contact"><p class="rtt-mu-k">Contact and directions</p><ul class="rtt-mp-contact__list"><li><span>Address</span><a href="https://maps.example/x" target="_blank" rel="noopener">1 Main St, Town, ST 00000</a></li><li><span>Phone</span><a href="tel:+15550000000">(555) 000-0000</a></li><li><span>Also</span><a href="tel:+15551111111">(555) 111-1111</a></li><li><span>Website</span><a href="https://rail.example/" target="_blank" rel="noopener">rail.example</a></li></ul><div class="rtt-mp-acts"><a class="rtt-mp-act" href="https://rail.example/">Museum website</a></div>';
+    for (const close of ["</div>", ""]) {
+      const h = `<html><head></head><body><div class="rtt-post amx-page"><section><div class="rtt-mp-panel amx-glance">${glance}${contact}${close}<section id="people"><h2>People</h2></section></div></section></div></body></html>`;
+      const o = TR.trMuseumPanel2(h, "/museums/test-railroad", null);
+      assert.ok(o && o.includes('class="rtt-mp2"') && o.includes("Plan your visit to Test Railroad"), "panel redrawn: " + (close || "no closing div"));
+      assert.ok(o.includes('class="rtt-mp-panel amx-glance"') && o.includes('id="people"') && o.includes('id="contact"'), "wrapper, following section and #contact kept");
+      for (const x of ["tel:+15550000000", "tel:+15551111111", "rail.example", "Weekends", "Checked December 8, 2026."]) assert.ok(o.includes(x), "kept: " + x);
+      assert.ok(o.includes('<ul class="rtt-mp2__ev" role="list"><li><b>Santa Train</b><span>one hour, Santa aboard</span></li>'), "seasonal events as a list");
+      assert.ok(!o.includes("rtt-mp-glance") && !o.includes('class="rtt-mp-contact"'), "old blocks gone");
+      assert.equal(TR.trMuseumPanel2(o, "/museums/test-railroad", null), null, "runs once");
+    }
+    assert.equal(TR.trMuseumPanel2(`<div class="rtt-mp-panel">${glance}${contact}</div></div>`, "/museums/test-railroad", null), null, "only on A&M pages");
   }
+
   console.log("ok   museum pages: no Buy on Amazon / Get a Signed Copy in the footer, no Signed Copy in the header menu, no book box, no gate book preview or stores; other pages keep them"); }
