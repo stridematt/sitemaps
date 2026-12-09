@@ -2366,6 +2366,24 @@ var MUSEUM_HERO = {
       { key: "am-coach", w: 792, h: 615, src: "https://www.amrailroad.com/images/106_1_optimized_1000.png", alt: "Red velvet seats in vintage coach 106 Mountain View", cap: "Coach 106 Mountain View" },
     ],
   },
+  // Dec 9 2026 (museum agent 1): Santa on board the Santa Train with a young rider, from the railroad's FareHarbor
+  // listing (the 21:9 band at 50% 58% keeps Santa, the girl and the coach seats); Santa on the caboose is in the post
+  "/museums/coopersville-and-marne-railway-michigan": {
+    variant: "band",
+    credit: { name: "Friends of the Coopersville & Marne Railway", url: "https://mitrain.net/" },
+    photos: [
+      { key: "cm-santa-aboard", w: 2560, h: 1153, src: "https://cdn.filestackcontent.com/NH5R6aHXRdeYRayE8MlV",
+        alt: "Santa in a vintage coach seat on the Coopersville & Marne Santa Train holding a small girl in a pink coat while parents and children watch", cap: "Santa aboard the Santa Train" },
+    ],
+    more: [
+      { key: "cm-flagging", w: 4000, h: 1848, src: "https://mitrain.net/wp-content/uploads/sites/5279/2026/03/Flagging-Eastmanville.jpg",
+        alt: "A black switcher locomotive stopped at a downtown Coopersville street crossing while a crew member holds an orange flag", cap: "Flagging a downtown Coopersville crossing" },
+      { key: "cm-coaches", w: 4000, h: 1800, src: "https://mitrain.net/wp-content/uploads/sites/5279/2024/06/20240603_155505.jpg",
+        alt: "Green vintage passenger coaches beside the long Danforth Street boarding platform", cap: "The coaches at the Danforth Street platform" },
+      { key: "cm-caboose", w: 2560, h: 1183, src: "https://mitrain.net/wp-content/uploads/sites/5279/2024/04/Caboose-leaving-scaled.jpg",
+        alt: "The red caboose at the end of a Coopersville & Marne train heading away between summer trees", cap: "The red caboose on the way to Marne" },
+    ],
+  },
   // Dec 8 2026: the band header for the museum pages rebuilt in the A&M design that day. One wide photo from each
   // railroad's own website or FareHarbor listing (Matt approved both, credited on the page), chosen and checked by the
   // page agents (museum-queue photos/<slug>.json); "more" are further photos of theirs on the same R2 route.
