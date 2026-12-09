@@ -277,3 +277,36 @@ export function liveGifts(html) {
   const block = LIVE_GIFTS_HTML.includes(LIVE_GIFTS_AT) ? LIVE_GIFTS_HTML.replace(LIVE_GIFTS_AT, "</aside>\n" + LIVE_AD_HTML + LIVE_GIFTS_AT.slice(8)) : LIVE_GIFTS_HTML;
   return out.slice(0, at) + "\n" + block + out.slice(at);
 }
+
+/* Christmas Live on a phone (Dec 9 2026, Matt: "make sure https://www.rallytakesthetrain.com/christmas-live-around-the-world
+   is perfect on mobile"). Measured at 390px wide: scrolling was already clean (layout shift 0.0004, nothing rewritten while
+   scrolling, nothing wider than the screen). What this fixes:
+   - stray dots: the globe's star canvas (.rally-globe canvas.rs, behind the content) showed through the see-through
+     panels, so a star sat under "Christmas videos" like a stray "·" and beside a "Just posted" time like a ".". Each panel
+     keeps its tint, now over the globe's solid navy (#0b1530), so no star shows through it;
+   - text under 12px in the globe (the stat labels, "Tap a carriage to watch!", the video tags and places, the "Just
+     posted" places and times, Play motion, ad labels) is 12px on phones, the site's floor (MIN_TEXT_CSS in index.js);
+   - "Just posted": a title that wrapped had a 22px gap between its lines (line-height 1.35 now), and each row is at
+     least 44px tall to tap;
+   - the 184 city links in "Christmas around the world, city by city" were 22px tall: each now takes 4px above and below
+     for its tap area (30px, the gap between links is 10px) without moving anything.
+   The globe is a Squarespace code block; its class names are matched as they are, and a rule that no longer matches does
+   nothing. test/livemobile.test.mjs */
+const LIVE_NAVY = "#0b1530";
+const tint = (c) => `linear-gradient(${c},${c}) ${LIVE_NAVY}`;
+export const LIVE_MOBILE_CSS = `<style id="rtt-live-mobile">`
+  + `.rally-globe .stats>.stat{background:${tint("rgba(255,255,255,.07)")}}`
+  + `.rally-globe .top>.ytc{background:${tint("rgba(255,255,255,.08)")}}`
+  + `.rally-globe .wrap>.keep{background:${tint("rgba(242,193,78,.08)")}}`
+  + `.rally-globe .wrap>.pass,.rally-globe .wrap>.tick{background:${tint("rgba(255,255,255,.06)")}}`
+  + `.rally-globe .latest button{min-height:44px;line-height:1.35}`
+  + `@media (max-width:799px){`
+  + `.rally-globe .stat>span,.rally-globe .engw .say,.rally-globe .tile .tag,.rally-globe .tile .mt,.rally-globe .rk small,.rally-globe .nxs>span,.rally-globe small,.rally-globe button.mo,.rtt-ad .rtt-ad__label{font-size:12px!important}`
+  + `#rlg-cities ul a,#rlg-now ul a{display:inline-block;padding:4px 0;margin:-4px 0}`
+  + `}</style>`;
+export function liveMobile(html) {
+  const out = String(html);
+  if (out.includes('id="rtt-live-mobile"')) return out;
+  const hd = out.indexOf("</head>");
+  return hd < 0 ? out : out.slice(0, hd) + LIVE_MOBILE_CSS + out.slice(hd);
+}
