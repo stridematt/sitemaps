@@ -1,6 +1,6 @@
 {
  "mi-clinton": {
-  "lede": "The Southern Michigan Railroad's Santa Express in Clinton is sold out: the railroad says all 2026 tickets are gone and no seats, times or dates will be added. Families who still want a Santa train in Michigan this year should look at the Coopersville and Marne Santa Train near Grand Rapids, which had seats on December 12, 19 and 20.",
+  "lede": "The Southern Michigan Railroad's Santa Express in Clinton is sold out: the railroad says all 2026 tickets are gone and no seats, times or dates will be added.",
   "sections": [
    {
     "h": "What the ride is",
@@ -51,7 +51,7 @@
     "Clinton United Methodist Church, 10990 Tecumseh-Clinton Highway, Clinton, Michigan."
    ]
   ],
-  "teaser": "Clinton's short ride to Santa's Caboose is sold out for 2026. Coopersville's Santa Train still had seats.",
+  "teaser": "Clinton's short ride to Santa's Caboose is sold out for 2026.",
   "sources": [
    "https://southernmichiganrailroad.com/santa-express.html",
    "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"
@@ -372,7 +372,7 @@
   }
  },
  "mi-coopersville": {
-  "lede": "The Coopersville and Marne Railway's Santa Train near Grand Rapids is a 90-minute ride in heated, 100-year-old coaches where elves bring each child to Santa one at a time and every child gets a gift. When this page was checked, the booking calendar still had seats on December 12, 19 and 20, 2026; December 5, 6 and 13 were full. Book now if you want one.",
+  "lede": "The Coopersville and Marne Railway's Santa Train near Grand Rapids is a 90-minute ride in heated, 100-year-old coaches where elves bring each child to Santa one at a time and every child gets a gift. On December 8, 2026 every remaining departure, December 12, 13, 19 and 20, was sold out. There is no waitlist, but returned seats reappear on the booking calendar as soon as someone cancels.",
   "sections": [
    {
     "h": "Prices",
@@ -404,7 +404,7 @@
   "qa": [
    [
     "When is the Coopersville Santa Train in 2026?",
-    "Weekends from November 28 to December 20, 2026. When checked, seats remained on December 12, 19 and 20."
+    "Weekends from November 28 to December 20, 2026. Every remaining date was sold out on December 8."
    ],
    [
     "How much is the Coopersville and Marne Santa Train?",
@@ -423,7 +423,7 @@
     "Yes. Every child meets Santa and receives a gift from him."
    ]
   ],
-  "teaser": "A 90-minute heated Santa train near Grand Rapids where elves bring each child to Santa. Seats remained on December 12, 19 and 20.",
+  "teaser": "A 90-minute heated Santa train near Grand Rapids where elves bring each child to Santa. Sold out for 2026; returned seats can reappear.",
   "sources": [
    "https://mitrain.net/train-rides/santa-train/",
    "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"

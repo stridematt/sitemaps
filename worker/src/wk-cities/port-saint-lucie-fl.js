@@ -22,7 +22,8 @@ export default {
   order: ["The Port District and the East Side", "St. Lucie West and Tradition", "Fort Pierce", "Stuart and Jensen Beach", "Beyond Port St. Lucie"],
   unit: "area",
   // r 0.3 reaches Fort Pierce and Stuart. metro "port-saint-lucie" has no TR_METROS page on purpose: 2 Christmas train rides within 100 miles this season, under TR_METRO_MIN
-  hub: "port-saint-lucie-fl", lat: 27.273, lng: -80.3582, r: 0.3, city: "Port St. Lucie", metro: "port-saint-lucie", state: "/christmas-events/florida",
+  hub: "port-saint-lucie-fl", lat: 27.273, lng: -80.3582, r: 0.5, // Dec 8 2026 audit: 0.3 reached no FareHarbor offer; 0.5 reaches the Jupiter holiday cruises and Vero Beach
+  city: "Port St. Lucie", metro: "port-saint-lucie", state: "/christmas-events/florida",
   hood: (pc, area) => area,
   intro: [`Port St. Lucie's Christmas runs along the St. Lucie River, where The Port District hangs PSLinLights, and we're Matt and Kelsey Cecil, a husband and wife who sort the Treasure Coast's December listings for families each year. The city's community centers hold a Winter Wonderland and pancakes with Santa, the historical museum puts on Christmas at the Museum, Noche Buena brings a Latin Christmas Eve celebration, and up in Fort Pierce the Sunrise Theatre stages the Nutcracker and Cirque Musica, Heathcote Botanical Gardens glows with its Garden of Lights and the boats light up for the county's Christmas boat parade. The weekend is listed below by area, with times, prices and weather.`,
     `With kids, we'd spend an afternoon at a community center Santa event and walk PSLinLights after dark, then drive up to Fort Pierce for Heathcote's lights and a show at the Sunrise the next day. If grandparents are joining, the day plans below keep each day in Port St. Lucie or in Fort Pierce. Without the kids, the Nutcracker at the Sunrise and dinner along the downtown Fort Pierce waterfront make a good night; the theater's weekend seats go first.`],
