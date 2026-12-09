@@ -332,6 +332,7 @@ export const MUSEUM_XMAS = {
     why: "No Search Console data yet for this page; the title names the railroad, the ride and the town." },
   "/museums/florida-railroad-museum-parrish": {
     rides: ["fl-parrish"],
+    names: { "fl-parrish": "the North Pole Express" },
     // Dec 9 2026 (batch 7, museum agent F, to the Colebrookdale standard). Search Console, 90 days: the museum page
     // shows for the museum's own name and its town's train rides ('frrm', 'florida railroad museum upcoming events',
     // 'florida railroad museum tickets', 'parrish train ride', 'parrish train ride prices', 'parrish railroad museum'),

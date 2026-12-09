@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # publish moment, Pacific (playbook section 8 step 10); the lead sets the real one
+PUBLISH_AT = "2026-12-09T10:07:00-08:00"   # publish moment, Pacific (playbook section 8 step 10); the lead sets the real one
 # Florida Railroad Museum guide to the Colebrookdale standard (Dec 9 2026, batch 7, museum agent F). Every edit is a
 # find and replace on the stored post body (florida-railroad-museum-parrish.prev.html, the public ?format=json
 # item.body stored part) that must match exactly as many times as given. Run:
