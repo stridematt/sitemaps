@@ -21,7 +21,7 @@ test('search: buttons in the header HTML, styles in <head>, rtt-ss-on on <html>,
   assert.ok(hd.indexOf('rtt-ss-btn--d') > hd.indexOf('header-actions--right') && hd.indexOf('rtt-ss-btn--d') < hd.indexOf('user-accounts-link'), 'first thing in the desktop actions');
   assert.ok(hd.indexOf('rtt-ss-btn--m') < hd.indexOf('<div class="header-burger'), 'just before the phone menu button');
   assert.match(hd, /data-rtt-ss-open data-rtt-ss-how="header_mobile"/, 'clicks go through the loader\'s delegated handler');
-  assert.match(hd, /aria-label="Search Christmas events, trains and Christmas Eve services"/);
+  assert.match(hd, /aria-label="Search trains, events, cities and Christmas Eve services"/);
   assert.equal(ssInject(o, '/christmas-eve-services/united-states'), o, 'running twice changes nothing');
   assert.equal(ssButtons(ssButtons(page())), ssButtons(page()));
 });
