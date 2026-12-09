@@ -35,7 +35,6 @@ const IC = {
   train: '<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9.5 20.5l1-3.5M14.5 20.5l-1-3.5"/><circle cx="9.5" cy="13.5" r=".9" fill="currentColor"/><circle cx="14.5" cy="13.5" r=".9" fill="currentColor"/>',
   bolt: '<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12Z"/>',
   hat: '<path d="M4 18.5h16"/><path d="M5.5 18.5C6.5 12 9.5 7 14 7c2.6 0 4.3 1.6 4.8 4.3"/><circle cx="19" cy="13.6" r="1.7"/><path d="M5 21h14"/>',
-  star: '<path d="m12 3.5 2.4 5 5.4.7-4 3.8 1 5.4L12 15.8l-4.8 2.6 1-5.4-4-3.8 5.4-.7Z"/>',
   steam: '<path d="M7 20.5h10M8 20.5v-6h8v6M10 14.5V10h4v4.5"/><path d="M9 7c0-1.4 1.2-2 2.2-2 .4-1.2 1.6-1.8 2.7-1.5"/>',
   tag: '<path d="M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2L20.5 12 12 20.5Z"/><circle cx="8" cy="8" r="1.4"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
@@ -56,7 +55,7 @@ const TF_QUICK = `<ul class="xn-hints tf-quick" id="xn-hints" role="list" aria-l
   + `<li><button type="button" class="tf-q tf-q--pk" data-tfq="states" aria-haspopup="dialog">${svg("map")}<span>Pick your state</span>${svg("down", "tf-i tf-dn")}</button></li>`
   + `<li><button type="button" class="tf-q" data-tfq="wk">${svg("cal")}<span>This weekend</span></button></li>`
   + `<li><button type="button" class="tf-q tf-q--pk" data-tfq="trains" aria-haspopup="dialog">${svg("train")}<span>Pick a train</span>${svg("down", "tf-i tf-dn")}</button></li>`
-  + `<li><button type="button" class="tf-q" data-tfq="lic">${svg("star")}<span>Polar Express</span></button></li>`
+  + `<li><button type="button" class="tf-q" data-tfq="lic">${svg("train")}<span>Polar Express</span></button></li>`
   + `</ul>`;
 
 const TF_CSS = `<style id="rtt-tf-css">

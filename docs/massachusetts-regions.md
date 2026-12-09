@@ -40,7 +40,9 @@ Stone Zoo (Stoneham), Crane Estate (Ipswich), Bright Nights at Forest Park (Spri
 | Split | done Dec 9 |
 | Research and host checks | done Dec 9 (`tools/regions/ma/ma-notes.md`) |
 | Build, SEO table, gate | done Dec 9; gate 10 of 11 (phone check runs on the live pages after publishing) |
-| PR, SQL, publish, live check | to do |
+| PR, SQL, publish, live check | done Dec 9 (#942, SQL run, drafts published; redirect fix #948) |
+| Every live event on a guide | done Dec 9 (#953): 120 more cards from the event pages, rechecked on the hosts; state guide 180 activities, state weekend page 109 events |
+| Phone check | done Dec 9: 12 of 14 clean; Boston guide CLS 0.10 and an 11px `rtt-wkx__k` label on the state guide are open follow-ups |
 
 ## Head terms (one per page; Search Console, 28 days to Dec 9 2026)
 

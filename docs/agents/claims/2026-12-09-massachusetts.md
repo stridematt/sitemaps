@@ -7,4 +7,4 @@
 - Files I will change: tools/regions/ma/*, worker/src/wk-cities/*-ma.js, worker/src/wk-cities/index.js,
   worker/src/flagship-pages.js, worker/src/index.js (guardMerge for MA, guide names, RTT_NOINDEX for new event pages),
   worker/test/*-ma*, docs/weekend-cities/*-ma.md
-- Status: research, build, SQL, Worker settings, tests and gate done Dec 9; PR open; publish after Matt merges and runs the SQL
+- Status: done Dec 9 (#942, #944, #948, #953; runbook learnings in docs/state-autopilot.md section 9). Open: Boston guide CLS 0.10, state guide 11px weekend label.

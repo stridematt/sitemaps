@@ -73,6 +73,15 @@ the same moment `search_log` counts a view) and on a pick or Enter if it wasn't 
 
 ## 2. The hub finder (`/christmas-events-for-kids`)
 
+**Since Dec 9 2026 the main search box opens the header search** (`worker/src/hubpill.js`, applied after `healHub`).
+Matt: "update the main search bar on christmas events for kids, it should essentially operate the same as the one in
+header". The ticket's text box is a pill with `data-rtt-ss-open` (how: `hub_hero`), so it opens the site search sheet
+above with all its groups, partner rows first, logging and GA4 events. The "or try" cities open the sheet on that city
+(how: `hub_try`). The finder below is unchanged: its `#xn-q` stays in the page, hidden and out of the tab order, so
+the sheet's "See all results" (`?q=`) still lists the guides below, and the pill then shows that search and reopens
+the sheet on it. Near me still sorts the list below. Test: `worker/test/hubpill.test.mjs`.
+
+
 Matt's brief (Dec 3): "improve the user experience of search". `hubsearch.js` patches the hub's finder script
 (`HUB_SEARCH_JS`, applied by the Worker in `healHub`). The query is read first (`xnIntent`):
 - a ZIP code lists the closest guides (ZIP3 centroids, `XN_Z3`, from USPS data);
