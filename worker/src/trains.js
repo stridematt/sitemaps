@@ -1710,7 +1710,9 @@ function trMuseumXmasQs(live, main) {
     const sc = t.sched || {}, st0 = t.sold_times || {}, own = up.flatMap((x) => (sc[x] || []).filter((hm) => !(st0[x] || []).includes(hm)));
     const ts = [...new Set((own.length ? own : t.times || []).filter(Boolean))].sort();
     const dl = up.length <= 6 ? trList(up.map((x) => x === d ? "today" : trDateLong(x))) : `${up.length} more dates through ${trDateLong(up[up.length - 1])}`;
-    return `${full ? `Dates with seats left in ${Y}` : `Still to run in ${Y}`}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}${full ? ` (${full === 1 ? "one other date is" : `${full} other dates are`} sold out)` : ""}`; };
+    // Dec 9 2026 (Grand Canyon): a season that runs into January reads "this season", not "in 2026"
+    const yr = up.some((x) => x.slice(0, 4) !== String(Y)) ? "this season" : `in ${Y}`;
+    return `${full ? `Dates with seats left ${yr}` : `Still to run ${yr}`}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}${full ? ` (${full === 1 ? "one other date is" : `${full} other dates are`} sold out)` : ""}`; };
   const when = (t) => { const lf = left(t); if (lf) return lf;
     if (t.season && /\d/.test(t.season) && !/\bsoon\b|\bTBA\b|to be announced/i.test(t.season)) return t.season;
     const d = trLocal(t.tz).day, sp = trSpan(t), n = trNextRun(t, d);
@@ -2362,6 +2364,30 @@ var TR_MPX_CSS = `<style id="rtt-mpx-css">
 // every photo is credited on the page and in the structured data. Only real museum photos, no stock pictures.
 var TR_MPHOTO_PATH = "/rtt/img/museum/";
 var MUSEUM_HERO = {
+  // Dec 9 2026 (batch 8, museum agent C; Matt: a Christmas photo first): Santa waving from the steps of Buckingham
+  // Branch locomotive 16 beside the Santa Express coaches in falling snow, the railroad's own Santa Express photo on
+  // virginiascenicrailway.com (2560 x 1707). The FareHarbor Santa Express images are title cards with lettering, so
+  // they are not used. The 21:9 band at 50% 58% keeps Santa whole, the engine's side and the coaches (checked Dec 9).
+  // The page had no photo header before. Santa with a family in pajamas, the lit Santa train, and two of the
+  // railway's summer photos (its Alleghany Special and Piedmont Explorer listings on FareHarbor) follow.
+  "/museums/buckingham-branch-railroad-dillwyn-virginia": {
+    variant: "band",
+    credit: { name: "Virginia Scenic Railway", url: "https://www.virginiascenicrailway.com/" },
+    photos: [
+      { key: "bbr-santa-16-snow", w: 2560, h: 1707, src: "https://www.virginiascenicrailway.com/wp-content/uploads/2024/10/SantaTrainWinterized-scaled.jpg",
+        alt: "Santa in his red suit waving from the steps of locomotive 16 beside the silver Santa Express coaches as snow falls", cap: "Santa boards the Santa Express" },
+    ],
+    more: [
+      { key: "bbr-santa-family", w: 1000, h: 750, src: "https://www.virginiascenicrailway.com/wp-content/uploads/2023/10/santa1.jpg",
+        alt: "Santa seated in a decorated railcar beside a fireplace and a Christmas tree with a mother and four children in matching pajamas", cap: "A visit from Santa on board" },
+      { key: "bbr-santa-lights", w: 1024, h: 686, src: "https://www.virginiascenicrailway.com/wp-content/uploads/2024/10/BBRSantaTrain22-64.jpg",
+        alt: "The Santa Express at night, its locomotive outlined in red candy cane lights and its coaches trimmed in green", cap: "The Santa Express lit for the season" },
+      { key: "bbr-alleghany-15", w: 1440, h: 960, src: "https://cdn.filestackcontent.com/kJjIIHgLQqy4hoYxkE58",
+        alt: "Red and yellow striped locomotive 15 leading a train on a curve with green wooded hills behind it", cap: "Locomotive 15 on a Virginia Scenic Railway train" },
+      { key: "bbr-piedmont-18", w: 1280, h: 884, src: "https://cdn.filestackcontent.com/yGky8XlxR6aDdOyXJRNx",
+        alt: "Locomotive 18 pulling silver passenger coaches past tall green trees under a blue summer sky", cap: "Locomotive 18 with the silver coaches" },
+    ],
+  },
   // Dec 9 2026 (museum agent C): Santa with his lantern beside steam engine No. 16 and the green coaches, from the
   // Christmas in Coal Country FareHarbor listing; the 21:9 crop at 50% 58% keeps Santa whole and the engine's face.
   // Santa waving the train on at dusk and the M-1 motorcar, 100 years old this December, follow
@@ -2376,6 +2402,24 @@ var MUSEUM_HERO = {
       { key: "ebt-santa-dusk", w: 2560, h: 1347, src: "https://cdn.filestackcontent.com/cdM6tFkQXaiszpPZj4Ds", alt: "Santa in his red suit waving beside dark green East Broad Top coaches on a curve of narrow gauge track at dusk", cap: "Santa waves the train on at dusk" },
       { key: "ebt-m1-snow", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/3S5QpXOS5upAsF2D2re6", alt: "The dark green M-1 motorcar with its headlight on, on snowy narrow gauge track beside a farmhouse", cap: "The M-1 motorcar in the snow" },
       { key: "ebt-m1-night", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/BLtjYjlSzGPpGgHNUpcQ", alt: "The M-1 motorcar lit at night beside a stone building, a crewman standing at its front step", cap: "The M-1 at night" },
+    ],
+  },
+  // Dec 9 2026 (batch 8, museum agent F): the museum's own Santa's Trolley photo (FareHarbor item 414978 and the post):
+  // Santa waving beside a red and cream trolley signed "Santa's Trolley", dressed with a wreath and garland, snow on the
+  // ground (1540 x 1015). The 21:9 band at 50% 58% keeps the whole car body, the sign and Santa (checked Dec 9). Johnstown
+  // 311, the museum's first car (1960), and the open Rio car follow. The page had no photo header before.
+  "/museums/rockhill-trolley-museum-rockhill-furnace-pennsylvania": {
+    variant: "band",
+    credit: { name: "Rockhill Trolley Museum", url: "https://rockhilltrolley.org/" },
+    photos: [
+      { key: "rtm-santas-trolley", w: 1540, h: 1015, src: "https://cdn.filestackcontent.com/4sAvTuSVCzfVHpqqkNwr",
+        alt: "Santa waving beside a red and cream antique trolley signed Santa's Trolley, with a wreath on its front and garland along its side, snow on the ground", cap: "Santa beside Santa's Trolley at Rockhill" },
+    ],
+    more: [
+      { key: "rtm-johnstown-311", w: 1888, h: 1256, src: "https://rockhilltrolley.org/wp-content/uploads/2018/06/311_1888x1256.jpg",
+        alt: "An orange and cream Johnstown streetcar on the museum track with wooded hills behind", cap: "Johnstown No. 311, the museum's first car" },
+      { key: "rtm-rio-1875", w: 960, h: 720, src: "https://rockhilltrolley.org/wp-content/uploads/2018/05/1875_Meadow.jpg",
+        alt: "Riders on the benches of a yellow open trolley car beside a flower bed on a sunny day", cap: "Rio No. 1875, the open car" },
     ],
   },
   "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
@@ -2443,6 +2487,29 @@ var MUSEUM_HERO = {
         alt: "The green Grasselli interlocking tower beside a blue and white BL2 diesel locomotive and a signal mast", cap: "Grasselli Tower" },
       { key: "hoosier-valley-depot", w: 1200, h: 630, src: "https://www.hoosiervalley.org/application/files/9916/8607/6401/North_Judson_Depot_05.jpg",
         alt: "The gray North Judson depot, built in 1999, with a railroad signal and the museum tracks in front", cap: "The North Judson depot" },
+    ],
+  },
+  "/museums/leadville-colorado-and-southern-railroad": {
+    variant: "band",
+    credit: { name: "Leadville Railroad", url: "https://leadvillerailroad.com/" },
+    // Dec 9 2026 (batch 8, museum agent A; Matt: a Christmas photo first): locomotive 1918 with a lit wreath and its
+    // cars outlined in teal lights on a snowy mountainside at dusk, the Holiday Express's first photo on FareHarbor (item
+    // 632884). Filestack crops off the "Holiday Express" lettering across the sky (2000 by 820 from y 380); the 21:9 band
+    // at 50% 58% keeps the locomotive, the wreath and the valley in frame (checked Dec 9). The night photo, the open-air
+    // car and the winter and summer views from FareHarbor follow.
+    photos: [
+      { key: "leadville-holiday-1918-dusk", w: 2000, h: 820, src: "https://cdn.filestackcontent.com/crop=dim:[0,380,2000,820]/k3v3WxPMQtGw0xL2NvBU",
+        alt: "Locomotive 1918 with a lit wreath pulling cars trimmed in teal lights along a snowy mountainside at dusk, a valley and peaks behind", cap: "The Holiday Express on the High Line at dusk" },
+    ],
+    more: [
+      { key: "leadville-holiday-night", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/9i5B4Nb4Q8S2zWROIhoM",
+        alt: "The Leadville Railroad diesel and its coaches outlined in blue and white holiday lights at night in the snow", cap: "The Holiday Express after dark" },
+      { key: "leadville-open-air-car", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/IhDuZ32hT0iu5jV53TbO",
+        alt: "Looking back along the open-air car railing, hung with garland and lights, at the train curving through snowy pines", cap: "The open-air car on a winter run" },
+      { key: "leadville-winter-curve", w: 1000, h: 526, src: "https://cdn.filestackcontent.com/tZW62CmJSWSAjBtr8B6o",
+        alt: "A maroon Leadville Railroad diesel leads its cars around a snowy curve through evergreens with peaks behind", cap: "Winter on the High Line" },
+      { key: "leadville-summer", w: 1000, h: 526, src: "https://cdn.filestackcontent.com/0C3i2vyHQoOSreU07dnU",
+        alt: "The Leadville train high on a rocky mountainside above a green valley in summer", cap: "Summer above the valley" },
     ],
   },
   // Dec 8 2026: one wide photo instead of a mosaic, so the two museum pages do not look alike; the other photos are
@@ -2591,13 +2658,17 @@ var MUSEUM_HERO = {
       { key: "asvrr-4", w: 1200, h: 800, src: "https://asvrr.org/wp-content/uploads/2024/05/ASVRR_Diesel_Field_1.jpg", alt: "The red diesel-hauled train crossing green fields past an irrigation pivot", cap: "The red diesel-hauled train crossing green fields past an irrigation pivot" },
     ],
   },
+  // Dec 9 2026 (batch 8, museum agent G): the Christmas photo first (playbook 3), from the railroad's own FareHarbor
+  // listing for its Santa Train (item 131297): Santa greeting a girl in pajamas at a table in a decorated Adirondack
+  // Railroad car. The 21:9 crop at 50% 58% keeps Santa, the girl and her father. The diesel at the depot moves to more.
   "/museums/adirondack-railroad-utica-new-york": {
     variant: "band",
     credit: { name: "Adirondack Railroad", url: "https://adirondackrr.com/" },
     photos: [
-      { key: "adk-1", w: 2560, h: 1453, src: "https://cdn.filestackcontent.com/p0OFZ7gcS22dZZ5u3GPe", alt: "A green and white Adirondack Railroad diesel locomotive beside a brick depot with a cupola", cap: "An Adirondack Railroad diesel at the depot" },
+      { key: "adk-xmas", w: 2048, h: 1077, src: "https://cdn.filestackcontent.com/kDUJwdP8RKOo8alTU7Xp", alt: "Santa in a red suit bends to greet a smiling girl in pajamas on her father's lap, at a table in a train car hung with Christmas garland", cap: "Santa visits each family aboard an Adirondack Railroad Christmas train" },
     ],
     more: [
+      { key: "adk-1", w: 2560, h: 1453, src: "https://cdn.filestackcontent.com/p0OFZ7gcS22dZZ5u3GPe", alt: "A green and white Adirondack Railroad diesel locomotive beside a brick depot with a cupola", cap: "An Adirondack Railroad diesel at the depot" },
       { key: "adk-2", w: 1280, h: 853, src: "https://cdn.filestackcontent.com/JoSFyigoSgenvSup3KNt", alt: "An Adirondack Railroad passenger train coming down the track through fall color", cap: "An Adirondack Railroad passenger train coming down the track through fall color" },
       { key: "adk-3", w: 1399, h: 929, src: "https://adirondackrr.com/wp-content/uploads/sites/2372/2019/03/Screen-Shot-2019-01-24-at-3.00.02-PM.png?w=700&h=700&zoom=2", alt: "A line of green and black Adirondack Railroad locomotives and coaches beside tall pines", cap: "A line of green and black Adirondack Railroad locomotives and coaches beside tall pines" },
       { key: "adk-4", w: 1814, h: 954, src: "https://cdn.filestackcontent.com/ahcYdSLSTG5N1IFzullt", alt: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk", cap: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk" },
@@ -2677,6 +2748,24 @@ var MUSEUM_HERO = {
   // photo on the Standard Class FareHarbor item (188951), 2560x1707; the 21:9 crop at 50% 58% keeps the lit cars, their
   // stars and the palms. Locomotive 2641 wreathed at Neptune's Kingdom (New Year's coach item 348275), riders in a decked
   // coach (188950) and kids leaning out of an open car (348274) follow. The railroad had no header before.
+  // Dec 9 2026 (batch 8, museum agent J; Matt: a Christmas photo first): No. 463 with a wreath and red bows on its
+  // smokebox, steam rising beside the coaches on snowy ground, from the Antonito Santa's Holiday Express FareHarbor
+  // listing (items 581334 and 756341, also in the post). The 21:9 band at 50% 58% keeps the wreath, the number plate and
+  // the line of coaches (checked Dec 9; the photo is 2560 x 1588, so the band crops only top and bottom). The page had
+  // no photo header before. No. 488 in the snow from the same listing, then the post's fall and high country photos.
+  "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado": {
+    variant: "band",
+    credit: { name: "Cumbres & Toltec Scenic Railroad", url: "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/" },
+    photos: [
+      { key: "ctsrr-463-wreath", w: 2560, h: 1588, src: "https://cdn.filestackcontent.com/THWKPvlSFeLpHIavknew",
+        alt: "Narrow gauge steam locomotive 463 with a Christmas wreath and red bows on its smokebox, steam rising, beside a line of passenger cars on snowy ground under a blue sky", cap: "No. 463 dressed for Santa's Holiday Express" },
+    ],
+    more: [
+      { key: "ctsrr-488-snow", w: 1641, h: 2560, src: "https://cdn.filestackcontent.com/iJJZkpz5Ttaej7WhlobB", alt: "Steam locomotive 488 trailing a huge cloud of smoke as it pulls red coaches across snowy flat ground under a deep blue sky", cap: "No. 488 on a snowy winter run" },
+      { key: "ctsrr-fall", w: 2048, h: 1123, src: "https://cdn.filestackcontent.com/eJ46D2T5StKpn1YHmPOr", alt: "A long train of red passenger cars behind a steam locomotive trailing smoke across a sagebrush valley lined with golden autumn aspens, with mountains behind", cap: "Fall color on the Cumbres & Toltec" },
+      { key: "ctsrr-high", w: 1700, h: 1275, src: "https://cdn.filestackcontent.com/zFTwkJvMT6CTZnNsgnql", alt: "A steam locomotive puffing dark smoke pulls a string of red and yellow cars through a broad green mountain valley under big white clouds", cap: "High country between Osier and the pass" },
+    ],
+  },
   "/museums/roaring-camp-railroads-felton-california": {
     variant: "band",
     credit: { name: "Roaring Camp Railroads", url: "https://roaringcamp.com/holiday-lights/" },
@@ -2693,11 +2782,14 @@ var MUSEUM_HERO = {
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     variant: "band",
     credit: { name: "Cape May Seashore Lines", url: "https://www.seashorelines.org/" },
+    // Dec 9 2026 (batch 8): the Santa Express's own FareHarbor photo leads (Santa beside Budd car M-407), cropped by
+    // Filestack to 21:9 from 180px down so his hat and the car's windows stay in the band; the night coach moves to the
+    // gallery
     photos: [
-      { key: "cmsl-1", w: 2048, h: 1370, src: "https://cdn.filestackcontent.com/CCKaY6JSQjeZ6RNVG1e0", alt: "A silver Cape May Seashore Lines coach with warm lit windows at night", cap: "A coach lit up at night" },
+      { key: "cmsl-santa", w: 2560, h: 1097, src: "https://cdn.filestackcontent.com/crop=dim:[0,180,2560,1097]/fpmLt1nZSjGpEMKK3rmv", alt: "Santa waving beside the Seashore Lines' silver Budd car M-407 on a sunny day", cap: "Santa beside Budd car M-407" },
     ],
     more: [
-      { key: "cmsl-2", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/fpmLt1nZSjGpEMKK3rmv", alt: "Santa waving beside a silver Cape May Seashore Lines passenger car on a sunny day", cap: "Santa waving beside a silver Cape May Seashore Lines passenger car on a sunny day" },
+      { key: "cmsl-1", w: 2048, h: 1370, src: "https://cdn.filestackcontent.com/CCKaY6JSQjeZ6RNVG1e0", alt: "A silver Cape May Seashore Lines coach with warm lit windows at night", cap: "A coach lit up at night" },
       { key: "cmsl-3", w: 1344, h: 1080, src: "https://cdn.filestackcontent.com/SUDKqyQkKDn6SIhDiuQC", alt: "Santa sitting with a family inside a coach decorated with garland and lights", cap: "Santa sitting with a family inside a coach decorated with garland and lights" },
       { key: "cmsl-4", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/eqej4NupRl61RRuoRqvP", alt: "Inside a Cape May Seashore Lines lounge car with red and teal armchairs", cap: "Inside a Cape May Seashore Lines lounge car with red and teal armchairs" },
     ],
@@ -2732,22 +2824,31 @@ var MUSEUM_HERO = {
   "/museums/grand-canyon-railway-williams-arizona": {
     variant: "band",
     credit: { name: "Grand Canyon Railway", url: "https://www.thetrain.com/" },
+    // Dec 9 2026 (batch 8, Matt: a Christmas train photo first): families in pajamas and coats beside the lit Polar
+    // Express coaches on the Williams depot platform (from the railway's own photos; the train stays in the 21:9 crop).
+    // The steam photo moves to `more`, and the railway's 2026 aerial of its North Pole joins the gallery.
     photos: [
-      { key: "gcr-1", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2025/02/gcr-train-mp57-steam-aerial.jpg", alt: "A Grand Canyon Railway steam train curving through ponderosa pine forest north of Williams under a blue sky", cap: "Steam in the ponderosa pines" },
+      { key: "gcr-2", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2026/03/2024-gcr-polar-express_56.jpg", alt: "Families in pajamas and coats lined up beside the lit Polar Express cars on the Williams depot platform at night", cap: "Boarding the Polar Express at the Williams depot" },
     ],
     more: [
-      { key: "gcr-2", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2026/03/2024-gcr-polar-express_56.jpg", alt: "Families in pajamas and coats lined up beside the lit Polar Express cars on the Williams depot platform at night", cap: "Families in pajamas and coats lined up beside the lit Polar Express cars on the Williams depot platform at night" },
+      { key: "gcr-1", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2025/02/gcr-train-mp57-steam-aerial.jpg", alt: "A Grand Canyon Railway steam train curving through ponderosa pine forest north of Williams under a blue sky", cap: "A Grand Canyon Railway steam train curving through ponderosa pine forest north of Williams" },
+      { key: "gcr-5", w: 3439, h: 1933, src: "https://www.thetrain.com/content/uploads/2026/07/24-gcr-polar-express-north-pole-aerial1.jpg", alt: "The lit North Pole village at night, with Santa, his sleigh and a team of reindeer in front of the Toy Factory", cap: "The North Pole at the end of the Polar Express ride, Santa and his reindeer in front of the Toy Factory" },
       { key: "gcr-3", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2025/09/gcr-polar-express-08.jpg", alt: "A chef in a white hat hands hot chocolate to children in pajamas inside a vintage Polar Express coach", cap: "A chef in a white hat hands hot chocolate to children in pajamas inside a vintage Polar Express coach" },
       { key: "gcr-4", w: 1920, h: 1080, src: "https://www.thetrain.com/content/uploads/2026/03/gcr-train-mp57-sb-diesel.jpg", alt: "The silver and gold Grand Canyon Railway diesel train crossing a small bridge in a forested canyon", cap: "The silver and gold Grand Canyon Railway diesel train crossing a small bridge in a forested canyon" },
     ],
   },
+  // Dec 9 2026 (batch 8, museum agent I; Matt: a Christmas photo first): Santa waving beside a painting of a steam
+  // locomotive, the image of the museum's Santa Express Premium Seating FareHarbor item (697533), cropped by Filestack to
+  // 21:9 from row 150 so his hat stays in the band; the North Pole Express ticket photo is already in the post's
+  // Christmas section (its 21:9 band cuts off the conductor's head)
   "/museums/kentucky-railway-museum-new-haven": {
     variant: "band",
     credit: { name: "Kentucky Railway Museum", url: "https://kyrail.org/" },
     photos: [
-      { key: "kyrail-1", w: 2560, h: 1778, src: "https://cdn.filestackcontent.com/7OKC4MRxQD6DbuFkuXZA", alt: "A yellow and blue Santa Fe diesel leads the Kentucky Railway Museum's passenger coaches past a fence line on the old L&N Lebanon Branch", cap: "On the old L&N Lebanon Branch" },
+      { key: "kyrail-santa", w: 2560, h: 1097, src: "https://cdn.filestackcontent.com/crop=dim:[0,150,2560,1097]/KlidOTV2S6GFoyZjWeS5", alt: "Santa in his red suit and white gloves waves at the Kentucky Railway Museum, a painting of a steam locomotive on the wall behind him", cap: "Santa at the Kentucky Railway Museum" },
     ],
     more: [
+      { key: "kyrail-1", w: 2560, h: 1778, src: "https://cdn.filestackcontent.com/7OKC4MRxQD6DbuFkuXZA", alt: "A yellow and blue Santa Fe diesel leads the Kentucky Railway Museum's passenger coaches past a fence line on the old L&N Lebanon Branch", cap: "On the old L&N Lebanon Branch" },
       { key: "kyrail-2", w: 1798, h: 946, src: "https://cdn.filestackcontent.com/TKPOS4ZlSvike1ZZYCy7", alt: "Black L&N diesel No. 41 rolling through farm fields near New Haven, Kentucky", cap: "Black L&N diesel No. 41 rolling through farm fields near New Haven, Kentucky" },
       { key: "kyrail-3", w: 1727, h: 908, src: "https://cdn.filestackcontent.com/7tRXpBXRGC1FBKD447z9", alt: "A conductor punches a little girl's ticket aboard the North Pole Express while her mother holds her", cap: "A conductor punches a little girl's ticket aboard the North Pole Express while her mother holds her" },
       { key: "kyrail-4", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/sFsyx0PYTSTKWnf92riw", alt: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum", cap: "Visitors on a guided tour beside the French 40-et-8 Merci boxcar at the Kentucky Railway Museum" },
@@ -2999,6 +3100,28 @@ var MUSEUM_HERO = {
         alt: "A blue Norfolk and Western caboose, No. 518415, and its orange and yellow neighbors outlined in Christmas lights at night", cap: "A caboose dressed in lights" },
     ],
   },
+  "/museums/pennsylvania-trolley-museum-washington": {
+    variant: "band",
+    credit: { name: "Pennsylvania Trolley Museum", url: "https://pa-trolley.org/" },
+    // Dec 9 2026 (batch 8, museum agent B; Matt: a Christmas photo first): Santa waving beside Red Arrow 66, a wreath on
+    // its dash, at the museum's station, the museum's own photo on the Santa Trolley FareHarbor item (668658), 2560x1707.
+    // The 21:9 band at 50% 58% keeps Santa's face and wave, the wreath and the 66 (checked Dec 9). The page had no
+    // photo header before. The other photos are the museum's own, from its Santa Trolley and Winterfest items.
+    photos: [
+      { key: "ptm-santa-66", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/ygD4yhRCT2GbpPjhh86l",
+        alt: "Santa in a red suit waving beside the front of Red Arrow trolley 66, which wears a Christmas wreath, at the museum's station", cap: "Santa beside Red Arrow 66 at the Santa Trolley" },
+    ],
+    more: [
+      { key: "ptm-santa-north-pole", w: 999, h: 526, src: "https://cdn.filestackcontent.com/4qwWqWT7SMaahDiPtPQY",
+        alt: "Santa waving in front of the Richfol trolley shelter while trolley 66, signed North Pole, waits behind him", cap: "Trolley 66 signed for the North Pole" },
+      { key: "ptm-4398-snow", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/bvymjzEpTai8faXSBhGg",
+        alt: "An orange Pittsburgh Railways streetcar, No. 4398, signed 99 Glassport Evans Ave, running through falling snow", cap: "Pittsburgh Railways 4398 in the snow" },
+      { key: "ptm-4004-snow", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/XFreAFvwTAuiPV86Bn8K",
+        alt: "A white Pittsburgh PCC streetcar, No. 4004, rounding a snowy loop between evergreens", cap: "PCC 4004 on a snowy loop" },
+      { key: "ptm-sweeper", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/9emvHCqXRPKhZJrFO7Mx",
+        alt: "A red trolley snow sweeper throwing snow from its spinning brooms beside a wooded hillside", cap: "A snow sweeper clearing the line" },
+    ],
+  },
   "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
     variant: "band",
     credit: { name: "Potomac Eagle Scenic Railroad", url: "https://potomaceagle.com/" },
@@ -3056,6 +3179,25 @@ var MUSEUM_HERO = {
         alt: "Santa in a red suit handing a present to riders at a table in a coach hung with red garland", cap: "Santa makes his rounds on the Santa Claus Express" },
       { key: "cacv-lights-night", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/nobwffu36v8tubqnriqrww0b42bxp7",
         alt: "A train covered in colorful holiday lights at night, its reflection glowing in still water", cap: "The train in holiday lights after dark" },
+    ],
+  },
+  "/museums/everett-railroad-hollidaysburg-pennsylvania": {
+    variant: "band",
+    credit: { name: "Everett Railroad", url: "https://everettrailroad.com/" },
+    // Dec 9 2026 (batch 8, museum agent E; Matt: a Christmas train photo first): No. 11 with a Christmas wreath and bow
+    // on its smokebox, under steam with the Santa Express coaches on a bright December day, from the Santa Express
+    // FareHarbor listing (2048 wide). The 21:9 band at 50% 58% keeps the engine, the wreath and the coaches in frame
+    // (checked Dec 9). Santa with a young rider in a coach (used in the post) and the First Class table room follow.
+    // The page had no photo header before; its share card was Rally's tunnel art.
+    photos: [
+      { key: "everett-santa-no11", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/KNZbiEqTQqKFJgp9kbDC",
+        alt: "Everett Railroad steam locomotive No. 11 with a Christmas wreath and red bow on its smokebox, pulling green coaches past bare winter trees under a cloud of steam", cap: "No. 11, Christmas wreath and all, on a Santa Express run" },
+    ],
+    more: [
+      { key: "everett-santa-coach", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/HiHgICLvQcqH76l868D2",
+        alt: "Santa in a red suit hugging a smiling boy in a red sweater beside blue coach seats, with an elf and other riders behind them", cap: "Santa makes the rounds of a coach" },
+      { key: "everett-first-class", w: 1260, h: 945, src: "https://cdn.filestackcontent.com/nX8gRRyTRXK8NwpcaPfI",
+        alt: "Two girls in matching green holiday sweaters raising red and green cups at a wooden table in a First Class car", cap: "Cocoa at a First Class table" },
     ],
   },
   "/museums/sam-shortline-excursion-train-cordele-georgia": {
@@ -3311,7 +3453,7 @@ function trMuseumNextStop(html, path, T) {
   if (at && T && T.uniq) xm = T.uniq.filter((t) => !own.has(t.id) && t.status !== "cancelled" && t.status !== "postponed" && t.page && trDayState(t, trLocal(t.tz).day) !== "ended")
     .map((t) => [t, trMiles(at, t)]).filter((x) => x[1] <= 120).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([t, mi]) => {
       const d = trLocal(t.tz).day, n = trNextRun(t, d);
-      return { href: t.page, name: trShortName(t).replace(/^Magical /, ""), place: `${String(t.town || "").split(" to ")[0]}, ${trStateName(t)}`, mi: Math.round(mi), next: n && t.exact ? (n === d ? "Next train today" : `Next train ${trDateLong(n)}`) : trSpan(t) ? `Runs ${trSpan(t)}` : "", bk: trBk(t) };
+      return { href: t.page, name: trShortName(t).replace(/\bMagical\s+/g, ""), place: `${String(t.town || "").split(" to ")[0]}, ${trStateName(t)}`, mi: Math.round(mi), next: n && t.exact ? (n === d ? "Next train today" : `Next train ${trDateLong(n)}`) : trSpan(t) ? `Runs ${trSpan(t)}` : "", bk: trBk(t) };
     });
   const from = town || here || "here";
   const stop = (x) => `<li><span class="rtt-nx2__mi">${x.mi != null ? `${x.mi}<small> mi</small>` : ""}</span><a href="${E(x.href)}"><b>${E(x.name)}</b><span>${E(x.place)}</span></a></li>`;

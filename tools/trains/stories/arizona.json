@@ -207,11 +207,12 @@
   "share_pitch": "An evening Polar Express ride from the Williams depot with hot chocolate, a cookie, the story read aloud and Santa at the North Pole, about an hour on the train.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'polar express train ride' leads (33 impressions, 1 click, position 8.5), then 'polar express phoenix' (20 impressions) and 'polar express ticket prices' (6). The ride's own name and page path say Polar Express, so the titles lead with Polar Express Train Ride and Williams; Phoenix is left out because the train runs from Williams.",
+   "why": "Dec 9 2026 (batch 8, museum agent H), Search Console 90 days, each query's CTR against the line for its position (museum playbook 3a): 'polar express arizona 2026' 88 impressions at 9.0, 0% (line 3%); 'polar express tickets' 65 at 7.2, 1.5% (line 5%); 'expreso polar arizona tickets 2026' 51 at 6.5, 0%; 'polar express train' 47 at 6.6, 0%; 'williams polar express train' 46 at 10.9, 0%; 'polar express phoenix' 40 at 9.8, 2.5%; 'williams polar express' 36 at 8.4, 0%; 'polar express train ride' 33 at 8.5, 3%; 'polar express williams az tickets' 31 at 11.4, 0%; all under their lines. Last 28 days: 18 clicks from 2,073 impressions (0.9%, position 9.8). The title now leads with the biggest search, Polar Express Arizona and the year, then Tickets and Williams. Earlier (Dec 7): 'polar express train ride' led (33 impressions, 1 click, position 8.5), then 'polar express phoenix' (20) and 'polar express ticket prices' (6); Phoenix is left out because the train runs from Williams.",
    "titles": [
+    "Polar Express Arizona {year} Tickets: Williams, {from}",
+    "Polar Express Arizona {year}: Williams Train Ride Tickets",
     "Williams Polar Express Train Ride {year}: {from}",
-    "Polar Express Train Ride {year}: Williams, Arizona",
-    "Williams Christmas Train {year}: The Polar Express"
+    "Polar Express Train Ride {year}: Williams, Arizona"
    ],
    "lead": "An hour-long night train ride from the Williams depot to the North Pole and back."
   }

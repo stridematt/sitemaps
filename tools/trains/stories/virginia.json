@@ -62,7 +62,7 @@
   "checked": "2026-12-02"
  },
  "va-louisa": {
-  "lede": "The Virginia Scenic Railway's Santa Express from Louisa is sold out for 2026: when this page was checked, every date in its booking calendar, December 5 to 23, was full. Louisa runs the table version of the ride, an hour at a reserved table with plated cookies, cocoa or coffee and a personal visit from Santa, from a restored 1899 depot platform in the middle of town. Seats were still left on the Staunton version of the ride, in the Shenandoah Valley, on a handful of mid-December dates.",
+  "lede": "The Virginia Scenic Railway's Santa Express from Louisa is sold out for 2026: when this page was checked, every date in its booking calendar, December 5 to 23, was full. Louisa runs the table version of the ride, an hour at a reserved table with plated cookies, cocoa or coffee and a personal visit from Santa, from a restored 1899 depot platform in the middle of town. On December 9 the Staunton version of the ride, in the Shenandoah Valley, still had seats on three trains, December 15 and 23.",
   "sections": [
    {
     "h": "Tables only in Louisa",
@@ -186,17 +186,17 @@
     "The Piedmont Explorer, a two-hour round trip through farm country from $26, runs from the same station."
    ]
   ],
-  "teaser": "Louisa's one-hour Santa Express is sold out for 2026. Staunton still had seats on five December dates.",
+  "teaser": "Louisa's one-hour Santa Express is sold out for 2026. Staunton still had seats on December 15 and 23.",
   "sources": [
    "https://www.virginiascenicrailway.com/experiences/santa-express/",
    "https://fareharbor.com/embeds/book/buckinghambranch/items/643103/?full-items=yes",
    "https://www.virginiascenicrailway.com/plan-your-trip/louisa/getting-here/"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-09",
   "lightframe": true
  },
  "va-staunton": {
-  "lede": "The Virginia Scenic Railway's Santa Express from 415 Bridge Street, Staunton, is nearly sold out: when this page was checked, the booking calendar only had seats on Tuesday to Friday, December 8 to 11, and Saturday, December 19, 2026. Every other date through December 23 was full. It is a one-hour ride with cookies, cocoa and a personal visit from Santa.",
+  "lede": "The Virginia Scenic Railway's Santa Express from 415 Bridge Street, Staunton, is nearly sold out: on December 9, 2026, the booking calendar still offered seats only on Tuesday, December 15, at 12:45 and 6:30 pm and on Wednesday, December 23, at 6:30 pm, and full trains take a waitlist. It is a one-hour ride with cookies, cocoa and a personal visit from Santa.",
   "sections": [
    {
     "h": "Which seat",
@@ -244,7 +244,7 @@
    {
     "h": "A weekday or a weekend",
     "p": [
-     "Tuesday to Friday trains run at 11:00 am, 12:45, 3:00, 4:45 and 6:30 pm; weekend trains at 10:00 and 11:45 am, 2:00, 3:45, 5:30 and 7:00 pm. With the hour-long ride, the 11:00 am weekday or 10:00 am weekend train is done before lunch, and the 4:45 pm weekday train ends in the early dark, with the decorations at their best. When this page was checked, the open dates were Tuesday to Friday, December 8 to 11, and Saturday, December 19."
+     "Tuesday to Friday trains run at 11:00 am, 12:45, 3:00, 4:45 and 6:30 pm; weekend trains at 10:00 and 11:45 am, 2:00, 3:45, 5:30 and 7:00 pm. With the hour-long ride, the 11:00 am weekday or 10:00 am weekend train is done before lunch, and the 4:45 pm weekday train ends in the early dark, with the decorations at their best. On December 9 the only trains still on sale were December 15 at 12:45 and 6:30 pm and December 23 at 6:30 pm."
     ]
    },
    {
@@ -257,7 +257,7 @@
   "qa": [
    [
     "When is the Staunton Santa Express in 2026?",
-    "November 28 to December 23, 2026, Tuesday to Sunday. When checked, seats remained only on December 8, 9, 10, 11 and 19."
+    "November 28 to December 23, 2026, Tuesday to Sunday. On December 9, seats remained only on December 15 at 12:45 and 6:30 pm and December 23 at 6:30 pm."
    ],
    [
     "How much is the Virginia Scenic Railway Santa Express?",
@@ -316,7 +316,7 @@
     "For part of the trip, yes. Coach seats are airline-style and face backward on one leg."
    ]
   ],
-  "teaser": "A one-hour Santa train in Staunton with cookies, cocoa and a Santa coin, from $50. Only five December dates still had seats.",
+  "teaser": "A one-hour Santa train in Staunton with cookies, cocoa and a Santa coin, from $50. Only December 15 and 23 still had seats.",
   "sources": [
    "https://www.virginiascenicrailway.com/experiences/santa-express/",
    "https://fareharbor.com/embeds/book/buckinghambranch/?full-items=yes&flow=1488125",
@@ -324,7 +324,7 @@
    "https://www.virginiascenicrailway.com/faq/",
    "https://www.virginiascenicrailway.com/plan-your-trip/staunton/explore-staunton/"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-09",
   "book": "https://fareharbor.com/embeds/book/buckinghambranch/items/415514/calendar/?flow=1488125&full-items=yes",
   "lightframe": true
  },
