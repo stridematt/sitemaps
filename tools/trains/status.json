@@ -1747,12 +1747,12 @@
  "nh-lincoln-day": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 10 days listed, December 5 to December 23 (checked December 4, 2026)",
-  "price": "Coach: adults 13 and up $29.79; children 3 to 12 $26.96; toddlers free. Prices include fees.",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the four class listings (Coach 672306, First Class 672311, Crown 761816, Premier 672314) on December 9, 2026.",
+  "tickets": "On sale: 13 departures on 8 days left, December 11 to December 23; Coach is sold out on both December 12 trains (waitlist), and Premier on December 12 at noon, December 13 at 2 pm and December 19 at noon (checked December 9, 2026)",
+  "price": "Coach: adults 13 and up $29.79; children 3 to 12 $26.96; toddlers free. First Class $45.53 and $40.30 (12 and under); Crown $49.73 and $43.24; Premier $54.99 and $50.80. Prices include fees.",
   "price_low": 26.96,
-  "price_high": 29.79,
+  "price_high": 54.99,
   "tiers": [
    [
     "Coach Adult (13+)",
@@ -1768,6 +1768,36 @@
     "Coach Toddler (under 3)",
     0.0,
     "free"
+   ],
+   [
+    "First Class Adult (13+)",
+    45.53,
+    "prices include fees"
+   ],
+   [
+    "First Class Child (12 and under)",
+    40.3,
+    "prices include fees"
+   ],
+   [
+    "Crown Class Adult",
+    49.73,
+    "prices include fees"
+   ],
+   [
+    "Crown Class Child (12 and under)",
+    43.24,
+    "prices include fees"
+   ],
+   [
+    "Premier Adult (13+)",
+    54.99,
+    "prices include fees"
+   ],
+   [
+    "Premier Child (12 and under)",
+    50.8,
+    "prices include fees"
    ]
   ]
  },
@@ -2978,7 +3008,8 @@
  "nh-lincoln-evening": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
+  "tickets": "On sale now; on December 9, 2026 the booking calendar listed 13 shows left on 8 dates, December 11 to 23: early shows every date and late shows on December 11, 12, 18 and 19",
   "price": "Coach $75, First Class $90, Premier $95, Presidential $105",
   "price_low": 75,
   "price_high": 105,

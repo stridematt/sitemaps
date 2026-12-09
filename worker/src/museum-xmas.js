@@ -256,10 +256,33 @@ export const MUSEUM_XMAS = {
     why: "'grand canyon railway' and 'grand canyon railroad tickets' lead." },
   "/museums/granite-state-railway-lincoln-new-hampshire": {
     rides: ["nh-lincoln-day", "nh-lincoln-evening"],
-    titles: ["Hobo Railroad Tickets {year}: Lincoln NH Christmas Trains", "Hobo Railroad {year}: Lincoln NH Christmas Trains"],
-    h1: "Granite State Railway (Hobo Railroad): Christmas Trains ({year})",
+    // Dec 9 2026 (batch 6, museum agent D, to the Colebrookdale standard). Search Console, 90 days to Dec 8: people
+    // still search the old name, and every such query with 20 or more impressions sits under its CTR line: 'hobo
+    // railroad tickets' 87 impressions at 9.9 with 0% CTR (line 3%), 'hobo railroad reviews' 86 at 11.4 with 0% (1.5%),
+    // 'hobo railroad lincoln nh' 66 at 9.3 with 1.5% (3%), 'hobo railroad' 48 at 10.9 with 0% (3%). The ride pages own
+    // the trains' names ('journey to the north pole lincoln nh' 100 at 6.6 on its ride page; 'lincoln nh santa express'
+    // on the Santa Express page), so the old title's "Lincoln NH Christmas Trains" came out: the title now answers the
+    // three searches the page shows for (tickets, Lincoln NH, reviews; the FAQ carries the Google rating) and no train is
+    // named in the title, H1 or description. Old title "Hobo Railroad Tickets {year}: Lincoln NH Christmas Trains", old
+    // H1 "Granite State Railway (Hobo Railroad): Christmas Trains ({year})".
+    titles: ["Hobo Railroad Tickets {year}: Lincoln NH Schedule and Reviews", "Hobo Railroad Tickets {year}: Schedule and Reviews"],
+    h1: "Hobo Railroad (Granite State Railway) Tickets and Schedule: Christmas, River and Rail Bike Rides ({year})",
+    desc: "Hobo Railroad tickets, now Granite State Railway: {year} dates, cars, reviews and live prices for every Christmas train, river ride and rail bike in Lincoln.",
     lead: "Christmas on the Granite State Railway in Lincoln: the Santa Express by day, and Journey to the North Pole by night.",
-    why: "'hobo railroad tickets' (59), 'hobo railroad reviews' (55) and 'hobo railroad lincoln nh' lead: people still search the old name." },
+    // facts: New Hampshire Department of Transportation, "New Hampshire Railroads: Historic Context Statement" (R. Stuart
+    // Wallace and Lisa Mausolf, April 2001, 2021 update): the Pemigewasset Valley Railroad, incorporated 1874 to run from
+    // Plymouth to Lincoln, built to North Woodstock in 1883 and leased to the Boston, Concord & Montreal, completed to
+    // Lincoln in 1895; "built to bring tourists to the southern end of Franconia Notch", it "became the most successful
+    // component of the line when it started carrying freight for the mills in Lincoln and Campton. Today it survives,
+    // thanks again to the tourists"; the East Branch & Lincoln logging railroad ran out of Lincoln 1893 to 1948 and the
+    // town depended almost entirely on it for its logs. Upper Pemigewasset Historical Society, The East Branch & Lincoln
+    // Railroad: built by James E. Henry, the largest logging railroad in New England (about 72 miles with sidings),
+    // Henry's sawmill, pulp and paper mills made Lincoln "a large municipality ... arising from a wilderness home site
+    // in the 1890s", the paper mill ran until 1980. gsscenic.com Our History: Ed and Brenda Clark opened the Hobo
+    // Railroad on June 15, 1987 on the state-owned line; Granite State Railway since 2024. All read December 9, 2026.
+    histLine: "The branch built in 1895 for a logging town, and the couple who brought tourists back to it in 1987",
+    hook: "Lincoln was still a stretch of wilderness in the early 1890s. The Pemigewasset Valley Railroad, incorporated in 1874 to run up the river from Plymouth, got as far as North Woodstock in 1883 to carry summer visitors toward Franconia Notch, and in 1895 its rails arrived in Lincoln, where the lumberman James E. Henry was building a mill town around his own logging line, the largest in New England. The branch laid for tourists made its living hauling the mills' freight until the paper mill closed in 1980. Then the tourists came back: since Ed and Brenda Clark opened the Hobo Railroad in 1987, your family can ride that same track out of the Lincoln depot along the Pemigewasset, now aboard the Granite State Railway.",
+    why: "Dec 9 2026, Search Console 90 days: museum page 'hobo railroad tickets' 87 impressions at 9.9 (0% CTR, line 3%), 'hobo railroad reviews' 86 at 11.4 (0%, line 1.5%), 'hobo railroad lincoln nh' 66 at 9.3 (1.52%, line 3%), 'hobo railroad' 48 at 10.9 (0%, line 3%): all four under their line. Under 20: 'hobo train' 17 at 12.5, 'how long is the hobo railroad train ride' 10 at 4.8, 'hobo railroad lincoln new hampshire' 8. Ride pages: 'journey to the north pole lincoln nh' 100 at 6.6 (1%) on the Journey to the North Pole page. Last 28 days: museum 8 clicks from 403 impressions (11.7); Journey to the North Pole page 9 from 470 (11.0); Santa Express page 8 from 325 (7.9). Recheck 'hobo railroad tickets' and 'hobo railroad reviews' 28 days after this ships." },
   "/museums/heart-of-dixie-railroad-museum-calera-alabama": {
     rides: ["al-calera-day", "al-calera-npe"],
     // Dec 9 2026 (museum agent 2, to the Colebrookdale standard). Search Console, 90 days to Dec 8: this page owns the
