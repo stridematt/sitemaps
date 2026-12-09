@@ -1709,7 +1709,7 @@ function trMuseumXmasQs(live, main) {
   if (ages) q.push([`What ages ${many ? "are the Christmas trains" : `is ${the(main)}`}${at(main)} best for?`, ages]);
   const bk = live.filter((t) => trBk(t)), sold = live.filter((t) => !trBk(t) && t.sold_out);
   const how = bk.length
-    ? `Tap Book instantly${bk.length > 1 ? " under the train you want" : ""} near the top of this page. You pick a date and time and pay in the railroad's secure FareHarbor checkout, which opens in a new tab, and your tickets come by email from the railroad.${sold.length ? ` ${sold.map(nm).join(" and ")} ${sold.length > 1 ? "are" : "is"} sold out for ${Y}; tap Get 2027 alerts to hear when tickets go on sale.` : ""}`
+    ? `Tap Book instantly${bk.length > 1 ? " under the train you want" : ""} near the top of this page. You pick a date and time and pay in the railroad's secure FareHarbor checkout, which opens in a new tab, and the railroad emails your booking confirmation.${sold.length ? ` ${sold.map(nm).join(" and ")} ${sold.length > 1 ? "are" : "is"} sold out for ${Y}; tap Get 2027 alerts to hear when tickets go on sale.` : ""}`
     : sold.length ? `${the(main)} is sold out for ${Y}. Tap Get 2027 alerts near the top of this page and we will email you as soon as ${Y + 1} tickets go on sale.` : "";
   if (how) q.push([`How do I book ${many ? "Christmas train" : nm(main)} tickets${at(main)}?`, how]);
   return q.map(([a, b]) => [a.replace(/^What ages is the the /i, "What ages is the "), b.replace(/\.\.+/g, ".").replace(/^[a-z]/, (c) => c.toUpperCase())]);
@@ -2344,6 +2344,22 @@ var TR_MPX_CSS = `<style id="rtt-mpx-css">
 // every photo is credited on the page and in the structured data. Only real museum photos, no stock pictures.
 var TR_MPHOTO_PATH = "/rtt/img/museum/";
 var MUSEUM_HERO = {
+  // Dec 9 2026 (museum agent C): Santa with his lantern beside steam engine No. 16 and the green coaches, from the
+  // Christmas in Coal Country FareHarbor listing; the 21:9 crop at 50% 58% keeps Santa whole and the engine's face.
+  // Santa waving the train on at dusk and the M-1 motorcar, 100 years old this December, follow
+  "/museums/east-broad-top-railroad-rockhill-furnace-pennsylvania": {
+    variant: "band",
+    credit: { name: "East Broad Top Railroad", url: "https://eastbroadtop.com/" },
+    photos: [
+      { key: "ebt-santa-16", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/CgetrNJqR2moKTCD7qp1",
+        alt: "Santa holding a lantern and waving beside East Broad Top steam locomotive 16 and its green coaches, smoke rising from the stack", cap: "Santa meets the Christmas in Coal Country train" },
+    ],
+    more: [
+      { key: "ebt-santa-dusk", w: 2560, h: 1347, src: "https://cdn.filestackcontent.com/cdM6tFkQXaiszpPZj4Ds", alt: "Santa in his red suit waving beside dark green East Broad Top coaches on a curve of narrow gauge track at dusk", cap: "Santa waves the train on at dusk" },
+      { key: "ebt-m1-snow", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/3S5QpXOS5upAsF2D2re6", alt: "The dark green M-1 motorcar with its headlight on, on snowy narrow gauge track beside a farmhouse", cap: "The M-1 motorcar in the snow" },
+      { key: "ebt-m1-night", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/BLtjYjlSzGPpGgHNUpcQ", alt: "The M-1 motorcar lit at night beside a stone building, a crewman standing at its front step", cap: "The M-1 at night" },
+    ],
+  },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     credit: { name: "Hoosier Valley Railroad Museum", url: "https://www.hoosiervalley.org/" },
     photos: [
@@ -2403,6 +2419,23 @@ var MUSEUM_HERO = {
       { key: "scrm-santa-claus", w: 1500, h: 1457, src: "https://www.rallytakesthetrain.com/s/z6smm8tprl51v98yaes4xqxe5mtdwx", alt: "Santa and Mrs. Claus holding two little boys at the South Carolina Railroad Museum", cap: "Santa and Mrs. Claus at the museum in December" },
       { key: "scrm-diner", w: 1500, h: 1125, src: "https://www.rallytakesthetrain.com/s/qc3r8iosgdgwexop9t28xvq49r7nu2", alt: "The museum's 1924 dining car with red tablecloths and rows of tables for four", cap: "The 1924 Lake Rion dining car" },
       { key: "scrm-open-air", w: 960, h: 463, src: "https://www.rallytakesthetrain.com/s/hvpvjvmb0zk545t5yhuho7nwaskl42", alt: "Riders in a roofed open-air car with a red caboose coupled behind it", cap: "The open-air car on the Rockton, Rion and Western" },
+    ],
+  },
+  "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania": {
+    variant: "band",
+    credit: { name: "Maryland and Pennsylvania Railroad Preservation Society", url: "https://maandparailroad.com/" },
+    // Dec 9 2026 (Matt: the first photo is a Christmas photo): the A.M. Grove store dressed for the Christmas City
+    // Express, with the tree and the pickle ornament sign, from the society's photos already in the post. The Christmas
+    // City Express FareHarbor item (670044) has only a painted title card, not a photo, and no photo of the motorcar at
+    // Christmas could be found, so the store comes first; the 21:9 crop at 50% 58% keeps the tree, the ornament and the
+    // girl in frame. The motorcar on the creek and in the fall woods (FareHarbor 690381 and 670040) follow
+    photos: [
+      { key: "mapa-xmas-store", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/nohmeq57ixkzkr59wt9rgwu4gl7mlm",
+        alt: "A girl smiling beside a decorated Christmas tree inside the old A.M. Grove general store at Muddy Creek Forks, with a pickle ornament sign on the counter", cap: "Christmas in the A.M. Grove store at Muddy Creek Forks" },
+    ],
+    more: [
+      { key: "mapa-motorcar", w: 1600, h: 1286, src: "https://cdn.filestackcontent.com/resize=width:1600/ufkwsSKNTVmFLtuIjJBA", alt: "Riders on an open yellow motorcar train rolling along Muddy Creek, trees on both banks", cap: "The motorcar train along Muddy Creek" },
+      { key: "mapa-foliage", w: 1600, h: 900, src: "https://cdn.filestackcontent.com/resize=width:1600/gqnbPMyyTc2jXOkDk3eR", alt: "A yellow motorcar train beside the creek under orange and gold autumn trees", cap: "A fall foliage run on the old Ma & Pa main line" },
     ],
   },
   "/museums/saratoga-corinth-and-hudson-railway-new-york": {
@@ -2481,6 +2514,35 @@ var MUSEUM_HERO = {
       { key: "adk-2", w: 1280, h: 853, src: "https://cdn.filestackcontent.com/JoSFyigoSgenvSup3KNt", alt: "An Adirondack Railroad passenger train coming down the track through fall color", cap: "An Adirondack Railroad passenger train coming down the track through fall color" },
       { key: "adk-3", w: 1399, h: 929, src: "https://adirondackrr.com/wp-content/uploads/sites/2372/2019/03/Screen-Shot-2019-01-24-at-3.00.02-PM.png?w=700&h=700&zoom=2", alt: "A line of green and black Adirondack Railroad locomotives and coaches beside tall pines", cap: "A line of green and black Adirondack Railroad locomotives and coaches beside tall pines" },
       { key: "adk-4", w: 1814, h: 954, src: "https://cdn.filestackcontent.com/ahcYdSLSTG5N1IFzullt", alt: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk", cap: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk" },
+    ],
+  },
+  // Dec 9 2026: the Christmas photo first (playbook 3), from the Santa Express FareHarbor item (403022): Ringoes Station
+  // dressed as the North Pole at night with diesel No. 438 at the platform; the 21:9 crop at 50% 58% keeps the sign,
+  // the sleigh and the whole locomotive.
+  "/museums/black-river-and-western-railroad-flemington-new-jersey": {
+    variant: "band",
+    credit: { name: "Black River & Western Railroad", url: "https://www.blackriverrailroad.com/" },
+    photos: [
+      { key: "brw-xmas-ringoes", w: 2048, h: 1077, src: "https://cdn.filestackcontent.com/rotate=deg:exif/aqzS6PIrRwGGkLG2NDla", alt: "Ringoes Station at night with a North Pole sign, a wreath and an antique sleigh, and a green and yellow Black River diesel at the platform", cap: "Ringoes dressed as the North Pole for the Santa Express" },
+    ],
+    more: [
+      { key: "brw-santa-coach", w: 2048, h: 1535, src: "https://cdn.filestackcontent.com/rotate=deg:exif/04OcFv8HQpqEamExJxFV", alt: "Santa in his red suit sitting with a young boy in a vintage coach of the Santa Express", cap: "Santa visiting a coach on the Santa Express" },
+      { key: "brw-flemington-snow", w: 1179, h: 786, src: "https://cdn.filestackcontent.com/rotate=deg:exif/seTrQSKtSae6guqKSHDp", alt: "The white Flemington station building with a wreath and a green Black River diesel beside it in light snow", cap: "Flemington Station in the snow" },
+    ],
+  },
+  // Dec 9 2026: the Christmas photo first (playbook 3), from the Journey to the North Pole North Conway FareHarbor
+  // item (667101): Boston & Maine F unit 4266 with a Christmas wreath in the snow beside the North Conway station; the
+  // 21:9 crop at 50% 58% keeps the wreath, the number board and the depot's tower.
+  "/museums/conway-scenic-railroad-north-conway-new-hampshire": {
+    variant: "band",
+    credit: { name: "Conway Scenic Railroad", url: "https://www.conwayscenic.com/" },
+    photos: [
+      { key: "csr-xmas-4266", w: 1642, h: 864, src: "https://cdn.filestackcontent.com/rotate=deg:exif/e9ZrbNMwSXqu4OCTFiHD", alt: "A maroon and gold Boston and Maine diesel, number 4266, with a Christmas wreath on its nose, standing in snow beside the North Conway station", cap: "A wreath on No. 4266 at North Conway" },
+    ],
+    more: [
+      { key: "csr-santa", w: 1920, h: 1616, src: "https://cdn.filestackcontent.com/rotate=deg:exif/0t7O8H4VR9yIZVPWOuOa", alt: "Santa in his red suit and hat smiling in a decorated railroad car", cap: "Santa aboard Santa's Holiday Special" },
+      { key: "csr-depot-snow", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/rotate=deg:exif/xbzlxLDVTwKX3vRSmuRP", alt: "A red diesel with a snowplow beside the yellow North Conway station at sunrise after a snowfall", cap: "The North Conway station on a winter morning" },
+      { key: "csr-notch-252", w: 1800, h: 1140, src: "https://cdn.filestackcontent.com/rotate=deg:exif/SKObkOpHRQ2usNm1Mv7D", alt: "A yellow and green diesel, number 252, leading a train through snow with Mount Washington white behind it", cap: "The Mountaineer in winter, Mount Washington behind" },
     ],
   },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
@@ -2757,6 +2819,27 @@ var MUSEUM_HERO = {
         alt: "Santa pointing toward the camera in a long First Class dining car with set tables and garland along the windows", cap: "Santa in a First Class dining car" },
     ],
   },
+  "/museums/blue-ridge-scenic-railway-georgia": {
+    variant: "band",
+    credit: { name: "Blue Ridge Scenic Railway", url: "https://brscenic.com/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): locomotive 7529 wearing a Christmas wreath, its coaches strung
+    // with lights behind it, the railway's own winter photo (brscenic.com, "Winter-FRONT"). The photo is tall (2000 by
+    // 2500), so the 21:9 band at 50% 58% shows the wreath, the lit pilot and the lit coaches, not the number boards
+    // (checked Dec 9). The lit 4631 at the depot (1140 wide) was the first pick but the test wants 1200 or more for the
+    // header; it is first in "more". The page had no photo header before.
+    photos: [
+      { key: "brs-winter-7529", w: 2000, h: 2500, src: "https://brscenic.com/wp-content/uploads/2026/05/Winter-FRONT-scaled.jpg",
+        alt: "Blue Ridge Scenic Railway locomotive 7529 with a Christmas wreath and strings of lights, its coaches lit up behind it beside the track at dusk", cap: "A winter train dressed for Christmas" },
+    ],
+    more: [
+      { key: "brs-holiday-4631", w: 1140, h: 760, src: "https://cdn.filestackcontent.com/shyNxxvAQzGHnhjLWnOM",
+        alt: "A blue diesel locomotive numbered 4631 outlined in Christmas lights at night beside the lit Blue Ridge depot and a decorated tree", cap: "The Holiday Express lit up at the Blue Ridge depot" },
+      { key: "brs-santa-8705", w: 650, h: 434, src: "https://cdn.filestackcontent.com/ZciepkIBS0ua6dG1steg",
+        alt: "Santa Claus waving from the front platform of a red diesel locomotive numbered 8705 dressed with a wreath, with families on the depot platform", cap: "Santa up front on the Holiday Express" },
+      { key: "brs-caboose-santa", w: 940, h: 788, src: "https://cdn.filestackcontent.com/yMT2X0LEThqDKwuEONUA",
+        alt: "Santa and Mrs. Claus with two children in matching red plaid pajamas and a conductor inside a decorated caboose", cap: "Santa and Mrs. Claus in a private caboose" },
+    ],
+  },
   "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {
     variant: "band",
     credit: { name: "Virginia & Truckee Railroad", url: "https://www.virginiatruckee.com/" },
@@ -2767,15 +2850,22 @@ var MUSEUM_HERO = {
   "/museums/walkersville-southern-railroad-and-museum-maryland": {
     variant: "band",
     credit: { name: "Walkersville Southern Railroad", url: "https://wsrr.org/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): a critter locomotive wrapped in colored lights, wreaths and red
+    // bows at night for the Christmas Lights Train, the railroad's own photo on that FareHarbor item (751583). The 21:9
+    // band at 50% 58% keeps the wreaths and lights in frame (checked Dec 9). Santa comes next; the old first photo, 9331
+    // under a rainbow, moves to "more".
     photos: [
-      { key: "wsrr-1", w: 1600, h: 838, src: "https://www.rallytakesthetrain.com/s/1gx2acs0bnh5sreshg0o1isbc2txd2", alt: "The yellow Walkersville station with black Pennsylvania locomotive 9331 beside it under a double rainbow", cap: "Locomotive 9331 at Walkersville station" },
+      { key: "wsrr-xmas-lights", w: 2560, h: 2195, src: "https://cdn.filestackcontent.com/h78oHGINSuugFfK5sApc",
+        alt: "A small Walkersville Southern locomotive wrapped in colored Christmas lights, wreaths and red bows at night beside the brick platform", cap: "A critter dressed for the Christmas Lights Train" },
     ],
     more: [
       { key: "wsrr-2", w: 1365, h: 718, src: "https://cdn.filestackcontent.com/3occUSPTkqjdH1q4iygc/convert?cache=true&compress=true&quality=90&format=jpg&rotate=exif", alt: "Santa in a red velvet suit leaning out of the doorway of a railroad car", cap: "Santa in a red velvet suit leaning out of the doorway of a railroad car" },
+      { key: "wsrr-1", w: 1600, h: 838, src: "https://www.rallytakesthetrain.com/s/1gx2acs0bnh5sreshg0o1isbc2txd2", alt: "The yellow Walkersville station with black Pennsylvania locomotive 9331 beside it under a double rainbow", cap: "Locomotive 9331 at Walkersville station" },
       { key: "wsrr-3", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/wbqqwjmzpwwoe7xi9ha9v0ccgblb5d", alt: "A small black and yellow locomotive pulling an open-air car and red coaches through green trees", cap: "A small black and yellow locomotive pulling an open-air car and red coaches through green trees" },
       { key: "wsrr-4", w: 1600, h: 1200, src: "https://www.rallytakesthetrain.com/s/m1c7lakpoxsrqmtos9s4prbb4wc9do", alt: "A black steam locomotive puffing smoke at the head of a train in evening light", cap: "A black steam locomotive puffing smoke at the head of a train in evening light" },
     ],
   },
+
   "/museums/wilmington-and-western-railroad-delaware": {
     variant: "band",
     credit: { name: "Wilmington & Western Railroad", url: "https://wwrr.com/" },
