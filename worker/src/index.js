@@ -37,6 +37,7 @@ import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with 
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson } from "./bell/index.js";   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
+import { stripAds } from "./topstrip.js";   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
@@ -2023,6 +2024,9 @@ async function externalizeImages(html, kv) {
 __name(externalizeImages, "externalizeImages");
 async function externalize(html, kv, opt = {}) {
   if (!kv || !html) return { html, moved: 0 };
+  // Dec 9 2026: the phone strip's script is changed while it is still in the page (src/topstrip.js); some pages reach
+  // this step before mdTopBar
+  html = stripAds(html);
   const im = await externalizeImages(html, kv);
   html = im.html;
   const jobs = [];
@@ -10003,8 +10007,13 @@ html.rtl-has-ms:has(.header--menu-open) .rtl-ms{display:none!important}
 function mdCyberOff(html) {
   return html && html.includes("/cyber.js") ? html.replace(/<script\b[^>]*\bsrc="https:\/\/rally-cyber\.[^"]*\/cyber\.js"[^>]*><\/script>/g, "") : html;
 }
+// Dec 9 2026 (Matt: "change the free christmas live app on mobile to a banner that say remove ads and links to
+// /ad-free"): on phones the strip now says "Remove Ads" and opens the ad-free pass page; pass holders do not get it
+// (stripAds, src/topstrip.js). Its place and the room it holds are as before.
 function mdTopBar(html) {
-  if (!html || html.includes('id="rtt-top"') || !html.includes("rtl-ms")) return html;
+  if (!html || !html.includes("rtl-ms")) return html;
+  html = stripAds(html);
+  if (html.includes('id="rtt-top"')) return html;
   const h = html.indexOf("</head>");
   return h > 0 ? html.slice(0, h) + MD_TOP_CSS + html.slice(h) : html;
 }
