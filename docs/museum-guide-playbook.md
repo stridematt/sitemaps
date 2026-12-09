@@ -336,9 +336,9 @@ Read this before starting the next page; each point cost time on the A&M.
    `trains.json`, which the build rewrites every 3 hours. A data fix shows on the ride pages only after that build.
 3. **A railroad that crosses a state line** (A&M: Arkansas and Missouri) needs its out-of-state rides pinned in
    `museum_fix.json`; `build_trains.py` now keeps those.
-4. **Same-name trains** need their town everywhere a reader sees the name. The opener and the Christmas questions do it
-   now; the Event names in the structured data still read the same ("Holiday Express Pajama Train at Arkansas &
-   Missouri Railroad" twice), so add the town there next (open item).
+4. **Same-name trains** need their town everywhere a reader or a search engine sees the name: the opener, the Christmas
+   questions and the Event names in the structured data, sub-events included ("Holiday Express Pajama Train from
+   Springdale at Arkansas & Missouri Railroad"). The Worker does all three when two of a museum's trains share a name.
 5. **Check every place a Christmas Event lands.** Before the fix, every train got the museum's street address. After
    the merge, read the served structured data: one block, zero dangling references, and each Event in its own town.
 6. **Write date-bound lines so they stay true after the date.** A card for a train ending tomorrow ("the last three
@@ -395,4 +395,3 @@ edits, QA and PR followed the checklist without surprises.
 - Kids section voice: decided, leave it as is (section 3).
 - GA4: `fareharbor_paid_click` is a key event since Dec 9; `museum_partner_click` is still a candidate (section 3c).
 - Site-wide Code Injection pass (section 5).
-- Same-name trains: add the town to their Event names in the structured data (section 9a, point 4).

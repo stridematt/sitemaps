@@ -1732,7 +1732,11 @@ function trMuseumXmasEvents(html, path, live, day) {
     const home = t.railroad_home || t.railroad_url_direct || (/fareharbor\.com/.test(t.railroad_url || "") ? "" : t.railroad_url);
     const org = { "@type": "Organization", name: t.railroad || t.name, ...(home ? { url: home } : {}) };
     const ev = trEvent(t, day, TR_SITE + t.page, `${url}#xmas-${t.id}`);
-    const fix = (e) => ({ ...e, location: place, organizer: org, performer: org });
+    // Dec 9 2026 (Matt): two trains with one name (the A&M's Holiday Express Pajama Train from Springdale and from Van
+    // Buren) get their town in the Event name too, as on the page: "... from Springdale at Arkansas & Missouri Railroad"
+    const twn = (x) => String(x.town || "").split(" to ")[0], base = (x) => String(x.name || "").replace(/\s+at\s+.*$/, "");
+    if (twn(t) && live.filter((x) => base(x) === base(t)).length > 1) ev.name = String(ev.name).replace(/^(.*?)(\s+at\s+.*)?$/, (m, a, b) => `${a} from ${twn(t)}${b || ""}`);
+    const fix = (e) => ({ ...e, location: place, organizer: org, performer: org, ...(e.name && e !== ev && String(e.name).startsWith(t.name) ? { name: ev.name + String(e.name).slice(t.name.length) } : {}) });
     const out = fix(ev); out.subjectOf = { "@id": url };
     if (out.subEvent) out.subEvent = out.subEvent.map(fix);
     return out;
