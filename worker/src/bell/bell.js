@@ -173,9 +173,14 @@
     + ".rtb-l{display:none}"
     // Dec 9 (Matt, a screenshot of the two side by side: "can you make the size of these buttons match?"): the same
     // height as the Christmas Live button (read from it, --rtb-h; 33px), and its lettering, edge and background.
+    // Later that day (Matt: "make the christmas live button and get notification buttons bigger ... previously we made the
+    // same size but they get smaller"): the pill is 46px with 16px letters now (src/headnav.js). Everything here follows
+    // it: the height (--rtb-h) and the letter size (--rtb-f) are read from the pill, the bell icon and the padding are
+    // fractions of the height, so the two stay a pair whatever size the pill is.
     + ".rtb.hd{left:auto;bottom:auto;width:auto;height:var(--rtb-h,33px);transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s}"
-    + ".rtb.hd .rtb-b{width:auto;height:var(--rtb-h,33px);gap:6px;padding:0 15px 0 9px;border-radius:999px;background:linear-gradient(#1d3470," + NAVY + ");color:#fff;font:800 13px/1 Nunito,system-ui,-apple-system,sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:none}"
-    + ".rtb.hd .rtb-b svg{flex:none;width:21px;height:24px;margin-top:-4px;color:" + GOLD + "}"
+    + ".rtb.hd .rtb-b{width:auto;height:var(--rtb-h,33px);gap:calc(var(--rtb-h,33px)*.18);padding:0 calc(var(--rtb-h,33px)*.46) 0 calc(var(--rtb-h,33px)*.28);border-radius:999px;background:linear-gradient(#1d3470," + NAVY + ");color:#fff;font:800 var(--rtb-f,13px)/1 Nunito,system-ui,-apple-system,sans-serif;letter-spacing:.02em;white-space:nowrap;border-width:calc(var(--rtb-h,33px)*.044);box-shadow:0 6px 18px rgba(11,21,48,.3),0 0 0 4px rgba(242,193,78,.2)}"
+    + ".rtb.hd .rtb-b svg{flex:none;width:calc(var(--rtb-h,33px)*.64);height:calc(var(--rtb-h,33px)*.73);margin-top:calc(var(--rtb-h,33px)*-.12);color:" + GOLD + "}"
+    + ".rtb.hd .rtb-n{top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;font-size:12.5px;line-height:22px}"
     + ".rtb.hd .rtb-l{display:inline}"
     + ".rtb.hd.ic .rtb-b{width:var(--rtb-h,33px);padding:0}.rtb.hd.ic .rtb-l{display:none}"
     + ".rtb.hd .rtb-b:before{display:none}"
@@ -287,7 +292,9 @@
     if (head) {
       var sb = D.querySelector(".header-display-desktop .rtt-ss-btn"), sr = sb && sb.getBoundingClientRect(), tl = D.querySelector(".header-display-desktop .header-title"), tr = tl && tl.getBoundingClientRect(),
         from = Math.max(sr && sr.width ? sr.right : 0, tr && tr.width ? tr.right : 0) + 16;
+      var pa = at.querySelector("a"), pf = pa && parseFloat(getComputedStyle(pa, "::after").fontSize);
       wrap.classList.add("hd"); wrap.classList.remove("ic"); wrap.style.setProperty("--rtb-h", Math.round(r.height) + "px");
+      wrap.style.setProperty("--rtb-f", (pf >= 11 && pf <= 22 ? pf : Math.max(13, Math.round(r.height * .35))) + "px");
       if (r.left - 12 - wrap.offsetWidth < from) wrap.classList.add("ic");
       if (r.left - 12 - wrap.offsetWidth < from) head = !1;
       else { wrap.style.left = Math.round(r.left - 12 - wrap.offsetWidth) + "px"; wrap.style.top = Math.round(r.top + (r.height - wrap.offsetHeight) / 2) + "px"; wrap.style.bottom = "auto"; }
