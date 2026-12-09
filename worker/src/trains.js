@@ -1715,7 +1715,11 @@ function trMuseumXmasFaq(html, path, live, main) {
 // trEvent like the ride pages, with the place and the railroad written out here, since this page has no station or
 // railroad node of its own; the offers carry the referral booking link
 function trMuseumXmasEvents(html, path, live, day) {
-  if (/"@type"\s*:\s*"Event"/.test(html)) return html;
+  // Dec 8 2026: a train already marked up on the page (an Event whose ticket link is the same FareHarbor item) is
+  // left to the page; the others get theirs here. (Before, any Event on the page meant none were added, so a page
+  // that marked up its other trains lost its Christmas Events.)
+  const have = new Set(), walk = (o) => { if (Array.isArray(o)) return o.forEach(walk); if (o && typeof o === "object") { if ([].concat(o["@type"] || []).includes("Event")) for (const f of [].concat(o.offers || [])) { const m = String(f && f.url || "").match(/\/items\/(\d+)\//); if (m) have.add(m[1]); } Object.values(o).forEach(walk); } };
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { try { walk(JSON.parse(m[1])); } catch (e) { } }
   const url = TR_SITE + path;
   const evs = live.filter((t) => t.status !== "cancelled" && t.status !== "postponed").map((t) => {
     const place = { "@type": "Place", name: t.station || `${t.railroad || t.name}, ${String(t.town || "").split(" to ")[0]}`,
@@ -1728,7 +1732,7 @@ function trMuseumXmasEvents(html, path, live, day) {
     const out = fix(ev); out.subjectOf = { "@id": url };
     if (out.subEvent) out.subEvent = out.subEvent.map(fix);
     return out;
-  });
+  }).filter((e) => { const m = String(e.offers && [].concat(e.offers)[0] && [].concat(e.offers)[0].url || "").match(/\/items\/(\d+)\//); return !(m && have.has(m[1])); });
   if (!evs.length) return html;
   const ld = `<script type="application/ld+json" id="rtt-mx-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": evs }).replace(/</g, "\\u003c")}</script>`;
   return html.replace("</head>", () => ld + "</head>");
@@ -4200,6 +4204,18 @@ function trRideHero(t, m) {
   const b = trMediaBig(x), cr = m.credit || t.railroad, n = (m.photos || []).length + (m.video ? 1 : 0);
   return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero aria-label="Open ${n > 1 ? `all ${n} photos and video` : "the photo"}: ${trEsc(x.alt)}"><picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, b, "webp")} ${b}w" sizes="(max-width:760px) 100vw, 780px"><img class="rtt-rh__img" src="${trMediaUrl(x.file, b, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, b, "jpg")} ${b}w" sizes="(max-width:760px) 100vw, 780px" width="${b}" height="${Math.round(b * x.h / x.w)}" alt="${trEsc(x.alt)}" fetchpriority="high" decoding="async"></picture>${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} photos and video</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(trPhCredit(x, cr))}</figcaption><button type="button" class="rtt-rh__share" data-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></figure>`;
 }
+// Dec 8 2026 (Matt: "once a page is done we need to add an internal link between its christmas train booking page
+// and the museum page with a strong call to action ... next to booking button at top ... we want strong internal
+// linking between christmas trains and the museum section of the site"): when the railroad's museum guide is finished
+// (its MUSEUM_XMAS entry has a researched history hook), the ride page links to it right under the ticket button.
+// The museum guide already links back to every one of its Christmas train pages (opener, card, panel, fares).
+// GA4: museum_link_click {from: "ride_top", museum}.
+function trHistGo(t) {
+  const M = t.museum && MUSEUM_XMAS[t.museum];
+  if (!M || !M.hook) return "";
+  const rr = String(t.railroad || "").replace(/\s*\(.*?\)/g, "").trim() || "the railroad";
+  return `<a class="rtt-hist" href="${trEsc(t.museum)}" data-hist-go="ride_top"><span class="rtt-hist__t">Learn the history of ${trEsc(rr)}</span>${M.histLine ? `<span class="rtt-hist__s">${trEsc(M.histLine)}</span>` : ""}<span class="rtt-hist__a" aria-hidden="true"></span></a><script id="rtt-hist-js">(function(){if(window.__rttHist)return;window.__rttHist=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-hist-go]");if(a)try{window.gtag&&gtag("event","museum_link_click",{from:a.getAttribute("data-hist-go"),museum:a.getAttribute("href")})}catch(x){}},true)})();</script>`;
+}
 // Dec 7 2026: price, next train and the ticket button right under the title, on the first screen of a phone
 function trHeroGo(t, day, st) {
   if (!t.book) return "";
@@ -4346,6 +4362,12 @@ var TR_SB_CSS = `<style id="rtt-sb-css">.rtt-sb{position:fixed;left:10px;right:1
 .rtt-hgo__k{flex:1 1 200px;margin:0!important;font:600 15px/1.45 "Nunito",sans-serif!important;color:#2b2622}.rtt-hgo__k b{font-weight:800;font-size:17px}
 .rtt-hgo__few{color:#a3171f;font-weight:800}
 a.rtt-hgo__btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 17px/1.2 "Nunito",sans-serif;box-shadow:0 6px 16px rgba(200,16,46,.28)}
+a.rtt-hist{position:relative;display:block;margin:0 0 16px;padding:14px 52px 14px 18px;border-radius:18px;background:#f6f1e8;border:2px solid #e3d3bb;color:#2b2622!important;text-decoration:none!important}
+a.rtt-hist:hover{border-color:#2f5d46;background:#f1eadd}a.rtt-hist:focus-visible{outline:3px solid #2f5d46;outline-offset:2px}
+.rtt-hist__t{display:block;font:800 17px/1.3 "Nunito",sans-serif;color:#2f5d46;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.rtt-hist__s{display:block;margin-top:4px;font:600 14.5px/1.45 "Nunito",sans-serif;color:#5f5650}
+.rtt-hist__a{position:absolute;right:16px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#2f5d46}
+.rtt-hist__a::after{content:"";position:absolute;left:8px;top:9px;width:7px;height:7px;border-top:2.5px solid #fff;border-right:2.5px solid #fff;transform:rotate(45deg)}
 @media (max-width:760px){.rtt-hgo{display:none}.rtt-wk .rtt-ride-tags{margin-bottom:14px!important}}
 .rtt-ex{margin:26px 0 12px;padding:20px 18px;border-radius:22px;background:#f6f1e8}.rtt-ex .rtt-ex__h{margin:0 0 4px!important;font:800 22px/1.25 "Nunito",sans-serif!important;color:#2b2622}
 .rtt-ex__i{margin:0 0 12px!important;font:500 15px/1.5 "Nunito",sans-serif!important;color:#5f5650}
@@ -4592,7 +4614,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const body = `${trPageCss(deps)}${TR_CSS}${TR_GL_CSS}${TR_RP_CSS}${TR_SIS_CSS}${TR_SB_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk" data-tr-ride="${trEsc(t.id)}">
 <nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(t.state)}">${trEsc(sn)}</a><span aria-hidden="true">/</span>${bcM ? `<a href="${trMetroUrl(bcM)}">Near ${trEsc(trMetroTitleName(bcM))}</a><span aria-hidden="true">/</span>` : ""}<span aria-current="page">${trEsc(nm)}</span>${wkN ? `<a class="rtt-wk__wk" href="${trWkUrl(t.state)}">${trPlural(wkN, "train")} this weekend in ${trEsc(sn)}</a>` : ""}</nav>
 ${trRideHero(t, own && own.media)}<h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? ` in ${trEsc(t.town)}, ${t.st}` : ""} (${TR_YEAR})</h1>${off ? `<p class="rtt-tr__off" role="note" style="margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:#f1e4e2;color:#6e241d;font:600 16px/1.5 'Nunito',sans-serif"><b>${t.status === "postponed" ? "Postponed" : "Cancelled"} for ${TR_YEAR}.</b> ${trEsc(t.status_note || "")}${t.status_source ? ` <a href="${trEsc(t.status_source)}" target="_blank" rel="noopener" style="color:#6e241d">See the operator's notice<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : ""}</p>` : ""}
-<div class="rtt-ride-tags">${trTags(t, day)}</div>${off ? "" : trHeroGo(t, day, st)}
+<div class="rtt-ride-tags">${trTags(t, day)}</div>${off ? "" : trHeroGo(t, day, st)}${trHistGo(t)}
 <p class="rtt-ag__sum">${trEsc(trLede(t))}</p>
 <p class="rtt-rp__by"><img src="${TR_GATE_SEAL}" alt="" width="40" height="40" loading="lazy"><span>${trByline(t, nmB)}</span></p>
 ${off ? "" : trJumpNav(t, own, { tix: !!tix, pick: !!pick, faq: faq.length })}${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${pick}${off ? "" : trSeatsHtml(t, own && own.seats, st)}${trExpectHtml(own && own.expect, t)}${trMediaHtml(t, own && own.media, st)}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}

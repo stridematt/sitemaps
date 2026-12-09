@@ -168,6 +168,51 @@ after it ships.
 **Copy rules learned:** never point at something that is not on the page ("not in the finder" became "not in this
 table"); instructions follow the layout the reader sees ("Find your train, then your class", not "read across a row").
 
+## 3c. Structured data, ads in sections, GA4 and links from the ride pages (Dec 8)
+
+**Structured data (`museumLd` in `worker/src/museum-lean.js`).** The served page ends with one JSON-LD block, one
+graph. The Worker:
+- merges the post's graph, the photo header's block (`rtt-mh-ld`) and the Christmas Events (`rtt-mx-ld`) into it;
+- drops Squarespace's own single WebSite and Article blocks and the site-wide brand graph (its Organization keys are
+  copied first, without the book, videos or brand); the Book node never appears on a museum guide;
+- gives every Event an `AggregateOffer` (lowest and highest fare from the same FareHarbor item's TouristTrip,
+  `InStock`, the FareHarbor referral URL, seller = the operator), a photo, and the museum's street address and
+  coordinates, sub-events too;
+- rebuilds `museum.event` from the Events actually in the graph, keeps one VideoObject per video, and removes every
+  `{@id}` reference that points at nothing;
+- copies the served title and description into WebPage, the H1 into BlogPosting, and the first photo into both.
+In the post, each Christmas train that is not on Rally's ride data gets its own Event with `subEvent` per date,
+`description`, `performer`, offers with the FareHarbor item. The Worker adds the ride data's Events too, but skips any
+train whose FareHarbor item the post already marks up (`trMuseumXmasEvents`), so no train is described twice.
+Check after deploy: one block, every Event has offers with prices and a place, zero dangling references.
+
+**An ad at the end of each section the reader opens (`FOLD_AD_JS`).** Matt's AdSense in-article fluid unit, slot
+8923300643, layout key `-hh+z+68-1u-8p`. Added the first time a section is opened (never in a section open when the
+page loads, until the reader opens it), above "Close this section", labeled Advertisement. Not for ad-free pass
+holders or in the kids view. Museum pages set `window.rttNoAds` (kids-facing list) but take ads in the grown-ups view,
+so that flag is not read. AdSense loads through the site's consent gate (`rttAdGate`). GA4: `museum_fold_ad`.
+
+**GA4 on a guide (property G-XZGK9M350Q).**
+
+| Event | When | Key event? |
+|---|---|---|
+| `fareharbor_paid_click` | any ticket button to FareHarbor (fare cards, sticky bar, panel) | should be: it is the page's sale |
+| `train_ticket_click` | a ticket link that is not FareHarbor | yes |
+| `generate_lead` | alert or email sign-up | yes |
+| `museum_link_click` | ride page history link to the guide (`from: ride_top`) | no, a navigation measure |
+| `museum_fold_open`, `museum_fold_all`, `quick_nav` | sections opened | no |
+| `museum_fold_ad` | ad placed in an opened section | no |
+| `museum_section_view` | hotels, things to do or Christmas card half on screen | no |
+| `museum_partner_click` | a tap into the Stay22 map or the Viator widget | candidate |
+| `museum_video_play`, `museum_sticky_shown` | video poster tapped, sticky bar shown | no |
+Marking a key event is an account setting: ask Matt first.
+
+**Ride pages link to the finished guide (`trHistGo` in `trains.js`).** Under the Get tickets box at the top of each
+Christmas train page: "Learn the history of <railroad>" with a one-line teaser, linking to the museum guide. It appears
+only when the guide is finished, which the code reads as: the museum's `MUSEUM_XMAS` entry has a `hook`. Give the
+entry a `histLine` (the teaser, from the hook's facts) at the same time. The guide already links to every one of its
+Christmas train pages (opener, Christmas card, panel, fares).
+
 ## 4. The Worker steps (in order) and what each needs
 
 `trainsLayer` museum chain (`worker/src/trains.js`), each gated on `amx-page`:
@@ -230,7 +275,8 @@ touches every page, so it gets its own pass.
    owner and write the title, H1 and `desc` for the museum page's own searches (section 3a).
 4. `MUSEUM_XMAS` entry if it runs Christmas trains: `titles`, `h1`, `desc` (section 3a), `lead` (fallback description) and
    `hook` (history-first, for the page). Write the hook from checked facts: the oldest or first thing, a surprising
-   person or story, and what families ride today, in three or four sentences.
+   person or story, and what families ride today, in three or four sentences. Add `histLine` with it: adding the hook
+   turns on the history link on the museum's Christmas train pages (section 3c).
 5. Post: fares table and year calendar with a FareHarbor link per train, FAQ price answers linking to `#fares`, each
    section's teaser, photos with credit.
 6. Open a PR for any Worker change; Matt merges. Check the PR's head commit is the one merged before saying it is
