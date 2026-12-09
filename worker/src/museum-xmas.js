@@ -431,7 +431,7 @@ export const MUSEUM_XMAS = {
     // 124 at 4.8, 'garibaldi christmas train' 36 at 3.6 there).
     titles: ["Oregon Coast Scenic Railroad {year}: Garibaldi Train Schedule", "Oregon Coast Scenic Railroad {year}: Schedule, Depots, Fares"],
     h1: "Oregon Coast Scenic Railroad Tickets and Schedule: Garibaldi, Rockaway Beach and Christmas Trains ({year})",
-    desc: "Oregon Coast Scenic Railroad train rides from Garibaldi and Rockaway Beach in {year}: Christmas, coastal and Wheeler trains, with depots, fares and live prices.",
+    desc: "Oregon Coast Scenic Railroad train rides from Garibaldi and Rockaway Beach in {year}: Christmas, coastal and Wheeler trains, with fares and live prices.",
     lead: "The Candy Cane Express: a one-hour steam Christmas train from Garibaldi to Rockaway Beach and back along Tillamook Bay, with cocoa, cookies and Santa.",
     // facts: The Oregon Encyclopedia (Oregon Historical Society and Portland State University), "Wheeler" (the Pacific
     // Railway and Navigation Company completed the railroad connecting Wheeler to Portland in 1911; logs from the

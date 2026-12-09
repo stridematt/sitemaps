@@ -51,13 +51,12 @@ with Playwright (`/opt/node-tools/node_modules/playwright`; elsewhere `npm i pla
 `axe-core` in `tools/ce/audit/node_modules`. Curl to rallytakesthetrain.com needs a browser user agent
 (`-A "Mozilla/5.0 Chrome/131"`). Not needed and not to be touched: Cloudflare's dashboard, account settings (ask Matt).
 
-**State on Dec 9, 2026, 01:30 Pacific.** 11 of 46 done and live: Colebrookdale, Arkansas & Missouri, Arcade & Attica,
-Coopersville & Marne, Lebanon Mason Monroe, My Old Kentucky Dinner Train, Heart of Dixie, Saratoga Corinth & Hudson,
-Tennessee Valley, Northern Central, Sugar Express (PRs #871 and #878 and earlier). 35 left, in `tools/museum/agent/queue.txt`,
-next: Minnesota Transportation Museum, South Carolina Railroad Museum, Sky Railway. A page is done when its
-`MUSEUM_XMAS` entry has a `hook` on `origin/main`. The claim files `docs/agents/claims/2026-12-08-museum-*.md`
-(Adirondack, Cape May, Wilmington & Western) are from the Dec 8 design round, finished; those three pages are still in the
-queue for this standard.
+**State on Dec 9, 2026, 08:15 Pacific (handoff).** 24 of 46 done. 21 are merged and live (PRs #871, #878, #891, #897
+and earlier), and the batch 5 PR adds the Worker layer for the other three (Zanesville & Western, Oregon Coast Scenic,
+Oregon Rail Heritage Center), whose posts are already published. 22 are left, in `tools/museum/agent/queue.txt` (a page
+is done when its `MUSEUM_XMAS` entry has a `hook` on `origin/main`). The work paused at Matt's request at 02:37; every
+agent was stopped. The posts of every page that was in progress were checked at 08:10 (`stored.js`): none is half
+published. Details per page are in section 10. Start the next session at section 10, "Resume here".
 
 **How to work.**
 - *One agent, one page*: follow `tools/museum/agent/BRIEF.md` from top to bottom. It ends with a PR for Matt.
@@ -550,23 +549,154 @@ Chrome tab is for short fetch-based scripts only: never navigate it, and write o
 - **Agent worktrees:** start every one from a fresh `origin/main` (`git fetch origin main` first); a worktree cut before
   a batch merge renders old Worker wording and sends the lead false bug reports.
 
+## 9f. What batches 3 to 5 taught (Dec 9, eight agents at once)
+
+**Old-layout posts need a full conversion.** Some queue pages were never moved to the A&M design (Conway Scenic, South
+Carolina Railroad Museum, Heart of Dixie). `audit_page.py` shows it as `FAIL upgraded design (amx-page)`, so run it
+first. A conversion is a builder script that makes the A&M body from the old one: copy the design system (fonts,
+`amx-css`, `amx-js`, the repair CSS) from the Arkansas & Missouri post, cut the blocks the site scripts read (crumb,
+passport and share row, contact panel, highlights, nearby list, claim box, crosslinks, structured data) with a check
+that each occurs exactly once, and match the Heart of Dixie post's structural markers. Keep every true fact, the kids
+section, Museum Verified, the coloring book, passport and claim boxes; drop the flip book, "look inside" and every Rally
+book card. Expect a conversion to take about twice as long as an upgrade.
+
+**Read the fares for the dates still on sale, not the "starting at" price.** Black River & Western's page said $33.99
+(the earliest dates); the one remaining Santa date cost $42.99 to $675. Minnesota's page priced Saturday (with the
+caboose ride) at the Wednesday rate. Scrape the FareHarbor book page for a date that is still on sale, and for more than
+one date when fares change through the season (Sky Railway's December 20 to 24 fares are higher).
+
+**Header photos.** `lightframe.test.mjs` requires the first photo to be at least 1200px wide; narrower Christmas photos
+go in `more`. A portrait photo that loses its subject in the 21:9 crop can be cropped by Filestack itself:
+`https://cdn.filestackcontent.com/crop=dim:[x,y,width,height]/<handle>` (Minnesota, South Carolina). When a railroad has
+no Christmas train photo at all (Ma & Pa's FareHarbor image is a painted title card), a Christmas photo of the place is
+the next best; say so in the report.
+
+**Facts the sources do not support come out.** Blue Ridge Scenic's page carried a mineral-water resort history, a
+magazine ranking and a visitor count that neither the railway nor the New Georgia Encyclopedia supports; they were cut.
+Facts that a Museum Verified museum reviewed stay. Open question for Matt (Dec 9): facts on older pages sourced only to
+Wikipedia, a travel blog or a newspaper (Minnesota, Ma & Pa, Zanesville & Western). Until he decides, keep them, keep
+them cited, and list them in the PR.
+
+**A site behind a browser check stays unread.** maandparailroad.com's subpages serve a cookie check; setting the cookie
+or routing around it is refused by the permission system and is not to be tried. Use the railroad's open pages, its
+PDFs and authoritative references, and say in the report what could not be reread.
+
+**Ride data an agent may fix.** Besides `status.json`, `stories/<state>.json` and `museum_fix.json`, a ride's own block
+in `tools/trains/schedules.json` may be corrected when FareHarbor contradicts it (East Broad Top had no Saturdays;
+Walkersville listed a 2 pm train every day; Potomac Eagle listed two departures FareHarbor no longer sells). The file is
+`json.dumps(d, indent=0)`; load, change only that ride, dump the same way, and check the diff touches only it. `sold` is
+dates only; a single sold-out departure goes in `sold_times`, and a departure FareHarbor no longer lists comes out of
+`sched` (and `departures` is recounted).
+
+**Shared fixes the agents found (all merged, #891 and #897).**
+- The opener's "next train" skips sold-out dates.
+- The Christmas schedule answer lists only the dates with seats left and says how many are sold out, once some dates
+  have passed or sold out.
+- A free lap-child fare is not an Event's `lowPrice`.
+- Fare tables with an extra class still stack into cards on phones.
+- The "Every train museum in <state>" button wraps at 320px; the "Don't miss" label is 12px.
+- The booking answer says "the railroad emails your booking confirmation" (East Broad Top hands out paper tickets).
+- `build_trains.py` reads an operator written "<train> (on the <railroad>)" as the railroad in brackets.
+These are now the baseline: a page that shows one of these problems after the merge is a regression.
+
+**Branch names.** An earlier round's worktree may still hold the local branch `museums/<slug>`. Make the worktree with a
+new local name (`r3/<slug>`) and push to the remote `museums/<slug>`; report the full sha.
+
+**Eight agents at once worked.** Eight shared one Squarespace tab with short scripts and no collisions, because
+`publish.js` refuses to write when the stored body changed. Each page took 13 to 38 minutes (a full conversion is the
+long end). The lead's review of a finished page takes about two minutes when the report follows the brief.
+
 ## 10. Status and open items
 
 - **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, only museums whose Christmas train books on
   a FareHarbor commission partner (`MUSEUM_XMAS`, 46 pages), most Search Console impressions first (28 days,
   Supermetrics `GW`, page filter `/museums/`; queue in `tools/museum/agent/queue.txt`).
-- **Done and live (Dec 9):** Colebrookdale, Arkansas & Missouri, Arcade & Attica; batch 1 (PR #871): Coopersville &
-  Marne, Lebanon Mason Monroe, My Old Kentucky Dinner Train, Heart of Dixie, Saratoga Corinth & Hudson; batch 2 (PR
-  #878): Tennessee Valley, Northern Central, Sugar Express.
-- **Checked live after the merges (Dec 9, 01:30):** `audit_page.py` all ok on all 11; `buttons.mjs` ok (alert button,
-  sold-out dialog, quick nav); each ride page shows "Learn the history of <railroad>".
-- **Open:** the D1 seed load once the next ride data build has run (Lebanon top fare, Heart of Dixie North Pole Express
-  sold out, Saratoga coach fares, Tennessee Valley tiers); after that build, check the Summerville Santa Special ride
-  page's history link to Tennessee Valley (its museum link was just added in `extra_rides.json`).
-- **Next in the queue:** Minnesota Transportation Museum and South Carolina Railroad Museum (both untouched; the Dec 9
-  agents were stopped before they changed anything), then Sky Railway, Potomac Eagle, Black River & Western, Blue Ridge
-  Scenic (`tools/museum/agent/queue.txt`).
+- **Done and live (Dec 9), 21 pages:** Colebrookdale, Arkansas & Missouri, Arcade & Attica; batch 1 (#871):
+  Coopersville & Marne, Lebanon Mason Monroe, My Old Kentucky Dinner Train, Heart of Dixie, Saratoga Corinth & Hudson;
+  batch 2 (#878): Tennessee Valley, Northern Central, Sugar Express; batch 3 (#891): Minnesota Transportation Museum,
+  Potomac Eagle, Sky Railway, South Carolina Railroad Museum; batch 4 (#897): Black River & Western, Blue Ridge Scenic,
+  East Broad Top, Ma & Pa, Conway Scenic, Walkersville Southern. All 21 checked live: `audit_page.py` all checks
+  passed, `buttons.mjs` ok, every ride page shows its history link.
+- **Batch 5 (PR `museums/batch-5`), posts published, Worker layer in the PR:** Zanesville & Western (reviewed), Oregon
+  Coast Scenic and Oregon Rail Heritage Center. The last two were published by their agents at 02:14 and 02:16 and their
+  branches pushed, but the agents were stopped during QA, before their reports. The lead checked the render (`xm.mjs`),
+  the stored bodies (equal to the committed `.html`), trimmed Oregon Coast's description to 150 characters and updated
+  the Oregon Coast assertions in `lightframe.test.mjs`. After the merge, run the full live QA on these three
+  (`audit_page.py`, `qa.mjs`, `shot.mjs`, `buttons.mjs`, ride page history links) before calling them done.
+- **Resume here (the next pages, in order):**
+  1. `river-fox-train-west-sacramento-california`: half done, NOT published (the post still equals `.prev.html`,
+     sha256 8ce4d502...). The unreviewed work is on the branch `museums/river-fox-train-west-sacramento-california-wip`
+     (Worker entries, ride data, builder, `.prev.html` and `.html`). Start from that branch, check every line against the
+     brief, finish QA, publish with `publish.js`, then push to `museums/river-fox-train-west-sacramento-california`.
+  2. `age-of-steam-roundhouse-museum-sugarcreek-ohio`: untouched. Research already done on Dec 9: Santa Comes to the
+     Roundhouse is FareHarbor `ageofsteamroundhouse` item 607250; Dec 11 times every 15 minutes 5:15 to 8:30 pm (5:00
+     sold out), Dec 12 9:00 am to 12:30 pm; caboose Dec 11 5:30, 7:45, 8:30 open (6:15, 6:45, 7:00 sold out), Dec 12
+     9:30, 10:15, 12:30 open (11:30, 11:45 sold out; the page still links 11:30); fares adults 17+ $25, youths 3 to 16
+     $15, 2 and under free, caboose $31 and $21 (the ride data says children "3 to 17": fix in `status.json`). The
+     museum's About page confirms the Jacobson facts; no second history reference found yet; Search Console not pulled.
+  3. `hesston-steam-museum-la-porte-indiana`, `wilmington-and-western-railroad-delaware`,
+     `granite-state-railway-lincoln-new-hampshire`, `sam-shortline-excursion-train-cordele-georgia`: claimed at 02:16 and
+     stopped before any change (posts last changed Dec 8). Start fresh. Granite State's Journey to the North Pole now
+     reads "at Granite State Railway" in the ride data (#897).
+  4. Then the rest of `queue.txt` in order.
+  The Dec 9 claims folder (`/home/claude/museum-queue/claims2/`) lived on one machine only; a new session makes its own
+  (section 11).
+- **Questions waiting for Matt (put them in each PR until he answers):** facts sourced only to Wikipedia, a travel blog
+  or a newspaper (Minnesota's older history, Ma & Pa's 77-mile route length, Zanesville & Western's founding story);
+  kids-section facts that are out of date (South Carolina's No. 44 "restored", East Broad Top's April 14, 1956); whether
+  to add Minnesota's sensory-friendly Santa day (Dec 21) to the ride data.
+- **D1:** after each merge, once the next ride data build has run, Matt runs
+  `cd ~/sitemaps && git pull && npx wrangler d1 execute rally-events --remote --file tools/trains/seed.sql`.
 - Every page gets its own researched history `hook` and `histLine` (section 8, steps 5 and 7) and its own `desc` (section 3a).
 - Kids section voice: decided, leave it as is (section 3).
 - GA4: `fareharbor_paid_click` is a key event since Dec 9; `museum_partner_click` is still a candidate (section 3c).
 - Site-wide Code Injection pass (section 5).
+
+## 11. The lead's runbook (one batch, start to finish)
+
+The lead runs a batch of agents, reviews every page, owns shared code and opens one PR per batch. Every command below
+was used on Dec 9.
+
+**1. Before the agents start.**
+- Make the shared folder (outside the repo): `mkdir -p <folder>/claims` and a notes board `<folder>/board.md`. Post the
+  batch's rules on the board (brief path, queue, any change since the last batch).
+- Check `tools/museum/agent/queue.txt` against `origin/main`: a page is done when its `MUSEUM_XMAS` entry has a `hook`.
+- Note the open museum PRs (`gh api repos/stridematt/sitemaps/pulls --jq '.[].head.ref'`).
+
+**2. Launch.** One agent per page, each with `tools/museum/agent/BRIEF.md` plus: the repo clone path, the shared folder,
+the Squarespace tab id, the axe path, the expected first slug, and the line "FareHarbor commission pages only; if the
+Christmas train does not book on a FareHarbor commission item, report and stop". Agents never open PRs.
+
+**3. When an agent reports, review in this order (about two minutes).**
+- Read every "Done means" line; anything missing goes back to the agent.
+- Render the Worker layer on the batch branch after merging the agent's sha:
+  `git merge --no-edit <full sha>` then `node tools/museum/agent/xm.mjs $PWD <slug>`. Check the title against the ride
+  pages' titles (curl each ride page's `<title>`): the museum title must not lead with a train's own name or "<Town>
+  Christmas Train".
+- Resolve the `MUSEUM_HERO` conflict by keeping both entries (section 9e), then `node -e 'import("./worker/src/trains.js")'`.
+- Do every shared-code item from the report yourself, on the batch branch, with a test run (`trains`, `museumlean`,
+  `lightframe`). If the previous batch's PR is still open and the fix belongs there too, cherry-pick it onto that
+  branch and push.
+- Reply to the agent: accepted, what you fixed, and its next slug (the first unclaimed in the queue).
+
+**4. The batch PR.** When the previous batch is merged (or stack on its branch while it is open):
+- `git merge origin/main`; full suite on the batch branch and the list of failures on a clean `origin/main`; only the
+  same failures are allowed; `python3 tools/trains/test_build_fixes.py`.
+- Remove `worker/node_modules` links; push; open the PR with `gh api repos/stridematt/sitemaps/pulls -f title=... -f
+  head=museums/batch-N -f base=main -F body=@body.md`.
+- Body: one block per page (link, title and the Search Console numbers behind it, hook and its source, header photo,
+  fixes to facts or fares), the shared fixes, what was checked, the questions for Matt, and the D1 command for after the
+  build. End with the attribution lines.
+
+**5. After Matt merges.** Wait for the deploy (about 3 minutes), then for each page:
+`python3 tools/museum/audit_page.py <slug>` (all checks passed), `node tools/museum/agent/buttons.mjs <slugs...>`, and
+the history link on each ride page (`curl ... | grep -o 'Learn the history of [^<]*'`). A single `buttons.mjs` FAIL can be a slow page load (Ma & Pa's quick nav "missing" on Dec 9 passed on the rerun): rerun that page alone before treating it as a bug. A ride page whose history link names the wrong railroad usually waits on the next ride data build (North Conway's Journey to the North Pole until the `(on the ...)` fix was built). After the next ride data build
+("Christmas trains: N rides in 50 states", every third hour at :24 UTC), give Matt the D1 command. Give him the page
+links in one list: each museum guide, then its Christmas train pages.
+
+**6. Pausing or stopping.** Post PAUSE on the board, tell each agent to finish only the page it is on, and tell an agent
+that has not changed anything yet to release its claim. When an agent was stopped without warning, run `stored.js` on
+its claimed pages first (section 9e).
+
+**7. Keep this playbook current.** Every batch adds its lessons as a section 9 entry and updates section 0 and
+section 10, in the batch PR or a docs PR of its own, and the same file is copied to the Trains project.
