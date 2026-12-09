@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { JSDOM } from "jsdom";
-import { POPUP_JS, POPUP_JS_PATH, POPUP_JS_PREFIX, POPUP_LOADER, POPUP_GUARD, POPUP_IMG_NAMES, POPUP_IMG_PREFIX, popupInject, popupGuard, popupAsset, popupImage, popupNear, popupTrain, popupNearJson } from "../src/popup/index.js";
+import { POPUP_JS, POPUP_JS_PATH, POPUP_JS_PREFIX, POPUP_LOADER, POPUP_GUARD, POPUP_IMG_NAMES, POPUP_IMG_PREFIX, popupInject, popupGuard, popupAsset, popupImage, popupNear, popupTrain, popupNearJson, popupClosest, popupPlace, popupGo, afBook, AF_BOOK, AF_BOOK_URL } from "../src/popup/index.js";
 import { popupMin } from "../scripts/build_popup.mjs";
 import { siteDiet, SITE_DIET } from "../src/index.js";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,6 +29,8 @@ const page = (lang = "en", body = "<main>x</main>") => `<html lang="${lang}-US">
   new Function(POPUP_JS);
   assert.ok(POPUP_JS.length < 40000, "the pop-up stays small: " + POPUP_JS.length);
   assert.ok(!/[–—]|magical/i.test(POPUP_JS), "voice: no dashes, never magical");
+  // Dec 9 2026 (Matt: "make sure there are no emojis", then "no icons just buttons")
+  assert.ok(!/\p{Extended_Pictographic}/u.test(POPUP_JS), "no emoji");
   assert.ok(POPUP_JS.includes("hooks.zapier.com/hooks/catch/29219243/49kh13v/"), "the same Zapier hook as v8");
   console.log("ok popup asset", POPUP_JS.length, "characters");
 }
@@ -77,6 +79,21 @@ const page = (lang = "en", body = "<main>x</main>") => `<html lang="${lang}-US">
   assert.ok(d.includes('id="rtt-pop0"') && d.includes(POPUP_GUARD), "every page gets it through siteDiet");
   assert.equal(siteDiet(d, "/our-story"), d, "siteDiet stays idempotent");
   console.log("ok popup injection");
+}
+// the book as a gift in the "lose the ads" dialog (Dec 9 2026)
+{
+  const AF = `<html><head></head><body><script>(function(){var el={};el.innerHTML='<div class="bx"><a class="go" href="/ad-free?buy=post_signup">Remove the ads for $1</a><p class="mi">Secure checkout.</p><button type="button" class="no">No thanks, keep the ads</button></div>';window.__af=el.innerHTML;})();</script></body></html>`;
+  const o = afBook(AF);
+  assert.ok(o.includes(AF_BOOK) && o.indexOf(AF_BOOK) < o.indexOf('class="no"'), "the gift sits above No thanks");
+  assert.ok(o.includes('id="rtt-af-book"') && o.indexOf('id="rtt-af-book"') < o.indexOf("</head>"));
+  assert.equal(afBook(o), o, "once");
+  assert.ok(!/'|\n/.test(AF_BOOK), "safe inside the script's single-quoted string");
+  const dom = new JSDOM(o, { runScripts: "dangerously" });
+  assert.ok(dom.window.__af.includes(AF_BOOK_URL) && dom.window.__af.includes("A gift for someone special"), "the script still runs and carries it");
+  assert.equal(AF_BOOK_URL, "https://www.amazon.com/Rally-Takes-Train-Kelsey-Lizee/dp/B0BLJG8VKL");
+  assert.ok(!/!|\p{Extended_Pictographic}/u.test(AF_BOOK.replace(/<[^>]+>/g, "")), "voice: no exclamation marks, no emoji");
+  assert.ok(popupInject(AF.replace("<head></head>", "<head><title>x</title></head>"), "/our-story").includes(AF_BOOK), "every page through popupInject");
+  console.log("ok ad-free dialog book gift");
 }
 // the script's address
 {
@@ -140,6 +157,25 @@ const page = (lang = "en", body = "<main>x</main>") => `<html lang="${lang}-US">
   assert.ok(Date.now() - t0 < 3500 && s.where === "X" && !s.ev);
   console.log("ok popup near");
 }
+// shared location: the closest city in the directory, and the event finder opened on it
+{
+  const rows = [{ name: "San Diego", st: "CA", cc: "US", lat: 32.72, lng: -117.16 }, { name: "Encinitas", st: "CA", cc: "US", lat: 33.04, lng: -117.29 }];
+  assert.deepEqual(popupClosest(rows, { lat: 33.03, lng: -117.27 }), { city: "Encinitas", st: "CA", cc: "US", mi: 1 });
+  assert.equal(popupClosest(rows, { lat: 40, lng: -100 }), null, "nothing close: no guess");
+  assert.equal(popupGo("Encinitas", "CA", "US"), "/christmas-events-for-kids?q=Encinitas%2C%20CA");
+  assert.equal(popupGo("Lyon", "ARA", "FR"), "/christmas-events-for-kids?q=Lyon");
+  const db = { prepare: () => ({ bind: () => ({ all: async () => ({ results: rows }) }) }) };
+  assert.equal((await popupPlace(db, { lat: 33.03, lng: -117.27 })).city, "Encinitas");
+  let asked = null;
+  const d = { place: async (me) => { asked = me; return { city: "Encinitas", st: "CA", cc: "US" }; }, nearAll: async () => ({ ok: 1, day: "2026-12-11", ev: { n: 5, wk: 3, list: [] }, tr: { n: 0, list: [] } }), getGlobe: async () => null, nearHubs: () => [] };
+  const j = await popupNearJson({ url: "https://www.rallytakesthetrain.com/rtt/popup/near.json?lat=33.03412&lng=-117.27591", cf: { city: "San Diego", regionCode: "CA", country: "US", latitude: "32.7", longitude: "-117.1" } }, {}, {}, d);
+  assert.deepEqual(asked, { lat: 33.03, lng: -117.28 }, "rounded to about 1 km");
+  assert.equal(j.where, "Encinitas", "the shared point wins over Cloudflare's guess"); assert.equal(j.exact, 1);
+  assert.equal(j.go, "/christmas-events-for-kids?q=Encinitas%2C%20CA"); assert.equal(j.ev.wk, 3);
+  const bad = await popupNearJson({ url: "https://x/rtt/popup/near.json?lat=999&lng=1", cf: { city: "San Diego", country: "US" } }, {}, {}, d);
+  assert.equal(bad.where, "San Diego"); assert.ok(!bad.exact, "a bad point is ignored");
+  console.log("ok popup shared location (server)");
+}
 
 // the visitor's side, in a browser
 const NEAR = { ok: 1, where: "San Diego", st: "CA", cc: "US", ev: { wk: 14, n: 40, r: 25, day: "2026-12-11", top: [{ nm: "Santa brunch", u: "/christmas-events/b", nx: "2026-12-12", mi: 6, free: 0, city: "La Jolla" }, { nm: "Lights walk", u: "/christmas-events/c", nx: "2026-12-13", mi: 9, free: 1, city: "Del Mar" }] },
@@ -150,6 +186,7 @@ function browser(html, path, opt = {}) {
     beforeParse(w) {
       w.fetch = (u, o) => {
         if (String(u).includes("hooks.zapier.com")) { posts.push(o.body); return Promise.resolve(new w.Response("")); }
+        if (String(u).includes("/rtt/popup/near.json?lat=")) return Promise.resolve({ ok: true, json: () => Promise.resolve(opt.exact || NEAR) });
         if (String(u).includes("/rtt/popup/near.json")) return Promise.resolve({ ok: true, json: () => Promise.resolve(opt.near || NEAR) });
         return Promise.reject(new Error("no " + u));
       };
@@ -160,6 +197,7 @@ function browser(html, path, opt = {}) {
       else w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {} });
       w.HTMLElement.prototype.scrollIntoView = () => {};
       w.document.elementsFromPoint = () => [];
+      if (opt.geo !== undefined) Object.defineProperty(w.navigator, "geolocation", { configurable: true, value: { getCurrentPosition: (ok, no) => setTimeout(() => (opt.geo ? ok({ coords: opt.geo }) : no({ code: 1 })), 5) } });
     } });
   // the loader's file, run where the tag is (jsdom does not fetch it)
   const s = dom.window.document.createElement("script"); s.textContent = POPUP_JS; dom.window.document.head.appendChild(s);
@@ -255,4 +293,29 @@ function browser(html, path, opt = {}) {
   }
   console.log("ok popup quiet");
 }
+// share my location (Dec 9 2026, Matt: "when they share their location we can take them to events and get the correct city")
+{
+  const EX = { ok: 1, exact: 1, where: "Encinitas", st: "CA", cc: "US", go: "/christmas-events-for-kids?q=Encinitas%2C%20CA", ev: { wk: 3, n: 9, day: "2026-12-11", top: [{ nm: "Encinitas Holiday Parade", u: "/christmas-events/e", nx: "2026-12-12", mi: 1, free: 1, city: "Encinitas" }] } };
+  const { w, d, posts } = browser(popupInject(page(), "/christmas-events/denver-co"), "/christmas-events/denver-co", { resume: true, geo: { latitude: 33.03412, longitude: -117.27591 }, exact: EX });
+  await wait(80);
+  d.querySelector(".rxp-pk").click(); await wait(20);
+  const btn = d.querySelector(".rxp-loc"); assert.ok(btn, "a Share my location button");
+  btn.click(); await wait(80);
+  assert.match(d.querySelector(".rxp-city").textContent, /Encinitas, CA \(your location\)/, "the city is theirs now");
+  assert.equal(d.querySelector(".rxp-go").getAttribute("href"), "/christmas-events-for-kids?q=Encinitas%2C%20CA", "one tap to their events");
+  assert.match(d.querySelector(".rxp-go").textContent, /See all Christmas events near Encinitas/);
+  assert.equal(d.querySelector('.rxp-tile[data-rxp-go="events"]').getAttribute("href"), "/christmas-events-for-kids?q=Encinitas%2C%20CA");
+  assert.ok(!d.querySelector(".rxp-loc"), "no more asking once shared");
+  assert.equal(w.localStorage.getItem("ke-city"), "Encinitas", "the site remembers the city");
+  d.getElementById("rxp-em").value = "a@b.co"; d.querySelector(".rxp-b").click(); await wait(60);
+  assert.equal(posts[0].get("city"), "Encinitas"); assert.equal(posts[0].get("city_source"), "gps"); assert.equal(posts[0].get("location_shared"), "yes");
+  const no = browser(popupInject(page(), "/our-story"), "/our-story", { resume: true, geo: null });
+  await wait(80); no.d.querySelector(".rxp-pk").click(); await wait(20);
+  no.d.querySelector(".rxp-loc").click(); await wait(40);
+  assert.ok(!no.d.querySelector(".rxp-cw").hidden, "declined: the city box opens");
+  assert.match(no.d.getElementById("rxp-err").textContent, /Type your city/);
+  console.log("ok popup shared location (visitor)");
+}
 console.log("popup tests passed");
+// the simulated browsers keep their timers running: end here
+process.exit(0);

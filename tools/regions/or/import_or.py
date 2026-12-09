@@ -6,7 +6,10 @@ Usage: same arguments as ev_import_state.py.
 Dec 9 2026, later: California's shared reader (tools/regions/evparse.py, PR #970, now imported by ev_import_state.py) reads
 date runs and rows with no year too. Rerun on Oregon's pages it found one more event (Holiday Sparkles at Powerland,
 Brooks), which was added to events_import.json and rechecked on its host; it also dropped the start times written inside
-the bold date ("Saturday, December 12, 2026, 7 pm") on 26 cards, so the earlier import was kept for every other card."""
+the bold date ("Saturday, December 12, 2026, 7 pm") on 26 cards, so the earlier import was kept for every other card.
+Dec 9 2026, later still: main's evparse.py keeps those start times, so events_import.json is now written by
+tools/regions/ev_import_state.py itself (same 103 events; per-day rows for the Saturday Market, the Nutcracker and the
+Tigard snowman hunt). This wrapper is kept for the record only."""
 import os, re, sys, runpy
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, '..', 'ma'))

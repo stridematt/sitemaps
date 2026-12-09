@@ -54,7 +54,7 @@ sold out).
 California's shared reader (`tools/regions/evparse.py`, PR #970) was run on the same pages after the build: it found
 one more event (Holiday Sparkles at Powerland, Brooks; added and rechecked on its host) but drops start times written
 inside the bold date ("Saturday, December 12, 2026, 7 pm") on 26 cards, so the earlier import stands for the rest
-(`import_or.py`).
+(`import_or.py`). Later on Dec 9 main's reader was fixed to keep those times, and `events_import.json` is now written by `ev_import_state.py` itself: the same 103 events, with per-day rows for the Saturday Market, the Nutcracker and the Tigard snowman hunt.
 
 ## Open
 
