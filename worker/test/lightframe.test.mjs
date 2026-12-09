@@ -273,7 +273,7 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   // Dec 8 2026: the Colebrookdale Railroad page leads with "colebrookdale railroad tickets" and gets the next-stop box
   { const cp = "/museums/colebrookdale-railroad-boyertown-pennsylvania";
     const C = P.replace(/train-museums-indiana/g, "train-museums-pennsylvania").replace(/Hoosier Valley Railroad Museum/g, "Colebrookdale Railroad");
-    { const ch = TR.trMuseumHero(C, cp, T); assert.ok(ch && ch.includes('<img src="/rtt/img/museum/cbd-1-1600.webp"'), "Dec 8: the railroad's own photo"); }
+    { const ch = TR.trMuseumHero(C, cp, T); assert.ok(ch && ch.includes('<img src="/rtt/img/museum/cbd-2-1600.webp"') && /Christmas at the Boyertown station/.test(ch), "Dec 8: the railroad's own photo, a Christmas train first"); }
     const cn = TR.trMuseumNextStop(C, cp, T); assert.ok(cn && cn.includes('class="rtt-nx2"'), "next-stop box on the page");
     const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[cp];
     const t0 = M.titles.map((x) => x.replace("{year}", "2026")).find((x) => x.length <= 60);
