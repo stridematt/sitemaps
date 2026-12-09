@@ -222,8 +222,15 @@
     + ".rtn:before{content:'';position:absolute;top:8px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(255,255,255,.32)}"
     + ".rtb.open .rtb-b{opacity:0;pointer-events:none}"
     + ".rtn .rtn-y,.rtn a.rtn-g{flex:1 1 100%;min-height:52px;font-size:16px}"
-    // the card that opened by itself is short on a phone, so it never covers the page: no videos, numbers or small print
-    + ".rtn.mini .rtn-v,.rtn.mini .rtn-d,.rtn.mini .rtn-t,.rtn.mini .rtn-s,.rtn.mini .rtn-wt{display:none}.rtn.mini .rtn-t+.rtn-b{margin-top:10px}}"
+    // Dec 9 2026 (Matt: "make the mobile experience perfect"): a card that opens by itself on a phone (the invite and the
+    // follow-ups) is one slim line where the bell was, about 60px tall instead of 223: the bell, one short line, a short
+    // gold button and the x. A tap anywhere else on it opens the whole card (onCard drops .mini), a swipe down closes it.
+    // The invite's line is its "Live: new videos from 86 cities today"; a follow-up's is its title. The buttons' short
+    // words are their data-s; their aria-label keeps the full words for screen readers.
+    + ".rtn.mini{display:flex;align-items:center;gap:10px;padding:10px 44px 10px 10px;border-radius:18px;cursor:pointer}.rtn.mini:before,.rtn.mini .rtn-v,.rtn.mini .rtn-d,.rtn.mini .rtn-t,.rtn.mini .rtn-t~*,.rtn.mini .rtn-s,.rtn.mini .rtn-wt,.rtn.mini .rtn-l,.rtn.mini:has(.rtn-w) b,.rtn.mini:has(.rtn-tr) .rtn-e{display:none}"
+    + ".rtn.mini .rtn-h{flex:1 1 auto;min-width:0;padding:0;gap:10px}.rtn.mini .rtn-i{width:36px;height:36px}.rtn.mini .rtn-i svg{width:22px;height:22px}"
+    + ".rtn.mini b,.rtn.mini .rtn-e{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0;font:800 14px/1.25 Nunito,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#fff}.rtn.mini .rtn-e i{display:none}"
+    + ".rtn.mini .rtn-b{flex:none;flex-wrap:nowrap;margin:0!important}.rtn.mini a.rtn-g{flex:none;min-height:40px;padding:0 14px;font-size:0}.rtn.mini a.rtn-g:after{content:attr(data-s);font-size:14px}.rtn.mini .rtn-x{top:50%;margin-top:-22px}}"
     // phones and tablets (Matt, Dec 8: "it pulses and looks like it is shaking on mobile so they want to click it"): a bigger
     // bell that shakes every few seconds inside a gold ring that keeps pulsing, until the bell has been pressed once on this page
     + "@keyframes rtb-shake{0%,32%,100%{transform:rotate(0)}4%{transform:rotate(20deg)}9%{transform:rotate(-18deg)}14%{transform:rotate(14deg)}19%{transform:rotate(-10deg)}24%{transform:rotate(6deg)}28%{transform:rotate(-3deg)}}"
@@ -265,6 +272,37 @@
     else { if (!b) { b = D.createElement("span"); b.className = "rtb-n"; b.setAttribute("aria-hidden", "true"); bell.appendChild(b); } b.textContent = nwN > 99 ? "99+" : String(nwN); }
     label();
   }
+  // Dec 9 2026 (Matt: "audit the mobile on the notification bell ... focus on how it interacts with google adsense bottom
+  // anchor ads"). Measured at 390px with the real bell and an anchor ad laid out as Google's: the bell sat under the ad
+  // for about 2.4 seconds whenever the ad slid in or grew (the bell only looked every 3 seconds after its first half
+  // minute), 10px above it once it moved, and it lost track of the bars under a full-screen layer (search, menu). A tap
+  // meant for a bell under or touching the ad can land on the ad. Now:
+  // - it moves the moment the ad appears, changes size, collapses or comes back, and follows it for half a second;
+  // - it aims for where the ad ends up (its own height from the bottom of the screen, plus the collapse tab above it),
+  //   not where it is mid-slide, so it is never under the ad on the way;
+  // - it keeps 26px clear of the ad and its tab, the same room the plan bar keeps (--rtt-anch-gap), and 10px from
+  //   anything else;
+  // - while a full-screen layer covers it, it stays where it is.
+  var seen = [], lq = 0, MO = W.MutationObserver && new MutationObserver(soon), RO = W.ResizeObserver && new ResizeObserver(soon);
+  // run lift now and on each frame for about half a second, to follow an ad (or a bar) that slides
+  function soon() {
+    if (lq || gone) return;
+    var n = lq = 1;   // busy until the last frame, so a change seen meanwhile does not start a second run
+    (function f() { lift(); if (++n < 31 && !gone) requestAnimationFrame(f); else lq = 0; })();
+  }
+  // the top of Google's bottom anchor ad once it has settled (its own height from the bottom of the screen, not where it
+  // is mid-slide), with its collapse tab; the screen height when there is none
+  function anchorTop(hh) {
+    var t = hh;
+    [].forEach.call(D.querySelectorAll("ins.adsbygoogle[data-anchor-status]"), function (a) {
+      if (seen.indexOf(a) < 0) { seen.push(a); MO && MO.observe(a, { attributes: !0 }); RO && RO.observe(a); }
+      var cs = getComputedStyle(a), r = a.getBoundingClientRect(), h = a.offsetHeight, up = 0;
+      if (a.getAttribute("data-anchor-status") != "displayed" || cs.position != "fixed" || cs.display == "none" || h < 10 || h > hh / 2 || (cs.bottom != "0px" && r.top < hh / 2)) return;
+      [].forEach.call(a.querySelectorAll("*"), function (c) { var q = r.top - c.getBoundingClientRect().top; if (q > up && q < 60) up = q; });
+      t = Math.min(t, hh - h - up);
+    });
+    return t;
+  }
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
     if (gone || D.hidden) return;
@@ -272,8 +310,8 @@
     if (inHeader()) return;
     try {
       wrap.style.pointerEvents = "none";
-      for (var hh = W.innerHeight, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = base, k = 0; k < 12; k++) {
-        var top = null, hit = 0;
+      for (var hh = W.innerHeight, at0 = anchorTop(hh), blind = 0, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = Math.max(base, at0 < hh ? Math.round(hh - at0 + 26) : 0), k = 0; k < 12; k++) {
+        var top = null, hit = 0, gap = 10;
         // the bell's own box, plus a little below it: the very bottom edge on the first pass. (Dec 8: the first pass only
         // looked at the edge, so a pill floating 10px above it, the owner's "Ads off" note, sat on top of the bell.)
         [hh - b + 6, hh - b - 8, hh - b - br.height * .35, hh - b - br.height * .7, hh - b - br.height + 8].forEach(function (y) {
@@ -283,8 +321,10 @@
               if (getComputedStyle(n).position === "fixed" && !wrap.contains(n)) { pin = n; at = chain.length; }
             }
             var pr = pin && pin.getBoundingClientRect();
-            if (!pr || pr.height >= hh * .45 || pr.top <= hh * .25) return;
+            if (pr && pr.height >= hh * .45) { blind = 1; return; }   // a full-screen layer (search, menu): it hides the bars
+            if (!pr || pr.top <= hh * .25) return;
             hit = 1;
+            if (pin.closest("ins.adsbygoogle") || pin.querySelector("ins.adsbygoogle")) gap = 26;
             // Dec 9 2026 (Matt, a phone screenshot: "on mobile bell is hidden when you hide google ads move it up"). A
             // collapsed Google anchor ad leaves a thin bar with a tab (the arrow that brings it back) sticking out above
             // the bar, right where the bell is. The bar is the pinned element; the tab is a child outside the bar's own
@@ -297,11 +337,16 @@
         });
         if (!hit) break;
         // no box that says how high it reaches (a tab drawn inside a closed part of the ad): step up until clear of it
-        var nb = top === null ? 0 : Math.round(hh - top + 10);
+        var nb = top === null ? 0 : Math.round(hh - top + gap);
         b = nb > b ? nb : b + 14;
         if (b > hh * .5) { b = base; break; }
       }
-      wrap.style.bottom = b === base ? "" : b + "px";
+      if (blind && !hit) { wrap.style.pointerEvents = ""; return; }   // keep its place until the layer closes
+      var nv = b === base ? "" : b + "px";
+      // up (out of an ad's way) at once, down with the glide
+      if (wrap.style.bottom !== nv) { wrap.style.transitionProperty = b > (parseFloat(wrap.style.bottom) || base) ? "transform,opacity" : ""; wrap.style.bottom = nv; }
+      // an open card is never taller than the room above the bell's new place
+      if (isOpen && card && W.innerWidth < 760) card.style.maxHeight = Math.max(240, hh - b - 12) + "px";
     } catch (e) {}
     wrap.style.pointerEvents = "";
   }
@@ -390,7 +435,7 @@
     }
     card.setAttribute("data-state", calendar ? "calendar" : s);
     card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>' + eyebrow() + '</span><b>Watch Christmas happen in real time on <a href="' + GO + '">Christmas Live</a></b></div></div>'
-      + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>" + (onLive ? "" : '<div class="rtn-b rtn-b1"><a class="rtn-w rtn-g" href="' + GO + '">Watch Christmas Live</a></div>'))
+      + (calendar ? "" : '<div class="rtn-v">' + videos() + '</div><span class="rtn-d">' + numbers() + "</span>" + (onLive ? "" : '<div class="rtn-b rtn-b1"><a class="rtn-w rtn-g" data-s="Watch" aria-label="Watch Christmas Live" href="' + GO + '">Watch Christmas Live</a></div>'))
       + (nav ? "" : '<span class="rtn-t" aria-live="polite">' + text + "</span>" + steps + '<div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div>');
     point(s === "blocked" && ub && !calendar);
   }
@@ -404,7 +449,8 @@
   function nearTxt(mi) { return live && live.where ? "within " + mi + " miles of " + String(live.where).replace(/[&<>"]/g, "") : "near you"; }
   function fillNext() {
     var tr = how === "trains", evs = how === "events", gf = how === "gifts", n = live && +(tr ? live.t : evs ? live.e : 0) || 0, days = Math.ceil((new Date(2026, 11, 25) - Date.now()) / 864e5),
-      tn = live && +live.tn || 0, ew = live && +live.ew || 0, utm = "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-";
+      tn = live && +live.tn || 0, ew = live && +live.ew || 0, utm = "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-",
+      bl = tr ? "Find a train near you" : evs ? "Find Christmas events near you" : gf ? "Find Christmas gifts for kids" : "Join the countdown";
     point(); card.setAttribute("data-state", how);
     card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>'
       + (tr || evs ? "This weekend" : days > 1 ? days + " days to Christmas" : "Christmas is almost here") + "</span><b>" + STEPS[how][2] + '</b></div></div><span class="rtn-d">'
@@ -415,7 +461,7 @@
           : gf ? "See the best Christmas gifts for kids, picked by age from 1 to 10. Trains, books, STEM, art and stocking stuffers."
             : "Join us. Subscribe on YouTube and open your Advent calendar door for today.")
       + '</span><div class="rtn-b"><a class="rtn-g rtn-tr" href="' + (tr ? TRAINS + utm + "trains" : evs ? EVENTS + utm + "events" : gf ? GIFTS + utm + "gifts" : "/christmas-eve-tracker" + utm + "countdown")
-      + '">' + (tr ? "Find a train near you" : evs ? "Find Christmas events near you" : gf ? "Find Christmas gifts for kids" : "Join the countdown") + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
+      + '" data-s="' + (tr ? "See trains" : evs ? "See events" : gf ? "See gifts" : "Join") + '" aria-label="' + bl + '">' + bl + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
     ev("live_bell_" + how + "_view", tr ? { trains: tn || n, via: via } : evs ? { events: ew >= 3 ? ew : n, via: via } : { via: via });
   }
   // nothing else in the way: no pop-up, video player or dialog on screen
@@ -559,7 +605,7 @@
     // a press on the bell is the visitor reading it: no badge and no opening by itself for a while. A card that opened by
     // itself leaves the badge. On a phone that card is short (card.mini): the title and the buttons, not half the screen.
     if (by === "bell") { set("rtl-bell-s", String(Date.now())); set("rtl-bell-t", String(Date.now())); badge(0); }
-    card.classList.toggle("mini", by === "auto");
+    card.classList.toggle("mini", by !== "bell");
     // never taller than the room above whatever is pinned to the bottom of the screen
     try { var wr = wrap.getBoundingClientRect(); card.style.maxHeight = Math.max(240, (head ? W.innerHeight - wr.bottom - 12 : W.innerWidth < 760 ? wr.bottom : wr.top - 10) - 12) + "px"; } catch (e) {}
     loadLive();
@@ -677,7 +723,11 @@
     setTimeout(fly, 900);
     var looks = 0;
     (function look() { if (gone) return; lift(); tick = setTimeout(look, ++looks < 30 ? 1e3 : 3e3); })();
-    W.addEventListener("resize", lift);
+    W.addEventListener("resize", soon);
+    // straight away, not at the next look: an ad (or a bar, or the cookie line) added to the page; the anchor ad's height,
+    // which the site's own watcher writes to <html> as --rtt-anch every half second; a layer opening or closing (classes
+    // on <html> and <body>); and each anchor ad itself (anchorTop)
+    if (MO) { MO.observe(D.body, { childList: !0, attributes: !0, attributeFilter: ["class"] }); MO.observe(H, { attributes: !0, attributeFilter: ["style", "class"] }); }
     var sc = 0; W.addEventListener("scroll", function () { if (head && !sc) sc = requestAnimationFrame(function () { sc = 0; inHeader(1); }); }, { passive: !0 });
     var pv = 1;
     try {

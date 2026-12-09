@@ -117,7 +117,12 @@ Voice and facts
 - Facts only from the railroad's own site, FareHarbor listing or FAQ, read this season. Say when they were checked
   ("Facts from the railroad's FAQ and FareHarbor pages, checked December 8, 2026"). History may also come from an
   authoritative reference (a state encyclopedia such as the Encyclopedia of Arkansas, a National Register nomination),
-  listed in the page's Sources. Never from forums, Facebook groups or other train sites.
+  listed in the page's Sources. Never from forums, Facebook groups or other train sites, and never from Wikipedia
+  (Matt, Dec 9 2026: Wikipedia is not a source; structured data `sameAs` links to a Wikipedia entry are entity links,
+  not sources, and stay). A fact only Wikipedia supports is cut.
+- Museum Verified pages (the railroad reviewed and approved the page): the railroad's review counts as a source, so a
+  reviewed fact stays unless the railroad's own current site contradicts it; then the railroad's site wins (lead's call
+  on Matt's "whatever is best", Dec 9 2026).
 - Upgrades are additive. Keep every bit of existing history, the kids section and Museum Verified. Never turn a
   guide into a booking page.
 - The opener leads with history that makes a reader want to keep reading; booking comes after, in one line
@@ -670,6 +675,22 @@ Never "Polar Express" for a train that is not licensed.
 **If the admin tab moves.** Someone used the tab between publishes and it ended on a public page, where the admin API
 answers 401 and `window.__pub` is gone. Ask before taking it back to `/config/`, then load `__pub` again.
 
+## 9i. The Wikipedia cleanup (Dec 9, four agents, 21 guides)
+
+Matt ruled Wikipedia out as a source. Four agents took five or six guides each; the lead reviewed and published.
+- **Per page:** the stored body must equal `tools/museum-posts/<slug>.html` (Arcade & Attica's repo file was stale: refresh
+  it from the stored body first, in its own commit). `<slug>.wiki.py` edits that file in place, keeps the base as
+  `<slug>.prev-wiki.html`, asserts each edit matches, no visible "Wikipedia" is left and the voice holds. The publish
+  date stays (`SET_PUBLISH_NOW = false`).
+- **Each Wikipedia fact** was re-sourced (the railroad's site, a National Register nomination, a Federal Register notice,
+  a historical society, the railroad's own magazine) or cut. Re-sourcing also caught errors: Heart of Dixie's
+  "Peacekeeper missile" cars are World War II troop kitchen cars rebuilt as guard cars; East Broad Top has over 50 miles
+  of track, not 60; Saratoga's depot years are 1866 to 1871.
+- **JSON-LD:** `citation` entries naming Wikipedia come out (`tools/museum-posts/_wiki_citations.py`); `sameAs` stays.
+- **Museum Verified pages** (Arcade & Attica, Cooperstown, East Broad Top, Lebanon Mason Monroe, Ma & Pa, Northern
+  Central, Saratoga): only the credits came out; reviewed facts stay unless the railroad's own site contradicts them
+  (section 3). Agents first cut reviewed facts; tell agents this rule up front.
+
 ## 10. Status and open items
 
 - **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, only museums whose Christmas train books on
@@ -704,10 +725,10 @@ answers 401 and `window.__pub` is gone. Ask before taking it back to `/config/`,
   the exports from current `trains.js`); the ny-milford ride data's `about` says "up to Cooperstown and back" (the
   railroad gives a 10-mile round trip from Milford); Cooperstown's ride cards' "May" numeral touches its heading at
   1360px (the post's own `ccv-css`).
-- **Questions waiting for Matt (put them in each PR until he answers):** facts sourced only to Wikipedia, a travel blog
-  or a newspaper (Minnesota's older history, Ma & Pa's 77-mile route length, Zanesville & Western's founding story; Age
-  of Steam, Hesston, River Fox and Wilmington & Western still list Wikipedia in Sources; River Fox's "cut off from the
-  rail network in 2020" rests on Wikipedia only); kids-section facts that are out of date (South Carolina's No. 44
+- **Answered by Matt (Dec 9, 10:21):** cut Wikipedia as a source (done on all 21 guides that listed it, #wiki-cleanup);
+  Mistletoe Magic by its FareHarbor name (#933); Florida's founding year stays out; the hmdb.org marker text is fine.
+- **Questions waiting for Matt (put them in each PR until he answers):** facts sourced only to a travel blog or a
+  newspaper (Zanesville & Western's founding story); kids-section facts that are out of date (South Carolina's No. 44
   "restored", East Broad Top's April 14, 1956); whether to add Minnesota's sensory-friendly Santa day (Dec 21) to the
   ride data; sources that disagree (Granite State's own history dates the Lincoln end to 1848, the NH DOT history to
   1895, both kept and attributed; SAM Shortline's Deluxe "all ages" on its site and "13+" on FareHarbor; Age of Steam's
