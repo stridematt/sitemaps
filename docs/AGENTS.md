@@ -162,6 +162,10 @@ The repo is laid out so agents on different cities or features touch different l
   ([booking-analytics.md](booking-analytics.md)).
 - The batch pipeline was only in one session's workspace until Dec 7: it's in `tools/flagship/` now. Keep new tooling
   in the repo, not only in a workspace.
+- Nothing may open, expand or insert itself while the reader scrolls: scrolling is not input, so every shift counts
+  toward Core Web Vitals. The Dec 8 auto-opening "today and this weekend" list scored a layout shift of up to 3.68 per
+  scroll on phones (0.1 is good); it is now open from the start. Test any guide at 390px on three fresh loads with the
+  script in [agents/reviews/2026-12-09-alabama-state-guide-mobile.md](agents/reviews/2026-12-09-alabama-state-guide-mobile.md).
 
 ## 9. Keep this current
 
