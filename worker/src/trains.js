@@ -2581,13 +2581,17 @@ var MUSEUM_HERO = {
       { key: "asvrr-4", w: 1200, h: 800, src: "https://asvrr.org/wp-content/uploads/2024/05/ASVRR_Diesel_Field_1.jpg", alt: "The red diesel-hauled train crossing green fields past an irrigation pivot", cap: "The red diesel-hauled train crossing green fields past an irrigation pivot" },
     ],
   },
+  // Dec 9 2026 (batch 8, museum agent G): the Christmas photo first (playbook 3), from the railroad's own FareHarbor
+  // listing for its Santa Train (item 131297): Santa greeting a girl in pajamas at a table in a decorated Adirondack
+  // Railroad car. The 21:9 crop at 50% 58% keeps Santa, the girl and her father. The diesel at the depot moves to more.
   "/museums/adirondack-railroad-utica-new-york": {
     variant: "band",
     credit: { name: "Adirondack Railroad", url: "https://adirondackrr.com/" },
     photos: [
-      { key: "adk-1", w: 2560, h: 1453, src: "https://cdn.filestackcontent.com/p0OFZ7gcS22dZZ5u3GPe", alt: "A green and white Adirondack Railroad diesel locomotive beside a brick depot with a cupola", cap: "An Adirondack Railroad diesel at the depot" },
+      { key: "adk-xmas", w: 2048, h: 1077, src: "https://cdn.filestackcontent.com/kDUJwdP8RKOo8alTU7Xp", alt: "Santa in a red suit bends to greet a smiling girl in pajamas on her father's lap, at a table in a train car hung with Christmas garland", cap: "Santa visits each family aboard an Adirondack Railroad Christmas train" },
     ],
     more: [
+      { key: "adk-1", w: 2560, h: 1453, src: "https://cdn.filestackcontent.com/p0OFZ7gcS22dZZ5u3GPe", alt: "A green and white Adirondack Railroad diesel locomotive beside a brick depot with a cupola", cap: "An Adirondack Railroad diesel at the depot" },
       { key: "adk-2", w: 1280, h: 853, src: "https://cdn.filestackcontent.com/JoSFyigoSgenvSup3KNt", alt: "An Adirondack Railroad passenger train coming down the track through fall color", cap: "An Adirondack Railroad passenger train coming down the track through fall color" },
       { key: "adk-3", w: 1399, h: 929, src: "https://adirondackrr.com/wp-content/uploads/sites/2372/2019/03/Screen-Shot-2019-01-24-at-3.00.02-PM.png?w=700&h=700&zoom=2", alt: "A line of green and black Adirondack Railroad locomotives and coaches beside tall pines", cap: "A line of green and black Adirondack Railroad locomotives and coaches beside tall pines" },
       { key: "adk-4", w: 1814, h: 954, src: "https://cdn.filestackcontent.com/ahcYdSLSTG5N1IFzullt", alt: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk", cap: "An Adirondack Railroad train with its headlights on, rounding a curve through the woods at dusk" },

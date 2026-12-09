@@ -1867,10 +1867,11 @@
  },
  "ny-utica": {
   "status": "update",
-  "tickets": "On sale, selling fast: all nine remaining days, December 10 to 21, had tickets on December 7, 2026, but some classes were down to a seat or sold out (Coach at 4:30 pm on December 10 was gone)",
-  "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "season": "December 4 to 21, 2026; opening shows in Union Station at 4:30 and 7:00 pm, and 1:30 pm on select weekends, with the train leaving half an hour later",
+  "tickets": "On sale, selling fast: on December 9, 2026 every remaining day, December 10 to 21, still had seats in at least one class, but the 4:30 pm shows of December 10 to 13 were sold out in every class and Coach was gone on every 4:30 pm show",
+  "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026, and the Coach, First Class and Lounge Class fares re-read on December 9, 2026.",
   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-09",
   "tiers": [
    [
     "Coach Class adult (13+)",
