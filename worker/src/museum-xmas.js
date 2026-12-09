@@ -444,10 +444,28 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (28 days: 5 clicks, 534 impressions, position 10.5; the Candy Cane Express page 20 clicks from 989). Museum page queries with 20+ impressions: 'rockaway beach train depot' (27, position 16.2, 0%), 'oregon coast scenic railroad' (23, 19.7, 0%), 'tillamook train ride' (21, 12.5, 0% vs 1.5%, under). Under 20: 'oregon coast scenic railroad promo code' (17, 7.5), 'garibaldi train schedule' (15, 11.1), 'oregon coast scenic railroad - garibaldi station' (15, 9.7), 'garibaldi to rockaway beach train schedule' (10, 9.8), 'rockaway train ride' (10, 11.3). Earlier (Dec 8): 'rockaway beach train depot' (27), 'oregon coast scenic railroad' (23), 'tillamook train ride' (21). The FAQ answers the depot, schedule, promo code and Tillamook questions. Recheck the schedule and depot searches 28 days after the Dec 8 title." },
   "/museums/oregon-rail-heritage-center-portland": {
     rides: ["or-portland"],
-    titles: ["Oregon Rail Heritage Center Tickets {year}: Holiday Express", "Portland Holiday Express {year}: Oregon Rail Heritage"],
-    h1: "Oregon Rail Heritage Center: Holiday Express ({year})",
+    // Dec 9 2026 (museum agent C, to the Colebrookdale standard). Search Console, 90 days: this page owns the museum's
+    // name and Portland's train museum searches ('oregon rail heritage center tickets' 113 impressions at 8.0, one
+    // click; 'oregon rail heritage center' 58 at 9.6; 'train museum portland' 34 at 10.6; 'portland train museum' 33
+    // at 12.7), all under their CTR lines. The train's name belongs to its ride page
+    // (/christmas-train-rides/oregon/holiday-express-portland, 'holiday express train' 181 at 6.7) and event page
+    // (/christmas-events/holiday-express-portland-or, 'portland christmas train' 182 at 7.3), so "Holiday Express"
+    // leaves the title and H1. Old title "Oregon Rail Heritage Center Tickets {year}: Holiday Express".
+    titles: ["Oregon Rail Heritage Center Tickets {year}: Train Museum", "Oregon Rail Heritage Center Tickets {year} and Hours"],
+    h1: "Oregon Rail Heritage Center Tickets, Hours and Train Rides: Portland's Train Museum ({year})",
+    desc: "Oregon Rail Heritage Center tickets for {year}: Portland's train museum, its hours and every Christmas and weekend train, with dates and live prices.",
     lead: "Portland's Holiday Express: a 45-minute steam train ride along the Willamette River with Santa aboard, running since 2005.",
-    why: "'oregon rail heritage center tickets' (91) leads, then 'train museum portland'." },
+    // facts: orhf.org Locomotives (1958 donation of SP 4449, SP&S 700 and UP 3203 to the City of Portland, outdoor
+    // display at Oaks Amusement Park "exposed to the elements for many years", preservation from 1974, moved over two
+    // decades to the Brooklyn roundhouse, at the center since 2012; 4449 the only remaining GS-4 of 28 built 1941 to
+    // 1942, built for the Coast Daylight, restored in 1974 for the American Freedom Train "touring all 48 contiguous
+    // states"; Polson Logging No. 2, 1912 Baldwin, operates the steam excursions) and About (owned by the City of
+    // Portland, the 20,000-square-foot enginehouse opened 2012); the page's own history (opened September 22, 2012,
+    // mostly donations plus a city loan). No state encyclopedia entry was found (the Oregon Encyclopedia has none
+    // reachable for the engines or the center).
+    histLine: "The three steam engines Portland was given in 1958 and left out in the rain, including the Daylight that led the Freedom Train",
+    hook: "In 1958 the railroads gave Portland three steam locomotives they had retired, and the city set them out at Oaks Amusement Park, where they stood in the Oregon weather for years. One was Southern Pacific 4449, built to pull the Coast Daylight and the only one left of the 28 engines of its class. In 1974 it was restored to steam to pull the American Freedom Train on its Bicentennial tour of the 48 contiguous states, and over the next two decades volunteers moved all three engines into the Brooklyn roundhouse. When that roundhouse was set to come down, the groups who cared for them built this enginehouse beside the Willamette, mostly with donations, and opened it in 2012; the city still owns all three. Every December your family boards at its door for a ride along the river behind a 1912 logging engine strung with lights, with Santa in every car.",
+    why: "Dec 9 2026, Search Console 90 days (museum page 10 clicks from 1,388 impressions in all): 'oregon rail heritage center tickets' (113 impressions, position 8.0, CTR 0.9%, line 3%), 'oregon rail heritage center' (58, 9.6, 0%, line 3%; the official site ranks first), 'train museum portland' (34, 10.6, 0%, line 1.5%), 'portland train museum' (33, 12.7, 0%, line 1.5%): all under their lines. Smaller: 'portland railroad museum' (13, 13.2), 'heritage train museum' (13, 9.8), 'oregon rail' (11, 27.4), 'orhf' (10, 8.9), 'portland rail museum' (10, 11.8), 'oregon heritage rail center' (10, 11.7). Last 28 days: museum 3 clicks from 577 impressions (12.8); ride page 14 from 1,731 (7.3); event page 38 from 2,732 (6.7). Recheck the tickets and train museum searches 28 days after this ships." },
   "/museums/pennsylvania-trolley-museum-washington": {
     rides: ["pa-trolley"],
     titles: ["Pennsylvania Trolley Museum Tickets {year}: Santa Trolley", "Pennsylvania Trolley Museum {year}: Santa Trolley"],
