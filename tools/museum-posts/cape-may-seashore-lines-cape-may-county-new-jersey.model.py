@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
+PUBLISH_AT = "2026-12-09T11:17:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
 # Cape May Seashore Lines guide to the Colebrookdale standard (batch 8, museum agent D, Dec 9 2026). Every edit is a find
 # and replace on the stored post body (cape-may-seashore-lines-cape-may-county-new-jersey.prev.html, taken from the public
 # ?format=json item.body stored part) that must match exactly as many times as given.
