@@ -6,7 +6,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 slug = 'lebanon-mason-monroe-railroad-ohio'
 src = open(os.path.join(here, slug + '.prev.html')).read()
 s = src
-PUB = sys.argv[1] if len(sys.argv) > 1 else '2026-12-09T00:30:00-08:00'   # publish moment, Pacific (step 10)
+PUB = sys.argv[1] if len(sys.argv) > 1 else '2026-12-08T23:50:00-08:00'   # publish moment, Pacific (step 10)
 
 def rep(old, new, count=1):
     global s
