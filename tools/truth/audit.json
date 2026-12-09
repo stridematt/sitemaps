@@ -1,10 +1,10 @@
 {
  "today": "2026-12-08",
- "sitemap_urls": 4973,
- "city_pages": 5107,
+ "sitemap_urls": 5343,
+ "city_pages": 4737,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 30925,
+ "event_pages_listed": 29832,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -287,7 +287,12 @@
    29
   ]
  ],
- "uncounted_city_pages": [],
+ "uncounted_city_pages": [
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-20e",
+   6
+  ]
+ ],
  "upcoming_not_listed": [
   [
    "/christmas-events/advent-calendar-on-the-historisches-museum-frankfurt-de",
@@ -356,6 +361,12 @@
    "Holiday at the Arboretum"
   ],
   [
+   "/christmas-events/holiday-lights-and-carnival-rides-in-largo-central-park-fl",
+   "2026-12-27",
+   "/christmas-events/st-petersburg-fl",
+   "Holiday Lights and Carnival Rides in Largo Central Park"
+  ],
+  [
    "/christmas-events/public-skating-at-the-eissporthalle-frankfurt-de",
    "2027-03-14",
    "",
@@ -412,7 +423,7 @@
  ],
  "upcoming_not_listed_by_country": {
   "?": 18,
-  "United States": 2
+  "United States": 3
  },
  "card_without_link": [
   [
@@ -421,6 +432,6 @@
    "SeaWorld’s Christmas Celebration"
   ]
  ],
- "past_not_listed": 22,
+ "past_not_listed": 26,
  "other": []
 }
