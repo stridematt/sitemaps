@@ -23,6 +23,9 @@ and Blacksburg for FareHarbor offers.
 **5. Held out of Google** (`RTT_NOINDEX`): the guide, its weekend page and the 16 new event pages, until Matt reviews
 them. At release: remove them from `RTT_NOINDEX`, add the Roanoke guide and the member towns to `RTT_REDIRECTS`, and
 move the events' `city_path`.
+**Dec 9 2026:** Matt released the guide and its weekend page for indexing (out of `RTT_NOINDEX` and `FLAGSHIP_HOLD`).
+The 16 event pages stay held: individual event pages are not being indexed yet. Redirects and the `city_path` move are
+still to do.
 
 **6. Still open:** a FareHarbor Marketplace scan, the live check after deploy
 (`await wkCheck("/christmas-events/roanoke-blue-ridge-va", "/virginia-events/roanoke-blue-ridge/best-christmas-activities")`).
