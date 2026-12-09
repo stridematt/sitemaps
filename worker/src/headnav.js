@@ -17,7 +17,7 @@
    - Login and the cart leave the header and both menus. They join the footer's small links row (Returns, Privacy,
      Terms), the cart with its count when it has something in it; pages without that row get a slim row of their own.
    The search layout applies when the header search is on the page (html.rtt-ss-on, set by the search loader in
-   sitesearch.js). Pages without it (the events hub, other languages) keep the nav in row 1, with the same More menu,
+   sitesearch.js). Pages without it (other languages; the events hub until Dec 9) keep the nav in row 1, with the same More menu,
    footer row and hidden Login and cart.
    Squarespace sizes the page's top padding from the header's height when the page loads, and the styles here are in
    place before that, so content never sits under the taller header. */
