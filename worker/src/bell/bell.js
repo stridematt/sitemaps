@@ -24,9 +24,15 @@
   // Then (Matt, Dec 9: "add another step after christmas events if they get to that page that says join us join our
   // christmas countdown, subscribe on youtube, and open your advent calendar door for today", to /christmas-eve-tracker):
   // a press on the events card's button leaves rtl-bell-cd; on the events hub it starts the countdown card.
+  // Later on Dec 9 (Matt: "make sure that the flow of these goes first page->live->christmas train->christmas events,
+  // christmas gifts driving the user to those pages"): the gifts card comes after the events card. A press on the events
+  // card's button leaves rtl-bell-gf, and on the events hub that starts the gifts card; a press on the gifts card's button
+  // leaves rtl-bell-cd, and the countdown card now shows on the gifts hub. So the chain is: any page (Watch Christmas
+  // Live), Christmas Live (trains), the trains hub (events), the events hub (gifts), the gifts hub (countdown).
   // STEPS: the card, the page it shows on, the mark that starts it there, its title (also the bell's label as it rings).
-  var LIVE = "/christmas-live-around-the-world", TRAINS = "/christmas-train-rides", EVENTS = "/christmas-events-for-kids", next = "", SS = null,
-    STEPS = { trains: [LIVE, "rtl-bell-go", "Christmas trains sell out fast"], events: [TRAINS, "rtl-bell-ev", "Have plans this weekend?"], countdown: [EVENTS, "rtl-bell-cd", "Join our Christmas countdown"] };
+  var LIVE = "/christmas-live-around-the-world", TRAINS = "/christmas-train-rides", EVENTS = "/christmas-events-for-kids", GIFTS = "/best-christmas-gifts-for-kids", next = "", SS = null,
+    STEPS = { trains: [LIVE, "rtl-bell-go", "Christmas trains sell out fast"], events: [TRAINS, "rtl-bell-ev", "Have plans this weekend?"], gifts: [EVENTS, "rtl-bell-gf", "Still need a Christmas gift?"], countdown: [GIFTS, "rtl-bell-cd", "Join our Christmas countdown"] },
+    AFTER = { trains: "events", events: "gifts", gifts: "countdown" };
   try {
     SS = sessionStorage;
     for (var sk in STEPS) if (!next && !location.pathname.indexOf(STEPS[sk][0]) && SS.getItem(STEPS[sk][1])) { next = sk; SS.removeItem(STEPS[sk][1]); }
@@ -34,9 +40,9 @@
   // Dec 9 2026 (Matt, on "what can make it even better": do all four). The bell is now on every page for everyone, also
   // after notifications are on, a reminder is saved or "No thanks": those visitors get it as a way to Christmas Live
   // (nav: no notification part), so it no longer disappears for the most engaged visitors.
-  // What the visitor has seen, kept for picking the next follow-up card: l Christmas Live, t trains, e events, c countdown.
+  // What the visitor has seen, kept for picking the next follow-up card: l Christmas Live, t trains, e events, g gifts, c countdown.
   var PATH = location.pathname.replace(/\/+$/, "") || "/",
-    here = PATH === LIVE ? "l" : !PATH.indexOf(TRAINS) ? "t" : !PATH.indexOf("/christmas-events") ? "e" : PATH === "/christmas-eve-tracker" ? "c" : "",
+    here = PATH === LIVE ? "l" : !PATH.indexOf(TRAINS) ? "t" : !PATH.indexOf("/christmas-events") ? "e" : !PATH.indexOf(GIFTS) || !PATH.indexOf("/gift-guides") ? "g" : PATH === "/christmas-eve-tracker" ? "c" : "",
     vis = get("rtl-bell-v") || "", via = next ? "chain" : "";
   if (here && vis.indexOf(here) < 0) set("rtl-bell-v", vis += here);
   var mark = function (k, v) { try { v ? SS.setItem(k, v) : SS.removeItem(k); } catch (e) {} };
@@ -370,7 +376,7 @@
   // within er miles), named after their city (where). Without those, the numbers above.
   function nearTxt(mi) { return live && live.where ? "within " + mi + " miles of " + String(live.where).replace(/[&<>"]/g, "") : "near you"; }
   function fillNext() {
-    var tr = how === "trains", evs = how === "events", n = live && +(tr ? live.t : evs ? live.e : 0) || 0, days = Math.ceil((new Date(2026, 11, 25) - Date.now()) / 864e5),
+    var tr = how === "trains", evs = how === "events", gf = how === "gifts", n = live && +(tr ? live.t : evs ? live.e : 0) || 0, days = Math.ceil((new Date(2026, 11, 25) - Date.now()) / 864e5),
       tn = live && +live.tn || 0, ew = live && +live.ew || 0, utm = "?utm_source=site&amp;utm_medium=bell&amp;utm_campaign=christmas-";
     point(); card.setAttribute("data-state", how);
     card.innerHTML = '<button type="button" class="rtn-x" aria-label="Close">&times;</button><div class="rtn-h"><span class="rtn-i" aria-hidden="true">' + ICON + '</span><div><span class="rtn-e"><i></i>'
@@ -379,9 +385,10 @@
           : (n === 1 ? "There is <strong>1</strong> Christmas train" : n ? "There are <strong>" + fmt(n) + "</strong> Christmas trains" : "Christmas trains are") + " running this weekend. See if there is a Christmas train available near you.")
         : evs ? (ew >= 3 ? "There are <strong>" + fmt(ew) + "</strong> Christmas events " + nearTxt(+live.er || 25) + " this weekend."
             : "We have " + (n >= 1e3 ? "<strong>" + fmt(Math.floor(n / 1e3) * 1e3) + "+</strong>" : "thousands of") + " Christmas events for you to pick from.")
-          : "Join us. Subscribe on YouTube and open your Advent calendar door for today.")
-      + '</span><div class="rtn-b"><a class="rtn-g rtn-tr" href="' + (tr ? TRAINS + utm + "trains" : evs ? EVENTS + utm + "events" : "/christmas-eve-tracker" + utm + "countdown")
-      + '">' + (tr ? "Find a train near you" : evs ? "Find Christmas events near you" : "Join the countdown") + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
+          : gf ? "See the best Christmas gifts for kids, picked by age from 1 to 10. Trains, books, STEM, art and stocking stuffers."
+            : "Join us. Subscribe on YouTube and open your Advent calendar door for today.")
+      + '</span><div class="rtn-b"><a class="rtn-g rtn-tr" href="' + (tr ? TRAINS + utm + "trains" : evs ? EVENTS + utm + "events" : gf ? GIFTS + utm + "gifts" : "/christmas-eve-tracker" + utm + "countdown")
+      + '">' + (tr ? "Find a train near you" : evs ? "Find Christmas events near you" : gf ? "Find Christmas gifts for kids" : "Join the countdown") + '</a><button type="button" class="rtn-n rtn-l">Not now</button></div>';
     ev("live_bell_" + how + "_view", tr ? { trains: tn || n, via: via } : evs ? { events: ew >= 3 ? ew : n, via: via } : { via: via });
   }
   // nothing else in the way: no pop-up, video player or dialog on screen
@@ -413,12 +420,13 @@
     });
   }
   function endNext() { next = ""; }
-  // Dec 9 2026 (Matt: "show follow-up cards to everyone, once per visit"): on the three hubs, a visitor who did not come
-  // through the bell also gets one follow-up, the first in that hub's order for a section they have not seen yet. One
+  // Dec 9 2026 (Matt: "show follow-up cards to everyone, once per visit"): on the four hubs (Christmas Live, trains,
+  // events, gifts), a visitor who did not come through the bell also gets one follow-up, the next section after that hub
+  // in the chain's order (trains, events, gifts, countdown) that they have not seen yet. One
   // automatic card per visit (sessionStorage rtl-bell-au, shared with the invite), and each card by itself twice at most.
   function autoNext() {
-    var order = { l: ["trains", "events", "countdown"], t: ["events", "countdown"], e: ["countdown", "trains"] }[PATH === LIVE ? "l" : PATH === TRAINS ? "t" : PATH === EVENTS ? "e" : ""],
-      to = { trains: "t", events: "e", countdown: "c" }, c = {}, i;
+    var order = { l: ["trains", "events", "gifts", "countdown"], t: ["events", "gifts", "countdown"], e: ["gifts", "countdown", "trains"], g: ["countdown", "trains", "events"] }[PATH === LIVE ? "l" : PATH === TRAINS ? "t" : PATH === EVENTS ? "e" : PATH === GIFTS ? "g" : ""],
+      to = { trains: "t", events: "e", gifts: "g", countdown: "c" }, c = {}, i;
     try { if (!order || SS.getItem("rtl-bell-au")) return ""; c = JSON.parse(get("rtl-bell-c") || "{}"); } catch (e) { return ""; }
     for (i = 0; i < order.length; i++) if (vis.indexOf(to[order[i]]) < 0 && !(c[order[i]] >= 2)) return order[i];
     return "";
@@ -547,8 +555,9 @@
     card.classList.remove("mini");
     if (t.closest(".rtn-l")) return close("not_now");
     if (t.closest("a.rtn-tr")) {
-      // on to the next page of the chain: the trains card leaves the events card's mark, the events card the countdown's
-      if (how !== "countdown") mark(how === "trains" ? "rtl-bell-ev" : "rtl-bell-cd", "1");
+      // on to the next page of the chain: the trains card leaves the events card's mark, the events card the gifts
+      // card's, the gifts card the countdown's
+      if (AFTER[how]) mark(STEPS[AFTER[how]][1], "1");
       return ev("live_bell_" + how + "_click", how === "trains" ? { trains: live && +live.t || 0 } : how === "events" ? { events: live && +live.e || 0 } : {});
     }
     if (t.closest(".rtn-k")) { ev("live_push_bell_calendar", { calendar: "open" }); return fill(!0); }

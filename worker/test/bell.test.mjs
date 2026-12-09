@@ -487,7 +487,8 @@ const push = (perm, answer) => (w) => {
   assert.ok(!t.q(".rtn-y") && !t.q("a.rtn-w"), "one thing to do");
   t.click("a.rtn-tr");
   assert.ok(t.events.includes("live_bell_events_view") && t.events.includes("live_bell_events_click"), String(t.events));
-  assert.equal(t.w.sessionStorage.getItem("rtl-bell-cd"), "1", "on to the events hub: a mark for the countdown card there");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-gf"), "1", "on to the events hub: a mark for the gifts card there");
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-cd"), null);
   t.click(".rtn-l"); await wait(1000);
   assert.ok(t.events.includes("live_bell_events_close:not_now"), String(t.events));
   assert.ok(t.q(".rtb.q") && !t.q(".rtb.open"), "Not now: the card closes, the bell stays");
@@ -500,11 +501,36 @@ const push = (perm, answer) => (w) => {
   t = await bell(eventsSetup({ ok: 0 }), "/christmas-train-rides", page, 3700);
   assert.equal(t.q(".rtn-d").textContent, "We have thousands of Christmas events for you to pick from.");
   t.w.close();
-  // Dec 9 2026, one more step: sent to the events hub by the events card, the bell rings there ten seconds in and says
+  // Dec 9 2026 (Matt: "first page->live->christmas train->christmas events, christmas gifts"): sent to the events hub by
+  // the events card, the bell rings there ten seconds in with the gifts card, and its button leaves the countdown's mark
+  const gfSetup = (at = 9e3) => (w) => { push("granted", "granted")(w); w.localStorage.setItem("rg-push", "1"); w.sessionStorage.setItem("rtl-bell-gf", "1");
+    w.performance.now = () => at; const f = w.fetch; w.fetch = async (u, o) => String(u) === "/rtt/bell-live.json" ? { ok: true, json: async () => LIVE_E } : f(u, o); };
+  t = await bell(gfSetup(), "/christmas-events-for-kids", page, 1700);
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-gf"), null, "the mark is used once");
+  assert.equal(t.q(".rtb-tip").textContent, "Still need a Christmas gift?");
+  assert.ok(t.q(".rtb").classList.contains("ring") && !t.q(".rtn"));
+  await wait(1900);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "gifts");
+  assert.equal(t.q(".rtn b").textContent, "Still need a Christmas gift?");
+  assert.match(t.q(".rtn-e").textContent, /^(\d+ days to Christmas|Christmas is almost here)$/);
+  assert.equal(t.q(".rtn-d").textContent, "See the best Christmas gifts for kids, picked by age from 1 to 10. Trains, books, STEM, art and stocking stuffers.");
+  assert.equal(t.q("a.rtn-tr").textContent, "Find Christmas gifts for kids");
+  assert.equal(t.q("a.rtn-tr").getAttribute("href"), "/best-christmas-gifts-for-kids?utm_source=site&utm_medium=bell&utm_campaign=christmas-gifts");
+  assert.ok(!t.q(".rtn-y") && !t.q("a.rtn-w"), "one thing to do");
+  t.click("a.rtn-tr");
+  assert.ok(t.events.includes("live_bell_gifts_view") && t.events.includes("live_bell_gifts_click"), String(t.events));
+  assert.equal(t.w.sessionStorage.getItem("rtl-bell-cd"), "1", "on to the gifts hub: a mark for the countdown card there");
+  t.w.close();
+  // ten seconds in; only on the events hub, not on a city's page; and the countdown's mark does nothing on the events hub now
+  t = await bell(gfSetup(4e3), "/christmas-events-for-kids", page, 3700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn") && !t.q(".rtb").classList.contains("ring")); t.w.close();
+  t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-gf", "1"); w.performance.now = () => 9e3; }, "/christmas-events/austin-tx", page, 3700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.sessionStorage.getItem("rtl-bell-gf") === "1"); t.w.close();
+  // The last step: sent to the gifts hub by the gifts card, the bell rings there ten seconds in and says
   // "Join our Christmas countdown" (YouTube, today's Advent calendar door), with a button to the Christmas Eve tracker
   const cdSetup = (at = 9e3) => (w) => { push("granted", "granted")(w); w.localStorage.setItem("rg-push", "1"); w.sessionStorage.setItem("rtl-bell-cd", "1");
     w.performance.now = () => at; const f = w.fetch; w.fetch = async (u, o) => String(u) === "/rtt/bell-live.json" ? { ok: true, json: async () => LIVE_E } : f(u, o); };
-  t = await bell(cdSetup(), "/christmas-events-for-kids", page, 1700);
+  t = await bell(cdSetup(), "/best-christmas-gifts-for-kids", page, 1700);
   assert.equal(t.w.sessionStorage.getItem("rtl-bell-cd"), null, "the mark is used once");
   assert.equal(t.q(".rtb-tip").textContent, "Join our Christmas countdown");
   assert.ok(t.q(".rtb").classList.contains("ring") && !t.q(".rtn"));
@@ -517,14 +543,14 @@ const push = (perm, answer) => (w) => {
   assert.equal(t.q("a.rtn-tr").getAttribute("href"), "/christmas-eve-tracker?utm_source=site&utm_medium=bell&utm_campaign=christmas-countdown");
   t.click("a.rtn-tr");
   assert.ok(t.events.includes("live_bell_countdown_view") && t.events.includes("live_bell_countdown_click"), String(t.events));
-  assert.ok(!["rtl-bell-go", "rtl-bell-ev", "rtl-bell-cd"].some((k) => t.w.sessionStorage.getItem(k)), "the chain ends here");
+  assert.ok(!["rtl-bell-go", "rtl-bell-ev", "rtl-bell-gf", "rtl-bell-cd"].some((k) => t.w.sessionStorage.getItem(k)), "the chain ends here");
   t.click(".rtn-x"); await wait(1000);
   assert.ok(t.events.includes("live_bell_countdown_close:x") && t.q(".rtb") && !t.q(".rtb.open"));
   t.w.close();
-  // ten seconds in, like the events card; and only on the events hub, not on a city's page
-  t = await bell(cdSetup(4e3), "/christmas-events-for-kids", page, 3700);
+  // ten seconds in, like the events card; and only on the gifts hub, not on the events hub (the mark waits)
+  t = await bell(cdSetup(4e3), "/best-christmas-gifts-for-kids", page, 3700);
   assert.ok(t.q(".rtb") && !t.q(".rtn") && !t.q(".rtb").classList.contains("ring")); t.w.close();
-  t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-cd", "1"); w.performance.now = () => 9e3; }, "/christmas-events/austin-tx", page, 3700);
+  t = await bell((w) => { push("default", "default")(w); w.localStorage.setItem("rtl-bell-v", "ltegc"); w.sessionStorage.setItem("rtl-bell-cd", "1"); w.performance.now = () => 9e3; }, "/christmas-events-for-kids", page, 3700);
   assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.sessionStorage.getItem("rtl-bell-cd") === "1"); t.w.close();
   // the mark waits for the trains hub, and the Christmas Live mark does nothing there
   t = await bell((w) => { push("default", "default")(w); w.sessionStorage.setItem("rtl-bell-ev", "1"); w.performance.now = () => 9e3; }, "/christmas-live-around-the-world", page, 3700);
@@ -595,21 +621,34 @@ const push = (perm, answer) => (w) => {
   // the same visit, another hub: no second automatic card
   t = await bell(anyone(LOCAL, 9e3, (w) => w.sessionStorage.setItem("rtl-bell-au", "1")), "/christmas-events-for-kids", page, 3700);
   assert.ok(t.q(".rtb") && !t.q(".rtn"), "capped at one per visit"); t.w.close();
-  // events already seen: the trains hub offers the countdown; a card shown twice by itself is not shown a third time
+  // events already seen: the trains hub offers the gifts, then the countdown; a card shown twice by itself is not shown a third time
   t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.setItem("rtl-bell-v", "e")), "/christmas-train-rides", page, 3700);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "gifts"); t.w.close();
+  t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.setItem("rtl-bell-v", "eg")), "/christmas-train-rides", page, 3700);
   assert.equal(t.q(".rtn").getAttribute("data-state"), "countdown"); t.w.close();
   t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.setItem("rtl-bell-c", '{"events":2}')), "/christmas-train-rides", page, 3700);
-  assert.equal(t.q(".rtn").getAttribute("data-state"), "countdown", "events had its two turns"); t.w.close();
-  t = await bell(anyone(LOCAL, 9e3, (w) => { w.localStorage.setItem("rtl-bell-v", "ec"); }), "/christmas-train-rides", page, 3700);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "gifts", "events had its two turns"); t.w.close();
+  t = await bell(anyone(LOCAL, 9e3, (w) => { w.localStorage.setItem("rtl-bell-v", "egc"); }), "/christmas-train-rides", page, 3700);
   assert.ok(!t.q(".rtn"), "everything seen: nothing"); t.w.close();
-  // the events hub: the countdown; the trains card says the trains near them
+  // the events hub: the gifts, then the countdown; the trains card says the trains near them
   t = await bell(anyone(LOCAL), "/christmas-events-for-kids", page, 3700);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "gifts");
+  assert.equal(t.w.localStorage.getItem("rtl-bell-v"), "e"); t.w.close();
+  t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.setItem("rtl-bell-v", "g")), "/christmas-events-for-kids", page, 3700);
   assert.equal(t.q(".rtn").getAttribute("data-state"), "countdown"); t.w.close();
-  t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.setItem("rtl-bell-v", "c")), "/christmas-events-for-kids", page, 3700);
+  // the gifts hub: the countdown first, then round to the trains; a gift guide counts as the gifts section seen
+  t = await bell(anyone(LOCAL), "/best-christmas-gifts-for-kids", page, 3700);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "countdown");
+  assert.equal(t.w.localStorage.getItem("rtl-bell-v"), "g"); t.w.close();
+  t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.setItem("rtl-bell-v", "c")), "/best-christmas-gifts-for-kids", page, 3700);
+  assert.equal(t.q(".rtn").getAttribute("data-state"), "trains"); t.w.close();
+  t = await bell(anyone(LOCAL), "/gift-guides/best-train-gifts", page, 3700);
+  assert.ok(t.q(".rtb") && !t.q(".rtn") && t.w.localStorage.getItem("rtl-bell-v") === "g"); t.w.close();
+  t = await bell(anyone(LOCAL, 9e3, (w) => w.localStorage.setItem("rtl-bell-v", "gc")), "/christmas-events-for-kids", page, 3700);
   assert.equal(t.q(".rtn").getAttribute("data-state"), "trains");
   assert.equal(t.q(".rtn-d").textContent, "7 Christmas trains run within 100 miles of San Diego this weekend. See the times and tickets.");
   t.w.close();
-  t = await bell(anyone({ ...LOCAL, tn: 1, where: "" }, 9e3, (w) => w.localStorage.setItem("rtl-bell-v", "c")), "/christmas-events-for-kids", page, 3700);
+  t = await bell(anyone({ ...LOCAL, tn: 1, where: "" }, 9e3, (w) => w.localStorage.setItem("rtl-bell-v", "gc")), "/christmas-events-for-kids", page, 3700);
   assert.equal(t.q(".rtn-d").textContent, "1 Christmas train runs near you this weekend. See the times and tickets."); t.w.close();
   // a ride's own page, a city's page: no automatic card (the hubs only)
   t = await bell(anyone(LOCAL), "/christmas-train-rides/ohio/polar-express-train-ride-dennison", page, 3700);
