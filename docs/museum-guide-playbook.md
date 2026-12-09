@@ -140,6 +140,34 @@ Trains (2026)", description "Colebrookdale Railroad tickets for 2026: every Chri
 with its dates, cars and live prices, from the depot in Boyertown." Recheck the CTR for the tickets search 28 days
 after it ships.
 
+## 3b. Final QA and polish (done on Colebrookdale, Dec 8)
+
+**How it was checked**
+- Layout at 320, 375, 390, 768, 1024 and 1360px with every fold open: nothing wider than the screen, standalone links
+  and checkboxes at least 24px (WCAG 2.2 target size), no text under 12px.
+- axe-core (WCAG 2.1 and 2.2 A and AA plus best practice) at 390 and 1360 on the page's own parts (header, post,
+  hotels, guides, Next stops): zero violations after the fixes. The axe build is in `tools/ce/audit/node_modules`.
+- Dates: every train's departures in FareHarbor's calendar API (`/items/<pk>/calendar/<yyyy>/<mm>/`) against the trip
+  cards and fares table. FareHarbor's public API gives no fares for seat-selection railroads, so prices are checked
+  against the railroad's own excursion pages; FareHarbor's booking page is the live price.
+- Copy: every visible line scanned for stock phrases, every heading and teaser read in order.
+
+**What `museumPolish` (`worker/src/museum-lean.js`) does on every upgraded page**
+- Removes Squarespace's Previous / Next links (two unrelated museums), "NN min read" in the header, the "More for train
+  families" box (its links are in Next stops and More family train guides) and the dotted eyebrow on the Christmas
+  card.
+- Turns off the fade-and-slide-in on scroll (`.rtt-rv`): it left blank screens until each section arrived.
+- The fares table becomes one card per train on screens under 900px, each fare labeled by its class.
+- Redraws the old-style parts in the A&M design: the opener (no drop cap; the trains as their own short paragraph with
+  linked names), the Christmas card, the grown-ups and kids toggle, the highlight tags, the kids prompt, the museum's
+  note box, "Only here", and every section heading in Archivo with no accented phrase.
+- Accessibility: the coloring book link's name starts with its visible words, Viator's frame gets a title, ads get
+  numbered labels, contrast fixes for the toggle, its New badge, the kids button and the ad labels.
+- Left as is on purpose: the Museum Verified certificate (its own seal and style) and the kids section's voice.
+
+**Copy rules learned:** never point at something that is not on the page ("not in the finder" became "not in this
+table"); instructions follow the layout the reader sees ("Find your train, then your class", not "read across a row").
+
 ## 4. The Worker steps (in order) and what each needs
 
 `trainsLayer` museum chain (`worker/src/trains.js`), each gated on `amx-page`:

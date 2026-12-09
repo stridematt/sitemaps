@@ -1633,7 +1633,8 @@ function trMuseumXmas(html, path, T) {
   const lnk = (t) => t.page ? `<a href="${trEsc(t.page)}">${trEsc(nm(t))}</a>` : trEsc(nm(t));
   const rlH = live.map((t) => { const r = runs(t); return lnk(t) + trEsc(r.slice(nm(t).length)); });
   const rjH = rlH.length <= 2 ? rlH.join(" and ") : `${rlH.slice(0, -1).join(", ")}, and ${rlH[rlH.length - 1]}`;
-  const openerHtml = M.hook ? `${trEsc(M.hook)} This Christmas, ${rjH}.${trEsc(book)}` : trEsc(opener);
+  // the trains follow the hook as their own short paragraph (Dec 8 2026 polish)
+  const openerHtml = M.hook ? `${trEsc(M.hook)}</p><p class="rtt-mx__now">This Christmas, ${rjH}.${trEsc(book)}` : trEsc(opener);
   let out = html;
   // the opener replaces the lede; the old lede stays as the next paragraph
   let placed = false;

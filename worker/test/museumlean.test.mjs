@@ -2,7 +2,7 @@
 // YouTube as a tap-to-play poster, and hotels (Stay22) and things to do (Viator) before the internal links.
 // Run: node test/museumlean.test.mjs
 import assert from "node:assert/strict";
-import { museumLean, MUSEUM_LEAN } from "../src/museum-lean.js";
+import { museumLean, museumPolish, MUSEUM_LEAN } from "../src/museum-lean.js";
 import { muStayDo } from "../src/index.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok  ", name); };
 const blocks = MUSEUM_LEAN.map(([sig], i) => i < 10 ? `<style>${sig} x{}</style>` : `<script>(function(){ ${sig} })()</script>`).join("");
@@ -43,5 +43,17 @@ t("no Viator city within 160 km: hotels only", () => {
 t("no coordinates or not upgraded: unchanged", () => {
   const h = guide(0); assert.equal(muStayDo(h, "/museums/colebrookdale-railroad-boyertown-pennsylvania", D, "2026-12-08"), h);
   const g = guide(40.33).replace("amx-page", ""); assert.equal(muStayDo(g, "/museums/colebrookdale-railroad-boyertown-pennsylvania", D, "2026-12-08"), g);
+});
+t("polish: unrelated Previous/Next, read time, duplicate links box and card eyebrow leave; table labeled; link names fixed", () => {
+  const h = `<html><head></head><body><header class="rtt-mh"><p class="rtt-mh__meta"><span>Boyertown, Pennsylvania</span><span>Updated <time>December 8</time></span><span>42 min read</span></p><p class="rtt-mh__now">x</p></header><div class="rtt-post amx-page"><section class="rtt-mx"><p class="rtt-mx__k">Christmas 2026 · Book instantly</p><h2 class="rtt-mx__h">Book</h2></section><a class="rtt-mp-cb" id="coloringbooks" href="/x.pdf" aria-label="Download the free coloring book (PDF)"><svg></svg><span>Free coloring book</span></a><div class="amx-tbl"><table><thead><tr><th scope="col">Train</th><th scope="col">Coach</th><th scope="col">First class</th></tr></thead><tbody><tr><th scope="row">Santa</th><td>$60</td><td>$105</td></tr></tbody></table></div><div class="rtt-route-more"><p>More</p><ul><li><a href="/a">a</a></li></ul></div></div>
+<section
+  id="itemPagination"
+  class="item-pagination"><a href="/museums/other">Other museum</a></section></body></html>`;
+  const o = museumPolish(h);
+  for (const x of ["itemPagination", "42 min read", "rtt-route-more", "rtt-mx__k", 'aria-label="Download']) assert.ok(!o.includes(x), "gone: " + x);
+  assert.ok(o.includes('<td data-label="Coach">$60</td><td data-label="First class">$105</td>') && o.includes('class="amx-tbl amx-tbl--stack"'), "fares labeled for phones");
+  assert.ok(o.includes('<span>Free coloring book</span><span class="rtt-sr"> (PDF, no email needed)</span>'), "link name starts with its visible words");
+  assert.ok(o.includes('id="rtt-amxp-css"') && o.includes('id="rtt-amxp-js"') && o.includes(".rtt-rv{opacity:1!important"), "styles, script, no scroll fade");
+  assert.ok(o.includes("Updated <time>December 8</time>"), "the rest of the header stays");
 });
 console.log(`${n} museum lean tests passed`);
