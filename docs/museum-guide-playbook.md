@@ -1,0 +1,192 @@
+# Museum guide pages: the upgrade playbook
+
+Written December 8, 2026, after finishing the Colebrookdale Railroad guide
+(`/museums/colebrookdale-railroad-boyertown-pennsylvania`) end to end. It records what an upgraded museum guide is, how
+each part is built, the rules Matt set along the way, the mistakes made and how they were fixed, and the checklist to
+bring the next page to the same standard. Read it before changing any museum guide.
+
+Related: [train-ride-conversion-playbook.md](train-ride-conversion-playbook.md) (the FareHarbor booking model the
+museum pages reuse), [squarespace-code-injection.md](squarespace-code-injection.md) (what the site-wide injection
+holds), [train-pages.md](train-pages.md).
+
+---
+
+## 1. Where we are
+
+| | |
+|---|---|
+| Museum guides upgraded to the Arkansas & Missouri design (`amx-page`) | 106 (only FareHarbor commission railroads; 6 non-FareHarbor pages skipped) |
+| Pages with coordinates in their structured data | 106 of 106 |
+| Pages with a nearby Viator city (within 160 km) | 100 (no widget on the other 6) |
+| Pages with a YouTube video (now a tap-to-play poster) | 20 |
+| Page with every step below done, including a history hook | Colebrookdale (the model page) |
+
+Colebrookdale is the reference. When in doubt, open it and match it.
+
+## 2. What an upgraded guide is, top to bottom
+
+Each part says where it comes from. "Post" means the Squarespace blog post body (edited through the Squarespace
+API, section 6). "Worker" means `worker/src`, applied on every request, only on pages whose post has `amx-page`.
+
+| Order | Part | Source |
+|---|---|---|
+| 1 | Title, H1, meta description and the opener (history hook, then this Christmas's trains with next dates, then "Book seats instantly") | Worker: `trMuseumXmas` with the page's entry in `MUSEUM_XMAS` (`worker/src/museum-xmas.js`: `titles`, `h1`, `lead`, `hook`, `rides`) |
+| 2 | Hero with credited railroad photo | Worker: `trMuseumHero` (`MUSEUM_HERO`) |
+| 3 | Quick nav "Jump to a section": opens the folds, "Open all", and "Book a hotel nearby" at the end | Worker: `trMuseumFold` builds `nav.rtt-qn` from the section headings; `muStayDo` adds the hotel link |
+| 4 | At a glance and contact panel (A&M design, Christmas train button, "Save and share" row with passport, coloring book and share) | Worker: `trMuseumPanel2` redraws the post's glance and contact blocks |
+| 5 | Sections, each a `<details class="rtt-mf">` fold with its H2 in the summary and a hand-written teaser (`data-teaser`) | Post (content and teasers), Worker (`trMuseumFold`: folds, labels, close buttons) |
+| 6 | Christmas trains card, fares table and year calendar, every train linked to its FareHarbor item | Post (`cbf-*`, `cby-*` on Colebrookdale), plus the Worker's Book instantly card |
+| 7 | History, story ("Only here"), photos, video, FAQ, kids section ("Rally's Train Explorer"), Museum Verified | Post |
+| 8 | Family hotels near the museum (Stay22 map) and More things to do (Viator) | Worker: `muStayDo` in `worker/src/index.js` |
+| 9 | More family train guides | Post (site code block), restyled by the Worker (`trMuseumTail`) |
+| 10 | Next stops from the town, nearby Christmas trains, state links | Worker: `trMuseumNextStop`, restyled by `trMuseumTail` |
+
+Removed on every upgraded page by the Worker: Rally book promos and the flip book (`trMuseumNoBook`), Amazon in the
+structured data and Rally artwork in the kids section (`trNoAmazonLd`, `trMuseumNoStore`), the "We're sorry about the
+ads" house ad, the book boarding pass popup (`data-no-rbo` on `<body>`), and 13 unused site-wide blocks
+(`museumLean`, `worker/src/museum-lean.js`, section 5).
+
+## 3. Rules Matt set (all still in force)
+
+Voice and facts
+- No em or en dashes, no exclamation marks, never "magical". Applies to every visible word, the hook included.
+- Facts only from the railroad's own site, FareHarbor listing or FAQ, read this season. Say when they were checked
+  ("Facts from the railroad's FAQ and FareHarbor pages, checked December 8, 2026").
+- Upgrades are additive. Keep every bit of existing history, the kids section and Museum Verified. Never turn a
+  guide into a booking page.
+- The opener leads with history that makes a reader want to keep reading; booking comes after, in one line
+  (Dec 8: "focused on the history not just booking"). The ticket-first `lead` stays the meta description where Search
+  Console shows ticket searches (Colebrookdale: "colebrookdale railroad tickets", 916 impressions in 90 days).
+- No railroad prices in SEO titles or descriptions.
+- Fares are approximate guides: keep them generally correct and send people to the FareHarbor link for live prices.
+  For seat-selection items FareHarbor shows no fare until seats are picked; use the railroad's published range.
+
+Booking
+- Every train links to its own FareHarbor item, commission format:
+  `https://fareharbor.com/embeds/book/<co>/items/<pk>/?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd&full-items=yes&flow=no`
+  with `target="_blank" rel="noopener sponsored" data-ke-skip="" data-no-rbo=""`.
+- Trip cards (Dec 8): the price line reads "**$65 to $102** projected price. Select the button below to see live
+  pricing." (with detail: "**$65**, adults in coach, $55 ages 2 to 12. Projected price; select the button below to see
+  live pricing."; "a button below" when a card has several). A single button says "See live pricing"; cards with
+  several trains keep their labels (Dinner, Lunch, Brunch).
+- The booking disclosure is two short sentences, no more: "Dates checked <date>. The buttons open the railroad's
+  FareHarbor booking page in a new tab, and Rally may earn a commission at no cost to you." Senior fares, gift cards
+  and the state guide link do not belong in it (the state guide is already in Next stops).
+- FAQ answers about prices link to `#fares`.
+
+Ads and Rally promotion
+- No Rally book ads of any kind on museum pages (flip book, book cards, signed copy, boarding pass popup, house ad).
+- Coloring pages only for Museum Verified museums that have their own custom book.
+- Railroad and FareHarbor photos are fine, always credited.
+
+Design
+- Match the Arkansas & Missouri page. Tokens: ink `#231c19`, red `#8c1005`, red hover `#a8170b`, pine `#1f3326`,
+  brass `#b8862a` (focus rings), mute `#5f554f`, rule `#e2d9cc`, tint `#f8f4ee`. Headings in Archivo condensed
+  (`font-stretch` 62 to 80%, weight 800), body in Nunito.
+- Sections open with a rule (6px red for a main block, 2px ink for a secondary one), not cream rounded cards. Lists
+  are ruled rows, not card grids. No category eyebrows, no "Explore →" arrows, no coral pills.
+- Everything sits in the post's 740px column, centered. Squarespace's containers are wider than the post on screens
+  past about 1500px, so any block outside `.rtt-post` needs `max-width:740px; margin:0 auto`.
+- Use container queries inside the column, not viewport media queries (the column is narrow on a wide screen).
+- Collapsed sections stay in the HTML (native `<details>`), so Google reads everything.
+
+Pages stay independent
+- Each page carries only the code it uses (Dec 8: "keep them clean and light"). Page features go through the Worker
+  for that page type, never sitewide Squarespace injection.
+
+## 4. The Worker steps (in order) and what each needs
+
+`trainsLayer` museum chain (`worker/src/trains.js`), each gated on `amx-page`:
+`trMuseumXmas` → `trMuseumPanel2` → `trMuseumHero` → `trMuseumNextStop` → `trMuseumNoBook` → `trMuseumNoStore` →
+`trMuseumFold` → `trMuseumTail`.
+
+Then in `discover` (`worker/src/index.js`): `siteDiet` (which now runs `museumLean`) and later `muStayDo`.
+
+| Step | Needs on the page |
+|---|---|
+| `trMuseumXmas` | an entry in `MUSEUM_XMAS`, a `.rtt-post__lede`, rides in `tools/trains/trains.json` that have not ended |
+| `trMuseumPanel2` | the post's glance block and contact block ending in `rtt-mp-acts` |
+| `trMuseumNextStop` | `ul.rtt-mp-near` in the post and coordinates in the structured data |
+| `trMuseumFold` | `section.rtt-mp-sec` blocks with an H2; teasers in `data-teaser` |
+| `muStayDo` | coordinates (first `latitude`/`longitude` in a JSON-LD block), the breadcrumb (`nav.rtt-mp-crumb`) for name and town, and `.rtt-xl` or `.rtt-nx2` to insert before |
+| `museumLean` | nothing; it only removes the listed blocks |
+
+## 5. Keeping pages light: how blocks were judged unused
+
+`museum-lean.js` lists each removed block with its reason. To add one:
+
+1. Measure CSS coverage per inline block on a sample of upgraded pages (about 10, spread through the list) at 1360
+   and 390px with every `<details>` opened and the page scrolled. 0% on every sample is a candidate.
+2. A 0% stylesheet can still be needed: popups and modals only match once opened (`#rtt-af-ask`, the cart), and house
+   promos fill unfilled ad slots (`.rtt-house`). Check what creates the class before removing it.
+3. JS coverage is not reliable here (Rocket Loader runs the inline scripts). Read each script's first lines for its
+   own guard instead.
+4. A script that "returns when X is on the page" may be the thing that puts X there. The old museum helper returns
+   when `.rtt-wsc` exists, and it is the script that builds `.rtt-wsc`. Removing it took 900px off the page.
+5. Compare before and after on three pages at two widths: page height, count and size of rendered text elements, script
+   errors. All must match exactly.
+
+The bigger version of this (moving page-type code out of Squarespace's site-wide Code Injection) is still to do. It
+touches every page, so it gets its own pass.
+
+## 6. Editing the post body (Squarespace)
+
+- Use the one signed-in Chrome tab. GET and PUT
+  `/api/content/blogs/6ad6868ebd1bcc554be3c109/text-posts/<post id>` with header `X-CSRF-Token` set to the decoded
+  `crumb` cookie.
+- Set both `value.html` and `value.wysiwyg.source`.
+- Back up the post first to IndexedDB `rtt-backups` under a dated key.
+- Return booleans from page scripts, not ids or keys (tool output with hex ids gets blocked).
+- Colebrookdale's post id is `6ad696bca8bec44fefd2501c`.
+
+## 7. FareHarbor data
+
+- Items: `https://fareharbor.com/api/v1/companies/<co>/items/`
+- Dates: `https://fareharbor.com/api/v1/companies/<co>/items/<pk>/calendar/<yyyy>/<mm>/` (the availability endpoint
+  returns HTML; use the calendar one).
+- Year calendar cards: one card per trip with what it is, who it suits, the dates, and its own booking link
+  (Colebrookdale has 18).
+
+## 8. Checklist for the next page
+
+1. Pick the page from `/home/claude/museum-queue/priority.txt` (scratch queue, not in the repo) and claim it
+   ([agents/parallel-work.md](agents/parallel-work.md)).
+2. Read the live page and the railroad's site, FAQ and FareHarbor listing. Note facts with where they came from.
+3. Search Console (Supermetrics, source `GW`): the page's queries for 90 days. They set the title, H1 and `lead`.
+4. `MUSEUM_XMAS` entry if it runs Christmas trains: `titles`, `h1`, `lead` (ticket-first, for the description) and
+   `hook` (history-first, for the page). Write the hook from checked facts: the oldest or first thing, a surprising
+   person or story, and what families ride today, in three or four sentences.
+5. Post: fares table and year calendar with a FareHarbor link per train, FAQ price answers linking to `#fares`, each
+   section's teaser, photos with credit.
+6. Open a PR for any Worker change; Matt merges. Check the PR's head commit is the one merged before saying it is
+   live (`gh api repos/stridematt/sitemaps/pulls/<N> --jq .head.sha`); commits pushed after a merge need a new PR.
+7. Audit the served page: `python3 tools/museum/audit_page.py <slug>`. Every line must say ok.
+8. Look at it at 390, 1360 and 1920px: the quick nav, the panel, each fold, the hotel map, the Viator widget, Next
+   stops. Nothing wider than the column, everything centered, no script errors.
+
+## 9. Mistakes made, so they are not made again
+
+| What happened | Fix |
+|---|---|
+| Panel styles used viewport media queries and squeezed in the narrow column | Container queries |
+| The site's `.amx-glance` rules leaked into the new panel | Resets with `!important` in the panel CSS |
+| Some contact blocks end in `</section>`, not `</div>` | Bound the block by its `rtt-mp-acts` actions |
+| Contact rows past the usual four were dropped | Keep every row |
+| Entities double escaped (`&amp;#x27;`) | Unescape before escaping again (`trUnEnt` knows `&#x27;`) |
+| Class names clashed with the state guides' fold (`rtt-fold`) | Own prefix `rtt-mf` |
+| Quick nav overshot while images loaded | Correct the scroll again at 650 and 1300ms |
+| Automatic teasers cut at initials or picked addresses and photo credits | Hand-written teasers for all 106 pages |
+| Viator's nearest destination for Boyertown was the region "New Jersey" (New York helicopter tours) | Pick only cities, never a REGION; among near ones the bigger city |
+| A town-name search put Durango, Colorado in Mexico | No widget when there is no Viator city within 160 km |
+| The closing blocks were off center past 1500px | Cap at 740px and center |
+| Year cards had no inner padding: the post's `.rtt-post.rtt-post .cby-l>li{padding:0!important}` (a list reset) beat the card's own `.cby-c{padding}` | Put padding on the reset's own selector (`.cby-l>li.cby-c`); give cards 18 to 20px (16px on phones) |
+| Headless Chrome got the bot check on the live site | Fetch with curl and serve that HTML to Playwright with `route.fulfill` |
+| A PR was merged before the last two commits were pushed | Check the merged head commit; open a follow-up PR |
+
+## 10. Open items
+
+- The kids section copy ("Rally's Train Explorer": "Hi! I'm Rally the corgi", "All aboard!") has about 20 exclamation
+  marks per page, against the voice rule. It is the same template on every museum page; needs Matt's call before a
+  site-wide edit.
+- Other `MUSEUM_XMAS` pages still open with the ticket-first lead. Each needs its own researched `hook`.
+- Site-wide Code Injection pass (section 5).
