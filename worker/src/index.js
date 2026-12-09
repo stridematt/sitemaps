@@ -9969,7 +9969,8 @@ function mdPerfFix(code) {
   return out;
 }
 // Ad-free notes next to Google's overlay ads (side rails and the top/bottom anchor bar), from the site's footer code,
-// block "RTT auto ad note v6": switched off on every page (Nov 30 2026, owner request), to see whether the side rails
+// block "RTT auto ad note v6". Since Dec 9 2026 the whole block is removed by noAdTips; this older switch is kept as a
+// second guard. It was: switched off on every page (Nov 30 2026, owner request), to see whether the side rails
 // settle without anything of ours beside them. The in-page notes next to ordinary ads stay. To bring the overlay notes
 // back, delete this function's call in discover().
 var MD_AAN_OFF = [
@@ -10875,6 +10876,7 @@ var SITE_DIET = [
   // Dec 4 2026 (Matt: "take it off, remove the code so it is gone, not hidden"): the house promos that fill an unfilled
   // ad slot (the book, "The picture book behind this site", and the others in PROMOS) are not served on the Christmas
   // train pages: the hub, the ride, weekend and city pages, the state guides and the by-state page
+  ["var CSS='.rtt-aan{", null, "auto ad note v6: notes beside Google's auto ads (off everywhere, Dec 9 2026; see noAdTips)"],
   ["var PROMOS=[", /^(?!\/christmas-train-rides(?:\/|$)|\/blog\/christmas-train-ride)/, "house promos in unfilled ad slots (off on the Christmas train pages)"],
   [".rtt-house:hover .g{", /^(?!\/christmas-train-rides(?:\/|$)|\/blog\/christmas-train-ride)/, "house promo styles (same)"]
 ];
@@ -10882,9 +10884,31 @@ var SITE_DIET = [
 // picture book behind this site") leaves PROMOS; the ad-free pass promo in the same list stays
 var MUSEUM_PATH_RE = /^\/museums\/[a-z0-9-]+$/;
 function noBookPromo(block) { return block.replace(/\{\s*k\s*:\s*'book'[^{}]*\}\s*,?\s*/, ""); }
+// Dec 9 2026 (Matt: "I just want the tip on the Google ads gone, it is breaking them"): nothing of ours sits on or beside a
+// Google ad any more. Gone from every page: (1) the footer block "RTT auto ad note v6" (the story card, pills and rail
+// cards next to AdSense auto ads; the older overlay-only switch-off, mdAdNoteFix, stopped matching), and (2) the
+// "Hide ads for $1" pill in the "Advertisement" label of our own ad slots (written into each slot by the header's ad
+// code, and added to every label by the ad-free pass check). The house ad, the /ad-free page, the header's Remove Ads
+// link and the footer's Go ad-free link stay: none of them is attached to a Google ad.
+var AD_TIP_PILL = '<a class="rtt-af-link" href="/ad-free">Hide ads for $1 \u2192</a>';
+var AD_TIP_LABELS = "if(state!=='member'){[].forEach.call(d.querySelectorAll('.rtt-ad__label')";
+var AD_TIP_CSS = '<style id="rtt-no-ad-tips">.rtt-af-link,.rtt-aan{display:none!important}</style>';
+function noAdTips(html) {
+  let out = String(html);
+  for (let k = 0; k < 3; k++) {
+    const i = out.indexOf("<!-- RTT auto ad note v6"); if (i < 0) break;
+    const e = "<!-- /RTT auto ad note v6 -->", j = out.indexOf(e, i);
+    if (j < 0 || j - i > 120000) break;
+    out = out.slice(0, i) + out.slice(j + e.length);
+  }
+  if (out.includes(AD_TIP_PILL)) out = out.split(AD_TIP_PILL).join("");
+  if (out.includes(AD_TIP_LABELS)) out = out.split(AD_TIP_LABELS).join(AD_TIP_LABELS.replace("state!=='member'", "false"));
+  if (!out.includes('id="rtt-no-ad-tips"')) { const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + AD_TIP_CSS + out.slice(h); }
+  return out;
+}
 function siteDietOnly(html, p) {
   const mu = MUSEUM_PATH_RE.test(p);
-  return html.replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
+  return noAdTips(html).replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
     if (/ld\+json|\bsrc=/i.test(attrs)) return m;
     for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? (mu && sig === "var PROMOS=[" ? noBookPromo(m) : m) : "";
     return m;
