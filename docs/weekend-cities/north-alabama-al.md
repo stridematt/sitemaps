@@ -28,4 +28,4 @@ reaches Athens and Gadsden. Christmas Live hub `huntsville-al`. Central time: th
 8 to 10), so `guideSkip` keeps them out of the guide's description, which leads with Christmas at the Falls (`landmark`
 "Noccalula Falls Christmas Lights"); the weekend page leads with Bridge Street Santa (`wkLandmark`).
 
-**6. Status.** Held (`RTT_NOINDEX`, `FLAGSHIP_HOLD`) until Matt reviews it.
+**6. Status.** Published Dec 9 2026 (PR #899). Matt reviewed it and released the guide and its weekend page for indexing the same day; the new Bridge Street event page stays held in `RTT_NOINDEX`.
