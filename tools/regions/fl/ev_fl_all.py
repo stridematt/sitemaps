@@ -41,6 +41,12 @@ for _e in A:
     # Stetson Baptist Church, is the venue at that address
     if _e['venue'] == _e['street'] and _e['slug'] == 'the-deland-christmas-light-show-fl': _e['venue'] = _e['host'][0]
 
+# Harris Establishment Farms is open Friday to Sunday only (host page, Dec 9), so its card gets one row per open day, not a
+# range row that would put it on every weekday
+_HARRIS = [[d, '10:00', '16:00', ''] for d in ('2026-12-11', '2026-12-12', '2026-12-13', '2026-12-18', '2026-12-19', '2026-12-20')]
+for _e in A:
+    if _e['slug'] == 'christmas-at-the-farm-at-harris-establishment-farms-palm-bay-fl': _e['d'] = _HARRIS
+
 def pick(g):
     return [e for e in A if e['g'] == g]
 E = A   # dryrun_sql.py reads E

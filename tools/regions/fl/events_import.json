@@ -1697,6 +1697,44 @@
 "signup": "Free; details on the host&rsquo;s page",
 "geo": "1000 Central Winds Drive, Winter Springs, FL 32708",
 "from": "/christmas-events/winter-springs-fl"
+},
+{
+"slug": "winter-wonderland-at-wekiva-island-longwood-fl",
+"raw_name": "Winter Wonderland at Wekiva Island",
+"town": "Longwood",
+"tag": "Santa visit",
+"venue": "Wekiva Island",
+"street": "1014 Miami Springs Dr",
+"loc": "Longwood",
+"zip": "32779",
+"d": [
+[
+"2026-11-29",
+"",
+"",
+"2026-12-21"
+]
+],
+"when": "Sunday, November 29, 2026 to Monday, December 21, 2026 (Opening night is Sunday, November 29 with a tree lighting from 6:30 to 9 pm. Santa&rsquo;s Workshop is open Fridays 7 to 9 pm, Saturdays 1 to 8 pm and Sundays 1 to 7 pm through December 20. Donuts with Santa is December 6 and 20 from 9 to 11 am ($15). The Grinch, Cindy Lou Who and the Whoville Elves visit December 13 from 1 to 5 pm, with The Grinch outdoor movie from 7 to 9 pm.)",
+"cost": "$5 admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wekiva Island in Longwood, FL, just north of Orlando, hosts Winter Wonderland from Sunday, Nov 29, 2026, through Dec 21, with select hours on Christmas Eve and Christmas Day. Opening night on Nov 29 lists a Holiday Market from 1 to 5 p.m., Holiday Stilt Walkers from 6 to 8 p.m., a Christmas Tree Lighting Ceremony from 6:30 to 9 p.m. and Santa&rsquo;s Workshop from 7:30 to 9 p.m.",
+"General admission is $5 and covers the Christmas Tree Forest, nightly snow flurries and general grounds access. Ticketed extras include Ornament Decorating with Santa&rsquo;s Elves ($15), Make Reindeer Feed with Mrs. Claus ($15), Stories with Mrs. Claus ($10) and Donuts with Santa ($15). On-site parking is available."
+],
+"tip": "Buy tickets for the extra activities through the Wekiva Island event calendar before you go.",
+"host": [
+"Wekiva Island",
+"https://wekivaisland.com/winter-wonderland-wekiva-island/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Wonderland at Wekiva Island in Longwood",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1014 Miami Springs Dr, Longwood, FL 32779",
+"from": "/christmas-events/longwood-fl"
 }
 ],
 "/florida-events/orlando/best-christmas-activities": [
@@ -2427,6 +2465,82 @@
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "300 East New England Avenue, Winter Park, FL 32789",
 "from": "/christmas-events/winter-park-fl"
+},
+{
+"slug": "christmas-at-gaylord-palms-kissimmee-fl",
+"raw_name": "Christmas at Gaylord Palms",
+"town": "Kissimmee",
+"tag": "Story time with Mrs. Claus",
+"venue": "Gaylord Palms Resort",
+"street": "6000 W Osceola Pkwy",
+"loc": "Kissimmee",
+"zip": "34746",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027 (daily run; activity hours vary)",
+"cost": "Ticketed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Gaylord Palms turns its indoor atrium and Alpine Village into a holiday playground for the entire season. Kids can have their photo taken with Santa, decorate a gingerbread house at the decorating corner, throw real snowballs at targets, and slide down a snow hill. Mrs. Claus hosts a session of stories, sing-alongs and fresh cookies.",
+"The resort also builds a walk-through attraction of ice sculptures and runs a live holiday show, listed separately in this guide. Each activity is ticketed on its own, and the resort sells bundled passes that combine several of them, so families can pick the pieces that suit their kids. The Coca-Cola Christmas Caravan, with a polar bear meet and giveaways, visits for four days only, Nov 23 to 26. Day visitors and overnight guests are both welcome."
+],
+"tip": "Compare the bundle passes against single tickets before buying, and check each activity page for session times.",
+"host": [
+"Gaylord Palms Resort",
+"https://www.christmasatgaylordpalms.com/"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Christmas at Gaylord Palms in Kissimmee",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6000 W Osceola Pkwy, Kissimmee, FL 34746",
+"from": "/christmas-events/kissimmee-fl"
+},
+{
+"slug": "pomp-snow-and-cirqueumstance-kissimmee-fl",
+"raw_name": "POMP, SNOW & CIRQUEumstance",
+"town": "Kissimmee",
+"tag": "Holiday show",
+"venue": "Gaylord Palms Resort",
+"street": "6000 W Osceola Pkwy",
+"loc": "Kissimmee",
+"zip": "34746",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027 (showtimes vary; check ticket page)",
+"cost": "Ticketed",
+"free": false,
+"ages": "All ages; children 3 and under free with a ticket",
+"body": [
+"This stage show runs through the whole Christmas season at the resort. It follows three friends named Pomp, Snow and Cirqueumstance, who bring music, wonder and acrobatics to a holiday celebration. The performance lasts about 35 minutes, which suits younger attention spans, and it combines live performers with animation.",
+"The cast includes 24 performers, and the host describes new acrobatic acts, illusions, original songs and a large costume wardrobe. The show is based on a storybook and TV special, so some children may recognize the characters. Little ones under four do not pay for admission when an adult buys a ticket, though they still need a ticket of their own. Tickets can also be added to a bundle pass or an overnight package, sold separately from the resort stay."
+],
+"tip": "Reserve a ticket for toddlers too, even though theirs is free. Showtimes are chosen when you buy.",
+"host": [
+"Gaylord Palms Resort",
+"https://www.christmasatgaylordpalms.com/cirque"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "POMP, SNOW &amp; CIRQUEumstance in Kissimmee",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6000 W Osceola Pkwy, Kissimmee, FL 34746",
+"from": "/christmas-events/kissimmee-fl"
 }
 ],
 "/florida-events/lake-county/best-christmas-activities": [
@@ -3396,6 +3510,18 @@
 "14:00",
 "",
 ""
+],
+[
+"2026-12-23",
+"17:00",
+"",
+""
+],
+[
+"2026-12-23",
+"20:00",
+"",
+""
 ]
 ],
 "when": "Wednesday, December 23, 2026, 2 pm; Wednesday, December 23, 2026, 5 pm; Wednesday, December 23, 2026, 8 pm, 2 pm; Wednesday, December 23, 2026, 2 pm; Wednesday, December 23, 2026, 5 pm; Wednesday, December 23, 2026, 8 pm, 5 pm; Wednesday, December 23, 2026, 2 pm; Wednesday, December 23, 2026, 5 pm; Wednesday, December 23, 2026, 8 pm, 8 pm",
@@ -3493,6 +3619,98 @@
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "10393 Seidel Road, Winter Garden, FL 34787",
 "from": "/christmas-events/winter-garden-fl"
+},
+{
+"slug": "the-magic-of-christmas-at-the-orange-blossom-opry-weirsdale-fl",
+"raw_name": "The Magic of Christmas at the Orange Blossom Opry",
+"town": "Weirsdale",
+"tag": "Holiday show",
+"venue": "Orange Blossom Opry",
+"street": "16439 SE 138th Terrace",
+"loc": "Weirsdale",
+"zip": "32195",
+"d": [
+[
+"2026-12-04",
+"19:00",
+"",
+""
+],
+[
+"2026-12-10",
+"19:00",
+"",
+""
+],
+[
+"2026-12-11",
+"19:00",
+"",
+""
+],
+[
+"2026-12-13",
+"14:30",
+"",
+""
+],
+[
+"2026-12-13",
+"19:00",
+"",
+""
+],
+[
+"2026-12-17",
+"19:00",
+"",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"",
+""
+],
+[
+"2026-12-19",
+"14:30",
+"",
+""
+],
+[
+"2026-12-19",
+"19:00",
+"",
+""
+],
+[
+"2026-12-20",
+"14:30",
+"",
+""
+]
+],
+"when": "Friday, December 4, 2026, 7 pm; Thursday, December 10, 2026, 7 pm; Friday, December 11, 2026, 7 pm; Sunday, December 13, 2026, 2:30 pm; Sunday, December 13, 2026, 7 pm; Thursday, December 17, 2026, 7 pm; Thursday, December 10, 2026, 7 pm; Friday, December 11, 2026, 7 pm; Sunday, December 13, 2026, 2:30 pm; Sunday, December 13, 2026, 7 pm; Thursday, December 17, 2026, 7 pm",
+"cost": "$28 to $43",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tickets for The Magic of Christmas at the Orange Blossom Opry run $28 to $43 depending on seating. The show is Friday, Dec. 4, 2026 at 7 p.m. at 16439 SE 138th Terrace in Weirsdale, and stars Bobby Randall and the OBO Band.",
+"The Ocala/Marion County tourism listing describes a blend of classic and contemporary Christmas music with some comedy, plus special guests. It is a ticketed evening show rather than a drop-in festival. The listing calls it a brand-new holiday show. The listing does not give age guidance, so check with the Opry if you plan to bring children."
+],
+"tip": "Seven evening shows start at 7 pm, but matinees at 2:30 pm on Dec 13, 19 and 20 suit younger children better.",
+"host": [
+"Orange Blossom Opry",
+"https://www.ocalamarion.com/events/the-magic-of-christmas/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Magic of Christmas at the Orange Blossom Opry in Weirsdale",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "16439 SE 138th Terrace, Weirsdale, FL 32195",
+"from": "/christmas-events/the-villages-fl"
 }
 ],
 "/florida-events/space-coast/best-christmas-activities": [
@@ -4851,6 +5069,44 @@
 "signup": "Tickets and details on the host&rsquo;s page",
 "geo": "Rockledge, FL ",
 "from": "/christmas-events/rockledge-fl"
+},
+{
+"slug": "christmas-at-the-farm-at-harris-establishment-farms-palm-bay-fl",
+"raw_name": "Christmas at the Farm at Harris Establishment Farms",
+"town": "Palm Bay",
+"tag": "Christmas event",
+"venue": "Harris Establishment Farms",
+"street": "1950 Vars St NW",
+"loc": "Palm Bay",
+"zip": "32907",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"16:00",
+"2026-12-21"
+]
+],
+"when": "Friday, November 27, 2026 to Monday, December 21, 2026, 10 am to 4 pm (Open Friday through Sunday, 10 am to 4 pm, from November 27 through December 21, 2026. The Christmas market is December 12 and 13.)",
+"cost": "$10 per person plus tax",
+"free": false,
+"ages": "Family friendly",
+"body": [
+"Harris Establishment Farms turns into a Christmas festival from November 27 through December 21, 2026, open Friday through Sunday from 10 am to 4 pm. Entry is $10 per person plus tax, children 2 and under are free, and wagon rides come with entry.",
+"Kids can visit the farm animals, play in the Florida snowball pit, decorate an ornament and use the playground. A Christmas market with vendors joins the farm on December 12 and 13, and gem mining costs extra."
+],
+"tip": "Bring quarters for the animal feeders, wear closed toe shoes and note that last entry is one hour before closing.",
+"host": [
+"Harris Establishment Farms",
+"https://www.harrisestablishmentfarms.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas at the Farm at Harris Establishment Farms in Palm Bay",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1950 Vars St NW, Palm Bay, FL 32907",
+"from": "/christmas-events/palm-bay-fl"
 }
 ],
 "/florida-events/port-orange/best-christmas-activities": [

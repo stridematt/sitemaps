@@ -18,18 +18,18 @@ Orange), so it runs in passes, each with its own branch, PR and SQL file:
 ## Pass 1: Orlando and Central Florida (Dec 9 2026)
 
 41 town pages, 205 live event pages on them, of which 138 are still to come by their own dates. 20 of those were already
-cards on the Orlando and Port Orange guides; the other 114 became cards (`tools/regions/ev_import_state.py`), and every host
-page was rechecked on Dec 9 (`tools/regions/fl/recheck.json`): 14 dropped (sold out, gone, a different date, and the Sanford
-Parade of Lights, which the city canceled because of flooding at Lake Monroe), 7 carried with their event page's check
+cards on the Orlando and Port Orange guides; the other 118 became cards (`tools/regions/ev_import_state.py`, with `evparse.py` for the long runs such as Christmas at Gaylord Palms), and every host
+page was rechecked on Dec 9 (`tools/regions/fl/recheck.json`): 15 dropped (sold out, gone, a different date, and the Sanford
+Parade of Lights, which the city canceled because of flooding at Lake Monroe), 8 carried with their event page's check
 date (the host could not be read), 12 changed to "No price listed by the host". Two pages had no host link or text and are
 left out (`events_left.json`).
 
 | Guide | Address | Town pages it takes in | Cards |
 |---|---|---|---|
-| Sanford and Seminole County (key `seminole-county`) | `/florida-events/sanford/best-christmas-activities` | Sanford, Oviedo, Lake Mary, Longwood, Casselberry, Winter Springs, Altamonte Springs, DeBary, Deltona, Orange City, DeLand | 29 |
+| Sanford and Seminole County (key `seminole-county`) | `/florida-events/sanford/best-christmas-activities` | Sanford, Oviedo, Lake Mary, Longwood, Casselberry, Winter Springs, Altamonte Springs, DeBary, Deltona, Orange City, DeLand | 30 |
 | Clermont and Lake County | `/florida-events/lake-county/best-christmas-activities` | Clermont, Groveland, Mount Dora, Leesburg, Eustis, Tavares, The Villages, Lady Lake, Fruitland Park, Winter Garden | 24 |
-| Melbourne and the Space Coast | `/florida-events/space-coast/best-christmas-activities` | Melbourne, Palm Bay, Cocoa, Rockledge | 21 |
-| Orlando (city guide, existing) | `/florida-events/orlando/best-christmas-activities` | Winter Park, Maitland, Apopka, Ocoee, Kissimmee, St. Cloud, Celebration, Davenport | +16 cards (87) |
+| Melbourne and the Space Coast | `/florida-events/space-coast/best-christmas-activities` | Melbourne, Palm Bay, Cocoa, Rockledge | 22 |
+| Orlando (city guide, existing) | `/florida-events/orlando/best-christmas-activities` | Winter Park, Maitland, Apopka, Ocoee, Kissimmee, St. Cloud, Celebration, Davenport | +18 cards (89, 1.37 MB) |
 | Port Orange (city guide, existing) | `/florida-events/port-orange/best-christmas-activities` | Daytona Beach, Ormond Beach, New Smyrna Beach, Edgewater | +10 cards (36) |
 
 Why this split:
@@ -45,6 +45,10 @@ Why this split:
 - Ocala (Marion County) waits for the state guide or the Gainesville guide in a later pass.
 - The Sanford guide's key is `seminole-county` (base `/christmas-events/seminole-county-fl`, a placeholder): `/christmas-events/sanford-fl`
   is a real town page this guide takes in, so it cannot be the guide's base. The address keeps the searched name, Sanford.
+- The SQL runs the merge first (town pages `gone`), then the region guide rows, so no guide shares a place with a live
+  town page (`pg_one_live_city`).
+- The new long-run reader (`evparse.py`) was used only for events the first import missed: it reads single-day rows without
+  their start times, so the events already imported keep their first rows.
 - The Orlando guide's card for the Sanford Parade of Lights is taken off (`tools/regions/fl/drop_card.py`): the city canceled it.
 
 ## Head terms (Search Console, 28 days to Dec 9 2026)
