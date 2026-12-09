@@ -127,7 +127,7 @@ cars = f'''<section class="rtt-mp-sec amx amx-cars" id="cars" aria-labelledby="h
 <p>Every car gets the same story, carols, Santa visit and ornament. What changes is the car itself and what the chefs bring at the North Pole. Seats inside each car are not assigned: each car has its own boarding tent, boarding starts about 15 minutes before the train leaves, and the front of your tent&rsquo;s line gets the first pick. Nobody can move between cars, and seats are not held for late arrivals.</p>
 <dl class="amx-roster"><div><dt><b>Frisco, No. 1062</b><span>Coach, built 1910</span></dt><dd>The oldest car on the train, decorated for an old-fashioned Christmas. It is not climate controlled, and its side-by-side pairs of seats all face one way.</dd></div><div><dt><b>Long Island, No. 2972</b><span>Coach</span></dt><dd>The crew calls it the party car: seats face each other in groups of four to six, with room between them for small children to dance with the elves. It has the train&rsquo;s only wheelchair space, boarded with a hydraulic lift.</dd></div><div><dt><b>Chicago &amp; North Western gallery coach, No. 59</b><span>Coach and Entertainment Coach</span></dt><dd>Split in two. The A end is the Entertainment Coach, where the storyteller and singers perform live; the B end is plain coach. Seats can face each other in fours.</dd></div><div><dt><b>Silver Maple, No. 4741, and Santa Fe, No. 2823</b><span>First Class</span></dt><dd>Hot chocolate in a souvenir mug, a choice of Mrs. Claus&rsquo;s bakery treats and a glow stick for each child. Seats can face each other in fours.</dd></div><div><dt><b>Silver Cuisine, CB&amp;Q dining car No. 198</b><span>Premium table car</span></dt><dd>New in 2026: booths sold by the table for two to four, with table-top activities for ages 5 and up and drinks in a souvenir tumbler. No babies or children on laps in this car.</dd></div></dl>
 <h3 class="amx-h3" id="fares">What each ride costs</h3>
-<div class="amx-tbl" tabindex="0" role="region" aria-label="Heart of Dixie train fares, 2026"><table><caption class="rtt-sr">Heart of Dixie Railroad Museum fares, 2026 season</caption><thead><tr><th scope="col">Ride and car</th><th scope="col">Fare</th><th scope="col">What comes with it</th></tr></thead><tbody>
+<div class="amx-tbl hod-fares" tabindex="0" role="region" aria-label="Heart of Dixie train fares, 2026"><table><caption class="rtt-sr">Heart of Dixie Railroad Museum fares, 2026 season</caption><thead><tr><th scope="col">Ride and car</th><th scope="col">Fare</th><th scope="col">What comes with it</th></tr></thead><tbody>
 <tr><th scope="row">North Pole Express, Coach (Frisco, Long Island, C&amp;NW-B)</th><td>$30 each, ages 2 and up</td><td>Chocolate milk and a chocolate chip cookie</td></tr>
 <tr><th scope="row">North Pole Express, Entertainment Coach (C&amp;NW-A)</th><td>$40 each, ages 2 and up</td><td>The live show in your car, chocolate milk and a cookie</td></tr>
 <tr><th scope="row">North Pole Express, First Class (Silver Maple, Santa Fe)</th><td>$50 each, ages 2 and up</td><td>Hot chocolate in a souvenir mug, a bakery treat, a glow stick per child</td></tr>
@@ -297,12 +297,19 @@ bp.update({"headline": "Heart of Dixie Railroad Museum Tickets and Schedule: Cal
 fq = byid[URL + "#faq"]
 fq["mainEntity"] = [{"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in FAQ]
 
+# page-only styles (QA Dec 9): the fare table's words wrap (the shared table keeps prices on one line, which pushed
+# this table past the column at 768 and 1024px), and the breadcrumb's current page gets the mute ink (axe, 3.9 to 1)
+HOD_CSS = ('<style id="amx-css-hod">.rtt-post.rtt-post .amx-tbl.hod-fares table{min-width:520px}'
+           '.rtt-post.rtt-post .amx-tbl.hod-fares td{white-space:normal!important}'
+           '.rtt-post.rtt-post .amx-tbl.hod-fares td:nth-child(3){font:400 14.5px/1.45 "Nunito",sans-serif!important;color:#5f554f}'
+           '.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}</style>')
+
 # ---------- assemble ----------
 main = ('<div class="rtt-post rtt-mu-page rtt-mp amx-page">' + toc + xmas + "\n" + story + only + museum + "\n" + cars + "\n" + trips + "\n" + year + kids + "\n" + before + "\n" + nearby + share + "</div>\n")
 tail = ('<!-- flip book sits outside the article styles -->\n' + fraunces + "\n\n"
         '<div class="rtt-post rtt-mu-page rtt-mp amx-page amx-tail">' + route_more + claim + sources + faq_html + back
         + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script></div>"
-        + fonts + amx_css + "\n" + js + "\n\n" + rep_css + "\n" + xl)
+        + fonts + amx_css + "\n" + js + "\n\n" + rep_css + "\n" + HOD_CSS + "\n" + xl)
 out = top + main + tail
 words = len([w for w in re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b[\s\S]*?</\1>", " ", out)).split() if re.search(r"\w", w)])
 out = out.replace("{MIN}", str(max(3, round(words / 230))))
