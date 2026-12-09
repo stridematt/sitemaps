@@ -1,0 +1,71 @@
+# California: guides, towns and status
+
+Built under [state-autopilot.md](state-autopilot.md). California is too big for one PR (243 live town pages, about 1,450
+live event pages), so it runs in three passes, each with its own PR and SQL file:
+
+1. **Southern California** (this file's first table, Dec 9 2026): Los Angeles, Orange, Riverside, San Bernardino, San
+   Diego, Ventura and Santa Barbara counties.
+2. **The Bay Area and the coast**: San Francisco, San Jose and Santa Rosa city guides; East Bay, Peninsula, Marin,
+   Napa and Solano, Monterey Bay, San Luis Obispo.
+3. **The Central Valley and the north**, then the state guide (`/california-events/best-christmas-activities`), which
+   takes every town no region takes (the Coachella Valley, the Antelope Valley, Santa Clarita and the far north) and
+   `/christmas-events/california`. Until then the region guides link to `/christmas-events/california` as the state page.
+
+## Pass 1: Southern California (Dec 9 2026)
+
+108 town pages. Every upcoming event on them is a card (`tools/regions/ev_import_state.py`, then a browser recheck of
+every host page on Dec 9: 16 dropped, 44 carried with their event page's check date,
+27 changed to "No price listed by the host"; `tools/regions/ca/recheck.json`).
+
+| Guide | Address | Town pages it takes in | Cards |
+|---|---|---|---|
+| Orange County | `/california-events/orange-county/best-christmas-activities` | Irvine, Newport Beach, Costa Mesa, Anaheim, Santa Ana, Orange, Huntington Beach, Dana Point, Stanton, San Juan Capistrano, Mission Viejo, Fullerton, Westminster, Tustin, Seal Beach, Lake Forest, Laguna Beach, La Habra, Buena Park, San Clemente, Laguna Hills, Fountain Valley, Cypress, Brea, Ladera Ranch, Aliso Viejo, Rancho Santa Margarita, Laguna Niguel | 61 |
+| Long Beach and the South Bay | `/california-events/long-beach/best-christmas-activities` | Long Beach, Hermosa Beach, Lomita, Lakewood, Rancho Palos Verdes, Pico Rivera, Paramount, Norwalk, La Mirada, Gardena, Carson | 21 |
+| Pasadena and the San Gabriel Valley | `/california-events/san-gabriel-valley/best-christmas-activities` | Pasadena, Glendale, Claremont, Pomona, Monterey Park, La Verne, La Puente, Covina, Arcadia, Rosemead, San Gabriel, South Pasadena, West Covina, Baldwin Park | 14 |
+| Rancho Cucamonga and the Inland Empire | `/california-events/inland-empire/best-christmas-activities` | Rancho Cucamonga, Ontario, San Bernardino, Big Bear Lake, Fontana, Chino Hills, Rialto, Montclair, Colton, Chino, Upland, Redlands, Yucaipa, Hesperia, Victorville | 30 |
+| North County San Diego | `/california-events/north-county-san-diego/best-christmas-activities` | Oceanside, Carlsbad, Escondido, Poway, Vista, Solana Beach, Julian, Del Mar, San Marcos, Fallbrook, Encinitas, Ramona | 42 |
+| Chula Vista and East County | `/california-events/chula-vista/best-christmas-activities` | Chula Vista, Coronado, El Cajon, Santee, Lakeside, La Mesa, National City, Spring Valley, Lemon Grove, Imperial Beach | 29 |
+| Ventura County and Santa Barbara | `/california-events/ventura-county/best-christmas-activities` | Oxnard, Thousand Oaks, Simi Valley, Moorpark, Camarillo, Santa Barbara, Santa Maria | 28 |
+| Los Angeles (city guide, existing) | `/california-events/los-angeles/best-christmas-activities` | Beverly Hills | +2 cards (87) |
+| Riverside (city guide, existing) | `/california-events/riverside/best-christmas-activities` | Norco, Perris, Jurupa Valley, Moreno Valley, Corona, Temecula, Lake Elsinore, Hemet, Murrieta, Beaumont | +11 cards (40) |
+
+Why this split:
+- Los Angeles and San Diego are already 1.29 MB (85 and 83 cards); Google reads the first 2 MB, so their suburbs get
+  region guides. Los Angeles takes only Beverly Hills (2 cards, 1.31 MB).
+- Riverside (0.67 MB) takes the towns around it and southwest Riverside County (Temecula, Lake Elsinore, Hemet), which
+  had 7 upcoming events between them, too few for a guide.
+- Pasadena and the San Gabriel Valley has 14 cards, one under the 15-event rule; it stays a guide because the valley is
+  searched by name (Pasadena, Glendale, Claremont) and folding it into Los Angeles would push that guide past 1.4 MB.
+- Palm Springs and Indio (6 upcoming events), Lancaster, Palmdale and Santa Clarita (9), and the San Luis Obispo towns
+  wait for the state guide or pass 2.
+
+## Head terms (Search Console, 28 days to Dec 9 2026)
+
+| Page | Title names | Guide leads with | Weekend page leads with |
+|---|---|---|---|
+| Orange County | Orange County | Newport Beach Boat Parade | Huntington Harbour Boat Parade |
+| Long Beach and the South Bay | Long Beach | Queen Mary Gingerbread Workshop | Hermosa Beach Santa Stroll |
+| Pasadena and the San Gabriel Valley | Pasadena | Claremont Luminaria Nights | Pomona Holiday Parade |
+| Rancho Cucamonga and the Inland Empire | Inland Empire | Greenspot Farms Christmas Hayride | Snow Much Fun Day |
+| North County San Diego | Oceanside | Del Mar Coastal Christmas Lights | Oceanside Harbor Parade of Lights |
+| Chula Vista and East County | Chula Vista | EastLake Light Show and Snowfall | Santee Lakes Water Lantern Festival |
+| Ventura County and Santa Barbara | Ventura County | Oxnard Parade of Lights | Santa Barbara Parade of Lights |
+
+Names our event pages already win stay out of the guides' descriptions (`guideSkip`): Irvine Park Railroad, the
+Ontario Reindeer Run, Poway's Christmas in the Park, Santa at The Collection in Oxnard, Gaylord Pacific in Chula Vista.
+
+## Status
+
+| Step | Status |
+|---|---|
+| Split, import, recheck | done Dec 9 |
+| Guides, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages) |
+| PR #964, SQL, publish, live check | done Dec 9; fix #966 (Long Beach and Chula Vista guide rows) |
+| 25 long-running events restored (date ranges misread) | done Dec 9, guides republished |
+| Phone check | no overflow, no small text; layout shift 0.07 to 0.134 per load, all from the ad bar landing above the header (site-wide: Los Angeles and Boston 0.056) |
+
+## Files
+
+`tools/regions/ca/`: `split.json` (the map, also in `guardMerge`), `events_import.json` and `recheck.json` (cards),
+`ev_ca_all.py`, `reg_ca_base.py`, `reg_<oc|lb|sgv|ie|ncsd|cv|vc>.py`, `mk_wk.py`, `flagship_cards.py` (Los Angeles
+and Riverside cards), `gate.json`, `ca-pass1.sql` (the one SQL file: region rows and the merge), `pages/`.

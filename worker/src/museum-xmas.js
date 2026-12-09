@@ -741,11 +741,11 @@ export const MUSEUM_XMAS = {
     hook: "When the Louisville & Nashville chose its route south in the 1850s, Bardstown's voters narrowly turned down the bonds to pay for it, and the main line went through Elizabethtown instead. The town soon changed its mind and built its own branch to the L&N, finished in March 1860, with a depot of dry-laid stone that the Kentucky Heritage Council lists as the only known dry-stone railroad station in the state. Freight kept the branch alive through the L&N and CSX years until R. J. Corman bought it in 1987 and, the next year, started serving meals on it. Today your family boards at that same stone depot for a meal cooked aboard 1940s dining cars, rolling past Jim Beam and over the Jackson Hollow Trestle in Bernheim Forest.",
     why: "Dec 9 2026, Search Console 90 days (28 days: 8 clicks, 1,248 impressions, position 14.7, 0.64% CTR). Museum page queries with 20+ impressions: 'bardstown dinner train schedule and prices' (152, position 8.2, 1.3% vs 3%, under), 'my old kentucky dinner train prices' (138, 5.7, 0% vs 7%, under), 'old kentucky dinner train' (130, 33.0), 'bardstown dinner train' (129, 34.5), 'train ride louisville' (90, 42.9), 'train ride kentucky' (43, 41.7), 'bardstown train ride schedule and prices' (28, 7.8, 0% vs 3%, under), 'train tours kentucky' (27, 57.9), 'ky dinner train promo code' (22, 9.3, 0% vs 3%, under; the FAQ answers it), 'bardstown christmas train' (21, 10.0, 0%; the ride page ranks 5.2 for it). Under 20: 'kydinnertrain' (19, 7.8), 'my old kentucky dinner train' (15, 17.6), 'bardstown ky christmas train' (15, 10.2). The North Pole Express page (28 days: 13 clicks, 773 impressions) owns 'polar express bardstown' (41, 7.1) and 'bardstown polar express' (33, 8.6). Recheck the two prices and schedule searches 28 days after this ships." },
   "/museums/napa-valley-wine-train-california": {
-    rides: ["ca-napa"],
-    names: { "ca-napa": "the Santa Train" },
+    rides: [],
     // Dec 9 2026 (to the Colebrookdale standard, a full conversion of the old layout). The Wine Train books on its own
-    // site and on Viator, not on FareHarbor: the guide's trips book through Rally's Viator partner links and the Santa
-    // Train through the ride page, so this page has no Book instantly button. Search Console, 90 days: this page shows
+    // site and on Viator, not on FareHarbor. Matt (Dec 9): "only the napa page, i only want to feature the viator option
+    // where we earn money", and the Santa Train comes off the page entirely. So `rides` is empty: trMuseumNoRide gives the
+    // page its hook, H1, title and description and nothing Christmas; the four Viator trips are the only booking. Search Console, 90 days: this page shows
     // only for the railroad's own name and its price searches, all far down the results: 'wine train' 71 impressions at
     // 80.4, 'napa valley wine train' 44 at 56.4, 'napa valley train' 43 at 70.7, 'napa valley wine train tickets' 35 at
     // 59.6, 'napa valley wine train cost' 33 at 56.9, 'wine train napa' 33 at 65.2, 'napa valley wine train prices' 32 at
@@ -754,11 +754,11 @@ export const MUSEUM_XMAS = {
     // cost and prices are 100 of the page's 516 impressions) and Schedule, and the page now has the fares, times and
     // cars those searches want. The ride page owns every Christmas and Santa search ('napa christmas train' 93 at 8.4,
     // 'santa train napa' 38 at 6.7, 'napa santa train' 33 at 6.2, 'napa santa train 2026' 20 at 3.4, 'santa train jolly
-    // journeys' 19 at 4.7, 'napa valley christmas train' 19 at 8.2), so the title and description name no Christmas train.
+    // journeys' 19 at 4.7, 'napa valley christmas train' 19 at 8.2), so nothing on this page is about Christmas.
     titles: ["Napa Valley Wine Train Tickets {year}: Prices and Schedule", "Napa Valley Wine Train Tickets {year}: Prices"],
-    h1: "Napa Valley Wine Train Tickets, Prices and Schedule: Lunch, Dinner, Vista Dome and Christmas Trains ({year})",
-    desc: "Napa Valley Wine Train tickets for {year}: what each lunch, dinner, Vista Dome and Christmas journey costs, when it leaves Napa, its cars and its history.",
-    lead: "Christmas on the Napa Valley Wine Train: the Santa Train's evening and afternoon journeys from the McKinstry Street station in Napa, with Santa, cocoa and cookies or a family dinner.",
+    h1: "Napa Valley Wine Train Tickets, Prices and Schedule: Lunch, Dinner and Vista Dome Trains ({year})",
+    desc: "Napa Valley Wine Train tickets for {year}: what each lunch, dinner and Vista Dome journey costs, when it leaves Napa, its cars and its history.",
+    lead: "The Napa Valley Wine Train: lunch, dinner and Vista Dome journeys from the McKinstry Street station in Napa to St. Helena and back, with every meal cooked on board.",
     // facts: winetrain.com Preserving Napa's Rail Line (Samuel Brannan, California's first millionaire, bought 2,000 acres
     // in north Napa in 1861 and named it Calistoga; finished the line in 1864 to carry patrons from the San Francisco Bay
     // ferry boats in Vallejo to his Calistoga resort; Southern Pacific bought it in 1885; passenger service ended in the

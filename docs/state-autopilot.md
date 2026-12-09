@@ -312,6 +312,19 @@ sections above.
 Open after Massachusetts (Dec 9): the Boston guide measured CLS 0.10 on the phone check (one 0.06 shift about 3,700px
 down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small follow-ups.
 
+### California pass 1 (Dec 9 2026)
+
+- **Put the merge SQL before the region SQL in the state's one file.** A region guide that reuses a town's place
+  (Long Beach, Chula Vista: the town page `/christmas-events/long-beach-ca` and the guide share `US-CA/long-beach`) is
+  skipped by `INSERT OR IGNORE` while the town page is still live, because `pg_one_live_city` allows one live city page
+  per place. The guide then has no `pages` row and its weekend page answers 404. Merge first (town gone), then insert the
+  guide row. Check after the SQL: `SELECT slug FROM pages WHERE path LIKE '/<state>-events/%' AND status='live'` should
+  list every guide.
+- **`createGuide({draft: true})` did not keep drafts.** The posts came out published, and PUTs back to draft were
+  reverted to published within a minute or two. Create guide posts after the merge and SQL, published.
+- **A stale `window.RRP`** from an earlier load in the same tab keeps the old functions. Load the helper fresh
+  (`delete window.RRP`) at the commit you are publishing from.
+
 ## 10. Learnings (Washington, Dec 9 2026)
 
 | What happened | Rule now |
