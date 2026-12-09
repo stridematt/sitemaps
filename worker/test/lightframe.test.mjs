@@ -303,8 +303,8 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     const G = P.replace(/Hoosier Valley Railroad Museum: Train Rides/, "Grand Canyon Railway: Train Rides").replace(/train-museums-indiana/g, "train-museums-arizona").replace(/#city-north-judson">North Judson/, "#city-williams\">Williams").replace(/Hoosier Valley Railroad Museum<\/li>/, "Grand Canyon Railway</li>").replace("North Judson, Indiana &middot;", "Williams, Arizona &middot;");
     const gh = TR.trMuseumHero(G, gp, T);
     assert.ok(gh && gh.includes('class="rtt-mh rtt-mh--band"'), "band header on a new museum page");
-    assert.ok(gh.includes('<img src="/rtt/img/museum/gcr-1-1600.webp"') && gh.includes('Photo courtesy of the <a href="https://www.thetrain.com/"'), "the railroad's photo, credited");
-    assert.ok(gh.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/gcr-1-og.jpg"'), "share picture");
+    assert.ok(gh.includes('<img src="/rtt/img/museum/gcr-2-1600.webp"') && gh.includes('Photo courtesy of the <a href="https://www.thetrain.com/"'), "the railroad's photo, credited");
+    assert.ok(gh.includes('<meta property="og:image" content="https://www.rallytakesthetrain.com/rtt/img/museum/gcr-2-og.jpg"'), "share picture");
     assert.equal((gh.match(/<header class="rtt-mh[\s\S]*?<\/header>/)[0].match(/<img /g) || []).length, 1, "one wide photo");
     const seen = new Set();
     for (const [mp, H] of Object.entries(TR.MUSEUM_HERO)) {
