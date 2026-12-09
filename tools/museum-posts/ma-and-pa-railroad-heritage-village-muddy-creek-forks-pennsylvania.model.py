@@ -116,6 +116,9 @@ rep(f'<li><a href="https://www.facebook.com/MaAndPaRailroad" target="_blank" rel
     f'<li><a href="https://catalog.archives.gov/id/71994105" target="_blank" rel="noopener">National Register of Historic Places nomination: Muddy Creek Bridge, Maryland and Pennsylvania Railroad (National Archives){SR}</a></li></ul>'
     '<p>Everything on this page comes from the society&rsquo;s own website, history sheet, FareHarbor listings and social pages, with the National Register nomination for the Ma &amp; Pa&rsquo;s Muddy Creek Bridge and Wikipedia for some railroad history. The page was reviewed and approved by the Ma &amp; Pa Railroad Preservation Society on October 22, 2026, and updated by us on December 9, 2026.</p>')
 
+# 5b. Breadcrumb contrast (axe on Dec 9, 3.9 to 1): the crumb sits outside .amx-page, so the rule does not name it
+rep('<style id="mp-css">', '<style id="mp-css">.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}')
+
 # 6. Structured data: dates to the publishing moment, FAQ answers as on the page, the history citations --------------
 m = re.search(r'(<script type="application/ld\+json">)([\s\S]*?)(</script>)', s)
 ld = json.loads(m.group(2))
