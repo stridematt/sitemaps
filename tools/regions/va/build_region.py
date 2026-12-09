@@ -346,7 +346,7 @@ meta = f'<p class="rtt-post__meta"><span>Updated <time datetime="2026-12-09T08:0
 post_open = b[p_post:p_meta].replace('id="rtt-post-christmas-events-roanoke-va"', f'id="rtt-post-{R["key"]}"')
 out = (b[:p_post] + post_open + meta + b[p_lede_end:p_how] + how + big() + b[p_big_end:p_days] + days() + ROA(b[p_vf:p_xf]) + xf() + gate(b[p_xf_end:p_free])
        + f'<h2 id="free-h" class=""rtt-fp__h rtt-fp__h--first rtt-fp__h--free" data-n="{len(FREE)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--free">Free</span> Christmas events for kids {t(IN)}</h2>\n<p class="rtt-fp__note">Free to attend, as the host lists it. {towns_line(FREE)}</p>\n\n'
-       + first_free + gate(b[p_ulo:p_ulo_style_end]) + '\n' + ''.join(free_cards[1:]) + ROA(b[p_book:p_paid])
+       + first_free + ('' if R.get('state') else gate(b[p_ulo:p_ulo_style_end])) + '\n' + ''.join(free_cards[1:]) + ROA(b[p_book:p_paid])
        + f'<h2 id="town-paid-events" class="rtt-fp__h rtt-fp__h--paid" data-n="{len(PAID)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--paid">Ticketed and paid</span> Christmas events for kids {t(IN)}</h2>\n<p class="rtt-fp__note">Admission, tickets or a fee apply. Where a host has not posted a price yet, the listing says so. {towns_line(PAID)}</p>\n\n'
        + ''.join(paid_cards) + b[p_fp:p_break] + brk() + b[b.index('<style', p_break) if False else p_xp - 0:p_xp] + xp() + b[p_xp_end:p_hist] + hist() + ROA(b[blk(b, b.index('<details class="rtt-faqbox"'), 'details'):p_faq_style])
        + b[p_faq_style:b.index('<h2 id="faq"')] + f'<h2 id="faq">{t(R["say"])}-area Christmas events for kids: <em>questions parents ask</em></h2><div class="rtt-post__faq">{faq_html(gen_faq())}</div>'
