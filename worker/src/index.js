@@ -11131,6 +11131,19 @@ function guardedLinks(html) {
   return out;
 }
 __name(guardedLinks, "guardedLinks");
+/* Dec 9 2026 (Matt, state autopilot pass 1, Orlando and Central Florida; docs/florida-regions.md): Central Florida's town
+   pages go to three region guides and the Orlando and Port Orange city guides, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/florida and the rest of the state stay until the later passes. Florida is added to the
+   breadcrumb states here (not on the GUIDE_STATE_RE line) so other states' passes merge without touching the same line. */
+guardMerge("fl", {
+  "/florida-events/sanford/best-christmas-activities": ["sanford", "oviedo", "lake-mary", "longwood", "casselberry", "winter-springs", "altamonte-springs", "debary", "deltona", "orange-city", "deland"],
+  "/florida-events/lake-county/best-christmas-activities": ["clermont", "groveland", "mount-dora", "leesburg", "eustis", "tavares", "the-villages", "lady-lake", "fruitland-park", "winter-garden"],
+  "/florida-events/space-coast/best-christmas-activities": ["melbourne", "palm-bay", "cocoa", "rockledge"],
+  "/florida-events/orlando/best-christmas-activities": ["winter-park", "maitland", "apopka", "ocoee", "kissimmee", "st-cloud", "celebration", "davenport"],
+  "/florida-events/port-orange/best-christmas-activities": ["daytona-beach", "ormond-beach", "new-smyrna-beach", "edgewater"]
+});
+Object.assign(VA_GUIDE_NAMES, {"/florida-events/sanford/best-christmas-activities": "Sanford and Seminole County", "/florida-events/lake-county/best-christmas-activities": "Clermont and Lake County", "/florida-events/space-coast/best-christmas-activities": "Melbourne and the Space Coast", "/florida-events/orlando/best-christmas-activities": "Orlando", "/florida-events/port-orange/best-christmas-activities": "Port Orange"});
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:florida|"));
 /* Dec 9 2026 (Matt, state autopilot; docs/massachusetts-regions.md): Massachusetts' 88 town pages and the old state page go
    to the Massachusetts guides, each redirect waiting until its guide is live (guardMerge). The inner suburbs go to the Boston
    city guide; Springfield, Worcester and the Berkshires to the state guide. */

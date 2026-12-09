@@ -1,0 +1,138 @@
+{
+ "st": "fl",
+ "state": "Florida",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Georgia",
+  "Alabama",
+  "Minnesota",
+  "New Hampshire",
+  "Virginia",
+  "Texas"
+ ],
+ "_neighbors": "Street and business names only: West Minnesota Avenue (DeLand light show), North New Hampshire Avenue (Tavares library), Virginia Street (Minneola parade route), Texas Roadhouse (Sanford breakfast).",
+ "guides": {
+  "sanford": {
+   "file": "pages/sanford-guide.html",
+   "path": "/florida-events/sanford/best-christmas-activities",
+   "head": "christmas events sanford",
+   "wk_head": "christmas events this weekend sanford",
+   "h1": "Christmas Events in Sanford and Seminole County for Kids, Families and Couples (2026)"
+  },
+  "lake-county": {
+   "file": "pages/lake-county-guide.html",
+   "path": "/florida-events/lake-county/best-christmas-activities",
+   "head": "christmas events lake county",
+   "wk_head": "christmas events this weekend lake county",
+   "h1": "Christmas Events in Clermont and Lake County for Kids, Families and Couples (2026)"
+  },
+  "space-coast": {
+   "file": "pages/space-coast-guide.html",
+   "path": "/florida-events/space-coast/best-christmas-activities",
+   "head": "christmas events space coast",
+   "wk_head": "christmas events this weekend space coast",
+   "h1": "Christmas Events in Melbourne and the Space Coast for Kids, Families and Couples (2026)"
+  }
+ },
+ "existing_heads": {
+  "christmas events orlando": "/florida-events/orlando/best-christmas-activities",
+  "orlando christmas events": "/florida-events/orlando/best-christmas-activities",
+  "christmas events port orange": "/florida-events/port-orange/best-christmas-activities"
+ },
+ "new_events": [],
+ "towns": [
+  "altamonte-springs",
+  "apopka",
+  "casselberry",
+  "celebration",
+  "clermont",
+  "cocoa",
+  "davenport",
+  "daytona-beach",
+  "debary",
+  "deland",
+  "deltona",
+  "edgewater",
+  "eustis",
+  "fruitland-park",
+  "groveland",
+  "kissimmee",
+  "lady-lake",
+  "lake-mary",
+  "leesburg",
+  "longwood",
+  "maitland",
+  "melbourne",
+  "mount-dora",
+  "new-smyrna-beach",
+  "ocoee",
+  "orange-city",
+  "ormond-beach",
+  "oviedo",
+  "palm-bay",
+  "rockledge",
+  "sanford",
+  "st-cloud",
+  "tavares",
+  "the-villages",
+  "winter-garden",
+  "winter-park",
+  "winter-springs"
+ ],
+ "merge": {
+  "/florida-events/sanford/best-christmas-activities": [
+   "sanford",
+   "oviedo",
+   "lake-mary",
+   "longwood",
+   "casselberry",
+   "winter-springs",
+   "altamonte-springs",
+   "debary",
+   "deltona",
+   "orange-city",
+   "deland"
+  ],
+  "/florida-events/lake-county/best-christmas-activities": [
+   "clermont",
+   "groveland",
+   "mount-dora",
+   "leesburg",
+   "eustis",
+   "tavares",
+   "the-villages",
+   "lady-lake",
+   "fruitland-park",
+   "winter-garden"
+  ],
+  "/florida-events/space-coast/best-christmas-activities": [
+   "melbourne",
+   "palm-bay",
+   "cocoa",
+   "rockledge"
+  ],
+  "/florida-events/orlando/best-christmas-activities": [
+   "winter-park",
+   "maitland",
+   "apopka",
+   "ocoee",
+   "kissimmee",
+   "st-cloud",
+   "celebration",
+   "davenport"
+  ],
+  "/florida-events/port-orange/best-christmas-activities": [
+   "daytona-beach",
+   "ormond-beach",
+   "new-smyrna-beach",
+   "edgewater"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/ma/pages",
+  "tools/regions/al/pages",
+  "tools/regions/va/pages"
+ ],
+ "allow_magic": [],
+ "recheck": "recheck.json"
+}

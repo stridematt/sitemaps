@@ -1,0 +1,43 @@
+{
+ "checked": "2026-12-09",
+ "method": "Dec 9 2026: every host page fetched from the workspace (curl, its own user-agent), then the ones it could not read, or that looked wrong, opened in Chrome. dropped: the host contradicts the event page; carried: the host could not be read (security check, site down, Instagram), so the card keeps its event page check date; no_free: the host page no longer says free.",
+ "dropped": {
+  "gingerbread-at-the-alfond-inn-winter-park-fl": "sold out on the host page (Eventbrite)",
+  "elf-university-at-cottom-farms-christmas-village-lady-lake-fl": "sold out on the host page (Eventbrite)",
+  "sensory-santa-visits-at-the-avenue-viera-melbourne-fl": "sold out on the host page (Eventbrite)",
+  "candlelight-shopping-cookie-crawl-in-downtown-melbourne-fl": "host page says sold out",
+  "mistletoe-march-deland-fl": "host now gives December 1 to January 4, not the event page dates",
+  "holiday-programs-at-deltona-regional-library-fl": "host link is a December 3 program; the December 15 and 16 dates are not on it",
+  "orange-city-holiday-lighting-contest-display-nights-fl": "the city holiday page no longer lists the display nights",
+  "sanford-holiday-parade-of-lights-fl": "canceled by the City of Sanford (flooding at Lake Monroe staging areas)",
+  "5th-annual-holly-jolly-holiday-market-sanford-fl": "host page gone (404) and not on the city holiday events list",
+  "high-tea-with-santa-and-mrs-claus-on-the-barbara-lee-sanford-fl": "host page gone (Eventbrite error)",
+  "polar-express-pop-up-holiday-food-and-toy-drive-sanford-fl": "host gives Saturday, December 19, not December 12; registration ended",
+  "snow-in-the-park-mount-dora-fl": "host page gone (404)",
+  "pancakes-with-the-grinch-at-verdi-ecoschool-melbourne-fl": "host page gone (Eventbrite error)",
+  "christmas-events-for-kids-at-city-church-space-coast-palm-bay-fl": "host page gone (404)"
+ },
+ "carried": [
+  "holiday-movie-night-how-the-grinch-stole-christmas-altamonte-springs-fl",
+  "holiday-movie-night-the-polar-express-altamonte-springs-fl",
+  "santas-sleigh-ride-through-lake-mary-fl",
+  "winter-wonderland-and-light-up-central-winds-winter-springs-fl",
+  "a-visit-with-santa-storytime-and-muppet-christmas-carol-at-marion-groveland-fl",
+  "presents-in-the-park-scavenger-hunt-in-new-smyrna-beach-fl",
+  "winter-wonderland-new-smyrna-beach-fl"
+ ],
+ "no_free": [
+  "deltona-holiday-parade-fl",
+  "holiday-movie-in-the-park-lake-mary-fl",
+  "orange-city-christmas-parade-lights-camera-christmas-fl",
+  "davenport-christmas-parade-and-winterfest-fl",
+  "moonlight-christmas-parade-and-santas-workshop-in-minneola-fl",
+  "51st-annual-cracker-christmas-parade-and-festival-in-umatilla-fl",
+  "santa-claus-is-coming-to-town-debary-fl",
+  "50th-annual-apopka-christmas-parade-fl",
+  "groveland-35th-annual-christmas-parade-fl",
+  "cocoa-beach-christmas-boat-parade-fl",
+  "titusville-christmas-parade-fl",
+  "southeast-volusia-holiday-boat-parade-new-smyrna-beach-fl"
+ ]
+}

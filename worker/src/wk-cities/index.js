@@ -102,6 +102,9 @@ import tucsonAz from "./tucson-az.js";
 import virginiaBeachVa from "./virginia-beach-va.js";
 import waukeganIl from "./waukegan-il.js";
 import westPalmBeachFl from "./west-palm-beach-fl.js";
+import seminoleCountyFl from "./seminole-county-fl.js";
+import lakeCountyFl from "./lake-county-fl.js";
+import spaceCoastFl from "./space-coast-fl.js";
 import wichitaKs from "./wichita-ks.js";
 import winstonSalemNc from "./winston-salem-nc.js";
 
@@ -207,6 +210,9 @@ export const WK_CITIES = [
   merrimackValleyMa,
   metrowestMa,
   southShoreMa,
+  seminoleCountyFl,
+  lakeCountyFl,
+  spaceCoastFl,
   southeasternMassachusettsMa,
   massachusettsMa,
 ];
