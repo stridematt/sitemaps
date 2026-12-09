@@ -90,6 +90,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Flagship city guides (112 live) | `worker/src/flagship-pages.js`, `index.js` (heal, `FOLDS`, `kidsWeather`, `externalize`), `explorer/`, `bookahead.js` | [city-flagship-playbook.md](city-flagship-playbook.md), [flagship-inventory.md](flagship-inventory.md) | `flagship`, `hubflagship`, `guidepage`, `uniqueness`, `explorer`, `ldcap`, `slimcopy` |
 | City pages (every city) | `index.js` (`MD_PAGES`, healers), `*-client.js` (languages) | [city-pages.md](city-pages.md) | `today`, `heal`, `sqsp` |
 | This-weekend pages (moved: 11 flagship cities, Dec 7) | `worker/src/wk-cities/`, `index.js` (`wkPlus`, `wkData`, `mdWeekendPage0`, `serveWeekend`, `fhSlots`, `wkStay22`) | [weekend-page-playbook.md](weekend-page-playbook.md), `docs/weekend-cities/` | `wkmove`, `wkcity`, `wk-city-*` |
+| Region guides and their weekend pages (Roanoke and the Blue Ridge first, Dec 8 2026) | `tools/regions/va/` (`ev_br.py`, `reg_br.py`, `build_region.py`, `mk_region_sql.py`, `mk_evjson.py`), `wk-cities/<key>-va.js` (`say`, `inName`, `placeWord`, `footer`), `region-footer.js`, `viator-fallback.js` | [region-guide-playbook.md](region-guide-playbook.md), [virginia-regions.md](virginia-regions.md) | `region-footer`, `wk-cities-in-md`, `wk-city-roanoke-blue-ridge-va`, `wkcity` |
 | Today pages (other cities) | `index.js` (`mdWeekendPage`, `MD_WK`) | [today-pages.md](today-pages.md) | `today`, `todayweekend` |
 | Events hub `/christmas-events-for-kids` | `index.js` (`healHub`), `hubnet.js`, `hubsearch.js`, `nearall.js`, `featured.js`, `hubads.js` | [site-search.md](site-search.md) | `hubguides`, `hubdata`, `hubsearch`, `hubnet`, `hubads`, `featured` |
 | Site search, 404 search | `sitesearch.js`, `notfound.js`, `rescue.js` | [site-search.md](site-search.md) | `sitesearch`, `notfound`, `rescue` |
@@ -118,6 +119,7 @@ Run every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/
 |---|---|
 | Build a new flagship city guide (U.S. or international) | [city-flagship-playbook.md](city-flagship-playbook.md) sections 0a, 0b, 0c, then the rest |
 | Give a flagship city its this-weekend page | [weekend-page-playbook.md](weekend-page-playbook.md) section 0 (Chicago is the worked example: `docs/weekend-cities/chicago-il.md`) |
+| Build a region guide and its weekend page (Northern Virginia, Hampton Roads, the Virginia state flagship) | [region-guide-playbook.md](region-guide-playbook.md) (Roanoke and the Blue Ridge is the worked example), then [virginia-regions.md](virginia-regions.md) |
 | Add FareHarbor experiences for a city | weekend playbook section 0 step 2 and section 8; flagship playbook 14.x; `tools/offers/README` comments in `scan_city.js` |
 | Find new events for a country | the `rally-find-new-events` and `rally-country-builder` skills, [international.md](international.md) |
 | Work on search | [site-search.md](site-search.md) |
