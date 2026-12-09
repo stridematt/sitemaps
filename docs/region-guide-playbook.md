@@ -133,6 +133,17 @@ by query and by page:
   rule: only where a licensed ride runs).
 - Guide and weekend page must not compete. The guide targets the season and its biggest intent ("Christmas Parades &
   Events 2026"); the weekend page targets "today and this weekend"; each event page targets its own name.
+- Hampton Roads (Dec 9): parades again led (Chesapeake ~480, Portsmouth ~240, Smithfield ~190, Yorktown ~100, Suffolk
+  and Hampton ~70 each), but the region's name is in no parade's name, so `paradeLocal` (its towns) makes them count as
+  local and `paradeFirst` puts Suffolk, then Smithfield, first. Title "Hampton Roads Christmas Parades & Events 2026: 45
+  Activities"; h1 "... (2026): Christmas Parades, 45 Activities and Things to Do, 13 Free"; description names the Suffolk
+  Holiday Parade and Busch Gardens Christmas Town. The weekend page leads with a different event (`wkLandmark`, the
+  Newport News Park lights). A `wkLandmark` or `landmark` name made only of generic words ("Celebration in Lights") is
+  dropped by `mdPlainName`, so give it a place word; a `landmark` name that appears on another city's page (Richmond lists
+  "Christmas Town at Busch Gardens Williamsburg") fails the FAQ leak check, so name it the way people search ("Busch
+  Gardens Christmas Town").
+- Check the guide's title and description before the post exists: wrap the stored block in a page with the canonical and
+  run `guideSeo` (the Hampton Roads PR used a small script with `loadAllMoves` and `freezeClock` from `test/lib/wkfixture.mjs`).
 - Event titles drop whole parts to fit 60 characters and descriptions end at a sentence (`mk_evjson.py` `ttl`, `cut`).
   Eleven titles had been cut mid-word ("... Winter Wonder Lab 20") and were fixed in Squarespace.
 
@@ -182,12 +193,30 @@ Run all of these and report the numbers:
 
 ## 7. Release (after Matt approves)
 
-1. Remove the guide, its weekend page and its new event pages from `RTT_NOINDEX` and `FLAGSHIP_HOLD`.
-2. Add `RTT_REDIRECTS` for the old city guide and every member town (and their old weekend pages) to the region guide.
-3. SQL: move the older events' `city_path` and `page_listings` to the region guide. That fixes their breadcrumbs and the
-   nearby-cities strip.
-4. Bring the older event pages up to the new pages' standard: host check, names, hours, titles.
-5. Hand Matt the URLs for Search Console.
+Only guides and weekend pages are indexed for now (Matt, Dec 9 2026, to avoid a manual action): event pages stay in
+`RTT_NOINDEX`. Never request indexing in Search Console.
+
+1. Remove the guide and its weekend page from `RTT_NOINDEX` and the guide from `FLAGSHIP_HOLD`, in a PR of their own.
+   New event pages stay held.
+2. Note the release in `docs/weekend-cities/<key>-va.md` and the status line in `virginia-regions.md`.
+3. After the merge (about 5 minutes for the worker caches), check both pages live: no `noindex` in the X-Robots-Tag
+   header or the robots meta, title, h1 and description as built.
+4. Later, with Matt: `RTT_REDIRECTS` for member towns, the `city_path` and `page_listings` move, older event pages.
+
+## The whole flow, as run for Hampton Roads (Dec 9 2026)
+
+1. Ledger of stored events (`hr-ledger.json`), D1 query for venues and coordinates, recheck the biggest events on their
+   hosts' pages. New events only for a major event that is missing (none was).
+2. `ev_<key>.py` (cards, per-day rows, no future range rows) and `reg_<key>.py` (picks, day plans, trains, break week,
+   history, FAQ). Every link checked live from the Chrome tab (`fetch` with `redirect: 'manual'`; curl gets 403).
+3. Search Console via Supermetrics (section 4), then the wk-cities file, test and doc.
+4. `build_region.py`, then `mk_region_sql.py` and `mk_fix_region.py`; dry-run both SQL files on an in-memory schema.
+5. PR held from Google. Matt merges and runs the SQL.
+6. Create the guide post from the Squarespace admin tab: copy an existing region post's object, set `title`, `urlId`,
+   `seoData` and `excerpt.html`, put the stored block from the merged commit in the code block, and POST it to the
+   collection's text-posts.
+7. Wait about 5 minutes, then check both pages live (section 6). Matt reviews.
+8. Release PR (section 7).
 
 ## PRs (Roanoke and the Blue Ridge, Dec 8 and 9 2026)
 
