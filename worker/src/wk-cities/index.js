@@ -104,6 +104,10 @@ import waukeganIl from "./waukegan-il.js";
 import westPalmBeachFl from "./west-palm-beach-fl.js";
 import wichitaKs from "./wichita-ks.js";
 import winstonSalemNc from "./winston-salem-nc.js";
+import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
+import salemMidValleyOr from "./salem-mid-valley-or.js";
+import eugeneSpringfieldOr from "./eugene-springfield-or.js";
+import oregonOr from "./oregon-or.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -209,4 +213,8 @@ export const WK_CITIES = [
   southShoreMa,
   southeasternMassachusettsMa,
   massachusettsMa,
+  beavertonHillsboroOr,
+  salemMidValleyOr,
+  eugeneSpringfieldOr,
+  oregonOr,
 ];

@@ -1,0 +1,46 @@
+{
+ "/oregon-events/beaverton-hillsboro/best-christmas-activities": [
+  "beaverton",
+  "hillsboro",
+  "tigard",
+  "forest-grove",
+  "tualatin",
+  "sherwood",
+  "wilsonville"
+ ],
+ "/oregon-events/salem/best-christmas-activities": [
+  "salem",
+  "keizer",
+  "silverton",
+  "woodburn",
+  "dallas",
+  "mcminnville",
+  "newberg",
+  "albany",
+  "corvallis",
+  "philomath",
+  "lebanon"
+ ],
+ "/oregon-events/eugene/best-christmas-activities": [
+  "eugene",
+  "springfield",
+  "cottage-grove"
+ ],
+ "/oregon-events/portland/best-christmas-activities": [
+  "gresham",
+  "happy-valley",
+  "milwaukie",
+  "oregon-city",
+  "sandy",
+  "lake-oswego",
+  "west-linn"
+ ],
+ "/oregon-events/best-christmas-activities": [
+  "coos-bay",
+  "florence",
+  "medford",
+  "bend",
+  "redmond",
+  "gold-hill"
+ ]
+}
