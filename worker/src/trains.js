@@ -2903,11 +2903,14 @@ var MUSEUM_HERO = {
   "/museums/wilmington-and-western-railroad-delaware": {
     variant: "band",
     credit: { name: "Wilmington & Western Railroad", url: "https://wwrr.com/" },
+    // Dec 9 2026: the Holiday Lights Express coaches first (FareHarbor item 707402's own photo, 1800px; the 21:9 crop at
+    // 50% 58% keeps the lit coaches and the CHRISTMAS sign); locomotive 98 moves to the gallery; Santa aboard from item 707399
     photos: [
-      { key: "wwrr-1", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-equipment.jpg", alt: "Wilmington & Western steam locomotive 98 with steam rising among autumn trees", cap: "Locomotive 98 in autumn" },
+      { key: "wwrr-2", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/rhuB7gQQU2r8hje8N7tG", alt: "Wilmington & Western coaches 410 and 581 wrapped in Christmas lights at Greenbank Station at night", cap: "The Holiday Lights Express coaches at Greenbank" },
     ],
     more: [
-      { key: "wwrr-2", w: 1800, h: 1200, src: "https://cdn.filestackcontent.com/rhuB7gQQU2r8hje8N7tG", alt: "Wilmington & Western coaches wrapped in purple and white Christmas lights at night", cap: "Wilmington & Western coaches wrapped in purple and white Christmas lights at night" },
+      { key: "wwrr-5", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/FijMMwhWQoKowFo59vm7", alt: "A girl in a knit hat leaning in to Santa aboard a Wilmington & Western coach", cap: "Santa aboard the Santa Claus Special" },
+      { key: "wwrr-1", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-equipment.jpg", alt: "Wilmington & Western steam locomotive 98 with steam rising among autumn trees", cap: "Locomotive 98 in autumn" },
       { key: "wwrr-3", w: 1200, h: 800, src: "https://wwrr.com/wp-content/uploads/pic-events-fares.jpg", alt: "A blue W&W diesel beside the Greenbank station and its semaphore signal", cap: "A blue W&W diesel beside the Greenbank station and its semaphore signal" },
       { key: "wwrr-4", w: 1200, h: 631, src: "https://cdn.filestackcontent.com/TFDE80KpQlV9C7BKc864", alt: "The Red Clay Creek under bright yellow fall leaves along the line", cap: "The Red Clay Creek under bright yellow fall leaves along the line" },
     ],
