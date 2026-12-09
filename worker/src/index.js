@@ -2697,6 +2697,9 @@ var MD_PAGES_UK = ["/christmas-events/london-uk", "/christmas-events/belfast-uk"
 for (const p of MD_PAGES_UK) MD_PAGES.add(p);
 var FLAGSHIP_OWN = ["/germany-events/frankfurt/best-christmas-activities"];
 for (const p of FLAGSHIP_OWN) MD_PAGES.add(p);
+// Dec 8 2026 (Roanoke and the Blue Ridge): a region guide has no old city page, so its placeholder base was in no list
+// and its weekend page answered 404. Every city with weekend settings (wk-cities) gets the city format and a weekend page.
+for (const c of WK_CITIES) MD_PAGES.add(c.base);
 var FLAGSHIP_OWN_SET = new Set(FLAGSHIP_OWN);
 MD_NO_WK.add("/christmas-events/noel-avec-les-enfants-paris-2e");
 /* Dec 1 2026: Luxembourg (fr-LU: "heure de Luxembourg", the Luxembourg guide), French format. */
