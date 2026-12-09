@@ -2013,10 +2013,16 @@ function trMuseumPanel2(html, path, T) {
   const line = (k, a) => a ? `<div><dt>${k}</dt><dd>${a}</dd></div>` : "";
   const contact = `<div class="rtt-mp2__c" id="contact"><h3 class="rtt-mp2__ch">Contact ${E(name)}</h3><address><dl class="rtt-mp2__cl">${clist.map(([k, v]) => line(E(k), v)).join("")}</dl></address>`
     + (socs.length ? `<p class="rtt-mp2__sl">Follow on</p><ul class="rtt-mp2__so" role="list">${socs.map((m) => `<li><a class="rtt-mp2__s"${m[2]}>${m[3].replace(/<span class="rtt-mp-soc__t">([\s\S]*?)<\/span>/, "<span>$1</span>")}</a></li>`).join("")}</ul>` : "")
-    + `</div>`;
+    + `<!--rtt-mp2-keep--></div>`;
   const stamp = checked ? `<p class="rtt-mp2__chk">${checked}</p>` : "";
   const sec = `<div class="rtt-mp2"><section class="rtt-mp2__in" aria-labelledby="rtt-mp2-h"><div class="rtt-mp2__main">${glance}</div>${contact}${stamp}</section></div>`;
-  const out = html.slice(0, gb[0]) + sec + html.slice(cb0[1]);
+  let out = html.slice(0, gb[0]) + sec + html.slice(cb0[1]);
+  // the passport, coloring book and share buttons (p.rtt-mp-row) move into the contact card, under the socials, as
+  // they are (ids such as #coloringbooks and the scripts behind the buttons keep working); Matt, Dec 8
+  const rm = /<p class="rtt-mp-row">([\s\S]*?)<\/p>/.exec(out);
+  let keep = "";
+  if (rm && /rtt-mu-pass|rtt-mp-cb|rtt-hx-share/.test(rm[1])) { keep = `<div class="rtt-mp2__keep"><p class="rtt-mp2__sl">Save and share</p><div class="rtt-mp2__kb">${rm[1]}</div></div>`; out = out.slice(0, rm.index) + out.slice(rm.index + rm[0].length); }
+  out = out.replace("<!--rtt-mp2-keep-->", () => keep);
   return out.replace("</head>", () => TR_MP2_CSS + "</head>");
 }
 export { trMuseumPanel2 };
@@ -2082,6 +2088,19 @@ const TR_MP2_CSS = `<style id="rtt-mp2-css">
 .rtt-post.rtt-post.rtt-post .rtt-mp2.rtt-mp2 dl.rtt-mp2__key{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important;margin:0 0 6px!important;border:2px solid var(--ink)!important}
 .rtt-post.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__key dd{margin-top:4px!important;font-size:16.5px!important;font-weight:700!important;line-height:1.4!important}
 .rtt-post.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__xt b{color:#fff!important}
+
+/* the passport, coloring book and share buttons, in the contact card */
+.rtt-mp2__keep{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb{display:grid;gap:8px}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb .rtt-mu-pass,.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb a.rtt-mp-cb,.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb .rtt-hx-share__btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-height:46px!important;margin:0!important;padding:10px 14px!important;border:2px solid var(--ink)!important;border-radius:3px!important;background:#fff!important;color:var(--ink)!important;box-shadow:none!important;font:800 14.5px/1.2 "Nunito",sans-serif!important;text-decoration:none!important;text-align:center!important;white-space:normal!important;transform:none!important}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb a.rtt-mp-cb{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb a.rtt-mp-cb:hover{background:var(--red2)!important;border-color:var(--red2)!important}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb .rtt-mu-pass:hover,.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb .rtt-hx-share__btn:hover{background:var(--ink)!important;color:#fff!important}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb .rtt-mu-pass[aria-pressed="true"]{background:var(--pine)!important;border-color:var(--pine)!important;color:#fff!important}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb .rtt-hx-share{display:block!important;margin:0!important}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb .rtt-hx-share__ok{display:block;font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb :is(.rtt-mu-pass,a.rtt-mp-cb,.rtt-hx-share__btn):focus-visible{outline:3px solid var(--brass)!important;outline-offset:2px!important}
+.rtt-post.rtt-post .rtt-mp2.rtt-mp2 .rtt-mp2__kb svg{width:18px;height:18px;flex:none}
 </style>`;
 function trMuseumPanel(html, path) {
   if (!TR_MPX_ON.has(path) || !html || html.includes('class="rtt-mpx"')) return null;
