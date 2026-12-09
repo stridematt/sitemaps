@@ -36,5 +36,11 @@ for _e in A:
     if _NOPRICE.match(_e['cost'].strip()): _e['cost'] = 'No price listed by the host'
     if _e['town'].isupper(): _e['town'] = _e['town'].title(); _e['loc'] = _e['town']; _e['n'] = _e['n'].replace(_e['town'].upper(), _e['town'])
 
+# voice: a host's own word quoted in the body is still our page's word
+_FIX = [('describes a whimsical afternoon of dance', 'describes an afternoon of dance'), (', and magic, all set to', ', all set to'), ('and magic, all set to', 'all set to')]
+for _e in A:
+    _e['body'] = [_fx for _fx in _e['body']]
+    for _a, _b in _FIX: _e['body'] = [x.replace(_a, _b) for x in _e['body']]
+
 def pick(g):
     return [e for e in A if e['g'] == g]
