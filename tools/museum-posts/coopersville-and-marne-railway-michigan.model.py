@@ -14,7 +14,7 @@ A = ' target="_blank" rel="noopener sponsored" data-ke-skip data-no-rbo'
 NT = '<span class="rtt-sr"> (opens in a new tab)</span>'
 RIDE = '/christmas-train-rides/michigan/santa-train-coopersville'
 NOTE = '<p class="amx-note">Dates checked December 8, 2026. The buttons open the railroad&rsquo;s FareHarbor booking page in a new tab, and Rally may earn a commission at no cost to you.</p>'
-PUB = '2026-12-08T23:55:00-08:00'   # publish moment (Pacific); the post's publishOn is set to the same instant
+PUB = '2026-12-08T23:40:00-08:00'   # publish moment (Pacific); the post's publishOn is set to the same instant
 
 # 1. Christmas: the in-post photo becomes Santa on the caboose (the on-board photo now leads the page header)
 rep('<img src="https://cdn.filestackcontent.com/NH5R6aHXRdeYRayE8MlV" alt="Santa in red sitting in a vintage coach seat holding a small girl in a pink coat while parents and children watch from nearby seats" width="2560" height="1153" loading="lazy" decoding="async"><figcaption>Santa&rsquo;s own seat on the Coopersville &amp; Marne Santa Train, with a young rider on his knee. <span>Photo: Friends of the Coopersville &amp; Marne Railway, from its FareHarbor listing.</span></figcaption>',
