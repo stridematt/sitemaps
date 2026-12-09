@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-09T06:24Z",
+ "generated": "2026-12-09T09:24Z",
  "season": 2026,
  "total": {
   "trains": 273,
   "states": 50,
   "licensed": 35,
   "santa": 242,
-  "steam": 31,
+  "steam": 32,
   "with_event_page": 46,
   "dated": 268,
-  "departures": 6624
+  "departures": 6606
  },
  "states": {
   "alabama": {
@@ -67,7 +67,7 @@
    "evening": 2,
    "free": 0,
    "first": "2026-12-04",
-   "last": "2026-12-22",
+   "last": "2026-12-19",
    "low": 15.0,
    "title": "Arkansas Christmas Train Rides 2026: Springdale, Van Buren & More"
   },
@@ -505,7 +505,7 @@
    "trains": 31,
    "licensed": 0,
    "santa": 30,
-   "steam": 4,
+   "steam": 5,
    "evening": 13,
    "free": 0,
    "first": "2026-11-21",
@@ -726,8 +726,8 @@
    "price_low": 30.0,
    "price_high": 50.0,
    "free": false,
-   "tickets": "Advance online tickets only; as of Nov 2, 2026 the booking calendar shows seats left on Nov 13 to 15, Nov 20 to 22, Dec 4 to 6, Dec 11 to 13 and Dec 18 (not every departure); Nov 27 to 29, Dec 19 and Dec 20 show no seats",
-   "sold_out": false,
+   "tickets": "Sold out: every 2026 North Pole Express train is full, with a waitlist on FareHarbor (checked December 9, 2026); 2027 general tickets go on sale the fourth Monday of July at 9:00 am Central",
+   "sold_out": true,
    "few_left": false,
    "best_ages": "All ages; under 2 ride free on a lap (not in the table car)",
    "ages": null,
@@ -741,8 +741,8 @@
    "name": "North Pole Express at Heart of Dixie Railroad Museum",
    "event": null,
    "museum": "/museums/heart-of-dixie-railroad-museum-calera-alabama",
-   "lat": 33.12232,
-   "lng": -86.74564,
+   "lat": 33.09882,
+   "lng": -86.75016,
    "image": null,
    "museum_address": {
     "name": "Heart of Dixie Railroad Museum",
@@ -752,7 +752,7 @@
     "postalCode": "35040",
     "addressCountry": "US"
    },
-   "geo_src": "town",
+   "geo_src": "station",
    "page": "/christmas-train-rides/alabama/north-pole-express-calera",
    "sched": {
     "2026-11-13": [
@@ -871,6 +871,29 @@
    "sched_src": "https://www.hodrrm.org/north-pole-express",
    "sched_checked": "2026-12-02",
    "departures": 54,
+   "sold_dates": [
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026: all 21 remaining departures (December 11, 12, 13, 17, 18, 19 and 20 at 5:00, 6:30 and 8:00 pm) show Waitlist. FareHarbor also lists Thursday, December 17, which the schedule data does not have. Fares from hodrrm.org/north-pole-express.",
+   "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/332585/calendar/2026/12/",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The North Pole Express runs on a railroad that a group of Birmingham rail fans saved one rail at a time, and the cars you ride in are the real thing: a 1910 Frisco coach, a Long Island commuter car and a Burlington diner among them. It is an evening ride of about an hour and a half out of the old Calera depot, with Santa, Mrs. Claus and the elves coming aboard at the North Pole lights.",
     "sections": [
@@ -926,7 +949,7 @@
     "/christmas-events/alabaster-al",
     "Alabaster",
     3,
-    8
+    9
    ]
   },
   {
@@ -968,7 +991,7 @@
    "price_low": 20,
    "price_high": 20,
    "free": false,
-   "tickets": "On sale now online; walk-ups only if seats remain",
+   "tickets": "On sale: December 12 and 19 at 10:00 am and 1:00 pm were still bookable on December 9, 2026; leftover tickets sold at the depot before boarding",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; good for toddlers and kids who cannot stay up late",
@@ -983,8 +1006,8 @@
    "name": "Christmas at the Station at Heart of Dixie Railroad Museum",
    "event": null,
    "museum": "/museums/heart-of-dixie-railroad-museum-calera-alabama",
-   "lat": 33.12232,
-   "lng": -86.74564,
+   "lat": 33.09882,
+   "lng": -86.75016,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/al-calera-day-v2-1-1280.jpg",
    "museum_address": {
     "name": "Heart of Dixie Railroad Museum",
@@ -994,7 +1017,7 @@
     "postalCode": "35040",
     "addressCountry": "US"
    },
-   "geo_src": "town",
+   "geo_src": "station",
    "page": "/christmas-train-rides/alabama/christmas-at-the-station-calera",
    "sched": {
     "2026-12-05": [
@@ -1030,9 +1053,9 @@
      ""
     ]
    ],
-   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
-   "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
-   "status_checked": "2026-12-07",
+   "status_note": "Read from the ride's FareHarbor calendar and book page on December 9, 2026: December 12 and 19 at 10:00 am and 1:00 pm on sale, $20 for every age. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/calendar/",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "Christmas at the Station is the Calera museum's daylight answer to the North Pole Express, and it is the one with steam. After a 45-minute ride on the decorated standard-gauge train, kids board the little Shelby and Southern, the museum's two-foot narrow gauge steam line, for a run down Candy Cane Lane.",
     "sections": [
@@ -1152,7 +1175,7 @@
     "/christmas-events/alabaster-al",
     "Alabaster",
     3,
-    8
+    9
    ]
   },
   {
@@ -1799,10 +1822,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/foley-al",
-    "Foley",
-    0,
-    11
+    "/christmas-events/daphne-al",
+    "Daphne",
+    4,
+    9
    ]
   },
   {
@@ -3179,7 +3202,7 @@
    "railroad": "Arkansas & Missouri Railroad",
    "railroad_url": "https://www.amrailroad.com/",
    "station": "Springdale Depot, Springdale",
-   "season": "November 28 to December 1, December 12 to 16, and December 18, 19 and 22, 2026; two to four departures a day between 9:00 am and 8:00 pm",
+   "season": "November 28 to December 1, December 12 to 16, and December 18 and 19, 2026; two to four departures a day between 9:00 am and 6:00 pm",
    "times": [
     "09:00",
     "10:00",
@@ -3199,12 +3222,11 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-18",
-    "2026-12-19",
-    "2026-12-22"
+    "2026-12-19"
    ],
    "exact": true,
    "start": "2026-12-12",
-   "end": "2026-12-22",
+   "end": "2026-12-19",
    "dated": true,
    "tz": "-06:00",
    "length": "About 1 hour round trip, Springdale to Johnson",
@@ -3214,7 +3236,7 @@
    "price_low": 17.5,
    "price_high": 38,
    "free": false,
-   "tickets": "On sale: seats on every one of the 8 days listed, December 12 to December 22 (checked December 4, 2026)",
+   "tickets": "On sale: seats on December 12 to 16, 18 and 19, a few departures already full (checked December 9, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 3 on a lap with a lap ticket",
@@ -3286,14 +3308,11 @@
      "13:00",
      "15:00",
      "18:00"
-    ],
-    "2026-12-22": [
-     "10:00"
     ]
    },
    "sched_src": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
    "sched_checked": "2026-12-04",
-   "departures": 27,
+   "departures": 26,
    "tiers": [
     [
      "Coach, adult (13 and up)",
@@ -3341,11 +3360,11 @@
      null
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026. Dec 9 2026: the calendar no longer lists December 22 (it did on Dec 4), so that date is dropped.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
-    "lede": "From the brick depot at 306 East Emma Avenue in downtown Springdale, the Arkansas & Missouri Railroad runs its Holiday Express Pajama Train an hour up the line to Johnson and back, with cocoa, cookies, music, stories and Santa. Springdale trains run December 12 to 16, 18, 19 and 22, 2026, and coach is $25 for adults and $17.50 for children 3 to 12. Many trains were down to fewer than 10 seats when this page was checked.",
+    "lede": "From the brick depot at 306 East Emma Avenue in downtown Springdale, the Arkansas & Missouri Railroad runs its Holiday Express Pajama Train an hour up the line to Johnson and back, with cocoa, cookies, music, stories and Santa. Springdale trains run December 12 to 16, 18 and 19, 2026, and coach is $25 for adults and $17.50 for children 3 to 12. Many trains were down to fewer than 10 seats when this page was checked.",
     "sections": [
      {
       "h": "Times and seats left",
@@ -3417,7 +3436,7 @@
     "qa": [
      [
       "When does the Holiday Express run from Springdale in 2026?",
-      "December 12 to 16, 18, 19 and 22, 2026, from the depot at 306 East Emma Avenue, Springdale, with several departures a day between 9:00 am and 6:00 pm."
+      "December 12 to 16, 18 and 19, 2026, from the depot at 306 East Emma Avenue, Springdale, with several departures a day between 9:00 am and 6:00 pm."
      ],
      [
       "How much is the Arkansas & Missouri Holiday Express from Springdale?",
@@ -4208,7 +4227,7 @@
      {
       "h": "A longer ride",
       "p": [
-       "For an hour on the train with Santa and cocoa, the Arkansas & Missouri Railroad runs its Holiday Express from Springdale on December 12 to 16, 18, 19 and 22, with coach at $25 for adults and $17.50 for children, though many of those trains were also nearly full."
+       "For an hour on the train with Santa and cocoa, the Arkansas & Missouri Railroad runs its Holiday Express from Springdale on December 12 to 16, 18 and 19, with coach at $25 for adults and $17.50 for children, though many of those trains were also nearly full."
       ]
      }
     ],
@@ -15327,7 +15346,7 @@
    "price_low": 50,
    "price_high": 105,
    "free": false,
-   "tickets": "On sale: seats on every one of the 5 days listed, December 11 to December 23 (checked December 4, 2026)",
+   "tickets": "On sale: seats on every one of the 5 days listed, December 11 to December 23 (checked December 9, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; afternoon departures suit toddlers",
@@ -15429,9 +15448,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 12,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged; December 12 is the steam date).",
    "status_source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "Sugar Express runs its Santa Express from Clewiston as a two-hour round trip through Florida's sugarcane country with no stop along the way; midway, Santa climbs aboard to greet every child with cookies and a commemorative gift. The remaining dates are December 11, 12, 13, 22 and 23, 2026, and all five were bookable when this page was checked.",
     "sections": [
@@ -15748,9 +15767,9 @@
    "included": "Lights, holiday decorations and carols, cookies, and a visit from Santa midway with a commemorative gift for every child",
    "price": "Deluxe Coach $60 ages 15 and up, $50 ages 4 to 14; Open Air Car $60; First Class Fort Mitchell $75 a seat or $300 a table for 4; Palmdale family table for 4 $340; Tavern (21+) $95; Observation (21+) $105; private car for up to 14 $1,800",
    "price_low": 50,
-   "price_high": 1800,
+   "price_high": 105,
    "free": false,
-   "tickets": "On sale: seats on every one of the 4 days listed, December 6 to December 20 (checked December 4, 2026)",
+   "tickets": "On sale: seats on every one of the 3 days left, December 18 to December 20 (checked December 9, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; First Class tavern and observation seats are 21 and over",
@@ -15850,9 +15869,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 12,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026, and again on December 9, 2026 (unchanged). price_high is the top seat fare, as on the Clewiston ride; the private car for up to 14 is $1,800.",
    "status_source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring; the days still to come are December 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child.",
     "sections": [
@@ -18295,18 +18314,10 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
-   "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
-    "addressRegion": "GA",
-    "postalCode": "31401",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -18559,6 +18570,12 @@
      "restroom_no",
      "No restroom on the train"
     ]
+   ],
+   "near_city": [
+    "/christmas-events/ewa-beach-hi",
+    "Ewa Beach",
+    2,
+    0
    ]
   },
   {
@@ -24759,7 +24776,7 @@
    "price_low": 69.0,
    "price_high": 158.0,
    "free": false,
-   "tickets": "Sold out: every North Pole Express departure is full; join the waitlist on the booking calendar (checked December 8, 2026)",
+   "tickets": "Sold out: every remaining North Pole Express departure (December 13, 19, 20 and 23) is full; join the waitlist on the booking calendar (checked December 9, 2026). December 19 has only the 11:00 am train on FareHarbor",
    "sold_out": true,
    "few_left": false,
    "best_ages": "All ages; under 2 on a lap without a ticket",
@@ -24848,9 +24865,9 @@
    ],
    "status_note": null,
    "status_source": "https://fareharbor.com/embeds/book/kydinnertrain/items/351825/calendar/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
-    "lede": "My Old Kentucky Dinner Train's North Pole Express in Bardstown is sold out: every remaining 2026 date, December 6, 13, 19, 20 and 23, was full in the booking calendar when this page was checked. The same railroad's one-hour Santa Streamliner still had seats on December 10, 17 and 22, at $49 for adults and $39 for children, and that is the one to book now.",
+    "lede": "My Old Kentucky Dinner Train's North Pole Express in Bardstown is sold out: every remaining 2026 date, December 13, 19, 20 and 23, was full in the booking calendar when this page was checked on December 9. The same railroad's one-hour Santa Streamliner still had seats on December 10, 17 and 22, at $49 for adults and $39 for children, and that is the one to book now.",
     "sections": [
      {
       "h": "What the North Pole Express is",
@@ -24862,7 +24879,7 @@
      {
       "h": "The Santa Streamliner",
       "p": [
-       "The Streamliner is a shorter, one-hour ride from the same depot with up-close Santa time and homemade cookies and hot chocolate. Adults are $49, children 5 to 12 are $39, and a private table for two is $99 a person. Unlike most of the railroad's rides, children under 5 are allowed. The December 10 departure is at 6:00 pm."
+       "The Streamliner is a one-hour Santa visit, 6:00 to 7:00 pm, in a dining car that stays parked at the same depot: up-close Santa time, a story, carols, and the chef's hot chocolate with a giant chocolate chip cookie. Adults are $49, children 5 to 12 are $39, and a private table for two is $99 a person. Unlike most of the railroad's rides, children under 5 are allowed. In 2026 it runs December 10, 17 and 22, and all three evenings had seats on FareHarbor on December 9."
       ]
      },
      {
@@ -25114,7 +25131,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": null,
+   "museum": "/museums/new-orleans-streetcars-louisiana",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -33916,10 +33933,18 @@
    "museum_verified": false,
    "name": "Monett Holiday Express at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": null,
+   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
    "lat": 36.92147,
    "lng": -93.92711,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mo-monett-v2-1-1280.jpg",
+   "museum_address": {
+    "name": null,
+    "streetAddress": "306 East Emma Avenue",
+    "addressLocality": "Springdale",
+    "addressRegion": "AR",
+    "postalCode": "72764",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/monett-holiday-express",
    "sched": {
@@ -41063,11 +41088,11 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Cookies, hot chocolate and candy canes; seats range from single coach seats to a heated private lounge or the caboose",
-   "price": "First Class $50 adults, $40 children 12 and under, $200 private table for 4; Lounge Car and Deluxe Coach $45 adults, $35 children; lap children 1 to 3 $18 in every car; under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200",
+   "price": "Standard coaches Polar Palace and Adirondack Lodge $40 adults 13 and up, $30 children 12 and under; Lounge Car Spier Falls and Deluxe Coach Macoy Hicks $45 and $35; First Class $50 and $40, $200 private table for 4; lap children 1 to 3 $18 in the coaches and the lounge car (no lap fare in First Class); under 1 free on a lap; private caboose $890; private lounge $850; cab ride $200",
    "price_low": 18,
    "price_high": 890,
    "free": false,
-   "tickets": "On sale: seats on every one of the 11 days listed, December 4 to December 20 (checked December 4, 2026)",
+   "tickets": "On sale: all 24 remaining departures, December 9 to December 20, were open for booking on FareHarbor (checked December 9, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -41155,6 +41180,31 @@
    },
    "tiers": [
     [
+     "Polar Palace standard coach, adult",
+     40.0,
+     "bus style seats, no open air car access"
+    ],
+    [
+     "Polar Palace standard coach, child 12 and under",
+     30.0,
+     ""
+    ],
+    [
+     "Adirondack Lodge standard coach, adult",
+     40.0,
+     "no open air car access"
+    ],
+    [
+     "Adirondack Lodge standard coach, child 12 and under",
+     30.0,
+     ""
+    ],
+    [
+     "Standard coach, lap child 1 to 3",
+     18.0,
+     "added after an adult ticket"
+    ],
+    [
      "First Class, adult",
      50.0,
      "table seating for up to 4; pick your seats"
@@ -41223,9 +41273,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 34,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page for the December 19, 3:00 pm train on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
-   "status_checked": "2026-12-08",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Saratoga Corinth and Hudson Railway's Candy Cane Express is a 60-minute Christmas ride from the Corinth station at 9 Railroad Place, south through the Southern Adirondacks and back, with Santa on board and candy canes, cookies and hot chocolate for the children. The railroad sells seats car by car, and the car you pick changes the price and the feel of the trip more than anything else.",
     "sections": [
@@ -41238,7 +41288,7 @@
      {
       "h": "Which car to book",
       "p": [
-       "The two standard coaches, Polar Palace with a snowy winter theme and the new Adirondack Lodge with an Adirondack Christmas theme, and the Deluxe Coach McCoy Hicks with big lounge seats, are all heated and cost $40 for adults 13 and up and $30 for children 12 and under. Polar Palace has no access to the open air car. The heated Spier Falls lounge car, with barrel chairs and room for 45, is $45 and $35.",
+       "The two standard coaches, Polar Palace with a snowy winter theme and the new Adirondack Lodge with an Adirondack Christmas theme, are heated and cost $40 for adults 13 and up and $30 for children 12 and under; neither has access to the open air car. The Deluxe Coach McCoy Hicks, with big lounge seats, and the heated Spier Falls lounge car, with barrel chairs and room for 45, are $45 and $35 on the booking page.",
        "First Class is $50 and $40 at tables of four; book all four seats at one table for $200 if you want it to yourselves. For groups up to 15 there is a private lounge at the rear of the train, or a private vintage caboose for $890 with a coal stove and access to the open air car. One guest per trip can buy the $200 locomotive cab ride."
       ]
      },
@@ -41263,7 +41313,7 @@
      ],
      [
       "How much is the Candy Cane Express?",
-      "On the booking page for the December 9 train: the Deluxe Coach and the Spier Falls lounge car are $45 for adults 13 and up and $35 for children 12 and under, and First Class is $50 and $40 (a private table for four is $200). Lap children 1 to 3 are $18; infants under 1 ride free. Prices can change by date."
+      "On the booking page (checked December 9, 2026): the Polar Palace and Adirondack Lodge standard coaches are $40 for adults 13 and up and $30 for children 12 and under, the Deluxe Coach and the Spier Falls lounge car are $45 and $35, and First Class is $50 and $40 (a private table for four is $200). Lap children 1 to 3 are $18; infants under 1 ride free. Prices can change by date."
      ],
      [
       "Does my toddler need a ticket on the Candy Cane Express?",
@@ -46641,11 +46691,11 @@
    "length": "1 hour 15 minutes",
    "minutes": 75,
    "included": "Santa and his elves, a souvenir bell and a holiday cookie for every child",
-   "price": "Coach Class $45 adults, $40 children 2 to 17 and seniors; Deluxe Class $55 adults, $50 children and seniors; infants under 2 without a seat $10",
+   "price": "Coach Class $45 adults, $40 children 2 to 17 and seniors; Deluxe Class $55 adults, $50 children and seniors (December 22 and 23: $10 more in each class); infants under 2 without a seat $10",
    "price_low": 40,
-   "price_high": 55,
+   "price_high": 65,
    "free": false,
-   "tickets": "On sale: seats on every one of the 15 days listed, December 4 to December 23 (checked December 4, 2026)",
+   "tickets": "On sale: seats on every one of the 13 days left, December 10 to December 23, except Saturday, December 12, when no train runs (checked December 9, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -46747,33 +46797,43 @@
    },
    "tiers": [
     [
-     "Coach Class adult (18 to 61)",
+     "Coach Class adult (18 to 61), December 10 to 21",
      45.0,
-     "prices shown for Thursday, December 10 at 6 pm"
+     ""
     ],
     [
-     "Coach Class child (2 to 17)",
+     "Coach Class child (2 to 17) or senior (62+), December 10 to 21",
      40.0,
      ""
     ],
     [
-     "Coach Class senior (62+)",
-     40.0,
-     ""
-    ],
-    [
-     "Deluxe Class adult (18 to 61)",
+     "Deluxe Class adult (18 to 61), December 10 to 21",
      55.0,
      ""
     ],
     [
-     "Deluxe Class child (2 to 17)",
+     "Deluxe Class child (2 to 17) or senior (62+), December 10 to 21",
      50.0,
      ""
     ],
     [
-     "Deluxe Class senior (62+)",
+     "Coach Class adult (18 to 61), December 22 and 23",
+     55.0,
+     ""
+    ],
+    [
+     "Coach Class child (2 to 17) or senior (62+), December 22 and 23",
      50.0,
+     ""
+    ],
+    [
+     "Deluxe Class adult (18 to 61), December 22 and 23",
+     65.0,
+     ""
+    ],
+    [
+     "Deluxe Class child (2 to 17) or senior (62+), December 22 and 23",
+     60.0,
      ""
     ],
     [
@@ -46785,9 +46845,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 40,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking pages on December 9, 2026: December 10 to 21 trains, and December 22 and 23 trains, which cost $10 more.",
    "status_source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Lebanon Mason Monroe Railroad's North Pole Express is a 75-minute ride from the station at 16 East South Street in historic downtown Lebanon, in Warren County. Santa and his elves spend time with passengers in cars decorated with holiday lights, and every child gets a souvenir bell and a holiday cookie. It runs through December 23, 2026.",
     "sections": [
@@ -46818,7 +46878,7 @@
      ],
      [
       "How much is the LM&M North Pole Express?",
-      "On the booking page for a December 10 evening train: Coach Class is $45 for adults and $40 for children 2 to 17, and Deluxe Class is $55 and $50. Seniors 62 and up pay the child price, and children under 2 without a seat are $10."
+      "On the booking page for a December 10 evening train: Coach Class is $45 for adults and $40 for children 2 to 17, and Deluxe Class is $55 and $50. Seniors 62 and up pay the child price, and children under 2 without a seat are $10. Trains on December 22 and 23 cost $10 more in each class."
      ],
      [
       "How long is the Lebanon North Pole Express?",
@@ -51046,18 +51106,10 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": "/museums/new-hope-railroad-pennsylvania",
+   "museum": null,
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
-   "museum_address": {
-    "name": "New Hope Railroad",
-    "streetAddress": "32 West Bridge Street",
-    "addressLocality": "New Hope",
-    "addressRegion": "PA",
-    "postalCode": "18938",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -53358,7 +53410,7 @@
    "railroad": "Northern Central Railway of York",
    "railroad_url": "https://northerncentralrailway.com/",
    "station": "Historic New Freedom Train Station, 117 North Front Street, New Freedom",
-   "season": "Santa Express weekends December 5 and 6, 12 and 13, and 19 and 20, 2026, with departures from 10:00 am into the late afternoon; Fridays December 11 and 18 at 6:00 pm; Tuesday and Wednesday, December 22 and 23, at 3:00 and 5:00 pm",
+   "season": "Santa Express Saturdays and Sundays December 12 and 13, 19 and 20, 2026, at 10:00 and 11:30 am, 1:00, 2:30, 4:00 and 5:30 pm; Fridays December 11 and 18 at 6:00 pm; Tuesday and Wednesday, December 22 and 23, at 3:00 and 5:00 pm",
    "times": [
     "10:00",
     "11:30",
@@ -53371,8 +53423,6 @@
     "18:00"
    ],
    "dates": [
-    "2026-12-05",
-    "2026-12-06",
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
@@ -53383,7 +53433,7 @@
     "2026-12-23"
    ],
    "exact": true,
-   "start": "2026-12-05",
+   "start": "2026-12-11",
    "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
@@ -53394,14 +53444,14 @@
    "price_low": 29.99,
    "price_high": 44.99,
    "free": false,
-   "tickets": "On sale: seats on every one of the 10 days listed, December 5 to December 23 (checked December 4, 2026)",
+   "tickets": "On sale: every one of the 30 departures left, December 11 to 23 (checked December 9, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 ride free on a lap",
    "ages": null,
    "book": "https://northerncentralrailway.com/holidays-at-northern-central-railway/",
    "santa": true,
-   "steam": false,
+   "steam": true,
    "evening": true,
    "dinner": false,
    "sensory": false,
@@ -53423,27 +53473,6 @@
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santa-express-new-freedom",
    "sched": {
-    "2026-12-05": [
-     "10:00",
-     "11:30",
-     "13:00",
-     "14:30",
-     "15:00",
-     "16:00",
-     "17:00",
-     "18:00"
-    ],
-    "2026-12-06": [
-     "10:00",
-     "11:30",
-     "13:00",
-     "14:30",
-     "15:00",
-     "16:00",
-     "17:00",
-     "17:30",
-     "18:00"
-    ],
     "2026-12-11": [
      "10:00",
      "15:00",
@@ -53515,7 +53544,7 @@
    },
    "sched_src": "https://fareharbor.com/embeds/book/northerncentralrailway/items/407206/calendar/",
    "sched_checked": "2026-12-04",
-   "departures": 69,
+   "departures": 52,
    "tiers": [
     [
      "Adult (13+)",
@@ -53528,16 +53557,16 @@
      "includes a $3 preservation fee"
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar (item 407206) on December 9, 2026: 30 departures December 11 to 23, all bookable; 28 behind steam engine No. 17 (Saturdays, Sundays, December 22 and 23), the two Friday 6:00 pm trains behind a diesel. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/northerncentralrailway/items/407206/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Northern Central Railway's Santa Express boards at the Historic New Freedom Train Station, 117 North Front Street, for a one-hour, 10-mile round trip to Glen Rock and back with Santa walking the train. It runs on the same line that carried Abraham Lincoln to the Gettysburg Address, in replica 1860s and 1880s coaches heated by coal stoves, and ends with free hot chocolate and a cookie at the engine house.",
     "sections": [
      {
       "h": "Dates and prices",
       "p": [
-       "The Santa Express starts December 5. The railroad's booking calendar shows trains on December 5 and 6, 11, 12 and 13, 18, 19 and 20, and 22 and 23, so the last two dates fall midweek just before Christmas. Adults 12 and up are $44.99 and children 2 to 12 are $29.99, including a $3 preservation fee that goes to the upkeep of the nonprofit's engines and cars. Groups of 15 or more can ask for group rates.",
+       "The Santa Express runs December 11 to 23, 2026. The railroad's booking calendar (checked December 9) shows six trains on each of December 12, 13, 19 and 20, at 10:00 and 11:30 am, 1:00, 2:30, 4:00 and 5:30 pm, behind steam engine No. 17; one 6:00 pm train behind a diesel on Fridays, December 11 and 18; and 3:00 and 5:00 pm trains behind No. 17 on Tuesday and Wednesday, December 22 and 23. Adults 13 and up are $44.99 and children 2 to 12 are $29.99, including a $3 preservation fee that goes to the upkeep of the nonprofit's engines and cars. Groups of 15 or more can ask for group rates.",
        "Sales are final with no refunds, but the railroad will move your tickets to another date or time if you cannot come; contact it to rebook. Trains run rain or shine and on time."
       ]
      },
@@ -57498,10 +57527,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/attleboro-ma",
-    "Attleboro",
+    "/christmas-events/milford-ma",
+    "Milford",
     2,
-    12
+    10
    ]
   },
   {
@@ -58675,7 +58704,7 @@
    "price_low": 38,
    "price_high": 280,
    "free": false,
-   "tickets": "On sale: on December 7, 2026 the booking calendar had seats on December 11, 19, 21, 22 and 23; December 10, 12, 13, 18 and 20 were full",
+   "tickets": "On sale: on December 9, 2026 the booking calendar had seats only on December 11 (4:30 pm), December 21 (12:30 and 1:30 pm), December 22 (2:30 pm) and December 23 (12:30, 1:30 and 2:30 pm); every other remaining train was full or waitlist only",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 1 free on a lap",
@@ -58876,19 +58905,49 @@
      "per person"
     ],
     [
-     "Santa's Private Car, Day",
-     190.0,
-     "whole private quad: $190 for 1 to 2 guests, $205 for 3, $240 for 4"
-    ],
-    [
-     "Santa's Private Car, Evening",
-     230.0,
-     "whole private quad: $230 for 1 to 2 guests, $240 for 3, $280 for 4"
-    ],
-    [
-     "Elves & Bells, Day only",
+     "Elves & Bells table, Day, 1 to 2 guests",
      100.0,
-     "whole private dining-car table: $100 for 1 to 2 guests, $145 for 3, $175 for 4"
+     "whole private dining-car table"
+    ],
+    [
+     "Elves & Bells table, Day, 3 guests",
+     145.0,
+     "whole private dining-car table"
+    ],
+    [
+     "Elves & Bells table, Day, 4 guests",
+     175.0,
+     "whole private dining-car table"
+    ],
+    [
+     "Santa's Private Car, Day, 1 to 2 guests",
+     190.0,
+     "whole private quad"
+    ],
+    [
+     "Santa's Private Car, Day, 3 guests",
+     205.0,
+     "whole private quad"
+    ],
+    [
+     "Santa's Private Car, Day, 4 guests",
+     240.0,
+     "whole private quad"
+    ],
+    [
+     "Santa's Private Car, Evening, 1 to 2 guests",
+     230.0,
+     "whole private quad"
+    ],
+    [
+     "Santa's Private Car, Evening, 3 guests",
+     240.0,
+     "whole private quad"
+    ],
+    [
+     "Santa's Private Car, Evening, 4 guests",
+     280.0,
+     "whole private quad"
     ],
     [
      "Infant under 1 (lap)",
@@ -58899,11 +58958,11 @@
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
    "sched_checked": "2026-12-07",
    "departures": 111,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page (December 21, 12:30 pm) on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-09",
    "story": {
-    "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When the booking calendar was checked on December 7, seats were left on December 11, 19, 21, 22 and 23; December 10, 12, 13, 18 and 20 were full. Book one of the open days now, or join the waitlist for a full departure.",
+    "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When the booking calendar was checked on December 9, seats were left only on December 11 (4:30 pm), December 21 (12:30 and 1:30 pm), December 22 (2:30 pm) and December 23 (12:30, 1:30 and 2:30 pm); every other train was full or waitlist only. Book one of the open days now, or join the waitlist for a full departure.",
     "sections": [
      {
       "h": "What happens on board",
@@ -58933,7 +58992,7 @@
     "qa": [
      [
       "When is the North Pole Limited in 2026?",
-      "Select dates through December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 7, seats remained on December 11, 19, 21, 22 and 23."
+      "Select dates through December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 9, seats remained only on December 11, 21, 22 and 23."
      ],
      [
       "How much is the North Pole Limited?",
@@ -58941,7 +59000,7 @@
      ],
      [
       "Is the North Pole Limited sold out?",
-      "Most dates are. On December 7, the December 10, 12, 13, 18 and 20 departures were full, and the museum runs a waitlist."
+      "Most dates are. On December 9, only seven departures still took bookings (December 11, 21, 22 and 23); full trains keep a waitlist."
      ],
      [
       "How long is the North Pole Limited?",
@@ -59187,9 +59246,9 @@
    "price_low": 280,
    "price_high": 2600,
    "free": false,
-   "tickets": "Nearly sold out: on December 7, 2026 the booking calendar had tables only on Friday, December 11; every other remaining evening was full",
-   "sold_out": true,
-   "few_left": false,
+   "tickets": "Nearly sold out: on December 9, 2026 the booking calendar had tables only on Friday, December 11; every other remaining evening was full or waitlist only",
+   "sold_out": false,
+   "few_left": true,
    "best_ages": "Ages 10 and up",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes",
@@ -59251,8 +59310,6 @@
     ]
    },
    "sold_dates": [
-    "2026-11-06",
-    "2026-12-11",
     "2026-12-13",
     "2026-12-18",
     "2026-12-19",
@@ -59294,11 +59351,11 @@
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
    "sched_checked": "2026-12-07",
    "departures": 13,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-09",
    "story": {
-    "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. When the booking calendar was checked on December 7, 2026, Friday, December 11 was the only evening left with tables; the rest of December and January 3 were full.",
+    "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. When the booking calendar was checked on December 9, 2026, Friday, December 11 was the only evening left with tables; the rest of December and January 3 were full.",
     "sections": [
      {
       "h": "Prices and seating",
@@ -59577,7 +59634,7 @@
    "price_low": 17,
    "price_high": 26,
    "free": false,
-   "tickets": "On sale: seats on every one of the 9 days listed, December 26 to January 3 (checked December 4, 2026)",
+   "tickets": "On sale: on December 9, 2026 every date from December 26 to January 3 and January 8 to 10 had seats; the 8:00 pm train on December 26 and the 5:00 pm train on December 27 were full",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -59683,9 +59740,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 32,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-09",
    "story": {
     "lede": "The Holiday Christmas Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over four historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027, and every date was bookable when this page was checked.",
     "sections": [
@@ -59913,7 +59970,7 @@
    "price_low": 30,
    "price_high": 45,
    "free": false,
-   "tickets": "On sale: on December 7, 2026 every remaining day (December 12, 13, 19, 20, 21 and 22) had seats",
+   "tickets": "On sale: on December 9, 2026 every remaining day (December 12, 13, 19, 20, 21 and 22) had seats on every train",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -60023,11 +60080,11 @@
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 29,
-   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-   "status_checked": "2026-12-07",
+   "status_checked": "2026-12-09",
    "story": {
-    "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's shorter, cheaper Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is under an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. The days still to come are December 12, 13, 19, 20, 21 and 22, 2026, and every one had seats when the booking calendar was checked on December 7.",
+    "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's shorter, cheaper Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is under an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. The days still to come are December 12, 13, 19, 20, 21 and 22, 2026, and every one had seats when the booking calendar was checked on December 9.",
     "sections": [
      {
       "h": "Which seat to buy",
@@ -67099,6 +67156,12 @@
      "santa_seat",
      "Santa visits each family"
     ]
+   ],
+   "near_city": [
+    "/christmas-events/baraboo-wi",
+    "Baraboo",
+    7,
+    6
    ]
   },
   {
@@ -67609,19 +67672,10 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
-   "lat": 41.78513,
-   "lng": -107.22465,
+   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+   "lat": null,
+   "lng": null,
    "image": null,
-   "museum_address": {
-    "name": "Historic Rawlins Union Pacific Depot",
-    "streetAddress": "400 W. Front Street",
-    "addressLocality": "Rawlins",
-    "addressRegion": "WY",
-    "postalCode": "82301",
-    "addressCountry": "US"
-   },
-   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -70356,7 +70410,7 @@
     "18:00"
    ],
    "departures": 9,
-   "museum": null,
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "extra_src": [
     "https://fareharbor.com/embeds/book/tvrail/items/677573/"
    ],
@@ -70744,11 +70798,11 @@
   "/christmas-events/alabaster-al": [
    [
     "al-calera-day",
-    8
+    9
    ],
    [
     "al-calera-npe",
-    8
+    9
    ],
    [
     "al-huntsville-northstar",
@@ -71268,11 +71322,11 @@
   "/christmas-events/auburn-al": [
    [
     "al-calera-day",
-    81
+    80
    ],
    [
     "al-calera-npe",
-    81
+    80
    ],
    [
     "ga-candycane",
@@ -71850,11 +71904,11 @@
   "/christmas-events/birmingham-al": [
    [
     "al-calera-day",
-    28
+    30
    ],
    [
     "al-calera-npe",
-    28
+    30
    ],
    [
     "al-huntsville-northstar",
@@ -72791,12 +72845,6 @@
    [
     "az-scottsdale",
     54
-   ]
-  ],
-  "/christmas-events/casper-wy": [
-   [
-    "wy-cheyenne",
-    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -76920,11 +76968,11 @@
   "/christmas-events/homewood-al": [
    [
     "al-calera-day",
-    24
+    25
    ],
    [
     "al-calera-npe",
-    24
+    25
    ],
    [
     "al-huntsville-northstar",
@@ -78231,11 +78279,11 @@
     87
    ],
    [
-    "wy-cheyenne",
-    90
+    "co-golden",
+    110
    ],
    [
-    "co-golden",
+    "co-georgetown-day",
     110
    ]
   ],
@@ -79706,11 +79754,11 @@
   "/christmas-events/millbrook-al": [
    [
     "al-calera-day",
-    48
+    47
    ],
    [
     "al-calera-npe",
-    48
+    47
    ]
   ],
   "/christmas-events/millbury-ma": [
@@ -79974,11 +80022,11 @@
   "/christmas-events/montgomery-al": [
    [
     "al-calera-day",
-    60
+    59
    ],
    [
     "al-calera-npe",
-    60
+    59
    ]
   ],
   "/christmas-events/montgomery-tx": [
@@ -82368,11 +82416,11 @@
   "/christmas-events/prattville-al": [
    [
     "al-calera-day",
-    50
+    48
    ],
    [
     "al-calera-npe",
-    50
+    48
    ]
   ],
   "/christmas-events/princeton-nj": [
@@ -82915,12 +82963,6 @@
    [
     "nc-spencer",
     63
-   ]
-  ],
-  "/christmas-events/rock-springs-wy": [
-   [
-    "wy-cheyenne",
-    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -85204,11 +85246,11 @@
   "/christmas-events/vestavia-hills-al": [
    [
     "al-calera-day",
-    24
+    25
    ],
    [
     "al-calera-npe",
-    24
+    25
    ],
    [
     "al-huntsville-northstar",
@@ -94094,15 +94136,867 @@
     "fl-williston",
     81
    ]
+  ],
+  "/christmas-events/acton-ma": [
+   [
+    "ri-woonsocket",
+    33
+   ],
+   [
+    "ma-carver",
+    55
+   ],
+   [
+    "ma-buzzards-bay",
+    66
+   ]
+  ],
+  "/christmas-events/aiea-hi": [
+   [
+    "hi-ewa",
+    7
+   ]
+  ],
+  "/christmas-events/albertville-al": [
+   [
+    "al-huntsville-northstar",
+    40
+   ],
+   [
+    "al-huntsville-santa",
+    40
+   ],
+   [
+    "ga-summerville-santa-special",
+    51
+   ]
+  ],
+  "/christmas-events/arlington-ma": [
+   [
+    "ri-woonsocket",
+    34
+   ],
+   [
+    "ma-carver",
+    43
+   ],
+   [
+    "ma-buzzards-bay",
+    54
+   ]
+  ],
+  "/christmas-events/baraboo-wi": [
+   [
+    "wi-north-freedom",
+    6
+   ],
+   [
+    "wi-east-troy",
+    83
+   ],
+   [
+    "il-union",
+    105
+   ]
+  ],
+  "/christmas-events/belmont-ma": [
+   [
+    "ri-woonsocket",
+    32
+   ],
+   [
+    "ma-carver",
+    42
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/beverly-ma": [
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ri-woonsocket",
+    51
+   ],
+   [
+    "ma-buzzards-bay",
+    57
+   ]
+  ],
+  "/christmas-events/billerica-ma": [
+   [
+    "ri-woonsocket",
+    40
+   ],
+   [
+    "ma-carver",
+    54
+   ],
+   [
+    "ma-buzzards-bay",
+    65
+   ]
+  ],
+  "/christmas-events/burlington-ma": [
+   [
+    "ri-woonsocket",
+    38
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    60
+   ]
+  ],
+  "/christmas-events/chelmsford-ma": [
+   [
+    "ri-woonsocket",
+    42
+   ],
+   [
+    "ma-carver",
+    59
+   ],
+   [
+    "vt-bellows-falls",
+    67
+   ]
+  ],
+  "/christmas-events/chelsea-ma": [
+   [
+    "ri-woonsocket",
+    36
+   ],
+   [
+    "ma-carver",
+    39
+   ],
+   [
+    "ma-buzzards-bay",
+    49
+   ]
+  ],
+  "/christmas-events/concord-ma": [
+   [
+    "ri-woonsocket",
+    33
+   ],
+   [
+    "ma-carver",
+    51
+   ],
+   [
+    "ma-buzzards-bay",
+    62
+   ]
+  ],
+  "/christmas-events/danvers-ma": [
+   [
+    "ri-woonsocket",
+    49
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    59
+   ]
+  ],
+  "/christmas-events/daphne-al": [
+   [
+    "al-silverhill-arctic",
+    9
+   ],
+   [
+    "fl-milton-santa-express",
+    49
+   ],
+   [
+    "ms-gulfport",
+    73
+   ]
+  ],
+  "/christmas-events/deforest-wi": [
+   [
+    "wi-north-freedom",
+    30
+   ],
+   [
+    "wi-east-troy",
+    57
+   ],
+   [
+    "il-union",
+    80
+   ]
+  ],
+  "/christmas-events/dracut-ma": [
+   [
+    "ri-woonsocket",
+    48
+   ],
+   [
+    "ma-carver",
+    62
+   ],
+   [
+    "me-kennebunkport-prelude",
+    64
+   ]
+  ],
+  "/christmas-events/duxbury-ma": [
+   [
+    "ma-carver",
+    12
+   ],
+   [
+    "ma-buzzards-bay",
+    20
+   ],
+   [
+    "ri-woonsocket",
+    42
+   ]
+  ],
+  "/christmas-events/easton-ma": [
+   [
+    "ri-woonsocket",
+    20
+   ],
+   [
+    "ma-carver",
+    22
+   ],
+   [
+    "ma-buzzards-bay",
+    32
+   ]
+  ],
+  "/christmas-events/edgerton-wi": [
+   [
+    "wi-east-troy",
+    34
+   ],
+   [
+    "il-union",
+    50
+   ],
+   [
+    "wi-north-freedom",
+    58
+   ]
+  ],
+  "/christmas-events/everett-ma": [
+   [
+    "ri-woonsocket",
+    36
+   ],
+   [
+    "ma-carver",
+    40
+   ],
+   [
+    "ma-buzzards-bay",
+    50
+   ]
+  ],
+  "/christmas-events/ewa-beach-hi": [
+   [
+    "hi-ewa",
+    0
+   ]
+  ],
+  "/christmas-events/foxborough-ma": [
+   [
+    "ri-woonsocket",
+    14
+   ],
+   [
+    "ma-carver",
+    29
+   ],
+   [
+    "ma-buzzards-bay",
+    39
+   ]
+  ],
+  "/christmas-events/haleiwa-hi": [
+   [
+    "hi-ewa",
+    21
+   ]
+  ],
+  "/christmas-events/hopkinton-ma": [
+   [
+    "ri-woonsocket",
+    16
+   ],
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ma-buzzards-bay",
+    57
+   ]
+  ],
+  "/christmas-events/kaneohe-hi": [
+   [
+    "hi-ewa",
+    15
+   ]
+  ],
+  "/christmas-events/kapolei-hi": [
+   [
+    "hi-ewa",
+    4
+   ]
+  ],
+  "/christmas-events/lynn-ma": [
+   [
+    "ri-woonsocket",
+    43
+   ],
+   [
+    "ma-carver",
+    43
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/lynnfield-ma": [
+   [
+    "ri-woonsocket",
+    44
+   ],
+   [
+    "ma-carver",
+    48
+   ],
+   [
+    "ma-buzzards-bay",
+    58
+   ]
+  ],
+  "/christmas-events/malden-ma": [
+   [
+    "ri-woonsocket",
+    37
+   ],
+   [
+    "ma-carver",
+    41
+   ],
+   [
+    "ma-buzzards-bay",
+    52
+   ]
+  ],
+  "/christmas-events/mansfield-ma": [
+   [
+    "ri-woonsocket",
+    15
+   ],
+   [
+    "ma-carver",
+    26
+   ],
+   [
+    "ma-buzzards-bay",
+    36
+   ]
+  ],
+  "/christmas-events/marshfield-ma": [
+   [
+    "ma-carver",
+    16
+   ],
+   [
+    "ma-buzzards-bay",
+    24
+   ],
+   [
+    "ri-woonsocket",
+    42
+   ]
+  ],
+  "/christmas-events/medford-ma": [
+   [
+    "ri-woonsocket",
+    35
+   ],
+   [
+    "ma-carver",
+    42
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/methuen-ma": [
+   [
+    "ri-woonsocket",
+    54
+   ],
+   [
+    "me-kennebunkport-prelude",
+    56
+   ],
+   [
+    "me-kennebunkport-santa",
+    56
+   ]
+  ],
+  "/christmas-events/milford-ma": [
+   [
+    "ri-woonsocket",
+    10
+   ],
+   [
+    "ma-carver",
+    44
+   ],
+   [
+    "ma-buzzards-bay",
+    54
+   ]
+  ],
+  "/christmas-events/milton-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    31
+   ],
+   [
+    "ma-buzzards-bay",
+    41
+   ]
+  ],
+  "/christmas-events/milton-wi": [
+   [
+    "wi-east-troy",
+    28
+   ],
+   [
+    "il-union",
+    43
+   ],
+   [
+    "il-southelgin",
+    63
+   ]
+  ],
+  "/christmas-events/mount-horeb-wi": [
+   [
+    "wi-north-freedom",
+    32
+   ],
+   [
+    "wi-east-troy",
+    69
+   ],
+   [
+    "il-union",
+    81
+   ]
+  ],
+  "/christmas-events/needham-ma": [
+   [
+    "ri-woonsocket",
+    23
+   ],
+   [
+    "ma-carver",
+    38
+   ],
+   [
+    "ma-buzzards-bay",
+    49
+   ]
+  ],
+  "/christmas-events/new-glarus-wi": [
+   [
+    "wi-north-freedom",
+    46
+   ],
+   [
+    "wi-east-troy",
+    63
+   ],
+   [
+    "il-union",
+    68
+   ]
+  ],
+  "/christmas-events/north-andover-ma": [
+   [
+    "ri-woonsocket",
+    51
+   ],
+   [
+    "me-kennebunkport-prelude",
+    57
+   ],
+   [
+    "me-kennebunkport-santa",
+    57
+   ]
+  ],
+  "/christmas-events/palmer-ak": [
+   [
+    "ak-anchorage",
+    30
+   ]
+  ],
+  "/christmas-events/peabody-ma": [
+   [
+    "ri-woonsocket",
+    46
+   ],
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ma-buzzards-bay",
+    57
+   ]
+  ],
+  "/christmas-events/pearl-city-hi": [
+   [
+    "hi-ewa",
+    7
+   ]
+  ],
+  "/christmas-events/reading-ma": [
+   [
+    "ri-woonsocket",
+    42
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    59
+   ]
+  ],
+  "/christmas-events/revere-ma": [
+   [
+    "ri-woonsocket",
+    39
+   ],
+   [
+    "ma-carver",
+    40
+   ],
+   [
+    "ma-buzzards-bay",
+    50
+   ]
+  ],
+  "/christmas-events/rockport-ma": [
+   [
+    "me-kennebunkport-prelude",
+    51
+   ],
+   [
+    "me-kennebunkport-santa",
+    51
+   ],
+   [
+    "ma-carver",
+    53
+   ]
+  ],
+  "/christmas-events/saugus-ma": [
+   [
+    "ri-woonsocket",
+    41
+   ],
+   [
+    "ma-carver",
+    43
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/scituate-ma": [
+   [
+    "ma-carver",
+    21
+   ],
+   [
+    "ma-buzzards-bay",
+    30
+   ],
+   [
+    "ri-woonsocket",
+    41
+   ]
+  ],
+  "/christmas-events/spring-green-wi": [
+   [
+    "wi-north-freedom",
+    22
+   ],
+   [
+    "wi-east-troy",
+    89
+   ],
+   [
+    "il-union",
+    101
+   ]
+  ],
+  "/christmas-events/stoughton-ma": [
+   [
+    "ri-woonsocket",
+    22
+   ],
+   [
+    "ma-carver",
+    25
+   ],
+   [
+    "ma-buzzards-bay",
+    36
+   ]
+  ],
+  "/christmas-events/stoughton-wi": [
+   [
+    "wi-east-troy",
+    43
+   ],
+   [
+    "wi-north-freedom",
+    49
+   ],
+   [
+    "il-union",
+    59
+   ]
+  ],
+  "/christmas-events/sudbury-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    60
+   ]
+  ],
+  "/christmas-events/sun-prairie-wi": [
+   [
+    "wi-north-freedom",
+    36
+   ],
+   [
+    "wi-east-troy",
+    51
+   ],
+   [
+    "il-union",
+    75
+   ]
+  ],
+  "/christmas-events/swampscott-ma": [
+   [
+    "ma-carver",
+    42
+   ],
+   [
+    "ri-woonsocket",
+    45
+   ],
+   [
+    "ma-buzzards-bay",
+    51
+   ]
+  ],
+  "/christmas-events/taunton-ma": [
+   [
+    "ma-carver",
+    18
+   ],
+   [
+    "ri-woonsocket",
+    22
+   ],
+   [
+    "ma-buzzards-bay",
+    27
+   ]
+  ],
+  "/christmas-events/tewksbury-ma": [
+   [
+    "ri-woonsocket",
+    44
+   ],
+   [
+    "ma-carver",
+    57
+   ],
+   [
+    "me-kennebunkport-prelude",
+    65
+   ]
+  ],
+  "/christmas-events/verona-wi": [
+   [
+    "wi-north-freedom",
+    36
+   ],
+   [
+    "wi-east-troy",
+    60
+   ],
+   [
+    "il-union",
+    73
+   ]
+  ],
+  "/christmas-events/waianae-hi": [
+   [
+    "hi-ewa",
+    15
+   ]
+  ],
+  "/christmas-events/waipahu-hi": [
+   [
+    "hi-ewa",
+    5
+   ]
+  ],
+  "/christmas-events/walpole-ma": [
+   [
+    "ri-woonsocket",
+    16
+   ],
+   [
+    "ma-carver",
+    31
+   ],
+   [
+    "ma-buzzards-bay",
+    41
+   ]
+  ],
+  "/christmas-events/watertown-ma": [
+   [
+    "ri-woonsocket",
+    30
+   ],
+   [
+    "ma-carver",
+    41
+   ],
+   [
+    "ma-buzzards-bay",
+    51
+   ]
+  ],
+  "/christmas-events/westford-ma": [
+   [
+    "ri-woonsocket",
+    40
+   ],
+   [
+    "ma-carver",
+    61
+   ],
+   [
+    "vt-bellows-falls",
+    64
+   ]
+  ],
+  "/christmas-events/weston-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    44
+   ],
+   [
+    "ma-buzzards-bay",
+    55
+   ]
+  ],
+  "/christmas-events/wilmington-ma": [
+   [
+    "ri-woonsocket",
+    43
+   ],
+   [
+    "ma-carver",
+    52
+   ],
+   [
+    "ma-buzzards-bay",
+    63
+   ]
+  ],
+  "/christmas-events/winchester-ma": [
+   [
+    "ri-woonsocket",
+    36
+   ],
+   [
+    "ma-carver",
+    45
+   ],
+   [
+    "ma-buzzards-bay",
+    55
+   ]
+  ],
+  "/christmas-events/woburn-ma": [
+   [
+    "ri-woonsocket",
+    38
+   ],
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ma-buzzards-bay",
+    58
+   ]
   ]
  },
  "state_links": {
   "alabama": {
    "events": [
     "/christmas-events/alabama",
-    87,
-    35,
-    15
+    94,
+    37,
+    17
    ],
    "cities": [
     [
@@ -94119,6 +95013,11 @@
      "/christmas-events/decatur-al",
      "Decatur",
      5
+    ],
+    [
+     "/christmas-events/daphne-al",
+     "Daphne",
+     4
     ],
     [
      "/christmas-events/alabaster-al",
@@ -94156,14 +95055,9 @@
      3
     ],
     [
-     "/christmas-events/gadsden-al",
-     "Gadsden",
-     2
-    ],
-    [
-     "/christmas-events/millbrook-al",
-     "Millbrook",
-     2
+     "/christmas-events/albertville-al",
+     "Albertville",
+     3
     ]
    ],
    "museum_guide": "/museums/train-museums-alabama",
@@ -94186,9 +95080,9 @@
   "alaska": {
    "events": [
     "/christmas-events/alaska",
-    47,
-    22,
-    9
+    52,
+    23,
+    10
    ],
    "cities": [
     [
@@ -94200,6 +95094,11 @@
      "/christmas-events/wasilla-ak",
      "Wasilla",
      10
+    ],
+    [
+     "/christmas-events/palmer-ak",
+     "Palmer",
+     5
     ],
     [
      "/christmas-events/kenai-ak",
@@ -94959,8 +95858,12 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/georgia-state-railroad-museum-savannah",
+     "/museums/thronateeska-heritage-center-albany-georgia",
      "Coastal Heritage Society"
+    ],
+    [
+     "/museums/tennessee-valley-railroad-museum-chattanooga",
+     "Tennessee Valley Railroad Museum"
     ]
    ],
    "museum_count": 9
@@ -94968,15 +95871,70 @@
   "hawaii": {
    "events": [
     "/christmas-events/hawaii",
-    15,
-    5,
-    1
+    35,
+    17,
+    12
    ],
    "cities": [
+    [
+     "/christmas-events/aiea-hi",
+     "Aiea",
+     4
+    ],
+    [
+     "/christmas-events/haleiwa-hi",
+     "Haleiwa",
+     3
+    ],
+    [
+     "/christmas-events/ewa-beach-hi",
+     "Ewa Beach",
+     2
+    ],
+    [
+     "/christmas-events/kapolei-hi",
+     "Kapolei",
+     2
+    ],
+    [
+     "/christmas-events/waianae-hi",
+     "Waianae",
+     2
+    ],
+    [
+     "/christmas-events/kaneohe-hi",
+     "Kaneohe",
+     1
+    ],
+    [
+     "/christmas-events/waipahu-hi",
+     "Waipahu",
+     1
+    ],
     [
      "/christmas-events/honolulu-hi",
      "Honolulu",
      15
+    ],
+    [
+     "/christmas-events/kauai-hi",
+     "Kauai",
+     2
+    ],
+    [
+     "/christmas-events/hawaii-kai-hi",
+     "Hawaii Kai",
+     1
+    ],
+    [
+     "/christmas-events/hilo-hi",
+     "Hilo",
+     1
+    ],
+    [
+     "/christmas-events/kailua-hi",
+     "Kailua",
+     1
     ]
    ],
    "museum_guide": "/museums/train-museums-hawaii",
@@ -95541,7 +96499,12 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [],
+   "museums": [
+    [
+     "/museums/new-orleans-streetcars-louisiana",
+     "New Orleans City Park"
+    ]
+   ],
    "museum_count": 5
   },
   "maine": {
@@ -95695,9 +96658,9 @@
   "massachusetts": {
    "events": [
     "/christmas-events/massachusetts",
-    142,
-    45,
-    35
+    210,
+    68,
+    71
    ],
    "cities": [
     [
@@ -95716,9 +96679,39 @@
      3
     ],
     [
+     "/christmas-events/marshfield-ma",
+     "Marshfield",
+     3
+    ],
+    [
      "/christmas-events/pittsfield-ma",
      "Pittsfield",
      2
+    ],
+    [
+     "/christmas-events/duxbury-ma",
+     "Duxbury",
+     2
+    ],
+    [
+     "/christmas-events/scituate-ma",
+     "Scituate",
+     2
+    ],
+    [
+     "/christmas-events/easton-ma",
+     "Easton",
+     1
+    ],
+    [
+     "/christmas-events/stoughton-ma",
+     "Stoughton",
+     1
+    ],
+    [
+     "/christmas-events/taunton-ma",
+     "Taunton",
+     1
     ],
     [
      "/christmas-events/boston-ma",
@@ -95729,36 +96722,6 @@
      "/christmas-events/worcester-ma",
      "Worcester",
      12
-    ],
-    [
-     "/christmas-events/springfield-ma",
-     "Springfield",
-     8
-    ],
-    [
-     "/christmas-events/lowell-ma",
-     "Lowell",
-     7
-    ],
-    [
-     "/christmas-events/seekonk-ma",
-     "Seekonk",
-     6
-    ],
-    [
-     "/christmas-events/andover-ma",
-     "Andover",
-     5
-    ],
-    [
-     "/christmas-events/natick-ma",
-     "Natick",
-     5
-    ],
-    [
-     "/christmas-events/newburyport-ma",
-     "Newburyport",
-     5
     ]
    ],
    "museum_guide": "/museums/train-museums-massachusetts",
@@ -96116,6 +97079,10 @@
     [
      "/museums/iron-mountain-railway-jackson-missouri",
      "St. Louis Iron Mountain & Southern Railway"
+    ],
+    [
+     "/museums/arkansas-and-missouri-railroad-springdale",
+     "Arkansas & Missouri Railroad"
     ]
    ],
    "museum_count": 9
@@ -97137,10 +98104,6 @@
      "Strasburg Rail Road"
     ],
     [
-     "/museums/new-hope-railroad-pennsylvania",
-     "New Hope Railroad"
-    ],
-    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -97171,6 +98134,10 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
+    ],
+    [
+     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
+     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -97856,15 +98823,20 @@
   "wisconsin": {
    "events": [
     "/christmas-events/wisconsin",
-    137,
-    42,
-    31
+    156,
+    51,
+    39
    ],
    "cities": [
     [
      "/christmas-events/green-bay-wi",
      "Green Bay",
      14
+    ],
+    [
+     "/christmas-events/baraboo-wi",
+     "Baraboo",
+     7
     ],
     [
      "/christmas-events/whitewater-wi",
@@ -97915,11 +98887,6 @@
      "/christmas-events/howard-wi",
      "Howard",
      1
-    ],
-    [
-     "/christmas-events/milwaukee-wi",
-     "Milwaukee",
-     26
     ]
    ],
    "museum_guide": "/museums/train-museums-wisconsin",
@@ -97957,6 +98924,11 @@
      15
     ],
     [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
+    ],
+    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -97965,17 +98937,12 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
-    ],
-    [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/historic-rawlins-union-pacific-depot-wyoming",
+     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
@@ -97986,10 +98953,12 @@
   "aberdeen-sd",
   "abilene-tx",
   "abington-pa",
+  "acton-ma",
   "adamstown-pa",
   "addison-il",
   "addison-tx",
   "ahmedabad-in",
+  "aiea-hi",
   "aiken-sc",
   "akron-oh",
   "alabaster-al",
@@ -97997,6 +98966,7 @@
   "albany-ca",
   "albany-ny",
   "albany-or",
+  "albertville-al",
   "albuquerque-nm",
   "alexandria-la",
   "alexandria-va",
@@ -98040,6 +99010,7 @@
   "archdale-nc",
   "ardmore-ok",
   "arlington-heights-il",
+  "arlington-ma",
   "arlington-tn",
   "arlington-tx",
   "arlington-va",
@@ -98078,6 +99049,7 @@
   "ballwin-mo",
   "baltimore-md",
   "bangor-me",
+  "baraboo-wi",
   "bardstown-ky",
   "barnegat-nj",
   "barnstable-ma",
@@ -98111,6 +99083,7 @@
   "bellevue-wa",
   "bellingham-wa",
   "belmont-ca",
+  "belmont-ma",
   "belmont-nc",
   "beloit-wi",
   "bend-or",
@@ -98129,8 +99102,10 @@
   "bethlehem-pa",
   "bettendorf-ia",
   "beverly-hills-ca",
+  "beverly-ma",
   "big-bear-lake-ca",
   "big-lake-mn",
+  "billerica-ma",
   "billings-mt",
   "binghamton-ny",
   "birmingham-al",
@@ -98168,6 +99143,7 @@
   "boynton-beach-fl",
   "bozeman-mt",
   "bradenton-fl",
+  "braintree-ma",
   "brandon-fl",
   "branson-mo",
   "brea-ca",
@@ -98212,6 +99188,7 @@
   "burien-wa",
   "burleson-tx",
   "burlingame-ca",
+  "burlington-ma",
   "burlington-nc",
   "burlington-vt",
   "burnsville-mn",
@@ -98287,6 +99264,8 @@
   "chaska-mn",
   "chattanooga-tn",
   "cheektowaga-ny",
+  "chelmsford-ma",
+  "chelsea-ma",
   "chennai-in",
   "cherry-hill-nj",
   "chesapeake-va",
@@ -98337,6 +99316,7 @@
   "commerce-ga",
   "commerce-township-mi",
   "concord-ca",
+  "concord-ma",
   "concord-nc",
   "concord-nh",
   "conroe-tx",
@@ -98390,10 +99370,12 @@
   "danbury-ct",
   "dania-beach-fl",
   "dansville-ny",
+  "danvers-ma",
   "danville-ca",
   "danville-in",
   "danville-ky",
   "danville-va",
+  "daphne-al",
   "darien-ct",
   "darien-il",
   "davenport-fl",
@@ -98415,6 +99397,7 @@
   "deerfield-beach-fl",
   "deerfield-il",
   "deerwood-mn",
+  "deforest-wi",
   "dekalb-il",
   "del-mar-ca",
   "delafield-wi",
@@ -98442,6 +99425,7 @@
   "downers-grove-il",
   "downingtown-pa",
   "doylestown-pa",
+  "dracut-ma",
   "draper-ut",
   "dublin-ca",
   "dublin-ga",
@@ -98453,6 +99437,7 @@
   "dunedin-fl",
   "dunwoody-ga",
   "durham-nc",
+  "duxbury-ma",
   "eagan-mn",
   "eagle-river-ak",
   "easley-sc",
@@ -98460,12 +99445,14 @@
   "east-palo-alto-ca",
   "east-peoria-il",
   "east-troy-wi",
+  "easton-ma",
   "easton-pa",
   "eastpointe-mi",
   "eatonton-ga",
   "eau-claire-wi",
   "eden-nc",
   "eden-prairie-mn",
+  "edgerton-wi",
   "edgewater-fl",
   "edgewood-nm",
   "edina-mn",
@@ -98511,9 +99498,11 @@
   "eustis-fl",
   "evanston-il",
   "evansville-in",
+  "everett-ma",
   "everett-wa",
   "evergreen-co",
   "evergreen-park-il",
+  "ewa-beach-hi",
   "excelsior-springs-mo",
   "exeter-ca",
   "fair-oaks-ca",
@@ -98571,12 +99560,14 @@
   "fountain-hills-az",
   "fountain-valley-ca",
   "fowler-ca",
+  "foxborough-ma",
   "framingham-ma",
   "frankford-de",
   "frankfort-il",
   "frankfort-ky",
   "franklin-ga",
   "franklin-in",
+  "franklin-ma",
   "franklin-tn",
   "franklin-va",
   "frederick-co",
@@ -98681,6 +99672,7 @@
   "gurnee-il",
   "hagerstown-md",
   "haines-city-fl",
+  "haleiwa-hi",
   "hallandale-beach-fl",
   "haltom-city-tx",
   "hamilton-oh",
@@ -98713,6 +99705,7 @@
   "haverhill-ma",
   "havertown-pa",
   "havre-de-grace-md",
+  "hawaii-kai-hi",
   "hawkinsville-ga",
   "hawthorne-nj",
   "hays-ks",
@@ -98745,6 +99738,7 @@
   "hilliard-oh",
   "hillsboro-or",
   "hillsborough-nc",
+  "hilo-hi",
   "hilton-head-island-sc",
   "hingham-ma",
   "hinsdale-il",
@@ -98764,6 +99758,7 @@
   "hooksett-nh",
   "hope-mills-nc",
   "hopkinsville-ky",
+  "hopkinton-ma",
   "horn-lake-ms",
   "hot-springs-ar",
   "houma-la",
@@ -98822,14 +99817,18 @@
   "juneau-ak",
   "jupiter-fl",
   "jurupa-valley-ca",
+  "kailua-hi",
   "kalamazoo-mi",
   "kalispell-mt",
+  "kaneohe-hi",
   "kankakee-il",
   "kannapolis-nc",
   "kanpur-in",
   "kansas-city-ks",
   "kansas-city-mo",
+  "kapolei-hi",
   "katy-tx",
+  "kauai-hi",
   "kearney-ne",
   "keizer-or",
   "keller-tx",
@@ -99004,6 +100003,8 @@
   "lufkin-tx",
   "lynchburg-va",
   "lyndhurst-nj",
+  "lynn-ma",
+  "lynnfield-ma",
   "lynnwood-wa",
   "macomb-township-mi",
   "macon-ga",
@@ -99014,6 +100015,7 @@
   "magnolia-tx",
   "mahwah-nj",
   "maitland-fl",
+  "malden-ma",
   "malvern-pa",
   "manassas-va",
   "manchester-nh",
@@ -99024,6 +100026,7 @@
   "manitowoc-wi",
   "manlius-ny",
   "manor-tx",
+  "mansfield-ma",
   "mansfield-oh",
   "mansfield-tx",
   "manteca-ca",
@@ -99036,6 +100039,7 @@
   "marietta-oh",
   "marion-ar",
   "marshall-tx",
+  "marshfield-ma",
   "martinez-ca",
   "martinsburg-wv",
   "martinsville-in",
@@ -99058,6 +100062,7 @@
   "meadville-pa",
   "mebane-nc",
   "mechanicsburg-pa",
+  "medford-ma",
   "medford-or",
   "media-pa",
   "medina-oh",
@@ -99079,6 +100084,7 @@
   "mesquite-nv",
   "mesquite-tx",
   "metairie-la",
+  "methuen-ma",
   "miami-beach-fl",
   "miami-fl",
   "miami-gardens-fl",
@@ -99098,7 +100104,9 @@
   "midlothian-tx",
   "midwest-city-ok",
   "milan-oh",
+  "milford-ma",
   "milford-mi",
+  "mililani-hi",
   "mill-creek-wa",
   "mill-valley-ca",
   "millbrae-ca",
@@ -99108,6 +100116,8 @@
   "milliken-co",
   "milpitas-ca",
   "milton-ga",
+  "milton-ma",
+  "milton-wi",
   "milwaukee-wi",
   "milwaukie-or",
   "minden-la",
@@ -99155,6 +100165,7 @@
   "mount-airy-nc",
   "mount-dora-fl",
   "mount-holly-nc",
+  "mount-horeb-wi",
   "mount-juliet-tn",
   "mount-laurel-nj",
   "mount-lebanon-pa",
@@ -99323,6 +100334,7 @@
   "navidad-con-ninos-yerba-buena-ar",
   "navidad-con-ninos-zarate-ar",
   "nebraska-city-ne",
+  "needham-ma",
   "neenah-wi",
   "neosho-mo",
   "new-albany-in",
@@ -99335,6 +100347,7 @@
   "new-castle-pa",
   "new-cumberland-pa",
   "new-delhi-in",
+  "new-glarus-wi",
   "new-hartford-ny",
   "new-haven-ct",
   "new-haven-in",
@@ -99377,6 +100390,7 @@
   "normal-il",
   "norman-ok",
   "norristown-pa",
+  "north-andover-ma",
   "north-bend-wa",
   "north-charleston-sc",
   "north-east-md",
@@ -99476,6 +100490,7 @@
   "palm-harbor-fl",
   "palm-springs-ca",
   "palmdale-ca",
+  "palmer-ak",
   "palmetto-bay-fl",
   "panama-city-fl",
   "papillion-ne",
@@ -99493,6 +100508,8 @@
   "pasco-wa",
   "paso-robles-ca",
   "pathanamthitta-in",
+  "peabody-ma",
+  "pearl-city-hi",
   "pearland-tx",
   "pekin-il",
   "pembroke-pines-fl",
@@ -99591,6 +100608,7 @@
   "rancho-santa-margarita-ca",
   "randolph-nj",
   "rapid-city-sd",
+  "reading-ma",
   "reading-pa",
   "red-bank-nj",
   "redding-ca",
@@ -99604,6 +100622,7 @@
   "reno-nv",
   "renton-wa",
   "reston-va",
+  "revere-ma",
   "reynoldsburg-oh",
   "rialto-ca",
   "richardson-tx",
@@ -99628,6 +100647,7 @@
   "rockford-il",
   "rockledge-fl",
   "rocklin-ca",
+  "rockport-ma",
   "rockport-tx",
   "rockville-centre-ny",
   "rockville-md",
@@ -99716,12 +100736,14 @@
   "sarasota-fl",
   "saratoga-ca",
   "saratoga-springs-ny",
+  "saugus-ma",
   "sausalito-ca",
   "savage-mn",
   "savannah-ga",
   "schaumburg-il",
   "schenectady-ny",
   "schertz-tx",
+  "scituate-ma",
   "scottsdale-az",
   "scranton-pa",
   "seaford-de",
@@ -99800,6 +100822,7 @@
   "spokane-valley-wa",
   "spokane-wa",
   "spotsylvania-courthouse-va",
+  "spring-green-wi",
   "spring-hill-fl",
   "spring-hill-tn",
   "spring-tx",
@@ -99830,19 +100853,24 @@
   "stockton-ca",
   "stoneham-ma",
   "stony-point-ny",
+  "stoughton-ma",
+  "stoughton-wi",
   "stow-oh",
   "streamwood-il",
   "strongsville-oh",
   "stuart-fl",
+  "sudbury-ma",
   "suffolk-va",
   "sugar-land-tx",
   "suisun-city-ca",
   "summerfield-nc",
   "summerville-sc",
   "sumter-sc",
+  "sun-prairie-wi",
   "sunrise-fl",
   "surprise-az",
   "sutter-creek-ca",
+  "swampscott-ma",
   "swedesboro-nj",
   "syracuse-ny",
   "syracuse-ut",
@@ -99853,6 +100881,7 @@
   "tappan-ny",
   "tarpon-springs-fl",
   "tarrytown-ny",
+  "taunton-ma",
   "tavares-fl",
   "taylor-mi",
   "taylors-falls-mn",
@@ -99862,6 +100891,7 @@
   "temple-tx",
   "terre-haute-in",
   "terrell-tx",
+  "tewksbury-ma",
   "texas-city-tx",
   "the-colony-tx",
   "the-villages-fl",
@@ -99912,6 +100942,7 @@
   "vandalia-oh",
   "venice-fl",
   "vernon-hills-il",
+  "verona-wi",
   "vestal-ny",
   "vestavia-hills-al",
   "victoria-tx",
@@ -99928,9 +100959,12 @@
   "vista-ca",
   "voorhees-nj",
   "waco-tx",
+  "waianae-hi",
+  "waipahu-hi",
   "wake-forest-nc",
   "wallington-nj",
   "walnut-creek-ca",
+  "walpole-ma",
   "waltham-ma",
   "wantage-nj",
   "wantagh-ny",
@@ -99944,6 +100978,7 @@
   "wasilla-ak",
   "waterford-ct",
   "waterloo-ia",
+  "watertown-ma",
   "watertown-wi",
   "watsonville-ca",
   "waukee-ia",
@@ -99975,6 +101010,7 @@
   "westerly-ri",
   "westfield-in",
   "westfield-nj",
+  "westford-ma",
   "westlake-oh",
   "westland-mi",
   "westminster-ca",
@@ -99983,6 +101019,7 @@
   "westminster-sc",
   "westmont-il",
   "weston-fl",
+  "weston-ma",
   "westwood-ma",
   "weymouth-ma",
   "wheat-ridge-co",
@@ -100002,8 +101039,10 @@
   "willoughby-oh",
   "wilmette-il",
   "wilmington-de",
+  "wilmington-ma",
   "wilmington-nc",
   "wilsonville-or",
+  "winchester-ma",
   "windsor-ca",
   "windsor-co",
   "windsor-ct",
@@ -100013,6 +101052,7 @@
   "winter-haven-fl",
   "winter-park-fl",
   "winter-springs-fl",
+  "woburn-ma",
   "woodbridge-nj",
   "woodbridge-va",
   "woodburn-or",
