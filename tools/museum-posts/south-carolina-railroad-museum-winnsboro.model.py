@@ -157,7 +157,7 @@ xmas = f'''<section class="rtt-mp-sec amx amx-trips amx-xmas" id="christmas" ari
 <h3 class="amx-h3">If the Twilight Express is full</h3>
 <ul class="amx-dos" role="list"><li><b>Ride by day instead.</b> Santa&rsquo;s North Pole Express still had seats on December 12 and 19 when we checked, and Santa visits every seat on it too. <a class="amx-link" href="{NPE}">Santa&rsquo;s North Pole Express in Winnsboro: dates and tickets</a></li><li><b>Next year in Winnsboro.</b> The Twilight Express runs the first three Fridays and Saturdays of December, and it sold out early this year. {al("twilight-2027", "Tell me when 2027 tickets open")}</li></ul>
 <h3 class="amx-h3" id="fares">What the Christmas trains cost</h3>
-<div class="amx-tbl scrm-fares"><table><caption class="rtt-sr">South Carolina Railroad Museum Christmas train fares, 2026</caption><thead><tr><th scope="col">Train and seat</th><th scope="col">Fare</th><th scope="col">What comes with it</th></tr></thead><tbody>
+<div class="amx-tbl"><table><caption class="rtt-sr">South Carolina Railroad Museum Christmas train fares, 2026</caption><thead><tr><th scope="col">Train and seat</th><th scope="col">Fare</th><th scope="col">What comes with it</th></tr></thead><tbody>
 <tr><th scope="row">Santa&rsquo;s North Pole Express, Coach</th><td>$25, ages 3 and up</td><td>A bench seat in a Chicago &amp; North Western commuter car and Santa&rsquo;s visit</td></tr>
 <tr><th scope="row">Santa&rsquo;s North Pole Express, Coach lap child</th><td>Free, ages 0 to 2</td><td>At least one Coach seat bought for each lap child</td></tr>
 <tr><th scope="row">Santa&rsquo;s North Pole Express, Dining Car</th><td>$30, every rider, babies included</td><td>A four-person table in the 1924 Pullman diner, a light snack and a drink</td></tr>
@@ -348,11 +348,12 @@ ids = {n.get("@id") for n in G}
 dangling = re.findall(r'\{"@id": "([^"]*#event-[^"]*)"\}', json.dumps(ld))
 assert not dangling, dangling
 
-# page-only styles: the fare table's words wrap (as on Heart of Dixie), and the breadcrumb's current page gets the mute
-# ink (axe, 3.9 to 1; the crumb sits outside .amx-page, so the rule does not name it)
-PAGE_CSS = ('<style id="amx-css-scrm">.rtt-post.rtt-post .amx-tbl.scrm-fares table{min-width:520px}'
-            '.rtt-post.rtt-post .amx-tbl.scrm-fares td{white-space:normal!important}'
-            '.rtt-post.rtt-post .amx-tbl.scrm-fares td:nth-child(3){font:400 14.5px/1.45 "Nunito",sans-serif!important;color:#5f554f}'
+# page-only styles: the fare table is a plain <div class="amx-tbl"> so the Worker stacks it into cards on phones (QA
+# Dec 9: with an extra class it kept its table layout and ran past the column at 320 to 390px); on wider screens its
+# words wrap, as on Heart of Dixie. The breadcrumb's current page gets the mute ink (axe, 3.9 to 1; the crumb sits
+# outside .amx-page, so the rule does not name it)
+PAGE_CSS = ('<style id="amx-css-scrm">.rtt-post.rtt-post #christmas .amx-tbl td{white-space:normal!important}'
+            '.rtt-post.rtt-post #christmas .amx-tbl:not(.amx-tbl--stack) td:nth-child(3){font:400 14.5px/1.45 "Nunito",sans-serif!important;color:#5f554f}'
             '.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}'
             '.rtt-post.rtt-post section.amx>h2 em,.rtt-post.rtt-post h2#faq em{font-style:normal}'
             '#people .amx-trip__act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}'
