@@ -44,3 +44,14 @@ Northern Virginia; Hampton Roads and Virginia Beach; Roanoke, Lynchburg and Danv
 **7. Held out of Google** (`RTT_NOINDEX`, `FLAGSHIP_HOLD`): the guide, its weekend page and the 3 new event pages. At
 release the guide and weekend page come out; the event pages stay held. Later: 301 `/christmas-events/virginia` and the
 member town pages to this guide.
+
+**Dec 9 2026, after Matt's review (PR #876):**
+- No sign-up gate panel, December calendar, town search or "Looking further afield" list on the state page (`state=True`
+  in `reg_va.py`; the region guides are unchanged).
+- Search Console, 90 days: statewide queries are mostly Christmas trains (the train guide's) and "christmas events
+  virginia" has almost none yet, so the title drops the season word: "Virginia Christmas Events 2026: 38 Kids
+  Activities, 10 Free". The best-known events already have pages that rank (Light Up the Tracks' event page 1,222
+  impressions and 81 clicks at position 4.2; GardenFest 922; Legendary Santa 571; Norfolk's Garden of Lights 206), so the
+  new `guideSkip` setting keeps them out of the description, which names Monticello's Family Holiday Tour (the landmark)
+  and Winter Wander. The weekend page leads with the Fredericksburg Candlelight Tour (December 12 and 13 only).
+- The description says "across Virginia" (a wk-cities file with `placeWord` "state").
