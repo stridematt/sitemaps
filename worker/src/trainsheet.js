@@ -164,16 +164,19 @@ const TF_CSS = `<style id="rtt-tf-css">
 @media (forced-colors:active){.tf-o[aria-selected=true],.tf-xp[aria-selected=true]{outline:2px solid Highlight}}
 </style>`;
 
-/* the sheet; it reads the finder through window.rttTF and keeps no state of its own between visits */
-function tfClient(IC, tries) {
-  // Cloudflare's Rocket Loader can run the finder's script after this one: wait for it (up to 15 seconds)
+/* the sheet; it reads the finder (or, on a state page, the ride data) through window.rttTF and keeps no state of its own between visits */
+function tfClient(IC, C, tries) {
+  // C: { mode: "hub" | "page", st: the page's state code ("" for every state), hub: the hub's address }.
+  // The hub's finder sets window.rttTF; on a state page tfPage sets it once the ride data has loaded. Cloudflare's
+  // Rocket Loader can run either one after this script: wait for it (up to 15 seconds on the hub; pages wait for a tap).
   var w = window, d = document, F = w.rttTF; if (d.getElementById("tf-r")) return;
-  if (!F) { if ((tries || 0) < 150) setTimeout(function () { tfClient(IC, (tries || 0) + 1); }, 100); return; }
+  if (!F) { if ((tries || 0) < 150) setTimeout(function () { tfClient(IC, C, (tries || 0) + 1); }, 100); return; }
+  var HUBM = C.mode !== "page", SC = C.st || "", HUB = C.hub || "/christmas-train-rides";
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var KIND = { lic: "Polar Express", santa: "Santa on board", steam: "Steam trains", u30: "Under $30", short: "An hour or less", after: "After Christmas", sensory: "Sensory-friendly" };
   function ic(n, c) { return '<svg class="' + (c || "tf-i") + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + IC[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function track(n, p) { try { p = p || {}; p.page_path = location.pathname; if (w.gtag) w.gtag("event", n, p); else if (w.dataLayer) w.dataLayer.push(Object.assign({ event: n }, p)); } catch (e) {} }
+  function track(n, p) { try { p = p || {}; p.page_path = location.pathname; if (!HUBM) p.surface = "state_page"; if (w.gtag) w.gtag("event", n, p); else if (w.dataLayer) w.dataLayer.push(Object.assign({ event: n }, p)); } catch (e) {} }
   function mark(s, q) { s = esc(s); var ws = String(q || "").toLowerCase().split(/\s+/).filter(function (x) { return x.length > 1; }).map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }); if (!ws.length) return s; try { return s.replace(new RegExp("\\b(" + ws.join("|") + ")", "gi"), "<mark>$1</mark>"); } catch (e) { return s; } }
   function ymd(t) { return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
   var TODAY = ymd(new Date());
@@ -184,17 +187,22 @@ function tfClient(IC, tries) {
   function price(r) { return r.fr || (r.low === 0 ? "Free" : r.low > 0 ? "From $" + r.low : ""); }
   function mi(r) { return r.d != null ? (r.d < 1 ? "under 1 mi" : Math.round(r.d).toLocaleString() + " mi") : ""; }
 
-  // the rides the finder can show (sold-out and finished rides are already left out of R by the Worker; ended in the
-  // browser's own day too), and every state with them
+  // the rides that can be served (sold-out and finished rides are left out by the Worker; ended in the browser's own
+  // day too), and every state with them
   var RS = F.R.filter(function (r) { return r.stt !== "sold" && r.stt !== "ended" && (!r.end || r.end >= TODAY); });
   var ST = {}, NAME2ST = {};
   Object.keys(F.G.s).forEach(function (k) { NAME2ST[F.G.s[k]] = k; });
   RS.forEach(function (r) { var s = ST[r.st] || (ST[r.st] = { n: 0, bk: 0 }); s.n++; if (r.bk) s.bk++; });
   var STATES = Object.keys(ST).filter(function (k) { return F.G.s[k]; }).sort(function (a, b) { return F.G.s[a].localeCompare(F.G.s[b]); });
+  var SN = SC ? F.G.s[SC] || "" : "";
+  var IN = SC ? RS.filter(function (r) { return r.st === SC; }) : RS;
+  // the middle of the page's state (for "near <state>" when it has no partner ride of its own)
+  var MID = null; if (SC && IN.length) { var la = 0, lo = 0; IN.forEach(function (r) { la += r.lat; lo += r.lon; }); MID = { lat: la / IN.length, lon: lo / IN.length }; }
 
-  // the visitor: the town the finder is set to, else Cloudflare's guess (near.json, no permission prompt)
-  var LOC = null, locWait = null;
+  // the visitor: the town the finder is set to, a "Near me" answer, else Cloudflare's guess (near.json, no prompt)
+  var LOC = null, locWait = null, GPS = null;
   function loc(cb) {
+    if (GPS) return cb(GPS);
     if (F.state.origin && F.state.label && F.state.label !== "you") return cb({ lat: F.state.origin.lat, lon: F.state.origin.lon, where: F.state.label, st: "" });
     if (F.state.origin) return cb({ lat: F.state.origin.lat, lon: F.state.origin.lon, where: "you", st: LOC && LOC.st || "" });
     if (LOC !== null) return cb(LOC || null);
@@ -213,95 +221,129 @@ function tfClient(IC, tries) {
       return (nextOf(a) || "9999").localeCompare(nextOf(b) || "9999") || a.ev.localeCompare(b.ev);
     });
   }
+  // on a state page, distances only when the visitor is near the state (no "2,140 mi" on a guide read from afar)
+  function nearState(o) { if (!o || !SC) return o; for (var i = 0; i < IN.length; i++) if (F.miles(o.lat, o.lon, IN[i].lat, IN[i].lon) <= 150) return o; return null; }
+  function whereOf(o) { return o && o.where && o.where !== "you" ? o.where : o ? "you" : ""; }
 
   /* ---------- the sheet ---------- */
   var root = d.createElement("div"); root.className = "tf-r"; root.id = "tf-r"; root.hidden = true;
-  root.innerHTML = '<div class="tf-sc" data-tf-x></div><div class="tf-p" role="dialog" aria-modal="true" aria-label="Find a Christmas train">'
-    + '<div class="tf-bar">' + ic("search") + '<input class="tf-in" id="tf-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="tf-ls" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Town, ZIP code, state or train" aria-label="Search Christmas trains">'
+  root.innerHTML = '<div class="tf-sc" data-tf-x></div><div class="tf-p" role="dialog" aria-modal="true" aria-label="' + (SN ? "Find a Christmas train in " + esc(SN) : "Find a Christmas train") + '">'
+    + '<div class="tf-bar">' + ic("search") + '<input class="tf-in" id="tf-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="tf-ls" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="' + (SN ? "Town, ZIP or train in " + esc(SN) : "Town, ZIP code, state or train") + '" aria-label="Search Christmas trains">'
     + '<button type="button" class="tf-b" data-tf-clr hidden aria-label="Clear the search">' + ic("x") + '</button><button type="button" class="tf-b" data-tf-x aria-label="Close the search"><span class="tf-k">Esc</span><span class="tf-cn">Cancel</span></button></div>'
     + '<div class="tf-ls" id="tf-ls" role="listbox" aria-label="Christmas trains, states and towns"></div>'
     + '<div class="tf-vh" role="status" aria-live="polite" data-tf-live></div>'
     + '<div class="tf-ft" aria-hidden="true"><span><span class="tf-k">&uarr;</span><span class="tf-k">&darr;</span>move</span><span><span class="tf-k">Enter</span>open</span><span><span class="tf-k">Esc</span>close</span><span>Every ride checked on the railroad&rsquo;s own site</span></div></div>';
   d.body.appendChild(root);
   var qi = root.querySelector("#tf-q"), ls = root.querySelector("#tf-ls"), clr = root.querySelector("[data-tf-clr]"), live = root.querySelector("[data-tf-live]");
-  var opener = null, act = -1, opts = [], inerted = [], seq = 0, tmr = 0, sentQ = "", lastQ = "", openedAt = 0;
+  var opener = null, act = -1, opts = [], inerted = [], seq = 0, tmr = 0, sentQ = "", openedAt = 0, PL = [], curView = "";
 
   // option markup: every choosable thing carries data-o and an id, and its action in data-a ("ride:i", "bk:i", ...)
   var oid = 0;
-  function opt(a, cls, inner, tag) { oid++; tag = tag || "div"; return "<" + tag + ' class="' + cls + '" role="option" aria-selected="false" id="tf-o' + oid + '" data-o data-a="' + esc(a) + '"' + (tag === "a" ? "" : "") + ">" + inner + "</" + tag + ">"; }
+  function opt(a, cls, inner, tag) { oid++; tag = tag || "div"; return "<" + tag + ' class="' + cls + '" role="option" aria-selected="false" id="tf-o' + oid + '" data-o data-a="' + esc(a) + '">' + inner + "</" + tag + ">"; }
   function bkBtn(r, pos, hero) {
     oid++;
-    return '<a class="tf-bk" role="option" aria-selected="false" id="tf-o' + oid + '" data-o data-a="bk:' + r.i + '" data-pos="' + pos + '" href="' + esc(r.bk) + '" target="_blank" rel="sponsored noopener" data-tr-book data-ke-skip data-no-rbo data-buy-go="train_sheet" data-ride="' + esc(r.rid || "") + '" data-name="' + esc(r.ev + " (" + r.town + ")") + '">' + ic("bolt") + (hero ? "Book now" : "Book") + '<span class="tf-vh"> ' + esc(r.ev) + " in " + esc(r.town) + " (opens FareHarbor in a new tab)</span></a>";
+    return '<a class="tf-bk" role="option" aria-selected="false" id="tf-o' + oid + '" data-o data-a="bk:' + r.i + '" data-pos="' + pos + '" href="' + esc(r.bk) + '" target="_blank" rel="sponsored noopener" data-tr-book data-ke-skip data-no-rbo data-buy-go="' + (HUBM ? "train_sheet" : "state_search") + '" data-ride="' + esc(r.rid || "") + '" data-name="' + esc(r.ev + " (" + r.town + ")") + '">' + ic("bolt") + (hero ? "Book now" : "Book") + '<span class="tf-vh"> ' + esc(r.ev) + " in " + esc(r.town) + " (opens FareHarbor in a new tab)</span></a>";
   }
+  function link(a, cls, inner, r) { return opt(a, cls, inner, "a").replace("<a ", '<a href="' + esc(r.pg) + '" '); }
   function rideMeta(r) { return esc(r.town) + ", " + esc(r.st) + (r.d != null ? " &middot; " + mi(r) : "") + (r.op ? " &middot; " + esc(r.op) : ""); }
-  function tags(r) { var t = ""; if (r.tags.indexOf("lic") > -1) t += '<span class="tf-tg tf-tg--lic">Polar Express</span>'; if (r.stt === "today") t += '<span class="tf-tg tf-tg--today">Today</span>'; else if (r.stt === "wk") t += '<span class="tf-tg tf-tg--wk">This weekend</span>'; return t; }
+  function tags(r) { var t = ""; if (r.stt === "today") t += '<span class="tf-tg tf-tg--today">Today</span>'; else if (r.stt === "wk") t += '<span class="tf-tg tf-tg--wk">This weekend</span>'; return t; }
   function card(r, pos, q) {   // a partner ride: gold card, the ride's page on the left, Book on the right
     var p = price(r), nx = when(r);
-    return '<div class="tf-xp">' + opt("ride:" + r.i, "tf-xm", tile(r) + '<span class="tf-t"><span class="tf-on">' + mark(r.ev, q) + tags(r) + '</span><span class="tf-om">' + rideMeta(r) + '</span><span class="tf-xb">' + (p ? '<span class="tf-xpr">' + esc(p) + "</span>" : "") + (nx ? '<span class="tf-xnx">' + esc(nx) + "</span>" : "") + "</span></span>", "a").replace("<a ", '<a href="' + esc(r.pg) + '" ') + bkBtn(r, pos) + "</div>";
+    return '<div class="tf-xp">' + link("ride:" + r.i, "tf-xm", tile(r) + '<span class="tf-t"><span class="tf-on">' + mark(r.ev, q) + tags(r) + '</span><span class="tf-om">' + rideMeta(r) + '</span><span class="tf-xb">' + (p ? '<span class="tf-xpr">' + esc(p) + "</span>" : "") + (nx ? '<span class="tf-xnx">' + esc(nx) + "</span>" : "") + "</span></span>", r) + bkBtn(r, pos) + "</div>";
   }
-  function hero(r, where) {
+  function hero(r, kicker) {
     var p = price(r), nx = when(r);
-    return '<div class="tf-hg"><div class="tf-hero">' + opt("ride:" + r.i, "tf-xm", '<span class="tf-hx">' + ic("train") + '</span><span class="tf-t"><span class="tf-hk">' + (where ? "Top pick near " + esc(where) : "Top pick to book now") + '</span><span class="tf-on">' + esc(r.ev) + '</span><span class="tf-om">' + rideMeta(r) + (p ? " &middot; " + esc(p) : "") + (nx ? " &middot; " + esc(nx) : "") + "</span></span>", "a").replace("<a ", '<a href="' + esc(r.pg) + '" ') + bkBtn(r, 0, true) + "</div></div>";
+    return '<div class="tf-hg"><div class="tf-hero">' + link("ride:" + r.i, "tf-xm", '<span class="tf-hx">' + ic("train") + '</span><span class="tf-t"><span class="tf-hk">' + esc(kicker) + '</span><span class="tf-on">' + esc(r.ev) + '</span><span class="tf-om">' + rideMeta(r) + (p ? " &middot; " + esc(p) : "") + (nx ? " &middot; " + esc(nx) : "") + "</span></span>", r) + bkBtn(r, 0, true) + "</div></div>";
   }
-  function row(r, q) { return opt("ride:" + r.i, "tf-o", tile(r) + '<span class="tf-t"><span class="tf-on">' + mark(r.ev, q) + tags(r) + '</span><span class="tf-om">' + rideMeta(r) + (price(r) ? " &middot; " + esc(price(r)) : "") + "</span></span>" + ic("arrow", "tf-ar"), "a").replace("<a ", '<a href="' + esc(r.pg) + '" '); }
+  function row(r, q) { return link("ride:" + r.i, "tf-o", tile(r) + '<span class="tf-t"><span class="tf-on">' + mark(r.ev, q) + tags(r) + '</span><span class="tf-om">' + rideMeta(r) + (price(r) ? " &middot; " + esc(price(r)) : "") + "</span></span>" + ic("arrow", "tf-ar"), r); }
   function head(t, right, gx) { return '<p class="tf-h" role="presentation">' + (gx ? "<span>" + ic("bolt", "tf-hs") + t + "</span>" : t) + (right ? "<small>" + right + "</small>" : "") + "</p>"; }
+  function group(label, rows, right) { return rows.length ? '<div class="tf-g" role="group" aria-label="' + esc(label) + '">' + head(esc(label), right) + rows.join("") + "</div>" : ""; }
   function bkGroup(list, title, q, max) {
     if (!list.length) return "";
     return '<div class="tf-g tf-gx" role="group" aria-label="' + esc(title) + '">' + head(esc(title), list.length > max ? list.length + " with open seats" : "", true) + list.slice(0, max).map(function (r, i) { return card(r, i + 1, q); }).join("") + '<p class="tf-fine">Partner rides with seats open through Rally&rsquo;s FareHarbor link. Rally may earn a commission at no cost to you.</p></div>';
   }
-  function stateGrid(only) {
-    var list = only || STATES;
-    return '<div class="tf-sts">' + list.map(function (k) { var s = ST[k]; return opt("st:" + k, "tf-st" + (s.bk ? " tf-st--bk" : ""), "<span>" + esc(F.G.s[k]) + "</span><b>" + (s.bk ? '<em class="tf-sbk">' + ic("bolt") + s.bk + "</em>" : "") + s.n + '<span class="tf-vh"> Christmas trains' + (s.bk ? ", " + s.bk + " to book instantly" : "") + "</span></b>", "button").replace("<button ", '<button type="button" '); }).join("") + "</div>";
+  function stateGrid() {
+    return '<div class="tf-sts">' + STATES.map(function (k) { var s = ST[k]; return opt("st:" + k, "tf-st" + (s.bk ? " tf-st--bk" : "") + (k === SC ? " tf-st--on" : ""), "<span>" + esc(F.G.s[k]) + "</span><b>" + (s.bk ? '<em class="tf-sbk">' + ic("bolt") + s.bk + "</em>" : "") + s.n + '<span class="tf-vh"> Christmas trains' + (s.bk ? ", " + s.bk + " to book instantly" : "") + "</span></b>", "button").replace("<button ", '<button type="button" '); }).join("") + "</div>";
   }
+  function stateBlock(title) { return '<div class="tf-g" role="group" aria-label="' + esc(title) + '">' + head(esc(title), ic("bolt", "tf-hs") + " to book instantly, then every train") + stateGrid() + "</div>"; }
   function chip(a, icn, label, cls) { return opt(a, "tf-ch" + (cls ? " " + cls : ""), ic(icn) + label, "button").replace("<button ", '<button type="button" '); }
+  function o0(a, icon, t, m) { return opt(a, "tf-o", '<span class="tf-ib">' + icon + '</span><span class="tf-t"><span class="tf-on">' + t + '</span><span class="tf-om">' + m + "</span></span>" + ic("arrow", "tf-ar")); }
+  function allBtn(label, a) { return opt(a || "all:", "tf-all", label + ic("arrow"), "div"); }
 
   function paint(html, n) {
     ls.innerHTML = html; opts = [].slice.call(ls.querySelectorAll("[data-o]")); act = -1; qi.removeAttribute("aria-activedescendant");
     if (n != null) live.textContent = n ? n + (n === 1 ? " result" : " results") : "No matches";
   }
+  // partner rides for the page: the state's own, else the closest ones to the state (or to the visitor)
+  function partners(o, list) {
+    var bk = list.filter(function (r) { return r.bk && (!o || r.d <= 250); });
+    if (bk.length || !SC) return { list: bk, label: SC ? " in " + SN : o ? " near " + whereOf(o) : "" };
+    var c = o || MID; return { list: rank(RS.filter(function (r) { return r.bk; }), c).filter(function (r) { return r.d <= 200; }), label: " near " + (o ? whereOf(o) : SN) };
+  }
+  var QUICK = function () { return '<div class="tf-g" role="group" aria-label="Quick picks">' + head("Quick picks") + '<div class="tf-qk">'
+    + chip("near:", "locate", "Near me") + chip("view:wk", "cal", "This weekend") + chip("kind:bk", "bolt", "Book instantly", "tf-ch--bk") + chip("kind:santa", "hat", "Santa on board") + chip("kind:steam", "steam", "Steam trains") + chip("kind:u30", "tag", "Under $30") + chip("kind:sensory", "heart", "Sensory-friendly") + chip("kind:lic", "train", "Polar Express")
+    + "</div></div>"; };
 
   /* views */
   function home(view) {
     var my = ++seq;
-    loc(function (o) {
+    loc(function (o0v) {
       if (my !== seq) return;
-      var all = rank(RS.slice(), o), bk = all.filter(function (r) { return r.bk && (!o || r.d <= 250); });
-      var where = o && o.where && o.where !== "you" ? o.where : o ? "you" : "";
-      var h = "";
-      if (view === "states") { h += '<div class="tf-g" role="group" aria-label="Pick your state">' + head("Pick your state", ic("bolt", "tf-hs") + " to book instantly, then every train") + stateGrid() + "</div>"; paint(h, STATES.length); return; }
-      if (view === "trains") {
-        h += bkGroup(bk, where ? "Book instantly near " + where : "Book instantly", "", 3);
+      var o = view === "near" ? o0v : nearState(o0v), scope = view === "near" ? RS : IN;
+      var all = rank(scope.slice(), o), P = partners(o, all), bk = P.list, h = "";
+      var inS = SN ? " in " + SN : "", W = whereOf(o);
+      if (view === "states") { paint(stateBlock(SC ? "Christmas trains in another state" : "Pick your state"), STATES.length); return; }
+      if (view === "bk") {
+        h += bkGroup(bk, "Book instantly" + P.label, "", 12);
+        if (!bk.length) h += '<p class="tf-nt">No partner rides with open seats right now. Every train' + esc(inS) + " is below, closest first.</p>" + group("Every Christmas train" + inS, all.slice(0, 12).map(function (r) { return row(r, ""); }));
+        paint(h, bk.length); return;
+      }
+      if (view === "trains" || view === "near") {
+        h += bkGroup(bk, "Book instantly" + (view === "near" && W ? " near " + W : P.label), "", 3);
         var rest = all.filter(function (r) { return bk.slice(0, 3).indexOf(r) < 0; });
-        h += '<div class="tf-g" role="group" aria-label="Every Christmas train">' + head("Every Christmas train", o ? "closest first" : "soonest first") + rest.slice(0, 40).map(function (r) { return row(r, ""); }).join("") + "</div>";
-        if (rest.length > 40) h += opt("all:", "tf-all", "See all " + all.length + " trains in the list" + ic("arrow"), "div");
+        h += group(view === "near" ? "Christmas trains near " + (W || "you") : "Every Christmas train" + inS, rest.slice(0, view === "near" ? 15 : 60).map(function (r) { return row(r, ""); }), o ? "closest first" : "soonest first");
+        if (view === "trains" && HUBM && rest.length > 60) h += allBtn("See all " + all.length + " trains in the list");
         paint(h, all.length); return;
       }
       if (view === "wk") {
-        var wk = all.filter(function (r) { return r.stt === "today" || r.stt === "wk"; });
-        h += bkGroup(wk.filter(function (r) { return r.bk && (!o || r.d <= 250); }), "Book instantly for this weekend", "", 3);
-        h += '<div class="tf-g" role="group" aria-label="Running this weekend">' + head("Running this weekend", o ? "closest first" : "") + wk.filter(function (r) { return !(r.bk && (!o || r.d <= 250)); }).slice(0, 12).map(function (r) { return row(r, ""); }).join("") + "</div>";
-        if (!wk.length) h = '<p class="tf-nt">No Christmas trains run this weekend. Pick your state to see what runs next.</p>' + '<div class="tf-g">' + head("Pick your state") + stateGrid() + "</div>";
+        var wk = all.filter(function (r) { return r.stt === "today" || r.stt === "wk"; }), wbk = wk.filter(function (r) { return r.bk && (!o || r.d <= 250); });
+        h += bkGroup(wbk, "Book instantly for this weekend", "", 3);
+        h += group("Running this weekend" + inS, wk.filter(function (r) { return wbk.indexOf(r) < 0; }).slice(0, 15).map(function (r) { return row(r, ""); }), o ? "closest first" : "");
+        if (!wk.length) h = '<p class="tf-nt">No Christmas trains run' + esc(inS) + " this weekend. Here is what runs next.</p>" + bkGroup(bk, "Book instantly" + P.label, "", 3) + group("Coming up" + inS, all.slice(0, 8).map(function (r) { return row(r, ""); }));
         paint(h, wk.length); return;
       }
-      // the home sheet: the best ride to book, more to book, quick picks, your state, every state, popular rides
-      if (bk.length) h += hero(bk[0], where) + bkGroup(bk.slice(1), where ? "More to book instantly near " + where : "More to book instantly", "", 3);
-      h += '<div class="tf-g" role="group" aria-label="Quick picks">' + head("Quick picks") + '<div class="tf-qk">'
-        + chip("near:", "locate", "Near me") + chip("view:wk", "cal", "This weekend") + chip("kind:bk", "bolt", "Book instantly", "tf-ch--bk") + chip("kind:lic", "star", "Polar Express") + chip("kind:santa", "hat", "Santa on board") + chip("kind:steam", "steam", "Steam trains") + chip("kind:u30", "tag", "Under $30") + chip("kind:sensory", "heart", "Sensory-friendly")
-        + "</div></div>";
-      var mine = o && o.st && ST[o.st] ? o.st : "";
-      if (mine) h += '<div class="tf-g" role="group" aria-label="Your state">' + head("Your state") + o0("st:" + mine, ic("map"), "Christmas trains in " + esc(F.G.s[mine]), ST[mine].n + (ST[mine].n === 1 ? " ride" : " rides") + (ST[mine].bk ? ", " + ST[mine].bk + " to book instantly" : "")) + "</div>";
-      h += '<div class="tf-g" role="group" aria-label="Pick your state">' + head("Pick your state", ic("bolt", "tf-hs") + " to book instantly, then every train") + stateGrid() + "</div>";
-      var pop = all.filter(function (r) { return !r.bk && r.tags.indexOf("lic") > -1; }).slice(0, 4);
-      if (pop.length) h += '<div class="tf-g" role="group" aria-label="The Polar Express">' + head("The Polar Express", o ? "closest first" : "") + pop.map(function (r) { return row(r, ""); }).join("") + "</div>";
+      if (view && view.indexOf("k:") === 0) {
+        var k = view.slice(2), kl = all.filter(function (r) { return r.tags.indexOf(k) > -1; });
+        if (!kl.length && SC) kl = rank(RS.filter(function (r) { return r.tags.indexOf(k) > -1; }), o || MID).slice(0, 8);
+        var kb = kl.filter(function (r) { return r.bk; });
+        h += bkGroup(kb, "Book instantly: " + KIND[k], "", 3);
+        h += group(KIND[k] + (kl.length && kl[0].st === SC ? inS : " nearby"), kl.filter(function (r) { return kb.slice(0, 3).indexOf(r) < 0; }).slice(0, 12).map(function (r) { return row(r, ""); }));
+        if (!kb.length && bk.length) h += bkGroup(bk.slice(0, 2), "Or book instantly" + P.label, "", 2);
+        if (!kl.length) h = '<p class="tf-nt">No ' + esc(KIND[k]) + " rides here this season.</p>" + bkGroup(bk, "Book instantly" + P.label, "", 3);
+        paint(h, kl.length); return;
+      }
+      // the home sheet: the best ride to book, more to book, quick picks, then the state's trains or every state
+      if (bk.length) h += hero(bk[0], SC ? (bk[0].st === SC ? "Top pick in " + SN : "Top pick near " + SN) : W ? "Top pick near " + W : "Top pick to book now") + bkGroup(bk.slice(1), "More to book instantly" + P.label, "", 3);
+      h += QUICK();
+      if (SC) {
+        var rest2 = all.filter(function (r) { return bk.slice(0, 4).indexOf(r) < 0; });
+        h += group("Every Christmas train" + inS, rest2.slice(0, 8).map(function (r) { return row(r, ""); }), o ? "closest first" : "soonest first");
+        if (rest2.length > 8) h += allBtn("See all " + IN.length + " Christmas trains" + esc(inS), "view:trains");
+        h += stateBlock("Christmas trains in another state");
+      } else {
+        var mine = o && o.st && ST[o.st] ? o.st : "";
+        if (mine) h += '<div class="tf-g" role="group" aria-label="Your state">' + head("Your state") + o0("st:" + mine, ic("map"), "Christmas trains in " + esc(F.G.s[mine]), ST[mine].n + (ST[mine].n === 1 ? " ride" : " rides") + (ST[mine].bk ? ", " + ST[mine].bk + " to book instantly" : "")) + "</div>";
+        h += stateBlock("Pick your state");
+        var pop = all.filter(function (r) { return !r.bk && r.tags.indexOf("lic") > -1; }).slice(0, 4);
+        h += group("The Polar Express", pop.map(function (r) { return row(r, ""); }), o ? "closest first" : "");
+      }
       paint(h, null);
-      if (view === "states") ls.querySelector(".tf-sts").scrollIntoView({ block: "start" });
     });
   }
-  function o0(a, icon, t, m) { return opt(a, "tf-o", '<span class="tf-ib">' + icon + '</span><span class="tf-t"><span class="tf-on">' + t + '</span><span class="tf-om">' + m + "</span></span>" + ic("arrow", "tf-ar")); }
 
-  // a place for the query: a ZIP area, a nickname, a state, a town the finder knows (else null; "See every train"
-  // still runs the finder's full submit, which also looks up any U.S. town)
-  function place(I, raw) {
+  // a place for the query: a ZIP area, a nickname, a state, a town with a ride (else null; the U.S. place list is
+  // asked next, so any town works)
+  function place(I) {
     if (I.zip) { var c = F.TS_Z3[I.zip.slice(0, 3)]; if (c) return { lat: c[0], lon: c[1], label: "ZIP " + I.zip }; }
     var q = I.q; if (!q) return null;
     if (F.TS_ALIAS[q]) { var a = F.TS_ALIAS[q].split("|"), t0 = F.tsTown(F.norm(a[0]), a[1]); if (t0) return { lat: t0.lat, lon: t0.lon, label: t0.n + ", " + t0.st, town: t0 }; }
@@ -311,60 +353,69 @@ function tfClient(IC, tries) {
     var s = F.suggestions(q).filter(function (x) { return x.type === "town"; })[0]; if (s && F.norm(s.t.n).indexOf(q) === 0) return { lat: s.t.lat, lon: s.t.lon, label: s.label, town: s.t };
     return null;
   }
-  function results(v) {
-    var my = ++seq, raw = F.norm(v), I = F.tsIntent(v), P = place(I, raw), kinds = I.kinds;
+  function results(v, P0) {
+    var my = ++seq, raw = F.norm(v), I = F.tsIntent(v), P = P0 || place(I), kinds = I.kinds;
+    // on a state page, kinds alone ("santa", "polar express") stay in the state
+    if (!P && !I.q && SC) P = { st: SC, label: SN };
     var go = function (o) {
       if (my !== seq) return;
+      if (P && P.st && SC) o = nearState(o);
       var base = RS.filter(function (r) { return kinds.every(function (k) { return r.tags.indexOf(k) > -1; }); });
       var words = I.q, named = [], nearL = [], h = "", n = 0, label = "";
       // rides named by the words (name, railroad, town), unless the words were a place
       if (words && words.length > 1 && !(P && !P.st && P.town && F.norm(P.town.n) === words)) named = base.filter(function (r) { var s = F.norm(r.ev + " " + r.op + " " + r.town); return words.split(" ").every(function (x) { return s.indexOf(x) > -1; }); });
       if (P && P.st) { nearL = rank(base.filter(function (r) { return r.st === P.st; }), o); label = P.label; }
       else if (P) { nearL = rank(base.slice(), P).filter(function (r) { return r.d <= 200; }); if (nearL.length < 3) nearL = rank(base.slice(), P).slice(0, 6); label = P.label; }
-      else if (!words) { nearL = rank(base.slice(), o); label = o && o.where && o.where !== "you" ? o.where : o ? "you" : ""; }
+      else if (!words) { nearL = rank(base.slice(), o); label = whereOf(o); }
       named = rank(named, P && !P.st ? P : o);
+      if (SC) named.sort(function (a, b) { return (b.st === SC) - (a.st === SC); });
       var bk = [], seen = {};
-      named.concat(nearL).forEach(function (r) { if (r.bk && !seen[r.i] && (r.d == null || r.d <= 250)) { seen[r.i] = 1; bk.push(r); } });
+      named.concat(nearL).forEach(function (r) { if (r.bk && !seen[r.i] && ((P && P.st && r.st === P.st) || r.d == null || r.d <= 250)) { seen[r.i] = 1; bk.push(r); } });
       var other = named.concat(nearL).filter(function (r) { if (seen[r.i]) return false; seen[r.i] = 1; return true; });
       var kl = kinds.map(function (k) { return KIND[k]; }).filter(Boolean).join(", ");
-      h += bkGroup(bk, "Book instantly" + (label ? (P && P.st ? " in " : " near ") + label : ""), words, 3);
-      var more = bk.slice(3);
-      var title = (kl || "Christmas trains") + (label ? (P && P.st ? " in " : " near ") + label : "");
-      var rowsL = more.concat(other).slice(0, 8);
-      if (rowsL.length) h += '<div class="tf-g" role="group" aria-label="' + esc(title) + '">' + head(esc(title), P && !P.st ? "closest first" : "") + rowsL.map(function (r) { return row(r, words); }).join("") + "</div>";
+      var lab = label ? (P && P.st ? " in " : " near ") + label : "";
+      h += bkGroup(bk, "Book instantly" + lab, words, 3);
+      var rowsL = bk.slice(3).concat(other).slice(0, 8);
+      h += group((kl || "Christmas trains") + lab, rowsL.map(function (r) { return row(r, words); }), P && !P.st ? "closest first" : "");
       n = bk.length + other.length;
       // nothing to book among the matches (every Polar Express sells on its railroad's own site): the closest partner
       // rides of any kind follow the matches, so there is always a ride to book in the sheet
+      var pick2 = "";
       if (!bk.length && n) {
-        var ctr = P && !P.st ? P : o, alt = rank(RS.filter(function (r) { return r.bk; }), ctr).filter(function (r) { return !ctr || r.d <= 250; }).slice(0, 2);
-        var aw = P && !P.st ? P.label : o && o.where && o.where !== "you" ? o.where : P && P.st ? F.G.s[P.st] : "";
-        if (P && P.st) alt = rank(RS.filter(function (r) { return r.bk && r.st === P.st; }), o).slice(0, 2);
-        PICK2 = alt.length ? bkGroup(alt, "Or book instantly" + (aw ? (P && P.st ? " in " : " near ") + aw : ""), "", 2) : "";
-      } else PICK2 = "";
-      // places: towns and states from the finder's own suggestions
-      var pl = I.q ? F.suggestions(I.q).filter(function (s) { return s.type !== "ride"; }).slice(0, 4) : [];
-      if (pl.length) h += '<div class="tf-g" role="group" aria-label="Places">' + head("Places") + pl.map(function (s, i) { return o0((s.type === "state" ? "st:" + s.st : "town:" + i), ic(s.type === "state" ? "map" : "pin"), mark(s.label, I.q), s.type === "state" ? ((ST[s.st] ? ST[s.st].n : 0) + " Christmas trains in the state") : "Christmas trains closest to " + esc(s.label)); }).join("") + "</div>";
-      PL = pl;
-      h += PICK2;
-      if (!n && !pl.length) {
-        h = '<p class="tf-nt">Nothing by that name yet. Press Enter and we look up any U.S. town, or pick your state.</p>';
-        var tb = rank(RS.filter(function (r) { return r.bk; }), o).slice(0, 3);
-        h += bkGroup(tb, o && o.where ? "Book instantly near " + o.where : "Book instantly", "", 3) + '<div class="tf-g">' + head("Pick your state") + stateGrid() + "</div>";
+        var ctr = P && !P.st ? P : o || MID, alt = rank(RS.filter(function (r) { return r.bk && (!P || !P.st || r.st === P.st); }), ctr).filter(function (r) { return !ctr || r.d <= 250; }).slice(0, 2);
+        pick2 = bkGroup(alt, "Or book instantly" + (P && P.st ? " in " + P.label : P ? " near " + P.label : o ? " near " + whereOf(o) : ""), "", 2);
       }
-      h += opt("all:", "tf-all", "See every train for &ldquo;" + esc(v) + "&rdquo;" + ic("arrow"), "div");
+      // places: towns and states from the suggestions
+      var pl = I.q ? F.suggestions(I.q).filter(function (s) { return s.type !== "ride"; }).slice(0, 4) : [];
+      h += group("Places", pl.map(function (s, i) { return o0((s.type === "state" ? "st:" + s.st : "town:" + i), ic(s.type === "state" ? "map" : "pin"), mark(s.label, I.q), s.type === "state" ? ((ST[s.st] ? ST[s.st].n : 0) + " Christmas trains in the state") : "Christmas trains closest to " + esc(s.label)); }));
+      PL = pl; h += pick2;
+      if (!n && !pl.length) {
+        // not a ride or a town with a ride: any U.S. town, from the place list, then the answer again
+        if (!P0 && words && F.tsPlace) { var st0 = null, nm = words, ww = words.split(" "); if (ww.length > 1 && F.TS_ST[ww[ww.length - 1]] && F.TS_ST[ww[ww.length - 1]].length === 2) { st0 = F.TS_ST[ww[ww.length - 1]]; nm = ww.slice(0, -1).join(" "); }
+          F.tsPlace(nm, st0, function (p) { if (my === seq && p) results(v, { lat: p[2], lon: p[3], label: p[0] + ", " + p[1] }); }); }
+        h = '<p class="tf-nt">Nothing by that name yet. Try a town, a ZIP code or the name of a ride.</p>';
+        var tb = partners(o, rank(IN.slice(), o));
+        h += bkGroup(tb.list, "Book instantly" + tb.label, "", 3) + stateBlock(SC ? "Christmas trains in another state" : "Pick your state");
+      }
+      h += allBtn(HUBM ? "See every train for &ldquo;" + esc(v) + "&rdquo;" : "Search every Christmas train for &ldquo;" + esc(v) + "&rdquo;");
       paint(h, n);
-      clearTimeout(tmr); tmr = setTimeout(function () { if (raw && raw !== sentQ) { sentQ = raw; track("search", { search_term: raw.slice(0, 80), source: "train_sheet", results: n }); } }, 1400);
+      clearTimeout(tmr); tmr = setTimeout(function () { if (raw && raw !== sentQ) { sentQ = raw; track("search", { search_term: raw.slice(0, 80), source: HUBM ? "train_sheet" : "state_search", results: n }); } }, 1400);
     };
     if (P && !P.st) go(null); else loc(go);
   }
-  var PL = [], PICK2 = "";
-  function update() { var v = qi.value; clr.hidden = !v; if (v.trim().length >= 2) results(v.trim()); else home(curView); lastQ = v; }
+  function update() { var v = qi.value; clr.hidden = !v; if (v.trim().length >= 2) results(v.trim()); else home(curView); }
 
   /* actions */
-  function toList(scroll) { close(); setTimeout(function () { var h = d.getElementById("xm-head"); if (h && scroll !== false) h.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }, 30); }
+  function toList() { close(); setTimeout(function () { var h = d.getElementById("xm-head"); if (h) h.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }, 30); }
   function setKind(k) {
     var b = d.querySelector('.rtt-xm [data-f="' + k + '"]');
     if (b && b.getAttribute("aria-pressed") !== "true") b.click(); else if (!b) { F.tsFilters([k]); F.render(false); }
+  }
+  function view(v) { curView = v; qi.value = ""; clr.hidden = true; home(v); qi.focus(); }
+  function nearMe() {
+    if (!navigator.geolocation) { view("near"); return; }
+    paint('<p class="tf-nt">Finding the Christmas trains closest to you&hellip;</p>', null);
+    navigator.geolocation.getCurrentPosition(function (p) { GPS = { lat: p.coords.latitude, lon: p.coords.longitude, where: "you", st: "" }; view("near"); }, function () { view("near"); }, { timeout: 8000, maximumAge: 6e5 });
   }
   function run(el, how) {
     var a = (el.getAttribute("data-a") || "").split(":"), t = a[0], v = a.slice(1).join(":"), pos = opts.indexOf(el);
@@ -372,12 +423,21 @@ function tfClient(IC, tries) {
     if (t === "ride") { var r = F.R[+v]; track("train_sheet_select", Object.assign(base, { ride: r.rid || r.ev, bk: r.bk ? 1 : 0 })); if (how === "key") location.href = r.pg; return; }
     if (t === "bk") { var rb = F.R[+v]; track("train_sheet_select", Object.assign(base, { ride: rb.rid || rb.ev, bk: 1 })); if (how === "key") { w.open(el.href, "_blank", "noopener"); } return; }
     track("train_sheet_select", base);
-    if (t === "st") { F.input.value = F.G.s[v]; F.pick({ type: "state", st: v, label: F.G.s[v] }, true); toList(); return; }
-    if (t === "town") { var s = PL[+v]; if (s) { F.pick(s, true); toList(); } return; }
-    if (t === "near") { close(); var nb = d.getElementById("xm-loc"); if (nb) nb.click(); toList(); return; }
-    if (t === "view") { curView = v; qi.value = ""; update(); qi.focus(); track("train_sheet_quick", { pick: v }); return; }
-    if (t === "kind") { track("train_sheet_quick", { pick: v }); setKind(v); toList(); return; }
-    if (t === "all") { var q = qi.value.trim(); close(); if (q) { F.input.value = q; F.submit(); } toList(); return; }
+    if (t === "view") { track("train_sheet_quick", { pick: v }); view(v); return; }
+    if (HUBM) {
+      if (t === "st") { F.input.value = F.G.s[v]; F.pick({ type: "state", st: v, label: F.G.s[v] }, true); toList(); return; }
+      if (t === "town") { var s = PL[+v]; if (s) { F.pick(s, true); toList(); } return; }
+      if (t === "near") { close(); var nb = d.getElementById("xm-loc"); if (nb) nb.click(); toList(); return; }
+      if (t === "kind") { track("train_sheet_quick", { pick: v }); setKind(v); toList(); return; }
+      if (t === "all") { var q = qi.value.trim(); close(); if (q) { F.input.value = q; F.submit(); } toList(); return; }
+      return;
+    }
+    // a state page: everything answers inside the sheet, other states open their guide
+    if (t === "st") { if (v === SC) view("trains"); else location.href = F.G.g[v] || HUB; return; }
+    if (t === "town") { var s2 = PL[+v]; if (s2) { qi.value = s2.label; clr.hidden = false; results(s2.label, s2.type === "state" ? { st: s2.st, label: s2.label } : { lat: s2.t.lat, lon: s2.t.lon, label: s2.label }); } return; }
+    if (t === "near") { track("train_sheet_quick", { pick: "near" }); nearMe(); return; }
+    if (t === "kind") { track("train_sheet_quick", { pick: v }); view(v === "bk" ? "bk" : "k:" + v); return; }
+    if (t === "all") { var q2 = qi.value.trim(); location.href = HUB + (q2 ? "?q=" + encodeURIComponent(q2) : ""); return; }
   }
   ls.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-o]"); if (!el) return;
@@ -393,38 +453,39 @@ function tfClient(IC, tries) {
   root.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { e.preventDefault(); close(); return; }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); move(e.key === "ArrowDown" ? 1 : -1); return; }
-    if (e.key === "Enter" && e.target === qi) { e.preventDefault(); if (act > -1 && opts[act]) run(opts[act], "key"); else if (qi.value.trim()) run(ls.querySelector('[data-a="all:"]') || qi, "key"); return; }
+    if (e.key === "Enter" && e.target === qi) { e.preventDefault(); if (act > -1 && opts[act]) run(opts[act], "key"); else if (qi.value.trim()) { var first = ls.querySelector('[data-a^="bk:"],[data-a^="ride:"]'); run(HUBM || !first ? ls.querySelector('[data-a="all:"]') || qi : first, "key"); } return; }
     if (e.key === "Tab") { var f = [].slice.call(root.querySelectorAll("input,button:not([hidden]),a[href]")).filter(function (x) { return x.offsetParent !== null; }); if (!f.length) return; var i = f.indexOf(d.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
   });
   root.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-tf-x]")) close(); });
   clr.addEventListener("click", function () { qi.value = ""; curView = ""; update(); qi.focus(); });
 
-  var curView = "";
-  function open(view, from, btn) {
+  function open(v, from, btn) {
     if (!root.hidden) return;
-    opener = btn || d.activeElement; curView = view || ""; openedAt = Date.now(); sentQ = "";
-    var cur = F.input.value && F.state.label && F.input.value !== F.state.label ? F.input.value : "";
-    qi.value = view ? "" : cur; root.hidden = false; d.documentElement.style.overflow = "hidden";
+    opener = btn || d.activeElement; curView = v || ""; openedAt = Date.now(); sentQ = "";
+    var cur = HUBM && F.input.value && F.state.label && F.input.value !== F.state.label ? F.input.value : "";
+    qi.value = v ? "" : cur; root.hidden = false; d.documentElement.style.overflow = "hidden";
     inerted = [].filter.call(d.body.children, function (x) { return x !== root && !x.inert && x.tagName !== "SCRIPT"; }); inerted.forEach(function (x) { x.inert = true; });
-    update(); setTimeout(function () { qi.focus(); if (view === "states") { var g = ls.querySelector(".tf-sts"); if (g) g.scrollIntoView({ block: "start" }); } }, 20);
-    track("train_sheet_open", { from: from || "pill", view: view || "home" });
+    if (v === "near") nearMe(); else update();
+    setTimeout(function () { qi.focus(); if (v === "states") { var g = ls.querySelector(".tf-sts"); if (g) g.scrollIntoView({ block: "start" }); } }, 20);
+    track("train_sheet_open", { from: from || "pill", view: v || "home" });
   }
   function close() {
     if (root.hidden) return; root.hidden = true; d.documentElement.style.overflow = ""; inerted.forEach(function (x) { x.inert = false; }); inerted = [];
-    clearTimeout(tmr); var raw = F.norm(qi.value); if (raw && raw !== sentQ && Date.now() - openedAt > 800) { sentQ = raw; track("search", { search_term: raw.slice(0, 80), source: "train_sheet" }); }
+    clearTimeout(tmr); var raw = F.norm(qi.value); if (raw && raw !== sentQ && Date.now() - openedAt > 800) { sentQ = raw; track("search", { search_term: raw.slice(0, 80), source: HUBM ? "train_sheet" : "state_search" }); }
     if (opener && opener.focus && d.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
   }
   w.rttTrainSheet = { open: open, close: close };
 
-  /* the ticket: the pill opens the sheet; the quick selectors act on the list or open a view */
+  /* the hero: the pill opens the sheet; the quick selectors act on the list (hub) or open a view (both) */
   var pill = d.getElementById("tf-open"), pt = d.getElementById("tf-pill-t");
   if (pill) pill.addEventListener("click", function () { open("", "pill", pill); });
-  function syncPill() { if (!pt) return; var l = F.state.label && F.state.label !== "you" ? F.state.label : F.state.label === "you" ? "Near you" : ""; pt.textContent = l || "Town, ZIP, state or train"; pill.classList.toggle("tf-pill--on", !!l); syncQuick(); }
+  function syncPill() { if (!pt || !HUBM) return; var l = F.state.label && F.state.label !== "you" ? F.state.label : F.state.label === "you" ? "Near you" : ""; pt.textContent = l || "Town, ZIP, state or train"; pill.classList.toggle("tf-pill--on", !!l); syncQuick(); }
   function syncQuick() { [].forEach.call(d.querySelectorAll("[data-tfq]"), function (b) { var k = b.getAttribute("data-tfq"); if (KIND[k] || k === "bk") b.setAttribute("aria-pressed", F.state.filters[k] ? "true" : "false"); }); }
   [].forEach.call(d.querySelectorAll("[data-tfq]"), function (b) {
     var k = b.getAttribute("data-tfq");
     b.addEventListener("click", function () {
-      track("train_sheet_quick", { pick: k, where: "ticket" });
+      track("train_sheet_quick", { pick: k, where: "hero" });
+      if (!HUBM) { open(k === "lic" ? "k:lic" : k, "quick_" + k, b); return; }
       if (k === "states" || k === "trains" || k === "wk") { open(k, "quick_" + k, b); return; }
       var f = d.querySelector('.rtt-xm [data-f="' + k + '"]'); if (f) f.click(); else { F.state.filters[k] = !F.state.filters[k]; F.render(false); }
       F.state.bkAuto = false; syncQuick();
@@ -432,16 +493,50 @@ function tfClient(IC, tries) {
     });
   });
   // the finder's heading changes on every render: the pill and the chips follow it
-  var hd = d.getElementById("xm-head"); if (hd && w.MutationObserver) new MutationObserver(syncPill).observe(hd, { childList: true, characterData: true, subtree: true });
+  var hd = d.getElementById("xm-head"); if (HUBM && hd && w.MutationObserver) new MutationObserver(syncPill).observe(hd, { childList: true, characterData: true, subtree: true });
   syncPill();
-  // the email gate and the booking sheet stay out of the way of the sheet's Book buttons (data-ke-skip, data-no-rbo)
+  // a tap that came before the data: open now
+  if (w.__tfWant) { var wv = w.__tfWant; w.__tfWant = null; open(wv[0], wv[1], wv[2]); }
   // warm the visitor's location while the page is idle, so the first open shows rides near them at once
   (w.requestIdleCallback || setTimeout)(function () { loc(function () {}); });
 }
 
+/* a state page has no finder: this builds the same interface from /christmas-train-rides/sheet.json */
+function tfPage(J) {
+  var w = window;
+  function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\bsaint\b/g, "st").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function miles(a, b, c, d) { var t = Math.PI / 180, h = Math.pow(Math.sin((c - a) * t / 2), 2) + Math.cos(a * t) * Math.cos(c * t) * Math.pow(Math.sin((d - b) * t / 2), 2); return 2 * 3958.8 * Math.asin(Math.sqrt(h)); }
+  var R = J.r.map(function (a, i) { return { i: i, ev: a[0], town: a[1], st: a[2], lat: a[3], lon: a[4], start: a[5], end: a[6], when: a[7], low: a[8], tags: a[9] ? a[9].split(",") : [], op: a[10], pg: a[11], nx: a[12] || [], stt: a[13] || "", fr: a[14] || "", bk: a[15] || "", rid: a[16] || "" }; });
+  var TOWNS = [], seenT = {}; R.forEach(function (r) { var k = norm(r.town) + "|" + r.st; if (!seenT[k]) { seenT[k] = 1; TOWNS.push({ n: r.town, st: r.st, lat: r.lat, lon: r.lon }); } });
+  var TS_ST = {}; Object.keys(J.s).forEach(function (k) { TS_ST[norm(J.s[k])] = k; TS_ST[k.toLowerCase()] = TS_ST[k.toLowerCase()] || k; });
+  var KIND = [[/ (the )?polar express | polar /, "lic"], [/ steam( engine| locomotive)?s? /, "steam"], [/ santa( claus)?s? | north pole /, "santa"], [/ sensory( friendly)? | autism | autistic /, "sensory"], [/ after christmas | new years? /, "after"], [/ cheap | budget | affordable | under (\$ )?30 /, "u30"], [/ short | toddlers? | an hour or less | under an hour /, "short"]];
+  var FILL = {}; ("christmas xmas holiday holidays train trains ride rides railroad railway railroads excursion excursions trip trips near nearby around in for kids kid family families the a an best closest nearest top tickets ticket to with and of on at my area show find me 2026 2027 events event").split(" ").forEach(function (x) { FILL[x] = 1; });
+  function tsIntent(v) {
+    var n = " " + norm(v) + " ", I = { kinds: [], near: false, zip: null, q: "" };
+    var z = n.match(/ (\d{5})( \d{4})? /); if (z) { I.zip = z[1]; n = n.replace(z[0], " "); }
+    if (/ (near me|nearby|close to me|closest to me|around me|my location|close by) /.test(n)) { I.near = true; n = n.replace(/ (near me|nearby|close to me|closest to me|around me|my location|close by) /g, " "); }
+    KIND.forEach(function (k) { if (k[0].test(n)) { I.kinds.push(k[1]); n = n.replace(k[0], " "); } });
+    var ws = n.trim().split(/\s+/).filter(Boolean); I.q = ws.join(" "); if (!J.a[I.q]) I.q = ws.filter(function (x) { return !FILL[x]; }).join(" ");
+    return I;
+  }
+  function tsTown(name, st) { for (var i = 0; i < TOWNS.length; i++) if (norm(TOWNS[i].n) === name && (!st || TOWNS[i].st === st)) return TOWNS[i]; return null; }
+  function suggestions(q) {
+    var n = norm(q); if (n.length < 2) return []; var out = [];
+    Object.keys(J.s).forEach(function (k) { if (norm(J.s[k]).indexOf(n) === 0 || k.toLowerCase() === n) out.push({ type: "state", st: k, label: J.s[k] }); });
+    for (var i = 0; i < TOWNS.length && out.length < 6; i++) if (norm(TOWNS[i].n).indexOf(n) === 0) out.push({ type: "town", t: TOWNS[i], label: TOWNS[i].n + ", " + TOWNS[i].st });
+    return out;
+  }
+  function tsPlace(name, st, cb) {
+    if (!w.fetch || name.length < 3) { cb(null); return; }
+    fetch("/rtt/geo/us/" + name.slice(0, 2) + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (S) { var rows = S && S[name]; if (rows && st) rows = rows.filter(function (r) { return r[1] === st; }); cb(rows && rows.length ? rows[0] : null); }, function () { cb(null); });
+  }
+  function tsNear(cb) { if (!w.fetch) { cb(null); return; } fetch("/christmas-train-rides/near.json", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { cb(j && j.lat != null ? j : null); }, function () { cb(null); }); }
+  w.rttTF = { R: R, T: TOWNS, G: { s: J.s, g: J.g }, state: { origin: null, label: "", filters: {} }, tsIntent: tsIntent, tsTown: tsTown, tsPlace: tsPlace, tsNear: tsNear, suggestions: suggestions, TS_Z3: J.z, TS_ALIAS: J.a, TS_ST: TS_ST, norm: norm, miles: miles, render: function () {}, tsFilters: function () {} };
+}
+
 // Wrangler's build (keepNames) puts __name(...) calls inside functions; this one is sent to the page as text, where that
 // helper does not exist, so the page script brings its own (it only names the function, which nothing here needs)
-export const TF_JS = `<script id="rtt-tf-js">(function(){var __name=function(f){return f};(${tfClient.toString()})(${JSON.stringify(IC)});})();</script>`;
+export const TF_JS = `<script id="rtt-tf-js">(function(){var __name=function(f){return f};(${tfClient.toString()})(${JSON.stringify(IC)},{mode:"hub"});})();</script>`;
 
 // Apply to the hub page after trHubNight. Each step checks its anchor and does nothing when it is missing, so a
 // Squarespace edit to the ticket leaves the old search working rather than half replaced.
@@ -459,4 +554,67 @@ export function trSheet(html) {
   out = out.replace("</head>", TF_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
   return b > 0 ? out.slice(0, b) + TF_JS + out.slice(b) : out + TF_JS;
+}
+
+/* ---------- the same search in the hero of every state guide (Dec 9 2026) ----------
+   Matt: "i want this search functionality in the hero section of every state page so they can just search, click train
+   and book. prioritize instant book and fareharbor". trGuideTop (trains.js) calls trSheetHero on every state guide and
+   on the by-state guide. The guide has no finder underneath, so the sheet reads /christmas-train-rides/sheet.json (every
+   ride that can be served, built by trSheetData in trains.js) on the first tap or when the browser is idle, and answers
+   everything inside the sheet: the state's partner rides first (else the closest ones to the state), then every train
+   in the state, this weekend, near me, kinds, any town or ZIP; another state opens its guide. */
+const tfPill = (sn) => `<div class="tf-fw"><button type="button" class="tf-pill" id="tf-open" aria-haspopup="dialog" aria-describedby="tf-pill-h">${svg("search", "tf-pill__i")}<span class="tf-pill__t" id="tf-pill-t">${sn ? `<span class="tf-l">Search Christmas trains in ${sn}</span><span class="tf-s">Search ${sn}</span>` : "Town, ZIP, state or train"}</span><kbd class="tf-pill__k" aria-hidden="true">Find trains</kbd></button><span class="tf-vh" id="tf-pill-h">Opens the Christmas train search</span></div>`;
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function tfHeroHtml(o) {
+  const sn = esc(o.sn || ""), q = (k, ic, label, n, cls) => `<li><button type="button" class="tf-q${cls ? " " + cls : ""}" data-tfq="${k}"${k === "trains" || k === "states" ? ' aria-haspopup="dialog"' : ""}>${svg(ic)}<span>${label}</span>${n ? `<b class="tf-qn">${n}</b>` : ""}${k === "trains" || k === "states" ? svg("down", "tf-i tf-dn") : ""}</button></li>`;
+  return `<div class="tf-gh" role="search" aria-label="${sn ? `Find a Christmas train in ${sn}` : "Find a Christmas train"}">${tfPill(o.sn ? sn : "")}`
+    + `<ul class="tf-quick" role="list" aria-label="Quick picks">`
+    + q("bk", "bolt", o.nbk ? "Book instantly" : "Book instantly nearby", o.nbk || 0, "tf-q--bk")
+    + (o.nwk ? q("wk", "cal", "This weekend", o.nwk) : "")
+    + q("near", "locate", "Near me")
+    + q("trains", "train", o.st ? "Pick a train" : "Every train")
+    + q("states", "map", o.st ? "Other states" : "Pick your state")
+    + `</ul></div>`;
+}
+const TF_GH_CSS = `<style id="rtt-tf-gh-css">
+.rtt-gh .tf-gh{position:relative;z-index:2;margin:18px 0 6px;max-width:640px;width:100%}
+.rtt-gh>.tf-gh{order:3!important}
+.rtt-gh .tf-pill{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:0;padding:0 8px 0 18px;border:0;border-radius:999px;background:#fff;color:#14213d;font:inherit;font-family:"Nunito",system-ui,sans-serif;font-size:17px;text-align:left;cursor:pointer;box-shadow:0 10px 30px -12px rgba(0,0,0,.55);transition:box-shadow .15s,transform .15s;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.rtt-gh .tf-pill:hover{box-shadow:0 14px 34px -12px rgba(0,0,0,.65)}.rtt-gh .tf-pill:active{transform:scale(.995)}
+.rtt-gh .tf-pill:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+.rtt-gh .tf-s{display:none}
+.rtt-gh .tf-pill__i{flex:none;width:22px;height:22px;color:#b4232a}
+.rtt-gh .tf-pill__t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#55607a;font-weight:600}
+.rtt-gh .tf-pill__k{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border:0;border-radius:999px;background:#c8102e;color:#fff;font:800 15px/1 "Nunito",system-ui,sans-serif;letter-spacing:.01em}
+.rtt-gh .tf-quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0!important;padding:0!important;list-style:none}
+.rtt-gh .tf-quick>li{margin:0!important;padding:0!important;list-style:none}.rtt-gh .tf-quick>li::before,.rtt-gh .tf-quick>li::marker{content:none}
+.rtt-gh .tf-q{display:inline-flex;align-items:center;gap:7px;min-height:42px;margin:0;padding:0 14px 0 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:700 14.5px/1 "Nunito",system-ui,sans-serif;cursor:pointer;white-space:nowrap;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .12s,transform .12s;box-sizing:border-box}
+.rtt-gh .tf-q:hover{background:rgba(255,255,255,.18)}.rtt-gh .tf-q:active{transform:scale(.97)}.rtt-gh .tf-q:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.rtt-gh .tf-q .tf-i{width:17px;height:17px;flex:none;color:#f2c14e}.rtt-gh .tf-q .tf-dn{width:15px;height:15px;margin-left:-2px;color:rgba(255,255,255,.7)}
+.rtt-gh .tf-q--bk{background:#f2c14e;border-color:#f2c14e;color:#14213d}.rtt-gh .tf-q--bk .tf-i{color:#14213d}.rtt-gh .tf-q--bk:hover{background:#ffd76a}
+.rtt-gh .tf-qn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.2);font-size:12.5px;font-weight:800}.rtt-gh .tf-q--bk .tf-qn{background:#14213d;color:#f2c14e}
+.tf-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tf-st--on{box-shadow:inset 0 0 0 2px #1f3762}
+@media (max-width:560px){.rtt-gh .tf-l{display:none}.rtt-gh .tf-s{display:inline}.rtt-gh .tf-gh{margin:14px 0 4px}.rtt-gh .tf-pill{min-height:54px;padding:0 6px 0 14px;gap:10px;font-size:16px}.rtt-gh .tf-pill__k{min-height:40px;padding:0 14px;font-size:14px}.rtt-gh .tf-quick{flex-wrap:nowrap;overflow-x:auto;margin:12px -24px 0!important;padding:0 24px 4px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rtt-gh .tf-quick::-webkit-scrollbar{display:none}}
+@media (prefers-reduced-motion:reduce){.rtt-gh .tf-pill,.rtt-gh .tf-q{transition:none}}
+</style>`;
+// the sheet's own styles (shared with the hub): everything in TF_CSS that is not the hub's ticket
+const TF_SHEET_CSS = TF_CSS.replace(/^\.rtt-xm [^\n]*\n/gm, "").replace(/^@media \(max-width:560px\)\{\.rtt-xm[^\n]*\n/m, "").replace('id="rtt-tf-css"', 'id="rtt-tf-sheet-css"');
+const tfPageJs = (st) => `<script id="rtt-tf-js">(function(){var __name=function(f){return f};var IC=${JSON.stringify(IC)},C={mode:"page",st:${JSON.stringify(st || "")},hub:"/christmas-train-rides"};
+var tfClient=${tfClient.toString()};
+var tfPage=${tfPage.toString()};
+var go=0,d=document;function load(){if(go)return;go=1;fetch("/christmas-train-rides/sheet.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(J){tfPage(J);tfClient(IC,C)}).catch(function(){go=0;var p=d.getElementById("tf-open");if(window.__tfWant&&p){window.__tfWant=null;location.href="/christmas-train-rides"}})}
+d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#tf-open,[data-tfq]");if(!b||window.rttTrainSheet)return;e.preventDefault();e.stopPropagation();var k=b.getAttribute("data-tfq")||"";window.__tfWant=[k==="lic"?"k:lic":k,b.id==="tf-open"?"pill":"quick_"+k,b];load()},true);
+(window.requestIdleCallback||function(f){setTimeout(f,2500)})(load,{timeout:4000});})();</script>`;
+
+// the hero search on a state guide (o: { st: the state code, "" for every state; sn: its name; nbk: rides to book
+// instantly; nwk: rides this weekend }). Goes right after the guide's <h1>, before the "Live on Christmas Eve" link.
+export function trSheetHero(html, o) {
+  if (html.includes('id="rtt-tf-js"') || !html.includes('class="blog-item-top-wrapper rtt-gh"')) return html;
+  const at = html.indexOf('class="blog-item-top-wrapper rtt-gh"'), h1 = html.indexOf("</h1></div>", at); if (h1 < 0) return html;
+  const cut = h1 + "</h1></div>".length;
+  let out = html.slice(0, cut) + tfHeroHtml(o) + html.slice(cut);
+  out = out.replace("</head>", TF_SHEET_CSS + TF_GH_CSS + "</head>");
+  const b = out.lastIndexOf("</body>");
+  return b > 0 ? out.slice(0, b) + tfPageJs(o.st) + out.slice(b) : out + tfPageJs(o.st);
 }

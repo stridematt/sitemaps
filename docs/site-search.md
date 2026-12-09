@@ -115,6 +115,19 @@ search's design, built only from rides the finder can show (no sold-out or finis
   `data-buy-go="train_sheet"`, so `fareharbor_paid_click` arrives with `from: train_sheet`.
 - Test: `worker/test/trainsheet.test.mjs`.
 
+**The same search in every state guide's hero (Dec 9 2026).** Matt: "i want this search functionality in the hero
+section of every state page so they can just search, click train and book. prioritize instant book and fareharbor".
+`trGuideTop` (trains.js) calls `trSheetHero` on all 50 state guides and the by-state guide: the pill sits right under
+the title (before "Live on Christmas Eve"), with Book instantly (the state's count of partner rides with seats), This
+weekend, Near me, Pick a train and Other states. A guide has no finder underneath, so the sheet loads
+`/christmas-train-rides/sheet.json` (`trSheetData`: every ride that can be served; Book links only for rides with seats
+through Rally's FareHarbor link; nicknames and ZIP areas) when the browser is idle or on the first tap, and answers
+inside the sheet: the state's top partner ride (else the closest partner rides to the state), more to book, every
+train in the state, this weekend, near me (GPS, else Cloudflare's location), kinds, any town or ZIP (the U.S. place
+list); another state opens its guide; "Search every Christmas train" opens the hub with `?q=`. Distances show only
+when the visitor is within 150 miles of the state. GA4 as on the hub, with `source: state_search` on `search`,
+`surface: state_page` on the sheet's events, and `fareharbor_paid_click` with `from: state_search`.
+
 **The finder itself:**
 
 `trains.js`: `tsIntent` reads ZIP codes, "near me", kinds (`TS_KIND`: licensed Polar Express, steam, Santa, sensory and

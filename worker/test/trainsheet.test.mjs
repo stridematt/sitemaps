@@ -101,3 +101,52 @@ assert.ok(sheet.querySelectorAll(".tf-st").length === 2, "the state picker lists
 sheet.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait();
 assert.equal(sheet.hidden, true, "Escape closes the sheet");
 console.log("trainsheet: ok");
+
+// 3. the state guides' hero search (trSheetHero) and its data (trSheetData)
+import { trSheetHero } from "../src/trainsheet.js";
+import * as TR from "../src/trains.js";
+{
+  const GUIDE = `<html><head></head><body><div class="blog-item-top-wrapper rtt-gh"><nav class="rtt-tr__bc"></nav><p class="rtt-gh__eb">Updated</p><div class="blog-item-title"><h1>Christmas Train Rides in Ohio</h1></div><a class="rtt-gh__live" href="/christmas-live-around-the-world">Live</a></div><main></main></body></html>`;
+  const g = trSheetHero(GUIDE, { st: "OH", sn: "Ohio", nbk: 2, nwk: 3 });
+  assert.ok(g.indexOf('class="tf-gh"') > g.indexOf("</h1></div>") && g.indexOf('class="tf-gh"') < g.indexOf("rtt-gh__live"), "the search sits between the title and the live link");
+  assert.match(g, /data-tfq="bk"[\s\S]*?Book instantly[\s\S]*?<b class="tf-qn">2<\/b>/, "Book instantly first, with the state's count");
+  assert.ok(g.includes('data-tfq="states"') && g.includes('data-tfq="trains"') && g.includes('data-tfq="near"'), "pick a train, other states and near me");
+  assert.equal(trSheetHero(g, { st: "OH", sn: "Ohio" }), g, "running twice changes nothing");
+  assert.equal(trSheetHero("<html><head></head><body><h1>x</h1></body></html>", { st: "OH" }), "<html><head></head><body><h1>x</h1></body></html>", "no guide hero, no change");
+  const pj = (g.match(/<script id="rtt-tf-js">([\s\S]*?)<\/script>/) || [])[1]; assert.ok(pj, "the page script is added"); new Function(pj);
+
+  // the data: every ride that can be served, partner links only where Rally's FareHarbor link has seats
+  const day = new Date(); const ymd2 = (n) => new Date(day.getTime() + n * 864e5).toISOString().slice(0, 10);
+  const base = { state: "ohio", st: "OH", guide: "/blog/christmas-train-ride-ohio", tz: "-05:00", about: [], included: "", length: "1 hour", minutes: 60, best_ages: "", ages: [], times: [], dates: [], exact: false, licensed: false, santa: true, steam: false, evening: false, dinner: false, sensory: false, free: false, sold_out: false, few_left: false, lat: 40, lng: -83, museum: null, event: null, railroad: "Railroad", station: "Depot", season: "", price_low: 20, price_high: 20, start: ymd2(-2), end: ymd2(20) };
+  const DATA = { generated: "x", season: 2026, total: { trains: 3 }, states: {}, city_pages: [], city_near: {}, trains: [
+    { ...base, id: "oh-a", anchor: "ride-a", name: "North Pole Express at A Railroad", town: "Lebanon", book: "https://example.test/a", page: "/christmas-train-rides/ohio/a" },
+    { ...base, id: "oh-b", anchor: "ride-b", name: "Sold Train at B Railroad", town: "Findlay", sold_out: true, book: "https://example.test/b", page: "/christmas-train-rides/ohio/b" },
+    { ...base, id: "oh-c", anchor: "ride-c", name: "Old Train at C Railroad", town: "Orrville", start: ymd2(-30), end: ymd2(-5), book: "https://example.test/c", page: "/christmas-train-rides/ohio/c" }] };
+  const J = TR.trSheetData(TR.trIndex(DATA, null));
+  assert.deepEqual(J.r.map((x) => x[16]), ["oh-a"], "sold-out and finished rides are left out");
+  assert.equal(J.r[0][15], "", "no Book link without seats through Rally's FareHarbor link");
+  assert.equal(J.g.OH, "/blog/christmas-train-ride-ohio"); assert.equal(J.s.OH, "Ohio");
+  assert.ok(J.a.dfw && J.z["441"], "nicknames and ZIP areas for the search");
+
+  // the sheet on a state page, from that data shape
+  const row = (i, o) => [o.ev, o.town, o.st, o.lat, -82, ymd2(-2), ymd2(20), "", 25, o.tags, "Railroad", "/christmas-train-rides/x/" + i, [ymd2(2)], "wk", "From $25", o.bk || "", "id-" + i];
+  const SJ = { r: [row(0, { ev: "Ohio Partner Ride", town: "Lebanon", st: "OH", lat: 39.4, tags: "santa,bk", bk: "https://fareharbor.com/embeds/book/x/items/1/?asn=fhdn" }), row(1, { ev: "Ohio Railroad Ride", town: "Findlay", st: "OH", lat: 41, tags: "santa" }), row(2, { ev: "Indiana Partner Ride", town: "Hesston", st: "IN", lat: 41.6, tags: "bk", bk: "https://fareharbor.com/embeds/book/y/items/2/?asn=fhdn" })],
+    s: { OH: "Ohio", IN: "Indiana" }, g: { OH: "/blog/christmas-train-ride-ohio", IN: "/blog/christmas-train-ride-indiana" }, a: {}, z: {} };
+  const dom2 = new JSDOM(g.replace(/<script id="rtt-tf-js">[\s\S]*?<\/script>/, ""), { runScripts: "outside-only", pretendToBeVisual: true, url: "https://www.rallytakesthetrain.com/blog/christmas-train-ride-ohio" });
+  const w2 = dom2.window, d2 = w2.document;
+  w2.fetch = (u) => Promise.resolve({ ok: true, json: () => Promise.resolve(/sheet\.json/.test(u) ? SJ : { lat: null }) });
+  w2.matchMedia = () => ({ matches: true }); w2.HTMLElement.prototype.scrollIntoView = function () {}; w2.requestIdleCallback = () => {};
+  w2.eval(pj);
+  d2.getElementById("tf-open").click();
+  await new Promise((r) => setTimeout(r, 60));
+  const sh = d2.getElementById("tf-r");
+  assert.ok(sh && !sh.hidden, "a tap before the data loads opens the sheet once it has");
+  assert.match(sh.querySelector(".tf-hk").textContent, /Top pick in Ohio/);
+  assert.match(sh.querySelector(".tf-hero .tf-on").textContent, /Ohio Partner Ride/, "the state's partner ride leads");
+  assert.equal(sh.querySelector(".tf-hero .tf-bk").getAttribute("data-buy-go"), "state_search", "counted as fareharbor_paid_click from state_search");
+  assert.ok(/Ohio Railroad Ride/.test(sh.textContent) && !/Indiana Partner Ride/.test(sh.querySelector(".tf-g:not(.tf-sts)") ? "" : ""), "every Ohio train is listed");
+  sh.dispatchEvent(new w2.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  d2.querySelector('[data-tfq="bk"]').click(); await new Promise((r) => setTimeout(r, 30));
+  assert.ok(/Book instantly in Ohio/.test(sh.textContent), "Book instantly opens the state's partner rides");
+}
+console.log("trainsheet (state pages): ok");
