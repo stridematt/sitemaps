@@ -32,9 +32,12 @@ grouped, partner experiences first:
 5. **Christmas Eve services** (`ch`).
 6. "See all results" (Enter): the hub finder, `/christmas-events-for-kids?q=`.
 
-Partner rows are marked "Partner" and `rel="sponsored nofollow"`. Since Dec 7 a partner row opens its FareHarbor
-booking **in a sheet over the search** ("Back to search"; Escape, a tap outside and the back gesture close it; "New tab"
-as a fallback), through the counted link `/__rtt/book/<offer>?from=site_search`.
+Partner rows are marked "Partner" and `rel="sponsored nofollow noopener"`. Since Dec 9 2026 (Matt: "for all
+fareharbor links in search change to open in new tab v.s. use lightframe", "track and search fareharbor paid") a partner
+row opens FareHarbor **in a new tab** through the counted link `/__rtt/book/<offer>?from=site_search` (with FareHarbor's
+GA4 linking: `g4`, `ga4t`, `back`), and search stays open underneath. The Dec 7 booking sheet over the search is gone.
+A click or tap follows the link itself (`target=_blank`); Enter from the search box opens the tab from the script. Rows
+carry `data-ke-skip` and `data-no-rbo` so the email gate and the Boarding pass pop-up stay out of the way.
 
 **How it works.**
 - `GET /rtt/search.json?q=&lat=&lng=&near=1` (`siteSearchJson`): reads the query (`nfTokens`, `KIND_WORDS`, state and
@@ -62,8 +65,10 @@ as a fallback), through the counted link `/__rtt/book/<offer>?from=site_search`.
 
 **GA4 events.** `site_search_open`, `search` (key event since Dec 7: `search_term`, `source: site_search`, `results`),
 `site_search_select` (type, position, link_url), `site_search_no_results`, `site_search_filter`, `site_search_quick`,
-`site_search_locate`, `site_search_request_open`, `site_search_book_sheet`, `site_search_book_new_tab`,
-`live_header_click` (Christmas Live row). `search` is sent **once per query** when the results have settled (1.4 s,
+`site_search_locate`, `site_search_request_open`, `live_header_click` (Christmas Live row), and since Dec 9
+**`fareharbor_paid_click`** on every FareHarbor partner row (`from: site_search`, `offer_id`, `item_name`, `partner`,
+`search_term`, `list_position`, `value`/`currency` when the price is known, `link_url`), the same key event every other
+FareHarbor link on the site sends. `site_search_book_sheet` and `site_search_book_new_tab` stopped on Dec 9. `search` is sent **once per query** when the results have settled (1.4 s,
 the same moment `search_log` counts a view) and on a pick or Enter if it wasn't sent yet (`sentQ`).
 
 ## 2. The hub finder (`/christmas-events-for-kids`)

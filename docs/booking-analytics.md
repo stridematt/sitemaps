@@ -7,11 +7,13 @@ the page (`data-rtt-inline`, which `externalize` skips), so a script file that f
 | Where | Window | Code |
 |---|---|---|
 | Weekend pages (11 flagship cities), experience cards, time buttons and train cards | our sheet, every screen size | `WK_BOOK_JS` in `worker/src/index.js` |
-| Site search, partner experiences | our sheet over the search | `bookOpen` in `worker/src/sitesearch.js` |
+| Site search, partner experiences | none since Dec 9 2026: a new tab, `fareharbor_paid_click` (`from: site_search`) | `bookTab` in `worker/src/sitesearch.js` |
 | Train ride pages | FareHarbor's Lightframe on wider screens, our sheet on phones | `TR_LF` in `worker/src/trains.js` |
 
 The city guides and the events hub don't open a booking window: their partner links (`book_ahead_ticket_click`,
-`featured_ticket_click`) go straight to FareHarbor and keep their own click events.
+`featured_ticket_click`) go straight to FareHarbor and keep their own click events. Since Dec 9 2026 the hub's Featured row also sends
+`fareharbor_paid_click` (`from: hub_featured`), so every paid FareHarbor click from search (`site_search` and
+`hub_featured`) is in one key event.
 
 ## Events
 
