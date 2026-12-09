@@ -1083,19 +1083,27 @@ var TR_UX_CSS = `<style id="rtt-ux-css">
 .rtt-cmp .rtt-cmp__alt{display:block;margin-top:4px;font:700 12.5px/1.35 "Nunito",sans-serif;color:#f2c14e!important;text-decoration:underline!important;text-underline-offset:2px}
 .rtt-post .rtt-gift{background:#fff!important;border:1px solid rgba(43,38,34,.1)!important;box-shadow:0 18px 36px -30px rgba(23,34,53,.5)}
 .rtt-post .rtt-gift .rtt-gift__item{background:#fbf5ea!important}
-.rtt-jump{position:fixed;left:0;right:0;z-index:999;display:none;gap:6px;overflow-x:auto;padding:8px 12px;background:rgba(251,245,234,.97);border-bottom:1px solid rgba(43,38,34,.12);box-shadow:0 8px 18px -14px rgba(23,34,53,.5);-webkit-overflow-scrolling:touch;scrollbar-width:none;transform:translateY(-120%);transition:transform .25s}
+.rtt-jump{position:fixed;left:0;right:0;z-index:999;display:none;gap:6px;overflow-x:auto;padding:8px 12px;background:rgba(251,245,234,.97);border-bottom:1px solid rgba(43,38,34,.12);box-shadow:0 8px 18px -14px rgba(23,34,53,.5);-webkit-overflow-scrolling:touch;scrollbar-width:none;transform:translateY(-120%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
 .rtt-jump::-webkit-scrollbar{display:none}
-.rtt-jump.is-on{transform:none}
+.rtt-jump.is-on{transform:none;visibility:visible;transition:transform .25s}
 .rtt-jump a{flex:none;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid #eadfcf;color:#2b2622!important;text-decoration:none!important;font:800 13px/1.2 "Nunito",sans-serif;white-space:nowrap}
 .rtt-jump a.is-here{background:#152033;border-color:#152033;color:#f2c14e!important}
 @media (max-width:760px){.rtt-jump{display:flex}}
 @media (prefers-reduced-motion:reduce){.rtt-jump{transition:none}}
 </style>`;
+/* Dec 9 2026 (Matt: "qa this page", /blog/christmas-train-ride-pennsylvania at 390px). Two fixes to the phone jump row:
+   - "hidden" (scrolled less than 700px) only slid it up by its own height, but it sits under the announcement bar and the
+     header (top 108px at the top of the page), so it stayed at 50 to 98px, over the header's logo and search (z-index 999
+     against the header's 10): every phone visitor saw the section pills where the logo should be. It is now also
+     visibility:hidden until it is on (.is-on), after its slide;
+   - it measured what is pinned above it on every scroll frame (hiding itself, probing the screen up to four times,
+     three style writes: about 1,550 writes in one scroll down the page). It now measures on load, on resize, once a
+     second and as it comes on, and writes its top only when that changes. */
 var TR_JUMP_JS = `<script id="rtt-jump-js">(function(){var n=document.querySelector(".rtt-jump");if(!n)return;var a=[].slice.call(n.querySelectorAll("a")),t=a.map(function(x){return document.getElementById(x.getAttribute("href").slice(1))});
 function fx(el){while(el&&el!==document.body){if(n.contains(el))return null;var p=getComputedStyle(el).position;if(p==="fixed"||p==="sticky")return el;el=el.parentElement}return null}
 function top(){var y=0;for(var i=0;i<4;i++){var e=document.elementFromPoint(innerWidth/2,y+2),f=fx(e);if(!f)break;var r=f.getBoundingClientRect();if(r.top>y+24||r.bottom<=y||r.height>160)break;y=r.bottom+(r.top>y?r.top-y:0)}return Math.min(y,160)}
-var off=0;function on(){n.style.visibility="hidden";off=top();n.style.visibility="";n.style.top=off+"px";n.classList.toggle("is-on",scrollY>700);var cur=-1;t.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<off+120)cur=i});a.forEach(function(x,i){x.classList.toggle("is-here",i===cur)});var h=a[cur];if(h&&n.scrollWidth>n.clientWidth){var l=h.offsetLeft-12;if(Math.abs(n.scrollLeft-l)>40)n.scrollLeft=l}}
-var q=0;window.addEventListener("scroll",function(){if(!q)q=requestAnimationFrame(function(){q=0;on()})},{passive:true});window.addEventListener("resize",on);on();setInterval(function(){if(!document.hidden)on()},1000);
+var off=-1;function on(m){var s=scrollY>700;if(m||off<0||(s&&!n.classList.contains("is-on"))){n.style.visibility="hidden";off=top();n.style.visibility=""}if(n.style.top!==off+"px")n.style.top=off+"px";n.classList.toggle("is-on",s);var cur=-1;t.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<off+120)cur=i});a.forEach(function(x,i){x.classList.toggle("is-here",i===cur)});var h=a[cur];if(h&&n.scrollWidth>n.clientWidth){var l=h.offsetLeft-12;if(Math.abs(n.scrollLeft-l)>40)n.scrollLeft=l}}
+var q=0;window.addEventListener("scroll",function(){if(!q)q=requestAnimationFrame(function(){q=0;on()})},{passive:true});window.addEventListener("resize",on);on();setInterval(function(){if(!document.hidden)on(1)},1000);
 n.addEventListener("click",function(e){var x=e.target.closest("a");if(x)try{window.gtag&&gtag("event","guide_jump",{to:x.getAttribute("href")})}catch(z){}});})();</script>`;
 function trGuideUX(html, st, list, day, T, imgs) {
   if (!html || html.includes('class="rtt-jump"')) return html;
@@ -1260,7 +1268,7 @@ ${mus.length ? `<ul class="rtt-dx__l rtt-dx__l--m" role="list">${mus.map(([u, n]
 .rtt-dx__g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .rtt-dx__c{display:flex;flex-direction:column;padding:16px 16px 14px;border-radius:18px;background:#fff;border:2px solid #f0dcc2;box-shadow:0 8px 22px -16px rgba(59,36,18,.35)}
 .rtt-dx__c--live{background:radial-gradient(120% 100% at 50% 0%,#22324a 0%,#152033 75%);border-color:#152033}
-.rtt-post .rtt-dx .rtt-dx__k{display:flex;align-items:center;gap:8px;margin:0 0 8px!important;font:800 11.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#b4441a!important}
+.rtt-post .rtt-dx .rtt-dx__k{display:flex;align-items:center;gap:8px;margin:0 0 8px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#b4441a!important}
 .rtt-dx__k svg{width:26px;height:26px;padding:4px;border-radius:50%;background:#152033;color:#f2c14e;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .rtt-dx__c--live .rtt-dx__k svg{background:#f2c14e;color:#152033}
 .rtt-post .rtt-dx .rtt-dx__c--live .rtt-dx__k{color:#f2c14e!important}
@@ -1273,7 +1281,7 @@ ${mus.length ? `<ul class="rtt-dx__l rtt-dx__l--m" role="list">${mus.map(([u, n]
 .rtt-post ul.rtt-dx__l li{margin:0!important;padding:0!important}.rtt-post ul.rtt-dx__l li::before{content:none!important}
 .rtt-post .rtt-dx__l a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#fbf5ea;border:1px solid #eadfcf;color:#2b2622!important;text-decoration:none!important;font:700 13px/1.3 "Nunito",sans-serif}
 .rtt-post .rtt-dx__l a:hover{border-color:#e9b98a;background:#fff4e6}
-.rtt-dx__l b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#152033;color:#f2c14e;font:800 11px/1 "Nunito",sans-serif}
+.rtt-dx__l b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#152033;color:#f2c14e;font:800 12px/1 "Nunito",sans-serif}
 .rtt-post .rtt-dx__l--m a{border-radius:10px}
 .rtt-post .rtt-dx .rtt-dx__go{margin-top:auto;display:inline-flex;gap:4px;font:800 14.5px/1.3 "Nunito",sans-serif;color:#b4441a!important;text-decoration:none!important}
 .rtt-post .rtt-dx .rtt-dx__c--live .rtt-dx__go{color:#f2c14e!important}
@@ -3493,7 +3501,7 @@ if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAtt
 try{window.gtag&&gtag("event","fareharbor_paid_click",o)}catch(x){}}
 document.addEventListener("click",hit,true);document.addEventListener("auxclick",hit,true);
 all();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",all);
-var q=0;try{new MutationObserver(function(ms){if(q)return;for(var i=0;i<ms.length;i++){var ad=ms[i].addedNodes;for(var j=0;j<ad.length;j++)if(ad[j].nodeType===1){q=requestAnimationFrame(function(){q=0;all()});return}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}})();</script>`;
+var q=0;try{new MutationObserver(function(ms){if(q)return;for(var i=0;i<ms.length;i++){var ad=ms[i].addedNodes;for(var j=0;j<ad.length;j++)if(ad[j].nodeType===1){q=(window.requestAnimationFrame||setTimeout)(function(){q=0;all()});return}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}})();</script>`;
 var TR_BUY_JS = `<script id="rtt-buy-js">(function(){if(window.__rttBuy)return;window.__rttBuy=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy-go]");if(a&&/fareharbor\\.com\\/embeds\\/book\\//.test(a.href||""))return;if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:a.getAttribute("data-ride"),from:a.getAttribute("data-buy-go")})}catch(x){}})})();</script>`;
 // Dec 7 2026 (Matt: Search Console, 5,737 impressions at 0.7% on the A&M page): a railroad's museum page gets a strip of
 // its Christmas trains with prices, next train and ticket buttons at the top of the post, and during the season a
@@ -3693,7 +3701,7 @@ function trGuideTiles(st, list, day, T) {
     ["Christmas trains", `${live.length}<small>${towns > 1 ? `in ${towns} towns, ` : ""}${open} on sale</small>`],
     ["Polar Express", lic.length === 1 ? `${trEsc(lic[0].town || sn)}<small>the licensed ride</small>` : lic.length ? `${lic.length}<small>${trEsc(trJoin(lic.map((t) => t.town).filter(Boolean)))}</small>` : `None<small>in ${trEsc(sn)} this year</small>`],
     ["This weekend", `${c.weekend}<small>of ${live.length} running</small>`],
-    fam ? ["Family of four", `${trMoney(fam[1])}<small>from, ${trEsc(trShortName(fam[0]))}${fam[0].town ? `, ${trEsc(fam[0].town)}` : ""}</small>`] : cheap ? ["Tickets from", `${trMoney(cheap.price_low)}<small>${trEsc(trShortName(cheap))}${cheap.town ? `, ${trEsc(cheap.town)}` : ""}</small>`] : null
+    fam ? ["Family of four", `${trMoney(fam[1])}<small>on ${trEsc(trShortName(fam[0]))}${fam[0].town && !trShortName(fam[0]).toLowerCase().includes(String(fam[0].town).toLowerCase()) ? ` in ${trEsc(fam[0].town)}` : ""}</small>`] : cheap ? ["Tickets from", `${trMoney(cheap.price_low)}<small>${trEsc(trShortName(cheap))}${cheap.town ? `, ${trEsc(cheap.town)}` : ""}</small>`] : null
   ].filter(Boolean);
   return `<dl class="rtt-gd__tiles">${tiles.map(([k, v]) => `<div><dt>${trEsc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 }
@@ -3704,7 +3712,7 @@ svg.rtt-lights{display:none!important}
 .rtt-post .rtt-gd__tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px!important;padding:0!important}
 @media (min-width:700px){.rtt-post .rtt-gd__tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .rtt-gd__tiles>div{padding:14px 14px 12px;border-radius:16px;background:#152033;color:#fbf5ea}
-.rtt-post .rtt-gd__tiles dt{margin:0!important;font:800 11px/1.3 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2c14e}
+.rtt-post .rtt-gd__tiles dt{margin:0!important;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2c14e}
 .rtt-post .rtt-gd__tiles dd{margin:4px 0 0!important;font:600 22px/1.1 "Fraunces",Georgia,serif;color:#fff;overflow-wrap:anywhere}
 .rtt-post .rtt-gd__tiles dd small{display:block;margin-top:4px;font:600 13px/1.35 "Nunito",sans-serif;color:#c9d2e0}
 .rtt-post.rtt-post.rtt-post .rtt-post__lede::first-letter{float:none!important;font:inherit!important;margin:0!important;color:inherit!important;line-height:inherit!important}
@@ -5373,7 +5381,7 @@ function trWeekendPage(guideHtml, st, T, deps, img) {
   const glance = [
     ...D.map((x) => [WDN[trWd(x.d)], `${x.rides.length}<small>${x.rides.length ? `${trPlural(x.deps.filter((y) => y[0]).length, "departure")}${x.first ? `, ${trTime(x.first[0])} to ${trTime(x.last[0])}` : ""}` : "no trains listed"}</small>`]),
     wkL.length ? ["Tickets", `${openWk.length} of ${wkL.length}<small>${soldWk.length ? `still on sale; ${soldWk.length} sold out` : "still on sale"}</small>`] : null,
-    fam ? ["Family of four", `${trMoney(fam[1])}<small>from, ${trEsc(nm(fam[0]))}</small>`] : cheap ? ["Lowest fare", `${trEsc(trPrice(cheap))}<small>${trEsc(nm(cheap))}</small>`] : null
+    fam ? ["Family of four", `${trMoney(fam[1])}<small>on ${trEsc(nm(fam[0]))}</small>`] : cheap ? ["Lowest fare", `${trEsc(trPrice(cheap))}<small>${trEsc(nm(cheap))}</small>`] : null
   ].filter(Boolean);
   const A = (t, kind) => `<a href="${trEsc(t.page)}" data-wk-go="${kind || "ride"}">${trEsc(nm(t))}</a>`;
   const hl = [
@@ -5686,7 +5694,7 @@ function trMetroPage(guideHtml, m, T, deps, img, cityEv) {
     ["Closest", `${Math.max(5, Math.round(first.mi / 5) * 5)} mi<small>${trEsc(nm(first.t))}, ${trEsc(town(first.t))}${cs(first)[0] >= 2 ? ` (${trEsc(cs(first)[1].toLowerCase())})` : ""}</small>`],
     lic.length ? ["Polar Express", `${Math.round(lic[0].mi / 5) * 5} mi<small>${trEsc(where(lic[0].t))}</small>`] : licAny ? ["Polar Express", `${Math.round(licAny.mi / 10) * 10} mi<small>nearest, ${trEsc(where(licAny.t))}</small>`] : null,
     ["This weekend", `${wkN.length}<small>${wkN.length ? `of ${near.length} running` : "none listed"}</small>`],
-    fam ? ["Family of four", `${trMoney(fam[1])}<small>from, ${trEsc(nm(fam[0].t))}</small>`] : null
+    fam ? ["Family of four", `${trMoney(fam[1])}<small>on ${trEsc(nm(fam[0].t))}</small>`] : null
   ].filter(Boolean);
   // the best pick for each kind of family, from the data
   const picks = [
