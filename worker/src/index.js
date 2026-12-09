@@ -4951,6 +4951,17 @@ function wkPoolMerge(html, others) {
   return at > 0 ? html.slice(0, at) + blk + html.slice(at) : html + blk;
 }
 __name(wkPoolMerge, "wkPoolMerge");
+/* Dec 9 2026 (Matt): the state guide's title, description and heading count the whole state (guideSeo reads these) */
+var WK_POOL_N = new Map();
+async function wkPoolCountsLoad(path, html, pool, request, ctx, env) {
+  const L = mdLocalNow(html), day = L ? L.day : refToday(), had = WK_POOL_N.get(path);
+  if (had && had.day === day && Date.now() - had.at < 6e5) return;
+  const key = `https://rtt-heal.internal/pool-counts${path}?d=${day}&t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`;
+  try { const hit = await caches.default.match(key); if (hit) { const j = await hit.json(); if (j && j.n) { WK_POOL_N.set(path, { ...j, at: Date.now() }); return; } } } catch (e) { }
+  const g = wkGuideCounts(await wkPoolHtml(html, pool, request, ctx, env)); if (!g || !g.n) return;
+  const v = { day, n: g.n, fr: g.fr }; WK_POOL_N.set(path, { ...v, at: Date.now() });
+  try { ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(v), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } })).catch(() => { })); } catch (e) { }
+}
 async function wkPoolHtml(html, pool, request, ctx, env) {
   const others = await Promise.all(pool.map((b) => mdCityHtml(b, request, ctx, env).then((x) => (x && x.html) || "").catch(() => "")));
   return wkPoolMerge(html, others);
@@ -9429,7 +9440,13 @@ function guideSeo(html) {
   if (!isFr && !isDe && wkGuideMoved(html)) {
     // the season: every upcoming event, the free ones and the biggest names, for "christmas events nyc", "nyc christmas
     // events", "christmas events for kids nyc" and "christmas activities for kids nyc" (Search Console, Dec 2026)
-    const gc = wkGuideCounts(html) || { n: 0, fr: 0, up: [] }, up = gc.up, n = gc.n, fr = gc.fr, yr = day.slice(0, 4);   // the same numbers as the main heading
+    const gc = wkGuideCounts(html) || { n: 0, fr: 0, up: [] }, up = gc.up, yr = day.slice(0, 4);   // the same numbers as the main heading
+    let n = gc.n, fr = gc.fr;
+    /* Dec 9 2026 (Matt): a state guide (wk-cities pool) counts every event in the state in its title, description and main
+       heading: the season's events on all the state's guides, each event once (wkPoolCountsLoad, before this runs) */
+    { const pk = String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""), pc = WK_POOL_N.get(pk);
+      if (pc && pc.day === day && pc.n > n) { n = pc.n; fr = pc.fr;
+        html = html.replace(/(<h1\b[^>]*>)([\s\S]*?)(<\/h1>)/, (m, a, t, b) => a + t.replace(/: ((?:Christmas [A-Za-z]+, )?)\d+ ([^,<]+?)(?:, \d+ Free)?\s*$/, (x, pa, w) => `: ${pa}${n} ${w}${fr ? `, ${fr} Free` : ""}`) + b); } }
     const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, sh = S.guideName || S.seo || S.short || city;   // Dec 7 2026 (Search Console): the name people search for the season (DFW for Dallas)
     /* Dec 7 2026: flagship guides link their event pages with full addresses, which mdTopPicks didn't count, so every
        moved guide's description lost its named picks (Houston, Chicago, NYC). Read them as site paths here only. */
@@ -11955,6 +11972,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             if (op) { try { const al = aliasPage(out, op); out = al.html; var aliasN = al.scripts; } catch (e) { console.log("alias", e && e.message); } } }
           if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
             // Dec 4 2026: the search result names this weekend (or today) with its dates and the guide's own counts
+            { const gp = normPath(new URL(req.url).pathname), gb = MOVES.from.get(gp), PC = gb && WK_CITY[gb];
+              if (PC && PC.pool) { try { await wkPoolCountsLoad(gp, out, PC.pool, req, ctx, env); } catch (e) { console.log("pool counts", e && e.message); } } }
             try { out = guideSeo(out); } catch (e) { console.log("guide seo", e && e.message); }
             try { out = explorerPage(out); } catch (e) { console.log("explorer", e && e.message); }
             try { out = await kidsWeather(out, MOVES.from.get(normPath(new URL(req.url).pathname)) || normPath(new URL(req.url).pathname), ctx, env); } catch (e) { console.log("kids weather", e && e.message); }
@@ -12050,5 +12069,5 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy, WK_POOL_N };
 export { siteDietOnly };

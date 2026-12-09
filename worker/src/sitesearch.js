@@ -713,7 +713,11 @@ d.addEventListener('keydown',function(e){var t=e.target,tag=t&&t.tagName;if(e.de
 export function ssInject(html, path) {
   if (!html || html.includes('id="rtt-ss0"') || !html.includes("header-display")) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
-  if (p === "/christmas-events-for-kids" || /^\/(config|cart|checkout|commerce|account|s|api|static|__rtt|rtt)(\/|$)/.test(p)) return html;
+  // Dec 9 2026 (Matt, a screenshot of the events hub beside the trains hub: "the main navigation is wrong on the main
+  // christmas events page it should look like the christmas trains page where there is search and it is centered"): the
+  // events hub was left out because it has its own finder, which left it with the old one-row header (no search, the
+  // Christmas Live button pushed off the edge). It gets the header search like every other English page.
+  if (/^\/(config|cart|checkout|commerce|account|s|api|static|__rtt|rtt)(\/|$)/.test(p)) return html;
   if (NOT_EN.test(p) || /^\/(weihnachten|noel|navidad|natale|natal|kerst|jul|ziemassvetki|boze|vanoce|karacsony|joulu)[a-z-]*(\/|$)/.test(p)) return html;   // other-language pages, whatever their lang tag says yet
   if (/<html[^>]*\blang="(?!en)[a-z]/i.test(html.slice(0, 3000))) return html;   // English pages only
   const b = html.lastIndexOf("</body>");

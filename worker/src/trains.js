@@ -6222,7 +6222,10 @@ ${trMetroChips(T)}` : ""}
     out = out.replace(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?christmas-train-rides#page[\s\S]*?<\/script>/, "");
   }
   out = out.replace(/<script type="application\/ld\+json" id="rtt-tr-ld">[\s\S]*?<\/script>/, "");
-  out = out.replace("</head>", `<script type="application/ld+json" id="rtt-tr-ld">${trJson(trHubLd(T, day, title, desc, wkL, hubQa))}</script></head>`);
+  // Dec 9 2026 (Matt: "too much padding on christmas trains page between header"): Squarespace pads the top of the
+  // section by 6.6% of the window's width (85px on a laptop) before the hero. The events hub's own page code sets 10px
+  // there; the trains hub now matches it. In <head>, so the hero never moves while the page is on screen.
+  out = out.replace("</head>", `<style id="rtt-tr-top">.page-section:has(#rtt-christmas-train-rides)>.content-wrapper{padding-top:10px!important}</style><script type="application/ld+json" id="rtt-tr-ld">${trJson(trHubLd(T, day, title, desc, wkL, hubQa))}</script></head>`);
   out = trNoOutbound(out, T.list);
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_NEAR_JS + TR_HX_JS + TR_TRAIN_LIVE_JS + out.slice(b);
   return out;
