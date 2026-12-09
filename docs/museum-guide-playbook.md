@@ -449,13 +449,51 @@ its builder files, and does not open a PR: the lead reviews the page against the
 PR and owns every change to shared code (`museum-lean.js`, functions in `trains.js`, tests, this playbook). The shared
 Chrome tab is for short fetch-based scripts only: never navigate it, and write only to your own post.
 
+## 9e. What batches 1 and 2 taught (Dec 9)
+
+- **Test every button on the live page, not just the links.** The post's "Alert me" buttons (`data-amx-alert`) did
+  nothing on every upgraded page: they scroll to `#ticket-alerts`, which the Worker folds into a closed `details.rtt-mf`.
+  The fold script now opens that fold first and keeps the form in view while late images and ads shift the page
+  (PRs #873, #875). QA step: click one alert button and the Worker's sold-out "Get 2027 alerts" button at 390px; the
+  form must open in view with the right train ticked and the email box focused. Keep the form id `ticket-alerts`.
+- **Check the stored body's hash right before every PUT, not only at the start.** Another session can publish the same
+  post while you work (the Virginia state guide changed twice in one hour). If the hash no longer matches, merge main,
+  re-apply your change to their version, commit, and publish that.
+- **An agent stopped mid-task:** before anything else, compare each claimed page's stored body (SHA-256) with its
+  `.html` and `.prev.html`. Matches `.html`: published, review its branch like any other. Matches `.prev.html` or the
+  post's `updatedOn` predates the claim: untouched, release the claim. Anything else: restore from IndexedDB
+  `rtt-backups` or finish the publish by hand. Never leave a post between the two.
+- **Batch merges:** agents' `MUSEUM_HERO` entries land next to each other in `trains.js`, so Git always conflicts there.
+  Keep both entries (close the first with `    ],\n  },\n`), then `node -e 'import("./worker/src/trains.js")'`.
+- **A new title or H1 can break an old test.** `lightframe.test.mjs` pins some pages' titles and H1s (Northern
+  Central). Run the full suite on the batch branch, compare with a clean `origin/main` worktree (failing there too means
+  it is not yours), and update the pinned text in the same PR. Never amend or force-push a pushed branch: add a commit.
+- **The Worker rewrites `#ev-` links.** `mdCardLinks` turns any `href="#ev-..."` into the event's own page and drops the
+  link when the card has passed. For an in-page jump to a card, use a link the Worker leaves alone and resolve it in
+  the browser after the page loads (the Virginia region finder does this with `data-rg-town`).
+- **In-page jumps on long guides land short** because the cards below render lazily. Correct the scroll for about
+  3 seconds and stop as soon as the reader scrolls (same pattern as the alert fix).
+- **D1 after a merge:** the seed only carries `status.json` changes after the 3-hourly build commits ("Christmas trains:
+  N rides in 50 states", about :24 past every third hour UTC). Then, from the repo folder (not the home folder):
+  `cd ~/sitemaps && git pull && npx wrangler d1 execute rally-events --remote --file tools/trains/seed.sql`.
+- **Extra rides skip `museum_fix.json`.** A ride in `extra_rides.json` gets its museum link there (`"museum":
+  "/museums/<slug>"`), since `apply_extra_rides` runs after the `museum_fix` loop (Summerville Santa Special).
+- **Agent worktrees:** start every one from a fresh `origin/main` (`git fetch origin main` first); a worktree cut before
+  a batch merge renders old Worker wording and sends the lead false bug reports.
+
 ## 10. Status and open items
 
-- **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, one page at a time, only museums whose
-  Christmas train books on a FareHarbor commission partner (`MUSEUM_XMAS`, 46 pages). Order: most Search Console
-  impressions first (28 days, Supermetrics `GW`, page filter `/museums/`). Done: Colebrookdale (Dec 8), Arkansas &
-  Missouri (Dec 9, 5,669 impressions), Arcade & Attica (Dec 9, 2,162). Next by impressions: Saratoga Corinth & Hudson
-  (2,026), Coopersville & Marne (1,799), Lebanon Mason Monroe (1,744), Heart of Dixie (1,425).
+- **Colebrookdale is done (Dec 8)** and is the model. Rollout started Dec 8, only museums whose Christmas train books on
+  a FareHarbor commission partner (`MUSEUM_XMAS`, 46 pages), most Search Console impressions first (28 days,
+  Supermetrics `GW`, page filter `/museums/`; queue in `/home/claude/museum-queue/queue2.txt`).
+- **Done and live (Dec 9):** Colebrookdale, Arkansas & Missouri, Arcade & Attica; batch 1 (PR #871): Coopersville &
+  Marne, Lebanon Mason Monroe, My Old Kentucky Dinner Train, Heart of Dixie, Saratoga Corinth & Hudson; batch 2 (PR
+  #878): Tennessee Valley, Northern Central, Sugar Express.
+- **Open:** live QA of Northern Central and Sugar Express (their agents were stopped before the final check; posts are
+  published and match the branch); the D1 seed load after the next build (Lebanon top fare, Heart of Dixie NPE sold
+  out, Saratoga coach fares, Tennessee Valley tiers); Summerville's ride page history link after the build.
+- **Next in the queue:** South Carolina Railroad Museum and Minnesota Transportation Museum (both untouched, claims
+  released), then Sky Railway, Potomac Eagle, Black River & Western, Blue Ridge Scenic.
 - Every page gets its own researched history `hook` and `histLine` (section 8, step 4) and its own `desc` (section 3a).
 - Kids section voice: decided, leave it as is (section 3).
 - GA4: `fareharbor_paid_click` is a key event since Dec 9; `museum_partner_click` is still a candidate (section 3c).
