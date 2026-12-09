@@ -32,6 +32,8 @@ assert.equal(trSheet(PAGE.replace('<div class="xn-fw"><div class="xn-field">', '
 // the client parses, and the copy keeps the site's voice (no exclamation marks, no long dashes, never "magical")
 const js = TF_JS.replace(/^<script[^>]*>|<\/script>$/g, "");
 new Function(js);
+// the deployed build (wrangler, keepNames) adds __name(...) calls inside the client's functions: the page script must run anyway
+{ const kept = js.replace(/function tfClient\(([^)]*)\) \{/, (m) => m + ' __name(tfClient, "tfClient");'); assert.notEqual(kept, js, "the client function is found"); const sb = new JSDOM("<!doctype html><body></body>", { runScripts: "outside-only" }); sb.window.eval(kept); }
 const words = (out.match(/<style id="rtt-tf-css">[\s\S]*?<\/style>/) ? out.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<script[\s\S]*?<\/script>/g, "") : out) + js.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "");
 assert.ok(!/magical/i.test(words), "never the word magical");
 assert.ok(!/[–—]/.test(words), "no long dashes");

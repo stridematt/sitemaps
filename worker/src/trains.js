@@ -362,6 +362,14 @@ function trCounts(list, day) {
 }
 function trNum(n) { return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n); }
 function trPlural(n, one, many) { return `${n} ${n === 1 ? one : many || one + "s"}`; }
+/* The weekend glance panel's line under each day's train count (Dec 9 2026, Kansas weekend QA): one time reads "2 pm",
+   not "2 pm to 2 pm"; when a train that day has no times listed the count says "timed", so "2 trains" over "1 timed
+   departure" adds up; no times at all points to the ride pages. x is a day from trWeekendPage: deps are [time or null, train]. */
+export function trGlanceDeps(x) {
+  const n = x.deps.filter((y) => y[0]).length, a = x.first && trTime(x.first[0]), z = x.last && trTime(x.last[0]);
+  if (!n) return "times on each ride page";
+  return `${trPlural(n, x.deps.some((y) => !y[0]) ? "timed departure" : "departure")}${a === z ? `, ${a}` : `, ${a} to ${z}`}`;
+}
 
 /* ---------- structured data ---------- */
 var TR_ORG = TR_SITE + "/#org";
@@ -5403,6 +5411,7 @@ svg.rtt-lights{display:none!important}
 .rtt-post .rtt-wkp .rtt-ag__sum time{display:block;margin-bottom:4px;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--co)}
 .rtt-wkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px!important;padding:0!important}
 .rtt-wkg>div{padding:14px 14px 12px;border-radius:16px;background:var(--nv);color:#fbf5ea}
+.rpl-slot{display:block;max-width:380px;height:44px;margin:16px 0 8px}
 .rtt-post .rtt-wkg dt{margin:0!important;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}
 .rtt-post .rtt-wkg dd{margin:4px 0 0!important;font:600 24px/1.1 "Fraunces",Georgia,serif;color:#fff}
 .rtt-post .rtt-wkg dd small{display:block;margin-top:4px;font:600 13px/1.35 "Nunito",sans-serif;color:#c9d2e0}
@@ -5523,7 +5532,7 @@ function trWeekendPage(guideHtml, st, T, deps, img) {
   ].filter(Boolean).join(" ");
   // the glance panel
   const glance = [
-    ...D.map((x) => [WDN[trWd(x.d)], `${x.rides.length}<small>${x.rides.length ? `${trPlural(x.deps.filter((y) => y[0]).length, "departure")}${x.first ? `, ${trTime(x.first[0])} to ${trTime(x.last[0])}` : ""}` : "no trains listed"}</small>`]),
+    ...D.map((x) => [WDN[trWd(x.d)], `${x.rides.length}<small>${x.rides.length ? `${trGlanceDeps(x)}` : "no trains listed"}</small>`]),
     wkL.length ? ["Tickets", `${openWk.length} of ${wkL.length}<small>${soldWk.length ? `still on sale; ${soldWk.length} sold out` : "still on sale"}</small>`] : null,
     fam ? ["Family of four", `${trMoney(fam[1])}<small>on ${trEsc(nm(fam[0]))}</small>`] : cheap ? ["Lowest fare", `${trEsc(trPrice(cheap))}<small>${trEsc(nm(cheap))}</small>`] : null
   ].filter(Boolean);
@@ -5613,6 +5622,7 @@ ${LK.museum_guide ? `<li><a href="${trEsc(LK.museum_guide)}" data-wk-go="museum"
   const body = `${trPageCss(deps)}${TR_CSS}${TR_FOLD_CSS}${TR_UX_CSS}${TR_WKP_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk rtt-wkp" data-wk-page data-day="${day}" data-tr-wk="${trEsc(st)}">
 <nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(st)}">${trEsc(sn)}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>
 <h1 class="rtt-wk__h1">Christmas Trains in ${trEsc(sn)} This Weekend<small>${trEsc(h1sub)}</small></h1>
+<div class="rpl-slot" data-rpl-slot aria-hidden="true"></div>
 <p class="rtt-ag__sum" data-md-sum><time datetime="${new Date().toISOString()}">Updated ${trDateLong(day)}</time>${trEsc(sum)}</p>
 <dl class="rtt-wkg">${glance.map(([k, v]) => `<div><dt>${trEsc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
 ${hl.length ? `<ul class="rtt-wkh" role="list">${hl.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join("")}</ul>` : ""}

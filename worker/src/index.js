@@ -4759,7 +4759,7 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-post.rtt-post .rtt-wk .rtt-wk__md{font:400 14px/1.45 "Nunito",sans-serif!important;color:#5a514a}
 .rtt-wk__mgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fbf8f2;color:#b8443a;font-size:16px;transition:transform .15s ease}
 .rtt-wk__mlist a:hover .rtt-wk__mgo{transform:translate(3px,-50%)}
-@media (max-width:560px){.rtt-wk{padding:calc(var(--header-height,90px) + 16px) 12px 48px!important}.rtt-wk__sec{padding:16px 10px 10px}}`;
+@media (max-width:560px){.rtt-wk{padding:calc(var(--header-height,108px) + 16px) 12px 48px!important}.rtt-wk__sec{padding:16px 10px 10px}}`;
 var MD_WK_JS = String.raw`<script id="rtt-wk-js">(function(){function planName(){[].forEach.call(document.querySelectorAll('.rpl-sheet[aria-labelledby]'),function(sh){if(!document.getElementById(sh.getAttribute('aria-labelledby'))&&!sh.getAttribute('aria-label'))sh.setAttribute('aria-label','Your Christmas plan')})}planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});var root=document.querySelector("[data-wk-page]");if(!root)return;
 function p2(n){return (n<10?"0":"")+n;}function mins(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null;}
 function cityNow(){var n=new Date(),tz=+root.getAttribute("data-tz");return isNaN(tz)?n:new Date(n.getTime()+(tz+n.getTimezoneOffset())*60000);}
@@ -11082,6 +11082,8 @@ __name(crumbTidy, "crumbTidy");
 var RTT_GUARDED = {};
 var GUARD_LIVE = new Map();   // guide path -> { ok, at }
 var GUARD_MS = 5 * 60 * 1000;
+var GUARD_UA = "rtt-guard/1 (+https://www.rallytakesthetrain.com)";
+var GUARD_ORIGINS = ["https://rally-takes-the-train-site.squarespace.com", "https://www.rallytakesthetrain.com"];
 function guardMerge(st, guides, stateSlug, stateGuide) {
   for (const [g, towns] of Object.entries(guides)) for (const t of towns) {
     RTT_GUARDED[`/christmas-events/${t}-${st}`] = g; RTT_GUARDED[`/christmas-events/${t}-${st}/this-weekend`] = g + "/this-weekend";
@@ -11095,8 +11097,13 @@ __name(guardKnown, "guardKnown");
 async function guideLive(to, now = Date.now(), fetcher = fetch) {
   const g = guideBase(to), v = GUARD_LIVE.get(g);
   if (v && now - v.at < GUARD_MS) return v.ok;
-  let ok = false;
-  try { const r = await fetcher(SITE_ORIGIN + g + "?format=json", { cf: { cacheTtl: 300, cacheEverything: true } }); ok = r.status === 200; } catch (e) { ok = v ? v.ok : false; }
+  // Dec 9 2026: the Massachusetts guides were public but the check kept failing (the Worker's own-zone subrequest, sent
+  // with no user-agent, never answered 200), so the town pages answered 410. It now asks the Squarespace site domain
+  // first, with our own user-agent, and falls back to the www address.
+  let ok = false, err = 0;
+  const init = { headers: { "user-agent": GUARD_UA, accept: "application/json" }, cf: { cacheTtl: 60, cacheEverything: true } };
+  for (const o of GUARD_ORIGINS) { try { const r = await fetcher(o + g + "?format=json", init); if (r.status === 200) { ok = true; break; } } catch (e) { err++; } }
+  if (!ok && err === GUARD_ORIGINS.length) ok = v ? v.ok : false;
   GUARD_LIVE.set(g, { ok, at: now }); return ok;
 }
 __name(guideLive, "guideLive");
