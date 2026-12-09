@@ -1,0 +1,30 @@
+{
+  "_": "Dec 9 2026: every imported event's host page reopened in a browser (ev_import.py events). verified: the host's page loaded and shows the event's date; checked today. dropped: the host's page now says sold out, gives another date, or no longer lists it. carried: the host's page could not be read by a browser script (403, a security check, a booking widget that draws its dates later); the card keeps the day its event page was checked on the host. no_free: the host's page loaded but does not say free, so the card says the host lists no price.",
+  "checked": "2026-12-09",
+  "dropped": {
+    "breakfast-with-santa-at-summit-view-banquet-house-holyoke-ma": "sold out on Eventbrite",
+    "breakfast-with-the-grinch-at-the-blackboard-congamond-southwick-ma": "sold out on Eventbrite",
+    "breakfast-with-santa-at-farmer-daves-dracut-ma": "sold out on the farm's page",
+    "gingerbread-party-and-hooray-for-the-holidays-at-old-shawsheen-school-andover-ma": "host now says December 8 (past)",
+    "santa-claus-is-coming-to-le-crystal-in-medfield-ma": "host now says December 19, not December 12",
+    "holiday-movies-at-the-cabot-beverly-ma": "host page not found",
+    "horse-drawn-hayrides-in-downtown-hingham-ma": "the source is a news story, not the host, and it gives December 4",
+    "santas-house-on-the-taunton-green-ma": "the festival page lists only December 5"
+  },
+  "carried": [
+    "arlington-heights-holiday-stroll-and-tree-lighting-ma", "family-gingerbread-cookie-decorating-medford-ma", "holiday-storytime-0-5-revere-ma",
+    "the-great-grinch-gathering-revere-ma", "holiday-happenings-tree-lighting-and-reindeer-rides-at-the-andover-municipal-ma",
+    "playdate-with-santa-at-we-rock-the-spectrum-westford-ma", "breakfast-with-santa-at-the-cottage-wellesley-ma",
+    "dickens-a-christmas-carol-at-gore-place-waltham-ma", "holiday-craft-workshop-for-kids-at-acton-recreation-center-ma",
+    "photos-with-santa-in-the-greenhouse-at-weston-nurseries-hopkinton-ma", "the-nutcracker-a-preview-weston-ma",
+    "winter-solstice-night-hike-at-natick-community-organic-farm-ma", "childrens-afternoon-craft-gingerbread-man-cookie-decorating-lynn-ma",
+    "free-photos-with-santa-at-marblehead-bank-ma", "gingerbread-house-decorating-at-the-clarke-school-swampscott-ma",
+    "gingerbread-house-party-and-polar-express-pajama-movie-party-at-rockport-ma", "holiday-festival-and-parade-on-the-town-hall-lawn-in-swampscott-ma",
+    "santa-at-littles-lounge-play-cafe-ipswich-ma", "miracle-on-main-st-live-nativity-hingham-ma", "breakfast-with-santa-at-ikea-stoughton-ma",
+    "the-christmas-experience-at-living-word-rockland-ma"
+  ],
+  "no_free": [
+    "holiday-storytime-and-baby-rave-at-woburn-public-library-ma", "horse-drawn-carriage-rides-on-bearskin-neck-rockport-ma",
+    "fun-with-santa-at-the-hockomock-area-ymca-foxboro-branch-foxborough-ma"
+  ]
+}

@@ -96,6 +96,13 @@ wk-cities file. Then:
 - Suburb cards on city flagships: `tools/regions/al/suburb_cards.py` pattern (state-build-guide section 13). First check
   the guide doesn't already list the event under another name.
 - State guide last (section 12): `pool`, whole-state counts, region finder.
+- **Every live event goes on a guide** (Matt, Dec 9 2026, after Massachusetts shipped with 71 of about 200 upcoming
+  events). The counts in every title, H1 and weekend page are read from the cards, so an event without a card is missing
+  from all of them, and once its town page redirects it is on no indexed page. After the hand-checked cards, run
+  `tools/regions/ma/ev_import.py` (cards from the state's live event pages that have no card yet), recheck each host
+  page in a browser and record it in `recheck.json` (dropped, carried, no_free), then rebuild. A city flagship gets its
+  area's leftovers through `boston_all.py` and `add_cards.py`. The state guide carries cards for its own towns only; its
+  counts and its weekend page pool every guide.
 - Merge: `<ST>_GUIDES`, guide names, `GUIDE_STATE_RE`, merge SQL, nearby strips pointing at guides.
 - **No hold lists.** The guides and weekend pages go into neither `RTT_NOINDEX` nor `FLAGSHIP_HOLD`; the gate is the
   hold. Event pages go into `RTT_NOINDEX`, as always.

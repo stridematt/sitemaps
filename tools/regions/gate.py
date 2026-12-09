@@ -93,6 +93,7 @@ check('no leaks', not bad, '; '.join(sorted(set(bad))[:12]))
 
 # 3. no past events, 4. host facts
 past, host = [], []
+CARRIED = set(json.load(open(os.path.join(D, C['recheck'])))['carried']) if C.get('recheck') else set()
 d0 = datetime.date.fromisoformat(day)
 for k, h in pages.items():
     for cid, c in cards(h):
@@ -103,7 +104,10 @@ for k, h in pages.items():
             if end < day: past.append(f'{k}: {cid} ends {end}')
         if not re.search(r'<dt>Host</dt><dd><a href="https?://', c): host.append(f'{k}: {cid} no host link')
         t = re.search(r'checked <time datetime="(\d{4}-\d\d-\d\d)"', c)
-        if not t or (d0 - datetime.date.fromisoformat(t.group(1))).days > 7: host.append(f'{k}: {cid} checked {t.group(1) if t else "never"}')
+        # Dec 9 2026: a card whose host page a browser script cannot read (C['carried'], listed with the reason in the
+        # state's recheck file) may keep its event page's check, up to 30 days old
+        slug_m = re.search(r'data-rtt-evp="([^"]+)"', c); lim = 30 if slug_m and slug_m.group(1) in CARRIED else 7
+        if not t or (d0 - datetime.date.fromisoformat(t.group(1))).days > lim: host.append(f'{k}: {cid} checked {t.group(1) if t else "never"}')
 check('no past events', not past, '; '.join(past[:12]))
 check('host facts', not host, '; '.join(host[:12]))
 
