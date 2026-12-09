@@ -560,7 +560,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(done, new RegExp(`<a class="rtt-hist" href="${mus}" data-hist-go="ride_top"><span class="rtt-hist__t">Learn the history of Colebrookdale Railroad</span><span class="rtt-hist__s">[^<]+</span>`), "history link with its line");
   assert.ok(done.indexOf('class="rtt-hist"') > done.indexOf('class="rtt-ride-tags"') && done.indexOf('class="rtt-hist"') < done.indexOf("</h1>") + 4000, "at the top, by the ticket button");
   assert.ok(!/[\u2013\u2014!]/.test(done.match(/<a class="rtt-hist"[\s\S]*?<\/a>/)[0]), "copy rules");
-  const notYet = TR.trRidePage(GUIDE, { ...DATA.trains[0], museum: "/museums/adirondack-railroad-utica-new-york" }, T, "2026-12-02", deps, null);
+  const notYet = TR.trRidePage(GUIDE, { ...DATA.trains[0], museum: "/museums/a-guide-not-finished-yet" }, T, "2026-12-02", deps, null);  // Dec 9 2026: Adirondack is finished (batch 8)
   assert.ok(!notYet.includes('class="rtt-hist"'), "a guide not finished yet gets no link");
   ok("ride pages link to their finished museum guide");
 }

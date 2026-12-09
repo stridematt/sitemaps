@@ -15,10 +15,30 @@
 export const MUSEUM_XMAS = {
   "/museums/adirondack-railroad-utica-new-york": {
     rides: ["ny-utica", "ny-utica-return-santa"],
-    titles: ["Adirondack Railroad {year}: Polar Express, Trips and Tickets", "Adirondack Railroad {year}: Polar Express from Utica", "Adirondack Railroad Polar Express {year}"],
-    h1: "Adirondack Railroad: The Polar Express from Utica, and Every Trip to Old Forge and Tupper Lake ({year})",
-    lead: "The Adirondack Railroad's Polar Express opens with a show in Utica's Union Station, then rides north with hot chocolate, cookies, the story and Santa.",
-    why: "Dec 8 2026, Search Console 90 days: 'adirondack railroad' (33 impressions, position 9.1) leads; 'adirondack scenic railroad schedule and prices' (5), 'adirondack railroad tickets price' and 'adirondack railroad tickets'; about 25 impressions across Polar Express Utica variants ('polar express utica', 'utica polar express', 'polar express adirondack railroad', 'the polar express utica ny'); 'thendara station', 'tupper lake train ride', 'old forge train ride', 'adirondack mountaineer train', 'big moose explorer train', 'tupper lake explorer train'. The title leads with the railroad, keeps the Polar Express, and adds trips and tickets; the H1 names Utica, Old Forge and Tupper Lake." },
+    names: { "ny-utica": "the Polar Express Train Ride" },
+    // Dec 9 2026 (batch 8, museum agent G, to the Colebrookdale standard). Search Console, 90 days: the page's one search
+    // with 20 or more impressions is the railroad's name, 'adirondack railroad' (33 at 9.1, no click, under its 3% line);
+    // the rest are the railroad's name with tickets, schedule and prices ('adirondack railroad tickets price' 3 at 11.3,
+    // 'adirondack scenic railroad schedule and prices' 5 at 9.4), its stations and towns ('thendara station', 'tupper
+    // lake train ride', 'old forge train ride') and its trip names. Every Polar Express search belongs to the ride page
+    // ('polar express utica ny' 635 there at 6.6 in 28 days, 'utica polar express' 173 at 7.7), and this page only showed
+    // for them at positions 15 to 82. The old title and H1 led with the Polar Express (the ride page's train); the new
+    // ones lead with the railroad's name and Tickets, add Schedule, and name the towns the page owns.
+    titles: ["Adirondack Railroad Tickets {year}: Christmas Trains, Schedule", "Adirondack Railroad Tickets {year}: Christmas Trains"],
+    h1: "Adirondack Railroad Tickets and Schedule: Christmas Trains and Day Trips to Old Forge and Tupper Lake ({year})",
+    desc: "Adirondack Railroad tickets for {year}: every Christmas train and every trip from Utica, Old Forge and Tupper Lake, with dates, cars, history and live prices.",
+    lead: "Christmas with the Adirondack Railroad: the Polar Express Train Ride from Utica's Union Station in December, then Return Santa to the North Pole after Christmas.",
+    // facts: adirondackrr.com Our History (Dr. William Seward Webb, physician, president of the Wagner Palace Car Company,
+    // husband of Lila Vanderbilt, financed the railroad in 1890 to reach Nehasane Park, his hunting preserve; work began
+    // the next year and took 18 months; from Remsen the line climbs 1,135 feet to its high point at Big Moose Lake, 2,035
+    // feet, with 17 bridges; it carried the Webb, Morgan, Vanderbilt, Whitney and Roosevelt families to their Great Camps;
+    // scheduled passenger service ended in April 1965; on July 4, 1992 a group of rail enthusiasts ran a four-mile train
+    // out of Thendara; Utica's Union Station opened in May 1914) and New York State's Remsen-Lake Placid Travel Corridor
+    // Unit Management Plan, History of the Corridor (DEC and DOT: "When he was refused a right-of-way by the State, he
+    // bought land himself for the route"; construction began in 1890 and service in 1892). Read December 9, 2026.
+    histLine: "Built in 1892 by a doctor who bought his own route when the state refused him a right-of-way",
+    hook: "In 1890 Dr. William Seward Webb, a physician married to Lila Vanderbilt, wanted a railroad to Nehasane, his hunting preserve deep in the Adirondacks, and when New York State refused him a right-of-way, he bought the land for the route himself. His line opened in 1892 after 18 months of work, climbing 1,135 feet from Remsen over 17 bridges to Big Moose, and it carried the Vanderbilts, Morgans and Roosevelts to their Great Camps until scheduled passenger trains stopped in 1965. On July 4, 1992 a group of rail enthusiasts brought it back with a four-mile ride out of Thendara, and today your family can ride from Utica's 1914 Union Station all the way to Tupper Lake.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'adirondack railroad' 33 impressions at 9.1, 0% (line 3%), the only query with 20 or more; 'adirondack scenic railroad schedule and prices' 5 at 9.4, 0%; 'adirondack railroad tickets price' 3 at 11.3; 'adirondack railroad utica ny' 3 at 28.3; 'thendara station' 3 at 25.7; 'tupper lake train ride' 3 at 21.7; 'tupper lake explorer train' 1 at 21 (1 click); 'old forge train ride' 2 at 30.5. Polar Express searches reached this page only at 15 to 82 ('polar express utica' 4 at 39.5). The Polar Express ride page owns them (28 days): 'polar express utica ny' 635 at 6.6, 1.1% (line 5%), 'utica polar express' 173 at 7.7, 0.6%, 'polar express utica' 155 at 7.1, 0.6%, 'polar express train ride utica' 30 at 7.7, 0%. Last 28 days: this page 1 click from 163 impressions (position 20.3); the Polar Express ride page 27 from 2,285 (6.7); Tupper Lake's Christmas train page 4 from 119; Thendara Santa Train 1 from 94; the Old Forge Christmas train 1 from 79. Old title 'Adirondack Railroad {year}: Polar Express, Trips and Tickets'. Recheck 'adirondack railroad' and the tickets and schedule searches 28 days after this ships." },
   "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
     rides: ["oh-sugarcreek"],
     // Dec 9 2026 (batch 6, museum agent F, to the Colebrookdale standard). Search Console, 90 days: this page owns the

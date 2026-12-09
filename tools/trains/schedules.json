@@ -10851,6 +10851,16 @@
 "Adult, first class",
 68.0,
 ""
+],
+[
+"Child, lounge class",
+62.0,
+""
+],
+[
+"Adult, lounge class",
+72.0,
+""
 ]
 ],
 "fee": null,
@@ -10860,8 +10870,22 @@
 "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-07",
-"departures": 57
+"checked": "2026-12-09",
+"departures": 57,
+"sold_times": {
+"2026-12-10": [
+"16:30"
+],
+"2026-12-11": [
+"16:30"
+],
+"2026-12-12": [
+"16:30"
+],
+"2026-12-13": [
+"16:30"
+]
+}
 },
 "ny-medina": {
 "sched": {},
