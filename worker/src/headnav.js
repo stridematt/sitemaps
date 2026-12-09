@@ -28,6 +28,13 @@
    Squarespace sizes the page's top padding from the header's height when the page loads, and the styles here are in
    place before that, so content never sits under the taller header. */
 
+/* Dec 9 2026 (Matt: "make the christmas live button and get notification buttons bigger ... more prominent so users can see them").
+   The Christmas Live pill is drawn by the Squarespace header code (rtl-hb-css: 33px tall, 13px letters). Here it is 46px with 16px letters,
+   close to the 50px search box beside it. The bell button reads its height and letter size from this pill (src/bell/bell.js).
+   The two together are about 400px wide ("Get notifications" 204px, a 12px gap, the pill 180px), so on a laptop the search
+   box gives way (the clamp in the header grid: 640px from about 1,590px of window, 504px at 1,440, 400px at its narrowest)
+   and the bell keeps its words from about 1,330px of window up. Narrower than that it is the round bell. */
+
 const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", "/christmas-eve-tracker", "/best-christmas-gifts-for-kids"];
 
 export const HN_HTML = `<style id="rtt-hn-css">
@@ -45,14 +52,12 @@ html.rtt-hn-popopen #rpl .rpl-bar,html.rtt-hn-popopen .rpl-toast{visibility:hidd
 html.rtt-hn #header .rtt-hn-pop .header-nav-item{display:block!important;margin:0!important;padding:0!important}
 html.rtt-hn #header .rtt-hn-pop .header-nav-item>a{display:flex!important;align-items:center;min-height:42px;padding:0 12px!important;border-radius:9px;white-space:nowrap;text-decoration:none!important}
 html.rtt-hn #header .rtt-hn-pop .header-nav-item>a:hover,html.rtt-hn #header .rtt-hn-pop .header-nav-item>a:focus-visible{background:#f3f5f9}
-html.rtt-ss-on.rtt-hn #header .header-display-desktop{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,640px) minmax(0,1fr);grid-template-areas:"logo search live" "nav nav nav";align-items:center;column-gap:28px;row-gap:0;width:100%}
+html.rtt-ss-on.rtt-hn #header .header-display-desktop{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,clamp(400px,94vw - 850px,640px)) minmax(0,1fr);grid-template-areas:"logo search live" "nav nav nav";align-items:center;column-gap:28px;row-gap:0;width:100%}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-title-nav-wrapper,html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-actions{display:contents!important}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-title{grid-area:logo;justify-self:start;margin:0!important}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-hn-live{grid-area:live;justify-self:end;display:flex;align-items:center}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item{margin:0!important;padding:0!important}
-/* Dec 9 2026 (Matt: "make the christmas live button and get notification buttons bigger ... more prominent so users can see them").
-   The pill is drawn by the Squarespace header code (rtl-hb-css: 33px tall, 13px letters). Here it is 46px with 16px letters,
-   close to the 50px search box beside it. The bell button reads its height and letter size from this pill (src/bell/bell.js). */
+/* Christmas Live pill, bigger (Dec 9 2026; the bell button follows it) */
 html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]{box-sizing:border-box!important;height:46px!important;padding:0 22px 0 18px!important;border-width:2px!important;box-shadow:0 6px 18px rgba(11,21,48,.34),0 0 0 4px rgba(242,193,78,.22)}
 html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]::before{width:12px;height:12px;margin-right:10px}
 html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]::after{font:800 16px/1 Nunito,system-ui,-apple-system,sans-serif!important}

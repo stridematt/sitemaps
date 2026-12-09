@@ -8,14 +8,15 @@
      and a Watch now button. It stays pinned to the bottom of the open menu, so it is always in view;
    - opens the visitor's own city when the planner knows it (plan.live, see docs/create-your-christmas.md);
    - lays the other items out as a clean list: left aligned, 52px rows, a divider and a chevron, Login quieter;
-   - hides the planner bar and the phone strip while the menu is open.
+   - hides the planner bar, the phone strip and the chat bubble while the menu is open (Dec 9: the chat bubble and its
+     "Have a question?" note sat on top of the Christmas Live card's title and its Watch now button).
    Pictures and counts come from Christmas Live's own list (rally-social /api/globe), kept for 10 minutes in the tab.
    Clicks: live_header_click with placement mobile_menu_card (the old pill sent mobile_menu). */
 const API = "https://rally-social.billowing-wave-c5de.workers.dev";
 
 export const MENU_HTML = `<style id="rtt-mm2-css">
 @media (max-width:799px){
-body.header--menu-open #rpl .rpl-bar,body.header--menu-open .rtl-ms,body.header--menu-open .rpl-toast{display:none!important}
+body.header--menu-open #rpl .rpl-bar,body.header--menu-open .rtl-ms,body.header--menu-open .rpl-toast,body.header--menu-open chat-widget{display:none!important}
 html.rtt-mm2 .header-menu .header-menu-nav-folder-content{min-height:100%;box-sizing:border-box;padding-bottom:0!important}
 .header-menu .header-menu-nav-wrapper{padding:4px 0 6px}
 html.rtt-mm2 .header-menu .header-menu-nav-item:not(.rtl-mm) a{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;min-height:48px!important;margin:0 20px!important;padding:0 2px!important;border-bottom:1px solid rgba(43,38,34,.09);font:700 18px/1.25 Nunito,system-ui,-apple-system,sans-serif!important;color:#2b2622!important;text-align:left!important;text-decoration:none!important}

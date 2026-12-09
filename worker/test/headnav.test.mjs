@@ -17,6 +17,10 @@ assert.match(hnInject(ft, "/"), /<a data-k="tracker" href="\/christmas-eve-track
 assert.ok(!hnInject(ft, "/").includes(">Christmas Eve Tracker<"));
 assert.ok(/<\/script><\/body><\/html>$/.test(hnInject(ft, "/")), "the header code still lands right before </body>");
 assert.ok(!/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(HN_HTML), "no emoji");
+// Dec 9 2026: the Christmas Live pill is 46px with 16px letters, and the search box gives way so the bell beside it keeps its words
+assert.match(HN_HTML, /\.rtt-hn-live \.header-nav-item>a\[href\^="\/christmas-live-around-the-world"\]\{box-sizing:border-box!important;height:46px!important/);
+assert.match(HN_HTML, /\.rtt-hn-live \.header-nav-item>a\[href\^="\/christmas-live-around-the-world"\]::after\{font:800 16px\/1 Nunito/);
+assert.match(HN_HTML, /grid-template-columns:minmax\(0,1fr\) minmax\(320px,clamp\(400px,94vw - 850px,640px\)\) minmax\(0,1fr\)/);
 
 // a Squarespace-shaped page
 const nav = (cls) => `

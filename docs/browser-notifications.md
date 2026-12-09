@@ -103,6 +103,16 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   It is the same size as the Christmas Live button beside it (Matt, Dec 9: "can you make the size of these buttons
   match?"): its height is read from that button (33px), with the same lettering (800 13px Nunito), gold edge and
   navy background. It was 40px tall with 13.5px lettering. The gold glow until it is pressed is what sets it apart.
+  **Bigger** (Matt, later on Dec 9: "make the christmas live button and get notification buttons bigger ... more
+  prominent so users can see them"): the Christmas Live pill is now 46px tall with 16px lettering (overrides in
+  `src/headnav.js`; the pill itself is drawn by the Squarespace header code `rtl-hb-css`), 42px with 14.5px lettering
+  from 800 to 1,099px. The bell follows it: `bell.js` reads the pill's height (`--rtb-h`) and letter size (`--rtb-f`)
+  and sizes its icon, padding, edge and red badge from them, so the two stay a pair. "Get notifications" is 204px
+  wide at that size, so the header's search box gives way on laptops (its column is
+  `clamp(400px, 94vw - 850px, 640px)`: full width from about 1,590px of window, 504px at 1,440, 434px at 1,366) and
+  the bell keeps its words from about 1,330px up; narrower, it is the round bell (46px). Phones are unchanged: the
+  floating bell (58px) on the page, and in the phone menu the Christmas Live card (`src/menu.js`), where the chat
+  bubble is now hidden while the menu is open because it sat on the card.
 - **Turning notifications on, step by step, with proof** (Matt, Dec 9: "on chrome when i clicked it i dont think it
   actually subscribed my browser ... make sure it connects to their browser"). The steps are: the browser's
   permission, the service worker, the browser's push subscription, saving it with `rally-push`.
@@ -161,8 +171,28 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   the card opens: the days left to Christmas over that title, "Join us. Subscribe on YouTube and open your Advent
   calendar door for today.", a gold "Join the countdown" (`utm_campaign=christmas-countdown`) and "Not now". The chain
   ends there. The tracker page has the YouTube subscribe link and the calendar; the page itself calls it "Rally's
-  countdown calendar". GA4: `live_bell_countdown_view`, `_click`, `_close`. The three follow-ups are one table in
-  `bell.js` (`STEPS`: the card, its page, its mark, its title).
+  countdown calendar". GA4: `live_bell_countdown_view`, `_click`, `_close`. The follow-ups are one table in
+  `bell.js` (`STEPS`: the card, its page, its mark, its title; `AFTER`: which card each one hands on to).
+  **Moved** (see the next item): the countdown card now shows on the gifts hub, after the gifts card.
+- **Gifts after events** (Matt, later on Dec 9: "make sure that the flow of these goes first page->live->christmas
+  train->christmas events, christmas gifts driving the user to those pages"). The chain, each step ten seconds into
+  the page (five on Christmas Live), is:
+
+  | The visitor is on | The card | Its button goes to | Mark it leaves |
+  | --- | --- | --- | --- |
+  | any page | Watch Christmas Live (the main card) | `/christmas-live-around-the-world` | `rtl-bell-go` |
+  | Christmas Live | "Christmas trains sell out fast" | `/christmas-train-rides` | `rtl-bell-ev` |
+  | the trains hub | "Have plans this weekend?" | `/christmas-events-for-kids` | `rtl-bell-gf` |
+  | the events hub | "Still need a Christmas gift?" | `/best-christmas-gifts-for-kids` | `rtl-bell-cd` |
+  | the gifts hub | "Join our Christmas countdown" | `/christmas-eve-tracker` | none, the chain ends |
+
+  The gifts card: the days left to Christmas over its title, "See the best Christmas gifts for kids, picked by age
+  from 1 to 10. Trains, books, STEM, art and stocking stuffers.", a gold "Find Christmas gifts for kids"
+  (`utm_medium=bell`, `utm_campaign=christmas-gifts`) and "Not now". GA4: `live_bell_gifts_view`, `_click`, `_close`.
+  The automatic follow-ups (below) use the same order, and the gifts hub is a fourth hub for them: Christmas Live
+  offers trains, events, gifts, countdown; the trains hub events, gifts, countdown; the events hub gifts, countdown,
+  trains; the gifts hub countdown, trains, events. The gifts hub and every `/gift-guides` page count as the gifts
+  section seen (`g` in `rtl-bell-v`).
 - **Santa's sleigh flies to the bell** (Matt, Dec 9: "on first visit when the bell rings i want there to be an animation
   that goes across the screen like santas sleigh flying across the screen (on any page to the bell in its direction)
   on desktop only to point the users eyes to it ... not make it super heavy"). Once per visitor (`localStorage`
@@ -206,8 +236,9 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
     loads the script for every visitor.
   - **A follow-up for everyone, once per visit.** On the three hubs a visitor who did not come through the bell also
     gets one follow-up card, ten seconds in, for the first section in that hub's order they have not seen yet
-    (`localStorage` `rtl-bell-v`: `l` Christmas Live, `t` trains, `e` events, `c` countdown). Christmas Live: trains,
-    events, countdown. Trains hub: events, countdown. Events hub: countdown, trains. One automatic card per visit
+    (`localStorage` `rtl-bell-v`: `l` Christmas Live, `t` trains, `e` events, `g` gifts, `c` countdown). The orders
+    are in "Gifts after events" above (they were: Christmas Live trains, events, countdown; trains hub events,
+    countdown; events hub countdown, trains). One automatic card per visit
     (`sessionStorage` `rtl-bell-au`, shared with the notification invite), each card by itself twice at most
     (`rtl-bell-c`), never while the visitor is typing or a video or dialog is open, and only on the hubs themselves
     (not on a ride's page or a city's page). On the Christmas Live page the notification invite goes first while it
