@@ -39,9 +39,21 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   open phone menu.
 - **The card opens from the bell and stays until it is closed.** The browser's own question comes only after a press
   on "Turn on notifications". If the browser does not say yes, the card stays and says what to do next.
-- **Everyone gets a path.** Notifications blocked in the browser: how to unblock, plus a daily calendar reminder
-  (Google Calendar, or an .ics file for Apple Calendar and Outlook; the same reminder the globe page offers). No
-  notifications in this browser (an iPhone in Safari): add Christmas Live to the Home Screen, or the calendar reminder.
+- **The card is about notifications in the visitor's own browser in every state** (Matt, Dec 8, on seeing the blocked
+  card lead with calendar buttons: "i want this to be for notifications in their browsers, not just google calendar").
+  - Blocked in the browser: the card says how to allow notifications in that browser (Chrome and Edge, Chrome on
+    Android, Firefox, Safari and the iPhone app each get their own steps) and keeps the "Turn on notifications" button.
+    The card watches the permission while it is open: the moment the visitor allows notifications, it subscribes them
+    without another press. A browser cannot be asked again once it is blocking, so the steps are the only way.
+  - iPhone and iPad in Safari: the Home Screen steps, which is how browser notifications work there.
+  - A browser with no notifications at all (an in-app browser): open the page in Chrome, Edge, Firefox or Safari.
+  - The daily calendar reminder (Google Calendar, or an .ics file for Apple Calendar and Outlook; the same reminder
+    the globe page offers) is one press away in those three states, behind "Calendar reminder instead". It is never
+    the first thing on the card.
+- **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
+  seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
+  looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
+  runs for a visitor whose device asks for reduced motion.
 - **The invite is kept, without the permission request.** The card opens by itself at most twice, three days apart,
   20 seconds into a page with nothing else open, and only for a visitor who can be asked (permission still "default")
   and has settled in (on the globe page, has seen the Christmas Live pop-up, or is on a third page of the visit).
@@ -54,7 +66,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
 
 | | Before | Now |
 |---|---|---|
-| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 14 KB, 5 KB compressed, named by its content and kept for a year |
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 16 KB, 6 KB compressed, named by its content and kept for a year |
 | On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
 | `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
 
@@ -75,8 +87,9 @@ In Chrome the old count only ever recorded the card that closed by itself, so it
 GA4 events (placement `site_bell`; the card opening by itself is `site_invite`): `live_push_bell_click` (`state`:
 `ask`, `blocked`, `nopush`), `live_push_invite_view`, `live_push_invite_click`, `live_push_invite_answer` (`answer`,
 `source`), `live_push_invite_on` and `live_notifications_on` (`source`: `site_bell` or `site_invite`),
-`live_push_invite_close` (`method`: `x`, `esc`, `bell`, `no_thanks`), `live_push_bell_calendar` (`calendar`: `google`,
-`ics`), `live_push_invite_globe_click`. The globe page's own button still sends `live_keep_click` (`action`:
+`live_push_invite_close` (`method`: `x`, `esc`, `bell`, `no_thanks`), `live_push_bell_calendar` (`calendar`: `open`
+for "Calendar reminder instead", then `google` or `ics`), `live_push_invite_globe_click`. A press on "Turn on
+notifications" while the browser is still blocking sends `live_push_invite_click` with `answer: still_blocked`. The globe page's own button still sends `live_keep_click` (`action`:
 `push_ask`, `push_granted`, `push_denied`, `push_off`).
 
 Changing it: edit `worker/src/bell/bell.js`, run `cd worker && node scripts/build_bell.mjs`, then
@@ -84,9 +97,13 @@ Changing it: edit `worker/src/bell/bell.js`, run `cd worker && node scripts/buil
 refresh. To take the bell off the site, remove `bellInject` from `siteDiet` in `worker/src/index.js`. Browsers that
 already ran the loader keep `rtl-ask-n = 2`, so the old card stays off for them; new visitors would get it again. The whole feature can be deleted after Christmas Day 2026.
 
-Not checked before the merge (the sandbox cannot load the live site): the bell on a real page, next to the sticky ad
-and the plan bar, on a phone. Check after the deploy: a page signed out in a private window (the bell, the tooltip,
-the card), and that a second page view no longer requests `embed.js` once the pop-up has been seen.
+Seen on the live site after the first merge (PR #852, Dec 8): the bell sat underneath the owner's "Ads off" note,
+which floats 10px above the bottom edge. The bell only looked for things touching the very bottom edge; it now also
+looks inside its own box, so it rises above anything pinned there.
+
+Still not checked on a real phone (the sandbox cannot load the live site): the bell next to the sticky ad and the plan
+bar, and the pulse and shake. Check after a deploy: a page signed out in a private window on a phone (the bell, the
+tooltip, the card), and that a second page view no longer requests `embed.js` once the pop-up has been seen.
 
 Found while doing this, not changed: `rally-social`'s D1 table `social_assets` holds a staged `embed.next` that is not
 live. It is the live `embed.js` plus a "Why we built Christmas Live" link card on the globe page (to

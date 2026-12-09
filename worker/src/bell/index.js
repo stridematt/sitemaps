@@ -8,7 +8,7 @@
    as soon as the browser answered anything but Allow, so most visitors saw it flash and go.
 
    Now: a bell in the bottom left corner of every page. It is one small file (bell.js, minified into bell-assets.js,
-   about 5 KB compressed), named by its content and kept by the browser for a year, and it loads a moment after the page
+   about 6 KB compressed), named by its content and kept by the browser for a year, and it loads a moment after the page
    has finished loading. Pressing the bell opens the same card; the browser's own question only comes after a press on
    "Turn on notifications". Full write-up: docs/browser-notifications.md.
 

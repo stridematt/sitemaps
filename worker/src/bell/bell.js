@@ -69,8 +69,7 @@
   st.textContent = ".rtb{position:fixed;left:16px;bottom:16px;z-index:2147481500;width:52px;height:52px;font-family:Nunito,system-ui,-apple-system,sans-serif;opacity:0;transform:translateY(16px) scale(.8);transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s,bottom .3s}"
     + ".rtb.in{opacity:1;transform:none}"
     + ".rtb-b{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0;padding:0;border-radius:50%;border:1px solid " + GOLD + ";background:radial-gradient(ellipse at 30% 0,#1d3470," + NAVY + " 75%);color:" + GOLD + ";box-shadow:0 8px 22px rgba(0,0,0,.38);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}"
-    + ".rtb-b svg{width:24px;height:24px;transform-origin:50% 10%}"
-    + ".rtb-b i{position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;background:#ff6b5e;border:2px solid " + NAVY + "}"
+    + ".rtb-b svg{width:33px;height:38px;margin-top:-5px;overflow:visible;transform-origin:50% 35%}"
     + ".rtb-b:focus-visible,.rtn button:focus-visible,.rtn a:focus-visible{outline:3px solid " + GOLD + ";outline-offset:2px}"
     + ".rtb.in .rtb-b svg{animation:rtb-ring 1.1s ease-in-out .5s 2}"
     + "@keyframes rtb-ring{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}"
@@ -88,19 +87,27 @@
     + ".rtn button{margin:0;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}"
     + ".rtn-y{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:" + GOLD + ";color:" + NAVY + ";font-weight:900;font-size:14px}"
     + ".rtn-y:disabled{opacity:.6;cursor:default}"
-    + ".rtn-n{min-height:44px;padding:0 10px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:700;font-size:13.5px;text-decoration:underline}"
+    + ".rtn-n{min-height:44px;padding:0 10px;border:0;background:none;color:rgba(255,255,255,.8);font-weight:700;font-size:13.5px;text-align:left;text-decoration:underline}"
     + "a.rtn-c{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff!important;font-weight:800;font-size:13.5px;text-decoration:none!important}"
     + ".rtn-x{position:absolute;top:0;right:0;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:20px;line-height:44px}"
     + "@media (max-width:759px){.rtb{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.rtn{max-width:calc(100vw - 20px)}}"
-    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg{animation:none}}"
+    // phones and tablets (Matt, Dec 8: "it pulses and looks like it is shaking on mobile so they want to click it"): a bigger
+    // bell that shakes every few seconds inside a gold ring that keeps pulsing, until the bell has been pressed once on this page
+    + "@keyframes rtb-shake{0%,32%,100%{transform:rotate(0)}4%{transform:rotate(20deg)}9%{transform:rotate(-18deg)}14%{transform:rotate(14deg)}19%{transform:rotate(-10deg)}24%{transform:rotate(6deg)}28%{transform:rotate(-3deg)}}"
+    + "@keyframes rtb-pulse{0%{transform:scale(1);opacity:.85}80%,100%{transform:scale(1.75);opacity:0}}"
+    + "@media (max-width:759px),(hover:none){.rtb,.rtb-b{width:58px;height:58px}.rtb-tip{left:68px}.rtn{bottom:68px}.rtb-b svg{width:37px;height:42px}"
+    + ".rtb-b:before{content:'';position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:50%;border:2px solid " + GOLD + ";opacity:0;pointer-events:none}"
+    + ".rtb.in:not(.seen) .rtb-b:before{animation:rtb-pulse 1.9s ease-out 1s infinite}"
+    + ".rtb.in:not(.seen) .rtb-b svg{animation:rtb-shake 3.4s ease-in-out 1s infinite}}"
+    + "@media (prefers-reduced-motion:reduce){.rtb,.rtn,.rtb-tip{transition:none!important}.rtb.in .rtb-b svg,.rtb.in .rtb-b:before{animation:none!important}}"
     // out of the way of the Christmas Live pop-up and the open phone menu; never on the kids view or on paper
     + "html:has(.rtl.in) .rtb,body.header--menu-open .rtb{opacity:0!important;pointer-events:none!important}"
     + "html.rtt-kids-mode .rtb{display:none!important}@media print{.rtb{display:none}}";
 
   var wrap = D.createElement("div");
   wrap.className = "rtb";
-  wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
-  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0;
+  wrap.innerHTML = '<button type="button" class="rtb-b" aria-label="' + TIP + '" aria-expanded="false" aria-controls="rtb-card"><svg viewBox="-2 -8 28 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g><g transform="rotate(-10 12 4)"><path d="M6.3 4.6C7-2.6 12.4-6.6 17.4-4.6c3.4 1.4 4.8 4.9 5 8l-2.7.2c-.3-2.2-1.3-3.3-2.8-3.1 1 1.6 1.4 3.1 1.3 4.6z" fill="#e63946"/><rect x="4.6" y="3.4" width="14.8" height="4" rx="2" fill="#fff"/><circle cx="21.3" cy="4.2" r="2.2" fill="#fff"/></g></svg></button><span class="rtb-tip" aria-hidden="true">' + TIP + "</span>";
+  var bell = wrap.firstChild, card = null, isOpen = !1, gone = !1, how = "", tick = 0, wt = 0;
 
   // sit just above anything else pinned to the bottom of the screen (a sticky ad, the plan bar)
   function lift() {
@@ -110,7 +117,9 @@
       wrap.style.pointerEvents = "none";
       for (var hh = W.innerHeight, br = wrap.getBoundingClientRect(), base = W.innerWidth < 760 ? 10 : 16, b = base, k = 0; k < 4; k++) {
         var top = null;
-        (k ? [hh - b - 8, hh - b - 18, hh - b - 36, hh - b - 44] : [hh - 6]).forEach(function (y) {
+        // the bell's own box, plus the very bottom edge on the first pass. (Dec 8: the first pass only looked at the edge,
+        // so a pill floating 10px above it, the owner's "Ads off" note, sat on top of the bell.)
+        [hh - b - 8, hh - b - br.height * .35, hh - b - br.height * .7, hh - b - br.height + 8].concat(k ? [] : [hh - 6]).forEach(function (y) {
           [br.left + 12, br.left + 26, br.right - 12].forEach(function (x) {
             for (var pin = null, n = D.elementFromPoint(x, y); n && n !== D.body && n !== H; n = n.parentElement) if (getComputedStyle(n).position === "fixed" && !wrap.contains(n)) pin = n;
             var r = pin && pin.getBoundingClientRect();
@@ -127,19 +136,69 @@
 
   function state() { return !canPush ? "nopush" : Notification.permission === "denied" ? "blocked" : "ask"; }
   function say(msg) { var t = card.querySelector(".rtn-t"); if (t) t.textContent = msg; }
-  function fill() {
-    var s = state(), text, btns;
-    if (s === "ask") {
-      text = "One a day, when new Christmas videos arrive from around the world." + (Notification.permission === "granted" ? "" : " Your browser will ask you to allow it.");
-      btns = '<button type="button" class="rtn-y">Turn on notifications</button>';
-    } else {
-      text = (s === "blocked" ? "Notifications are blocked for this site in your browser. To turn them on, open the site settings beside the address bar and allow notifications, then press the bell again. Or"
-        : ios && !app ? "On iPhone and iPad, add Christmas Live to your Home Screen first, then open it from there to turn on notifications. Or"
-          : "This browser cannot show notifications from websites. Instead,") + " save a daily reminder in your calendar:";
+  // where the browser is blocking notifications: how to allow them again, in that browser's own words
+  function unblock() {
+    return ios ? "open the Settings app, tap Notifications, choose Christmas Live and allow notifications"
+      : /Firefox/.test(ua) ? "click the icon at the left of the address bar and clear the blocked Notifications permission"
+        : /Safari/.test(ua) && !/Chrom|Edg|Android/.test(ua) ? "open the Safari menu, choose Settings, then Websites, then Notifications, and set this site to Allow"
+          : /Android/.test(ua) ? "tap the icon at the left of the address bar, then Permissions, then Notifications, and turn them on"
+            : "click the icon at the left of the address bar, choose Site settings, and set Notifications to Allow";
+  }
+  // The card is about notifications in the visitor's own browser in every state (Matt, Dec 8: "i want this to be for
+  // notifications in their browsers, not just google calendar"). The calendar reminder is one press away, never the first thing.
+  function fill(calendar) {
+    var s = state(), text, btns, on = '<button type="button" class="rtn-y">Turn on notifications</button>',
+      alt = '<button type="button" class="rtn-n rtn-k">Calendar reminder instead</button>';
+    if (calendar) {
+      text = "Save a reminder in your calendar. It comes every day at 6:00 pm until Christmas Day.";
       btns = cal();
+    } else if (s === "ask") {
+      text = "One a day, when new Christmas videos arrive from around the world." + (Notification.permission === "granted" ? "" : " Your browser will ask you to allow it.");
+      btns = on;
+    } else if (s === "blocked") {
+      text = "Your browser is blocking notifications from this site. To allow them, " + unblock() + ". Then press Turn on notifications.";
+      btns = on + alt;
+    } else {
+      text = ios && !app ? "On iPhone and iPad, notifications work from your Home Screen. In Safari, open Christmas Live, tap Share, then Add to Home Screen. Open it from your Home Screen and press the bell."
+        : "This browser cannot show notifications from websites. Open this page in Chrome, Edge, Firefox or Safari to turn them on.";
+      btns = alt;
     }
-    card.setAttribute("data-state", s);
+    card.setAttribute("data-state", calendar ? "calendar" : s);
     card.innerHTML = '<img src="' + RALLY + '" alt="" width="46" height="46"><div><b>Get notifications to watch <a href="' + LIVE + '?utm_source=site&amp;utm_medium=notify-invite&amp;utm_campaign=christmas-live">Christmas Live</a> through Dec 25</b><span class="rtn-t" aria-live="polite">' + text + '</span><div class="rtn-b">' + btns + '<button type="button" class="rtn-n">No thanks</button></div></div><button type="button" class="rtn-x" aria-label="Close">&times;</button>';
+  }
+  // while the card says "blocked": the moment the visitor allows notifications in the browser, carry on without another press
+  function watch() {
+    clearInterval(wt);
+    if (state() !== "blocked") return;
+    wt = setInterval(function () {
+      if (!isOpen || gone) return clearInterval(wt);
+      if (Notification.permission === "denied") return;
+      clearInterval(wt);
+      if (card.getAttribute("data-state") === "calendar") return;
+      fill();
+      if (Notification.permission === "granted") turnOn(card.querySelector(".rtn-y"));
+    }, 1500);
+  }
+  function turnOn(y) {
+    if (!y || y.disabled) return;
+    var source = how === "auto" ? "site_invite" : "site_bell";
+    if (Notification.permission === "denied") {   // still blocked: the browser would not ask
+      ev("live_push_invite_click", { source: source, answer: "still_blocked" });
+      say("Notifications are still blocked. To allow them, " + unblock() + ". Then press Turn on notifications again.");
+      return;
+    }
+    y.disabled = !0; ev("live_push_invite_click", { source: source });
+    say("Press Allow when your browser asks. If nothing appears, look for a bell icon in the address bar and choose Allow.");
+    subscribe(source).then(function () {
+      say("Notifications are on. See you at 6:00 pm for today's new videos.");
+      var b = card.querySelector(".rtn-b"); if (b) b.remove();
+      setTimeout(leave, 4500);
+    }, function () {
+      var perm = "default"; try { perm = Notification.permission; } catch (x) {}
+      if (perm === "denied") { fill(); watch(); return; }
+      y.disabled = !1;
+      say(perm === "granted" ? "That did not save. Please press Turn on notifications again." : "Your browser has not allowed notifications yet. If it did not ask, look for a bell icon in the address bar and choose Allow, or press Turn on notifications again.");
+    });
   }
   function open(by) {
     if (gone) return;
@@ -151,7 +210,8 @@
       wrap.appendChild(card);
     }
     how = by; fill();
-    isOpen = !0; wrap.classList.remove("tip");
+    isOpen = !0; wrap.classList.remove("tip"); wrap.classList.add("seen");
+    watch();
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (isOpen) wrap.classList.add("open"); }); });
     bell.setAttribute("aria-expanded", "true");
   }
@@ -162,12 +222,13 @@
   }
   function leave() {
     if (gone) return;
-    gone = !0; close(); wrap.classList.remove("in"); clearInterval(tick);
+    gone = !0; close(); wrap.classList.remove("in"); clearInterval(tick); clearInterval(wt);
     setTimeout(function () { wrap.remove(); }, 500);
   }
   function onCard(e) {
-    var t = e.target, c, y;
+    var t = e.target, c;
     if (t.closest(".rtn-x")) { close("x"); bell.focus(); return; }
+    if (t.closest(".rtn-k")) { ev("live_push_bell_calendar", { calendar: "open" }); return fill(!0); }
     if (t.closest(".rtn-n")) {
       // "No thanks" puts the bell away for good; the Christmas Live page keeps its own reminder button
       set("rtl-bell-off", "1"); ev("live_push_invite_close", { method: "no_thanks" });
@@ -180,21 +241,7 @@
       return;
     }
     if (t.closest("b a")) return ev("live_push_invite_globe_click");
-    if ((y = t.closest(".rtn-y")) && !y.disabled) {
-      var source = how === "auto" ? "site_invite" : "site_bell";
-      y.disabled = !0; ev("live_push_invite_click", { source: source });
-      say("Press Allow when your browser asks. If nothing appears, look for a bell icon in the address bar and choose Allow.");
-      subscribe(source).then(function () {
-        say("Notifications are on. See you at 6:00 pm for today's new videos.");
-        var b = card.querySelector(".rtn-b"); if (b) b.remove();
-        setTimeout(leave, 4500);
-      }, function () {
-        var perm = "default"; try { perm = Notification.permission; } catch (x) {}
-        if (perm === "denied") return fill();
-        y.disabled = !1;
-        say(perm === "granted" ? "That did not save. Please press Turn on notifications again." : "Your browser has not allowed notifications yet. If it did not ask, look for a bell icon in the address bar and choose Allow, or press Turn on notifications again.");
-      });
-    }
+    turnOn(t.closest(".rtn-y"));
   }
 
   bell.addEventListener("click", function () {
