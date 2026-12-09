@@ -117,7 +117,11 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
       console.log("     opener:", lede);
       assert.match(lede, /^Pennsylvania(&#39;|&#x27;|')s iron industry was born in this valley\./, "hook first");
       assert.ok(!lede.includes("tickets from Boyertown"), "not the ticket lead");
-      assert.ok(/<meta name="description" content="Colebrookdale Railroad tickets from Boyertown/.test(oc), "description keeps the lead");
+      assert.ok(/<meta name="description" content="Colebrookdale Railroad tickets for 20\d\d: every Christmas, dinner and Secret Valley train/.test(oc), "hand-written description");
+      // the ride pages own the event searches: no "Boyertown Christmas" or train names in this page's title, H1 or description
+      const seo = [(oc.match(/<title>([\s\S]*?)<\/title>/) || [])[1], (oc.match(/<h1 class="entry-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/) || [])[1], (oc.match(/<meta name="description" content="([^"]*)"/) || [])[1]].join(" | ");
+      assert.match(seo, /^Colebrookdale Railroad Tickets 20\d\d: Christmas Trains \| Colebrookdale Railroad Tickets and Schedule/, seo);
+      assert.ok(!/Boyertown Christmas|Polar Bear|Night Before|Santa/i.test(seo), "no ride page queries: " + seo);
     }
   }
   for (const [p, v] of Object.entries(MUSEUM_XMAS)) { assert.ok(v.titles.some((x) => x.replace("{year}", "2026").length <= 60), p); assert.ok(!/[\u2013\u2014!]|magical/i.test([...v.titles, v.h1, v.lead].join(" ")), p + " copy rules"); for (const id of v.rides) assert.ok(D.trains.some((t) => t.id === id), id); }

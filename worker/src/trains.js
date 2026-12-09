@@ -1628,10 +1628,16 @@ function trMuseumXmas(html, path, T) {
   const runs = (t) => { const w = when(t), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? `${m[1]} (next train ${m[2]})` : w}`; };
   const rl = live.map(runs), rj = rl.length <= 2 ? rl.join(" and ") : `${rl.slice(0, -1).join(", ")}, and ${rl[rl.length - 1]}`;
   const opener = M.hook ? `${M.hook} This Christmas, ${rj}.${book}` : `${M.lead} ${dates}${book}`;
+  // with a hook, each train's name links to its ride page: Christmas readers go on to the page that books it, and the
+  // link text says which page owns that train's searches (Dec 8 2026, no cannibalizing the ride pages)
+  const lnk = (t) => t.page ? `<a href="${trEsc(t.page)}">${trEsc(nm(t))}</a>` : trEsc(nm(t));
+  const rlH = live.map((t) => { const r = runs(t); return lnk(t) + trEsc(r.slice(nm(t).length)); });
+  const rjH = rlH.length <= 2 ? rlH.join(" and ") : `${rlH.slice(0, -1).join(", ")}, and ${rlH[rlH.length - 1]}`;
+  const openerHtml = M.hook ? `${trEsc(M.hook)} This Christmas, ${rjH}.${trEsc(book)}` : trEsc(opener);
   let out = html;
   // the opener replaces the lede; the old lede stays as the next paragraph
   let placed = false;
-  out = out.replace(/<p class="rtt-post__lede">([\s\S]*?)<\/p>/, (m, old) => { placed = true; return `<p class="rtt-post__lede rtt-mx__lede">${trEsc(opener)}</p>${trMuseumXmasCard(live, main, Y)}<p class="rtt-mx__was">${old}</p>`; });
+  out = out.replace(/<p class="rtt-post__lede">([\s\S]*?)<\/p>/, (m, old) => { placed = true; return `<p class="rtt-post__lede rtt-mx__lede">${openerHtml}</p>${trMuseumXmasCard(live, main, Y)}<p class="rtt-mx__was">${old}</p>`; });
   if (!placed) return null;
   // H1, title, description
   // Dec 8 2026: the page title H1 by its class. The first <h1> in the page at this point is not always the title (the
@@ -1639,7 +1645,8 @@ function trMuseumXmas(html, path, T) {
   { const H1 = /(<h1 class="entry-title[^"]*"[^>]*>)[\s\S]*?(<\/h1>)/; out = out.replace(H1.test(out) ? H1 : /(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/, (m, a, z) => `${a}${trEsc(fill(M.h1))}${z}`); }
   const title = M.titles.map(fill).find((x) => x.length <= 60);
   const d0 = `${M.lead} ${live.length === 1 ? `${when(main).replace(/, next train .*/, "")}.` : `${trSpan(main) || Y}.`} Book instantly on Rally Takes the Train.`;
-  const desc = [d0, `${M.lead} Book instantly on Rally Takes the Train.`, M.lead].find((x) => x.length <= 158) || trClip(M.lead, 158);
+  // a hand-written description wins (Colebrookdale, Dec 8 2026: written from Search Console, kept off the ride pages' queries)
+  const desc = M.desc && fill(M.desc).length <= 158 ? fill(M.desc) : [d0, `${M.lead} Book instantly on Rally Takes the Train.`, M.lead].find((x) => x.length <= 158) || trClip(M.lead, 158);
   out = trSetMeta(out, { title: title || (/<title>([\s\S]*?)<\/title>/.exec(out) || [])[1] || "", desc });
   // the book sections: the look-inside flipbook (with its styles) and "Bring Rally along", and its line in the contents
   out = trMuseumNoBook(out);
