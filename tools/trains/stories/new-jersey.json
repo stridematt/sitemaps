@@ -265,7 +265,7 @@
    ],
    [
     "How much is the Seashore Lines Santa Express?",
-    "Coach is $38.95 for ages 13 and up and $34.95 for ages 2 to 12. Under 2 rides free on a lap. First Class is one price for all ages."
+    "Coach is $38.95 for ages 13 and up and $34.95 for ages 2 to 12 through December 13, and $40.95 and $36.95 from December 18. Under 2 rides free on a lap. First Class is one price for everyone 2 and up."
    ],
    [
     "How long is the Santa Express?",
@@ -383,8 +383,9 @@
   "share_pitch": "An 85-minute round trip on the Seashore Lines from Tuckahoe where Santa walks through the decorated coaches to visit each child.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'tuckahoe christmas train' leads (26 impressions), then the ride's name 'seashore lines santa express' (23 impressions, 5 clicks, the most clicks) and 'richland santa train'.",
+   "why": "Search Console, last 90 days to Dec 9 2026: 'tuckahoe christmas train' leads (28 impressions, position 4.0, 7.1% CTR, under the 8% line), then 'seashore lines santa express' (26, 5.2, 19.2%), 'tuckahoe train christmas' (20, 3.9, 5.0%), 'cape may santa train' (19, 6.8, 0%), 'richland christmas train' (18, 5.1, 0%), 'richland santa train' and 'richland santa express' (13 each, about 6, 7.7%). Dec 9 (batch 8): the first title now names Richland too, the station half the trains leave from. Earlier: 'tuckahoe christmas train' (26) led.",
    "titles": [
+    "Tuckahoe and Richland Christmas Train {year}: Santa Express",
     "Tuckahoe Christmas Train {year}: Santa Express {from}",
     "Seashore Lines Santa Express {year}: Tuckahoe, Richland",
     "Richland and Tuckahoe Santa Train {year}: Santa Express"
