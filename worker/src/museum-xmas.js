@@ -21,10 +21,29 @@ export const MUSEUM_XMAS = {
     why: "Dec 8 2026, Search Console 90 days: 'adirondack railroad' (33 impressions, position 9.1) leads; 'adirondack scenic railroad schedule and prices' (5), 'adirondack railroad tickets price' and 'adirondack railroad tickets'; about 25 impressions across Polar Express Utica variants ('polar express utica', 'utica polar express', 'polar express adirondack railroad', 'the polar express utica ny'); 'thendara station', 'tupper lake train ride', 'old forge train ride', 'adirondack mountaineer train', 'big moose explorer train', 'tupper lake explorer train'. The title leads with the railroad, keeps the Polar Express, and adds trips and tickets; the H1 names Utica, Old Forge and Tupper Lake." },
   "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
     rides: ["oh-sugarcreek"],
-    titles: ["Age of Steam Roundhouse Tickets {year}: Santa Train", "Age of Steam Roundhouse {year}: Santa Train"],
-    h1: "Age of Steam Roundhouse: Santa Comes to the Roundhouse ({year})",
-    lead: "Santa Comes to the Roundhouse: a short caboose ride into the Age of Steam Roundhouse in Sugarcreek to meet Santa among the steam engines.",
-    why: "'age of steam roundhouse tickets' (44 impressions) leads, then the museum's name." },
+    // Dec 9 2026 (batch 6, museum agent F, to the Colebrookdale standard). Search Console, 90 days: this page owns the
+    // museum's name with tickets ('age of steam roundhouse tickets' 84 impressions at 9.6, 'age of steam roundhouse
+    // museum' 37 at 11.0, 'age of steam roundhouse' 20 at 13.9), all without a click and under their CTR lines, plus
+    // small town and museum searches ('sugarcreek train museum', 'sugarcreek ohio train ride schedule'). The ride page
+    // has almost no searches of its own yet (71 impressions in 28 days, none over 7 for one query). The old title ended
+    // on "Santa Train", the ride page's own words ("Sugarcreek, OH Santa Train"); the new one leads with the exact
+    // tickets search and promises tours and Christmas, and the H1 adds the museum's full name and Schedule.
+    titles: ["Age of Steam Roundhouse Tickets {year}: Tours and Christmas", "Age of Steam Roundhouse Museum {year}: Tickets and Tours"],
+    h1: "Age of Steam Roundhouse Museum Tickets and Schedule: Christmas Train, Roundhouse and Yard Tours ({year})",
+    desc: "Age of Steam Roundhouse Museum tickets for {year} in Sugarcreek, Ohio: the Christmas train to Santa and every roundhouse tour, with dates and live prices.",
+    lead: "Santa Comes to the Roundhouse: a short ride on a steam-powered train to the Age of Steam Roundhouse near Sugarcreek, to meet Santa among the steam locomotives.",
+    // facts: ageofsteamroundhouse.org About us (Jerry Joe Jacobson, board-certified nurse anesthetist from St. Luke's
+    // Hospital, Lancaster, 1964 to 1968; bought Ohi-Rail May 1, 1984; the Ohio Central System sold to Genesee & Wyoming
+    // September 30, 2008, when construction of the roundhouse began; completed 2010; the Jerry & Laura Jacobson
+    // Foundation develops, owns and operates the museum) and the museum's home and collection pages (18-stall brick
+    // roundhouse, 115-foot turntable, a working restoration shop, 25 steam locomotives listed); Surface Transportation
+    // Board, Finance Docket No. 35177, Federal Register vol. 73 no. 250, December 30, 2008 (decided December 22, 2008:
+    // Genesee & Wyoming may acquire control of Summit View, Inc. and its 10 Class III railroads under a stock purchase
+    // agreement with Jerry Joe Jacobson, owner of all Summit View shares); the event page (a steam-powered train to the
+    // roundhouse). Read December 9, 2026.
+    histLine: "The nurse anesthetist who built ten short lines, then a new roundhouse for steam",
+    hook: "Jerry Joe Jacobson trained as a nurse anesthetist, then in 1984 bought a small Ohio railroad, Ohi-Rail, and kept adding more. By 2008 he owned every share of the company that controlled ten short lines, and when he sold his Ohio Central System to Genesee & Wyoming that year, work began on something new built for steam: an 18-stall brick roundhouse around a 115-foot turntable near Sugarcreek. Finished in 2010, it is a working shop where the Jerry & Laura Jacobson Foundation cares for a collection of 25 steam locomotives, and at Christmas your family rides a steam-powered train to it to find Santa waiting among the engines.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'age of steam roundhouse tickets' (84 impressions, position 9.6, 0% against a 3% line), 'age of steam roundhouse museum' (37, 11.0, 0% against 1.5%), 'age of steam roundhouse' (20, 13.9, 0% against 1.5%): all under their lines. Smaller: 'sugarcreek train museum' (8, 9.5), 'sugar creek train museum' (7, 11.4), 'sugarcreek ohio train ride schedule' (7, 8.1), 'train museum sugarcreek ohio' (7, 11.0), 'round house museum' (5, 12.0), 'sugarcreek roundhouse' (5, 12.8). 28 days: 'age of steam roundhouse tickets' (45, 9.7), 'age of steam roundhouse museum' (21, 11.0), 'age of steam roundhouse' (12, 16.9). Ride page /christmas-train-rides/ohio/santa-comes-to-the-roundhouse-sugarcreek, 90 days: 'roundhouse' (7, 39) and single searches. Last 28 days: museum 4 clicks from 289 impressions (position 9.8); ride page 2 from 71 (10.5). Old title 'Age of Steam Roundhouse Tickets {year}: Santa Train'. Recheck 'age of steam roundhouse tickets' and the museum's name 28 days after this ships." },
   "/museums/arcade-and-attica-railroad-new-york": {
     rides: ["ny-arcade"],
     // Dec 9 2026 (Matt: the next page to the Colebrookdale standard). Search Console, 90 days: this page owns the

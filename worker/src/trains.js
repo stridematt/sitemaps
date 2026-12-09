@@ -2360,6 +2360,27 @@ var MUSEUM_HERO = {
       { key: "ebt-m1-night", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/BLtjYjlSzGPpGgHNUpcQ", alt: "The M-1 motorcar lit at night beside a stone building, a crewman standing at its front step", cap: "The M-1 at night" },
     ],
   },
+  "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
+    variant: "band",
+    credit: { name: "Age of Steam Roundhouse Museum", url: "https://ageofsteamroundhouse.org/" },
+    // Dec 9 2026 (batch 6, museum agent F; Matt: a Christmas photo first): Santa on his bench between two lit trees in
+    // front of locomotive No. 13 inside the roundhouse, the museum's own Santa Comes to the Roundhouse photo (FareHarbor
+    // item 607250, also in the post). The 21:9 band at 50% 58% keeps Santa, the child and both trees in frame (checked
+    // Dec 9). The wider view of families waiting for Santa, No. 12 with its wreath and the snowy Wheeling & Lake Erie
+    // caboose follow. The page had no photo header before.
+    photos: [
+      { key: "aos-santa-13", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/JNuTXyGSsyOEgk2kyvqV",
+        alt: "Santa on a wooden bench between two lit Christmas trees with a child on his lap, in front of steam locomotive No. 13 inside the roundhouse", cap: "Santa in the stalls at Santa Comes to the Roundhouse" },
+    ],
+    more: [
+      { key: "aos-santa-line", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/N82xq3c6Tny2kAoCzdZd",
+        alt: "Families lined up inside the roundhouse while a child sits with Santa between two Christmas trees beside Buffalo Creek and Gauley locomotive No. 13", cap: "Waiting for Santa beside No. 13" },
+      { key: "aos-12-wreath", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/mZN8nilOTaOdccKvcaZZ",
+        alt: "The headlight and number plates of steam locomotive No. 12 with a Christmas wreath and bells on its smokebox door", cap: "No. 12 dressed for the holidays" },
+      { key: "aos-caboose-snow", w: 1920, h: 1080, src: "https://cdn.filestackcontent.com/OrCFA8H4Tr6C0ManQGLA",
+        alt: "A red Wheeling and Lake Erie caboose, No. 0222, on snowy track beside the red roundhouse", cap: "A Wheeling & Lake Erie caboose in the snow" },
+    ],
+  },
   "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
     credit: { name: "Hoosier Valley Railroad Museum", url: "https://www.hoosiervalley.org/" },
     photos: [
