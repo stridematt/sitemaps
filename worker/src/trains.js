@@ -1625,7 +1625,10 @@ function trMuseumXmas(html, path, T) {
   // the opener: the researched lead, then when each train runs, then where to book
   const dates = live.length === 1 ? `It runs ${when(main)}.` : `${live.map((t) => `${nm(t)}${town(t) && !/ from /.test(nm(t)) && live.some((x) => town(x) !== town(t)) ? ` from ${town(t)}` : ""}: ${when(t)}`).join("; ")}.`;
   const nBk = live.filter((t) => trBk(t)).length;
-  const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly through Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? ` Every ${Y} train is sold out; get an email when ${Number(Y) + 1} tickets go on sale.` : "";
+  const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly through Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? (live.length === 1
+    // Dec 9 2026: name the sold-out train; the railroad may sell other things this season (Bardstown's Santa Streamliner)
+    ? ` It is sold out for ${Y}; get an email when ${Number(Y) + 1} tickets go on sale.`
+    : ` Every ${Y} Christmas train listed here is sold out; get an email when ${Number(Y) + 1} tickets go on sale.`) : "";
   // a page with a hook (its history) opens with it; the trains and booking follow in one line
   // a sold-out train has no "next train" to offer (Arcade & Attica, Dec 9 2026)
   const soldT = (t) => t.sold_out || trCmpState(t, trLocal(t.tz).day)[2] === "sold";
