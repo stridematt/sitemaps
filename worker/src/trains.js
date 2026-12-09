@@ -1508,6 +1508,9 @@ function trMuseumNoBook(html) {
 // by link (amazon.com, the signed copy product page) or label, only inside the site <header> and <footer class="rtt-ft">,
 // so scripts, styles, the post body and every other menu and footer link are left alone. A small script does the same
 // for a menu swapped in after load (the member menu swap fills the header from a stored copy).
+// Dec 8 2026 (Matt: "remove the flip book and all Rally ads" on museum pages): also the book box with its "Buy on
+// Amazon" button in the post body (div.rtt-post__cta, on the state lists) and, in the sign-up gate, the book preview,
+// the store tiles and the Amazon cart button. The gate keeps working: sign-up, city and volunteer leads unchanged.
 const TR_STORE_HREF = /href="(?:https?:\/\/(?:www\.)?amazon\.[a-z.]+\/[^"]*|[^"]*\/shop\/p\/author-signed-copy[^"]*)"/i;
 const TR_STORE_LABEL = /^(?:buy (?:it )?on amazon|(?:get an? )?signed copy)$/i;
 function trStoreLink(a) {
@@ -1538,9 +1541,31 @@ function trMuseumNoStore(html) {
     for (const [a, b] of cuts.reverse()) if (!cuts.some(([x, y]) => (x < a && y >= b))) hd = hd.slice(0, a) + hd.slice(b);
     out = out.slice(0, hs) + hd + out.slice(he);
   }
+  // post body: the book box with its Amazon button (div.rtt-post__cta, on the train-museums-* state lists)
+  for (let k = 0; k < 6; k++) {
+    let hit = null;
+    for (const m of out.matchAll(/<div class="rtt-post__cta"/g)) {
+      const e = trBlock(out, m.index, "div"); if (!e) continue;
+      if ((out.slice(e[0], e[1]).match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || []).some(trStoreLink)) { hit = e; break; }
+    }
+    if (!hit) break;
+    out = out.slice(0, hit[0]) + out.slice(hit[1]);
+  }
+  // sign-up gate (ke-gate): the store tiles leave the markup; the book preview ("Take a look inside") and the book
+  // offer (#ke-gate-gift: what happens in the book, the store list and "Add Rally Takes the Train to your Amazon
+  // cart") stay in the template, because the site script reads those elements without checks, but never show. The
+  // form, the city, the volunteer box, the thank-you screen and the author's story are untouched.
+  const ts = out.indexOf('<template id="ke-gate-tpl">'), te = ts >= 0 ? out.indexOf("</template>", out.indexOf('id="ke-gate-gift"', ts)) : -1;
+  if (ts >= 0 && te > ts) {
+    const tp = out.slice(ts, te).replace(/<li>\s*<a class="ke-gate__st[^"]*"[^>]*>[\s\S]*?<\/a>\s*<\/li>\s*/g, "")
+      .replace(/(<a\b[^>]*\bid="ke-gate-amz"[^>]*\bhref=")[^"]*"/, '$1#"').replace(/(<a\b[^>]*\bhref=")[^"]*("[^>]*\bid="ke-gate-amz")/, '$1#$2');
+    out = out.slice(0, ts) + tp + out.slice(te);
+  }
+  if (out.includes('id="ke-gate-tpl"') && !out.includes('id="rtt-mu-nobook-gate"')) out = out.replace(/<\/head>/, () => TR_MU_GATE_CSS + "</head>");
   if (out.includes("</body>") && !out.includes('id="rtt-mu-nostore"')) out = out.replace(/<\/body>/, () => TR_MU_NOSTORE_JS + "</body>");
   return out;
 }
+const TR_MU_GATE_CSS = `<style id="rtt-mu-nobook-gate">#ke-gate #ke-gate-book,#ke-gate #ke-gate-gift,#ke-gate #ke-gate-amz,#ke-gate #ke-gate-apple,#ke-gate #ke-gate-stores{display:none!important}</style>`;
 function trMuseumXmas(html, path, T) {
   const M = MUSEUM_XMAS[path]; if (!M || !html.includes('class="rtt-post__lede"')) return null;
   const res = (id) => { const t0 = T.byId.get(id); return t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; };

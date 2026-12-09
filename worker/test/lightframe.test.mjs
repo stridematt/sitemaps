@@ -386,8 +386,27 @@ console.log("9 FareHarbor and museum link tests passed");
 </footer>`;
   const css = `<style>#header .header-nav-item--external > a[href*="author-signed-copy"]{display:inline-flex !important}</style>`;
   const js = `<script>var href = ''; var signed = href.indexOf('/shop/p/author-signed-copy-rally-takes-the-train') > -1; var L={"amazon":"Bei Amazon kaufen","signed":"Signiertes Exemplar"};</script>`;
-  const body = `<div class="rtt-post rtt-mp"><section class="rtt-mp-sec" id="story"><h2>Story</h2></section><div class="rtt-mp-verified"><h3>Museum Verified</h3></div><div class="rtt-ad"><ins class="adsbygoogle"></ins></div><nav class="rtt-nx2" id="rtt-ns">Next stop</nav></div>`;
-  const page = `<!doctype html><html><head>${css}</head><body>${header}<main id="page">${body}</main>${footer}${js}</body></html>`;
+  const cta = `<div class="rtt-post__cta"><img src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_200/v1791348614/Rally_Takes_The_Train.jpg" alt="Rally Takes the Train book cover: a watercolor corgi peeking from a red train" width="76" height="76" loading="lazy"><p><b>A train story for the ride home</b>Rally Takes the Train is a five-minute rhyming picture book. $16.99 on Amazon, for ages 0 to 8.</p><a class="rtt-post__btn" href="https://www.amazon.com/dp/B0BLJG8VKL" target="_blank" rel="noopener" data-ke-skip="" data-no-rbo="" data-aff-ng="kr">Buy on Amazon <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span class="rtt-sr">(opens in a new tab)</span></a></div>`;
+  const gate = `<template id="ke-gate-tpl"><div class="ke-gate" id="ke-gate" role="dialog" aria-modal="true" hidden><div class="ke-gate__card"><div id="ke-gate-ask">
+      <form class="ke-gate__opt" id="ke-gate-form" novalidate><input class="ke-gate__in" id="ke-gate-email" name="email" type="email">
+        <label class="ke-gate__vol" id="ke-gate-vol" for="ke-gate-volcb" hidden><input type="checkbox" id="ke-gate-volcb" name="volunteer" value="yes"><span><b>Interested in volunteering?</b></span></label>
+        <input class="ke-gate__in ke-gate__in--city" id="ke-gate-city" name="city" type="text"><button class="ke-gate__btn ke-gate__btn--go" type="submit" id="ke-gate-submit">Get notifications</button></form>
+      <section class="kgb-s1 ke-gate__book" id="ke-gate-book" aria-labelledby="ke-gate-bh" hidden><h3 class="ke-gate__bh" id="ke-gate-bh">Take a look inside Rally Takes the Train</h3><div class="kgb-s1__stage"><template id="kgb-pages"><figure class="kgb-pg" data-page="1" data-key="morning"><img src="https://www.rallytakesthetrain.com/s/s7jv2pvcp2jv8nz1ar0c840zb32lpa" alt="Watercolor page"></figure></template><div class="kgb-book" data-book tabindex="0"></div></div></section>
+      <div class="ke-gate__gift" id="ke-gate-gift"><h3 class="ke-gate__gh" data-k="gh">What happens in the book</h3>
+        <div class="ke-gate__stores" id="ke-gate-stores" hidden><p class="ke-gate__sk">Choose your store</p><ul class="ke-gate__sg">
+            <li><a class="ke-gate__st" data-store="kindle" href="https://www.amazon.com/Rally-Takes-Train-Kelsey-Cecil-ebook/dp/B0HN8Z34LP" target="_blank" rel="noopener" data-ke-skip="" data-no-rbo="" data-aff-ng="kr"><b>Kindle</b><small>Free with Kindle Unlimited</small><span class="rtt-sr"> (opens in a new tab)</span></a></li>
+            <li><a class="ke-gate__st ke-gate__st--top" data-store="amazon" href="https://www.amazon.com/Rally-Takes-Train-Kelsey-Lizee/dp/B0BLJG8VKL" target="_blank" rel="noopener"><b>Amazon</b><small>Paperback, fast shipping</small></a></li>
+            <li><a class="ke-gate__st" data-store="barnes-noble" href="https://www.barnesandnoble.com/w/rally-takes-the-train-kelsey-cecil/1151834534?ean=9798182928151" target="_blank" rel="noopener"><b>Barnes &amp; Noble</b><small>Paperback</small></a></li>
+            <li><a class="ke-gate__st" data-store="kobo" href="https://www.kobo.com/us/en/ebook/rally-takes-the-train" target="_blank" rel="noopener"><b>Kobo</b><small>Ebook</small></a></li>
+            <li><a class="ke-gate__st" data-store="apple-books" href="https://books.apple.com/us/book/rally-takes-the-train/id6823739522" target="_blank" rel="noopener"><b>Apple Books</b><small>Ebook for iPhone and iPad</small></a></li>
+            <li><a class="ke-gate__st" data-store="google-books" href="https://books.google.com/books/about/Rally_Takes_the_Train.html?id=y05-zwEACAAJ" target="_blank" rel="noopener"><b>Google Books</b><small>Ebook</small></a></li>
+          </ul></div>
+        <a class="ke-gate__btn ke-gate__btn--amz" id="ke-gate-amz" href="https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0BLJG8VKL&amp;Quantity.1=1" target="_blank" rel="noopener">Add Rally Takes the Train to your Amazon cart<span class="rtt-sr"> (opens in a new tab)</span></a>
+        <a class="ke-gate__btn ke-gate__btn--ghost" id="ke-gate-apple" href="#" target="_blank" rel="noopener" hidden>Get the ebook on Apple Books</a></div>
+      <section class="ke-gate__story" id="ke-gate-story"><h3 class="ke-gate__sh" id="ke-gate-sh">A book my mom dreamed up. I wrote it for her.</h3></section></div>
+    <div class="ke-gate__ok" id="ke-gate-ok" hidden><a class="ke-gate__btn ke-gate__btn--go" id="ke-gate-continue" href="#">Open the event page</a></div></div></div></template>`;
+  const body = `<div class="rtt-post rtt-mp"><section class="rtt-mp-sec" id="story"><h2>Story</h2></section>${cta}<div class="rtt-mp-verified"><h3>Museum Verified</h3></div><div class="rtt-ad"><ins class="adsbygoogle"></ins></div><nav class="rtt-nx2" id="rtt-ns">Next stop</nav></div>`;
+  const page = `<!doctype html><html><head>${css}</head><body>${header}<main id="page">${body}</main>${footer}${gate}${js}</body></html>`;
   const store = /href="https:\/\/www\.amazon\.com\/dp\/B0BLJG8VKL"|>Get a Signed Copy<|>Signed Copy<|<p class="rtt-ft__buy">/;
   const serve = async (path) => {
     const res = new Response(page, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
@@ -408,6 +427,14 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.ok(ft.querySelector(".rtt-ft__by") && ft.querySelector(".rtt-ft__logo") && ft.querySelector(".rtt-ft__hello a"), "rest of the footer brand block kept");
     for (const kept of ['id="story"', "Museum Verified", 'class="rtt-ad"', 'class="rtt-nx2"', 'a[href*="author-signed-copy"]{display', "Signiertes Exemplar"]) assert.ok(o.includes(kept), "kept: " + kept);
     assert.equal((o.match(/id="rtt-mu-nostore"/g) || []).length, 1, "one menu guard script");
+    assert.ok(!dom.querySelector(".rtt-post__cta") && !o.includes("A train story for the ride home"), "book box with Buy on Amazon gone from the post body: " + mp);
+    const g = dom.getElementById("ke-gate-tpl").content;
+    assert.equal(g.querySelectorAll(".ke-gate__st").length, 0, "gate store tiles gone");
+    assert.ok(!/barnesandnoble|kobo\.com|books\.apple|books\.google|amazon\.com\/Rally/.test(o), "no store links in the gate");
+    for (const id of ["ke-gate", "ke-gate-form", "ke-gate-email", "ke-gate-city", "ke-gate-volcb", "ke-gate-submit", "ke-gate-ok", "ke-gate-continue", "ke-gate-story", "ke-gate-book", "ke-gate-gift", "ke-gate-stores", "ke-gate-amz", "ke-gate-apple", "kgb-pages"]) assert.ok(g.querySelector("#" + id) || (id === "ke-gate" && g.firstElementChild.id === id), "gate element the site script uses stays: " + id);
+    const gcss = dom.getElementById("rtt-mu-nobook-gate");
+    assert.ok(gcss && gcss.parentNode === dom.head && /#ke-gate #ke-gate-book,#ke-gate #ke-gate-gift,#ke-gate #ke-gate-amz/.test(gcss.textContent) && /display:none!important/.test(gcss.textContent), "book preview, book offer and Amazon cart button never show");
+    assert.ok(!/#ke-gate-(form|ask|ok|story|vol)\b/.test(gcss.textContent), "the form, volunteer box, thank-you screen and story still show");
     assert.equal(TR.trMuseumNoStore(o), o, "runs once: " + mp);
   }
   // the guard script removes a Signed Copy item that a menu swap adds after load
@@ -421,6 +448,7 @@ console.log("9 FareHarbor and museum link tests passed");
   for (const op of ["/our-story", "/christmas-events-for-kids"]) {
     const o = await serve(op);
     assert.ok(o.includes('href="https://www.amazon.com/dp/B0BLJG8VKL"') && o.includes(">Get a Signed Copy<") && (o.match(/>Signed Copy</g) || []).length === 2 && o.includes('<p class="rtt-ft__buy">'), "kept on " + op);
-    assert.ok(!o.includes("rtt-mu-nostore"), "no guard script on " + op);
+    assert.ok(!o.includes("rtt-mu-nostore") && !o.includes("rtt-mu-nobook-gate"), "no guard script or gate style on " + op);
+    assert.ok(o.includes('class="rtt-post__cta"') && (o.match(/class="ke-gate__st[ "]/g) || []).length === 6, "post book box and gate stores kept on " + op);
   }
-  console.log("ok   museum pages: no Buy on Amazon / Get a Signed Copy in the footer, no Signed Copy in the header menu; other pages keep them"); }
+  console.log("ok   museum pages: no Buy on Amazon / Get a Signed Copy in the footer, no Signed Copy in the header menu, no book box, no gate book preview or stores; other pages keep them"); }
