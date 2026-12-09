@@ -3,10 +3,12 @@ Usage: python3 build_region.py <region-module> <out.html>
 The page anatomy (styles, filters, sign-up gate, book, scripts) comes from the Roanoke guide; every event card,
 list, plan, FAQ and the structured data are rebuilt from the region's checked events (Dec 8 2026)."""
 import json, re, sys, html as H, urllib.parse, datetime, importlib
-sys.path.insert(0, '/home/claude/va')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 RM = importlib.import_module(sys.argv[1]); R = RM.R; EV = RM.E
-SK = json.load(open('/home/claude/va/rk.json'))['item']['body']
-TPL = json.load(open('/home/claude/va/cards_br.json'))['dinner-with-santa-roanoke-va']
+# Dec 9 2026: the skeleton (the Roanoke guide's post body) and the card template live in the repo (skeleton/)
+_HERE = __import__('os').path.dirname(__import__('os').path.abspath(__file__))
+SK = open(_HERE + '/skeleton/roanoke-guide-body.html').read()
+TPL = open(_HERE + '/skeleton/card-template.html').read()
 TODAY = R.get('today', '2026-12-09'); CHECKED = '2026-12-08'
 SITE = 'https://www.rallytakesthetrain.com'; PAGE = SITE + R['path']; NAME = R['name']; IN = R['in']   # IN: "in Roanoke and the Blue Ridge"
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

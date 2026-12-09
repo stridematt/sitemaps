@@ -1,5 +1,8 @@
 # Region guide playbook (Dec 9 2026)
 
+> The complete, step-by-step guide with code for a whole state (regions, state flagship, weekend pooling, redirects,
+> breadcrumbs) is [state-build-guide.md](state-build-guide.md). This file is the shorter per-region record.
+
 How a **region guide** and its **today-and-this-weekend page** are built, checked, written and released. Roanoke and the
 Blue Ridge (`/virginia-events/roanoke-blue-ridge/best-christmas-activities`) is the worked example; every step below
 was done on it, in this order, with the PR that did it. Use this for Northern Virginia, Hampton Roads, the Virginia
@@ -67,7 +70,7 @@ Since Hampton Roads (Dec 9) an edition keeps its earlier start date. A region wh
 - When a date fix replaces an occurrence row, say so in the SQL comment (`blue-ridge-illuminights.sql`).
 
 New event numbers for Virginia regions start at `RTT-0099001`; Roanoke used 99001 to 99019 and Northern Virginia 99020 to
-99027, so the next region starts at `RTT-0099028`.
+99027, so the next region starts at `RTT-0099028`. After the Virginia state flagship (RTT-0099028 to RTT-0099030) the next free number is `RTT-0099031`.
 
 ## 2. The guide page (build_region.py)
 
