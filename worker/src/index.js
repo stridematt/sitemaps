@@ -11131,6 +11131,21 @@ function guardedLinks(html) {
   return out;
 }
 __name(guardedLinks, "guardedLinks");
+/* Dec 9 2026 (Matt, state autopilot pass 1, the Dallas and Fort Worth suburbs; docs/texas-regions.md): 48 town pages go to
+   five region guides, and six with no upcoming events to the Dallas and Fort Worth city guides, each redirect waiting until
+   its guide is live (guardMerge). /christmas-events/texas and the rest of the state wait for the later passes. Kept apart
+   from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("tx", {
+  "/texas-events/mid-cities/best-christmas-activities": ["grapevine", "arlington", "grand-prairie", "irving", "coppell", "keller", "mansfield", "burleson", "bedford", "haltom-city"],
+  "/texas-events/frisco-mckinney/best-christmas-activities": ["frisco", "mckinney", "allen", "celina", "prosper", "anna", "princeton", "melissa"],
+  "/texas-events/denton-lewisville/best-christmas-activities": ["denton", "lewisville", "flower-mound", "highland-village", "little-elm", "the-colony", "carrollton", "farmers-branch", "addison"],
+  "/texas-events/rockwall-garland/best-christmas-activities": ["rockwall", "garland", "mesquite", "rowlett", "sachse", "forney", "terrell", "wylie", "murphy", "richardson"],
+  "/texas-events/waxahachie-cedar-hill/best-christmas-activities": ["waxahachie", "midlothian", "ennis", "cedar-hill", "desoto", "lancaster", "duncanville"],
+  "/texas-events/dallas/best-christmas-activities": ["university-park"],
+  "/texas-events/fort-worth/best-christmas-activities": ["cleburne", "haslet", "white-settlement"]
+});
+Object.assign(VA_GUIDE_NAMES, {"/texas-events/mid-cities/best-christmas-activities": "Grapevine, Arlington and the Mid-Cities", "/texas-events/frisco-mckinney/best-christmas-activities": "Frisco, McKinney and Allen", "/texas-events/denton-lewisville/best-christmas-activities": "Denton, Lewisville and Addison", "/texas-events/rockwall-garland/best-christmas-activities": "Rockwall, Garland and Richardson", "/texas-events/waxahachie-cedar-hill/best-christmas-activities": "Waxahachie, Cedar Hill and Ellis County", "/texas-events/dallas/best-christmas-activities": "Dallas", "/texas-events/fort-worth/best-christmas-activities": "Fort Worth", "/texas-events/plano/best-christmas-activities": "Plano"});
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("massachusetts", "massachusetts|texas"));   // Texas guides took in their town pages (crumbTidy)
 /* Dec 9 2026 (Matt, state autopilot; docs/massachusetts-regions.md): Massachusetts' 88 town pages and the old state page go
    to the Massachusetts guides, each redirect waiting until its guide is live (guardMerge). The inner suburbs go to the Boston
    city guide; Springfield, Worcester and the Berkshires to the state guide. */
