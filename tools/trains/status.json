@@ -1072,9 +1072,9 @@
  "oh-mount-perry-santa-train": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/zwsr/items/539852/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 6 days listed, December 5 to December 20 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendar on December 9, 2026. Ticket prices from the FareHarbor listing (December 7) and the railroad's Santa Train page (December 9, 2026).",
+  "tickets": "On sale: every remaining train, hourly 1 to 6 pm on December 12, 13, 19 and 20, had seats (checked December 9, 2026)",
   "price": "Indoor or outdoor seats: adults 14+ $10; youth 3 to 13 $7; 2 and under free. Bring a new toy or food donation and it is $7 and $4.",
   "price_low": 7,
   "price_high": 10,

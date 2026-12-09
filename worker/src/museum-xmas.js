@@ -639,8 +639,24 @@ export const MUSEUM_XMAS = {
     why: "Dec 8 2026, Search Console 90 days: 'wilmington western railroad schedule' (64), 'wilmington and western railroad schedule today' (43), 'wilmington christmas train' (29), 'wilmington western railroad' (20), 'wilmington and western railroad' (14), 'wilmington santa train' (13), 'wilmington and western railroad schedule' (10). The title and H1 lead with the railroad's name and Schedule; the post opens with a day-by-day December calendar." },
   "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
     rides: ["oh-mount-perry-santa-train"],
-    titles: ["Zanesville & Western Scenic Railroad {year}: Santa Train", "Zanesville Train Ride {year}: Santa Train"],
-    h1: "Zanesville & Western Scenic Railroad: Santa Train ({year})",
-    lead: "The Santa Train: a 40-minute ride from Mount Perry, Ohio, with Santa and Mrs. Claus, treats and gifts for the kids.",
-    why: "'zanesville train ride' (41) and the railroad's name lead." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: the page's two big searches are 'zanesville train ride' (84 at 8.0, 1.2%) and the
+    // railroad's name ('zanesville and western scenic railroad' 74 at 10.7, no click), both under their CTR lines; the
+    // ride page owns 'zanesville santa train' (18 at 6.4). The old title ended on "Santa Train" and the H1 named only the
+    // Santa Train. The title now leads with the searcher's own words, then the railroad's name and Tickets; the H1 and
+    // description cover every train, and the opener links the Santa Train to its ride page by name.
+    titles: ["Zanesville Train Ride {year}: Zanesville & Western Tickets", "Zanesville & Western Scenic Railroad Tickets {year}: Schedule"],
+    h1: "Zanesville & Western Scenic Railroad Tickets and Schedule: Mt. Perry Train Rides, Christmas and Fall ({year})",
+    desc: "Zanesville train ride tickets for {year}: every Christmas, fall and family train on the Zanesville & Western Scenic Railroad in Mt. Perry, with live prices.",
+    lead: "The Zanesville & Western's Christmas train: the 40-minute Santa Train from Mt. Perry, Ohio, with Santa and Mrs. Claus, treats and a gift for every child.",
+    // facts: Interstate Commerce Commission, Valuation Reports, vol. 28, "The Zanesville and Western Railway" (valuation
+    // as of 1918): incorporated October 17, 1902; about 75 miles bought at the foreclosure sale of the Columbus,
+    // Sandusky and Hocking and deeded by the purchaser, Paul D. Cravath, on October 16, 1902; built by predecessors
+    // 1884 to 1890 (Thurston to Drakes through Fultonham, and Fultonham to Cannelville); controlled through the Toledo
+    // and Ohio Central by the New York Central, "an important link" in its reach into "the coal-mining region of
+    // southeastern Ohio"; run by the United States Railroad Administration from January 1, 1918. zwsr.org (the Glass
+    // Rock Spur; the 40-minute out-and-back ride through woods and farmland; volunteers). Read December 9, 2026.
+    histLine: "A coal road sold at a foreclosure sale in 1902, and the volunteers who run a train on it now",
+    hook: "The track at Mt. Perry belongs to a coal road. In October 1902 a new company, the Zanesville and Western, took over about 75 miles of line that an earlier railroad had built through southeastern Ohio from 1884 to 1890 and lost at a foreclosure sale, and the Interstate Commerce Commission later called it an important link in the New York Central's reach into the region's coal mines. During World War I the federal government took over running it. Today a volunteer crew runs a short train on its Glass Rock Spur, and your family rides out through the woods and farmland and back in about 40 minutes.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'zanesville train ride' (84 impressions, position 8.0, 1.2% against a 3% line), 'zanesville and western scenic railroad' (74, 10.7, 0% against 1.5 to 3%), 'train rides near me' (20, 9.4, 0%): all under their lines. Smaller: 'mt perry train ride' (19, 7.6), 'zanesville and western scenic railroad reviews' (19, 8.9), 'the santa train zanesville ohio' (16, 8.7), 'zanesville scenic railroad' (14, 9.1), 'zwsr' (8, 8.3). Ride page /christmas-train-rides/ohio/santa-train-mount-perry: 'zanesville santa train' (18, 6.4). Last 28 days: museum 4 clicks from 289 impressions (position 8.7); ride page 8 from 214 (5.6). Old title 'Zanesville & Western Scenic Railroad {year}: Santa Train'. Recheck 'zanesville train ride' and the railroad's name 28 days after this ships." },
 };
