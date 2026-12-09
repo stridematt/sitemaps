@@ -14,7 +14,7 @@ A = ' target="_blank" rel="noopener sponsored" data-ke-skip data-no-rbo'
 NT = '<span class="rtt-sr"> (opens in a new tab)</span>'
 RIDE = '/christmas-train-rides/michigan/santa-train-coopersville'
 NOTE = '<p class="amx-note">Dates checked December 8, 2026. The buttons open the railroad&rsquo;s FareHarbor booking page in a new tab, and Rally may earn a commission at no cost to you.</p>'
-PUB = '2026-12-09T00:45:00-08:00'   # publish moment; the post's publishOn is set to the same instant
+PUB = '2026-12-08T23:55:00-08:00'   # publish moment (Pacific); the post's publishOn is set to the same instant
 
 # 1. Christmas: the in-post photo becomes Santa on the caboose (the on-board photo now leads the page header)
 rep('<img src="https://cdn.filestackcontent.com/NH5R6aHXRdeYRayE8MlV" alt="Santa in red sitting in a vintage coach seat holding a small girl in a pink coat while parents and children watch from nearby seats" width="2560" height="1153" loading="lazy" decoding="async"><figcaption>Santa&rsquo;s own seat on the Coopersville &amp; Marne Santa Train, with a young rider on his knee. <span>Photo: Friends of the Coopersville &amp; Marne Railway, from its FareHarbor listing.</span></figcaption>',
@@ -90,8 +90,6 @@ rep('all checked December 8, 2026. First written October 19, 2026 with Wikipedia
     'all checked December 8, 2026. The first train into Grand Rapids, the only railroad there until 1869, and the 1989 sale and first passenger run of July 4, 1990 come from the Michigan Department of Transportation&rsquo;s railroad history and the Grand Rapids Historical Commission. First written October 19, 2026 with Wikipedia for background.')
 
 # 7. Publish date (playbook step 10)
-rep('Updated December 8, 2026', 'Updated December 9, 2026')
-rep('"datePublished": "2026-10-19", "dateModified": "2026-12-08",', '"datePublished": "2026-10-19", "dateModified": "2026-12-09",')
 rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08T18:00:00-05:00"', f'"datePublished": "{PUB}", "dateModified": "{PUB}"')
 
 # every remaining FareHarbor calendar link (donation button, structured data offers) to the item's commission link
