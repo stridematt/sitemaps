@@ -85,7 +85,7 @@ export const MUSEUM_XMAS = {
     rides: ["ma-adams", "ma-adams-mistletoe-magic", "ma-adams-silent-night"],
     // the adults-only cabaret train is sold as "Mistletoe Magic"; the house rules keep "magic" off the page, so the
     // opener and the Christmas questions call it by what it is (the structured data keeps the event's real name)
-    names: { "ma-adams-mistletoe-magic": "the Mistletoe Cabaret Train", "ma-adams-silent-night": "Silent Night on the Rails" },
+    names: { "ma-adams-mistletoe-magic": "Mistletoe Magic", "ma-adams-silent-night": "Silent Night on the Rails" },
     // Dec 9 2026 (batch 7, museum agent C, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the page
     // shows for the museum's name and for train rides in Adams and the Berkshires, and no query clicks: 'berkshire
     // scenic railway museum' 30 impressions at 8.2 with 0% CTR (line 3%) and 'berkshire train rides' 23 at 10.0 with 0%
@@ -215,6 +215,7 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (28 days: 3 clicks, 637 impressions, position 11.4; Journey to the North Pole page 3 from 413, Santa's Holiday Special page 3 from 224). Museum page queries with 20+ impressions: 'conway scenic railroad tickets' (334, position 8.3, 0% vs 3%, under), 'conway scenic railroad' (35, 13.5, 0% vs 1.5%, under). Under 20: 'north conway scenic railroad ticket prices' (16, 5.3), 'north conway scenic railroad tickets' (13, 7.5), 'conway scenic railroad ticket prices for seniors' (12, 3.2, 1 click), 'conway scenic railroad prices' (6, 5.7), 'conway railroad tickets' (6, 5.8). The old title ('Conway Scenic Railroad Tickets {year}: Christmas Trains') was under its line on the tickets search, so the new one promises the prices and the schedule. Recheck 'conway scenic railroad tickets' 28 days after this ships." },
   "/museums/cooperstown-and-charlotte-valley-railroad-milford-new-york": {
     rides: ["ny-milford"],
+    names: { "ny-milford": "the Santa Claus Express" },
     // Dec 9 2026 (batch 7, museum agent B; Matt: "use Supermetrics to optimize pages so we maximize CTRs"). Search
     // Console, 90 days: no query on this page reaches 20 impressions. The railroad's name sits on page three
     // ('cooperstown and charlotte valley railroad' 13 at 25.8 and its spellings about 11 more at 22 to 33), while the
@@ -695,6 +696,7 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'sacramento rivertrain tickets' 493 impressions at 5.4, 0.4% (line 7%); 'river fox train sacramento' 79 at 9.9, 0% (line 3%); 'river fox train cost' 66 at 4.9, 0% (line 7 to 8%): all under their lines with the old title 'Sacramento RiverTrain Tickets {year}: Christmas Train'. Smaller, all 0%: 'river fox train' 20 at 37.2, 'river fox train route' 18 at 14.1, 'river fox' 16 at 44.9, 'red fox train' 15 at 8, 'foxtrain' 12 at 9.5, 'sacramento rivertrain' 12 at 8.8, 'river fox train tickets' 11 at 10.7, 'river fox train prices' 8 at 5.6. The ride page owns the train's own name ('river fox train magical christmas train' 52 at 8.4, 'magical christmas train sacramento' 49 at 7.7, 'river fox christmas train sacramento' 173 at 8.7). Last 28 days: this page 3 clicks from 583 impressions (position 13.4); the Christmas train ride page 11 from 1,182 (7.6). Recheck 'sacramento rivertrain tickets' and 'river fox train cost' 28 days after this ships." },
   "/museums/roaring-camp-railroads-felton-california": {
     rides: ["ca-santacruz", "ca-santacruz-new-years-lights-train"],
+    names: { "ca-santacruz": "the Santa Cruz Holiday Lights Train", "ca-santacruz-new-years-lights-train": "the New Year's Holiday Lights Train" },
     // Dec 9 2026 (batch 7, museum agent D, to the Colebrookdale standard). Search Console, 90 days: the page's one search
     // with 20 or more impressions is an AI-style query, 'outline roaring camp railroad routes, ride durations, and ticket
     // pricing' (28 at 5.1, no click, under its 7% line); then 'roaring camp christmas train tickets' (8 at 10.8 here, 28
