@@ -247,6 +247,11 @@ for a in re.findall(r'<a [^>]*href="https://fareharbor\.com/[^"]*"[^>]*>', s):
 def vis(x):
     x = re.sub(r'<(script|style)\b[\s\S]*?</\1>', ' ', x)
     return re.sub(r'<[^>]+>', ' ', x)
+# Dec 9 2026 lead QA: SVG labels under 12px failed qa.mjs "tiny"; set them to 12px
+s = s.replace('style="font-size:11px">canal bridge', 'style="font-size:12px">canal bridge')
+assert s.count('font-size:11.5px') == 3, s.count('font-size:11.5px')
+s = s.replace('font-size:11.5px', 'font-size:12px')
+assert not re.search(r'<(text|g)[^>]*font-size:1[01](\.\d+)?px', s)
 for bad in ['—', '–', ' - ', '!', 'magical', 'Magical', 'magic', 'unforgettable', 'nestled', 'boasts', 'in the heart of', '&mdash;', '&ndash;']:
     assert vis(s).count(bad) <= vis(src).count(bad), bad
 open(os.path.join(here, slug + '.html'), 'w').write(s)
