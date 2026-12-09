@@ -18,8 +18,8 @@ R = dict(key='hampton-roads', lat=36.95, lng=-76.55, path='/virginia-events/hamp
                 'lights-at-the-fountain-newport-news-va', 'deck-the-hall-and-fa-la-la-land-chesapeake-va', 'lighted-boat-parade-and-santas-boathouse-hampton-va', 'suffolk-holiday-parade-va',
                 'smithfield-christmas-parade-va', 'williamsburg-christmas-market-on-court-street-va', 'winter-nature-nights-at-virginia-living-museum-newport-news-va', 'german-christmas-market-weihnachtsmarkt-newport-news-va'],
          nb=[('/virginia-events/norfolk/best-christmas-activities', 'Norfolk'), ('/virginia-events/virginia-beach/best-christmas-activities', 'Virginia Beach'),
-             ('/christmas-events/williamsburg-va', 'Williamsburg'), ('/christmas-events/newport-news-va', 'Newport News'), ('/christmas-events/hampton-va', 'Hampton'),
-             ('/christmas-events/chesapeake-va', 'Chesapeake'), ('/christmas-events/suffolk-va', 'Suffolk'), ('/christmas-events/portsmouth-va', 'Portsmouth')],
+             ('/virginia-events/richmond/best-christmas-activities', 'Richmond'), ('/virginia-events/best-christmas-activities', 'Virginia'),
+             ('/virginia-events/northern-virginia/best-christmas-activities', 'Northern Virginia'), ('/virginia-events/roanoke-blue-ridge/best-christmas-activities', 'Roanoke and the Blue Ridge')],
          faq_events=['christmas-town-at-busch-gardens-williamsburg-va', 'grand-illumination-at-colonial-williamsburg-va', 'celebration-in-lights-newport-news-va', 'festival-of-lights-at-sleepy-hole-park-suffolk-va',
                      'lights-at-the-fountain-newport-news-va', 'suffolk-holiday-parade-va', 'smithfield-christmas-parade-va', 'lighted-boat-parade-and-santas-boathouse-hampton-va'])
 
