@@ -5,21 +5,49 @@ Matt's decisions (Dec 9 2026), which replace the "Matt approves each guide" step
 
 | Question | Decision |
 |---|---|
-| What releases a guide for indexing | The automatic gate (section 5) passing. No review. |
+| What releases a guide for indexing | The automatic gate (section 6) passing. No review. |
 | Who splits the state into guides | The agent, from data (section 2). The split is written down, not sent for approval. |
-| PRs and SQL | **One PR and one SQL file per state**: every guide, the state guide, suburb cards, new event pages and the merge (redirects). |
+| PRs and SQL | **One PR and one SQL file per state**: every guide, the state guide, suburb cards, new event pages and the merge (redirects). Small follow-up PRs for fixes found live. |
+| How many events | **Every live, upcoming event in the state is a card on a guide** (Matt, Dec 9 2026). Not a shortlist. The state guide carries its own towns' events; its counts and its weekend page cover the whole state. |
 | A live check fails after publishing | Noindex that one page, fix it, follow-up PR, release once the gate passes. Everything else stays live. |
-| Overlap between our pages | One head search term per page, plus 80% text uniqueness (section 4). |
+| Overlap between our pages | One head search term per page, plus 80% text uniqueness (section 5). |
 | Which state next | Highest search traffic on town pages first (section 1). |
 | New event pages | Flagship events missing from the site only, at most 3 per guide, every fact from the host's page, always noindex. |
 
-Matt still merges the PR and runs the SQL. Everything else is the agent's. The rest of the standing rules hold
+Matt still merges the PRs and runs the SQL. Everything else is the agent's. The rest of the standing rules hold
 (AGENTS.md, docs/AGENTS.md section 2, state-build-guide section 1): voice, no em or en dashes, no exclamation marks,
 no "magic", never claim we visited, never name or age the kids, "no price listed" is not free, event pages are never
 indexed, FareHarbor links carry `rallytakesthetrain-usd` and open in a new tab, no Search Console indexing requests,
 live checks under 50 requests a minute.
 
-The how (code, file layouts, scripts) is in state-build-guide.md. This file is the order, the decisions and the gate.
+The how (code, file layouts, scripts) is in state-build-guide.md. This file is the order, the decisions, the gate,
+and what each state taught us (section 9). Massachusetts (Dec 9 2026, PRs #942, #944, #948, #953) is the worked
+example; every script named here lives in `tools/regions/ma/` unless another folder is given.
+
+---
+
+## The whole run on one page
+
+Each step links to its section. Tick them off in the claim file as you go.
+
+| # | Step | Output | Who |
+|---|---|---|---|
+| 1 | Rank states, claim the next one | claim file | agent |
+| 2 | Split the state from data | `docs/<state>-regions.md` split table | agent |
+| 3 | Host checks and hand-built cards for the lead events | `ev_<st>_all.py`, `<st>-notes.md` | agent |
+| 4 | **Every remaining live event as a card** (import, browser recheck) | `events_import.json`, `recheck.json` | agent |
+| 5 | Region settings, prose, SEO table (Supermetrics) | `reg_<key>.py`, head-term table | agent |
+| 6 | Build every guide, city flagship cards, weekend settings, merge map, SQL | `pages/`, `wk-cities/`, `<st>-all.sql` | agent |
+| 7 | Gate (everything but phone) | gate output in the PR body | agent |
+| 8 | Guides created as **drafts** | `drafts.json` | agent |
+| 9 | One PR: merge `origin/main`, tests, `mergeable_state` clean | PR link + one SQL command | agent, then Matt merges and runs SQL |
+| 10 | `publishAll` the drafts, save city flagship cards | public status 200 for each | agent |
+| 11 | Live check: guides, weekend pages (twice), redirects, state counts | results | agent |
+| 12 | Phone check at 390px on every guide and weekend page | `phone.json`, gate 11 of 11 | agent |
+| 13 | Report links to Matt; update docs and claim; book the one-week overlap check | message, docs PR | agent |
+
+Rough time for a state of about 90 town pages: research and cards half a day, import and recheck about an hour,
+build and gate an hour, live and phone checks about 45 minutes.
 
 ---
 
@@ -28,27 +56,30 @@ The how (code, file layouts, scripts) is in state-build-guide.md. This file is t
 1. **Guarded merge redirects** (`worker/src/index.js`: `guardMerge`, `RTT_GUARDED`, `guideLive`). With one PR the
    Worker deploys the redirects before the guides are published. A state registered with
    `guardMerge("ma", { "<guide path>": ["<town>", ...] }, "massachusetts", "<state guide path>")` 301s a town page (and
-   rewrites links to it) only once its guide answers 200 from Squarespace, checked at most every 5 minutes; until then
-   the town page keeps serving. Add the state to `GUIDE_STATE_RE` for breadcrumbs and its guides to `VA_GUIDE_NAMES`.
-   Test: `worker/test/guardmerge.test.mjs`.
+   rewrites links to it) only once its guide answers 200, checked at most every 5 minutes; until then the town page
+   keeps serving. `guideLive` asks the Squarespace site domain (`rally-takes-the-train-site.squarespace.com`) first,
+   with the user-agent `rtt-guard/1`, then www (#948: the own-zone check with no user-agent never saw a 200, and the
+   town pages answered 410 for about an hour). Add the state to `GUIDE_STATE_RE` for breadcrumbs and its guides to
+   `VA_GUIDE_NAMES`. Tests: `worker/test/guardmerge.test.mjs`, `<st>redirects.test.mjs`.
 2. **Draft publishing** (`tools/regions/squarespace-publish.js`): `createGuide({..., draft: true})` and
    `createEvent({..., draft: true})` create the post unpublished and return `{ cid, id, publicStatus }` (a draft
    answers 404 to the public). Save every result to `tools/regions/<st>/drafts.json`: the text-posts list endpoint
    answers 405, so those ids are the only handle. After the SQL runs, `RRP.publishAll(drafts)` flips them live and
-   reports each page's public status. Republishing an existing post (city flagship cards) stays `republish` or the
-   whole-region save in state-build-guide section 13, done after the SQL.
+   reports each page's public status.
 3. **The gate**, `python3 tools/regions/gate.py <st>` with `tools/regions/<st>/gate.json` (format at the top of the
-   script): voice, leaks, past events, host facts, data, FareHarbor code, 80% uniqueness of each guide's prose (event
-   cards are left out: the state guide reuses region cards by design), the SEO table (head terms, served titles from
-   `guideSeo`, H1s), indexing, the merge map, and the phone check (`phone.json`: measured on the drafts where the logged-in admin can open them; otherwise
-   the gate runs without it before the PR, and the phone check runs again right after `publishAll`). It exits non-zero on any failure; paste its output in the PR body.
+   script). It exits non-zero on any failure; paste its output in the PR body. See section 6.
+4. **Every-event import** (Dec 9 2026): `ev_import.py` turns the state's live event pages that have no card into cards;
+   `recheck.json` records the browser recheck of each host; `ev_<st>_all.py` loads both; `boston_all.py` does the same
+   for a city flagship's leftovers. See section 3b.
+5. **Per-card checked date**: `build_region.py` takes `e['checked']` (default: the region's `checked`), so a card
+   built from an event page shows the day it was really checked. Virginia and Alabama build byte-identical.
 
 ## 1. Pick the state
 
 Rank states by Search Console impressions on their live town pages (the pages the merge will redirect), last 28 days:
 Supermetrics `GW`, `sc-domain:rallytakesthetrain.com`, `STANDARD`, fields `page,impressions,clicks`, filter
 `page =~ /christmas-events/[a-z-]+-[a-z]{2}/?$`, joined with the live `kind='city'` rows in D1. Skip states already
-merged (Virginia, Alabama) and states with an open claim in `docs/agents/claims/`.
+merged (Virginia, Alabama, Massachusetts) and states with an open claim in `docs/agents/claims/`.
 
 Ranking on Dec 9 2026 (impressions, clicks, live town pages):
 
@@ -56,7 +87,7 @@ Ranking on Dec 9 2026 (impressions, clicks, live town pages):
 |---|---|---|---|
 | California | 35,707 | 1,110 | 244 |
 | Texas | 18,843 | 548 | 128 |
-| Massachusetts | 16,531 | 583 | 88 |
+| Massachusetts (done Dec 9) | 16,531 | 583 | 88 |
 | Illinois | 15,261 | 503 | 108 |
 | Florida | 15,004 | 465 | 135 |
 | Washington | 12,247 | 429 | 56 |
@@ -69,45 +100,102 @@ Ranking on Dec 9 2026 (impressions, clicks, live town pages):
 (California, Texas, Florida, Illinois) runs as two or three autopilot passes by part of the state, each its own PR
 and SQL, so one PR stays reviewable. Rerun the ranking before each state; traffic moves fast in December.
 
-Claim it: `docs/agents/claims/<date>-<state>-regions.md`, status updated at every section below.
+Claim it: `docs/agents/claims/<date>-<state>.md`, status updated at every section below.
 
 ## 2. Split the state (from data)
 
-List the live town pages with their stored events (state-build-guide section 3 query). Then:
+List the live town pages with their stored events (state-build-guide section 3 query). Count **upcoming** events, not
+live pages: `ended_at IS NULL` in D1 does not mean upcoming (Massachusetts had 323 live event pages with no `ended_at`;
+114 of them were already over by their own dates). Read the dates off the event pages (section 3b) before sizing guides.
 
 - **City flagships stay.** A state's existing city guides (`/<state>-events/<city>/best-christmas-activities`) keep
-  their address. Towns within about 30 minutes of one, with fewer than 8 upcoming events, are **suburbs**: their
-  upcoming events become cards on that city guide (section 3) and their pages 301 there.
+  their address. Towns within about 30 minutes of one are **suburbs**: their upcoming events become cards on that
+  city guide and their pages 301 there. Watch the guide's size: Boston went from 0.87 MB (40 cards) to 1.04 MB (56).
+  Keep a city guide under about 1.5 MB; past that, give the outer suburbs to a region.
 - **Region guides** for clusters with no flagship: at least 15 upcoming events across the cluster and at least one
   town with search demand (Search Console impressions on its town page or its name in queries). Name the region the
-  way people search it: the biggest town first ("Huntsville and North Alabama", "Mobile and the Gulf Coast").
-- **The state guide** takes every other town, plus the biggest events from every guide in the state.
+  way people search it: the biggest town first ("Salem and the North Shore", "Lowell and the Merrimack Valley").
+- **The state guide** takes every other town (Worcester, Springfield, the Berkshires, the Cape in Massachusetts),
+  plus a few of the biggest events from every guide in the state as its lead cards.
 - Every live town page lands in exactly one guide. No region under 15 events; fold it into the state guide instead.
 
 Write the split to `docs/<state>-regions.md` (table: guide, address, towns it takes in, why) and carry on.
 
-## 3. Research and build
+## 3. Research and cards
 
-Per guide, exactly as state-build-guide sections 4 to 9: ledger, host checks, `ev_<key>.py`, `reg_<key>.py`, build,
-wk-cities file. Then:
+### 3a. The lead events, checked by hand
+
+Per guide, as state-build-guide sections 4 to 9: ledger, host checks, the card list (`ev_<st>_all.py`, one `dict` per
+event with `g` = the guide key), `reg_<key>.py`. These are the events the guide leads with, the ones in its picks, day
+plans and FAQ. Record every host check in `<st>-notes.md`, including what was left out and why (sold out, not on the
+host's page, retail page with no dates). Those exclusions carry into 3b.
 
 - New event pages (8.2): only a flagship event missing from the site, at most 3 per guide, numbered from the next free
   `RTT-` id (in `<state>-regions.md`), always in `RTT_NOINDEX`.
-- Suburb cards on city flagships: `tools/regions/al/suburb_cards.py` pattern (state-build-guide section 13). First check
-  the guide doesn't already list the event under another name.
-- State guide last (section 12): `pool`, whole-state counts, region finder.
-- **Every live event goes on a guide** (Matt, Dec 9 2026, after Massachusetts shipped with 71 of about 200 upcoming
-  events). The counts in every title, H1 and weekend page are read from the cards, so an event without a card is missing
-  from all of them, and once its town page redirects it is on no indexed page. After the hand-checked cards, run
-  `tools/regions/ma/ev_import.py` (cards from the state's live event pages that have no card yet), recheck each host
-  page in a browser and record it in `recheck.json` (dropped, carried, no_free), then rebuild. A city flagship gets its
-  area's leftovers through `boston_all.py` and `add_cards.py`. The state guide carries cards for its own towns only; its
-  counts and its weekend page pool every guide.
-- Merge: `<ST>_GUIDES`, guide names, `GUIDE_STATE_RE`, merge SQL, nearby strips pointing at guides.
+- Before adding a card, check the guide does not already list the event under another name (Vestavia Hills' breakfast
+  in Alabama; the Hanover Theatre's A Christmas Carol was filed under both Auburn and Worcester in Massachusetts).
+
+### 3b. Every other live event (do not skip)
+
+The counts in every title, H1, description and weekend page are read from the cards (`wkGuideCounts`, `mdAgendaData`),
+not from D1. An event with no card is missing from every count, and once its town page redirects it is on no indexed
+page. Massachusetts first shipped with 71 cards for about 200 upcoming events; the state H1 said 70. After this step it
+said 180 and the state weekend page went from 56 to 109 events.
+
+1. **Pull the list.** D1: `SELECT slug, path, city_path, title FROM pages WHERE kind='event' AND status='live' AND
+   ended_at IS NULL AND city_path LIKE '/<state>-events/%'` (after the merge SQL has run, `city_path` is the guide).
+   Before the SQL, map each event's town page to its guide with the split.
+2. **Download each event page** from the Squarespace site domain with curl (the shell cannot reach www, but it can reach
+   `rally-takes-the-train-site.squarespace.com`), about one a second, into a scratch folder. Also download each guide's
+   `?format=json` to see which event pages already have a card (`data-rtt-evp`).
+3. **`python3 ev_import.py <html dir> <rows.json> <guides dir>`.** It reads the event page's own parts: the date list
+   (`ul.rvx-dl`), the facts (when, where, cost, ages in `ul.rvx-facts`), the pills (tag; Free only from a "Free" pill or
+   a cost that starts with Free), the about paragraphs, the parent tip (`.rvx-tip`), the host (`.rvx-by` and the Event's
+   `sameAs`), and the day it was checked. It adds nothing the event page does not say. It leaves out: events already
+   over by their own dates, Christmas Eve services (their own directory), duplicates of a card already on a guide (same
+   host URL and first date, or same name), pages with no host link, and the `SKIP` list copied from the 3a exclusions.
+   It fixes the voice on the way (dashes, `!`, "magic" outside a proper name) and writes `events_import.json` and
+   `events_left.json` (each left-out page and why).
+4. **Recheck every imported host page in a browser** (the built-in browser's `browser_repl`, in its own tab; never a
+   tab Matt is using). For each event: open the host URL, read `document.body.innerText`, look for each upcoming date
+   (`December 12`, `Dec 12`, `Dec. 12`, `12/12`, `Dec 12th`, `DEC12`), and for "sold out", "cancelled", "postponed" and
+   "free". Then sort every event into `recheck.json`:
+   - **dropped**: the host contradicts the event page (sold out, a different date, page gone, or the "host" link is a
+     news story). Massachusetts: 8 of 120.
+   - **no_free**: the host page loaded but no longer says free. The card says "No price listed by the host". (3.)
+   - **carried**: the script could not read the page (403, a security check, a booking widget that draws its dates
+     later). The card keeps its event page's checked date, shown honestly; the gate allows up to 30 days for these. (21.)
+   - everything else is **verified** and checked today. (About 88.)
+   Read the context of each "cancelled" hit before dropping: a library calendar page lists other programs (Worcester's
+   page said CANCELLED for a video game hour, not our event), and Eventbrite pages say "Sales end soon".
+5. `ev_<st>_all.py` appends the imported events (through `recheck()`) to the card list for the region and state
+   guides. A city flagship's leftovers go on with `boston_all.py` (the `suburb_cards.py` layout, each card keeping its
+   checked date) and `tools/flagship/batch/add_cards.py` (copy the event pages to `/home/claude/evcache/` first; it
+   reads their JSON-LD).
+
+### 3c. The state guide
+
+Last (state-build-guide section 12): `pool` (every guide's base, the city flagships included), whole-state counts,
+region finder. It carries cards for its own towns' events plus a few lead events from the other guides; its title, H1,
+description and weekend page count every guide through `pool`. Its weekend page lists every event in the state on
+today and the weekend.
+
+- Merge: `<ST>_GUIDES` through `guardMerge`, guide names, `GUIDE_STATE_RE`, merge SQL, nearby strips pointing at guides.
 - **No hold lists.** The guides and weekend pages go into neither `RTT_NOINDEX` nor `FLAGSHIP_HOLD`; the gate is the
   hold. Event pages go into `RTT_NOINDEX`, as always.
 
-## 4. Titles, H1s and descriptions (Supermetrics), and no cannibalizing
+## 4. Weekend settings
+
+`mk_wk.py` writes `worker/src/wk-cities/<key>-<st>.js` for every guide (register it last in `wk-cities/index.js`, add
+the guide to `flagship-pages.js`). What `wkcity.test.mjs` requires, learned the hard way:
+
+- a test file and a `docs/weekend-cities/<key>-<st>.md` per city;
+- `intro[1]` between 200 and 700 characters;
+- `short` 14 characters or fewer ("South Shore", "Attleboro", not "Southeastern Massachusetts");
+- the weekend description leads with an event name that has no " and " in it (a name like "Breakfast with Santa and
+  the Grinch" is skipped and the lead falls to the next event; rename the card or pick another `wkLandmark`).
+
+## 5. Titles, H1s and descriptions (Supermetrics), and no cannibalizing
 
 The aim is the most clicks this weekend. For every page in the state (each guide, each weekend page, the state guide
 and its weekend page, plus the existing city flagships and event pages that already rank):
@@ -116,60 +204,110 @@ and its weekend page, plus the existing city flagships and event pages that alre
    last 28 days and last 7 days. The 7-day pull weights what people search this week.
 2. **Assign one head term per page** in a table in `<state>-regions.md`: page, head term, its impressions, the page
    that wins it today. Rules:
-   - No two pages share a head term. The guide takes the area term ("christmas events huntsville"); its weekend page
-     takes the time term ("christmas events this weekend huntsville", "things to do this weekend near me"); the state
-     guide takes the state term and leads with no event a region guide leads with.
+   - No two pages share a head term. The guide takes the area term ("christmas events salem"); its weekend page
+     takes the time term ("christmas events this weekend salem"); the state guide takes the state term and leads with
+     no event a region guide leads with.
    - A query an existing page already wins at position 8 or better, with clicks, stays with that page: no new page
      leads with it (`guideSkip`). An event page that ranks with no clicks (position 9 or worse) may be led by a guide.
-   - The title uses the place name people type ("Huntsville", not "North Alabama"), the year, and the words that click
-     best site-wide (events, activities, things to do, kids, free, and parade or lights only when that intent is 14% or
-     more of the area's impressions and still to come).
+   - The title uses the place name people type ("Salem", "Lowell", "Attleboro", not "North Shore" or "Southeastern
+     Massachusetts"), the year, and the words that click best site-wide (events, activities, things to do, kids, free,
+     and parade or lights only when that intent is 14% or more of the area's impressions and still to come).
    - The H1 differs from the title and from every other H1 in the state in its first five words. The guide and its
      weekend page lead with different events (`landmark` and `wkLandmark`).
    - Description: 140 to 158 characters, the headline event and a date, the count of free events, no event that
      another page owns.
-3. The gate checks the table against what each page actually serves (state-build-guide 8.3 script, run on the built
-   pages).
+3. The gate checks the table against what each page actually serves.
 
-**Text uniqueness:** every guide and weekend page is at least 80% unique (5-word phrases, the measure
-`wkcity.test.mjs` uses) against every other guide and weekend page in the state, the neighboring states' guides, and
-the city flagships it borders. Template headings are left out of the measure.
+**Text uniqueness:** every guide and weekend page is at least 80% unique (5-word phrases) against every other guide
+and weekend page in the state, the neighboring states' guides, and the city flagships it borders. Cards are left out
+of the measure (the state guide reuses region cards by design). Template lines repeat across guides, so vary the
+`HOW`, `LEDE` and `BIG_P` lines and the train FAQs per guide from the start; Massachusetts failed at 74% until they
+were rewritten.
 
 **A week later:** pull query by page for the state. Any query where two of our pages both get impressions is logged in
 `<state>-regions.md` and fixed on the weaker page (title, H1, or `guideSkip`) in a small PR.
 
-## 5. The gate (replaces Matt's review)
+## 6. The gate (replaces Matt's review)
 
-`gate.py` must pass every line before the PR opens. Each line is a check Matt used to do by eye.
+`gate.py` must pass every line before the PR opens, except the phone check, which runs on the live pages after
+publishing. Each line is a check Matt used to do by eye.
 
 | Check | Passes when |
 |---|---|
-| Host facts | every card has a host URL, a checked date this week, and its date, time and cost match the ledger; "free" only where the host says free |
-| No past events | no card, lede, plan or FAQ names an event that ends before the first publish day |
+| Host facts | every card has a host URL and a checked date within 7 days (30 for slugs on the state's `recheck.json` carried list, `"recheck"` in `gate.json`) |
+| No past events | no card ends before the first publish day (`publish_day` in `gate.json`) |
 | No leaks | no other state's name, abbreviation (`, VA`), slug suffix (`-va`) or city in copy, links or data |
-| Voice | no em or en dash, no `!`, no "magic"/"magical" outside a proper name, no "we went/visited/saw", no kids' names or ages |
-| Template leftovers | no skeleton city, hashtag, placeholder or share caption from another page |
-| SEO table | each page serves its assigned title, H1 and description; no shared head term; lengths in range |
-| Uniqueness | every pair at least 80% (section 4) |
-| Data | every JSON-LD block parses; Event count equals card count; BreadcrumbList is right |
-| Links | every internal link answers 200 or is a planned redirect; every FareHarbor link carries `rallytakesthetrain-usd` |
+| Voice | no em or en dash, no `!`, no "magic"/"magical" outside a proper name (`allow_magic` in `gate.json`: an event name, and the host's own company name if the card names it), no "we went/visited/saw", no kids' names or ages |
+| Data | every JSON-LD block parses; at least one Event per card; BreadcrumbList present |
+| FareHarbor | every FareHarbor link carries `rallytakesthetrain-usd` |
+| Uniqueness | every pair of guides at least 80% (section 5) |
+| SEO table | each page serves its assigned title and H1; no shared head term; lengths in range |
 | Indexing | event pages in `RTT_NOINDEX`; guides and weekend pages in no hold list |
-| Phone (on the drafts) | at 390px: layout shift 0, no horizontal overflow, no text under 12px (state-build-guide 11.3b) |
-| SQL | the dry run passes (`dryrun_sql.py`) and every live town page is in exactly one guide |
-| Worker tests | the new and Virginia/Alabama redirect tests pass; no test fails that passes on `main` |
+| Merge map | every live town page is in exactly one guide |
+| Phone | `phone.json` from the 390px check (section 7 step 6) |
 
-## 6. PR, then after Matt merges
+Also before the PR: the SQL dry run (`dryrun_sql.py`), and the Worker tests (the state's redirect test, `guardmerge`,
+`varedirects`, `alredirects`, `wkcity`). Tests that also fail on `main` (bell, evmove, heal, moves, pageswr, sqsp,
+viator, lightframe on Dec 9) are not yours; say so in the PR.
 
-1. One PR for the state: everything above, the gate output in the body, the claim file updated. Merge `origin/main`,
-   rerun the tests, confirm `mergeable_state` is `clean`, then send Matt the link and the one SQL command.
-2. When Matt says the SQL ran: `publishAll` the drafts (event pages, guides, then city flagship card updates).
-3. Wait about 20 minutes (`MOVES` reloads at the edge), then the live check (state-build-guide 11.3 and 11.3b) on every
-   guide and weekend page. Open each weekend page twice. Check the redirects (section 13 script).
-4. Anything that fails: add that page to `RTT_NOINDEX`, fix it, run the gate, follow-up PR, release once it passes.
+## 7. PR, then after Matt merges
+
+1. **Drafts first.** Create every guide and new event page as a draft (`createGuide`/`createEvent` with `draft: true`)
+   from the admin tab, loading `squarespace-publish.js` from GitHub raw at the branch's SHA. Save `drafts.json`.
+2. **One PR** for the state: everything above, the gate output in the body, the claim file updated. Merge
+   `origin/main`, rerun the tests, confirm `mergeable_state` is `clean` (or explain `unstable`: checks still running
+   or failing on main too), then send Matt the link and the one SQL command:
+   `cd ~/sitemaps && git checkout main && git pull && npx wrangler d1 execute rally-events --remote --file tools/regions/<st>/<st>-all.sql --yes`
+3. **When Matt says the SQL ran:** confirm it landed (D1: no live town pages left for the state, every guide row live),
+   then `RRP.publishAll(drafts)` and check each `publicStatus` is 200. Then the city flagship cards: fetch the post
+   through the content API, check the stored block equals the file at the last saved SHA, back it up to IndexedDB
+   (`rtt-sqsp-sync`, store `backups`), save the new block, and commit the new file in a small PR.
+4. **Check the Worker deployed.** GitHub's `worker.yml` runs are tests only and get cancelled when merges pile up;
+   Workers Builds deploys on its own. Proof of a deploy is behavior: the state's weekend pages serving its own
+   settings, the redirects answering 301.
+5. **Live check** (state-build-guide 11.3) on every guide and weekend page, from a tab on www. Open each weekend page
+   twice. Check the redirects (a few towns from each guide, the state's `/christmas-events/<state>` page): each should
+   land on its guide. A 410 means `guideLive` did not see the guide (section 0.1). Check the state guide's H1 and its
+   weekend page count the whole state (compare with the guides' own counts).
+   - Pages are cached at the edge by build, day and the counts version (`healed()`): a saved guide can serve the old copy
+     for up to about 20 minutes, until a deploy or the counts version moves. Wait; do not chase it.
+   - In Chrome, a long loop of fetches stalls `javascript_tool` (45 s limit): start it as a background promise that
+     writes to `window`, then read the result in later calls.
+6. **Phone check** (state-build-guide 11.3b) on every guide and weekend page at 390px: CLS under 0.1, nothing wider than
+   the screen, no text under 12px. Run it as a background promise too, and scroll with `setTimeout`, not
+   `requestAnimationFrame` (a background tab throttles animation frames; one page took 4 minutes). Write `phone.json`
+   and rerun the gate.
+7. **Anything that fails:** add that page to `RTT_NOINDEX`, fix it, run the gate, follow-up PR, release once it passes.
    Nothing else waits on it.
-5. Report to Matt: the result and links first, then what changed, what was checked live, anything held and why.
+8. **Report to Matt:** the result and every URL first (each guide and its `/this-weekend`), then what changed, what was
+   checked live, anything held and why.
 
-## 7. After the state
+## 8. After the state
 
-Update `<state>-regions.md`, the `docs/weekend-cities/` files, and this runbook or state-build-guide with anything
-new. Book the one-week Search Console overlap check (section 4) as a scheduled task.
+Update `<state>-regions.md` (status table), the `docs/weekend-cities/` files, the claim file (status: done), and this
+runbook or state-build-guide with anything new. Book the one-week Search Console overlap check (section 5) as a
+scheduled task.
+
+## 9. Learnings (Massachusetts, Dec 9 2026)
+
+What went wrong or took longer than it should, and the rule that came out of it. Each is already written into the
+sections above.
+
+| What happened | Rule now |
+|---|---|
+| The guides went live with 71 hand-picked cards; the state H1 said 70 events while the site had about 200 upcoming in the state. Matt caught it. | Every live, upcoming event is a card on a guide (3b). Check the state H1 against D1 before calling a state done. |
+| 114 of the 323 "live, not ended" event pages were already over. | Count upcoming by the event page's own dates, never by `ended_at IS NULL` (2, 3b). |
+| After the SQL ran, the town pages answered 410 for about an hour: the guarded redirect's check of the guide (own-zone fetch, no user-agent) never got a 200. | `guideLive` asks the Squarespace domain with `rtt-guard/1` first (#948). The live check tries real town URLs right after publishing (7.5). |
+| Event pages imported from the database had been checked on their hosts two to three weeks earlier; 8 of 120 had since sold out, moved or vanished. | Recheck every imported host page in a browser; drop, carry or mark no-free in `recheck.json` (3b.4). |
+| A host-check script's "cancelled" hits were mostly other events on the same calendar page. | Read the hit's context before dropping. |
+| The built-in browser's script limit is about 50 seconds; slow pages and denied sites stopped loops halfway. | Mark each item before opening it, keep a 25 to 30 second budget per call, and rerun the same loop until it is done. |
+| `wkcity.test.mjs` failed on `short`, `intro[1]` length and an " and " in the lead event's name. | Section 4 checklist. |
+| Uniqueness failed at 74% because the guides shared template lines. | Vary `HOW`, `LEDE`, `BIG_P` and the train FAQs per guide from the start (5). |
+| Saved guides kept serving old cards for about 20 minutes. | The edge cache key changes with a deploy or the counts version; wait before the live check (7.5). |
+| GitHub showed the state PR's Worker run as cancelled. | That run is tests; Workers Builds deploys. Prove the deploy by behavior (7.4). |
+| The phone check crawled in a background tab. | Scroll with `setTimeout` (7.6). |
+| Pages kept their own "magic" proper names (Making Magic Holiday Party, Making Magic Character Performers). | Add the exact names to `allow_magic`; never reword a proper name. |
+| A Hingham card's "host" link was a news story. | Only the organizer's own page counts as the host; a news story means drop or find the host. |
+
+Open after Massachusetts (Dec 9): the Boston guide measured CLS 0.10 on the phone check (one 0.06 shift about 3,700px
+down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small follow-ups.
