@@ -1,10 +1,10 @@
 {
  "today": "2026-12-08",
- "sitemap_urls": 5075,
+ "sitemap_urls": 5087,
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 31221,
+ "event_pages_listed": 31144,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -15,6 +15,31 @@
    "/christmas-events/albuquerque-nm",
    25,
    31
+  ],
+  [
+   "/christmas-events/alexandria-va",
+   6,
+   51
+  ],
+  [
+   "/christmas-events/appomattox-va",
+   2,
+   55
+  ],
+  [
+   "/christmas-events/arlington-va",
+   2,
+   51
+  ],
+  [
+   "/christmas-events/ashburn-va",
+   1,
+   51
+  ],
+  [
+   "/christmas-events/ashland-va",
+   3,
+   38
   ],
   [
    "/christmas-events/atlanta-ga",
@@ -37,9 +62,29 @@
    27
   ],
   [
+   "/christmas-events/bedford-va",
+   4,
+   55
+  ],
+  [
+   "/christmas-events/blacksburg-va",
+   2,
+   55
+  ],
+  [
    "/christmas-events/boston-ma",
    16,
    23
+  ],
+  [
+   "/christmas-events/centreville-va",
+   3,
+   51
+  ],
+  [
+   "/christmas-events/chantilly-va",
+   3,
+   51
   ],
   [
    "/christmas-events/charlotte-nc",
@@ -47,9 +92,24 @@
    31
   ],
   [
+   "/christmas-events/charlottesville-va",
+   1,
+   38
+  ],
+  [
+   "/christmas-events/chesapeake-va",
+   9,
+   45
+  ],
+  [
    "/christmas-events/chicago-il",
    80,
    81
+  ],
+  [
+   "/christmas-events/christiansburg-va",
+   1,
+   55
   ],
   [
    "/christmas-events/christmas-in-paris-with-kids",
@@ -67,9 +127,24 @@
    27
   ],
   [
+   "/christmas-events/culpeper-va",
+   0,
+   38
+  ],
+  [
+   "/christmas-events/dale-city-va",
+   1,
+   51
+  ],
+  [
    "/christmas-events/dallas-tx",
    28,
    32
+  ],
+  [
+   "/christmas-events/danville-va",
+   1,
+   38
   ],
   [
    "/christmas-events/denver-co",
@@ -87,9 +162,39 @@
    10
   ],
   [
+   "/christmas-events/fairfax-va",
+   5,
+   51
+  ],
+  [
+   "/christmas-events/floyd-va",
+   1,
+   55
+  ],
+  [
+   "/christmas-events/forest-va",
+   2,
+   55
+  ],
+  [
    "/christmas-events/fort-myers-fl",
    22,
    28
+  ],
+  [
+   "/christmas-events/franklin-va",
+   7,
+   45
+  ],
+  [
+   "/christmas-events/fredericksburg-va",
+   2,
+   38
+  ],
+  [
+   "/christmas-events/front-royal-va",
+   1,
+   51
   ],
   [
    "/christmas-events/grand-rapids-mi",
@@ -100,6 +205,21 @@
    "/christmas-events/greensboro-nc",
    19,
    26
+  ],
+  [
+   "/christmas-events/hampton-va",
+   6,
+   45
+  ],
+  [
+   "/christmas-events/harrisonburg-va",
+   1,
+   38
+  ],
+  [
+   "/christmas-events/herndon-va",
+   2,
+   51
   ],
   [
    "/christmas-events/houston-tx",
@@ -137,14 +257,39 @@
    27
   ],
   [
+   "/christmas-events/leesburg-va",
+   3,
+   51
+  ],
+  [
    "/christmas-events/louisville-ky",
    29,
    37
   ],
   [
+   "/christmas-events/lynchburg-va",
+   2,
+   55
+  ],
+  [
+   "/christmas-events/manassas-va",
+   7,
+   51
+  ],
+  [
+   "/christmas-events/mclean-va",
+   1,
+   51
+  ],
+  [
    "/christmas-events/miami-fl",
    32,
    38
+  ],
+  [
+   "/christmas-events/middleburg-va",
+   1,
+   51
   ],
   [
    "/christmas-events/milwaukee-wi",
@@ -479,6 +624,12 @@
    "Sachsenhausen Christmas Market at the Goethe Tower (Sachsenhäuser Weihnachtsmarkt am Goetheturm)"
   ],
   [
+   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
+   "2027-01-04",
+   "/christmas-events/winter-garden-fl",
+   "SeaWorld Orlando Christmas Celebration"
+  ],
+  [
    "/christmas-events/skyline-winterzauber-ice-stock-lanes-on-the-skyline-plaza-roof-frankfurt-de",
    "2026-12-23",
    "",
@@ -523,15 +674,9 @@
  ],
  "upcoming_not_listed_by_country": {
   "?": 18,
-  "United States": 3
+  "United States": 4
  },
- "card_without_link": [
-  [
-   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
-   "/christmas-events/orlando-fl",
-   "SeaWorld’s Christmas Celebration"
-  ]
- ],
+ "card_without_link": [],
  "past_not_listed": 28,
  "other": []
 }
