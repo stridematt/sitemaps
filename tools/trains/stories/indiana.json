@@ -203,10 +203,10 @@
    ]
   },
   "seo": {
-   "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Hesston, Santa train and the ride's name, Santa's Candy Cane Express.",
+   "why": "Dec 9 2026, Search Console 28 days: 15 impressions, no query over 5. Santa train searches near La Porte this weekend: the title leads with 'Hesston Santa Train' and keeps the train's name and price.",
    "titles": [
+    "Hesston Santa Train {year}: Candy Cane Express {from}",
     "Hesston Santa's Candy Cane Express {year}: {from}",
-    "Hesston Santa's Candy Cane Express {year}",
     "Hesston Santa Train {year}: Candy Cane Express"
    ],
    "lead": "Short steam train rides and a visit with Santa in a caboose at the Hesston Steam Museum."

@@ -1514,6 +1514,15 @@
    "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/?full-items=yes&flow=145013"
   ],
   "checked": "2026-12-02",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Dec 9 2026, Search Console 28 days (nearly all the last 7): 'river fox christmas train sacramento' 175 impressions at 8.7, 0.6%; 'river fox train magical christmas train' 52 at 8.4, 0%; 'magical christmas train sacramento' 49 at 7.7, 0%; 'magical christmas train' 45 at 7.8, 0%; 'riverfox magical christmas train' 31; 'sacramento christmas train' 26 at 10.2. The old title ('West Sacramento, CA Santa Train') named neither River Fox nor the Christmas train. House voice keeps 'Magical' out.",
+   "titles": [
+    "River Fox Christmas Train Sacramento {year}: {from}",
+    "River Fox Christmas Train Sacramento {year}",
+    "Sacramento Christmas Train {year}: River Fox"
+   ],
+   "lead": "The River Fox Christmas Train in West Sacramento: Santa, cocoa and carols on an hour-long ride."
+  }
  }
 }
