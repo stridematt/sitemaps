@@ -41,6 +41,17 @@ async function run(path, setup) {
   card.addEventListener("click", (e) => e.preventDefault()); card.click();
   assert.ok(w.__ev.some((e) => e[1] === "live_header_click" && e[2].placement === "mobile_menu_card"));
   console.log("ok menu card");
+  // Dec 9 2026: a "Get notifications" button under the card, shown while the site bell is asking (html.rtb-ask)
+  const nb = last.querySelector("button.rtl-mmn");
+  assert.ok(nb && nb.previousElementSibling === card, "under the Christmas Live card");
+  assert.match(nb.textContent, /^Get notifications$/);
+  assert.match(MENU_HTML, /\.rtl-mmn\{display:none;/); assert.match(MENU_HTML, /html\.rtb-ask \.rtl-mmn\{display:flex\}/);
+  let burger = 0, asked = 0; const bb = d.createElement("button"); bb.className = "header-burger-btn"; bb.addEventListener("click", () => { burger++; d.body.classList.remove("header--menu-open"); }); d.body.appendChild(bb);
+  d.addEventListener("rtl-bell-open", () => asked++);
+  nb.click(); assert.equal(burger, 1, "the menu closes"); assert.equal(asked, 0);
+  await wait(420); assert.equal(asked, 1, "then the bell's card is asked for");
+  assert.ok(w.__ev.some((e) => e[1] === "live_menu_notify_click"));
+  console.log("ok menu notifications button");
 }
 {
   const w = await run("/our-story", (w) => w.localStorage.setItem("rtt-plan-v1", JSON.stringify({ v: 1, items: {}, live: { hub: "encinitas-ca", city: "Encinitas", t: Date.now() } })));
@@ -51,6 +62,7 @@ async function run(path, setup) {
 {
   const w = await run("/christmas-live-around-the-world");
   assert.equal(w.document.querySelector(".rtl-mm").style.display, "none", "not on the live page itself");
+  assert.ok(!w.document.querySelector(".rtl-mmn"), "and no notifications button there: the page has its own");
   console.log("ok menu card hidden on Christmas Live");
 }
 console.log("ok menu");
