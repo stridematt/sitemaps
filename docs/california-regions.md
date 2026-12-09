@@ -92,3 +92,9 @@ event page, so the Tri-Valley guide leaves it out of its title and description. 
 
 Also in this pass: `tools/regions/evparse.py` keeps a start time written inside the bold date (found by the Oregon agent);
 87 pass 1 cards got their times back, and the pass 1 guides were saved again.
+
+Pass 2 live Dec 9 (about 3:15 pm Pacific): the three guides created published from #973, the San Francisco, San Jose and
+Santa Rosa cards saved (old blocks backed up), weekend pages 24 (East Bay), 22 (Tri-Valley) and 17 (Monterey Bay), redirects
+checked. The first visits to the new guides on www returned a cached 404 for about ten minutes after the posts went up.
+Phone check (`phone.json`): no overflow; layout shift 0.073 to 0.134 from the ad bar (site-wide, see pass 1); one 11px
+label, the Christmas Live badge (`rtl-mmc__live`), which is site-wide.

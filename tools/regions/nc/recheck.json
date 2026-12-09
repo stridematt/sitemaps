@@ -1,0 +1,73 @@
+{
+ "_": "Dec 9 2026: each imported North Carolina host page reopened (a plain fetch, then the browser for pages the fetch could not read; docs/state-autopilot.md 3b). dropped: the host contradicts the event page. carried: the host page could not be read (security checks, booking widgets, 403s, pages that draw dates later); the card keeps its event page check. no_free: the host page loaded but does not say free.",
+ "checked": "2026-12-09",
+ "dropped": {
+  "enchanted-airlie-wilmington-nc": "host page says Enchanted Airlie is sold out",
+  "flashlight-candy-cane-dash-cornelius-nc": "host says sold out (waitlist only)",
+  "kids-cookie-decorating-with-the-grinch-at-latitudes-in-denver-nc": "sold out on Eventbrite",
+  "kids-night-with-the-grinch-pizza-and-hot-cocoa-at-latitudes-denver-nc": "sold out on Eventbrite",
+  "breakfast-with-santa-at-latitudes-in-denver-nc": "Eventbrite page shows the event as cancelled",
+  "gingerbread-decorating-with-appalachian-santa-leicester-nc": "host page gone (404)",
+  "holiday-cookie-decorating-huntersville-nc": "library event page gone (404)",
+  "candlelight-christmas-eve-worship-at-genesis-umc-cary-nc": "a Christmas Eve service (its own directory)",
+  "santas-workshop-at-huntersville-american-legion-post-321-nc": "the host link is a listings site, not the organizer"
+ },
+ "carried": [
+  "art-venturous-holiday-mini-market-nashville-nc",
+  "breakfast-with-santa-at-dave-and-busters-concord-nc",
+  "breakfast-with-santa-in-downtown-smithfield-nc",
+  "breakfast-with-santa-indian-trail-nc",
+  "carousel-ride-with-santa-at-burlington-city-park-nc",
+  "cedarock-christmas-celebration-at-cedarock-park-burlington-nc",
+  "christmas-cantata-hope-has-come-cary-nc",
+  "cookies-and-cocoa-with-santa-at-earnest-ramsey-gym-siler-city-nc",
+  "downtown-grahams-ice-skating-rink-on-synthetic-ice-nc",
+  "elfland-christmas-festival-at-the-barn-at-lloyds-dairy-efland-nc",
+  "holiday-at-the-farm-at-1870-farm-chapel-hill-nc",
+  "holiday-in-the-park-at-northwest-district-park-siler-city-nc",
+  "kersey-valley-christmas-at-kersey-valley-attractions-archdale-nc",
+  "kings-mountain-christmas-parade-and-festival-at-patriots-park-nc",
+  "lights-on-the-neuse-christmas-hayride-at-boyette-family-farms-clayton-nc",
+  "mangum-family-christmas-lights-hillsborough-nc",
+  "meet-santa-in-memorial-park-blowing-rock-nc",
+  "new-years-eve-celebration-on-courthouse-square-tarboro-nc",
+  "olde-leaksville-nighttime-christmas-parade-in-uptown-eden-nc",
+  "pancakes-at-the-north-pole-at-main-event-fayetteville-nc",
+  "photos-with-santa-claus-and-santa-paws-at-matthews-community-center-nc",
+  "pictures-with-santa-at-the-mary-perry-ragsdale-family-ymca-jamestown-nc",
+  "santas-mailbox-mint-hill-nc",
+  "santas-workshop-at-river-park-north-greenville-nc",
+  "skate-the-square-at-fenton-cary-nc",
+  "tarboro-christmas-parade-nc",
+  "the-nutcracker-ballet-and-holiday-benefit-at-mooresville-performing-arts-nc",
+  "tweetsie-christmas-at-tweetsie-railroad-blowing-rock-nc",
+  "unwrap-the-jazz-with-the-tar-river-swing-band-rocky-mount-nc",
+  "visit-with-santa-at-haven-in-chetola-resort-blowing-rock-nc",
+  "watercolor-snowflakes-wilmington-nc",
+  "winter-wonderland-holiday-storytime-wilmington-nc",
+  "wintersville-and-sundays-with-santa-at-discovery-place-kids-huntersville-nc"
+ ],
+ "no_free": [
+  "8th-annual-lake-norman-lighted-christmas-boat-parade-huntersville-nc",
+  "a-visit-with-black-santa-at-the-ymi-cultural-center-asheville-nc",
+  "christmas-in-burlington-expo-and-toy-giveaway-at-holly-hill-mall-nc",
+  "clayton-christmas-parade-nc",
+  "fairview-christmas-parade-on-charlotte-highway-nc",
+  "leland-in-lights-nc",
+  "pittsboro-christmas-parade-nc",
+  "rotary-christmas-parade-fayetteville-nc",
+  "santa-and-sirens-hope-mills-nc",
+  "sensory-friendly-santa-visits-leland-nc",
+  "storytime-with-santa-clemmons-nc",
+  "thomasville-christmas-parade-in-historic-downtown-thomasville-nc",
+  "waxhaw-christmas-parade-nc"
+ ],
+ "date_fix": {
+  "holidays-on-water-drone-show-and-santa-wilmington-nc": [
+   "2026-12-19"
+  ]
+ },
+ "notes": {
+  "santa-express-new-hope-valley-railway-new-hill-nc": "12 of 15 departures sold out on Dec 9; a few seats left at 11 am and 2:15 pm"
+ }
+}

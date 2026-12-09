@@ -9400,6 +9400,7 @@ function wkGuideCounts(html) {
 /* Dec 8 2026 (Search Console, Nov 24 to Dec 7): guides where parade searches are 14% or more of impressions (40 or
    more impressions): "gainesville christmas parade", "christmas parade near me", "christmas parades near me" */
 var GUIDE_PARADE = new Set(["/virginia-events/roanoke-blue-ridge/best-christmas-activities",   // Dec 9 2026: parade searches are about 60% of the area's impressions (Salem, Blacksburg, Christiansburg, Lynchburg, Bedford)
+  "/north-carolina-events/wake-county/best-christmas-activities",   // Dec 9 2026: Cary, Apex, Holly Springs, Knightdale parade searches lead the area; four parades on Dec 12
   "/alabama-events/birmingham/best-christmas-activities",
   "/alabama-events/montgomery/best-christmas-activities",
   "/arkansas-events/little-rock/best-christmas-activities",
@@ -11045,7 +11046,7 @@ RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-
 Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
   "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
-var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|washington)-events\//;   // states whose guides took in their town pages (crumbTidy)
+var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|oregon|north-carolina|washington)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
   if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
@@ -11204,6 +11205,38 @@ guardMerge("ca", {
 });
 Object.assign(VA_GUIDE_NAMES, {"/california-events/east-bay/best-christmas-activities": "Oakland, Berkeley and the East Bay", "/california-events/tri-valley/best-christmas-activities": "Walnut Creek, Concord and the Tri-Valley", "/california-events/monterey-bay/best-christmas-activities": "Monterey Bay and Santa Cruz", "/california-events/san-francisco/best-christmas-activities": "San Francisco", "/california-events/san-jose/best-christmas-activities": "San Jose", "/california-events/santa-rosa/best-christmas-activities": "Santa Rosa"});
 Object.assign(VA_GUIDE_NAMES, {"/california-events/orange-county/best-christmas-activities": "Orange County", "/california-events/long-beach/best-christmas-activities": "Long Beach and the South Bay", "/california-events/san-gabriel-valley/best-christmas-activities": "Pasadena and the San Gabriel Valley", "/california-events/inland-empire/best-christmas-activities": "Rancho Cucamonga and the Inland Empire", "/california-events/north-county-san-diego/best-christmas-activities": "North County San Diego", "/california-events/chula-vista/best-christmas-activities": "Chula Vista and East County", "/california-events/ventura-county/best-christmas-activities": "Ventura County and Santa Barbara", "/california-events/los-angeles/best-christmas-activities": "Los Angeles", "/california-events/riverside/best-christmas-activities": "Riverside"});
+/* Dec 9 2026 (Matt, state autopilot; docs/oregon-regions.md): every Oregon town page goes to a region guide, the Portland
+   city guide or the Oregon state guide, and /christmas-events/oregon to the state guide, each redirect waiting until its
+   guide is live (guardMerge). */
+guardMerge("or", {
+  "/oregon-events/beaverton-hillsboro/best-christmas-activities": ["beaverton", "hillsboro", "tigard", "forest-grove", "tualatin", "sherwood", "wilsonville"],
+  "/oregon-events/salem/best-christmas-activities": ["salem", "keizer", "silverton", "woodburn", "dallas", "mcminnville", "newberg", "albany", "corvallis", "philomath", "lebanon"],
+  "/oregon-events/eugene/best-christmas-activities": ["eugene", "springfield", "cottage-grove"],
+  "/oregon-events/portland/best-christmas-activities": ["gresham", "happy-valley", "milwaukie", "oregon-city", "sandy", "lake-oswego", "west-linn"],
+  "/oregon-events/best-christmas-activities": ["coos-bay", "florence", "medford", "bend", "redmond", "gold-hill"]
+}, "oregon", "/oregon-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, {"/oregon-events/best-christmas-activities": "Oregon",
+  "/oregon-events/beaverton-hillsboro/best-christmas-activities": "Beaverton and Hillsboro",
+  "/oregon-events/salem/best-christmas-activities": "Salem and the Mid-Valley",
+  "/oregon-events/eugene/best-christmas-activities": "Eugene and Springfield",
+  "/oregon-events/portland/best-christmas-activities": "Portland"});
+/* Dec 9 2026 (Matt, state autopilot; docs/north-carolina-regions.md): North Carolina's 57 town pages and the old state page
+   go to the North Carolina guides, each redirect waiting until its guide is live (guardMerge). Suburbs go to the Charlotte,
+   Durham, Greensboro and Winston-Salem city guides; the Wake County towns and Concord, Kannapolis and Lake Norman to two region
+   guides; Asheville, Wilmington, Fayetteville, Rocky Mount and the rest to the state guide. */
+guardMerge("nc", {
+  "/north-carolina-events/wake-county/best-christmas-activities": ["cary", "apex", "fuquay-varina", "holly-springs", "morrisville", "garner", "wake-forest", "knightdale", "clayton", "smithfield"],
+  "/north-carolina-events/concord-lake-norman/best-christmas-activities": ["concord", "kannapolis", "harrisburg", "salisbury", "huntersville", "cornelius", "davidson", "mooresville"],
+  "/north-carolina-events/charlotte/best-christmas-activities": ["matthews", "mint-hill", "indian-trail", "waxhaw", "monroe", "gastonia", "belmont", "cramerton", "mount-holly", "lincolnton"],
+  "/north-carolina-events/durham/best-christmas-activities": ["chapel-hill", "carrboro", "hillsborough", "pittsboro", "siler-city"],
+  "/north-carolina-events/greensboro/best-christmas-activities": ["burlington", "graham", "mebane", "summerfield", "eden", "high-point", "archdale", "thomasville", "asheboro"],
+  "/north-carolina-events/winston-salem/best-christmas-activities": ["clemmons", "kernersville"],
+  "/north-carolina-events/best-christmas-activities": ["asheville", "wilmington", "leland", "rocky-mount", "fayetteville", "hope-mills", "hickory", "lenoir", "granite-falls", "newton", "havelock", "jacksonville", "mount-airy"]
+}, "north-carolina", "/north-carolina-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/north-carolina-events/best-christmas-activities": "North Carolina", "/north-carolina-events/wake-county/best-christmas-activities": "Cary and Wake County",
+  "/north-carolina-events/concord-lake-norman/best-christmas-activities": "Concord and Lake Norman", "/north-carolina-events/raleigh/best-christmas-activities": "Raleigh",
+  "/north-carolina-events/charlotte/best-christmas-activities": "Charlotte", "/north-carolina-events/durham/best-christmas-activities": "Durham",
+  "/north-carolina-events/greensboro/best-christmas-activities": "Greensboro", "/north-carolina-events/winston-salem/best-christmas-activities": "Winston-Salem" });
 /* Dec 9 2026 (state autopilot; docs/washington-regions.md): Washington State's town pages and the old state page go to the
    Washington guides, each redirect waiting until its guide is live (guardMerge). Seattle and Tacoma take their nearest suburbs;
    Olympia, Vancouver and Spokane go to the state guide. Only the towns listed move: the "-wa" pages of Western Australia

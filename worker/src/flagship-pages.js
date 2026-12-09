@@ -95,6 +95,13 @@ export const FLAGSHIP_PAGES = [
   "/california-events/east-bay/best-christmas-activities",
   "/california-events/tri-valley/best-christmas-activities",
   "/california-events/monterey-bay/best-christmas-activities",
+  "/oregon-events/beaverton-hillsboro/best-christmas-activities",
+  "/oregon-events/salem/best-christmas-activities",
+  "/oregon-events/eugene/best-christmas-activities",
+  "/oregon-events/best-christmas-activities",
+  "/north-carolina-events/wake-county/best-christmas-activities",
+  "/north-carolina-events/concord-lake-norman/best-christmas-activities",
+  "/north-carolina-events/best-christmas-activities",
   // Dec 9 2026: Washington region and state guides (docs/washington-regions.md)
   "/washington-events/eastside/best-christmas-activities",
   "/washington-events/north-sound/best-christmas-activities",

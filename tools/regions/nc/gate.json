@@ -1,0 +1,183 @@
+{
+ "st": "nc",
+ "state": "North Carolina",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Virginia",
+  "South Carolina",
+  "Tennessee",
+  "Georgia",
+  "New York"
+ ],
+ "existing_heads": {
+  "christmas events raleigh": "/north-carolina-events/raleigh/best-christmas-activities",
+  "christmas events charlotte": "/north-carolina-events/charlotte/best-christmas-activities",
+  "christmas events durham": "/north-carolina-events/durham/best-christmas-activities",
+  "christmas events greensboro": "/north-carolina-events/greensboro/best-christmas-activities",
+  "christmas events winston-salem": "/north-carolina-events/winston-salem/best-christmas-activities"
+ },
+ "new_events": [],
+ "towns": [
+  "apex",
+  "archdale",
+  "asheboro",
+  "asheville",
+  "belmont",
+  "burlington",
+  "carrboro",
+  "cary",
+  "chapel-hill",
+  "clayton",
+  "clemmons",
+  "concord",
+  "cornelius",
+  "cramerton",
+  "davidson",
+  "eden",
+  "fayetteville",
+  "fuquay-varina",
+  "garner",
+  "gastonia",
+  "graham",
+  "granite-falls",
+  "harrisburg",
+  "havelock",
+  "hickory",
+  "high-point",
+  "hillsborough",
+  "holly-springs",
+  "hope-mills",
+  "huntersville",
+  "indian-trail",
+  "jacksonville",
+  "kannapolis",
+  "kernersville",
+  "knightdale",
+  "leland",
+  "lenoir",
+  "lincolnton",
+  "matthews",
+  "mebane",
+  "mint-hill",
+  "monroe",
+  "mooresville",
+  "morrisville",
+  "mount-airy",
+  "mount-holly",
+  "newton",
+  "pittsboro",
+  "rocky-mount",
+  "salisbury",
+  "siler-city",
+  "smithfield",
+  "summerfield",
+  "thomasville",
+  "wake-forest",
+  "waxhaw",
+  "wilmington"
+ ],
+ "merge": {
+  "/north-carolina-events/wake-county/best-christmas-activities": [
+   "cary",
+   "apex",
+   "fuquay-varina",
+   "holly-springs",
+   "morrisville",
+   "garner",
+   "wake-forest",
+   "knightdale",
+   "clayton",
+   "smithfield"
+  ],
+  "/north-carolina-events/concord-lake-norman/best-christmas-activities": [
+   "concord",
+   "kannapolis",
+   "harrisburg",
+   "salisbury",
+   "huntersville",
+   "cornelius",
+   "davidson",
+   "mooresville"
+  ],
+  "/north-carolina-events/charlotte/best-christmas-activities": [
+   "matthews",
+   "mint-hill",
+   "indian-trail",
+   "waxhaw",
+   "monroe",
+   "gastonia",
+   "belmont",
+   "cramerton",
+   "mount-holly",
+   "lincolnton"
+  ],
+  "/north-carolina-events/durham/best-christmas-activities": [
+   "chapel-hill",
+   "carrboro",
+   "hillsborough",
+   "pittsboro",
+   "siler-city"
+  ],
+  "/north-carolina-events/greensboro/best-christmas-activities": [
+   "burlington",
+   "graham",
+   "mebane",
+   "summerfield",
+   "eden",
+   "high-point",
+   "archdale",
+   "thomasville",
+   "asheboro"
+  ],
+  "/north-carolina-events/winston-salem/best-christmas-activities": [
+   "clemmons",
+   "kernersville"
+  ],
+  "/north-carolina-events/best-christmas-activities": [
+   "asheville",
+   "wilmington",
+   "leland",
+   "rocky-mount",
+   "fayetteville",
+   "hope-mills",
+   "hickory",
+   "lenoir",
+   "granite-falls",
+   "newton",
+   "havelock",
+   "jacksonville",
+   "mount-airy"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/ma/pages",
+  "tools/regions/al/pages",
+  "tools/regions/va/pages"
+ ],
+ "allow_magic": [],
+ "recheck": "recheck.json",
+ "guides": {
+  "wake-county": {
+   "file": "pages/wake-county-guide.html",
+   "path": "/north-carolina-events/wake-county/best-christmas-activities",
+   "head": "christmas events cary",
+   "wk_head": "christmas events this weekend cary",
+   "h1": "Christmas Events in Cary and Wake County for Kids, Families and Couples (2026)"
+  },
+  "concord-lake-norman": {
+   "file": "pages/concord-lake-norman-guide.html",
+   "path": "/north-carolina-events/concord-lake-norman/best-christmas-activities",
+   "head": "christmas events concord",
+   "wk_head": "christmas events this weekend concord",
+   "h1": "Christmas Events in Concord, Kannapolis and Lake Norman for Kids, Families and Couples (2026)"
+  },
+  "north-carolina": {
+   "file": "pages/north-carolina-guide.html",
+   "path": "/north-carolina-events/best-christmas-activities",
+   "head": "christmas events north carolina",
+   "wk_head": "christmas events this weekend north carolina",
+   "h1": "North Carolina Christmas Events for Kids, Families and Couples (2026): Asheville, Wilmington and Every Region"
+  }
+ },
+ "_neighbors": "New York: \"New York Ballet for Young Audiences\", the troupe dancing The Nutcracker in Mount Airy (a real company name on the host page)."
+}
