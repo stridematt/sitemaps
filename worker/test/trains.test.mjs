@@ -1057,3 +1057,14 @@ console.log(`${n} train tests passed`);
   assert.equal(TR.trStatus(so, day).l, "Sold out on Nov 28", "a sold-out ride says when it was sold out");
   console.log("ok seat status ages after three days");
 }
+
+/* 4c. the glance line under each day (Dec 9 2026, Kansas: "1 departure, 2 pm to 2 pm" under 2 trains) */
+{
+  const day = (...ts) => { const deps = ts.map((t) => [t, {}]), timed = deps.filter((y) => y[0]); return { deps, first: timed[0], last: timed[timed.length - 1] }; };
+  assert.equal(TR.trGlanceDeps(day("14:00", null)), "1 timed departure, 2 pm", "Kansas Saturday: one time, one train with none");
+  assert.equal(TR.trGlanceDeps(day("14:00", "16:00", null)), "2 timed departures, 2 pm to 4 pm");
+  assert.equal(TR.trGlanceDeps(day("10:00", "17:00", "19:30")), "3 departures, 10 am to 7:30 pm");
+  assert.equal(TR.trGlanceDeps(day("14:00")), "1 departure, 2 pm");
+  assert.equal(TR.trGlanceDeps(day(null, null)), "times on each ride page");
+  ok("glance line: one time once, timed when some trains have none");
+}
