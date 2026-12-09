@@ -100,6 +100,9 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   `bell.js` reads the place of `.rtt-hn-live` from `src/headnav.js`, and follows it as the header shrinks on scroll).
   Where there is no room for the words between the search box and Christmas Live it is the round bell alone, and
   with no room for that, or no header button to sit beside, it is the floating bell as before.
+  It is the same size as the Christmas Live button beside it (Matt, Dec 9: "can you make the size of these buttons
+  match?"): its height is read from that button (33px), with the same lettering (800 13px Nunito), gold edge and
+  navy background. It was 40px tall with 13.5px lettering. The gold glow until it is pressed is what sets it apart.
 - **Turning notifications on, step by step, with proof** (Matt, Dec 9: "on chrome when i clicked it i dont think it
   actually subscribed my browser ... make sure it connects to their browser"). The steps are: the browser's
   permission, the service worker, the browser's push subscription, saving it with `rally-push`.
