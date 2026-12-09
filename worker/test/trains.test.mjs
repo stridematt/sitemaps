@@ -577,6 +577,12 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(h.includes("window.rttTrainState = function") && h.includes('getElementById(\'rtt-christmas-train-rides\')'), "state menu hook and the snow script on this page");
   assert.equal(TR.trHubLayer(h, T), h, "idempotent");
   for (const m of h.matchAll(/<script id="(rtt-[^"]*)">([\s\S]*?)<\/script>/g)) new Function(m[2]);
+  // Dec 9 2026 (Matt): one in-feed ad between the ticket and the list of trains, with no <ins> waiting in the page
+  assert.equal((h.match(/id="rtt-tr-ad"/g) || []).length, 1, "one ad spot");
+  assert.ok(h.indexOf('class="xn-ticket"') < h.indexOf('id="rtt-tr-ad"') && h.indexOf('id="rtt-tr-ad"') < h.indexOf('id="xm-results"'), "between the ticket and the results");
+  assert.match(h, /<aside class="rtt-ad rtt-ad--trh" id="rtt-tr-ad" aria-label="Advertisement"><p class="rtt-ad__label">Advertisement<\/p><\/aside>/);
+  assert.match(h, /html\.rtt-adfree aside\.rtt-ad--trh,html\.rtt-kids-mode aside\.rtt-ad--trh/, "hidden for pass holders and the kids view");
+  { const m = /<script data-cfasync="false" id="rtt-tr-ad-js">([\s\S]*?)<\/script>/.exec(h); assert.ok(m); new Function(m[1]); assert.ok(m[1].includes('data-ad-slot="8923300643"') && m[1].includes("rttAdGate") && m[1].includes('rootMargin:"600px 0px"') && m[1].includes('"trains_top_ad"')); }
   ok("train hub hero like the kids' page");
 }
 
