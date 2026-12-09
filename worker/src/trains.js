@@ -3029,6 +3029,28 @@ var MUSEUM_HERO = {
         alt: "A blue Norfolk and Western caboose, No. 518415, and its orange and yellow neighbors outlined in Christmas lights at night", cap: "A caboose dressed in lights" },
     ],
   },
+  "/museums/pennsylvania-trolley-museum-washington": {
+    variant: "band",
+    credit: { name: "Pennsylvania Trolley Museum", url: "https://pa-trolley.org/" },
+    // Dec 9 2026 (batch 8, museum agent B; Matt: a Christmas photo first): Santa waving beside Red Arrow 66, a wreath on
+    // its dash, at the museum's station, the museum's own photo on the Santa Trolley FareHarbor item (668658), 2560x1707.
+    // The 21:9 band at 50% 58% keeps Santa's face and wave, the wreath and the 66 (checked Dec 9). The page had no
+    // photo header before. The other photos are the museum's own, from its Santa Trolley and Winterfest items.
+    photos: [
+      { key: "ptm-santa-66", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/ygD4yhRCT2GbpPjhh86l",
+        alt: "Santa in a red suit waving beside the front of Red Arrow trolley 66, which wears a Christmas wreath, at the museum's station", cap: "Santa beside Red Arrow 66 at the Santa Trolley" },
+    ],
+    more: [
+      { key: "ptm-santa-north-pole", w: 999, h: 526, src: "https://cdn.filestackcontent.com/4qwWqWT7SMaahDiPtPQY",
+        alt: "Santa waving in front of the Richfol trolley shelter while trolley 66, signed North Pole, waits behind him", cap: "Trolley 66 signed for the North Pole" },
+      { key: "ptm-4398-snow", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/bvymjzEpTai8faXSBhGg",
+        alt: "An orange Pittsburgh Railways streetcar, No. 4398, signed 99 Glassport Evans Ave, running through falling snow", cap: "Pittsburgh Railways 4398 in the snow" },
+      { key: "ptm-4004-snow", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/XFreAFvwTAuiPV86Bn8K",
+        alt: "A white Pittsburgh PCC streetcar, No. 4004, rounding a snowy loop between evergreens", cap: "PCC 4004 on a snowy loop" },
+      { key: "ptm-sweeper", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/9emvHCqXRPKhZJrFO7Mx",
+        alt: "A red trolley snow sweeper throwing snow from its spinning brooms beside a wooded hillside", cap: "A snow sweeper clearing the line" },
+    ],
+  },
   "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
     variant: "band",
     credit: { name: "Potomac Eagle Scenic Railroad", url: "https://potomaceagle.com/" },

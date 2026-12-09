@@ -701,10 +701,27 @@ export const MUSEUM_XMAS = {
     why: "Dec 9 2026, Search Console 90 days (museum page 10 clicks from 1,388 impressions in all): 'oregon rail heritage center tickets' (113 impressions, position 8.0, CTR 0.9%, line 3%), 'oregon rail heritage center' (58, 9.6, 0%, line 3%; the official site ranks first), 'train museum portland' (34, 10.6, 0%, line 1.5%), 'portland train museum' (33, 12.7, 0%, line 1.5%): all under their lines. Smaller: 'portland railroad museum' (13, 13.2), 'heritage train museum' (13, 9.8), 'oregon rail' (11, 27.4), 'orhf' (10, 8.9), 'portland rail museum' (10, 11.8), 'oregon heritage rail center' (10, 11.7). Last 28 days: museum 3 clicks from 577 impressions (12.8); ride page 14 from 1,731 (7.3); event page 38 from 2,732 (6.7). Recheck the tickets and train museum searches 28 days after this ships." },
   "/museums/pennsylvania-trolley-museum-washington": {
     rides: ["pa-trolley"],
-    titles: ["Pennsylvania Trolley Museum Tickets {year}: Santa Trolley", "Pennsylvania Trolley Museum {year}: Santa Trolley"],
-    h1: "Pennsylvania Trolley Museum: Santa Trolley ({year})",
+    // Dec 9 2026 (batch 8, museum agent B, to the Colebrookdale standard; the post was also converted to the A&M design).
+    // Search Console, 90 days: the museum page owns the museum's name with tickets ('pennsylvania trolley museum tickets'
+    // 50 impressions at 9.6, no click) and the visit searches (hours, events, upcoming events, 'train museum washington pa');
+    // the Christmas searches ('santa trolley', 'santa trolley washington pa', 'trolley museum santa') land on the event
+    // pages and the ride page, so the title, H1 and description name no train. The old title ended on "Santa Trolley".
+    titles: ["Pennsylvania Trolley Museum Tickets {year}: Hours and Events", "Pennsylvania Trolley Museum Tickets and Hours {year}"],
+    h1: "Pennsylvania Trolley Museum Tickets, Hours and Events: Christmas Trolley Rides and Over 50 Streetcars ({year})",
+    desc: "Pennsylvania Trolley Museum tickets for {year}: hours, admission and every Christmas and seasonal trolley ride with dates and live prices, near Washington, PA.",
     lead: "The Santa Trolley: an antique streetcar ride with Santa near Pittsburgh, with carols and a family photo.",
-    why: "'pennsylvania trolley museum tickets' (41) leads, then hours and events." },
+    names: { "pa-trolley": "the Santa Trolley" },
+    // facts: pa-trolley.org, the museum's own history ("70 Years of History", four posts by Larissa Gula, 2024: the
+    // Pittsburgh Electric Railway Club, M1 bought 1949, West Penn 832 in 1952, 3756 in 1953, a 2,000-foot segment of the
+    // Washington interurban, February 7, 1954 under their own power from Ingram Car House to Arden, the last cars over the
+    // line; first rides under their own power December 8, 1962; opened June 23, 1963 as the Arden Trolley Museum; Santa
+    // first came in 1988; Pennsylvania Trolley Museum from 1992; Arden loop 1995; McClane Loop 2004 and the four-mile round
+    // trip; Trolley Display Building, 28,000 square feet, opened 2005); the collection pages (M1: an 1890 car that was the
+    // United Traction Company's payroll car from 1897, "one of the oldest electric cars in existence at any museum");
+    // the museum's 2025 visitor services training manual (5326 in a 1983 Mister Rogers' Neighborhood episode, aired 1984)
+    histLine: "The 1890 payroll car that started it all, and the last three trolleys ever to run the Washington interurban",
+    hook: "In 1949 a club of Pittsburgh trolley fans bought an 1890 streetcar that had spent half a century as a rolling payroll office, carrying cash and armed guards to every Pittsburgh Railways car house. On February 7, 1954, they drove it and two more cars under their own power out of Pittsburgh to a 2,000-foot stretch of the Washington interurban near Arden, the last cars ever to make that trip. Volunteers built a car barn by hand, ran their first trolleys there in December 1962, and opened the Arden Trolley Museum in June 1963. It is now the Pennsylvania Trolley Museum, with more than 50 cars and a four-mile round trip that still runs on part of that old interurban.",
+    why: "Dec 9 2026, Search Console 90 days (museum page 2 clicks from about 520 impressions; the ride page had no impressions yet; the Christmas searches land on the event pages: 'santa trolley' 158 at 5.1 and 'santa trolley washington pa' 92 at 7.3 on /christmas-events/santa-trolley-washington-pa). Museum page queries with 20+ impressions: 'pennsylvania trolley museum tickets' (50, position 9.6, 0% vs 3%, under). Under 20: 'trolley museum' (17, 20.6), 'pennsylvania trolley museum' (14, 24.8), 'train museum washington pa' (11, 6.7), 'trolley museum hours' (11, 11.2), 'trolley museum events' (8, 6.4), 'pennsylvania trolley museum upcoming events' (5, 8.6), 'pa trolley museum hours' (2, 12). Last 28 days: 'pennsylvania trolley museum tickets' 41 at 9.9, 0 clicks. The old title ('Pennsylvania Trolley Museum Tickets {year}: Santa Trolley') was under its line and named the ride page's train; the new one keeps the tickets search first and promises the hours and events the page now lists. Recheck 'pennsylvania trolley museum tickets' 28 days after this ships." },
   "/museums/potomac-eagle-scenic-railroad-romney-west-virginia": {
     rides: ["wv-romney"],
     // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
