@@ -599,11 +599,11 @@
   "share_pitch": "An hour-long train ride from Lincoln Station along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus in every car.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town, Santa Express and Christmas train.",
+   "why": "Dec 9 2026, Search Console 28 days: 'santa train lincoln nh' 42 impressions at 8.5, 0%; 'santa express lincoln nh' 21 at 8.4, 0%; 'granite state railway santa express' 8; 'lincoln santa train' 7. The title leads with the bigger search, 'Santa Train Lincoln NH', then the train's name and price.",
    "titles": [
-    "Lincoln NH Santa Express Train {year}: {from}",
-    "Lincoln NH Santa Express Train {year}",
-    "Lincoln NH Christmas Train {year}: Granite State Santa Express"
+    "Santa Train Lincoln NH {year}: Santa Express {from}",
+    "Santa Train Lincoln NH {year}: Santa Express",
+    "Lincoln NH Santa Express Train {year}: {from}"
    ],
    "lead": "A one-hour Santa train from Lincoln Station along the Pemigewasset River in New Hampshire."
   }
@@ -804,13 +804,13 @@
   "checked": "2026-12-03",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, 28 days to Dec 7 2026: 388 impressions, 1.8% CTR at position 11.3. 'journey to the north pole lincoln nh' (77) leads, so the title starts with it and adds Christmas train tickets.",
+   "why": "Dec 9 2026, Search Console 28 days: 'journey to the north pole lincoln nh' 100 impressions at 6.6, 1.0% (line 5%). The title already matches the search; the description now names the next show (the old lead was too long for the date to fit). Dec 7: 77 impressions, 1.8% CTR at 11.3.",
    "titles": [
+    "Journey to the North Pole Lincoln NH {year}: Dates and Tickets",
     "Journey to the North Pole Lincoln NH {year}: Tickets",
-    "Journey to the North Pole Lincoln NH {year}",
-    "Lincoln NH North Pole Christmas Train {year}"
+    "Journey to the North Pole Lincoln NH {year}"
    ],
-   "lead": "Journey to the North Pole from Lincoln, NH: a Christmas train to Santa's Workshop with elves, treats and Santa."
+   "lead": "Journey to the North Pole from Lincoln, NH: a Christmas train to Santa's Workshop."
   },
   "share_pitch": "A 2.5-hour Christmas train from Lincoln, New Hampshire to the North Pole, with treats on board, elves and a reading of The Night Before Christmas in Santa's Workshop, and a gift for every child.",
   "seats": {

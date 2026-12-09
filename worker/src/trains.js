@@ -5001,7 +5001,8 @@ D.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(i+1);else 
 var sx=null,sy=0;D.addEventListener("touchstart",function(e){if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
 D.addEventListener("touchend",function(e){if(sx==null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1))},{passive:true})})})();</script>`;
 function trRidePage(guideHtml, t, T, day, deps, img, out) {
-  const url = TR_SITE + t.page, sn = trStateName(t), nm = trShortName(t), st = trStatus(t, day), nmB = trBodyName(t);
+  // Dec 9 2026: a ride with a museum-page name (MUSEUM_XMAS `names`, River Fox) uses it here too: H1, title, description
+  const url = TR_SITE + t.page, sn = trStateName(t), nm = TR_XNAMES[t.id] || trShortName(t), st = trStatus(t, day), nmB = trBodyName(t);
   // more rides: the rest of the state first, nearest first (Matt: an Alabama page lists Alabama trains); a state with
   // fewer than two other rides falls back to the nearest rides across state lines
   const sisIds = new Set(trSisters(t, T).map((x) => x.id));

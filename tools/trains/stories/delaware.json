@@ -240,11 +240,11 @@
   "share_pitch": "An hour-long evening ride from Greenbank Station in heated old coaches covered in Christmas lights, past houses neighbors decorate for the train.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: the top query is the ride's full name, holiday lights express on the wilmington & western railroad (28 impressions, position 10), then wilmington train christmas (5 impressions, 1 click, position 6).",
+   "why": "Dec 9 2026, Search Console 28 days: 'holiday lights express' 32 impressions at 8.9, 0%; 'holiday lights express on the wilmington & western railroad' 32 at 10.2, 3.1%; 'wilmington christmas train' 17 at 8.5, 0%; 'christmas train rides near me' 11 at 6.2, 0%. The title leads with the train's name and adds 'Wilmington Christmas Train'. Earlier: the ride's full name led (28 at 10).",
    "titles": [
+    "Holiday Lights Express {year}: Wilmington Christmas Train",
     "Wilmington Holiday Lights Express {year}: {from}",
-    "Holiday Lights Express, Wilmington & Western Railroad {year}",
-    "Wilmington Christmas Train {year}: Holiday Lights Express"
+    "Holiday Lights Express, Wilmington & Western Railroad {year}"
    ],
    "lead": "An hour-long evening ride in coaches covered in lights from Greenbank, Wilmington."
   }
@@ -484,10 +484,10 @@
   "share_pitch": "A one-hour round trip from Greenbank Station on a historic train where Santa walks through the cars, greets every child with a treat and poses for photos.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: wilmington railroad santa is the main query (46 impressions, 1 click, position 8.4), plus santa train rides near me (8 impressions), so titles lead with Wilmington Railroad and the ride's name.",
+   "why": "Dec 9 2026, Search Console 28 days (most of it the last 7): 'wilmington railroad santa' 69 impressions at 8.2, 1.5% CTR; 'wilmington santa train' 28 at 6.6, 0%; 'wilmington christmas train' 24 at 8.5, 0%; 'santa train rides near me' 15 at 6.8. All but the last under their CTR line, so the title leads with 'Wilmington Railroad Santa Train' (both searches in one) and keeps the price. Earlier (90 days): 'wilmington railroad santa' 46 at 8.4.",
    "titles": [
-    "Wilmington Railroad Santa Claus Special {year}: {from}",
-    "Wilmington Railroad Santa Claus Special {year}",
+    "Wilmington Railroad Santa Train {year}: Tickets {from}",
+    "Wilmington Railroad Santa Train {year}: Santa Claus Special",
     "Wilmington Santa Train {year}: Santa Claus Special"
    ],
    "lead": "An hour-long Santa train from Greenbank Station in Wilmington through the Red Clay Valley."
