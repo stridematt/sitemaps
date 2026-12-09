@@ -4,7 +4,7 @@ import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, homeFind } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -35,7 +35,7 @@ import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
-import { bellInject, bellAsset, BELL_JS_PREFIX, bellLive, BELL_LIVE_PATH } from "./bell/index.js";   // Dec 8 2026: the Christmas Live notification bell
+import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson } from "./bell/index.js";   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
@@ -11857,13 +11857,10 @@ var index_default = {
       if (du.pathname.startsWith(BELL_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return bellAsset(du.pathname, request.method);
       // Dec 8 2026: the bell card's three newest Christmas Live videos and today's numbers (bellLive, src/bell/index.js)
       if (du.pathname === BELL_LIVE_PATH && (request.method === "GET" || request.method === "HEAD")) {
-        let bG = null; try { bG = await getGlobe(ctx); } catch (e) { bG = null; }
-        // the trains running this weekend, for the card on the Christmas Live page; never held up more than a moment for it
-        let bT = 0; try { const T = await Promise.race([getTrains(ctx, env), new Promise((r) => setTimeout(() => r(null), 1500))]); bT = T ? trWeekendN(T, trLocal("-05:00").day) : 0; } catch (e) { bT = 0; }
-        // Dec 9 2026: the events hub's total, for the card on the trains hub; the same short wait
-        let bE = 0; try { const lv = await Promise.race([getLive(ctx, env), new Promise((r) => setTimeout(() => r(null), 1500))]); bE = lv ? liveTotals(lv).E : 0; } catch (e) { bE = 0; }
-        const bj = bellLive(bG, bT, bE);
-        return new Response(request.method === "HEAD" ? null : JSON.stringify(bj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": bj.ok && bj.t ? "public, max-age=600" : bj.ok ? "public, max-age=60" : "no-store", "x-robots-tag": "noindex" } });
+        // Dec 9 2026 (Matt: "make it local"): the answer is per visitor now (their city, as Cloudflare places them), so "private"
+        const bj = await bellLiveJson(request, env, ctx, { getGlobe, getTrains, getLive, nearAll: (rq, e2, c2) => nearAllJson(rq, e2, c2, { getServices }),
+          day: () => trLocal("-05:00").day, weekendN: trWeekendN, weekendNearN: trWeekendNearN, totalEvents: (lv) => liveTotals(lv).E });
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(bj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": bj.ok && bj.t ? "private, max-age=600" : bj.ok ? "private, max-age=60" : "no-store", "x-robots-tag": "noindex" } });
       }
       if (du.pathname === FIND_PATH && (request.method === "GET" || request.method === "HEAD")) {
         const j = await findJson(request, env, ctx);
