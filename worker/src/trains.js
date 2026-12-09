@@ -3632,7 +3632,7 @@ function trBookBtn(t0, day, from, cls) {
 }
 // Dec 7 2026 (Matt: put the trains Rally earns on first): true when a ride gets the Book instantly button, and a stable
 // reorder that moves those rides to the top of a list while keeping the list's own order within each group
-function trBk(t) { return !!trBookBtn(t, null, "x"); }
+export function trBk(t) { return !!trBookBtn(t, null, "x"); }
 // Dec 7 2026 (Matt): a ride that is sold out for the season gets, in place of the ticket button, a button that opens the
 // 2027 alert gate (same design as the ride page gate, TR_GATE_CSS): email and town, then a thank-you that points to
 // the trains that still have seats. Not for a ride that is over, postponed or cancelled

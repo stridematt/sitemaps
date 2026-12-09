@@ -7,7 +7,7 @@ import { cookieSlim } from "./cookiebar.js";
 import { noSticky } from "./nosticky.js";
 import { hubPill } from "./hubpill.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH, trWeekendN, trWeekendNearN, trBk } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -38,7 +38,8 @@ import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
-import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson } from "./bell/index.js";   // Dec 8 2026: the Christmas Live notification bell
+import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
+import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, POPUP_JS_PREFIX, POPUP_NEAR_PATH, POPUP_IMG_PREFIX } from "./popup/index.js";   // Dec 9 2026: the email pop-up v10, Matt and Kelsey's family version   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
 import { stripAds } from "./topstrip.js";   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
@@ -2030,6 +2031,8 @@ async function externalize(html, kv, opt = {}) {
   // Dec 9 2026: the phone strip's script is changed while it is still in the page (src/topstrip.js); some pages reach
   // this step before mdTopBar
   html = stripAds(html);
+  // Dec 9 2026: the v8 pop-up's "stand down for v10" line goes in before its script can move to a file (src/popup/index.js)
+  html = popupGuard(html);
   const im = await externalizeImages(html, kv);
   html = im.html;
   const jobs = [];
@@ -10959,7 +10962,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p);   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
+  return popupInject(bellInject(bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(museumLean(siteDietOnly(html, p), p), p), p), p), p))), p), p);   // Dec 9 2026: the email pop-up v10 on every page (src/popup/index.js)   // Dec 8 2026: the Christmas Live notification bell on every page (src/bell/index.js)
      // Dec 8 2026: museumLean (src/museum-lean.js) on the upgraded museum guides
      // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
@@ -10968,7 +10971,7 @@ function siteDiet(html, path) {
 async function trainDiet(request, res) {
   try {
     if (!res || !/text\/html/.test(res.headers.get("content-type") || "")) return res;
-    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = hnInject(ssInject(siteDietOnly(h, p), p), p);
+    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = popupInject(hnInject(ssInject(siteDietOnly(h, p), p), p), p);
     const hd = new Headers(res.headers); hd.delete("content-length");
     return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
   } catch (e) { console.log("train diet", e && e.message); return res; }
@@ -11131,6 +11134,21 @@ function guardedLinks(html) {
   return out;
 }
 __name(guardedLinks, "guardedLinks");
+/* Dec 9 2026 (Matt, state autopilot pass 1, the Dallas and Fort Worth suburbs; docs/texas-regions.md): 48 town pages go to
+   five region guides, and six with no upcoming events to the Dallas and Fort Worth city guides, each redirect waiting until
+   its guide is live (guardMerge). /christmas-events/texas and the rest of the state wait for the later passes. Kept apart
+   from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("tx", {
+  "/texas-events/mid-cities/best-christmas-activities": ["grapevine", "arlington", "grand-prairie", "irving", "coppell", "keller", "mansfield", "burleson", "bedford", "haltom-city"],
+  "/texas-events/frisco-mckinney/best-christmas-activities": ["frisco", "mckinney", "allen", "celina", "prosper", "anna", "princeton", "melissa"],
+  "/texas-events/denton-lewisville/best-christmas-activities": ["denton", "lewisville", "flower-mound", "highland-village", "little-elm", "the-colony", "carrollton", "farmers-branch", "addison"],
+  "/texas-events/rockwall-garland/best-christmas-activities": ["rockwall", "garland", "mesquite", "rowlett", "sachse", "forney", "terrell", "wylie", "murphy", "richardson"],
+  "/texas-events/waxahachie-cedar-hill/best-christmas-activities": ["waxahachie", "midlothian", "ennis", "cedar-hill", "desoto", "lancaster", "duncanville"],
+  "/texas-events/dallas/best-christmas-activities": ["university-park"],
+  "/texas-events/fort-worth/best-christmas-activities": ["cleburne", "haslet", "white-settlement"]
+});
+Object.assign(VA_GUIDE_NAMES, {"/texas-events/mid-cities/best-christmas-activities": "Grapevine, Arlington and the Mid-Cities", "/texas-events/frisco-mckinney/best-christmas-activities": "Frisco, McKinney and Allen", "/texas-events/denton-lewisville/best-christmas-activities": "Denton, Lewisville and Addison", "/texas-events/rockwall-garland/best-christmas-activities": "Rockwall, Garland and Richardson", "/texas-events/waxahachie-cedar-hill/best-christmas-activities": "Waxahachie, Cedar Hill and Ellis County", "/texas-events/dallas/best-christmas-activities": "Dallas", "/texas-events/fort-worth/best-christmas-activities": "Fort Worth", "/texas-events/plano/best-christmas-activities": "Plano"});
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("massachusetts", "massachusetts|texas"));   // Texas guides took in their town pages (crumbTidy)
 /* Dec 9 2026 (Matt, state autopilot; docs/massachusetts-regions.md): Massachusetts' 88 town pages and the old state page go
    to the Massachusetts guides, each redirect waiting until its guide is live (guardMerge). The inner suburbs go to the Boston
    city guide; Springfield, Worcester and the Berkshires to the state guide. */
@@ -12041,6 +12059,13 @@ var index_default = {
       if (du.pathname.startsWith(SS_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) {
         // named by its content: kept a year; an older name (from a page cached before a change) gets today's script, briefly
         return new Response(request.method === "HEAD" ? null : SS_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": du.pathname === SS_JS_PATH ? "public, max-age=31536000, immutable" : "public, max-age=600", "x-robots-tag": "noindex" } });
+      }
+      // Dec 9 2026: the email pop-up v10 (src/popup/index.js): its script, the local answer and the family photos from R2
+      if (du.pathname.startsWith(POPUP_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return popupAsset(du.pathname, request.method);
+      if (du.pathname.startsWith(POPUP_IMG_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return popupImage(du.pathname, request, ctx, env);
+      if (du.pathname === POPUP_NEAR_PATH && (request.method === "GET" || request.method === "HEAD")) {
+        const pj = await popupNearJson(request, env, ctx, { getGlobe, getTrains, trBk, nearHubs: bellNearHubs, nearAll: (rq, e2, c2) => nearAllJson(rq, e2, c2, { getServices }) });
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(pj), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": pj.where ? "private, max-age=600" : "private, max-age=60", "x-robots-tag": "noindex" } });
       }
       // Dec 8 2026: the Christmas Live notification bell's script (src/bell/index.js)
       if (du.pathname.startsWith(BELL_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) return bellAsset(du.pathname, request.method);

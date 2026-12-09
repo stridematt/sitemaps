@@ -19,6 +19,7 @@ import cincinnatiOh from "./cincinnati-oh.js";
 import clevelandOh from "./cleveland-oh.js";
 import columbusOh from "./columbus-oh.js";
 import dallasTx from "./dallas-tx.js";
+import dentonLewisvilleTx from "./denton-lewisville-tx.js";
 import denverCo from "./denver-co.js";
 import desMoinesIa from "./des-moines-ia.js";
 import detroitMi from "./detroit-mi.js";
@@ -26,6 +27,7 @@ import durhamNc from "./durham-nc.js";
 import fortMyersFl from "./fort-myers-fl.js";
 import fortWorthTx from "./fort-worth-tx.js";
 import fresnoCa from "./fresno-ca.js";
+import friscoMckinneyTx from "./frisco-mckinney-tx.js";
 import gainesvilleFl from "./gainesville-fl.js";
 import grandRapidsMi from "./grand-rapids-mi.js";
 import hartfordCt from "./hartford-ct.js";
@@ -42,6 +44,7 @@ import louisvilleKy from "./louisville-ky.js";
 import memphisTn from "./memphis-tn.js";
 import mesaAz from "./mesa-az.js";
 import miamiFl from "./miami-fl.js";
+import midCitiesTx from "./mid-cities-tx.js";
 import milwaukeeWi from "./milwaukee-wi.js";
 import minneapolisMn from "./minneapolis-mn.js";
 import montgomeryAl from "./montgomery-al.js";
@@ -66,6 +69,7 @@ import richmondVa from "./richmond-va.js";
 import roanokeBlueRidgeVa from "./roanoke-blue-ridge-va.js";
 import northernVirginiaVa from "./northern-virginia-va.js";
 import hamptonRoadsVa from "./hampton-roads-va.js";
+import rockwallGarlandTx from "./rockwall-garland-tx.js";
 import virginiaVa from "./virginia-va.js";
 import northAlabamaAl from "./north-alabama-al.js";
 import gulfCoastAl from "./gulf-coast-al.js";
@@ -101,6 +105,7 @@ import topekaKs from "./topeka-ks.js";
 import tucsonAz from "./tucson-az.js";
 import virginiaBeachVa from "./virginia-beach-va.js";
 import waukeganIl from "./waukegan-il.js";
+import waxahachieCedarHillTx from "./waxahachie-cedar-hill-tx.js";
 import westPalmBeachFl from "./west-palm-beach-fl.js";
 import wichitaKs from "./wichita-ks.js";
 import winstonSalemNc from "./winston-salem-nc.js";
@@ -232,3 +237,6 @@ export const WK_CITIES = [
   eugeneSpringfieldOr,
   oregonOr,
 ];
+// Dec 9 2026: Texas pass 1 region guides (docs/texas-regions.md), registered after every other city (a guide added mid-list
+// shifts other cities' wording). Pushed here, apart from the list, so other states' branches that add to the list merge cleanly.
+WK_CITIES.push(midCitiesTx, friscoMckinneyTx, dentonLewisvilleTx, rockwallGarlandTx, waxahachieCedarHillTx);
