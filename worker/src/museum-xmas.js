@@ -228,10 +228,27 @@ export const MUSEUM_XMAS = {
     why: "'bardstown dinner train' (65) and 'my old kentucky dinner train prices' (61) lead; 'bardstown christmas train ride' and 'bardstown christmas train' are the Christmas queries." },
   "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
     rides: ["pa-newfreedom"],
-    titles: ["New Freedom Train Ride {year}: Northern Central Railway", "Northern Central Railway of York {year}: New Freedom Trains", "New Freedom Train Ride {year}: Santa Express"],
-    h1: "Northern Central Railway of York: New Freedom Train Rides and the Santa Express ({year})",
+    // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days: this page owns the town's
+    // train ride searches ('new freedom train ride' 167 impressions at 9.0, 'new freedom pa train ride' 36 at 9.0, 'new
+    // freedom railroad tickets' 32 at 5.6, 'new freedom train schedule' 26 at 6.5, 'new freedom train rides' 27 at 9.5),
+    // every one at 0% CTR, under its line (3% at 8 to 10, 5% at 6 to 7). The railroad's own name ranks 19 to 32. The
+    // Santa Express ride page owns 'new freedom santa train' (28 at 6.0) and 'new freedom christmas train' (24 at 7.1), so
+    // the title, H1 and description never say "New Freedom Christmas" or the train's name. The title puts the searchers'
+    // words first and promises tickets and schedule; the H1 carries the railroad's name.
+    titles: ["New Freedom Train Ride {year}: Tickets and Schedule", "Northern Central Railway Tickets {year}: New Freedom Trains"],
+    h1: "Northern Central Railway Tickets and Schedule: New Freedom Train Rides, Christmas and Steam Trains ({year})",
+    desc: "New Freedom train ride schedule and tickets for {year}: every Christmas, steam and tunnel trip on the Northern Central Railway, with cars and live prices.",
     lead: "New Freedom train rides on the Northern Central Railway of York: the one-hour Santa Express to Glen Rock, most trips behind steam engine No. 17.",
-    why: "Dec 8 2026, Search Console 90 days: 'new freedom train ride' (166 impressions, position 9.0), 'northern central railway of york' (46), 'northern central railway' (45), 'new freedom pa train ride' (36), 'new freedom railroad tickets' (32, position 5.6), 'new freedom railroad' (28), 'new freedom railroad museum' (27), 'new freedom train schedule' (26), 'steam into history' variants; no clicks outside unknown queries, so the title leads with the train ride and adds the railroad's name, and the H1 keeps the Santa Express." },
+    // facts: ExplorePAHistory.com, Hanover Junction state historical marker (Lincoln's special left Washington 12:10 pm on
+    // November 18, 1863, Northern Central from Baltimore's Bolton Station at 2 pm, switched to the Hanover Branch at Hanover
+    // Junction when Governor Curtin's train was late); northerncentralrailway.com rail line history (Agnes 1972, the
+    // Stewartstown Railroad's efforts saved the northern portion), about us (John Hope Anderson Sr., Stewartstown Railroad
+    // president and state representative, instrumental in restoring the rails after Agnes; founders Simpson and Reed
+    // Anderson), organization history (Jody Anderson Leighty president March 2023, fifth generation of her family to lead a
+    // railroad), William H. Simpson No. 17 page
+    histLine: "Lincoln's 1863 ride to Gettysburg, the family that saved the line after Agnes, and the replica steam engine you ride behind",
+    hook: "On November 18, 1863, Abraham Lincoln's special train ran north from Baltimore on this line to Hanover Junction, where it switched to the Hanover Branch for Gettysburg and the address he gave the next day. When Tropical Storm Agnes wrecked the line in 1972, the little Stewartstown Railroad saved the Pennsylvania end, and state representative John Hope Anderson Sr. helped restore its rails. His son Reed and Bill Simpson later dreamed up a steam railroad for it, and in 2023 Jody Anderson Leighty became the railroad's president, the fifth generation of her family to lead a railroad. Today your family rides 1800s style coaches from New Freedom behind No. 17, a replica 1860s steam engine named for Simpson.",
+    why: "Dec 9 2026, Search Console 90 days (position, CTR against the 3a line): 'new freedom train ride' (167, 9.0, 0% vs 3%), 'northern central railway of york' (46, 19.1, 0%), 'northern central railway' (45, 32.3), 'new freedom pa train ride' (36, 9.0, 0% vs 3%), 'new freedom railroad tickets' (32, 5.6, 0% vs 7%), 'new freedom railroad' (28, 12.3, 0% vs 1.5%), 'new freedom train' (28, 13.1, 0% vs 1.5%), 'northern central railway of york reviews' (28, 15.5, 0%), 'new freedom railroad museum' (27, 12.6, 0% vs 1.5%), 'new freedom train rides' (27, 9.5, 0% vs 3%), 'new freedom train schedule' (26, 6.5, 0% vs 5%), 'york railway' (22, 16). Every query with 20 or more impressions was under its line. 28 days: museum page 12 clicks from 1,095 impressions (position 19.6), Santa Express page 7 from 504 (6.4); 'new freedom train ride' 79 at 9.4. Recheck the train ride, tickets and schedule queries 28 days after Dec 9." },
   "/museums/oregon-coast-scenic-railroad-garibaldi": {
     rides: ["or-garibaldi"],
     titles: ["Oregon Coast Scenic Railroad {year}: Garibaldi Train Schedule", "Oregon Coast Scenic Railroad {year}: Schedule, Depots, Fares", "Oregon Coast Scenic Railroad {year}: Candy Cane Express"],

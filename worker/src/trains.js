@@ -2506,10 +2506,15 @@ var MUSEUM_HERO = {
   "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
     variant: "band",
     credit: { name: "Northern Central Railway of York", url: "https://northerncentralrailway.com/" },
+    // Dec 9 2026 (Christmas photo first): Santa aboard a Santa Express coach with a conductor, the main photo of the
+    // railroad's Santa Express item on FareHarbor (407206); its 21:9 crop at 50% 58% keeps both faces. The old first photo
+    // and the snowy No. 17 at the New Freedom station (same item) move to the gallery.
     photos: [
-      { key: "ncry-1", w: 1480, h: 778, src: "https://cdn.filestackcontent.com/kmmCcOwoS5qnj4c6iPQB", alt: "The steam locomotive York and its wooden coaches at the yellow New Freedom station", cap: "The York at New Freedom" },
+      { key: "ncry-5", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/FfZcGzrQWSOI4UAooZzg", alt: "Santa in his red suit and a smiling conductor in his cap side by side in a Santa Express coach strung with Christmas lights", cap: "Santa aboard the Santa Express" },
     ],
     more: [
+      { key: "ncry-6", w: 1200, h: 1200, src: "https://cdn.filestackcontent.com/GFt2PKSSPuwDMj8racXQ", alt: "Steam engine No. 17 with flags on its pilot beside the yellow New Freedom station after a snowfall", cap: "No. 17 at the New Freedom station in the snow" },
+      { key: "ncry-1", w: 1480, h: 778, src: "https://cdn.filestackcontent.com/kmmCcOwoS5qnj4c6iPQB", alt: "The steam locomotive York and its wooden coaches at the yellow New Freedom station", cap: "The York at New Freedom" },
       { key: "ncry-2", w: 2020, h: 1063, src: "https://cdn.filestackcontent.com/aHLac5J9S2iWJX7gdH9B", alt: "Northern Central diesel 6076 pulling a train through fall woods on the Heritage Rail Trail", cap: "Northern Central diesel 6076 pulling a train through fall woods on the Heritage Rail Trail" },
       { key: "ncry-3", w: 2560, h: 1347, src: "https://cdn.filestackcontent.com/5qntYdQSgqbCYEILwo66", alt: "A crew member beside the red wheels of the replica steam locomotive York", cap: "A crew member beside the red wheels of the replica steam locomotive York" },
       { key: "ncry-4", w: 1600, h: 842, src: "https://cdn.filestackcontent.com/mS8LGNWQSa4waAS6e6fu", alt: "The ornate green N.C.R.Y. tender and locomotive cab in summer", cap: "The ornate green N.C.R.Y. tender and locomotive cab in summer" },

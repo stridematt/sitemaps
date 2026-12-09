@@ -2633,9 +2633,13 @@
  "pa-newfreedom": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/northerncentralrailway/items/407206/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 10 days listed, December 5 to December 23 (checked December 4, 2026)",
+  "checked": "2026-12-09",
+  "drop_dates": [
+   "2026-12-05",
+   "2026-12-06"
+  ],
+  "note": "Read from the ride's FareHarbor calendar (item 407206) on December 9, 2026: 30 departures December 11 to 23, all bookable; 28 behind steam engine No. 17 (Saturdays, Sundays, December 22 and 23), the two Friday 6:00 pm trains behind a diesel. Ticket prices read from the FareHarbor booking page on December 9, 2026.",
+  "tickets": "On sale: every one of the 30 departures left, December 11 to 23 (checked December 9, 2026)",
   "tiers": [
    [
     "Adult (13+)",
@@ -2650,7 +2654,9 @@
   ],
   "price": "Adults (13+) $44.99; children 2 to 12 $29.99; under 2 on a lap free (buy a ticket if they need a seat)",
   "price_low": 29.99,
-  "price_high": 44.99
+  "price_high": 44.99,
+  "season": "Santa Express Saturdays and Sundays December 12 and 13, 19 and 20, 2026, at 10:00 and 11:30 am, 1:00, 2:30, 4:00 and 5:30 pm; Fridays December 11 and 18 at 6:00 pm; Tuesday and Wednesday, December 22 and 23, at 3:00 and 5:00 pm",
+  "steam": true
  },
  "pa-steamtown": {
   "status": "update",
