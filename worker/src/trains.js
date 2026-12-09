@@ -1683,7 +1683,14 @@ function trMuseumXmasQs(live, main) {
   const rr = (t) => String(t.railroad || "").replace(/^the /i, "");
   const at = (t) => rr(t) && !nm(t).toLowerCase().includes(rr(t).toLowerCase()) ? ` at ${/museum/i.test(rr(t)) ? "the " : ""}${rr(t)}` : "";
   // the railroad's season line, unless it is a placeholder ("tickets on sale soon"): then the dates on sale now
-  const when = (t) => { if (t.season && /\d/.test(t.season) && !/\bsoon\b|\bTBA\b|to be announced/i.test(t.season)) return t.season;
+  // Dec 9 2026 (Minnesota Transportation Museum review): once some listed dates have passed, a season line that names
+  // them ("December 5 and 6, 12 and 13 ...") reads wrong; a ride with exact dates then lists the dates still to come
+  const left = (t) => { if (!t.exact || !(t.dates || []).length) return ""; const d = trLocal(t.tz).day, ds = t.dates.filter(Boolean).sort(), up = ds.filter((x) => x >= d);
+    if (!up.length || up.length === ds.length) return ""; const ts = [...new Set((t.times || []).filter(Boolean))].sort();
+    const dl = up.length <= 6 ? trList(up.map((x) => x === d ? "today" : trDateLong(x))) : `${up.length} more dates through ${trDateLong(up[up.length - 1])}`;
+    return `Still to run in ${Y}: ${dl}${ts.length > 1 ? `, with departures from ${trTime(ts[0])} to ${trTime(ts[ts.length - 1])}` : ts.length ? `, at ${trTime(ts[0])}` : ""}`; };
+  const when = (t) => { const lf = left(t); if (lf) return lf;
+    if (t.season && /\d/.test(t.season) && !/\bsoon\b|\bTBA\b|to be announced/i.test(t.season)) return t.season;
     const d = trLocal(t.tz).day, sp = trSpan(t), n = trNextRun(t, d);
     return sp ? `${sp}${/\d{4}$/.test(sp) ? "" : `, ${Y}`}${n && t.exact ? `; the next train is ${n === d ? "today" : trDateLong(n)}` : ""}` : ""; };
   const dot = (x) => String(x || "").trim().replace(/[.\s]+$/, "") + ".";
