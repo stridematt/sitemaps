@@ -1544,7 +1544,8 @@
 ],
 "2026-12-23": [
 "17:00",
-"18:30"
+"18:30",
+"20:00"
 ]
 },
 "sold": [
@@ -1584,8 +1585,8 @@
 "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-07",
-"departures": 30
+"checked": "2026-12-09",
+"departures": 31
 },
 "ca-irvine": {
 "sched": {

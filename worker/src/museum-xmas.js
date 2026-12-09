@@ -651,11 +651,31 @@ export const MUSEUM_XMAS = {
     hook: "The track under the River Fox was laid in 1911 by the Northern Electric company for electric passenger cars around Sacramento. The electrics stopped in 1941, but diesel freight kept the line going as a link between the Sacramento Valley's farmland and the rest of California, and in 2003 its owners brought passengers back as the Sacramento River Train. In 2020 the railroad asked federal regulators to let it give up 0.7 mile of track, part of it running across the top of the Sacramento Weir, the flood safety valve that protects the city, so the weir could be widened; its three freight customers in Woodland planned to switch to trucks. Today your family rides the line out from its riverside station into the Yolo County fields.",
     why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'sacramento rivertrain tickets' 493 impressions at 5.4, 0.4% (line 7%); 'river fox train sacramento' 79 at 9.9, 0% (line 3%); 'river fox train cost' 66 at 4.9, 0% (line 7 to 8%): all under their lines with the old title 'Sacramento RiverTrain Tickets {year}: Christmas Train'. Smaller, all 0%: 'river fox train' 20 at 37.2, 'river fox train route' 18 at 14.1, 'river fox' 16 at 44.9, 'red fox train' 15 at 8, 'foxtrain' 12 at 9.5, 'sacramento rivertrain' 12 at 8.8, 'river fox train tickets' 11 at 10.7, 'river fox train prices' 8 at 5.6. The ride page owns the train's own name ('river fox train magical christmas train' 52 at 8.4, 'magical christmas train sacramento' 49 at 7.7, 'river fox christmas train sacramento' 173 at 8.7). Last 28 days: this page 3 clicks from 583 impressions (position 13.4); the Christmas train ride page 11 from 1,182 (7.6). Recheck 'sacramento rivertrain tickets' and 'river fox train cost' 28 days after this ships." },
   "/museums/roaring-camp-railroads-felton-california": {
-    rides: ["ca-santacruz"],
-    titles: ["Roaring Camp Railroads {year}: Holiday Lights Train", "Santa Cruz Holiday Lights Train {year}: Roaring Camp"],
-    h1: "Roaring Camp Railroads: Santa Cruz Holiday Lights Train ({year})",
-    lead: "The Holiday Lights Train: a 60-minute round trip from the Santa Cruz Beach Boardwalk on cars strung with thousands of lights, with Santa.",
-    why: "Route, ride length and ticket questions and 'roaring camp railroads felton ca' lead." },
+    rides: ["ca-santacruz", "ca-santacruz-new-years-lights-train"],
+    // Dec 9 2026 (batch 7, museum agent D, to the Colebrookdale standard). Search Console, 90 days: the page's one search
+    // with 20 or more impressions is an AI-style query, 'outline roaring camp railroad routes, ride durations, and ticket
+    // pricing' (28 at 5.1, no click, under its 7% line); then 'roaring camp christmas train tickets' (8 at 10.8 here, 28
+    // at 8.3 on the Holiday Lights ride page, no click on either), the railroad's name with Felton ('roaring camp
+    // railroads felton ca' 6 at 24) and about 25 impressions of Felton train searches ('felton train ride', 'felton ca
+    // train', 'felton steam train', 'felton christmas train'). The ride pages never say Felton or Roaring Camp in their
+    // titles, so this page owns both; the ride page keeps 'santa cruz christmas train'. The old title ('Roaring Camp
+    // Railroads {year}: Holiday Lights Train') named the ride page's train.
+    titles: ["Roaring Camp Tickets {year}: Christmas and Felton Steam Trains", "Roaring Camp Railroads Tickets {year}: Christmas Trains"],
+    h1: "Roaring Camp Railroads Tickets and Schedule: Christmas, Redwood Forest Steam and Beach Trains ({year})",
+    desc: "Roaring Camp Railroads tickets for {year}: every Christmas train and the Felton steam train to Bear Mountain, with routes, ride times, dates and live prices.",
+    lead: "Christmas with Roaring Camp: the Holiday Lights Train from the Santa Cruz Beach Boardwalk with Santa, then the same lighted cars for New Year's.",
+    // facts: roaringcamp.com Historical Facts (Isaac Graham in the 1830s; the first sawmill west of the Mississippi, 1842;
+    // the Big Trees spared; F. Norman Clark's first steam train April 6, 1963; 8% grades, "the steepest in western
+    // America") and California State Parks, Henry Cowell Redwoods State Park Cultural History (Joseph Warren Welch Sr.
+    // bought 350 acres in 1867 and advertised the uncut grove, owned it from 1867; in 1899 Andrew P. Hill, a San Jose
+    // artist and photographer working for an English magazine, came by narrow gauge railway to Big Trees Station just
+    // outside Felton and Welch chased him off; Hill went to Big Basin, formed the Sempervirens Club with friends, and their
+    // campaign established California's first State Park; the grove is now Henry Cowell Redwoods State Park, dedicated
+    // August 18, 1954). The Holiday Tree Walk (Santa and cider at the Bear Mountain summit) and the Holiday Lights Train
+    // from the Boardwalk: roaringcamp.com Holiday Lights page and FareHarbor items 85798, 188950, 188951. Read December 9, 2026.
+    histLine: "The redwood grove that turned away a photographer in 1899, and the steam railroad beside it",
+    hook: "In 1899 a San Jose artist and photographer, Andrew P. Hill, rode a narrow gauge train to Big Trees Station just outside Felton to photograph the giant redwoods for an English magazine, and the grove's owner, Joseph Welch, chased him off before he could take a picture. Hill went deeper into the mountains instead, and the club he and his friends formed there won California its first state park. The grove he was turned away from, owned by the Welch family since 1867, is now Henry Cowell Redwoods State Park, and beside it F. Norman Clark opened Roaring Camp in 1963 to run geared logging engines up grades the railroad calls the steepest in western America. At Christmas your family rides the train up Bear Mountain to Santa, or the lighted cars that leave from the Santa Cruz Beach Boardwalk.",
+    why: "Dec 9 2026, Search Console 90 days, each query's CTR against the line for its position (playbook 3a): 'outline roaring camp railroad routes, ride durations, and ticket pricing' 28 impressions at 5.1, 0% (line 7%), the only query with 20 or more; 'roaring camp christmas train tickets' 8 at 10.8, 0%; 'roaring camp railroads felton ca' 6 at 24.0; 'felton christmas train' 3 at 8.3 (1 click); 'train camp' 4 at 3.8; Felton train searches ('felton train ride' 2 at 12, 'felton ca train' 3 at 10, 'felton california train ride' 2 at 10.5, 'felton steam train' 2 at 25.5, 'felton train ride schedule' 1 at 7). The Holiday Lights ride page owns the train's searches: 'christmas train santa cruz' 70 at 7.3, 1.4% (line 5%), 'santa cruz christmas train' 29 at 9.6, 0%, and 'roaring camp christmas train tickets' 28 at 8.3, 0%. Last 28 days: this page 4 clicks from 242 impressions (position 11.5); the Holiday Lights ride page 8 from 471 (8.4). Old title 'Roaring Camp Railroads {year}: Holiday Lights Train'. Recheck 'roaring camp christmas train tickets' and the Felton train searches 28 days after this ships." },
   "/museums/rockhill-trolley-museum-rockhill-furnace-pennsylvania": {
     rides: ["pa-rockhill-santas-trolley"],
     titles: ["Rockhill Trolley Museum {year}: Santa's Trolley", "Rockhill Trolley Museum Santa's Trolley {year}"],

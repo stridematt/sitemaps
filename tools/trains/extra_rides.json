@@ -724,10 +724,10 @@
    "length": "About 1 hour, from the Boardwalk to the edge of the forest at Highway 9 and back",
    "minutes": 60,
    "included": "Vintage cars lit for the holidays, a live DJ and light-up hula hoopers to see the new year in",
-   "price": "Standard Class canopy cars, fees included: adults 13 and up $58.25, children 2 to 12 $38.11; under 2 free",
+   "price": "Standard Class canopy cars, fees included: adults 13 and up $58.25, children 2 to 12 $38.11; First Class coach cars $74.15 and $48.71; under 2 free",
    "price_low": 38.11,
-   "price_high": 58.25,
-   "tickets": "On sale: every night, December 26 to 31, had seats on the booking calendar (checked December 8, 2026)",
+   "price_high": 74.15,
+   "tickets": "On sale: every night, December 26 to 31, had seats in both classes on the booking calendar (checked December 9, 2026)",
    "best_ages": "All ages; under 2 free",
    "book": "https://fareharbor.com/embeds/book/roaringcamp/items/348274/calendar/",
    "about": [
@@ -760,8 +760,8 @@
     "18:30"
    ],
    "departures": 6,
-   "checked": "2026-12-08",
-   "museum": null
+   "checked": "2026-12-09",
+   "museum": "/museums/roaring-camp-railroads-felton-california"
   },
   {
    "image": null,

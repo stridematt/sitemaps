@@ -2647,6 +2647,23 @@ var MUSEUM_HERO = {
         alt: "A long low brick depot with a dark hipped roof behind a curving drive, with a flowering cherry tree in the foreground", cap: "Union Station, opened in 1903" },
     ],
   },
+  // Dec 9 2026 (batch 7, museum agent D): the Holiday Lights Train's canopy cars lit up at dusk on the Boardwalk, the
+  // photo on the Standard Class FareHarbor item (188951), 2560x1707; the 21:9 crop at 50% 58% keeps the lit cars, their
+  // stars and the palms. Locomotive 2641 wreathed at Neptune's Kingdom (New Year's coach item 348275), riders in a decked
+  // coach (188950) and kids leaning out of an open car (348274) follow. The railroad had no header before.
+  "/museums/roaring-camp-railroads-felton-california": {
+    variant: "band",
+    credit: { name: "Roaring Camp Railroads", url: "https://roaringcamp.com/holiday-lights/" },
+    photos: [
+      { key: "rcr-lights-cars", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/KvhUkqQSkOsYCfxIUIul",
+        alt: "Open canopy cars of the Holiday Lights Train outlined in red, blue and green lights with glowing stars, parked under palm trees at dusk", cap: "The Holiday Lights Train's canopy cars at the Santa Cruz Beach Boardwalk" },
+    ],
+    more: [
+      { key: "rcr-lights-2641", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/Y2Exf8xS6CaK77yuswYV", alt: "Big Trees and Pacific locomotive 2641 with wreaths and lights at night beside the lit Neptune's Kingdom building", cap: "Locomotive 2641 dressed for the holidays at Neptune's Kingdom" },
+      { key: "rcr-lights-coach", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/j1pcVIZdQ5mVp2LYjcET", alt: "Families inside a First Class coach hung with tinsel garland, a small boy waving out the window", cap: "Inside a First Class coach on the Holiday Lights Train" },
+      { key: "rcr-lights-open", w: 2560, h: 2048, src: "https://cdn.filestackcontent.com/Kth1f2dSRZ2F9JtKHymX", alt: "Children and parents leaning on the rail of a light-wrapped open car on a Santa Cruz street at night", cap: "Riders lean out of an open car as the train rolls through Santa Cruz" },
+    ],
+  },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     variant: "band",
     credit: { name: "Cape May Seashore Lines", url: "https://www.seashorelines.org/" },

@@ -1906,10 +1906,10 @@
  },
  "ca-santacruz": {
   "status": "update",
-  "tickets": "On sale: on December 8, 2026 seats were left from December 12 to 23, including the 6:30 pm canopy cars and the 5:00 pm coach cars on December 12",
-  "note": "Roaring Camp's FareHarbor calendar shows open trains on 13 evenings; December 6 has none. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "On sale: on December 9, 2026 seats were left from December 12 to 23 in both classes, including a new 8:00 pm train on December 23",
+  "note": "Roaring Camp's FareHarbor calendar showed open trains on all 12 evenings from December 12 to 23 on December 9, 2026 (15 canopy and 16 coach departures, an 8:00 pm train added on December 23). Fares read from the FareHarbor book pages on December 9, 2026.",
   "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-  "checked": "2026-12-08",
+  "checked": "2026-12-09",
   "tiers": [
    [
     "Standard Class canopy car, Adult (13+)",
@@ -1943,7 +1943,7 @@
   "sold_dates": [
    "2026-12-06"
   ],
-  "season": "December 5 and 6, and December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on some Saturdays"
+  "season": "December 5 and 6, and December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on December 5, 19 and 23"
  },
  "co-golden": {
   "status": "soldout",
