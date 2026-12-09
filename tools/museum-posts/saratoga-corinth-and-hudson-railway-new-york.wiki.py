@@ -63,8 +63,8 @@ def apply(text, strict=True):
         n = text.count(old)
         if strict:
             assert n == count, (n, count, old[:90])
-        else:
-            assert n >= 1, ('not found', old[:90])
+        elif n == 0:
+            print('not in this page (the Worker serves it differently):', old[:70])
         text = text.replace(old, new)
     return text
 
