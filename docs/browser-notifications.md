@@ -103,6 +103,30 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   It is the same size as the Christmas Live button beside it (Matt, Dec 9: "can you make the size of these buttons
   match?"): its height is read from that button (33px), with the same lettering (800 13px Nunito), gold edge and
   navy background. It was 40px tall with 13.5px lettering. The gold glow until it is pressed is what sets it apart.
+  **Bigger** (Matt, later on Dec 9: "make the christmas live button and get notification buttons bigger ... more
+  prominent so users can see them"): the Christmas Live pill is now 46px tall with 16px lettering (overrides in
+  `src/headnav.js`; the pill itself is drawn by the Squarespace header code `rtl-hb-css`), 42px with 14.5px lettering
+  from 800 to 1,099px. The bell follows it: `bell.js` reads the pill's height (`--rtb-h`) and letter size (`--rtb-f`)
+  and sizes its icon, padding, edge and red badge from them, so the two stay a pair. "Get notifications" is 204px
+  wide at that size, so the header's search box gives way on laptops (its column is
+  `clamp(400px, 94vw - 850px, 640px)`: full width from about 1,590px of window, 504px at 1,440, 434px at 1,366) and
+  the bell keeps its words from about 1,330px up; narrower, it is the round bell (46px). Phones are unchanged: the
+  floating bell (58px) on the page, and in the phone menu the Christmas Live card (`src/menu.js`), where the chat
+  bubble is now hidden while the menu is open because it sat on the card.
+- **A "Get notifications" button in the phone menu** (Matt, Dec 9, asked whether he wanted one under the Christmas Live
+  card there: "yes"). `src/menu.js` adds a navy, gold-edged button (46px, 16px lettering, a gold bell) under the card.
+  It shows only while the bell is asking: `bell.js` puts `rtb-ask` on `<html>` then, and takes it away for a visitor
+  with notifications on, a reminder saved or "No thanks". A press closes the menu and sends the document event
+  `rtl-bell-open`; the bell opens its full card once the menu is out of the way, counted as a press on the bell
+  (`live_push_bell_click` with `from: "menu"`). GA4 for the button itself: `live_menu_notify_click`. Not on the
+  Christmas Live page, where the menu has no card and the page has its own button.
+- **Clear of a collapsed Google ad** (Matt, Dec 9, a screenshot from his iPhone: "on mobile bell is hidden when you
+  hide google ads move it up"). A collapsed anchor ad leaves a thin bar at the bottom with a tab (the arrow that
+  brings the ad back) sticking out above the bar at the left, on top of the bell. The bell already rose above pinned
+  things, but it measured the pinned element's own box (the bar), not the tab outside it. `lift()` now takes the
+  highest box of everything from the element under the bell up to the pinned one, and where the tab has no box to
+  measure it steps up 14px at a time until nothing pinned is under it. It looks again every second for the first
+  half minute and every three seconds after that, so it follows the ad as it is collapsed and brought back.
 - **Turning notifications on, step by step, with proof** (Matt, Dec 9: "on chrome when i clicked it i dont think it
   actually subscribed my browser ... make sure it connects to their browser"). The steps are: the browser's
   permission, the service worker, the browser's push subscription, saving it with `rally-push`.
@@ -161,8 +185,28 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   the card opens: the days left to Christmas over that title, "Join us. Subscribe on YouTube and open your Advent
   calendar door for today.", a gold "Join the countdown" (`utm_campaign=christmas-countdown`) and "Not now". The chain
   ends there. The tracker page has the YouTube subscribe link and the calendar; the page itself calls it "Rally's
-  countdown calendar". GA4: `live_bell_countdown_view`, `_click`, `_close`. The three follow-ups are one table in
-  `bell.js` (`STEPS`: the card, its page, its mark, its title).
+  countdown calendar". GA4: `live_bell_countdown_view`, `_click`, `_close`. The follow-ups are one table in
+  `bell.js` (`STEPS`: the card, its page, its mark, its title; `AFTER`: which card each one hands on to).
+  **Moved** (see the next item): the countdown card now shows on the gifts hub, after the gifts card.
+- **Gifts after events** (Matt, later on Dec 9: "make sure that the flow of these goes first page->live->christmas
+  train->christmas events, christmas gifts driving the user to those pages"). The chain, each step ten seconds into
+  the page (five on Christmas Live), is:
+
+  | The visitor is on | The card | Its button goes to | Mark it leaves |
+  | --- | --- | --- | --- |
+  | any page | Watch Christmas Live (the main card) | `/christmas-live-around-the-world` | `rtl-bell-go` |
+  | Christmas Live | "Christmas trains sell out fast" | `/christmas-train-rides` | `rtl-bell-ev` |
+  | the trains hub | "Have plans this weekend?" | `/christmas-events-for-kids` | `rtl-bell-gf` |
+  | the events hub | "Still need a Christmas gift?" | `/best-christmas-gifts-for-kids` | `rtl-bell-cd` |
+  | the gifts hub | "Join our Christmas countdown" | `/christmas-eve-tracker` | none, the chain ends |
+
+  The gifts card: the days left to Christmas over its title, "See the best Christmas gifts for kids, picked by age
+  from 1 to 10. Trains, books, STEM, art and stocking stuffers.", a gold "Find Christmas gifts for kids"
+  (`utm_medium=bell`, `utm_campaign=christmas-gifts`) and "Not now". GA4: `live_bell_gifts_view`, `_click`, `_close`.
+  The automatic follow-ups (below) use the same order, and the gifts hub is a fourth hub for them: Christmas Live
+  offers trains, events, gifts, countdown; the trains hub events, gifts, countdown; the events hub gifts, countdown,
+  trains; the gifts hub countdown, trains, events. The gifts hub and every `/gift-guides` page count as the gifts
+  section seen (`g` in `rtl-bell-v`).
 - **Santa's sleigh flies to the bell** (Matt, Dec 9: "on first visit when the bell rings i want there to be an animation
   that goes across the screen like santas sleigh flying across the screen (on any page to the bell in its direction)
   on desktop only to point the users eyes to it ... not make it super heavy"). Once per visitor (`localStorage`
@@ -184,6 +228,68 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
   event page strips). The bell's own invite no longer treats "has seen the pop-up" as a sign the visitor has settled
   in; it still opens by itself only on a third page of a visit, on the Christmas Live page, or for a subscriber of
   the email list. To bring the pop-up back, remove the two marks from the loader in `worker/src/bell/index.js`.
+- **The card never closes by itself, and "No thanks" keeps it open** (Matt, Dec 9: "when the user says no thanks to
+  notifications do not close the tool tip, keep it open and just drop the notification part so we can keep them
+  navigating from it ... add an x to close it if they want, never auto close it").
+  - "No thanks" still means no more asking (`rtl-bell-off`: the card never opens by itself again, and the bell is not
+    loaded on later pages). On this page the card stays open without the notification line and its buttons: the
+    title, the three videos, the numbers and the gold "Watch Christmas Live" (`data-state="nav"`). The bell stays on
+    this page too and opens that same card.
+  - After notifications are turned on, and after a calendar reminder is saved, the card used to close itself (after 12
+    and 6 seconds). It now stays until the visitor closes it.
+  - The x in the card's corner closes it (it was always there), as do Escape, a press on the bell, and a swipe down on
+    a phone. Nothing else does.
+  - "When the bell goes away" below still holds, with one change: after "No thanks" it goes on the next page, not at
+    once.
+- **For everyone, local, with a reason to come back** (Matt, Dec 9, on "what can make it even better": "do this",
+  all four). This replaces three things written above: the bell going away, the follow-ups only through the chain,
+  and the global numbers.
+  - **The bell stays for everyone.** A visitor with notifications on, a calendar reminder saved or "No thanks" used
+    to lose the bell. They now keep it on every page as a way to Christmas Live: its words are "What's new" (not "Get
+    notifications"), it does not glow or shake, and its card has no notification part (`data-state="nav"`). The loader
+    loads the script for every visitor.
+  - **A follow-up for everyone, once per visit.** On the three hubs a visitor who did not come through the bell also
+    gets one follow-up card, ten seconds in, for the first section in that hub's order they have not seen yet
+    (`localStorage` `rtl-bell-v`: `l` Christmas Live, `t` trains, `e` events, `g` gifts, `c` countdown). The orders
+    are in "Gifts after events" above (they were: Christmas Live trains, events, countdown; trains hub events,
+    countdown; events hub countdown, trains). One automatic card per visit
+    (`sessionStorage` `rtl-bell-au`, shared with the notification invite), each card by itself twice at most
+    (`rtl-bell-c`), never while the visitor is typing or a video or dialog is open, and only on the hubs themselves
+    (not on a ride's page or a city's page). On the Christmas Live page the notification invite goes first while it
+    can still be shown. A press on a card's button still starts the chain as before. The cards' view events carry
+    `via`: `auto` or `chain`.
+  - **Local.** `/rtt/bell-live.json` is now per visitor (`private`): the Worker reads roughly where the visitor is
+    from Cloudflare (`request.cf`, nothing stored) and adds their city (`where`), one video from each of the three
+    closest cities with videos within 120 miles (first in `latest`), the videos near them (`nv`), the Christmas trains
+    running this weekend within 100 miles (`tn`), and the events near them this weekend (`ew` within `er` miles, from
+    the hub's own "near me" answer, U.S. only). The cards say "214 Christmas events within 25 miles of San Diego this
+    weekend", "7 Christmas trains run within 100 miles of San Diego this weekend" and "48 of them near San Diego".
+    Where a number is missing (another country, nothing near, a slow source) the card says what it said before.
+    The work is in `bellLiveJson` (`worker/src/bell/index.js`), with everything it reads handed in, so it is tested.
+  - **A badge.** A visitor who has been here before (first seen more than six hours ago, `rtl-bell-f`) and has not
+    opened the card in the last six hours (`rtl-bell-s`) sees a red count on the bell: the cities with a new video in
+    the last 24 hours (`nw`). The card's first line says the same ("Live: new videos from 12 cities today"). Opening
+    the card clears it. This is the one case where the numbers are asked for before a card opens; a first visit still
+    asks for nothing.
+  - Script size: about 36 KB, 11.4 KB compressed.
+  - Measured on Dec 9 before this change: the bell had been live since 11 pm on Dec 8, so Google Analytics held only
+    the old pop-up's numbers (Dec 7: shown 319 times, notifications turned on 6 times; Dec 8: 349 and 12). The new
+    events were seen leaving the browser for Google Analytics; the first full day of the new funnel is Dec 9.
+- **The card opens by itself, and the bell has an unread badge** (Matt, Dec 9: "the new version does not auto open
+  the tool tip. make it auto open it so they can see it and they can close it if they want. also add a little icon
+  that makes it look like they have an unread message like a red 1").
+  - The bell's own card opens by itself for every visitor about two seconds after the bell arrives (after the sleigh
+    has landed, where it flies), at most once every twelve hours (`rtl-bell-t`; a press on the bell counts as having
+    seen it). It waits while a video or dialog is open or the visitor is typing. This replaces the invite described
+    below (only for a visitor who could still be asked, twenty seconds into a third page, twice at most).
+  - On a phone the card that opened by itself is short (`card.mini`: the title, Watch Christmas Live, Turn on
+    notifications and No thanks, about a quarter of the screen), so it does not cover the page a visitor has just
+    arrived on. A press inside it, or on the bell, gives the full card.
+  - It never asks the browser for permission by itself; that still waits for a press.
+  - A page where it opens gets no follow-up card on top of it; the follow-ups come on later pages of the visit.
+  - Every visitor who has not pressed the bell in the last six hours sees a red 1 on it. For a visitor who has been
+    here before it is the real count of cities with new videos today (above 99: "99+"). A press on the bell or on a
+    link in its card clears it; a card that opened by itself and was closed leaves it.
 - **A Santa hat on the bell** (Matt, Dec 8). On phones and tablets the bell is a little bigger (58px), shakes every few
   seconds and sits inside a gold ring that keeps pulsing, until it has been pressed once on that page ("it pulses and
   looks like it is shaking on mobile so they want to click it"). On a computer it rings twice as it arrives. Neither
@@ -200,7 +306,7 @@ Fix (Matt: "add a bell with a tool tip that gets the same function for all users
 
 | | Before | Now |
 |---|---|---|
-| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 34 KB, 10.4 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
+| What loads for the invite | `embed.js`: about 230 KB, 73 KB compressed, kept by the browser for one minute | `/rtt/bell.<hash>.js`: about 36 KB, 11.4 KB compressed, named by its content and kept for a year. When the card is opened: one small JSON answer and three small pictures |
 | On which page views | every page, until a visitor had been asked twice (or had answered) | every page, 2.5 seconds after the page has finished loading, until the bell goes away; nothing for a subscriber |
 | `embed.js` | as above | only until a visitor has seen the Christmas Live pop-up, and where it is used (the globe page, the strips on event pages) |
 

@@ -73,7 +73,7 @@ before touching a block.
 | 265k | `rtt-vt-loader` | Christmas pages: header, announcement strip and plan bar stay in place during view transitions |
 | 268k | style | Thanksgiving pop-up styles (script removed Nov 27) |
 | 292k | script | Grief article candle CTA v1 (Nov 26) |
-| 304k | `rtl-hb-css` | Christmas Live in the site header (Nov 30) |
+| 304k | `rtl-hb-css` | Christmas Live in the site header (Nov 30). Its script also draws the phone strip at the top of every page (`a.rtl-ms`). Since Dec 9 the Worker rewrites that part of the script on the way out, so the strip says "Remove Ads" and opens `/ad-free` (`worker/src/topstrip.js`). If you edit this script in Squarespace, keep the five strings listed in `STRIP_ADS` or update them there; otherwise the strip goes back to "Free Christmas Live App" |
 | 314k | style | Footer fill under the sticky ad (Dec 1) |
 | 314k | style | Ad-free pass Christmas sale on `/ad-free` (Dec 1, until Dec 10) |
 | 317k | script | Rally house ad, site-wide (restored Dec 3): first in-content ad slot on English pages |

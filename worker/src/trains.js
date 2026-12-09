@@ -7218,6 +7218,9 @@ export { trRescue };
 // notification bell's card on the Christmas Live page (src/bell/index.js bellLive)
 function trWeekendN(T, day) { return T && T.uniq ? T.uniq.filter((t) => trRunsOn(t, trWeekend(day)).length).length : 0; }
 export { trWeekendN };
+// Dec 9 2026 (the bell's cards made local): the same count within some miles of a point
+function trWeekendNearN(T, day, me, mi = 100) { return T && T.uniq && me ? T.uniq.filter((t) => t.lat != null && trMiles(me, t) <= mi && trRunsOn(t, trWeekend(day)).length).length : 0; }
+export { trWeekendNearN };
 export { trMediaHtml, trMediaLd, trVideoLd, trSeatsHtml, trExpectHtml, trExpectLd, TR_MEDIA_RE, trGuideRideAcc, trMuseumLayer, trBuyRow };
 
 /* Dec 7 2026 (Matt: "emphasize Christmas trains they can book and drive them there"): the Christmas trains that run

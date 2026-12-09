@@ -159,7 +159,7 @@ export async function offersFor(env, toks, place, kind, day, opt) {
     const [r, rv] = await Promise.all([db.prepare(sql + ` AND o.provider <> 'viator' ORDER BY a.next_open LIMIT 40`).bind(...b).all(), db.prepare(sql + ` AND o.provider = 'viator' ORDER BY a.next_open LIMIT 12`).bind(...b).all()]);
     let rows = [...(r.results || []), ...(rv.results || [])].map((o) => ({ id: o.id, co: o.co || "", lo: o.lo > 0 ? o.lo : 0, cur: o.cur || "USD", u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || (o.lo > 0 ? "From " + money(o.lo, o.cur) + (o.bs === "group" ? " per group" : "") : ""), d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
     if (place && place.lat != null) rows.sort((a, b) => (a.mi ?? 1e9) - (b.mi ?? 1e9));
-    // Dec 7 2026: FareHarbor experiences first (they book in our sheet), Viator tours after (they book on viator.com)
+    // Dec 7 2026: FareHarbor experiences first, Viator tours after. Since Dec 9 both open their booking page in a new tab.
     rows.sort((a, b) => (/^viator:/.test(a.id) - /^viator:/.test(b.id)));
     // one per seller: several listings from one company are usually the same outing by age group or seat class
     const cos = new Set(opt.skip || []); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c) || cos.has(o.id)) return false; cos.add(c); return true; });
@@ -404,8 +404,7 @@ export const SS_JS = String.raw`${BK_TRACK}
 var d=document,w=window,HUB='/christmas-events-for-kids',API='${SS_PATH}',LOG='/rtt/search-log',REQ='/rtt/search-request';
 var IC=${JSON.stringify(SVG)};
 function ic(n,c){return '<svg class="'+(c||'s-i')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
-var CSS='.s-bk{position:fixed;inset:0;z-index:2147483601;display:flex;align-items:center;justify-content:center;background:rgba(15,22,35,.6)}.s-bk[hidden]{display:none}.s-bkp{display:flex;flex-direction:column;width:min(980px,94vw);height:min(860px,92vh);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35)}.s-bkb{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#172235;color:#fbf5ea;font:600 14px/1.2 system-ui,sans-serif}.s-bkx{display:inline-flex;align-items:center;gap:4px;background:#f2c14e;color:#172235;border:0;border-radius:999px;padding:9px 14px 9px 10px;font:700 14px/1 system-ui,sans-serif;cursor:pointer}.s-bkl{flex:1;text-align:center;font-weight:500;font-size:12px;opacity:.85}.s-bknt{color:#fbf5ea!important;font-size:13px;text-decoration:underline}.s-bkf{flex:1;width:100%;border:0;background:#fff}@media (max-width:760px){.s-bk{background:#fff}.s-bkp{width:100%;height:100dvh;border-radius:0;box-shadow:none}.s-bkb{padding-top:max(8px,env(safe-area-inset-top))}}'+
-':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4f6fa;--ss-acc:#1f3762;--ss-red:#b4232a;--ss-grn:#146c34}'+
+var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4f6fa;--ss-acc:#1f3762;--ss-red:#b4232a;--ss-grn:#146c34}'+
 '.s-r{position:fixed;inset:0;z-index:2147483000;display:flex;justify-content:center;align-items:flex-start;color:var(--ss-ink);font-family:inherit;-webkit-font-smoothing:antialiased}.s-r[hidden]{display:none}'+
 '.s-sc{position:absolute;inset:0;background:rgba(10,16,32,.42);-webkit-backdrop-filter:blur(6px) saturate(120%);backdrop-filter:blur(6px) saturate(120%);animation:s-f .18s ease-out}'+
 '.s-p{position:relative;display:flex;flex-direction:column;width:min(680px,94vw);max-height:min(78vh,720px);margin-top:10vh;background:#fff;border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 80px -20px rgba(10,16,32,.45),0 0 0 1px rgba(10,16,32,.06);overflow:hidden;animation:s-in .2s cubic-bezier(.2,.8,.2,1)}'+
@@ -522,18 +521,18 @@ function build(){
  panel=root.querySelector('.s-p');ask=root.querySelector('#rtt-ss-ask');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');fbar=root.querySelector('.s-fl');
  if(w.matchMedia&&w.matchMedia('(min-width:641px)').matches)root.querySelector('.s-cx').className='s-vh';
  root.addEventListener('click',function(e){var t=e.target;
-  if(bk&&!bk.hidden){if(t.closest('.s-bkx')||t===bk){e.preventDefault();bookClose(true,t===bk?'outside':'back_button')}else if(t.closest('.s-bknt')){track('site_search_book_new_tab',{});try{w.rttBk.newTab()}catch(x){}bookClose(true,'new_tab')}return}
   if(t.closest('[data-ss-x]')){e.preventDefault();close(true);return}
   if(t.closest('[data-ss-rclr]')){e.preventDefault();store('rtt_ss_recent',null);idle();input.focus();return}
   if(t.closest('[data-ss-ask]')){e.preventDefault();askForm(LQ||input.value.trim(),true);return}
   var fb=t.closest('[data-ss-f]');if(fb){setF(fb.getAttribute('data-ss-f'));if(LJ)render(LQ,LJ,LN,true);track('site_search_filter',{filter:F});return}
   var o=t.closest('.s-o');if(o){pick(o,e);return}
   if(t.closest('[data-ss-clr]')){input.value='';onInput();input.focus()}});
+ root.addEventListener('auxclick',function(e){if(e.button!==1)return;var o=e.target.closest&&e.target.closest('.s-o[data-t="book"]');if(o)pick(o,e)});
  root.querySelector('form').addEventListener('submit',function(e){e.preventDefault();if(act>-1&&opts[act]){pick(opts[act]);return}go(input.value)});
  input.addEventListener('input',onInput);
  input.addEventListener('compositionstart',function(){comp=true});input.addEventListener('compositionend',function(){comp=false;onInput()});
  input.addEventListener('keydown',onKey);
- root.addEventListener('keydown',function(e){if(bk&&!bk.hidden){if(e.key==='Escape'){e.preventDefault();bookClose(true,'escape')}return}if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
+ root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
  ask.addEventListener('submit',sendAsk);
 }
 function setF(f){F=f||'all';[].forEach.call(fbar.querySelectorAll('[data-ss-f]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-ss-f')===F))})}
@@ -545,7 +544,7 @@ function onKey(e){var n=opts.length;if(!n)return;
 function beacon(u,o){try{var b=JSON.stringify(o);if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})))return;fetch(u,{method:'POST',body:b,keepalive:true,credentials:'omit'})}catch(e){}}
 function logS(ev,o){var q=qlabel||LQ||input.value.trim();if(!q||q.length<2)return;o=o||{};o.q=q;o.ev=ev;if(LJ){o.place=LJ.place?LJ.place.nm:LJ.where||'';o.kind=LJ.kind||''}beacon(LOG,o)}
 function go(q){q=String(q||'').trim();logS('enter');picked=true;rec(q);track('search',{search_term:q.slice(0,80),source:'site_search'});w.location.href=HUB+(q?'?q='+encodeURIComponent(q):'')}
-function pick(o,e){var href=o.getAttribute('href'),q=input.value.trim();
+function pick(o,e){var href=o.getAttribute('data-h')||o.getAttribute('href'),q=input.value.trim();
  if(o.hasAttribute('data-ss-loc')){if(e)e.preventDefault();locate(o);return}
  if(o.hasAttribute('data-ss-q')){if(e)e.preventDefault();var nq=o.getAttribute('data-ss-q');
   if(o.hasAttribute('data-ss-near')){qlabel=(o.getAttribute('data-ss-lbl')||nq)+' (near me)';input.value='';clr.hidden=true;setF(o.getAttribute('data-ss-fl')||'all');track('site_search_quick',{quick:o.getAttribute('data-ss-lbl')||nq});run(nq,true);return}
@@ -556,21 +555,21 @@ function pick(o,e){var href=o.getAttribute('href'),q=input.value.trim();
  if(q)rec(q);
  if(tt==='book'&&/\/__rtt\/book\/viator%3A/i.test(href)){var vi=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1]),von=o.querySelector('.s-on');track('site_search_book_sheet',{link_url:href,item_name:von?von.textContent:'',offer_id:vi,search_term:String(q||'').slice(0,80)});try{w.rttBk.open({surface:'search',lightframe:'new_tab',placement:'site_search',id:vi,name:von?von.textContent:'',partner:'viator',price:+(o.getAttribute('data-lo')||0),cur:o.getAttribute('data-cur')||'USD',pos:+(o.getAttribute('data-i')||0),city:'',page_type:'search',kind:'christmas_experience'});w.rttBk.newTab()}catch(x){}
   if(!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();w.open(href+(href.indexOf('?')<0?'?':'&')+'from=site_search','_blank','noopener')}return}
- if(tt==='book'&&!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();bookOpen(href+(href.indexOf('?')<0?'?':'&')+'from=site_search',o,q);return}
+ if(tt==='book'){bookTab(href,o,q,e);return}
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
-/* Dec 7 2026 (Matt: the booking window pops up on our page): a partner experience picked in search opens its booking
-   page in a sheet over the search, through the counted /__rtt/book link (from=site_search). Back to search, Escape, a tap
-   outside or the back gesture close it; New tab is the fallback. Inside the search panel, so the page's inert never
-   reaches it. */
-var bk=null,bkf=null,bkn=null;
-function bookOpen(href,o,q){if(!bk){bk=d.createElement('div');bk.className='s-bk';bk.hidden=true;
- bk.innerHTML='<div class="s-bkp" role="dialog" aria-modal="true" aria-label="Book this experience"><div class="s-bkb"><button type="button" class="s-bkx" aria-label="Close booking and go back to search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to search</button><span class="s-bkl">Secure booking by FareHarbor</span><a class="s-bknt" target="_blank" rel="noopener sponsored">New tab</a></div><iframe class="s-bkf" title="Book with FareHarbor" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
- root.appendChild(bk);bkf=bk.querySelector('iframe');bkn=bk.querySelector('.s-bknt');w.addEventListener('popstate',function(){if(bk&&!bk.hidden)bookClose(false,'browser_back')});
- bkf.addEventListener('load',function(){if(!bk.hidden&&bkf.src!=='about:blank')try{w.rttBk.step()}catch(x){}})}
- var id='',nm='',lo=0,cur='USD',pos=0;try{id=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1]);if(o){var on=o.querySelector('.s-on');nm=on?on.textContent:'';lo=+(o.getAttribute('data-lo')||0);cur=o.getAttribute('data-cur')||'USD';pos=+(o.getAttribute('data-i')||0)}}catch(x){}
- var u=href;try{u=w.rttBk.link(href)}catch(x){}bkf.src=u;bkn.href=href;bk.hidden=false;try{history.pushState({rttSsBk:1},'')}catch(x){}track('site_search_book_sheet',{link_url:href,item_name:nm,offer_id:id,search_term:String(q||'').slice(0,80)});
- try{w.rttBk.open({surface:'search',lightframe:'sheet',placement:'site_search',id:id,name:nm,partner:id.split(':')[1]||'',price:lo,cur:cur,pos:pos,city:'',page_type:'search',kind:'christmas_experience'})}catch(x){}setTimeout(function(){try{bk.querySelector('.s-bkx').focus()}catch(x){}},50)}
-function bookClose(back,m){if(!bk||bk.hidden)return;bk.hidden=true;bkf.src='about:blank';try{w.rttBk.close(m||'back_button')}catch(x){}if(back!==false&&history.state&&history.state.rttSsBk)history.back();try{input.focus()}catch(x){}}
+/* Dec 9 2026 (Matt: "for all fareharbor links in search change to open in new tab v.s. use lightframe", "track and
+   search fareharbor paid"): the booking sheet over the search is gone. A FareHarbor partner row opens FareHarbor in a new
+   tab through the counted /__rtt/book link (from=site_search, with FareHarbor's GA4 linking so a booking can reach GA4 as
+   a purchase), search stays open underneath, and the click is one GA4 event, fareharbor_paid_click (from: site_search),
+   the same event every other FareHarbor link on the site sends. A click or tap follows the link itself (target=_blank),
+   so no pop-up blocker is involved; Enter from the search box opens the tab from the script. */
+function bookTab(href,o,q,e){var id='',nm='',lo=0,cur='USD',pos=0,on=o.querySelector('.s-on');
+ try{id=decodeURIComponent((href.match(/\/__rtt\/book\/([^?#]+)/)||['',''])[1])}catch(x){}
+ nm=on?on.textContent:'';lo=+(o.getAttribute('data-lo')||0);cur=o.getAttribute('data-cur')||'USD';pos=+(o.getAttribute('data-i')||0);
+ var u=href.split('#')[0];if(!/[?&]from=/.test(u))u+=(u.indexOf('?')<0?'?':'&')+'from=site_search';try{u=w.rttBk.link(u)}catch(x){}
+ var p={from:'site_search',offer_id:id,item_name:String(nm).slice(0,100),partner:id.split(':')[1]||'',search_term:String(q||'').slice(0,80),list_position:pos,link_url:href.split('?')[0],page_path:location.pathname,transport_type:'beacon'};
+ if(lo>0){p.value=lo;p.currency=cur}track('fareharbor_paid_click',p);
+ if(e){o.setAttribute('data-h',href);o.setAttribute('href',u);o.setAttribute('target','_blank')}else{try{w.open(u,'_blank','noopener')}catch(x){}}}
 function rec(q){if(!q||q.length<2)return;var r=(store('rtt_ss_recent')||[]).filter(function(x){return x.toLowerCase()!==q.toLowerCase()});r.unshift(q);store('rtt_ss_recent',r.slice(0,4))}
 function opt(t,i,href,lead,name,meta,extra,attrs,cls){return '<a class="s-o'+(cls?' '+cls:'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="'+t+'" data-i="'+i+'" href="'+esc(href)+'"'+(attrs||'')+' tabindex="-1">'+lead+'<span class="s-t"><span class="s-on">'+name+(cls==='s-xp'?'':(extra||''))+'</span>'+(meta?'<span class="s-om">'+esc(meta)+'</span>':'')+(cls==='s-xp'&&extra?'<span class="s-xb">'+extra+'</span>':'')+'</span>'+(cls==='s-top'?'<span class="s-go" aria-hidden="true">Open</span>':cls==='s-xp'?'<span class="s-go s-go--b" aria-hidden="true">Book</span>':ic('arrow','s-ar'))+'</a>'}
 function lvo(i,hub,aria,inner,cls){return '<a class="s-o s-lv'+(cls||'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="live" data-i="'+i+'" data-hub="'+esc(hub)+'" href="'+esc(LIVE+'?city='+encodeURIComponent(hub)+'&utm_source=site&utm_medium=search&utm_campaign=christmas-live')+'" aria-label="'+esc(aria)+'" tabindex="-1">'+inner+'</a>'}
@@ -647,7 +646,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  if(EV.length&&!EVf.length)ev='<p class="s-nt" role="presentation">Nothing '+(F==='free'?'free ':'')+'listed'+fw+' yet.</p>';
  var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,x.d?dtile(x.d,'',1):box('train'),mark(x.nm,q),[x.d?'Next ride '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d):'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
  var ch='';(j.ch||[]).forEach(function(x){ch+=opt('service',i++,x.u,box('church'),mark(x.nm,q),[x.town,mi(x.mi),(x.t&&x.t.length?x.t.map(tm).filter(Boolean).join(', '):x.n?plural(x.n,'church','churches'):'')].filter(Boolean).join(' \u00b7 '))});
- function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">'+(/^viator:/.test(x.id||'')?'Viator':'Partner')+'</span>',(/^viator:/.test(x.id||'')?' target="_blank" rel="sponsored nofollow noopener"':' rel="sponsored nofollow"')+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
+ function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">'+(/^viator:/.test(x.id||'')?'Viator':'Partner')+'</span><span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo'+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
  var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');

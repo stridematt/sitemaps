@@ -277,7 +277,6 @@ html body .rtt-post input[type="checkbox"],html body .kz-chk input[type="checkbo
 html body .rtt-mh a{display:inline-block;padding:3px 0}
 html body .rtt-vf__ink b,html body .rtt-nx2.rtt-amxt .rtt-nx2__mi small{font-size:12px!important}
 html body aside.rtt-ad p.rtt-ad__label,html body .rtt-ad.rtt-ad--ftop p.rtt-ad__label,html body .rtt-ad.rtt-ad--flow p.rtt-ad__label{color:#5f554f!important;font-size:12px!important}
-html body aside.rtt-ad p.rtt-ad__label a.rtt-af-link,html body .rtt-ad p.rtt-ad__label .rtt-af-link{background:#8c1005!important;color:#fff!important;font-size:12px!important}
 /* fares table: one card per train on phones */
 @media (max-width:900px){
  html body .rtt-post.rtt-post .amx-tbl--stack{overflow:visible!important;border:0!important}

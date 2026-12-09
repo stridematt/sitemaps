@@ -5,13 +5,10 @@
    Squarespace draws the header. This layer, added to every page by siteDiet (hnInject), reorganises it with CSS and a
    few DOM moves, so nothing in Squarespace has to change:
    - desktop: row 1 is the logo, a wide search bar in the centre and the Christmas Live button; row 2 is a slim nav with
-     the four main sections and a More menu (Train Museums, Free Lesson Plans, Our Story, Blog). Row 2 tucks away while
-     scrolling down and comes back when scrolling up;
-   - phone (Dec 6 v2, Matt: "a little bulky before scroll ... we don't see the logo"): at the top, the logo and the menu
-     button over a full-width white search pill; the trains bar is one line ("Find a ride"). While scrolling down it
-     becomes one 62px bar: the logo, a "Search" pill and the menu, with a soft shadow. The logo never disappears. The
-     logo image carries empty space above and below the lettering, so it is cropped with object-fit to keep rows tight.
-     When the header changes size it nudges a scroll event, so the guide's "Next stop" bar re-measures where it ends;
+     the four main sections and a More menu (Train Museums, Free Lesson Plans, Our Story, Blog). Both rows stay;
+   - phone: one 62px bar, always: the logo, a "Search" pill and the menu button. The trains bar above it is one line
+     ("Find a ride"). The logo image carries empty space above and below the lettering, so it is cropped with
+     object-fit to keep the bar tight;
    - the phone menu lists the four main sections first, then the rest under "More" (menu.js still pins Christmas
      Live to the bottom);
    - Login and the cart leave the header and both menus. They join the footer's small links row (Returns, Privacy,
@@ -26,9 +23,66 @@
    menu's keyboard order never meets a hidden link). In the phone menu it follows the four main sections. Pass holders
    (html.rtt-adfree) never see it. Clicks: nav_remove_ads_click (where: row, more, menu).
    Squarespace sizes the page's top padding from the header's height when the page loads, and the styles here are in
-   place before that, so content never sits under the taller header. */
+   place before that, so content never sits under the taller header.
+
+   Steady header (Dec 9 2026, Matt: "the header shifts on mobile and desktop on scroll, mobile optimize it so it
+   doesnt move around and is perfect"). Until then the header had three shapes on every page and switched between them
+   as the reader scrolled: the trains bar collapsed after 60px, the logo and the header's padding shrank with it, and
+   the nav row (computer) or the logo and search rows (phone) tucked away going down and came back going up, so the
+   header grew and shrank by 50 to 90px on every change of direction. Now nothing in the header reacts to scrolling:
+   - the rows are one size at every scroll position (computer: logo, search and Christmas Live over the nav row, 111px;
+     phone: the 62px bar), with the same logo size and padding at the top of the page and further down;
+   - the trains bar is no longer collapsed. It leaves the way the top of any page leaves: the header moves up by
+     exactly the distance scrolled until the bar is out of view (--rtt-hn-off, from 0 to the bar's height, as a
+     negative top margin), then stays. Scrolling back to the top brings it back the same way. On a phone it slides
+     under the Christmas Live strip. The header's "top" is left to the rules that already own it (below the strip on
+     phones; below a Google anchor ad at the top of the window, with its 0.2s slide);
+   - the phone menu starts right under the header wherever the header is. Squarespace pads the menu by the header's
+     height only, which left the first link ("Christmas Train Rides") 32px under the header on phones, where the
+     header sits below the Christmas Live strip.
+   Found while testing every width (same day): from 800 to 919px wide (an iPad held upright) the header showed only
+   "Christmas Gifts For Kids" and More. A rule in Squarespace's code injection from before this layer hides every
+   header link whose address contains "christmas" at those widths, to fit the old one-row menu; with the search layout
+   that removed Christmas Train Rides, Christmas Events, Rally's Christmas Countdown and the Christmas Live button.
+   They are shown again there (the row is 695px with a 14px gap and fits from 800px).
+   The More button takes its colour from a link that is not the current page, so it is no longer red on the page of
+   the first link (Christmas Train Rides).
+   STEADY_CSS and STEADY_JS hold this and are shared with hnSteady, which gives the same behaviour to a page that does
+   not get the rest of this layer (/ad-free). The cart, checkout and account pages are not served through the Worker.
+   The phone bar's "Find a ride" shortening never ran before this change: "\s" inside this template literal reached
+   the page as "s". */
+
+/* Dec 9 2026 (Matt: "make the christmas live button and get notification buttons bigger ... more prominent so users can see them").
+   The Christmas Live pill is drawn by the Squarespace header code (rtl-hb-css: 33px tall, 13px letters). Here it is 46px with 16px letters,
+   close to the 50px search box beside it. The bell button reads its height and letter size from this pill (src/bell/bell.js).
+   The two together are about 400px wide ("Get notifications" 204px, a 12px gap, the pill 180px), so on a laptop the search
+   box gives way (the clamp in the header grid: 640px from about 1,590px of window, 504px at 1,440, 400px at its narrowest)
+   and the bell keeps its words from about 1,330px of window up. Narrower than that it is the round bell. */
 
 const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", "/christmas-eve-tracker", "/best-christmas-gifts-for-kids"];
+
+/* Steady header: shared by the header layer (c = "rtt-hn") and hnSteady (c = "rtt-hs"). See the note above. */
+const STEADY_CSS = (c) => `html.${c} header#header{margin-top:calc(-1*var(--rtt-hn-off,0px))!important}
+html.${c}.rh-scrolled #header .rh-bar{max-height:60px}
+html.${c}.rh-scrolled #header .rh-bar.rh-bar--tall{max-height:140px}
+html.${c} #header .header-announcement-bar-wrapper,html.${c}.rh-scrolled #header .header-announcement-bar-wrapper{padding-top:4px!important;padding-bottom:4px!important;transition:none}
+html.${c} #header .header-menu{padding-top:calc(var(--rtt-hn-h,var(--header-height,96px)) + var(--rtt-anch-top,0px) - var(--rtt-hn-off,0px))!important}
+html.${c}.rtl-has-ms #header .header-menu{padding-top:calc(var(--rtt-hn-h,var(--header-height,96px)) + var(--rtt-anch-top,0px) + 42px - var(--rtt-hn-off,0px))!important}
+@media (min-width:800px){html.${c} #header .header-display-desktop .header-title-logo img{width:180px!important;height:50px!important}}
+`;
+/* Runs inside a (function(w,d){...}) wrapper. --rtt-hn-off (how far the header has moved up, 0 to the bar's height) and
+   --rtt-hn-h (the header's height, for the phone menu) are set on the header itself, not on <html>, so a change restyles
+   the header only. The bar and the header are measured when they change size, not on every scroll frame. */
+const STEADY_JS = `var hdr=null,barEl=null,barH=0,hdrH=-1,off=-1,ticking=0,RO=w.ResizeObserver?new w.ResizeObserver(function(){measure();scroll()}):null;
+function measure(){var h=d.getElementById("header"),b=h&&h.querySelector(".rh-bar");
+if(h!==hdr){if(RO){hdr&&RO.unobserve(hdr);h&&RO.observe(h)}hdr=h;hdrH=-1;off=-1}
+if(b!==barEl){if(RO){barEl&&RO.unobserve(barEl);b&&RO.observe(b)}barEl=b}
+barH=b?b.offsetHeight:0;var hh=h?h.offsetHeight:0;if(h&&hh&&hh!==hdrH){hdrH=hh;h.style.setProperty("--rtt-hn-h",hh+"px")}}
+function scroll(){ticking=0;if(!RO||!hdr)measure();if(!hdr)return;var y=w.scrollY||w.pageYOffset||0,o=y<=0?0:y<barH?y:barH,v=o+"px";
+if(o!==off||hdr.style.getPropertyValue("--rtt-hn-off")!==v){off=o;hdr.style.setProperty("--rtt-hn-off",v)}}
+function onScroll(){if(!ticking){ticking=1;w.requestAnimationFrame(scroll)}}
+w.addEventListener("scroll",onScroll,{passive:true});w.addEventListener("resize",function(){measure();onScroll()},{passive:true});
+`;
 
 export const HN_HTML = `<style id="rtt-hn-css">
 html.rtt-hn #header .user-accounts-link,html.rtt-hn #header .header-actions-action--cart,html.rtt-hn #header .header-actions .showOnMobile,html.rtt-hn #header .header-actions .showOnDesktop,html.rtt-hn .header-menu .user-accounts-link,html.rtt-hn .header-menu .header-menu-cart{display:none!important}
@@ -45,12 +99,16 @@ html.rtt-hn-popopen #rpl .rpl-bar,html.rtt-hn-popopen .rpl-toast{visibility:hidd
 html.rtt-hn #header .rtt-hn-pop .header-nav-item{display:block!important;margin:0!important;padding:0!important}
 html.rtt-hn #header .rtt-hn-pop .header-nav-item>a{display:flex!important;align-items:center;min-height:42px;padding:0 12px!important;border-radius:9px;white-space:nowrap;text-decoration:none!important}
 html.rtt-hn #header .rtt-hn-pop .header-nav-item>a:hover,html.rtt-hn #header .rtt-hn-pop .header-nav-item>a:focus-visible{background:#f3f5f9}
-html.rtt-ss-on.rtt-hn #header .header-display-desktop{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,640px) minmax(0,1fr);grid-template-areas:"logo search live" "nav nav nav";align-items:center;column-gap:28px;row-gap:0;width:100%}
+html.rtt-ss-on.rtt-hn #header .header-display-desktop{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,clamp(400px,94vw - 850px,640px)) minmax(0,1fr);grid-template-areas:"logo search live" "nav nav nav";align-items:center;column-gap:28px;row-gap:0;width:100%}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-title-nav-wrapper,html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-actions{display:contents!important}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-title{grid-area:logo;justify-self:start;margin:0!important}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-hn-live{grid-area:live;justify-self:end;display:flex;align-items:center}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item{margin:0!important;padding:0!important}
-html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-nav{grid-area:nav;justify-self:stretch;display:flex!important;justify-content:center;width:auto!important;max-height:52px;margin:6px -100vw 0!important;padding:0 100vw!important;border-top:1px solid rgba(20,33,61,.08);transition:max-height .22s ease,opacity .18s ease,margin .22s ease}
+/* Christmas Live pill, bigger (Dec 9 2026; the bell button follows it) */
+html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]{box-sizing:border-box!important;height:46px!important;padding:0 22px 0 18px!important;border-width:2px!important;box-shadow:0 6px 18px rgba(11,21,48,.34),0 0 0 4px rgba(242,193,78,.22)}
+html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]::before{width:12px;height:12px;margin-right:10px}
+html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]::after{font:800 16px/1 Nunito,system-ui,-apple-system,sans-serif!important}
+html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-nav{grid-area:nav;justify-self:stretch;display:flex!important;justify-content:center;width:auto!important;margin:6px -100vw 0!important;padding:0 100vw!important;border-top:1px solid rgba(20,33,61,.08)}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-nav-wrapper{display:flex!important;justify-content:center;width:auto!important;overflow:visible!important}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-nav-list{justify-content:center;gap:4px 30px;min-height:46px;margin:0!important}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-nav-list>.header-nav-item{margin:0!important;padding:0!important}
@@ -59,46 +117,49 @@ html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d:hover{backg
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d svg{width:20px;height:20px;color:#b8443a}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d .rtt-ss-btn__t{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:0;color:#55607a;font-weight:500}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d kbd{display:inline-block}
-html.rtt-ss-on.rtt-hn.rtt-hn-min #header .header-display-desktop .header-nav{max-height:0;opacity:0;margin-top:0!important;overflow:hidden;border-top-color:transparent;pointer-events:none}
 }
 @media (min-width:800px) and (max-width:1099px){
+html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]{height:42px!important;padding:0 18px 0 15px!important}
+html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]::before{width:10px;height:10px;margin-right:8px}
+html.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item>a[href^="/christmas-live-around-the-world"]::after{font-size:14.5px!important}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop{grid-template-columns:auto minmax(0,1fr) auto;column-gap:18px}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-nav-list{gap:4px 20px}
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d kbd{display:none}
 }
+@media (min-width:800px) and (max-width:919px){
+html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-nav-list>.header-nav-item{display:flex!important}
+html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-hn-live .header-nav-item{display:block!important}
+html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-nav-list{gap:4px 14px}
+}
 @media (max-width:799px){
-html.rtt-ss-on.rtt-hn #header .header-display-mobile{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo . burger" "search search search";align-items:center;column-gap:10px;row-gap:6px;width:100%;padding:4px 0 10px;box-sizing:border-box}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo search burger";align-items:center;column-gap:10px;row-gap:0;width:100%;padding:5px 0;box-sizing:border-box}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-nav-wrapper{grid-area:logo;display:flex!important;align-items:center;min-width:0;width:auto!important;margin:0!important;padding:0!important}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title,html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-logo,html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-logo a{display:flex!important;align-items:center;margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-logo img{width:172px!important;height:46px!important;max-width:none!important;max-height:none!important;object-fit:cover;object-position:50% 50%}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-logo img{width:110px!important;height:32px!important;max-width:none!important;max-height:none!important;object-fit:cover;object-position:50% 50%}
+@media (min-width:360px){html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-logo img{width:128px!important;height:36px!important}}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-actions{display:none!important}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-burger{grid-area:burger;justify-self:end;display:flex!important;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -6px 0 0!important}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m{grid-area:search;display:flex;align-items:center;justify-content:flex-start;width:100%;height:48px;min-height:48px;margin:0;padding:0 18px;gap:11px;border:1px solid #d9dee8;border-radius:999px;background:#fff;color:#14213d;font-size:16px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 6px 16px rgba(16,24,40,.07);-webkit-tap-highlight-color:transparent;transition:box-shadow .15s ease,transform .1s ease}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m:active{transform:scale(.985);box-shadow:0 1px 2px rgba(16,24,40,.06)}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m{grid-area:search;display:flex;align-items:center;justify-content:flex-start;width:100%;height:44px;min-height:44px;margin:0;padding:0 14px;gap:8px;border:1px solid #d9dee8;border-radius:999px;background:#f7f8fb;color:#14213d;font-size:16px;box-shadow:none;-webkit-tap-highlight-color:transparent;transition:background .15s ease,transform .1s ease}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m:active{transform:scale(.985);background:#eef1f6}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m svg{width:20px;height:20px;flex:none;color:#b8443a}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__t{display:block;flex:1;min-width:0;padding:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;color:#5b6478;font-weight:500;letter-spacing:0}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__s{display:none}
-html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile{grid-template-areas:"logo search burger";padding:9px 0;row-gap:0}
-html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .header-title-logo img{width:110px!important;height:32px!important}
-html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .rtt-ss-btn--m{height:42px;min-height:42px;padding:0 14px;gap:8px;background:#f4f6fa;border-color:transparent;box-shadow:none}
-html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__t{display:none}
-html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__s{display:block;color:#5b6478;font-weight:600}
-html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header{box-shadow:0 1px 0 rgba(20,33,61,.07),0 8px 20px rgba(20,33,61,.07)}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__t{display:none}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__s{display:block;flex:1;min-width:0;padding:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;color:#5b6478;font-weight:600;letter-spacing:0}
 html.rtt-hn #header .rh-bar__in{min-height:34px;padding:0 40px 0 14px;font-size:13px;line-height:1.2;gap:6px;white-space:nowrap;overflow:hidden}
 html.rtt-hn #header .rh-bar__in svg{display:none}
 html.rtt-hn #header .rh-bar__in a,html.rtt-hn #header .rh-bar__link{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.rtt-hn #header .rh-bar a.rh-bar__link b{margin-left:4px}
 html.rtt-hn #header .rh-bar__x{width:32px;height:32px;margin-top:-16px;right:6px}
+@media (max-width:359px){html.rtt-ss-on.rtt-hn #header .header-display-mobile{column-gap:8px}html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m{padding:0 10px;gap:7px}html.rtt-hn #header .rh-bar__in{padding:0 34px 0 10px;font-size:12px}html.rtt-hn #header .rh-bar__x{right:2px}}
 .header-menu .rtt-hn-h{margin:20px 22px 4px!important;text-align:left;font:800 12px/1 Nunito,system-ui,-apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6f665f}
 html.rtt-hn .header-menu .rtt-hn-h~.header-menu-nav-item:not(.rtl-mm) a{font-size:16px!important;font-weight:600!important;min-height:44px!important}
 }
-.rtt-hn-ft{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 24px;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(127,127,127,.22);font:600 15px/1.2 inherit}
+${STEADY_CSS("rtt-hn")}.rtt-hn-ft{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 24px;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(127,127,127,.22);font:600 15px/1.2 inherit}
 .rtt-hn-ft a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;color:inherit!important;text-decoration:none!important;opacity:.85}
 .rtt-hn-ft a:hover{opacity:1;text-decoration:underline!important;text-underline-offset:4px}
 .rtt-hn-ft a:focus-visible{outline:3px solid currentColor;outline-offset:2px;border-radius:6px}
 .rtt-hn-ft svg{width:18px;height:18px;flex:none}
 .rtt-hn-ft b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#b8443a;color:#fff;font:800 12px/1 system-ui,sans-serif}
-@media (prefers-reduced-motion:reduce){html.rtt-hn #header .header-nav,html.rtt-hn #header .header-title-nav-wrapper,.rtt-hn-more>button:after{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.rtt-hn-more>button:after,html.rtt-hn #header .rtt-ss-btn--m{transition:none!important}}
 /* Remove Ads (Dec 9 2026): never for a pass holder */
 html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af{display:none!important}
 </style><script data-cfasync="false" id="rtt-hn">(function(w,d){
@@ -128,7 +189,7 @@ pop.className="rtt-hn-pop";pop.id=id;pop.hidden=true;more.forEach(function(it){p
 wrap.appendChild(btn);wrap.appendChild(pop);list.appendChild(wrap);
 if(afIt){var mq=w.matchMedia?w.matchMedia("(max-width:1199px)"):null,putAf=function(){if(R.classList.contains("rtt-ss-on")&&!(mq&&mq.matches))list.insertBefore(afIt,wrap);else pop.insertBefore(afIt,pop.firstChild)};putAf();
 if(mq){if(mq.addEventListener)mq.addEventListener("change",putAf);else if(mq.addListener)mq.addListener(putAf)}}
-var ref=list.querySelector(":scope>.header-nav-item>a");if(ref){var cs=w.getComputedStyle(ref);btn.style.fontFamily=cs.fontFamily;btn.style.fontSize=cs.fontSize;btn.style.fontWeight=cs.fontWeight;btn.style.letterSpacing=cs.letterSpacing;btn.style.color=cs.color}
+var ref=list.querySelector(":scope>.header-nav-item:not(.header-nav-item--active)>a")||list.querySelector(":scope>.header-nav-item>a");if(ref){var cs=w.getComputedStyle(ref);btn.style.fontFamily=cs.fontFamily;btn.style.fontSize=cs.fontSize;btn.style.fontWeight=cs.fontWeight;btn.style.letterSpacing=cs.letterSpacing;btn.style.color=cs.color}
 function set(o,focus){btn.setAttribute("aria-expanded",o?"true":"false");pop.hidden=!o;R.classList.toggle("rtt-hn-popopen",!!o);if(o){track("nav_more_open");if(focus){var f=pop.querySelector("a");f&&f.focus()}}}
 btn.addEventListener("click",function(){set(pop.hidden,false)});
 btn.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();set(true,true)}});
@@ -180,20 +241,36 @@ var a=d.querySelector('[data-hn="account"]');
 if(a)a.addEventListener("click",function(e){var h=d.querySelector("#header .user-accounts-link a");if(h){e.preventDefault();h.click()}track("footer_account_click")});
 var c=d.querySelector('[data-hn="cart"]');c&&c.addEventListener("click",function(){track("footer_cart_click",{items:qty()})});
 }
-var lastY=w.scrollY||0,ticking=0;
-function scroll(){ticking=0;var y=w.scrollY||0,open=d.body&&d.body.classList.contains("header--menu-open");
-R.classList.toggle("rtt-hn-open",!!open);
-var was=R.classList.contains("rtt-hn-min");
-if(y<90||open)R.classList.remove("rtt-hn-min");else if(y>lastY+6)R.classList.add("rtt-hn-min");else if(y<lastY-6)R.classList.remove("rtt-hn-min");
-lastY=y;if(was!==R.classList.contains("rtt-hn-min"))setTimeout(function(){try{w.dispatchEvent(new Event("scroll"))}catch(e){}},40)}
-w.addEventListener("scroll",function(){if(!ticking){ticking=1;w.requestAnimationFrame(scroll)}},{passive:true});
-d.addEventListener("focusin",function(e){if(e.target&&e.target.closest&&e.target.closest("#header"))R.classList.remove("rtt-hn-min")});
-function slim(){if(!(w.matchMedia&&w.matchMedia("(max-width:799px)").matches))return;[].forEach.call(d.querySelectorAll("#header .rh-bar a.rh-bar__link b"),function(b){if(b.getAttribute("data-hn"))return;b.setAttribute("data-hn","1");b.textContent=b.textContent.replace(/\s+in your state/i,"")})}
-function run(){desktop();phone();footer();slim()}
+${STEADY_JS}function slim(){if(!(w.matchMedia&&w.matchMedia("(max-width:799px)").matches))return;[].forEach.call(d.querySelectorAll("#header .rh-bar a.rh-bar__link b"),function(b){if(b.getAttribute("data-hn"))return;b.setAttribute("data-hn","1");b.textContent=b.textContent.replace(/\\s+in your state/i,"")})}
+function run(){desktop();phone();footer();slim();measure();scroll()}
 run();if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run);
 w.addEventListener("load",function(){run();setTimeout(run,1500)});
 try{new MutationObserver(function(){if(d.body)R.classList.toggle("rtt-hn-open",d.body.classList.contains("header--menu-open"))}).observe(d.body||R,{attributes:true,attributeFilter:["class"]})}catch(e){}
 })(window,document);</script>`;
+
+export const HS_HTML = `<style id="rtt-hs-css">${STEADY_CSS("rtt-hs")}</style><script data-cfasync="false" id="rtt-hs">(function(w,d){
+if(w.__rttHn||w.__rttHs)return;w.__rttHs=1;
+${STEADY_JS}function run(){measure();scroll()}
+run();if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run);
+w.addEventListener("load",function(){run();setTimeout(run,1500)});
+})(window,document);</script>`;
+
+const addHtmlClass = (html, cls) => html.replace(/<html\b([^>]*)>/i, (m, a) => {
+  const c = /\sclass="([^"]*)"/i.exec(a);
+  if (c) return (" " + c[1] + " ").includes(" " + cls + " ") ? m : m.replace(c[0], ' class="' + (c[1] + " " + cls).trim() + '"');
+  return "<html" + a.replace(/\s+$/, "") + ' class="' + cls + '">';
+});
+
+/* The steady header alone, for a page that does not get the rest of this layer (/ad-free): the class on <html> and the
+   style in <head> from the first frame, the script at the end. A page that has the header layer is left as it is. */
+export function hnSteady(html) {
+  if (!html || html.includes('id="rtt-hn"') || html.includes('id="rtt-hs"') || !html.includes("header-display")) return html;
+  const b = html.lastIndexOf("</body>");
+  if (b < 0) return html;
+  const st = HS_HTML.indexOf("</style>") + 8, css = HS_HTML.slice(0, st), js = HS_HTML.slice(st);
+  const out = addHtmlClass(html.slice(0, b) + js + html.slice(b), "rtt-hs"), h = out.indexOf("</head>");
+  return h > -1 ? out.slice(0, h) + css + out.slice(h) : css + out;
+}
 
 export function hnInject(html, path) {
   if (!html || html.includes('id="rtt-hn"') || !html.includes("header-display")) return html;
@@ -213,11 +290,7 @@ export function hnInject(html, path) {
   // class on <html>), so the header never changes shape while the page is on screen. The script stays at the end.
   const st = HN_HTML.indexOf("</style>") + 8, css = HN_HTML.slice(0, st), js = HN_HTML.slice(st);
   let out = html.slice(0, b) + js + html.slice(b);
-  out = out.replace(/<html\b([^>]*)>/i, (m, a) => {
-    const c = /\sclass="([^"]*)"/i.exec(a);
-    if (c) return (" " + c[1] + " ").includes(" rtt-hn ") ? m : m.replace(c[0], ' class="' + (c[1] + " rtt-hn").trim() + '"');
-    return "<html" + a.replace(/\s+$/, "") + ' class="rtt-hn">';
-  });
+  out = addHtmlClass(out, "rtt-hn");
   const h = out.indexOf("</head>");
   return h > -1 ? out.slice(0, h) + css + out.slice(h) : css + out;
 }

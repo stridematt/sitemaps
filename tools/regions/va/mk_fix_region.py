@@ -12,6 +12,7 @@ RM = importlib.import_module(sys.argv[1]); OUT = sys.argv[2]
 plain = lambda s: H.unescape(re.sub(r'<[^>]+>', '', s))
 q = lambda s: 'NULL' if s is None or s == '' else "'" + str(s).replace("'", "''") + "'"
 TODAY = '2026-12-09'
+ST = getattr(RM, 'ST', 'VA'); st = ST.lower()   # Dec 9 2026 (Alabama): an ev module may set ST
 L = [f'-- {sys.argv[1]}: corrections to stored events from host checks (tools/regions/va/mk_fix_region.py). Upcoming dates only; nothing past is touched.']
 for e in RM.E:
     if e.get('new'): continue
@@ -19,8 +20,8 @@ for e in RM.E:
     cost = plain(e['cost']); fr = 1 if e['free'] else (0 if re.search(r'\$\d', cost) else None)
     frq = 'NULL' if fr is None else str(fr)
     start = min(x[0] for x in e['d']); end = max((x[3] or x[0]) for x in e['d'])
-    vid = 'VEN-va-' + re.sub(r'[^a-z0-9]+', '-', plain(e['venue']).lower()).strip('-')[:50] + '-' + re.sub(r'[^a-z0-9]+', '-', e['loc'].lower())
-    pid = f"COALESCE((SELECT place_id FROM places WHERE place_id={q('US-VA/' + re.sub(r'[^a-z0-9]+', '-', e['loc'].lower()))}),'US-VA')"
+    vid = f'VEN-{st}-' + re.sub(r'[^a-z0-9]+', '-', plain(e['venue']).lower()).strip('-')[:50] + '-' + re.sub(r'[^a-z0-9]+', '-', e['loc'].lower())
+    pid = f"COALESCE((SELECT place_id FROM places WHERE place_id={q(f'US-{ST}/' + re.sub(r'[^a-z0-9]+', '-', e['loc'].lower()))}),'US-{ST}')"
     nn = re.sub(r'[^a-z0-9]+', ' ', plain(e['venue']).lower()).strip()
     L.append(f'-- {plain(e["n"])}')
     # venues are unique on venue_id and on (norm_name, place_id): insert only if neither exists (a plain insert or an

@@ -222,7 +222,7 @@ assert.ok(opts.every((o) => o.id && o.getAttribute("aria-selected")), "options h
 assert.equal(opts[0].getAttribute("data-t"), "book", "experiences to book come first");
 assert.match(d.querySelector(".s-gx .s-h").textContent, /The Best Christmas Experiences to Book Now/);
 assert.ok(opts[0].classList.contains("s-xp") && /Book/.test(opts[0].textContent) && /\$25/.test(opts[0].textContent), "a card with price and a Book button");
-assert.equal(opts[0].getAttribute("rel"), "sponsored nofollow");
+assert.equal(opts[0].getAttribute("rel"), "sponsored nofollow noopener"); assert.equal(opts[0].getAttribute("target"), "_blank", "booking rows open a new tab (Dec 9 2026)");
 assert.ok(opts[0].querySelector(".s-tg--ad"), "still marked as a partner");
 const firstOther = opts.find((o) => o.getAttribute("data-t") !== "book");
 assert.equal(input.getAttribute("aria-activedescendant"), firstOther.id, "Enter still goes to the first guide or event, not a booking page");
@@ -346,24 +346,54 @@ assert.ok(calls.includes("gtag:live_header_click"), "counted as a Christmas Live
 // more train experiences: their own group, after the Christmas trains
 Object.assign(sample, { q: "denver", place: null, kind: "", g: [], ev: [], ch: [], ex: [{ u: "/__rtt/book/a", nm: "Santa Lights Cruise", place: "Denver", price: "From $30", d: "2026-12-10" }],
   tr: [{ u: "/christmas-train-rides/y", nm: "Polar Express Georgetown", town: "Georgetown", st: "CO", d: "2026-12-12" }],
-  xt: [{ u: "/__rtt/book/t1", nm: "Royal Gorge Route Railroad", place: "Canon City", price: "From $59", d: "2026-12-08" }] });
+  xt: [{ id: "fareharbor:royalgorge:77", u: "/__rtt/book/fareharbor%3Aroyalgorge%3A77", nm: "Royal Gorge Route Railroad", place: "Canon City", price: "From $59", lo: 59, cur: "USD", d: "2026-12-08" }] });
 input.value = "denver trains"; input.dispatchEvent(new window.Event("input")); await wait(300);
 const heads = [...d.querySelectorAll("#rtt-ss-l .s-h")].map((h) => h.textContent);
 assert.ok(heads.some((h) => /More Train Experiences to Book/.test(h)), "the trains group is there");
 const ti = heads.findIndex((h) => /More Train Experiences/.test(h)), ci = heads.findIndex((h) => /^Christmas trains/.test(h));
 assert.ok(ci > -1 && ti === ci + 1, "right after the Christmas trains");
 const tcard = d.querySelector('.s-gt [data-t="book"]');
-assert.ok(tcard && /Royal Gorge/.test(tcard.textContent) && tcard.querySelector(".s-tg--ad") && tcard.getAttribute("rel") === "sponsored nofollow");
-// Dec 7 2026: picking a partner experience opens its booking in a sheet over the search, not a new page
-{ const ck = new window.MouseEvent("click", { bubbles: true, cancelable: true }); tcard.dispatchEvent(ck); await wait(30);
-  assert.ok(ck.defaultPrevented, "the page stays");
-  const bk = d.querySelector(".s-r .s-bk"); assert.ok(bk && !bk.hidden, "the booking sheet is open, inside the search panel");
-  assert.ok(bk.querySelector("iframe").getAttribute("src").startsWith("/__rtt/book/t1?from=site_search&g4=yes&back="), "through the counted link, tagged, with FareHarbor's GA4 linking");
-  assert.ok(calls.includes("gtag:site_search_book_sheet") && calls.includes("gtag:booking_open") && calls.includes("gtag:select_item"), "detailed booking analytics (src/bktrack.js)");
+assert.ok(tcard && /Royal Gorge/.test(tcard.textContent) && tcard.querySelector(".s-tg--ad") && tcard.getAttribute("rel") === "sponsored nofollow noopener");
+// Dec 9 2026 (Matt: "for all fareharbor links in search change to open in new tab v.s. use lightframe", "track and
+// search fareharbor paid"): a FareHarbor row opens FareHarbor in a new tab through the counted link, there is no booking
+// sheet, and the click is one GA4 event, fareharbor_paid_click
+{ assert.equal(tcard.getAttribute("target"), "_blank", "a new tab"); assert.ok(tcard.hasAttribute("data-ke-skip") && tcard.hasAttribute("data-no-rbo"), "no email gate or Boarding pass pop-up in the way");
+  assert.match(tcard.textContent, /\(opens in a new tab\)/, "and it says so to a screen reader");
+  const ga = [], g0 = window.gtag; window.gtag = (...a) => { ga.push(a); g0(...a); };
+  const opened = []; window.open = (...a) => { opened.push(a); return null; };
+  calls.length = 0;
+  const ck = new window.MouseEvent("click", { bubbles: true, cancelable: true }); tcard.dispatchEvent(ck); await wait(30);
+  assert.ok(!ck.defaultPrevented, "the browser follows the link itself, so no pop-up blocker is involved");
+  assert.equal(opened.length, 0, "a click does not open a second tab from the script");
+  assert.ok(!d.querySelector(".s-bk") && !d.querySelector(".s-r iframe"), "no booking sheet");
+  assert.ok(tcard.getAttribute("href").startsWith("/__rtt/book/fareharbor%3Aroyalgorge%3A77?from=site_search&g4=yes&back="), "through the counted link, tagged, with FareHarbor's GA4 linking: " + tcard.getAttribute("href"));
+  const paid = ga.filter((x) => x[1] === "fareharbor_paid_click");
+  assert.equal(paid.length, 1, "one fareharbor_paid_click");
+  assert.deepEqual([paid[0][2].from, paid[0][2].offer_id, paid[0][2].partner, paid[0][2].item_name, paid[0][2].search_term, paid[0][2].value, paid[0][2].currency, paid[0][2].link_url],
+    ["site_search", "fareharbor:royalgorge:77", "royalgorge", "Royal Gorge Route Railroad", "denver trains", 59, "USD", "/__rtt/book/fareharbor%3Aroyalgorge%3A77"]);
+  assert.ok(!calls.some((c) => /gtag:(site_search_book_sheet|site_search_book_new_tab|booking_open|booking_close|select_item)$/.test(c)), "the sheet's events are gone: " + calls.filter((c) => /^gtag:/.test(c)));
+  assert.ok(calls.includes("gtag:site_search_select"), "still counted as a search pick");
   assert.ok(!d.querySelector(".s-r").hidden, "search stays open underneath");
-  input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(20);
-  assert.ok(bk.hidden && !d.querySelector(".s-r").hidden, "Escape closes the booking first, back to the results");
-  assert.ok(calls.includes("gtag:booking_close"), "and says so in GA4 (booking_close)"); }
+  // a second click: the link logged for the pick is still the plain counted link, and the address is not tagged twice
+  ga.length = 0; tcard.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true })); await wait(30);
+  assert.equal(ga.find((x) => x[1] === "site_search_select")[2].link_url, "/__rtt/book/fareharbor%3Aroyalgorge%3A77");
+  assert.equal(tcard.getAttribute("href").split("from=site_search").length, 2, "from once");
+  assert.equal(ga.filter((x) => x[1] === "fareharbor_paid_click").length, 1);
+  // a middle click is counted and tagged too
+  ga.length = 0; const mc = new window.MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }); tcard.dispatchEvent(mc);
+  assert.ok(!mc.defaultPrevented && ga.filter((x) => x[1] === "fareharbor_paid_click").length === 1, "middle click");
+  // the keyboard: arrow to the row, Enter opens the new tab from the script
+  ga.length = 0;
+  for (let k = 0; k < 40 && input.getAttribute("aria-activedescendant") !== tcard.id; k++) input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }));
+  assert.equal(input.getAttribute("aria-activedescendant"), tcard.id);
+  d.querySelector(".s-r form").dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true })); await wait(30);
+  assert.equal(opened.length, 1, "Enter opens one tab");
+  assert.ok(opened[0][0].startsWith("/__rtt/book/fareharbor%3Aroyalgorge%3A77?from=site_search&g4=yes&back=") && opened[0][1] === "_blank" && /noopener/.test(opened[0][2]), "the same tagged link, in a new tab");
+  assert.equal(ga.filter((x) => x[1] === "fareharbor_paid_click").length, 1, "and one event");
+  assert.ok(!d.querySelector(".s-r").hidden, "search is still open");
+  window.gtag = g0;
+  // the served script has no booking sheet left in it
+  assert.ok(!/s-bk|bookOpen|bookClose|site_search_book_sheet"|lightframe:'sheet'/.test(SS_JS), "no sheet code"); }
 // the find row in the page: a tap opens the sheet with the place already typed
 input.value = ""; input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(50); if (!d.querySelector(".s-r").hidden) { input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(50); }
 const fr = d.createElement("div"); fr.innerHTML = '<a class="rtt-find__q" href="/christmas-events-for-kids?q=Boston" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="Boston" data-rtt-ss-how="city_top">Search Boston</a>'; d.body.appendChild(fr);

@@ -8,14 +8,19 @@
      and a Watch now button. It stays pinned to the bottom of the open menu, so it is always in view;
    - opens the visitor's own city when the planner knows it (plan.live, see docs/create-your-christmas.md);
    - lays the other items out as a clean list: left aligned, 52px rows, a divider and a chevron, Login quieter;
-   - hides the planner bar and the phone strip while the menu is open.
+   - hides the planner bar, the phone strip and the chat bubble while the menu is open (Dec 9: the chat bubble and its
+     "Have a question?" note sat on top of the Christmas Live card's title and its Watch now button).
+   - under the card, a "Get notifications" button (Dec 9 2026, Matt, asked whether he wanted one there: "yes"). It
+     shows only while the site bell is asking (html.rtb-ask, set by src/bell/bell.js; not for a visitor who has
+     notifications on, saved a reminder or said No thanks). A press closes the menu and opens the bell's card
+     (document event rtl-bell-open). Click: live_menu_notify_click.
    Pictures and counts come from Christmas Live's own list (rally-social /api/globe), kept for 10 minutes in the tab.
    Clicks: live_header_click with placement mobile_menu_card (the old pill sent mobile_menu). */
 const API = "https://rally-social.billowing-wave-c5de.workers.dev";
 
 export const MENU_HTML = `<style id="rtt-mm2-css">
 @media (max-width:799px){
-body.header--menu-open #rpl .rpl-bar,body.header--menu-open .rtl-ms,body.header--menu-open .rpl-toast{display:none!important}
+body.header--menu-open #rpl .rpl-bar,body.header--menu-open .rtl-ms,body.header--menu-open .rpl-toast,body.header--menu-open chat-widget{display:none!important}
 html.rtt-mm2 .header-menu .header-menu-nav-folder-content{min-height:100%;box-sizing:border-box;padding-bottom:0!important}
 .header-menu .header-menu-nav-wrapper{padding:4px 0 6px}
 html.rtt-mm2 .header-menu .header-menu-nav-item:not(.rtl-mm) a{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;min-height:48px!important;margin:0 20px!important;padding:0 2px!important;border-bottom:1px solid rgba(43,38,34,.09);font:700 18px/1.25 Nunito,system-ui,-apple-system,sans-serif!important;color:#2b2622!important;text-align:left!important;text-decoration:none!important}
@@ -43,10 +48,15 @@ html.rtt-mm2 .header-menu .rtl-mm a.rtl-mmc{position:relative;display:grid!impor
 .rtl-mmc__n{display:block;margin-top:5px;font:700 12.5px/1.3 Nunito,system-ui,sans-serif;color:rgba(255,255,255,.8)}
 .rtl-mmc__go{position:relative;grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;background:linear-gradient(180deg,#ffdc7a,#f2c14e);color:#0b1530;font:900 17px/1 Nunito,system-ui,sans-serif;box-shadow:0 6px 16px rgba(242,193,78,.35)}
 .rtl-mmc__go i{font-style:normal;animation:rtlgo 1.4s ease-in-out infinite}
+.rtl-mmn{display:none;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;width:100%;min-height:46px;margin:8px 0 0;padding:0 16px;border-radius:999px;border:2px solid #f2c14e;background:linear-gradient(180deg,#1d3470,#0b1530);color:#fff;font:800 16px/1 Nunito,system-ui,-apple-system,sans-serif;letter-spacing:.02em;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 16px -6px rgba(11,21,48,.5)}
+html.rtb-ask .rtl-mmn{display:flex}
+.rtl-mmn svg{flex:none;width:20px;height:20px;color:#f2c14e}
+.rtl-mmn:active{transform:scale(.98)}
+.rtl-mmn:focus-visible{outline:3px solid #172235;outline-offset:3px}
 html.rtt-mm2 body.header--menu-open .header-menu .rtl-mm a.rtl-mmc{animation:rtlmmin .5s cubic-bezier(.2,.9,.25,1.15) .15s both!important}
 @keyframes rtlmmin{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 html.rtt-mm2 .header-menu .rtl-mm a.rtl-mmc:focus-visible{outline:3px solid #172235!important;outline-offset:3px}
-@media (max-height:640px){.rtl-mmc__img{height:72px;width:60px}html.rtt-mm2 .header-menu .rtl-mm a.rtl-mmc{grid-template-columns:60px 1fr}.rtl-mmc__h{font-size:16px}.rtl-mmc__n{display:none}html.rtt-mm2 .header-menu .header-menu-nav-item:not(.rtl-mm) a{min-height:44px!important;font-size:17px!important}}
+@media (max-height:640px){.rtl-mmn{min-height:40px;margin-top:6px;font-size:15px}.rtl-mmc__img{height:72px;width:60px}html.rtt-mm2 .header-menu .rtl-mm a.rtl-mmc{grid-template-columns:60px 1fr}.rtl-mmc__h{font-size:16px}.rtl-mmc__n{display:none}html.rtt-mm2 .header-menu .header-menu-nav-item:not(.rtl-mm) a{min-height:44px!important;font-size:17px!important}}
 }
 @media (prefers-reduced-motion:reduce){.rtl-mmc:after,.rtl-mmc__live i,.rtl-mmc__go i{animation:none!important}html.rtt-mm2 body.header--menu-open .header-menu .rtl-mm a.rtl-mmc{animation:none!important}}
 </style><script data-cfasync="false" id="rtt-mm2">(function(w,d){
@@ -84,6 +94,13 @@ na.innerHTML='<span class="rtl-mmc__img" aria-hidden="true">'+img+'<span class="
 paint(null);
 a.parentNode.replaceChild(na,a);
 na.addEventListener("click",function(){try{w.gtag&&w.gtag("event","live_header_click",{placement:"mobile_menu_card",city:L?L.hub:""})}catch(e){}});
+var nb=d.createElement("button");nb.type="button";nb.className="rtl-mmn";
+nb.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>Get notifications';
+it.appendChild(nb);
+nb.addEventListener("click",function(){try{w.gtag&&w.gtag("event","live_menu_notify_click",{})}catch(e){}
+var b=d.querySelector(".header-display-mobile .header-burger-btn")||d.querySelector(".header-burger-btn");
+if(b&&d.body.classList.contains("header--menu-open"))b.click();
+setTimeout(function(){try{d.dispatchEvent(new Event("rtl-bell-open"))}catch(e){}},350)});
 var seen=0,open=function(){if(seen||!d.body.classList.contains("header--menu-open"))return;seen=1;globe(function(g){if(g)paint(g)});try{w.gtag&&w.gtag("event","live_menu_card_view",{city:L?L.hub:""})}catch(e){}};
 try{new MutationObserver(open).observe(d.body,{attributes:true,attributeFilter:["class"]})}catch(e){}
 open();
