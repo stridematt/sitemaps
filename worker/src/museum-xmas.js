@@ -166,10 +166,29 @@ export const MUSEUM_XMAS = {
     why: "'buckingham branch railroad excursions' (16) and the railroad's name." },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     rides: ["nj-cape-may-county"],
-    titles: ["Cape May Seashore Lines {year}: Santa Express Schedule", "Cape May Christmas Train {year}: Seashore Lines Santa Express", "Seashore Lines Santa Express {year}"],
-    h1: "Cape May Seashore Lines: Santa Express Schedule from Richland and Tuckahoe ({year})",
+    // Dec 9 2026 (batch 8, museum agent D, to the Colebrookdale standard). Search Console, 90 days: the page's own search,
+    // 'cape may seashore lines', shows 60 times at position 8.4 with no click (line 3%), the one query over 20 impressions
+    // and under its line. The old title led with "Santa Express Schedule", the train's own name, which the ride page
+    // owns ('seashore lines santa express' at 5.2 with 19% CTR there). So the title answers the railroad's name with
+    // Tickets, as Colebrookdale does, and names no train. Old title "Cape May Seashore Lines {year}: Santa Express
+    // Schedule", old H1 "Cape May Seashore Lines: Santa Express Schedule from Richland and Tuckahoe ({year})".
+    titles: ["Cape May Seashore Lines Tickets {year}: Christmas Trains", "Seashore Lines Railroad Tickets {year}: Christmas Trains", "Cape May Seashore Lines Tickets {year}"],
+    h1: "Cape May Seashore Lines Tickets and Schedule: Christmas and Event Trains on the Old Reading Line ({year})",
+    desc: "Cape May Seashore Lines tickets for {year}: every Christmas and event train with its dates, classes and live prices, from Richland and Tuckahoe stations.",
+    names: { "nj-cape-may-county": "the Seashore Lines Santa Express" },
     lead: "The Seashore Lines Santa Express, the Cape May County Christmas train: 85 minutes from Richland or Tuckahoe, with Santa visiting each child at their seat.",
-    why: "Dec 8 2026, Search Console 90 days: 'cape may seashore lines' (60) leads, then 'cape may christmas train' (7), 'seashore lines railroad' (6), 'cape may seashore lines railroad' (5), 'seashore line' (5), 'cape may santa train' (3), 'cape may train ride' (3), 'cape may seashore lines schedule' (2), 'seashore lines santa express' (2), 'tuckahoe nj train station'. Title keeps the railroad's name and Schedule; the H1 names both boarding stations; the post opens with a station chooser and answers 'train to cape may' in the FAQ." },
+    // facts: seashorelines.org/Passenger/stations (the Woodbine Diamond War: the West Jersey and Seashore posted a night
+    // watchman at sunset on May 16, 1894; before dawn on May 17 an Atlantic City Railroad train left Tuckahoe with the
+    // assembled diamond and 75 track laborers, forced the watchman into a boxcar and locked it; the WJ&S sent a train
+    // with 200 track workers from Belleplain and parked its locomotive on the crossing; ballast, dirt, track tools and
+    // spikes thrown until the police and sheriff broke it up; a trial the next morning let the diamond go ahead; steel
+    // bridge 1898. The Reading's "steel speedway" between Camden and Cape May City; Conrail commuter service suspended
+    // October 2, 1981, freight September 10, 1983; Cape May Seashore Lines began passenger excursion and freight service
+    // May 1, 1996. Tuckahoe's 1897 station; Richland's first passenger stop in 70 years on October 8, 2005).
+    // FareHarbor items 171112, 171108, 564844, 564841 (the 85-minute trip, about 35 minutes each way). Read December 9, 2026.
+    histLine: "The 1894 Woodbine Diamond War, and the steel speedway to the shore brought back in 1996",
+    hook: "Before dawn on May 17, 1894, a Reading train left Tuckahoe with a ready-built rail crossing and 75 track men, locked the rival West Jersey line's night watchman in a boxcar at Woodbine and started laying it across his company's track. The West Jersey answered with 200 men from Belleplain and a locomotive parked on the spot, the two gangs threw ballast, spikes and tools until the sheriff broke it up, and a court let the crossing go ahead. That line became the Reading's steel speedway to the shore. Its last passenger train ran in 1981 and its last freight in 1983, and since May 1, 1996 the Seashore Lines has run both again, boarding families today at Tuckahoe's 1897 station and at Richland Village.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'cape may seashore lines' (60 impressions, position 8.4, 0% against a 3% line): under its line, the only query over 20. Smaller: 'cape may christmas train' (7, 9.7), 'seashore lines railroad' (6, 6.0), 'cape may seashore lines railroad' (5, 14.4), 'seashore line' (5, 18.2), 'cape may santa train' (3, 21.0), 'cape may train ride' (3, 20.3), 'cape may seashore lines schedule' (2, 7.0), 'seashore lines santa express' (2, 15.5). Ride page /christmas-train-rides/new-jersey/seashore-lines-santa-express-richland-and-tuckahoe: 'tuckahoe christmas train' (28, 4.0, 7.1%), 'seashore lines santa express' (26, 5.2, 19.2%), 'tuckahoe train christmas' (20, 3.9, 5.0%), 'cape may santa train' (19, 6.8, 0%), 'richland christmas train' (18, 5.1, 0%). Last 28 days: museum 4 clicks from 216 impressions (position 12.6); ride page 35 from 1,053 (5.9). Old title 'Cape May Seashore Lines {year}: Santa Express Schedule'. Recheck 'cape may seashore lines' 28 days after this ships." },
   "/museums/colebrookdale-railroad-boyertown-pennsylvania": {
     rides: ["pa-colebrookdale", "pa-colebrookdale-night"],
     // Dec 8 2026 (Matt: "optimize h1, seo title, and description ... as much christmas train bookings as possible ...

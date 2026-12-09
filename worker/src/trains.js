@@ -2683,11 +2683,14 @@ var MUSEUM_HERO = {
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     variant: "band",
     credit: { name: "Cape May Seashore Lines", url: "https://www.seashorelines.org/" },
+    // Dec 9 2026 (batch 8): the Santa Express's own FareHarbor photo leads (Santa beside Budd car M-407), cropped by
+    // Filestack to 21:9 from 180px down so his hat and the car's windows stay in the band; the night coach moves to the
+    // gallery
     photos: [
-      { key: "cmsl-1", w: 2048, h: 1370, src: "https://cdn.filestackcontent.com/CCKaY6JSQjeZ6RNVG1e0", alt: "A silver Cape May Seashore Lines coach with warm lit windows at night", cap: "A coach lit up at night" },
+      { key: "cmsl-santa", w: 2560, h: 1097, src: "https://cdn.filestackcontent.com/crop=dim:[0,180,2560,1097]/fpmLt1nZSjGpEMKK3rmv", alt: "Santa waving beside the Seashore Lines' silver Budd car M-407 on a sunny day", cap: "Santa beside Budd car M-407" },
     ],
     more: [
-      { key: "cmsl-2", w: 2560, h: 1707, src: "https://cdn.filestackcontent.com/fpmLt1nZSjGpEMKK3rmv", alt: "Santa waving beside a silver Cape May Seashore Lines passenger car on a sunny day", cap: "Santa waving beside a silver Cape May Seashore Lines passenger car on a sunny day" },
+      { key: "cmsl-1", w: 2048, h: 1370, src: "https://cdn.filestackcontent.com/CCKaY6JSQjeZ6RNVG1e0", alt: "A silver Cape May Seashore Lines coach with warm lit windows at night", cap: "A coach lit up at night" },
       { key: "cmsl-3", w: 1344, h: 1080, src: "https://cdn.filestackcontent.com/SUDKqyQkKDn6SIhDiuQC", alt: "Santa sitting with a family inside a coach decorated with garland and lights", cap: "Santa sitting with a family inside a coach decorated with garland and lights" },
       { key: "cmsl-4", w: 2560, h: 1920, src: "https://cdn.filestackcontent.com/eqej4NupRl61RRuoRqvP", alt: "Inside a Cape May Seashore Lines lounge car with red and teal armchairs", cap: "Inside a Cape May Seashore Lines lounge car with red and teal armchairs" },
     ],
