@@ -49,3 +49,18 @@ TRAIN_ROWS = {'perris': ('/christmas-train-rides/california/polar-express-train-
               'campo': ('/christmas-train-rides/california/north-pole-limited-campo', 'North Pole Limited', 'Campo', 'In the backcountry east of San Diego.'),
               'travel': ('/christmas-train-rides/california/north-pole-railway-at-travel-town-los-angeles', 'North Pole Railway at Travel Town', 'Los Angeles', 'In Griffith Park.'),
               'lights': ('/christmas-train-rides/california/holiday-lights-train-ride-los-angeles', 'Holiday Lights Train', 'Los Angeles', 'An evening ride.')}
+
+# Dec 9 2026: the week-after-Christmas and calm lists, from the cards themselves (dates and wording on each card)
+def _runs_after(e, day):
+    return any((x[3] or x[0]) >= day for x in e['d'])
+def auto_break(E, extra=None):
+    late = [e for e in E if _runs_after(e, '2026-12-26')]
+    rows = [(e['slug'], 'still on after Christmas; the dates are on its card.') for e in late[:5]]
+    return [('December 26 to 30', rows)] if rows else []
+def auto_calm(E):
+    sens = [e for e in E if re.search(r'sensory|autism', e['n'] + ' ' + ' '.join(e['body']), re.I)]
+    lib = [e for e in E if re.search(r'librar|storytime|story time', e['n'], re.I) and e not in sens]
+    out = []
+    if sens: out.append(('Sensory friendly', [(e['slug'], 'the host plans it for kids who need a calmer visit.') for e in sens[:3]]))
+    if lib: out.append(('Small and short', [(e['slug'], 'a library or storytime hour, short and small.') for e in lib[:3]]))
+    return out

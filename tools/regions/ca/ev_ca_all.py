@@ -27,5 +27,14 @@ for _cp, _xs in json.load(open(os.path.join(H, 'events_import.json'))).items():
                       body=_x['body'], tip=_x['tip'], host=tuple(_x['host']), signup=_x['signup'], checked=_x['checked'], imported=True,
                       new=False, src=_x['host'][1], lat=None, lng=None))
 
+# Dec 9 2026: tidy what the event pages say in several ways into one wording, and drop event pages that repeat one card
+import re as _re
+_NOPRICE = _re.compile(r'^(not stated( on the (page|city listing))?|price not listed|no price listed on the organi[sz]er.?s? (page|site)|see the host page for prices|ticketed|check with .*|tickets required|general admission)\.?$', _re.I)
+_DUPE = {'poways-christmas-in-the-park-ca': 'christmas-in-the-park-poway-ca', 'wild-lights-at-the-teaching-zoo-moorpark-ca': 'wild-lights-moorpark-ca'}
+A = [e for e in A if e['slug'] not in _DUPE]
+for _e in A:
+    if _NOPRICE.match(_e['cost'].strip()): _e['cost'] = 'No price listed by the host'
+    if _e['town'].isupper(): _e['town'] = _e['town'].title(); _e['loc'] = _e['town']; _e['n'] = _e['n'].replace(_e['town'].upper(), _e['town'])
+
 def pick(g):
     return [e for e in A if e['g'] == g]
