@@ -76,10 +76,25 @@ export const MUSEUM_XMAS = {
     why: "'black river and western railroad' and 'flemington train ride' lead." },
   "/museums/blue-ridge-scenic-railway-georgia": {
     rides: ["ga-blueridge"],
-    titles: ["Blue Ridge Scenic Railway Tickets {year}: Holiday Express", "Blue Ridge Scenic Railway {year}: Holiday Express"],
-    h1: "Blue Ridge Scenic Railway: Holiday Express ({year})",
-    lead: "The Holiday Express: a one-hour Christmas train from the Blue Ridge depot with Santa, carols and The Night Before Christmas.",
-    why: "'blue ridge scenic railway tickets' (71) leads, with ticket and price variants." },
+    // Dec 9 2026 (Matt: the next page to the Colebrookdale standard, "use Supermetrics to optimize pages so we maximize
+    // CTRs"). Search Console, 90 days: the page's searches are the railway's name with tickets and prices; the biggest,
+    // 'blue ridge scenic railway tickets' (80 at 13.2), has no click, while the one with "price" in it ('... tickets 2026
+    // price', 25 at 8.0, 4%) is the only one on its CTR line. The old title ended on the Christmas train's own name,
+    // which the ride page owns ('blue ridge christmas train' 11 at 8.3 there). Title, H1 and description lead with the
+    // railway's name, Tickets, Prices and Schedule; the opener links the Holiday Express to its ride page by name.
+    titles: ["Blue Ridge Scenic Railway Tickets {year}: Prices and Schedule", "Blue Ridge Train Tickets {year}: Scenic Railway Schedule"],
+    h1: "Blue Ridge Scenic Railway Tickets, Prices and Schedule: Christmas, Toccoa River and Rail Bike Rides ({year})",
+    desc: "Blue Ridge Scenic Railway tickets and prices for {year}: every Christmas train, Toccoa River ride and rail bike from Blue Ridge, GA, with dates and live prices.",
+    lead: "The Blue Ridge Scenic Railway's Christmas train: the one-hour Holiday Express from the Blue Ridge depot, with Santa, carols and The Night Before Christmas.",
+    // facts: New Georgia Encyclopedia, "Fannin County" (the Marietta and North Georgia Railroad arrived in summer 1886;
+    // Blue Ridge incorporated October 24, 1887 at the terminus of the line; judges and lawyers found it hard to get from
+    // the Blue Ridge station to the Morganton courthouse, so a referendum moved the seat, with a two-thirds majority, and
+    // the legislature approved it December 13, 1895). brscenic.com/about (the Hook, the horseshoe curve east toward
+    // Copperhill, and the conductor's cigar; the line bought twice and run as the L&N by 1905; the 1905 depot; the last
+    // passenger train in 1951; L&N freight to 1987; restoration from 1990; excursions from 1998). Read December 9, 2026.
+    histLine: "The railroad that built the town, moved the county seat and bent into the Hook",
+    hook: "Blue Ridge exists because of this railroad. The Marietta and North Georgia reached the mountains in the summer of 1886, the town was incorporated at the end of its track the next year, and because judges and lawyers found it so hard to get from the train station to the old courthouse in Morganton, Fannin County voted to move its county seat here, approved in 1895. East of town the line bent into a horseshoe curve so sharp that crews called it the Hook, and swore a conductor whose cigar went out could lean from the caboose and get a light from the engineer. Passenger trains ended in 1951 and freight in 1987, people in Blue Ridge began bringing the line back in 1990, and today your family boards at the 1905 depot on Depot Street.",
+    why: "Dec 9 2026, Search Console 90 days, this page (CTR line from the playbook table): 'blue ridge scenic railway tickets' (80 impressions, position 13.2, 0% against a 1.5% line), 'blue ridge scenic railway tickets price' (25, 10.4, 0% against 1.5 to 3%): under their lines. On the line: 'blue ridge scenic railway tickets 2026 price' (25, 8.0, 4% against 3%). Past position 15 (no line): 'blue ridge scenic railway' (24, 31.8, 0%), 'blue ridge train' (20, 26.5, 0%), 'blue ridge train tickets' (20, 25.8, 0%). Smaller: 'blue ridge scenic railway tickets 2026' (17, 14.8), 'toccoa river train ride' (16, 21.6), 'blue ridge railway tickets' (14, 20.1), 'blue ridge ga train ride' (12, 31.7), 'is the blue ridge train running today' (6, 5.5). Ride page /christmas-train-rides/georgia/holiday-express-blue-ridge: 'blue ridge christmas train' (11, 8.3). Last 28 days: museum 7 clicks from 702 impressions (position 14.3); ride page 7 from 449 (13.4). Old title 'Blue Ridge Scenic Railway Tickets {year}: Holiday Express'. Recheck 'blue ridge scenic railway tickets' and the price searches 28 days after this ships." },
   "/museums/buckingham-branch-railroad-dillwyn-virginia": {
     rides: ["va-staunton"],
     titles: ["Buckingham Branch Railroad {year}: Santa Express", "Virginia Scenic Railway Santa Express {year}"],

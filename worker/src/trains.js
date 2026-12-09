@@ -2691,6 +2691,27 @@ var MUSEUM_HERO = {
         alt: "Steam locomotive 148 trailing white smoke as it pulls yellow passenger cars across a flat green cane field", cap: "Steam across the cane fields" },
     ],
   },
+  "/museums/blue-ridge-scenic-railway-georgia": {
+    variant: "band",
+    credit: { name: "Blue Ridge Scenic Railway", url: "https://brscenic.com/" },
+    // Dec 9 2026 (Matt: a Christmas train photo first): locomotive 7529 wearing a Christmas wreath, its coaches strung
+    // with lights behind it, the railway's own winter photo (brscenic.com, "Winter-FRONT"). The photo is tall (2000 by
+    // 2500), so the 21:9 band at 50% 58% shows the wreath, the lit pilot and the lit coaches, not the number boards
+    // (checked Dec 9). The lit 4631 at the depot (1140 wide) was the first pick but the test wants 1200 or more for the
+    // header; it is first in "more". The page had no photo header before.
+    photos: [
+      { key: "brs-winter-7529", w: 2000, h: 2500, src: "https://brscenic.com/wp-content/uploads/2026/05/Winter-FRONT-scaled.jpg",
+        alt: "Blue Ridge Scenic Railway locomotive 7529 with a Christmas wreath and strings of lights, its coaches lit up behind it beside the track at dusk", cap: "A winter train dressed for Christmas" },
+    ],
+    more: [
+      { key: "brs-holiday-4631", w: 1140, h: 760, src: "https://cdn.filestackcontent.com/shyNxxvAQzGHnhjLWnOM",
+        alt: "A blue diesel locomotive numbered 4631 outlined in Christmas lights at night beside the lit Blue Ridge depot and a decorated tree", cap: "The Holiday Express lit up at the Blue Ridge depot" },
+      { key: "brs-santa-8705", w: 650, h: 434, src: "https://cdn.filestackcontent.com/ZciepkIBS0ua6dG1steg",
+        alt: "Santa Claus waving from the front platform of a red diesel locomotive numbered 8705 dressed with a wreath, with families on the depot platform", cap: "Santa up front on the Holiday Express" },
+      { key: "brs-caboose-santa", w: 940, h: 788, src: "https://cdn.filestackcontent.com/yMT2X0LEThqDKwuEONUA",
+        alt: "Santa and Mrs. Claus with two children in matching red plaid pajamas and a conductor inside a decorated caboose", cap: "Santa and Mrs. Claus in a private caboose" },
+    ],
+  },
   "/museums/virginia-and-truckee-railroad-virginia-city-nevada": {
     variant: "band",
     credit: { name: "Virginia & Truckee Railroad", url: "https://www.virginiatruckee.com/" },

@@ -2366,9 +2366,10 @@
  "ga-blueridge": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
-  "checked": "2026-12-08",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: on December 8, 2026 Closed Coach had seats on 8 departures and Open Air on 20; the caboose was sold out",
+  "checked": "2026-12-09",
+  "note": "Read from the ride's FareHarbor calendars (Closed Coach 668055, Open Air 668058, caboose 776540) on December 9, 2026. Ticket prices read from the Closed Coach and Open Air booking pages on December 9, 2026 (the same fares in both).",
+  "season": "November 27 to 29, December 5 and 6, 12 and 13, and 19 to 24, 2026; up to three departures a day at 10:00 am, noon and 2:00 pm, plus 4:00 pm on November 28 and December 5 and 19",
+  "tickets": "On sale: on December 9, 2026 Closed Coach had seats on 7 departures and Open Air on 20; the private caboose was sold out",
   "tiers": [
    [
     "Adult, Closed Coach (13+)",
