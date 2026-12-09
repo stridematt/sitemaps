@@ -1624,7 +1624,10 @@ function trMuseumXmas(html, path, T) {
   const dates = live.length === 1 ? `It runs ${when(main)}.` : `${live.map((t) => `${nm(t)}${town(t) && live.some((x) => town(x) !== town(t)) ? ` from ${town(t)}` : ""}: ${when(t)}`).join("; ")}.`;
   const nBk = live.filter((t) => trBk(t)).length;
   const book = nBk ? ` Book ${nBk === 1 && live.length > 1 ? nm(main) : live.length > 1 ? "seats" : "your seats"} instantly through Rally Takes the Train.` : live.every((t) => trCmpState(t, trLocal(t.tz).day)[2] === "sold") ? ` Every ${Y} train is sold out; get an email when ${Number(Y) + 1} tickets go on sale.` : "";
-  const opener = `${M.lead} ${dates}${book}`;
+  // a page with a hook (its history) opens with it; the trains and booking follow in one line
+  const runs = (t) => { const w = when(t), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? `${m[1]} (next train ${m[2]})` : w}`; };
+  const rl = live.map(runs), rj = rl.length <= 2 ? rl.join(" and ") : `${rl.slice(0, -1).join(", ")}, and ${rl[rl.length - 1]}`;
+  const opener = M.hook ? `${M.hook} This Christmas, ${rj}.${book}` : `${M.lead} ${dates}${book}`;
   let out = html;
   // the opener replaces the lede; the old lede stays as the next paragraph
   let placed = false;

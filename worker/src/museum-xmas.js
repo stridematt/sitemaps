@@ -72,6 +72,10 @@ export const MUSEUM_XMAS = {
     titles: ["Colebrookdale Railroad Tickets {year}: Boyertown Christmas", "Colebrookdale Railroad {year}: Boyertown Train Rides"],
     h1: "Colebrookdale Railroad Tickets: Boyertown Christmas and Dinner Trains ({year})",
     lead: "Colebrookdale Railroad tickets from Boyertown: Santa's Polar Bear Express, a pajama story train and dinner trains in Edwardian cars.",
+    // Dec 8 2026 (Matt: "an engaging hook ... focused on the history not just booking"): the opener on the page. The lead
+    // above stays the meta description (it answers 'colebrookdale railroad tickets'). Facts: colebrookdalerailroad.com
+    // history page (Rutter, 1720, Pennsylvania's first blast furnace, Ironstone Creek), and the page's own researched story
+    hook: "Pennsylvania's iron industry was born in this valley. In 1720 Thomas Rutter fired the Colebrook Dale Furnace near Boyertown, the first blast furnace in Pennsylvania, and the railroad still follows Ironstone Creek past the old forge sites. Civil War veterans dug its rock cuts by hand, Thomas Edison rode the line every week for six years hunting a rare iron ore, and today your family rides the same Secret Valley in restored Edwardian cars.",
     why: "Dec 8 2026, last 90 days: 'colebrookdale railroad tickets' (916 impressions, position 7.5) leads by far; then 'boyertown christmas train' (59), 'colebrookdale railroad' (53), 'boyertown train ride' (52), 'boyertown train' (50), 'colebrookdale railroad tickets for seniors' (43, position 4), 'boyertown santa train' (37) and 'colebrookdale railroad ticket prices' (36). Dinner and car names ('dining car', 'woodland car', 'beaver car', 'boyertown train dinner tickets') follow, so the H1 names the dinner trains too." },
   "/museums/conway-scenic-railroad-north-conway-new-hampshire": {
     rides: ["nh-conway-day", "nh-conway-evening"],
