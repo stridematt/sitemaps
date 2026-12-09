@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
+PUBLISH_AT = "2026-12-09T11:18:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
 # Grand Canyon Railway guide to the Colebrookdale standard (batch 8, museum agent H, Dec 9 2026). Every edit is a find and
 # replace on the stored post body (grand-canyon-railway-williams-arizona.prev.html, the public ?format=json item.body
 # stored part) that must match exactly as many times as given; the post's JSON-LD is edited as data and written back with
