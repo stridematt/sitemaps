@@ -155,3 +155,11 @@ ride pages, not guide anchors), **questions** (built from the data, one FAQPage 
   `xm-loc`, `xm-days`, `data-metro`), and the menu calls a hook added to the search script (`window.rttTrainState`).
   Styles, scene and snow script come from the kids' page: rebuild with
   `python3 tools/trains/build_night.py <saved christmas-events-for-kids.html>` if that page's look changes.
+
+## The hub's ad (Dec 9 2026)
+
+Matt: "put an ad between book christmas train instantly and the main box". `/christmas-train-rides` has one in-feed ad
+(AdSense unit 8923300643) between the search ticket and the list of trains. `trHubNight` in `worker/src/trains.js`
+places it with `adSpot()` from `worker/src/adspot.js`, which also explains how the spot behaves: its room (120px) and
+label are in the page, the ad is asked for after the page has loaded and once the spot is within 600px of the screen,
+and pass holders and the kids view never get it. GA4: `trains_top_ad`. Test: `worker/test/adspot.test.mjs`.
