@@ -1,6 +1,6 @@
 from ev_br import E
 R = dict(key='roanoke-blue-ridge', lat=37.271, lng=-79.9414, path='/virginia-events/roanoke-blue-ridge/best-christmas-activities', name='Roanoke and the Blue Ridge',
-         short='Roanoke and Blue Ridge', **{'in': 'in Roanoke and the Blue Ridge'},
+         short='Roanoke and Blue Ridge', say='Roanoke', **{'in': 'in Roanoke and the Blue Ridge'},
          h1='Christmas Events in Roanoke and the Blue Ridge for Kids (2026)',
          seo_title='Roanoke and Blue Ridge Christmas Events for Kids 2026',
          seo_desc='Christmas events for kids in Roanoke, Salem, Lynchburg, Bedford and the New River Valley: parades, light shows, Santa and free library events, each checked.',
@@ -18,7 +18,7 @@ LEDE = ('Roanoke still keeps its Christmas downtown on Friday nights: Dickens of
 WHO = [('With our kids', 'the <a href="/christmas-events/dickens-of-a-christmas-roanoke-christmas-parade-va">Christmas parade</a> on a Dickens Friday and a cup of library cocoa on the curb before it.'),
        ('With the grandparents and cousins', 'the <a href="/christmas-events/salem-holiday-market-va">Salem Holiday Market</a> in the morning and the <a href="/christmas-events/land-of-lights-rocky-mount-va">Land of Lights</a> from the car after dark.'),
        ('Just the two of us', 'the last <a href="/christmas-events/dickens-of-a-christmas-night-3-roanoke-va">Dickens Friday</a> in the Market and s&rsquo;mores on the Hotel Roanoke courtyard.')]
-HOW_H = 'How we&rsquo;d plan a Roanoke and Blue Ridge Christmas with this guide'
+HOW_H = 'How we&rsquo;d plan a Christmas around Roanoke with this guide'
 HOW = ['<strong><a href="#find">Sort with the filters</a></strong>. The towns are an hour apart at the ends, so pick your town first; Indoors brings up the library parties for a cold or icy day, and Free shows most of the page.',
        '<strong>Open an event</strong> for times, prices, ages and a map. A short note for parents from us sits inside each one, with a calendar button below it.',
        '<strong>Register for the library Santas early.</strong> Many have 10 to 20 spots. Illuminights tickets are sold online only, with no walk-ups.']
