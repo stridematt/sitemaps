@@ -135,6 +135,9 @@ rep('"datePublished": "2026-10-19T08:00:00-07:00", "dateModified": "2026-12-08"'
 rep('.amx-tbl--times td.amx-tm s{color:#8a7f75;text-decoration-thickness:2px}', '.amx-tbl--times td.amx-tm s{color:#5f554f;text-decoration-thickness:2px}')
 rep('<nav class="rtt-mp-crumb"', '<style>.rtt-post.rtt-post .rtt-mp-crumb li[aria-current="page"]{color:#5f554f!important}.rtt-post.rtt-post.amx-page button.amx-link{min-height:24px}</style><nav class="rtt-mp-crumb"')
 
+# Lead review: no claim the sources do not support (the old line said older kids fight over the caboose seats).
+rep('It is the seat older kids fight over, and there are few of them.</p>',
+    'There are only a few caboose seats in each session, and several caboose runs had sold out by December 9.</p>')
 # Lead review: every FareHarbor item URL carries Rally's commission tags (Sources link and structured data offers).
 FH_TAGS = '?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd&full-items=yes&flow=no'
 rep('<a href="https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/" target="_blank" rel="noopener">',
