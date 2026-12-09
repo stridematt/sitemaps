@@ -1,0 +1,40 @@
+# Massachusetts: guides, towns and status
+
+Built under [state-autopilot.md](state-autopilot.md): the split below was decided from data (D1 town pages and their
+upcoming events, Search Console queries for the last 28 days), not sent for approval. One PR, one SQL file.
+
+## The split (Dec 9 2026)
+
+88 live town pages, 186 events from December 10 on. Boston's town page already moved to the Boston city guide.
+
+| Guide | Address | Town pages it takes in | Upcoming events | Why |
+|---|---|---|---|---|
+| Boston (city guide, existing) | `/massachusetts-events/boston/best-christmas-activities` | Cambridge, Somerville, Brookline, Chelsea, Everett, Revere, Milton, Watertown, Belmont, Arlington, Medford, Malden, Newton | 20 | inner suburbs within 20 minutes of downtown; the guide gets cards for their best upcoming events |
+| Salem and the North Shore | `/massachusetts-events/north-shore/best-christmas-activities` | Salem, Beverly, Peabody, Lynn, Swampscott, Marblehead, Danvers, Gloucester, Rockport, Ipswich, Newburyport, Saugus, Lynnfield | 23 | Salem trolley, Crane Estate, Beverly and Newburyport searches |
+| Lowell and the Merrimack Valley | `/massachusetts-events/merrimack-valley/best-christmas-activities` | Lowell, Lawrence, Methuen, Haverhill, Andover, North Andover, Dracut, Billerica, Chelmsford, Tewksbury, Westford, Wilmington, Woburn, Burlington, Stoneham, Winchester, Reading, Melrose | 27 | Methuen lights, Tyngsboro Festival of Trees, Haverhill and Lowell searches; the northern suburbs (Woburn, Stoneham, Reading) join it |
+| Framingham and MetroWest | `/massachusetts-events/metrowest/best-christmas-activities` | Natick, Framingham, Wellesley, Weston, Sudbury, Concord, Acton, Lexington, Hopkinton, Milford, Needham, Waltham | 32 | Wellesley, Natick, Framingham, Concord and Waltham searches |
+| Quincy and the South Shore | `/massachusetts-events/south-shore/best-christmas-activities` | Quincy, Weymouth, Hingham, Braintree, Hull, Scituate, Marshfield, Duxbury, Plymouth | 22 | Quincy, Marshfield lights, Duxbury Holly Days, Plymouth searches; Edaville in Carver |
+| Southeastern Massachusetts | `/massachusetts-events/southeastern-massachusetts/best-christmas-activities` | New Bedford, Taunton, Attleboro, Seekonk, Rehoboth, Mansfield, Foxborough, Easton, Brockton, Stoughton, Norwood, Westwood, Walpole, Dedham, Franklin | 36 | La Salette in Attleboro, Foxborough, Easton, Taunton, New Bedford; the I-95 towns south of Boston (Norwood, Westwood, Walpole) join it |
+| Worcester and Central Massachusetts | `/massachusetts-events/worcester/best-christmas-activities` | Worcester, Auburn, Millbury, Gardner | 16 | Worcester with Auburn, Millbury and Gardner |
+| Massachusetts (state guide) | `/massachusetts-events/best-christmas-activities` | Springfield, Pittsfield, Amherst, Barnstable | 10 | Springfield (Bright Nights), Pittsfield, Amherst, Barnstable, plus the biggest events from every guide |
+
+`/christmas-events/massachusetts` goes to the state guide. Regions need at least 15 upcoming events; Springfield (10 with
+Pittsfield, Amherst and Barnstable) is under that, so it goes to the state guide. Boston's guide is 0.87 MB with 40 cards,
+so it only takes the inner suburbs (about 20 cards keeps it under 1.5 MB); the northern and I-95 suburbs go to regions.
+
+## What people search (Search Console, 28 days to Dec 9)
+
+Parades and tree lightings lead (Haverhill Santa Parade, Quincy parade, Beverly parade, Salem and Boston tree lightings), and
+nearly all of them are past. What is still ahead and searched: Edaville's Winter Wonderland (Carver), Tyngsboro Festival of
+Trees, Merrimack Valley Celebration of Lights at Mann Orchards (Methuen), Winterlights at the Bradley Estate (Canton, on
+the Boston guide), La Salette (Attleboro), South Shore Celebration of Lights (Marshfield), Snowport (Boston), ZooLights at
+Stone Zoo (Stoneham), Crane Estate (Ipswich), Bright Nights at Forest Park (Springfield).
+
+## Status
+
+| Step | Status |
+|---|---|
+| Split | done Dec 9 |
+| Research and host checks | in progress |
+| Build, SEO table, gate | to do |
+| PR, SQL, publish, live check | to do |
