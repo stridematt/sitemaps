@@ -222,10 +222,28 @@ export const MUSEUM_XMAS = {
     why: "'minnesota transportation museum' (142) and 'jackson street roundhouse' (52) lead." },
   "/museums/my-old-kentucky-dinner-train-bardstown": {
     rides: ["ky-bardstown"],
-    titles: ["Bardstown Dinner Train {year}: North Pole Express", "My Old Kentucky Dinner Train {year}: North Pole Express"],
-    h1: "My Old Kentucky Dinner Train: North Pole Express ({year})",
+    // Dec 9 2026 (museum agent 1, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page
+    // owns the railroad's name with prices and the town's dinner train schedule ('bardstown dinner train schedule and
+    // prices' 152 impressions at position 8.2, 1.3% CTR; 'my old kentucky dinner train prices' 138 at 5.7, 0%), both
+    // under their CTR line, while the Christmas searches belong to the North Pole Express ride page ('bardstown
+    // christmas train' at 5.2 there, 'polar express bardstown' at 7.1). The old title ("Bardstown Dinner Train
+    // {year}: North Pole Express") named a train that is sold out for 2026 and whose ride page owns its name, so the
+    // new title and description lead with the searchers' own words: prices and schedule.
+    titles: ["My Old Kentucky Dinner Train Prices and Schedule {year}", "Bardstown Dinner Train Schedule and Prices {year}"],
+    h1: "My Old Kentucky Dinner Train Prices and Schedule: Bardstown Lunch, Dinner, Mystery and Christmas Trains ({year})",
+    desc: "Bardstown dinner train schedule and prices for {year}: every lunch, dinner, murder mystery, bourbon and Christmas train, with dates, live seats and history.",
     lead: "The North Pole Express on My Old Kentucky Dinner Train in Bardstown: a three-course meal at your table, with Santa visiting every car.",
-    why: "'bardstown dinner train' (65) and 'my old kentucky dinner train prices' (61) lead; 'bardstown christmas train ride' and 'bardstown christmas train' are the Christmas queries." },
+    // facts: Kentucky Heritage Council, Kentucky Historic Resources Inventory form NE-B-126 for the Old L & N Station
+    // (December 1983, in National Register file 87002613: "Only known dry-stone railroad station in Kentucky"; freight
+    // room raised three feet for loading, original scales still there); Kentucky Transportation Cabinet, State Rail Plan
+    // chapter 2 (line built by the Bardstown and Louisville Railroad in 1860, bought by the L&N in 1864, R. J. Corman
+    // bought the 20-mile branch from CSXT in 1987 and started the dinner train in 1988, depot built 1860, Bernheim Forest
+    // and Jim Beam); Bullitt County History Museum, "Louisville & Nashville Railroad", after Kincaid Herr's L&N history
+    // (Bardstown's bond issue for the L&N main line narrowly defeated, the Elizabethtown route chosen, Bardstown later
+    // voted bonds for its own line to Bardstown Junction, completed March 1860); kydinnertrain.com ride pages (route)
+    histLine: "The town that voted down the L&N main line, then built its own branch and Kentucky's only dry-stone depot",
+    hook: "When the Louisville & Nashville chose its route south in the 1850s, Bardstown's voters narrowly turned down the bonds to pay for it, and the main line went through Elizabethtown instead. The town soon changed its mind and built its own branch to the L&N, finished in March 1860, with a depot of dry-laid stone that the Kentucky Heritage Council lists as the only known dry-stone railroad station in the state. Freight kept the branch alive through the L&N and CSX years until R. J. Corman bought it in 1987 and, the next year, started serving meals on it. Today your family boards at that same stone depot for a meal cooked aboard 1940s dining cars, rolling past Jim Beam and over the Jackson Hollow Trestle in Bernheim Forest.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 8 clicks, 1,248 impressions, position 14.7, 0.64% CTR). Museum page queries with 20+ impressions: 'bardstown dinner train schedule and prices' (152, position 8.2, 1.3% vs 3%, under), 'my old kentucky dinner train prices' (138, 5.7, 0% vs 7%, under), 'old kentucky dinner train' (130, 33.0), 'bardstown dinner train' (129, 34.5), 'train ride louisville' (90, 42.9), 'train ride kentucky' (43, 41.7), 'bardstown train ride schedule and prices' (28, 7.8, 0% vs 3%, under), 'train tours kentucky' (27, 57.9), 'ky dinner train promo code' (22, 9.3, 0% vs 3%, under; the FAQ answers it), 'bardstown christmas train' (21, 10.0, 0%; the ride page ranks 5.2 for it). Under 20: 'kydinnertrain' (19, 7.8), 'my old kentucky dinner train' (15, 17.6), 'bardstown ky christmas train' (15, 10.2). The North Pole Express page (28 days: 13 clicks, 773 impressions) owns 'polar express bardstown' (41, 7.1) and 'bardstown polar express' (33, 8.6). Recheck the two prices and schedule searches 28 days after this ships." },
   "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
     rides: ["pa-newfreedom"],
     titles: ["New Freedom Train Ride {year}: Northern Central Railway", "Northern Central Railway of York {year}: New Freedom Trains", "New Freedom Train Ride {year}: Santa Express"],
