@@ -49,13 +49,14 @@ const page = `<html lang="en"><head><title>x</title></head><body><header id="hea
 // the card's live numbers and newest videos (/rtt/bell-live.json), from the globe list the Worker keeps
 const GLOBE = { totals: { posts: 3848, countries: 54 }, cities: [
   { hub: "richmond-ca", city: "Richmond", cc: "CA", lat: 49.17, lng: -123.14, n: 7 }, { hub: "gallatin-tn", city: "Gallatin", cc: "US", lat: 36.39, lng: -86.45, n: 2 },
-  { hub: "sacramento-ca", city: "Sacramento", cc: "US", lat: 38.58, lng: -121.49, n: 4 }, { hub: "nixa-mo", city: "Nixa", cc: "US", lat: 37.04, lng: -93.29, n: 1 }],
+  { hub: "sacramento-ca", city: "Sacramento", cc: "US", lat: 38.58, lng: -121.49, n: 4 }, { hub: "nixa-mo", city: "Nixa", cc: "US", lat: 37.04, lng: -93.29, n: 1 },
+  { hub: "no-map-tx", city: "No Map", cc: "US", n: 2 }, { hub: "empty-ca", city: "Empty", cc: "US", lat: 1, lng: 1, n: 0 }],
   latest: [{ id: "18141416065647805", hub: "richmond-ca", city: "Richmond" }, { id: "18141416065647806", hub: "richmond-ca", city: "Richmond" }, { id: "x<script>", hub: "nixa-mo", city: "Nixa" },
     { id: "17999000808104636", hub: "gallatin-tn" }, { id: "17918694168589704", hub: "sacramento-ca", city: "Sacramento" }, { id: "18112428118956349", hub: "nixa-mo", city: "Nixa" }] };
 {
   const L = bellLive(globeIndex(GLOBE));
-  assert.deepEqual(L, { ok: 1, v: 3848, c: 4, n: 54, latest: [{ id: "18141416065647805", hub: "richmond-ca", city: "Richmond" }, { id: "17999000808104636", hub: "gallatin-tn", city: "Gallatin" }, { id: "17918694168589704", hub: "sacramento-ca", city: "Sacramento" }] },
-    "three newest videos, one per city, numeric ids only, the city's name from the list when the video has none");
+  assert.deepEqual(L, { ok: 1, v: 3848, c: 5, n: 54, latest: [{ id: "18141416065647805", hub: "richmond-ca", city: "Richmond" }, { id: "17999000808104636", hub: "gallatin-tn", city: "Gallatin" }, { id: "17918694168589704", hub: "sacramento-ca", city: "Sacramento" }] },
+    "three newest videos, one per city, numeric ids only, the city's name from the list when the video has none; every city with videos is counted");
   assert.deepEqual(bellLive(null), { ok: 0 });
   assert.equal(BELL_LIVE_PATH, "/rtt/bell-live.json");
   assert.ok(BELL_JS.includes(BELL_LIVE_PATH) && BELL_JS.includes("/rtt/live-thumb/"));
@@ -222,7 +223,7 @@ const push = (perm, answer) => (w) => {
   await wait(30);
   assert.deepEqual([...t.d.querySelectorAll(".rtn-v a")].map((a) => a.getAttribute("href").split("&")[0] + " " + a.querySelector("img").getAttribute("src") + " " + a.textContent),
     ["/christmas-live-around-the-world?city=richmond-ca /rtt/live-thumb/18141416065647805.webp Richmond", "/christmas-live-around-the-world?city=gallatin-tn /rtt/live-thumb/17999000808104636.webp Gallatin", "/christmas-live-around-the-world?city=sacramento-ca /rtt/live-thumb/17918694168589704.webp Sacramento"]);
-  assert.match(t.q(".rtn-d").textContent, /^3,848 videos from 4 cities in 54 countries\. See what an event is like before you go\.$/);
+  assert.match(t.q(".rtn-d").textContent, /^3,848 videos from 5 cities in 54 countries\. See what an event is like before you go\.$/);
   assert.match(t.q(".rtn-e").textContent, /Live: new videos every day/);
   t.q(".rtn-v a").addEventListener("click", (e) => e.preventDefault());
   t.click(".rtn-v a");

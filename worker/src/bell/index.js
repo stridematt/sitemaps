@@ -54,5 +54,5 @@ export function bellLive(G) {
     if (latest.length === 3) break;
   }
   const t = G.totals || {};
-  return { ok: 1, v: t.videos || t.posts || G.list.reduce((n, c) => n + (c.n || 0), 0), c: G.list.length, n: t.countries || new Set(G.list.map((c) => c.cc).filter(Boolean)).size, latest };
+  return { ok: 1, v: t.videos || t.posts || G.list.reduce((n, c) => n + (c.n || 0), 0), c: t.cities || G.cities || G.list.length, n: t.countries || new Set(G.list.map((c) => c.cc).filter(Boolean)).size, latest };
 }
