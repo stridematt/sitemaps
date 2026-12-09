@@ -437,7 +437,20 @@ console.log("9 FareHarbor and museum link tests passed");
     assert.ok(!/#ke-gate-(form|ask|ok|story|vol)\b/.test(gcss.textContent), "the form, volunteer box, thank-you screen and story still show");
     assert.equal(TR.trMuseumNoStore(o), o, "runs once: " + mp);
   }
-  // the redrawn panel on A&M pages: glance and contact replaced, wrapper and the rest kept, every contact row kept
+  // the guard script removes a Signed Copy item that a menu swap adds after load
+  { const o = await serve("/museums/arkansas-and-missouri-railroad-springdale");
+    const w = new JSDOM(o, { runScripts: "dangerously" }).window;
+    w.document.querySelector(".header-nav-list").insertAdjacentHTML("beforeend", '<div class="header-nav-item header-nav-item--external"><a href="/shop/p/author-signed-copy-rally-takes-the-train">Signed Copy</a></div>');
+    await new Promise((r) => setTimeout(r, 20));
+    assert.ok(!w.document.querySelector('#header a[href*="author-signed-copy"]'), "swapped-in Signed Copy removed");
+    assert.equal(w.document.querySelectorAll(".header-nav-list > div").length, 3, "other items stay"); w.close(); }
+  // other pages keep all three
+  for (const op of ["/our-story", "/christmas-events-for-kids"]) {
+    const o = await serve(op);
+    assert.ok(o.includes('href="https://www.amazon.com/dp/B0BLJG8VKL"') && o.includes(">Get a Signed Copy<") && (o.match(/>Signed Copy</g) || []).length === 2 && o.includes('<p class="rtt-ft__buy">'), "kept on " + op);
+    assert.ok(!o.includes("rtt-mu-nostore") && !o.includes("rtt-mu-nobook-gate"), "no guard script or gate style on " + op);
+    assert.ok(o.includes('class="rtt-post__cta"') && (o.match(/class="ke-gate__st[ "]/g) || []).length === 6, "post book box and gate stores kept on " + op);
+  }  // the redrawn panel on A&M pages: glance and contact replaced, wrapper and the rest kept, every contact row kept
   { const glance = '<div class="rtt-route-facts rtt-mp-glance"><p class="rtt-route-facts__k">Test Railroad at a glance</p><dl><dt>Hours</dt><dd>Weekends</dd><dt>Admission</dt><dd>$10</dd><dt>Seasonal events</dt><dd>Santa Train (one hour, Santa aboard); Pumpkin Train (fall); Easter Train (spring)</dd><dt>Plan for</dt><dd>2 hours</dd><dt>Best ages</dt><dd>All ages</dd></dl><p class="rtt-mp-checked">Checked December 8, 2026.</p></div>';
     const contact = '<div class="rtt-mp-contact" id="contact"><p class="rtt-mu-k">Contact and directions</p><ul class="rtt-mp-contact__list"><li><span>Address</span><a href="https://maps.example/x" target="_blank" rel="noopener">1 Main St, Town, ST 00000</a></li><li><span>Phone</span><a href="tel:+15550000000">(555) 000-0000</a></li><li><span>Also</span><a href="tel:+15551111111">(555) 111-1111</a></li><li><span>Website</span><a href="https://rail.example/" target="_blank" rel="noopener">rail.example</a></li></ul><div class="rtt-mp-acts"><a class="rtt-mp-act" href="https://rail.example/">Museum website</a></div>';
     for (const close of ["</div>", ""]) {
@@ -452,18 +465,5 @@ console.log("9 FareHarbor and museum link tests passed");
     }
     assert.equal(TR.trMuseumPanel2(`<div class="rtt-mp-panel">${glance}${contact}</div></div>`, "/museums/test-railroad", null), null, "only on A&M pages");
   }
-  // the guard script removes a Signed Copy item that a menu swap adds after load
-  { const o = await serve("/museums/arkansas-and-missouri-railroad-springdale");
-    const w = new JSDOM(o, { runScripts: "dangerously" }).window;
-    w.document.querySelector(".header-nav-list").insertAdjacentHTML("beforeend", '<div class="header-nav-item header-nav-item--external"><a href="/shop/p/author-signed-copy-rally-takes-the-train">Signed Copy</a></div>');
-    await new Promise((r) => setTimeout(r, 20));
-    assert.ok(!w.document.querySelector('#header a[href*="author-signed-copy"]'), "swapped-in Signed Copy removed");
-    assert.equal(w.document.querySelectorAll(".header-nav-list > div").length, 3, "other items stay"); w.close(); }
-  // other pages keep all three
-  for (const op of ["/our-story", "/christmas-events-for-kids"]) {
-    const o = await serve(op);
-    assert.ok(o.includes('href="https://www.amazon.com/dp/B0BLJG8VKL"') && o.includes(">Get a Signed Copy<") && (o.match(/>Signed Copy</g) || []).length === 2 && o.includes('<p class="rtt-ft__buy">'), "kept on " + op);
-    assert.ok(!o.includes("rtt-mu-nostore") && !o.includes("rtt-mu-nobook-gate"), "no guard script or gate style on " + op);
-    assert.ok(o.includes('class="rtt-post__cta"') && (o.match(/class="ke-gate__st[ "]/g) || []).length === 6, "post book box and gate stores kept on " + op);
-  }
+
   console.log("ok   museum pages: no Buy on Amazon / Get a Signed Copy in the footer, no Signed Copy in the header menu, no book box, no gate book preview or stores; other pages keep them"); }

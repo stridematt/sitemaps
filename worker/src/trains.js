@@ -1840,6 +1840,7 @@ function trMuseumPanel2(html, path, T) {
   const out = html.slice(0, gb[0]) + sec + html.slice(cb0[1]);
   return out.replace("</head>", () => TR_MP2_CSS + "</head>");
 }
+export { trMuseumPanel2 };
 const TR_MP2_CSS = `<style id="rtt-mp2-css">
 .rtt-mp2{--ink:#231c19;--red:#8c1005;--red2:#a8170b;--pine:#1f3326;--brass:#b8862a;--mute:#5f554f;--rule:#e2d9cc;--tint:#f8f4ee;margin:22px 0 26px;font-family:"Nunito",sans-serif;color:var(--ink)}
 .rtt-post .rtt-mp2{grid-column:1/-1;width:100%;container-type:inline-size}
@@ -6583,4 +6584,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
-export { trMuseumPanel2, trMuseumXmas, trMuseumNoBook, trMuseumNoStore, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };
+export { trMuseumXmas, trMuseumNoBook, trMuseumNoStore, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };
