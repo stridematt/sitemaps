@@ -217,6 +217,7 @@ function museumPolish(html) {
 }
 const POLISH_CSS = `<style id="rtt-amxp-css">
 html body .rtt-post.rtt-post p.rtt-mu-k{font-size:12px!important}
+html body .rtt-post.rtt-post .rtt-mp-more .rtt-post__btn{max-width:100%!important;box-sizing:border-box!important;white-space:normal!important}
 html body .rtt-rv{opacity:1!important;transform:none!important;transition:none!important}
 /* opener: no drop cap; the trains follow as their own short paragraph */
 html body .rtt-post.rtt-post .rtt-mx__lede::first-letter{float:none!important;font:inherit!important;margin:0!important;color:inherit!important;line-height:inherit!important}
