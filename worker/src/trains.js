@@ -1976,7 +1976,7 @@ function trMuseumTail(html) {
   return out.replace("</head>", () => TR_AMXT_CSS + "</head>");
 }
 const TR_AMXT_CSS = `<style id="rtt-amxt-css">
-html body .rtt-amxt{--ink:#231c19;--red:#8c1005;--pine:#1f3326;--brass:#b8862a;--mute:#5f554f;--rule:#e2d9cc;--tint:#f8f4ee;box-sizing:border-box;margin:34px 0 0!important;padding:16px 0 0!important;background:none!important;border:0!important;border-top:6px solid var(--red)!important;border-radius:0!important;box-shadow:none!important;font-family:"Nunito",sans-serif;color:var(--ink)}
+html body .rtt-amxt{--ink:#231c19;--red:#8c1005;--pine:#1f3326;--brass:#b8862a;--mute:#5f554f;--rule:#e2d9cc;--tint:#f8f4ee;box-sizing:border-box;width:auto!important;max-width:740px!important;margin:34px auto 0!important;padding:16px 0 0!important;background:none!important;border:0!important;border-top:6px solid var(--red)!important;border-radius:0!important;box-shadow:none!important;font-family:"Nunito",sans-serif;color:var(--ink)}
 html body .rtt-amxt *{box-sizing:border-box}
 html body .rtt-amxt :is(.rtt-nx2__h,.rtt-xl__h){font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%!important;font-weight:800!important;font-size:clamp(26px,4.4vw,36px)!important;line-height:1.04!important;letter-spacing:-.005em!important;color:var(--ink)!important;margin:0 0 8px!important;text-transform:none!important}
 html body .rtt-amxt .rtt-nx2__p{margin:0 0 18px!important;font-size:15.5px!important;line-height:1.5!important;color:var(--mute)!important}
