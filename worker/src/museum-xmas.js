@@ -70,10 +70,29 @@ export const MUSEUM_XMAS = {
     why: "'berkshire scenic railway museum' and 'adams ma train ride' lead." },
   "/museums/black-river-and-western-railroad-flemington-new-jersey": {
     rides: ["nj-flemington"],
-    titles: ["Black River & Western Railroad {year}: Santa Express", "Flemington Santa Express {year}: Black River & Western"],
-    h1: "Black River & Western Railroad: Santa Express ({year})",
+    // Dec 9 2026 (museum agent A, to the Colebrookdale standard). Search Console, 90 days to Dec 8: the museum page owns
+    // the town's train ride and station searches ('flemington train ride' 22 impressions at position 7.0, 'flemington
+    // train station' 13 at 11.5, 'black river railroad flemington' 12 at 11.2, 'flemington train' 12 at 11.4, 'black
+    // river train flemington nj' 10 at 6.9, 'flemington railroad' 8 at 5.8, all 0% CTR) and the railroad's name (23 at
+    // 36). The Santa Express ride page owns the Christmas searches ('flemington santa train' 70 at 5.1, 'santa express
+    // flemington nj' 84 at 7.8, 'flemington christmas train' 42 at 5.6), so the old title ("Black River & Western
+    // Railroad {year}: Santa Express") reached into its searches; the new title leads with the town's train rides and
+    // names no train.
+    titles: ["Flemington Train Rides {year}: Black River & Western Railroad", "Black River & Western Railroad Tickets {year}: Train Rides"],
+    h1: "Black River & Western Railroad Tickets and Schedule: Flemington Train Rides, Santa and Pumpkin Trains ({year})",
+    desc: "Black River & Western Railroad train rides from Flemington and Ringoes, NJ in {year}: Christmas, pumpkin, Easter and summer trains, with dates and live prices.",
     lead: "The Black River & Western's Santa Express runs from Flemington to Ringoes and back, with Santa and Mrs. Claus aboard and a golden ticket for every child.",
-    why: "'black river and western railroad' and 'flemington train ride' lead." },
+    // facts: Hunterdon County Cultural and Heritage Commission marker "Flemington Railroad Company" on Church Street,
+    // Flemington ("Opened 1854. First of town's three lines connected to the Bel-Del at Lambertville."); National
+    // Register nomination, Lambertville Historic District (the railroad shops, begun after the Lambertville-Flemington
+    // branch was completed in 1854, built locomotives and freight and passenger cars; in 1871 the Pennsylvania Railroad
+    // took over the Belvidere Delaware and the shops became repair yards); blackriverrailroad.com About (friends with an
+    // interest in steam, early 1960s, first trains Flemington to Ringoes on a lease from the Pennsylvania Railroad, later
+    // bought the line; the 1854 railroad has never ceased serving local businesses) and Equipment Roster (No. 438, 1952;
+    // coaches of 1914, 1923 and 1927)
+    histLine: "The 1854 line that has never stopped hauling freight, and the friends who brought passengers back",
+    hook: "In 1854 the Flemington Railroad opened its line from Flemington through Ringoes to Lambertville, where it met the Belvidere Delaware Railroad by the river; a Hunterdon County marker calls it the first of Flemington's three railroads. Lambertville soon had railroad shops that built locomotives and passenger cars, until the Pennsylvania Railroad took over the Belvidere Delaware in 1871 and turned them to repairs. In the early 1960s a group of friends who loved steam leased the Flemington line from the Pennsylvania for weekend trains to Ringoes, and later bought it. That 1854 track has never stopped carrying freight for local businesses, and today your family rides it behind a 1952 diesel in coaches from the 1910s and 1920s.",
+    why: "Dec 9 2026, Search Console 90 days (28 days: 5 clicks, 732 impressions, position 25.2; the Santa Express ride page 16 clicks from 1,117). Museum page queries with 20+ impressions: 'flemington christmas train' (30, position 10.3, 0% vs 3%, under; the ride page ranks 5.6 for it), 'black river and western railroad' (23, 36.0), 'flemington train ride' (22, 7.0, 0% vs 5%, under), 'flemington santa train' (21, 8.6, 0% vs 3%, under; the ride page ranks 5.1), 'santa express flemington nj' (20, 16.8; the ride page ranks 7.8). Under 20: 'flemington train station' (13, 11.5), 'black river and western 60' (13, 40.5), 'black river railroad flemington' (12, 11.2), 'flemington train' (12, 11.4), 'black river train flemington nj' (10, 6.9), 'flemington railroad' (8, 5.8). The title leads with the searchers' own words for the train ride and keeps the railroad's name; the Christmas searches are left to the ride page, linked by name from the opener. Recheck 'flemington train ride' and the station searches 28 days after this ships." },
   "/museums/blue-ridge-scenic-railway-georgia": {
     rides: ["ga-blueridge"],
     titles: ["Blue Ridge Scenic Railway Tickets {year}: Holiday Express", "Blue Ridge Scenic Railway {year}: Holiday Express"],
