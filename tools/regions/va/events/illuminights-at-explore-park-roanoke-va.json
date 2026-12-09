@@ -8,7 +8,7 @@
  "source_card": "",
  "survey": {
   "event_name": "Illuminights at Explore Park",
-  "start_date": "2026-11-21",
+  "start_date": "2026-12-11",
   "end_date": "2027-01-03",
   "start_time": "17:00",
   "end_time": "",
@@ -31,10 +31,10 @@
  "page": {
   "h1": "Illuminights at Explore Park",
   "title": "Illuminights at Explore Park 2026 | Roanoke, VA",
-  "description": "Illuminights at Explore Park: Nov 21 to Jan 3, Explore Park, Roanoke, VA. $18 adults (16 and up), $8 ages 3 to 15, in advance only.",
+  "description": "Illuminights at Explore Park: Dec 11 (20 dates), Explore Park, Roanoke, VA. $18 adults (16 and up), $8 ages 3 to 15, in advance only.",
   "where_short": "Explore Park, Roanoke",
-  "when_long": "Select nights from Saturday, November 21, 2026 to Sunday, January 3, 2027, from 5 pm",
-  "when_short": "Nov 21 to Jan 3",
+  "when_long": "December 11 to 23, December 26 to 30 and January 2 and 3, from 5 pm (closed December 24, 25 and 31 and January 1); timed tickets in advance only, no walk-ups",
+  "when_short": "Dec 11 (20 dates)",
   "cost_short": "$18 adults (16 and up), $8 ages 3 to 15, in advance only",
   "ages_short": "All ages",
   "about": [
@@ -68,7 +68,7 @@
   "faq": [
    [
     "When is Illuminights at Explore Park in 2026?",
-    "Select nights from Saturday, November 21, 2026 to Sunday, January 3, 2027, from 5 pm."
+    "December 11 to 23, December 26 to 30 and January 2 and 3, from 5 pm (closed December 24, 25 and 31 and January 1); timed tickets in advance only, no walk-ups."
    ],
    [
     "Where is Illuminights at Explore Park?",
@@ -107,11 +107,11 @@
   "card": {
    "tag": "Christmas lights",
    "date_badge": [
-    "Nov",
-    "21",
+    "Dec",
+    "11",
     "to Jan 3"
    ],
-   "when": "Select nights from Saturday, November 21, 2026 to Sunday, January 3, 2027, from 5 pm",
+   "when": "December 11 to 23, December 26 to 30 and January 2 and 3, from 5 pm (closed December 24, 25 and 31 and January 1); timed tickets in advance only, no walk-ups",
    "where": "Explore Park, Roanoke",
    "cost": "$18 adults (16 and up), $8 ages 3 to 15, in advance only",
    "ages": "All ages",
@@ -119,7 +119,7 @@
   },
   "eyebrow": "Christmas event · Roanoke, VA",
   "hero_chips": [
-   "Nov 21 to Jan 3",
+   "Dec 11 (20 dates)",
    "Confirmed on the host's site"
   ],
   "by": "Hosted by Roanoke County Parks, Recreation and Tourism.",
@@ -129,8 +129,8 @@
   "facts2": [
    [
     "when",
-    "Select nights from Saturday, November 21, 2026 to Sunday, January 3, 2027, from 5 pm",
-    ""
+    "December 11 to 23, December 26 to 30 and January 2 and 3, from 5 pm (closed December 24, 25 and 31 and January 1); timed tickets in advance only, no walk-ups",
+    "20 dates listed below"
    ],
    [
     "where",
@@ -163,8 +163,84 @@
   "organizer_url": "https://www.roanokecountyparks.com/",
   "dates_list": [
    [
-    "November 21, 2026 to January 3, 2027",
-    "From 5 pm"
+    "Friday, December 11, 2026",
+    "5 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "5 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "5 pm"
+   ],
+   [
+    "Monday, December 14, 2026",
+    "5 pm"
+   ],
+   [
+    "Tuesday, December 15, 2026",
+    "5 pm"
+   ],
+   [
+    "Wednesday, December 16, 2026",
+    "5 pm"
+   ],
+   [
+    "Thursday, December 17, 2026",
+    "5 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "5 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "5 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "5 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "5 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "5 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "5 pm"
+   ],
+   [
+    "Saturday, December 26, 2026",
+    "5 pm"
+   ],
+   [
+    "Sunday, December 27, 2026",
+    "5 pm"
+   ],
+   [
+    "Monday, December 28, 2026",
+    "5 pm"
+   ],
+   [
+    "Tuesday, December 29, 2026",
+    "5 pm"
+   ],
+   [
+    "Wednesday, December 30, 2026",
+    "5 pm"
+   ],
+   [
+    "Saturday, January 2, 2027",
+    "5 pm"
+   ],
+   [
+    "Sunday, January 3, 2027",
+    "5 pm"
    ]
   ],
   "kids_do": [],
@@ -199,7 +275,7 @@
   "quick": [
    [
     "When is Illuminights at Explore Park in 2026?",
-    "Select nights from Saturday, November 21, 2026 to Sunday, January 3, 2027, from 5 pm."
+    "December 11 to 23, December 26 to 30 and January 2 and 3, from 5 pm (closed December 24, 25 and 31 and January 1); timed tickets in advance only, no walk-ups."
    ],
    [
     "Where is Illuminights at Explore Park?",

@@ -1,0 +1,23 @@
+-- Dec 9 2026: Illuminights at Explore Park runs select nights only. Its Showpass calendar (checked Dec 9) has Dec 11 to 23, Dec 26 to 30 and Jan 2 and 3 open, from 5 pm. The one row that said every night from Nov 21 to Jan 3 is replaced by those nights; the event and edition stay.
+DELETE FROM occurrences WHERE edition_id='RTT-0099003:2026' AND date='2026-11-21' AND note='through 2027-01-03';
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-11','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-12','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-13','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-14','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-15','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-16','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-17','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-18','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-19','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-20','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-21','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-22','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-23','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-26','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-27','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-28','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-29','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2026-12-30','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2027-01-02','17:00',NULL,NULL);
+INSERT OR IGNORE INTO occurrences(edition_id,date,start_time,end_time,note) VALUES('RTT-0099003:2026','2027-01-03','17:00',NULL,NULL);
+SELECT COUNT(*) AS illuminights_nights FROM occurrences WHERE edition_id='RTT-0099003:2026';

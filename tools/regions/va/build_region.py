@@ -47,7 +47,9 @@ def C(slug):
 def tile(e):
     d0 = e['next']; y, m, dd = d0.split('-'); n_dates = len({x[0] for x in e['d'] if x[0] >= TODAY})
     run = [x for x in e['d'] if x[3]]
-    if run: sub = f'to {MON[int(run[0][3][5:7]) - 1]} {int(run[0][3][8:])}'
+    # Dec 9 2026: an event with several runs and days (Valley View Mall's hours change mid-season) ends at its last date
+    last_d = max((x[3] or x[0]) for x in e['d'])
+    if run: sub = f'to {MON[int(last_d[5:7]) - 1]} {int(last_d[8:])}'
     elif n_dates > 1: sub = f'{n_dates} dates'
     else: sub = WD[D(d0).weekday()]
     return MON[int(m) - 1], int(dd), sub
@@ -58,6 +60,11 @@ def short_when(e):
 SV = re.findall(r'<svg[\s\S]*?</svg>', TPL)   # when, where, cost, ages, alc, share
 ICON = dict(When=SV[0], Where=SV[1], Cost=SV[2], Ages=SV[3]); ALC_SVG = SV[4]; SHC_SVG = SV[5]
 
+# Dec 9 2026: the sign-up line on each card, in a few wordings so 55 cards don't repeat one sentence
+ALC_LINES = ['We add Christmas events in and around {town} as hosts post them. Leave your email and we will send the new ones once a week.',
+             'New things to do near {town} turn up every week. One email a week, with just the new ones.',
+             'Hosts near {town} keep adding Christmas events. We check them and send one short email a week.',
+             'Want the next one near {town}? We send one email a week with the new Christmas events we find.']
 def card(e):
     cid = e['id']; key = cid[3:]; m, d, sub = tile(e)
     cal = {'n': plain(e['n']), 'l': plain(e['addr']), 'u': e['src'], 'm': e['maps'], 'd': [[x[0], x[1], x[2], x[3]] for x in e['d'] if (x[3] or x[0]) >= TODAY]}
@@ -71,7 +78,7 @@ def card(e):
            f'<dt>Address</dt><dd>{mapa}</dd><dt>Sign-up</dt><dd>{t(e["signup"])}</dd><dt>Confirmed</dt><dd>On the host&rsquo;s page, checked <time datetime="{CHECKED}">December 8, 2026</time></dd></dl></div></details>')
     nm = a(e['n'])
     tail = (f'<a class="rtt-pe-ride__book" href="/christmas-events/{e["slug"]}" data-rtt-evp="{e["slug"]}"><span class="rtt-xb"><span>See photos, dates and full details</span><small>Hours, prices and directions</small></span></a>\n'
-            f'  <div class="rtt-alc" data-al-src="event_card" data-al-ev="{key}" data-al-name="{nm}"><div class="rtt-alc__p"><h4>{ALC_SVG}<span>New {t(R["short"])} events every week</span></h4><p>Rally researches Christmas events {t(IN)} daily and updates this page with new events. Enter your email to get a weekly update with new events {t(IN)}.</p><form data-al novalidate><label class="sr" for="rtt-alc-{key}">Your email</label><input id="rtt-alc-{key}" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Get weekly updates</button></form><p class="rtt-alc__err" role="alert"></p><p class="rtt-alc__fine">Free. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p></div></div>'
+            f'  <div class="rtt-alc" data-al-src="event_card" data-al-ev="{key}" data-al-name="{nm}"><div class="rtt-alc__p"><h4>{ALC_SVG}<span>New events near {t(e["town"])} every week</span></h4><p>{ALC_LINES[sum(map(ord, e["slug"])) % len(ALC_LINES)].format(town=t(e["town"]))}</p><form data-al novalidate><label class="sr" for="rtt-alc-{key}">Your email</label><input id="rtt-alc-{key}" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Get weekly updates</button></form><p class="rtt-alc__err" role="alert"></p><p class="rtt-alc__fine">Free. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p></div></div>'
             f'<button type="button" class="rtt-shc" aria-haspopup="dialog" data-ke-skip data-sh-ev="{key}" data-sh-name="{nm}"><span class="rtt-shc__i" aria-hidden="true">{SHC_SVG}</span><span class="rtt-shc__t"><b>Share {t(e["n"])}</b><small>Unlock a surprise in Rally&#x27;s Christmas Eve Express</small></span><span class="rtt-shc__sp" aria-hidden="true">&#10022;</span></button>\n</section>')
     free = '<span class="rtt-pe-tag">Free</span>' if e['free'] else ''
     return (f'<section class="rtt-pe-ride" id="{cid}" aria-labelledby="{cid}-h" data-xf-ty="{e["ty"]}" data-xf-fl="{e["fl"]}" data-xf-town="{a(e["town"])}" data-cal="{a(json.dumps(cal, ensure_ascii=False, separators=(",", ":")))}">\n'
@@ -115,9 +122,16 @@ p_src = b.index('<details class="rtt-src"'); p_src_end = b.index('</details>', p
 p_pl = b.index('<script type="application/ld+json" id="rtt-plan-ld">'); p_pl_end = b.index('</script>', p_pl) + 9
 
 def ROA(s):
-    """template text: the Roanoke wording in the shared blocks becomes the region's, and no 'magical'/'magic'."""
-    s = s.replace('Roanoke Christmas events', R['short'] + ' Christmas events').replace('events in Roanoke', 'events ' + IN)
-    s = s.replace('in Roanoke', IN).replace('Roanoke events', R['short'] + ' events').replace('Roanoke', R['short'])
+    """template text: the Roanoke wording in the shared blocks becomes the region's, and no 'magical'/'magic'.
+    Dec 9 2026: one pass (the old chain of replaces rewrote its own output into "Roanoke and Blue Ridge and the Blue
+    Ridge and the Blue Ridge"), worded the way Matt and Kelsey say it: "in and around Roanoke"."""
+    say = R.get('say', 'Roanoke')
+    sub = {'events in Roanoke': f'events in and around {say}', 'in Roanoke': f'in and around {say}',
+           'Roanoke Christmas events': f'{say}-area Christmas events', 'Roanoke events': f'{say}-area events'}
+    s = re.sub(r'events in Roanoke\b|\bin Roanoke\b|\bRoanoke Christmas events\b|\bRoanoke events\b', lambda m: sub[m.group(0)], s)
+    # the share captions carried the old Roanoke guide's counts
+    s = re.sub(r'There are \d+ Christmas events', f'There are {N} Christmas events', s)
+    s = re.sub(r', and \d+ of them are free', f', and {len(FREE)} of them are free', s)
     for x, y in [('Start your magical Christmas season now', 'Start your Christmas season now'), ('Your magical Christmas season starts now', 'Your Christmas season starts now'),
                  ('Unlock the magic', 'Unlock every event'), ('The Christmas magic awaits', 'Every event is waiting'), ('the Christmas magic is yours', 'every event is yours'),
                  ('We sent a magic link', 'We sent a link'), ('You’re in!', 'You’re in.'), ('Keep the Christmas magic going', 'Keep Christmas going'),
@@ -180,12 +194,12 @@ def big():
     style = re.search(r'<nav id="rtt-big"[^>]*>(<style>[\s\S]*?</style>)', b).group(1)
     return (f'<nav id="rtt-big" aria-labelledby="rtt-big-h">{style}<p class="rb-e">Top picks for 2026</p><h2 id="rtt-big-h">Biggest Christmas events and activities for kids {t(IN)}</h2><p>{P.BIG_P}</p>'
             f'<ul>{"".join(li(e) for e in pk[:6])}</ul><details class="rb-more"><summary>Show all {len(pk)} picks, trains, Santa visits and free events</summary><ul>{"".join(li(e) for e in pk[6:])}</ul>'
-            f'<h3>Christmas trains near {t(R["short"])}</h3><p class="rb-n rb-c">{"".join(f"<a href=\"{h}\">{t(x)}</a>" for h, x in P.TRAIN_LINKS)}</p>'
+            f'<h3>Christmas trains near {t(R["say"])}</h3><p class="rb-n rb-c">{"".join(f"<a href=\"{h}\">{t(x)}</a>" for h, x in P.TRAIN_LINKS)}</p>'
             f'<h3>Where to see Santa {t(IN)}</h3><p class="rb-n rb-c">{"".join(f"<a href=\"#{e["id"]}\">{t(e["n"])} · {short_when(e)}{" · Free" if e["free"] else ""}</a>" for e in santa)}</p>'
             f'<h3>Free Christmas events {t(IN)}</h3><p class="rb-n rb-c">{"".join(f"<a href=\"#{e["id"]}\">{t(e["n"])} · {short_when(e)}</a>" for e in fr)}<a href="#free-events">See all {len(FREE)} free events</a></p>'
             f'<dl><div><dt>What are the biggest Christmas events for kids {t(IN)} in 2026?</dt><dd>{t(pk[0]["n"])}, {t(pk[1]["n"])} and {t(pk[2]["n"])} lead the list above.</dd></div>'
             f'<div><dt>Are there free Christmas activities for kids {t(IN)}?</dt><dd>Yes. {len(FREE)} of the {N} events on this page are free, and they are listed first. <a href="#free-events">Jump to the free events</a>.</dd></div></dl>'
-            f'<p class="rb-q">Looking for more Christmas things to do with kids? Every {t(R["short"])} event is below, and the rest of the state is in the <a href="/christmas-events/virginia">Virginia Christmas events guide</a>.</p>'
+            f'<p class="rb-q">Looking for more Christmas things to do with kids? Every {t(R["say"])}-area event is below, and the rest of the state is in the <a href="/christmas-events/virginia">Virginia Christmas events guide</a>.</p>'
             f'<p class="rb-q">{P.EVE}</p><p class="rb-n"><b>Also in this guide:</b>{"".join(f"<a href=\"#{"town-" if any(e["town"] == x for e in FREE) else "paid-town-"}{slugify(x)}\">{t(x)}</a>" for x in R["towns"] if any(e["town"] == x for e in EV))}</p></details></nav>')
 
 def plan_card(cid_or_text, label=None):
@@ -220,7 +234,7 @@ def brk():
     c = ''.join(f'<div class="rtt-plan__g"><h3>{h}</h3><ul>{"".join(f"<li><a href=\"#{C(s)["id"]}\" data-card=\"\">{t(C(s)["n"])}</a> <span>{txt}</span></li>" for s, txt in items)}</ul></div>' for h, items in P.CALM)
     return (f'<section class="h rtt-plan rtt-plan--break" id="rtt-break" aria-labelledby="rtt-break-h"><p class="rtt-plan__k">Christmas break</p><h2 id="rtt-break-h">{P.BREAK_H}</h2><p class="rtt-plan__lede">{P.BREAK_P}</p><div class="rtt-plan__cols">{g}</div></section>'
             f'<section class="h rtt-plan rtt-plan--calm" id="rtt-calm" aria-labelledby="rtt-calm-h"><p class="rtt-plan__k">Sensory-friendly</p><h2 id="rtt-calm-h">Sensory-friendly and calmer Christmas events {t(IN)}</h2><p class="rtt-plan__lede">{P.CALM_P}</p><div class="rtt-plan__cols">{c}</div></section>'
-            f'<section class="h"><h2>Christmas events near {t(R["short"])}</h2><p class="rb-n"><b>Nearby guides:</b> {", ".join(f"<a href=\"{h}\">{t(x)}</a>" for h, x in P.NEAR)}</p></section>'
+            f'<section class="h"><h2>Christmas events near {t(R["say"])}</h2><p class="rb-n"><b>Nearby guides:</b> {", ".join(f"<a href=\"{h}\">{t(x)}</a>" for h, x in P.NEAR)}</p></section>'
             f'<p class="rtt-xafter">We check every event above on the host&rsquo;s own page for the date, time and cost, plus the things parents ask about, like sign-ups and ages. Looking for a Santa train instead? Those are on our <a href="/blog/christmas-train-ride-virginia">Virginia Christmas train rides</a> page.</p>\n')
 
 def xp():
@@ -258,7 +272,7 @@ def hist():
 def gen_faq():
     qs = []
     for s in R['faq_events']:
-        e = C(s); qs.append((f'When is {t(e["n"])} in 2026?', f'{t(e["when"])}, at {t(e["venue"])} in {t(e["loc"])}. Cost: {t(e["cost"])[0].lower() + t(e["cost"])[1:] if not t(e["cost"]).startswith("$") else t(e["cost"])}. The listing on this page has a parent tip and a calendar button.'))
+        e = C(s); qs.append((f'When is {t(e["n"])} in 2026?', f'{t(e["when"])}, at {t(e["venue"])} in {t(e["loc"])}. Cost: {t(e["cost"])[0].lower() + t(e["cost"])[1:] if not t(e["cost"]).startswith("$") else t(e["cost"])}. ' + t(e['tip']).split('. ')[0].rstrip('.') + '.'))   # Dec 9 2026: the event's own parent tip, not one stock line eight times
     santa = [e for e in EV if 'santa' in e['ty'].split()]
     qs.append((f'Where can kids see Santa {t(IN)} in 2026?', f'{", ".join(t(e["n"]) for e in santa[:4])} and {len(santa) - 4} more Santa visits are on this page, most of them free at the libraries.'))
     qs.append((f'What are the free Christmas events {t(IN)}?', f'{len(FREE)} of the {N} events here are free, including {t(FREE[0]["n"])}, {t(FREE[1]["n"])} and {t(FREE[2]["n"])}. They are listed first.'))
@@ -325,7 +339,7 @@ out = (b[:p_post] + post_open + meta + b[p_lede_end:p_how] + how + big() + b[p_b
        + first_free + gate(b[p_ulo:p_ulo_style_end]) + '\n' + ''.join(free_cards[2:]) + ROA(b[p_book:p_paid])
        + f'<h2 id="town-paid-events" class="rtt-fp__h rtt-fp__h--paid" data-n="{len(PAID)}"><span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--paid">Ticketed and paid</span> Christmas events for kids {t(IN)}</h2>\n<p class="rtt-fp__note">Admission, tickets or a fee apply. Where a host has not posted a price yet, the listing says so.</p>\n\n'
        + ''.join(paid_cards) + b[p_fp:p_break] + brk() + b[b.index('<style', p_break) if False else p_xp - 0:p_xp] + xp() + b[p_xp_end:p_hist] + hist() + ROA(b[blk(b, b.index('<details class="rtt-faqbox"'), 'details'):p_faq_style])
-       + b[p_faq_style:b.index('<h2 id="faq"')] + f'<h2 id="faq">{t(R["short"])} Christmas events for kids: <em>questions parents ask</em></h2><div class="rtt-post__faq">{faq_html(gen_faq())}</div>'
+       + b[p_faq_style:b.index('<h2 id="faq"')] + f'<h2 id="faq">{t(R["say"])}-area Christmas events for kids: <em>questions parents ask</em></h2><div class="rtt-post__faq">{faq_html(gen_faq())}</div>'
        + ROA(b[p_faq_end:p_ld]) + ld() + ROA(b[p_ld_end:p_src]) + src() + ROA(b[p_src_end:p_pl]) + plan_ld() + b[p_pl_end:])
 # leftovers between the old faq box and the parents' faq: keep only what is not Roanoke content
 assert 'city-roanoke' not in out, 'old anchor left'
