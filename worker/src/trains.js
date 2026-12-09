@@ -2736,6 +2736,23 @@ var MUSEUM_HERO = {
       { key: "orhc-santa-window", w: 2560, h: 1458, src: "https://cdn.filestackcontent.com/NHT1FF8yRuaHOJ0rBICa", alt: "Santa and a smiling blond boy side by side at a coach window", cap: "A ride along the Willamette with Santa" },
     ],
   },
+  // Dec 9 2026 (batch 6, museum agent B): engine 242 with a Christmas wreath on its smokebox in the snow, the main
+  // image of the museum's Santa's Candy Cane Express page (hesston.org/ccx; the museum's own title is set over the
+  // middle of the photo). The 21:9 crop at 50% 58% keeps the wreath, the cab and the red pilot. The two narrow gauge
+  // engines doubleheading, the depot on an event day and the thresher follow, from the museum's FareHarbor listings.
+  "/museums/hesston-steam-museum-la-porte-indiana": {
+    variant: "band",
+    credit: { name: "Hesston Steam Museum", url: "https://hesston.org/" },
+    photos: [
+      { key: "hesston-ccx-wreath", w: 4024, h: 4320, src: "https://siteassets.pagecloud.com/hesston-steam-museum/CCX_Steam_headline.jpg",
+        alt: "A small black and blue steam engine with a Christmas wreath on its smokebox, a red pilot and flags, on a snowy track in bare winter woods, under the words Santa's Candy Cane Express", cap: "Santa's Candy Cane Express in the snow" },
+    ],
+    more: [
+      { key: "hesston-doublehead", w: 2048, h: 1240, src: "https://cdn.filestackcontent.com/z1rxnB1nSDOWTzByGC1t", alt: "Two dark green narrow gauge steam locomotives working together on a curve through green woods, gray smoke trailing over the trees", cap: "Two narrow gauge engines doubleheading through the woods" },
+      { key: "hesston-depot", w: 2048, h: 1365, src: "https://cdn.filestackcontent.com/yCNJdtktSSELpKXFYbU8", alt: "A green narrow gauge steam locomotive with a plume of white smoke stopped beside a tan wooden depot while families wait on the grass", cap: "Boarding at the Hesston depot" },
+      { key: "hesston-thresher", w: 2048, h: 1536, src: "https://cdn.filestackcontent.com/N5GSZBvRWG4YF6QLpEdg", alt: "A green vintage farm tractor with large red spoked wheels hitched to a wooden threshing machine on a gravel path under autumn trees", cap: "Farm power on the show grounds" },
+    ],
+  },
   "/museums/rochester-and-genesee-valley-railroad-museum-rush-new-york": {
     variant: "band",
     credit: { name: "Rochester & Genesee Valley Railroad Museum", url: "https://rochestertrainrides.com/" },
