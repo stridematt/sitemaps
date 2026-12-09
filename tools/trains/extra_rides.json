@@ -14,7 +14,7 @@
    "licensed": false,
    "railroad": "Griffith Park & Southern Railroad",
    "railroad_url": "https://www.griffithparktrainrides.com/",
-   "station": "Griffith Park & Southern Railroad, by the Griffith Park pony rides, Los Angeles",
+   "station": "Griffith Park & Southern Railroad, 4400 Crystal Springs Dr, Los Angeles",
    "season": "Nightly from November 21, 2026 to January 3, 2027: Monday to Thursday 5:00 to 8:00 pm, Friday to Sunday 5:00 to 9:00 pm; closed November 26, December 24, 25 and 31",
    "times": [
     "17:00"
@@ -25,8 +25,8 @@
    "end": "2027-01-03",
    "dated": true,
    "tz": "-08:00",
-   "length": "A mile-long loop through tunnels and lit scenes; trains leave about every 20 minutes",
-   "minutes": null,
+   "length": "A mile-long loop of about 10 minutes through tunnels and lit scenes; trains leave about every 20 minutes",
+   "minutes": 10,
    "included": "The night ride through the holiday lights; Santa is not part of this ride",
    "price": "From $10 a person; 18 months and under ride free with a paid adult",
    "price_low": 10.0,
@@ -45,7 +45,7 @@
    "sensory": false,
    "museum_verified": false,
    "about": [
-    "The little train on the east side of Griffith Park, by the pony rides, runs a mile-long loop at night through tunnels and scenes lit with thousands of lights. It has been running since 1948, and the holiday ride is one of the cheapest Christmas outings in Los Angeles.",
+    "The little train on the east side of Griffith Park, at 4400 Crystal Springs Drive, runs a mile-long loop at night through tunnels and scenes lit with thousands of lights. It has been running since 1948, and the holiday ride is one of the cheapest Christmas outings in Los Angeles.",
     "Trains leave about every 20 minutes from 5 pm, with the last train at 8 pm Monday to Thursday and 9 pm Friday to Sunday. Heavy rain or high wind can close it, so check the railroad's Instagram on a wet night. Santa is not on this ride; pair it with the North Pole Railway at Travel Town on the same night if the kids want him."
    ],
    "event": "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
@@ -63,7 +63,7 @@
    "sources": [
     "https://www.griffithparktrainrides.com/holiday-lights-train-ride/"
    ],
-   "checked": "2026-12-02"
+   "checked": "2026-12-08"
   },
   {
    "id": "ca-travel-town-north-pole-railway",
@@ -578,6 +578,390 @@
     "https://adirondackrr.com/return-santa-to-the-north-pole/",
     "https://fareharbor.com/embeds/book/adirondackrr/items/776061/calendar/"
    ],
+   "checked": "2026-12-08"
+  },
+  {
+   "image": null,
+   "licensed": false,
+   "exact": true,
+   "dated": true,
+   "ages": null,
+   "free": false,
+   "sold_out": true,
+   "few_left": false,
+   "santa": true,
+   "steam": false,
+   "evening": false,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "id": "ga-summerville-santa-special",
+   "anchor": "ride-summerville-santa-special",
+   "state": "georgia",
+   "st": "GA",
+   "guide": "/blog/christmas-train-ride-georgia",
+   "headline": "Summerville: the Summerville Santa Special",
+   "name": "Summerville Santa Special at Tennessee Valley Railroad Museum",
+   "town": "Summerville",
+   "tag": "Santa train",
+   "railroad": "Tennessee Valley Railroad Museum",
+   "railroad_url": "https://www.tvrail.com/",
+   "station": "Summerville Depot, 119 East Washington Street, Summerville",
+   "season": "November 28 to December 13, 2026; the last trains are Saturday, December 12 at 10:00 am, noon, 2:00, 4:00 and 6:00 pm and Sunday, December 13 at noon, 2:00, 4:00 and 6:00 pm (Eastern Time)",
+   "sched": {
+    "2026-12-12": [
+     "10:00",
+     "12:00",
+     "14:00",
+     "16:00",
+     "18:00"
+    ],
+    "2026-12-13": [
+     "12:00",
+     "14:00",
+     "16:00",
+     "18:00"
+    ]
+   },
+   "tz": "-05:00",
+   "length": "75-minute round trip from Summerville Depot",
+   "minutes": 75,
+   "included": "A visit from Santa, a letter to Santa, a chocolate chip cookie and chocolate milk, light refreshments, and a keepsake holiday bell and boarding pass",
+   "price": "$24 a seat, ages 2 and up; under 2 free on a lap",
+   "price_low": 24.0,
+   "price_high": 24.0,
+   "tickets": "Sold out: every remaining train, December 12 and 13, was waitlist only on the booking calendar (checked December 8, 2026)",
+   "sold_dates": [
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "best_ages": "All ages; under 2 free on a lap",
+   "book": "https://fareharbor.com/embeds/book/tvrail/items/677573/calendar/",
+   "about": [
+    "The Tennessee Valley Railroad Museum runs this Santa train from the Summerville Depot in northwest Georgia: a 75-minute round trip through the countryside, with Santa visiting on board, a letter to Santa for the kids, a chocolate chip cookie and chocolate milk, and a holiday bell and boarding pass to take home.",
+    "Seats are reserved for everyone 2 and up; under 2 ride free on a lap but must be on the booking. The train is not wheelchair accessible. Arrive 30 minutes early and check in at the depot ticket office; parking near the depot is free. Book ahead with a rideshare home, since cars can be scarce in Summerville after the train returns."
+   ],
+   "lat": null,
+   "lng": null,
+   "station_address": {
+    "streetAddress": "119 East Washington Street",
+    "addressLocality": "Summerville",
+    "postalCode": "30747",
+    "addressRegion": "GA",
+    "addressCountry": "US"
+   },
+   "sources": [
+    "https://fareharbor.com/embeds/book/tvrail/items/677573/"
+   ],
+   "dates": [
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "times": [
+    "10:00",
+    "12:00",
+    "14:00",
+    "16:00",
+    "18:00"
+   ],
+   "departures": 9,
+   "checked": "2026-12-08",
+   "museum": null
+  },
+  {
+   "image": null,
+   "licensed": false,
+   "exact": true,
+   "dated": true,
+   "ages": null,
+   "free": false,
+   "sold_out": false,
+   "few_left": false,
+   "santa": false,
+   "steam": false,
+   "evening": true,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "id": "ca-santacruz-new-years-lights-train",
+   "anchor": "ride-santacruz-new-years-lights-train",
+   "state": "california",
+   "st": "CA",
+   "guide": "/blog/christmas-train-ride-california",
+   "headline": "Santa Cruz: Roaring Camp's New Year's Holiday Lights Train",
+   "name": "New Year's Holiday Lights Train at Roaring Camp Railroads",
+   "town": "Santa Cruz",
+   "tag": "Holiday lights train",
+   "railroad": "Roaring Camp Railroads",
+   "railroad_url": "https://roaringcamp.com/",
+   "station": "Santa Cruz Beach Boardwalk, in front of Neptune's Kingdom, 400 Beach St, Santa Cruz",
+   "season": "Nightly December 26 to 31, 2026, at 6:30 pm",
+   "sched": {
+    "2026-12-26": [
+     "18:30"
+    ],
+    "2026-12-27": [
+     "18:30"
+    ],
+    "2026-12-28": [
+     "18:30"
+    ],
+    "2026-12-29": [
+     "18:30"
+    ],
+    "2026-12-30": [
+     "18:30"
+    ],
+    "2026-12-31": [
+     "18:30"
+    ]
+   },
+   "tz": "-08:00",
+   "length": "About 1 hour, from the Boardwalk to the edge of the forest at Highway 9 and back",
+   "minutes": 60,
+   "included": "Vintage cars lit for the holidays, a live DJ and light-up hula hoopers to see the new year in",
+   "price": "Standard Class canopy cars, fees included: adults 13 and up $58.25, children 2 to 12 $38.11; under 2 free",
+   "price_low": 38.11,
+   "price_high": 58.25,
+   "tickets": "On sale: every night, December 26 to 31, had seats on the booking calendar (checked December 8, 2026)",
+   "best_ages": "All ages; under 2 free",
+   "book": "https://fareharbor.com/embeds/book/roaringcamp/items/348274/calendar/",
+   "about": [
+    "After Christmas, Roaring Camp runs its Holiday Lights Train from the Santa Cruz Beach Boardwalk as a New Year's ride: vintage cars strung with lights roll through the streets of Santa Cruz to the edge of the forest at Highway 9 and back, about an hour, with a live DJ and light-up hula hoopers.",
+    "The canopy cars are open at the sides and not heated, so bring jackets; trains run rain or shine. Tickets are picked up near entrance 3 of the Boardwalk, and boarding is between the Merry Go Round and the Giant Dipper. Parking is in the lot across the street. Tickets are non-refundable."
+   ],
+   "lat": null,
+   "lng": null,
+   "station_address": {
+    "streetAddress": "400 Beach St",
+    "addressLocality": "Santa Cruz",
+    "postalCode": "95060",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+   },
+   "sources": [
+    "https://fareharbor.com/embeds/book/roaringcamp/items/348274/"
+   ],
+   "dates": [
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+   ],
+   "start": "2026-12-26",
+   "end": "2026-12-31",
+   "times": [
+    "18:30"
+   ],
+   "departures": 6,
+   "checked": "2026-12-08",
+   "museum": null
+  },
+  {
+   "image": null,
+   "licensed": false,
+   "exact": true,
+   "dated": true,
+   "ages": null,
+   "free": false,
+   "sold_out": false,
+   "few_left": false,
+   "santa": false,
+   "steam": false,
+   "evening": true,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "id": "ma-adams-mistletoe-magic",
+   "anchor": "ride-adams-mistletoe-magic",
+   "state": "massachusetts",
+   "st": "MA",
+   "guide": "/blog/christmas-train-ride-massachusetts",
+   "headline": "Adams: Mistletoe Magic, an adults-only holiday cabaret train",
+   "name": "Mistletoe Magic (Adults Only) at Berkshire Scenic Railway Museum",
+   "town": "Adams",
+   "tag": "Adults-only holiday train",
+   "railroad": "Berkshire Scenic Railway Museum",
+   "railroad_url": "https://www.berkshiretrains.org/",
+   "station": "Adams Station, Adams",
+   "season": "Saturday, December 12, 2026, at 3:00 and 5:00 pm",
+   "sched": {
+    "2026-12-12": [
+     "15:00",
+     "17:00"
+    ]
+   },
+   "tz": "-05:00",
+   "length": "About 60 minutes",
+   "minutes": 60,
+   "included": "A holiday cabaret on the Hoosac Valley Explorer with vocalists Samantha Talora and Ron Ramsay",
+   "price": "Fees included: Adult First Class (13+) $42.40; table for four $148.40",
+   "price_low": 42.4,
+   "price_high": 148.4,
+   "tickets": "On sale: both trains had seats on the booking calendar (checked December 8, 2026)",
+   "best_ages": "Adults only",
+   "book": "https://fareharbor.com/embeds/book/berkshiretrains/items/764096/calendar/",
+   "about": [
+    "Mistletoe Magic is the Berkshire Scenic Railway Museum's holiday cabaret train for grown-ups: singers Samantha Talora and Ron Ramsay perform on board the Hoosac Valley Explorer during a ride of about an hour through the winter Berkshires. It is not a Santa train.",
+    "Park at the Adams Visitor Center, 55 Depot Street, and arrive 45 minutes early; check-in is in the green railcar on the platform. There are no restrooms on the train, and the historic cars cannot take standard non-transfer wheelchairs. All sales are final."
+   ],
+   "lat": null,
+   "lng": null,
+   "museum": "/museums/berkshire-scenic-railway-museum-lenox-massachusetts",
+   "sources": [
+    "https://fareharbor.com/embeds/book/berkshiretrains/items/764096/"
+   ],
+   "dates": [
+    "2026-12-12"
+   ],
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "times": [
+    "15:00",
+    "17:00"
+   ],
+   "departures": 2,
+   "checked": "2026-12-08"
+  },
+  {
+   "image": null,
+   "licensed": false,
+   "exact": true,
+   "dated": true,
+   "ages": null,
+   "free": false,
+   "sold_out": false,
+   "few_left": false,
+   "santa": false,
+   "steam": false,
+   "evening": true,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "id": "ma-adams-silent-night",
+   "anchor": "ride-adams-silent-night",
+   "state": "massachusetts",
+   "st": "MA",
+   "guide": "/blog/christmas-train-ride-massachusetts",
+   "headline": "Adams: Silent Night on the Rails, an adults-only evening train",
+   "name": "Silent Night on the Rails (Adults Only) at Berkshire Scenic Railway Museum",
+   "town": "Adams",
+   "tag": "Adults-only holiday train",
+   "railroad": "Berkshire Scenic Railway Museum",
+   "railroad_url": "https://www.berkshiretrains.org/",
+   "station": "Adams Station, Adams",
+   "season": "Saturday, December 12, 2026, at 3:00 and 5:00 pm",
+   "sched": {
+    "2026-12-12": [
+     "15:00",
+     "17:00"
+    ]
+   },
+   "tz": "-05:00",
+   "length": "About 60 minutes",
+   "minutes": 60,
+   "included": "A quiet ride in a decorated vintage car with holiday music, planned for couples",
+   "price": "Fees included: Adult Coach (13+) $26.50",
+   "price_low": 26.5,
+   "price_high": 26.5,
+   "tickets": "On sale: both trains had seats on the booking calendar (checked December 8, 2026)",
+   "best_ages": "Adults only",
+   "book": "https://fareharbor.com/embeds/book/berkshiretrains/items/764103/calendar/",
+   "about": [
+    "Silent Night on the Rails is a quiet, adults-only ride of about an hour in a decorated vintage railcar with holiday classics playing, planned by the Berkshire Scenic Railway Museum as a date for couples. It is not a Santa train.",
+    "Park at the Adams Visitor Center, 55 Depot Street, and arrive 45 minutes early; check-in is in the green railcar on the platform. There are no restrooms on the train, and the historic cars cannot take standard non-transfer wheelchairs. All sales are final."
+   ],
+   "lat": null,
+   "lng": null,
+   "museum": "/museums/berkshire-scenic-railway-museum-lenox-massachusetts",
+   "sources": [
+    "https://fareharbor.com/embeds/book/berkshiretrains/items/764103/"
+   ],
+   "dates": [
+    "2026-12-12"
+   ],
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "times": [
+    "15:00",
+    "17:00"
+   ],
+   "departures": 2,
+   "checked": "2026-12-08"
+  },
+  {
+   "image": null,
+   "licensed": false,
+   "exact": true,
+   "dated": true,
+   "ages": null,
+   "free": false,
+   "sold_out": false,
+   "few_left": false,
+   "santa": false,
+   "steam": false,
+   "evening": false,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "id": "wi-trego-holiday-wine-train",
+   "anchor": "ride-trego-holiday-wine-train",
+   "state": "wisconsin",
+   "st": "WI",
+   "guide": "/blog/christmas-train-ride-wisconsin",
+   "headline": "Trego: the Holiday Wine Train (21 and over)",
+   "name": "Holiday Wine Train at Wisconsin Great Northern Railroad",
+   "town": "Trego",
+   "tag": "Adults-only holiday train",
+   "railroad": "Wisconsin Great Northern Railroad",
+   "railroad_url": "https://spoonertrainride.com/",
+   "station": "Wisconsin Great Northern depot, N6639 Dilly Lake Road, Trego",
+   "season": "Runs with the Santa Pizza Train on select 2026 dates; on December 8 the booking calendar's remaining departures were Sunday, December 13 at 11:00 am and 5:00 pm",
+   "sched": {
+    "2026-12-13": [
+     "11:00",
+     "17:00"
+    ]
+   },
+   "tz": "-06:00",
+   "length": "About 2 hours",
+   "minutes": 120,
+   "included": "An adults-only lounge car at the back of the Santa Pizza Train with a holiday wine sampling, hors d'oeuvres, a full cash bar and an engraved wine tumbler to keep",
+   "price": "$75 per adult, 21 and over",
+   "price_low": 75.0,
+   "price_high": 75.0,
+   "tickets": "On sale: the December 13 trains had seats on the booking calendar (checked December 8, 2026)",
+   "best_ages": "Adults 21 and over",
+   "book": "https://fareharbor.com/embeds/book/spoonertrainride/items/439820/calendar/",
+   "about": [
+    "The Holiday Wine Train is a lounge car for adults 21 and over hitched to the back of the Wisconsin Great Northern's Santa Pizza Train: a holiday wine sampling, hors d'oeuvres, a full cash bar and festive decorations, with Santa sometimes stopping by for a toast. Each guest keeps an engraved wine tumbler.",
+    "Seating is limited to 34 a trip and sold in tables for two and four. Pick up tickets at least 15 minutes before departure. All sales are final unless the train is cancelled."
+   ],
+   "lat": null,
+   "lng": null,
+   "museum": "/museums/wisconsin-great-northern-railroad-trego",
+   "sources": [
+    "https://fareharbor.com/embeds/book/spoonertrainride/items/439820/"
+   ],
+   "dates": [
+    "2026-12-13"
+   ],
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "times": [
+    "11:00",
+    "17:00"
+   ],
+   "departures": 2,
    "checked": "2026-12-08"
   }
  ]

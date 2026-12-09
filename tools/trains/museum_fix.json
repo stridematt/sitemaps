@@ -36,5 +36,9 @@
   "va-vre": null,
   "wa-north-bend": "/museums/northwest-railway-museum-snoqualmie-washington",
   "wa-snoqualmie": "/museums/northwest-railway-museum-snoqualmie-washington",
-  "ny-rush-holly-trolley": "/museums/new-york-museum-of-transportation-west-henrietta"
+  "ny-rush-holly-trolley": "/museums/new-york-museum-of-transportation-west-henrietta",
+  "ca-sacramento": "/museums/california-state-railroad-museum-sacramento",
+  "mn-duluth": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+  "mn-duluth-christmas-tree-train": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+  "mn-duluth-julebyen-express": "/museums/north-shore-scenic-railroad-duluth-minnesota"
 }

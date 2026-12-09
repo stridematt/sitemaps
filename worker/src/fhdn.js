@@ -116,7 +116,10 @@ export const FHDN_RIDES = {
  ],
  "nm-chama": [
   "cumbrestoltec",
-  580730
+  [
+   580730,
+   756335
+  ]
  ],
  "ny-corinth": [
   "corinthtrain",
@@ -301,7 +304,10 @@ export const FHDN_RIDES = {
  ],
  "co-antonito": [
   "cumbrestoltec",
-  581334
+  [
+   581334,
+   756341
+  ]
  ],
  "co-georgetown-night": [
   "georgetownlooprr",
@@ -340,7 +346,7 @@ export const FHDN_RIDES = {
  ],
  "ky-bardstown": [
   "kydinnertrain",
-  721306
+  351825
  ],
  "md-cumberland": [
   "wmsr",
@@ -501,6 +507,26 @@ export const FHDN_RIDES = {
  "wv-cass": [
   "mountainrailwv",
   279667
+ ],
+ "ga-summerville-santa-special": [
+  "tvrail",
+  677573
+ ],
+ "ca-santacruz-new-years-lights-train": [
+  "roaringcamp",
+  348274
+ ],
+ "ma-adams-mistletoe-magic": [
+  "berkshiretrains",
+  764096
+ ],
+ "ma-adams-silent-night": [
+  "berkshiretrains",
+  764103
+ ],
+ "wi-trego-holiday-wine-train": [
+  "spoonertrainride",
+  439820
  ]
 };
 // the Marketplace's own "Copy Referral Link" format. Dec 7 2026: a list of items (one ride sold as several seat classes)

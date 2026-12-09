@@ -499,10 +499,9 @@ def museum_address(r):
     if not r['museum']:
         return
     st, h = get(SITE + r['museum'])
-    m = re.search(r'maps/search/\?api=1&(?:amp;)?query=([^"&]+)', h)
-    if not m:
+    q = pick_map_query(re.findall(r'maps/search/\?api=1&(?:amp;)?query=([^"&]+)', h), r['st'])
+    if not q:
         return
-    q = urllib.parse.unquote(m.group(1)).replace('+', ' ')
     parts = [p.strip() for p in q.split(',')]
     z = re.search(r'\b([A-Z]{2})\s+(\d{5})\b', q)
     if z and z.group(1) != r['st']:
@@ -513,10 +512,29 @@ def museum_address(r):
         r['museum_address'] = split_map_query(parts, z)
 
 
+def pick_map_query(found, st):
+    """Dec 9 2026: the rebuilt railroad pages carry several map links (nearby places, a bare street for directions)
+    before the railroad's own 'Name, Street, Town, ST 12345' link, so the first link on the page is not the address.
+    Prefer a link in the ride's state with a name before the street, then any link in the state, then the first."""
+    qs = [urllib.parse.unquote(m).replace('+', ' ') for m in found]
+    if not qs:
+        return None
+
+    def zst(q):
+        z = re.search(r'\b([A-Z]{2})\s+(\d{5})\b', q)
+        return z and z.group(1)
+    home = [q for q in qs if zst(q) == st and len(q.split(',')) >= 3]
+    named = [q for q in home if not re.match(r'\s*[NSEW]?\d', q)]
+    return (named or home or qs)[0]
+
+
 def split_map_query(parts, z):
     """'Name, Street, Town, ST 12345' from a map link. Dec 8 2026: a railroad name with a comma in it ('Wanamaker,
     Kempton & Southern Railroad, 42 Community Center Dr, Kempton, PA 19529') kept only 'Wanamaker' as the name and
     put the rest of the name in the street, so the street is always the part before the town."""
+    if len(parts) == 3 and re.match(r'[NSEW]?\d', parts[0]):  # Dec 9 2026: 'Street, Town, ST 12345' has no name
+        return {'name': None, 'streetAddress': parts[0], 'addressLocality': parts[1], 'addressRegion': z.group(1),
+                'postalCode': z.group(2), 'addressCountry': 'US'}
     return {'name': ', '.join(parts[:-3]) if len(parts) > 3 else parts[0],
             'streetAddress': parts[-3] if len(parts) > 3 else None,
             'addressLocality': parts[-2], 'addressRegion': z.group(1), 'postalCode': z.group(2), 'addressCountry': 'US'}
@@ -850,7 +868,10 @@ def apply_update(r, s):
         r['tiers'] = s['tiers']
     # Dec 8 2026: 'minutes' and 'steam' too (Kempton's Santa ride is 40 minutes, not 15; the Durango & Silverton's Polar
     # Express is a steam train, though its guide card never says so)
-    for k in ('price', 'price_low', 'price_high', 'tickets', 'season', 'length', 'minutes', 'steam'):
+    # Dec 9 2026: 'tz' (Chattanooga and Milton keep their own time zone, not the state's), 'tag' (a diesel ride loses
+    # "Santa steam train"), 'evening' and 'museum_verified' (Cooperstown & Charlotte Valley, verified Nov 2) too
+    for k in ('price', 'price_low', 'price_high', 'tickets', 'season', 'length', 'minutes', 'steam', 'tz', 'tag', 'evening',
+              'museum_verified'):
         if s.get(k) is not None:
             r[k] = s[k]
     # Dec 4 2026: a ride whose state guide card has the boarding place wrong (the Carolina Christmas Train boards in
