@@ -140,7 +140,9 @@ function museumLd(html) {
     const eo = [].concat(ev.offers || [])[0] || {};
     const it = itemOf(eo.url), trip = it && trips.find((t) => tripItem(t) === it);
     if (trip) {
-      const os = offs(trip), nums = os.flatMap((o) => [o.lowPrice, o.highPrice, o.price]).map(Number).filter((x) => Number.isFinite(x));
+      const os = offs(trip), nums = os.flatMap((o) => [o.lowPrice, o.highPrice, o.price]).map(Number).filter((x) => Number.isFinite(x)), paid = nums.filter((x) => x > 0);
+      // Dec 9 2026 (Potomac Eagle): a free lap-child fare is not the price of the trip; $0 only when every fare is free
+      if (paid.length) nums.splice(0, nums.length, ...paid);
       if (nums.length) ev.offers = { "@type": "AggregateOffer", priceCurrency: os[0].priceCurrency || "USD", lowPrice: Math.min(...nums), highPrice: Math.max(...nums),
         availability: eo.availability || os[0].availability || "https://schema.org/InStock", url: eo.url, ...(seller ? { seller } : {}) };
     }
@@ -214,6 +216,7 @@ function museumPolish(html) {
   return out.replace("</head>", () => POLISH_CSS + "</head>").replace(/<\/body>(?![\s\S]*<\/body>)/, () => POLISH_JS + FOLD_AD_JS + TRACK_JS + "</body>");
 }
 const POLISH_CSS = `<style id="rtt-amxp-css">
+html body .rtt-post.rtt-post p.rtt-mu-k{font-size:12px!important}
 html body .rtt-rv{opacity:1!important;transform:none!important;transition:none!important}
 /* opener: no drop cap; the trains follow as their own short paragraph */
 html body .rtt-post.rtt-post .rtt-mx__lede::first-letter{float:none!important;font:inherit!important;margin:0!important;color:inherit!important;line-height:inherit!important}

@@ -2,7 +2,7 @@
 // SLUG=<slug> OUT=qa.json node tools/museum/agent/qa.mjs <served page.html>   (axe from tools/ce/audit/node_modules, or AXE=<path>)
 import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
 import fs from 'fs';
-const axe = fs.readFileSync(process.env.AXE||new URL('../../ce/audit/node_modules/axe-core/axe.min.js', import.meta.url),'utf8');
+const axe = fs.readFileSync(process.env.AXE||[new URL('../../ce/audit/node_modules/axe-core/axe.min.js', import.meta.url).pathname,'/home/claude/sitemaps/tools/ce/audit/node_modules/axe-core/axe.min.js'].find(f=>fs.existsSync(f)),'utf8');
 const url='https://www.rallytakesthetrain.com/museums/'+process.env.SLUG, html=fs.readFileSync(process.argv[2]||'q.html','utf8');
 const b = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
 const out={};
