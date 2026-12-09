@@ -15,12 +15,15 @@ upcoming events, Search Console queries for the last 28 days), not sent for appr
 | Framingham and MetroWest | `/massachusetts-events/metrowest/best-christmas-activities` | Natick, Framingham, Wellesley, Weston, Sudbury, Concord, Acton, Lexington, Hopkinton, Milford, Needham, Waltham | 32 | Wellesley, Natick, Framingham, Concord and Waltham searches |
 | Quincy and the South Shore | `/massachusetts-events/south-shore/best-christmas-activities` | Quincy, Weymouth, Hingham, Braintree, Hull, Scituate, Marshfield, Duxbury, Plymouth | 22 | Quincy, Marshfield lights, Duxbury Holly Days, Plymouth searches; Edaville in Carver |
 | Southeastern Massachusetts | `/massachusetts-events/southeastern-massachusetts/best-christmas-activities` | New Bedford, Taunton, Attleboro, Seekonk, Rehoboth, Mansfield, Foxborough, Easton, Brockton, Stoughton, Norwood, Westwood, Walpole, Dedham, Franklin | 36 | La Salette in Attleboro, Foxborough, Easton, Taunton, New Bedford; the I-95 towns south of Boston (Norwood, Westwood, Walpole) join it |
-| Worcester and Central Massachusetts | `/massachusetts-events/worcester/best-christmas-activities` | Worcester, Auburn, Millbury, Gardner | 16 | Worcester with Auburn, Millbury and Gardner |
-| Massachusetts (state guide) | `/massachusetts-events/best-christmas-activities` | Springfield, Pittsfield, Amherst, Barnstable | 10 | Springfield (Bright Nights), Pittsfield, Amherst, Barnstable, plus the biggest events from every guide |
+| Massachusetts (state guide) | `/massachusetts-events/best-christmas-activities` | Springfield, Pittsfield, Amherst, Barnstable, Worcester, Auburn, Millbury, Gardner | 26 | Springfield (Bright Nights), Pittsfield, Amherst, Barnstable, plus the biggest events from every guide |
 
 `/christmas-events/massachusetts` goes to the state guide. Regions need at least 15 upcoming events; Springfield (10 with
 Pittsfield, Amherst and Barnstable) is under that, so it goes to the state guide. Boston's guide is 0.87 MB with 40 cards,
 so it only takes the inner suburbs (about 20 cards keeps it under 1.5 MB); the northern and I-95 suburbs go to regions.
+
+Dec 9 change: Worcester folded into the state guide. Its 16 upcoming events had only 4 we could confirm on hosts&rsquo; pages
+(Night Lights in Boylston, the Hanover Theatre&rsquo;s A Christmas Carol and free winter festival, Worcester Wonderland), too
+thin for a guide of its own.
 
 ## What people search (Search Console, 28 days to Dec 9)
 
@@ -35,6 +38,6 @@ Stone Zoo (Stoneham), Crane Estate (Ipswich), Bright Nights at Forest Park (Spri
 | Step | Status |
 |---|---|
 | Split | done Dec 9 |
-| Research and host checks | in progress |
+| Research and host checks | done Dec 9 (`tools/regions/ma/ma-notes.md`) |
 | Build, SEO table, gate | to do |
 | PR, SQL, publish, live check | to do |
