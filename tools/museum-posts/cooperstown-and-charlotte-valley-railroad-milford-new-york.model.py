@@ -1,4 +1,4 @@
-PUBLISH_AT = "2026-12-09T12:00:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
+PUBLISH_AT = "2026-12-09T10:05:00-08:00"   # the lead sets the real moment, rebuilds and commits right before publishing
 # Cooperstown & Charlotte Valley Railroad guide to the Colebrookdale standard (batch 7, museum agent B, Dec 9 2026).
 # Every edit is a find and replace on the stored post body (cooperstown-and-charlotte-valley-railroad-milford-new-york
 # .prev.html, the public ?format=json item.body stored part) that must match exactly as many times as given.
