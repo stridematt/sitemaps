@@ -1629,7 +1629,10 @@ function trMuseumXmas(html, path, T) {
   // a page with a hook (its history) opens with it; the trains and booking follow in one line
   // a sold-out train has no "next train" to offer (Arcade & Attica, Dec 9 2026)
   const soldT = (t) => t.sold_out || trCmpState(t, trLocal(t.tz).day)[2] === "sold";
-  const runs = (t) => { const w = when(t), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? (soldT(t) ? m[1] : `${m[1]} (next train ${m[2]})`) : w}`; };
+  // Dec 9 2026: a season that began before today reads "runs through Dec 23", not a start date taken from the trains
+  // left in the data (Lebanon's began Nov 20 and read "Dec 4 to Dec 23")
+  const thru = (t, w) => { const ds = (t.dates || []).filter(Boolean).sort(), first = t.start || ds[0], last = t.end || ds[ds.length - 1]; return first && last && first < day && last >= day ? w.replace(/^[A-Z][a-z]{2} \d{1,2} to /, "through ") : w; };
+  const runs = (t) => { const w = thru(t, when(t)), m = w.match(/^(.*?), next train (.*)$/); return w === Y ? `${nm(t)} runs this season` : `${nm(t)} runs ${m ? (soldT(t) ? m[1] : `${m[1]} (next train ${m[2]})`) : w}`; };
   const rl = live.map(runs), rj = rl.length <= 2 ? rl.join(" and ") : `${rl.slice(0, -1).join(", ")}, and ${rl[rl.length - 1]}`;
   const opener = M.hook ? `${M.hook} This Christmas, ${rj}.${book}` : `${M.lead} ${dates}${book}`;
   // with a hook, each train's name links to its ride page: Christmas readers go on to the page that books it, and the

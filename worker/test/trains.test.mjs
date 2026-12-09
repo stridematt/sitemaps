@@ -543,6 +543,10 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const o = TR.trMuseumXmas(pg, mus, T2);
   assert.ok(o, "the layer applies");
   assert.match(o, />Holiday Express Pajama Train from Springdale<\/a>[\s\S]*>Holiday Express Pajama Train from Van Buren<\/a>/, "opener names each train with its town");
+  // a season that began before today reads "through <last date>" (the clock is Dec 2; these began Dec 1 in this test)
+  const D3 = { ...DATA, trains: [...DATA.trains, { ...hx("ar-springdale", "Springdale"), dates: ["2026-12-01", "2026-12-12"], start: "2026-12-01", end: "2026-12-12" }, hx("ar-vanburen", "Van Buren")] };
+  const o3 = TR.trMuseumXmas(pg, mus, TR.trIndex(D3, null));
+  assert.match(o3, />Holiday Express Pajama Train from Springdale<\/a> runs through Dec 12/, "a running season says through: " + (o3.match(/rtt-mx__now">[\s\S]*?<\/p>/) || [""])[0].replace(/<[^>]+>/g, ""));
   const ev = JSON.parse(o.match(/id="rtt-mx-ld">([\s\S]*?)<\/script>/)[1])["@graph"];
   assert.deepEqual(ev.map((e) => e.name).sort(), ["Holiday Express Pajama Train from Springdale at Arkansas & Missouri Railroad", "Holiday Express Pajama Train from Van Buren at Arkansas & Missouri Railroad"]);
   for (const e of ev) for (const x of e.subEvent || []) assert.ok(x.name.startsWith(e.name), "sub-event names follow: " + x.name);
