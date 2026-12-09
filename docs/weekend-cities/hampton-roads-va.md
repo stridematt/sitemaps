@@ -48,3 +48,7 @@ the Blue Ridge are rebuilt with the fix and need republishing.
   free flags); coming dates only. `mk_fix_region.py` now keeps an edition's earlier start date.
 
 **8. Held out of Google** (`RTT_NOINDEX`, `FLAGSHIP_HOLD`): the guide and its weekend page, until Matt releases them.
+
+**Dec 9 2026:** Matt reviewed the live pages and released the guide and its weekend page for indexing (out of
+`RTT_NOINDEX` and `FLAGSHIP_HOLD`). Hampton Roads has no new event pages; the stored event pages keep whatever indexing
+they already had. Only guides and weekend pages are being released.
