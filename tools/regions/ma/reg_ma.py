@@ -29,7 +29,7 @@ R = dict(MA, key='massachusetts', lat=42.3, lng=-71.8, path=STATE, name='Massach
          short='Massachusetts', say='Massachusetts', around='across Massachusetts', area='Massachusetts', state=True, nav=NAV, **{'in': 'in Massachusetts'},
          h1='Massachusetts Christmas Events for Kids, Families and Couples (2026): Springfield, Worcester and Every Region',
          seo_title='Massachusetts Christmas Events for Kids 2026',
-         seo_desc='Christmas events for kids across Massachusetts: Bright Nights in Springfield, Night Lights in Boylston, the Hanover Theatre&rsquo;s Christmas Carol and every region guide, each checked.',
+         seo_desc='Christmas events for kids across Massachusetts: Bright Nights in Springfield, Night Lights in Boylston, A Christmas Carol in Worcester and every region.',
          state_line=('<p class="rb-q">Looking for more Christmas things to do with kids? Our guides have every event in <a href="' + BOSTON + '">Boston</a>, '
                      + ', '.join(f'<a href="{G.format(k)}">{n}</a>' for k, n in GUIDES[:-1]) + f' and <a href="{G.format(GUIDES[-1][0])}">{GUIDES[-1][1]}</a>.</p>'),
          towns=['Springfield', 'Worcester', 'Boylston', 'Pittsfield', 'Attleboro', 'Methuen', 'Carver', 'Wellesley', 'Salem', 'Stoneham', 'Marshfield', 'Concord', 'Ipswich'],

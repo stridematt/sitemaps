@@ -12,7 +12,7 @@ R = dict(MA, key='southeastern-massachusetts', lat=41.9, lng=-71.1, path=G.forma
          short='Southeastern Massachusetts', say='Southeastern Massachusetts', **{'in': 'in Southeastern Massachusetts'},
          h1='Christmas Events in Southeastern Massachusetts for Kids, Families and Couples (2026): Attleboro, Foxborough and New Bedford',
          seo_title='Attleboro, Foxborough and New Bedford Christmas Events 2026',
-         seo_desc='Christmas events in Southeastern Massachusetts: La Salette&rsquo;s million lights in Attleboro, breakfast with Santa at Buttonwood Park Zoo and two shows in Foxborough, each checked.',
+         seo_desc='Christmas events in Attleboro, Foxborough and New Bedford: La Salette&rsquo;s free million lights, breakfast with Santa at the zoo and two holiday shows.',
          towns=['Attleboro', 'Foxborough', 'North Easton', 'New Bedford'],
          picks=['la-salette-christmas-festival-of-lights-attleboro-ma', 'breakfast-with-santa-new-bedford-ma', 'grinchy-gifts-at-the-childrens-museum-in-easton-north-easton-ma',
                 'the-muppet-christmas-carol-new-bedford-ma', 'brunch-with-santa-at-davios-foxborough-ma', 'the-nutcracker-by-foxboro-classical-ballet-academy-at-the-marilyn-foxborough-ma',

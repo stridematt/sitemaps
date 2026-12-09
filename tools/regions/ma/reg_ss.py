@@ -13,7 +13,7 @@ R = dict(MA, key='south-shore', lat=42.08, lng=-70.8, path=G.format('south-shore
          short='the South Shore', say='Quincy and the South Shore', **{'in': 'on the South Shore'},
          h1='Christmas Events on the South Shore for Kids, Families and Couples (2026): Quincy to Plymouth',
          seo_title='Quincy and South Shore Christmas Events for Kids 2026',
-         seo_desc='Christmas events on the South Shore: the Marshfield drive-through lights, Edaville in Carver, Plimoth Patuxet by firelight and the Daniel Webster Show House, each checked.',
+         seo_desc='Christmas events on the South Shore: the Marshfield drive-through lights, Edaville in Carver, Plimoth Patuxet by firelight and a Christmas show house.',
          towns=['Marshfield', 'Carver', 'Plymouth', 'Weymouth', 'Scituate', 'Duxbury'],
          picks=['south-shore-celebration-of-lights-at-the-marshfield-fairgrounds-ma', 'edavilles-winter-wonderland-carver-ma', 'firelight-and-candlelight-winter-after-dark-at-plimoth-patuxet-plymouth-ma',
                 'light-the-night-at-brewster-gardens-plymouth-ma', 'christmas-designer-show-house-at-the-daniel-webster-estate-marshfield-ma', 'santas-pj-party-drive-thru-at-the-daniel-webster-estate-marshfield-ma',
