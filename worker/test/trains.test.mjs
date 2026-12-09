@@ -532,6 +532,23 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("outbound links only on ride pages");
 }
 
+/* 6h3. Dec 9 2026: two trains with one name (the A&M's Holiday Express from Springdale and Van Buren) carry their town in
+   the opener and in the Event names, sub-events included */
+{
+  const mus = "/museums/arkansas-and-missouri-railroad-springdale";
+  const hx = (id, town) => ride({ id, state: "arkansas", st: "AR", tz: "-06:00", name: "Holiday Express Pajama Train at Arkansas & Missouri Railroad", headline: town, town, railroad: "Arkansas & Missouri Railroad", station: `${town} depot`, season: "December 2026", dates: ["2026-12-12", "2026-12-13"], times: ["11:00"], exact: true, museum: mus, page: `/christmas-train-rides/arkansas/hx-${town.toLowerCase().replace(/ /g, "-")}`, anchor: `ride-${id}` });
+  const D2 = { ...DATA, trains: [...DATA.trains, hx("ar-springdale", "Springdale"), hx("ar-vanburen", "Van Buren")] };
+  const T2 = TR.trIndex(D2, null);
+  const pg = `<html><head><title>x</title><meta name="description" content="x"></head><body><h1 class="entry-title">x</h1><div class="rtt-post amx-page"><p class="rtt-post__lede">Old.</p></div></body></html>`;
+  const o = TR.trMuseumXmas(pg, mus, T2);
+  assert.ok(o, "the layer applies");
+  assert.match(o, />Holiday Express Pajama Train from Springdale<\/a>[\s\S]*>Holiday Express Pajama Train from Van Buren<\/a>/, "opener names each train with its town");
+  const ev = JSON.parse(o.match(/id="rtt-mx-ld">([\s\S]*?)<\/script>/)[1])["@graph"];
+  assert.deepEqual(ev.map((e) => e.name).sort(), ["Holiday Express Pajama Train from Springdale at Arkansas & Missouri Railroad", "Holiday Express Pajama Train from Van Buren at Arkansas & Missouri Railroad"]);
+  for (const e of ev) for (const x of e.subEvent || []) assert.ok(x.name.startsWith(e.name), "sub-event names follow: " + x.name);
+  ok("same-name trains are told apart by town, in the schema too");
+}
+
 /* 6h2. Dec 8 2026: a ride whose museum guide is finished (researched hook) links to it under the ticket button */
 {
   const mus = "/museums/colebrookdale-railroad-boyertown-pennsylvania";
