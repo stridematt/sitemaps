@@ -20,10 +20,10 @@
     copy: 'v10_family'
   };
   var LINKS = [
-    { id: 'book', icon: '📖', t: 'Get the book', s: 'Rally Takes the Train on Amazon', href: 'https://www.amazon.com/Rally-Takes-Train-Kelsey-Lizee/dp/B0BLJG8VKL', ext: 1 },
-    { id: 'trains', icon: '🚂', t: 'Find a Christmas train', s: 'Holiday train rides near you', href: '/christmas-train-rides' },
-    { id: 'events', icon: '🎄', t: 'Find a Christmas event', s: 'Lights, Santa, shows and more', href: '/christmas-events-for-kids' },
-    { id: 'live', icon: '🌍', t: 'Watch Christmas live', s: 'Happening now around the world', href: '/christmas-live-around-the-world' }
+    { id: 'book', t: 'Get the book', s: 'Rally Takes the Train on Amazon', href: 'https://www.amazon.com/Rally-Takes-Train-Kelsey-Lizee/dp/B0BLJG8VKL', ext: 1 },
+    { id: 'trains', t: 'Find a Christmas train', s: 'Holiday train rides near you', href: '/christmas-train-rides' },
+    { id: 'events', t: 'Find a Christmas event', s: 'Lights, Santa, shows and more', href: '/christmas-events-for-kids' },
+    { id: 'live', t: 'Watch Christmas live', s: 'Happening now around the world', href: '/christmas-live-around-the-world' }
   ];
   /* ===================================================================== */
 
@@ -96,7 +96,8 @@
     if (GEO && GEO.where && C.src === 'none') C = { city: GEO.where, st: GEO.cc === 'US' || GEO.cc === 'CA' || GEO.cc === 'AU' ? GEO.st || '' : '', src: 'ip' };
   }
   // the "near you" block only when it is about the city on screen
-  function local() { return !!(GEO && GEO.where && (C.src === 'ip' || fold(GEO.where) === fold(C.city))); }
+  function local() { return !!(GEO && GEO.where && (C.src === 'ip' || C.src === 'gps' || fold(GEO.where) === fold(C.city))); }
+  function canLocate() { return !!(navigator.geolocation && W.isSecureContext !== false); }
   function cityLabel() { return C.city ? C.city + (C.st && C.st.length <= 3 ? ', ' + C.st : '') : ''; }
 
   /* ---------- analytics: GA4 + GTM (+ Ads, Meta, TikTok on a lead), as v8 ---------- */
@@ -161,18 +162,15 @@
     + '.rxp-story p{margin:0 0 8px}.rxp-story p:last-child{margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--green)}'
     + '.rxp-sec{margin:14px 18px 0}'
     + '.rxp-k{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}'
-    + '.rxp-k svg{width:14px;height:14px;flex:none}'
     + '.rxp-k i{font-style:normal;margin-left:auto;padding:3px 8px;border-radius:99px;background:var(--sand);color:var(--green);letter-spacing:0;text-transform:none;font-size:12px}'
     + '.rxp-near{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}'
     + '.rxp-near li+li{border-top:1px solid var(--line)}'
     + '.rxp-near a{display:flex;align-items:center;gap:11px;min-height:56px;padding:10px 12px;color:var(--ink);text-decoration:none}'
     + '.rxp-near a:hover{background:#fffaf1}.rxp-near a:focus-visible{outline:3px solid var(--green);outline-offset:-3px}'
-    + '.rxp-ni{flex:none;width:34px;height:34px;border-radius:10px;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:18px}'
     + '.rxp-nt{flex:1 1 auto;min-width:0}.rxp-nt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.3;color:var(--green)}'
     + '.rxp-nt small{display:block;margin-top:1px;font-size:12.5px;line-height:1.35;color:var(--soft)}'
     + '.rxp-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:#e7f1ea;color:#1f5a35;font-weight:800;font-size:11px;vertical-align:1px}'
     + '.rxp-tag--bk{background:#fdeaea;color:var(--red2)}'
-    + '.rxp-chev{flex:none;color:var(--red);font-size:20px;line-height:1}'
     + '.rxp-f{margin:16px 18px 0;padding:16px 14px 12px;border-radius:18px;background:var(--sand);border:1px solid var(--line)}'
     + '.rxp-fh{margin:0 0 3px;font-size:17px;line-height:1.25;font-weight:800;color:var(--green)}'
     + '.rxp-fs{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--soft)}'
@@ -182,24 +180,28 @@
     + '.rxp-i:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(31,59,45,.14)}'
     + '.rxp-i[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.1)}'
     + '.rxp-city{display:flex;align-items:center;gap:6px;margin:-2px 0 10px 2px;font-size:13.5px;color:var(--ink)}'
-    + '.rxp-city svg{width:15px;height:15px;color:var(--red);flex:none}'
     + '.rxp-city button{margin:0 0 0 2px;padding:8px 4px;border:0;background:none;color:var(--green);font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer}'
     + '.rxp-b{display:flex;align-items:center;justify-content:center;width:100%!important;min-height:54px;margin:2px 0 0;padding:12px 16px;border:0;border-radius:13px;background:var(--red);color:#fff;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px -10px rgba(200,16,46,.75)}'
     + '.rxp-b:hover{background:var(--red2)}.rxp-b:focus-visible{outline:3px solid var(--green);outline-offset:3px}.rxp-b[disabled]{opacity:.85;cursor:default}'
+    + '.rxp-loc{display:flex;align-items:center;justify-content:center;width:100%!important;min-height:46px;margin:0 0 10px;padding:10px 14px;border:1.5px solid var(--green);border-radius:13px;background:#fff;color:var(--green);font:inherit;font-size:15px;font-weight:800;cursor:pointer}'
+    + '.rxp-loc:hover{background:#eef4ef}.rxp-loc:focus-visible,.rxp-loc-l:focus-visible,.rxp-go:focus-visible{outline:3px solid var(--green);outline-offset:2px}.rxp-loc[disabled]{opacity:.7;cursor:default}'
+    + '.rxp-ask .rxp-p{margin:0 0 10px;font-size:14.5px}.rxp-ask .rxp-loc{margin:0}'
+    + '.rxp-go{display:flex;align-items:center;justify-content:center;min-height:48px;margin:10px 0 0;padding:10px 14px;border-radius:13px;background:var(--green);color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none}'
+    + '.rxp-go:hover{background:#163024;color:#fff}'
+    + '.rxp-not{margin:8px 0 0;font-size:13.5px;color:var(--soft);text-align:center}'
+    + '.rxp-loc-l{margin:0;padding:6px 2px;border:0;background:none;color:var(--green);font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer}'
     + '.rxp-e{margin:8px 0 0;font-size:13px;color:var(--red);text-align:center}.rxp-e:empty{display:none}'
     + '.rxp-fine{margin:8px 0 0;font-size:12px;line-height:1.5;color:#6b6157;text-align:center}'
     + '.rxp-fine a{color:inherit;text-decoration:underline;text-underline-offset:2px}'
     + '.rxp-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}'
     + '.rxp-ok{margin:16px 18px 0;padding:18px 14px;border-radius:18px;background:#eef6f0;border:1px solid #cfe3d5;text-align:center}'
     + '.rxp-ok[hidden],.rxp-f[hidden]{display:none}'
-    + '.rxp-ck{width:48px;height:48px;margin:0 auto 8px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center}.rxp-ck svg{width:24px;height:24px}'
     + '.rxp-ok h3{margin:0 0 4px;font-family:Fraunces,Georgia,serif;font-size:23px;line-height:1.15;font-weight:600;color:var(--green)}.rxp-ok h3:focus{outline:none}'
     + '.rxp-ok p{margin:0;font-size:14px;line-height:1.45;color:var(--soft)}'
     + '.rxp-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}'
-    + '.rxp-tile{position:relative;display:flex;flex-direction:column;gap:5px;height:100%;min-height:92px;padding:11px 11px 12px;border-radius:15px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none}'
-    + '.rxp-tile:hover{border-color:var(--gold)}.rxp-tile:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
-    + '.rxp-ti{font-size:22px;line-height:1}.rxp-tile b{font-size:14px;line-height:1.25;color:var(--green)}.rxp-tile small{font-size:12px;line-height:1.35;color:var(--soft)}'
-    + '.rxp-tile .rxp-chev{position:absolute;top:9px;right:10px;font-size:18px}'
+    + '.rxp-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:100%;min-height:68px;padding:11px 10px;border-radius:14px;background:#fff;border:1.5px solid var(--green);color:var(--ink);text-align:center;text-decoration:none}'
+    + '.rxp-tile:hover{background:var(--green)}.rxp-tile:hover b,.rxp-tile:hover small{color:#fff}.rxp-tile:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
+    + '.rxp-tile b{font-size:14.5px;line-height:1.25;font-weight:800;color:var(--green)}.rxp-tile small{font-size:12px;line-height:1.35;color:var(--soft)}'
     + '.rxp-end{height:18px}'
     + '.rxp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}'
     // computers: the bar is a card in the bottom right corner and the card opens from it
@@ -224,9 +226,7 @@
   var ico = {
     up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
-    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
-    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
 
   /* ---------- words that use what we know about where they are ---------- */
@@ -261,18 +261,28 @@
       + '<span class="rxp-up" aria-hidden="true">' + ico.up + '</span></button>'
       + '<button type="button" class="rxp-pkx" aria-label="Not now">' + ico.x + '</button>';
   }
+  // no list for this visitor (outside the U.S., or the page is about another city): offer to look around them
+  function askHtml() {
+    if (!canLocate() || C.src === 'gps') return '';
+    return '<section class="rxp-sec rxp-ask" aria-labelledby="rxp-ah"><h3 class="rxp-k" id="rxp-ah">Christmas events near you</h3>'
+      + '<p class="rxp-p">Share your location and we\u2019ll show you what\u2019s on near you this week, and fill in your city.</p>'
+      + '<button type="button" class="rxp-loc" data-rxp-loc>Share my location</button></section>';
+  }
   function nearHtml() {
-    if (!local()) return '';
+    if (!local()) return askHtml();
     var E = GEO.ev, T = GEO.tr, L = GEO.live, rows = [];
     (E && E.top || []).forEach(function (e) {
       var bits = [when(e.nx, E.day), e.mi >= 2 ? e.mi + ' mi' : e.city].filter(Boolean).join(' · ');
-      rows.push('<li><a href="' + esc(e.u) + '" data-rxp-go="near_event"><span class="rxp-ni" aria-hidden="true">🎄</span><span class="rxp-nt"><b>' + esc(e.nm) + '</b><small>' + esc(bits) + (e.free ? ' <span class="rxp-tag">Free</span>' : '') + '</small></span><span class="rxp-chev" aria-hidden="true">›</span></a></li>');
+      rows.push('<li><a href="' + esc(e.u) + '" data-rxp-go="near_event"><span class="rxp-nt"><b>' + esc(e.nm) + '</b><small>' + esc(bits) + (e.free ? ' <span class="rxp-tag">Free</span>' : '') + '</small></span></a></li>');
     });
-    if (T && T.u) rows.push('<li><a href="' + esc(T.u) + '" data-rxp-go="near_train"><span class="rxp-ni" aria-hidden="true">🚂</span><span class="rxp-nt"><b>' + esc(T.nm) + '</b><small>' + esc(['Christmas train', T.mi != null ? T.mi + ' mi' : T.town].filter(Boolean).join(' · ')) + (T.bk ? ' <span class="rxp-tag rxp-tag--bk">Book instantly</span>' : '') + '</small></span><span class="rxp-chev" aria-hidden="true">›</span></a></li>');
-    if (L && L.hub) rows.push('<li><a href="/christmas-live-around-the-world?city=' + esc(L.hub) + '" data-rxp-go="near_live"><span class="rxp-ni" aria-hidden="true">🎥</span><span class="rxp-nt"><b>Christmas live in ' + esc(L.city) + '</b><small>' + (L.n > 1 ? num(L.n) + ' videos filmed near you' : 'Videos filmed near you') + '</small></span><span class="rxp-chev" aria-hidden="true">›</span></a></li>');
-    if (!rows.length) return '';
+    if (T && T.u) rows.push('<li><a href="' + esc(T.u) + '" data-rxp-go="near_train"><span class="rxp-nt"><b>' + esc(T.nm) + '</b><small>' + esc(['Christmas train', T.mi != null ? T.mi + ' mi' : T.town].filter(Boolean).join(' · ')) + (T.bk ? ' <span class="rxp-tag rxp-tag--bk">Book instantly</span>' : '') + '</small></span></a></li>');
+    if (L && L.hub) rows.push('<li><a href="/christmas-live-around-the-world?city=' + esc(L.hub) + '" data-rxp-go="near_live"><span class="rxp-nt"><b>Christmas live in ' + esc(L.city) + '</b><small>' + (L.n > 1 ? num(L.n) + ' videos filmed near you' : 'Videos filmed near you') + '</small></span></a></li>');
+    if (!rows.length) return askHtml();
     var cnt = E && E.wk >= 3 ? num(E.wk) + ' this weekend' : E && E.n ? num(E.n) + ' coming up' : '';
-    return '<section class="rxp-sec" aria-labelledby="rxp-nh"><h3 class="rxp-k" id="rxp-nh">' + ico.pin + (formOpen && !subscribed ? 'This week near ' : 'Near ') + esc(GEO.where) + (cnt ? '<i>' + cnt + '</i>' : '') + '</h3><ul class="rxp-near">' + rows.join('') + '</ul></section>';
+    return '<section class="rxp-sec" aria-labelledby="rxp-nh"><h3 class="rxp-k" id="rxp-nh">' + (formOpen && !subscribed ? 'This week near ' : 'Near ') + esc(GEO.where) + (cnt ? '<i>' + cnt + '</i>' : '') + '</h3><ul class="rxp-near">' + rows.join('') + '</ul>'
+      + (GEO.go ? '<a class="rxp-go" href="' + esc(GEO.go) + '" data-rxp-go="near_all">See all Christmas events near ' + esc(GEO.where) + '</a>' : '')
+      + (C.src !== 'gps' && canLocate() ? '<p class="rxp-not">Not quite where you are? <button type="button" class="rxp-loc-l" data-rxp-loc>Share my location</button></p>' : '')
+      + '</section>';
   }
   function tileSub(x) {
     var E = local() && GEO.ev;
@@ -283,7 +293,8 @@
   }
   function tilesHtml() {
     return '<section class="rxp-sec" aria-labelledby="rxp-th"><h3 class="rxp-k" id="rxp-th">Explore Rally Takes the Train</h3><ul class="rxp-tiles">' + LINKS.map(function (x) {
-      return '<li><a class="rxp-tile" href="' + esc(x.href) + '" data-rxp-go="' + x.id + '"' + (x.ext ? ' target="_blank" rel="noopener"' : '') + '><span class="rxp-ti" aria-hidden="true">' + x.icon + '</span><b>' + esc(x.t) + '</b><small>' + esc(tileSub(x)) + (x.ext ? '<span class="rxp-sr"> (opens in a new tab)</span>' : '') + '</small><span class="rxp-chev" aria-hidden="true">›</span></a></li>';
+      var href = x.id === 'events' && local() && GEO.go ? GEO.go : x.href;
+      return '<li><a class="rxp-tile" href="' + esc(href) + '" data-rxp-go="' + x.id + '"' + (x.ext ? ' target="_blank" rel="noopener"' : '') + '><b>' + esc(x.t) + '</b><small>' + esc(tileSub(x)) + (x.ext ? '<span class="rxp-sr"> (opens in a new tab)</span>' : '') + '</small></a></li>';
     }).join('') + '</ul></section>';
   }
   function formHtml() {
@@ -295,13 +306,14 @@
       + '<label class="rxp-l" for="rxp-em">Email</label>'
       + '<input class="rxp-i" id="rxp-em" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="name@example.com" aria-describedby="rxp-err" required>'
       + '<div class="rxp-cw"' + (lab ? ' hidden' : '') + '><label class="rxp-l" for="rxp-ct">Your city</label><input class="rxp-i" id="rxp-ct" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Denver" value="' + esc(C.city) + '" enterkeyhint="send" aria-describedby="rxp-err" required></div>'
-      + (lab ? '<p class="rxp-city">' + ico.pin + '<span>Events near <b>' + esc(lab) + '</b></span><button type="button" class="rxp-cc" aria-label="Change city, now ' + esc(lab) + '">Change</button></p>' : '')
+      + (lab ? '<p class="rxp-city"><span>Events near <b>' + esc(lab) + '</b>' + (C.src === 'gps' ? ' (your location)' : '') + '</span><button type="button" class="rxp-cc" aria-label="Change city, now ' + esc(lab) + '">Change</button></p>' : '')
+      + (C.src !== 'gps' && canLocate() ? '<button type="button" class="rxp-loc rxp-loc--f" data-rxp-loc>' + (lab ? 'Not right? Share my location' : 'Share my location') + '</button>' : '')
       + '<input class="rxp-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">'
       + '<button class="rxp-b" type="submit">Send me the weekly picks</button>'
       + '<p class="rxp-e" id="rxp-err" role="alert"></p>'
       + '<p class="rxp-fine">Free. One email a week, and it stops after Christmas. Unsubscribe anytime. <a href="' + CFG.privacyPath + '" target="_blank" rel="noopener">Privacy policy<span class="rxp-sr"> (opens in a new tab)</span></a></p>'
       + '</form>'
-      + '<div class="rxp-ok" role="status"' + (subscribed ? '' : ' hidden') + '><div class="rxp-ck">' + ico.ok + '</div><h3 tabindex="-1">You’re on the list. Merry Christmas.</h3><p>' + (subscribed ? 'Thank you for being here. Where would you like to go?' : 'Your first email comes this week. Where would you like to go first?') + '</p></div>';
+      + '<div class="rxp-ok" role="status"' + (subscribed ? '' : ' hidden') + '><h3 tabindex="-1">You’re on the list. Merry Christmas.</h3><p>' + (subscribed ? 'Thank you for being here. Where would you like to go?' : 'Your first email comes this week. Where would you like to go first?') + '</p></div>';
   }
   function sheetHtml() {
     return '<div class="rxp-sh" role="dialog" aria-modal="true" aria-labelledby="rxp-h" tabindex="-1"><div class="rxp-sc">'
@@ -441,6 +453,7 @@
         if (a.target === '_blank') collapse('link_' + dest);
       });
     });
+    [].forEach.call(root.querySelectorAll('[data-rxp-loc]'), function (b) { b.addEventListener('click', function () { locate(b); }); });
     form = root.querySelector('form'); if (!form) return;
     em = form.querySelector('#rxp-em'); ct = form.querySelector('#rxp-ct'); hp = form.querySelector('.rxp-hp');
     btn = form.querySelector('.rxp-b'); err = form.querySelector('.rxp-e');
@@ -457,6 +470,45 @@
       });
     });
     form.addEventListener('submit', submit);
+  }
+  /* ---------- share my location ---------- */
+  // The browser asks the visitor; the point goes to the Worker, which answers with the closest city in the events
+  // directory and what is on around it (rounded to about 1 km, kept nowhere). A "no" opens the city box instead.
+  function cityBox(msg) {
+    if (!form) return;
+    var w = form.querySelector('.rxp-cw'), line = form.querySelector('.rxp-city');
+    if (w) w.hidden = false; if (line) line.hidden = true;
+    if (msg && err) err.textContent = msg;
+    try { ct.focus(); ct.select(); } catch (e) {}
+  }
+  function redraw(focusSel) {
+    var keep = em ? em.value : '', story = root.querySelector('.rxp-more'), open1 = story && story.getAttribute('aria-expanded') === 'true';
+    root.innerHTML = sheetHtml(); wire();
+    if (em && keep) em.value = keep;
+    if (open1) root.querySelector('.rxp-more').click();
+    var f = focusSel && root.querySelector(focusSel);
+    if (f) { try { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
+  }
+  function locate(btn) {
+    var label = btn.textContent, t0 = Date.now();
+    var back = function (msg) { btn.disabled = false; btn.textContent = label; cityBox(msg); };
+    if (!canLocate()) { back('Type your city and we\u2019ll do the rest.'); return; }
+    btn.disabled = true; btn.textContent = 'Finding you\u2026';
+    track('locate_ask', {});
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var q = '?lat=' + pos.coords.latitude.toFixed(2) + '&lng=' + pos.coords.longitude.toFixed(2);
+      fetch('/rtt/popup/near.json' + q, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.ok || !j.where) { track('locate', { result: 'no_city' }); back('We could not place you. Type your city instead.'); return; }
+        GEO = j; C = { city: j.where, st: /^(US|CA|AU)$/.test(j.cc || '') ? j.st || '' : '', src: 'gps' };
+        LS.set('ke-city', C.city);
+        track('locate', { result: 'ok', has_events: !!(j.ev && j.ev.n), ms: Date.now() - t0 });
+        redraw(root.querySelector('.rxp-f') && !subscribed && formOpen ? '#rxp-em' : '.rxp-go');
+        var go = root.querySelector('.rxp-go'); if (go) try { go.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      }, function () { track('locate', { result: 'error' }); back('We could not place you. Type your city instead.'); });
+    }, function (e) {
+      track('locate', { result: e && e.code === 1 ? 'denied' : 'failed' });
+      back(e && e.code === 1 ? 'No problem. Type your city instead.' : 'We could not find you. Type your city instead.');
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
   D.addEventListener('keydown', function (e) {
     if (!isOpen) return;
@@ -491,7 +543,7 @@
     if (PG) { fill('page_city', PG.city); fill('page_region', PG.st); add('city_matches_page', fold(city) === fold(PG.city) ? 'yes' : 'no'); }
     add('list', 'christmas-weekly-event-alerts'); add('subscribe', 'christmas-weekly-alerts'); add('source', 'site-wide christmas pop-up');
     add('popup_trigger', S.trigger); add('popup_variant', 'peek'); add('popup_copy', CFG.copy); add('popup_locale', 'en');
-    add('city_source', C.src); if (GEO) { add('geo_city', GEO.where); add('geo_region', GEO.st); add('geo_country', GEO.cc); }
+    add('city_source', C.src); if (GEO && GEO.exact) add('location_shared', 'yes'); if (GEO) { add('geo_city', GEO.where); add('geo_region', GEO.st); add('geo_country', GEO.cc); }
     add('privacy_policy', location.origin + CFG.privacyPath); add('device', phone() ? 'mobile' : 'desktop');
     add('time_on_page_s', Math.round((Date.now() - S.t0) / 1000)); add('time_in_popup_s', Math.round((Date.now() - S.openedAt) / 1000));
     add('popup_view_number', LS.get(K.views));
