@@ -1,0 +1,462 @@
+{
+ "_about": "Northern Virginia audit (Dec 8 2026). Same rules as blue-ridge-ledger.json: 2026 date on the host's page, upcoming only on pages, nothing deleted.",
+ "stored": [
+  {
+   "slug": "bull-run-festival-of-lights-and-holiday-village-centreville-va",
+   "status": "confirmed",
+   "dates": "2026-11-14..2027-01-03",
+   "hours": "Mon-Thu 5:30-9:30 pm; Fri-Sun and holidays 5:30-10 pm",
+   "price": "$30 to $45 per vehicle in advance, by date",
+   "src": "https://www.novaparks.com/events/bull-run-festival-of-lights"
+  },
+  {
+   "slug": "mount-vernon-by-candlelight-va",
+   "status": "fix",
+   "nights": [
+    "2026-11-27",
+    "2026-11-28",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22"
+   ],
+   "fix": "select nights, not every night Nov 27 to Dec 22",
+   "src": "https://www.mountvernon.org/plan-your-visit/calendar/events/mount-vernon-by-candlelight"
+  },
+  {
+   "slug": "christmas-illuminations-at-mount-vernon-va",
+   "status": "confirmed",
+   "dates": "2026-12-19..2026-12-20",
+   "note": "illuminations and fireworks",
+   "src": "https://www.mountvernon.org/plan-your-visit/calendar/events/christmas-illuminations-at-mount-vernon"
+  },
+  {
+   "slug": "aladdin-the-christmas-camel-at-mount-vernon-va",
+   "status": "confirmed",
+   "dates": "2026-11-24..2027-01-07",
+   "note": "included with daytime admission",
+   "src": "https://www.mountvernon.org/plan-your-visit/calendar/events/aladdin-the-camel"
+  },
+  {
+   "slug": "vre-santa-train-manassas-va",
+   "status": "confirmed",
+   "start": "2026-12-12",
+   "note": "SOLD OUT per VRE; Manassas departures 8:30, 10, 11:30 am and 1 pm",
+   "src": "https://www.vre.org/events/santa-trains/"
+  },
+  {
+   "slug": "manassas-ballet-theatre-nutcracker-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-16 19:30",
+    "2026-12-17 19:30",
+    "2026-12-18 19:30",
+    "2026-12-19 15:00",
+    "2026-12-19 19:30",
+    "2026-12-20 15:00",
+    "2026-12-20 19:30",
+    "2026-12-21 15:00",
+    "2026-12-22 15:00",
+    "2026-12-23 15:00"
+   ],
+   "venue": "Hylton Performing Arts Center, Merchant Hall, 10960 George Mason Cir, Manassas",
+   "src": "https://hylton.calendar.gmu.edu/manassas-ballet-theatre-nutcracker"
+  },
+  {
+   "slug": "ice-skating-at-harris-pavilion-manassas-va",
+   "status": "fix",
+   "dates": "2026-12-01..2027-02-28",
+   "fix": "opens Dec 1, not Nov 20; closed Christmas Day",
+   "src": "https://www.manassasva.gov/parks_culture_and_recreation/ice_skating.php"
+  },
+  {
+   "slug": "waterskiing-santa-show-at-the-alexandria-waterfront-va",
+   "status": "confirmed",
+   "start": "2026-12-24 13:00",
+   "venue": "Waterfront Park, 1A Prince St, Alexandria",
+   "price": "free to watch",
+   "src": "https://visitalexandria.com/events/waterskiing-santa-show-2/"
+  },
+  {
+   "slug": "santa-photos-at-springfield-town-center-va",
+   "status": "fix",
+   "dates": "2026-11-13..2026-12-24",
+   "fix": "starts Nov 13; pet photos Mondays through Dec 14",
+   "src": "https://www.springfieldtowncenter.com/santa"
+  },
+  {
+   "slug": "letters-to-santa-at-north-pole-express-mailboxes-occoquan-va",
+   "status": "omit",
+   "why": "started Nov 21; no 2026 end date on the town's site, so we can't say it's still running"
+  },
+  {
+   "slug": "the-santa-experience-middleburg-va",
+   "status": "omit",
+   "why": "no 2026 date on Salamander's own pages"
+  },
+  {
+   "slug": "holiday-walk-of-lights-at-neabsco-regional-park-woodbridge-va",
+   "status": "confirmed",
+   "dates": "2026-12-01..2026-12-30",
+   "note": "select nights; free; sensory-friendly night Dec 1",
+   "src": "https://www.pwcva.gov/events/holiday-walk-lights-42"
+  },
+  {
+   "slug": "selfies-with-santa-south-riding-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-11 16:00",
+    "2026-12-12 11:00"
+   ],
+   "fix": "Dec 11 and 12 only (stored to Dec 13)",
+   "src": "https://www.southriding.net/events/"
+  },
+  {
+   "slug": "starry-nights-and-winter-lights-sterling-va",
+   "status": "confirmed",
+   "dates": "2026-12-05..2027-01-03",
+   "hours": "5-8 pm",
+   "note": "Claude Moore Park, Franklin Park and Hanson Regional Park",
+   "src": "https://www.visitloudoun.org/event/starry-nights-%26-winter-lights/53106/"
+  },
+  {
+   "slug": "gumdrop-square-at-old-town-warrenton-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-11 18:00",
+    "2026-12-12 11:00",
+    "2026-12-13 13:00",
+    "2026-12-18 18:00",
+    "2026-12-19 11:00",
+    "2026-12-20 13:00"
+   ],
+   "fix": "Fri 6-8 pm, Sat 11 am-3 pm, Sun 1-4 pm",
+   "src": "https://oldtownwarrenton.org/gumdrop-square"
+  },
+  {
+   "slug": "winter-wonderland-at-burke-lake-park-fairfax-station-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-12 11:00",
+    "2026-12-13 11:00",
+    "2026-12-19 11:00",
+    "2026-12-20 11:00"
+   ],
+   "fix": "weekends only, 11 am-5 pm",
+   "price": "$20 to $25",
+   "src": "https://www.fairfaxcounty.gov/parks/burke-lake/winter-wonderland/122026"
+  },
+  {
+   "slug": "holiday-on-the-farm-at-frying-pan-farm-park-herndon-va",
+   "status": "confirmed",
+   "dates": "2026-12-05..2026-12-19",
+   "note": "select Friday and Saturday nights from 4:30 pm",
+   "price": "$12 online, $15 at the door; includes a wagon ride",
+   "src": "https://fryingpanfarmpark.com/events/holiday-on-the-farm-2026.html"
+  },
+  {
+   "slug": "holidays-through-the-ages-at-rippon-lodge-woodbridge-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-11 10:00",
+    "2026-12-12 10:00",
+    "2026-12-13 10:00",
+    "2026-12-14 10:00",
+    "2026-12-18 10:00",
+    "2026-12-19 10:00",
+    "2026-12-20 10:00",
+    "2026-12-21 10:00",
+    "2026-12-26 10:00",
+    "2026-12-27 10:00",
+    "2026-12-28 10:00"
+   ],
+   "fix": "set days, 10 am-3 pm; guided tours 11 am and 2 pm",
+   "price": "$5; under 6 free",
+   "src": "https://www.pwcva.gov/events/holidays-through-ages-rippon-lodge-26"
+  },
+  {
+   "slug": "christmas-carriage-rides-in-historic-downtown-manassas-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-13 10:00",
+    "2026-12-20 10:00"
+   ],
+   "fix": "Sundays 10 am-2 pm from The Manassas Museum, not the depot; free",
+   "src": "https://historicmanassas.org/holiday-market/"
+  },
+  {
+   "slug": "holidays-at-the-national-museum-of-the-marine-corps-triangle-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-11 19:00",
+    "2026-12-12 11:00",
+    "2026-12-15 14:30"
+   ],
+   "fix": "Quantico Marine Band concert Dec 11 7 pm and Dec 12 1:30 pm; Family Day with Santa Dec 12 11 am-3 pm and Dec 15 2:30-6:30 pm; free photos",
+   "src": "https://www.marineheritage.org/holidays-at-the-museum"
+  },
+  {
+   "slug": "herndon-wintermarkt-on-lynn-street-va",
+   "status": "confirmed",
+   "start": "2026-12-12 12:00",
+   "end": "18:00",
+   "price": "free",
+   "src": "https://herndonwintermarkt.com/faq/"
+  },
+  {
+   "slug": "purcellville-holiday-parade-va",
+   "status": "fix",
+   "start": "2026-12-12 12:00",
+   "fix": "add noon start",
+   "price": "free",
+   "src": "https://www.purcellvilleva.gov/CivicAlerts.aspx?AID=3620"
+  },
+  {
+   "slug": "stafford-christmas-parade-va",
+   "status": "fix",
+   "start": "2026-12-19 15:00",
+   "venue": "John Lee Pratt Memorial Park, 120 River Rd, Fredericksburg",
+   "fix": "add 3 pm start and park address",
+   "price": "free",
+   "src": "https://staffordchristmasparade.com/"
+  },
+  {
+   "slug": "the-nutcracker-with-the-fairfax-symphony-and-fairfax-ballet-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-19 16:00",
+    "2026-12-20 16:00"
+   ],
+   "src": "https://cfa.calendar.gmu.edu/the-nutcracker-with-the-fairfax-symphony-and-fairfax-ballet"
+  },
+  {
+   "slug": "conservatory-ballet-the-nutcracker-mclean-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-12 13:30",
+    "2026-12-12 17:30",
+    "2026-12-13 11:30",
+    "2026-12-13 15:00"
+   ],
+   "src": "https://conservatoryballet.org/nutcracker/"
+  },
+  {
+   "slug": "old-town-alexandria-christmas-market-and-holiday-craft-show-va",
+   "status": "omit",
+   "why": "no 2026 date anywhere (2024 and 2025 listings only); our Dec 12 date has no source"
+  },
+  {
+   "slug": "ballston-holiday-market-at-welburn-square-arlington-va",
+   "status": "fix",
+   "start": "2026-12-11 15:00",
+   "end": "19:00",
+   "venue": "Welburn Square, 909 N Taylor St, Arlington",
+   "fix": "name, venue and time were empty in our data",
+   "src": "https://www.ballstonva.org/event/ballston-holiday-market/"
+  },
+  {
+   "slug": "miracle-on-23rd-street-at-melwood-arlington-va",
+   "status": "fix",
+   "start": "2026-12-11 17:00",
+   "end": "20:00",
+   "venue": "Melwood Arlington, 750 23rd St S",
+   "fix": "add time",
+   "src": "https://melwood.org/event/miracle-on-23rd-street-2026/"
+  },
+  {
+   "slug": "ravel-dance-studio-the-nutcracker-reston-va",
+   "status": "omit",
+   "why": "no 2026 date on the studio's or Reston Community Center's pages"
+  },
+  {
+   "slug": "holiday-open-house-at-walker-nature-center-reston-va",
+   "status": "fix",
+   "start": "2026-12-13 13:00",
+   "end": "16:00",
+   "price": "free",
+   "fix": "add time and free",
+   "src": "https://www.reston.org/Calendar.aspx?EID=1564"
+  },
+  {
+   "slug": "one-hunters-woods-jingle-and-mingle-reston-va",
+   "status": "fix",
+   "start": "2026-12-12 10:00",
+   "end": "10:45",
+   "price": "free",
+   "fix": "holiday sing-along and community coffee; add time",
+   "src": "https://restoncommunitycenter.com/event/one-hunters-woods-jingle-mingle/"
+  },
+  {
+   "slug": "saturday-cinema-the-polar-express-chantilly-va",
+   "status": "fix",
+   "start": "2026-12-12 14:00",
+   "end": "16:00",
+   "venue": "Chantilly Regional Library, 4000 Stringfellow Rd",
+   "src": "https://librarycalendar.fairfaxcounty.gov/event/17361081"
+  },
+  {
+   "slug": "santa-story-time-at-dale-city-library-va",
+   "status": "fix",
+   "start": "2026-12-09 10:30",
+   "end": "11:15",
+   "venue": "Dale City Library, 4249 Dale Blvd",
+   "note": "time from event listings; PWC library page to link",
+   "src": "https://www.pwcva.gov/department/library"
+  },
+  {
+   "slug": "santa-visits-family-story-time-at-lake-ridge-library-woodbridge-va",
+   "status": "fix",
+   "start": "2026-12-15 10:30",
+   "end": "11:00",
+   "venue": "Lake Ridge Library, 2239 Old Bridge Rd, Woodbridge",
+   "src": "https://www.pwcva.gov/department/library"
+  },
+  {
+   "slug": "build-a-gingerbread-house-middleburg-va",
+   "status": "fix",
+   "start": "2026-12-09 18:00",
+   "end": "20:00",
+   "note": "all ages with a caregiver",
+   "src": "https://loudoun.communico.co/event/17217569"
+  },
+  {
+   "slug": "christmas-craft-market-chantilly-va",
+   "status": "fix",
+   "start": "2026-12-12 09:00",
+   "end": "12:00",
+   "venue": "Community Baptist Church, 43100 Center St",
+   "src": "https://cbc4me.org/event/christmas-craft-market-2/"
+  },
+  {
+   "slug": "community-christmas-celebration-chantilly-va",
+   "status": "fix",
+   "start": "2026-12-20 17:00",
+   "end": "19:00",
+   "venue": "Community Baptist Church, 43100 Center St",
+   "src": "https://cbc4me.org/"
+  },
+  {
+   "slug": "historic-holiday-concert-at-brentsville-courthouse-va",
+   "status": "fix",
+   "start": "2026-12-11 19:00",
+   "end": "20:30",
+   "price": "free; no tickets needed",
+   "note": "Brentsville District High School Choir, then a bonfire sing-along",
+   "src": "https://www.pwcva.gov/events/historic-holiday-concert-brentsville-0"
+  },
+  {
+   "slug": "photos-with-santa-at-chinn-aquatics-and-fitness-center-woodbridge-va",
+   "status": "fix",
+   "start": "2026-12-19 14:00",
+   "end": "16:00",
+   "fix": "add time; address 13025 Chinn Park Dr confirmed",
+   "src": "https://parksandrec.pwcgov.org/webtrac/web/iteminfo.html?Module=AR&FMID=218649711"
+  },
+  {
+   "slug": "christmas-model-train-show-by-rappahannock-model-railroaders-stafford-va",
+   "status": "fix",
+   "sessions": [
+    "2026-12-12 09:00",
+    "2026-12-13 10:00"
+   ],
+   "fix": "name, venue and hours were empty; Sat 9 am-5 pm, Sun 10 am-4 pm; Santa Sat 11-3, Sun 11-2; at the Eagles Lodge (address to confirm)",
+   "src": "https://www.rmrailroaders.com/schedule-of-events"
+  },
+  {
+   "slug": "cookies-with-santa-at-jeff-rouse-swim-and-sport-center-stafford-va",
+   "status": "fix",
+   "start": "2026-12-10 17:30",
+   "end": "19:30",
+   "venue": "Jeff Rouse Swim and Sport Center, 1600 Mine Rd, Stafford",
+   "fix": "name, venue and time were empty",
+   "src": "https://www.rousecenter.com/upcoming-events/cookies-with-santa"
+  },
+  {
+   "slug": "candy-cane-hunt-at-government-island-stafford-va",
+   "status": "fix",
+   "start": "2026-12-12",
+   "venue": "Government Island, 191 Coal Landing Rd, Stafford",
+   "fix": "name and venue were empty; registration required; time not listed",
+   "src": "https://www.tourstaffordva.com/stafford-for-the-holidays/"
+  },
+  {
+   "slug": "santa-at-manassas-mall-va",
+   "status": "confirmed",
+   "dates": "2026-11-27..2026-12-24",
+   "note": "hours vary by date",
+   "src": "https://www.manassasmall.com/events/santa-photo-hours-at-manassas-mall/"
+  },
+  {
+   "slug": "winterfest-market-and-ice-rink-south-riding-va",
+   "status": "fix",
+   "start": "2026-12-12 11:00",
+   "end": "19:00",
+   "note": "artisan market, outdoor ice rink and a holiday train",
+   "src": "https://www.southriding.net/sr-events/winter-market-and-ice-rink/"
+  },
+  {
+   "slug": "winterfest-enchanted-light-stroll-south-riding-va",
+   "status": "omit",
+   "why": "no 2026 dates for the light stroll on South Riding's own pages"
+  },
+  {
+   "slug": "holiday-songs-and-winter-stories-fairfax-va",
+   "status": "fix",
+   "start": "2026-12-19 10:30",
+   "venue": "City of Fairfax Regional Library, 10360 North St",
+   "fix": "one session on Dec 19, not a Dec 19-26 run",
+   "src": "https://librarycalendar.fairfaxcounty.gov/event/17249656"
+  },
+  {
+   "slug": "new-years-eve-pre-party-palooza-at-central-library-manassas-va",
+   "status": "omit",
+   "why": "not on the Prince William library's own calendar for Dec 31"
+  },
+  {
+   "slug": "the-nutcracker-after-midnight-sbdcrc-school-of-dance-winter-woodbridge-va",
+   "status": "fix",
+   "start": "2026-12-19 15:30",
+   "end": "17:30",
+   "note": "doors 3 pm; no tickets at the door",
+   "src": "https://occoquandistrict.net/event/sbdcrc-school-of-dances-the-nutcracker-after-midnight/"
+  }
+ ],
+ "new": [
+  {
+   "name": "Santa Claus Comes to Kingstowne",
+   "start": "2026-12-11 15:00",
+   "venue": "Kingstowne Regional Library",
+   "src": "https://librarycalendar.fairfaxcounty.gov/event/17094483"
+  },
+  {
+   "name": "Gingerbread House Maker Session, Kings Park Library",
+   "sessions": [
+    "2026-12-12 10:00",
+    "2026-12-12 11:30"
+   ],
+   "note": "registration",
+   "src": "https://librarycalendar.fairfaxcounty.gov/event/17315053"
+  },
+  {
+   "name": "Winter Festival, Pohick Regional Library",
+   "start": "2026-12-13 16:00",
+   "src": "https://librarycalendar.fairfaxcounty.gov/event/17763442"
+  },
+  {
+   "name": "Blue Sky Puppet Theatre: Rufus the Red-Nosed Reindeer, Centreville Regional Library",
+   "start": "2026-12-19 11:00",
+   "src": "https://librarycalendar.fairfaxcounty.gov/event/17704112"
+  },
+  {
+   "name": "Santa Claus Is Coming (back) to the Centreville Regional Library",
+   "start": "2026-12-19 14:30",
+   "src": "https://librarycalendar.fairfaxcounty.gov/event/17371099"
+  },
+  {
+   "name": "Movie Matinee and Grinch Activities, Oakton Library",
+   "start": "2026-12-21 14:30",
+   "src": "https://librarycalendar.fairfaxcounty.gov/event/18000937"
+  }
+ ]
+}
