@@ -193,6 +193,8 @@ import coloradoCo from "./colorado-co.js";
 import eastValleyAz from "./east-valley-az.js";
 import westValleyAz from "./west-valley-az.js";
 import arizonaAz from "./arizona-az.js";
+import utahUt from "./utah-ut.js";
+import nevadaNv from "./nevada-nv.js";
 // Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
@@ -207,6 +209,12 @@ import middleGeorgiaGa from "./middle-georgia-ga.js";
 import georgiaGa from "./georgia-ga.js";
 import johnsonCountyKs from "./johnson-county-ks.js";
 import kansasKs from "./kansas-ks.js";
+import northshoreLa from "./northshore-la.js";
+import acadianaLa from "./acadiana-la.js";
+import louisianaLa from "./louisiana-la.js";
+import fairfieldCountyCt from "./fairfield-county-ct.js";
+import newHavenShorelineCt from "./new-haven-shoreline-ct.js";
+import connecticutCt from "./connecticut-ct.js";
 import northwestArkansasAr from "./northwest-arkansas-ar.js";
 import arkansasAr from "./arkansas-ar.js";
 
@@ -219,6 +227,7 @@ import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
+import mississippiMs from "./mississippi-ms.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -407,5 +416,20 @@ WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
 WK_CITIES.push(tulsaOk, oklahomaOk);
 // Dec 10 2026: Kansas (state autopilot): the Overland Park and Johnson County guide and the state guide (docs/kansas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(johnsonCountyKs, kansasKs);
+// Dec 10 2026: Louisiana (state autopilot): two region guides and the state guide (docs/louisiana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northshoreLa, acadianaLa, louisianaLa);
+// Dec 10 2026: Connecticut (state autopilot): two region guides and the state guide (docs/connecticut-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(fairfieldCountyCt, newHavenShorelineCt, connecticutCt);
+// Dec 10 2026: Iowa, the Quad Cities and Cedar Rapids and Iowa City region guides and the state guide (docs/iowa-regions.md), pushed after every other city for the same reason.
+import quadCitiesIa from "./quad-cities-ia.js";
+import cedarRapidsIowaCityIa from "./cedar-rapids-iowa-city-ia.js";
+import iowaIa from "./iowa-ia.js";
+WK_CITIES.push(quadCitiesIa, cedarRapidsIowaCityIa, iowaIa);
+// Dec 10 2026: the Utah state guide (docs/utah-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(utahUt);
+// Dec 10 2026: the Nevada state guide (docs/nevada-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(nevadaNv);
+// Dec 10 2026: the Mississippi state guide (docs/mississippi-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(mississippiMs);
 // Dec 10 2026: Arkansas (state autopilot): the Fayetteville and Northwest Arkansas guide and the state guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northwestArkansasAr, arkansasAr);

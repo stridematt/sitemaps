@@ -1,0 +1,63 @@
+{
+ "st": "nv",
+ "state": "Nevada",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "California",
+  "Oregon",
+  "Idaho",
+  "Utah",
+  "Arizona"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "nevada": {
+   "file": "pages/nevada-guide.html",
+   "path": "/nevada-events/best-christmas-activities",
+   "head": "christmas events nevada",
+   "wk_head": "christmas events this weekend nevada",
+   "h1": "Christmas Events in Nevada for Kids, Families and Couples (2026): Henderson, Mesquite, Pahrump and Carson City"
+  }
+ },
+ "existing_heads": {
+  "christmas events las vegas": "/nevada-events/las-vegas/best-christmas-activities",
+  "christmas events reno": "/nevada-events/reno/best-christmas-activities",
+  "christmas train nevada": "/blog/christmas-train-ride-nevada",
+  "santa train boulder city": "/christmas-events/santa-train-at-the-nevada-state-railroad-museum-boulder-city-nv",
+  "santa photos galleria at sunset": "/christmas-events/santa-photos-and-visits-at-galleria-at-sunset-henderson-nv"
+ },
+ "new_events": [],
+ "towns": [
+  "boulder-city",
+  "carson-city",
+  "henderson",
+  "mesquite",
+  "north-las-vegas",
+  "pahrump",
+  "sparks"
+ ],
+ "merge": {
+  "/nevada-events/best-christmas-activities": [
+   "boulder-city",
+   "carson-city",
+   "henderson",
+   "mesquite",
+   "north-las-vegas",
+   "pahrump",
+   "sparks"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/az/pages",
+  "tools/regions/ca/pages",
+  "tools/regions/or/pages"
+ ],
+ "allow_magic": [
+  "Duffy Hudson Presents Christmas Magic",
+  "Duffy the Magic Elf"
+ ],
+ "allow_names": [
+  "Virginia City"
+ ],
+ "_allow_names": "Virginia City is the Nevada town of the V&T railroad (Electric Holiday Train O' Lights)."
+}
