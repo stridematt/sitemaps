@@ -63,7 +63,7 @@ assert.equal((body.match(/data-id="viator-banner"/g) || []).length, 3, "Viator: 
 assert.equal((body.match(/banners\/banners\.js/g) || []).length, 1, "Viator script once");
 assert.ok(!/<ins class="adsbygoogle"/.test(body.replace(/<script[\s\S]*?<\/script>/g, "")), "AdSense units are added only when a section is opened");
 assert.ok(/<details class="rx-d" data-rx-sec="lights">/.test(body), "type sections are folded");
-assert.ok(/<li data-w="[a-z ]*" data-a="[a-z ]*"><article class="rx-card"/.test(body), "cards carry when and who for the filters");
+assert.ok(/<li data-w="[a-z ]*" data-a="[a-z ]*" data-d="\d{4}-\d\d-\d\d" data-p="\d*"><article class="rx-card"/.test(body), "cards carry when, who, next date and price for the filters and sorts");
 assert.ok(/data-rx-w="w"/.test(body) && /data-rx-a="date"/.test(body), "filter buttons");
 assert.equal(X.priceText({ price_text: "", price_low: 51, currency: "EUR", basis: "person" }), "From €51 a person");
 assert.equal(X.audience({ ages: "Adults 21 and up", price_text: "", name: "Lights, Bites & Drinks" }, new Set(["lights"])), "date");
@@ -96,6 +96,14 @@ try {
   assert.ok(t.includes("src:'experiences',hp:f.company.value,t:Math.round(performance.now())") && t.includes('name="company"'), "notify box: tagged experiences, passes the person checks");
   assert.ok(/id="rx-picks-cards" data-rx-clip="3"/.test(t) && /See all \d+ picks/.test(t), "picks: 3, then See all");
   assert.ok(!/font[^;}]*\b1[01](\.\d+)?px/.test(t.slice(t.indexOf('id="rtt-rx-css"'), t.indexOf("</style>", t.indexOf('id="rtt-rx-css"')))), "no text under 12px");
+  assert.ok(/<template data-rx-tpl><ul class="rx-cards rx-cards--sec">/.test(t) && t.includes("function hydrate("), "section cards wait in a template until opened");
+  { const c = X.cardHtml({ ...M.all[0], image: "AbCd123" }, "exp_test");
+    assert.ok(/src="https:\/\/cdn\.filestackcontent\.com\/resize=width:640,height:360,fit:crop\/output=format:webp,quality:70\/AbCd123"/.test(c) && /srcset="[^"]*width:400[^"]*400w, [^"]*640w, [^"]*880w"/.test(c), "card photos: WebP in three widths"); }
+  assert.ok(t.includes('data-rx-p="25"') && t.includes('data-rx-s="soon"') && t.includes('data-rx-s="cheap"') && t.includes("data-rx-reset"), "price chips, sort and reset");
+  assert.ok(t.includes("data-rx-share") && t.includes("navigator.share"), "share button");
+  assert.ok(t.includes("'Today':d===TM?'Tomorrow'"), "Today and Tomorrow tags");
+  assert.ok(t.includes("data-rx-wmore") && t.includes("data-rx-top") && t.includes("data-rx-exact"), "More about this pick, back to top, exact location button");
+  assert.ok(t.includes("display=optional") && t.includes('"Nunito RX"'), "fonts never shift the page");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
   assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
