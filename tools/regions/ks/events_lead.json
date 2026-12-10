@@ -1,0 +1,505 @@
+{
+"/kansas-events/best-christmas-activities": [
+{
+"slug": "a-country-christmas-at-fulton-valley-farms-towanda-ks",
+"raw_name": "A Country Christmas at Fulton Valley Farms",
+"town": "Towanda",
+"tag": "Holiday lights",
+"venue": "Fulton Valley Farms",
+"street": "5079 SW Fulton Road",
+"loc": "Towanda",
+"zip": "",
+"d": [
+[
+"2026-11-27",
+"17:30",
+"",
+"2026-12-30"
+]
+],
+"when": "Select evenings Nov 27 to Dec 30, 2026, 5:30 to 9 pm",
+"cost": "Online general admission from $17.50 adults, $11.50 ages 4 to 11, 3 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"Holiday dinners like Supper with Santa are also offered."
+],
+"tip": "Kids 3 and under get in free; Santa is not there on the dates after Christmas.",
+"host": [
+"Fulton Valley Farms",
+"https://visitwichita.com/events/annual-events/a-country-christmas"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Country Christmas at Fulton Valley Farms in Towanda",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "5079 SW Fulton Road, Towanda, KS ",
+"from": "/kansas-events/best-christmas-activities"
+},
+{
+"slug": "holiday-lights-at-hutchinson-zoo-ks",
+"raw_name": "Holiday Lights at Hutchinson Zoo",
+"town": "Hutchinson",
+"tag": "Christmas lights",
+"venue": "Hutchinson Zoo",
+"street": "6 Emerson Loop E",
+"loc": "Hutchinson",
+"zip": "67501",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-25",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-27",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026 to Sunday, December 27, 2026 (6 dates) (Dates are from the Visit Hutch calendar. The zoo&rsquo;s own page says the lights start Saturday, December 12 and continue on weekend evenings through December 27.)",
+"cost": "$10 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Holiday Lights at the Hutchinson Zoo, formerly Nights Before Christmas, starts Saturday, December 12, 2026. The Visit Hutch calendar lists December 12, 18, 19 and 25 to 27 from 6 to 9 pm, with twinkling light displays, seasonal music, warm treats and family-friendly activities, and the zoo&rsquo;s own page says the lights run on weekend evenings through December 27.",
+"The zoo&rsquo;s page prints $10 per person, with a buy 3 get 1 free offer when tickets are bought in advance. Visit Hutch also lists pedal boats, train rides and live music. The zoo is at 6 Emerson Loop East in Carey Park. Call the zoo&rsquo;s contact on its page for questions about dates."
+],
+"tip": "Buy tickets in advance to use the buy 3 get 1 free offer.",
+"host": [
+"Hutchinson Zoo",
+"https://www.hutchinsonzoo.org/224/Holiday-Lights-2026"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Lights at Hutchinson Zoo",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6 Emerson Loop E, Hutchinson, KS 67501",
+"from": "/kansas-events/best-christmas-activities"
+},
+{
+"slug": "illuminations-at-botanica-wichita-ks",
+"raw_name": "Illuminations at Botanica",
+"town": "Wichita",
+"tag": "Holiday lights",
+"venue": "Botanica",
+"street": "The Wichita Gardens, 701 N. Amidon St.",
+"loc": "Wichita",
+"zip": "",
+"d": [
+[
+"2026-11-23",
+"17:30",
+"",
+"2027-01-02"
+]
+],
+"when": "Nov 23, 2026 to Jan 2, 2027, 5:30 to 10 pm; closed Thanksgiving and Christmas Day",
+"cost": "Ticket required",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa visits on scheduled evenings."
+],
+"tip": "Tickets are required and must be reserved in advance; the gardens are closed on Thanksgiving and Christmas Day.",
+"host": [
+"Botanica, The Wichita Gardens",
+"https://www.visitwichita.com/events/annual-events/illuminations-botanica-wichita"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Illuminations at Botanica in Wichita",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "The Wichita Gardens, 701 N. Amidon St., Wichita, KS ",
+"from": "/kansas-events/best-christmas-activities"
+},
+{
+"slug": "the-nutcracker-a-kansas-ballet-lawrence-ks",
+"raw_name": "The Nutcracker, A Kansas Ballet 2026",
+"town": "Lawrence",
+"tag": "Holiday show",
+"venue": "Lawrence Arts Center",
+"street": "940 New Hampshire Street",
+"loc": "Lawrence",
+"zip": "66044",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "2026: Fri Dec 11, 7 pm; Sat Dec 12 and Sun Dec 13, 2 pm and 7 pm",
+"cost": "$30 in person",
+"free": false,
+"ages": "All ages",
+"body": [
+"The show runs about 1 hour 30 minutes with a 15 minute intermission."
+],
+"tip": "Doors open 30 minutes before the show, and the 2 pm matinees suit younger children.",
+"host": [
+"Lawrence Arts Center",
+"https://lawrenceartscenter.org/?p=45446"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker, A Kansas Ballet in Lawrence",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "940 New Hampshire Street, Lawrence, KS 66044",
+"from": "/kansas-events/best-christmas-activities"
+},
+{
+"slug": "topeka-bible-church-christmas-light-show-ks",
+"raw_name": "Topeka Bible Church Christmas Light Show",
+"town": "Topeka",
+"tag": "Holiday lights",
+"venue": "Topeka Bible Church",
+"street": "1101 SW Mulvane St",
+"loc": "Topeka",
+"zip": "66604",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"22:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 pm; Saturday, December 12, 2026, 6 pm; Sunday, December 13, 2026, 6 pm; Saturday, December 19, 2026 to Thursday, December 31, 2026, 5 pm to 10 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Topeka Bible Church puts on a free light show you watch from your car. The live version runs hourly at 6, 7, 8 and 9 pm on Friday through Sunday, December 11 to 13, with thousands of lights synced to live musicians. Families can see the lights through the building windows, hear the music through the car stereo and watch on a large LED screen.",
+"Extras include free glow sticks, treats for dogs, photo ops with Rudolph, Frosty and other Christmas characters, and a come as you are policy that welcomes pajamas. If you miss the live shows, automated shows run every 30 minutes from 5 to 10 pm each night from December 19 to 31. Tune the radio to 89.1 FM and enjoy the display as many times as you like."
+],
+"tip": "Tune your radio to 89.1 FM and stay in the car. Pajamas are welcome.",
+"host": [
+"Topeka Bible Church",
+"https://www.visittopeka.com/event/live-christmas-light-show-at-topeka-bible-church/30174/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Topeka Bible Church Christmas Light Show",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1101 SW Mulvane St, Topeka, KS 66604",
+"from": "/kansas-events/best-christmas-activities"
+},
+{
+"slug": "wild-lights-at-sedgwick-county-zoo-wichita-ks",
+"raw_name": "Wild Lights at Sedgwick County Zoo",
+"town": "Wichita",
+"tag": "Christmas lights",
+"venue": "Sedgwick County Zoo",
+"street": "5555 W Zoo Blvd",
+"loc": "Wichita",
+"zip": "67212",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-11-29",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-02",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-03",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-09",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-10",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-16",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 20, 2026 (18 dates) (Open Wednesday through Sunday evenings, 6 to 9 pm, with the 2026 run listed through December 20 on Visit Wichita&rsquo;s event calendar.)",
+"cost": "$14 to $21 (Wednesday $14 to $16",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wild Lights returns to the Sedgwick County Zoo with large Asian lantern sculptures that light up the grounds after dark. Families stroll the zoo&rsquo;s pathways past glowing animals, plants and imaginative displays on Wednesday through Sunday evenings from 6 to 9 pm. Visit Wichita&rsquo;s event calendar lists the 2026 run through December 20.",
+"The zoo&rsquo;s page lists Thursday to Sunday tickets at $17 for members and $19 for non-members online, and $19 and $21 at the gate. Wednesday tickets with the Dillons discount are $14 for members and $16 for non-members. The zoo also offers a mobility scooter rental through its ticket site and VIP cart tours."
+],
+"tip": "Wednesday tickets cost less than Thursday to Sunday, so pick a Wednesday evening if your plans are flexible.",
+"host": [
+"Sedgwick County Zoo",
+"https://tickets.scz.org/webstore/shop/viewItems.aspx?cg=events&c=wildlights"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Wild Lights at Sedgwick County Zoo in Wichita",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "5555 W Zoo Blvd, Wichita, KS 67212",
+"from": "/kansas-events/best-christmas-activities"
+},
+{
+"slug": "winfield-isle-of-lights-at-island-park-ks",
+"raw_name": "Winfield Isle of Lights at Island Park",
+"town": "Winfield",
+"tag": "Christmas lights",
+"venue": "Winfield Isle of Lights, Island Park",
+"street": "Winfield",
+"loc": "Winfield",
+"zip": "67156",
+"d": [
+[
+"2026-11-26",
+"18:00",
+"22:00",
+"2026-12-30"
+]
+],
+"when": "Thursday, November 26, 2026 to Wednesday, December 30, 2026, 6 to 10 pm (Open nightly; the Isle of Lights site gives November 15 to December 30.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Winfield Isle of Lights bills itself as one of the best Christmas light displays in the nation. The site says it is open nightly from 6 to 10 pm from November 15 through December 30, 2026, and lists the Winfield Arts and Humanities Council as the host.",
+"The Isle of Lights site does not print a price or a street address. It is set at Island Park in Winfield. Families can plan a drive or walk through the display on any night of the run. Confirm admission and any special nights with the host before you go."
+],
+"tip": "Go any night between 6 and 10 pm, and confirm the price with the host.",
+"host": [
+"Winfield Isle of Lights",
+"https://www.winfieldisleoflights.org/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winfield Isle of Lights at Island Park",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Winfield, KS 67156",
+"from": "/kansas-events/best-christmas-activities"
+},
+{
+"slug": "winter-wonderland-a-celebration-of-lights-benefitting-tarc-topeka-ks",
+"raw_name": "Winter Wonderland: A Celebration of Lights Benefitting TARC",
+"town": "Topeka",
+"tag": "Holiday lights",
+"venue": "Lake Shawnee Campground",
+"street": "3435 SE East Edge Rd",
+"loc": "Topeka",
+"zip": "66605",
+"d": [
+[
+"2026-11-25",
+"18:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Wednesday, November 25, 2026 to Thursday, December 31, 2026 (Sun to Thu 6 to 9 pm, closed Dec 7, 14 and 21, Fri and Sat Dec 18 and 19 open until 10 pm), 6 to 9 pm",
+"cost": "$10 suggested donation per vehicle",
+"free": false,
+"ages": "All ages",
+"body": [
+"It is open Sunday through Thursday from 6 to 9 pm, including Thanksgiving, Christmas and New Year&rsquo;s Eve, and is closed on the first three Mondays of December (Dec 7, 14 and 21). On Friday, December 18 and Saturday, December 19 it stays open from 6 to 10 pm.",
+"Admission is a suggested donation of $10 per vehicle, or $20 for a large van or bus, paid at the gate by cash, check, card or Venmo. No reservations are needed. The display is drive thru only. All donations support TARC, an organization serving children, families and adults with developmental and intellectual disabilities. The site lists Themed nights and special events as not yet released."
+],
+"tip": "It is drive thru only, so stay in the car. No reservation needed.",
+"host": [
+"TARC, Inc",
+"http://www.winterwonderlandtopeka.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winter Wonderland: A Celebration of Lights Benefitting TARC in Topeka",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3435 SE East Edge Rd, Topeka, KS 66605",
+"from": "/kansas-events/best-christmas-activities"
+},
+{
+"slug": "zoo-lights-joy-to-the-world-topeka-ks",
+"raw_name": "Zoo Lights 2026: Joy to the World",
+"town": "Topeka",
+"tag": "Holiday lights",
+"venue": "Topeka Zoo and Conservation Center",
+"street": "635 SW Gage Blvd",
+"loc": "Topeka",
+"zip": "66606",
+"d": [
+[
+"2026-11-20",
+"17:00",
+"",
+"2026-12-27"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, December 27, 2026 (Sun to Thu 5 to 9 pm, Fri and Sat 5 to 10 pm), 5 to 9 pm",
+"cost": "Adults $14, children 3 to 12 $9, under 3 free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The 2026 theme, Joy to the World, adds immersive holiday zones and a Winter Wonderland of illuminated displays and large light installations. Hours are Sunday through Thursday from 5 to 9 pm and Friday and Saturday from 5 to 10 pm, with 5 to 9 pm on Thanksgiving and 5 to 10 pm Dec 23 to 27 and Christmas Day. The last ticket is sold one hour before closing.",
+"Tickets are $14 for adults and $9 for children ages 3 to 12, and younger children are free. Wild Wednesdays on Nov 25 and Dec 2, 9, 16 and 23 are $9 for everyone. Private igloos can be reserved, and festive food and drinks are sold. The zoo itself closes at 4 pm during Zoo Lights."
+],
+"tip": "Wednesdays are $9 for all ages. Dress warmly and check the zoo&rsquo;s special nights calendar.",
+"host": [
+"Topeka Zoo and Conservation Center",
+"https://topekazoo.org/zoo-events/topeka-zoo-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Zoo Lights 2026: Joy to the World in Topeka",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "635 SW Gage Blvd, Topeka, KS 66606",
+"from": "/kansas-events/best-christmas-activities"
+}
+]
+}

@@ -69,3 +69,30 @@ Section heights at 390px (the visitor was near San Diego):
 ## How it was checked
 
 Same-origin iframe at 390 x 844 in Chrome. Three fresh loads with a PerformanceObserver for layout shifts, then a full scroll. The scan covered computed font sizes under 12px, elements wider than 390px outside scrolling containers, links and buttons under 24px tall, image state, JSON-LD parsing, and the copy for "!", dashes, "magical" and "undefined". Robots were checked with a plain fetch of /experiences (no meta robots, no x-robots-tag).
+
+## Re-audit: Dec 10 2026, 2:55 pm Pacific (after 1adc7e0)
+
+Since the first review, bab95f6 (Near you shows 12, then "See all N near you"), d3d4b77 (folded the city directory and the FAQ) and 1adc7e0 (email box) are live.
+
+**Better**
+
+| | Before | Now |
+|---|---|---|
+| Page height at 390px | 33,548px | 21,619px |
+| Near you | 10,686px | 4,942px, then a 48px "See all 25 near you" button |
+| City directory | 5,971px | 669px (folded) |
+| FAQ | 1,815px | 627px |
+| HTML | 896KB | 834KB |
+
+**New: a layout shift on the first visit (CLS 0.108, over the 0.1 line).** `div.rx-find` (the Show experiences near me button) moves up 28px once Fraunces arrives. The hero H1 is `Fraunces, Georgia, serif`, and Georgia is about 7.5% wider, so the hero wraps onto one more line until the font loads. Cached visits score 0.012. The weekend pages had the same problem. The fix shipped there (#956) is a size-adjusted fallback face measured against Fraunces 600:
+
+```css
+@font-face{font-family:"Fraunces Fallback";src:local("Georgia");font-weight:100 900;size-adjust:92.6%}
+/* hero and section headings */ font-family:"Fraunces","Fraunces Fallback",Georgia,serif;
+```
+
+**Still open**
+- **Our picks is 6,108px** (about 7 screens). The "show 12, then See all" pattern from Near you would cut it to about a third.
+- **The train band is still 1,038px**, above every experience. Matt's decision.
+- **Text under 12px:** `.rx-k` 11.5px (48), `dl.rx-why dt` 11.5px (24), filter labels `#rx-fl-w`/`#rx-fl-a` 11.5px, and `li > small` 11.2px (the "Campo · about 40 miles away" lines and the directory counts, 154).
+- **Small taps:** `a.rx-city` 16px (29), `ul.rx-tlist a` 22px (5), breadcrumb 18px. The directory links are 19px (152), but only once the fold is opened.
