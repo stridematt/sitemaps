@@ -1,0 +1,28 @@
+{
+ "st": "vt",
+ "state": "Vermont",
+ "publish_day": "2026-12-11",
+ "_publish_day": "The coordinator publishes after Matt runs the SQL tonight.",
+ "neighbors": ["New Hampshire", "Massachusetts", "New York"],
+ "recheck": "recheck.json",
+ "guides": {
+  "vermont": {
+   "file": "pages/vermont-guide.html",
+   "path": "/vermont-events/best-christmas-activities",
+   "head": "christmas events vermont",
+   "wk_head": "christmas events this weekend vermont",
+   "h1": "Christmas Events in Vermont for Kids, Families and Couples (2026): Woodstock, Montpelier and Barre"
+  }
+ },
+ "existing_heads": {
+  "christmas train vermont": "/blog/christmas-train-ride-vermont",
+  "polar express burlington": "/christmas-train-rides/vermont/polar-express-train-ride-burlington",
+  "north pole express lyndonville": "/christmas-train-rides/vermont/north-pole-express-lyndonville"
+ },
+ "new_events": ["woodstock-wassail-weekend-vt", "winter-celebration-on-the-farm-billings-farm-woodstock-vt"],
+ "towns": ["burlington", "montpelier", "rutland"],
+ "merge": {"/vermont-events/best-christmas-activities": ["burlington", "montpelier", "rutland"]},
+ "compare_dirs": ["tools/regions/ma/pages", "tools/regions/ny/pages"],
+ "allow_magic": [],
+ "allow_names": []
+}

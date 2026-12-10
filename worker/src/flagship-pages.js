@@ -135,6 +135,8 @@ export const FLAGSHIP_PAGES = [
   // Dec 10 2026: Oklahoma (state autopilot): the Tulsa region guide and the state guide (docs/oklahoma-regions.md)
   "/oklahoma-events/tulsa/best-christmas-activities",
   "/oklahoma-events/best-christmas-activities",
+  // Dec 10 2026: Vermont (state autopilot): the state guide (docs/vermont-regions.md)
+  "/vermont-events/best-christmas-activities",
   // Dec 10 2026: Georgia (state autopilot): three region guides and the state guide (docs/georgia-regions.md)
   "/georgia-events/north-metro/best-christmas-activities",
   "/georgia-events/northwest-metro/best-christmas-activities",

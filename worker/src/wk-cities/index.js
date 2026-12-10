@@ -225,6 +225,7 @@ import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
+import vermontVt from "./vermont-vt.js";
 import mississippiMs from "./mississippi-ms.js";
 import newMexicoNm from "./new-mexico-nm.js";
 export const WK_CITIES = [
@@ -432,3 +433,5 @@ WK_CITIES.push(nevadaNv);
 WK_CITIES.push(mississippiMs);
 // Dec 10 2026: the New Mexico state guide (docs/new-mexico-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(newMexicoNm);
+// Dec 10 2026: the Vermont state guide (docs/vermont-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(vermontVt);
