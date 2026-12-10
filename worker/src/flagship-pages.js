@@ -121,11 +121,15 @@ export const FLAGSHIP_PAGES = [
   "/arizona-events/best-christmas-activities",
   // Dec 10 2026: Utah (state autopilot): the state guide (docs/utah-regions.md)
   "/utah-events/best-christmas-activities",
+  // Dec 10 2026: Nevada (state autopilot): the state guide (docs/nevada-regions.md)
+  "/nevada-events/best-christmas-activities",
   // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md)
   "/south-carolina-events/lowcountry/best-christmas-activities",
   "/south-carolina-events/grand-strand/best-christmas-activities",
   "/south-carolina-events/midlands/best-christmas-activities",
   "/south-carolina-events/best-christmas-activities",
+  // Dec 10 2026: Mississippi (state autopilot): the state guide, the only guide in the state (docs/mississippi-regions.md)
+  "/mississippi-events/best-christmas-activities",
   // Dec 10 2026: Oklahoma (state autopilot): the Tulsa region guide and the state guide (docs/oklahoma-regions.md)
   "/oklahoma-events/tulsa/best-christmas-activities",
   "/oklahoma-events/best-christmas-activities",
