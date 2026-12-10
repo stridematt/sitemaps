@@ -1,0 +1,288 @@
+{
+ "slug": "noel-acadien-au-village-lafayette-la",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Noel Acadien au Village",
+  "start_date": "2026-12-11",
+  "end_date": "2026-12-23",
+  "start_time": "17:30",
+  "end_time": "21:00",
+  "timezone": "America/Chicago",
+  "website": "https://acadianvillage.org/",
+  "ticket_link": "https://acadianvillage.org/",
+  "venue_name": "LARC’s Acadian Village",
+  "venue_city": "Lafayette",
+  "venue_state": "LA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "LARC’s Acadian Village",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Noel Acadien au Village",
+  "title": "Noel Acadien au Village 2026 | Lafayette, LA",
+  "description": "Noel Acadien au Village: Dec 11 to Dec 23, LARC’s Acadian Village, Lafayette, LA. $12 at the gate, $11 online, $10 in advance at area Shoprite stores.",
+  "where_short": "LARC’s Acadian Village, Lafayette",
+  "when_long": "Nightly through December 23, 2026, 5:30 to 9 pm (weather permitting)",
+  "when_short": "Dec 11 to Dec 23",
+  "cost_short": "$12 at the gate, $11 online, $10 in advance at area Shoprite stores",
+  "ages_short": "All ages",
+  "about": [
+   "LARC’s Acadian Village, a re-created Cajun village of old houses, a chapel and a general store on the south side of Lafayette, holds its 45th Noel Acadien au Village from December 1 to 23. The 10-acre grounds are decorated with lights and holiday displays, and the evenings add carnival rides, local food and photos with Santa.",
+   "Each night has local entertainment on the pavilion and in the chapel, mostly school choirs, bands and dance studios, with a Cajun Nativity book reading on some evenings. The festival is a fundraiser for LARC, which serves people with intellectual and developmental disabilities, and the village is open by day at regular admission."
+  ],
+  "ld_description": "LARC’s Acadian Village, a re-created Cajun village of old houses, a chapel and a general store on the south side of Lafayette, holds its 45th Noel Acadien au Village from December 1 to 23. The 10-acre grounds are decorated with lights and holiday displays, and the evenings add carnival rides, local food and photos with Santa. Each night has local entertainment on the pavilion and in the chapel, mostly school choirs, bands and dance studios, with a Cajun Nativity book reading on some evenings. The festival is a fundraiser for LARC, which serves people with intellectual and developmental disabilities, and the village is open by day at regular admission.",
+  "schedule_note": "Dates and times come from LARC’s Acadian Village's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "$12 at the gate, $11 online, $10 in advance at area Shoprite stores"
+   ]
+  ],
+  "price_note": "Prices are set by LARC’s Acadian Village and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "LARC’s Acadian Village",
+    "name": "LARC’s Acadian Village",
+    "street": "200 Greenleaf Dr",
+    "city": "Lafayette",
+    "zip": "70506",
+    "geo": [
+     30.17776,
+     -92.09361
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Tickets are a dollar cheaper online than at the gate, and the nightly entertainment schedule is posted on LARC’s site if you want to time it for a choir or the Cajun Nativity reading.",
+  "faq": [
+   [
+    "When is Noel Acadien au Village in 2026?",
+    "Nightly through December 23, 2026, 5:30 to 9 pm (weather permitting)."
+   ],
+   [
+    "Where is Noel Acadien au Village?",
+    "LARC’s Acadian Village, 200 Greenleaf Dr, Lafayette, LA 70506."
+   ],
+   [
+    "How much does Noel Acadien au Village cost?",
+    "$12 at the gate, $11 online, $10 in advance at area Shoprite stores."
+   ],
+   [
+    "What ages is Noel Acadien au Village for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Noel Acadien au Village?",
+    "Sign-up: required ahead of time. Details are on LARC’s Acadian Village's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Lafayette and Acadiana",
+    "url": "/louisiana-events/acadiana/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Louisiana",
+   "url": "/louisiana-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "lights santa outing",
+   "fl": "",
+   "town": "Lafayette"
+  },
+  "hero_sub": "LARC’s Acadian Village, a re-created Cajun village of old houses, a chapel and a general store on the south side of Lafayette, holds its 45th Noel Acadien au Village from December 1 to 23.",
+  "card": {
+   "tag": "Christmas lights",
+   "date_badge": [
+    "Dec",
+    "11",
+    "to Dec 23"
+   ],
+   "when": "Nightly through December 23, 2026, 5:30 to 9 pm (weather permitting)",
+   "where": "LARC’s Acadian Village, Lafayette",
+   "cost": "$12 at the gate, $11 online, $10 in advance at area Shoprite stores",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Lafayette, LA",
+  "hero_chips": [
+   "Dec 11 to Dec 23",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by LARC’s Acadian Village.",
+  "card_pills": [
+   "Christmas lights"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Nightly through December 23, 2026, 5:30 to 9 pm (weather permitting)",
+    "13 dates listed below"
+   ],
+   [
+    "where",
+    "LARC’s Acadian Village",
+    "200 Greenleaf Dr, Lafayette"
+   ],
+   [
+    "cost",
+    "$12 at the gate, $11 online, $10 in advance at area Shoprite stores",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "LARC’s Acadian Village"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with LARC’s Acadian Village.",
+  "organizer_url": "https://acadianvillage.org/",
+  "dates_list": [
+   [
+    "Friday, December 11, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Monday, December 14, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 15, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 16, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Thursday, December 17, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "5:30 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "5:30 pm to 9 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/cookie-decorating-south-regional-library-lafayette-la",
+    "tag": "Holiday crafts",
+    "name": "Cookie Decorating: South Regional Library in Lafayette",
+    "when": "Dec 23",
+    "where": "Lafayette",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/cookies-and-cocoa-with-santa-at-rocknbowl-lafayette-la",
+    "tag": "Gingerbread houses",
+    "name": "Cookies and Cocoa with Santa at Rock’n’Bowl Lafayette",
+    "when": "Dec 20",
+    "where": "Lafayette",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/gingerbread-house-workshop-main-library-lafayette-la",
+    "tag": "Holiday crafts",
+    "name": "Gingerbread House Workshop: Main Library in Lafayette",
+    "when": "Dec 16",
+    "where": "Lafayette",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Lafayette and Acadiana",
+  "quick": [
+   [
+    "When is Noel Acadien au Village in 2026?",
+    "Nightly through December 23, 2026, 5:30 to 9 pm (weather permitting)."
+   ],
+   [
+    "Where is Noel Acadien au Village?",
+    "LARC’s Acadian Village, 200 Greenleaf Dr, Lafayette, LA 70506."
+   ],
+   [
+    "How much does Noel Acadien au Village cost?",
+    "$12 at the gate, $11 online, $10 in advance at area Shoprite stores."
+   ],
+   [
+    "What ages is Noel Acadien au Village for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Noel Acadien au Village?",
+    "Sign-up: required ahead of time. Details are on LARC’s Acadian Village's page, linked on this page."
+   ],
+   [
+    "Who runs Noel Acadien au Village?",
+    "Noel Acadien au Village is hosted by LARC’s Acadian Village. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://acadianvillage.org/",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 10,
+    "highPrice": 12,
+    "priceCurrency": "USD",
+    "url": "https://acadianvillage.org/",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}
