@@ -34,6 +34,10 @@ assert.ok(body.includes('href="/christmas-train-rides"'), "links to the trains g
 assert.ok(body.includes('href="/texas-events/austin/best-christmas-activities"'), "links to city guides");
 assert.ok(body.includes('>More in Austin</a>'), "every card links its city guide");
 assert.ok(/<details class="rx-grp"><summary><b>Texas<\/b>/.test(body), "directory groups US guides by state");
+assert.ok(/<details class="rx-dirf"><summary><span><b>United States<\/b><small>\d+ states? · \d+ cit(y|ies) · [\d,]+ experiences/.test(body), "city directory folded: United States");
+assert.ok(!/<details class="rx-dirf" open/.test(body), "city directory starts closed");
+assert.ok(/<details class="rx-dirf rx-q1"><summary><h3>/.test(body), "FAQ: collapsible questions");
+assert.ok(!/Are Christmas train rides on this page/.test(body) && /What is the best Christmas experience for kids\?/.test(body), "FAQ points to Christmas trains, the number 1 pick");
 assert.ok(/experiences by city:<\/p>/.test(body), "each section lists its top cities");
 assert.ok(/rel="sponsored nofollow noopener"/.test(body));
 assert.ok(!/[–—]|!\s|magical/i.test(body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "")), "voice: no dashes, exclamation marks or 'magical'");
