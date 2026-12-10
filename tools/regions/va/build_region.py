@@ -325,7 +325,12 @@ def ld():
             if pr: n['offers'] = {'@type': 'AggregateOffer', 'lowPrice': min(map(int, pr)), 'highPrice': max(map(int, pr)), 'priceCurrency': 'USD', 'url': e['src']}
         ev_nodes.append(n)
     hq = P.HIST_FAQ + gen_faq()
-    g = [{'@type': 'BlogPosting', '@id': PAGE + '#post', 'headline': R['h1'], 'name': R['seo_title'], 'description': R['seo_desc'], 'url': PAGE,
+    # Dec 9 2026 (California SEO check): Google reads at most 110 characters of an Article headline, and an Article
+    # without an image or publisher is not eligible for its rich result; the Rally train image and the site's Organization
+    _hl = R['h1'] if len(R['h1']) <= 110 else R['h1'][:R['h1'][:110].rfind(' ')].rstrip(' ,:(')
+    g = [{'@type': 'BlogPosting', '@id': PAGE + '#post', 'headline': _hl, 'name': R['seo_title'],
+          'image': {'@type': 'ImageObject', 'url': 'https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png', 'width': 1000, 'height': 1000},
+          'publisher': {'@id': SITE + '/#org'}, 'description': R['seo_desc'], 'url': PAGE,
           'mainEntityOfPage': {'@type': 'WebPage', '@id': PAGE, 'url': PAGE, 'name': R['seo_title'], 'isPartOf': {'@id': SITE + '/#website'}, 'breadcrumb': {'@id': PAGE + '#breadcrumb'}},
           'datePublished': '2026-12-09', 'dateModified': '2026-12-09', 'inLanguage': 'en-US', 'author': {'@id': SITE + '/#matt-and-kelsey'},
           'about': [{'@type': 'Place', 'name': NAME, 'containedInPlace': {'@type': 'State', 'name': SN}}], 'mentions': [{'@id': n['@id']} for n in ev_nodes[:12]]},

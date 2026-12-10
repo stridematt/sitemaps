@@ -20,11 +20,11 @@ export default {
   },
   // Search Console (GW, 28 days to Dec 9 2026): see the R comment in tools/regions/ca/reg_*.py. The guide and the weekend
   // page lead with different events; names a page of ours already wins stay out of the guide's description (guideSkip).
-  demand: /garden of d|walnut creek on ice|yamaguchi|christmas carol|blackhawk|holidays in the valley|jolly landing|yuletide|nutcracker|donuts with santa/i,
-  guideSkip: /wonder of lights|magic of lights|concord pavilion/i,
+  demand: /wonder of lights|garden of d|walnut creek on ice|yamaguchi|christmas carol|blackhawk|holidays in the valley|jolly landing|yuletide|nutcracker|donuts with santa/i,
+  guideSkip: /concord christmas parade/i,
   wkLandmark: { name: "Santa's Jolly Landing", re: /jolly landing/i, main: /jolly landing/i },
-  landmark: { name: "Garden of D'Lights", re: /garden of d.{0,8}lights/i, main: /garden of d.{0,8}lights/i,
-    tip: "Select evenings through January 1; adults $29 to $35" },
+  landmark: { name: "Wonder of Lights at the Concord Pavilion", re: /wonder of lights/i, main: /wonder of lights/i,
+    tip: "$30 per car, nightly through January 2" },
   areas: (pc, loc) => { const l = String(loc || "").toLowerCase();
     if (/walnut creek|lafayette|moraga|orinda|concord|pleasant hill|martinez|alamo/.test(l)) return "Walnut Creek, Lafayette and Concord";
     if (/danville|san ramon|dublin|blackhawk/.test(l)) return "Danville, San Ramon and Dublin";

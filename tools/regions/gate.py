@@ -84,8 +84,8 @@ for k, h in pages.items():
     for ab, nm in STATES.items():
         if nm in allow or ab == ST: continue
         if nm == 'Washington' and re.search(r'Washington (?:Street|St\b|Square|Avenue|Ave\b)', t): continue
-        # Dec 9 2026 (Texas): a street named for a state (Tennessee St in McKinney, Ohio St in Celina) is an address, not a leak
-        ts = re.sub(r'\b' + re.escape(nm) + r' (?:Streets?|St\b|Square|Avenue|Ave\b)', '', t)
+        # Dec 9 2026 (Texas, Washington): a street named for a state (Tennessee St in McKinney, E Indiana Ave in Liberty Lake) is an address, not a leak
+        ts = re.sub(r'\b' + re.escape(nm) + r' (?:Streets?|St\b|Square|Avenue|Ave\b|Road|Rd\b|Boulevard|Blvd\b|Way|Drive|Dr\b)', '', t)
         if re.search(r'\b' + re.escape(nm) + r'\b', ts) and not (nm == 'Virginia' and 'West Virginia' in allow): bad.append(f'{k}: "{nm}"')
         if re.search(r',\s' + ab + r'\b', t): bad.append(f'{k}: ", {ab}"')
     for u in re.findall(r'href="(/christmas-events/[^"#?]+)"', h):
