@@ -143,6 +143,9 @@ import newJerseyNj from "./new-jersey-nj.js";
 import dcSuburbsMd from "./dc-suburbs-md.js";
 import annapolisColumbiaMd from "./annapolis-columbia-md.js";
 import marylandMd from "./maryland-md.js";
+import nycBoroughsNy from "./nyc-boroughs-ny.js";
+import longIslandNy from "./long-island-ny.js";
+import westchesterHudsonValleyNy from "./westchester-hudson-valley-ny.js";
 import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
 import lehighValleyPa from "./lehigh-valley-pa.js";
 import northShoreIl from "./north-shore-il.js";
@@ -328,3 +331,5 @@ WK_CITIES.push(dcSuburbsMd, annapolisColumbiaMd, marylandMd);
 WK_CITIES.push(ohioOh);
 // Dec 10 2026: Arizona region guides and the state guide (docs/arizona-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
+// Dec 10 2026: New York pass 1 region guides (docs/new-york-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);

@@ -11516,6 +11516,19 @@ Object.assign(VA_GUIDE_NAMES, { "/arizona-events/best-christmas-activities": "Ar
   "/arizona-events/phoenix/best-christmas-activities": "Phoenix", "/arizona-events/scottsdale/best-christmas-activities": "Scottsdale",
   "/arizona-events/mesa/best-christmas-activities": "Mesa", "/arizona-events/tucson/best-christmas-activities": "Tucson" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:arizona|"));   // Arizona guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, New York pass 1; docs/new-york-regions.md): the 37 town pages around New York City go
+   to three region guides (the boroughs outside Manhattan, Long Island, Westchester and the Hudson Valley), each redirect waiting
+   until its guide is live (guardMerge). The upstate towns and /christmas-events/new-york wait for pass 2 and the state guide.
+   Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ny", {
+  "/new-york-events/nyc-boroughs/best-christmas-activities": ["brooklyn", "queens", "bronx", "staten-island"],
+  "/new-york-events/long-island/best-christmas-activities": ["mineola", "west-islip", "southold", "hempstead", "wantagh", "port-jefferson", "riverhead", "rockville-centre", "levittown", "freeport", "garden-city", "elmont", "long-beach", "port-washington", "smithtown", "massapequa", "lindenhurst", "huntington", "glen-cove", "bay-shore", "bohemia", "hewlett", "merrick"],
+  "/new-york-events/westchester-hudson-valley/best-christmas-activities": ["yonkers", "new-rochelle", "tarrytown", "white-plains", "pleasantville", "croton-falls", "orangeburg", "tappan", "stony-point", "middletown"]
+});
+Object.assign(VA_GUIDE_NAMES, { "/new-york-events/nyc-boroughs/best-christmas-activities": "Brooklyn, Queens, the Bronx and Staten Island",
+  "/new-york-events/long-island/best-christmas-activities": "Long Island",
+  "/new-york-events/westchester-hudson-valley/best-christmas-activities": "Westchester and the Hudson Valley" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-york|"));   // New York guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

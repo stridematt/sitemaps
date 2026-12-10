@@ -1,0 +1,1740 @@
+{
+"christmasland-indoor-christmas-experience-at-tanger-outlets-deer-park-ny": {
+"url": "https://christmaslandny.com/tickets/",
+"code": "200",
+"len": 4976,
+"up": [
+"2026-11-13",
+"2026-12-27"
+],
+"hit": [
+"2026-11-13",
+"2026-12-27"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "ChristmasLand Indoor Christmas Experience at Tanger Outlets Deer Park",
+"g": "/christmas-events/bay-shore-ny"
+},
+"triple-plays-school-break-swim-skate-and-sports-freeport-ny": {
+"url": "https://www.freeportny.gov/DocumentCenter/View/15087",
+"code": "200",
+"len": 443659,
+"up": [
+"2026-12-28",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Triple Plays School Break Swim, Skate and Sports in Freeport",
+"g": "/christmas-events/freeport-ny"
+},
+"the-pigeon-gets-a-big-time-holiday-extravaganza-at-long-island-garden-city-ny": {
+"url": "https://longislandchildrensmuseum.ticketing.veevartapp.com/tickets/view/list/the-pigeon-gets-a-big-time-holiday-extravaganza",
+"code": "200",
+"len": 154,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-22",
+"2026-12-23",
+"2026-12-28",
+"2026-12-30"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Pigeon Gets a Big Time Holiday Extravaganza at Long Island Children&rsquo;s Museum in Garden City",
+"g": "/christmas-events/garden-city-ny"
+},
+"hempstead-winter-wonderland-at-denton-green-ny": {
+"url": "https://www.villageofhempstead.org/CivicAlerts.aspx?AID=697",
+"code": "200",
+"len": 2941,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Hempstead Winter Wonderland at Denton Green",
+"g": "/christmas-events/hempstead-ny"
+},
+"luminocity-holiday-lights-festival-east-meadow-ny": {
+"url": "https://www.luminocityfestival.com/events/new-york-holiday-lights",
+"code": "200",
+"len": 22545,
+"up": [
+"2026-11-11",
+"2027-01-03"
+],
+"hit": [
+"2026-11-11",
+"2027-01-03"
+],
+"sold": [],
+"canc": [
+"ng has been checked in. \u200d Can I get a refund for my tickets if the LuminoCity festival is canceled? Refunds for canceled event tickets are only granted under special circumstances. However",
+". \u200d Can I get a refund for my tickets if the LuminoCity festival is canceled? Refunds for canceled event tickets are only granted under special circumstances. However, please note that onc"
+],
+"free": true,
+"was_free": false,
+"name": "LuminoCity Holiday Lights Festival in East Meadow",
+"g": "/christmas-events/hempstead-ny"
+},
+"nassau-county-holiday-light-show-at-nassau-coliseum-uniondale-ny": {
+"url": "https://boldmedia.ticketspice.com/nassau-county-holiday-light-show",
+"code": "200",
+"len": 7186,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24",
+"2026-12-25",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Nassau County Holiday Light Show at Nassau Coliseum in Uniondale",
+"g": "/christmas-events/hempstead-ny"
+},
+"huntington-holiday-spectacular-ny": {
+"url": "https://huntingtonmatters.com/events/huntington-holiday-spectacular-tree-lighting-celebration-free/",
+"code": "200",
+"len": 14373,
+"up": [
+"2026-11-28",
+"2026-12-20"
+],
+"hit": [
+"2026-11-28"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Huntington Holiday Spectacular",
+"g": "/christmas-events/huntington-ny"
+},
+"candlelight-evenings-at-old-bethpage-village-restoration-ny": {
+"url": "https://ffobvr.ticketspice.com/candlelight-evenings-2026",
+"code": "200",
+"len": 9065,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-26",
+"2026-12-27"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Candlelight Evenings at Old Bethpage Village Restoration",
+"g": "/christmas-events/levittown-ny"
+},
+"jack-frost-saves-christmas-childrens-show-at-levittown-hall-hicksville-ny": {
+"url": "https://www.hempsteadny.gov/Calendar.aspx?EID=1679&month=12&year=2026&day=17&calType=0",
+"code": "200",
+"len": 2801,
+"up": [
+"2026-12-29"
+],
+"hit": [
+"2026-12-29"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Jack Frost Saves Christmas Children&rsquo;s Show at Levittown Hall in Hicksville",
+"g": "/christmas-events/levittown-ny"
+},
+"light-it-up-long-beach-holiday-house-digital-map-long-beach-ny": {
+"url": "https://www.longbeachny.gov/holidaylights",
+"code": "200",
+"len": 8214,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24",
+"2026-12-25",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31",
+"2027-01-01"
+],
+"hit": [
+"2026-12-11",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Light It Up Long Beach Holiday House Digital Map",
+"g": "/christmas-events/long-beach-ny"
+},
+"childrens-christmas-party-old-westbury-ny": {
+"url": "https://www.oldwestburygardens.org/event/childrens-christmas-party/",
+"code": "200",
+"len": 4751,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+"ber Add to calendar Google Calendar iCalendar Outlook 365 Outlook Live Event Navigation \u00ab SOLD OUT: Holiday Wreath Workshop Christmas at Westbury House \u00bb Contact 71 Old Westbury Road Old W"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Children&rsquo;s Christmas Party in Old Westbury",
+"g": "/christmas-events/mineola-ny"
+},
+"christmas-at-westbury-house-at-old-westbury-gardens-ny": {
+"url": "https://www.oldwestburygardens.org/event/christmas-at-westbury-house-7/",
+"code": "200",
+"len": 4580,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [
+"ber Add to calendar Google Calendar iCalendar Outlook 365 Outlook Live Event Navigation \u00ab SOLD OUT: First Night and Tree Lighting Ceremony Embroidery Class \u00bb Contact 71 Old Westbury Road O"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas at Westbury House at Old Westbury Gardens",
+"g": "/christmas-events/mineola-ny"
+},
+"lirr-holiday-lights-train-mineola-ny": {
+"url": "https://www.mta.info/press-release/mta-announces-festive-light-trains-and-extra-railroad-service-holiday-season",
+"code": "403",
+"len": 298,
+"up": [
+"2026-11-23",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "LIRR Holiday Lights Train in Mineola",
+"g": "/christmas-events/mineola-ny"
+},
+"merry-grinchmas-mineola-ny": {
+"url": "https://mineola.librarycalendar.com/event/merry-grinchmas-10551",
+"code": "200",
+"len": 1479,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Merry Grinchmas in Mineola",
+"g": "/christmas-events/mineola-ny"
+},
+"mineola-village-holiday-festival-at-memorial-park-ny": {
+"url": "https://mineola-ny.gov/372/Events",
+"code": "200",
+"len": 1021,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Mineola Village Holiday Festival at Memorial Park",
+"g": "/christmas-events/mineola-ny"
+},
+"pictures-with-santa-and-animated-christmas-story-at-hicks-nurseries-westbury-ny": {
+"url": "https://hicksnurseries.com/experiences/christmas-events/",
+"code": "200",
+"len": 3204,
+"up": [
+"2026-11-27",
+"2026-12-23"
+],
+"hit": [
+"2026-11-27",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Pictures with Santa and Animated Christmas Story at Hicks Nurseries in Westbury",
+"g": "/christmas-events/mineola-ny"
+},
+"the-nutcracker-experience-mineola-ny": {
+"url": "https://mineola.librarycalendar.com/event/nutcracker-experience-10598",
+"code": "200",
+"len": 1843,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [
+"d for this event. Capacity has been reached. Additional registrants will be placed on the waitlist. A library card is required to register for this event. There are 3 waitlist seats remain",
+"laced on the waitlist. A library card is required to register for this event. There are 3 waitlist seats remaining. This event is for registrants age 2 years old to 5 years old. Program De"
+],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "The Nutcracker Experience in Mineola",
+"g": "/christmas-events/mineola-ny"
+},
+"a-christmas-carol-at-theatre-three-port-jefferson-ny": {
+"url": "https://theatrethree.com/shows/christmas-carol/",
+"code": "200",
+"len": 2518,
+"up": [
+"2026-11-27",
+"2026-12-27"
+],
+"hit": [
+"2026-12-27"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Christmas Carol at Theatre Three in Port Jefferson",
+"g": "/christmas-events/port-jefferson-ny"
+},
+"barnaby-saves-christmas-at-theatre-three-in-port-jefferson-ny": {
+"url": "https://theatrethree.com/childrens_theatre_shows/barnaby/",
+"code": "200",
+"len": 1863,
+"up": [
+"2026-11-21",
+"2026-12-27"
+],
+"hit": [
+"2026-11-21",
+"2026-12-27"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Barnaby Saves Christmas at Theatre Three in Port Jefferson",
+"g": "/christmas-events/port-jefferson-ny"
+},
+"kids-night-out-at-the-port-jefferson-village-center-ny": {
+"url": "https://portjeffchamber.com/the-holidays-in-port-jefferson/",
+"code": "200",
+"len": 3756,
+"up": [
+"2026-12-11",
+"2026-12-18"
+],
+"hit": [
+"2026-12-11",
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Kids Night Out at the Port Jefferson Village Center",
+"g": "/christmas-events/port-jefferson-ny"
+},
+"port-jefferson-festival-of-trees-at-the-village-center-ny": {
+"url": "https://portjeffchamber.com/events-calendar/2026-port-jefferson-festival-of-trees/",
+"code": "200",
+"len": 2055,
+"up": [
+"2026-12-01",
+"2027-01-02"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Port Jefferson Festival of Trees at the Village Center",
+"g": "/christmas-events/port-jefferson-ny"
+},
+"holiday-tales-at-sands-point-preserve-ny": {
+"url": "https://www.sandspointpreserveconservancy.org/single-events/holiday-tales/",
+"code": "200",
+"len": 2927,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Tales at Sands Point Preserve",
+"g": "/christmas-events/port-washington-ny"
+},
+"polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny": {
+"url": "https://www.northforktrolley.com/polarexpress/tickets.php",
+"code": "200",
+"len": 1802,
+"up": [
+"2026-11-27",
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [
+"g but children will still be awed by the production and performances. Reservations may be canceled up to seven days in advance. A $25 fee will apply. THE POLAR EXPRESS and all related char"
+],
+"free": true,
+"was_free": false,
+"name": "Polar Express Trolley Ride at North Fork Trolley in Calverton",
+"g": "/christmas-events/riverhead-ny"
+},
+"riverhead-holiday-light-show-in-calverton-ny": {
+"url": "https://boldmedia.ticketspice.com/riverhead-holiday-light-show",
+"code": "200",
+"len": 9215,
+"up": [
+"2026-11-26",
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Riverhead Holiday Light Show in Calverton",
+"g": "/christmas-events/riverhead-ny"
+},
+"santa-brunch-at-long-island-aquarium-riverhead-ny": {
+"url": "https://www.longislandaquarium.com/events/santa-brunch/",
+"code": "200",
+"len": 6626,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [
+"Internship Sponsorship Santa Brunch Sunday, December 13, 2026 Seatings Available at 10am (Sold Out), 12pm (Sold Out), and 2pm Celebrate the season at our annual Santa Brunch! Enjoy a delic",
+"rship Santa Brunch Sunday, December 13, 2026 Seatings Available at 10am (Sold Out), 12pm (Sold Out), and 2pm Celebrate the season at our annual Santa Brunch! Enjoy a delicious brunch serve"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa Brunch at Long Island Aquarium in Riverhead",
+"g": "/christmas-events/riverhead-ny"
+},
+"holiday-sing-a-long-family-program-rockville-centre-ny": {
+"url": "https://rvcpl.libcal.com/event/17447173",
+"code": "200",
+"len": 2082,
+"up": [
+"2026-12-17",
+"2026-12-22"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Sing-a-Long (Family Program) in Rockville Centre",
+"g": "/christmas-events/rockville-centre-ny"
+},
+"holiday-craft-decorating-and-letters-to-santa-at-the-little-red-schoolhouse-ny": {
+"url": "https://greenportvillage.com/upcoming-events/",
+"code": "200",
+"len": 4263,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Craft Decorating and Letters to Santa at the Little Red Schoolhouse in Greenport",
+"g": "/christmas-events/southold-ny"
+},
+"santa-comes-to-town-on-the-greenport-scoot-at-the-railroad-museum-of-long-ny": {
+"url": "https://greenportvillage.com/upcoming-events/",
+"code": "200",
+"len": 4263,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Comes to Town on the Greenport Scoot at the Railroad Museum of Long Island",
+"g": "/christmas-events/southold-ny"
+},
+"brunch-with-santa-wantagh-ny": {
+"url": "https://mulcahyslongisland.com/event/brunch-with-santa/",
+"code": "200",
+"len": 1974,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Brunch with Santa in Wantagh",
+"g": "/christmas-events/wantagh-ny"
+},
+"candy-cane-stem-lab-grades-k-5-wantagh-ny": {
+"url": "https://wantaghlibrary.libcal.com/event/17540420",
+"code": "200",
+"len": 2076,
+"up": [
+"2026-12-28"
+],
+"hit": [
+"2026-12-28"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Candy Cane STEM Lab (Grades K-5) in Wantagh",
+"g": "/christmas-events/wantagh-ny"
+},
+"family-gingerbread-house-wantagh-ny": {
+"url": "https://wantaghlibrary.libcal.com/event/16550520",
+"code": "200",
+"len": 2429,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Family Gingerbread House in Wantagh",
+"g": "/christmas-events/wantagh-ny"
+},
+"magic-of-lights-drive-thru-holiday-lights-at-jones-beach-wantagh-ny": {
+"url": "https://www.ticketmaster.com/event/1D006546A78E3C92",
+"code": "403",
+"len": 20,
+"up": [
+"2026-11-27",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Wonder of Lights Drive-Thru Holiday Lights at Jones Beach in Wantagh",
+"g": "/christmas-events/wantagh-ny"
+},
+"gingerbread-houses-west-islip-ny": {
+"url": "https://westisliplibrary.libnet.info/event/16409894",
+"code": "200",
+"len": 12046,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+"se a color combination to give the most comfortable contrast. This event is full Join the waitlist Gingerbread Houses For Families with Kids Up to Grades 6 2026-12-12 10:00:00 2026-12-12 1"
+],
+"canc": [
+", 4:30pm - 5:00pm C.A.R. - Children's Activity Room This event is full Join the wait list Cancelled Yoga with Margot - for Grades 3-5 Thu, Dec 10, 5:15pm - 5:45pm Teen Paint Night: Snowy No"
+],
+"free": false,
+"was_free": false,
+"name": "Gingerbread Houses in West Islip",
+"g": "/christmas-events/west-islip-ny"
+},
+"holiday-drive-in-movie-the-santa-clause-at-brookwood-hall-east-islip-ny": {
+"url": "https://islipny.gov/community-and-services/town-calendar/32-community-events/930-holly-jolly-holidays-holiday-drive-in-movie",
+"code": "403",
+"len": 756,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Drive-In Movie The Santa Clause at Brookwood Hall in East Islip",
+"g": "/christmas-events/west-islip-ny"
+},
+"holiday-lights-drive-through-at-brookwood-hall-east-islip-ny": {
+"url": "https://islipny.gov/community-and-services/town-calendar/32-community-events/1018-holly-jolly-holidays-holiday-lights-drive-through-2?tmpl=component&print=1&date=2026-12-01",
+"code": "403",
+"len": 757,
+"up": [
+"2026-12-05",
+"2026-12-30"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Lights Drive Through at Brookwood Hall in East Islip",
+"g": "/christmas-events/west-islip-ny"
+},
+"out-and-about-the-happy-elf-at-argyle-theatre-west-islip-ny": {
+"url": "https://westisliplibrary.libnet.info/event/17703315",
+"code": "200",
+"len": 3393,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [
+" only until Monday, November 30 at 9:00PM. Families will be able to add themselves to the waitlist at that time. Payment can be made via cash or check at the time of registration. AGE GROU"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Out &amp; About: The Happy Elf at Argyle Theatre in West Islip",
+"g": "/christmas-events/west-islip-ny"
+},
+"upside-down-elf-west-islip-ny": {
+"url": "https://westisliplibrary.libnet.info/event/17702226",
+"code": "200",
+"len": 12169,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [
+"es late to a program (and do not let us know), your spot may be given to someone from the Waitlist. If you register a child who is not eligible by age/grade for a program, your child will "
+],
+"canc": [
+" a child who is not eligible by age/grade for a program, your child will automatically be cancelled. AGE GROUP: | Grades 3-5 | EVENT TYPE: | Arts & Crafts | TAGS: | Children | West Islip Pu",
+", 4:30pm - 5:00pm C.A.R. - Children's Activity Room This event is full Join the wait list Cancelled Yoga with Margot - for Grades 3-5 Thu, Dec 10, 5:15pm - 5:45pm Teen Paint Night: Snowy No"
+],
+"free": false,
+"was_free": false,
+"name": "Upside Down Elf in West Islip",
+"g": "/christmas-events/west-islip-ny"
+},
+"holiday-lights-at-the-bronx-zoo-ny": {
+"url": "https://bronxzoo.com/holiday-lights",
+"code": "200",
+"len": 8562,
+"up": [
+"2026-11-21",
+"2027-01-03"
+],
+"hit": [
+"2026-11-21",
+"2027-01-03"
+],
+"sold": [
+"and you'll have the option to visit when it works best for you. *Member Preview dates are sold out. Save 20% off 4 tickets or more with code HOLIDAYS** - Black Friday through Cyber Monday ",
+"ilability. Cookies & Cocoa with Santa and Friends A BRAND NEW Member-Exclusive Experience SOLD OUT *Reservations required. Holiday Lights Member Tickets are not included and are required f"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Lights at the Bronx Zoo",
+"g": "/christmas-events/bronx-ny"
+},
+"holiday-train-show-bronx-ny": {
+"url": "https://www.nybg.org/event/holiday-train-show-2026/",
+"code": "200",
+"len": 8706,
+"up": [
+"2026-11-14",
+"2027-01-10"
+],
+"hit": [
+"2026-11-14",
+"2027-01-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Train Show in Bronx",
+"g": "/christmas-events/bronx-ny"
+},
+"junior-holiday-tea-in-the-conservatory-bronx-ny": {
+"url": "https://www.bartowpellmansionmuseum.org/events/junior-holiday-tea-in-the-conservatory/",
+"code": "404",
+"len": 1691,
+"up": [
+"2026-12-15"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Junior Holiday Tea in the Conservatory in Bronx",
+"g": "/christmas-events/bronx-ny"
+},
+"santa-photos-at-the-mall-at-bay-plaza-bronx-ny": {
+"url": "https://mallatbayplaza.com/events/45480-santa-photos",
+"code": "403",
+"len": 100,
+"up": [
+"2026-11-21",
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Photos at The Mall at Bay Plaza in Bronx",
+"g": "/christmas-events/bronx-ny"
+},
+"van-cortlandt-by-candlelight-at-van-cortlandt-house-museum-bronx-ny": {
+"url": "https://www.eventbrite.com/e/van-cortlandt-by-candlelight-tickets-2004666343999",
+"code": "200",
+"len": 5361,
+"up": [
+"2026-12-10"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Van Cortlandt by Candlelight at Van Cortlandt House Museum in Bronx",
+"g": "/christmas-events/bronx-ny"
+},
+"winter-solstice-wishes-at-wave-hill-bronx-ny": {
+"url": "https://www.nycgovparks.org/events/2026/12/17/winter-solstice-wishes",
+"code": "403",
+"len": 555,
+"up": [
+"2026-12-17"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Solstice Wishes at Wave Hill in Bronx",
+"g": "/christmas-events/bronx-ny"
+},
+"winter-wonderland-at-williamsbridge-oval-recreation-center-bronx-ny": {
+"url": "https://www.nycgovparks.org/events/2026/12/11/winter-wonderland",
+"code": "403",
+"len": 555,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Wonderland at Williamsbridge Oval Recreation Center in Bronx",
+"g": "/christmas-events/bronx-ny"
+},
+"winter-wonderland-family-day-at-the-bronx-museum-ny": {
+"url": "https://bronxmuseum.org/event/winter-wonderland26/",
+"code": "200",
+"len": 3348,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Winter Wonderland Family Day at The Bronx Museum",
+"g": "/christmas-events/bronx-ny"
+},
+"celebrate-kwanzaa-at-brooklyn-childrens-museum-ny": {
+"url": "https://brooklynkids.org/kwanzaa",
+"code": "200",
+"len": 1995,
+"up": [
+"2026-12-26",
+"2026-12-30"
+],
+"hit": [
+"2026-12-26",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Celebrate Kwanzaa at Brooklyn Children&rsquo;s Museum",
+"g": "/christmas-events/brooklyn-ny"
+},
+"dyker-heights-christmas-lights-tour-brooklyn-ny": {
+"url": "https://www.dykerheightschristmaslights.com/book-now.php",
+"code": "200",
+"len": 3130,
+"up": [
+"2026-11-27",
+"2027-01-06"
+],
+"hit": [
+"2026-11-27"
+],
+"sold": [
+"t an available tour date Green = Available tour date Red = Sold-out, select this date for waitlist Gray = Non-tour date Child Seating: Price: $75.00 (Under Age of 12) --> Step 2 : Select d",
+"ord on social media or e-mail the link to a friend --> --> --> --> Sorry, all tickets are sold out right now. There is still hope, please fill out the form below for our waitlist; if more ",
+"ckets are sold out right now. There is still hope, please fill out the form below for our waitlist; if more tickets for the selected date and time become available, we will contact you. Na"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Dyker Heights Christmas Lights Tour in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"grand-army-plaza-menorah-lighting-in-brooklyn-ny": {
+"url": "https://www.prospectpark.org/event/grand-army-plaza-menorah-lighting-3/2026-12-09/",
+"code": "200",
+"len": 3612,
+"up": [
+"2026-12-10",
+"2026-12-11"
+],
+"hit": [
+"2026-12-10",
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Grand Army Plaza Menorah Lighting in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"holiday-junk-journal-at-michaels-brooklyn-ny": {
+"url": "https://www.michaels.com/class/holiday-junk-journal-3071590917099975240-2306031999429866056?michaelsStore=1276",
+"code": "200",
+"len": 1316,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Junk Journal at Michaels in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"holiday-pajama-party-brooklyn-ny": {
+"url": "https://www.playgreenpoint.com/movie-nights",
+"code": "200",
+"len": 2604,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Pajama Party in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"holiday-tides-at-new-york-aquarium-brooklyn-ny": {
+"url": "https://nyaquarium.com/holiday-tides",
+"code": "200",
+"len": 4223,
+"up": [
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"hit": [
+"2026-12-26"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Tides at New York Aquarium in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"holiday-train-yard-at-movers-and-makers-at-the-new-york-transit-brooklyn-ny": {
+"url": "http://51281.blackbaudhosting.com/51281/Movers-and-Makers-13Dec2026",
+"code": "200",
+"len": 1886,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Train Yard at Movers and Makers at the New York Transit Museum in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"holidaytopia-with-brooklyn-bridge-parents-at-city-point-ny": {
+"url": "https://www.citypointbrooklyn.com/event-details/holidaytopia-with-brooklyn-bridge-parents-2026-12-05-11-00",
+"code": "200",
+"len": 1015,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holidaytopia with Brooklyn Bridge Parents at City Point",
+"g": "/christmas-events/brooklyn-ny"
+},
+"impossible-holiday-wonders-at-bam-brooklyn-ny": {
+"url": "https://www.bam.org/events/stage/2027/fall26/impossible-holiday-wonders/",
+"code": "200",
+"len": 8193,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "I&rsquo;mPossible Holiday Wonders at BAM in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"joy-to-the-borough-toy-drive-and-giveaway-at-brooklyn-museum-ny": {
+"url": "https://www.brooklynmuseum.org/programs/joy-to-the-borough-toy-drive-giveaway-december-2026",
+"code": "429",
+"len": 304,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Joy to the Borough Toy Drive and Giveaway at Brooklyn Museum",
+"g": "/christmas-events/brooklyn-ny"
+},
+"lightscape-at-brooklyn-botanic-garden-ny": {
+"url": "https://www.bbg.org/lightscape",
+"code": "200",
+"len": 11180,
+"up": [
+"2026-11-20",
+"2027-01-03"
+],
+"hit": [
+"2026-11-20",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Lightscape at Brooklyn Botanic Garden",
+"g": "/christmas-events/brooklyn-ny"
+},
+"nutcracker-sweets-and-the-steadfast-tin-soldier-brooklyn-ny": {
+"url": "https://puppetworks.org/",
+"code": "403",
+"len": 48,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20",
+"2026-12-26",
+"2026-12-27"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Nutcracker Sweets &amp; The Steadfast Tin Soldier in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"skate-with-santa-at-lakeside-in-prospect-park-brooklyn-ny": {
+"url": "https://lakeside.prospectpark.org/winter-events/",
+"code": "200",
+"len": 4224,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Skate with Santa at Lakeside in Prospect Park in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"the-brooklyn-nutcracker-ny": {
+"url": "https://www.brooklynballet.org/company/performances/brooklyn-nutcracker",
+"code": "200",
+"len": 4113,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Brooklyn Nutcracker",
+"g": "/christmas-events/brooklyn-ny"
+},
+"the-united-european-ballet-company-the-nutcracker-brooklyn-ny": {
+"url": "https://www.brooklyn.edu/event/the-united-european-ballet-company-the-nutcracker/",
+"code": "404",
+"len": 2571,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The United European Ballet Company: The Nutcracker in Brooklyn",
+"g": "/christmas-events/brooklyn-ny"
+},
+"39th-annual-historic-holiday-house-tour-in-flushing-ny": {
+"url": "https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/",
+"code": "200",
+"len": 8669,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "39th Annual Historic Holiday House Tour in Flushing",
+"g": "/christmas-events/queens-ny"
+},
+"calpullis-navidad-at-flushing-town-hall-ny": {
+"url": "https://ci.ovationtix.com/35689/production/1286599",
+"code": "403",
+"len": 759,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Calpulli&rsquo;s Navidad at Flushing Town Hall",
+"g": "/christmas-events/queens-ny"
+},
+"home-for-the-holidays-tours-at-bowne-house-flushing-ny": {
+"url": "https://www.bownehouse.org/events/homefortheholidaysfriday2026-6xmsp",
+"code": "200",
+"len": 3068,
+"up": [
+"2026-12-11",
+"2026-12-16",
+"2026-12-19"
+],
+"hit": [
+"2026-12-16",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Home for the Holidays Tours at Bowne House in Flushing",
+"g": "/christmas-events/queens-ny"
+},
+"illuminate-the-farm-winter-lantern-festival-queens-ny": {
+"url": "https://www.queensfarm.org/event/illuminate-the-farm/",
+"code": "200",
+"len": 2320,
+"up": [
+"2026-11-19",
+"2026-12-27"
+],
+"hit": [
+"2026-11-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Illuminate the Farm (Winter Lantern Festival) in Queens",
+"g": "/christmas-events/queens-ny"
+},
+"photos-with-santa-at-queens-center-elmhurst-ny": {
+"url": "https://whereissanta.com/mall/0150",
+"code": "200",
+"len": 1719,
+"up": [
+"2026-11-27",
+"2026-12-24"
+],
+"hit": [
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Photos with Santa at Queens Center in Elmhurst",
+"g": "/christmas-events/queens-ny"
+},
+"the-great-holiday-rock-show-for-kids-at-queens-theatre-flushing-ny": {
+"url": "https://www.queenstheatre.org/events/the-great-holiday-rock-show-4mm3",
+"code": "403",
+"len": 157,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Great Holiday Rock Show for Kids at Queens Theatre in Flushing",
+"g": "/christmas-events/queens-ny"
+},
+"candlelight-tours-staten-island-ny": {
+"url": "https://historicrichmondtown.org/events/candlelighttours",
+"code": "200",
+"len": 3724,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Candlelight Tours in Staten Island",
+"g": "/christmas-events/staten-island-ny"
+},
+"conference-house-colonial-christmas-staten-island-ny": {
+"url": "https://www.nycgovparks.org/events/2026/12/06/conference-house-colonial-christmas",
+"code": "403",
+"len": 555,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Conference House Colonial Christmas in Staten Island",
+"g": "/christmas-events/staten-island-ny"
+},
+"holiday-story-times-at-nypl-libraries-on-staten-island-ny": {
+"url": "https://www.nypl.org/events/programs/2026/12/08/home-holidays-story-time-craft",
+"code": "200",
+"len": 1,
+"up": [
+"2026-12-15"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Story Times at NYPL Libraries on Staten Island",
+"g": "/christmas-events/staten-island-ny"
+},
+"photos-with-santa-at-staten-island-mall-ny": {
+"url": "https://www.statenislandmall.com/en/events/55981/",
+"code": "200",
+"len": 1022,
+"up": [
+"2026-11-14",
+"2026-12-24"
+],
+"hit": [
+"2026-11-14",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Santa at Staten Island Mall",
+"g": "/christmas-events/staten-island-ny"
+},
+"staten-island-holiday-events-at-conference-house-and-greenbelt-nature-center-ny": {
+"url": "https://www.nycgovparks.org/events/2026/12/12/conference-house-holiday-splendor",
+"code": "403",
+"len": 555,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Staten Island Holiday Events at Conference House and Greenbelt Nature Center",
+"g": "/christmas-events/staten-island-ny"
+},
+"the-christmas-show-at-st-george-theatre-staten-island-ny": {
+"url": "https://stgeorgetheatre.com/events/the-christmas-show-2026/",
+"code": "200",
+"len": 6464,
+"up": [
+"2026-12-11",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Christmas Show at St. George Theatre in Staten Island",
+"g": "/christmas-events/staten-island-ny"
+},
+"the-nutcracker-by-staten-island-ballet-at-csi-williamson-theater-ny": {
+"url": "https://www.tickettailor.com/events/statenislandballet/2275053",
+"code": "200",
+"len": 1489,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker by Staten Island Ballet at CSI Williamson Theater",
+"g": "/christmas-events/staten-island-ny"
+},
+"winter-crafts-and-storytime-at-greenbelt-nature-center-staten-island-ny": {
+"url": "https://www.eventbrite.com/e/winter-wonders-story-time-and-craft-tickets-2004976167690",
+"code": "200",
+"len": 3637,
+"up": [
+"2026-12-11",
+"2026-12-20",
+"2026-12-30"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Winter Crafts and Storytime at Greenbelt Nature Center in Staten Island",
+"g": "/christmas-events/staten-island-ny"
+},
+"winter-lantern-festival-at-snug-harbor-on-staten-island-ny": {
+"url": "https://winterlanternfestival.com/staten-island/",
+"code": "200",
+"len": 10726,
+"up": [
+"2026-11-20",
+"2027-01-10"
+],
+"hit": [],
+"sold": [
+" purchase tickets at the door? We will have a box office on site. However, tickets may be sold out by the time you arrive at the event, so we highly recommend you book your tickets in adva"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Winter Lantern Festival at Snug Harbor on Staten Island",
+"g": "/christmas-events/staten-island-ny"
+},
+"holiday-nights-on-the-farm-at-muscoot-farm-katonah-ny": {
+"url": "https://parksevents.westchestercountyny.gov/event/holiday-nights-on-the-farm/2026-12-18/",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-18"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Nights on the Farm at Muscoot Farm in Katonah",
+"g": "/christmas-events/croton-falls-ny"
+},
+"holidays-on-the-hill-train-show-at-lasdon-park-katonah-ny": {
+"url": "https://www.lasdonpublicgardens.org/product/2026-hoh/",
+"code": "200",
+"len": 5387,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-24",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-24",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"sold": [],
+"canc": [
+"dens and/or Friends of Lasdon Public Gardens. We do not offer refunds unless the event is cancelled by Westchester County Parks or Friends of Lasdon Public Gardens. PARKING: As a ticket hol"
+],
+"free": true,
+"was_free": false,
+"name": "Holidays on the Hill Train Show at Lasdon Park in Katonah",
+"g": "/christmas-events/croton-falls-ny"
+},
+"winter-candy-barns-at-muscoot-farm-katonah-ny": {
+"url": "https://www.eventbrite.com/e/1999537899684",
+"code": "200",
+"len": 3331,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [
+"et Started Help Center Help Center Find your tickets Contact your event organizer Updates Sold out Share this event Winter Candy Barns Top Organizer By Westchester County Parks Follow Musc",
+"ork Events Things to do in New York New York festivals New York Holiday festivals Tickets Sold Out Get tickets Use Eventbrite How it Works Pricing Event Blog Plan Events Conference Managem"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Winter Candy Barns at Muscoot Farm in Katonah",
+"g": "/christmas-events/croton-falls-ny"
+},
+"holiday-bricktacular-at-legoland-new-york-goshen-ny": {
+"url": "https://www.legoland.com/new-york/things-to-do/seasonal-events/holiday-bricktacular/",
+"code": "200",
+"len": 10006,
+"up": [
+"2026-11-27",
+"2027-01-02"
+],
+"hit": [
+"2026-11-27",
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Bricktacular at LEGOLAND New York in Goshen",
+"g": "/christmas-events/middletown-ny"
+},
+"village-of-monroe-holiday-festival-ny": {
+"url": "https://www.villageofmonroe.org/holiday-festival/",
+"code": "200",
+"len": 1284,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Village of Monroe Holiday Festival",
+"g": "/christmas-events/middletown-ny"
+},
+"watt-christmas-wonderland-drive-through-lights-goshen-ny": {
+"url": "https://wattchristmaswonderland.com/",
+"code": "200",
+"len": 1241,
+"up": [
+"2026-11-27",
+"2026-12-27"
+],
+"hit": [
+"2026-11-27",
+"2026-12-27"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Watt Christmas Wonderland Drive-Through Lights in Goshen",
+"g": "/christmas-events/middletown-ny"
+},
+"new-rochelle-holiday-market-ny": {
+"url": "https://www.newrochelleny.com/Calendar.aspx?EID=7724",
+"code": "200",
+"len": 2741,
+"up": [
+"2026-12-03",
+"2026-12-20"
+],
+"hit": [
+"2026-12-03",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "2026 New Rochelle Holiday Market",
+"g": "/christmas-events/new-rochelle-ny"
+},
+"santas-parks-tour-new-rochelle-ny": {
+"url": "https://www.newrochelleny.com/Calendar.aspx?EID=7736",
+"code": "200",
+"len": 2515,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa&rsquo;s Parks Tour in New Rochelle",
+"g": "/christmas-events/new-rochelle-ny"
+},
+"the-santa-claus-experience-and-tree-lighting-at-harbor-island-park-mamaroneck-ny": {
+"url": "https://www.villageofmamaroneckny.gov/Calendar.aspx?EID=1211",
+"code": "200",
+"len": 2390,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Santa Claus Experience and Tree Lighting at Harbor Island Park in Mamaroneck",
+"g": "/christmas-events/new-rochelle-ny"
+},
+"orangeburg-holiday-parade-ny": {
+"url": "https://www.orangeburgfd.org/news/201/2026-Holiday-Parade-Announcement",
+"code": "200",
+"len": 3000,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Orangeburg Holiday Parade",
+"g": "/christmas-events/orangeburg-ny"
+},
+"the-great-holiday-train-show-at-the-new-castle-historical-society-chappaqua-ny": {
+"url": "https://www.eventbrite.com/e/the-great-holiday-train-show-tickets-2003465526321",
+"code": "200",
+"len": 4927,
+"up": [
+"2026-11-21",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Great Holiday Train Show at the New Castle Historical Society in Chappaqua",
+"g": "/christmas-events/pleasantville-ny"
+},
+"christmas-at-sunnyside-tarrytown-ny": {
+"url": "https://tickets.hudsonvalley.org/events?view=calendar&k=Christmas_Sunnyside&startdate=2026-12-01",
+"code": "200",
+"len": 1949,
+"up": [
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas at Sunnyside in Tarrytown",
+"g": "/christmas-events/tarrytown-ny"
+},
+"dickenss-christmas-carol-at-old-dutch-church-sleepy-hollow-ny": {
+"url": "https://tickets.hudsonvalley.org/events?view=calendar&k=Dickens_Christmas_Carol&startdate=2026-12-01",
+"code": "200",
+"len": 1949,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Dickens&rsquo;s Christmas Carol at Old Dutch Church in Sleepy Hollow",
+"g": "/christmas-events/tarrytown-ny"
+},
+"tarrytown-and-sleepy-hollow-winter-stroll-ny": {
+"url": "https://sleepyhollowtarrytownchamber.com/winter-stroll/",
+"code": "200",
+"len": 18200,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Tarrytown and Sleepy Hollow Winter Stroll",
+"g": "/christmas-events/tarrytown-ny"
+},
+"santas-mailbox-at-city-hall-white-plains-ny": {
+"url": "https://www.cityofwhiteplains.com/Calendar.aspx?EID=4580",
+"code": "200",
+"len": 2147,
+"up": [
+"2026-11-25",
+"2026-12-13"
+],
+"hit": [
+"2026-11-25"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa&rsquo;s Mailbox at City Hall in White Plains",
+"g": "/christmas-events/white-plains-ny"
+},
+"grand-holiday-illumination-at-untermyer-gardens-yonkers-ny": {
+"url": "https://www.untermyergardens.org/illumination2026.html",
+"code": "404",
+"len": 127,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24",
+"2026-12-25",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31",
+"2027-01-01",
+"2027-01-02",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Grand Holiday Illumination at Untermyer Gardens in Yonkers",
+"g": "/christmas-events/yonkers-ny"
+},
+"santa-at-ridge-hill-yonkers-ny": {
+"url": "https://ridgehill.com/events/",
+"code": "200",
+"len": 1509,
+"up": [
+"2026-11-21",
+"2026-12-24"
+],
+"hit": [
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa at Ridge Hill in Yonkers",
+"g": "/christmas-events/yonkers-ny"
+}
+}
