@@ -217,6 +217,7 @@ import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
+import delawareDe from "./delaware-de.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -405,3 +406,5 @@ WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
 WK_CITIES.push(tulsaOk, oklahomaOk);
 // Dec 10 2026: Kansas (state autopilot): the Overland Park and Johnson County guide and the state guide (docs/kansas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(johnsonCountyKs, kansasKs);
+// Dec 10 2026: the Delaware state guide (docs/delaware-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(delawareDe);
