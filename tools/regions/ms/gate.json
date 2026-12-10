@@ -1,0 +1,70 @@
+{
+ "st": "ms",
+ "state": "Mississippi",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Tennessee",
+  "Alabama",
+  "Louisiana",
+  "Arkansas"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "mississippi": {
+   "file": "pages/mississippi-guide.html",
+   "path": "/mississippi-events/best-christmas-activities",
+   "head": "christmas events mississippi",
+   "wk_head": "christmas events this weekend mississippi",
+   "h1": "Christmas Events in Mississippi for Kids, Families and Couples (2026): Gulfport, Oxford, Meridian and Jackson"
+  }
+ },
+ "existing_heads": {
+  "polar express train ride mississippi": "/blog/christmas-train-ride-mississippi",
+  "tupelo christmas parade 2026": "/christmas-events/reeds-tupelo-christmas-parade-ms",
+  "southern lights southaven ms": "/christmas-events/southern-lights-at-central-park-southaven-ms",
+  "polar express jackson ms": "/christmas-events/journey-to-the-north-pole-jackson-ms",
+  "christmas train mississippi": "/christmas-train-rides/mississippi/holiday-lights-gulfport"
+ },
+ "new_events": [],
+ "towns": [
+  "columbus",
+  "gulfport",
+  "hernando",
+  "horn-lake",
+  "jackson",
+  "laurel",
+  "madison",
+  "meridian",
+  "natchez",
+  "olive-branch",
+  "oxford",
+  "ridgeland",
+  "southaven",
+  "tupelo"
+ ],
+ "merge": {
+  "/mississippi-events/best-christmas-activities": [
+   "columbus",
+   "gulfport",
+   "hernando",
+   "horn-lake",
+   "jackson",
+   "laurel",
+   "madison",
+   "meridian",
+   "natchez",
+   "olive-branch",
+   "oxford",
+   "ridgeland",
+   "southaven",
+   "tupelo"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/al/pages",
+  "tools/regions/tn/pages",
+  "tools/regions/ok/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": []
+}
