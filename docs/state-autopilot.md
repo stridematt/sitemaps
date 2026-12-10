@@ -384,7 +384,7 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A weekend `short` of "Madison" failed the North Alabama test: Madison, Alabama is in that page's FAQ. | Run every `wk-city-*` test before the PR, and pick a `short` no other weekend page uses as a town ("Madison area"). |
 | The built-in browser's script context and tabs are shared with other agents: a tab variable and the helper were replaced mid-run. | Open your own tab, use prefixed variable names, and reload the helper in your tab before each write. |
 
-## Learnings (Missouri, Dec 10 2026)
+## 16. Learnings (Missouri, Dec 10 2026)
 
 | What happened | Rule now |
 |---|---|
