@@ -1,0 +1,32 @@
+{
+ "checked": "2026-12-10",
+ "dropped": {
+  "north-pole-express-boulder-city-nv": "the museum page says all holiday trains are sold out (Dec 10)",
+  "santa-trains-at-nevada-state-railroad-museum-boulder-city-nv": "the museum page says all holiday trains are sold out (Dec 10)",
+  "santa-train-at-the-nevada-state-railroad-museum-boulder-city-nv": "the museum page says all holiday trains are sold out (Dec 10)",
+  "breakfast-with-santa-henderson-nv": "Galleria at Sunset marks it SOLD OUT (Dec 10)",
+  "write-a-letter-to-santa-reno-nv": "the host link is the shop home page and no longer mentions the letters to Santa (Dec 10)"
+ },
+ "carried": [
+  "annual-pool-plunge-at-silver-mesa-pool-north-las-vegas-nv",
+  "christmas-at-the-farm-at-moapa-valley-corn-maze-logandale-nv",
+  "free-community-christmas-dinner-with-the-pahrump-holiday-task-force-nv",
+  "gingerbread-house-creations-at-north-las-vegas-libraries-nv",
+  "holiday-crafts-and-lego-club-at-north-las-vegas-libraries-nv",
+  "holiday-storytimes-at-north-las-vegas-libraries-nv",
+  "polar-express-storytime-at-alexander-library-north-las-vegas-nv",
+  "santa-at-the-village-at-lake-las-vegas-henderson-nv",
+  "the-great-migratory-elf-hunt-at-henderson-bird-viewing-preserve-nv"
+ ],
+ "no_free": [
+  "winter-preschool-party-henderson-nv"
+ ],
+ "dates": {
+  "cowboy-christmas-at-firelight-barn-henderson-nv": {
+   "drop": [
+    "2026-12-18"
+   ],
+   "why": "Firelight Barn marks the December 18 show sold out (the label sits above the December 19 listing)"
+  }
+ }
+}

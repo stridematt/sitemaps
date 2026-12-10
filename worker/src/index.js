@@ -11844,6 +11844,25 @@ guardMerge("ut", {
 }, "utah", "/utah-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/utah-events/best-christmas-activities": "Utah", "/utah-events/salt-lake-city/best-christmas-activities": "Salt Lake City" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:utah|"));   // Utah's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Nevada in one pass; docs/nevada-regions.md): every Nevada town page (Henderson, North
+   Las Vegas, Boulder City, Mesquite, Pahrump, Carson City, Sparks) goes to the Nevada state guide, each redirect waiting until
+   the guide is live (guardMerge). /christmas-events/nevada goes there too. Las Vegas and Reno's own town pages moved to their
+   guides earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("nv", {
+  "/nevada-events/best-christmas-activities": ["boulder-city", "carson-city", "henderson", "mesquite", "north-las-vegas", "pahrump", "sparks"]
+}, "nevada", "/nevada-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/nevada-events/best-christmas-activities": "Nevada", "/nevada-events/las-vegas/best-christmas-activities": "Las Vegas",
+  "/nevada-events/reno/best-christmas-activities": "Reno" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:nevada|"));   // Nevada's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Mississippi in one pass; docs/mississippi-regions.md): Mississippi has no city or
+   region guide and no cluster reaches the 15-event floor, so all 14 town pages and /christmas-events/mississippi go to the
+   state guide, each redirect waiting until the guide is live (guardMerge). Kept apart from the other states' blocks so
+   concurrent state branches merge cleanly. */
+guardMerge("ms", {
+  "/mississippi-events/best-christmas-activities": ["columbus", "gulfport", "hernando", "horn-lake", "jackson", "laurel", "madison", "meridian", "natchez", "olive-branch", "oxford", "ridgeland", "southaven", "tupelo"]
+}, "mississippi", "/mississippi-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/mississippi-events/best-christmas-activities": "Mississippi" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:mississippi|"));   // the Mississippi guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Rhode Island in one pass; docs/rhode-island-regions.md): every Rhode Island town page goes
    to the Rhode Island state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/rhode-island goes
    there too. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
