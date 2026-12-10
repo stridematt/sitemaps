@@ -63,3 +63,65 @@ for _cp, _xs in json.load(open(os.path.join(H, 'events_import.json'))).items():
 def pick(g):
     return [e for e in A if e['g'] == g]
 E = A  # dryrun_sql.py reads E
+
+# Pennsylvania pass 2 (finish, Dec 10 2026; docs/pennsylvania-regions.md "Pass 2"): the Harrisburg, Hershey and York region
+# guide ('hh'), the state guide ('pa') and the suburb cards for the Pittsburgh and Lancaster city guides (keyed by the guide's
+# path; flagship_cards.py builds them). From events_import2.json (the town pages' event pages), events_extra2.json (lead events
+# reused from the city guides: Hershey's three on the region guide, five on the state guide) and the Dec 10 recheck
+# (recheck2.json). ev_new2.py adds the two new event pages. Cards whose last date is before FIRST_DAY are left off.
+GK2 = {G.format('harrisburg-hershey'): 'hh', '/pennsylvania-events/best-christmas-activities': 'pa'}
+_RC2 = json.load(open(os.path.join(H, 'recheck2.json')))
+FIRST_DAY = '2026-12-11'
+_FIX2 = {
+    # the library lists no fee for its programs but does not say free
+    'christmas-tree-clay-pot-craft-york-pa': dict(cost='No fee listed by the library'),
+    # Morris Arboretum's Nighttime Express is sold out; this card is the daytime railway
+    'holiday-garden-railway-at-morris-arboretum-philadelphia-pa': dict(n='Holiday Garden Railway at Morris Arboretum'),
+}
+# event pages that cut their first sentence at "Mrs." (the Maryland lesson): the sentence restored from the rest of the page
+_FIRST2 = {'mrs-claus-returns-again-mechanicsburg-pa': ('Claus back to', 'Mrs. Claus is back at'),
+           'santa-claus-hut-december-saturdays-lock-haven-pa': ('and Mrs. Claus back to the Santa Claus Hut', 'Mr. and Mrs. Claus are back at the Santa Claus Hut'),
+           'story-time-with-mrs-claus-york-pa': ('Claus leads', 'Mrs. Claus leads')}
+# registration closed before the first publish day (sign-up shut December 9, by the card's own page)
+_DROP2 = {'gingerbread-house-workshop-mechanicsburg-pa'}
+def recheck2(x):
+    if x['slug'] in _RC2['dropped'] or x['slug'] in _DROP2: return None
+    x = dict(x)
+    if x['slug'] not in _RC2['carried']: x['checked'] = _RC2['checked']
+    if x['slug'] in _RC2['no_free']: x['free'] = False; x['cost'] = 'No price listed by the host'; x['signup'] = 'Details on the host&rsquo;s page'
+    x.update(_FIX2.get(x['slug'], {}))
+    if x['slug'] in _FIRST2:
+        a, b = _FIRST2[x['slug']]; assert x['body'][0].startswith(a), x['slug']
+        x['body'] = [b + x['body'][0][len(a):]] + x['body'][1:]
+    u = x['host'][1]
+    if 'fareharbor.com' in u and 'rallytakesthetrain-usd' not in u:
+        u += ('&' if '?' in u else '?') + 'asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd'
+    x['host'] = (x['host'][0], u)
+    return x
+
+def _live(e):
+    return max((r[3] or r[0]) for r in e['d']) >= FIRST_DAY
+
+A2 = []
+_IN2 = [json.load(open(os.path.join(H, f))) for f in ('events_import2.json', 'events_extra2.json')]
+for _cp, _xs in [kv for d in _IN2 for kv in d.items()]:
+    for _x in filter(None, map(recheck2, _xs)):
+        c = card(GK2.get(_cp, _cp), _x)
+        if _live(c): A2.append(c)
+# words the gate catches in card text (proper names keep theirs: "Enchanted Lights: A Magical Holiday Stroll" is in allow_magic)
+for _e in A2:
+    for _a, _b in [('in the heart of', 'in')]:
+        _e['body'] = [x.replace(_a, _b) for x in _e['body']]; _e['tip'] = _e['tip'].replace(_a, _b)
+from ev_new2 import NEW as _NEW2
+A2 += [dict(e, lead=False) for e in _NEW2]
+# the biggest events of the pass 1 region guides, reused as cards on the state guide (the same event pages and cards)
+REUSE_P1 = ['a-longwood-christmas-kennett-square-pa', 'wild-lights-at-elmwood-park-zoo-norristown-pa', 'christkindlmarkt-bethlehem-pa', 'illumination-at-coca-cola-park-allentown-pa']
+# the region guide's two Hershey leads, reused on the state guide
+REUSE_HH = ['hersheypark-christmas-candylane-pa', 'the-christmas-tree-showcase-at-hershey-gardens-pa']
+
+def pick2(g):
+    out = [e for e in A2 if e['g'] == g]
+    if g == 'pa':
+        out += [dict(e, g='pa') for s in REUSE_P1 for e in A if e['slug'] == s]
+        out += [dict(e, g='pa') for s in REUSE_HH for e in A2 if e['slug'] == s]
+    return out

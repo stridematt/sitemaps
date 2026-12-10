@@ -1,0 +1,2781 @@
+{
+ "/illinois-events/best-christmas-activities": [
+  {
+   "slug": "belleville-christkindlmarkt-il",
+   "raw_name": "Belleville Christkindlmarkt",
+   "town": "Belleville",
+   "tag": "Santa visit",
+   "venue": "Public Square",
+   "street": "Public Square",
+   "loc": "Belleville",
+   "zip": "62220",
+   "d": [
+    [
+     "2026-11-27",
+     "",
+     "",
+     "2026-12-20"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Sunday, December 20, 2026 (Fridays and Saturdays 11 am to 8 pm, other open days 11 am to 6 pm, closed Mondays and Tuesdays)",
+   "cost": "Free horse-drawn trolley rides",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Fridays and Saturdays are open 11 am to 8 pm, and other open days run 11 am to 6 pm. The market is closed Mondays and Tuesdays in the calendar the organizers posted.",
+    "For children, the site links to Santa&rsquo;s hours at a nearby Santa house, and horse-drawn trolley rides are free on Friday evenings and weekend afternoons through Dec 20, boarding in the first block of East Main Street. Weekend entertainment includes a polka band on opening day, school choirs and brass groups on set dates, and stage time on Saturdays and Sundays from 1 to 4 pm."
+   ],
+   "tip": "Dress warmly, since the market is outdoors. Check the posted Santa hours before you go, as they are kept on a separate page.",
+   "host": [
+    "Belleville Christkindlmarkt",
+    "https://www.bellevillechristkindlmarkt.com/event-details"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Belleville Christkindlmarkt",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Public Square, Belleville, IL 62220",
+   "from": "/christmas-events/belleville-il"
+  },
+  {
+   "slug": "downtown-belleville-gingerbread-festivities-il",
+   "raw_name": "Downtown Belleville Gingerbread Festivities",
+   "town": "Belleville",
+   "tag": "Gingerbread window display",
+   "venue": "Belleville Parks and Recreation, Downtown Belleville merchant windows",
+   "street": "Belleville",
+   "loc": "Belleville",
+   "zip": "62220",
+   "d": [
+    [
+     "2026-11-24",
+     "",
+     "",
+     "2027-01-05"
+    ]
+   ],
+   "when": "November 24, 2026, to January 5, 2027",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "It is run by the Gingerbread Committee with Belleville Parks and Recreation, and makes an easy window-to-window walk between the market and Santa&rsquo;s House."
+   ],
+   "tip": "Make it a scavenger hunt: have kids pick a favorite gingerbread house in each block. Pair it with a trolley ride on a weekend.",
+   "host": [
+    "Belleville Parks and Recreation",
+    "https://belleville.net/679/Holiday-Events"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Downtown Belleville Gingerbread Festivities",
+   "ty": "show crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Belleville, IL 62220",
+   "from": "/christmas-events/belleville-il"
+  },
+  {
+   "slug": "hometown-holiday-light-show-carbondale-il",
+   "raw_name": "Hometown Holiday Light Show",
+   "town": "Carbondale",
+   "tag": "Free community light display",
+   "venue": "Hickory Lodge",
+   "street": "1115 W. Sycamore St.",
+   "loc": "Carbondale",
+   "zip": "62902",
+   "d": [
+    [
+     "2026-12-01",
+     "",
+     "",
+     "2026-12-31"
+    ]
+   ],
+   "when": "Nightly from December 1, 2026, into early January, beginning at dusk",
+   "cost": "Price not listed",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "The Carbondale Park District&rsquo;s Hometown Holiday Light Show fills Hickory Lodge, 1115 W. Sycamore St., with a free community light display starting at dusk each night. It opens December 1, 2026 and the city calendar says it runs throughout December and into early January.",
+    "Because the show begins at dusk, the start time slides earlier as the weeks pass. The listing does not name a closing time, a drive-through route or any activities beyond the lights, so treat it as a quick evening look rather than an event with a program. Check the park district&rsquo;s website before you go if the weather is rough."
+   ],
+   "tip": "Come any evening after dusk, or plan for Thursday, December 10, when Fireside Bites adds a campfire, cookies and cocoa.",
+   "host": [
+    "Carbondale Park District",
+    "https://www.explorecarbondale.com/Calendar.aspx?EID=4444"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": null,
+   "n": "Hometown Holiday Light Show in Carbondale",
+   "ty": "lights show",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "1115 W. Sycamore St., Carbondale, IL 62902",
+   "from": "/christmas-events/carbondale-il"
+  },
+  {
+   "slug": "frostys-winter-wonderland-champaign-il",
+   "raw_name": "Frosty's Winter Wonderland",
+   "town": "Champaign",
+   "tag": "Holiday crafts",
+   "venue": "Douglass Community Center",
+   "street": "512 E Grove St",
+   "loc": "Champaign",
+   "zip": "61820",
+   "d": [
+    [
+     "2026-12-17",
+     "17:00",
+     "19:00",
+     ""
+    ]
+   ],
+   "when": "Thursday, December 17, 2026, 5 to 7 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Families do holiday crafts, play games, watch seasonal entertainment and visit with Frosty and other winter friends. No registration is required."
+   ],
+   "tip": "No registration is needed, so you can just come after school or work any time between 5 and 7 pm.",
+   "host": [
+    "Champaign Park District",
+    "https://champaignparks.org/event/frostys-winter-wonderland/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Frosty&rsquo;s Winter Wonderland in Champaign",
+   "ty": "crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "512 E Grove St, Champaign, IL 61820",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "holiday-glow-at-allerton-park-monticello-il",
+   "raw_name": "Holiday GLOW at Allerton Park",
+   "town": "Monticello",
+   "tag": "Holiday lights",
+   "venue": "Allerton Park and Retreat Center",
+   "street": "515 Old Timber Road",
+   "loc": "Monticello",
+   "zip": "61856",
+   "d": [
+    [
+     "2026-12-04",
+     "17:00",
+     "21:00",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-26",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-28",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-29",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-30",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-31",
+     "17:00",
+     "21:00",
+     ""
+    ]
+   ],
+   "when": "2026: Dec 4 to 31 (closed Dec 24 and 25), 5 to 9 pm",
+   "cost": "$10 per person on Dec 4 and 5",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Holiday GLOW at Allerton Park opens with the Holiday Opening Weekend on Friday, December 4, 2026, from 5 to 9 p.m. at 515 Old Timber Road in Monticello. Admission on Dec. 4 and 5 is $10 per person. Regular GLOW nights run 5 to 9 p.m. from December 6.",
+    "The one-mile path lights up the park&rsquo;s statues and gardens with artwork by light artists from around the country. Allerton says it welcomes guests of all ages, but warns that parts of the path are not accessible and can get slippery in snow, so boots are recommended. The opening weekend also has a Holiday Showcase with local vendors in the Mansion, food trucks on the Gatehouse Lawn and a bar."
+   ],
+   "tip": "Check the host&rsquo;s page for the latest times before you go.",
+   "host": [
+    "Allerton Park and Retreat Center (University of Illinois)",
+    "https://allerton.illinois.edu/event/holiday-glow/2026-12-06/"
+   ],
+   "checked": "2026-11-28",
+   "ld_free": null,
+   "n": "Holiday GLOW at Allerton Park in Monticello",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "515 Old Timber Road, Monticello, IL 61856",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "holiday-in-whoville-champaign-il",
+   "raw_name": "Holiday in Whoville",
+   "town": "Champaign",
+   "tag": "Holiday show",
+   "venue": "Virginia Theatre",
+   "street": "203 W Park Avenue",
+   "loc": "Champaign",
+   "zip": "61820",
+   "d": [
+    [
+     "2026-12-13",
+     "12:00",
+     "17:00",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, noon to 5 pm",
+   "cost": "$5",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Holiday in Whoville is a Champaign Park District event at the Virginia Theatre, 203 W Park Avenue in downtown Champaign, on Sunday, December 13 from noon to 5 pm. The Virginia Theatre&rsquo;s ticket page lists a new film this year, the 1976 special Frosty&rsquo;s Winter Wonderland, on the theater&rsquo;s 52-foot-wide screen at 1, 2, 3 and 4 pm, while the park district&rsquo;s event page still names the 1966 Grinch short.",
+    "From noon on there are pictures with Santa, hot chocolate and trolley rides through downtown Champaign. General admission tickets are $4 and free for children 2 and under; they are good for all screenings, must be shown at every activity and are sold through the Virginia Theatre."
+   ],
+   "tip": "One ticket covers every screening, so pick a showtime and do Santa photos and the trolley before or after.",
+   "host": [
+    "Champaign Park District",
+    "https://champaignparks.org/event/holiday-in-whoville/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Holiday in Whoville in Champaign",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "203 W Park Avenue, Champaign, IL 61820",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "lunch-with-santa-on-the-train-monticello-il",
+   "raw_name": "Lunch with Santa on the Train",
+   "town": "Monticello",
+   "tag": "Christmas train",
+   "venue": "Wabash Depot",
+   "street": "200 E Livingston St",
+   "loc": "Monticello",
+   "zip": "61856",
+   "d": [
+    [
+     "2026-12-12",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "when": "2026: Sat Dec 12 and Sun Dec 13",
+   "cost": "Coach $27, Coach Class Plus $37 per person",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Each ride lasts about an hour, and Santa visits every child individually. Coach tickets ($27) include a kid&rsquo;s sack lunch and Coach Class Plus ($37) includes a Subway turkey meal; anyone 2 and older needs a ticket, and strollers and car seats are not allowed on board."
+   ],
+   "tip": "Arrive 30 minutes early to pick up tickets, use the depot restroom first, and leave strollers and car seats in the car.",
+   "host": [
+    "Monticello Chamber of Commerce",
+    "https://monticellochamber.org/events/lws"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Lunch with Santa on the Train in Monticello",
+   "ty": "santa train",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "200 E Livingston St, Monticello, IL 61856",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "meet-santa-and-holiday-photo-ops-at-the-virginia-theatre-champaign-il",
+   "raw_name": "Meet Santa and Holiday Photo Ops at the Virginia Theatre",
+   "town": "Champaign",
+   "tag": "Santa visit",
+   "venue": "Virginia Theatre",
+   "street": "203 W Park Ave",
+   "loc": "Champaign",
+   "zip": "61820",
+   "d": [
+    [
+     "2026-11-16",
+     "17:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-11-17",
+     "17:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-11-23",
+     "17:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-08",
+     "17:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-09",
+     "17:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-10",
+     "17:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "17:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "17:00",
+     "19:00",
+     ""
+    ]
+   ],
+   "when": "Monday, November 16, 2026, 5 pm to 7 pm; Tuesday, November 17, 2026, 5 pm to 7 pm; Monday, November 23, 2026, 5 pm to 7 pm; Tuesday, December 8, 2026, 5 pm to 7 pm; Wednesday, December 9, 2026, 5 pm to 7 pm; Thursday, December 10, 2026, 5 pm to 7 pm",
+   "cost": "Check the host&rsquo;s page",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The Virginia Theatre, 203 W Park Ave in downtown Champaign, hosts free Meet Santa evenings on November 17, December 8, December 10 and December 21, 2026, from 5 to 7 pm in its decorated Mezzanine Lobby. A timed reservation is required and is made through Signup Genius from the theater&rsquo;s ticket page; one sign-up covers your whole group.",
+    "On November 16, November 23, December 9 and December 11, also from 5 to 7 pm, the same lobby is open for a free Holiday Card Photo Op with no reservations, first come, first served. The theater is owned and run by the Champaign Park District."
+   ],
+   "tip": "Book a free Santa time slot early and arrive on time; one sign-up covers the whole family.",
+   "host": [
+    "Virginia Theatre (Champaign Park District)",
+    "https://experiencecu.org/events/calendar-of-events"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Meet Santa and Holiday Photo Ops at the Virginia Theatre in Champaign",
+   "ty": "santa show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "203 W Park Ave, Champaign, IL 61820",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "night-lights-at-lake-of-the-woods-mahomet-il",
+   "raw_name": "Night Lights at Lake of the Woods",
+   "town": "Mahomet",
+   "tag": "Holiday lights",
+   "venue": "Mabery Gelvin Botanical Garden and Museum of the Grand Prairie",
+   "street": "Lake of the Woods Forest Preserve, 950 N. Lombard",
+   "loc": "Mahomet",
+   "zip": "61853",
+   "d": [
+    [
+     "2026-11-27",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-11-28",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-04",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-24",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-26",
+     "16:00",
+     "20:00",
+     ""
+    ]
+   ],
+   "when": "2026: Fridays and Saturdays Nov 27 to Dec 19, plus Thu Dec 24 and Sat Dec 26, 4 to 8 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "It runs every Friday and Saturday from 4 to 8 pm, November 27 through December 19, with extra viewings on Thursday, December 24 and Saturday, December 26.",
+    "Admission is free with no registration, and all ages are welcome. Free hot chocolate is served inside the Museum of the Grand Prairie, and free extras include live music on Dec 4 and Dec 12 and To Grandmother&rsquo;s House We Go on Dec 18."
+   ],
+   "tip": "Start inside the Museum of the Grand Prairie with free hot chocolate, then walk the garden; it opens at 4 pm, before full dark.",
+   "host": [
+    "Champaign County Forest Preserve District",
+    "https://www.champaignforests.org/events/details/night-lights-7"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Night Lights at Lake of the Woods in Mahomet",
+   "ty": "lights",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Lake of the Woods Forest Preserve, 950 N. Lombard, Mahomet, IL 61853",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "noon-years-eve-drop-champaign-il",
+   "raw_name": "Noon Year's Eve Drop",
+   "town": "Champaign",
+   "tag": "Holiday crafts",
+   "venue": "Martens Center",
+   "street": "1515 N Market St",
+   "loc": "Champaign",
+   "zip": "61820",
+   "d": [
+    [
+     "2026-12-31",
+     "11:00",
+     "13:00",
+     ""
+    ]
+   ],
+   "when": "Thursday, December 31, 2026, 11 am to 1 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Families count down to noon, when thousands of balloons fall. The event includes activities, music and noisemakers."
+   ],
+   "tip": "The balloon drop is at noon, so arrive by 11:30 am to settle in for the countdown.",
+   "host": [
+    "Champaign Park District",
+    "https://champaignparks.org/event/noon-years-eve-drop/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Noon Year&rsquo;s Eve Drop in Champaign",
+   "ty": "crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "1515 N Market St, Champaign, IL 61820",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "riggs-christmas-market-urbana-il",
+   "raw_name": "Riggs Christmas Market",
+   "town": "Urbana",
+   "tag": "Christmas market",
+   "venue": "Riggs Beer Company",
+   "street": "1901 S. High Cross Road",
+   "loc": "Urbana",
+   "zip": "61802",
+   "d": [
+    [
+     "2026-11-27",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-11-28",
+     "12:00",
+     "19:00",
+     "2026-11-29"
+    ],
+    [
+     "2026-12-04",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "12:00",
+     "19:00",
+     "2026-12-06"
+    ],
+    [
+     "2026-12-11",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "12:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "12:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "12:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "12:00",
+     "19:00",
+     ""
+    ]
+   ],
+   "when": "2026: Four weekends Nov 27 to Dec 20: Fridays 5 to 8 pm, Saturdays and Sundays noon to 7 pm",
+   "cost": "Check the host&rsquo;s page",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "High Cross Road in Urbana. It runs the four weekends between Thanksgiving and Christmas, November 27 to December 20, 2026: Fridays 5 to 8 pm and Saturdays and Sundays noon to 7 pm.",
+    "Local craft vendors sell gifts, and caterers serve traditional German market dishes, with a food truck in the parking lot. Hot chocolate is available alongside spiced wine and beer, and Christmas caroling and Santa make appearances throughout the market."
+   ],
+   "tip": "Weekend afternoons (noon to 7 pm) give little ones daylight time at the vendor booths; follow Riggs Taproom on Facebook for updates.",
+   "host": [
+    "Riggs Beer Company",
+    "https://www.riggsbeer.com/christmas-market-2026/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Riggs Christmas Market in Urbana",
+   "ty": "market",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1901 S. High Cross Road, Urbana, IL 61802",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "santa-in-the-depot-monticello-il",
+   "raw_name": "Santa in the Depot",
+   "town": "Monticello",
+   "tag": "Santa visit",
+   "venue": "Wabash Depot",
+   "street": "200 E Railroad St",
+   "loc": "Monticello",
+   "zip": "61856",
+   "d": [
+    [
+     "2026-12-14",
+     "18:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-15",
+     "18:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-16",
+     "18:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "18:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "18:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "11:00",
+     "14:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "18:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "11:00",
+     "14:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "18:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "18:00",
+     "20:00",
+     ""
+    ]
+   ],
+   "when": "2026: Dec 14 to 22, most days 6 to 8 pm; Sat Dec 19, 11 am to 2 pm and 6 to 8 pm; Sun Dec 20, 11 am to 2 pm",
+   "cost": "Check the host&rsquo;s page",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Visits run December 14 to 22, 2026, from 6 to 8 pm on weeknights, plus 11 am to 2 pm on Saturday, December 19 and Sunday, December 20.",
+    "Kids get a one-on-one experience with Santa. The visits are presented by the Chamber and sponsored by Kelly&rsquo;s Accounting."
+   ],
+   "tip": "Weekend midday hours on Dec 19 and 20 suit toddlers who are in bed by evening.",
+   "host": [
+    "Monticello Chamber of Commerce",
+    "https://monticellochamber.org/events/christmas"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Santa in the Depot in Monticello",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "200 E Railroad St, Monticello, IL 61856",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "sensory-hour-sweets-with-santa-at-allerton-monticello-il",
+   "raw_name": "Sensory Hour Sweets with Santa at Allerton",
+   "town": "Monticello",
+   "tag": "Santa visit",
+   "venue": "Allerton Park and Retreat Center",
+   "street": "515 Old Timber Road",
+   "loc": "Monticello",
+   "zip": "61856",
+   "d": [
+    [
+     "2026-12-13",
+     "12:30",
+     "13:30",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, 12:30 to 1:30 pm",
+   "cost": "$10 per person, ages 2 and under free",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "It runs Sunday, December 13 from 12:30 to 1:30 pm.",
+    "Children chat with Santa and get a picture, hear a story from Mrs. Claus, make crafts and eat sweet treats, and every family gets a photo by email afterward. Tickets are $10 per person; ages 2 and under are free but still must register."
+   ],
+   "tip": "Register even babies 2 and under; they are free but still need a ticket.",
+   "host": [
+    "Allerton Park and Retreat Center (University of Illinois)",
+    "https://allerton.illinois.edu/event/sensory-hour-sweets/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Sensory Hour Sweets with Santa at Allerton in Monticello",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "515 Old Timber Road, Monticello, IL 61856",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "winter-nights-at-prairie-farm-champaign-il",
+   "raw_name": "Winter Nights at Prairie Farm",
+   "town": "Champaign",
+   "tag": "Holiday lights",
+   "venue": "Prairie Farm",
+   "street": "2202 W Kirby Ave",
+   "loc": "Champaign",
+   "zip": "61821",
+   "d": [
+    [
+     "2026-11-27",
+     "17:00",
+     "",
+     "2026-12-31"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Thursday, December 31, 2026, 5 to 9 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "It runs November 27 to December 31, Thursdays to Sundays, 5 to 9 pm, and is run by the Champaign Park District.",
+    "Families walk among the farm&rsquo;s lights, look at the LEGO displays and take holiday photos. Santa visits on opening night, Friday, November 27, and the Champaign Parks Foundation serves free hot chocolate on Fridays and Saturdays. Pets are not allowed, but service dogs are welcome."
+   ],
+   "tip": "Go on a Friday or Saturday for the free hot chocolate, or opening night Nov 27 to meet Santa. Leave pets at home.",
+   "host": [
+    "Champaign Park District",
+    "https://champaignparks.org/event/winter-nights-at-prairie-farm-7/2026-12-04/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Winter Nights at Prairie Farm in Champaign",
+   "ty": "lights",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "2202 W Kirby Ave, Champaign, IL 61821",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "winter-solstice-celebration-at-anita-purves-nature-center-urbana-il",
+   "raw_name": "Winter Solstice Celebration at Anita Purves Nature Center",
+   "town": "Urbana",
+   "tag": "Holiday crafts",
+   "venue": "Anita Purves Nature Center",
+   "street": "1505 N. Broadway Ave.",
+   "loc": "Urbana",
+   "zip": "61801",
+   "d": [
+    [
+     "2026-12-18",
+     "17:00",
+     "20:00",
+     ""
+    ]
+   ],
+   "when": "Friday, December 18, 2026, 5 to 8 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Broadway Ave. in Urbana, on Friday, December 18, 2026, starting at 5 pm.",
+    "Families enjoy stories, adventure, a fire, snacks, indoor crafts and a spiral walk where visitors set intentions for 2027, and guided hikes run during the event. Everything is free and all ages are welcome."
+   ],
+   "tip": "Dress for the outdoor fire and night hike, since part of the evening is outside in December.",
+   "host": [
+    "Urbana Park District",
+    "https://www.urbanaparks.org/calendar/events/free---winter-solstice-celebration-2026"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Winter Solstice Celebration at Anita Purves Nature Center in Urbana",
+   "ty": "crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "1505 N. Broadway Ave., Urbana, IL 61801",
+   "from": "/christmas-events/champaign-il"
+  },
+  {
+   "slug": "holiday-programs-at-dekalb-public-library-il",
+   "raw_name": "Holiday Programs at DeKalb Public Library",
+   "town": "DeKalb",
+   "tag": "Santa visit",
+   "venue": "DeKalb Public Library",
+   "street": "309 Oak St",
+   "loc": "DeKalb",
+   "zip": "60115",
+   "d": [
+    [
+     "2026-12-12",
+     "10:00",
+     "11:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "10:00",
+     "12:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "14:00",
+     "16:30",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "13:30",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "09:30",
+     "11:30",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "10:30",
+     "11:30",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026 to Wednesday, December 23, 2026 (6 dates) (Gingerbread Houses Dec 12; Santa Visits Dec 19, 22 and 23; St. Nicholas Academy play Dec 20; Winter Solstice Celebration Dec 21.)",
+   "cost": "Free",
+   "free": true,
+   "ages": "Children and families; Winter Solstice for ages 4 to 12",
+   "body": [
+    "The DeKalb Public Library fills December with free family programs. Family Fun Science: Gingerbread Houses runs Saturday, December 12, from 10 to 11 am for the first 30 children, and Santa visits the Children&rsquo;s Department on December 19 from 10 am to noon, December 22 from 9:30 to 11:30 am and December 23 from 10:30 to 11:30 am.",
+    "On Sunday, December 20, the kid run Lightbeam Players perform St. Nicholas Academy from 2 to 4:30 pm in the Yusunas Meeting Room. A Winter Solstice Celebration with stories, activities and crafts follows on Monday, December 21, from 1:30 to 3 pm for children 4 to 12 and their families. The library describes the programs as free of charge."
+   ],
+   "tip": "For the gingerbread program, arrive early: sign up at the children&rsquo;s desk opens one hour before and only 30 spots are available.",
+   "host": [
+    "DeKalb Public Library",
+    "https://dkpl.org/holiday-magic-at-the-library/"
+   ],
+   "checked": "2026-11-25",
+   "ld_free": true,
+   "n": "Holiday Programs at DeKalb Public Library",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "309 Oak St, DeKalb, IL 60115",
+   "from": "/christmas-events/dekalb-il"
+  },
+  {
+   "slug": "holiday-tours-and-holiday-open-house-at-ellwood-house-dekalb-il",
+   "raw_name": "Holiday Tours and Holiday Open House at Ellwood House",
+   "town": "DeKalb",
+   "tag": "Decorated Victorian mansion",
+   "venue": "Ellwood House Museum",
+   "street": "420 Linden Place",
+   "loc": "DeKalb",
+   "zip": "60115",
+   "d": [
+    [
+     "2026-11-27",
+     "",
+     "",
+     "2026-12-20"
+    ],
+    [
+     "2026-12-12",
+     "16:00",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "13:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Guided holiday tours November 27 to December 20, 2026, Wednesday to Sunday at 1 and 3 pm; public Open House Saturday, December 12, 4 to 7 pm, and Sunday, December 13, 1 to 4 pm",
+   "cost": "Open House: adults $15, youth 6 to 17 $8, children 5 and under free",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "On Open House weekend families wander the mansion and Ellcourt at their own pace with live holiday music, then warm up with hot chocolate and treats in the Visitor Center."
+   ],
+   "tip": "Kids 5 and under get in free to the Open House, so it is the best-value visit for little ones. Book guided tour times ahead, since groups are small.",
+   "host": [
+    "Ellwood House Museum",
+    "https://www.ellwoodhouse.org/holiday-tours"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Holiday Tours and Holiday Open House at Ellwood House in DeKalb",
+   "ty": "crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "420 Linden Place, DeKalb, IL 60115",
+   "from": "/christmas-events/dekalb-il"
+  },
+  {
+   "slug": "visits-with-santa-at-santas-house-dekalb-il",
+   "raw_name": "Visits with Santa at Santa’s House",
+   "town": "DeKalb",
+   "tag": "Free Santa visits",
+   "venue": "Santa’s House",
+   "street": "Van Buer Plaza (corner of 2nd and Locust)",
+   "loc": "DeKalb",
+   "zip": "60115",
+   "d": [
+    [
+     "2026-12-05",
+     "11:00",
+     "13:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "11:00",
+     "13:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "11:00",
+     "13:00",
+     ""
+    ]
+   ],
+   "when": "Saturdays, December 5, 12 and 19, 2026, 11 am to 1 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Santa&rsquo;s House at Van Buer Plaza, on the corner of 2nd and Locust in downtown DeKalb, is open 11 a.m. to 1 p.m. on Saturday, Dec 5, 2026. It repeats on Dec 12 and Dec 19 at the same hours.",
+    "The DeKalb Chamber of Commerce says the house is free to attend. Kids can share their wishes, drop a Christmas list into Santa&rsquo;s hands and take home a candy cane. Photos are taken on your own phone or camera. The Chamber&rsquo;s holiday page also lists Lights on Lincoln and Santa Comes to Town on Thursday, Dec 3 at 6 p.m., which is free as well."
+   ],
+   "tip": "Check the host&rsquo;s page for the latest times before you go.",
+   "host": [
+    "DeKalb Chamber of Commerce",
+    "https://dekalb.org/holidays-in-downtown-dekalb/"
+   ],
+   "checked": "2026-11-28",
+   "ld_free": true,
+   "n": "Visits with Santa at Santa&rsquo;s House in DeKalb",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Van Buer Plaza (corner of 2nd and Locust), DeKalb, IL 60115",
+   "from": "/christmas-events/dekalb-il"
+  },
+  {
+   "slug": "breakfast-and-photos-with-santa-east-peoria-il",
+   "raw_name": "Breakfast and Photos with Santa",
+   "town": "East Peoria",
+   "tag": "Breakfast with Santa",
+   "venue": "Festival Building",
+   "street": "2200 E Washington St",
+   "loc": "East Peoria",
+   "zip": "61611",
+   "d": [
+    [
+     "2026-12-12",
+     "09:00",
+     "11:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 9 to 11 am",
+   "cost": "Free under 3, $5 ages 3 to 12, $10 ages 13 and up",
+   "free": true,
+   "ages": "Kids and families",
+   "body": [
+    "The event is presented by East Peoria St. Jude Runs, and the proceeds benefit that cause.",
+    "Breakfast features pancakes and sausage, and every child receives a goodie bag. Photos with Santa happen during the event, so bring your own camera. Special guests include Folepi, the Festival of Lights toy soldier mascot, and the 2026 Festival of Lights royalty. There are two one-hour time slots, 9 to 10 am and 10 to 11 am. Cost is free for children up to age 2, $5 for ages 3 through 12, and $10 for ages 13 and older. Adults who are not eating breakfast are not charged."
+   ],
+   "tip": "Tickets are sold online by card only, and registration closes December 3. Bring your own camera.",
+   "host": [
+    "East Peoria Festival of Lights",
+    "https://www.cityofeastpeoria.com/472/Breakfast-and-Photos-with-Santa"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Breakfast and Photos with Santa in East Peoria",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "2200 E Washington St, East Peoria, IL 61611",
+   "from": "/christmas-events/east-peoria-il"
+  },
+  {
+   "slug": "folepi-night-at-the-library-storytime-with-santa-east-peoria-il",
+   "raw_name": "FOLEPI Night at the Library: Storytime with Santa",
+   "town": "East Peoria",
+   "tag": "Story time with Santa",
+   "venue": "Fondulac District Library",
+   "street": "400 Richland St",
+   "loc": "East Peoria",
+   "zip": "61611",
+   "d": [
+    [
+     "2026-12-17",
+     "18:00",
+     "19:00",
+     ""
+    ]
+   ],
+   "when": "Thursday, December 17, 2026, 6 to 7 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Kids of all ages can hear a story read by Santa, have their photo taken with him, and then enjoy a craft and a snack.",
+    "Folepi, the Festival of Lights mascot, and the Festival of Lights queen will be there too. The event is all ages, drop-in, and free, so there is no registration to manage. It is an easy evening outing on a school night because it lasts just one hour, and the library is happy to answer questions at 309-699-3917. The library is at 400 Richland Street in East Peoria. It is one of several Festival of Lights events, including the Winter Wonderland drive-through and a Breakfast and Photos with Santa on December 12."
+   ],
+   "tip": "Drop in any time during the hour. Free admission, no registration.",
+   "host": [
+    "Fondulac District Library",
+    "https://www.cityofeastpeoria.com/599/FOLEPI-Night-at-the-Library"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "FOLEPI Night at the Library: Storytime with Santa in East Peoria",
+   "ty": "santa crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "400 Richland St, East Peoria, IL 61611",
+   "from": "/christmas-events/east-peoria-il"
+  },
+  {
+   "slug": "folepis-winter-wonderland-east-peoria-il",
+   "raw_name": "Folepi's Winter Wonderland",
+   "town": "East Peoria",
+   "tag": "Holiday lights",
+   "venue": "Folepi's Winter Wonderland",
+   "street": "VFW Post 2078 Park, 123 Par 3 Lane",
+   "loc": "East Peoria",
+   "zip": "61611",
+   "d": [
+    [
+     "2026-11-27",
+     "17:00",
+     "",
+     "2027-01-03"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Sunday, January 3, 2027 (Nightly, 5 to 9 pm Sun to Thu, 5 to 11 pm Fri and Sat, 5 to 9 pm Dec 26 to Jan 3), 5 pm",
+   "cost": "$10 per car, van or truck",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Visitors tour this light park by car and see the bulk of the floats from the Parade of Lights plus many other glowing scenes, such as a western town, Space Land, Prehistoric Land, a ski jumper, a Candy Cane Factory and lit arches with circus animals.",
+    "It opens Friday, November 27 and is open every night until Sunday, January 3, 2027. Sunday to Thursday it is open 5 to 9 pm, and Friday and Saturday it stays open 5 to 11 pm, except from December 26 on, when closing is 9 pm. The ride takes roughly half an hour, and 88.1 FM on your radio plays holiday tunes. Pay at the entrance booth: $10 for each standard vehicle. On Tuesdays you can drop off letters to Santa."
+   ],
+   "tip": "Lines on Friday and Saturday can get very long, so earlier-in-the-week evenings are easier with young kids. You pay at the booth, not online.",
+   "host": [
+    "East Peoria Festival of Lights",
+    "https://www.cityofeastpeoria.com/157/Folepis-Winter-Wonderland"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Folepi&rsquo;s Winter Wonderland in East Peoria",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "VFW Post 2078 Park, 123 Par 3 Lane, East Peoria, IL 61611",
+   "from": "/christmas-events/east-peoria-il"
+  },
+  {
+   "slug": "breakfast-with-santa-at-gateway-convention-center-collinsville-il",
+   "raw_name": "Breakfast with Santa at Gateway Convention Center",
+   "town": "Collinsville",
+   "tag": "Breakfast with Santa",
+   "venue": "1 Gateway Drive",
+   "street": "1 Gateway Drive",
+   "loc": "Collinsville",
+   "zip": "62234",
+   "d": [
+    [
+     "2026-12-19",
+     "08:00",
+     "10:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 19, 2026, 8 to 10 am",
+   "cost": "Up to $21.05",
+   "free": false,
+   "ages": "Children under 18 with a parent or legal guardian",
+   "body": [
+    "Breakfast with Santa is a fun-filled holiday morning at the Gateway Convention Center in Collinsville. The event offers tasty treats, holiday cheer and a chance to snap a photo with Santa. The host describes it as a perfect way to kick off the festive season with family and friends.",
+    "Children can enjoy the breakfast treats and meet Santa in person. The event is designed for kids under 18 who attend with a parent or legal guardian. Families can make the morning a festive outing together."
+   ],
+   "tip": "Use the Southeast Entrance, which is passed on the way into the parking lot.",
+   "host": [
+    "Gateway Convention Center",
+    "https://www.eventbrite.com/e/breakfast-with-santa-tickets-1985940869601"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": false,
+   "n": "Breakfast with Santa at Gateway Convention Center in Collinsville",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1 Gateway Drive, Collinsville, IL 62234",
+   "from": "/christmas-events/edwardsville-il"
+  },
+  {
+   "slug": "breakfast-with-santa-at-holiday-shores-edwardsville-il",
+   "raw_name": "Breakfast with Santa at Holiday Shores",
+   "town": "Edwardsville",
+   "tag": "Breakfast with Santa",
+   "venue": "1 Holiday Point Parkway",
+   "street": "1 Holiday Point Parkway",
+   "loc": "Edwardsville",
+   "zip": "62025",
+   "d": [
+    [
+     "2026-12-12",
+     "09:00",
+     "12:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 9 am to noon",
+   "cost": "$10 per person",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Breakfast with Santa at Holiday Shores is a Saturday pancake breakfast in the lakeside clubhouse ballroom of the Holiday Shores community. Santa and Mrs. Claus come for the morning. Space is limited.",
+    "Kids eat pancakes, eggs and sausage or bacon, then do crafts and story time with the elves, pose for photos with Santa and Mrs. Claus, and browse a small holiday market. The morning runs three hours, so families can come for breakfast and stay for crafts and story time with the elves."
+   ],
+   "tip": "Book early; space is limited.",
+   "host": [
+    "Holiday Shores Social Committee",
+    "https://www.eventbrite.com/e/breakfast-with-santa-tickets-2003241861333"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": false,
+   "n": "Breakfast with Santa at Holiday Shores in Edwardsville",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1 Holiday Point Parkway, Edwardsville, IL 62025",
+   "from": "/christmas-events/edwardsville-il"
+  },
+  {
+   "slug": "santa-at-nickel-plate-station-edwardsville-il",
+   "raw_name": "Santa at Nickel Plate Station",
+   "town": "Edwardsville",
+   "tag": "Free Santa visits twice a week",
+   "venue": "Nickel Plate Station",
+   "street": "610 Troy Rd",
+   "loc": "Edwardsville",
+   "zip": "62025",
+   "d": [
+    [
+     "2026-11-28",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-01",
+     "17:30",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-08",
+     "17:30",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-15",
+     "17:30",
+     "19:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "13:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Santa rides down Main Street on a City firetruck at 12:45 pm on Saturday, November 28, 2026, and arrives at Nickel Plate Station about 1 pm. Free visits follow every Tuesday from 5:30 to 7 pm and every Saturday from 1 to 4 pm through December 20, except Saturday, December 5.",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Santa makes his 2026 debut in Edwardsville on Saturday, Nov 28. He rides through downtown on an Edwardsville fire truck around 12:45 p.m. and is dropped off at Nickel Plate Station, 610 Troy Road, at about 1 p.m. The city lists his visit from 1 to 4 p.m., with a free meet-and-greet and photos with children.",
+    "The Edwardsville Children&rsquo;s Museum runs free activities and treats from 12:30 to 2:30 p.m. that day, so families can arrive before Santa does. The visit is free according to the City of Edwardsville calendar, and the museum can be reached at 618-692-2094 with questions."
+   ],
+   "tip": "Catch the firetruck arrival on Main Street at 12:45 pm on November 28 for the biggest crowd and the most fun. Weeknight Tuesday visits are usually the quickest. Note there is no station visit on December 5, when Santa is at the Winter Market Festival.",
+   "host": [
+    "City of Edwardsville Parks &amp; Recreation",
+    "https://www.cityofedwardsville.com/760/Santa-at-Nickel-Plate-Station"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Santa at Nickel Plate Station in Edwardsville",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "610 Troy Rd, Edwardsville, IL 62025",
+   "from": "/christmas-events/edwardsville-il"
+  },
+  {
+   "slug": "dash-jingle-and-mingle-holiday-run-freeport-il",
+   "raw_name": "Dash, Jingle and Mingle Holiday Run",
+   "town": "Freeport",
+   "tag": "Untimed holiday fun run with Santa",
+   "venue": "Freeport Park District, Krape Park",
+   "street": "Freeport",
+   "loc": "Freeport",
+   "zip": "61032",
+   "d": [
+    [
+     "2026-12-12",
+     "10:00",
+     "13:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, check-in 9:15 to 9:45 am, run starts at 10 am, event ends at 1 pm",
+   "cost": "Registration required for everyone 5 and up",
+   "free": false,
+   "ages": "All ages; registration for ages 5 and up",
+   "body": [
+    "Afterward everyone sticks around for a Santa visit and photos, light refreshments, an ornament craft and a letter-to-Santa station, all included with registration."
+   ],
+   "tip": "The route is paved and stroller friendly, so little ones can ride along. Dress for the weather and check in by 9:45 am.",
+   "host": [
+    "Freeport Park District",
+    "https://freeportparkdistrict.org/calendar-events/christmas-events-at-krape-park-santa-in-the-park-dash-jingle-mingle-holiday-run/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Dash, Jingle and Mingle Holiday Run in Freeport",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Freeport, IL 61032",
+   "from": "/christmas-events/freeport-il"
+  },
+  {
+   "slug": "santa-in-the-park-freeport-il",
+   "raw_name": "Santa in the Park",
+   "town": "Freeport",
+   "tag": "Free Santa visit and craft",
+   "venue": "Freeport Park District, Krape Park and the Krape Community Building",
+   "street": "Freeport",
+   "loc": "Freeport",
+   "zip": "61032",
+   "d": [
+    [
+     "2026-12-11",
+     "17:00",
+     "19:00",
+     ""
+    ]
+   ],
+   "when": "Friday, December 11, 2026, 5 to 7 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Inside there is a holiday craft, festive refreshments and a photo booth for family selfies."
+   ],
+   "tip": "Have kids think about their letter on the drive over so they are ready at Santa&rsquo;s Workshop. No registration is listed for this free evening.",
+   "host": [
+    "Freeport Park District",
+    "https://freeportparkdistrict.org/calendar-events/christmas-events-at-krape-park-santa-in-the-park-dash-jingle-mingle-holiday-run/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Santa in the Park in Freeport",
+   "ty": "santa crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Freeport, IL 61032",
+   "from": "/christmas-events/freeport-il"
+  },
+  {
+   "slug": "christmas-at-bnaz-in-bradley-il",
+   "raw_name": "Christmas at BNaz in Bradley",
+   "town": "Bradley",
+   "tag": "Santa visit",
+   "venue": "195 North Douglas Avenue",
+   "street": "195 North Douglas Avenue",
+   "loc": "Bradley",
+   "zip": "60915",
+   "d": [
+    [
+     "2026-12-12",
+     "13:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 1 to 4 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Christmas at BNaz is a free, come-and-go Christmas afternoon at Bradley First Church of the Nazarene on North Douglas Avenue. Families arrive and leave when they like during the three hours. Registration is not required, but the church appreciates it for planning.",
+    "Kids decorate Christmas cookies, play Christmas-themed games, visit the hot cocoa bar and snap selfies at Christmas cutouts, with door prizes along the way. At 2 PM Santa arrives to tell the Christmas story and hand out presents to kids and parents. A professional photographer takes photos of children with Santa."
+   ],
+   "tip": "Be there by 2 PM for Santa&rsquo;s presents.",
+   "host": [
+    "Bradley First Church of the Nazarene",
+    "https://kankakeedirect.com/e/christmas-at-bnaz-YYtv1w"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": true,
+   "n": "Christmas at BNaz in Bradley",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "195 North Douglas Avenue, Bradley, IL 60915",
+   "from": "/christmas-events/kankakee-il"
+  },
+  {
+   "slug": "coffee-with-santa-at-encanto-coffee-shop-kankakee-il",
+   "raw_name": "Coffee with Santa at Encanto Coffee Shop",
+   "town": "Kankakee",
+   "tag": "Santa photos",
+   "venue": "869 West Jeffery Street",
+   "street": "869 West Jeffery Street",
+   "loc": "Kankakee",
+   "zip": "60901",
+   "d": [
+    [
+     "2026-12-12",
+     "09:00",
+     "13:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 9 am to 1 pm",
+   "cost": "$20 with drink, pastry and Santa photo",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Coffee with Santa is a Saturday morning Santa visit at Encanto, a coffee shop on West Jeffery Street in Kankakee. Families grab a holiday drink, get their photos with Saint Nick and kick off the season together. Tickets are sold at the register on the day, so no advance booking is needed.",
+    "Each $20 ticket includes a picture with Santa, a mini concha (a Mexican sweet bread) and a café de olla or a hot chocolate. Kids can sip cocoa while they wait their turn. It is an easy, short outing that fits before a morning of errands."
+   ],
+   "tip": "Arrive by 10 AM for a shorter line.",
+   "host": [
+    "Encanto Coffee Shop",
+    "https://kankakeedirect.com/e/coffee-with-santa-PReR1N"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": false,
+   "n": "Coffee with Santa at Encanto Coffee Shop in Kankakee",
+   "ty": "santa market",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "869 West Jeffery Street, Kankakee, IL 60901",
+   "from": "/christmas-events/kankakee-il"
+  },
+  {
+   "slug": "dance-in-the-light-christmas-show-the-season-the-reason-kankakee-il",
+   "raw_name": "Dance in the Light Christmas Show: The Season, The Reason",
+   "town": "Kankakee",
+   "tag": "Christmas dance show",
+   "venue": "240 Warren Avenue",
+   "street": "240 Warren Avenue",
+   "loc": "Kankakee",
+   "zip": "60901",
+   "d": [
+    [
+     "2026-12-12",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 10 am and 2 pm",
+   "cost": "$15 adults, $10 ages 17 and under",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The Season, The Reason is the 29th annual Christmas dance show by Dance in the Light, a Kankakee dance studio. Two performances run on one Saturday at the Lincoln Cultural Center on Warren Avenue. The show title points to the Christmas story at its heart.",
+    "Kids watch local young dancers perform a Christmas program on stage, and the morning show suits little ones who nap in the afternoon. Many families come to cheer on friends and classmates in the cast."
+   ],
+   "tip": "Pick the 10 AM show for toddlers.",
+   "host": [
+    "Dance in the Light",
+    "https://www.danceinthelight.com/calendar"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": false,
+   "n": "Dance in the Light Christmas Show: The Season, The Reason in Kankakee",
+   "ty": "lights show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "240 Warren Avenue, Kankakee, IL 60901",
+   "from": "/christmas-events/kankakee-il"
+  },
+  {
+   "slug": "kankakee-christmas-parade-il",
+   "raw_name": "Kankakee Christmas Parade",
+   "town": "Kankakee",
+   "tag": "Downtown Christmas parade",
+   "venue": "City of Kankakee, Downtown Kankakee",
+   "street": "Kankakee",
+   "loc": "Kankakee",
+   "zip": "60901",
+   "d": [
+    [
+     "2026-12-12",
+     "16:30",
+     "",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 4:30 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "It turns east on East River Street and north on South East Avenue, finishing at the Train Depot Fountain, a natural stop for young train fans."
+   ],
+   "tip": "Stake out a spot near the Train Depot Fountain at the end of the route. It gets dark by 4:30 in December, so bring hats and a thermos.",
+   "host": [
+    "City of Kankakee",
+    "https://citykankakee-il.gov/christmasparade/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Kankakee Christmas Parade",
+   "ty": "parade",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Kankakee, IL 60901",
+   "from": "/christmas-events/kankakee-il"
+  },
+  {
+   "slug": "santa-visit-at-the-chebanse-civic-center-il",
+   "raw_name": "Santa Visit at the Chebanse Civic Center",
+   "town": "Chebanse",
+   "tag": "Santa visit",
+   "venue": "180 West First South Street",
+   "street": "180 West First South Street",
+   "loc": "Chebanse",
+   "zip": "60922",
+   "d": [
+    [
+     "2026-12-12",
+     "12:00",
+     "15:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, noon to 3 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Santa&rsquo;s visit to Chebanse is a free Saturday afternoon at the village civic center, with indoor waiting and seating so families stay warm. Santa Claus comes to town for three hours. The center is also a Toys for Tots drop-off for the day.",
+    "Kids visit with Santa, eat free cookies, sip hot chocolate and take home a goodie bag. A ducky pond game hands out prizes while families wait. Children can drop a new, unwrapped toy in the Toys for Tots box for a boy or girl in need."
+   ],
+   "tip": "Bring a new, unwrapped toy for Toys for Tots.",
+   "host": [
+    "Village of Chebanse",
+    "https://chebanseillinois.org/event/santa-visit-2026/"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": true,
+   "n": "Santa Visit at the Chebanse Civic Center",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "180 West First South Street, Chebanse, IL 60922",
+   "from": "/christmas-events/kankakee-il"
+  },
+  {
+   "slug": "sensory-santa-at-exploration-station-bourbonnais-il",
+   "raw_name": "Sensory Santa at Exploration Station",
+   "town": "Bourbonnais",
+   "tag": "Santa visit",
+   "venue": "1095 Perry Street",
+   "street": "1095 Perry Street",
+   "loc": "Bourbonnais",
+   "zip": "60914",
+   "d": [
+    [
+     "2026-12-16",
+     "17:30",
+     "19:00",
+     ""
+    ]
+   ],
+   "when": "Wednesday, December 16, 2026, 5:30 to 7 pm",
+   "cost": "See the park district page",
+   "free": false,
+   "ages": "Sensory-sensitive kids and families",
+   "body": [
+    "Sensory Santa is a quiet evening at Exploration Station, the Bourbonnais children&rsquo;s museum, set aside for sensory-sensitive families. Santa visits in a peaceful setting. The evening runs an hour and a half.",
+    "Kids make holiday crafts, enjoy free play in the museum&rsquo;s learning centers and spend calm, quality time with Santa without a crowded line."
+   ],
+   "tip": "Check the park district page for registration.",
+   "host": [
+    "Bourbonnais Township Park District",
+    "https://www.btpd.org/event/sensory-santa/"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": false,
+   "n": "Sensory Santa at Exploration Station in Bourbonnais",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1095 Perry Street, Bourbonnais, IL 60914",
+   "from": "/christmas-events/kankakee-il"
+  },
+  {
+   "slug": "indoor-movie-in-the-park-the-grinch-moline-il",
+   "raw_name": "Indoor Movie in the Park: The Grinch",
+   "town": "Moline",
+   "tag": "Holiday show",
+   "venue": "City Services Center",
+   "street": "1830 6th Ave",
+   "loc": "Moline",
+   "zip": "61265",
+   "d": [
+    [
+     "2026-12-18",
+     "18:00",
+     "19:30",
+     ""
+    ]
+   ],
+   "when": "Friday, December 18, 2026, 6 to 7:30 pm",
+   "cost": "Free, with free popcorn, treats and drinks",
+   "free": true,
+   "ages": "Family",
+   "body": [
+    "The feature is The Grinch, rated PG, and the city invites the whole crew to bring a cozy blanket or a favorite chair.",
+    "The movie runs Friday, December 18, 2026, from 6:00 to 7:30 pm at the City Services Center, 1830 6th Avenue in Moline. Free popcorn, treats and drinks are provided. The page does not mention registration, so families can plan to show up."
+   ],
+   "tip": "Bring a blanket or chair for each person. Snacks are free.",
+   "host": [
+    "Moline Parks and Recreation",
+    "https://www.moline.il.us/Calendar.aspx?EID=6744"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Indoor Movie in the Park: The Grinch in Moline",
+   "ty": "santa show",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "1830 6th Ave, Moline, IL 61265",
+   "from": "/christmas-events/moline-il"
+  },
+  {
+   "slug": "gingerbread-house-decorating-peoria-il",
+   "raw_name": "Gingerbread House Decorating",
+   "town": "Peoria",
+   "tag": "Holiday crafts",
+   "venue": "Peoria Public Library",
+   "street": "North Branch, 3001 W Reservoir Blvd",
+   "loc": "Peoria",
+   "zip": "61615",
+   "d": [
+    [
+     "2026-12-19",
+     "14:00",
+     "17:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 19, 2026, 2 to 5 pm",
+   "cost": "Free, registration required",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "The Peoria Public Library&rsquo;s North Branch invites families to join a holiday tradition on Saturday, December 19, from 2 to 5 pm. The library provides a small gingerbread house, which is actually made of graham crackers, plus a variety of goodies to decorate it.",
+    "Participants bring the creativity and the sweet tooth. The program is for all ages and takes place in the North Beehive Storytime Room. Registration is required, and the event is free. When you register you choose a preferred time slot within the afternoon, so plan to arrive for your slot. Because supplies are provided, there is nothing to bring except a willingness to get sticky. Consider eating a snack beforehand so little ones are not tempted to eat the decorations."
+   ],
+   "tip": "Registration opens Nov 19 at 8 am. Pick a time slot and register only those who will decorate a house.",
+   "host": [
+    "Peoria Public Library",
+    "https://peoria.librarycalendar.com/event/gingerbread-house-decorating-46785"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Gingerbread House Decorating in Peoria",
+   "ty": "crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "North Branch, 3001 W Reservoir Blvd, Peoria, IL 61615",
+   "from": "/christmas-events/peoria-il"
+  },
+  {
+   "slug": "holiday-family-breakfast-the-polar-express-peoria-il",
+   "raw_name": "Holiday Family Breakfast: The Polar Express",
+   "town": "Peoria",
+   "tag": "Santa visit",
+   "venue": "Peoria Riverfront Museum, Peoria Riverfront Museum",
+   "street": "Peoria",
+   "loc": "Peoria",
+   "zip": "",
+   "d": [
+    [
+     "2026-12-12",
+     "08:30",
+     "",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 8:30 am",
+   "cost": "See the host page for prices",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Past editions included Santa, a Giant Screen showing of the film and a gift for each child."
+   ],
+   "tip": "This breakfast sold out in past years, so book early; call 309.686.7000 for ticket details.",
+   "host": [
+    "Peoria Riverfront Museum",
+    "https://www.peoriariverfrontmuseum.org/events"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Holiday Family Breakfast: The Polar Express in Peoria",
+   "ty": "santa train",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Peoria, IL ",
+   "from": "/christmas-events/peoria-il"
+  },
+  {
+   "slug": "poinsettia-show-peoria-il",
+   "raw_name": "Poinsettia Show",
+   "town": "Peoria",
+   "tag": "Holiday event",
+   "venue": "Luthy Botanical Garden Conservatory",
+   "street": "2218 N Prospect Rd",
+   "loc": "Peoria",
+   "zip": "61603",
+   "d": [
+    [
+     "2026-11-20",
+     "10:00",
+     "",
+     "2026-12-30"
+    ]
+   ],
+   "when": "Friday, November 20, 2026 to Wednesday, December 30, 2026 (Daily 10 am to 5 pm, closed Nov 26 and 27 and Dec 24 and 25), 10 am to 5 pm",
+   "cost": "Free, donations appreciated",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "The conservatory&rsquo;s tropical collection blends with drifts of poinsettias to create what the garden calls a wonderland.",
+    "The show is open daily from 10 am to 5 pm and is closed on November 26 and 27 and on December 24 and 25. Admission is free, and donations are appreciated to support the garden. Because it is indoors and warm, it is an easy winter outing for toddlers and preschoolers, and it pairs well with a visit to the PlayHouse children&rsquo;s museum in the same park. The Peoria Park District also holds a Winter Wonderland Pajama Party at the PlayHouse on December 13."
+   ],
+   "tip": "Free and indoors. Closed Thanksgiving week days listed above and on Christmas Eve and Christmas Day.",
+   "host": [
+    "Peoria Park District",
+    "https://peoriaparks.org/event/poinsettia-show/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Poinsettia Show in Peoria",
+   "ty": "show",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "2218 N Prospect Rd, Peoria, IL 61603",
+   "from": "/christmas-events/peoria-il"
+  },
+  {
+   "slug": "polar-express-watch-party-peoria-il",
+   "raw_name": "Polar Express Watch Party",
+   "town": "Peoria",
+   "tag": "Holiday show",
+   "venue": "Peoria Public Library",
+   "street": "Main Library, 107 NE Monroe St",
+   "loc": "Peoria",
+   "zip": "61602",
+   "d": [
+    [
+     "2026-12-22",
+     "14:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Tuesday, December 22, 2026, 2 to 4 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "The library invites families to come aboard for an afternoon of hot cocoa, crafts and holiday fun.",
+    "Doors open at 2 pm and the movie starts promptly at 2:10 pm in the auditorium. Crafts and hot chocolate are available during the movie. The program is designed for children and the adults who accompany them, and the library page lists it for every age group. It is free. Because it is the day before Christmas Eve, it is a good low-key activity for a break day. The Main Library is at 107 NE Monroe Street in downtown Peoria. This is a movie screening with crafts, not a train ride, so it works for children who like the story and want a warm indoor afternoon."
+   ],
+   "tip": "Arrive by 2:10 pm for the start of the movie.",
+   "host": [
+    "Peoria Public Library",
+    "https://peoria.librarycalendar.com/event/polar-express-watch-party-45668"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Polar Express Watch Party in Peoria",
+   "ty": "show train",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Main Library, 107 NE Monroe St, Peoria, IL 61602",
+   "from": "/christmas-events/peoria-il"
+  },
+  {
+   "slug": "reindeer-ornament-craft-peoria-il",
+   "raw_name": "Reindeer Ornament Craft",
+   "town": "Peoria",
+   "tag": "Holiday crafts",
+   "venue": "Peoria Public Library",
+   "street": "North Branch, 3001 W Reservoir Blvd",
+   "loc": "Peoria",
+   "zip": "61615",
+   "d": [
+    [
+     "2026-12-16",
+     "16:00",
+     "17:30",
+     ""
+    ]
+   ],
+   "when": "Wednesday, December 16, 2026, 4 to 5:30 pm",
+   "cost": "Free, registration required",
+   "free": true,
+   "ages": "All ages welcome",
+   "body": [
+    "The program takes place in the North Beehive Storytime Room.",
+    "Registration is required so the library can make sure it has adequate supplies, and all ages are welcome. The program is listed as an arts and crafts holiday event. It is free, like other library programs, and it makes a good after-school activity because it starts at 4 pm. Younger children should come with a grown-up to help with the craft. The North Branch is on the north side of Peoria, and the program is held in the Beehive Storytime Room. Check the library calendar for open spots, since registration is required for this craft."
+   ],
+   "tip": "Register through the library calendar so there are enough supplies.",
+   "host": [
+    "Peoria Public Library",
+    "https://peoria.librarycalendar.com/event/reindeer-ornament-craft-45743"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Reindeer Ornament Craft in Peoria",
+   "ty": "crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "North Branch, 3001 W Reservoir Blvd, Peoria, IL 61615",
+   "from": "/christmas-events/peoria-il"
+  },
+  {
+   "slug": "santas-wildlife-express-hanna-city-il",
+   "raw_name": "Santa's Wildlife Express",
+   "town": "Hanna City",
+   "tag": "Holiday lights",
+   "venue": "Wildlife Prairie Park",
+   "street": "3826 N. Taylor Road",
+   "loc": "Hanna City",
+   "zip": "61536",
+   "d": [
+    [
+     "2026-12-12",
+     "09:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 9 am to 4 pm",
+   "cost": "See the host page for prices",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Update: the host says this event is canceled for 2026.",
+    "Wildlife Prairie Park is not running Santa&rsquo;s Wildlife Express in 2026. Instead it is holding Christmas at The Park on Saturday, December 12, from 9 am to 4 pm."
+   ],
+   "tip": "In 2026 the Express is replaced by Christmas at The Park on Dec 12. Santa visits 11 am to 3 pm with park admission.",
+   "host": [
+    "Wildlife Prairie Park",
+    "https://wildlifeprairiepark.org/santa"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Santa&rsquo;s Wildlife Express in Hanna City",
+   "ty": "santa lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "3826 N. Taylor Road, Hanna City, IL 61536",
+   "from": "/christmas-events/peoria-il"
+  },
+  {
+   "slug": "winter-solstice-crafts-cinnamon-ornaments-and-herb-sachets-peoria-il",
+   "raw_name": "Winter Solstice Crafts: Cinnamon Ornaments and Herb Sachets",
+   "town": "Peoria",
+   "tag": "Holiday crafts",
+   "venue": "Peoria Public Library",
+   "street": "North Branch, 3001 W Reservoir Blvd",
+   "loc": "Peoria",
+   "zip": "61615",
+   "d": [
+    [
+     "2026-12-21",
+     "12:00",
+     "13:30",
+     ""
+    ]
+   ],
+   "when": "Monday, December 21, 2026, noon to 1:30 pm",
+   "cost": "Free, drop-in",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "The library describes it as celebrating the beginning of the return of light.",
+    "There are two crafts, cinnamon dough ornaments and herb sachets. It is a drop-in program for all ages, and supplies are limited, so crafts are available while supplies last. The session takes place in the North McKenzie Room. It is free and falls during winter break, which makes it a convenient midday outing. Because the crafts are drop-in, there is no sign-up, but quantities are limited. The ornaments and sachets are made to take home, so they work as small handmade gifts or tree decorations."
+   ],
+   "tip": "Drop in early because supplies are limited.",
+   "host": [
+    "Peoria Public Library",
+    "https://peoria.librarycalendar.com/event/winter-solstice-crafts-cinnamon-ornaments-herb-sachets-45748"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Winter Solstice Crafts: Cinnamon Ornaments and Herb Sachets in Peoria",
+   "ty": "crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "North Branch, 3001 W Reservoir Blvd, Peoria, IL 61615",
+   "from": "/christmas-events/peoria-il"
+  },
+  {
+   "slug": "winter-wonderland-pajama-party-peoria-il",
+   "raw_name": "Winter Wonderland Pajama Party",
+   "town": "Peoria",
+   "tag": "Holiday story time",
+   "venue": "Peoria PlayHouse Children's Museum",
+   "street": "2218 N Prospect Rd",
+   "loc": "Peoria",
+   "zip": "61603",
+   "d": [
+    [
+     "2026-12-13",
+     "09:00",
+     "12:00",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, 9 am to noon",
+   "cost": "$25 per child, $20 for PlayHouse members, adults $5",
+   "free": false,
+   "ages": "Ages 12 and under with a grown-up",
+   "body": [
+    "Children wear their favorite pajamas and settle in for a morning of holiday fun with their grown-ups.",
+    "The program includes a special screening of The Polar Express, a train-themed craft in Santa&rsquo;s Workshop, hot chocolate and sweet treats, and festive photo stations. There is also holiday story time, a chance to write letters to the North Pole, and time to explore the museum exhibits. Outside, families can take a weather-dependent ride on the Glen Oak Express through Glen Oak Park. All indoor activities run as scheduled whatever the weather. Registration is requested to hold your spot."
+   ],
+   "tip": "Register ahead. The Glen Oak Express ride depends on weather, but everything indoors goes on as planned.",
+   "host": [
+    "Peoria Park District",
+    "https://peoriaparks.org/event/winter-wonderland-pajama-party/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Winter Wonderland Pajama Party in Peoria",
+   "ty": "crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "2218 N Prospect Rd, Peoria, IL 61603",
+   "from": "/christmas-events/peoria-il"
+  },
+  {
+   "slug": "all-aglow-at-nicholas-conservatory-and-gardens-rockford-il",
+   "raw_name": "All Aglow at Nicholas Conservatory and Gardens",
+   "town": "Rockford",
+   "tag": "Christmas lights",
+   "venue": "Nicholas Conservatory and Gardens, Nicholas Conservatory and Gardens",
+   "street": "1354 N 2nd St",
+   "loc": "Rockford",
+   "zip": "61107",
+   "d": [
+    [
+     "2026-11-28",
+     "17:00",
+     "23:00",
+     "2027-01-10"
+    ]
+   ],
+   "when": "Saturday, November 28, 2026 to Sunday, January 10, 2027, 5 to 11 pm (The lights shine from dusk to dawn.)",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "More than 500,000 LED lights, 99 pole trees and several new mega stars cover the outdoor grounds of Nicholas Conservatory &amp; Gardens in Rockford, Illinois for All Aglow, which runs November 28, 2026 through January 10, 2027. The lights are on dusk to dawn.",
+    "The layout is a one-way traffic loop, with directional arrows posted around the grounds at 1354 N. Second Street. Entry is free. Donations are welcome at the purple donation poles in the display or online. A warm drink is available from the Rockford Park District&rsquo;s Tropic Like It&rsquo;s Hot beverage trailer. Danfoss presents the display."
+   ],
+   "tip": "Dress for the cold and buy a warm drink from the on-site vendor.",
+   "host": [
+    "Nicholas Conservatory and Gardens",
+    "https://nicholasconservatory.com/all-aglow"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "All Aglow at Nicholas Conservatory and Gardens in Rockford",
+   "ty": "lights",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "1354 N 2nd St, Rockford, IL 61107",
+   "from": "/christmas-events/rockford-il"
+  },
+  {
+   "slug": "christmas-town-at-summerfield-zoo-belvidere-il",
+   "raw_name": "Christmas Town at Summerfield Zoo",
+   "town": "Belvidere",
+   "tag": "Santa visit",
+   "venue": "3088 Flora Rd",
+   "street": "3088 Flora Rd",
+   "loc": "Belvidere",
+   "zip": "61008",
+   "d": [
+    [
+     "2026-11-27",
+     "10:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-11-28",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-11-29",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-06",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "10:00",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "10:00",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "10:00",
+     "15:00",
+     ""
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (12 dates) (Open weekends through December 20, the Friday after Thanksgiving, and December 21 to 23. Santa visits run on weekends and November 27 only, and tickets are tied to a date and time.)",
+   "cost": "$18 per person",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Summerfield Farm and Zoo in Belvidere, about 20 minutes from Rockford, turns its zoo into Christmas Town for the 2026 season. The star is Santa&rsquo;s Reindeer Barn with live reindeer, and the zoo says it also keeps its outdoor cold climate animals on view.",
+    "Families can visit Santa at his cottage, browse the Flying Reindeer Gift Shop and stop by Mrs. Claus&rsquo; Kitchen. The zoo lists photo spots, with no extra photo fee, and says to bring your own camera."
+   ],
+   "tip": "Buy the timed ticket first, arrive 15 minutes early and dress warmly, since the reindeer barn is open air and only the gift shop is heated.",
+   "host": [
+    "Summerfield Farm and Zoo",
+    "https://summerfieldfarmandzoo.com/christmas-town"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": false,
+   "n": "Christmas Town at Summerfield Zoo in Belvidere",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "3088 Flora Rd, Belvidere, IL 61008",
+   "from": "/christmas-events/rockford-il"
+  },
+  {
+   "slug": "evening-storytime-special-with-santa-rockford-il",
+   "raw_name": "Evening Storytime Special with Santa",
+   "town": "Rockford",
+   "tag": "Story time with Santa",
+   "venue": "Rockford Public Library",
+   "street": "East Branch, 6685 E State St",
+   "loc": "Rockford",
+   "zip": "61108",
+   "d": [
+    [
+     "2026-12-15",
+     "18:00",
+     "19:00",
+     ""
+    ]
+   ],
+   "when": "Tuesday, December 15, 2026, 6 to 7 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "Ages 3 to 7",
+   "body": [
+    "Santa comes by briefly to read a story, with the reading starting at 6:00 pm.",
+    "Each guest is handed a ticket at the door and has it stamped twice during the visit, one time for a craft and one time for a take-home treat bag. Craft tables open once Santa has gone and stay open until 7:00 pm sharp. The library explains that time is too short for individual visits with Santa, but he is glad to pose for a photo with anyone who asks. There is no charge. The East Branch is at 6685 East State Street in Rockford, and you can call 815-966-2748. Santa&rsquo;s stay is short, so arrive ahead of the 6:00 pm start to catch the reading and still have time for crafting and the treat bag."
+   ],
+   "tip": "You receive a ticket when you arrive, so come a little early. Photos with Santa are casual.",
+   "host": [
+    "Rockford Public Library",
+    "https://rockford.libnet.info/event/17762008"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Evening Storytime Special with Santa in Rockford",
+   "ty": "santa crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "East Branch, 6685 E State St, Rockford, IL 61108",
+   "from": "/christmas-events/rockford-il"
+  },
+  {
+   "slug": "holiday-festival-of-lights-at-sinnissippi-park-rockford-il",
+   "raw_name": "Holiday Festival of Lights at Sinnissippi Park",
+   "town": "Rockford",
+   "tag": "Christmas lights",
+   "venue": "Holiday Festival of Lights, Sinnissippi Park",
+   "street": "Rockford",
+   "loc": "Rockford",
+   "zip": "61103",
+   "d": [
+    [
+     "2026-11-27",
+     "17:00",
+     "22:30",
+     "2026-12-31"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Thursday, December 31, 2026, 5 to 10:30 pm (Open Thursday through Sunday evenings through December 13, then daily December 14 to 31.)",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "The Holiday Festival of Lights is a free drive-through display at Sinnissippi Park in Rockford. The 2026 season runs November 27 through December 31, from 5 to 10:30 pm on scheduled evenings.",
+    "It is open Thursday through Sunday until December 13 and daily from December 14 to 31. Christmas Eve and Christmas Day stay open 24 hours."
+   ],
+   "tip": "The display&rsquo;s own site, 4thandlights.com, lists the scheduled nights.",
+   "host": [
+    "Holiday Festival of Lights",
+    "https://www.gorockford.com/holidays/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": true,
+   "n": "Holiday Festival of Lights at Sinnissippi Park in Rockford",
+   "ty": "lights",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Rockford, IL 61103",
+   "from": "/christmas-events/rockford-il"
+  },
+  {
+   "slug": "holiday-pops-matinee-rockford-il",
+   "raw_name": "Holiday Pops 2026 Matinee",
+   "town": "Rockford",
+   "tag": "Holiday show",
+   "venue": "Coronado Theatre",
+   "street": "314 N Main St",
+   "loc": "Rockford",
+   "zip": "61101",
+   "d": [
+    [
+     "2026-12-20",
+     "15:00",
+     "17:00",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 20, 2026, 3 to 5 pm",
+   "cost": "Tickets required, see symphony site",
+   "free": false,
+   "ages": "Whole family",
+   "body": [
+    "The symphony describes the concert as filled with joy, merriment and all your favorite holiday tunes, and perfect for the whole family.",
+    "It takes place at the Coronado Theatre, 314 North Main Street, in downtown Rockford. An evening performance runs the night before, on Saturday, December 19 at 7:30 pm, but the afternoon time is easier for young children. Tickets are sold through the symphony, and the calendar page does not list a price, so check the ticket page when you plan. The Coronado Theatre is at 314 North Main Street in downtown Rockford. Allow time for parking downtown and for picking up tickets before the 3 pm start."
+   ],
+   "tip": "The matinee is earlier in the day than the Saturday evening show, which suits younger children.",
+   "host": [
+    "Rockford Symphony Orchestra",
+    "https://www.rockfordsymphony.com/concerts-and-events/holiday-pops-2026-matinee"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Holiday Pops 2026 Matinee in Rockford",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "314 N Main St, Rockford, IL 61101",
+   "from": "/christmas-events/rockford-il"
+  },
+  {
+   "slug": "illuminated-at-anderson-japanese-gardens-rockford-il",
+   "raw_name": "Illuminated at Anderson Japanese Gardens",
+   "town": "Rockford",
+   "tag": "Holiday story time",
+   "venue": "Anderson Japanese Gardens",
+   "street": "318 Spring Creek Rd",
+   "loc": "Rockford",
+   "zip": "61107",
+   "d": [
+    [
+     "2026-12-03",
+     "17:00",
+     "20:30",
+     "2026-12-13"
+    ],
+    [
+     "2026-12-06",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-24",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-25",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-26",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-28",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-29",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-30",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2026-12-31",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2027-01-01",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2027-01-02",
+     "17:00",
+     "20:30",
+     ""
+    ],
+    [
+     "2027-01-03",
+     "17:00",
+     "20:30",
+     ""
+    ]
+   ],
+   "when": "Thu December 3 (5 to 8:30 pm), Sun December 6 (6:15 pm), Sun December 13 (6:15 pm), Thu December 17 (5 to 8:30 pm) and Sun December 20 (6:15 pm), 2026",
+   "cost": "Adults $15, seniors $14, students and military $13, ages 5 and under free",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Illuminated begins Thursday, December 3, 2026, at Anderson Japanese Gardens in Rockford. Hours are 5:00 to 8:30 p.m., with last admission at 7:45, and the garden is open Thursday through Sunday through December 13 before going nightly from December 17 to January 3.",
+    "The garden is lit with dramatic up-lighting and thousands of white string lights woven through the landscape and canopy. School groups sing carols outdoors in the Guest House Circle on select evenings, and Sunday evenings before Christmas include a fireside reading of The Night Before Christmas at 6:15 and 7:15. Non-member admission is $15 for adults, $14 seniors, $13 students and military, free for ages 5 and under."
+   ],
+   "tip": "Buy admission in person that evening. Closed if below 15 F at 3 pm. Free parking, with a Saturday-only shuttle from the offsite lot.",
+   "host": [
+    "Anderson Japanese Gardens",
+    "https://andersongardens.org/illuminated/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Illuminated at Anderson Japanese Gardens in Rockford",
+   "ty": "lights crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "318 Spring Creek Rd, Rockford, IL 61107",
+   "from": "/christmas-events/rockford-il"
+  },
+  {
+   "slug": "breakfast-with-santa-at-kidzeum-springfield-il",
+   "raw_name": "Breakfast with Santa at Kidzeum",
+   "town": "Springfield",
+   "tag": "Breakfast with Santa",
+   "venue": "Kidzeum of Health and Science",
+   "street": "412 E Adams St",
+   "loc": "Springfield",
+   "zip": "62701",
+   "d": [
+    [
+     "2026-12-12",
+     "09:00",
+     "10:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "10:30",
+     "11:30",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 9 am to 10 am; Saturday, December 12, 2026, 10:30 am to 11:30 am",
+   "cost": "Ticketed, limited seats",
+   "free": false,
+   "ages": "Families with young children",
+   "body": [
+    "Kidzeum, the children&rsquo;s museum in downtown Springfield, turns its tables into a holiday breakfast on Saturday, December 12. There are two seatings, one at 9 am and one at 10:30 am, and tickets must be bought in advance. At last check the 9 am seating was sold out and tickets were still on sale for 10:30 am.",
+    "Breakfast is served right at your family&rsquo;s table, with a custom pancake bar, a hot chocolate bar with marshmallows and whipped cream, and fresh coffee for the grown-ups. Families then make something merry to take home, and every family leaves with an instant photo with Santa. Afterward, children can play their way through the museum, which is dressed up for the season. Tickets are limited, and all families are welcome however they celebrate the season."
+   ],
+   "tip": "The 9 am seating is sold out, so book the 10:30 am seating soon. Every guest needs a ticket, adults included.",
+   "host": [
+    "Kidzeum of Health and Science",
+    "https://www.kidzeum.org/events/breakfast-with-santa-2026/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Breakfast with Santa at Kidzeum in Springfield",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "412 E Adams St, Springfield, IL 62701",
+   "from": "/christmas-events/springfield-il"
+  },
+  {
+   "slug": "candlelight-christmas-at-clayville-historic-site-pleasant-plains-il",
+   "raw_name": "Candlelight Christmas at Clayville Historic Site",
+   "town": "Pleasant Plains",
+   "tag": "Holiday lights",
+   "venue": "Clayville Historic Site",
+   "street": "12828 Route 125",
+   "loc": "Pleasant Plains",
+   "zip": "62677",
+   "d": [
+    [
+     "2026-12-12",
+     "17:00",
+     "21:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 5 to 9 pm",
+   "cost": "Donations accepted",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The historic site lights its buildings for the season and offers live music, tours of the buildings, and refreshments.",
+    "Donations are accepted rather than a set ticket price. The event is a quieter, history-minded evening compared with the Santa day a week earlier, and it suits families whose children enjoy a lantern-lit walk between old buildings. Clayville is a rural site with uneven ground between structures, so wear sturdy shoes and plan for time outdoors. Clayville is at 12828 Route 125 in Pleasant Plains, and you can call 217-481-4430 for details. A family with younger children may prefer arriving earlier in the evening, while it is still lighter, and leaving before bedtime."
+   ],
+   "tip": "Dress for cold weather and uneven ground. Donations are welcome at the door.",
+   "host": [
+    "Clayville Historic Site",
+    "https://visitspringfieldillinois.com/EventDetails/?id=41291"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Candlelight Christmas at Clayville Historic Site in Pleasant Plains",
+   "ty": "lights history",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "12828 Route 125, Pleasant Plains, IL 62677",
+   "from": "/christmas-events/springfield-il"
+  },
+  {
+   "slug": "caroling-at-the-carillon-springfield-il",
+   "raw_name": "Caroling at the Carillon",
+   "town": "Springfield",
+   "tag": "Holiday show",
+   "venue": "Thomas Rees Memorial Carillon",
+   "street": "1740 W Fayette Ave",
+   "loc": "Springfield",
+   "zip": "62704",
+   "d": [
+    [
+     "2026-12-13",
+     "15:00",
+     "17:00",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, 3 to 5 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Families gather around a roaring bonfire and sing holiday carols to the bells of the Thomas Rees Memorial Carillon in Washington Park.",
+    "The carillon is a landmark tower, and its bells give the carols a big sound. The event is outdoors, so it suits children who like fire pits and singing along, and who do not mind the cold. It is a short, simple outing with no tickets or sign-up. The Winter Holiday Floral Show at the botanical gardens is in the same park, so the two make a pleasant afternoon together."
+   ],
+   "tip": "Dress warmly and keep children back from the bonfire.",
+   "host": [
+    "Springfield Park District",
+    "https://visitspringfieldillinois.com/EventDetails/?id=40495"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Caroling at the Carillon in Springfield",
+   "ty": "show",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "1740 W Fayette Ave, Springfield, IL 62704",
+   "from": "/christmas-events/springfield-il"
+  },
+  {
+   "slug": "light-up-the-park-chatham-il",
+   "raw_name": "Light Up the Park",
+   "town": "Chatham",
+   "tag": "Holiday lights",
+   "venue": "Chatham Community Park",
+   "street": "698 S Park Ave",
+   "loc": "Chatham",
+   "zip": "62629",
+   "d": [
+    [
+     "2026-11-27",
+     "18:00",
+     "",
+     "2026-12-27"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Sunday, December 27, 2026 (Thursday through Sunday), 6 to 9 pm",
+   "cost": "Suggested donation $5 per car",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "It runs from November 27 through December 27, Thursday through Sunday, from 6 to 9 pm.",
+    "Because it is a drive-through display, children can watch from the car seat in pajamas, which makes it an easy outing for little ones who would not last through a long evening walk. A donation of $5 per car is suggested and supports the park. Chatham sits just south of Springfield, so it is a quick drive from most of the city. Chatham Community Park is at 698 South Park Avenue in Chatham, and the Friends of the Parks can be reached at 217-415-8513. Chatham is just south of Springfield, so it is a short drive for most local families."
+   ],
+   "tip": "Bring cash for the suggested donation. Expect a line on weekends closer to Christmas.",
+   "host": [
+    "Chatham Friends of the Parks",
+    "https://visitspringfieldillinois.com/EventDetails/?id=40849"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Light Up the Park in Chatham",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "698 S Park Ave, Chatham, IL 62629",
+   "from": "/christmas-events/springfield-il"
+  },
+  {
+   "slug": "noon-years-eve-party-springfield-il",
+   "raw_name": "Noon Year's Eve Party",
+   "town": "Springfield",
+   "tag": "Holiday show",
+   "venue": "Kidzeum of Health and Science",
+   "street": "412 E Adams St",
+   "loc": "Springfield",
+   "zip": "62701",
+   "d": [
+    [
+     "2026-12-31",
+     "09:00",
+     "",
+     ""
+    ]
+   ],
+   "when": "Thursday, December 31, 2026, 9 am",
+   "cost": "Museum admission",
+   "free": false,
+   "ages": "Young children and families",
+   "body": [
+    "Midnight is well past bedtime for little ones, so the museum moves the countdown to noon, when families count down to 2027 at 12:00 pm sharp.",
+    "The museum opens at 9 am, and the celebration continues all over the museum after the countdown, so families can play for the morning and ring in the new year before lunch. Regular admission applies. This is a good option for the school-break week after Christmas. Kidzeum is at 412 East Adams Street, and you can call 217-679-2123 with questions. The museum&rsquo;s regular exhibits stay open all day, so children can burn off energy before the countdown and have lunch afterward."
+   ],
+   "tip": "Arrive before noon to find a spot for the countdown.",
+   "host": [
+    "Kidzeum of Health and Science",
+    "https://visitspringfieldillinois.com/EventDetails/?id=41188"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Noon Year&rsquo;s Eve Party in Springfield",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "412 E Adams St, Springfield, IL 62701",
+   "from": "/christmas-events/springfield-il"
+  },
+  {
+   "slug": "santa-at-the-library-springfield-il",
+   "raw_name": "Santa at the Library",
+   "town": "Springfield",
+   "tag": "Story time with Santa",
+   "venue": "Lincoln Library",
+   "street": "326 S 7th St",
+   "loc": "Springfield",
+   "zip": "62701",
+   "d": [
+    [
+     "2026-12-12",
+     "11:00",
+     "13:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 11 am to 1 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "Children and families",
+   "body": [
+    "Lincoln Library, Springfield&rsquo;s public library, hosts Santa at the Library on Saturday, December 12. Children can meet Santa, take home a free book, and make a holiday craft. A children&rsquo;s book sale runs at the same time, which makes it an easy stop for stocking stuffers.",
+    "Santa, the free books and the crafts are available from 11 am to 1 pm, while supplies last, and the event is free. The library is at 326 South 7th Street in downtown Springfield, and the front desk can be reached at 217-753-4900 with questions."
+   ],
+   "tip": "Books and crafts are while supplies last, so come close to 11 am. The book sale runs 10 am to 3 pm in Carnegie North.",
+   "host": [
+    "Lincoln Library, The Public Library of Springfield",
+    "https://visitspringfieldillinois.com/EventDetails/?id=41454"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Santa at the Library in Springfield",
+   "ty": "santa crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "326 S 7th St, Springfield, IL 62701",
+   "from": "/christmas-events/springfield-il"
+  },
+  {
+   "slug": "santa-claus-holiday-tea-springfield-il",
+   "raw_name": "Santa Claus Holiday Tea",
+   "town": "Springfield",
+   "tag": "Story time with Santa",
+   "venue": "Edwards Place",
+   "street": "700 N 4th St",
+   "loc": "Springfield",
+   "zip": "62702",
+   "d": [
+    [
+     "2026-12-12",
+     "13:00",
+     "",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 1 pm",
+   "cost": "Tickets purchased in advance",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Edwards Place, a historic home in Springfield, holds a Santa Claus Holiday Tea at 1 pm on Saturday, December 12. The 2026 tea is sold out. The program draws on a book by L. Frank Baum, who also wrote The Wonderful Wizard of Oz, so a story sits at the center.",
+    "Attendees enjoy tea, savory and sweet bites, gifts and original programming, and they also hear about well-known tea customs. Whimsy Tea Company provides the tea. This seated indoor gathering suits kids who like to dress up and enjoy a calmer afternoon. If you missed tickets, the free Holiday Open House at the same house on December 5 is a good alternative. Find Edwards Place at 700 North 4th Street, or call 217-523-2631."
+   ],
+   "tip": "The 2026 tea is sold out. Try the free Edwards Place Holiday Open House on December 5 instead.",
+   "host": [
+    "Edwards Place Historic House",
+    "https://visitspringfieldillinois.com/EventDetails/?id=40130"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Santa Claus Holiday Tea in Springfield",
+   "ty": "santa crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "700 N 4th St, Springfield, IL 62702",
+   "from": "/christmas-events/springfield-il"
+  },
+  {
+   "slug": "westside-markets-hometown-christmas-springfield-il",
+   "raw_name": "Westside Markets Hometown Christmas",
+   "town": "Springfield",
+   "tag": "Santa and Mrs. Claus",
+   "venue": "The Crafted Stag Supply",
+   "street": "3455 Freedom Dr",
+   "loc": "Springfield",
+   "zip": "62704",
+   "d": [
+    [
+     "2026-12-12",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "12:00",
+     "17:00",
+     ""
+    ]
+   ],
+   "when": "Sat December 12 (2 to 8 pm) and Sun December 13 (noon to 5 pm), 2026",
+   "cost": "Free to attend",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Entry is free.",
+    "The market is a shopping event with more than 65 vendors, but it has a clear kid component: families can visit with Mr. and Mrs. Claus, watch special performances through the day, and gather for a Christmas tree lighting ceremony. Expect twinkling lights, decorated booths, seasonal music and festive drinks. Shopping is the main draw, so it works best for children who are happy to wander, with Santa as the reward. The market is at 3455 Freedom Drive, and you can call 217-698-6300 for details. Check the event page for the schedule of performances, the Claus visits and the tree lighting so you can plan around the times your children care about."
+   ],
+   "tip": "Free to enter. Check the market page for tree lighting and Santa times.",
+   "host": [
+    "Westside Markets",
+    "https://visitspringfieldillinois.com/EventDetails/?id=41061"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Westside Markets Hometown Christmas in Springfield",
+   "ty": "santa market",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "3455 Freedom Dr, Springfield, IL 62704",
+   "from": "/christmas-events/springfield-il"
+  },
+  {
+   "slug": "zoo-lights-at-the-henson-robinson-zoo-springfield-il",
+   "raw_name": "Zoo Lights at the Henson Robinson Zoo",
+   "town": "Springfield",
+   "tag": "Holiday lights",
+   "venue": "Henson Robinson Zoo",
+   "street": "1100 E Lake Shore Dr",
+   "loc": "Springfield",
+   "zip": "62712",
+   "d": [
+    [
+     "2026-11-27",
+     "17:00",
+     "",
+     "2026-12-22"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Tuesday, December 22, 2026 (Fridays, Saturdays and Sundays, plus Mon Dec 21 and Tue Dec 22), 5 to 9 pm",
+   "cost": "Admission charged",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Zoo Lights at the Henson Robinson Zoo runs from November 27 through December 22, on Fridays, Saturdays and Sundays, plus Monday, December 21 and Tuesday, December 22. Doors are open from 5 to 9 pm, and the last admission is at 8 pm.",
+    "Families stroll through the zoo past thousands of lights and displays and stop at photo opportunities for holiday pictures. A hot chocolate bar is available, and there is a fire pit for roasting a marshmallow into a s&rsquo;more. The event is outdoors and on foot, so dress in layers and wear comfortable shoes for the walk. Admission is $7.50 for adults and $5.50 for children 3 to 12, and children 2 and under are free."
+   ],
+   "tip": "Plan for an outdoor walk in winter weather. Arrive before 8 pm for the last admission.",
+   "host": [
+    "Henson Robinson Zoo",
+    "https://visitspringfieldillinois.com/EventDetails/?id=40491"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Zoo Lights at the Henson Robinson Zoo in Springfield",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1100 E Lake Shore Dr, Springfield, IL 62712",
+   "from": "/christmas-events/springfield-il"
+  }
+ ],
+ "/illinois-events/northwest-suburbs/best-christmas-activities": [
+  {
+   "slug": "storytime-with-black-santa-at-the-empty-corner-arlington-heights-il",
+   "raw_name": "Storytime with Black Santa at The Empty Corner",
+   "town": "Arlington Heights",
+   "tag": "Santa story time",
+   "venue": "214 East Grove Street",
+   "street": "214 East Grove Street",
+   "loc": "Arlington Heights",
+   "zip": "60005",
+   "d": [
+    [
+     "2026-12-19",
+     "13:00",
+     "14:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 19, 2026, 1 to 2 pm",
+   "cost": "$60 per family",
+   "free": false,
+   "ages": "Kids",
+   "body": [
+    "Storytime with Black Santa is a Saturday afternoon story hour at The Empty Corner where kids meet a Black Santa, a chance for many children to see a Santa who looks like them. Families come in pajamas or holiday outfits. One ticket covers the family.",
+    "Kids gather for a story read by Black Santa, then take photos with him and enjoy cookies baked by Kristie of Gouda and Ganache."
+   ],
+   "tip": "Book early; it is a single session.",
+   "host": [
+    "The Empty Corner",
+    "https://www.eventbrite.com/e/storytime-with-black-santa-tickets-2005106784368"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": false,
+   "n": "Storytime with Black Santa at The Empty Corner in Arlington Heights",
+   "ty": "santa crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "214 East Grove Street, Arlington Heights, IL 60005",
+   "from": "/christmas-events/arlington-heights-il"
+  }
+ ],
+ "/illinois-events/dupage-county/best-christmas-activities": [
+  {
+   "slug": "letters-to-santa-north-pole-mailboxes-bensenville-il",
+   "raw_name": "Letters to Santa North Pole Mailboxes",
+   "town": "Bensenville",
+   "tag": "Santa visit",
+   "venue": "Deer Grove Leisure Center",
+   "street": "1000 W Wood Ave",
+   "loc": "Bensenville",
+   "zip": "60106",
+   "d": [
+    [
+     "2026-12-01",
+     "",
+     "",
+     "2026-12-15"
+    ]
+   ],
+   "when": "Tuesday, December 1, 2026 to Tuesday, December 15, 2026 (Drop letters December 1 to 15 at the North Pole mailboxes at the Deer Grove Leisure Center, White Pines Golf Club (500 W Jefferson St) or Fischer Farm (16W680 Old Grand Ave).)",
+   "cost": "Free",
+   "free": true,
+   "ages": "Kids",
+   "body": [
+    "Bensenville Park District sets out North Pole mailboxes for kids&rsquo; Santa letters from December 1 through 15, 2026. Three spots take them: Deer Grove Leisure Center at 1000 W. Wood Avenue, White Pines Golf Club and Fischer Farm. The program is free.",
+    "The park district says to include a return address if you want Santa&rsquo;s reply. Kids can write out a wish list at home and drop it off whenever the building is open, or turn it into a family errand. The listing does not state hours for each mailbox, so check the district&rsquo;s site for facility hours before heading out."
+   ],
+   "tip": "Write the return address clearly on the letter, because the park district says Santa needs it to send a reply.",
+   "host": [
+    "Bensenville Park District",
+    "https://www.bvilleparks.org/event/letter-to-santa/"
+   ],
+   "checked": "2026-11-25",
+   "ld_free": true,
+   "n": "Letters to Santa North Pole Mailboxes in Bensenville",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "1000 W Wood Ave, Bensenville, IL 60106",
+   "from": "/christmas-events/bensenville-il"
+  },
+  {
+   "slug": "letters-phone-calls-and-home-visits-from-santa-villa-park-il",
+   "raw_name": "Letters, Phone Calls and Home Visits from Santa",
+   "town": "Villa Park",
+   "tag": "Santa visit",
+   "venue": "Santa's Villa Park Workshop at the Villa Park Recreation Center",
+   "street": "320 E. Wildwood Ave.",
+   "loc": "Villa Park",
+   "zip": "60181",
+   "d": [
+    [
+     "2026-12-12",
+     "10:00",
+     "12:00",
+     ""
+    ],
+    [
+     "2026-12-15",
+     "17:00",
+     "18:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 10 am to noon; Tuesday, December 15, 2026, 5 to 6 pm (Letters to Santa: drop off at the Recreation Center mailbox through December 5; replies are mailed mid December. Visits from Santa: Saturday, December 12, 10 am to noon, at your home (Villa Park residents only). Phone Calls from Santa: Tuesday, December 15, from 5 pm; register by December 10.)",
+   "cost": "Letters $3 residents, $4 non-residents",
+   "free": false,
+   "ages": "Letters all ages; home visits ages 10 and under; phone calls ages 3 to 8",
+   "body": [
+    "Villa Park Parks &amp; Recreation runs three ways for children to reach Santa this season. A special mailbox at the Villa Park Recreation Center collects letters for Santa&rsquo;s Villa Park Workshop until December 5, with replies mailed in mid December. On Tuesday, December 15, starting at 5 pm, Santa phones children ages 3 to 8, and that program is free.",
+    "On Saturday, December 12, between 10 am and noon, Santa travels around town making short house calls for Villa Park residents only. He stays just long enough to hear a wish list and pose for a quick picture, and every registered child, age 10 and under, gets a special gift. Home visits cost $20, and letters cost $3 for residents or $4 for non-residents."
+   ],
+   "tip": "Shovel the walk and porch before December 12, since the park district says Santa does not usually come in through the front door.",
+   "host": [
+    "Villa Park Parks &amp; Recreation",
+    "https://secure.rec1.com/IL/villa-park-il/catalog/index/002a971c94d88a7e272dae4600f727e7?filter=c2VhcmNoPXZpc2l0"
+   ],
+   "checked": "2026-11-25",
+   "ld_free": false,
+   "n": "Letters, Phone Calls and Home Visits from Santa in Villa Park",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "320 E. Wildwood Ave., Villa Park, IL 60181",
+   "from": "/christmas-events/villa-park-il"
+  }
+ ]
+}

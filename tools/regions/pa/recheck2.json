@@ -1,0 +1,9 @@
+{"checked": "2026-12-10",
+ "_": "Pennsylvania pass 2 host recheck, Dec 10 2026 (state-autopilot 3b.4): every imported host page fetched one every 3 seconds with tools/regions/recheck_hosts.py (raw in recheck2_raw.json). dropped: the host contradicts the event page; carried: the page is a 403, a booking widget, a script-drawn calendar or a page that prints no dates, so the card keeps its event page's checked date; no_free: the host page does not say free. Read in context and kept: Morris Arboretum's sold-out line is its Nighttime Express (the card is daytime viewing); the Pittsburgh Zoo's is its FAQ about full time slots.",
+ "dropped": {},
+ "carried": ["annual-santa-visit-in-upper-st-clair-pa", "breakfast-with-santa-washington-pa", "festival-of-trees-at-kittanning-riverfront-park-pa",
+             "free-horse-drawn-carriage-rides-in-sewickley-pa", "hersheypark-christmas-candylane-pa", "holiday-lights-mini-golf-at-fun-fore-all-cranberry-township-pa",
+             "mrs-claus-returns-again-mechanicsburg-pa", "ohio-valley-lines-model-railroad-holiday-open-house-in-monaca-pa",
+             "overlys-country-christmas-at-westmoreland-fairgrounds-greensburg-pa", "santa-trolley-washington-pa", "seasons-greetings-saturdays-pittsburgh-pa",
+             "winter-nights-at-the-westmoreland-museum-of-american-art-greensburg-pa"],
+ "no_free": ["christmas-tree-clay-pot-craft-york-pa"]}

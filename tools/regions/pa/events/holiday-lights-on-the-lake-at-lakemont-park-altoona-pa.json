@@ -1,0 +1,240 @@
+{
+ "slug": "holiday-lights-on-the-lake-at-lakemont-park-altoona-pa",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Holiday Lights on the Lake at Lakemont Park",
+  "start_date": "2026-11-13",
+  "end_date": "2027-01-03",
+  "start_time": "",
+  "end_time": "",
+  "timezone": "America/New_York",
+  "website": "https://lakemontparkfun.com/",
+  "ticket_link": "https://lakemontparkfun.com/",
+  "venue_name": "Lakemont Park",
+  "venue_city": "Altoona",
+  "venue_state": "PA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Lakemont Park",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Holiday Lights on the Lake at Lakemont Park",
+  "title": "Holiday Lights on the Lake at Lakemont Park 2026, Altoona",
+  "description": "Holiday Lights on the Lake at Lakemont Park: Nov 13 to Jan 3, Lakemont Park, Altoona, PA. $18 for a standard car; Santa photos $15 for one, $25 for two.",
+  "where_short": "Lakemont Park, Altoona",
+  "when_long": "Every night from November 13, 2026 to January 3, 2027, holidays included; Santa nightly through December 23",
+  "when_short": "Nov 13 to Jan 3",
+  "cost_short": "$18 for a standard car; Santa photos $15 for one, $25 for two",
+  "ages_short": "All ages",
+  "about": [
+   "Lakemont Park in Altoona runs its 30th Holiday Lights on the Lake this year: a drive-through of more than 200 displays and about 1 million bulbs around the park, open every night from November 13 to January 3, holidays included.",
+   "Santa is in Santa’s Village for photos every night through December 23, at $15 for one photo or $25 for two. The park also takes bookings for walking tours of the lights."
+  ],
+  "ld_description": "Lakemont Park in Altoona runs its 30th Holiday Lights on the Lake this year: a drive-through of more than 200 displays and about 1 million bulbs around the park, open every night from November 13 to January 3, holidays included. Santa is in Santa’s Village for photos every night through December 23, at $15 for one photo or $25 for two. The park also takes bookings for walking tours of the lights.",
+  "schedule_note": "Dates and times come from Lakemont Park's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "$18 for a standard car; Santa photos $15 for one, $25 for two"
+   ]
+  ],
+  "price_note": "Prices are set by Lakemont Park and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Lakemont Park",
+    "name": "Lakemont Park",
+    "street": "700 Park Ave",
+    "city": "Altoona",
+    "zip": "16602",
+    "geo": [
+     40.47064,
+     -78.39518
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Admission is by the car, so one $18 ticket covers the whole family in a standard car; the park does not print nightly hours, so go after dark.",
+  "faq": [
+   [
+    "When is Holiday Lights on the Lake at Lakemont Park in 2026?",
+    "Every night from November 13, 2026 to January 3, 2027, holidays included; Santa nightly through December 23."
+   ],
+   [
+    "Where is Holiday Lights on the Lake at Lakemont Park?",
+    "Lakemont Park, 700 Park Ave, Altoona, PA 16602."
+   ],
+   [
+    "How much does Holiday Lights on the Lake at Lakemont Park cost?",
+    "$18 for a standard car; Santa photos $15 for one, $25 for two."
+   ],
+   [
+    "What ages is Holiday Lights on the Lake at Lakemont Park for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Holiday Lights on the Lake at Lakemont Park?",
+    "Sign-up: check the host’s page. Details are on Lakemont Park's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Pennsylvania",
+    "url": "/pennsylvania-events/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Pennsylvania",
+   "url": "/pennsylvania-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "lights santa",
+   "fl": "",
+   "town": "Altoona"
+  },
+  "hero_sub": "Lakemont Park in Altoona runs its 30th Holiday Lights on the Lake this year: a drive-through of more than 200 displays and about 1 million bulbs around the park, open every night from November 13 to January 3, holidays included..",
+  "card": {
+   "tag": "Christmas lights",
+   "date_badge": [
+    "Nov",
+    "13",
+    "to Jan 3"
+   ],
+   "when": "Every night from November 13, 2026 to January 3, 2027, holidays included; Santa nightly through December 23",
+   "where": "Lakemont Park, Altoona",
+   "cost": "$18 for a standard car; Santa photos $15 for one, $25 for two",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Altoona, PA",
+  "hero_chips": [
+   "Nov 13 to Jan 3",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Lakemont Park.",
+  "card_pills": [
+   "Christmas lights"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Every night from November 13, 2026 to January 3, 2027, holidays included; Santa nightly through December 23",
+    ""
+   ],
+   [
+    "where",
+    "Lakemont Park",
+    "700 Park Ave, Altoona"
+   ],
+   [
+    "cost",
+    "$18 for a standard car; Santa photos $15 for one, $25 for two",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Lakemont Park"
+   ],
+   [
+    "Sign-up",
+    "Check the host’s page"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Lakemont Park.",
+  "organizer_url": "https://lakemontparkfun.com/",
+  "dates_list": [
+   [
+    "November 13, 2026 to January 3, 2027",
+    "Days and hours are on the host's site"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/christmas-at-the-village-at-old-economy-village-ambridge-pa",
+    "tag": "Christmas lights",
+    "name": "Christmas at the Village at Old Economy Village in Ambridge",
+    "when": "Nov 28",
+    "where": "Ambridge",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/ohio-valley-lines-model-railroad-holiday-open-house-in-monaca-pa",
+    "tag": "Christmas event",
+    "name": "Ohio Valley Lines Model Railroad Holiday Open House in Monaca",
+    "when": "Nov 28",
+    "where": "Monaca",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/festival-of-trees-at-kittanning-riverfront-park-pa",
+    "tag": "Christmas lights",
+    "name": "Festival of Trees at Kittanning Riverfront Park",
+    "when": "Dec 9",
+    "where": "Kittanning",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Pennsylvania",
+  "quick": [
+   [
+    "When is Holiday Lights on the Lake at Lakemont Park in 2026?",
+    "Every night from November 13, 2026 to January 3, 2027, holidays included; Santa nightly through December 23."
+   ],
+   [
+    "Where is Holiday Lights on the Lake at Lakemont Park?",
+    "Lakemont Park, 700 Park Ave, Altoona, PA 16602."
+   ],
+   [
+    "How much does Holiday Lights on the Lake at Lakemont Park cost?",
+    "$18 for a standard car; Santa photos $15 for one, $25 for two."
+   ],
+   [
+    "What ages is Holiday Lights on the Lake at Lakemont Park for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Holiday Lights on the Lake at Lakemont Park?",
+    "Sign-up: check the host’s page. Details are on Lakemont Park's page, linked on this page."
+   ],
+   [
+    "Who runs Holiday Lights on the Lake at Lakemont Park?",
+    "Holiday Lights on the Lake at Lakemont Park is hosted by Lakemont Park. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://lakemontparkfun.com/",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 15,
+    "highPrice": 25,
+    "priceCurrency": "USD",
+    "url": "https://lakemontparkfun.com/",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}

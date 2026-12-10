@@ -1,0 +1,395 @@
+[
+{
+"slug": "ardmore-parade-of-lights-ok",
+"city_path": "/christmas-events/ardmore-ok",
+"end_date": "2026-12-01"
+},
+{
+"slug": "depot-nights-and-christmas-lights-ardmore-ok",
+"city_path": "/christmas-events/ardmore-ok",
+"end_date": "2026-12-03"
+},
+{
+"slug": "festival-of-lights-at-regional-park-ardmore-ok",
+"city_path": "/christmas-events/ardmore-ok",
+"end_date": "2026-12-30"
+},
+{
+"slug": "woolaroc-wonderland-of-lights-bartlesville-ok",
+"city_path": "/christmas-events/bartlesville-ok",
+"end_date": "2026-12-20"
+},
+{
+"slug": "fantasy-land-of-lights-bartlesville-ok",
+"city_path": "/christmas-events/bartlesville-ok",
+"end_date": "2026-12-30"
+},
+{
+"slug": "christmas-in-the-ville-bartlesville-ok",
+"city_path": "/christmas-events/bartlesville-ok",
+"end_date": "2027-01-03"
+},
+{
+"slug": "greater-tulsa-area-holiday-train-show-broken-arrow-ok",
+"city_path": "/christmas-events/broken-arrow-ok",
+"end_date": "2026-12-05"
+},
+{
+"slug": "the-best-christmas-pageant-ever-broken-arrow-ok",
+"city_path": "/christmas-events/broken-arrow-ok",
+"end_date": "2026-12-20"
+},
+{
+"slug": "ba-ice-rink-in-the-rose-district-broken-arrow-ok",
+"city_path": "/christmas-events/broken-arrow-ok",
+"end_date": "2027-01-04"
+},
+{
+"slug": "holiday-carriage-rides-in-downtown-edmond-ok",
+"city_path": "/christmas-events/edmond-ok",
+"end_date": "2026-12-19"
+},
+{
+"slug": "luminance-an-enchanted-stroll-edmond-ok",
+"city_path": "/christmas-events/edmond-ok",
+"end_date": "2027-01-01"
+},
+{
+"slug": "el-reno-christmas-parade-ok",
+"city_path": "/christmas-events/el-reno-ok",
+"end_date": "2026-12-05"
+},
+{
+"slug": "fort-reno-christmas-guns-el-reno-ok",
+"city_path": "/christmas-events/el-reno-ok",
+"end_date": "2026-12-19"
+},
+{
+"slug": "christmas-in-the-village-enid-ok",
+"city_path": "/christmas-events/enid-ok",
+"end_date": "2026-12-04"
+},
+{
+"slug": "waukomis-welcomes-christmas-ok",
+"city_path": "/christmas-events/enid-ok",
+"end_date": "2026-12-04"
+},
+{
+"slug": "christmas-in-the-park-enid-ok",
+"city_path": "/christmas-events/enid-ok",
+"end_date": "2026-12-12"
+},
+{
+"slug": "the-one-country-christmas-enid-ok",
+"city_path": "/christmas-events/enid-ok",
+"end_date": "2026-12-12"
+},
+{
+"slug": "leonardos-night-of-lights-enid-ok",
+"city_path": "/christmas-events/enid-ok",
+"end_date": "2026-12-18"
+},
+{
+"slug": "holidays-on-ice-enid-ok",
+"city_path": "/christmas-events/enid-ok",
+"end_date": "2027-01-03"
+},
+{
+"slug": "cameron-university-tree-lighting-lawton-ok",
+"city_path": "/christmas-events/lawton-ok",
+"end_date": "2026-12-03"
+},
+{
+"slug": "duncan-christmas-parade-ok",
+"city_path": "/christmas-events/lawton-ok",
+"end_date": "2026-12-05"
+},
+{
+"slug": "jingle-and-shop-craft-and-vendor-show-duncan-ok",
+"city_path": "/christmas-events/lawton-ok",
+"end_date": "2026-12-05"
+},
+{
+"slug": "medicine-park-christmas-parade-ok",
+"city_path": "/christmas-events/lawton-ok",
+"end_date": "2026-12-05"
+},
+{
+"slug": "kiddieland-express-holiday-experience-duncan-ok",
+"city_path": "/christmas-events/lawton-ok",
+"end_date": "2026-12-12"
+},
+{
+"slug": "lawton-ballet-theatre-the-nutcracker-ok",
+"city_path": "/christmas-events/lawton-ok",
+"end_date": "2026-12-20"
+},
+{
+"slug": "holiday-in-the-park-lawton-ok",
+"city_path": "/christmas-events/lawton-ok",
+"end_date": "2026-12-31"
+},
+{
+"slug": "holiday-lights-spectacular-midwest-city-ok",
+"city_path": "/christmas-events/midwest-city-ok",
+"end_date": "2026-12-27"
+},
+{
+"slug": "muskogee-christmas-parade-ok",
+"city_path": "/christmas-events/muskogee-ok",
+"end_date": "2026-12-05"
+},
+{
+"slug": "garden-of-lights-at-honor-heights-park-muskogee-ok",
+"city_path": "/christmas-events/muskogee-ok",
+"end_date": "2027-01-01"
+},
+{
+"slug": "winterfest-at-the-depot-norman-ok",
+"city_path": "/christmas-events/norman-ok",
+"end_date": "2026-12-05"
+},
+{
+"slug": "owasso-christmas-parade-ok",
+"city_path": "/christmas-events/owasso-ok",
+"end_date": "2026-12-12"
+},
+{
+"slug": "the-winter-fox-at-marlands-grand-home-ponca-city-ok",
+"city_path": "/christmas-events/ponca-city-ok",
+"end_date": "2026-12-04"
+},
+{
+"slug": "holiday-open-house-at-the-pioneer-woman-museum-ponca-city-ok",
+"city_path": "/christmas-events/ponca-city-ok",
+"end_date": "2026-12-05"
+},
+{
+"slug": "festival-of-angels-ponca-city-ok",
+"city_path": "/christmas-events/ponca-city-ok",
+"end_date": "2026-12-30"
+},
+{
+"slug": "sapulpa-christmas-parade-of-lights-ok",
+"city_path": "/christmas-events/sapulpa-ok",
+"end_date": "2026-12-12"
+},
+{
+"slug": "route-66-christmas-chute-sapulpa-ok",
+"city_path": "/christmas-events/sapulpa-ok",
+"end_date": "2026-12-27"
+},
+{
+"slug": "shawnee-christmas-parade-of-lights-ok",
+"city_path": "/christmas-events/shawnee-ok",
+"end_date": "2026-12-11"
+},
+{
+"slug": "winter-wonderland-shawnee-ok",
+"city_path": "/christmas-events/shawnee-ok",
+"end_date": "2026-12-25"
+},
+{
+"slug": "stillwater-holiday-parade-of-lights-ok",
+"city_path": "/christmas-events/stillwater-ok",
+"end_date": "2026-12-03"
+},
+{
+"slug": "festive-skies-our-holiday-heroes-and-drone-shows-stillwater-ok",
+"city_path": "/christmas-events/stillwater-ok",
+"end_date": "2026-12-12"
+},
+{
+"slug": "holiday-gifts-crafting-and-wrap-swap-bixby-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-05"
+},
+{
+"slug": "an-evening-with-santa-broken-arrow-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-07"
+},
+{
+"slug": "after-school-movie-and-craft-party-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-10"
+},
+{
+"slug": "awkward-ornaments-broken-arrow-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-10"
+},
+{
+"slug": "movies-in-the-cove-the-santa-clause-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-12"
+},
+{
+"slug": "sweets-with-santa-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-12"
+},
+{
+"slug": "cookies-and-crafts-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-15"
+},
+{
+"slug": "messy-art-club-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-15"
+},
+{
+"slug": "movies-in-the-cove-barbie-in-a-christmas-carol-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-19"
+},
+{
+"slug": "movies-in-the-cove-holiday-films-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-19"
+},
+{
+"slug": "christmas-ornament-with-a-special-touch-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-21"
+},
+{
+"slug": "the-polar-express-a-holiday-storytime-and-pajama-party-owasso-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-21"
+},
+{
+"slug": "festive-slime-for-kids-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-22"
+},
+{
+"slug": "polar-express-holiday-party-collinsville-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-22"
+},
+{
+"slug": "botanic-garden-of-lights-tulsa-ok",
+"city_path": "/christmas-events/tulsa-ok",
+"end_date": "2026-12-30"
+},
+{
+"slug": "christmas-in-the-park-yukon-ok",
+"city_path": "/christmas-events/yukon-ok",
+"end_date": "2026-12-31"
+},
+{
+"slug": "yukon-ice-rink-ok",
+"city_path": "/christmas-events/yukon-ok",
+"end_date": "2027-01-03"
+},
+{
+"slug": "norman-christmas-holiday-parade-and-winterfest-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "saints-santa-run-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "creativity-unleashed-diy-snow-globes-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "family-fiddlers-and-music-makers-holiday-sing-a-long-bethany-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "lights-on-broadway-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "season-of-giving-arts-and-crafts-festival-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "sparkle-holiday-markets-at-scissortail-park-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "tunes-by-the-tree-cookies-and-carols-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "kids-holiday-shoppe-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "merry-makers-christmas-crafts-and-cocoa-warr-acres-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "character-painting-class-the-grinch-bethany-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "family-movie-night-the-best-christmas-pageant-ever-2024-norman-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "twelve-days-of-christmas-crafts-del-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "a-holly-jolly-storytime-edmond-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "creativity-unleashed-family-art-handmade-holiday-crafts-moore-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "winter-wonderlab-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "holiday-pop-up-shops-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "oklahoma-city-ballets-the-nutcracker-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "lyrics-a-christmas-carol-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "midwest-city-holiday-lights-spectacular-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "sparkle-holiday-walk-at-scissortail-park-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "the-polar-express-train-ride-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "yukons-christmas-in-the-park-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "edmond-electrics-luminance-an-enchanted-stroll-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "safari-lights-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "devon-ice-rink-oklahoma-city-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+},
+{
+"slug": "edmond-ice-rink-ok",
+"city_path": "/oklahoma-events/oklahoma-city/best-christmas-activities"
+}
+]
