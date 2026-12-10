@@ -3,9 +3,9 @@
 const A0 = ["49502", "49503", "49504"];
 const A1 = ["49506", "49507", "49508", "49512", "49546"];
 const A2 = ["49505", "49525"];
-const A3 = ["49509", "49418", "49519", "49548"];
+const A3 = ["49509", "49418", "49519", "49548", "49315"];   // 49315 Byron Center (Dec 10 2026, Michigan pass 2)
 const A4 = ["49341", "49321", "49306", "49331", "49544"];
-const A5 = ["49404", "49417", "49423", "49424", "49445", "49460"];
+const A5 = ["49404", "49417", "49423", "49424", "49445", "49460", "49440", "49441", "49442", "49444"];   // 4944x Muskegon (Dec 10 2026, Michigan pass 2)
 export default {
   base: "/christmas-events/grand-rapids-mi",
   guide: "/michigan-events/grand-rapids/best-christmas-activities",

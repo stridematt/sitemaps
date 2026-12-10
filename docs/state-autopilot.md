@@ -464,3 +464,12 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A flagship missing from the site (Hershey Sweet Lights) no longer exists: its operator closed it and sold the displays. | Before adding a new event page, confirm the event runs this year on its operator's page; a news or social result that says it closed ends it. |
 | Parallel states picked new event numbers from the same "next free" line. | Use a block of your own above the highest in D1 (`SELECT max(event_id) FROM events_v3 WHERE event_id LIKE 'RTT-0099%'`) and the numbers in the other worktrees, and record it in `<state>-regions.md`. |
 
+
+## 24. Learnings (Michigan pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| A town page's events sat in two places: `byron-mi` is Byron in Shiawassee County (near Flint), but it also listed an event in Byron Center, a Grand Rapids suburb. | Check each town page's ZIP before mapping it to a guide, and point a stray event at its own guide in the SQL. |
+| Eight pass 1 town pages were 'gone' after the SQL and live again the next day (`seen_at` 20:17 UTC), with no events on them. | Before a later pass, list the state's live town pages again, including the earlier passes' towns; set any that came back to 'gone' in the new SQL. |
+| A pass adds its own recheck file; the gate read one. | `gate.json` `recheck` takes a list of files (`["recheck.json", "p2/recheck.json"]`). |
+| The state guide's description named two small events instead of its landmark: "Christmas at Crossroads Village" with the "across Michigan" lead left no room for a second name. | Use the searched short form ("Crossroads Village Christmas") and check with the `guideSeo` harness. |

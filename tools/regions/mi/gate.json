@@ -16,34 +16,51 @@
  },
  "new_events": [],
  "towns": [
+  "allendale",
+  "ann-arbor",
   "auburn-hills",
+  "battle-creek",
   "belleville",
   "birmingham",
+  "brighton",
   "brownstown",
+  "byron",
   "canton",
   "chesterfield",
   "clinton-township",
   "commerce-township",
+  "corunna",
   "dearborn",
   "dearborn-heights",
   "eastpointe",
   "farmington",
   "farmington-hills",
+  "fenton",
+  "flint",
   "garden-city",
   "grosse-pointe",
   "grosse-pointe-farms",
   "harrison-township",
+  "hartland",
+  "holland",
   "holly",
+  "howell",
+  "kalamazoo",
   "lake-orion",
   "lincoln-park",
   "livonia",
   "macomb-township",
+  "midland",
   "milford",
+  "monroe",
+  "muskegon",
   "northville",
   "novi",
   "ortonville",
   "plymouth",
   "pontiac",
+  "port-huron",
+  "portage",
   "redford",
   "rochester",
   "rochester-hills",
@@ -62,9 +79,11 @@
   "village-of-clarkston",
   "warren",
   "westland",
-  "wyandotte"
+  "wyandotte",
+  "wyoming",
+  "ypsilanti"
  ],
- "_towns": "Pass 1 towns only (metro Detroit); the other 19 Michigan town pages wait for pass 2 (the state guide).",
+ "_towns": "Every live Michigan town page on Dec 10 2026 (D1): pass 1 (metro Detroit) and pass 2 (the rest of the state).",
  "merge": {
   "/michigan-events/oakland-macomb/best-christmas-activities": [
    "royal-oak",
@@ -116,18 +135,52 @@
    "southgate",
    "grosse-pointe",
    "grosse-pointe-farms"
+  ],
+  "/michigan-events/grand-rapids/best-christmas-activities": [
+   "allendale",
+   "wyoming",
+   "holland",
+   "muskegon"
+  ],
+  "/michigan-events/best-christmas-activities": [
+   "ann-arbor",
+   "ypsilanti",
+   "howell",
+   "brighton",
+   "hartland",
+   "battle-creek",
+   "kalamazoo",
+   "portage",
+   "flint",
+   "fenton",
+   "corunna",
+   "midland",
+   "monroe",
+   "port-huron",
+   "byron"
   ]
  },
  "compare_dirs": [
   "tools/regions/il/pages",
   "tools/regions/pa/pages",
-  "tools/regions/ma/pages"
+  "tools/regions/ma/pages",
+  "tools/regions/oh/pages",
+  "tools/regions/in/pages",
+  "tools/regions/wi/pages"
  ],
  "allow_magic": [
-  "Believe: The Magic of Christmas"
+  "Believe: The Magic of Christmas",
+  "Christmas at Crossroads Holiday Magic",
+  "Holiday Magic",
+  "christmas-at-crossroads-holiday-magic"
  ],
- "allow_names": [],
- "recheck": "recheck.json",
+ "allow_names": [
+  "Comstock Park, Wyoming, Byron Center"
+ ],
+ "recheck": [
+  "recheck.json",
+  "p2/recheck.json"
+ ],
  "guides": {
   "oakland-macomb": {
    "file": "pages/oakland-macomb-guide.html",
@@ -142,6 +195,14 @@
    "head": "christmas events wayne county",
    "wk_head": "christmas events this weekend wayne county",
    "h1": "Christmas Events in Dearborn and Wayne County for Kids, Families and Couples (2026)"
+  },
+  "michigan": {
+   "file": "pages/michigan-guide.html",
+   "path": "/michigan-events/best-christmas-activities",
+   "head": "christmas events michigan",
+   "wk_head": "christmas events this weekend michigan",
+   "h1": "Christmas Events in Michigan for Kids, Families and Couples (2026): Flint, Kalamazoo, Battle Creek and Every City and Region Guide"
   }
- }
+ },
+ "_publish_day": "Pass 2 publishes Dec 10 or 11. The pass 1 guides (already live, not rebuilt here) carry four cards that end Dec 10; the Worker drops past cards on its own. The state guide and the Grand Rapids cards keep only events running on Dec 11 or later (FIRST_DAY in ev_mi_p2.py)."
 }

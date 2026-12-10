@@ -11518,6 +11518,14 @@ Object.assign(VA_GUIDE_NAMES, { "/michigan-events/oakland-macomb/best-christmas-
   "/michigan-events/detroit/best-christmas-activities": "Detroit", "/michigan-events/grand-rapids/best-christmas-activities": "Grand Rapids",
   "/michigan-events/lansing/best-christmas-activities": "Lansing" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:michigan|"));   // Michigan guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Michigan pass 2; docs/michigan-regions.md "Pass 2"): the other 21 Michigan town pages go to
+   the Grand Rapids city guide (West Michigan) and the new Michigan state guide, and /christmas-events/michigan to the state guide,
+   each redirect waiting until its guide is live (guardMerge). Kept apart from the pass 1 block so concurrent branches merge cleanly. */
+guardMerge("mi", {
+  "/michigan-events/grand-rapids/best-christmas-activities": ["allendale", "wyoming", "holland", "muskegon"],
+  "/michigan-events/best-christmas-activities": ["ann-arbor", "ypsilanti", "howell", "brighton", "hartland", "battle-creek", "kalamazoo", "portage", "flint", "fenton", "corunna", "byron", "midland", "monroe", "port-huron"]
+}, "michigan", "/michigan-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/michigan-events/best-christmas-activities": "Michigan" });
 /* Dec 9 2026 (state autopilot; docs/colorado-regions.md): Colorado's town pages and /christmas-events/colorado go to the
    Colorado guides, each redirect waiting until its guide is live (guardMerge). Denver and Aurora take their nearest suburbs;
    Pueblo, Canon City and Grand Junction go to the state guide. Only the towns listed move: the "-co" event pages of
