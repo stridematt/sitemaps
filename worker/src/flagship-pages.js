@@ -122,6 +122,13 @@ export const FLAGSHIP_PAGES = [
   "/illinois-events/dupage-county/best-christmas-activities",
   "/illinois-events/fox-valley/best-christmas-activities",
   "/illinois-events/joliet-southwest-suburbs/best-christmas-activities",
+  "/wisconsin-events/madison/best-christmas-activities",
+  "/wisconsin-events/green-bay/best-christmas-activities",
+  "/wisconsin-events/janesville/best-christmas-activities",
+  "/missouri-events/kansas-city-suburbs/best-christmas-activities",
+  "/missouri-events/best-christmas-activities",
+  // Dec 9 2026: the Tennessee state guide (docs/tennessee-regions.md)
+  "/tennessee-events/best-christmas-activities",
   "/michigan-events/oakland-macomb/best-christmas-activities",
   "/michigan-events/wayne-county/best-christmas-activities",
   "/texas-events/mid-cities/best-christmas-activities",

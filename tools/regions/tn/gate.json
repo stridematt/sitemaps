@@ -1,0 +1,113 @@
+{
+ "st": "tn",
+ "state": "Tennessee",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Kentucky",
+  "Virginia",
+  "North Carolina",
+  "Georgia",
+  "Alabama",
+  "Mississippi",
+  "Arkansas",
+  "Missouri"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "tennessee": {
+   "file": "pages/tennessee-guide.html",
+   "path": "/tennessee-events/best-christmas-activities",
+   "head": "christmas events tennessee",
+   "wk_head": "christmas events this weekend tennessee",
+   "h1": "Tennessee Christmas Events for Kids, Families and Couples (2026): Chattanooga, Clarksville and Every City Guide"
+  }
+ },
+ "existing_heads": {
+  "christmas events nashville": "/tennessee-events/nashville/best-christmas-activities",
+  "christmas events memphis": "/tennessee-events/memphis/best-christmas-activities",
+  "christmas events knoxville": "/tennessee-events/knoxville/best-christmas-activities",
+  "christmas events this weekend nashville": "/tennessee-events/nashville/best-christmas-activities/this-weekend",
+  "christmas events this weekend memphis": "/tennessee-events/memphis/best-christmas-activities/this-weekend"
+ },
+ "new_events": [],
+ "towns": [
+  "arlington",
+  "bartlett",
+  "blountville",
+  "brentwood",
+  "bristol",
+  "chattanooga",
+  "clarksville",
+  "collierville",
+  "columbia",
+  "cookeville",
+  "fairview",
+  "farragut",
+  "franklin",
+  "gallatin",
+  "germantown",
+  "goodlettsville",
+  "hendersonville",
+  "johnson-city",
+  "kingsport",
+  "la-vergne",
+  "lebanon",
+  "maryville",
+  "mount-juliet",
+  "murfreesboro",
+  "nolensville",
+  "oak-ridge",
+  "sevierville",
+  "smyrna",
+  "spring-hill",
+  "springfield"
+ ],
+ "merge": {
+  "/tennessee-events/nashville/best-christmas-activities": [
+   "brentwood",
+   "franklin",
+   "nolensville",
+   "spring-hill",
+   "fairview",
+   "goodlettsville",
+   "hendersonville",
+   "gallatin",
+   "springfield",
+   "murfreesboro",
+   "smyrna",
+   "la-vergne",
+   "mount-juliet",
+   "lebanon"
+  ],
+  "/tennessee-events/memphis/best-christmas-activities": [
+   "germantown",
+   "collierville",
+   "bartlett",
+   "arlington"
+  ],
+  "/tennessee-events/knoxville/best-christmas-activities": [
+   "farragut",
+   "maryville",
+   "oak-ridge",
+   "sevierville"
+  ],
+  "/tennessee-events/best-christmas-activities": [
+   "chattanooga",
+   "clarksville",
+   "columbia",
+   "johnson-city",
+   "kingsport",
+   "bristol",
+   "blountville",
+   "cookeville"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/al/pages",
+  "tools/regions/va/pages",
+  "tools/regions/nc/pages",
+  "tools/regions/wa/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": []
+}
