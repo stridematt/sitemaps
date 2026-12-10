@@ -205,6 +205,8 @@ import northMetroGa from "./north-metro-ga.js";
 import northwestMetroGa from "./northwest-metro-ga.js";
 import middleGeorgiaGa from "./middle-georgia-ga.js";
 import georgiaGa from "./georgia-ga.js";
+import johnsonCountyKs from "./johnson-county-ks.js";
+import kansasKs from "./kansas-ks.js";
 import northshoreLa from "./northshore-la.js";
 import acadianaLa from "./acadiana-la.js";
 import louisianaLa from "./louisiana-la.js";
@@ -404,5 +406,7 @@ WK_CITIES.push(illinoisIl);
 WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
 // Dec 10 2026: Oklahoma, the Tulsa region guide and the state guide (docs/oklahoma-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(tulsaOk, oklahomaOk);
+// Dec 10 2026: Kansas (state autopilot): the Overland Park and Johnson County guide and the state guide (docs/kansas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(johnsonCountyKs, kansasKs);
 // Dec 10 2026: Louisiana (state autopilot): two region guides and the state guide (docs/louisiana-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northshoreLa, acadianaLa, louisianaLa);

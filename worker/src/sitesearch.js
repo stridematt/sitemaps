@@ -344,6 +344,7 @@ export async function searchLog(request, env, ctx) {
   return reply(204);
 }
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join(""); }
+const SRC_TAGS = { experiences: { tag: "experiences", source: "experiences hub" } };
 export async function searchRequest(request, env, ctx, hook = LEAD_HOOK) {
   if (request.method !== "POST") return reply(405, { ok: 0 });
   if (!ourPage(request)) return reply(403, { ok: 0 });
@@ -366,7 +367,10 @@ export async function searchRequest(request, env, ctx, hook = LEAD_HOOK) {
     } catch (e) { console.log("search request", e && e.message); }
   }
   // the lead hook, so the request reaches the inbox and the CRM the same way the plan's leads do
-  const b = new URLSearchParams({ email, source: "search request", lead_source: "search_request", list: "search-requests", search_wants: wants, search_query: row.q,
+  // Dec 10 2026: the /experiences "tell me first" box sends src "experiences": the lead arrives tagged experiences
+  // (source, lead_source, list and tags), not as a search request. Only known sources pass.
+  const src = SRC_TAGS[String(j.src || "")] || null;
+  const b = new URLSearchParams({ email, source: src ? src.source : "search request", lead_source: src ? src.tag : "search_request", list: src ? src.tag : "search-requests", tags: src ? src.tag : "search-request", search_wants: wants, search_query: row.q,
     search_place: row.place, page: row.page, page_url: "https://www.rallytakesthetrain.com" + (row.page.startsWith("/") ? row.page : "/"), city: row.city, region: row.region, country: row.country,
     newsletter: row.newsletter ? "yes" : "no", consent: row.newsletter ? "checkbox" : "reply_only", submitted_at: new Date().toISOString() });
   const send = hook ? fetch(hook, { method: "POST", body: b }).catch((e) => console.log("search request hook", e && e.message)) : null;

@@ -132,6 +132,8 @@ export const FLAGSHIP_PAGES = [
   "/georgia-events/northwest-metro/best-christmas-activities",
   "/georgia-events/middle-georgia/best-christmas-activities",
   "/georgia-events/best-christmas-activities",
+  "/kansas-events/johnson-county/best-christmas-activities",
+  "/kansas-events/best-christmas-activities",
   // Dec 10 2026: Louisiana (state autopilot): two region guides and the state guide (docs/louisiana-regions.md)
   "/louisiana-events/northshore/best-christmas-activities",
   "/louisiana-events/acadiana/best-christmas-activities",
