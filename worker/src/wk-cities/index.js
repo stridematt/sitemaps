@@ -194,6 +194,7 @@ import eastValleyAz from "./east-valley-az.js";
 import westValleyAz from "./west-valley-az.js";
 import arizonaAz from "./arizona-az.js";
 import utahUt from "./utah-ut.js";
+import nevadaNv from "./nevada-nv.js";
 // Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
@@ -424,5 +425,7 @@ import iowaIa from "./iowa-ia.js";
 WK_CITIES.push(quadCitiesIa, cedarRapidsIowaCityIa, iowaIa);
 // Dec 10 2026: the Utah state guide (docs/utah-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(utahUt);
+// Dec 10 2026: the Nevada state guide (docs/nevada-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(nevadaNv);
 // Dec 10 2026: the Mississippi state guide (docs/mississippi-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(mississippiMs);
