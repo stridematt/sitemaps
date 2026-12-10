@@ -46,7 +46,7 @@ NAV = dict(G=G, state='California',
            foot='')
 R = dict(CA, key='california', lat=36.8, lng=-119.8, path=STATE, name='California',
          short='California', say='California', around='across California', area='California', state=True, nav=NAV, **{'in': 'in California'},
-         h1='California Christmas Events for Kids, Families and Couples (2026): Every Region and City',
+         h1='Christmas Events in California for Kids, Families and Couples (2026): Every Region and City',
          seo_title='California Christmas Events for Kids 2026',
          seo_desc='Christmas events for kids across California: Christmas Town in Bakersfield, Wildlights in Palm Desert, the Chico ice rink and every region and city guide.',
          state_line=('<p class="rb-q">Looking for more Christmas things to do with kids? Our guides have every event in '

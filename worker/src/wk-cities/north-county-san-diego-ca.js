@@ -20,8 +20,8 @@ export default {
   },
   // Search Console (GW, 28 days to Dec 9 2026): see the R comment in tools/regions/ca/reg_*.py. The guide and the weekend
   // page lead with different events; names a page of ours already wins stay out of the guide's description (guideSkip).
-  demand: /parade of lights|coastal christmas|bethlehem walk|boat ride with santa|lakehouse|nutcracker|christmas carol|magee park|teddy bear tea/i,
-  guideSkip: /christmas in the park|coaster holiday express|encinitas holiday parade|escondido christmas parade/i,
+  demand: /parade of lights|coaster holiday express|coastal christmas|bethlehem walk|boat ride with santa|lakehouse|nutcracker|christmas carol|magee park|teddy bear tea/i,
+  guideSkip: /encinitas holiday parade|escondido christmas parade/i,
   wkLandmark: { name: "Oceanside Harbor Parade of Lights", re: /oceanside harbor parade of lights/i, main: /oceanside harbor parade of lights/i },
   landmark: { name: "Del Mar Coastal Christmas Lights", re: /coastal christmas holiday light spectacular/i, main: /coastal christmas holiday light spectacular/i,
     tip: "Adults $27 and children 4 to 12 $22, on select nights through December 26" },
