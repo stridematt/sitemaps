@@ -11467,6 +11467,21 @@ Object.assign(VA_GUIDE_NAMES, { "/new-jersey-events/best-christmas-activities": 
   "/new-jersey-events/jersey-shore/best-christmas-activities": "Atlantic City and the Jersey Shore",
   "/new-jersey-events/south-jersey/best-christmas-activities": "Cherry Hill and South Jersey" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-jersey|"));   // New Jersey guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Ohio in one pass; docs/ohio-regions.md): 69 town pages go to the Cleveland, Akron,
+   Columbus and Cincinnati city guides and the Ohio state guide, and /christmas-events/ohio to the state guide, each redirect
+   waiting until its guide is live (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge
+   cleanly. */
+guardMerge("oh", {
+  "/ohio-events/cleveland/best-christmas-activities": ["lakewood", "parma", "strongsville", "north-royalton", "brook-park", "middleburg-heights", "olmsted-falls", "westlake", "north-olmsted", "rocky-river", "garfield-heights", "cleveland-heights", "shaker-heights", "south-euclid", "euclid", "mayfield-heights", "avon", "avon-lake", "lorain", "elyria", "willoughby", "mentor", "painesville", "kirtland", "chagrin-falls"],
+  "/ohio-events/akron/best-christmas-activities": ["cuyahoga-falls", "stow", "hudson", "kent", "green", "canton", "medina", "brunswick"],
+  "/ohio-events/columbus/best-christmas-activities": ["new-albany", "dublin", "upper-arlington", "hilliard", "powell", "reynoldsburg", "gahanna", "grove-city", "pickerington", "delaware"],
+  "/ohio-events/cincinnati/best-christmas-activities": ["hamilton", "fairfield", "middletown", "lebanon", "oxford"],
+  "/ohio-events/best-christmas-activities": ["dayton", "centerville", "kettering", "fairborn", "vandalia", "beavercreek", "sidney", "piqua", "toledo", "findlay", "marietta", "youngstown", "boardman", "mansfield", "new-philadelphia", "lancaster", "granville", "burton", "rock-creek", "bellevue", "milan"]
+}, "ohio", "/ohio-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/ohio-events/best-christmas-activities": "Ohio", "/ohio-events/cleveland/best-christmas-activities": "Cleveland",
+  "/ohio-events/akron/best-christmas-activities": "Akron", "/ohio-events/columbus/best-christmas-activities": "Columbus",
+  "/ohio-events/cincinnati/best-christmas-activities": "Cincinnati" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:ohio|"));   // Ohio guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

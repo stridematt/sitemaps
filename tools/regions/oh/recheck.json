@@ -1,0 +1,47 @@
+{
+ "_": "Ohio host recheck, Dec 10 2026 (state-autopilot 3b.4): every imported host page fetched one at a time, one every 3 seconds (recheck_raw.json). dropped: the host contradicts the event page (full, sold out) or the page is gone. carried: the page could not be read by script (403s, library calendars and booking pages drawn by script) or loaded without the upcoming date; the card keeps its event page’s check. no_free: the host page loaded and does not say free, so the card says no price listed and the D1 free flag goes to NULL. Read in context and kept: the Kirtland page’s \"postponed\" is another program (Santa’s Workshop on November 30); the Toledo Zoo’s \"sold out\" is its FAQ about full time slots. The Akron Zoo’s \"sold out\" is its Santa Express Tour, a separate private tour; the Cleveland page’s \"waitlist\" is a golf tee time list. Woodland Lights is carried: its host link is the township’s Santa sign-up page (it lists Santa slots, not the lights), so the lights’ free entry stays as the event page read it.",
+ "checked": "2026-12-10",
+ "dropped": {
+  "cookies-with-mrs-claus-parma-oh": "full, waitlist only (Cuyahoga County Public Library)",
+  "winter-wonderland-south-euclid-oh": "full, waitlist only (Cuyahoga County Public Library)",
+  "annual-doll-tea-dayton-oh": "sold out (Dayton Woman’s Club)",
+  "the-nutcracker-toledo-oh": "sold out, waitlist only (Toledo Ballet at the Valentine Theatre)",
+  "brunch-with-santa-new-albany-oh": "host page gone (404)"
+ },
+ "carried": [
+  "book-boogie-holiday-edition-huber-heights-oh",
+  "breakfast-in-the-barn-with-santa-at-mapleside-farms-brunswick-oh",
+  "breakfast-with-santa-at-rollhouse-mentor-oh",
+  "candy-cane-hunts-kettering-oh",
+  "castle-noel-medina-oh",
+  "christmas-cards-for-kids-beavercreek-oh",
+  "christmas-glow-at-land-of-illusion-middletown-oh",
+  "christmas-tales-with-santa-at-cabelas-avon-oh",
+  "crafty-kids-keepsakes-and-ornaments-dayton-oh",
+  "elf-express-train-at-crocker-park-westlake-oh",
+  "family-storytime-holidays-and-celebrations-dayton-oh",
+  "family-storytime-winter-holidays-huber-heights-oh",
+  "gingerbread-house-decorating-preschool-new-albany-oh",
+  "gingerbread-house-designers-englewood-oh",
+  "holiday-crafts-and-stories-beavercreek-oh",
+  "jingle-bell-storytimes-fairborn-oh",
+  "paws-and-claus-photos-with-santa-at-twinkle-nights-findlay-oh",
+  "photos-with-santa-at-brick-house-studio-lancaster-oh",
+  "santa-comes-to-medina-municipal-airport-oh",
+  "santa-house-marietta-oh",
+  "santa-palooza-kettering-oh",
+  "santa-visits-at-southern-park-mall-youngstown-oh",
+  "santas-blue-christmas-holiday-party-avon-oh",
+  "santas-winter-workshop-at-sippo-lake-park-canton-oh",
+  "westside-winter-wonderland-dayton-oh",
+  "woodland-lights-at-countryside-park-dayton-oh"
+ ],
+ "no_free": [
+  "gingerbread-house-reception-fairborn-oh",
+  "santa-and-sirens-middletown-oh",
+  "gingerbread-storytime-toledo-oh",
+  "biz-kids-market-hilliard-oh",
+  "santas-mailbox-at-stow-city-hall-oh",
+  "santas-mailbox-at-the-bob-crane-community-center-upper-arlington-oh"
+ ]
+}

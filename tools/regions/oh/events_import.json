@@ -1,0 +1,4734 @@
+{
+"/ohio-events/cleveland/best-christmas-activities": [
+{
+"slug": "christmas-tales-with-santa-at-cabelas-avon-oh",
+"raw_name": "Christmas Tales with Santa at Cabela's",
+"town": "Avon",
+"tag": "Santa visit",
+"venue": "Cabela's",
+"street": "35685 Chester Rd",
+"loc": "Avon",
+"zip": "44011",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+""
+],
+[
+"2026-12-08",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+]
+],
+"when": "Tuesday, December 1, 2026, 5 pm; Tuesday, December 8, 2026, 5 pm; Tuesday, December 15, 2026, 5 pm; Tuesday, December 22, 2026, 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Cabela&rsquo;s runs Christmas Tales every Tuesday at 5 p.m. as part of its Santa&rsquo;s Wonderland program, and December 1, 2026 is a Tuesday. The chain&rsquo;s Santa&rsquo;s Wonderland page lists the season as November 8 through December 24, with Santa on site during store hours. The Avon, Ohio store is at 35685 Chester Road.",
+"Santa photos are free: each family gets a 4x6 print and a shareable video. Paid photo packages run $20 to $25. Weekday giveaways change during the season, and a Bass sticker-by-number activity is listed for November 30 through December 18. Store hours vary, with weekdays and Saturdays listed as 10 a.m. to 8 p.m. and Sundays 10 a.m. to 5 p.m. The page does not name individual stores, so call the Avon store to confirm its schedule."
+],
+"tip": "Reserve ahead, since story times require reservations.",
+"host": [
+"Cabela&rsquo;s",
+"https://www.cabelas.com/b/santas-wonderland"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas Tales with Santa at Cabela&rsquo;s in Avon",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "35685 Chester Rd, Avon, OH 44011",
+"from": "/christmas-events/avon-oh"
+},
+{
+"slug": "santas-blue-christmas-holiday-party-avon-oh",
+"raw_name": "Santa's Blue Christmas Holiday Party",
+"town": "Avon",
+"tag": "Christmas event",
+"venue": "Miller Nature Preserve Conservatory and Orchid Room",
+"street": "2739 Center Rd",
+"loc": "Avon",
+"zip": "44011",
+"d": [
+[
+"2026-12-10",
+"18:00",
+"19:30",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 6 to 7:30 pm",
+"cost": "$8 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Lorain County Metro Parks hosts Santa&rsquo;s Blue Christmas Holiday Party on Thursday, December 10, 2026, from 6 to 7:30 pm inside the Conservatory and Orchid Room at Miller Nature Preserve in Avon. Guests enjoy Santa&rsquo;s favorite holiday games, activities and decorated displays.",
+"The $8 fee per person aged 3 and up includes admission to the Conservatory&rsquo;s Blue Christmas display, take-home treats for the kids, and a hot cocoa and cookie to decorate. Everyone must register by December 6, ages 2 and under are free, and there is a photo opportunity with Santa. Miller members get a $4 discount."
+],
+"tip": "Register by December 6 and sign up everyone in your group, including the free guests aged 2 and under.",
+"host": [
+"Lorain County Metro Parks",
+"https://secure.rec1.com/OH/lorain-county-metropolitan-park-district-oh-/catalog?filter=c2VhcmNoPTQ1MTEzNTY="
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s Blue Christmas Holiday Party in Avon",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2739 Center Rd, Avon, OH 44011",
+"from": "/christmas-events/avon-oh"
+},
+{
+"slug": "polar-express-brook-park-oh",
+"raw_name": "Polar Express!",
+"town": "Brook Park",
+"tag": "Holiday story time",
+"venue": "Brook Park Branch",
+"street": "6155 Engle Rd",
+"loc": "Brook Park",
+"zip": "44142",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to noon",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Preschool and school age (K to 5), families",
+"body": [
+"The program starts with a storytime featuring The Polar Express, followed by holiday activities, games and crafts, plus hot chocolate and cookies. A photo spot is set up so families can remember the morning.",
+"The program is listed for preschoolers, children in kindergarten through fifth grade, and families, and it is funded by the Friends of the Brook Park Library. Registration is required. You can register by calling the branch at 216-267-5250, at the branch information desk, or online through the library calendar. Cuyahoga County Public Library notes that participants may be recorded or surveyed about the program. The program runs from 11 am to noon on a Saturday."
+],
+"tip": "Register online, at the desk or by calling 216-267-5250.",
+"host": [
+"Cuyahoga County Public Library",
+"https://attend.cuyahogalibrary.org/event/17376371"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Polar Express. in Brook Park",
+"ty": "crafts train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "6155 Engle Rd, Brook Park, OH 44142",
+"from": "/christmas-events/brook-park-oh"
+},
+{
+"slug": "chagrin-orchestra-wassail-christmas-concert-chagrin-falls-oh",
+"raw_name": "Chagrin Orchestra Wassail Christmas Concert",
+"town": "Chagrin Falls",
+"tag": "Christmas event",
+"venue": "Chagrin Valley Little Theatre",
+"street": "40 River St",
+"loc": "Chagrin Falls",
+"zip": "44022",
+"d": [
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 7 pm; Wednesday, December 23, 2026, 7 pm",
+"cost": "$27 adult, $24 student",
+"free": false,
+"ages": "Not listed",
+"body": [
+"The Chagrin Studio Orchestra presents its Wassail Christmas Concert at Chagrin Valley Little Theatre, 40 River Street, on Tuesday and Wednesday, December 22 and 23, 2026, at 7 pm. The 40-piece orchestra plays on the theatre stage under Maestro Steve Eva, with featured vocalists.",
+"The theatre says the evening includes a visit from Santa. Tickets are $27 for adults and $24 for students. The page does not list an age range or a run time, so check with the box office before bringing very young children."
+],
+"tip": "Ask the box office about the run time if you plan to bring younger children.",
+"host": [
+"Chagrin Valley Little Theatre",
+"https://cvlt.org/show-item/cfso-wassail-concert/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Chagrin Orchestra Wassail Christmas Concert in Chagrin Falls",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "40 River St, Chagrin Falls, OH 44022",
+"from": "/christmas-events/chagrin-falls-oh"
+},
+{
+"slug": "deck-the-falls-in-chagrin-falls-oh",
+"raw_name": "Deck the Falls in Chagrin Falls",
+"town": "Chagrin Falls",
+"tag": "Santa visit",
+"venue": "Triangle Park and Chagrin Falls Township Hall",
+"street": "83 N Main St",
+"loc": "Chagrin Falls",
+"zip": "44022",
+"d": [
+[
+"2026-12-05",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 11 am to 3 pm; Saturday, December 12, 2026, 11 am to 3 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Chagrin Valley Jaycees host Deck the Falls, formerly called Holly Hall, on two Saturdays, December 5 and December 12, 2026, from 11 am to 3 pm in Triangle Park and Chagrin Falls Township Hall. The Jaycees call it a time-honored tradition that brings hundreds of visitors to downtown Chagrin Falls.",
+"Children can visit and take photos with Santa in the Bandstand, meet elf balloon artists, make holiday crafts and dance to a live children&rsquo;s DJ. Cookies and hot cocoa are served, and the Jaycees promise prizes and festive surprises. The Jaycees page does not print a price."
+],
+"tip": "Pick one of the two Saturdays, since the same activities run on both December 5 and December 12.",
+"host": [
+"Chagrin Valley Jaycees",
+"https://cvjc.org/events/deck-the-falls"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Deck the Falls in Chagrin Falls",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "83 N Main St, Chagrin Falls, OH 44022",
+"from": "/christmas-events/chagrin-falls-oh"
+},
+{
+"slug": "brunch-with-santa-claus-in-cleveland-heights-oh",
+"raw_name": "Brunch with Santa Claus in Cleveland Heights",
+"town": "Cleveland Heights",
+"tag": "Santa visit",
+"venue": "2490 Lee Blvd Suite 100",
+"street": "2490 Lee Blvd Suite 100",
+"loc": "Cleveland Heights",
+"zip": "44118",
+"d": [
+[
+"2026-12-19",
+"12:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, noon to 4 pm (Doors open at 11:45 am.)",
+"cost": "From $10",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families can have brunch with Santa Claus on Saturday, December 19, 2026, from noon to 4 pm at 2490 Lee Boulevard, Suite 100, in Cleveland Heights. The Eventbrite listing says to meet and greet Santa, take photos and enjoy a brunch of breakfast favorites, including pork-free and vegetarian options.",
+"Every child receives a gift bag, according to the listing. Tickets start at $10, doors open at 11:45 am and the event is listed for all ages with free parking. The organizer&rsquo;s FAQ asks whether photos cost extra and whether every guest needs a ticket, so read it before you go."
+],
+"tip": "Read the Eventbrite FAQ about photo costs and tickets for every guest before you buy.",
+"host": [
+"Nicoletta Di (Eventbrite organizer)",
+"https://www.eventbrite.com/e/brunch-with-santa-claus-tickets-2003544462421"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Brunch with Santa Claus in Cleveland Heights",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2490 Lee Blvd Suite 100, Cleveland Heights, OH 44118",
+"from": "/christmas-events/cleveland-heights-oh"
+},
+{
+"slug": "holiday-at-finwood-estate-elyria-oh",
+"raw_name": "Holiday at Finwood Estate",
+"town": "Elyria",
+"tag": "Christmas lights",
+"venue": "Finwood Estate",
+"street": "799 N Abbe Rd",
+"loc": "Elyria",
+"zip": "44035",
+"d": [
+[
+"2026-12-01",
+"18:00",
+"21:00",
+"2026-12-22"
+]
+],
+"when": "Tuesday, December 1, 2026 to Tuesday, December 22, 2026, 6 to 9 pm (Open every evening from 6 to 9 pm. The line to see Santa closes at 8:30 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Holiday at Finwood Estate opens Tuesday, Dec 1, 2026, at 799 North Abbe Road in Elyria, OH, and stays open from 6 to 9 p.m. every evening through Tuesday, Dec 22. The City of Elyria says admission is free and donations are welcome.",
+"The estate is dressed with holiday lights and decorated trees. Santa visits each night, and the line to see him closes at 8:30 p.m., so arrive before then if a Santa visit is the goal. The city announcement does not list age limits, parking details or a phone number, so check the City of Elyria website for updates before you go."
+],
+"tip": "Get in the Santa line before 8:30 pm, since the city closes it then.",
+"host": [
+"City of Elyria",
+"https://www.cityofelyria.org/announcements/holiday-at-finwood-estate-opens-december-1/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Holiday at Finwood Estate in Elyria",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "799 N Abbe Rd, Elyria, OH 44035",
+"from": "/christmas-events/elyria-oh"
+},
+{
+"slug": "breakfast-with-santa-and-friends-at-ellenwood-center-in-bedford-oh",
+"raw_name": "Breakfast with Santa and Friends at Ellenwood Center in Bedford",
+"town": "Bedford",
+"tag": "Santa visit",
+"venue": "Ellenwood Center",
+"street": "124 Ellenwood Ave",
+"loc": "Bedford",
+"zip": "44146",
+"d": [
+[
+"2026-12-12",
+"09:30",
+"10:30",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9:30 am and 11 am (Two sessions on December 12: 9:30 to 10:30 am and 11 am to noon.)",
+"cost": "$10 per child ages 3 to 11, $15 per adult or age 12 and up",
+"free": false,
+"ages": "Children 3 to 11 and their families",
+"body": [
+"Bedford Parks and Recreation hosts Breakfast with Santa and Friends on Saturday, December 12, 2026, at Ellenwood Center, 124 Ellenwood Avenue in Bedford. There are two sessions, 9:30 to 10:30 am and 11 am to noon, and the program page lists the fee as $10 for children ages 3 to 11.",
+"Adults and children age 12 and up pay $15, according to the department&rsquo;s registration page. For questions, call Bedford Parks and Recreation at 440-735-6570. Bedford has no page of its own on our site this season, so this event is listed with nearby Garfield Heights."
+],
+"tip": "Choose the 9:30 or 11 am session when you register, since each runs about an hour.",
+"host": [
+"Bedford Parks and Recreation Department",
+"https://bedfordoh.myrec.com/info/activities/program_details.aspx?ProgramID=30083"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa and Friends at Ellenwood Center in Bedford",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "124 Ellenwood Ave, Bedford, OH 44146",
+"from": "/christmas-events/garfield-heights-oh"
+},
+{
+"slug": "candy-land-wild-about-winter-kirtland-oh",
+"raw_name": "Candy Land: Wild About Winter",
+"town": "Kirtland",
+"tag": "Holiday crafts",
+"venue": "Penitentiary Glen Reservation",
+"street": "8668 Kirtland-Chardon Rd",
+"loc": "Kirtland",
+"zip": "44094",
+"d": [
+[
+"2026-11-21",
+"10:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Nov 21, 2026 to Jan 3, 2027, 10 am to 5 pm; closed Thanksgiving, Christmas Eve, Christmas, New Year&rsquo;s Eve and New Year&rsquo;s Day",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Hot chocolate is available in Snowshoe Lodge."
+],
+"tip": "Saturdays add animal chats and s&rsquo;mores around a campfire; Sundays add animal enrichment demonstrations.",
+"host": [
+"Lake Metroparks",
+"https://lakemetroparks.com/?p=1883"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Candy Land: Wild About Winter in Kirtland",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "8668 Kirtland-Chardon Rd, Kirtland, OH 44094",
+"from": "/christmas-events/kirtland-oh"
+},
+{
+"slug": "christmas-in-kirtland-and-parade-of-trees-oh",
+"raw_name": "Christmas in Kirtland and Parade of Trees",
+"town": "Kirtland",
+"tag": "Santa visit",
+"venue": "Kirtland City Hall and Kirtland Public Library",
+"street": "9301 Chillicothe Rd",
+"loc": "Kirtland",
+"zip": "44094",
+"d": [
+[
+"2026-11-30",
+"18:00",
+"19:30",
+""
+],
+[
+"2026-12-07",
+"18:00",
+"19:30",
+""
+],
+[
+"2026-12-16",
+"18:00",
+"19:30",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"19:30",
+""
+],
+[
+"2026-12-28",
+"18:00",
+"19:30",
+""
+]
+],
+"when": "Monday, November 30, 2026 to Monday, December 28, 2026 (5 dates) (Five evenings from 6 pm to 7:30 pm: Monday November 30, Monday December 7, Wednesday December 16, Saturday December 19 and Monday December 28, 2026. The lights stay on through January 6, 2027.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Kirtland Heritage Group runs Christmas in Kirtland from Nov. 22, 2026 to Jan. 6, 2027, and Monday, November 30, brings Santa&rsquo;s Workshop and Neighbors Helping Neighbors from 6 to 7:30 p.m. Eastern. Admission is free.",
+"The host lists simple ornaments, letters to Santa, family photos and cocoa for that evening, plus a giving effort for the Kirtland Area Service Council. Santa&rsquo;s appearance time and exact activity locations are still pending, so check the event page before leaving home. The Parade of Trees, with trees decorated by local businesses, families and groups, stays lit around City Hall and the library through Jan. 6. Parking is at City Hall and Kirtland Public Library."
+],
+"tip": "Check Kirtland Heritage Group&rsquo;s Facebook or Instagram before you go, since activity locations and Santa&rsquo;s appearance times were still being confirmed.",
+"host": [
+"Kirtland Heritage Group",
+"https://kirtlandheritagegroup.com/events/parade-of-trees/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas in Kirtland and Parade of Trees",
+"ty": "santa parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "9301 Chillicothe Rd, Kirtland, OH 44094",
+"from": "/christmas-events/kirtland-oh"
+},
+{
+"slug": "country-lights-drive-thru-kirtland-oh",
+"raw_name": "Country Lights Drive-Thru",
+"town": "Kirtland",
+"tag": "Holiday lights",
+"venue": "Lake Metroparks Farmpark",
+"street": "8800 Euclid Chardon Rd",
+"loc": "Kirtland",
+"zip": "44094",
+"d": [
+[
+"2026-12-04",
+"18:00",
+"20:30",
+"2026-12-06"
+],
+[
+"2026-12-11",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-26",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-27",
+"18:00",
+"20:30",
+""
+]
+],
+"when": "Dec 4 to 6, Dec 11 to 13 and Dec 26 to 27, 2026, entry slots from 6 to 8:30 pm",
+"cost": "$27.50 per carload",
+"free": false,
+"ages": "All ages",
+"body": [
+"Country Lights at Lake Metroparks Farmpark in Kirtland is a drive-thru, so everyone watches the displays from the car. The 2026 run opens Friday, Dec. 4 and also covers Dec. 5 and 6, Dec. 11 to 13, and Dec. 26 and 27.",
+"Tickets are required and cost $27.50 per carload. Timed entry slots run every half hour at 6, 6:30, 7, 7:30, 8 and 8:30 p.m. The farm park says it runs rain, snow or shine and features some familiar lighting displays throughout the grounds at 8800 Euclid Chardon Rd."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Lake Metroparks",
+"https://www.lakemetroparks.com/events-activities/events/country-lights-2020-2/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Country Lights Drive-Thru in Kirtland",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8800 Euclid Chardon Rd, Kirtland, OH 44094",
+"from": "/christmas-events/kirtland-oh"
+},
+{
+"slug": "historic-kirtland-nativity-exhibit-oh",
+"raw_name": "Historic Kirtland Nativity Exhibit",
+"town": "Kirtland",
+"tag": "Christmas event",
+"venue": "Kirtland Temple Visitors' Center",
+"street": "7809 Joseph St",
+"loc": "Kirtland",
+"zip": "44094",
+"d": [
+[
+"2026-11-29",
+"13:00",
+"19:00",
+""
+],
+[
+"2026-11-30",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-01",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-02",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-03",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-04",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-06",
+"13:00",
+"19:00",
+""
+],
+[
+"2026-12-07",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-08",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-09",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-10",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-11",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"19:00",
+""
+],
+[
+"2026-12-14",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-15",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-16",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-17",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-18",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-20",
+"13:00",
+"19:00",
+""
+],
+[
+"2026-12-21",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-22",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-23",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-24",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-26",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-27",
+"13:00",
+"19:00",
+""
+],
+[
+"2026-12-28",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-29",
+"10:00",
+"19:00",
+""
+],
+[
+"2026-12-30",
+"10:00",
+"19:00",
+""
+]
+],
+"when": "Sunday, November 29, 2026 to Wednesday, December 30, 2026 (31 dates) (Open November 29 through December 30, 2026: Sundays 1 pm to 7 pm, Monday through Saturday 10 am to 7 pm, Christmas Eve 10 am to 5 pm, closed Christmas Day. Opening night is November 29, and Christmas Music Nights are December 6, 13 and 20.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Historic Kirtland Nativity Exhibit opens November 29, 2026, at the Kirtland Temple Visitors&rsquo; Center, 7809 Joseph Street, and runs through December 30. Admission is free.",
+"Sundays run 1 p.m. to 7 p.m. Monday through Saturday the hours are 10 a.m. to 7 p.m., Christmas Eve is 10 a.m. to 5 p.m., and Christmas Day is closed. The host&rsquo;s schedule also lists an opening night performance by Hark. The Children&rsquo;s Angel Choir at 6 p.m., and Christmas Music Nights with live music from interfaith groups across Northeast Ohio. The exhibit is run by volunteers of The Church of Jesus Christ of Latter-day Saints."
+],
+"tip": "Come on a Sunday evening in December for the live music and the free cocoa bar from 5 pm to 7 pm.",
+"host": [
+"Volunteers of The Church of Jesus Christ of Latter-day Saints",
+"https://christmasinkirtland.com/blog-fullwidth/hours-and-events/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Historic Kirtland Nativity Exhibit",
+"ty": "history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "7809 Joseph St, Kirtland, OH 44094",
+"from": "/christmas-events/kirtland-oh"
+},
+{
+"slug": "holiday-ice-and-lights-festival-kirtland-oh",
+"raw_name": "Holiday Ice and Lights Festival",
+"town": "Kirtland",
+"tag": "Holiday lights",
+"venue": "Lake Metroparks Farmpark",
+"street": "8800 Euclid Chardon Rd",
+"loc": "Kirtland",
+"zip": "44094",
+"d": [
+[
+"2026-11-27",
+"16:00",
+"21:00",
+"2026-11-29"
+],
+[
+"2026-12-18",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-21",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"16:00",
+"21:00",
+""
+]
+],
+"when": "Nov 27 to 29 and Dec 18 to 23, 2026, 4 to 9 pm",
+"cost": "Daily admission fees apply",
+"free": false,
+"ages": "All ages",
+"body": [
+"Also a holiday equine show, Santa&rsquo;s North Pole Train Display and visits with Santa in his sleigh."
+],
+"tip": "Cookie decorating at the North Pole Cookie Shop has a small additional fee.",
+"host": [
+"Lake Metroparks",
+"https://www.lakemetroparks.com/?p=12114"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Ice and Lights Festival in Kirtland",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8800 Euclid Chardon Rd, Kirtland, OH 44094",
+"from": "/christmas-events/kirtland-oh"
+},
+{
+"slug": "santa-lunch-at-lakeview-lorain-oh",
+"raw_name": "Santa Lunch at Lakeview",
+"town": "Lorain",
+"tag": "Lunch with Santa",
+"venue": "Lakeview Park",
+"street": "1800 West Erie Avenue",
+"loc": "Lorain",
+"zip": "44052",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, from 11 am to 1 pm",
+"cost": "Listed at $20 per person in the heading and $18 per person ages 3 and up in the details, kids 2 and under free, registration required",
+"free": false,
+"ages": "All ages",
+"body": [
+"Each family gets one photo with Santa as part of the ticket, and space is limited, so everyone attending needs to sign up in advance."
+],
+"tip": "Call 440-458-5121 or register online early, and confirm the per-person price when you book since the listing shows both $18 and $20.",
+"host": [
+"Lorain County Metro Parks",
+"https://www.loraincountymetroparks.com/holiday-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Lunch at Lakeview in Lorain",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1800 West Erie Avenue, Lorain, OH 44052",
+"from": "/christmas-events/lorain-oh"
+},
+{
+"slug": "santa-scavenger-hunt-at-french-creek-nature-center-sheffield-village-oh",
+"raw_name": "Santa Scavenger Hunt at French Creek Nature Center",
+"town": "Sheffield Village",
+"tag": "Christmas event",
+"venue": "French Creek Nature Center",
+"street": "4530 Colorado Ave",
+"loc": "Sheffield Village",
+"zip": "44054",
+"d": [
+[
+"2026-12-20",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 10 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Lorain County Metro Parks invites families to a Santa Scavenger Hunt on Sunday, December 20, 2026, from 10 am to 2 pm at French Creek Nature Center in Sheffield Village. Kids search through the nature center for Santa and some of his festive friends.",
+"Finding all the items wins a prize from Santa&rsquo;s gift bag. Afterward there is a Christmas craft table, a hot chocolate bar and a Christmas movie in one of the theatres. It is free and registration is not required."
+],
+"tip": "Drop in any time between 10 am and 2 pm, since no registration is needed.",
+"host": [
+"Lorain County Metro Parks",
+"https://www.loraincountymetroparks.com/holiday-events#scavenger-hunt"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Scavenger Hunt at French Creek Nature Center in Sheffield Village",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4530 Colorado Ave, Sheffield Village, OH 44054",
+"from": "/christmas-events/lorain-oh"
+},
+{
+"slug": "pictures-with-santa-at-beachwood-place-oh",
+"raw_name": "Pictures with Santa at Beachwood Place",
+"town": "Beachwood",
+"tag": "Santa visit",
+"venue": "Beachwood Place",
+"street": "26300 Cedar Rd",
+"loc": "Beachwood",
+"zip": "44122",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 20, 2026 to Thursday, December 24, 2026 (Walk-ups are welcome daily until close, and reservations are available. Pet Nights are Mondays, November 23 and 30, 4 to 7 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Beachwood Place has Santa for photos from November 20 through December 24, 2026. The mall says to reserve a time slot in advance or stop by anytime, and walk-ups are welcome daily until close.",
+"Each 15-minute reservation window is shared by several families, so there may be a short wait during your slot. Pet Nights are Mondays, November 23 and November 30, from 4 to 7 pm. The page prints no photo price."
+],
+"tip": "Book a slot on the mall&rsquo;s reservation page to cut your wait.",
+"host": [
+"Beachwood Place",
+"https://whereissanta.com/mall/0583"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Pictures with Santa at Beachwood Place",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "26300 Cedar Rd, Beachwood, OH 44122",
+"from": "/christmas-events/mayfield-heights-oh"
+},
+{
+"slug": "breakfast-with-santa-at-rollhouse-mentor-oh",
+"raw_name": "Breakfast with Santa at RollHouse Mentor",
+"town": "Mentor",
+"tag": "Christmas event",
+"venue": "RollHouse Mentor",
+"street": "7300 Palisades Pkwy",
+"loc": "Mentor",
+"zip": "44060",
+"d": [
+[
+"2026-12-20",
+"09:30",
+"11:30",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 9:30 to 11:30 am (Sunday, December 20, 9:30 to 11:30 AM)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Kids 12 and under get an arcade card",
+"body": [
+"RollHouse Mentor, the bowling and arcade entertainment center at 7300 Palisades Pkwy, hosts Breakfast with Santa on Sunday, December 20, from 9:30 to 11:30 AM. Families sit down to a hot breakfast and then visit with Santa.",
+"The breakfast menu has scrambled eggs, applewood smoked bacon, breakfast potatoes with peppers and onions on the side, regular and chocolate chip pancakes, fresh fruit and cinnamon sugar beignets with vanilla icing. Orange juice and cranberry juice are served to drink."
+],
+"tip": "Reserve online ahead of time, because the breakfast is booked through the RollHouse booking page.",
+"host": [
+"RollHouse Mentor",
+"https://bookeo.com/rollhouseentertainment?type=41558R6LJHU19327085A7C"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Breakfast with Santa at RollHouse Mentor",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7300 Palisades Pkwy, Mentor, OH 44060",
+"from": "/christmas-events/mentor-oh"
+},
+{
+"slug": "breakfast-with-santa-and-friends-at-the-middleburg-heights-community-center-oh",
+"raw_name": "Breakfast with Santa and Friends at the Middleburg Heights Community Center",
+"town": "Middleburg Heights",
+"tag": "Santa visit",
+"venue": "Middleburg Heights Community Center",
+"street": "16000 Bagley Rd",
+"loc": "Middleburg Heights",
+"zip": "44130",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 to 11 am (Saturday, December 12, 2026, in two sessions, 9 to 10 am and 10 to 11 am. Advance registration is required.)",
+"cost": "$30 per family",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Middleburg Heights Recreation Department hosts Breakfast with Santa and Friends on Saturday, December 12, 2026, at the Community Center, 16000 Bagley Road. The city&rsquo;s page promises a festive morning with a delicious breakfast, holiday cheer and special time with Santa and friends.",
+"The cost is $30 per family and space is limited. Residents could register starting November 24 and recreation center members start December 1, at middleburgheights.recdesk.com. Cleveland.com reports two sessions, from 9 to 10 am and from 10 to 11 am."
+],
+"tip": "Register online early because space is limited and sessions fill.",
+"host": [
+"Middleburg Heights Recreation Department",
+"https://middleburgheights.com/2026/11/19/breakfast-with-santa-and-friends/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa and Friends at the Middleburg Heights Community Center",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "16000 Bagley Rd, Middleburg Heights, OH 44130",
+"from": "/christmas-events/middleburg-heights-oh"
+},
+{
+"slug": "santa-skate-at-north-olmsted-recreation-center-oh",
+"raw_name": "Santa Skate at North Olmsted Recreation Center",
+"town": "North Olmsted",
+"tag": "Santa visit",
+"venue": "North Olmsted Recreation Center ice rink",
+"street": "26000 Lorain Rd",
+"loc": "North Olmsted",
+"zip": "44070",
+"d": [
+[
+"2026-12-20",
+"15:15",
+"17:15",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 3:15 to 5:15 pm (Sunday, December 20, 2026, 3:15 to 5:15 pm. A holiday ice show follows from 5:30 to 7 pm.)",
+"cost": "$12",
+"free": false,
+"ages": "All ages",
+"body": [
+"North Olmsted Parks and Recreation hosts Santa Skate on Sunday, December 20, 2026, from 3:15 to 5:15 pm at the Recreation Center ice rink, 26000 Lorain Road. The city&rsquo;s ticket page lists the standard fee at $12.",
+"The listing says a holiday show follows from 5:30 to 7 pm, and everyone is welcome to stay and watch. Tickets are sold on the city&rsquo;s online registration site."
+],
+"tip": "Buy your ticket online ahead of time and stay for the holiday show after skating.",
+"host": [
+"North Olmsted Parks and Recreation",
+"https://reconlinereg.north-olmsted.com/webtrac/web/iteminfo.html?Module=PST&FMID=281153723"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Skate at North Olmsted Recreation Center",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "26000 Lorain Rd, North Olmsted, OH 44070",
+"from": "/christmas-events/north-olmsted-oh"
+},
+{
+"slug": "painesville-holiday-lights-oh",
+"raw_name": "Painesville Holiday Lights",
+"town": "Painesville",
+"tag": "Christmas lights",
+"venue": "City of Painesville, Painesville Square and Main Street",
+"street": "Painesville",
+"loc": "Painesville",
+"zip": "44077",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-11-28",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-11-29",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-11-30",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-01",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-02",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-03",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-04",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-05",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-06",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-07",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-08",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-09",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-10",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-13",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-14",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-15",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-16",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-17",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-20",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-21",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-22",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-23",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-24",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-25",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-26",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-27",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-28",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-29",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-30",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-31",
+"17:00",
+"22:00",
+""
+],
+[
+"2027-01-01",
+"17:00",
+"22:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Friday, January 1, 2027 (36 dates) (Nightly from dusk to dawn, November 20, 2026 through January 1, 2027.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Downtown Painesville is on Ohio&rsquo;s Holiday Lights Trail again this year, with more than 150,000 lights lining Painesville Square and Main Street from November 20, 2026 through January 1, 2027. The city lists the display as running from dusk to dawn.",
+"Visitors are welcome to walk through the square, take a picture in the gazebo and enjoy the storefront displays. The city names Gartman Model Bakery&rsquo;s gingerbread window at 30 North State Street as a must see. The city&rsquo;s page does not print an admission price."
+],
+"tip": "Stop at Gartman Model Bakery&rsquo;s gingerbread window at 30 N State Street, which the city calls a must see.",
+"host": [
+"City of Painesville",
+"https://www.painesville.com/holidays"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Painesville Holiday Lights",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Painesville, OH 44077",
+"from": "/christmas-events/painesville-oh"
+},
+{
+"slug": "santa-in-the-square-painesville-oh",
+"raw_name": "Santa in the Square",
+"town": "Painesville",
+"tag": "Santa visit",
+"venue": "Painesville Parks and Recreation, Painesville Square",
+"street": "Painesville",
+"loc": "Painesville",
+"zip": "44077",
+"d": [
+[
+"2026-12-04",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-05",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-06",
+"12:00",
+"14:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"14:00",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 13, 2026 (6 dates) (Two December weekends: Fridays 6 pm to 8 pm, Saturdays 10 am to noon and 1 pm to 3 pm, Sundays noon to 2 pm, on December 4 to 6 and December 11 to 13, 2026.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Painesville Recreation puts Santa in Painesville Square on two weekends in December 2026. The city calls it a free experience open to all. Visits run Friday, December 4 from 6 pm to 8 pm, Saturday, December 5 from 10 am to noon and 1 pm to 3 pm, and Sunday, December 6 from noon to 2 pm.",
+"The same schedule repeats on Friday, December 11, Saturday, December 12 and Sunday, December 13. The city&rsquo;s calendar lists the events at Painesville City Hall, 7 Richmond Street, with a phone number of 440-352-9301. Santa&rsquo;s Mailbox also stands next to Santa&rsquo;s house in the square through December 14 for children&rsquo;s letters, and the city asks families to add a return address."
+],
+"tip": "Add a return address to your child&rsquo;s letter if you drop it in Santa&rsquo;s Mailbox next to Santa&rsquo;s house, open through December 14.",
+"host": [
+"Painesville Parks and Recreation",
+"https://www.painesville.com/holidays"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa in the Square in Painesville",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Painesville, OH 44077",
+"from": "/christmas-events/painesville-oh"
+},
+{
+"slug": "cookies-with-mrs-claus-parma-oh",
+"raw_name": "Cookies with Mrs. Claus",
+"town": "Parma",
+"tag": "Story time with Mrs. Claus",
+"venue": "Parma-Powers Branch",
+"street": "6996 Powers Blvd",
+"loc": "Parma",
+"zip": "44129",
+"d": [
+[
+"2026-12-14",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Monday, December 14, 2026, 6:30 to 7:30 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "School age (K to 5), families",
+"body": [
+"Claus for an evening of holiday cookie decorating and stories. Children decorate cookies and then gather to listen as Mrs. Claus shares stories, a sweet and calm way to spend a December weeknight.",
+"The program is sponsored by the Friends of Parma Libraries and is listed for children in kindergarten through fifth grade and their families. It runs from 6:30 to 7:30 pm on Monday, December 14, in the branch meeting room. Registration is required and space is limited, so sign up through the library calendar. Parma-Powers Branch is on Powers Boulevard in Parma, a short drive south of downtown Cleveland. The program is free to attend. It is a one hour program, a good length for younger children."
+],
+"tip": "Registration is required.",
+"host": [
+"Cuyahoga County Public Library",
+"https://attend.cuyahogalibrary.org/event/17366970"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Cookies with Mrs. Claus in Parma",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "6996 Powers Blvd, Parma, OH 44129",
+"from": "/christmas-events/parma-oh"
+},
+{
+"slug": "winter-wonderland-south-euclid-oh",
+"raw_name": "Winter Wonderland",
+"town": "South Euclid",
+"tag": "Santa visit",
+"venue": "South Euclid-Lyndhurst Branch",
+"street": "1876 S Green Rd",
+"loc": "South Euclid",
+"zip": "44121",
+"d": [
+[
+"2026-12-12",
+"14:30",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2:30 to 4 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Preschool and school age (K to 5), families",
+"body": [
+"South Euclid-Lyndhurst Branch is turning its children&rsquo;s department into a Winter Wonderland for an afternoon. Families can stop by to make a gingerbread house and take a photo with Santa, a simple and festive combination that works well for young children.",
+"The program runs from 2:30 to 4 pm on Saturday, December 12, and is listed for children from birth to age 8 and their caregivers. Registration is required and space is capped, so sign up through the library calendar ahead of time. Bring a phone or camera for the Santa photo. The branch is on South Green Road in South Euclid, in Cleveland&rsquo;s eastern suburbs. The program is free to attend. The program takes place in the branch children&rsquo;s department."
+],
+"tip": "Register ahead, since space is limited, and bring a camera for the Santa photo.",
+"host": [
+"Cuyahoga County Public Library",
+"https://attend.cuyahogalibrary.org/event/17341086"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Wonderland in South Euclid",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1876 S Green Rd, South Euclid, OH 44121",
+"from": "/christmas-events/south-euclid-oh"
+},
+{
+"slug": "breakfast-with-santa-at-encore-event-center-strongsville-oh",
+"raw_name": "Breakfast with Santa at Encore Event Center",
+"town": "Strongsville",
+"tag": "Santa visit",
+"venue": "Encore Event Center",
+"street": "16808 Pearl Rd",
+"loc": "Strongsville",
+"zip": "44136",
+"d": [
+[
+"2026-12-13",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 10 am to 1 pm (Sunday, December 13, 2026, 10 am to 1 pm. Tickets are sold on Eventbrite.)",
+"cost": "Children 4 to 12 $20",
+"free": false,
+"ages": "All ages",
+"body": [
+"Encore Event Center hosts Breakfast with Santa on Sunday, December 13, 2026, from 10 am to 1 pm at 16808 Pearl Road in Strongsville. The buffet lists fresh fruit, danishes, scrambled eggs, a build-your-own waffle bar, sausage links, bacon and breakfast potatoes.",
+"Kids meet Santa and get a photo with the professional photographer, with holiday music from a live DJ. Tickets are $40 for adults, $20 for children ages 4 to 12 and free for children 3 and under, and mimosas are included for adults 21 and over. Refunds are offered up to 7 days before the event."
+],
+"tip": "Buy tickets ahead on Eventbrite, since refunds close 7 days before the event.",
+"host": [
+"Encore Event Center",
+"https://www.eventbrite.com/e/breakfast-with-santa-tickets-2003670162393"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at Encore Event Center in Strongsville",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "16808 Pearl Rd, Strongsville, OH 44136",
+"from": "/christmas-events/strongsville-oh"
+},
+{
+"slug": "photos-with-santa-at-southpark-mall-strongsville-oh",
+"raw_name": "Photos with Santa at SouthPark Mall",
+"town": "Strongsville",
+"tag": "Santa visit",
+"venue": "SouthPark Mall, Santa photo set",
+"street": "500 Southpark Center",
+"loc": "Strongsville",
+"zip": "44136",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Thursday, November 26, 2026 to Thursday, December 24, 2026 (Santa is at the mall from November 6 through December 24, 2026. Sensory Santa is Sunday, December 13, 9 to 10 am, and Pet Photo Night is Sunday, November 29, 6:30 to 8 pm (walk-in only).)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"SouthPark Mall in Strongsville has Santa photos from November 6 through December 24, 2026, according to the mall&rsquo;s Facebook page. The mall&rsquo;s event page lists a Sensory Santa session on December 13 from 9 to 10 am, a calmer setting for kids who find the usual lines overwhelming.",
+"Pet Photo Nights bring furry friends to Santa on Sundays, with the last one on November 29 from 6:30 to 8 pm, walk-in only. The mall pages we saw do not print a photo price, so this page does not list one."
+],
+"tip": "Try the Sensory Santa hour on December 13 if crowds or noise are hard for your child.",
+"host": [
+"SouthPark Mall",
+"https://shoppingsouthparkmall.com/event/photos-with-santa/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa at SouthPark Mall in Strongsville",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "500 Southpark Center, Strongsville, OH 44136",
+"from": "/christmas-events/strongsville-oh"
+},
+{
+"slug": "elf-express-train-at-crocker-park-westlake-oh",
+"raw_name": "Elf Express Train at Crocker Park",
+"town": "Westlake",
+"tag": "Christmas event",
+"venue": "Crocker Park, in front of Rocky Mountain Chocolate Factory",
+"street": "204 Crocker Park Blvd",
+"loc": "Westlake",
+"zip": "44145",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Thursday, November 26, 2026 to Sunday, January 3, 2027 (Open daily from November 22, 2026 to January 3, 2027. Hours vary, so use the Holiday Hours flyer on Crocker Park&rsquo;s site. The train may close in bad weather.)",
+"cost": "$4 per rider",
+"free": false,
+"ages": "All ages; children 2 and under ride free",
+"body": [
+"The Elf Express Train at Crocker Park is a holiday train ride that opens November 22, 2026 and runs through January 3, 2027, presented by Custom One Construction. The train stops in front of Rocky Mountain Chocolate Factory at 204 Crocker Park Blvd in Westlake, and the ride takes kids past the twinkling lights and decorations of the shopping district.",
+"The price is $4 per rider, and tickets are sold directly by the train driver for cash or card, with no bills larger than $20. Children 2 and under ride free. Children 42 inches and below, or under 4 years old, must ride with an adult. Crocker Park says the train may open or close in bad weather, so follow its social pages for updates."
+],
+"tip": "Bring small bills, since the driver sells the tickets and cannot take anything larger than a $20.",
+"host": [
+"Crocker Park",
+"https://crockerpark.com/events/expresstrain/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Elf Express Train at Crocker Park in Westlake",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "204 Crocker Park Blvd, Westlake, OH 44145",
+"from": "/christmas-events/westlake-oh"
+},
+{
+"slug": "santas-house-at-crocker-park-westlake-oh",
+"raw_name": "Santa's House at Crocker Park",
+"town": "Westlake",
+"tag": "Santa visit",
+"venue": "Crocker Park, Santa's House, East Park, across from The Cheesecake Factory",
+"street": "Westlake",
+"loc": "Westlake",
+"zip": "44145",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Thursday, November 26, 2026 to Thursday, December 24, 2026 (Open from November 21 until December 24, 2026 at 5:30 pm. Hours vary, so check the Holiday Hours schedule on Crocker Park&rsquo;s site.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s House at Crocker Park, presented by Stack Heating, Cooling, Plumbing and Electric, offers families a one-on-one visit with Santa Claus. It sits in East Park on Crocker Park Blvd, directly across from The Cheesecake Factory, and runs through December 24, 2026, when it closes at 5:30 pm. Hours vary through the season.",
+"Crocker Park lists packages and pricing on a separate page, so this page does not print a price. Free parking is available at the Crocker Road Garage, a short walk through the alley between Abercrombie and Fitch and LaserAway. The White Tent just behind Santa&rsquo;s House is Holiday Guest Services, where you can buy gift cards and Elf Express Train tickets."
+],
+"tip": "Check the Holiday Hours flyer before you go, since Santa&rsquo;s House hours change through the season.",
+"host": [
+"Crocker Park",
+"https://crockerpark.com/events/santashouse/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s House at Crocker Park in Westlake",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Westlake, OH 44145",
+"from": "/christmas-events/westlake-oh"
+},
+{
+"slug": "santa-house-at-wes-point-park-willoughby-oh",
+"raw_name": "Santa House at Wes Point Park",
+"town": "Willoughby",
+"tag": "Santa visit",
+"venue": "Wes Point Park",
+"street": "4232 River St",
+"loc": "Willoughby",
+"zip": "44094",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-12-06",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-12-10",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-12-17",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"17:00",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 20, 2026 (11 dates) (Open Thursdays and Fridays from 5 pm to 8 pm, and Saturdays and Sundays from 2 pm to 5 pm, December 4 through December 20, 2026.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa has a house at Wes Point Park in Willoughby from December 4 to December 20, 2026. Willoughby Parks and Recreation lists visiting hours of 5 pm to 8 pm on Thursdays and Fridays, and 2 pm to 5 pm on Saturdays and Sundays. The city&rsquo;s venue listing gives the park&rsquo;s address as 4232 River Street.",
+"The city says it will also collect non-perishable food to donate to the Willoughby United Methodist Church food pantry, so families can bring a donation along. Santa House is a recurring event on the city calendar that repeats each week until December 20, 2026. Questions can go to Willoughby Parks and Recreation at 440.953.4200."
+],
+"tip": "Bring a non-perishable food item for the Willoughby United Methodist Church food pantry collection.",
+"host": [
+"Willoughby Parks and Recreation",
+"https://willoughbyohio.com/event/santa-house-4/2026-12-06/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa House at Wes Point Park in Willoughby",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4232 River St, Willoughby, OH 44094",
+"from": "/christmas-events/willoughby-oh"
+}
+],
+"/ohio-events/best-christmas-activities": [
+{
+"slug": "christmas-cards-for-kids-beavercreek-oh",
+"raw_name": "Christmas Cards for Kids",
+"town": "Beavercreek",
+"tag": "Holiday crafts",
+"venue": "Carol Graff Beavercreek Library",
+"street": "3618 Dayton-Xenia Rd",
+"loc": "Beavercreek",
+"zip": "45432",
+"d": [
+[
+"2026-12-10",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 6 to 7 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Ages 6 to 12",
+"body": [
+"Children try a variety of techniques and materials to create wintry greeting cards they can give to family and friends or display as holiday decor around the house.",
+"The program runs from 6 to 7 pm on Thursday, December 10. Registration is required, opens two weeks ahead and closes a day before. The group is capped at about 12, with a waitlist once it is full, so it is worth signing up as soon as registration opens. Cards go home that night. The library is at 3618 Dayton-Xenia Road in Beavercreek, and the evening time works well for school age kids after homework."
+],
+"tip": "Register as soon as it opens two weeks ahead, since only about 12 spots are available.",
+"host": [
+"Greene County Public Library",
+"https://greenelibrary.bibliocommons.com/events/6ad779c9ebad220045469ea5"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Cards for Kids in Beavercreek",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3618 Dayton-Xenia Rd, Beavercreek, OH 45432",
+"from": "/christmas-events/beavercreek-oh"
+},
+{
+"slug": "winter-welcome-at-wartinger-park-beavercreek-oh",
+"raw_name": "Winter Welcome at Wartinger Park",
+"town": "Beavercreek",
+"tag": "Santa and reindeer",
+"venue": "Wartinger Park",
+"street": "3080 Kemp Road",
+"loc": "Beavercreek",
+"zip": "45432",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, from 5 pm to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa and his live reindeer are the stars of the evening, and the Carol Graff Beavercreek Library partners on the event with family activities."
+],
+"tip": "Bring a flashlight for the paths between the cabins and visit the reindeer early, before the line for Santa builds.",
+"host": [
+"City of Beavercreek Parks, Recreation and Culture",
+"https://www.beavercreekohio.gov/Calendar.aspx?EID=1906"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Welcome at Wartinger Park in Beavercreek",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3080 Kemp Road, Beavercreek, OH 45432",
+"from": "/christmas-events/beavercreek-oh"
+},
+{
+"slug": "santa-at-the-burton-log-cabin-oh",
+"raw_name": "Santa at the Burton Log Cabin",
+"town": "Burton",
+"tag": "Santa visit",
+"venue": "Burton Log Cabin",
+"street": "Burton Square",
+"loc": "Burton",
+"zip": "44021",
+"d": [
+[
+"2026-11-27",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-11-28",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-05",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-06",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-20",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 20, 2026 (8 dates) (Friday, November 27 from 11 am to 4 pm, Saturday, November 28 from 11 am to 3 pm, then every Saturday and Sunday through December 20. The chamber&rsquo;s pages list weekend hours as 11 am to 3 pm or 11 am to 4 pm, so call ahead. Reservations are recommended at 440-834-4204.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa sits at the Burton Log Cabin on the village square during A Burton Country Christmas. The chamber lists him Friday, November 27 from 11 am to 4 pm, Saturday, November 28 from 11 am to 3 pm, and every Saturday and Sunday through December 21. Reservations are recommended, and the chamber gives the cabin&rsquo;s phone number as 440-834-4204.",
+"The chamber&rsquo;s events calendar lists Santa at the log cabin daily from 11 am to 3 pm from November 28 through December 20, while its Christmas page lists weekend visits from 11 am to 4 pm, so it is worth calling the cabin to confirm times. Neither page prints a price."
+],
+"tip": "Call 440-834-4204 to reserve a time and confirm the hours for the day you plan to visit.",
+"host": [
+"Burton Chamber of Commerce",
+"https://discoverburtonohio.com/a-burton-country-christmas"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa at the Burton Log Cabin",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Burton Square, Burton, OH 44021",
+"from": "/christmas-events/burton-oh"
+},
+{
+"slug": "the-nativity-story-at-century-village-museum-burton-oh",
+"raw_name": "The Nativity Story at Century Village Museum",
+"town": "Burton",
+"tag": "Christmas event",
+"venue": "Historic Auburn Church, Century Village Museum",
+"street": "14653 E Park St",
+"loc": "Burton",
+"zip": "44021",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"19:15",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"18:45",
+""
+],
+[
+"2026-12-12",
+"19:30",
+"20:15",
+""
+],
+[
+"2026-12-13",
+"17:00",
+"17:45",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 to 7:15 pm; Saturday, December 12, 2026, 6 to 6:45 pm, 7:30 to 8:15 pm; Sunday, December 13, 2026, 5 to 5:45 pm (Friday, December 11 at 6:30 pm, Saturday, December 12 at 6 pm and 7:30 pm, and Sunday, December 13 at 5 pm, 2026. Each performance runs about 45 minutes.)",
+"cost": "$10 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Century Village Museum presents The Nativity Story as a live performance in the historic Auburn Church on December 11, 12 and 13, 2026. Performances are Friday, December 11 at 6:30 pm, Saturday, December 12 at 6 pm and 7:30 pm, and Sunday, December 13 at 5 pm. Each runs about 45 minutes.",
+"Tickets are $10 per person, sold online, and one ticket admits one person to any one performance. The museum says all ages are welcome and that guests can stay afterward for refreshments, photos with the Nativity set and a chance to meet the cast."
+],
+"tip": "Buy tickets online ahead of time, because each ticket is for one performance and names are checked at the door.",
+"host": [
+"Century Village Museum",
+"https://centuryvillagemuseum.org/event-nativity-story"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Nativity Story at Century Village Museum in Burton",
+"ty": "history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "14653 E Park St, Burton, OH 44021",
+"from": "/christmas-events/burton-oh"
+},
+{
+"slug": "luminary-walk-centerville-oh",
+"raw_name": "Luminary Walk",
+"town": "Centerville",
+"tag": "Candlelit walk",
+"venue": "Forest Field Park and Bill Yeck Park",
+"street": "2100 E. Centerville Station Rd.",
+"loc": "Centerville",
+"zip": "45459",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, from 6 pm to 8 pm",
+"cost": "Free hot chocolate while it lasts, registration requested but not required",
+"free": true,
+"ages": "All ages",
+"body": [
+"Along the way families can peek at gingerbread-style dessert houses in the Smith House, warm up at the fire circle, hear Centerville High School&rsquo;s symphonic choir and grab hot chocolate at the Forest Field shelter."
+],
+"tip": "Take the half-mile paved route with strollers, and register online so the park district can plan hot chocolate.",
+"host": [
+"Centerville-Washington Park District",
+"https://cwpd.org/event/luminary-walk-2/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Luminary Walk in Centerville",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2100 E. Centerville Station Rd., Centerville, OH 45459",
+"from": "/christmas-events/centerville-oh"
+},
+{
+"slug": "woodland-lights-at-countryside-park-dayton-oh",
+"raw_name": "Woodland Lights at Countryside Park",
+"town": "Dayton",
+"tag": "Christmas event",
+"venue": "Countryside Park",
+"street": "895 Miamisburg-Centerville Rd",
+"loc": "Dayton",
+"zip": "45459",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-11-29",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-21",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (15 dates) (Nov 27 to 29, Dec 4 to 6, Dec 11 to 13 and Dec 18 to 23, 6 to 9 PM, gate closes at 8:30 PM)",
+"cost": "Free lights",
+"free": true,
+"ages": "All ages",
+"body": [
+"Washington Township Recreation presents Woodland Lights for its 35th anniversary at Countryside Park, 895 Miamisburg-Centerville Rd. The remaining 2026 dates are November 27 to 29, December 4 to 6, December 11 to 13 and December 18 to 23, from 6 to 9 PM, and the gate closes at 8:30 PM.",
+"Countryside Park is under construction this year, so the lights are free for everyone and guests stroll an abbreviated path that enters beside the east road near the Fitness Center. The township says it is fitting in as many lights and moments as it can along the way."
+],
+"tip": "Register for a Santa time slot online before you go, since visits are by reservation.",
+"host": [
+"Washington Township Recreation",
+"https://washingtontownshipoh.myrec.com/info/activities/program_details.aspx?ProgramID=30802"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Woodland Lights at Countryside Park in Dayton",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "895 Miamisburg-Centerville Rd, Dayton, OH 45459",
+"from": "/christmas-events/centerville-oh"
+},
+{
+"slug": "annual-doll-tea-dayton-oh",
+"raw_name": "Annual Doll Tea",
+"town": "Dayton",
+"tag": "Holiday event",
+"venue": "The Dayton Woman's Club",
+"street": "225 N Ludlow St",
+"loc": "Dayton",
+"zip": "45402",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"14:00",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"14:00",
+""
+]
+],
+"when": "Sat December 12 and Sun December 13, 2026, noon to 2 pm (Two sittings, one each day)",
+"cost": "$25 per child, $35 per adult, under 3 free",
+"free": false,
+"ages": "Children with an adult; under 3 free",
+"body": [
+"The Sugar Plum Fairy from the Dayton Ballet Barre teaches a few easy dance steps and then leads a Doll Parade through the house to the parlor, where there is a Nutcracker story time and photos. Every child gets a favor and a chance at door prizes.",
+"The tea is offered twice, on Saturday, December 12 and Sunday, December 13, 2026, from noon to 2:00 pm each day. Tickets are $25 per child and $35 per adult, children under 3 are free, and dolls come along at no charge. The club says the event is open to the general public, the building has a ramp entrance, and returning guests should note the time has changed this year."
+],
+"tip": "The club warns that seats fill quickly, so buy tickets as soon as you settle on a day. Make sure the doll makes it into the car, since the parade through the mansion is built around the children carrying them.",
+"host": [
+"The Dayton Woman&rsquo;s Club",
+"https://daytonwomansclub.org/programs-events/doll-tea-december-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Annual Doll Tea in Dayton",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "225 N Ludlow St, Dayton, OH 45402",
+"from": "/christmas-events/dayton-oh"
+},
+{
+"slug": "book-boogie-holiday-edition-huber-heights-oh",
+"raw_name": "Book Boogie: Holiday Edition",
+"town": "Huber Heights",
+"tag": "Holiday story time",
+"venue": "Huber Heights Branch",
+"street": "6243 Brandt Pike",
+"loc": "Huber Heights",
+"zip": "45424",
+"d": [
+[
+"2026-12-16",
+"10:00",
+"10:30",
+""
+],
+[
+"2026-12-19",
+"10:30",
+"11:00",
+""
+]
+],
+"when": "Wed December 16 (10 to 10:30 am) and Sat December 19 (10:30 to 11 am), 2026",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Children listen to a story first, then stick around to move and dance to festive music, a fun way to burn off energy in the busy week before Christmas.",
+"There are two chances to go: the Holiday Edition on Wednesday, December 16, from 10 to 10:30 am, and the Holiday Weekend Edition on Saturday, December 19, from 10:30 to 11 am. No registration is listed for either. The library calendar files it with its programs for young children and families. Come ready to move. The branch is at 6243 Brandt Pike, and both sessions are short enough for toddlers and preschoolers."
+],
+"tip": "Dress kids in clothes they can dance in. The Saturday session suits working parents.",
+"host": [
+"Dayton Metro Library",
+"https://dayton.bibliocommons.com/events/6a7508040d65ac360044f21d"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Book Boogie: Holiday Edition in Huber Heights",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "6243 Brandt Pike, Huber Heights, OH 45424",
+"from": "/christmas-events/dayton-oh"
+},
+{
+"slug": "crafty-kids-keepsakes-and-ornaments-dayton-oh",
+"raw_name": "Crafty Kids: Keepsakes and Ornaments",
+"town": "Dayton",
+"tag": "Holiday crafts",
+"venue": "Southeast Branch",
+"street": "21 Watervliet Ave",
+"loc": "Dayton",
+"zip": "45420",
+"d": [
+[
+"2026-12-16",
+"15:30",
+"16:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 3:30 to 4:30 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Families of all ages",
+"body": [
+"Families work together on projects, try new techniques and materials, and bring home finished pieces for the tree or to give as gifts.",
+"The program runs from 3:30 to 4:30 pm on Wednesday, December 16. Registration opens 30 days ahead and the session is capped at a small group of about 10, so signing up early matters. The branch offers a social story for families who want to prepare a child ahead of the visit. Projects go home the same day. The branch is at 21 Watervliet Avenue on Dayton&rsquo;s southeast side, near Kettering."
+],
+"tip": "Register early, since the session is capped at about 10 spots.",
+"host": [
+"Dayton Metro Library",
+"https://dayton.bibliocommons.com/events/6a135e90278f7c2f008f667d"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Crafty Kids: Keepsakes and Ornaments in Dayton",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "21 Watervliet Ave, Dayton, OH 45420",
+"from": "/christmas-events/dayton-oh"
+},
+{
+"slug": "family-storytime-holidays-and-celebrations-dayton-oh",
+"raw_name": "Family Storytime: Holidays and Celebrations",
+"town": "Dayton",
+"tag": "Holiday story time",
+"venue": "Burkhardt Branch",
+"street": "4704 Burkhardt Ave",
+"loc": "Dayton",
+"zip": "45403",
+"d": [
+[
+"2026-12-02",
+"16:00",
+"16:45",
+""
+],
+[
+"2026-12-11",
+"10:00",
+"10:45",
+""
+]
+],
+"when": "Wed December 2 (4 to 4:45 pm) and Fri December 11 (10 to 10:45 am), 2026",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children of all ages and caregivers",
+"body": [
+"Dayton Metro Library&rsquo;s Burkhardt Branch hosts Family Storytime: Holidays and Celebrations on Wednesday, December 2, 2026, from 4 to 4:45 p.m. in the Community Room at 4704 Burkhardt Ave. The monthly storytime is built for children of all ages and their caregivers, with books, songs and activities.",
+"The library gives each month a theme, and December&rsquo;s is Nochebuena, the Christmas Eve celebration. A second session runs Friday, December 11, from 10 to 10:45 a.m. The listing mentions neither a price nor registration, so check with the branch if you need to confirm a spot."
+],
+"tip": "Pick the Wednesday after school slot or the Friday morning slot. All ages can attend together.",
+"host": [
+"Dayton Metro Library",
+"https://dayton.bibliocommons.com/events/6a14c446a99bdd027d42d49e"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Family Storytime: Holidays and Celebrations in Dayton",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4704 Burkhardt Ave, Dayton, OH 45403",
+"from": "/christmas-events/dayton-oh"
+},
+{
+"slug": "family-storytime-winter-holidays-huber-heights-oh",
+"raw_name": "Family Storytime - Winter Holidays",
+"town": "Huber Heights",
+"tag": "Holiday story time",
+"venue": "Huber Heights Branch",
+"street": "6243 Brandt Pike",
+"loc": "Huber Heights",
+"zip": "45424",
+"d": [
+[
+"2026-12-12",
+"10:30",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10:30 to 11 am",
+"cost": "Free",
+"free": true,
+"ages": "Children of all ages and caregivers",
+"body": [
+"The session celebrates the many winter holidays that happen in and around December, with books, songs and activities that children of all ages and their caregivers can enjoy together.",
+"It runs from 10:30 to 11 am and no registration is listed. Because it is on a Saturday, it is a good choice for working parents and for families who want to pair it with errands or other weekend holiday plans. The same branch also hosts Book Boogie holiday dance parties later in the month. The branch is at 6243 Brandt Pike in Huber Heights, and the cozy half hour format is ideal for little ones with short attention spans."
+],
+"tip": "A short 30 minute session, so it works well for toddlers and preschoolers.",
+"host": [
+"Dayton Metro Library",
+"https://dayton.bibliocommons.com/events/6a15dbce490f176f7dd66fe1"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Storytime - Winter Holidays in Huber Heights",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "6243 Brandt Pike, Huber Heights, OH 45424",
+"from": "/christmas-events/dayton-oh"
+},
+{
+"slug": "gingerbread-house-designers-englewood-oh",
+"raw_name": "Gingerbread House Designers",
+"town": "Englewood",
+"tag": "Holiday crafts",
+"venue": "Northmont Branch",
+"street": "700 W National Rd",
+"loc": "Englewood",
+"zip": "45322",
+"d": [
+[
+"2026-12-18",
+"16:30",
+"17:30",
+""
+]
+],
+"when": "Friday, December 18, 2026, 4:30 to 5:30 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "All ages",
+"body": [
+"The twist is that nothing is edible: the library uses cardboard gingerbread house molds, plastic decorative candies, paint markers and paint, so children with food allergies can join in without worry and the finished house will last.",
+"The program runs from 4:30 to 5:30 pm on Friday, December 18. Registration opens 30 days before and space is limited, with a waitlist when full. The branch offers a social story for families who want to prepare a child for the visit. Paint is part of the project, so dress for a little mess. The branch is at 700 W National Road in Englewood."
+],
+"tip": "Allergy friendly, since no real food is used. Register early, as space is limited.",
+"host": [
+"Dayton Metro Library",
+"https://dayton.bibliocommons.com/events/6a138ef2c6a1dc3d00d5ee2f"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Gingerbread House Designers in Englewood",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "700 W National Rd, Englewood, OH 45322",
+"from": "/christmas-events/dayton-oh"
+},
+{
+"slug": "holiday-crafts-and-stories-beavercreek-oh",
+"raw_name": "Holiday Crafts & Stories",
+"town": "Beavercreek",
+"tag": "Holiday story time",
+"venue": "Carol Graff Beavercreek Library",
+"street": "3618 Dayton-Xenia Rd",
+"loc": "Beavercreek",
+"zip": "45432",
+"d": [
+[
+"2026-12-17",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 10:30 to 11:30 am",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Ages 4 to 7",
+"body": [
+"Tim shares a couple of his favorite holiday stories and then helps children make a couple of holiday themed crafts to take home. His fall and winter series moves through spooky season and turkey season, and this December session lands in what he calls Santa season.",
+"The program is for ages 4 to 7 and runs from 10:30 to 11:30 am on Thursday, December 17. Registration is required, opens two weeks before, and closes a day ahead. The group is small, about 15 people, and there is a waitlist when it fills. Kids go home with their crafts. The library is at 3618 Dayton-Xenia Road in Beavercreek, and the morning time suits preschoolers and kindergartners."
+],
+"tip": "Registration opens two weeks ahead and closes the day before. Space is about 15 people.",
+"host": [
+"Greene County Public Library",
+"https://greenelibrary.bibliocommons.com/events/6ad77865901b02002cc3c062"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Crafts &amp; Stories in Beavercreek",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3618 Dayton-Xenia Rd, Beavercreek, OH 45432",
+"from": "/christmas-events/dayton-oh"
+},
+{
+"slug": "westside-winter-wonderland-dayton-oh",
+"raw_name": "Westside Winter Wonderland!",
+"town": "Dayton",
+"tag": "Holiday crafts",
+"venue": "West Branch",
+"street": "300 Abbey Ave",
+"loc": "Dayton",
+"zip": "45417",
+"d": [
+[
+"2026-12-17",
+"17:00",
+"18:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 5 to 6 pm",
+"cost": "Free, registration",
+"free": true,
+"ages": "Families",
+"body": [
+"A community giveaway follows right after in the branch&rsquo;s Community Room, so families can plan to stay for both. The calendar shows online registration with a waitlist, so signing up ahead is the safest way to secure a spot. Questions can go to the library&rsquo;s Ask Me Line at 937-463-2665, which can transfer callers to the West Branch. The West Branch is at 300 Abbey Avenue, and the after school timing makes this an easy weekday outing for families on Dayton&rsquo;s west side who want a festive hour together."
+],
+"tip": "Register online, since the event has a capacity limit and waitlist. Stay for the giveaway that follows.",
+"host": [
+"Dayton Metro Library",
+"https://dayton.bibliocommons.com/events/6a161c6b90cc4e3a79092ea5"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Westside Winter Wonderland. in Dayton",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "300 Abbey Ave, Dayton, OH 45417",
+"from": "/christmas-events/dayton-oh"
+},
+{
+"slug": "gingerbread-house-reception-fairborn-oh",
+"raw_name": "Gingerbread House Reception",
+"town": "Fairborn",
+"tag": "Gingerbread contest",
+"venue": "Fairborn Community Library",
+"street": "1 East Main Street",
+"loc": "Fairborn",
+"zip": "45324",
+"d": [
+[
+"2026-12-14",
+"17:30",
+"18:30",
+""
+]
+],
+"when": "Monday, December 14, 2026, from 5:30 pm to 6:30 pm",
+"cost": "No fee listed",
+"free": true,
+"ages": "Kids, teens and families",
+"body": [
+"Families can cheer on the winners as they are announced and meet a couple of special guests the library is keeping as a surprise."
+],
+"tip": "Arrive right at 5:30 pm to see every gingerbread house before the winners are named.",
+"host": [
+"Greene County Public Library",
+"https://greenelibrary.bibliocommons.com/v2/events/6adfbfb5de685359098bb8f2"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Gingerbread House Reception in Fairborn",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1 East Main Street, Fairborn, OH 45324",
+"from": "/christmas-events/fairborn-oh"
+},
+{
+"slug": "jingle-bell-storytimes-fairborn-oh",
+"raw_name": "Jingle Bell Storytimes",
+"town": "Fairborn",
+"tag": "Holiday story time",
+"venue": "Fairborn Community Library",
+"street": "1 E Main St",
+"loc": "Fairborn",
+"zip": "45324",
+"d": [
+[
+"2026-12-07",
+"10:30",
+"11:30",
+""
+],
+[
+"2026-12-08",
+"10:30",
+"11:00",
+""
+],
+[
+"2026-12-09",
+"10:30",
+"11:00",
+""
+],
+[
+"2026-12-10",
+"10:30",
+"11:30",
+""
+],
+[
+"2026-12-11",
+"10:30",
+"11:00",
+""
+]
+],
+"when": "Mon December 7 (10:30 to 11:30 am), Tue December 8 (10:30 to 11 am), Wed December 9 (10:30 to 11 am), Thu December 10 (10:30 to 11:30 am) and Fri December 11 (10:30 to 11 am), 2026",
+"cost": "Free, no registration",
+"free": true,
+"ages": "Ages 0 to 5, by session",
+"body": [
+"Each weekday morning at 10:30 has a different focus: S.T.E.M. stories and experiments for ages 3 to 5 on Monday, music and movement with rhythm instruments for ages 2 to 5 on Tuesday, toddler story time for ages 2 to 3 on Wednesday, preschool songs and stories for ages 3 to 5 on Thursday, and baby story time for ages 0 to 2 on Friday.",
+"No registration is required for any of the sessions. Most last 30 minutes, while the Monday and Thursday sessions run about an hour. Arrive a few minutes early."
+],
+"tip": "Choose the day that matches your child&rsquo;s age. Festive outfits are encouraged.",
+"host": [
+"Greene County Public Library",
+"https://greenelibrary.bibliocommons.com/events/6adfac0ede685359098bb338"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Jingle Bell Storytimes in Fairborn",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1 E Main St, Fairborn, OH 45324",
+"from": "/christmas-events/fairborn-oh"
+},
+{
+"slug": "donuts-with-santa-findlay-oh",
+"raw_name": "Donuts with Santa",
+"town": "Findlay",
+"tag": "Santa visit",
+"venue": "Findlay Family YMCA Downtown Branch",
+"street": "300 E Lincoln St",
+"loc": "Findlay",
+"zip": "45840",
+"d": [
+[
+"2026-12-12",
+"08:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8 am to noon",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa spends a Saturday morning in the West Pool Lounge at the YMCA&rsquo;s Downtown Branch, where children can visit with him, have a donut and cocoa and sit down at a craft table. It is a relaxed, come-for-a-while morning rather than a seated meal with a set program, and it is for kids up to age 10.",
+"The Y lists Donuts with Santa for Saturday, December 12, 2026, from 8:00 a.m. to noon at the Downtown Branch. It costs $10 for members and $30 for nonmembers, with $5 for each additional child, and registration is due by December 5."
+],
+"tip": "Register by December 5. With a four-hour window you can time the visit around naps, and bring a camera for the Santa photo.",
+"host": [
+"Findlay Family YMCA",
+"https://findlayymca.org"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Donuts with Santa in Findlay",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "300 E Lincoln St, Findlay, OH 45840",
+"from": "/christmas-events/findlay-oh"
+},
+{
+"slug": "north-pole-hang-out-findlay-oh",
+"raw_name": "North Pole Hang Out",
+"town": "Findlay",
+"tag": "Holiday event",
+"venue": "Oakwoods Nature Preserve",
+"street": "Discovery Center, 1400 Oakwoods Lane",
+"loc": "Findlay",
+"zip": "45840",
+"d": [
+[
+"2026-12-19",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 1 to 4 pm (Drop in any time from 1:00 to 4:00 p.m. The story is read at 2:00 p.m.)",
+"cost": "Free, no registration",
+"free": true,
+"ages": "All ages",
+"body": [
+"\"Doc\" Phillips Discovery Center at Oakwoods is dressed up for the season and opened for a drop-in afternoon. A reading of Merry Merry Holly Holly is the centerpiece, followed by an acorn and holly ornament craft, a snowball toss, a snowflake game and a fire to sit beside.",
+"It is on Saturday, December 19, 2026, from 1:00 to 4:00 p.m., with the story at 2:00 p.m. The Hancock Park District says all ages are welcome, it is free, and no registration is required."
+],
+"tip": "The ornament craft and games come after the 2:00 p.m. reading, so plan to arrive before 2:00 rather than late in the afternoon. It falls on the last Saturday before Christmas, which makes it a calm, no-cost break from shopping.",
+"host": [
+"Hancock Park District",
+"https://hancockparks.com/event/north-pole-hang-out/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "North Pole Hang Out in Findlay",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Discovery Center, 1400 Oakwoods Lane, Findlay, OH 45840",
+"from": "/christmas-events/findlay-oh"
+},
+{
+"slug": "paws-and-claus-photos-with-santa-at-twinkle-nights-findlay-oh",
+"raw_name": "Paws and Claus Photos with Santa at Twinkle Nights",
+"town": "Findlay",
+"tag": "Santa visit",
+"venue": "Hancock County Fairgrounds",
+"street": "1017 E Sandusky St",
+"loc": "Findlay",
+"zip": "45840",
+"d": [
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 6 to 9 pm; Sunday, December 20, 2026, 6 to 9 pm (Saturday, December 19 and Sunday, December 20, 6 to 9 PM)",
+"cost": "Free photos with Santa",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa Claus moves indoors this year at Twinkle Nights, the Family Resource Center&rsquo;s drive-thru Christmas light show at the Hancock County Fairgrounds, 1017 E Sandusky St in Findlay. Paws and Claus runs Saturday, December 19 and Sunday, December 20, from 6 to 9 PM.",
+"Kids, pets or the whole crew can stop for free photos with Santa and then take a ride through the lights. Tickets for the ride are sold online."
+],
+"tip": "Bring a wishlist item for the Humane Society to get a free coffee or cocoa from Travelin&rsquo; Tom&rsquo;s.",
+"host": [
+"Family Resource Center",
+"https://app.fairs.com/e/b701bb87fb794490"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Paws and Claus Photos with Santa at Twinkle Nights in Findlay",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1017 E Sandusky St, Findlay, OH 45840",
+"from": "/christmas-events/findlay-oh"
+},
+{
+"slug": "wee-ones-the-christmas-pickle-findlay-oh",
+"raw_name": "Wee Ones: The Christmas Pickle",
+"town": "Findlay",
+"tag": "Holiday story time",
+"venue": "Oakwoods Nature Preserve",
+"street": "Discovery Center, 1400 Oakwoods Lane",
+"loc": "Findlay",
+"zip": "45840",
+"d": [
+[
+"2026-12-14",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 10 to 11 am",
+"cost": "Free, no registration",
+"free": true,
+"ages": "Ages 3 and under with an adult; siblings welcome",
+"body": [
+"After the story is read aloud, little ones go on a pickle scavenger hunt and then make an ornament meant to be hidden on the family tree at home.",
+"It meets on Monday, December 14, 2026, from 10:00 to 11:00 a.m. in the Discovery Center at Oakwoods Nature Preserve. The program is free and you do not need to register. It is planned for children 3 and under with a grown-up, and brothers and sisters of other ages may come along."
+],
+"tip": "The hour is paced for children 3 and under, so an older sibling may finish the hunt quickly; let them help the little one search. Arrive a few minutes early so you are settled before the story starts at 10:00.",
+"host": [
+"Hancock Park District",
+"https://hancockparks.com/event/wee-ones-the-christmas-pickle/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Wee Ones: The Christmas Pickle in Findlay",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Discovery Center, 1400 Oakwoods Lane, Findlay, OH 45840",
+"from": "/christmas-events/findlay-oh"
+},
+{
+"slug": "candy-cane-hunts-kettering-oh",
+"raw_name": "Candy Cane Hunts",
+"town": "Kettering",
+"tag": "Candy cane hunt",
+"venue": "Kettering Recreation Complex",
+"street": "2900 Glengarry Dr.",
+"loc": "Kettering",
+"zip": "45420",
+"d": [
+[
+"2026-12-13",
+"17:00",
+"18:30",
+""
+]
+],
+"when": "Sunday, December 13, 2026: Twilight hunt for ages 0 to 5 at 5 pm, Flashlight hunt for ages 6 and up at 6 pm",
+"cost": "$6 resident, $8 non-resident, registration required for everyone including adults",
+"free": false,
+"ages": "Twilight 0 to 5, Flashlight 6 and up",
+"body": [
+"Little ones under 6 hunt at dusk from 5 to 5:30 pm, older kids search in the dark from 6 to 6:30 pm with flashlights, and everyone makes a themed bag and gets hot chocolate and cookies."
+],
+"tip": "Register under activity 01-20971 and pack a flashlight for each child, especially for the 6 pm session.",
+"host": [
+"City of Kettering Parks, Recreation and Cultural Arts",
+"https://City-of-Kettering.dcatalog.com/v/Winter-2026-PlayKettering-Activity-Guide/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Candy Cane Hunts in Kettering",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2900 Glengarry Dr., Kettering, OH 45420",
+"from": "/christmas-events/kettering-oh"
+},
+{
+"slug": "santa-palooza-kettering-oh",
+"raw_name": "Santa Palooza",
+"town": "Kettering",
+"tag": "Santa party",
+"venue": "Lathrem Senior Center",
+"street": "2900 Glengarry Dr.",
+"loc": "Kettering",
+"zip": "45420",
+"d": [
+[
+"2026-12-19",
+"10:30",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, from 10:30 am to 1 pm",
+"cost": "$8 resident, $10 non-resident, registration required",
+"free": false,
+"ages": "All ages",
+"body": [
+"There is no line to stand in, because each family gets a number on arrival and keeps playing until it is called for a moment with Santa."
+],
+"tip": "Register under activity 01-20973 ahead of time, and arrive early for a lower number so the kids see Santa sooner.",
+"host": [
+"City of Kettering Parks, Recreation and Cultural Arts",
+"https://City-of-Kettering.dcatalog.com/v/Winter-2026-PlayKettering-Activity-Guide/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Palooza in Kettering",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2900 Glengarry Dr., Kettering, OH 45420",
+"from": "/christmas-events/kettering-oh"
+},
+{
+"slug": "photos-with-santa-at-brick-house-studio-lancaster-oh",
+"raw_name": "Photos with Santa at Brick House Studio",
+"town": "Lancaster",
+"tag": "Santa visit",
+"venue": "Brick House Studio & Events",
+"street": "632 N Broad St",
+"loc": "Lancaster",
+"zip": "43130",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children and families",
+"body": [
+"The visit is free, and the studio encourages families to come dressed in their Christmas outfits.",
+"Santa is available on Saturday, December 12, 2026, from 12:00 to 2:00 p.m. at 632 North Broad Street. The visit is free and the listing mentions no booking. For anything further, it sends families to the studio&rsquo;s Facebook page."
+],
+"tip": "Santa is there for two hours only and no reservations are mentioned, so arrive near noon in case a line forms. Dress the kids in their Christmas outfits before you leave home so they are photo-ready when their turn comes.",
+"host": [
+"Brick House Studio &amp; Events (listed by Visit Fairfield County)",
+"https://visitfairfieldcounty.org/events/free-photos-with-santa-at-brick-house-studio/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Photos with Santa at Brick House Studio in Lancaster",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "632 N Broad St, Lancaster, OH 43130",
+"from": "/christmas-events/lancaster-oh"
+},
+{
+"slug": "christmas-at-kingwood-mansfield-oh",
+"raw_name": "Christmas at Kingwood",
+"town": "Mansfield",
+"tag": "Holiday lights",
+"venue": "Kingwood Center Gardens",
+"street": "50 N. Trimble Rd.",
+"loc": "Mansfield",
+"zip": "44906",
+"d": [
+[
+"2026-11-28",
+"16:00",
+"",
+"2026-12-30"
+]
+],
+"when": "Most evenings from Saturday, November 28 to Wednesday, December 30, 2026, 4 pm to 9 pm (closed Nov 30, Dec 1, 4, 7, 8, 14, 15, 24 and 25)",
+"cost": "Timed entry tickets: $12 ages 19 and up, $6 ages 7 to 18, free for kids 6 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"Christmas at Kingwood opens Nov 28, 2026 and runs nightly from 4 to 9 p.m. through Dec 30 at Kingwood Center Gardens, 50 N. Trimble Rd. in Mansfield. Enter through the visitor center, the Garden Gateway, and park in the Trimble Road lot.",
+"Kingwood Hall, Mr. King&rsquo;s old mansion, is decorated across three floors under a Mr. King&rsquo;s Christmas theme. A Community Tree Walk of trees decorated by local groups fills Roost Hall and the Carriage House, the display greenhouse is dressed in lights, and the gardens are strung with them. Advance timed tickets are $12 for ages 19 and up and $6 for ages 7 to 18. Kids 6 and under are free."
+],
+"tip": "Reserve a timed entry ticket online before you go, because every guest needs one and walk-up spots are limited and pricier.",
+"host": [
+"Kingwood Center Gardens",
+"https://kingwoodcenter.org/christmas-at-kingwood/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas at Kingwood in Mansfield",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "50 N. Trimble Rd., Mansfield, OH 44906",
+"from": "/christmas-events/mansfield-oh"
+},
+{
+"slug": "santa-house-marietta-oh",
+"raw_name": "Santa House",
+"town": "Marietta",
+"tag": "Santa visit",
+"venue": "Gazebo at East Muskingum Park",
+"street": "Front St",
+"loc": "Marietta",
+"zip": "45750",
+"d": [
+[
+"2026-11-29",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Sun November 29 (6 to 8 pm) and Sat December 12 (1 to 3 pm), 2026 (Two pop-up dates: Sunday evening, November 29, and Saturday afternoon, December 12.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Santa House is a free pop-up in the gazebo at East Muskingum Park in Marietta, open Sunday, November 29, 2026, from 6 p.m. to 8 p.m. Families visit with Santa Claus and take photos of their kids, pets, friends and family at no charge, using their own camera or phone. Volunteers help with group photos on request.",
+"Area nonprofits provide hot cocoa and cookies, and the gazebo looks out on the Holiday Tree Walk. Marietta Main Street runs the program from its office at 241 Front Street, and it is one of several Hometown Holiday events the organization lists."
+],
+"tip": "Pick the December 12 afternoon date for toddlers or anyone who dislikes cold, dark evenings, and save November 29 for seeing the trees switched on. Charge your phone first, because there is no photographer and no prints.",
+"host": [
+"Marietta Main Street",
+"https://www.mariettamainstreet.org/events/2026/11/29/santa-house"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa House in Marietta",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Front St, Marietta, OH 45750",
+"from": "/christmas-events/marietta-oh"
+},
+{
+"slug": "the-polar-express-pajama-matinee-and-teddy-bear-clinic-marietta-oh",
+"raw_name": "The Polar Express Pajama Matinee and Teddy Bear Clinic",
+"town": "Marietta",
+"tag": "Holiday show",
+"venue": "Peoples Bank Theatre",
+"street": "222 Putnam St",
+"loc": "Marietta",
+"zip": "45750",
+"d": [
+[
+"2026-12-19",
+"13:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 1 to 5 pm (Doors, Santa and the Teddy Bear Clinic at 1:00 PM; the movie starts at 2:00 PM.)",
+"cost": "$15 general admission",
+"free": false,
+"ages": "All ages; the film is rated G",
+"body": [
+"Before the film, children are given a teddy bear at no charge and walk it through a pretend check-up at the Teddy Bear Clinic, a playful introduction to visiting the doctor. Santa is expected to drop in during that same hour.",
+"It is Saturday, December 19, 2026. Doors open at 1:00 PM along with the clinic and Santa&rsquo;s visit, and the movie begins at 2:00 PM and runs 1 hour 40 minutes. General admission tickets are $15 and are on sale now through the theatre."
+],
+"tip": "The bear and Santa both happen in the hour before the film, so arrive right at 1:00 PM or your child may miss them. Seating is general admission, which is one more reason to get there early if your group wants to sit together.",
+"host": [
+"Peoples Bank Theatre",
+"https://peoplesbanktheatre.com/event/the-polar-express-pajama-matinee-teddy-bear-clinic/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Polar Express Pajama Matinee and Teddy Bear Clinic in Marietta",
+"ty": "show train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "222 Putnam St, Marietta, OH 45750",
+"from": "/christmas-events/marietta-oh"
+},
+{
+"slug": "christmas-workshop-for-kids-new-philadelphia-oh",
+"raw_name": "Christmas Workshop for Kids",
+"town": "New Philadelphia",
+"tag": "Holiday crafts",
+"venue": "MWCD Headquarters",
+"street": "1800 Tech Park Dr NE",
+"loc": "New Philadelphia",
+"zip": "44663",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 4 pm",
+"cost": "Registration required",
+"free": false,
+"ages": "8 to 14",
+"body": [
+"Each child gets instruction and a helping hand with the projects, and the finished gifts go home already wrapped and ready to give.",
+"The workshop is Saturday, December 12, 2026, from 1:00 to 4:00 pm at the Muskingum Watershed Conservancy District headquarters, 1800 Tech Park Dr NE. Registration is required and is handled through TicketLeap from a link on the event page. The page itself does not show a price."
+],
+"tip": "This one is for ages 8 to 14 and lasts three hours, so it suits older children who can stick with a project for a full afternoon. The gifts come home wrapped, which makes them a real surprise, so try not to ask what is inside.",
+"host": [
+"Muskingum Watershed Conservancy District",
+"https://www.mwcd.org/event/christmas-workshop-for-kids-2-2/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Workshop for Kids in New Philadelphia",
+"ty": "crafts market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1800 Tech Park Dr NE, New Philadelphia, OH 44663",
+"from": "/christmas-events/new-philadelphia-oh"
+},
+{
+"slug": "story-time-holly-jolly-christmas-party-rock-creek-oh",
+"raw_name": "Story Time: Holly Jolly Christmas Party",
+"town": "Rock Creek",
+"tag": "Holiday story time",
+"venue": "Rock Creek Public Library",
+"street": "2988 High St",
+"loc": "Rock Creek",
+"zip": "44084",
+"d": [
+[
+"2026-12-23",
+"11:00",
+"11:45",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 11 to 11:45 am (Story Time meets on Wednesdays at 11:00 am; the Christmas party theme is listed for December 23)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Children and families",
+"body": [
+"Miss Melissa reads Christmas stories, the group watches a Christmas movie, and everyone shares snacks.",
+"The party is on Wednesday, December 23, 2026 from 11:00 to 11:45 am at the Rock Creek Public Library. Story Time is a weekly program, and the calendar shows another session on December 30. The page lists no price and no registration."
+],
+"tip": "Stories, a movie and snacks all fit into 45 minutes, so arrive a little before 11:00 am to get settled. If your child has food allergies, ask the library about the snacks or bring your own.",
+"host": [
+"Rock Creek Public Library",
+"https://rockcreekpl.libcal.com/event/17894530"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Story Time: Holly Jolly Christmas Party in Rock Creek",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2988 High St, Rock Creek, OH 44084",
+"from": "/christmas-events/rock-creek-oh"
+},
+{
+"slug": "a-christmas-carol-at-the-historic-sidney-theatre-oh",
+"raw_name": "A Christmas Carol at the Historic Sidney Theatre",
+"town": "Sidney",
+"tag": "Holiday stage show",
+"venue": "Historic Sidney Theatre, Historic Sidney Theatre",
+"street": "Sidney",
+"loc": "Sidney",
+"zip": "45365",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 18 at 7 pm, Saturday, December 19 at 2 pm and 7 pm, and Sunday, December 20, 2026 at 2 pm",
+"cost": "Advance $20 adults, $18 students and seniors",
+"free": false,
+"ages": "Families",
+"body": [
+"The Saturday and Sunday 2 pm matinees are the easiest fit for younger kids who are new to Scrooge&rsquo;s story."
+],
+"tip": "Buy online ahead of time to save $2 a ticket over the door price.",
+"host": [
+"Historic Sidney Theatre",
+"https://sidneyalive.org/eventscalendar/hst-presents-a-christmas-carol/2026-12-18/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Christmas Carol at the Historic Sidney Theatre",
+"ty": "show history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Sidney, OH 45365",
+"from": "/christmas-events/sidney-oh"
+},
+{
+"slug": "free-holiday-film-the-grinch-sidney-oh",
+"raw_name": "Free Holiday Film: The Grinch",
+"town": "Sidney",
+"tag": "Free holiday movie",
+"venue": "Historic Sidney Theatre, Historic Sidney Theatre",
+"street": "Sidney",
+"loc": "Sidney",
+"zip": "45365",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, from 2 pm",
+"cost": "Free, reservations required, concessions for sale",
+"free": true,
+"ages": "All ages",
+"body": [
+"Seuss&rsquo; The Grinch, the 2018 animated version.",
+"Admission costs nothing, but every seat needs a reservation, and the concession stand is open for snacks."
+],
+"tip": "Reserve seats as soon as you can, since free holiday matinees fill quickly.",
+"host": [
+"Historic Sidney Theatre",
+"https://sidneyalive.org/eventscalendar/free-holiday-film-series-the-grinch/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Free Holiday Film: The Grinch in Sidney",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Sidney, OH 45365",
+"from": "/christmas-events/sidney-oh"
+},
+{
+"slug": "christmas-with-the-claus-toledo-oh",
+"raw_name": "Christmas with the Claus",
+"town": "Toledo",
+"tag": "Breakfast with Santa",
+"venue": "Toledo Zoo & Aquarium",
+"street": "2 Hippo Way",
+"loc": "Toledo",
+"zip": "43609",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"11:00",
+""
+],
+[
+"2026-12-13",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Sat December 12 and Sun December 13, 2026, 9 to 11 am (daily)",
+"cost": "Members $50 adult, $35 child (2-11)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families get a meet-and-greet photo with Santa, and every child leaves with a gift. The buffet includes an omelet station, French toast with toppings, pastries and hot chocolate.",
+"Seatings are on Saturday, December 12 and Sunday, December 13, 2026, from 9:00 to 11:00 am. Member prices are $50 for ages 12 and up and $35 for ages 2 to 11, while non-members pay $55 and $40. Reservations are required and non-refundable, and the event goes ahead rain or shine."
+],
+"tip": "The zoo is closed to the public during the breakfast and guests cannot walk the grounds afterward, so do not promise kids a zoo day; it reopens at 3:00 pm for Lights Before Christmas. The zoo expects this to fill quickly, so reserve early.",
+"host": [
+"Toledo Zoo &amp; Aquarium",
+"https://www.toledozoo.org/events/christmas-with-the-claus"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas with the Claus in Toledo",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2 Hippo Way, Toledo, OH 43609",
+"from": "/christmas-events/toledo-oh"
+},
+{
+"slug": "gingerbread-houses-workshop-toledo-oh",
+"raw_name": "Gingerbread Houses Workshop",
+"town": "Toledo",
+"tag": "Holiday crafts",
+"venue": "Imagination Station",
+"street": "1 Discovery Way",
+"loc": "Toledo",
+"zip": "43604",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+]
+],
+"when": "Sat December 5, Sat December 12, Sat December 19 and Sat December 26, 2026, 2 pm",
+"cost": "Ticketed workshop",
+"free": false,
+"ages": "All ages",
+"body": [
+"The museum describes it as a holiday favorite with a twist, where kids use their engineering skills to build their very own candy covered festive home.",
+"The workshop is listed under the museum&rsquo;s Think Tank programs, and each date has its own ticket link on the events page, so plan to book ahead. The December 26 session falls during winter break, which makes it a handy outing after Christmas. Families can pair the workshop with time in the science center&rsquo;s exhibits on the same visit, from the riverfront museum&rsquo;s interactive exhibit floors."
+],
+"tip": "Book the specific date through the events page ticket link, since each session is ticketed separately.",
+"host": [
+"Imagination Station",
+"https://www.imaginationstationtoledo.org/visit/events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gingerbread Houses Workshop in Toledo",
+"ty": "crafts market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Discovery Way, Toledo, OH 43604",
+"from": "/christmas-events/toledo-oh"
+},
+{
+"slug": "gingerbread-storytime-toledo-oh",
+"raw_name": "Gingerbread Storytime",
+"town": "Toledo",
+"tag": "Holiday story time",
+"venue": "Washington Branch Library",
+"street": "5560 Harvest Ln",
+"loc": "Toledo",
+"zip": "43623",
+"d": [
+[
+"2026-12-11",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 11 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "Ages 2 to 5 with their grown ups",
+"body": [
+"Children ages 2 to 5 and their grown ups are invited to talk, sing, read, write and play together as the librarian shares stories, music and movement.",
+"The hour ends with a special themed craft, so little ones go home with a gingerbread creation of their own. There is no cost and no registration is required. Storytimes like this one build early literacy skills through play, and the seasonal theme makes it a cozy December morning outing for preschoolers who are not yet in school all day. Come ready to move and sing, since music and movement are part of the hour along with the stories and the craft."
+],
+"tip": "Plan to stay with your child; the program is designed for kids and grown ups to take part together.",
+"host": [
+"Toledo Lucas County Public Library",
+"https://events.toledolibrary.org/event/17437259"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Gingerbread Storytime in Toledo",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5560 Harvest Ln, Toledo, OH 43623",
+"from": "/christmas-events/toledo-oh"
+},
+{
+"slug": "handmade-holiday-cards-maumee-oh",
+"raw_name": "Handmade Holiday Cards",
+"town": "Maumee",
+"tag": "Holiday crafts",
+"venue": "Maumee Branch Library",
+"street": "501 River Rd",
+"loc": "Maumee",
+"zip": "43537",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 to 11 am",
+"cost": "Free",
+"free": true,
+"ages": "Kids (6 to 10)",
+"body": [
+"Children use a variety of art supplies to create a card for a special someone, whether a grandparent, teacher or friend.",
+"The program is listed for ages 6 to 10, is free and needs no registration. A Saturday morning time slot makes it easy to fit in before other weekend plans, and handmade cards are a simple way for kids to take part in holiday giving. The Maumee Branch also hosts a Handmade Holiday craft on Tuesday, December 15, and a free holiday concert by the Maumee Community Band on December 8. The library sits on River Road near the river in Maumee."
+],
+"tip": "Bring a list of who your child wants to make cards for so they can make more than one.",
+"host": [
+"Toledo Lucas County Public Library",
+"https://events.toledolibrary.org/event/17414523"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Handmade Holiday Cards in Maumee",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "501 River Rd, Maumee, OH 43537",
+"from": "/christmas-events/toledo-oh"
+},
+{
+"slug": "lights-before-christmas-toledo-oh",
+"raw_name": "Lights Before Christmas",
+"town": "Toledo",
+"tag": "Tree lighting",
+"venue": "Toledo Zoo and Aquarium",
+"street": "2 Hippo Way",
+"loc": "Toledo",
+"zip": "43609",
+"d": [
+[
+"2026-11-20",
+"15:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Friday, November 20, 2026 to Thursday, December 31, 2026 (nightly; lights 3 to 8 pm Mon to Thu, 3 to 9 pm Fri to Sun), 3 pm",
+"cost": "$32 adults, $29 children 2 to 11 and seniors",
+"free": false,
+"ages": "All ages; children under 2 free",
+"body": [
+"Opening night, Friday, November 20, includes a drone show around 6 pm followed by the Big Tree lighting, with roaming holiday characters, caroling and ice carving. During Lights, the zoo opens at 3 pm and lights run until 8 pm Monday to Thursday and 9 pm Friday to Sunday.",
+"Santa visits at Santa&rsquo;s Lodge from 4 to 8 pm daily, November 20 to December 23, and reindeer are in the Broadway Pavilion. Winter Village offers fire pits and s&rsquo;mores, plus an ice slide and carousel at $3.50 per ride. Admission is $32 for adults and $29 for children 2 to 11 and seniors, and children under 2 are free. Reservations are required, including for members."
+],
+"tip": "Book a timed reservation before you go; the zoo page also mentions a New Year celebration at the stroke of noon.",
+"host": [
+"Toledo Zoo and Aquarium",
+"https://www.toledozoo.org/events/lights-before-christmas"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Lights Before Christmas in Toledo",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2 Hippo Way, Toledo, OH 43609",
+"from": "/christmas-events/toledo-oh"
+},
+{
+"slug": "movie-and-a-snack-the-polar-express-toledo-oh",
+"raw_name": "Movie and a Snack: The Polar Express",
+"town": "Toledo",
+"tag": "Holiday event",
+"venue": "Main Library",
+"street": "Creativity Lab (Children's Library), 2nd Floor, 325 Michigan Street",
+"loc": "Toledo",
+"zip": "43604",
+"d": [
+[
+"2026-12-26",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 26, 2026, 2 to 4 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Kids 6-10",
+"body": [
+"Kids get a snack along with the movie, and the library pitches it as a relaxed way to spend part of winter break.",
+"The screening is on Saturday, December 26, 2026, from 2:00 to 4:00 pm at Main Library, 325 Michigan Street. The listing is aimed at kids ages 6 to 10 and does not mention a fee or registration. The branch phone is 419.259.5200."
+],
+"tip": "It falls the day after Christmas, a handy outing when kids need to get out of the house. The film runs 100 minutes, so it is a long sit for children younger than the suggested 6 to 10 range.",
+"host": [
+"Toledo Lucas County Public Library",
+"https://events.toledolibrary.org/event/17463606"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Movie and a Snack: The Polar Express in Toledo",
+"ty": "show train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Creativity Lab (Children's Library), 2nd Floor, 325 Michigan Street, Toledo, OH 43604",
+"from": "/christmas-events/toledo-oh"
+},
+{
+"slug": "the-nutcracker-toledo-oh",
+"raw_name": "The Nutcracker",
+"town": "Toledo",
+"tag": "Holiday show",
+"venue": "The Stranahan Theater & Great Hall",
+"street": "4747 Heatherdowns Blvd",
+"loc": "Toledo",
+"zip": "43614",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Fri December 11 (7 pm), Sat December 12 (2 pm) and Sat December 12 (7 pm), 2026 (Public performances shown on the organizer&rsquo;s page; end times are not listed)",
+"cost": "Tickets required",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Toledo Symphony performs Tchaikovsky&rsquo;s score, and the company bills this as the longest running Nutcracker production in North America.",
+"Public performances listed for 2026 are Friday, December 11 at 7:00 pm and Saturday, December 12 at 2:00 pm and 7:00 pm at the Stranahan Theater. Tickets are sold through Live Arts Toledo, though the page does not show prices. The box office can be reached at 419.246.8000."
+],
+"tip": "The Friday morning school performance on December 11 is already sold out with a waitlist, so book the public shows early. The Saturday 2:00 pm matinee is the only daytime option and the easiest for young children.",
+"host": [
+"Toledo Ballet (Live Arts Toledo)",
+"https://liveartstoledo.com/events/2026/12/11/toledo-ballet/the-nutcracker-yp/370/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker in Toledo",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4747 Heatherdowns Blvd, Toledo, OH 43614",
+"from": "/christmas-events/toledo-oh"
+},
+{
+"slug": "winter-celebration-toledo-oh",
+"raw_name": "Winter Celebration",
+"town": "Toledo",
+"tag": "Holiday story time",
+"venue": "West Toledo Branch Library",
+"street": "1320 W Sylvania Ave",
+"loc": "Toledo",
+"zip": "43612",
+"d": [
+[
+"2026-12-16",
+"16:00",
+"17:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 4 to 5:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Kids (6 to 10)",
+"body": [
+"The library promises holiday stories, crafts and plenty of cheer for the whole family.",
+"The program is listed for kids ages 6 to 10, though the description welcomes families, so younger siblings can tag along. It is free, and no registration is required. With stories as part of the plan, this is a good pick for families who want a reading centered holiday outing, and the late afternoon time works after school. The branch sits on West Sylvania Avenue, an easy drive from much of north Toledo. Other branches host Handmade Holiday crafts the same week if you want a second outing."
+],
+"tip": "Drop in after school; no sign up is required.",
+"host": [
+"Toledo Lucas County Public Library",
+"https://events.toledolibrary.org/event/17275345"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Celebration in Toledo",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1320 W Sylvania Ave, Toledo, OH 43612",
+"from": "/christmas-events/toledo-oh"
+},
+{
+"slug": "winter-wonderland-with-santa-clause-toledo-oh",
+"raw_name": "Winter Wonderland with Santa Clause",
+"town": "Toledo",
+"tag": "Story time with Santa",
+"venue": "Heatherdowns Branch Library",
+"street": "3265 Glanzman Rd",
+"loc": "Toledo",
+"zip": "43614",
+"d": [
+[
+"2026-12-16",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 6:30 to 7:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All Ages",
+"body": [
+"The evening includes Storytime with Santa, holiday cheer and crafts.",
+"The program is open to all ages, free and requires no registration. The evening start time makes it one of the easier library Santa events for working parents to reach, and the story time with Santa himself is a special way for young children to meet him in a calm, familiar setting. Bring a camera, and plan to stay for a craft after the story. The branch is on Glanzman Road in south Toledo, and the program lasts one hour, which suits younger children who tire quickly in the evening."
+],
+"tip": "Arrive a few minutes early to find a seat for Santa&rsquo;s story.",
+"host": [
+"Toledo Lucas County Public Library",
+"https://events.toledolibrary.org/event/17454480"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Wonderland with Santa Clause in Toledo",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3265 Glanzman Rd, Toledo, OH 43614",
+"from": "/christmas-events/toledo-oh"
+},
+{
+"slug": "cookies-and-cocoa-vandalia-oh",
+"raw_name": "Cookies and Cocoa",
+"town": "Vandalia",
+"tag": "Kids baking class",
+"venue": "Vandalia Senior Center",
+"street": "21 Tionda Drive S",
+"loc": "Vandalia",
+"zip": "45377",
+"d": [
+[
+"2026-12-10",
+"18:00",
+"19:30",
+""
+]
+],
+"when": "Thursday, December 10, 2026, from 6 pm to 7:30 pm",
+"cost": "$25 per person, register by December 7",
+"free": false,
+"ages": "Ages 6 to 12",
+"body": [
+"Before heading home, each child packs a jar of hot cocoa mix to keep or give as a holiday gift."
+],
+"tip": "Sign up by Monday, December 7, since walk-ins are not accepted.",
+"host": [
+"Vandalia Parks and Recreation",
+"https://www.vandaliaohio.org/Calendar.aspx?EID=2036"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cookies and Cocoa in Vandalia",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "21 Tionda Drive S, Vandalia, OH 45377",
+"from": "/christmas-events/vandalia-oh"
+},
+{
+"slug": "memories-of-christmas-past-youngstown-oh",
+"raw_name": "Memories of Christmas Past",
+"town": "Youngstown",
+"tag": "Santa visit",
+"venue": "Arms Family Museum of Local History",
+"street": "648 Wick Ave",
+"loc": "Youngstown",
+"zip": "44502",
+"d": [
+[
+"2026-11-14",
+"12:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Saturday, November 14, 2026 to Thursday, December 31, 2026 (Tue to Sun noon to 4 pm; December Saturdays noon to 7 pm), noon to 4 pm",
+"cost": "$8 children ages 3 to 18, $10 adults, free under 3",
+"free": false,
+"ages": "All ages",
+"body": [
+"This is the 18th season, and the 2026 centerpiece is White Christmas: The Exhibition, with costumes and artifacts from the films White Christmas and Holiday Inn.",
+"Younger visitors can explore Santa&rsquo;s Village and Workshop, nativities from around the world, a Jack Frost winter scene, a 19th century Christmas and the Crystal Tree. The Hands-On-History Room is also decorated for Christmas. Children ages 3 to 18 pay $8, adults $10, and children under 3 are free. Admission is $1 with a SNAP EBT card."
+],
+"tip": "Bring one canned good between Nov 14 and 22 for $1 off admission. December Saturdays have extended hours until 7 pm.",
+"host": [
+"Mahoning Valley Historical Society",
+"https://mahoninghistory.org/mcp/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Memories of Christmas Past in Youngstown",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "648 Wick Ave, Youngstown, OH 44502",
+"from": "/christmas-events/youngstown-oh"
+},
+{
+"slug": "pioneer-trails-tree-farm-youngstown-oh",
+"raw_name": "Pioneer Trails Tree Farm",
+"town": "Youngstown",
+"tag": "Holiday event",
+"venue": "Pioneer Trails Tree Farm",
+"street": "4222 Center Road, Poland, OH",
+"loc": "Youngstown",
+"zip": "44514",
+"d": [
+[
+"2026-11-20",
+"12:00",
+"",
+"2026-12-22"
+]
+],
+"when": "Friday, November 20, 2026 to Tuesday, December 22, 2026 (Open daily except Thanksgiving Day. Weekdays 12:00 to 18:00, weekends 10:00 to 17:00, and 12:00 to 20:00 on Friday, December 4 and Friday, December 11.), noon to 6 pm",
+"cost": "Cut-your-own trees $85",
+"free": false,
+"ages": "All ages",
+"body": [
+"Pre-cut, tabletop and potted trees, wreaths and pine roping are also for sale, and dogs are welcome. On Friday, December 4 and Friday, December 11 the farm stays open after dark for lighted wagon rides, flashlight tree hunts, a bonfire and hot cocoa from the concession stand.",
+"The farm is open November 20 through December 22, 2026, and closed on Thanksgiving Day. Hours are 12:00 to 18:00 on weekdays and 10:00 to 17:00 on weekends, stretching to 20:00 on December 4 and 11. Cut-your-own trees cost $85 and pre-cut trees range from $50 to $350. The farm is at 4222 Center Road in Poland, Ohio."
+],
+"tip": "Aim for the late Fridays, Dec 4 and 11. The farm lends flashlights for the tree hunt, so just bring warm layers for the wagon and bonfire.",
+"host": [
+"Pioneer Trails Tree Farm",
+"https://exploremahoning.com/event/pioneer-trails-tree-farm/2026-11-21/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Pioneer Trails Tree Farm in Youngstown",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4222 Center Road, Poland, OH, Youngstown, OH 44514",
+"from": "/christmas-events/youngstown-oh"
+},
+{
+"slug": "santa-visits-at-southern-park-mall-youngstown-oh",
+"raw_name": "Santa Visits at Southern Park Mall",
+"town": "Youngstown",
+"tag": "Santa visit",
+"venue": "Southern Park Mall",
+"street": "7401 Market St",
+"loc": "Youngstown",
+"zip": "44512",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 13, 2026 to Thursday, December 24, 2026 (Santa&rsquo;s daily hours are not on the announcement page; see the Santa schedule linked from the mall&rsquo;s event page.)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The mall&rsquo;s announcement is short on detail and points to a separate page for Santa&rsquo;s schedule.",
+"The mall lists the Santa season as November 13 through December 24, 2026. Visiting hours, photo prices and any reservation details are not on the announcement itself, so open the Santa schedule linked from the mall&rsquo;s event page before you head out."
+],
+"tip": "With close to six weeks of visits, you have room to choose a November day instead of the final week before Christmas Eve. Look up Santa&rsquo;s posted schedule first, because the announcement does not give his hours.",
+"host": [
+"Southern Park Mall",
+"https://www.southernparkmall.com/events/42955-santa-is-almost-here-mark-your-calendars"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Visits at Southern Park Mall in Youngstown",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7401 Market St, Youngstown, OH 44512",
+"from": "/christmas-events/youngstown-oh"
+}
+],
+"/ohio-events/akron/best-christmas-activities": [
+{
+"slug": "breakfast-in-the-barn-with-santa-at-mapleside-farms-brunswick-oh",
+"raw_name": "Breakfast in the Barn with Santa at Mapleside Farms",
+"town": "Brunswick",
+"tag": "Christmas event",
+"venue": "Mapleside Farms Barn",
+"street": "294 Pearl Road",
+"loc": "Brunswick",
+"zip": "44212",
+"d": [
+[
+"2026-12-05",
+"08:00",
+"14:00",
+""
+],
+[
+"2026-12-06",
+"08:00",
+"14:00",
+""
+],
+[
+"2026-12-12",
+"08:00",
+"14:00",
+""
+],
+[
+"2026-12-13",
+"08:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 8 am to 2 pm; Sunday, December 6, 2026, 8 am to 2 pm; Saturday, December 12, 2026, 8 am to 2 pm; Sunday, December 13, 2026, 8 am to 2 pm (Seatings at 8 am, 9:30 am, 11 am and 12:30 pm. The 9:30, 11 and 12:30 seatings were listed as sold out.)",
+"cost": "$29 per person plus $4 fee",
+"free": false,
+"ages": "All ages",
+"body": [
+"Mapleside Farms serves Breakfast with Santa in its Barn at 294 Pearl Road in Brunswick on Saturday, Dec 5, 2026, with seatings at 8:00, 9:30 and 11:00 a.m. and 12:30 p.m. Regular admission is $29 per ticket plus a $4 service and gratuity fee. A private table of 8 is $290 plus a $20 fee.",
+"The buffet has bacon, sausage, scrambled eggs, home fries, biscuits and gravy, waffles and pastries, with coffee, milk and orange juice. The listed extras are a hayride, a sweet treat for every child, a chocolate fountain, the North Pole Postal Station for letters to Santa, reindeer food bagging and a visit with Santa. A Caramel Apple Factory upgrade is $9. Children 2 and under need a ticket, available at no charge."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Mapleside Farms",
+"https://secure.interactiveticketing.com/1.46/1fd644/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Breakfast in the Barn with Santa at Mapleside Farms in Brunswick",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "294 Pearl Road, Brunswick, OH 44212",
+"from": "/christmas-events/brunswick-oh"
+},
+{
+"slug": "holiday-pops-concerts-canton-oh",
+"raw_name": "Holiday Pops Concerts",
+"town": "Canton",
+"tag": "Santa visit",
+"venue": "Canton Zimmermann Symphony Center",
+"street": "2331 17th St NW",
+"loc": "Canton",
+"zip": "44708",
+"d": [
+[
+"2026-12-12",
+"19:30",
+"21:30",
+""
+],
+[
+"2026-12-13",
+"15:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 7:30 pm to 9:30 pm; Sunday, December 13, 2026, 3 pm",
+"cost": "$45 to $80",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa joins the stage for a sing-along, which gives younger listeners a chance to take part.",
+"After the concert, families can have their photo taken with Santa in Foundation Hall. Tickets run $45, $55, $65 or $80 including fees, and discounts are available by phone for veterans, first responders, educators, groups of 10 or more and others. This is an evening concert, so it suits school-age children best."
+],
+"tip": "Discounted tickets must be redeemed by phone at 330-452-2094.",
+"host": [
+"Canton Symphony Orchestra",
+"https://www.visitcanton.com/events/holiday-pops-concerts/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Pops Concerts in Canton",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2331 17th St NW, Canton, OH 44708",
+"from": "/christmas-events/canton-oh"
+},
+{
+"slug": "santas-winter-workshop-at-sippo-lake-park-canton-oh",
+"raw_name": "Santa's Winter Workshop at Sippo Lake Park",
+"town": "Canton",
+"tag": "Santa visit",
+"venue": "Exploration Gateway at Sippo Lake Park",
+"street": "5712 12th St NW",
+"loc": "Canton",
+"zip": "44708",
+"d": [
+[
+"2026-12-22",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 10 am to noon (Tuesday, December 22, 10 AM to noon)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Three days before Christmas, Santa makes a weekday stop in Canton. Tuesday, December 22, from 10 AM to noon, he holds court at the Exploration Gateway nature center, and families can simply walk in.",
+"The morning is built around a craft, a scavenger hunt, rounds of Christmas Bingo and a holiday cartoon on screen."
+],
+"tip": "Bring your letter for Santa.",
+"host": [
+"Stark Parks",
+"https://www.starkparks.com/holidays/"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Santa&rsquo;s Winter Workshop at Sippo Lake Park in Canton",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "5712 12th St NW, Canton, OH 44708",
+"from": "/christmas-events/canton-oh"
+},
+{
+"slug": "santa-in-the-barn-at-case-barlow-farm-hudson-oh",
+"raw_name": "Santa in the Barn at Case-Barlow Farm",
+"town": "Hudson",
+"tag": "Santa visits",
+"venue": "Barlow Farm Park",
+"street": "1931 Barlow Road",
+"loc": "Hudson",
+"zip": "44236",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+]
+],
+"when": "Saturdays, December 5 and December 12, 2026, from 10 am to 4 pm",
+"cost": "Not listed on the city calendar, check with Case-Barlow Farm",
+"free": false,
+"ages": "All ages",
+"body": [
+"Case-Barlow Farm puts Santa in its Big Red Barn on Saturday, December 5, 2026, from 10 a.m. to 4 p.m., and again on December 12. Children visit Santa while parents take the photo, and cookies and hot chocolate are served afterward. Reservations are required through the farm&rsquo;s SignUpGenius page.",
+"The Hudson city calendar adds practical notes. Park in the Barlow Park lots and walk over, because the field can be muddy. The barn is not heated, so dress warmly. The farm is at 1931 Barlow Road. Neither the farm nor the city lists a price, so check the signup page before you book a slot."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Case-Barlow Farm",
+"https://www.hudson.oh.us/Calendar.aspx?EID=5404"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Santa in the Barn at Case-Barlow Farm in Hudson",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1931 Barlow Road, Hudson, OH 44236",
+"from": "/christmas-events/hudson-oh"
+},
+{
+"slug": "santa-comes-to-medina-municipal-airport-oh",
+"raw_name": "Santa Comes to Medina Municipal Airport",
+"town": "Medina",
+"tag": "Santa visit",
+"venue": "Medina Municipal Airport",
+"street": "2050 Medina Rd",
+"loc": "Medina",
+"zip": "44256",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 3 pm",
+"cost": "$10 per child",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa trades his sleigh for an airplane and lands at Medina Municipal Airport on Saturday, December 12, 2026, at 1 pm, according to the City of Medina&rsquo;s event page. Families can greet him and share their Christmas wishes.",
+"The price is $10 per child. The listing says each child receives a special visit with Santa, a gift, snacks and refreshments, a chance to bring a letter to Santa and a holiday photo opportunity. Tickets are reserved through coldstreamair.com."
+],
+"tip": "Reserve your tickets ahead through Coldstream Air, since the listing asks families to book.",
+"host": [
+"Coldstream Air and City of Medina",
+"http://www.coldstreamair.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Comes to Medina Municipal Airport",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2050 Medina Rd, Medina, OH 44256",
+"from": "/christmas-events/medina-oh"
+},
+{
+"slug": "breakfast-with-santa-at-the-center-stow-oh",
+"raw_name": "Breakfast with Santa at The Center",
+"town": "Stow",
+"tag": "Christmas event",
+"venue": "The Center",
+"street": "4157 Hudson Dr",
+"loc": "Stow",
+"zip": "44224",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 to 11 am (Saturday, December 12, 9 to 11 AM)",
+"cost": "Adults $30, children 2 to 10 $15, ages 2 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Center Events and Catering hosts Breakfast with Santa on Saturday, December 12, 2026, from 9 to 11 AM at 4157 Hudson Dr in Stow. The morning pairs a breakfast with photos with Santa and holiday fun for the whole family.",
+"Admission is $30 for adults and $15 for children ages 2 to 10, and children ages 2 and under are free. Tickets went on sale November 14 through the venue."
+],
+"tip": "Buy tickets through The Center before the day, since the breakfast is ticketed.",
+"host": [
+"The Center Events and Catering",
+"https://www.thecenterstow.com/breakfast-with-santa"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Breakfast with Santa at The Center in Stow",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4157 Hudson Dr, Stow, OH 44224",
+"from": "/christmas-events/stow-oh"
+},
+{
+"slug": "santas-mailbox-at-stow-city-hall-oh",
+"raw_name": "Santa’s Mailbox at Stow City Hall",
+"town": "Stow",
+"tag": "Letters to Santa",
+"venue": "Outside Stow City Hall",
+"street": "3760 Darrow Road",
+"loc": "Stow",
+"zip": "44224",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-14"
+]
+],
+"when": "Friday, November 27 to Monday, December 14, 2026",
+"cost": "Free, include a self-addressed stamped envelope",
+"free": true,
+"ages": "Kids",
+"body": [
+"To get a letter back from Santa, parents need to tuck in a legible self-addressed stamped envelope, and siblings&rsquo; letters should be clipped together to help the elves."
+],
+"tip": "Snap a photo of the kids at the mailbox, then drop the letters in by December 14 so Santa has time to reply.",
+"host": [
+"City of Stow",
+"https://www.stowohio.gov/Calendar.aspx?EID=3316"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa&rsquo;s Mailbox at Stow City Hall",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3760 Darrow Road, Stow, OH 44224",
+"from": "/christmas-events/stow-oh"
+},
+{
+"slug": "holiday-lantern-tours-bath-oh",
+"raw_name": "Holiday Lantern Tours",
+"town": "Bath",
+"tag": "Lantern tour",
+"venue": "Hale Farm & Village",
+"street": "2686 Oak Hill Road",
+"loc": "Bath",
+"zip": "44210",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+]
+],
+"when": "14 evenings, December 5 to 28, 2026",
+"cost": "From $17.59",
+"free": false,
+"ages": "All ages",
+"body": [
+"Hale Farm &amp; Village is the living history museum of the Western Reserve Historical Society, in Bath. For its Holiday Lantern Tours, families walk the 19th-century village by lantern light and step inside homes decorated for the holidays, where costumed residents share stories, songs and the Christmas traditions of the Western Reserve. The ticket site says 2026 is the tours&rsquo; 31st year.",
+"After the tour there are seasonal treats and holiday shopping in the Gatehouse Museum Store and MarketPlace, which sells glass ornaments and pottery made at Hale Farm, candles, wool and handmade toys. Tickets must be bought ahead online, and all sales are final."
+],
+"tip": "Wear boots and leave the stroller in the car. The route is about 0.85 miles of gravel and grass that can turn muddy, and some homes have two or three steps at the door.",
+"host": [
+"Hale Farm &amp; Village, part of the Western Reserve Historical Society",
+"https://www.wrhs.org/plan-visit/places-to-visit/hale-farm-village/holiday-lantern-tours"
+],
+"checked": "2026-12-03",
+"ld_free": false,
+"n": "Holiday Lantern Tours in Bath",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2686 Oak Hill Road, Bath, OH 44210",
+"from": "/ohio-events/akron/best-christmas-activities"
+}
+],
+"/ohio-events/cincinnati/best-christmas-activities": [
+{
+"slug": "santas-cookie-party-fairfield-oh",
+"raw_name": "Santa’s Cookie Party",
+"town": "Fairfield",
+"tag": "Cookies with Santa",
+"venue": "Fairfield Community Arts Center",
+"street": "411 Wessel Drive",
+"loc": "Fairfield",
+"zip": "45014",
+"d": [
+[
+"2026-12-12",
+"12:30",
+"13:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, from 12:30 pm to 1:30 pm",
+"cost": "$6 for Fairfield residents, $8 for non-residents, registration required",
+"free": false,
+"ages": "Kids and families",
+"body": [
+"Santa stops by so children can share their Christmas wishes, and families are encouraged to bring a phone or camera for a photo."
+],
+"tip": "Register ahead at the arts center or by phone at 513-867-5348, then head to Huffman Park afterward for the free StoryWalk with Santa the same afternoon.",
+"host": [
+"City of Fairfield Parks and Recreation",
+"https://www.fairfieldoh.gov/Calendar.aspx?EID=3160"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa&rsquo;s Cookie Party in Fairfield",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "411 Wessel Drive, Fairfield, OH 45014",
+"from": "/christmas-events/fairfield-oh"
+},
+{
+"slug": "sipping-cocoa-and-storywalk-with-santa-fairfield-oh",
+"raw_name": "Sipping Cocoa and StoryWalk with Santa",
+"town": "Fairfield",
+"tag": "Story walk with Santa",
+"venue": "Huffman Park",
+"street": "2100 John Gray Road",
+"loc": "Fairfield",
+"zip": "45014",
+"d": [
+[
+"2026-12-12",
+"14:30",
+"15:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, from 2:30 pm to 3:30 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Kids and families",
+"body": [
+"It starts at a welcome station pouring hot chocolate, so little walkers have something warm in their hands before they set off."
+],
+"tip": "Registration is free but required so there is enough cocoa, and dress for a winter walk on the park path.",
+"host": [
+"City of Fairfield Parks and Recreation",
+"https://www.fairfieldoh.gov/Calendar.aspx?EID=3161"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Sipping Cocoa and StoryWalk with Santa in Fairfield",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2100 John Gray Road, Fairfield, OH 45014",
+"from": "/christmas-events/fairfield-oh"
+},
+{
+"slug": "breakfast-with-santa-hamilton-oh",
+"raw_name": "Breakfast with Santa",
+"town": "Hamilton",
+"tag": "Breakfast with Santa",
+"venue": "Spooky Nook Champion Mill",
+"street": "601 N B St",
+"loc": "Hamilton",
+"zip": "45013",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 to 11 am",
+"cost": "$17.52 ages 1 to 12, $25.79 adults, free under 1",
+"free": false,
+"ages": "All ages",
+"body": [
+"The event includes a breakfast buffet, a coffee bar, story time, and photos with Santa and Mrs. Claus.",
+"Tickets are sold online. Children ages 1 to 12 are $17.52, adults 13 and up are $25.79, and babies under 1 are free. Questions can go to 513-273-8200."
+],
+"tip": "Buy tickets online ahead of time; the page says they are on sale now.",
+"host": [
+"Spooky Nook Sports Champion Mill",
+"https://www.spookynooksports.com/hamilton-breakfast-with-santa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa in Hamilton",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "601 N B St, Hamilton, OH 45013",
+"from": "/christmas-events/hamilton-oh"
+},
+{
+"slug": "christmas-glow-at-land-of-illusion-middletown-oh",
+"raw_name": "Christmas Glow at Land of Illusion",
+"town": "Middletown",
+"tag": "Holiday lights",
+"venue": "Land of Illusion Adventure Park",
+"street": "8762 Thomas Road",
+"loc": "Middletown",
+"zip": "45042",
+"d": [
+[
+"2026-11-18",
+"18:00",
+"22:00",
+""
+],
+[
+"2026-12-26",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Wednesday, November 18, 2026 to Thursday, December 24, 2026, 6 pm to 10 pm; Saturday, December 26, 2026 to Wednesday, December 30, 2026, 6 pm to 9 pm",
+"cost": "$15 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"A Christmas Village with a petting zoo and a fire to relax by follows the drive."
+],
+"tip": "From Dec 26 to 30 it is drive-thru only, so go by Dec 24 for the Christmas Village.",
+"host": [
+"Land of Illusion",
+"https://travelbutlercounty.com/node/5097"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Glow at Land of Illusion in Middletown",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8762 Thomas Road, Middletown, OH 45042",
+"from": "/christmas-events/hamilton-oh"
+},
+{
+"slug": "libertys-best-christmas-walk-hamilton-oh",
+"raw_name": "Liberty's Best Christmas Walk",
+"town": "Hamilton",
+"tag": "Holiday lights",
+"venue": "Liberty's Best Farm",
+"street": "2103 Tolbert Road",
+"loc": "Hamilton",
+"zip": "45011",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"",
+"2026-12-26"
+]
+],
+"when": "Nov 27 to Dec 26, 2026, 6 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Visitors end the walk with hot cocoa and can meet the farm animals in the barns."
+],
+"tip": "The path is a quarter mile and the listing marks it as wheelchair accessible.",
+"host": [
+"Liberty&rsquo;s Best",
+"https://www.travelbutlercounty.com/node/13643"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Liberty&rsquo;s Best Christmas Walk in Hamilton",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2103 Tolbert Road, Hamilton, OH 45011",
+"from": "/christmas-events/hamilton-oh"
+},
+{
+"slug": "light-up-middletown-oh",
+"raw_name": "Light Up Middletown",
+"town": "Middletown",
+"tag": "Holiday lights",
+"venue": "Smith Park",
+"street": "500 Tytus Avenue",
+"loc": "Middletown",
+"zip": "45042",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Nov 27 to Dec 31, 2026, 6 to 10 pm",
+"cost": "Admission by donation",
+"free": false,
+"ages": "All ages",
+"body": [
+"Themed areas include Santa&rsquo;s workshop and sleigh, a penguin village and a sea serpent on the lake."
+],
+"tip": "Admission is by cash donation, so bring cash for the gate.",
+"host": [
+"Light Up Middletown",
+"https://kiosk.travelbutlercounty.com/events/light-middletown"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Light Up Middletown",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "500 Tytus Avenue, Middletown, OH 45042",
+"from": "/christmas-events/hamilton-oh"
+},
+{
+"slug": "light-up-the-loop-hamilton-oh",
+"raw_name": "Light Up the Loop",
+"town": "Hamilton",
+"tag": "Holiday lights",
+"venue": "Holly Jolly Hamilton, Washington Neighborhood",
+"street": "Hamilton",
+"loc": "Hamilton",
+"zip": "45013",
+"d": [
+[
+"2026-12-13",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 6 to 8 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The route is 2.3 miles and open to walkers and anyone rolling.",
+"Along the way you pass luminaries, carolers and Santa. The listing does not give a price or meeting address."
+],
+"tip": "Bring a stroller or wagon for little legs and dress warmly.",
+"host": [
+"Holly Jolly Hamilton",
+"https://www.travelbutlercounty.com/node/11319"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Light Up the Loop in Hamilton",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Hamilton, OH 45013",
+"from": "/christmas-events/hamilton-oh"
+},
+{
+"slug": "pioneer-christmas-west-chester-oh",
+"raw_name": "Pioneer Christmas",
+"town": "West Chester",
+"tag": "Santa visit",
+"venue": "Cabin in the Clearing",
+"street": "Keehner Park, 7211 Barret Road",
+"loc": "West Chester",
+"zip": "45069",
+"d": [
+[
+"2026-12-13",
+"12:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 12 to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Guests can warm up by the fireplace, meet Santa and enjoy free molasses cookies and apple cider."
+],
+"tip": "Parking is near the Cabin in the Clearing, inside Keehner Park.",
+"host": [
+"West Chester Township",
+"https://www.travelbutlercounty.com/node/5131"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Pioneer Christmas in West Chester",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Keehner Park, 7211 Barret Road, West Chester, OH 45069",
+"from": "/christmas-events/hamilton-oh"
+},
+{
+"slug": "twas-the-night-before-christmas-with-santa-hamilton-oh",
+"raw_name": "'Twas The Night Before Christmas with Santa",
+"town": "Hamilton",
+"tag": "Story time with Santa",
+"venue": "Lane Library",
+"street": "300 N 3rd St",
+"loc": "Hamilton",
+"zip": "45011",
+"d": [
+[
+"2026-12-21",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 6 to 7 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages 11 and under",
+"body": [
+"The event is listed for ages 11 and under.",
+"Children make a holiday craft, enjoy milk and cookies, and hear Santa read the classic poem. Guests are invited to wear holiday pajamas. The venue is wheelchair accessible."
+],
+"tip": "Wear holiday pajamas, and check the Holly Jolly Hamilton page for registration details.",
+"host": [
+"Lane Public Library",
+"https://www.travelbutlercounty.com/events/twas-night-christmas-santa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "&rsquo;Twas The Night Before Christmas with Santa in Hamilton",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "300 N 3rd St, Hamilton, OH 45011",
+"from": "/christmas-events/hamilton-oh"
+},
+{
+"slug": "mrs-claus-and-gingerbread-decorating-lebanon-oh",
+"raw_name": "Mrs. Claus and Gingerbread Decorating",
+"town": "Lebanon",
+"tag": "Holiday crafts",
+"venue": "Hidden Valley Orchards",
+"street": "5474 OH-48",
+"loc": "Lebanon",
+"zip": "45036",
+"d": [
+[
+"2026-12-13",
+"11:30",
+"12:30",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 11:30 am to 12:30 pm",
+"cost": "Free, RSVP required",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families sit down together at Hidden Valley Orchards for a hands-on hour of gingerbread decorating, offered at no charge. The orchard lists it under Mrs. Claus&rsquo;s name, right after its Holiday Story Time, with a Trail of Treats also on the calendar that day.",
+"It runs Sunday, December 13, 2026, from 11:30 AM to 12:30 PM at 5474 Ohio 48. Taking part is free, but the orchard requires an RSVP through the link on its event page."
+],
+"tip": "Send your RSVP before the day, since free does not mean walk-in here. The orchard&rsquo;s calendar shows a Holiday Story Time earlier the same day, so check its time and you may be able to pair the two.",
+"host": [
+"Hidden Valley Orchards",
+"https://www.hiddenvalleyorchards.com/events/3h0hrxp6t2-z4zce"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Mrs. Claus and Gingerbread Decorating in Lebanon",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5474 OH-48, Lebanon, OH 45036",
+"from": "/christmas-events/lebanon-oh"
+},
+{
+"slug": "downtown-middletown-carriage-rides-oh",
+"raw_name": "Downtown Middletown Carriage Rides",
+"town": "Middletown",
+"tag": "Carriage rides",
+"venue": "Governor’s Square",
+"street": "Central Avenue and South Broad Street",
+"loc": "Middletown",
+"zip": "45042",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, Saturday, December 12, Friday, December 18 and Saturday, December 19, 2026, 5 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The city pitches it as a family outing as much as a date night, and the rides are part of A Very Merry Middletown, so the Light Up Middletown displays and downtown ice skating are a short walk away."
+],
+"tip": "Pets are not allowed in the carriages, and lines build after dark on Saturdays, so Friday at 5 pm is the easiest time with small kids.",
+"host": [
+"City of Middletown",
+"https://www.cityofmiddletown.org/722/Carriage-Rides"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Downtown Middletown Carriage Rides",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Central Avenue and South Broad Street, Middletown, OH 45042",
+"from": "/christmas-events/middletown-oh"
+},
+{
+"slug": "santa-and-sirens-middletown-oh",
+"raw_name": "Santa and Sirens",
+"town": "Middletown",
+"tag": "Santa fire truck tour",
+"venue": "Middletown Fire Department, Neighborhood routes across Middletown",
+"street": "Middletown",
+"loc": "Middletown",
+"zip": "45042",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, Sunday, December 13, Friday, December 18, Saturday, December 19 and Sunday, December 20, 2026. Each day covers a different neighborhood route",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Claus give the reindeer a few nights off and ride a Middletown Fire Department truck through city neighborhoods on five December days.",
+"The fire department posts each day&rsquo;s street route and a live tracker, so families can stay warm inside and step out when they hear the sirens coming."
+],
+"tip": "Check the city&rsquo;s Santa and Sirens page for your street&rsquo;s day, then watch the live tracker so kids are on the porch when the truck turns the corner.",
+"host": [
+"Middletown Fire Department",
+"https://www.cityofmiddletown.org/725/Santa-Sirens"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa and Sirens in Middletown",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Middletown, OH 45042",
+"from": "/christmas-events/middletown-oh"
+}
+],
+"/ohio-events/columbus/best-christmas-activities": [
+{
+"slug": "santa-at-the-log-house-gahanna-oh",
+"raw_name": "Santa at the Log House",
+"town": "Gahanna",
+"tag": "Visit Santa",
+"venue": "Gahanna Historical Settlement log house",
+"street": "101 S. High Street",
+"loc": "Gahanna",
+"zip": "43230",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12 and Saturday, December 19, 2026, at 6 pm",
+"cost": "See the Gahanna Historical Society for details",
+"free": false,
+"ages": "Young children",
+"body": [
+"An evening visit inside a historic cabin makes a cozier setting than a mall line, and it is hosted by the Gahanna Historical Society."
+],
+"tip": "Bundle up, since the settlement is outdoors between buildings, and bring a camera for a photo by the log house door.",
+"host": [
+"Gahanna Historical Society",
+"https://www.gahannahistory.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa at the Log House in Gahanna",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "101 S. High Street, Gahanna, OH 43230",
+"from": "/christmas-events/gahanna-oh"
+},
+{
+"slug": "biz-kids-market-hilliard-oh",
+"raw_name": "Biz Kids Market",
+"town": "Hilliard",
+"tag": "Kids holiday market",
+"venue": "The Well",
+"street": "Alton Hall, 3993 Cosgray Road",
+"loc": "Hilliard",
+"zip": "43026",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, from 1 pm to 4 pm",
+"cost": "Free to browse, items for sale",
+"free": true,
+"ages": "All ages",
+"body": [
+"It lands two weeks before Christmas, so it is a fun place to pick up a last-minute gift and show your own kids what running a little business looks like."
+],
+"tip": "Bring small bills, and let your kids ask the young sellers how they made their products.",
+"host": [
+"City of Hilliard",
+"https://hilliardohio.gov/annual-events/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Biz Kids Market in Hilliard",
+"ty": "market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Alton Hall, 3993 Cosgray Road, Hilliard, OH 43026",
+"from": "/christmas-events/hilliard-oh"
+},
+{
+"slug": "brunch-with-santa-new-albany-oh",
+"raw_name": "Brunch with Santa",
+"town": "New Albany",
+"tag": "Breakfast with Santa",
+"venue": "New Albany Links Golf Club",
+"street": "7100 New Albany Links Drive",
+"loc": "New Albany",
+"zip": "43054",
+"d": [
+[
+"2026-12-13",
+"11:00",
+"",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 11 am (11:00 am seating)",
+"cost": "$45 adults, $18 kids 4 to 10, kids 3 and under free with an adult purchase",
+"free": false,
+"ages": "All ages",
+"body": [
+"Places are booked ahead through the club&rsquo;s online shop, where you choose the number of adults, children ages 4 to 10 and children 3 and under in your party.",
+"This seating is on Sunday, December 13, 2026, at 11:00 am at 7100 New Albany Links Drive. Adults are $45 and kids ages 4 to 10 are $18, with tax and service charge included, and children 3 and under eat free with an adult purchase. The page gives no end time."
+],
+"tip": "Ask for high chairs or booster seats in the order notes at checkout, as the club requests. The order form lets you add up to six people in each age group, so a larger family can be booked in a single order.",
+"host": [
+"New Albany Links Golf Club",
+"https://www.newalbanylinks.com/product/brunch-with-santa-1100am-seating-sunday-december-13th"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Brunch with Santa in New Albany",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7100 New Albany Links Drive, New Albany, OH 43054",
+"from": "/christmas-events/new-albany-oh"
+},
+{
+"slug": "gingerbread-house-decorating-preschool-new-albany-oh",
+"raw_name": "Gingerbread House Decorating (Preschool)",
+"town": "New Albany",
+"tag": "Holiday crafts",
+"venue": "Philip Heit Center Demo Kitchen",
+"street": "150 W Main St",
+"loc": "New Albany",
+"zip": "43054",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 to 11:30 am",
+"cost": "$25 per child and adult pair, $15 per additional child",
+"free": false,
+"ages": "Ages 2 to 6, with an adult",
+"body": [
+"Every child carries the finished house home to display for the season, and the candy mess stays behind in the kitchen.",
+"The session is on Saturday, December 12, 2026, from 10:00 to 11:30 am at 150 W. Main St. It costs $25 for one child with one adult and $15 for each additional child, and it is for ages 2 to 6. All supplies come with registration through Healthy New Albany."
+],
+"tip": "This session is full, so join the wait list on Healthy New Albany&rsquo;s registration page soon. Plan to decorate beside your child.",
+"host": [
+"Healthy New Albany",
+"https://cm.newalbanychamber.com/events/details/gingerbread-house-decorating-preschool-12-12-2026-23219"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gingerbread House Decorating (Preschool) in New Albany",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "150 W Main St, New Albany, OH 43054",
+"from": "/christmas-events/new-albany-oh"
+},
+{
+"slug": "letters-to-santa-pickerington-oh",
+"raw_name": "Letters to Santa",
+"town": "Pickerington",
+"tag": "Holiday event",
+"venue": "Pickerington City Hall",
+"street": "100 Lockville Rd",
+"loc": "Pickerington",
+"zip": "43147",
+"d": [
+[
+"2026-11-25",
+"",
+"",
+"2026-12-17"
+]
+],
+"when": "Wednesday, November 25, 2026 to Thursday, December 17, 2026",
+"cost": "Free",
+"free": true,
+"ages": "Children",
+"body": [
+"Santa writes back to children whose letters carry a name and a return address.",
+"The city lists the mailbox for November 25, 2026, outside Pickerington City Hall, and letters can be dropped off at any hour. It is free. Include the child&rsquo;s name and return address in the letter, since a reply depends on both."
+],
+"tip": "Write your child&rsquo;s full name and your mailing address clearly inside the letter itself, because without them Santa cannot answer. Since the box sits outdoors and is open at any time, it makes an easy stop on the way to school or errands.",
+"host": [
+"City of Pickerington",
+"https://www.ci.pickerington.oh.us/resources/about-our-community/events-news/santa-s-mailbox/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Letters to Santa in Pickerington",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "100 Lockville Rd, Pickerington, OH 43147",
+"from": "/christmas-events/pickerington-oh"
+},
+{
+"slug": "holiday-gingerbread-house-reynoldsburg-oh",
+"raw_name": "Holiday Gingerbread House",
+"town": "Reynoldsburg",
+"tag": "Holiday crafts",
+"venue": "Reynoldsburg Senior Center",
+"street": "7232 E Main St",
+"loc": "Reynoldsburg",
+"zip": "43068",
+"d": [
+[
+"2026-12-16",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 6:30 to 7:30 pm",
+"cost": "$13 for residents, $20 for non-residents",
+"free": false,
+"ages": "Ages 5 and up; under 12 with a parent or guardian",
+"body": [
+"Parks and Recreation supplies all the materials, so families only need to bring ideas.",
+"The class meets on Wednesday, December 16, 2026, from 6:30 to 7:30 p.m. It is open to ages 5 and up at $13 for residents and $20 for non-residents, with registration through the department. Children under 12 must have a parent or guardian with them, and the page shows a small number of seats."
+],
+"tip": "There is only one hour to build, so arrive a few minutes early and agree on a design in the car. Plan to stay in the room if your child is under 12, and bring a box or tray for the trip home.",
+"host": [
+"Reynoldsburg Parks and Recreation",
+"https://reynoldsburgoh.myrec.com/info/activities/program_details.aspx?ProgramID=29924"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Gingerbread House in Reynoldsburg",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7232 E Main St, Reynoldsburg, OH 43068",
+"from": "/christmas-events/reynoldsburg-oh"
+},
+{
+"slug": "santas-mailbox-at-the-bob-crane-community-center-upper-arlington-oh",
+"raw_name": "Santa’s Mailbox at the Bob Crane Community Center",
+"town": "Upper Arlington",
+"tag": "Letters to Santa",
+"venue": "Bob Crane Community Center",
+"street": "3200 Tremont Road",
+"loc": "Upper Arlington",
+"zip": "43221",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2026-12-11"
+]
+],
+"when": "Friday, November 13 to Friday, December 11, 2026",
+"cost": "Free, include an unaffixed stamp",
+"free": true,
+"ages": "Kids",
+"body": [
+"Santa writes back, so make sure each letter has a name and home address and tuck in an unaffixed postage stamp."
+],
+"tip": "Mail letters by December 11, and add a stamp loose in the envelope so the North Pole can reply.",
+"host": [
+"City of Upper Arlington Parks and Recreation",
+"https://www.upperarlingtonoh.gov/Calendar.aspx?EID=1395"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa&rsquo;s Mailbox at the Bob Crane Community Center in Upper Arlington",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3200 Tremont Road, Upper Arlington, OH 43221",
+"from": "/christmas-events/upper-arlington-oh"
+}
+]
+}

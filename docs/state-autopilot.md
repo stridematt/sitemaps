@@ -375,3 +375,11 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | The importer dropped the Longmont parade (its event page had no about text) and two events that share a host page and first date with another card. | Read `events_left.json` for "missing town, text or host link" and "already on a guide", and restore real events in `ev_extra.py` (write the text from the host). |
 | The same event had two event pages (the town's and the chamber's). | Scan the cards for the same town, first date and name words before building (`_DUP` in `ev_co_all.py`). |
 | A card's host link was a FareHarbor booking page without the affiliate code. | `ev_co_all.py` adds the code to every FareHarbor host link; the gate's FareHarbor check catches the rest. |
+## 15. Learnings (Ohio, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Two planned regions (Dayton, Toledo) passed the 15-event floor on the import count but not by the weekend: six Dayton cards were library hours ending December 10 or 11. | Size a region by the events still to come on the first weekend after publishing, not on the import day. |
+| A host link was a Santa sign-up page, not the event's own page (Woodland Lights), so the free check found no "free". | Read what the host link actually is before marking no_free; a page about another part of the event is carried. |
+| A reused lead event's page carried only its first date (WinterFest at Kings Island), so the importer called it over. | Leave such a page off the state guide rather than guess its dates; fix the event page in its own pass. |
+| City guides filed every new suburb card under "Beyond Cleveland" on the weekend page. | Add areas for the suburbs to the city's `wk-cities` file (before the fallback, appended to `order`) and rerun its test. |
