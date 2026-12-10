@@ -438,6 +438,7 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | Five pass 1 town pages were marked live again in D1 hours after the merge SQL ran (no events on them). | Before a later pass, list the state's live town pages again and set any that came back to gone in that pass's SQL. |
 | `gate.py` compared a later pass's guide with itself when its folder was in `compare_dirs`. | `gate.py` skips the pages it is gating when it walks `compare_dirs`, so a pass can compare with the state's earlier guides in the same folder. |
 | A state guide's reused region cards had been carried (not read) in pass 1, so they failed the 7-day check a day later. | Recheck the reused cards' hosts in the state pass too and date only those. |
+
 ## 22. Learnings (Texas finish, Dec 10 2026)
 
 | What happened | Rule now |

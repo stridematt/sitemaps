@@ -212,6 +212,7 @@
   ]
  },
  "compare_dirs": [
+  "tools/regions/tx/pages",
   "tools/regions/ma/pages",
   "tools/regions/oh/pages",
   "tools/regions/al/pages"
