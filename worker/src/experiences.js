@@ -114,7 +114,7 @@ export function season(now) {
 
 // ---------- data ----------
 const SQL_OFFERS = `SELECT o.id, o.provider, o.name, o.operator, o.place, o.cc, o.region, o.lat, o.lng, o.tz, o.city_path, o.kinds, o.ages, o.duration, o.basis,
-  o.price_text, o.currency, o.blurb, o.image, o.cta, o.tier, a.base, a.mask, a.open_days, a.price_low, a.checked_at, a.fails,
+  o.price_text, o.currency, o.blurb, o.image, o.cta, o.tier, a.base, a.mask, a.open_days, a.price_low, a.price_high, a.checked_at, a.fails,
   p.status AS pstatus, p.fails AS pfails
   FROM offers o JOIN offer_avail a ON a.offer_id = o.id JOIN providers p ON p.id = o.provider
   WHERE o.status = 'live' AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'`;
@@ -287,6 +287,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .rx .rx-qa p{margin:0!important;color:#4a423c;max-width:70ch}
 .rtt-post.rtt-post .rx .rx-qa a{color:var(--red)!important;text-decoration:underline;text-underline-offset:2px}
 .rx-show{display:none}
+.rtt-post.rtt-post .rx .rx-op{margin:0!important;font:700 13px/1.3 "Nunito",sans-serif!important;color:var(--mut)}
 .rx-acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .rx-acts .rx-go{margin-top:0}
 .rtt-post.rtt-post .rx .rx-city{font:800 13.5px/1.2 "Nunito",sans-serif;color:var(--grn)!important;text-decoration:underline;text-underline-offset:3px}
@@ -313,6 +314,7 @@ function agesText(a) {
   if (!a) return "";
   return /^all\b|^any\b|^adults?\b|\bages?\b|\+|^kids|^family/i.test(a) ? a.charAt(0).toUpperCase() + a.slice(1) : `Ages ${a}`;
 }
+export const cardId = (o) => "x-" + o.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
 function bookHref(o, from) { return `${BOOK}${encodeURIComponent(o.id)}?from=${encodeURIComponent(from)}`; }
 const partnerName = (p) => p === "fareharbor" ? "FareHarbor" : p === "viator" ? "Viator" : "the operator";
 function sectionOf(key) { return EXP_SECTIONS.find((s) => s.key === key); }
@@ -322,11 +324,12 @@ function cardHtml(o, from) {
   const s = sectionOf(o.sec), href = bookHref(o, from), img = image(o.image);
   const facts = [o.price_text, o.duration, agesText(o.ages), `Next date ${shortDate(o.next)}`].filter(Boolean);
   const attrs = `href="${esc(href)}" target="_blank" rel="sponsored nofollow noopener" data-partner="${esc(o.provider)}" data-rx-book="${esc(from)}"`;
-  return `<li><article class="rx-card" id="x-${esc(o.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase())}">
+  return `<li><article class="rx-card" id="${esc(cardId(o))}">
 ${img ? `<a class="rx-img" ${attrs} tabindex="-1" aria-hidden="true"><img src="${esc(img)}" width="560" height="315" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>` : ""}
 <div class="rx-body"><p class="rx-k">${esc(s ? s.short : "Experience")} · ${esc(String(o.place || "").replace(/^Near /, "near "))}</p>
 <h3 class="rx-n">${esc(o.name)}</h3>
 <p class="rx-b">${esc(o.blurb)}</p>
+${o.operator ? `<p class="rx-op">By ${esc(o.operator)}</p>` : ""}
 <ul class="rx-facts">${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
 <div class="rx-acts"><a class="rx-go" ${attrs}>${esc(o.cta || "Get tickets")}<span class="rx-sr"> for ${esc(o.name)} on ${partnerName(o.provider)} (opens in a new tab)</span></a>${o.city_path && GUIDE_NAMES.get(o.city_path) ? `<a class="rx-city" href="${esc(o.city_path)}">More in ${esc(GUIDE_NAMES.get(o.city_path))}</a>` : ""}</div></div></article></li>`;
 }
@@ -459,20 +462,47 @@ msg.textContent=j&&j.ok?'Thank you. We will email you when the new season opens.
 }
 
 // ---------- structured data ----------
+// One node per experience printed on the page, and only those: markup has to match what a reader can see.
+export function tripLd(o, url) {
+  const sec = sectionOf(o.sec), img = image(o.image);
+  const place = String(o.place || "").replace(/^(Near|Outside) /i, "");
+  const node = {
+    "@type": "TouristTrip", "@id": url + "#" + cardId(o), name: o.name, description: o.blurb, url: url + "#" + cardId(o),
+    ...(img ? { image: img } : {}),
+    ...(sec ? { touristType: sec.label } : {}),
+    ...(o.operator ? { provider: { "@type": "Organization", name: o.operator } } : {}),
+    itinerary: { "@type": "Place", name: o.place || place,
+      address: { "@type": "PostalAddress", ...(place ? { addressLocality: place } : {}), ...(o.cc === "US" && o.region ? { addressRegion: o.region } : {}), addressCountry: o.cc },
+      ...(o.lat != null && o.lng != null ? { geo: { "@type": "GeoCoordinates", latitude: o.lat, longitude: o.lng } } : {}) },
+    offers: { "@type": o.price_high > o.price_low && o.price_low > 0 ? "AggregateOffer" : "Offer", url: SITE + bookHref(o, "exp_ld"), description: o.price_text, availability: "https://schema.org/InStock", availabilityStarts: o.next,
+      ...(o.price_high > o.price_low && o.price_low > 0 ? { lowPrice: String(o.price_low), highPrice: String(o.price_high), priceCurrency: o.currency || "USD" } : o.price_low > 0 ? { price: String(o.price_low), priceCurrency: o.currency || "USD" } : {}),
+      ...(o.basis === "group" ? { eligibleQuantity: { "@type": "QuantitativeValue", unitText: "group" } } : {}) },
+    additionalProperty: [o.duration ? { "@type": "PropertyValue", name: "Duration", value: o.duration } : null, o.ages ? { "@type": "PropertyValue", name: "Ages", value: agesText(o.ages) } : null,
+      { "@type": "PropertyValue", name: "Next date", value: o.next }].filter(Boolean),
+  };
+  return node;
+}
+export function shownLists(M) {
+  const lists = [];
+  if (M.picks.length) lists.push({ key: "picks", name: "Our picks this week", items: M.picks });
+  for (const s of M.sections) if (s.printed) lists.push({ key: s.key, name: s.label, items: s.cards });
+  return lists;
+}
 export function ldJson(M, url) {
   const qa = faq(M);
+  const lists = shownLists(M), seen = new Set(), shown = [];
+  for (const l of lists) for (const o of l.items) if (!seen.has(o.id)) { seen.add(o.id); shown.push(o); }
   const strip = (h) => String(h).replace(/<[^>]+>/g, "");
   const graph = [
     { "@type": "CollectionPage", "@id": url + "#page", url, name: M.season.on ? "Christmas Experiences Near You" : "Plan Next Christmas: Experiences Worth Booking Early",
       description: describe(M), dateModified: M.at, inLanguage: "en-US", isPartOf: { "@id": SITE + "/#website" },
       about: M.sections.filter((s) => s.n).map((s) => ({ "@type": "Thing", name: s.label })),
       author: [{ "@type": "Person", name: "Kelsey Cecil", url: SITE + "/our-story" }, { "@type": "Person", name: "Matt Cecil", url: SITE + "/our-story" }],
-      breadcrumb: { "@id": url + "#crumbs" }, mainEntity: { "@id": url + "#picks" } },
+      breadcrumb: { "@id": url + "#crumbs" }, mainEntity: lists.map((l) => ({ "@id": url + "#list-" + l.key })) },
     { "@type": "BreadcrumbList", "@id": url + "#crumbs", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Christmas experiences", item: url }] },
-    { "@type": "ItemList", "@id": url + "#picks", name: "Our picks this week", numberOfItems: M.picks.length,
-      itemListElement: M.picks.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: url + "#x-" + o.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase(),
-        item: { "@type": "TouristTrip", name: o.name, description: o.blurb, ...(o.image ? { image: image(o.image) } : {}),
-          ...(o.price_low > 0 ? { offers: { "@type": "Offer", price: String(o.price_low), priceCurrency: o.currency || "USD", availability: "https://schema.org/InStock", validFrom: o.next } } : {}) } })) },
+    ...lists.map((l) => ({ "@type": "ItemList", "@id": url + "#list-" + l.key, name: l.name, numberOfItems: l.items.length,
+      itemListElement: l.items.map((o, i) => ({ "@type": "ListItem", position: i + 1, item: { "@id": url + "#" + cardId(o) } })) })),
+    ...shown.map((o) => tripLd(o, url)),
     { "@type": "FAQPage", "@id": url + "#questions", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
   ];
   return `<script type="application/ld+json" id="rtt-rx-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
