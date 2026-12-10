@@ -150,9 +150,9 @@ export function audience(r, k) {
   const min = /all ages|any age/.test(a + " " + p) ? 0 : m ? +(m[1] || m[2]) : null;
   const adults = /21\+|18\+|adults? only|over 21|ages? 21|ages? 18/.test(a + " " + n + " " + p);
   const kids = /kid|child|youth|under free|and under|infant|lap bab/.test(p) || (min != null && min <= 12);
-  const out = new Set();
-  if (!adults && (min === 0 || (min != null && min <= 3) || /and under free|2 and under|lap bab|infant/.test(p) || k.has("santa"))) out.add("little");
-  if (!adults && (kids || k.has("santa") || k.has("animals") || k.has("craft"))) out.add("family");
+  const out = new Set(), teen = min != null && min > 12;
+  if (!adults && !teen && (min === 0 || (min != null && min <= 3) || /and under free|2 and under|lap bab|infant/.test(p) || k.has("santa"))) out.add("little");
+  if (!adults && !teen && (kids || k.has("santa") || k.has("animals") || k.has("craft"))) out.add("family");
   if (adults || (min != null && min >= 12) || /dinner|wine|cocktail|brew|bites & drinks|date night|sunset|romantic/.test(n) || (r.basis === "group" && k.has("water"))) out.add("date");
   return [...out].join(" ");
 }
@@ -221,6 +221,9 @@ export function expModel(D) {
     if (picks.length >= PICKS) break;
     const s = o.sec || "-", op = o.operator || o.id;
     if ((perSec.get(s) || 0) >= 2 || ops.has(op)) continue;
+    // Dec 10 2026 (Matt: "is there anything in our picks that isn't kid friendly?"): picks are for families first, so
+    // nothing the listing marks teens or adults only (it can still show in its own section and under Date night)
+    if (/\bdate\b/.test(o.aud) && !/\b(family|little)\b/.test(o.aud)) continue;
     picks.push(o); perSec.set(s, (perSec.get(s) || 0) + 1); ops.add(op);
   }
   const used = new Set(picks.map((o) => o.id));
@@ -299,8 +302,9 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .rx .rx-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)!important;text-decoration:none!important;font:800 13.5px/1 "Nunito",sans-serif;cursor:pointer}
 .rx-chip:hover{border-color:var(--red)}
 .rx-chip small{font-weight:600;color:var(--mut);font-size:12.5px}
-.rtt-post.rtt-post .rx .rx-by{margin:14px 0 0!important;font-size:13.5px!important;color:var(--mut)}
-.rtt-post.rtt-post .rx .rx-by a{text-decoration:underline;text-underline-offset:2px}
+.rtt-post.rtt-post .rx .rx-by{margin:12px 0 0!important;font:400 12.5px/1.5 "Nunito",sans-serif!important;color:#6b625b;letter-spacing:.01em}
+.rtt-post.rtt-post .rx .rx-by a{color:inherit!important;text-decoration:underline dotted;text-decoration-color:rgba(107,98,91,.5);text-underline-offset:3px}
+.rx-by span{margin:0 4px;opacity:.6}
 .rx-s{margin:40px 0 0;scroll-margin-top:calc(var(--header-height,120px) + 12px)}
 .rtt-post.rtt-post .rx .rx-h2{margin:0 0 6px!important;font-weight:600!important;font-size:clamp(24px,3.8vw,32px)!important;line-height:1.15!important}
 .rtt-post.rtt-post .rx .rx-sub{margin:0 0 16px!important;color:var(--mut);max-width:68ch}
@@ -420,6 +424,8 @@ function agesText(a) {
   if (!a) return "";
   return /^all\b|^any\b|^adults?\b|\bages?\b|\+|^kids|^family/i.test(a) ? a.charAt(0).toUpperCase() + a.slice(1) : `Ages ${a}`;
 }
+// "Dec 10" for the soft byline (the full date stays in the datetime attribute and the structured data)
+const shortUpd = (at) => new Date(at.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 export const cardId = (o) => "x-" + o.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
 function bookHref(o, from) { return `${BOOK}${encodeURIComponent(o.id)}?from=${encodeURIComponent(from)}`; }
 const partnerName = (p) => p === "fareharbor" ? "FareHarbor" : p === "viator" ? "Viator" : "the operator";
@@ -500,7 +506,7 @@ export function bodyHtml(M, opts = {}) {
 <a class="rx-q" href="/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="exp_hero">${SEARCH_SVG}<span class="rx-qt">Search a city or ZIP<small>, or lights, Santa, sleigh</small></span></a>
 <button class="rx-btn" type="button" data-rx-near>Near me</button></div>
 <ul class="rx-chips rx-chips--jump" aria-label="Jump to a section">${printed.map((s) => `<li><a class="rx-chip" href="#${s.key}">${esc(s.short)}</a></li>`).join("")}${M.gifts.length >= MIN_SECTION ? `<li><a class="rx-chip" href="#gift">Give an experience</a></li>` : ""}<li><a class="rx-chip" href="#places">By city</a></li></ul>
-<p class="rx-by">By <a href="/our-story">Kelsey and Matt Cecil</a>. Updated <time datetime="${esc(M.at)}">${upd}</time>. We earn a commission when you book through our links, at no extra cost to you.</p>
+<p class="rx-by">Picked by <a href="/our-story">Kelsey and Matt</a> <span aria-hidden="true">·</span> Updated <time datetime="${esc(M.at)}">${shortUpd(M.at)}</time> <span aria-hidden="true">·</span> We may earn a small commission when you book, at no cost to you</p>
 </header>
 <aside class="rx-vb rx-vb--top" aria-label="Advertisement">${vbanner(728, 90, "banner3")}</aside>
 <aside class="rx-rail rx-rail--l" aria-label="Advertisement">${vbanner(120, 600, "banner3")}</aside>

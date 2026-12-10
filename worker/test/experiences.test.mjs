@@ -108,4 +108,7 @@ try {
   const h = X.noChatWidget('<html><head></head><body>x<script src="https://widgets.leadconnectorhq.com/loader.js" data-widget-id="abc" type="text/javascript"></script></body></html>');
   assert.ok(!/leadconnector/.test(h) && /chat-widget\{display:none!important\}/.test(h), "no GHL chat widget");
 }
+{ const r2 = rows.map((r, i) => i === 3 ? { ...r, ages: "Ages 13 and up" } : r);
+  const M2 = X.expModel(X.shape(r2, [{ offer_id: "fareharbor:a:3", n: 99 }], NOW));
+  assert.ok(!M2.picks.some((o) => o.id === "fareharbor:a:3"), "a teens-and-up listing is not a pick, however many clicks it has"); }
 console.log("experiences: ok");
