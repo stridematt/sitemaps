@@ -16,14 +16,16 @@ export default {
   demand: /poinsettias after dark|santa land|holiday pops|frozen|winter carnival|breakfast with santa/i,
   // Buffalo by ZIP (the guide's Events, Dec 7: Downtown and the West Side 6, South Buffalo and Lackawanna 4, Lancaster and Cheektowaga 5 (one with no ZIP), the Southtowns 3 with no ZIP)
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
-    if (!z) return l === "buffalo" ? "Downtown and the West Side" : /lackawanna/.test(l) ? "South Buffalo and Lackawanna" : /cheektowaga|lancaster|depew/.test(l) ? "Cheektowaga and Lancaster" : /orchard park|hamburg|west seneca/.test(l) ? "The Southtowns" : /amherst|tonawanda|williamsville/.test(l) ? "Amherst and the Northtowns" : "Beyond Buffalo";
+    if (!z) return l === "buffalo" ? "Downtown and the West Side" : /lackawanna/.test(l) ? "South Buffalo and Lackawanna" : /cheektowaga|lancaster|depew/.test(l) ? "Cheektowaga and Lancaster" : /orchard park|hamburg|west seneca/.test(l) ? "The Southtowns" : /amherst|tonawanda|williamsville/.test(l) ? "Amherst and the Northtowns" : /lockport|niagara falls/.test(l) ? "Lockport and Niagara Falls" : "Beyond Buffalo";
     if (A0.includes(z)) return "Downtown and the West Side";
     if (A1.includes(z)) return "South Buffalo and Lackawanna";
     if (A2.includes(z)) return "Cheektowaga and Lancaster";
     if (A3.includes(z)) return "The Southtowns";
     if (A4.includes(z)) return "Amherst and the Northtowns";
+    // Dec 10 2026, New York pass 2: Lockport and Niagara Falls events are cards on this guide now (docs/new-york-regions.md)
+    if (["14094", "14301", "14303", "14304", "14305"].includes(z)) return "Lockport and Niagara Falls";
     return "Beyond Buffalo"; },
-  order: ["Downtown and the West Side", "South Buffalo and Lackawanna", "Cheektowaga and Lancaster", "The Southtowns", "Amherst and the Northtowns", "Beyond Buffalo"],
+  order: ["Downtown and the West Side", "South Buffalo and Lackawanna", "Cheektowaga and Lancaster", "The Southtowns", "Amherst and the Northtowns", "Lockport and Niagara Falls", "Beyond Buffalo"],
   unit: "area",
   // r 0.25 reaches Orchard Park, Hamburg and Lancaster. metro "buffalo": 6 Christmas train rides run within 100 miles this season, enough for a metro train page, but there is no TR_METROS entry yet (a trains.js PR)
   hub: "buffalo-ny", lat: 42.8864, lng: -78.8784, r: 0.25, city: "Buffalo", metro: "buffalo", state: "/christmas-events/new-york",
