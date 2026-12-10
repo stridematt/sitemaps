@@ -93,6 +93,7 @@ try {
   assert.ok(t.includes("data-rx-near") && t.includes("Show experiences near me") && !t.includes('class="rx-q"'), "hero: share location, not a search box");
   assert.ok(t.includes('aria-controls="near"') && t.includes("function jump(){box.hidden=false;box.scrollIntoView"), "location jumps to Near you");
   assert.ok(t.includes("data-rx-nmore") && t.includes("++k>12") && t.includes("'See all '+lis.length+' near you'"), "Near you: 12 cards, then See all N");
+  assert.ok(t.includes("src:'experiences',hp:f.company.value,t:Math.round(performance.now())") && t.includes('name="company"'), "notify box: tagged experiences, passes the person checks");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
   assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
