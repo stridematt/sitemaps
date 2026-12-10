@@ -141,6 +141,8 @@ own = {k: shingles(prose(h)) for k, h in pages.items()}
 other = {}
 for d in C.get('compare_dirs', []):
     for f in glob.glob(os.path.join(ROOT, d, '*-guide.html')):
+        # Dec 10 2026 (Florida finish): a state's own folder can be a compare dir for its earlier passes; skip this pass's own files
+        if os.path.abspath(f) in {os.path.abspath(os.path.join(D, g['file'])) for g in C['guides'].values()}: continue
         other[os.path.relpath(f, ROOT)] = shingles(prose(open(f, encoding='utf-8').read()))
 allsets = list(own.values()) + list(other.values())
 tpl = set.intersection(*allsets) if len(allsets) > 1 else set()

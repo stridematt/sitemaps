@@ -164,6 +164,10 @@ import tennesseeTn from "./tennessee-tn.js";
 import ohioOh from "./ohio-oh.js";
 import daytonAreaOh from "./dayton-area-oh.js";
 import toledoAreaOh from "./toledo-area-oh.js";
+import browardFl from "./broward-fl.js";
+import polkCountyFl from "./polk-county-fl.js";
+import natureCoastFl from "./nature-coast-fl.js";
+import floridaFl from "./florida-fl.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -337,3 +341,5 @@ WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
 WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
 // Dec 10 2026: Ohio pass 2 region guides, Dayton and Toledo (docs/ohio-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(daytonAreaOh, toledoAreaOh);
+// Dec 10 2026: Florida finish region guides and the Florida state guide (docs/florida-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);
