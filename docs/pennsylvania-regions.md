@@ -153,7 +153,7 @@ at "Mrs." (`_FIRST2` in `ev_pa_all.py`).
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, weekend settings, redirects, SQL, gate | done Dec 10 (gate 10 of 11; the phone check runs on the live pages) |
-| PR | see the claim file |
+| PR | #1050 |
 | SQL | waiting for Matt: `tools/regions/pa/pa-pass2.sql` (merge first, then the region and state guide rows, then the free flag; dry run ok) |
 | Publish (coordinator) | after the SQL: create the Harrisburg, Hershey and York guide (`pages/harrisburg-hershey-guide.html`) and the state guide (`pages/pennsylvania-guide.html`, urlId `best-christmas-activities`, post title "Christmas Events in Pennsylvania for Kids, Families and Couples (2026): Greensburg, Altoona, Reading and Every City and Region Guide") published, with a live Pennsylvania guide post as the template; create the two event pages (`pages/<slug>.html` with `<slug>.meta.json`); save the Pittsburgh and Lancaster blocks (`pages/pittsburgh-city-guide-gated.html`, `pages/lancaster-city-guide-gated.html`) after a backup and a check that the stored `ke-gated` region is still the one these were built from (sha256 prefix on Dec 10: Pittsburgh `77c22cbf4260bbf2`, 741,152 characters, post `6b12ac8b6e1cd85a8165cb70`; Lancaster `2bc1f17ba82b0825`, 894,889 characters, post `6b1214fe90638b5b53a7c58d`) |
 | Live and phone checks | after publishing |
