@@ -1,0 +1,1234 @@
+{
+"/wisconsin-events/best-christmas-activities": [
+{
+"slug": "santa-express-and-holiday-flyer-train-rides-at-mid-continent-north-freedom-wi",
+"raw_name": "Santa Express and Holiday Flyer Train Rides at Mid-Continent Railway Museum",
+"town": "North Freedom",
+"tag": "Christmas event",
+"venue": "Mid-Continent Railway Museum",
+"street": "E8948 Museum Rd",
+"loc": "North Freedom",
+"zip": "53951",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"15:30",
+""
+],
+[
+"2026-11-29",
+"10:00",
+"15:30",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"10:00",
+"15:30",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"15:30",
+""
+]
+],
+"when": "Saturday, November 28, 2026 to Saturday, December 12, 2026 (5 dates) (Santa Express: four 55 minute departures on Nov 28, 29, Dec 5, 6 and 12 at 10:00 am, 11:30 am, 1:00 pm and 2:30 pm. Holiday Flyer (no Santa, hot chocolate and treats): Saturday, Dec 5 at 4:00 pm, 5:30 pm and 7:00 pm.)",
+"cost": "Adults $30, children ages 3 to 15 $18, infants free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Santa Express at Mid-Continent Railway Museum leaves four times on Saturday, Nov 28, 2026: 10 a.m., 11:30 a.m., 1 p.m. and 2:30 p.m. Each ride lasts about 55 minutes on an early 1900s train. Cars are heated by steam or coal-fired stoves, as the museum describes it.",
+"A uniformed conductor welcomes passengers, Santa stops at every family&rsquo;s seat, and his elves hand small gifts to the children. Tickets are $30 for adults and $18 for children ages 3 to 15, with infants free. The museum also sells Holiday Flyer tickets at the same prices. That ride has decorations, music, hot chocolate and goodies, but Santa is not aboard."
+],
+"tip": "Book early, arrive 30 minutes before departure, and pick the 5:30 or 7:00 pm Holiday Flyer if you want to ride after dark.",
+"host": [
+"Mid-Continent Railway Museum",
+"https://museum.midcontinent.org/train-ride-information/santa-express/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Express and Holiday Flyer Train Rides at Mid-Continent Railway Museum in North Freedom",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "E8948 Museum Rd, North Freedom, WI 53951",
+"from": "/christmas-events/baraboo-wi"
+},
+{
+"slug": "saturdays-with-santa-and-free-wagon-rides-in-downtown-baraboo-wi",
+"raw_name": "Saturdays with Santa and Free Wagon Rides in Downtown Baraboo",
+"town": "Baraboo",
+"tag": "Santa visit",
+"venue": "Al. Ringling Theatre and Courthouse Square",
+"street": "136 4th Ave",
+"loc": "Baraboo",
+"zip": "53913",
+"d": [
+[
+"2026-11-28",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-05",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 11 am to 2 pm; Saturday, December 5, 2026, 11 am to 2 pm; Saturday, December 12, 2026, 11 am to 2 pm; Saturday, December 19, 2026, 11 am to 2 pm (Every Saturday from 11 am to 2 pm. Santa sits inside the Al. Ringling Theatre, and wagon rides start at the bank corner of Third and Oak.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa sits at the historic Al. Ringling Theatre, 136 4th Ave, on Saturdays from 11 a.m. to 2 p.m., and Saturday, Nov 28, 2026 is on Downtown Baraboo&rsquo;s schedule. Free horse-drawn wagon rides circle the decorated Courthouse Square during the same hours.",
+"Both are free. The date also lines up with Small Business Saturday, and the downtown association says over 40 locally owned shops, boutiques and restaurants are open, most seven days a week until Christmas. The Square holds a lot more through December, from the Light Up the Square display to a holiday scavenger hunt and the Christmas Light Parade."
+],
+"tip": "Visit Santa inside the theater first, then take a wagon ride while the line is short.",
+"host": [
+"Downtown Baraboo",
+"https://www.downtownbaraboo.com/christmas/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Saturdays with Santa and Free Wagon Rides in Downtown Baraboo",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "136 4th Ave, Baraboo, WI 53913",
+"from": "/christmas-events/baraboo-wi"
+},
+{
+"slug": "sensory-sensitive-evening-with-santa-at-baraboo-childrens-museum-wi",
+"raw_name": "Sensory Sensitive Evening with Santa at Baraboo Children's Museum",
+"town": "Baraboo",
+"tag": "Santa visit",
+"venue": "Baraboo Children's Museum",
+"street": "1212 8th St",
+"loc": "Baraboo",
+"zip": "53913",
+"d": [
+[
+"2026-12-18",
+"17:30",
+"19:30",
+""
+]
+],
+"when": "Friday, December 18, 2026, 5:30 to 7:30 pm (Friday, December 18, 2026, 5:30 to 7:30 pm. Registration is required and the museum emails each family an assigned time slot.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children with sensory sensitivities and their families",
+"body": [
+"The Sensory Sensitive Evening with Santa, on Friday, December 18, 2026, from 5:30 to 7:30 pm, is a calm, assigned-slot visit at the Baraboo Children&rsquo;s Museum for children who find crowds, loud noises or bright lights hard.",
+"Families register through a Google form that opens in early December and receive a time slot by email. Each Santa visit lasts about 5 to 15 minutes, it is a Santa visit only, and guests leave the museum afterward. The museum&rsquo;s page shows no price."
+],
+"tip": "Register only if you are sure you can come, since the museum prepares items for each child.",
+"host": [
+"Baraboo Children&rsquo;s Museum",
+"https://www.baraboochildrensmuseum.org/a-sensory-sensitive-evening-with-santa"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Sensory Sensitive Evening with Santa at Baraboo Children&rsquo;s Museum",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1212 8th St, Baraboo, WI 53913",
+"from": "/christmas-events/baraboo-wi"
+},
+{
+"slug": "stories-from-the-north-pole-at-baraboo-childrens-museum-wi",
+"raw_name": "Stories from the North Pole at Baraboo Children's Museum",
+"town": "Baraboo",
+"tag": "Santa visit",
+"venue": "Baraboo Children's Museum",
+"street": "1212 8th St",
+"loc": "Baraboo",
+"zip": "53913",
+"d": [
+[
+"2026-12-12",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6:30 to 7:30 pm (Saturday, December 12, 2026, 6:30 to 7:30 pm, and it may run a bit longer. Please register ahead.)",
+"cost": "No cost, registration requested, donations appreciated",
+"free": false,
+"ages": "Young children and families",
+"body": [
+"Stories from the North Pole is a one hour evening show at the Baraboo Children&rsquo;s Museum, 1212 8th Street, on Saturday, December 12, 2026, from 6:30 pm. A skit explains some behind-the-scenes workings of the North Pole, with Santa and his friends.",
+"After the skit come stories, crafts, snacks and games, plus a special gift for the little ones and a chance to ask Santa questions and take a photo. There is no cost, though the museum asks families to register and appreciates donations."
+],
+"tip": "Eat dinner first and register ahead so the museum can plan for your family.",
+"host": [
+"Baraboo Children&rsquo;s Museum",
+"https://www.baraboochildrensmuseum.org/stories-from-the-north-pole"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Stories from the North Pole at Baraboo Children&rsquo;s Museum",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1212 8th St, Baraboo, WI 53913",
+"from": "/christmas-events/baraboo-wi"
+},
+{
+"slug": "tree-of-light-in-downtown-wisconsin-dells-wi",
+"raw_name": "Tree of Light in Downtown Wisconsin Dells",
+"town": "Wisconsin Dells",
+"tag": "Christmas lights",
+"venue": "River Walk, 100 block of Broadway",
+"street": "100 Broadway",
+"loc": "Wisconsin Dells",
+"zip": "53965",
+"d": [
+[
+"2026-11-26",
+"16:30",
+"23:00",
+"2027-01-01"
+]
+],
+"when": "Thursday, November 26, 2026 to Friday, January 1, 2027, 4:30 to 11 pm (Lit every night from 4:30 to 11 pm. The Wisconsin Dells visitor bureau says the display runs through mid-January 2027.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Downtown Wisconsin Dells lights its Tree of Light every night from 4:30 to 11 pm, with the display starting November 20, 2026, and running through mid-January 2027. A 55-foot silver maple near the Scenic River Walk is wrapped in 65,000 lights, which the visitor bureau calls the only light display of its kind in the Midwest.",
+"Along the River Walk, 80 more trees are decorated and sponsored by area businesses and families. Visitors can take a free self-guided tour any night of the week, and parking is free throughout downtown. The nearest restroom is at 105 Broadway."
+],
+"tip": "Go after dark when the 65,000 lights are brightest, then walk the River Walk to see the 80 decorated trees.",
+"host": [
+"Wisconsin Dells Visitor and Convention Bureau",
+"https://www.wisdells.com/wisconsin-dells-events/Tree-of-Light"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Tree of Light in Downtown Wisconsin Dells",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "100 Broadway, Wisconsin Dells, WI 53965",
+"from": "/christmas-events/baraboo-wi"
+},
+{
+"slug": "christmas-village-in-irvine-park-chippewa-falls-wi",
+"raw_name": "Christmas Village in Irvine Park",
+"town": "Chippewa Falls",
+"tag": "Holiday lights",
+"venue": "Irvine Park",
+"street": "125 Bridgewater Ave",
+"loc": "Chippewa Falls",
+"zip": "54729",
+"d": [
+[
+"2026-11-26",
+"17:00",
+"",
+"2027-01-01"
+]
+],
+"when": "Thursday, November 26, 2026 to Friday, January 1, 2027, 5 pm to 10 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Christmas Village in Irvine Park in Chippewa Falls runs nightly from Thanksgiving Day, November 26, 2026, through January 1, 2027, with the lights on from 5 to 10 pm, according to Chippewa Falls Parks, Recreation and Forestry. Admission is free.",
+"Families can stroll or drive through the park to see life-size Christmas scenes from the Victorian era along with replicas of local historical landmarks, lit by more than 125,000 lights according to Go Chippewa County. The park also has winter trails for snowshoeing."
+],
+"tip": "Lights are on 5 to 10 pm. Pick a walking-only night (Nov 26, 27, 28 or Dec 12, 5 to 6:30 pm) to stroll the village without cars.",
+"host": [
+"Irvine Park, City of Chippewa Falls",
+"https://www.travelwisconsin.com/events/christmas-village-in-irvine-park"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Village in Irvine Park in Chippewa Falls",
+"ty": "lights history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "125 Bridgewater Ave, Chippewa Falls, WI 54729",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "ho-h-eau-ho-5k-and-kids-run-eau-claire-wi",
+"raw_name": "Ho H-Eau Ho 5K and Kids' Run",
+"town": "Eau Claire",
+"tag": "Santa visit",
+"venue": "Carson Park, Carson Park",
+"street": "Eau Claire",
+"loc": "Eau Claire",
+"zip": "54703",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Ho H-Eau Ho 5K takes place on Saturday, December 12, 2026, in Carson Park in Eau Claire. The 5K begins at 9 am and the kids&rsquo; run follows at 10:15 am.",
+"Participants are encouraged to dress in festive outfits, and Santa and Mrs. Claus are on hand to say hello after the run."
+],
+"tip": "The kids&rsquo; run starts at 10:15 am, after the 9 am 5K, so younger runners can arrive later.",
+"host": [
+"Carson Park",
+"https://www.visiteauclaire.com/events-and-festivals/holiday-events/christmas/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Ho H-Eau Ho 5K and Kids&rsquo; Run in Eau Claire",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Eau Claire, WI 54703",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "holiday-hoopla-at-menomonie-market-food-co-op-eau-claire-store-wi",
+"raw_name": "Holiday Hoopla at Menomonie Market Food Co-op, Eau Claire Store",
+"town": "Eau Claire",
+"tag": "Santa visit",
+"venue": "Menomonie Market Food Co-op (Eau Claire store)",
+"street": "206 N Barstow St",
+"loc": "Eau Claire",
+"zip": "54703",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 1 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Visit Eau Claire lists it among the area&rsquo;s Santa photo spots.",
+"Families can get free pictures with Santa, and kids can do a scavenger hunt and make cards at a card-making station. Local vendors hand out free samples."
+],
+"tip": "Santa photos are free, and the card-making station lets kids make a holiday card while you shop.",
+"host": [
+"Menomonie Market Food Co-op",
+"https://www.visiteauclaire.com/blog/post/where-to-find-santa-in-eau-claire-wi-top-photo-spots-events/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Hoopla at Menomonie Market Food Co-op, Eau Claire Store",
+"ty": "santa market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "206 N Barstow St, Eau Claire, WI 54703",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "meet-santa-and-mrs-claus-at-river-bend-chippewa-falls-wi",
+"raw_name": "Meet Santa and Mrs. Claus at River Bend",
+"town": "Chippewa Falls",
+"tag": "Santa visit",
+"venue": "River Bend Winery and Distillery",
+"street": "10439 33rd Avenue",
+"loc": "Chippewa Falls",
+"zip": "54729",
+"d": [
+[
+"2026-12-20",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 11 am to 3 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Claus on Sunday, December 20, 2026, from 11 am to 3 pm. Families take their own photos with the Clauses.",
+"No reservations are needed. Hot chocolate is free for kids, and the first 100 children receive a small gift."
+],
+"tip": "Bring your own camera or phone, since photos are do-it-yourself, and arrive early if you want one of the first 100 gifts.",
+"host": [
+"River Bend Winery and Distillery",
+"http://www.riverbendwinery.com/live-music-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Meet Santa and Mrs. Claus at River Bend in Chippewa Falls",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10439 33rd Avenue, Chippewa Falls, WI 54729",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "noon-years-eve-party-at-l-e-phillips-memorial-public-library-eau-claire-wi",
+"raw_name": "Noon Year's Eve Party at L.E. Phillips Memorial Public Library",
+"town": "Eau Claire",
+"tag": "Holiday crafts",
+"venue": "L.E. Phillips Memorial Public Library",
+"street": "Youth Services, 400 Eau Claire St",
+"loc": "Eau Claire",
+"zip": "54701",
+"d": [
+[
+"2026-12-31",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 10 am to noon",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "Recommended for grades K to 6",
+"body": [
+"Phillips Memorial Public Library hosts a Noon Year&rsquo;s Eve Party in its Youth Services Department on Thursday, December 31, 2026, from 10 am to noon. The library recommends it for children in grades K to 6.",
+"Kids ring in the new year with dancing, crafts and a scavenger hunt, plus free admission to the Seasonal Train Exhibit, and the morning ends with a countdown to noon."
+],
+"tip": "The party includes free admission to the Seasonal Train Exhibit, which otherwise costs $2 for ages 5 to 17.",
+"host": [
+"L.E. Phillips Memorial Public Library",
+"https://lephillips.librarycalendar.com/events/list?keywords=noon"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Noon Year&rsquo;s Eve Party at L.E. Phillips Memorial Public Library in Eau Claire",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Youth Services, 400 Eau Claire St, Eau Claire, WI 54701",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "photos-with-santa-at-oakwood-mall-eau-claire-wi",
+"raw_name": "Photos with Santa at Oakwood Mall",
+"town": "Eau Claire",
+"tag": "Santa visit",
+"venue": "Oakwood Mall",
+"street": "outside Scheels, 4800 Golf Road",
+"loc": "Eau Claire",
+"zip": "54701",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Most days run 11 am to 7 pm, Saturdays in December run 10 am to 9 pm, and Christmas Eve hours are 9 am to 6 pm.",
+"Families can book a 15-minute time slot online, and walk-ups are welcome every day until closing. Multiple families are scheduled in each 15-minute slot, and the schedule includes pet nights."
+],
+"tip": "Booking a time slot online cuts the wait, though each 15-minute slot is shared by several families.",
+"host": [
+"Oakwood Mall",
+"https://whereissanta.com/mall/1196"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Photos with Santa at Oakwood Mall in Eau Claire",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "outside Scheels, 4800 Golf Road, Eau Claire, WI 54701",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "rudolph-the-red-nosed-reindeer-the-musical-eau-claire-childrens-theatre-wi",
+"raw_name": "Rudolph the Red-Nosed Reindeer, The Musical (Eau Claire Children's Theatre)",
+"town": "Eau Claire",
+"tag": "Holiday show",
+"venue": "Pablo Center at the Confluence",
+"street": "RCU Theatre, 128 Graham Ave",
+"loc": "Eau Claire",
+"zip": "54701",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "2026: Fri Dec 18 at 7:30 pm; Sat Dec 19 at 10 am and 1:30 pm; Sun Dec 20 at 1:30 pm",
+"cost": "Tickets from $18.86",
+"free": false,
+"ages": "All ages",
+"body": [
+"Performances are Friday, December 18 at 7:30 pm, Saturday, December 19 at 10 am and 1:30 pm, and Sunday, December 20 at 1:30 pm.",
+"The stage adaptation of the holiday special includes songs like A Holly Jolly Christmas and the title song, with Hermey the Elf, Yukon Cornelius and Bumble. Tickets are sold through the Pablo Center ticket store."
+],
+"tip": "The Saturday 10 am show suits young children best, and it is the only morning performance.",
+"host": [
+"Eau Claire Children&rsquo;s Theatre",
+"https://pablo.tickets.pablocenter.org/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Rudolph the Red-Nosed Reindeer, The Musical (Eau Claire Children&rsquo;s Theatre)",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "RCU Theatre, 128 Graham Ave, Eau Claire, WI 54701",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "santas-house-in-downtown-chippewa-falls-wi",
+"raw_name": "Santa's House in Downtown Chippewa Falls",
+"town": "Chippewa Falls",
+"tag": "Santa visit",
+"venue": "Rutledge Charity Building",
+"street": "404 N Bridge St",
+"loc": "Chippewa Falls",
+"zip": "54729",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "2026: Saturdays Nov 28 to Dec 19, 10 am to 2 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s House opens at the Rutledge Charity Building, 404 N Bridge St in downtown Chippewa Falls, on Saturdays from Nov 28 through Dec 19, 2026, 10 a.m. to 2 p.m. Santa and Mrs. Claus are inside for visits.",
+"The first Saturday is also Santa&rsquo;s arrival day downtown, and the Chippewa Falls Main Street listing places the 10 a.m. arrival at the BMO Harris Bank parking lot on N Bridge St. Nov 28 is one of four Saturdays, with Dec 5, 12 and 19 to follow, so families who miss the first one have three more chances."
+],
+"tip": "Hours are 10 am to 2 pm on Saturdays only, and the last visit day is Dec 19.",
+"host": [
+"Chippewa Falls Main Street",
+"https://gochippewacounty.com/event/santas-house/2026-12-05/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa&rsquo;s House in Downtown Chippewa Falls",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "404 N Bridge St, Chippewa Falls, WI 54729",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "santas-jolly-jingle-jamboree-chippewa-falls-wi",
+"raw_name": "Santa's Jolly Jingle Jamboree",
+"town": "Chippewa Falls",
+"tag": "Santa visit",
+"venue": "Stage Door Unlocked Playhouse",
+"street": "17183 50th Ave",
+"loc": "Chippewa Falls",
+"zip": "54729",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "2026: Sat Dec 19, 10 am or 2 pm",
+"cost": "Kids $30, one adult per child free",
+"free": false,
+"ages": "Kids and their adults",
+"body": [
+"The event is a fundraiser for the theater company.",
+"Kids and their adults visit the North Pole to meet Santa and Mrs. Claus, eat cookies, drink cocoa, play reindeer games, make a holiday craft and watch a play by two silly elves. Kids&rsquo; tickets are $30 with one adult free per child, and a non-perishable food item takes $5 off."
+],
+"tip": "Bring a non-perishable food item to get $5 off each ticket.",
+"host": [
+"Stage Door Unlocked",
+"https://www.stagedoorunlocked.com/santa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa&rsquo;s Jolly Jingle Jamboree in Chippewa Falls",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "17183 50th Ave, Chippewa Falls, WI 54729",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "schoolhouse-christmas-trolley-express-eau-claire-wi",
+"raw_name": "Schoolhouse Christmas Trolley Express",
+"town": "Eau Claire",
+"tag": "Santa visit",
+"venue": "The Local Store (departure) and Sunnyview School House",
+"street": "Carson Park, 205 N Dewey St",
+"loc": "Eau Claire",
+"zip": "54703",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+""
+],
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-11-29",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "2026: Nov 27 to Dec 20, Fri Nov 27 and weekends, first tour 10 am (Nov 27 and 28) or noon, last tour 3 pm on most days",
+"cost": "$28 adult, $19 kids age 2 to 12",
+"free": false,
+"ages": "Geared for kids 2 to 9; no children under 2",
+"body": [
+"Chippewa River Trolley runs tours on Nov 27 and on weekends through Dec 20, 2026, with the schoolhouse provided through a partnership with the Chippewa Valley Museum.",
+"A host shares kid-focused holiday stories and songs on the ride, and children have cookies, music and activities before photos with Santa. Tickets are bought ahead online and ask for each child&rsquo;s first name and something only Santa would know. The tour is geared for ages 2 to 9 and infants or children in rear-facing car seats may not ride."
+],
+"tip": "Have an answer ready for the ticket question about something only Santa would know about your child.",
+"host": [
+"Chippewa River Trolley",
+"https://chippewarivertrolley.org/tours/schoolhouse-christmas-trolley-express/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Schoolhouse Christmas Trolley Express in Eau Claire",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Carson Park, 205 N Dewey St, Eau Claire, WI 54703",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "seasonal-train-exhibit-at-l-e-phillips-memorial-public-library-eau-claire-wi",
+"raw_name": "Seasonal Train Exhibit at L.E. Phillips Memorial Public Library",
+"town": "Eau Claire",
+"tag": "Christmas train",
+"venue": "L.E. Phillips Memorial Public Library",
+"street": "400 Eau Claire St",
+"loc": "Eau Claire",
+"zip": "54701",
+"d": [
+[
+"2026-12-05",
+"13:00",
+"16:30",
+""
+],
+[
+"2026-12-08",
+"16:30",
+"19:30",
+""
+],
+[
+"2026-12-10",
+"16:30",
+"19:30",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"16:30",
+""
+],
+[
+"2026-12-15",
+"16:30",
+"19:30",
+""
+],
+[
+"2026-12-17",
+"16:30",
+"19:30",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"16:30",
+""
+],
+[
+"2026-12-22",
+"16:30",
+"19:30",
+""
+],
+[
+"2026-12-26",
+"13:00",
+"16:30",
+""
+],
+[
+"2026-12-29",
+"16:30",
+"19:30",
+""
+]
+],
+"when": "2026: Dec 5 to 29: Saturdays 1 to 4:30 pm, Tuesdays and Thursdays 4:30 to 7:30 pm (closed Dec 24)",
+"cost": "$5 ages 18 and up, $2 ages 5 to 17, free ages 0 to 4",
+"free": false,
+"ages": "All ages",
+"body": [
+"Toy trains from 1906 to 1940 run on a 448-square-foot standard gauge layout in the Riverview Room, Level 3, of the L.E. Phillips Memorial Public Library. Volunteers from the Standard Gauge Module Association operate the display, which mixes original and reproduction trains and is decorated for the season. Three trains run each day or night of the exhibit.",
+"Saturday day hours are 1 p.m. to 4:30 p.m., and the exhibit runs December 5 through December 29. Tickets are $5 for ages 18 and older, $2 for ages 5 to 17, and free for ages 0 to 4. Kids can pick up a scavenger hunt sheet at the door, and Saturdays in December add a train craft station in the Innovation Lab, free with paid admission."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Friends of the Library, Eau Claire",
+"https://www.ecpubliclibrary.info/friends/trains/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Seasonal Train Exhibit at L.E. Phillips Memorial Public Library in Eau Claire",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "400 Eau Claire St, Eau Claire, WI 54701",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "wakanda-wonderland-at-the-russell-j-rassbach-heritage-museum-menomonie-wi",
+"raw_name": "Wakanda Wonderland at the Russell J. Rassbach Heritage Museum",
+"town": "Menomonie",
+"tag": "Holiday crafts",
+"venue": "Russell J. Rassbach Heritage Museum",
+"street": "1820 Wakanda St NW",
+"loc": "Menomonie",
+"zip": "54751",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "Family-friendly, crafts for all ages",
+"body": [
+"Rassbach Heritage Museum in Menomonie on Saturday, December 12, 2026, from 1 to 7 pm. The free event fills the museum with holiday trees made by local businesses and groups, and the trees stay on view through January 2, 2027.",
+"Children can do make-and-take crafts in Fulton&rsquo;s Workshop and build a hot chocolate treat. A Holiday Market of local artisans and the Sinterklaas Sweet Shop sell gifts and homemade treats, and food and drinks are for sale."
+],
+"tip": "Can&rsquo;t make Dec 12? The decorated trees stay on view through Jan 2, 2027.",
+"host": [
+"Dunn County Historical Society",
+"https://www.dunnhistory.org/wakanda-wonderland"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Wakanda Wonderland at the Russell J. Rassbach Heritage Museum in Menomonie",
+"ty": "crafts history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1820 Wakanda St NW, Menomonie, WI 54751",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "winter-wonderland-choose-and-cut-at-pleasant-valley-tree-farm-elk-mound-wi",
+"raw_name": "Winter Wonderland Choose and Cut at Pleasant Valley Tree Farm",
+"town": "Elk Mound",
+"tag": "Holiday event",
+"venue": "Pleasant Valley Tree Farm",
+"street": "N7240 810th Street",
+"loc": "Elk Mound",
+"zip": "54739",
+"d": [
+[
+"2026-11-20",
+"09:00",
+"",
+"2026-12-23"
+]
+],
+"when": "Friday, November 20, 2026 to Wednesday, December 23, 2026, 9 am to 6 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The family farm has grown Christmas trees for more than 30 years.",
+"Families ride a wagon to the choose-and-cut fields, and the farm provides saws, then shakes, bales, drills and loads trees for free. The country store has a gift shop with free hot chocolate, cider and popcorn. Pets are not allowed, though service animals are."
+],
+"tip": "Leave the dog at home: pets are not allowed on the farm, though service animals are.",
+"host": [
+"Pleasant Valley Tree Farm",
+"https://www.pleasantvalleytree.com/plan-your-visit/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winter Wonderland Choose and Cut at Pleasant Valley Tree Farm in Elk Mound",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "N7240 810th Street, Elk Mound, WI 54739",
+"from": "/christmas-events/eau-claire-wi"
+},
+{
+"slug": "find-santa-passport-hunt-in-hudson-wi",
+"raw_name": "Find Santa Passport Hunt in Hudson",
+"town": "Hudson",
+"tag": "Christmas event",
+"venue": "Hudson Area Chamber, Participating Hudson businesses",
+"street": "Hudson",
+"loc": "Hudson",
+"zip": "54016",
+"d": [
+[
+"2026-11-02",
+"10:00",
+"16:00",
+"2026-12-15"
+]
+],
+"when": "Monday, November 2, 2026 to Tuesday, December 15, 2026, 10 am to 4 pm (Hours depend on each participating business. Drop completed passports at Angel&rsquo;s Pet World by 4 pm on December 15.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Find Santa is a free passport activity at Hudson bistros and shops. Kids search for a photo of Santa hidden at participating businesses for a chance to win prizes. The Chamber lists the passport as free and says it runs from November 2 through December 15, 2026.",
+"Passports go back by 4 pm on December 15. Kraus-Anderson Realty Company at Plaza 94 Shopping Center is the listed gold sponsor. Shop hours differ, so plan your route around each business."
+],
+"tip": "Pick up your passport early and plan to turn it in by 4 pm on December 15.",
+"host": [
+"Hudson Area Chamber",
+"https://www.hudsonwi.org/have-a-hudson-holiday/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Find Santa Passport Hunt in Hudson",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Hudson, WI 54016",
+"from": "/christmas-events/hudson-wi"
+},
+{
+"slug": "visit-with-santa-at-thorcraft-custom-kitchens-hudson-wi",
+"raw_name": "Visit with Santa at Thorcraft Custom Kitchens",
+"town": "Hudson",
+"tag": "Santa visit",
+"venue": "Thorcraft Custom Kitchens, 2nd Street Crossing",
+"street": "512 2nd St",
+"loc": "Hudson",
+"zip": "54016",
+"d": [
+[
+"2026-12-13",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, noon to 3 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Kids of all ages",
+"body": [
+"Families can visit with Santa at Thorcraft Custom Kitchens on Sunday, December 13, 2026, from noon to 3 pm. The showroom is at 512 2nd Street in the 2nd Street Crossing building in Hudson. The Chamber asks kids to bring their lists and parents to bring their cameras.",
+"This is a second chance to see Santa after the Lakefront Park day. No price is printed for the visit. A Chamber social post gives a different Sunday, so this page follows the December 13 date on the Chamber&rsquo;s 2026 calendar."
+],
+"tip": "Bring your own camera, since the Chamber asks parents to take the photos.",
+"host": [
+"Hudson Area Chamber",
+"https://www.hudsonwi.org/have-a-hudson-holiday/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Visit with Santa at Thorcraft Custom Kitchens in Hudson",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "512 2nd St, Hudson, WI 54016",
+"from": "/christmas-events/hudson-wi"
+},
+{
+"slug": "santa-at-kenosha-history-center-wi",
+"raw_name": "Santa at Kenosha History Center",
+"town": "Kenosha",
+"tag": "Santa visit",
+"venue": "Kenosha History Center, Kenosha History Center",
+"street": "220 51st Pl",
+"loc": "Kenosha",
+"zip": "53140",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Sat November 28 and Sat December 12, 2026, 10 am to 2 pm",
+"cost": "Price not listed, check with the venue",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa sits for photos at the Kenosha History Center on Saturday, Nov 28, 2026, from 10 a.m. to 2 p.m. at 220 51st Pl. Visit Kenosha lists the visit as free, and families bring their own camera.",
+"The same 10 a.m. to 2 p.m. Santa hours repeat on Saturday, Dec 12, and Saturday, Dec 19. Visit Kenosha&rsquo;s Santa page also notes family and pet photo opportunities across the city."
+],
+"tip": "Call the History Center before you go to confirm hours and whether there is a fee. Add the Dec 19 date only after the venue confirms it.",
+"host": [
+"Kenosha History Center",
+"https://www.visitkenosha.com/holidays/events/visit-santa/"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Santa at Kenosha History Center",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "220 51st Pl, Kenosha, WI 53140",
+"from": "/christmas-events/kenosha-wi"
+},
+{
+"slug": "santa-at-kenosha-symphony-orchestra-wi",
+"raw_name": "Santa at Kenosha Symphony Orchestra",
+"town": "Kenosha",
+"tag": "Santa visit",
+"venue": "Kenosha Symphony Orchestra, Reuther Auditorium (Kenosha Symphony Orchestra)",
+"street": "Kenosha",
+"loc": "Kenosha",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"15:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 3 to 5 pm",
+"cost": "Price not listed, check with the venue",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s visit on Saturday, December 12, from 3:00 pm to 5:00 pm lines up with the Kenosha Symphony Orchestra&rsquo;s Holiday Celebration concert, which starts at 3:00 pm. The orchestra lists the concert at the Ralph J. Houghton Performance Center at Reuther High School, 913 57th Street, and tickets are $30 at the door.",
+"The program mixes classical pieces, music from holiday films and sing-alongs, with dancers from the Kenosha Academy of Performing Arts and the Kenosha Chamber Choir joining the orchestra."
+],
+"tip": "Confirm the entrance and any ticket requirement with the orchestra before heading over.",
+"host": [
+"Kenosha Symphony Orchestra",
+"https://www.visitkenosha.com/holidays/events/visit-santa/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa at Kenosha Symphony Orchestra",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Kenosha, WI ",
+"from": "/christmas-events/kenosha-wi"
+},
+{
+"slug": "santa-at-the-rhode-center-for-the-arts-kenosha-wi",
+"raw_name": "Santa at the Rhode Center for the Arts",
+"town": "Kenosha",
+"tag": "Santa visit",
+"venue": "Rhode Center for the Arts, Rhode Center for the Arts",
+"street": "Kenosha",
+"loc": "Kenosha",
+"zip": "",
+"d": [
+[
+"2026-11-27",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"14:00",
+""
+]
+],
+"when": "Fri November 27 (4 to 8 pm), Sat December 5 (3 to 6 pm) and Sat December 12 (noon to 2 pm), 2026",
+"cost": "Price not listed, check with the venue",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Nov 27 visit follows the City of Kenosha Christmas Tree Lighting.",
+"In 2025 the Rhode Center was also the Santa stop on tree lighting night, and the visits were free. The 2026 calendar does not list a price, so confirm with the venue."
+],
+"tip": "Tree lighting night is busy downtown, so allow extra time for parking near 56th Street.",
+"host": [
+"Rhode Center for the Arts",
+"https://www.visitkenosha.com/holidays/events/visit-santa/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa at the Rhode Center for the Arts in Kenosha",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Kenosha, WI ",
+"from": "/christmas-events/kenosha-wi"
+},
+{
+"slug": "sunday-brunch-with-santa-at-the-1844-table-and-mash-downtown-kenosha-wi",
+"raw_name": "Sunday Brunch with Santa at The 1844 Table & Mash",
+"town": "downtown Kenosha",
+"tag": "Christmas event",
+"venue": "The 1844 Table & Mash, The 1844 Table & Mash",
+"street": "downtown Kenosha",
+"loc": "downtown Kenosha",
+"zip": "",
+"d": [
+[
+"2026-12-06",
+"09:00",
+"14:00",
+""
+],
+[
+"2026-12-13",
+"09:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 6, 2026, 9 am to 2 pm; Sunday, December 13, 2026, 9 am to 2 pm (Sundays, December 6 and 13, 2026, 9 AM to 2 PM)",
+"cost": "Adults $24.95",
+"free": false,
+"ages": "Families with kids",
+"body": [
+"The 1844 Table &amp; Mash in downtown Kenosha serves a festive family brunch with a visit from Santa Claus on Sunday, December 6, and Sunday, December 13, 2026, from 9 AM to 2 PM.",
+"The buffet has scrambled eggs, bacon, sausage, breakfast pizzas, pastries, fresh fruit and an omelet station, plus Grinch pancakes and a dessert station for kids. Adults are $24.95, kids 4 to 12 are $19.95 and kids under 3 are free. Reservations are required."
+],
+"tip": "Reserve early because it fills up.",
+"host": [
+"The 1844 Table &amp; Mash",
+"https://the1844.com/special/sunday-brunch-with-santa"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Sunday Brunch with Santa at The 1844 Table &amp; Mash in downtown Kenosha",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "downtown Kenosha, WI ",
+"from": "/christmas-events/kenosha-wi"
+},
+{
+"slug": "jingle-bell-jamboree-at-the-onalaska-ymca-wi",
+"raw_name": "Jingle Bell Jamboree at the Onalaska YMCA",
+"town": "Onalaska",
+"tag": "Christmas event",
+"venue": "La Crosse Area Family YMCA, La Crosse Area Family YMCA",
+"street": "Onalaska",
+"loc": "Onalaska",
+"zip": "",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 to 8 pm (Friday, December 11, 2026, 5 to 8 PM)",
+"cost": "Check with the YMCA for admission",
+"free": false,
+"ages": "Families with kids",
+"body": [
+"The La Crosse Area Family YMCA invites families to its Jingle Bell Jamboree on Friday, December 11, 2026, from 5 to 8 PM at the Onalaska YMCA.",
+"The evening has festive crafts, games and a bounce house for the whole family."
+],
+"tip": "Check the YMCA page for admission details.",
+"host": [
+"La Crosse Area Family YMCA",
+"https://www.laxymca.org/"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Jingle Bell Jamboree at the Onalaska YMCA",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Onalaska, WI ",
+"from": "/christmas-events/la-crosse-wi"
+},
+{
+"slug": "skate-with-santa-at-the-omni-center-onalaska-wi",
+"raw_name": "Skate with Santa at the Omni Center",
+"town": "Onalaska",
+"tag": "Christmas event",
+"venue": "Omni Center",
+"street": "255 Riders Club Rd.",
+"loc": "Onalaska",
+"zip": "",
+"d": [
+[
+"2026-12-19",
+"18:30",
+"20:30",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 6:30 to 8:30 pm (Saturday, December 19, 2026, 6:30 to 8:30 PM)",
+"cost": "Free",
+"free": true,
+"ages": "Families with kids",
+"body": [
+"The Omni Center in Onalaska hosts Skate with Santa on Saturday, December 19, 2026, from 6:30 to 8:30 PM at 255 Riders Club Rd.",
+"Skating is free, and donations for the Onalaska school food pantry are requested. Families lace up for an evening on the ice with Santa."
+],
+"tip": "Bring a food pantry donation.",
+"host": [
+"Omni Center",
+"https://jakerameyrealtor.com/blog/onalaskas-holiday-calendar-from-the-thanksgiving-turkey-trot-to-skate-with-santa"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Skate with Santa at the Omni Center in Onalaska",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "255 Riders Club Rd., Onalaska, WI ",
+"from": "/christmas-events/la-crosse-wi"
+},
+{
+"slug": "history-for-the-holiday-self-guided-christmas-tours-at-the-octagon-watertown-wi",
+"raw_name": "History for the Holiday Self-Guided Christmas Tours at the Octagon House Museum",
+"town": "Watertown",
+"tag": "Christmas event",
+"venue": "Octagon House Museum and America's First Kindergarten",
+"street": "919 Charles St",
+"loc": "Watertown",
+"zip": "53094",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 3 pm; Sunday, December 13, 2026, 11 am to 3 pm (A new tour starts every 15 minutes; tickets are sold online and at the door.)",
+"cost": "$13 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"On Saturday and Sunday, December 12 and 13, 2026, the Octagon House Museum and America&rsquo;s First Kindergarten are decorated for Christmas for History for the Holiday, a self guided tour. Tours run from 11 am to 3 pm, with a new tour starting every 15 minutes.",
+"Tickets are $13 per person and are sold online and at the door, according to the museum. The Octagon House is the eight sided home that gives the museum its name, and the kindergarten on the grounds is described as America&rsquo;s first. Kids can see how a Victorian family might have celebrated."
+],
+"tip": "Buy tickets online for a set start time, since tours leave every 15 minutes.",
+"host": [
+"Watertown Historical Society",
+"https://www.octagonhousemuseum.org/events"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "History for the Holiday Self-Guided Christmas Tours at the Octagon House Museum in Watertown",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "919 Charles St, Watertown, WI 53094",
+"from": "/christmas-events/watertown-wi"
+}
+]
+}

@@ -1,0 +1,161 @@
+{
+ "st": "in",
+ "state": "Indiana",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Illinois",
+  "Michigan",
+  "Ohio",
+  "Kentucky"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "hamilton-county": {
+   "file": "pages/hamilton-county-guide.html",
+   "path": "/indiana-events/hamilton-county/best-christmas-activities",
+   "head": "christmas events fishers",
+   "wk_head": "christmas events this weekend fishers",
+   "h1": "Christmas Events in Carmel, Fishers and Hamilton County for Kids, Families and Couples (2026)"
+  },
+  "fort-wayne-area": {
+   "file": "pages/fort-wayne-guide.html",
+   "path": "/indiana-events/fort-wayne/best-christmas-activities",
+   "head": "christmas events fort wayne",
+   "wk_head": "christmas events this weekend fort wayne",
+   "h1": "Christmas Events in Fort Wayne and Northeast Indiana for Kids, Families and Couples (2026)"
+  },
+  "southern-indiana": {
+   "file": "pages/southern-indiana-guide.html",
+   "path": "/indiana-events/southern-indiana/best-christmas-activities",
+   "head": "christmas events clarksville",
+   "wk_head": "christmas events this weekend clarksville",
+   "h1": "Christmas Events in Clarksville and Southern Indiana for Kids, Families and Couples (2026)"
+  },
+  "indiana": {
+   "file": "pages/indiana-guide.html",
+   "path": "/indiana-events/best-christmas-activities",
+   "head": "christmas events indiana",
+   "wk_head": "christmas events this weekend indiana",
+   "h1": "Christmas Events in Indiana for Kids, Families and Couples (2026): Evansville, Lafayette, Kokomo and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events indianapolis": "/indiana-events/indianapolis/best-christmas-activities",
+  "christmas events south bend": "/indiana-events/south-bend/best-christmas-activities",
+  "polar express train ride indiana": "/blog/christmas-train-ride-indiana",
+  "fantasy of lights fort wayne": "/christmas-events/blue-jackets-fantasy-of-lights-fort-wayne-in",
+  "reindeer express noblesville": "/christmas-train-rides/indiana/reindeer-express-noblesville",
+  "michigan city festival of lights": "/christmas-events/festival-of-lights-celebration-and-parade-michigan-city-in",
+  "christmas events this weekend indianapolis": "/indiana-events/indianapolis/best-christmas-activities/this-weekend"
+ },
+ "new_events": [],
+ "towns": [
+  "anderson",
+  "avon",
+  "beech-grove",
+  "bloomington",
+  "brownsburg",
+  "carmel",
+  "charlestown",
+  "clarksville",
+  "corydon",
+  "crown-point",
+  "danville",
+  "elkhart",
+  "evansville",
+  "fishers",
+  "fort-wayne",
+  "franklin",
+  "gary",
+  "goshen",
+  "greenfield",
+  "greensburg",
+  "greenwood",
+  "jeffersonville",
+  "kokomo",
+  "lafayette",
+  "lawrence",
+  "lebanon",
+  "martinsville",
+  "mishawaka",
+  "muncie",
+  "nashville",
+  "new-albany",
+  "new-haven",
+  "noblesville",
+  "notre-dame",
+  "plainfield",
+  "portage",
+  "shelbyville",
+  "terre-haute",
+  "valparaiso",
+  "westfield",
+  "zionsville"
+ ],
+ "merge": {
+  "/indiana-events/indianapolis/best-christmas-activities": [
+   "beech-grove",
+   "lawrence",
+   "greenwood",
+   "avon",
+   "plainfield",
+   "brownsburg",
+   "danville",
+   "greenfield",
+   "franklin",
+   "martinsville",
+   "shelbyville",
+   "lebanon"
+  ],
+  "/indiana-events/south-bend/best-christmas-activities": [
+   "mishawaka",
+   "notre-dame",
+   "elkhart",
+   "goshen"
+  ],
+  "/indiana-events/hamilton-county/best-christmas-activities": [
+   "carmel",
+   "fishers",
+   "westfield",
+   "noblesville",
+   "zionsville"
+  ],
+  "/indiana-events/fort-wayne/best-christmas-activities": [
+   "fort-wayne",
+   "new-haven"
+  ],
+  "/indiana-events/southern-indiana/best-christmas-activities": [
+   "clarksville",
+   "new-albany",
+   "jeffersonville",
+   "charlestown",
+   "corydon"
+  ],
+  "/indiana-events/best-christmas-activities": [
+   "evansville",
+   "lafayette",
+   "kokomo",
+   "muncie",
+   "anderson",
+   "bloomington",
+   "nashville",
+   "terre-haute",
+   "greensburg",
+   "gary",
+   "crown-point",
+   "valparaiso",
+   "portage"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/oh/pages",
+  "tools/regions/il/pages",
+  "tools/regions/mi/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": [
+  "Ohio River",
+  "Vermont Bridge",
+  "New York City to find his father"
+ ]
+}

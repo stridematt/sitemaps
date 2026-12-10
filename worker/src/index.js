@@ -11290,6 +11290,24 @@ guardMerge("tx", {
 });
 Object.assign(VA_GUIDE_NAMES, {"/texas-events/mid-cities/best-christmas-activities": "Grapevine, Arlington and the Mid-Cities", "/texas-events/frisco-mckinney/best-christmas-activities": "Frisco, McKinney and Allen", "/texas-events/denton-lewisville/best-christmas-activities": "Denton, Lewisville and Addison", "/texas-events/rockwall-garland/best-christmas-activities": "Rockwall, Garland and Richardson", "/texas-events/waxahachie-cedar-hill/best-christmas-activities": "Waxahachie, Cedar Hill and Ellis County", "/texas-events/dallas/best-christmas-activities": "Dallas", "/texas-events/fort-worth/best-christmas-activities": "Fort Worth", "/texas-events/plano/best-christmas-activities": "Plano"});
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("massachusetts", "massachusetts|texas"));   // Texas guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, the Texas finish; docs/texas-regions.md): the rest of Texas. The Houston suburbs go to two
+   region guides, the Austin suburbs, New Braunfels and the Hill Country and Central Texas to one each, Bellaire (no upcoming events)
+   to the Houston city guide, and the rest of the state and /christmas-events/texas to the new state guide, each redirect waiting
+   until its guide is live (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("tx", {
+  "/texas-events/woodlands-katy/best-christmas-activities": ["the-woodlands", "spring", "conroe", "montgomery", "magnolia", "atascocita", "cypress", "katy", "fulshear"],
+  "/texas-events/galveston-pearland/best-christmas-activities": ["galveston", "league-city", "pearland", "friendswood", "dickinson", "texas-city", "la-porte", "deer-park", "baytown", "pasadena", "lake-jackson", "alvin", "sugar-land", "missouri-city", "rosenberg"],
+  "/texas-events/round-rock-georgetown/best-christmas-activities": ["round-rock", "georgetown", "cedar-park", "leander", "hutto", "pflugerville", "manor", "lakeway"],
+  "/texas-events/new-braunfels-san-marcos/best-christmas-activities": ["new-braunfels", "san-marcos", "kyle", "buda", "seguin", "schertz", "cibolo", "universal-city", "converse", "canyon-lake", "boerne", "helotes"],
+  "/texas-events/waco-killeen/best-christmas-activities": ["waco", "hewitt", "temple", "killeen", "harker-heights", "copperas-cove", "salado", "lampasas", "cameron"],
+  "/texas-events/houston/best-christmas-activities": ["bellaire"],
+  "/texas-events/best-christmas-activities": ["abilene", "amarillo", "brownsville", "bryan", "college-station", "denison", "harlingen", "huntsville", "kingsville", "laredo", "longview", "lubbock", "marshall", "mcallen", "midland", "nacogdoches", "odessa", "port-arthur", "portland", "rockport", "san-angelo", "tyler", "victoria", "wichita-falls", "beaumont", "lufkin"]
+}, "texas", "/texas-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/texas-events/best-christmas-activities": "Texas", "/texas-events/woodlands-katy/best-christmas-activities": "The Woodlands, Katy and Spring",
+  "/texas-events/galveston-pearland/best-christmas-activities": "Galveston, Pearland and Sugar Land", "/texas-events/round-rock-georgetown/best-christmas-activities": "Round Rock, Georgetown and Cedar Park",
+  "/texas-events/new-braunfels-san-marcos/best-christmas-activities": "New Braunfels, San Marcos and Boerne", "/texas-events/waco-killeen/best-christmas-activities": "Waco, Temple and Killeen",
+  "/texas-events/houston/best-christmas-activities": "Houston", "/texas-events/austin/best-christmas-activities": "Austin", "/texas-events/san-antonio/best-christmas-activities": "San Antonio",
+  "/texas-events/corpus-christi/best-christmas-activities": "Corpus Christi", "/texas-events/el-paso/best-christmas-activities": "El Paso" });
 /* Dec 9 2026 (Matt, state autopilot; docs/massachusetts-regions.md): Massachusetts' 88 town pages and the old state page go
    to the Massachusetts guides, each redirect waiting until its guide is live (guardMerge). The inner suburbs go to the Boston
    city guide; Springfield, Worcester and the Berkshires to the state guide. */
@@ -11436,6 +11454,13 @@ Object.assign(VA_GUIDE_NAMES, { "/wisconsin-events/madison/best-christmas-activi
   "/wisconsin-events/green-bay/best-christmas-activities": "Green Bay and the Fox Cities", "/wisconsin-events/janesville/best-christmas-activities": "Janesville, Beloit and Lake Geneva",
   "/wisconsin-events/milwaukee/best-christmas-activities": "Milwaukee" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:wisconsin|"));   // Wisconsin guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Wisconsin pass 2; docs/wisconsin-regions.md): the state guide takes every town page pass 1
+   left (the west, Baraboo and the Dells, Kenosha, Racine, Watertown, Beaver Dam), and /christmas-events/wisconsin goes to it,
+   each redirect waiting until the guide is live (guardMerge). */
+guardMerge("wi", {
+  "/wisconsin-events/best-christmas-activities": ["eau-claire", "baraboo", "hudson", "hammond", "la-crosse", "kenosha", "racine", "watertown", "beaver-dam"]
+}, "wisconsin", "/wisconsin-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/wisconsin-events/best-christmas-activities": "Wisconsin" });
 /* Dec 9 2026 (Matt, state autopilot; docs/missouri-regions.md): Missouri's 28 town pages and the old state page go to the
    Missouri guides, each redirect waiting until its guide is live (guardMerge). The Kansas City suburbs get a region guide (the
    Kansas City guide is past 1 MB); the St. Louis and Springfield city guides take their suburbs; Branson, Joplin, Columbia and
@@ -11585,6 +11610,41 @@ guardMerge("ny", {
 }, "new-york", "/new-york-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/new-york-events/best-christmas-activities": "New York", "/new-york-events/syracuse/best-christmas-activities": "Syracuse",
   "/new-york-events/buffalo/best-christmas-activities": "Buffalo" });
+/* Dec 10 2026 (Matt, state autopilot, Minnesota in one pass; docs/minnesota-regions.md): 53 town pages go to the Saint Paul city
+   guide (its northern and eastern suburbs), two Twin Cities region guides (west and northwest metro, south metro) and the state
+   guide (Duluth, Rochester, Saint Cloud and greater Minnesota), each redirect waiting until its guide is live (guardMerge).
+   /christmas-events/minnesota goes to the state guide. Minneapolis and Saint Paul's own town pages moved to their guides
+   earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("mn", {
+  "/minnesota-events/saint-paul/best-christmas-activities": ["roseville", "shoreview", "white-bear-lake", "woodbury", "oakdale", "stillwater", "blaine", "lino-lakes", "new-brighton"],
+  "/minnesota-events/west-metro/best-christmas-activities": ["minnetonka", "chanhassen", "chaska", "eden-prairie", "golden-valley", "saint-louis-park", "plymouth", "delano", "maple-grove", "rogers", "new-hope", "crystal", "brooklyn-park", "elk-river", "ramsey", "anoka", "andover", "coon-rapids", "champlin", "big-lake"],
+  "/minnesota-events/south-metro/best-christmas-activities": ["bloomington", "eagan", "burnsville", "apple-valley", "lakeville", "farmington", "rosemount", "inver-grove-heights", "south-saint-paul", "west-saint-paul", "hastings", "cottage-grove", "shakopee", "savage", "prior-lake", "edina"],
+  "/minnesota-events/best-christmas-activities": ["duluth", "rochester", "saint-cloud", "faribault", "northfield", "austin", "deerwood", "taylors-falls"]
+}, "minnesota", "/minnesota-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/minnesota-events/best-christmas-activities": "Minnesota",
+  "/minnesota-events/west-metro/best-christmas-activities": "Minnetonka, Chaska and the West Metro",
+  "/minnesota-events/south-metro/best-christmas-activities": "Eagan, Bloomington and the South Metro",
+  "/minnesota-events/minneapolis/best-christmas-activities": "Minneapolis", "/minnesota-events/saint-paul/best-christmas-activities": "Saint Paul" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:minnesota|"));   // Minnesota guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Indiana in one pass; docs/indiana-regions.md): 41 town pages go to the Indianapolis and
+   South Bend city guides, three region guides (Hamilton County, Fort Wayne, Southern Indiana) and the state guide, and
+   /christmas-events/indiana to the state guide, each redirect waiting until its guide is live (guardMerge). "-in" is also India
+   (mumbai-in, new-delhi-in): only the Indiana towns named here move. Kept apart from the other states' blocks so concurrent
+   state branches merge cleanly. */
+guardMerge("in", {
+  "/indiana-events/indianapolis/best-christmas-activities": ["beech-grove", "lawrence", "greenwood", "avon", "plainfield", "brownsburg", "danville", "greenfield", "franklin", "martinsville", "shelbyville", "lebanon"],
+  "/indiana-events/south-bend/best-christmas-activities": ["mishawaka", "notre-dame", "elkhart", "goshen"],
+  "/indiana-events/hamilton-county/best-christmas-activities": ["carmel", "fishers", "westfield", "noblesville", "zionsville"],
+  "/indiana-events/fort-wayne/best-christmas-activities": ["fort-wayne", "new-haven"],
+  "/indiana-events/southern-indiana/best-christmas-activities": ["clarksville", "new-albany", "jeffersonville", "charlestown", "corydon"],
+  "/indiana-events/best-christmas-activities": ["evansville", "lafayette", "kokomo", "muncie", "anderson", "bloomington", "nashville", "terre-haute", "greensburg", "gary", "crown-point", "valparaiso", "portage"]
+}, "indiana", "/indiana-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/indiana-events/best-christmas-activities": "Indiana",
+  "/indiana-events/indianapolis/best-christmas-activities": "Indianapolis", "/indiana-events/south-bend/best-christmas-activities": "South Bend",
+  "/indiana-events/hamilton-county/best-christmas-activities": "Carmel, Fishers and Hamilton County",
+  "/indiana-events/fort-wayne/best-christmas-activities": "Fort Wayne and Northeast Indiana",
+  "/indiana-events/southern-indiana/best-christmas-activities": "Clarksville and Southern Indiana" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:indiana|"));   // Indiana guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

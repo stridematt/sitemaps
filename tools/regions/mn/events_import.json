@@ -1,0 +1,2753 @@
+{
+"/minnesota-events/south-metro/best-christmas-activities": [
+{
+"slug": "santa-claus-is-coming-to-the-zoo-at-minnesota-zoo-apple-valley-mn",
+"raw_name": "Santa Claus Is Coming to the Zoo at Minnesota Zoo",
+"town": "Apple Valley",
+"tag": "Santa visit",
+"venue": "Minnesota Zoo, outside the Gift Shop",
+"street": "13000 Zoo Boulevard",
+"loc": "Apple Valley",
+"zip": "55124",
+"d": [
+[
+"2026-11-28",
+"10:30",
+"12:00",
+""
+],
+[
+"2026-12-05",
+"10:30",
+"12:00",
+""
+],
+[
+"2026-12-12",
+"10:30",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"10:30",
+"12:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 10:30 am to noon; Saturday, December 5, 2026, 10:30 am to noon; Saturday, December 12, 2026, 10:30 am to noon; Saturday, December 19, 2026, 10:30 am to noon (Santa visits outside the Gift Shop on Saturdays, November 28 and December 5, 12 and 19, from 10:30 am to noon. The Zoo is open 10 am to 4 pm.)",
+"cost": "Included with Zoo admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa Claus sits outside the Gift Shop at the Minnesota Zoo, 13000 Zoo Boulevard in Apple Valley, from 10:30 a.m. to noon on Saturday, Nov 28, 2026. The zoo lists him on select Saturdays only.",
+"The other dates are Dec 5, 12 and 19, all with the same 10:30 a.m. to noon window. That gives families four tries if the first Saturday after Thanksgiving does not fit. The zoo&rsquo;s special events page is the place to confirm details closer to the day, since the listing does not spell out admission or photo rules."
+],
+"tip": "Pick a Saturday and go straight to the Gift Shop at 10:30 am, since the visit lasts only until noon.",
+"host": [
+"Minnesota Zoo",
+"https://mnzoo.org/special-events/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Claus Is Coming to the Zoo at Minnesota Zoo in Apple Valley",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "13000 Zoo Boulevard, Apple Valley, MN 55124",
+"from": "/christmas-events/apple-valley-mn"
+},
+{
+"slug": "bloomington-winter-lights-tour-mn",
+"raw_name": "Bloomington Winter Lights Tour",
+"town": "Bloomington",
+"tag": "Lights tour map",
+"venue": "Homes across Bloomington",
+"street": "Citywide, map from Bloomington Parks and Recreation",
+"loc": "Bloomington",
+"zip": "55431",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Throughout December 2026, with the interactive map posted in early December",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The City of Bloomington&rsquo;s Fifth Annual Citywide Winter Lights Tour runs throughout December 2026, with decorated homes around Bloomington, MN to see. Bloomington Parks and Recreation says an interactive 2026 Winter Lights Tour map will be posted on the city&rsquo;s tour page in early December.",
+"Because the stops are neighbors&rsquo; houses rather than one venue, there is no single address, gate or showtime. Families pick their own evening and route once the map is up. The city describes the tour as a way to see the holiday decorating skills of neighbors across town. Questions go to Bloomington Parks and Recreation at 952-563-8877 or parksrec@bloomingtonmn.gov."
+],
+"tip": "Pull up the map on a phone before you leave, and let the kids pick the route and vote on the best house of the night.",
+"host": [
+"Bloomington Parks and Recreation",
+"https://www.bloomingtonmn.gov/pr/bloomington-winter-lights-tour"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Bloomington Winter Lights Tour",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Citywide, map from Bloomington Parks and Recreation, Bloomington, MN 55431",
+"from": "/christmas-events/bloomington-mn"
+},
+{
+"slug": "christmas-celebration-at-the-pond-house-bloomington-mn",
+"raw_name": "Christmas Celebration at the Pond House",
+"town": "Bloomington",
+"tag": "1800s Christmas",
+"venue": "Gideon and Agnes Pond House",
+"street": "401 E 104th St",
+"loc": "Bloomington",
+"zip": "55420",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 4 pm, drop in any time",
+"cost": "Free, no registration",
+"free": true,
+"ages": "All ages",
+"body": [
+"Costumed interpreters playing Agnes and Rev. Pond share readings from the era, and kids make paper star ornaments to take home and grab holiday treats to go."
+],
+"tip": "Drop in any time in the three-hour window, and ask the staff about a tour of the rest of the Pond House while you are there.",
+"host": [
+"Bloomington Parks and Recreation",
+"https://www.bloomingtonmn.gov/pr/events/christmas-celebration-pond-house-2026-12-12"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Celebration at the Pond House in Bloomington",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "401 E 104th St, Bloomington, MN 55420",
+"from": "/christmas-events/bloomington-mn"
+},
+{
+"slug": "the-santa-experience-at-mall-of-america-bloomington-mn",
+"raw_name": "The Santa Experience at Mall of America",
+"town": "Bloomington",
+"tag": "Santa visit",
+"venue": "Mall of America",
+"street": "60 E. Broadway",
+"loc": "Bloomington",
+"zip": "",
+"d": [
+[
+"2026-11-14",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Nov 14 to Dec 24, 2026",
+"cost": "$36.99 to $110.97",
+"free": false,
+"ages": "All ages",
+"body": [
+"Personalized, private visits with Santa at Mall of America.",
+"Packages include photos, videos, personalized Santa messages and Christmas merchandise."
+],
+"tip": "Packages run from $36.99 to $110.97, so pick one before you go.",
+"host": [
+"The Santa Experience",
+"https://www.bloomingtonmn.org/events/category/seasonal-holiday/"
+],
+"checked": "2026-11-15",
+"ld_free": false,
+"n": "The Santa Experience at Mall of America in Bloomington",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "60 E. Broadway, Bloomington, MN ",
+"from": "/christmas-events/bloomington-mn"
+},
+{
+"slug": "meet-santa-at-the-tru180-showroom-in-burnsville-mn",
+"raw_name": "Meet Santa at the Tru180 Showroom in Burnsville",
+"town": "Burnsville",
+"tag": "Santa photos",
+"venue": "14480 Ewing Avenue South",
+"street": "Suite 101",
+"loc": "Burnsville",
+"zip": "55306",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 1 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Meet Claus is a free three-hour Santa visit at the Tru180 showroom on Ewing Avenue South in Burnsville. The Imagery of Burnsville takes professional photos. Families, grandparents and friends are all welcome.",
+"Kids meet Santa and pose for professional holiday photos taken by The Imagery of Burnsville. They build and decorate their own Christmas ornament at the holiday craft station. Each child goes home with a special holiday goodie bag."
+],
+"tip": "Register ahead; it is required.",
+"host": [
+"Tru180",
+"https://www.eventbrite.com/e/meet-claus-at-the-tru180-showroom-tickets-2003917707808"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Meet Santa at the Tru180 Showroom in Burnsville",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Suite 101, Burnsville, MN 55306",
+"from": "/christmas-events/burnsville-mn"
+},
+{
+"slug": "twin-cities-ballet-a-minnesota-nutcracker-at-the-ames-center-burnsville-mn",
+"raw_name": "Twin Cities Ballet: A Minnesota Nutcracker at the Ames Center",
+"town": "Burnsville",
+"tag": "Holiday show",
+"venue": "Ames Center, Masquerade Dance Theater",
+"street": "12600 Nicollet Ave",
+"loc": "Burnsville",
+"zip": "55337",
+"d": [
+[
+"2026-12-11",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"13:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"17:00",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7 to 9 pm; Saturday, December 12, 2026, 11 am to 1 pm, 3 to 5 pm; Sunday, December 13, 2026, 2 to 4 pm (Friday, December 11, at 7 pm, Saturday, December 12, at 11 am and 3 pm, and Sunday, December 13, at 2 pm. End times are estimates.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Whole family",
+"body": [
+"Twin Cities Ballet brings A Minnesota Nutcracker to the Ames Center in Burnsville for four shows from December 11 to 13, 2026. The Ames Center&rsquo;s listing describes the production as a take on the holiday classic with Minnesota inspired characters and settings, and calls it delightful entertainment for the whole family.",
+"The shows are Friday at 7 pm, Saturday at 11 am and 3 pm, and Sunday at 2 pm, listed at the Masquerade Dance Theater at the Ames Center. The Ames Center page does not print ticket prices, so use the box office link there to see seat prices and pick the daytime show if little ones need an earlier start."
+],
+"tip": "The two Saturday shows and the Sunday matinee are easier for younger children than the Friday evening performance.",
+"host": [
+"Ames Center",
+"https://www.ames-center.com/events/2026/twin-cities-ballet-a-minnesota-nutcracker"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Twin Cities Ballet: A Minnesota Nutcracker at the Ames Center in Burnsville",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "12600 Nicollet Ave, Burnsville, MN 55337",
+"from": "/christmas-events/burnsville-mn"
+},
+{
+"slug": "cpkc-holiday-train-at-cottage-grove-mn",
+"raw_name": "CPKC Holiday Train at Cottage Grove",
+"town": "Cottage Grove",
+"tag": "Christmas event",
+"venue": "West Point Douglas Road railway crossing, south of the Seiben Bridge",
+"street": "7064 West Point Douglas Rd",
+"loc": "Cottage Grove",
+"zip": "55016",
+"d": [
+[
+"2026-12-13",
+"17:15",
+"17:45",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 5:15 to 5:45 pm (The stop is listed with a 5:15 pm arrival. The end time is an estimate.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The CPKC Holiday Train stops in Cottage Grove on Sunday, December 13, 2026, with a 5:15 pm arrival. Explore Minnesota lists the stop at 7064 West Point Douglas Road, south of the Seiben Bridge. The stops feature a decorated train and free musical performances, and food or cash donations benefit the local community.",
+"Explore Minnesota says visitors can enjoy free concerts by Allen Stone, Shawnee Kish or Jamie Fine depending on the day and time. The Cottage Grove stop comes right after Hastings the night before and just before Saint Paul Union Depot at 7 pm on December 13. Details come from the Explore Minnesota tourism schedule."
+],
+"tip": "Bring a food or cash donation and warm clothes, and arrive a little before 5:15 pm.",
+"host": [
+"CPKC Holiday Train",
+"https://www.exploreminnesota.com/holiday-train-minnesota"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "CPKC Holiday Train at Cottage Grove",
+"ty": "train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "7064 West Point Douglas Rd, Cottage Grove, MN 55016",
+"from": "/christmas-events/cottage-grove-mn"
+},
+{
+"slug": "magic-of-lights-at-viking-lakes-eagan-mn",
+"raw_name": "Magic of Lights at Viking Lakes",
+"town": "Eagan",
+"tag": "Christmas lights",
+"venue": "Viking Lakes",
+"street": "668 O'Neill Dr",
+"loc": "Eagan",
+"zip": "55121",
+"d": [
+[
+"2026-11-26",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-11-27",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-11-28",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-11-29",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-11-30",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-01",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-02",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-03",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-05",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-06",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-07",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-08",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-09",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-10",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-13",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-14",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-15",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-16",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-20",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-21",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-24",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-25",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-26",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-27",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-28",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-29",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-30",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-31",
+"17:30",
+"21:00",
+""
+],
+[
+"2027-01-01",
+"17:30",
+"22:00",
+""
+],
+[
+"2027-01-02",
+"17:30",
+"22:00",
+""
+]
+],
+"when": "Thursday, November 26, 2026 to Saturday, January 2, 2027 (38 dates) (Open nightly from 5:30 pm, closing at 9 pm Sunday to Thursday and 10 pm Friday and Saturday, from November 26 through January 2. Hours come from the Explore Minnesota listing.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wonder of Lights turns Viking Lakes in Eagan into a drive-through holiday lights show, with more than a mile of light displays that bring holiday scenes and characters to life. It runs nightly from 5:30 pm, November 26 through January 2, according to the Explore Minnesota listing.",
+"Families stay in the car and drive past the displays, including a Holiday Barbie display, a supersized Bigfoot monster truck and life-sized dinosaurs in Prehistoric Christmas. The listing says one carload gets one price for the whole family, but it does not print the price, so check the host before you go."
+],
+"tip": "Weekday tickets bought online only work Monday to Thursday, so pick the right ticket type before you go.",
+"host": [
+"Wonder of Lights at Viking Lakes",
+"https://www.exploreminnesota.com/event/magic-lights/32358"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Wonder of Lights at Viking Lakes in Eagan",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "668 O'Neill Dr, Eagan, MN 55121",
+"from": "/christmas-events/eagan-mn"
+},
+{
+"slug": "noon-years-eve-dance-party-at-the-eagan-community-center-mn",
+"raw_name": "Noon-Years Eve Dance Party at the Eagan Community Center",
+"town": "Eagan",
+"tag": "Christmas event",
+"venue": "Eagan Community Center",
+"street": "1501 Central Pkwy",
+"loc": "Eagan",
+"zip": "55121",
+"d": [
+[
+"2026-12-31",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 10 am to noon (Thursday, December 31, from 10 am to noon.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Kids",
+"body": [
+"Eagan Parks and Recreation hosts a Noon-Years Eve Dance Party at the Eagan Community Center on Thursday, December 31, 2026, from 10 am to noon. The city&rsquo;s events page says kids can dance, play, snack and celebrate with all the fun of New Year&rsquo;s Eve without staying up until midnight.",
+"The party is part of the City of Eagan&rsquo;s winter community events list, which also includes the December 1 tree lighting and the December 6 Old Fashioned Holiday at Holz Farm. The events page does not print an admission price for the dance party, so check the city&rsquo;s recreation page before you go."
+],
+"tip": "Check the City of Eagan recreation page for any registration or price before you head over.",
+"host": [
+"City of Eagan Parks and Recreation",
+"https://cityofeagan.com/events"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Noon-Years Eve Dance Party at the Eagan Community Center",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1501 Central Pkwy, Eagan, MN 55121",
+"from": "/christmas-events/eagan-mn"
+},
+{
+"slug": "christmas-in-the-village-at-dakota-city-heritage-village-farmington-mn",
+"raw_name": "Christmas in the Village at Dakota City Heritage Village",
+"town": "Farmington",
+"tag": "Santa visit",
+"venue": "Dakota City Heritage Village, Dakota County Fairgrounds",
+"street": "4008 220th St W",
+"loc": "Farmington",
+"zip": "55024",
+"d": [
+[
+"2026-12-05",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"15:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"15:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 3 to 8 pm; Sunday, December 6, 2026, 3 to 7 pm; Saturday, December 12, 2026, 3 to 8 pm; Sunday, December 13, 2026, 3 to 7 pm (Saturdays December 5 and 12 run 3 to 8 pm and Sundays December 6 and 13 run 3 to 7 pm. The tree lighting is Saturday, December 5, at 6 pm at the Bandstand.)",
+"cost": "$5 cash, kids under 5 free",
+"free": false,
+"ages": "All ages",
+"body": [
+"Dakota City Heritage Village opens its historic buildings on Saturday, December 5, 2026, from 3 to 8 p.m. at the Dakota County Fairgrounds in Farmington. Visitors walk between decorated buildings with holiday displays, carolers and choirs, horse-drawn trolley rides, and a G-scale model train display in the library. Hot chocolate, cider, soups, baked potatoes, cider donuts, popcorn and ice cream are sold around the village.",
+"The tree lighting is at 6 p.m. at the Bandstand, with a special St. Nicholas arrival. Kids can write a letter to St. Nicholas and mail it from the post office box in the Dakota City Garage, then get a reply from the North Pole. Admission is $5 and children under 5 are free. Parking is free."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Dakota City Heritage Village",
+"https://dakotacity.org/events/tickets/christmas-in-the-village-2026/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Christmas in the Village at Dakota City Heritage Village in Farmington",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4008 220th St W, Farmington, MN 55024",
+"from": "/christmas-events/farmington-mn"
+},
+{
+"slug": "cpkc-holiday-train-at-depot-park-in-hastings-mn",
+"raw_name": "CPKC Holiday Train at Depot Park in Hastings",
+"town": "Hastings",
+"tag": "Christmas event",
+"venue": "Depot Park",
+"street": "500 E 2nd St",
+"loc": "Hastings",
+"zip": "55033",
+"d": [
+[
+"2026-12-12",
+"20:45",
+"21:15",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8:45 to 9:15 pm (The train arrives at 8:45 pm and the stop runs to about 9:15 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The CPKC Holiday Train stops at Depot Park in Hastings on Saturday, December 12, 2026, from 8:45 to 9:15 pm. The city&rsquo;s events page describes a decorated train and a free holiday concert by Allen Stone with festive music and seasonal cheer. Explore Minnesota lists the stop at 500 East Second Street.",
+"Explore Minnesota says the stops feature free concerts and that food and cash donations benefit the local community. The Hastings stop is the last of five on December 12, after Red Wing earlier in the evening. Facts here come from the City of Hastings events page and the Explore Minnesota holiday train schedule."
+],
+"tip": "Bring a food or cash donation, since the stops collect them for the local community, and dress warmly for a 9 pm outdoor concert.",
+"host": [
+"City of Hastings",
+"https://www.hastingsmn.gov/parks-recreation-arts/events/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "CPKC Holiday Train at Depot Park in Hastings",
+"ty": "train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "500 E 2nd St, Hastings, MN 55033",
+"from": "/christmas-events/hastings-mn"
+},
+{
+"slug": "breakfast-with-santa-inver-grove-heights-mn",
+"raw_name": "Breakfast with Santa",
+"town": "Inver Grove Heights",
+"tag": "Breakfast with Santa",
+"venue": "Inver Grove Heights",
+"street": "location listed on the city registration page, Parks and Recreation, 8150 Barbara Ave",
+"loc": "Inver Grove Heights",
+"zip": "55077",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon",
+"cost": "Register through Inver Grove Heights Parks and Recreation",
+"free": false,
+"ages": "Families with kids",
+"body": [
+"It is a late-morning breakfast, so there is no early alarm, and kids get time with Santa while the family eats together."
+],
+"tip": "Registration opens through the city&rsquo;s FinnlySport system, and this is one of the most popular holiday programs, so book a spot early.",
+"host": [
+"Inver Grove Heights Parks and Recreation",
+"https://www.ighmn.gov/CivicAlerts.aspx?AID=2934"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa in Inver Grove Heights",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "location listed on the city registration page, Parks and Recreation, 8150 Barbara Ave, Inver Grove Heights, MN 55077",
+"from": "/christmas-events/inver-grove-heights-mn"
+},
+{
+"slug": "santas-coming-to-breakfast-at-tinsel-tavern-lakeville-mn",
+"raw_name": "Santa's Coming to Breakfast at Tinsel Tavern",
+"town": "Lakeville",
+"tag": "Santa visit",
+"venue": "Crystal Lake Golf Club and Event Center",
+"street": "16725 Innsbrook Drive",
+"loc": "Lakeville",
+"zip": "55044",
+"d": [
+[
+"2026-12-12",
+"08:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8 to 11 am (Saturday, December 12, from 8 to 11 am. Children under 14 attend with a parent or legal guardian.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children under 14 with a parent or guardian",
+"body": [
+"Crystal Lake Golf Club presents Santa&rsquo;s Coming to Breakfast at Tinsel Tavern on Saturday, December 12, 2026, from 8 to 11 am at the Crystal Lake Golf Club and Event Center in Lakeville. The Eventbrite listing describes a cozy winter wonderland with Christmas cheer.",
+"The ticket includes a breakfast buffet, a picture with Santa and a goodie bag for the kids to take home. Children under 14 come with a parent or legal guardian. The Eventbrite page does not print the ticket price, so check the ticket link for the current price and availability."
+],
+"tip": "Book on the Eventbrite page ahead of time, because tickets are sold in advance for this seated breakfast.",
+"host": [
+"Crystal Lake Golf Club",
+"https://www.eventbrite.com/e/santas-coming-to-breakfast-at-tinsel-tavern-tickets-2005097877728"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s Coming to Breakfast at Tinsel Tavern in Lakeville",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "16725 Innsbrook Drive, Lakeville, MN 55044",
+"from": "/christmas-events/lakeville-mn"
+},
+{
+"slug": "santa-tour-through-rosemount-neighborhoods-neighborhoods-across-rosemount-mn",
+"raw_name": "Santa Tour Through Rosemount Neighborhoods",
+"town": "Neighborhoods across Rosemount",
+"tag": "Santa visit",
+"venue": "City of Rosemount, Neighborhoods around Rosemount",
+"street": "Neighborhoods across Rosemount",
+"loc": "Neighborhoods across Rosemount",
+"zip": "55068",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 2 pm (Santa tours on a Rosemount fire truck from 10 am to 2 pm. The city said an official route and GPS tracker would be posted.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa spreads holiday cheer around Rosemount on Saturday, December 12, 2026, from 10 am to 2 pm. The City of Rosemount says he will tour neighborhoods on a Rosemount fire truck, so families can wave from the driveway instead of going to an event.",
+"The city said an official Santa route and a GPS tracker would be available in the week before the tour, so residents can follow Santa&rsquo;s location. The calendar entry does not print a price or a specific meeting place. Check the city&rsquo;s website for the route before the day."
+],
+"tip": "Look for the route and GPS tracker on the city&rsquo;s site so you know when the fire truck will reach your street.",
+"host": [
+"City of Rosemount",
+"https://rosemountmn.gov/m/calendar/event/detail/9146"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Tour Through Rosemount Neighborhoods in Neighborhoods across Rosemount",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Neighborhoods across Rosemount, MN 55068",
+"from": "/christmas-events/rosemount-mn"
+},
+{
+"slug": "trista-lights-at-severs-drive-thru-holiday-light-show-shakopee-mn",
+"raw_name": "Trista Lights at Sever's Drive-Thru Holiday Light Show",
+"town": "Shakopee",
+"tag": "Christmas lights",
+"venue": "Sever's Festivals",
+"street": "3121 150th St W",
+"loc": "Shakopee",
+"zip": "55379",
+"d": [
+[
+"2026-11-26",
+"17:00",
+"22:00",
+"2027-01-03"
+]
+],
+"when": "Thursday, November 26, 2026 to Sunday, January 3, 2027, 5 to 10 pm (Open every night from Thanksgiving, November 26, to January 3, 5 to 10 pm, with last entry at 9 pm. Advance tickets are required.)",
+"cost": "$15 per vehicle Tuesdays, $25 to $35 other nights (standard vehicle), $35 to $50 large vehicle",
+"free": false,
+"ages": "All ages",
+"body": [
+"Trista Lights at Sever&rsquo;s is a two-mile drive-thru holiday light show in Shakopee. It is open every night from Thanksgiving, November 26, 2026, through Sunday, January 3, 2027, from 5 to 10 pm, with the last vehicles entering at 9 pm. The host says this year&rsquo;s show has triple the lights.",
+"Advance tickets are required and priced per vehicle. Tuesdays are $15. Sunday, Monday, Wednesday and Thursday are $25 for a standard vehicle of eight or fewer passengers. Friday, Saturday, December 20 to 24 and December 27 are $35. Large vehicles cost $35 to $50. Plan on 30 to 45 minutes and tune to 87.9 FM."
+],
+"tip": "Tuesdays are the cheapest night at $15 per vehicle, except December 22.",
+"host": [
+"Trista Lights at Sever&rsquo;s",
+"https://tristalights.com/tickets/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Trista Lights at Sever&rsquo;s Drive-Thru Holiday Light Show in Shakopee",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3121 150th St W, Shakopee, MN 55379",
+"from": "/christmas-events/shakopee-mn"
+},
+{
+"slug": "breakfast-with-santa-at-st-john-vianney-catholic-church-south-st-paul-mn",
+"raw_name": "Breakfast with Santa at St. John Vianney Catholic Church",
+"town": "South St. Paul",
+"tag": "Christmas event",
+"venue": "St. John Vianney Catholic Church",
+"street": "789 17th Ave N",
+"loc": "South St. Paul",
+"zip": "55075",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 to 11 am (Saturday, December 12, from 9 to 11 am.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The South St. Paul Lions Club hosts Breakfast with Santa at St. John Vianney Catholic Church. The city calendar lists a pancake breakfast, holiday crafts and a visit with Santa on Saturday, December 12, from 9 to 11 am.",
+"The event is sponsored by the South St. Paul Lions Club and the SSP Southwest Lioness Lions Club. The calendar listing does not print a price. It is a small neighborhood event, so expect a relaxed morning rather than a big production."
+],
+"tip": "Plan for pancakes first and crafts after, and check with the Lions Club if you need ticket details.",
+"host": [
+"South St. Paul Lions Club",
+"https://www.southstpaulmn.gov/Calendar.aspx?EID=4657"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at St. John Vianney Catholic Church in South St. Paul",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "789 17th Ave N, South St. Paul, MN 55075",
+"from": "/christmas-events/south-saint-paul-mn"
+},
+{
+"slug": "skate-with-santa-at-doug-woog-arena-south-st-paul-mn",
+"raw_name": "Skate with Santa at Doug Woog Arena",
+"town": "South St. Paul",
+"tag": "Christmas event",
+"venue": "Doug Woog Arena",
+"street": "141 6th St S",
+"loc": "South St. Paul",
+"zip": "55075",
+"d": [
+[
+"2026-12-13",
+"13:00",
+"14:30",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 1 to 2:30 pm (Sunday, December 13, from 1 to 2:30 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Skate with Santa invites families onto the ice at Doug Woog Arena in South St. Paul for a holiday afternoon with Santa. The city calendar lists the event on Sunday, December 13, from 1 to 2:30 pm at the arena on 6th Street South.",
+"The city&rsquo;s event page describes it as joining Santa on the ice and does not print a price or skate rental details, so check the city&rsquo;s Skate With Santa page before you go. The arena is the city&rsquo;s indoor rink on 6th Street South, which keeps the afternoon warm."
+],
+"tip": "Bring your own skates if you have them and check the city page for rental details.",
+"host": [
+"City of South St. Paul",
+"https://www.southstpaulmn.gov/Calendar.aspx?EID=4658"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Skate with Santa at Doug Woog Arena in South St. Paul",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "141 6th St S, South St. Paul, MN 55075",
+"from": "/christmas-events/south-saint-paul-mn"
+}
+],
+"/minnesota-events/saint-paul/best-christmas-activities": [
+{
+"slug": "breakfast-with-santa-blaine-mn",
+"raw_name": "Breakfast with Santa",
+"town": "Blaine",
+"tag": "Breakfast with Santa",
+"venue": "Blaine City Hall",
+"street": "10801 Town Square Dr NE",
+"loc": "Blaine",
+"zip": "55449",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"09:00",
+"12:00",
+""
+]
+],
+"when": "Saturdays, December 12 and December 19, 2026, seatings at 9, 10 and 11 am and noon",
+"cost": "Register online, see the City of Blaine for the fee",
+"free": false,
+"ages": "Kids with an adult",
+"body": [
+"Pick the 9, 10 or 11 am or noon slot so little ones get breakfast and a turn with Santa without a long wait."
+],
+"tip": "Seatings are by online registration, so book the earliest slot for toddlers who are at their best before nap time.",
+"host": [
+"City of Blaine Parks and Recreation",
+"https://www.blainemn.gov/Calendar.aspx?EID=13169"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa in Blaine",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10801 Town Square Dr NE, Blaine, MN 55449",
+"from": "/christmas-events/blaine-mn"
+},
+{
+"slug": "holiday-cookie-decorating-blaine-mn",
+"raw_name": "Holiday Cookie Decorating",
+"town": "Blaine",
+"tag": "Cookie decorating",
+"venue": "Blaine City Hall",
+"street": "10801 Town Square Dr NE",
+"loc": "Blaine",
+"zip": "55449",
+"d": [
+[
+"2026-12-17",
+"17:00",
+"19:45",
+""
+]
+],
+"when": "Thursday, December 17, 2026, sessions at 5, 6 or 7 pm",
+"cost": "Register online, see the City of Blaine for the fee",
+"free": false,
+"ages": "Kids with an adult",
+"body": [
+"It is an easy weeknight outing for families who want a plate of decorated cookies ready for Santa."
+],
+"tip": "Bring a container with a lid so the finished cookies survive the ride home.",
+"host": [
+"City of Blaine Parks and Recreation",
+"https://www.blainemn.gov/Calendar.aspx?EID=13171"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Cookie Decorating in Blaine",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10801 Town Square Dr NE, Blaine, MN 55449",
+"from": "/christmas-events/blaine-mn"
+},
+{
+"slug": "santas-mailboxes-oakdale-mn",
+"raw_name": "Santa’s Mailboxes",
+"town": "Oakdale",
+"tag": "Letters to Santa",
+"venue": "Oakdale Discovery Center",
+"street": "4444 Hadley Ave N",
+"loc": "Oakdale",
+"zip": "55128",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-15"
+]
+],
+"when": "Tuesday, December 1 to Tuesday, December 15, 2026, during Discovery Center hours",
+"cost": "Price not listed",
+"free": false,
+"ages": "Kids",
+"body": [
+"Oakdale Recreation sets up a Santa&rsquo;s mailbox at the Oakdale Discovery Center, 4444 Hadley Avenue North, from December 1 through December 15, 2026. Kids drop a letter to Santa into the box, and the city&rsquo;s program guide asks that each letter include the child&rsquo;s name, age and address.",
+"That last detail is the point: with an address on the letter, a child has what Santa needs to write back, though the guide does not describe the reply in detail. The guide does not list a separate deadline beyond the December 15 end date, so aim for the first week if you want time for a response. Families can write the letter at home, then make the drop-off part of a regular trip to the Discovery Center."
+],
+"tip": "Bring the letter along to the December 3 tree lighting and post it the same night.",
+"host": [
+"Oakdale Recreation",
+"https://www.oakdalemn.gov/DocumentCenter/View/2875/Oakdale-Recreation-Current-Program-Guide-PDF"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Santa&rsquo;s Mailboxes in Oakdale",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4444 Hadley Ave N, Oakdale, MN 55128",
+"from": "/christmas-events/oakdale-mn"
+},
+{
+"slug": "winter-wonderland-oakdale-mn",
+"raw_name": "Winter Wonderland",
+"town": "Oakdale",
+"tag": "Winter festival",
+"venue": "Oakdale Nature Preserve and Discovery Center",
+"street": "4444 Hadley Avenue N",
+"loc": "Oakdale",
+"zip": "55128",
+"d": [
+[
+"2026-12-19",
+"09:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 9 am to 1 pm (hayrides 10 am to 1 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Kids can visit Santa, get holiday face painting, roast s&rsquo;mores at the bonfire and make crafts with the Washington County Library, and breakfast and lunch are available on site."
+],
+"tip": "Hayrides start at 10 am, an hour after the gates open, so do Santa and the candy cane hunt first.",
+"host": [
+"Oakdale Recreation",
+"https://www.oakdalemn.gov/DocumentCenter/View/2875/Oakdale-Recreation-Current-Program-Guide-PDF"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Wonderland in Oakdale",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4444 Hadley Avenue N, Oakdale, MN 55128",
+"from": "/christmas-events/oakdale-mn"
+},
+{
+"slug": "new-years-eve-celebration-on-ice-at-the-john-rose-minnesota-oval-roseville-mn",
+"raw_name": "New Year's Eve Celebration on Ice at the John Rose Minnesota OVAL",
+"town": "Roseville",
+"tag": "Christmas event",
+"venue": "John Rose Minnesota OVAL",
+"street": "2661 Civic Center Dr",
+"loc": "Roseville",
+"zip": "55113",
+"d": [
+[
+"2026-12-31",
+"14:00",
+"21:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 2 to 9 pm (Thursday, December 31, from 2 to 9 pm. The city lists the date and time without a year.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Roseville&rsquo;s New Year&rsquo;s Eve Celebration on Ice invites families to ring in the new year on the ice at the John Rose Minnesota OVAL. The city lists skating on December 31 from 2 to 9 pm and invites families to bring friends or come by themselves.",
+"The rink is open for skating on the outdoor OVAL and the indoor arena, according to a Star Tribune roundup of earlier years. The city page does not print a 2026 price, and the street address comes from the OVAL&rsquo;s listing rather than the event page."
+],
+"tip": "Check the city page for the 2026 admission and skate rental prices before you go.",
+"host": [
+"City of Roseville",
+"https://www.cityofroseville.com/979/New-Years-Eve-Celebration-on-Ice"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "New Year&rsquo;s Eve Celebration on Ice at the John Rose Minnesota OVAL in Roseville",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2661 Civic Center Dr, Roseville, MN 55113",
+"from": "/christmas-events/roseville-mn"
+},
+{
+"slug": "roseville-holiday-light-map-tour-and-vote-mn",
+"raw_name": "Roseville Holiday Light Map Tour and Vote",
+"town": "Roseville",
+"tag": "Christmas lights",
+"venue": "City of Roseville, Self-guided tour of Roseville and the north suburbs",
+"street": "Roseville",
+"loc": "Roseville",
+"zip": "55113",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"21:00",
+"2026-12-31"
+]
+],
+"when": "Friday, December 4, 2026 to Thursday, December 31, 2026, 5 to 9 pm (December 4 to 31, 2026, self-guided. The city does not print hours, so the 5 to 9 pm window is a placeholder for dark evenings.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Roseville Holiday Light Map runs December 4 through December 31, 2026. It is a self-guided tour: you use the map to find decorated homes, then vote for your favorites.",
+"Visit Roseville says the decorators could win prizes for their efforts, and suggests gathering holiday treats for the night. Because there is no set start time, families can go any evening in the window. The map and voting live on the City of Roseville website. A price is not listed, so confirm details on the city page."
+],
+"tip": "Bring cocoa and a list of the stops, and vote for the home your kids like best.",
+"host": [
+"City of Roseville",
+"https://www.cityofroseville.com/3508/Holiday-Light-Map"
+],
+"checked": "2026-11-26",
+"ld_free": null,
+"n": "Roseville Holiday Light Map Tour and Vote",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Roseville, MN 55113",
+"from": "/christmas-events/roseville-mn"
+},
+{
+"slug": "holiday-cookie-decorating-shoreview-mn",
+"raw_name": "Holiday Cookie Decorating",
+"town": "Shoreview",
+"tag": "Kids cookie decorating",
+"venue": "City of Shoreview Parks and Recreation, Shoreview Community Center",
+"street": "Shoreview",
+"loc": "Shoreview",
+"zip": "55126",
+"d": [
+[
+"2026-12-17",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 6 to 7 pm",
+"cost": "$20 per child, register by December 10",
+"free": false,
+"ages": "Kids with an adult present",
+"body": [
+"An adult stays with every child, so it works as a relaxed weeknight activity for a parent and kid together a week before Christmas."
+],
+"tip": "Bring a flat container to carry the finished cookies home, and register by December 10.",
+"host": [
+"City of Shoreview Parks and Recreation",
+"https://www.shoreviewmn.gov/Parks-rec/Special-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Cookie Decorating in Shoreview",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Shoreview, MN 55126",
+"from": "/christmas-events/shoreview-mn"
+},
+{
+"slug": "santas-workshop-shoreview-mn",
+"raw_name": "Santa’s Workshop",
+"town": "Shoreview",
+"tag": "Breakfast and crafts with Santa",
+"venue": "City of Shoreview Parks and Recreation, Shoreview Community Center",
+"street": "Shoreview",
+"loc": "Shoreview",
+"zip": "55126",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"10:00",
+""
+],
+[
+"2026-12-12",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, sessions 9 to 10 am and 10:30 to 11:30 am",
+"cost": "$15 per person, register by December 9",
+"free": false,
+"ages": "Families",
+"body": [
+"Each session runs an hour, which suits younger kids who are done by mid-morning, and the second slot gives late sleepers a chance to come too."
+],
+"tip": "Every person in your party needs their own registration, and the deadline is December 9.",
+"host": [
+"City of Shoreview Parks and Recreation",
+"https://www.shoreviewmn.gov/Parks-rec/Special-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa&rsquo;s Workshop in Shoreview",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Shoreview, MN 55126",
+"from": "/christmas-events/shoreview-mn"
+},
+{
+"slug": "puppet-show-the-gingerbread-man-a-k-a-super-cookie-stillwater-mn",
+"raw_name": "Puppet Show: \"The Gingerbread Man, a.k.a. Super-Cookie!\"",
+"town": "Stillwater",
+"tag": "Holiday story time",
+"venue": "Stillwater Public Library",
+"street": "224 3rd St N",
+"loc": "Stillwater",
+"zip": "55082",
+"d": [
+[
+"2026-12-02",
+"10:30",
+"11:00",
+""
+],
+[
+"2026-12-12",
+"10:30",
+"11:00",
+""
+]
+],
+"when": "Wed December 2 and Sat December 12, 2026, 10:30 to 11 am",
+"cost": "Price not listed",
+"free": false,
+"ages": "Best for ages 3 and up",
+"body": [
+"Library staff and assistants perform a puppet show of The Gingerbread Man, a.k.a. Super-Cookie at Stillwater Public Library on Wednesday, December 2, 2026, from 10:30 to 11 a.m. In this version of the classic tale, a cheeky gingerbread man insists he is Super-Cookie and refuses to be eaten.",
+"The library recommends it for ages 3 and up and says no registration is required. It takes place upstairs in the Margaret Rivers Meeting Room on the library&rsquo;s upper level, 224 3rd St N. The listing does not mention a cost. The program runs about half an hour, which suits younger kids who like a story with a quick finish."
+],
+"tip": "The show is upstairs in the Margaret Rivers Meeting Room. A Bayport Public Library performance is Mon, Dec 7 at 10 am.",
+"host": [
+"Stillwater Public Library",
+"https://washcolib.libcal.com/event/16843958"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Puppet Show: \"The Gingerbread Man, a.k.a. Super-Cookie.\" in Stillwater",
+"ty": "show crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "224 3rd St N, Stillwater, MN 55082",
+"from": "/christmas-events/stillwater-mn"
+},
+{
+"slug": "the-great-gingerbread-man-hunt-in-downtown-stillwater-mn",
+"raw_name": "The Great Gingerbread Man Hunt in Downtown Stillwater",
+"town": "Downtown Stillwater",
+"tag": "Christmas event",
+"venue": "Discover Stillwater, Downtown Stillwater shops",
+"street": "Downtown Stillwater",
+"loc": "Downtown Stillwater",
+"zip": "55082",
+"d": [
+[
+"2026-11-30",
+"10:00",
+"17:00",
+"2026-12-20"
+]
+],
+"when": "Monday, November 30, 2026 to Sunday, December 20, 2026, 10 am to 5 pm (Hours depend on each participating shop. Start at one of the participating businesses to get a stamp card, and drop completed sheets at River Bank Gift and Decor.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families and kids",
+"body": [
+"The Great Gingerbread Man Hunt in downtown Stillwater, Minnesota, runs from Monday, November 30 through Sunday, December 20, 2026. Discover Stillwater lists it as a search for hidden gingerbread ornaments in shops around town.",
+"Start at one of the participating businesses to pick up your stamp card, then work your way through downtown. Cost and prizes are not listed on the host page, so ask at the shop when you collect the card. Because it spans three weeks, you can split the hunt across a few visits, and pair it with the Twinkle Weekend events the Discover Stillwater listing describes for early December."
+],
+"tip": "Start at any participating shop for a stamp card, and finish before the hunt ends on December 20.",
+"host": [
+"Discover Stillwater",
+"https://events.discoverstillwater.com/event/hometown-for-the-holiday-twinkle-weekend/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Great Gingerbread Man Hunt in Downtown Stillwater",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Downtown Stillwater, MN 55082",
+"from": "/christmas-events/stillwater-mn"
+},
+{
+"slug": "festival-of-trees-white-bear-lake-mn",
+"raw_name": "Festival of Trees",
+"town": "White Bear Lake",
+"tag": "Holiday trees",
+"venue": "White Bear Lake Armory",
+"street": "2228 4th St",
+"loc": "White Bear Lake",
+"zip": "55110",
+"d": [
+[
+"2026-11-19",
+"14:00",
+"",
+"2026-12-19"
+]
+],
+"when": "November 19 to December 19, 2026",
+"cost": "Free",
+"free": true,
+"ages": "For all ages",
+"body": [
+"The Festival of Trees is the White Bear Lake Area Historical Society&rsquo;s 4th annual holiday show at the White Bear Lake Armory, 2228 4th St. You walk among Christmas trees, each one decorated by a local business or nonprofit, and see who has the best tree this year. Entry is free and there are no tickets.",
+"Santa is at the festival on two days only, the open houses on Saturday, December 5 and Saturday, December 12, from 10 am to 3 pm. The Historical Society lists free photos with Santa, cookies, cocoa, activities and holiday music on those days. Kids can also make a craft and write a letter to Santa."
+],
+"tip": "If your kids want to see Santa, go on Saturday, December 5 or Saturday, December 12; he is not there on the other days. On Thursdays the festival stays open until 8 pm.",
+"host": [
+"the White Bear Lake Area Historical Society",
+"https://whitebearhistory.org/festival-of-trees/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Festival of Trees in White Bear Lake",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2228 4th St, White Bear Lake, MN 55110",
+"from": "/christmas-events/white-bear-lake-mn"
+},
+{
+"slug": "winterfest-in-downtown-white-bear-lake-mn",
+"raw_name": "WinterFest in Downtown White Bear Lake",
+"town": "White Bear Lake",
+"tag": "Santa visit",
+"venue": "Downtown White Bear Lake",
+"street": "4th Street and Cook Avenue",
+"loc": "White Bear Lake",
+"zip": "55110",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 10 am to 2 pm; Saturday, December 12, 2026, 10 am to 2 pm (Saturdays, December 5 and 12, from 10 am to 2 pm. Horse drawn carriage rides run 11 am to 2 pm and board at 4th and Cook.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"WinterFest in Downtown White Bear Lake is Saturday, December 5, 2026, with a repeat on December 12. The downtown schedule listed on the Family Fun Twin Cities calendar runs 10 a.m. to 2 p.m. and centers on Santa visits, horse-drawn carriage rides, carolers and ice sculptures.",
+"The Elf Hunt hands out passports at participating businesses, and kids drop them at Oldies and Goodies for a prize while supplies last. Carriage rides run 11 a.m. to 2 p.m. and are free with a food shelf donation. The White Bear Armory also hosts a Festival of Trees open house with free Santa photos that day."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Downtown White Bear Lake",
+"https://www.facebook.com/events/4701-hwy-61-white-bear-lake-mn-united-states-minnesota-55110/winterfest-in-downtown-white-bear-lake/1961237808168767/"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "WinterFest in Downtown White Bear Lake",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4th Street and Cook Avenue, White Bear Lake, MN 55110",
+"from": "/christmas-events/white-bear-lake-mn"
+},
+{
+"slug": "cookies-and-crafts-with-santa-at-eagle-valley-golf-course-woodbury-mn",
+"raw_name": "Cookies and Crafts with Santa at Eagle Valley Golf Course",
+"town": "Woodbury",
+"tag": "Santa visit",
+"venue": "Eagle Valley Golf Course Banquet Room",
+"street": "2600 Double Eagle Ln",
+"loc": "Woodbury",
+"zip": "55129",
+"d": [
+[
+"2026-12-19",
+"09:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 9 am to 2 pm (One hour sessions start at 9, 10, 11 am, noon and 1 pm. Only children need to register.)",
+"cost": "$15 per child",
+"free": false,
+"ages": "Recommended ages 2 and up with an adult",
+"body": [
+"Woodbury Parks and Recreation hosts Cookies and Crafts with Santa on Saturday, December 19, 2026, in the banquet room at Eagle Valley Golf Course. Santa joins a few helpers for decorating cookies, making a holiday craft and taking pictures. Sessions last one hour and start at 9, 10 and 11 am, noon and 1 pm.",
+"The cost is $15 per child, and only children need to register, online at woodburyrecreation.com. The recommended age is 2 and up with an adult. Guests bring their own camera for pictures with Santa. Details come from the Destination Woodbury calendar, which lists the 2026 date."
+],
+"tip": "Register early, because each hour is its own session and only five start times are offered.",
+"host": [
+"City of Woodbury Parks and Recreation",
+"http://woodburyrecreation.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Cookies and Crafts with Santa at Eagle Valley Golf Course in Woodbury",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2600 Double Eagle Ln, Woodbury, MN 55129",
+"from": "/christmas-events/woodbury-mn"
+},
+{
+"slug": "santas-wonderland-at-cabelas-woodbury-mn",
+"raw_name": "Santa's Wonderland at Cabela's Woodbury",
+"town": "Woodbury",
+"tag": "Santa visit",
+"venue": "Cabela's Woodbury",
+"street": "8400 Hudson Rd",
+"loc": "Woodbury",
+"zip": "55125",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"20:00",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026, 10 am to 8 pm (Free photos run through December 24. Hours are 10 am to 8 pm on weekdays and Saturdays and 10 am to 5 pm on Sundays and Christmas Eve. Christmas Tales is every Tuesday at 5 pm with reservations, and the Merry Morning Breakfast with Santa is December 5 at 9 am.)",
+"cost": "Free photo",
+"free": true,
+"ages": "All ages",
+"body": [
+"Cabela&rsquo;s Santa&rsquo;s Wonderland offers a free 4 by 6 photo with Santa and a free shareable video. The host lists the free photos through December 24. The store in Woodbury is at 8400 Hudson Road, and the Woodbury listing for this season comes from local calendars, so confirm the store on the reservation page.",
+"Print and digital packages cost $20 to $25 if you want more than the free photo. Free weekday giveaways include a Santa ornament craft through November 27 and a Bass sticker-by-number from November 30 to December 18, while supplies last. Christmas Tales runs Tuesdays at 5 pm with reservations."
+],
+"tip": "Photo hours change on Tuesdays and Saturday, December 5, because of Christmas Tales and the breakfast, so check the reservation page.",
+"host": [
+"Cabela&rsquo;s",
+"https://www.cabelas.com/b/santas-wonderland"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa&rsquo;s Wonderland at Cabela&rsquo;s Woodbury",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "8400 Hudson Rd, Woodbury, MN 55125",
+"from": "/christmas-events/woodbury-mn"
+},
+{
+"slug": "the-best-christmas-pageant-ever-at-merrill-arts-center-woodbury-mn",
+"raw_name": "The Best Christmas Pageant Ever at Merrill Arts Center",
+"town": "Woodbury",
+"tag": "Holiday show",
+"venue": "Merrill Studio Theater, Merrill Arts Center",
+"street": "380 Rivertown Dr #200",
+"loc": "Woodbury",
+"zip": "55125",
+"d": [
+[
+"2026-12-04",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-06",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-10",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 13, 2026 (7 dates) (Shows are December 4, 10 and 11 at 7 pm and December 5, 6, 12 and 13 at 2 pm. End times are estimates.)",
+"cost": "$25.48 adult, $9.14 child",
+"free": false,
+"ages": "Family show for all ages",
+"body": [
+"Merrill Arts Center stages The Best Christmas Pageant Ever in the Merrill Studio Theater in Woodbury. The holiday comedy is based on Barbara Robinson&rsquo;s book about the Herdman siblings, who take over the church Christmas pageant. A multi-generational cast of children and adults performs, directed by John H. Potter.",
+"There are seven shows: December 4, 10 and 11 at 7 pm and December 5, 6, 12 and 13 at 2 pm. Tickets are $25.48 for adults and $9.14 for children, according to the Destination Woodbury calendar. The listing calls it a story the whole family can enjoy."
+],
+"tip": "The 2 pm weekend matinees on December 5, 6, 12 and 13 are the easiest fit for younger children.",
+"host": [
+"Merrill Arts Center",
+"https://merrillartscenter.org/theatre-tickets/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Best Christmas Pageant Ever at Merrill Arts Center in Woodbury",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "380 Rivertown Dr #200, Woodbury, MN 55125",
+"from": "/christmas-events/woodbury-mn"
+}
+],
+"/minnesota-events/west-metro/best-christmas-activities": [
+{
+"slug": "brooklyn-park-holiday-lights-tour-mn",
+"raw_name": "Brooklyn Park Holiday Lights Tour",
+"town": "Brooklyn Park",
+"tag": "Lights tour map",
+"venue": "Homes and businesses across Brooklyn Park",
+"street": "Citywide, interactive map from the City of Brooklyn Park",
+"loc": "Brooklyn Park",
+"zip": "55443",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "All of December 2026, for as long as the lights are up",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Brooklyn Park&rsquo;s Holiday Lights Tour is a self-guided drive, not a single event with a gate. The city keeps an interactive online map of decorated homes, apartment communities, businesses and community organizations, and the December tour runs all month for as long as the lights stay up.",
+"Open the map on a phone, pick a handful of stops and let the kids ride along in pajamas. Registered displays also take part in a community contest with different categories, so residents can vote for a favorite. Neighbors who want to join can add their own display to the map through the city&rsquo;s sign-up link. The tour covers the whole city rather than one address, and no start time or fee is listed on the city page. Questions go to the city&rsquo;s Community Engagement Specialist, Chris Xiong."
+],
+"tip": "Load the city&rsquo;s interactive tour map before you head out, and let the kids keep score for the community vote.",
+"host": [
+"City of Brooklyn Park",
+"https://www.brooklynpark.org/community-story/holiday-lights-tour/"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Brooklyn Park Holiday Lights Tour",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Citywide, interactive map from the City of Brooklyn Park, Brooklyn Park, MN 55443",
+"from": "/christmas-events/brooklyn-park-mn"
+},
+{
+"slug": "chanhassen-tour-of-lights-mn",
+"raw_name": "Chanhassen Tour of Lights",
+"town": "Chanhassen",
+"tag": "Holiday lights",
+"venue": "City of Chanhassen, Chanhassen neighborhoods",
+"street": "Chanhassen",
+"loc": "Chanhassen",
+"zip": "",
+"d": [
+[
+"2026-12-05",
+"17:00",
+"21:00",
+"2026-12-31"
+]
+],
+"when": "Saturday, December 5, 2026 to Thursday, December 31, 2026 (nightly), 5 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Chanhassen Tour of Lights runs from Dec 5 through Dec 31, 2026, with displays lit from 5 to 9 p.m. each night. It is a city parks and recreation program, and the displays sit in Chanhassen neighborhoods rather than at one venue. Residents can sign up their own display through the city&rsquo;s registration link, which opened Nov 2.",
+"The city lists the tour as free, so pick a night between Dec 5 and Dec 31 and head out between 5 and 9 p.m. The tour covers neighborhoods rather than a single site. Instructions for taking part are on the city&rsquo;s holiday events page. Questions go to Recreation Manager Priya Wall at (952) 227-1422."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"City of Chanhassen",
+"https://www.chanhassenmn.gov/departments/parks-recreation/community-events/holiday-events"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Chanhassen Tour of Lights",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Chanhassen, MN ",
+"from": "/christmas-events/chanhassen-mn"
+},
+{
+"slug": "spirit-of-winter-festival-of-lights-at-sovereign-estate-waconia-mn",
+"raw_name": "Spirit of Winter Festival of Lights at Sovereign Estate",
+"town": "Waconia",
+"tag": "Christmas lights",
+"venue": "Sovereign Estate Winery",
+"street": "9950 North Shore Rd",
+"loc": "Waconia",
+"zip": "55387",
+"d": [
+[
+"2026-11-21",
+"16:00",
+"21:00",
+"2026-12-31"
+]
+],
+"when": "Saturday, November 21, 2026 to Thursday, December 31, 2026, 4 to 9 pm (Evening hours of 4 to 9 pm are listed for event dates on the host calendar. Hours differ by day, so check the host&rsquo;s calendar.)",
+"cost": "$10 ages 3 and up, free under 3",
+"free": false,
+"ages": "All ages",
+"body": [
+"Sovereign Estate Winery in Waconia presents the Spirit of Winter, a Christmas light festival on its lakeside grounds at 9950 North Shore Road. The host&rsquo;s calendar lists evening hours from 4 to 9 pm on festival dates from November 21 through December 31, 2026, and a round-up describes Candy Cane Lane, fire pits and Santa on select evenings.",
+"The host&rsquo;s page lists tickets at $10 for everyone age 3 and older, with children under 3 free, and says an additional $5 fee per person applies and that tickets can be bought inside the tasting room. Check the host&rsquo;s calendar for each day&rsquo;s hours. The listing gives the full address as 9950 North Shore Road in Waconia."
+],
+"tip": "Confirm the day&rsquo;s hours and the extra fee on the winery&rsquo;s calendar before driving out.",
+"host": [
+"Sovereign Estate Winery",
+"https://www.sovereignestatewine.com/minnesota-christmas-light-show-spirit-of-winter"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Spirit of Winter Festival of Lights at Sovereign Estate in Waconia",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "9950 North Shore Rd, Waconia, MN 55387",
+"from": "/christmas-events/chanhassen-mn"
+},
+{
+"slug": "northern-lights-chaska-mn",
+"raw_name": "Northern Lights",
+"town": "Chaska",
+"tag": "Holiday lights",
+"venue": "Minnesota Landscape Arboretum",
+"street": "3675 Arboretum Dr",
+"loc": "Chaska",
+"zip": "55318",
+"d": [
+[
+"2026-11-20",
+"16:30",
+"21:30",
+"2027-01-03"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, January 3, 2027 (nightly; closed Nov 26, Dec 24 and Dec 25), 4:30 to 9:30 pm",
+"cost": "$35 nonmembers, $25 members",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Minnesota Landscape Arboretum in Chaska debuts Northern Lights, a new evening light experience that runs November 20, 2026 through January 3, 2027, from 4:30 to 9:30 pm. It is closed November 26, December 24 and December 25. Guests follow a curated one way path past 18 all new interactive installations, including a sparkling canyon of lights called Glittering Gorge and a Canopy Pass of trees bathed in color changing light.",
+"Tickets are timed and advance purchase is strongly recommended; paying at the gate, if space allows, adds $10 per ticket. Adults pay $35, members $25, and children through age 15 are free, though each child still needs a ticket and an accompanying adult. Parking is free. Food and warm drinks are available at Rootstock, and the gift store and AppleHouse holiday boutique are open for shopping."
+],
+"tip": "Kids 15 and under are free but still need a reserved ticket. Rescheduling costs $10 per order and must be done by 5 pm the day before.",
+"host": [
+"University of Minnesota Landscape Arboretum",
+"https://arb.umn.edu/winterlights"
+],
+"checked": "2026-11-09",
+"ld_free": false,
+"n": "Northern Lights in Chaska",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3675 Arboretum Dr, Chaska, MN 55318",
+"from": "/christmas-events/chaska-mn"
+},
+{
+"slug": "santas-wonderland-at-riverdale-village-coon-rapids-mn",
+"raw_name": "Santa's Wonderland at Riverdale Village",
+"town": "Coon Rapids",
+"tag": "Santa visit",
+"venue": "Santa's Wonderland, Riverdale Village",
+"street": "12768 Riverdale Blvd NW",
+"loc": "Coon Rapids",
+"zip": "55448",
+"d": [
+[
+"2026-11-27",
+"11:00",
+"19:00",
+"2026-12-23"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026, 11 am to 7 pm (Santa&rsquo;s Wonderland opens Friday, November 27, 2026 at 11 am and runs through December 23. It is closed November 30, December 1, December 7 and 8, December 12 and December 14. The site does not show closing hours, so the evening time here is an estimate.)",
+"cost": "$27.95 per family",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s Wonderland at Riverdale Village in Coon Rapids opens Friday, November 27, 2026, at 11 am and runs through December 23. Families take their own photos with Santa, using a phone, a point and shoot camera or even Polaroid film.",
+"A visit costs $27.95, sales tax included, per nuclear family or up to three friends. That covers as many photos as you like with Santa and around the Wonderland, according to the site&rsquo;s FAQ. The site lists closed days on November 30, December 1, 7, 8, 12 and 14."
+],
+"tip": "Check the closed dates before you go, since the Wonderland is dark on December 1, 7, 8, 12 and 14.",
+"host": [
+"Santa&rsquo;s Wonderland",
+"https://santaswonderlandmn.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s Wonderland at Riverdale Village in Coon Rapids",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "12768 Riverdale Blvd NW, Coon Rapids, MN 55448",
+"from": "/christmas-events/coon-rapids-mn"
+},
+{
+"slug": "photos-with-santa-at-eden-prairie-center-mn",
+"raw_name": "Photos with Santa at Eden Prairie Center",
+"town": "Eden Prairie",
+"tag": "Santa visit",
+"venue": "Eden Prairie Center, Scheels Court (Lower Level)",
+"street": "8251 Flying Cloud Dr",
+"loc": "Eden Prairie",
+"zip": "55344",
+"d": [
+[
+"2026-11-10",
+"11:00",
+"20:00",
+"2026-12-24"
+]
+],
+"when": "Tuesday, November 10, 2026 to Thursday, December 24, 2026, 11 am to 8 pm (Hours vary by day. Through December 12: Monday to Thursday 11 am to 7 pm, Friday and Saturday 11 am to 8 pm, Sunday noon to 6 pm. From December 13: Monday to Saturday 11 am to 8 pm with longer hours December 19 to 23, and December 24 from 10 am to 5 pm. Santa takes breaks, listed on the mall page.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Eden Prairie Center sets up a Santa photo set in Scheels Court on the lower level from Tuesday, November 10 through Thursday, December 24, 2026. The mall invites families to come dressed in their holiday best with a wish list ready. Walk-ups are always welcome and reservations are encouraged. The photo set is open every day of the season.",
+"Hours differ by day and Santa takes scheduled breaks, so check the mall&rsquo;s Santa page before you go. Pet photos are offered on Mondays through December 15. The mall&rsquo;s page does not state the price of photo packages, so check the booking page for current costs. Hours also change on the busiest days before Christmas."
+],
+"tip": "Reserve ahead on the mall&rsquo;s Santa page if you want a set time, and plan around Santa&rsquo;s break, usually 3 to 4 pm.",
+"host": [
+"Eden Prairie Center",
+"https://www.edenprairiecenter.com/santa/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa at Eden Prairie Center",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8251 Flying Cloud Dr, Eden Prairie, MN 55344",
+"from": "/christmas-events/eden-prairie-mn"
+},
+{
+"slug": "farmers-christmas-celebration-at-oliver-h-kelley-farm-elk-river-mn",
+"raw_name": "Farmer's Christmas Celebration at Oliver H. Kelley Farm",
+"town": "Elk River",
+"tag": "Santa visit",
+"venue": "Oliver H. Kelley Farm",
+"street": "15788 Kelley Farm Rd",
+"loc": "Elk River",
+"zip": "55330",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 10 am to 4 pm; Saturday, December 12, 2026, 10 am to 4 pm; Saturday, December 19, 2026, 10 am to 4 pm (Saturdays December 5, 12 and 19, 10 am to 4 pm. Mr. and Mrs. Claus are in the visitor center from 1 to 4 pm on December 5 and from 10 am to 1 pm on December 12. The December 12 date also has a brass band from 1 to 4 pm and a Christmas Craft Fair from 10 am to 2 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages, family event",
+"body": [
+"The Oliver H. Kelley Farm in Elk River shows what a mid-19th-century farm Christmas looked like, 10 a.m. to 4 p.m. on Saturday, December 5, 2026. Visitors warm up in the kitchen with a cookie and a hot drink, decorate cookies in the learning kitchen, and make an ornament to take home in the community room.",
+"Mr. and Mrs. Claus visit the visitor center from 1 to 4 p.m., so kids can bring their lists. Admission is $12 for adults, $10 for seniors 65 and over and $8 for children 5 to 17. The Minnesota Historical Society runs the farm at 15788 Kelley Farm Road, and the same celebration returns on Saturday, December 12 and Saturday, December 19."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Minnesota Historical Society",
+"https://www.mnhs.org/events/64432540305"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Farmer&rsquo;s Christmas Celebration at Oliver H. Kelley Farm in Elk River",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "15788 Kelley Farm Rd, Elk River, MN 55330",
+"from": "/christmas-events/elk-river-mn"
+},
+{
+"slug": "santa-day-at-the-otsego-fire-station-mn",
+"raw_name": "Santa Day at the Otsego Fire Station",
+"town": "Otsego",
+"tag": "Santa visit",
+"venue": "Otsego Fire Station",
+"street": "14499 75th St NE",
+"loc": "Otsego",
+"zip": "55330",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"17:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 5:30 pm (Santa Day runs from 3 to 5:30 pm, and the official tree lighting follows at 6 pm, free with no registration. A new Sensory-Friendly Santa Visit runs from 2 to 2:55 pm with a registered time slot. Tree lighting follows at 6 pm.)",
+"cost": "Free, pre-registration required",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Otsego turns its new fire station into the North Pole for Santa Day on Saturday, December 12, 2026, from 3 to 5:30 pm. Families stroll through the North Pole, hear holiday carols, meet some of Santa&rsquo;s friends and say hello to Santa. Bring a camera for a selfie, and children may bring a letter for him.",
+"Santa Day is free, but pre-registration is required and space is limited. Register one person per family or group and list how many children are coming. A new sensory-friendly visit from 2 to 2:55 pm needs a registered time slot. Enter the fire station from 75th St NE."
+],
+"tip": "Register early on the city&rsquo;s RecDesk page, and choose the 2 pm sensory-friendly slot if your child prefers a quieter room.",
+"host": [
+"City of Otsego",
+"https://otsego.recdesk.com/Community/Program"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Day at the Otsego Fire Station",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "14499 75th St NE, Otsego, MN 55330",
+"from": "/christmas-events/elk-river-mn"
+},
+{
+"slug": "canadian-pacific-holiday-train-in-golden-valley-mn",
+"raw_name": "Canadian Pacific Holiday Train in Golden Valley",
+"town": "Golden Valley",
+"tag": "Christmas event",
+"venue": "CPKC Holiday Train, Golden Hills Drive",
+"street": "Golden Valley",
+"loc": "Golden Valley",
+"zip": "55416",
+"d": [
+[
+"2026-12-14",
+"17:00",
+"17:30",
+""
+]
+],
+"when": "Monday, December 14, 2026, 5 to 5:30 pm (The stop is a short train and music program at 5 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The CPKC Holiday Train stops in Golden Valley on Monday, December 14, 2026, at 5 pm on Golden Hills Drive. CPKC&rsquo;s 2026 U.S. route lists the stop from 5 to 5:30 pm with Allen Stone as the artist. Explore Minnesota&rsquo;s 2026 Minnesota Holiday Train schedule shows the same time. CPKC calls its Holiday Train a community event.",
+"The stop is the first of three in the Twin Cities that evening, followed by St. Louis Park at 6:15 pm and Minneapolis at 8:15 pm. The Holiday Train program is free and collects food and funds for local food banks, according to CPKC. Explore Minnesota&rsquo;s schedule lists all 2026 Minnesota stops."
+],
+"tip": "Arrive early and bring a food donation for the local food bank.",
+"host": [
+"CPKC Holiday Train",
+"https://www.exploreminnesota.com/holiday-train-minnesota"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Canadian Pacific Holiday Train in Golden Valley",
+"ty": "train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Golden Valley, MN 55416",
+"from": "/christmas-events/golden-valley-mn"
+},
+{
+"slug": "black-family-light-show-minnetonka-mn",
+"raw_name": "Black Family Light Show",
+"town": "Minnetonka",
+"tag": "Christmas lights",
+"venue": "Black Family home display",
+"street": "2265 Cape Cod Pl",
+"loc": "Minnetonka",
+"zip": "55305",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"21:00",
+"2027-01-10"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 10, 2027, 5 to 9 pm (Sunday to Thursday 5 to 9 pm and Friday and Saturday 5 to 10 pm. The 2026 show partners with ICA Food Shelf and asks visitors to bring a food donation.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Black Family Light Show is a neighborhood holiday display at 2265 Cape Cod Place in Minnetonka. The show&rsquo;s own Facebook post lists nightly shows starting November 27, 2026 and running through January 10, 2027, Sunday to Thursday from 5 to 9 pm and Friday and Saturday from 5 to 10 pm.",
+"A show post says 2026 is the biggest year yet after six years of building the display one prop at a time, and that it partners with ICA Food Shelf, asking visitors to bring a food donation. The posts we read do not state an admission price. The show&rsquo;s Facebook page also shows a before and after photo from 2021 to 2025."
+],
+"tip": "Bring a food donation for ICA Food Shelf, as the show requests.",
+"host": [
+"Black Family Light Show",
+"https://www.facebook.com/61584732374329/posts/122155028223157745/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Black Family Light Show in Minnetonka",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2265 Cape Cod Pl, Minnetonka, MN 55305",
+"from": "/christmas-events/minnetonka-mn"
+},
+{
+"slug": "christmas-in-excelsior-and-photos-with-santa-mn",
+"raw_name": "Christmas in Excelsior and Photos with Santa",
+"town": "Excelsior",
+"tag": "Santa visit",
+"venue": "Excelsior Masonic Lodge #113",
+"street": "249 Water Street",
+"loc": "Excelsior",
+"zip": "55331",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-11-28",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+]
+],
+"when": "2026: Christmas in Excelsior Fri Nov 27 and Sat Nov 28, 10 am to 6 pm; Photos with Santa also Sat Dec 5 and Sat Dec 12, 10 am to 4 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Christmas in Excelsior, presented by the Excelsior Lions Club, with photos with Santa at the Masonic Lodge.",
+"It is part of the chamber&rsquo;s Celebrating the Season shop local campaign."
+],
+"tip": "Santa photos return on Dec 5 and Dec 12 from 10 am to 4 pm. Decorated storefronts follow on Dec 19.",
+"host": [
+"Excelsior-Lake Minnetonka Chamber of Commerce and Excelsior Lions Club",
+"https://www.excelsiorlakeminnetonkachamber.com/?p=56952"
+],
+"checked": "2026-11-15",
+"ld_free": false,
+"n": "Christmas in Excelsior and Photos with Santa",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "249 Water Street, Excelsior, MN 55331",
+"from": "/christmas-events/minnetonka-mn"
+},
+{
+"slug": "holiday-open-house-at-goldfish-swim-school-minnetonka-mn",
+"raw_name": "Holiday Open House at Goldfish Swim School Minnetonka",
+"town": "Minnetonka",
+"tag": "Holiday swim",
+"venue": "4729 County Road 101",
+"street": "4729 County Road 101",
+"loc": "Minnetonka",
+"zip": "55345",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families",
+"body": [
+"The Holiday Open House is a free two-hour family swim party at Goldfish Swim School on County Road 101 in Minnetonka. The pool opens for family swim. It kicks off the holiday season for families.",
+"Kids swim with their families while a lifeguard is on duty. They play games to music and win prizes. Santa and Bubbles make appearances."
+],
+"tip": "Pack swimsuits and towels.",
+"host": [
+"Goldfish Swim School Minnetonka",
+"https://www.eventbrite.com/e/goldfish-swim-school-minnetonka-holiday-open-house-tickets-2004086666167"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Holiday Open House at Goldfish Swim School Minnetonka",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4729 County Road 101, Minnetonka, MN 55345",
+"from": "/christmas-events/minnetonka-mn"
+},
+{
+"slug": "meet-santa-and-pet-night-with-santa-at-ridgedale-center-minnetonka-mn",
+"raw_name": "Meet Santa and Pet Night with Santa at Ridgedale Center",
+"town": "Minnetonka",
+"tag": "Santa visit",
+"venue": "Ridgedale Center, Level 1 Center Court",
+"street": "12401 Wayzata Blvd",
+"loc": "Minnetonka",
+"zip": "55305",
+"d": [
+[
+"2026-11-20",
+"10:00",
+"21:00",
+"2026-12-24"
+]
+],
+"when": "Friday, November 20, 2026 to Thursday, December 24, 2026, 10 am to 9 pm (Santa photos run daily. Pet Night with Santa is Mondays and Tuesdays from 4 to 7 pm, November 23 to December 15. Daily hours are on the mall page.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Ridgedale Center in Minnetonka hosts photos with Santa on Level 1 Center Court from Friday, November 20 through Thursday, December 24, 2026. The mall&rsquo;s events page lists the photos as daily and lists a separate Pet Night with Santa on Mondays and Tuesdays from 4 to 7 pm. The mall lists both events on its own events page.",
+"Pet Night runs from Monday, November 23 through Tuesday, December 15. The mall&rsquo;s events page also mentions The Christmas Corner back on Level 2 Center Court. The page we read does not state a price or the exact daily hours, so check the mall before going. Check the mall&rsquo;s hours before you go."
+],
+"tip": "Pet Night is only Mondays and Tuesdays, 4 to 7 pm, through December 15.",
+"host": [
+"Ridgedale Center",
+"https://www.ridgedalecenter.com/en/events/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Meet Santa and Pet Night with Santa at Ridgedale Center in Minnetonka",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "12401 Wayzata Blvd, Minnetonka, MN 55305",
+"from": "/christmas-events/minnetonka-mn"
+},
+{
+"slug": "noon-years-eve-celebration-minnetonka-mn",
+"raw_name": "Noon Year's Eve Celebration",
+"town": "Minnetonka",
+"tag": "Holiday story time",
+"venue": "Ridgedale Library",
+"street": "12601 Ridgedale Dr",
+"loc": "Minnetonka",
+"zip": "55305",
+"d": [
+[
+"2026-12-31",
+"11:30",
+"12:30",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 11:30 am to 12:30 pm",
+"cost": "No fee listed (library program)",
+"free": false,
+"ages": "For children and their caregivers",
+"body": [
+"Hennepin County Library&rsquo;s Ridgedale branch invites children and their caregivers to count down to noon on New Year&rsquo;s Eve. The program mixes New Year&rsquo;s themed stories with songs and dancing, building up to a 3, 2, 1 countdown and a Happy New Year at noon, so little ones can celebrate without staying up until midnight.",
+"The celebration runs from 11:30 am to 12:30 pm on Thursday, December 31, and is sponsored by the Friends of the Hennepin County Library. It is a good fit for families who want a calm, kid-sized way to mark the end of the holiday break, with stories at the heart of the event. The library listing does not mention registration, so plan to arrive a few minutes early. Ridgedale Library is at 12601 Ridgedale Drive in Minnetonka."
+],
+"tip": "The celebration runs from 11:30 am to 12:30 pm on Thursday, December 31, and is sponsored by the Friends of the Hennepin County Library.",
+"host": [
+"Hennepin County Library",
+"https://hclib.bibliocommons.com/v2/events/6aadc354ca248a002916db2a"
+],
+"checked": "2026-11-09",
+"ld_free": false,
+"n": "Noon Year&rsquo;s Eve Celebration in Minnetonka",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "12601 Ridgedale Dr, Minnetonka, MN 55305",
+"from": "/christmas-events/minnetonka-mn"
+},
+{
+"slug": "santa-and-grinch-train-rides-and-photos-at-everly-farms-minnetrista-mn",
+"raw_name": "Santa and Grinch Train Rides and Photos at Everly Farms",
+"town": "Minnetrista",
+"tag": "Christmas event",
+"venue": "Everly Farms",
+"street": "6480 County Rd 26",
+"loc": "Minnetrista",
+"zip": "55364",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"17:00",
+"2026-12-19"
+]
+],
+"when": "Friday, November 27, 2026 to Saturday, December 19, 2026, 10 am to 5 pm (Santa and the Grinch visit every Saturday and Sunday from November 27 to December 19. Pick a departure time on the ticket page. The December 12 Santa train and the December 13 Grinch train (2 to 5 pm) show as sold out, so check other dates.)",
+"cost": "$18 ages 7+, $14 ages 3 to 6, free ages 0 to 2 (plus fee)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Everly Farms in Minnetrista runs the Everly Express holiday train for visits with Santa and the Grinch. The farm says guests climb aboard, ride through the property, share Christmas wishes and take a photo in a private North Pole room. Santa and the Grinch visit every Saturday and Sunday from November 27 to December 19.",
+"Tickets on the farm&rsquo;s event page list $18 for ages 7 and up, $14 for ages 3 to 6 and free for ages 0 to 2, plus a small service fee. The farm asks guests to arrive on time because the trains cannot turn back and tickets are non-refundable. Some dates, including December 12 and 13, show as sold out."
+],
+"tip": "Book a specific departure time on the farm&rsquo;s event page and arrive on time, since late guests may miss the visit.",
+"host": [
+"Everly Farms",
+"https://www.everlyfarmsmn.com/event-list"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa and Grinch Train Rides and Photos at Everly Farms in Minnetrista",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6480 County Rd 26, Minnetrista, MN 55364",
+"from": "/christmas-events/minnetonka-mn"
+},
+{
+"slug": "skate-with-santa-at-new-hope-ice-arena-mn",
+"raw_name": "Skate with Santa at New Hope Ice Arena",
+"town": "New Hope",
+"tag": "Santa visit",
+"venue": "New Hope Ice Arena",
+"street": "4949 Louisiana Ave N",
+"loc": "New Hope",
+"zip": "55428",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 to 8 pm",
+"cost": "$6 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"The City of New Hope hosts Skate with Santa on Friday, December 11, 2026, from 6:30 to 8 pm at the New Hope Ice Arena. The fee is $6 per person, paid at the door. The event is held at the city&rsquo;s ice arena in New Hope, and the date is a Friday evening.",
+"A past Instagram post from the arena for the 2025 event describes skating, treats, hot chocolate and festive fun with Santa. The arena address comes from the Family Fun Twin Cities listing, so confirm it with the city before you go. The 2025 post said to enjoy hot chocolate and festive fun."
+],
+"tip": "Bring $6 per skater for the door; ask the city about skate rentals.",
+"host": [
+"City of New Hope Parks and Recreation",
+"https://www.newhopemn.gov/city_hall/parks_and_recreation/parks_and_recreation_news/skate_with_santa"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Skate with Santa at New Hope Ice Arena",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4949 Louisiana Ave N, New Hope, MN 55428",
+"from": "/christmas-events/new-hope-mn"
+},
+{
+"slug": "sensory-friendly-photos-with-santa-at-northern-starz-in-ramsey-mn",
+"raw_name": "Sensory-Friendly Photos with Santa at Northern Starz in Ramsey",
+"town": "Ramsey",
+"tag": "Sensory-friendly Santa",
+"venue": "5300 Alpine Drive",
+"street": "5300 Alpine Drive",
+"loc": "Ramsey",
+"zip": "55303",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "All ages; designed for sensory needs",
+"body": [
+"Sensory-Friendly Photos with Santa is a free two-hour morning at Northern Starz Center for the Performing Arts on Alpine Drive in Ramsey. Sessions are quiet and private, with lower light levels. It is built for families who find mall Santa visits overwhelming.",
+"Kids meet Santa calmly and take holiday photos. Each family gets its own session. The setting avoids crowds and bright lights."
+],
+"tip": "RSVP early; slots are limited.",
+"host": [
+"A Good Life Group",
+"https://www.eventbrite.com/e/sensory-friendly-photos-with-santa-tickets-2004389059634"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Sensory-Friendly Photos with Santa at Northern Starz in Ramsey",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5300 Alpine Drive, Ramsey, MN 55303",
+"from": "/christmas-events/ramsey-mn"
+},
+{
+"slug": "cpkc-holiday-train-in-loretto-mn",
+"raw_name": "CPKC Holiday Train in Loretto",
+"town": "Loretto",
+"tag": "Christmas event",
+"venue": "County Road 19 railway crossing",
+"street": "County Rd 19 railway crossing",
+"loc": "Loretto",
+"zip": "55357",
+"d": [
+[
+"2026-12-16",
+"16:30",
+"17:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 4:30 to 5 pm (Loretto is a short drive east of Delano. The listing gives the crossing but not a street address.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The CPKC Holiday Train stops in Loretto on Wednesday, December 16, 2026, at 4:30 pm at the County Road 19 railway crossing in Hennepin County. CPKC&rsquo;s route lists the stop from 4:30 to 5 pm with the artists Shawnee Kish and Jamie Fine. The program is free and the stop lasts about half an hour.",
+"Explore Minnesota&rsquo;s 2026 Minnesota Holiday Train schedule shows the same stop. The Holiday Train is a free community event that raises food, funds and hope for local food banks, according to CPKC. Later that evening the train stops in Buffalo at 6 pm. Buffalo&rsquo;s stop is at 6 pm the same evening."
+],
+"tip": "Bring a food donation and look for the County Road 19 crossing.",
+"host": [
+"CPKC Holiday Train",
+"https://www.exploreminnesota.com/holiday-train-minnesota"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "CPKC Holiday Train in Loretto",
+"ty": "train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "County Rd 19 railway crossing, Loretto, MN 55357",
+"from": "/christmas-events/rogers-mn"
+},
+{
+"slug": "santas-wonderland-at-cabelas-rogers-mn",
+"raw_name": "Santa's Wonderland at Cabela's Rogers",
+"town": "Rogers",
+"tag": "Santa visit",
+"venue": "Cabela's Rogers",
+"street": "20200 Rogers Dr",
+"loc": "Rogers",
+"zip": "55374",
+"d": [
+[
+"2026-11-26",
+"10:00",
+"17:00",
+"2026-12-24"
+]
+],
+"when": "Thursday, November 26, 2026 to Thursday, December 24, 2026, 10 am to 5 pm (Free photos with Santa are offered by reservation through December 24, with booking hours of 10 am to 5 pm. Christmas Tales is every Tuesday at 5 pm and the Merry Morning Breakfast With Santa is December 5 at 9 am, both by reservation.)",
+"cost": "Free photo",
+"free": true,
+"ages": "All ages",
+"body": [
+"Cabela&rsquo;s Santa&rsquo;s Wonderland in Rogers gives each family a free 4 by 6 photo with Santa and a free shareable video, with photos available through December 24, 2026. Families reserve a time online, and Santa takes appointments inside the store.",
+"Print packages are sold separately, from $20 for a digital download to $25 for the Jingle Bells and Christmas Card packages. Free weekday giveaways include a Santa ornament craft through November 27 and a sticker by number from November 30 to December 18, while supplies last."
+],
+"tip": "Book your Santa time online first, and ask about the weekday craft, since the Santa ornament craft ends November 27.",
+"host": [
+"Cabela&rsquo;s",
+"https://www.cabelas.com/b/santas-wonderland"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa&rsquo;s Wonderland at Cabela&rsquo;s Rogers",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "20200 Rogers Dr, Rogers, MN 55374",
+"from": "/christmas-events/rogers-mn"
+},
+{
+"slug": "canadian-pacific-holiday-train-in-st-louis-park-mn",
+"raw_name": "Canadian Pacific Holiday Train in St. Louis Park",
+"town": "St. Louis Park",
+"tag": "Christmas event",
+"venue": "City of St. Louis Park and CPKC Holiday Train, Lake Street and Library Lane",
+"street": "St. Louis Park",
+"loc": "St. Louis Park",
+"zip": "55426",
+"d": [
+[
+"2026-12-14",
+"18:15",
+"18:45",
+""
+]
+],
+"when": "Monday, December 14, 2026, 6:15 to 6:45 pm (The city lists the program from 6 to 8 pm with music from 6:15 to 6:45 pm. CPKC lists the train at 6:15 to 6:45 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The CPKC Holiday Train returns to St. Louis Park on Monday, December 14, 2026, at Lake Street and Library Lane. The city lists free, family-friendly activities and musical entertainment from 6:15 to 6:45 pm, with the artist Allen Stone on CPKC&rsquo;s 2026 route. Families can watch the train and hear the music from the stop on Lake Street.",
+"Guests are invited to bring a financial donation or a healthy food item for the St. Louis Park Emergency Program. The city calls the event free. Other CPKC stops that evening are Golden Valley at 5 pm and Minneapolis at 8:15 pm. CPKC&rsquo;s route lists the St. Louis Park stop at 6:15 to 6:45 pm."
+],
+"tip": "Bring a food item or donation for the St. Louis Park Emergency Program.",
+"host": [
+"City of St. Louis Park and CPKC Holiday Train",
+"https://www.stlouisparkmn.gov/Events-and-Meetings/2026/Canadian-Pacific-Holiday-Train"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Canadian Pacific Holiday Train in St. Louis Park",
+"ty": "train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "St. Louis Park, MN 55426",
+"from": "/christmas-events/saint-louis-park-mn"
+}
+],
+"/minnesota-events/best-christmas-activities": [
+{
+"slug": "a-charlie-brown-christmas-live-on-stage-duluth-mn",
+"raw_name": "A Charlie Brown Christmas Live on Stage",
+"town": "Duluth",
+"tag": "Holiday show",
+"venue": "DECC Symphony Hall",
+"street": "350 Harbor Dr",
+"loc": "Duluth",
+"zip": "55802",
+"d": [
+[
+"2026-12-23",
+"18:30",
+"",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 6:30 pm",
+"cost": "Tickets on sale",
+"free": false,
+"ages": "Whole family",
+"body": [
+"The story follows the kids as they put together a Christmas play of their own and discover what the season is really about. Vince Guaraldi&rsquo;s music is featured, and the show is promoted as a gift the entire family can share.",
+"Catch it on Wednesday, December 23, 2026, at 6:30 pm in DECC Symphony Hall, 350 Harbor Drive. Tickets are sold through the DECC, though no prices appear on the listing."
+],
+"tip": "Look over the DECC&rsquo;s pre-visit notes, including the bag policy, ahead of your trip.",
+"host": [
+"DECC",
+"https://visitduluth.com/event/charlie-brown-christmas-live-on-stage/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Charlie Brown Christmas Live on Stage in Duluth",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "350 Harbor Dr, Duluth, MN 55802",
+"from": "/christmas-events/duluth-mn"
+},
+{
+"slug": "bentleyville-tour-of-lights-duluth-mn",
+"raw_name": "Bentleyville Tour of Lights",
+"town": "Duluth",
+"tag": "Lights",
+"venue": "Bayfront Festival Park",
+"street": "700 W Railroad St",
+"loc": "Duluth",
+"zip": "55802",
+"d": [
+[
+"2026-11-21",
+"17:00",
+"",
+"2026-12-26"
+]
+],
+"when": "Nightly, November 21 to December 26, 2026",
+"cost": "Free",
+"free": true,
+"ages": "For all ages",
+"body": [
+"Bentleyville Tour of Lights fills Bayfront Festival Park in downtown Duluth with lights every night from November 21 to December 26, 2026. This is its 23rd season. Admission is free; parking is $12 a car, or $10 in cash.",
+"Inside, everyone gets free hot cocoa, coffee, cookies and popcorn, and marshmallows to roast at the firepits. Santa and Mrs. Claus are there nightly from 5 to 9 pm through December 23, and each child 12 and under who visits Santa gets a knit Bentleyville hat and a bag of cookies."
+],
+"tip": "Dress for cold wind off the lake, with hats and mittens for the kids. If you want to see Santa, come early: he leaves at 9 pm, and the line can close sooner on busy nights. On stormy days, Bentleyville posts any closure on its homepage and Facebook page, usually by 3 pm.",
+"host": [
+"Bentleyville Tour of Lights",
+"https://www.bentleyvilleusa.org/plan-your-trip-to-bentleyville/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Bentleyville Tour of Lights in Duluth",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "700 W Railroad St, Duluth, MN 55802",
+"from": "/christmas-events/duluth-mn"
+},
+{
+"slug": "the-nutcracker-a-duluth-tale-mn",
+"raw_name": "The Nutcracker: A Duluth Tale",
+"town": "Duluth",
+"tag": "Holiday show",
+"venue": "DECC Symphony Hall",
+"street": "350 Harbor Dr",
+"loc": "Duluth",
+"zip": "55802",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Fri December 11 (7 pm), Sat December 12 (3 pm) and Sun December 13 (3 pm), 2026",
+"cost": "Tickets through Ticketmaster or the Minnesota Ballet box office",
+"free": false,
+"ages": "Family",
+"body": [
+"As Clara&rsquo;s Nutcracker doll comes to life, she travels through a whimsical world of leaping lumberjacks, dancing gingerbreads and swirling snowflakes set against Duluth&rsquo;s landscape. Tchaikovsky&rsquo;s score is played live by the Duluth Superior Symphony Orchestra.",
+"The ballet has three performances at DECC Symphony Hall: Friday, December 11, 2026, at 7:00 pm, and Saturday, December 12 and Sunday, December 13 at 3:00 pm. Tickets are sold through Ticketmaster, and the listing notes that calling the Minnesota Ballet Box Office at 218-733-7570 saves more than $20 per ticket in fees."
+],
+"tip": "Calling the ballet box office at 218-733-7570 avoids Ticketmaster fees. The afternoon shows suit younger kids.",
+"host": [
+"Minnesota Ballet",
+"https://visitduluth.com/event/minnesota-ballet-the-nutcracker-a-duluth-tale/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker: A Duluth Tale",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "350 Harbor Dr, Duluth, MN 55802",
+"from": "/christmas-events/duluth-mn"
+},
+{
+"slug": "wild-santa-5k-and-reindeer-run-duluth-mn",
+"raw_name": "Wild Santa 5K and Reindeer Run",
+"town": "Duluth",
+"tag": "Santa visit",
+"venue": "Wild State Cider",
+"street": "2515 W Superior St",
+"loc": "Duluth",
+"zip": "55806",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am to 1 pm",
+"cost": "$5 to $49",
+"free": false,
+"ages": "Kids 8 and under free in the Reindeer Run",
+"body": [
+"The Wild Santa 5K and Reindeer Run travels through the Lincoln Park Craft District and begins and finishes at Wild State Cider. Registration includes a Santa suit to run in, a post-race cider or non-alcoholic drink and entry to the all-ages after-party with holiday music in the taproom.",
+"Children 8 and under can join the quarter-mile Reindeer Run for $5, giving little ones an uncommon opportunity to join a holiday fun run. Onlookers will see hundreds of Santas jogging through the neighborhood."
+],
+"tip": "The Reindeer Run starts at 9:30 am, before the 10 am 5K. Pick up suits at the taproom December 7 to 11; there is no race day pickup.",
+"host": [
+"Wild State Cider",
+"https://visitduluth.com/event/wild-santa-5k-reindeer-run/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Wild Santa 5K and Reindeer Run in Duluth",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2515 W Superior St, Duluth, MN 55806",
+"from": "/christmas-events/duluth-mn"
+},
+{
+"slug": "cozy-family-storytime-rochester-mn",
+"raw_name": "Cozy Family Storytime",
+"town": "Rochester",
+"tag": "Holiday story time",
+"venue": "Rochester Public Library",
+"street": "Auditorium, 101 2nd St SE",
+"loc": "Rochester",
+"zip": "55904",
+"d": [
+[
+"2026-12-23",
+"10:30",
+"11:00",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 10:30 to 11 am",
+"cost": "No fee listed",
+"free": false,
+"ages": "Children of all ages and their grown-ups",
+"body": [
+"Families are asked to bring slippers and fuzzy blankets, and the half hour is filled with books, rhymes, songs and fun in a warm and snuggly setting.",
+"The program takes place Wednesday, December 23, 2026, from 10:30 to 11:00 am in the Auditorium. The library says it is open to children of all ages and their grown-ups, and it is tagged for youth ages 0 to 5, youth ages 6 to 12 and families. The page describes the theme as cozy rather than specifically holiday, and it lists no fee or registration."
+],
+"tip": "Bring a blanket and slippers to get cozy on the floor.",
+"host": [
+"Rochester Public Library",
+"https://rochesterpubliclibrary.librarymarket.com/event/cozy-family-storytime-0"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cozy Family Storytime in Rochester",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Auditorium, 101 2nd St SE, Rochester, MN 55904",
+"from": "/christmas-events/rochester-mn"
+},
+{
+"slug": "noon-years-eve-party-rochester-mn",
+"raw_name": "Noon Year's Eve Party",
+"town": "Rochester",
+"tag": "Holiday crafts",
+"venue": "Rochester Public Library",
+"street": "Auditorium, 101 2nd St SE",
+"loc": "Rochester",
+"zip": "55904",
+"d": [
+[
+"2026-12-31",
+"11:30",
+"12:30",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 11:30 am to 12:30 pm",
+"cost": "No fee listed",
+"free": false,
+"ages": "Youth ages 0 to 12 and families",
+"body": [
+"During the hour, kids make crafts, dance and count down to noon in the library Auditorium.",
+"The party is on Thursday, December 31, 2026, from 11:30 am to 12:30 pm, and it is listed for little ones up to age 5, children 6 through 12 and whole families. Funding came from the Friends of the Rochester Public Library. Neither a fee nor a sign-up requirement is shown."
+],
+"tip": "The library shuts early on December 31, at 5 pm, so attend the party and save your evening plans for elsewhere.",
+"host": [
+"Rochester Public Library",
+"https://rochesterpubliclibrary.librarymarket.com/event/noon-years-eve-party-0"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Noon Year&rsquo;s Eve Party in Rochester",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Auditorium, 101 2nd St SE, Rochester, MN 55904",
+"from": "/christmas-events/rochester-mn"
+},
+{
+"slug": "snow-globe-dance-party-rochester-mn",
+"raw_name": "Snow Globe Dance Party",
+"town": "Rochester",
+"tag": "Holiday event",
+"venue": "Rochester Public Library",
+"street": "Auditorium, 101 2nd St SE",
+"loc": "Rochester",
+"zip": "55904",
+"d": [
+[
+"2026-12-21",
+"10:30",
+"11:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 10:30 to 11 am",
+"cost": "No fee listed",
+"free": false,
+"ages": "Youth ages 0 to 12 and families",
+"body": [
+"The listing asks families to bring their mittens and hats, which adds to the winter feel of the party.",
+"The dance party takes place Monday, December 21, 2026, from 10:30 to 11:00 am. It is tagged for youth ages 0 to 5, youth ages 6 to 12 and families, so siblings of different ages can dance together. The listing describes it as winter themed rather than a Christmas program, and it shows no fee or registration requirement."
+],
+"tip": "Bring mittens and hats to wear during the dance party.",
+"host": [
+"Rochester Public Library",
+"https://rochesterpubliclibrary.librarymarket.com/event/snow-globe-dance-party-1"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Snow Globe Dance Party in Rochester",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Auditorium, 101 2nd St SE, Rochester, MN 55904",
+"from": "/christmas-events/rochester-mn"
+},
+{
+"slug": "wee-wednesday-my-wee-christmas-tree-at-sargents-on-2nd-rochester-mn",
+"raw_name": "Wee Wednesday: My Wee Christmas Tree at Sargent's on 2nd",
+"town": "Rochester",
+"tag": "Kids craft class",
+"venue": "1811 2nd Street SW",
+"street": "Suite B",
+"loc": "Rochester",
+"zip": "55902",
+"d": [
+[
+"2026-12-16",
+"09:30",
+"10:30",
+""
+],
+[
+"2026-12-16",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 9:30 am and 10:30 am",
+"cost": "$15 class fee",
+"free": false,
+"ages": "Preschool and kindergarten",
+"body": [
+"Wee Wednesday is Sargent&rsquo;s class series for young children at its 2nd Street SW store in Rochester. In December the project is a wee Christmas tree. Each session lasts an hour.",
+"Kids decorate their own small Christmas tree with sparkly, bright trimmings. Each class includes a story and a tasty treat. The tree goes home with them."
+],
+"tip": "Pick the 9:30 session for early risers.",
+"host": [
+"Sargent&rsquo;s",
+"https://www.eventbrite.com/e/wee-wednesday-my-wee-christmas-tree-tickets-2001014855298"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Wee Wednesday: My Wee Christmas Tree at Sargent&rsquo;s on 2nd in Rochester",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Suite B, Rochester, MN 55902",
+"from": "/christmas-events/rochester-mn"
+},
+{
+"slug": "cpkc-holiday-train-kimball-mn",
+"raw_name": "CPKC Holiday Train: Kimball",
+"town": "Kimball",
+"tag": "Holiday lights",
+"venue": "Willow Creek Park",
+"street": "230 Main St. S.",
+"loc": "Kimball",
+"zip": "",
+"d": [
+[
+"2026-12-16",
+"21:00",
+"",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 9 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"11 to 18, 2026. It stops in Kimball at Willow Creek Park on Dec. 16 at 9 p.m."
+],
+"tip": "A 9 pm stop is late for little ones; times can change, so check the official CPKC schedule that day.",
+"host": [
+"CPKC",
+"https://www.exploreminnesota.com/article/holiday-train-rolls-into-minnesota"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "CPKC Holiday Train: Kimball",
+"ty": "lights train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "230 Main St. S., Kimball, MN ",
+"from": "/christmas-events/saint-cloud-mn"
+},
+{
+"slug": "stroia-dance-studios-presents-the-nutcracker-saint-cloud-mn",
+"raw_name": "Stroia Dance Studios presents The Nutcracker",
+"town": "Saint Cloud",
+"tag": "Holiday show",
+"venue": "Paramount Center for the Arts",
+"street": "913 West St. Germain Street",
+"loc": "Saint Cloud",
+"zip": "56301",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Fri December 11 (7 pm), Sat December 12 (2 pm) and Sun December 13 (2 pm), 2026",
+"cost": "$22 to $25, children 12 and under $18, plus fees",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tickets are $25 on the main floor, $23 in the front and side balconies, $22 in the upper balcony and $18 for children 12 and under, plus a $3.50 processing fee and a $0.50 historic preservation fee. Groups of 20 or more pay $22."
+],
+"tip": "The two afternoon shows are the easiest for young children.",
+"host": [
+"Paramount Center for the Arts",
+"https://paramountarts.org/event/stroia-dance-studios-presents-the-nutcracker26/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Stroia Dance Studios presents The Nutcracker in Saint Cloud",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "913 West St. Germain Street, Saint Cloud, MN 56301",
+"from": "/christmas-events/saint-cloud-mn"
+}
+]
+}
