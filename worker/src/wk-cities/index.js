@@ -131,6 +131,7 @@ import venturaCountyCa from "./ventura-county-ca.js";
 import eastBayCa from "./east-bay-ca.js";
 import triValleyCa from "./tri-valley-ca.js";
 import montereyBayCa from "./monterey-bay-ca.js";
+import californiaCa from "./california-ca.js";
 import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
 import salemMidValleyOr from "./salem-mid-valley-or.js";
 import eugeneSpringfieldOr from "./eugene-springfield-or.js";
@@ -268,3 +269,5 @@ export const WK_CITIES = [
 WK_CITIES.push(midCitiesTx, friscoMckinneyTx, dentonLewisvilleTx, rockwallGarlandTx, waxahachieCedarHillTx);
 // Dec 9 2026: California pass 2 region guides (docs/california-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(eastBayCa, triValleyCa, montereyBayCa);
+// Dec 9 2026: the California state guide (pass 3), after every other California guide.
+WK_CITIES.push(californiaCa);
