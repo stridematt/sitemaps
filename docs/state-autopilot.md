@@ -409,3 +409,14 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A reused lead event's page carried only its first date (WinterFest at Kings Island), so the importer called it over. | Leave such a page off the state guide rather than guess its dates; fix the event page in its own pass. |
 | City guides filed every new suburb card under "Beyond Cleveland" on the weekend page. | Add areas for the suburbs to the city's `wk-cities` file (before the fallback, appended to `order`) and rerun its test. |
 | Pass 2 moved towns from the live state guide to two new region guides; with plain `guardMerge` their town pages would have answered 410 between the deploy and the publish. | `RTT_GUARD_FALLBACK[newGuide] = oldGuide` in `worker/src/index.js`: a guarded town goes to the old guide until the new one answers 200 (`ohredirects.test.mjs`). |
+
+## 19. Learnings (Indiana, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| "-in" is also India (`mumbai-in`, `new-delhi-in`, place `IN/...`). | List towns by `place_id LIKE 'US-IN/%'`; `rfLiveCities` leaves Indian cities out of "-in" (`IN_IND`); `inredirects.test.mjs` checks Indian pages stay put. |
+| A region name of 44 characters ("Clarksville, New Albany and Southern Indiana") made the guide heading fall back to the old form (`mdCity` reads at most about 40). | Keep a region's `name`/`inName` to 40 characters or fewer ("Clarksville and Southern Indiana"). |
+| Two landmarks never reached the description: "Wild Lights at the Fort Wayne Zoo" did not fit beside the long "in and near" lead, and "Carmel Christkindlmarkt" is on the Indianapolis weekend FAQ (leak check). | Check the description with the `guideSeo` harness; use a short searched form ("Fort Wayne Zoo Wild Lights", "Carmel’s Christkindlmarkt"). |
+| `build_region.py ... | head -1` killed the build by SIGPIPE before it wrote the page; the gate then judged stale pages. | Never pipe the build into `head`; log to a file and read it. |
+| A state with two time zones (Northwest Indiana and Evansville on Central). | A card can carry its own `tz` and `off` (`build_region.py`); other states build byte-identical. |
+| Derby Dinner Playhouse shows were on the Louisville guide and on event pages, all sold out. | Read the recheck's "sold out" context for every reused card too, not only the imported ones. |

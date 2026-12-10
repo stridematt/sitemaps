@@ -11545,6 +11545,25 @@ Object.assign(VA_GUIDE_NAMES, { "/new-york-events/nyc-boroughs/best-christmas-ac
   "/new-york-events/long-island/best-christmas-activities": "Long Island",
   "/new-york-events/westchester-hudson-valley/best-christmas-activities": "Westchester and the Hudson Valley" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-york|"));   // New York guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Indiana in one pass; docs/indiana-regions.md): 41 town pages go to the Indianapolis and
+   South Bend city guides, three region guides (Hamilton County, Fort Wayne, Southern Indiana) and the state guide, and
+   /christmas-events/indiana to the state guide, each redirect waiting until its guide is live (guardMerge). "-in" is also India
+   (mumbai-in, new-delhi-in): only the Indiana towns named here move. Kept apart from the other states' blocks so concurrent
+   state branches merge cleanly. */
+guardMerge("in", {
+  "/indiana-events/indianapolis/best-christmas-activities": ["beech-grove", "lawrence", "greenwood", "avon", "plainfield", "brownsburg", "danville", "greenfield", "franklin", "martinsville", "shelbyville", "lebanon"],
+  "/indiana-events/south-bend/best-christmas-activities": ["mishawaka", "notre-dame", "elkhart", "goshen"],
+  "/indiana-events/hamilton-county/best-christmas-activities": ["carmel", "fishers", "westfield", "noblesville", "zionsville"],
+  "/indiana-events/fort-wayne/best-christmas-activities": ["fort-wayne", "new-haven"],
+  "/indiana-events/southern-indiana/best-christmas-activities": ["clarksville", "new-albany", "jeffersonville", "charlestown", "corydon"],
+  "/indiana-events/best-christmas-activities": ["evansville", "lafayette", "kokomo", "muncie", "anderson", "bloomington", "nashville", "terre-haute", "greensburg", "gary", "crown-point", "valparaiso", "portage"]
+}, "indiana", "/indiana-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/indiana-events/best-christmas-activities": "Indiana",
+  "/indiana-events/indianapolis/best-christmas-activities": "Indianapolis", "/indiana-events/south-bend/best-christmas-activities": "South Bend",
+  "/indiana-events/hamilton-county/best-christmas-activities": "Carmel, Fishers and Hamilton County",
+  "/indiana-events/fort-wayne/best-christmas-activities": "Fort Wayne and Northeast Indiana",
+  "/indiana-events/southern-indiana/best-christmas-activities": "Clarksville and Southern Indiana" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:indiana|"));   // Indiana guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
