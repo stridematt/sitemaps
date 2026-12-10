@@ -1878,8 +1878,9 @@ function wkInbound(html, path) {
   for (const ob of WK_MOVED) {
     const nb = wkNewBase(ob), C = WK_CITY[ob]; if (!nb || !C) continue;
     const ev = /^\/christmas-events\/[a-z0-9-]+$/.test(p) && p !== ob && (out.includes(`href="${nb}"`) || out.includes(`href="${ob}"`)) && /<p class="rvx-micro/.test(out);
-    // Dec 10 2026: on a state guide, only that guide's own weekend page (not the first region guide that names the state)
-    const st = C.state && p === C.state && nb === p;
+    // Dec 10 2026: on a new state guide (/<state>-events/best-christmas-activities), only that guide's own weekend page, not
+    // the first region guide that names the state; an old state page (/christmas-events/<state>) keeps its city's box
+    const st = C.state && p === C.state && (nb === p || !/^\/[a-z-]+-events\/best-christmas-activities$/.test(p));
     if (!ev && !st) continue;
     let k = -1;
     if (ev) { const m = out.search(/<p class="rvx-micro[^"]*"[^>]*>/); if (m > 0) k = out.indexOf("</p>", m) + 4;
