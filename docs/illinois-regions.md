@@ -69,7 +69,7 @@ the past ones and train rides.
 | Guides, city guide cards, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages) |
 | PR, SQL, publish, live check | done Dec 9: #997 merged, `il-pass1.sql` run; the five guides created published (cloned from the Naperville guide, no tags); Waukegan (49 cards) and Naperville (47) saved after an IndexedDB backup (`rtt-sqsp-sync`, store `backups`, key `<id>@<updatedOn>`), each stored block checked identical to the one the cards were built on. Live: every guide and weekend page 200 and indexable, weekend pages opened twice, town redirects land on their guides, Champaign and `/christmas-events/illinois` unchanged |
 | Phone check | done Dec 9 at 390px: CLS 0, no overflow on all ten pages; the only text under 12px is a third-party verification badge (`verification-gdbrBadgeText`, 11px) injected site-wide, on some loads (`tools/regions/il/phone.json`, `phone-notes.md`) |
-| Pass 2 (state guide, downstate, `/christmas-events/illinois`) | to do |
+| Pass 2 (state guide, downstate, `/christmas-events/illinois`) | built Dec 10 (see "Pass 2" below): guide, weekend settings, guarded merge, `il-pass2.sql`, gate 10 of 11 (phone after publishing); one PR |
 
 ## Files
 
@@ -78,3 +78,54 @@ the past ones and train rides.
 `reg_il_base.py`, `reg_ns.py`, `reg_nw.py`, `reg_dp.py`, `reg_fv.py`, `reg_sw.py`, `mk_wk.py`, `flagship_cards.py` (city guide
 cards), `gate.json`, `il-pass1.sql` (the one SQL file: the merge, then the region rows), `pages/` (the five guides and the
 Waukegan and Naperville stored blocks with the new cards).
+
+## Pass 2: the state guide (Dec 10 2026)
+
+`/illinois-events/best-christmas-activities`, 59 cards: 53 for its own towns and 6 lead events reused from the Chicagoland guides (the Romeoville
+Festival of Lights, Lightscape, Oak Brook Winter Lights, Peck Farm Winter Wonder Lights, Willow Hill Lights, Christkindlmarket Aurora). The Chicago,
+Naperville and Waukegan city guides keep their own cards; the weekend pool counts every guide, so the live title, H1 and description count the state.
+
+- **Towns** (`split2.json`, D1 Dec 10): rockford (13 live event pages), freeport (3), dekalb (7), peoria (14), east-peoria (3), pekin (3),
+  champaign (23), bloomington (1), normal (3), springfield (18), decatur (0), kankakee (18), moline (2), belleville (3), edwardsville (4),
+  alton (2), carbondale (3), and `/christmas-events/illinois` (no D1 row). No cluster reaches the 15-event floor once past events are off:
+  Champaign, Urbana and Monticello keep 12 upcoming, Peoria and East Peoria 11 (with Pekin's none), Rockford, Belvidere, Freeport and DeKalb 11,
+  Springfield 9, Kankakee 6, the Metro East 5. So every downstate town is on the state guide. Peoria (town page 914 impressions, 32 clicks) and
+  Champaign are the candidates for region guides next season.
+- **Download and import**: 116 event bodies from the Squarespace site domain at one every 7.5 seconds (`rows2.json`), imported with
+  `ev_import_state.py` for a December 11 publish (`events_import2.json`); `events_left2.json` lists the 42 that were over and the rest.
+  Two pages the importer could not read are hand cards (`HAND2`): Santa&rsquo;s Station in Normal (no host link on the page) and the Laser
+  Nutcracker at the Peoria Riverfront Museum (another card shared its host page and date). Events whose last date is December 11 are left off.
+- **Chicagoland orphans**: 15 live event pages with Chicagoland slugs had `city_path` NULL in D1. Ten answer 404 on Squarespace (D1 rows with no
+  post), two are already Chicago cards, and three are real: Storytime with Black Santa (Arlington Heights) now on the Northwest Suburbs guide,
+  the Bensenville and Villa Park Santa letters on the DuPage County guide. Those two pass 1 guides are rebuilt (cards over before December 11 come
+  off them on the way) and need republishing.
+- **Recheck** (`host_checks2.json`, `recheck2.json`): plain fetch one host every 3 seconds, then each doubtful page read again. 5 dropped (the
+  Freeport holiday run is cancelled; Kidzeum&rsquo;s breakfast and the Santa Claus Holiday Tea are sold out; two Peoria library crafts are full),
+  8 carried, 4 no longer free (three Peoria library programs and the Kankakee parade list no price), and text and prices brought to the host on
+  Allerton&rsquo;s GLOW ($10 a vehicle after opening weekend), Henson Robinson&rsquo;s Zoo Lights and the Belleville and East Peoria cards. The
+  reused Chicagoland cards were rechecked too. `il-pass2.sql` sets the D1 free flags to match every card (editions and page_detail).
+- **New event page**: Santa at the Transfer House in Decatur (RTT-0099301, noindex; `ev_new2.py`, `pages/santa-at-the-transfer-house-decatur-il.html`):
+  Decatur&rsquo;s town page has 639 impressions and 23 clicks but no upcoming event on the site. Facts from Visit Decatur&rsquo;s Home for the
+  Holidays page, Dec 10. Next free number: RTT-0099302 (other states took blocks above 99100 the same day; check before reusing).
+- **Head terms** (Search Console, 28 days to Dec 10): statewide searches are Christmas trains (the Monticello ride page) and parades that are over
+  (Peoria&rsquo;s Santa Claus Parade 566). The guide takes "christmas events illinois" and leads with Holiday GLOW at Allerton Park; the weekend page
+  takes "christmas events this weekend illinois" and leads with Light Up the Park in Chatham. `guideSkip`: the Chicagoland guides&rsquo; leads,
+  parades and the Monticello train rides.
+- **Weekend**: `illinois-il.js` pools all eight Illinois guides (`poolTop` 50); no Illinois weekend page ranks strongly on its own, so no `wkLeave`.
+- **Israel**: "-il" is also Israel (Nazareth, Jerusalem, Haifa event pages). The redirects list towns by name, and `rfLiveCities` now leaves
+  Israeli cities out of Illinois&rsquo; Christmas Live chips (`IL_ISR`, checked in `ilredirects.test.mjs`).
+- **D1 note**: five pass 1 town pages (Berwyn, Cicero, Deerfield, Homewood, South Elgin) were live again on Dec 10; `il-pass2.sql` sets them gone.
+- **SQL**: `il-pass2.sql` (`mk_pass2_sql.py`: merge, the five town pages, the guide rows and listings, the orphans, the free flags), dry run ok.
+
+### After the SQL runs (pass 2)
+
+1. Check D1: no live town page left in Illinois; `SELECT path FROM pages WHERE path LIKE '/illinois-events/%' AND status='live'` lists the state guide.
+2. Create the state guide post, published (`RRP.createGuide`, template another Illinois guide), urlId `best-christmas-activities`, title
+   "Christmas Events in Illinois for Kids, Families and Couples (2026): Rockford, Peoria, Champaign, Springfield and Every Chicagoland Guide",
+   SEO fields from `reg_il.py`, file `pages/illinois-guide.html`. Create the event page `santa-at-the-transfer-house-decatur-il` from its `.meta.json`.
+3. Republish the Northwest Suburbs and DuPage County guides (`RRP.republish`, `pages/northwest-suburbs-guide.html`, `pages/dupage-county-guide.html`).
+4. Live check the guide and its weekend page (twice), a few downstate redirects and `/christmas-events/illinois`, then the phone check at 390px.
+
+Files added in pass 2: `split2.json`, `rows2.json`, `events_import2.json`, `events_left2.json`, `host_checks2.json`, `recheck2.json`,
+`recheck_gate.json`, `free_d1.json`, `ev_new2.py`, `reg_il.py`, `mk_pass2_sql.py`, `il-pass2.sql`, `events/`, `pages/illinois-guide.html`,
+`pages/santa-at-the-transfer-house-decatur-il.html` and `.meta.json`.

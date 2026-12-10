@@ -300,6 +300,11 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-q svg{flex:none}
 .rx-qt{min-width:0}.rx-qt small{font:600 15px/1.2 "Nunito",sans-serif;color:var(--mut)}
 .rx-btn{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--grn);background:var(--grn);color:#fff;font:800 15px/1 "Nunito",sans-serif;cursor:pointer;box-shadow:0 2px 0 #173a2b}
+.rx-find .rx-loc{width:100%;max-width:520px;min-height:58px;font-size:18px;background:var(--red);border-color:var(--red)}
+.rx-find .rx-loc:hover{background:#9c372e;border-color:#9c372e}
+.rx-find .rx-loc[disabled]{opacity:.8;cursor:progress}
+.rx-locn{margin:10px 0 0;font-size:15px;color:var(--mut)}
+.rtt-post.rtt-post .rx .rx-locn a{color:var(--ink)!important;font-weight:700;text-decoration:underline}
 .rx-btn:hover{background:#1d4a35}.rx-btn:focus-visible,.rx-q:focus-visible,.rx-chip:focus-visible,.rx-go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .rx-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none!important;margin:14px 0 0!important;padding:0!important}
 .rx-chips li{margin:0!important;padding:0!important}.rx-chips li::before{display:none!important}
@@ -351,7 +356,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-tlist a{font-weight:800}
 .rx-tlist small{display:block;opacity:.85;font-size:14px;margin-top:2px}
 .rx-train :focus-visible{outline:3px solid #f3d9a4;outline-offset:2px}
-.rx-near{margin:18px 0 0;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.rx-near{scroll-margin-top:calc(var(--header-height,120px) + 130px);margin:18px 0 0;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line)}
 .rtt-post.rtt-post .rx .rx-near h2{margin:0 0 10px!important;font-size:22px!important}
 .rx-band{margin:40px 0 0;padding:22px;border-radius:22px;background:#172235;color:#fff}
 .rtt-post.rtt-post .rx .rx-band h2,.rtt-post.rtt-post .rx .rx-band p{color:#fff!important}
@@ -438,6 +443,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 @media (max-width:560px){.rx-cards--sec>li:nth-child(n+4){display:none}.rx-chips--sm>li:nth-child(n+7){display:none}.rx-s.is-open .rx-chips--sm>li{display:block}.rx-s.is-open .rx-cards--sec>li{display:block}.rx-show{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font:800 14.5px/1 "Nunito",sans-serif;color:var(--ink);cursor:pointer}.rx-s.is-open .rx-show{display:none}.rx-qt small{display:none}}
 @media (max-width:560px){.rx{padding:calc(max(var(--header-height,108px),108px) + 12px) 12px 48px!important}.rx-hero{padding:20px 16px}.rx-btn{flex:1 1 auto}.rx-band{padding:18px}}`;
 
+const PIN_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const SEARCH_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 
 function agesText(a) {
@@ -538,9 +544,9 @@ export function bodyHtml(M, opts = {}) {
 <h1 class="rx-h1">${h1}</h1>
 <p class="rx-deck">${esc(deck)}</p>
 <p class="rx-stat"><b>${fmtN(T.n)}</b> Christmas experiences in <b>${fmtN(T.countries)}</b> countries${sea.on ? `, <b>${fmtN(T.beforeXmas)}</b> still bookable before Christmas` : ""}.</p>
-<div class="rx-find" role="search" aria-label="Find Christmas experiences">
-<a class="rx-q" href="/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="exp_hero">${SEARCH_SVG}<span class="rx-qt">Search a city or ZIP<small>, or lights, Santa, sleigh</small></span></a>
-<button class="rx-btn" type="button" data-rx-near>Near me</button></div>
+<div class="rx-find">
+<button class="rx-btn rx-loc" type="button" data-rx-near aria-controls="near">${PIN_SVG}<span data-rx-near-t>Show experiences near me</span></button>
+<p class="rx-locn">Share your location and we jump to what you can book nearby. Planning a trip? <a href="/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="exp_hero">Search a city or ZIP</a></p></div>
 <ul class="rx-chips rx-chips--jump" aria-label="Jump to a section">${printed.map((s) => `<li><a class="rx-chip" href="#${s.key}">${esc(s.short)}</a></li>`).join("")}${M.gifts.length >= MIN_SECTION ? `<li><a class="rx-chip" href="#gift">Give an experience</a></li>` : ""}<li><a class="rx-chip" href="#places">By city</a></li></ul>
 <p class="rx-by">Picked by <a href="/our-story">Kelsey and Matt</a> <span aria-hidden="true">·</span> Updated <time datetime="${esc(M.at)}">${shortUpd(M.at)}</time> <span aria-hidden="true">·</span> We may earn a small commission when you book, at no cost to you</p>
 </header>
@@ -610,22 +616,23 @@ function clientJs() {
 var CUR=${JSON.stringify(CUR)};function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ga(n,p){try{window.gtag&&window.gtag('event',n,Object.assign({transport_type:'beacon'},p||{}))}catch(x){}}
 R.addEventListener('click',function(ev){var sh=ev.target.closest&&ev.target.closest('[data-rx-show]');if(sh){var sc=sh.closest('.rx-s');sc.classList.add('is-open');sh.setAttribute('aria-expanded','true');var li=sc.querySelectorAll('.rx-cards--sec>li')[3];if(li){var g=li.querySelector('.rx-go');if(g)g.focus()}return}var a=ev.target.closest&&ev.target.closest('[data-rx-book]');if(a)ga('experience_book',{section:a.getAttribute('data-rx-book'),partner:a.getAttribute('data-partner')})});
-var nb=R.querySelector('[data-rx-near]'),box=R.querySelector('#near'),out=R.querySelector('[data-rx-near-out]'),sub=R.querySelector('[data-rx-near-sub]');
+var nb=R.querySelector('[data-rx-near]'),nt=R.querySelector('[data-rx-near-t]'),box=R.querySelector('#near'),out=R.querySelector('[data-rx-near-out]'),sub=R.querySelector('[data-rx-near-sub]');
 function card(o){var img=o.image?'<a class="rx-img" href="'+e(o.book)+'" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><img src="'+e(o.image)+'" alt="" loading="lazy" width="560" height="315" onerror="this.parentNode.remove()"></a>':'';
 var f=[o.price,o.duration,o.ages,o.next?('Next date '+new Date(o.next+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})):'',o.mi?(o.mi+' mi away'):''].filter(Boolean);
 var few=o.left&&o.left<=3?'<li class="rx-few">Only '+(o.left===1?'1 date':o.left+' dates')+' left</li>':'';
 return '<li data-w="'+e(o.w||'')+'" data-a="'+e(o.a||'')+'"><article class="rx-card">'+img+'<div class="rx-body"><p class="rx-k">'+e(o.sec)+' · '+e((o.place||'').replace(/^Near /,'near '))+'</p><h3 class="rx-n">'+e(o.name)+'</h3>'+(o.blurb?'<p class="rx-b">'+e(o.blurb)+'</p>':'')+'<ul class="rx-facts">'+few+f.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ul><div class="rx-acts"><a class="rx-go" href="'+e(o.book)+'" target="_blank" rel="sponsored nofollow noopener" data-rx-book="exp_near" data-partner="'+e(o.partner)+'">'+e(o.cta)+'</a>'+(o.guide&&o.guideName?'<a class="rx-city" href="'+e(o.guide)+'">More in '+e(o.guideName)+'</a>':'')+'</div></div></article></li>'}
 function paint(j,exact){if(!j||!j.offers||!j.offers.length){if(exact){box.hidden=false;sub.textContent='';out.innerHTML='<p>We do not have experiences to book within about 40 miles of you yet. Try searching a bigger city nearby, or see <a href="/christmas-events-for-kids">free Christmas events near you</a>.</p>'}return false}
-var w=j.where&&!exact?(' around '+e(j.where)):exact?' near you':'';box.hidden=false;
+var w=j.where&&!exact?(' around '+e(j.where)):exact?' of you':'';box.hidden=false;
 sub.innerHTML=e(j.n)+' to book within about 40 miles'+w+'.'+(exact?'':' <button type="button" class="rx-lnk" data-rx-exact>Use my exact location</button>');
 var ks=(j.kinds||[]).map(function(k){return '<li><a class="rx-chip" href="#'+e(k.key)+'">'+e(k.label)+' <small>'+e(k.n)+'</small></a></li>'}).join('');
 out.innerHTML='<ul class="rx-cards">'+j.offers.map(card).join('')+'</ul>'+(j.guide?'<p class="rx-fine"><a class="rx-more" href="'+e(j.guide.path)+'">Everything in '+e(j.guide.name)+': experiences and free Christmas events →</a></p>':'')+(ks?'<ul class="rx-chips rx-chips--sm" aria-label="Kinds near you">'+ks+'</ul>':'');
 var x=sub.querySelector('[data-rx-exact]');if(x)x.addEventListener('click',exactLoc);if(R.__rxApply)R.__rxApply();return true}
 function get(q,exact){return fetch('/experiences/near.json'+(q||''),{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){var ok=paint(j,exact);if(ok)ga('experience_near_shown',{exact:!!exact,n:j.n});return ok})}
-function exactLoc(){if(!navigator.geolocation){box.hidden=false;out.innerHTML='<p>Your browser cannot share a location. Search your city instead.</p>';return}
-if(nb){nb.disabled=true;nb.textContent='Finding you…'}ga('experience_near',{});
-navigator.geolocation.getCurrentPosition(function(p){get('?lat='+p.coords.latitude.toFixed(2)+'&lng='+p.coords.longitude.toFixed(2),true).then(function(){if(nb){nb.disabled=false;nb.textContent='Near me'}box.scrollIntoView({behavior:'smooth',block:'start'})}).catch(function(){if(nb){nb.disabled=false;nb.textContent='Near me'}})},
-function(){if(nb){nb.disabled=false;nb.textContent='Near me'}box.hidden=false;out.innerHTML='<p>No problem. Search your city or ZIP instead.</p>'},{timeout:10000,maximumAge:600000})}
+function jump(){box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'})}
+function exactLoc(){if(!navigator.geolocation){out.innerHTML='<p>Your browser cannot share a location. <a href="/christmas-events-for-kids" data-rtt-ss-open data-rtt-ss-how="exp_near_fail">Search your city or ZIP</a> instead.</p>';jump();return}
+if(nb){nb.disabled=true;nt.textContent='Finding you…'}ga('experience_near',{});
+navigator.geolocation.getCurrentPosition(function(p){get('?lat='+p.coords.latitude.toFixed(2)+'&lng='+p.coords.longitude.toFixed(2),true).then(function(){if(nb){nb.disabled=false;nt.textContent='Show experiences near me'}jump()}).catch(function(){if(nb){nb.disabled=false;nt.textContent='Show experiences near me'}})},
+function(){if(nb){nb.disabled=false;nt.textContent='Show experiences near me'}out.innerHTML='<p>No problem. <a href="/christmas-events-for-kids" data-rtt-ss-open data-rtt-ss-how="exp_near_fail">Search your city or ZIP</a> instead.</p>';jump()},{timeout:10000,maximumAge:600000})}
 if(nb)nb.addEventListener('click',exactLoc);
 function trains(){var tb=R.querySelector('[data-rx-train-out]');if(!tb)return;
 fetch('/christmas-train-rides/near.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.stName||!j.stRides||!j.stRides.length)return;
@@ -655,6 +662,13 @@ try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(x){}}
 [].forEach.call(R.querySelectorAll('details[data-rx-sec]'),function(d){d.addEventListener('toggle',function(){if(!d.open)return;adIn(d);ga('experience_section_open',{section:d.getAttribute('data-rx-sec')})})});
 function openTo(h){var t=h&&R.querySelector(h);var d=t&&t.querySelector('details[data-rx-sec]');if(d&&!d.open)d.open=true}
 R.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
+/* Dec 10 2026: one GA4 event per paid booking click, named by seller (GA4 names allow letters, digits and underscores
+   only): experiences_fareharbor_paid and experiences_viator_paid. Capture phase, so it fires before the booking sheet
+   takes the click; the cards painted later by Near you are covered too. */
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="/__rtt/book/"]');if(!a||!R.contains(a))return;
+var h=a.getAttribute('href')||'',id='';try{id=decodeURIComponent(h.split('/__rtt/book/')[1].split('?')[0])}catch(x){}
+var p=id.split(':')[0];if(p!=='fareharbor'&&p!=='viator')return;var fm=/[?&]from=([^&#]*)/.exec(h),sec=a.closest('[data-rx-sec],section[id]'),card=a.closest('article'),nm=card&&card.querySelector('.rx-n');
+ga('experiences_'+p+'_paid',{offer_id:id,partner:p,placement:fm?fm[1]:'',section:sec?(sec.getAttribute('data-rx-sec')||sec.id):'',item_name:nm?nm.textContent.slice(0,100):'',link_url:location.origin+h})},true);
 if(location.hash&&/^#[a-z]+$/.test(location.hash))openTo(location.hash);
 var f=R.querySelector('[data-rx-notify]'),msg=R.querySelector('[data-rx-msg]');
 if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var em=f.email.value.trim();if(!em)return;var b=f.querySelector('button');b.disabled=true;
@@ -754,17 +768,19 @@ async function modelCached(db, now) {
   if (M.total.n >= MIN_TOTAL) MEM = { at: now, M };
   return M;
 }
+const NEAR_MAX = 120;
 export function nearFrom(M, pt, where) {
   const R = 60;
   const xs = M.all.filter((o) => o.lat != null && o.lng != null).map((o) => ({ o, km: kmBetween(pt.lat, pt.lng, o.lat, o.lng) })).filter((x) => x.km <= R);
   xs.sort((a, b) => (a.km > 25) - (b.km > 25) || (b.o.provider === "fareharbor") - (a.o.provider === "fareharbor") || b.o.ok - a.o.ok || b.o.clicks - a.o.clicks || a.km - b.km);
-  const ops = new Set(), out = [];
+  // Dec 10 2026 (Matt: "it should show all the experiences when i have my location"): every experience within reach,
+  // up to NEAR_MAX. The first six stay one per operator so the top row is varied; the rest follow in the same order.
+  const ops = new Set(), out = [], rest = [];
   for (const x of xs) {
     const op = x.o.operator || x.o.id;
-    if (ops.has(op)) continue;
-    ops.add(op); out.push(x);
-    if (out.length >= 6) break;
+    if (out.length < 6 && !ops.has(op)) { ops.add(op); out.push(x); } else rest.push(x);
   }
+  out.push(...rest.slice(0, NEAR_MAX - out.length));
   const g = M.allGuides.filter((c) => c.lat != null).map((c) => ({ c, km: kmBetween(pt.lat, pt.lng, c.lat, c.lng) })).filter((x) => x.km <= 80).sort((a, b) => a.km - b.km)[0];
   const secs = {};
   for (const x of xs) if (x.o.sec) secs[x.o.sec] = (secs[x.o.sec] || 0) + 1;

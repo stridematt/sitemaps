@@ -10903,6 +10903,8 @@ __name(eveNoGoogle, "eveNoGoogle");
 var RTT_NOINDEX = new Set([
   // Dec 10 2026, Pennsylvania pass 2 (docs/pennsylvania-regions.md): the new state guide event pages stay out of Google, as every event page
   "/christmas-events/holiday-lights-on-the-lake-at-lakemont-park-altoona-pa", "/christmas-events/koziars-christmas-village-bernville-pa",
+  // Dec 10 2026, Illinois pass 2 (docs/illinois-regions.md): the new Decatur event page stays out of Google, as every event page
+  "/christmas-events/santa-at-the-transfer-house-decatur-il",
   // Dec 10 2026, Ohio pass 2 (docs/ohio-regions.md): the new Dayton and Toledo event pages stay out of Google, as every event page
   "/christmas-events/a-carillon-christmas-dayton-oh", "/christmas-events/legendary-lights-of-historic-clifton-mill-clifton-oh",
   "/christmas-events/dayton-holiday-festival-santa-saturdays-dayton-oh", "/christmas-events/holidays-at-the-manor-house-toledo-oh",
@@ -11281,6 +11283,33 @@ guardMerge("fl", {
 });
 Object.assign(VA_GUIDE_NAMES, {"/florida-events/sanford/best-christmas-activities": "Sanford and Seminole County", "/florida-events/lake-county/best-christmas-activities": "Clermont and Lake County", "/florida-events/space-coast/best-christmas-activities": "Melbourne and the Space Coast", "/florida-events/orlando/best-christmas-activities": "Orlando", "/florida-events/port-orange/best-christmas-activities": "Port Orange"});
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:florida|"));
+/* Dec 10 2026 (Matt, state autopilot, Florida finish; docs/florida-regions.md): every Florida town page pass 1 left goes to a
+   guide: three new region guides (Fort Lauderdale and Broward, Lakeland and Polk County, Spring Hill and the Nature Coast), the
+   Miami, West Palm Beach, Port Saint Lucie, Fort Myers, Sarasota, Tampa, St. Petersburg and Jacksonville city guides, and the
+   new Florida state guide, which also takes /christmas-events/florida. Each redirect waits until its guide is live (guardMerge).
+   Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("fl", {
+  "/florida-events/fort-lauderdale/best-christmas-activities": ["fort-lauderdale", "pompano-beach", "plantation", "coral-springs", "davie", "pembroke-pines", "dania-beach", "hollywood", "sunrise", "deerfield-beach", "miramar", "weston", "cooper-city", "hallandale-beach", "tamarac"],
+  "/florida-events/lakeland/best-christmas-activities": ["lakeland", "winter-haven", "bartow", "auburndale", "lake-wales", "haines-city"],
+  "/florida-events/spring-hill/best-christmas-activities": ["spring-hill", "brooksville", "new-port-richey", "zephyrhills", "inverness"],
+  "/florida-events/miami/best-christmas-activities": ["coral-gables", "miami-beach", "doral", "hialeah", "kendall", "homestead", "aventura", "miami-springs", "palmetto-bay", "pinecrest", "north-miami-beach", "cutler-bay", "key-biscayne", "miami-gardens", "hialeah-gardens", "miami-lakes", "north-miami", "south-miami"],
+  "/florida-events/west-palm-beach/best-christmas-activities": ["palm-beach", "boca-raton", "boynton-beach", "palm-beach-gardens", "wellington", "jupiter", "greenacres-city", "royal-palm-beach"],
+  "/florida-events/port-saint-lucie/best-christmas-activities": ["stuart", "fort-pierce", "palm-city"],
+  "/florida-events/fort-myers/best-christmas-activities": ["cape-coral", "bonita-springs", "north-fort-myers", "punta-gorda", "port-charlotte"],
+  "/florida-events/sarasota/best-christmas-activities": ["bradenton", "holmes-beach", "ellenton", "venice", "north-port", "englewood"],
+  "/florida-events/tampa/best-christmas-activities": ["brandon", "riverview", "plant-city", "wesley-chapel", "temple-terrace"],
+  "/florida-events/st-petersburg/best-christmas-activities": ["gulfport", "pinellas-park", "seminole", "largo", "clearwater", "dunedin", "safety-harbor", "oldsmar", "palm-harbor", "tarpon-springs"],
+  "/florida-events/jacksonville/best-christmas-activities": ["jacksonville-beach", "ponte-vedra", "fernandina-beach", "orange-park", "fleming-island", "green-cove-springs", "middleburg", "keystone-heights"],
+  "/florida-events/best-christmas-activities": ["tallahassee", "pensacola", "navarre", "fort-walton-beach", "panama-city", "st-augustine", "palm-coast", "ocala", "palatka"]
+}, "florida", "/florida-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/florida-events/best-christmas-activities": "Florida",
+  "/florida-events/fort-lauderdale/best-christmas-activities": "Fort Lauderdale and Broward County",
+  "/florida-events/lakeland/best-christmas-activities": "Lakeland and Polk County",
+  "/florida-events/spring-hill/best-christmas-activities": "Spring Hill and the Nature Coast",
+  "/florida-events/miami/best-christmas-activities": "Miami", "/florida-events/west-palm-beach/best-christmas-activities": "West Palm Beach",
+  "/florida-events/port-saint-lucie/best-christmas-activities": "Port Saint Lucie", "/florida-events/fort-myers/best-christmas-activities": "Fort Myers",
+  "/florida-events/sarasota/best-christmas-activities": "Sarasota", "/florida-events/tampa/best-christmas-activities": "Tampa",
+  "/florida-events/st-petersburg/best-christmas-activities": "St. Petersburg", "/florida-events/jacksonville/best-christmas-activities": "Jacksonville" });
 /* Dec 9 2026 (Matt, state autopilot pass 1, the Dallas and Fort Worth suburbs; docs/texas-regions.md): 48 town pages go to
    five region guides, and six with no upcoming events to the Dallas and Fort Worth city guides, each redirect waiting until
    its guide is live (guardMerge). /christmas-events/texas and the rest of the state wait for the later passes. Kept apart
@@ -11458,6 +11487,14 @@ Object.assign(VA_GUIDE_NAMES, { "/illinois-events/north-shore/best-christmas-act
   "/illinois-events/chicago/best-christmas-activities": "Chicago", "/illinois-events/naperville/best-christmas-activities": "Naperville",
   "/illinois-events/waukegan/best-christmas-activities": "Waukegan" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:illinois|"));   // Illinois guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Illinois pass 2; docs/illinois-regions.md): the state guide takes every town page pass 1
+   left (Rockford, Freeport and DeKalb; Peoria, East Peoria and Pekin; Champaign, Bloomington, Normal, Springfield and Decatur;
+   Kankakee; Moline; the Metro East and Carbondale), and /christmas-events/illinois goes to it, each redirect waiting until the
+   guide is live (guardMerge). */
+guardMerge("il", {
+  "/illinois-events/best-christmas-activities": ["rockford", "freeport", "dekalb", "peoria", "east-peoria", "pekin", "champaign", "bloomington", "normal", "springfield", "decatur", "kankakee", "moline", "belleville", "edwardsville", "alton", "carbondale"]
+}, "illinois", "/illinois-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/illinois-events/best-christmas-activities": "Illinois" });
 /* Dec 9 2026 (Matt, state autopilot pass 1; docs/wisconsin-regions.md): 33 town pages go to three region guides (Madison,
    Green Bay and the Fox Cities, Janesville) and the Milwaukee city guide, each redirect waiting until its guide is live
    (guardMerge). /christmas-events/wisconsin and the rest of the state (Eau Claire, Baraboo, Kenosha, Racine and others) wait

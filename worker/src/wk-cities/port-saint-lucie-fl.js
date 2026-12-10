@@ -18,6 +18,8 @@ export default {
     if (A1.includes(z)) return "St. Lucie West and Tradition";
     if (A2.includes(z)) return "Fort Pierce";
     if (A3.includes(z)) return "Stuart and Jensen Beach";
+    if (["34945", "34946", "34947", "34949", "34950", "34951", "34981", "34982"].includes(z)) return "Fort Pierce";   // Dec 10 2026, Florida finish
+    if (["34990", "34991"].includes(z)) return "Stuart and Jensen Beach";   // Palm City
     return "Beyond Port St. Lucie"; },
   order: ["The Port District and the East Side", "St. Lucie West and Tradition", "Fort Pierce", "Stuart and Jensen Beach", "Beyond Port St. Lucie"],
   unit: "area",

@@ -24,6 +24,8 @@ export default {
     if (A4.includes(z)) return "Miami Beach and the Islands";
     if (A5.includes(z)) return "North Miami and Aventura";
     if (A6.includes(z)) return "Doral and Hialeah";
+    if (["33196", "33186", "33183"].includes(z)) return "South Dade";   // Dec 10 2026, Florida finish: Kendall
+    if (["33054", "33055", "33056"].includes(z)) return "North Miami and Aventura";   // Miami Gardens
     return "Beyond Miami"; },
   order: ["Downtown, Brickell and Wynwood", "Coral Gables and the Grove", "Little Havana and Westchester", "South Dade", "Miami Beach and the Islands", "North Miami and Aventura", "Doral and Hialeah", "Beyond Miami"],
   unit: "area",
