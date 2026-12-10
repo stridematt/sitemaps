@@ -207,6 +207,8 @@ import middleGeorgiaGa from "./middle-georgia-ga.js";
 import georgiaGa from "./georgia-ga.js";
 import johnsonCountyKs from "./johnson-county-ks.js";
 import kansasKs from "./kansas-ks.js";
+import northwestArkansasAr from "./northwest-arkansas-ar.js";
+import arkansasAr from "./arkansas-ar.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
@@ -405,3 +407,5 @@ WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
 WK_CITIES.push(tulsaOk, oklahomaOk);
 // Dec 10 2026: Kansas (state autopilot): the Overland Park and Johnson County guide and the state guide (docs/kansas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(johnsonCountyKs, kansasKs);
+// Dec 10 2026: Arkansas (state autopilot): the Fayetteville and Northwest Arkansas guide and the state guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northwestArkansasAr, arkansasAr);
