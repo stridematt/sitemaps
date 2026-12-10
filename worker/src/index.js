@@ -48,6 +48,7 @@ import { stripAds } from "./topstrip.js";   // Dec 9 2026: the phone strip says 
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
+import { EXP_PATHS, expServe } from "./experiences.js";   // Dec 10 2026: /experiences hub demo (noindex until Matt reviews)
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -12336,6 +12337,10 @@ var index_default = {
       const vm = env && env.CF_VERSION_METADATA;
       if (vm && vm.id && BUILD === "dev") BUILD = String(vm.id).slice(0, 10);
             const du = new URL(request.url);
+      // Dec 10 2026: the Christmas experiences hub (src/experiences.js). Returns null to fall through if it cannot build.
+      if (EXP_PATHS.has(du.pathname) && (request.method === "GET" || request.method === "HEAD")) {
+        try { const xr = await expServe(request, env, ctx, { mdShell, siteDiet, build: BUILD }); if (xr) return xr; } catch (e) { console.log("experiences", e && e.message); }
+      }
       if (du.pathname === BA_AVAIL_PATH && request.method === "GET") return await baAvail(request, ctx, fetch, Date.now(), env);
       if ((du.pathname === OFFERS_PATH || du.pathname === OFFERS_PATH + "/health") && request.method === "GET") return await offersApi(request, env, ctx);
       if (du.pathname.startsWith(BOOK_PATH) && request.method === "GET") return await bookRedirect(request, env, ctx);

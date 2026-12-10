@@ -1,0 +1,535 @@
+// src/experiences.js
+// The /experiences hub: Christmas experiences (lights tours, Santa, sleigh rides, cruises,
+// workshops, shows, walking tours) from OFFERS_DB, rendered at the edge into the site shell.
+//
+// Rules this page follows (see the hub plan):
+//  - Christmas trains never appear here. Anything tagged "train" stays in /christmas-train-rides.
+//  - "nonxmas" listings never appear here.
+//  - Only listings with our own blurb, a price and an open date are printed into the HTML.
+//    Everything else is reachable through site search and the Near me box (client side, not indexed).
+//  - Counts and prices are computed from live data at build time; the page says when it was updated.
+//  - One indexed URL: /experiences. Any query string is noindex, follow. /experiences.md is the twin for AI agents.
+//
+// Wired in src/index.js serve(), before the redirect tables. Sitemap: add `hx = expSitemap(hx)` only once
+// EXP_INDEXABLE is true (Matt reviews the page first, AGENTS.md rule 8).
+
+export const EXP_PATH = "/experiences";
+// Dec 10 2026: demo for Matt to try. Stays out of Google (noindex, header and meta) until he flips this.
+export const EXP_INDEXABLE = false;
+export const EXP_PATHS = new Set([EXP_PATH, EXP_PATH + "/", EXP_PATH + ".md"]);
+const SITE = "https://www.rallytakesthetrain.com";
+const BOOK = "/__rtt/book/";
+const REQ = "/rtt/search-request";
+const OFFERS_API = "/__rtt/offers";
+const BOOK_URL = "https://www.amazon.com/Rally-Takes-Train-Kelsey-Lizee/dp/B0BLJG8VKL";
+const VERSION = "exp1";
+const FRESH_H = { viator: 30 };
+const FRESH_DEFAULT = 14;
+const SLEIGH_RE = /sleigh|hay ?ride|wagon|carriage|horse|reindeer|pony|clydesdale/i;
+const MIN_PRICE_SAMPLE = 8; // show a typical US price only when at least this many US prices back it
+const MIN_SECTION = 3; // a section is printed only with at least this many qualifying cards
+const PER_SECTION = 6;
+const PICKS = 8;
+const MIN_TOTAL = 200; // below this the data is probably broken, not the season
+
+// Sections, in the order a listing is claimed (each listing is printed once on the page).
+// page: set to the type page's path once it is live with 20+ qualifying cards; until then tiles link to the section.
+export const EXP_SECTIONS = [
+  { key: "santa", label: "Meet Santa", short: "Santa", group: "xmas", q: "santa", page: "",
+    match: (k) => k.has("santa"), intro: "Breakfast with Santa, Santa on a boat, Santa at the farm: visits you book ahead, so there is no line." },
+  { key: "sleigh", label: "Sleigh rides, reindeer and Christmas farms", short: "Sleigh and reindeer", group: "xmas", q: "sleigh", page: "",
+    match: (k, o) => k.has("animals") || (k.has("ride") && SLEIGH_RE.test((o && o.name) || "")), intro: "Horse-drawn sleighs, wagon rides through the lights and farms where kids can meet the reindeer." },
+  { key: "cruise", label: "Christmas lights cruises and holiday boat rides", short: "Holiday cruise", group: "year", q: "boat", page: "",
+    match: (k) => k.has("water"), intro: "Boat parades, lights cruises and harbor rides with cocoa. The Christmas version of a year-round favorite." },
+  { key: "workshop", label: "Gingerbread, wreath and ornament workshops", short: "Workshop", group: "year", q: "gingerbread", page: "",
+    match: (k) => k.has("craft"), intro: "Make something to take home: gingerbread houses, wreaths, ornaments and cookies." },
+  { key: "show", label: "Christmas shows and elf experiences", short: "Show", group: "year", q: "show", page: "",
+    match: (k) => k.has("show"), intro: "Elf academies, holiday shows and interactive experiences, mostly indoors." },
+  { key: "lights", label: "Christmas lights tours", short: "Lights tour", group: "xmas", q: "lights", page: "",
+    match: (k) => k.has("lights"), intro: "Trolleys, buses, carriages and walking routes through the best Christmas lights in town." },
+  { key: "walk", label: "Holiday walking and history tours", short: "Walking tour", group: "year", q: "walking tour", page: "",
+    match: (k) => k.has("walk") || k.has("history"), intro: "Guided walks through decorated old towns, holiday history and festive neighborhoods." },
+  { key: "market", label: "Christmas market tours", short: "Market tour", group: "xmas", q: "christmas market", page: "",
+    match: (k) => k.has("market"), intro: "Guided visits to the Christmas markets, mostly in Europe." },
+];
+
+const CC = { US: "the US", GB: "the UK", CA: "Canada", FI: "Finland", DE: "Germany", FR: "France", ES: "Spain", IT: "Italy", AU: "Australia", AT: "Austria", PT: "Portugal", IE: "Ireland", NO: "Norway", BE: "Belgium", CH: "Switzerland", PL: "Poland", NZ: "New Zealand", SE: "Sweden", MX: "Mexico", NL: "the Netherlands", HU: "Hungary", DK: "Denmark", CZ: "the Czech Republic", IS: "Iceland" };
+const CUR = { USD: "$", CAD: "CA$", AUD: "A$", NZD: "NZ$", GBP: "£", EUR: "€" };
+
+// ---------- helpers ----------
+const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const fmtN = (n) => Number(n || 0).toLocaleString("en-US");
+const words = (s) => new Set(String(s || "").split(/\s+/).filter(Boolean));
+function localDay(tz, now) {
+  try { return new Intl.DateTimeFormat("en-CA", { timeZone: tz || "UTC", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(now)); }
+  catch (e) { return new Date(now).toISOString().slice(0, 10); }
+}
+function addDays(d, n) { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+function dayIndex(base, d) { return Math.round((Date.parse(d + "T12:00:00Z") - Date.parse(base + "T12:00:00Z")) / 864e5); }
+function openDates(base, mask, from, to) {
+  const out = [];
+  if (!base || !mask) return out;
+  for (let i = Math.max(0, dayIndex(base, from)); i < mask.length; i++) {
+    const d = addDays(base, i);
+    if (to && d > to) break;
+    if (mask[i] === "1") out.push(d);
+  }
+  return out;
+}
+const shortDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+const longDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+function median(xs) { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+const money = (n, cur) => (CUR[cur] || (cur ? cur + " " : "$")) + (n >= 100 ? Math.round(n) : Math.round(n));
+const plural = (n, one, many) => `${fmtN(n)} ${n === 1 ? one : many || one + "s"}`;
+const image = (img) => !img ? "" : /^https:\/\//.test(img) ? img : `https://cdn.filestackcontent.com/resize=width:560,height:315,fit:crop/${img}`;
+function titleCase(slug) {
+  const small = new Set(["of", "the", "and", "on", "in", "de", "la", "le"]);
+  return String(slug).split("-").map((w, i) => i && small.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+const NAMES = { lisboa: "Lisbon", bruxelles: "Brussels", medellin: "Medellín", munchen: "Munich", koln: "Cologne", wien: "Vienna", praha: "Prague", roma: "Rome", firenze: "Florence", sevilla: "Seville" };
+const AMBIG = new Set(["athens", "arlington", "birmingham", "cambridge", "paris", "portland", "springfield", "richmond", "columbus", "jackson", "aurora", "rochester", "kingston", "london", "manchester", "hamilton", "dublin", "berlin", "naples", "florence", "toledo", "lancaster", "york"]);
+export function guideName(path, fallback) {
+  const p = String(path || "");
+  let m = p.match(/^\/([a-z-]+)-events\/([a-z0-9-]+)\/best-christmas-activities$/);
+  if (m) {
+    const country = /^(united-kingdom|france|germany|italy|spain|portugal|ireland|canada|australia|mexico|british-columbia|ontario|quebec|alberta)$/.test(m[1]);
+    return AMBIG.has(m[2]) && !country ? `${titleCase(m[2])}, ${titleCase(m[1])}` : NAMES[m[2]] || titleCase(m[2]);
+  }
+  m = p.match(/\/christmas-in-([a-z0-9-]+)-with-kids$/);
+  if (m) return titleCase(m[1]);
+  m = p.match(/\/(?:navidad-con-ninos|natal-com-criancas|noel-avec-les-enfants|weihnachten-mit-kindern|kerst-met-kinderen|natale-con-i-bambini)-([a-z0-9-]+)$/);
+  if (m) return NAMES[m[1]] || titleCase(m[1]);
+  m = p.match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})$/);
+  if (m) return NAMES[m[1]] || (AMBIG.has(m[1]) ? `${titleCase(m[1])}, ${m[2].toUpperCase()}` : titleCase(m[1]));
+  return String(fallback || "").replace(/^Near /, "");
+}
+export function season(now) {
+  const d = localDay("America/Los_Angeles", now), y = +d.slice(0, 4), md = d.slice(5);
+  const on = md >= "11-01" && md <= "12-25";
+  return { on, year: on ? y : md > "12-25" ? y + 1 : y, today: d };
+}
+
+// ---------- data ----------
+const SQL_OFFERS = `SELECT o.id, o.provider, o.name, o.operator, o.place, o.cc, o.tz, o.city_path, o.kinds, o.ages, o.duration, o.basis,
+  o.price_text, o.currency, o.blurb, o.image, o.cta, o.tier, a.base, a.mask, a.open_days, a.price_low, a.checked_at, a.fails,
+  p.status AS pstatus, p.fails AS pfails
+  FROM offers o JOIN offer_avail a ON a.offer_id = o.id JOIN providers p ON p.id = o.provider
+  WHERE o.status = 'live' AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'`;
+const SQL_CLICKS = `SELECT offer_id, SUM(n) AS n FROM offer_clicks WHERE day >= ?1 AND page NOT LIKE '%:bot' GROUP BY offer_id`;
+
+export async function expData(db, now = Date.now()) {
+  const since = new Date(now - 14 * 864e5).toISOString().slice(0, 10);
+  const [o, c] = await Promise.all([db.prepare(SQL_OFFERS).all(), db.prepare(SQL_CLICKS).bind(since).all()]);
+  return shape(o.results || [], c.results || [], now);
+}
+
+export function shape(rows, clickRows, now = Date.now()) {
+  const clicks = new Map(clickRows.map((r) => [r.offer_id, r.n || 0]));
+  const xmas = season(now);
+  const all = [];
+  let trains = 0;
+  for (const r of rows) {
+    const k = words(r.kinds);
+    if (k.has("nonxmas")) continue;
+    if (k.has("train")) { trains++; continue; }
+    if (r.pstatus === "paused" || (r.pfails || 0) >= 6 || (r.fails || 0) >= 3) continue;
+    if (!r.checked_at || Date.parse(r.checked_at) < now - (FRESH_H[r.provider] || FRESH_DEFAULT) * 36e5) continue;
+    const today = localDay(r.tz, now), dates = openDates(r.base, r.mask, today);
+    if (!dates.length) continue;
+    const xmasEve = `${today.slice(0, 4)}-12-24`;
+    const sec = EXP_SECTIONS.find((s) => s.match(k, r));
+    all.push({
+      ...r, k, sec: sec ? sec.key : "", dates, next: dates[0],
+      beforeXmas: xmas.on && dates.some((d) => d <= xmasEve),
+      clicks: clicks.get(r.id) || 0,
+      ok: String(r.blurb || "").trim().length > 40 && !!String(r.price_text || "").trim(),
+    });
+  }
+  return { all, trains, at: new Date(now).toISOString(), season: xmas };
+}
+
+// Everything the page prints, computed once.
+export function expModel(D) {
+  const all = D.all;
+  const ccs = new Map();
+  for (const o of all) ccs.set(o.cc, (ccs.get(o.cc) || 0) + 1);
+  const usd = (xs) => xs.filter((o) => o.currency === "USD" && o.basis === "person" && o.price_low > 0).map((o) => o.price_low);
+  const stat = (xs) => {
+    const c = new Set(xs.map((o) => o.cc));
+    const us = usd(xs), usShare = xs.length ? xs.filter((o) => o.cc === "US").length / xs.length : 0;
+    const p = us.length >= MIN_PRICE_SAMPLE && usShare >= 0.4 ? median(us) : null;
+    return { n: xs.length, countries: c.size, usMedian: p == null ? null : Math.round(p) };
+  };
+  const total = stat(all);
+  total.fh = all.filter((o) => o.provider === "fareharbor").length;
+  total.beforeXmas = all.filter((o) => o.beforeXmas).length;
+  // Qualifying cards: our blurb + price + open date. FareHarbor first, then real clicks, then soonest date.
+  const rank = (a, b) => (b.provider === "fareharbor") - (a.provider === "fareharbor") || b.clicks - a.clicks || String(a.next).localeCompare(String(b.next)) || a.name.localeCompare(b.name);
+  const ok = all.filter((o) => o.ok).sort(rank);
+  // Picks: spread across sections, at most 2 from one section and 1 from one operator.
+  const picks = [], perSec = new Map(), ops = new Set();
+  for (const o of ok) {
+    if (picks.length >= PICKS) break;
+    const s = o.sec || "-", op = o.operator || o.id;
+    if ((perSec.get(s) || 0) >= 2 || ops.has(op)) continue;
+    picks.push(o); perSec.set(s, (perSec.get(s) || 0) + 1); ops.add(op);
+  }
+  const used = new Set(picks.map((o) => o.id));
+  const sections = EXP_SECTIONS.map((s) => {
+    const mine = all.filter((o) => s.match(o.k, o));
+    const cards = ok.filter((o) => o.sec === s.key && !used.has(o.id)).slice(0, PER_SECTION);
+    cards.forEach((o) => used.add(o.id));
+    const st = stat(mine);
+    return { ...s, ...st, cards, printed: cards.length >= MIN_SECTION };
+  });
+  const guides = new Map();
+  for (const o of all) {
+    if (!o.city_path) continue;
+    const g = guides.get(o.city_path) || { path: o.city_path, n: 0, places: new Map() };
+    g.n++; g.places.set(o.place, (g.places.get(o.place) || 0) + 1);
+    guides.set(o.city_path, g);
+  }
+  const places = [...guides.values()].sort((a, b) => b.n - a.n).slice(0, 24).map((g) => {
+    const top = [...g.places.entries()].sort((a, b) => b[1] - a[1])[0];
+    return { path: g.path, n: g.n, name: guideName(g.path, top && top[0]) };
+  }).filter((g) => g.name);
+  const countries = [...ccs.entries()].sort((a, b) => b[1] - a[1]);
+  return { total, sections, picks, places, countries, season: D.season, at: D.at, trains: D.trains };
+}
+
+// ---------- HTML ----------
+const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700;800;900&display=swap");
+.rx{--ink:#2b2622;--mut:#6b625b;--red:#b8443a;--grn:#24553f;--paper:#fbf8f2;--line:rgba(43,38,34,.12);max-width:1080px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 24px) 18px 64px!important;color:var(--ink);font:400 16px/1.55 "Nunito",system-ui,sans-serif}
+.rtt-post .rx *{box-sizing:border-box}
+.rtt-post.rtt-post .rx h1,.rtt-post.rtt-post .rx h2,.rtt-post.rtt-post .rx h3{font-family:"Fraunces",Georgia,serif!important;color:var(--ink);letter-spacing:-.01em}
+.rtt-post.rtt-post .rx p,.rtt-post.rtt-post .rx li{font-family:"Nunito",system-ui,sans-serif!important}
+.rtt-post.rtt-post .rx a{color:inherit}
+.rx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rx-bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:var(--mut)}
+.rtt-post.rtt-post .rx .rx-bc a{color:var(--red)!important;text-decoration:none!important}
+.rx-hero{padding:26px 22px 22px;border-radius:24px;background:linear-gradient(160deg,#fff7ec,#fbf1e4 60%,#f3e6d6);border:1px solid var(--line)}
+.rtt-post.rtt-post .rx .rx-eb{margin:0 0 8px!important;font:800 12.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.rtt-post.rtt-post .rx .rx-h1{margin:0 0 10px!important;font-weight:600!important;font-size:clamp(32px,6vw,52px)!important;line-height:1.05!important}
+.rtt-post.rtt-post .rx .rx-h1 em{font-style:italic;color:var(--red)}
+.rtt-post.rtt-post .rx .rx-deck{margin:0 0 12px!important;max-width:62ch;font-size:18px!important;color:#4a423c}
+.rtt-post.rtt-post .rx .rx-stat{margin:0 0 16px!important;font-weight:700!important;font-size:15.5px!important}
+.rtt-post.rtt-post .rx .rx-stat b{color:var(--grn)}
+.rx-find{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rtt-post.rtt-post .rx .rx-q{flex:1 1 280px;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px;border-radius:999px;background:#fff;border:2px solid var(--ink);color:var(--ink)!important;text-decoration:none!important;font:700 16px/1.2 "Nunito",sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.rx-q svg{flex:none}
+.rx-qt{min-width:0}.rx-qt small{font:600 15px/1.2 "Nunito",sans-serif;color:var(--mut)}
+.rx-btn{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--grn);background:var(--grn);color:#fff;font:800 15px/1 "Nunito",sans-serif;cursor:pointer;box-shadow:0 2px 0 #173a2b}
+.rx-btn:hover{background:#1d4a35}.rx-btn:focus-visible,.rx-q:focus-visible,.rx-chip:focus-visible,.rx-go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rx-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none!important;margin:14px 0 0!important;padding:0!important}
+.rx-chips li{margin:0!important;padding:0!important}.rx-chips li::before{display:none!important}
+.rtt-post.rtt-post .rx .rx-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)!important;text-decoration:none!important;font:800 13.5px/1 "Nunito",sans-serif;cursor:pointer}
+.rx-chip:hover{border-color:var(--red)}
+.rx-chip small{font-weight:600;color:var(--mut);font-size:12.5px}
+.rtt-post.rtt-post .rx .rx-by{margin:14px 0 0!important;font-size:13.5px!important;color:var(--mut)}
+.rtt-post.rtt-post .rx .rx-by a{text-decoration:underline;text-underline-offset:2px}
+.rx-s{margin:40px 0 0;scroll-margin-top:calc(var(--header-height,120px) + 12px)}
+.rtt-post.rtt-post .rx .rx-h2{margin:0 0 6px!important;font-weight:600!important;font-size:clamp(24px,3.8vw,32px)!important;line-height:1.15!important}
+.rtt-post.rtt-post .rx .rx-sub{margin:0 0 16px!important;color:var(--mut);max-width:68ch}
+.rx-tiles{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rx-tiles li{margin:0!important;padding:0!important}.rx-tiles li::before{display:none!important}
+.rtt-post.rtt-post .rx .rx-tile{position:relative;display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 44px 16px 18px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none!important;color:var(--ink)!important;transition:border-color .15s,transform .15s}
+.rx-tile:hover{border-color:var(--red);transform:translateY(-2px)}
+.rx-tile b{font:600 19px/1.2 "Fraunces",Georgia,serif}
+.rx-tile span{font-size:14px;color:var(--mut)}
+.rx-tile i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--red);font-size:18px}
+.rx-tiles--big .rx-tile{background:var(--paper)}
+.rx-cards{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.rx-cards>li{margin:0!important;padding:0!important}.rx-cards>li::before{display:none!important}
+.rx-card{display:flex;flex-direction:column;height:100%;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);scroll-margin-top:calc(var(--header-height,120px) + 12px)}
+.rx-img{display:block;aspect-ratio:16/9;background:#efe6da}
+.rx-img img{display:block;width:100%;height:100%;object-fit:cover}
+.rx-body{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px 16px 16px}
+.rtt-post.rtt-post .rx .rx-k{margin:0!important;font:800 11.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.rtt-post.rtt-post .rx .rx-n{margin:0!important;font-weight:600!important;font-size:19px!important;line-height:1.25!important}
+.rtt-post.rtt-post .rx .rx-b{margin:0!important;font-size:15px!important;color:#4a423c}
+.rx-facts{list-style:none!important;margin:2px 0 0!important;padding:0!important;display:flex;flex-wrap:wrap;gap:6px}
+.rx-facts li{margin:0!important;padding:4px 10px!important;border-radius:999px;background:var(--paper);font:700 12.5px/1.3 "Nunito",sans-serif!important;color:#4a423c}
+.rx-facts li::before{display:none!important}
+.rtt-post.rtt-post .rx .rx-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff!important;text-decoration:none!important;font:800 14.5px/1 "Nunito",sans-serif}
+.rx-go:hover{background:#9e382f}
+.rtt-post.rtt-post .rx .rx-more{display:inline-flex;margin:14px 0 0;font-weight:800;color:var(--red)!important}
+.rx-fine{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.rx-near[hidden]{display:none}
+.rx-near{margin:18px 0 0;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.rtt-post.rtt-post .rx .rx-near h2{margin:0 0 10px!important;font-size:22px!important}
+.rx-band{margin:40px 0 0;padding:22px;border-radius:22px;background:#172235;color:#fff}
+.rtt-post.rtt-post .rx .rx-band h2,.rtt-post.rtt-post .rx .rx-band p{color:#fff!important}
+.rtt-post.rtt-post .rx .rx-band a.rx-btn{color:#fff!important;text-decoration:none!important;background:var(--red);border-color:var(--red);box-shadow:none}
+.rx-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.rx-form input{flex:1 1 240px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--line);font:600 16px "Nunito",sans-serif}
+.rx-qa h3{margin:18px 0 4px!important;font-size:19px!important}
+.rtt-post.rtt-post .rx .rx-qa p{margin:0!important;color:#4a423c;max-width:70ch}
+.rtt-post.rtt-post .rx .rx-qa a{color:var(--red)!important;text-decoration:underline;text-underline-offset:2px}
+.rx-show{display:none}
+@media (max-width:560px){.rx-cards--sec>li:nth-child(n+4){display:none}.rx-s.is-open .rx-cards--sec>li{display:block}.rx-show{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font:800 14.5px/1 "Nunito",sans-serif;color:var(--ink);cursor:pointer}.rx-s.is-open .rx-show{display:none}.rx-qt small{display:none}}
+@media (max-width:560px){.rx{padding:calc(max(var(--header-height,108px),108px) + 12px) 12px 48px!important}.rx-hero{padding:20px 16px}.rx-btn{flex:1 1 auto}.rx-band{padding:18px}}`;
+
+const SEARCH_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+
+function agesText(a) {
+  a = String(a || "").trim();
+  if (!a) return "";
+  return /^all\b|^any\b|^adults?\b|\bages?\b|\+|^kids|^family/i.test(a) ? a.charAt(0).toUpperCase() + a.slice(1) : `Ages ${a}`;
+}
+function bookHref(o, from) { return `${BOOK}${encodeURIComponent(o.id)}?from=${encodeURIComponent(from)}`; }
+const partnerName = (p) => p === "fareharbor" ? "FareHarbor" : p === "viator" ? "Viator" : "the operator";
+function sectionOf(key) { return EXP_SECTIONS.find((s) => s.key === key); }
+
+function cardHtml(o, from) {
+  const s = sectionOf(o.sec), href = bookHref(o, from), img = image(o.image);
+  const facts = [o.price_text, o.duration, agesText(o.ages), `Next date ${shortDate(o.next)}`].filter(Boolean);
+  const attrs = `href="${esc(href)}" target="_blank" rel="sponsored nofollow noopener" data-partner="${esc(o.provider)}" data-rx-book="${esc(from)}"`;
+  return `<li><article class="rx-card" id="x-${esc(o.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase())}">
+${img ? `<a class="rx-img" ${attrs} tabindex="-1" aria-hidden="true"><img src="${esc(img)}" width="560" height="315" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>` : ""}
+<div class="rx-body"><p class="rx-k">${esc(s ? s.short : "Experience")} · ${esc(String(o.place || "").replace(/^Near /, "near "))}</p>
+<h3 class="rx-n">${esc(o.name)}</h3>
+<p class="rx-b">${esc(o.blurb)}</p>
+<ul class="rx-facts">${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+<a class="rx-go" ${attrs}>${esc(o.cta || "Get tickets")}<span class="rx-sr"> for ${esc(o.name)} on ${partnerName(o.provider)} (opens in a new tab)</span></a></div></article></li>`;
+}
+
+function tileHtml(s) {
+  const href = s.page ? s.page : s.printed ? `#${s.key}` : "/christmas-events-for-kids?q=" + encodeURIComponent(s.q);
+  const open = !s.page && !s.printed ? ` data-rtt-ss-open data-rtt-ss-q="${esc(s.q)}" data-rtt-ss-how="exp_tile" role="button" aria-haspopup="dialog"` : "";
+  const line = `${fmtN(s.n)} to book in ${plural(s.countries, "country", "countries")}${s.usMedian ? ` · about ${money(s.usMedian, "USD")} in the US` : ""}`;
+  return `<li><a class="rx-tile" href="${esc(href)}"${open}><b>${esc(s.label)}</b><span>${esc(line)}</span><i aria-hidden="true">→</i></a></li>`;
+}
+
+export function faq(M) {
+  const T = M.total, S = Object.fromEntries(M.sections.map((s) => [s.key, s]));
+  const top = [...M.sections].sort((a, b) => b.n - a.n).slice(0, 4);
+  const qa = [];
+  if (T.usMedian) qa.push(["How much does a Christmas experience cost?",
+    `In the US, a typical Christmas experience here costs about ${money(T.usMedian, "USD")} a person: that is the middle of the lowest ticket prices across our US listings.${S.lights && S.lights.usMedian ? ` A Christmas lights tour is about ${money(S.lights.usMedian, "USD")} a person` : ""}${S.santa && S.santa.usMedian ? `, and a Santa experience about ${money(S.santa.usMedian, "USD")}` : ""}. Private tours are priced for the whole group, so they can work out cheaper for a big family.`]);
+  if (M.season.on) qa.push(["Can I still book a Christmas experience before Christmas?",
+    `Yes. When we last checked, ${fmtN(T.beforeXmas)} of them still had open dates before Christmas Eve. The most popular nights, usually the weekends before Christmas, sell out first, so book those early.`]);
+  qa.push(["What are the most popular Christmas experiences?",
+    `By how many you can book: ${top.map((s) => `${s.label} (${fmtN(s.n)})`).join(", ")}. On this page we pick the ones we would book ourselves, for kids, families and couples.`]);
+  qa.push(["Are Christmas train rides on this page?",
+    `No. Christmas trains have their own guide: <a href="/christmas-train-rides">every Christmas train ride near you</a>, with dates, times and prices for each ride.`]);
+  qa.push(["How do you choose these experiences?",
+    `We are Kelsey and Matt, the parents behind Rally Takes the Train. We check every listing we feature, write what it is like and who it suits, and only show experiences that still have dates to book. We earn a commission when you book through our links, at no extra cost to you.`]);
+  return qa;
+}
+
+export function bodyHtml(M, opts = {}) {
+  const T = M.total, sea = M.season, upd = longDate(M.at.slice(0, 10));
+  const xmas = M.sections.filter((s) => s.group === "xmas" && s.n > 0);
+  const year = M.sections.filter((s) => s.group === "year" && s.n > 0);
+  const printed = M.sections.filter((s) => s.printed);
+  const nTop = M.countries.slice(0, 4).map(([c, n]) => `${CC[c] || c} (${fmtN(n)})`);
+  const h1 = sea.on ? `Christmas Experiences <em>Near You</em>` : `Plan Next Christmas: <em>Experiences Worth Booking Early</em>`;
+  const deck = sea.on
+    ? `Lights tours, Santa visits, sleigh rides, holiday cruises and workshops you can book now, for kids, families and couples. Picked by Kelsey and Matt, the parents behind Rally Takes the Train.`
+    : `Lights tours, Santa visits, sleigh rides and holiday cruises sell out every December. Here is what is open now, and how to hear first when next season's dates go on sale.`;
+  const qa = faq(M);
+  const notify = `<section class="rx-band" id="notify" aria-labelledby="rx-h-notify"><h2 class="rx-h2" id="rx-h-notify">${sea.on ? "Want our picks next November?" : `Hear first when Christmas ${sea.year} opens`}</h2>
+<p>We send one email when next season's experiences open, before the best nights sell out. No spam, ever.</p>
+<form class="rx-form" data-rx-notify><label class="rx-sr" for="rx-email">Email</label><input id="rx-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button class="rx-btn" type="submit">Tell me first</button></form><p class="rx-fine" data-rx-msg role="status"></p></section>`;
+  return `<style id="rtt-rx-css">${CSS}</style><div class="rtt-post"><div class="rx" data-rx data-today="${esc(sea.today)}">
+<nav class="rx-bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Christmas experiences</span></nav>
+<header class="rx-hero">
+<p class="rx-eb">${sea.on ? `Christmas ${sea.year}` : `Christmas ${sea.year}`} · kids, families and couples</p>
+<h1 class="rx-h1">${h1}</h1>
+<p class="rx-deck">${esc(deck)}</p>
+<p class="rx-stat"><b>${fmtN(T.n)}</b> Christmas experiences in <b>${fmtN(T.countries)}</b> countries${sea.on ? `, <b>${fmtN(T.beforeXmas)}</b> still bookable before Christmas` : ""}.</p>
+<div class="rx-find" role="search" aria-label="Find Christmas experiences">
+<a class="rx-q" href="/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="exp_hero">${SEARCH_SVG}<span class="rx-qt">Search a city or ZIP<small>, or lights, Santa, sleigh</small></span></a>
+<button class="rx-btn" type="button" data-rx-near>Near me</button></div>
+<ul class="rx-chips" aria-label="Jump to">${printed.map((s) => `<li><a class="rx-chip" href="#${s.key}">${esc(s.short)}</a></li>`).join("")}<li><a class="rx-chip" href="#places">By city</a></li></ul>
+<p class="rx-by">By <a href="/our-story">Kelsey and Matt Cecil</a>. Updated <time datetime="${esc(M.at)}">${upd}</time>. We earn a commission when you book through our links, at no extra cost to you.</p>
+</header>
+<section class="rx-near" id="near" hidden aria-live="polite" aria-labelledby="rx-h-near"><h2 class="rx-h2" id="rx-h-near">Near you</h2><div data-rx-near-out></div></section>
+${sea.on ? "" : notify}
+
+${M.picks.length ? `<section class="rx-s" id="picks" aria-labelledby="rx-h-picks"><h2 class="rx-h2" id="rx-h-picks">Our picks this week</h2>
+<p class="rx-sub">The experiences we would book first right now. Every one still has dates open.</p>
+<ul class="rx-cards">${M.picks.map((o) => cardHtml(o, "exp_picks")).join("")}</ul></section>` : ""}
+
+<section class="rx-s" id="types" aria-labelledby="rx-h-types"><h2 class="rx-h2" id="rx-h-types">Experiences you can only do at Christmas</h2>
+<p class="rx-sub">Counts are experiences with dates open to book, checked ${upd}.</p>
+<ul class="rx-tiles rx-tiles--big">${xmas.map(tileHtml).join("")}</ul>
+<h2 class="rx-h2" style="margin-top:28px!important">The Christmas version of year-round favorites</h2>
+<ul class="rx-tiles">${year.map(tileHtml).join("")}</ul></section>
+
+${printed.map((s) => `<section class="rx-s" id="${s.key}" aria-labelledby="rx-h-${s.key}"><h2 class="rx-h2" id="rx-h-${s.key}">${esc(s.label)}</h2>
+<p class="rx-sub">${esc(s.intro)} ${fmtN(s.n)} to book in ${plural(s.countries, "country", "countries")}${s.usMedian ? `, about ${money(s.usMedian, "USD")} a person in the US` : ""}.</p>
+<ul class="rx-cards rx-cards--sec">${s.cards.map((o) => cardHtml(o, "exp_" + s.key)).join("")}</ul>
+${s.cards.length > 3 ? `<button class="rx-show" type="button" data-rx-show aria-expanded="false">Show ${s.cards.length - 3} more</button>` : ""}
+${s.page ? `<a class="rx-more" href="${esc(s.page)}">See all ${fmtN(s.n)} ${esc(s.label.toLowerCase())} →</a>` : `<a class="rx-more" href="/christmas-events-for-kids?q=${encodeURIComponent(s.q)}" data-rtt-ss-open data-rtt-ss-q="${esc(s.q)}" data-rtt-ss-how="exp_more" role="button" aria-haspopup="dialog">Find ${esc(s.short.toLowerCase())} experiences near you →</a>`}</section>`).join("\n")}
+
+<section class="rx-s" id="places" aria-labelledby="rx-h-places"><h2 class="rx-h2" id="rx-h-places">Christmas experiences by city</h2>
+<p class="rx-sub">Each city guide has its own experiences next to the free Christmas events in town. Most experiences are in ${nTop.join(", ")}.</p>
+<ul class="rx-chips">${M.places.map((g) => `<li><a class="rx-chip" href="${esc(g.path)}">${esc(g.name)} <small>${fmtN(g.n)}</small></a></li>`).join("")}</ul></section>
+
+<section class="rx-s" id="more" aria-labelledby="rx-h-more"><h2 class="rx-h2" id="rx-h-more">More Christmas from Rally</h2>
+<ul class="rx-tiles">
+<li><a class="rx-tile" href="/christmas-train-rides"><b>Christmas train rides</b><span>Santa trains, lights trains and dinner trains near you</span><i aria-hidden="true">→</i></a></li>
+<li><a class="rx-tile" href="/christmas-events-for-kids"><b>Christmas events near you</b><span>Tree lightings, parades, markets and free things to do</span><i aria-hidden="true">→</i></a></li>
+<li><a class="rx-tile" href="/christmas-trains-europe"><b>Christmas trains in Europe</b><span>Holiday rides across Europe</span><i aria-hidden="true">→</i></a></li>
+<li><a class="rx-tile" href="/best-christmas-gifts-for-kids"><b>Christmas gifts for kids</b><span>Our gift picks by age</span><i aria-hidden="true">→</i></a></li>
+</ul></section>
+
+<section class="rx-band" id="rally" aria-labelledby="rx-h-rally" style="background:#24553f"><h2 class="rx-h2" id="rx-h-rally">Why a corgi named Rally?</h2>
+<p>Kelsey's mom always wanted to write a book about our corgi, Rally, taking the train up the California coast to see his grandparents. Kelsey wrote it for her. This site grew out of that book, and every experience on it is one we would take our own kids, Holden and Clara, to.</p>
+<p><a class="rx-btn" href="${BOOK_URL}" target="_blank" rel="noopener">Read Rally Takes the Train<span class="rx-sr"> on Amazon (opens in a new tab)</span></a></p></section>
+
+<section class="rx-s rx-qa" id="questions" aria-labelledby="rx-h-qa"><h2 class="rx-h2" id="rx-h-qa">Questions parents ask</h2>
+${qa.map(([q, a]) => `<h3>${esc(q)}</h3><p>${a}</p>`).join("\n")}</section>
+${sea.on ? notify : ""}
+</div></div>
+<script id="rtt-rx-js">${clientJs()}</script>`;
+}
+
+function clientJs() {
+  return `(function(){var R=document.querySelector('[data-rx]');if(!R)return;
+var CUR=${JSON.stringify(CUR)};function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ga(n,p){try{window.gtag&&window.gtag('event',n,Object.assign({transport_type:'beacon'},p||{}))}catch(x){}}
+R.addEventListener('click',function(ev){var sh=ev.target.closest&&ev.target.closest('[data-rx-show]');if(sh){var sc=sh.closest('.rx-s');sc.classList.add('is-open');sh.setAttribute('aria-expanded','true');var li=sc.querySelectorAll('.rx-cards--sec>li')[3];if(li){var g=li.querySelector('.rx-go');if(g)g.focus()}return}var a=ev.target.closest&&ev.target.closest('[data-rx-book]');if(a)ga('experience_book',{section:a.getAttribute('data-rx-book'),partner:a.getAttribute('data-partner')})});
+var nb=R.querySelector('[data-rx-near]'),box=R.querySelector('#near'),out=R.querySelector('[data-rx-near-out]');
+function show(html){box.hidden=false;out.innerHTML=html;box.scrollIntoView({behavior:'smooth',block:'start'})}
+function card(o){var img=o.image?'<a class="rx-img" href="'+e(o.book)+'?from=exp_near" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><img src="'+e(o.image)+'" alt="" loading="lazy" width="560" height="315"></a>':'';
+var f=[o.price,o.duration,o.ages?('Ages '+o.ages):'',o.next?('Next date '+new Date(o.next+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})):'',o.km!=null?(Math.round(o.km*0.621)+' mi away'):''].filter(Boolean);
+return '<li><article class="rx-card">'+img+'<div class="rx-body"><p class="rx-k">'+e((o.place||'').replace(/^Near /,'near '))+'</p><h3 class="rx-n">'+e(o.name)+'</h3>'+(o.blurb?'<p class="rx-b">'+e(o.blurb)+'</p>':'')+'<ul class="rx-facts">'+f.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ul><a class="rx-go" href="'+e(o.book)+'?from=exp_near" target="_blank" rel="sponsored nofollow noopener" data-rx-book="exp_near" data-partner="'+e(o.partner)+'">'+e(o.cta||'Get tickets')+'</a></div></article></li>'}
+if(nb)nb.addEventListener('click',function(){if(!navigator.geolocation){show('<p>Your browser cannot share a location. Search your city instead.</p>');return}
+nb.disabled=true;nb.textContent='Finding you…';ga('experience_near',{});
+navigator.geolocation.getCurrentPosition(function(p){fetch('${OFFERS_API}?lat='+p.coords.latitude.toFixed(3)+'&lng='+p.coords.longitude.toFixed(3)+'&r=60&limit=24').then(function(r){return r.json()}).then(function(j){
+var xs=(j.offers||[]).filter(function(o){var k=' '+(o.kinds||'')+' ';return k.indexOf(' train ')<0&&k.indexOf(' nonxmas ')<0}).sort(function(a,b){return (b.partner==='fareharbor')-(a.partner==='fareharbor')||(a.km||0)-(b.km||0)}).slice(0,6);
+nb.disabled=false;nb.textContent='Near me';
+show(xs.length?'<ul class="rx-cards">'+xs.map(card).join('')+'</ul><p class="rx-fine">Closest first. Prices and dates from the operator, checked today.</p>':'<p>We do not have experiences to book within about 40 miles of you yet. Try searching a bigger city nearby, or see <a href="/christmas-events-for-kids">free Christmas events near you</a>.</p>')
+}).catch(function(){nb.disabled=false;nb.textContent='Near me';show('<p>Something went wrong. Try searching your city instead.</p>')})},
+function(){nb.disabled=false;nb.textContent='Near me';show('<p>No problem. Search your city or ZIP instead.</p>')},{timeout:10000,maximumAge:600000})});
+var f=R.querySelector('[data-rx-notify]'),msg=R.querySelector('[data-rx-msg]');
+if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var em=f.email.value.trim();if(!em)return;var b=f.querySelector('button');b.disabled=true;
+fetch('${REQ}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,wants:'Experiences hub: tell me when next season opens',page:location.pathname,nl:1})}).then(function(r){return r.json()}).then(function(j){
+msg.textContent=j&&j.ok?'Thank you. We will email you when the new season opens.':'That email did not look right. Try again?';b.disabled=false;if(j&&j.ok){f.reset();ga('experience_notify',{})}}).catch(function(){msg.textContent='Something went wrong. Try again?';b.disabled=false})});
+})();`;
+}
+
+// ---------- structured data ----------
+export function ldJson(M, url) {
+  const qa = faq(M);
+  const strip = (h) => String(h).replace(/<[^>]+>/g, "");
+  const graph = [
+    { "@type": "CollectionPage", "@id": url + "#page", url, name: M.season.on ? "Christmas Experiences Near You" : "Plan Next Christmas: Experiences Worth Booking Early",
+      description: describe(M), dateModified: M.at, inLanguage: "en-US", isPartOf: { "@id": SITE + "/#website" },
+      about: M.sections.filter((s) => s.n).map((s) => ({ "@type": "Thing", name: s.label })),
+      author: [{ "@type": "Person", name: "Kelsey Cecil", url: SITE + "/our-story" }, { "@type": "Person", name: "Matt Cecil", url: SITE + "/our-story" }],
+      breadcrumb: { "@id": url + "#crumbs" }, mainEntity: { "@id": url + "#picks" } },
+    { "@type": "BreadcrumbList", "@id": url + "#crumbs", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Christmas experiences", item: url }] },
+    { "@type": "ItemList", "@id": url + "#picks", name: "Our picks this week", numberOfItems: M.picks.length,
+      itemListElement: M.picks.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: url + "#x-" + o.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase(),
+        item: { "@type": "TouristTrip", name: o.name, description: o.blurb, ...(o.image ? { image: image(o.image) } : {}),
+          ...(o.price_low > 0 ? { offers: { "@type": "Offer", price: String(o.price_low), priceCurrency: o.currency || "USD", availability: "https://schema.org/InStock", validFrom: o.next } } : {}) } })) },
+    { "@type": "FAQPage", "@id": url + "#questions", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
+  ];
+  return `<script type="application/ld+json" id="rtt-rx-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
+}
+
+export function describe(M) {
+  const T = M.total;
+  return M.season.on
+    ? `${fmtN(T.n)} Christmas experiences in ${T.countries} countries: lights tours, Santa, sleigh rides, holiday cruises and workshops for kids, families and couples, with prices, dates and our picks.`
+    : `Plan next Christmas: lights tours, Santa, sleigh rides and holiday cruises for kids, families and couples, and how to hear first when ${M.season.year} dates open.`;
+}
+export function title(M) {
+  return M.season.on ? "Christmas Experiences Near You: Lights Tours, Santa & Sleigh Rides" : `Christmas ${M.season.year} Experiences: Lights Tours, Santa & Sleigh Rides`;
+}
+
+// ---------- markdown twin ----------
+export function markdown(M) {
+  const T = M.total, out = [];
+  const line = (o) => `- **${o.name}** (${String(o.place || "").replace(/^Near /, "near ")}). ${o.blurb} ${[o.price_text, o.duration, agesText(o.ages), "Next date " + shortDate(o.next)].filter(Boolean).join(" · ")}. Book: ${SITE}${bookHref(o, "exp_md")}`;
+  out.push(`# ${title(M)}`, "", `By Kelsey and Matt Cecil, the parents behind Rally Takes the Train. Updated ${longDate(M.at.slice(0, 10))}.`, "",
+    `${fmtN(T.n)} Christmas experiences in ${T.countries} countries${M.season.on ? `, ${fmtN(T.beforeXmas)} still bookable before Christmas` : ""}. Christmas train rides are in a separate guide: ${SITE}/christmas-train-rides`, "",
+    "We earn a commission when you book through our links, at no extra cost to you.", "");
+  if (M.picks.length) out.push("## Our picks this week", "", ...M.picks.map(line), "");
+  out.push("## Experiences by type", "", ...M.sections.filter((s) => s.n).map((s) => `- ${s.label}: ${fmtN(s.n)} to book in ${s.countries} countries${s.usMedian ? `, about ${money(s.usMedian, "USD")} a person in the US` : ""}`), "");
+  for (const s of M.sections.filter((x) => x.printed)) out.push(`## ${s.label}`, "", s.intro, "", ...s.cards.map(line), "");
+  out.push("## By city", "", ...M.places.map((g) => `- ${g.name}: ${SITE}${g.path} (${g.n} experiences)`), "");
+  out.push("## Questions parents ask", "", ...faq(M).flatMap(([q, a]) => [`### ${q}`, "", a.replace(/<a href="([^"]+)">([^<]+)<\/a>/g, `$2 (${SITE}$1)`), ""]));
+  return out.join("\n");
+}
+
+// ---------- shell + serve ----------
+async function shellHtml(request, env) {
+  const hd = new Headers();
+  for (const k of ["user-agent", "accept", "accept-language"]) { const v = request.headers.get(k); if (v) hd.set(k, v); }
+  if (!hd.get("accept")) hd.set("accept", "text/html");
+  try {
+    const r = await fetch(new Request(new URL("/our-story", request.url).toString(), { headers: hd }), { cf: { cacheEverything: true, cacheTtl: 300 } });
+    if (r.ok && (r.headers.get("content-type") || "").includes("text/html")) {
+      const h = await r.text();
+      if (h.includes('<main id="page"')) return h;
+    }
+  } catch (e) {}
+  try {
+    const kv = env && env.RTT_ASSETS, v = kv && await kv.get("tr-shell/any");
+    if (v && v.includes('<main id="page"')) return v;
+  } catch (e) {}
+  return null;
+}
+
+export async function expServe(request, env, ctx, deps) {
+  const u = new URL(request.url), method = request.method;
+  if (u.pathname === EXP_PATH + "/") return new Response(null, { status: 301, headers: { location: SITE + EXP_PATH + u.search, "cache-control": "public, max-age=3600" } });
+  const db = env && env.OFFERS_DB;
+  if (!db) return null;
+  const isMd = u.pathname.endsWith(".md"), now = Date.now();
+  const key = `https://rtt-exp.internal/${isMd ? "md" : "html"}?t=${Math.floor(now / 6e5)}&v=${VERSION}&b=${(deps && deps.build) || ""}`;
+  const noindex = !isMd && (!EXP_INDEXABLE || u.search.length > 1);
+  const H = (ct, extra) => ({ "content-type": ct, "cache-control": "no-cache", "x-rtt-exp": "1", ...extra });
+  try {
+    const hit = await caches.default.match(key);
+    if (hit) {
+      let t = await hit.text();
+      if (noindex) t = t.replace(/<meta name="robots"[^>]*>/, "").replace("</head>", '<meta name="robots" content="noindex, follow"></head>');
+      return new Response(method === "HEAD" ? null : t, { headers: H(isMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8", isMd ? { link: `<${SITE}${EXP_PATH}>; rel="canonical"`, "x-robots-tag": "noindex" } : noindex ? { "x-robots-tag": "noindex, follow" } : {}) });
+    }
+  } catch (e) {}
+  const M = expModel(await expData(db, now));
+  const lastKey = `https://rtt-exp.internal/last-${isMd ? "md" : "html"}?v=${VERSION}`;
+  if (M.total.n < MIN_TOTAL) {
+    // Data looks broken (refresh outage, stale availability): serve the last good build instead of an empty page.
+    try {
+      const last = await caches.default.match(lastKey);
+      if (last) return new Response(method === "HEAD" ? null : last.body, { headers: H(isMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8", { "x-rtt-exp": "last-good", ...(isMd || noindex ? { "x-robots-tag": isMd ? "noindex" : "noindex, follow" } : {}) }) });
+    } catch (e) {}
+    return null;
+  }
+  const keep = (body) => ctx.waitUntil(caches.default.put(lastKey, new Response(body, { headers: { "cache-control": "public, max-age=172800" } })).catch(() => {}));
+  if (isMd) {
+    const md = markdown(M);
+    ctx.waitUntil(caches.default.put(key, new Response(md, { headers: { "cache-control": "public, max-age=600" } })).catch(() => {}));
+    keep(md);
+    return new Response(method === "HEAD" ? null : md, { headers: H("text/markdown; charset=utf-8", { link: `<${SITE}${EXP_PATH}>; rel="canonical"`, "x-robots-tag": "noindex" }) });
+  }
+  const shell = await shellHtml(request, env);
+  if (!shell) return null;
+  const url = SITE + EXP_PATH;
+  const lead = M.picks.find((o) => o.image);
+  const img = lead ? { wide: { url: /^https:\/\//.test(lead.image) ? lead.image : `https://cdn.filestackcontent.com/resize=width:1200,height:630,fit:crop/${lead.image}`, w: 1200, h: 630 } } : null;
+  let page = deps.mdShell(shell, { title: title(M), desc: describe(M), url, md: EXP_PATH + ".md", body: bodyHtml(M), ld: ldJson(M, url), img });
+  if (!page) return null;
+  // The shell is another page: keep only the site-wide WebSite/Organization data, drop that page's own (videos, articles, books).
+  page = page.replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, (m) => m.includes('id="rtt-rx-ld"') || (/"WebSite"|"Organization"/.test(m) && !/"VideoObject"|"Article"|"BlogPosting"|"Book"|"Event"|"Person"/.test(m)) ? m : "");
+  page = page.replace(/<meta name="robots"[^>]*>/, "");
+  if (!/<link rel="alternate" type="text\/markdown"/.test(page)) page = page.replace("</head>", `<link rel="alternate" type="text/markdown" href="${EXP_PATH}.md" title="Christmas experiences as plain text"></head>`);
+  // Site chrome (menu, search, header, popups) the same way every other page gets it.
+  try { page = deps.siteDiet ? deps.siteDiet(page, EXP_PATH) : deps.ssInject ? deps.ssInject(page, EXP_PATH) : page; } catch (e) {}
+  ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "cache-control": "public, max-age=600" } })).catch(() => {}));
+  keep(page);
+  if (noindex) page = page.replace("</head>", '<meta name="robots" content="noindex, follow"></head>');
+  return new Response(method === "HEAD" ? null : page, { headers: H("text/html; charset=utf-8", noindex ? { "x-robots-tag": "noindex, follow" } : {}) });
+}
+
+export function expSitemap(xml) {
+  const loc = `<loc>${SITE}${EXP_PATH}</loc>`;
+  if (!xml || xml.includes(loc) || !xml.includes("</urlset>")) return xml;
+  return xml.replace("</urlset>", `<url>${loc}<lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><changefreq>daily</changefreq></url></urlset>`);
+}
