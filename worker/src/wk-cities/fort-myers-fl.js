@@ -22,8 +22,9 @@ export default {
     if (A3.includes(z)) return "East Fort Myers and Lehigh";
     if (A4.includes(z) || /^341\d\d$/.test(z)) return "Naples and Bonita Springs";
     if (A5.includes(z)) return "Punta Gorda and Port Charlotte";
+    if (["33903", "33917", "33920"].includes(z)) return "North Fort Myers and Alva";   // Dec 10 2026, Florida finish
     return "Beyond Fort Myers"; },
-  order: ["Downtown Fort Myers", "South Fort Myers", "Cape Coral", "East Fort Myers and Lehigh", "Naples and Bonita Springs", "Punta Gorda and Port Charlotte", "Beyond Fort Myers"],
+  order: ["Downtown Fort Myers", "South Fort Myers", "Cape Coral", "East Fort Myers and Lehigh", "Naples and Bonita Springs", "Punta Gorda and Port Charlotte", "North Fort Myers and Alva", "Beyond Fort Myers"],
   unit: "area",
   // r 0.5 reaches Naples and Punta Gorda. metro "fort-myers" has no TR_METROS page on purpose: 3 Christmas train rides within 100 miles this season, under TR_METRO_MIN
   hub: "fort-myers-fl", lat: 26.6406, lng: -81.8723, r: 0.5, city: "Fort Myers", metro: "fort-myers", state: "/christmas-events/florida",

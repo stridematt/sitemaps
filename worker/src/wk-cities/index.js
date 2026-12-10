@@ -176,6 +176,10 @@ import toledoAreaOh from "./toledo-area-oh.js";
 import wisconsinWi from "./wisconsin-wi.js";
 import harrisburgHersheyPa from "./harrisburg-hershey-pa.js";
 import pennsylvaniaPa from "./pennsylvania-pa.js";
+import browardFl from "./broward-fl.js";
+import polkCountyFl from "./polk-county-fl.js";
+import natureCoastFl from "./nature-coast-fl.js";
+import floridaFl from "./florida-fl.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -383,3 +387,5 @@ WK_CITIES.push(northMetroGa, northwestMetroGa, middleGeorgiaGa, georgiaGa);
 WK_CITIES.push(harrisburgHersheyPa, pennsylvaniaPa);
 // Dec 10 2026: the Michigan state guide, pass 2 (docs/michigan-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(michiganMi);
+// Dec 10 2026: Florida finish region guides and the Florida state guide (docs/florida-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);

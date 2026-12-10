@@ -11279,6 +11279,33 @@ guardMerge("fl", {
 });
 Object.assign(VA_GUIDE_NAMES, {"/florida-events/sanford/best-christmas-activities": "Sanford and Seminole County", "/florida-events/lake-county/best-christmas-activities": "Clermont and Lake County", "/florida-events/space-coast/best-christmas-activities": "Melbourne and the Space Coast", "/florida-events/orlando/best-christmas-activities": "Orlando", "/florida-events/port-orange/best-christmas-activities": "Port Orange"});
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:florida|"));
+/* Dec 10 2026 (Matt, state autopilot, Florida finish; docs/florida-regions.md): every Florida town page pass 1 left goes to a
+   guide: three new region guides (Fort Lauderdale and Broward, Lakeland and Polk County, Spring Hill and the Nature Coast), the
+   Miami, West Palm Beach, Port Saint Lucie, Fort Myers, Sarasota, Tampa, St. Petersburg and Jacksonville city guides, and the
+   new Florida state guide, which also takes /christmas-events/florida. Each redirect waits until its guide is live (guardMerge).
+   Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("fl", {
+  "/florida-events/fort-lauderdale/best-christmas-activities": ["fort-lauderdale", "pompano-beach", "plantation", "coral-springs", "davie", "pembroke-pines", "dania-beach", "hollywood", "sunrise", "deerfield-beach", "miramar", "weston", "cooper-city", "hallandale-beach", "tamarac"],
+  "/florida-events/lakeland/best-christmas-activities": ["lakeland", "winter-haven", "bartow", "auburndale", "lake-wales", "haines-city"],
+  "/florida-events/spring-hill/best-christmas-activities": ["spring-hill", "brooksville", "new-port-richey", "zephyrhills", "inverness"],
+  "/florida-events/miami/best-christmas-activities": ["coral-gables", "miami-beach", "doral", "hialeah", "kendall", "homestead", "aventura", "miami-springs", "palmetto-bay", "pinecrest", "north-miami-beach", "cutler-bay", "key-biscayne", "miami-gardens", "hialeah-gardens", "miami-lakes", "north-miami", "south-miami"],
+  "/florida-events/west-palm-beach/best-christmas-activities": ["palm-beach", "boca-raton", "boynton-beach", "palm-beach-gardens", "wellington", "jupiter", "greenacres-city", "royal-palm-beach"],
+  "/florida-events/port-saint-lucie/best-christmas-activities": ["stuart", "fort-pierce", "palm-city"],
+  "/florida-events/fort-myers/best-christmas-activities": ["cape-coral", "bonita-springs", "north-fort-myers", "punta-gorda", "port-charlotte"],
+  "/florida-events/sarasota/best-christmas-activities": ["bradenton", "holmes-beach", "ellenton", "venice", "north-port", "englewood"],
+  "/florida-events/tampa/best-christmas-activities": ["brandon", "riverview", "plant-city", "wesley-chapel", "temple-terrace"],
+  "/florida-events/st-petersburg/best-christmas-activities": ["gulfport", "pinellas-park", "seminole", "largo", "clearwater", "dunedin", "safety-harbor", "oldsmar", "palm-harbor", "tarpon-springs"],
+  "/florida-events/jacksonville/best-christmas-activities": ["jacksonville-beach", "ponte-vedra", "fernandina-beach", "orange-park", "fleming-island", "green-cove-springs", "middleburg", "keystone-heights"],
+  "/florida-events/best-christmas-activities": ["tallahassee", "pensacola", "navarre", "fort-walton-beach", "panama-city", "st-augustine", "palm-coast", "ocala", "palatka"]
+}, "florida", "/florida-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/florida-events/best-christmas-activities": "Florida",
+  "/florida-events/fort-lauderdale/best-christmas-activities": "Fort Lauderdale and Broward County",
+  "/florida-events/lakeland/best-christmas-activities": "Lakeland and Polk County",
+  "/florida-events/spring-hill/best-christmas-activities": "Spring Hill and the Nature Coast",
+  "/florida-events/miami/best-christmas-activities": "Miami", "/florida-events/west-palm-beach/best-christmas-activities": "West Palm Beach",
+  "/florida-events/port-saint-lucie/best-christmas-activities": "Port Saint Lucie", "/florida-events/fort-myers/best-christmas-activities": "Fort Myers",
+  "/florida-events/sarasota/best-christmas-activities": "Sarasota", "/florida-events/tampa/best-christmas-activities": "Tampa",
+  "/florida-events/st-petersburg/best-christmas-activities": "St. Petersburg", "/florida-events/jacksonville/best-christmas-activities": "Jacksonville" });
 /* Dec 9 2026 (Matt, state autopilot pass 1, the Dallas and Fort Worth suburbs; docs/texas-regions.md): 48 town pages go to
    five region guides, and six with no upcoming events to the Dallas and Fort Worth city guides, each redirect waiting until
    its guide is live (guardMerge). /christmas-events/texas and the rest of the state wait for the later passes. Kept apart

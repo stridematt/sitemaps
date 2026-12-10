@@ -1,0 +1,276 @@
+{
+"/florida-events/best-christmas-activities": [
+{
+"slug": "51st-annual-holiday-nights-celebration-fort-myers-fl",
+"raw_name": "51st Annual Holiday Nights Celebration",
+"town": "Fort Myers",
+"tag": "Tree lighting",
+"venue": "Edison and Ford Winter Estates",
+"street": "2350 McGregor Blvd",
+"loc": "Fort Myers",
+"zip": "33901",
+"d": [
+[
+"2026-11-27",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026, 5:30 pm to 9 pm; Saturday, December 26, 2026 to Sunday, January 3, 2027, 5:30 pm to 9 pm",
+"cost": "$23 adults, $13 teens, $3 ages 6 to 12, 5 and under free with paid adult",
+"free": false,
+"ages": "All ages",
+"body": [
+"This season&rsquo;s theme is Peace on Earth, with blue lights and decorations across the gardens, plus hundreds of historic decorations. On select nights there are Santa visits, musicians, carolers and refreshments for sale.",
+"General admission is $23 for adults, $13 for teens and just $3 for children 6 to 12, and children 5 and under get in free with a paid adult. Tickets bought online are good for any night of the run, and no reservation is needed. Optional guided holiday tours run at 6 and 7 pm for an added fee. The museum and lab close at 5:30 pm and are not part of the evening admission. Holiday Nights is closed Christmas Eve and Christmas Day."
+],
+"tip": "Parking is free, but arrive early for the best spots; last admission is 8:30 pm. Lee County residents get $5 off adult admission on Monday evenings with proof of residence.",
+"host": [
+"Edison and Ford Winter Estates",
+"https://www.edisonfordwinterestates.org/events/annual-historic-holiday-nights-celebration/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "51st Annual Holiday Nights Celebration in Fort Myers",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2350 McGregor Blvd, Fort Myers, FL 33901",
+"from": "/florida-events/best-christmas-activities"
+},
+{
+"slug": "christmas-at-gaylord-palms-kissimmee-fl",
+"raw_name": "Christmas at Gaylord Palms",
+"town": "Kissimmee",
+"tag": "Story time with Mrs. Claus",
+"venue": "Gaylord Palms Resort",
+"street": "6000 W Osceola Pkwy",
+"loc": "Kissimmee",
+"zip": "34746",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027 (daily run; activity hours vary)",
+"cost": "Ticketed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Gaylord Palms turns its indoor atrium and Alpine Village into a holiday playground for the entire season. Kids can have their photo taken with Santa, decorate a gingerbread house at the decorating corner, throw real snowballs at targets, and slide down a snow hill. Mrs. Claus hosts a session of stories, sing-alongs and fresh cookies.",
+"The resort also builds a walk-through attraction of ice sculptures and runs a live holiday show, listed separately in this guide. Each activity is ticketed on its own, and the resort sells bundled passes that combine several of them, so families can pick the pieces that suit their kids. The Coca-Cola Christmas Caravan, with a polar bear meet and giveaways, visits for four days only, Nov 23 to 26. Day visitors and overnight guests are both welcome."
+],
+"tip": "Compare the bundle passes against single tickets before buying, and check each activity page for session times.",
+"host": [
+"Gaylord Palms Resort",
+"https://www.christmasatgaylordpalms.com/"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Christmas at Gaylord Palms in Kissimmee",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6000 W Osceola Pkwy, Kissimmee, FL 34746",
+"from": "/florida-events/best-christmas-activities"
+},
+{
+"slug": "christmas-town-tampa-fl",
+"raw_name": "Christmas Town",
+"town": "Tampa",
+"tag": "Tree lighting",
+"venue": "Busch Gardens Tampa Bay",
+"street": "10165 N McKinley Dr",
+"loc": "Tampa",
+"zip": "33612",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-04"
+]
+],
+"when": "Friday, November 13, 2026 to Monday, January 4, 2027 (select dates, park open to close; tree lighting Nov 13 at 7 pm)",
+"cost": "Included with park admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"The park promises nearly 70 miles of lights, classic traditions like Santa&rsquo;s Workshop with photo opportunities with Santa, and Rudolph&rsquo;s Winter Wonderland, where kids can walk through life-size storybook scenes and meet Rudolph and friends. Holiday shows include Lights of Wonder and A Very Merry Cirque.",
+"The season opens with a Tree Lighting Ceremony on Friday, November 13, from 5 to 7 pm, with the tree lit at 7 pm. Later celebrations include Hanukkah (Dec 4 to 12), Three Kings (Dec 21 to Jan 4) and New Year&rsquo;s Eve. Christmas Town is included with park admission, and hours run from park open to park close."
+],
+"tip": "Check the park schedule for which dates Christmas Town is running; priority access for Rudolph&rsquo;s Winter Wonderland is sold separately.",
+"host": [
+"Busch Gardens Tampa Bay",
+"https://buschgardens.com/tampa/events/christmas-town/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Town in Tampa",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10165 N McKinley Dr, Tampa, FL 33612",
+"from": "/florida-events/best-christmas-activities"
+},
+{
+"slug": "enchant-st-petersburg-fl",
+"raw_name": "Enchant St. Petersburg",
+"town": "St. Petersburg",
+"tag": "Holiday lights",
+"venue": "Tropicana Field",
+"street": "1 Tropicana Dr",
+"loc": "St. Petersburg",
+"zip": "33705",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2026-12-27"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, December 27, 2026 (select dates)",
+"cost": "Tickets from $28, price varies by date and entry time",
+"free": false,
+"ages": "All ages",
+"body": [
+"Inside the venue, families can walk the maze, skate on the ice, browse a small shopping village and stop at several photo spots set up with festive displays.",
+"Santa is on site for visits, and the grounds have caroling and other live entertainment along with seasonal food and drinks. A light-up dance floor is also part of this year&rsquo;s setup. Tickets go on sale by visit date and entry time, with a family offer that bundles two adult and two junior tickets. Prices rise as popular dates fill, so the lowest rates sell first."
+],
+"tip": "Choose a date early, since the cheapest tickets go first. Junior tickets are sold in a family bundle.",
+"host": [
+"Enchant Christmas",
+"https://www.enchantchristmas.com/st-petersburg/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Enchant St. Petersburg",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Tropicana Dr, St. Petersburg, FL 33705",
+"from": "/florida-events/best-christmas-activities"
+},
+{
+"slug": "luminosa-holiday-lights-at-jungle-island-miami-fl",
+"raw_name": "Luminosa Holiday Lights at Jungle Island",
+"town": "Miami",
+"tag": "Christmas lights",
+"venue": "Jungle Island",
+"street": "1111 Parrot Jungle Trail",
+"loc": "Miami",
+"zip": "33132",
+"d": [
+[
+"2026-11-25",
+"17:30",
+"21:30",
+"2027-01-10"
+]
+],
+"when": "Wednesday, November 25, 2026 to Sunday, January 10, 2027, 5:30 to 9:30 pm (Select evenings November 25, 2026 to January 10, 2027; timed entry from 5:30 pm, last slots around 9:30 pm.)",
+"cost": "Child 4 to 12 $23.90, adult $33.90, family bundle $24.90 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Luminosa lights up Jungle Island on Watson Island from November 25, 2026 to January 10, 2027, with timed evening entries starting at 5:30 pm. The organizers describe more than a million LED lights along a 1.35 mile trail, with giant lanterns built by the Zigong Lantern Group. A walk through usually takes 60 to 90 minutes.",
+"Tickets on Fever list children 4 to 12 at $23.90, adults at $33.90, and seniors, students and military at $28.90. A family bundle for four or more, with at most two adults, costs $24.90 per person. The trail is outdoors and stroller friendly, parking costs $20, food is sold on site, and pets are not allowed."
+],
+"tip": "Pick the family bundle if you have four or more people, and note that the show includes strobe lights.",
+"host": [
+"Jungle Island / Luminosa",
+"https://feverup.com/m/788189"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Luminosa Holiday Lights at Jungle Island in Miami",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1111 Parrot Jungle Trail, Miami, FL 33132",
+"from": "/florida-events/best-christmas-activities"
+},
+{
+"slug": "st-augustine-nights-of-lights-fl",
+"raw_name": "St. Augustine Nights of Lights",
+"town": "St. Augustine",
+"tag": "Holiday lights",
+"venue": "Historic downtown St. Augustine",
+"street": "75 King St",
+"loc": "St. Augustine",
+"zip": "32084",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2027-01-18"
+]
+],
+"when": "Every evening, November 21, 2026 to January 18, 2027; lights come on at dusk",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Augustine with more than 3 million white lights every evening from November 21, 2026 through January 18, 2027. Now in its 33rd year, the display comes on at dusk and stays lit into the early morning hours. It is free and no tickets are needed.",
+"The season opens with Light-Up. Night on Saturday, November 21, with live entertainment from 4 pm in front of City Hall at 75 King St and the official lighting ceremony at 6:30 pm in the Plaza de la Constitución."
+],
+"tip": "Parking downtown fills up fast. The host page has parking details and a free Park and Ride shuttle section, so check it before you drive down from Jacksonville.",
+"host": [
+"Florida&rsquo;s Historic Coast",
+"https://www.floridashistoriccoast.com/nights-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "St. Augustine Nights of Lights",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "75 King St, St. Augustine, FL 32084",
+"from": "/florida-events/best-christmas-activities"
+},
+{
+"slug": "zoolights-jacksonville-fl",
+"raw_name": "ZOOLights",
+"town": "Jacksonville",
+"tag": "Holiday lights",
+"venue": "Jacksonville Zoo and Gardens",
+"street": "370 Zoo Parkway",
+"loc": "Jacksonville",
+"zip": "32218",
+"d": [
+[
+"2026-11-20",
+"18:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, January 3, 2027 (select nights; closed Thanksgiving Day and Christmas Day), 6 to 10 pm",
+"cost": "$30 non-members, $20 members online",
+"free": false,
+"ages": "All ages; children 2 and under free",
+"body": [
+"ZOOLights is back at the Jacksonville Zoo and Gardens after a three year break, with a reimagined walk through light tunnels, larger than life illuminated animal displays and interactive light, color and sound experiences. Families will also find a festive holiday village, projection games, a roaming DJ, live music on Friday nights and treats like s&rsquo;mores and holiday drinks.",
+"Santa is on hand for photos on select nights, and the zoo links a separate booking for a visit with him. Entry is by timed window, either 6 to 7:30 pm or 7:30 to 9 pm, and you can stay until 10 pm. A holiday market with more than 25 local vendors runs December 16 to 20. Note that the animals are asleep and not visible during the event."
+],
+"tip": "Buy online to save $5 per ticket and pick your entry window; some nights sell out. Some areas use flashing or strobe lights.",
+"host": [
+"Jacksonville Zoo and Gardens",
+"https://www.jacksonvillezoo.org/zoolights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "ZOOLights in Jacksonville",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "370 Zoo Parkway, Jacksonville, FL 32218",
+"from": "/florida-events/best-christmas-activities"
+}
+]
+}

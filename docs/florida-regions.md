@@ -10,7 +10,7 @@ Orange), so it runs in passes, each with its own branch, PR and SQL file:
 2. **Tampa Bay and the Gulf Coast**: the Tampa, St. Petersburg, Sarasota and Fort Myers city guides take their suburbs;
    Lakeland and Polk County, Clearwater and Pinellas, Hernando and Pasco.
 3. **South Florida**: the Miami, West Palm Beach and Port Saint Lucie city guides; Fort Lauderdale and Broward.
-4. **North Florida and the Panhandle**, then the state guide (`/florida-events/best-christmas-activities`, state pool
+4. **North Florida and the Panhandle**, then the state guide (passes 2 to 4 were done together on Dec 10: see "Florida finish" below) (`/florida-events/best-christmas-activities`, state pool
    weekend page, whole-state counts), which takes every town no region takes (Tallahassee, Pensacola, Ocala, St. Augustine
    and the rest) and `/christmas-events/florida`. Until then the region guides link to `/christmas-events/florida` as the
    state page.
@@ -80,3 +80,71 @@ events in The Villages, Lady Lake, Mount Dora and Clermont (all past).
 `recheck.json` (cards), `ev_fl_all.py`, `reg_fl_base.py`, `reg_<sanford|lake|space>.py`, `wk_conf.py` and `mk_wk.py`,
 `flagship_cards.py` (Orlando and Port Orange cards, written to `pages/<city>-city-guide-gated.html` with
 `tools/flagship/batch/add_cards.py`), `drop_card.py`, `gate.json`, `fl-pass1.sql` (the one SQL file), `pages/`.
+
+## Florida finish: passes 2 to 4 in one PR (Dec 10 2026)
+
+Matt asked on Dec 10 to finish the United States that day, so the rest of Florida (98 live town pages, 561 live event pages on
+them) went in one PR and one SQL file (`tools/regions/fl/fl-finish.sql`). 191 of the 561 were already over by their own dates
+(publish day December 11), 10 were duplicates or had no text; 306 became cards (`events_fin.json`, `ev_import_state.py` with
+`split_fin.json`), plus seven city guide lead events reused on the state guide (`events_fin_extra.json`). Every host page was
+rechecked on Dec 10 (`recheck_fin.json`, raw in `recheck_fin_raw.json`): 8 dropped (sold out, full with a waitlist, cancelled,
+or a second event page for the same event: two LEGOLAND Bricktacular pages, the Aloha Islanders show on West Palm Beach), 79
+carried, 29 no longer free (their D1 flags go to NULL in the SQL; no other non-free card was stored as free). Winterfest and
+Winter Waterland were read in Chrome.
+
+| Guide | Address | Town pages it takes in | Cards |
+|---|---|---|---|
+| Fort Lauderdale and Broward County (region, key `broward`) | `/florida-events/fort-lauderdale/best-christmas-activities` | Fort Lauderdale, Pompano Beach, Plantation, Coral Springs, Davie, Pembroke Pines, Dania Beach, Hollywood, Sunrise, Deerfield Beach, Miramar, Weston, Cooper City, Hallandale Beach, Tamarac | 51 |
+| Lakeland and Polk County (region, key `polk-county`) | `/florida-events/lakeland/best-christmas-activities` | Lakeland, Winter Haven, Bartow, Auburndale, Lake Wales, Haines City | 23 |
+| Spring Hill and the Nature Coast (region, key `nature-coast`) | `/florida-events/spring-hill/best-christmas-activities` | Spring Hill, Brooksville, New Port Richey, Zephyrhills, Inverness | 24 |
+| Florida (state guide, key `florida`) | `/florida-events/best-christmas-activities` | Tallahassee, Pensacola, Navarre, Fort Walton Beach, Panama City, St. Augustine, Palm Coast, Ocala, Palatka, and `/christmas-events/florida` | 49 own + 10 reused (59) |
+| Miami (city guide) | `/florida-events/miami/best-christmas-activities` | Coral Gables, Miami Beach, Doral, Hialeah, Kendall, Homestead, Aventura, Miami Springs, Palmetto Bay, Pinecrest, North Miami Beach, Cutler Bay, Key Biscayne, Miami Gardens, Hialeah Gardens, Miami Lakes, North Miami, South Miami | +48 (47 to 95, 1.43 MB) |
+| West Palm Beach (city guide) | `/florida-events/west-palm-beach/...` | Palm Beach, Boca Raton, Boynton Beach, Palm Beach Gardens, Wellington, Jupiter, Greenacres, Royal Palm Beach | +20 (65, 1.12 MB) |
+| St. Petersburg (city guide) | `/florida-events/st-petersburg/...` | Gulfport, Pinellas Park, Seminole, Largo, Clearwater, Dunedin, Safety Harbor, Oldsmar, Palm Harbor, Tarpon Springs | +29 (75, 1.19 MB) |
+| Jacksonville (city guide) | `/florida-events/jacksonville/...` | Jacksonville Beach, Ponte Vedra, Fernandina Beach, Orange Park, Fleming Island, Green Cove Springs, Middleburg, Keystone Heights | +21 (70, 1.17 MB) |
+| Tampa (city guide) | `/florida-events/tampa/...` | Brandon, Riverview, Plant City, Wesley Chapel, Temple Terrace | +10 (52) |
+| Sarasota (city guide) | `/florida-events/sarasota/...` | Bradenton, Holmes Beach, Ellenton, Venice, North Port, Englewood | +9 (53) |
+| Fort Myers (city guide) | `/florida-events/fort-myers/...` | Cape Coral, Bonita Springs, North Fort Myers, Punta Gorda, Port Charlotte | +8 (57) |
+| Port Saint Lucie (city guide) | `/florida-events/port-saint-lucie/...` | Stuart, Fort Pierce, Palm City | +6 (32) |
+
+Why this split:
+- City guides take every town within about 30 minutes; each stays under 1.5 MB (Miami is the largest, 1.43 MB with 95 cards).
+- Broward (51 upcoming events, the Fort Lauderdale weekend page at 602 impressions) is a region of its own: Miami's guide could not
+  take both Miami-Dade and Broward under 1.5 MB.
+- Polk County (23 after the recheck) and Hernando and Pasco (24) pass the 15-event floor; Lakeland (571 impressions) and Spring Hill
+  (822) are the searched towns. Plant City and Wesley Chapel go to Tampa (their events were already Tampa-area cards).
+- North Florida, the Panhandle, St. Augustine, Palm Coast and Ocala go to the state guide: Tallahassee (22 live event pages, 14 upcoming with Wakulla)
+  and Pensacola (16, 10 upcoming with Gulf Breeze and Pace) are each under the floor alone, and the state guide stays under 1 MB with them.
+- Seven pass 1 town pages (Apopka, Davenport, Leesburg, Ocoee, St. Cloud, Tavares, Winter Springs) were live again in D1 with no
+  events; the SQL sets them back to gone (their redirects are already in pass 1's `guardMerge`).
+- The city weekend settings got areas for the new suburbs (Boca Raton, North Fort Myers and Alva, Dunedin, Tarpon Springs and North
+  Pinellas, Orange Park and Clay County, and ZIP codes for Kendall, Miami Gardens, North Port, Fort Pierce, Palm City, Ponte Vedra).
+- Left out by the importer as duplicates of cards already on a guide: the Christmas Family Ball (Aventura), the Bonita Springs stroll,
+  Ocala's Nutcracker, Sandi's light shows, Navarre's Saturday with Santa, Santa's Village at Port Charlotte, Soul Santa at Walker-Ford
+  and Symphony in Lights at Wiregrass. No new event pages.
+
+### Head terms (Search Console, 28 days to Dec 10 2026)
+
+| Page | Title names | Guide leads with | Weekend page leads with | Left to their own pages (guideSkip) |
+|---|---|---|---|---|
+| Fort Lauderdale and Broward | Fort Lauderdale | Winterfest Boat Parade | Flamingo Gardens Winter Wonderland | Snowman Experience at Dania Pointe (45 clicks at 4.1), Coral Springs parade, Polar Express |
+| Lakeland and Polk County | Lakeland | LEGOLAND Christmas Bricktacular | Fort Meade Christmas Parade | Frozen at Lakeland Community Theatre (18 clicks at 3.3); the Lakeland, Bartow parades and SnowFest are past |
+| Spring Hill and the Nature Coast | Spring Hill | Weeki Wachee Winter Waterland | Weeki Wachee Christmas Boat Parade | Brooksville Christmas Parade (3 clicks at 5.4) |
+| Florida (state) | Florida | Oven Park Holiday Light Display (Tallahassee) | Pensacola Winterfest | Nights of Lights, Enchant, Christmas Town, Gaylord Palms, ZooLights, the North Pole Express, the Ocala parade, the region leads |
+
+The state weekend page pools all 17 Florida guides (`poolTop: 50`) and leaves the nine city guides whose own weekend pages rank
+(Miami, Orlando, St. Petersburg, West Palm Beach, Jacksonville, Fort Myers, Tampa, Gainesville, Sarasota) to them (`wkLeave`).
+The state guide's post title is "Christmas Events in Florida for Kids, Families and Couples (2026)" (the Missouri lesson).
+
+### Status (finish)
+
+| Step | Status |
+|---|---|
+| Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (the phone check runs on the live pages) |
+| PR, SQL | waiting for Matt: `tools/regions/fl/fl-finish.sql` (merge first, then guide rows, then free flags) |
+| Publish (coordinator) | after the SQL: the four guides created published (template: a live Florida region guide, no tags; state guide title above), and the eight city guide blocks (`pages/<city>-city-guide-gated.html`) saved after a backup and a check that the stored `ke-gated` region is the one these were built from (`?format=json` downloaded Dec 10 12:25 PT) |
+| Live and phone checks | after publishing |
+
+Files: `split_fin.json`, `events_fin.json`, `events_fin_extra.json`, `events_fin_left.json`, `recheck_fin.json`, `recheck_fin_raw.json`,
+`ev_fin_all.py`, `reg_fin_base.py`, `reg_broward.py`, `reg_polk.py`, `reg_nature.py`, `reg_florida.py`, `wk_conf_fin.py`, `mk_wk_fin.py`,
+`flagship_cards_fin.py`, `gate.json` (pass 1's is `gate-pass1.json`), `fl-finish.sql`, `pages/`.

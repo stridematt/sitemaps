@@ -25,8 +25,10 @@ export default {
     if (BEACHES.includes(z)) return "The Beaches";
     if (AUGUSTINE.includes(z)) return "St. Augustine";
     if (["32034", "32097"].includes(z)) return "Amelia Island";
+    if (["32003", "32043", "32065", "32068", "32073", "32656"].includes(z)) return "Orange Park and Clay County";   // Dec 10 2026, Florida finish
+    if (["32081", "32082"].includes(z)) return "The Beaches";   // Ponte Vedra
     return "Beyond Jacksonville"; },
-  order: ["Downtown and San Marco", "Riverside and Avondale", "Arlington and the Southside", "Northside", "The Beaches", "St. Augustine", "Amelia Island", "Beyond Jacksonville"],
+  order: ["Downtown and San Marco", "Riverside and Avondale", "Arlington and the Southside", "Northside", "The Beaches", "St. Augustine", "Amelia Island", "Orange Park and Clay County", "Beyond Jacksonville"],
   unit: "area",
   // r 0.45 reaches St. Augustine and Amelia Island. metro "jacksonville" has no TR_METROS page on purpose: 2 Christmas
   // train rides within 100 miles this season, under TR_METRO_MIN, so no thin metro page; the weekend page still lists them
