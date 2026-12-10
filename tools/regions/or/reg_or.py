@@ -27,7 +27,7 @@ NAV = dict(G=G, state='Oregon',
            foot='')
 R = dict(OR, key='oregon', lat=44.0, lng=-122.0, path=STATE, name='Oregon',
          short='Oregon', say='Oregon', around='across Oregon', area='Oregon', state=True, nav=NAV, **{'in': 'in Oregon'},
-         h1='Oregon Christmas Events for Kids, Families and Couples (2026): the Coast, Medford and Every Region',
+         h1='Christmas Events in Oregon for Kids, Families and Couples (2026)',  # Dec 9 2026: the Worker reads the place from "Christmas Events in <place>" and adds the whole-state count (as Massachusetts)
          seo_title='Oregon Christmas Events for Kids 2026',
          seo_desc='Christmas events for kids across Oregon: Shore Acres holiday lights on the coast, Breakfast with Santa in Medford and the biggest events of every region.',
          state_line=('<p class="rb-q">Looking for more Christmas things to do with kids? Our guides have every event in <a href="' + PORTLAND + '">Portland</a>, '

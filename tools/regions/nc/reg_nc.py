@@ -27,7 +27,7 @@ NAV = dict(G=G, state='North Carolina',
 _ALL = [(G.format(k), n) for k, n in CITY + REGIONS]
 R = dict(NC, key='north-carolina', lat=35.55, lng=-79.4, path=STATE, name='North Carolina',
          short='North Carolina', say='North Carolina', around='across North Carolina', area='North Carolina', state=True, nav=NAV, **{'in': 'in North Carolina'},
-         h1='North Carolina Christmas Events for Kids, Families and Couples (2026): Asheville, Wilmington and Every Region',
+         h1='Christmas Events in North Carolina for Kids, Families and Couples (2026)',
          seo_title='North Carolina Christmas Events 2026 for Kids and Families',
          seo_desc='Christmas events across North Carolina: Candlelight Christmas Evenings at Biltmore, Winter Lights in Asheville, Tweetsie Christmas and Wilmington by the sea.',
          state_line=('<p class="rb-q">Looking for more Christmas things to do with kids? Our guides have every event in '

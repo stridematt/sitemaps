@@ -1,0 +1,93 @@
+{
+ "/oregon-events/beaverton-hillsboro/best-christmas-activities": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ],
+   "how": "live on Dec 9 with this PR's CSS applied in the page (rtt-big and the FAQ blocks rendered normally); before it the same pages measured 0.7 to 1.3"
+  }
+ ],
+ "/oregon-events/beaverton-hillsboro/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ],
+   "how": "live on Dec 9, as served"
+  }
+ ],
+ "/oregon-events/salem/best-christmas-activities": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ],
+   "how": "live on Dec 9 with this PR's CSS applied in the page (rtt-big and the FAQ blocks rendered normally); before it the same pages measured 0.7 to 1.3"
+  }
+ ],
+ "/oregon-events/salem/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ],
+   "how": "live on Dec 9, as served"
+  }
+ ],
+ "/oregon-events/eugene/best-christmas-activities": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ],
+   "how": "live on Dec 9 with this PR's CSS applied in the page (rtt-big and the FAQ blocks rendered normally); before it the same pages measured 0.7 to 1.3"
+  }
+ ],
+ "/oregon-events/eugene/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ],
+   "how": "live on Dec 9, as served"
+  }
+ ],
+ "/oregon-events/best-christmas-activities": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px",
+    "span.rtt-wkx__k:11px"
+   ],
+   "how": "live on Dec 9 with this PR's CSS applied in the page (rtt-big and the FAQ blocks rendered normally); before it the same pages measured 0.7 to 1.3"
+  }
+ ],
+ "/oregon-events/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ],
+   "how": "live on Dec 9, as served"
+  }
+ ],
+ "/oregon-events/portland/best-christmas-activities": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ],
+   "how": "live on Dec 9 with this PR's CSS applied in the page (rtt-big and the FAQ blocks rendered normally); before it the same pages measured 0.7 to 1.3"
+  }
+ ]
+}
