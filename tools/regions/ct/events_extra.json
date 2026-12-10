@@ -1,0 +1,299 @@
+{
+ "/connecticut-events/new-haven-shoreline/best-christmas-activities": [
+  {
+   "slug": "visit-with-santa-at-the-shore-line-trolley-museum-east-haven-ct",
+   "raw_name": "Visit With Santa at The Shore Line Trolley Museum",
+   "town": "East Haven",
+   "tag": "Santa visit",
+   "venue": "The Shore Line Trolley Museum",
+   "street": "17 River St.",
+   "loc": "East Haven",
+   "zip": "06512",
+   "d": [
+    [
+     "2026-11-27",
+     "10:30",
+     "",
+     ""
+    ],
+    [
+     "2026-11-28",
+     "10:30",
+     "",
+     ""
+    ],
+    [
+     "2026-11-29",
+     "10:30",
+     "",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "10:30",
+     "",
+     ""
+    ],
+    [
+     "2026-12-06",
+     "10:30",
+     "",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "10:30",
+     "",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "10:30",
+     "",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "10:30",
+     "",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "10:30",
+     "",
+     ""
+    ]
+   ],
+   "when": "Friday, November 27, 2026, 10:30 am; Saturday, November 28, 2026, 10:30 am; Sunday, November 29, 2026, 10:30 am; Saturday, December 5, 2026, 10:30 am; Sunday, December 6, 2026, 10:30 am; Saturday, December 12, 2026, 10:30 am, 10:30 am; Saturday, November 28, 2026, 10:30 am; Sunday, November 29, 2026, 10:30 am; Saturday, December 5, 2026, 10:30 am; Sunday, December 6, 2026, 10:30 am; Saturday, December 12, 2026, 10:30 am",
+   "cost": "See the host page for prices",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Every child gets a free gift, and families can walk through the decorated trolley barns."
+   ],
+   "tip": "Santa rides run Thanksgiving weekend and December weekends through Dec 20. Dress warmly, since most of it is outdoors.",
+   "host": [
+    "The Shore Line Trolley Museum",
+    "https://www.ctvisit.com/articles/mystic-ct-christmas-events"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Visit With Santa at The Shore Line Trolley Museum in East Haven",
+   "ty": "santa train",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "17 River St., East Haven, CT 06512",
+   "from": "/christmas-events/new-haven-ct"
+  },
+  {
+   "slug": "winterfair-new-havens-holiday-market-ct",
+   "raw_name": "Winterfair: New Haven's Holiday Market",
+   "town": "New Haven",
+   "tag": "Christmas market",
+   "venue": "Great Hall at Union Station",
+   "street": "50 Union Ave",
+   "loc": "New Haven",
+   "zip": "06519",
+   "d": [
+    [
+     "2026-11-28",
+     "11:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-11-29",
+     "11:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "11:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "11:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "11:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "11:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "11:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, November 28, 2026, 11 am to 4 pm; Sunday, November 29, 2026, 11 am to 4 pm; Saturday, December 5, 2026, 11 am to 4 pm; Saturday, December 12, 2026, 11 am to 4 pm; Sunday, December 13, 2026, 11 am to 4 pm; Saturday, December 19, 2026, 11 am to 4 pm",
+   "cost": "See the host page for prices",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Winterfair sets up its New Haven holiday market on the second level of the Great Hall at Union Station, 50 Union Avenue, on weekends from Nov 28 through Dec 20, 2026. Hours are 11 a.m. to 4 p.m. Saturdays and Sundays, and the market is closed on Sunday, Dec 6.",
+    "More than 30 vendors fill the hall on each market day, and over 100 small, local businesses take part across the run. The host lists discounted parking while shopping at Winterfair."
+   ],
+   "tip": "Open weekends only, 11 am to 4 pm, and closed Sunday Dec 6. Take the train right into Union Station to skip parking.",
+   "host": [
+    "Winterfair",
+    "https://www.ctvisit.com/articles/mystic-ct-christmas-events"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Winterfair: New Haven&rsquo;s Holiday Market",
+   "ty": "market",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "50 Union Ave, New Haven, CT 06519",
+   "from": "/christmas-events/new-haven-ct"
+  },
+  {
+   "slug": "holiday-craft-room-pop-up-new-haven-ct",
+   "raw_name": "Holiday Craft Room Pop-Up",
+   "town": "New Haven",
+   "tag": "Holiday crafts",
+   "venue": "Chapel Crafts Room Pop-Up",
+   "street": "1092 Chapel St",
+   "loc": "New Haven",
+   "zip": "06511",
+   "d": [
+    [
+     "2026-11-28",
+     "12:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "12:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "12:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "12:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Sat November 28, Sat December 5, Sat December 12 and Sat December 19, 2026, noon to 4 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "Children",
+   "body": [
+    "The Shops at Yale runs a Holiday Craft Room pop-up at 1092 Chapel St in New Haven, 12 to 4 p.m. on Saturdays from Nov 28 through Dec 19. It is free, and the activity is children&rsquo;s crafts.",
+    "That makes it a short, easy stop between shops on a Saturday downtown. The host&rsquo;s page does not list specific crafts, age limits or a sign-up, so treat it as drop-in and check The Shops at Yale if you are coming with a group."
+   ],
+   "tip": "Drop in anytime during the four hours. The page does not list a project schedule or age limit.",
+   "host": [
+    "The Shops at Yale",
+    "https://theshopsatyale.com/holiday/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Holiday Craft Room Pop-Up in New Haven",
+   "ty": "crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "1092 Chapel St, New Haven, CT 06511",
+   "from": "/christmas-events/new-haven-ct"
+  },
+  {
+   "slug": "strolling-connecticut-yuletide-carolers-new-haven-ct",
+   "raw_name": "Strolling Connecticut Yuletide Carolers",
+   "town": "New Haven",
+   "tag": "Holiday event",
+   "venue": "Chapel Street Historic District and Broadway Shopping District",
+   "street": "Chapel St",
+   "loc": "New Haven",
+   "zip": "06510",
+   "d": [
+    [
+     "2026-11-28",
+     "12:00",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-11-29",
+     "12:00",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "12:00",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-12-06",
+     "12:00",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "12:00",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "12:00",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "12:00",
+     "15:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "12:00",
+     "15:00",
+     ""
+    ]
+   ],
+   "when": "Sat November 28, Sun November 29, Sat December 5, Sun December 6, Sat December 12, Sun December 13, Sat December 19 and Sun December 20, 2026, noon to 3 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Costumed carolers stroll the Chapel Street Historic District in New Haven on Saturdays Nov 28, Dec 5, Dec 12 and Dec 19, from noon to 3 p.m. The Shops at Yale lists it as free and open to the public.",
+    "On Sundays, Nov 29 and Dec 6, 13 and 20, the same noon to 3 p.m. window moves to the Broadway Shopping District. There is no stage or set seating, since the carolers walk the street, so the best plan is to pair them with the other Nov 28 downtown events, like Winterfair and the ice carving demonstrations on Chapel Street."
+   ],
+   "tip": "The carolers move along the street, so ask a shop on the block where they are currently singing.",
+   "host": [
+    "The Shops at Yale",
+    "https://theshopsatyale.com/holiday/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Strolling Connecticut Yuletide Carolers in New Haven",
+   "ty": "show market",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Chapel St, New Haven, CT 06510",
+   "from": "/christmas-events/new-haven-ct"
+  }
+ ]
+}

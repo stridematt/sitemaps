@@ -11804,6 +11804,36 @@ Object.assign(VA_GUIDE_NAMES, { "/louisiana-events/best-christmas-activities": "
   "/louisiana-events/northshore/best-christmas-activities": "Slidell, Mandeville and the Northshore",
   "/louisiana-events/acadiana/best-christmas-activities": "Lafayette and Acadiana" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:louisiana|"));   // Louisiana guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Connecticut in one pass; docs/connecticut-regions.md): 20 town pages go to the Hartford city
+   guide (its suburbs), two region guides (Stamford and Fairfield County, New Haven and the Shoreline) and the state guide, and
+   /christmas-events/connecticut to the state guide, each redirect waiting until its guide is live (guardMerge). Kept apart from
+   the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ct", {
+  "/connecticut-events/hartford/best-christmas-activities": ["glastonbury", "west-hartford", "windsor", "ellington", "somers", "southington"],
+  "/connecticut-events/fairfield-county/best-christmas-activities": ["stamford", "norwalk", "greenwich", "darien", "fairfield", "bridgeport", "danbury"],
+  "/connecticut-events/new-haven-shoreline/best-christmas-activities": ["new-haven", "east-haven"],
+  "/connecticut-events/best-christmas-activities": ["meriden", "woodbury", "new-london", "norwich", "waterford"]
+}, "connecticut", "/connecticut-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/connecticut-events/best-christmas-activities": "Connecticut", "/connecticut-events/hartford/best-christmas-activities": "Hartford",
+  "/connecticut-events/fairfield-county/best-christmas-activities": "Stamford and Fairfield County",
+  "/connecticut-events/new-haven-shoreline/best-christmas-activities": "New Haven and the Shoreline" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:connecticut|"));   // Connecticut guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Iowa in one pass; docs/iowa-regions.md): 16 town pages go to the Des Moines city guide,
+   two region guides (Davenport and the Quad Cities; Cedar Rapids and Iowa City) and the state guide, and /christmas-events/iowa
+   to the state guide, each redirect waiting until its guide is live (guardMerge). Des Moines's own town page moved to its guide
+   earlier. "-ia" has no foreign look-alike town pages in D1. Kept apart from the other states' blocks so concurrent state
+   branches merge cleanly. */
+guardMerge("ia", {
+  "/iowa-events/des-moines/best-christmas-activities": ["ankeny", "altoona", "johnston", "waukee"],
+  "/iowa-events/quad-cities/best-christmas-activities": ["davenport", "bettendorf"],
+  "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities": ["cedar-rapids", "iowa-city", "amana"],
+  "/iowa-events/best-christmas-activities": ["dubuque", "ames", "cedar-falls", "waterloo", "council-bluffs", "sioux-city", "newton", "ottumwa"]
+}, "iowa", "/iowa-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/iowa-events/best-christmas-activities": "Iowa",
+  "/iowa-events/quad-cities/best-christmas-activities": "Davenport and the Quad Cities",
+  "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities": "Cedar Rapids and Iowa City",
+  "/iowa-events/des-moines/best-christmas-activities": "Des Moines" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:iowa|"));   // Iowa guides took in their town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Alaska in one pass; docs/alaska-regions.md): Alaska had no city or region guides, so
    all 10 town pages and /christmas-events/alaska go to the one state guide, each redirect waiting until the guide is live
    (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
