@@ -90,7 +90,7 @@ Statewide queries are mostly Christmas trains ("polar express washington state")
 
 Weekend pages all CLS 0.01. South King County 0.01, Central 0.07. Eastside 0.75 and North Sound 0.89 (a shift about 4,000 to 5,000px down and one
 at the date-night FAQ `rtt-faq-cp`), and the state guide 0.44 (the planner box `rtt-plan rtt-pz`). The released Massachusetts guides measured the
-same in the same session (North Shore 0.97, the state guide 0.73), so this is the shared guide template, not Washington's pages. Labels at 11px:
+same in the same session (North Shore 0.97, the state guide 0.73), so this is the shared guide template, not Washington's pages. A second run gave Eastside 0.05 and North Sound 0.01 (the region shifts depend on load timing); the state guide's planner box shifted again (0.46), as it does on the Massachusetts state guide (0.59). Labels at 11px:
 the site-wide verification badge and `rtt-wkx__k` on the state guide.
 
 ## Files
