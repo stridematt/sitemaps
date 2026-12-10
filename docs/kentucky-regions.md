@@ -78,7 +78,7 @@ point at the Polar Express at Stearns and Brunch with Santa in New Haven.
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | see the claim file |
+| PR | #1057 |
 | SQL | waiting for Matt: `tools/regions/ky/ky-all.sql` |
 | Publish (coordinator) | after the SQL: the Lexington region guide and the state guide created published (drafts do not hold), with a live guide post as the template; the Louisville block saved from `pages/louisville-city-guide-gated.html` after a backup and a check that the stored `ke-gated` region is still the one this was built from (sha256 prefix on Dec 10: `3e31a7a0a134084d`, 906,030 characters, post `6b11240cda50f34576fe68f3`) |
 | Live check, phone check | after publishing |
