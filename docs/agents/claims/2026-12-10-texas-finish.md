@@ -10,4 +10,4 @@
   one push line), worker/src/flagship-pages.js (Texas lines), worker/src/index.js (the Texas guardMerge block only),
   worker/test/*tx*, .github/workflows/worker.yml (test list), docs/weekend-cities/*-tx.md, docs/texas-regions.md
 - Not publishing to Squarespace (the coordinator publishes after the SQL).
-- Status: built Dec 10: five region guides and the state guide, weekend settings, guarded merge, tx-finish.sql, gate 10 of 11; PR open. Publishing is the coordinator's, after Matt runs the SQL.
+- Status: built Dec 10: five region guides and the state guide, weekend settings, guarded merge, tx-finish.sql, gate 10 of 11; PR #1046 open. Publishing is the coordinator's, after Matt runs the SQL.

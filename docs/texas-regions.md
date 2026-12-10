@@ -144,5 +144,5 @@ Build: `cd tools/regions/va && PYTHONPATH=../tx python3 -B build_region.py reg_<
 |---|---|
 | Split, import, recheck | done Dec 10 |
 | Guides, weekend settings, tests, SQL, gate | done Dec 10; gate 10 of 11 (phone check on the live pages) |
-| PR, SQL | PR open; Matt runs `tx-finish.sql` |
+| PR, SQL | #1046 open; Matt runs `tx-finish.sql` |
 | Publish, live check, phone check | after the SQL (coordinator) |
