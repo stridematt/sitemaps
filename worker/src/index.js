@@ -11664,6 +11664,20 @@ Object.assign(VA_GUIDE_NAMES, { "/south-carolina-events/best-christmas-activitie
 // parade searches are well over 14% of the Charleston area's impressions, with five parades still to come (GUIDE_PARADE)
 GUIDE_PARADE.add("/south-carolina-events/lowcountry/best-christmas-activities");
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:south-carolina|"));   // South Carolina guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (state autopilot, Kansas in one pass; docs/kansas-regions.md): 19 town pages go to the new Overland Park and
+   Johnson County guide, the Wichita and Topeka city guides (which already carry their nearby towns' lead events) and the Kansas
+   state guide, and /christmas-events/kansas to the state guide, each redirect waiting until its guide is live (guardMerge).
+   Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ks", {
+  "/kansas-events/johnson-county/best-christmas-activities": ["overland-park", "olathe", "lenexa", "shawnee", "leawood", "prairie-village", "kansas-city", "bonner-springs", "leavenworth"],
+  "/kansas-events/wichita/best-christmas-activities": ["derby", "towanda", "newton", "hutchinson", "hesston"],
+  "/kansas-events/topeka/best-christmas-activities": ["lawrence"],
+  "/kansas-events/best-christmas-activities": ["mcpherson", "manhattan", "emporia", "hays"]
+}, "kansas", "/kansas-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/kansas-events/best-christmas-activities": "Kansas",
+  "/kansas-events/johnson-county/best-christmas-activities": "Overland Park and Johnson County",
+  "/kansas-events/wichita/best-christmas-activities": "Wichita", "/kansas-events/topeka/best-christmas-activities": "Topeka" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:kansas|"));   // Kansas guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
