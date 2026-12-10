@@ -181,6 +181,8 @@ description and weekend page count every guide through `pool`. Its weekend page 
 today and the weekend.
 
 - Merge: `<ST>_GUIDES` through `guardMerge`, guide names, `GUIDE_STATE_RE`, merge SQL, nearby strips pointing at guides.
+- The state weekend page lists at most `poolTop` (50) events, but its title, H1, description, summary and FAQ count the
+  whole state this weekend (every pool guide, `wkLeave` ones too; `serveWeekend` passes the uncapped merge, Dec 10 2026).
 - **No hold lists.** The guides and weekend pages go into neither `RTT_NOINDEX` nor `FLAGSHIP_HOLD`; the gate is the
   hold. Event pages go into `RTT_NOINDEX`, as always.
 
