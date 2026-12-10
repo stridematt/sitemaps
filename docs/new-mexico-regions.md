@@ -53,7 +53,7 @@ Served title from the harness: "New Mexico Christmas Events 2026: 16 Kids Activi
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | (this PR) |
+| PR | #1081 |
 | SQL | waiting for Matt: `tools/regions/nm/nm-all.sql` (merge first, then the state guide rows, the Pecos pages live again, the free flags) |
 | Publish (coordinator) | after the SQL: the state guide created published (`pages/new-mexico-guide.html`, title "Christmas Events in New Mexico for Kids, Families and Couples (2026): Santa Fe, Las Cruces, Carlsbad and Every Region"), then the Albuquerque guide's block saved from `pages/albuquerque-city-guide-gated.html` (back up the stored block first and check it equals the served `ke-gated` region) |
 | Live check, phone check | after publishing |
