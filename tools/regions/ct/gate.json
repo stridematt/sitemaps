@@ -1,0 +1,107 @@
+{
+ "st": "ct",
+ "state": "Connecticut",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "New York",
+  "Massachusetts",
+  "Rhode Island"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "fairfield-county": {
+   "file": "pages/fairfield-county-guide.html",
+   "path": "/connecticut-events/fairfield-county/best-christmas-activities",
+   "head": "christmas events stamford",
+   "wk_head": "christmas events this weekend stamford",
+   "h1": "Christmas Events in Stamford and Fairfield County for Kids, Families and Couples (2026)"
+  },
+  "new-haven-shoreline": {
+   "file": "pages/new-haven-shoreline-guide.html",
+   "path": "/connecticut-events/new-haven-shoreline/best-christmas-activities",
+   "head": "christmas events new haven",
+   "wk_head": "christmas events this weekend new haven",
+   "h1": "Christmas Events in New Haven and the Shoreline for Kids, Families and Couples (2026)"
+  },
+  "connecticut": {
+   "file": "pages/connecticut-guide.html",
+   "path": "/connecticut-events/best-christmas-activities",
+   "head": "christmas events connecticut",
+   "wk_head": "christmas events this weekend connecticut",
+   "h1": "Christmas Events in Connecticut for Kids, Families and Couples (2026)"
+  }
+ },
+ "existing_heads": {
+  "christmas events hartford": "/connecticut-events/hartford/best-christmas-activities",
+  "polar express connecticut": "/blog/christmas-train-ride-connecticut",
+  "polar express essex": "/christmas-train-rides/connecticut/north-pole-express-essex",
+  "festival of silver lights meriden": "/christmas-events/hubbard-park-festival-of-silver-lights-meriden-ct",
+  "winterfest hartford": "/christmas-events/winterfest-and-the-tunnel-of-lights-east-windsor-ct"
+ },
+ "new_events": [],
+ "towns": [
+  "bridgeport",
+  "danbury",
+  "darien",
+  "east-haven",
+  "ellington",
+  "fairfield",
+  "glastonbury",
+  "greenwich",
+  "meriden",
+  "new-haven",
+  "new-london",
+  "norwalk",
+  "norwich",
+  "somers",
+  "southington",
+  "stamford",
+  "waterford",
+  "west-hartford",
+  "windsor",
+  "woodbury"
+ ],
+ "merge": {
+  "/connecticut-events/hartford/best-christmas-activities": [
+   "glastonbury",
+   "west-hartford",
+   "windsor",
+   "ellington",
+   "somers",
+   "southington"
+  ],
+  "/connecticut-events/fairfield-county/best-christmas-activities": [
+   "stamford",
+   "norwalk",
+   "greenwich",
+   "darien",
+   "fairfield",
+   "bridgeport",
+   "danbury"
+  ],
+  "/connecticut-events/new-haven-shoreline/best-christmas-activities": [
+   "new-haven",
+   "east-haven"
+  ],
+  "/connecticut-events/best-christmas-activities": [
+   "meriden",
+   "woodbury",
+   "new-london",
+   "norwich",
+   "waterford"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/ma/pages",
+  "tools/regions/ny/pages"
+ ],
+ "allow_magic": [
+  "Magic of Lights",
+  "magic-of-lights",
+  "A Mystic Holiday"
+ ],
+ "allow_names": [
+  "New York Avenue",
+  "Rhode Island Avenue"
+ ]
+}
