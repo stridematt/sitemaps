@@ -430,3 +430,12 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | `build_region.py ... | head -1` killed the build by SIGPIPE before it wrote the page; the gate then judged stale pages. | Never pipe the build into `head`; log to a file and read it. |
 | A state with two time zones (Northwest Indiana and Evansville on Central). | A card can carry its own `tz` and `off` (`build_region.py`); other states build byte-identical. |
 | Derby Dinner Playhouse shows were on the Louisville guide and on event pages, all sold out. | Read the recheck's "sold out" context for every reused card too, not only the imported ones. |
+
+## 21. Learnings (Michigan pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| A town page's events sat in two places: `byron-mi` is Byron in Shiawassee County (near Flint), but it also listed an event in Byron Center, a Grand Rapids suburb. | Check each town page's ZIP before mapping it to a guide, and point a stray event at its own guide in the SQL. |
+| Eight pass 1 town pages were 'gone' after the SQL and live again the next day (`seen_at` 20:17 UTC), with no events on them. | Before a later pass, list the state's live town pages again, including the earlier passes' towns; set any that came back to 'gone' in the new SQL. |
+| A pass adds its own recheck file; the gate read one. | `gate.json` `recheck` takes a list of files (`["recheck.json", "p2/recheck.json"]`). |
+| The state guide's description named two small events instead of its landmark: "Christmas at Crossroads Village" with the "across Michigan" lead left no room for a second name. | Use the searched short form ("Crossroads Village Christmas") and check with the `guideSeo` harness. |

@@ -1,0 +1,1601 @@
+{
+"/michigan-events/best-christmas-activities": [
+{
+"slug": "battle-creek-symphony-a-christmas-carol-mi",
+"raw_name": "Battle Creek Symphony: A Christmas Carol",
+"town": "Battle Creek",
+"tag": "Holiday show",
+"venue": "W.K. Kellogg Auditorium",
+"street": "50 W. Van Buren Street",
+"loc": "Battle Creek",
+"zip": "49017",
+"d": [
+[
+"2026-12-12",
+"19:30",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 7:30 pm",
+"cost": "Tickets from $17 adults and $8 students, up to $56 by seat",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kellogg Auditorium in downtown Battle Creek. Dan Nickerson narrates Scrooge&rsquo;s story, with the Shari Rarick Dancers and the Sojourner Truth Choir. The concert runs about 90 to 100 minutes.",
+"The program includes Sleigh Ride, Corelli&rsquo;s Christmas Concerto and a carol sing along. Children can enter the Sleigh Ride Kid&rsquo;s Conducting Contest by registering in the auditorium at least 15 minutes before the show; four kids are picked to conduct the orchestra on stage. Tickets start at $17 for adults and $8 for students."
+],
+"tip": "Arrive early so your child can register for the conducting contest at least 15 minutes before the 7:30 pm start.",
+"host": [
+"The Music Center of South Central Michigan (Battle Creek Symphony)",
+"https://yourmusiccenter.org/christmascarol/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Battle Creek Symphony: A Christmas Carol",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "50 W. Van Buren Street, Battle Creek, MI 49017",
+"from": "/christmas-events/battle-creek-mi"
+},
+{
+"slug": "battle-creek-winter-wanderland-mi",
+"raw_name": "Battle Creek Winter Wanderland",
+"town": "Battle Creek",
+"tag": "Santa visit",
+"venue": "Kellogg Arena and Festival Market Square",
+"street": "1 McCamly Square",
+"loc": "Battle Creek",
+"zip": "49017",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 8 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"It is organized by the City of Battle Creek Small Business Development Office with Kellogg Arena.",
+"Families can take horse drawn wagon rides and mini Polar Express train rides, follow the Wander Scavenger Hunt, do kids activities and meet both Santa and the Grinch. A full holiday market runs during the event."
+],
+"tip": "Santa, the Grinch and the market are in the DoubleTree Atrium; trains, wagons and s&rsquo;mores are at Festival Market Square. Get wagon passes early.",
+"host": [
+"City of Battle Creek Small Business Development Office and Kellogg Arena",
+"https://kelloggarena.com/event/battle-creek-winter-wanderland-2/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Battle Creek Winter Wanderland",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 McCamly Square, Battle Creek, MI 49017",
+"from": "/christmas-events/battle-creek-mi"
+},
+{
+"slug": "family-new-years-eve-party-at-gilmore-winter-wonderland-hickory-corners-mi",
+"raw_name": "Family New Year's Eve Party at Gilmore Winter Wonderland",
+"town": "Hickory Corners",
+"tag": "Holiday lights",
+"venue": "Gilmore Car Museum",
+"street": "6865 W Hickory Road",
+"loc": "Hickory Corners",
+"zip": "49060",
+"d": [
+[
+"2026-12-31",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 5 to 8 pm",
+"cost": "Winter Wonderland ticket required",
+"free": false,
+"ages": "Families with kids",
+"body": [
+"It is planned for families with kids who want to celebrate without staying up until midnight.",
+"Guests can explore all of Winter Wonderland, dance at the Glow Dance Party with a family friendly DJ, and count down to the New Year at 8 pm with a fireworks display. Tickets are non-refundable but can be transferred to another person."
+],
+"tip": "Outside food is not allowed, so plan to buy dinner on site or eat before you arrive.",
+"host": [
+"Gilmore Car Museum",
+"https://gilmorecarmuseum.org/events/winter-wonderland-new-years-eve-party"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Family New Year&rsquo;s Eve Party at Gilmore Winter Wonderland in Hickory Corners",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6865 W Hickory Road, Hickory Corners, MI 49060",
+"from": "/christmas-events/battle-creek-mi"
+},
+{
+"slug": "merry-mile-drive-through-lights-marshall-mi",
+"raw_name": "Merry Mile Drive Through Lights",
+"town": "Marshall",
+"tag": "Holiday lights",
+"venue": "Calhoun County Fairgrounds",
+"street": "720 Fair Street",
+"loc": "Marshall",
+"zip": "49068",
+"d": [
+[
+"2026-12-03",
+"17:30",
+"21:00",
+"2026-12-06"
+],
+[
+"2026-12-10",
+"17:30",
+"21:00",
+"2026-12-13"
+],
+[
+"2026-12-17",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-21",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-24",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-27",
+"17:30",
+"21:00",
+""
+]
+],
+"when": "2026: Thu to Sun Dec 3 to 20, nightly Dec 21 to 27 (not Dec 25), 5:30 to 9 pm",
+"cost": "$10 per vehicle up to 8 passengers, $20 for 9 to 15 passengers",
+"free": false,
+"ages": "All ages",
+"body": [
+"Merry Mile at the Calhoun County Fairgrounds, 720 Fair Street in Marshall, opens December 3, 2026 and runs Thursday through Sunday, December 3 to 6, 10 to 13 and 17 to 20, then daily December 21 to 27 except the 25th. Hours are 5:30 to 9 p.m. It is a one-mile drive-through light display with the theme Stars and Stripes, and Merry Mile Bright.",
+"Price is $10 per vehicle of up to 8 people, $20 for 9 to 15 passengers and $40 for a trolley. Santa is in Floral Hall on select nights, 5:30 to 8:30 p.m., free with paid admission, and live Nativity scenes are set up near Floral Hall on select nights. The ticket booth takes cash and card, and card payments carry a processing fee."
+],
+"tip": "Santa is only there on Saturdays Dec 5, 12 and 19; Dec 19 is the last Santa night.",
+"host": [
+"Calhoun County Agricultural and Industrial Society (Calhoun County Fairgrounds)",
+"https://calhouncountyfairgrounds.com/merry-mile/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Merry Mile Drive Through Lights in Marshall",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "720 Fair Street, Marshall, MI 49068",
+"from": "/christmas-events/battle-creek-mi"
+},
+{
+"slug": "mommy-and-me-cookie-class-at-turkeyville-marshall-mi",
+"raw_name": "Mommy and Me Cookie Class at Turkeyville",
+"town": "Marshall",
+"tag": "Holiday crafts",
+"venue": "Cornwell's Turkeyville",
+"street": "18935 15 1/2 Mile Rd",
+"loc": "Marshall",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"13:00",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"15:30",
+""
+]
+],
+"when": "2026: Sat Dec 12, 11 am to 1 pm or 2 to 3:30 pm",
+"cost": "Adults $30, kids $25",
+"free": false,
+"ages": "Parent and child",
+"body": [
+"Adults are $30 and kids are $25.",
+"Each pair rolls out handmade cookie dough and cuts the cookies, enjoys a meal while they bake, then comes back to decorate them. Seats are limited and reservations are by phone at 269-781-4293."
+],
+"tip": "Seats are limited; call 269-781-4293 to reserve a spot.",
+"host": [
+"Cornwell&rsquo;s Turkeyville",
+"https://turkeyville.com/events/list/?tribe-bar-date=2026-12-01"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Mommy and Me Cookie Class at Turkeyville in Marshall",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "18935 15 1/2 Mile Rd, Marshall, MI ",
+"from": "/christmas-events/battle-creek-mi"
+},
+{
+"slug": "tinsel-toes-5k-family-fun-run-battle-creek-mi",
+"raw_name": "Tinsel Toes 5K Family Fun Run",
+"town": "Battle Creek",
+"tag": "Holiday lights",
+"venue": "Full Blast",
+"street": "35 W Hamblin Avenue",
+"loc": "Battle Creek",
+"zip": "49017",
+"d": [
+[
+"2026-12-12",
+"17:30",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5:30 to 7 pm",
+"cost": "$35 (price goes up after Nov 26)",
+"free": false,
+"ages": "Families",
+"body": [
+"It is put on by Cereal City Athletics, and proceeds benefit Girls on the Run of Calhoun County.",
+"Prizes go to the most festive individual and most festive family, the most lit up and the ugliest Christmas sweater, announced at 6:15 pm. Registration is $35 before prices rise after Nov 26, with family registration for households of 3 or 4; day of registration is at packet pickup from 4 to 5:15 pm."
+],
+"tip": "Register before Nov 26 for the lower price; day of sign ups are not guaranteed a shirt.",
+"host": [
+"Cereal City Athletics",
+"https://www.battlecreekmi.gov/Calendar.aspx?EID=4914"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Tinsel Toes 5K Family Fun Run in Battle Creek",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "35 W Hamblin Avenue, Battle Creek, MI 49017",
+"from": "/christmas-events/battle-creek-mi"
+},
+{
+"slug": "lifesize-gingerbread-decorating-at-brighton-district-library-mi",
+"raw_name": "Lifesize Gingerbread Decorating at Brighton District Library",
+"town": "Brighton",
+"tag": "Christmas event",
+"venue": "Brighton District Library",
+"street": "100 Library Drive",
+"loc": "Brighton",
+"zip": "48116",
+"d": [
+[
+"2026-12-22",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 10:30 to 11:30 am",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages 0 to 12 and their families",
+"body": [
+"Brighton District Library invites children ages 0 to 12 and their families to Lifesize Gingerbread Decorating on Tuesday, December 22, 2026, from 10:30 to 11:30 am. It is a drop-in craft at the library, 100 Library Drive in Brighton, and the listing does not print a price.",
+"Children decorate themselves as a life-size gingerbread person drawn on craft paper. The library&rsquo;s description borrows from the gingerbread man rhyme, telling families to run, run, run as fast as they can to the library for the activity. It is a creative option for the days just before Christmas."
+],
+"tip": "Dress in clothes that are fine around craft supplies; the activity is decorating yourself on a life-size paper figure.",
+"host": [
+"Brighton District Library",
+"https://events.getlocalhop.com/events/nODGoGN6Gn"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Lifesize Gingerbread Decorating at Brighton District Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 Library Drive, Brighton, MI 48116",
+"from": "/christmas-events/brighton-mi"
+},
+{
+"slug": "christmas-at-everetts-gardens-in-byron-center-mi",
+"raw_name": "Christmas at Everett's Gardens in Byron Center",
+"town": "Byron Center",
+"tag": "Drive-through lights",
+"venue": "240 84th Street SE",
+"street": "240 84th Street SE",
+"loc": "Byron Center",
+"zip": "49315",
+"d": [
+[
+"2026-11-22",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-11-23",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-11-24",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-11-25",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-11-26",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-11-27",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-11-28",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-11-29",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-11-30",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-01",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-02",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-03",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-04",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-06",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-07",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-08",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-09",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-10",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-11",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-13",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-14",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-15",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-16",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-17",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-18",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-21",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-22",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-23",
+"10:00",
+"18:00",
+""
+]
+],
+"when": "Sunday, November 22, 2026 to Wednesday, December 23, 2026 (32 dates)",
+"cost": "Free to visit",
+"free": true,
+"ages": "All ages",
+"body": [
+"Christmas at Everett&rsquo;s Gardens is the garden center&rsquo;s holiday season on 84th Street in Byron Center, about 15 miles south of downtown Grand Rapids. The team strings thousands of lights across the grounds. A drive-through light display winds through the gardens.",
+"Kids ride through the light display and listen to seasonal music. Families end the visit with s&rsquo;mores by the fire. Picking out a tree together is part of the outing."
+],
+"tip": "Go near dusk so the lights are glowing before closing.",
+"host": [
+"Everett&rsquo;s Gardens",
+"https://www.experiencegr.com/event/christmas-at-everett%e2%80%99s-gardens/101060/"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Christmas at Everett&rsquo;s Gardens in Byron Center",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "240 84th Street SE, Byron Center, MI 49315",
+"from": "/christmas-events/byron-mi"
+},
+{
+"slug": "christmas-tree-painting-byron-mi",
+"raw_name": "Christmas Tree Painting",
+"town": "Byron",
+"tag": "Holiday crafts",
+"venue": "Community District Library",
+"street": "Byron Branch, 124 Lehring Rd",
+"loc": "Byron",
+"zip": "48418",
+"d": [
+[
+"2026-12-15",
+"16:30",
+"17:30",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 4:30 to 5:30 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "6th grade through adult",
+"body": [
+"Participants paint a Christmas tree on canvas, then decorate the dried painting with gems and glitter. Mrs. Aubrey of the Byron Branch presents the hour-long class, which is open to kids in 6th grade through adults.",
+"The class is Tuesday, December 15, 2026, from 4:30 to 5:30 PM at 124 Lehring Rd. Registration is required because seating is limited, and it is open now online or by phone at (989) 394-7021 until the 4:30 PM start. The library&rsquo;s listing shows no charge."
+],
+"tip": "Registration is open now and seats are limited, so sign up soon. Send kids in clothes that can take paint and glitter.",
+"host": [
+"Community District Library",
+"https://www.mycdl.org/event/christmas-tree-painting-byron-35841"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Tree Painting in Byron",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Byron Branch, 124 Lehring Rd, Byron, MI 48418",
+"from": "/christmas-events/byron-mi"
+},
+{
+"slug": "santa-express-at-the-southern-michigan-railroad-clinton-mi",
+"raw_name": "Santa Express at the Southern Michigan Railroad",
+"town": "Clinton",
+"tag": "Santa visit",
+"venue": "Clinton United Methodist Church",
+"street": "10990 Tecumseh-Clinton Hwy",
+"loc": "Clinton",
+"zip": "49236",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"15:45",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"15:45",
+""
+]
+],
+"when": "Saturdays and Sundays in late November and December 2026. Saturdays 10 am, 11:30 am, 1 pm and 2:30 pm; Sundays 11:30 am, 1 pm and 2:30 pm. Seats were open on Sat November 28 and Sat December 12 when we checked the booking calendar on November 13",
+"cost": "$20 adults, $15 kids 3 to 15 and seniors, free for ages 2 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families ride a historic train to Santa&rsquo;s Caboose, then step off to visit Santa and share their Christmas wishes.",
+"Every child gets a gift from Santa, and every passenger gets free hot cocoa in the gift shop. The whole trip takes about 1 hour and 15 minutes, with a train ride of about 15 minutes each way."
+],
+"tip": "Seats sell out, so check the booking calendar on the host page before you promise the kids a date. The historic cars are not handicap accessible.",
+"host": [
+"Southern Michigan Railroad Society",
+"https://southernmichiganrailroad.com/santa-express.html"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Express at the Southern Michigan Railroad in Clinton",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10990 Tecumseh-Clinton Hwy, Clinton, MI 49236",
+"from": "/christmas-events/clinton-mi"
+},
+{
+"slug": "north-pole-express-at-the-steam-railroading-institute-owosso-mi",
+"raw_name": "North Pole Express at the Steam Railroading Institute",
+"town": "Owosso",
+"tag": "Christmas event",
+"venue": "Steam Railroading Institute",
+"street": "405 S. Washington St.",
+"loc": "Owosso",
+"zip": "48867",
+"d": [
+[
+"2026-12-04",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-06",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-11",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-13",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-18",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 20, 2026 (9 dates) (Fridays through Sundays December 4 to 6, 11 to 13 and 18 to 20, 2026; trains depart Owosso at 10 AM and 5 PM (show times estimated); sold out at last check)",
+"cost": "$85 per coach seat",
+"free": false,
+"ages": "Whole family",
+"body": [
+"The Friday, December 4, 2026 North Pole Express leaves Owosso at 5 p.m. for a 4.75-hour round trip to the Village of Ashley Country Christmas. Gates open at 4 p.m., boarding starts at 4:30, and the train reaches Ashley at 6:15 p.m.",
+"Riders get a two-hour layover in Ashley, where admission to Ashley&rsquo;s Country Christmas is included and Santa Claus is on hand. The train is back in Owosso at 9:45 p.m. Coach Class seats are $85 and include a cup of hot cocoa. Tickets are sold only on the Steam Railroading Institute&rsquo;s own site, and the host warns against third-party sellers."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Steam Railroading Institute",
+"https://michigansteamtrain.com/north-pole-express/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "North Pole Express at the Steam Railroading Institute in Owosso",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "405 S. Washington St., Owosso, MI 48867",
+"from": "/christmas-events/corunna-mi"
+},
+{
+"slug": "christmas-train-to-santa-at-spicer-orchards-fenton-mi",
+"raw_name": "Christmas Train to Santa at Spicer Orchards",
+"town": "Fenton",
+"tag": "Santa visit",
+"venue": "Spicer Orchards",
+"street": "10411 Clyde Rd",
+"loc": "Fenton",
+"zip": "48430",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-23"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (Santa visits run from the day after Thanksgiving through December 23. Time slots are booked online; the visit takes about 1 to 1.5 hours.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Spicer Orchards runs a Visit Santa experience from the day after Thanksgiving through December 23, 2026. Families ride the musical Spicer Express through the orchard, about 15 minutes each way, to Santa&rsquo;s Sleigh Cabin or Santa&rsquo;s Gingerbread Barn for a private group visit with Santa.",
+"The ticket includes reindeer food, a candy stick, a bonfire, the Mistletoe Trail, a Santa growth chart and a drink and donut, and the whole visit is 1 to 1.5 hours. Reservations are paid when you book and walk-ins are not guaranteed. The host page does not print a price, so check the booking page."
+],
+"tip": "Arrive 15 minutes early to check in at the Elf Stand in the front of the market; the page says the train leaves exactly on time.",
+"host": [
+"Spicer Orchards",
+"https://www.spicerwebmarket.com/booksanta"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Train to Santa at Spicer Orchards in Fenton",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10411 Clyde Rd, Fenton, MI 48430",
+"from": "/christmas-events/fenton-mi"
+},
+{
+"slug": "breakfast-with-santa-at-the-bavarian-inn-lodge-frankenmuth-mi",
+"raw_name": "Breakfast with Santa at the Bavarian Inn Lodge",
+"town": "Frankenmuth",
+"tag": "Christmas event",
+"venue": "Bavarian Inn Lodge, Bavarian Inn Lodge",
+"street": "Frankenmuth",
+"loc": "Frankenmuth",
+"zip": "48734",
+"d": [
+[
+"2026-12-20",
+"09:00",
+"10:30",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 9 to 10:30 am (Sunday, December 20, 2026, 9 to 10:30 AM)",
+"cost": "$45.99 for adults",
+"free": false,
+"ages": "Whole family",
+"body": [
+"Santa and Mrs. Claus host Breakfast with Santa at the Bavarian Inn Lodge in Frankenmuth on Sunday, December 20, 2026, from 9 to 10:30 AM.",
+"The morning includes a breakfast buffet, a visit with Santa, a present from Santa for each child, a winter craft and an appearance by Willy the Dragon and Greta. Adults pay $45.99 and children 3 to 12 pay $38.99, with children under 3 free, and prices include tax and gratuity. Every child must come with an adult. Reserve at 855-652-7200."
+],
+"tip": "Call 855-652-7200 to book.",
+"host": [
+"Bavarian Inn Lodge",
+"https://members.flintandgeneseechamber.org/events/details/breakfast-with-santa-bavarian-inn-lodge-21118"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Breakfast with Santa at the Bavarian Inn Lodge in Frankenmuth",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Frankenmuth, MI 48734",
+"from": "/christmas-events/flint-mi"
+},
+{
+"slug": "christmas-at-crossroads-holiday-magic-flint-mi",
+"raw_name": "Christmas at Crossroads Holiday Magic",
+"town": "Flint",
+"tag": "Holiday lights",
+"venue": "Crossroads Village",
+"street": "6140 N. Bray Rd",
+"loc": "Flint",
+"zip": "48505",
+"d": [
+[
+"2026-11-27",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-11-29",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-16",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"16:00",
+"21:00",
+""
+]
+],
+"when": "Fri November 27, Sat November 28, Sun November 29, Fri December 4, Sat December 5, Sun December 6, Fri December 11, Sat December 12, Sun December 13, Wed December 16, Thu December 17, Fri December 18, Sat December 19, Sun December 20, Sat December 26 and Sun December 27, 2026, 4 to 9 pm",
+"cost": "Village only: children $15, adults $17",
+"free": false,
+"ages": "All ages",
+"body": [
+"Opening night includes a tree lighting and fireworks, with free village-only admission for Genesee County residents.",
+"Families can walk the decorated streets, try artisan crafting and meet Santa. Village-only tickets are $15 for children (25 months to 12), $17 for adults and $16 for seniors, and children 24 months and under are free. A Christmas dinner buffet is offered at 5, 5:30 and 6 pm, and drive-through only nights (Dec 7, 14, 21 and 24) cost $10 per vehicle."
+],
+"tip": "Ticket sales end at 8:30 pm. A combination train and village ticket costs more; the village-only ticket covers the walk-through.",
+"host": [
+"Genesee County Parks",
+"https://geneseecountyparks.org/christmas-holiday-magic/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas at Crossroads Holiday Magic in Flint",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6140 N. Bray Rd, Flint, MI 48505",
+"from": "/christmas-events/flint-mi"
+},
+{
+"slug": "cosmic-christmas-flint-mi",
+"raw_name": "Cosmic Christmas",
+"town": "Flint",
+"tag": "Holiday lights",
+"venue": "Longway Planetarium",
+"street": "1310 E. Kearsley St.",
+"loc": "Flint",
+"zip": "48503",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-11-29"
+],
+[
+"2026-12-01",
+"",
+"",
+"2026-12-06"
+],
+[
+"2026-12-08",
+"",
+"",
+"2026-12-13"
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-16",
+"",
+"",
+""
+]
+],
+"when": "2026: Nov 27 to Dec 16, Tuesdays to Sundays at 4 pm, with an added 6 pm show on Fridays and Saturdays",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "6+",
+"body": [
+"The official show calendar lists it for ages 6 and up."
+],
+"tip": "Fridays and Saturdays have a second showing at 6 pm.",
+"host": [
+"Sloan Museum and Longway Planetarium",
+"https://www.trumba.com/events-calendar/mi/flint/longway_shows"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cosmic Christmas in Flint",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1310 E. Kearsley St., Flint, MI 48503",
+"from": "/christmas-events/flint-mi"
+},
+{
+"slug": "holiday-pops-flint-mi",
+"raw_name": "Holiday Pops",
+"town": "Flint",
+"tag": "Holiday show",
+"venue": "Flint Symphony Orchestra, Whiting Auditorium",
+"street": "Flint",
+"loc": "Flint",
+"zip": "",
+"d": [
+[
+"2026-12-19",
+"19:00",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 7 pm",
+"cost": "From $26, $21 for Genesee County residents",
+"free": false,
+"ages": "Ages 5 and up (no one under 5 admitted)",
+"body": [
+"Guest artists Josh Young and Emily Padgett-Young join the Flint Symphony Chorus, the Flint Youth Chorus and the Fenton Ambassadors.",
+"The program mixes classic carols with traditional and contemporary holiday favourites. It runs about 2 hours 30 minutes including a 20-minute intermission. Tickets start at $26, or $21 for Genesee County residents."
+],
+"tip": "No one under 5 is admitted, including babies in arms, and the orchestra is loud.",
+"host": [
+"Flint Symphony Orchestra",
+"https://thefim.org/event/holidaypops26/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Pops in Flint",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Flint, MI ",
+"from": "/christmas-events/flint-mi"
+},
+{
+"slug": "hot-cocoa-with-santa-at-lafontaine-lincoln-flint-mi",
+"raw_name": "Hot Cocoa with Santa at LaFontaine Lincoln",
+"town": "Flint",
+"tag": "Santa photos",
+"venue": "2219 West Hill Road",
+"street": "2219 West Hill Road",
+"loc": "Flint",
+"zip": "48507",
+"d": [
+[
+"2026-12-14",
+"16:00",
+"18:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 4 to 6 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Hot Cocoa with Santa is a free two-hour after-school visit at the LaFontaine Lincoln dealership on West Hill Road, on the Flint and Grand Blanc line. Santa makes a special weekday stop just after school lets out. Families from across Genesee County are invited.",
+"Kids take pictures with Santa and decorate festive holiday cookies at a decorating table. Warm hot cocoa is served to the whole family. Bring your own camera for photos with Santa."
+],
+"tip": "Bring your own camera.",
+"host": [
+"LaFontaine Lincoln Grand Blanc",
+"https://www.eventbrite.com/e/hot-cocoa-with-santa-tickets-2005093273958"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Hot Cocoa with Santa at LaFontaine Lincoln in Flint",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2219 West Hill Road, Flint, MI 48507",
+"from": "/christmas-events/flint-mi"
+},
+{
+"slug": "an-old-fashioned-christmas-hartland-mi",
+"raw_name": "An Old Fashioned Christmas",
+"town": "Hartland",
+"tag": "Santa and Mrs. Claus",
+"venue": "Cromaine District Library",
+"street": "3688 N Hartland Rd",
+"loc": "Hartland",
+"zip": "48353",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 2 pm (Santa&rsquo;s check-in line is open 11:00 am to 1:00 pm)",
+"cost": "Registration required",
+"free": false,
+"ages": "All ages",
+"body": [
+"Claus and a spread of crafts while they wait. When the number is called, Santa is on the third floor. Anyone who brings a new, unwrapped toy for Toys for Tots is entered to win a Cromaine Family Swag Bag.",
+"It is Saturday, December 12, 2026, from 11:00 am to 2:00 pm at Cromaine District Library, 3688 N. Hartland Road. Registration is required and opens November 12 at 9:00 am; sign up online under one name per family and list how many are coming and their ages. Santa&rsquo;s check-in line is open from 11:00 am to 1:00 pm, and the page lists no price."
+],
+"tip": "You do not need to arrive right at 11:00 am, but you must check in for a Santa number before 1:00 pm. The page tells families to bring a camera, so charge your phone before you leave home.",
+"host": [
+"Cromaine District Library",
+"https://www.cromaine.org/event/old-fashioned-christmas-26934"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "An Old Fashioned Christmas in Hartland",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3688 N Hartland Rd, Hartland, MI 48353",
+"from": "/christmas-events/hartland-mi"
+},
+{
+"slug": "gingerbread-person-contest-hartland-mi",
+"raw_name": "Gingerbread Person Contest",
+"town": "Hartland",
+"tag": "Holiday crafts",
+"venue": "Cromaine District Library",
+"street": "3688 N Hartland Rd",
+"loc": "Hartland",
+"zip": "48353",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-30"
+]
+],
+"when": "Tuesday, December 1, 2026 to Friday, December 18, 2026 (Entry period; pick up a cut-out at the Youth Desk during library hours. Entries close December 18 at 5:00 pm and public voting runs December 22 to 30)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Pre-K through teens, plus a family category",
+"body": [
+"Cromaine District Library in Hartland opens its Gingerbread Person Contest on Tuesday, Dec 1, 2026. Pick up an entry form and a gingerbread person cut-out at the Youth Desk, 3688 N Hartland Rd, then decorate it to look like a character from a favorite book.",
+"Entries are accepted from Dec 1 through Dec 18 at 5 p.m. Public voting runs Dec 22 to 30, and winners are announced the following week. The contest has categories for Pre-K, Youth, Tween, Teen and Family, so siblings and parents can enter alongside younger kids. The library&rsquo;s event page does not list a cost."
+],
+"tip": "This is a make-at-home project rather than a sit-down program, so it fits around nap times and school. Choose the book together before anyone picks up a marker, since the design has to be inspired by one, and keep the 5:00 pm cutoff on December 18 in mind.",
+"host": [
+"Cromaine District Library",
+"https://www.cromaine.org/event/gingerbread-person-contest-27474"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gingerbread Person Contest in Hartland",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3688 N Hartland Rd, Hartland, MI 48353",
+"from": "/christmas-events/hartland-mi"
+},
+{
+"slug": "childrens-christmas-concert-howell-mi",
+"raw_name": "Children's Christmas Concert",
+"town": "Howell",
+"tag": "Holiday show",
+"venue": "Howell Carnegie District Library",
+"street": "Meabon Room, 314 W Grand River Ave",
+"loc": "Howell",
+"zip": "48843",
+"d": [
+[
+"2026-12-18",
+"10:00",
+"10:45",
+""
+]
+],
+"when": "Friday, December 18, 2026, 10 to 10:45 am",
+"cost": "Free",
+"free": true,
+"ages": "Ages 2 to 8 with a parent or caregiver; whole family welcome to watch",
+"body": [
+"After 20 to 30 minutes of music, kids get a turn learning to play, and the morning ends with a few minutes of decorating and eating cookies.",
+"The concert is Friday, December 18, 2026, from 10:00 to 10:45 am in the Meabon Room. It is free and drop-in, with no registration. It is planned for ages 2 to 8 with a parent or caregiver, and the rest of the family is welcome to watch."
+],
+"tip": "The music itself lasts only 20 to 30 minutes, which suits toddlers who cannot sit long. Stay for the learn-to-play time, since that hands-on turn with the pipes is the part the youngest kids will remember.",
+"host": [
+"Howell Carnegie District Library",
+"https://howelllibrary.libcal.com/event/17487193"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Children&rsquo;s Christmas Concert in Howell",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Meabon Room, 314 W Grand River Ave, Howell, MI 48843",
+"from": "/christmas-events/howell-mi"
+},
+{
+"slug": "family-christmas-crafts-howell-mi",
+"raw_name": "Family Christmas Crafts",
+"town": "Howell",
+"tag": "Holiday crafts",
+"venue": "Howell Carnegie District Library",
+"street": "Meabon Room, 314 W Grand River Ave",
+"loc": "Howell",
+"zip": "48843",
+"d": [
+[
+"2026-12-21",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 11 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "Ages 3 to 10 with a parent or caregiver",
+"body": [
+"The library provides every supply, so families only need to show up.",
+"The craft session is Monday, December 21, 2026, from 11:00 am to 2:00 pm. It is free and drop-in, with no registration, and it is planned for ages 3 to 10 with a parent or caregiver. The library notes the date falls during the Howell Public Schools holiday break."
+],
+"tip": "The three-hour drop-in window covers lunchtime, so you can come before or after eating and avoid a hungry crafter. This one is built for adults and kids to make things together, so plan to sit down and craft too.",
+"host": [
+"Howell Carnegie District Library",
+"https://howelllibrary.libcal.com/event/17488113"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Christmas Crafts in Howell",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Meabon Room, 314 W Grand River Ave, Howell, MI 48843",
+"from": "/christmas-events/howell-mi"
+},
+{
+"slug": "family-puppet-show-the-christmas-goose-is-loose-howell-mi",
+"raw_name": "Family Puppet Show: The Christmas Goose Is Loose",
+"town": "Howell",
+"tag": "Holiday show",
+"venue": "Howell Carnegie District Library",
+"street": "Meabon Room, 314 W Grand River Ave",
+"loc": "Howell",
+"zip": "48843",
+"d": [
+[
+"2026-12-19",
+"11:00",
+"11:45",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 11 to 11:45 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Ages 3 to 9 with a parent or caregiver",
+"body": [
+"The story borrows loosely from the Brothers Grimm tale The Golden Goose and Aesop&rsquo;s fable The Goose That Laid the Golden Eggs. A question-and-answer session follows the performance.",
+"The show is Saturday, December 19, 2026, from 11:00 to 11:45 am in the Meabon Room, with the performance itself running 35 to 40 minutes. It is drop-in with no registration, and the page lists no charge. The library notes it falls during the Howell Public Schools holiday break, and it is planned for ages 3 to 9 with a parent or caregiver."
+],
+"tip": "With no sign-up and school out, seats are first come, so arrive a little before 11:00 to settle small children near the front. Have your child think of a question on the way in for the question-and-answer time at the end.",
+"host": [
+"Howell Carnegie District Library",
+"https://howelllibrary.libcal.com/event/17602538"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Family Puppet Show: The Christmas Goose Is Loose in Howell",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Meabon Room, 314 W Grand River Ave, Howell, MI 48843",
+"from": "/christmas-events/howell-mi"
+},
+{
+"slug": "santa-visits-at-legendary-acres-hobby-farm-and-animal-rescue-howell-mi",
+"raw_name": "Santa Visits at Legendary Acres Hobby Farm and Animal Rescue",
+"town": "Howell",
+"tag": "Santa photos",
+"venue": "251 North Hacker Road",
+"street": "251 N Hacker Rd",
+"loc": "Howell",
+"zip": "48843",
+"d": [
+[
+"2026-11-29",
+"13:00",
+"16:00",
+""
+],
+[
+"2026-12-06",
+"13:00",
+"16:00",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"16:00",
+""
+],
+[
+"2026-12-20",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, November 29, 2026, 1 to 4 pm; Sunday, December 6, 2026, 1 to 4 pm; Sunday, December 13, 2026, 1 to 4 pm; Sunday, December 20, 2026, 1 to 4 pm",
+"cost": "$15 donation per family",
+"free": false,
+"ages": "All ages",
+"body": [
+"Legendary Acres Hobby Farm and Animal Rescue in Howell holds Santa visits on Sunday, Nov 29, 2026, from 1 to 4 p.m. at 251 N Hacker Road, and again on Dec 6, Dec 13 and Dec 20. Tickets are $15, and the farm lists the event as all ages.",
+"The ticket covers photos with Santa, either in a barn set styled like an old-fashioned Christmas or out on the farm while you visit the animals. Take as many photos as you like on your own device. A farm tour introduces the animals, including the highland cattle, and a holiday market sells goat milk soap, crafts and gifts from local vendors. Parking is free."
+],
+"tip": "Bring your own camera; photos are unlimited.",
+"host": [
+"Legendary Acres Hobby Farm",
+"https://www.eventbrite.com/e/santa-visits-at-legendary-acres-hobby-farm-animal-rescue-november-29-tickets-2005041347645"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Santa Visits at Legendary Acres Hobby Farm and Animal Rescue in Howell",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "251 N Hacker Rd, Howell, MI 48843",
+"from": "/christmas-events/howell-mi"
+},
+{
+"slug": "breakfast-with-santa-at-the-morning-dish-kalamazoo-mi",
+"raw_name": "Breakfast with Santa at The Morning Dish",
+"town": "Kalamazoo",
+"tag": "Christmas event",
+"venue": "The Morning Dish",
+"street": "100 W. Michigan Ave.",
+"loc": "Kalamazoo",
+"zip": "49007",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"13:00",
+""
+],
+[
+"2026-12-13",
+"09:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am to 1 pm; Sunday, December 13, 2026, 9 am to 1 pm (Saturday, December 12 and Sunday, December 13, 2026, seatings at 9 AM and 11 AM)",
+"cost": "$20 for kids",
+"free": false,
+"ages": "Whole family",
+"body": [
+"The Morning Dish inside the Radisson Plaza Hotel in downtown Kalamazoo hosts Breakfast with Santa on Saturday, December 12 and Sunday, December 13, 2026. Seatings are at 9 AM and 11 AM each day.",
+"Families meet Santa, decorate Christmas ornaments and enjoy an expanded holiday buffet with a hot chocolate bar and a Christmas cookie station. The cost is $20 for kids and $25 for adults, before tax and gratuity. Call 269-226-3155 to reserve."
+],
+"tip": "Call to reserve a seating time.",
+"host": [
+"The Morning Dish at the Radisson Plaza Hotel",
+"https://allevents.in/kalamazoo/breakfast-with-santa/200031093202008"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Breakfast with Santa at The Morning Dish in Kalamazoo",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 W. Michigan Ave., Kalamazoo, MI 49007",
+"from": "/christmas-events/kalamazoo-mi"
+},
+{
+"slug": "santa-bruce-reading-by-elderup-fairytale-theater-at-gilbert-and-ivy-vicksburg-mi",
+"raw_name": "Santa Bruce Reading by ElderUp Fairytale Theater at Gilbert and Ivy",
+"town": "Vicksburg",
+"tag": "Christmas story theater",
+"venue": "100 South Main Street",
+"street": "100 South Main Street",
+"loc": "Vicksburg",
+"zip": "49097",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am and 11:30 am",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa Bruce is a free live reading of Ryan T. Higgins&rsquo; picture book at Gilbert and Ivy, a shop on South Main Street in Vicksburg, about 12 miles south of Kalamazoo. Senior performers from ElderUp&rsquo;s Fairytale Theater act out the story. There are two short showings.",
+"Kids watch the tale of Bruce, a grumpy old bear whom his woodland friends mistake for Santa Claus. The reading is played for laughs. The first 10 children to register take home a Santa Bruce board book."
+],
+"tip": "Register early; only the first 10 kids get a book.",
+"host": [
+"Gilbert and Ivy",
+"https://www.eventbrite.com/e/santa-bruce-performed-by-elderup-fairytale-theater-tickets-2004498911203"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Santa Bruce Reading by ElderUp Fairytale Theater at Gilbert and Ivy in Vicksburg",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "100 South Main Street, Vicksburg, MI 49097",
+"from": "/christmas-events/kalamazoo-mi"
+},
+{
+"slug": "saturday-story-time-goodbye-autumn-hello-winter-kalamazoo-mi",
+"raw_name": "Saturday Story Time: Goodbye Autumn, Hello Winter",
+"town": "Kalamazoo",
+"tag": "Holiday story time",
+"venue": "Kalamazoo Nature Center",
+"street": "7000 North Westnedge Avenue",
+"loc": "Kalamazoo",
+"zip": "49009",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 to 11 am",
+"cost": "Included with admission",
+"free": false,
+"ages": "Families with young children",
+"body": [
+"On December 19, 2026, the featured book is Goodbye Autumn, Hello Winter by Kenard Pak. This is a winter story rather than a Christmas one, but it fits the season.",
+"After the book, the group follows with a gentle hike if the weather permits, so bundle up. The program meets in the clubhouse inside the Visitor Center from 10 to 11 am. It is included in regular admission to the Nature Center, and Nature Center members attend free. The audience is families with young children. The center is on North Westnedge Avenue in Kalamazoo. The next story times are in January and February 2027 with other seasonal books."
+],
+"tip": "Dress for a short outdoor hike. Admission to the center applies unless you are a member.",
+"host": [
+"Kalamazoo Nature Center",
+"https://naturecenter.org/events/saturday-story-time/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Saturday Story Time: Goodbye Autumn, Hello Winter in Kalamazoo",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7000 North Westnedge Avenue, Kalamazoo, MI 49009",
+"from": "/christmas-events/kalamazoo-mi"
+},
+{
+"slug": "visit-santa-richland-mi",
+"raw_name": "Visit Santa",
+"town": "Richland",
+"tag": "Holiday lights",
+"venue": "Gull Meadow Farms",
+"street": "8544 Gull Road",
+"loc": "Richland",
+"zip": "49083",
+"d": [
+[
+"2026-11-28",
+"",
+"",
+"2026-12-23"
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, November 29, 2026; Saturday, December 5, 2026 to Wednesday, December 23, 2026",
+"cost": "Ticket price not shown on the page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Gull Meadow Farms in Richland, MI, opens its Visit Santa experience on Saturday, Nov 28, 2026, at 8544 Gull Road. Santa visits run Nov 28 and 29, then Dec 5 through Dec 23.",
+"The farm lists a meeting with Santa, a stroll through a decorated Christmas display and family photo opportunities. Reservations are required in advance. The Farm Market is open 10 a.m. to 9 p.m. on Nov 28, and the Walk Through the Lights runs 5 to 8:30 p.m. the same day."
+],
+"tip": "Book online now, since visits sell out fast. If your date is full, join the farm&rsquo;s waiting list for open spots.",
+"host": [
+"Gull Meadow Farms",
+"https://gullmeadowfarms.com/pages/visit-santa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Visit Santa in Richland",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8544 Gull Road, Richland, MI 49083",
+"from": "/christmas-events/kalamazoo-mi"
+},
+{
+"slug": "monroe-holiday-tree-walk-at-river-raisin-veterans-park-mi",
+"raw_name": "Monroe Holiday Tree Walk at River Raisin Veterans Park",
+"town": "Monroe",
+"tag": "Christmas lights",
+"venue": "River Raisin Veterans Park",
+"street": "1599 North Custer Road",
+"loc": "Monroe",
+"zip": "48162",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2027-01-02"
+]
+],
+"when": "Thursday, November 26, 2026 to Saturday, January 2, 2027 (About 250 decorated and lit Christmas trees glow nightly from dusk to dawn; the park is open until 10 pm. Special Saturday events are to be announced. The site gives both January 2 and January 7, 2027 as the last night.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Rotary Club of Monroe, with the City of Monroe, presents the Monroe Holiday Tree Walk at River Raisin Veterans Park, 1599 North Custer Road. About 250 decorated and illuminated Christmas trees transform the park area into a winter wonderland, lit nightly from dusk to dawn from November 21, 2026.",
+"The opening ceremony was on November 21 and the display runs into early January 2027. The park is open until 10 pm nightly, with extended times for special Saturday events that the Rotary Club says will be announced. The site mentions a free tree lighting ceremony but prints no price for other nights."
+],
+"tip": "Go after dark when the trees are lit, and watch the website for special Saturday events.",
+"host": [
+"Rotary Club of Monroe with the City of Monroe",
+"https://monroeholidaytreelights.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Monroe Holiday Tree Walk at River Raisin Veterans Park",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1599 North Custer Road, Monroe, MI 48162",
+"from": "/christmas-events/monroe-mi"
+},
+{
+"slug": "photos-with-santa-and-mrs-claus-portage-mi",
+"raw_name": "Photos with Santa & Mrs. Claus",
+"town": "Portage",
+"tag": "Santa photos",
+"venue": "Celery Flats Historical Area",
+"street": "Hayloft Theatre, 7335 Garden Lane",
+"loc": "Portage",
+"zip": "",
+"d": [
+[
+"2026-12-05",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 6 pm to 8 pm; Friday, December 11, 2026, 4 pm to 7 pm; Saturday, December 12, 2026, 11 am to 3 pm; Sunday, December 13, 2026, 4 pm to 7 pm",
+"cost": "Registration through Portage Parks &amp; Recreation, see the city listing for details",
+"free": false,
+"ages": "All ages",
+"body": [
+"Claus set up for family photos at the Celery Flats Historical Area, using the restored Hayloft Theatre and the amphitheatre as their holiday backdrop.",
+"Three sessions across one mid-December weekend give families a Friday evening, a Saturday daytime or a Sunday evening slot to pick from."
+],
+"tip": "Book through the Portage Parks &amp; Recreation registration site, and pick the Saturday daytime session if your little ones fade in the evening.",
+"host": [
+"Portage Parks &amp; Recreation",
+"https://www.portagemi.gov/Calendar.aspx?view=list&month=12&year=2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Photos with Santa &amp; Mrs. Claus in Portage",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Hayloft Theatre, 7335 Garden Lane, Portage, MI ",
+"from": "/christmas-events/portage-mi"
+}
+],
+"/michigan-events/grand-rapids/best-christmas-activities": [
+{
+"slug": "letters-to-santa-mailbox-in-hackley-park-muskegon-mi",
+"raw_name": "Letters to Santa Mailbox in Hackley Park",
+"town": "Muskegon",
+"tag": "Santa letterbox",
+"venue": "Hackley Park",
+"street": "350 W Webster Ave",
+"loc": "Muskegon",
+"zip": "49440",
+"d": [
+[
+"2026-11-28",
+"08:00",
+"",
+"2026-12-15"
+]
+],
+"when": "November 28 to December 15, 2026",
+"cost": "Free",
+"free": true,
+"ages": "Kids",
+"body": [
+"Santa&rsquo;s letterbox sits in the center of Hackley Park, 350 W Webster Ave in Muskegon, and the City of Muskegon&rsquo;s calendar entry opens it Saturday, Nov 28, 2026, at 8 a.m. The same entry&rsquo;s headline text says Nov 29 to Dec 15, so treat Nov 28 as the earliest drop and check the city if you are early.",
+"Drop a wish list in the box by Dec 16, and include a return address if you want a letter back from Santa. That return address is the one thing worth writing carefully, since the reply goes by mail. The city&rsquo;s page does not list a cost."
+],
+"tip": "Write the return address clearly on the letter, and drop it off by mid-December so Santa has time to reply.",
+"host": [
+"City of Muskegon Parks &amp; Recreation",
+"https://muskegon-mi.gov/event/letters-to-santa/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Letters to Santa Mailbox in Hackley Park in Muskegon",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "350 W Webster Ave, Muskegon, MI 49440",
+"from": "/christmas-events/muskegon-mi"
+}
+]
+}
