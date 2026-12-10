@@ -60,16 +60,17 @@ console.log(moved.length + " weekend cities checked");
   const M = await import("../src/index.js");
   const { readFileSync, existsSync: ex } = await import("node:fs");
   await loadAllMoves();
-  const words = (h) => { let i = h.indexOf('class="rtt-ag rtt-wk'); h = i > 0 ? h.slice(i) : h; const e = h.indexOf('class="rtt-wk__more"'); if (e > 0) h = h.slice(0, e);
+  const words = (h) => { const tg = /<[a-z]+ class="rtt-ag rtt-wk[^"]*"[^>]*>/.exec(h); h = tg ? h.slice(tg.index + tg[0].length) : h;   // Dec 9 2026: from after the opening tag, so its data attributes are not counted as words const e = h.indexOf('class="rtt-wk__more"'); if (e > 0) h = h.slice(0, e);
     // the parts that are the same on every page by design: the share buttons, the Christmas Live banner, commission notes,
     // the Viator search widget and the "On this page" menu (Dec 9 2026)
-    h = h.replace(/<div class="rtt-wk__shr"[\s\S]*?<\/div>/g, " ").replace(/<section [^>]*data-vf="1"[\s\S]*?<\/section>/g, " ").replace(/<nav class="rtt-wk__nav"[\s\S]*?<\/nav>/g, " ").replace(/<a class="rtt-ag__cta"[\s\S]*?<\/a>/g, " ").replace(/<p class="rtt-wk__(?:fine|std)"[\s\S]*?<\/p>/g, " ");
+    h = h.replace(/<p class="rtt-ag__sum"[\s\S]*?<\/p>/g, " ").replace(/<p class="rtt-wk__src">[\s\S]*?<\/p>/g, " ")   // Dec 9 2026: the counts summary and the how-we-keep-it-current line are the same sentence on every page by design
+      .replace(/<div class="rtt-wk__shr"[\s\S]*?<\/div>/g, " ").replace(/<section [^>]*data-vf="1"[\s\S]*?<\/section>/g, " ").replace(/<nav class="rtt-wk__nav"[\s\S]*?<\/nav>/g, " ").replace(/<a class="rtt-ag__cta"[\s\S]*?<\/a>/g, " ").replace(/<p class="rtt-wk__(?:fine|std)"[\s\S]*?<\/p>/g, " ");
     for (const t of ["script", "style", "svg"]) h = h.replace(new RegExp("<" + t + "\\b[\\s\\S]*?</" + t + ">", "gi"), " ");
     return h.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").toLowerCase().match(/[a-z0-9’']+/g) || []; };
   const sh = (w) => new Set(w.slice(0, -4).map((_, i) => w.slice(i, i + 5).join(" ")));
   const S = {};
   for (const ob of moved) { const slug = ob.split("/").pop(), f = DYN + "wk-guide_" + slug + ".html"; if (!ex(f)) continue;
-    const p = M.mdWeekendPage(readFileSync(f, "utf8"), ob, null, null, EMPTY_DATA); if (p) S[slug] = sh(words(p)); }
+    const p = M.mdWeekendPage(readFileSync(f, "utf8"), ob, null, null, EMPTY_DATA); if (p) { const w = words(p); S[slug] = sh(w); if (/^(akron-oh|albuquerque-nm|space-coast-fl)$/.test(slug)) console.log("words", slug, w.length, JSON.stringify(w.slice(0, 40).join(" "))); } }
   const ks = Object.keys(S);
   // Dec 9 2026: a state weekend page (wk-cities pool) is the biggest events of its own guides by design (Matt: the 50
   // biggest, then a link to each guide's weekend page), so it is not held to this check against the guides in its pool
