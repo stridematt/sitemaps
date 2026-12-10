@@ -13,6 +13,7 @@
    Words: Kelsey and Matt's own account and advice (Matt, Dec 8) plus facts from wollmanrinknyc.com. Nothing from
    Viator's page is copied; its link is used exactly as given. A plain-text copy is served at <page>.md. */
 import { SITE, esc, longDate, mapUrl, extraUrl, extraEventLd, EXTRA_IMG_PATH, VIATOR_ATTRS } from "./extra-events.js";
+import { TR_NIGHT_SCENE } from "./trains-night.js";
 
 const AUTHORS = [{ "@type": "Person", "@id": SITE + "/#kelsey", name: "Kelsey Cecil", url: SITE + "/our-story" }, { "@type": "Person", "@id": SITE + "/#matt", name: "Matt Cecil", url: SITE + "/our-story" }];
 const h12 = (t) => { const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`; };
@@ -614,6 +615,9 @@ const TOUR_CSS = `.rtt-xev.xv--tour{--n:#3a0d16;--d:#5b1722;--i:#f7efe9}
    the event's E.page object in extra-events.js, so a new page is data, not code. Same design as Wollman Rink: hero,
    the short version with a booking card in the right rail, our story, steps, the event's own sections, Instagram,
    hotels, Viator, good to know, questions, links, who wrote it. ---- */
+/* Dec 8 2026 (Matt: "it should be Rally on the train like in all the other headers, like in the guide"): the guide's
+   night header, same sky gradient and the same Rally train scene (TR_NIGHT_SCENE), with its wheel, puff and bob motion */
+const NIGHT_HERO_CSS = ".rtt-xev.xv--night .xv-hero{position:relative;background:radial-gradient(120% 100% at 50% 0%,#22324a 0%,#152033 72%);--xn-scene:150px;padding-bottom:calc(var(--xn-scene) - 6px)}\n.rtt-xev.xv--night .xv-hero__t{position:relative;z-index:2}.rtt-xev.xv--night .xv-h1 em{color:#f2c14e}.rtt-post .rtt-xev.xv--night .xv-bc a{color:#f2c14e!important}\n@media (max-width:640px){.rtt-xev.xv--night .xv-hero{--xn-scene:96px}}\n@media (prefers-reduced-motion:reduce){.rtt-xev.xv--night .xn-puff,.rtt-xev.xv--night .xn-rally,.rtt-xev.xv--night .xn-wheel{animation:none}}.xn-scene{position:absolute;left:0;right:0;bottom:-1px;z-index:0;display:block;width:100%;height:var(--xn-scene);pointer-events:none;}.xn-puff{transform-box:fill-box;transform-origin:50% 50%;animation:xn-puff 2.6s ease-out infinite;}.xn-puff--2{animation-delay:.5s;}.xn-puff--3{animation-delay:1s;}.xn-rally{transform-box:fill-box;transform-origin:50% 100%;animation:xn-bob 2.6s ease-in-out infinite;}.xn-wheel{transform-box:fill-box;transform-origin:50% 50%;animation:xn-spin 1.3s linear infinite;}.xn-still .xn-puff,.xn-still .xn-rally,.xn-still .xn-wheel,.xn-still .rtt-lights .b{animation-play-state:paused !important;}@media (prefers-reduced-motion:reduce){.xn-shoot{display:none;}.xn-puff,.xn-rally,.xn-wheel{animation:none;}}@media (forced-colors:active){.xn-night{border:1px solid CanvasText;}.xn-scene,.xn-night__snow,.xn-shoot,.xn-stamp{display:none;}}@keyframes xn-bob{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(5deg);}}@keyframes xn-spin{to{transform:rotate(360deg);}}@keyframes xn-puff{0%{transform:translate(4px,5px) scale(.55);}100%{transform:translate(-5px,-6px) scale(1.25);opacity:0;}}";
 const vImg = (E) => (E.img ? (E.img.url || EXTRA_IMG_PATH + E.img.key) : "");
 function visitPageParts(E) {
   const P = E.page, url = SITE + extraUrl(E), guideUrl = SITE + E.guide, checked = longDate(E.checked);
@@ -628,7 +632,7 @@ function visitPageParts(E) {
 <div class="xv-tk__b">${go(B, place, "xv-go")}${B.small ? `<p class="xv-tk__s">${esc(B.small)}</p>` : ""}</div></aside>` : "";
   const sec = (S) => `<section class="xv-s" id="${esc(S.id)}" aria-labelledby="xv-h-${esc(S.id)}"><h2 id="xv-h-${esc(S.id)}">${esc(S.h)}</h2>${(S.ps || []).map((x) => `<p>${esc(x)}</p>`).join("")}${S.list ? `<ul class="xv-ul">${S.list.map((x) => Array.isArray(x) ? `<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>` : `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${S.table ? `<div class="xv-tw"><table class="xv-t"><thead><tr>${S.table[0].map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${S.table.slice(1).map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}${S.link ? `<p><a class="xv-a" href="${esc(S.link[1])}"${S.link[1].startsWith("/") ? "" : ' target="_blank" rel="noopener"'}>${esc(S.link[0])}${S.link[1].startsWith("/") ? "" : '<span class="xv-sr"> (opens in a new tab)</span>'}</a></p>` : ""}${(S.insta || []).map(insta).join("")}${S.small ? `<p class="xv-sm">${esc(S.small)}</p>` : ""}</section>`;
   const jump = [["our-visit", "Our visit"], ["plan", P.stepsJump || "Plan it"], ...P.sections.filter((x) => x.jump).map((x) => [x.id, x.jump]), ...(E.stay22 ? [["hotels", "Hotels"]] : []), ["questions", "Questions"]];
-  const body = `<style id="rtt-xev-css">${XEV_CSS}${SHOW_CSS}.rtt-xev.xv--visit{${P.colors || ""}}</style><div class="rtt-post"><article class="rtt-xev xv--visit" id="rtt-xev" data-ev="${esc(E.slug)}">
+  const body = `<style id="rtt-xev-css">${XEV_CSS}${SHOW_CSS}.rtt-xev.xv--visit{${P.colors || ""}}${E.hero === "night" ? NIGHT_HERO_CSS : ""}</style><div class="rtt-post"><article class="rtt-xev xv--visit${E.hero === "night" ? " xv--night" : ""}" id="rtt-xev" data-ev="${esc(E.slug)}">
 <header class="xv-hero">
 <div class="xv-hero__t">
 <nav class="xv-bc" aria-label="Breadcrumb">${crumbs.slice(0, -1).map(([n, u]) => `<a href="${esc(u.replace(SITE, ""))}">${esc(n)}</a><span aria-hidden="true">/</span>`).join("")}<span aria-current="page">${esc(E.short)}</span></nav>
@@ -636,7 +640,7 @@ function visitPageParts(E) {
 <p class="xv-deck">${esc(P.deck)}</p>
 <p class="xv-by">By <a href="/our-story">Kelsey and Matt Cecil</a>${P.by ? `, ${esc(P.by)}` : ""}. Updated <time datetime="${E.checked}">${checked}</time>.</p>
 </div>
-${img ? `<figure class="xv-fig"><img src="${esc(img)}" width="${E.img.w}" height="${E.img.h}" alt="${esc(E.img.alt)}" fetchpriority="high" decoding="async" onerror="this.parentNode.hidden=true">${E.img.credit ? `<figcaption>${esc(E.img.credit)}</figcaption>` : ""}</figure>` : ""}
+${E.hero === "night" ? TR_NIGHT_SCENE : img ? `<figure class="xv-fig"><img src="${esc(img)}" width="${E.img.w}" height="${E.img.h}" alt="${esc(E.img.alt)}" fetchpriority="high" decoding="async" onerror="this.parentNode.hidden=true">${E.img.credit ? `<figcaption>${esc(E.img.credit)}</figcaption>` : ""}</figure>` : ""}
 </header>
 
 <div class="xv-grid">
