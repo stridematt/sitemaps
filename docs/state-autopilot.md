@@ -357,7 +357,7 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A Chattanooga card is a Georgia venue (Rock City on Lookout Mountain). | A card can carry its own `st`; `build_region.py` uses it for the address and the Event's `addressRegion`. |
 | Two event pages for one parade (Oak Ridge) slipped past the importer's duplicate rule (different host link and slug). | Compare new cards with the city guide's card ids by name words before building (`tools/regions/tn` notes). |
 | `recheck_hosts.py` slept 1.5 s between hosts. | `RTT_HOST_SLEEP=3` when several states run at once. |
-## 12. Learnings (Michigan pass 1, Dec 9 2026)
+## 13. Learnings (Michigan pass 1, Dec 9 2026)
 
 | What happened | Rule now |
 |---|---|
@@ -366,7 +366,7 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | One county had 7 upcoming events after the recheck. | Fold it into its neighbor's region (Macomb into Oakland) rather than waiting for the state guide, when the two are one drive. |
 | A town page (`dearborn-heights-mi`) had no `place_id`. | List town pages by path suffix too, then check each against the state. |
 | Two cards D1 stored as free listed no price or a $0 to $5 ticket. | Compare every non-free card with `editions.is_free` and NULL the flag in the state SQL, not only the recheck's `no_free` list. |
-## 12. Learnings (Colorado, Dec 9 2026)
+## 14. Learnings (Colorado, Dec 9 2026)
 
 | What happened | Rule now |
 |---|---|
