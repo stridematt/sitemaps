@@ -84,7 +84,7 @@ try {
   let r = await X.expServe(req("/experiences"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
   let t = await r.text();
   assert.equal(r.status, 200);
-  assert.ok(t.includes('id="train"') && t.includes("Our number 1 recommendation") && t.includes('href="/christmas-train-rides"') && t.includes('href="/blog/christmas-train-rides-by-state"'), "Christmas train band");
+  assert.ok(t.includes('id="train"') && t.includes("Our number 1 pick") && t.includes('href="/christmas-train-rides"') && t.includes("data-rx-train-out"), "Christmas train band");
   assert.ok(t.indexOf('id="train"') > t.indexOf("data-rx-filt") && t.indexOf('id="train"') < t.indexOf('id="near"'), "band sits between the filters and near you");
   assert.ok(t.includes("fetch('/christmas-train-rides/near.json'"), "state trains load from the trains near.json");
   assert.ok(t.includes("ga('experiences_'+p+'_paid'") && t.includes("p!=='fareharbor'&&p!=='viator'"), "GA4: experiences_fareharbor_paid / experiences_viator_paid on every booking click");
@@ -92,7 +92,10 @@ try {
   assert.ok((t.match(/href="\/__rtt\/book\/[^"]+"/g) || []).every((h) => /from=exp_/.test(h)), "every booking link says where it was clicked");
   assert.ok(t.includes("data-rx-near") && t.includes("Show experiences near me") && !t.includes('class="rx-q"'), "hero: share location, not a search box");
   assert.ok(t.includes('aria-controls="near"') && t.includes("function jump(){box.hidden=false;box.scrollIntoView"), "location jumps to Near you");
-  assert.ok(t.includes("data-rx-nmore") && t.includes("++k>12") && t.includes("'See all '+lis.length+' near you'"), "Near you: 12 cards, then See all N");
+  assert.ok(t.includes("data-rx-nmore") && t.includes('data-rx-clip="12" data-rx-label="near you"') && t.includes("'See all '+lis.length+' '"), "Near you: 12 cards, then See all N");
+  assert.ok(t.includes("src:'experiences',hp:f.company.value,t:Math.round(performance.now())") && t.includes('name="company"'), "notify box: tagged experiences, passes the person checks");
+  assert.ok(/id="rx-picks-cards" data-rx-clip="3"/.test(t) && /See all \d+ picks/.test(t), "picks: 3, then See all");
+  assert.ok(!/font[^;}]*\b1[01](\.\d+)?px/.test(t.slice(t.indexOf('id="rtt-rx-css"'), t.indexOf("</style>", t.indexOf('id="rtt-rx-css"')))), "no text under 12px");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
   assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
