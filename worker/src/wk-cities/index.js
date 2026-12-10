@@ -220,6 +220,7 @@ import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
+import alaskaAk from "./alaska-ak.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -410,3 +411,5 @@ WK_CITIES.push(tulsaOk, oklahomaOk);
 WK_CITIES.push(johnsonCountyKs, kansasKs);
 // Dec 10 2026: Louisiana (state autopilot): two region guides and the state guide (docs/louisiana-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northshoreLa, acadianaLa, louisianaLa);
+// Dec 10 2026: the Alaska state guide (docs/alaska-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(alaskaAk);

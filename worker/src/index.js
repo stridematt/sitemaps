@@ -11804,6 +11804,14 @@ Object.assign(VA_GUIDE_NAMES, { "/louisiana-events/best-christmas-activities": "
   "/louisiana-events/northshore/best-christmas-activities": "Slidell, Mandeville and the Northshore",
   "/louisiana-events/acadiana/best-christmas-activities": "Lafayette and Acadiana" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:louisiana|"));   // Louisiana guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Alaska in one pass; docs/alaska-regions.md): Alaska had no city or region guides, so
+   all 10 town pages and /christmas-events/alaska go to the one state guide, each redirect waiting until the guide is live
+   (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ak", {
+  "/alaska-events/best-christmas-activities": ["anchorage", "eagle-river", "fairbanks", "girdwood", "juneau", "kenai", "kodiak", "palmer", "seward", "wasilla"]
+}, "alaska", "/alaska-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/alaska-events/best-christmas-activities": "Alaska" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:alaska|"));   // the Alaska guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
