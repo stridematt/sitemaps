@@ -72,7 +72,7 @@ state weekend page leaves Denver's events to Denver's own weekend page (`wkLeave
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 9 night; gate 10 of 11 (phone runs on the live pages) |
-| PR | open, see the claim file |
+| PR | #1011 |
 | SQL | waiting for Matt: `tools/regions/co/co-all.sql` |
 | Publish | after the SQL: five region guides and the state guide created published (California lesson: drafts do not hold), with the Aurora guide post as the template; Denver and Aurora blocks saved from `pages/denver-city-guide-gated.html` and `pages/aurora-city-guide-gated.html` after a backup and a check that the stored block still equals `/tmp/co-guides/<city>.json` |
 | Live check, phone check | after publishing |
