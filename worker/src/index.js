@@ -11861,6 +11861,17 @@ guardMerge("ms", {
 }, "mississippi", "/mississippi-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/mississippi-events/best-christmas-activities": "Mississippi" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:mississippi|"));   // the Mississippi guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, New Mexico in one pass; docs/new-mexico-regions.md): 12 town pages go to the Albuquerque
+   city guide (its suburbs, whose headline events it already carries; five more of their events are added as cards) and the new
+   state guide, each redirect waiting until its guide is live (guardMerge). /christmas-events/new-mexico goes to the state guide.
+   Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("nm", {
+  "/new-mexico-events/albuquerque/best-christmas-activities": ["belen", "bernalillo", "corrales", "rio-rancho", "los-lunas", "edgewood"],
+  "/new-mexico-events/best-christmas-activities": ["santa-fe", "las-cruces", "los-alamos", "carlsbad", "farmington", "roswell"]
+}, "new-mexico", "/new-mexico-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/new-mexico-events/best-christmas-activities": "New Mexico",
+  "/new-mexico-events/albuquerque/best-christmas-activities": "Albuquerque" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-mexico|"));   // New Mexico guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
