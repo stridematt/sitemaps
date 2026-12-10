@@ -115,3 +115,12 @@ The state guide's title, H1, description and weekend page count every California
 (6 upcoming events) and the Antelope Valley (9) were too small for their own guides. Search Console: the Bakersfield
 Christmas parade (~1,500 impressions) and the Paso Robles and Chico parades are over; "vine street paso robles" leads the
 weekend page. With pass 3 every California town page is on a guide.
+
+Pass 3 live Dec 9 (about 4:20 pm Pacific): the state guide created published from #982 (createGuide returned no id the
+first time and made no post; it was posted directly), the Sacramento, Fresno and Stockton cards saved (old blocks
+backed up), `/christmas-events/california` and the last town pages redirect. The state guide counts 829 activities,
+309 free; its weekend page 527 events. Phone check: CLS 0.047, no overflow; the 11px weekend label (`rtt-wkx__k`) is the
+same as on the Massachusetts state guide.
+
+Open: the state weekend page is about 8 MB (527 full cards), over the 2 MB Google reads and slow on phones. It needs a
+compact layout for pooled state pages (name, time, town, price and a link to the event's guide) before more big states.
