@@ -181,6 +181,8 @@ description and weekend page count every guide through `pool`. Its weekend page 
 today and the weekend.
 
 - Merge: `<ST>_GUIDES` through `guardMerge`, guide names, `GUIDE_STATE_RE`, merge SQL, nearby strips pointing at guides.
+- The state weekend page lists at most `poolTop` (50) events, but its title, H1, description, summary and FAQ count the
+  whole state this weekend (every pool guide, `wkLeave` ones too; `serveWeekend` passes the uncapped merge, Dec 10 2026).
 - **No hold lists.** The guides and weekend pages go into neither `RTT_NOINDEX` nor `FLAGSHIP_HOLD`; the gate is the
   hold. Event pages go into `RTT_NOINDEX`, as always.
 
@@ -410,7 +412,15 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | City guides filed every new suburb card under "Beyond Cleveland" on the weekend page. | Add areas for the suburbs to the city's `wk-cities` file (before the fallback, appended to `order`) and rerun its test. |
 | Pass 2 moved towns from the live state guide to two new region guides; with plain `guardMerge` their town pages would have answered 410 between the deploy and the publish. | `RTT_GUARD_FALLBACK[newGuide] = oldGuide` in `worker/src/index.js`: a guarded town goes to the old guide until the new one answers 200 (`ohredirects.test.mjs`). |
 
-## 19. Learnings (Indiana, Dec 10 2026)
+## 19. Learnings (Minnesota, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Four live event pages, Bentleyville among them (2,331 impressions, the state's most searched event page), had `city_path` NULL, so the town-page query missed them. | Also list live, not-ended event pages by slug suffix (`%-<st>`) with `city_path` NULL or outside the state; add them to `rows.json` under the town they belong to, and point them at their guide in the SQL. |
+| The Saint Paul weekend test requires the fallback area ("Beyond Saint Paul") to stay last. | New suburb areas go into `order` before the fallback, not after it. |
+| The importer renamed "Magic of Lights" to "Wonder of Lights". | Restore the proper name in `ev_<st>_all.py` and add it to `allow_magic`. |
+
+## 20. Learnings (Indiana, Dec 10 2026)
 
 | What happened | Rule now |
 |---|---|

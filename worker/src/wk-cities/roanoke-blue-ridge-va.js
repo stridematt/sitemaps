@@ -54,7 +54,7 @@ export default {
   // r 0.75 reaches Lynchburg and Blacksburg (about 50 miles); offers beyond that belong to other guides
   hub: "roanoke-va", lat: 37.271, lng: -79.9414, r: 0.75, city: "Roanoke and the Blue Ridge", metro: "roanoke", state: "/christmas-events/virginia",
   hood: (pc, area) => area,
-  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for Roanoke and the towns around it, from the Dickens of a Christmas Fridays downtown to the libraries in Salem, Bedford and the New River Valley. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.`,
+  intro: [`In the Roanoke Valley Christmas is a downtown Friday tradition and a run of small-town library mornings, from Roanoke out to Salem, Bedford and the New River Valley. We're Matt and Kelsey, and this is what we would pick from as parents this weekend, sorted by area with times and prices.`,
     `The region is wide, an hour from Lynchburg to Blacksburg, so we would keep each day to one part of it: downtown Roanoke and Salem one day, Lynchburg or Bedford the other. For two of you, a Dickens Friday in the Market or s'mores on the Hotel Roanoke courtyard is the easy pick.`],
   stay: { "Downtown Roanoke": "Downtown Roanoke, Roanoke", "Roanoke, Salem and Vinton": "Salem, Virginia", "Botetourt and Franklin County": "Roanoke, Virginia", "Blacksburg and Christiansburg": "Blacksburg, Virginia", "Lynchburg and Forest": "Lynchburg, Virginia", "Bedford County": "Bedford, Virginia", "Beyond Roanoke": "Roanoke, Virginia" },
   stayCity: "Roanoke, Virginia",

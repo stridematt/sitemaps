@@ -60,12 +60,15 @@ console.log(moved.length + " weekend cities checked");
   const M = await import("../src/index.js");
   const { readFileSync, existsSync: ex } = await import("node:fs");
   await loadAllMoves();
-  const words = (h) => { let i = h.indexOf('class="rtt-ag rtt-wk'); h = i > 0 ? h.slice(i) : h; const e = h.indexOf('class="rtt-wk__more"'); if (e > 0) h = h.slice(0, e);
+  // Dec 10 2026: start after the page's opening tag, so its attributes (class, data-day, data-city) are not counted as words
+  const words = (h) => { let i = h.indexOf('class="rtt-ag rtt-wk'); if (i > 0) i = h.indexOf(">", i) + 1; h = i > 0 ? h.slice(i) : h; const e = h.indexOf('class="rtt-wk__more"'); if (e > 0) h = h.slice(0, e);
     // the parts that are the same on every page by design: the share buttons, the Christmas Live banner, commission notes,
     // the Viator search widget and the "On this page" menu (Dec 9 2026)
     h = h.replace(/<div class="rtt-wk__shr"[\s\S]*?<\/div>/g, " ").replace(/<section [^>]*data-vf="1"[\s\S]*?<\/section>/g, " ").replace(/<nav class="rtt-wk__nav"[\s\S]*?<\/nav>/g, " ").replace(/<a class="rtt-ag__cta"[\s\S]*?<\/a>/g, " ").replace(/<p class="rtt-wk__(?:fine|std)"[\s\S]*?<\/p>/g, " ")
       // Dec 10 2026: each card's buttons ("Add to my plan", "See the details and price", "Watch live") are labels, the same on every card of every page
-      .replace(/<button type="button" class="rtt-wk__plan"[\s\S]*?<\/button>/g, " ").replace(/<a class="rtt-wk__det"[\s\S]*?<\/a>/g, " ").replace(/<a class="rtt-ag__w"[\s\S]*?<\/a>/g, " ");
+      .replace(/<button type="button" class="rtt-wk__plan"[\s\S]*?<\/button>/g, " ").replace(/<a class="rtt-wk__det"[\s\S]*?<\/a>/g, " ").replace(/<a class="rtt-ag__w"[\s\S]*?<\/a>/g, " ")
+      // Dec 10 2026: the signature under the intro and the "Updated 12:00 pm, Wednesday, December 9" stamp read the same on every page by design
+      .replace(/<p class="rtt-wk__by"[\s\S]*?<\/p>/g, " ").replace(/<time\b[\s\S]*?<\/time>/g, " ");
     for (const t of ["script", "style", "svg"]) h = h.replace(new RegExp("<" + t + "\\b[\\s\\S]*?</" + t + ">", "gi"), " ");
     return h.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").toLowerCase().match(/[a-z0-9’']+/g) || []; };
   const sh = (w) => new Set(w.slice(0, -4).map((_, i) => w.slice(i, i + 5).join(" ")));
