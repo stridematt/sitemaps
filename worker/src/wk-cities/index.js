@@ -140,6 +140,9 @@ import northJerseyNj from "./north-jersey-nj.js";
 import jerseyShoreNj from "./jersey-shore-nj.js";
 import southJerseyNj from "./south-jersey-nj.js";
 import newJerseyNj from "./new-jersey-nj.js";
+import dcSuburbsMd from "./dc-suburbs-md.js";
+import annapolisColumbiaMd from "./annapolis-columbia-md.js";
+import marylandMd from "./maryland-md.js";
 import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
 import lehighValleyPa from "./lehigh-valley-pa.js";
 import northShoreIl from "./north-shore-il.js";
@@ -317,5 +320,7 @@ WK_CITIES.push(oaklandMacombMi, wayneCountyMi);
 WK_CITIES.push(boulderCountyCo, northernColoradoCo, southMetroCo, westMetroCo, pikesPeakCo, coloradoCo);
 // Dec 9 2026: New Jersey region guides and state guide (docs/new-jersey-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northJerseyNj, jerseyShoreNj, southJerseyNj, newJerseyNj);
+// Dec 10 2026: Maryland region guides and the state guide (docs/maryland-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(dcSuburbsMd, annapolisColumbiaMd, marylandMd);
 // Dec 10 2026: Arizona region guides and the state guide (docs/arizona-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
