@@ -1,0 +1,131 @@
+{
+ "st": "wi",
+ "state": "Wisconsin",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Illinois",
+  "Minnesota",
+  "Iowa",
+  "Michigan"
+ ],
+ "_neighbors": "Illinois for the state line at Beloit; Michigan for Lake Michigan.",
+ "existing_heads": {
+  "christmas events milwaukee": "/wisconsin-events/milwaukee/best-christmas-activities",
+  "polar express green bay": "/christmas-train-rides/wisconsin/polar-express-train-ride-green-bay"
+ },
+ "new_events": [],
+ "towns": [
+  "appleton",
+  "beloit",
+  "brookfield",
+  "de-pere",
+  "deforest",
+  "delafield",
+  "east-troy",
+  "edgerton",
+  "fitchburg",
+  "green-bay",
+  "greenfield",
+  "hartland",
+  "howard",
+  "janesville",
+  "lake-geneva",
+  "madison",
+  "manitowoc",
+  "menomonee-falls",
+  "middleton",
+  "milton",
+  "mount-horeb",
+  "neenah",
+  "new-berlin",
+  "new-glarus",
+  "oak-creek",
+  "oconomowoc",
+  "oshkosh",
+  "spring-green",
+  "stoughton",
+  "sun-prairie",
+  "verona",
+  "waunakee",
+  "whitewater"
+ ],
+ "merge": {
+  "/wisconsin-events/madison/best-christmas-activities": [
+   "madison",
+   "fitchburg",
+   "middleton",
+   "verona",
+   "waunakee",
+   "deforest",
+   "sun-prairie",
+   "stoughton",
+   "mount-horeb",
+   "new-glarus",
+   "spring-green"
+  ],
+  "/wisconsin-events/green-bay/best-christmas-activities": [
+   "green-bay",
+   "de-pere",
+   "howard",
+   "appleton",
+   "neenah",
+   "oshkosh",
+   "manitowoc"
+  ],
+  "/wisconsin-events/janesville/best-christmas-activities": [
+   "janesville",
+   "beloit",
+   "edgerton",
+   "milton",
+   "whitewater",
+   "lake-geneva",
+   "east-troy"
+  ],
+  "/wisconsin-events/milwaukee/best-christmas-activities": [
+   "menomonee-falls",
+   "brookfield",
+   "greenfield",
+   "new-berlin",
+   "oak-creek",
+   "delafield",
+   "hartland",
+   "oconomowoc"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/il/pages",
+  "tools/regions/va/pages",
+  "tools/regions/al/pages",
+  "tools/regions/ma/pages",
+  "tools/regions/pa/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": [
+  "The Washington House",
+  "Washington House"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "madison": {
+   "file": "pages/madison-guide.html",
+   "path": "/wisconsin-events/madison/best-christmas-activities",
+   "head": "christmas events madison",
+   "wk_head": "christmas events this weekend madison",
+   "h1": "Christmas Events in Madison and Dane County for Kids, Families and Couples (2026)"
+  },
+  "green-bay": {
+   "file": "pages/green-bay-guide.html",
+   "path": "/wisconsin-events/green-bay/best-christmas-activities",
+   "head": "christmas events green bay",
+   "wk_head": "christmas events this weekend green bay",
+   "h1": "Christmas Events in Green Bay, Appleton and the Fox Cities for Kids, Families and Couples (2026)"
+  },
+  "janesville": {
+   "file": "pages/janesville-guide.html",
+   "path": "/wisconsin-events/janesville/best-christmas-activities",
+   "head": "christmas events janesville",
+   "wk_head": "christmas events this weekend janesville",
+   "h1": "Christmas Events in Janesville, Beloit and Lake Geneva for Kids, Families and Couples (2026)"
+  }
+ }
+}

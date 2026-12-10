@@ -11379,6 +11379,35 @@ Object.assign(VA_GUIDE_NAMES, { "/illinois-events/north-shore/best-christmas-act
   "/illinois-events/chicago/best-christmas-activities": "Chicago", "/illinois-events/naperville/best-christmas-activities": "Naperville",
   "/illinois-events/waukegan/best-christmas-activities": "Waukegan" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:illinois|"));   // Illinois guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot pass 1; docs/wisconsin-regions.md): 33 town pages go to three region guides (Madison,
+   Green Bay and the Fox Cities, Janesville) and the Milwaukee city guide, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/wisconsin and the rest of the state (Eau Claire, Baraboo, Kenosha, Racine and others) wait
+   for pass 2. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("wi", {
+  "/wisconsin-events/madison/best-christmas-activities": ["madison", "fitchburg", "middleton", "verona", "waunakee", "deforest", "sun-prairie", "stoughton", "mount-horeb", "new-glarus", "spring-green"],
+  "/wisconsin-events/green-bay/best-christmas-activities": ["green-bay", "de-pere", "howard", "appleton", "neenah", "oshkosh", "manitowoc"],
+  "/wisconsin-events/janesville/best-christmas-activities": ["janesville", "beloit", "edgerton", "milton", "whitewater", "lake-geneva", "east-troy"],
+  "/wisconsin-events/milwaukee/best-christmas-activities": ["menomonee-falls", "brookfield", "greenfield", "new-berlin", "oak-creek", "delafield", "hartland", "oconomowoc"]
+});
+Object.assign(VA_GUIDE_NAMES, { "/wisconsin-events/madison/best-christmas-activities": "Madison and Dane County",
+  "/wisconsin-events/green-bay/best-christmas-activities": "Green Bay and the Fox Cities", "/wisconsin-events/janesville/best-christmas-activities": "Janesville, Beloit and Lake Geneva",
+  "/wisconsin-events/milwaukee/best-christmas-activities": "Milwaukee" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:wisconsin|"));   // Wisconsin guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot; docs/missouri-regions.md): Missouri's 28 town pages and the old state page go to the
+   Missouri guides, each redirect waiting until its guide is live (guardMerge). The Kansas City suburbs get a region guide (the
+   Kansas City guide is past 1 MB); the St. Louis and Springfield city guides take their suburbs; Branson, Joplin, Columbia and
+   the rest of the state go to the state guide. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("mo", {
+  "/missouri-events/kansas-city-suburbs/best-christmas-activities": ["lees-summit", "independence", "blue-springs", "excelsior-springs", "parkville", "liberty", "gladstone", "smithville"],
+  "/missouri-events/st-louis/best-christmas-activities": ["saint-charles", "wentzville", "ofallon", "ballwin", "maryland-heights", "overland"],
+  "/missouri-events/springfield/best-christmas-activities": ["ozark", "nixa"],
+  "/missouri-events/best-christmas-activities": ["branson", "ridgedale", "joplin", "columbia", "carthage", "saint-joseph", "jefferson-city", "osage-beach", "climax-springs", "cape-girardeau", "neosho", "hannibal"]
+}, "missouri", "/missouri-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/missouri-events/best-christmas-activities": "Missouri",
+  "/missouri-events/kansas-city-suburbs/best-christmas-activities": "Lee's Summit and the Kansas City Suburbs",
+  "/missouri-events/kansas-city/best-christmas-activities": "Kansas City", "/missouri-events/st-louis/best-christmas-activities": "St. Louis",
+  "/missouri-events/springfield/best-christmas-activities": "Springfield" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:missouri|"));   // Missouri guides took in their town pages (crumbTidy)
 /* Dec 9 2026 (Matt, state autopilot, Tennessee in one pass; docs/tennessee-regions.md): 30 town pages go to the Nashville,
    Memphis and Knoxville city guides and the Tennessee state guide, and /christmas-events/tennessee to the state guide, each
    redirect waiting until its guide is live (guardMerge). Kept apart from the other states' blocks so concurrent state
