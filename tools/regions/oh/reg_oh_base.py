@@ -7,6 +7,8 @@ OH = dict(st='OH', state_name='Ohio', state_hub='/ohio-events/best-christmas-act
 G = '/ohio-events/{}/best-christmas-activities'
 COLUMBUS, CINCINNATI, CLEVELAND, AKRON = G.format('columbus'), G.format('cincinnati'), G.format('cleveland'), G.format('akron')
 STATE = '/ohio-events/best-christmas-activities'
+# Ohio pass 2 (Dec 10 2026): the Dayton and Toledo region guides
+DAYTON, TOLEDO = G.format('dayton'), G.format('toledo')
 CITY = {COLUMBUS: 'Columbus', CINCINNATI: 'Cincinnati', CLEVELAND: 'Cleveland', AKRON: 'Akron'}
 
 _slug = lambda s: re.sub(r'[^a-z0-9]+', '-', _H.unescape(re.sub(r'<[^>]+>', '', s)).lower()).strip('-')

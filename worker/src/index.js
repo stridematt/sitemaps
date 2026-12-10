@@ -10870,6 +10870,10 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 10 2026, Ohio pass 2 (docs/ohio-regions.md): the new Dayton and Toledo event pages stay out of Google, as every event page
+  "/christmas-events/a-carillon-christmas-dayton-oh", "/christmas-events/legendary-lights-of-historic-clifton-mill-clifton-oh",
+  "/christmas-events/dayton-holiday-festival-santa-saturdays-dayton-oh", "/christmas-events/holidays-at-the-manor-house-toledo-oh",
+  "/christmas-events/merry-and-bright-holiday-nights-at-sauder-village-archbold-oh",
   // Dec 9 2026: the Texas Waxahachie, Cedar Hill and Ellis County guide shifts while scrolling on phones (CLS 0.25 to 1.24 on
   // three 390px loads; tools/regions/tx/phone-notes.md). Held from Google until fixed (state-autopilot section 7.7); its weekend page passed.
   "/texas-events/waxahachie-cedar-hill/best-christmas-activities",
@@ -11174,6 +11178,7 @@ __name(crumbTidy, "crumbTidy");
    "massachusetts", "/massachusetts-events/best-christmas-activities"). Checked at most every 5 minutes per guide. */
 var RTT_GUARDED = {};
 var GUARD_LIVE = new Map();   // guide path -> { ok, at }
+var RTT_GUARD_FALLBACK = {};   // new guide path -> the live guide its towns went to before it (Dec 10 2026, Ohio pass 2)
 var GUARD_MS = 5 * 60 * 1000;
 var GUARD_UA = "rtt-guard/1 (+https://www.rallytakesthetrain.com)";
 var GUARD_ORIGINS = ["https://rally-takes-the-train-site.squarespace.com", "https://www.rallytakesthetrain.com"];
@@ -11202,7 +11207,11 @@ async function guideLive(to, now = Date.now(), fetcher = fetch) {
 __name(guideLive, "guideLive");
 async function guardedRedirect(path, now, fetcher) {
   const to = RTT_GUARDED[path]; if (!to) return null;
-  return (await guideLive(to, now, fetcher)) ? to : null;
+  if (await guideLive(to, now, fetcher)) return to;
+  // Dec 10 2026 (Ohio pass 2): a town moved from a live guide to a new one keeps going to the old guide until the new one is live
+  const fb = RTT_GUARD_FALLBACK[guideBase(to)]; if (!fb) return null;
+  const fto = /\/this-weekend$/.test(to) ? fb + "/this-weekend" : fb;
+  return (await guideLive(fto, now, fetcher)) ? fto : null;
 }
 __name(guardedRedirect, "guardedRedirect");
 var guardSweep = 0;
@@ -11493,11 +11502,18 @@ guardMerge("oh", {
   "/ohio-events/akron/best-christmas-activities": ["cuyahoga-falls", "stow", "hudson", "kent", "green", "canton", "medina", "brunswick"],
   "/ohio-events/columbus/best-christmas-activities": ["new-albany", "dublin", "upper-arlington", "hilliard", "powell", "reynoldsburg", "gahanna", "grove-city", "pickerington", "delaware"],
   "/ohio-events/cincinnati/best-christmas-activities": ["hamilton", "fairfield", "middletown", "lebanon", "oxford"],
-  "/ohio-events/best-christmas-activities": ["dayton", "centerville", "kettering", "fairborn", "vandalia", "beavercreek", "sidney", "piqua", "toledo", "findlay", "marietta", "youngstown", "boardman", "mansfield", "new-philadelphia", "lancaster", "granville", "burton", "rock-creek", "bellevue", "milan"]
+  "/ohio-events/best-christmas-activities": ["marietta", "youngstown", "boardman", "mansfield", "new-philadelphia", "lancaster", "granville", "burton", "rock-creek", "milan"],
+  // Dec 10 2026, Ohio pass 2 (docs/ohio-regions.md): Dayton and Toledo get region guides of their own; until each answers 200 its
+  // towns keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/ohio-events/dayton/best-christmas-activities": ["dayton", "centerville", "kettering", "fairborn", "vandalia", "beavercreek", "sidney", "piqua"],
+  "/ohio-events/toledo/best-christmas-activities": ["toledo", "findlay", "bellevue"],
 }, "ohio", "/ohio-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/ohio-events/best-christmas-activities": "Ohio", "/ohio-events/cleveland/best-christmas-activities": "Cleveland",
   "/ohio-events/akron/best-christmas-activities": "Akron", "/ohio-events/columbus/best-christmas-activities": "Columbus",
-  "/ohio-events/cincinnati/best-christmas-activities": "Cincinnati" });
+  "/ohio-events/cincinnati/best-christmas-activities": "Cincinnati", "/ohio-events/dayton/best-christmas-activities": "Dayton and the Miami Valley",
+  "/ohio-events/toledo/best-christmas-activities": "Toledo and Northwest Ohio" });
+Object.assign(RTT_GUARD_FALLBACK, { "/ohio-events/dayton/best-christmas-activities": "/ohio-events/best-christmas-activities",
+  "/ohio-events/toledo/best-christmas-activities": "/ohio-events/best-christmas-activities" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:ohio|"));   // Ohio guides took in their town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Arizona in one pass; docs/arizona-regions.md): 34 town pages go to the Tucson and
    Scottsdale city guides, two Valley region guides and the state guide, each redirect waiting until its guide is live
@@ -12647,6 +12663,6 @@ export {
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
-export { refreshGuards, RTT_GUARDED, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy, WK_POOL_N };
 export { siteDietOnly };

@@ -154,6 +154,9 @@ export const FLAGSHIP_PAGES = [
   "/tennessee-events/best-christmas-activities",
   // Dec 10 2026: the Ohio state guide (docs/ohio-regions.md)
   "/ohio-events/best-christmas-activities",
+  // Dec 10 2026: Ohio pass 2 region guides (docs/ohio-regions.md)
+  "/ohio-events/dayton/best-christmas-activities",
+  "/ohio-events/toledo/best-christmas-activities",
   "/michigan-events/oakland-macomb/best-christmas-activities",
   "/michigan-events/wayne-county/best-christmas-activities",
   "/texas-events/mid-cities/best-christmas-activities",

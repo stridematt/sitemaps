@@ -1,0 +1,252 @@
+{
+ "slug": "holidays-at-the-manor-house-toledo-oh",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Holidays at the Manor House at Wildwood Preserve",
+  "start_date": "2026-12-10",
+  "end_date": "2026-12-13",
+  "start_time": "10:00",
+  "end_time": "20:00",
+  "timezone": "America/New_York",
+  "website": "https://metroparkstoledo.com/learn-and-play/special-events-and-programs/holidays-at-the-manor-house/",
+  "ticket_link": "https://metroparkstoledo.com/learn-and-play/special-events-and-programs/holidays-at-the-manor-house/",
+  "venue_name": "Wildwood Preserve Metropark",
+  "venue_city": "Toledo",
+  "venue_state": "OH",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Metroparks Toledo",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Holidays at the Manor House at Wildwood Preserve",
+  "title": "Holidays at the Manor House at Wildwood Preserve 2026",
+  "description": "Holidays at the Manor House at Wildwood Preserve: Dec 10 (4 dates), Wildwood Preserve Metropark, Toledo, OH. Free; no reservations.",
+  "where_short": "Wildwood Preserve Metropark, Toledo",
+  "when_long": "Through Sunday, December 13, 2026, 10 am to 8 pm",
+  "when_short": "Dec 10 (4 dates)",
+  "cost_short": "Free; no reservations",
+  "ages_short": "All ages",
+  "about": [
+   "For 50 years volunteers have decorated the Manor House at Wildwood Preserve as a holiday gift to Toledo: more than 30 areas of the 30,000-square-foot mansion, across three floors. Admission is free and no reservations are needed.",
+   "Metroparks Hall has the Swanton Area Railroad and Model Club’s model trains on the same days and hours, with a limit on how many people go in at once, and on Saturday and Sunday there are free s’mores at the Manor House from noon to 8 pm while supplies last."
+  ],
+  "ld_description": "For 50 years volunteers have decorated the Manor House at Wildwood Preserve as a holiday gift to Toledo: more than 30 areas of the 30,000-square-foot mansion, across three floors. Admission is free and no reservations are needed. Metroparks Hall has the Swanton Area Railroad and Model Club’s model trains on the same days and hours, with a limit on how many people go in at once, and on Saturday and Sunday there are free s’mores at the Manor House from noon to 8 pm while supplies last.",
+  "schedule_note": "Dates and times come from Metroparks Toledo's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free; no reservations"
+   ]
+  ],
+  "price_note": "Prices are set by Metroparks Toledo and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Wildwood Preserve Metropark",
+    "name": "Wildwood Preserve Metropark",
+    "street": "5100 W Central Ave",
+    "city": "Toledo",
+    "zip": "43615",
+    "geo": [
+     41.6832,
+     -83.67133
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Strollers are not allowed inside the house, so bring a carrier for little ones; the house has an elevator to all three decorated floors.",
+  "faq": [
+   [
+    "When is Holidays at the Manor House at Wildwood Preserve in 2026?",
+    "Through Sunday, December 13, 2026, 10 am to 8 pm."
+   ],
+   [
+    "Where is Holidays at the Manor House at Wildwood Preserve?",
+    "Wildwood Preserve Metropark, 5100 W Central Ave, Toledo, OH 43615."
+   ],
+   [
+    "How much does Holidays at the Manor House at Wildwood Preserve cost?",
+    "Free; no reservations."
+   ],
+   [
+    "What ages is Holidays at the Manor House at Wildwood Preserve for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Holidays at the Manor House at Wildwood Preserve?",
+    "Sign-up: check the host’s page. Details are on Metroparks Toledo's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Toledo and Northwest Ohio",
+    "url": "/ohio-events/toledo/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Ohio",
+   "url": "/ohio-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "history outing",
+   "fl": "free",
+   "town": "Toledo"
+  },
+  "hero_sub": "For 50 years volunteers have decorated the Manor House at Wildwood Preserve as a holiday gift to Toledo: more than 30 areas of the 30,000-square-foot mansion, across three floors.",
+  "card": {
+   "tag": "Holiday house tour",
+   "date_badge": [
+    "Dec",
+    "10",
+    "to Dec 13"
+   ],
+   "when": "Through Sunday, December 13, 2026, 10 am to 8 pm",
+   "where": "Wildwood Preserve Metropark, Toledo",
+   "cost": "Free; no reservations",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Toledo, OH",
+  "hero_chips": [
+   "Dec 10 (4 dates)",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Metroparks Toledo.",
+  "card_pills": [
+   "Holiday house tour"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Through Sunday, December 13, 2026, 10 am to 8 pm",
+    "4 dates listed below"
+   ],
+   [
+    "where",
+    "Wildwood Preserve Metropark",
+    "5100 W Central Ave, Toledo"
+   ],
+   [
+    "cost",
+    "Free; no reservations",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Metroparks Toledo"
+   ],
+   [
+    "Sign-up",
+    "Check the host’s page"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Metroparks Toledo.",
+  "organizer_url": "https://metroparkstoledo.com/learn-and-play/special-events-and-programs/holidays-at-the-manor-house/",
+  "dates_list": [
+   [
+    "Thursday, December 10, 2026",
+    "10 am to 8 pm"
+   ],
+   [
+    "Friday, December 11, 2026",
+    "10 am to 8 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "10 am to 8 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "10 am to 8 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/christmas-with-the-claus-toledo-oh",
+    "tag": "Breakfast with Santa",
+    "name": "Christmas with the Claus in Toledo",
+    "when": "Dec 12",
+    "where": "Toledo",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/gingerbread-houses-workshop-toledo-oh",
+    "tag": "Holiday crafts",
+    "name": "Gingerbread Houses Workshop in Toledo",
+    "when": "Dec 5",
+    "where": "Toledo",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/gingerbread-storytime-toledo-oh",
+    "tag": "Holiday story time",
+    "name": "Gingerbread Storytime in Toledo",
+    "when": "Dec 11",
+    "where": "Toledo",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Toledo and Northwest Ohio",
+  "quick": [
+   [
+    "When is Holidays at the Manor House at Wildwood Preserve in 2026?",
+    "Through Sunday, December 13, 2026, 10 am to 8 pm."
+   ],
+   [
+    "Where is Holidays at the Manor House at Wildwood Preserve?",
+    "Wildwood Preserve Metropark, 5100 W Central Ave, Toledo, OH 43615."
+   ],
+   [
+    "How much does Holidays at the Manor House at Wildwood Preserve cost?",
+    "Free; no reservations."
+   ],
+   [
+    "What ages is Holidays at the Manor House at Wildwood Preserve for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Holidays at the Manor House at Wildwood Preserve?",
+    "Sign-up: check the host’s page. Details are on Metroparks Toledo's page, linked on this page."
+   ],
+   [
+    "Who runs Holidays at the Manor House at Wildwood Preserve?",
+    "Holidays at the Manor House at Wildwood Preserve is hosted by Metroparks Toledo. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://metroparkstoledo.com/learn-and-play/special-events-and-programs/holidays-at-the-manor-house/",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://metroparkstoledo.com/learn-and-play/special-events-and-programs/holidays-at-the-manor-house/"
+  }
+ }
+}

@@ -50,8 +50,7 @@ those cards are not filed under "Beyond".
   D1 free flags to NULL. Every other non-free card was compared with `editions.is_free` (the Michigan lesson); none other was 1.
 - Read in context and kept: Kirtland's "postponed" is another program; the Toledo Zoo's "sold out" is its FAQ about full time
   slots; the Akron Zoo's sold-out item is its private Santa Express Tour.
-- No new event pages this pass. Next free event number unchanged (RTT-0099036 in region-guide-playbook.md; other states may
-  have used numbers since).
+- No new event pages in pass 1 (pass 2 used RTT-0099036 to RTT-0099040, below).
 
 ## Head terms (one per page; Search Console, 28 days to Dec 10 2026)
 
@@ -78,3 +77,55 @@ the Ohio train guide and the ride pages. Woodland Lights' page (980 impressions,
 
 `tools/regions/oh/`: `split.json`, `rows.json` (D1 rows), `events_import.json`, `events_left.json`, `events_extra.json`, `ev_extra.py`,
 `recheck.json`, `recheck_raw.json`, `ev_oh_all.py`, `reg_oh_base.py`, `reg_oh.py`, `flagship_cards.py`, `gate.json`, `oh-all.sql`, `pages/`.
+
+## Pass 2: Dayton and Toledo region guides (Dec 10 2026)
+
+Matt, 11:17 am PT Dec 10: "they can have their own guides". Both are near or under the 15-event floor; he approved them anyway, and each got
+the flagship events it was missing as new event pages (noindex). One PR, one SQL file (`tools/regions/oh/oh-pass2.sql`).
+
+| Guide | Address | Town pages it takes in | Cards (Dec 11) | New event pages |
+|---|---|---|---|---|
+| Dayton and the Miami Valley | `/ohio-events/dayton/best-christmas-activities` | Dayton, Centerville, Kettering, Fairborn, Vandalia, Beavercreek, Sidney, Piqua (cards also in Huber Heights, Englewood and Clifton) | 19 (12 free) | A Carillon Christmas (RTT-0099036), Legendary Lights of Historic Clifton Mill (RTT-0099037), Dayton Holiday Festival Santa Saturdays (RTT-0099038) |
+| Toledo and Northwest Ohio | `/ohio-events/toledo/best-christmas-activities` | Toledo, Findlay, Bellevue (cards also in Maumee and Archbold) | 14 (7 free) | Holidays at the Manor House (RTT-0099039), Merry and Bright Holiday Nights at Sauder Village (RTT-0099040) |
+| Ohio (state guide, rebuilt) | `/ohio-events/best-christmas-activities` | Marietta, Youngstown, Boardman, Mansfield, New Philadelphia, Lancaster, Granville, Burton, Rock Creek, Milan | 21: 12 own + 5 city guide leads + 4 region leads | none |
+
+- Region keys `dayton-area` and `toledo-area` (not town slugs: the California lesson); places `US-OH/dayton-area`, `US-OH/toledo-area`;
+  placeholder bases `/christmas-events/dayton-area-oh`, `/christmas-events/toledo-area-oh`. The guide addresses use the names people search
+  ("dayton", "toledo"), as the four city guides do.
+- Bellevue went to Toledo (Findlay is its nearest guide town); Milan stays on the state guide (it is nearer Cleveland's Lorain County, and
+  Cleveland was out of scope). Neither has an upcoming card.
+- Cards that end on December 10 (Christmas Cards for Kids in Beavercreek, Cookies and Cocoa in Vandalia) are left off (`FIRST_DAY` in
+  `ev_oh_all.py`). Six Dayton cards are library hours or one-night events on December 11.
+- New events: every fact from the host's page on Dec 10 (`oh2-notes.md`). The Grande Illumination (December 4) is over; the Dayton Ballet
+  Nutcracker was not added (the downtown festival took the third Dayton slot).
+- State guide: rewritten lede, who, how, picks, day plans, trains, break week, history and FAQ so it no longer promises Toledo and Dayton as its
+  own content; H1 "Ohio Christmas Events for Kids, Families and Couples (2026): Mansfield, Youngstown and Every City and Region Guide"; the
+  region finder lists the two new regions; it reuses the regions' four lead events (Lights Before Christmas, the Manor House, A Carillon Christmas,
+  Clifton Mill) and leaves them out of its description (`guideSkip`).
+- Redirects: the Ohio `guardMerge` block maps the Dayton and Toledo area towns to their region guide. New in this pass,
+  `RTT_GUARD_FALLBACK` (worker/src/index.js): while a new region guide is not yet public, its towns keep going to the state guide instead of
+  answering 410. `ohredirects.test.mjs` checks both.
+- SQL (`oh-pass2.sql`): the region places, move rows, new events and listings (`mk_region_sql.py`), then the Dayton and Toledo town pages'
+  events move from the state guide to their region (`city_path`) with their listings copied, then the four reused lead events are listed on
+  the state guide. Dry run ok (`dryrun_sql.py ev_oh_all oh-pass2.sql`).
+
+### Head terms (pass 2; Search Console, 28 days to Dec 10 2026)
+
+| Page | Head term | Leads with | Left to their own pages (guideSkip) |
+|---|---|---|---|
+| Dayton guide | christmas events dayton (Dayton town page 618 impressions, 18 clicks at 8.0) | A Carillon Christmas (new) | parades, tree lightings, holiday walks (over); the Carillon Park Railroad museum page keeps "carillon park train" (737 at 9.7) |
+| Dayton weekend page | christmas events this weekend dayton (old weekend page 565 at 10.5) | Clifton Mill Legendary Lights | |
+| Toledo guide | christmas events toledo (Toledo town page 1,349, 53 clicks at 8.0; Findlay 409) | Lights Before Christmas (event page 1,320 at 8.2, 11 clicks) | the Findlay North Pole Express ride page (1,057 at 5.2, 55 clicks), tree lightings and the Perrysburg parade (over) |
+| Toledo weekend page | christmas events this weekend toledo | Holidays at the Manor House | |
+| State guide | christmas events ohio | Christmas at Kingwood | the region leads and the city guides' zoo lights and Castle Noel |
+| State weekend page | christmas events this weekend ohio | Youngstown Memories of Christmas Past | pools all six guides; Columbus, Cincinnati and Akron still left to their own weekend pages (`wkLeave`) |
+
+### Pass 2 status
+
+| Step | Status |
+|---|---|
+| Cards, new events, build, weekend settings, redirects, SQL, gate | done Dec 10 (gate 10 of 11; the phone check runs on the live pages) |
+| PR | #1030 |
+| SQL | waiting for Matt: `tools/regions/oh/oh-pass2.sql` |
+| Publish | after the SQL (coordinator): create the Dayton and Toledo guide posts (`pages/dayton-guide.html`, `pages/toledo-guide.html`, published, from the Ohio state guide or another region guide as template), create the five event pages (`pages/<slug>.html` with `<slug>.meta.json`), and republish the state guide (`pages/ohio-guide.html`) |
+| Live and phone checks | after publishing |

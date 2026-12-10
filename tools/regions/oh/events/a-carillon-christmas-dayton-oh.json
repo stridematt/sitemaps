@@ -1,0 +1,312 @@
+{
+ "slug": "a-carillon-christmas-dayton-oh",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "A Carillon Christmas at Carillon Historical Park",
+  "start_date": "2026-12-10",
+  "end_date": "2026-12-30",
+  "start_time": "17:00",
+  "end_time": "21:00",
+  "timezone": "America/New_York",
+  "website": "https://daytonhistory.org/events/special-events/a-carillon-christmas/",
+  "ticket_link": "https://daytonhistory.org/events/special-events/a-carillon-christmas/",
+  "venue_name": "Carillon Historical Park",
+  "venue_city": "Dayton",
+  "venue_state": "OH",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Dayton History",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "A Carillon Christmas at Carillon Historical Park",
+  "title": "A Carillon Christmas at Carillon Historical Park 2026",
+  "description": "A Carillon Christmas at Carillon Historical Park: Dec 10 to Dec 30, Carillon Historical Park, Dayton, OH.",
+  "where_short": "Carillon Historical Park, Dayton",
+  "when_long": "Nightly through December 30, 2026, 5 to 9 pm Sunday to Thursday and 5 to 10 pm Friday and Saturday; closed December 24 and 25",
+  "when_short": "Dec 10 to Dec 30",
+  "cost_short": "$14 adults (18 to 59), $12 seniors, $10 children 3 to 17; children 2 and under and Dayton History members free",
+  "ages_short": "All ages",
+  "about": [
+   "Dayton History lights its 65-acre Carillon Historical Park for a month of Christmas evenings. Santa sits in the Heritage Center through December 23, in front of a collection of toys made in Dayton, once a center of American toy making, and kids can write letters to Santa in the 1796 Newcom Tavern, Dayton’s oldest building and first post office.",
+   "From 6 to 9 pm the Carillon Park Railroad runs a narrated ride of nearly a mile on a replica of an 1851 train ($5 a ride), and the small-scale trains run too. New this year: a 12 Days of Christmas scavenger hunt with Orville Wright’s St. Bernard, Scipio ($10 a map), roaming Victorian carolers and a Frozen in Time ice garden. The 1905 Wright Flyer III is in the museum."
+  ],
+  "ld_description": "Dayton History lights its 65-acre Carillon Historical Park for a month of Christmas evenings. Santa sits in the Heritage Center through December 23, in front of a collection of toys made in Dayton, once a center of American toy making, and kids can write letters to Santa in the 1796 Newcom Tavern, Dayton’s oldest building and first post office. From 6 to 9 pm the Carillon Park Railroad runs a narrated ride of nearly a mile on a replica of an 1851 train ($5 a ride), and the small-scale trains run too. New this year: a 12 Days of Christmas scavenger hunt with Orville Wright’s St. Bernard, Scipio ($10 a map), roaming Victorian carolers and a Frozen in Time ice garden. The 1905 Wright Flyer III is in the museum.",
+  "schedule_note": "Dates and times come from Dayton History's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "$14 adults (18 to 59), $12 seniors, $10 children 3 to 17; children 2 and under and Dayton History members free"
+   ]
+  ],
+  "price_note": "Prices are set by Dayton History and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Carillon Historical Park",
+    "name": "Carillon Historical Park",
+    "street": "1000 Carillon Blvd",
+    "city": "Dayton",
+    "zip": "45409",
+    "geo": [
+     39.72886,
+     -84.19819
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "The Tailor of Gloucester puppet show starts at 5:30 pm and repeats every half hour; parking is free.",
+  "faq": [
+   [
+    "When is A Carillon Christmas at Carillon Historical Park in 2026?",
+    "Nightly through December 30, 2026, 5 to 9 pm Sunday to Thursday and 5 to 10 pm Friday and Saturday; closed December 24 and 25."
+   ],
+   [
+    "Where is A Carillon Christmas at Carillon Historical Park?",
+    "Carillon Historical Park, 1000 Carillon Blvd, Dayton, OH 45409."
+   ],
+   [
+    "How much does A Carillon Christmas at Carillon Historical Park cost?",
+    "$14 adults (18 to 59), $12 seniors, $10 children 3 to 17; children 2 and under and Dayton History members free."
+   ],
+   [
+    "What ages is A Carillon Christmas at Carillon Historical Park for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for A Carillon Christmas at Carillon Historical Park?",
+    "Sign-up: required ahead of time. Details are on Dayton History's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Dayton and the Miami Valley",
+    "url": "/ohio-events/dayton/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Ohio",
+   "url": "/ohio-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "lights santa trains history",
+   "fl": "",
+   "town": "Dayton"
+  },
+  "hero_sub": "Dayton History lights its 65-acre Carillon Historical Park for a month of Christmas evenings.",
+  "card": {
+   "tag": "Christmas lights",
+   "date_badge": [
+    "Dec",
+    "10",
+    "to Dec 30"
+   ],
+   "when": "Nightly through December 30, 2026, 5 to 9 pm Sunday to Thursday and 5 to 10 pm Friday and Saturday; closed December 24 and 25",
+   "where": "Carillon Historical Park, Dayton",
+   "cost": "$14 adults (18 to 59), $12 seniors, $10 children 3 to 17; children 2 and under and Dayton History members free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Dayton, OH",
+  "hero_chips": [
+   "Dec 10 to Dec 30",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Dayton History.",
+  "card_pills": [
+   "Christmas lights"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Nightly through December 30, 2026, 5 to 9 pm Sunday to Thursday and 5 to 10 pm Friday and Saturday; closed December 24 and 25",
+    "19 dates listed below"
+   ],
+   [
+    "where",
+    "Carillon Historical Park",
+    "1000 Carillon Blvd, Dayton"
+   ],
+   [
+    "cost",
+    "$14 adults (18 to 59), $12 seniors, $10 children 3 to 17; children 2 and under and Dayton History members free",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Dayton History"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Dayton History.",
+  "organizer_url": "https://daytonhistory.org/events/special-events/a-carillon-christmas/",
+  "dates_list": [
+   [
+    "Thursday, December 10, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Friday, December 11, 2026",
+    "5 pm to 10 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "5 pm to 10 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Monday, December 14, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 15, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 16, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Thursday, December 17, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "5 pm to 10 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "5 pm to 10 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Saturday, December 26, 2026",
+    "5 pm to 10 pm"
+   ],
+   [
+    "Sunday, December 27, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Monday, December 28, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 29, 2026",
+    "5 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 30, 2026",
+    "5 pm to 9 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/woodland-lights-at-countryside-park-dayton-oh",
+    "tag": "Christmas event",
+    "name": "Woodland Lights at Countryside Park in Dayton",
+    "when": "Nov 27",
+    "where": "Dayton",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/crafty-kids-keepsakes-and-ornaments-dayton-oh",
+    "tag": "Holiday crafts",
+    "name": "Crafty Kids: Keepsakes and Ornaments in Dayton",
+    "when": "Dec 16",
+    "where": "Dayton",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/family-storytime-holidays-and-celebrations-dayton-oh",
+    "tag": "Holiday story time",
+    "name": "Family Storytime: Holidays and Celebrations in Dayton",
+    "when": "Dec 2",
+    "where": "Dayton",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Dayton and the Miami Valley",
+  "quick": [
+   [
+    "When is A Carillon Christmas at Carillon Historical Park in 2026?",
+    "Nightly through December 30, 2026, 5 to 9 pm Sunday to Thursday and 5 to 10 pm Friday and Saturday; closed December 24 and 25."
+   ],
+   [
+    "Where is A Carillon Christmas at Carillon Historical Park?",
+    "Carillon Historical Park, 1000 Carillon Blvd, Dayton, OH 45409."
+   ],
+   [
+    "How much does A Carillon Christmas at Carillon Historical Park cost?",
+    "$14 adults (18 to 59), $12 seniors, $10 children 3 to 17; children 2 and under and Dayton History members free."
+   ],
+   [
+    "What ages is A Carillon Christmas at Carillon Historical Park for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for A Carillon Christmas at Carillon Historical Park?",
+    "Sign-up: required ahead of time. Details are on Dayton History's page, linked on this page."
+   ],
+   [
+    "Who runs A Carillon Christmas at Carillon Historical Park?",
+    "A Carillon Christmas at Carillon Historical Park is hosted by Dayton History. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://daytonhistory.org/events/special-events/a-carillon-christmas/",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 10,
+    "highPrice": 14,
+    "priceCurrency": "USD",
+    "url": "https://daytonhistory.org/events/special-events/a-carillon-christmas/",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}

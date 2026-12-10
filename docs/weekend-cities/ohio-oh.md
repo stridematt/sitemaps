@@ -15,3 +15,11 @@ Built Dec 10 2026 under the state autopilot ([state-autopilot.md](../state-autop
   out of the description (`guideSkip`).
 - SQL: `tools/regions/oh/oh-all.sql` (merge first, then the guide row and the free flags; one file for the state).
 - Indexing: released with the state (no hold list); the gate (`tools/regions/gate.py oh`) runs before the PR, the phone check on the live pages.
+
+## Pass 2 (Dec 10 2026)
+
+Dayton and Toledo moved to region guides of their own ([dayton-area-oh.md](dayton-area-oh.md), [toledo-area-oh.md](toledo-area-oh.md)). The state
+guide keeps Mansfield, Youngstown, Burton, Marietta, New Philadelphia, Lancaster and Rock Creek, plus the biggest events of all six Ohio guides
+(the Dayton and Toledo leads are reused cards). It now leads with Christmas at Kingwood (the guide) and Memories of Christmas Past (the weekend
+page, `wkLandmark` "Youngstown Memories of Christmas Past"); Lights Before Christmas, A Carillon Christmas, Clifton Mill, the Manor House and
+Woodland Lights are in `guideSkip`. The weekend pool takes in the two new region bases (six guides).

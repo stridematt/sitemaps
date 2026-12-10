@@ -162,6 +162,8 @@ import missouriMo from "./missouri-mo.js";
 import tennesseeTn from "./tennessee-tn.js";
 // Dec 10 2026: the Ohio state guide (state autopilot)
 import ohioOh from "./ohio-oh.js";
+import daytonAreaOh from "./dayton-area-oh.js";
+import toledoAreaOh from "./toledo-area-oh.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -333,3 +335,5 @@ WK_CITIES.push(ohioOh);
 WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
 // Dec 10 2026: New York pass 1 region guides (docs/new-york-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
+// Dec 10 2026: Ohio pass 2 region guides, Dayton and Toledo (docs/ohio-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(daytonAreaOh, toledoAreaOh);
