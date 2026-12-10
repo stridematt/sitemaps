@@ -375,3 +375,10 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | The importer dropped the Longmont parade (its event page had no about text) and two events that share a host page and first date with another card. | Read `events_left.json` for "missing town, text or host link" and "already on a guide", and restore real events in `ev_extra.py` (write the text from the host). |
 | The same event had two event pages (the town's and the chamber's). | Scan the cards for the same town, first date and name words before building (`_DUP` in `ev_co_all.py`). |
 | A card's host link was a FareHarbor booking page without the affiliate code. | `ev_co_all.py` adds the code to every FareHarbor host link; the gate's FareHarbor check catches the rest. |
+
+## Learnings (Missouri, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| The state guide's description said "All 144 Christmas events in this city" and its weekend breadcrumb said "this city": the post title was "Missouri Christmas Events for Kids ...", and the Worker (`mdCity`) reads the place from "Christmas Events in <place> ...". | A state guide's post title starts "Christmas Events in <State> for Kids, Families and Couples (2026)" (as Virginia and Alabama). |
+| The state guide showed "More on this weekend in Lee's Summit": `wkCallout` puts a weekend box on the page a wk-cities file names as `state`, and both Missouri files named the state guide. | `state` in wk-cities is the old state page (`/christmas-events/<state>`), never the state guide. Massachusetts has the same setting. |
