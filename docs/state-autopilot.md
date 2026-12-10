@@ -439,7 +439,17 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | `gate.py` compared a later pass's guide with itself when its folder was in `compare_dirs`. | `gate.py` skips the pages it is gating when it walks `compare_dirs`, so a pass can compare with the state's earlier guides in the same folder. |
 | A state guide's reused region cards had been carried (not read) in pass 1, so they failed the 7-day check a day later. | Recheck the reused cards' hosts in the state pass too and date only those. |
 
-## 22. Learnings (Georgia, Dec 10 2026)
+## 22. Learnings (Texas finish, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| A guide named "New Braunfels, San Marcos and the Hill Country" (46 characters) lost its H1 and title pattern: `mdCity` reads the place from "Christmas Events in <place> ..." up to 40 characters. | Keep a guide's name at 40 characters or fewer; the `wk-city` test's "guide heading" check catches it. |
+| A Santa event as `landmark` never led the description: `mdTopPicks` keeps one event per kind (one Santa, one parade, one Nutcracker), and a higher-scoring Santa card took the slot. | Pick a landmark that is the only one of its kind on the guide, or accept the description's lead (check with the gate's `guideSeo` harness). |
+| A weekend lead whose card name has "&" ("Sights &amp; Sounds") was cut at the ampersand ("not Sounds"), like the " and " rule in section 4. | Pick a `wkLandmark` whose card name has no "&" and no " and ". |
+| Range-only event pages (no date list) whose Event data carried only the first days were read as over (Concho Christmas Celebration, Christmas Around the World). | Read `events_left.json` "over" rows against D1 `page_detail.end_date`; restore them from the facts line (`tx/fin/ev_extra.py`). |
+| Pass 1's SQL left three town pages live in D1 (Ennis, Sachse, University Park) though the Worker already redirected them. | Before a state's last pass, list live town pages by path and close any stragglers in its merge SQL. |
+
+## 23. Learnings (Georgia, Dec 10 2026)
 
 | What happened | Rule now |
 |---|---|
