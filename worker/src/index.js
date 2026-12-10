@@ -11438,6 +11438,13 @@ Object.assign(VA_GUIDE_NAMES, { "/wisconsin-events/madison/best-christmas-activi
   "/wisconsin-events/green-bay/best-christmas-activities": "Green Bay and the Fox Cities", "/wisconsin-events/janesville/best-christmas-activities": "Janesville, Beloit and Lake Geneva",
   "/wisconsin-events/milwaukee/best-christmas-activities": "Milwaukee" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:wisconsin|"));   // Wisconsin guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Wisconsin pass 2; docs/wisconsin-regions.md): the state guide takes every town page pass 1
+   left (the west, Baraboo and the Dells, Kenosha, Racine, Watertown, Beaver Dam), and /christmas-events/wisconsin goes to it,
+   each redirect waiting until the guide is live (guardMerge). */
+guardMerge("wi", {
+  "/wisconsin-events/best-christmas-activities": ["eau-claire", "baraboo", "hudson", "hammond", "la-crosse", "kenosha", "racine", "watertown", "beaver-dam"]
+}, "wisconsin", "/wisconsin-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/wisconsin-events/best-christmas-activities": "Wisconsin" });
 /* Dec 9 2026 (Matt, state autopilot; docs/missouri-regions.md): Missouri's 28 town pages and the old state page go to the
    Missouri guides, each redirect waiting until its guide is live (guardMerge). The Kansas City suburbs get a region guide (the
    Kansas City guide is past 1 MB); the St. Louis and Springfield city guides take their suburbs; Branson, Joplin, Columbia and
@@ -11594,6 +11601,25 @@ Object.assign(VA_GUIDE_NAMES, { "/minnesota-events/best-christmas-activities": "
   "/minnesota-events/south-metro/best-christmas-activities": "Eagan, Bloomington and the South Metro",
   "/minnesota-events/minneapolis/best-christmas-activities": "Minneapolis", "/minnesota-events/saint-paul/best-christmas-activities": "Saint Paul" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:minnesota|"));   // Minnesota guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Indiana in one pass; docs/indiana-regions.md): 41 town pages go to the Indianapolis and
+   South Bend city guides, three region guides (Hamilton County, Fort Wayne, Southern Indiana) and the state guide, and
+   /christmas-events/indiana to the state guide, each redirect waiting until its guide is live (guardMerge). "-in" is also India
+   (mumbai-in, new-delhi-in): only the Indiana towns named here move. Kept apart from the other states' blocks so concurrent
+   state branches merge cleanly. */
+guardMerge("in", {
+  "/indiana-events/indianapolis/best-christmas-activities": ["beech-grove", "lawrence", "greenwood", "avon", "plainfield", "brownsburg", "danville", "greenfield", "franklin", "martinsville", "shelbyville", "lebanon"],
+  "/indiana-events/south-bend/best-christmas-activities": ["mishawaka", "notre-dame", "elkhart", "goshen"],
+  "/indiana-events/hamilton-county/best-christmas-activities": ["carmel", "fishers", "westfield", "noblesville", "zionsville"],
+  "/indiana-events/fort-wayne/best-christmas-activities": ["fort-wayne", "new-haven"],
+  "/indiana-events/southern-indiana/best-christmas-activities": ["clarksville", "new-albany", "jeffersonville", "charlestown", "corydon"],
+  "/indiana-events/best-christmas-activities": ["evansville", "lafayette", "kokomo", "muncie", "anderson", "bloomington", "nashville", "terre-haute", "greensburg", "gary", "crown-point", "valparaiso", "portage"]
+}, "indiana", "/indiana-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/indiana-events/best-christmas-activities": "Indiana",
+  "/indiana-events/indianapolis/best-christmas-activities": "Indianapolis", "/indiana-events/south-bend/best-christmas-activities": "South Bend",
+  "/indiana-events/hamilton-county/best-christmas-activities": "Carmel, Fishers and Hamilton County",
+  "/indiana-events/fort-wayne/best-christmas-activities": "Fort Wayne and Northeast Indiana",
+  "/indiana-events/southern-indiana/best-christmas-activities": "Clarksville and Southern Indiana" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:indiana|"));   // Indiana guides took in their town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, South Carolina in one pass; docs/south-carolina-regions.md): 32 town pages go to three
    region guides (Charleston and the Lowcountry, Myrtle Beach and the Grand Strand, Columbia and the Midlands) and the state
    guide, and /christmas-events/south-carolina to the state guide, each redirect waiting until its guide is live (guardMerge).

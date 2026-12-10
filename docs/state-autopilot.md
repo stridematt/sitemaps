@@ -420,3 +420,21 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | The Saint Paul weekend test requires the fallback area ("Beyond Saint Paul") to stay last. | New suburb areas go into `order` before the fallback, not after it. |
 | The importer renamed "Magic of Lights" to "Wonder of Lights". | Restore the proper name in `ev_<st>_all.py` and add it to `allow_magic`. |
 
+## 20. Learnings (Indiana, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| "-in" is also India (`mumbai-in`, `new-delhi-in`, place `IN/...`). | List towns by `place_id LIKE 'US-IN/%'`; `rfLiveCities` leaves Indian cities out of "-in" (`IN_IND`); `inredirects.test.mjs` checks Indian pages stay put. |
+| A region name of 44 characters ("Clarksville, New Albany and Southern Indiana") made the guide heading fall back to the old form (`mdCity` reads at most about 40). | Keep a region's `name`/`inName` to 40 characters or fewer ("Clarksville and Southern Indiana"). |
+| Two landmarks never reached the description: "Wild Lights at the Fort Wayne Zoo" did not fit beside the long "in and near" lead, and "Carmel Christkindlmarkt" is on the Indianapolis weekend FAQ (leak check). | Check the description with the `guideSeo` harness; use a short searched form ("Fort Wayne Zoo Wild Lights", "Carmel’s Christkindlmarkt"). |
+| `build_region.py ... | head -1` killed the build by SIGPIPE before it wrote the page; the gate then judged stale pages. | Never pipe the build into `head`; log to a file and read it. |
+| A state with two time zones (Northwest Indiana and Evansville on Central). | A card can carry its own `tz` and `off` (`build_region.py`); other states build byte-identical. |
+| Derby Dinner Playhouse shows were on the Louisville guide and on event pages, all sold out. | Read the recheck's "sold out" context for every reused card too, not only the imported ones. |
+
+## 21. Learnings (Wisconsin pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Five pass 1 town pages were marked live again in D1 hours after the merge SQL ran (no events on them). | Before a later pass, list the state's live town pages again and set any that came back to gone in that pass's SQL. |
+| `gate.py` compared a later pass's guide with itself when its folder was in `compare_dirs`. | `gate.py` skips the pages it is gating when it walks `compare_dirs`, so a pass can compare with the state's earlier guides in the same folder. |
+| A state guide's reused region cards had been carried (not read) in pass 1, so they failed the 7-day check a day later. | Recheck the reused cards' hosts in the state pass too and date only those. |

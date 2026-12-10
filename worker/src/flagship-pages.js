@@ -125,6 +125,11 @@ export const FLAGSHIP_PAGES = [
   "/south-carolina-events/midlands/best-christmas-activities",
   "/south-carolina-events/best-christmas-activities",
   // Dec 10 2026: New York pass 1 (state autopilot): three region guides around New York City (docs/new-york-regions.md)
+  // Dec 10 2026: Indiana (state autopilot): three region guides and the state guide (docs/indiana-regions.md)
+  "/indiana-events/hamilton-county/best-christmas-activities",
+  "/indiana-events/fort-wayne/best-christmas-activities",
+  "/indiana-events/southern-indiana/best-christmas-activities",
+  "/indiana-events/best-christmas-activities",
   "/new-york-events/nyc-boroughs/best-christmas-activities",
   "/new-york-events/long-island/best-christmas-activities",
   "/new-york-events/westchester-hudson-valley/best-christmas-activities",
@@ -157,6 +162,7 @@ export const FLAGSHIP_PAGES = [
   "/wisconsin-events/madison/best-christmas-activities",
   "/wisconsin-events/green-bay/best-christmas-activities",
   "/wisconsin-events/janesville/best-christmas-activities",
+  "/wisconsin-events/best-christmas-activities",
   "/missouri-events/kansas-city-suburbs/best-christmas-activities",
   "/missouri-events/best-christmas-activities",
   // Dec 9 2026: the Tennessee state guide (docs/tennessee-regions.md)
