@@ -11772,6 +11772,16 @@ Object.assign(VA_GUIDE_NAMES, { "/oklahoma-events/best-christmas-activities": "O
   "/oklahoma-events/tulsa/best-christmas-activities": "Tulsa and Green Country",
   "/oklahoma-events/oklahoma-city/best-christmas-activities": "Oklahoma City" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:oklahoma|"));   // Oklahoma guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Nevada in one pass; docs/nevada-regions.md): every Nevada town page (Henderson, North
+   Las Vegas, Boulder City, Mesquite, Pahrump, Carson City, Sparks) goes to the Nevada state guide, each redirect waiting until
+   the guide is live (guardMerge). /christmas-events/nevada goes there too. Las Vegas and Reno's own town pages moved to their
+   guides earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("nv", {
+  "/nevada-events/best-christmas-activities": ["boulder-city", "carson-city", "henderson", "mesquite", "north-las-vegas", "pahrump", "sparks"]
+}, "nevada", "/nevada-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/nevada-events/best-christmas-activities": "Nevada", "/nevada-events/las-vegas/best-christmas-activities": "Las Vegas",
+  "/nevada-events/reno/best-christmas-activities": "Reno" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:nevada|"));   // Nevada's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
