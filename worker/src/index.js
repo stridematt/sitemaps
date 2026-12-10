@@ -11003,6 +11003,8 @@ var RTT_NOINDEX = new Set([
   "/christmas-events/nights-of-a-thousand-candles-at-brookgreen-gardens-murrells-inlet-sc", "/christmas-events/magic-of-lights-at-hollywild-animal-preserve-wellford-sc",
   // Dec 10 2026, Oklahoma (docs/oklahoma-regions.md): the two new event pages stay out of Google, as every event page
   "/christmas-events/rhema-christmas-lights-broken-arrow-ok", "/christmas-events/chickasha-festival-of-light-ok",
+  // Dec 10 2026, Rhode Island (docs/rhode-island-regions.md): the two new event pages stay out of Google, as every event page
+  "/christmas-events/holidays-at-the-newport-mansions-ri", "/christmas-events/christmas-at-blithewold-bristol-ri",
   // Dec 10 2026, Louisiana (docs/louisiana-regions.md): the two new event pages stay out of Google, as every event page
   "/christmas-events/noel-acadien-au-village-lafayette-la", "/christmas-events/holiday-light-safari-at-the-alexandria-zoo-la",
   // Dec 2 2026: new Los Angeles event pages, noindexed until Matt reviews them
@@ -11842,6 +11844,14 @@ guardMerge("ut", {
 }, "utah", "/utah-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/utah-events/best-christmas-activities": "Utah", "/utah-events/salt-lake-city/best-christmas-activities": "Salt Lake City" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:utah|"));   // Utah's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Rhode Island in one pass; docs/rhode-island-regions.md): every Rhode Island town page goes
+   to the Rhode Island state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/rhode-island goes
+   there too. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ri", {
+  "/rhode-island-events/best-christmas-activities": ["bristol", "newport", "providence", "south-kingstown", "warwick", "westerly"]
+}, "rhode-island", "/rhode-island-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/rhode-island-events/best-christmas-activities": "Rhode Island" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:rhode-island|"));   // Rhode Island's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

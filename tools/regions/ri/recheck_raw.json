@@ -1,0 +1,201 @@
+{
+"sing-along-with-santa-bristol-ri": {
+"url": "https://www.blithewold.org/event/sing-along-santa-2",
+"code": "200",
+"len": 1722,
+"up": [
+"2026-12-14"
+],
+"hit": [
+"2026-12-14"
+],
+"sold": [
+" Sold Out: Sing-Along With Santa - Blithewold Close Menu Admission | Hours | Tours | Membership | C",
+" Photography & Videography Gallery Admission | Hours | Tours | Membership | Contact & FAQ Sold Out: Sing-Along With Santa Monday, November 30, 2026 to Monday, December 14, 2026 | 5 - 7 PM ",
+"\u2019s lap are free. Preregistration is required since seating in the Living Room is limited. Waitlist Here 101 Ferry Road (Rt. 114) Bristol, Rhode Island 02809 Phone: (401) 253-2707 E-mail: ["
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Sing-Along with Santa in Bristol",
+"g": "/christmas-events/bristol-ri"
+},
+"a-visit-with-santa-at-the-library-pawtucket-ri": {
+"url": "https://pawtucketlibrary.libcal.com/event/17338705",
+"code": "200",
+"len": 1198,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "A Visit with Santa at the Library in Pawtucket",
+"g": "/christmas-events/providence-ri"
+},
+"family-movie-night-the-santa-clause-warwick-ri": {
+"url": "https://warwicklibrary.libcal.com/event/17448702",
+"code": "200",
+"len": 3750,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Family Movie Night: The Santa Clause in Warwick",
+"g": "/christmas-events/providence-ri"
+},
+"holiday-cards-and-ornaments-drop-in-lincoln-ri": {
+"url": "https://lincolnlibrary.libcal.com/event/17781428",
+"code": "200",
+"len": 1121,
+"up": [
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Cards and Ornaments Drop-In in Lincoln",
+"g": "/christmas-events/providence-ri"
+},
+"holiday-lights-spectacular-providence-ri": {
+"url": "https://www.rwpzoo.org/event/holiday-lights-spectacular/",
+"code": "200",
+"len": 6771,
+"up": [
+"2026-11-27",
+"2027-01-03"
+],
+"hit": [
+"2026-11-27",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Lights Spectacular in Providence",
+"g": "/christmas-events/providence-ri"
+},
+"once-upon-a-story-hour-east-providence-ri": {
+"url": "https://eplib.libcal.com/event/17853055",
+"code": "200",
+"len": 1759,
+"up": [
+"2026-12-30"
+],
+"hit": [
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Once Upon a Story Hour in East Providence",
+"g": "/christmas-events/providence-ri"
+},
+"the-snowy-day-painting-oaklawn-cranston-ri": {
+"url": "https://events.cranstonlibrary.org/event/17248553",
+"code": "200",
+"len": 3478,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "The Snowy Day Painting @ Oaklawn in Cranston",
+"g": "/christmas-events/providence-ri"
+},
+"lewis-family-christmas-light-show-warwick-ri": {
+"url": "https://goprovidence.com/things-to-do/providence-for-the-holidays",
+"code": "200",
+"len": 34293,
+"up": [
+"2026-11-27",
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Lewis Family Christmas Light Show in Warwick",
+"g": "/christmas-events/warwick-ri"
+},
+"warwick-symphony-orchestra-diamond-jubilee-60th-anniversary-north-kingstown-ri": {
+"url": "https://www.visitrhodeisland.com/event/wso%3a-diamond-jubilee-60th-anniversary-holiday-celebration/112602/",
+"code": "403",
+"len": 293,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Warwick Symphony Orchestra: Diamond Jubilee 60th Anniversary Holiday Celebration in North Kingstown",
+"g": "/christmas-events/warwick-ri"
+},
+"christmas-pops-westerly-ri": {
+"url": "https://www.chorusofwesterly.org/master-events/christmas-pops-2026",
+"code": "200",
+"len": 1129,
+"up": [
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Pops in Westerly",
+"g": "/christmas-events/westerly-ri"
+},
+"letters-to-santa-westerly-ri": {
+"url": "https://www.westerlylibrary.org/calendar-of-events",
+"code": "200",
+"len": 19383,
+"up": [
+"2026-12-10",
+"2026-12-12",
+"2026-12-14",
+"2026-12-15"
+],
+"hit": [
+"2026-12-10",
+"2026-12-12",
+"2026-12-14",
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Letters to Santa in Westerly",
+"g": "/christmas-events/westerly-ri"
+}
+}

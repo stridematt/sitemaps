@@ -224,6 +224,7 @@ import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
+import rhodeIslandRi from "./rhode-island-ri.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -423,3 +424,5 @@ import iowaIa from "./iowa-ia.js";
 WK_CITIES.push(quadCitiesIa, cedarRapidsIowaCityIa, iowaIa);
 // Dec 10 2026: the Utah state guide (docs/utah-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(utahUt);
+// Dec 10 2026: the Rhode Island state guide (docs/rhode-island-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(rhodeIslandRi);
