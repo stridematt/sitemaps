@@ -1,0 +1,42 @@
+{
+"/new-hampshire-events/best-christmas-activities": [
+{
+"slug": "astronaut-santa-day-concord-nh",
+"raw_name": "Astronaut Santa Day",
+"town": "Concord",
+"tag": "Santa visit",
+"venue": "McAuliffe-Shepard Discovery Center",
+"street": "2 Institute Drive",
+"loc": "Concord",
+"zip": "03301",
+"d": [
+[
+"2026-12-13",
+"11:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 11 am to 4 pm",
+"cost": "Included with general admission; planetarium shows $7 a ticket",
+"free": false,
+"ages": "All ages",
+"body": [
+"Astronaut Santa splashes down at the McAuliffe-Shepard Discovery Center in Concord on Sunday, December 13, 2026, from 11 am to 4 pm. Families meet him by the space-flown shuttle tire on the second floor.",
+"The visit is included with general admission to the center. After meeting Santa there are holiday activities and exhibits, the Science Store, and a planetarium show for $7 a ticket."
+],
+"tip": "The visit runs for five hours, so we would pick a time after lunch and pair it with a planetarium show.",
+"host": [
+"McAuliffe-Shepard Discovery Center",
+"https://www.starhop.com/discover/astronaut-santa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Astronaut Santa Day in Concord",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2 Institute Drive, Concord, NH 03301",
+"from": "/christmas-events/concord-nh"
+}
+]
+}

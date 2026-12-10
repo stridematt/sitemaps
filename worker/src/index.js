@@ -11772,6 +11772,14 @@ Object.assign(VA_GUIDE_NAMES, { "/oklahoma-events/best-christmas-activities": "O
   "/oklahoma-events/tulsa/best-christmas-activities": "Tulsa and Green Country",
   "/oklahoma-events/oklahoma-city/best-christmas-activities": "Oklahoma City" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:oklahoma|"));   // Oklahoma guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, New Hampshire in one pass; docs/new-hampshire-regions.md): every New Hampshire town page
+   goes to the New Hampshire state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/new-hampshire
+   goes there too. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("nh", {
+  "/new-hampshire-events/best-christmas-activities": ["bedford", "concord", "conway", "hooksett", "hudson", "jackson", "lee", "manchester", "nashua", "portsmouth", "rochester"]
+}, "new-hampshire", "/new-hampshire-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/new-hampshire-events/best-christmas-activities": "New Hampshire" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-hampshire|"));   // New Hampshire's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
