@@ -1,0 +1,42 @@
+{
+"/mississippi-events/best-christmas-activities": [
+{
+"slug": "reeds-tupelo-christmas-parade-ms",
+"raw_name": "Reed’s Tupelo Christmas Parade",
+"town": "Tupelo",
+"tag": "Night parade",
+"venue": "Main Street",
+"street": "Downtown Tupelo",
+"loc": "Tupelo",
+"zip": "38804",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Reed&rsquo;s Tupelo Christmas Parade rolls through downtown Tupelo after dark on Friday, December 11, 2026, from 6 to 8 pm. This is the 78th parade, run by the Downtown Tupelo Main Street Association and sponsored by Reed&rsquo;s Department Store.",
+"Expect marching bands, walking groups and lit floats along Main Street, and the night ends the way it always does, with Santa Claus on the last float. It is free to watch from the curb."
+],
+"tip": "Get downtown early for parking, bring chairs or a blanket for the curb, and stay to the end: Santa comes last.",
+"host": [
+"Downtown Tupelo Main Street Association",
+"https://www.tupelomainstreet.com/reeds-annual-tupelo-christmas-parade"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Reed&rsquo;s Tupelo Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Downtown Tupelo, Tupelo, MS 38804",
+"from": "/christmas-events/tupelo-ms"
+}
+]
+}
