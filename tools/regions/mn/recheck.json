@@ -1,0 +1,37 @@
+{
+ "checked": "2026-12-10",
+ "dropped": {},
+ "carried": [
+  "santa-tour-through-rosemount-neighborhoods-neighborhoods-across-rosemount-mn",
+  "santas-wonderland-at-cabelas-woodbury-mn",
+  "santas-wonderland-at-cabelas-rogers-mn",
+  "cookies-and-crafts-with-santa-at-eagle-valley-golf-course-woodbury-mn",
+  "winterfest-in-downtown-white-bear-lake-mn",
+  "winter-wonderland-oakdale-mn",
+  "santas-mailboxes-oakdale-mn",
+  "santa-day-at-the-otsego-fire-station-mn",
+  "puppet-show-the-gingerbread-man-a-k-a-super-cookie-stillwater-mn",
+  "roseville-holiday-light-map-tour-and-vote-mn",
+  "meet-santa-and-pet-night-with-santa-at-ridgedale-center-minnetonka-mn",
+  "brooklyn-park-holiday-lights-tour-mn",
+  "bloomington-winter-lights-tour-mn",
+  "christmas-in-the-village-at-dakota-city-heritage-village-farmington-mn",
+  "wild-santa-5k-and-reindeer-run-duluth-mn",
+  "wee-wednesday-my-wee-christmas-tree-at-sargents-on-2nd-rochester-mn",
+  "the-best-christmas-pageant-ever-at-merrill-arts-center-woodbury-mn"
+ ],
+ "no_free": [],
+ "dates": {
+  "breakfast-with-santa-blaine-mn": {
+   "drop": [
+    "2026-12-19"
+   ],
+   "why": "the City of Blaine calendar lists December 12 only (Dec 10)"
+  }
+ },
+ "notes": {
+  "browser": "Dec 10, own Chrome tab: Bentleyville (free, November 21 to December 26, Santa nightly to December 23), the Explore Minnesota Holiday Train schedule (Hastings 8:45 pm Dec 12, Cottage Grove 5:15 pm Dec 13, Golden Valley 5 pm and St. Louis Park 6:15 pm Dec 14, Loretto 4:30 pm and Kimball 9 pm Dec 16), Minnesota Zoo Santa Saturdays (the separate Holiday Breakfast is sold out), Stroia Nutcracker (Paramount Center, December 11 to 13), Blaine Breakfast with Santa (December 12 only), Magic of Lights at Viking Lakes, Chanhassen Tour of Lights (free, December 5 to 31), Santa’s Wonderland Coon Rapids (closed December 12, 14 and 15).",
+  "carried": "pages the script could not read (403, Facebook, a PDF program guide, booking widgets, Cabela’s age gate, Rosemount 502) or that loaded without printing the dates; each keeps its event page check.",
+  "left_out": "Santa at the Lighthouse (Split Rock, December 12 and 13): its event page links a visitor bureau listing, and the Minnesota Historical Society page for it was not found (Dec 10). North Pole Express at Union Depot: a second page for the Saint Paul guide card. Every other left-out page is over by its own dates (events_left.json)."
+ }
+}

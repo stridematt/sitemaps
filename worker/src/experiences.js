@@ -358,14 +358,40 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-in{padding:0 18px 18px}
 .rx-ad{margin:18px 0 0}.rx-ad:empty{display:none}.rx-ad small{display:block;font:700 11px/1 "Nunito",sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
 @media (max-width:560px){.rx-th{display:none}.rx-sum{padding:16px 14px 14px}.rx-in{padding:0 12px 14px}}
-.rx-filt{position:sticky;top:calc(var(--header-height,72px) + 4px);z-index:5;margin:16px 0 0;padding:10px 12px;border-radius:16px;background:rgba(255,253,248,.96);border:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(43,38,34,.6);backdrop-filter:blur(6px)}
-.rx-fg{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0}.rx-fg::-webkit-scrollbar{display:none}
-.rx-fg+.rx-fg{margin-top:6px}
+.rx-filt{position:-webkit-sticky;position:sticky;top:var(--rx-top,calc(var(--header-height,72px)));z-index:20;margin:16px -4px 0;padding:8px 12px 8px;border-radius:0 0 16px 16px;background:#fffdf8;border:1px solid var(--line);border-top:0;box-shadow:0 12px 20px -18px rgba(43,38,34,.7)}
+.rx-filt.is-stuck{border-radius:0 0 16px 16px;margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
+.rx-fg{display:flex;gap:6px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}.rx-fg::-webkit-scrollbar{display:none}
+.rx-fg+.rx-fg{margin-top:4px}
 .rx-fg>span{flex:none;width:44px;font:800 11.5px/1 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.rtt-post.rtt-post .rx .rx-fg .rx-chip{flex:none;min-height:36px;font-size:13px}
+.rtt-post.rtt-post .rx .rx-fg .rx-chip{flex:none;min-height:40px;font-size:13.5px}
 .rtt-post.rtt-post .rx .rx-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff!important}
 .rtt-post.rtt-post .rx .rx-filt .rx-fine{margin:6px 0 0!important;font-size:12.5px!important}.rx-filt .rx-fine:empty{display:none}
 .rx-cards>li.rx-off,.rx-s.rx-none{display:none!important}
+/* Accessibility: a visible focus ring on everything you can reach with a keyboard, big touch targets, no motion if asked */
+.rx a:focus-visible,.rx button:focus-visible,.rx summary:focus-visible,.rx input:focus-visible{outline:3px solid #2b2622!important;outline-offset:3px!important;border-radius:12px}
+.rx-sum:focus-visible{outline-offset:-3px!important;border-radius:20px}
+.rx-sum:hover .rx-tease{filter:brightness(.95)}
+@media (prefers-reduced-motion:reduce){.rx *{transition:none!important;scroll-behavior:auto!important}.rx-tile:hover{transform:none}}
+@media (max-width:760px){
+.rx-chips--jump{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-16px!important;padding-right:16px!important;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.rx-chips--jump::-webkit-scrollbar{display:none}.rx-chips--jump li{flex:none}
+.rtt-post.rtt-post .rx .rx-chip{min-height:44px}
+.rx-filt{margin:12px -12px 0;padding:6px 0 6px 12px;border-radius:0;border-left:0;border-right:0;display:flex;align-items:center;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rx-filt::-webkit-scrollbar{display:none}
+.rx-filt{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.rx-filt.is-stuck{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:0}
+.rx-fg{flex:none;overflow:visible}.rx-fg+.rx-fg{margin:0 0 0 6px;padding-left:8px;border-left:1px solid var(--line)}
+.rx-fg>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rtt-post.rtt-post .rx .rx-fg .rx-chip{min-height:44px;font-size:14px}
+.rx-filt .rx-fine{display:none!important}
+.rx-fcm{display:block;margin:8px 0 0;font-size:13.5px;color:var(--mut)}.rx-fcm:empty{display:none}
+.rtt-post.rtt-post .rx .rx-deck{font-size:16.5px!important}
+.rx-find{flex-direction:column;align-items:stretch}.rtt-post.rtt-post .rx .rx-find .rx-q{flex:none;min-height:52px}.rx-find .rx-btn{width:100%}
+.rx-cards{grid-template-columns:1fr!important}
+.rx-acts{gap:10px}.rx-acts .rx-go{flex:1 1 auto;justify-content:center}
+.rx-grp ul{columns:1}
+}
+@media (min-width:761px){.rx-fcm{display:none}}
 .rtt-post.rtt-post .rx .rx-facts li.rx-few{background:#fbe6e2;color:#9e382f}
 .rtt-post.rtt-post .rx .rx-op{margin:0!important;font:700 13px/1.3 "Nunito",sans-serif!important;color:var(--mut)}
 .rx-acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
@@ -473,16 +499,17 @@ export function bodyHtml(M, opts = {}) {
 <div class="rx-find" role="search" aria-label="Find Christmas experiences">
 <a class="rx-q" href="/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="exp_hero">${SEARCH_SVG}<span class="rx-qt">Search a city or ZIP<small>, or lights, Santa, sleigh</small></span></a>
 <button class="rx-btn" type="button" data-rx-near>Near me</button></div>
-<ul class="rx-chips" aria-label="Jump to">${printed.map((s) => `<li><a class="rx-chip" href="#${s.key}">${esc(s.short)}</a></li>`).join("")}${M.gifts.length >= MIN_SECTION ? `<li><a class="rx-chip" href="#gift">Give an experience</a></li>` : ""}<li><a class="rx-chip" href="#places">By city</a></li></ul>
+<ul class="rx-chips rx-chips--jump" aria-label="Jump to a section">${printed.map((s) => `<li><a class="rx-chip" href="#${s.key}">${esc(s.short)}</a></li>`).join("")}${M.gifts.length >= MIN_SECTION ? `<li><a class="rx-chip" href="#gift">Give an experience</a></li>` : ""}<li><a class="rx-chip" href="#places">By city</a></li></ul>
 <p class="rx-by">By <a href="/our-story">Kelsey and Matt Cecil</a>. Updated <time datetime="${esc(M.at)}">${upd}</time>. We earn a commission when you book through our links, at no extra cost to you.</p>
 </header>
 <aside class="rx-vb rx-vb--top" aria-label="Advertisement">${vbanner(728, 90, "banner3")}</aside>
 <aside class="rx-rail rx-rail--l" aria-label="Advertisement">${vbanner(120, 600, "banner3")}</aside>
 <aside class="rx-rail rx-rail--r" aria-label="Advertisement">${vbanner(120, 600, "banner2")}</aside>
-<div class="rx-filt" data-rx-filt aria-label="Filter experiences">
-<div class="rx-fg" role="group" aria-label="When"><span>When</span>${[["", "Any day"], ["w", "This weekend"], ["x", "Before Christmas"], ["c", "Christmas week"], ["a", "After Christmas"]].filter(([k]) => sea.on || k === "" || k === "w").map(([k, l]) => `<button type="button" class="rx-chip" data-rx-w="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
-<div class="rx-fg" role="group" aria-label="Who is going"><span>Who</span>${[["", "Anyone"], ["little", "Little kids"], ["family", "Families"], ["date", "Date night"]].map(([k, l]) => `<button type="button" class="rx-chip" data-rx-a="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
-<p class="rx-fine" data-rx-fcount role="status"></p></div>
+<div class="rx-filt" data-rx-filt role="region" aria-label="Filter experiences">
+<div class="rx-fg" role="group" aria-labelledby="rx-fl-w"><span id="rx-fl-w">When</span>${[["", "Any day"], ["w", "This weekend"], ["x", "Before Christmas"], ["c", "Christmas week"], ["a", "After Christmas"]].filter(([k]) => sea.on || k === "" || k === "w").map(([k, l]) => `<button type="button" class="rx-chip" data-rx-w="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
+<div class="rx-fg" role="group" aria-labelledby="rx-fl-a"><span id="rx-fl-a">Who</span>${[["", "Anyone"], ["little", "Little kids"], ["family", "Families"], ["date", "Date night"]].map(([k, l]) => `<button type="button" class="rx-chip" data-rx-a="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
+<p class="rx-fine" data-rx-fcount aria-hidden="true"></p></div>
+<p class="rx-fcm" data-rx-fcm role="status" aria-live="polite"></p>
 <section class="rx-near" id="near" hidden aria-live="polite" aria-labelledby="rx-h-near"><h2 class="rx-h2" id="rx-h-near">Christmas experiences near you</h2><p class="rx-sub" data-rx-near-sub></p><div data-rx-near-out></div></section>
 ${sea.on ? "" : notify}
 
@@ -558,10 +585,17 @@ if('requestIdleCallback' in window)requestIdleCallback(auto,{timeout:1500});else
 var W='',A='',fc=R.querySelector('[data-rx-fcount]');
 function apply(){var shown=0,tot=0;[].forEach.call(R.querySelectorAll('.rx-cards>li[data-w]'),function(li){var ok=(!W||(' '+li.getAttribute('data-w')+' ').indexOf(' '+W+' ')>-1)&&(!A||(' '+li.getAttribute('data-a')+' ').indexOf(' '+A+' ')>-1);li.classList.toggle('rx-off',!ok);tot++;if(ok)shown++});
 [].forEach.call(R.querySelectorAll('.rx-s'),function(sc){if(!sc.querySelector('.rx-cards>li[data-w]'))return;var m=sc.querySelectorAll('.rx-cards>li[data-w]:not(.rx-off)').length;sc.classList.toggle('rx-none',!m);if(W||A)sc.classList.add('is-open');var fm=sc.querySelector('[data-rx-fm]');if(fm)fm.textContent=(W||A)?'· '+m+' fit':''});
+var fm2=R.querySelector('[data-rx-fcm]'),msg=(W||A)?(shown?shown+' of '+tot+' experiences on this page fit. Search your city for more.':'Nothing on this page fits both. Try another day, or search your city.'):'';if(fm2)fm2.textContent=msg;
 if(fc)fc.textContent=(W||A)?(shown?shown+' of '+tot+' experiences on this page fit. Search your city for more.':'Nothing on this page fits both. Try another day, or search your city.'):''}
 [].forEach.call(R.querySelectorAll('[data-rx-w],[data-rx-a]'),function(b){b.addEventListener('click',function(){var isW=b.hasAttribute('data-rx-w'),v=b.getAttribute(isW?'data-rx-w':'data-rx-a');if(isW)W=v;else A=v;
 [].forEach.call(R.querySelectorAll(isW?'[data-rx-w]':'[data-rx-a]'),function(x){x.setAttribute('aria-pressed',String(x===b))});apply();ga('experience_filter',{when:W||'any',who:A||'anyone'})})});
 R.__rxApply=apply;
+/* Keep the filter bar tight under the site header, whatever height the header and the nav bar have right now */
+var bar=R.querySelector('[data-rx-filt]'),tk=0;
+function hug(){tk=0;var b=0;[].forEach.call(document.querySelectorAll('header#header,#rtt-hn,.header-announcement-bar-wrapper'),function(h){var r=h.getBoundingClientRect(),cs=getComputedStyle(h);if(r.height&&r.bottom>0&&(cs.position==='fixed'||cs.position==='sticky'||h.closest('header#header')||cs.position==='absolute'))b=Math.max(b,r.bottom)});
+R.style.setProperty('--rx-top',Math.max(0,Math.round(b))+'px');if(bar){var br=bar.getBoundingClientRect();bar.classList.toggle('is-stuck',br.top<=Math.round(b)+1)}}
+function onS(){if(!tk){tk=1;requestAnimationFrame(hug)}}
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);hug();setTimeout(hug,800);
 var asLoaded=0;function adIn(d){var box=d.querySelector('[data-rx-ad]');if(!box||box.firstChild)return;
 if(!asLoaded){asLoaded=1;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AS_CLIENT}';document.head.appendChild(sc)}
 box.innerHTML='<small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${AS_LAYOUT}" data-ad-client="${AS_CLIENT}" data-ad-slot="${AS_SLOT}"></ins>';
@@ -715,6 +749,11 @@ async function shellHtml(request, env) {
   return null;
 }
 
+// Dec 10 2026, Matt: no LeadConnector (GHL) chat widget on this page. The shell page carries its loader.
+export function noChatWidget(html) {
+  return html.replace(/<script\b[^>]*leadconnectorhq\.com[^>]*>\s*<\/script>/gi, "").replace(/<script\b[^>]*\bsrc="[^"]*msgsndr[^"]*"[^>]*>\s*<\/script>/gi, "")
+    .replace("</head>", "<style id=\"rtt-rx-nochat\">chat-widget{display:none!important}</style></head>");
+}
 export async function expServe(request, env, ctx, deps) {
   const u = new URL(request.url), method = request.method;
   if (u.pathname === EXP_PATH + "/") return new Response(null, { status: 301, headers: { location: SITE + EXP_PATH + u.search, "cache-control": "public, max-age=3600" } });
@@ -763,6 +802,7 @@ export async function expServe(request, env, ctx, deps) {
   if (!/<link rel="alternate" type="text\/markdown"/.test(page)) page = page.replace("</head>", `<link rel="alternate" type="text/markdown" href="${EXP_PATH}.md" title="Christmas experiences as plain text"></head>`);
   // Site chrome (menu, search, header, popups) the same way every other page gets it.
   try { page = deps.siteDiet ? deps.siteDiet(page, EXP_PATH) : deps.ssInject ? deps.ssInject(page, EXP_PATH) : page; } catch (e) {}
+  page = noChatWidget(page);
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "cache-control": "public, max-age=600" } })).catch(() => {}));
   keep(page);
   if (noindex) page = page.replace("</head>", '<meta name="robots" content="noindex, follow"></head>');

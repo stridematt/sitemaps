@@ -1,0 +1,9 @@
+{
+ "_": "Indiana (state autopilot, one pass), Dec 10 2026. Town page slug (without -in) -> guide. docs/indiana-regions.md. Indianapolis and South Bend were already city guides. Indianapolis takes its inner and west and south suburbs (the guide was 0.91 MB with 45 cards); South Bend takes Mishawaka, Notre Dame, Elkhart and Goshen. Three region guides: Hamilton County (Carmel, Fishers, Westfield, Noblesville, Zionsville), Fort Wayne, and Southern Indiana across the river from Louisville. Northwest Indiana (Gary, Crown Point, Valparaiso) had 11 upcoming events after the recheck, under the 15 floor, so it stays on the state guide for now. The state guide takes the rest. Portage has no live events.",
+ "/indiana-events/indianapolis/best-christmas-activities": "beech-grove lawrence greenwood avon plainfield brownsburg danville greenfield franklin martinsville shelbyville lebanon",
+ "/indiana-events/south-bend/best-christmas-activities": "mishawaka notre-dame elkhart goshen",
+ "/indiana-events/hamilton-county/best-christmas-activities": "carmel fishers westfield noblesville zionsville",
+ "/indiana-events/fort-wayne/best-christmas-activities": "fort-wayne new-haven",
+ "/indiana-events/southern-indiana/best-christmas-activities": "clarksville new-albany jeffersonville charlestown corydon",
+ "/indiana-events/best-christmas-activities": "evansville lafayette kokomo muncie anderson bloomington nashville terre-haute greensburg gary crown-point valparaiso portage"
+}
