@@ -176,6 +176,10 @@ import coloradoCo from "./colorado-co.js";
 import eastValleyAz from "./east-valley-az.js";
 import westValleyAz from "./west-valley-az.js";
 import arizonaAz from "./arizona-az.js";
+import lowcountrySc from "./lowcountry-sc.js";
+import grandStrandSc from "./grand-strand-sc.js";
+import midlandsSc from "./midlands-sc.js";
+import southCarolinaSc from "./south-carolina-sc.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -337,3 +341,5 @@ WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
 WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
 // Dec 10 2026: Ohio pass 2 region guides, Dayton and Toledo (docs/ohio-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(daytonAreaOh, toledoAreaOh);
+// Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(lowcountrySc, grandStrandSc, midlandsSc, southCarolinaSc);
