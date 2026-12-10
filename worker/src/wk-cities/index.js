@@ -143,6 +143,8 @@ import northwestSuburbsIl from "./northwest-suburbs-il.js";
 import dupageCountyIl from "./dupage-county-il.js";
 import foxValleyIl from "./fox-valley-il.js";
 import jolietSouthwestSuburbsIl from "./joliet-southwest-suburbs-il.js";
+import oaklandMacombMi from "./oakland-macomb-mi.js";
+import wayneCountyMi from "./wayne-county-mi.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -282,3 +284,5 @@ WK_CITIES.push(californiaCa);
 WK_CITIES.push(philadelphiaSuburbsPa, lehighValleyPa);
 // Dec 9 2026: Illinois pass 1 (Chicagoland) region guides (docs/illinois-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northShoreIl, northwestSuburbsIl, dupageCountyIl, foxValleyIl, jolietSouthwestSuburbsIl);
+// Dec 9 2026: Michigan pass 1 (metro Detroit) region guides (docs/michigan-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(oaklandMacombMi, wayneCountyMi);

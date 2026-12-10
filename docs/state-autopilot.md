@@ -346,3 +346,13 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A play title ("Yes, Virginia, There Is a Santa Claus"), a park (Maine Park) and a school (Washington Elementary) failed the leak check. | `gate.json` `allow_names`: exact proper names removed before the state-name check (`gate.py`). |
 | A host's own "in the heart of" phrase came through in a card body. | A small `_FIX` list in the state's `ev_<st>_all.py` rewrites the sentence; the gate's voice check catches it. |
 | Chicago's stored guide was 1.66 MB before any suburb cards. | Check each city guide's stored size first (`?format=json` body); a guide past 1.5 MB takes no suburbs. |
+
+## 12. Learnings (Michigan pass 1, Dec 9 2026)
+
+| What happened | Rule now |
+|---|---|
+| `gate.py` wrote its Search Console harness to one shared `/tmp/gate_seo.mjs`, and another state's agent had just written it with its own worktree's paths, so a gate could judge one state's titles with another branch's Worker. | The harness is `/tmp/gate_seo_<st>.mjs`, one per state. |
+| A guide's description named a minor event instead of its landmark: the builder tries the long "in and near" lead first, a long landmark name ("The Big, Bright Light Show in Rochester") did not fit beside it, and a shorter name won the tie. | Keep `landmark.name` short, the way people search it ("Rochester Light Show"), and check the description with the `guideSeo` harness before the gate. |
+| One county had 7 upcoming events after the recheck. | Fold it into its neighbor's region (Macomb into Oakland) rather than waiting for the state guide, when the two are one drive. |
+| A town page (`dearborn-heights-mi`) had no `place_id`. | List town pages by path suffix too, then check each against the state. |
+| Two cards D1 stored as free listed no price or a $0 to $5 ticket. | Compare every non-free card with `editions.is_free` and NULL the flag in the state SQL, not only the recheck's `no_free` list. |

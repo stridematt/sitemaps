@@ -11379,6 +11379,19 @@ Object.assign(VA_GUIDE_NAMES, { "/illinois-events/north-shore/best-christmas-act
   "/illinois-events/chicago/best-christmas-activities": "Chicago", "/illinois-events/naperville/best-christmas-activities": "Naperville",
   "/illinois-events/waukegan/best-christmas-activities": "Waukegan" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:illinois|"));   // Illinois guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot pass 1, metro Detroit; docs/michigan-regions.md): 47 suburban town pages go to two
+   region guides (Oakland and Macomb Counties; Dearborn and Wayne County with the Grosse Pointes), each redirect waiting until
+   its guide is live (guardMerge). Detroit, Grand Rapids and Lansing keep their guides; /christmas-events/michigan and the other
+   towns wait for pass 2 (the state guide). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("mi", {
+  "/michigan-events/oakland-macomb/best-christmas-activities": ["royal-oak", "rochester", "rochester-hills", "village-of-clarkston", "auburn-hills", "ortonville", "milford", "holly", "birmingham", "southfield", "troy", "south-lyon", "pontiac", "novi", "lake-orion", "farmington-hills", "farmington", "commerce-township", "clinton-township", "sterling-heights", "warren", "macomb-township", "harrison-township", "shelby-township", "chesterfield", "roseville", "eastpointe", "st-clair-shores"],
+  "/michigan-events/wayne-county/best-christmas-activities": ["dearborn", "dearborn-heights", "brownstown", "livonia", "westland", "taylor", "northville", "wyandotte", "trenton", "redford", "plymouth", "garden-city", "belleville", "lincoln-park", "canton", "romulus", "southgate", "grosse-pointe", "grosse-pointe-farms"]
+});
+Object.assign(VA_GUIDE_NAMES, { "/michigan-events/oakland-macomb/best-christmas-activities": "Oakland and Macomb Counties",
+  "/michigan-events/wayne-county/best-christmas-activities": "Dearborn and Wayne County",
+  "/michigan-events/detroit/best-christmas-activities": "Detroit", "/michigan-events/grand-rapids/best-christmas-activities": "Grand Rapids",
+  "/michigan-events/lansing/best-christmas-activities": "Lansing" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:michigan|"));   // Michigan guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
