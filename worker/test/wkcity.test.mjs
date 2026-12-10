@@ -60,7 +60,7 @@ console.log(moved.length + " weekend cities checked");
   const M = await import("../src/index.js");
   const { readFileSync, existsSync: ex } = await import("node:fs");
   await loadAllMoves();
-  const words = (h) => { let i = h.indexOf('class="rtt-ag rtt-wk'); h = i > 0 ? h.slice(i) : h; const e = h.indexOf('class="rtt-wk__more"'); if (e > 0) h = h.slice(0, e);
+  const words = (h) => { let i = h.indexOf('class="rtt-ag rtt-wk'); h = i > 0 ? h.slice(i).replace(/^(?:[^>"]|"[^"]*")*>/, " ") : h;   // Dec 9 2026: the rest of the opening tag (its data attributes) is not page text const e = h.indexOf('class="rtt-wk__more"'); if (e > 0) h = h.slice(0, e);
     // the parts that are the same on every page by design: the share buttons, the Christmas Live banner, commission notes,
     // the Viator search widget and the "On this page" menu (Dec 9 2026)
     h = h.replace(/<div class="rtt-wk__shr"[\s\S]*?<\/div>/g, " ").replace(/<section [^>]*data-vf="1"[\s\S]*?<\/section>/g, " ").replace(/<nav class="rtt-wk__nav"[\s\S]*?<\/nav>/g, " ").replace(/<a class="rtt-ag__cta"[\s\S]*?<\/a>/g, " ").replace(/<p class="rtt-wk__(?:fine|std)"[\s\S]*?<\/p>/g, " ");
