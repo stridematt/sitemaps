@@ -32,7 +32,7 @@ export default {
     return "Lee's Summit and Raymore"; },
   order: ["Lee's Summit and Raymore", "Independence and Blue Springs", "Liberty, Kearney and the Northland"],
   unit: "area",
-  hub: "lees-summit-mo", lat: 39.03, lng: -94.38, r: 0.35, city: "Lee's Summit and the Kansas City Suburbs", metro: "kansas-city", state: "/missouri-events/best-christmas-activities",
+  hub: "lees-summit-mo", lat: 39.03, lng: -94.38, r: 0.35, city: "Lee's Summit and the Kansas City Suburbs", metro: "kansas-city", state: "/christmas-events/missouri",
   hood: (pc, area) => area,
   intro: ["Kansas City's suburbs have their own Christmas, close to home, and this is Matt and Kelsey's pick of it for the weekend: Lee's Summit and Raymore, Independence and Blue Springs, and north of the river Liberty, Kearney, Smithville and Excelsior Springs. Each event was checked with the people who run it, and Saturday and Sunday are laid out by area with start times, prices and the forecast.", "Saturday, December 12 is the big one: the Puppetry Arts Institute's marionette show at 11 in Independence, the Grinch's free cookie table in Blue Springs at 2, and Kearney's downtown night with a lighted parade at 6 and fireworks at 7. After dark, Christmas in the Park at Longview Lake is free from the car, and Powell Gardens' lights are on that night and again December 18 to 23."],
   stay: {"Lee's Summit and Raymore": "Lee's Summit, Missouri", "Independence and Blue Springs": "Lee's Summit, Missouri", "Liberty, Kearney and the Northland": "Lee's Summit, Missouri"},

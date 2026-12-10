@@ -11,3 +11,4 @@ Built Dec 9 2026 under the state autopilot ([state-autopilot.md](../state-autopi
 - Search Console: no `guideWord`. The guide's description leads with the Trail of Lights at the Shepherd of the Hills in Branson (Silver Dollar City's card has no daily start time, so the Worker's picks skip it); the weekend page with the Way of Salvation lights in Carthage.
 - SQL: `tools/regions/mo/mo-all.sql`.
 - Indexing: released with the state (no hold list); the gate passed before the PR. Event pages stay noindex.
+- Dec 10 2026: published and live. The post title (H1) is "Christmas Events in Missouri for Kids, Families and Couples (2026): ...": the Worker reads the place name from that form, and the first title made the description say "this city". The wk-cities `state` is the old state page `/christmas-events/missouri`, so the guide doesn't carry another guide's weekend box.
