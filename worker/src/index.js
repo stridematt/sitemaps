@@ -11001,6 +11001,8 @@ var RTT_NOINDEX = new Set([
   "/christmas-events/walnut-room-great-tree-breakfast-and-breakfast-with-santa-chicago-il",
   // Dec 10 2026, South Carolina (docs/south-carolina-regions.md): the two new event pages stay out of Google, as every event page
   "/christmas-events/nights-of-a-thousand-candles-at-brookgreen-gardens-murrells-inlet-sc", "/christmas-events/magic-of-lights-at-hollywild-animal-preserve-wellford-sc",
+  // Dec 10 2026, Oklahoma (docs/oklahoma-regions.md): the two new event pages stay out of Google, as every event page
+  "/christmas-events/rhema-christmas-lights-broken-arrow-ok", "/christmas-events/chickasha-festival-of-light-ok",
   // Dec 2 2026: new Los Angeles event pages, noindexed until Matt reviews them
   "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
   "/christmas-events/las-posadas-at-olvera-street-los-angeles-ca",
@@ -11756,6 +11758,20 @@ guardMerge("ky", {
 Object.assign(VA_GUIDE_NAMES, { "/kentucky-events/best-christmas-activities": "Kentucky", "/kentucky-events/louisville/best-christmas-activities": "Louisville",
   "/kentucky-events/lexington/best-christmas-activities": "Lexington and the Bluegrass" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:kentucky|"));   // Kentucky guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Oklahoma in one pass; docs/oklahoma-regions.md): 17 town pages go to the Oklahoma City
+   city guide (its suburbs, whose events it already carries), the new Tulsa region guide and the state guide, each redirect
+   waiting until its guide is live (guardMerge). The Tulsa guide reuses the Tulsa town page's place (the Wisconsin model), so
+   /christmas-events/tulsa-ok is its base. /christmas-events/oklahoma goes to the state guide. Kept apart from the other states'
+   blocks so concurrent state branches merge cleanly. */
+guardMerge("ok", {
+  "/oklahoma-events/oklahoma-city/best-christmas-activities": ["edmond", "yukon", "midwest-city", "norman", "el-reno", "shawnee"],
+  "/oklahoma-events/tulsa/best-christmas-activities": ["tulsa", "broken-arrow", "owasso", "sapulpa", "bartlesville"],
+  "/oklahoma-events/best-christmas-activities": ["ardmore", "enid", "lawton", "muskogee", "ponca-city", "stillwater"]
+}, "oklahoma", "/oklahoma-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/oklahoma-events/best-christmas-activities": "Oklahoma",
+  "/oklahoma-events/tulsa/best-christmas-activities": "Tulsa and Green Country",
+  "/oklahoma-events/oklahoma-city/best-christmas-activities": "Oklahoma City" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:oklahoma|"));   // Oklahoma guides took in their town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Iowa in one pass; docs/iowa-regions.md): 16 town pages go to the Des Moines city guide,
    two region guides (Davenport and the Quad Cities; Cedar Rapids and Iowa City) and the state guide, and /christmas-events/iowa
    to the state guide, each redirect waiting until its guide is live (guardMerge). Des Moines's own town page moved to its guide

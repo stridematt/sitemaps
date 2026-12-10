@@ -1,0 +1,1166 @@
+{
+"/oklahoma-events/best-christmas-activities": [
+{
+"slug": "festival-of-lights-at-regional-park-ardmore-ok",
+"raw_name": "Festival of Lights at Regional Park",
+"town": "Ardmore",
+"tag": "Drive-through lights",
+"venue": "Ardmore Regional Park",
+"street": "2704 N Rockford Rd",
+"loc": "Ardmore",
+"zip": "73401",
+"d": [
+[
+"2026-11-14",
+"",
+"",
+"2026-12-30"
+]
+],
+"when": "Nightly, November 14 to December 30, 2026",
+"cost": "Free, donations appreciated",
+"free": true,
+"ages": "All ages",
+"body": [
+"Admission is free, though donations help keep the lights on. Families can roll down the windows, crank up Christmas music and take it slow."
+],
+"tip": "Have a few dollars ready for the donation box at the exit, and let the kids count the animated displays from the back seat.",
+"host": [
+"City of Ardmore",
+"https://www.travelok.com/listings/view.profile/id.19643"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Festival of Lights at Regional Park in Ardmore",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2704 N Rockford Rd, Ardmore, OK 73401",
+"from": "/christmas-events/ardmore-ok"
+},
+{
+"slug": "christmas-in-the-park-enid-ok",
+"raw_name": "Christmas in the Park",
+"town": "Enid",
+"tag": "Santa and Mrs. Claus",
+"venue": "Meadowlake Park",
+"street": "1200 W Rupe",
+"loc": "Enid",
+"zip": "73701",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Kids can make reindeer food, decorate cookies, build toys and craft ornaments, then try games like bowling, can toss, ring hook and bean bag toss.",
+"There are photo stops with Santa, Mrs. Claus, the Grinch and Rudolph, and the page says it is for kids from 1 to 92. Three donation drives run alongside: new unwrapped toys for Toys for Tots, a diaper drive and a senior toiletries drive. Admission is free, and the event runs for three hours in the early evening, so plan for dusk and cooler weather."
+],
+"tip": "Bring a donation item if you can, and dress warmly for the evening outdoors.",
+"host": [
+"City of Enid",
+"https://www.enid.org/Events-directory/Christmas-in-the-Park"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas in the Park in Enid",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1200 W Rupe, Enid, OK 73701",
+"from": "/christmas-events/enid-ok"
+},
+{
+"slug": "holidays-on-ice-enid-ok",
+"raw_name": "Holidays on Ice",
+"town": "Enid",
+"tag": "Holiday event",
+"venue": "Holidays on Ice rink",
+"street": "301 S 4th St",
+"loc": "Enid",
+"zip": "73701",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Saturday, November 21, 2026 to Sunday, January 3, 2027 (seasonal, check hours)",
+"cost": "Check website",
+"free": false,
+"ages": "All ages",
+"body": [
+"It runs from November 21 to January 3, which makes it a good winter break outing.",
+"Season passes and group and party packages are available. Hours and prices are listed on the rink&rsquo;s website rather than the Visit Enid page, so check there before you go."
+],
+"tip": "Check hours and prices online before you go.",
+"host": [
+"Visit Enid",
+"https://visitenid.org/holidays-in-enid/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holidays on Ice in Enid",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "301 S 4th St, Enid, OK 73701",
+"from": "/christmas-events/enid-ok"
+},
+{
+"slug": "leonardos-night-of-lights-enid-ok",
+"raw_name": "Leonardo's Night of Lights",
+"town": "Enid",
+"tag": "Santa visit",
+"venue": "Leonardo's Children's Museum",
+"street": "200 E Maple Ave",
+"loc": "Enid",
+"zip": "73701",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Fri December 4, Fri December 11 and Fri December 18, 2026, 5 to 7 pm",
+"cost": "Not stated",
+"free": false,
+"ages": "Kids",
+"body": [
+"Adventure Quest is open for kids from 5 to 7 pm.",
+"The listing mentions photos with Santa, a chance to meet the elves, a holiday craft, cookie decorating and hot cocoa. A price is not given on the Visit Enid page, so check the museum before you go. It is a cozy indoor option for younger children when the weather turns cold."
+],
+"tip": "Check the museum for ticket price before you go.",
+"host": [
+"Leonardo&rsquo;s Children&rsquo;s Museum",
+"https://visitenid.org/holidays-in-enid/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Leonardo&rsquo;s Night of Lights in Enid",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "200 E Maple Ave, Enid, OK 73701",
+"from": "/christmas-events/enid-ok"
+},
+{
+"slug": "the-one-country-christmas-enid-ok",
+"raw_name": "The One: Country Christmas",
+"town": "Enid",
+"tag": "Santa visit",
+"venue": "The One Campus",
+"street": "150 W Park Ave",
+"loc": "Enid",
+"zip": "73701",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"18:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 6 pm",
+"cost": "Not stated",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kids can see live reindeer, pet animals at the petting zoo and take photos in Santa&rsquo;s sleigh.",
+"There is also bull riding, line dancing, stick horse races, a cowboy hat contest, horseshoes, cowchip frisbee, a craft table and a chance to meet Woody from Toy Story. Cornbread and ham and beans are served. The page does not give a price, so check before you go."
+],
+"tip": "Wear boots and layers, since much of the fun is outdoors.",
+"host": [
+"The One Campus",
+"https://visitenid.org/holidays-in-enid/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The One: Country Christmas in Enid",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "150 W Park Ave, Enid, OK 73701",
+"from": "/christmas-events/enid-ok"
+},
+{
+"slug": "holiday-in-the-park-lawton-ok",
+"raw_name": "Holiday in the Park",
+"town": "Lawton",
+"tag": "Holiday parade",
+"venue": "Elmer Thomas Park",
+"street": "501 NW Ferris Ave",
+"loc": "Lawton",
+"zip": "73507",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Saturday, November 21, 2026 to Thursday, December 31, 2026 (Sun and Fri/Sat 4 to 10 pm, Mon to Thu 6 to 9 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The season opens with a holiday parade, themed Christmas Through the Decades this year. After that families can take the drive-through light displays or walk through the park to see a 150-foot tree of lights, lit tunnels and a large Christmas cowboy hat and boots.",
+"The listing also mentions live performances, horse and carriage rides, a Christmas Train and food and drinks. Hours are Sunday and Friday and Saturday from 4 to 10 pm and Monday through Thursday from 6 to 9 pm, and the park projects about 35,000 visitors. Admission is free, and the park is ADA compliant."
+],
+"tip": "Check the event website for current hours before you go. The drive-through option works well for babies and sleepy toddlers.",
+"host": [
+"Holiday in the Park Lawton",
+"https://web2.travelok.com/listings/view.profile/id.16468/46261"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday in the Park in Lawton",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "501 NW Ferris Ave, Lawton, OK 73507",
+"from": "/christmas-events/lawton-ok"
+},
+{
+"slug": "kiddieland-express-holiday-experience-duncan-ok",
+"raw_name": "Kiddieland Express Holiday Experience",
+"town": "Duncan",
+"tag": "Holiday lights",
+"venue": "Kiddieland Park",
+"street": "Beech Ave and Hwy 81",
+"loc": "Duncan",
+"zip": "73533",
+"d": [
+[
+"2026-12-04",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Fri December 4, Sat December 5, Fri December 11 and Sat December 12, 2026, 6 to 8 pm",
+"cost": "$5 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Guests ride the decorated train and carousel, enjoy hot cocoa and cookies, write letters to Santa and meet Mr. and Mrs. Claus."
+],
+"tip": "It runs only four nights, 6 to 8 pm. Admission is $5 per person and supports Kiwanis projects.",
+"host": [
+"Duncan Kiwanis Club",
+"https://www.visitduncan.org/events/kiddieland-express-holiday-experience-6/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Kiddieland Express Holiday Experience in Duncan",
+"ty": "lights train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Beech Ave and Hwy 81, Duncan, OK 73533",
+"from": "/christmas-events/lawton-ok"
+},
+{
+"slug": "lawton-ballet-theatre-the-nutcracker-ok",
+"raw_name": "Lawton Ballet Theatre: The Nutcracker",
+"town": "Lawton",
+"tag": "Holiday show",
+"venue": "McMahon Memorial Auditorium",
+"street": "801 NW Ferris Ave",
+"loc": "Lawton",
+"zip": "73507",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Fri December 18, Sat December 19 and Sun December 20, 2026",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The calendar gives the venue as MMA."
+],
+"tip": "Show times and ticket prices are not on the company calendar, so check before booking.",
+"host": [
+"Lawton Ballet Theatre",
+"https://lawtonballettheatre.com/calendar/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Lawton Ballet Theatre: The Nutcracker",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "801 NW Ferris Ave, Lawton, OK 73507",
+"from": "/christmas-events/lawton-ok"
+},
+{
+"slug": "garden-of-lights-at-honor-heights-park-muskogee-ok",
+"raw_name": "Garden of Lights at Honor Heights Park",
+"town": "Muskogee",
+"tag": "Drive-through lights",
+"venue": "Honor Heights Park",
+"street": "1400 Honor Heights Dr",
+"loc": "Muskogee",
+"zip": "74401",
+"d": [
+[
+"2026-11-26",
+"17:30",
+"",
+"2027-01-01"
+]
+],
+"when": "Nightly, November 26, 2026 to January 1, 2027, from 5:30 pm (until 10 pm Sunday to Thursday, 11 pm Friday and Saturday)",
+"cost": "TravelOK lists $5 per car Tuesday to Saturday, free on Monday nights, $20 season pass",
+"free": false,
+"ages": "All ages",
+"body": [
+"The park&rsquo;s famous rose and azalea bushes are lit in color to mimic their spring bloom. Groups can also book a hayride through the lights in advance."
+],
+"tip": "Monday nights are free, and weeknights move faster than weekends. Concessions are open 5:30 to 9 pm.",
+"host": [
+"Muskogee Parks and Recreation",
+"https://www.travelok.com/listings/view.profile/id.19669"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Garden of Lights at Honor Heights Park in Muskogee",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1400 Honor Heights Dr, Muskogee, OK 74401",
+"from": "/christmas-events/muskogee-ok"
+},
+{
+"slug": "festival-of-angels-ponca-city-ok",
+"raw_name": "Festival of Angels",
+"town": "Ponca City",
+"tag": "Drive-through lights",
+"venue": "Festival of Angels, Various locations around Ponca City",
+"street": "Ponca City",
+"loc": "Ponca City",
+"zip": "74604",
+"d": [
+[
+"2026-11-26",
+"18:00",
+"",
+"2026-12-30"
+]
+],
+"when": "Nightly, November 26 to December 30, 2026, 6 to 10 pm (opening party November 25)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Start at the 30-foot lighted host angel near the Pioneer Woman Statue to grab a map, then follow the route to the fantasy gardens at Cann Memorial Gardens and a mile of angels along the shore at Lake Ponca Park."
+],
+"tip": "Pick up the paper map at the host angel first. Kids can play spot-the-display with the gingerbread factory and Noah&rsquo;s ark along the way.",
+"host": [
+"Festival of Angels",
+"https://www.travelok.com/listings/view.profile/id.16365/event.55393"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Festival of Angels in Ponca City",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Ponca City, OK 74604",
+"from": "/christmas-events/ponca-city-ok"
+},
+{
+"slug": "festive-skies-our-holiday-heroes-and-drone-shows-stillwater-ok",
+"raw_name": "Festive Skies: Our Holiday Heroes and Drone Shows",
+"town": "Stillwater",
+"tag": "Drone show and Santa",
+"venue": "Downtown Stillwater, Downtown Stillwater",
+"street": "Stillwater",
+"loc": "Stillwater",
+"zip": "74074",
+"d": [
+[
+"2026-12-12",
+"18:30",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, festivities from 6:30 pm, drone show at 7 pm",
+"cost": "Free to attend",
+"free": true,
+"ages": "All ages",
+"body": [
+"Kids can climb around fire trucks, police cars, ambulances and emergency vehicles, visit Santa, see inflatable snow globes and a 12-foot snowman, and try ice skating."
+],
+"tip": "Arrive at 6:30 to tour the fire trucks and see Santa before everyone turns their eyes up for the 7 pm drone show.",
+"host": [
+"Downtown Stillwater",
+"https://www.visitstillwater.org/event/festive-skies%3A-our-holiday-heroes-and-drone-shows/35594/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Festive Skies: Our Holiday Heroes and Drone Shows in Stillwater",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Stillwater, OK 74074",
+"from": "/christmas-events/stillwater-ok"
+}
+],
+"/oklahoma-events/tulsa/best-christmas-activities": [
+{
+"slug": "christmas-in-the-ville-bartlesville-ok",
+"raw_name": "Christmas in the Ville",
+"town": "Bartlesville",
+"tag": "Ice rink and carriage rides",
+"venue": "Unity Square",
+"street": "downtown Bartlesville",
+"loc": "Bartlesville",
+"zip": "74003",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "December 4, 2026 to January 3, 2027, see the official schedule for daily hours",
+"cost": "Varies by activity, see the official schedule",
+"free": false,
+"ages": "All ages",
+"body": [
+"The season starts with an Opening Night Celebration featuring the tree and park lighting, food trucks and vendors."
+],
+"tip": "Check the schedule for Santa&rsquo;s dates before you go, then plan a skate session around his visit.",
+"host": [
+"Visit Bartlesville",
+"https://www.travelok.com/listings/view.profile/id.27452"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas in the Ville in Bartlesville",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "downtown Bartlesville, Bartlesville, OK 74003",
+"from": "/christmas-events/bartlesville-ok"
+},
+{
+"slug": "fantasy-land-of-lights-bartlesville-ok",
+"raw_name": "Fantasy Land of Lights",
+"town": "Bartlesville",
+"tag": "Drive-through light show",
+"venue": "Johnstone Park",
+"street": "100 N Cherokee Ave",
+"loc": "Bartlesville",
+"zip": "74003",
+"d": [
+[
+"2026-11-20",
+"18:00",
+"",
+"2026-12-30"
+]
+],
+"when": "Nightly, November 20 to December 30, 2026, 6 to 10 pm",
+"cost": "Check the organizer for 2026 pricing",
+"free": false,
+"ages": "All ages",
+"body": [
+"It runs every night from late November through the end of December, and candy canes are part of the tradition for kids in the back seat."
+],
+"tip": "Tune the radio before you reach the lighted tunnel so the music and lights line up for the kids.",
+"host": [
+"Fantasy Land of Lights",
+"https://www.travelok.com/listings/view.profile/id.9571"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Fantasy Land of Lights in Bartlesville",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 N Cherokee Ave, Bartlesville, OK 74003",
+"from": "/christmas-events/bartlesville-ok"
+},
+{
+"slug": "woolaroc-wonderland-of-lights-bartlesville-ok",
+"raw_name": "Woolaroc Wonderland of Lights",
+"town": "Bartlesville",
+"tag": "Lights, wagon rides and Santa",
+"venue": "Woolaroc Museum and Wildlife Preserve",
+"street": "1925 Woolaroc Ranch Rd",
+"loc": "Bartlesville",
+"zip": "74003",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-20"
+]
+],
+"when": "November 27 to December 20, 2026",
+"cost": "Check Woolaroc for 2026 tickets and nights",
+"free": false,
+"ages": "All ages",
+"body": [
+"There is live entertainment and holiday refreshments, and Santa Claus visits with kids inside the museum."
+],
+"tip": "Dress warmly if you plan to ride the wagon, and save time for Santa inside the museum.",
+"host": [
+"Woolaroc Museum and Wildlife Preserve",
+"https://www.travelok.com/listings/view.profile/id.18293"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Woolaroc Wonderland of Lights in Bartlesville",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1925 Woolaroc Ranch Rd, Bartlesville, OK 74003",
+"from": "/christmas-events/bartlesville-ok"
+},
+{
+"slug": "ba-ice-rink-in-the-rose-district-broken-arrow-ok",
+"raw_name": "BA Ice Rink in the Rose District",
+"town": "Broken Arrow",
+"tag": "Outdoor ice skating",
+"venue": "Rose District Plaza pavilion",
+"street": "418 S Main St",
+"loc": "Broken Arrow",
+"zip": "74012",
+"d": [
+[
+"2026-11-09",
+"",
+"",
+"2027-01-04"
+]
+],
+"when": "Daily, November 9, 2026 to January 4, 2027. Weekdays from 4 pm, weekends from noon",
+"cost": "See the rink website for skate and rental prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families skate under twinkle lights, bring their own skates or rent on site, and the rink stays open through New Year&rsquo;s week."
+],
+"tip": "Check the rink&rsquo;s holiday hours before Christmas week, since they change around the holidays, and grab dinner on Main Street after.",
+"host": [
+"BA Ice Rink",
+"https://www.travelok.com/listings/view.profile/id.28626/event.55065"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "BA Ice Rink in the Rose District in Broken Arrow",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "418 S Main St, Broken Arrow, OK 74012",
+"from": "/christmas-events/broken-arrow-ok"
+},
+{
+"slug": "the-best-christmas-pageant-ever-broken-arrow-ok",
+"raw_name": "The Best Christmas Pageant Ever by Barbara Robinson",
+"town": "Broken Arrow",
+"tag": "Holiday play",
+"venue": "Broken Arrow Community Playhouse",
+"street": "1800 S Main St",
+"loc": "Broken Arrow",
+"zip": "74012",
+"d": [
+[
+"2026-12-11",
+"19:30",
+"",
+""
+],
+[
+"2026-12-12",
+"19:30",
+"",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"",
+""
+],
+[
+"2026-12-18",
+"19:30",
+"",
+""
+],
+[
+"2026-12-19",
+"19:30",
+"",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"",
+""
+]
+],
+"when": "December 11 to 20, 2026",
+"cost": "$22 adults",
+"free": false,
+"ages": "Family Matters season",
+"body": [
+"Barbara Robinson&rsquo;s comedy follows Grace Bradley, who has to take over her church&rsquo;s Christmas pageant when the usual director breaks her leg. Then the six Herdman kids, the worst-behaved kids in town, show up and take the lead roles. Brianna Leigh Lincoln directs. It is part of the playhouse&rsquo;s 47th season, which it calls Family Matters.",
+"Tickets are $22 for adults and $20 for children and students, seniors 60 and up, and military. Seats are reserved, and you can pick yours when you buy on the playhouse&rsquo;s OvationTix page. Groups of 10 or more get $2 off each ticket, says the playhouse."
+],
+"tip": "For younger kids, the Sunday 2 pm matinees on December 13 and 20 end at 3:30 pm. Buy from the playhouse&rsquo;s own OvationTix link, since the playhouse says other ticket sites charge much more.",
+"host": [
+"Presented by Broken Arrow Community Playhouse",
+"https://ci.ovationtix.com/36169/production/1277554"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Best Christmas Pageant Ever by Barbara Robinson in Broken Arrow",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1800 S Main St, Broken Arrow, OK 74012",
+"from": "/christmas-events/broken-arrow-ok"
+},
+{
+"slug": "owasso-christmas-parade-ok",
+"raw_name": "Owasso Christmas Parade",
+"town": "Owasso",
+"tag": "Christmas parade",
+"venue": "Owasso (listing address: Smith Farm Marketplace)",
+"street": "9017 N 121st E Ave",
+"loc": "Owasso",
+"zip": "74055",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families line the route for festive floats and seasonal candy tossed to the crowd, and about 2,000 people usually turn out."
+],
+"tip": "A 9 am parade means no fighting bedtime. Bring a bag for candy and a thermos of cocoa for the curb.",
+"host": [
+"City of Owasso Recreation and Culture",
+"https://www.travelok.com/listings/view.profile/id.29057"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Owasso Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "9017 N 121st E Ave, Owasso, OK 74055",
+"from": "/christmas-events/owasso-ok"
+},
+{
+"slug": "route-66-christmas-chute-sapulpa-ok",
+"raw_name": "Route 66 Christmas Chute",
+"town": "Sapulpa",
+"tag": "Walk-under lights",
+"venue": "Downtown Sapulpa",
+"street": "101 E Dewey Ave",
+"loc": "Sapulpa",
+"zip": "74066",
+"d": [
+[
+"2026-11-19",
+"",
+"",
+"2026-12-27"
+]
+],
+"when": "November 19 to December 27, 2026",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Each chute has its own theme, with music and holiday shopping along the way, so kids get a new look every block on a walk along the old Mother Road."
+],
+"tip": "Go after dark and let the kids vote on their favorite chute theme before you leave.",
+"host": [
+"Sapulpa Chamber of Commerce",
+"https://www.travelok.com/listings/view.profile/id.31796/event.55061"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Route 66 Christmas Chute in Sapulpa",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "101 E Dewey Ave, Sapulpa, OK 74066",
+"from": "/christmas-events/sapulpa-ok"
+},
+{
+"slug": "botanic-garden-of-lights-tulsa-ok",
+"raw_name": "Botanic Garden of Lights",
+"town": "Tulsa",
+"tag": "Holiday lights",
+"venue": "Tulsa Botanic Garden",
+"street": "3900 Tulsa Botanic Dr",
+"loc": "Tulsa",
+"zip": "74127",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-02",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-09",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-16",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, November 29, 2026, 5 pm to 9 pm; Wednesday, December 2, 2026 to Sunday, December 6, 2026, 5 pm to 9 pm; Wednesday, December 9, 2026 to Sunday, December 13, 2026, 5 pm to 9 pm; Wednesday, December 16, 2026 to Wednesday, December 23, 2026, 5 pm to 9 pm; Saturday, December 26, 2026 to Wednesday, December 30, 2026, 5 pm to 9 pm",
+"cost": "$20 per adult, $9 per child, 2 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"Botanic Garden of Lights turns the garden&rsquo;s paved paths, terraces and water features into a walk through more than 500,000 lights. The 2026 season runs 5 to 9 pm on select nights: November 27 to 29, December 2 to 6, December 9 to 13, December 16 to 23 and December 26 to 30. The garden is closed December 24, 25 and 31. Santa is on hand from 5 to 8:30 pm through December 23, and Character Nights take over from December 26 to 30.",
+"There are extras through the season. Cocoa and Concerts fills Sunday evenings from 6 to 8:30 pm, carolers sing on Thursdays, the Tulsa Opera performs on Thursday, December 17, and a quieter Silent Night Sensory evening is set for Wednesday, December 2. General admission is $20 for adults and $9 for children, with kids 2 and under free, and members pay $16 and $8. Families on SNAP or WIC and Oklahoma foster families can get in free while supplies last."
+],
+"tip": "Some nights sell out, so buy tickets for a set date ahead. Paths are paved for strollers, food is sold on site with no outside food allowed, and the event is cashless and rain or shine.",
+"host": [
+"Tulsa Botanic Garden",
+"https://tulsabotanic.org/connect/botanic-garden-of-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Botanic Garden of Lights in Tulsa",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3900 Tulsa Botanic Dr, Tulsa, OK 74127",
+"from": "/christmas-events/tulsa-ok"
+},
+{
+"slug": "christmas-ornament-with-a-special-touch-tulsa-ok",
+"raw_name": "Christmas Ornament With a Special Touch",
+"town": "Tulsa",
+"tag": "Holiday crafts",
+"venue": "Kendall-Whittier Library",
+"street": "21 S Lewis Ave",
+"loc": "Tulsa",
+"zip": "74104",
+"d": [
+[
+"2026-12-21",
+"15:00",
+"15:45",
+""
+]
+],
+"when": "Monday, December 21, 2026, 3 to 3:45 pm",
+"cost": "Free",
+"free": true,
+"ages": "Ages 5 to 12",
+"body": [
+"Kendall-Whittier Library&rsquo;s Fab Lab program presents a new idea for a Christmas ornament in this short winter break program. The library lists it as a demonstration for ages 5 to 12, and it runs on Monday, December 21, from 3 to 3:45 pm.",
+"The program is free with no registration listed. At 45 minutes, it fits easily into a busy holiday week, and it gives school-age kids something to watch and learn from while they are out of class. The program takes place in the meeting room at the Kendall-Whittier Library, 21 S Lewis Ave, in Tulsa. Check the event page before heading out, since library programs can change or fill up during the busy holiday season."
+],
+"tip": "It is a short 45 minute program, so plan to arrive on time. Best for kids ages 5 to 12.",
+"host": [
+"Tulsa City-County Library",
+"https://events.tulsalibrary.org/event/17675714"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Ornament With a Special Touch in Tulsa",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "21 S Lewis Ave, Tulsa, OK 74104",
+"from": "/christmas-events/tulsa-ok"
+},
+{
+"slug": "cookies-and-crafts-tulsa-ok",
+"raw_name": "Cookies and Crafts",
+"town": "Tulsa",
+"tag": "Holiday crafts",
+"venue": "Rudisill Regional Library",
+"street": "1017 N Greenwood Ave",
+"loc": "Tulsa",
+"zip": "74106",
+"d": [
+[
+"2026-12-15",
+"15:00",
+"16:30",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 3 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Elementary schoolers",
+"body": [
+"It takes place on Tuesday, December 15, from 3 to 4:30 pm, which works well right after school.",
+"The program is free and drop-in, with no registration listed. The library aims it at elementary schoolers, so it is best for kids roughly kindergarten through fifth grade. Younger siblings may tag along with a parent, but the crafts are planned for school-age hands. It is a simple, low-cost way to add a little holiday fun to a weekday afternoon. The program takes place at the Rudisill Regional Library, 1017 N Greenwood Ave, in Tulsa. Check the event page before heading out, since library programs can change or fill up during the busy holiday season."
+],
+"tip": "This is drop-in, so arrive any time during the 90 minutes. Treats are served, so ask staff about ingredients if your child has allergies.",
+"host": [
+"Tulsa City-County Library",
+"https://events.tulsalibrary.org/event/17674236"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Cookies and Crafts in Tulsa",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1017 N Greenwood Ave, Tulsa, OK 74106",
+"from": "/christmas-events/tulsa-ok"
+},
+{
+"slug": "festive-slime-for-kids-tulsa-ok",
+"raw_name": "Festive Slime for Kids",
+"town": "Tulsa",
+"tag": "Holiday crafts",
+"venue": "Schusterman-Benson Library",
+"street": "3333 E 32nd Pl",
+"loc": "Tulsa",
+"zip": "74135",
+"d": [
+[
+"2026-12-22",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 2 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "Preschoolers and elementary schoolers",
+"body": [
+"Children mix their own colorful, festive slime and add sparkly bits to make it their own. It takes place on Tuesday, December 22, from 2 to 3 pm.",
+"The library lists the program for preschoolers and elementary schoolers and tags it as a hands-on science and craft activity. It is free, and no registration is listed. Slime can get messy, so this is a good one for kids who enjoy getting their hands into a project, and it gives families an easy indoor plan during the busy days before Christmas. The program takes place at the Schusterman-Benson Library, 3333 E 32nd Pl, in Tulsa. Check the event page before heading out, since library programs can change or fill up during the busy holiday season."
+],
+"tip": "Dress kids in clothes that can handle a little mess. A separate session for teens and tweens follows at 3:30 pm.",
+"host": [
+"Tulsa City-County Library",
+"https://events.tulsalibrary.org/event/17675850"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Festive Slime for Kids in Tulsa",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3333 E 32nd Pl, Tulsa, OK 74135",
+"from": "/christmas-events/tulsa-ok"
+},
+{
+"slug": "messy-art-club-tulsa-ok",
+"raw_name": "Messy Art Club",
+"town": "Tulsa",
+"tag": "Holiday crafts",
+"venue": "Zarrow Regional Library",
+"street": "2224 W 51st St",
+"loc": "Tulsa",
+"zip": "74107",
+"d": [
+[
+"2026-12-15",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 6 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The session is on Tuesday, December 15, from 6 to 7 pm, and it is sponsored by the Friends of the Helmerich Library.",
+"The library lists the club for all ages, and it is a free drop-in program. An evening time slot makes it a good option for working parents who want a weeknight activity with the kids. Ornaments go home with you, so it is also an easy way to add a handmade piece to the tree this year. The program takes place at the Zarrow Regional Library, 2224 W 51st St, in Tulsa. Check the event page before heading out, since library programs can change or fill up during the busy holiday season."
+],
+"tip": "As the name says, it can get messy, so dress for crafting. Drop in any time during the hour.",
+"host": [
+"Tulsa City-County Library",
+"https://events.tulsalibrary.org/event/17649788"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Messy Art Club in Tulsa",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2224 W 51st St, Tulsa, OK 74107",
+"from": "/christmas-events/tulsa-ok"
+},
+{
+"slug": "movies-in-the-cove-barbie-in-a-christmas-carol-tulsa-ok",
+"raw_name": "Movies in the Cove: Barbie in a Christmas Carol",
+"town": "Tulsa",
+"tag": "Holiday show",
+"venue": "Hardesty Regional Library",
+"street": "Connor's Cove Children's Theater, 8316 E 93rd St",
+"loc": "Tulsa",
+"zip": "74133",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 to 11:30 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Families of all ages",
+"body": [
+"Families of all ages can drop in for the Saturday morning showing.",
+"It screens on Saturday, December 19, 2026, from 10:00 to 11:30 at Hardesty Regional Library, 8316 E. 93rd St. The library lists it as a drop-in program, and food and drinks have to stay outside Connor&rsquo;s Cove. No price appears on the page."
+],
+"tip": "Rated G and set for 10:00 on the last Saturday before Christmas, this is an easy outing for preschoolers. Snacks have to wait until afterward, since nothing to eat or drink is allowed in the theater.",
+"host": [
+"Tulsa City-County Library",
+"https://events.tulsalibrary.org/event/17675488"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Movies in the Cove: Barbie in a Christmas Carol in Tulsa",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Connor's Cove Children's Theater, 8316 E 93rd St, Tulsa, OK 74133",
+"from": "/christmas-events/tulsa-ok"
+},
+{
+"slug": "movies-in-the-cove-holiday-films-tulsa-ok",
+"raw_name": "Movies in the Cove: Holiday Films",
+"town": "Tulsa",
+"tag": "Holiday show",
+"venue": "Hardesty Regional Library",
+"street": "8316 E 93rd St",
+"loc": "Tulsa",
+"zip": "74133",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"11:30",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"11:30",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"11:30",
+""
+]
+],
+"when": "Sat December 5, Sat December 12 and Sat December 19, 2026, 10 to 11:30 am",
+"cost": "Free",
+"free": true,
+"ages": "Families of all ages",
+"body": [
+"On Saturday, December 5, 2026, Movies in the Cove at Hardesty Regional Library shows The Muppet Christmas Carol, rated G, from 10:00 to 11:30 a.m. The screening is in Connor&rsquo;s Cove Children&rsquo;s Theater at 8316 E 93rd St in Tulsa.",
+"The film starts at 10:00 a.m. Central Time, and the library describes it as family friendly for all ages. One house rule applies: no food or drink is allowed in Connor&rsquo;s Cove. The Tulsa City-County Library event page does not list a price or a registration requirement, so check with the branch before you go."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Tulsa City-County Library",
+"https://events.tulsalibrary.org/event/17651209"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Movies in the Cove: Holiday Films in Tulsa",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "8316 E 93rd St, Tulsa, OK 74133",
+"from": "/christmas-events/tulsa-ok"
+},
+{
+"slug": "movies-in-the-cove-the-santa-clause-tulsa-ok",
+"raw_name": "Movies in the Cove: The Santa Clause",
+"town": "Tulsa",
+"tag": "Holiday show",
+"venue": "Hardesty Regional Library",
+"street": "Connor's Cove Children's Theater, 8316 E 93rd St",
+"loc": "Tulsa",
+"zip": "74133",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 to 11:30 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Families of all ages",
+"body": [
+"It is a drop-in family movie morning open to all ages.",
+"The movie is on Saturday, December 12, 2026, from 10:00 to 11:30 at Hardesty Regional Library, 8316 E. 93rd St. The library tags it as a drop-in program, and no food or drink is allowed inside Connor&rsquo;s Cove. The page does not list a price."
+],
+"tip": "Food and drinks are not allowed in Connor&rsquo;s Cove, so give kids a snack before the 10:00 start. This film is rated PG; the library&rsquo;s December 19 pick in the same theater is rated G if you want a gentler choice for little ones.",
+"host": [
+"Tulsa City-County Library",
+"https://events.tulsalibrary.org/event/16899422"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Movies in the Cove: The Santa Clause in Tulsa",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Connor's Cove Children's Theater, 8316 E 93rd St, Tulsa, OK 74133",
+"from": "/christmas-events/tulsa-ok"
+},
+{
+"slug": "polar-express-holiday-party-collinsville-ok",
+"raw_name": "Polar Express Holiday Party",
+"town": "Collinsville",
+"tag": "Holiday show",
+"venue": "Collinsville Library",
+"street": "1223 W Main St",
+"loc": "Collinsville",
+"zip": "74021",
+"d": [
+[
+"2026-12-22",
+"12:30",
+"14:30",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 12:30 to 2:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Everyone",
+"body": [
+"Families cozy up to watch the children&rsquo;s movie together, then visit a hot cocoa bar and make a festive craft. It runs on Tuesday, December 22, from 12:30 to 2:30 pm.",
+"The program is free and listed for everyone, and it is a drop-in event. The library invites families to register to receive event updates, though it is not required to attend. With school out, it makes an easy midday outing for kids who love the story, and it is a calm indoor option if the weather turns cold. The program takes place at the Collinsville Library, 1223 W Main St, in Collinsville. Check the event page before heading out, since library programs can change or fill up during the busy holiday season."
+],
+"tip": "Registering is optional and gets you event updates. Allow time for the two-hour program, since the movie runs most of it.",
+"host": [
+"Tulsa City-County Library",
+"https://events.tulsalibrary.org/event/17675821"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Polar Express Holiday Party in Collinsville",
+"ty": "show train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1223 W Main St, Collinsville, OK 74021",
+"from": "/christmas-events/tulsa-ok"
+},
+{
+"slug": "the-polar-express-a-holiday-storytime-and-pajama-party-owasso-ok",
+"raw_name": "The Polar Express: A Holiday Storytime and Pajama Party",
+"town": "Owasso",
+"tag": "Holiday story time",
+"venue": "Owasso Community Center",
+"street": "Rams Room, 301 S Cedar St",
+"loc": "Owasso",
+"zip": "74055",
+"d": [
+[
+"2026-12-21",
+"19:00",
+"20:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 7 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "Everyone",
+"body": [
+"The evening centers on a reading of Chris Van Allsburg&rsquo;s classic picture book The Polar Express, with carol singing and hot chocolate to go with it.",
+"Pajamas are welcome and encouraged, so kids can come ready for bed. The library hints at a few surprises and a little extra holiday wonder before the night is over. The program is listed for everyone, it is free, and no registration is shown. Because it runs from 7 to 8 pm a few days before Christmas, it works well as a bedtime outing for younger children."
+],
+"tip": "Note the venue is the Owasso Community Center, not the library branch. Put kids in their coziest pajamas.",
+"host": [
+"Tulsa City-County Library",
+"https://tccl.libnet.info/event/17675814"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "The Polar Express: A Holiday Storytime and Pajama Party in Owasso",
+"ty": "crafts train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Rams Room, 301 S Cedar St, Owasso, OK 74055",
+"from": "/christmas-events/tulsa-ok"
+}
+]
+}

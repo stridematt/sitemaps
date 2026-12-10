@@ -213,6 +213,8 @@ import indianaIn from "./indiana-in.js";
 
 import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
+import tulsaOk from "./tulsa-ok.js";
+import oklahomaOk from "./oklahoma-ok.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -397,6 +399,8 @@ WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);
 WK_CITIES.push(illinoisIl);
 // Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
+// Dec 10 2026: Oklahoma, the Tulsa region guide and the state guide (docs/oklahoma-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(tulsaOk, oklahomaOk);
 // Dec 10 2026: Iowa, the Quad Cities and Cedar Rapids and Iowa City region guides and the state guide (docs/iowa-regions.md), pushed after every other city for the same reason.
 import quadCitiesIa from "./quad-cities-ia.js";
 import cedarRapidsIowaCityIa from "./cedar-rapids-iowa-city-ia.js";
