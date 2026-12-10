@@ -483,3 +483,12 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | Library programs that print no price still said "It is free" in their imported text. | A no_free card drops its "is free" sentence (`_FREE_SENT` in `il/ev_il_all.py`). |
 | Rebuilding a pass 1 guide for a few added cards brought back cards that were already over, and their pass 1 carried checks. | Filter a rebuilt guide's cards by the publish day, and gate with the union of both passes' carried lists (`recheck_gate.json`). |
 
+## 25. Learnings (Louisiana, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Many event pages' about text continued the page's own opening line ("Seven stickers fills the activity card", "It runs on Saturdays"), so cards began mid-thought. | Read each event page's `rvx-sub` (save it, `la/subs.json`) and put it back in front of the body when the body does not start with it (`ev_la_all.py`). |
+| A host page answered 403 to the plain fetch, and the tourism listing read through Firecrawl showed the lead event had moved a week (Twinkle on the Tchefuncte, December 12 to 19). | Read the 403 hosts of every lead and weekend-lead event another way (browser or one Firecrawl scrape each) before writing day plans; fix the card, D1 dates and the prose. |
+| `host_fetch.py` keeps only the first three "free" hits on a page, all of them site navigation ("Free Visitor's Guide") on a long calendar page; the event's own "Free to attend" came later. | Before marking a calendar-page card no_free, search the page for the event's own line. |
+| A region lost its last free card to the recheck, and `build_region.py` stops with no free card. | Keep at least one host-verified free card per region guide, or change the builder for a guide with none. |
+| "Entry is free" on a parade page meant free for floats, not spectators. | Read what "free" refers to; a parade with no spectator price is "No price listed". |

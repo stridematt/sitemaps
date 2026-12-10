@@ -1,0 +1,60 @@
+{
+ "/kansas-events/wichita/best-christmas-activities": [
+  {
+   "slug": "pancakes-with-santa-at-fulton-valley-farms-towanda-ks",
+   "raw_name": "Pancakes with Santa at Fulton Valley Farms",
+   "town": "Towanda",
+   "tag": "Santa visit",
+   "venue": "Fulton Valley Farms",
+   "street": "5079 SW Fulton Road",
+   "loc": "Towanda",
+   "zip": "67144",
+   "d": [
+    [
+     "2026-12-05",
+     "08:30",
+     "11:45",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "08:30",
+     "11:45",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "08:30",
+     "11:45",
+     ""
+    ],
+    [
+     "2026-12-24",
+     "08:30",
+     "11:45",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 5, 2026, 8:30 am to 11:45 am; Saturday, December 12, 2026, 8:30 am to 11:45 am; Saturday, December 19, 2026, 8:30 am to 11:45 am; Thursday, December 24, 2026, 8:30 am to 11:45 am",
+   "cost": "See the host page for prices",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Pancakes with Santa at Fulton Valley Farms starts with an 8:30 a.m. breakfast seating on Saturday, December 5, 2026. The host&rsquo;s A Country Christmas page lists two sessions: check-in at 8:15 with breakfast 8:30 to 9:45, and check-in at 10:15 with breakfast 10:30 to 11:45. Tickets are $18.50 for ages 4 and up, and children 3 and under are free.",
+    "Breakfast is all-you-can-eat pancakes and sausage with coffee, tea, milk and juice. Santa visits each table, and families walk the decorated property to meet the reindeer and petting zoo animals, then run the Children&rsquo;s Maze. Parking is free steps from the entrance. The farm encourages Christmas pajamas, and tickets are sold by session through its ticketing page."
+   ],
+   "tip": "Check the host&rsquo;s page for the latest times before you go.",
+   "host": [
+    "Fulton Valley Farms",
+    "https://www.fultonvalleyfarms.com/"
+   ],
+   "checked": "2026-11-28",
+   "ld_free": false,
+   "n": "Pancakes with Santa at Fulton Valley Farms in Towanda",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "5079 SW Fulton Road, Towanda, KS 67144",
+   "from": "/christmas-events/towanda-ks"
+  }
+ ]
+}

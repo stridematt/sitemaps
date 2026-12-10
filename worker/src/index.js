@@ -11003,6 +11003,8 @@ var RTT_NOINDEX = new Set([
   "/christmas-events/nights-of-a-thousand-candles-at-brookgreen-gardens-murrells-inlet-sc", "/christmas-events/magic-of-lights-at-hollywild-animal-preserve-wellford-sc",
   // Dec 10 2026, Oklahoma (docs/oklahoma-regions.md): the two new event pages stay out of Google, as every event page
   "/christmas-events/rhema-christmas-lights-broken-arrow-ok", "/christmas-events/chickasha-festival-of-light-ok",
+  // Dec 10 2026, Louisiana (docs/louisiana-regions.md): the two new event pages stay out of Google, as every event page
+  "/christmas-events/noel-acadien-au-village-lafayette-la", "/christmas-events/holiday-light-safari-at-the-alexandria-zoo-la",
   // Dec 2 2026: new Los Angeles event pages, noindexed until Matt reviews them
   "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
   "/christmas-events/las-posadas-at-olvera-street-los-angeles-ca",
@@ -11772,6 +11774,36 @@ Object.assign(VA_GUIDE_NAMES, { "/oklahoma-events/best-christmas-activities": "O
   "/oklahoma-events/tulsa/best-christmas-activities": "Tulsa and Green Country",
   "/oklahoma-events/oklahoma-city/best-christmas-activities": "Oklahoma City" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:oklahoma|"));   // Oklahoma guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (state autopilot, Kansas in one pass; docs/kansas-regions.md): 19 town pages go to the new Overland Park and
+   Johnson County guide, the Wichita and Topeka city guides (which already carry their nearby towns' lead events) and the Kansas
+   state guide, and /christmas-events/kansas to the state guide, each redirect waiting until its guide is live (guardMerge).
+   Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ks", {
+  "/kansas-events/johnson-county/best-christmas-activities": ["overland-park", "olathe", "lenexa", "shawnee", "leawood", "prairie-village", "kansas-city", "bonner-springs", "leavenworth"],
+  "/kansas-events/wichita/best-christmas-activities": ["derby", "towanda", "newton", "hutchinson", "hesston"],
+  "/kansas-events/topeka/best-christmas-activities": ["lawrence"],
+  "/kansas-events/best-christmas-activities": ["mcpherson", "manhattan", "emporia", "hays"]
+}, "kansas", "/kansas-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/kansas-events/best-christmas-activities": "Kansas",
+  "/kansas-events/johnson-county/best-christmas-activities": "Overland Park and Johnson County",
+  "/kansas-events/wichita/best-christmas-activities": "Wichita", "/kansas-events/topeka/best-christmas-activities": "Topeka" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:kansas|"));   // Kansas guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Louisiana in one pass; docs/louisiana-regions.md): 22 town pages go to the New Orleans and
+   Shreveport city guides (their closest suburbs), two region guides (the Northshore, Acadiana) and the state guide, and
+   /christmas-events/louisiana to the state guide, each redirect waiting until its guide is live (guardMerge). Kept apart from
+   the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("la", {
+  "/louisiana-events/new-orleans/best-christmas-activities": ["metairie", "kenner", "gretna", "chalmette", "laplace"],
+  "/louisiana-events/shreveport/best-christmas-activities": ["bossier-city", "haughton", "minden"],
+  "/louisiana-events/northshore/best-christmas-activities": ["slidell", "mandeville", "covington", "madisonville", "hammond"],
+  "/louisiana-events/acadiana/best-christmas-activities": ["lafayette", "new-iberia", "morgan-city", "houma", "lake-charles"],
+  "/louisiana-events/best-christmas-activities": ["natchitoches", "monroe", "ruston", "alexandria"]
+}, "louisiana", "/louisiana-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/louisiana-events/best-christmas-activities": "Louisiana", "/louisiana-events/new-orleans/best-christmas-activities": "New Orleans",
+  "/louisiana-events/baton-rouge/best-christmas-activities": "Baton Rouge", "/louisiana-events/shreveport/best-christmas-activities": "Shreveport",
+  "/louisiana-events/northshore/best-christmas-activities": "Slidell, Mandeville and the Northshore",
+  "/louisiana-events/acadiana/best-christmas-activities": "Lafayette and Acadiana" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:louisiana|"));   // Louisiana guides took in their town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Utah in one pass; docs/utah-regions.md): every Utah town page goes to the Utah state
    guide, each redirect waiting until the guide is live (guardMerge). /christmas-events/utah (no D1 row) goes there too.
    Salt Lake City's own town page moved to its guide earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
