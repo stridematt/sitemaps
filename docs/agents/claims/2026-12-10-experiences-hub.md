@@ -5,4 +5,4 @@
 - Scope: new page /experiences (+ /experiences.md), built from OFFERS_DB
 - Files I will change: worker/src/experiences.js (new), worker/src/index.js (one import, one route), worker/test/experiences.test.mjs (new), .github/workflows/worker.yml (adds the test)
 - Files I will regenerate: none
-- Status: working
+- Status: PR #1028
