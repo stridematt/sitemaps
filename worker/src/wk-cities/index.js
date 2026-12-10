@@ -153,6 +153,7 @@ import marylandMd from "./maryland-md.js";
 import nycBoroughsNy from "./nyc-boroughs-ny.js";
 import longIslandNy from "./long-island-ny.js";
 import westchesterHudsonValleyNy from "./westchester-hudson-valley-ny.js";
+import newYorkStateNy from "./new-york-state-ny.js";
 import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
 import lehighValleyPa from "./lehigh-valley-pa.js";
 import northShoreIl from "./north-shore-il.js";
@@ -365,5 +366,7 @@ WK_CITIES.push(hamiltonCountyIn, fortWayneAreaIn, southernIndianaIn, indianaIn);
 WK_CITIES.push(wisconsinWi);
 // Dec 10 2026: the Texas finish, five region guides and the state guide (docs/texas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(woodlandsKatyTx, galvestonPearlandTx, roundRockGeorgetownTx, newBraunfelsSanMarcosTx, wacoKilleenTx, texasTx);
+// Dec 10 2026: the New York state guide (New York pass 2, docs/new-york-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(newYorkStateNy);
 // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(lowcountrySc, grandStrandSc, midlandsSc, southCarolinaSc);
