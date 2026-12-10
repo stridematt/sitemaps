@@ -32,4 +32,6 @@ assert.equal(M.wkLeaveCards(state, /^ev-zzz-/), state, "no match, no change");
 const { WK_CITIES } = await import("../src/wk-cities/index.js");
 const VA = WK_CITIES.find((c) => c.base === "/christmas-events/virginia-va") || WK_CITIES.find((c) => c.city === "Virginia");
 assert.ok(VA && VA.poolTop === 50 && VA.wkLeave && VA.wkLeave.bases.includes("/christmas-events/richmond-va") && VA.pool.includes("/christmas-events/richmond-va"), "Virginia: capped, Richmond left to its page and still linked");
+// Dec 9 2026 (Matt: state weekend pages stay under 2 MB for indexing): every state weekend page is capped at 50 events
+for (const c of WK_CITIES.filter((x) => x.pool)) assert.ok(c.poolTop > 0 && c.poolTop <= 50, c.base + " has no 50-event cap");
 console.log("ok   weekend pool merge");

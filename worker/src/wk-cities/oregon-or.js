@@ -35,10 +35,13 @@ export default {
   unit: "area",
   // Dec 9 2026 (state autopilot): the state weekend page counts every Oregon event this weekend, so it takes in the
   // cards of the state's other guides (serveWeekend, wkPoolMerge); an event on two guides is kept once
+  // Dec 9 2026 (Matt: keep state weekend pages under 2 MB for indexing): the 50 biggest events, then a link to every
+  // guide's own weekend page (wkPoolLinks), as California, Washington and Virginia
+  poolTop: 50,
   pool: ["/christmas-events/portland-or", "/christmas-events/beaverton-hillsboro-or", "/christmas-events/salem-mid-valley-or", "/christmas-events/eugene-springfield-or"],
   hub: "coos-bay-or", lat: 44.0, lng: -122.0, r: 1, city: "Oregon", metro: "portland", state: "/oregon-events/best-christmas-activities",
   hood: (pc, area) => area,
-  intro: ["We're Matt and Kelsey Cecil, and this is our weekend list for all of Oregon: every Christmas event on our Oregon guides this weekend, from Portland, Beaverton and Salem to Eugene, the south coast and Medford. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.", "The state is a long drive end to end, so we would pick one area a day. On the coast, the Shore Acres lights and the railway museum in Coos Bay are on every night. In Medford, Breakfast with Santa at RogueX is on Saturday morning, with children 12 and under free."],
+  intro: ["We're Matt and Kelsey Cecil, and this is our weekend list for all of Oregon: the biggest Christmas events on our Oregon guides this weekend (every guide's full weekend list is linked at the bottom), from Portland, Beaverton and Salem to Eugene, the south coast and Medford. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.", "The state is a long drive end to end, so we would pick one area a day. On the coast, the Shore Acres lights and the railway museum in Coos Bay are on every night. In Medford, Breakfast with Santa at RogueX is on Saturday morning, with children 12 and under free."],
   stay: {"Portland and the west side": "Salem, Oregon", "The coast": "Salem, Oregon", "Southern and Central Oregon": "Salem, Oregon", "The Willamette Valley": "Salem, Oregon"},
   stayCity: "Salem, Oregon",
   around: "Getting around: Oregon is a driving state. The 5 runs the length of the Willamette Valley from Portland through Salem and Eugene to Medford, and Highway 101 follows the coast.",

@@ -55,10 +55,13 @@ export default {
   // r 1 (the largest allowed) takes bookable offers around the middle of the state; the events themselves come from the guide
   // Dec 9 2026 (Matt): the state weekend page counts every Alabama event this weekend, so it takes in the cards of the
   // state's other guides (serveWeekend, wkPoolMerge); an event on two guides is kept once
+  // Dec 9 2026 (Matt: keep state weekend pages under 2 MB for indexing): the 50 biggest events, then a link to every
+  // guide's own weekend page (wkPoolLinks), as California, Washington and Virginia
+  poolTop: 50,
   pool: ["/christmas-events/north-alabama-al", "/christmas-events/birmingham-al", "/christmas-events/montgomery-al", "/christmas-events/gulf-coast-al"],
   hub: "birmingham-al", lat: 32.8, lng: -86.8, r: 1, city: "Alabama", metro: "birmingham", state: "/christmas-events/alabama",
   hood: (pc, area) => area,
-  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for all of Alabama: every Christmas event on our Alabama guides this weekend, from Huntsville and Birmingham to Montgomery, Opelika, Dothan and the Gulf Coast. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.`,
+  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for all of Alabama: the biggest Christmas events on our Alabama guides this weekend (every guide's full weekend list is linked at the bottom), from Huntsville and Birmingham to Montgomery, Opelika, Dothan and the Gulf Coast. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.`,
     `Alabama is too long for one day, so we would pick one area each day: Birmingham and Tuscaloosa one day, Montgomery and Opelika the other. Each area's own weekend page has more detail, and every guide is linked at the bottom. For two of you, the Victorian porches in Opelika are the easy pick this weekend.`],
   stay: { "Birmingham and Tuscaloosa": "Birmingham, Alabama", "Montgomery and East Alabama": "Montgomery, Alabama", "North Alabama": "Huntsville, Alabama",
     "Mobile and the Gulf Coast": "Mobile, Alabama", "Dothan and the Wiregrass": "Dothan, Alabama" },
