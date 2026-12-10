@@ -1,0 +1,69 @@
+{
+ "st": "nm",
+ "state": "New Mexico",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Texas",
+  "Arizona",
+  "Colorado",
+  "Oklahoma",
+  "Utah"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "new-mexico": {
+   "file": "pages/new-mexico-guide.html",
+   "path": "/new-mexico-events/best-christmas-activities",
+   "head": "christmas events new mexico",
+   "wk_head": "christmas events this weekend new mexico",
+   "h1": "Christmas Events in New Mexico for Kids, Families and Couples (2026): Santa Fe, Las Cruces, Carlsbad and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events albuquerque": "/new-mexico-events/albuquerque/best-christmas-activities",
+  "santa fe polar express": "/blog/christmas-train-ride-new-mexico",
+  "albuquerque twinkle light parade": "/christmas-events/twinkle-light-parade-albuquerque-nm",
+  "luminaria tour 2026": "/christmas-events/abq-ride-luminaria-tour-albuquerque-nm"
+ },
+ "new_events": [],
+ "towns": [
+  "belen",
+  "bernalillo",
+  "corrales",
+  "rio-rancho",
+  "los-lunas",
+  "edgewood",
+  "santa-fe",
+  "las-cruces",
+  "los-alamos",
+  "carlsbad",
+  "farmington",
+  "roswell"
+ ],
+ "merge": {
+  "/new-mexico-events/albuquerque/best-christmas-activities": [
+   "belen",
+   "bernalillo",
+   "corrales",
+   "rio-rancho",
+   "los-lunas",
+   "edgewood"
+  ],
+  "/new-mexico-events/best-christmas-activities": [
+   "santa-fe",
+   "las-cruces",
+   "los-alamos",
+   "carlsbad",
+   "farmington",
+   "roswell"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/az/pages",
+  "tools/regions/tx/pages",
+  "tools/regions/co/pages",
+  "tools/regions/ok/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": []
+}

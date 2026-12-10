@@ -104,6 +104,7 @@ try {
   assert.ok(t.includes("'Today':d===TM?'Tomorrow'"), "Today and Tomorrow tags");
   assert.ok(t.includes("data-rx-wmore") && t.includes("data-rx-top") && t.includes("data-rx-exact"), "More about this pick, back to top, exact location button");
   assert.ok(t.includes("display=optional") && t.includes('"Nunito RX"'), "fonts never shift the page");
+  assert.ok(t.includes('href="https://go.stay22.com/rallytakesthetrain/kRLpE-uGPn" target="_blank" rel="sponsored nofollow noopener"') && t.includes("Need to book a hotel for Christmas?"), "hotel bar on phones, sponsored link to Stay22");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
   assert.ok(t.includes('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">') && (t.match(/<meta name="robots"/g) || []).length === 1, "one robots tag: index, large image previews");
