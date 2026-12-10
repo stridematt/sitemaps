@@ -57,7 +57,7 @@ export default {
   // r 0.75 from the middle of the region reaches Athens and Gadsden (about 0.63 degrees each way)
   hub: "huntsville-al", lat: 34.45, lng: -86.45, r: 0.75, city: "North Alabama", metro: "huntsville", state: "/christmas-events/alabama",
   hood: (pc, area) => area,
-  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for North Alabama, from Huntsville and Madison across to Decatur and Athens and over to Albertville and Gadsden. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast. Birmingham has its own weekend page.`,
+  intro: [`In North Alabama the weekend spreads from Huntsville and Madison across the Tennessee River to Decatur and Athens, and over Sand Mountain to Albertville and Gadsden. We're Matt and Kelsey, and these are the events we would choose from as parents, grouped by area with times, prices and the forecast. Birmingham has its own weekend page.`,
     `The towns are spread out, so we would keep each day to one area: Huntsville's lights, rink and Santa one day, Gadsden's falls and riverfront the other. For two of you, a walking night at Galaxy of Lights is the easy pick.`],
   stay: { "Huntsville and Madison": "Huntsville, Alabama", "Decatur and Athens": "Decatur, Alabama", "Gadsden and Albertville": "Gadsden, Alabama" },
   stayCity: "Huntsville, Alabama",
