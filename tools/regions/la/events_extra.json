@@ -1,0 +1,82 @@
+{
+"/louisiana-events/acadiana/best-christmas-activities": [
+{
+"slug": "rudolph-the-red-nosed-reindeer-at-berwick-civic-center-la",
+"raw_name": "Rudolph the Red Nosed Reindeer at Berwick Civic Center",
+"town": "Berwick",
+"tag": "Holiday show",
+"venue": "Town of Berwick, Berwick Civic Center",
+"street": "Berwick",
+"loc": "Berwick",
+"zip": "70342",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"20:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 8:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Town of Berwick hosts Rudolph the Red Nosed Reindeer at the Berwick Civic Center on Saturday, December 12, 2026, from 6 to 8:30 pm. The Cajun Coast tourism calendar says the event is free to attend and lists hot dogs, chips and drinks.",
+"The calendar entry leaves out the screening format and the street address for the civic center, so call the Town of Berwick if you need directions. Berwick sits across the Atchafalaya from Morgan City, and this page folds Berwick events in."
+],
+"tip": "Check the Town of Berwick for the street address and for what to bring.",
+"host": [
+"Town of Berwick",
+"https://cajuncoast.com/event/christmas-on-the-coast-2026/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Rudolph the Red Nosed Reindeer at Berwick Civic Center",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Berwick, LA 70342",
+"from": "/christmas-events/morgan-city-la"
+}
+],
+"/louisiana-events/best-christmas-activities": [
+{
+"slug": "timber-ridge-old-fashioned-christmas-natchitoches-la",
+"raw_name": "Timber Ridge Old-Fashioned Christmas",
+"town": "Natchitoches",
+"tag": "Holiday lights",
+"venue": "Timber Ridge Adventure Park",
+"street": "4343 University Parkway",
+"loc": "Natchitoches",
+"zip": "71457",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2026-12-23"
+]
+],
+"when": "Saturday, November 21, 2026 to Wednesday, December 23, 2026",
+"cost": "Ticketed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families stroll through the woods under thousands of Christmas lights a few minutes from downtown Natchitoches.",
+"Santa is at Kringle&rsquo;s Outpost nightly through December 23, with printed photo packages from $15 and a $25 digital image. Mrs. Claus reads stories, and Frosty, Blitzen and Pepper Minstix the Elf appear on select December dates. Tickets are bought online, unused tickets work on any open night of the 2026 season, and the park is not open every day."
+],
+"tip": "Krampus appears on select December nights and the park warns he may frighten young children, so check the calendar first.",
+"host": [
+"Timber Ridge Adventure Park",
+"https://natchitoches.com/natchitoches-christmas-festival-of-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Timber Ridge Old-Fashioned Christmas in Natchitoches",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4343 University Parkway, Natchitoches, LA 71457",
+"from": "/christmas-events/natchitoches-la"
+}
+]
+}

@@ -6,6 +6,8 @@ const A2 = ["71107"];
 const A3 = ["71108", "71109", "71119", "71129"];
 const A4 = ["71115", "71118"];
 const A5 = ["71111", "71112", "71171"];
+// Dec 10 2026: Haughton, Benton and Minden, whose town pages the Louisiana merge brought onto this guide
+const A6 = ["71037", "71006", "71055"];
 export default {
   base: "/christmas-events/shreveport-la",
   guide: "/louisiana-events/shreveport/best-christmas-activities",
@@ -15,15 +17,16 @@ export default {
   demand: /roseland|believe|christmas festival|snoport|nutcracker|rockets over the red|passport to the north pole/i,
   // Shreveport by ZIP (the guide's Events, Dec 7: Downtown and the Riverfront 8, Highland, Broadmoor and the South Highlands 7, West Shreveport 4, North Shreveport 3, the Rose Center 1)
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
-    if (!z) return l === "shreveport" ? "Downtown and the Riverfront" : /bossier/.test(l) ? "Bossier City" : "Beyond Shreveport";
+    if (!z) return l === "shreveport" ? "Downtown and the Riverfront" : /bossier/.test(l) ? "Bossier City" : /haughton|benton|minden/.test(l) ? "Haughton, Benton and Minden" : "Beyond Shreveport";
     if (A0.includes(z)) return "Downtown and the Riverfront";
     if (A1.includes(z)) return "Highland, Broadmoor and the South Highlands";
     if (A2.includes(z)) return "North Shreveport";
     if (A3.includes(z)) return "West Shreveport and the Rose Center";
     if (A4.includes(z)) return "Southeast Shreveport";
     if (A5.includes(z)) return "Bossier City";
+    if (A6.includes(z)) return "Haughton, Benton and Minden";
     return "Beyond Shreveport"; },
-  order: ["Downtown and the Riverfront", "Highland, Broadmoor and the South Highlands", "North Shreveport", "West Shreveport and the Rose Center", "Southeast Shreveport", "Bossier City", "Beyond Shreveport"],
+  order: ["Downtown and the Riverfront", "Highland, Broadmoor and the South Highlands", "North Shreveport", "West Shreveport and the Rose Center", "Southeast Shreveport", "Bossier City", "Haughton, Benton and Minden", "Beyond Shreveport"],
   unit: "area",
   // r 0.25 reaches Bossier City and the Rose Center. metro "shreveport" has no TR_METROS page on purpose: no Christmas train rides within 100 miles this season
   hub: "shreveport-la", lat: 32.5252, lng: -93.7502, r: 0.25, city: "Shreveport", metro: "shreveport", state: "/christmas-events/louisiana",
