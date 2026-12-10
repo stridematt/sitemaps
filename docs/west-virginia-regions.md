@@ -44,7 +44,7 @@ Every live town page lands in exactly one guide (`gate.py` merge map).
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | (this PR) |
+| PR | #1089 |
 | SQL | waiting for Matt: `tools/regions/wv/wv-all.sql` |
 | Publish (coordinator) | `/west-virginia-events` has no blog collection yet (`?format=json` answers 404): create it, then the state guide (published) and the new event page |
 | Live check, phone check | after publishing |
