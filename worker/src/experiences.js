@@ -655,6 +655,13 @@ try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(x){}}
 [].forEach.call(R.querySelectorAll('details[data-rx-sec]'),function(d){d.addEventListener('toggle',function(){if(!d.open)return;adIn(d);ga('experience_section_open',{section:d.getAttribute('data-rx-sec')})})});
 function openTo(h){var t=h&&R.querySelector(h);var d=t&&t.querySelector('details[data-rx-sec]');if(d&&!d.open)d.open=true}
 R.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
+/* Dec 10 2026: one GA4 event per paid booking click, named by seller (GA4 names allow letters, digits and underscores
+   only): experiences_fareharbor_paid and experiences_viator_paid. Capture phase, so it fires before the booking sheet
+   takes the click; the cards painted later by Near you are covered too. */
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="/__rtt/book/"]');if(!a||!R.contains(a))return;
+var h=a.getAttribute('href')||'',id='';try{id=decodeURIComponent(h.split('/__rtt/book/')[1].split('?')[0])}catch(x){}
+var p=id.split(':')[0];if(p!=='fareharbor'&&p!=='viator')return;var fm=/[?&]from=([^&#]*)/.exec(h),sec=a.closest('[data-rx-sec],section[id]'),card=a.closest('article'),nm=card&&card.querySelector('.rx-n');
+ga('experiences_'+p+'_paid',{offer_id:id,partner:p,placement:fm?fm[1]:'',section:sec?(sec.getAttribute('data-rx-sec')||sec.id):'',item_name:nm?nm.textContent.slice(0,100):'',link_url:location.origin+h})},true);
 if(location.hash&&/^#[a-z]+$/.test(location.hash))openTo(location.hash);
 var f=R.querySelector('[data-rx-notify]'),msg=R.querySelector('[data-rx-msg]');
 if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var em=f.email.value.trim();if(!em)return;var b=f.querySelector('button');b.disabled=true;
