@@ -336,3 +336,13 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | An event page carried only its first night (Garden d'Lights). | Build that card from the host's page. |
 | A street name with a state in it (E Indiana Ave) failed the leak check. | `gate.py` ignores a state name followed by a street word. |
 | Downloading 287 event pages at the shared 8-a-minute budget took about 40 minutes. | Start the download first and do the Search Console and split work while it runs. |
+
+## 11. Learnings (Illinois pass 1, Dec 9 2026)
+
+| What happened | Rule now |
+|---|---|
+| The session's permission check refused a bulk download of 531 event bodies at one a second and in a background loop; Matt approved it at about 10 a minute, run in the foreground in chunks of about 85. | Ask before a bulk download, run it in the foreground at about 10 a minute, and do the split and Search Console work first. If a fetch is refused at that pace, stop and report. |
+| 123 of 271 host pages could not be read by a plain fetch (403s, park district booking systems, calendars, PDFs). | `il/host_fetch.py` records each page's status, the upcoming dates it prints and the context of "sold out" and "cancel" hits in `host_checks.json`; a browser pass covers the lead events and the pages that loaded without the dates. The rest are carried. |
+| A play title ("Yes, Virginia, There Is a Santa Claus"), a park (Maine Park) and a school (Washington Elementary) failed the leak check. | `gate.json` `allow_names`: exact proper names removed before the state-name check (`gate.py`). |
+| A host's own "in the heart of" phrase came through in a card body. | A small `_FIX` list in the state's `ev_<st>_all.py` rewrites the sentence; the gate's voice check catches it. |
+| Chicago's stored guide was 1.66 MB before any suburb cards. | Check each city guide's stored size first (`?format=json` body); a guide past 1.5 MB takes no suburbs. |
