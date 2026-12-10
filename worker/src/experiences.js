@@ -92,7 +92,15 @@ const longDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {
 function median(xs) { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
 const money = (n, cur) => (CUR[cur] || (cur ? cur + " " : "$")) + (n >= 100 ? Math.round(n) : Math.round(n));
 const plural = (n, one, many) => `${fmtN(n)} ${n === 1 ? one : many || one + "s"}`;
-const image = (img) => !img ? "" : /^https:\/\//.test(img) ? img : `https://cdn.filestackcontent.com/resize=width:560,height:315,fit:crop/${img}`;
+// Dec 10 2026 (PageSpeed: "Improve image delivery, 1,312 KiB"): Filestack serves each card photo cropped to 16:9 in WebP
+// at quality 70 (about a third of the JPEG), in three widths for srcset. Viator photos are already 480px.
+const fsUrl = (img, w) => `https://cdn.filestackcontent.com/resize=width:${w},height:${Math.round(w * 9 / 16)},fit:crop/output=format:webp,quality:70/${img}`;
+const image = (img) => !img ? "" : /^https:\/\//.test(img) ? img : fsUrl(img, 640);
+const srcset = (img) => !img || /^https:\/\//.test(img) ? "" : [400, 640, 880].map((w) => `${fsUrl(img, w)} ${w}w`).join(", ");
+const SIZES = "(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 360px";
+// rough USD value of a listing's lowest price, for the price chips (rates as of Dec 2026, rounded; unknown currency: none)
+const USD_RATE = { USD: 1, EUR: 1.08, GBP: 1.27, CAD: 0.72, AUD: 0.66, NZD: 0.6, CHF: 1.13, SEK: 0.095, NOK: 0.092, DKK: 0.145, PLN: 0.25, CZK: 0.044, HUF: 0.0028, ISK: 0.0072, MXN: 0.05, JPY: 0.0066 };
+export function usdLow(o) { const r = USD_RATE[String(o.currency || "USD").toUpperCase()]; if (o.free || o.price_low === 0) return 0; return r && o.price_low > 0 ? Math.round(o.price_low * r) : null; }
 function titleCase(slug) {
   const small = new Set(["of", "the", "and", "on", "in", "de", "la", "le"]);
   return String(slug).split("-").map((w, i) => i && small.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
@@ -279,27 +287,31 @@ export function expModel(D) {
 }
 
 // ---------- HTML ----------
-const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700;800;900&display=swap");
-.rx{--ink:#2b2622;--mut:#6b625b;--red:#b8443a;--grn:#24553f;--paper:#fbf8f2;--line:rgba(43,38,34,.12);max-width:1080px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 24px) 18px 64px!important;color:var(--ink);font:400 16px/1.55 "Nunito",system-ui,sans-serif}
+const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700;800;900&display=optional");
+/* Dec 10 2026 (PageSpeed: layout shift from web fonts on the hero): fonts load "optional" (used if ready in time, else the
+   matched fallback for that visit, so nothing jumps), and the fallbacks are sized to match Nunito and Fraunces. */
+@font-face{font-family:"Nunito RX";src:local("Arial"),local("ArialMT"),local("Helvetica");size-adjust:101.8%;ascent-override:99%;descent-override:34.6%;line-gap-override:0%}
+@font-face{font-family:"Fraunces RX";src:local("Georgia");size-adjust:97%;ascent-override:96%;descent-override:25%;line-gap-override:0%}
+.rx{--ink:#2b2622;--mut:#6b625b;--red:#b8443a;--grn:#24553f;--paper:#fbf8f2;--line:rgba(43,38,34,.12);max-width:1080px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 24px) 18px 64px!important;color:var(--ink);font:400 16px/1.55 "Nunito","Nunito RX",system-ui,sans-serif}
 .rtt-post .rx *{box-sizing:border-box}
-.rtt-post.rtt-post .rx h1,.rtt-post.rtt-post .rx h2,.rtt-post.rtt-post .rx h3{font-family:"Fraunces",Georgia,serif!important;color:var(--ink);letter-spacing:-.01em}
-.rtt-post.rtt-post .rx p,.rtt-post.rtt-post .rx li{font-family:"Nunito",system-ui,sans-serif!important}
+.rtt-post.rtt-post .rx h1,.rtt-post.rtt-post .rx h2,.rtt-post.rtt-post .rx h3{font-family:"Fraunces","Fraunces RX",Georgia,serif!important;color:var(--ink);letter-spacing:-.01em}
+.rtt-post.rtt-post .rx p,.rtt-post.rtt-post .rx li{font-family:"Nunito","Nunito RX",system-ui,sans-serif!important}
 .rtt-post.rtt-post .rx a{color:inherit}
 .rx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.rx-bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:var(--mut)}
+.rx-bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito","Nunito RX",sans-serif;color:var(--mut)}
 .rtt-post.rtt-post .rx .rx-bc a{display:inline-flex;align-items:center;min-height:28px;color:var(--red)!important;text-decoration:none!important}
 .rx-hero{padding:26px 22px 22px;border-radius:24px;background:linear-gradient(160deg,#fff7ec,#fbf1e4 60%,#f3e6d6);border:1px solid var(--line)}
-.rtt-post.rtt-post .rx .rx-eb{margin:0 0 8px!important;font:800 12.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.rtt-post.rtt-post .rx .rx-eb{margin:0 0 8px!important;font:800 12.5px/1.3 "Nunito","Nunito RX",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .rtt-post.rtt-post .rx .rx-h1{margin:0 0 10px!important;font-weight:600!important;font-size:clamp(32px,6vw,52px)!important;line-height:1.05!important}
 .rtt-post.rtt-post .rx .rx-h1 em{font-style:italic;color:var(--red)}
 .rtt-post.rtt-post .rx .rx-deck{margin:0 0 12px!important;max-width:62ch;font-size:18px!important;color:#4a423c}
 .rtt-post.rtt-post .rx .rx-stat{margin:0 0 16px!important;font-weight:700!important;font-size:15.5px!important}
 .rtt-post.rtt-post .rx .rx-stat b{color:var(--grn)}
 .rx-find{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.rtt-post.rtt-post .rx .rx-q{flex:1 1 280px;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px;border-radius:999px;background:#fff;border:2px solid var(--ink);color:var(--ink)!important;text-decoration:none!important;font:700 16px/1.2 "Nunito",sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.rtt-post.rtt-post .rx .rx-q{flex:1 1 280px;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px;border-radius:999px;background:#fff;border:2px solid var(--ink);color:var(--ink)!important;text-decoration:none!important;font:700 16px/1.2 "Nunito","Nunito RX",sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
 .rx-q svg{flex:none}
-.rx-qt{min-width:0}.rx-qt small{font:600 15px/1.2 "Nunito",sans-serif;color:var(--mut)}
-.rx-btn{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--grn);background:var(--grn);color:#fff;font:800 15px/1 "Nunito",sans-serif;cursor:pointer;box-shadow:0 2px 0 #173a2b}
+.rx-qt{min-width:0}.rx-qt small{font:600 15px/1.2 "Nunito","Nunito RX",sans-serif;color:var(--mut)}
+.rx-btn{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--grn);background:var(--grn);color:#fff;font:800 15px/1 "Nunito","Nunito RX",sans-serif;cursor:pointer;box-shadow:0 2px 0 #173a2b}
 .rx-find .rx-loc{width:100%;max-width:520px;min-height:58px;font-size:18px;background:var(--red);border-color:var(--red)}
 .rx-find .rx-loc:hover{background:#9c372e;border-color:#9c372e}
 .rx-find .rx-loc[disabled]{opacity:.8;cursor:progress}
@@ -308,10 +320,10 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-btn:hover{background:#1d4a35}.rx-btn:focus-visible,.rx-q:focus-visible,.rx-chip:focus-visible,.rx-go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .rx-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none!important;margin:14px 0 0!important;padding:0!important}
 .rx-chips li{margin:0!important;padding:0!important}.rx-chips li::before{display:none!important}
-.rtt-post.rtt-post .rx .rx-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)!important;text-decoration:none!important;font:800 13.5px/1 "Nunito",sans-serif;cursor:pointer}
+.rtt-post.rtt-post .rx .rx-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)!important;text-decoration:none!important;font:800 13.5px/1 "Nunito","Nunito RX",sans-serif;cursor:pointer}
 .rx-chip:hover{border-color:var(--red)}
 .rx-chip small{font-weight:600;color:var(--mut);font-size:12.5px}
-.rtt-post.rtt-post .rx .rx-by{margin:12px 0 0!important;font:400 12.5px/1.5 "Nunito",sans-serif!important;color:#6b625b;letter-spacing:.01em}
+.rtt-post.rtt-post .rx .rx-by{margin:12px 0 0!important;font:400 12.5px/1.5 "Nunito","Nunito RX",sans-serif!important;color:#6b625b;letter-spacing:.01em}
 .rtt-post.rtt-post .rx .rx-by a{display:inline-block;padding:4px 0;color:inherit!important;text-decoration:underline dotted;text-decoration-color:rgba(107,98,91,.5);text-underline-offset:3px}
 .rx-by span{margin:0 4px;opacity:.6}
 .rx-s{margin:40px 0 0;scroll-margin-top:calc(var(--header-height,120px) + 12px)}
@@ -331,13 +343,13 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-img{display:block;aspect-ratio:16/9;background:#efe6da}
 .rx-img img{display:block;width:100%;height:100%;object-fit:cover}
 .rx-body{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px 16px 16px}
-.rtt-post.rtt-post .rx .rx-k{margin:0!important;font:800 12.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.rtt-post.rtt-post .rx .rx-k{margin:0!important;font:800 12.5px/1.3 "Nunito","Nunito RX",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
 .rtt-post.rtt-post .rx .rx-n{margin:0!important;font-weight:600!important;font-size:19px!important;line-height:1.25!important}
 .rtt-post.rtt-post .rx .rx-b{margin:0!important;font-size:15px!important;color:#4a423c}
 .rx-facts{list-style:none!important;margin:2px 0 0!important;padding:0!important;display:flex;flex-wrap:wrap;gap:6px}
-.rx-facts li{margin:0!important;padding:4px 10px!important;border-radius:999px;background:var(--paper);font:700 12.5px/1.3 "Nunito",sans-serif!important;color:#4a423c}
+.rx-facts li{margin:0!important;padding:4px 10px!important;border-radius:999px;background:var(--paper);font:700 12.5px/1.3 "Nunito","Nunito RX",sans-serif!important;color:#4a423c}
 .rx-facts li::before{display:none!important}
-.rtt-post.rtt-post .rx .rx-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff!important;text-decoration:none!important;font:800 14.5px/1 "Nunito",sans-serif}
+.rtt-post.rtt-post .rx .rx-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff!important;text-decoration:none!important;font:800 14.5px/1 "Nunito","Nunito RX",sans-serif}
 .rx-go:hover{background:#9e382f}
 .rtt-post.rtt-post .rx .rx-more{display:inline-flex;align-items:center;min-height:32px;margin:14px 0 0;font-weight:800;color:var(--red)!important}
 .rx-fine{margin:10px 0 0;font-size:13px;color:var(--mut)}
@@ -347,18 +359,18 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-trow{display:flex;align-items:center;gap:12px}
 .rx-tico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);color:#f3d9a4}
 .rx-ttx{flex:1 1 auto;min-width:0}
-.rtt-post.rtt-post .rx .rx-train .rx-tk{margin:0!important;font:800 12.5px/1.2 "Nunito",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:#f3d9a4!important}
+.rtt-post.rtt-post .rx .rx-train .rx-tk{margin:0!important;font:800 12.5px/1.2 "Nunito","Nunito RX",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:#f3d9a4!important}
 .rtt-post.rtt-post .rx .rx-train h2{margin:1px 0 0!important;font-size:20px!important;line-height:1.2!important;color:#fff!important}
 .rtt-post.rtt-post .rx .rx-train .rx-tsub{margin:2px 0 0!important;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.88)!important}
 .rtt-post.rtt-post .rx .rx-train a{color:#fff!important;text-decoration:none!important}
-.rtt-post.rtt-post .rx .rx-train .rx-tcta{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#fff;color:var(--grn)!important;font:800 15px/1 "Nunito",sans-serif}
+.rtt-post.rtt-post .rx .rx-train .rx-tcta{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#fff;color:var(--grn)!important;font:800 15px/1 "Nunito","Nunito RX",sans-serif}
 .rx-tcta:hover{background:#f3d9a4}
 .rx-tpills{list-style:none!important;margin:12px -12px 0!important;padding:0 12px 2px!important;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rx-tpills::-webkit-scrollbar{display:none}.rx-tpills[hidden]{display:none}
 .rx-tpills li{flex:0 0 auto;margin:0!important;padding:0!important;scroll-snap-align:start}.rx-tpills li::before{display:none!important}
 .rtt-post.rtt-post .rx .rx-tpills a{display:flex;flex-direction:column;justify-content:center;gap:3px;width:216px;min-height:76px;height:100%;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
 .rx-tpills a:hover{background:rgba(255,255,255,.2)}
-.rx-tpills b{font:800 15px/1.25 "Nunito",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rx-tpills b{font:800 15px/1.25 "Nunito","Nunito RX",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rx-tpills small{font-size:13px;line-height:1.35;color:rgba(255,255,255,.85)}
 .rx-tpills .rx-tso{color:#f3d9a4;font-weight:800}
 .rtt-post.rtt-post .rx .rx-tpills .rx-tall a{width:150px;align-items:flex-start;background:#f3d9a4;color:var(--grn)!important;border-color:#f3d9a4}
@@ -374,7 +386,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .rx .rx-band h2,.rtt-post.rtt-post .rx .rx-band p{color:#fff!important}
 .rtt-post.rtt-post .rx .rx-band a.rx-btn{color:#fff!important;text-decoration:none!important;background:var(--red);border-color:var(--red);box-shadow:none}
 .rx-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.rx-form input{flex:1 1 240px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--line);font:600 16px "Nunito",sans-serif}
+.rx-form input{flex:1 1 240px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--line);font:600 16px "Nunito","Nunito RX",sans-serif}
 @media (max-width:560px){#places>.rx-chips>li:nth-child(n+13){display:none}}
 .rx-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .rx-qas{display:grid;gap:8px;max-width:820px}
@@ -386,8 +398,8 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-show{display:none}
 .rx-why{margin:4px 0 2px!important;padding:12px 14px!important;border-radius:14px;background:#f6f1e8;display:grid;gap:8px}
 .rx-why>div{margin:0}
-.rtt-post.rtt-post .rx .rx-why dt{margin:0!important;font:800 12.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--grn)}
-.rtt-post.rtt-post .rx .rx-why dd{margin:2px 0 0!important;font:400 14.5px/1.5 "Nunito",sans-serif!important;color:#3d3631}
+.rtt-post.rtt-post .rx .rx-why dt{margin:0!important;font:800 12.5px/1.3 "Nunito","Nunito RX",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--grn)}
+.rtt-post.rtt-post .rx .rx-why dd{margin:2px 0 0!important;font:400 14.5px/1.5 "Nunito","Nunito RX",sans-serif!important;color:#3d3631}
 .rx-vb{margin:14px auto 0;text-align:center;min-height:90px}.rx-vb>div{display:inline-block}
 @media (max-width:759px){.rx-vb--top{display:none}}
 .rx-rail{display:none}
@@ -397,19 +409,19 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-sum::-webkit-details-marker{display:none}
 .rx-sumt{flex:1;min-width:0}
 .rtt-post.rtt-post .rx .rx-sum .rx-sub{margin:0 0 10px!important}
-.rx-tease{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;font:800 14px/1 "Nunito",sans-serif}
+.rx-tease{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;font:800 14px/1 "Nunito","Nunito RX",sans-serif}
 .rx-tease .rx-close,.rx-d[open] .rx-tease .rx-open{display:none}.rx-d[open] .rx-tease .rx-close{display:inline}
 .rx-d[open] .rx-tease{background:#fff;color:var(--ink);border:2px solid var(--line)}
 .rx-fm{font-weight:700;opacity:.9}.rx-fm:empty{display:none}
 .rx-th{display:flex;flex:none}.rx-th img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(43,38,34,.2)}.rx-th img+img{margin-left:-16px}
 .rx-in{padding:0 18px 18px}
-.rx-ad{margin:18px 0 0}.rx-ad:empty{display:none}.rx-ad small{display:block;font:700 12px/1 "Nunito",sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.rx-ad{margin:18px 0 0}.rx-ad:empty{display:none}.rx-ad small{display:block;font:700 12px/1 "Nunito","Nunito RX",sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
 @media (max-width:560px){.rx-th{display:none}.rx-sum{padding:16px 14px 14px}.rx-in{padding:0 12px 14px}}
 .rx-filt{position:-webkit-sticky;position:sticky;top:var(--rx-top,calc(var(--header-height,72px)));z-index:20;margin:16px -4px 0;padding:8px 12px 8px;border-radius:0 0 16px 16px;background:#fffdf8;border:1px solid var(--line);border-top:0;box-shadow:0 12px 20px -18px rgba(43,38,34,.7)}
 .rx-filt.is-stuck{border-radius:0 0 16px 16px;margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
 .rx-fg{display:flex;gap:6px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}.rx-fg::-webkit-scrollbar{display:none}
 .rx-fg+.rx-fg{margin-top:4px}
-.rx-fg>span{flex:none;width:44px;font:800 12.5px/1 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.rx-fg>span{flex:none;width:44px;font:800 12.5px/1 "Nunito","Nunito RX",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .rtt-post.rtt-post .rx .rx-fg .rx-chip{flex:none;min-height:40px;font-size:13.5px}
 .rtt-post.rtt-post .rx .rx-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff!important}
 .rtt-post.rtt-post .rx .rx-filt .rx-fine{margin:6px 0 0!important;font-size:12.5px!important}.rx-filt .rx-fine:empty{display:none}
@@ -441,11 +453,32 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 }
 @media (min-width:761px){.rx-fcm{display:none}}
 .rtt-post.rtt-post .rx .rx-facts li.rx-few{background:#fbe6e2;color:#9e382f}
-.rtt-post.rtt-post .rx .rx-op{margin:0!important;font:700 13px/1.3 "Nunito",sans-serif!important;color:var(--mut)}
+.rtt-post.rtt-post .rx .rx-facts li.rx-soon{background:var(--grn);color:#fff}
+.rx-share{-webkit-appearance:none;appearance:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink);font:800 14px/1 "Nunito","Nunito RX",sans-serif;cursor:pointer}
+.rx-share:hover{background:var(--paper)}.rx-share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rx-card.rx-hit{box-shadow:0 0 0 3px var(--red)}
+.rx-exact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--paper)}
+.rtt-post.rtt-post .rx .rx-exact p{margin:0!important;flex:1 1 220px;font-size:14.5px;color:#4a423c}
+.rx-btn--sm{min-height:44px;padding:0 16px;font-size:14.5px}
+.rx-chip--ic{display:inline-flex;align-items:center;gap:6px}.rx-chip--ic svg{width:18px;height:18px}
+.rtt-post.rtt-post .rx .rx-chip--reset{background:var(--ink);color:#fff;border-color:var(--ink)}.rtt-post.rtt-post .rx .rx-chip[hidden]{display:none!important}
+@media (min-width:641px){.rx-filt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}.rx-filt .rx-fg+.rx-fg{margin-top:0}.rx-filt .rx-fine{flex:1 0 100%}}
+.rx-top{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:800 22px/1 "Nunito","Nunito RX",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.rx-top[hidden]{display:none}.rx-top:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.rx-wmore{display:none}
+@media (max-width:640px){
+.rx-why>div:first-child dd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rx-why>div+div{display:none}.rx-why.is-open>div:first-child dd{display:block;-webkit-line-clamp:unset}.rx-why.is-open>div+div{display:block}
+.rx-wmore{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;min-height:44px;margin:-4px 0 0;padding:0 2px;border:0;background:none;color:var(--grn);font:800 14.5px/1 "Nunito","Nunito RX",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rtt-post.rtt-post .rx .rx-deck{display:none}
+.rtt-post.rtt-post .rx .rx-h1{min-height:2.1em}
+.rx-share span{display:none}
+}
+.rtt-post.rtt-post .rx .rx-op{margin:0!important;font:700 13px/1.3 "Nunito","Nunito RX",sans-serif!important;color:var(--mut)}
 .rx-acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .rx-acts .rx-go{margin-top:0}
-.rtt-post.rtt-post .rx .rx-city{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:800 14px/1.2 "Nunito",sans-serif;color:var(--grn)!important;text-decoration:underline;text-underline-offset:3px}
-.rtt-post.rtt-post .rx .rx-cl{margin:16px 0 0!important;font:800 13px/1.3 "Nunito",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.rtt-post.rtt-post .rx .rx-city{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:800 14px/1.2 "Nunito","Nunito RX",sans-serif;color:var(--grn)!important;text-decoration:underline;text-underline-offset:3px}
+.rtt-post.rtt-post .rx .rx-cl{margin:16px 0 0!important;font:800 13px/1.3 "Nunito","Nunito RX",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .rx-chips--sm{margin-top:8px!important}.rx-chips--sm .rx-chip{min-height:34px;font-size:12.5px}
 .rtt-post.rtt-post .rx .rx-h3{margin:26px 0 10px!important;font-size:21px!important}
 .rx-dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;align-items:start}
@@ -467,7 +500,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .rx .rx-grp li a{display:inline-flex;align-items:center;min-height:32px}.rx-grp li::before{display:none!important}
 .rtt-post.rtt-post .rx .rx-grp a{color:var(--ink)!important;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .rx-grp li small{color:var(--mut)}
-@media (max-width:560px){.rx-cards--sec>li:nth-child(n+4){display:none}.rx-chips--sm>li:nth-child(n+7){display:none}.rx-s.is-open .rx-chips--sm>li{display:block}.rx-s.is-open .rx-cards--sec>li{display:block}.rx-show{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font:800 14.5px/1 "Nunito",sans-serif;color:var(--ink);cursor:pointer}.rx-s.is-open .rx-show{display:none}.rx-qt small{display:none}}
+@media (max-width:560px){.rx-cards--sec>li:nth-child(n+4){display:none}.rx-chips--sm>li:nth-child(n+7){display:none}.rx-s.is-open .rx-chips--sm>li{display:block}.rx-s.is-open .rx-cards--sec>li{display:block}.rx-show{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font:800 14.5px/1 "Nunito","Nunito RX",sans-serif;color:var(--ink);cursor:pointer}.rx-s.is-open .rx-show{display:none}.rx-qt small{display:none}}
 @media (max-width:560px){.rx{padding:calc(max(var(--header-height,108px),108px) + 12px) 12px 48px!important}.rx-hero{padding:20px 16px}.rx-btn{flex:1 1 auto}.rx-band{padding:18px}}`;
 
 const GRP = (g) => `<details class="rx-grp"><summary><b>${esc(g.label)}</b> <small>${plural(g.guides.length, "city", "cities")} · ${fmtN(g.n)} experiences</small></summary><ul>${g.guides.map((c) => `<li><a href="${esc(c.path)}">${esc(c.name)}</a> <small>${fmtN(c.n)}</small></li>`).join("")}</ul></details>`;
@@ -489,32 +522,37 @@ function sectionOf(key) { return EXP_SECTIONS.find((s) => s.key === key); }
 
 let GUIDE_NAMES = new Map();
 function whyHtml(n) {
-  return `<dl class="rx-why"><div><dt>Why we picked it</dt><dd>${esc(n.why)}</dd></div><div><dt>Best for</dt><dd>${esc(n.best)}</dd></div><div><dt>Good to know</dt><dd>${esc(n.know)}</dd></div></dl>`;
+  return `<dl class="rx-why"><div><dt>Why we picked it</dt><dd>${esc(n.why)}</dd></div><div><dt>Best for</dt><dd>${esc(n.best)}</dd></div><div><dt>Good to know</dt><dd>${esc(n.know)}</dd></div></dl><button type="button" class="rx-wmore" data-rx-wmore aria-expanded="false">More about this pick</button>`;
 }
-function cardHtml(o, from) {
+const SHARE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+const shareBtn = (name) => `<button type="button" class="rx-share" data-rx-share aria-label="Share ${esc(name)}">${SHARE_SVG}<span>Share</span></button>`;
+export function cardHtml(o, from) {
   const s = sectionOf(o.sec), href = bookHref(o, from), img = image(o.image);
   const facts = [priceText(o), o.duration, agesText(o.ages), `Next date ${shortDate(o.next)}`].filter(Boolean);
   const few = o.left <= 3 ? `<li class="rx-few">Only ${o.left === 1 ? "1 date" : o.left + " dates"} left</li>` : "";
   const attrs = `href="${esc(href)}" target="_blank" rel="sponsored nofollow noopener" data-partner="${esc(o.provider)}" data-rx-book="${esc(from)}"`;
-  return `<li data-w="${esc(o.when || "")}" data-a="${esc(o.aud || "")}"><article class="rx-card" id="${esc(cardId(o))}">
-${img ? `<a class="rx-img" ${attrs} tabindex="-1" aria-hidden="true"><img src="${esc(img)}" width="560" height="315" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>` : ""}
+  const up = usdLow(o), ss = srcset(o.image);
+  return `<li data-w="${esc(o.when || "")}" data-a="${esc(o.aud || "")}" data-d="${esc(o.next || "")}" data-p="${up == null ? "" : up}"><article class="rx-card" id="${esc(cardId(o))}">
+${img ? `<a class="rx-img" ${attrs} tabindex="-1" aria-hidden="true"><img src="${esc(img)}"${ss ? ` srcset="${esc(ss)}" sizes="${SIZES}"` : ""} width="640" height="360" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>` : ""}
 <div class="rx-body"><p class="rx-k">${esc(s ? s.short : "Experience")} · ${esc(String(o.place || "").replace(/^Near /, "near "))}</p>
 <h3 class="rx-n">${esc(o.name)}</h3>
 ${from === "exp_picks" && PICK_BY_ID.has(o.id) ? "" : `<p class="rx-b">${esc(o.blurb)}</p>`}
 ${o.operator ? `<p class="rx-op">By ${esc(o.operator)}</p>` : ""}
 ${from === "exp_picks" && PICK_BY_ID.has(o.id) ? whyHtml(PICK_BY_ID.get(o.id)) : ""}
 <ul class="rx-facts">${few}${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-<div class="rx-acts"><a class="rx-go" ${attrs}>${esc(o.cta || "Get tickets")}<span class="rx-sr"> for ${esc(o.name)} on ${partnerName(o.provider)} (opens in a new tab)</span></a>${o.city_path && GUIDE_NAMES.get(o.city_path) ? `<a class="rx-city" href="${esc(o.city_path)}">More in ${esc(GUIDE_NAMES.get(o.city_path))}</a>` : ""}</div></div></article></li>`;
+<div class="rx-acts"><a class="rx-go" ${attrs}>${esc(o.cta || "Get tickets")}<span class="rx-sr"> for ${esc(o.name)} on ${partnerName(o.provider)} (opens in a new tab)</span></a>${o.city_path && GUIDE_NAMES.get(o.city_path) ? `<a class="rx-city" href="${esc(o.city_path)}">More in ${esc(GUIDE_NAMES.get(o.city_path))}</a>` : ""}${shareBtn(o.name)}</div></div></article></li>`;
 }
 
-const thumb = (img) => !img ? "" : /^https:\/\//.test(img) ? img : `https://cdn.filestackcontent.com/resize=width:120,height:120,fit:crop/${img}`;
+const thumb = (img) => !img ? "" : /^https:\/\//.test(img) ? img : `https://cdn.filestackcontent.com/resize=width:112,height:112,fit:crop/output=format:webp,quality:70/${img}`;
 // A section folded to a teaser: heading, one line on what is inside, the count and three photos. Opening it shows the
-// cards (they are in the HTML either way, for search and for the structured data) and adds one ad unit.
+// cards and adds one ad unit. Dec 10 2026 (PageSpeed: 4,077 elements, Speed Index 11.5 s): the cards wait in a <template>
+// until the section is opened or a filter needs them, so the first load builds about a quarter of the page; every card is
+// still in the structured data and the .md copy.
 function fold(key, title, sub, cards, inner) {
   const th = cards.filter((o) => o.image).slice(0, 3).map((o) => `<img src="${esc(thumb(o.image))}" alt="" width="56" height="56" loading="lazy" decoding="async" onerror="this.remove()">`).join("");
   return `<section class="rx-s rx-fold" id="${key}" aria-labelledby="rx-h-${key}"><details class="rx-d" data-rx-sec="${key}"><summary class="rx-sum"><span class="rx-sumt"><h2 class="rx-h2" id="rx-h-${key}">${esc(title)}</h2>
 <p class="rx-sub">${sub}</p><span class="rx-tease"><span class="rx-open">See ${cards.length === 1 ? "our pick" : `our ${cards.length} picks`}</span><span class="rx-close">Hide</span><span class="rx-fm" data-rx-fm></span></span></span>${th ? `<span class="rx-th" aria-hidden="true">${th}</span>` : ""}</summary>
-<div class="rx-in">${inner}<div class="rx-ad" data-rx-ad></div></div></details></section>`;
+<div class="rx-in"><template data-rx-tpl>${inner}</template><div class="rx-ad" data-rx-ad></div></div></details></section>`;
 }
 function tileHtml(s) {
   const href = s.page ? s.page : s.printed ? `#${s.key}` : "/christmas-events-for-kids?q=" + encodeURIComponent(s.q);
@@ -581,9 +619,13 @@ export function bodyHtml(M, opts = {}) {
 <aside class="rx-rail rx-rail--l" aria-label="Advertisement">${vbanner(120, 600, "banner3")}</aside>
 <aside class="rx-rail rx-rail--r" aria-label="Advertisement">${vbanner(120, 600, "banner2")}</aside>
 <div class="rx-filt" data-rx-filt role="region" aria-label="Filter experiences">
+<div class="rx-fg rx-fg--x"><button type="button" class="rx-chip rx-chip--ic" data-rx-bnear aria-label="Show experiences near me">${PIN_SVG}<span>Near me</span></button><button type="button" class="rx-chip rx-chip--reset" data-rx-reset hidden>Reset <span data-rx-nact></span></button></div>
 <div class="rx-fg" role="group" aria-labelledby="rx-fl-w"><span id="rx-fl-w">When</span>${[["", "Any day"], ["w", "This weekend"], ["x", "Before Christmas"], ["c", "Christmas week"], ["a", "After Christmas"]].filter(([k]) => sea.on || k === "" || k === "w").map(([k, l]) => `<button type="button" class="rx-chip" data-rx-w="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
 <div class="rx-fg" role="group" aria-labelledby="rx-fl-a"><span id="rx-fl-a">Who</span>${[["", "Anyone"], ["little", "Little kids"], ["family", "Families"], ["date", "Date night"]].map(([k, l]) => `<button type="button" class="rx-chip" data-rx-a="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
+<div class="rx-fg" role="group" aria-labelledby="rx-fl-p"><span id="rx-fl-p">Price</span>${[["", "Any price"], ["25", "Under $25"], ["50", "Under $50"], ...(M.all.some((o) => usdLow(o) === 0) ? [["0", "Free"]] : [])].map(([k, l]) => `<button type="button" class="rx-chip" data-rx-p="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
+<div class="rx-fg" role="group" aria-labelledby="rx-fl-s"><span id="rx-fl-s">Sort</span>${[["", "Our order"], ["soon", "Soonest"], ["cheap", "Cheapest"], ["near", "Nearest"]].map(([k, l]) => `<button type="button" class="rx-chip" data-rx-s="${k}" aria-pressed="${k ? "false" : "true"}"${k === "near" ? " hidden" : ""}>${l}</button>`).join("")}</div>
 <p class="rx-fine" data-rx-fcount aria-hidden="true"></p></div>
+<button type="button" class="rx-top" data-rx-top hidden aria-label="Back to top">↑</button>
 <p class="rx-fcm" data-rx-fcm role="status" aria-live="polite"></p>
 ${sea.on ? `<section class="rx-train" id="train" aria-labelledby="rx-h-train">
 <div class="rx-trow"><span class="rx-tico" aria-hidden="true">${TRAIN_SVG}</span>
@@ -646,16 +688,16 @@ var CUR=${JSON.stringify(CUR)};function e(s){return String(s==null?'':s).replace
 function ga(n,p){try{window.gtag&&window.gtag('event',n,Object.assign({transport_type:'beacon'},p||{}))}catch(x){}}
 R.addEventListener('click',function(ev){var sh=ev.target.closest&&ev.target.closest('[data-rx-show]');if(sh){var sc=sh.closest('.rx-s');sc.classList.add('is-open');sh.setAttribute('aria-expanded','true');var li=sc.querySelectorAll('.rx-cards--sec>li')[3];if(li){var g=li.querySelector('.rx-go');if(g)g.focus()}return}var a=ev.target.closest&&ev.target.closest('[data-rx-book]');if(a)ga('experience_book',{section:a.getAttribute('data-rx-book'),partner:a.getAttribute('data-partner')})});
 var nb=R.querySelector('[data-rx-near]'),nt=R.querySelector('[data-rx-near-t]'),box=R.querySelector('#near'),out=R.querySelector('[data-rx-near-out]'),sub=R.querySelector('[data-rx-near-sub]');
-function card(o){var img=o.image?'<a class="rx-img" href="'+e(o.book)+'" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><img src="'+e(o.image)+'" alt="" loading="lazy" width="560" height="315" onerror="this.parentNode.remove()"></a>':'';
+function card(o){var img=o.image?'<a class="rx-img" href="'+e(o.book)+'" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><img src="'+e(o.image)+'"'+(o.srcset?' srcset="'+e(o.srcset)+'" sizes="${SIZES}"':'')+' alt="" loading="lazy" decoding="async" width="640" height="360" onerror="this.parentNode.remove()"></a>':'';
 var f=[o.price,o.duration,o.ages,o.next?('Next date '+new Date(o.next+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})):'',o.mi?(o.mi+' mi away'):''].filter(Boolean);
 var few=o.left&&o.left<=3?'<li class="rx-few">Only '+(o.left===1?'1 date':o.left+' dates')+' left</li>':'';
-return '<li data-w="'+e(o.w||'')+'" data-a="'+e(o.a||'')+'"><article class="rx-card">'+img+'<div class="rx-body"><p class="rx-k">'+e(o.sec)+' · '+e((o.place||'').replace(/^Near /,'near '))+'</p><h3 class="rx-n">'+e(o.name)+'</h3>'+(o.blurb?'<p class="rx-b">'+e(o.blurb)+'</p>':'')+'<ul class="rx-facts">'+few+f.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ul><div class="rx-acts"><a class="rx-go" href="'+e(o.book)+'" target="_blank" rel="sponsored nofollow noopener" data-rx-book="exp_near" data-partner="'+e(o.partner)+'">'+e(o.cta)+'</a>'+(o.guide&&o.guideName?'<a class="rx-city" href="'+e(o.guide)+'">More in '+e(o.guideName)+'</a>':'')+'</div></div></article></li>'}
+return '<li data-w="'+e(o.w||'')+'" data-a="'+e(o.a||'')+'" data-d="'+e(o.next||'')+'" data-p="'+(o.p==null?'':e(o.p))+'" data-mi="'+e(o.mi||'')+'"><article id="n'+e(o.cid||'')+'" class="rx-card">'+img+'<div class="rx-body"><p class="rx-k">'+e(o.sec)+' · '+e((o.place||'').replace(/^Near /,'near '))+'</p><h3 class="rx-n">'+e(o.name)+'</h3>'+(o.blurb?'<p class="rx-b">'+e(o.blurb)+'</p>':'')+'<ul class="rx-facts">'+few+f.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ul><div class="rx-acts"><a class="rx-go" href="'+e(o.book)+'" target="_blank" rel="sponsored nofollow noopener" data-rx-book="exp_near" data-partner="'+e(o.partner)+'">'+e(o.cta)+'</a>'+(o.guide&&o.guideName?'<a class="rx-city" href="'+e(o.guide)+'">More in '+e(o.guideName)+'</a>':'')+'<button type="button" class="rx-share" data-rx-share aria-label="Share '+e(o.name)+'">${SHARE_SVG}<span>Share</span></button></div></div></article></li>'}
 function paint(j,exact){if(!j||!j.offers||!j.offers.length){if(exact){box.hidden=false;sub.textContent='';out.innerHTML='<p>We do not have experiences to book within about 40 miles of you yet. Try searching a bigger city nearby, or see <a href="/christmas-events-for-kids">free Christmas events near you</a>.</p>'}return false}
 var w=j.where&&!exact?(' around '+e(j.where)):exact?' of you':'';box.hidden=false;
-sub.innerHTML=e(j.n)+' to book within about 40 miles'+w+'.'+(exact?'':' <button type="button" class="rx-lnk" data-rx-exact>Use my exact location</button>');
+sub.innerHTML=e(j.n)+' to book within about 40 miles'+w+'.';var ex=exact?'':'<div class="rx-exact"><p>Based on your internet connection, so it can be off by a town or two.</p><button type="button" class="rx-btn rx-btn--sm" data-rx-exact>${PIN_SVG}<span>Use my exact location</span></button></div>';
 var ks=(j.kinds||[]).map(function(k){return '<li><a class="rx-chip" href="#'+e(k.key)+'">'+e(k.label)+' <small>'+e(k.n)+'</small></a></li>'}).join('');
-out.innerHTML='<ul class="rx-cards" id="rx-near-cards" data-rx-clip="12" data-rx-label="near you" data-rx-ga="experience_near_more">'+j.offers.map(card).join('')+'</ul><p class="rx-nmore" hidden><button type="button" class="rx-btn rx-btn--ghost" data-rx-nmore aria-controls="rx-near-cards"></button></p>'+(j.guide?'<p class="rx-fine"><a class="rx-more" href="'+e(j.guide.path)+'">Everything in '+e(j.guide.name)+': experiences and free Christmas events →</a></p>':'')+(ks?'<ul class="rx-chips rx-chips--sm" aria-label="Kinds near you">'+ks+'</ul>':'');
-var x=sub.querySelector('[data-rx-exact]');if(x)x.addEventListener('click',exactLoc);if(R.__rxApply)R.__rxApply();return true}
+out.innerHTML=ex+'<ul class="rx-cards" id="rx-near-cards" data-rx-clip="12" data-rx-label="near you" data-rx-ga="experience_near_more">'+j.offers.map(card).join('')+'</ul><p class="rx-nmore" hidden><button type="button" class="rx-btn rx-btn--ghost" data-rx-nmore aria-controls="rx-near-cards"></button></p>'+(j.guide?'<p class="rx-fine"><a class="rx-more" href="'+e(j.guide.path)+'">Everything in '+e(j.guide.name)+': experiences and free Christmas events →</a></p>':'')+(ks?'<ul class="rx-chips rx-chips--sm" aria-label="Kinds near you">'+ks+'</ul>':'');
+var x=out.querySelector('[data-rx-exact]')||sub.querySelector('[data-rx-exact]');if(x)x.addEventListener('click',exactLoc);var sn=R.querySelector('[data-rx-s="near"]');if(sn)sn.hidden=false;soon(box);order();if(R.__rxApply)R.__rxApply();return true}
 function get(q,exact){return fetch('/experiences/near.json'+(q||''),{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){var ok=paint(j,exact);if(ok)ga('experience_near_shown',{exact:!!exact,n:j.n});return ok})}
 function jump(){box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'})}
 function exactLoc(){if(!navigator.geolocation){out.innerHTML='<p>Your browser cannot share a location. <a href="/christmas-events-for-kids" data-rtt-ss-open data-rtt-ss-how="exp_near_fail">Search your city or ZIP</a> instead.</p>';jump();return}
@@ -683,12 +725,40 @@ function clipList(ul){var n=+ul.getAttribute('data-rx-clip')||12,open=ul.getAttr
 var p=ul.nextElementSibling,b=p&&p.querySelector('[data-rx-nmore]');if(!b)return;p.hidden=open||lis.length<=n;b.textContent='See all '+lis.length+' '+(ul.getAttribute('data-rx-label')||'')}
 function clipNear(){[].forEach.call(R.querySelectorAll('ul[data-rx-clip]'),clipList)}
 R.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-rx-nmore]');if(!b)return;var ul=document.getElementById(b.getAttribute('aria-controls'));if(!ul)return;var first=ul.querySelector('li.rx-clip');ul.setAttribute('data-open','1');clipList(ul);ga(ul.getAttribute('data-rx-ga')||'experience_more',{});if(first){var a=first.querySelector('a[href],button');if(a)a.focus({preventScroll:true})}});
-function apply(){var shown=0,tot=0;[].forEach.call(R.querySelectorAll('.rx-cards>li[data-w]'),function(li){var ok=(!W||(' '+li.getAttribute('data-w')+' ').indexOf(' '+W+' ')>-1)&&(!A||(' '+li.getAttribute('data-a')+' ').indexOf(' '+A+' ')>-1);li.classList.toggle('rx-off',!ok);tot++;if(ok)shown++});
-[].forEach.call(R.querySelectorAll('.rx-s'),function(sc){if(!sc.querySelector('.rx-cards>li[data-w]'))return;var m=sc.querySelectorAll('.rx-cards>li[data-w]:not(.rx-off)').length;sc.classList.toggle('rx-none',!m);if(W||A)sc.classList.add('is-open');var fm=sc.querySelector('[data-rx-fm]');if(fm)fm.textContent=(W||A)?'· '+m+' fit':''});
-var fm2=R.querySelector('[data-rx-fcm]'),msg=(W||A)?(shown?shown+' of '+tot+' experiences on this page fit. Search your city for more.':'Nothing on this page fits both. Try another day, or search your city.'):'';if(fm2)fm2.textContent=msg;
-clipNear();if(fc)fc.textContent=(W||A)?(shown?shown+' of '+tot+' experiences on this page fit. Search your city for more.':'Nothing on this page fits both. Try another day, or search your city.'):''}
-[].forEach.call(R.querySelectorAll('[data-rx-w],[data-rx-a]'),function(b){b.addEventListener('click',function(){var isW=b.hasAttribute('data-rx-w'),v=b.getAttribute(isW?'data-rx-w':'data-rx-a');if(isW)W=v;else A=v;
-[].forEach.call(R.querySelectorAll(isW?'[data-rx-w]':'[data-rx-a]'),function(x){x.setAttribute('aria-pressed',String(x===b))});apply();ga('experience_filter',{when:W||'any',who:A||'anyone'})})});
+/* Dec 10 2026: filters When, Who, Price and a Sort; Reset; section cards hydrate from their <template> on demand. */
+var P='',S='';
+function hydrate(sc){var did=0;[].forEach.call((sc||R).querySelectorAll('template[data-rx-tpl]'),function(t){t.parentNode.replaceChild(t.content.cloneNode(true),t);did=1});if(did){soon(sc||R);order()}}
+function fitP(li){if(!P)return true;var v=li.getAttribute('data-p');if(v===''||v==null)return false;v=+v;return P==='0'?v===0:v<+P}
+function nAct(){return (W?1:0)+(A?1:0)+(P?1:0)+(S?1:0)}
+function apply(){var any=W||A||P;if(any)hydrate();var shown=0,tot=0;[].forEach.call(R.querySelectorAll('.rx-cards>li[data-w]'),function(li){var ok=(!W||(' '+li.getAttribute('data-w')+' ').indexOf(' '+W+' ')>-1)&&(!A||(' '+li.getAttribute('data-a')+' ').indexOf(' '+A+' ')>-1)&&fitP(li);li.classList.toggle('rx-off',!ok);tot++;if(ok)shown++});
+[].forEach.call(R.querySelectorAll('.rx-s'),function(sc){if(!sc.querySelector('.rx-cards>li[data-w]'))return;var m=sc.querySelectorAll('.rx-cards>li[data-w]:not(.rx-off)').length;sc.classList.toggle('rx-none',!m);if(any){sc.classList.add('is-open');var d=sc.querySelector('details[data-rx-sec]');if(d&&!d.open)d.open=true}var fm=sc.querySelector('[data-rx-fm]');if(fm)fm.textContent=any?'· '+m+' fit':''});
+var msg=any?(shown?shown+' of '+tot+' experiences on this page fit.':'Nothing on this page fits all of these. Try another day or price, or Reset.'):'',fm2=R.querySelector('[data-rx-fcm]');if(fm2)fm2.textContent=msg;
+var rs=R.querySelector('[data-rx-reset]'),na=nAct();if(rs){rs.hidden=!na;rs.querySelector('[data-rx-nact]').textContent='('+na+')'}
+clipNear();if(fc)fc.textContent=msg}
+function key(li,by){if(by==='soon')return li.getAttribute('data-d')||'9999-99';if(by==='cheap'){var v=li.getAttribute('data-p');return v===''||v==null?1e9:+v}if(by==='near'){var m=li.getAttribute('data-mi');return m?+m:1e9}return +li.getAttribute('data-i')}
+function order(){[].forEach.call(R.querySelectorAll('ul.rx-cards'),function(ul){var lis=[].slice.call(ul.children);if(!lis.length||!lis[0].hasAttribute('data-w'))return;lis.forEach(function(li,i){if(!li.hasAttribute('data-i'))li.setAttribute('data-i',i)});
+var by=S==='near'&&!lis[0].hasAttribute('data-mi')?'':S;lis.sort(function(a,b){var x=key(a,by),y=key(b,by);return x<y?-1:x>y?1:(+a.getAttribute('data-i'))-(+b.getAttribute('data-i'))});lis.forEach(function(li){ul.appendChild(li)})});clipNear()}
+function press(attr,b){[].forEach.call(R.querySelectorAll('['+attr+']'),function(x){x.setAttribute('aria-pressed',String(x===b))})}
+R.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-rx-w],[data-rx-a],[data-rx-p],[data-rx-s],[data-rx-reset],[data-rx-bnear]');if(!b||!R.contains(b))return;
+if(b.hasAttribute('data-rx-bnear')){exactLoc();return}
+if(b.hasAttribute('data-rx-reset')){W=A=P=S='';['data-rx-w','data-rx-a','data-rx-p','data-rx-s'].forEach(function(at){press(at,R.querySelector('['+at+'=""]'))});order();apply();ga('experience_filter_reset',{});return}
+if(b.hasAttribute('data-rx-s')){S=b.getAttribute('data-rx-s');press('data-rx-s',b);if(S)hydrate();order();apply();ga('experience_sort',{by:S||'ours'});return}
+if(b.hasAttribute('data-rx-p')){P=b.getAttribute('data-rx-p');press('data-rx-p',b)}else if(b.hasAttribute('data-rx-w')){W=b.getAttribute('data-rx-w');press('data-rx-w',b)}else{A=b.getAttribute('data-rx-a');press('data-rx-a',b)}
+apply();ga('experience_filter',{when:W||'any',who:A||'anyone',price:P||'any'})});
+/* Today and Tomorrow tags from the next open date, in the visitor's own day */
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var T0=new Date(),TD=ymd(T0),TM=ymd(new Date(T0.getFullYear(),T0.getMonth(),T0.getDate()+1));
+function soon(root){[].forEach.call((root||R).querySelectorAll('.rx-cards>li[data-d]'),function(li){if(li.__s)return;li.__s=1;var d=li.getAttribute('data-d'),t=d===TD?'Today':d===TM?'Tomorrow':'';if(!t)return;var f=li.querySelector('.rx-facts');if(f)f.insertAdjacentHTML('afterbegin','<li class="rx-soon">'+t+'</li>')})}
+/* Share: the phone's share sheet, or copy the link */
+R.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-rx-share]');if(!b)return;var c=b.closest('.rx-card'),n=c&&c.querySelector('.rx-n'),k=c&&c.querySelector('.rx-k');var id=c&&c.id?c.id.replace(/^n(?=x-)/,''):'';var url=location.origin+location.pathname+(id?'#'+id:'');var data={title:n?n.textContent:'Christmas experience',text:(n?n.textContent:'')+(k?' ('+k.textContent+')':'')+' on Rally Takes the Train',url:url};
+ga('experience_share',{item_name:data.title,how:navigator.share?'sheet':'copy'});if(navigator.share){navigator.share(data).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){var sp=b.querySelector('span');if(sp){sp.textContent='Link copied';setTimeout(function(){sp.textContent='Share'},2000)}})}});
+/* Picks: "More about this pick" on phones */
+R.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-rx-wmore]');if(!b)return;var dl=b.previousElementSibling,o=dl.classList.toggle('is-open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'Less':'More about this pick'});
+/* Back to top, after two screens */
+var tb2=R.querySelector('[data-rx-top]'),topOn=false;if(tb2){tb2.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});ga('experience_top',{})});addEventListener('scroll',function(){var on=scrollY>innerHeight*2;if(on!==topOn){topOn=on;tb2.hidden=!on}},{passive:true})}
+/* A shared link to a card: open its section, scroll to it, mark it */
+function toHash(){var h=location.hash;if(!/^#x-[a-z0-9-]+$/.test(h))return;if(!document.getElementById(h.slice(1)))hydrate();var c=document.getElementById(h.slice(1));if(!c){var nb2=R.querySelector('#near');return}var d=c.closest('details');if(d&&!d.open)d.open=true;var li=c.closest('li');if(li){li.classList.remove('rx-clip','rx-off')}c.classList.add('rx-hit');setTimeout(function(){c.scrollIntoView({block:'center'})},60)}
+toHash();addEventListener('hashchange',toHash);soon(R);
 R.__rxApply=apply;clipNear();
 /* Keep the filter bar tight under the site header, whatever height the header and the nav bar have right now */
 var bar=R.querySelector('[data-rx-filt]'),tk=0;
@@ -700,8 +770,8 @@ var asLoaded=0;function adIn(d){var box=d.querySelector('[data-rx-ad]');if(!box|
 if(!asLoaded){asLoaded=1;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AS_CLIENT}';document.head.appendChild(sc)}
 box.innerHTML='<small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${AS_LAYOUT}" data-ad-client="${AS_CLIENT}" data-ad-slot="${AS_SLOT}"></ins>';
 try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(x){}}
-[].forEach.call(R.querySelectorAll('details[data-rx-sec]'),function(d){d.addEventListener('toggle',function(){if(!d.open)return;adIn(d);ga('experience_section_open',{section:d.getAttribute('data-rx-sec')})})});
-function openTo(h){var t=h&&R.querySelector(h);var d=t&&t.querySelector('details[data-rx-sec]');if(d&&!d.open)d.open=true}
+[].forEach.call(R.querySelectorAll('details[data-rx-sec]'),function(d){d.addEventListener('toggle',function(){if(!d.open)return;hydrate(d);adIn(d);ga('experience_section_open',{section:d.getAttribute('data-rx-sec')})})});
+function openTo(h){if(!/^#[a-z][\w-]*$/.test(h||''))return;var t=R.querySelector(h);var d=t&&t.querySelector('details[data-rx-sec]');if(d&&!d.open)d.open=true}
 R.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 /* Dec 10 2026: one GA4 event per paid booking click, named by seller (GA4 names allow letters, digits and underscores
    only): experiences_fareharbor_paid and experiences_viator_paid. Capture phase, so it fires before the booking sheet
@@ -830,7 +900,7 @@ export function nearFrom(M, pt, where) {
     kinds: EXP_SECTIONS.filter((s) => secs[s.key]).map((s) => ({ key: s.key, label: s.short, n: secs[s.key] })),
     offers: out.map(({ o, km }) => ({
       name: o.name, place: o.place, blurb: o.ok ? o.blurb : "", price: priceText(o), duration: o.duration || "", ages: agesText(o.ages),
-      next: o.next, mi: Math.max(1, Math.round(km * 0.621)), image: image(o.image), book: bookHref(o, "exp_near"), partner: o.provider,
+      next: o.next, mi: Math.max(1, Math.round(km * 0.621)), image: image(o.image), srcset: srcset(o.image), p: usdLow(o), cid: cardId(o), book: bookHref(o, "exp_near"), partner: o.provider,
       cta: o.cta || "Get tickets", w: o.when, a: o.aud, left: o.left, sec: (sectionOf(o.sec) || {}).short || "Experience", guide: o.city_path || "", guideName: GUIDE_NAMES.get(o.city_path) || "",
     })),
   };

@@ -152,6 +152,10 @@ export const FLAGSHIP_PAGES = [
   // Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md)
   "/kentucky-events/lexington/best-christmas-activities",
   "/kentucky-events/best-christmas-activities",
+  // Dec 10 2026: Iowa region guides and state guide (docs/iowa-regions.md)
+  "/iowa-events/quad-cities/best-christmas-activities",
+  "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities",
+  "/iowa-events/best-christmas-activities",
   "/new-york-events/nyc-boroughs/best-christmas-activities",
   "/new-york-events/long-island/best-christmas-activities",
   "/new-york-events/westchester-hudson-valley/best-christmas-activities",
