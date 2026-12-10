@@ -375,3 +375,12 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | The importer dropped the Longmont parade (its event page had no about text) and two events that share a host page and first date with another card. | Read `events_left.json` for "missing town, text or host link" and "already on a guide", and restore real events in `ev_extra.py` (write the text from the host). |
 | The same event had two event pages (the town's and the chamber's). | Scan the cards for the same town, first date and name words before building (`_DUP` in `ev_co_all.py`). |
 | A card's host link was a FareHarbor booking page without the affiliate code. | `ev_co_all.py` adds the code to every FareHarbor host link; the gate's FareHarbor check catches the rest. |
+## 15. Learnings (Maryland, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| "-md" is also Moldova. | `rfLiveCities` leaves Moldovan hubs out of "-md" (`MD_MOL`); `mdredirects.test.mjs` checks it. |
+| The Baltimore city guide already carried the suburbs' headline events (Merriweather, the Eastport parade, the Timonium lights), so the importer skipped them and two regions had no lead. | Import those cards again with an empty guides folder (`events_extra.json`) and reuse them, as Washington did. |
+| `ev_import_state.py` names its left-out file by replacing "events_import" in `--out`: an `--out` without that word overwrote the output with the left-out list. | Always pass an `--out` path ending in `events_import.json` (a scratch folder for extra runs). |
+| Event pages cut their first sentence at an abbreviation (Dr. Seuss, Mr. and Mrs. Claus, Robert E. Parilla), and builders cut FAQ tips at "Mrs.". | Scan bodies for a lowercase or mid-sentence start and tips whose first sentence ends in an abbreviation (`_FIRST` in `ev_md_all.py`). |
+| A weekend `seo` name of two places ("Bethesda and Rockville") made the title drop its count; a two-word landmark built from a generic name ("Kahler Hall Brunch with Santa") lost its place words in the description. | One place in `seo`; check every weekend test before the gate. |

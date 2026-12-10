@@ -1,0 +1,254 @@
+{
+"/maryland-events/annapolis-columbia/best-christmas-activities": [
+{
+"slug": "eastport-yacht-club-lights-parade-annapolis-md",
+"raw_name": "Eastport Yacht Club Lights Parade",
+"town": "Annapolis",
+"tag": "Boat parade",
+"venue": "Annapolis City Dock",
+"street": "1 Dock St",
+"loc": "Annapolis",
+"zip": "21401",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026",
+"cost": "Free to watch",
+"free": true,
+"ages": "For all ages",
+"body": [
+"The 44th Annual EYC Lights Parade starts at 6 pm on Saturday, December 12, 2026. Sail and power boats of all sizes, strung with thousands of colored lights, parade through Annapolis Harbor for two hours. The parade began in 1981, when Eastport Yacht Club members Jim and Shirley Langer lit up their boat on Spa Creek and cruised the harbor singing carols, and it is an Official Maryland Winter Celebration.",
+"The route covers Spa Creek and the harbor between downtown Annapolis and Eastport, so you can watch from many public spots. Visit Annapolis lists the parade as free. Eastport Yacht Club expects tens of thousands of spectators, so plan for traffic before and after."
+],
+"tip": "Pick your spot before 6 pm and dress for wind: Eastport Yacht Club says the Spa Creek Bridge has the best view on a still night but is very cold when it is windy. With little ones, City Dock lets kids see each boat twice, coming in and going back out.",
+"host": [
+"Produced by Eastport Yacht Club",
+"https://eyclightsparade.org/spectators/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Eastport Yacht Club Lights Parade in Annapolis",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1 Dock St, Annapolis, MD 21401",
+"from": "/christmas-events/annapolis-md"
+},
+{
+"slug": "merriweather-symphony-of-lights-columbia-md",
+"raw_name": "Merriweather Symphony of Lights",
+"town": "Columbia",
+"tag": "Holiday lights",
+"venue": "Merriweather Post Pavilion",
+"street": "10475 Little Patuxent Pkwy",
+"loc": "Columbia",
+"zip": "21044",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2027-01-02"
+]
+],
+"when": "November 27, 2026 to January 2, 2027, open most nights and all holidays. See the host page for nightly hours and walk-through dates",
+"cost": "$25 per vehicle for the drive-through",
+"free": false,
+"ages": "All ages",
+"body": [
+"The 2026 season runs November 27, 2026 to January 2, 2027, and families stay in the car the whole way.",
+"There are also walk-through nights for seeing the lights on foot, and a spot-the-letters contest to play from the car. A portion of the proceeds supports Howard County General Hospital."
+],
+"tip": "The drive-through line begins at Hickory Ridge Rd and Broken Land Pkwy. The display runs in rain or snow, and limos, buses and dual-axle vehicles are not allowed.",
+"host": [
+"Merriweather Symphony of Lights",
+"https://www.merriweatherlights.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Merriweather Symphony of Lights in Columbia",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10475 Little Patuxent Pkwy, Columbia, MD 21044",
+"from": "/christmas-events/columbia-md"
+}
+],
+"/maryland-events/best-christmas-activities": [
+{
+"slug": "winter-wonderland-in-bel-air-downtown-bel-air-md",
+"raw_name": "Winter Wonderland in Bel Air",
+"town": "downtown Bel Air",
+"tag": "Christmas lights",
+"venue": "Christmas in Bel Air (Town of Bel Air), Historic downtown Bel Air",
+"street": "downtown Bel Air",
+"loc": "downtown Bel Air",
+"zip": "21014",
+"d": [
+[
+"2026-11-28",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 5 to 8 pm; Saturday, December 5, 2026, 5 to 8 pm; Saturday, December 12, 2026, 5 to 8 pm (Downtown lights glow nightly from November 28, 2026 to January 3, 2027. Santa visits and carriage rides run 5 to 8 pm on the Saturdays; on December 5 Main Street is closed to vehicles from 4 to 8 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Downtown Bel Air lights up on Saturday, Nov 28, 2026, and the lights stay on nightly from 5 to 11 p.m. through Jan 3. Saturday nights bring live music and carolers from 5 to 8 p.m. on Nov 28, Dec 5 and Dec 12, along with visits with Santa and the Snow Sisters, 5 to 8 p.m.",
+"Horse-drawn carriage rides are complimentary on Saturdays through Dec 12, starting at 5:30 p.m. Winter Wonderland Express train rides at Old Fields Park are free on Nov 28, Dec 5 and Dec 12, 5 to 8 p.m., and the Christmas-themed train garden is open Saturdays from 2 to 8 p.m. Parking is free after 5 p.m. and on weekends."
+],
+"tip": "Sign up in person at the Armory at 4 pm for a carriage time slot, then shop and eat while you wait.",
+"host": [
+"Christmas in Bel Air (Town of Bel Air)",
+"https://christmasinbelair.com/winterwonderland-2/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Wonderland in Bel Air in downtown Bel Air",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "downtown Bel Air, MD 21014",
+"from": "/christmas-events/bel-air-md"
+},
+{
+"slug": "maryland-holiday-light-spectacular-timonium-md",
+"raw_name": "Maryland Holiday Light Spectacular",
+"town": "Timonium",
+"tag": "Lights",
+"venue": "Maryland State Fairgrounds",
+"street": "2200 York Road",
+"loc": "Timonium",
+"zip": "21093",
+"d": [
+[
+"2026-12-03",
+"17:30",
+"21:30",
+"2026-12-06"
+],
+[
+"2026-12-10",
+"17:30",
+"21:30",
+"2026-12-13"
+],
+[
+"2026-12-17",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-20",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-21",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-22",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-23",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-24",
+"17:30",
+"19:30",
+""
+],
+[
+"2026-12-26",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-27",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-28",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-29",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-30",
+"17:30",
+"21:30",
+""
+]
+],
+"when": "Thursday, December 3 to Wednesday, December 30, 2026",
+"cost": "Kids $10, adults from $10",
+"free": false,
+"ages": "For all ages",
+"body": [
+"Maryland Holiday Light Spectacular is a walk-through light display at the Maryland State Fairgrounds, 2200 York Road in Lutherville-Timonium, Maryland. The trail runs about half a mile and features over a million lights.",
+"Along the route are a winter carnival, a live Santa and the Swiss Holiday Village. Hot cocoa and cider are sold, with prices starting at $5. The 2026 season opens on December 3 and runs through December 30. For the first two weeks it is open Thursday through Sunday, then nightly from December 17 through December 30."
+],
+"tip": "For the lowest price, go after 7:30 pm: everyone is $10 then, and last entry is 9 pm. Most vendors take cards, but the organizer suggests bringing some cash. Every child who wants the Santa Train or carousel needs a ride ticket.",
+"host": [
+"Maryland Holiday Light Spectacular",
+"https://mdholidaylights.com/tickets/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Maryland Holiday Light Spectacular in Timonium",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2200 York Road, Timonium, MD 21093",
+"from": "/christmas-events/frederick-md"
+}
+]
+}
