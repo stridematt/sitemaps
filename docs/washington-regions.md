@@ -66,12 +66,32 @@ Statewide queries are mostly Christmas trains ("polar express washington state")
 
 | Step | Status |
 |---|---|
-| Split | done Dec 9 |
-| Import, extras, host recheck | done Dec 9 |
-| Build, weekend settings, tests, gate | done Dec 9; gate 10 of 11 (phone runs on the live pages) |
-| PR and SQL | PR open; Matt merges and runs `tools/regions/wa/wa-all.sql` |
-| Publish | after the SQL: create the five guide posts (published, not drafts) from the admin tab; save the Seattle and Tacoma blocks (`pages/*-city-guide-gated.html`) after a backup |
-| Live and phone check | after publishing |
+| Split, import, recheck, build, gate | done Dec 9 (PR #974, merged) |
+| SQL | Matt ran `tools/regions/wa/wa-all.sql` Dec 9 about 15:42 Pacific; D1 shows the five guide rows live and the town pages gone (Perth, Washington PA untouched) |
+| Publish | done Dec 9: five guide posts created published from the Tacoma post (no tags), helper loaded fresh at main 625ac4c; Seattle and Tacoma blocks saved after an IndexedDB backup (`rtt-sqsp-sync`/`backups`, keys `wa-seattle-before-suburb-cards-2026-12-09` and `wa-tacoma-...`), each only after its stored block matched the one built from; the stored blocks now equal the committed files |
+| Live check | done Dec 9 (below) |
+| Phone check | done Dec 9 (`tools/regions/wa/phone.json`); gate 10 of 11, phone fails on a site-wide shift (below) |
+
+### Live check (www, Dec 9 2026)
+
+- Guides, all 200 and indexable: Eastside "Bellevue Christmas Events 2026: 37 Kids Activities, 15 Free"; North Sound "Everett ... 31 Kids Activities, 16 Free";
+  South King County "Kent ... 19 Activities for Kids, 10 Free"; Central "Leavenworth ... 26 Activities, 5 Free"; state "Washington Christmas Events 2026: 208 Activities, 83 Free"
+  (the pool counts every Washington guide). Breadcrumbs: Home > Christmas Events for Kids > Washington > region.
+- Weekend pages, 200 on the first and second visit: Eastside 28, North Sound 24, South King County 13, Central 14, state 140 events (Dec 12 and 13).
+- Seattle 71 cards and Tacoma 47 after the edge cache turned over.
+- Redirects: Bellevue, North Bend to the Eastside; Everett, Bellingham to the North Sound; Kent, Auburn to South King County; Leavenworth,
+  Tri-Cities to Central; Shoreline to Seattle; Puyallup to Tacoma; Vancouver, Olympia, Spokane and `/christmas-events/washington` to the state
+  guide; Kirkland's weekend page to the Eastside weekend page. The state guide's bare address served a cached 404 for about 30 minutes after it
+  was created, then 200. Washington DC, Washington PA, Perth and Bunbury unchanged (200, no redirect).
+- Open: the state weekend page is 2.2 MB of HTML because the pool merges every guide's cards into it (Massachusetts' is 1.98 MB). Google reads
+  the first 2 MB. A Worker change to the pooled weekend page, for every state, not this state's pages.
+
+### Phone check (390px, live)
+
+Weekend pages all CLS 0.01. South King County 0.01, Central 0.07. Eastside 0.75 and North Sound 0.89 (a shift about 4,000 to 5,000px down and one
+at the date-night FAQ `rtt-faq-cp`), and the state guide 0.44 (the planner box `rtt-plan rtt-pz`). The released Massachusetts guides measured the
+same in the same session (North Shore 0.97, the state guide 0.73), so this is the shared guide template, not Washington's pages. Labels at 11px:
+the site-wide verification badge and `rtt-wkx__k` on the state guide.
 
 ## Files
 
