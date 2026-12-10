@@ -59,10 +59,17 @@ export default {
   // state's other guides (serveWeekend, wkPoolMerge); an event on two guides is kept once
   pool: ["/christmas-events/richmond-va", "/christmas-events/northern-virginia-va", "/christmas-events/hampton-roads-va", "/christmas-events/norfolk-va",
     "/christmas-events/virginia-beach-va", "/christmas-events/roanoke-blue-ridge-va"],
+  // Dec 9 2026 (Matt, Search Console): the 50 biggest events, then every guide's own weekend page (as California and Washington)
+  poolTop: 50,
+  // Dec 9 2026 (Matt: "the richmond this weekend page is doing really well"): over 28 days it is the site's best Virginia
+  // weekend page (christmas events near me at 3.1, christmas events richmond va at 4.9, richmond christmas at 1.7, ~50
+  // clicks), while this page has almost no impressions. So Richmond and Ashland's events stay on Richmond's weekend page,
+  // linked from the intro and the region-by-region list, and this page doesn't repeat them (serveWeekend, mdWeekendPage)
+  wkLeave: { bases: ["/christmas-events/richmond-va"], ids: /^ev-(?:richmond|ashland)-/ },
   hub: "richmond-va", lat: 37.75, lng: -78.2, r: 1, city: "Virginia", metro: "richmond", state: "/christmas-events/virginia",
   hood: (pc, area) => area,
-  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for all of Virginia: every Christmas event on our Virginia guides this weekend, from Northern Virginia, Richmond and Hampton Roads to Roanoke, Charlottesville and Danville. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.`,
-    `Virginia is too big for one day, so we would pick one area each day: Ashland and Richmond one day, Charlottesville the other. Each area's own weekend page has more detail, and every guide is linked at the bottom. For two of you, GardenFest at Lewis Ginter is the easy pick.`],
+  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for all of Virginia: the biggest Christmas events on our Virginia guides this weekend, from Northern Virginia and Hampton Roads to Roanoke, Charlottesville and Danville. Richmond and Ashland have their own weekend list, linked at the bottom with every other guide. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.`,
+    `Virginia is too big for one day, so we would pick one area each day: Fredericksburg one day, Charlottesville the other. Each area's own weekend page has more detail, and every guide is linked at the bottom. For two of you, GardenFest at Lewis Ginter is the easy pick.`],
   stay: { "Richmond and Ashland": "Richmond, Virginia", "Charlottesville and the Shenandoah Valley": "Charlottesville, Virginia", "Fredericksburg and Spotsylvania": "Fredericksburg, Virginia",
     "Northern Virginia": "Alexandria, Virginia", "Hampton Roads and Virginia Beach": "Williamsburg, Virginia", "Roanoke, Lynchburg and Danville": "Roanoke, Virginia" },
   stayCity: "Richmond, Virginia",

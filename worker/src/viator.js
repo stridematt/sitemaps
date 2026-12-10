@@ -136,7 +136,9 @@ const keyOf = (d) => d.id ? "d" + d.id : "wk:" + d.wk;
 // the weekend-page cities (src/wk-cities) in the shape the search wants; `first` go to the front of the queue
 export function viatorCities(wk, first = []) {
   const out = (wk || []).map((c) => { const st = String(c.hub || "").split("-").pop(); return { slug: c.hub, city: c.city, lat: c.lat, lng: c.lng, tz: TZ[st] || "America/New_York", region: st.toUpperCase(), guide: c.guide || c.base }; })
-    .filter((c) => c.slug && c.city && c.lat != null);
+    .filter((c) => c.slug && c.city && c.lat != null)
+    // Dec 9 2026: a state guide's weekend page shares its biggest city's hub (Alabama and Birmingham): one place each
+    .filter((c, i, a) => a.findIndex((x) => x.slug === c.slug) === i);
   return out.sort((a, b) => (first.includes(b.slug) - first.includes(a.slug)) || (first.indexOf(a.slug) - first.indexOf(b.slug)));
 }
 /* The queue the cron works through: the generated destination list, with every weekend city on it (a weekend city the

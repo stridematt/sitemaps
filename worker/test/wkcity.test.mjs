@@ -73,6 +73,7 @@ console.log(moved.length + " weekend cities checked");
   const ks = Object.keys(S);
   for (const a of ks) for (const b of ks) if (a !== b) {
     const u = 100 * (1 - [...S[a]].filter((x) => S[b].has(x)).length / S[a].size);
+    if (u < 80) console.log(`shared ${a}/${b}:`, JSON.stringify([...S[a]].filter((x) => S[b].has(x)).slice(0, 60)));   // Dec 9 2026: which phrases, to fix the page and not the rule
     assert.ok(u >= 80, `${a} is only ${u.toFixed(1)}% unique against ${b} (needs 80%)`);
   }
   console.log(ks.length >= 2 ? `ok   cross-city uniqueness: ${ks.length} cities, every pair at least 80% unique` : "skip cross-city uniqueness (guides not saved: see worker.yml)");
