@@ -71,7 +71,12 @@
    box gives way (the clamp in the header grid: 640px from about 1,590px of window, 504px at 1,440, 400px at its narrowest)
    and the bell keeps its words from about 1,330px of window up. Narrower than that it is the round bell. */
 
-const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", "/christmas-eve-tracker", "/best-christmas-gifts-for-kids"];
+// Dec 10 2026 (Matt): "Christmas Experiences" (/experiences, src/experiences.js) next to Christmas Events in the header
+// and below it in the phone menu. It is not in Squarespace's navigation, so the script adds it, copying the Christmas
+// Events item so it looks the same. From 920 to 1199px it reads "Experiences"; from 800 to 919px (where the row is
+// full) it moves into More.
+const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", "/experiences", "/christmas-eve-tracker", "/best-christmas-gifts-for-kids"];
+const XP = { href: "/experiences", label: "Christmas Experiences" };
 
 /* Steady header: shared by the header layer (c = "rtt-hn") and hnSteady (c = "rtt-hs"). See the note above. */
 const STEADY_CSS = (c) => `html.${c} header#header{margin-top:calc(-1*var(--rtt-hn-off,0px))!important}
@@ -174,6 +179,9 @@ ${STEADY_CSS("rtt-hn")}.rtt-hn-ft{display:flex;flex-wrap:wrap;justify-content:ce
 @media (prefers-reduced-motion:reduce){.rtt-hn-more>button:after,html.rtt-hn #header .rtt-ss-btn--m{transition:none!important}}
 /* Remove Ads (Dec 9 2026): never for a pass holder */
 html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af{display:none!important}
+html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
+@media (min-width:800px) and (max-width:919px){html.rtt-hn #header .rtt-hn-xp-row{display:none!important}html.rtt-hn #header .rtt-hn-pop .rtt-hn-xp-more{display:block!important}}
+@media (max-width:1199px){html.rtt-hn #header .header-display-desktop .rtt-hn-cx{display:none}}
 </style><script data-cfasync="false" id="rtt-hn">(function(w,d){
 if(w.__rttHn)return;w.__rttHn=1;
 var R=d.documentElement,PRIMARY=${JSON.stringify(PRIMARY)};
@@ -181,6 +189,13 @@ R.classList.add("rtt-hn");
 function path(a){try{return new URL(a.getAttribute("href")||"",location.href).pathname.replace(/\\/+$/,"")}catch(e){return ""}}
 function kind(it){var a=it.querySelector("a");if(!a)return "";var p=path(a);if(/christmas-live/.test(p))return "live";if(PRIMARY.indexOf(p)>=0)return "main";if(it.classList.contains("user-accounts-link"))return "skip";return "more"}
 function track(n,o){try{w.gtag&&w.gtag("event",n,o||{})}catch(e){}}
+var XP=${JSON.stringify(XP)};
+function xpFrom(ev,where){var it=ev.cloneNode(true),a=it.querySelector("a");if(!a)return null;it.classList.remove("header-nav-item--active");it.classList.remove("header-menu-nav-item--active");a.setAttribute("href",XP.href);a.removeAttribute("aria-current");
+var c=a.querySelector(".header-menu-nav-item-content");if(c)c.textContent=XP.label;else a.innerHTML=where==="nav"?'<span class="rtt-hn-cx">Christmas </span>Experiences':XP.label;
+if(path(a)===location.pathname.replace(/\\/+$/,"")){it.classList.add(where==="menu"?"header-menu-nav-item--active":"header-nav-item--active");a.setAttribute("aria-current","page")}
+a.addEventListener("click",function(){track("nav_experiences_click",{where:where})});it.setAttribute("data-hn-xp",where);return it}
+function addXp(kids,where){var ev=null,has=false;kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a)return;var p=path(a);if(p==="/christmas-events-for-kids")ev=x;if(p===XP.href)has=true});
+if(!ev||has)return null;var it=xpFrom(ev,where);if(it)ev.parentNode.insertBefore(it,ev.nextSibling);return it}
 var popN=0;
 function af(where){var it=d.createElement("div");it.className=(where==="menu"?"container header-menu-nav-item header-menu-nav-item--collection":"header-nav-item header-nav-item--collection")+" rtt-hn-af";
 it.innerHTML='<a href="/ad-free" data-google-vignette="false"'+(where==="menu"?'><div class="header-menu-nav-item-content">Remove Ads</div>':' data-animation-role="header-element">Remove Ads')+"</a>";
@@ -188,6 +203,7 @@ it.firstChild.addEventListener("click",function(){track("nav_remove_ads_click",{
 function desktop(){
 [].forEach.call(d.querySelectorAll("#header .header-display-desktop .header-nav-list"),function(list){
 if(list.getAttribute("data-hn"))return;list.setAttribute("data-hn","1");
+var xpRow=addXp([].slice.call(list.children),"nav");if(xpRow)xpRow.classList.add("rtt-hn-xp-row");
 var items=[].slice.call(list.children).filter(function(x){return x.classList&&x.classList.contains("header-nav-item")}),more=[],live=null;
 items.forEach(function(it){var k=kind(it);if(k==="more")more.push(it);else if(k==="live")live=it});
 items.filter(function(it){return kind(it)==="main"}).sort(function(a,b){return PRIMARY.indexOf(path(a.querySelector("a")))-PRIMARY.indexOf(path(b.querySelector("a")))}).forEach(function(it){list.appendChild(it)});
@@ -199,6 +215,7 @@ var id="rtt-hn-pop"+(++popN),wrap=d.createElement("div"),btn=d.createElement("bu
 wrap.className="rtt-hn-more header-nav-item";btn.type="button";btn.textContent="More";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",id);
 pop.className="rtt-hn-pop";pop.id=id;pop.hidden=true;more.forEach(function(it){pop.appendChild(it)});
 wrap.appendChild(btn);wrap.appendChild(pop);list.appendChild(wrap);
+if(xpRow){var xm=xpRow.cloneNode(true);xm.classList.remove("rtt-hn-xp-row");xm.classList.add("rtt-hn-xp-more");var xa=xm.querySelector("a");if(xa)xa.textContent=XP.label;pop.insertBefore(xm,pop.firstChild)}
 if(afIt){var mq=w.matchMedia?w.matchMedia("(max-width:1199px)"):null,putAf=function(){if(R.classList.contains("rtt-ss-on")&&!(mq&&mq.matches))list.insertBefore(afIt,wrap);else pop.insertBefore(afIt,pop.firstChild)};putAf();
 if(mq){if(mq.addEventListener)mq.addEventListener("change",putAf);else if(mq.addListener)mq.addListener(putAf)}}
 var ref=list.querySelector(":scope>.header-nav-item:not(.header-nav-item--active)>a")||list.querySelector(":scope>.header-nav-item>a");if(ref){var cs=w.getComputedStyle(ref);btn.style.fontFamily=cs.fontFamily;btn.style.fontSize=cs.fontSize;btn.style.fontWeight=cs.fontWeight;btn.style.letterSpacing=cs.letterSpacing;btn.style.color=cs.color}
@@ -215,6 +232,8 @@ pop.addEventListener("click",function(e){var a=e.target.closest("a");if(a)track(
 function phone(){
 [].forEach.call(d.querySelectorAll('.header-menu [data-folder="root"] .header-menu-nav-wrapper'),function(fc){
 if(fc.getAttribute("data-hn"))return;
+if(!fc.querySelector(".header-menu-nav-item"))return;
+addXp([].slice.call(fc.children),"menu");
 var items=[].slice.call(fc.children).filter(function(x){return x.classList&&x.classList.contains("header-menu-nav-item")});
 if(!items.length)return;fc.setAttribute("data-hn","1");
 var first=items[0],main=[],more=[],tail=[];
