@@ -226,6 +226,7 @@ import kentuckyKy from "./kentucky-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
 import mississippiMs from "./mississippi-ms.js";
+import newMexicoNm from "./new-mexico-nm.js";
 import rhodeIslandRi from "./rhode-island-ri.js";
 export const WK_CITIES = [
   akronOh,
@@ -430,5 +431,7 @@ WK_CITIES.push(utahUt);
 WK_CITIES.push(nevadaNv);
 // Dec 10 2026: the Mississippi state guide (docs/mississippi-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(mississippiMs);
+// Dec 10 2026: the New Mexico state guide (docs/new-mexico-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(newMexicoNm);
 // Dec 10 2026: the Rhode Island state guide (docs/rhode-island-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(rhodeIslandRi);
