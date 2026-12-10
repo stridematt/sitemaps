@@ -104,8 +104,10 @@ try {
   assert.ok(t.includes("'Today':d===TM?'Tomorrow'"), "Today and Tomorrow tags");
   assert.ok(t.includes("data-rx-wmore") && t.includes("data-rx-top") && t.includes("data-rx-exact"), "More about this pick, back to top, exact location button");
   assert.ok(t.includes("display=optional") && t.includes('"Nunito RX"'), "fonts never shift the page");
+  assert.ok(t.includes('href="https://go.stay22.com/rallytakesthetrain/kRLpE-uGPn" target="_blank" rel="sponsored nofollow noopener"') && t.includes("Need to book a hotel for Christmas?"), "hotel bar on phones, sponsored link to Stay22");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
+  assert.ok(t.includes('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">') && (t.match(/<meta name="robots"/g) || []).length === 1, "one robots tag: index, large image previews");
   assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
   assert.ok(t.includes("Where can we have breakfast with Santa?") || !rows.some((o) => /breakfast/i.test(o.name || "")), "breakfast with Santa FAQ when the data has one");
   { const q = await X.expServe(req("/experiences?when=w"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
@@ -138,7 +140,7 @@ try {
 }
 // Dec 10 2026: search snippet lengths, and the H1 says what the page is
 assert.ok(X.title(M).length <= 60, "title fits Google: " + X.title(M));
-assert.ok(X.describe(M).length <= 160, "description fits Google: " + X.describe(M).length);
+assert.ok(X.describe(M).length <= 160 && /breakfast with Santa/.test(X.describe(M)), "description fits Google and names breakfast with Santa: " + X.describe(M).length);
 assert.match(X.title(M), /^Christmas Experiences Near Me 20\d\d: /);
 assert.ok(/<h1 class="rx-h1">Christmas Experiences to Book <em>Near You<\/em><\/h1>/.test(body));
 assert.ok(!/[\u2013\u2014!]/.test(X.title(M) + X.describe(M)), "voice rule");

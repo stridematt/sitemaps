@@ -466,6 +466,19 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-top{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:800 22px/1 "Nunito","Nunito RX",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 .rx-top[hidden]{display:none}.rx-top:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .rx-wmore{display:none}
+.rx-hotel{display:none}
+@media (max-width:640px){
+.rx-hotel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:4px;padding:6px 4px 6px 6px;border-radius:16px;background:var(--grn);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.28);transform:translateY(0);transition:transform .25s ease}
+.rx-hotel[hidden]{display:flex;transform:translateY(140%);visibility:hidden}
+.rtt-post.rtt-post .rx .rx-hotel-a{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 4px;color:#fff!important;text-decoration:none!important}
+.rx-hotel-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.15);color:#f3d9a4}
+.rx-hotel-a b{flex:1 1 auto;min-width:0;font:800 14.5px/1.25 "Nunito","Nunito RX",sans-serif}
+.rx-hotel-go{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;color:var(--grn);font:800 14px/1 "Nunito","Nunito RX",sans-serif}
+.rx-hotel-x{flex:none;width:36px;height:44px;border:0;background:none;color:#fff;font:400 26px/1 "Nunito","Nunito RX",sans-serif;cursor:pointer;opacity:.85}
+.rx-hotel :focus-visible{outline:3px solid #f3d9a4;outline-offset:2px}
+.rx.has-hotel{padding-bottom:84px!important}.rx.has-hotel .rx-top{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){.rx-hotel{transition:none}}
+}
 @media (max-width:640px){
 .rx-why>div:first-child dd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rx-why>div+div{display:none}.rx-why.is-open>div:first-child dd{display:block;-webkit-line-clamp:unset}.rx-why.is-open>div+div{display:block}
@@ -504,6 +517,9 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 @media (max-width:560px){.rx{padding:calc(max(var(--header-height,108px),108px) + 12px) 12px 48px!important}.rx-hero{padding:20px 16px}.rx-btn{flex:1 1 auto}.rx-band{padding:18px}}`;
 
 const GRP = (g) => `<details class="rx-grp"><summary><b>${esc(g.label)}</b> <small>${plural(g.guides.length, "city", "cities")} · ${fmtN(g.n)} experiences</small></summary><ul>${g.guides.map((c) => `<li><a href="${esc(c.path)}">${esc(c.name)}</a> <small>${fmtN(c.n)}</small></li>`).join("")}</ul></details>`;
+// Dec 10 2026 (Matt): a sticky bar on phones, "Need to book a hotel for Christmas?", to our Stay22 link.
+const HOTEL_URL = "https://go.stay22.com/rallytakesthetrain/kRLpE-uGPn";
+const BED_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>';
 const TRAIN_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/><circle cx="9" cy="13" r=".6" fill="currentColor"/><circle cx="15" cy="13" r=".6" fill="currentColor"/><path d="M8 16v1a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3v-1"/></svg>';
 const PIN_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const SEARCH_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
@@ -626,6 +642,7 @@ export function bodyHtml(M, opts = {}) {
 <div class="rx-fg" role="group" aria-labelledby="rx-fl-s"><span id="rx-fl-s">Sort</span>${[["", "Our order"], ["soon", "Soonest"], ["cheap", "Cheapest"], ["near", "Nearest"]].map(([k, l]) => `<button type="button" class="rx-chip" data-rx-s="${k}" aria-pressed="${k ? "false" : "true"}"${k === "near" ? " hidden" : ""}>${l}</button>`).join("")}</div>
 <p class="rx-fine" data-rx-fcount aria-hidden="true"></p></div>
 <button type="button" class="rx-top" data-rx-top hidden aria-label="Back to top">↑</button>
+${sea.on ? `<aside class="rx-hotel" data-rx-hotel hidden aria-label="Hotels for Christmas"><a class="rx-hotel-a" href="${HOTEL_URL}" target="_blank" rel="sponsored nofollow noopener" data-rx-hotel-go><span class="rx-hotel-ic" aria-hidden="true">${BED_SVG}</span><b>Need to book a hotel for Christmas?</b><span class="rx-hotel-go">Find a hotel</span><span class="rx-sr"> (opens in a new tab)</span></a><button type="button" class="rx-hotel-x" data-rx-hotel-x aria-label="Close the hotel bar">×</button></aside>` : ""}
 <p class="rx-fcm" data-rx-fcm role="status" aria-live="polite"></p>
 ${sea.on ? `<section class="rx-train" id="train" aria-labelledby="rx-h-train">
 <div class="rx-trow"><span class="rx-tico" aria-hidden="true">${TRAIN_SVG}</span>
@@ -755,6 +772,12 @@ ga('experience_share',{item_name:data.title,how:navigator.share?'sheet':'copy'})
 /* Picks: "More about this pick" on phones */
 R.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-rx-wmore]');if(!b)return;var dl=b.previousElementSibling,o=dl.classList.toggle('is-open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'Less':'More about this pick'});
 /* Back to top, after two screens */
+/* Hotel bar on phones: shows once the hero is passed, until closed (kept closed for the visit) */
+var hb=R.querySelector('[data-rx-hotel]'),hbOff=false,hbSeen=false;try{hbOff=sessionStorage.getItem('rx-hotel-x')==='1'}catch(x){}
+function hbCheck(){if(!hb||hbOff)return;var on=matchMedia('(max-width:640px)').matches&&scrollY>Math.min(600,innerHeight*.7);if(on===!hb.hidden)return;hb.hidden=!on;R.classList.toggle('has-hotel',on);if(on&&!hbSeen){hbSeen=true;ga('experience_hotel_cta_shown',{})}}
+if(hb){addEventListener('scroll',hbCheck,{passive:true});addEventListener('resize',hbCheck);hbCheck();
+hb.querySelector('[data-rx-hotel-go]').addEventListener('click',function(){ga('experience_hotel_cta_click',{link_url:this.href})});
+hb.querySelector('[data-rx-hotel-x]').addEventListener('click',function(){hbOff=true;hb.hidden=true;R.classList.remove('has-hotel');try{sessionStorage.setItem('rx-hotel-x','1')}catch(x){}ga('experience_hotel_cta_close',{})})}
 var tb2=R.querySelector('[data-rx-top]'),topOn=false;if(tb2){tb2.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});ga('experience_top',{})});addEventListener('scroll',function(){var on=scrollY>innerHeight*2;if(on!==topOn){topOn=on;tb2.hidden=!on}},{passive:true})}
 /* A shared link to a card: open its section, scroll to it, mark it */
 function toHash(){var h=location.hash;if(!/^#x-[a-z0-9-]+$/.test(h))return;if(!document.getElementById(h.slice(1)))hydrate();var c=document.getElementById(h.slice(1));if(!c){var nb2=R.querySelector('#near');return}var d=c.closest('details');if(d&&!d.open)d.open=true;var li=c.closest('li');if(li){li.classList.remove('rx-clip','rx-off')}c.classList.add('rx-hit');setTimeout(function(){c.scrollIntoView({block:'center'})},60)}
@@ -843,10 +866,12 @@ export function ldJson(M, url) {
 // guides already rank for (Pittsburgh, Cincinnati, Columbus and others), so this page does not chase them: it takes
 // "experiences", the year, and "to book" (paid things you reserve), which keeps it apart from the free events pages.
 // Titles stay under 60 characters and descriptions under 160, so Google shows them whole.
+// Dec 10 2026: the description leads with "near you" (the near-me searches) and names breakfast with Santa (about 3,400
+// impressions a month across its variants, and the page has the bookable ones), and ends on today, matching the Today tags.
 export function describe(M) {
   const T = M.total;
   return M.season.on
-    ? `${fmtN(T.n)} Christmas experiences to book for kids, families and couples: lights tours, Santa, sleigh rides and holiday cruises. See what is open this weekend.`
+    ? `${fmtN(T.n)} Christmas experiences near you: breakfast with Santa, lights tours, sleigh rides and holiday cruises for kids, families and couples, open to book today.`
     : `Plan Christmas ${M.season.year}: lights tours, Santa, sleigh rides and holiday cruises for kids, families and couples, and how to hear first when dates open.`;
 }
 export function title(M) {
@@ -942,6 +967,10 @@ export function noChatWidget(html) {
   return html.replace(/<script\b[^>]*leadconnectorhq\.com[^>]*>\s*<\/script>/gi, "").replace(/<script\b[^>]*\bsrc="[^"]*msgsndr[^"]*"[^>]*>\s*<\/script>/gi, "")
     .replace("</head>", "<style id=\"rtt-rx-nochat\">chat-widget{display:none!important}</style></head>");
 }
+// One robots tag, ours: noindex for filtered copies, otherwise index with large image previews and full snippets.
+function robotsTag(t, noindex) {
+  return t.replace(/<meta name="robots"[^>]*>/g, "").replace("</head>", noindex ? '<meta name="robots" content="noindex, follow"></head>' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"></head>');
+}
 export async function expServe(request, env, ctx, deps) {
   const u = new URL(request.url), method = request.method;
   if (u.pathname === EXP_PATH + "/") return new Response(null, { status: 301, headers: { location: SITE + EXP_PATH + u.search, "cache-control": "public, max-age=3600" } });
@@ -956,7 +985,7 @@ export async function expServe(request, env, ctx, deps) {
     const hit = await caches.default.match(key);
     if (hit) {
       let t = await hit.text();
-      if (noindex) t = t.replace(/<meta name="robots"[^>]*>/, "").replace("</head>", '<meta name="robots" content="noindex, follow"></head>');
+      if (!isMd) t = robotsTag(t, noindex);
       return new Response(method === "HEAD" ? null : t, { headers: H(isMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8", isMd ? { link: `<${SITE}${EXP_PATH}>; rel="canonical"`, "x-robots-tag": "noindex" } : noindex ? { "x-robots-tag": "noindex, follow" } : {}) });
     }
   } catch (e) {}
@@ -966,7 +995,7 @@ export async function expServe(request, env, ctx, deps) {
     // Data looks broken (refresh outage, stale availability): serve the last good build instead of an empty page.
     try {
       const last = await caches.default.match(lastKey);
-      if (last) return new Response(method === "HEAD" ? null : last.body, { headers: H(isMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8", { "x-rtt-exp": "last-good", ...(isMd || noindex ? { "x-robots-tag": isMd ? "noindex" : "noindex, follow" } : {}) }) });
+      if (last) return new Response(method === "HEAD" ? null : (isMd || typeof last.body !== "string" ? last.body : robotsTag(last.body, noindex)), { headers: H(isMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8", { "x-rtt-exp": "last-good", ...(isMd || noindex ? { "x-robots-tag": isMd ? "noindex" : "noindex, follow" } : {}) }) });
     } catch (e) {}
     return null;
   }
@@ -993,7 +1022,7 @@ export async function expServe(request, env, ctx, deps) {
   page = noChatWidget(page);
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "cache-control": "public, max-age=600" } })).catch(() => {}));
   keep(page);
-  if (noindex) page = page.replace("</head>", '<meta name="robots" content="noindex, follow"></head>');
+  page = robotsTag(page, noindex);
   return new Response(method === "HEAD" ? null : page, { headers: H("text/html; charset=utf-8", noindex ? { "x-robots-tag": "noindex, follow" } : {}) });
 }
 

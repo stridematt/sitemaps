@@ -1,0 +1,77 @@
+{
+ "st": "ut",
+ "state": "Utah",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Idaho",
+  "Nevada",
+  "Arizona",
+  "Colorado",
+  "Wyoming",
+  "New Mexico"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "utah": {
+   "file": "pages/utah-guide.html",
+   "path": "/utah-events/best-christmas-activities",
+   "head": "christmas events utah",
+   "wk_head": "christmas events this weekend utah",
+   "h1": "Christmas Events in Utah for Kids, Families and Couples (2026): St. George, Logan, Ogden and Provo"
+  }
+ },
+ "existing_heads": {
+  "christmas events salt lake city": "/utah-events/salt-lake-city/best-christmas-activities",
+  "christmas train utah": "/blog/christmas-train-ride-utah",
+  "aquarium lantern festival utah": "/christmas-events/aquarium-lantern-festival-draper-ut",
+  "tuacahn christmas": "/christmas-events/tuacahns-christmas-in-the-canyon-ivins-ut"
+ },
+ "new_events": [],
+ "towns": [
+  "american-fork",
+  "centerville",
+  "clearfield",
+  "draper",
+  "herriman",
+  "logan",
+  "murray",
+  "north-ogden",
+  "ogden",
+  "orem",
+  "pleasant-grove",
+  "provo",
+  "saint-george",
+  "springville",
+  "syracuse",
+  "tooele"
+ ],
+ "merge": {
+  "/utah-events/best-christmas-activities": [
+   "american-fork",
+   "centerville",
+   "clearfield",
+   "draper",
+   "herriman",
+   "logan",
+   "murray",
+   "north-ogden",
+   "ogden",
+   "orem",
+   "pleasant-grove",
+   "provo",
+   "saint-george",
+   "springville",
+   "syracuse",
+   "tooele"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/az/pages",
+  "tools/regions/co/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": [
+  "Washington"
+ ],
+ "_allow_names": "Washington is the town in Washington County, Utah (Staheli Family Farm), and Washington Blvd is Ogden's main street; no other state is named."
+}

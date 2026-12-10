@@ -1,0 +1,14 @@
+{
+"checked": "2026-12-10",
+"_": "Dec 10 2026 host recheck (recheck_hosts.py, one host every 3 seconds, raw in recheck_raw.json), then a pass in our own Chrome tab over every page the script could not read or found without every date: Cedar Hill Farm (Eat with Santa lists Dec. 11th, 12th, 13th, 18th to 23rd), Landrum's (December 4, 5, 11, 12, 18 to 23, 4 to 9 pm, $15), Elf at Meridian Little Theatre (OnTheStage: Dec 10 to 12 at 7 pm, Dec 13 at 2 pm), Lazy Acres (lighted trail November 26 to 28, December 4, 5, 11, 12, 18 to 23, 25 to 27, 5 to 10 pm), the Reindeer Workshop (December 6, 13 and 20), A Christmas Dream (Ballet Magnificat's Christmas page: December 19 at 2 and 7 pm, December 20 at 2 pm), Homestead for the Holidays (December 10 and 11, 5 to 8 pm), the B.J. Chain library open house (Dec 17). Moved host pages: visitgulfport.com is now a domain for sale, so Mistletoe and Main Street points at the Gulfport Main Street Association's own page (December 18 to 19, free photos with Santa); Madison's Festival of Trees page moved to madisonthecity.com/trees (decorated trees on the Madison Square Center grounds during December). Southern Lights in Southaven: the city calendar entry the card links prints one night (5 to 10 pm) and no range, so it is carried. Free was read in context: the Tupelo Main Street parade page never says free.",
+"dropped": {
+"teddy-bear-christmas-tea-at-cw-organics-in-ridgeland-ms": "sold out on the host's Eventbrite page"
+},
+"carried": ["southern-lights-at-central-park-southaven-ms"],
+"no_free": ["reeds-tupelo-christmas-parade-ms"],
+"hosts": {
+"mistletoe-and-main-street-gulfport-ms": ["Gulfport Main Street Association", "https://www.downtowngulfport.org/mistletoe-main-street"],
+"festival-of-trees-madison-ms": ["Madison the City", "https://madisonthecity.com/trees/"],
+"a-christmas-dream-flowood-ms": ["Ballet Magnificat", "https://www.balletmagnificat.com/christmas"]
+}
+}
