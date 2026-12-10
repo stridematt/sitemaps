@@ -1,0 +1,52 @@
+{
+ "_": "New York pass 1 host recheck, Dec 10 2026 (docs/state-autopilot.md 3b.4). A plain fetch of each host page every 3 seconds (tools/regions/recheck_hosts.py, recheck_raw.json); every sold out and cancel hit read in context (most were navigation to other events or refund policies). Pages the fetch could not read or date (403s, ticketing widgets, PDFs) are carried with their event page check (Nov 14 to 26). no_free: the host page loaded but no longer says free for this event. Untermyer Gardens moved its page to grand-holiday-illumination.html (read Dec 10: free, no reservations, nightly December 11 to January 3, 4:30 to 8 pm, closed December 25).",
+ "checked": "2026-12-10",
+ "dropped": {
+  "the-nutcracker-experience-mineola-ny": "host page: capacity reached, waitlist only",
+  "gingerbread-houses-west-islip-ny": "host page: this event is full, waitlist only",
+  "dyker-heights-christmas-lights-tour-brooklyn-ny": "host page: all tour tickets sold out, waitlist form",
+  "winter-candy-barns-at-muscoot-farm-katonah-ny": "host (Eventbrite): sold out",
+  "junior-holiday-tea-in-the-conservatory-bronx-ny": "host page gone (404)",
+  "the-united-european-ballet-company-the-nutcracker-brooklyn-ny": "host page gone (404)",
+  "van-cortlandt-by-candlelight-at-van-cortlandt-house-museum-bronx-ny": "only date is December 10, over before the guides publish",
+  "polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny": "a Christmas train ride with its own ride page (/christmas-train-rides/new-york/polar-express-train-ride-calverton), which wins \"polar express long island\"; the guide links the ride page",
+  "conference-house-colonial-christmas-staten-island-ny": "its market and Father Christmas day was December 6; the December 12 house tour is the card staten-island-holiday-events-at-conference-house-and-greenbelt-nature-center-ny"
+ },
+ "no_free": [
+  "merry-grinchmas-mineola-ny",
+  "holiday-sing-a-long-family-program-rockville-centre-ny",
+  "photos-with-santa-at-queens-center-elmhurst-ny",
+  "village-of-monroe-holiday-festival-ny",
+  "santas-parks-tour-new-rochelle-ny",
+  "santas-mailbox-at-city-hall-white-plains-ny"
+ ],
+ "carried": [
+  "calpullis-navidad-at-flushing-town-hall-ny",
+  "christmas-at-sunnyside-tarrytown-ny",
+  "christmas-at-westbury-house-at-old-westbury-gardens-ny",
+  "dickenss-christmas-carol-at-old-dutch-church-sleepy-hollow-ny",
+  "holiday-drive-in-movie-the-santa-clause-at-brookwood-hall-east-islip-ny",
+  "holiday-lights-drive-through-at-brookwood-hall-east-islip-ny",
+  "holiday-nights-on-the-farm-at-muscoot-farm-katonah-ny",
+  "holiday-story-times-at-nypl-libraries-on-staten-island-ny",
+  "huntington-holiday-spectacular-ny",
+  "illuminate-the-farm-winter-lantern-festival-queens-ny",
+  "joy-to-the-borough-toy-drive-and-giveaway-at-brooklyn-museum-ny",
+  "lirr-holiday-lights-train-mineola-ny",
+  "magic-of-lights-drive-thru-holiday-lights-at-jones-beach-wantagh-ny",
+  "nutcracker-sweets-and-the-steadfast-tin-soldier-brooklyn-ny",
+  "port-jefferson-festival-of-trees-at-the-village-center-ny",
+  "santa-photos-at-the-mall-at-bay-plaza-bronx-ny",
+  "santas-mailbox-at-city-hall-white-plains-ny",
+  "skate-with-santa-at-lakeside-in-prospect-park-brooklyn-ny",
+  "staten-island-holiday-events-at-conference-house-and-greenbelt-nature-center-ny",
+  "the-great-holiday-rock-show-for-kids-at-queens-theatre-flushing-ny",
+  "the-great-holiday-train-show-at-the-new-castle-historical-society-chappaqua-ny",
+  "the-nutcracker-by-staten-island-ballet-at-csi-williamson-theater-ny",
+  "the-pigeon-gets-a-big-time-holiday-extravaganza-at-long-island-garden-city-ny",
+  "triple-plays-school-break-swim-skate-and-sports-freeport-ny",
+  "winter-lantern-festival-at-snug-harbor-on-staten-island-ny",
+  "winter-solstice-wishes-at-wave-hill-bronx-ny",
+  "winter-wonderland-at-williamsbridge-oval-recreation-center-bronx-ny"
+ ]
+}

@@ -119,6 +119,10 @@ export const FLAGSHIP_PAGES = [
   "/arizona-events/east-valley/best-christmas-activities",
   "/arizona-events/west-valley/best-christmas-activities",
   "/arizona-events/best-christmas-activities",
+  // Dec 10 2026: New York pass 1 (state autopilot): three region guides around New York City (docs/new-york-regions.md)
+  "/new-york-events/nyc-boroughs/best-christmas-activities",
+  "/new-york-events/long-island/best-christmas-activities",
+  "/new-york-events/westchester-hudson-valley/best-christmas-activities",
   "/north-carolina-events/wake-county/best-christmas-activities",
   "/north-carolina-events/concord-lake-norman/best-christmas-activities",
   "/north-carolina-events/best-christmas-activities",

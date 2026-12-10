@@ -1,0 +1,140 @@
+{
+ "st": "ny",
+ "state": "New York",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "New Jersey",
+  "Connecticut",
+  "Pennsylvania",
+  "Vermont",
+  "Massachusetts"
+ ],
+ "guides": {
+  "nyc-boroughs": {
+   "file": "pages/nyc-boroughs-guide.html",
+   "path": "/new-york-events/nyc-boroughs/best-christmas-activities",
+   "head": "christmas events brooklyn",
+   "wk_head": "christmas events this weekend brooklyn",
+   "h1": "Christmas Events in Brooklyn, Queens, the Bronx and Staten Island for Kids, Families and Couples (2026)"
+  },
+  "long-island": {
+   "file": "pages/long-island-guide.html",
+   "path": "/new-york-events/long-island/best-christmas-activities",
+   "head": "christmas events long island",
+   "wk_head": "christmas events this weekend long island",
+   "h1": "Christmas Events in Nassau and Suffolk on Long Island for Kids, Families and Couples (2026)"
+  },
+  "westchester-hudson-valley": {
+   "file": "pages/westchester-hudson-valley-guide.html",
+   "path": "/new-york-events/westchester-hudson-valley/best-christmas-activities",
+   "head": "christmas events westchester",
+   "wk_head": "christmas events this weekend westchester",
+   "h1": "Christmas Events in Yonkers, Tarrytown and the Hudson Valley for Kids, Families and Couples (2026)"
+  }
+ },
+ "existing_heads": {
+  "polar express long island": "/christmas-train-rides/new-york/polar-express-train-ride-calverton",
+  "luminocity holiday lights festival": "/christmas-events/luminocity-holiday-lights-festival-east-meadow-ny",
+  "santa at ridge hill": "/christmas-events/santa-at-ridge-hill-yonkers-ny",
+  "untermyer gardens christmas lights 2026": "/christmas-events/grand-holiday-illumination-at-untermyer-gardens-yonkers-ny"
+ },
+ "new_events": [],
+ "towns": [
+  "bay-shore",
+  "bohemia",
+  "bronx",
+  "brooklyn",
+  "croton-falls",
+  "elmont",
+  "freeport",
+  "garden-city",
+  "glen-cove",
+  "hempstead",
+  "hewlett",
+  "huntington",
+  "levittown",
+  "lindenhurst",
+  "long-beach",
+  "massapequa",
+  "merrick",
+  "middletown",
+  "mineola",
+  "new-rochelle",
+  "orangeburg",
+  "pleasantville",
+  "port-jefferson",
+  "port-washington",
+  "queens",
+  "riverhead",
+  "rockville-centre",
+  "smithtown",
+  "southold",
+  "staten-island",
+  "stony-point",
+  "tappan",
+  "tarrytown",
+  "wantagh",
+  "west-islip",
+  "white-plains",
+  "yonkers"
+ ],
+ "merge": {
+  "/new-york-events/nyc-boroughs/best-christmas-activities": [
+   "brooklyn",
+   "queens",
+   "bronx",
+   "staten-island"
+  ],
+  "/new-york-events/long-island/best-christmas-activities": [
+   "mineola",
+   "west-islip",
+   "southold",
+   "hempstead",
+   "wantagh",
+   "port-jefferson",
+   "riverhead",
+   "rockville-centre",
+   "levittown",
+   "freeport",
+   "garden-city",
+   "elmont",
+   "long-beach",
+   "port-washington",
+   "smithtown",
+   "massapequa",
+   "lindenhurst",
+   "huntington",
+   "glen-cove",
+   "bay-shore",
+   "bohemia",
+   "hewlett",
+   "merrick"
+  ],
+  "/new-york-events/westchester-hudson-valley/best-christmas-activities": [
+   "yonkers",
+   "new-rochelle",
+   "tarrytown",
+   "white-plains",
+   "pleasantville",
+   "croton-falls",
+   "orangeburg",
+   "tappan",
+   "stony-point",
+   "middletown"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/nj/pages",
+  "tools/regions/pa/pages",
+  "tools/regions/ma/pages"
+ ],
+ "allow_magic": [
+  "Magic of Lights",
+  "Jones Beach Magic of Lights"
+ ],
+ "allow_names": [
+  "Long Island Rail Road",
+  "Washington Irving"
+ ],
+ "recheck": "recheck.json"
+}
