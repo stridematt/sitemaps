@@ -21,8 +21,11 @@ export default {
     if (WEST.includes(z)) return "The West End";
     if (SOUTH.includes(z)) return "South and Southwest Louisville";
     if (/^47\d\d\d$/.test(z)) return "Southern Indiana";
+    // Dec 10 2026 (Kentucky state autopilot, docs/kentucky-regions.md): the suburb towns whose pages now redirect here
+    if (/la grange|goshen|crestwood|pewee valley|simpsonville|shelbyville|taylorsville/.test(l)) return "Oldham, Shelby and Spencer Counties";
+    if (/shepherdsville|mount washington/.test(l)) return "Shepherdsville and Bullitt County";
     return "Beyond Louisville"; },
-  order: ["Downtown and Old Louisville", "The Highlands and the East End", "The West End", "South and Southwest Louisville", "Southern Indiana", "Beyond Louisville"],
+  order: ["Downtown and Old Louisville", "The Highlands and the East End", "The West End", "South and Southwest Louisville", "Southern Indiana", "Oldham, Shelby and Spencer Counties", "Shepherdsville and Bullitt County", "Beyond Louisville"],
   unit: "area",
   // r 0.35 reaches Crestwood and Charlestown. metro "louisville": 6 Christmas train rides run within 100 miles this
   // season, enough for a metro train page, but there is no TR_METROS entry yet (a trains.js change for its own PR), so
@@ -34,7 +37,7 @@ export default {
     `With kids, we would spend one day downtown, a Santa breakfast at the Slugger Museum, Main Street's lights and a show, and give the other to Lights Under Louisville or the Santa train. Grandparents along for the weekend? The day plans further down keep each day inside the Watterson or across the river, not both. For a night out for two, Actors Theatre's Christmas Carol or a walk across the Big Four Bridge is the easy pick; the cavern's weekend times go first.`],
   stay: { "Downtown and NuLu": "Downtown Louisville, Louisville", "Old Louisville": "Old Louisville, Louisville", "Downtown and Old Louisville": "Downtown Louisville, Louisville",
     "The Highlands and the East End": "St. Matthews, Louisville", "The West End": "Downtown Louisville, Louisville", "South and Southwest Louisville": "Louisville Airport, Louisville",
-    "Southern Indiana": "Jeffersonville, Indiana", "Beyond Louisville": "La Grange, Kentucky" },
+    "Southern Indiana": "Jeffersonville, Indiana", "Oldham, Shelby and Spencer Counties": "La Grange, Kentucky", "Shepherdsville and Bullitt County": "Shepherdsville, Kentucky", "Beyond Louisville": "La Grange, Kentucky" },
   stayCity: "Louisville, Kentucky",
   landmark: { name: "Lights Under Louisville", re: /lights under louisville/i, main: /lights under louisville/i, tip: "It's a drive through a cave, and weekend nights have the longest wait, so with kids we would book the earliest time and keep snacks in the car" },
   around: `Getting around: downtown, NuLu and the waterfront are easy on foot, and the Big Four Bridge walks you to Jeffersonville. TARC buses reach most neighborhoods, while the Mega Cavern, Kentucky Kingdom and Yew Dell are easiest by car. Check <a href="https://www.ridetarc.org/" rel="noopener">TARC</a> before you set out.`

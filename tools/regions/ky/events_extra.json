@@ -1,0 +1,306 @@
+{
+ "/kentucky-events/lexington/best-christmas-activities": [
+  {
+   "slug": "southern-lights-holiday-festival-lexington-ky",
+   "raw_name": "Southern Lights Holiday Festival",
+   "n": "Southern Lights Holiday Festival at the Kentucky Horse Park",
+   "town": "Lexington",
+   "loc": "Lexington",
+   "tag": "Christmas lights",
+   "ty": "lights",
+   "venue": "Kentucky Horse Park",
+   "street": "4089 Iron Works Pike",
+   "zip": "40511",
+   "d": [
+    [
+     "2026-12-10",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-14",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-15",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-16",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-24",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-26",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-28",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-29",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-30",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-31",
+     "17:30",
+     "22:00",
+     ""
+    ]
+   ],
+   "when": "Nightly through December 31, 2026 (closed Christmas Day), 5:30 to 10 pm",
+   "cost": "$35 a carload, online or at the ticket booth",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Southern Lights, now in its 33rd year at the Kentucky Horse Park, is a drive through light show of more than a million lights that families see from the car.",
+    "The Holiday Village is back beside the drive, with photos with Santa, Animal Land and model trains. The price is the same online or at the booth, and it is by the car, so a full back seat costs no more than two adults."
+   ],
+   "tip": "Buy online to skip the line at the booth, then save the Holiday Village for the end so the little ones can stretch their legs before the drive home.",
+   "host": [
+    "Kentucky Horse Park",
+    "https://kyhorsepark.com/event/southern-lights-holiday-festival/"
+   ],
+   "checked": "2026-12-10",
+   "ld_free": false,
+   "signup": "Tickets on the Kentucky Horse Park&rsquo;s page",
+   "geo": "4089 Iron Works Pike, Lexington, KY 40511",
+   "from": "/christmas-events/lexington-ky"
+  }
+ ],
+ "/kentucky-events/best-christmas-activities": [
+  {
+   "slug": "christmas-at-kentucky-kingdom-louisville-ky",
+   "raw_name": "Christmas at Kentucky Kingdom",
+   "town": "Louisville",
+   "tag": "Holiday lights",
+   "venue": "Kentucky Kingdom Theme and Water Park",
+   "street": "937 Phillips Lane",
+   "loc": "Louisville",
+   "zip": "40209",
+   "d": [
+    [
+     "2026-11-21",
+     "",
+     "",
+     "2027-01-02"
+    ]
+   ],
+   "when": "Nov 21, 2026 to Jan 2, 2027; check the park hours calendar for operating days",
+   "cost": "See the host page for prices",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "It includes a 175-foot snow tubing hill with real snow."
+   ],
+   "tip": "Check the Park Hours calendar on the park website before you go, since daily hours are not listed on the event page.",
+   "host": [
+    "Kentucky Kingdom",
+    "https://www.kentuckykingdom.com/explore-the-park/festivals-events/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Christmas at Kentucky Kingdom in Louisville",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "937 Phillips Lane, Louisville, KY 40209",
+   "from": "/kentucky-events/best-christmas-activities"
+  },
+  {
+   "slug": "lights-under-louisville-ky",
+   "raw_name": "Lights Under Louisville",
+   "town": "Louisville",
+   "tag": "Holiday lights",
+   "venue": "Louisville Mega Cavern",
+   "street": "1841 Taylor Ave",
+   "loc": "Louisville",
+   "zip": "40213",
+   "d": [
+    [
+     "2026-11-13",
+     "09:00",
+     "",
+     "2027-01-02"
+    ]
+   ],
+   "when": "Nov 13, 2026 to Jan 2, 2027, daily 9 am to 10 pm; Thanksgiving and Christmas Day 5:30 to 10 pm",
+   "cost": "Standard vehicle pass from $42.99 per vehicle",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "It has over 7 million lights, nearly 1,000 light and laser displays, holiday characters and Christmas music."
+   ],
+   "tip": "All tickets must be bought in advance; none are sold at the gate.",
+   "host": [
+    "Louisville Mega Cavern",
+    "https://lightsunderlouisville.com/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Lights Under Louisville",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1841 Taylor Ave, Louisville, KY 40213",
+   "from": "/kentucky-events/best-christmas-activities"
+  },
+  {
+   "slug": "santa-claus-express-and-north-pole-express-at-kentucky-railway-new-haven-ky",
+   "raw_name": "Santa Claus Express and North Pole Express at Kentucky Railway Museum",
+   "town": "New Haven",
+   "tag": "Santa visit",
+   "venue": "Kentucky Railway Museum",
+   "street": "136 S Main St",
+   "loc": "New Haven",
+   "zip": "40051",
+   "d": [
+    [
+     "2026-12-05",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-06",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 5, 2026 to Sunday, December 20, 2026 (6 dates) (The Santa Claus Express leaves at 2:30 pm, with 11:30 am rides added on December 12 and 19. The North Pole Express leaves at 5:30 pm, and pajamas are encouraged. Each ride lasts about 1.5 hours.)",
+   "cost": "$28 per ticket for ages 2 and up",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The Santa Claus Express leaves the Kentucky Railway Museum in New Haven at 11:30 a.m. and 2:30 p.m. on Saturday, December 5, 2026. The excursion rolls through the Rolling Fork River Valley with Santa aboard and holiday music playing. Families are welcome to wear pajamas.",
+    "Adult and child fares (ages 2 to 12) are both $28.00, and ages 13 and up count as adults. The museum suggests arriving an hour before departure for cookies and hot chocolate at Claus&rsquo;s Kitchen, because only bottled water may go on the train. The Santa Express also runs December 6, 12, 13, 19 and 20. Coach 1105 has a wheelchair-accessible area, while Coach 1616 requires steps to board."
+   ],
+   "tip": "Check the host&rsquo;s page for the latest times before you go.",
+   "host": [
+    "Kentucky Railway Museum",
+    "https://kyrail.org/train-rides/8/"
+   ],
+   "checked": "2026-11-28",
+   "ld_free": false,
+   "n": "Santa Claus Express and North Pole Express at Kentucky Railway Museum in New Haven",
+   "ty": "santa train",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "136 S Main St, New Haven, KY 40051",
+   "from": "/kentucky-events/best-christmas-activities"
+  }
+ ]
+}
