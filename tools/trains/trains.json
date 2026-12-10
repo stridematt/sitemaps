@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T06:23Z",
+ "generated": "2026-12-10T09:24Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -186,7 +186,7 @@
    "first": "2026-11-13",
    "last": "2026-12-20",
    "low": 25.0,
-   "title": "Illinois Christmas Trains 2026: 5 Rides Near You"
+   "title": "Illinois Christmas Trains & Polar Express 2026: Monticello"
   },
   "indiana": {
    "st": "IN",
@@ -381,7 +381,7 @@
    "first": "2026-11-27",
    "last": "2026-12-26",
    "low": 12.0,
-   "title": "Nevada Christmas Train Rides 2026: 6 for Kids, Families & Couples"
+   "title": "Nevada Christmas Trains & Polar Express 2026: Carson City"
   },
   "new-hampshire": {
    "st": "NH",
@@ -459,7 +459,7 @@
    "first": "2026-12-04",
    "last": "2026-12-20",
    "low": 38.0,
-   "title": "North Dakota Christmas Trains 2026: 1 Rides Near You"
+   "title": "North Dakota Christmas Trains 2026: Closest from Fargo & More"
   },
   "ohio": {
    "st": "OH",
@@ -511,7 +511,7 @@
    "first": "2026-11-21",
    "last": "2027-01-02",
    "low": 2.0,
-   "title": "Pennsylvania Christmas Trains 2026: 31 Rides Near You"
+   "title": "Pennsylvania Christmas Train Rides 2026: Rockhill Furnace & More"
   },
   "rhode-island": {
    "st": "RI",
@@ -5594,10 +5594,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/fremont-ca",
-    "Fremont",
-    2,
-    0
+    "/christmas-events/milpitas-ca",
+    "Milpitas",
+    0,
+    5
    ]
   },
   {
@@ -6264,10 +6264,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/orange-ca",
-    "Orange",
-    6,
-    0
+    "/christmas-events/tustin-ca",
+    "Tustin",
+    2,
+    5
    ]
   },
   {
@@ -13538,16 +13538,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -13844,16 +13844,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -18409,10 +18409,18 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
+   "museum_address": {
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
+    "addressRegion": "GA",
+    "postalCode": "31548",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -19033,10 +19041,10 @@
    "museum": "/museums/monticello-railway-museum-illinois",
    "lat": 40.03354,
    "lng": -88.57411,
-   "image": null,
-   "ev_name": "Santa's Trolley Express at Fox River Trolley Museum",
-   "ev_start": "2026-12-04T17:30:00-06:00",
-   "ev_end": "2026-12-20",
+   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-monticello-railway-museum-il-christmas-nov-20-to-dec-6-2026-16x9.jpg",
+   "ev_name": "THE POLAR EXPRESS Train Ride at Monticello Railway Museum",
+   "ev_start": "2026-11-13T17:00:00-06:00",
+   "ev_end": "2026-12-06",
    "address": {},
    "museum_address": {
     "name": "Monticello Railway Museum",
@@ -19281,10 +19289,10 @@
    "museum": "/museums/monticello-railway-museum-illinois",
    "lat": 40.03354,
    "lng": -88.57411,
-   "image": null,
-   "ev_name": "Santa's Trolley Express at Fox River Trolley Museum",
-   "ev_start": "2026-12-04T17:30:00-06:00",
-   "ev_end": "2026-12-20",
+   "image": "https://www.rallytakesthetrain.com/img/events/lunch-with-santa-on-the-train-monticello-il-christmas-dec-12-13-2026-16x9.jpg",
+   "ev_name": "Lunch with Santa on the Train at Make It Monticello at the Monticello Railway Museum",
+   "ev_start": "2026-12-12T10:00:00-06:00",
+   "ev_end": "2026-12-13",
    "address": {},
    "museum_address": {
     "name": "Monticello Railway Museum",
@@ -19803,10 +19811,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/south-elgin-il",
-    "South Elgin",
-    1,
-    0
+    "/christmas-events/elgin-il",
+    "Elgin",
+    3,
+    3
    ]
   },
   {
@@ -25220,7 +25228,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -29089,10 +29097,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/plymouth-ma",
-    "Plymouth",
-    3,
-    14
+    "/christmas-events/new-bedford-ma",
+    "New Bedford",
+    7,
+    18
    ]
   },
   {
@@ -29271,10 +29279,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/plymouth-ma",
-    "Plymouth",
-    3,
-    7
+    "/christmas-events/new-bedford-ma",
+    "New Bedford",
+    7,
+    18
    ]
   },
   {
@@ -35135,10 +35143,10 @@
    "museum": "/museums/nevada-state-railroad-museum-carson-city",
    "lat": 39.15306,
    "lng": -119.74737,
-   "image": null,
-   "ev_name": "THE POLAR EXPRESS Train Ride at V&T Railway Commission",
-   "ev_start": "2026-12-03T20:00:00-08:00",
-   "ev_end": "2026-12-23",
+   "image": "https://www.rallytakesthetrain.com/img/events/santa-train-carson-city-nv-christmas-dec-5-20-2026-16x9.jpg",
+   "ev_name": "Santa Train at Nevada State Railroad Museum, Carson City",
+   "ev_start": "2026-12-05T10:00:00-08:00",
+   "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
     "name": "Nevada State Railroad Museum",
@@ -35316,10 +35324,10 @@
    "museum": "/museums/nevada-state-railroad-museum-boulder-city",
    "lat": 35.84376,
    "lng": -114.91155,
-   "image": null,
-   "ev_name": "THE POLAR EXPRESS Train Ride at V&T Railway Commission",
-   "ev_start": "2026-12-03T20:00:00-08:00",
-   "ev_end": "2026-12-23",
+   "image": "https://www.rallytakesthetrain.com/img/events/santa-train-at-the-nevada-state-railroad-museum-boulder-city-nv-christmas-nov-28-to-dec-20-2026-16x9.jpg",
+   "ev_name": "Santa Train at Nevada State Railroad Museum, Boulder City",
+   "ev_start": "2026-11-28T09:00:00-08:00",
+   "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
     "name": "Nevada State Railroad Museum, Boulder City",
@@ -35630,10 +35638,10 @@
    "museum": "/museums/nevada-state-railroad-museum-boulder-city",
    "lat": 35.84376,
    "lng": -114.91155,
-   "image": null,
-   "ev_name": "THE POLAR EXPRESS Train Ride at V&T Railway Commission",
-   "ev_start": "2026-12-03T20:00:00-08:00",
-   "ev_end": "2026-12-23",
+   "image": "https://www.rallytakesthetrain.com/img/events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv-christmas-nov-28-to-dec-20-2026-16x9.jpg",
+   "ev_name": "North Pole Express at Nevada State Railroad Museum, Boulder City",
+   "ev_start": "2026-11-28T17:00:00-08:00",
+   "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
     "name": "Nevada State Railroad Museum, Boulder City",
@@ -36155,10 +36163,10 @@
    "museum": "/museums/virginia-and-truckee-railroad-virginia-city-nevada",
    "lat": 39.30747,
    "lng": -119.64827,
-   "image": null,
-   "ev_name": "THE POLAR EXPRESS Train Ride at V&T Railway Commission",
-   "ev_start": "2026-12-03T20:00:00-08:00",
-   "ev_end": "2026-12-23",
+   "image": "https://www.rallytakesthetrain.com/img/events/electric-holiday-train-o-lights-virginia-city-nv-christmas-nov-27-to-dec-19-2026-16x9.jpg",
+   "ev_name": "the Electric Holiday Train O' Lights",
+   "ev_start": "2026-11-27T17:00:00-08:00",
+   "ev_end": "2026-12-19",
    "address": {},
    "museum_address": {
     "name": "Virginia & Truckee Railroad",
@@ -44364,10 +44372,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/salisbury-nc",
-    "Salisbury",
-    4,
-    5
+    "/christmas-events/kannapolis-nc",
+    "Kannapolis",
+    5,
+    20
    ]
   },
   {
@@ -44836,9 +44844,9 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/thomasville-nc",
-    "Thomasville",
-    2,
+    "/christmas-events/asheboro-nc",
+    "Asheboro",
+    1,
     17
    ]
   },
@@ -51138,10 +51146,10 @@
    "museum": "/museums/strasburg-rail-road-pennsylvania",
    "lat": 39.98452,
    "lng": -76.18618,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-elizabethtown-santa-express-v2-1-1280.jpg",
-   "ev_name": "Santa Express Elizabethtown · Stone Gables Estate",
-   "ev_start": "2026-12-04T17:00:00-05:00",
-   "ev_end": "2027-01-02",
+   "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
+   "ev_name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
+   "ev_start": "2026-11-21",
+   "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
     "name": "Strasburg Rail Road",
@@ -52089,10 +52097,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/pottstown-pa",
-    "Pottstown",
-    1,
-    6
+    "/christmas-events/reading-pa",
+    "Reading",
+    0,
+    15
    ]
   },
   {
@@ -52252,10 +52260,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/pottstown-pa",
-    "Pottstown",
-    1,
-    6
+    "/christmas-events/reading-pa",
+    "Reading",
+    0,
+    15
    ]
   },
   {
@@ -54418,10 +54426,10 @@
    "museum": "/museums/lehigh-gorge-scenic-railway-jim-thorpe-pennsylvania",
    "lat": 40.85721,
    "lng": -75.77634,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-elizabethtown-santa-express-v2-1-1280.jpg",
-   "ev_name": "Santa Express Elizabethtown · Stone Gables Estate",
-   "ev_start": "2026-12-04T17:00:00-05:00",
-   "ev_end": "2027-01-02",
+   "image": "https://www.rallytakesthetrain.com/img/events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa-christmas-nov-27-to-dec-24-2026-16x9.jpg",
+   "ev_name": "Santa Claus Specials at Lehigh Gorge Scenic Railway (Reading & Northern)",
+   "ev_start": "2026-12-05T10:30:00-05:00",
+   "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
     "name": "Lehigh Gorge Scenic Railway",
@@ -57524,10 +57532,10 @@
    "museum": "/museums/pennsylvania-trolley-museum-washington",
    "lat": 40.17416,
    "lng": -80.24679,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-elizabethtown-santa-express-v2-1-1280.jpg",
-   "ev_name": "Santa Express Elizabethtown · Stone Gables Estate",
-   "ev_start": "2026-12-04T17:00:00-05:00",
-   "ev_end": "2027-01-02",
+   "image": "https://www.rallytakesthetrain.com/img/events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa-christmas-nov-27-to-dec-20-2026-16x9.jpg",
+   "ev_name": "Santa Trolley at Pennsylvania Trolley Museum",
+   "ev_start": "2026-12-12T09:45:00-05:00",
+   "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
     "name": "Pennsylvania Trolley Museum",
@@ -57877,10 +57885,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/milford-ma",
-    "Milford",
-    2,
-    10
+    "/christmas-events/providence-ri",
+    "Providence",
+    6,
+    13
    ]
   },
   {
@@ -66077,10 +66085,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/north-bend-wa",
-    "North Bend",
+    "/christmas-events/issaquah-wa",
+    "Issaquah",
     3,
-    0
+    14
    ]
   },
   {
@@ -66277,10 +66285,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/snoqualmie-wa",
-    "Snoqualmie",
+    "/christmas-events/issaquah-wa",
+    "Issaquah",
     3,
-    0
+    8
    ]
   },
   {
@@ -68369,19 +68377,10 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
-   "lat": 41.78513,
-   "lng": -107.22465,
+   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+   "lat": null,
+   "lng": null,
    "image": null,
-   "museum_address": {
-    "name": "Historic Rawlins Union Pacific Depot",
-    "streetAddress": "400 W. Front Street",
-    "addressLocality": "Rawlins",
-    "addressRegion": "WY",
-    "postalCode": "82301",
-    "addressCountry": "US"
-   },
-   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -73551,12 +73550,6 @@
    [
     "az-scottsdale",
     54
-   ]
-  ],
-  "/christmas-events/casper-wy": [
-   [
-    "wy-cheyenne",
-    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -78991,11 +78984,11 @@
     87
    ],
    [
-    "wy-cheyenne",
-    90
+    "co-golden",
+    110
    ],
    [
-    "co-golden",
+    "co-georgetown-day",
     110
    ]
   ],
@@ -83675,12 +83668,6 @@
    [
     "nc-spencer",
     63
-   ]
-  ],
-  "/christmas-events/rock-springs-wy": [
-   [
-    "wy-cheyenne",
-    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -90304,3222 +90291,6 @@
     "mi-owosso",
     59
    ]
-  ],
-  "/christmas-events/abington-pa": [
-   [
-    "pa-newhope",
-    19
-   ],
-   [
-    "pa-westchester",
-    28
-   ],
-   [
-    "nj-flemington",
-    30
-   ]
-  ],
-  "/christmas-events/acton-ma": [
-   [
-    "ri-woonsocket",
-    33
-   ],
-   [
-    "ma-carver",
-    55
-   ],
-   [
-    "ma-buzzards-bay",
-    66
-   ]
-  ],
-  "/christmas-events/addison-tx": [
-   [
-    "tx-grapevine",
-    14
-   ],
-   [
-    "tx-denison",
-    57
-   ],
-   [
-    "tx-palestine",
-    109
-   ]
-  ],
-  "/christmas-events/albany-ca": [
-   [
-    "ca-napa",
-    28
-   ],
-   [
-    "ca-niles",
-    34
-   ],
-   [
-    "ca-losgatos",
-    50
-   ]
-  ],
-  "/christmas-events/algonquin-il": [
-   [
-    "il-southelgin",
-    12
-   ],
-   [
-    "il-union",
-    12
-   ],
-   [
-    "il-wheaton",
-    24
-   ]
-  ],
-  "/christmas-events/aliso-viejo-ca": [
-   [
-    "ca-irvine",
-    16
-   ],
-   [
-    "ca-perris",
-    33
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    50
-   ]
-  ],
-  "/christmas-events/antioch-ca": [
-   [
-    "ca-niles",
-    34
-   ],
-   [
-    "ca-napa",
-    35
-   ],
-   [
-    "ca-sacramento",
-    44
-   ]
-  ],
-  "/christmas-events/apopka-fl": [
-   [
-    "fl-williston",
-    73
-   ],
-   [
-    "fl-sebring-santa-express",
-    85
-   ],
-   [
-    "fl-parrish",
-    90
-   ]
-  ],
-  "/christmas-events/archdale-nc": [
-   [
-    "nc-denton-country-christmas-train",
-    20
-   ],
-   [
-    "nc-spencer",
-    29
-   ],
-   [
-    "nc-aberdeen",
-    36
-   ]
-  ],
-  "/christmas-events/arlington-ma": [
-   [
-    "ri-woonsocket",
-    34
-   ],
-   [
-    "ma-carver",
-    43
-   ],
-   [
-    "ma-buzzards-bay",
-    54
-   ]
-  ],
-  "/christmas-events/arlington-wa": [
-   [
-    "wa-snoqualmie",
-    45
-   ],
-   [
-    "wa-north-bend",
-    50
-   ],
-   [
-    "wa-elbe",
-    97
-   ]
-  ],
-  "/christmas-events/attleboro-ma": [
-   [
-    "ri-woonsocket",
-    12
-   ],
-   [
-    "ma-carver",
-    28
-   ],
-   [
-    "ma-buzzards-bay",
-    37
-   ]
-  ],
-  "/christmas-events/battle-ground-wa": [
-   [
-    "wa-yacolt",
-    9
-   ],
-   [
-    "or-portland",
-    20
-   ],
-   [
-    "or-hood-river",
-    49
-   ]
-  ],
-  "/christmas-events/beaverton-or": [
-   [
-    "or-portland",
-    8
-   ],
-   [
-    "wa-yacolt",
-    33
-   ],
-   [
-    "or-garibaldi",
-    53
-   ]
-  ],
-  "/christmas-events/belmont-ca": [
-   [
-    "ca-niles",
-    19
-   ],
-   [
-    "ca-losgatos",
-    27
-   ],
-   [
-    "ca-santacruz",
-    40
-   ]
-  ],
-  "/christmas-events/belmont-ma": [
-   [
-    "ri-woonsocket",
-    32
-   ],
-   [
-    "ma-carver",
-    42
-   ],
-   [
-    "ma-buzzards-bay",
-    53
-   ]
-  ],
-  "/christmas-events/belmont-nc": [
-   [
-    "nc-spencer",
-    48
-   ],
-   [
-    "sc-winnsboro-day",
-    59
-   ],
-   [
-    "sc-winnsboro-twilight",
-    59
-   ]
-  ],
-  "/christmas-events/berkeley-ca": [
-   [
-    "ca-napa",
-    30
-   ],
-   [
-    "ca-niles",
-    32
-   ],
-   [
-    "ca-losgatos",
-    48
-   ]
-  ],
-  "/christmas-events/berwyn-il": [
-   [
-    "il-wheaton",
-    16
-   ],
-   [
-    "il-southelgin",
-    29
-   ],
-   [
-    "il-union",
-    47
-   ]
-  ],
-  "/christmas-events/beverly-ma": [
-   [
-    "ma-carver",
-    47
-   ],
-   [
-    "ri-woonsocket",
-    51
-   ],
-   [
-    "ma-buzzards-bay",
-    57
-   ]
-  ],
-  "/christmas-events/billerica-ma": [
-   [
-    "ri-woonsocket",
-    40
-   ],
-   [
-    "ma-carver",
-    54
-   ],
-   [
-    "ma-buzzards-bay",
-    65
-   ]
-  ],
-  "/christmas-events/bolingbrook-il": [
-   [
-    "il-wheaton",
-    12
-   ],
-   [
-    "il-southelgin",
-    24
-   ],
-   [
-    "il-union",
-    44
-   ]
-  ],
-  "/christmas-events/bothell-wa": [
-   [
-    "wa-snoqualmie",
-    22
-   ],
-   [
-    "wa-north-bend",
-    28
-   ],
-   [
-    "wa-elbe",
-    70
-   ]
-  ],
-  "/christmas-events/brentwood-ca": [
-   [
-    "ca-niles",
-    33
-   ],
-   [
-    "ca-napa",
-    40
-   ],
-   [
-    "ca-sacramento",
-    46
-   ]
-  ],
-  "/christmas-events/brookfield-il": [
-   [
-    "il-wheaton",
-    14
-   ],
-   [
-    "il-southelgin",
-    27
-   ],
-   [
-    "il-union",
-    45
-   ]
-  ],
-  "/christmas-events/brookline-ma": [
-   [
-    "ri-woonsocket",
-    29
-   ],
-   [
-    "ma-carver",
-    37
-   ],
-   [
-    "ma-buzzards-bay",
-    48
-   ]
-  ],
-  "/christmas-events/buffalo-grove-il": [
-   [
-    "il-southelgin",
-    22
-   ],
-   [
-    "il-wheaton",
-    23
-   ],
-   [
-    "il-union",
-    30
-   ]
-  ],
-  "/christmas-events/burien-wa": [
-   [
-    "wa-snoqualmie",
-    23
-   ],
-   [
-    "wa-north-bend",
-    27
-   ],
-   [
-    "wa-elbe",
-    50
-   ]
-  ],
-  "/christmas-events/burlingame-ca": [
-   [
-    "ca-niles",
-    24
-   ],
-   [
-    "ca-losgatos",
-    33
-   ],
-   [
-    "ca-santacruz",
-    46
-   ]
-  ],
-  "/christmas-events/burlington-ma": [
-   [
-    "ri-woonsocket",
-    38
-   ],
-   [
-    "ma-carver",
-    49
-   ],
-   [
-    "ma-buzzards-bay",
-    60
-   ]
-  ],
-  "/christmas-events/calumet-city-il": [
-   [
-    "il-wheaton",
-    34
-   ],
-   [
-    "in-hesston",
-    46
-   ],
-   [
-    "in-north-judson",
-    47
-   ]
-  ],
-  "/christmas-events/camas-wa": [
-   [
-    "or-portland",
-    13
-   ],
-   [
-    "wa-yacolt",
-    18
-   ],
-   [
-    "or-hood-river",
-    44
-   ]
-  ],
-  "/christmas-events/cambridge-ma": [
-   [
-    "ri-woonsocket",
-    32
-   ],
-   [
-    "ma-carver",
-    40
-   ],
-   [
-    "ma-buzzards-bay",
-    50
-   ]
-  ],
-  "/christmas-events/carlsbad-ca": [
-   [
-    "ca-perris",
-    46
-   ],
-   [
-    "ca-irvine",
-    56
-   ],
-   [
-    "ca-campo",
-    58
-   ]
-  ],
-  "/christmas-events/carpentersville-il": [
-   [
-    "il-southelgin",
-    9
-   ],
-   [
-    "il-union",
-    15
-   ],
-   [
-    "il-wheaton",
-    21
-   ]
-  ],
-  "/christmas-events/celebration-fl": [
-   [
-    "fl-sebring-santa-express",
-    58
-   ],
-   [
-    "fl-parrish",
-    67
-   ],
-   [
-    "fl-williston",
-    92
-   ]
-  ],
-  "/christmas-events/chadds-ford-pa": [
-   [
-    "pa-westchester",
-    6
-   ],
-   [
-    "de-yorklyn-holiday-trains",
-    7
-   ],
-   [
-    "de-lights",
-    11
-   ]
-  ],
-  "/christmas-events/chelmsford-ma": [
-   [
-    "ri-woonsocket",
-    42
-   ],
-   [
-    "ma-carver",
-    59
-   ],
-   [
-    "vt-bellows-falls",
-    67
-   ]
-  ],
-  "/christmas-events/chelsea-ma": [
-   [
-    "ri-woonsocket",
-    36
-   ],
-   [
-    "ma-carver",
-    39
-   ],
-   [
-    "ma-buzzards-bay",
-    49
-   ]
-  ],
-  "/christmas-events/cicero-il": [
-   [
-    "il-wheaton",
-    18
-   ],
-   [
-    "il-southelgin",
-    30
-   ],
-   [
-    "il-union",
-    48
-   ]
-  ],
-  "/christmas-events/concord-ma": [
-   [
-    "ri-woonsocket",
-    33
-   ],
-   [
-    "ma-carver",
-    51
-   ],
-   [
-    "ma-buzzards-bay",
-    62
-   ]
-  ],
-  "/christmas-events/concord-nc": [
-   [
-    "nc-spencer",
-    24
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    34
-   ],
-   [
-    "nc-aberdeen",
-    48
-   ]
-  ],
-  "/christmas-events/coronado-ca": [
-   [
-    "ca-campo",
-    40
-   ],
-   [
-    "ca-perris",
-    78
-   ],
-   [
-    "ca-irvine",
-    88
-   ]
-  ],
-  "/christmas-events/costa-mesa-ca": [
-   [
-    "ca-irvine",
-    9
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    39
-   ],
-   [
-    "ca-perris",
-    41
-   ]
-  ],
-  "/christmas-events/covington-wa": [
-   [
-    "wa-snoqualmie",
-    17
-   ],
-   [
-    "wa-north-bend",
-    18
-   ],
-   [
-    "wa-elbe",
-    42
-   ]
-  ],
-  "/christmas-events/cypress-ca": [
-   [
-    "ca-irvine",
-    10
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    26
-   ],
-   [
-    "ca-travel-town-north-pole-railway",
-    28
-   ]
-  ],
-  "/christmas-events/daly-city-ca": [
-   [
-    "ca-niles",
-    32
-   ],
-   [
-    "ca-napa",
-    42
-   ],
-   [
-    "ca-losgatos",
-    43
-   ]
-  ],
-  "/christmas-events/danvers-ma": [
-   [
-    "ri-woonsocket",
-    49
-   ],
-   [
-    "ma-carver",
-    49
-   ],
-   [
-    "ma-buzzards-bay",
-    59
-   ]
-  ],
-  "/christmas-events/darien-il": [
-   [
-    "il-wheaton",
-    10
-   ],
-   [
-    "il-southelgin",
-    24
-   ],
-   [
-    "il-union",
-    44
-   ]
-  ],
-  "/christmas-events/davenport-fl": [
-   [
-    "fl-sebring-santa-express",
-    49
-   ],
-   [
-    "fl-parrish",
-    57
-   ],
-   [
-    "fl-williston",
-    99
-   ]
-  ],
-  "/christmas-events/davidson-nc": [
-   [
-    "nc-spencer",
-    27
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    41
-   ],
-   [
-    "nc-aberdeen",
-    59
-   ]
-  ],
-  "/christmas-events/dedham-ma": [
-   [
-    "ri-woonsocket",
-    24
-   ],
-   [
-    "ma-carver",
-    34
-   ],
-   [
-    "ma-buzzards-bay",
-    45
-   ]
-  ],
-  "/christmas-events/deerfield-il": [
-   [
-    "il-wheaton",
-    25
-   ],
-   [
-    "il-southelgin",
-    27
-   ],
-   [
-    "il-union",
-    36
-   ]
-  ],
-  "/christmas-events/del-mar-ca": [
-   [
-    "ca-campo",
-    51
-   ],
-   [
-    "ca-perris",
-    57
-   ],
-   [
-    "ca-irvine",
-    67
-   ]
-  ],
-  "/christmas-events/des-moines-wa": [
-   [
-    "wa-snoqualmie",
-    24
-   ],
-   [
-    "wa-north-bend",
-    27
-   ],
-   [
-    "wa-elbe",
-    43
-   ]
-  ],
-  "/christmas-events/des-plaines-il": [
-   [
-    "il-wheaton",
-    16
-   ],
-   [
-    "il-southelgin",
-    21
-   ],
-   [
-    "il-union",
-    36
-   ]
-  ],
-  "/christmas-events/downingtown-pa": [
-   [
-    "pa-westchester",
-    6
-   ],
-   [
-    "de-yorklyn-holiday-trains",
-    16
-   ],
-   [
-    "de-lights",
-    21
-   ]
-  ],
-  "/christmas-events/doylestown-pa": [
-   [
-    "pa-newhope",
-    10
-   ],
-   [
-    "nj-flemington",
-    19
-   ],
-   [
-    "nj-phillipsburg",
-    26
-   ]
-  ],
-  "/christmas-events/dracut-ma": [
-   [
-    "ri-woonsocket",
-    48
-   ],
-   [
-    "ma-carver",
-    62
-   ],
-   [
-    "me-kennebunkport-prelude",
-    64
-   ]
-  ],
-  "/christmas-events/duxbury-ma": [
-   [
-    "ma-carver",
-    12
-   ],
-   [
-    "ma-buzzards-bay",
-    20
-   ],
-   [
-    "ri-woonsocket",
-    42
-   ]
-  ],
-  "/christmas-events/east-palo-alto-ca": [
-   [
-    "ca-niles",
-    11
-   ],
-   [
-    "ca-losgatos",
-    19
-   ],
-   [
-    "ca-santacruz",
-    35
-   ]
-  ],
-  "/christmas-events/easton-ma": [
-   [
-    "ri-woonsocket",
-    20
-   ],
-   [
-    "ma-carver",
-    22
-   ],
-   [
-    "ma-buzzards-bay",
-    32
-   ]
-  ],
-  "/christmas-events/eden-nc": [
-   [
-    "nc-denton-country-christmas-train",
-    63
-   ],
-   [
-    "nc-spencer",
-    67
-   ],
-   [
-    "nc-newhill",
-    73
-   ]
-  ],
-  "/christmas-events/el-cajon-ca": [
-   [
-    "ca-campo",
-    30
-   ],
-   [
-    "ca-perris",
-    70
-   ],
-   [
-    "ca-irvine",
-    86
-   ]
-  ],
-  "/christmas-events/elk-grove-village-il": [
-   [
-    "il-wheaton",
-    12
-   ],
-   [
-    "il-southelgin",
-    17
-   ],
-   [
-    "il-union",
-    32
-   ]
-  ],
-  "/christmas-events/encinitas-ca": [
-   [
-    "ca-perris",
-    51
-   ],
-   [
-    "ca-campo",
-    54
-   ],
-   [
-    "ca-irvine",
-    61
-   ]
-  ],
-  "/christmas-events/ennis-tx": [
-   [
-    "tx-grapevine",
-    49
-   ],
-   [
-    "tx-palestine",
-    70
-   ],
-   [
-    "tx-denison",
-    100
-   ]
-  ],
-  "/christmas-events/eustis-fl": [
-   [
-    "fl-williston",
-    59
-   ],
-   [
-    "fl-parrish",
-    95
-   ],
-   [
-    "fl-sebring-santa-express",
-    97
-   ]
-  ],
-  "/christmas-events/everett-ma": [
-   [
-    "ri-woonsocket",
-    36
-   ],
-   [
-    "ma-carver",
-    40
-   ],
-   [
-    "ma-buzzards-bay",
-    50
-   ]
-  ],
-  "/christmas-events/evergreen-park-il": [
-   [
-    "il-wheaton",
-    23
-   ],
-   [
-    "il-southelgin",
-    37
-   ],
-   [
-    "in-hesston",
-    53
-   ]
-  ],
-  "/christmas-events/fallbrook-ca": [
-   [
-    "ca-perris",
-    29
-   ],
-   [
-    "ca-irvine",
-    47
-   ],
-   [
-    "ca-campo",
-    67
-   ]
-  ],
-  "/christmas-events/farmers-branch-tx": [
-   [
-    "tx-grapevine",
-    11
-   ],
-   [
-    "tx-denison",
-    60
-   ],
-   [
-    "tx-palestine",
-    108
-   ]
-  ],
-  "/christmas-events/federal-way-wa": [
-   [
-    "wa-snoqualmie",
-    27
-   ],
-   [
-    "wa-north-bend",
-    29
-   ],
-   [
-    "wa-elbe",
-    38
-   ]
-  ],
-  "/christmas-events/forest-grove-or": [
-   [
-    "or-portland",
-    22
-   ],
-   [
-    "or-garibaldi",
-    39
-   ],
-   [
-    "or-garibaldi-tree-lighting",
-    39
-   ]
-  ],
-  "/christmas-events/fountain-valley-ca": [
-   [
-    "ca-irvine",
-    7
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    35
-   ],
-   [
-    "ca-travel-town-north-pole-railway",
-    37
-   ]
-  ],
-  "/christmas-events/foxborough-ma": [
-   [
-    "ri-woonsocket",
-    14
-   ],
-   [
-    "ma-carver",
-    29
-   ],
-   [
-    "ma-buzzards-bay",
-    39
-   ]
-  ],
-  "/christmas-events/frankfort-il": [
-   [
-    "il-wheaton",
-    27
-   ],
-   [
-    "il-southelgin",
-    40
-   ],
-   [
-    "in-north-judson",
-    60
-   ]
-  ],
-  "/christmas-events/fremont-ca": [
-   [
-    "ca-niles",
-    0
-   ],
-   [
-    "ca-losgatos",
-    18
-   ],
-   [
-    "ca-santacruz",
-    36
-   ]
-  ],
-  "/christmas-events/fullerton-ca": [
-   [
-    "ca-irvine",
-    8
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    26
-   ],
-   [
-    "ca-travel-town-north-pole-railway",
-    29
-   ]
-  ],
-  "/christmas-events/grayslake-il": [
-   [
-    "il-union",
-    27
-   ],
-   [
-    "il-southelgin",
-    28
-   ],
-   [
-    "il-wheaton",
-    34
-   ]
-  ],
-  "/christmas-events/gresham-or": [
-   [
-    "or-portland",
-    11
-   ],
-   [
-    "wa-yacolt",
-    25
-   ],
-   [
-    "or-hood-river",
-    47
-   ]
-  ],
-  "/christmas-events/groveland-fl": [
-   [
-    "fl-williston",
-    66
-   ],
-   [
-    "fl-parrish",
-    76
-   ],
-   [
-    "fl-sebring-santa-express",
-    82
-   ]
-  ],
-  "/christmas-events/hanover-park-il": [
-   [
-    "il-southelgin",
-    9
-   ],
-   [
-    "il-wheaton",
-    9
-   ],
-   [
-    "il-union",
-    27
-   ]
-  ],
-  "/christmas-events/happy-valley-or": [
-   [
-    "or-portland",
-    9
-   ],
-   [
-    "wa-yacolt",
-    30
-   ],
-   [
-    "or-hood-river",
-    51
-   ]
-  ],
-  "/christmas-events/harrisburg-nc": [
-   [
-    "nc-spencer",
-    30
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    38
-   ],
-   [
-    "nc-aberdeen",
-    49
-   ]
-  ],
-  "/christmas-events/hercules-ca": [
-   [
-    "ca-napa",
-    19
-   ],
-   [
-    "ca-niles",
-    41
-   ],
-   [
-    "ca-sacramento",
-    58
-   ]
-  ],
-  "/christmas-events/highland-park-il": [
-   [
-    "il-wheaton",
-    27
-   ],
-   [
-    "il-southelgin",
-    29
-   ],
-   [
-    "il-union",
-    38
-   ]
-  ],
-  "/christmas-events/hillsboro-or": [
-   [
-    "or-portland",
-    13
-   ],
-   [
-    "wa-yacolt",
-    35
-   ],
-   [
-    "or-garibaldi",
-    47
-   ]
-  ],
-  "/christmas-events/hinsdale-il": [
-   [
-    "il-wheaton",
-    10
-   ],
-   [
-    "il-southelgin",
-    24
-   ],
-   [
-    "il-union",
-    43
-   ]
-  ],
-  "/christmas-events/hoffman-estates-il": [
-   [
-    "il-southelgin",
-    10
-   ],
-   [
-    "il-wheaton",
-    14
-   ],
-   [
-    "il-union",
-    24
-   ]
-  ],
-  "/christmas-events/homewood-il": [
-   [
-    "il-wheaton",
-    31
-   ],
-   [
-    "il-southelgin",
-    45
-   ],
-   [
-    "in-north-judson",
-    52
-   ]
-  ],
-  "/christmas-events/hopkinton-ma": [
-   [
-    "ri-woonsocket",
-    16
-   ],
-   [
-    "ma-carver",
-    47
-   ],
-   [
-    "ma-buzzards-bay",
-    57
-   ]
-  ],
-  "/christmas-events/hull-ma": [
-   [
-    "ma-carver",
-    33
-   ],
-   [
-    "ri-woonsocket",
-    39
-   ],
-   [
-    "ma-buzzards-bay",
-    43
-   ]
-  ],
-  "/christmas-events/huntersville-nc": [
-   [
-    "nc-spencer",
-    32
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    46
-   ],
-   [
-    "nc-aberdeen",
-    61
-   ]
-  ],
-  "/christmas-events/imperial-beach-ca": [
-   [
-    "ca-campo",
-    38
-   ],
-   [
-    "ca-perris",
-    85
-   ],
-   [
-    "ca-irvine",
-    95
-   ]
-  ],
-  "/christmas-events/ipswich-ma": [
-   [
-    "me-kennebunkport-prelude",
-    51
-   ],
-   [
-    "me-kennebunkport-santa",
-    51
-   ],
-   [
-    "ma-carver",
-    55
-   ]
-  ],
-  "/christmas-events/irving-tx": [
-   [
-    "tx-grapevine",
-    8
-   ],
-   [
-    "tx-denison",
-    67
-   ],
-   [
-    "tx-palestine",
-    109
-   ]
-  ],
-  "/christmas-events/julian-ca": [
-   [
-    "ca-campo",
-    31
-   ],
-   [
-    "ca-perris",
-    62
-   ],
-   [
-    "ca-irvine",
-    88
-   ]
-  ],
-  "/christmas-events/kenmore-wa": [
-   [
-    "wa-snoqualmie",
-    23
-   ],
-   [
-    "wa-north-bend",
-    29
-   ],
-   [
-    "wa-elbe",
-    68
-   ]
-  ],
-  "/christmas-events/kirkland-wa": [
-   [
-    "wa-snoqualmie",
-    19
-   ],
-   [
-    "wa-north-bend",
-    25
-   ],
-   [
-    "wa-elbe",
-    64
-   ]
-  ],
-  "/christmas-events/la-habra-ca": [
-   [
-    "ca-irvine",
-    11
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    24
-   ],
-   [
-    "ca-travel-town-north-pole-railway",
-    26
-   ]
-  ],
-  "/christmas-events/lafayette-ca": [
-   [
-    "ca-niles",
-    29
-   ],
-   [
-    "ca-napa",
-    30
-   ],
-   [
-    "ca-losgatos",
-    47
-   ]
-  ],
-  "/christmas-events/lake-forest-il": [
-   [
-    "il-southelgin",
-    29
-   ],
-   [
-    "il-wheaton",
-    29
-   ],
-   [
-    "il-union",
-    35
-   ]
-  ],
-  "/christmas-events/lake-in-the-hills-il": [
-   [
-    "il-union",
-    12
-   ],
-   [
-    "il-southelgin",
-    13
-   ],
-   [
-    "il-wheaton",
-    25
-   ]
-  ],
-  "/christmas-events/lake-oswego-or": [
-   [
-    "or-portland",
-    7
-   ],
-   [
-    "wa-yacolt",
-    34
-   ],
-   [
-    "or-hood-river",
-    60
-   ]
-  ],
-  "/christmas-events/lake-stevens-wa": [
-   [
-    "wa-snoqualmie",
-    34
-   ],
-   [
-    "wa-north-bend",
-    39
-   ],
-   [
-    "wa-elbe",
-    86
-   ]
-  ],
-  "/christmas-events/lakeside-ca": [
-   [
-    "ca-travel-town-north-pole-railway",
-    87
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    89
-   ]
-  ],
-  "/christmas-events/larkspur-ca": [
-   [
-    "ca-napa",
-    28
-   ],
-   [
-    "ca-niles",
-    45
-   ],
-   [
-    "ca-losgatos",
-    58
-   ]
-  ],
-  "/christmas-events/leesburg-fl": [
-   [
-    "fl-williston",
-    57
-   ],
-   [
-    "fl-parrish",
-    82
-   ],
-   [
-    "fl-sebring-santa-express",
-    90
-   ]
-  ],
-  "/christmas-events/lemon-grove-ca": [
-   [
-    "ca-campo",
-    33
-   ],
-   [
-    "ca-perris",
-    74
-   ],
-   [
-    "ca-irvine",
-    87
-   ]
-  ],
-  "/christmas-events/levittown-pa": [
-   [
-    "pa-newhope",
-    15
-   ],
-   [
-    "nj-flemington",
-    25
-   ],
-   [
-    "nj-allaire",
-    40
-   ]
-  ],
-  "/christmas-events/lewisville-tx": [
-   [
-    "tx-grapevine",
-    10
-   ],
-   [
-    "tx-denison",
-    54
-   ],
-   [
-    "tx-palestine",
-    118
-   ]
-  ],
-  "/christmas-events/libertyville-il": [
-   [
-    "il-southelgin",
-    27
-   ],
-   [
-    "il-union",
-    30
-   ],
-   [
-    "il-wheaton",
-    30
-   ]
-  ],
-  "/christmas-events/lincolnton-nc": [
-   [
-    "nc-spencer",
-    49
-   ],
-   [
-    "nc-tweetsie",
-    51
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    64
-   ]
-  ],
-  "/christmas-events/lisle-il": [
-   [
-    "il-wheaton",
-    5
-   ],
-   [
-    "il-southelgin",
-    18
-   ],
-   [
-    "il-union",
-    38
-   ]
-  ],
-  "/christmas-events/lombard-il": [
-   [
-    "il-wheaton",
-    5
-   ],
-   [
-    "il-southelgin",
-    17
-   ],
-   [
-    "il-union",
-    37
-   ]
-  ],
-  "/christmas-events/longwood-fl": [
-   [
-    "fl-williston",
-    82
-   ],
-   [
-    "fl-sebring-santa-express",
-    85
-   ],
-   [
-    "fl-parrish",
-    96
-   ]
-  ],
-  "/christmas-events/lynn-ma": [
-   [
-    "ri-woonsocket",
-    43
-   ],
-   [
-    "ma-carver",
-    43
-   ],
-   [
-    "ma-buzzards-bay",
-    53
-   ]
-  ],
-  "/christmas-events/lynnfield-ma": [
-   [
-    "ri-woonsocket",
-    44
-   ],
-   [
-    "ma-carver",
-    48
-   ],
-   [
-    "ma-buzzards-bay",
-    58
-   ]
-  ],
-  "/christmas-events/malden-ma": [
-   [
-    "ri-woonsocket",
-    37
-   ],
-   [
-    "ma-carver",
-    41
-   ],
-   [
-    "ma-buzzards-bay",
-    52
-   ]
-  ],
-  "/christmas-events/mansfield-ma": [
-   [
-    "ri-woonsocket",
-    15
-   ],
-   [
-    "ma-carver",
-    26
-   ],
-   [
-    "ma-buzzards-bay",
-    36
-   ]
-  ],
-  "/christmas-events/marshfield-ma": [
-   [
-    "ma-carver",
-    16
-   ],
-   [
-    "ma-buzzards-bay",
-    24
-   ],
-   [
-    "ri-woonsocket",
-    42
-   ]
-  ],
-  "/christmas-events/martinez-ca": [
-   [
-    "ca-napa",
-    23
-   ],
-   [
-    "ca-niles",
-    36
-   ],
-   [
-    "ca-sacramento",
-    53
-   ]
-  ],
-  "/christmas-events/matthews-nc": [
-   [
-    "nc-spencer",
-    43
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    49
-   ],
-   [
-    "nc-aberdeen",
-    56
-   ]
-  ],
-  "/christmas-events/mcminnville-or": [
-   [
-    "or-portland",
-    33
-   ],
-   [
-    "or-garibaldi",
-    42
-   ],
-   [
-    "or-garibaldi-tree-lighting",
-    42
-   ]
-  ],
-  "/christmas-events/medford-ma": [
-   [
-    "ri-woonsocket",
-    35
-   ],
-   [
-    "ma-carver",
-    42
-   ],
-   [
-    "ma-buzzards-bay",
-    53
-   ]
-  ],
-  "/christmas-events/media-pa": [
-   [
-    "pa-westchester",
-    12
-   ],
-   [
-    "de-lights",
-    15
-   ],
-   [
-    "de-santa",
-    15
-   ]
-  ],
-  "/christmas-events/menlo-park-ca": [
-   [
-    "ca-niles",
-    11
-   ],
-   [
-    "ca-losgatos",
-    20
-   ],
-   [
-    "ca-santacruz",
-    35
-   ]
-  ],
-  "/christmas-events/methuen-ma": [
-   [
-    "ri-woonsocket",
-    54
-   ],
-   [
-    "me-kennebunkport-prelude",
-    56
-   ],
-   [
-    "me-kennebunkport-santa",
-    56
-   ]
-  ],
-  "/christmas-events/milford-ma": [
-   [
-    "ri-woonsocket",
-    10
-   ],
-   [
-    "ma-carver",
-    44
-   ],
-   [
-    "ma-buzzards-bay",
-    54
-   ]
-  ],
-  "/christmas-events/mill-creek-wa": [
-   [
-    "wa-snoqualmie",
-    27
-   ],
-   [
-    "wa-north-bend",
-    33
-   ],
-   [
-    "wa-elbe",
-    76
-   ]
-  ],
-  "/christmas-events/mill-valley-ca": [
-   [
-    "ca-napa",
-    30
-   ],
-   [
-    "ca-niles",
-    44
-   ],
-   [
-    "ca-losgatos",
-    57
-   ]
-  ],
-  "/christmas-events/millbrae-ca": [
-   [
-    "ca-niles",
-    26
-   ],
-   [
-    "ca-losgatos",
-    35
-   ],
-   [
-    "ca-santacruz",
-    48
-   ]
-  ],
-  "/christmas-events/milton-ma": [
-   [
-    "ri-woonsocket",
-    27
-   ],
-   [
-    "ma-carver",
-    31
-   ],
-   [
-    "ma-buzzards-bay",
-    41
-   ]
-  ],
-  "/christmas-events/mokena-il": [
-   [
-    "il-wheaton",
-    26
-   ],
-   [
-    "il-southelgin",
-    39
-   ],
-   [
-    "il-union",
-    59
-   ]
-  ],
-  "/christmas-events/monroe-nc": [
-   [
-    "nc-spencer",
-    49
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    51
-   ],
-   [
-    "nc-aberdeen",
-    52
-   ]
-  ],
-  "/christmas-events/mooresville-nc": [
-   [
-    "nc-spencer",
-    24
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    40
-   ],
-   [
-    "nc-aberdeen",
-    60
-   ]
-  ],
-  "/christmas-events/morton-grove-il": [
-   [
-    "il-wheaton",
-    21
-   ],
-   [
-    "il-southelgin",
-    27
-   ],
-   [
-    "il-union",
-    41
-   ]
-  ],
-  "/christmas-events/mount-airy-nc": [
-   [
-    "nc-spencer",
-    57
-   ],
-   [
-    "nc-tweetsie",
-    64
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    66
-   ]
-  ],
-  "/christmas-events/mount-dora-fl": [
-   [
-    "fl-williston",
-    63
-   ],
-   [
-    "fl-sebring-santa-express",
-    93
-   ],
-   [
-    "fl-parrish",
-    94
-   ]
-  ],
-  "/christmas-events/mount-holly-nc": [
-   [
-    "nc-spencer",
-    42
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    55
-   ],
-   [
-    "sc-winnsboro-day",
-    66
-   ]
-  ],
-  "/christmas-events/mountlake-terrace-wa": [
-   [
-    "wa-snoqualmie",
-    27
-   ],
-   [
-    "wa-north-bend",
-    33
-   ],
-   [
-    "wa-elbe",
-    71
-   ]
-  ],
-  "/christmas-events/mukilteo-wa": [
-   [
-    "wa-snoqualmie",
-    33
-   ],
-   [
-    "wa-north-bend",
-    38
-   ],
-   [
-    "wa-elbe",
-    79
-   ]
-  ],
-  "/christmas-events/national-city-ca": [
-   [
-    "ca-campo",
-    36
-   ],
-   [
-    "ca-perris",
-    78
-   ],
-   [
-    "ca-irvine",
-    89
-   ]
-  ],
-  "/christmas-events/needham-ma": [
-   [
-    "ri-woonsocket",
-    23
-   ],
-   [
-    "ma-carver",
-    38
-   ],
-   [
-    "ma-buzzards-bay",
-    49
-   ]
-  ],
-  "/christmas-events/new-lenox-il": [
-   [
-    "il-wheaton",
-    25
-   ],
-   [
-    "il-southelgin",
-    38
-   ],
-   [
-    "il-union",
-    58
-   ]
-  ],
-  "/christmas-events/newark-ca": [
-   [
-    "ca-niles",
-    5
-   ],
-   [
-    "ca-losgatos",
-    19
-   ],
-   [
-    "ca-santacruz",
-    37
-   ]
-  ],
-  "/christmas-events/newberg-or": [
-   [
-    "or-portland",
-    20
-   ],
-   [
-    "wa-yacolt",
-    47
-   ],
-   [
-    "or-garibaldi",
-    49
-   ]
-  ],
-  "/christmas-events/newton-ma": [
-   [
-    "ri-woonsocket",
-    27
-   ],
-   [
-    "ma-carver",
-    39
-   ],
-   [
-    "ma-buzzards-bay",
-    50
-   ]
-  ],
-  "/christmas-events/north-andover-ma": [
-   [
-    "ri-woonsocket",
-    51
-   ],
-   [
-    "me-kennebunkport-prelude",
-    57
-   ],
-   [
-    "me-kennebunkport-santa",
-    57
-   ]
-  ],
-  "/christmas-events/north-bend-wa": [
-   [
-    "wa-north-bend",
-    0
-   ],
-   [
-    "wa-snoqualmie",
-    6
-   ],
-   [
-    "wa-elbe",
-    54
-   ]
-  ],
-  "/christmas-events/novato-ca": [
-   [
-    "ca-napa",
-    20
-   ],
-   [
-    "ca-niles",
-    53
-   ],
-   [
-    "ca-wsac",
-    64
-   ]
-  ],
-  "/christmas-events/oak-brook-il": [
-   [
-    "il-wheaton",
-    8
-   ],
-   [
-    "il-southelgin",
-    21
-   ],
-   [
-    "il-union",
-    41
-   ]
-  ],
-  "/christmas-events/ocoee-fl": [
-   [
-    "fl-sebring-santa-express",
-    77
-   ],
-   [
-    "fl-williston",
-    79
-   ],
-   [
-    "fl-parrish",
-    82
-   ]
-  ],
-  "/christmas-events/orange-ca": [
-   [
-    "ca-irvine",
-    0
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    34
-   ],
-   [
-    "ca-travel-town-north-pole-railway",
-    36
-   ]
-  ],
-  "/christmas-events/oregon-city-or": [
-   [
-    "or-portland",
-    12
-   ],
-   [
-    "wa-yacolt",
-    37
-   ],
-   [
-    "or-hood-river",
-    58
-   ]
-  ],
-  "/christmas-events/peabody-ma": [
-   [
-    "ri-woonsocket",
-    46
-   ],
-   [
-    "ma-carver",
-    47
-   ],
-   [
-    "ma-buzzards-bay",
-    57
-   ]
-  ],
-  "/christmas-events/perkasie-pa": [
-   [
-    "pa-colebrookdale",
-    18
-   ],
-   [
-    "pa-colebrookdale-night",
-    18
-   ],
-   [
-    "pa-newhope",
-    18
-   ]
-  ],
-  "/christmas-events/pittsburg-ca": [
-   [
-    "ca-napa",
-    29
-   ],
-   [
-    "ca-niles",
-    36
-   ],
-   [
-    "ca-sacramento",
-    45
-   ]
-  ],
-  "/christmas-events/plainfield-il": [
-   [
-    "il-wheaton",
-    17
-   ],
-   [
-    "il-southelgin",
-    25
-   ],
-   [
-    "il-union",
-    44
-   ]
-  ],
-  "/christmas-events/plymouth-ma": [
-   [
-    "ma-carver",
-    7
-   ],
-   [
-    "ma-buzzards-bay",
-    14
-   ],
-   [
-    "ri-woonsocket",
-    43
-   ]
-  ],
-  "/christmas-events/pottstown-pa": [
-   [
-    "pa-colebrookdale",
-    6
-   ],
-   [
-    "pa-colebrookdale-night",
-    6
-   ],
-   [
-    "pa-reading-santa-claus-special",
-    16
-   ]
-  ],
-  "/christmas-events/princeton-tx": [
-   [
-    "tx-grapevine",
-    37
-   ],
-   [
-    "tx-denison",
-    40
-   ],
-   [
-    "tx-palestine",
-    111
-   ]
-  ],
-  "/christmas-events/quincy-ma": [
-   [
-    "ma-carver",
-    30
-   ],
-   [
-    "ri-woonsocket",
-    31
-   ],
-   [
-    "ma-buzzards-bay",
-    40
-   ]
-  ],
-  "/christmas-events/ramona-ca": [
-   [
-    "ca-campo",
-    36
-   ],
-   [
-    "ca-perris",
-    55
-   ],
-   [
-    "ca-irvine",
-    76
-   ]
-  ],
-  "/christmas-events/reading-ma": [
-   [
-    "ri-woonsocket",
-    42
-   ],
-   [
-    "ma-carver",
-    49
-   ],
-   [
-    "ma-buzzards-bay",
-    59
-   ]
-  ],
-  "/christmas-events/redwood-city-ca": [
-   [
-    "ca-niles",
-    15
-   ],
-   [
-    "ca-losgatos",
-    24
-   ],
-   [
-    "ca-santacruz",
-    39
-   ]
-  ],
-  "/christmas-events/renton-wa": [
-   [
-    "wa-snoqualmie",
-    16
-   ],
-   [
-    "wa-north-bend",
-    20
-   ],
-   [
-    "wa-elbe",
-    49
-   ]
-  ],
-  "/christmas-events/revere-ma": [
-   [
-    "ri-woonsocket",
-    39
-   ],
-   [
-    "ma-carver",
-    40
-   ],
-   [
-    "ma-buzzards-bay",
-    50
-   ]
-  ],
-  "/christmas-events/rockport-ma": [
-   [
-    "me-kennebunkport-prelude",
-    51
-   ],
-   [
-    "me-kennebunkport-santa",
-    51
-   ],
-   [
-    "ma-carver",
-    53
-   ]
-  ],
-  "/christmas-events/rockwall-tx": [
-   [
-    "tx-grapevine",
-    37
-   ],
-   [
-    "tx-denison",
-    59
-   ],
-   [
-    "tx-palestine",
-    93
-   ]
-  ],
-  "/christmas-events/sachse-tx": [
-   [
-    "tx-grapevine",
-    29
-   ],
-   [
-    "tx-denison",
-    55
-   ],
-   [
-    "tx-palestine",
-    100
-   ]
-  ],
-  "/christmas-events/salem-ma": [
-   [
-    "ma-carver",
-    44
-   ],
-   [
-    "ri-woonsocket",
-    46
-   ],
-   [
-    "ma-buzzards-bay",
-    53
-   ]
-  ],
-  "/christmas-events/salisbury-nc": [
-   [
-    "nc-spencer",
-    5
-   ],
-   [
-    "nc-denton-country-christmas-train",
-    22
-   ],
-   [
-    "nc-aberdeen",
-    44
-   ]
-  ],
-  "/christmas-events/sammamish-wa": [
-   [
-    "wa-snoqualmie",
-    9
-   ],
-   [
-    "wa-north-bend",
-    15
-   ],
-   [
-    "wa-elbe",
-    58
-   ]
-  ],
-  "/christmas-events/san-carlos-ca": [
-   [
-    "ca-niles",
-    18
-   ],
-   [
-    "ca-losgatos",
-    25
-   ],
-   [
-    "ca-santacruz",
-    38
-   ]
-  ],
-  "/christmas-events/san-juan-capistrano-ca": [
-   [
-    "ca-irvine",
-    23
-   ],
-   [
-    "ca-perris",
-    32
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    57
-   ]
-  ],
-  "/christmas-events/san-leandro-ca": [
-   [
-    "ca-niles",
-    19
-   ],
-   [
-    "ca-losgatos",
-    35
-   ],
-   [
-    "ca-napa",
-    42
-   ]
-  ],
-  "/christmas-events/san-mateo-ca": [
-   [
-    "ca-niles",
-    21
-   ],
-   [
-    "ca-losgatos",
-    30
-   ],
-   [
-    "ca-santacruz",
-    43
-   ]
-  ],
-  "/christmas-events/san-pablo-ca": [
-   [
-    "ca-napa",
-    23
-   ],
-   [
-    "ca-niles",
-    39
-   ],
-   [
-    "ca-losgatos",
-    55
-   ]
-  ],
-  "/christmas-events/san-ramon-ca": [
-   [
-    "ca-niles",
-    19
-   ],
-   [
-    "ca-losgatos",
-    37
-   ],
-   [
-    "ca-napa",
-    42
-   ]
-  ],
-  "/christmas-events/sandy-or": [
-   [
-    "or-portland",
-    21
-   ],
-   [
-    "wa-yacolt",
-    33
-   ],
-   [
-    "or-hood-river",
-    42
-   ]
-  ],
-  "/christmas-events/santa-ana-ca": [
-   [
-    "ca-irvine",
-    4
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    36
-   ],
-   [
-    "ca-perris",
-    38
-   ]
-  ],
-  "/christmas-events/santee-ca": [
-   [
-    "ca-campo",
-    33
-   ],
-   [
-    "ca-perris",
-    66
-   ],
-   [
-    "ca-irvine",
-    82
-   ]
-  ],
-  "/christmas-events/saugus-ma": [
-   [
-    "ri-woonsocket",
-    41
-   ],
-   [
-    "ma-carver",
-    43
-   ],
-   [
-    "ma-buzzards-bay",
-    53
-   ]
-  ],
-  "/christmas-events/sausalito-ca": [
-   [
-    "ca-napa",
-    32
-   ],
-   [
-    "ca-niles",
-    39
-   ],
-   [
-    "ca-losgatos",
-    52
-   ]
-  ],
-  "/christmas-events/scituate-ma": [
-   [
-    "ma-carver",
-    21
-   ],
-   [
-    "ma-buzzards-bay",
-    30
-   ],
-   [
-    "ri-woonsocket",
-    41
-   ]
-  ],
-  "/christmas-events/seal-beach-ca": [
-   [
-    "ca-irvine",
-    12
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    29
-   ],
-   [
-    "ca-travel-town-north-pole-railway",
-    31
-   ]
-  ],
-  "/christmas-events/seatac-wa": [
-   [
-    "wa-snoqualmie",
-    21
-   ],
-   [
-    "wa-north-bend",
-    25
-   ],
-   [
-    "wa-elbe",
-    47
-   ]
-  ],
-  "/christmas-events/sherwood-or": [
-   [
-    "or-portland",
-    13
-   ],
-   [
-    "wa-yacolt",
-    41
-   ],
-   [
-    "or-garibaldi",
-    54
-   ]
-  ],
-  "/christmas-events/shoreline-wa": [
-   [
-    "wa-snoqualmie",
-    27
-   ],
-   [
-    "wa-north-bend",
-    33
-   ],
-   [
-    "wa-elbe",
-    69
-   ]
-  ],
-  "/christmas-events/snohomish-wa": [
-   [
-    "wa-snoqualmie",
-    29
-   ],
-   [
-    "wa-north-bend",
-    34
-   ],
-   [
-    "wa-elbe",
-    81
-   ]
-  ],
-  "/christmas-events/snoqualmie-wa": [
-   [
-    "wa-snoqualmie",
-    0
-   ],
-   [
-    "wa-north-bend",
-    6
-   ],
-   [
-    "wa-elbe",
-    56
-   ]
-  ],
-  "/christmas-events/solana-beach-ca": [
-   [
-    "ca-campo",
-    52
-   ],
-   [
-    "ca-perris",
-    55
-   ],
-   [
-    "ca-irvine",
-    65
-   ]
-  ],
-  "/christmas-events/somerville-ma": [
-   [
-    "ri-woonsocket",
-    34
-   ],
-   [
-    "ma-carver",
-    40
-   ],
-   [
-    "ma-buzzards-bay",
-    51
-   ]
-  ],
-  "/christmas-events/south-elgin-il": [
-   [
-    "il-southelgin",
-    0
-   ],
-   [
-    "il-wheaton",
-    14
-   ],
-   [
-    "il-union",
-    20
-   ]
-  ],
-  "/christmas-events/spring-valley-ca": [
-   [
-    "ca-willits",
-    47
-   ],
-   [
-    "ca-napa",
-    56
-   ],
-   [
-    "ca-wsac",
-    58
-   ]
-  ],
-  "/christmas-events/st-cloud-fl": [
-   [
-    "fl-sebring-santa-express",
-    54
-   ],
-   [
-    "fl-parrish",
-    75
-   ],
-   [
-    "fl-clewiston",
-    105
-   ]
-  ],
-  "/christmas-events/stanton-ca": [
-   [
-    "ca-irvine",
-    8
-   ],
-   [
-    "ca-griffith-park-holiday-lights",
-    28
-   ],
-   [
-    "ca-travel-town-north-pole-railway",
-    30
-   ]
-  ],
-  "/christmas-events/stoughton-ma": [
-   [
-    "ri-woonsocket",
-    22
-   ],
-   [
-    "ma-carver",
-    25
-   ],
-   [
-    "ma-buzzards-bay",
-    36
-   ]
-  ],
-  "/christmas-events/sudbury-ma": [
-   [
-    "ri-woonsocket",
-    27
-   ],
-   [
-    "ma-carver",
-    49
-   ],
-   [
-    "ma-buzzards-bay",
-    60
-   ]
-  ],
-  "/christmas-events/summerfield-nc": [
-   [
-    "nc-denton-country-christmas-train",
-    40
-   ],
-   [
-    "nc-spencer",
-    45
-   ],
-   [
-    "nc-aberdeen",
-    56
-   ]
-  ],
-  "/christmas-events/swampscott-ma": [
-   [
-    "ma-carver",
-    42
-   ],
-   [
-    "ri-woonsocket",
-    45
-   ],
-   [
-    "ma-buzzards-bay",
-    51
-   ]
-  ],
-  "/christmas-events/taunton-ma": [
-   [
-    "ma-carver",
-    18
-   ],
-   [
-    "ri-woonsocket",
-    22
-   ],
-   [
-    "ma-buzzards-bay",
-    27
-   ]
-  ],
-  "/christmas-events/tavares-fl": [
-   [
-    "fl-williston",
-    60
-   ],
-   [
-    "fl-parrish",
-    88
-   ],
-   [
-    "fl-sebring-santa-express",
-    91
-   ]
-  ],
-  "/christmas-events/tewksbury-ma": [
-   [
-    "ri-woonsocket",
-    44
-   ],
-   [
-    "ma-carver",
-    57
-   ],
-   [
-    "me-kennebunkport-prelude",
-    65
-   ]
-  ],
-  "/christmas-events/thomasville-nc": [
-   [
-    "nc-denton-country-christmas-train",
-    17
-   ],
-   [
-    "nc-spencer",
-    23
-   ],
-   [
-    "nc-aberdeen",
-    37
-   ]
-  ],
-  "/christmas-events/tigard-or": [
-   [
-    "or-portland",
-    8
-   ],
-   [
-    "wa-yacolt",
-    36
-   ],
-   [
-    "or-garibaldi",
-    55
-   ]
-  ],
-  "/christmas-events/tualatin-or": [
-   [
-    "or-portland",
-    11
-   ],
-   [
-    "wa-yacolt",
-    38
-   ],
-   [
-    "or-garibaldi",
-    57
-   ]
-  ],
-  "/christmas-events/tukwila-wa": [
-   [
-    "wa-snoqualmie",
-    20
-   ],
-   [
-    "wa-north-bend",
-    24
-   ],
-   [
-    "wa-elbe",
-    49
-   ]
-  ],
-  "/christmas-events/union-city-ca": [
-   [
-    "ca-niles",
-    9
-   ],
-   [
-    "ca-losgatos",
-    26
-   ],
-   [
-    "ca-santacruz",
-    43
-   ]
-  ],
-  "/christmas-events/university-park-tx": [
-   [
-    "tx-grapevine",
-    17
-   ],
-   [
-    "tx-denison",
-    65
-   ],
-   [
-    "tx-palestine",
-    101
-   ]
-  ],
-  "/christmas-events/vernon-hills-il": [
-   [
-    "il-southelgin",
-    25
-   ],
-   [
-    "il-wheaton",
-    27
-   ],
-   [
-    "il-union",
-    30
-   ]
-  ],
-  "/christmas-events/walnut-creek-ca": [
-   [
-    "ca-niles",
-    29
-   ],
-   [
-    "ca-napa",
-    31
-   ],
-   [
-    "ca-losgatos",
-    47
-   ]
-  ],
-  "/christmas-events/walpole-ma": [
-   [
-    "ri-woonsocket",
-    16
-   ],
-   [
-    "ma-carver",
-    31
-   ],
-   [
-    "ma-buzzards-bay",
-    41
-   ]
-  ],
-  "/christmas-events/waltham-ma": [
-   [
-    "ri-woonsocket",
-    30
-   ],
-   [
-    "ma-carver",
-    44
-   ],
-   [
-    "ma-buzzards-bay",
-    54
-   ]
-  ],
-  "/christmas-events/washougal-wa": [
-   [
-    "or-portland",
-    16
-   ],
-   [
-    "wa-yacolt",
-    20
-   ],
-   [
-    "or-hood-river",
-    41
-   ]
-  ],
-  "/christmas-events/watertown-ma": [
-   [
-    "ri-woonsocket",
-    30
-   ],
-   [
-    "ma-carver",
-    41
-   ],
-   [
-    "ma-buzzards-bay",
-    51
-   ]
-  ],
-  "/christmas-events/waxhaw-nc": [
-   [
-    "sc-winnsboro-day",
-    44
-   ],
-   [
-    "sc-winnsboro-twilight",
-    44
-   ],
-   [
-    "nc-spencer",
-    56
-   ]
-  ],
-  "/christmas-events/wellesley-ma": [
-   [
-    "ri-woonsocket",
-    24
-   ],
-   [
-    "ma-carver",
-    41
-   ],
-   [
-    "ma-buzzards-bay",
-    51
-   ]
-  ],
-  "/christmas-events/west-linn-or": [
-   [
-    "or-portland",
-    10
-   ],
-   [
-    "wa-yacolt",
-    36
-   ],
-   [
-    "or-hood-river",
-    59
-   ]
-  ],
-  "/christmas-events/westford-ma": [
-   [
-    "ri-woonsocket",
-    40
-   ],
-   [
-    "ma-carver",
-    61
-   ],
-   [
-    "vt-bellows-falls",
-    64
-   ]
-  ],
-  "/christmas-events/weston-ma": [
-   [
-    "ri-woonsocket",
-    27
-   ],
-   [
-    "ma-carver",
-    44
-   ],
-   [
-    "ma-buzzards-bay",
-    55
-   ]
-  ],
-  "/christmas-events/wilmington-ma": [
-   [
-    "ri-woonsocket",
-    43
-   ],
-   [
-    "ma-carver",
-    52
-   ],
-   [
-    "ma-buzzards-bay",
-    63
-   ]
-  ],
-  "/christmas-events/winchester-ma": [
-   [
-    "ri-woonsocket",
-    36
-   ],
-   [
-    "ma-carver",
-    45
-   ],
-   [
-    "ma-buzzards-bay",
-    55
-   ]
-  ],
-  "/christmas-events/winnetka-il": [
-   [
-    "il-wheaton",
-    25
-   ],
-   [
-    "il-southelgin",
-    30
-   ],
-   [
-    "il-union",
-    42
-   ]
-  ],
-  "/christmas-events/winter-springs-fl": [
-   [
-    "fl-sebring-santa-express",
-    85
-   ],
-   [
-    "fl-williston",
-    86
-   ],
-   [
-    "fl-parrish",
-    98
-   ]
-  ],
-  "/christmas-events/woburn-ma": [
-   [
-    "ri-woonsocket",
-    38
-   ],
-   [
-    "ma-carver",
-    47
-   ],
-   [
-    "ma-buzzards-bay",
-    58
-   ]
-  ],
-  "/christmas-events/woodinville-wa": [
-   [
-    "wa-snoqualmie",
-    20
-   ],
-   [
-    "wa-north-bend",
-    26
-   ],
-   [
-    "wa-elbe",
-    69
-   ]
-  ],
-  "/christmas-events/woodridge-il": [
-   [
-    "il-wheaton",
-    9
-   ],
-   [
-    "il-southelgin",
-    22
-   ],
-   [
-    "il-union",
-    43
-   ]
   ]
  },
  "state_links": {
@@ -93838,9 +90609,9 @@
   "california": {
    "events": [
     "/christmas-events/california",
-    951,
-    353,
-    231
+    815,
+    311,
+    185
    ],
    "cities": [
     [
@@ -93899,9 +90670,9 @@
      8
     ],
     [
-     "/christmas-events/costa-mesa-ca",
-     "Costa Mesa",
-     8
+     "/christmas-events/san-bernardino-ca",
+     "San Bernardino",
+     7
     ]
    ],
    "museum_guide": "/museums/train-museums-california",
@@ -94133,6 +90904,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -94192,9 +90967,9 @@
   "florida": {
    "events": [
     "/christmas-events/florida",
-    627,
-    266,
-    97
+    602,
+    253,
+    86
    ],
    "cities": [
     [
@@ -94371,10 +91146,6 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/thronateeska-heritage-center-albany-georgia",
-     "Coastal Heritage Society"
-    ],
-    [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ]
@@ -94460,9 +91231,9 @@
   "illinois": {
    "events": [
     "/christmas-events/illinois",
-    500,
-    177,
-    107
+    433,
+    151,
+    75
    ],
    "cities": [
     [
@@ -94957,12 +91728,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -95116,9 +91882,9 @@
   "massachusetts": {
    "events": [
     "/christmas-events/massachusetts",
-    208,
-    67,
-    71
+    111,
+    35,
+    24
    ],
    "cities": [
     [
@@ -95132,44 +91898,9 @@
      3
     ],
     [
-     "/christmas-events/marshfield-ma",
-     "Marshfield",
-     3
-    ],
-    [
-     "/christmas-events/plymouth-ma",
-     "Plymouth",
-     3
-    ],
-    [
      "/christmas-events/pittsfield-ma",
      "Pittsfield",
      2
-    ],
-    [
-     "/christmas-events/duxbury-ma",
-     "Duxbury",
-     2
-    ],
-    [
-     "/christmas-events/scituate-ma",
-     "Scituate",
-     2
-    ],
-    [
-     "/christmas-events/easton-ma",
-     "Easton",
-     1
-    ],
-    [
-     "/christmas-events/stoughton-ma",
-     "Stoughton",
-     1
-    ],
-    [
-     "/christmas-events/taunton-ma",
-     "Taunton",
-     1
     ],
     [
      "/christmas-events/boston-ma",
@@ -95180,6 +91911,41 @@
      "/christmas-events/worcester-ma",
      "Worcester",
      12
+    ],
+    [
+     "/christmas-events/springfield-ma",
+     "Springfield",
+     8
+    ],
+    [
+     "/christmas-events/lowell-ma",
+     "Lowell",
+     7
+    ],
+    [
+     "/christmas-events/seekonk-ma",
+     "Seekonk",
+     6
+    ],
+    [
+     "/christmas-events/andover-ma",
+     "Andover",
+     5
+    ],
+    [
+     "/christmas-events/natick-ma",
+     "Natick",
+     5
+    ],
+    [
+     "/christmas-events/newburyport-ma",
+     "Newburyport",
+     5
+    ],
+    [
+     "/christmas-events/framingham-ma",
+     "Framingham",
+     4
     ]
    ],
    "museum_guide": "/museums/train-museums-massachusetts",
@@ -96051,9 +92817,9 @@
   "north-carolina": {
    "events": [
     "/christmas-events/north-carolina",
-    271,
-    109,
-    55
+    237,
+    94,
+    43
    ],
    "cities": [
     [
@@ -96102,11 +92868,6 @@
      4
     ],
     [
-     "/christmas-events/salisbury-nc",
-     "Salisbury",
-     4
-    ],
-    [
      "/christmas-events/apex-nc",
      "Apex",
      3
@@ -96115,6 +92876,11 @@
      "/christmas-events/fuquay-varina-nc",
      "Fuquay-Varina",
      3
+    ],
+    [
+     "/christmas-events/chapel-hill-nc",
+     "Chapel Hill",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-north-carolina",
@@ -96375,9 +93141,9 @@
   "oregon": {
    "events": [
     "/christmas-events/oregon",
-    135,
-    43,
-    32
+    96,
+    27,
+    20
    ],
    "cities": [
     [
@@ -96386,29 +93152,9 @@
      23
     ],
     [
-     "/christmas-events/beaverton-or",
-     "Beaverton",
-     7
-    ],
-    [
      "/christmas-events/albany-or",
      "Albany",
      6
-    ],
-    [
-     "/christmas-events/tigard-or",
-     "Tigard",
-     6
-    ],
-    [
-     "/christmas-events/gresham-or",
-     "Gresham",
-     4
-    ],
-    [
-     "/christmas-events/hillsboro-or",
-     "Hillsboro",
-     4
     ],
     [
      "/christmas-events/corvallis-or",
@@ -96421,24 +93167,44 @@
      3
     ],
     [
-     "/christmas-events/forest-grove-or",
-     "Forest Grove",
-     3
-    ],
-    [
-     "/christmas-events/newberg-or",
-     "Newberg",
-     3
-    ],
-    [
-     "/christmas-events/sandy-or",
-     "Sandy",
-     3
-    ],
-    [
      "/christmas-events/wilsonville-or",
      "Wilsonville",
      2
+    ],
+    [
+     "/christmas-events/philomath-or",
+     "Philomath",
+     2
+    ],
+    [
+     "/christmas-events/milwaukie-or",
+     "Milwaukie",
+     1
+    ],
+    [
+     "/christmas-events/eugene-or",
+     "Eugene",
+     15
+    ],
+    [
+     "/christmas-events/salem-or",
+     "Salem",
+     11
+    ],
+    [
+     "/christmas-events/springfield-or",
+     "Springfield",
+     7
+    ],
+    [
+     "/christmas-events/keizer-or",
+     "Keizer",
+     5
+    ],
+    [
+     "/christmas-events/cottage-grove-or",
+     "Cottage Grove",
+     4
     ]
    ],
    "museum_guide": "/museums/train-museums-oregon",
@@ -96469,9 +93235,9 @@
   "pennsylvania": {
    "events": [
     "/christmas-events/pennsylvania",
-    189,
-    35,
-    43
+    167,
+    32,
+    35
    ],
    "cities": [
     [
@@ -96520,18 +93286,18 @@
      4
     ],
     [
-     "/christmas-events/chadds-ford-pa",
-     "Chadds Ford",
-     4
-    ],
-    [
-     "/christmas-events/doylestown-pa",
-     "Doylestown",
-     4
-    ],
-    [
      "/christmas-events/bridgeville-pa",
      "Bridgeville",
+     3
+    ],
+    [
+     "/christmas-events/lansdale-pa",
+     "Lansdale",
+     3
+    ],
+    [
+     "/christmas-events/washington-pa",
+     "Washington",
      3
     ]
    ],
@@ -96838,9 +93604,9 @@
   "texas": {
    "events": [
     "/christmas-events/texas",
-    641,
-    221,
-    110
+    618,
+    210,
+    102
    ],
    "cities": [
     [
@@ -96899,9 +93665,9 @@
      7
     ],
     [
-     "/christmas-events/irving-tx",
-     "Irving",
-     7
+     "/christmas-events/deer-park-tx",
+     "Deer Park",
+     6
     ]
    ],
    "museum_guide": "/museums/train-museums-texas",
@@ -97125,9 +93891,9 @@
   "washington": {
    "events": [
     "/christmas-events/washington",
-    240,
-    89,
-    51
+    181,
+    64,
+    29
    ],
    "cities": [
     [
@@ -97161,11 +93927,6 @@
      6
     ],
     [
-     "/christmas-events/kirkland-wa",
-     "Kirkland",
-     6
-    ],
-    [
      "/christmas-events/kent-wa",
      "Kent",
      5
@@ -97176,19 +93937,24 @@
      5
     ],
     [
-     "/christmas-events/covington-wa",
-     "Covington",
-     4
-    ],
-    [
-     "/christmas-events/renton-wa",
-     "Renton",
-     4
-    ],
-    [
      "/christmas-events/issaquah-wa",
      "Issaquah",
      3
+    ],
+    [
+     "/christmas-events/monroe-wa",
+     "Monroe",
+     3
+    ],
+    [
+     "/christmas-events/maple-valley-wa",
+     "Maple Valley",
+     1
+    ],
+    [
+     "/christmas-events/tacoma-wa",
+     "Tacoma",
+     18
     ]
    ],
    "museum_guide": "/museums/train-museums-washington",
@@ -97362,6 +94128,11 @@
      14
     ],
     [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
+    ],
+    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -97370,17 +94141,12 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
-    ],
-    [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/historic-rawlins-union-pacific-depot-wyoming",
+     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
@@ -97390,24 +94156,18 @@
  "city_pages": [
   "aberdeen-sd",
   "abilene-tx",
-  "abington-pa",
-  "acton-ma",
   "adamstown-pa",
   "addison-il",
-  "addison-tx",
   "ahmedabad-in",
   "aiken-sc",
   "akron-oh",
   "alabaster-al",
   "alameda-ca",
-  "albany-ca",
   "albany-ny",
   "albany-or",
   "albuquerque-nm",
   "alexandria-la",
   "alexandria-va",
-  "algonquin-il",
-  "aliso-viejo-ca",
   "allen-tx",
   "allendale-mi",
   "allentown-pa",
@@ -97434,22 +94194,17 @@
   "anna-tx",
   "annapolis-md",
   "anoka-mn",
-  "antioch-ca",
   "apache-junction-az",
   "apex-nc",
-  "apopka-fl",
   "apple-valley-mn",
   "appleton-wi",
   "appomattox-va",
   "arcadia-ca",
-  "archdale-nc",
   "ardmore-ok",
   "arlington-heights-il",
-  "arlington-ma",
   "arlington-tn",
   "arlington-tx",
   "arlington-va",
-  "arlington-wa",
   "arvada-co",
   "ashburn-va",
   "asheboro-nc",
@@ -97459,7 +94214,6 @@
   "athens-ga",
   "atlanta-ga",
   "atlantic-city-nj",
-  "attleboro-ma",
   "auburn-al",
   "auburn-ca",
   "auburn-ma",
@@ -97487,13 +94241,11 @@
   "batavia-il",
   "baton-rouge-la",
   "battle-creek-mi",
-  "battle-ground-wa",
   "baytown-tx",
   "beaumont-ca",
   "beaumont-tx",
   "beaver-dam-wi",
   "beavercreek-oh",
-  "beaverton-or",
   "bedford-nh",
   "bedford-tx",
   "bedford-va",
@@ -97507,9 +94259,6 @@
   "bellevue-oh",
   "bellevue-wa",
   "bellingham-wa",
-  "belmont-ca",
-  "belmont-ma",
-  "belmont-nc",
   "beloit-wi",
   "bend-or",
   "bengaluru-in",
@@ -97519,17 +94268,13 @@
   "benton-ar",
   "bentonville-ar",
   "bergenfield-nj",
-  "berkeley-ca",
   "bernalillo-nm",
-  "berwyn-il",
   "bethesda-md",
   "bethlehem-pa",
   "bettendorf-ia",
   "beverly-hills-ca",
-  "beverly-ma",
   "big-bear-lake-ca",
   "big-lake-mn",
-  "billerica-ma",
   "billings-mt",
   "binghamton-ny",
   "birmingham-al",
@@ -97550,14 +94295,12 @@
   "bogart-ga",
   "bohemia-ny",
   "boise-id",
-  "bolingbrook-il",
   "bonita-springs-fl",
   "bonner-springs-ks",
   "bonney-lake-wa",
   "boothbay-me",
   "bossier-city-la",
   "boston-ma",
-  "bothell-wa",
   "boulder-co",
   "bowdon-ga",
   "bowie-md",
@@ -97565,10 +94308,8 @@
   "boynton-beach-fl",
   "bozeman-mt",
   "bradenton-fl",
-  "braintree-ma",
   "branson-mo",
   "brea-ca",
-  "brentwood-ca",
   "brentwood-tn",
   "brewerton-ny",
   "brick-nj",
@@ -97583,11 +94324,9 @@
   "brogue-pa",
   "broken-arrow-ok",
   "bronx-ny",
-  "brookfield-il",
   "brookfield-wi",
   "brookhaven-ga",
   "brookings-sd",
-  "brookline-ma",
   "brooklyn-ny",
   "brooklyn-park-md",
   "brooklyn-park-mn",
@@ -97600,13 +94339,9 @@
   "bryant-ar",
   "buckeye-az",
   "buena-park-ca",
-  "buffalo-grove-il",
   "buffalo-ny",
   "bunbury-wa",
-  "burien-wa",
   "burleson-tx",
-  "burlingame-ca",
-  "burlington-ma",
   "burlington-nc",
   "burlington-vt",
   "burnsville-mn",
@@ -97614,10 +94349,7 @@
   "byron-mi",
   "caldwell-id",
   "calistoga-ca",
-  "calumet-city-il",
   "camarillo-ca",
-  "camas-wa",
-  "cambridge-ma",
   "cameron-tx",
   "camp-hill-pa",
   "campbell-ca",
@@ -97629,13 +94361,11 @@
   "cape-coral-fl",
   "cape-girardeau-mo",
   "carbondale-il",
-  "carlsbad-ca",
   "carlsbad-nm",
   "carmel-by-the-sea-ca",
   "carmel-in",
   "carmichael-ca",
   "carol-stream-il",
-  "carpentersville-il",
   "carrboro-nc",
   "carrollton-tx",
   "carson-ca",
@@ -97654,13 +94384,11 @@
   "cedar-hill-tx",
   "cedar-park-tx",
   "cedar-rapids-ia",
-  "celebration-fl",
   "celina-tx",
   "centennial-co",
   "centerville-oh",
   "centerville-ut",
   "centreville-va",
-  "chadds-ford-pa",
   "chamblee-ga",
   "champaign-il",
   "champlin-mn",
@@ -97676,8 +94404,6 @@
   "chaska-mn",
   "chattanooga-tn",
   "cheektowaga-ny",
-  "chelmsford-ma",
-  "chelsea-ma",
   "chennai-in",
   "cherry-hill-nj",
   "chesapeake-va",
@@ -97690,7 +94416,6 @@
   "christiansburg-va",
   "chula-vista-ca",
   "cibolo-tx",
-  "cicero-il",
   "cincinnati-oh",
   "citrus-heights-ca",
   "claremont-ca",
@@ -97723,8 +94448,6 @@
   "commerce-city-co",
   "commerce-ga",
   "concord-ca",
-  "concord-ma",
-  "concord-nc",
   "concord-nh",
   "conroe-tx",
   "converse-tx",
@@ -97739,17 +94462,14 @@
   "coral-springs-fl",
   "cornelius-nc",
   "corona-ca",
-  "coronado-ca",
   "corpus-christi-tx",
   "corrales-nm",
   "corunna-mi",
   "corvallis-or",
-  "costa-mesa-ca",
   "cottage-grove-mn",
   "cottage-grove-or",
   "council-bluffs-ia",
   "covina-ca",
-  "covington-wa",
   "cramerton-nc",
   "crestwood-ky",
   "croton-falls-ny",
@@ -97760,24 +94480,18 @@
   "cumberland-md",
   "cumming-ga",
   "cupertino-ca",
-  "cypress-ca",
   "dale-city-va",
   "dallas-or",
   "dallas-tx",
-  "daly-city-ca",
   "dana-point-ca",
   "danbury-ct",
   "dansville-ny",
-  "danvers-ma",
   "danville-ca",
   "danville-in",
   "danville-ky",
   "danville-va",
   "darien-ct",
-  "darien-il",
-  "davenport-fl",
   "davenport-ia",
-  "davidson-nc",
   "davis-ca",
   "dayton-oh",
   "daytona-beach-fl",
@@ -97787,13 +94501,10 @@
   "decatur-al",
   "decatur-ga",
   "decatur-il",
-  "dedham-ma",
   "deer-park-tx",
   "deerfield-beach-fl",
-  "deerfield-il",
   "deerwood-mn",
   "dekalb-il",
-  "del-mar-ca",
   "delafield-wi",
   "deland-fl",
   "delano-ca",
@@ -97805,8 +94516,6 @@
   "denver-co",
   "derby-ks",
   "des-moines-ia",
-  "des-moines-wa",
-  "des-plaines-il",
   "desoto-tx",
   "detroit-mi",
   "dinuba-ca",
@@ -97814,9 +94523,6 @@
   "douglas-az",
   "dover-de",
   "downers-grove-il",
-  "downingtown-pa",
-  "doylestown-pa",
-  "dracut-ma",
   "draper-ut",
   "dublin-ca",
   "dublin-ga",
@@ -97828,18 +94534,14 @@
   "dunedin-fl",
   "dunwoody-ga",
   "durham-nc",
-  "duxbury-ma",
   "eagan-mn",
   "eagle-river-ak",
   "easley-sc",
   "east-haven-ct",
-  "east-palo-alto-ca",
   "east-peoria-il",
-  "easton-ma",
   "easton-pa",
   "eatonton-ga",
   "eau-claire-wi",
-  "eden-nc",
   "eden-prairie-mn",
   "edgewater-fl",
   "edgewood-nm",
@@ -97849,14 +94551,12 @@
   "edmond-ok",
   "edmonds-wa",
   "edwardsville-il",
-  "el-cajon-ca",
   "el-dorado-hills-ca",
   "el-paso-tx",
   "el-reno-ok",
   "elgin-il",
   "elizabethtown-ky",
   "elk-grove-ca",
-  "elk-grove-village-il",
   "elk-river-mn",
   "elkhart-in",
   "ellenton-fl",
@@ -97866,12 +94566,10 @@
   "elmira-ny",
   "elmont-ny",
   "emporia-ks",
-  "encinitas-ca",
   "endicott-ny",
   "englewood-co",
   "englewood-fl",
   "enid-ok",
-  "ennis-tx",
   "enola-pa",
   "enterprise-al",
   "erie-co",
@@ -97880,13 +94578,10 @@
   "estes-park-co",
   "eugene-or",
   "eureka-ca",
-  "eustis-fl",
   "evanston-il",
   "evansville-in",
-  "everett-ma",
   "everett-wa",
   "evergreen-co",
-  "evergreen-park-il",
   "excelsior-springs-mo",
   "exeter-ca",
   "fair-oaks-ca",
@@ -97897,17 +94592,14 @@
   "fairfield-ct",
   "fairfield-oh",
   "fairview-tn",
-  "fallbrook-ca",
   "fargo-nd",
   "faribault-mn",
-  "farmers-branch-tx",
   "farmington-mi",
   "farmington-mn",
   "farmington-nm",
   "farragut-tn",
   "fayetteville-ar",
   "fayetteville-nc",
-  "federal-way-wa",
   "fenton-mi",
   "findlay-oh",
   "firestone-co",
@@ -97923,7 +94615,6 @@
   "folly-beach-sc",
   "folsom-ca",
   "fontana-ca",
-  "forest-grove-or",
   "forest-va",
   "forney-tx",
   "forsyth-ga",
@@ -97938,16 +94629,12 @@
   "foster-city-ca",
   "fountain-co",
   "fountain-hills-az",
-  "fountain-valley-ca",
   "fowler-ca",
-  "foxborough-ma",
   "framingham-ma",
   "frankford-de",
-  "frankfort-il",
   "frankfort-ky",
   "franklin-ga",
   "franklin-in",
-  "franklin-ma",
   "franklin-tn",
   "franklin-va",
   "frederick-co",
@@ -97955,13 +94642,11 @@
   "fredericksburg-va",
   "freeport-il",
   "freeport-ny",
-  "fremont-ca",
   "fremont-ne",
   "fresno-ca",
   "frisco-tx",
   "front-royal-va",
   "fruitland-park-fl",
-  "fullerton-ca",
   "fuquay-varina-nc",
   "gadsden-al",
   "gahanna-oh",
@@ -98015,7 +94700,6 @@
   "granville-oh",
   "grapevine-tx",
   "grass-valley-ca",
-  "grayslake-il",
   "great-falls-mt",
   "greater-upper-marlboro-md",
   "greeley-co",
@@ -98032,11 +94716,9 @@
   "greenwich-nj",
   "greenwood-de",
   "greenwood-in",
-  "gresham-or",
   "grosse-pointe-farms-mi",
   "grosse-pointe-mi",
   "grove-city-oh",
-  "groveland-fl",
   "gulfport-ms",
   "gurnee-il",
   "hagerstown-md",
@@ -98050,12 +94732,9 @@
   "hanford-ca",
   "hannibal-mo",
   "hanover-pa",
-  "hanover-park-il",
-  "happy-valley-or",
   "harker-heights-tx",
   "harlingen-tx",
   "harrington-de",
-  "harrisburg-nc",
   "harrisburg-pa",
   "harrisonburg-va",
   "hartford-ct",
@@ -98067,7 +94746,6 @@
   "haughton-la",
   "havelock-nc",
   "haverhill-ma",
-  "havertown-pa",
   "havre-de-grace-md",
   "hawkinsville-ga",
   "hawthorne-nj",
@@ -98081,7 +94759,6 @@
   "henderson-nv",
   "hendersonville-tn",
   "henrietta-ny",
-  "hercules-ca",
   "hermosa-beach-ca",
   "hernando-ms",
   "herndon-va",
@@ -98092,17 +94769,13 @@
   "hialeah-fl",
   "hickory-nc",
   "high-point-nc",
-  "highland-park-il",
   "highland-village-tx",
   "highlands-ranch-co",
   "hilliard-oh",
-  "hillsboro-or",
   "hillsborough-nc",
   "hilton-head-island-sc",
   "hingham-ma",
-  "hinsdale-il",
   "hiram-ga",
-  "hoffman-estates-il",
   "holland-mi",
   "hollister-ca",
   "holly-mi",
@@ -98110,12 +94783,10 @@
   "holmes-beach-fl",
   "homestead-fl",
   "homewood-al",
-  "homewood-il",
   "honolulu-hi",
   "hooksett-nh",
   "hope-mills-nc",
   "hopkinsville-ky",
-  "hopkinton-ma",
   "horn-lake-ms",
   "hot-springs-ar",
   "houma-la",
@@ -98125,8 +94796,6 @@
   "hudson-nh",
   "hudson-oh",
   "hudson-wi",
-  "hull-ma",
-  "huntersville-nc",
   "huntington-beach-ca",
   "huntington-wv",
   "huntley-il",
@@ -98137,7 +94806,6 @@
   "hyattsville-md",
   "hyderabad-in",
   "idaho-falls-id",
-  "imperial-beach-ca",
   "independence-mo",
   "indian-trail-nc",
   "indianapolis-in",
@@ -98145,9 +94813,7 @@
   "inver-grove-heights-mn",
   "inverness-fl",
   "iowa-city-ia",
-  "ipswich-ma",
   "irvine-ca",
-  "irving-tx",
   "isle-of-palms-sc",
   "issaquah-wa",
   "ithaca-ny",
@@ -98168,7 +94834,6 @@
   "joliet-il",
   "jonesboro-ar",
   "joplin-mo",
-  "julian-ca",
   "juneau-ak",
   "jupiter-fl",
   "jurupa-valley-ca",
@@ -98183,7 +94848,6 @@
   "keizer-or",
   "keller-tx",
   "kenai-ak",
-  "kenmore-wa",
   "kenner-la",
   "kennesaw-ga",
   "kennett-square-pa",
@@ -98200,7 +94864,6 @@
   "kingsburg-ca",
   "kingsport-tn",
   "kingsville-tx",
-  "kirkland-wa",
   "kissimmee-fl",
   "kittery-me",
   "knightdale-nc",
@@ -98214,7 +94877,6 @@
   "la-crosse-wi",
   "la-grange-il",
   "la-grange-ky",
-  "la-habra-ca",
   "la-mesa-ca",
   "la-mirada-ca",
   "la-porte-tx",
@@ -98225,7 +94887,6 @@
   "lacey-wa",
   "ladera-ranch-ca",
   "lady-lake-fl",
-  "lafayette-ca",
   "lafayette-co",
   "lafayette-in",
   "lafayette-la",
@@ -98235,16 +94896,11 @@
   "lake-charles-la",
   "lake-elsinore-ca",
   "lake-forest-ca",
-  "lake-forest-il",
   "lake-havasu-city-az",
-  "lake-in-the-hills-il",
   "lake-mary-fl",
-  "lake-oswego-or",
-  "lake-stevens-wa",
   "lake-wales-fl",
   "lake-zurich-il",
   "lakeland-fl",
-  "lakeside-ca",
   "lakeville-mn",
   "lakeway-tx",
   "lakewood-ca",
@@ -98259,7 +94915,6 @@
   "lansing-mi",
   "laramie-wy",
   "laredo-tx",
-  "larkspur-ca",
   "las-cruces-nm",
   "las-vegas-nv",
   "lathrop-ca",
@@ -98281,26 +94936,19 @@
   "lebanon-tn",
   "lee-nh",
   "lees-summit-mo",
-  "leesburg-fl",
   "leesburg-va",
   "leland-nc",
-  "lemon-grove-ca",
   "lemont-il",
   "lenexa-ks",
   "lenoir-nc",
-  "levittown-pa",
-  "lewisville-tx",
   "lexington-ky",
   "lexington-ma",
   "lexington-sc",
   "liberty-mo",
-  "libertyville-il",
   "lilburn-ga",
   "lincoln-ca",
   "lincoln-ne",
-  "lincolnton-nc",
   "lino-lakes-mn",
-  "lisle-il",
   "litchfield-park-az",
   "little-elm-tx",
   "little-rock-ar",
@@ -98312,7 +94960,6 @@
   "lockport-ny",
   "lodi-ca",
   "logan-ut",
-  "lombard-il",
   "lomita-ca",
   "lone-tree-co",
   "long-beach-ca",
@@ -98321,7 +94968,6 @@
   "longmont-co",
   "longview-tx",
   "longview-wa",
-  "longwood-fl",
   "lorain-oh",
   "los-alamos-nm",
   "los-altos-ca",
@@ -98338,8 +94984,6 @@
   "lufkin-tx",
   "lynchburg-va",
   "lyndhurst-nj",
-  "lynn-ma",
-  "lynnfield-ma",
   "lynnwood-wa",
   "macon-ga",
   "madera-ca",
@@ -98348,7 +94992,6 @@
   "magnolia-tx",
   "mahwah-nj",
   "maitland-fl",
-  "malden-ma",
   "malvern-pa",
   "manassas-va",
   "manchester-nh",
@@ -98357,7 +95000,6 @@
   "manitou-springs-co",
   "manitowoc-wi",
   "manlius-ny",
-  "mansfield-ma",
   "mansfield-oh",
   "mansfield-tx",
   "manteca-ca",
@@ -98370,14 +95012,11 @@
   "marietta-oh",
   "marion-ar",
   "marshall-tx",
-  "marshfield-ma",
-  "martinez-ca",
   "martinsburg-wv",
   "martinsville-in",
   "maryland-heights-mo",
   "marysville-wa",
   "maryville-tn",
-  "matthews-nc",
   "mauldin-sc",
   "maumelle-ar",
   "maywood-nj",
@@ -98386,19 +95025,15 @@
   "mchenry-il",
   "mckinney-tx",
   "mclean-va",
-  "mcminnville-or",
   "meadville-pa",
   "mebane-nc",
   "mechanicsburg-pa",
-  "medford-ma",
   "medford-or",
-  "media-pa",
   "melbourne-fl",
   "melissa-tx",
   "melrose-ma",
   "melrose-park-il",
   "memphis-tn",
-  "menlo-park-ca",
   "menomonee-falls-wi",
   "mentor-oh",
   "merced-ca",
@@ -98410,7 +95045,6 @@
   "mesa-az",
   "mesquite-tx",
   "metairie-la",
-  "methuen-ma",
   "miami-fl",
   "middle-river-md",
   "middleburg-va",
@@ -98423,17 +95057,12 @@
   "midlothian-tx",
   "midwest-city-ok",
   "milan-oh",
-  "milford-ma",
-  "mill-creek-wa",
-  "mill-valley-ca",
-  "millbrae-ca",
   "millbrook-al",
   "millbury-ma",
   "milledgeville-ga",
   "milliken-co",
   "milpitas-ca",
   "milton-ga",
-  "milton-ma",
   "milwaukee-wi",
   "milwaukie-or",
   "minden-la",
@@ -98448,13 +95077,11 @@
   "mitchell-sd",
   "mobile-al",
   "modesto-ca",
-  "mokena-il",
   "moline-il",
   "moncks-corner-sc",
   "monkton-md",
   "monroe-la",
   "monroe-mi",
-  "monroe-nc",
   "monroe-nj",
   "monroe-wa",
   "monroeville-pa",
@@ -98465,7 +95092,6 @@
   "montgomery-tx",
   "montpelier-vt",
   "monument-co",
-  "mooresville-nc",
   "moorpark-ca",
   "moraga-ca",
   "moreno-valley-ca",
@@ -98473,19 +95099,13 @@
   "morristown-nj",
   "morrisville-nc",
   "morrisville-ny",
-  "morton-grove-il",
   "mount-airy-md",
-  "mount-airy-nc",
-  "mount-dora-fl",
-  "mount-holly-nc",
   "mount-juliet-tn",
   "mount-laurel-nj",
   "mount-lebanon-pa",
   "mount-pleasant-sc",
   "mount-prospect-il",
   "mountain-view-ca",
-  "mountlake-terrace-wa",
-  "mukilteo-wa",
   "mumbai-in",
   "muncie-in",
   "mundelein-il",
@@ -98506,7 +95126,6 @@
   "natchez-ms",
   "natchitoches-la",
   "natick-ma",
-  "national-city-ca",
   "navarre-fl",
   "navidad-con-ninos-alderetes-ar",
   "navidad-con-ninos-almirante-brown-ar",
@@ -98646,7 +95265,6 @@
   "navidad-con-ninos-yerba-buena-ar",
   "navidad-con-ninos-zarate-ar",
   "nebraska-city-ne",
-  "needham-ma",
   "neenah-wi",
   "neosho-mo",
   "new-albany-in",
@@ -98664,23 +95282,19 @@
   "new-hope-mn",
   "new-hope-pa",
   "new-iberia-la",
-  "new-lenox-il",
   "new-london-ct",
   "new-orleans-la",
   "new-philadelphia-oh",
   "new-rochelle-ny",
   "new-smyrna-beach-fl",
   "new-york-ny",
-  "newark-ca",
   "newark-nj",
-  "newberg-or",
   "newburyport-ma",
   "newnan-ga",
   "newport-beach-ca",
   "newport-news-va",
   "newport-ri",
   "newton-ia",
-  "newton-ma",
   "newton-nc",
   "newtown-pa",
   "niagara-falls-ny",
@@ -98696,8 +95310,6 @@
   "normal-il",
   "norman-ok",
   "norristown-pa",
-  "north-andover-ma",
-  "north-bend-wa",
   "north-charleston-sc",
   "north-east-md",
   "north-fort-myers-fl",
@@ -98716,10 +95328,8 @@
   "norwich-ct",
   "norwood-ma",
   "notre-dame-in",
-  "novato-ca",
   "novi-mi",
   "nutley-nj",
-  "oak-brook-il",
   "oak-creek-wi",
   "oak-forest-il",
   "oak-harbor-wa",
@@ -98735,7 +95345,6 @@
   "ocean-nj",
   "ocean-view-hi",
   "oceanside-ca",
-  "ocoee-fl",
   "oconomowoc-wi",
   "odessa-tx",
   "ofallon-mo",
@@ -98747,11 +95356,9 @@
   "omaha-ne",
   "ontario-ca",
   "opelika-al",
-  "orange-ca",
   "orange-city-fl",
   "orangeburg-ny",
   "orangevale-ca",
-  "oregon-city-or",
   "orem-ut",
   "orland-park-il",
   "orlando-fl",
@@ -98799,13 +95406,11 @@
   "pasco-wa",
   "paso-robles-ca",
   "pathanamthitta-in",
-  "peabody-ma",
   "pearland-tx",
   "pekin-il",
   "pensacola-fl",
   "peoria-az",
   "peoria-il",
-  "perkasie-pa",
   "perris-ca",
   "perry-ga",
   "perth-wa",
@@ -98821,11 +95426,9 @@
   "piqua-oh",
   "pitman-nj",
   "pittsboro-nc",
-  "pittsburg-ca",
   "pittsburgh-pa",
   "pittsfield-ma",
   "placerville-ca",
-  "plainfield-il",
   "plainfield-in",
   "plano-tx",
   "pleasant-grove-ut",
@@ -98833,7 +95436,6 @@
   "pleasanton-ca",
   "pleasantville-ny",
   "plumsted-nj",
-  "plymouth-ma",
   "plymouth-mi",
   "plymouth-mn",
   "pocatello-id",
@@ -98856,7 +95458,6 @@
   "portland-tx",
   "portsmouth-nh",
   "portsmouth-va",
-  "pottstown-pa",
   "pottsville-pa",
   "poway-ca",
   "powell-oh",
@@ -98865,7 +95466,6 @@
   "prattville-al",
   "prescott-az",
   "princeton-nj",
-  "princeton-tx",
   "princeton-wv",
   "prior-lake-mn",
   "prospect-heights-il",
@@ -98878,11 +95478,9 @@
   "queen-creek-az",
   "queens-ny",
   "queensbury-ny",
-  "quincy-ma",
   "racine-wi",
   "rahway-nj",
   "raleigh-nc",
-  "ramona-ca",
   "ramsey-mn",
   "rancho-cordova-ca",
   "rancho-cucamonga-ca",
@@ -98890,7 +95488,6 @@
   "rancho-santa-margarita-ca",
   "randolph-nj",
   "rapid-city-sd",
-  "reading-ma",
   "reading-pa",
   "red-bank-nj",
   "redding-ca",
@@ -98898,13 +95495,10 @@
   "redlands-ca",
   "redmond-or",
   "redmond-wa",
-  "redwood-city-ca",
   "reedley-ca",
   "rehoboth-ma",
   "reno-nv",
-  "renton-wa",
   "reston-va",
-  "revere-ma",
   "reynoldsburg-oh",
   "rialto-ca",
   "richardson-tx",
@@ -98927,11 +95521,9 @@
   "rockford-il",
   "rockledge-fl",
   "rocklin-ca",
-  "rockport-ma",
   "rockport-tx",
   "rockville-centre-ny",
   "rockville-md",
-  "rockwall-tx",
   "rocky-mount-nc",
   "rogers-ar",
   "rogers-mn",
@@ -98954,7 +95546,6 @@
   "royston-ga",
   "ruston-la",
   "rutland-vt",
-  "sachse-tx",
   "sacramento-ca",
   "safety-harbor-fl",
   "safford-az",
@@ -98968,66 +95559,49 @@
   "saint-matthews-ky",
   "saint-paul-mn",
   "salado-tx",
-  "salem-ma",
   "salem-or",
   "salem-va",
   "salinas-ca",
   "salisbury-md",
-  "salisbury-nc",
   "salt-lake-city-ut",
-  "sammamish-wa",
   "san-angelo-tx",
   "san-antonio-tx",
   "san-bernardino-ca",
   "san-bruno-ca",
-  "san-carlos-ca",
   "san-clemente-ca",
   "san-diego-ca",
   "san-francisco-ca",
   "san-gabriel-ca",
   "san-jose-ca",
-  "san-juan-capistrano-ca",
-  "san-leandro-ca",
   "san-luis-obispo-ca",
   "san-marcos-ca",
   "san-marcos-tx",
-  "san-mateo-ca",
-  "san-pablo-ca",
   "san-rafael-ca",
-  "san-ramon-ca",
   "san-tan-valley-az",
-  "sandy-or",
   "sandy-springs-ga",
   "sanford-fl",
   "sanger-ca",
-  "santa-ana-ca",
   "santa-barbara-ca",
   "santa-clarita-ca",
   "santa-cruz-ca",
   "santa-fe-nm",
   "santa-maria-ca",
   "santa-rosa-ca",
-  "santee-ca",
   "sapulpa-ok",
   "saraland-al",
   "sarasota-fl",
   "saratoga-ca",
   "saratoga-springs-ny",
-  "saugus-ma",
-  "sausalito-ca",
   "savage-mn",
   "savannah-ga",
   "schaumburg-il",
   "schenectady-ny",
   "schertz-tx",
-  "scituate-ma",
   "scottsdale-az",
   "scranton-pa",
   "seaford-de",
-  "seal-beach-ca",
   "searcy-ar",
   "seaside-ca",
-  "seatac-wa",
   "seattle-wa",
   "sebastopol-ca",
   "secaucus-nj",
@@ -99045,9 +95619,7 @@
   "shawsville-va",
   "shelbyville-in",
   "shepherdsville-ky",
-  "sherwood-or",
   "shippensburg-pa",
-  "shoreline-wa",
   "shoreview-mn",
   "shorewood-il",
   "shreveport-la",
@@ -99068,15 +95640,10 @@
   "smithtown-ny",
   "smithville-mo",
   "smyrna-tn",
-  "snohomish-wa",
-  "snoqualmie-wa",
-  "solana-beach-ca",
   "somers-ct",
-  "somerville-ma",
   "sonoma-ca",
   "south-barrington-il",
   "south-bend-in",
-  "south-elgin-il",
   "south-kingstown-ri",
   "south-lyon-mi",
   "south-pasadena-ca",
@@ -99094,7 +95661,6 @@
   "spotsylvania-courthouse-va",
   "spring-hill-fl",
   "spring-hill-tn",
-  "spring-valley-ca",
   "springdale-ar",
   "springfield-il",
   "springfield-ma",
@@ -99103,13 +95669,11 @@
   "springfield-tn",
   "springville-ut",
   "st-charles-il",
-  "st-cloud-fl",
   "st-helena-ca",
   "st-louis-mo",
   "st-petersburg-fl",
   "stafford-va",
   "stamford-ct",
-  "stanton-ca",
   "staten-island-ny",
   "sterling-heights-mi",
   "sterling-va",
@@ -99119,19 +95683,15 @@
   "stockton-ca",
   "stoneham-ma",
   "stony-point-ny",
-  "stoughton-ma",
   "stow-oh",
   "streamwood-il",
   "stuart-fl",
-  "sudbury-ma",
   "suffolk-va",
   "suisun-city-ca",
-  "summerfield-nc",
   "summerville-sc",
   "sumter-sc",
   "surprise-az",
   "sutter-creek-ca",
-  "swampscott-ma",
   "swedesboro-nj",
   "syracuse-ny",
   "syracuse-ut",
@@ -99141,8 +95701,6 @@
   "tampa-fl",
   "tappan-ny",
   "tarrytown-ny",
-  "taunton-ma",
-  "tavares-fl",
   "taylor-mi",
   "taylors-falls-mn",
   "temecula-ca",
@@ -99151,15 +95709,12 @@
   "temple-tx",
   "terre-haute-in",
   "terrell-tx",
-  "tewksbury-ma",
   "texas-city-tx",
   "the-colony-tx",
   "the-villages-fl",
   "the-woodlands-tx",
-  "thomasville-nc",
   "thornton-co",
   "thousand-oaks-ca",
-  "tigard-or",
   "tinley-park-il",
   "toledo-oh",
   "tombstone-az",
@@ -99175,10 +95730,8 @@
   "troy-mi",
   "troy-ny",
   "truckee-ca",
-  "tualatin-or",
   "tucker-ga",
   "tucson-az",
-  "tukwila-wa",
   "tulare-ca",
   "tulsa-ok",
   "tupelo-ms",
@@ -99186,10 +95739,8 @@
   "tustin-ca",
   "tyler-tx",
   "ukiah-ca",
-  "union-city-ca",
   "union-ky",
   "universal-city-tx",
-  "university-park-tx",
   "upland-ca",
   "upper-arlington-oh",
   "utica-ny",
@@ -99201,7 +95752,6 @@
   "vancouver-wa",
   "vandalia-oh",
   "venice-fl",
-  "vernon-hills-il",
   "vestal-ny",
   "vestavia-hills-al",
   "victoria-tx",
@@ -99219,9 +95769,6 @@
   "waco-tx",
   "wake-forest-nc",
   "wallington-nj",
-  "walnut-creek-ca",
-  "walpole-ma",
-  "waltham-ma",
   "wantage-nj",
   "wantagh-ny",
   "warner-robins-ga",
@@ -99230,21 +95777,17 @@
   "warrenton-va",
   "warwick-ri",
   "washington-pa",
-  "washougal-wa",
   "wasilla-ak",
   "waterford-ct",
   "waterloo-ia",
-  "watertown-ma",
   "watsonville-ca",
   "waukee-ia",
   "waukegan-il",
   "waunakee-wi",
   "waxahachie-tx",
-  "waxhaw-nc",
   "wayne-nj",
   "wayne-pa",
   "waynesboro-va",
-  "wellesley-ma",
   "wellington-co",
   "wellington-fl",
   "wentzville-mo",
@@ -99255,7 +95798,6 @@
   "west-fargo-nd",
   "west-hartford-ct",
   "west-islip-ny",
-  "west-linn-or",
   "west-memphis-ar",
   "west-orange-nj",
   "west-palm-beach-fl",
@@ -99264,14 +95806,12 @@
   "westerly-ri",
   "westfield-in",
   "westfield-nj",
-  "westford-ma",
   "westland-mi",
   "westminster-ca",
   "westminster-co",
   "westminster-md",
   "westminster-sc",
   "westmont-il",
-  "weston-ma",
   "westwood-ma",
   "weymouth-ma",
   "wheat-ridge-co",
@@ -99289,28 +95829,21 @@
   "willingboro-nj",
   "wilmette-il",
   "wilmington-de",
-  "wilmington-ma",
   "wilmington-nc",
   "wilsonville-or",
-  "winchester-ma",
   "windsor-ca",
   "windsor-co",
   "windsor-ct",
-  "winnetka-il",
   "winston-salem-nc",
   "winter-garden-fl",
   "winter-park-fl",
-  "winter-springs-fl",
-  "woburn-ma",
   "woodbridge-nj",
   "woodbridge-va",
   "woodburn-or",
   "woodbury-ct",
   "woodbury-mn",
-  "woodinville-wa",
   "woodland-ca",
   "woodland-park-co",
-  "woodridge-il",
   "woodstock-il",
   "worcester-ma",
   "wyandotte-mi",
