@@ -761,17 +761,19 @@ async function modelCached(db, now) {
   if (M.total.n >= MIN_TOTAL) MEM = { at: now, M };
   return M;
 }
+const NEAR_MAX = 120;
 export function nearFrom(M, pt, where) {
   const R = 60;
   const xs = M.all.filter((o) => o.lat != null && o.lng != null).map((o) => ({ o, km: kmBetween(pt.lat, pt.lng, o.lat, o.lng) })).filter((x) => x.km <= R);
   xs.sort((a, b) => (a.km > 25) - (b.km > 25) || (b.o.provider === "fareharbor") - (a.o.provider === "fareharbor") || b.o.ok - a.o.ok || b.o.clicks - a.o.clicks || a.km - b.km);
-  const ops = new Set(), out = [];
+  // Dec 10 2026 (Matt: "it should show all the experiences when i have my location"): every experience within reach,
+  // up to NEAR_MAX. The first six stay one per operator so the top row is varied; the rest follow in the same order.
+  const ops = new Set(), out = [], rest = [];
   for (const x of xs) {
     const op = x.o.operator || x.o.id;
-    if (ops.has(op)) continue;
-    ops.add(op); out.push(x);
-    if (out.length >= 6) break;
+    if (out.length < 6 && !ops.has(op)) { ops.add(op); out.push(x); } else rest.push(x);
   }
+  out.push(...rest.slice(0, NEAR_MAX - out.length));
   const g = M.allGuides.filter((c) => c.lat != null).map((c) => ({ c, km: kmBetween(pt.lat, pt.lng, c.lat, c.lng) })).filter((x) => x.km <= 80).sort((a, b) => a.km - b.km)[0];
   const secs = {};
   for (const x of xs) if (x.o.sec) secs[x.o.sec] = (secs[x.o.sec] || 0) + 1;

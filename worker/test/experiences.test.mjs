@@ -105,7 +105,8 @@ try {
   const nj = await r.json();
   assert.equal(r.headers.get("cache-control"), "private, max-age=600");
   assert.equal(nj.where, "Austin");
-  assert.ok(nj.offers.length > 0 && nj.offers.length <= 6);
+  assert.ok(nj.offers.length > 0 && nj.offers.length === Math.min(nj.n, 120), "every experience near you, not six");
+  assert.equal(new Set(nj.offers.map((o) => o.book)).size, nj.offers.length, "no experience twice");
   assert.ok(!nj.offers.some((o) => /Train/.test(o.name)), "no trains near you either");
   assert.equal(nj.guide.path, "/texas-events/austin/best-christmas-activities");
   X.expReset();
