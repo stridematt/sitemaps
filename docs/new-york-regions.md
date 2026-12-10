@@ -67,7 +67,81 @@ ended December 2, so its cost line now points at the park's dated prices.
 - No new event pages in pass 1.
 - Recheck the carried cards in a browser before December 14 (the oldest, Illuminate the Farm, reaches the gate's 30 days then).
 
-## Status
+## Pass 2 (Dec 10 2026): upstate, the Syracuse and Buffalo suburbs, and the state guide
+
+25 upstate town pages (D1, live, Dec 10) with 95 live event pages: 43 were already over by their own dates, so 52 were imported
+(`events_import2.json`, `events_left2.json`), plus three event pages the importer could not read whole (`events_extra2.json`: the Lockport Santa
+cottage, the OSFL holiday concert in Elmira, Pet Night with Santa in New Hartford). The Syracuse and Buffalo guides' own 47 live event pages are
+all cards already. On the Dec 10 host recheck (`recheck2.json`, raw in `recheck2_raw.json`, one host every 3 seconds) 2 came off (the Utica Polar
+Express, which has its own ride page and keeps "polar express utica" on its event and ride pages; the Irondequoit North Pole Pancake Party,
+whose registration closed December 7), 6 are carried (a Facebook page, a PDF brochure, a ticket page and two calendars drawn by script, plus the
+Lockport town page), and 12 no longer say free on their hosts' pages (eleven library calendars in Rochester, Albany and Saratoga Springs, now "No fee
+listed by the library", and Winterfare in Elmira). Their D1 free flags become NULL in `ny-pass2.sql`.
+
+| Guide | Address | Town pages it takes in | Cards | Why |
+|---|---|---|---|---|
+| Syracuse (city guide) | `/new-york-events/syracuse/best-christmas-activities` | manlius, brewerton, auburn, oswego | +5 (26 to 31 live cards, 0.69 MB) | within about 30 to 40 minutes; Manlius was already one of the guide's weekend areas |
+| Buffalo (city guide) | `/new-york-events/buffalo/best-christmas-activities` | cheektowaga, lockport, niagara-falls | +3 (28 to 31, 0.68 MB) | Cheektowaga (429 impressions) and Lockport (370); the Santa cottage page has 182 impressions and 9 clicks |
+| New York State (state guide) | `/new-york-events/best-christmas-activities` | rochester, henrietta, dansville, albany, troy, schenectady, saratoga-springs, queensbury, utica, new-hartford, rome, morrisville, endicott, binghamton, vestal, ithaca, elmira, jamestown | 51: 45 own + 6 reused leads | everything no city or region guide reaches |
+
+**No Rochester or Albany region guide.** Rochester and Henrietta have 13 upcoming events after the recheck and Albany, Saratoga Springs,
+Schenectady and Clifton Park 13, under the 15-event floor (the Tennessee and Ohio lesson), and most of each is library hours. Both town pages
+have real demand (Rochester 1,013 impressions and 30 clicks, Albany 989 and 36 in 28 days), so they lead the state guide (its H1 names them), and
+both are the first candidates for region guides with their missing flagship events (Rochester's and Albany's light shows and theater
+Nutcrackers are not on the site). Utica (781 impressions) and Binghamton are the same story with fewer events.
+
+The state guide reuses six leads of the other guides (the same event pages): Magic of Lights at Jones Beach, the Bronx Zoo Holiday Lights,
+LEGOLAND's Holiday Bricktacular, Lights on the Lake, the Erie Canal Museum's Gingerbread Gallery and Poinsettias After Dark (the last three
+rechecked on their hosts Dec 10). The New York City guide takes no cards (1.10 MB) and its own uncarded event pages are not part of this pass.
+
+The Syracuse and Buffalo weekend settings got areas for the new suburbs (`Auburn, Oswego and Brewerton`; `Lockport and Niagara Falls`), before
+each city's "Beyond" fallback.
+
+### Head terms (pass 2; Search Console, 28 days to Dec 10 2026)
+
+| Page | Head term | Leads with | Left to their own pages (guideSkip) |
+|---|---|---|---|
+| State guide | christmas events new york state | Bright Nights at the Utica Zoo (`landmark` "Utica Zoo Bright Nights"; no page of ours ranks for it) | the Utica Polar Express (event page 9,076 impressions, 184 clicks at 6.2; ride page 2,643 at 6.8), the Broome County Festival of Lights (1,407, 21 clicks at 7.8), every other guide's lead, parades and tree lightings (all over) |
+| State weekend page | christmas events this weekend new york state | Christmas Village at Cider Mill (Endicott) | pools all six other guides; New York City (1,008 impressions, 51 clicks at 8.7) and Buffalo (406, 14 at 8.9) weekend pages rank, so their events stay off it (`wkLeave`) |
+| Syracuse, Buffalo | unchanged | unchanged | |
+
+Statewide queries are few ("christmas events syracuse ny" 45, "christmas events buffalo ny" 39); the rest is Christmas trains, which belong to the
+New York train guide and the ride pages.
+
+### Redirects
+
+A second `guardMerge("ny", ...)` block in `worker/src/index.js` maps the 25 towns and `/christmas-events/new-york` to their guides; each town page
+301s once its guide answers 200. The state guide is new, so its towns answer 410 between the SQL and the publish (no `RTT_GUARD_FALLBACK`: there is
+no older guide to fall back to). The Syracuse and Buffalo towns redirect as soon as the Worker deploys (both guides are live); their cards appear
+once the coordinator saves the two blocks. `nyredirects.test.mjs` checks both passes and that Rochester (MN, MI) and Albany (OR, CA) stay put.
+
+Seven Long Island town pages (bay-shore, garden-city, glen-cove, huntington, levittown, lindenhurst, massapequa) that pass 1 merged were marked
+live again at 20:17 UTC on Dec 10 by another job (about 130 town pages in other states were too: Massachusetts, California, Florida, Pennsylvania
+and more). `ny-pass2.sql` sets the seven back to gone; the other states' rows are for the coordinator.
+
+### Publish (coordinator, after Matt runs `ny-pass2.sql`)
+
+- Create the state guide post (published) at `best-christmas-activities` in `new-york-events`, from another state guide as the template (Ohio's),
+  file `tools/regions/ny/pages/new-york-state-guide.html`. Post title: "Christmas Events in New York State for Kids, Families and Couples (2026):
+  Rochester, Albany, Utica and Every Guide"; SEO title "New York State Christmas Events 2026: Rochester, Albany, Utica"; SEO description from
+  `reg_nys.py` (`seo_desc`).
+- Save the Syracuse and Buffalo blocks (`pages/syracuse-city-guide-gated.html`, `pages/buffalo-city-guide-gated.html`) after a backup and a
+  stored-equals-file check against the posts downloaded Dec 10 (Syracuse post id 6b145fe7e8ef1a3f129d3d7a, Buffalo 6b14601421df376bc58ab44c).
+- No new event pages in pass 2.
+
+### Pass 2 status
+
+| Step | Status |
+|---|---|
+| Split, import, recheck, build, weekend settings, redirects, SQL, gate | done Dec 10 (gate 10 of 11; the phone check runs on the live pages) |
+| PR, SQL | waiting for Matt: `tools/regions/ny/ny-pass2.sql` |
+| Publish, live and phone checks | after the SQL (coordinator) |
+
+Pass 2 files: `rows2.json`, `split2.json`, `events_import2.json`, `events_left2.json`, `events_extra2.json`, `recheck2.json`, `recheck2_raw.json`,
+`ev_ny2.py`, `reg_nys.py`, `flagship_cards2.py`, `gate.json` (now pass 2's), `ny-pass2.sql`, `pages/new-york-state-guide.html`,
+`pages/syracuse-city-guide-gated.html`, `pages/buffalo-city-guide-gated.html`.
+
+## Status (pass 1)
 
 | Step | Status |
 |---|---|

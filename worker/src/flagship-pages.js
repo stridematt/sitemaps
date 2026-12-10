@@ -128,6 +128,8 @@ export const FLAGSHIP_PAGES = [
   "/new-york-events/nyc-boroughs/best-christmas-activities",
   "/new-york-events/long-island/best-christmas-activities",
   "/new-york-events/westchester-hudson-valley/best-christmas-activities",
+  // Dec 10 2026: New York pass 2: the state guide (upstate towns and every New York guide)
+  "/new-york-events/best-christmas-activities",
   // Dec 10 2026: Minnesota (state autopilot): two Twin Cities region guides and the state guide (docs/minnesota-regions.md)
   "/minnesota-events/west-metro/best-christmas-activities",
   "/minnesota-events/south-metro/best-christmas-activities",
@@ -157,6 +159,7 @@ export const FLAGSHIP_PAGES = [
   "/wisconsin-events/madison/best-christmas-activities",
   "/wisconsin-events/green-bay/best-christmas-activities",
   "/wisconsin-events/janesville/best-christmas-activities",
+  "/wisconsin-events/best-christmas-activities",
   "/missouri-events/kansas-city-suburbs/best-christmas-activities",
   "/missouri-events/best-christmas-activities",
   // Dec 9 2026: the Tennessee state guide (docs/tennessee-regions.md)
@@ -175,6 +178,12 @@ export const FLAGSHIP_PAGES = [
   "/texas-events/denton-lewisville/best-christmas-activities",
   "/texas-events/rockwall-garland/best-christmas-activities",
   "/texas-events/waxahachie-cedar-hill/best-christmas-activities",
+  "/texas-events/woodlands-katy/best-christmas-activities",
+  "/texas-events/galveston-pearland/best-christmas-activities",
+  "/texas-events/round-rock-georgetown/best-christmas-activities",
+  "/texas-events/new-braunfels-san-marcos/best-christmas-activities",
+  "/texas-events/waco-killeen/best-christmas-activities",
+  "/texas-events/best-christmas-activities",
   "/arizona-events/scottsdale/best-christmas-activities",
   "/virginia-events/norfolk/best-christmas-activities",
   "/michigan-events/lansing/best-christmas-activities",

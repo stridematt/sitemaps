@@ -68,7 +68,38 @@ Madison", "Rotary Botanical Gardens Holiday Light Show in Janesville"; the landm
 | Pass 1 live check | done Dec 10, about 25 minutes after publishing: every guide and weekend page 200 with no `x-robots-tag` and no noindex meta; weekend pages opened twice; titles, H1s and descriptions as in the head-term table (Madison 22 events this weekend, Green Bay 14, Janesville 11); breadcrumbs Wisconsin > guide; redirects checked: madison, verona, appleton, lake-geneva and brookfield/this-weekend land on their guides; the Elm Grove card is live on Milwaukee |
 | Pass 1 phone check | done Dec 10 at 390px (`phone.json`): CLS 0 to 0.001 on all six pages, nothing wider than the screen, no text under 12px; gate 11 of 11 |
 | Pass 1 free flags | Dec 10: Madison showed 7 free (built 5) and Green Bay 7 (built 6). `wi-pass1.sql` set `editions.is_free` to NULL for the four no_free cards, but the Worker's card check reads `page_detail.is_free` (the `events` view). `wi-pass1-free.sql` sets those to NULL too; Matt runs it. Every state's free fix needs both tables (Pennsylvania's file has both) |
-| Pass 2 (state guide, the west and the Dells, Kenosha and Racine, `/christmas-events/wisconsin`) | to do |
+| Pass 2 (state guide, the west and the Dells, Kenosha and Racine, `/christmas-events/wisconsin`) | built Dec 10 (see "Pass 2" below): guide, weekend settings, guarded merge, `wi-pass2.sql`, gate 10 of 11 (phone after publishing); PR opened Dec 10 |
+
+## Pass 2: the state guide (Dec 10 2026)
+
+`/wisconsin-events/best-christmas-activities`, 32 cards: 24 for its own towns and 8 light shows reused from the region guides
+(Henry Vilas Zoo Lights, Olbrich's Holiday Express, Cave of Lights, Garden of Lights, Timber Rattlers Holiday Lights, Nutcracker in
+the Castle, Rotary Botanical Gardens, Home Run Holiday Lights). The Milwaukee guide keeps its own cards; the weekend pool counts
+every guide, so the live title, H1 and description count the whole state.
+
+- **Towns** (`split2.json`, D1 Dec 10): eau-claire (21 live event pages), baraboo (7), hudson (4), hammond (2), la-crosse (3), kenosha (5),
+  racine (3), watertown (3), beaver-dam (0), and `/christmas-events/wisconsin` (no D1 row). No cluster reaches the 15-event floor once the
+  events that are over are off: the Eau Claire area keeps 13 upcoming (Chippewa Falls, Menomonie, Altoona, Elk Mound), so the west stays on
+  the state guide rather than a region of its own.
+- **Download and import**: 48 event bodies from the Squarespace site domain at one every 12 seconds (`rows2.json`), imported with
+  `ev_import_state.py` for a December 11 publish (`events_import2.json`): 27 cards, 20 over (most of the Chippewa Valley and Hudson
+  parades and breakfasts), the Carnival of Lights already a Milwaukee card (`events_left2.json`).
+- **Recheck** (`host_checks2.json`, `recheck2.json`): plain fetch one host every 3 seconds, then every page that loaded without dates or
+  answered 403 in our own Chrome tab. 3 dropped (Stories from the North Pole: registration closed; Santa at the Kenosha Symphony: no longer
+  listed; The 1844's brunch: page gone), none carried, 1 no longer priced (the Eau Claire library train exhibit), 1 now free (the Kenosha
+  History Center Santa, with its December 19 date added). Five reused region cards were read again too (two were carried in pass 1).
+- **Head terms** (Search Console, 28 days to Dec 10): statewide queries are Christmas trains (the train guide); town queries are parades that
+  are over. The guide takes "christmas events wisconsin" and leads with the Wisconsin Dells Tree of Light (its event page at 9.8, 2 clicks); the
+  weekend page takes "christmas events this weekend wisconsin" and leads with the Schoolhouse Christmas Trolley in Eau Claire. Left to their own
+  pages (`guideSkip`): Christmas Village in Irvine Park (955 impressions, 7 clicks, 8.0), Photos with Santa at Oakwood Mall (246, 11 clicks,
+  5.5), the Carnival of Lights (1,628, 13 clicks, 7.7), the North Freedom and Green Bay trains, and every other guide's lead.
+- **Weekend**: `wisconsin-wi.js` pools Milwaukee, Madison, Green Bay and Janesville (`poolTop` 50); Milwaukee's weekend page ranks on its own
+  (730 impressions, 30 clicks at 8.0), so `wkLeave` leaves its events to it.
+- **Not added**: no new event pages. Rotary Lights in La Crosse and the Beaver Dam Rotary Lights at Swan Park have D1 rows marked gone; if Matt
+  wants them back as flagship cards, that is a follow-up with fresh host checks.
+- **D1 note**: five pass 1 town pages (DeForest, East Troy, Milton, Mount Horeb, New Glarus) were marked live again on Dec 10 at 20:17 UTC;
+  `wi-pass2.sql` sets them gone again. Their redirects already wait for their guides.
+- **SQL**: `wi-pass2.sql` (merge, state guide rows and listings, free flags in both `editions` and `page_detail`), dry run ok.
 
 ## After the SQL runs (pass 1)
 

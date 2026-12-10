@@ -13,6 +13,7 @@
 // Wired in src/index.js serve(), before the redirect tables. Sitemap: add `hx = expSitemap(hx)` only once
 // EXP_INDEXABLE is true (Matt reviews the page first, AGENTS.md rule 8).
 
+import { PICK_BY_ID } from "./experience-picks.js";
 export const EXP_PATH = "/experiences";
 // Dec 10 2026: demo for Matt to try. Stays out of Google (noindex, header and meta) until he flips this.
 export const EXP_INDEXABLE = false;
@@ -150,9 +151,9 @@ export function audience(r, k) {
   const min = /all ages|any age/.test(a + " " + p) ? 0 : m ? +(m[1] || m[2]) : null;
   const adults = /21\+|18\+|adults? only|over 21|ages? 21|ages? 18/.test(a + " " + n + " " + p);
   const kids = /kid|child|youth|under free|and under|infant|lap bab/.test(p) || (min != null && min <= 12);
-  const out = new Set();
-  if (!adults && (min === 0 || (min != null && min <= 3) || /and under free|2 and under|lap bab|infant/.test(p) || k.has("santa"))) out.add("little");
-  if (!adults && (kids || k.has("santa") || k.has("animals") || k.has("craft"))) out.add("family");
+  const out = new Set(), teen = min != null && min > 12;
+  if (!adults && !teen && (min === 0 || (min != null && min <= 3) || /and under free|2 and under|lap bab|infant/.test(p) || k.has("santa"))) out.add("little");
+  if (!adults && !teen && (kids || k.has("santa") || k.has("animals") || k.has("craft"))) out.add("family");
   if (adults || (min != null && min >= 12) || /dinner|wine|cocktail|brew|bites & drinks|date night|sunset|romantic/.test(n) || (r.basis === "group" && k.has("water"))) out.add("date");
   return [...out].join(" ");
 }
@@ -217,10 +218,15 @@ export function expModel(D) {
   const ok = all.filter((o) => o.ok).sort(rank);
   // Picks: spread across sections, at most 2 from one section and 1 from one operator.
   const picks = [], perSec = new Map(), ops = new Set();
-  for (const o of ok) {
+  // Hand-picked first (src/experience-picks.js), in their order, while bookable; then the usual ranking fills the rest
+  const hand = ok.filter((o) => PICK_BY_ID.has(o.id)).sort((a, b) => PICK_BY_ID.get(a.id).order - PICK_BY_ID.get(b.id).order);
+  for (const o of [...hand, ...ok.filter((o) => !PICK_BY_ID.has(o.id))]) {
     if (picks.length >= PICKS) break;
     const s = o.sec || "-", op = o.operator || o.id;
-    if ((perSec.get(s) || 0) >= 2 || ops.has(op)) continue;
+    if (picks.includes(o) || ops.has(op) || (!PICK_BY_ID.has(o.id) && (perSec.get(s) || 0) >= 2)) continue;
+    // Dec 10 2026 (Matt: "is there anything in our picks that isn't kid friendly?"): picks are for families first, so
+    // nothing the listing marks teens or adults only (it can still show in its own section and under Date night)
+    if (/\bdate\b/.test(o.aud) && !/\b(family|little)\b/.test(o.aud)) continue;
     picks.push(o); perSec.set(s, (perSec.get(s) || 0) + 1); ops.add(op);
   }
   const used = new Set(picks.map((o) => o.id));
@@ -299,8 +305,9 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .rx .rx-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)!important;text-decoration:none!important;font:800 13.5px/1 "Nunito",sans-serif;cursor:pointer}
 .rx-chip:hover{border-color:var(--red)}
 .rx-chip small{font-weight:600;color:var(--mut);font-size:12.5px}
-.rtt-post.rtt-post .rx .rx-by{margin:14px 0 0!important;font-size:13.5px!important;color:var(--mut)}
-.rtt-post.rtt-post .rx .rx-by a{text-decoration:underline;text-underline-offset:2px}
+.rtt-post.rtt-post .rx .rx-by{margin:12px 0 0!important;font:400 12.5px/1.5 "Nunito",sans-serif!important;color:#6b625b;letter-spacing:.01em}
+.rtt-post.rtt-post .rx .rx-by a{color:inherit!important;text-decoration:underline dotted;text-decoration-color:rgba(107,98,91,.5);text-underline-offset:3px}
+.rx-by span{margin:0 4px;opacity:.6}
 .rx-s{margin:40px 0 0;scroll-margin-top:calc(var(--header-height,120px) + 12px)}
 .rtt-post.rtt-post .rx .rx-h2{margin:0 0 6px!important;font-weight:600!important;font-size:clamp(24px,3.8vw,32px)!important;line-height:1.15!important}
 .rtt-post.rtt-post .rx .rx-sub{margin:0 0 16px!important;color:var(--mut);max-width:68ch}
@@ -341,6 +348,10 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .rx .rx-qa p{margin:0!important;color:#4a423c;max-width:70ch}
 .rtt-post.rtt-post .rx .rx-qa a{color:var(--red)!important;text-decoration:underline;text-underline-offset:2px}
 .rx-show{display:none}
+.rx-why{margin:4px 0 2px!important;padding:12px 14px!important;border-radius:14px;background:#f6f1e8;display:grid;gap:8px}
+.rx-why>div{margin:0}
+.rtt-post.rtt-post .rx .rx-why dt{margin:0!important;font:800 11.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--grn)}
+.rtt-post.rtt-post .rx .rx-why dd{margin:2px 0 0!important;font:400 14.5px/1.5 "Nunito",sans-serif!important;color:#3d3631}
 .rx-vb{margin:14px auto 0;text-align:center;min-height:90px}.rx-vb>div{display:inline-block}
 @media (max-width:759px){.rx-vb--top{display:none}}
 .rx-rail{display:none}
@@ -420,12 +431,17 @@ function agesText(a) {
   if (!a) return "";
   return /^all\b|^any\b|^adults?\b|\bages?\b|\+|^kids|^family/i.test(a) ? a.charAt(0).toUpperCase() + a.slice(1) : `Ages ${a}`;
 }
+// "Dec 10" for the soft byline (the full date stays in the datetime attribute and the structured data)
+const shortUpd = (at) => new Date(at.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 export const cardId = (o) => "x-" + o.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
 function bookHref(o, from) { return `${BOOK}${encodeURIComponent(o.id)}?from=${encodeURIComponent(from)}`; }
 const partnerName = (p) => p === "fareharbor" ? "FareHarbor" : p === "viator" ? "Viator" : "the operator";
 function sectionOf(key) { return EXP_SECTIONS.find((s) => s.key === key); }
 
 let GUIDE_NAMES = new Map();
+function whyHtml(n) {
+  return `<dl class="rx-why"><div><dt>Why we picked it</dt><dd>${esc(n.why)}</dd></div><div><dt>Best for</dt><dd>${esc(n.best)}</dd></div><div><dt>Good to know</dt><dd>${esc(n.know)}</dd></div></dl>`;
+}
 function cardHtml(o, from) {
   const s = sectionOf(o.sec), href = bookHref(o, from), img = image(o.image);
   const facts = [priceText(o), o.duration, agesText(o.ages), `Next date ${shortDate(o.next)}`].filter(Boolean);
@@ -435,8 +451,9 @@ function cardHtml(o, from) {
 ${img ? `<a class="rx-img" ${attrs} tabindex="-1" aria-hidden="true"><img src="${esc(img)}" width="560" height="315" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>` : ""}
 <div class="rx-body"><p class="rx-k">${esc(s ? s.short : "Experience")} · ${esc(String(o.place || "").replace(/^Near /, "near "))}</p>
 <h3 class="rx-n">${esc(o.name)}</h3>
-<p class="rx-b">${esc(o.blurb)}</p>
+${from === "exp_picks" && PICK_BY_ID.has(o.id) ? "" : `<p class="rx-b">${esc(o.blurb)}</p>`}
 ${o.operator ? `<p class="rx-op">By ${esc(o.operator)}</p>` : ""}
+${from === "exp_picks" && PICK_BY_ID.has(o.id) ? whyHtml(PICK_BY_ID.get(o.id)) : ""}
 <ul class="rx-facts">${few}${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
 <div class="rx-acts"><a class="rx-go" ${attrs}>${esc(o.cta || "Get tickets")}<span class="rx-sr"> for ${esc(o.name)} on ${partnerName(o.provider)} (opens in a new tab)</span></a>${o.city_path && GUIDE_NAMES.get(o.city_path) ? `<a class="rx-city" href="${esc(o.city_path)}">More in ${esc(GUIDE_NAMES.get(o.city_path))}</a>` : ""}</div></div></article></li>`;
 }
@@ -500,7 +517,7 @@ export function bodyHtml(M, opts = {}) {
 <a class="rx-q" href="/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="exp_hero">${SEARCH_SVG}<span class="rx-qt">Search a city or ZIP<small>, or lights, Santa, sleigh</small></span></a>
 <button class="rx-btn" type="button" data-rx-near>Near me</button></div>
 <ul class="rx-chips rx-chips--jump" aria-label="Jump to a section">${printed.map((s) => `<li><a class="rx-chip" href="#${s.key}">${esc(s.short)}</a></li>`).join("")}${M.gifts.length >= MIN_SECTION ? `<li><a class="rx-chip" href="#gift">Give an experience</a></li>` : ""}<li><a class="rx-chip" href="#places">By city</a></li></ul>
-<p class="rx-by">By <a href="/our-story">Kelsey and Matt Cecil</a>. Updated <time datetime="${esc(M.at)}">${upd}</time>. We earn a commission when you book through our links, at no extra cost to you.</p>
+<p class="rx-by">Picked by <a href="/our-story">Kelsey and Matt</a> <span aria-hidden="true">·</span> Updated <time datetime="${esc(M.at)}">${shortUpd(M.at)}</time> <span aria-hidden="true">·</span> We may earn a small commission when you book, at no cost to you</p>
 </header>
 <aside class="rx-vb rx-vb--top" aria-label="Advertisement">${vbanner(728, 90, "banner3")}</aside>
 <aside class="rx-rail rx-rail--l" aria-label="Advertisement">${vbanner(120, 600, "banner3")}</aside>
@@ -514,7 +531,7 @@ export function bodyHtml(M, opts = {}) {
 ${sea.on ? "" : notify}
 
 ${M.picks.length ? `<section class="rx-s" id="picks" aria-labelledby="rx-h-picks"><h2 class="rx-h2" id="rx-h-picks">Our picks this week</h2>
-<p class="rx-sub">The experiences we would book first right now. Every one still has dates open.</p>
+<p class="rx-sub">Picked by hand from ${fmtN(T.n)} experiences: what makes each one worth it, who it suits, and the one thing to know before you book. We read every listing ourselves, and every pick still has dates open.</p>
 <ul class="rx-cards">${M.picks.map((o) => cardHtml(o, "exp_picks")).join("")}</ul></section>` : ""}
 
 <section class="rx-s" id="types" aria-labelledby="rx-h-types"><h2 class="rx-h2" id="rx-h-types">Experiences you can only do at Christmas</h2>
@@ -613,11 +630,11 @@ msg.textContent=j&&j.ok?'Thank you. We will email you when the new season opens.
 
 // ---------- structured data ----------
 // One node per experience printed on the page, and only those: markup has to match what a reader can see.
-export function tripLd(o, url) {
+export function tripLd(o, url, isPick) {
   const sec = sectionOf(o.sec), img = image(o.image);
   const place = String(o.place || "").replace(/^(Near|Outside) /i, "");
   const node = {
-    "@type": "TouristTrip", "@id": url + "#" + cardId(o), name: o.name, description: o.blurb, url: url + "#" + cardId(o),
+    "@type": "TouristTrip", "@id": url + "#" + cardId(o), name: o.name, description: (isPick && PICK_BY_ID.has(o.id)) ? PICK_BY_ID.get(o.id).why : o.blurb, url: url + "#" + cardId(o),
     ...(img ? { image: img } : {}),
     ...(sec ? { touristType: sec.label } : {}),
     ...(o.operator ? { provider: { "@type": "Organization", name: o.operator } } : {}),
@@ -653,7 +670,7 @@ export function ldJson(M, url) {
     { "@type": "BreadcrumbList", "@id": url + "#crumbs", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Christmas experiences", item: url }] },
     ...lists.map((l) => ({ "@type": "ItemList", "@id": url + "#list-" + l.key, name: l.name, numberOfItems: l.items.length,
       itemListElement: l.items.map((o, i) => ({ "@type": "ListItem", position: i + 1, item: { "@id": url + "#" + cardId(o) } })) })),
-    ...shown.map((o) => tripLd(o, url)),
+    ...shown.map((o) => tripLd(o, url, M.picks.includes(o))),
     { "@type": "FAQPage", "@id": url + "#questions", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
   ];
   return `<script type="application/ld+json" id="rtt-rx-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;

@@ -1,0 +1,8 @@
+{
+ "_": "Wisconsin pass 2 host recheck, Dec 10 2026 (state-autopilot 3b.4). host_checks2.json is the plain fetch, one host every 3 seconds; every page that loaded without its dates or answered 403 (Mid-Continent, the Baraboo Children's Museum pages, the Dells Tree of Light, Visit Eau Claire, Go Chippewa County, the Chippewa River Trolley, the Eau Claire library, Visit Kenosha, The 1844) was read again in our own Chrome tab. Dropped: Stories from the North Pole (the museum's page says registration closed due to capacity), Santa at the Kenosha Symphony Orchestra (no longer on Visit Kenosha's Santa list), Sunday Brunch with Santa at The 1844 (its special page is gone and redirects to the home page). No page was carried: each one was read today. The Eau Claire library's train exhibit page no longer prints prices, so that card says No price listed by the host and its free flags go to NULL; Visit Kenosha lists the History Center Santa as free on December 12 and 19, so its card is free and its flags go to 1. The importer left out 20 events that are over by December 11 (events_left2.json) and the Carnival of Lights, already a Milwaukee card.",
+ "checked": "2026-12-10",
+ "dropped": ["stories-from-the-north-pole-at-baraboo-childrens-museum-wi", "santa-at-kenosha-symphony-orchestra-wi", "sunday-brunch-with-santa-at-the-1844-table-and-mash-downtown-kenosha-wi"],
+ "carried": [],
+ "no_free": ["seasonal-train-exhibit-at-l-e-phillips-memorial-public-library-eau-claire-wi"],
+ "now_free": ["santa-at-kenosha-history-center-wi"]
+}

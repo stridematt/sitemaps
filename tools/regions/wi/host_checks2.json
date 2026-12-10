@@ -1,0 +1,467 @@
+{
+"santa-express-and-holiday-flyer-train-rides-at-mid-continent-north-freedom-wi": {
+"url": "https://museum.midcontinent.org/train-ride-information/santa-express/",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Express and Holiday Flyer Train Rides at Mid-Continent Railway Museum in North Freedom",
+"g": "/christmas-events/baraboo-wi"
+},
+"saturdays-with-santa-and-free-wagon-rides-in-downtown-baraboo-wi": {
+"url": "https://www.downtownbaraboo.com/christmas/",
+"code": "200",
+"len": 8112,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Saturdays with Santa and Free Wagon Rides in Downtown Baraboo",
+"g": "/christmas-events/baraboo-wi"
+},
+"sensory-sensitive-evening-with-santa-at-baraboo-childrens-museum-wi": {
+"url": "https://www.baraboochildrensmuseum.org/a-sensory-sensitive-evening-with-santa",
+"code": "200",
+"len": 2837,
+"up": [
+"2026-12-18"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Sensory Sensitive Evening with Santa at Baraboo Children&rsquo;s Museum",
+"g": "/christmas-events/baraboo-wi"
+},
+"stories-from-the-north-pole-at-baraboo-childrens-museum-wi": {
+"url": "https://www.baraboochildrensmuseum.org/stories-from-the-north-pole",
+"code": "200",
+"len": 2429,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Stories from the North Pole at Baraboo Children&rsquo;s Museum",
+"g": "/christmas-events/baraboo-wi"
+},
+"tree-of-light-in-downtown-wisconsin-dells-wi": {
+"url": "https://www.wisdells.com/wisconsin-dells-events/Tree-of-Light",
+"code": "200",
+"len": 3081,
+"up": [
+"2026-11-26",
+"2027-01-01"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Tree of Light in Downtown Wisconsin Dells",
+"g": "/christmas-events/baraboo-wi"
+},
+"christmas-village-in-irvine-park-chippewa-falls-wi": {
+"url": "https://www.travelwisconsin.com/events/christmas-village-in-irvine-park",
+"code": "200",
+"len": 7415,
+"up": [
+"2026-11-26",
+"2027-01-01"
+],
+"hit": [
+"2026-11-26",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas Village in Irvine Park in Chippewa Falls",
+"g": "/christmas-events/eau-claire-wi"
+},
+"ho-h-eau-ho-5k-and-kids-run-eau-claire-wi": {
+"url": "https://www.visiteauclaire.com/events-and-festivals/holiday-events/christmas/",
+"code": "403",
+"len": 264,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Ho H-Eau Ho 5K and Kids&rsquo; Run in Eau Claire",
+"g": "/christmas-events/eau-claire-wi"
+},
+"holiday-hoopla-at-menomonie-market-food-co-op-eau-claire-store-wi": {
+"url": "https://www.visiteauclaire.com/blog/post/where-to-find-santa-in-eau-claire-wi-top-photo-spots-events/",
+"code": "403",
+"len": 288,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Hoopla at Menomonie Market Food Co-op, Eau Claire Store",
+"g": "/christmas-events/eau-claire-wi"
+},
+"meet-santa-and-mrs-claus-at-river-bend-chippewa-falls-wi": {
+"url": "http://www.riverbendwinery.com/live-music-events",
+"code": "200",
+"len": 22644,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Meet Santa and Mrs. Claus at River Bend in Chippewa Falls",
+"g": "/christmas-events/eau-claire-wi"
+},
+"noon-years-eve-party-at-l-e-phillips-memorial-public-library-eau-claire-wi": {
+"url": "https://lephillips.librarycalendar.com/events/list?keywords=noon",
+"code": "200",
+"len": 1720,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Noon Year&rsquo;s Eve Party at L.E. Phillips Memorial Public Library in Eau Claire",
+"g": "/christmas-events/eau-claire-wi"
+},
+"photos-with-santa-at-oakwood-mall-eau-claire-wi": {
+"url": "https://whereissanta.com/mall/1196",
+"code": "200",
+"len": 1571,
+"up": [
+"2026-11-27",
+"2026-12-24"
+],
+"hit": [
+"2026-11-27",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Santa at Oakwood Mall in Eau Claire",
+"g": "/christmas-events/eau-claire-wi"
+},
+"rudolph-the-red-nosed-reindeer-the-musical-eau-claire-childrens-theatre-wi": {
+"url": "https://pablo.tickets.pablocenter.org/",
+"code": "200",
+"len": 11295,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [
+": Rudolph the Red-Nosed Reindeer December 20 1:30 PM Location : RCU Theatre $77.73 Almost sold out Mannheim Steamroller December 30 6:30 PM Location : RCU Theatre $45.06 Few tickets availa",
+" 8:30pm Valet Parking Only January 29, 2027 8:30 PM Location : Pablo Center $50.50 Almost sold out Trampled By Turtles January 31, 2027 8:00 PM Location : RCU Theatre $4.62 Tickets availab",
+"HE PRICE IS RIGHT LIVE \u2013 ON STAGE February 17, 2027 7:00 PM Location : RCU Theatre Almost sold out Daughtry \u2013 20 Years Unplugged Tour February 18, 2027 7:00 PM Location : RCU Theatre $35.2"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Rudolph the Red-Nosed Reindeer, The Musical (Eau Claire Children&rsquo;s Theatre)",
+"g": "/christmas-events/eau-claire-wi"
+},
+"santas-house-in-downtown-chippewa-falls-wi": {
+"url": "https://gochippewacounty.com/event/santas-house/2026-12-05/",
+"code": "403",
+"len": 9,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s House in Downtown Chippewa Falls",
+"g": "/christmas-events/eau-claire-wi"
+},
+"santas-jolly-jingle-jamboree-chippewa-falls-wi": {
+"url": "https://www.stagedoorunlocked.com/santa",
+"code": "200",
+"len": 1888,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa&rsquo;s Jolly Jingle Jamboree in Chippewa Falls",
+"g": "/christmas-events/eau-claire-wi"
+},
+"schoolhouse-christmas-trolley-express-eau-claire-wi": {
+"url": "https://chippewarivertrolley.org/tours/schoolhouse-christmas-trolley-express/",
+"code": "200",
+"len": 4437,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Schoolhouse Christmas Trolley Express in Eau Claire",
+"g": "/christmas-events/eau-claire-wi"
+},
+"seasonal-train-exhibit-at-l-e-phillips-memorial-public-library-eau-claire-wi": {
+"url": "https://www.ecpubliclibrary.info/friends/trains/",
+"code": "200",
+"len": 2874,
+"up": [
+"2026-12-10",
+"2026-12-12",
+"2026-12-15",
+"2026-12-17",
+"2026-12-19",
+"2026-12-22",
+"2026-12-26",
+"2026-12-29"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Seasonal Train Exhibit at L.E. Phillips Memorial Public Library in Eau Claire",
+"g": "/christmas-events/eau-claire-wi"
+},
+"wakanda-wonderland-at-the-russell-j-rassbach-heritage-museum-menomonie-wi": {
+"url": "https://www.dunnhistory.org/wakanda-wonderland",
+"code": "200",
+"len": 4119,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Wakanda Wonderland at the Russell J. Rassbach Heritage Museum in Menomonie",
+"g": "/christmas-events/eau-claire-wi"
+},
+"winter-wonderland-choose-and-cut-at-pleasant-valley-tree-farm-elk-mound-wi": {
+"url": "https://www.pleasantvalleytree.com/plan-your-visit/",
+"code": "200",
+"len": 3602,
+"up": [
+"2026-11-20",
+"2026-12-23"
+],
+"hit": [
+"2026-11-20",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Winter Wonderland Choose and Cut at Pleasant Valley Tree Farm in Elk Mound",
+"g": "/christmas-events/eau-claire-wi"
+},
+"find-santa-passport-hunt-in-hudson-wi": {
+"url": "https://www.hudsonwi.org/have-a-hudson-holiday/",
+"code": "200",
+"len": 6139,
+"up": [
+"2026-11-02",
+"2026-12-15"
+],
+"hit": [
+"2026-11-02",
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Find Santa Passport Hunt in Hudson",
+"g": "/christmas-events/hudson-wi"
+},
+"visit-with-santa-at-thorcraft-custom-kitchens-hudson-wi": {
+"url": "https://www.hudsonwi.org/have-a-hudson-holiday/",
+"code": "200",
+"len": 6139,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Visit with Santa at Thorcraft Custom Kitchens in Hudson",
+"g": "/christmas-events/hudson-wi"
+},
+"santa-at-kenosha-history-center-wi": {
+"url": "https://www.visitkenosha.com/holidays/events/visit-santa/",
+"code": "403",
+"len": 244,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa at Kenosha History Center",
+"g": "/christmas-events/kenosha-wi"
+},
+"santa-at-kenosha-symphony-orchestra-wi": {
+"url": "https://www.visitkenosha.com/holidays/events/visit-santa/",
+"code": "403",
+"len": 244,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa at Kenosha Symphony Orchestra",
+"g": "/christmas-events/kenosha-wi"
+},
+"santa-at-the-rhode-center-for-the-arts-kenosha-wi": {
+"url": "https://www.visitkenosha.com/holidays/events/visit-santa/",
+"code": "403",
+"len": 244,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa at the Rhode Center for the Arts in Kenosha",
+"g": "/christmas-events/kenosha-wi"
+},
+"sunday-brunch-with-santa-at-the-1844-table-and-mash-downtown-kenosha-wi": {
+"url": "https://the1844.com/special/sunday-brunch-with-santa",
+"code": "200",
+"len": 1,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Sunday Brunch with Santa at The 1844 Table &amp; Mash in downtown Kenosha",
+"g": "/christmas-events/kenosha-wi"
+},
+"jingle-bell-jamboree-at-the-onalaska-ymca-wi": {
+"url": "https://www.laxymca.org/",
+"code": "200",
+"len": 5101,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Jingle Bell Jamboree at the Onalaska YMCA",
+"g": "/christmas-events/la-crosse-wi"
+},
+"skate-with-santa-at-the-omni-center-onalaska-wi": {
+"url": "https://jakerameyrealtor.com/blog/onalaskas-holiday-calendar-from-the-thanksgiving-turkey-trot-to-skate-with-santa",
+"code": "200",
+"len": 10946,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Skate with Santa at the Omni Center in Onalaska",
+"g": "/christmas-events/la-crosse-wi"
+},
+"history-for-the-holiday-self-guided-christmas-tours-at-the-octagon-watertown-wi": {
+"url": "https://www.octagonhousemuseum.org/events",
+"code": "200",
+"len": 696,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "History for the Holiday Self-Guided Christmas Tours at the Octagon House Museum in Watertown",
+"g": "/christmas-events/watertown-wi"
+}
+}

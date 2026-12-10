@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T18:25Z",
+ "generated": "2026-12-10T21:26Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -25240,10 +25240,18 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": null,
+   "museum": "/museums/louisiana-steam-train-association-new-orleans-area",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
+   "museum_address": {
+    "name": "Louisiana Steam Train Association",
+    "streetAddress": "148 Museum Street",
+    "addressLocality": "Garyville",
+    "addressRegion": "LA",
+    "postalCode": "70051",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -34383,10 +34391,18 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
+   "museum_address": {
+    "name": "Belton, Grandview & Kansas City Railroad",
+    "streetAddress": "502 E. Walnut Street",
+    "addressLocality": "Belton",
+    "addressRegion": "MO",
+    "postalCode": "64012",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -90310,6 +90326,384 @@
     59
    ]
   ],
+  "/christmas-events/avon-lake-oh": [
+   [
+    "oh-cvsr",
+    21
+   ],
+   [
+    "oh-wellington",
+    26
+   ],
+   [
+    "oh-bellevue",
+    45
+   ]
+  ],
+  "/christmas-events/avon-oh": [
+   [
+    "oh-cvsr",
+    20
+   ],
+   [
+    "oh-wellington",
+    23
+   ],
+   [
+    "oh-orrville",
+    43
+   ]
+  ],
+  "/christmas-events/brook-park-oh": [
+   [
+    "oh-cvsr",
+    10
+   ],
+   [
+    "oh-wellington",
+    27
+   ],
+   [
+    "oh-orrville",
+    38
+   ]
+  ],
+  "/christmas-events/brunswick-oh": [
+   [
+    "oh-cvsr",
+    13
+   ],
+   [
+    "oh-wellington",
+    22
+   ],
+   [
+    "oh-orrville",
+    28
+   ]
+  ],
+  "/christmas-events/burton-oh": [
+   [
+    "oh-cvsr",
+    26
+   ],
+   [
+    "oh-orrville",
+    54
+   ],
+   [
+    "oh-wellington",
+    60
+   ]
+  ],
+  "/christmas-events/chagrin-falls-oh": [
+   [
+    "oh-cvsr",
+    13
+   ],
+   [
+    "oh-orrville",
+    45
+   ],
+   [
+    "oh-wellington",
+    48
+   ]
+  ],
+  "/christmas-events/cleveland-heights-oh": [
+   [
+    "oh-cvsr",
+    10
+   ],
+   [
+    "oh-wellington",
+    42
+   ],
+   [
+    "oh-orrville",
+    47
+   ]
+  ],
+  "/christmas-events/cuyahoga-falls-oh": [
+   [
+    "oh-cvsr",
+    14
+   ],
+   [
+    "oh-orrville",
+    26
+   ],
+   [
+    "oh-wellington",
+    35
+   ]
+  ],
+  "/christmas-events/elyria-oh": [
+   [
+    "oh-wellington",
+    16
+   ],
+   [
+    "oh-cvsr",
+    25
+   ],
+   [
+    "oh-bellevue",
+    39
+   ]
+  ],
+  "/christmas-events/euclid-oh": [
+   [
+    "oh-cvsr",
+    16
+   ],
+   [
+    "oh-wellington",
+    48
+   ],
+   [
+    "oh-orrville",
+    53
+   ]
+  ],
+  "/christmas-events/kent-oh": [
+   [
+    "oh-cvsr",
+    21
+   ],
+   [
+    "oh-orrville",
+    30
+   ],
+   [
+    "oh-wellington",
+    45
+   ]
+  ],
+  "/christmas-events/kirtland-oh": [
+   [
+    "oh-cvsr",
+    21
+   ],
+   [
+    "oh-wellington",
+    55
+   ],
+   [
+    "oh-orrville",
+    56
+   ]
+  ],
+  "/christmas-events/lakewood-oh": [
+   [
+    "oh-cvsr",
+    11
+   ],
+   [
+    "oh-wellington",
+    32
+   ],
+   [
+    "oh-orrville",
+    44
+   ]
+  ],
+  "/christmas-events/mayfield-heights-oh": [
+   [
+    "oh-cvsr",
+    13
+   ],
+   [
+    "oh-wellington",
+    47
+   ],
+   [
+    "oh-orrville",
+    49
+   ]
+  ],
+  "/christmas-events/medina-oh": [
+   [
+    "oh-wellington",
+    19
+   ],
+   [
+    "oh-orrville",
+    20
+   ],
+   [
+    "oh-cvsr",
+    21
+   ]
+  ],
+  "/christmas-events/middleburg-heights-oh": [
+   [
+    "oh-cvsr",
+    9
+   ],
+   [
+    "oh-wellington",
+    26
+   ],
+   [
+    "oh-orrville",
+    36
+   ]
+  ],
+  "/christmas-events/north-olmsted-oh": [
+   [
+    "oh-cvsr",
+    15
+   ],
+   [
+    "oh-wellington",
+    24
+   ],
+   [
+    "oh-orrville",
+    40
+   ]
+  ],
+  "/christmas-events/north-royalton-oh": [
+   [
+    "oh-cvsr",
+    7
+   ],
+   [
+    "oh-wellington",
+    27
+   ],
+   [
+    "oh-orrville",
+    32
+   ]
+  ],
+  "/christmas-events/olmsted-falls-oh": [
+   [
+    "oh-cvsr",
+    14
+   ],
+   [
+    "oh-wellington",
+    22
+   ],
+   [
+    "oh-orrville",
+    36
+   ]
+  ],
+  "/christmas-events/painesville-oh": [
+   [
+    "oh-cvsr",
+    31
+   ],
+   [
+    "oh-wellington",
+    64
+   ],
+   [
+    "oh-orrville",
+    66
+   ]
+  ],
+  "/christmas-events/parma-oh": [
+   [
+    "oh-cvsr",
+    5
+   ],
+   [
+    "oh-wellington",
+    30
+   ],
+   [
+    "oh-orrville",
+    37
+   ]
+  ],
+  "/christmas-events/rocky-river-oh": [
+   [
+    "oh-cvsr",
+    13
+   ],
+   [
+    "oh-wellington",
+    29
+   ],
+   [
+    "oh-orrville",
+    43
+   ]
+  ],
+  "/christmas-events/shaker-heights-oh": [
+   [
+    "oh-cvsr",
+    8
+   ],
+   [
+    "oh-wellington",
+    42
+   ],
+   [
+    "oh-orrville",
+    45
+   ]
+  ],
+  "/christmas-events/south-euclid-oh": [
+   [
+    "oh-cvsr",
+    11
+   ],
+   [
+    "oh-wellington",
+    45
+   ],
+   [
+    "oh-orrville",
+    48
+   ]
+  ],
+  "/christmas-events/strongsville-oh": [
+   [
+    "oh-cvsr",
+    11
+   ],
+   [
+    "oh-wellington",
+    23
+   ],
+   [
+    "oh-orrville",
+    32
+   ]
+  ],
+  "/christmas-events/westlake-oh": [
+   [
+    "oh-cvsr",
+    16
+   ],
+   [
+    "oh-wellington",
+    26
+   ],
+   [
+    "oh-orrville",
+    42
+   ]
+  ],
+  "/christmas-events/willoughby-oh": [
+   [
+    "oh-cvsr",
+    22
+   ],
+   [
+    "oh-wellington",
+    54
+   ],
+   [
+    "oh-orrville",
+    58
+   ]
+  ],
   "/christmas-events/abington-pa": [
    [
     "pa-newhope",
@@ -90536,34 +90930,6 @@
    [
     "fl-clewiston",
     74
-   ]
-  ],
-  "/christmas-events/avon-lake-oh": [
-   [
-    "oh-cvsr",
-    21
-   ],
-   [
-    "oh-wellington",
-    26
-   ],
-   [
-    "oh-bellevue",
-    45
-   ]
-  ],
-  "/christmas-events/avon-oh": [
-   [
-    "oh-cvsr",
-    20
-   ],
-   [
-    "oh-wellington",
-    23
-   ],
-   [
-    "oh-orrville",
-    43
    ]
   ],
   "/christmas-events/baraboo-wi": [
@@ -90842,20 +91208,6 @@
     46
    ]
   ],
-  "/christmas-events/brook-park-oh": [
-   [
-    "oh-cvsr",
-    10
-   ],
-   [
-    "oh-wellington",
-    27
-   ],
-   [
-    "oh-orrville",
-    38
-   ]
-  ],
   "/christmas-events/brookfield-il": [
    [
     "il-wheaton",
@@ -90882,20 +91234,6 @@
    [
     "ma-buzzards-bay",
     48
-   ]
-  ],
-  "/christmas-events/brunswick-oh": [
-   [
-    "oh-cvsr",
-    13
-   ],
-   [
-    "oh-wellington",
-    22
-   ],
-   [
-    "oh-orrville",
-    28
    ]
   ],
   "/christmas-events/buda-tx": [
@@ -90961,20 +91299,6 @@
    ],
    [
     "ma-buzzards-bay",
-    60
-   ]
-  ],
-  "/christmas-events/burton-oh": [
-   [
-    "oh-cvsr",
-    26
-   ],
-   [
-    "oh-orrville",
-    54
-   ],
-   [
-    "oh-wellington",
     60
    ]
   ],
@@ -91118,20 +91442,6 @@
     11
    ]
   ],
-  "/christmas-events/chagrin-falls-oh": [
-   [
-    "oh-cvsr",
-    13
-   ],
-   [
-    "oh-orrville",
-    45
-   ],
-   [
-    "oh-wellington",
-    48
-   ]
-  ],
   "/christmas-events/chalmette-la": [
    [
     "la-new-orleans",
@@ -91200,20 +91510,6 @@
    [
     "il-union",
     48
-   ]
-  ],
-  "/christmas-events/cleveland-heights-oh": [
-   [
-    "oh-cvsr",
-    10
-   ],
-   [
-    "oh-wellington",
-    42
-   ],
-   [
-    "oh-orrville",
-    47
    ]
   ],
   "/christmas-events/clinton-township-mi": [
@@ -91372,20 +91668,6 @@
    [
     "fl-clewiston",
     90
-   ]
-  ],
-  "/christmas-events/cuyahoga-falls-oh": [
-   [
-    "oh-cvsr",
-    14
-   ],
-   [
-    "oh-orrville",
-    26
-   ],
-   [
-    "oh-wellington",
-    35
    ]
   ],
   "/christmas-events/cypress-ca": [
@@ -91798,20 +92080,6 @@
     32
    ]
   ],
-  "/christmas-events/elyria-oh": [
-   [
-    "oh-wellington",
-    16
-   ],
-   [
-    "oh-cvsr",
-    25
-   ],
-   [
-    "oh-bellevue",
-    39
-   ]
-  ],
   "/christmas-events/encinitas-ca": [
    [
     "ca-perris",
@@ -91838,20 +92106,6 @@
    [
     "tx-denison",
     100
-   ]
-  ],
-  "/christmas-events/euclid-oh": [
-   [
-    "oh-cvsr",
-    16
-   ],
-   [
-    "oh-wellington",
-    48
-   ],
-   [
-    "oh-orrville",
-    53
    ]
   ],
   "/christmas-events/eustis-fl": [
@@ -92670,20 +92924,6 @@
     68
    ]
   ],
-  "/christmas-events/kent-oh": [
-   [
-    "oh-cvsr",
-    21
-   ],
-   [
-    "oh-orrville",
-    30
-   ],
-   [
-    "oh-wellington",
-    45
-   ]
-  ],
   "/christmas-events/key-biscayne-fl": [
    [
     "fl-clewiston",
@@ -92702,20 +92942,6 @@
    [
     "wa-elbe",
     64
-   ]
-  ],
-  "/christmas-events/kirtland-oh": [
-   [
-    "oh-cvsr",
-    21
-   ],
-   [
-    "oh-wellington",
-    55
-   ],
-   [
-    "oh-orrville",
-    56
    ]
   ],
   "/christmas-events/la-habra-ca": [
@@ -92862,20 +93088,6 @@
    [
     "ca-griffith-park-holiday-lights",
     89
-   ]
-  ],
-  "/christmas-events/lakewood-oh": [
-   [
-    "oh-cvsr",
-    11
-   ],
-   [
-    "oh-wellington",
-    32
-   ],
-   [
-    "oh-orrville",
-    44
    ]
   ],
   "/christmas-events/laplace-la": [
@@ -93262,20 +93474,6 @@
     56
    ]
   ],
-  "/christmas-events/mayfield-heights-oh": [
-   [
-    "oh-cvsr",
-    13
-   ],
-   [
-    "oh-wellington",
-    47
-   ],
-   [
-    "oh-orrville",
-    49
-   ]
-  ],
   "/christmas-events/mcminnville-or": [
    [
     "or-portland",
@@ -93330,20 +93528,6 @@
    [
     "de-santa",
     15
-   ]
-  ],
-  "/christmas-events/medina-oh": [
-   [
-    "oh-wellington",
-    19
-   ],
-   [
-    "oh-orrville",
-    20
-   ],
-   [
-    "oh-cvsr",
-    21
    ]
   ],
   "/christmas-events/menlo-park-ca": [
@@ -93420,20 +93604,6 @@
    [
     "ga-nashville-santa-train",
     113
-   ]
-  ],
-  "/christmas-events/middleburg-heights-oh": [
-   [
-    "oh-cvsr",
-    9
-   ],
-   [
-    "oh-wellington",
-    26
-   ],
-   [
-    "oh-orrville",
-    36
    ]
   ],
   "/christmas-events/middletown-de": [
@@ -93936,34 +94106,6 @@
     76
    ]
   ],
-  "/christmas-events/north-olmsted-oh": [
-   [
-    "oh-cvsr",
-    15
-   ],
-   [
-    "oh-wellington",
-    24
-   ],
-   [
-    "oh-orrville",
-    40
-   ]
-  ],
-  "/christmas-events/north-royalton-oh": [
-   [
-    "oh-cvsr",
-    7
-   ],
-   [
-    "oh-wellington",
-    27
-   ],
-   [
-    "oh-orrville",
-    32
-   ]
-  ],
   "/christmas-events/norwalk-ct": [
    [
     "ct-danbury",
@@ -94034,20 +94176,6 @@
     94
    ]
   ],
-  "/christmas-events/olmsted-falls-oh": [
-   [
-    "oh-cvsr",
-    14
-   ],
-   [
-    "oh-wellington",
-    22
-   ],
-   [
-    "oh-orrville",
-    36
-   ]
-  ],
   "/christmas-events/orange-ca": [
    [
     "ca-irvine",
@@ -94100,20 +94228,6 @@
     66
    ]
   ],
-  "/christmas-events/painesville-oh": [
-   [
-    "oh-cvsr",
-    31
-   ],
-   [
-    "oh-wellington",
-    64
-   ],
-   [
-    "oh-orrville",
-    66
-   ]
-  ],
   "/christmas-events/palatka-fl": [
    [
     "fl-williston",
@@ -94134,20 +94248,6 @@
    [
     "fl-clewiston",
     87
-   ]
-  ],
-  "/christmas-events/parma-oh": [
-   [
-    "oh-cvsr",
-    5
-   ],
-   [
-    "oh-wellington",
-    30
-   ],
-   [
-    "oh-orrville",
-    37
    ]
   ],
   "/christmas-events/peabody-ma": [
@@ -94454,20 +94554,6 @@
     93
    ]
   ],
-  "/christmas-events/rocky-river-oh": [
-   [
-    "oh-cvsr",
-    13
-   ],
-   [
-    "oh-wellington",
-    29
-   ],
-   [
-    "oh-orrville",
-    43
-   ]
-  ],
   "/christmas-events/romulus-mi": [
    [
     "mi-clinton",
@@ -94772,20 +94858,6 @@
     77
    ]
   ],
-  "/christmas-events/shaker-heights-oh": [
-   [
-    "oh-cvsr",
-    8
-   ],
-   [
-    "oh-wellington",
-    42
-   ],
-   [
-    "oh-orrville",
-    45
-   ]
-  ],
   "/christmas-events/shelby-township-mi": [
    [
     "mi-coopersville",
@@ -94896,20 +94968,6 @@
    [
     "il-union",
     20
-   ]
-  ],
-  "/christmas-events/south-euclid-oh": [
-   [
-    "oh-cvsr",
-    11
-   ],
-   [
-    "oh-wellington",
-    45
-   ],
-   [
-    "oh-orrville",
-    48
    ]
   ],
   "/christmas-events/south-miami-fl": [
@@ -95052,20 +95110,6 @@
    [
     "il-union",
     59
-   ]
-  ],
-  "/christmas-events/strongsville-oh": [
-   [
-    "oh-cvsr",
-    11
-   ],
-   [
-    "oh-wellington",
-    23
-   ],
-   [
-    "oh-orrville",
-    32
    ]
   ],
   "/christmas-events/sudbury-ma": [
@@ -95492,20 +95536,6 @@
     64
    ]
   ],
-  "/christmas-events/westlake-oh": [
-   [
-    "oh-cvsr",
-    16
-   ],
-   [
-    "oh-wellington",
-    26
-   ],
-   [
-    "oh-orrville",
-    42
-   ]
-  ],
   "/christmas-events/weston-fl": [
    [
     "fl-clewiston",
@@ -95542,20 +95572,6 @@
    [
     "il-southelgin",
     62
-   ]
-  ],
-  "/christmas-events/willoughby-oh": [
-   [
-    "oh-cvsr",
-    22
-   ],
-   [
-    "oh-wellington",
-    54
-   ],
-   [
-    "oh-orrville",
-    58
    ]
   ],
   "/christmas-events/wilmington-ma": [
@@ -97194,7 +97210,12 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [],
+   "museums": [
+    [
+     "/museums/louisiana-steam-train-association-new-orleans-area",
+     "New Orleans City Park"
+    ]
+   ],
    "museum_count": 5
   },
   "maine": {
@@ -97773,6 +97794,10 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9

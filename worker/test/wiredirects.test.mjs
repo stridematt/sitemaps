@@ -13,11 +13,22 @@ for (const [t, g] of Object.entries(want)) {
   assert.equal(M.RTT_GUARDED["/christmas-events/" + t], to, t);
   assert.ok(M.redirectLinks(`<a href="/christmas-events/${t}">x</a>`).includes(`href="${to}"`), t + " link");
 }
-// pass 2 is not merged yet: the state guide's towns and the state page stay
-for (const t of ["eau-claire-wi", "baraboo-wi", "kenosha-wi", "racine-wi", "wisconsin"]) assert.equal(M.RTT_GUARDED["/christmas-events/" + t], undefined, t + " waits for pass 2");
+// pass 2 (Dec 10 2026): the rest of the state and the old state page go to the state guide, once it is live
+const SG = "/wisconsin-events/best-christmas-activities";
+for (const t of ["eau-claire-wi", "baraboo-wi", "hudson-wi", "hammond-wi", "la-crosse-wi", "kenosha-wi", "racine-wi", "watertown-wi", "beaver-dam-wi", "wisconsin"]) {
+  assert.equal(M.RTT_GUARDED["/christmas-events/" + t], SG, t + " goes to the state guide");
+  assert.equal(M.RTT_GUARDED["/christmas-events/" + t + "/this-weekend"], SG + "/this-weekend", t + " weekend");
+}
+assert.equal(await M.guardedRedirect("/christmas-events/kenosha-wi", 40 * 60 * 1000, async () => ({ status: 404 })), null, "Kenosha waits for the state guide");
+await M.refreshGuards(60 * 60 * 1000, live);
+assert.equal(await M.guardedRedirect("/christmas-events/kenosha-wi", 61 * 60 * 1000, live), SG, "Kenosha goes once the state guide is live");
+// pass 1 towns still go to their own guides
+assert.equal(M.RTT_GUARDED["/christmas-events/madison-wi"], "/wisconsin-events/madison/best-christmas-activities");
 // event pages whose slugs end like a town are not touched
 assert.ok(!M.redirectLinks(`<a href="/christmas-events/zoo-lights-madison-wi">x</a>`).includes("best-christmas-activities"), "event page link untouched");
 const page = (crumbs) => `<ol class="rvx-crumb">${crumbs.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join("")}</ol>`;
 const h = M.crumbTidy(M.redirectLinks(page([["Christmas Events", "/christmas-events-for-kids"], ["Wisconsin", "/christmas-events/wisconsin"], ["Appleton", "/christmas-events/appleton-wi"]])));
 assert.ok(h.includes(">Green Bay and the Fox Cities</a>"), h);
-console.log("ok   Wisconsin pass 1 redirects wait for the guides and breadcrumbs name them");
+const h2 = M.crumbTidy(M.redirectLinks(page([["Christmas Events", "/christmas-events-for-kids"], ["Wisconsin", "/christmas-events/wisconsin"], ["Eau Claire", "/christmas-events/eau-claire-wi"]])));
+assert.ok(h2.includes(`href="${SG}"`) && !h2.includes("eau-claire-wi"), h2);
+console.log("ok   Wisconsin redirects (pass 1 and the state guide) wait for the guides and breadcrumbs name them");
