@@ -193,6 +193,9 @@ import lowcountrySc from "./lowcountry-sc.js";
 import grandStrandSc from "./grand-strand-sc.js";
 import midlandsSc from "./midlands-sc.js";
 import southCarolinaSc from "./south-carolina-sc.js";
+import northshoreLa from "./northshore-la.js";
+import acadianaLa from "./acadiana-la.js";
+import louisianaLa from "./louisiana-la.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
@@ -370,3 +373,5 @@ WK_CITIES.push(woodlandsKatyTx, galvestonPearlandTx, roundRockGeorgetownTx, newB
 WK_CITIES.push(newYorkStateNy);
 // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(lowcountrySc, grandStrandSc, midlandsSc, southCarolinaSc);
+// Dec 10 2026: Louisiana (state autopilot): two region guides and the state guide (docs/louisiana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northshoreLa, acadianaLa, louisianaLa);
