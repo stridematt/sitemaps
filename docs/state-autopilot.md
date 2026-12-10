@@ -492,3 +492,13 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | `host_fetch.py` keeps only the first three "free" hits on a page, all of them site navigation ("Free Visitor's Guide") on a long calendar page; the event's own "Free to attend" came later. | Before marking a calendar-page card no_free, search the page for the event's own line. |
 | A region lost its last free card to the recheck, and `build_region.py` stops with no free card. | Keep at least one host-verified free card per region guide, or change the builder for a guide with none. |
 | "Entry is free" on a parade page meant free for floats, not spectators. | Read what "free" refers to; a parade with no spectator price is "No price listed". |
+
+## 26. Learnings (Connecticut, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Nine event pages (Mystic, Hartford, the Shore Line Trolley Museum, Winterfair New Haven, the Holiday Wish Express) gave the same CTvisit article about Mystic as their "host"; the recheck read that article and found nothing. | Group `host_checks.json` by host URL: one URL shared by unrelated events is a bad link. Find each organizer's own page (`_FIX` in `ct/ev_ct_all.py`) or drop the card. |
+| Eight Connecticut event pages (Mystic, Stonington, Groton) were filed under a Rhode Island town page (`westerly-ri`), so the town-page query missed them. | Also list live event pages by slug suffix whose `city_path` is another state's page; move them to the guide in the state SQL. |
+| The importer's duplicate rule (same host link and first date) dropped two Shops at Yale events that share one holiday page with a third. | Rerun the importer for each such slug alone (a one-row `rows.json`, empty guides folder) and add it to `events_extra.json`. |
+| A card name with a parenthesis ("The Nutcracker (New Haven Ballet)") lost the part in brackets in the weekend description, so the lead test failed. | Name cards without brackets ("The Nutcracker by New Haven Ballet") when they lead a page. |
+

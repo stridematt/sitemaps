@@ -1,0 +1,7 @@
+{
+ "_": "Connecticut (state autopilot, one pass), Dec 10 2026. Town page slug (without -ct) -> guide. The Hartford city guide exists and takes its suburbs (Glastonbury, West Hartford, Windsor, Ellington, Somers, Southington). Stamford and Fairfield County (21 upcoming before the recheck) and New Haven and the Shoreline (about 20) pass the 15-event floor; the state guide takes Meriden and Middletown, Woodbury and the Naugatuck Valley, and southeastern Connecticut (New London, Norwich, Waterford, with the Mystic and Groton event pages that were filed under Westerly, Rhode Island). See docs/connecticut-regions.md.",
+ "/connecticut-events/hartford/best-christmas-activities": "glastonbury west-hartford windsor ellington somers southington",
+ "/connecticut-events/fairfield-county/best-christmas-activities": "stamford norwalk greenwich darien fairfield bridgeport danbury",
+ "/connecticut-events/new-haven-shoreline/best-christmas-activities": "new-haven east-haven",
+ "/connecticut-events/best-christmas-activities": "meriden woodbury new-london norwich waterford"
+}
