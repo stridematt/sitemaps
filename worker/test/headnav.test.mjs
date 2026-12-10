@@ -59,11 +59,12 @@ assert.ok(d.documentElement.classList.contains("rtt-hn"));
 // desktop: four main sections in order, then More; Live beside the search
 const list = d.querySelector(".header-display-desktop .header-nav-list");
 // Dec 9 2026 (Matt): "Remove Ads" closes the centre row, before More, and links to the ad-free pass page
-assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Train Rides", "Christmas Events", "Christmas Experiences", "Christmas Eve Tracker", "Christmas Gifts For Kids", "Remove Ads"]);
+assert.deepEqual(txt(list.querySelectorAll(":scope > .header-nav-item:not(.rtt-hn-more) > a")), ["Christmas Train Rides", "Christmas Events", "Christmas\u00a0Experiences", "Christmas Eve Tracker", "Christmas Gifts For Kids", "Remove Ads"]);
 // Dec 10 2026 (Matt): Christmas Experiences right after Christmas Events, a copy of its item; short label and a copy in More for narrow widths
 { const xr = list.querySelector(":scope > .rtt-hn-xp-row > a");
   assert.equal(xr.getAttribute("href"), "/experiences");
   assert.ok(xr.querySelector(".rtt-hn-cx"), "'Christmas ' can drop at narrower widths");
+  assert.equal(xr.querySelector(".rtt-hn-cx").textContent, "Christmas\u00a0", "a space Squarespace's flex link cannot collapse (Dec 10 2026: it read ChristmasExperiences)");
   assert.match(HN_HTML, /@media \(min-width:800px\) and \(max-width:919px\)\{html\.rtt-hn #header \.rtt-hn-xp-row\{display:none!important\}/); }
 const afA = list.querySelector(":scope > .rtt-hn-af > a");
 assert.ok(afA && afA.getAttribute("href") === "/ad-free" && afA.getAttribute("data-google-vignette") === "false");
