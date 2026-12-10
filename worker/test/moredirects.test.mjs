@@ -16,7 +16,9 @@ for (const [t, g] of Object.entries(want)) {
   assert.ok(M.redirectLinks(`<a href="/christmas-events/${t}">x</a>`).includes(`href="${to}"`), t + " link");
 }
 // the old city pages are already gone (Kansas City, St. Louis, Springfield moved earlier) and other states' look-alikes stay
-for (const t of ["missouri-city-tx", "springfield-il", "columbia-sc", "independence-ky", "liberty-tx"]) assert.equal(M.RTT_GUARDED["/christmas-events/" + t], undefined, t);
+for (const t of ["missouri-city-tx", "springfield-il", "independence-ky", "liberty-tx"]) assert.equal(M.RTT_GUARDED["/christmas-events/" + t], undefined, t);
+// Dec 10 2026: Columbia, South Carolina now goes to its own guide (South Carolina autopilot); it must not go to Missouri
+assert.equal(M.RTT_GUARDED["/christmas-events/columbia-sc"], "/south-carolina-events/midlands/best-christmas-activities");
 // event pages whose slugs end like a town are not touched
 assert.ok(!M.redirectLinks(`<a href="/christmas-events/lane-of-lights-excelsior-springs-mo">x</a>`).includes("kansas-city-suburbs"), "event page link untouched");
 const page = (crumbs) => `<ol class="rvx-crumb">${crumbs.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join("")}</ol>`;
