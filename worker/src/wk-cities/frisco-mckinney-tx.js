@@ -34,7 +34,7 @@ export default {
   unit: "area",
   hub: "frisco-tx", lat: 33.17, lng: -96.7, r: 0.25, city: "Frisco, McKinney and Allen", metro: "dallas", state: "/christmas-events/texas",
   hood: (pc, area) => area,
-  intro: ["We're Matt and Kelsey Cecil, and this is our weekend list for Frisco, McKinney and Allen, from Frisco and Prosper to McKinney and Allen and up to Celina, Anna and Princeton. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.", "Saturday, December 12 is the busy day: the free North Pole in Allen in the morning, Christmas at Old Celina Park in the afternoon and the Farmersville parade at night. For two of you, an hour at Skate the Square in Frisco is the easy pick. With the kids we would end with the Heard Museum by night in McKinney."],
+  intro: ["Collin County's weekend runs from Frisco and Prosper through McKinney's historic square and Allen, then north to Celina, Anna and Princeton. We're Matt and Kelsey, picking what we would do with kids up here, sorted by town with hours, prices and the forecast.", "Saturday, December 12 is the busy day: the free North Pole in Allen in the morning, Christmas at Old Celina Park in the afternoon and the Farmersville parade at night. For two of you, an hour at Skate the Square in Frisco is the easy pick. With the kids we would end with the Heard Museum by night in McKinney."],
   stay: {"Frisco and Prosper": "Frisco, Texas", "McKinney and Allen": "Frisco, Texas", "Celina, Anna and Princeton": "Frisco, Texas"},
   stayCity: "Frisco, Texas",
   around: "Getting around: this is a driving area. The Dallas North Tollway and Preston Road run north through Frisco and Prosper, and Highway 75 links Allen and McKinney.",

@@ -55,7 +55,7 @@ export default {
   // r 0.6 reaches Stafford and Purcellville (about 45 miles from Fairfax); offers beyond that belong to other guides
   hub: "alexandria-va", lat: 38.8462, lng: -77.3064, r: 0.6, city: "Northern Virginia", metro: "washington-dc", state: "/christmas-events/virginia",
   hood: (pc, area) => area,
-  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for Northern Virginia, from Mount Vernon and Old Town Alexandria out to Loudoun, Manassas and Stafford. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.`,
+  intro: [`Northern Virginia's Christmas mixes history and suburbs, from Mount Vernon and Old Town Alexandria out to Loudoun, Manassas and Stafford. As parents picking for parents, Matt and Kelsey grouped this weekend by area so a family can skip the Beltway, with times, prices and the forecast.`,
     `Northern Virginia is big and the roads are slow in December, so we would keep each day to one part of it: Mount Vernon and Alexandria one day, Fairfax and the county parks the other. For two of you, an evening at Mount Vernon is the easy pick.`],
   stay: { "Alexandria and Mount Vernon": "Old Town Alexandria, Alexandria", "Arlington": "Arlington, Virginia", "Fairfax, Springfield and McLean": "Fairfax, Virginia", "Reston, Herndon and Centreville": "Reston, Virginia",
     "Loudoun": "Leesburg, Virginia", "Manassas and Bristow": "Manassas, Virginia", "Woodbridge, Dale City and Triangle": "Woodbridge, Virginia", "Stafford": "Stafford, Virginia", "Warrenton": "Warrenton, Virginia" },

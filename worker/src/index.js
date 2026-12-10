@@ -4444,8 +4444,8 @@ if(t.hasAttribute('data-wk-share-native')){navigator.share({title:box.getAttribu
 var u=t.getAttribute('data-copy');function done(){if(st){st.textContent='Link copied. Paste it anywhere.';setTimeout(function(){st.textContent=''},4000)}ga('copy')}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)})}else{prompt('Copy this link',u)}});
 })(document,window);</script>`;
-function mdWeekendPage(html, base, sv, wx, xd) { return mdWithLang(mdLangOf(html, base), () => mdWeekendPage0(html, base, sv, wx, xd)); }
-function mdWeekendPage0(html, base, sv, wx, xd) {
+function mdWeekendPage(html, base, sv, wx, xd, pa) { return mdWithLang(mdLangOf(html, base), () => mdWeekendPage0(html, base, sv, wx, xd, pa)); }
+function mdWeekendPage0(html, base, sv, wx, xd, pa) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   // Dec 9 2026 (Matt, Search Console): a state weekend page leaves a strong city's events to that city's own weekend
   // page (wk-cities wkLeave: Richmond's, on the Virginia page), so the two pages don't compete for the same events
@@ -4486,11 +4486,23 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     body = body.replace(/<ul class="rtt-ag__list rtt-wk__list" role="list">([\s\S]*?)<\/ul>/g, (m, inner) => { const k = (inner.match(/<li /g) || []).length; return k > 8 ? `<ul class="rtt-ag__list rtt-wk__list" role="list" data-wk-cap>${inner}</ul><button type="button" class="rtt-wk__all" data-wk-all aria-expanded="false" data-n="${k}">Show all ${k}</button>` : m; });
     body = WP.before + WP.top + body + WP.after;
   }
+  /* Dec 10 2026 (Matt: "state this weekend pages need to have the full count for the state in h1 and seo titles and
+     description but just not list all on the page because our region links on page link to them"): a capped state
+     weekend page (wk-cities poolTop) lists its 50 biggest events, but its title, main heading, description, summary and
+     share text count every event in the state this weekend: `pa` is the guide with every pool guide's cards merged in,
+     uncapped and with nothing left to another page (serveWeekend). PN is null on every other page. */
+  const PN = WP && pa ? wkPoolWeekendN(pa, day, nm, WP.wkDays) : null;
   // Dec 7 2026 (uniqueness): a moved page's summary is its own sentence about the weekend, not the city guide's agenda
   // line, and its rows drop the event descriptions the guide already shows
-  const GL = WP ? (() => { const k = (WP.slugs || []).length, nW = new Set([...A.wAll.keys(), ...(WP.wkDays[0] === day ? [...A.ids0] : [])]).size;
+  const GL = WP ? (() => { const k = (WP.slugs || []).length, nW0 = new Set([...A.wAll.keys(), ...(WP.wkDays[0] === day ? [...A.ids0] : [])]).size, nW = PN && PN.n > nW0 ? PN.n : nW0, wFr = PN && PN.n > nW0 ? PN.fr : A.wFree;
     const wdd = WP.wkDays.map((d) => mdLongNoYear(d)).join(" and ");
-    return `The weekend at a glance: ${wdd} ${WP.wkDays.length > 1 ? "have" : "has"} ${nW} Christmas event${nW === 1 ? "" : "s"}${A.wFree ? `, ${A.wFree} free` : ""}${k > 1 ? `, spread across ${k} parts of the ${(WK_CITY[base] || {}).placeWord || "city"}` : ""}.${WP.wkDays[0] !== day && A.ids0.size ? ` ${P.tomorrow ? "Tomorrow" : "Today"}, ${mdLongNoYear(P.d0)}, has ${A.ids0.size}${A.free0 ? `, ${A.free0} free` : ""}.` : ""}`; })() : "";
+    // Dec 10 2026 (uniqueness): three wordings of the same line, picked per page like the sources line
+    const ev = `${nW} Christmas event${nW === 1 ? "" : "s"}`, pw = (WK_CITY[base] || {}).placeWord || "city";
+    const gl = WV("gl", [`The weekend at a glance: ${wdd} ${WP.wkDays.length > 1 ? "have" : "has"} ${ev}${wFr ? `, ${wFr} free` : ""}${k > 1 ? `, spread across ${k} parts of the ${pw}` : ""}.`,
+      `${wdd}: ${ev}${wFr ? `, ${wFr} of them free` : ""}${k > 1 ? `, in ${k} parts of the ${pw}` : ""}.`,
+      `This weekend in numbers: ${ev} on ${wdd}${wFr ? `, ${wFr} free` : ""}${k > 1 ? `, across ${k} parts of the ${pw}` : ""}.`]);
+    const n0 = PN && PN.n > nW0 ? PN.n0 : A.ids0.size, f0 = PN && PN.n > nW0 ? PN.f0 : A.free0;
+    return `${gl}${WP.wkDays[0] !== day && n0 ? ` ${P.tomorrow ? "Tomorrow" : "Today"}, ${mdLongNoYear(P.d0)}, has ${n0}${f0 ? `, ${f0} free` : ""}.` : ""}${PN && PN.n > nW0 ? ` The ${nW0} biggest are below; every region's own weekend page, linked at the bottom, has the rest.` : ""}`; })() : "";
   if (WP) body = body.replace(/<span class="rtt-wk__ds">[^<]*<\/span>/g, "");
   // quick answers, written from the same lists
   const names = (xs, k) => [...new Map(xs.map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, k);
@@ -4528,12 +4540,12 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     [`Y a-t-il des sorties de Noël gratuites ${aC} ${wkFr} ?`, freeW.length ? `Oui : ${A.wFree > freeW.length ? freeW.join(", ") + ` et ${A.wFree - freeW.length} autre${A.wFree - freeW.length > 1 ? "s" : ""}` : join(freeW)}. Appuyez sur « Gratuit uniquement » plus haut pour ne voir qu’elles.` : "Rien de gratuit sur notre liste pour le week-end pour l’instant."]
   ].map((q) => q.map(frTypo)) : [
     [`What Christmas events are on in ${cityT} ${fl}?`, mdText(A.sum).split(/\s+(?=Planning ahead\?)/)[0]],
-    [`What is on in ${cityT} ${P.label === "Next weekend" ? "next weekend" : "this weekend"}?`, A.wAll.size ? `${N(A.wAll.size, "")}on ${P.days.map(mdLongNoYear).join(" and ")}${A.wFree ? `, ${A.wFree} of them free` : ""}, including ${join(names([...W.flatMap((w) => w.timed), ...A.both], 4))}.` : "Nothing on our list yet."],
+    [`What is on in ${cityT} ${P.label === "Next weekend" ? "next weekend" : "this weekend"}?`, A.wAll.size ? `${N(PN && PN.w > A.wAll.size ? PN.w : A.wAll.size, "")}on ${P.days.map(mdLongNoYear).join(" and ")}${(PN && PN.w > A.wAll.size ? PN.fr : A.wFree) ? `, ${PN && PN.w > A.wAll.size ? PN.fr : A.wFree} of them free` : ""}, including ${join(names([...W.flatMap((w) => w.timed), ...A.both], 4))}.` : "Nothing on our list yet."],
     [`Are there free Christmas events in ${cityT} this weekend?`, freeW.length ? `Yes: ${join(freeW)}${A.wFree > freeW.length ? ` and ${A.wFree - freeW.length} more` : ""}. Tap Free only above to see just those.` : "Nothing free on our list for the weekend yet."]
   ];
   // what a shared link says, in Matt and Kelsey's plain voice
   const SHT = WP ? `Christmas in ${mdText(A.city)} this weekend` : "", SHI = WP ? ((mdWkImg(base) || {}).social || {}).url || "" : "";
-  const WSH = WP ? `What's on for Christmas in ${mdText(A.city)} this weekend: ${A.wAll.size} events${A.wFree ? `, ${A.wFree} of them free` : ""}, with times, prices and the weather.` : "";
+  const WSH = WP ? `What's on for Christmas in ${mdText(A.city)} this weekend: ${PN && PN.w > A.wAll.size ? PN.w : A.wAll.size} events${(PN && PN.w > A.wAll.size ? PN.fr : A.wFree) ? `, ${PN && PN.w > A.wAll.size ? PN.fr : A.wFree} of them free` : ""}, with times, prices and the weather.` : "";
   if (WP && GL && qa[0]) qa[0] = [qa[0][0], GL];
   if (WP) qa.push(...WP.qa);
   if (WP) body += `<section class="rtt-wk__end" id="share" aria-labelledby="wk-share"><h2 class="rtt-wk__h2" id="wk-share">Going to Christmas in ${mdEsc(A.city)} with family or friends?</h2><p class="rtt-wk__p">${WV("share", [`Send them this weekend's ${mdEsc(A.city)} list, so everyone picks from the same page.`, `Share the ${mdEsc(A.city)} list and let the grandparents vote.`, `One link and the whole group sees the same ${mdEsc(A.city)} plan.`, `Text the ${mdEsc(A.city)} list to whoever is coming, so nobody plans twice.`])} It stays current all weekend.</p>${wkShareHtml({ url, title: SHT, text: WSH, img: SHI })}</section>`;
@@ -4551,7 +4563,10 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     + `<nav class="rtt-wk__bc" aria-label="${F("Breadcrumb", "Fil d’Ariane", "Brotkrumen-Navigation", "Kruimelpad", "Percorso", "Ruta de navegación", "Navegação estrutural")}">${MD_ES ? `<a href="/christmas-events/navidad-con-ninos-espana">Navidad en España</a>` : MD_PT ? `<a href="/christmas-events/natal-com-criancas-portugal">Natal em Portugal</a>` : MD_IT ? `<a href="/christmas-events/natale-con-i-bambini-italia">Natale in Italia</a>` : MD_NL ? `<a href="${NL_HUB[nlCountry(base)][0]}">${NL_HUB[nlCountry(base)][1]}</a>` : MD_DE ? `<a href="${DE_HUB[deCountry(base)][0]}">${DE_HUB[deCountry(base)][1]}</a>` : MD_FR ? `<a href="${frC().hub}">${frC().name}</a>` : `<a href="/christmas-events-for-kids">Christmas events</a>`}<span aria-hidden="true">/</span><a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.cityFull || A.city}</a><span aria-hidden="true">/</span><span>${F("Today and this weekend", "Aujourd’hui et ce week-end", "Heute und am Wochenende", "Vandaag en dit weekend", "Oggi e questo weekend", "Hoy y este fin de semana", "Hoje e este fim de semana")}</span></nav>`
     + `<h1 class="rtt-wk__h1">${h1}</h1>`
     + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${F(`Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.`, `Mis à jour le ${mdLongNoYear(day)} à ${mdClock(nm)} (heure ${frC().tz}).`, `Aktualisiert am ${mdLongNoYear(day)} um ${mdClock(nm)} (Ortszeit).`, `Bijgewerkt op ${mdLongNoYear(day)} om ${mdClock(nm)} (lokale tijd).`, `Aggiornato ${mdLongNoYear(day)} alle ${mdClock(nm)} (ora italiana).`, `Actualizado el ${mdLongNoYear(day)} a las ${mdClock(nm)} (hora local).`, `Atualizado ${mdLongNoYear(day).replace(/^(\S+)/, (w) => (/^(?:sábado|domingo)/.test(w) ? "no " : "na ") + w)} às ${mdClock(nm)} (hora local).`)}</time> ${GL ? mdEsc(GL) : A.sum}</p>`
-    + (WP ? `<p class="rtt-wk__src">${WV("src", [`How we keep this current: every ${mdEsc(A.city)} event comes from the organizer's own page, where we check the dates, times and prices, and this page rebuilds through the day, so anything that has finished drops off.`, `Where this comes from: each ${mdEsc(A.city)} listing is checked against the organizer's own page for dates, times and prices, and the page rebuilds through the day, so finished events drop off.`, `How this list stays right: we read every ${mdEsc(A.city)} organizer's own page for dates, times and prices, and the list refreshes through the day, dropping anything that has ended.`, `Our sources: the ${mdEsc(A.city)} organizers' own pages, checked for dates, times and prices; the page rebuilds through the day and drops whatever has finished.`])}</p>` : "")
+    + (WP ? `<p class="rtt-wk__src">${WV("src", [`How we keep this current: every ${mdEsc(A.city)} event comes from the organizer's own page, where we check the dates, times and prices, and this page rebuilds through the day, so anything that has finished drops off.`, `Where this comes from: each ${mdEsc(A.city)} listing is checked against the organizer's own page for dates, times and prices, and the page rebuilds through the day, so finished events drop off.`, `How this list stays right: we read every ${mdEsc(A.city)} organizer's own page for dates, times and prices, and the list refreshes through the day, dropping anything that has ended.`, `Our sources: the ${mdEsc(A.city)} organizers' own pages, checked for dates, times and prices; the page rebuilds through the day and drops whatever has finished.`,
+      `Before an event goes on this list we read its ${mdEsc(A.city)} host's own page for the date, the hours and the price. The list redraws itself as the day goes on, so a finished event falls off without us touching it.`,
+      `Nothing here is copied from another calendar. Each ${mdEsc(A.city)} event was matched to the page its organizer runs, for when it starts and what it costs, and an event leaves this list once it is over.`,
+      `A note on accuracy: we take every ${mdEsc(A.city)} date, time and price from the host's own website, and the page updates itself through the day so you only see what is still ahead.`])}</p>` : "")
     + (WP && WP.intro ? `<div class="rtt-wk__intro">${WP.intro.map((p) => `<p>${mdEsc(p)}</p>`).join("")}<p class="rtt-wk__by">Matt and Kelsey Cecil, the husband and wife behind Rally Takes the Train</p></div>` : "")
     + (WP ? wkShareHtml({ url, title: SHT, text: WSH, img: SHI, compact: true, label: WV("label", ["Planning with someone? Send them this weekend's list", "Planning together? Share this weekend's list", "Going as a group? Send everyone the list", "Deciding with someone? Share the list"]) }) : "")
     + wxHtml + mdLiveCta()
@@ -4639,7 +4654,7 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     // Dec 7 2026: lead with the weekend phrase people search ("christmas events nyc this weekend"), its dates and count
     const sd = (d) => { const x = mdDate(d); return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][x.getUTCMonth()] + " " + x.getUTCDate(); };
     const wd = WP.wkDays, dd = wd.length > 1 ? (wd[0].slice(5, 7) === wd[1].slice(5, 7) ? `${sd(wd[0])} and ${+wd[1].slice(8)}` : `${sd(wd[0])} and ${sd(wd[1])}`) : sd(wd[0]);
-    const nW = new Set([...A.wAll.keys(), ...(wd[0] === day ? [...A.ids0] : [])]).size, nF = [...new Set([...A.wAll.keys(), ...(wd[0] === day ? [...A.ids0] : [])])].length && A.wFree;
+    const nW0 = new Set([...A.wAll.keys(), ...(wd[0] === day ? [...A.ids0] : [])]).size, nW = PN && PN.n > nW0 ? PN.n : nW0, nF = nW && (PN && PN.n > nW0 ? PN.fr : A.wFree);   // Dec 10 2026: the whole state on a capped state page (PN)
     const nxt = P.label === "Next weekend" ? "Next Weekend" : "This Weekend";
     /* Dec 7 2026 (Search Console): the city as people search it ("christmas events los angeles" 173 impressions against
        "la christmas events" 8; "christmas activities salt lake city" 81 against "salt lake christmas events" 6). A long
@@ -4651,7 +4666,8 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
        about 6% with three times the searches): before the weekend starts, the title says "Today & This Weekend". The
        dates stay when they fit, then the count; on the weekend itself the title is the plain weekend one below. */
     const tdy = !wd.includes(day), tw = `Today & ${nxt}`;
-    const tt0 = tdy ? [`${nW} ${SN} Christmas Events ${tw} (${dd2})`, `${SN} Christmas Events ${tw} (${dd2})`, `${nW} Christmas Events in ${SI} ${tw}`, `${nW} ${SN} Christmas Events ${tw}`, `Christmas Events in ${SI} ${tw}`, `${SN} Christmas Events ${tw}`].find((x) => (nW || !/^\d/.test(x)) && !/^0 /.test(x) && x.length <= 60) : "";
+    // Dec 10 2026 (Matt): a state page (PN) keeps its whole-state count in the title before the dates
+    const tt0 = tdy ? [`${nW} ${SN} Christmas Events ${tw} (${dd2})`, ...(PN ? [] : [`${SN} Christmas Events ${tw} (${dd2})`]), `${nW} Christmas Events in ${SI} ${tw}`, `${nW} ${SN} Christmas Events ${tw}`, `Christmas Events in ${SI} ${tw}`, `${SN} Christmas Events ${tw}`].find((x) => (nW || !/^\d/.test(x)) && !/^0 /.test(x) && x.length <= 60) : "";
     const tt = tt0 || [`${nW} Christmas Events in ${SI} ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd})`, `${nW} ${SN} Christmas Events ${nxt} (${dd2})`, `Christmas Events in ${SI} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || [`Christmas Events in ${SI} ${nxt} (${dd})`, `${SN} Christmas Events ${nxt} (${dd2})`].find((x) => x.length <= 60) || `${SN} Christmas Events ${nxt}`;
     // Dec 7 2026 (San Antonio): a long city name keeps its count by putting the city first ("32 San Antonio Christmas Events This Weekend (Dec 12 and 13)")
     title = tt;
@@ -5036,28 +5052,43 @@ async function wkPoolHtml(html, pool, request, ctx, env, top) {
   return wkPoolMerge(html, others, top);
 }
 // the links under a capped state weekend page: every guide of the state, to its own weekend page
-function wkPoolLinks(C) {
+/* Dec 10 2026 (Matt): the whole state's weekend numbers for a capped state weekend page (mdWeekendPage `pa`): events on
+   the weekend days (and today when the weekend starts today), the free ones, and today's, counted the way the page counts
+   its own list */
+function wkPoolWeekendN(pa, day, nm, wkDays) {
+  try { const F0 = mdAgendaData(pa, day, nm); if (!F0) return null;
+    const n = new Set([...F0.wAll.keys(), ...((wkDays || [])[0] === day ? [...F0.ids0] : [])]).size;
+    return n ? { n, fr: F0.wFree || 0, w: F0.wAll.size, n0: F0.ids0.size, f0: F0.free0 || 0 } : null; } catch (e) { console.log("pool weekend n", e && e.message); return null; }
+}
+__name(wkPoolWeekendN, "wkPoolWeekendN");
+function wkPoolLinks(C, nAll) {
   const items = (C.pool || []).map((b) => { const g = MOVES.to.get(b) || (WK_CITY[b] || {}).guide || ""; const n = VA_GUIDE_NAMES[g] || (WK_CITY[b] || {}).inName || ""; return g && n ? [g + "/this-weekend", n] : null; }).filter(Boolean);
   if (!items.length) return "";
-  return `<section class="rtt-pl" aria-labelledby="rtt-pl-h"><h2 id="rtt-pl-h">Every Christmas event this weekend, region by region</h2><p>This page has the ${C.poolTop} biggest Christmas events in ${C.inName} on today and this weekend. Each region and city guide below has every event there, with times, prices and the forecast.</p><ul>${items.map(([h, n]) => `<li><a href="${h}">This weekend in ${n}</a></li>`).join("")}</ul></section><style>.rtt-pl{margin:28px 0;padding:20px;border:1px solid rgba(43,38,34,.12);border-radius:18px;background:#fff}.rtt-pl h2{margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-size:1.3em}.rtt-pl p{margin:0 0 12px;line-height:1.5}.rtt-pl ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}@media(min-width:700px){.rtt-pl ul{grid-template-columns:1fr 1fr}}.rtt-pl a{display:block;padding:10px 12px;border-radius:12px;background:#fbf8f2;color:#2b2622;font-weight:700;text-decoration:none}</style>`;
+  return `<section class="rtt-pl" aria-labelledby="rtt-pl-h"><h2 id="rtt-pl-h">Every Christmas event this weekend, region by region</h2><p>This page has the ${C.poolTop} biggest${nAll > C.poolTop ? ` of the ${nAll}` : ""} Christmas events in ${C.inName} on today and this weekend. Each region and city guide below has every event there, with times, prices and the forecast.</p><ul>${items.map(([h, n]) => `<li><a href="${h}">This weekend in ${n}</a></li>`).join("")}</ul></section><style>.rtt-pl{margin:28px 0;padding:20px;border:1px solid rgba(43,38,34,.12);border-radius:18px;background:#fff}.rtt-pl h2{margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-size:1.3em}.rtt-pl p{margin:0 0 12px;line-height:1.5}.rtt-pl ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}@media(min-width:700px){.rtt-pl ul{grid-template-columns:1fr 1fr}}.rtt-pl a{display:block;padding:10px 12px;border-radius:12px;background:#fbf8f2;color:#2b2622;font-weight:700;text-decoration:none}</style>`;
 }
 __name(wkPoolLinks, "wkPoolLinks");
 async function serveWeekend(base, path, request, ctx, env) {
   const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
   let h = await mdCityHtml(base, request, ctx, env);
-  { const PC = WK_CITY[base]; if (h && PC && PC.pool) { try { const lv = (PC.wkLeave && PC.wkLeave.bases) || []; h = { ...h, html: await wkPoolHtml(h.html, PC.pool.filter((b) => !lv.includes(b)), request, ctx, env, PC.poolTop) }; } catch (e) { console.log("weekend pool", e && e.message); } } }
+  // Dec 10 2026 (Matt): a capped state page also keeps the uncapped merge of every pool guide (wkLeave ones too), for the
+  // whole-state counts in its title, heading and description (poolAll; the list itself stays capped)
+  let poolAll = null;
+  { const PC = WK_CITY[base]; if (h && PC && PC.pool) { try { const lv = (PC.wkLeave && PC.wkLeave.bases) || [];
+    const others = await Promise.all(PC.pool.map((b) => mdCityHtml(b, request, ctx, env).then((x) => (x && x.html) || "").catch(() => "")));
+    if (PC.poolTop) poolAll = wkPoolMerge(h.html, others);
+    h = { ...h, html: wkPoolMerge(h.html, others.filter((x, i) => !lv.includes(PC.pool[i])), PC.poolTop) }; } catch (e) { console.log("weekend pool", e && e.message); } } }
   let sv = null; try { sv = await getServices(ctx); } catch (e) { sv = null; }
   let wx = null; if (h) { try { const ll = await mdGeo(h.html, base, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; } }
   // Dec 4 2026: no city page to build from (Squarespace refusing the Worker and no saved copy yet): send the visitor to
   // the city page for now, not a 404; that visit saves the copy (healed) and the next request here is built from it
   if (!h) return new Response(null, { status: 302, headers: { location: SITE_ORIGIN + base, "cache-control": "no-store", "x-rtt-wk": "to-city" } });
   let xd = null; if (wkNewBase(base)) { try { const L = mdLocalNow(h.html); xd = await wkData(base, env, L ? L.day : refToday(), ctx); } catch (e) { console.log("weekend data", e && e.message); } }
-  let page = null; try { page = mdWeekendPage(h.html, base, sv, wx, xd); } catch (e) { console.log("weekend page", e && e.message); }
+  let page = null; try { page = mdWeekendPage(h.html, base, sv, wx, xd, poolAll); } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { page = crumbTidy(redirectLinks(page)); } catch (e) { }   // Dec 9 2026: the old state and town links point at the Virginia guides
   // Dec 9 2026 (Matt): a capped state weekend page links every guide's own weekend page, after its list
-  try { const PC = WK_CITY[base]; if (PC && PC.poolTop && !page.includes('class="rtt-pl"')) { const blk = wkPoolLinks(PC), at = page.indexOf('class="rtt-wk__mo'); if (blk) { const i = at > 0 ? page.lastIndexOf("<", at) : page.lastIndexOf("</article>"); page = i > 0 ? page.slice(0, i) + blk + page.slice(i) : page; } } } catch (e) { console.log("pool links", e && e.message); }
+  try { const PC = WK_CITY[base]; if (PC && PC.poolTop && !page.includes('class="rtt-pl"')) { const blk = wkPoolLinks(PC, +((page.match(/<h1 class="rtt-wk__h1">(\d+) /) || [])[1] || 0)), at = page.indexOf('class="rtt-wk__mo'); if (blk) { const i = at > 0 ? page.lastIndexOf("<", at) : page.lastIndexOf("</article>"); page = i > 0 ? page.slice(0, i) + blk + page.slice(i) : page; } } } catch (e) { console.log("pool links", e && e.message); }
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
   // Dec 4 2026: every Christmas Live link opens on the city, or on each event's own town (livelink.js)
   try { const ob = MOVES.from.get(base) || base; page = livePage(page, ob + "/this-weekend", await getGlobe(ctx), null); } catch (e) { console.log("weekend live", e && e.message); }
@@ -12683,5 +12714,5 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, RTT_GUARD_FALLBACK, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy, WK_POOL_N };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, wkPoolWeekendN, wkPoolLinks, crumbTidy, WK_POOL_N };
 export { siteDietOnly };
