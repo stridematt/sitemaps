@@ -5,7 +5,7 @@ export default {
   base: "/christmas-events/madison-wi",
   guide: "/wisconsin-events/madison/best-christmas-activities",
   stay22: { lat: "43.0747", lng: "-89.3841", v: "Capitol Square, Madison", c: "madison-wi-this-weekend-map" },
-  short: "Madison",
+  short: "Madison area",
   seo: "Madison",
   inName: "Madison and Dane County",
   say: "Madison and Dane County", placeWord: "region",

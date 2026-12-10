@@ -12,7 +12,7 @@ CHK = " We checked every event on its host's own page, and Saturday and Sunday a
 # events that are over (parades, tree lightings, markets already held) or are train rides (those have their own ride pages).
 
 C = {
- 'madison': dict(seo='Madison', short='Madison', inName='Madison and Dane County', lat=43.07, lng=-89.40, r=0.35, hub='madison-wi', metro='milwaukee', near=['milwaukee'],
+ 'madison': dict(seo='Madison', short='Madison area', inName='Madison and Dane County', lat=43.07, lng=-89.40, r=0.35, hub='madison-wi', metro='milwaukee', near=['milwaukee'],
    stay22=('43.0747', '-89.3841', 'Capitol Square, Madison'), stayCity='Madison, Wisconsin', todoTerm='Madison, Wisconsin', place='region',
    areas=[('Madison and Monona', 'madison, monona, mcfarland'),
           ('Middleton, Waunakee and Sun Prairie', 'middleton, cross plains, waunakee, deforest, sun prairie, cottage grove, windsor'),
