@@ -96,3 +96,29 @@ Since the first review, bab95f6 (Near you shows 12, then "See all N near you"), 
 - **The train band is still 1,038px**, above every experience. Matt's decision.
 - **Text under 12px:** `.rx-k` 11.5px (48), `dl.rx-why dt` 11.5px (24), filter labels `#rx-fl-w`/`#rx-fl-a` 11.5px, and `li > small` 11.2px (the "Campo · about 40 miles away" lines and the directory counts, 154).
 - **Small taps:** `a.rx-city` 16px (29), `ul.rx-tlist a` 22px (5), breadcrumb 18px. The directory links are 19px (152), but only once the fold is opened.
+
+## Fourth check: Dec 10 2026, 3:25 pm Pacific (after 1ed092c)
+
+**Still good:** no text under 12px, no tap target under 24px, no overflow, valid schema, 60 images (57 lazy) all loaded with alt text, copy rules. Cached visits score CLS 0.010. The page is 17,041px. The HTML is 923KB (up from 857KB).
+
+**First visit got worse: CLS 0.216 (was 0.104).** The hero's Show experiences near me box (`div.rx-find`) moves down 34px, up 33 and down 33 as fonts arrive. The cause is the new fallback face:
+
+```css
+@font-face{font-family:"Fraunces RX";src:local("Georgia");size-adjust:97%;...}
+```
+
+`local("Georgia")` is Georgia **regular**, which is 0.931x as wide as Fraunces 600. At 97% it renders at 0.904x, so the H1 fits on 2 lines in the fallback and 3 in Fraunces. (The review's earlier suggestion had the same mistake: it was measured against Georgia Bold but declared regular Georgia. Sorry.) Measured in Chrome on the H1 and 50 state headlines at 3 widths:
+
+| Fallback for Fraunces 600 | Width vs Fraunces | Line-count mismatches (of 153) |
+|---|---|---|
+| `local("Georgia")` 97% ("Fraunces RX" now) | 0.904 | 61 |
+| `local("Georgia")` 92.6% (weekend pages until this PR) | 0.862 | 88 |
+| **`local("Georgia Bold"),local("Georgia-Bold")` 92.3%, weight 600 900** | 1.000 | **1** |
+
+**Fix:**
+
+```css
+@font-face{font-family:"Fraunces RX";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:600 900;size-adjust:92.3%;ascent-override:96%;descent-override:25%;line-gap-override:0%}
+```
+
+Keep a separate regular-weight face if any Fraunces text on the page is under 600. "Nunito RX" (Arial at 101.8%) is within 1.5% of Nunito 400, and the 800 labels match. It's fine.

@@ -4743,7 +4743,10 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-wk{max-width:780px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 28px) 18px 64px!important;border:0!important;box-shadow:none!important;background:none!important}
 .rtt-wk__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:#6b625b}
 .rtt-post .rtt-wk__bc a{color:#b8443a!important;text-decoration:none!important}
-@font-face{font-family:"Fraunces Fallback";src:local("Georgia");font-weight:100 900;size-adjust:92.6%}
+/* Dec 10 2026: the H1 is Fraunces 600, so the fallback is Georgia Bold (1.083x as wide as Fraunces 600, measured on the 50
+   state titles and the experiences H1) at 1/1.083. local("Georgia") alone is the regular face (0.931x): at 92.6% it was
+   14% too narrow and rewrapped 88 of 153 test headlines; this one rewraps 1. */
+@font-face{font-family:"Fraunces Fallback";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:600 900;size-adjust:92.3%}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__h1{margin:0 0 12px!important;font:600 clamp(30px,5.4vw,46px)/1.1 "Fraunces","Fraunces Fallback",Georgia,serif!important;letter-spacing:-.01em;color:#2b2622}
 .rtt-wk__nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .rtt-post.rtt-post .rtt-wk__nav a,.rtt-wk__free{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(43,38,34,.14);color:#2b2622!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;cursor:pointer}
