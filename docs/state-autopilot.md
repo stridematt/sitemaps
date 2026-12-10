@@ -411,7 +411,45 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A reused lead event's page carried only its first date (WinterFest at Kings Island), so the importer called it over. | Leave such a page off the state guide rather than guess its dates; fix the event page in its own pass. |
 | City guides filed every new suburb card under "Beyond Cleveland" on the weekend page. | Add areas for the suburbs to the city's `wk-cities` file (before the fallback, appended to `order`) and rerun its test. |
 | Pass 2 moved towns from the live state guide to two new region guides; with plain `guardMerge` their town pages would have answered 410 between the deploy and the publish. | `RTT_GUARD_FALLBACK[newGuide] = oldGuide` in `worker/src/index.js`: a guarded town goes to the old guide until the new one answers 200 (`ohredirects.test.mjs`). |
-## 19. Learnings (Pennsylvania pass 2, Dec 10 2026)
+
+## 19. Learnings (Minnesota, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Four live event pages, Bentleyville among them (2,331 impressions, the state's most searched event page), had `city_path` NULL, so the town-page query missed them. | Also list live, not-ended event pages by slug suffix (`%-<st>`) with `city_path` NULL or outside the state; add them to `rows.json` under the town they belong to, and point them at their guide in the SQL. |
+| The Saint Paul weekend test requires the fallback area ("Beyond Saint Paul") to stay last. | New suburb areas go into `order` before the fallback, not after it. |
+| The importer renamed "Magic of Lights" to "Wonder of Lights". | Restore the proper name in `ev_<st>_all.py` and add it to `allow_magic`. |
+
+## 20. Learnings (Indiana, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| "-in" is also India (`mumbai-in`, `new-delhi-in`, place `IN/...`). | List towns by `place_id LIKE 'US-IN/%'`; `rfLiveCities` leaves Indian cities out of "-in" (`IN_IND`); `inredirects.test.mjs` checks Indian pages stay put. |
+| A region name of 44 characters ("Clarksville, New Albany and Southern Indiana") made the guide heading fall back to the old form (`mdCity` reads at most about 40). | Keep a region's `name`/`inName` to 40 characters or fewer ("Clarksville and Southern Indiana"). |
+| Two landmarks never reached the description: "Wild Lights at the Fort Wayne Zoo" did not fit beside the long "in and near" lead, and "Carmel Christkindlmarkt" is on the Indianapolis weekend FAQ (leak check). | Check the description with the `guideSeo` harness; use a short searched form ("Fort Wayne Zoo Wild Lights", "Carmel’s Christkindlmarkt"). |
+| `build_region.py ... | head -1` killed the build by SIGPIPE before it wrote the page; the gate then judged stale pages. | Never pipe the build into `head`; log to a file and read it. |
+| A state with two time zones (Northwest Indiana and Evansville on Central). | A card can carry its own `tz` and `off` (`build_region.py`); other states build byte-identical. |
+| Derby Dinner Playhouse shows were on the Louisville guide and on event pages, all sold out. | Read the recheck's "sold out" context for every reused card too, not only the imported ones. |
+
+## 21. Learnings (Wisconsin pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Five pass 1 town pages were marked live again in D1 hours after the merge SQL ran (no events on them). | Before a later pass, list the state's live town pages again and set any that came back to gone in that pass's SQL. |
+| `gate.py` compared a later pass's guide with itself when its folder was in `compare_dirs`. | `gate.py` skips the pages it is gating when it walks `compare_dirs`, so a pass can compare with the state's earlier guides in the same folder. |
+| A state guide's reused region cards had been carried (not read) in pass 1, so they failed the 7-day check a day later. | Recheck the reused cards' hosts in the state pass too and date only those. |
+
+## 22. Learnings (Texas finish, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| A guide named "New Braunfels, San Marcos and the Hill Country" (46 characters) lost its H1 and title pattern: `mdCity` reads the place from "Christmas Events in <place> ..." up to 40 characters. | Keep a guide's name at 40 characters or fewer; the `wk-city` test's "guide heading" check catches it. |
+| A Santa event as `landmark` never led the description: `mdTopPicks` keeps one event per kind (one Santa, one parade, one Nutcracker), and a higher-scoring Santa card took the slot. | Pick a landmark that is the only one of its kind on the guide, or accept the description's lead (check with the gate's `guideSeo` harness). |
+| A weekend lead whose card name has "&" ("Sights &amp; Sounds") was cut at the ampersand ("not Sounds"), like the " and " rule in section 4. | Pick a `wkLandmark` whose card name has no "&" and no " and ". |
+| Range-only event pages (no date list) whose Event data carried only the first days were read as over (Concho Christmas Celebration, Christmas Around the World). | Read `events_left.json` "over" rows against D1 `page_detail.end_date`; restore them from the facts line (`tx/fin/ev_extra.py`). |
+| Pass 1's SQL left three town pages live in D1 (Ennis, Sachse, University Park) though the Worker already redirected them. | Before a state's last pass, list live town pages by path and close any stragglers in its merge SQL. |
+
+## 23. Learnings (Pennsylvania pass 2, Dec 10 2026)
 
 | What happened | Rule now |
 |---|---|
