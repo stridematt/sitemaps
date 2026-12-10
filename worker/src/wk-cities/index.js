@@ -205,11 +205,21 @@ import northMetroGa from "./north-metro-ga.js";
 import northwestMetroGa from "./northwest-metro-ga.js";
 import middleGeorgiaGa from "./middle-georgia-ga.js";
 import georgiaGa from "./georgia-ga.js";
+import johnsonCountyKs from "./johnson-county-ks.js";
+import kansasKs from "./kansas-ks.js";
+import northshoreLa from "./northshore-la.js";
+import acadianaLa from "./acadiana-la.js";
+import louisianaLa from "./louisiana-la.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
 import southernIndianaIn from "./southern-indiana-in.js";
 import indianaIn from "./indiana-in.js";
+
+import lexingtonAreaKy from "./lexington-area-ky.js";
+import kentuckyKy from "./kentucky-ky.js";
+import tulsaOk from "./tulsa-ok.js";
+import oklahomaOk from "./oklahoma-ok.js";
 import hawaiiHi from "./hawaii-hi.js";
 
 export const WK_CITIES = [
@@ -394,5 +404,13 @@ WK_CITIES.push(michiganMi);
 WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);
 // Dec 10 2026: the Illinois state guide (Illinois pass 2, docs/illinois-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(illinoisIl);
+// Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
+// Dec 10 2026: Oklahoma, the Tulsa region guide and the state guide (docs/oklahoma-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(tulsaOk, oklahomaOk);
+// Dec 10 2026: Kansas (state autopilot): the Overland Park and Johnson County guide and the state guide (docs/kansas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(johnsonCountyKs, kansasKs);
+// Dec 10 2026: Louisiana (state autopilot): two region guides and the state guide (docs/louisiana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northshoreLa, acadianaLa, louisianaLa);
 // Dec 10 2026: the Hawaii state guide (docs/hawaii-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(hawaiiHi);

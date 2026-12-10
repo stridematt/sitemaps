@@ -124,17 +124,29 @@ export const FLAGSHIP_PAGES = [
   "/south-carolina-events/grand-strand/best-christmas-activities",
   "/south-carolina-events/midlands/best-christmas-activities",
   "/south-carolina-events/best-christmas-activities",
+  // Dec 10 2026: Oklahoma (state autopilot): the Tulsa region guide and the state guide (docs/oklahoma-regions.md)
+  "/oklahoma-events/tulsa/best-christmas-activities",
+  "/oklahoma-events/best-christmas-activities",
   // Dec 10 2026: Georgia (state autopilot): three region guides and the state guide (docs/georgia-regions.md)
   "/georgia-events/north-metro/best-christmas-activities",
   "/georgia-events/northwest-metro/best-christmas-activities",
   "/georgia-events/middle-georgia/best-christmas-activities",
   "/georgia-events/best-christmas-activities",
+  "/kansas-events/johnson-county/best-christmas-activities",
+  "/kansas-events/best-christmas-activities",
+  // Dec 10 2026: Louisiana (state autopilot): two region guides and the state guide (docs/louisiana-regions.md)
+  "/louisiana-events/northshore/best-christmas-activities",
+  "/louisiana-events/acadiana/best-christmas-activities",
+  "/louisiana-events/best-christmas-activities",
   // Dec 10 2026: New York pass 1 (state autopilot): three region guides around New York City (docs/new-york-regions.md)
   // Dec 10 2026: Indiana (state autopilot): three region guides and the state guide (docs/indiana-regions.md)
   "/indiana-events/hamilton-county/best-christmas-activities",
   "/indiana-events/fort-wayne/best-christmas-activities",
   "/indiana-events/southern-indiana/best-christmas-activities",
   "/indiana-events/best-christmas-activities",
+  // Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md)
+  "/kentucky-events/lexington/best-christmas-activities",
+  "/kentucky-events/best-christmas-activities",
   "/new-york-events/nyc-boroughs/best-christmas-activities",
   "/new-york-events/long-island/best-christmas-activities",
   "/new-york-events/westchester-hudson-valley/best-christmas-activities",

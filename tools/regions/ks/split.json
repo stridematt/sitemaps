@@ -1,0 +1,7 @@
+{
+ "_": "Kansas, Dec 10 2026 (state autopilot, one pass; docs/kansas-regions.md). Town page slug (without -ks) -> guide. Wichita and Topeka keep their city guides and take their nearby towns: the Wichita guide (0.93 MB, 51 cards) already carries the lead events of Derby, Towanda, Hutchinson and Hesston, and the Topeka guide already carries Lawrence's upcoming events, so those town pages go to them. The Kansas side of the Kansas City metro gets a region guide (Overland Park is the state's most searched town page, 691 impressions and 29 clicks in 28 days). The state guide takes McPherson, Manhattan, Emporia and Hays, plus /christmas-events/kansas.",
+ "/kansas-events/johnson-county/best-christmas-activities": "overland-park olathe lenexa shawnee leawood prairie-village kansas-city bonner-springs leavenworth",
+ "/kansas-events/wichita/best-christmas-activities": "derby towanda newton hutchinson hesston",
+ "/kansas-events/topeka/best-christmas-activities": "lawrence",
+ "/kansas-events/best-christmas-activities": "mcpherson manhattan emporia hays"
+}
