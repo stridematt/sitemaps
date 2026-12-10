@@ -1,0 +1,2322 @@
+{
+"/new-york-events/best-christmas-activities": [
+{
+"slug": "a-very-fairy-christmas-village-albany-ny",
+"raw_name": "A Very FAIRy Christmas Village",
+"town": "Albany",
+"tag": "Christmas market",
+"venue": "Altamont Fair, Park Street Entrance",
+"street": "Albany",
+"loc": "Albany",
+"zip": "",
+"d": [
+[
+"2026-12-05",
+"14:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"20:00",
+""
+]
+],
+"when": "2026: Sat Dec 5 and Sat Dec 12, 2 to 8 pm",
+"cost": "Free admission",
+"free": true,
+"ages": "All ages",
+"body": [
+"A Very FAIRy Christmas Village runs 2 to 8 p.m. on Saturday, Dec 5, 2026, at the Altamont Fairgrounds, and the Altamont Fair says admission is free. The host lists a Cookie House, Mrs. Claus&rsquo; Bake Shop, hot apple cider and cider donuts, cocoa and s&rsquo;mores.",
+"Kids can meet Santa for a keepsake photo, send a letter to Santa, decorate cookies, make an ornament and play in the Holiday Game Room. Tractor-pulled wagon rides with a sing-along run 2 to 5 p.m., then draft horse-drawn wagon rides run 5 to 8 p.m. Use the Park Street entrance, not the main Fair entrance."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Altamont Fair",
+"https://www.facebook.com/altamontfair"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "A Very FAIRy Christmas Village in Albany",
+"ty": "market history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Albany, NY ",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "concert-clifton-park-senior-chorus-ny",
+"raw_name": "Concert: Clifton Park Senior Chorus",
+"town": "Clifton Park",
+"tag": "Holiday show",
+"venue": "Clifton Park-Halfmoon Public Library",
+"street": "475 Moe Rd",
+"loc": "Clifton Park",
+"zip": "12065",
+"d": [
+[
+"2026-12-13",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 2 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages welcome",
+"body": [
+"The chorus will sing favorite holiday songs to help the audience get into the spirit of the season.",
+"The group has performed for more than 20 years and is made up of senior citizens from Clifton Park and neighboring communities. The library lists the concert for children, teens and adults and notes that all ages are welcome. It is a gentle, hour-long introduction to live choral music for kids, and a nice outing to share with grandparents. Photos or videos may be taken at the event. The program is listed on the library calendar for children, teens and adults, and no registration is listed."
+],
+"tip": "A good intergenerational outing. The concert runs about an hour, so it suits younger listeners.",
+"host": [
+"Clifton Park-Halfmoon Public Library",
+"https://cphlibrary.libnet.info/event/17534596"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Concert: Clifton Park Senior Chorus",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "475 Moe Rd, Clifton Park, NY 12065",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "drop-in-craft-lacing-snowflake-saratoga-springs-ny",
+"raw_name": "Drop-In Craft: Lacing Snowflake",
+"town": "Saratoga Springs",
+"tag": "Holiday crafts",
+"venue": "Saratoga Springs Public Library",
+"street": "49 Henry St",
+"loc": "Saratoga Springs",
+"zip": "12866",
+"d": [
+[
+"2026-12-20",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 1 to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children",
+"body": [
+"Kids can stop by any time during the hour to make a special snowy artwork, a lacing snowflake built from paper and yarn.",
+"No registration is required, which makes it an easy add-on to a downtown Saratoga outing the weekend before Christmas. Lacing projects are good practice for small hands and work well for preschoolers and early elementary kids with a little help. While you are in the Children&rsquo;s Room, look for the library&rsquo;s If You Give a Mouse a Cookie scavenger hunt, which starts the next day. The library is on Henry Street in downtown Saratoga Springs."
+],
+"tip": "Drop in any time between 1 and 2 pm. No registration needed.",
+"host": [
+"Saratoga Springs Public Library",
+"https://sspl.libcal.com/event/17618201"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Drop-In Craft: Lacing Snowflake in Saratoga Springs",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "49 Henry St, Saratoga Springs, NY 12866",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "drop-in-craft-snowy-scene-saratoga-springs-ny",
+"raw_name": "Drop-In Craft: Snowy Scene",
+"town": "Saratoga Springs",
+"tag": "Holiday crafts",
+"venue": "Saratoga Springs Public Library",
+"street": "49 Henry St",
+"loc": "Saratoga Springs",
+"zip": "12866",
+"d": [
+[
+"2026-12-29",
+"11:30",
+"12:30",
+""
+]
+],
+"when": "Tuesday, December 29, 2026, 11:30 am to 12:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children and their families",
+"body": [
+"Children and their families can create a snowy scene using paper cutouts, coloring supplies and decorating materials.",
+"No registration is required, but space is limited by room capacity, so arriving near the start time is a good idea during a busy school break week. It is an open-ended project, so younger children can keep it simple while older kids add more detail. Pair it with the If You Give a Mouse a Cookie scavenger hunt running in the Children&rsquo;s Room the same week. Finished scenes go home with the kids, making a nice keepsake from winter break."
+],
+"tip": "Space is limited by room capacity, so come early in the hour on this school break morning.",
+"host": [
+"Saratoga Springs Public Library",
+"https://sspl.libcal.com/event/17683701"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Drop-In Craft: Snowy Scene in Saratoga Springs",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "49 Henry St, Saratoga Springs, NY 12866",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "holiday-movie-series-the-muppet-christmas-carol-albany-ny",
+"raw_name": "Holiday Movie Series: The Muppet Christmas Carol",
+"town": "Albany",
+"tag": "Holiday show",
+"venue": "Palace Theatre Albany, Palace Theatre",
+"street": "Albany",
+"loc": "Albany",
+"zip": "",
+"d": [
+[
+"2026-12-15",
+"19:00",
+"",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Doors open at 6 pm and the film starts at 7 pm."
+],
+"tip": "Tickets are free but still needed; get them at the box office or online.",
+"host": [
+"Palace Theatre Albany",
+"https://www.palacealbany.org/education/holiday-movie-series"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Movie Series: The Muppet Christmas Carol in Albany",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Albany, NY ",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "if-you-give-a-mouse-a-cookie-scavenger-hunt-saratoga-springs-ny",
+"raw_name": "If You Give a Mouse a Cookie Scavenger Hunt",
+"town": "Saratoga Springs",
+"tag": "Holiday story time",
+"venue": "Saratoga Springs Public Library",
+"street": "49 Henry St",
+"loc": "Saratoga Springs",
+"zip": "12866",
+"d": [
+[
+"2026-12-21",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Monday, December 21, 2026 to Sunday, January 3, 2027 (during library open hours)",
+"cost": "Free",
+"free": true,
+"ages": "Children",
+"body": [
+"Inspired by If You Give a Mouse a Cookie by Laura Numeroff, the items the mouse asks for in the story are hidden around the room, and children who find them all earn a small prize.",
+"Families can stop by any time the library is open between December 21 and January 3, and no registration is required. It is a nice reason to read or reread the book together and then go searching, and it works well for a quick visit on a cold afternoon. Keep in mind the library is closed on Christmas Eve and Christmas Day."
+],
+"tip": "Read the book first, or borrow it while you are there, so kids know what to look for. The library is closed Dec 24 and 25.",
+"host": [
+"Saratoga Springs Public Library",
+"https://sspl.libcal.com/event/17733277"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "If You Give a Mouse a Cookie Scavenger Hunt in Saratoga Springs",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "49 Henry St, Saratoga Springs, NY 12866",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "make-it-monday-embroidered-ornaments-clifton-park-ny",
+"raw_name": "Make-It Monday: Embroidered Ornaments",
+"town": "Clifton Park",
+"tag": "Holiday crafts",
+"venue": "Clifton Park-Halfmoon Public Library",
+"street": "475 Moe Rd",
+"loc": "Clifton Park",
+"zip": "12065",
+"d": [
+[
+"2026-12-21",
+"16:00",
+"17:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 4 to 5 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Grades 3 to 5",
+"body": [
+"Children in grades 3 to 5 will make holiday ornaments using basic embroidery techniques, a calm, hands-on project that makes a nice handmade gift.",
+"The session is limited to 16 children with a short waitlist, and registration opens December 7 at 9 am. Register using the child&rsquo;s name. Parents may drop children off and browse the library during the program, but must stay in the building. Siblings who are not registered can explore the Children&rsquo;s Library with an adult. The program meets on the Monday just before Christmas, so finished ornaments can go straight onto the tree or into a gift bag."
+],
+"tip": "Registration opens Dec 7 at 9 am with 16 spots. Parents can browse the library during the session but must remain in the building.",
+"host": [
+"Clifton Park-Halfmoon Public Library",
+"https://cphlibrary.libnet.info/event/17498495"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Make-It Monday: Embroidered Ornaments in Clifton Park",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "475 Moe Rd, Clifton Park, NY 12065",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "pokemon-club-special-edition-lets-get-ornamental-albany-ny",
+"raw_name": "Pokémon Club Special Edition: Let's Get Ornamental!",
+"town": "Albany",
+"tag": "Holiday crafts",
+"venue": "Albany Public Library",
+"street": "Pine Hills Branch, 517 Western Ave",
+"loc": "Albany",
+"zip": "12203",
+"d": [
+[
+"2026-12-15",
+"15:30",
+"16:30",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 3:30 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Ages 6 to 12",
+"body": [
+"Kids ages 6 to 12 will make winter decorations starring their favorite Pokémon, whether that is something to hang on the tree, something to stand in a window, or a showcase of favorite Ice-type Pokémon.",
+"It is a relaxed after-school craft hour that mixes gaming fandom with holiday decorating, and a good fit for school-age kids who might not sign up for a traditional craft program. The club meets in the branch&rsquo;s Large Meeting Room on Western Avenue. Reasonable accommodations are available by contacting the branch directly. Kids can take their creations home the same afternoon to add to the family tree or windows."
+],
+"tip": "Aimed at ages 6 to 12. Kids can bring ideas for which Pokémon they want to feature on their decorations.",
+"host": [
+"Albany Public Library",
+"https://albany.librarycalendar.com/event/pokemon-club-special-edition-lets-get-ornamental-80576"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Pokémon Club Special Edition: Let&rsquo;s Get Ornamental. in Albany",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Pine Hills Branch, 517 Western Ave, Albany, NY 12203",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "say-it-aint-snow-winter-crafts-at-apl-albany-ny",
+"raw_name": "Say it Ain't Snow: Winter Crafts at APL",
+"town": "Albany",
+"tag": "Holiday crafts",
+"venue": "Albany Public Library",
+"street": "Washington Avenue Branch, 161 Washington Ave",
+"loc": "Albany",
+"zip": "12210",
+"d": [
+[
+"2026-12-26",
+"14:00",
+"15:00",
+""
+],
+[
+"2026-12-28",
+"14:00",
+"15:00",
+""
+],
+[
+"2026-12-29",
+"14:00",
+"15:00",
+""
+],
+[
+"2026-12-30",
+"14:00",
+"15:00",
+""
+],
+[
+"2026-12-31",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Sat December 26, Mon December 28, Tue December 29, Wed December 30 and Thu December 31, 2026, 2 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "Preschool, children and tweens with caregivers",
+"body": [
+"The lineup is Northern Lights pastel art on Saturday, December 26, a polar bear hand print on December 28, pipe cleaner icicles on December 29, a paper penguin on December 30 and a winter lantern on New Year&rsquo;s Eve day.",
+"The program is listed for preschoolers, children and tweens, and it is designed for kids and caregivers together, so drop-offs are not permitted. It is a handy way to fill a few quiet hours after Christmas, and families can come to one day or all five."
+],
+"tip": "Caregivers must stay with their children. Each day has a different craft, so check the schedule to pick your favorite.",
+"host": [
+"Albany Public Library",
+"https://albany.librarycalendar.com/event/say-it-aint-snow-winter-crafts-apl-80071"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Say it Ain&rsquo;t Snow: Winter Crafts at APL in Albany",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Washington Avenue Branch, 161 Washington Ave, Albany, NY 12210",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "winter-classics-with-stringwynde-albany-ny",
+"raw_name": "Winter Classics with Stringwynde",
+"town": "Albany",
+"tag": "Holiday show",
+"venue": "Albany Public Library",
+"street": "Pine Hills Branch, 517 Western Ave",
+"loc": "Albany",
+"zip": "12203",
+"d": [
+[
+"2026-12-19",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 2 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The library invites everyone to settle in with coffee or tea and get into the spirit of the season.",
+"The concert is open to all ages and arranged in partnership with Local 14, the Albany Musicians Association. A library meeting room concert is a gentle first live music experience for little ones, with a short running time and an easy exit if needed. The program takes place in the Large Meeting Room on Western Avenue, and accommodations are available by contacting the branch. Families can bring young children who might not sit through a longer formal concert, since the setting is relaxed and informal."
+],
+"tip": "A good low-key outing for young children, since it is only an hour long. Arrive a few minutes early for seats.",
+"host": [
+"Albany Public Library",
+"https://albany.librarycalendar.com/event/winter-classics-stringwynde-76956"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Classics with Stringwynde in Albany",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Pine Hills Branch, 517 Western Ave, Albany, NY 12203",
+"from": "/christmas-events/albany-ny"
+},
+{
+"slug": "winterfare-at-wisner-park-elmira-ny",
+"raw_name": "Winterfare at Wisner Park",
+"town": "Elmira",
+"tag": "Winter market",
+"venue": "Wisner Park",
+"street": "200 North Main Street",
+"loc": "Elmira",
+"zip": "14901",
+"d": [
+[
+"2026-12-11",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"17:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 4 to 8 pm, and Saturday, December 12, 2026, 11 am to 5 pm",
+"cost": "Free to browse",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families can browse the market, grab food and drinks and catch live entertainment, while grown-ups can book a seat in one of four cozy snow globes for a reserved charcuterie experience."
+],
+"tip": "The snow globe seats come with wine pairings and are aimed at grown-ups, so families with kids can simply stroll the free market.",
+"host": [
+"Elmira Downtown Development",
+"https://www.elmiradowntown.com/winterfare"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winterfare at Wisner Park in Elmira",
+"ty": "market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "200 North Main Street, Elmira, NY 14901",
+"from": "/christmas-events/elmira-ny"
+},
+{
+"slug": "binghamton-santa-run-santas-little-helpers-kids-run-ny",
+"raw_name": "Binghamton Santa Run: Santa's Little Helpers Kids' Run",
+"town": "Binghamton",
+"tag": "Santa visit",
+"venue": "Court Street",
+"street": "downtown Binghamton, Court Street and Front Street",
+"loc": "Binghamton",
+"zip": "13901",
+"d": [
+[
+"2026-12-13",
+"10:00",
+"",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 10 am",
+"cost": "Kids&rsquo; run needs no registration",
+"free": false,
+"ages": "All ages",
+"body": [
+"The 5K starts at 11 am on Court Street in front of Boscov&rsquo;s."
+],
+"tip": "The kids&rsquo; run needs no registration; be at Court and Front before 10 am.",
+"host": [
+"Binghamton Santa Run",
+"https://runsignup.com/Race/NY/Binghamton/SantaRun"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Binghamton Santa Run: Santa&rsquo;s Little Helpers Kids&rsquo; Run",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "downtown Binghamton, Court Street and Front Street, Binghamton, NY 13901",
+"from": "/christmas-events/endicott-ny"
+},
+{
+"slug": "broome-county-festival-of-lights-binghamton-ny",
+"raw_name": "Broome County Festival of Lights",
+"town": "Binghamton",
+"tag": "Holiday lights",
+"venue": "1 Otsiningo Park",
+"street": "1 Otsiningo Park",
+"loc": "Binghamton",
+"zip": "13905",
+"d": [
+[
+"2026-11-19",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Nov 19, 2026 to Jan 3, 2027, select evenings",
+"cost": "Single night pass $27.52 per vehicle with fee, season pass $64.62 with fee",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tickets are sold per vehicle, not per person."
+],
+"tip": "Tickets are per vehicle, so fill the car. Check the ticket page for open nights and hours before you go.",
+"host": [
+"Broome County Festival of Lights",
+"https://www.ticketsignup.io/TicketEvent/BroomeCountyFestivalOfLights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Broome County Festival of Lights in Binghamton",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Otsiningo Park, Binghamton, NY 13905",
+"from": "/christmas-events/endicott-ny"
+},
+{
+"slug": "christmas-village-at-cider-mill-market-endicott-ny",
+"raw_name": "Christmas Village at Cider Mill (Market)",
+"town": "Endicott",
+"tag": "Christmas market",
+"venue": "Cider Mill",
+"street": "2 Nanticoke Avenue",
+"loc": "Endicott",
+"zip": "13760",
+"d": [
+[
+"2026-11-27",
+"12:00",
+"20:00",
+""
+],
+[
+"2026-11-28",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-11-29",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-04",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-11",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-18",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-20",
+"11:00",
+"18:00",
+""
+]
+],
+"when": "2026: Fri to Sun, Nov 27 to Dec 20; Fri noon or 3 to 8 pm, Sat 10 am to 8 pm, Sun 11 am to 6 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"It runs Fridays to Sundays from Nov 27 to Dec 20."
+],
+"tip": "Themes change weekly: Grinch Nov 27 to 29, Wonderful Life Dec 4 to 6, Christmas Carol Dec 11 to 13, Elf Dec 18 to 20.",
+"host": [
+"Cider Mill",
+"https://endicottny.gov/calendar"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Village at Cider Mill (Market) in Endicott",
+"ty": "market history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2 Nanticoke Avenue, Endicott, NY 13760",
+"from": "/christmas-events/endicott-ny"
+},
+{
+"slug": "deck-the-park-endicott-ny",
+"raw_name": "Deck the Park",
+"town": "Endicott",
+"tag": "Holiday lights",
+"venue": "Grippen Community Park",
+"street": "607 S Grippen Ave",
+"loc": "Endicott",
+"zip": "13760",
+"d": [
+[
+"2026-12-19",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 5 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Ice skating with free skate rentals is included."
+],
+"tip": "Arrive early: free hot chocolate, a cookie and a Parks mug go to the first 300 guests.",
+"host": [
+"Broome County Parks",
+"https://broomecountyny.gov/parks/deckthepark"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Deck the Park in Endicott",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "607 S Grippen Ave, Endicott, NY 13760",
+"from": "/christmas-events/endicott-ny"
+},
+{
+"slug": "home-for-the-holidays-binghamton-ny",
+"raw_name": "Home for the Holidays",
+"town": "Binghamton",
+"tag": "Holiday lights",
+"venue": "Roberson Museum and Science Center",
+"street": "30 Front Street",
+"loc": "Binghamton",
+"zip": "13905",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2027-01-06"
+]
+],
+"when": "Nov 20, 2026 to Jan 8, 2027; lighting ceremony and kickoff Fri Nov 20, 5 to 8 pm",
+"cost": "General $8",
+"free": false,
+"ages": "All ages",
+"body": [
+"Free holiday crafts run in the Wet Lab every Saturday and live music is scheduled on select dates."
+],
+"tip": "Children 4 and under are free. The museum is closed Thanksgiving, Christmas Day and New Year&rsquo;s Day; confirm hours before visiting.",
+"host": [
+"Roberson Museum and Science Center",
+"https://roberson.org/home-for-the-holidays/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Home for the Holidays in Binghamton",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "30 Front Street, Binghamton, NY 13905",
+"from": "/christmas-events/endicott-ny"
+},
+{
+"slug": "the-nutcracker-endicott-ny",
+"raw_name": "The Nutcracker",
+"town": "Endicott",
+"tag": "Holiday show",
+"venue": "Endicott Performing Arts Center",
+"street": "102 Washington Ave",
+"loc": "Endicott",
+"zip": "13760",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Fri December 11 (7 pm), Sat December 12 (2 pm), Sat December 12 (7 pm) and Sun December 13 (2 pm), 2026 (Four performances: Friday evening, Saturday matinee and evening, Sunday matinee)",
+"cost": "Reserved seating tickets required",
+"free": false,
+"ages": "All ages",
+"body": [
+"The announcement dwells on the opening holiday party, where Clara and her brother Fritz celebrate with friends and family and surprising gifts keep turning up.",
+"There are four performances at the Endicott Performing Arts Center: Friday, December 11, 2026, at 7:00 PM, Saturday, December 12, at 2:00 PM and 7:00 PM, and Sunday, December 13, at 2:00 PM. Seating is reserved, and tickets are sold on the EPAC website and at the box office at 102 Washington Ave. The page does not list a ticket price or a running time for this show."
+],
+"tip": "Seats are reserved and there are only four performances, so choose yours early if you want the family side by side. The 2:00 PM shows on Saturday and Sunday are the gentler choice for children who fade before a 7:00 PM curtain.",
+"host": [
+"Endicott Performing Arts Center",
+"https://www.endicottarts.com"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker in Endicott",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "102 Washington Ave, Endicott, NY 13760",
+"from": "/christmas-events/endicott-ny"
+},
+{
+"slug": "winter-wonderland-binghamton-ny",
+"raw_name": "Winter Wonderland",
+"town": "Binghamton",
+"tag": "Holiday show",
+"venue": "Broome County Forum Theatre",
+"street": "236 Washington Street",
+"loc": "Binghamton",
+"zip": "13901",
+"d": [
+[
+"2026-12-12",
+"15:30",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 3:30 pm",
+"cost": "Kids 17 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The program has orchestral holiday favorites, a screening of The Snowman and a Christmas singalong."
+],
+"tip": "Kids 17 and under get in free; call the box office at 607-723-3931 for the free kids&rsquo; tickets.",
+"host": [
+"Binghamton Philharmonic Orchestra",
+"https://binghamtonphilharmonic.org/event/6474249/754607569/winter-wonderland"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winter Wonderland in Binghamton",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "236 Washington Street, Binghamton, NY 13901",
+"from": "/christmas-events/endicott-ny"
+},
+{
+"slug": "holiday-lights-and-magic-vendor-market-henrietta-ny",
+"raw_name": "Holiday Lights and Magic Vendor Market",
+"town": "Henrietta",
+"tag": "Town holiday market",
+"venue": "Henrietta Recreation Center",
+"street": "Gymnasium 2",
+"loc": "Henrietta",
+"zip": "14623",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"20:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 pm to 8:30 pm",
+"cost": "Admission not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The vendor spots for 2026 are already full, so families can expect a packed room of local sellers for gift shopping with the kids."
+],
+"tip": "The market runs 6 to 8:30 pm in the Recreation Center gym. The 4:30 pm time is vendor setup.",
+"host": [
+"Town of Henrietta Parks and Recreation",
+"https://henriettany.myrec.com/info/activities/program_details.aspx?ProgramID=30930"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Lights and Magic Vendor Market in Henrietta",
+"ty": "lights market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Gymnasium 2, Henrietta, NY 14623",
+"from": "/christmas-events/henrietta-ny"
+},
+{
+"slug": "downtown-ithaca-holiday-window-display-competition-ny",
+"raw_name": "Downtown Ithaca Holiday Window Display Competition",
+"town": "Ithaca",
+"tag": "Holiday window walk",
+"venue": "Downtown Ithaca Alliance, Downtown Ithaca shops",
+"street": "Ithaca",
+"loc": "Ithaca",
+"zip": "14850",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-13"
+]
+],
+"when": "Friday, November 27 to Sunday, December 13, 2026, during business hours",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Shoppers vote for a People&rsquo;s Choice winner, so kids can play judge and pick the window they like best before voting closes on December 13."
+],
+"tip": "Turn the walk into a scavenger hunt by having each kid choose a favorite window, then cast your votes together.",
+"host": [
+"Downtown Ithaca Alliance",
+"https://www.downtownithaca.com/event/downtown-ithaca-window-display-competition/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Downtown Ithaca Holiday Window Display Competition",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Ithaca, NY 14850",
+"from": "/christmas-events/ithaca-ny"
+},
+{
+"slug": "annual-open-house-and-tree-lighting-morrisville-ny",
+"raw_name": "Annual Open House & Tree Lighting",
+"town": "Morrisville",
+"tag": "Tree lighting",
+"venue": "Morrisville Public Library",
+"street": "83 East Main Street",
+"loc": "Morrisville",
+"zip": "13408",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 to 7 pm (The outdoor tree is lit at 7:00 p.m. in the library&rsquo;s garden)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Inside are two decorated trees, one Victorian and one themed \"United We Shine: 250 Years of America,\" and kids can write a letter to Santa or color a card for a Crouse Community Center resident. One guest drawn from the evening&rsquo;s entries gets to light the tree in the library&rsquo;s garden.",
+"The open house runs Friday, December 11, from 5:00 to 7:00 p.m. at 83 East Main Street, and the garden tree is lit at 7:00 p.m. There are free book raffles for kids and adults and last bids on a silent auction. The page does not mention an admission charge or registration."
+],
+"tip": "The tree lighting comes at the very end, outdoors at 7:00 p.m., so keep coats close. Enter the drawing to be the official tree lighter as soon as you arrive.",
+"host": [
+"Morrisville Public Library",
+"https://events.morrisvillepubliclibrary.org/event/17566270"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Annual Open House &amp; Tree Lighting in Morrisville",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "83 East Main Street, Morrisville, NY 13408",
+"from": "/christmas-events/morrisville-ny"
+},
+{
+"slug": "stacks-and-scholars-homeschool-crew-caroling-down-main-street-morrisville-ny",
+"raw_name": "Stacks & Scholars Homeschool Crew: Caroling Down Main Street",
+"town": "Morrisville",
+"tag": "Holiday event",
+"venue": "Morrisville Public Library",
+"street": "83 East Main Street",
+"loc": "Morrisville",
+"zip": "13408",
+"d": [
+[
+"2026-12-16",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 2 to 4 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Homeschoolers, preschool through teen",
+"body": [
+"The library supplies the music, so nobody has to know the carols by heart.",
+"The outing is Wednesday, December 16, from 2:00 to 4:00 p.m., based at Morrisville Public Library, 83 East Main Street. It is open to all area homeschoolers, and the page lists no cost or sign-up."
+],
+"tip": "Much of the two hours is spent outdoors in mid-December and the library asks carolers to dress warm, so plan on hats, mittens and boots for the walk.",
+"host": [
+"Morrisville Public Library",
+"https://events.morrisvillepubliclibrary.org/event/17566861"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Stacks &amp; Scholars Homeschool Crew: Caroling Down Main Street in Morrisville",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "83 East Main Street, Morrisville, NY 13408",
+"from": "/christmas-events/morrisville-ny"
+},
+{
+"slug": "santas-wonderland-new-hartford-ny",
+"raw_name": "Santa's Wonderland",
+"town": "New Hartford",
+"tag": "Santa visit",
+"venue": "Sangertown Square",
+"street": "Center Court, 8555 Seneca Turnpike",
+"loc": "New Hartford",
+"zip": "13413",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (Daily from Friday, November 27 through Christmas Eve. The organizer&rsquo;s page does not list Santa&rsquo;s visiting hours.)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa sets up in Center Court at Sangertown Square, where children can sit with him and go over their wish lists. Select photo packages come with Pixie Post digital greeting cards, which families can personalize with a message and a photo and then send by email or text.",
+"Santa arrives on Friday, November 27, 2026 and is in Center Court every day through Christmas Eve, Thursday, December 24. Most weekdays he is there from 11:00 am to 7:00 pm, Saturdays from 10:00 am to 8:00 pm and Sundays from 11:00 am to 6:00 pm, with Christmas Eve hours of 9:00 am to 5:00 pm. The mall strongly encourages reservations, and the page gives no prices."
+],
+"tip": "Book a reservation instead of counting on a walk-up, since walk-ups only get in when there is room. Arrival day is also Black Friday, when the mall runs extended hours from 7:00 am to 9:00 pm, so an ordinary weekday may suit a child who dislikes a busy mall.",
+"host": [
+"Sangertown Square",
+"https://www.sangertown.com/event/santas-wonderland-2026/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa&rsquo;s Wonderland in New Hartford",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Center Court, 8555 Seneca Turnpike, New Hartford, NY 13413",
+"from": "/christmas-events/new-hartford-ny"
+},
+{
+"slug": "a-christmas-story-the-musical-rochester-ny",
+"raw_name": "A Christmas Story The Musical",
+"town": "Rochester",
+"tag": "Holiday show",
+"venue": "OFC Creations Theatre Center",
+"street": "3450 Winton Pl",
+"loc": "Rochester",
+"zip": "14623",
+"d": [
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-30",
+"",
+"",
+""
+],
+[
+"2026-12-31",
+"",
+"",
+""
+],
+[
+"2027-01-01",
+"",
+"",
+""
+],
+[
+"2027-01-02",
+"",
+"",
+""
+],
+[
+"2027-01-03",
+"",
+"",
+""
+]
+],
+"when": "Thu December 17 (7:30 pm), Fri December 18 (7:30 pm), Sat December 19 (2 pm), Sat December 19 (7:30 pm), Sun December 20 (2 pm), Sun December 20 (6:30 pm), Wed December 23 (7:30 pm), Sat December 26 (2 pm), Sat December 26 (7:30 pm), Sun December 27 (2 pm), Sun December 27 (6:30 pm), Wed December 30 (7:30 pm), Thu December 31 (7:30 pm), Fri January 1 (7:30 pm), Sat January 2 (2 pm), Sat January 2 (7:30 pm) and Sun January 3 (2 pm), 2026 (17 performances from December 17, 2026 to January 3, 2027. December 17 is a preview, December 18 is opening night, the 2:00 p.m. show on December 19 is ASL interpreted, and the 7:30 p.m. show on December 26 has a talk-back. About 2 hours plus intermission.)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Ages 5 and up; no children under 5 admitted",
+"body": [
+"The leg lamp, the pink bunny suit and the frozen flagpole dare are all here, set to a score by Benj Pasek and Justin Paul. YouTube personality GloZell Green plays Miss Shields alongside a professional cast and a youth ensemble.",
+"Performances run December 17, 2026 through January 3, 2027, with evening shows at 7:30 p.m., Sunday evening shows at 6:30 p.m. and matinees at 2:00 p.m. The show lasts about two hours plus an intermission, and tickets are sold through the theatre&rsquo;s site. Children under 5 are not admitted, and the theatre notes mild language, prop weapons, smoking, gunshot sound effects and lighting effects."
+],
+"tip": "Choose a 2:00 p.m. matinee for grade schoolers, since evening shows will end well past 9:30 once the intermission is counted. Families who use ASL should aim for the interpreted matinee on Saturday, December 19.",
+"host": [
+"OFC Creations Theatre Center",
+"https://www.ofccreations.com/achristmasstory"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Christmas Story The Musical in Rochester",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3450 Winton Pl, Rochester, NY 14623",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "carol-d-simmons-storytime-club-holidays-around-the-world-rochester-ny",
+"raw_name": "Carol D. Simmons Storytime Club: Holidays Around the World",
+"town": "Rochester",
+"tag": "Holiday story time",
+"venue": "The Strong National Museum of Play",
+"street": "1 Manhattan Square Dr",
+"loc": "Rochester",
+"zip": "14607",
+"d": [
+[
+"2026-12-07",
+"10:30",
+"12:00",
+""
+],
+[
+"2026-12-14",
+"10:30",
+"12:00",
+""
+],
+[
+"2026-12-21",
+"10:30",
+"12:00",
+""
+]
+],
+"when": "Mon December 7, Mon December 14 and Mon December 21, 2026, 10:30 am to noon",
+"cost": "With museum admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"Simmons Storytime Club reads children&rsquo;s stories aloud on select Mondays, and in December the theme is Holidays Around the World. Sessions are on December 7, 14 and 21, with readings at 10:30 and 11:30 am, and kids learn about the holidays celebrated in different parts of the world during the winter season.",
+"Children receive a Storytime Club passport that is punched once each visit, and after five punches they receive a free children&rsquo;s book. The club is named for Carol D. Simmons, a former children&rsquo;s librarian in the Pittsford Central School District. Storytime happens inside the museum, so plan on regular admission and a longer visit to the exhibits afterward."
+],
+"tip": "Bring your Storytime Club passport for a punch; five punches earn a free book.",
+"host": [
+"The Strong National Museum of Play",
+"https://www.museumofplay.org/event/carol-d-simmons-storytime-club-holidays-around-the-world-3/2026-12-07/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Carol D. Simmons Storytime Club: Holidays Around the World in Rochester",
+"ty": "show crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Manhattan Square Dr, Rochester, NY 14607",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "christmas-carol-karaoke-party-rochester-ny",
+"raw_name": "Christmas Carol Karaoke Party",
+"town": "Rochester",
+"tag": "Holiday show",
+"venue": "Frederick Douglass Community Library",
+"street": "971 South Ave",
+"loc": "Rochester",
+"zip": "14620",
+"d": [
+[
+"2026-12-18",
+"15:00",
+"17:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 3 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages, children and families",
+"body": [
+"Families are invited to get into the holiday spirit through song and dance, and Santa hats are encouraged.",
+"The party is listed for all ages, children and families, so grandparents, parents and kids can all take a turn at the microphone or just enjoy the music. It is a free Rochester Public Library program and a fun way to start the last weekend before Christmas. With a two hour window, families can drop in after school and stay as long as they like. The Douglass branch hosts a holiday karaoke dance party the day before as well."
+],
+"tip": "Santa hats encouraged; drop in during the two hour window.",
+"host": [
+"Rochester Public Library",
+"https://calendar.libraryweb.org/event/17794005"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Carol Karaoke Party in Rochester",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "971 South Ave, Rochester, NY 14620",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "free-crafts-for-kids-in-the-gingerbread-house-rochester-ny",
+"raw_name": "Free Crafts for Kids in the Gingerbread House",
+"town": "Rochester",
+"tag": "Santa visit",
+"venue": "Gingerbread House at Roc Holiday Village",
+"street": "Dr. Martin Luther King Jr. Memorial Park, 353 Court St",
+"loc": "Rochester",
+"zip": "14604",
+"d": [
+[
+"2026-11-27",
+"11:00",
+"20:00",
+""
+],
+[
+"2026-11-28",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-11-29",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-04",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"11:00",
+"21:00",
+""
+],
+[
+"2026-12-10",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"20:00",
+""
+],
+[
+"2026-12-17",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"20:00",
+""
+]
+],
+"when": "Friday, November 27, 2026, 11 am to 8 pm; Saturday, November 28, 2026, 11 am to 6 pm; Sunday, November 29, 2026, 11 am to 2 pm; Friday, December 4, 2026, 4 pm to 8 pm; Saturday, December 5, 2026, 11 am to 9 pm; Thursday, December 10, 2026, 4 pm to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "Kids of all ages",
+"body": [
+"The Gingerbread House at Roc Holiday Village hosts free crafts and activities for kids on select days through the festival, which runs November 27 to December 20, 2026 at Dr. Martin Luther King Jr. Memorial Park. Opening day, Friday, November 27, is hosted by the Rochester Public Library, and later sessions come from partners such as Brooklyn Robot Foundry, MAG Creative Workshop, WXXI, the City of Rochester and The Home Depot. Craft days are November 27, 28 and 29 and December 4, 5, 10, 11, 12, 17, 18 and 19, generally 4 to 8 pm on weekdays and from 11 am on weekends. General admission to the village is free, and Santa&rsquo;s Workshop, where kids can meet Santa, mail letters to the North Pole and get a cookie from Mrs. Claus&rsquo; bakeshop, is open every day the village is open. Free skating and rentals round out a visit."
+],
+"tip": "Village admission is free. Most Sundays bring holiday celebrations instead of crafts, but November 29 has crafts from 11 AM to 2 PM.",
+"host": [
+"Roc Holiday Village",
+"https://rocholidayvillage.com/free-crafts-for-kids/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Free Crafts for Kids in the Gingerbread House in Rochester",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Dr. Martin Luther King Jr. Memorial Park, 353 Court St, Rochester, NY 14604",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "genesee-country-village-and-museum-victorian-yuletide-rochester-ny",
+"raw_name": "Genesee Country Village & Museum: Victorian Yuletide",
+"town": "Rochester",
+"tag": "Holiday crafts",
+"venue": "Rochester Central Library",
+"street": "Children's Center, 115 South Ave",
+"loc": "Rochester",
+"zip": "14604",
+"d": [
+[
+"2026-12-22",
+"16:00",
+"17:00",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 4 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "Ages 5 to 12",
+"body": [
+"Kids learn how the many cultures that migrated to Upstate New York shaped the way people celebrated Yuletide in the 1800s.",
+"Children compare 19th century celebrations with the holiday traditions families enjoy today, and everyone helps decorate a Yuletide tree together. The program is designed for ages 5 to 12, and it lands during winter break, which makes it an easy afternoon outing downtown. It is free, and the Children&rsquo;s Center has plenty of books on holiday history and traditions to borrow afterward. The same Victorian Yuletide program also visits the Frederick Douglass Community Library on December 21."
+],
+"tip": "Recommended for ages 5 to 12; falls during school break.",
+"host": [
+"Rochester Public Library",
+"https://calendar.libraryweb.org/event/17668999"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Genesee Country Village &amp; Museum: Victorian Yuletide in Rochester",
+"ty": "crafts history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Children's Center, 115 South Ave, Rochester, NY 14604",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "gingerbread-houses-with-the-story-book-cook-rochester-ny",
+"raw_name": "Gingerbread Houses with the Story Book Cook",
+"town": "Rochester",
+"tag": "Holiday crafts",
+"venue": "Frederick Douglass Community Library",
+"street": "971 South Ave",
+"loc": "Rochester",
+"zip": "14620",
+"d": [
+[
+"2026-12-11",
+"15:00",
+"16:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 3 to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children",
+"body": [
+"Children make their own gingerbread house out of graham crackers, frosting and other sweet treats.",
+"The program is listed for children and fits neatly after school on a Friday. It is a free Rochester Public Library program, and the playful gingerbread man theme makes it a good match for younger kids who love that story. The Douglass library hosts several other holiday programs in December, including a holiday karaoke dance party, a Christmas carol karaoke party and a Victorian Yuletide program with the Genesee Country Village and Museum."
+],
+"tip": "An after school program; check the event page for any sign up details.",
+"host": [
+"Rochester Public Library",
+"https://calendar.libraryweb.org/event/17772313"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Gingerbread Houses with the Story Book Cook in Rochester",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "971 South Ave, Rochester, NY 14620",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "holiday-karaoke-dance-party-rochester-ny",
+"raw_name": "Holiday Karaoke Dance Party",
+"town": "Rochester",
+"tag": "Holiday show",
+"venue": "Frederick Douglass Community Library",
+"street": "971 South Ave",
+"loc": "Rochester",
+"zip": "14620",
+"d": [
+[
+"2026-12-17",
+"14:45",
+"16:30",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 2:45 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages, children, families and teens",
+"body": [
+"Kids are invited to sing their favorite holiday songs and dance like Santa&rsquo;s elves, and everyone is encouraged to wear a festive outfit.",
+"The party celebrates all of the holidays and is listed for all ages, children, families and teens, so it works for a mixed age group. The timing lines up with school dismissal, making it an easy after school stop. It is a free program from the Rochester Public Library, and the branch follows it the next afternoon with a Christmas Carol Karaoke Party for families who want a second round. Both parties take place in the branch meeting room on South Avenue."
+],
+"tip": "Festive outfits are encouraged.",
+"host": [
+"Rochester Public Library",
+"https://calendar.libraryweb.org/event/17793734"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Karaoke Dance Party in Rochester",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "971 South Ave, Rochester, NY 14620",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "north-pole-pancake-party-rochester-ny",
+"raw_name": "North Pole Pancake Party",
+"town": "Rochester",
+"tag": "Santa visit",
+"venue": "Irondequoit Community Center",
+"street": "450 Skyview Centre Pkwy Ste 200",
+"loc": "Rochester",
+"zip": "14622",
+"d": [
+[
+"2026-12-11",
+"17:30",
+"18:30",
+""
+],
+[
+"2026-12-11",
+"18:45",
+"19:45",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"11:00",
+""
+],
+[
+"2026-12-12",
+"11:30",
+"12:30",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5:30 pm to 6:30 pm; Friday, December 11, 2026, 6:45 pm to 7:45 pm; Saturday, December 12, 2026, 10 am to 11 am; Saturday, December 12, 2026, 11:30 am to 12:30 pm; Saturday, December 12, 2026, 1 pm to 2 pm",
+"cost": "No price listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Pancakes are the draw at this Irondequoit Community Center party. Families share pancakes and hot cocoa, get a photo with Santa and make holiday crafts in a single one hour visit.",
+"The party runs in five one hour sessions on Friday, December 11 and Saturday, December 12, 2026 at 450 Skyview Centre Parkway, Suite 200. Registration is required for every person attending, at $10 for Irondequoit residents and $13 for non residents."
+],
+"tip": "Register each person by December 7 at 3 PM, when online enrollment closes. A parent or caregiver must take part.",
+"host": [
+"Irondequoit Community Center",
+"https://rochestermomcollective.com/event/north-pole-pancake-party-at-irondequoit-community-center/2026-12-11/1/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "North Pole Pancake Party in Rochester",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "450 Skyview Centre Pkwy Ste 200, Rochester, NY 14622",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "pre-three-kings-day-celebration-rochester-ny",
+"raw_name": "Pre-Three Kings Day Celebration",
+"town": "Rochester",
+"tag": "Holiday story time",
+"venue": "Sully Branch Library",
+"street": "966 Joseph Ave",
+"loc": "Rochester",
+"zip": "14621",
+"d": [
+[
+"2026-12-17",
+"16:00",
+"16:30",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 4 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families and children ages 6 to 11",
+"body": [
+"Families and children ages 6 to 11 are invited to enjoy 30 minutes of stories and festivities as Three Kings Day draws near.",
+"The program is made possible through a Special Project Grant from the Rochester Regional Library Council. It is free, short and story centered, a nice way for kids to learn about or celebrate a holiday tradition that many families mark in early January. Pair it with a stop in the children&rsquo;s area to borrow more holiday picture books for the weeks ahead. The celebration takes place in the branch meeting room."
+],
+"tip": "Designed for ages 6 to 11; about 30 minutes long.",
+"host": [
+"Rochester Public Library",
+"https://calendar.libraryweb.org/event/17780511"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Pre-Three Kings Day Celebration in Rochester",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "966 Joseph Ave, Rochester, NY 14621",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "santas-northwest-workshop-rochester-ny",
+"raw_name": "Santa's Northwest Workshop",
+"town": "Rochester",
+"tag": "Santa visit",
+"venue": "Northwest Family YMCA",
+"street": "730 Long Pond Rd",
+"loc": "Rochester",
+"zip": "14612",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026",
+"cost": "See registration page",
+"free": false,
+"ages": "Families",
+"body": [
+"Free refreshments are part of the day.",
+"Registration runs through the YMCA of Greater Rochester&rsquo;s online system, linked from the event listing. The listing ties registration to YMCA membership types such as family, individual parent and military memberships, so it is best suited to member families. The listing does not show a start time or price, so check the registration page for those details before you go. The branch is at 730 Long Pond Road in Rochester, and registration opens through the YMCA of Greater Rochester&rsquo;s ACTIVE profile."
+],
+"tip": "Register ahead through the YMCA system; the listing suggests a YMCA membership is needed to sign up.",
+"host": [
+"YMCA of Greater Rochester",
+"https://www.active.com/rochester-ny/weight-loss/classes/santa-s-northwest-workshop-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa&rsquo;s Northwest Workshop in Rochester",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "730 Long Pond Rd, Rochester, NY 14612",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "story-time-with-santa-rochester-ny",
+"raw_name": "Story Time With Santa",
+"town": "Rochester",
+"tag": "Story time with Santa",
+"venue": "The Triple-O Lodge at Roc Holiday Village",
+"street": "Dr. Martin Luther King Jr. Memorial Park, 353 Court St",
+"loc": "Rochester",
+"zip": "14604",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Sat December 12, Sat December 19 and Sun December 20, 2026, 9:30 am",
+"cost": "$37 per person plus tax",
+"free": false,
+"ages": "Whole family",
+"body": [
+"Sessions are on Saturday, December 12, Saturday, December 19 and Sunday, December 20, each at 9:30 am, before the village gets busy.",
+"Each session features a story with Santa along with entertainment, refreshments and plenty of holiday fun for the whole family. Tickets are $37 per person plus tax and went on sale November 2, and space is limited, so book early. The village also offers a Holiday Wonder Show on December 13 at the same time and price. Afterward, families can stay for free skating, Santa&rsquo;s Workshop and free kids&rsquo; crafts in the Gingerbread House."
+],
+"tip": "Space is limited; buy tickets ahead. Parking is in the Washington Square Garage and nearby streets.",
+"host": [
+"Roc Holiday Village",
+"https://rocholidayvillage.com/magic-show-story-times/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Story Time With Santa in Rochester",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Dr. Martin Luther King Jr. Memorial Park, 353 Court St, Rochester, NY 14604",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "winter-family-festival-school-break-week-rochester-ny",
+"raw_name": "Winter Family Festival School Break Week",
+"town": "Rochester",
+"tag": "Holiday crafts",
+"venue": "The Strong National Museum of Play",
+"street": "1 Manhattan Square Dr",
+"loc": "Rochester",
+"zip": "14607",
+"d": [
+[
+"2026-12-21",
+"11:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Monday, December 21, 2026 to Sunday, January 3, 2027 (daily; museum closed Dec 25), 11 am to 3 pm",
+"cost": "With museum admission",
+"free": false,
+"ages": "Families",
+"body": [
+"The museum&rsquo;s calendar shows it closed on Christmas Day and closing early on Christmas Eve.",
+"In the Adams Atrium, kids help host a holiday party by cooking a pretend feast, making snowflake decorations, wrapping and stacking presents and practicing their snowball aim. In the Play Lab they build structures for an ever growing Winter Village, and a museum wide Holiday Search sends families around with a passport to learn about celebrations around the world. Freeze dance parties in the atrium start at 3 pm. Activities come with regular museum admission."
+],
+"tip": "Come back during break to watch the Winter Village grow. The museum is closed December 25.",
+"host": [
+"The Strong National Museum of Play",
+"https://www.museumofplay.org/event/winter-family-festival-school-break-week/2026-12-21/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winter Family Festival School Break Week in Rochester",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Manhattan Square Dr, Rochester, NY 14607",
+"from": "/christmas-events/rochester-ny"
+},
+{
+"slug": "a-tuba-christmas-rome-ny",
+"raw_name": "A Tuba Christmas",
+"town": "Rome",
+"tag": "Free tuba carol concert",
+"venue": "Rome Capitol Theatre",
+"street": "220 W Dominick St",
+"loc": "Rome",
+"zip": "13440",
+"d": [
+[
+"2026-12-15",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 7 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The deep oompah sound of a whole band of tubas playing carols is something kids rarely hear, and the concert is free and open to everyone."
+],
+"tip": "Sit close enough for kids to watch the players, since spotting the different sizes of tuba is half the fun.",
+"host": [
+"Rome Capitol Theatre",
+"https://www.romecapitol.com/live-event/a-tuba-christmas/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "A Tuba Christmas in Rome",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "220 W Dominick St, Rome, NY 13440",
+"from": "/christmas-events/rome-ny"
+},
+{
+"slug": "capitol-classic-its-a-wonderful-life-rome-ny",
+"raw_name": "Capitol Classic: It’s a Wonderful Life",
+"town": "Rome",
+"tag": "Holiday classic film",
+"venue": "Rome Capitol Theatre",
+"street": "220 W Dominick St",
+"loc": "Rome",
+"zip": "13440",
+"d": [
+[
+"2026-12-18",
+"19:00",
+"",
+""
+],
+[
+"2026-12-19",
+"14:30",
+"",
+""
+],
+[
+"2026-12-19",
+"19:00",
+"",
+""
+]
+],
+"when": "Friday, December 18, 2026, 7 pm; Saturday, December 19, 2026, 2:30 pm; Saturday, December 19, 2026, 7 pm; Saturday, December 19, 2026, 2:30 pm; Saturday, December 19, 2026, 7 pm",
+"cost": "Ticketed",
+"free": false,
+"ages": "Best for older kids and families",
+"body": [
+"It is a good first old movie for older kids who can sit through a longer film, and the story of George Bailey and his guardian angel Clarence gives families plenty to talk about on the drive home."
+],
+"tip": "The 129-minute film suits kids around 8 and up. The Saturday 2:30 pm matinee avoids a late night.",
+"host": [
+"Rome Capitol Theatre",
+"https://www.romecapitol.com/live-event/capitol-classic-its-a-wonderful-life-1946/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Capitol Classic: It&rsquo;s a Wonderful Life in Rome",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "220 W Dominick St, Rome, NY 13440",
+"from": "/christmas-events/rome-ny"
+},
+{
+"slug": "nutcracker-notes-with-mozart-for-munchkins-saratoga-springs-ny",
+"raw_name": "Nutcracker Notes with Mozart for Munchkins",
+"town": "Saratoga Springs",
+"tag": "Holiday show",
+"venue": "Arthur Zankel Music Center at Skidmore College",
+"street": "815 N Broadway",
+"loc": "Saratoga Springs",
+"zip": "12866",
+"d": [
+[
+"2026-12-19",
+"11:00",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 11 am (Part of SPAC&rsquo;s Sounds of the Season holiday concert series. The page gives an 11:00 a.m. start and no end time.)",
+"cost": "$15 general admission",
+"free": false,
+"ages": "Most enjoyed by ages 2 to 8",
+"body": [
+"The musicians invite kids to sing, sway, clap and move along, and afterward families can meet the players and look at their instruments up close.",
+"The concert is Saturday, December 19, 2026, at 11:00 a.m. in the Arthur Zankel Music Center at Skidmore College, where the Saratoga Performing Arts Center is presenting events while its Spa Little Theater is renovated. General admission is $15, and children 2 and under are free on a lap. SPAC says it is most enjoyed by ages 2 to 8."
+],
+"tip": "Get there early, because the lobby has free arts and crafts with SPAC&rsquo;s education team, a Nutcracker photo station and a picture book giveaway that lasts only while supplies hold out. A toddler who needs a seat of their own needs a ticket.",
+"host": [
+"Saratoga Performing Arts Center",
+"https://spac.org/events/nutcracker-notes-with-mozart-for-munchkins"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Nutcracker Notes with Mozart for Munchkins in Saratoga Springs",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "815 N Broadway, Saratoga Springs, NY 12866",
+"from": "/christmas-events/saratoga-springs-ny"
+},
+{
+"slug": "saratoga-springs-youth-ballet-presents-the-nutcracker-ny",
+"raw_name": "Saratoga Springs Youth Ballet Presents The Nutcracker",
+"town": "Saratoga Springs",
+"tag": "Holiday show",
+"venue": "Saratoga Springs Public Library",
+"street": "Dutcher Community Room, 49 Henry St",
+"loc": "Saratoga Springs",
+"zip": "12866",
+"d": [
+[
+"2026-12-13",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 1 to 2 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Children",
+"body": [
+"Then everyone settles in for a 30-minute live performance from The Nutcracker Suite, paired with a reading of the story.",
+"The program is Sunday, December 13, 2026, from 1:00 to 2:00 p.m. in the Dutcher Community Room at the Saratoga Springs Public Library. Online registration is required and opens at 1:00 p.m. on Sunday, November 22, 2026. The library lists it for children and does not mention a fee."
+],
+"tip": "Registration opens three weeks ahead, at 1:00 p.m. on November 22, so mark that time if you want a place. Half the hour is a movement class, so send kids in clothes they can dance in.",
+"host": [
+"Saratoga Springs Public Library",
+"https://sspl.libcal.com/event/17362175"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Saratoga Springs Youth Ballet Presents The Nutcracker",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Dutcher Community Room, 49 Henry St, Saratoga Springs, NY 12866",
+"from": "/christmas-events/saratoga-springs-ny"
+},
+{
+"slug": "festival-of-trees-schenectady-ny",
+"raw_name": "Festival of Trees 2026",
+"town": "Schenectady",
+"tag": "70+ decorated trees",
+"venue": "Schenectady County Historical Society",
+"street": "32 Washington Ave",
+"loc": "Schenectady",
+"zip": "12305",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"",
+"2026-12-27"
+]
+],
+"when": "Saturday, December 5 to Sunday, December 27, 2026, daily 10 am to 4:30 pm (closed December 24 and 25)",
+"cost": "$8 for adults",
+"free": false,
+"ages": "All ages",
+"body": [
+"More than 70 decorated fir trees fill the galleries of the Schenectady County Historical Society for Festival of Trees, opening Saturday, December 5, 2026, and running through December 27. Hours are 10 a.m. to 4:30 p.m., and the society is closed December 24 and 25. Local artists, businesses and nonprofits each decorate a tree.",
+"Visitors vote for favorites in six categories, including Cutest, Most Glamorous and Most Creative. Admission is $8 for adults 13 and older, and tickets can be bought in advance online or at the front desk. The festival is a fundraiser for the historical society, which is at 32 Washington Ave. The host page does not list a child price for kids under 13."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Schenectady County Historical Society",
+"https://schenectadyhistorical.org/event/trees26/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Festival of Trees in Schenectady",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "32 Washington Ave, Schenectady, NY 12305",
+"from": "/christmas-events/schenectady-ny"
+},
+{
+"slug": "art-alive-family-days-winter-break-utica-ny",
+"raw_name": "Art Alive! Family Days: Winter Break",
+"town": "Utica",
+"tag": "Holiday show",
+"venue": "Munson",
+"street": "310 Genesee St.",
+"loc": "Utica",
+"zip": "13502",
+"d": [
+[
+"2026-12-29",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Tuesday, December 29, 2026, 10 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Bindlestiff Family Cirkus Dynamic Duo performs."
+],
+"tip": "Admission is free and the event runs four hours, so you can drop in between 10 am and 2 pm.",
+"host": [
+"Munson",
+"https://www.munson.art/holidays"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Art Alive. Family Days: Winter Break in Utica",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "310 Genesee St., Utica, NY 13502",
+"from": "/christmas-events/utica-ny"
+},
+{
+"slug": "bright-nights-at-the-utica-zoo-ny",
+"raw_name": "Bright Nights at the Utica Zoo",
+"town": "Utica",
+"tag": "Holiday lights",
+"venue": "Utica Zoo, Utica Zoo",
+"street": "Utica",
+"loc": "Utica",
+"zip": "",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-11-28",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-03",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-10",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-17",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, November 27, 2026, 5 pm to 8 pm; Saturday, November 28, 2026, 5 pm to 8 pm; Thursday, December 3, 2026, 5 pm to 8 pm; Friday, December 4, 2026, 5 pm to 8 pm; Saturday, December 5, 2026, 5 pm to 8 pm; Thursday, December 10, 2026, 5 pm to 8 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Utica Zoo runs Bright Nights, its holiday light nights, on Thursday, Friday and Saturday evenings from November 27 to December 19, 2026, from 5 to 8 pm. Tickets are $10 at the door on Fridays and Saturdays and $9 on Thursdays, with cheaper advance tickets online and free entry for babies under 2."
+],
+"tip": "Buy online ahead for $7 to $8 tickets. Animals are mostly indoors at night, so come before 4 pm another day to see them.",
+"host": [
+"Utica Zoo",
+"https://www.uticazoo.org/events/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Bright Nights at the Utica Zoo",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Utica, NY ",
+"from": "/christmas-events/utica-ny"
+},
+{
+"slug": "the-polar-express-train-ride-utica-ny",
+"raw_name": "The Polar Express Train Ride",
+"town": "Utica",
+"tag": "Santa visit",
+"venue": "Adirondack Railroad at Utica Union Station",
+"street": "321 Main Street",
+"loc": "Utica",
+"zip": "13501",
+"d": [
+[
+"2026-11-22",
+"",
+"",
+"2026-12-20"
+]
+],
+"when": "Sunday, November 22, 2026 to Sunday, December 20, 2026",
+"cost": "Coach $47 adults (13 and up), $39 children 2 to 12",
+"free": false,
+"ages": "All ages",
+"body": [
+"An opening scene plays in the station lobby 30 minutes before each departure."
+],
+"tip": "Plan about 2 hours in total, including the lobby show, boarding and the 1 to 1.5 hour ride.",
+"host": [
+"Adirondack Railroad",
+"https://adirondackrr.com/2026/03/31/polar-express"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Polar Express Train Ride in Utica",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "321 Main Street, Utica, NY 13501",
+"from": "/christmas-events/utica-ny"
+},
+{
+"slug": "victorian-groove-tide-utica-ny",
+"raw_name": "Victorian Groove-tide",
+"town": "Utica",
+"tag": "Holiday event",
+"venue": "Fountain Elms at Munson",
+"street": "310 Genesee St.",
+"loc": "Utica",
+"zip": "13502",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"This year&rsquo;s theme is 1960s style holiday decor."
+],
+"tip": "The museum is open Tuesday to Saturday 10 am to 5 pm and Sunday noon to 5 pm, and closed Mondays.",
+"host": [
+"Munson",
+"https://www.munson.art/holidays"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Victorian Groove-tide in Utica",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "310 Genesee St., Utica, NY 13502",
+"from": "/christmas-events/utica-ny"
+},
+{
+"slug": "zoo-adventures-the-animals-santa-utica-ny",
+"raw_name": "Zoo Adventures: The Animal's Santa",
+"town": "Utica",
+"tag": "Holiday story time",
+"venue": "Utica Zoo, Utica Zoo",
+"street": "Utica",
+"loc": "Utica",
+"zip": "",
+"d": [
+[
+"2026-12-11",
+"10:00",
+"10:45",
+""
+]
+],
+"when": "Friday, December 11, 2026, 10 to 10:45 am",
+"cost": "Regular zoo admission plus $5 per child",
+"free": false,
+"ages": "All ages",
+"body": [
+"It starts at 10 am and lasts about 45 minutes."
+],
+"tip": "The $5 per child fee is on top of regular zoo admission.",
+"host": [
+"Utica Zoo",
+"https://www.uticazoo.org/events/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Zoo Adventures: The Animal&rsquo;s Santa in Utica",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Utica, NY ",
+"from": "/christmas-events/utica-ny"
+}
+],
+"/new-york-events/syracuse/best-christmas-activities": [
+{
+"slug": "creative-explorers-family-free-day-gumdrop-architecture-auburn-ny",
+"raw_name": "Creative Explorers Family Free Day: Gumdrop Architecture",
+"town": "Auburn",
+"tag": "Gumdrop building day",
+"venue": "Cayuga Museum of History and Art",
+"street": "203 Genesee St.",
+"loc": "Auburn",
+"zip": "13021",
+"d": [
+[
+"2026-12-26",
+"10:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 26, 2026, 10 am to 5 pm",
+"cost": "Free for families",
+"free": true,
+"ages": "Families and kids",
+"body": [
+"After building, families can follow a scavenger hunt through the museum galleries to win a special prize. It is a handy way to burn off holiday energy once the presents are open."
+],
+"tip": "Sticky fingers are guaranteed, so pack a few wipes before heading into the galleries for the scavenger hunt.",
+"host": [
+"Cayuga Museum of History and Art",
+"https://cayugamuseum.org/event/creative-explorers-family-free-day-gumdrop-architecture/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Creative Explorers Family Free Day: Gumdrop Architecture in Auburn",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "203 Genesee St., Auburn, NY 13021",
+"from": "/christmas-events/auburn-ny"
+},
+{
+"slug": "holiday-traditions-at-the-cayuga-museum-rudolph-screening-and-live-auburn-ny",
+"raw_name": "Holiday Traditions at the Cayuga Museum: Rudolph Screening and Live Music",
+"town": "Auburn",
+"tag": "Rudolph on the big screen",
+"venue": "Cayuga Museum of History and Art",
+"street": "203 Genesee St.",
+"loc": "Auburn",
+"zip": "13021",
+"d": [
+[
+"2026-12-13",
+"12:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 12 to 4 pm (Rudolph screening at 12 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"At noon the Carriage House Theater shows the 1964 claymation Rudolph the Red-Nosed Reindeer, a gentle first movie for little ones, while the Four Friends Ladies Quartet sings in the galleries. A local harpist, Denise Oster, plays at 1:30 pm."
+],
+"tip": "Grab seats for Rudolph right at noon, then wander the decorated galleries afterward when the harp music starts.",
+"host": [
+"Cayuga Museum of History and Art",
+"https://cayugamuseum.org/event/2026-holiday-traditions/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Traditions at the Cayuga Museum: Rudolph Screening and Live Music in Auburn",
+"ty": "history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "203 Genesee St., Auburn, NY 13021",
+"from": "/christmas-events/auburn-ny"
+},
+{
+"slug": "kids-club-cocoa-and-carols-manlius-ny",
+"raw_name": "Kids Club: Cocoa and Carols",
+"town": "Manlius",
+"tag": "Holiday event",
+"venue": "Manlius Library",
+"street": "Story Time Room, 1 Arkie Albanese Ave",
+"loc": "Manlius",
+"zip": "13104",
+"d": [
+[
+"2026-12-15",
+"16:00",
+"16:45",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 4 to 4:45 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Ages 5 to 8",
+"body": [
+"Children sip cocoa and join a festive sing-along of holiday carols.",
+"It meets Tuesday, December 15, 2026, from 4:00 to 4:45 p.m. Registration is required, and each child has to be signed up separately. The page lists no price."
+],
+"tip": "At 45 minutes it is a short stop after school, but seats are limited, so register siblings one by one rather than under a single name.",
+"host": [
+"Manlius Library",
+"https://onlib-manilus.libcal.com/event/17874853"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Kids Club: Cocoa and Carols in Manlius",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Story Time Room, 1 Arkie Albanese Ave, Manlius, NY 13104",
+"from": "/christmas-events/manlius-ny"
+},
+{
+"slug": "preschool-story-time-christmas-manlius-ny",
+"raw_name": "Preschool Story Time: Christmas",
+"town": "Manlius",
+"tag": "Holiday story time",
+"venue": "Manlius Library",
+"street": "Story Time Room, 1 Arkie Albanese Ave",
+"loc": "Manlius",
+"zip": "13104",
+"d": [
+[
+"2026-12-23",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 10:30 to 11:30 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Geared to ages 2 1/2 to 5, all welcome, with an adult caregiver",
+"body": [
+"It is planned around children ages 2 and a half to 5, with literacy, thinking and social activities suited to that age.",
+"It meets Wednesday, December 23, 2026, from 10:30 to 11:30 a.m. All ages are welcome, and children must be accompanied by an adult caregiver. The page does not mention registration or a price."
+],
+"tip": "Because all ages are welcome, this is the easier pick if you have a preschooler and a younger sibling in tow two days before Christmas. A full hour is long for some little ones, so sit where you can step out for a break.",
+"host": [
+"Manlius Library",
+"https://onlib-manilus.libcal.com/event/17049210"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Preschool Story Time: Christmas in Manlius",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Story Time Room, 1 Arkie Albanese Ave, Manlius, NY 13104",
+"from": "/christmas-events/manlius-ny"
+},
+{
+"slug": "toddler-story-time-christmas-manlius-ny",
+"raw_name": "Toddler Story Time: Christmas",
+"town": "Manlius",
+"tag": "Holiday story time",
+"venue": "Manlius Library",
+"street": "Story Time Room, 1 Arkie Albanese Ave",
+"loc": "Manlius",
+"zip": "13104",
+"d": [
+[
+"2026-12-22",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 10:30 to 11:30 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Ages 0 to 3 with an adult caregiver",
+"body": [
+"Children from birth to age 3 share stories, rhymes and songs meant to build early language and social skills.",
+"It runs Tuesday, December 22, 2026, from 10:30 to 11:30 a.m. Each child must come with an adult caregiver. The page does not mention registration or a price."
+],
+"tip": "This one is pitched at ages 0 to 3, so older preschoolers will fit better at the Christmas preschool story time the next morning. Plan to sit and sing along with your toddler, since a caregiver has to stay.",
+"host": [
+"Manlius Library",
+"https://onlib-manilus.libcal.com/event/17049120"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Toddler Story Time: Christmas in Manlius",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Story Time Room, 1 Arkie Albanese Ave, Manlius, NY 13104",
+"from": "/christmas-events/manlius-ny"
+}
+],
+"/new-york-events/buffalo/best-christmas-activities": [
+{
+"slug": "christmas-on-ice-cheektowaga-ny",
+"raw_name": "Christmas on Ice",
+"town": "Cheektowaga",
+"tag": "Skate with Santa",
+"venue": "Cheektowaga Recreation Center",
+"street": "2600 Harlem Road",
+"loc": "Cheektowaga",
+"zip": "",
+"d": [
+[
+"2026-12-11",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7 to 9 pm",
+"cost": "Free skating with a donation of new gloves, hats or scarves",
+"free": true,
+"ages": "All ages",
+"body": [
+"Off the ice there are crafts, snacks, games and face painting, and no pre-registration is needed."
+],
+"tip": "Rental skates cost $5, so bring your own if you have them, plus a new hat or pair of gloves for the donation.",
+"host": [
+"Cheektowaga Youth and Recreational Services",
+"https://tocny.org/wp-content/uploads/2026/08/2026-Fall-Brochure-1.pdf"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas on Ice in Cheektowaga",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2600 Harlem Road, Cheektowaga, NY ",
+"from": "/christmas-events/cheektowaga-ny"
+},
+{
+"slug": "sleigh-and-play-at-losson-park-cheektowaga-ny",
+"raw_name": "Sleigh and Play at Losson Park",
+"town": "Cheektowaga",
+"tag": "Wagon ride to see lights",
+"venue": "Losson Community Center",
+"street": "810 Losson Road",
+"loc": "Cheektowaga",
+"zip": "",
+"d": [
+[
+"2026-12-17",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 5 to 8 pm",
+"cost": "$3 per resident, $5 per non-resident",
+"free": false,
+"ages": "All ages",
+"body": [
+"The highlight is a wagon ride to look at Christmas lights, which makes this the one Cheektowaga event built around a lights tour."
+],
+"tip": "Pre-registration is required for this one (program 9519), so sign up through Youth and Recreational Services before the night.",
+"host": [
+"Cheektowaga Youth and Recreational Services",
+"https://tocny.org/wp-content/uploads/2026/08/2026-Fall-Brochure-1.pdf"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Sleigh and Play at Losson Park in Cheektowaga",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "810 Losson Road, Cheektowaga, NY ",
+"from": "/christmas-events/cheektowaga-ny"
+}
+]
+}

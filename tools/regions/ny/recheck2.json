@@ -1,0 +1,31 @@
+{
+ "_": "New York pass 2 host recheck, Dec 10 2026 (docs/state-autopilot.md 3b.4). A plain fetch of each host page every 3 seconds (tools/regions/recheck_hosts.py, recheck2_raw.json). The one sold-out hit (the Rochester Santa story time page) is the host's Holiday Magic Show, another program. Carried: pages the fetch could not read or date (a Facebook page, the Town of Cheektowaga brochure PDF, the Broome County lights ticket page, a library calendar drawn by script, the Town of Lockport page), kept with their event page check. no_free: the host page loaded but does not say free; library calendars read \"No fee listed by the library\". The reused Jones Beach card keeps pass 1's carried check (Ticketmaster page, Nov 26; recheck.json).",
+ "checked": "2026-12-10",
+ "dropped": {
+  "the-polar-express-train-ride-utica-ny": "a Christmas train ride with its own ride page (/christmas-train-rides/new-york/polar-express-train-ride-utica), which the guide links in its trains section, as pass 1 did for Calverton",
+  "north-pole-pancake-party-rochester-ny": "the host closed online registration on December 7 and every person must be registered"
+ },
+ "no_free": [
+  "drop-in-craft-lacing-snowflake-saratoga-springs-ny",
+  "drop-in-craft-snowy-scene-saratoga-springs-ny",
+  "if-you-give-a-mouse-a-cookie-scavenger-hunt-saratoga-springs-ny",
+  "pokemon-club-special-edition-lets-get-ornamental-albany-ny",
+  "say-it-aint-snow-winter-crafts-at-apl-albany-ny",
+  "winter-classics-with-stringwynde-albany-ny",
+  "winterfare-at-wisner-park-elmira-ny",
+  "christmas-carol-karaoke-party-rochester-ny",
+  "genesee-country-village-and-museum-victorian-yuletide-rochester-ny",
+  "gingerbread-houses-with-the-story-book-cook-rochester-ny",
+  "holiday-karaoke-dance-party-rochester-ny",
+  "pre-three-kings-day-celebration-rochester-ny"
+ ],
+ "carried": [
+  "a-very-fairy-christmas-village-albany-ny",
+  "christmas-on-ice-cheektowaga-ny",
+  "sleigh-and-play-at-losson-park-cheektowaga-ny",
+  "broome-county-festival-of-lights-binghamton-ny",
+  "carol-d-simmons-storytime-club-holidays-around-the-world-rochester-ny",
+  "santa-claus-christmas-cottage-at-day-road-park-lockport-ny",
+  "magic-of-lights-drive-thru-holiday-lights-at-jones-beach-wantagh-ny"
+ ]
+}
