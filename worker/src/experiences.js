@@ -843,10 +843,12 @@ export function ldJson(M, url) {
 // guides already rank for (Pittsburgh, Cincinnati, Columbus and others), so this page does not chase them: it takes
 // "experiences", the year, and "to book" (paid things you reserve), which keeps it apart from the free events pages.
 // Titles stay under 60 characters and descriptions under 160, so Google shows them whole.
+// Dec 10 2026: the description leads with "near you" (the near-me searches) and names breakfast with Santa (about 3,400
+// impressions a month across its variants, and the page has the bookable ones), and ends on today, matching the Today tags.
 export function describe(M) {
   const T = M.total;
   return M.season.on
-    ? `${fmtN(T.n)} Christmas experiences to book for kids, families and couples: lights tours, Santa, sleigh rides and holiday cruises. See what is open this weekend.`
+    ? `${fmtN(T.n)} Christmas experiences near you: breakfast with Santa, lights tours, sleigh rides and holiday cruises for kids, families and couples, open to book today.`
     : `Plan Christmas ${M.season.year}: lights tours, Santa, sleigh rides and holiday cruises for kids, families and couples, and how to hear first when dates open.`;
 }
 export function title(M) {
@@ -942,6 +944,10 @@ export function noChatWidget(html) {
   return html.replace(/<script\b[^>]*leadconnectorhq\.com[^>]*>\s*<\/script>/gi, "").replace(/<script\b[^>]*\bsrc="[^"]*msgsndr[^"]*"[^>]*>\s*<\/script>/gi, "")
     .replace("</head>", "<style id=\"rtt-rx-nochat\">chat-widget{display:none!important}</style></head>");
 }
+// One robots tag, ours: noindex for filtered copies, otherwise index with large image previews and full snippets.
+function robotsTag(t, noindex) {
+  return t.replace(/<meta name="robots"[^>]*>/g, "").replace("</head>", noindex ? '<meta name="robots" content="noindex, follow"></head>' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"></head>');
+}
 export async function expServe(request, env, ctx, deps) {
   const u = new URL(request.url), method = request.method;
   if (u.pathname === EXP_PATH + "/") return new Response(null, { status: 301, headers: { location: SITE + EXP_PATH + u.search, "cache-control": "public, max-age=3600" } });
@@ -956,7 +962,7 @@ export async function expServe(request, env, ctx, deps) {
     const hit = await caches.default.match(key);
     if (hit) {
       let t = await hit.text();
-      if (noindex) t = t.replace(/<meta name="robots"[^>]*>/, "").replace("</head>", '<meta name="robots" content="noindex, follow"></head>');
+      if (!isMd) t = robotsTag(t, noindex);
       return new Response(method === "HEAD" ? null : t, { headers: H(isMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8", isMd ? { link: `<${SITE}${EXP_PATH}>; rel="canonical"`, "x-robots-tag": "noindex" } : noindex ? { "x-robots-tag": "noindex, follow" } : {}) });
     }
   } catch (e) {}
@@ -966,7 +972,7 @@ export async function expServe(request, env, ctx, deps) {
     // Data looks broken (refresh outage, stale availability): serve the last good build instead of an empty page.
     try {
       const last = await caches.default.match(lastKey);
-      if (last) return new Response(method === "HEAD" ? null : last.body, { headers: H(isMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8", { "x-rtt-exp": "last-good", ...(isMd || noindex ? { "x-robots-tag": isMd ? "noindex" : "noindex, follow" } : {}) }) });
+      if (last) return new Response(method === "HEAD" ? null : (isMd || typeof last.body !== "string" ? last.body : robotsTag(last.body, noindex)), { headers: H(isMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8", { "x-rtt-exp": "last-good", ...(isMd || noindex ? { "x-robots-tag": isMd ? "noindex" : "noindex, follow" } : {}) }) });
     } catch (e) {}
     return null;
   }
@@ -993,7 +999,7 @@ export async function expServe(request, env, ctx, deps) {
   page = noChatWidget(page);
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "cache-control": "public, max-age=600" } })).catch(() => {}));
   keep(page);
-  if (noindex) page = page.replace("</head>", '<meta name="robots" content="noindex, follow"></head>');
+  page = robotsTag(page, noindex);
   return new Response(method === "HEAD" ? null : page, { headers: H("text/html; charset=utf-8", noindex ? { "x-robots-tag": "noindex, follow" } : {}) });
 }
 
