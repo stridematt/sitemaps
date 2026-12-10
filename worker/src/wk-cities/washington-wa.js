@@ -35,6 +35,8 @@ export default {
   unit: "area",
   // Dec 9 2026 (state autopilot): the state weekend page counts every Washington event this weekend, so it takes in the
   // cards of the state's other guides (serveWeekend, wkPoolMerge); an event on two guides is kept once
+  // Dec 9 2026: the 50 biggest events this weekend (the full list was 2.2 MB), then links to every guide's own weekend page
+  poolTop: 50,
   pool: ["/christmas-events/seattle-wa", "/christmas-events/tacoma-wa", "/christmas-events/eastside-wa", "/christmas-events/north-sound-wa", "/christmas-events/south-king-county-wa", "/christmas-events/central-washington-wa"],
   hub: "spokane-wa", lat: 47.3, lng: -120.8, r: 1, city: "Washington", metro: "seattle", state: "/washington-events/best-christmas-activities",
   hood: (pc, area) => area,
