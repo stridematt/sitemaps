@@ -45,7 +45,7 @@ over by publishing.
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | (this PR) |
+| PR | #1092 |
 | SQL | waiting for Matt: `tools/regions/me/me-all.sql` |
 | Publish (coordinator) | `/maine-events` has no blog collection yet (`?format=json` answers 404): create it, then the state guide, published |
 | Live check, phone check | after publishing |
