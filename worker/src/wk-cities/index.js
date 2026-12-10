@@ -163,6 +163,9 @@ import southMetroCo from "./south-metro-co.js";
 import westMetroCo from "./west-metro-co.js";
 import pikesPeakCo from "./pikes-peak-co.js";
 import coloradoCo from "./colorado-co.js";
+import eastValleyAz from "./east-valley-az.js";
+import westValleyAz from "./west-valley-az.js";
+import arizonaAz from "./arizona-az.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -314,3 +317,5 @@ WK_CITIES.push(oaklandMacombMi, wayneCountyMi);
 WK_CITIES.push(boulderCountyCo, northernColoradoCo, southMetroCo, westMetroCo, pikesPeakCo, coloradoCo);
 // Dec 9 2026: New Jersey region guides and state guide (docs/new-jersey-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northJerseyNj, jerseyShoreNj, southJerseyNj, newJerseyNj);
+// Dec 10 2026: Arizona region guides and the state guide (docs/arizona-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);

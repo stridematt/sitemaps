@@ -1,0 +1,53 @@
+{
+ "checked": "2026-12-10",
+ "dropped": {
+  "sensitive-santa-at-surprise-stadium-az": "every Santa appointment filled, waitlist only (Dec 10)"
+ },
+ "carried": [
+  "a-christmas-carol-at-theater-works-peoria-az",
+  "a-winter-wonderland-with-smores-and-a-winter-princess-litchfield-park-az",
+  "avondazzle-holiday-light-display-avondale-az",
+  "breakfast-with-santa-at-litchfields-litchfield-park-az",
+  "c-town-suitcase-club-snow-day-at-chandler-museum-az",
+  "civic-orchestra-of-tucson-holiday-fantasia-green-valley-az",
+  "decorate-a-christmas-tree-on-fourth-in-benson-az",
+  "douglas-on-ice-az",
+  "gingerbread-houses-n-family-sahuarita-az",
+  "glitter-on-the-green-gilbert-az",
+  "holiday-lights-parade-flagstaff-az",
+  "lakeside-holiday-movie-elf-sahuarita-az",
+  "merry-and-bright-christmas-festival-bisbee-az",
+  "photos-with-santa-at-the-multi-generational-center-apache-junction-az",
+  "santa-at-chandler-fashion-center-az",
+  "santa-photos-and-holiday-walkthrough-at-sundance-park-buckeye-az",
+  "santa-stories-and-story-walk-light-walk-at-aj-library-apache-junction-az",
+  "strolling-with-santa-and-christmas-twilight-tours-at-riordan-flagstaff-az",
+  "winter-crafternoon-and-games-and-legos-at-sierra-vista-public-library-az",
+  "winter-movie-series-flagstaff-az",
+  "world-of-illumination-candy-rush-phoenix-az",
+  "world-of-illumination-reindeer-road-tempe-az"
+ ],
+ "no_free": [
+  "chandler-for-the-holidays-cookies-and-crafts-with-mrs-claus-az",
+  "family-bucket-drumming-holiday-celebration-chandler-az",
+  "hamilton-scavenger-hunt-christmas-chandler-az",
+  "holiday-music-with-coyote-bassoon-ensemble-at-downtown-library-chandler-az",
+  "the-true-star-hometown-christmas-parade-glendale-az",
+  "tombstone-annual-holiday-light-parade-az"
+ ],
+ "dates": {
+  "a-christmas-carol-the-musical-at-fountain-hills-theater-az": {
+   "drop": [
+    "2026-12-20"
+   ],
+   "why": "sold out or held seats only on the box office page (Dec 10)"
+  }
+ },
+ "notes": {
+  "browser": "verified in a browser tab on Dec 10 (the script could not read the page or found no date): a-christmas-carol-the-musical-at-fountain-hills-theater-az, candy-cane-lane-at-peoria-sports-complex-az, fantasy-of-lights-boat-parade-tempe-az, glow-on-monroe-electric-light-parade-buckeye-az, holidays-on-the-square-yule-yall-and-jingle-jam-goodyear-az, nightly-33-foot-tree-light-show-and-holiday-lights-buckeye-az, peoria-holiday-festival-and-tree-lighting-az, queen-creek-cowboy-christmas-and-trade-days-az, winter-magic-ice-skating-rink-sierra-vista-az, and The Rinq (Goodyear special events page)",
+  "old-frontier-christmas-light-tours-in-benson-az": "the recreation page lists the price as $0; kept free",
+  "buckeye": "the three Buckeye cards pointed at the city home page; their host link is now the city holiday activities page, read Dec 10",
+  "winter-magic-ice-skating-rink-sierra-vista-az": "the city now says the rink is open to January 10, 2027 (was January 3)",
+  "flagstaff": "the Flagstaff Chamber page shows a security check to scripts and browsers; carried"
+ }
+}

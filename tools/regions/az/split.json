@@ -1,0 +1,8 @@
+{
+ "_": "Arizona (state autopilot, one pass), Dec 10 2026. Town page slug (without -az) -> guide. Phoenix, Mesa, Scottsdale and Tucson were already city guides (their town pages moved earlier). Tucson takes its suburbs, Scottsdale takes Fountain Hills and Cave Creek; two region guides take the East Valley (with Apache Junction) and the West Valley; the state guide takes the rest (northern, southern and rural Arizona). Kingman, Lake Havasu City and Yuma have no live events and go to the state guide.",
+ "/arizona-events/tucson/best-christmas-activities": "oro-valley marana sahuarita green-valley vail",
+ "/arizona-events/scottsdale/best-christmas-activities": "fountain-hills cave-creek",
+ "/arizona-events/east-valley/best-christmas-activities": "chandler gilbert tempe queen-creek san-tan-valley maricopa apache-junction",
+ "/arizona-events/west-valley/best-christmas-activities": "glendale peoria surprise buckeye goodyear avondale litchfield-park",
+ "/arizona-events/best-christmas-activities": "flagstaff prescott sierra-vista bisbee tombstone benson douglas safford nogales casa-grande kingman lake-havasu-city yuma"
+}
