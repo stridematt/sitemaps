@@ -383,3 +383,8 @@ WK_CITIES.push(northMetroGa, northwestMetroGa, middleGeorgiaGa, georgiaGa);
 WK_CITIES.push(harrisburgHersheyPa, pennsylvaniaPa);
 // Dec 10 2026: the Michigan state guide, pass 2 (docs/michigan-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(michiganMi);
+// Dec 10 2026: Iowa, the Quad Cities and Cedar Rapids and Iowa City region guides and the state guide (docs/iowa-regions.md), pushed after every other city for the same reason.
+import quadCitiesIa from "./quad-cities-ia.js";
+import cedarRapidsIowaCityIa from "./cedar-rapids-iowa-city-ia.js";
+import iowaIa from "./iowa-ia.js";
+WK_CITIES.push(quadCitiesIa, cedarRapidsIowaCityIa, iowaIa);

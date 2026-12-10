@@ -1,0 +1,218 @@
+{
+ "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities": [
+  {
+   "slug": "christmas-in-his-light-cedar-rapids-ia",
+   "raw_name": "Christmas in His Light",
+   "n": "Christmas in His Light",
+   "town": "Cedar Rapids",
+   "loc": "Cedar Rapids",
+   "tag": "Christmas lights",
+   "ty": "lights",
+   "venue": "King of Kings Lutheran Church",
+   "street": "3275 N Center Point Rd",
+   "zip": "52411",
+   "d": [
+    [
+     "2026-12-11",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-14",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-15",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-16",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-24",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-25",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-26",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "17:00",
+     "21:00",
+     ""
+    ]
+   ],
+   "when": "Nightly through December 27, 2026, 5 to 9 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "A drive-up light show set to music at King of Kings Lutheran Church on North Center Point Road. You watch from the car and tune the radio to the show&rsquo;s FM station for the soundtrack.",
+    "Cedar Rapids Tourism lists it as free, nightly from 5 to 9 pm through December 27, and the church describes it as a celebration of the birth of Jesus."
+   ],
+   "tip": "Pajamas and a thermos in the car work well here: the show plays through your own radio, so nobody has to get out.",
+   "host": [
+    "Cedar Rapids Tourism",
+    "https://www.hellocedarrapids.com/events-calendar/christmas-in-his-light/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "signup": "No sign-up",
+   "geo": "3275 N Center Point Rd, Cedar Rapids, IA 52411",
+   "from": "/christmas-events/cedar-rapids-ia"
+  }
+ ],
+ "/iowa-events/quad-cities/best-christmas-activities": [
+  {
+   "slug": "letters-to-the-north-pole-davenport-ia",
+   "raw_name": "Letters to the North Pole",
+   "town": "Davenport",
+   "tag": "Santa visit",
+   "venue": "The River's Edge",
+   "street": "700 W River Dr",
+   "loc": "Davenport",
+   "zip": "52802",
+   "d": [
+    [
+     "2026-11-28",
+     "10:00",
+     "",
+     "2026-12-13"
+    ]
+   ],
+   "when": "Saturday, November 28, 2026 to Sunday, December 13, 2026 (drop-off period)",
+   "cost": "No fee listed",
+   "free": false,
+   "ages": "Kids of all ages",
+   "body": [
+    "Davenport Parks and Recreation takes letters to Santa at three drop-off spots through Sunday, December 13: The River&rsquo;s Edge at 700 W. River Drive, the Fejervary Learning Center at 1800 W. 12th Street and the Vander Veer Conservatory at 215 W. Central Park Avenue.",
+    "Kids of all ages can drop a letter, then watch the mailbox for a reply."
+   ],
+   "tip": "Write a clear return address on the letter so Santa's helpers can reply.",
+   "host": [
+    "Davenport Parks and Recreation",
+    "https://davenportiowa.com/freefamilyfun"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "ty": "santa",
+   "from": "/christmas-events/davenport-ia",
+   "n": "Letters to the North Pole in Davenport",
+   "signup": "Details on the host&rsquo;s page",
+   "geo": "700 W River Dr, Davenport, IA 52802"
+  }
+ ],
+ "/iowa-events/best-christmas-activities": [
+  {
+   "slug": "superhero-christmas-rescue-mission-dubuque-ia",
+   "raw_name": "Superhero Christmas Rescue Mission",
+   "town": "Dubuque",
+   "tag": "Holiday event",
+   "venue": "Goose and Giggles Play Cafe",
+   "street": "3339 Hillcrest Rd",
+   "loc": "Dubuque",
+   "zip": "52002",
+   "d": [
+    [
+     "2026-12-13",
+     "09:00",
+     "11:00",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, 9 to 11 am",
+   "cost": "$25 per child",
+   "free": false,
+   "ages": "Kids",
+   "body": [
+    "Goose and Giggles Play Cafe on Hillcrest Road runs a Superhero Christmas Rescue Mission on Sunday, December 13 from 9 to 11 am: a costumed superhero needs help saving Christmas, and the kids are the recruits.",
+    "The morning runs as a story, from hero training and an obstacle course to tracking clues around the cafe, then a dance party, a themed activity, photos with the hero and a take-home surprise. Tickets are sold per child."
+   ],
+   "tip": "Book early, because the cafe caps ticket numbers so that every child gets time with the superhero.",
+   "host": [
+    "Goose and Giggles Play Cafe",
+    "https://gooseandgigglesplaycafe.com/products/superhero-christmas-rescue-mission-december-13"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "ty": "outing",
+   "from": "/christmas-events/dubuque-ia",
+   "n": "Superhero Christmas Rescue Mission in Dubuque",
+   "signup": "Details on the host&rsquo;s page",
+   "geo": "3339 Hillcrest Rd, Dubuque, IA 52002"
+  }
+ ]
+}

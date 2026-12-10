@@ -11705,6 +11705,22 @@ Object.assign(VA_GUIDE_NAMES, { "/georgia-events/best-christmas-activities": "Ge
   "/georgia-events/atlanta/best-christmas-activities": "Atlanta", "/georgia-events/savannah/best-christmas-activities": "Savannah",
   "/georgia-events/athens/best-christmas-activities": "Athens" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:georgia|"));   // Georgia guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Iowa in one pass; docs/iowa-regions.md): 16 town pages go to the Des Moines city guide,
+   two region guides (Davenport and the Quad Cities; Cedar Rapids and Iowa City) and the state guide, and /christmas-events/iowa
+   to the state guide, each redirect waiting until its guide is live (guardMerge). Des Moines's own town page moved to its guide
+   earlier. "-ia" has no foreign look-alike town pages in D1. Kept apart from the other states' blocks so concurrent state
+   branches merge cleanly. */
+guardMerge("ia", {
+  "/iowa-events/des-moines/best-christmas-activities": ["ankeny", "altoona", "johnston", "waukee"],
+  "/iowa-events/quad-cities/best-christmas-activities": ["davenport", "bettendorf"],
+  "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities": ["cedar-rapids", "iowa-city", "amana"],
+  "/iowa-events/best-christmas-activities": ["dubuque", "ames", "cedar-falls", "waterloo", "council-bluffs", "sioux-city", "newton", "ottumwa"]
+}, "iowa", "/iowa-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/iowa-events/best-christmas-activities": "Iowa",
+  "/iowa-events/quad-cities/best-christmas-activities": "Davenport and the Quad Cities",
+  "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities": "Cedar Rapids and Iowa City",
+  "/iowa-events/des-moines/best-christmas-activities": "Des Moines" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:iowa|"));   // Iowa guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

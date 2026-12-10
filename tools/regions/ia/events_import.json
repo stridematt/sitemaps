@@ -1,0 +1,1786 @@
+{
+ "/iowa-events/quad-cities/best-christmas-activities": [
+  {
+   "slug": "breakfast-with-santa-at-the-landing-bettendorf-ia",
+   "raw_name": "Breakfast with Santa at The Landing",
+   "town": "Bettendorf",
+   "tag": "Breakfast with Santa",
+   "venue": "The Landing Ice Rink",
+   "street": "2255 Middle Rd",
+   "loc": "Bettendorf",
+   "zip": "52722",
+   "d": [
+    [
+     "2026-12-19",
+     "08:00",
+     "10:45",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "08:00",
+     "10:45",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 19 or Sunday, December 20, 2026, seatings 8 am to 9:15 am or 9:30 am to 10:45 am. Register by December 13",
+   "cost": "Registration required by December 13, see Bettendorf Parks and Recreation",
+   "free": false,
+   "ages": "Families",
+   "body": [
+    "Along with breakfast and a visit with Santa, families get ice skating, cookie decorating and hot chocolate, which makes it more of a full morning out than a quick photo stop."
+   ],
+   "tip": "Pick the 8 am seating if you want the freshest ice, and bring gloves and a helmet for little skaters.",
+   "host": [
+    "Bettendorf Parks and Recreation",
+    "https://www.bettendorf.org/news_detail_T11_R516.php"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Breakfast with Santa at The Landing in Bettendorf",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "2255 Middle Rd, Bettendorf, IA 52722",
+   "from": "/christmas-events/bettendorf-ia"
+  },
+  {
+   "slug": "holiday-jammie-jam-bettendorf-ia",
+   "raw_name": "Holiday Jammie Jam",
+   "town": "Bettendorf",
+   "tag": "Pajama sing-along",
+   "venue": "Family Museum Great Hall",
+   "street": "2900 Learning Campus Dr",
+   "loc": "Bettendorf",
+   "zip": "52722",
+   "d": [
+    [
+     "2026-12-18",
+     "18:30",
+     "19:30",
+     ""
+    ]
+   ],
+   "when": "Friday, December 18, 2026, 6:30 pm to 7:30 pm, doors at 6 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "Families",
+   "body": [
+    "It is a free, low-key evening that fits right before bedtime, and the holiday windows are on display in the same building."
+   ],
+   "tip": "Doors open at 6 pm. Come in pajamas and a warm coat and the kids can go straight to bed on the drive home.",
+   "host": [
+    "Family Museum",
+    "https://www.bettendorf.org/news_detail_T11_R516.php"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Holiday Jammie Jam in Bettendorf",
+   "ty": "show",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "2900 Learning Campus Dr, Bettendorf, IA 52722",
+   "from": "/christmas-events/bettendorf-ia"
+  },
+  {
+   "slug": "nostalgic-holiday-displays-and-train-mountain-bettendorf-ia",
+   "raw_name": "Nostalgic Holiday Displays and Train Mountain",
+   "town": "Bettendorf",
+   "tag": "Holiday windows and trains",
+   "venue": "Family Museum",
+   "street": "2900 Learning Campus Dr",
+   "loc": "Bettendorf",
+   "zip": "52722",
+   "d": [
+    [
+     "2026-11-27",
+     "",
+     "",
+     "2026-12-24"
+    ]
+   ],
+   "when": "Friday, November 27 to Thursday, December 24, 2026, during Family Museum hours (Monday to Thursday 9 am to 6 pm, Friday and Saturday 9 am to 5 pm, closed Sundays)",
+   "cost": "Included with Family Museum admission",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Train fans should head straight for the dual train mountain scene, and the ornament drop is a hit with toddlers who like to watch things fall."
+   ],
+   "tip": "The museum is closed on Sundays, so plan a weekday after school or a Saturday morning visit.",
+   "host": [
+    "Family Museum",
+    "https://www.bettendorf.org/news_detail_T11_R516.php"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Nostalgic Holiday Displays and Train Mountain in Bettendorf",
+   "ty": "train",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "2900 Learning Campus Dr, Bettendorf, IA 52722",
+   "from": "/christmas-events/bettendorf-ia"
+  },
+  {
+   "slug": "christmas-at-the-movies-rock-island-il",
+   "raw_name": "Christmas at the Movies",
+   "town": "Rock Island",
+   "tag": "Holiday show",
+   "venue": "Downtown Library",
+   "street": "Community Room, 401 19th St",
+   "loc": "Rock Island",
+   "zip": "61201",
+   "d": [
+    [
+     "2026-12-16",
+     "14:00",
+     "15:00",
+     ""
+    ]
+   ],
+   "when": "Wednesday, December 16, 2026, 2 to 3 pm",
+   "cost": "No fee listed",
+   "free": false,
+   "ages": "Adults, families and everyone",
+   "body": [
+    "The afternoon includes a newsreel, a cartoon, previews, theater announcements and a feature movie that runs a little over 20 minutes. Everything is Christmas themed.",
+    "The whole program runs about 40 minutes and is served with homemade Christmas cookies. It is listed for Wednesday, December 16, 2026, from 2:00 to 3:00 pm in the Downtown Library&rsquo;s Community Room, and the library tags it for adults, families and everyone."
+   ],
+   "tip": "The show is about 40 minutes, a good length for kids who do not sit through a full movie.",
+   "host": [
+    "Rock Island Public Library",
+    "https://www.rockislandlibrary.org/event/1950s-christmas-movies-27011"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Christmas at the Movies in Rock Island",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Community Room, 401 19th St, Rock Island, IA 61201",
+   "from": "/christmas-events/davenport-ia"
+  },
+  {
+   "slug": "christmas-crafts-davenport-ia",
+   "raw_name": "Christmas Crafts",
+   "town": "Davenport",
+   "tag": "Holiday crafts",
+   "venue": "Davenport Public Library",
+   "street": "Eastern Branch, 6000 Eastern Ave",
+   "loc": "Davenport",
+   "zip": "52807",
+   "d": [
+    [
+     "2026-12-21",
+     "15:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Monday, December 21, 2026, 3 to 4 pm",
+   "cost": "No price listed on the organizer&rsquo;s page",
+   "free": false,
+   "ages": "Kids ages 0 to 11",
+   "body": [
+    "The library asks families to sign up ahead so there are enough supplies for every child.",
+    "The session is Monday, December 21, 2026, from 3 to 4 PM. It is listed for kids from birth to age 11, and registration is required. Sign-up opens at 3 PM on Monday, December 14."
+   ],
+   "tip": "Registration does not open until 3 PM on December 14, exactly one week before, so set a reminder. Coming four days before Christmas, it is a handy way for kids to finish a last homemade gift for a grandparent.",
+   "host": [
+    "Davenport Public Library",
+    "https://davenportlibrary.libcal.com/event/17323124"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Christmas Crafts in Davenport",
+   "ty": "crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Eastern Branch, 6000 Eastern Ave, Davenport, IA 52807",
+   "from": "/christmas-events/davenport-ia"
+  },
+  {
+   "slug": "fejervary-holiday-lights-davenport-ia",
+   "raw_name": "Fejervary Holiday Lights 2026",
+   "town": "Davenport",
+   "tag": "Holiday lights",
+   "venue": "Fejervary Park",
+   "street": "1800 W 12th St",
+   "loc": "Davenport",
+   "zip": "52804",
+   "d": [
+    [
+     "2026-11-28",
+     "17:00",
+     "",
+     "2027-01-03"
+    ]
+   ],
+   "when": "Saturday, November 28, 2026 to Sunday, January 3, 2027 (nightly, a new 15-minute show starts every 30 minutes from 5 pm), 5 to 9:30 pm",
+   "cost": "No fee listed",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "A new light show starts every 30 minutes at Fejervary Park, beginning at 5 p.m. and running until the last one at 9:30 p.m. Each lasts about 15 minutes, the lights are synced to music, and the soundtrack plays on FM 107.5, so you listen from the car or the grass. The City of Davenport Parks and Recreation runs it every night from Saturday, Nov 28, 2026 through Sunday, Jan 3, 2027.",
+    "This is a park-and-watch show, not a drive-through or walk-through. Pick a spot, tune the radio and wait for the next start time. The city flags that the show may trigger seizures for people with photosensitive epilepsy, so read that note first if it applies to your family. Parking and viewing areas are mapped on the city&rsquo;s Holiday Lights page, and the page does not list a ticket price, so check it before you go."
+   ],
+   "tip": "Bring FM 107.5 on the car radio for the music. The show may affect people with photosensitive epilepsy.",
+   "host": [
+    "Davenport Parks and Recreation",
+    "https://davenportiowa.com/freefamilyfun"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Fejervary Holiday Lights in Davenport",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1800 W 12th St, Davenport, IA 52804",
+   "from": "/christmas-events/davenport-ia"
+  },
+  {
+   "slug": "new-years-eve-eve-davenport-ia",
+   "raw_name": "New Year's Eve Eve",
+   "town": "Davenport",
+   "tag": "Holiday event",
+   "venue": "Davenport Public Library",
+   "street": "Fairmount Branch, 3000 N Fairmount St",
+   "loc": "Davenport",
+   "zip": "52804",
+   "d": [
+    [
+     "2026-12-30",
+     "11:30",
+     "12:30",
+     ""
+    ]
+   ],
+   "when": "Wednesday, December 30, 2026, 11:30 am to 12:30 pm",
+   "cost": "No fee listed",
+   "free": false,
+   "ages": "Families with children ages 0 to 18",
+   "body": [
+    "The celebration includes a countdown to noon, so even toddlers can take part in the festivities.",
+    "The LibCal listing shows the program for Wednesday, December 30, 2026, from 11:30 am to 12:30 pm in the meeting room at the Fairmount branch. It is designed for families with children from birth to age 18, which means older and younger siblings can come together."
+   ],
+   "tip": "Contact the library&rsquo;s youth services staff with questions about accommodations.",
+   "host": [
+    "Davenport Public Library",
+    "https://davenportlibrary.libcal.com/event/17226690"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "New Year&rsquo;s Eve Eve in Davenport",
+   "ty": "outing",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Fairmount Branch, 3000 N Fairmount St, Davenport, IA 52804",
+   "from": "/christmas-events/davenport-ia"
+  },
+  {
+   "slug": "noon-years-eve-glow-skate-davenport-ia",
+   "raw_name": "Noon Year's Eve Glow Skate",
+   "town": "Davenport",
+   "tag": "Holiday crafts",
+   "venue": "The River's Edge",
+   "street": "700 W River Dr",
+   "loc": "Davenport",
+   "zip": "52802",
+   "d": [
+    [
+     "2026-12-31",
+     "11:00",
+     "13:00",
+     ""
+    ]
+   ],
+   "when": "Thursday, December 31, 2026, 11 am to 1 pm",
+   "cost": "$6 admission plus tax, skate rental $3.50",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The event takes place during public skate on Thursday, December 31, 2026, from 11:00 am to 1:00 pm, with glow skating under party lights.",
+    "The Figure Skating Club of the Quad Cities leads crafts and activities for all ages. Participants are encouraged to wear their favorite holiday attire. Admission is $6 plus tax, and skate rental is $3.50."
+   ],
+   "tip": "Skate rental is $3.50 on top of admission. Wear festive clothes if you like.",
+   "host": [
+    "Davenport Parks and Recreation",
+    "https://davenportiowa.com/freefamilyfun"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Noon Year&rsquo;s Eve Glow Skate in Davenport",
+   "ty": "lights crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "700 W River Dr, Davenport, IA 52802",
+   "from": "/christmas-events/davenport-ia"
+  },
+  {
+   "slug": "skate-with-santa-davenport-ia",
+   "raw_name": "Skate with Santa",
+   "town": "Davenport",
+   "tag": "Santa visit",
+   "venue": "The River's Edge",
+   "street": "700 W River Dr",
+   "loc": "Davenport",
+   "zip": "52802",
+   "d": [
+    [
+     "2026-12-19",
+     "14:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 19, 2026, 2 to 4 pm",
+   "cost": "$6 admission plus tax, skate rental $3.50",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The snack counter sells seasonal treats, and children can do holiday crafts alongside members of the Figure Skating Club of the Quad Cities.",
+    "Entry costs $6 plus tax and renting skates adds $3.50. Skaters of every age may come, and everyone is invited to dress up for the season, for example in an ugly sweater, silly scarves, mittens, a headband or a costume."
+   ],
+   "tip": "Feel free to dress festively and bring gloves for the rink. Skate rental is $3.50.",
+   "host": [
+    "Davenport Parks and Recreation",
+    "https://davenportiowa.com/freefamilyfun"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Skate with Santa in Davenport",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "700 W River Dr, Davenport, IA 52802",
+   "from": "/christmas-events/davenport-ia"
+  },
+  {
+   "slug": "teen-movie-and-craft-home-alone-and-gingerbread-houses-davenport-ia",
+   "raw_name": "Teen Movie and Craft: Home Alone and Gingerbread Houses",
+   "town": "Davenport",
+   "tag": "Holiday crafts",
+   "venue": "Davenport Public Library",
+   "street": "Eastern Branch, 6000 Eastern Ave",
+   "loc": "Davenport",
+   "zip": "52807",
+   "d": [
+    [
+     "2026-12-12",
+     "14:00",
+     "16:30",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 2 to 4:30 pm",
+   "cost": "No fee listed",
+   "free": false,
+   "ages": "Teens ages 11 to 19",
+   "body": [
+    "Participants watch the original Home Alone, rated PG with a runtime of 102 minutes, while they make gingerbread houses and drink hot chocolate.",
+    "The program is for teens only, ages 11 to 19, and registration is required. It runs Saturday, December 12, 2026, from 2:00 to 4:30 pm in Meeting Room B. Questions can go to the library staff member named on the event page."
+   ],
+   "tip": "Registration is required and the program is for ages 11 to 19 only.",
+   "host": [
+    "Davenport Public Library",
+    "https://davenportlibrary.libcal.com/event/17264403"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Teen Movie and Craft: Home Alone and Gingerbread Houses in Davenport",
+   "ty": "show crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Eastern Branch, 6000 Eastern Ave, Davenport, IA 52807",
+   "from": "/christmas-events/davenport-ia"
+  },
+  {
+   "slug": "the-polar-express-pajama-party-davenport-ia",
+   "raw_name": "The Polar Express Pajama Party",
+   "town": "Davenport",
+   "tag": "Holiday event",
+   "venue": "Putnam Museum and Science Center",
+   "street": "1717 W 12th St",
+   "loc": "Davenport",
+   "zip": "52804",
+   "d": [
+    [
+     "2026-12-18",
+     "12:00",
+     "",
+     "2026-12-20"
+    ]
+   ],
+   "when": "Friday, December 18, 2026 to Sunday, December 20, 2026 (daily; movie showings at 1:30, 4:00 and 6:30 PM each day), noon to 8 pm",
+   "cost": "$20 event only, $25 movie and event, VIP $60, Ultimate VIP $85",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Kids can watch The Polar Express on the Giant Screen, ride a Polar Express train through the Grand Lobby and hunt for reindeer by flashlight in the darkened museum. There is also a Shimmer Salon for makeovers, a hot chocolate bar, Santa&rsquo;s Science Lab and Claus&rsquo; Crazy Conveyor Belt, where each child picks up a free toy.",
+    "It runs December 18, 19 and 20, 2026, from noon to 8 PM, with movie showings at 1:30, 4:00 and 6:30 PM each day. Tickets are $20 for the event without the film and $25 with the movie; limited VIP tickets at $60 add early entry, popcorn and a pop without the line and a copy of the book Dinosaur Christmas, and the $85 Ultimate VIP adds a party blanket and unlimited train rides. You book by choosing a movie time, or Event Only for your day."
+   ],
+   "tip": "Pack a flashlight for each child, since the reindeer hunt takes place in the dark museum. Choose your movie time when you buy, and consider the 1:30 or 4:00 PM showing for little ones because the 6:30 PM film runs close to the 8 PM closing.",
+   "host": [
+    "Putnam Museum and Science Center",
+    "https://www.putnam.org/events/polar-express-pajama-party-2026"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "The Polar Express Pajama Party in Davenport",
+   "ty": "train",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1717 W 12th St, Davenport, IA 52804",
+   "from": "/christmas-events/davenport-ia"
+  }
+ ],
+ "/iowa-events/best-christmas-activities": [
+  {
+   "slug": "baby-its-cold-outside-cedar-falls-ia",
+   "raw_name": "Baby It’s Cold Outside",
+   "town": "Cedar Falls",
+   "tag": "Ice carving and trolleys",
+   "venue": "Community Main Street, Cedar Falls Downtown District and River Place Plaza",
+   "street": "Cedar Falls",
+   "loc": "Cedar Falls",
+   "zip": "50613",
+   "d": [
+    [
+     "2026-12-17",
+     "18:00",
+     "20:00",
+     ""
+    ]
+   ],
+   "when": "Thursday, December 17, 2026, 6 to 8 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "S&rsquo;mores are served on River Place Plaza, and both the Holly Trolley and the horse drawn trolley run that night, with Santa&rsquo;s Workshop open from 6 to 8 pm."
+   ],
+   "tip": "Bundle up and get a spot near the carver early, the chainsaw part is the show and it moves fast.",
+   "host": [
+    "Community Main Street",
+    "https://www.communitymainstreet.org/events/holiday-hoopla"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Baby It&rsquo;s Cold Outside in Cedar Falls",
+   "ty": "train",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "Cedar Falls, IA 50613",
+   "from": "/christmas-events/cedar-falls-ia"
+  },
+  {
+   "slug": "reindeer-games-cedar-falls-ia",
+   "raw_name": "Reindeer Games",
+   "town": "Cedar Falls",
+   "tag": "Kids games downtown",
+   "venue": "Community Main Street, Cedar Falls Downtown District",
+   "street": "Cedar Falls",
+   "loc": "Cedar Falls",
+   "zip": "50613",
+   "d": [
+    [
+     "2026-12-12",
+     "10:00",
+     "12:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 10 am to 12 pm",
+   "cost": "No fee listed by Community Main Street",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Expect games, activities and treats for all ages, and Santa&rsquo;s Workshop on River Place Plaza is open for visits during the same 10 am to noon window."
+   ],
+   "tip": "Pair the games with a stop at Santa&rsquo;s Workshop on the plaza, since both run at the same time that morning.",
+   "host": [
+    "Community Main Street",
+    "https://www.communitymainstreet.org/events/holiday-hoopla"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Reindeer Games in Cedar Falls",
+   "ty": "outing",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Cedar Falls, IA 50613",
+   "from": "/christmas-events/cedar-falls-ia"
+  },
+  {
+   "slug": "a-nutcracker-storytime-at-firefly-council-bluffs-ia",
+   "raw_name": "A Nutcracker Storytime at Firefly",
+   "town": "Council Bluffs",
+   "tag": "Storytime",
+   "venue": "Firefly",
+   "street": "830 N 14th St Suite 201",
+   "loc": "Council Bluffs",
+   "zip": "51503",
+   "d": [
+    [
+     "2026-12-22",
+     "17:00",
+     "",
+     ""
+    ]
+   ],
+   "when": "Tuesday, December 22, 2026, 5 pm (A light dinner starts at 5 pm and the storytime starts at 5:30 pm; no end time is printed.)",
+   "cost": "Price not listed",
+   "free": false,
+   "ages": "Families",
+   "body": [
+    "Firefly in Council Bluffs hosts A Nutcracker Storytime on Tuesday, December 22, 2026, at 830 North 14th Street, Suite 201. A light dinner starts at 5 pm and the storytime begins at 5:30 pm. The American Midwest Ballet visits to present the Nutcracker story for families.",
+    "The Visit Council Bluffs listing calls it a special holiday treat and invites families to make some memories and celebrate the season. It names Joycelyn Hardy as the host, prints no end time, price or age range, and gives no word on registration, so contact Firefly before you go."
+   ],
+   "tip": "Arrive by 5 pm if you want the light dinner before the 5:30 pm storytime.",
+   "host": [
+    "Firefly",
+    "https://www.unleashcb.com/events/a_nutcracker_storytime/2026-12-22/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": false,
+   "n": "A Nutcracker Storytime at Firefly in Council Bluffs",
+   "ty": "show crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "830 N 14th St Suite 201, Council Bluffs, IA 51503",
+   "from": "/christmas-events/council-bluffs-ia"
+  },
+  {
+   "slug": "free-community-christmas-party-at-js-coffee-and-donuts-council-bluffs-ia",
+   "raw_name": "Free Community Christmas Party at J's Coffee & Donuts",
+   "town": "Council Bluffs",
+   "tag": "Santa visit",
+   "venue": "J's Coffee & Donuts",
+   "street": "149 W Broadway",
+   "loc": "Council Bluffs",
+   "zip": "51503",
+   "d": [
+    [
+     "2026-12-13",
+     "14:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, 2 to 4 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "J&rsquo;s Coffee &amp; Donuts and My Nurse Healthcare, LLC hold their annual Free Community Christmas Party on Sunday, December 13, 2026, from 2 to 4 pm at 149 West Broadway on the 100 block of Council Bluffs. Families can decorate cookies and ornaments, which is open to all ages, and enjoy a hot cocoa bar.",
+    "The listing promises a special guest appearance from Santa and calls the party a free event. Visit Council Bluffs carries the listing, which says the party is annual, so families who went before can expect the same format. There is no registration noted on the listing."
+   ],
+   "tip": "Come hungry for cookie decorating and bring the kids for a Santa visit.",
+   "host": [
+    "J&rsquo;s Coffee &amp; Donuts and My Nurse Healthcare, LLC",
+    "https://www.unleashcb.com/events/free_community_christmas_party/2026-12-13/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": true,
+   "n": "Free Community Christmas Party at J&rsquo;s Coffee &amp; Donuts in Council Bluffs",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "149 W Broadway, Council Bluffs, IA 51503",
+   "from": "/christmas-events/council-bluffs-ia"
+  },
+  {
+   "slug": "pace-childrens-choir-winter-concert-at-the-hoff-center-council-bluffs-ia",
+   "raw_name": "PACE Children's Choir Winter Concert at the Hoff Center",
+   "town": "Council Bluffs",
+   "tag": "Holiday show",
+   "venue": "Hoff Family Arts & Culture Center",
+   "street": "1001 S 6th St",
+   "loc": "Council Bluffs",
+   "zip": "51503",
+   "d": [
+    [
+     "2026-12-12",
+     "10:00",
+     "12:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 10 am to noon",
+   "cost": "Price not listed",
+   "free": false,
+   "ages": "Families",
+   "body": [
+    "The PACE Children&rsquo;s Choir performs a holiday concert on Saturday, December 12, 2026, from 10 am to noon at the Hoff Family Arts &amp; Culture Center, 1001 South 6th Street in Council Bluffs. The Visit Council Bluffs listing describes a children&rsquo;s choir concert and says it is sponsored by Dick Miller and Family.",
+    "The listing prints no price or age range, so check with PACE Arts about tickets before you go. The same Hoff Center hosts the Family Gingerbread House Competition on December 9, which is already on this page, so families can plan two arts center outings in one week."
+   ],
+   "tip": "Check ticket details with PACE Arts, since no price is printed.",
+   "host": [
+    "PACE Arts",
+    "https://www.unleashcb.com/events/pace_childrens_choir_winter_concert/2026-12-12/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": false,
+   "n": "PACE Children&rsquo;s Choir Winter Concert at the Hoff Center in Council Bluffs",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1001 S 6th St, Council Bluffs, IA 51503",
+   "from": "/christmas-events/council-bluffs-ia"
+  },
+  {
+   "slug": "santa-and-mrs-claus-jump-event-at-the-hub-trampoline-park-council-bluffs-ia",
+   "raw_name": "Santa and Mrs. Claus Jump Event at The Hub Trampoline Park",
+   "town": "Council Bluffs",
+   "tag": "Santa visit",
+   "venue": "The Hub Trampoline Park",
+   "street": "7 S 4th St",
+   "loc": "Council Bluffs",
+   "zip": "51503",
+   "d": [
+    [
+     "2026-12-13",
+     "14:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, 2 to 4 pm",
+   "cost": "$25",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The Hub Trampoline Park holds a Santa and Mrs. Claus Jump Event on Sunday, December 13, 2026, from 2 to 4 pm at 7 South Fourth Street in Council Bluffs. Kids get two hours of jumping, a festive Santa Slushy and a Christmas cupcake. Santa and Mrs. Claus are there from 3 to 4 pm for a meet and greet and photos.",
+    "The Visit Council Bluffs listing prints a price of $25 and invites families to wear their Christmas spirit. It gives no age range or ticket link, so check with The Hub about waivers and age rules before you go. The listing is the source for all details on this page."
+   ],
+   "tip": "Time your photos for 3 to 4 pm, when Santa and Mrs. Claus are there.",
+   "host": [
+    "The Hub",
+    "https://www.unleashcb.com/events/santa_mrs_claus_jump_event/2026-12-13/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": false,
+   "n": "Santa and Mrs. Claus Jump Event at The Hub Trampoline Park in Council Bluffs",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "7 S 4th St, Council Bluffs, IA 51503",
+   "from": "/christmas-events/council-bluffs-ia"
+  },
+  {
+   "slug": "syrup-with-santa-at-crescent-hill-at-hitchcock-honey-creek-ia",
+   "raw_name": "Syrup with Santa at Crescent Hill at Hitchcock",
+   "town": "Honey Creek",
+   "tag": "Santa visit",
+   "venue": "Crescent Hill at Hitchcock",
+   "street": "17026 Snowhill Ln",
+   "loc": "Honey Creek",
+   "zip": "51542",
+   "d": [
+    [
+     "2026-12-23",
+     "09:30",
+     "11:30",
+     ""
+    ]
+   ],
+   "when": "Wednesday, December 23, 2026, 9:30 to 11:30 am",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Pottawattamie Conservation Foundation hosts Syrup with Santa on Wednesday, December 23, 2026, from 9:30 to 11:30 am at Crescent Hill at Hitchcock, the former Mt. Crescent Ski Area, at 17026 Snowhill Lane in Honey Creek. Families get a visit from Santa and his helper elf and a free community pancake breakfast.",
+    "The listing promises a snowy backdrop for your photo with Santa, with pancakes served by volunteer board members of the foundation. Free will donations are encouraged and will raise funds for a terrain park tow rope. Honey Creek is in the Loess Hills north of Council Bluffs, and the details come from the Visit Council Bluffs events calendar."
+   ],
+   "tip": "Dress warmly, since the photo spot is a snowy outdoor backdrop.",
+   "host": [
+    "Pottawattamie Conservation Foundation",
+    "https://www.unleashcb.com/events/syrup_with_santa/2026-12-23/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": true,
+   "n": "Syrup with Santa at Crescent Hill at Hitchcock in Honey Creek",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "17026 Snowhill Ln, Honey Creek, IA 51542",
+   "from": "/christmas-events/council-bluffs-ia"
+  },
+  {
+   "slug": "pancakes-with-santa-at-the-waterloo-convention-center-ia",
+   "raw_name": "Pancakes with Santa at the Waterloo Convention Center",
+   "town": "Waterloo",
+   "tag": "Breakfast with Santa",
+   "venue": "200 West 4th Street",
+   "street": "200 West 4th Street",
+   "loc": "Waterloo",
+   "zip": "50701",
+   "d": [
+    [
+     "2026-12-13",
+     "09:30",
+     "11:30",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, 9:30 to 11:30 am",
+   "cost": "$12 adults, $6 kids, under 2 free",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Pancakes with Santa is a Sunday morning pancake breakfast at the Waterloo Convention Center downtown. Santa visits during the meal. Reservations are required.",
+    "The Waterloo Convention Center is downtown Waterloo&rsquo;s event venue on West 4th Street, and it hosts this breakfast each December."
+   ],
+   "tip": "Reserve early; it is required.",
+   "host": [
+    "Waterloo Convention Center",
+    "https://www.eventbrite.com/e/2026-pancakes-with-santa-tickets-2004246719892"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": false,
+   "n": "Pancakes with Santa at the Waterloo Convention Center",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "200 West 4th Street, Waterloo, IA 50701",
+   "from": "/christmas-events/waterloo-ia"
+  },
+  {
+   "slug": "a-christmas-carol-dubuque-ia",
+   "raw_name": "A Christmas Carol",
+   "town": "Dubuque",
+   "tag": "Holiday show",
+   "venue": "Five Flags Theater",
+   "street": "405 Main Street",
+   "loc": "Dubuque",
+   "zip": "52001",
+   "d": [
+    [
+     "2026-12-12",
+     "15:00",
+     "",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 3 pm",
+   "cost": "See the host page for prices",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The venue listing shows a 3 pm start."
+   ],
+   "tip": "The 3 pm matinee is now the only show here, since the 7:30 pm performance was canceled. Outer doors open at 2 pm.",
+   "host": [
+    "Five Flags Center",
+    "https://www.fiveflagscenter.com/location/five-flags-theater?ev=738"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "A Christmas Carol in Dubuque",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "405 Main Street, Dubuque, IA 52001",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "candy-houses-holy-cross-ia",
+   "raw_name": "Candy Houses",
+   "town": "Holy Cross",
+   "tag": "Holiday crafts",
+   "venue": "Holy Cross Branch",
+   "street": "895 Main Street",
+   "loc": "Holy Cross",
+   "zip": "52053",
+   "d": [
+    [
+     "2026-12-14",
+     "17:00",
+     "18:00",
+     ""
+    ]
+   ],
+   "when": "Monday, December 14, 2026, 5 to 6 pm",
+   "cost": "Check the host&rsquo;s page",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The library provides graham crackers, icing and lots of candy, and children bring the imagination.",
+    "The program lasts one hour and is listed for all ages. It is a relaxed hands-on activity to get into the holiday spirit, and similar sessions run at other branches in the district during December."
+   ],
+   "tip": "Check the library calendar page for any sign-up details before you go.",
+   "host": [
+    "Dubuque County Library District",
+    "https://www.dubcolib.org/event/candy-houses-16/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Candy Houses in Holy Cross",
+   "ty": "crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "895 Main Street, Holy Cross, IA 52053",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "cookies-with-santa-dubuque-ia",
+   "raw_name": "Cookies with Santa",
+   "town": "Dubuque",
+   "tag": "Santa visit",
+   "venue": "Goose and Giggles Play Cafe",
+   "street": "3339 Hillcrest Rd",
+   "loc": "Dubuque",
+   "zip": "52002",
+   "d": [
+    [
+     "2026-12-12",
+     "09:00",
+     "12:20",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 9 am to 12:20 pm (Families pick a staggered arrival time between 9:00 and 11:20 a.m. Each visit lasts 60 minutes.)",
+   "cost": "$25 per child",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Each child gets one-on-one time with him, writes a letter and hands it over in person, and decorates a pack of Christmas cookies. Families take their own pictures at a Santa backdrop, and open play in the cafe is part of the ticket.",
+    "It takes place Saturday, December 12, 2026, with arrival times staggered from 9:00 to 11:20 a.m. and a 60-minute stay for each family. Tickets are $25 per child, bought in advance on the cafe&rsquo;s site, and the adults who come along are free. Every child needs a ticket, and siblings should be booked under the same arrival time."
+   ],
+   "tip": "The cafe asks families to arrive on time and head out when the hour is up, so build in a cushion for parking and coats. Time slots close as soon as their child spots are gone, so book the slot that fits nap schedules while it is still open.",
+   "host": [
+    "Goose and Giggles Play Cafe",
+    "https://gooseandgigglesplaycafe.com/products/cookies-with-santa-december-12"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Cookies with Santa in Dubuque",
+   "ty": "santa crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "3339 Hillcrest Rd, Dubuque, IA 52002",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "dcld-kids-ornament-extravaganza-asbury-ia",
+   "raw_name": "DCLD Kids: Ornament Extravaganza",
+   "town": "Asbury",
+   "tag": "Holiday crafts",
+   "venue": "Asbury Branch",
+   "street": "5290 Grand Meadow Drive",
+   "loc": "Asbury",
+   "zip": "52002",
+   "d": [
+    [
+     "2026-12-17",
+     "16:30",
+     "17:15",
+     ""
+    ]
+   ],
+   "when": "Thursday, December 17, 2026, 4:30 to 5:15 pm",
+   "cost": "Check the host&rsquo;s page",
+   "free": false,
+   "ages": "Kids 5 to 11",
+   "body": [
+    "Children make several different types of ornaments for the holiday season in a single session of about 45 minutes.",
+    "The program is part of a December series that visits several branches in the district, so you can pick the branch and date that suit you. Kids can take their ornaments home to hang on the tree."
+   ],
+   "tip": "Check the library calendar page for any sign-up details before you go.",
+   "host": [
+    "Dubuque County Library District",
+    "https://www.dubcolib.org/event/dcld-kids-ornament-extravaganza-2/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "DCLD Kids: Ornament Extravaganza in Asbury",
+   "ty": "crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "5290 Grand Meadow Drive, Asbury, IA 52002",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "dcld-kids-ornament-extravaganza-peosta-ia",
+   "raw_name": "DCLD Kids: Ornament Extravaganza",
+   "town": "Peosta",
+   "tag": "Holiday crafts",
+   "venue": "Peosta Branch",
+   "street": "8342 NICC Drive",
+   "loc": "Peosta",
+   "zip": "52068",
+   "d": [
+    [
+     "2026-12-16",
+     "15:00",
+     "15:45",
+     ""
+    ]
+   ],
+   "when": "Wednesday, December 16, 2026, 3 to 3:45 pm",
+   "cost": "Check the host&rsquo;s page",
+   "free": false,
+   "ages": "Kids 5 to 11",
+   "body": [
+    "Children make several different types of ornaments for the holiday season in a single session of about 45 minutes.",
+    "The program is part of a December series that visits several branches in the district, so you can pick the branch and date that suit you. Kids can take their ornaments home to hang on the tree."
+   ],
+   "tip": "Check the library calendar page for any sign-up details before you go.",
+   "host": [
+    "Dubuque County Library District",
+    "https://www.dubcolib.org/event/dcld-kids-ornament-extravaganza-3/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "DCLD Kids: Ornament Extravaganza in Peosta",
+   "ty": "crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "8342 NICC Drive, Peosta, IA 52068",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "december-holiday-scavenger-hunt-dubuque-ia",
+   "raw_name": "December Holiday Scavenger Hunt",
+   "town": "Dubuque",
+   "tag": "Holiday crafts",
+   "venue": "Carnegie-Stout Public Library",
+   "street": "360 W 11th St",
+   "loc": "Dubuque",
+   "zip": "52001",
+   "d": [
+    [
+     "2026-12-01",
+     "",
+     "",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-26",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-28",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-29",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-30",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "when": "Tue December 1 and Sat December 26, 2026",
+   "cost": "Price not listed",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Carnegie-Stout Public Library in Dubuque runs a December Holiday Scavenger Hunt from Dec 1 through Dec 31, 2026. Kids and adults look for pictures that symbolize December holidays around the world, and finishing the hunt earns a small prize.",
+    "The library lists the activity for all ages and says registration is not required, so families can drop in on any day the building is open. It is a self-paced activity rather than a scheduled program, which suits short attention spans and busy December calendars. The library is at 360 W 11th St. Ask at the desk if you need help finding where to start, since the listing does not give a specific spot or hours for the hunt itself."
+   ],
+   "tip": "No sign-up needed. Check the library&rsquo;s regular hours, since it closes for some holidays.",
+   "host": [
+    "Carnegie-Stout Public Library",
+    "https://carnegiestout.librarycalendar.com/event/december-holiday-scavenger-hunt-23207"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": null,
+   "n": "December Holiday Scavenger Hunt in Dubuque",
+   "ty": "crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "360 W 11th St, Dubuque, IA 52001",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "frozen-friends-pajama-party-dubuque-ia",
+   "raw_name": "Frozen Friends Pajama Party",
+   "town": "Dubuque",
+   "tag": "Holiday event",
+   "venue": "Goose and Giggles Play Cafe",
+   "street": "3339 Hillcrest Rd",
+   "loc": "Dubuque",
+   "zip": "52002",
+   "d": [
+    [
+     "2026-12-20",
+     "17:15",
+     "18:30",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 20, 2026, 5:15 to 6:30 pm (The page headline gives 5:15 to 6:30 p.m., while its description calls it a 90-minute event from 5:00 to 6:30 p.m. Confirm the start time with the cafe.)",
+   "cost": "$25 per child",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Kids hear a story from the sisters, toss indoor snowballs, join a sing-along dance party and try a winter activity. Each child also gets a bedtime treat, a small hot cocoa and a little surprise to bring home.",
+    "The party is Sunday, December 20, 2026, ending at 6:30 p.m. The listing shows a 5:15 p.m. start in one place and 5:00 p.m. in another, so check with the cafe when you book. Tickets are $25 per child, include open play and photos with both characters, and are limited in number."
+   ],
+   "tip": "Arrive by 5:00 p.m. to be safe, given the two start times on the page. Pajamas are encouraged, and a favorite blanket or stuffed animal is welcome for story time.",
+   "host": [
+    "Goose and Giggles Play Cafe",
+    "https://gooseandgigglesplaycafe.com/products/frozen-friends-pajama-party-december-20"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Frozen Friends Pajama Party in Dubuque",
+   "ty": "outing",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "3339 Hillcrest Rd, Dubuque, IA 52002",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "santa-photos-at-kennedy-mall-dubuque-ia",
+   "raw_name": "Santa Photos at Kennedy Mall",
+   "town": "Dubuque",
+   "tag": "Santa visit",
+   "venue": "Kennedy Mall",
+   "street": "Center Court, 555 J.F.K. Road",
+   "loc": "Dubuque",
+   "zip": "52002",
+   "d": [
+    [
+     "2026-11-27",
+     "",
+     "",
+     "2026-12-24"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (times vary, see mall calendar)",
+   "cost": "See mall page for visit pricing",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The mall&rsquo;s page invites families to join all season long and capture holiday memories with him.",
+    "Visit times vary from day to day, and the page points to a calendar and a booking link. The events are subject to change or cancellation, so it is worth checking the mall&rsquo;s page for the day you plan to go."
+   ],
+   "tip": "Times vary, so check the calendar and booking link on the mall&rsquo;s page before you drive over.",
+   "host": [
+    "Kennedy Mall",
+    "https://www.kennedymall.com/event/45757-santa-photos"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Santa Photos at Kennedy Mall in Dubuque",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Center Court, 555 J.F.K. Road, Dubuque, IA 52002",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "the-grinch-stole-playtime-dubuque-ia",
+   "raw_name": "The Grinch Stole Playtime",
+   "town": "Dubuque",
+   "tag": "Holiday event",
+   "venue": "Goose and Giggles Play Cafe",
+   "street": "3339 Hillcrest Rd",
+   "loc": "Dubuque",
+   "zip": "52002",
+   "d": [
+    [
+     "2026-12-19",
+     "09:00",
+     "12:20",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 19, 2026, 9 am to 12:20 pm (Families pick a staggered arrival time between 9:00 and 11:20 a.m. Each visit lasts 60 minutes.)",
+   "cost": "$25 per child",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Children meet him one family at a time, snap pictures at a Grinch backdrop, do a themed activity and decorate a Grinch cookie pack. Open play in the cafe fills the rest of the hour.",
+    "The event is Saturday, December 19, 2026. You choose an arrival time between 9:00 and 11:20 a.m. when buying tickets, and that starts a 60-minute reservation. Tickets cost $25 per child with adults free, and one ticket is needed for each child."
+   ],
+   "tip": "The Grinch can startle little ones up close, so show your child a picture beforehand and let them hang back if they want. Late arrivals cut into the hour because the cafe keeps strict start and end times.",
+   "host": [
+    "Goose and Giggles Play Cafe",
+    "https://gooseandgigglesplaycafe.com/products/the-grinch-stole-playtime-december-19"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "The Grinch Stole Playtime in Dubuque",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "3339 Hillcrest Rd, Dubuque, IA 52002",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "the-nutcracker-symphony-of-lights-dubuque-ia",
+   "raw_name": "The Nutcracker: Symphony of Lights",
+   "town": "Dubuque",
+   "tag": "Holiday show",
+   "venue": "Five Flags Theater",
+   "street": "405 Main Street",
+   "loc": "Dubuque",
+   "zip": "52001",
+   "d": [
+    [
+     "2026-12-27",
+     "15:00",
+     "",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 27, 2026, 3 pm",
+   "cost": "See the host page for prices",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The venue listing shows a 3 pm start."
+   ],
+   "tip": "This is a 3 pm matinee during the school break. Ticket prices are not on the listing page.",
+   "host": [
+    "Five Flags Center",
+    "https://www.fiveflagscenter.com/location/five-flags-theater?ev=738"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "The Nutcracker: Symphony of Lights in Dubuque",
+   "ty": "lights show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "405 Main Street, Dubuque, IA 52001",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "the-polar-express-dubuque-ia",
+   "raw_name": "The Polar Express",
+   "town": "Dubuque",
+   "tag": "Holiday show",
+   "venue": "Phoenix Theatres",
+   "street": "Kennedy Mall, 555 John F Kennedy Rd",
+   "loc": "Dubuque",
+   "zip": "52002",
+   "d": [
+    [
+     "2026-12-11",
+     "",
+     "",
+     "2026-12-16"
+    ]
+   ],
+   "when": "Friday, December 11, 2026 to Wednesday, December 16, 2026 (Listed as a special event from December 11 through 16. Choose the Dubuque theatre on the Phoenix Theatres site to see showtimes.)",
+   "cost": "No price listed on the organizer&rsquo;s page",
+   "free": false,
+   "ages": "Rated G",
+   "body": [
+    "The G-rated film follows a boy who boards a train bound for the North Pole and picks up lessons about friendship, courage and believing along the way.",
+    "The theatre chain lists the film as a special event from December 11 through December 16, 2026, with a running time of 1 hour 40 minutes. Showtimes and ticket prices appear after you select a theatre on the Phoenix Theatres site, so confirm both for the Dubuque location before heading out."
+   ],
+   "tip": "The run lasts only six days, so pick your date early in the week in case a showing fills. At 100 minutes, the movie suits children who can sit through a full feature, and a daytime showing is kinder to younger ones.",
+   "host": [
+    "Phoenix Theatres",
+    "https://phx.movie/ThePolarExpress2026"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "The Polar Express in Dubuque",
+   "ty": "show train",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Kennedy Mall, 555 John F Kennedy Rd, Dubuque, IA 52002",
+   "from": "/christmas-events/dubuque-ia"
+  },
+  {
+   "slug": "treat-filled-santa-craft-dubuque-ia",
+   "raw_name": "Treat-Filled Santa Craft",
+   "town": "Dubuque",
+   "tag": "Santa visit",
+   "venue": "Carnegie-Stout Public Library",
+   "street": "360 W 11th St",
+   "loc": "Dubuque",
+   "zip": "52001",
+   "d": [
+    [
+     "2026-12-23",
+     "16:00",
+     "17:00",
+     ""
+    ]
+   ],
+   "when": "Wednesday, December 23, 2026, 4 to 5 pm",
+   "cost": "Check the host&rsquo;s page",
+   "free": false,
+   "ages": "Ages 8 to 12",
+   "body": [
+    "Carnegie-Stout Public Library hosts a Treat-Filled Santa Craft on Wednesday, December 23 from 4 to 5 pm for children ages 8 to 12. Kids make a treat-filled Nikolo, the German Sankt Nikolaus, to give to someone they love or to keep for themselves.",
+    "Registration is required and opens on November 21 at 6:00 am, so it is worth signing up early. It is a good last-minute activity in the days right before Christmas."
+   ],
+   "tip": "Registration opens Nov 21 at 6:00 am, so sign up early.",
+   "host": [
+    "Carnegie-Stout Public Library",
+    "https://carnegiestout.librarycalendar.com/event/treat-filled-sant-craft-22796"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Treat-Filled Santa Craft in Dubuque",
+   "ty": "santa crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "360 W 11th St, Dubuque, IA 52001",
+   "from": "/christmas-events/dubuque-ia"
+  }
+ ],
+ "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities": [
+  {
+   "slug": "25th-annual-cedar-rapids-area-merry-tubachristmas-ia",
+   "raw_name": "25th Annual Cedar Rapids Area Merry TubaChristmas",
+   "town": "Cedar Rapids",
+   "tag": "Holiday show",
+   "venue": "Downtown Library",
+   "street": "Library Commons, 450 5th Ave SE",
+   "loc": "Cedar Rapids",
+   "zip": "52401",
+   "d": [
+    [
+     "2026-12-12",
+     "15:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 3 to 4 pm",
+   "cost": "No fee listed",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Past performances have featured nearly 100 tuba players performing holiday music together, which makes it a loud, friendly show for curious kids.",
+    "The library lists the concert for Saturday, December 12, 2026, from 3:00 to 4:00 pm, and all age groups are welcome. Seating is extremely limited, but there is plenty of standing room and visitors are welcome to bring their own chairs. Tuba players who want to take part can find pre-registration information at CRTubaChristmas.com."
+   ],
+   "tip": "Seating is very limited, so arrive early or bring a folding chair and plan to stand near the back with little ones.",
+   "host": [
+    "Cedar Rapids Public Library",
+    "https://www.crlibrary.org/event/25th-annual-cedar-rapids-area-merry-tubachristmas-14498"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "25th Annual Cedar Rapids Area Merry TubaChristmas",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Library Commons, 450 5th Ave SE, Cedar Rapids, IA 52401",
+   "from": "/christmas-events/cedar-rapids-ia"
+  },
+  {
+   "slug": "a-christmas-carol-at-theatre-cedar-rapids-ia",
+   "raw_name": "A Christmas Carol at Theatre Cedar Rapids",
+   "town": "Cedar Rapids",
+   "tag": "Holiday show",
+   "venue": "Theatre Cedar Rapids",
+   "street": "102 3rd St SE",
+   "loc": "Cedar Rapids",
+   "zip": "52401",
+   "d": [
+    [
+     "2026-11-27",
+     "",
+     "",
+     "2026-12-20"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Sunday, December 20, 2026 (select performances, see the theatre calendar)",
+   "cost": "Ticketed, prices on the theatre&rsquo;s ticket page",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Ebenezer Scrooge meets three spirits who walk him through his past, present and future until he learns what generosity and Christmas mean.",
+    "Performances run from November 27 through December 20. The theatre&rsquo;s page lists a 2:30 pm matinee on the final Sunday, and the box office posts every show time and price on its ticket page."
+   ],
+   "tip": "The ghosts can be a lot for little ones, so this is a better fit for school-age kids. Pick a matinee and check the theatre&rsquo;s Know Before You Go page for parking and arrival times.",
+   "host": [
+    "Theatre Cedar Rapids",
+    "https://www.theatrecr.org/series/a-christmas-carol/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "A Christmas Carol at Theatre Cedar Rapids",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "102 3rd St SE, Cedar Rapids, IA 52401",
+   "from": "/christmas-events/cedar-rapids-ia"
+  },
+  {
+   "slug": "francis-marion-intermediate-school-carolers-ia",
+   "raw_name": "Francis Marion Intermediate School Carolers",
+   "town": "Marion",
+   "tag": "Holiday show",
+   "venue": "Marion Public Library",
+   "street": "Community Room, 1095 6th Ave",
+   "loc": "Marion",
+   "zip": "52302",
+   "d": [
+    [
+     "2026-12-16",
+     "10:00",
+     "10:30",
+     ""
+    ]
+   ],
+   "when": "Wednesday, December 16, 2026, 10 to 10:30 am",
+   "cost": "No fee listed",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "They will sing a selection of carols for everyone in attendance in the library&rsquo;s Community Room.",
+    "The library lists the performance for Wednesday, December 16, 2026, from 10:00 to 10:30 am. It is tagged for every age group, from babies and toddlers to adults, so it fits a morning outing with young children and can be paired with a browse of the children&rsquo;s section afterward."
+   ],
+   "tip": "The program is short at 30 minutes, so arrive a little early to get settled.",
+   "host": [
+    "Marion Public Library",
+    "https://marionpl.librarycalendar.com/event/francis-marion-intermediate-school-carolers-16247"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Francis Marion Intermediate School Carolers",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Community Room, 1095 6th Ave, Marion, IA 52302",
+   "from": "/christmas-events/cedar-rapids-ia"
+  },
+  {
+   "slug": "holiday-nights-cedar-rapids-ia",
+   "raw_name": "Holiday Nights",
+   "town": "Cedar Rapids",
+   "tag": "Holiday lights",
+   "venue": "Brucemore Mansion",
+   "street": "2160 Linden Dr SE",
+   "loc": "Cedar Rapids",
+   "zip": "52403",
+   "d": [
+    [
+     "2026-12-06",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-10",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "17:00",
+     "20:00",
+     ""
+    ]
+   ],
+   "when": "Sun December 6, Thu December 10, Sun December 13, Thu December 17, Sun December 20, Mon December 21, Tue December 22, Wed December 23 and Sun December 27, 2026, 5 to 8 pm",
+   "cost": "$18 adults, $10 students ages 4 and up, free ages 3 and under",
+   "free": false,
+   "ages": "Whole family",
+   "body": [
+    "The estate describes the experience as one the whole family can enjoy.",
+    "The 2026 evenings are December 6, 10, 13, 17, 20, 21, 22, 23 and 27, from 5:00 to 8:00 pm. Admission is $18 for adults and $10 for students ages 4 and up, and youth ages 3 and under are free. Brucemore supporters receive $5 off per ticket, and online and phone orders carry a $4 processing fee. Full tour details and the schedule are linked from the event page."
+   ],
+   "tip": "A $4 processing fee applies to online and phone orders. Check the event page for the tour schedule before choosing an evening.",
+   "host": [
+    "Brucemore",
+    "https://www.brucemore.org/event/holiday-nights-2026/2026-12-06/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Holiday Nights in Cedar Rapids",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "2160 Linden Dr SE, Cedar Rapids, IA 52403",
+   "from": "/christmas-events/cedar-rapids-ia"
+  },
+  {
+   "slug": "new-years-family-story-time-and-craft-cedar-rapids-ia",
+   "raw_name": "New Year's Family Story Time and Craft",
+   "town": "Cedar Rapids",
+   "tag": "Holiday story time",
+   "venue": "Downtown Library",
+   "street": "Children's Program Room, 450 5th Ave SE",
+   "loc": "Cedar Rapids",
+   "zip": "52401",
+   "d": [
+    [
+     "2026-12-30",
+     "09:30",
+     "10:30",
+     ""
+    ]
+   ],
+   "when": "Wednesday, December 30, 2026, 9:30 to 10:30 am",
+   "cost": "No fee listed",
+   "free": false,
+   "ages": "Geared to preK through 3rd grade, all ages welcome",
+   "body": [
+    "The hour includes books, music and movement, and it is geared toward children from preschool through third grade, though the library says all ages are welcome.",
+    "After the stories, children stay to make a crown they can wear on New Year&rsquo;s Eve. The program is listed for Wednesday, December 30, 2026, from 9:30 to 10:30 am. It falls in the quiet week after Christmas, which makes it an easy morning outing when school is out."
+   ],
+   "tip": "Plan to stay for the craft after the story portion so your child can take the crown home.",
+   "host": [
+    "Cedar Rapids Public Library",
+    "https://www.crlibrary.org/event/special-family-story-time-craft-14461"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "New Year&rsquo;s Family Story Time and Craft in Cedar Rapids",
+   "ty": "crafts",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Children's Program Room, 450 5th Ave SE, Cedar Rapids, IA 52401",
+   "from": "/christmas-events/cedar-rapids-ia"
+  },
+  {
+   "slug": "santas-holiday-photo-experience-cedar-rapids-ia",
+   "raw_name": "Santa's Holiday Photo Experience",
+   "town": "Cedar Rapids",
+   "tag": "Santa visit",
+   "venue": "Lindale Mall (Santa Set across from Von Maur)",
+   "street": "4444 1st Ave NE",
+   "loc": "Cedar Rapids",
+   "zip": "52402",
+   "d": [
+    [
+     "2026-11-27",
+     "11:00",
+     "",
+     "2026-12-24"
+    ]
+   ],
+   "when": "Friday, November 27, 2026, 11 am to 7 pm; Saturday, November 28, 2026, 10 am to 8 pm; Sunday, November 29, 2026, 12 pm to 6 pm; Monday, November 30, 2026, 11 am to 7 pm; Tuesday, December 1, 2026, 11 am to 7 pm; Wednesday, December 2, 2026, 11 am to 7 pm",
+   "cost": "Photo prices not listed on the page",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Lindale Mall in northeast Cedar Rapids hosts Santa&rsquo;s Holiday Photo Experience on a dedicated Santa set across from Von Maur. Santa arrives Friday, November 27 at 11:00 am and stays through Christmas Eve, December 24, when the set closes at 5:00 pm.",
+    "Families can reserve a time through the mall&rsquo;s Where Is Santa booking page or simply walk up, since walk ups are welcome every day until closing. Santa&rsquo;s hours vary by day, so check the schedule before you go. Because the set is inside the mall, it is a handy stop on a cold December afternoon and can be combined with holiday shopping, though weekends and the days closest to Christmas can bring a line."
+   ],
+   "tip": "Book a 15 minute slot at whereissanta.com or walk up; Santa&rsquo;s hours change by day, so check the schedule first.",
+   "host": [
+    "Lindale Mall",
+    "https://www.lindalemall.com/event/42781-christmas-magic-with-santa-at-lindale-mall"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Santa&rsquo;s Holiday Photo Experience in Cedar Rapids",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "4444 1st Ave NE, Cedar Rapids, IA 52402",
+   "from": "/christmas-events/cedar-rapids-ia"
+  },
+  {
+   "slug": "skate-with-santa-cedar-rapids-ia",
+   "raw_name": "Skate With Santa",
+   "town": "Cedar Rapids",
+   "tag": "Santa visit",
+   "venue": "ImOn Ice Arena",
+   "street": "1100 Rockford Rd SW",
+   "loc": "Cedar Rapids",
+   "zip": "52404",
+   "d": [
+    [
+     "2026-12-13",
+     "13:30",
+     "15:30",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, 1:30 to 3:30 pm",
+   "cost": "$15",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Admission opens the door to craft tables, cookie decorating and other seasonal activities for the family.",
+    "The event is Sunday, December 13, 2026, from 1:30 to 3:30 p.m. at 1100 Rockford Road SW. Admission is listed at $15, and the tourism listing does not mention advance tickets."
+   ],
+   "tip": "The listing does not spell out whether the $15 is per person or whether skate rental is included, so check with the arena before promising ice time. Pack gloves and a warm layer, since kids will be in a rink building for two hours.",
+   "host": [
+    "ImOn Ice Arena",
+    "https://www.hellocedarrapids.com/events-calendar/skate-with-santa/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Skate With Santa in Cedar Rapids",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1100 Rockford Rd SW, Cedar Rapids, IA 52404",
+   "from": "/christmas-events/cedar-rapids-ia"
+  },
+  {
+   "slug": "breakfast-with-santa-at-hyatt-regency-coralville-ia",
+   "raw_name": "Breakfast with Santa at Hyatt Regency Coralville",
+   "town": "Coralville",
+   "tag": "Breakfast with Santa",
+   "venue": "300 East 9th Street",
+   "street": "300 East 9th Street",
+   "loc": "Coralville",
+   "zip": "52241",
+   "d": [
+    [
+     "2026-12-19",
+     "08:30",
+     "10:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "11:00",
+     "12:30",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 19, 2026, 8:30 am and 11 am",
+   "cost": "$39 ages 17 plus, $19 ages 5 to 16, 4 and under free",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Breakfast with Santa at the Hyatt Regency Coralville is a buffet breakfast with Santa and Mrs. Claus in the hotel at the Iowa River Landing. Two seatings run 90 minutes each. There are no walk ins.",
+    "Kids meet Santa and Mrs. Claus, pose on Santa&rsquo;s chair, visit the llamas of Prairie Patch Farm, get drawn by a caricature artist, make their own ornament and dance at the Elf Yourself party, then fill up on pancakes, omelets, carved ham and a donut bar."
+   ],
+   "tip": "Book early; there are no walk ins.",
+   "host": [
+    "Hyatt Regency Coralville Hotel and Conference Center",
+    "https://www.eventbrite.com/e/breakfast-with-santa-tickets-2002752995121"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": false,
+   "n": "Breakfast with Santa at Hyatt Regency Coralville",
+   "ty": "santa",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "300 East 9th Street, Coralville, IA 52241",
+   "from": "/christmas-events/iowa-city-ia"
+  },
+  {
+   "slug": "jingle-all-the-way-iowa-city-ia",
+   "raw_name": "Jingle All the Way",
+   "town": "Iowa City",
+   "tag": "Holiday show",
+   "venue": "FilmScene",
+   "street": "404 E College St",
+   "loc": "Iowa City",
+   "zip": "52240",
+   "d": [
+    [
+     "2026-12-11",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-14",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "when": "Fri December 11 (1 pm), Sat December 12 (4:10 pm), Sun December 13 (1:30 pm) and Mon December 14 (7 pm), 2026 (Four screenings at different times; film runs 89 minutes)",
+   "cost": "Ticketed",
+   "free": false,
+   "ages": "Rated PG",
+   "body": [
+    "FilmScene&rsquo;s Holiday Classics series puts the 1996 family comedy Jingle All the Way back on the big screen. Arnold Schwarzenegger plays an overworked dad racing around on Christmas Eve to find a sold-out Turbo-Man toy for his son, with Sinbad as a mail carrier chasing the very same prize.",
+    "Screenings are Friday, December 11, 2026, at 1:00 pm, Saturday, December 12 at 4:10 pm, Sunday, December 13 at 1:30 pm and Monday, December 14 at 7:00 pm, all at FilmScene at The Chauncey, 404 E. College Street. The film is rated PG and runs 89 minutes. FilmScene&rsquo;s posted ticket prices are $12 for matinees before 5:00 pm, $14 for adult evening shows, $11 for seniors, students and youth 12 and under, and $9 for members, with taxes included."
+   ],
+   "tip": "The Friday 1:00 pm and Sunday 1:30 pm showings are the easiest for younger kids, while Monday&rsquo;s 7:00 pm start lets out around 8:30 pm on a school night. Each day has only one screening, so there is no later backup if you miss it.",
+   "host": [
+    "FilmScene",
+    "https://icfilmscene.org/film/jingle-all-the-way/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Jingle All the Way in Iowa City",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "404 E College St, Iowa City, IA 52240",
+   "from": "/christmas-events/iowa-city-ia"
+  },
+  {
+   "slug": "rex-a-dinosaurs-story-iowa-city-ia",
+   "raw_name": "Rex: A Dinosaur's Story",
+   "town": "Iowa City",
+   "tag": "Holiday show",
+   "venue": "FilmScene",
+   "street": "404 E College St",
+   "loc": "Iowa City",
+   "zip": "52240",
+   "d": [
+    [
+     "2026-12-12",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-16",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "when": "Sat December 12 (1:30 pm), Sun December 13 (7 pm) and Wed December 16 (4 pm), 2026 (Three screenings at different times; film runs 106 minutes)",
+   "cost": "Ticketed",
+   "free": false,
+   "ages": "Not rated; family fantasy in Japanese",
+   "body": [
+    "This 1993 Japanese family fantasy, shown in a new 4K restoration, follows Chie, a paleontologist&rsquo;s young daughter who befriends a baby T-Rex and ends up on the run from adults who want to cash in on him. Expect creature effects from the designer who worked on E.T., chases by carriage, snowmobile and hot air balloon, and a good dose of Christmas scenery.",
+    "FilmScene screens it Saturday, December 12, 2026, at 1:30 pm, Sunday, December 13 at 7:00 pm and Wednesday, December 16 at 4:00 pm as part of Holiday Classics, all at FilmScene at The Chauncey, 404 E. College Street. The film is not rated, is in Japanese and runs 106 minutes. FilmScene&rsquo;s posted ticket prices are $12 for matinees before 5:00 pm, $14 for adult evening shows, $11 for seniors, students and youth 12 and under, and $9 for members, with taxes included."
+   ],
+   "tip": "The dialogue is in Japanese, so ask the box office at (319) 358-2555 whether the print is subtitled before bringing children who are not yet confident readers. At 106 minutes it is the longest of the family titles in the series.",
+   "host": [
+    "FilmScene",
+    "https://icfilmscene.org/film/rex-a-dinosaurs-story/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Rex: A Dinosaur&rsquo;s Story in Iowa City",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "404 E College St, Iowa City, IA 52240",
+   "from": "/christmas-events/iowa-city-ia"
+  },
+  {
+   "slug": "the-muppet-christmas-carol-iowa-city-ia",
+   "raw_name": "The Muppet Christmas Carol",
+   "town": "Iowa City",
+   "tag": "Holiday show",
+   "venue": "FilmScene",
+   "street": "404 E College St",
+   "loc": "Iowa City",
+   "zip": "52240",
+   "d": [
+    [
+     "2026-12-18",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "when": "Fri December 18 (1 pm), Sat December 19 (1 pm), Sun December 20 (1 pm), Mon December 21 (1 pm), Tue December 22 (1 pm) and Wed December 23 (7 pm), 2026 (1:00 pm daily December 18 to 22, then 7:00 pm on December 23; film runs 85 minutes)",
+   "cost": "Ticketed",
+   "free": false,
+   "ages": "Rated G",
+   "body": [
+    "Kermit, Miss Piggy and the rest of the Muppets retell the Dickens story with Michael Caine as Ebenezer Scrooge and Kermit as Bob Cratchit. FilmScene shows the 1992 film on the big screen as part of its Holiday Classics series in the week before Christmas.",
+    "It plays at 1:00 pm every day from Friday, December 18 through Tuesday, December 22, 2026, with a final 7:00 pm screening on Wednesday, December 23, all at FilmScene at The Chauncey, 404 E. College Street. The film is rated G and runs 85 minutes. FilmScene&rsquo;s posted ticket prices are $12 for matinees before 5:00 pm, $14 for adult evening shows, $11 for seniors, students and youth 12 and under, and $9 for members, with taxes included."
+   ],
+   "tip": "With five 1:00 pm showings in a row, this is the easiest of the series to fit around naps and school break plans. The only evening option is December 23 at 7:00 pm, which ends around 8:30 pm.",
+   "host": [
+    "FilmScene",
+    "https://icfilmscene.org/film/the-muppet-christmas-carol-4/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "The Muppet Christmas Carol in Iowa City",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "404 E College St, Iowa City, IA 52240",
+   "from": "/christmas-events/iowa-city-ia"
+  }
+ ],
+ "/iowa-events/des-moines/best-christmas-activities": [
+  {
+   "slug": "coffee-with-a-cop-and-santa-johnston-ia",
+   "raw_name": "Coffee with a Cop and Santa",
+   "town": "Johnston",
+   "tag": "Breakfast with Santa",
+   "venue": "Johnston Hy-Vee",
+   "street": "5750 Merle Hay Road",
+   "loc": "Johnston",
+   "zip": "50131",
+   "d": [
+    [
+     "2026-12-12",
+     "08:00",
+     "10:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 8 to 10 am",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Santa stops by to visit with the kids, and there are activities and crafts to keep little ones busy between bites."
+   ],
+   "tip": "It runs only two hours in the morning, so come early if you want an unhurried chat with Santa.",
+   "host": [
+    "Johnston Police Department",
+    "https://www.cityofjohnston.com/Calendar.aspx?EID=4157"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Coffee with a Cop and Santa in Johnston",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "5750 Merle Hay Road, Johnston, IA 50131",
+   "from": "/christmas-events/johnston-ia"
+  }
+ ]
+}

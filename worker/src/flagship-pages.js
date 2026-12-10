@@ -135,6 +135,10 @@ export const FLAGSHIP_PAGES = [
   "/indiana-events/fort-wayne/best-christmas-activities",
   "/indiana-events/southern-indiana/best-christmas-activities",
   "/indiana-events/best-christmas-activities",
+  // Dec 10 2026: Iowa region guides and state guide (docs/iowa-regions.md)
+  "/iowa-events/quad-cities/best-christmas-activities",
+  "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities",
+  "/iowa-events/best-christmas-activities",
   "/new-york-events/nyc-boroughs/best-christmas-activities",
   "/new-york-events/long-island/best-christmas-activities",
   "/new-york-events/westchester-hudson-valley/best-christmas-activities",
