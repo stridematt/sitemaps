@@ -1,0 +1,53 @@
+{
+ "_": "Tennessee host recheck, Dec 9 2026 (state-autopilot 3b.4): every imported host page fetched one at a time (recheck_raw.json), then the 46 that a script could not read, or that loaded without every upcoming date, opened in the built-in browser. dropped: the host contradicts the event page or the page is gone. carried: the page could not be read (bot checks, booking widgets, script-drawn pages) or does not list the later dates; the card keeps its event page's check. no_free: the host page loaded and does not say free.",
+ "checked": "2026-12-09",
+ "dropped": {
+  "gingersnapped-photos-with-santa-and-gingerbread-house-contest-franklin-tn": "sold out, no tickets at the door (Eventbrite)",
+  "flashlight-candy-cane-hunt-franklin-tn": "all sessions full, waitlist only (City of Franklin)",
+  "red-bank-christmas-parade-and-festival-tn": "host page gone (404)",
+  "stories-with-santa-fairview-tn": "host page gone (404)",
+  "reindeer-races-franklin-tn": "host page gone (404)",
+  "visit-with-santa-franklin-tn": "host page gone (404)",
+  "christmas-on-the-square-lebanon-tn": "host page gone (404)",
+  "the-polar-express-clarksville-tn": "the host link opens a theater chain's page set to a theater in another state; no Clarksville showing confirmed",
+  "oak-ridge-annual-christmas-parade-tn": "the same parade is already a card on the Knoxville guide (annual-christmas-parade-oak-ridge-tn)"
+ },
+ "carried": [
+  "collierville-holiday-lights-tour-tn",
+  "music-in-the-gazebo-christmas-concerts-on-collierville-town-square-tn",
+  "santa-story-time-and-holiday-crafts-at-morton-museum-collierville-tn",
+  "germantown-holiday-parade-tn",
+  "santa-at-the-depot-at-germantown-train-depot-museum-tn",
+  "winter-wonderland-at-germantown-community-library-tn",
+  "harry-connick-jr-s-the-happy-elf-chattanooga-tn",
+  "holidays-at-ruby-falls-on-lookout-mountain-chattanooga-tn",
+  "candy-cane-village-at-goodlettsville-city-hall-tn",
+  "santa-land-at-the-streets-of-indian-lake-hendersonville-tn",
+  "free-photos-with-santa-at-the-rutherford-county-courthouse-murfreesboro-tn",
+  "santas-arrival-and-fun-with-santa-at-stones-river-town-centre-murfreesboro-tn",
+  "the-nutcracker-at-bpacc-bartlett-tn",
+  "christmas-at-the-palace-movie-nights-with-santa-photos-gallatin-tn",
+  "starry-nights-memphis-tn",
+  "memphis-zoo-lantern-festival-tn",
+  "christmas-in-the-cave-oak-ridge-tn"
+ ],
+ "no_free": [
+  "arlington-christmas-parade-tn",
+  "christmas-in-collierville-saturdays-with-santa-and-model-trains-at-the-depot-tn",
+  "family-day-out-holiday-storytime-chattanooga-tn",
+  "make-and-play-saturdays-decorate-a-gingerbread-man-chattanooga-tn",
+  "storytime-with-santa-in-downtown-johnson-city-tn",
+  "gingerbread-house-craft-fairview-tn",
+  "leipers-fork-christmas-parade-franklin-tn",
+  "gallatin-christmas-parade-tn",
+  "spring-hill-christmas-parade-tn",
+  "murfreesboro-christmas-parade-tn"
+ ],
+ "notes": {
+  "north-pole-limited-chattanooga-tn": "host: most dates sold out; open the calendar for remaining seats or join the waitlist (kept, tip says so)",
+  "enchanted-garden-of-lights-lookout-mountain-ga": "'SOLD OUT nights' is about passholders; kept",
+  "crafting-with-claus-kids-christmas-craft-party-at-hammer-and-stain-mount-tn": "one design (Hot Cocoa) sold out, others on sale; kept",
+  "christmas-at-the-palace-movie-nights-with-santa-photos-gallatin-tn": "'Show sold out' is a filter label; kept",
+  "gingerbread-house-craft-fairview-tn": "on the library's December list: December 16, 4 to 5 pm, Fairview Meeting Room"
+ }
+}

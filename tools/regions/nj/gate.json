@@ -1,0 +1,179 @@
+{
+ "st": "nj",
+ "state": "New Jersey",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "New York",
+  "Pennsylvania",
+  "Delaware"
+ ],
+ "guides": {
+  "north-jersey": {
+   "file": "pages/north-jersey-guide.html",
+   "path": "/new-jersey-events/north-jersey/best-christmas-activities",
+   "head": "christmas events north jersey",
+   "wk_head": "christmas events this weekend north jersey",
+   "h1": "Christmas Events in Newark, Jersey City and Morristown for Kids, Families and Couples (2026)"
+  },
+  "jersey-shore": {
+   "file": "pages/jersey-shore-guide.html",
+   "path": "/new-jersey-events/jersey-shore/best-christmas-activities",
+   "head": "christmas events jersey shore",
+   "wk_head": "christmas events this weekend jersey shore",
+   "h1": "Christmas Events in Atlantic City, Toms River and Red Bank for Kids, Families and Couples (2026)"
+  },
+  "south-jersey": {
+   "file": "pages/south-jersey-guide.html",
+   "path": "/new-jersey-events/south-jersey/best-christmas-activities",
+   "head": "christmas events south jersey",
+   "wk_head": "christmas events this weekend south jersey",
+   "h1": "Christmas Events in Cherry Hill, Camden and Mullica Hill for Kids, Families and Couples (2026)"
+  },
+  "new-jersey": {
+   "file": "pages/new-jersey-guide.html",
+   "path": "/new-jersey-events/best-christmas-activities",
+   "head": "christmas events new jersey",
+   "wk_head": "christmas events this weekend new jersey",
+   "h1": "Christmas Events in New Jersey for Kids, Families and Couples (2026)"
+  }
+ },
+ "existing_heads": {
+  "polar express whippany": "/christmas-train-rides/new-jersey/polar-express-train-ride-whippany",
+  "santa express flemington nj": "/christmas-train-rides/new-jersey/santa-express-flemington"
+ },
+ "new_events": [],
+ "towns": [
+  "atlantic-city",
+  "barnegat",
+  "bergenfield",
+  "brick",
+  "bridgewater",
+  "camden",
+  "cherry-hill",
+  "clifton",
+  "collingswood",
+  "edison",
+  "elizabeth",
+  "freehold",
+  "glassboro",
+  "glen-ridge",
+  "gloucester-township",
+  "hasbrouck-heights",
+  "hawthorne",
+  "hoboken",
+  "jersey-city",
+  "long-branch",
+  "lyndhurst",
+  "mahwah",
+  "maywood",
+  "middletown",
+  "morristown",
+  "mount-laurel",
+  "new-brunswick",
+  "newark",
+  "north-plainfield",
+  "nutley",
+  "paramus",
+  "pitman",
+  "point-pleasant-beach",
+  "princeton",
+  "rahway",
+  "randolph",
+  "red-bank",
+  "roseland",
+  "secaucus",
+  "sewell",
+  "swedesboro",
+  "toms-river",
+  "vincentown",
+  "vineland",
+  "voorhees",
+  "wallington",
+  "warren-township",
+  "wayne",
+  "west-orange",
+  "westfield",
+  "willingboro",
+  "woodbridge"
+ ],
+ "merge": {
+  "/new-jersey-events/north-jersey/best-christmas-activities": [
+   "jersey-city",
+   "hoboken",
+   "secaucus",
+   "newark",
+   "elizabeth",
+   "rahway",
+   "westfield",
+   "west-orange",
+   "nutley",
+   "glen-ridge",
+   "roseland",
+   "clifton",
+   "hawthorne",
+   "wayne",
+   "wallington",
+   "lyndhurst",
+   "bergenfield",
+   "paramus",
+   "maywood",
+   "hasbrouck-heights",
+   "mahwah",
+   "morristown",
+   "randolph"
+  ],
+  "/new-jersey-events/jersey-shore/best-christmas-activities": [
+   "atlantic-city",
+   "barnegat",
+   "brick",
+   "toms-river",
+   "point-pleasant-beach",
+   "middletown",
+   "red-bank",
+   "long-branch",
+   "freehold"
+  ],
+  "/new-jersey-events/south-jersey/best-christmas-activities": [
+   "camden",
+   "cherry-hill",
+   "mount-laurel",
+   "collingswood",
+   "voorhees",
+   "gloucester-township",
+   "pitman",
+   "glassboro",
+   "sewell",
+   "swedesboro",
+   "vineland",
+   "willingboro",
+   "vincentown"
+  ],
+  "/new-jersey-events/best-christmas-activities": [
+   "bridgewater",
+   "warren-township",
+   "north-plainfield",
+   "new-brunswick",
+   "edison",
+   "woodbridge",
+   "princeton"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/pa/pages",
+  "tools/regions/or/pages",
+  "tools/regions/ma/pages"
+ ],
+ "allow_magic": [
+  "DiDonato&rsquo;s Magical Holiday Express",
+  "DiDonato’s Magical Holiday Express",
+  "DiDonato's Magical Holiday Express",
+  "The Magic of Christmas at Olde Stone House",
+  "The Magic of Christmas"
+ ],
+ "allow_names": [
+  "Washington Street",
+  "State Ballet Theatre of Ukraine",
+  "Delaware River"
+ ],
+ "recheck": "recheck.json"
+}

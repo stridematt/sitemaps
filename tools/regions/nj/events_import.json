@@ -1,0 +1,4164 @@
+{
+"/new-jersey-events/jersey-shore/best-christmas-activities": [
+{
+"slug": "atlantic-city-holiday-parade-and-market-nj",
+"raw_name": "Atlantic City Holiday Parade and Market",
+"town": "Atlantic City",
+"tag": "Holiday parade",
+"venue": "City of Atlantic City, Atlantic Avenue and O'Donnell Memorial Park",
+"street": "Atlantic City",
+"loc": "Atlantic City",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"It ends at the Holiday Market in O&rsquo;Donnell Memorial Park."
+],
+"tip": "The Holiday Market is at O&rsquo;Donnell Memorial Park where the parade ends, so that end of the route covers both.",
+"host": [
+"City of Atlantic City",
+"https://www.visitatlanticcity.com/event/atlantic-city-holiday-parade-and-market/7140/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Atlantic City Holiday Parade and Market",
+"ty": "parade market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Atlantic City, NJ ",
+"from": "/christmas-events/atlantic-city-nj"
+},
+{
+"slug": "christmas-fantasy-with-lights-at-storybook-land-egg-harbor-township-nj",
+"raw_name": "Christmas Fantasy with Lights at Storybook Land",
+"town": "Egg Harbor Township",
+"tag": "Holiday lights",
+"venue": "Storybook Land",
+"street": "6415 E Black Horse Pike",
+"loc": "Egg Harbor Township",
+"zip": "08234",
+"d": [
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+],
+[
+"2026-12-29",
+"",
+"",
+""
+],
+[
+"2026-12-30",
+"",
+"",
+""
+]
+],
+"when": "Wed December 23 and Sat December 26, 2026",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kids can visit Santa in his home until December 23."
+],
+"tip": "Special Event Tickets are sold online only for a set date and are not timed; Santa is not available Dec 26 to 30.",
+"host": [
+"Storybook Land",
+"https://storybookland.com/christmas"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Fantasy with Lights at Storybook Land in Egg Harbor Township",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6415 E Black Horse Pike, Egg Harbor Township, NJ 08234",
+"from": "/christmas-events/atlantic-city-nj"
+},
+{
+"slug": "cirque-dreams-holidaze-atlantic-city-nj",
+"raw_name": "Cirque Dreams Holidaze",
+"town": "Atlantic City",
+"tag": "Holiday show",
+"venue": "Ovation Hall at Ocean Casino Resort",
+"street": "500 Boardwalk",
+"loc": "Atlantic City",
+"zip": "08401",
+"d": [
+[
+"2026-12-20",
+"16:00",
+"",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 4 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"It plays Ovation Hall on Sunday, December 20, 2026 at 4 pm."
+],
+"tip": "This is a single 4 pm show and tickets are sold through Ticketmaster; no ticket price is listed on the venue page.",
+"host": [
+"Ocean Casino Resort",
+"https://www.theoceanac.com/cirque-dreams-holidaze"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cirque Dreams Holidaze in Atlantic City",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "500 Boardwalk, Atlantic City, NJ 08401",
+"from": "/christmas-events/atlantic-city-nj"
+},
+{
+"slug": "holiday-light-show-on-the-lake-at-historic-smithville-nj",
+"raw_name": "Holiday Light Show on the Lake at Historic Smithville",
+"town": "Smithville",
+"tag": "Holiday lights",
+"venue": "Historic Smithville",
+"street": "Lake Meone",
+"loc": "Smithville",
+"zip": "",
+"d": [
+[
+"2026-11-27",
+"17:30",
+"",
+"2027-01-06"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, January 6, 2027, 5:30 to 8:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The village also lists a Festive Talking Tree and Christmas Train Ride every weekend till Christmas."
+],
+"tip": "The show is free and runs nightly 5:30 to 8:30 pm; shopping and dining in the village cost extra.",
+"host": [
+"Historic Smithville",
+"https://www.historicsmithville.com/smithville-events/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Light Show on the Lake at Historic Smithville",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Lake Meone, Smithville, NJ ",
+"from": "/christmas-events/atlantic-city-nj"
+},
+{
+"slug": "vintner-wonderland-at-renault-winery-egg-harbor-city-nj",
+"raw_name": "Vintner Wonderland at Renault Winery",
+"town": "Egg Harbor City",
+"tag": "Holiday lights",
+"venue": "Renault Winery and Resort, Renault Winery and Resort",
+"street": "Egg Harbor City",
+"loc": "Egg Harbor City",
+"zip": "",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2027-01-18"
+]
+],
+"when": "Friday, November 20, 2026 to Monday, January 18, 2027",
+"cost": "Free festival admission and parking",
+"free": true,
+"ages": "All ages",
+"body": [
+"Festival admission and parking are free."
+],
+"tip": "Open Fridays, Saturdays and Sundays, weather permitting; ice skating costs extra. Check for special holiday dates and hours.",
+"host": [
+"Renault Winery and Resort",
+"https://www.visitatlanticcity.com/event/vintner-wonderland-at-renault-winery/7605/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Vintner Wonderland at Renault Winery in Egg Harbor City",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Egg Harbor City, NJ ",
+"from": "/christmas-events/atlantic-city-nj"
+},
+{
+"slug": "holiday-inn-at-surflight-theatre-beach-haven-nj",
+"raw_name": "Holiday Inn at Surflight Theatre",
+"town": "Beach Haven",
+"tag": "Holiday show",
+"venue": "Surflight Theatre",
+"street": "201 Engleside Ave",
+"loc": "Beach Haven",
+"zip": "08008",
+"d": [
+[
+"2026-11-28",
+"14:00",
+"",
+"2026-12-20"
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, December 20, 2026",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Surflight Theatre in Beach Haven, on Long Beach Island, stages Irving Berlin&rsquo;s Holiday Inn with performances from Saturday, Nov 28 through Sunday, Dec 20, 2026. Opening Saturday has a 2 p.m. matinee and a 7:30 p.m. evening show, and the Nov 29 show is at 2 p.m.",
+"The musical follows Jim, a performer who leaves show business for a Connecticut farmhouse and turns it into an inn with a show for every holiday. The song list includes Blue Skies, Easter Parade, Heat Wave and White Christmas. The theatre is at 201 Engleside Ave. The listing says all shows, dates and times are subject to change, and it does not give prices or an age recommendation, so confirm both with Surflight."
+],
+"tip": "Most performances are 2 pm matinees listed as running until 5 pm. Dates and times are subject to change.",
+"host": [
+"Surflight Theatre",
+"https://welcometolbi.com/event/holiday-inn-at-surflight-theatre/2026-11-28/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Inn at Surflight Theatre in Beach Haven",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "201 Engleside Ave, Beach Haven, NJ 08008",
+"from": "/christmas-events/barnegat-nj"
+},
+{
+"slug": "holiday-wonderland-and-christmas-market-manahawkin-nj",
+"raw_name": "Holiday Wonderland and Christmas Market",
+"town": "Manahawkin",
+"tag": "Holiday event",
+"venue": "Heritage Park",
+"street": "49 W. Bay Avenue, Stafford Township",
+"loc": "Manahawkin",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 5 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The township says all dates are subject to change and weather conditions."
+],
+"tip": "Dates are subject to change and weather, so check the township page before you leave.",
+"host": [
+"Stafford Township",
+"https://www.staffordnj.gov/456/Manahawkin-Lake-Festivals-Events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Wonderland and Christmas Market in Manahawkin",
+"ty": "market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "49 W. Bay Avenue, Stafford Township, Manahawkin, NJ ",
+"from": "/christmas-events/barnegat-nj"
+},
+{
+"slug": "broadway-for-the-holidays-at-the-grunin-center-toms-river-nj",
+"raw_name": "Broadway for the Holidays at the Grunin Center",
+"town": "Toms River",
+"tag": "Holiday show",
+"venue": "Grunin Center for the Arts",
+"street": "Ocean County College, 1 College Drive",
+"loc": "Toms River",
+"zip": "08754",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "2026: Sat Dec 19, 7:30 pm and Sun Dec 20, 2 pm",
+"cost": "Adults $26, Seniors $24",
+"free": false,
+"ages": "All ages",
+"body": [
+"There is an evening show on Saturday and a Sunday matinee."
+],
+"tip": "The Sunday 2 pm matinee is the easier time for young children; no child price is listed.",
+"host": [
+"Grunin Center for the Arts, Ocean County College",
+"https://www.ocean.edu/events/category/grun/page/2"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Broadway for the Holidays at the Grunin Center in Toms River",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Ocean County College, 1 College Drive, Toms River, NJ 08754",
+"from": "/christmas-events/brick-nj"
+},
+{
+"slug": "gingerbread-storytime-brick-nj",
+"raw_name": "Gingerbread Storytime",
+"town": "Brick",
+"tag": "Holiday story time",
+"venue": "Ocean County Library",
+"street": "Brick Branch, 301 Chambers Bridge Rd",
+"loc": "Brick",
+"zip": "08723",
+"d": [
+[
+"2026-12-22",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 10:30 to 11:30 am",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Ages 3 to 5",
+"body": [
+"Children ages 3 to 5 will enjoy a gingerbread story together and then make their own gingerbread person to bring home.",
+"The program is free and capped at 10 children, so it has a cozy, small-group feel. Registration is required and opens Tuesday, Dec 8, at 9 am. The library asks that each child be registered separately, with only one child per submission, so it can plan space and craft supplies. It is a calm, low-key option for families looking for something to do once school breaks for the holidays."
+],
+"tip": "With only 10 spots, register right when signups open Dec 8 at 9 am, and submit one form per child.",
+"host": [
+"Ocean County Library",
+"https://theoceancountylibrary.libnet.info/event/17505675"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Gingerbread Storytime in Brick",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Brick Branch, 301 Chambers Bridge Rd, Brick, NJ 08723",
+"from": "/christmas-events/brick-nj"
+},
+{
+"slug": "santa-claus-express-at-pine-creek-railroad-wall-township-nj",
+"raw_name": "Santa Claus Express at Pine Creek Railroad",
+"town": "Wall Township",
+"tag": "Santa visit",
+"venue": "Pine Creek Railroad",
+"street": "Allaire State Park, 4265 Atlantic Avenue",
+"loc": "Wall Township",
+"zip": "07727",
+"d": [
+[
+"2026-11-27",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-11-28",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-11-29",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-05",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-06",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-20",
+"11:00",
+"16:00",
+""
+]
+],
+"when": "2026: Fri Nov 27, Sat Nov 28, Sun Nov 29, Dec 5, 6, 12, 19 and 20, 11 am to 4 pm; night trains Dec 12 and Dec 19, 6 to 7:30 pm",
+"cost": "$7.00 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Night trains run on December 12 and 19."
+],
+"tip": "Tickets are sold in person only at the ticket office, weekends 10:30 am to 4 pm, so arrive early.",
+"host": [
+"New Jersey Museum of Transportation (Pine Creek Railroad)",
+"https://njmt.org/special-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Claus Express at Pine Creek Railroad in Wall Township",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Allaire State Park, 4265 Atlantic Avenue, Wall Township, NJ 07727",
+"from": "/christmas-events/brick-nj"
+},
+{
+"slug": "santa-photos-at-ocean-county-mall-toms-river-nj",
+"raw_name": "Santa Photos at Ocean County Mall",
+"town": "Toms River",
+"tag": "Santa visit",
+"venue": "Ocean County Mall",
+"street": "Center Court, 1201 Hooper Ave",
+"loc": "Toms River",
+"zip": "08753",
+"d": [
+[
+"2026-11-06",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "2026: Fri Nov 6 to Thu Dec 24 (closed Thanksgiving Day); hours vary by day",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Hours change by day and the mall advises booking early."
+],
+"tip": "Most weekdays run 11 am to 7 pm and Dec 24 runs 9 am to 5 pm; check the day&rsquo;s hours before you go.",
+"host": [
+"Ocean County Mall (Simon)",
+"https://www.simon.com/mall/ocean-county-mall/stores/santa-photo-experience/stream/santa-photos-6288881"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Photos at Ocean County Mall in Toms River",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Center Court, 1201 Hooper Ave, Toms River, NJ 08753",
+"from": "/christmas-events/brick-nj"
+},
+{
+"slug": "brunch-and-breakfast-with-santa-in-downtown-freehold-nj",
+"raw_name": "Brunch and Breakfast with Santa in Downtown Freehold",
+"town": "Freehold",
+"tag": "Santa visit",
+"venue": "Downtown Freehold, The American Hotel and Sweet Lew's Cafe",
+"street": "18 E Main St",
+"loc": "Freehold",
+"zip": "07728",
+"d": [
+[
+"2026-11-29",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-06",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"12:30",
+""
+],
+[
+"2026-12-13",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, November 29, 2026 to Sunday, December 20, 2026 (5 dates) (The American Hotel&rsquo;s Sunday brunch with Santa runs 10 am to 3 pm on November 29 and December 6, 13 and 20, with reservations required; Sweet Lew&rsquo;s Cafe holds Breakfast with Santa on Saturday, December 12 from 9 am to 12:30 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The American Hotel in downtown Freehold serves Brunch with Santa on Sundays from 10 a.m. to 3 p.m., starting Nov 29, 2026, and repeating on Dec 6, 13 and 20. Guests order from the hotel&rsquo;s brunch menu and can get a photo with Santa. Reservations are required at (732) 431-3220.",
+"Downtown Freehold also lists a Breakfast with Santa at Sweet Lew&rsquo;s Cafe on Saturday, Dec 12, from 9 a.m. to 12:30 p.m., with reservations at (732) 308-1887. The American Hotel is at 18 E Main St."
+],
+"tip": "Call The American Hotel to reserve a Sunday brunch table, since the host page says reservations are required.",
+"host": [
+"Downtown Freehold",
+"https://www.downtownfreehold.com/holiday-events"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Brunch and Breakfast with Santa in Downtown Freehold",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "18 E Main St, Freehold, NJ 07728",
+"from": "/christmas-events/freehold-nj"
+},
+{
+"slug": "jolly-trolley-rides-in-downtown-freehold-nj",
+"raw_name": "Jolly Trolley Rides in Downtown Freehold",
+"town": "Freehold",
+"tag": "Christmas event",
+"venue": "Downtown Freehold, Downtown Freehold",
+"street": "Freehold",
+"loc": "Freehold",
+"zip": "07728",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 to 9 pm; Saturday, December 12, 2026, 3 to 9 pm (Departures Friday, December 11 at 5, 6, 7 and 8 pm and Saturday, December 12 at 3, 4, 5, 6, 7 and 8 pm; tickets are sold in the Downtown Freehold website store.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Downtown Freehold runs the Jolly Trolley on Friday, December 11 and Saturday, December 12, 2026. Friday departures are at 5, 6, 7 and 8 pm, and Saturday departures are at 3, 4, 5, 6, 7 and 8 pm, so families can choose a ride that fits bedtime.",
+"Tickets go on sale through the Downtown Freehold website store, and the page says ticket sales began on Sunday, November 1 at 11 am. Because rides are timed and ticketed, book ahead for your preferred hour rather than showing up on the night."
+],
+"tip": "Buy tickets in the Downtown Freehold website store ahead of time, because the rides leave at set hours.",
+"host": [
+"Downtown Freehold",
+"https://www.downtownfreehold.com/holiday-events"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Jolly Trolley Rides in Downtown Freehold",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Freehold, NJ 07728",
+"from": "/christmas-events/freehold-nj"
+},
+{
+"slug": "breakfast-with-santa-long-branch-nj",
+"raw_name": "Breakfast with Santa",
+"town": "Long Branch",
+"tag": "Breakfast with Santa",
+"venue": "231 Wilbur Ray Avenue",
+"street": "231 Wilbur Ray Ave",
+"loc": "Long Branch",
+"zip": "07740",
+"d": [
+[
+"2026-12-19",
+"09:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 9 am to noon",
+"cost": "Registration required",
+"free": false,
+"ages": "Kids and families",
+"body": [
+"Registration is required, so families need to sign up with the city ahead of time rather than walking in."
+],
+"tip": "Register early. The city marks this one registration required, and Santa breakfasts the weekend before Christmas fill fast.",
+"host": [
+"City of Long Branch Recreation and Human Services",
+"https://www.longbranch.org/Calendar.aspx?EID=1461"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa in Long Branch",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "231 Wilbur Ray Ave, Long Branch, NJ 07740",
+"from": "/christmas-events/long-branch-nj"
+},
+{
+"slug": "photos-with-santa-at-the-arts-and-cultural-center-long-branch-nj",
+"raw_name": "Photos with Santa at the Arts and Cultural Center",
+"town": "Long Branch",
+"tag": "Santa photos",
+"venue": "Long Branch Arts and Cultural Center",
+"street": "577 Broadway",
+"loc": "Long Branch",
+"zip": "07740",
+"d": [
+[
+"2026-12-14",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 5 to 7 pm",
+"cost": "Check with the city",
+"free": true,
+"ages": "Kids and families",
+"body": [
+"The weeknight time slot after school makes it easier to fit in than a crowded weekend Santa line."
+],
+"tip": "The city also lists a Santa photo afternoon at the fire museum on Sunday, December 13, from 2 to 4 pm, if Monday does not work.",
+"host": [
+"City of Long Branch",
+"https://www.longbranch.org/Calendar.aspx?EID=1460"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Photos with Santa at the Arts and Cultural Center in Long Branch",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "577 Broadway, Long Branch, NJ 07740",
+"from": "/christmas-events/long-branch-nj"
+},
+{
+"slug": "the-nutcracker-red-bank-nj",
+"raw_name": "The Nutcracker",
+"town": "Red Bank",
+"tag": "Holiday show",
+"venue": "Hackensack Meridian Health Theatre",
+"street": "Count Basie Center for the Arts, 99 Monmouth Street",
+"loc": "Red Bank",
+"zip": "07701",
+"d": [
+[
+"2026-12-11",
+"19:00",
+"",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7 pm; Saturday, December 12, 2026, 1 pm; Saturday, December 12, 2026, 5 pm; Sunday, December 13, 2026, 1 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tickets are sold through the venue."
+],
+"tip": "Showtimes are on the ticket page; call the box office at 732-842-9000 with questions.",
+"host": [
+"Count Basie Center for the Arts",
+"https://thebasie.org/venue/hackensack-meridian-health-theatre/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker in Red Bank",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Count Basie Center for the Arts, 99 Monmouth Street, Red Bank, NJ 07701",
+"from": "/christmas-events/middletown-nj"
+},
+{
+"slug": "visit-with-santa-at-historic-longstreet-farm-holmdel-nj",
+"raw_name": "Visit with Santa at Historic Longstreet Farm",
+"town": "Holmdel",
+"tag": "Santa visit",
+"venue": "Historic Longstreet Farm",
+"street": "44 Longstreet Road",
+"loc": "Holmdel",
+"zip": "07733",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "2026: Sat Dec 12 and Sun Dec 13, 12 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Children can bring letters for him to read."
+],
+"tip": "No appointment is needed and photos are encouraged.",
+"host": [
+"Monmouth County Park System",
+"https://www.monmouthcountyparks.com/page.aspx?id=2530"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Visit with Santa at Historic Longstreet Farm in Holmdel",
+"ty": "santa history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "44 Longstreet Road, Holmdel, NJ 07733",
+"from": "/christmas-events/middletown-nj"
+},
+{
+"slug": "red-bank-elf-scavenge-hunt-nj",
+"raw_name": "Red Bank Elf Scavenge Hunt",
+"town": "Red Bank",
+"tag": "Holiday event",
+"venue": "Downtown Red Bank",
+"street": "46 English Plaza Ste 6b",
+"loc": "Red Bank",
+"zip": "07701",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-18"
+]
+],
+"when": "Friday, November 27, 2026 to Friday, December 18, 2026 (Self-guided on any day from November 27 through December 18; elf guides are due back to RiverCenter by Friday, December 18)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"RiverCenter then publishes an elf guide listing the reported spots, and families use it to track the elves down, along with a few that nobody has reported yet.",
+"The guide comes out on Friday, November 27, 2026, and the hunt stays open through December 18, so you can search on any day in that window. Guides returned to RiverCenter by Friday, December 18 go into a drawing for a Red Bank Bucks digital gift card. The page lists no fee and no sign-up."
+],
+"tip": "With three weeks to finish, split the search into a couple of short downtown walks instead of one long outing for small legs. Look for the elf guide on the RiverCenter event page before you set out, since it is not released until November 27.",
+"host": [
+"Red Bank RiverCenter",
+"https://www.redbank.org/events/red-bank-elf-scavenge-hunt/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Red Bank Elf Scavenge Hunt",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "46 English Plaza Ste 6b, Red Bank, NJ 07701",
+"from": "/christmas-events/red-bank-nj"
+},
+{
+"slug": "the-nutcracker-presented-by-coda-red-bank-nj",
+"raw_name": "The Nutcracker Presented by CODA",
+"town": "Red Bank",
+"tag": "Holiday show",
+"venue": "Hackensack Meridian Health Theatre",
+"street": "Count Basie Center for the Arts, 99 Monmouth Street",
+"loc": "Red Bank",
+"zip": "07701",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Fri December 11 (7 pm), Sat December 12 (1 pm), Sat December 12 (5 pm) and Sun December 13 (1 pm), 2026 (Four performances; doors open one hour before each showtime)",
+"cost": "Tickets required",
+"free": false,
+"ages": "All ages",
+"body": [
+"The venue describes it as a holiday tradition for the performers as much as for the families watching, and CODA is back this December with four performances.",
+"Showtimes are Friday, December 11, 2026 at 7:00 pm, Saturday, December 12 at 1:00 pm and 5:00 pm, and Sunday, December 13 at 1:00 pm. Doors open an hour before each show and tickets are required. The page lists no prices and links to accessibility information."
+],
+"tip": "Doors open a full hour before curtain, so you can get there early and settle kids into their seats without a rush. The 1:00 pm shows on Saturday and Sunday suit younger children better than the Friday 7:00 pm performance.",
+"host": [
+"Count Basie Center for the Arts",
+"https://thebasie.org/events/the-nutcracker-4/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker Presented by CODA in Red Bank",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Count Basie Center for the Arts, 99 Monmouth Street, Red Bank, NJ 07701",
+"from": "/christmas-events/red-bank-nj"
+}
+],
+"/new-jersey-events/north-jersey/best-christmas-activities": [
+{
+"slug": "bloom-empowerment-holiday-event-bergenfield-nj",
+"raw_name": "Bloom Empowerment Holiday Event",
+"town": "Bergenfield",
+"tag": "Santa visit",
+"venue": "Bergenfield Public Library",
+"street": "Friends Meeting Room (Lower Level), 50 W Clinton Ave",
+"loc": "Bergenfield",
+"zip": "07621",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 2 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The library lists it as an outside group&rsquo;s event that anyone may attend.",
+"It runs on Saturday, December 19, 2026, from 10:00 a.m. to 2:00 p.m. in the Friends Meeting Room. The listing says it is open to all and mentions no registration. It gives no price and no details on how the toys are handed out."
+],
+"tip": "The listing does not say how many toys there are or whether they last the full four hours, so earlier in the window is the safer bet. Bring your own phone or camera in case photos with Santa are do it yourself.",
+"host": [
+"Bloom Empowerment",
+"https://bccls.libcal.com/event/17322930"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Bloom Empowerment Holiday Event in Bergenfield",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Friends Meeting Room (Lower Level), 50 W Clinton Ave, Bergenfield, NJ 07621",
+"from": "/christmas-events/bergenfield-nj"
+},
+{
+"slug": "santa-letter-writing-bergenfield-nj",
+"raw_name": "Santa Letter Writing",
+"town": "Bergenfield",
+"tag": "Holiday event",
+"venue": "Bergenfield Public Library",
+"street": "Children's Activity Room (2nd Floor), 50 W Clinton Ave",
+"loc": "Bergenfield",
+"zip": "07621",
+"d": [
+[
+"2026-12-11",
+"15:45",
+"16:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 3:45 to 4:30 pm (Registration opens Friday, November 13, 2026 at 3:45 p.m.)",
+"cost": "No price listed, registration required",
+"free": false,
+"ages": "Kindergarten to grade 3",
+"body": [
+"Light snacks are served while they write.",
+"The session is on Friday, December 11, 2026, from 3:45 to 4:30 p.m. for kindergarten through grade 3. Registration is required and opens on the library&rsquo;s online calendar at 3:45 p.m. on Friday, November 13. Each child is registered separately, with one adult allowed per child. The listing shows no fee."
+],
+"tip": "Have your child settle on the wish list before you come, because 45 minutes goes quickly for a kindergartner who is still deciding. Registration does not open until November 13 at 3:45 p.m., so set a reminder for that afternoon.",
+"host": [
+"Bergenfield Public Library",
+"https://bccls.libcal.com/event/17404856"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Letter Writing in Bergenfield",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Children's Activity Room (2nd Floor), 50 W Clinton Ave, Bergenfield, NJ 07621",
+"from": "/christmas-events/bergenfield-nj"
+},
+{
+"slug": "santa-run-bergenfield-nj",
+"raw_name": "Santa Run",
+"town": "Bergenfield",
+"tag": "Santa visit",
+"venue": "Bergenfield Fire Department and Bergenfield Volunteer Ambulance Corps, Neighborhoods across Bergenfield",
+"street": "Bergenfield",
+"loc": "Bergenfield",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"18:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 6 pm (The notice invites families to email the fire department with questions or to register. It does not explain the sign-up process.)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The borough has described the run as Santa making his way through Bergenfield&rsquo;s neighborhoods with the crews.",
+"The 2026 run is on Saturday, December 12, from 12:00 to 6:00 p.m. The notice gives a dedicated fire department email address for questions and for anyone interested in registering, and lists no cost. It does not publish a route or stop times."
+],
+"tip": "The run covers six hours and the notice does not say when Santa reaches any given street, so email the fire department early if you want to register or learn the timing for your block.",
+"host": [
+"Bergenfield Fire Department and Bergenfield Volunteer Ambulance Corps",
+"https://bergenfieldnj.gov/%f0%9f%8e%84%f0%9f%9a%92-the-holidays-are-lighting-up-bergenfield-2026-annual-bfd-bvac-holiday-events%f0%9f%9a%91%f0%9f%8e%85/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Run in Bergenfield",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Bergenfield, NJ ",
+"from": "/christmas-events/bergenfield-nj"
+},
+{
+"slug": "toddler-holiday-movies-bergenfield-nj",
+"raw_name": "Toddler Holiday Movies",
+"town": "Bergenfield",
+"tag": "Holiday event",
+"venue": "Bergenfield Public Library",
+"street": "50 W Clinton Ave",
+"loc": "Bergenfield",
+"zip": "07621",
+"d": [
+[
+"2026-12-03",
+"10:30",
+"11:15",
+""
+],
+[
+"2026-12-10",
+"10:30",
+"11:15",
+""
+],
+[
+"2026-12-17",
+"10:30",
+"11:15",
+""
+]
+],
+"when": "Thu December 3, Thu December 10 and Thu December 17, 2026, 10:30 to 11:15 am (Three Thursday mornings, each with a different holiday: Hanukkah on December 3, Christmas on December 10 and Kwanzaa on December 17.)",
+"cost": "No price listed, registration required, Bergenfield residents only",
+"free": false,
+"ages": "Ages 1 to 4",
+"body": [
+"Bergenfield Public Library shows Toddler Holiday Movies in the Children&rsquo;s Activity Room on the second floor at 50 W Clinton Ave. The series runs Dec. 3 with Hanukkah movies, Dec. 10 with Christmas movies and Dec. 17 with Kwanzaa movies, each from 10:30 to 11:15 a.m.",
+"The program is for ages 1 to 4. Registration is required for all sessions, and the library limits attendance to Bergenfield residents."
+],
+"tip": "Signing up for the December 10 Christmas session does not hold a spot on the other two Thursdays, so register for each date you want. Have your Bergenfield library card handy, because the form asks for the barcode number.",
+"host": [
+"Bergenfield Public Library",
+"https://bccls.libcal.com/event/17404673"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Toddler Holiday Movies in Bergenfield",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "50 W Clinton Ave, Bergenfield, NJ 07621",
+"from": "/christmas-events/bergenfield-nj"
+},
+{
+"slug": "storytime-with-mrs-claus-and-photos-with-santa-clifton-nj",
+"raw_name": "Storytime With Mrs. Claus and Photos with Santa",
+"town": "Clifton",
+"tag": "Santa and Mrs. Claus",
+"venue": "Clifton Memorial Library",
+"street": "Community Room A & B, 292 Piaget Ave",
+"loc": "Clifton",
+"zip": "07011",
+"d": [
+[
+"2026-12-17",
+"16:30",
+"19:30",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 4:30 to 7:30 pm (Storytime with Mrs. Claus 4:30 to 5:15 p.m., photos with Santa 5:15 to 7:15 p.m.)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"First Mrs. Claus reads a few of her holiday picks, leads songs and rhymes, poses for pictures and hands out goody bags donated by the Clifton Recreation Department. Then Downtown Clifton sponsors a craft table and a visit with Santa, where kids can share wishes, take photos and collect another goody bag.",
+"It takes place Thursday, December 17, 2026 at Clifton Memorial Library, with storytime from 4:30 to 5:15 p.m. and Santa photos from 5:15 to 7:15 p.m. Both parts are for children of all ages and their families. Registration opens at 10:00 a.m. on Thursday, December 3, 2026."
+],
+"tip": "The storytime is only 45 minutes and comes first, so arrive by 4:30 if Mrs. Claus is the draw. The Santa portion lasts two hours, which gives you room to come after an early dinner.",
+"host": [
+"Clifton Public Library",
+"https://cliftonpl.libcal.com/event/16936628"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Storytime With Mrs. Claus and Photos with Santa in Clifton",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Community Room A & B, 292 Piaget Ave, Clifton, NJ 07011",
+"from": "/christmas-events/clifton-nj"
+},
+{
+"slug": "breakfast-with-santa-union-nj",
+"raw_name": "Breakfast with Santa",
+"town": "Union",
+"tag": "Santa visit",
+"venue": "Liberty Hall Museum",
+"street": "1003 Morris Avenue",
+"loc": "Union",
+"zip": "07083",
+"d": [
+[
+"2026-12-20",
+"09:00",
+"11:00",
+""
+],
+[
+"2026-12-20",
+"12:00",
+"14:00",
+""
+]
+],
+"when": "Sun Dec 20, 2026, 9 to 11 am and 12 to 2 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"There are two sessions, at 9 am and at noon."
+],
+"tip": "Choose between the 9 to 11 am session and the 12 to 2 pm session.",
+"host": [
+"Liberty Hall Museum at Kean University",
+"https://libertyhall.kean.edu/events-and-performances/breakfast-with-santa-6/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa in Union",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1003 Morris Avenue, Union, NJ 07083",
+"from": "/christmas-events/elizabeth-nj"
+},
+{
+"slug": "eap-santa-on-the-square-at-union-square-plaza-elizabeth-nj",
+"raw_name": "EAP Santa on the Square at Union Square Plaza",
+"town": "Elizabeth",
+"tag": "Santa visit",
+"venue": "Elizabeth Avenue Partnership, Union Square Plaza",
+"street": "Elizabeth",
+"loc": "Elizabeth",
+"zip": "07201",
+"d": [
+[
+"2026-12-05",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, noon to 3 pm; Saturday, December 12, 2026, noon to 3 pm; Saturday, December 19, 2026, noon to 3 pm (Holiday on the Square runs for three Saturdays in December; the city calendar entry shows December 5 and the December 12 and 19 dates come from the partnership&rsquo;s three Saturday schedule.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Elizabeth Avenue Partnership brings Holiday on the Square to Union Square Plaza for three Saturdays in December, noon to 3 pm. The city calendar entry for Saturday, December 5 describes pony rides, a petting zoo, hot chocolate, local vendors, breakfast with Santa and plenty more festive fun.",
+"Because the event repeats on three Saturdays, families who miss the December 1 tree lighting can still see Santa at midday. The plaza is on Elizabeth Avenue."
+],
+"tip": "Pick the first Saturday for the full line up and check the city calendar before the later dates in case the weather changes the schedule.",
+"host": [
+"Elizabeth Avenue Partnership",
+"https://elizabethnj.org/Calendar.aspx?EID=14600"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "EAP Santa on the Square at Union Square Plaza in Elizabeth",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Elizabeth, NJ 07201",
+"from": "/christmas-events/elizabeth-nj"
+},
+{
+"slug": "santa-photos-at-the-mills-at-jersey-gardens-elizabeth-nj",
+"raw_name": "Santa Photos at The Mills at Jersey Gardens",
+"town": "Elizabeth",
+"tag": "Santa visit",
+"venue": "The Mills at Jersey Gardens",
+"street": "651 Kapkowski Rd",
+"loc": "Elizabeth",
+"zip": "07201",
+"d": [
+[
+"2026-11-14",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Nov 14 to Dec 24, 2026; hours vary",
+"cost": "$19.99 to $64.99",
+"free": false,
+"ages": "All ages",
+"body": [
+"Photo packages are priced from $19.99 to $64.99."
+],
+"tip": "A sensory-friendly Caring Santa session is Sun Dec 6, 9 to 10:30 am; it is free and photos cost extra.",
+"host": [
+"The Mills at Jersey Gardens",
+"https://www.goelizabethnj.com/blog/christmas-activities/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Photos at The Mills at Jersey Gardens in Elizabeth",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "651 Kapkowski Rd, Elizabeth, NJ 07201",
+"from": "/christmas-events/elizabeth-nj"
+},
+{
+"slug": "christmas-card-and-holiday-photo-booth-hawthorne-nj",
+"raw_name": "Christmas Card & Holiday Photo Booth",
+"town": "Hawthorne",
+"tag": "Holiday event",
+"venue": "Hawthorne Public Library",
+"street": "Lobby, 345 Lafayette Ave",
+"loc": "Hawthorne",
+"zip": "07506",
+"d": [
+[
+"2026-12-12",
+"10:30",
+"16:15",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10:30 am to 4:15 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Families",
+"body": [
+"The description on the listing is still marked to be announced, so how the cards and photos will work has not been posted yet.",
+"It is scheduled for Saturday, December 12, 2026, from 10:30 am to 4:15 pm in the lobby of Hawthorne Public Library, 345 Lafayette Avenue. The page shows no registration and no price."
+],
+"tip": "The booth is in the lobby for most of the day, so you can fold it into a normal library visit instead of planning around a start time. Check the listing or call 973-427-5745 nearer the date, since the details were still to be announced.",
+"host": [
+"Hawthorne Public Library",
+"https://bccls.libcal.com/event/17192780"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Card &amp; Holiday Photo Booth in Hawthorne",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Lobby, 345 Lafayette Ave, Hawthorne, NJ 07506",
+"from": "/christmas-events/hawthorne-nj"
+},
+{
+"slug": "winter-stories-with-mrs-claus-hawthorne-nj",
+"raw_name": "Winter Stories with Mrs. Claus",
+"town": "Hawthorne",
+"tag": "Holiday story time",
+"venue": "Hawthorne Public Library",
+"street": "Room A, 345 Lafayette Ave",
+"loc": "Hawthorne",
+"zip": "07506",
+"d": [
+[
+"2026-12-18",
+"16:00",
+"16:30",
+""
+]
+],
+"when": "Friday, December 18, 2026, 4 to 4:30 pm",
+"cost": "Registration required",
+"free": false,
+"ages": "Ages 3 to 6",
+"body": [
+"Claus stops by the library to read Christmas stories to young children. It is a sit-down story time in Room A, planned for ages 3 to 6.",
+"It is Friday, December 18, 2026, from 4:00 to 4:30 pm at Hawthorne Public Library, 345 Lafayette Avenue. Registration opens Monday, December 7 at 8:00 am. No price is listed."
+],
+"tip": "Half an hour is about right for preschoolers, and the 4:00 pm start lands after nap time and school pick-up. Registration opens only 11 days ahead, on December 7 at 8:00 am, so set a reminder.",
+"host": [
+"Hawthorne Public Library",
+"https://bccls.libcal.com/event/17495350"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winter Stories with Mrs. Claus in Hawthorne",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Room A, 345 Lafayette Ave, Hawthorne, NJ 07506",
+"from": "/christmas-events/hawthorne-nj"
+},
+{
+"slug": "hoboken-christmas-tree-lighting-at-11th-and-washington-street-nj",
+"raw_name": "Hoboken Christmas Tree Lighting at 11th and Washington Street",
+"town": "Hoboken",
+"tag": "Santa visit",
+"venue": "11th and Washington Streets",
+"street": "Washington Street at 11th Street",
+"loc": "Hoboken",
+"zip": "07030",
+"d": [
+[
+"2026-12-10",
+"17:00",
+"",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 5 pm (Santa Claus makes a special visit, and the tree lights up after the school choirs and dancers perform.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The City of Hoboken and the Hoboken Business Alliance light the city Christmas tree at 11th and Washington Street on Thursday, December 10, 2026, starting at 5 pm. The city says the evening includes Elvis the Elf, Hoboken Cheer Dynamics and dancers from All Saints Bold Arts and the Garden Street School.",
+"Choruses from Brandt, Wallace, Connors, Hoboken Middle School and Hoboken High School sing, and the high school barbershop quartet and woodwind ensemble perform. The city adds a very special visit by Santa Claus. Streets close early, so plan to walk or take NJ Transit, which runs buses on Bloomfield and Hudson Streets."
+],
+"tip": "11th Street between Hudson and Bloomfield closes at 3 pm and Washington Street closes between 10th and 12th at about 4 pm, so walk in or ride the NJ Transit buses.",
+"host": [
+"City of Hoboken and the Hoboken Business Alliance",
+"https://www.hobokennj.gov/news/holiday-happenings-in-hoboken"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Hoboken Christmas Tree Lighting at 11th and Washington Street",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Washington Street at 11th Street, Hoboken, NJ 07030",
+"from": "/christmas-events/hoboken-nj"
+},
+{
+"slug": "santa-photos-at-pier-one-tree-on-pier-13-hoboken-nj",
+"raw_name": "Santa Photos at Pier One Tree on Pier 13",
+"town": "Hoboken",
+"tag": "Santa visit",
+"venue": "Pier One Tree, Pier 13",
+"street": "1301 Sinatra Drive",
+"loc": "Hoboken",
+"zip": "07030",
+"d": [
+[
+"2026-11-28",
+"12:00",
+"17:00",
+""
+],
+[
+"2026-12-05",
+"12:00",
+"17:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, noon to 5 pm; Saturday, December 5, 2026, noon to 5 pm; Saturday, December 12, 2026, noon to 5 pm (The host&rsquo;s event page names Santa Claus photos, a Merry hat, a Coco cart and face painting.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Pier1 Tree Hoboken lists Santa photos from noon to 5 p.m. on Saturdays, starting Nov 28, 2026, at Pier 13, 1301 Sinatra Drive. Its events page also shows Saturday dates on Dec 5 and Dec 12.",
+"Besides Santa Claus photos, the listing names a Merry Hat, a Coco Cart and face painting. Pier 13 sits on the Hoboken waterfront, so the visit comes with Hudson River and Manhattan views. Prices and reservation rules are not stated on the events page, so check pier1treehoboken.com before heading over."
+],
+"tip": "Pier 13 is outdoors on the waterfront, so dress warmly, and check the Pier One Tree event page for any schedule change.",
+"host": [
+"Pier One Tree Hoboken",
+"https://pier1treehoboken.com/events/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Photos at Pier One Tree on Pier 13 in Hoboken",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1301 Sinatra Drive, Hoboken, NJ 07030",
+"from": "/christmas-events/hoboken-nj"
+},
+{
+"slug": "4th-annual-holiday-extravaganza-caroling-in-the-park-jersey-city-nj",
+"raw_name": "4th Annual Holiday Extravaganza: Caroling in the Park",
+"town": "Jersey City",
+"tag": "Holiday show",
+"venue": "Pavonia Branch Library and Hamilton Park Gazebo",
+"street": "326 8th St",
+"loc": "Jersey City",
+"zip": "07302",
+"d": [
+[
+"2026-12-16",
+"16:00",
+"17:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 4 to 5:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Pavonia Branch of the Jersey City Free Public Library is hosting its fourth annual Holiday Extravaganza, a simple and festive late afternoon for all ages. Things start at 4 pm inside the branch with hot cocoa, then everyone heads over to the gazebo in Hamilton Park at 5 pm to sing favorite Christmas carols and holiday songs with library staff.",
+"Lyrics are provided, so kids and grown-ups do not need to know every verse to join in. The library lists it in its children&rsquo;s events category and no fee or registration is mentioned. Since the caroling portion is outdoors at the gazebo, warm layers and gloves will make the half hour of singing more comfortable. Questions can go to the Pavonia Branch by email or phone."
+],
+"tip": "Start at the branch at 4 pm for cocoa, then walk to the Hamilton Park gazebo for caroling at 5 pm. Lyrics are provided.",
+"host": [
+"Jersey City Free Public Library",
+"https://jclibrary.libcal.com/event/17714141"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "4th Annual Holiday Extravaganza: Caroling in the Park in Jersey City",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "326 8th St, Jersey City, NJ 07302",
+"from": "/christmas-events/jersey-city-nj"
+},
+{
+"slug": "happy-holiday-market-jersey-city-nj",
+"raw_name": "Happy Holiday Market",
+"town": "Jersey City",
+"tag": "Santa visit",
+"venue": "Grove Street PATH Plaza",
+"street": "Grove St and Newark Ave",
+"loc": "Jersey City",
+"zip": "07302",
+"d": [
+[
+"2026-12-05",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-06",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"18:00",
+""
+]
+],
+"when": "Sat December 5, Sun December 6, Sat December 12 and Sun December 13, 2026, 11 am to 6 pm",
+"cost": "Cost not listed",
+"free": false,
+"ages": "Family event",
+"body": [
+"Happy Holiday Market takes over Grove Street PATH Plaza in Jersey City from 11 a.m. to 6 p.m. on December 5 and 6, then again on December 12 and 13, 2026. Historic Downtown Jersey City says it is free and open to everyone. Expect locally handmade goods, holiday decor and a live DJ.",
+"The host lists a 360 photo booth from 1 to 5 p.m., a live caricature artist from 2 to 4 p.m. and a visit from Santa from 2 to 3 p.m. Free bounce house activities are on the schedule too, and the market also uses The Ashford Rooftop. Vendor spaces for the 2026 market are listed as sold out."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Historic Downtown Jersey City Special Improvement District",
+"https://jcdowntown.org/event/handmade-market/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Happy Holiday Market in Jersey City",
+"ty": "santa market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Grove St and Newark Ave, Jersey City, NJ 07302",
+"from": "/christmas-events/jersey-city-nj"
+},
+{
+"slug": "holiday-pajama-party-jersey-city-nj",
+"raw_name": "Holiday Pajama Party",
+"town": "Jersey City",
+"tag": "Santa visit",
+"venue": "Liberty Science Center",
+"street": "222 Jersey City Blvd",
+"loc": "Jersey City",
+"zip": "07305",
+"d": [
+[
+"2026-11-27",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-11-28",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-11-29",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-04",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-05",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-11",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-20",
+"17:30",
+"21:30",
+""
+]
+],
+"when": "Fri November 27, Sat November 28, Sun November 29, Fri December 4, Sat December 5, Fri December 11, Sat December 12, Fri December 18, Sat December 19 and Sun December 20, 2026, 5:30 to 9:30 pm",
+"cost": "Museum admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"Liberty Science Center stays open late on Friday and Saturday nights from Thanksgiving to Christmas for its Holiday Pajama Party, plus two Sunday nights, November 29 and December 20. Families are invited to come in their holiday pajamas and get a photo with Santa.",
+"The evenings run from 5:30 to 9:30 pm at the museum in Liberty State Park. The page does not list a general admission price for these nights, so check the museum&rsquo;s ticket page before you go. A separate winter train add-on is sold for a small extra fee, but the pajama party and Santa photo are the main draw for most families. Liberty Science Center is at 222 Jersey City Boulevard in Liberty State Park. Each evening lasts four hours, so families can arrive after dinner and still have plenty of time."
+],
+"tip": "Dress the kids in holiday pajamas for the Santa photo, and check ticket prices on the museum site before heading over.",
+"host": [
+"Liberty Science Center",
+"https://lsc.org/explore/exhibitions/santas-pajama-party"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Holiday Pajama Party in Jersey City",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "222 Jersey City Blvd, Jersey City, NJ 07305",
+"from": "/christmas-events/jersey-city-nj"
+},
+{
+"slug": "hudson-countys-2nd-annual-toy-giveaway-jersey-city-nj",
+"raw_name": "Hudson County's 2nd Annual Toy Giveaway",
+"town": "Jersey City",
+"tag": "Santa visit",
+"venue": "Brennan Courthouse Rotunda",
+"street": "583 Newark Ave",
+"loc": "Jersey City",
+"zip": "07306",
+"d": [
+[
+"2026-12-15",
+"16:30",
+"20:30",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 4:30 to 8:30 pm",
+"cost": "No price listed",
+"free": false,
+"ages": "Children and families",
+"body": [
+"Families come for sweet treats, presents for the children and photos with Santa.",
+"It runs Tuesday, December 15, 2026, from 4:30 to 8:30 pm. The county asks families to register and to enter each child&rsquo;s age so it can prepare for them. No cost is listed on the page."
+],
+"tip": "Enter every child&rsquo;s age when you register, because the county uses the ages to get ready for them. The four-hour window on a school night leaves room to come after homework or dinner instead of right at 4:30 pm.",
+"host": [
+"County of Hudson",
+"https://www.hcnj.us/event/hudson-countys-2nd-annual-toy-giveaway/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Hudson County&rsquo;s 2nd Annual Toy Giveaway in Jersey City",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "583 Newark Ave, Jersey City, NJ 07306",
+"from": "/christmas-events/jersey-city-nj"
+},
+{
+"slug": "jersey-nutcracker-at-loews-jersey-theatre-jersey-city-nj",
+"raw_name": "Jersey Nutcracker at Loew's Jersey Theatre",
+"town": "Jersey City",
+"tag": "Holiday show",
+"venue": "Loew's Jersey Theatre",
+"street": "54 Journal Square Plaza",
+"loc": "Jersey City",
+"zip": "07306",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Sat December 19 (11 am) and Sat December 19 (4 pm), 2026 (Two performances, 11:00 am and 4:00 pm)",
+"cost": "Tickets required",
+"free": false,
+"ages": "Families",
+"body": [
+"Nimbus Dance relocates Tchaikovsky&rsquo;s ballet to the Garden State: two kids from different sides of town find a festive nutcracker in a golden suitcase and chase it through city streets, back alleys and down a festive manhole. The company&rsquo;s professional dancers share the stage with young performers from across New Jersey, with oversized sets, animated projections and jazzy choreography alongside the Sugar Plum Fairy. After 16 years, this is the production&rsquo;s first run at the 1929 Loew&rsquo;s Jersey Theatre.",
+"There are two performances on Saturday, December 19, 2026, at 11:00 am and 4:00 pm. Tickets are required and Nimbus asks buyers to use only its official Ticketmaster link; the page gives no prices. A sensory-inclusive performance is also set for Saturday, December 5 at 2:00 pm at Nimbus Arts Center, 329 Warren Street."
+],
+"tip": "If your child is sensitive to noise or crowds, look at the sensory-inclusive performance on December 5 at Nimbus Arts Center rather than the big theatre shows. Buy only through the official Ticketmaster link, because Nimbus says it cannot verify tickets from third-party sellers.",
+"host": [
+"Nimbus Dance",
+"https://www.nimbusdance.org/events/jersey-nutcracker-at-loews-jersey-theatre-2026/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Jersey Nutcracker at Loew&rsquo;s Jersey Theatre in Jersey City",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "54 Journal Square Plaza, Jersey City, NJ 07306",
+"from": "/christmas-events/jersey-city-nj"
+},
+{
+"slug": "member-breakfast-with-santa-at-liberty-science-center-jersey-city-nj",
+"raw_name": "Member Breakfast with Santa at Liberty Science Center",
+"town": "Jersey City",
+"tag": "Santa visit",
+"venue": "Liberty Science Center",
+"street": "Liberty State Park, 222 Jersey City Boulevard",
+"loc": "Jersey City",
+"zip": "07305",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "2026: Sat Dec 19 and Sun Dec 20",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tickets go on sale December 1."
+],
+"tip": "This one is for LSC members and tickets open Dec 1; the center also runs an Elf Scavenger Hunt all December.",
+"host": [
+"Liberty Science Center",
+"https://lsc.org/support-us/membership/member-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Member Breakfast with Santa at Liberty Science Center in Jersey City",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Liberty State Park, 222 Jersey City Boulevard, Jersey City, NJ 07305",
+"from": "/christmas-events/jersey-city-nj"
+},
+{
+"slug": "christmas-festival-at-the-morristown-green-nj",
+"raw_name": "Christmas Festival at the Morristown Green",
+"town": "Morristown",
+"tag": "Santa visit",
+"venue": "Morristown Green",
+"street": "Park Place and South Street",
+"loc": "Morristown",
+"zip": "07960",
+"d": [
+[
+"2026-11-28",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-11-29",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"12:00",
+"19:00",
+""
+],
+[
+"2026-12-06",
+"12:00",
+"19:00",
+""
+],
+[
+"2026-12-11",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"19:00",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"19:00",
+""
+],
+[
+"2026-12-18",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"12:00",
+"19:00",
+""
+],
+[
+"2026-12-20",
+"12:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, December 20, 2026 (11 dates) (Miniature train rides run on Saturdays and Sundays only (not Fridays or November 29); Santa photos cost $15.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Morristown Green opens the Christmas Festival at 5 p.m. on Saturday, Nov 28, 2026. The tree lighting is 5 to 5:30 p.m. on East Park Place, Santa arrives in the same window, and his house opens for visits from 5:45 to 8 p.m.",
+"From 5:30 to 8 p.m. the Mayo Performing Arts Company performs, the Hyatt Regency Morristown hands out hot chocolate and cookies, and an ice sculptor works on site. Activities are free. A photo with Santa is $15. The festival then runs weekends and select Fridays through Dec 20, with miniature train rides and craft tents, and Ann-Bank Garage parking is free on December weekends."
+],
+"tip": "Come on a Saturday or Sunday if the miniature train matters to you, because the host says train rides do not run on Fridays.",
+"host": [
+"Morristown Partnership",
+"https://www.morristown-nj.org/christmasfestival2026/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas Festival at the Morristown Green",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Park Place and South Street, Morristown, NJ 07960",
+"from": "/christmas-events/morristown-nj"
+},
+{
+"slug": "new-jersey-ballets-the-nutcracker-with-new-jersey-symphony-morristown-nj",
+"raw_name": "New Jersey Ballet's The Nutcracker with New Jersey Symphony",
+"town": "Morristown",
+"tag": "Holiday show",
+"venue": "Mayo Performing Arts Center",
+"street": "100 South St",
+"loc": "Morristown",
+"zip": "07960",
+"d": [
+[
+"2026-12-11",
+"19:30",
+"",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"",
+""
+],
+[
+"2026-12-18",
+"19:30",
+"",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"",
+""
+],
+[
+"2026-12-20",
+"13:00",
+"",
+""
+],
+[
+"2026-12-20",
+"18:00",
+"",
+""
+],
+[
+"2026-12-24",
+"13:00",
+"",
+""
+],
+[
+"2026-12-26",
+"13:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7:30 pm; Saturday, December 12, 2026, 1 pm; Saturday, December 12, 2026, 6 pm; Sunday, December 13, 2026, 1 pm; Sunday, December 13, 2026, 6 pm; Friday, December 18, 2026, 7:30 pm",
+"cost": "Ticketed, see the event page",
+"free": false,
+"ages": "All ages",
+"body": [
+"At Mayo Performing Arts Center the dancers are joined by the New Jersey Symphony, and the production features special effects, costumes and the Tchaikovsky score.",
+"There are fifteen performances. Weekend shows are at 1 pm and 6 pm on December 12, 13, 19, 20, 26 and 27, with Friday evening shows at 7:30 pm on December 11 and 18 and a 1 pm show on Thursday, December 24. Tickets are sold through the Mayo box office or online."
+],
+"tip": "Afternoon shows on weekends are easiest for young children. For questions, call the Mayo box office at 973-539-8008.",
+"host": [
+"New Jersey Symphony",
+"https://www.njsymphony.org/events/detail/new-jersey-ballets-the-nutcracker-with-the-new-jersey-symphony-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "New Jersey Ballet&rsquo;s The Nutcracker with New Jersey Symphony in Morristown",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 South St, Morristown, NJ 07960",
+"from": "/christmas-events/morristown-nj"
+},
+{
+"slug": "snow-village-winter-wonderland-at-chatham-emergency-squad-nj",
+"raw_name": "Snow Village Winter Wonderland at Chatham Emergency Squad",
+"town": "Chatham",
+"tag": "Christmas event",
+"venue": "Chatham Emergency Squad",
+"street": "31 North Passaic Ave",
+"loc": "Chatham",
+"zip": "07928",
+"d": [
+[
+"2026-12-05",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-06",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-20",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026 to Sunday, December 20, 2026 (6 dates) (Open Saturdays from 3 to 6 pm and Sundays from 12 to 3 pm in December, with the first opening on Saturday, December 5.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Snow Village at Chatham Emergency Squad is a model town of more than 100 Department 56 buildings, cars and figures, with a train running through the whole layout. It opens Saturday, December 5, from 3 p.m. to 6 p.m. at 31 North Passaic Avenue, and the squad lists the fare as free.",
+"Kids get a scavenger hunt when they arrive, and a squad member leads ambulance tours so they can climb aboard a real Chatham ambulance. The squad asks visitors to bring a nonperishable item for the Chatham Food Pantry if they can. Parking is on Center Street behind the Community Playhouse, and the back door is right off that lot."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Chatham Emergency Squad",
+"https://www.chathamemergencysquad.org/snow-village/"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Snow Village Winter Wonderland at Chatham Emergency Squad",
+"ty": "history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "31 North Passaic Ave, Chatham, NJ 07928",
+"from": "/christmas-events/morristown-nj"
+},
+{
+"slug": "the-polar-express-train-ride-at-whippany-nj",
+"raw_name": "The Polar Express Train Ride at Whippany",
+"town": "Whippany",
+"tag": "Holiday show",
+"venue": "Whippany Station",
+"street": "1 Railroad Plaza",
+"loc": "Whippany",
+"zip": "07981",
+"d": [
+[
+"2026-11-01",
+"11:10",
+"",
+"2026-12-30"
+]
+],
+"when": "Select dates from November 1 to December 30, 2026, with departures between 11:10 am and 7:25 pm. No trains on Thanksgiving, Christmas Day or December 31, and most Mondays are dark until December 21",
+"cost": "Coach $67 to $91 adults, $59 to $82 ages 2 to 11, depending on the date",
+"free": false,
+"ages": "All ages; child fares cover ages 2 to 11",
+"body": [
+"The official 2026 calendar shows up to five departures a day on weekends, at 11:10 am, 1:10 pm, 3:25 pm, 5:25 pm and 7:25 pm, with later-afternoon and evening trains on most weekdays.",
+"Fares depend on the date. Coach runs from $67 to $91 for adults and $59 to $82 for children ages 2 to 11, and first class runs from $98 to $109 for adults. The calendar also marks sensory friendly departures."
+],
+"tip": "Value-priced coach seats are on early November dates and weekday trains. Check the official calendar before you book, because there are no trains on Thanksgiving, Christmas Day or December 31.",
+"host": [
+"The Polar Express Train Ride, Whippany",
+"https://whippanythepolarexpressride.com/scheduling-tickets/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Polar Express Train Ride at Whippany",
+"ty": "show train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Railroad Plaza, Whippany, NJ 07981",
+"from": "/christmas-events/morristown-nj"
+},
+{
+"slug": "cirque-dreams-holidaze-newark-nj",
+"raw_name": "Cirque Dreams Holidaze",
+"town": "Newark",
+"tag": "Holiday show",
+"venue": "New Jersey Performing Arts Center (NJPAC)",
+"street": "Prudential Hall, 1 Center Street",
+"loc": "Newark",
+"zip": "07102",
+"d": [
+[
+"2026-12-26",
+"",
+"",
+""
+]
+],
+"when": "Sat Dec 26, 2026, 4 pm and 8 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"It is part of NJPAC&rsquo;s family series."
+],
+"tip": "The 4 pm show is the earlier of the two performances on Dec 26.",
+"host": [
+"New Jersey Performing Arts Center (NJPAC)",
+"https://www.njpac.org/event/cirque-dreams-holidaze/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cirque Dreams Holidaze in Newark",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Prudential Hall, 1 Center Street, Newark, NJ 07102",
+"from": "/christmas-events/newark-nj"
+},
+{
+"slug": "community-day-winter-wonderland-newark-nj",
+"raw_name": "Community Day: Winter Wonderland",
+"town": "Newark",
+"tag": "Holiday story time",
+"venue": "The Newark Museum of Art",
+"street": "49 Washington St",
+"loc": "Newark",
+"zip": "07102",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 5 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "All ages",
+"body": [
+"The free community day celebrates winter holidays from around the world with seasonal performances, arts and crafts, storytelling, and more.",
+"The schedule includes a holiday a cappella performance by the Choral Art Society of New Jersey at 12:30 pm, live balloon making at 1:30 pm, and a one hour theatrical performance by Teatro SEA at 3 pm, with a special holiday performance to be announced at 4 pm. Families can enjoy free hot chocolate, browse a holiday market, bring toys for the community toy drive, take guided tours of the decorated Ballantine House, and catch planetarium shows. Admission is free, but registration is required, so sign up on the museum&rsquo;s event page before you go."
+],
+"tip": "Register in advance on the museum&rsquo;s page. Bring a toy for the community toy drive if you can.",
+"host": [
+"The Newark Museum of Art",
+"https://newarkmuseumart.org/event/community-day-winter-wonderland-2026/?date=202612121200"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Community Day: Winter Wonderland in Newark",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "49 Washington St, Newark, NJ 07102",
+"from": "/christmas-events/newark-nj"
+},
+{
+"slug": "kwanzaa-family-festival-and-marketplace-newark-nj",
+"raw_name": "Kwanzaa Family Festival and Marketplace",
+"town": "Newark",
+"tag": "Holiday show",
+"venue": "New Jersey Performing Arts Center (NJPAC)",
+"street": "1 Center Street",
+"loc": "Newark",
+"zip": "07102",
+"d": [
+[
+"2026-12-19",
+"13:00",
+"18:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 1 to 6 pm",
+"cost": "The Kwanzaa Family Festival is free",
+"free": true,
+"ages": "All ages",
+"body": [
+"An artisan marketplace on two floors features local Black-owned vendors."
+],
+"tip": "RSVP is available through a link on the NJPAC event page.",
+"host": [
+"New Jersey Performing Arts Center (NJPAC)",
+"https://www.njpac.org/event/kwanzaa-festival"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Kwanzaa Family Festival and Marketplace in Newark",
+"ty": "show market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1 Center Street, Newark, NJ 07102",
+"from": "/christmas-events/newark-nj"
+},
+{
+"slug": "the-nutcracker-the-state-ballet-theatre-of-ukraine-newark-nj",
+"raw_name": "The Nutcracker, The State Ballet Theatre of Ukraine",
+"town": "Newark",
+"tag": "Holiday show",
+"venue": "New Jersey Performing Arts Center (NJPAC)",
+"street": "1 Center Street",
+"loc": "Newark",
+"zip": "07102",
+"d": [
+[
+"2026-12-13",
+"15:00",
+"",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 3 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"There is one performance, on Sunday, December 13, 2026 at 3 pm."
+],
+"tip": "There is only one performance, a Sunday afternoon matinee at 3 pm.",
+"host": [
+"New Jersey Performing Arts Center (NJPAC)",
+"https://njpac.org/tickets-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker, The State Ballet Theatre of Ukraine in Newark",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Center Street, Newark, NJ 07102",
+"from": "/christmas-events/newark-nj"
+},
+{
+"slug": "christmas-cookie-decorating-with-grandma-and-grandpa-and-santa-too-nutley-nj",
+"raw_name": "Christmas Cookie Decorating with Grandma and Grandpa (and Santa, too!)",
+"town": "Nutley",
+"tag": "Cookie decorating with Santa",
+"venue": "Nutley Parks and Recreation Department",
+"street": "44 Park Avenue",
+"loc": "Nutley",
+"zip": "07110",
+"d": [
+[
+"2026-12-14",
+"18:00",
+"19:30",
+""
+]
+],
+"when": "Monday, December 14, 2026, 6 to 7:30 pm",
+"cost": "Grandparents admitted free",
+"free": false,
+"ages": "Kids with grandparents",
+"body": [
+"Santa Claus stops by during the evening, and the program is open to Nutley residents only."
+],
+"tip": "Call Parks and Recreation at (973) 284-4966 ahead of time to check how kids sign up, since the township lists this one as residents only.",
+"host": [
+"Nutley Department of Parks and Recreation",
+"https://www.nutleynj.org/news/post/23415/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Cookie Decorating with Grandma and Grandpa (and Santa, too.) in Nutley",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "44 Park Avenue, Nutley, NJ 07110",
+"from": "/christmas-events/nutley-nj"
+},
+{
+"slug": "public-safety-santa-meet-and-greet-nutley-nj",
+"raw_name": "Public Safety Santa Meet and Greet",
+"town": "Nutley",
+"tag": "Santa with police and firefighters",
+"venue": "Nutley Department of Public Safety, Nutley Public Safety Building",
+"street": "Nutley",
+"loc": "Nutley",
+"zip": "07110",
+"d": [
+[
+"2026-12-11",
+"17:30",
+"19:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5:30 to 7:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families can take photos with Santa and with Nutley police officers, firefighters and EMTs, which makes it a good pick for kids who love fire trucks."
+],
+"tip": "Bring your own phone or camera for the photos, and ask the firefighters if the kids can see the trucks up close.",
+"host": [
+"Nutley Department of Public Safety",
+"https://www.nutleynj.org/news/post/23415/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Public Safety Santa Meet and Greet in Nutley",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Nutley, NJ 07110",
+"from": "/christmas-events/nutley-nj"
+},
+{
+"slug": "bergen-countys-winter-wonderland-at-van-saun-county-park-paramus-nj",
+"raw_name": "Bergen County's Winter Wonderland at Van Saun County Park",
+"town": "Paramus",
+"tag": "Christmas event",
+"venue": "Van Saun County Park",
+"street": "216 Forest Ave",
+"loc": "Paramus",
+"zip": "07652",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027 (Open Fridays through Sundays; the train is only available until 2:30 pm; Santa&rsquo;s North Pole Workshop is open on select days.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Bergen County&rsquo;s Winter Wonderland opens Friday, November 27, 2026 at Van Saun County Park in Paramus and welcomes guests from Friday through Sunday until January 3, 2027. The county describes it as northern New Jersey&rsquo;s premier winter event, now in its 11th year, brought to you by the County Executive, the Board of Commissioners and the Parks Department.",
+"Attractions include open air ice skating, bumper cars, carousel rides, live music, food trucks and Santa&rsquo;s North Pole Workshop on select days. A train runs until 2:30 pm. An online ticket covers one admission on the date you pick, and bumper cars are $12 for a six minute ride, sold separately."
+],
+"tip": "Book your admission ticket for a specific date ahead of time and plan to ride the train before 2:30 pm.",
+"host": [
+"Bergen County Department of Parks",
+"https://www.eventbrite.com/e/bergen-county-winter-wonderland-20262027-tickets-2004236269635"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Bergen County&rsquo;s Winter Wonderland at Van Saun County Park in Paramus",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "216 Forest Ave, Paramus, NJ 07652",
+"from": "/christmas-events/paramus-nj"
+},
+{
+"slug": "emmet-otters-jug-band-christmas-popcorn-and-pajamas-film-series-rahway-nj",
+"raw_name": "Emmet Otter's Jug-Band Christmas: Popcorn and Pajamas Film Series",
+"town": "Rahway",
+"tag": "Holiday show",
+"venue": "Hamilton Stage",
+"street": "360 Hamilton Street",
+"loc": "Rahway",
+"zip": "07065",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Sat Dec 19, 2026, 10 am and 1 pm; doors open one hour before",
+"cost": "$10 per ticket",
+"free": false,
+"ages": "All ages",
+"body": [
+"A craft table is open before the movie for making a take-home item."
+],
+"tip": "Kids can come in pajamas, and each guest gets one free popcorn while supplies last.",
+"host": [
+"Union County Performing Arts Center (UCPAC)",
+"https://ucpac.org/event/emmet-otters-jug-band-christmas-popcorn-pajamas"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Emmet Otter&rsquo;s Jug-Band Christmas: Popcorn and Pajamas Film Series in Rahway",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "360 Hamilton Street, Rahway, NJ 07065",
+"from": "/christmas-events/rahway-nj"
+},
+{
+"slug": "santas-circus-rahway-nj",
+"raw_name": "Santa's Circus",
+"town": "Rahway",
+"tag": "Santa visit",
+"venue": "Union County Performing Arts Center (UCPAC)",
+"street": "Main Stage, 1601 Irving Street",
+"loc": "Rahway",
+"zip": "07065",
+"d": [
+[
+"2026-12-18",
+"20:00",
+"21:30",
+""
+]
+],
+"when": "Friday, December 18, 2026, 8 to 9:30 pm",
+"cost": "Premium $77, children 14 and under $55",
+"free": false,
+"ages": "All ages",
+"body": [
+"Children can meet Christmas characters and write a letter to Santa with Mrs. Claus."
+],
+"tip": "The show starts at 8 pm and ends about 9:30 pm, which is late for the youngest children.",
+"host": [
+"Union County Performing Arts Center (UCPAC)",
+"https://ucpac.org/event/santas-circus/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa&rsquo;s Circus in Rahway",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Main Stage, 1601 Irving Street, Rahway, NJ 07065",
+"from": "/christmas-events/rahway-nj"
+},
+{
+"slug": "the-polar-express-in-35mm-rahway-nj",
+"raw_name": "The Polar Express in 35mm",
+"town": "Rahway",
+"tag": "Christmas train",
+"venue": "Union County Performing Arts Center (UCPAC)",
+"street": "Main Stage, 1601 Irving Street",
+"loc": "Rahway",
+"zip": "07065",
+"d": [
+[
+"2026-12-23",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 7 to 9 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"The screening is on Wednesday, December 23, 2026."
+],
+"tip": "The film runs 7 to 9 pm, so plan for a late night two days before Christmas.",
+"host": [
+"Union County Performing Arts Center (UCPAC)",
+"https://ucpac.org/holiday-season/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Polar Express in 35mm in Rahway",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Main Stage, 1601 Irving Street, Rahway, NJ 07065",
+"from": "/christmas-events/rahway-nj"
+},
+{
+"slug": "two-nutcrackers-new-jersey-youth-symphony-rahway-nj",
+"raw_name": "Two Nutcrackers: New Jersey Youth Symphony",
+"town": "Rahway",
+"tag": "Holiday show",
+"venue": "Union County Performing Arts Center (UCPAC)",
+"street": "Main Stage, 1601 Irving Street",
+"loc": "Rahway",
+"zip": "07065",
+"d": [
+[
+"2026-12-13",
+"14:00",
+"15:30",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 2 to 3:30 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"The concert is on the UCPAC Main Stage."
+],
+"tip": "This is an afternoon concert of about 90 minutes.",
+"host": [
+"Union County Performing Arts Center (UCPAC)",
+"https://ucpac.org/holiday-season/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Two Nutcrackers: New Jersey Youth Symphony in Rahway",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Main Stage, 1601 Irving Street, Rahway, NJ 07065",
+"from": "/christmas-events/rahway-nj"
+},
+{
+"slug": "winter-wonderland-secaucus-nj",
+"raw_name": "Winter Wonderland",
+"town": "Secaucus",
+"tag": "Santa visit",
+"venue": "Secaucus Public Library",
+"street": "Panasonic Room, 1379 Paterson Plank Rd",
+"loc": "Secaucus",
+"zip": "07094",
+"d": [
+[
+"2026-12-15",
+"16:00",
+"16:45",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 4 to 4:45 pm (This listing is the 4:00 pm time slot; the library asks families to register for only one slot)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Ages 4 and up",
+"body": [
+"The library turns its Panasonic Room into a Winter Wonderland where children can snap selfies with Santa, have a snack and make a holiday craft. It is aimed at ages 4 and up, and grown-ups who are still kids at heart are welcome too.",
+"This session is on Tuesday, December 15, 2026 from 4:00 to 4:45 pm. Registration is required and space is limited, with only a handful of seats left for this slot in mid November, and you enter your child&rsquo;s age when you sign up. The library asks each family to register for only one time slot, and no price is listed."
+],
+"tip": "Only a few seats were left in this 45 minute slot in mid November, so book soon. Bring a phone, since the Santa pictures are selfies.",
+"host": [
+"Secaucus Public Library",
+"https://bccls.libcal.com/event/15110678"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winter Wonderland in Secaucus",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Panasonic Room, 1379 Paterson Plank Rd, Secaucus, NJ 07094",
+"from": "/christmas-events/secaucus-nj"
+},
+{
+"slug": "dont-be-a-grinch-weekend-at-turtle-back-zoo-west-orange-nj",
+"raw_name": "Don't Be A Grinch Weekend at Turtle Back Zoo",
+"town": "West Orange",
+"tag": "Holiday lights",
+"venue": "Essex County Turtle Back Zoo",
+"street": "560 Northfield Ave",
+"loc": "West Orange",
+"zip": "07052",
+"d": [
+[
+"2026-12-18",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Fri December 18, Sat December 19 and Sun December 20, 2026, 5 to 9 pm",
+"cost": "Free with zoo admission, which is free during Holiday Lights",
+"free": true,
+"ages": "All ages",
+"body": [
+"On Friday, December 18, Saturday, December 19, and Sunday, December 20, the Grinch holds a meet and greet in the picnic area.",
+"The appearances take place during the zoo&rsquo;s evening Holiday Lights hours of 5 to 9 pm, when admission is free and no reservations are required. The zoo does not list exact appearance times, so ask staff when you arrive. Families can combine the Grinch with the light displays, a visit with Santa at the gazebo, and the zoo&rsquo;s food stands. Because it is an evening outdoor event, dress warmly. All zoo rules apply, including no pets and a chaperone for visitors age 17 and under."
+],
+"tip": "Exact appearance times are not listed, so ask at the entrance.",
+"host": [
+"Essex County Turtle Back Zoo",
+"https://www.turtlebackzoo.com/events/holiday-lights-2025-440/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Don&rsquo;t Be A Grinch Weekend at Turtle Back Zoo in West Orange",
+"ty": "santa lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "560 Northfield Ave, West Orange, NJ 07052",
+"from": "/christmas-events/west-orange-nj"
+},
+{
+"slug": "holiday-lights-at-turtle-back-zoo-west-orange-nj",
+"raw_name": "Holiday Lights at Turtle Back Zoo",
+"town": "West Orange",
+"tag": "Holiday lights",
+"venue": "Essex County Turtle Back Zoo",
+"street": "560 Northfield Ave",
+"loc": "West Orange",
+"zip": "07052",
+"d": [
+[
+"2026-11-20",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-11-27",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, November 22, 2026, 5 pm to 9 pm; Friday, November 27, 2026 to Sunday, November 29, 2026, 5 pm to 9 pm; Friday, December 4, 2026 to Wednesday, December 23, 2026, 5 pm to 9 pm; Saturday, December 26, 2026 to Thursday, December 31, 2026, 5 pm to 9 pm",
+"cost": "Free, no reservations needed",
+"free": true,
+"ages": "All ages",
+"body": [
+"It runs from 5 to 9 pm on the weekends of November 20 to 22 and November 27 to 29, then nightly from December 4 through December 31, closed on December 24 and 25. Zoo members get a preview night on November 19.",
+"Admission is free and reservations are not required. Guests are encouraged to bring non-perishable food, new toys, or gently used coats for donation. Paid extras include a carousel, pony track, face painting, gift shop, and food such as s&rsquo;mores, kettle corn, hot cocoa, zeppole, and holiday treats. The touch tank, reptile house, farm, and train are listed too. Visitors age 17 and under must be accompanied by a chaperone, and no pets are allowed."
+],
+"tip": "Bring donations if you can. No pets, and under 18s need a chaperone.",
+"host": [
+"Essex County Turtle Back Zoo",
+"https://www.turtlebackzoo.com/events/holiday-lights-2025-440/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Lights at Turtle Back Zoo in West Orange",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "560 Northfield Ave, West Orange, NJ 07052",
+"from": "/christmas-events/west-orange-nj"
+},
+{
+"slug": "princess-holiday-sing-along-at-turtle-back-zoo-west-orange-nj",
+"raw_name": "Princess Holiday Sing-Along at Turtle Back Zoo",
+"town": "West Orange",
+"tag": "Holiday lights",
+"venue": "Essex County Turtle Back Zoo",
+"street": "560 Northfield Ave",
+"loc": "West Orange",
+"zip": "07052",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Fri December 4, Sat December 5, Fri December 11 and Sat December 12, 2026, 6:30 and 7:30 pm",
+"cost": "Free; the zoo says no reservation is needed",
+"free": true,
+"ages": "All ages",
+"body": [
+"Turtle Back Zoo&rsquo;s Princess Holiday Sing-Along runs at 6:30 and 7:30 p.m. on Friday, December 4, 2026, in the zoo&rsquo;s Picnic Area. Two shows means a family can pick the earlier slot for younger kids or the later one after a walk through the lights.",
+"The sing-along sits inside the zoo&rsquo;s Holiday Lights season, which the zoo lists nightly from 5 to 9 p.m. with more than 50 winter and animal light characters. The same Friday also has Santa visits at the Gazebo from 5 to 8:30 p.m. and an ice carving demonstration in the Amphitheater at 6 p.m. The zoo lists admission as free and says reservations are not required."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Essex County Turtle Back Zoo",
+"https://www.turtlebackzoo.com/events/holiday-lights-2025-440/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Princess Holiday Sing-Along at Turtle Back Zoo in West Orange",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "560 Northfield Ave, West Orange, NJ 07052",
+"from": "/christmas-events/west-orange-nj"
+},
+{
+"slug": "photos-with-santa-in-downtown-westfield-nj",
+"raw_name": "Photos with Santa in Downtown Westfield",
+"town": "Westfield",
+"tag": "Santa photos",
+"venue": "Downtown Westfield shops (Faherty",
+"street": "Luxe Threads, Mimi and Hill), 127 Central Ave",
+"loc": "Westfield",
+"zip": "07090",
+"d": [
+[
+"2026-12-04",
+"14:00",
+"17:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Friday, December 4, 2026, 2 pm to 5 pm; Saturday, December 12, 2026, 12 pm to 3 pm; Saturday, December 19, 2026, 12 pm to 3 pm",
+"cost": "Book a session through the Downtown Westfield Corporation",
+"free": false,
+"ages": "All ages, pets welcome on December 12",
+"body": [
+"December 12 is Pet Day, so the family dog can be in the picture too, and photos are emailed after each session."
+],
+"tip": "Sessions are limited, so book your preferred slot early, and pick December 12 if you want the dog in the photo.",
+"host": [
+"Downtown Westfield Corporation",
+"https://www.westfieldtoday.com/CivicAlerts.aspx?AID=542"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Photos with Santa in Downtown Westfield",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Luxe Threads, Mimi and Hill), 127 Central Ave, Westfield, NJ 07090",
+"from": "/christmas-events/westfield-nj"
+}
+],
+"/new-jersey-events/best-christmas-activities": [
+{
+"slug": "holiday-junk-journal-bridgewater-nj",
+"raw_name": "Holiday Junk Journal",
+"town": "Bridgewater",
+"tag": "Holiday crafts",
+"venue": "Michaels",
+"street": "Bridgewater Promenade, 135 Promenade Blvd",
+"loc": "Bridgewater",
+"zip": "08807",
+"d": [
+[
+"2026-12-13",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 1 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "Ages 13 and up",
+"body": [
+"Michaels hands out the basic supplies and invites crafters to buy extra pieces if they want to personalize the pages further.",
+"It takes place Sunday, December 13, 2026 from 1:00 to 3:00 pm local time. The class page describes it as free, rates it beginner level and limits it to ages 13 and up."
+],
+"tip": "Have your teen bring a few printed photos, ticket stubs or gift tags from this season, since the store provides only the basics. Anything extra off the shelves is at your own cost, so agree on a budget before you walk in.",
+"host": [
+"Michaels",
+"https://www.michaels.com/class/holiday-junk-journal-2526655362188145224-2306031999429866056?michaelsStore=9938"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Junk Journal in Bridgewater",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Bridgewater Promenade, 135 Promenade Blvd, Bridgewater, NJ 08807",
+"from": "/christmas-events/bridgewater-nj"
+},
+{
+"slug": "holiday-watch-party-the-grinch-bridgewater-nj",
+"raw_name": "Holiday Watch Party: The Grinch",
+"town": "Bridgewater",
+"tag": "Holiday event",
+"venue": "Somerset County Library System",
+"street": "North Plainfield branch (North Plainfield, NJ), 6 Rockview Ave",
+"loc": "Bridgewater",
+"zip": "07060",
+"d": [
+[
+"2026-12-23",
+"12:30",
+"15:00",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 12:30 to 3 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Guests are encouraged to turn up in their best ugly sweater or simply wear something green.",
+"The watch party is Wednesday, December 23, 2026 from 12:30 to 3:00 pm at the North Plainfield branch, 6 Rockview Ave. in North Plainfield. The listing covers every age group from babies and toddlers to teens and adults, and the event page has a Register button. No cost is stated."
+],
+"tip": "At two and a half hours this is a long sit for toddlers, so choose a spot where you can step out easily. The page mentions snacks without saying what they are, so pack your own if your child has allergies.",
+"host": [
+"Somerset County Library System",
+"https://sclsnj.org/programs-and-events/38915"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Watch Party: The Grinch in Bridgewater",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "North Plainfield branch (North Plainfield, NJ), 6 Rockview Ave, Bridgewater, NJ 07060",
+"from": "/christmas-events/bridgewater-nj"
+},
+{
+"slug": "oversized-gingerbread-people-bridgewater-nj",
+"raw_name": "Oversized Gingerbread People",
+"town": "Bridgewater",
+"tag": "Holiday crafts",
+"venue": "Somerset County Library System",
+"street": "Warren Township branch (Warren, NJ), 42 Mountain Blvd",
+"loc": "Bridgewater",
+"zip": "07059",
+"d": [
+[
+"2026-12-10",
+"10:15",
+"11:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 10:15 to 11 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Ages 3 to 5",
+"body": [
+"The library tells families to dress for mess, so expect a hands-on session where paint or glue may end up on sleeves.",
+"It runs Thursday, December 10, 2026 from 10:15 to 11:00 am at the Warren Township branch of the Somerset County Library System, 42 Mountain Blvd. in Warren. The program is listed for ages 3 to 5 and has a Register button on its event page. The page gives no price."
+],
+"tip": "Take the dress for mess line seriously and send your child in old clothes you do not mind staining. Leave room in the car for an oversized art project on the ride home.",
+"host": [
+"Somerset County Library System",
+"https://sclsnj.org/programs-and-events/39024"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Oversized Gingerbread People in Bridgewater",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Warren Township branch (Warren, NJ), 42 Mountain Blvd, Bridgewater, NJ 07059",
+"from": "/christmas-events/bridgewater-nj"
+},
+{
+"slug": "santa-express-at-black-river-and-western-railroad-flemington-nj",
+"raw_name": "Santa Express at Black River & Western Railroad",
+"town": "Flemington",
+"tag": "Christmas event",
+"venue": "Flemington Station, Black River & Western Railroad",
+"street": "80 Stangl Rd",
+"loc": "Flemington",
+"zip": "08822",
+"d": [
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-11-29",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"09:30",
+"11:30",
+""
+],
+[
+"2026-12-05",
+"18:30",
+"20:30",
+""
+],
+[
+"2026-12-06",
+"09:30",
+"11:30",
+""
+],
+[
+"2026-12-06",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-06",
+"16:15",
+"18:15",
+""
+],
+[
+"2026-12-12",
+"09:30",
+"11:30",
+""
+],
+[
+"2026-12-12",
+"11:45",
+"13:45",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"18:30",
+"20:30",
+""
+],
+[
+"2026-12-13",
+"09:30",
+"11:30",
+""
+],
+[
+"2026-12-13",
+"11:45",
+"13:45",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-13",
+"16:15",
+"18:15",
+""
+],
+[
+"2026-12-18",
+"11:45",
+"13:45",
+""
+],
+[
+"2026-12-18",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-18",
+"16:15",
+"18:15",
+""
+],
+[
+"2026-12-18",
+"18:30",
+"20:30",
+""
+],
+[
+"2026-12-19",
+"09:30",
+"11:30",
+""
+],
+[
+"2026-12-19",
+"11:45",
+"13:45",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"18:30",
+"20:30",
+""
+],
+[
+"2026-12-20",
+"09:30",
+"11:30",
+""
+],
+[
+"2026-12-20",
+"11:45",
+"13:45",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-20",
+"16:15",
+"18:15",
+""
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, December 20, 2026 (9 dates) (Departures from Flemington Station on November 28 and 29 and on December 5, 6, 12, 13, 18, 19 and 20; the railroad lists the trip as about 2 hours.)",
+"cost": "From $36 per ticket",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Black River and Western Railroad lists Saturday, Nov 28, 2026 as an available Santa Express date, with the calendar showing $36. The train leaves from Flemington Station, 80 Stangl Rd, with a layover at the railroad&rsquo;s decorated station before the return trip.",
+"On board, riders meet Mr. and Mrs. Claus. Each guest gets a homemade chocolate chip cookie and hot cocoa at the station, and children receive a handcrafted sleigh bell gift and a gold souvenir ticket. A family photo with Santa in the photo booth is included, delivered digitally. Kids can drop a letter in Santa&rsquo;s mailbox at Ringoes Station, and the station museum has railroad memorabilia and model train layouts. Guests under 3 ride free as lap riders."
+],
+"tip": "There are no restrooms at Flemington Station, so plan a stop before you board, and note that pets are not allowed on this ride.",
+"host": [
+"Black River &amp; Western Railroad",
+"https://www.blackriverrailroad.com/train-rides/santa-express-train/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Express at Black River &amp; Western Railroad in Flemington",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "80 Stangl Rd, Flemington, NJ 08822",
+"from": "/christmas-events/bridgewater-nj"
+},
+{
+"slug": "santa-the-commons-at-bridgewater-commons-nj",
+"raw_name": "Santa @ The Commons at Bridgewater Commons",
+"town": "Bridgewater",
+"tag": "Santa visit",
+"venue": "Bridgewater Commons, Center Court, Lower Level",
+"street": "400 Commons Way",
+"loc": "Bridgewater",
+"zip": "08807",
+"d": [
+[
+"2026-11-14",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Saturday, November 14, 2026 to Thursday, December 24, 2026 (Hours vary by day, including daily 10 am to 8 pm from December 14 to 23; closed Thanksgiving; Santa + Friends with Elsa and Anna on December 5, 1:30 to 3:30 pm; Pet Night with Santa on Mondays, November 30 and December 7, 3 to 7 pm.)",
+"cost": "Photo packages: digital download $48, two sheets $40, extra sheets $12 each",
+"free": false,
+"ages": "Children of all ages",
+"body": [
+"Santa @ The Commons welcomes children of all ages in Center Court on the Lower Level of Bridgewater Commons from November 14 through December 24, 2026, and the mall is closed on Thanksgiving. The mall presents it with Robert Wood Johnson University Hospital Somerset and takes photo reservations online.",
+"Extra events sit inside the season. Pets can visit Santa on Monday evenings, November 30 and December 7, from 3 to 7 pm. On Saturday, December 5, from 1:30 to 3:30 pm, Santa welcomes Elsa and Anna from Disney&rsquo;s Frozen, and those activities are free with no purchase required."
+],
+"tip": "Make a photo reservation on the mall&rsquo;s booking page, and note that Santa&rsquo;s weekday hours are shorter than his weekend hours until December 14.",
+"host": [
+"Bridgewater Commons",
+"https://bridgewatercommons.com/events/santa-the-commons/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa @ The Commons at Bridgewater Commons",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "400 Commons Way, Bridgewater, NJ 08807",
+"from": "/christmas-events/bridgewater-nj"
+},
+{
+"slug": "holidays-around-the-world-at-new-brunswick-free-public-library-nj",
+"raw_name": "Holidays Around the World at New Brunswick Free Public Library",
+"town": "New Brunswick",
+"tag": "Christmas crafts",
+"venue": "New Brunswick Free Public Library",
+"street": "60 Livingston Avenue",
+"loc": "New Brunswick",
+"zip": "08901",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 4 pm (Crafts, games and snacks tied to holidays from different countries.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Grades K to 6",
+"body": [
+"The New Brunswick Free Public Library invites children in kindergarten through sixth grade to learn about holidays celebrated in different countries on Saturday, December 12, 2026, from 2 to 4 pm. The program is at the library, 60 Livingston Avenue.",
+"Families can enjoy crafts, games and snacks tied to each of the holidays, and the program is planned as a relaxed Saturday afternoon activity at the library for school age children. The listing points to a registration form but does not print a cost, so check with the library when you sign up."
+],
+"tip": "Use the registration link on the New Brunswick City Center listing, and ask the library about cost when you sign up.",
+"host": [
+"New Brunswick Free Public Library",
+"https://www.newbrunswick.com/pub/event/story/4465/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holidays Around the World at New Brunswick Free Public Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "60 Livingston Avenue, New Brunswick, NJ 08901",
+"from": "/christmas-events/new-brunswick-nj"
+},
+{
+"slug": "the-nutcracker-at-state-theatre-new-jersey-new-brunswick-nj",
+"raw_name": "The Nutcracker at State Theatre New Jersey",
+"town": "New Brunswick",
+"tag": "Holiday show",
+"venue": "State Theatre New Jersey",
+"street": "15 Livingston Avenue",
+"loc": "New Brunswick",
+"zip": "08901",
+"d": [
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 7 pm; Friday, December 18, 2026, 7 pm; Saturday, December 19, 2026, 2 pm, 7 pm; Sunday, December 20, 2026, 1 pm, 5 pm (Six performances from December 17 to 20 with a live orchestra and choir.)",
+"cost": "From $40 including fees",
+"free": false,
+"ages": "Recommended for ages 12 and up",
+"body": [
+"American Repertory Ballet performs The Nutcracker at State Theatre New Jersey in New Brunswick from December 17 to 20, 2026. Shows are Thursday and Friday at 7 pm, Saturday at 2 and 7 pm, and Sunday at 1 and 5 pm. The theatre says these are the only ARB performances with a live orchestra and choir.",
+"The production, which the theatre calls a tradition for more than 60 years, features more than 100 dancers and Tchaikovsky&rsquo;s score, following Clara and her Nutcracker Prince past giant mice and dancing snowflakes to the Land of Sweets. Tickets start at $40 with fees. The theatre recommends the show for ages 12 and up, and everyone needs a ticket."
+],
+"tip": "The theatre recommends ages 12 and up, and anyone under 18 must sit directly next to a parent or guardian.",
+"host": [
+"State Theatre New Jersey",
+"https://www.stnj.org/events/detail/nutcracker-american-repertory-ballet-2026"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Nutcracker at State Theatre New Jersey in New Brunswick",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "15 Livingston Avenue, New Brunswick, NJ 08901",
+"from": "/christmas-events/new-brunswick-nj"
+},
+{
+"slug": "winter-wonders-at-nicholas-music-center-new-brunswick-nj",
+"raw_name": "Winter Wonders at Nicholas Music Center",
+"town": "New Brunswick",
+"tag": "Holiday show",
+"venue": "Nicholas Music Center",
+"street": "85 George Street",
+"loc": "New Brunswick",
+"zip": "08901",
+"d": [
+[
+"2026-12-11",
+"19:30",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7:30 pm (A special guest visits from the North Pole.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Family concert",
+"body": [
+"The New Brunswick Chamber Orchestra presents Winter Wonders at the Nicholas Music Center, 85 George Street, on Friday, December 11, 2026, at 7:30 pm. The listing calls it a festive celebration for the whole family, with holiday classics, joyful seasonal favorites and musical surprises.",
+"Singers include Cantabile Chamber Chorale, Highland Park Chorus, the Lincoln Elementary Children&rsquo;s Choir, Philomusica Chorale and the Rutgers Voorhees Choir, plus the world premiere of Robert Langenfeld&rsquo;s Krampus. A special guest visits from the North Pole. The listing does not print a ticket price."
+],
+"tip": "The New Brunswick City Center listing links to ticketing, so check the price there before you plan the evening.",
+"host": [
+"New Brunswick Chamber Orchestra",
+"https://www.newbrunswick.com/pub/event/story/4439/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Wonders at Nicholas Music Center in New Brunswick",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "85 George Street, New Brunswick, NJ 08901",
+"from": "/christmas-events/new-brunswick-nj"
+},
+{
+"slug": "a-christmas-carol-princeton-nj",
+"raw_name": "A Christmas Carol",
+"town": "Princeton",
+"tag": "Holiday show",
+"venue": "McCarter Theatre Center",
+"street": "Matthews Theatre, 91 University Pl",
+"loc": "Princeton",
+"zip": "08540",
+"d": [
+[
+"2026-12-08",
+"",
+"",
+"2026-12-27"
+]
+],
+"when": "Tuesday, December 8, 2026 to Sunday, December 27, 2026 (see the box office for show times)",
+"cost": "Ticketed, see the event page",
+"free": false,
+"ages": "Recommended for ages 5 and up",
+"body": [
+"Cameron Knight returns in the role of Scrooge, and the production includes music and stage wonder.",
+"Performances run from December 8 through December 27. The theater recommends the show for ages 5 and up. Every person, including children of any age, needs an individual ticket to enter the auditorium, and infants in arms or in strollers or carriers are not admitted. The box office is open Tuesday through Saturday from noon to 6 pm and can be reached at 609-258-2787."
+],
+"tip": "Plan a ticket for each child, since lap seating is not allowed. Check the page or call the box office for exact show times.",
+"host": [
+"McCarter Theatre Center",
+"https://www.mccarter.org/achristmascarol"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Christmas Carol in Princeton",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Matthews Theatre, 91 University Pl, Princeton, NJ 08540",
+"from": "/christmas-events/princeton-nj"
+},
+{
+"slug": "jumpin-jamies-jingle-jamboree-warren-township-nj",
+"raw_name": "Jumpin’ Jamie’s Jingle Jamboree",
+"town": "Warren Township",
+"tag": "Kids holiday show",
+"venue": "Warren Township branch",
+"street": "Somerset County Library System, 42 Mountain Blvd",
+"loc": "Warren Township",
+"zip": "07059",
+"d": [
+[
+"2026-12-16",
+"10:30",
+"11:15",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 10:30 to 11:15 am; registration opens November 25 at 9 am",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Ages 3 to 11",
+"body": [
+"The program is aimed at kids ages 3 to 11 and their grown-ups, and it is free with registration, which opens November 25."
+],
+"tip": "This one is on a weekday morning, so it suits preschoolers and younger siblings best. Sign up on November 25 since seats are limited to 25.",
+"host": [
+"Somerset County Library System, Warren Township branch",
+"https://sclsnj.libnet.info/event/17654700"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Jumpin&rsquo; Jamie&rsquo;s Jingle Jamboree in Warren Township",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Somerset County Library System, 42 Mountain Blvd, Warren Township, NJ 07059",
+"from": "/christmas-events/warren-township-nj"
+},
+{
+"slug": "bac-holiday-model-train-show-woodbridge-nj",
+"raw_name": "BAC Holiday Model Train Show",
+"town": "Woodbridge",
+"tag": "Model train show",
+"venue": "Barron Arts Center",
+"street": "582 Rahway Avenue",
+"loc": "Woodbridge",
+"zip": "07095",
+"d": [
+[
+"2026-11-30",
+"11:00",
+"16:00",
+"2026-12-30"
+],
+[
+"2026-11-30",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Monday, November 30 to Wednesday, December 30, 2026 (closed December 24 and 25); weekdays 11 am to 4 pm, weekends 2 to 4 pm; tree lighting and opening reception November 30 at 6 pm",
+"cost": "Free admission, donations welcome, no reservations needed",
+"free": true,
+"ages": "All ages",
+"body": [
+"The BAC Holiday Model Train Show opens with a tree lighting and reception around 6 p.m. on Monday, November 30, 2026, at the Barron Arts Center, 582 Rahway Avenue in Woodbridge. Admission is free, donations are welcome and no reservations are needed.",
+"The layout is the set-up and design of Mike Gelesky, and 2026 marks the show&rsquo;s 36th year at the arts center. After opening night it runs through December 30, with viewing hours of 11 a.m. to 4 p.m. Monday through Friday and 2 to 4 p.m. on Saturday and Sunday. The building is closed December 24 and 25. Call 732-634-0413 with questions."
+],
+"tip": "Weekend viewing is only two hours, so weekday afternoons during school break are the calmest time for little train fans to get right up to the layout.",
+"host": [
+"Barron Arts Center, Township of Woodbridge",
+"https://www.twp.woodbridge.nj.us/Calendar.aspx?EID=13787"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "BAC Holiday Model Train Show in Woodbridge",
+"ty": "show train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "582 Rahway Avenue, Woodbridge, NJ 07095",
+"from": "/christmas-events/woodbridge-nj"
+}
+],
+"/new-jersey-events/south-jersey/best-christmas-activities": [
+{
+"slug": "christmas-underwater-at-adventure-aquarium-camden-nj",
+"raw_name": "Christmas Underwater at Adventure Aquarium",
+"town": "Camden",
+"tag": "Santa visit",
+"venue": "Adventure Aquarium",
+"street": "1 Riverside Drive",
+"loc": "Camden",
+"zip": "",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Nov 20 to Dec 24, 2026",
+"cost": "Included with general admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"Adventure Aquarium on the Camden waterfront celebrates Christmas Underwater through Christmas Eve.",
+"The holiday programme is included with general admission."
+],
+"tip": "It is included with general admission, so no separate holiday ticket is needed.",
+"host": [
+"Adventure Aquarium",
+"https://www.visitphilly.com/articles/philadelphia/must-see-holiday-attractions-in-philadelphia/"
+],
+"checked": "2026-11-15",
+"ld_free": false,
+"n": "Christmas Underwater at Adventure Aquarium in Camden",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Riverside Drive, Camden, NJ ",
+"from": "/christmas-events/camden-nj"
+},
+{
+"slug": "winter-wonderland-at-proprietors-park-in-gloucester-city-nj",
+"raw_name": "Winter Wonderland at Proprietors Park in Gloucester City",
+"town": "Gloucester City",
+"tag": "Santa visit",
+"venue": "City of Gloucester City, Proprietors Park",
+"street": "Gloucester City",
+"loc": "Gloucester City",
+"zip": "08030",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 pm (A Santa parade leaves the Gloucester City Library at 5 pm and leads to the park.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Gloucester City&rsquo;s Winter Wonderland starts at 5 pm on Saturday, December 12, 2026, with a Santa parade from the Gloucester City Library to Proprietors Park. Once the parade arrives, the festivities continue at the park with free ice skating, fun games and hot cocoa, according to the Camden County holiday calendar.",
+"Gloucester City sits just south of Camden on the Delaware River, so this stop fits easily into a Camden-area holiday weekend. Check the city&rsquo;s website for an end time and the exact park entrance before you go."
+],
+"tip": "Follow the Santa parade from the library to the park, then head straight to the free ice skating.",
+"host": [
+"City of Gloucester City",
+"https://www.camdencounty.com/enjoy-camden-county/holiday-events-in-camden-county/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Winter Wonderland at Proprietors Park in Gloucester City",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Gloucester City, NJ 08030",
+"from": "/christmas-events/camden-nj"
+},
+{
+"slug": "winter-wonderland-at-the-camden-county-police-department-nj",
+"raw_name": "Winter Wonderland at the Camden County Police Department",
+"town": "Camden",
+"tag": "Santa visit",
+"venue": "Camden County Police Administration Building",
+"street": "800 Federal St",
+"loc": "Camden",
+"zip": "08103",
+"d": [
+[
+"2026-12-17",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 5 to 8 pm (The county lists a visit with Santa, a petting zoo, train rides and face painting.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Camden County Police Department holds its free Winter Wonderland on Thursday, December 17, 2026, from 5 to 8 pm at the Police Administration Building, 800 Federal Street in Camden. The county calls it a safe, welcoming space for families to celebrate the season together.",
+"Children can visit Santa, see a petting zoo, ride a train and get their faces painted. The listing also names hot cocoa, bicycle raffles and game trucks. The county calendar posts free parking in the lot on Broadway and Federal Street next to the Walter Rand Transportation Center."
+],
+"tip": "Use the free lot at Broadway and Federal Street, next to the Walter Rand Transportation Center.",
+"host": [
+"Camden County Police Department",
+"https://www.camdencounty.com/event/winter-wonderland-2/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Winter Wonderland at the Camden County Police Department",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "800 Federal St, Camden, NJ 08103",
+"from": "/christmas-events/camden-nj"
+},
+{
+"slug": "free-santa-visits-at-extraordinary-ed-in-collingswood-nj",
+"raw_name": "Free Santa Visits at Extraordinary ED in Collingswood",
+"town": "Collingswood",
+"tag": "Santa visit",
+"venue": "Extraordinary ED (Santa's Collingswood Headquarters)",
+"street": "808 Haddon Ave",
+"loc": "Collingswood",
+"zip": "08108",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-06",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-20",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 20, 2026 (9 dates) (The borough lists Fridays 5 to 8 pm, Saturdays 1 to 3 pm and Sundays 1 to 3 pm every weekend in December; the dates shown run through December 20.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa has a Collingswood Headquarters at Extraordinary ED, 808 Haddon Ave., and the Borough of Collingswood says his visits are free every weekend in December. On Friday, December 4, 2026, he is there from 5:00 to 8:00 p.m.",
+"The borough&rsquo;s page says families can drop off a wish list and take photos with him. Weekend afternoons are the other option: Saturday visits run 1:00 to 3:00 p.m. and Sunday visits run 1:00 to 3:00 p.m. The same page points visitors to the shopping and dining in downtown Collingswood, so a Friday night visit can pair with dinner nearby."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Borough of Collingswood",
+"https://www.collingswood.com/things_to_do/arts_and_events/holidays_in_collingswood.php"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Free Santa Visits at Extraordinary ED in Collingswood",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "808 Haddon Ave, Collingswood, NJ 08108",
+"from": "/christmas-events/collingswood-nj"
+},
+{
+"slug": "north-pole-at-harbaugh-village-mullica-hill-nj",
+"raw_name": "North Pole at Harbaugh Village",
+"town": "Mullica Hill",
+"tag": "Christmas lights",
+"venue": "Harbaugh Village",
+"street": "126 Bridgeton Pike",
+"loc": "Mullica Hill",
+"zip": "08062",
+"d": [
+[
+"2026-11-27",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"13:00",
+"21:00",
+""
+],
+[
+"2026-11-29",
+"13:00",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"13:00",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"13:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"20:00",
+""
+],
+[
+"2026-12-17",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"13:00",
+"20:00",
+""
+],
+[
+"2026-12-21",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"16:30",
+"21:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (16 dates) (Open select nights: November 27 to 29, December 4 to 6, December 11 to 13 and December 17 to 23. Weekdays 4:30 to 9 pm, Saturdays 1 to 9 pm, Sundays 1 to 8 pm.)",
+"cost": "General admission $15.95 online or $19.95 on site",
+"free": false,
+"ages": "All ages",
+"body": [
+"North Pole at Harbaugh Village is a family holiday experience at 126 Bridgeton Pike in Mullica Hill, open select nights from Black Friday, November 27, through December 23, 2026. Weekday hours are 4:30 to 9 pm, Saturdays run from 1 to 9 pm and Sundays from 1 to 8 pm.",
+"General admission includes a meet and greet and free photo with Santa, holiday light displays, reindeer food in the reindeer stable, hand-written letters to Santa in the trolley, live entertainment, carousel rides, boardwalk and sports games, a vendor village and free parking. Ice skating is an extra $9.95 for 60 minutes."
+],
+"tip": "Buy a fixed-date ticket online, since the village lists it for $15.95 against $19.95 on site.",
+"host": [
+"Harbaugh Village",
+"https://harbaughvillage.com/christmas-tickets/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "North Pole at Harbaugh Village in Mullica Hill",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "126 Bridgeton Pike, Mullica Hill, NJ 08062",
+"from": "/christmas-events/glassboro-nj"
+},
+{
+"slug": "gloucester-township-christmas-village-at-veterans-park-clementon-nj",
+"raw_name": "Gloucester Township Christmas Village at Veterans Park",
+"town": "Clementon",
+"tag": "Christmas market",
+"venue": "Gloucester Township, Veterans Park",
+"street": "Clementon",
+"loc": "Clementon",
+"zip": "08021",
+"d": [
+[
+"2026-12-12",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 3 to 8 pm (Rain date is Sunday, December 13. The Mainstage choir sings at 6 pm and the tree lighting is at 6:30 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Gloucester Township holds its fifth annual Christmas Village at Veterans Park on Saturday, December 12, 2026, from 3 to 8 pm, with a rain date of December 13. The township calls it an open-air holiday market with Christmas decor, gifts, trees and jewelry, plus live music and food trucks.",
+"Santa will be on hand for a quick holiday photo, and free carousel rides are available for little ones as usual. The Mainstage choir performs at 6 pm, followed by the annual Tree Lighting Ceremony at 6:30 pm."
+],
+"tip": "Plan to be at the park by 6 pm for the Mainstage choir and the 6:30 pm tree lighting.",
+"host": [
+"Gloucester Township",
+"https://glotwp.com/news/2026-gloucester-township-christmas-village/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Gloucester Township Christmas Village at Veterans Park in Clementon",
+"ty": "market history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Clementon, NJ 08021",
+"from": "/christmas-events/gloucester-township-nj"
+},
+{
+"slug": "winslow-township-tree-lighting-ceremony-braddock-nj",
+"raw_name": "Winslow Township Tree Lighting Ceremony",
+"town": "Braddock",
+"tag": "Christmas lights",
+"venue": "Winslow Township Municipal Building",
+"street": "125 S Route 73",
+"loc": "Braddock",
+"zip": "08037",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2026-12-11"
+]
+],
+"when": "Friday, December 4, 2026, 6:30 to 8:30 pm (Rain date is Friday, December 11.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Winslow Township counts down to its tree lighting with Mr. and Mrs. Claus on Friday, Dec. 4, 2026, from 6:30 to 8:30 p.m. at the Municipal Complex, 125 S. Route 73 in Braddock. The township&rsquo;s announcement lists music, hot cocoa and cookies. The rain date is Friday, Dec. 11.",
+"The township&rsquo;s page does not list an admission price, a performer lineup or a parking plan, so those details are worth confirming with the township if you are bringing a group."
+],
+"tip": "Check the township&rsquo;s page on the day if the weather looks wet, since December 11 is the rain date.",
+"host": [
+"Winslow Township",
+"https://www.camdencounty.com/enjoy-camden-county/holiday-events-in-camden-county/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winslow Township Tree Lighting Ceremony in Braddock",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "125 S Route 73, Braddock, NJ 08037",
+"from": "/christmas-events/gloucester-township-nj"
+},
+{
+"slug": "holiday-card-making-for-kids-at-mount-laurel-library-nj",
+"raw_name": "Holiday Card Making for Kids at Mount Laurel Library",
+"town": "Mount Laurel",
+"tag": "Drop-in holiday craft",
+"venue": "Mount Laurel Library",
+"street": "Craft Room, 100 Walt Whitman Avenue",
+"loc": "Mount Laurel",
+"zip": "08054",
+"d": [
+[
+"2026-12-05",
+"13:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 1 to 4 pm, and Saturday, December 19, 2026, 10 am to 1 pm",
+"cost": "Free, no registration",
+"free": true,
+"ages": "Kids, tweens and teens",
+"body": [
+"It is a drop-in table with stickers, stamps and plenty of other supplies and no instructor, so children can come and go any time during the session while supplies last."
+],
+"tip": "Bring a list of the grandparents, teachers and cousins you want to send cards to, and pick up stamps on the way home.",
+"host": [
+"Mount Laurel Library",
+"https://mountlaurel.librarycalendar.com/event/holiday-card-making-kids-44930"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Card Making for Kids at Mount Laurel Library",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Craft Room, 100 Walt Whitman Avenue, Mount Laurel, NJ 08054",
+"from": "/christmas-events/mount-laurel-nj"
+},
+{
+"slug": "dr-seusss-how-the-grinch-stole-christmas-pitman-nj",
+"raw_name": "Dr. Seuss's How the Grinch Stole Christmas",
+"town": "Pitman",
+"tag": "Holiday show",
+"venue": "The Broadway Theatre of Pitman, The Broadway Theatre of Pitman",
+"street": "Pitman",
+"loc": "Pitman",
+"zip": "08071",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Fri December 11 (8 pm), Sat December 12 (2 pm), Sat December 12 (8 pm), Sun December 13 (2 pm), Sun December 13 (6 pm), Fri December 18 (8 pm), Sat December 19 (2 pm), Sat December 19 (8 pm), Sun December 20 (2 pm) and Sun December 20 (7 pm), 2026 (Ten performances over two weekends. The ticket page marks ASL-interpreted performances in orange; check it for the date. End times are not listed.)",
+"cost": "$35 per ticket, tax and service fee included",
+"free": false,
+"ages": "All ages",
+"body": [
+"Seuss story, in which the Grinch plots from above Who-ville to shut Christmas down until a small kindness changes his mind. The theater describes it as a musical for the whole family, based on the book and the animated special.",
+"There are ten performances from December 11 to 20, 2026: Friday and Saturday evenings at 8:00 p.m., Saturday and Sunday matinees at 2:00 p.m., and Sunday evening shows at 6:00 p.m. on December 13 and 7:00 p.m. on December 20. Tickets are $35, tax and service fee included, with reserved seats chosen online. All sales are final."
+],
+"tip": "Most evening shows start at 8:00 p.m., late for young children, so the 2:00 p.m. matinees or the 6:00 p.m. show on December 13 are easier. Tickets cannot be refunded or exchanged, and anyone with mobility limits must sit downstairs, not in the balcony or boxes.",
+"host": [
+"The Broadway Theatre of Pitman",
+"https://www.thebroadwaytheatre.org/show/dr-seusss-how-the-grinch-stole-christmas/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Dr. Seuss&rsquo;s How the Grinch Stole Christmas in Pitman",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Pitman, NJ 08071",
+"from": "/christmas-events/pitman-nj"
+},
+{
+"slug": "the-calamari-sisters-christmas-carol-pitman-nj",
+"raw_name": "The Calamari Sisters' Christmas Carol",
+"town": "Pitman",
+"tag": "Holiday show",
+"venue": "The Broadway Theatre of Pitman, The Broadway Theatre of Pitman",
+"street": "Pitman",
+"loc": "Pitman",
+"zip": "08071",
+"d": [
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+]
+],
+"when": "Sat December 26 (2 pm), Sat December 26 (8 pm) and Sun December 27 (2 pm), 2026 (Three performances over two days. End times are not listed.)",
+"cost": "$35 per ticket, tax and service fee included",
+"free": false,
+"ages": "All ages",
+"body": [
+"The plot has them sorting out a boyfriend quarrel, a scheme and their gifts for each other in time for the Feast of the Seven Fishes.",
+"Three performances follow Christmas: Saturday, December 26, 2026, at 2:00 p.m. and 8:00 p.m., and Sunday, December 27 at 2:00 p.m. Tickets are $35 with tax and service fee included, seats are reserved, and all sales are final."
+],
+"tip": "This comedy is listed with the theater&rsquo;s general shows, not its Children&rsquo;s Theatre season, and the page gives no age guidance. Ask the box office whether the humor suits your kids, and pick a 2:00 p.m. matinee over the 8:00 p.m. show for younger ones.",
+"host": [
+"The Broadway Theatre of Pitman",
+"https://www.thebroadwaytheatre.org/show/the-calamari-sisters-christmas-carol/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Calamari Sisters&rsquo; Christmas Carol in Pitman",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Pitman, NJ 08071",
+"from": "/christmas-events/pitman-nj"
+},
+{
+"slug": "twas-the-night-before-christmas-pitman-nj",
+"raw_name": "Twas the Night Before Christmas",
+"town": "Pitman",
+"tag": "Holiday show",
+"venue": "The Broadway Theatre of Pitman, The Broadway Theatre of Pitman",
+"street": "Pitman",
+"loc": "Pitman",
+"zip": "08071",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+]
+],
+"when": "Sat December 19, Sun December 20 and Thu December 24, 2026, 10 am (Three morning performances, including Christmas Eve. End times are not listed.)",
+"cost": "$10 per ticket, tax and service fee included",
+"free": false,
+"ages": "Children&rsquo;s Theatre show",
+"body": [
+"The audience is invited to sing along to holiday classics.",
+"Performances are at 10:00 a.m. on Saturday, December 19, Sunday, December 20, and Thursday, December 24, 2026. Tickets are $10 including tax and service fee, with reserved seats picked when you buy. Sales are final, with no refunds or exchanges."
+],
+"tip": "At $10 a seat and with a 10:00 a.m. start, this is the theater&rsquo;s Christmas show planned around children. The Christmas Eve morning performance on December 24 is a handy way to fill the long wait for bedtime.",
+"host": [
+"The Broadway Theatre of Pitman",
+"https://www.thebroadwaytheatre.org/show/twas-the-night-before-christmas/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Twas the Night Before Christmas in Pitman",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Pitman, NJ 08071",
+"from": "/christmas-events/pitman-nj"
+},
+{
+"slug": "christmas-village-at-duffields-farm-market-sewell-nj",
+"raw_name": "Christmas Village at Duffield's Farm Market",
+"town": "Sewell",
+"tag": "Santa visit",
+"venue": "Duffield's Farm Market",
+"street": "280 Chapel Heights Rd",
+"loc": "Sewell",
+"zip": "08080",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 4 pm (Santa is available for photo ops from 11 am to 1:30 pm.)",
+"cost": "Santa meet and greet $8 per family",
+"free": false,
+"ages": "All ages",
+"body": [
+"Duffield&rsquo;s Farm Market hosts its Christmas Village on Saturday, December 12, 2026, from 11 am to 4 pm at 280 Chapel Heights Road in Sewell. The farm lists hayrides, food trucks, craft vendors and more for the whole family.",
+"Santa is available for photo ops from 11 am to 1:30 pm. Santa meet and greets are $8 per family, which covers up to 5 people, with extra fees for larger groups, and the farm accepts cash and card at the door with no reservations needed. Hayride registration is available on the farm&rsquo;s page."
+],
+"tip": "Go before 1:30 pm if Santa photos are the priority, since that is when he is available.",
+"host": [
+"Duffield&rsquo;s Farm Market",
+"https://www.duffieldsfarm.com/christmas-village"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Village at Duffield&rsquo;s Farm Market in Sewell",
+"ty": "santa market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "280 Chapel Heights Rd, Sewell, NJ 08080",
+"from": "/christmas-events/sewell-nj"
+},
+{
+"slug": "the-magic-of-christmas-at-olde-stone-house-historic-village-sewell-nj",
+"raw_name": "The Magic of Christmas at Olde Stone House Historic Village",
+"town": "Sewell",
+"tag": "Christmas lights",
+"venue": "Olde Stone House Historic Village",
+"street": "208 Egg Harbor Rd",
+"loc": "Sewell",
+"zip": "08080",
+"d": [
+[
+"2026-12-12",
+"17:30",
+"20:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5:30 to 8:30 pm (Admission is free and donations are welcome.)",
+"cost": "Free (donations welcome)",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Magic of Christmas brings Olde Stone House Historic Village to life on Saturday, December 12, 2026, from 5:30 to 8:30 pm at 208 Egg Harbor Road in Sewell. The village&rsquo;s page promises an annual tree lighting with a special guest and a festive bake sale.",
+"Children and families can hear readings of The Polar Express, make holiday crafts, enjoy food and live music, browse unique vendors and have photos with Santa while strolling historic buildings decorated in period-style holiday decor. Admission is free, though the village gratefully accepts donations."
+],
+"tip": "Bring a donation if you can, since the village keeps admission free.",
+"host": [
+"Olde Stone House Historic Village",
+"https://www.oldestonehousehistoricvillage.org/the-magic-of-christmas"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "The Magic of Christmas at Olde Stone House Historic Village in Sewell",
+"ty": "lights history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "208 Egg Harbor Rd, Sewell, NJ 08080",
+"from": "/christmas-events/sewell-nj"
+},
+{
+"slug": "bridgeton-holiday-parade-and-uez-holiday-market-nj",
+"raw_name": "Bridgeton Holiday Parade and UEZ Holiday Market",
+"town": "Bridgeton",
+"tag": "Christmas parade",
+"venue": "City of Bridgeton, Downtown Bridgeton",
+"street": "Bridgeton",
+"loc": "Bridgeton",
+"zip": "08302",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 3 pm (The city calendar lists the parade together with a UEZ Holiday Market.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Bridgeton lists its Holiday Parade and UEZ Holiday Market on Saturday, December 12, 2026, from noon to 3 pm. The event is posted on the city&rsquo;s official calendar for Bridgeton, in Cumberland County about 15 miles from Vineland.",
+"The calendar entry gives the date, the 12 to 3 pm window and the title. Check with the city for the route and the market vendors before you go. A public parade is free to watch."
+],
+"tip": "Call the city or check its calendar for the parade route before heading downtown.",
+"host": [
+"City of Bridgeton",
+"https://cityofbridgetonnj.gov/Calendar.aspx?EID=911"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Bridgeton Holiday Parade and UEZ Holiday Market",
+"ty": "parade market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Bridgeton, NJ 08302",
+"from": "/christmas-events/vineland-nj"
+},
+{
+"slug": "didonatos-magical-holiday-express-hammonton-nj",
+"raw_name": "DiDonato's Magical Holiday Express",
+"town": "Hammonton",
+"tag": "Christmas event",
+"venue": "DiDonato Family Fun Center",
+"street": "1151 S White Horse Pike",
+"loc": "Hammonton",
+"zip": "08037",
+"d": [
+[
+"2026-11-27",
+"16:45",
+"19:00",
+""
+],
+[
+"2026-11-28",
+"16:45",
+"19:00",
+""
+],
+[
+"2026-11-29",
+"16:45",
+"18:45",
+""
+],
+[
+"2026-12-04",
+"16:45",
+"19:00",
+""
+],
+[
+"2026-12-05",
+"16:45",
+"19:00",
+""
+],
+[
+"2026-12-06",
+"16:45",
+"18:45",
+""
+],
+[
+"2026-12-07",
+"16:45",
+"18:30",
+""
+],
+[
+"2026-12-08",
+"16:45",
+"18:30",
+""
+],
+[
+"2026-12-09",
+"16:45",
+"18:30",
+""
+],
+[
+"2026-12-10",
+"16:45",
+"18:30",
+""
+],
+[
+"2026-12-11",
+"16:45",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"16:45",
+"19:00",
+""
+],
+[
+"2026-12-13",
+"16:45",
+"18:45",
+""
+],
+[
+"2026-12-14",
+"16:45",
+"18:30",
+""
+],
+[
+"2026-12-15",
+"16:45",
+"18:30",
+""
+],
+[
+"2026-12-16",
+"16:45",
+"18:30",
+""
+],
+[
+"2026-12-17",
+"16:45",
+"18:30",
+""
+],
+[
+"2026-12-18",
+"16:45",
+"19:00",
+""
+],
+[
+"2026-12-19",
+"16:45",
+"19:00",
+""
+],
+[
+"2026-12-20",
+"16:45",
+"18:45",
+""
+],
+[
+"2026-12-21",
+"16:45",
+"18:45",
+""
+],
+[
+"2026-12-22",
+"16:45",
+"18:45",
+""
+],
+[
+"2026-12-23",
+"16:45",
+"18:45",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (23 dates) (Times shown are the first and last train. The Sensory Night at the Festive Holiday Express is December 7.)",
+"cost": "$22.95 Sun to Fri, $27.95 Sat, $24.95 Dec 20 to 23, plus fee",
+"free": false,
+"ages": "All ages",
+"body": [
+"DiDonato&rsquo;s Magical Holiday Express in Hammonton is a train ride through millions of Christmas lights, followed by a visit with Santa and his elves in his workshop and a chat with Mrs. Claus. The 2026 dates are November 27 to 29 and every day from December 4 to 23, with the first train at 4:45 pm.",
+"Tickets are $22.95 per person Sunday through Friday and $27.95 on Saturdays, plus a SimpleTix fee, with a $24.95 price for December 20 to 23. At the door, if available, tickets are $26.95 or $31.95. A Sensory Night is scheduled for December 7, and the center is at 1151 South White Horse Pike."
+],
+"tip": "Buy tickets online ahead of time, since door tickets are only sold if available and cost more.",
+"host": [
+"DiDonato&rsquo;s Family Fun Center",
+"https://www.didonatofuncenter.com/magical-express/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "DiDonato&rsquo;s Magical Holiday Express in Hammonton",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1151 S White Horse Pike, Hammonton, NJ 08037",
+"from": "/christmas-events/vineland-nj"
+},
+{
+"slug": "cookies-with-santa-at-the-voorhees-fire-station-nj",
+"raw_name": "Cookies with Santa at the Voorhees Fire Station",
+"town": "Voorhees",
+"tag": "Santa visit",
+"venue": "Voorhees Fire Station Headquarters",
+"street": "2002 South Burnt Mill Road",
+"loc": "Voorhees",
+"zip": "08043",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 2 pm (The Voorhees Arts Commission offers craft activities.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Cookies with Santa is a free family event on Saturday, December 19, 2026, from 10 am to 2 pm at the Fire Station Headquarters, 2002 South Burnt Mill Road in Voorhees. The Camden County holiday calendar describes a chance to meet Santa, see fire trucks, enjoy music and have cookies.",
+"The Voorhees Arts Commission offers craft activities for children. The event is hosted in Voorhees and listed under the township, which makes it a quick, no-cost stop for families who want to see the fire trucks up close and still have time for photos."
+],
+"tip": "Visit later in the morning if you want shorter lines, and ask a firefighter about the trucks on display.",
+"host": [
+"Voorhees Township",
+"https://www.camdencounty.com/enjoy-camden-county/holiday-events-in-camden-county/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Cookies with Santa at the Voorhees Fire Station",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2002 South Burnt Mill Road, Voorhees, NJ 08043",
+"from": "/christmas-events/voorhees-nj"
+}
+]
+}

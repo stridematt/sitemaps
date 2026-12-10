@@ -1,0 +1,11 @@
+{
+ "_": "Colorado (state autopilot, one pass), Dec 9 2026. Town page slug (without -co) -> guide. '-co' is also Colombia (event pages like bogota-co): only these Colorado towns move. Colorado Springs and Woodland Park town pages have no place_id in D1; Security-Widefield's page carries place US-CO/colorado-springs. Pueblo, Canon City and Grand Junction are under the 15-event floor for a region and go to the state guide.",
+ "/colorado-events/denver/best-christmas-activities": "lakewood wheat-ridge englewood commerce-city",
+ "/colorado-events/aurora/best-christmas-activities": "centennial brighton",
+ "/colorado-events/boulder-county/best-christmas-activities": "boulder longmont louisville lafayette erie niwot broomfield firestone frederick",
+ "/colorado-events/northern-colorado/best-christmas-activities": "fort-collins loveland greeley windsor estes-park johnstown milliken wellington",
+ "/colorado-events/south-metro/best-christmas-activities": "littleton lone-tree castle-rock castle-pines highlands-ranch parker",
+ "/colorado-events/west-metro/best-christmas-activities": "golden arvada westminster evergreen georgetown thornton northglenn",
+ "/colorado-events/pikes-peak/best-christmas-activities": "colorado-springs manitou-springs monument fountain security-widefield woodland-park",
+ "/colorado-events/best-christmas-activities": "pueblo canon-city grand-junction"
+}

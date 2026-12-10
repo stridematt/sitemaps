@@ -11408,6 +11408,65 @@ Object.assign(VA_GUIDE_NAMES, { "/missouri-events/best-christmas-activities": "M
   "/missouri-events/kansas-city/best-christmas-activities": "Kansas City", "/missouri-events/st-louis/best-christmas-activities": "St. Louis",
   "/missouri-events/springfield/best-christmas-activities": "Springfield" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:missouri|"));   // Missouri guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot, Tennessee in one pass; docs/tennessee-regions.md): 30 town pages go to the Nashville,
+   Memphis and Knoxville city guides and the Tennessee state guide, and /christmas-events/tennessee to the state guide, each
+   redirect waiting until its guide is live (guardMerge). Kept apart from the other states' blocks so concurrent state
+   branches merge cleanly. */
+guardMerge("tn", {
+  "/tennessee-events/nashville/best-christmas-activities": ["brentwood", "franklin", "nolensville", "spring-hill", "fairview", "goodlettsville", "hendersonville", "gallatin", "springfield", "murfreesboro", "smyrna", "la-vergne", "mount-juliet", "lebanon"],
+  "/tennessee-events/memphis/best-christmas-activities": ["germantown", "collierville", "bartlett", "arlington"],
+  "/tennessee-events/knoxville/best-christmas-activities": ["farragut", "maryville", "oak-ridge", "sevierville"],
+  "/tennessee-events/best-christmas-activities": ["chattanooga", "clarksville", "columbia", "johnson-city", "kingsport", "bristol", "blountville", "cookeville"]
+}, "tennessee", "/tennessee-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/tennessee-events/best-christmas-activities": "Tennessee", "/tennessee-events/nashville/best-christmas-activities": "Nashville",
+  "/tennessee-events/memphis/best-christmas-activities": "Memphis", "/tennessee-events/knoxville/best-christmas-activities": "Knoxville" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:tennessee|"));   // Tennessee guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot pass 1, metro Detroit; docs/michigan-regions.md): 47 suburban town pages go to two
+   region guides (Oakland and Macomb Counties; Dearborn and Wayne County with the Grosse Pointes), each redirect waiting until
+   its guide is live (guardMerge). Detroit, Grand Rapids and Lansing keep their guides; /christmas-events/michigan and the other
+   towns wait for pass 2 (the state guide). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("mi", {
+  "/michigan-events/oakland-macomb/best-christmas-activities": ["royal-oak", "rochester", "rochester-hills", "village-of-clarkston", "auburn-hills", "ortonville", "milford", "holly", "birmingham", "southfield", "troy", "south-lyon", "pontiac", "novi", "lake-orion", "farmington-hills", "farmington", "commerce-township", "clinton-township", "sterling-heights", "warren", "macomb-township", "harrison-township", "shelby-township", "chesterfield", "roseville", "eastpointe", "st-clair-shores"],
+  "/michigan-events/wayne-county/best-christmas-activities": ["dearborn", "dearborn-heights", "brownstown", "livonia", "westland", "taylor", "northville", "wyandotte", "trenton", "redford", "plymouth", "garden-city", "belleville", "lincoln-park", "canton", "romulus", "southgate", "grosse-pointe", "grosse-pointe-farms"]
+});
+Object.assign(VA_GUIDE_NAMES, { "/michigan-events/oakland-macomb/best-christmas-activities": "Oakland and Macomb Counties",
+  "/michigan-events/wayne-county/best-christmas-activities": "Dearborn and Wayne County",
+  "/michigan-events/detroit/best-christmas-activities": "Detroit", "/michigan-events/grand-rapids/best-christmas-activities": "Grand Rapids",
+  "/michigan-events/lansing/best-christmas-activities": "Lansing" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:michigan|"));   // Michigan guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (state autopilot; docs/colorado-regions.md): Colorado's town pages and /christmas-events/colorado go to the
+   Colorado guides, each redirect waiting until its guide is live (guardMerge). Denver and Aurora take their nearest suburbs;
+   Pueblo, Canon City and Grand Junction go to the state guide. Only the towns listed move: the "-co" event pages of
+   Colombia (Bogota, Medellin and others) are untouched. Kept apart from the other states' blocks so state branches merge cleanly. */
+guardMerge("co", {
+  "/colorado-events/denver/best-christmas-activities": ["lakewood", "wheat-ridge", "englewood", "commerce-city"],
+  "/colorado-events/aurora/best-christmas-activities": ["centennial", "brighton"],
+  "/colorado-events/boulder-county/best-christmas-activities": ["boulder", "longmont", "louisville", "lafayette", "erie", "niwot", "broomfield", "firestone", "frederick"],
+  "/colorado-events/northern-colorado/best-christmas-activities": ["fort-collins", "loveland", "greeley", "windsor", "estes-park", "johnstown", "milliken", "wellington"],
+  "/colorado-events/south-metro/best-christmas-activities": ["littleton", "lone-tree", "castle-rock", "castle-pines", "highlands-ranch", "parker"],
+  "/colorado-events/west-metro/best-christmas-activities": ["golden", "arvada", "westminster", "evergreen", "georgetown", "thornton", "northglenn"],
+  "/colorado-events/pikes-peak/best-christmas-activities": ["colorado-springs", "manitou-springs", "monument", "fountain", "security-widefield", "woodland-park"],
+  "/colorado-events/best-christmas-activities": ["pueblo", "canon-city", "grand-junction"]
+}, "colorado", "/colorado-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/colorado-events/best-christmas-activities": "Colorado", "/colorado-events/boulder-county/best-christmas-activities": "Boulder and Longmont",
+  "/colorado-events/northern-colorado/best-christmas-activities": "Fort Collins and Northern Colorado", "/colorado-events/south-metro/best-christmas-activities": "Littleton and the South Metro",
+  "/colorado-events/west-metro/best-christmas-activities": "Golden and the West Metro", "/colorado-events/pikes-peak/best-christmas-activities": "Colorado Springs and Pikes Peak",
+  "/colorado-events/denver/best-christmas-activities": "Denver", "/colorado-events/aurora/best-christmas-activities": "Aurora" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:colorado|"));   // Colorado guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot, New Jersey in one pass; docs/new-jersey-regions.md): 52 town pages go to three region
+   guides and the state guide, each redirect waiting until its guide is live (guardMerge). /christmas-events/new-jersey (no D1 row)
+   goes to the state guide. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("nj", {
+  "/new-jersey-events/north-jersey/best-christmas-activities": ["jersey-city", "hoboken", "secaucus", "newark", "elizabeth", "rahway", "westfield", "west-orange", "nutley", "glen-ridge", "roseland", "clifton", "hawthorne", "wayne", "wallington", "lyndhurst", "bergenfield", "paramus", "maywood", "hasbrouck-heights", "mahwah", "morristown", "randolph"],
+  "/new-jersey-events/jersey-shore/best-christmas-activities": ["atlantic-city", "barnegat", "brick", "toms-river", "point-pleasant-beach", "middletown", "red-bank", "long-branch", "freehold"],
+  "/new-jersey-events/south-jersey/best-christmas-activities": ["camden", "cherry-hill", "mount-laurel", "collingswood", "voorhees", "gloucester-township", "pitman", "glassboro", "sewell", "swedesboro", "vineland", "willingboro", "vincentown"],
+  "/new-jersey-events/best-christmas-activities": ["bridgewater", "warren-township", "north-plainfield", "new-brunswick", "edison", "woodbridge", "princeton"]
+}, "new-jersey", "/new-jersey-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/new-jersey-events/best-christmas-activities": "New Jersey",
+  "/new-jersey-events/north-jersey/best-christmas-activities": "Newark, Jersey City and North Jersey",
+  "/new-jersey-events/jersey-shore/best-christmas-activities": "Atlantic City and the Jersey Shore",
+  "/new-jersey-events/south-jersey/best-christmas-activities": "Cherry Hill and South Jersey" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-jersey|"));   // New Jersey guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

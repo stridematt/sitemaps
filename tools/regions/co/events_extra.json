@@ -1,0 +1,218 @@
+{
+"/colorado-events/northern-colorado/best-christmas-activities": [
+{
+"slug": "santas-workshop-in-old-town-square-fort-collins-co",
+"raw_name": "Santa's Workshop in Old Town Square",
+"town": "Fort Collins",
+"tag": "Santa visit",
+"venue": "Old Town Square",
+"street": "19 Old Town Sq.",
+"loc": "Fort Collins",
+"zip": "80524",
+"d": [
+[
+"2026-11-27",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-11-28",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-11-29",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-04",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-05",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-06",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-09",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-10",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-11",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-14",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-15",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-16",
+"12:00",
+"18:00",
+""
+]
+],
+"when": "Fri November 27 (noon to 6 pm), Sat November 28 (noon to 6 pm), Sun November 29 (noon to 6 pm), Fri December 4 (noon to 6 pm), Sat December 5 (noon to 6 pm), Sun December 6 (noon to 6 pm), Wed December 9 (noon to 6 pm), Thu December 10 (noon to 6 pm), Fri December 11 (noon to 6 pm), Sat December 12 (noon to 6 pm), Sun December 13 (noon to 6 pm), Mon December 14 (noon to 6 pm), Tue December 15 (noon to 6 pm), Wed December 16 (noon to 6 pm), Thu December 17 (noon to 6 pm), Fri December 18 (noon to 6 pm), Sat December 19 (noon to 6 pm), Sun December 20 (noon to 6 pm), Mon December 21 (noon to 6 pm), Tue December 22 (noon to 6 pm), Wed December 23 (noon to 6 pm) and Thu December 24 (noon to 4 pm), 2026",
+"cost": "Free visits, printed portraits for purchase",
+"free": true,
+"ages": "All ages",
+"body": [
+"Kids of all ages are welcome to stop by and share their holiday wishes. Visits are always free, families can take their own photos, and printed portraits are available to purchase on site.",
+"Santa takes time with each child, and waits can stretch to hours depending on the day. The organizers say lines are usually shortest early in the season. The live Old Town Square webcam shows the crowd in real time. The workshop is closed December 1 to 3 and December 7 and 8. The event takes place at Old Town Square, 19 Old Town Sq., Fort Collins, CO 80524. Admission is free. No registration is needed. Ages: All ages."
+],
+"tip": "Go early in December for shorter lines, and check the live webcam before you head downtown. See the hours calendar for exact open days.",
+"host": [
+"Fort Collins Downtown Development Authority",
+"https://downtownfortcollins.org/winter-in-downtown/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa&rsquo;s Workshop in Old Town Square in Fort Collins",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "19 Old Town Sq., Fort Collins, CO 80524",
+"from": "/christmas-events/fort-collins-co"
+}
+],
+"/colorado-events/aurora/best-christmas-activities": [
+{
+"slug": "cookies-and-stories-with-santa-at-the-colorado-christmas-bazaar-centennial-co",
+"raw_name": "Cookies and Stories with Santa at the Colorado Christmas Bazaar",
+"town": "Centennial",
+"tag": "Santa visit",
+"venue": "Centennial Promenade",
+"street": "9555 E County Line Rd",
+"loc": "Centennial",
+"zip": "80112",
+"d": [
+[
+"2026-11-28",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-05",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-19",
+"15:00",
+"18:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 3 to 6 pm; Saturday, December 5, 2026, 3 to 6 pm; Saturday, December 12, 2026, 3 to 6 pm; Saturday, December 19, 2026, 3 to 6 pm (Story time with Santa starts at 3 pm each Saturday. The featured author signs and sells books afterward until 6 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "Children with a parent or guardian",
+"body": [
+"Cookies and Stories with Santa is a 3 p.m. story hour on Saturday, Nov 28, 2026, during the Colorado Christmas Bazaar at Centennial Promenade, 9555 E County Line Road. James Ferry reads \"Terry Christmas: Santa&rsquo;s Supply Chain,\" and each registered child gets a cookie.",
+"The host asks you to register every child who plans to attend, so sign up each one rather than just the family. The story hour sits inside a two-day bazaar of local makers and small businesses, Nov 28 and 29, run by Colorado Markets. Admission to the story hour is listed as free. Hours for the shopping side and parking are not on the event page."
+],
+"tip": "Register every child who is coming, because the cookies are counted from the Eventbrite sign-ups.",
+"host": [
+"Colorado Markets",
+"https://coloradomarkets.eventbrite.com/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Cookies and Stories with Santa at the Colorado Christmas Bazaar in Centennial",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "9555 E County Line Rd, Centennial, CO 80112",
+"from": "/christmas-events/centennial-co"
+}
+],
+"/colorado-events/boulder-county/best-christmas-activities": [
+{
+"slug": "longmont-lights-holiday-parade-co",
+"raw_name": "Longmont Lights Holiday Parade",
+"town": "Longmont",
+"tag": "Holiday parade",
+"venue": "Main Street and Roosevelt Park",
+"street": "700 Longs Peak Ave",
+"loc": "Longmont",
+"zip": "80501",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 to 7 pm",
+"cost": "Not stated",
+"free": false,
+"ages": "All ages",
+"body": [
+"Longmont&rsquo;s lighted parade comes down Main Street on Saturday, December 12, starting at 5 pm, with glowing floats, bands and dancers. The city calls this year&rsquo;s parade Merry Memories.",
+"Roosevelt Park, at 700 Longs Peak Ave., has the city&rsquo;s holiday lights display, so a walk through the park makes a second stop after the parade."
+],
+"tip": "Check the construction route notice before you go, arrive before 5 pm, and plan a second stop at the Roosevelt Park lights if little ones want to see the display up close.",
+"host": [
+"City of Longmont",
+"https://longmontcolorado.gov/event/longmont-lights-holiday-parade-2/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Longmont Lights Holiday Parade",
+"ty": "lights parade",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "700 Longs Peak Ave, Longmont, CO 80501",
+"from": "/christmas-events/longmont-co"
+}
+]
+}

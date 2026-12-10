@@ -1,0 +1,190 @@
+{
+ "st": "co",
+ "state": "Colorado",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Wyoming",
+  "Nebraska",
+  "Kansas",
+  "Oklahoma",
+  "New Mexico",
+  "Utah",
+  "Arizona"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "boulder-county": {
+   "file": "pages/boulder-county-guide.html",
+   "path": "/colorado-events/boulder-county/best-christmas-activities",
+   "head": "christmas events boulder",
+   "wk_head": "christmas events this weekend boulder",
+   "h1": "Christmas Events in Boulder and Longmont for Kids, Families and Couples (2026)"
+  },
+  "northern-colorado": {
+   "file": "pages/northern-colorado-guide.html",
+   "path": "/colorado-events/northern-colorado/best-christmas-activities",
+   "head": "christmas events fort collins",
+   "wk_head": "christmas events this weekend fort collins",
+   "h1": "Christmas Events in Fort Collins and Northern Colorado for Kids, Families and Couples (2026)"
+  },
+  "south-metro": {
+   "file": "pages/south-metro-guide.html",
+   "path": "/colorado-events/south-metro/best-christmas-activities",
+   "head": "christmas events littleton",
+   "wk_head": "christmas events this weekend littleton",
+   "h1": "Christmas Events in Littleton and the South Metro for Kids, Families and Couples (2026)"
+  },
+  "west-metro": {
+   "file": "pages/west-metro-guide.html",
+   "path": "/colorado-events/west-metro/best-christmas-activities",
+   "head": "christmas events golden",
+   "wk_head": "christmas events this weekend golden",
+   "h1": "Christmas Events in Golden and the West Metro for Kids, Families and Couples (2026)"
+  },
+  "pikes-peak": {
+   "file": "pages/pikes-peak-guide.html",
+   "path": "/colorado-events/pikes-peak/best-christmas-activities",
+   "head": "christmas events colorado springs",
+   "wk_head": "christmas events this weekend colorado springs",
+   "h1": "Christmas Events in Colorado Springs and the Pikes Peak Region for Kids, Families and Couples (2026)"
+  },
+  "colorado": {
+   "file": "pages/colorado-guide.html",
+   "path": "/colorado-events/best-christmas-activities",
+   "head": "christmas events colorado",
+   "wk_head": "christmas events this weekend colorado",
+   "h1": "Colorado Christmas Events for Kids, Families and Couples (2026): Pueblo, Cañon City, Grand Junction and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events denver": "/colorado-events/denver/best-christmas-activities",
+  "christmas events aurora": "/colorado-events/aurora/best-christmas-activities",
+  "christmas train colorado": "/blog/christmas-train-ride-colorado",
+  "polar express colorado": "/blog/christmas-train-ride-colorado"
+ },
+ "new_events": [],
+ "towns": [
+  "arvada",
+  "boulder",
+  "brighton",
+  "broomfield",
+  "canon-city",
+  "castle-pines",
+  "castle-rock",
+  "centennial",
+  "colorado-springs",
+  "commerce-city",
+  "englewood",
+  "erie",
+  "estes-park",
+  "evergreen",
+  "firestone",
+  "fort-collins",
+  "fountain",
+  "frederick",
+  "georgetown",
+  "golden",
+  "grand-junction",
+  "greeley",
+  "highlands-ranch",
+  "johnstown",
+  "lafayette",
+  "lakewood",
+  "littleton",
+  "lone-tree",
+  "longmont",
+  "louisville",
+  "loveland",
+  "manitou-springs",
+  "milliken",
+  "monument",
+  "niwot",
+  "northglenn",
+  "parker",
+  "pueblo",
+  "security-widefield",
+  "thornton",
+  "wellington",
+  "westminster",
+  "wheat-ridge",
+  "windsor",
+  "woodland-park"
+ ],
+ "merge": {
+  "/colorado-events/denver/best-christmas-activities": [
+   "lakewood",
+   "wheat-ridge",
+   "englewood",
+   "commerce-city"
+  ],
+  "/colorado-events/aurora/best-christmas-activities": [
+   "centennial",
+   "brighton"
+  ],
+  "/colorado-events/boulder-county/best-christmas-activities": [
+   "boulder",
+   "longmont",
+   "louisville",
+   "lafayette",
+   "erie",
+   "niwot",
+   "broomfield",
+   "firestone",
+   "frederick"
+  ],
+  "/colorado-events/northern-colorado/best-christmas-activities": [
+   "fort-collins",
+   "loveland",
+   "greeley",
+   "windsor",
+   "estes-park",
+   "johnstown",
+   "milliken",
+   "wellington"
+  ],
+  "/colorado-events/south-metro/best-christmas-activities": [
+   "littleton",
+   "lone-tree",
+   "castle-rock",
+   "castle-pines",
+   "highlands-ranch",
+   "parker"
+  ],
+  "/colorado-events/west-metro/best-christmas-activities": [
+   "golden",
+   "arvada",
+   "westminster",
+   "evergreen",
+   "georgetown",
+   "thornton",
+   "northglenn"
+  ],
+  "/colorado-events/pikes-peak/best-christmas-activities": [
+   "colorado-springs",
+   "manitou-springs",
+   "monument",
+   "fountain",
+   "security-widefield",
+   "woodland-park"
+  ],
+  "/colorado-events/best-christmas-activities": [
+   "pueblo",
+   "canon-city",
+   "grand-junction"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/wa/pages",
+  "tools/regions/ma/pages",
+  "tools/regions/va/pages"
+ ],
+ "allow_magic": [
+  "Magical Moments",
+  "Christmas in Magic Town",
+  "Magic of Lights",
+  "Holiday Magic"
+ ],
+ "allow_names": [
+  "Arkansas River"
+ ]
+}
