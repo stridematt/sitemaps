@@ -1,0 +1,402 @@
+{
+"festival-of-nativities-at-old-san-ysidro-church-corrales-nm": {
+"url": "https://visitcorrales.com/calendar-1/festival-of-nativities",
+"code": "200",
+"len": 2373,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Festival of Nativities at Old San Ysidro Church in Corrales",
+"g": "/christmas-events/corrales-nm"
+},
+"balloon-glow-at-venus-park-in-edgewood-nm": {
+"url": "https://edgewood-nm.gov/events/balloon-glow/",
+"code": "200",
+"len": 1212,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Balloon Glow at Venus Park in Edgewood",
+"g": "/christmas-events/edgewood-nm"
+},
+"ornament-decorating-at-edgewood-community-library-nm": {
+"url": "https://edgewood-nm.gov/events/ornament-decorating",
+"code": "200",
+"len": 1284,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Ornament Decorating at Edgewood Community Library",
+"g": "/christmas-events/edgewood-nm"
+},
+"santas-coming-into-town-and-christmas-drone-show-at-heritage-park-los-lunas-nm": {
+"url": "https://loslunasnm.gov/1342/Christmas-Celebrations",
+"code": "200",
+"len": 2152,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s Coming into Town and Christmas Drone Show at Heritage Park in Los Lunas",
+"g": "/christmas-events/los-lunas-nm"
+},
+"santa-paws-and-mrs-claws-holiday-pet-event-rio-rancho-nm": {
+"url": "https://rrnm.gov/Calendar.aspx?EID=10648",
+"code": "200",
+"len": 2495,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa Paws and Mrs. Claws Holiday Pet Event in Rio Rancho",
+"g": "/christmas-events/rio-rancho-nm"
+},
+"christmas-carols-and-luminarias-on-the-plaza-in-old-mesilla-nm": {
+"url": "https://www.visitlascruces.com/event/christmas-carols-and-luminarias-on-the-plaza-in-old-mesilla-2026/4882/",
+"code": "403",
+"len": 294,
+"up": [
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Carols and Luminarias on the Plaza in Old Mesilla",
+"g": "/christmas-events/las-cruces-nm"
+},
+"fort-selden-noches-de-las-luminarias-radium-springs-nm": {
+"url": "https://my.nmculture.org/56495/63110",
+"code": "500",
+"len": 1174,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Fort Selden Noche de las Luminarias in Radium Springs",
+"g": "/christmas-events/las-cruces-nm"
+},
+"skate-dona-ana-las-cruces-nm": {
+"url": "https://skatedonaana.icedays.com/",
+"code": "406",
+"len": 149,
+"up": [
+"2026-11-20",
+"2027-02-15"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Skate Dona Ana in Las Cruces",
+"g": "/christmas-events/las-cruces-nm"
+},
+"home-alone-and-hot-chocolate-at-peec-nature-center-los-alamos-nm": {
+"url": "https://peecnature.org/events/",
+"code": "200",
+"len": 14858,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Home Alone and Hot Chocolate at PEEC Nature Center in Los Alamos",
+"g": "/christmas-events/los-alamos-nm"
+},
+"luminaria-walk-at-north-mesa-stables-los-alamos-nm": {
+"url": "https://www.losalamosmainstreet.com/winterfest",
+"code": "200",
+"len": 23331,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Luminaria Walk at North Mesa Stables in Los Alamos",
+"g": "/christmas-events/los-alamos-nm"
+},
+"skate-with-santa-at-los-alamos-county-ice-rink-nm": {
+"url": "https://www.losalamosmainstreet.com/winterfest",
+"code": "200",
+"len": 23331,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Skate with Santa at Los Alamos County Ice Rink",
+"g": "/christmas-events/los-alamos-nm"
+},
+"kids-make-a-gingerbread-house-santa-fe-nm": {
+"url": "https://www.santafelibrary.org/event/kids-make-gingerbread-house-51168",
+"code": "200",
+"len": 2698,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Kids. Make a \"Gingerbread\" House in Santa Fe",
+"g": "/christmas-events/santa-fe-nm"
+},
+"santa-fe-desert-chorales-pop-up-carols-nm": {
+"url": "https://www.santafelibrary.org/event/desert-chorale-pop-up",
+"code": "200",
+"len": 2839,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa Fe Desert Chorale&rsquo;s Pop-Up Carols",
+"g": "/christmas-events/santa-fe-nm"
+},
+"santa-fe-symphony-string-quartet-holiday-storytime-nm": {
+"url": "https://www.santafelibrary.org/event/santa-fe-symphony-holiday-storytime-48776",
+"code": "200",
+"len": 2563,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa Fe Symphony String Quartet Holiday Storytime",
+"g": "/christmas-events/santa-fe-nm"
+},
+"christmas-on-the-pecos-boat-tours-carlsbad-nm": {
+"url": "https://www.christmasonthepecos.com/boats",
+"code": "200",
+"len": 2222,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-25",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"hit": [
+"2026-12-11",
+"2026-12-25",
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas on the Pecos Boat Tours in Carlsbad",
+"g": "/christmas-events/carlsbad-nm"
+},
+"pecos-express-holiday-train-carlsbad-nm": {
+"url": "https://www.christmasonthepecos.com/train",
+"code": "200",
+"len": 2077,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-25",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Pecos Express Holiday Train in Carlsbad",
+"g": "/christmas-events/carlsbad-nm"
+},
+"river-of-lights-albuquerque-nm": {
+"url": "https://www.visitalbuquerque.org/abq365/events/winter/holiday-lights/river-of-lights/",
+"code": "403",
+"len": 270,
+"up": [
+"2026-11-28",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "River of Lights in Albuquerque",
+"g": "/christmas-events/albuquerque-nm"
+},
+"50th-annual-las-posadas-on-the-santa-fe-plaza-nm": {
+"url": "https://www.santafefiesta.org/events/",
+"code": "202",
+"len": 0,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "50th Annual Las Posadas on the Santa Fe Plaza",
+"g": "/christmas-events/santa-fe-nm"
+},
+"christmas-eve-farolito-walk-on-canyon-road-santa-fe-nm": {
+"url": "https://visitcanyonroad.com/events/farolito-walk/",
+"code": "200",
+"len": 2661,
+"up": [
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Eve Farolito Walk on Canyon Road in Santa Fe",
+"g": "/christmas-events/santa-fe-nm"
+},
+"la-luz-de-las-noches-santa-fe-nm": {
+"url": "https://visitsfbg.org/laluz/",
+"code": "200",
+"len": 6923,
+"up": [
+"2026-12-17",
+"2026-12-31"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "La Luz de las Noches in Santa Fe",
+"g": "/christmas-events/santa-fe-nm"
+},
+"pablos-holiday-express-at-sky-railway-lamy-nm": {
+"url": "https://www.skyrailway.com/calendar/",
+"code": "200",
+"len": 2829,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Pablo&rsquo;s Holiday Express at Sky Railway in Lamy",
+"g": "/christmas-events/santa-fe-nm"
+}
+}
