@@ -16,7 +16,9 @@ for (const [t, g] of Object.entries(want)) {
   assert.ok(M.redirectLinks(`<a href="/christmas-events/${t}">x</a>`).includes(`href="${to}"`), t + " link");
 }
 // the old city pages are already gone (Kansas City, St. Louis, Springfield moved earlier) and other states' look-alikes stay
-for (const t of ["springfield-il", "independence-ky", "liberty-tx"]) assert.equal(M.RTT_GUARDED["/christmas-events/" + t], undefined, t);
+// Dec 10 2026: other states' look-alike towns may now go to their own state's guides (Illinois sends Springfield to its state
+// guide); what matters here is that none of them goes to a Missouri guide
+for (const t of ["springfield-il", "independence-ky", "liberty-tx"]) assert.ok(!/missouri-events/.test(M.RTT_GUARDED["/christmas-events/" + t] || ""), t);
 // Dec 10 2026: Missouri City, Texas now goes to a Texas guide (the Texas finish); it must never go to a Missouri guide
 assert.ok(!/missouri-events/.test(M.RTT_GUARDED["/christmas-events/missouri-city-tx"] || ""), "missouri-city-tx");
 // Dec 10 2026: Columbia, South Carolina now goes to its own guide (South Carolina autopilot); it must not go to Missouri
