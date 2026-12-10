@@ -53,7 +53,7 @@ page is noindex (#984), so the guides lead with those names.
 | Page | Head term | Title names | Guide leads with | Weekend page leads with |
 |---|---|---|---|---|
 | Oakland and Macomb Counties | christmas events oakland county | Oakland County | Rochester Light Show (the Big Bright Light Show) | HollyDazzle in Holly |
-| Dearborn and Wayne County | christmas events wayne county | Wayne County | Wayne County LightFest | Fantasyland in Lincoln Park |
+| Dearborn and Wayne County | christmas events wayne county | Wayne County | Hines Park LightFest (Wayne County LightFest; the Detroit weekend page names the long form) | Fantasyland in Lincoln Park |
 | Detroit, Grand Rapids, Lansing (existing) | christmas events + the city | the city | (unchanged) | (unchanged) |
 
 ## Status

@@ -23,7 +23,7 @@ export default {
   demand: /lightfest|fantasyland|greenfield village|holiday nights|light &amp; joy|light & joy|ford house|noel nights|walk of trees|winterfest|maybury|three cedars|jingle bell/i,
   guideSkip: /north pole express|santa train|santa express/i,
   wkLandmark: { name: "Fantasyland in Lincoln Park", re: /fantasyland/i, main: /fantasyland/i },
-  landmark: { name: "Wayne County LightFest", re: /lightfest/i, main: /lightfest/i,
+  landmark: { name: "Hines Park LightFest", re: /lightfest/i, main: /lightfest/i,
     tip: "Wednesday to Sunday, 6 to 10 pm, to December 24 (plus December 21 and 22); $5 a car along Hines Park" },
   areas: (pc, loc) => { const l = String(loc || "").toLowerCase();
     if (/dearborn|westland|livonia|garden city|redford|inkster/.test(l)) return "Dearborn, Westland and Livonia";

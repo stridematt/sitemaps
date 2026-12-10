@@ -32,7 +32,7 @@ C = {
           ('Northville, Plymouth and Belleville', 'northville, plymouth, canton, belleville'),
           ('Downriver', 'lincoln park, taylor, wyandotte, trenton, brownstown, flat rock, woodhaven, southgate, romulus'),
           ('The Grosse Pointes', 'grosse pointe')],
-   landmark=('Wayne County LightFest', 'lightfest', 'Wednesday to Sunday, 6 to 10 pm, to December 24 (plus December 21 and 22); $5 a car along Hines Park'),
+   landmark=('Hines Park LightFest', 'lightfest', 'Wednesday to Sunday, 6 to 10 pm, to December 24 (plus December 21 and 22); $5 a car along Hines Park'),
    wk=('Fantasyland in Lincoln Park', 'fantasyland'),
    demand='lightfest|fantasyland|greenfield village|holiday nights|light &amp; joy|light & joy|ford house|noel nights|walk of trees|winterfest|maybury|three cedars|jingle bell',
    intro=["Wayne County outside the city keeps its Christmas close to home: a $5 drive through Hines Park, a $2 North Pole in Lincoln Park that has opened every year since 1964, farm Santas in Northville and Holiday Nights in Greenfield Village in Dearborn. Matt and Kelsey here, picking the weekend the way we would for our own family, by area, with times, prices and the forecast. Each event was checked on its organizer's page.",
