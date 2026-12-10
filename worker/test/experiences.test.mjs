@@ -41,7 +41,30 @@ assert.equal(M.picks[0].id, "fareharbor:a:3", "picks lead with real clicks");
 assert.equal(X.guideName("/georgia-events/athens/best-christmas-activities"), "Athens, Georgia");
 assert.equal(X.guideName("/christmas-events/natal-com-criancas-lisboa"), "Lisbon");
 const ld = JSON.parse(X.ldJson(M, "https://www.rallytakesthetrain.com/experiences").replace(/^<script[^>]*>|<\/script>$/g, ""));
-assert.deepEqual(ld["@graph"].map((g) => g["@type"]), ["CollectionPage", "BreadcrumbList", "ItemList", "FAQPage"]);
+const G = ld["@graph"], trips = G.filter((g) => g["@type"] === "TouristTrip"), lists = G.filter((g) => g["@type"] === "ItemList");
+const shownIds = [...body.matchAll(/<article class="rx-card" id="([^"]+)"/g)].map((m) => m[1]);
+assert.deepEqual(trips.map((t) => t["@id"].split("#")[1]).sort(), [...new Set(shownIds)].sort(), "one TouristTrip per experience printed, and no others");
+assert.ok(G.some((g) => g["@type"] === "FAQPage") && G.some((g) => g["@type"] === "CollectionPage"));
+assert.equal(lists[0]["@id"].split("#")[1], "list-picks");
+for (const l of lists) for (const li of l.itemListElement) assert.ok(trips.some((t) => t["@id"] === li.item["@id"]), "every list item resolves to a node");
+for (const t of trips) {
+  assert.ok(t.name && t.description && t.offers && t.offers.url.includes("/__rtt/book/") && t.offers.availabilityStarts, "name, description and an offer with a date");
+  assert.ok([t.offers.price, t.offers.lowPrice, t.offers.highPrice].every((p) => p == null || /^\d+(\.\d+)?$/.test(p)), "numeric prices");
+  assert.ok(body.includes(t.name.replace(/&/g, "&amp;")) && body.includes(t.offers.description), "marked up facts are visible on the page");
+  assert.ok(body.includes(`By ${t.provider.name}`), "operator is visible");
+}
+assert.ok(!trips.some((t) => /Train/.test(t.name)));
+// Dec 10 2026: ads and folded sections
+assert.equal((body.match(/data-id="viator-banner"/g) || []).length, 3, "Viator: one 728x90 under the search, two 120x600 rails");
+assert.equal((body.match(/banners\/banners\.js/g) || []).length, 1, "Viator script once");
+assert.ok(!/<ins class="adsbygoogle"/.test(body.replace(/<script[\s\S]*?<\/script>/g, "")), "AdSense units are added only when a section is opened");
+assert.ok(/<details class="rx-d" data-rx-sec="lights">/.test(body), "type sections are folded");
+assert.ok(/<li data-w="[a-z ]*" data-a="[a-z ]*"><article class="rx-card"/.test(body), "cards carry when and who for the filters");
+assert.ok(/data-rx-w="w"/.test(body) && /data-rx-a="date"/.test(body), "filter buttons");
+assert.equal(X.priceText({ price_text: "", price_low: 51, currency: "EUR", basis: "person" }), "From €51 a person");
+assert.equal(X.audience({ ages: "Adults 21 and up", price_text: "", name: "Lights, Bites & Drinks" }, new Set(["lights"])), "date");
+assert.ok(X.audience({ ages: "All ages", price_text: "$45 a person", name: "x" }, new Set(["lights"])).includes("little"));
+assert.equal(X.whenFlags("2026-12-10", ["2026-12-12", "2026-12-26"]), "w x c a");
 assert.ok(X.markdown(M).startsWith("# "));
 
 // Serving: noindex while EXP_INDEXABLE is false, slash redirect, markdown twin, thin data falls through.
@@ -81,4 +104,8 @@ try {
   assert.equal(r, null, "thin data with no last good copy falls through");
 } finally { Date.now = realNow; }
 
+{
+  const h = X.noChatWidget('<html><head></head><body>x<script src="https://widgets.leadconnectorhq.com/loader.js" data-widget-id="abc" type="text/javascript"></script></body></html>');
+  assert.ok(!/leadconnector/.test(h) && /chat-widget\{display:none!important\}/.test(h), "no GHL chat widget");
+}
 console.log("experiences: ok");
