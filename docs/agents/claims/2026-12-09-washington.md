@@ -10,4 +10,4 @@
   worker/src/wk-cities/index.js and worker/src/flagship-pages.js, WA entries in worker/src/index.js
   (RTT_NOINDEX, guardMerge, GUIDE_STATE_RE, VA_GUIDE_NAMES), .github/workflows/worker.yml (test lines)
 - Files I will regenerate: tools/regions/wa/wa-all.sql
-- Status: PR #974 open (build, gate 10 of 11, SQL ready); next after merge and SQL: publish guides, save Seattle and Tacoma cards, live and phone checks
+- Status: done Dec 9 (#974 merged, SQL run, guides published, Seattle and Tacoma saved, live and phone checks in docs/washington-regions.md). Open: site-wide guide CLS, 2.2 MB state weekend page.
