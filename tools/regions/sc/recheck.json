@@ -1,0 +1,63 @@
+{
+ "checked": "2026-12-10",
+ "dropped": {
+  "holiday-open-house-greenville-sc": "the library calendar page now shows the program as canceled with registration full (Dec 10)",
+  "family-craft-night-winter-holidays-simpsonville-sc": "the library calendar page shows it as canceled (Dec 10)",
+  "gingerbread-house-display-and-voting-travelers-rest-sc": "the library calendar page shows it as canceled (Dec 10)",
+  "storytime-with-mrs-claus-at-york-county-library-rock-hill-sc": "capacity reached, waitlist only (Dec 10)"
+ },
+ "carried": [
+  "87th-annual-hometown-christmas-parade-in-york-sc",
+  "a-christmas-celebration-at-west-farm-moncks-corner-sc",
+  "a-christmas-story-at-the-queen-street-playhouse-charleston-sc",
+  "breakfast-with-santa-at-indigo-rooftop-in-wild-dunes-isle-of-palms-sc",
+  "breakfast-with-santa-at-yeamans-hall-gym-in-hanahan-sc",
+  "charlestons-nutcracker-by-palmetto-city-ballet-at-the-sottile-theatre-sc",
+  "christmas-on-main-north-myrtle-beach-sc",
+  "christmas-stories-with-santas-elves-at-wild-dunes-isle-of-palms-sc",
+  "free-santa-pictures-at-tweedle-beedle-in-nexton-square-summerville-sc",
+  "frosty-and-friends-kids-cruise-north-myrtle-beach-sc",
+  "holiday-golf-cart-parade-at-barefoot-landing-north-myrtle-beach-sc",
+  "holy-city-christmas-at-holy-city-brewing-north-charleston-sc",
+  "lake-wylie-holiday-boat-parade-sc",
+  "museum-elves-holiday-workshop-at-the-charleston-museum-sc",
+  "night-of-1000-lights-aiken-sc",
+  "pictures-with-santa-on-the-easley-city-green-sc",
+  "ripleys-festival-of-trees-myrtle-beach-sc",
+  "santa-and-mrs-claus-at-american-gardens-in-charleston-sc",
+  "santa-at-james-island-county-park-mingle-with-kringle-inclusive-charleston-sc",
+  "santa-saturdays-columbia-sc",
+  "santas-cookie-workshop-at-the-isle-of-palms-recreation-center-sc",
+  "the-carolina-opry-christmas-special-myrtle-beach-sc"
+ ],
+ "no_free": [
+  "annual-gingerbread-house-build-charleston-sc",
+  "christmas-cookie-decorating-columbia-sc",
+  "christmas-in-the-creek-parade-goose-creek-sc",
+  "conway-chamber-of-commerce-christmas-parade-sc",
+  "easley-christmas-parade-of-lights-sc",
+  "edisto-beach-christmas-parade-on-palmetto-boulevard-sc",
+  "family-palooza-holiday-cookie-party-lexington-sc",
+  "family-palooza-visit-with-santa-west-columbia-sc",
+  "holiday-craft-a-palooza-at-york-county-library-rock-hill-sc",
+  "holiday-lights-and-tree-at-shelter-cove-towne-centre-hilton-head-island-sc",
+  "hollys-festive-fiasco-lexington-sc",
+  "homeschool-hub-island-of-misfit-toys-lexington-sc",
+  "indian-land-christmas-parade-and-tree-lighting-at-crossridge-center-sc",
+  "karaoke-and-coloring-mount-pleasant-sc",
+  "ornament-craft-mount-pleasant-sc",
+  "pictures-with-santa-bluffton-sc",
+  "rivertown-christmas-celebration-and-living-windows-conway-sc",
+  "stories-and-stem-snowflake-science-grades-1-5-charleston-sc",
+  "summerville-christmas-parade-sc",
+  "visit-from-santa-at-lake-wylie-library-sc",
+  "watch-freely-polar-express-and-pajamas-columbia-sc"
+ ],
+ "_": "South Carolina host recheck, Dec 10 2026 (tools/regions/recheck_hosts.py, one host every 3 seconds; raw in recheck_raw.json). Carried: the page could not be read by script (403, 429, a calendar drawn by script) or printed none of the upcoming dates; each keeps its event page check. no_free: the host page loaded with the dates but no longer says free. browser_verified: lead events the script could not read, opened in our own Chrome tab on Dec 10 and checked (dates on the page, nothing sold out or canceled); Winter Wonderland at The Beach now links its own site, which says free to walk.",
+ "browser_verified": [
+  "holiday-festival-of-lights-charleston-sc",
+  "aquarium-aglow-at-the-south-carolina-aquarium-charleston-sc",
+  "the-charleston-santa-at-the-best-friend-train-museum-sc",
+  "winter-wonderland-at-the-beach-myrtle-beach-sc"
+ ]
+}

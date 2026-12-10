@@ -119,6 +119,11 @@ export const FLAGSHIP_PAGES = [
   "/arizona-events/east-valley/best-christmas-activities",
   "/arizona-events/west-valley/best-christmas-activities",
   "/arizona-events/best-christmas-activities",
+  // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md)
+  "/south-carolina-events/lowcountry/best-christmas-activities",
+  "/south-carolina-events/grand-strand/best-christmas-activities",
+  "/south-carolina-events/midlands/best-christmas-activities",
+  "/south-carolina-events/best-christmas-activities",
   // Dec 10 2026: Georgia (state autopilot): three region guides and the state guide (docs/georgia-regions.md)
   "/georgia-events/north-metro/best-christmas-activities",
   "/georgia-events/northwest-metro/best-christmas-activities",

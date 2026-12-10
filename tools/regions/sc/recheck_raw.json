@@ -1,0 +1,1704 @@
+{
+"night-of-1000-lights-aiken-sc": {
+"url": "https://aikendda.us/whats-shakin-in-aiken/",
+"code": "200",
+"len": 2717,
+"up": [
+"2026-12-10"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Night of 1000 Lights in Aiken",
+"g": "/christmas-events/aiken-sc"
+},
+"free-santa-night-in-the-park-anderson-sc": {
+"url": "https://www.cityofandersonsc.com/christmas-in-anderson/",
+"code": "200",
+"len": 4677,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Free Santa Night in the Park in Anderson",
+"g": "/christmas-events/anderson-sc"
+},
+"ice-in-the-park-anderson-sc": {
+"url": "https://www.cityofandersonsc.com/christmas-in-anderson/",
+"code": "200",
+"len": 4677,
+"up": [
+"2026-11-30",
+"2027-01-03"
+],
+"hit": [
+"2026-11-30",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Ice in the Park in Anderson",
+"g": "/christmas-events/anderson-sc"
+},
+"pictures-with-santa-bluffton-sc": {
+"url": "https://www.townofbluffton.sc.gov/Calendar.aspx?EID=3458",
+"code": "200",
+"len": 1833,
+"up": [
+"2026-12-11",
+"2026-12-17"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Pictures with Santa in Bluffton",
+"g": "/christmas-events/bluffton-sc"
+},
+"easley-christmas-parade-of-lights-sc": {
+"url": "https://www.easleychamber.org/easley-christmas-parade-of-lights.html",
+"code": "200",
+"len": 4286,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Easley Christmas Parade of Lights",
+"g": "/christmas-events/easley-sc"
+},
+"pictures-with-santa-on-the-easley-city-green-sc": {
+"url": "https://cityofeasley.com/subpages/pictures-with-santa",
+"code": "200",
+"len": 3985,
+"up": [
+"2026-12-11",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Pictures with Santa on the Easley City Green",
+"g": "/christmas-events/easley-sc"
+},
+"fort-mill-cookie-crawl-sc": {
+"url": "https://www.downtownfortmillsc.com/events/cookie-crawl",
+"code": "200",
+"len": 1904,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Fort Mill Cookie Crawl",
+"g": "/christmas-events/fort-mill-sc"
+},
+"indian-land-christmas-parade-and-tree-lighting-at-crossridge-center-sc": {
+"url": "https://indian-land-christmas-parade.weebly.com/",
+"code": "200",
+"len": 3322,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Indian Land Christmas Parade and Tree Lighting at CrossRidge Center",
+"g": "/christmas-events/fort-mill-sc"
+},
+"family-craft-night-winter-holidays-simpsonville-sc": {
+"url": "https://www.greenvillelibrary.org/event/2491b87f-a3c2-4410-9eea-2adc34f79fb2",
+"code": "200",
+"len": 3584,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [
+" Donate Friends of the Library Volunteer Family Craft Night: Winter Holidays DEC 10 3:42p Canceled Registration Full Thu, Dec 10, 2026 \u2022 3:42p\u20133:42p Directions arrow right bold circle outl"
+],
+"free": false,
+"was_free": false,
+"name": "Family Craft Night: Winter Holidays in Simpsonville",
+"g": "/christmas-events/greenville-sc"
+},
+"gingerbread-house-display-and-voting-travelers-rest-sc": {
+"url": "https://www.greenvillelibrary.org/event/53dc229b-60d0-4fa6-b531-c88f367ba53a",
+"code": "200",
+"len": 3645,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [
+"Donate Friends of the Library Volunteer Gingerbread House Display and Voting DEC 10 3:42p Canceled Registration Full Thu, Dec 10, 2026 \u2022 3:42p\u20133:42p Directions arrow right bold circle outl"
+],
+"free": false,
+"was_free": false,
+"name": "Gingerbread House Display and Voting in Travelers Rest",
+"g": "/christmas-events/greenville-sc"
+},
+"holiday-open-house-greenville-sc": {
+"url": "https://www.greenvillelibrary.org/event/937e36fc-164d-4b33-88d6-7687b9d9c5b5",
+"code": "200",
+"len": 3492,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [
+"Events Support Us Donate Friends of the Library Volunteer Holiday Open House DEC 10 3:42p Canceled Registration Full Thu, Dec 10, 2026 \u2022 3:42p\u20133:42p Directions arrow right bold circle outl"
+],
+"free": false,
+"was_free": false,
+"name": "Holiday Open House in Greenville",
+"g": "/christmas-events/greenville-sc"
+},
+"holiday-lights-and-tree-at-shelter-cove-towne-centre-hilton-head-island-sc": {
+"url": "https://www.sheltercovetownecentre.com/events/2022/11/23/holiday-lights-amp-tree-at-shelter-cove-towne-centre-5dmc6",
+"code": "200",
+"len": 1069,
+"up": [
+"2026-11-18",
+"2027-01-07"
+],
+"hit": [
+"2026-11-18",
+"2027-01-07"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Lights and Tree at Shelter Cove Towne Centre in Hilton Head Island",
+"g": "/christmas-events/hilton-head-island-sc"
+},
+"santa-visits-at-shelter-cove-towne-centre-hilton-head-island-sc": {
+"url": "https://compass.hiltonheadisland.org/events/2026-santa-visits-shelter-cove-towne-centre",
+"code": "200",
+"len": 5502,
+"up": [
+"2026-12-19",
+"2026-12-24"
+],
+"hit": [
+"2026-12-19",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa Visits at Shelter Cove Towne Centre in Hilton Head Island",
+"g": "/christmas-events/hilton-head-island-sc"
+},
+"lake-wylie-holiday-boat-parade-sc": {
+"url": "https://www.visityorkcounty.com/blog/post/york-county-winter-bucket-list/",
+"code": "403",
+"len": 258,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Lake Wylie Holiday Boat Parade",
+"g": "/christmas-events/lake-wylie-sc"
+},
+"visit-from-santa-at-lake-wylie-library-sc": {
+"url": "https://yorkcounty.librarycalendar.com/event/santa-visit-57535",
+"code": "200",
+"len": 2579,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Visit From Santa at Lake Wylie Library",
+"g": "/christmas-events/lake-wylie-sc"
+},
+"87th-annual-hometown-christmas-parade-in-york-sc": {
+"url": "https://www.visityorkcounty.com/blog/post/york-county-winter-bucket-list/",
+"code": "403",
+"len": 260,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "87th Annual Hometown Christmas Parade in York",
+"g": "/christmas-events/rock-hill-sc"
+},
+"a-beautiful-christmas-at-fewell-park-rock-hill-sc": {
+"url": "https://buytickets.at/abeautifulfriendllc/2499417",
+"code": "200",
+"len": 5401,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "A Beautiful Christmas at Fewell Park in Rock Hill",
+"g": "/christmas-events/rock-hill-sc"
+},
+"christmas-candlelight-tours-at-historic-brattonsville-mcconnells-sc": {
+"url": "https://chmuseums.org/event/cct",
+"code": "200",
+"len": 4767,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas Candlelight Tours at Historic Brattonsville in McConnells",
+"g": "/christmas-events/rock-hill-sc"
+},
+"holiday-craft-a-palooza-at-york-county-library-rock-hill-sc": {
+"url": "https://yorkcounty.librarycalendar.com/event/school-age-program-51116",
+"code": "200",
+"len": 2191,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Craft-A-Palooza at York County Library in Rock Hill",
+"g": "/christmas-events/rock-hill-sc"
+},
+"holidays-heard-round-the-world-at-main-street-childrens-museum-rock-hill-sc": {
+"url": "https://chmuseums.org/event/holidays/",
+"code": "200",
+"len": 2661,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holidays Heard &rsquo;Round the World at Main Street Children&rsquo;s Museum in Rock Hill",
+"g": "/christmas-events/rock-hill-sc"
+},
+"storytime-with-mrs-claus-at-york-county-library-rock-hill-sc": {
+"url": "https://yorkcounty.librarycalendar.com/event/storytime-mrs-claus-48959",
+"code": "200",
+"len": 2645,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [
+"d for this event. Capacity has been reached. Additional registrants will be placed on the waitlist. There are 5 waitlist seats remaining. This event is for registrants age 0 - 2 months to ",
+"city has been reached. Additional registrants will be placed on the waitlist. There are 5 waitlist seats remaining. This event is for registrants age 0 - 2 months to 11. Program Descriptio"
+],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Storytime with Mrs. Claus at York County Library in Rock Hill",
+"g": "/christmas-events/rock-hill-sc"
+},
+"santa-photos-at-westgate-mall-spartanburg-sc": {
+"url": "https://www.westgate-mall.com/event/santa-photo-experience-westgatesc",
+"code": "200",
+"len": 1606,
+"up": [
+"2026-11-27",
+"2026-12-24"
+],
+"hit": [
+"2026-11-27",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa Photos at WestGate Mall in Spartanburg",
+"g": "/christmas-events/spartanburg-sc"
+},
+"gingerbread-storytime-at-westminster-library-sc": {
+"url": "https://oconeelibrary.org/event/gingerbread-storytime-2/",
+"code": "200",
+"len": 1927,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Gingerbread Storytime at Westminster Library",
+"g": "/christmas-events/westminster-sc"
+},
+"lego-club-challenge-snowflake-building-salem-sc": {
+"url": "https://oconeelibrary.org/event/lego-club-challenge-snowflake-building/",
+"code": "200",
+"len": 1876,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "LEGO Club Challenge: Snowflake Building in Salem",
+"g": "/christmas-events/westminster-sc"
+},
+"a-charlie-brown-christmas-live-on-stage-charleston-sc": {
+"url": "https://gaillardcenter.org/events/charlie-brown-2026",
+"code": "200",
+"len": 4912,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Charlie Brown Christmas: Live on Stage in Charleston",
+"g": "/christmas-events/charleston-sc"
+},
+"a-christmas-carol-charleston-sc": {
+"url": "https://charlestonstage.com/shows-and-tickets/carol",
+"code": "200",
+"len": 7441,
+"up": [
+"2026-11-29",
+"2026-12-20"
+],
+"hit": [
+"2026-11-29",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Christmas Carol in Charleston",
+"g": "/christmas-events/charleston-sc"
+},
+"a-christmas-story-at-the-queen-street-playhouse-charleston-sc": {
+"url": "https://ci.ovationtix.com/31745/production/1267007",
+"code": "403",
+"len": 760,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Christmas Story at the Queen Street Playhouse in Charleston",
+"g": "/christmas-events/charleston-sc"
+},
+"annual-gingerbread-house-build-charleston-sc": {
+"url": "https://ccplsc.libcal.com/event/17249958",
+"code": "200",
+"len": 1602,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Annual Gingerbread House Build in Charleston",
+"g": "/christmas-events/charleston-sc"
+},
+"aquarium-aglow-at-the-south-carolina-aquarium-charleston-sc": {
+"url": "https://scaquarium.org/tickets",
+"code": "429",
+"len": 149,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Aquarium Aglow at the South Carolina Aquarium in Charleston",
+"g": "/christmas-events/charleston-sc"
+},
+"brunch-with-santa-cruise-on-the-charleston-princess-sc": {
+"url": "https://charlestonharbortours.com/holiday-specials/",
+"code": "200",
+"len": 4827,
+"up": [
+"2026-11-28",
+"2026-12-20"
+],
+"hit": [
+"2026-11-28"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Brunch with Santa Cruise on the Charleston Princess",
+"g": "/christmas-events/charleston-sc"
+},
+"charleston-christmas-special-at-the-charleston-music-hall-sc": {
+"url": "https://bradandjennifermoranz.com/tickets",
+"code": "200",
+"len": 4371,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Charleston Christmas Special at the Charleston Music Hall",
+"g": "/christmas-events/charleston-sc"
+},
+"charlestons-nutcracker-by-palmetto-city-ballet-at-the-sottile-theatre-sc": {
+"url": "https://cofc.evenue.net/list/PCB",
+"code": "403",
+"len": 38,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Charleston&rsquo;s Nutcracker by Palmetto City Ballet at the Sottile Theatre",
+"g": "/christmas-events/charleston-sc"
+},
+"holiday-festival-of-lights-charleston-sc": {
+"url": "https://holidayfestivaloflights.com/",
+"code": "403",
+"len": 236,
+"up": [
+"2026-11-13",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Festival of Lights in Charleston",
+"g": "/christmas-events/charleston-sc"
+},
+"museum-elves-holiday-workshop-at-the-charleston-museum-sc": {
+"url": "https://www.charlestonmuseum.org/news-events/events/museum-elves-holiday-workshop/",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-22"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Museum Elves Holiday Workshop at the Charleston Museum",
+"g": "/christmas-events/charleston-sc"
+},
+"santa-and-mrs-claus-at-american-gardens-in-charleston-sc": {
+"url": "https://americangardenschs.com/happenings/?experienceId=saturdays-santa-mrs-claus-6fc60d0d&previous=/",
+"code": "200",
+"len": 839,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa and Mrs. Claus at American Gardens in Charleston",
+"g": "/christmas-events/charleston-sc"
+},
+"santa-at-james-island-county-park-mingle-with-kringle-inclusive-charleston-sc": {
+"url": "https://www.ccprc.com/event/mingle-with-kringle/603/",
+"code": "403",
+"len": 239,
+"up": [
+"2026-11-29",
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa at James Island County Park: Mingle with Kringle, Inclusive Santa and Mrs. Claus Stories in Charleston",
+"g": "/christmas-events/charleston-sc"
+},
+"stories-and-stem-snowflake-science-grades-1-5-charleston-sc": {
+"url": "https://ccplsc.libcal.com/event/17545260",
+"code": "200",
+"len": 1521,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Stories &amp; STEM: Snowflake Science. (grades 1-5) in Charleston",
+"g": "/christmas-events/charleston-sc"
+},
+"the-charleston-santa-at-the-best-friend-train-museum-sc": {
+"url": "https://thecharlestonsanta.com/",
+"code": "200",
+"len": 3142,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [
+" to 4:00 PM on November 27, 28, 29 and December 5, 6, 12, 13, 19, 20. If a time or day is fully booked, it will not appear on the calendar. You only need 1 time slot reservation per family (no"
+],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "The Charleston Santa at the Best Friend Train Museum",
+"g": "/christmas-events/charleston-sc"
+},
+"edisto-beach-christmas-parade-on-palmetto-boulevard-sc": {
+"url": "https://members.edistochamber.com/events/details/27th-annual-edisto-christmas-parade-12-12-2026-232",
+"code": "200",
+"len": 1852,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Edisto Beach Christmas Parade on Palmetto Boulevard",
+"g": "/christmas-events/edisto-beach-sc"
+},
+"breakfast-with-santa-at-tides-folly-beach-sc": {
+"url": "https://www.eventbrite.com/e/breakfast-with-santa-at-tides-folly-beach-charleston-sc-tickets-2003170040515",
+"code": "200",
+"len": 4277,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at Tides Folly Beach",
+"g": "/christmas-events/folly-beach-sc"
+},
+"folly-beach-christmas-parade-on-center-street-sc": {
+"url": "https://follybeach.com/events/folly-beach-christmas-parade/",
+"code": "200",
+"len": 5551,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Folly Beach Christmas Parade on Center Street",
+"g": "/christmas-events/folly-beach-sc"
+},
+"meet-santa-claus-and-shop-santas-shack-folly-beach-sc": {
+"url": "https://follybeach.com/events/folly-beach-santa-in-the-park/",
+"code": "200",
+"len": 4392,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Meet Santa Claus and Shop Santa&rsquo;s Shack in Folly Beach",
+"g": "/christmas-events/folly-beach-sc"
+},
+"christmas-in-the-creek-parade-goose-creek-sc": {
+"url": "https://www.goosecreeksc.gov/event/christmas-creek-parade",
+"code": "200",
+"len": 6756,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas in the Creek Parade in Goose Creek",
+"g": "/christmas-events/goose-creek-sc"
+},
+"breakfast-with-santa-at-yeamans-hall-gym-in-hanahan-sc": {
+"url": "https://hanahan.recdesk.com",
+"code": "200",
+"len": 1,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at Yeamans Hall Gym in Hanahan",
+"g": "/christmas-events/hanahan-sc"
+},
+"christmas-tree-lighting-and-holiday-vendor-market-at-hanahan-amphitheater-sc": {
+"url": "https://www.cityofhanahan.com/recreation-parks/page/christmas-tree-lighting-holiday-vendor-market",
+"code": "200",
+"len": 4132,
+"up": [
+"2026-12-04",
+"2026-12-11"
+],
+"hit": [
+"2026-12-04",
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Tree Lighting and Holiday Vendor Market at Hanahan Amphitheater",
+"g": "/christmas-events/hanahan-sc"
+},
+"crafternoon-holiday-headwear-edition-at-hanahan-library-sc": {
+"url": "https://berkeleylibrarysc.libcal.com/event/18102386",
+"code": "200",
+"len": 1713,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Crafternoon Holiday Headwear Edition at Hanahan Library",
+"g": "/christmas-events/hanahan-sc"
+},
+"breakfast-with-santa-at-indigo-rooftop-in-wild-dunes-isle-of-palms-sc": {
+"url": "https://www.wilddunesresort.com/resort/events-calendar/?experienceId=breakfast-with-santa-9ef2def1",
+"code": "200",
+"len": 2609,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at Indigo Rooftop in Wild Dunes in Isle of Palms",
+"g": "/christmas-events/isle-of-palms-sc"
+},
+"christmas-stories-with-santas-elves-at-wild-dunes-isle-of-palms-sc": {
+"url": "https://www.christmasincharleston.com/events/christmas-stories-at-wild-dunes~28725/",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Stories with Santa&rsquo;s Elves at Wild Dunes in Isle of Palms",
+"g": "/christmas-events/isle-of-palms-sc"
+},
+"santas-cookie-workshop-at-the-isle-of-palms-recreation-center-sc": {
+"url": "https://www.isleofpalms.gov/sites/default/files/uploads/fall-2026-activity-guide.pdf",
+"code": "200",
+"len": 18440335,
+"up": [
+"2026-12-17"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa&rsquo;s Cookie Workshop at the Isle of Palms Recreation Center",
+"g": "/christmas-events/isle-of-palms-sc"
+},
+"a-christmas-celebration-at-west-farm-moncks-corner-sc": {
+"url": "https://pos.westfarmcornmaze.com/westfarmcornmaze/checkout/default/addtocart/add/349",
+"code": "200",
+"len": 396,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Christmas Celebration at West Farm in Moncks Corner",
+"g": "/christmas-events/moncks-corner-sc"
+},
+"holiday-in-the-park-moncks-corner-sc": {
+"url": "https://www.celebratetheseason.org/Events/index.aspx",
+"code": "200",
+"len": 1932,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-11",
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday in the Park in Moncks Corner",
+"g": "/christmas-events/moncks-corner-sc"
+},
+"holiday-lights-driving-tour-in-moncks-corner-sc": {
+"url": "https://www.celebratetheseason.org/Events/index.aspx",
+"code": "200",
+"len": 1932,
+"up": [
+"2026-11-27",
+"2026-12-30"
+],
+"hit": [
+"2026-11-27",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Lights Driving Tour in Moncks Corner",
+"g": "/christmas-events/moncks-corner-sc"
+},
+"christmas-at-boone-hall-plantation-mount-pleasant-sc": {
+"url": "https://boonehallplantation.com/special_event/christmas-at-boone-hall-plantation/",
+"code": "200",
+"len": 3810,
+"up": [
+"2026-12-07",
+"2027-01-01"
+],
+"hit": [
+"2026-12-07",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas at Boone Hall Plantation in Mount Pleasant",
+"g": "/christmas-events/mount-pleasant-sc"
+},
+"family-christmas-eve-pageant-at-church-of-the-holy-cross-sullivans-island-sc": {
+"url": "https://www.holycross.net/christmas",
+"code": "200",
+"len": 2814,
+"up": [
+"2026-12-24"
+],
+"hit": [
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Family Christmas Eve Pageant at Church of the Holy Cross in Sullivan&rsquo;s Island",
+"g": "/christmas-events/mount-pleasant-sc"
+},
+"ice-skating-on-the-point-at-charleston-harbor-resort-mount-pleasant-sc": {
+"url": "https://experiencemountpleasant.com/event/ice-skating-by-the-shore/",
+"code": "200",
+"len": 3529,
+"up": [
+"2026-11-26",
+"2027-01-18"
+],
+"hit": [
+"2026-11-26"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Ice Skating on the Point at Charleston Harbor Resort in Mount Pleasant",
+"g": "/christmas-events/mount-pleasant-sc"
+},
+"karaoke-and-coloring-mount-pleasant-sc": {
+"url": "https://ccplsc.libcal.com/event/17838736",
+"code": "200",
+"len": 1351,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Karaoke and Coloring in Mount Pleasant",
+"g": "/christmas-events/mount-pleasant-sc"
+},
+"mount-pleasant-christmas-light-parade-sc": {
+"url": "https://experiencemountpleasant.com/event/mount-pleasant-christmas-light-parade",
+"code": "200",
+"len": 4582,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [
+" More Details About Closures, Routes, & Viewing Tips Parade Registration: We are now on a waitlist for the 2026 parade. Please email events@tompsc.com for an application link if you would ",
+"ease email events@tompsc.com for an application link if you would like to be added to the waitlist. Attention Drone Pilots: To help ensure we have a safe event, the Town of Mount Pleasant "
+],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Mount Pleasant Christmas Light Parade",
+"g": "/christmas-events/mount-pleasant-sc"
+},
+"mount-pleasant-holiday-market-and-craft-show-sc": {
+"url": "https://experiencemountpleasant.com/?p=2859",
+"code": "200",
+"len": 4025,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Mount Pleasant Holiday Market and Craft Show",
+"g": "/christmas-events/mount-pleasant-sc"
+},
+"ornament-craft-mount-pleasant-sc": {
+"url": "https://ccplsc.libcal.com/event/17838760",
+"code": "200",
+"len": 1255,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Ornament Craft in Mount Pleasant",
+"g": "/christmas-events/mount-pleasant-sc"
+},
+"photos-with-santa-claus-at-mount-pleasant-towne-centre-sc": {
+"url": "https://www.mtpleasanttownecentre.com/events/photos-with-santa-claus/",
+"code": "200",
+"len": 2537,
+"up": [
+"2026-11-27",
+"2026-12-24"
+],
+"hit": [
+"2026-11-27",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Photos with Santa Claus at Mount Pleasant Towne Centre",
+"g": "/christmas-events/mount-pleasant-sc"
+},
+"holy-city-christmas-at-holy-city-brewing-north-charleston-sc": {
+"url": "https://app.gopassage.com/events/holycitychristmas2026",
+"code": "200",
+"len": 2918,
+"up": [
+"2026-11-27",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [
+"tmas. Policies Refund Policy: No refunds or returns. Cancellation Policy: If our event is canceled due to inclement weather or circumstances beyond our control, you will be able to transfe"
+],
+"free": false,
+"was_free": false,
+"name": "Holy City Christmas at Holy City Brewing in North Charleston",
+"g": "/christmas-events/north-charleston-sc"
+},
+"nutcracker-magical-christmas-ballet-north-charleston-sc": {
+"url": "https://www.northcharlestoncoliseumpac.com/events/detail/nutcracker-magical-christmas-ballet-4",
+"code": "200",
+"len": 5258,
+"up": [
+"2026-12-26"
+],
+"hit": [
+"2026-12-26"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Nutcracker Magical Christmas Ballet in North Charleston",
+"g": "/christmas-events/north-charleston-sc"
+},
+"breakfast-with-santa-summerville-sc": {
+"url": "https://www.summervillesc.gov/Calendar.aspx?EID=2045",
+"code": "200",
+"len": 2188,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa in Summerville",
+"g": "/christmas-events/summerville-sc"
+},
+"christmas-movie-extravaganza-at-sangaree-library-summerville-sc": {
+"url": "https://berkeleylibrarysc.libcal.com/event/18065872",
+"code": "200",
+"len": 1551,
+"up": [
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Movie Extravaganza at Sangaree Library in Summerville",
+"g": "/christmas-events/summerville-sc"
+},
+"christmas-ornament-bar-summerville-sc": {
+"url": "https://rusticchiccolor.com/products/christmas-ornament-bar-%EF%BF%BD",
+"code": "200",
+"len": 4151,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [
+" Rustic Chic Color Search close (esc) Close menu Home Events and Workshops Past Workshops/Sold Out Classes Event Calendar Book a Private Event Shop Gifts EMBROIDERED GIFTS LASER-ENGRAVED G"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Ornament Bar in Summerville",
+"g": "/christmas-events/summerville-sc"
+},
+"free-santa-pictures-at-tweedle-beedle-in-nexton-square-summerville-sc": {
+"url": "https://tockify.com/visit.summerville/detail/2059/1796243400000",
+"code": "200",
+"len": 87,
+"up": [
+"2026-12-16",
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Free Santa Pictures at Tweedle Beedle in Nexton Square in Summerville",
+"g": "/christmas-events/summerville-sc"
+},
+"irving-berlins-white-christmas-at-the-flowertown-players-summerville-sc": {
+"url": "https://www.flowertownplayers.org/white-christmas/",
+"code": "200",
+"len": 1666,
+"up": [
+"2026-12-04",
+"2026-12-20"
+],
+"hit": [
+"2026-12-04"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Irving Berlin&rsquo;s White Christmas at The Flowertown Players in Summerville",
+"g": "/christmas-events/summerville-sc"
+},
+"santa-snow-and-baby-animals-at-luxe-bar-and-bistro-summerville-sc": {
+"url": "https://luxesummerville.com/summerville-luxe-bar-and-bistro-events",
+"code": "200",
+"len": 18814,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa, Snow and Baby Animals at Luxe Bar and Bistro in Summerville",
+"g": "/christmas-events/summerville-sc"
+},
+"summerville-christmas-parade-sc": {
+"url": "https://www.summervillesc.gov/Calendar.aspx?EID=2082",
+"code": "200",
+"len": 2096,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Summerville Christmas Parade",
+"g": "/christmas-events/summerville-sc"
+},
+"christmas-cookie-decorating-columbia-sc": {
+"url": "https://www.richlandlibrary.com/event/2026-12-12/christmas-cookie-decorating",
+"code": "200",
+"len": 4326,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Cookie Decorating in Columbia",
+"g": "/christmas-events/columbia-sc"
+},
+"family-palooza-holiday-cookie-party-lexington-sc": {
+"url": "https://lexcolibrary.libcal.com/event/17034710",
+"code": "200",
+"len": 1158,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Family Palooza: Holiday Cookie Party in Lexington",
+"g": "/christmas-events/columbia-sc"
+},
+"family-palooza-santa-visit-at-gaston-library-sc": {
+"url": "https://lexcolibrary.libcal.com/event/17111419",
+"code": "200",
+"len": 1102,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Family Palooza: Santa Visit at Gaston Library",
+"g": "/christmas-events/columbia-sc"
+},
+"family-palooza-visit-with-santa-west-columbia-sc": {
+"url": "https://lexcolibrary.libcal.com/event/17031395",
+"code": "200",
+"len": 1110,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Family Palooza: Visit With Santa in West Columbia",
+"g": "/christmas-events/columbia-sc"
+},
+"fireflies-holiday-lights-columbia-sc": {
+"url": "https://www.firefliesholidaylights.com",
+"code": "200",
+"len": 2890,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"hit": [
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Fireflies Holiday Lights in Columbia",
+"g": "/christmas-events/columbia-sc"
+},
+"hollys-festive-fiasco-lexington-sc": {
+"url": "https://lexcolibrary.libcal.com/event/17732060",
+"code": "200",
+"len": 1143,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holly&rsquo;s Festive Fiasco in Lexington",
+"g": "/christmas-events/columbia-sc"
+},
+"homeschool-hub-island-of-misfit-toys-lexington-sc": {
+"url": "https://lexcolibrary.libcal.com/event/17034676",
+"code": "200",
+"len": 1102,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Homeschool Hub: Island of Misfit Toys in Lexington",
+"g": "/christmas-events/columbia-sc"
+},
+"santa-saturdays-columbia-sc": {
+"url": "https://scmuseum.org/events/santa-saturday",
+"code": "200",
+"len": 10158,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa Saturdays in Columbia",
+"g": "/christmas-events/columbia-sc"
+},
+"watch-freely-polar-express-and-pajamas-columbia-sc": {
+"url": "https://www.richlandlibrary.com/event/2026-12-18/watch-freely-polar-express-and-pajamas",
+"code": "200",
+"len": 3812,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Watch Freely: Polar Express and Pajamas in Columbia",
+"g": "/christmas-events/columbia-sc"
+},
+"west-columbia-holiday-parade-of-lights-and-parade-day-sc": {
+"url": "https://westcolumbiasc.gov/celebrate-the-holidays-in-west-columbia-santas-mailbox-the-christmas-tree-lighting-artisan-markets-parade-day-festivities-city-hall-closings-sanitation/",
+"code": "200",
+"len": 15876,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "West Columbia Holiday Parade of Lights and Parade Day",
+"g": "/christmas-events/columbia-sc"
+},
+"wild-lights-columbia-sc": {
+"url": "https://www.riverbanks.org/events/wild-lights",
+"code": "200",
+"len": 4120,
+"up": [
+"2026-11-20",
+"2027-01-10"
+],
+"hit": [
+"2026-11-20",
+"2027-01-10"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Wild Lights in Columbia",
+"g": "/christmas-events/columbia-sc"
+},
+"santas-village-at-swan-lake-sumter-sc": {
+"url": "https://www.sumtersc.gov/node/759",
+"code": "200",
+"len": 8747,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa&rsquo;s Village at Swan Lake in Sumter",
+"g": "/christmas-events/sumter-sc"
+},
+"swan-lake-fantasy-of-lights-sumter-sc": {
+"url": "https://www.sumtersc.gov/node/759",
+"code": "200",
+"len": 8747,
+"up": [
+"2026-12-01",
+"2026-12-31"
+],
+"hit": [
+"2026-12-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Swan Lake Fantasy of Lights in Sumter",
+"g": "/christmas-events/sumter-sc"
+},
+"christmas-at-pirates-voyage-dinner-and-show-myrtle-beach-sc": {
+"url": "https://piratesvoyage.com/myrtle-beach/christmas-show",
+"code": "200",
+"len": 3837,
+"up": [
+"2026-11-04",
+"2027-01-02"
+],
+"hit": [
+"2026-11-04",
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas at Pirates Voyage Dinner and Show in Myrtle Beach",
+"g": "/christmas-events/myrtle-beach-sc"
+},
+"conway-chamber-of-commerce-christmas-parade-sc": {
+"url": "https://conwayalive.com/events/conway_chamber_of_commerce_christmas_parade/2026-12-12/",
+"code": "200",
+"len": 698,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Conway Chamber of Commerce Christmas Parade",
+"g": "/christmas-events/myrtle-beach-sc"
+},
+"merry-myrtle-festival-myrtle-beach-sc": {
+"url": "https://www.winterwonderlandatthebeach.com/",
+"code": "200",
+"len": 4706,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Merry Myrtle Festival in Myrtle Beach",
+"g": "/christmas-events/myrtle-beach-sc"
+},
+"rivertown-christmas-celebration-and-living-windows-conway-sc": {
+"url": "https://conwayalive.com/events/rivertown_christmas_celebration_living_windows/2026-12-10/",
+"code": "200",
+"len": 1262,
+"up": [
+"2026-12-10",
+"2026-12-17"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Rivertown Christmas Celebration and Living Windows in Conway",
+"g": "/christmas-events/myrtle-beach-sc"
+},
+"the-great-christmas-light-show-little-river-sc": {
+"url": "https://www.nmb.us/433/The-Great-Christmas-Light-Show",
+"code": "200",
+"len": 3818,
+"up": [
+"2026-11-23",
+"2026-12-30"
+],
+"hit": [
+"2026-11-23",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Great Christmas Light Show in Little River",
+"g": "/christmas-events/myrtle-beach-sc"
+},
+"winter-wonderland-at-the-beach-myrtle-beach-sc": {
+"url": "https://www.visitmyrtlebeach.com/article/things-to-do-in-december-in-myrtle-beach",
+"code": "403",
+"len": 60,
+"up": [
+"2026-11-25",
+"2027-01-02"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Winter Wonderland at The Beach in Myrtle Beach",
+"g": "/christmas-events/myrtle-beach-sc"
+},
+"wonders-of-christmas-a-holiday-magic-spectacular-myrtle-beach-sc": {
+"url": "https://www.wonderstickets.com/christmas",
+"code": "200",
+"len": 1579,
+"up": [
+"2026-11-14",
+"2027-01-02"
+],
+"hit": [
+"2026-11-14",
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Wonders of Christmas: A Holiday Magic Spectacular in Myrtle Beach",
+"g": "/christmas-events/myrtle-beach-sc"
+},
+"christmas-on-main-north-myrtle-beach-sc": {
+"url": "https://www.visitmyrtlebeach.com/article/spectacular-holiday-shows-in-myrtle-beach-you-cant-miss-this-christmas",
+"code": "403",
+"len": 60,
+"up": [
+"2026-11-02",
+"2026-12-28"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas on Main in North Myrtle Beach",
+"g": "/christmas-events/north-myrtle-beach-sc"
+},
+"frosty-and-friends-kids-cruise-north-myrtle-beach-sc": {
+"url": "https://www.explorenorthmyrtlebeach.com/blog/post/holidays/",
+"code": "403",
+"len": 244,
+"up": [
+"2026-12-19",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Frosty and Friends Kids Cruise in North Myrtle Beach",
+"g": "/christmas-events/north-myrtle-beach-sc"
+},
+"holiday-golf-cart-parade-at-barefoot-landing-north-myrtle-beach-sc": {
+"url": "https://www.visitmyrtlebeach.com/plan/getaway-guides/holiday-vacation-guide/holiday-events-calendar",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Golf Cart Parade at Barefoot Landing in North Myrtle Beach",
+"g": "/christmas-events/north-myrtle-beach-sc"
+},
+"ripleys-festival-of-trees-myrtle-beach-sc": {
+"url": "https://www.visitmyrtlebeach.com/article/things-to-do-in-december-in-myrtle-beach",
+"code": "403",
+"len": 60,
+"up": [
+"2026-11-07",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Ripley&rsquo;s Festival of Trees in Myrtle Beach",
+"g": "/christmas-events/north-myrtle-beach-sc"
+},
+"the-carolina-opry-christmas-special-myrtle-beach-sc": {
+"url": "https://thecarolinaopry.com/series/the-carolina-opry-christmas-special-2",
+"code": "200",
+"len": 1840,
+"up": [
+"2026-11-02",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Carolina Opry Christmas Special in Myrtle Beach",
+"g": "/christmas-events/north-myrtle-beach-sc"
+}
+}

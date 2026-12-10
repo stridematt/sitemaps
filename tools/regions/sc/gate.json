@@ -1,0 +1,142 @@
+{
+ "st": "sc",
+ "state": "South Carolina",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "North Carolina",
+  "Georgia"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "lowcountry": {
+   "file": "pages/lowcountry-guide.html",
+   "path": "/south-carolina-events/lowcountry/best-christmas-activities",
+   "head": "christmas events charleston",
+   "wk_head": "christmas events this weekend charleston",
+   "h1": "Christmas Events in Charleston and the Lowcountry for Kids, Families and Couples (2026)"
+  },
+  "grand-strand": {
+   "file": "pages/grand-strand-guide.html",
+   "path": "/south-carolina-events/grand-strand/best-christmas-activities",
+   "head": "christmas events myrtle beach",
+   "wk_head": "christmas events this weekend myrtle beach",
+   "h1": "Christmas Events in Myrtle Beach and the Grand Strand for Kids, Families and Couples (2026)"
+  },
+  "midlands": {
+   "file": "pages/midlands-guide.html",
+   "path": "/south-carolina-events/midlands/best-christmas-activities",
+   "head": "christmas events columbia",
+   "wk_head": "christmas events this weekend columbia",
+   "h1": "Christmas Events in Columbia and the Midlands for Kids, Families and Couples (2026)"
+  },
+  "south-carolina": {
+   "file": "pages/south-carolina-guide.html",
+   "path": "/south-carolina-events/best-christmas-activities",
+   "head": "christmas events south carolina",
+   "wk_head": "christmas events this weekend south carolina",
+   "h1": "Christmas Events in South Carolina for Kids, Families and Couples (2026)"
+  }
+ },
+ "existing_heads": {
+  "christmas train south carolina": "/blog/christmas-train-ride-south-carolina",
+  "polar express columbia sc": "/blog/christmas-train-ride-south-carolina",
+  "rock hill christmas parade": "/christmas-events/rock-hill-christmas-parade-sc",
+  "seneca christmas parade": "/christmas-events/seneca-magic-of-christmas-parade-sc",
+  "swan lake christmas lights": "/christmas-events/swan-lake-fantasy-of-lights-sumter-sc",
+  "easley christmas parade": "/christmas-events/easley-christmas-parade-of-lights-sc",
+  "wild lights columbia": "/christmas-events/wild-lights-columbia-sc",
+  "holiday festival of lights charleston": "/christmas-events/holiday-festival-of-lights-charleston-sc"
+ },
+ "new_events": [
+  "nights-of-a-thousand-candles-at-brookgreen-gardens-murrells-inlet-sc",
+  "magic-of-lights-at-hollywild-animal-preserve-wellford-sc"
+ ],
+ "towns": [
+  "aiken",
+  "anderson",
+  "bluffton",
+  "charleston",
+  "columbia",
+  "easley",
+  "edisto-beach",
+  "florence",
+  "folly-beach",
+  "fort-mill",
+  "goose-creek",
+  "greenville",
+  "hanahan",
+  "hilton-head-island",
+  "isle-of-palms",
+  "kiawah-island",
+  "lake-wylie",
+  "lexington",
+  "mauldin",
+  "moncks-corner",
+  "mount-pleasant",
+  "myrtle-beach",
+  "north-charleston",
+  "north-myrtle-beach",
+  "rock-hill",
+  "saint-george",
+  "simpsonville",
+  "spartanburg",
+  "summerville",
+  "sumter",
+  "travelers-rest",
+  "westminster"
+ ],
+ "merge": {
+  "/south-carolina-events/lowcountry/best-christmas-activities": [
+   "charleston",
+   "mount-pleasant",
+   "north-charleston",
+   "summerville",
+   "goose-creek",
+   "hanahan",
+   "moncks-corner",
+   "isle-of-palms",
+   "folly-beach",
+   "kiawah-island",
+   "edisto-beach"
+  ],
+  "/south-carolina-events/grand-strand/best-christmas-activities": [
+   "myrtle-beach",
+   "north-myrtle-beach"
+  ],
+  "/south-carolina-events/midlands/best-christmas-activities": [
+   "columbia",
+   "lexington",
+   "sumter"
+  ],
+  "/south-carolina-events/best-christmas-activities": [
+   "rock-hill",
+   "fort-mill",
+   "lake-wylie",
+   "greenville",
+   "spartanburg",
+   "anderson",
+   "easley",
+   "mauldin",
+   "travelers-rest",
+   "simpsonville",
+   "westminster",
+   "aiken",
+   "bluffton",
+   "hilton-head-island",
+   "florence",
+   "saint-george"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/nc/pages",
+  "tools/regions/al/pages"
+ ],
+ "allow_magic": [
+  "Magic of Lights",
+  "Nutcracker Magical Christmas Ballet",
+  "NUTCRACKER Magical Christmas Ballet",
+  "A Holiday Magic Spectacular",
+  "the-magic-of-lights"
+ ],
+ "allow_names": []
+}
