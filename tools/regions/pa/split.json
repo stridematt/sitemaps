@@ -1,5 +1,7 @@
 {
- "_": "Pennsylvania pass 1 (the east), Dec 9 2026. Town page slug (without -pa) -> guide. Bucks County had 12 upcoming events after the import, under the 15-event rule, so it joined the Philadelphia suburbs guide. Towns not listed wait for pass 2.",
- "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": "west-chester wayne malvern media chadds-ford kennett-square downingtown havertown king-of-prussia norristown abington lansdale pottstown doylestown new-hope levittown newtown perkasie",
- "/pennsylvania-events/lehigh-valley/best-christmas-activities": "allentown bethlehem easton"
+ "_": "Pennsylvania pass 2 (finish), Dec 10 2026. Town page slug (without -pa) -> guide. Pass 1 (split-pass1.json) took the 21 eastern town pages. Pittsburgh and Lancaster were already city guides; their suburbs (about 30 minutes out) become cards there. Harrisburg, Hershey and York get a region guide; every other town goes to the state guide.",
+ "/pennsylvania-events/pittsburgh/best-christmas-activities": "hampton bethel-park mount-lebanon carnegie bridgeville monroeville sewickley dormont cranberry-township",
+ "/pennsylvania-events/lancaster/best-christmas-activities": "adamstown new-holland",
+ "/pennsylvania-events/harrisburg-hershey/best-christmas-activities": "harrisburg mechanicsburg camp-hill shippensburg enola new-cumberland york hanover brogue",
+ "/pennsylvania-events/best-christmas-activities": "greensburg latrobe washington new-castle beaver butler lock-haven pottsville reading erie meadville altoona scranton"
 }

@@ -1,0 +1,477 @@
+{
+"/pennsylvania-events/best-christmas-activities": [
+{
+"slug": "christmas-village-at-ironstone-ranch-elizabethtown-pa",
+"raw_name": "Christmas Village at Ironstone Ranch",
+"town": "Elizabethtown",
+"tag": "Christmas train",
+"venue": "Stone Gables Estate",
+"street": "1 Hollinger Lane",
+"loc": "Elizabethtown",
+"zip": "17022",
+"d": [
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "2026: Sat Nov 28, Sat Dec 12 and Sat Dec 19",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Christmas Village at Ironstone Ranch sets up at Stone Gables Estate, 1 Hollinger Lane in Elizabethtown, with the main action inside the Millersburg Barn. Artisans sell gifts and crafts there, food trucks are on hand, and the barn also holds children&rsquo;s activities, photo spots and train displays.",
+"Discover Lancaster lists the village on Nov 27 and 28, then Dec 12 and Dec 19, and says shuttle transportation runs to the activities. The Santa Express is a separate experience, and its tickets are sold separately, so the village ticket does not cover it. Ticketing runs through Stone Gables Estate&rsquo;s events page."
+],
+"tip": "Santa Express tickets are sold separately, so book both if you want the train ride too.",
+"host": [
+"Stone Gables Estate",
+"https://www.discoverlancaster.com/events/christmas-village-at-ironstone-ranch"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Village at Ironstone Ranch in Elizabethtown",
+"ty": "train history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Hollinger Lane, Elizabethtown, PA 17022",
+"from": "/pennsylvania-events/best-christmas-activities"
+},
+{
+"slug": "christmas-village-in-philadelphia-pa",
+"raw_name": "Christmas Village in Philadelphia",
+"town": "Philadelphia",
+"tag": "Holiday event",
+"venue": "LOVE Park and City Hall",
+"street": "1500 Arch St",
+"loc": "Philadelphia",
+"zip": "19102",
+"d": [
+[
+"2026-11-21",
+"12:00",
+"20:00",
+"2026-12-27"
+]
+],
+"when": "Saturday, November 21, 2026 to Sunday, December 27, 2026 (Sun to Thu noon to 8 pm, Fri and Sat noon to 9 pm; closed Nov 23 to 25 and Dec 25), noon to 8 pm",
+"cost": "No admission",
+"free": true,
+"ages": "All ages",
+"body": [
+"The market is set up around LOVE Park and the City Hall courtyard. More than 120 vendors sell gifts and ornaments, and food stands serve European dishes. For children, the site lists a historic two tier carousel at the City Hall courtyard, a kids rides page, and appearances by the Christkind, plus Schuhplattler folk dancing on the event calendar.",
+"Entry is free, and rides, food and shopping are pay as you go. Hours are noon to 8 pm Sunday through Thursday and noon to 9 pm Friday and Saturday, with shorter hours on Thanksgiving and Christmas Eve. The market is closed November 23 to 25 and December 25. SEPTA is the transit partner, and children under 12 ride free."
+],
+"tip": "Take SEPTA if you can, since kids under 12 ride free all day. Check the event schedule on the host site for the Christkind and dance times.",
+"host": [
+"Christmas Village in Philadelphia",
+"https://www.philachristmas.com/index.html"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "Christmas Village in Philadelphia",
+"ty": "history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1500 Arch St, Philadelphia, PA 19102",
+"from": "/pennsylvania-events/best-christmas-activities"
+},
+{
+"slug": "holiday-garden-railway-at-morris-arboretum-philadelphia-pa",
+"raw_name": "Holiday Garden Railway at Morris Arboretum",
+"town": "Philadelphia",
+"tag": "Holiday lights",
+"venue": "Morris Arboretum and Gardens",
+"street": "100 E Northwestern Ave",
+"loc": "Philadelphia",
+"zip": "19118",
+"d": [
+[
+"2026-11-21",
+"10:00",
+"16:00",
+"2026-12-30"
+]
+],
+"when": "November 21 to December 30, 2026, daily 10 am to 4 pm (closed November 26, December 24 and 25). Nighttime Express runs 4:30 to 8 pm on select nights from November 28 to December 20",
+"cost": "Daytime viewing is included with general admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Holiday Garden Railway at Morris Arboretum and Gardens in Chestnut Hill is an outdoor miniature train display with a third of a mile of track, loops and tunnels, dressed for the season with thousands of twinkling lights. Daytime viewing runs November 21 to December 30 and is included with general garden admission.",
+"On select evenings the garden reopens for HGR: Nighttime Express from 4:30 to 8 pm, with laser lights in the trees and sparkling lights along the railway. Nighttime Express dates are November 28 and 29, December 5 and 6, and Thursday to Sunday on December 10 to 13 and 17 to 20. It needs a separate advance ticket."
+],
+"tip": "The trains are outdoors and cannot run in heavy rain, snow or ice, so check the weather and dress warmly. A daytime ticket does not cover Nighttime Express.",
+"host": [
+"Morris Arboretum and Gardens",
+"https://www.morrisarboretum.org/see-do/holiday-garden-railway"
+],
+"checked": "2026-11-13",
+"ld_free": false,
+"n": "Holiday Garden Railway at Morris Arboretum in Philadelphia",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 E Northwestern Ave, Philadelphia, PA 19118",
+"from": "/pennsylvania-events/best-christmas-activities"
+},
+{
+"slug": "holiday-lights-at-kennywood-west-mifflin-pa",
+"raw_name": "Holiday Lights at Kennywood",
+"town": "West Mifflin",
+"tag": "Holiday lights",
+"venue": "4800 Kennywood Blvd.",
+"street": "4800 Kennywood Blvd.",
+"loc": "West Mifflin",
+"zip": "15122",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2026-11-15"
+],
+[
+"2026-11-20",
+"",
+"",
+"2026-11-22"
+],
+[
+"2026-11-27",
+"",
+"",
+"2026-11-29"
+],
+[
+"2026-12-04",
+"",
+"",
+"2026-12-06"
+],
+[
+"2026-12-11",
+"",
+"",
+"2026-12-13"
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+],
+[
+"2026-12-29",
+"",
+"",
+""
+],
+[
+"2026-12-30",
+"",
+"",
+""
+],
+[
+"2026-12-31",
+"",
+"",
+""
+],
+[
+"2027-01-01",
+"",
+"",
+""
+],
+[
+"2027-01-02",
+"",
+"",
+""
+],
+[
+"2027-01-03",
+"",
+"",
+""
+]
+],
+"when": "2026: Fri to Sun, Nov 13 to Dec 13; daily Dec 18 to Jan 3 (closed Dec 24 and 25)",
+"cost": "Any Day admission $44.99",
+"free": false,
+"ages": "Guests 15 and under must be with an adult 21 or older",
+"body": [
+"A pop-up post office mails letters to the North Pole."
+],
+"tip": "Check the Kennywood calendar for hours; dated tickets are cheaper than Any Day tickets.",
+"host": [
+"Kennywood",
+"https://kennywood.com/discover-the-park/events-shows/holiday-lights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Lights at Kennywood in West Mifflin",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4800 Kennywood Blvd., West Mifflin, PA 15122",
+"from": "/pennsylvania-events/best-christmas-activities"
+},
+{
+"slug": "zoo-lights-drive-thru-pittsburgh-pa",
+"raw_name": "Zoo Lights Drive-Thru",
+"town": "Pittsburgh",
+"tag": "Holiday lights",
+"venue": "Pittsburgh Zoo & Aquarium",
+"street": "7370 Baker St",
+"loc": "Pittsburgh",
+"zip": "15206",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027 (select nights; closed Nov 30, Dec 1, 7, 8, 14, 15, 24, 25, 31 and Jan 1), 5 to 10 pm",
+"cost": "$45 per vehicle ($40 members, $65 flex)",
+"free": false,
+"ages": "All ages",
+"body": [
+"It is closed November 30, December 1, 7, 8, 14, 15, 24, 25 and 31, and January 1. Families stay in their vehicles as they wind through thousands of eco friendly lights, twinkling illuminated animals, yuletide scenes, familiar Pittsburgh icons and an area celebrating the zoo&rsquo;s recent babies.",
+"Pricing is per vehicle, not per person: $45 for nonmembers, $40 for members and $65 for a flex ticket, covering everyone who can be safely buckled in. Each ticket is for a set date and arrival time, and the drive takes about 30 minutes. The entrance plaza is open for seasonal food, drinks and restroom breaks. It is a good choice for families with babies or toddlers, since no one has to brave the cold for long."
+],
+"tip": "One timed ticket covers the whole vehicle; arrive at your selected time, since early or late entry is not permitted. Restrooms are at the entrance plaza.",
+"host": [
+"Pittsburgh Zoo &amp; Aquarium",
+"https://www.pittsburghzoo.org/event/zoo-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Zoo Lights Drive-Thru in Pittsburgh",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7370 Baker St, Pittsburgh, PA 15206",
+"from": "/pennsylvania-events/best-christmas-activities"
+}
+],
+"/pennsylvania-events/harrisburg-hershey/best-christmas-activities": [
+{
+"slug": "hersheypark-christmas-candylane-pa",
+"raw_name": "Hersheypark Christmas Candylane",
+"town": "Hershey",
+"tag": "Holiday lights",
+"venue": "Hersheypark",
+"street": "100 W Hersheypark Dr",
+"loc": "Hershey",
+"zip": "17033",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027 (check the park calendar for operating days)",
+"cost": "Park admission required",
+"free": false,
+"ages": "All ages",
+"body": [
+"The park&rsquo;s tourism listing promises select rides, five million twinkling lights, festive music and decorations, and visits with Santa.",
+"A Lancaster tourism guide lists the 2026 season as running from November 13, 2026 through January 3, 2027. Operating days and hours vary, so check the park&rsquo;s calendar and buy tickets in advance before planning a visit. Park admission is required. Families who want to make a longer trip can book a Christmas Candylane getaway package at the official Hersheypark resorts, which include breakfast each morning, admission tickets, and front gate shuttle service. This is a large outdoor park, so dress warmly and plan for walking between attractions."
+],
+"tip": "Check the park calendar for operating days before you go. Dress warmly.",
+"host": [
+"Hersheypark",
+"https://www.hersheypa.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Hersheypark Christmas Candylane",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 W Hersheypark Dr, Hershey, PA 17033",
+"from": "/pennsylvania-events/harrisburg-hershey/best-christmas-activities"
+},
+{
+"slug": "the-christmas-tree-showcase-at-hershey-gardens-pa",
+"raw_name": "The Christmas Tree Showcase at Hershey Gardens",
+"town": "Hershey",
+"tag": "Holiday lights",
+"venue": "Hershey Gardens",
+"street": "Milton & Catherine Hershey Conservatory, 170 Hotel Rd",
+"loc": "Hershey",
+"zip": "17033",
+"d": [
+[
+"2026-11-20",
+"09:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, January 3, 2027 (daily, closed Thanksgiving and Christmas Day, open 9 am to 3 pm Christmas Eve), 9 am to 5 pm",
+"cost": "Included with garden admission, free for members",
+"free": false,
+"ages": "All ages",
+"body": [
+"Each colorful tree display, trimmed with twinkling lights, is created by a local designer.",
+"Guests can also see a pair of tall poinsettia and tropical trees, 14 feet and 8 feet, and the historic Hersheypark Comet coaster car is back for family photos. The Butterfly Atrium is decorated for the holidays. Hours are 9 am to 5 pm daily, with a 9 am to 3 pm schedule on Christmas Eve, and the gardens are closed on Thanksgiving and Christmas Day. The showcase is included with admission and free for members. A separate Student Christmas Tree Showcase in the Garden Cottage displays ornaments made by local school students."
+],
+"tip": "Closed Thanksgiving and Christmas Day. Bring a camera for the Comet coaster car.",
+"host": [
+"Hershey Gardens",
+"https://www.hersheygardens.org/event/the-christmas-tree-showcase-8-2/2026-11-20/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Christmas Tree Showcase at Hershey Gardens",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Milton & Catherine Hershey Conservatory, 170 Hotel Rd, Hershey, PA 17033",
+"from": "/pennsylvania-events/harrisburg-hershey/best-christmas-activities"
+},
+{
+"slug": "toy-train-exhibit-at-fort-hunter-harrisburg-pa",
+"raw_name": "Toy Train Exhibit at Fort Hunter",
+"town": "Harrisburg",
+"tag": "Model trains",
+"venue": "Fort Hunter Mansion and Park",
+"street": "5395 North Front Street",
+"loc": "Harrisburg",
+"zip": "17110",
+"d": [
+[
+"2026-11-28",
+"12:30",
+"16:30",
+""
+],
+[
+"2026-11-29",
+"12:30",
+"16:30",
+""
+],
+[
+"2026-12-05",
+"12:30",
+"16:30",
+""
+],
+[
+"2026-12-06",
+"12:30",
+"16:30",
+""
+],
+[
+"2026-12-12",
+"12:30",
+"16:30",
+""
+],
+[
+"2026-12-13",
+"12:30",
+"16:30",
+""
+],
+[
+"2026-12-19",
+"12:30",
+"16:30",
+""
+],
+[
+"2026-12-20",
+"12:30",
+"16:30",
+""
+]
+],
+"when": "Sat November 28, Sun November 29, Sat December 5, Sun December 6, Sat December 12, Sun December 13, Sat December 19 and Sun December 20, 2026, 12:30 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"HO gauge model trains run at Fort Hunter&rsquo;s Centennial Barn on Saturdays and Sundays from Nov 28 through Dec 20, 2026, 12:30 to 4:30 p.m. Admission is free. The Keystone Model Railroad Historical Society presents the exhibit.",
+"The layout has interactive elements and a walk-around setup. Old and new trains are on display each week, and the club adds new pieces every year for returning visitors. The Friends of Fort Hunter underwrite the exhibit. The barn is at 5395 North Front Street in Harrisburg."
+],
+"tip": "Admission is free. The exhibit is open on weekends only.",
+"host": [
+"Fort Hunter Mansion and Park",
+"https://forthunter.org/event/toy-train-exhibit-saturdays-and-sundays-only/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Toy Train Exhibit at Fort Hunter in Harrisburg",
+"ty": "train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5395 North Front Street, Harrisburg, PA 17110",
+"from": "/pennsylvania-events/harrisburg-hershey/best-christmas-activities"
+}
+]
+}

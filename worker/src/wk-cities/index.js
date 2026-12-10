@@ -173,6 +173,8 @@ import ohioOh from "./ohio-oh.js";
 import daytonAreaOh from "./dayton-area-oh.js";
 import toledoAreaOh from "./toledo-area-oh.js";
 import wisconsinWi from "./wisconsin-wi.js";
+import harrisburgHersheyPa from "./harrisburg-hershey-pa.js";
+import pennsylvaniaPa from "./pennsylvania-pa.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -376,3 +378,5 @@ WK_CITIES.push(newYorkStateNy);
 WK_CITIES.push(lowcountrySc, grandStrandSc, midlandsSc, southCarolinaSc);
 // Dec 10 2026: Georgia region guides and the state guide (docs/georgia-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northMetroGa, northwestMetroGa, middleGeorgiaGa, georgiaGa);
+// Dec 10 2026: Pennsylvania pass 2, the Harrisburg, Hershey and York region guide and the state guide (docs/pennsylvania-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(harrisburgHersheyPa, pennsylvaniaPa);

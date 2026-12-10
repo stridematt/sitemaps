@@ -456,3 +456,11 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | Two region names over 40 characters ("Roswell, Alpharetta and North Metro Atlanta") made the guide's main heading fall back to "Christmas Events for Kids in ..." (`mdCity` reads at most 40 characters); the weekend test caught it. | Keep a guide's `name` (and `inName`) at 40 characters or fewer: three towns ("Roswell, Alpharetta and Cumming") rather than a long area name. |
 | The guide description names one event of each kind (one parade, one Nutcracker): the Cumming parade landmark lost the parade slot to Alpharetta's higher-scoring parade, so neither the landmark nor its rival led. | When two parades share a guide, make the higher-scoring one the guide's `landmark` and give the other to the weekend page (`wkLandmark`); check with the `guideSeo` harness. |
 | Two no_free cards still said "free to watch" in their body text. | After the recheck, scan no_free cards' bodies and tips for "free" and fix them in `ev_<st>_all.py`. |
+## 23. Learnings (Pennsylvania pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Two town pages pass 1 had set `gone` (Abington, Havertown) were `live` again in D1 the next day (seen_at 20:17 UTC), set by something other than our SQL. | List the live town pages again before the next pass and set any such row gone again in that pass's SQL; the `guardMerge` block still 301s them. |
+| A flagship missing from the site (Hershey Sweet Lights) no longer exists: its operator closed it and sold the displays. | Before adding a new event page, confirm the event runs this year on its operator's page; a news or social result that says it closed ends it. |
+| Parallel states picked new event numbers from the same "next free" line. | Use a block of your own above the highest in D1 (`SELECT max(event_id) FROM events_v3 WHERE event_id LIKE 'RTT-0099%'`) and the numbers in the other worktrees, and record it in `<state>-regions.md`. |
+

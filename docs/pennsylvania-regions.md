@@ -86,7 +86,7 @@ other places and do not count.
 | Pass 1 follow-up | done Dec 9: #992 (guides lead with Wild Lights and Coca-Cola Park Illumination after #984; rebuilt with main's builder) |
 | Pass 1 free flags | Dec 9: the live guides said 9 and 5 free, not 4 and 2. The Worker adds a Free tag from `editions.is_free`, and eight event pages were stored as free while their hosts no longer say free (the `no_free` list in `recheck.json`). `tools/regions/pa/pa-pass1-free.sql` sets those flags to NULL; Matt runs it. Lesson for every state: when a recheck marks a card no_free, its D1 flag has to change too, or the Worker puts the Free tag back |
 | Pass 1 phone check | done Dec 9 at 390px (`tools/regions/pa/phone.json`): every page CLS 0.006 to 0.049, nothing wider than the screen, no text under 12px; gate 11 of 11. The very first load of each new guide measured CLS 0.79 and 1.33 at the day plans, while the edge copy was cold; every later load measured 0.05 or less, so it is not in phone.json. The known site-wide shrink of the Top picks box (`nav#rtt-big`) while scrolling did not show in these runs |
-| Pass 2 | to do |
+| Pass 2 | built Dec 10 (below): PR, SQL `tools/regions/pa/pa-pass2.sql`, then publish |
 
 ## Files
 
@@ -97,4 +97,72 @@ Build: `cd tools/regions/va && PYTHONPATH=../pa python3 -B build_region.py reg_p
 
 ## Next free event number
 
-RTT-0099036 (after the Alabama state guide); check `region-guide-playbook.md` and the other states' claims before using it.
+Pass 2 used RTT-0099260 and RTT-0099261, a Pennsylvania block (99260 to 99269) so states built in parallel on Dec 10 cannot
+collide (D1's highest was RTT-0099040; South Carolina took 99150 and 99151). Next free in the block: RTT-0099262. Check
+`region-guide-playbook.md` and the other states' claims before using any number.
+
+## Pass 2: the rest of the state (Dec 10 2026)
+
+Matt asked at 12:17 pm PT Dec 10 to finish the United States today. One PR, one SQL file (`tools/regions/pa/pa-pass2.sql`). The split
+below is from data (D1 town pages and the event pages' own dates, Search Console for 28 days to Dec 10), not sent for approval.
+
+### The numbers (D1, Dec 10 2026)
+
+33 live town pages pass 1 left (plus Abington and Havertown, which pass 1 merged but whose rows were set live again at 2026-12-10
+20:17 UTC by something other than our SQL; `pa-pass2.sql` sets them gone again, and the pass 1 `guardMerge` block already 301s them).
+Their 102 live event pages were downloaded (post bodies, one every 7.5 seconds); 50 were already over by their own dates. The three
+city guides' 90 event pages all have cards already.
+
+### The split
+
+| Guide | Address | Town pages it takes in | Cards | Why |
+|---|---|---|---|---|
+| Pittsburgh (city guide) | `/pennsylvania-events/pittsburgh/best-christmas-activities` | Hampton, Bethel Park, Mount Lebanon, Carnegie, Bridgeville, Monroeville, Sewickley, Dormont, Cranberry Township | +12 (33 to 45, 0.88 MB) | suburbs within 30 minutes; the guide's weekend settings got areas for them (South Hills, North Hills, a new Monroeville and the East Suburbs) |
+| Lancaster (city guide) | `/pennsylvania-events/lancaster/best-christmas-activities` | Adamstown, New Holland | +1 (43 to 44, 0.90 MB) | Lancaster County; the guide already carried the other Adamstown events, New Holland has none upcoming |
+| Harrisburg, Hershey and York (region) | `/pennsylvania-events/harrisburg-hershey/best-christmas-activities` | Harrisburg, Mechanicsburg, Camp Hill, Shippensburg, Enola, New Cumberland, York, Hanover, Brogue | 20 (5 free) | 17 own after the recheck plus Candylane, the Hershey Gardens trees and the Fort Hunter trains (also on the Lancaster guide); Harrisburg 1,054 impressions (43 clicks), York 525, Mechanicsburg 430 |
+| Pennsylvania (state guide) | `/pennsylvania-events/best-christmas-activities` | Greensburg, Latrobe, Washington, New Castle, Beaver, Butler, Lock Haven, Pottsville, Reading, Erie, Meadville, Altoona, Scranton; `/christmas-events/pennsylvania` | 30 (7 free): 17 own, 2 new, 11 reused | western Pennsylvania is 17 events (under the floor once this week passes, and Greensburg and Washington are 35 to 45 minutes from Pittsburgh), Altoona 1,371 impressions, Scranton 489, Reading 450 |
+
+Reused on the state guide (the same event pages): Zoo Lights and Kennywood (Pittsburgh), the Christmas Village and Morris Arboretum
+(Philadelphia), Ironstone Ranch (Lancaster), Longwood and Elmwood Park Zoo (Philadelphia Suburbs), Christkindlmarkt and Coca-Cola Park
+(Lehigh Valley), Candylane and Hershey Gardens (Harrisburg). New event pages (noindex): Holiday Lights on the Lake at Lakemont Park in
+Altoona (RTT-0099260; its old event page is gone, and "lights on the lake altoona" is searched) and Koziar's Christmas Village in
+Bernville (RTT-0099261), both from the hosts' own pages on Dec 10 (`ev_new2.py`). Left out: Hershey Sweet Lights (Hersheypark closed it
+and sold its displays), York's Christmas Magic (no host page prints its dates, hours or prices), Monroeville's Christmas Storytime (its
+event page has no host link), the Mechanicsburg Gingerbread House Workshop (sign-up closed December 9).
+
+### Recheck (Dec 10, `recheck2.json`, raw in `recheck2_raw.json`)
+
+56 host pages fetched one every 3 seconds (`tools/regions/recheck_hosts.py`). Dropped none. Carried 12 (403s, Instagram, a Wix page,
+script-drawn calendars, Hersheypark's calendar, Overly's schedule tab). No longer free 1: the York library's clay pot craft (the
+library lists no fee but does not say free); `pa-pass2.sql` sets its `editions` and `page_detail` flags to NULL. Every other non-free
+card was compared with both flags in D1; none other was 1. Read in context and kept: Morris Arboretum's sold-out line is its Nighttime
+Express (the card is daytime viewing), the Pittsburgh Zoo's is its FAQ about full time slots. Three event pages cut their first sentence
+at "Mrs." (`_FIRST2` in `ev_pa_all.py`).
+
+### Head terms (Search Console, 28 days to Dec 10 2026)
+
+| Page | Head term | Leads with | Left to other pages (guideSkip) |
+|---|---|---|---|
+| Harrisburg, Hershey and York guide | christmas events harrisburg (town page 1,054, 43 clicks at 7.8) | Hershey Candylane | parades and tree lightings (over) |
+| Its weekend page | christmas events this weekend harrisburg | Fort Hunter Festival of Trees | |
+| State guide | christmas events pennsylvania (`/christmas-events/pennsylvania` 403, 16 clicks) | Koziar's Christmas Village (new, only here) | every other guide's lead (Zoo Lights, Kennywood, the Christmas Village, Morris, Ironstone, Longwood, Wild Lights, Christkindlmarkt, Coca-Cola Park, Candylane, Hershey Gardens) and parades |
+| State weekend page | christmas events this weekend pennsylvania | Overly's Country Christmas | pools all six guides; Philadelphia (955, 32 clicks) and Lancaster (782, 30) weekend pages rank, so their events stay off it (`wkLeave`) |
+
+### Pass 2 status
+
+| Step | Status |
+|---|---|
+| Split, import, recheck, build, weekend settings, redirects, SQL, gate | done Dec 10 (gate 10 of 11; the phone check runs on the live pages) |
+| PR | #1050 |
+| SQL | waiting for Matt: `tools/regions/pa/pa-pass2.sql` (merge first, then the region and state guide rows, then the free flag; dry run ok) |
+| Publish (coordinator) | after the SQL: create the Harrisburg, Hershey and York guide (`pages/harrisburg-hershey-guide.html`) and the state guide (`pages/pennsylvania-guide.html`, urlId `best-christmas-activities`, post title "Christmas Events in Pennsylvania for Kids, Families and Couples (2026): Greensburg, Altoona, Reading and Every City and Region Guide") published, with a live Pennsylvania guide post as the template; create the two event pages (`pages/<slug>.html` with `<slug>.meta.json`); save the Pittsburgh and Lancaster blocks (`pages/pittsburgh-city-guide-gated.html`, `pages/lancaster-city-guide-gated.html`) after a backup and a check that the stored `ke-gated` region is still the one these were built from (sha256 prefix on Dec 10: Pittsburgh `77c22cbf4260bbf2`, 741,152 characters, post `6b12ac8b6e1cd85a8165cb70`; Lancaster `2bc1f17ba82b0825`, 894,889 characters, post `6b1214fe90638b5b53a7c58d`) |
+| Live and phone checks | after publishing |
+
+### Pass 2 files
+
+`tools/regions/pa/`: `split.json` (pass 2 map; pass 1's is `split-pass1.json`), `events_import2.json`, `events_left2.json`,
+`events_extra2.json`, `recheck2.json`, `recheck2_raw.json`, `ev_new2.py`, `ev_pa_all.py` (`pick2`), `ev_pa2.py` (dry run), `reg_hh.py`,
+`reg_pa.py`, `reg_pa_base.py` (`PA2`, `RIDES2`), `flagship_cards.py`, `gate.json` (pass 1's is `gate-pass1.json`), `pa-pass2.sql`,
+`events/`, `pages/`.
+Build: `cd tools/regions/va && PYTHONPATH=../pa python3 -B build_region.py reg_hh /tmp/x.html ../pa/pages/harrisburg-hershey-guide.html`
+(and `reg_pa`). City cards: `python3 tools/regions/pa/flagship_cards.py pittsburgh <post json>`, then `tools/flagship/batch/add_cards.py`.
