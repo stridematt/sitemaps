@@ -30,7 +30,7 @@ export default {
   // first-person intro. Their rules: no visits claimed, no kids named or aged, no dashes or exclamation marks.
   // Dec 7 2026, second pass (Matt: "parents who want to help parents find the best Christmas events in NYC for their
   // kids, family outings and date night")
-  intro: [`We're Matt and Kelsey Cecil, and we're parents first. Every December we end up asking what every parent asks: what's actually worth doing with the kids this weekend, and what's worth the trip into the city? We built this page to answer that for New York City. It lists every Christmas event we track for Saturday and Sunday, with times, prices and the weather.`,
+  intro: [`What's actually worth doing with the kids in New York this weekend, and what's worth the trip into the city? That's the question we ask every December as parents, and this page is our answer. It lists every Christmas event we track for Saturday and Sunday, with times, prices and the weather.`,
     `Start with what the kids will love: Santa visits, holiday train shows, tree lightings and shows made for little ones. Going out as a whole family? Our day plans below keep everyone in one neighborhood from morning to evening, so nobody spends the afternoon on the subway. And if you have a sitter lined up, look at date night and after dark. Christmas lights, a skate and a show is our idea of a perfect night out together, and the best tickets go first, so book by Friday.`],
   // Dec 7 2026 (Stay22 on the NYC weekend page): hotel searches by neighborhood, for "make it a weekend". The Stay22
   // script on the page turns these Booking.com links into Stay22 affiliate links when the page loads.

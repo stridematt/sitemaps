@@ -38,6 +38,7 @@ import { rescue404 } from "./rescue.js";
 import { FLAGSHIP_PAGES } from "./flagship-pages.js";
 import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
+import { GUIDE_VOICE, GUIDE_VOICE_UNTIL } from "./guide-voice.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
@@ -8494,6 +8495,38 @@ function mdCouplesFaq(html, path, today) {
     `${fd}${list(fp, 1).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.`]);
   return qa.length ? qa : null;
 }
+/* Dec 9 2026 (Matt: the guides read as templated; "written from the tone of Matt and Kelsey recommending"): the
+   sentences every guide shared are replaced with the guide's own (src/guide-voice.js): the line under "Biggest
+   Christmas events" and the answers to the biggest, free and season questions, on the page and in its FAQPage schema.
+   A sentence is only replaced where the page still has the built one, and the free answer keeps the page's counts. */
+var GV_TOP_RE = /look for first|search for most|we would build|we'd build|Each date matches the organizer|Every date is (?:checked|confirmed)/i;
+var GV_Q = { biggest: /\bbiggest\b[^?]*Christmas events/i, free: /\bfree Christmas (?:activities|events)\b/i, season: /Christmas season start/i };
+function guideVoice(html, path, today) {
+  const V = GUIDE_VOICE[String(path || "").replace(/\/$/, "")]; if (!V || !html) return html;
+  if ((V.until || GUIDE_VOICE_UNTIL) < String(today || "").slice(0, 10)) return html;
+  let out = html;
+  if (V.top) { const h = out.search(/<h2\b[^>]*>\s*(?:<[^>]+>\s*)*Biggest Christmas/i);
+    if (h >= 0) { const e = out.indexOf("</h2>", h), p = e < 0 ? -1 : out.indexOf("<p", e);
+      if (p > 0 && p - e < 600) { const c = out.indexOf("</p>", p), open = out.indexOf(">", p) + 1;
+        if (c > open && GV_TOP_RE.test(out.slice(open, c))) out = out.slice(0, open) + mdEsc(V.top) + out.slice(c); } } }
+  const ans = {}, counts = (t) => { const m = /(\d[\d,]*) of the (\d[\d,]*)\b/.exec(t || ""); return m ? { free: m[1], total: m[2] } : null; };
+  const fill = (k, old) => { let t = V[k]; if (!t) return null;
+    if (/\{free\}|\{total\}/.test(t)) { const n = counts(old.replace(/<[^>]+>/g, " ")); if (!n) return null; t = t.replace(/\{free\}/g, n.free).replace(/\{total\}/g, n.total); }
+    return t; };
+  const html1 = (k, t, old) => mdEsc(t) + (k === "free" && /href="#free-events"/.test(old) ? ' <a href="#free-events">See the free events</a>.' : "");
+  const keyOf = (q) => Object.keys(GV_Q).find((k) => GV_Q[k].test(q));
+  // <dt>Q</dt><dd>A</dd> and <details><summary>Q</summary><p>A</p>
+  out = out.replace(/(<dt\b[^>]*>)([\s\S]*?)(<\/dt>\s*<dd\b[^>]*>)([\s\S]*?)(<\/dd>)/g, (m, a, q, b, old, c) => { const k = keyOf(q.replace(/<[^>]+>/g, "")); const t = k && !ans[k] && fill(k, old); if (!t) return m; ans[k] = t; return a + q + b + html1(k, t, old) + c; });
+  out = out.replace(/(<summary\b[^>]*>)([\s\S]*?)(<\/summary>\s*<p\b[^>]*>)([\s\S]*?)(<\/p>)/g, (m, a, q, b, old, c) => { const k = keyOf(q.replace(/<[^>]+>/g, "")); const t = k && !ans[k] && fill(k, old); if (!t) return m; ans[k] = t; return a + q + b + html1(k, t, old) + c; });
+  if (!Object.keys(ans).length) return out;
+  return out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, x, j, y) => {
+    if (!/"FAQPage"/.test(j)) return m;
+    try { const o = JSON.parse(j), g = o["@graph"] || [o]; let hit = false;
+      for (const f of g.filter((n) => n && n["@type"] === "FAQPage")) for (const q of f.mainEntity || []) { const k = keyOf(String(q.name || "")); if (k && ans[k] && q.acceptedAnswer) { q.acceptedAnswer.text = ans[k]; hit = true; } }
+      return hit ? x + JSON.stringify(o).replace(/</g, "\\u003c") + y : m; } catch (e) { return m; }
+  });
+}
+__name(guideVoice, "guideVoice");
 function mdAddCouplesFaq(html, path, today) {
   const qa = mdCouplesFaq(html, path, today); if (!qa) return html;
   const at = html.indexOf('<h2 id="faq"'), d = at < 0 ? -1 : html.indexOf('<div class="rtt-post__faq">', at); if (d < 0) return html;
@@ -10333,6 +10366,7 @@ function addMultiDates(html, today) {
     else out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, () => mdConfirmBox(mdCity(out))); }   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
   try { const p = (mdCanon(out) || "").replace(/^https?:\/\/[^/]+/, ""); if (p) out = mdAddCouplesFaq(out, p, today || refToday()); } catch (e) { console.log("couples faq", e && e.message); }
   try { out = mdAudience(out); } catch (e) { console.log("audience", e && e.message); }
+  try { const p = (mdCanon(out) || "").replace(/^https?:\/\/[^/]+/, ""); if (p) out = guideVoice(out, p, today || refToday()); } catch (e) { console.log("guide voice", e && e.message); }
   out = out.replace("</head>", MD_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
   const JS = MD_FR ? MD_JS_FR : MD_DE ? MD_JS_DE : MD_NL ? MD_JS_NL : MD_IT ? MD_JS_IT : MD_ES ? MD_JS_ES : MD_PT ? MD_JS_PT : MD_JS;
@@ -12460,5 +12494,5 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy, WK_POOL_N };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, guideVoice, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy, WK_POOL_N };
 export { siteDietOnly };
