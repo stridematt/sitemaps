@@ -338,6 +338,19 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-fine{margin:10px 0 0;font-size:13px;color:var(--mut)}
 .rx-near[hidden]{display:none}
 .rx-lnk{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0;font:800 inherit;color:var(--grn);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rx-train{margin:18px 0 0;padding:20px;border-radius:20px;background:var(--grn);color:#fff}
+.rtt-post.rtt-post .rx .rx-train h2,.rtt-post.rtt-post .rx .rx-train h3{color:#fff!important;margin:0 0 8px!important}
+.rtt-post.rtt-post .rx .rx-train h3{font-size:18px!important;margin-top:16px!important}
+.rtt-post.rtt-post .rx .rx-train .rx-k{color:#f3d9a4!important;margin:0 0 4px}
+.rx-train p{margin:0 0 12px;line-height:1.55}
+.rtt-post.rtt-post .rx .rx-train a{color:#fff!important}
+.rx-tacts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.rtt-post.rtt-post .rx .rx-train .rx-tcta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--grn)!important;font-weight:800;text-decoration:none;line-height:1.25;padding-top:8px;padding-bottom:8px}
+.rx-tlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rx-tlist li{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1)}
+.rx-tlist a{font-weight:800}
+.rx-tlist small{display:block;opacity:.85;font-size:14px;margin-top:2px}
+.rx-train :focus-visible{outline:3px solid #f3d9a4;outline-offset:2px}
 .rx-near{margin:18px 0 0;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line)}
 .rtt-post.rtt-post .rx .rx-near h2{margin:0 0 10px!important;font-size:22px!important}
 .rx-band{margin:40px 0 0;padding:22px;border-radius:22px;background:#172235;color:#fff}
@@ -539,6 +552,11 @@ export function bodyHtml(M, opts = {}) {
 <div class="rx-fg" role="group" aria-labelledby="rx-fl-a"><span id="rx-fl-a">Who</span>${[["", "Anyone"], ["little", "Little kids"], ["family", "Families"], ["date", "Date night"]].map(([k, l]) => `<button type="button" class="rx-chip" data-rx-a="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
 <p class="rx-fine" data-rx-fcount aria-hidden="true"></p></div>
 <p class="rx-fcm" data-rx-fcm role="status" aria-live="polite"></p>
+${sea.on ? `<section class="rx-train" id="train" aria-labelledby="rx-h-train"><p class="rx-k">Our number 1 recommendation</p>
+<h2 class="rx-h2" id="rx-h-train">Book a Christmas train ride</h2>
+<p>If you book one Christmas experience this year, make it a Christmas train. Most bring Santa on board, with cocoa, carols or a story on the way, and the lights go by outside the window. Rally Takes the Train started with our corgi riding the train to see his grandparents, so trains are where our Christmas begins. Many rides sell out, so book early.</p>
+<div class="rx-tacts"><a class="rx-tcta" href="/christmas-train-rides" data-rx-train-cta>Find Christmas trains near me →</a><a href="/blog/christmas-train-rides-by-state">Christmas trains by state</a></div>
+<div data-rx-train-out aria-live="polite"></div></section>` : ""}
 <section class="rx-near" id="near" hidden aria-live="polite" aria-labelledby="rx-h-near"><h2 class="rx-h2" id="rx-h-near">Christmas experiences near you</h2><p class="rx-sub" data-rx-near-sub></p><div data-rx-near-out></div></section>
 ${sea.on ? "" : notify}
 
@@ -609,7 +627,12 @@ if(nb){nb.disabled=true;nb.textContent='Finding you…'}ga('experience_near',{})
 navigator.geolocation.getCurrentPosition(function(p){get('?lat='+p.coords.latitude.toFixed(2)+'&lng='+p.coords.longitude.toFixed(2),true).then(function(){if(nb){nb.disabled=false;nb.textContent='Near me'}box.scrollIntoView({behavior:'smooth',block:'start'})}).catch(function(){if(nb){nb.disabled=false;nb.textContent='Near me'}})},
 function(){if(nb){nb.disabled=false;nb.textContent='Near me'}box.hidden=false;out.innerHTML='<p>No problem. Search your city or ZIP instead.</p>'},{timeout:10000,maximumAge:600000})}
 if(nb)nb.addEventListener('click',exactLoc);
-var started=0;function auto(){if(started)return;started=1;get('',false).catch(function(){})}
+function trains(){var tb=R.querySelector('[data-rx-train-out]');if(!tb)return;
+fetch('/christmas-train-rides/near.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.stName||!j.stRides||!j.stRides.length)return;
+var li=j.stRides.map(function(t){var f=[t.town,t.mi?('about '+t.mi+' miles away'):'',t.when,t.price,t.sold?'Sold out':''].filter(Boolean).join(' · ');return '<li><a href="'+e(t.url)+'">'+e(t.name)+'</a>'+(t.polar&&!/polar/i.test(t.name)?' (The Polar Express)':'')+'<small>'+e(f)+'</small></li>'}).join('');
+tb.innerHTML='<h3>Christmas trains in '+e(j.stName)+'</h3><ul class="rx-tlist">'+li+'</ul><div class="rx-tacts" style="margin-top:12px"><a class="rx-tcta" href="'+e(j.guide)+'">All '+e(j.stN)+' Christmas trains in '+e(j.stName)+' →</a><a href="'+e(j.weekend)+'">Christmas trains in '+e(j.stName)+' this weekend</a></div>';
+ga('experience_trains_shown',{st:j.stName,n:j.stN})}).catch(function(){})}
+var started=0;function auto(){if(started)return;started=1;get('',false).catch(function(){});trains()}
 if('requestIdleCallback' in window)requestIdleCallback(auto,{timeout:1500});else setTimeout(auto,600);
 var W='',A='',fc=R.querySelector('[data-rx-fcount]');
 function apply(){var shown=0,tot=0;[].forEach.call(R.querySelectorAll('.rx-cards>li[data-w]'),function(li){var ok=(!W||(' '+li.getAttribute('data-w')+' ').indexOf(' '+W+' ')>-1)&&(!A||(' '+li.getAttribute('data-a')+' ').indexOf(' '+A+' ')>-1);li.classList.toggle('rx-off',!ok);tot++;if(ok)shown++});
@@ -713,6 +736,7 @@ export function markdown(M) {
   out.push(`# ${title(M)}`, "", `By Kelsey and Matt Cecil, the parents behind Rally Takes the Train. Updated ${longDate(M.at.slice(0, 10))}.`, "",
     `${fmtN(T.n)} Christmas experiences in ${plural(T.countries, "country", "countries")}${M.season.on ? `, ${fmtN(T.beforeXmas)} still bookable before Christmas` : ""}. Christmas train rides are in a separate guide: ${SITE}/christmas-train-rides`, "",
     "We earn a commission when you book through our links, at no extra cost to you.", "");
+  if (M.season.on) out.push("## Our number 1 recommendation: book a Christmas train ride", "", `If you book one Christmas experience this year, make it a Christmas train. Most bring Santa on board, with cocoa, carols or a story on the way. Find Christmas train rides near you: ${SITE}/christmas-train-rides (by state: ${SITE}/blog/christmas-train-rides-by-state).`, "");
   if (M.picks.length) out.push("## Our picks this week", "", ...M.picks.map(line), "");
   out.push("## Experiences by type", "", ...M.sections.filter((s) => s.n).map((s) => `- ${s.label}: ${fmtN(s.n)} to book in ${s.countries} countries${s.usMedian ? `, about ${money(s.usMedian, "USD")} a person in the US` : ""}`), "");
   for (const s of M.sections.filter((x) => x.printed)) out.push(`## ${s.label}`, "", s.intro, "", ...s.cards.map(line), "");

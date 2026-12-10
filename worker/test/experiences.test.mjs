@@ -80,6 +80,9 @@ try {
   let r = await X.expServe(req("/experiences"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
   let t = await r.text();
   assert.equal(r.status, 200);
+  assert.ok(t.includes('id="train"') && t.includes("Our number 1 recommendation") && t.includes('href="/christmas-train-rides"') && t.includes('href="/blog/christmas-train-rides-by-state"'), "Christmas train band");
+  assert.ok(t.indexOf('id="train"') > t.indexOf("data-rx-filt") && t.indexOf('id="train"') < t.indexOf('id="near"'), "band sits between the filters and near you");
+  assert.ok(t.includes("fetch('/christmas-train-rides/near.json'"), "state trains load from the trains near.json");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
   assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
