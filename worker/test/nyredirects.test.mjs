@@ -1,6 +1,7 @@
 // New York pass 1 town pages wait for their guide, then point at it, and breadcrumbs name the guide (Dec 10 2026;
-// docs/new-york-regions.md). Upstate towns and the New York City guide stay put until pass 2. Run: node test/nyredirects.test.mjs
+// docs/new-york-regions.md). Pass 2 (Dec 10 2026) sends the upstate towns to the Syracuse, Buffalo and state guides. Run: node test/nyredirects.test.mjs
 import assert from "node:assert/strict";
+const page0 = (crumbs) => `<ol class="rvx-crumb">${crumbs.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join("")}</ol>`;
 const M = await import("../src/index.js");
 const live = async () => ({ status: 200 });
 assert.equal(await M.guardedRedirect("/christmas-events/brooklyn-ny", 1, async () => ({ status: 404 })), null, "no redirect before the guide is live");
@@ -15,12 +16,25 @@ for (const [t, g] of Object.entries(want)) {
   assert.equal(M.RTT_GUARDED["/christmas-events/" + t + "/this-weekend"], to + "/this-weekend", t + " weekend");
   assert.ok(M.redirectLinks(`<a href="/christmas-events/${t}">x</a>`).includes(`href="${to}"`), t + " link");
 }
-// pass 2 towns, the state page and the old New York City page are not part of this pass; New Jersey's Middletown stays put
-for (const t of ["albany-ny", "rochester-ny", "utica-ny", "new-york", "new-york-ny"]) assert.equal(M.RTT_GUARDED["/christmas-events/" + t], undefined, t);
+// pass 2 (Dec 10 2026): upstate towns go to the Syracuse and Buffalo city guides or the state guide, and so does the state page;
+// the old New York City page is not a guarded town. New Jersey's Middletown stays put
+const want2 = { "albany-ny": "", "rochester-ny": "", "utica-ny": "", "binghamton-ny": "", "elmira-ny": "", "saratoga-springs-ny": "",
+  "manlius-ny": "syracuse/", "auburn-ny": "syracuse/", "oswego-ny": "syracuse/", "cheektowaga-ny": "buffalo/", "lockport-ny": "buffalo/", "niagara-falls-ny": "buffalo/", "new-york": "" };
+for (const [t, g] of Object.entries(want2)) {
+  const to = `/new-york-events/${g}best-christmas-activities`;
+  assert.equal(M.RTT_GUARDED["/christmas-events/" + t], to, t);
+  assert.equal(M.RTT_GUARDED["/christmas-events/" + t + "/this-weekend"], to + "/this-weekend", t + " weekend");
+  assert.ok(M.redirectLinks(`<a href="/christmas-events/${t}">x</a>`).includes(`href="${to}"`), t + " link");
+}
+assert.equal(M.RTT_GUARDED["/christmas-events/new-york-ny"], undefined, "new-york-ny");
+// Rochester, Minnesota and Albany, Oregon are not New York towns
+for (const t of ["rochester-mn", "rochester-mi", "albany-or", "albany-ca"]) assert.ok(!String(M.RTT_GUARDED["/christmas-events/" + t] || "").startsWith("/new-york-events/"), t);
+{ const h2 = M.crumbTidy(M.redirectLinks(page0([["Christmas Events", "/christmas-events-for-kids"], ["New York", "/christmas-events/new-york"], ["Utica", "/christmas-events/utica-ny"]])));
+  assert.ok(!h2.includes("utica-ny") && h2.includes('href="/new-york-events/best-christmas-activities"'), h2); }
 assert.notEqual(M.RTT_GUARDED["/christmas-events/middletown-nj"], "/new-york-events/westchester-hudson-valley/best-christmas-activities");
 // an event page whose slug ends in a town's name is not a town page
 assert.ok(M.redirectLinks(`<a href="/christmas-events/santa-at-ridge-hill-yonkers-ny">x</a>`).includes("santa-at-ridge-hill-yonkers-ny"));
 const page = (crumbs) => `<ol class="rvx-crumb">${crumbs.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join("")}</ol>`;
 const h = M.crumbTidy(M.redirectLinks(page([["Christmas Events", "/christmas-events-for-kids"], ["New York", "/christmas-events/new-york"], ["Wantagh", "/christmas-events/wantagh-ny"]])));
 assert.ok(h.includes(">Long Island</a>"), h);
-console.log("ok   New York pass 1 redirects wait for the guides and breadcrumbs name them");
+console.log("ok   New York pass 1 and 2 redirects wait for the guides and breadcrumbs name them");

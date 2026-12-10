@@ -191,7 +191,7 @@ function kind(it){var a=it.querySelector("a");if(!a)return "";var p=path(a);if(/
 function track(n,o){try{w.gtag&&w.gtag("event",n,o||{})}catch(e){}}
 var XP=${JSON.stringify(XP)};
 function xpFrom(ev,where){var it=ev.cloneNode(true),a=it.querySelector("a");if(!a)return null;it.classList.remove("header-nav-item--active");it.classList.remove("header-menu-nav-item--active");a.setAttribute("href",XP.href);a.removeAttribute("aria-current");
-var c=a.querySelector(".header-menu-nav-item-content");if(c)c.textContent=XP.label;else a.innerHTML=where==="nav"?'<span class="rtt-hn-cx">Christmas </span>Experiences':XP.label;
+var c=a.querySelector(".header-menu-nav-item-content");if(c)c.textContent=XP.label;else a.innerHTML=where==="nav"?'<span class="rtt-hn-cx">Christmas&nbsp;</span>Experiences':XP.label;
 if(path(a)===location.pathname.replace(/\\/+$/,"")){it.classList.add(where==="menu"?"header-menu-nav-item--active":"header-nav-item--active");a.setAttribute("aria-current","page")}
 a.addEventListener("click",function(){track("nav_experiences_click",{where:where})});it.setAttribute("data-hn-xp",where);return it}
 function addXp(kids,where){var ev=null,has=false;kids.forEach(function(x){var a=x.querySelector&&x.querySelector("a");if(!a)return;var p=path(a);if(p==="/christmas-events-for-kids")ev=x;if(p===XP.href)has=true});

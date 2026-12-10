@@ -10,12 +10,14 @@
 //  - Counts and prices are computed from live data at build time; the page says when it was updated.
 //  - One indexed URL: /experiences. Any query string is noindex, follow. /experiences.md is the twin for AI agents.
 //
-// Wired in src/index.js serve(), before the redirect tables. Sitemap: add `hx = expSitemap(hx)` only once
-// EXP_INDEXABLE is true (Matt reviews the page first, AGENTS.md rule 8).
+// Wired in src/index.js serve(), before the redirect tables. Sitemap: newPagesSitemap() in index.js lists /experiences
+// while EXP_INDEXABLE is true.
 
+import { PICK_BY_ID } from "./experience-picks.js";
 export const EXP_PATH = "/experiences";
-// Dec 10 2026: demo for Matt to try. Stays out of Google (noindex, header and meta) until he flips this.
-export const EXP_INDEXABLE = false;
+// Dec 10 2026: demo behind noindex; Matt reviewed it through the day and asked to "improve the seo of this page", so
+// it is indexable now. Query strings stay noindex, follow; /experiences.md stays noindex (a plain-text copy).
+export const EXP_INDEXABLE = true;
 export const EXP_NEAR = EXP_PATH + "/near.json";
 export const EXP_PATHS = new Set([EXP_PATH, EXP_PATH + "/", EXP_PATH + ".md", EXP_NEAR]);
 const SITE = "https://www.rallytakesthetrain.com";
@@ -41,15 +43,15 @@ const MIN_TOTAL = 200; // below this the data is probably broken, not the season
 // Sections, in the order a listing is claimed (each listing is printed once on the page).
 // page: set to the type page's path once it is live with 20+ qualifying cards; until then tiles link to the section.
 export const EXP_SECTIONS = [
-  { key: "santa", label: "Meet Santa", short: "Santa", group: "xmas", q: "santa", page: "",
+  { key: "santa", label: "Meet Santa", h2: "Santa experiences and breakfast with Santa", short: "Santa", group: "xmas", q: "santa", page: "",
     match: (k) => k.has("santa"), intro: "Breakfast with Santa, Santa on a boat, Santa at the farm: visits you book ahead, so there is no line." },
   { key: "sleigh", label: "Sleigh rides, reindeer and Christmas farms", short: "Sleigh and reindeer", group: "xmas", q: "sleigh", page: "",
     match: (k, o) => k.has("animals") || (k.has("ride") && SLEIGH_RE.test((o && o.name) || "")), intro: "Horse-drawn sleighs, wagon rides through the lights and farms where kids can meet the reindeer." },
   { key: "cruise", label: "Christmas lights cruises and holiday boat rides", short: "Holiday cruise", group: "year", q: "boat", page: "",
     match: (k) => k.has("water"), intro: "Boat parades, lights cruises and harbor rides with cocoa. The Christmas version of a year-round favorite." },
-  { key: "workshop", label: "Gingerbread, wreath and ornament workshops", short: "Workshop", group: "year", q: "gingerbread", page: "",
+  { key: "workshop", label: "Gingerbread, wreath and ornament workshops", h2: "Gingerbread house, wreath and ornament workshops", short: "Workshop", group: "year", q: "gingerbread", page: "",
     match: (k) => k.has("craft"), intro: "Make something to take home: gingerbread houses, wreaths, ornaments and cookies." },
-  { key: "show", label: "Christmas shows and elf experiences", short: "Show", group: "year", q: "show", page: "",
+  { key: "show", label: "Christmas shows and elf experiences", h2: "Christmas shows for kids and elf experiences", short: "Show", group: "year", q: "show", page: "",
     match: (k) => k.has("show"), intro: "Elf academies, holiday shows and interactive experiences, mostly indoors." },
   { key: "lights", label: "Christmas lights tours", short: "Lights tour", group: "xmas", q: "lights", page: "",
     match: (k) => k.has("lights"), intro: "Trolleys, buses, carriages and walking routes through the best Christmas lights in town." },
@@ -150,9 +152,9 @@ export function audience(r, k) {
   const min = /all ages|any age/.test(a + " " + p) ? 0 : m ? +(m[1] || m[2]) : null;
   const adults = /21\+|18\+|adults? only|over 21|ages? 21|ages? 18/.test(a + " " + n + " " + p);
   const kids = /kid|child|youth|under free|and under|infant|lap bab/.test(p) || (min != null && min <= 12);
-  const out = new Set();
-  if (!adults && (min === 0 || (min != null && min <= 3) || /and under free|2 and under|lap bab|infant/.test(p) || k.has("santa"))) out.add("little");
-  if (!adults && (kids || k.has("santa") || k.has("animals") || k.has("craft"))) out.add("family");
+  const out = new Set(), teen = min != null && min > 12;
+  if (!adults && !teen && (min === 0 || (min != null && min <= 3) || /and under free|2 and under|lap bab|infant/.test(p) || k.has("santa"))) out.add("little");
+  if (!adults && !teen && (kids || k.has("santa") || k.has("animals") || k.has("craft"))) out.add("family");
   if (adults || (min != null && min >= 12) || /dinner|wine|cocktail|brew|bites & drinks|date night|sunset|romantic/.test(n) || (r.basis === "group" && k.has("water"))) out.add("date");
   return [...out].join(" ");
 }
@@ -217,10 +219,15 @@ export function expModel(D) {
   const ok = all.filter((o) => o.ok).sort(rank);
   // Picks: spread across sections, at most 2 from one section and 1 from one operator.
   const picks = [], perSec = new Map(), ops = new Set();
-  for (const o of ok) {
+  // Hand-picked first (src/experience-picks.js), in their order, while bookable; then the usual ranking fills the rest
+  const hand = ok.filter((o) => PICK_BY_ID.has(o.id)).sort((a, b) => PICK_BY_ID.get(a.id).order - PICK_BY_ID.get(b.id).order);
+  for (const o of [...hand, ...ok.filter((o) => !PICK_BY_ID.has(o.id))]) {
     if (picks.length >= PICKS) break;
     const s = o.sec || "-", op = o.operator || o.id;
-    if ((perSec.get(s) || 0) >= 2 || ops.has(op)) continue;
+    if (picks.includes(o) || ops.has(op) || (!PICK_BY_ID.has(o.id) && (perSec.get(s) || 0) >= 2)) continue;
+    // Dec 10 2026 (Matt: "is there anything in our picks that isn't kid friendly?"): picks are for families first, so
+    // nothing the listing marks teens or adults only (it can still show in its own section and under Date night)
+    if (/\bdate\b/.test(o.aud) && !/\b(family|little)\b/.test(o.aud)) continue;
     picks.push(o); perSec.set(s, (perSec.get(s) || 0) + 1); ops.add(op);
   }
   const used = new Set(picks.map((o) => o.id));
@@ -299,8 +306,9 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .rx .rx-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)!important;text-decoration:none!important;font:800 13.5px/1 "Nunito",sans-serif;cursor:pointer}
 .rx-chip:hover{border-color:var(--red)}
 .rx-chip small{font-weight:600;color:var(--mut);font-size:12.5px}
-.rtt-post.rtt-post .rx .rx-by{margin:14px 0 0!important;font-size:13.5px!important;color:var(--mut)}
-.rtt-post.rtt-post .rx .rx-by a{text-decoration:underline;text-underline-offset:2px}
+.rtt-post.rtt-post .rx .rx-by{margin:12px 0 0!important;font:400 12.5px/1.5 "Nunito",sans-serif!important;color:#6b625b;letter-spacing:.01em}
+.rtt-post.rtt-post .rx .rx-by a{color:inherit!important;text-decoration:underline dotted;text-decoration-color:rgba(107,98,91,.5);text-underline-offset:3px}
+.rx-by span{margin:0 4px;opacity:.6}
 .rx-s{margin:40px 0 0;scroll-margin-top:calc(var(--header-height,120px) + 12px)}
 .rtt-post.rtt-post .rx .rx-h2{margin:0 0 6px!important;font-weight:600!important;font-size:clamp(24px,3.8vw,32px)!important;line-height:1.15!important}
 .rtt-post.rtt-post .rx .rx-sub{margin:0 0 16px!important;color:var(--mut);max-width:68ch}
@@ -330,6 +338,19 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-fine{margin:10px 0 0;font-size:13px;color:var(--mut)}
 .rx-near[hidden]{display:none}
 .rx-lnk{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0;font:800 inherit;color:var(--grn);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rx-train{margin:18px 0 0;padding:20px;border-radius:20px;background:var(--grn);color:#fff}
+.rtt-post.rtt-post .rx .rx-train h2,.rtt-post.rtt-post .rx .rx-train h3{color:#fff!important;margin:0 0 8px!important}
+.rtt-post.rtt-post .rx .rx-train h3{font-size:18px!important;margin-top:16px!important}
+.rtt-post.rtt-post .rx .rx-train .rx-k{color:#f3d9a4!important;margin:0 0 4px}
+.rx-train p{margin:0 0 12px;line-height:1.55}
+.rtt-post.rtt-post .rx .rx-train a{color:#fff!important}
+.rx-tacts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.rtt-post.rtt-post .rx .rx-train .rx-tcta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--grn)!important;font-weight:800;text-decoration:none;line-height:1.25;padding-top:8px;padding-bottom:8px}
+.rx-tlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rx-tlist li{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1)}
+.rx-tlist a{font-weight:800}
+.rx-tlist small{display:block;opacity:.85;font-size:14px;margin-top:2px}
+.rx-train :focus-visible{outline:3px solid #f3d9a4;outline-offset:2px}
 .rx-near{margin:18px 0 0;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line)}
 .rtt-post.rtt-post .rx .rx-near h2{margin:0 0 10px!important;font-size:22px!important}
 .rx-band{margin:40px 0 0;padding:22px;border-radius:22px;background:#172235;color:#fff}
@@ -341,6 +362,10 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .rx .rx-qa p{margin:0!important;color:#4a423c;max-width:70ch}
 .rtt-post.rtt-post .rx .rx-qa a{color:var(--red)!important;text-decoration:underline;text-underline-offset:2px}
 .rx-show{display:none}
+.rx-why{margin:4px 0 2px!important;padding:12px 14px!important;border-radius:14px;background:#f6f1e8;display:grid;gap:8px}
+.rx-why>div{margin:0}
+.rtt-post.rtt-post .rx .rx-why dt{margin:0!important;font:800 11.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--grn)}
+.rtt-post.rtt-post .rx .rx-why dd{margin:2px 0 0!important;font:400 14.5px/1.5 "Nunito",sans-serif!important;color:#3d3631}
 .rx-vb{margin:14px auto 0;text-align:center;min-height:90px}.rx-vb>div{display:inline-block}
 @media (max-width:759px){.rx-vb--top{display:none}}
 .rx-rail{display:none}
@@ -420,12 +445,17 @@ function agesText(a) {
   if (!a) return "";
   return /^all\b|^any\b|^adults?\b|\bages?\b|\+|^kids|^family/i.test(a) ? a.charAt(0).toUpperCase() + a.slice(1) : `Ages ${a}`;
 }
+// "Dec 10" for the soft byline (the full date stays in the datetime attribute and the structured data)
+const shortUpd = (at) => new Date(at.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 export const cardId = (o) => "x-" + o.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
 function bookHref(o, from) { return `${BOOK}${encodeURIComponent(o.id)}?from=${encodeURIComponent(from)}`; }
 const partnerName = (p) => p === "fareharbor" ? "FareHarbor" : p === "viator" ? "Viator" : "the operator";
 function sectionOf(key) { return EXP_SECTIONS.find((s) => s.key === key); }
 
 let GUIDE_NAMES = new Map();
+function whyHtml(n) {
+  return `<dl class="rx-why"><div><dt>Why we picked it</dt><dd>${esc(n.why)}</dd></div><div><dt>Best for</dt><dd>${esc(n.best)}</dd></div><div><dt>Good to know</dt><dd>${esc(n.know)}</dd></div></dl>`;
+}
 function cardHtml(o, from) {
   const s = sectionOf(o.sec), href = bookHref(o, from), img = image(o.image);
   const facts = [priceText(o), o.duration, agesText(o.ages), `Next date ${shortDate(o.next)}`].filter(Boolean);
@@ -435,8 +465,9 @@ function cardHtml(o, from) {
 ${img ? `<a class="rx-img" ${attrs} tabindex="-1" aria-hidden="true"><img src="${esc(img)}" width="560" height="315" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>` : ""}
 <div class="rx-body"><p class="rx-k">${esc(s ? s.short : "Experience")} · ${esc(String(o.place || "").replace(/^Near /, "near "))}</p>
 <h3 class="rx-n">${esc(o.name)}</h3>
-<p class="rx-b">${esc(o.blurb)}</p>
+${from === "exp_picks" && PICK_BY_ID.has(o.id) ? "" : `<p class="rx-b">${esc(o.blurb)}</p>`}
 ${o.operator ? `<p class="rx-op">By ${esc(o.operator)}</p>` : ""}
+${from === "exp_picks" && PICK_BY_ID.has(o.id) ? whyHtml(PICK_BY_ID.get(o.id)) : ""}
 <ul class="rx-facts">${few}${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
 <div class="rx-acts"><a class="rx-go" ${attrs}>${esc(o.cta || "Get tickets")}<span class="rx-sr"> for ${esc(o.name)} on ${partnerName(o.provider)} (opens in a new tab)</span></a>${o.city_path && GUIDE_NAMES.get(o.city_path) ? `<a class="rx-city" href="${esc(o.city_path)}">More in ${esc(GUIDE_NAMES.get(o.city_path))}</a>` : ""}</div></div></article></li>`;
 }
@@ -467,6 +498,17 @@ export function faq(M) {
     `Yes. When we last checked, ${fmtN(T.beforeXmas)} of them still had open dates before Christmas Eve. The most popular nights, usually the weekends before Christmas, sell out first, so book those early.`]);
   qa.push(["What are the most popular Christmas experiences?",
     `By how many you can book: ${top.map((s) => `${s.label} (${fmtN(s.n)})`).join(", ")}. On this page we pick the ones we would book ourselves, for kids, families and couples.`]);
+  const santaAll = M.all.filter((o) => o.k.has("santa"));
+  const bfast = santaAll.filter((o) => /breakfast|brunch|pancake/i.test(o.name)).length;
+  if (bfast) qa.push(["Where can we have breakfast with Santa?",
+    `We list ${plural(bfast, "breakfast or brunch with Santa", "breakfasts and brunches with Santa")} you can book, and ${fmtN(santaAll.length - bfast)} other Santa visits, from Santa on a boat to Santa at the farm. See <a href="#santa">Santa experiences</a> above, or search your city to see the ones near you.`]);
+  if (S.show && S.show.n) qa.push(["What Christmas shows can kids see?",
+    `${fmtN(S.show.n)} Christmas shows and elf experiences are open to book, from magic shows and elf experiences to A Christmas Carol. See <a href="#show">Christmas shows for kids</a> above.`]);
+  const dates = M.all.filter((o) => /\bdate\b/.test(o.aud)).length;
+  if (dates) qa.push(["What are good Christmas date night ideas?",
+    `Evening Christmas lights tours, holiday food and dinner tours, and Christmas shows. Tap Date night in the filter at the top of this page to see the ${fmtN(dates)} experiences that suit an evening for two.`]);
+  if (M.giftN) qa.push(["Can I give a Christmas experience as a gift?",
+    `Yes. Book a date in the new year and wrap the confirmation. ${fmtN(M.giftN)} experiences here have dates from January on, from boat rides and shows to workshops and tours.${M.gifts && M.gifts.length >= MIN_SECTION ? ` See <a href="#gift">Give an experience</a>.` : ""}`]);
   qa.push(["Are Christmas train rides on this page?",
     `No. Christmas trains have their own guide: <a href="/christmas-train-rides">every Christmas train ride near you</a>, with dates, times and prices for each ride.`]);
   qa.push(["How do you choose these experiences?",
@@ -481,7 +523,7 @@ export function bodyHtml(M, opts = {}) {
   const year = M.sections.filter((s) => s.group === "year" && s.n > 0);
   const printed = M.sections.filter((s) => s.printed);
   const nTop = M.countries.slice(0, 4).map(([c, n]) => `${CC[c] || c} (${fmtN(n)})`);
-  const h1 = sea.on ? `Christmas Experiences <em>Near You</em>` : `Plan Next Christmas: <em>Experiences Worth Booking Early</em>`;
+  const h1 = sea.on ? `Christmas Experiences to Book <em>Near You</em>` : `Christmas Experiences ${sea.year}: <em>Plan Ahead</em>`;
   const deck = sea.on
     ? `Lights tours, Santa visits, sleigh rides, holiday cruises and workshops you can book now, for kids, families and couples. Picked by Kelsey and Matt, the parents behind Rally Takes the Train.`
     : `Lights tours, Santa visits, sleigh rides and holiday cruises sell out every December. Here is what is open now, and how to hear first when next season's dates go on sale.`;
@@ -500,7 +542,7 @@ export function bodyHtml(M, opts = {}) {
 <a class="rx-q" href="/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="exp_hero">${SEARCH_SVG}<span class="rx-qt">Search a city or ZIP<small>, or lights, Santa, sleigh</small></span></a>
 <button class="rx-btn" type="button" data-rx-near>Near me</button></div>
 <ul class="rx-chips rx-chips--jump" aria-label="Jump to a section">${printed.map((s) => `<li><a class="rx-chip" href="#${s.key}">${esc(s.short)}</a></li>`).join("")}${M.gifts.length >= MIN_SECTION ? `<li><a class="rx-chip" href="#gift">Give an experience</a></li>` : ""}<li><a class="rx-chip" href="#places">By city</a></li></ul>
-<p class="rx-by">By <a href="/our-story">Kelsey and Matt Cecil</a>. Updated <time datetime="${esc(M.at)}">${upd}</time>. We earn a commission when you book through our links, at no extra cost to you.</p>
+<p class="rx-by">Picked by <a href="/our-story">Kelsey and Matt</a> <span aria-hidden="true">·</span> Updated <time datetime="${esc(M.at)}">${shortUpd(M.at)}</time> <span aria-hidden="true">·</span> We may earn a small commission when you book, at no cost to you</p>
 </header>
 <aside class="rx-vb rx-vb--top" aria-label="Advertisement">${vbanner(728, 90, "banner3")}</aside>
 <aside class="rx-rail rx-rail--l" aria-label="Advertisement">${vbanner(120, 600, "banner3")}</aside>
@@ -510,11 +552,16 @@ export function bodyHtml(M, opts = {}) {
 <div class="rx-fg" role="group" aria-labelledby="rx-fl-a"><span id="rx-fl-a">Who</span>${[["", "Anyone"], ["little", "Little kids"], ["family", "Families"], ["date", "Date night"]].map(([k, l]) => `<button type="button" class="rx-chip" data-rx-a="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
 <p class="rx-fine" data-rx-fcount aria-hidden="true"></p></div>
 <p class="rx-fcm" data-rx-fcm role="status" aria-live="polite"></p>
+${sea.on ? `<section class="rx-train" id="train" aria-labelledby="rx-h-train"><p class="rx-k">Our number 1 recommendation</p>
+<h2 class="rx-h2" id="rx-h-train">Book a Christmas train ride</h2>
+<p>If you book one Christmas experience this year, make it a Christmas train. Most bring Santa on board, with cocoa, carols or a story on the way, and the lights go by outside the window. Rally Takes the Train started with our corgi riding the train to see his grandparents, so trains are where our Christmas begins. Many rides sell out, so book early.</p>
+<div class="rx-tacts"><a class="rx-tcta" href="/christmas-train-rides" data-rx-train-cta>Find Christmas trains near me →</a><a href="/blog/christmas-train-rides-by-state">Christmas trains by state</a></div>
+<div data-rx-train-out aria-live="polite"></div></section>` : ""}
 <section class="rx-near" id="near" hidden aria-live="polite" aria-labelledby="rx-h-near"><h2 class="rx-h2" id="rx-h-near">Christmas experiences near you</h2><p class="rx-sub" data-rx-near-sub></p><div data-rx-near-out></div></section>
 ${sea.on ? "" : notify}
 
 ${M.picks.length ? `<section class="rx-s" id="picks" aria-labelledby="rx-h-picks"><h2 class="rx-h2" id="rx-h-picks">Our picks this week</h2>
-<p class="rx-sub">The experiences we would book first right now. Every one still has dates open.</p>
+<p class="rx-sub">Picked by hand from ${fmtN(T.n)} experiences: what makes each one worth it, who it suits, and the one thing to know before you book. We read every listing ourselves, and every pick still has dates open.</p>
 <ul class="rx-cards">${M.picks.map((o) => cardHtml(o, "exp_picks")).join("")}</ul></section>` : ""}
 
 <section class="rx-s" id="types" aria-labelledby="rx-h-types"><h2 class="rx-h2" id="rx-h-types">Experiences you can only do at Christmas</h2>
@@ -523,7 +570,7 @@ ${M.picks.length ? `<section class="rx-s" id="picks" aria-labelledby="rx-h-picks
 <h2 class="rx-h2" style="margin-top:28px!important">The Christmas version of year-round favorites</h2>
 <ul class="rx-tiles">${year.map(tileHtml).join("")}</ul></section>
 
-${printed.map((s) => fold(s.key, s.label, `${esc(s.intro)} ${fmtN(s.n)} to book in ${plural(s.countries, "country", "countries")}${s.usMedian ? `, about ${money(s.usMedian, "USD")} a person in the US` : ""}.`, s.cards, `<ul class="rx-cards rx-cards--sec">${s.cards.map((o) => cardHtml(o, "exp_" + s.key)).join("")}</ul>
+${printed.map((s) => fold(s.key, s.h2 || s.label, `${esc(s.intro)} ${fmtN(s.n)} to book in ${plural(s.countries, "country", "countries")}${s.usMedian ? `, about ${money(s.usMedian, "USD")} a person in the US` : ""}.`, s.cards, `<ul class="rx-cards rx-cards--sec">${s.cards.map((o) => cardHtml(o, "exp_" + s.key)).join("")}</ul>
 ${s.cards.length > 3 ? `<button class="rx-show" type="button" data-rx-show aria-expanded="false">Show ${s.cards.length - 3} more</button>` : ""}
 ${s.cities && s.cities.length ? `<p class="rx-cl">${esc(s.short)} experiences by city:</p><ul class="rx-chips rx-chips--sm">${s.cities.map((c) => `<li><a class="rx-chip" href="${esc(c.path)}">${esc(c.name)} <small>${fmtN(c.n)}</small></a></li>`).join("")}</ul>` : ""}
 ${s.page ? `<a class="rx-more" href="${esc(s.page)}">See all ${fmtN(s.n)} ${esc(s.label.toLowerCase())} →</a>` : `<a class="rx-more" href="/christmas-events-for-kids?q=${encodeURIComponent(s.q)}" data-rtt-ss-open data-rtt-ss-q="${esc(s.q)}" data-rtt-ss-how="exp_more" role="button" aria-haspopup="dialog">Find ${esc(s.short.toLowerCase())} experiences near you →</a>`}`)).join("\n")}
@@ -580,7 +627,12 @@ if(nb){nb.disabled=true;nb.textContent='Finding you…'}ga('experience_near',{})
 navigator.geolocation.getCurrentPosition(function(p){get('?lat='+p.coords.latitude.toFixed(2)+'&lng='+p.coords.longitude.toFixed(2),true).then(function(){if(nb){nb.disabled=false;nb.textContent='Near me'}box.scrollIntoView({behavior:'smooth',block:'start'})}).catch(function(){if(nb){nb.disabled=false;nb.textContent='Near me'}})},
 function(){if(nb){nb.disabled=false;nb.textContent='Near me'}box.hidden=false;out.innerHTML='<p>No problem. Search your city or ZIP instead.</p>'},{timeout:10000,maximumAge:600000})}
 if(nb)nb.addEventListener('click',exactLoc);
-var started=0;function auto(){if(started)return;started=1;get('',false).catch(function(){})}
+function trains(){var tb=R.querySelector('[data-rx-train-out]');if(!tb)return;
+fetch('/christmas-train-rides/near.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.stName||!j.stRides||!j.stRides.length)return;
+var li=j.stRides.map(function(t){var f=[t.town,t.mi?('about '+t.mi+' miles away'):'',t.when,t.price,t.sold?'Sold out':''].filter(Boolean).join(' · ');return '<li><a href="'+e(t.url)+'">'+e(t.name)+'</a>'+(t.polar&&!/polar/i.test(t.name)?' (The Polar Express)':'')+'<small>'+e(f)+'</small></li>'}).join('');
+tb.innerHTML='<h3>Christmas trains in '+e(j.stName)+'</h3><ul class="rx-tlist">'+li+'</ul><div class="rx-tacts" style="margin-top:12px"><a class="rx-tcta" href="'+e(j.guide)+'">All '+e(j.stN)+' Christmas trains in '+e(j.stName)+' →</a><a href="'+e(j.weekend)+'">Christmas trains in '+e(j.stName)+' this weekend</a></div>';
+ga('experience_trains_shown',{st:j.stName,n:j.stN})}).catch(function(){})}
+var started=0;function auto(){if(started)return;started=1;get('',false).catch(function(){});trains()}
 if('requestIdleCallback' in window)requestIdleCallback(auto,{timeout:1500});else setTimeout(auto,600);
 var W='',A='',fc=R.querySelector('[data-rx-fcount]');
 function apply(){var shown=0,tot=0;[].forEach.call(R.querySelectorAll('.rx-cards>li[data-w]'),function(li){var ok=(!W||(' '+li.getAttribute('data-w')+' ').indexOf(' '+W+' ')>-1)&&(!A||(' '+li.getAttribute('data-a')+' ').indexOf(' '+A+' ')>-1);li.classList.toggle('rx-off',!ok);tot++;if(ok)shown++});
@@ -613,11 +665,11 @@ msg.textContent=j&&j.ok?'Thank you. We will email you when the new season opens.
 
 // ---------- structured data ----------
 // One node per experience printed on the page, and only those: markup has to match what a reader can see.
-export function tripLd(o, url) {
+export function tripLd(o, url, isPick) {
   const sec = sectionOf(o.sec), img = image(o.image);
   const place = String(o.place || "").replace(/^(Near|Outside) /i, "");
   const node = {
-    "@type": "TouristTrip", "@id": url + "#" + cardId(o), name: o.name, description: o.blurb, url: url + "#" + cardId(o),
+    "@type": "TouristTrip", "@id": url + "#" + cardId(o), name: o.name, description: (isPick && PICK_BY_ID.has(o.id)) ? PICK_BY_ID.get(o.id).why : o.blurb, url: url + "#" + cardId(o),
     ...(img ? { image: img } : {}),
     ...(sec ? { touristType: sec.label } : {}),
     ...(o.operator ? { provider: { "@type": "Organization", name: o.operator } } : {}),
@@ -645,7 +697,7 @@ export function ldJson(M, url) {
   for (const l of lists) for (const o of l.items) if (!seen.has(o.id)) { seen.add(o.id); shown.push(o); }
   const strip = (h) => String(h).replace(/<[^>]+>/g, "");
   const graph = [
-    { "@type": "CollectionPage", "@id": url + "#page", url, name: M.season.on ? "Christmas Experiences Near You" : "Plan Next Christmas: Experiences Worth Booking Early",
+    { "@type": "CollectionPage", "@id": url + "#page", url, name: h1Text(M),
       description: describe(M), dateModified: M.at, inLanguage: "en-US", isPartOf: { "@id": SITE + "/#website" },
       about: M.sections.filter((s) => s.n).map((s) => ({ "@type": "Thing", name: s.label })),
       author: [{ "@type": "Person", name: "Kelsey Cecil", url: SITE + "/our-story" }, { "@type": "Person", name: "Matt Cecil", url: SITE + "/our-story" }],
@@ -653,21 +705,29 @@ export function ldJson(M, url) {
     { "@type": "BreadcrumbList", "@id": url + "#crumbs", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Christmas experiences", item: url }] },
     ...lists.map((l) => ({ "@type": "ItemList", "@id": url + "#list-" + l.key, name: l.name, numberOfItems: l.items.length,
       itemListElement: l.items.map((o, i) => ({ "@type": "ListItem", position: i + 1, item: { "@id": url + "#" + cardId(o) } })) })),
-    ...shown.map((o) => tripLd(o, url)),
+    ...shown.map((o) => tripLd(o, url, M.picks.includes(o))),
     { "@type": "FAQPage", "@id": url + "#questions", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
   ];
   return `<script type="application/ld+json" id="rtt-rx-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
 }
 
+// Dec 10 2026 (Matt: "use super metrics to improve the seo title and description ... and h1"). Search Console, last 28
+// days: "christmas experiences near me" (292 impressions, no page of ours owns it, average position 7.4),
+// "christmas experience" (72), "christmas experience 2026" (43), "christmas experiences for kids near me" (48). The much
+// bigger "christmas activities near me" (8,221) and "christmas things to do near me" (2,133) are local searches the city
+// guides already rank for (Pittsburgh, Cincinnati, Columbus and others), so this page does not chase them: it takes
+// "experiences", the year, and "to book" (paid things you reserve), which keeps it apart from the free events pages.
+// Titles stay under 60 characters and descriptions under 160, so Google shows them whole.
 export function describe(M) {
   const T = M.total;
   return M.season.on
-    ? `${fmtN(T.n)} Christmas experiences in ${plural(T.countries, "country", "countries")}: lights tours, Santa, sleigh rides, holiday cruises and workshops for kids, families and couples, with prices, dates and our picks.`
-    : `Plan next Christmas: lights tours, Santa, sleigh rides and holiday cruises for kids, families and couples, and how to hear first when ${M.season.year} dates open.`;
+    ? `${fmtN(T.n)} Christmas experiences to book for kids, families and couples: lights tours, Santa, sleigh rides and holiday cruises. See what is open this weekend.`
+    : `Plan Christmas ${M.season.year}: lights tours, Santa, sleigh rides and holiday cruises for kids, families and couples, and how to hear first when dates open.`;
 }
 export function title(M) {
-  return M.season.on ? "Christmas Experiences Near You: Lights Tours, Santa & Sleigh Rides" : `Christmas ${M.season.year} Experiences: Lights Tours, Santa & Sleigh Rides`;
+  return M.season.on ? `Christmas Experiences Near Me ${M.season.year}: Tours, Santa & Lights` : `Christmas Experiences ${M.season.year}: Lights Tours, Santa & More`;
 }
+export const h1Text = (M) => M.season.on ? "Christmas Experiences to Book Near You" : `Christmas Experiences ${M.season.year}: Plan Ahead`;
 
 // ---------- markdown twin ----------
 export function markdown(M) {
@@ -676,6 +736,7 @@ export function markdown(M) {
   out.push(`# ${title(M)}`, "", `By Kelsey and Matt Cecil, the parents behind Rally Takes the Train. Updated ${longDate(M.at.slice(0, 10))}.`, "",
     `${fmtN(T.n)} Christmas experiences in ${plural(T.countries, "country", "countries")}${M.season.on ? `, ${fmtN(T.beforeXmas)} still bookable before Christmas` : ""}. Christmas train rides are in a separate guide: ${SITE}/christmas-train-rides`, "",
     "We earn a commission when you book through our links, at no extra cost to you.", "");
+  if (M.season.on) out.push("## Our number 1 recommendation: book a Christmas train ride", "", `If you book one Christmas experience this year, make it a Christmas train. Most bring Santa on board, with cocoa, carols or a story on the way. Find Christmas train rides near you: ${SITE}/christmas-train-rides (by state: ${SITE}/blog/christmas-train-rides-by-state).`, "");
   if (M.picks.length) out.push("## Our picks this week", "", ...M.picks.map(line), "");
   out.push("## Experiences by type", "", ...M.sections.filter((s) => s.n).map((s) => `- ${s.label}: ${fmtN(s.n)} to book in ${s.countries} countries${s.usMedian ? `, about ${money(s.usMedian, "USD")} a person in the US` : ""}`), "");
   for (const s of M.sections.filter((x) => x.printed)) out.push(`## ${s.label}`, "", s.intro, "", ...s.cards.map(line), "");
