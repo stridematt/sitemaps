@@ -14,7 +14,13 @@ visitor's city found automatically, mobile first, and "we can collapse and have 
    v8). Phones get a bottom sheet (swipe the photo down or tap the arrow to tuck it away); computers get a panel in the
    bottom right corner. In order:
    - the family photo with "Hi, we're Matt and Kelsey, and these are our two kids, Holden and Clara";
-   - two lines of hello, with "Read our story" for the rest (the corgi book, Kelsey's parents, Rally);
+   - the hello leads with the story (Dec 9, Matt: "lead with Rally Takes the Train started ... make it more
+     authentic"): Kelsey's mom dreamed of a picture book about Rally and never got to write it; Kelsey wrote it in her
+     memory and the site grew from it. Then why: parents and Christmas lovers sharing the book and helping families
+     find the best Christmas events near them. "Read our story" opens /our-story;
+   - Share Rally Takes the Train: "Share" opens the device's own share sheet (every app on the phone), plus text
+     buttons for Facebook, X, Pinterest (with the family photo), WhatsApp, Email and Copy link. Each link is tagged
+     utm_source=<network>&utm_medium=social&utm_campaign=popup_share; GA4 gets the recommended `share` event (method);
    - the email form: one field, because the city is already filled in ("Events near San Diego, CA · Change");
    - "This week near San Diego": three real events (this weekend first), the closest Christmas train (rides that book
      on the site, the commission rides, first; never a Polar Express ride) and Christmas Live videos filmed nearby;
