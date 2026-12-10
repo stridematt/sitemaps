@@ -119,6 +119,8 @@ export const FLAGSHIP_PAGES = [
   "/arizona-events/east-valley/best-christmas-activities",
   "/arizona-events/west-valley/best-christmas-activities",
   "/arizona-events/best-christmas-activities",
+  // Dec 10 2026: Utah (state autopilot): the state guide (docs/utah-regions.md)
+  "/utah-events/best-christmas-activities",
   // Dec 10 2026: Idaho (state autopilot): the state guide (docs/idaho-regions.md)
   "/idaho-events/best-christmas-activities",
   // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md)
