@@ -1,0 +1,4626 @@
+{
+"/new-york-events/long-island/best-christmas-activities": [
+{
+"slug": "christmasland-indoor-christmas-experience-at-tanger-outlets-deer-park-ny",
+"raw_name": "ChristmasLand Indoor Christmas Experience at Tanger Outlets Deer Park",
+"town": "Deer Park",
+"tag": "Santa visit",
+"venue": "ChristmasLand at Tanger Outlets Deer Park",
+"street": "Via La Scala Suite 900",
+"loc": "Deer Park",
+"zip": "11729",
+"d": [
+[
+"2026-11-13",
+"10:00",
+"20:00",
+"2026-12-27"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, December 27, 2026, 10 am to 8 pm (Timed entry every 30 minutes, from 4 pm on weeknights and 10 am on weekends; open Wednesday to Sunday in December.)",
+"cost": "General admission $35 for ages 3 and up",
+"free": false,
+"ages": "All ages, children under 3 free",
+"body": [
+"ChristmasLand is a 20,000 square foot indoor Christmas walk through on the second floor of Tanger Outlets Deer Park, now in its sixth season. The host describes themed rooms and photo sets, including giant ornaments, a holiday cabin, a classic Christmas living room and a room of glowing inflatables, with Santa and every photo included in the ticket.",
+"Families book a timed entry slot and then stay as long as they like, with most spending 45 minutes to an hour and a half. General admission is $35 for ages 3 and up, children under 3 are free, bundles of 4, 6 or 8 tickets start at $28 a guest, and parking is free."
+],
+"tip": "Book a timed slot online and use a family bundle for the lowest per guest price, since the host lists bundles from $28.",
+"host": [
+"ChristmasLand NY",
+"https://christmaslandny.com/tickets/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "ChristmasLand Indoor Christmas Experience at Tanger Outlets Deer Park",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Via La Scala Suite 900, Deer Park, NY 11729",
+"from": "/christmas-events/bay-shore-ny"
+},
+{
+"slug": "triple-plays-school-break-swim-skate-and-sports-freeport-ny",
+"raw_name": "Triple Plays School Break Swim, Skate and Sports",
+"town": "Freeport",
+"tag": "Holiday break swim and skate",
+"venue": "Freeport Recreation Center",
+"street": "130 East Merrick Road",
+"loc": "Freeport",
+"zip": "11520",
+"d": [
+[
+"2026-12-28",
+"12:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Monday, December 28 to Thursday, December 31, 2026, 12 to 4 pm daily",
+"cost": "$8, skates included",
+"free": false,
+"ages": "All ages; kids 12 and under need an adult",
+"body": [
+"One $8 fee covers swimming, skating with rental skates included, and shooting hoops, so kids can bounce between all three. It is a handy rainy-day plan once the presents are open."
+],
+"tip": "Bring your own basketball and swim gear, and note that every person entering pays the fee, adults included.",
+"host": [
+"Freeport Recreation Center",
+"https://www.freeportny.gov/DocumentCenter/View/15087"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Triple Plays School Break Swim, Skate and Sports in Freeport",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "130 East Merrick Road, Freeport, NY 11520",
+"from": "/christmas-events/freeport-ny"
+},
+{
+"slug": "the-pigeon-gets-a-big-time-holiday-extravaganza-at-long-island-garden-city-ny",
+"raw_name": "The Pigeon Gets a Big Time Holiday Extravaganza at Long Island Children's Museum",
+"town": "Garden City",
+"tag": "Holiday show",
+"venue": "Long Island Children's Museum Theater",
+"street": "11 Davis Avenue",
+"loc": "Garden City",
+"zip": "11530",
+"d": [
+[
+"2026-11-27",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-11-27",
+"13:00",
+"14:00",
+""
+],
+[
+"2026-11-28",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-11-28",
+"13:00",
+"14:00",
+""
+],
+[
+"2026-11-29",
+"14:15",
+"15:15",
+""
+],
+[
+"2026-12-01",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-01",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-02",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-02",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-03",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-03",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-04",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-04",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-05",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-05",
+"13:00",
+"14:00",
+""
+],
+[
+"2026-12-09",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-09",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-10",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-10",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-11",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-11",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-16",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-16",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-17",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-17",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-18",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-18",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"14:00",
+""
+],
+[
+"2026-12-22",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-22",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-23",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-23",
+"12:00",
+"13:00",
+""
+],
+[
+"2026-12-28",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-28",
+"13:00",
+"14:00",
+""
+],
+[
+"2026-12-30",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-30",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 30, 2026 (19 dates) (37 showtimes from November 27 to December 30; the museum lists each one.)",
+"cost": "Theater only $16",
+"free": false,
+"ages": "Families with young children",
+"body": [
+"The Long Island Children&rsquo;s Museum Theater stages The Pigeon Gets a Big Time Holiday Extravaganza, a new musical party based on Mo Willems&rsquo; books, with 37 showtimes from November 27 through December 30, 2026. The Unlimited Squirrels deck the halls, Elephant and Piggie arrive ready to celebrate, and the Pigeon may run all the way to the North Pole.",
+"The museum prices theater-only tickets at $16 for adults and children, $10 for members, and $12 for non-members who also buy general admission. Shows run about an hour. Weekday shows start at 10:15 am and noon, weekends and some school days at 11 am and 1 pm, and a few dates have sold out."
+],
+"tip": "Pick a showtime on the museum&rsquo;s ticket page early, since the 10:15 am show on December 18 is already sold out.",
+"host": [
+"Long Island Children&rsquo;s Museum",
+"https://longislandchildrensmuseum.ticketing.veevartapp.com/tickets/view/list/the-pigeon-gets-a-big-time-holiday-extravaganza"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Pigeon Gets a Big Time Holiday Extravaganza at Long Island Children&rsquo;s Museum in Garden City",
+"ty": "show history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "11 Davis Avenue, Garden City, NY 11530",
+"from": "/christmas-events/garden-city-ny"
+},
+{
+"slug": "hempstead-winter-wonderland-at-denton-green-ny",
+"raw_name": "Hempstead Winter Wonderland at Denton Green",
+"town": "Hempstead",
+"tag": "Santa visit",
+"venue": "Denton Green",
+"street": "99 James A. Garner Way",
+"loc": "Hempstead",
+"zip": "11550",
+"d": [
+[
+"2026-12-18",
+"16:30",
+"",
+""
+]
+],
+"when": "Friday, December 18, 2026, 4:30 pm (The village announcement lists a 4:30 pm start and gives 516-478-6286 for more information.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Village of Hempstead invites families to its Winter Wonderland on Friday, December 18, 2026, starting at 4:30 pm at Denton Green, 99 James A. Garner Way. The village announcement promises a chance to meet Santa, free toy giveaways, holiday treats and more, and it is posted on the village&rsquo;s own website.",
+"Denton Green sits beside Hempstead Village Hall, the same site as the village tree and menorah lighting earlier in December. The announcement does not give an end time, so families can plan to arrive near the 4:30 pm start and check the village calendar if the schedule changes."
+],
+"tip": "Come near 4:30 pm for the toy giveaway and Santa visit, since the village has not posted an end time.",
+"host": [
+"Village of Hempstead",
+"https://www.villageofhempstead.org/CivicAlerts.aspx?AID=697"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Hempstead Winter Wonderland at Denton Green",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "99 James A. Garner Way, Hempstead, NY 11550",
+"from": "/christmas-events/hempstead-ny"
+},
+{
+"slug": "luminocity-holiday-lights-festival-east-meadow-ny",
+"raw_name": "LuminoCity Holiday Lights Festival",
+"town": "East Meadow",
+"tag": "Holiday lights",
+"venue": "Eisenhower Park",
+"street": "1899 Hempstead Tpke",
+"loc": "East Meadow",
+"zip": "11554",
+"d": [
+[
+"2026-11-11",
+"16:30",
+"21:30",
+"2027-01-03"
+]
+],
+"when": "Wednesday, November 11, 2026 to Sunday, January 3, 2027 (nightly; closed Thanksgiving, Dec 24 and 25, and Mondays and Tuesdays before Dec 14), 4:30 to 9:30 pm",
+"cost": "General $29 to $33, child ages 4 to 12 $22 to $26, before taxes and fees",
+"free": false,
+"ages": "Child ticket for ages 4 to 12",
+"body": [
+"Visitors stroll about 14 acres of lights split into four worlds called Festive Wonderwood, Dino Safari, Holidayville and Tundra Twilight. Over 100 glowing and animatronic creatures line the paths, and a 40-foot Christmas tree anchors the display.",
+"Kids can bounce inside a 20-foot Santa inflatable, pose at themed photo spots and meet Santa on select weekends. A holiday train ride is planned, with online reservations to come. Theme nights include Lumi and Me on Nov 21, Cosplay on Dec 5 and Ugly Sweater on Dec 19. Doors open at 4:30 pm with last entry at 9 pm, and parking is free. Ticket prices are higher at peak times, and child tickets cover ages 4 to 12."
+],
+"tip": "The festival is closed Thanksgiving Day, Christmas Eve and Christmas Day, and on Mondays and Tuesdays before Dec 14. Dress warmly for a long outdoor walk.",
+"host": [
+"LuminoCity Festival",
+"https://www.luminocityfestival.com/events/new-york-holiday-lights"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "LuminoCity Holiday Lights Festival in East Meadow",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1899 Hempstead Tpke, East Meadow, NY 11554",
+"from": "/christmas-events/hempstead-ny"
+},
+{
+"slug": "nassau-county-holiday-light-show-at-nassau-coliseum-uniondale-ny",
+"raw_name": "Nassau County Holiday Light Show at Nassau Coliseum",
+"town": "Uniondale",
+"tag": "Christmas lights",
+"venue": "Nassau Veterans Memorial Coliseum",
+"street": "1255 Hempstead Turnpike",
+"loc": "Uniondale",
+"zip": "11553",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+""
+],
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-11-29",
+"",
+"",
+""
+],
+[
+"2026-12-03",
+"",
+"",
+""
+],
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-10",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+],
+[
+"2026-12-25",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+],
+[
+"2026-12-29",
+"",
+"",
+""
+],
+[
+"2026-12-30",
+"",
+"",
+""
+],
+[
+"2026-12-31",
+"",
+"",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 31, 2026 (25 dates) (Select nights; the coliseum lists every date, and the show was closed on Thanksgiving.)",
+"cost": "From $35 per carload",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Nassau County Holiday Light Show is a new drive-through light show at Nassau Veterans Memorial Coliseum in Uniondale, running select nights from late November through December 31, 2026. The coliseum describes a full mile of animated seasonal scenes and light displays that take 20 to 25 minutes to drive, with lights synchronized to classic holiday tunes.",
+"Drivers tune the car radio to the frequency given at the entrance, so the music plays inside the car. General admission is $35 per carload for one chosen date, and a $55 Flex Pass covers any night while it is offered. The coliseum says gate tickets may be available but prices can change and availability is not guaranteed."
+],
+"tip": "Buy the carload ticket for your date ahead of time and tune the radio as soon as the attendant gives you the frequency.",
+"host": [
+"Nassau Veterans Memorial Coliseum",
+"https://boldmedia.ticketspice.com/nassau-county-holiday-light-show"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Nassau County Holiday Light Show at Nassau Coliseum in Uniondale",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1255 Hempstead Turnpike, Uniondale, NY 11553",
+"from": "/christmas-events/hempstead-ny"
+},
+{
+"slug": "huntington-holiday-spectacular-ny",
+"raw_name": "Huntington Holiday Spectacular",
+"town": "Huntington",
+"tag": "Christmas lights",
+"venue": "Huntington Holiday Spectacular",
+"street": "12 Wall Street",
+"loc": "Huntington",
+"zip": "11743",
+"d": [
+[
+"2026-11-28",
+"12:00",
+"22:00",
+"2026-12-20"
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, December 20, 2026, noon to 10 pm (Tree lighting Saturday, November 28 at about 6:30 pm; light shows run every hour for 30 minutes (Monday to Thursday 5 to 9 pm, Friday 5 to 10 pm, Saturday noon to 10 pm, Sunday noon to 9 pm); Santa visits on dates the host lists, including Sunday, December 20, noon to 4 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Huntington Holiday Spectacular tree lighting starts around 6:30 p.m. on Saturday, Nov 28, 2026 in Huntington Village, right after the Huntington Holiday Parade. The Huntington Village BID lists it as free, with the schedule running to about 10 p.m.",
+"The musical guest is the Northwell Health Nurse Choir, the America&rsquo;s Got Talent Golden Buzzer finalists. The listing gives the address as 12 Wall Street and asks families to bring the kids. Parking is not covered on the event page, though Huntington Matters has a separate listing for free holiday parking in the village."
+],
+"tip": "Arrive well before 6:30 pm for the November 28 tree lighting, and RSVP on the host&rsquo;s website for the Santa date you pick.",
+"host": [
+"Huntington Village BID",
+"https://huntingtonmatters.com/events/huntington-holiday-spectacular-tree-lighting-celebration-free/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Huntington Holiday Spectacular",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "12 Wall Street, Huntington, NY 11743",
+"from": "/christmas-events/huntington-ny"
+},
+{
+"slug": "candlelight-evenings-at-old-bethpage-village-restoration-ny",
+"raw_name": "Candlelight Evenings at Old Bethpage Village Restoration",
+"town": "Old Bethpage",
+"tag": "Christmas event",
+"venue": "Old Bethpage Village Restoration",
+"street": "1303 Round Swamp Road",
+"loc": "Old Bethpage",
+"zip": "11804",
+"d": [
+[
+"2026-12-18",
+"17:00",
+"21:30",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"21:30",
+""
+],
+[
+"2026-12-20",
+"17:00",
+"21:30",
+""
+],
+[
+"2026-12-21",
+"17:00",
+"21:30",
+""
+],
+[
+"2026-12-22",
+"17:00",
+"21:30",
+""
+],
+[
+"2026-12-23",
+"17:00",
+"21:30",
+""
+],
+[
+"2026-12-26",
+"17:00",
+"21:30",
+""
+],
+[
+"2026-12-27",
+"17:00",
+"21:30",
+""
+]
+],
+"when": "Friday, December 18, 2026 to Sunday, December 27, 2026 (8 dates) (Last entry is 8:15 pm; the Friends of Old Bethpage Village Restoration sell tickets online or by cash at the box office on event nights.)",
+"cost": "Adults $20",
+"free": false,
+"ages": "All ages",
+"body": [
+"Old Bethpage Village Restoration holds Candlelight Evenings on December 18 to 23 and December 26 and 27, 2026, from 5 to 9:30 pm, with last entry at 8:15 pm. Visitors stroll the village by lantern light and enjoy Victorian carolers, crafts and holiday cheer, according to the ticket page of the Friends of Old Bethpage Village Restoration.",
+"Adult tickets are $20 and seniors age 60 and over and children ages 5 to 12 pay $15, plus a processing fee online, while children 4 and under are free. Cash tickets are sold at the box office only on event nights, and library passes are not valid for entry."
+],
+"tip": "Buy tickets online ahead to avoid a sell-out, or pay cash at the box office on the night to skip the processing fee.",
+"host": [
+"Old Bethpage Village Restoration",
+"https://ffobvr.ticketspice.com/candlelight-evenings-2026"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Candlelight Evenings at Old Bethpage Village Restoration",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1303 Round Swamp Road, Old Bethpage, NY 11804",
+"from": "/christmas-events/levittown-ny"
+},
+{
+"slug": "jack-frost-saves-christmas-childrens-show-at-levittown-hall-hicksville-ny",
+"raw_name": "Jack Frost Saves Christmas Children's Show at Levittown Hall",
+"town": "Hicksville",
+"tag": "Holiday show",
+"venue": "Levittown Hall",
+"street": "201 Levittown Parkway",
+"loc": "Hicksville",
+"zip": "11801",
+"d": [
+[
+"2026-12-29",
+"11:00",
+"13:00",
+""
+]
+],
+"when": "Tuesday, December 29, 2026, 11 am to 1 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children and families",
+"body": [
+"The Town of Hempstead presents the children&rsquo;s show Jack Frost Saves Christmas on Tuesday, December 29, 2026, from 11 am to 1 pm at Levittown Hall, 201 Levittown Parkway. The town&rsquo;s parks and recreation calendar describes a story in which Father Winter can no longer continue his work, and Jack Frost steps in to save the holiday.",
+"The show falls between Christmas and New Year&rsquo;s, so it is a handy indoor outing during school vacation. The town calendar marks the show as a fee event and gives 516-292-9000, extension 7211, as the number to call, so call it to ask about ticket prices before you go."
+],
+"tip": "Call the town number on the listing to confirm ticket prices, since the calendar says only that there is a fee.",
+"host": [
+"Town of Hempstead Parks and Recreation",
+"https://www.hempsteadny.gov/Calendar.aspx?EID=1679&month=12&year=2026&day=17&calType=0"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Jack Frost Saves Christmas Children&rsquo;s Show at Levittown Hall in Hicksville",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "201 Levittown Parkway, Hicksville, NY 11801",
+"from": "/christmas-events/levittown-ny"
+},
+{
+"slug": "light-it-up-long-beach-holiday-house-digital-map-long-beach-ny",
+"raw_name": "Light It Up Long Beach Holiday House Digital Map",
+"town": "Long Beach",
+"tag": "Holiday lights map",
+"venue": "City of Long Beach Events Office, Homes across Long Beach",
+"street": "Long Beach",
+"loc": "Long Beach",
+"zip": "11561",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-14",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-16",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+],
+[
+"2026-12-25",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+],
+[
+"2026-12-29",
+"",
+"",
+""
+],
+[
+"2026-12-30",
+"",
+"",
+""
+],
+[
+"2026-12-31",
+"",
+"",
+""
+],
+[
+"2027-01-01",
+"",
+"",
+""
+]
+],
+"when": "Dec 11, 2026 to Jan 1, 2027",
+"cost": "Free",
+"free": true,
+"ages": "Families",
+"body": [
+"Light It Up Long Beach is the City of Long Beach&rsquo;s holiday house map. Residents register their decorated homes and businesses, and the city puts them on a map so families can tour the displays around town. The interactive map goes up on the city website on Friday, December 11, 2026. The city asks participants to keep their homes decorated through January 1 and lit from 6 to 9 pm.",
+"Open the digital map on your phone, or download the printable version, at longbeachny.gov/holidaylights. The printable map lists homes registered by 5 pm on December 10; later entries may still be added to the online map up to Christmas. It is for fun only, with no judging and no winners. These are private homes, so whether a house is lit on a given night is up to each household."
+],
+"tip": "Use the digital map instead of the printed one: the printable map only lists homes registered by December 10, while later entries may still be added online up to Christmas.",
+"host": [
+"the City of Long Beach Events Office",
+"https://www.longbeachny.gov/holidaylights"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Light It Up Long Beach Holiday House Digital Map",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Long Beach, NY 11561",
+"from": "/christmas-events/long-beach-ny"
+},
+{
+"slug": "childrens-christmas-party-old-westbury-ny",
+"raw_name": "Children’s Christmas Party",
+"town": "Old Westbury",
+"tag": "Santa visit",
+"venue": "Westbury House",
+"street": "Old Westbury Gardens, 71 Old Westbury Rd",
+"loc": "Old Westbury",
+"zip": "11568",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 8 pm",
+"cost": "$24 per child, $26 per adult, members get 20% off",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families walk through Westbury House on a self-guided tour that is decked out for Christmas. Children get a scavenger hunt to follow as they go, so the rooms double as a game.",
+"Craft stations let kids make holiday keepsakes to carry home. Santa Claus is on hand for wish lists and a photo, and cookies and cider are served on the West Porch. The party runs two hours on a Saturday evening, and the host sells tickets separately for children and adults, so plan the total for your group before you register. Members receive a discount."
+],
+"tip": "Registration is required ahead of time, so book before the day. Tickets are priced per person, adults included.",
+"host": [
+"Old Westbury Gardens",
+"https://www.oldwestburygardens.org/event/childrens-christmas-party/"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Children&rsquo;s Christmas Party in Old Westbury",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Old Westbury Gardens, 71 Old Westbury Rd, Old Westbury, NY 11568",
+"from": "/christmas-events/mineola-ny"
+},
+{
+"slug": "christmas-at-westbury-house-at-old-westbury-gardens-ny",
+"raw_name": "Christmas at Westbury House at Old Westbury Gardens",
+"town": "Old Westbury",
+"tag": "Christmas event",
+"venue": "Old Westbury Gardens",
+"street": "71 Old Westbury Road",
+"loc": "Old Westbury",
+"zip": "11568",
+"d": [
+[
+"2026-12-06",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-13",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"17:00",
+""
+]
+],
+"when": "Sunday, December 6, 2026 to Sunday, December 20, 2026 (5 dates)",
+"cost": "Adults $22",
+"free": false,
+"ages": "All ages",
+"body": [
+"Old Westbury Gardens opens its Westbury House, decorated for Christmas, on three weekends only: Sunday, December 6, Saturday and Sunday, December 12 and 13, and Saturday and Sunday, December 19 and 20, 2026, from 10 am to 5 pm. The gardens&rsquo; own page sets general admission at $22.",
+"Seniors 62 and older and full-time students with ID pay $20, children ages 7 to 17 pay $12, and children 6 and under are free, as are members. The gardens&rsquo; ticket page says Christmas at Westbury House tickets must be bought in advance on its website, so plan the date before you drive over."
+],
+"tip": "Buy tickets in advance on the gardens&rsquo; website, since Christmas at Westbury House tickets are not sold at the door.",
+"host": [
+"Old Westbury Gardens",
+"https://www.oldwestburygardens.org/event/christmas-at-westbury-house-7/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas at Westbury House at Old Westbury Gardens",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "71 Old Westbury Road, Old Westbury, NY 11568",
+"from": "/christmas-events/mineola-ny"
+},
+{
+"slug": "lirr-holiday-lights-train-mineola-ny",
+"raw_name": "LIRR Holiday Lights Train",
+"town": "Mineola",
+"tag": "Christmas event",
+"venue": "MTA Long Island Rail Road, Long Island Rail Road electric branches",
+"street": "Mineola",
+"loc": "Mineola",
+"zip": "11501",
+"d": [
+[
+"2026-11-23",
+"06:00",
+"22:00",
+"2027-01-03"
+]
+],
+"when": "Monday, November 23, 2026 to Sunday, January 3, 2027, 6 am to 10 pm (Runs along all LIRR electric branches from Monday, November 23, through Sunday, January 3; the MTA does not list individual train times.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The MTA&rsquo;s Long Island Rail Road runs a Holiday Lights Train along all of its electric branches from Monday, November 23, 2026, to Sunday, January 3, 2027. The press release says the train features colorful exterior lights and holiday themed safety messages at selected stations, and this year adds an LIRR locomotive covered in thousands of lights.",
+"The train is part of the regular LIRR network rather than a separate ticketed ride, so families can look for it on any electric branch, including at the Mineola station. The MTA lists no individual train times for it, so check the LIRR timetable before planning a trip."
+],
+"tip": "Check the LIRR timetable and look for the lit locomotive and train on any electric branch, since the MTA lists no separate times.",
+"host": [
+"MTA Long Island Rail Road",
+"https://www.mta.info/press-release/mta-announces-festive-light-trains-and-extra-railroad-service-holiday-season"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "LIRR Holiday Lights Train in Mineola",
+"ty": "lights train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Mineola, NY 11501",
+"from": "/christmas-events/mineola-ny"
+},
+{
+"slug": "merry-grinchmas-mineola-ny",
+"raw_name": "Merry Grinchmas",
+"town": "Mineola",
+"tag": "Holiday event",
+"venue": "Mineola Memorial Library",
+"street": "Library Community Room, 195 Marcellus Rd",
+"loc": "Mineola",
+"zip": "11501",
+"d": [
+[
+"2026-12-19",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 2 to 3 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "All ages of children, best for ages 4 and up",
+"body": [
+"Royal Events Princess Parties presents the afternoon.",
+"The date is Saturday, December 19, 2026, from 2:00 to 3:00 pm in the Library Community Room. Registration with a library card is required and opens at 10:00 am on November 30 for Mineola cardholders and on December 7 for other cardholders if space allows. The listing shows a price of zero."
+],
+"tip": "The library says any age may come but calls it best for 4 and up, so consider how a younger child handles a costumed character up close. Families without a Mineola card can only sign up from December 7 if seats are left.",
+"host": [
+"Mineola Memorial Library",
+"https://mineola.librarycalendar.com/event/merry-grinchmas-10551"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Merry Grinchmas in Mineola",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Library Community Room, 195 Marcellus Rd, Mineola, NY 11501",
+"from": "/christmas-events/mineola-ny"
+},
+{
+"slug": "mineola-village-holiday-festival-at-memorial-park-ny",
+"raw_name": "Mineola Village Holiday Festival at Memorial Park",
+"town": "Mineola",
+"tag": "Christmas market",
+"venue": "Mineola Memorial Park",
+"street": "195 Marcellus Road",
+"loc": "Mineola",
+"zip": "11501",
+"d": [
+[
+"2026-12-05",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"15:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 3 to 8 pm; Sunday, December 6, 2026, 3 to 8 pm; Saturday, December 12, 2026, 3 to 8 pm; Sunday, December 13, 2026, 3 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Mineola Village Holiday Festival takes over Mineola Memorial Park, 195 Marcellus Road, on Saturday, Dec 5 and Sunday, Dec 6, 2026. The Mineola Event Series site lists 3 p.m. to 8 p.m. and promises live entertainment and holiday activities.",
+"A second weekend follows on Dec 12 and 13 with the same hours. The site publishes no visitor ticket price, a performer list or a parking plan, so details come from the organizer. Its vendor application mentions space inside a heated tent and a food truck area, which gives a sense of the setup."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Village of Mineola",
+"https://mineola-ny.gov/372/Events"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Mineola Village Holiday Festival at Memorial Park",
+"ty": "market history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "195 Marcellus Road, Mineola, NY 11501",
+"from": "/christmas-events/mineola-ny"
+},
+{
+"slug": "pictures-with-santa-and-animated-christmas-story-at-hicks-nurseries-westbury-ny",
+"raw_name": "Pictures with Santa and Animated Christmas Story at Hicks Nurseries",
+"town": "Westbury",
+"tag": "Santa visit",
+"venue": "Hicks Nurseries",
+"street": "100 Jericho Turnpike",
+"loc": "Westbury",
+"zip": "11590",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"20:00",
+"2026-12-23"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026, 10 am to 8 pm (Santa: Monday to Friday 1 to 4 pm and 5 to 8 pm, weekends 10 am to 1 pm and 2 to 6 pm, special hours Friday, November 27. The animated walkthrough story runs November 14 to December 31 during normal store hours.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Hicks Nurseries lists Pictures with Santa on its 2026 Christmas event calendar, every day from Friday, November 27 through December 23 in the Seasonal Decor area of the store. The calendar is headed All Free, so the visit costs nothing.",
+"Children are welcome to sit on Santa&rsquo;s lap or next to him. Hicks asks families to bring their own camera. Hours differ by day: Monday to Friday 1 to 4 pm and 5 to 8 pm, and weekends 10 am to 1 pm and 2 to 6 pm, with special hours on opening Friday, November 27."
+],
+"tip": "Bring your own camera, a non-perishable food item for Long Island Cares, and check the weekday or weekend Santa hours before you leave.",
+"host": [
+"Hicks Nurseries",
+"https://hicksnurseries.com/experiences/christmas-events/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Pictures with Santa and Animated Christmas Story at Hicks Nurseries in Westbury",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "100 Jericho Turnpike, Westbury, NY 11590",
+"from": "/christmas-events/mineola-ny"
+},
+{
+"slug": "the-nutcracker-experience-mineola-ny",
+"raw_name": "The Nutcracker Experience",
+"town": "Mineola",
+"tag": "Holiday show",
+"venue": "Mineola Memorial Library",
+"street": "Library Community Room, 195 Marcellus Rd",
+"loc": "Mineola",
+"zip": "11501",
+"d": [
+[
+"2026-12-21",
+"10:30",
+"11:15",
+""
+]
+],
+"when": "Monday, December 21, 2026, 10:30 to 11:15 am",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Ages 2 to 5",
+"body": [
+"It opens with a warm up and a storytime, then the tale comes alive with music, dance and choreography taken from the ballet.",
+"It runs Monday, December 21, 2026, from 10:30 to 11:15 am in the Library Community Room, for ages 2 to 5. Registration with a library card is required and opens at 10:00 am on December 7 for Mineola cardholders and on December 14 for other cardholders if space allows. The listing shows a price of zero."
+],
+"tip": "At 45 minutes with a warm up before the dancing, this is paced for 2 to 5 year olds, so dress your child in clothes they can move in. Sign-up opens only two weeks ahead, on December 7, so mark that morning.",
+"host": [
+"Mineola Memorial Library",
+"https://mineola.librarycalendar.com/event/nutcracker-experience-10598"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "The Nutcracker Experience in Mineola",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Library Community Room, 195 Marcellus Rd, Mineola, NY 11501",
+"from": "/christmas-events/mineola-ny"
+},
+{
+"slug": "a-christmas-carol-at-theatre-three-port-jefferson-ny",
+"raw_name": "A Christmas Carol at Theatre Three",
+"town": "Port Jefferson",
+"tag": "Holiday show",
+"venue": "Theatre Three",
+"street": "412 Main St",
+"loc": "Port Jefferson",
+"zip": "11777",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-27"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 27, 2026, 7 pm (Runs through December 27 with a family friendly 7 pm evening curtain; check Theatre Three&rsquo;s calendar for show days.)",
+"cost": "Children (5-12) $30",
+"free": false,
+"ages": "Children 5 to 12 and families",
+"body": [
+"Theatre Three in Port Jefferson presents Charles Dickens&rsquo; A Christmas Carol, adapted by Jeffrey Sanzel, in a run that continues through December 27, 2026. The theater describes the show as Long Island&rsquo;s own holiday tradition and says Newsday named it the number one holiday theatrical event. The theater sits on Main Street in the heart of Port Jefferson village, just steps from the shops and restaurants of the harbor.",
+"The performance lasts two hours with a 15-minute intermission, and evening performances use a family friendly 7 pm start time. Ticket information on the theater&rsquo;s page lists children ages 5 to 12 at $30. Theatre Three&rsquo;s calendar lists the exact show dates and times, so check it for a night that fits your family before you buy tickets for the children."
+],
+"tip": "Book children&rsquo;s tickets for ages 5 to 12 at $30, and check the show calendar since not every night has a performance.",
+"host": [
+"Theatre Three",
+"https://theatrethree.com/shows/christmas-carol/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Christmas Carol at Theatre Three in Port Jefferson",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "412 Main St, Port Jefferson, NY 11777",
+"from": "/christmas-events/port-jefferson-ny"
+},
+{
+"slug": "barnaby-saves-christmas-at-theatre-three-in-port-jefferson-ny",
+"raw_name": "Barnaby Saves Christmas at Theatre Three in Port Jefferson",
+"town": "Port Jefferson",
+"tag": "Holiday show",
+"venue": "Theatre Three",
+"street": "412 Main Street",
+"loc": "Port Jefferson",
+"zip": "11777",
+"d": [
+[
+"2026-11-21",
+"11:00",
+"13:00",
+"2026-12-27"
+]
+],
+"when": "Saturday, November 21, 2026 to Sunday, December 27, 2026, 11 am to 1 pm (Weekend performances from November 21 to December 27; Theatre Three lists the showtimes.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families with young children",
+"body": [
+"Theatre Three in Port Jefferson stages Barnaby Saves Christmas from November 21 to December 27, 2026. The Greater Port Jefferson Chamber of Commerce describes it as a holiday treat where children join Santa, Barnaby, Franklynne and all of their friends.",
+"It is a children&rsquo;s theatre production at 412 Main Street, in the middle of the village, so families can pair the show with a walk past the village&rsquo;s holiday displays. The chamber does not print showtimes or prices, so check the theatre&rsquo;s own page before choosing a date."
+],
+"tip": "Check Theatre Three&rsquo;s page for the weekend showtime and price before you go, since the chamber lists only the run dates.",
+"host": [
+"Theatre Three",
+"https://theatrethree.com/childrens_theatre_shows/barnaby/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Barnaby Saves Christmas at Theatre Three in Port Jefferson",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "412 Main Street, Port Jefferson, NY 11777",
+"from": "/christmas-events/port-jefferson-ny"
+},
+{
+"slug": "kids-night-out-at-the-port-jefferson-village-center-ny",
+"raw_name": "Kids Night Out at the Port Jefferson Village Center",
+"town": "Port Jefferson",
+"tag": "Christmas crafts",
+"venue": "Port Jefferson Village Center",
+"street": "101A East Broadway",
+"loc": "Port Jefferson",
+"zip": "11777",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 to 8 pm; Friday, December 18, 2026, 6 to 8 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages 5 to 10",
+"body": [
+"The Greater Port Jefferson Chamber of Commerce lists Kids Night Out for ages 5 to 10 on two Friday evenings, December 11 and December 18, 2026, from 6 to 8 pm at the Port Jefferson Village Center. The December 11 night is a Gaga Ball and pizza party, and the December 18 night is winter crafts and a pizza party.",
+"It gives parents two hours to shop or dine in the village while children play. The chamber links a sign up page for each night and prints no price in its holiday guide, so confirm the cost and registration on the chamber&rsquo;s event pages."
+],
+"tip": "Register early through the chamber&rsquo;s event page, since the listing is limited to ages 5 to 10.",
+"host": [
+"Greater Port Jefferson Chamber of Commerce",
+"https://portjeffchamber.com/the-holidays-in-port-jefferson/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Kids Night Out at the Port Jefferson Village Center",
+"ty": "crafts history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "101A East Broadway, Port Jefferson, NY 11777",
+"from": "/christmas-events/port-jefferson-ny"
+},
+{
+"slug": "port-jefferson-festival-of-trees-at-the-village-center-ny",
+"raw_name": "Port Jefferson Festival of Trees at the Village Center",
+"town": "Port Jefferson",
+"tag": "Christmas lights",
+"venue": "Port Jefferson Village Center",
+"street": "101A East Broadway",
+"loc": "Port Jefferson",
+"zip": "11777",
+"d": [
+[
+"2026-12-01",
+"09:00",
+"20:00",
+"2027-01-02"
+]
+],
+"when": "Tuesday, December 1, 2026 to Saturday, January 2, 2027, 9 am to 8 pm (Open December 1 to January 2 on the second and third floors; Discover Long Island lists 9 am to 8 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Greater Port Jefferson Chamber of Commerce presents the 2026 Port Jefferson Festival of Trees at the Port Jefferson Village Center, 101A East Broadway, from Dec 1, 2026 through Jan 2, 2027. The chamber describes it as a showing of beautifully decorated holiday trees.",
+"Discover Long Island lists the trees on the 2nd and 3rd floors, open 9 a.m. to 8 p.m. The run covers every weekend and school break between the two dates, so there is plenty of time to fit in a visit. The chamber&rsquo;s page does not list an admission price, so confirm it with the chamber or the Village Center before you go."
+],
+"tip": "Visit on a weekday afternoon for a quieter look at the trees, and confirm the hours on the chamber&rsquo;s page first.",
+"host": [
+"Greater Port Jefferson Chamber of Commerce",
+"https://portjeffchamber.com/events-calendar/2026-port-jefferson-festival-of-trees/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Port Jefferson Festival of Trees at the Village Center",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "101A East Broadway, Port Jefferson, NY 11777",
+"from": "/christmas-events/port-jefferson-ny"
+},
+{
+"slug": "holiday-tales-at-sands-point-preserve-ny",
+"raw_name": "Holiday Tales at Sands Point Preserve",
+"town": "Sands Point",
+"tag": "Santa visit",
+"venue": "Hempstead House at Sands Point Preserve",
+"street": "127 Middle Neck Road",
+"loc": "Sands Point",
+"zip": "11050",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 4 pm",
+"cost": "Children $15",
+"free": false,
+"ages": "Families with children",
+"body": [
+"Sands Point Preserve Conservancy hosts Holiday Tales on Saturday, December 12, 2026, from 1 to 4 pm in Hempstead House, where fireplaces roar in the cozy rooms. Puppet shows with WonderSpark Puppets run at 1 and 2 pm, and children can meet and take photos with Santa and Mrs. Claus.",
+"The afternoon adds seasonal crafts, a Dreidel Corner, a polar mountain and train display, jazz and holiday music with Port Jazz Project, winter wishes with a storyteller, a nutty scavenger hunt and a reading nook. Admission includes parking and all fees: $15 for children and $5 for adults."
+],
+"tip": "Arrive by 12:45 pm to settle in before the 1 pm puppet show, and keep in mind admission already includes parking.",
+"host": [
+"Sands Point Preserve Conservancy",
+"https://www.sandspointpreserveconservancy.org/single-events/holiday-tales/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Tales at Sands Point Preserve",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "127 Middle Neck Road, Sands Point, NY 11050",
+"from": "/christmas-events/port-washington-ny"
+},
+{
+"slug": "polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny",
+"raw_name": "Polar Express Trolley Ride at North Fork Trolley in Calverton",
+"town": "Calverton",
+"tag": "Christmas event",
+"venue": "North Fork Trolley at Scott's Pointe",
+"street": "5835 Middle Country Road",
+"loc": "Calverton",
+"zip": "11933",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-23"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (Select dates and times; reservations are required and tickets are sold by date.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"North Fork Trolley turns a vintage trolley into the Polar Express from Scott&rsquo;s Pointe in Calverton. Passengers collect golden tickets, read along with Chris Van Allsburg&rsquo;s book on a one-hour theatrical trip to the North Pole, then enjoy hot chocolate and a cookie and a show before Santa gives each child the first gift of Christmas, a silver sleigh bell.",
+"Reservations are required, and the host sells Value matinee trips, Standard trips and VIP tickets that differ only by date and time. Families are encouraged to wear pajamas, parking is free, and children under two ride free on a lap. The whole experience takes about an hour and a half."
+],
+"tip": "Book by date and arrive 30 minutes before departure, because trolleys leave on time and missed trips cannot be moved.",
+"host": [
+"North Fork Trolley",
+"https://www.northforktrolley.com/polarexpress/tickets.php"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Polar Express Trolley Ride at North Fork Trolley in Calverton",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "5835 Middle Country Road, Calverton, NY 11933",
+"from": "/christmas-events/riverhead-ny"
+},
+{
+"slug": "riverhead-holiday-light-show-in-calverton-ny",
+"raw_name": "Riverhead Holiday Light Show in Calverton",
+"town": "Calverton",
+"tag": "Christmas lights",
+"venue": "Riverhead Holiday Light Show",
+"street": "901 Burman Boulevard",
+"loc": "Calverton",
+"zip": "11933",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Thursday, November 26, 2026 to Thursday, December 31, 2026, 5 pm (The ticket page lists November 20 to December 31, 2026, in the show&rsquo;s ninth season at its new Calverton Airport home; it opens each week on Friday at 5 pm.)",
+"cost": "Carload $25 to $30 by date",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Riverhead Holiday Light Show is a drive-through display with lights synchronized to music, and its host, Holiday Light Show, says it has been a holiday tradition since 2018. The show opens each week on Friday at 5 pm, runs select nights through December 31, 2026, and was closed on Thanksgiving because of the nor&rsquo;easter.",
+"General admission is priced per carload from $25 to $30 depending on the date, and the same ticket site lists a Flex ticket at $30 for any night. The host&rsquo;s Trail of Lights pass would also cover the new Nassau County Holiday Light Show at Nassau Coliseum, so families near both can pair them."
+],
+"tip": "Choose your date when you buy, because general admission is priced by night and is valid only for the date you pick.",
+"host": [
+"Holiday Light Show",
+"https://boldmedia.ticketspice.com/riverhead-holiday-light-show"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Riverhead Holiday Light Show in Calverton",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "901 Burman Boulevard, Calverton, NY 11933",
+"from": "/christmas-events/riverhead-ny"
+},
+{
+"slug": "santa-brunch-at-long-island-aquarium-riverhead-ny",
+"raw_name": "Santa Brunch at Long Island Aquarium",
+"town": "Riverhead",
+"tag": "Santa visit",
+"venue": "Long Island Aquarium, Sea Star Ballroom",
+"street": "431 East Main Street",
+"loc": "Riverhead",
+"zip": "11901",
+"d": [
+[
+"2026-12-13",
+"10:00",
+"",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 10 am (Seatings at 10 am, noon and 2 pm; the aquarium is open 10 am to 4 pm and admission is included with the brunch fee.)",
+"cost": "Children 3 to 12 $42",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Long Island Aquarium holds its annual Santa Brunch on Sunday, December 13, 2026, in the waterfront Sea Star Ballroom, with seatings at 10 am, noon and 2 pm. The aquarium says families enjoy a brunch, can take a camera to capture a family photo with Santa, and the kids make a special take-home holiday keepsake.",
+"All day aquarium admission is included with the brunch fee, and the aquarium is open from 10 am to 4 pm, so families can visit the animals before or after their seating. The aquarium prices children 3 to 12 at $42, adults at $78 and children 2 and under at $10.35, with members saving 10 percent. Reservations are required."
+],
+"tip": "Reservations are required, so call the aquarium or buy through its page before you plan the day, and leave time to see the animals before or after your seating.",
+"host": [
+"Long Island Aquarium",
+"https://www.longislandaquarium.com/events/santa-brunch/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Brunch at Long Island Aquarium in Riverhead",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "431 East Main Street, Riverhead, NY 11901",
+"from": "/christmas-events/riverhead-ny"
+},
+{
+"slug": "holiday-sing-a-long-family-program-rockville-centre-ny",
+"raw_name": "Holiday Sing-a-Long (Family Program)",
+"town": "Rockville Centre",
+"tag": "Holiday show",
+"venue": "Rockville Centre Public Library",
+"street": "Helen Kraus Room, 221 N Village Ave",
+"loc": "Rockville Centre",
+"zip": "11570",
+"d": [
+[
+"2026-12-17",
+"18:00",
+"18:45",
+""
+],
+[
+"2026-12-22",
+"10:30",
+"11:15",
+""
+]
+],
+"when": "Thu December 17 (6 to 6:45 pm) and Tue December 22 (10:30 to 11:15 am), 2026",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Children&rsquo;s, all ages",
+"body": [
+"Rockville Centre Public Library is bringing in Reprise Music to lead a family sing-along of holiday favorites in the Helen Kraus Room. There are two chances to go: a Thursday evening session on December 17 and a morning session on Tuesday, December 22, which falls during the school holiday break for many families.",
+"Each session runs 45 minutes and is listed as an all ages children&rsquo;s program. Registration is required and opens two weeks before each program, starting at 9 am on December 3 for the first date. When registering, include only the number of children attending. Children in grade 3 and under must have an adult in the building at all times, and the library notes it may photograph attendees."
+],
+"tip": "Registration opens two weeks ahead (9 am Dec 3 for the Dec 17 session). Kids in grade 3 and under need an adult in the building.",
+"host": [
+"Rockville Centre Public Library",
+"https://rvcpl.libcal.com/event/17447173"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "Holiday Sing-a-Long (Family Program) in Rockville Centre",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Helen Kraus Room, 221 N Village Ave, Rockville Centre, NY 11570",
+"from": "/christmas-events/rockville-centre-ny"
+},
+{
+"slug": "holiday-craft-decorating-and-letters-to-santa-at-the-little-red-schoolhouse-ny",
+"raw_name": "Holiday Craft Decorating and Letters to Santa at the Little Red Schoolhouse in Greenport",
+"town": "Greenport",
+"tag": "Christmas crafts",
+"venue": "Little Red Schoolhouse",
+"street": "101 Front Street",
+"loc": "Greenport",
+"zip": "11944",
+"d": [
+[
+"2026-12-19",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 2 to 4 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children and families",
+"body": [
+"Greenport Village lists holiday craft decorating at the Little Red Schoolhouse, 101 Front Street, on Saturday, December 19, 2026, from 2 to 4 pm. The listing promises holiday craft decorating, letters to Santa and refreshments, and invites children to bring a letter or use one provided.",
+"It is a small, quiet afternoon in a historic village schoolhouse, a good fit for younger children after the larger parade weekends. The village calendar does not print a price or an age range, so confirm with the village if you need either."
+],
+"tip": "Bring a letter to Santa from home or use one of the provided letters, and plan on two hours or less.",
+"host": [
+"Greenport Village",
+"https://greenportvillage.com/upcoming-events/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Craft Decorating and Letters to Santa at the Little Red Schoolhouse in Greenport",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "101 Front Street, Greenport, NY 11944",
+"from": "/christmas-events/southold-ny"
+},
+{
+"slug": "santa-comes-to-town-on-the-greenport-scoot-at-the-railroad-museum-of-long-ny",
+"raw_name": "Santa Comes to Town on the Greenport Scoot at the Railroad Museum of Long Island",
+"town": "Greenport",
+"tag": "Santa visit",
+"venue": "Railroad Museum of Long Island",
+"street": "440 4th Street",
+"loc": "Greenport",
+"zip": "11944",
+"d": [
+[
+"2026-12-12",
+"10:30",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10:30 am",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children and families",
+"body": [
+"Greenport Village lists Santa Comes to Town on Saturday, December 12, 2026. Santa arrives at 10:30 am aboard the LIRR Greenport Scoot at the Railroad Museum of Long Island, 440 4th Street, and gives out gifts to kids. The village&rsquo;s listing adds that one lucky child will have a special role, with the rest of the text cut off in the excerpt.",
+"It is a rare chance to see Santa arrive by train on the North Fork. The village page lists no price, and the Railroad Museum of Long Island&rsquo;s separate holiday open house dates are not confirmed on a host page, so only the village&rsquo;s Santa arrival is built here."
+],
+"tip": "Be at the museum before 10:30 am so children can see Santa step off the train, and ask the village about admission.",
+"host": [
+"Greenport Village",
+"https://greenportvillage.com/upcoming-events/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Comes to Town on the Greenport Scoot at the Railroad Museum of Long Island",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "440 4th Street, Greenport, NY 11944",
+"from": "/christmas-events/southold-ny"
+},
+{
+"slug": "brunch-with-santa-wantagh-ny",
+"raw_name": "Brunch with Santa",
+"town": "Wantagh",
+"tag": "Breakfast with Santa",
+"venue": "Mulcahy's",
+"street": "Gallery Room, 3232 Railroad Ave",
+"loc": "Wantagh",
+"zip": "11793",
+"d": [
+[
+"2026-12-13",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 11 am to 2 pm (Doors open at 10:00 am. The organizer&rsquo;s page lists December 13 only.)",
+"cost": "$55 adults, $30 children 12 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kids get crafts and activities, holiday music plays, and a cash bar pours Christmas themed drinks for the grown-ups.",
+"The brunch is on Sunday, December 13, 2026, with doors at 10 am and an 11 am start, and the event listing shows it ending at 2 pm. Tickets cost $55 for adults and $30 for children 12 and under and are bought through the venue&rsquo;s ticket link. All ages are welcome."
+],
+"tip": "Doors open a full hour before the 11 am start, so arriving early gives children time to settle before the buffet. The venue encourages holiday best, so dress the kids for the Santa photo before you leave home.",
+"host": [
+"Mulcahy&rsquo;s",
+"https://mulcahyslongisland.com/event/brunch-with-santa/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Brunch with Santa in Wantagh",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Gallery Room, 3232 Railroad Ave, Wantagh, NY 11793",
+"from": "/christmas-events/wantagh-ny"
+},
+{
+"slug": "candy-cane-stem-lab-grades-k-5-wantagh-ny",
+"raw_name": "Candy Cane STEM Lab (Grades K-5)",
+"town": "Wantagh",
+"tag": "Holiday event",
+"venue": "Wantagh Public Library",
+"street": "Community Room, 3285 Park Ave",
+"loc": "Wantagh",
+"zip": "11793",
+"d": [
+[
+"2026-12-28",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Monday, December 28, 2026, 11 am to noon",
+"cost": "Registration required",
+"free": false,
+"ages": "Grades K to 5 (ages 6 to 11)",
+"body": [
+"They make predictions, test how candy canes react to different conditions and try building and engineering with them, with Tammy Manor presenting.",
+"The lab is on Monday, December 28, 2026, from 11:00 am to 12:00 pm in the Community Room. Registration is required, online only and one per child: cardholders from December 14 at 10 am and out-of-district families from December 21 at 10 am. Children attend on their own while caregivers stay in the building."
+],
+"tip": "It lands three days after Christmas, a handy outing once the new toys have lost their shine. The library says kids may get a little sticky, so skip the good clothes.",
+"host": [
+"Wantagh Public Library",
+"https://wantaghlibrary.libcal.com/event/17540420"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Candy Cane STEM Lab (Grades K-5) in Wantagh",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Community Room, 3285 Park Ave, Wantagh, NY 11793",
+"from": "/christmas-events/wantagh-ny"
+},
+{
+"slug": "family-gingerbread-house-wantagh-ny",
+"raw_name": "Family Gingerbread House",
+"town": "Wantagh",
+"tag": "Holiday crafts",
+"venue": "Wantagh Public Library",
+"street": "Community Room, 3285 Park Ave",
+"loc": "Wantagh",
+"zip": "11793",
+"d": [
+[
+"2026-12-11",
+"16:00",
+"17:45",
+""
+]
+],
+"when": "Friday, December 11, 2026, 4 to 5:45 pm",
+"cost": "$10 per family",
+"free": false,
+"ages": "Family program, best for ages 2 and up, with a child in grade 5 or younger",
+"body": [
+"Wantagh Public Library is hosting a Family Gingerbread House decorating class, with two 45 minute sessions on Friday, December 11. Each family receives one fully assembled gingerbread house plus icing and a variety of colorful candies, and works together to decorate it. All supplies are provided, and the library notes food programs may contain allergens.",
+"The fee is $10 per family, paid by credit or debit card when you register, and unpaid registrations are deleted. You must register with a child in grade 5 or younger, and the program is best for ages 2 and up. Wantagh cardholders can register online starting 10 am on November 27, and out of district families can register starting 10 am on December 4."
+],
+"tip": "Cardholder registration opens Nov 27 at 10 am and out of district registration Dec 4 at 10 am, online only, with payment by card.",
+"host": [
+"Wantagh Public Library",
+"https://wantaghlibrary.libcal.com/event/16550520"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Family Gingerbread House in Wantagh",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Community Room, 3285 Park Ave, Wantagh, NY 11793",
+"from": "/christmas-events/wantagh-ny"
+},
+{
+"slug": "magic-of-lights-drive-thru-holiday-lights-at-jones-beach-wantagh-ny",
+"raw_name": "Magic of Lights Drive-Thru Holiday Lights at Jones Beach",
+"town": "Wantagh",
+"tag": "Christmas lights",
+"venue": "Jones Beach State Park",
+"street": "350 Bay Parkway",
+"loc": "Wantagh",
+"zip": "11793",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"22:00",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027, 5 to 10 pm (Sunday to Thursday 5 to 10 pm and Friday and Saturday 5 to 11 pm; closed on Thanksgiving and reopened Friday, November 27 at 5 pm.)",
+"cost": "Car $22 online in November",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wonder of Lights fills Jones Beach State Park with a drive-through holiday display from November 20, 2026, to January 3, 2027. The host describes favorite holiday scenes and characters in LED lighting and digital animation that families see from their own car, with one carload for one price and Santa and Santa photos on site.",
+"Hours are 5 to 10 pm Sunday to Thursday and 5 to 11 pm Friday and Saturday. A standard car is $22 online for November visits only, $30 at the gate, then $35.99 for a Monday to Thursday ticket or $40.99 for any day online from December, with a $89.99 season pass available."
+],
+"tip": "Buy the November ticket online by November 30 for the lowest price, since gate prices run $8 higher.",
+"host": [
+"Wonder of Lights",
+"https://www.ticketmaster.com/event/1D006546A78E3C92"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Wonder of Lights Drive-Thru Holiday Lights at Jones Beach in Wantagh",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "350 Bay Parkway, Wantagh, NY 11793",
+"from": "/christmas-events/wantagh-ny"
+},
+{
+"slug": "gingerbread-houses-west-islip-ny",
+"raw_name": "Gingerbread Houses",
+"town": "West Islip",
+"tag": "Holiday crafts",
+"venue": "West Islip Public Library",
+"street": "Community Room A, 3 Higbie Lane",
+"loc": "West Islip",
+"zip": "11795",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 to 11 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Families with kids up to grade 6",
+"body": [
+"The library supplies a premade house along with all the frosting and candy, and the assembly is left to you.",
+"It takes place on Saturday, December 12, 2026, from 10:00 to 11:00 am in Community Room A. Registration opens December 1 and needs a valid West Islip library card. This is a family program, so each family registers a single seat, and no fee appears on the page."
+],
+"tip": "Each family gets one seat, which means one house to share, so agree on who handles the frosting before you sit down. Registration opens on December 1, so mark that date if you want a place.",
+"host": [
+"West Islip Public Library",
+"https://westisliplibrary.libnet.info/event/16409894"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gingerbread Houses in West Islip",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Community Room A, 3 Higbie Lane, West Islip, NY 11795",
+"from": "/christmas-events/west-islip-ny"
+},
+{
+"slug": "holiday-drive-in-movie-the-santa-clause-at-brookwood-hall-east-islip-ny",
+"raw_name": "Holiday Drive-In Movie The Santa Clause at Brookwood Hall",
+"town": "East Islip",
+"tag": "Holiday show",
+"venue": "Brookwood Hall",
+"street": "50 Irish Lane",
+"loc": "East Islip",
+"zip": "11730",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 pm (Gates open at 5 pm and the movie starts at 7 pm; limited to the first 200 cars.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families with children",
+"body": [
+"The Town of Islip&rsquo;s Holly Jolly Holidays include a Holiday Drive In Movie, The Santa Clause, at Brookwood Hall in East Islip on Friday, December 11, 2026. Gates open at 5 pm and the movie starts at 7 pm, and the town says it is limited to the first 200 cars.",
+"Families watch from their own vehicles, which suits toddlers who need to move around or nap. The town calendar does not print a price or a registration link on this listing, so check the Holly Jolly Holidays announcement before you go."
+],
+"tip": "Get in line before the 5 pm gates open, since the town limits the event to the first 200 cars.",
+"host": [
+"Town of Islip",
+"https://islipny.gov/community-and-services/town-calendar/32-community-events/930-holly-jolly-holidays-holiday-drive-in-movie"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Drive-In Movie The Santa Clause at Brookwood Hall in East Islip",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "50 Irish Lane, East Islip, NY 11730",
+"from": "/christmas-events/west-islip-ny"
+},
+{
+"slug": "holiday-lights-drive-through-at-brookwood-hall-east-islip-ny",
+"raw_name": "Holiday Lights Drive Through at Brookwood Hall",
+"town": "East Islip",
+"tag": "Christmas lights",
+"venue": "Brookwood Hall",
+"street": "50 Irish Lane",
+"loc": "East Islip",
+"zip": "11730",
+"d": [
+[
+"2026-12-05",
+"17:00",
+"20:00",
+"2026-12-30"
+]
+],
+"when": "Saturday, December 5, 2026 to Wednesday, December 30, 2026, 5 to 8 pm (Opening night is Saturday, December 5; then Monday to Friday, December 7 to 30, from 5 to 8 pm; closed December 24 and 25.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Town of Islip opens its Holiday Lights Drive-Thru at Brookwood Hall in East Islip on Saturday, Dec. 5, 2026. Opening night runs 5 to 8 p.m., and the display then continues Monday through Friday, Dec. 7 to 30, at the same hours. It is closed Dec. 24 and 25.",
+"You stay in the car and drive past the displays at 50 Irish Lane. The town&rsquo;s listing does not state a price, so check the Town of Islip before you go. It is part of the town&rsquo;s Holly Jolly Holidays series."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Town of Islip",
+"https://islipny.gov/community-and-services/town-calendar/32-community-events/1018-holly-jolly-holidays-holiday-lights-drive-through-2?tmpl=component&print=1&date=2026-12-01"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Holiday Lights Drive Through at Brookwood Hall in East Islip",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "50 Irish Lane, East Islip, NY 11730",
+"from": "/christmas-events/west-islip-ny"
+},
+{
+"slug": "out-and-about-the-happy-elf-at-argyle-theatre-west-islip-ny",
+"raw_name": "Out & About: The Happy Elf at Argyle Theatre",
+"town": "West Islip",
+"tag": "Holiday show",
+"venue": "Argyle Theatre",
+"street": "34 W Main St, Babylon",
+"loc": "West Islip",
+"zip": "11702",
+"d": [
+[
+"2026-12-20",
+"10:30",
+"12:30",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 10:30 am to 12:30 pm",
+"cost": "$12 per ticket, due at in-person sign-up",
+"free": false,
+"ages": "All ages",
+"body": [
+"The musical comedy follows Eubie, a good-hearted elf set on bringing Christmas joy to the town of Bluesville.",
+"The outing is on Sunday, December 20, 2026, from 10:30 am to 12:30 pm. Tickets cost $12 each, paid by cash or check at sign-up, with a limit of 5 per registration. Sign-up starts in person at the library on Monday, November 30 at 6:30 pm and needs a valid West Islip library card."
+],
+"tip": "Sign-up is in person only from 6:30 to 9:00 pm on November 30, and after that families can only join the waitlist, so go that evening with your library card and cash or a check. The show itself is at the theatre in Babylon, not at the library.",
+"host": [
+"West Islip Public Library",
+"https://westisliplibrary.libnet.info/event/17703315"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Out &amp; About: The Happy Elf at Argyle Theatre in West Islip",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "34 W Main St, Babylon, West Islip, NY 11702",
+"from": "/christmas-events/west-islip-ny"
+},
+{
+"slug": "upside-down-elf-west-islip-ny",
+"raw_name": "Upside Down Elf",
+"town": "West Islip",
+"tag": "Holiday crafts",
+"venue": "West Islip Public Library",
+"street": "Children's Activity Room, 3 Higbie Lane",
+"loc": "West Islip",
+"zip": "11795",
+"d": [
+[
+"2026-12-16",
+"19:00",
+"20:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 7 to 8 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Grades 3-5",
+"body": [
+"The library says no painting experience is needed.",
+"The class meets on Wednesday, December 16, 2026, from 7:00 to 8:00 pm in the Children&rsquo;s Activity Room. Registration opens December 1 and requires a valid West Islip library card. Children outside grades 3 to 5 are cancelled automatically, and the page lists no fee."
+],
+"tip": "This is a 7:00 pm class on a school night, so plan for a later bedtime, and send your child in clothes that can take a little paint. Spots can go to the waitlist if you arrive more than 8 minutes late without calling.",
+"host": [
+"West Islip Public Library",
+"https://westisliplibrary.libnet.info/event/17702226"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Upside Down Elf in West Islip",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Children's Activity Room, 3 Higbie Lane, West Islip, NY 11795",
+"from": "/christmas-events/west-islip-ny"
+}
+],
+"/new-york-events/nyc-boroughs/best-christmas-activities": [
+{
+"slug": "holiday-lights-at-the-bronx-zoo-ny",
+"raw_name": "Holiday Lights at the Bronx Zoo",
+"town": "Bronx",
+"tag": "Holiday lights",
+"venue": "Bronx Zoo",
+"street": "2300 Southern Blvd",
+"loc": "Bronx",
+"zip": "10460",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Saturday, November 21, 2026 to Sunday, January 3, 2027 (select nights: November 21, 22 and 27 to 29; December 3 to 6, 10 to 13, 17 to 23 and 26 to 31; January 2 and 3. Lights come on at 4:30 pm and last entry is 8 pm)",
+"cost": "Timed tickets required, prices on the zoo tickets page",
+"free": false,
+"ages": "All ages",
+"body": [
+"After dark, the zoo is lit with hundreds of animal lanterns along six trails, plus walk-through light tunnels and a tree with synchronized musical light shows. Kids can draw and step on glowing walls and stones, watch ice carving, and see puppet and illuminated performers.",
+"Extras include a small Holiday Train around Fountain Circle for $4, and a snow tube slide and snowball game in the Freeze Zone. New this year, the Children&rsquo;s Zoo Farmyard is open with donkeys, sheep, goats and alpacas. Tickets also let you enter at 1 pm to see animals before the lights come on. Treats such as hot chocolate, cider and s&rsquo;mores are sold. The event runs rain or shine."
+],
+"tip": "Tickets must be reserved online ahead of time and are not sold at the gate. Cookies and Cocoa with Santa on Dec 13 and 20 is for member households only.",
+"host": [
+"Bronx Zoo (Wildlife Conservation Society)",
+"https://bronxzoo.com/holiday-lights"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Holiday Lights at the Bronx Zoo",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2300 Southern Blvd, Bronx, NY 10460",
+"from": "/christmas-events/bronx-ny"
+},
+{
+"slug": "holiday-train-show-bronx-ny",
+"raw_name": "Holiday Train Show",
+"town": "Bronx",
+"tag": "Holiday story time",
+"venue": "New York Botanical Garden",
+"street": "Enid A. Haupt Conservatory, 2900 Southern Blvd",
+"loc": "Bronx",
+"zip": "10458",
+"d": [
+[
+"2026-11-14",
+"",
+"",
+"2027-01-10"
+]
+],
+"when": "Saturday, November 14, 2026 to Sunday, January 10, 2027 (daily run; extended evening hours 5 to 8 pm on Nov 27, 28, 29 and Dec 5, 11, 12, 18, 19, 20, 26 to 30, 2026 and Jan 2, 2027)",
+"cost": "Timed tickets required, prices on NYBG ticket page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Holiday Train Show fills the Enid A. Haupt Conservatory with model trains running past close to 200 replicas of New York landmarks built from bark, pinecones, cinnamon sticks and other plant parts. On select evenings the conservatory stays open until 8 pm, with last entry at 7:15 pm and train conductor photo spots.",
+"For younger kids, the Evergreen Express in the Everett Children&rsquo;s Adventure Garden runs daily from 10 am to 5 pm with a story trail based on the picture book Snow Birds, a Tree Top Walk, a small evergreen swag craft to take home, and big outdoor train toys to conduct. Sensory friendly viewings on Saturday, November 21, 2026 and Saturday, January 9, 2027 turn off videos and music and offer a quiet space. The garden is at 2900 Southern Blvd in the Bronx, and NYBG members get in free. The Evergreen Express area is included as part of the holiday visit, so families with younger children can split time between the conservatory and the children&rsquo;s garden."
+],
+"tip": "Buy timed tickets in advance on the NYBG site. Pick a sensory friendly morning (Nov 21, 9 to 11 am) if your child prefers a quieter visit.",
+"host": [
+"New York Botanical Garden",
+"https://www.nybg.org/event/holiday-train-show-2026/"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "Holiday Train Show in Bronx",
+"ty": "show crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Enid A. Haupt Conservatory, 2900 Southern Blvd, Bronx, NY 10458",
+"from": "/christmas-events/bronx-ny"
+},
+{
+"slug": "junior-holiday-tea-in-the-conservatory-bronx-ny",
+"raw_name": "Junior Holiday Tea in the Conservatory",
+"town": "Bronx",
+"tag": "Holiday event",
+"venue": "Bartow-Pell Mansion Museum",
+"street": "Conservatory, 895 Shore Road",
+"loc": "Bronx",
+"zip": "10464",
+"d": [
+[
+"2026-12-15",
+"16:00",
+"17:30",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 4 to 5:30 pm",
+"cost": "$35 per person",
+"free": false,
+"ages": "Designed for tweens",
+"body": [
+"Along with tea and sweet treats, there is trivia and hands-on coaching in Victorian fan and table etiquette, and guests are invited to dress up and bring friends.",
+"The tea is on Tuesday, December 15, 2026, from 4:00 to 5:30 pm at the Bartow-Pell Mansion Museum, 895 Shore Road in Pelham Bay Park. It costs $35 per person, and tickets are sold through the museum&rsquo;s event page."
+],
+"tip": "This one is designed for tweens, and at 90 minutes of seated tea and etiquette it suits a child who enjoys dressing up more than a restless younger sibling. The price is per person, so count an adult&rsquo;s ticket too if you plan to sit in.",
+"host": [
+"Bartow-Pell Mansion Museum",
+"https://www.bartowpellmansionmuseum.org/events/junior-holiday-tea-in-the-conservatory/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Junior Holiday Tea in the Conservatory in Bronx",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Conservatory, 895 Shore Road, Bronx, NY 10464",
+"from": "/christmas-events/bronx-ny"
+},
+{
+"slug": "santa-photos-at-the-mall-at-bay-plaza-bronx-ny",
+"raw_name": "Santa Photos at The Mall at Bay Plaza",
+"town": "Bronx",
+"tag": "Santa visit",
+"venue": "The Mall at Bay Plaza, Level 3 Food Court",
+"street": "200 Baychester Ave",
+"loc": "Bronx",
+"zip": "10475",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Saturday, November 21, 2026 to Thursday, December 24, 2026 (Daily from Saturday, November 21 through Thursday, December 24. The mall page lists no hours.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Mall at Bay Plaza has Santa photos on Level 3 in the Food Court from Saturday, November 21 through Thursday, December 24, 2026. The mall says Santa has arrived and families can capture special holiday memories with him, and it suggests reserving a photo session online to skip the line and secure a spot.",
+"The mall&rsquo;s page gives no opening hours and no price, so look at the online booking page for session times and package options before you go. The mall is at 200 Baychester Avenue in the Bronx, and its own website also links to extended holiday hours for families planning a longer shopping day."
+],
+"tip": "Book a session online ahead of time, since the mall says reserving lets you skip the line.",
+"host": [
+"The Mall at Bay Plaza",
+"https://mallatbayplaza.com/events/45480-santa-photos"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Photos at The Mall at Bay Plaza in Bronx",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "200 Baychester Ave, Bronx, NY 10475",
+"from": "/christmas-events/bronx-ny"
+},
+{
+"slug": "van-cortlandt-by-candlelight-at-van-cortlandt-house-museum-bronx-ny",
+"raw_name": "Van Cortlandt by Candlelight at Van Cortlandt House Museum",
+"town": "Bronx",
+"tag": "Christmas event",
+"venue": "Van Cortlandt House Museum",
+"street": "6036 Broadway",
+"loc": "Bronx",
+"zip": "10471",
+"d": [
+[
+"2026-12-10",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 5 to 7 pm",
+"cost": "$5 per person, all ages",
+"free": false,
+"ages": "All ages",
+"body": [
+"Van Cortlandt by Candlelight is an evening opening of Van Cortlandt House Museum on Thursday, December 10, 2026, from 5 to 7 pm. The NYC Parks listing calls it one of four special evening openings celebrating the winter season, and visitors explore the historic house at their own pace by candlelight. All ages are welcome.",
+"Seasonal decorations and interpretive labels show how winter holidays were observed across cultures and centuries, including the experiences of the people who lived and labored at the house. Admission is $5 per person for all ages, advance registration is encouraged, and walk-ins are welcome as space permits."
+],
+"tip": "Park in the free Van Cortlandt Park lot, a five minute walk on park trails from the museum at 246th Street and Broadway.",
+"host": [
+"Van Cortlandt House Museum",
+"https://www.eventbrite.com/e/van-cortlandt-by-candlelight-tickets-2004666343999"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Van Cortlandt by Candlelight at Van Cortlandt House Museum in Bronx",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6036 Broadway, Bronx, NY 10471",
+"from": "/christmas-events/bronx-ny"
+},
+{
+"slug": "winter-solstice-wishes-at-wave-hill-bronx-ny",
+"raw_name": "Winter Solstice Wishes at Wave Hill",
+"town": "Bronx",
+"tag": "Christmas crafts",
+"venue": "Wave Hill",
+"street": "4900 Independence Ave",
+"loc": "Bronx",
+"zip": "10471",
+"d": [
+[
+"2026-12-17",
+"16:00",
+"18:30",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 4 to 6:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Kids and families",
+"body": [
+"Winter Solstice Wishes is a free evening at Wave Hill, the public garden and cultural center in Riverdale, on Thursday, December 17, 2026, from 4 to 6:30 pm. The NYC Parks calendar lists it for kids and invites families to celebrate the longest night of the year with warm wishes for the season.",
+"Children can craft lanterns, make solstice scrapbook pages and share wishes for the coming year, on the night the Parks listing describes as the longest of the year. It is one evening in Wave Hill&rsquo;s Winter Solstice Weekend, which the same calendar lists with daytime programs from December 17 to 20."
+],
+"tip": "Check the NYC Parks listing before you go, since the Winter Solstice Weekend daytime programs on December 17 to 20 run on a separate schedule.",
+"host": [
+"NYC Parks",
+"https://www.nycgovparks.org/events/2026/12/17/winter-solstice-wishes"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Winter Solstice Wishes at Wave Hill in Bronx",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4900 Independence Ave, Bronx, NY 10471",
+"from": "/christmas-events/bronx-ny"
+},
+{
+"slug": "winter-wonderland-at-williamsbridge-oval-recreation-center-bronx-ny",
+"raw_name": "Winter Wonderland at Williamsbridge Oval Recreation Center",
+"town": "Bronx",
+"tag": "Santa visit",
+"venue": "Game Room, Williamsbridge Oval Recreation Center",
+"street": "3225 Reservoir Oval East",
+"loc": "Bronx",
+"zip": "10467",
+"d": [
+[
+"2026-12-11",
+"16:30",
+"19:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 4:30 to 7:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Winter Wonderland is a free family evening at the Williamsbridge Oval Recreation Center in the Bronx on Friday, December 11, 2026, from 4:30 to 7:30 pm. NYC Parks invites families and children to bring in the season with icicles and snowflakes, arts and crafts, winter games, a tree lighting and a special visit from Santa.",
+"The listing says the event is free and open to the public and that registration is not required. It takes place in the Game Room of the recreation center at 3225 Reservoir Oval East, an accessible location, and the instructor named on the listing is Ana Torres, with a contact number of 718-543-8672."
+],
+"tip": "No registration is needed, so you can drop in anytime between 4:30 and 7:30 pm after school or work.",
+"host": [
+"NYC Parks, Williamsbridge Oval Recreation Center",
+"https://www.nycgovparks.org/events/2026/12/11/winter-wonderland"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Winter Wonderland at Williamsbridge Oval Recreation Center in Bronx",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3225 Reservoir Oval East, Bronx, NY 10467",
+"from": "/christmas-events/bronx-ny"
+},
+{
+"slug": "winter-wonderland-family-day-at-the-bronx-museum-ny",
+"raw_name": "Winter Wonderland Family Day at The Bronx Museum",
+"town": "Bronx",
+"tag": "Christmas crafts",
+"venue": "The Bronx Museum of the Arts",
+"street": "1040 Grand Concourse",
+"loc": "Bronx",
+"zip": "10456",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Winter Wonderland is The Bronx Museum&rsquo;s free Family Day on Saturday, December 12, 2026, from 1 to 4 pm at 1040 Grand Concourse. The museum describes art-making activities for all ages that are accessible to young children, a winter-themed photo booth, hot chocolate with marshmallows and winter storybooks read by museum educators.",
+"Drop-ins are welcome and an optional RSVP is available. The museum&rsquo;s galleries stay open with four installations to explore. Winter Wonderland is part of the museum&rsquo;s monthly Family Programs, which are free events designed to be fun for all ages. Groups organized through a school or similar entity must register at least ten business days ahead."
+],
+"tip": "Groups of any size organized through a school or community center must register ten business days ahead, so individual families should simply drop in.",
+"host": [
+"The Bronx Museum",
+"https://bronxmuseum.org/event/winter-wonderland26/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Winter Wonderland Family Day at The Bronx Museum",
+"ty": "crafts history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1040 Grand Concourse, Bronx, NY 10456",
+"from": "/christmas-events/bronx-ny"
+},
+{
+"slug": "celebrate-kwanzaa-at-brooklyn-childrens-museum-ny",
+"raw_name": "Celebrate Kwanzaa at Brooklyn Children's Museum",
+"town": "Brooklyn",
+"tag": "Holiday show",
+"venue": "Brooklyn Children's Museum",
+"street": "145 Brooklyn Avenue",
+"loc": "Brooklyn",
+"zip": "11213",
+"d": [
+[
+"2026-12-26",
+"10:00",
+"",
+"2026-12-30"
+]
+],
+"when": "2026: Sat Dec 26 to Wed Dec 30, 10 am to 5 pm daily",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Each day has candle lightings, performances, and dance, drumming and art workshops."
+],
+"tip": "Tickets are sold separately for each day from Dec 26 to 30, so pick your day before you book.",
+"host": [
+"Brooklyn Children&rsquo;s Museum",
+"https://brooklynkids.org/kwanzaa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Celebrate Kwanzaa at Brooklyn Children&rsquo;s Museum",
+"ty": "show history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "145 Brooklyn Avenue, Brooklyn, NY 11213",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "dyker-heights-christmas-lights-tour-brooklyn-ny",
+"raw_name": "Dyker Heights Christmas Lights Tour",
+"town": "Brooklyn",
+"tag": "Christmas lights",
+"venue": "Dyker Heights (walking tour meets at 86th St and 12th Ave)",
+"street": "86th St and 12th Ave",
+"loc": "Brooklyn",
+"zip": "11228",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2027-01-06"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, January 6, 2027 (Guided tours run on dates in the booking calendar, starting November 27, 2026. The operator says homeowners turn on their lights Thanksgiving evening and start taking them down January 6.)",
+"cost": "Walking tour $35 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Dyker Heights Christmas Lights Tour takes families through the Brooklyn blocks famous for over-the-top home displays. The operator&rsquo;s 2026 tour season starts November 27. The small-group walking tour meets at 86th Street and 12th Avenue and lasts about 90 minutes, with gifts for children ages 3 to 12.",
+"Walking tickets are $35 per person. A bus option, $75 per seat, leaves from Midtown Manhattan near the New York Public Library, adds a guided walk in Dyker Heights and includes a drink for guests and gifts for kids. The operator says infants and two-year-olds ride free on an adult&rsquo;s lap, and tours go ahead in rain or snow."
+],
+"tip": "Book the walking tour for a shorter, cheaper outing, and dress for standing outside, because the guided walk lasts about 90 minutes.",
+"host": [
+"Dyker Heights Christmas Lights",
+"https://www.dykerheightschristmaslights.com/book-now.php"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Dyker Heights Christmas Lights Tour in Brooklyn",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "86th St and 12th Ave, Brooklyn, NY 11228",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "grand-army-plaza-menorah-lighting-in-brooklyn-ny",
+"raw_name": "Grand Army Plaza Menorah Lighting in Brooklyn",
+"town": "Brooklyn",
+"tag": "Christmas lights",
+"venue": "Prospect Park Alliance, Grand Army Plaza",
+"street": "Brooklyn",
+"loc": "Brooklyn",
+"zip": "11238",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-07",
+"",
+"",
+""
+],
+[
+"2026-12-08",
+"",
+"",
+""
+],
+[
+"2026-12-09",
+"",
+"",
+""
+],
+[
+"2026-12-10",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Friday, December 11, 2026 (8 dates) (Every night of Chanukah, December 4 to 11. Times vary by night: 3:30 pm Dec 4, 7:15 pm Dec 5, concert at 4 pm and lighting at 5 pm Dec 6, 6 pm Dec 7 to 10, 3:30 pm Dec 11.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The first night of Chanukah is Friday, Dec. 4, 2026, and Prospect Park Alliance lights the Grand Army Plaza menorah at 3:30 p.m. The Alliance says it is the largest menorah in Brooklyn, standing in the plaza since 1985, and that people of every background come to watch.",
+"The lighting repeats each night of Chanukah. Night two is Saturday, Dec. 5 at 7:15 p.m. Night three, Sunday, Dec. 6, adds a live concert at 4 p.m. with the lighting at 5 p.m. The Alliance states the lighting celebration and concert are free of charge. The Dec. 4 start is early, so plan to arrive before 3:30."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Prospect Park Alliance",
+"https://www.prospectpark.org/event/grand-army-plaza-menorah-lighting-3/2026-12-09/"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Grand Army Plaza Menorah Lighting in Brooklyn",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Brooklyn, NY 11238",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "holiday-junk-journal-at-michaels-brooklyn-ny",
+"raw_name": "Holiday Junk Journal at Michaels",
+"town": "Brooklyn",
+"tag": "Holiday crafts",
+"venue": "Michaels",
+"street": "Boerum Hill, 252 Atlantic Ave",
+"loc": "Brooklyn",
+"zip": "11201",
+"d": [
+[
+"2026-12-13",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 1 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "13 and up",
+"body": [
+"Michaels provides the basic supplies, and anyone who wants to personalize the pages with their own holiday memories can buy extra pieces in the store.",
+"It takes place Sunday, December 13, 2026, from 1 to 3 p.m. The class listing describes the event as free, sets the age range at 13 and older and rates it for beginners. The listing is tied to the Michaels store at 252 Atlantic Avenue in Boerum Hill."
+],
+"tip": "Only basic supplies are provided, so have your teen bring a few printed photos, ticket stubs or old holiday cards to work into the pages. Children under 13 cannot take part.",
+"host": [
+"Michaels",
+"https://www.michaels.com/class/holiday-junk-journal-3071590917099975240-2306031999429866056?michaelsStore=1276"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Junk Journal at Michaels in Brooklyn",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Boerum Hill, 252 Atlantic Ave, Brooklyn, NY 11201",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "holiday-pajama-party-brooklyn-ny",
+"raw_name": "Holiday Pajama Party",
+"town": "Brooklyn",
+"tag": "Holiday event",
+"venue": "Play Kids Greenpoint",
+"street": "33 Nassau Ave",
+"loc": "Brooklyn",
+"zip": "11222",
+"d": [
+[
+"2026-12-11",
+"17:30",
+"20:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5:30 pm to 8:30 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Play Kids Greenpoint hosts a drop-off Holiday Pajama Party as part of its Friday evening event nights for kids. Children arrive in their favorite pajamas or an ugly Christmas sweater for an evening of holiday cheer with the Play Kids team.",
+"The party is Friday, December 11, 2026, from 5:30 to 8:30 p.m. It is a drop-off event for ages 4 to 8 that includes a movie, activities, open play and a pizza and popcorn dinner, and families sign up in advance through the venue&rsquo;s event nights page, which does not list the price."
+],
+"tip": "Space is limited, so pre-register early. Early drop-off from 4 pm costs extra, and siblings get 10 percent off.",
+"host": [
+"Play Kids Greenpoint",
+"https://www.playgreenpoint.com/movie-nights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Pajama Party in Brooklyn",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "33 Nassau Ave, Brooklyn, NY 11222",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "holiday-tides-at-new-york-aquarium-brooklyn-ny",
+"raw_name": "Holiday Tides at New York Aquarium",
+"town": "Brooklyn",
+"tag": "Holiday show",
+"venue": "New York Aquarium",
+"street": "602 Surf Ave",
+"loc": "Brooklyn",
+"zip": "11224",
+"d": [
+[
+"2026-12-26",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-27",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-28",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-29",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-30",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-31",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 26, 2026 to Thursday, December 31, 2026 (6 dates)",
+"cost": "Free with Aquarium admission or membership",
+"free": true,
+"ages": "All ages",
+"body": [
+"Holiday Tides is a new winter break celebration at the New York Aquarium in Coney Island, running December 26 through 31, 2026, from 11 am to 3 pm each day. The Aquarium lists ice carving demonstrations, seasonal storytelling and songs from Wildlife Theater, crafts, festive treats and photo spots, all included with admission.",
+"Kids can decorate an ornament to take home and add a link to a paper chain for the penguins. Penguins and sea lions get ice sculptures and treats as enrichment, and the Aquarium lists Rudolph the Red-Nosed Reindeer 4D. Holiday Tides is included with Aquarium admission or membership, so there is no separate charge."
+],
+"tip": "Plan to arrive by 11 am so you can catch the first storytelling and crafts before the afternoon crowds of winter break.",
+"host": [
+"New York Aquarium (Wildlife Conservation Society)",
+"https://nyaquarium.com/holiday-tides"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Holiday Tides at New York Aquarium in Brooklyn",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "602 Surf Ave, Brooklyn, NY 11224",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "holiday-train-yard-at-movers-and-makers-at-the-new-york-transit-brooklyn-ny",
+"raw_name": "Holiday Train Yard at Movers and Makers at the New York Transit Museum",
+"town": "Brooklyn",
+"tag": "Christmas event",
+"venue": "New York Transit Museum, Education Center",
+"street": "99 Schermerhorn St",
+"loc": "Brooklyn",
+"zip": "11201",
+"d": [
+[
+"2026-12-13",
+"14:00",
+"15:30",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 2 to 3:30 pm",
+"cost": "$20 per adult and $10 per child",
+"free": false,
+"ages": "Children ages 5 to 14 with an adult",
+"body": [
+"Holiday Train Yard is a special edition of Movers and Makers at the New York Transit Museum in Brooklyn on Sunday, December 13, 2026, from 2 to 3:30 pm. Families build a model train car inspired by the museum&rsquo;s holiday train show, using real materials and real tools to construct and decorate their own rolling stock.",
+"Quietground Learning leads the workshop. The finished cars have linking magnets and are wide enough to run on Brio tracks, so they can join a fleet at home, and families playtest them on the museum&rsquo;s model rails first. The museum says the program is for children ages 5 to 14 and every child needs an adult caregiver."
+],
+"tip": "Museum admission is included in the workshop price, and each child must stay with at least one adult.",
+"host": [
+"New York Transit Museum",
+"http://51281.blackbaudhosting.com/51281/Movers-and-Makers-13Dec2026"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Train Yard at Movers and Makers at the New York Transit Museum in Brooklyn",
+"ty": "crafts train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "99 Schermerhorn St, Brooklyn, NY 11201",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "holidaytopia-with-brooklyn-bridge-parents-at-city-point-ny",
+"raw_name": "Holidaytopia with Brooklyn Bridge Parents at City Point",
+"town": "Brooklyn",
+"tag": "Santa visit",
+"venue": "Prince Street Studio, City Point Brooklyn",
+"street": "445 Albee Square W",
+"loc": "Brooklyn",
+"zip": "11201",
+"d": [
+[
+"2026-12-05",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 11 am to 3 pm; Saturday, December 12, 2026, 11 am to 3 pm (City Point&rsquo;s calendar lists two Saturday sessions, December 5 and December 12, from 11 am to 3 pm in Prince Street Studio.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Holidaytopia is City Point&rsquo;s free family holiday party in Downtown Brooklyn, presented with Brooklyn Bridge Parents. City Point&rsquo;s own calendar describes free Santa photos, Hanukkah crafts, festivities and more, and lists two Saturday sessions in Prince Street Studio, on December 5 and December 12, from 11 am to 3 pm.",
+"Because the shopping center lists the party as free, families can drop in for a picture with Santa and a seasonal craft without buying a ticket. City Point sits at 445 Albee Square West, in the middle of Downtown Brooklyn, so the party is easy to reach by subway or bus before a day of holiday shopping."
+],
+"tip": "Plan to arrive at 11 am when the party opens on either Saturday, so you have the full window until 3 pm for Santa photos and crafts.",
+"host": [
+"City Point BKLYN",
+"https://www.citypointbrooklyn.com/event-details/holidaytopia-with-brooklyn-bridge-parents-2026-12-05-11-00"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Holidaytopia with Brooklyn Bridge Parents at City Point",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "445 Albee Square W, Brooklyn, NY 11201",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "impossible-holiday-wonders-at-bam-brooklyn-ny",
+"raw_name": "I'mPossible Holiday Wonders at BAM",
+"town": "Brooklyn",
+"tag": "Holiday show",
+"venue": "BAM Howard Gilman Opera House",
+"street": "30 Lafayette Ave",
+"loc": "Brooklyn",
+"zip": "11217",
+"d": [
+[
+"2026-12-11",
+"19:00",
+"20:15",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"15:15",
+""
+],
+[
+"2026-12-12",
+"19:00",
+"20:15",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"15:15",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7 to 8:15 pm; Saturday, December 12, 2026, 2 to 3:15 pm, 7 to 8:15 pm; Sunday, December 13, 2026, 2 to 3:15 pm",
+"cost": "Tickets start at $35 for adults and $17.50 for kids",
+"free": false,
+"ages": "All ages",
+"body": [
+"I&rsquo;mPossible Holiday Wonders is Omnium Circus&rsquo;s holiday spectacular at BAM, the Brooklyn Academy of Music. BAM describes breathtaking circus artistry, live music and enchanting storytelling, performed by a group of multi-abled artists. Shows are Friday, December 11, at 7 pm, Saturday, December 12, at 2 and 7 pm, and Sunday, December 13, at 2 pm.",
+"BAM lists the show as all ages with a running time of 1 hour 15 minutes, which suits school-age kids and families. Tickets start at $35 for adults and $17.50 for kids. The performances take place in the Howard Gilman Opera House in the Peter Jay Sharp Building, at 30 Lafayette Avenue in Fort Greene."
+],
+"tip": "Pick a matinee on December 12 or 13 if you have younger kids, since the 2 pm shows end by about 3:15 pm.",
+"host": [
+"BAM (Brooklyn Academy of Music)",
+"https://www.bam.org/events/stage/2027/fall26/impossible-holiday-wonders/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "I&rsquo;mPossible Holiday Wonders at BAM in Brooklyn",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "30 Lafayette Ave, Brooklyn, NY 11217",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "joy-to-the-borough-toy-drive-and-giveaway-at-brooklyn-museum-ny",
+"raw_name": "Joy to the Borough Toy Drive and Giveaway at Brooklyn Museum",
+"town": "Brooklyn",
+"tag": "Christmas crafts",
+"venue": "Brooklyn Museum",
+"street": "200 Eastern Pkwy",
+"loc": "Brooklyn",
+"zip": "11238",
+"d": [
+[
+"2026-12-13",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 11 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Joy to the Borough is the Brooklyn Museum&rsquo;s seventh annual toy drive and giveaway, held on Sunday, December 13, 2026, from 11 am to 2 pm. The museum says it is free and open to the public, and families can pick up holiday gifts and clothing and shoes for children while supplies last, first come, first served.",
+"Seasonal fun runs throughout the museum that day, with gingerbread cookie decorating using freshly baked cookies, colorful icing and holiday toppings, a face painting booth and holiday photo booths. From November 2 through December 13, visitors can also drop off new, unwrapped toys for children ages 0 to 14 at the Admissions Desk."
+],
+"tip": "Gifts and clothing are first come, first served while supplies last, so arrive early in the 11 am to 2 pm window.",
+"host": [
+"Brooklyn Museum",
+"https://www.brooklynmuseum.org/programs/joy-to-the-borough-toy-drive-giveaway-december-2026"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Joy to the Borough Toy Drive and Giveaway at Brooklyn Museum",
+"ty": "crafts history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "200 Eastern Pkwy, Brooklyn, NY 11238",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "lightscape-at-brooklyn-botanic-garden-ny",
+"raw_name": "Lightscape at Brooklyn Botanic Garden",
+"town": "Brooklyn",
+"tag": "Holiday lights",
+"venue": "Brooklyn Botanic Garden",
+"street": "990 Washington Avenue",
+"loc": "Brooklyn",
+"zip": "",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Nov 20, 2026 to Jan 3, 2027, evenings with timed 15 minute entry windows",
+"cost": "Adults $29 to $44, children 3 to 11 $15 to $28, babies 0 to 2 free",
+"free": false,
+"ages": "All ages",
+"body": [
+"Concession stands sell hot drinks and snacks along the route."
+],
+"tip": "Sensory-Friendly Early Entry is at 4 pm on Thu Dec 3 and Fri Dec 18. Dec 10 and 17 are 21+ nights, so skip those with kids.",
+"host": [
+"Brooklyn Botanic Garden",
+"https://www.bbg.org/lightscape"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Lightscape at Brooklyn Botanic Garden",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "990 Washington Avenue, Brooklyn, NY ",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "nutcracker-sweets-and-the-steadfast-tin-soldier-brooklyn-ny",
+"raw_name": "Nutcracker Sweets & The Steadfast Tin Soldier",
+"town": "Brooklyn",
+"tag": "Holiday show",
+"venue": "Puppetworks",
+"street": "Industry City (2nd floor), 51 35th Street",
+"loc": "Brooklyn",
+"zip": "11232",
+"d": [
+[
+"2026-11-21",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-11-22",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-11-28",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-11-29",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-12-05",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-12-06",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-12-12",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-12-13",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-12-19",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-12-20",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-12-26",
+"12:30",
+"15:25",
+""
+],
+[
+"2026-12-27",
+"12:30",
+"15:25",
+""
+]
+],
+"when": "Saturday, November 21, 2026, 12:30 pm to 3:25 pm; Sunday, November 22, 2026, 12:30 pm to 3:25 pm; Saturday, November 28, 2026, 12:30 pm to 3:25 pm; Sunday, November 29, 2026, 12:30 pm to 3:25 pm; Saturday, December 5, 2026, 12:30 pm to 3:25 pm; Sunday, December 6, 2026, 12:30 pm to 3:25 pm",
+"cost": "$11 children, $12 adults",
+"free": false,
+"ages": "2 and up",
+"body": [
+"Marionettes dance through the Land of Sweets numbers from Tchaikovsky&rsquo;s Nutcracker in a non-religious staging, then act out Andersen&rsquo;s tale of the Steadfast Tin Soldier, with Jack-a-Napes and a Dancing Doll joining the cast. Both pieces were adapted for marionettes by Nicolas Coppola, who founded Puppetworks in 1980. The whole program lasts 55 minutes.",
+"Shows run Saturdays and Sundays at 12:30 and 2:30 p.m. from November 21 through December 27, 2026, plus daily on December 28, 29 and 30, on the second floor at 51 35th Street in Industry City, between 2nd and 3rd Avenues. Tickets are $11 for children and $12 for adults. Reserve by emailing puppetworksinfo@gmail.com, since walk-ins without a reservation are not guaranteed a seat."
+],
+"tip": "Reservations are held only until 15 minutes before showtime, so arrive early, especially with a stroller, which has to be parked in the gallery at 33 35th Street (second floor, elevator access). At 55 minutes and suggested for ages 2 and up, it works as a first theater trip.",
+"host": [
+"Puppetworks",
+"https://puppetworks.org/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Nutcracker Sweets &amp; The Steadfast Tin Soldier in Brooklyn",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Industry City (2nd floor), 51 35th Street, Brooklyn, NY 11232",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "skate-with-santa-at-lakeside-in-prospect-park-brooklyn-ny",
+"raw_name": "Skate with Santa at Lakeside in Prospect Park",
+"town": "Brooklyn",
+"tag": "Santa visit",
+"venue": "LeFrak Center at Lakeside",
+"street": "171 East Drive",
+"loc": "Brooklyn",
+"zip": "11225",
+"d": [
+[
+"2026-12-05",
+"12:30",
+"14:45",
+""
+],
+[
+"2026-12-06",
+"12:30",
+"14:45",
+""
+],
+[
+"2026-12-12",
+"12:30",
+"14:45",
+""
+],
+[
+"2026-12-13",
+"12:30",
+"14:45",
+""
+],
+[
+"2026-12-19",
+"12:30",
+"14:45",
+""
+],
+[
+"2026-12-20",
+"12:30",
+"14:45",
+""
+]
+],
+"when": "Saturday, December 5, 2026 to Sunday, December 20, 2026 (6 dates) (Santa is on the ice for two 15 minute appearances each day, at 12:30 pm and 2:30 pm, on Saturdays and Sundays from December 5 to 20.)",
+"cost": "Rink admission $15.45 by card or $15 cash",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa takes to the ice at the LeFrak Center at Lakeside in Prospect Park on Saturday, Dec 5, 2026, with two appearances: 12:30 to 12:45 p.m. and 2:30 to 2:45 p.m. Skaters share the rink with him, and the program also runs Dec 6, 12, 13, 19 and 20. The center is at 171 East Drive in Brooklyn.",
+"Admission is $15.45 by card or $15.00 in cash, and skate rental is $10.30 by card or $10.00 in cash. A free arts and crafts table lets children color and decorate ornaments, then hang them on the Holiday Tree. Questions go to skatingschool@lefraklakeside.com or (718) 340-3312."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"LeFrak Center at Lakeside, Prospect Park",
+"https://lakeside.prospectpark.org/winter-events/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Skate with Santa at Lakeside in Prospect Park in Brooklyn",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "171 East Drive, Brooklyn, NY 11225",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "the-brooklyn-nutcracker-ny",
+"raw_name": "The Brooklyn Nutcracker",
+"town": "Brooklyn",
+"tag": "Holiday show",
+"venue": "The Theater at City Tech",
+"street": "275 Jay Street",
+"loc": "Brooklyn",
+"zip": "11201",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "2026: Sat Dec 12 at 7 pm, Sun Dec 13 at 3 pm, Sat Dec 19 at 3 pm, Sun Dec 20 at 3 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"The show runs about 2 hours including a 15 minute intermission."
+],
+"tip": "Three of the four shows are 3 pm matinees. Shorter 90 minute Community Matinees run at 11 am Dec 15 to 18 for schools and community groups.",
+"host": [
+"Brooklyn Ballet",
+"https://www.brooklynballet.org/company/performances/brooklyn-nutcracker"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Brooklyn Nutcracker",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "275 Jay Street, Brooklyn, NY 11201",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "the-united-european-ballet-company-the-nutcracker-brooklyn-ny",
+"raw_name": "The United European Ballet Company: The Nutcracker",
+"town": "Brooklyn",
+"tag": "Holiday show",
+"venue": "Leonard & Claire Tow Center for the Performing Arts",
+"street": "Claire Tow Theater, 2900 Bedford Ave",
+"loc": "Brooklyn",
+"zip": "11210",
+"d": [
+[
+"2026-12-12",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 7 to 9 pm",
+"cost": "Ticketed, see the event page",
+"free": false,
+"ages": "Ages 3 and up",
+"body": [
+"Brooklyn College hosts a full production of The Nutcracker by the United European Ballet Company. The cast comes from twelve countries, and the show uses new hand-painted sets and more than 200 costumes.",
+"Familiar scenes include the Waltz of the Snowflakes, the Dance of the Sugar Plum Fairy and the Waltz of the Flowers, all set to Tchaikovsky&rsquo;s score. The ballet is in two acts with one intermission and runs from 7 to 9 pm on Saturday, December 12 in the Claire Tow Theater at the Tow Center for the Performing Arts. The listing describes it as family friendly and suitable for children ages 3 and up."
+],
+"tip": "An evening start can be late for the youngest children. Tickets are sold through the Get Tickets link on the event page.",
+"host": [
+"Brooklyn College",
+"https://www.brooklyn.edu/event/the-united-european-ballet-company-the-nutcracker/"
+],
+"checked": "2026-11-04",
+"ld_free": false,
+"n": "The United European Ballet Company: The Nutcracker in Brooklyn",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Claire Tow Theater, 2900 Bedford Ave, Brooklyn, NY 11210",
+"from": "/christmas-events/brooklyn-ny"
+},
+{
+"slug": "39th-annual-historic-holiday-house-tour-in-flushing-ny",
+"raw_name": "39th Annual Historic Holiday House Tour in Flushing",
+"town": "Flushing",
+"tag": "Christmas event",
+"venue": "Kingsland Homestead (starting location)",
+"street": "143-35 37th Ave",
+"loc": "Flushing",
+"zip": "11354",
+"d": [
+[
+"2026-12-13",
+"12:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, noon to 4 pm (Sunday, December 13, from noon to 4 pm. Tickets are required.)",
+"cost": "$25 general admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Queens Historical Society&rsquo;s Holly Tour returns on Sunday, December 13, 2026, from noon to 4 pm. Guests visit five decorated Flushing landmarks in one day, with a trolley between them: Kingsland Homestead, Bowne House, Voelker Orth Museum, the Lewis Latimer House and the Quaker Meeting House. Tickets are $25, $20 for society members and $15 for children under 12.",
+"Each stop offers something festive. Bowne House shows a pop-up exhibit of Victorian era toys called Presents of Christmas Past, and Voelker Orth hosts a parlor sing-along and an ornament workshop. Kingsland Homestead serves its holiday cookies with choir music. Hot drinks and treats are served along the route, and the tour starts at Kingsland Homestead."
+],
+"tip": "Start at Kingsland Homestead, where the trolley route begins, and buy tickets ahead because entry requires one.",
+"host": [
+"Bowne House and the Queens Historical Society",
+"https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "39th Annual Historic Holiday House Tour in Flushing",
+"ty": "history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "143-35 37th Ave, Flushing, NY 11354",
+"from": "/christmas-events/queens-ny"
+},
+{
+"slug": "calpullis-navidad-at-flushing-town-hall-ny",
+"raw_name": "Calpulli's Navidad at Flushing Town Hall",
+"town": "Flushing",
+"tag": "Holiday show",
+"venue": "Flushing Town Hall",
+"street": "137-35 Northern Blvd",
+"loc": "Flushing",
+"zip": "11354",
+"d": [
+[
+"2026-12-12",
+"14:15",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2:15 pm",
+"cost": "Adults $15",
+"free": false,
+"ages": "All ages",
+"body": [
+"Calpulli&rsquo;s Navidad is a holiday performance at Flushing Town Hall in Queens on Saturday, December 12, 2026, at 2:15 pm. General admission is $15 for adults, $12 for members and $8 for children 12 and under, and the town hall notes that show tickets do not include access to the workshop.",
+"Flushing Town Hall also lists a Mexican headpiece making workshop alongside the show, which families can pair with the performance. The hall is a historic arts center on Northern Boulevard in downtown Flushing, and tickets are sold through its online box office."
+],
+"tip": "Book the workshop separately if your kids want to make a headpiece, since the show ticket does not cover it.",
+"host": [
+"Flushing Town Hall",
+"https://ci.ovationtix.com/35689/production/1286599"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Calpulli&rsquo;s Navidad at Flushing Town Hall",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "137-35 Northern Blvd, Flushing, NY 11354",
+"from": "/christmas-events/queens-ny"
+},
+{
+"slug": "home-for-the-holidays-tours-at-bowne-house-flushing-ny",
+"raw_name": "Home for the Holidays Tours at Bowne House",
+"town": "Flushing",
+"tag": "Christmas event",
+"venue": "Bowne House",
+"street": "37-01 Bowne St",
+"loc": "Flushing",
+"zip": "11354",
+"d": [
+[
+"2026-12-11",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-16",
+"13:00",
+"19:00",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"17:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 4 to 8 pm; Wednesday, December 16, 2026, 1 to 7 pm; Saturday, December 19, 2026, 1 to 5 pm (Friday, December 11 from 4 to 8 pm; Wednesday, December 16 from 1 to 7 pm; Saturday, December 19 from 1 to 5 pm. Tours start on the hour and last 45 minutes.)",
+"cost": "$12 general",
+"free": false,
+"ages": "All ages",
+"body": [
+"Bowne House, the oldest house in Queens, runs holiday themed tours on three days: Friday, December 11, from 4 to 8 pm, Wednesday, December 16, from 1 to 7 pm, and Saturday, December 19, from 1 to 5 pm. The house is decked with seasonal decorations, and guides share the history of the house along with holiday history from yesteryear.",
+"Tours begin on the hour and last 45 minutes, and warm drinks and cookies are served. Admission is $12 for adults, $7 for youth under 14 and $5 for members, paid by cash or card at the house with no pre-registration. Arrive five to 10 minutes early, and call the museum to book a group of seven or more."
+],
+"tip": "Pay at the door by cash or card, and arrive five to 10 minutes before a tour start time.",
+"host": [
+"Bowne House",
+"https://www.bownehouse.org/events/homefortheholidaysfriday2026-6xmsp"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Home for the Holidays Tours at Bowne House in Flushing",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "37-01 Bowne St, Flushing, NY 11354",
+"from": "/christmas-events/queens-ny"
+},
+{
+"slug": "illuminate-the-farm-winter-lantern-festival-queens-ny",
+"raw_name": "Illuminate the Farm (Winter Lantern Festival)",
+"town": "Queens",
+"tag": "Holiday lights",
+"venue": "Queens County Farm Museum",
+"street": "73-50 Little Neck Parkway",
+"loc": "Queens",
+"zip": "11004",
+"d": [
+[
+"2026-11-19",
+"17:00",
+"22:00",
+"2026-12-27"
+]
+],
+"when": "From Thu Nov 19, 2026, Thursdays to Sundays 5 to 10 pm (last entry 9 pm); nightly Dec 18 to 27",
+"cost": "$18 to $25",
+"free": false,
+"ages": "All ages",
+"body": [
+"An outdoor after-dark walk among large illuminated lanterns at the Queens County Farm Museum.",
+"It includes live performances and food and drink from local vendors."
+],
+"tip": "Last entry is at 9 pm and the walk takes about an hour; children under 3 enter free.",
+"host": [
+"Queens County Farm Museum",
+"https://www.queensfarm.org/event/illuminate-the-farm/"
+],
+"checked": "2026-11-14",
+"ld_free": false,
+"n": "Illuminate the Farm (Winter Lantern Festival) in Queens",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "73-50 Little Neck Parkway, Queens, NY 11004",
+"from": "/christmas-events/queens-ny"
+},
+{
+"slug": "photos-with-santa-at-queens-center-elmhurst-ny",
+"raw_name": "Photos with Santa at Queens Center",
+"town": "Elmhurst",
+"tag": "Santa visit",
+"venue": "Queens Center, Level 3",
+"street": "90-15 Queens Blvd",
+"loc": "Elmhurst",
+"zip": "11373",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (Santa is at Queens Center from November 20 through December 24 and is closed Thanksgiving Day. Hours change by week, from 2 to 7 pm on weekdays in early December to 9 am to 9 pm in the final week.)",
+"cost": "Visit with Santa is free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Queens Center has Santa on Level 3, between Champs and Jamba Juice, from November 20 through Christmas Eve, December 24, 2026. The mall says a visit with Santa is always free and photo packages are available for purchase. Families can book a time ahead online to skip the wait and receive a free personalized digital message from Santa before the visit.",
+"The mall lists special sessions as well. Sensory Friendly Santa runs on Sunday, December 6, from 9 to 10:30 am, Pet Nights with Santa are on December 7 from 4 to 7 pm, and a special Santa event runs on December 14 from 4 to 9 pm. Santa usually takes a break from 3 to 4 pm, so plan around it."
+],
+"tip": "Book a time online first, since the mall says pre-booking skips the wait.",
+"host": [
+"Queens Center",
+"https://whereissanta.com/mall/0150"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa at Queens Center in Elmhurst",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "90-15 Queens Blvd, Elmhurst, NY 11373",
+"from": "/christmas-events/queens-ny"
+},
+{
+"slug": "the-great-holiday-rock-show-for-kids-at-queens-theatre-flushing-ny",
+"raw_name": "The Great Holiday Rock Show for Kids at Queens Theatre",
+"town": "Flushing",
+"tag": "Holiday show",
+"venue": "Queens Theatre, The Studio Theater",
+"street": "14 United Nations Ave S",
+"loc": "Flushing",
+"zip": "11368",
+"d": [
+[
+"2026-12-19",
+"12:00",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, noon",
+"cost": "$17 per ticket, including a $2 service fee",
+"free": false,
+"ages": "Ages 1 to 7",
+"body": [
+"The Great Holiday Rock Show is a kids concert at Queens Theatre in Flushing Meadows Corona Park on Saturday, December 19, 2026, at noon in The Studio Theater. Queens Theatre and The Rock and Roll Playhouse present it, with tickets at $17 each including a $2 service fee.",
+"The Rock and Roll Playhouse describes itself as the largest national kid friendly live concert series, and its band performs songs by iconic rock musicians for families with children aged 1 to 7, with games, movement and stories along with the music. Parents hear the songs they love while little fans are encouraged to explore their creativity, and the theater sits under the towers of the New York State Pavilion."
+],
+"tip": "Tickets are sold through the Queens Theatre box office, and every ticket includes a $2 service fee.",
+"host": [
+"Queens Theatre",
+"https://www.queenstheatre.org/events/the-great-holiday-rock-show-4mm3"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Great Holiday Rock Show for Kids at Queens Theatre in Flushing",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "14 United Nations Ave S, Flushing, NY 11368",
+"from": "/christmas-events/queens-ny"
+},
+{
+"slug": "candlelight-tours-staten-island-ny",
+"raw_name": "Candlelight Tours",
+"town": "Staten Island",
+"tag": "Candlelit history tour",
+"venue": "Historic Richmond Town",
+"street": "441 Clarke Avenue",
+"loc": "Staten Island",
+"zip": "10306",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"",
+"2026-12-12"
+]
+],
+"when": "Friday, December 11 and Saturday, December 12, 2026, evening tours from 5 pm",
+"cost": "Tickets required, sold in advance and non-refundable",
+"free": false,
+"ages": "All ages welcome; best for kids who can walk and stand for 90 minutes",
+"body": [
+"Older kids will love the Victorian Christmas at the Stephens-Black House, Dutch olykoeks baking in an open hearth and a finale in the old courthouse with a tall tree, warm wassail and baked goods."
+],
+"tip": "Strollers are not allowed inside the historic buildings and tours run in any weather, so this one suits school-age kids in warm boots.",
+"host": [
+"Historic Richmond Town",
+"https://historicrichmondtown.org/events/candlelighttours"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Candlelight Tours in Staten Island",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "441 Clarke Avenue, Staten Island, NY 10306",
+"from": "/christmas-events/staten-island-ny"
+},
+{
+"slug": "conference-house-colonial-christmas-staten-island-ny",
+"raw_name": "Conference House Colonial Christmas",
+"town": "Staten Island",
+"tag": "Santa visit",
+"venue": "The Conference House, Conference House Park",
+"street": "7455 Hylan Blvd",
+"loc": "Staten Island",
+"zip": "10307",
+"d": [
+[
+"2026-12-06",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, December 6, 2026, 11 am to 4 pm; Saturday, December 12, 2026, noon to 3 pm (The Colonial Christmas market and Father Christmas visit is Sunday, December 6, 11 am to 4 pm. Holiday Splendor, free tours of the decorated house, is Saturday, December 12, noon to 3 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Conference House Colonial Christmas is a holiday day at the historic Conference House in Conference House Park, Staten Island, on Sunday, December 6, 2026, from 11 am to 4 pm. NYC Parks lists a visit with Father Christmas, with a photo on the house steps listed at $10 per person, and an outdoor holiday market of handmade gifts.",
+"Free hot apple cider and cookies are served while you stroll the market. The same venue offers Holiday Splendor on Saturday, December 12, from noon to 3 pm, free tours of the house decorated for the season, on the last day it is open before closing for winter. Donations are welcome at both."
+],
+"tip": "Bring $10 per person if you want the photo with Father Christmas on the house steps, since the listing prices that photo separately from free entry.",
+"host": [
+"Conference House Association and NYC Parks",
+"https://www.nycgovparks.org/events/2026/12/06/conference-house-colonial-christmas"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Conference House Colonial Christmas in Staten Island",
+"ty": "santa history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "7455 Hylan Blvd, Staten Island, NY 10307",
+"from": "/christmas-events/staten-island-ny"
+},
+{
+"slug": "holiday-story-times-at-nypl-libraries-on-staten-island-ny",
+"raw_name": "Holiday Story Times at NYPL Libraries on Staten Island",
+"town": "Staten Island",
+"tag": "Storytime",
+"venue": "Tottenville Library and West New Brighton Library",
+"street": "7430 Amboy Rd",
+"loc": "Staten Island",
+"zip": "10307",
+"d": [
+[
+"2026-12-08",
+"15:30",
+"16:30",
+""
+],
+[
+"2026-12-15",
+"11:15",
+"12:15",
+""
+]
+],
+"when": "Tuesday, December 8, 2026, 3:30 to 4:30 pm; Tuesday, December 15, 2026, 11:15 am to 12:15 pm (Tuesday, December 8 at 3:30 pm (Tottenville) and Tuesday, December 15 at 11:15 am (West New Brighton).)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages 6 to 12 at Tottenville; infants and toddlers at West New Brighton",
+"body": [
+"The New York Public Library lists two holiday story times on Staten Island in December 2026. Home for the Holidays story time and craft is at Tottenville Library on Tuesday, December 8, from 3:30 to 4:30 pm, for children ages 6 to 12 and their caregivers, with holiday stories and a winter craft.",
+"Holiday Tales Under the Tree is at West New Brighton Library on Tuesday, December 15, from 11:15 am to 12:15 pm. Literacy in Community, a library partner, leads the seasonal story time with songs, movement and play for infants and toddlers and their caregivers, and families register through the partner&rsquo;s online form."
+],
+"tip": "Register for the West New Brighton story time through the Literacy in Community form linked on the library&rsquo;s event page.",
+"host": [
+"The New York Public Library",
+"https://www.nypl.org/events/programs/2026/12/08/home-holidays-story-time-craft"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Story Times at NYPL Libraries on Staten Island",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7430 Amboy Rd, Staten Island, NY 10307",
+"from": "/christmas-events/staten-island-ny"
+},
+{
+"slug": "photos-with-santa-at-staten-island-mall-ny",
+"raw_name": "Photos with Santa at Staten Island Mall",
+"town": "Staten Island",
+"tag": "Santa visit",
+"venue": "Staten Island Mall, JCPenney Court",
+"street": "2655 Richmond Ave",
+"loc": "Staten Island",
+"zip": "10314",
+"d": [
+[
+"2026-11-14",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Saturday, November 14, 2026 to Thursday, December 24, 2026 (Daily from Saturday, November 14 through Thursday, December 24. The mall page lists no hours.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Staten Island Mall has Santa waiting in JCPenney Court every day from Saturday, November 14 through Thursday, December 24, 2026. The mall invites families to enjoy festive photos with Santa and capture a moment they will treasure for years to come, and it asks families to reserve a spot ahead of time through a Book now button on its events page.",
+"The mall&rsquo;s page names JCPenney Court as the spot but does not print opening hours or a price, so check the reservation page for open times and any package costs before you go. The court is inside the mall, so the wait for Santa is indoors rather than out in the December cold."
+],
+"tip": "Reserve a time on the mall&rsquo;s booking page first, since the events page lists no hours or price.",
+"host": [
+"Staten Island Mall",
+"https://www.statenislandmall.com/en/events/55981/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa at Staten Island Mall",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2655 Richmond Ave, Staten Island, NY 10314",
+"from": "/christmas-events/staten-island-ny"
+},
+{
+"slug": "staten-island-holiday-events-at-conference-house-and-greenbelt-nature-center-ny",
+"raw_name": "Staten Island Holiday Events at Conference House and Greenbelt Nature Center",
+"town": "Staten Island",
+"tag": "Christmas crafts",
+"venue": "The Conference House and Greenbelt Nature Center",
+"street": "7455 Hylan Blvd",
+"loc": "Staten Island",
+"zip": "10307",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"12:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 3 pm; Sunday, December 13, 2026, 11 am to 12:30 pm (Dec 12, Conference House Holiday Splendor tour, noon to 3 pm, 7455 Hylan Blvd. Dec 13, Wondrous Winter Holiday Crafts, 11 am to 12:30 pm, Greenbelt Nature Center, 700 Rockland Ave.)",
+"cost": "Free",
+"free": true,
+"ages": "Kids and families",
+"body": [
+"NYC Parks lists two free holiday programs on one Staten Island weekend. On Saturday, December 12, 2026, from noon to 3 pm, Conference House Holiday Splendor is a free tour of the historic Conference House in Conference House Park, decorated for the holiday season and flagged as a must see event on the Parks calendar.",
+"On Sunday, December 13, from 11 am to 12:30 pm, Wondrous Winter Holiday Crafts is a morning of holiday crafting for kids at the Greenbelt Nature Center on Rockland Avenue. Both locations are marked accessible, and neither listing prints a registration step. The Conference House also hosts a Colonial Christmas with Father Christmas on December 6."
+],
+"tip": "The two programs are on back to back days at different parks, so plan a separate trip for each: Hylan Boulevard on Saturday and Rockland Avenue on Sunday.",
+"host": [
+"NYC Parks",
+"https://www.nycgovparks.org/events/2026/12/12/conference-house-holiday-splendor"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Staten Island Holiday Events at Conference House and Greenbelt Nature Center",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "7455 Hylan Blvd, Staten Island, NY 10307",
+"from": "/christmas-events/staten-island-ny"
+},
+{
+"slug": "the-christmas-show-at-st-george-theatre-staten-island-ny",
+"raw_name": "The Christmas Show at St. George Theatre",
+"town": "Staten Island",
+"tag": "Holiday show",
+"venue": "St. George Theatre",
+"street": "35 Hyatt St",
+"loc": "Staten Island",
+"zip": "10301",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, ; Sunday, December 13, 2026, 2 pm (The theatre&rsquo;s event page names the Friday, December 11 show and the Sunday, December 13 show at 2 pm. Its home page also lists a Saturday, December 19 date, so check the box office for the full schedule.)",
+"cost": "$15, $25, $35, $45 and $55",
+"free": false,
+"ages": "Families",
+"body": [
+"The Christmas Show is the St. George Theatre&rsquo;s annual holiday production on Staten Island, a two-hour show with over 100 volunteer performers and a live orchestra. A grandmother shares a Christmas story that travels from the North Pole to Times Square, Clove Lake Park and a Living Nativity, with an excerpt from The Nutcracker and the Richmondettes dance ensemble.",
+"The theatre&rsquo;s page names the Friday, December 11 show and the Sunday, December 13 show at 2 pm, and its home page also lists Saturday, December 19. Tickets are $15, $25, $35, $45 and $55, with a Sunday night special of $15 to $35. The show is a fundraiser for the theatre&rsquo;s restoration."
+],
+"tip": "Call the box office at 718-442-2900 extension 503 for group rates and to confirm every performance time before you buy.",
+"host": [
+"St. George Theatre",
+"https://stgeorgetheatre.com/events/the-christmas-show-2026/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Christmas Show at St. George Theatre in Staten Island",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "35 Hyatt St, Staten Island, NY 10301",
+"from": "/christmas-events/staten-island-ny"
+},
+{
+"slug": "the-nutcracker-by-staten-island-ballet-at-csi-williamson-theater-ny",
+"raw_name": "The Nutcracker by Staten Island Ballet at CSI Williamson Theater",
+"town": "Staten Island",
+"tag": "Holiday show",
+"venue": "College of Staten Island, Williamson Theater",
+"street": "2800 Victory Blvd",
+"loc": "Staten Island",
+"zip": "10314",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 18, 2026, 7:30 pm; Saturday, December 19, 2026, 3 pm; Sunday, December 20, 2026, 2 pm, 5 pm (Friday, December 18, at 7:30 pm; Saturday, December 19, at 3 pm; Sunday, December 20, at 2 pm and 5 pm.)",
+"cost": "Orchestra $80",
+"free": false,
+"ages": "All ages",
+"body": [
+"Staten Island Ballet presents The Nutcracker at the Williamson Theater on the College of Staten Island campus in four performances: Friday, December 18, 2026, at 7:30 pm, Saturday, December 19, at 3 pm, and Sunday, December 20, at 2 pm and 5 pm. The company calls the show the perfect holiday gift and lists the theater at 2800 Victory Boulevard.",
+"Tickets are $80 for orchestra, $70 for balcony and $90 for orchestra VIP, sold online through the ballet&rsquo;s ticket page or by phone at 718-980-0500. The Staten Island Ballet is a not for profit cultural organization, and it notes that donations are tax deductible."
+],
+"tip": "Buy tickets online through the ballet&rsquo;s ticket page, or call 718-980-0500 for information and reservations.",
+"host": [
+"Staten Island Ballet",
+"https://www.tickettailor.com/events/statenislandballet/2275053"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Nutcracker by Staten Island Ballet at CSI Williamson Theater",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2800 Victory Blvd, Staten Island, NY 10314",
+"from": "/christmas-events/staten-island-ny"
+},
+{
+"slug": "winter-crafts-and-storytime-at-greenbelt-nature-center-staten-island-ny",
+"raw_name": "Winter Crafts and Storytime at Greenbelt Nature Center",
+"town": "Staten Island",
+"tag": "Christmas crafts",
+"venue": "Greenbelt Nature Center",
+"street": "700 Rockland Ave",
+"loc": "Staten Island",
+"zip": "10314",
+"d": [
+[
+"2026-12-11",
+"15:00",
+"16:30",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-30",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 3 to 4:30 pm; Sunday, December 20, 2026, 10:30 am; Wednesday, December 30, 2026, 1 pm (Bookswap and Craft on Friday, December 11, 3 to 4:30 pm; Winter Wonders Storytime and Craft on Sunday, December 20, 10:30 am; Paint an Evergreen on Wednesday, December 30, 1 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages 4 to 8 for the storytime",
+"body": [
+"The Greenbelt Conservancy runs winter crafts at the Greenbelt Nature Center on Staten Island. On Friday, December 11, from 3 to 4:30 pm, Richmondtown Library and Greenbelt educators host a book swap and an upcycled paper craft workshop where children make ornaments and cards from second-hand materials. Winter Wonders Storytime and Craft is on Sunday, December 20, at 10:30 am.",
+"That program is recommended for ages 4 to 8 with an adult. Children hear stories about winter, make a textured picture and, weather permitting, take a short woods walk. On Wednesday, December 30, at 1 pm, Paint an Evergreen has crafters decorate a wooden tree. Tickets are sold through Eventbrite and the conservancy&rsquo;s pages print no price."
+],
+"tip": "Dress for the weather, since the December 20 program includes a short outdoor walk unless it rains.",
+"host": [
+"Greenbelt Conservancy",
+"https://www.eventbrite.com/e/winter-wonders-story-time-and-craft-tickets-2004976167690"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Crafts and Storytime at Greenbelt Nature Center in Staten Island",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "700 Rockland Ave, Staten Island, NY 10314",
+"from": "/christmas-events/staten-island-ny"
+},
+{
+"slug": "winter-lantern-festival-at-snug-harbor-on-staten-island-ny",
+"raw_name": "Winter Lantern Festival at Snug Harbor on Staten Island",
+"town": "Staten Island",
+"tag": "Christmas lights",
+"venue": "Snug Harbor",
+"street": "1000 Richmond Terrace",
+"loc": "Staten Island",
+"zip": "10301",
+"d": [
+[
+"2026-11-20",
+"17:00",
+"22:00",
+"2027-01-10"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, January 10, 2027, 5 to 10 pm (Nightly from November 20, 2026 to January 10, 2027, 5 to 10 pm, last entry 9 pm.)",
+"cost": "Tickets start at $18",
+"free": false,
+"ages": "All ages",
+"body": [
+"Winter Lantern Festival returns to Snug Harbor on Staten Island and runs nightly from November 20, 2026 through January 10, 2027, from 5 to 10 pm with last entry at 9 pm. Snug Harbor says tickets start at $18 and the festival is rain or shine, with flexible rescheduling if extreme weather forces a closure.",
+"Visitors walk among hundreds of handcrafted Chinese lanterns lit with LEDs and inspired by ancient folklore. The ticket includes a live acrobatic show with performers from China, with stunts and face changing, and local vendors sell food and drinks on site. Snug Harbor describes the evening as family friendly with accessible amenities."
+],
+"tip": "Tickets are limited, so buy ahead online and arrive before the 9 pm last entry.",
+"host": [
+"Snug Harbor",
+"https://winterlanternfestival.com/staten-island/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Lantern Festival at Snug Harbor on Staten Island",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1000 Richmond Terrace, Staten Island, NY 10301",
+"from": "/christmas-events/staten-island-ny"
+}
+],
+"/new-york-events/westchester-hudson-valley/best-christmas-activities": [
+{
+"slug": "holiday-nights-on-the-farm-at-muscoot-farm-katonah-ny",
+"raw_name": "Holiday Nights on the Farm at Muscoot Farm",
+"town": "Katonah",
+"tag": "Christmas lights",
+"venue": "Muscoot Farm",
+"street": "51 Route 100",
+"loc": "Katonah",
+"zip": "10536",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 4, 2026, 5 to 8 pm; Friday, December 18, 2026, 5 to 8 pm (Registration is required; rain or shine.)",
+"cost": "$6 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Westchester County Parks invites families to see Muscoot Farm in a new light at Holiday Nights on the Farm, from 5 to 8 pm. The county calendar lists the evening on December 18, 2026, and the farm&rsquo;s holiday series also includes December 4.",
+"Evening visitors step inside the decorated barns to meet the farm animals, take part in holiday themed activities and pick up dinner or snacks from the participating food trucks, all in the evening. Registration is required at $6 per person, and children 2 and under are free. The event runs rain or shine, and there are no refunds, so register only for a night you are sure you can attend."
+],
+"tip": "Dress warmly for the walk between barns and register ahead, since entry is by registration only.",
+"host": [
+"Westchester County Parks, at Muscoot Farm",
+"https://parksevents.westchestercountyny.gov/event/holiday-nights-on-the-farm/2026-12-18/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Nights on the Farm at Muscoot Farm in Katonah",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "51 Route 100, Katonah, NY 10536",
+"from": "/christmas-events/croton-falls-ny"
+},
+{
+"slug": "holidays-on-the-hill-train-show-at-lasdon-park-katonah-ny",
+"raw_name": "Holidays on the Hill Train Show at Lasdon Park",
+"town": "Katonah",
+"tag": "Christmas event",
+"venue": "Lasdon Park, Arboretum and Veterans Memorial",
+"street": "2610 Amawalk Road",
+"loc": "Katonah",
+"zip": "10536",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-11-29",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-04",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-06",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-11",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-13",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-18",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-24",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-26",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-27",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-28",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-29",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-30",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-31",
+"10:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026 to Thursday, December 31, 2026 (18 dates) (Timed ticket slots on the dates listed; the host&rsquo;s calendar shows 10 am to 4 pm on opening day, and the train show closes for cleaning from noon to 1 pm, so check your ticket for your slot.)",
+"cost": "Tickets $10 to $20",
+"free": false,
+"ages": "All ages",
+"body": [
+"Holidays on the Hill is a train show inside the Glass House Conservatory at Lasdon Park, Arboretum and Veterans Memorial, 2610 Amawalk Road in Katonah. Saturday, Nov 28, 2026 runs 10 a.m. to 4 p.m., and the Friends of Lasdon Public Gardens list a $20 ticket.",
+"The trains run on multi-level tracks through detailed scenes and holiday displays under the glass. Kids who like to watch a layout loop and climb will have plenty to follow. The host says dates, times and fees can change without notice, so check the Friends of Lasdon page before you drive over."
+],
+"tip": "Arrive on time for your slot and plan a short walk on paved garden paths from the parking lot to the Conservatory Plaza.",
+"host": [
+"Friends of Lasdon Public Gardens",
+"https://www.lasdonpublicgardens.org/product/2026-hoh/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holidays on the Hill Train Show at Lasdon Park in Katonah",
+"ty": "show train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2610 Amawalk Road, Katonah, NY 10536",
+"from": "/christmas-events/croton-falls-ny"
+},
+{
+"slug": "winter-candy-barns-at-muscoot-farm-katonah-ny",
+"raw_name": "Winter Candy Barns at Muscoot Farm",
+"town": "Katonah",
+"tag": "Christmas crafts",
+"venue": "Muscoot Farm activity building",
+"street": "51 Route 100",
+"loc": "Katonah",
+"zip": "10536",
+"d": [
+[
+"2026-12-13",
+"10:00",
+"11:30",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 10 to 11:30 am (Meet in the activity building when you arrive.)",
+"cost": "$15",
+"free": false,
+"ages": "Family friendly",
+"body": [
+"On Sunday morning, December 13, 2026, from 10 to 11:30 am, families can make winter candy barns at Muscoot Farm in Katonah. Each participant decorates a festive barn with icing, candy and other sweet holiday treats, then carries it home.",
+"Supplies are included, though children can bring a favorite candy or two to add to the design. The county parks calendar tags the class as family friendly and kid friendly and asks for registration and payment of $15 online. On arrival, head straight for the activity building."
+],
+"tip": "Register and pay online ahead of time, and bring a little extra candy from home if your child has a favorite decoration in mind. The class lasts an hour and a half on a Sunday morning, so plan a snack or lunch for afterward.",
+"host": [
+"Westchester County Parks",
+"https://www.eventbrite.com/e/1999537899684"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Candy Barns at Muscoot Farm in Katonah",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "51 Route 100, Katonah, NY 10536",
+"from": "/christmas-events/croton-falls-ny"
+},
+{
+"slug": "holiday-bricktacular-at-legoland-new-york-goshen-ny",
+"raw_name": "Holiday Bricktacular at LEGOLAND New York",
+"town": "Goshen",
+"tag": "Christmas event",
+"venue": "LEGOLAND New York Resort",
+"street": "1 Legoland Boulevard",
+"loc": "Goshen",
+"zip": "10924",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2027-01-02"
+]
+],
+"when": "Friday, November 27, 2026 to Saturday, January 2, 2027 (The event runs November 27, 2026 to January 2, 2027. Park hours vary by day, and the park is closed on December 25.)",
+"cost": "Online tickets $49 per person (offer ends December 2)",
+"free": false,
+"ages": "All ages",
+"body": [
+"LEGOLAND New York turns into a winter wonderland for Holiday Bricktacular, with festive builds, lights, shows and meet-and-greets. The park says the holiday offerings run in four areas: Brick Street, Bricktopia, LEGO NINJAGO World and MINILAND.",
+"Kids can dance at the Holly Hype Dance Party, join the Elf Training Academy, skate on the Glice rink, send a letter to Santa and meet LEGO Santa. The park sells seasonal treats such as hot chocolate in souvenir mugs and a Brickmas Feast."
+],
+"tip": "The park is closed on Christmas Day, and outdoor activities depend on the weather, so check the park calendar for each day&rsquo;s hours.",
+"host": [
+"LEGOLAND New York Resort",
+"https://www.legoland.com/new-york/things-to-do/seasonal-events/holiday-bricktacular/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Bricktacular at LEGOLAND New York in Goshen",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Legoland Boulevard, Goshen, NY 10924",
+"from": "/christmas-events/middletown-ny"
+},
+{
+"slug": "village-of-monroe-holiday-festival-ny",
+"raw_name": "Village of Monroe Holiday Festival",
+"town": "Monroe",
+"tag": "Santa visit",
+"venue": "Village of Monroe, Lake Street between the ponds",
+"street": "Monroe",
+"loc": "Monroe",
+"zip": "10950",
+"d": [
+[
+"2026-12-12",
+"15:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 3 to 8 pm (Outdoor community gathering, 3 to 8 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Village of Monroe holds its Holiday Festival on Saturday, December 12, 2026, from 3 to 8 pm on Lake Street between the ponds. The village describes it as an outdoor community gathering with music and activities for all ages.",
+"The village&rsquo;s event page lists sleigh wagon rides, a fire pit and visits with Santa and Mrs. Claus. The village&rsquo;s own event graphic calls it a free event. Families can drop in at any point during the afternoon and evening and warm up by the fire pit between rides."
+],
+"tip": "Plan for the sleigh wagon rides early in the evening, and bring hats and gloves for time outside by the ponds.",
+"host": [
+"Village of Monroe",
+"https://www.villageofmonroe.org/holiday-festival/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Village of Monroe Holiday Festival",
+"ty": "santa history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Monroe, NY 10950",
+"from": "/christmas-events/middletown-ny"
+},
+{
+"slug": "watt-christmas-wonderland-drive-through-lights-goshen-ny",
+"raw_name": "Watt Christmas Wonderland Drive-Through Lights",
+"town": "Goshen",
+"tag": "Christmas lights",
+"venue": "Watt Christmas Wonderland",
+"street": "310 Scotchtown Road",
+"loc": "Goshen",
+"zip": "10924",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"21:00",
+"2026-12-27"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 27, 2026, 6 to 9 pm (Open every night from November 27 through December 27, 2026, from 6 to 9 pm.)",
+"cost": "$10 donation per vehicle, cash only",
+"free": false,
+"ages": "All ages",
+"body": [
+"Watt Christmas Wonderland is a drive-through light show on Scotchtown Road in Goshen, celebrating its 21st season in 2026. Families stay in the car and roll past hundreds of Christmas lights, inflatables and nostalgic displays.",
+"The display is open every night from November 27 through December 27, 2026, from 6 pm to 9 pm. Admission is a $10 donation per vehicle, paid in cash only, and the hosts post any delays or unexpected closures on their social media pages."
+],
+"tip": "Bring cash for the vehicle donation and check the host&rsquo;s social pages for weather closures before you drive over.",
+"host": [
+"Watt Christmas Wonderland",
+"https://wattchristmaswonderland.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Watt Christmas Wonderland Drive-Through Lights in Goshen",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "310 Scotchtown Road, Goshen, NY 10924",
+"from": "/christmas-events/middletown-ny"
+},
+{
+"slug": "new-rochelle-holiday-market-ny",
+"raw_name": "2026 New Rochelle Holiday Market",
+"town": "New Rochelle",
+"tag": "Indoor holiday market",
+"venue": "New Roc City",
+"street": "29 LeCount Pl",
+"loc": "New Rochelle",
+"zip": "10801",
+"d": [
+[
+"2026-12-03",
+"16:30",
+"",
+"2026-12-20"
+]
+],
+"when": "Thursdays to Sundays, December 3 to 19, 2026, 4:30 to 8 pm (no market on Sunday, December 20)",
+"cost": "Admission not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The New Rochelle Holiday Market opens for 2026 on Thursday, December 3, from 4:30 to 8 p.m. on the second floor of New Roc City, 29 LeCount Pl. The City of New Rochelle lists the market for December 3 through 20 and says it runs Thursdays through Sundays only this year.",
+"Saturday and Sunday hours are noon to 8 p.m., while Thursday and Friday evenings run into the early evening. The city&rsquo;s calendar lists the opening night at 4:30 to 8 p.m. The listing does not state an admission price, so check the city calendar before heading out."
+],
+"tip": "The city says more details are coming, so check the calendar listing for vendor news before heading over.",
+"host": [
+"City of New Rochelle",
+"https://www.newrochelleny.com/Calendar.aspx?EID=7724"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "2026 New Rochelle Holiday Market",
+"ty": "market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "29 LeCount Pl, New Rochelle, NY 10801",
+"from": "/christmas-events/new-rochelle-ny"
+},
+{
+"slug": "santas-parks-tour-new-rochelle-ny",
+"raw_name": "Santa’s Parks Tour",
+"town": "New Rochelle",
+"tag": "Santa visits city parks",
+"venue": "New Rochelle Parks and Recreation, New Rochelle city parks",
+"street": "New Rochelle",
+"loc": "New Rochelle",
+"zip": "10801",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to about 2 pm, with a stop at a different park every half hour",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa tours eight New Rochelle parks in one Saturday morning: Pinebrook Park at 10 am, Huguenot Park at Jack&rsquo;s Friendship Garden at 10:30, Lincoln Park at 11, Feeney Park at 11:30, Flowers City Park at noon, Stephenson Park at 12:30, Ruby Dee Park at 1 pm and Hudson Park at 1:30.",
+"It brings Santa right into the neighborhoods, so most families can walk to a stop and say hello without a long drive or a ticket."
+],
+"tip": "At Flowers City Park look for Santa in Lot 2 by the pavilion, and at Ruby Dee Park he stops on the Lawton Street side by the library.",
+"host": [
+"New Rochelle Parks and Recreation",
+"https://www.newrochelleny.com/Calendar.aspx?EID=7736"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa&rsquo;s Parks Tour in New Rochelle",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "New Rochelle, NY 10801",
+"from": "/christmas-events/new-rochelle-ny"
+},
+{
+"slug": "the-santa-claus-experience-and-tree-lighting-at-harbor-island-park-mamaroneck-ny",
+"raw_name": "The Santa Claus Experience and Tree Lighting at Harbor Island Park",
+"town": "Mamaroneck",
+"tag": "Santa visit",
+"venue": "Village of Mamaroneck, Harbor Island Park",
+"street": "Mamaroneck",
+"loc": "Mamaroneck",
+"zip": "10543",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 to 9 pm; Sunday, December 13, 2026, 5 to 9 pm (The tree lighting is Saturday at 6 pm; photos with Santa run Saturday 6 to 9 pm and Sunday 5:30 to 7 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Village of Mamaroneck hosts the Santa Claus Experience at Harbor Island Park on Saturday, December 12 and Sunday, December 13, 2026, from 5 to 9 pm. Families can walk through a holiday light display on Pavilion Field and meet Santa and his elves.",
+"Santa&rsquo;s Sweet Shoppe hands out complimentary treats, and children receive a keepsake ornament. The 21st Annual Tree Lighting Social takes place Saturday at 6 pm, and photos with Santa run Saturday from 6 to 9 pm and Sunday from 5:30 to 7 pm."
+],
+"tip": "Photo times differ by day, so plan Saturday for the tree lighting or Sunday for a shorter evening with Santa.",
+"host": [
+"Village of Mamaroneck",
+"https://www.villageofmamaroneckny.gov/Calendar.aspx?EID=1211"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Santa Claus Experience and Tree Lighting at Harbor Island Park in Mamaroneck",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Mamaroneck, NY 10543",
+"from": "/christmas-events/new-rochelle-ny"
+},
+{
+"slug": "orangeburg-holiday-parade-ny",
+"raw_name": "Orangeburg Holiday Parade",
+"town": "Orangeburg",
+"tag": "Christmas parade",
+"venue": "Orangeburg Fire House",
+"street": "61 Dutch Hill Rd",
+"loc": "Orangeburg",
+"zip": "10962",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 9 pm (The parade starts at 6 pm at the corner of Lester and Orangeburg Roads.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Orangeburg Volunteer Fire Department holds its Holiday Parade on Saturday, December 12, 2026, at 6 pm. The department&rsquo;s announcement says the event is free and open to the public, and its calendar lists the evening from 6 to 9 pm at the Orangeburg Fire House on Dutch Hill Road.",
+"The county events listing for the 16th annual parade says it steps off at the corner of Lester and Orangeburg Roads and is presented by the fire department and Carolyn&rsquo;s Elves. Families can line the route to watch the floats, fire trucks and holiday lights go by on a December evening."
+],
+"tip": "Dress warmly and get to the Lester Road and Orangeburg Road corner a little before 6 pm so the kids have a good view.",
+"host": [
+"Orangeburg Volunteer Fire Department",
+"https://www.orangeburgfd.org/news/201/2026-Holiday-Parade-Announcement"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Orangeburg Holiday Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "61 Dutch Hill Rd, Orangeburg, NY 10962",
+"from": "/christmas-events/orangeburg-ny"
+},
+{
+"slug": "the-great-holiday-train-show-at-the-new-castle-historical-society-chappaqua-ny",
+"raw_name": "The Great Holiday Train Show at the New Castle Historical Society",
+"town": "Chappaqua",
+"tag": "Christmas event",
+"venue": "Greeley House, New Castle Historical Society",
+"street": "100 King Street",
+"loc": "Chappaqua",
+"zip": "10514",
+"d": [
+[
+"2026-11-21",
+"11:00",
+"15:00",
+"2027-01-03"
+]
+],
+"when": "Saturday, November 21, 2026 to Sunday, January 3, 2027, 11 am to 3 pm (The museum is open Thursday, Friday and Saturday from 11 am to 3 pm, and the show runs from November 21, 2026 to January 3, 2027.)",
+"cost": "Adults $18, seniors $15, ages 4 to 12 $10, ages 0 to 3 free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Great Holiday Train Show fills the rooms of the historic Greeley House in Chappaqua with model trains. Kids can watch the Pere Marquette 1225 circle the North Pole, follow a Metro-North engine through a holiday village and hunt for details in an expanded LEGO town.",
+"The society also offers a train-themed scavenger hunt, a play area with hands-on trains and a reading nook with train books. Historic photographs, holiday cards and children&rsquo;s toys from the collection sit alongside full-sized holiday trees decorated by local designers."
+],
+"tip": "Buy tickets ahead on the society&rsquo;s ticket page; members use a code at checkout for member prices.",
+"host": [
+"New Castle Historical Society",
+"https://www.eventbrite.com/e/the-great-holiday-train-show-tickets-2003465526321"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Great Holiday Train Show at the New Castle Historical Society in Chappaqua",
+"ty": "show train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 King Street, Chappaqua, NY 10514",
+"from": "/christmas-events/pleasantville-ny"
+},
+{
+"slug": "christmas-at-sunnyside-tarrytown-ny",
+"raw_name": "Christmas at Sunnyside",
+"town": "Tarrytown",
+"tag": "Santa visit",
+"venue": "Washington Irving's Sunnyside",
+"street": "3 W Sunnyside Ln",
+"loc": "Tarrytown",
+"zip": "10591",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 3 pm; Sunday, December 20, 2026, 10 am to 3 pm (Held on weekend days with advance tickets; Historic Hudson Valley&rsquo;s ticket calendar lists December 19 and 20.)",
+"cost": "$30 advance ticket",
+"free": false,
+"ages": "All ages",
+"body": [
+"Historic Hudson Valley invites families to Washington Irving&rsquo;s Sunnyside for Christmas at Sunnyside on Saturday, December 19, and Sunday, December 20, 2026, from 10 am to 3 pm. The organization says guests can try a holiday craft, hear seasonal stories and visit with Saint Nicholas, and it recommends the day for all ages.",
+"Advance tickets are required and cost $30, bought online through Historic Hudson Valley&rsquo;s ticket site. The historic home sits on the Hudson River in Tarrytown, a short drive from the Sleepy Hollow sites, so families can pair it with the Dickens show or the Winter Stroll on nearby weekends."
+],
+"tip": "Tickets must be bought in advance online, so reserve before you drive over.",
+"host": [
+"Historic Hudson Valley",
+"https://tickets.hudsonvalley.org/events?view=calendar&k=Christmas_Sunnyside&startdate=2026-12-01"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas at Sunnyside in Tarrytown",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3 W Sunnyside Ln, Tarrytown, NY 10591",
+"from": "/christmas-events/tarrytown-ny"
+},
+{
+"slug": "dickenss-christmas-carol-at-old-dutch-church-sleepy-hollow-ny",
+"raw_name": "Dickens's Christmas Carol at Old Dutch Church",
+"town": "Sleepy Hollow",
+"tag": "Holiday show",
+"venue": "Old Dutch Church of Sleepy Hollow",
+"street": "430 N Broadway",
+"loc": "Sleepy Hollow",
+"zip": "10591",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"18:00",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"18:00",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"18:00",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"18:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 6 pm; Sunday, December 13, 2026, 2 to 6 pm; Saturday, December 19, 2026, 2 to 6 pm; Sunday, December 20, 2026, 2 to 6 pm (Performances are at 2, 3:30 and 5 pm on each date.)",
+"cost": "Children $42",
+"free": false,
+"ages": "Recommended for ages 10 and up",
+"body": [
+"Historic Hudson Valley stages Dickens&rsquo;s Christmas Carol inside the Old Dutch Church of Sleepy Hollow on the Saturdays and Sundays of December 12 and 13 and December 19 and 20, 2026. Each date has performances at 2, 3:30 and 5 pm, and the organization calls it a way to experience the tale of Ebenezer Scrooge like never before.",
+"Tickets are $47 for adults, $45 for seniors and young adults, and $42 for children, with a $2.50 surcharge per ticket for phone purchases. Historic Hudson Valley recommends the show for ages 10 and up, so it suits school-age kids who can sit through a live performance in a historic church."
+],
+"tip": "Buy tickets online through Historic Hudson Valley to skip the $2.50 phone surcharge, and choose the 2 pm show if your kids tire early.",
+"host": [
+"Historic Hudson Valley",
+"https://tickets.hudsonvalley.org/events?view=calendar&k=Dickens_Christmas_Carol&startdate=2026-12-01"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Dickens&rsquo;s Christmas Carol at Old Dutch Church in Sleepy Hollow",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "430 N Broadway, Sleepy Hollow, NY 10591",
+"from": "/christmas-events/tarrytown-ny"
+},
+{
+"slug": "tarrytown-and-sleepy-hollow-winter-stroll-ny",
+"raw_name": "Tarrytown and Sleepy Hollow Winter Stroll",
+"town": "Tarrytown",
+"tag": "Santa visit",
+"venue": "Tarrytown Music Hall and Beekman Avenue",
+"street": "13 Main St",
+"loc": "Tarrytown",
+"zip": "10591",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 5 pm (Free jolly trolleys loop between both villages, and the Sleepy Hollow tree lighting is at 5 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Sleepy Hollow Tarrytown Chamber of Commerce holds its 6th annual Winter Stroll on Saturday, December 12, 2026, from 1 to 5 pm in both villages. Two free jolly trolleys run the same loop, so families can hop on and off between Tarrytown Music Hall, Beekman Avenue and the Morse School craft pop-up.",
+"In Sleepy Hollow, food trucks line Beekman Avenue, twelve craft vendors set up inside the Morse School cafeteria, and Santa visits Los Andes Bakery from 2 to 4 pm. Kids can hunt for the Grinch photo spots, and the Salvation Army choir sings at the 5 pm tree lighting in Robertson Park."
+],
+"tip": "Catch a free trolley at Tarrytown Music Hall or the Rotunda at 1 pm, and plan to be in Robertson Park by 5 pm for the tree lighting.",
+"host": [
+"Sleepy Hollow Tarrytown Chamber of Commerce",
+"https://sleepyhollowtarrytownchamber.com/winter-stroll/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Tarrytown and Sleepy Hollow Winter Stroll",
+"ty": "santa market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "13 Main St, Tarrytown, NY 10591",
+"from": "/christmas-events/tarrytown-ny"
+},
+{
+"slug": "santas-mailbox-at-city-hall-white-plains-ny",
+"raw_name": "Santa’s Mailbox at City Hall",
+"town": "White Plains",
+"tag": "Letters to Santa",
+"venue": "White Plains City Hall",
+"street": "255 Main Street",
+"loc": "White Plains",
+"zip": "10601",
+"d": [
+[
+"2026-11-25",
+"",
+"",
+"2026-12-13"
+]
+],
+"when": "Wednesday, November 25 to Sunday, December 13, 2026, any time",
+"cost": "Free, no stamp needed",
+"free": true,
+"ages": "Kids of all ages",
+"body": [
+"Address the envelope to SANTA, NORTH POLE, include a return address, and Santa sends back a personalized reply. No stamp is needed."
+],
+"tip": "Drop letters in by December 13, and pair the stop with the tree lighting a few blocks away on December 1.",
+"host": [
+"City of White Plains",
+"https://www.cityofwhiteplains.com/Calendar.aspx?EID=4580"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa&rsquo;s Mailbox at City Hall in White Plains",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "255 Main Street, White Plains, NY 10601",
+"from": "/christmas-events/white-plains-ny"
+},
+{
+"slug": "grand-holiday-illumination-at-untermyer-gardens-yonkers-ny",
+"raw_name": "Grand Holiday Illumination at Untermyer Gardens",
+"town": "Yonkers",
+"tag": "Christmas lights",
+"venue": "Untermyer Gardens",
+"street": "945 North Broadway",
+"loc": "Yonkers",
+"zip": "10701",
+"d": [
+[
+"2026-12-11",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-14",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-15",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-16",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-17",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-20",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-21",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-22",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-23",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-24",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-25",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-26",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-27",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-28",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-29",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-30",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-31",
+"16:30",
+"20:00",
+""
+],
+[
+"2027-01-01",
+"16:30",
+"20:00",
+""
+],
+[
+"2027-01-02",
+"16:30",
+"20:00",
+""
+],
+[
+"2027-01-03",
+"16:30",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Sunday, January 3, 2027, 4:30 to 8 pm (Opening night is Friday, December 11, with a lighting ceremony at 5:30 pm; the gardens glow nightly from December 12 to January 3, 4:30 to 8 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Untermyer Gardens Conservancy lights the Walled Garden with more than 150,000 twinkling lights for its Grand Holiday Illumination, running December 11, 2026 to January 3, 2027. It is open every evening, including Christmas Eve, Christmas Day, New Year&rsquo;s Eve and New Year&rsquo;s Day, from 4:30 to 8 pm.",
+"Admission is free and no reservations are needed. Families can walk through the lit garden, hear festive music from many traditions, try a scavenger hunt for visitors of all ages and enjoy free hot chocolate. Opening night on December 11 begins at 5:30 pm with a lighting ceremony led by the Mayor of Yonkers."
+],
+"tip": "Parking is limited and only the Walled Garden is lit, so bundle up, walk carefully on the garden paths and use the restrooms outside the Cola Center before you go in.",
+"host": [
+"Untermyer Gardens Conservancy",
+"https://www.untermyergardens.org/illumination2026.html"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Grand Holiday Illumination at Untermyer Gardens in Yonkers",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "945 North Broadway, Yonkers, NY 10701",
+"from": "/christmas-events/yonkers-ny"
+},
+{
+"slug": "santa-at-ridge-hill-yonkers-ny",
+"raw_name": "Santa at Ridge Hill",
+"town": "Yonkers",
+"tag": "Santa visit",
+"venue": "Ridge Hill",
+"street": "Ridge Hill Boulevard",
+"loc": "Yonkers",
+"zip": "10710",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Saturday, November 21, 2026 to Thursday, December 24, 2026 (select dates between November 21 and December 24; see the organizer&rsquo;s page for hours and booking)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa sets up at the Ridge Hill shopping center for a photo experience that families reserve ahead of time. His season opens on November 21, the same day Ridge Hill holds its official tree lighting, and continues through Christmas Eve.",
+"Ridge Hill lists Santa from November 21 to December 24, 2026, at his cottage in Suite 1130, next to J.Crew Factory. The center recommends booking a photo appointment in advance, and while walk-ups are welcome, a visit is not guaranteed without one. The Ridge Hill page does not list photo prices."
+],
+"tip": "Because this is a booked photo visit rather than a walk-up line, reserve your slot first and plan the rest of the outing around it. Booking for a date early in the run is a safer bet than waiting for the last days before Christmas Eve.",
+"host": [
+"Ridge Hill",
+"https://ridgehill.com/events/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa at Ridge Hill in Yonkers",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Ridge Hill Boulevard, Yonkers, NY 10710",
+"from": "/christmas-events/yonkers-ny"
+}
+]
+}

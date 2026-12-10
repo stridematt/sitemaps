@@ -140,6 +140,9 @@ import northJerseyNj from "./north-jersey-nj.js";
 import jerseyShoreNj from "./jersey-shore-nj.js";
 import southJerseyNj from "./south-jersey-nj.js";
 import newJerseyNj from "./new-jersey-nj.js";
+import nycBoroughsNy from "./nyc-boroughs-ny.js";
+import longIslandNy from "./long-island-ny.js";
+import westchesterHudsonValleyNy from "./westchester-hudson-valley-ny.js";
 import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
 import lehighValleyPa from "./lehigh-valley-pa.js";
 import northShoreIl from "./north-shore-il.js";
@@ -314,3 +317,5 @@ WK_CITIES.push(oaklandMacombMi, wayneCountyMi);
 WK_CITIES.push(boulderCountyCo, northernColoradoCo, southMetroCo, westMetroCo, pikesPeakCo, coloradoCo);
 // Dec 9 2026: New Jersey region guides and state guide (docs/new-jersey-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northJerseyNj, jerseyShoreNj, southJerseyNj, newJerseyNj);
+// Dec 10 2026: New York pass 1 region guides (docs/new-york-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
