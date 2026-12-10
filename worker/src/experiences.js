@@ -150,9 +150,9 @@ export function audience(r, k) {
   const min = /all ages|any age/.test(a + " " + p) ? 0 : m ? +(m[1] || m[2]) : null;
   const adults = /21\+|18\+|adults? only|over 21|ages? 21|ages? 18/.test(a + " " + n + " " + p);
   const kids = /kid|child|youth|under free|and under|infant|lap bab/.test(p) || (min != null && min <= 12);
-  const out = new Set();
-  if (!adults && (min === 0 || (min != null && min <= 3) || /and under free|2 and under|lap bab|infant/.test(p) || k.has("santa"))) out.add("little");
-  if (!adults && (kids || k.has("santa") || k.has("animals") || k.has("craft"))) out.add("family");
+  const out = new Set(), teen = min != null && min > 12;
+  if (!adults && !teen && (min === 0 || (min != null && min <= 3) || /and under free|2 and under|lap bab|infant/.test(p) || k.has("santa"))) out.add("little");
+  if (!adults && !teen && (kids || k.has("santa") || k.has("animals") || k.has("craft"))) out.add("family");
   if (adults || (min != null && min >= 12) || /dinner|wine|cocktail|brew|bites & drinks|date night|sunset|romantic/.test(n) || (r.basis === "group" && k.has("water"))) out.add("date");
   return [...out].join(" ");
 }
