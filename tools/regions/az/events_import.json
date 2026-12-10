@@ -1,0 +1,4204 @@
+{
+"/arizona-events/east-valley/best-christmas-activities": [
+{
+"slug": "photos-with-santa-at-the-multi-generational-center-apache-junction-az",
+"raw_name": "Photos with Santa at the Multi-Generational Center",
+"town": "Apache Junction",
+"tag": "Santa visit",
+"venue": "Apache Junction Multi-Generational Center",
+"street": "1035 N Idaho Rd",
+"loc": "Apache Junction",
+"zip": "85119",
+"d": [
+[
+"2026-12-18",
+"15:00",
+"18:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 3 to 6 pm (Sign up for one of three one-hour time frames: 3 to 4 pm, 4 to 5 pm or 5 to 6 pm. Pre-registration is required.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Apache Junction offers photos with Santa at the Multi-Generational Center on Friday, December 18, 2026, from 3 to 6 pm. The city&rsquo;s calendar says it is a free activity that does require pre-registration. It is a second chance for families who missed Santa at the Holiday Event and Light Parade earlier in the month.",
+"Families sign up for one of the hour time frames, then come in at any point during that hour. The city asks guests to bring their own camera, and a staff member is on hand to take the pictures. Photos are taken indoors at the center, 1035 N Idaho Road."
+],
+"tip": "Pick your hour when you register, then bring a phone or camera for the staff photographer.",
+"host": [
+"City of Apache Junction Parks and Recreation",
+"https://apachejunctionaz.gov/m/calendar/event/detail/2645"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Photos with Santa at the Multi-Generational Center in Apache Junction",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1035 N Idaho Rd, Apache Junction, AZ 85119",
+"from": "/christmas-events/apache-junction-az"
+},
+{
+"slug": "santa-stories-and-story-walk-light-walk-at-aj-library-apache-junction-az",
+"raw_name": "Santa Stories and Story Walk Light Walk at AJ Library",
+"town": "Apache Junction",
+"tag": "Storytime",
+"venue": "AJ Library",
+"street": "1177 N Idaho Rd",
+"loc": "Apache Junction",
+"zip": "85119",
+"d": [
+[
+"2026-12-10",
+"17:30",
+"18:30",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 5:30 to 6:30 pm; Saturday, December 19, 2026, 10 am to noon (Story Walk Light Walk is Thursday, December 10, 5:30 to 6:30 pm. Santa Stories is Saturday, December 19, 10 am to noon.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Not listed",
+"body": [
+"The AJ Library at 1177 N Idaho Road has two holiday programs on the City of Apache Junction calendar. Story Walk Light Walk is Thursday, December 10, 2026, from 5:30 to 6:30 pm, when the library and Parks and Recreation invite families to read a holiday story, enjoy hot cocoa and see sparkling lights.",
+"Santa Stories is Saturday, December 19, from 10 am to noon. The city calendar lists a holiday puppet show and Santa reading a story, and afterward kids can visit Santa. The city calendar does not print a price or an age range for either program, so ask the library if you need to know before you go."
+],
+"tip": "Go to Story Walk Light Walk in the evening for the lights and Santa Stories on December 19 if you want a Santa visit.",
+"host": [
+"City of Apache Junction Library and Parks and Recreation",
+"https://apachejunctionaz.gov/m/calendar/event/detail/2652"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Stories and Story Walk Light Walk at AJ Library in Apache Junction",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1177 N Idaho Rd, Apache Junction, AZ 85119",
+"from": "/christmas-events/apache-junction-az"
+},
+{
+"slug": "c-town-suitcase-club-snow-day-at-chandler-museum-az",
+"raw_name": "C-Town Suitcase Club: Snow Day at Chandler Museum",
+"town": "Chandler",
+"tag": "Christmas crafts",
+"venue": "Chandler Museum",
+"street": "300 S Chandler Village Dr",
+"loc": "Chandler",
+"zip": "85226",
+"d": [
+[
+"2026-12-02",
+"10:30",
+"11:15",
+""
+],
+[
+"2026-12-16",
+"10:30",
+"11:15",
+""
+]
+],
+"when": "Wednesday, December 2, 2026, 10:30 to 11:15 am; Wednesday, December 16, 2026, 10:30 to 11:15 am (Registration is requested for every adult and child because space is limited.)",
+"cost": "Free",
+"free": true,
+"ages": "Ages 3 to 5 with a grown-up",
+"body": [
+"Snow Day is a winter play session at the Chandler Museum for children ages 3 to 5 and their grown-ups. The free 45-minute program runs Wednesday, December 2, 2026, from 10:30 to 11:15 am, with a second session on Wednesday, December 16, at the same time. The museum is at 300 S Chandler Village Drive.",
+"Kids can play with fresh snow in the courtyard or stay warm in the classroom with winter pre-k activities such as counting, letters, dress up, crafts and music. Museum educators lead the program, comparing everyday objects then and now. The city asks families to register all adults and children attending, since space is limited."
+],
+"tip": "Bring the grown-up who is signing in, because the museum asks you to register every adult and child.",
+"host": [
+"Chandler Museum, City of Chandler",
+"https://www.chandleraz.gov/events/c-town-suitcase-club-snow-day"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "C-Town Suitcase Club: Snow Day at Chandler Museum",
+"ty": "crafts history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "300 S Chandler Village Dr, Chandler, AZ 85226",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "chandler-for-the-holidays-cookies-and-crafts-with-mrs-claus-az",
+"raw_name": "Chandler For the Holidays: Cookies and Crafts with Mrs. Claus!",
+"town": "Chandler",
+"tag": "Story time with Mrs. Claus",
+"venue": "Basha Library",
+"street": "5990 S Val Vista Dr",
+"loc": "Chandler",
+"zip": "85249",
+"d": [
+[
+"2026-12-11",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 11 am to noon",
+"cost": "Free, no registration",
+"free": true,
+"ages": "Children 0 to 5, youth 6 to 12, families",
+"body": [
+"Mrs. Claus will share stories and festive cheer, and families can enjoy cookies and make holiday crafts during the hour. It is part of the city&rsquo;s Chandler for the Holidays lineup and is supported by the Friends of Chandler Public Library.",
+"The library lists the program for young children, school age kids and families. No registration is required, but the library notes that space is limited, so arriving a little early is a good idea. Because it is a weekday morning program, it works especially well for preschoolers and younger siblings, along with homeschool families and anyone already out of school for the week. The program runs for one hour."
+],
+"tip": "No registration, but space is limited, so arrive early.",
+"host": [
+"Chandler Public Library",
+"https://chandler.bibliocommons.com/v2/events/6abd8361de300e00451747ee"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Chandler For the Holidays: Cookies and Crafts with Mrs. Claus.",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5990 S Val Vista Dr, Chandler, AZ 85249",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "christmas-in-the-desert-chandler-az",
+"raw_name": "Christmas in the Desert",
+"town": "Chandler",
+"tag": "Holiday show",
+"venue": "Festival Grounds at Rawhide",
+"street": "19593 S 48th St",
+"loc": "Chandler",
+"zip": "85226",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"23:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 11 pm",
+"cost": "Tickets required",
+"free": false,
+"ages": "All ages",
+"body": [
+"Around the stage, a Christmas Village offers handmade gifts, holiday treats, shopping and a kids zone, and Santa and friends are available for photos.",
+"The event is Saturday, December 12, 2026, from 6:00 to 11:00 pm at the Festival Grounds at Rawhide, 19593 S. 48th St. Tickets are sold online through the link on Rawhide&rsquo;s page, which does not show prices. Guests are asked to bring a new, unwrapped toy for a drive benefiting Phoenix Children&rsquo;s Hospital, the Gila River Indian Community Children&rsquo;s Home and the American Cancer Society."
+],
+"tip": "It is held outside after dark in December and is scheduled to 11:00 pm, so pack jackets and plan to leave before the end with small children. Let each child pick out the new, unwrapped toy to donate before you go.",
+"host": [
+"Rawhide Western Town",
+"https://rawhide.com/event/christmas-in-the-desert/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas in the Desert in Chandler",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "19593 S 48th St, Chandler, AZ 85226",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "community-nights-in-the-courtyard-holiday-edition-chandler-az",
+"raw_name": "Community Nights in the Courtyard: Holiday Edition",
+"town": "Chandler",
+"tag": "Holiday crafts",
+"venue": "Chandler Community Center",
+"street": "125 E Commonwealth Ave",
+"loc": "Chandler",
+"zip": "85225",
+"d": [
+[
+"2026-12-17",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 5 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The holiday edition invites residents to connect with the community and take part in favorite holiday activities during a festive evening.",
+"The event runs from 5 to 7 p.m. on Thursday, December 17, and there is no admission cost. The city page does not list a detailed activity schedule, so families should expect a relaxed, drop-in atmosphere rather than a single show. The Community Center is close to Downtown Chandler, where the Tumbleweed Tree and other holiday decorations are on display through the season, so it is simple to add a walk downtown before or after. Call the community center at 480-782-2727 for questions about the evening."
+],
+"tip": "Check the city event page for updates on activities. Call 480-782-2727 with questions.",
+"host": [
+"City of Chandler",
+"https://www.chandleraz.gov/events/community-nights-courtyard-holiday-edition"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Community Nights in the Courtyard: Holiday Edition in Chandler",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "125 E Commonwealth Ave, Chandler, AZ 85225",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "family-bucket-drumming-holiday-celebration-chandler-az",
+"raw_name": "Family Bucket Drumming: Holiday Celebration!",
+"town": "Chandler",
+"tag": "Holiday show",
+"venue": "Basha Library",
+"street": "5990 S Val Vista Dr",
+"loc": "Chandler",
+"zip": "85249",
+"d": [
+[
+"2026-12-21",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 10 to 11 am",
+"cost": "Free, no registration",
+"free": true,
+"ages": "Families, youth 6 to 12",
+"body": [
+"Children, parents and grandparents explore rhythm together with hands-on activities, drum along to familiar holiday songs, learn simple patterns and play interactive musical games.",
+"The library says all ages and skill levels are welcome and that no experience is needed. No registration is required. Buckets and drumsticks are provided during the session while supplies last, so arriving on time helps make sure everyone in your group gets a set. It is a lively, noisy hour, which makes it a good fit for kids who like to move and make music rather than sit still for a story. The session runs from 10 to 11 am on a Monday."
+],
+"tip": "Buckets and drumsticks are provided while supplies last, so arrive on time.",
+"host": [
+"Chandler Public Library",
+"https://chandler.bibliocommons.com/v2/events/6ae0e76c0b801373af913521"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Bucket Drumming: Holiday Celebration. in Chandler",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5990 S Val Vista Dr, Chandler, AZ 85249",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "hamilton-scavenger-hunt-christmas-chandler-az",
+"raw_name": "Hamilton Scavenger Hunt: Christmas",
+"town": "Chandler",
+"tag": "Holiday crafts",
+"venue": "Hamilton Library",
+"street": "3700 S Arizona Ave",
+"loc": "Chandler",
+"zip": "85248",
+"d": [
+[
+"2026-12-16",
+"08:00",
+"19:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 8 am to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families, kids",
+"body": [
+"Families stop by the library, pick up a checklist and look for all of the Christmas-themed items hidden around the building, checking them off as they go. Anyone who completes the card earns a prize.",
+"Because the activity is available from morning through early evening, it works for almost any schedule, including preschoolers who do best earlier in the day and school-age kids who arrive after class. There is no set start time and no registration listed, so you can come in whenever it suits you. The hunt is a simple way to turn a library visit into a holiday outing, and it pairs well with picking out books for winter break from the children&rsquo;s section."
+],
+"tip": "Drop in at any time during library hours. Ask at the desk for the checklist.",
+"host": [
+"Chandler Public Library",
+"https://chandler.bibliocommons.com/v2/events/6a724b25f213992f00c98bcb"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Hamilton Scavenger Hunt: Christmas in Chandler",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3700 S Arizona Ave, Chandler, AZ 85248",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "holiday-music-with-coyote-bassoon-ensemble-at-downtown-library-chandler-az",
+"raw_name": "Holiday Music with Coyote Bassoon Ensemble at Downtown Library",
+"town": "Chandler",
+"tag": "Holiday show",
+"venue": "Downtown Library",
+"street": "22 S Delaware St",
+"loc": "Chandler",
+"zip": "85225",
+"d": [
+[
+"2026-12-14",
+"16:00",
+"17:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 4 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The group is made up of professional and community bassoonists, and the program features holiday favorites all played on the bassoon, a woodwind with a low register and a surprisingly lyrical sound.",
+"The library offers the performance in partnership with Chandler Gilbert Community College and describes it as great for all ages. It runs from 4 to 5 p.m. on Monday, December 14, which is a convenient time for families coming from school. The cafe setting is casual, so children can sit close and listen at their own comfort level. Combined with a walk through Downtown Chandler&rsquo;s holiday decorations, it makes a pleasant and inexpensive afternoon."
+],
+"tip": "Held in the first floor cafe seating area. No ticket needed.",
+"host": [
+"Chandler Public Library",
+"https://chandler.bibliocommons.com/v2/events/6ada60f4035faf0033de59ec"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Music with Coyote Bassoon Ensemble at Downtown Library in Chandler",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "22 S Delaware St, Chandler, AZ 85225",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "polar-express-at-tumbleweed-recreation-center-chandler-az",
+"raw_name": "Polar Express at Tumbleweed Recreation Center",
+"town": "Chandler",
+"tag": "Santa visit",
+"venue": "Tumbleweed Recreation Center",
+"street": "745 E Germann Rd",
+"loc": "Chandler",
+"zip": "85286",
+"d": [
+[
+"2026-12-09",
+"18:00",
+"19:30",
+""
+],
+[
+"2026-12-10",
+"18:00",
+"19:30",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"19:30",
+""
+]
+],
+"when": "Wednesday, December 9, 2026, 6 to 7:30 pm; Thursday, December 10, 2026, 6 to 7:30 pm; Friday, December 11, 2026, 6 to 7:30 pm (Pre-registration is required.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children with a parent or guardian",
+"body": [
+"The City of Chandler&rsquo;s Polar Express is a train ride through Tumbleweed Park to the North Pole, with a chance to meet Santa. It runs December 9, 10 and 11, 2026, from 6 to 7:30 pm at Tumbleweed Recreation Center, 745 E Germann Road. The city lists it in its Chandler for the Holidays line-up and says pre-registration is required.",
+"Each train cart is limited to one parent or guardian, so plan who is riding with the kids. The city says the evening includes crafts, games, prizes, photo opportunities and light refreshments. The fee is not printed in the city&rsquo;s 2026 announcement, so check the Chandler recreation registration page for the price before you sign up."
+],
+"tip": "Register early, because pre-registration is required and the city does not list walk-in tickets.",
+"host": [
+"City of Chandler Parks and Recreation",
+"https://www.chandleraz.gov/news-center/chandler-holidays-provides-festive-fun-all-ages"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Polar Express at Tumbleweed Recreation Center in Chandler",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "745 E Germann Rd, Chandler, AZ 85286",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "santa-at-chandler-fashion-center-az",
+"raw_name": "Santa at Chandler Fashion Center",
+"town": "Chandler",
+"tag": "Santa visit",
+"venue": "Chandler Fashion Center",
+"street": "Macy's Court, 3111 W Chandler Blvd",
+"loc": "Chandler",
+"zip": "85226",
+"d": [
+[
+"2026-11-13",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 13, 2026 to Thursday, December 24, 2026 (see daily hours)",
+"cost": "Free to visit, photo packages for sale",
+"free": true,
+"ages": "All ages",
+"body": [
+"Visit Chandler, the city&rsquo;s tourism board, lists the hours by week, with the longest days in the final stretch before Christmas.",
+"A visit with Santa is always free, and photo packages are available for purchase. Pre-booking is recommended to reduce wait times, and guests who reserve ahead receive free perks. Families can share a wish list with Santa and his helpers and have a photo taken during the visit. The schedule changes from week to week and is closed on Thanksgiving, so check the hours before you go. The center also offers pet nights on select Mondays and a sensory-friendly Santa session, which is listed as a separate event."
+],
+"tip": "Reserve a time online to cut the wait. Hours vary by week and the center is closed on Thanksgiving.",
+"host": [
+"Chandler Fashion Center",
+"https://visitchandler.com/events/holiday-events"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa at Chandler Fashion Center",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Macy's Court, 3111 W Chandler Blvd, Chandler, AZ 85226",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "santas-house-chandler-az",
+"raw_name": "Santa's House",
+"town": "Chandler",
+"tag": "Santa visit",
+"venue": "Dr. A.J. Chandler Park",
+"street": "3 S Arizona Ave",
+"loc": "Chandler",
+"zip": "85225",
+"d": [
+[
+"2026-12-05",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"13:00",
+""
+],
+[
+"2026-12-15",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"09:00",
+"13:00",
+""
+]
+],
+"when": "Sat December 5 (4:30 to 9 pm), Sat December 12 (9 am to 1 pm), Tue December 15 (6 to 8 pm) and Sat December 19 (9 am to 1 pm), 2026",
+"cost": "Free photos with Santa",
+"free": true,
+"ages": "All ages",
+"body": [
+"A.J. Chandler Park in downtown Chandler, and families can visit for free photos and a chance to share holiday wishes. Santa&rsquo;s House is presented in partnership with the Chandler Lions Club as part of the city&rsquo;s Chandler for the Holidays season.",
+"The city calendar lists four 2026 dates: Saturday, December 5 from 4:30 to 9 pm during the tree lighting, Saturday mornings December 12 and 19 from 9 am to 1 pm, and a weeknight visit on Tuesday, December 15 from 6 to 8 pm. On December 5 Santa&rsquo;s House closes from 6:30 to 8 pm while Santa rides in the Parade of Lights. The Saturday morning dates are usually a calmer choice for little ones."
+],
+"tip": "On Dec 5 the house closes from 6:30 to 8 pm during the parade; the Saturday morning dates are less busy.",
+"host": [
+"City of Chandler",
+"https://www.chandleraz.gov/ChandlerForTheHolidays"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa&rsquo;s House in Chandler",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3 S Arizona Ave, Chandler, AZ 85225",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "spirit-of-christmas-presented-by-christian-dance-company-chandler-az",
+"raw_name": "Spirit of Christmas presented by Christian Dance Company",
+"town": "Chandler",
+"tag": "Holiday show",
+"venue": "Chandler Center for the Arts",
+"street": "250 N Arizona Ave",
+"loc": "Chandler",
+"zip": "85225",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"",
+""
+],
+[
+"2026-12-12",
+"19:00",
+"",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"",
+""
+],
+[
+"2026-12-19",
+"19:00",
+"",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 pm; Saturday, December 12, 2026, 7 pm; Sunday, December 13, 2026, 2 pm; Saturday, December 19, 2026, 2 pm; Saturday, December 19, 2026, 7 pm; Sunday, December 20, 2026, 2 pm",
+"cost": "$46 adult, $39 youth",
+"free": false,
+"ages": "Family",
+"body": [
+"The show is an energetic variety production with a cast of more than 100 dancers and singers, special guest performers, a champion hoop dancer and even a horse and carriage.",
+"Six performances are scheduled over two weekends in December, with Saturday and Sunday matinees at 2 p.m. alongside Saturday evening shows at 7 p.m. Tickets are $46 each, with a youth price of $39 that is available only through the box office. The variety format, with short numbers and plenty of spectacle, tends to hold the attention of school-age children. It is a longstanding holiday tradition for many local families and is listed in the center&rsquo;s Kids and Family category."
+],
+"tip": "Youth tickets can only be bought through the box office. Matinees are best for younger children.",
+"host": [
+"Chandler Center for the Arts",
+"https://www.chandlercenter.org/events/spirit-christmas-presented-christian-dance-company-0"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Spirit of Christmas presented by Christian Dance Company in Chandler",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "250 N Arizona Ave, Chandler, AZ 85225",
+"from": "/christmas-events/chandler-az"
+},
+{
+"slug": "a-christmas-carol-at-hale-centre-theatre-gilbert-az",
+"raw_name": "A Christmas Carol at Hale Centre Theatre",
+"town": "Gilbert",
+"tag": "Holiday show",
+"venue": "Hale Centre Theatre",
+"street": "50 W Page Ave",
+"loc": "Gilbert",
+"zip": "85233",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (Show times vary by date, so check the theatre&rsquo;s ticket calendar.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages 5 and up",
+"body": [
+"Hale Centre Theatre in Gilbert stages its Hale holiday classic A Christmas Carol from November 27 to December 24, 2026, and Discover Gilbert says it is celebrating its 24th year in town. The Dickens tale of redemption comes with traditional carols, stunning costumes and memorable characters on the Hale stage.",
+"Discover Gilbert, the town&rsquo;s tourism site, lists the theatre at 50 W Page Avenue and notes that some sequences may be a bit intense for very young children. Visit Mesa&rsquo;s holiday guide lists the show for ages 5 and up. Ticket prices and show times are not printed on the Discover Gilbert page, so check the theatre&rsquo;s own ticket calendar."
+],
+"tip": "Check the ticket calendar for matinee dates, since the Discover Gilbert page does not list show times.",
+"host": [
+"Hale Centre Theatre Arizona",
+"https://www.discovergilbert.com/events/a-christmas-carol-2/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Christmas Carol at Hale Centre Theatre in Gilbert",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "50 W Page Ave, Gilbert, AZ 85233",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "arizona-christmas-lights-at-valor-christian-center-gilbert-az",
+"raw_name": "Arizona Christmas Lights at Valor Christian Center",
+"town": "Gilbert",
+"tag": "Christmas lights",
+"venue": "Valor Christian Center",
+"street": "Ste 100",
+"loc": "Gilbert",
+"zip": "85296",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2026-12-27"
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 27, 2026, 6 pm (Open nightly except December 7, 8, 14, 15 and 25. Hours are 6 to 9:30 pm Sunday to Thursday and 6 to 10 pm Friday and Saturday. A drone light show runs December 18 to 23.)",
+"cost": "Child $9.95",
+"free": false,
+"ages": "All ages",
+"body": [
+"Arizona Christmas Lights is a walk-through light show at Valor Christian Center in Gilbert, open December 4 to 27, 2026. Tickets on regular nights are $12.95 for adults and $9.95 for children, plus tax. On drone light show nights, December 18 to 23, tickets are $17.95 for adults and $14.95 for children, plus tax. Every person needs a ticket.",
+"The show advertises more than 2 million lights and free parking. A kid zone has Christmas-themed yard games, bounce houses and jump fun, and families can do a free craft or free coloring and watch Christmas movies. The site lists no Santa or train, so plan it as a lights and play evening."
+],
+"tip": "Book a drone show night if you want the extra show, but note the higher ticket price on December 18 to 23.",
+"host": [
+"Arizona Christmas Lights",
+"https://arizonachristmaslights.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Arizona Christmas Lights at Valor Christian Center in Gilbert",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Ste 100, Gilbert, AZ 85296",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "gingerbread-man-preschool-craft-gilbert-az",
+"raw_name": "Gingerbread Man Preschool Craft",
+"town": "Gilbert",
+"tag": "Holiday crafts",
+"venue": "Southeast Regional Library",
+"street": "Shakespeare Room, 775 N Greenfield Rd",
+"loc": "Gilbert",
+"zip": "85234",
+"d": [
+[
+"2026-12-11",
+"10:15",
+"10:45",
+""
+]
+],
+"when": "Friday, December 11, 2026, 10:15 to 10:45 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Ages 3 to 5",
+"body": [
+"The library keeps the group to ages 3 to 5 so that everyone works at a similar pace.",
+"The craft is on Friday, December 11, 2026, from 10:15 to 10:45 am in the Shakespeare Room at Southeast Regional Library. Registration is required for each person making the craft and opens online on December 4 at 10:00 am. No price is listed."
+],
+"tip": "The session lasts just 30 minutes, so arrive on time. The page limits it to ages 3 to 5, which means older or younger siblings sit this one out; the December 2 gingerbread disguise contest at the same library takes all ages.",
+"host": [
+"Maricopa County Library District, Southeast Regional Library",
+"https://events.mcldaz.org/event?id=404291"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gingerbread Man Preschool Craft in Gilbert",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Shakespeare Room, 775 N Greenfield Rd, Gilbert, AZ 85234",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "glitter-on-the-green-gilbert-az",
+"raw_name": "Glitter on The Green",
+"town": "Gilbert",
+"tag": "Holiday event",
+"venue": "Verde at Cooley Station",
+"street": "3945 E Williams Field Rd",
+"loc": "Gilbert",
+"zip": "85295",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 pm to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"It runs Friday, December 11, 2026, from 5 to 8 pm on the green at 3945 East Williams Field Road."
+],
+"tip": "Have kids write their Santa letters at home so they can head straight to the mailbox, then save the ornament table for last.",
+"host": [
+"Verde at Cooley Station",
+"https://www.facebook.com/events/2252660055305638"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Glitter on The Green in Gilbert",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3945 E Williams Field Rd, Gilbert, AZ 85295",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "holiday-flute-and-guitar-concert-in-sun-lakes-az",
+"raw_name": "Holiday Flute and Guitar Concert in Sun Lakes",
+"town": "Sun Lakes",
+"tag": "Holiday show",
+"venue": "9535 East Riggs Road",
+"street": "9535 East Riggs Road",
+"loc": "Sun Lakes",
+"zip": "85248",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families",
+"body": [
+"SoSco Duo plays a free holiday concert at First Baptist Church Sun Lakes, 9535 East Riggs Road, on Saturday, December 12, 2026, from 6 to 7 pm.",
+"Scottsdale flutist Laura Strickland and guitarist Alex Mack play holiday favorites live and acoustic, with no backing tracks. Advance tickets help the church plan seating, and free accessible parking is near the main entrance."
+],
+"tip": "Reserve free tickets ahead; the hour long concert suits younger listeners.",
+"host": [
+"SoSco Duo",
+"https://www.eventbrite.com/e/holiday-flute-guitar-concert-in-sun-lakes-free-christmas-event-tickets-2004872345154"
+],
+"checked": "2026-11-20",
+"ld_free": true,
+"n": "Holiday Flute and Guitar Concert in Sun Lakes",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "9535 East Riggs Road, Sun Lakes, AZ 85248",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "live-drive-thru-nativity-at-barney-park-gilbert-az",
+"raw_name": "Live Drive Thru Nativity at Barney Park",
+"town": "Gilbert",
+"tag": "Live nativity",
+"venue": "511 E. Galveston Street",
+"street": "511 E. Galveston Street",
+"loc": "Gilbert",
+"zip": "85295",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"20:30",
+""
+],
+[
+"2026-12-12",
+"18:30",
+"20:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 to 8:30 pm; Saturday, December 12, 2026, 6:30 to 8:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Live Drive Thru Nativity turns Barney Park in Gilbert into Bethlehem on Friday, December 11 and Saturday, December 12, 2026, from 6:30 to 8:30 pm. Families stay in their cars and roll past the story of the first Christmas.",
+"The route passes the marketplace of Bethlehem, shepherds with their flocks, the wise men and finally Mary and Joseph with the baby Jesus, with live animals beside the scenes. An audio track played in the car narrates each stop."
+],
+"tip": "Tune to the in car audio before you enter the route.",
+"host": [
+"The Church of Jesus Christ of Latter-day Saints, Gilbert",
+"https://www.eventbrite.com/e/live-drive-thru-nativity-free-family-christmas-event-tickets-2004160166007"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Live Drive Thru Nativity at Barney Park in Gilbert",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "511 E. Galveston Street, Gilbert, AZ 85295",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "photos-with-santa-at-santan-village-gilbert-az",
+"raw_name": "Photos with Santa at SanTan Village",
+"town": "Gilbert",
+"tag": "Santa visit",
+"venue": "2218 E Williams Field Rd",
+"street": "2218 E Williams Field Rd",
+"loc": "Gilbert",
+"zip": "85295",
+"d": [
+[
+"2026-11-21",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-11-22",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-11-28",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-11-29",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"09:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-24",
+"09:00",
+"18:00",
+""
+]
+],
+"when": "Daily through Thursday, December 24, 2026 (hours vary; closed Thanksgiving)",
+"cost": "Free visit",
+"free": true,
+"ages": "All ages",
+"body": [
+"Photos with Santa at SanTan Village run every day from November 13 through Christmas Eve, 2026, in the Children&rsquo;s Play Area near Dillard&rsquo;s at the open air mall in Gilbert. Visiting Santa is always free.",
+"Children share their wish lists and pose for photos, with packages available to buy. Pet Nights on November 23 and 30 and December 7 and 14 from 4 to 7 pm welcome leashed or carried pets, and Cowboy Santa Nights on November 24 and December 1 and 8 from 5 to 7 pm bring a Western twist."
+],
+"tip": "Book a time online to skip the line; Santa breaks from 3 to 4 pm most days.",
+"host": [
+"SanTan Village",
+"https://www.shopsantanvillage.com/santaphotos"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Photos with Santa at SanTan Village in Gilbert",
+"ty": "santa history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2218 E Williams Field Rd, Gilbert, AZ 85295",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "play-date-on-the-green-jingle-bell-jamboree-gilbert-az",
+"raw_name": "Play Date on the Green: Jingle Bell Jamboree",
+"town": "Gilbert",
+"tag": "Holiday show",
+"venue": "3945 East Williams Field Road",
+"street": "3945 East Williams Field Road",
+"loc": "Gilbert",
+"zip": "85295",
+"d": [
+[
+"2026-12-15",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 9 to 11 am",
+"cost": "Free, RSVP requested",
+"free": true,
+"ages": "Little ones and their parents",
+"body": [
+"East Valley Moms and Verde at Cooley Station host the free Play Date on the Green: Jingle Bell Jamboree on Tuesday, December 15, 2026, from 9 to 11 am at Verde at Cooley Station in Gilbert.",
+"Little ones play at the Ironwood Dental Care Playground, do holiday themed activities and crafts and jump in a bounce house, while local vendors hand out goodies and snacks."
+],
+"tip": "RSVP so the hosts can plan, and bring sunscreen for the playground.",
+"host": [
+"East Valley Moms",
+"https://www.eventbrite.com/e/free-play-date-on-the-green-jingle-bell-jamboree-tickets-1997914924321"
+],
+"checked": "2026-11-20",
+"ld_free": true,
+"n": "Play Date on the Green: Jingle Bell Jamboree in Gilbert",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3945 East Williams Field Road, Gilbert, AZ 85295",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "riparian-after-dark-holiday-light-trail-gilbert-az",
+"raw_name": "Riparian After Dark: Holiday Light Trail",
+"town": "Gilbert",
+"tag": "Holiday lights",
+"venue": "Riparian Preserve at Water Ranch",
+"street": "2757 E. Guadalupe Rd.",
+"loc": "Gilbert",
+"zip": "85234",
+"d": [
+[
+"2026-12-11",
+"17:30",
+"",
+"2026-12-22"
+]
+],
+"when": "Nightly Dec 11 to 22, 2026, 5:30 to 9 pm",
+"cost": "Paid tickets",
+"free": false,
+"ages": "All ages",
+"body": [
+"Local vendors serve warm drinks nightly, with a snack vendor on weekends."
+],
+"tip": "The last ticket time slot is 8:30 pm and the entrance closes at 8:45 pm.",
+"host": [
+"Town of Gilbert Parks and Recreation",
+"https://www.discovergilbert.com/es/events/riparian-after-dark/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Riparian After Dark: Holiday Light Trail in Gilbert",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2757 E. Guadalupe Rd., Gilbert, AZ 85234",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "santa-day-at-mother-natures-farm-gilbert-az",
+"raw_name": "Santa Day at Mother Nature's Farm",
+"town": "Gilbert",
+"tag": "Santa visit",
+"venue": "1663 E. Baseline Road",
+"street": "1663 E. Baseline Road",
+"loc": "Gilbert",
+"zip": "85233",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am to 3 pm",
+"cost": "$17 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa Day is Mother Nature&rsquo;s Farm&rsquo;s one day December tradition on Saturday, December 12, 2026, from 9 am to 3 pm. Santa wanders the Gilbert farm all day, chatting with children and posing for photos.",
+"Admission covers every farm activity: feeding farm animals, a hayride, the spiderweb crawl, pedal carts, a straw bale maze, a mega slide, outdoor games and human hamster wheels, with Christmas geese wandering among the tree lot."
+],
+"tip": "Bring your phone; Santa photos are taken on your own device.",
+"host": [
+"Mother Nature&rsquo;s Farm",
+"https://mothernaturesfarm.com/christmas"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Santa Day at Mother Nature&rsquo;s Farm in Gilbert",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1663 E. Baseline Road, Gilbert, AZ 85233",
+"from": "/christmas-events/gilbert-az"
+},
+{
+"slug": "living-nativity-maricopa-az",
+"raw_name": "Living Nativity Maricopa",
+"town": "Maricopa",
+"tag": "Holiday show",
+"venue": "Community of Hope Church",
+"street": "45295 W Honeycutt Ave",
+"loc": "Maricopa",
+"zip": "85139",
+"d": [
+[
+"2026-12-19",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 5 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Community of Hope Church presents Living Nativity Maricopa on Saturday, December 19, 2026, from 5 to 8 pm at 45295 W Honeycutt Avenue. The church&rsquo;s event page describes a festive evening that brings the very first Christmas to life with live characters, animals and carolers.",
+"The church says the immersive experience is free and open to everyone. Guests can enjoy the festive atmosphere and a light snack as they celebrate the season. The page prints no age range, so the evening is described for the whole community. The church&rsquo;s page does not print the zip code for the address."
+],
+"tip": "Plan to arrive in the early evening, since the nativity runs from 5 to 8 pm.",
+"host": [
+"Community of Hope Church",
+"https://cohmaricopa.com/events/living-nativity-maricopa--134/2026-12-19"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Living Nativity Maricopa",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "45295 W Honeycutt Ave, Maricopa, AZ 85139",
+"from": "/christmas-events/maricopa-az"
+},
+{
+"slug": "christmas-at-schnepf-farms-queen-creek-az",
+"raw_name": "Christmas at Schnepf Farms",
+"town": "Queen Creek",
+"tag": "Holiday lights",
+"venue": "Schnepf Farms",
+"street": "24810 S. Rittenhouse Rd",
+"loc": "Queen Creek",
+"zip": "85142",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"",
+"2026-12-27"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 27, 2026 (Thursday to Sunday, daily Dec 21 to 27, closed Dec 25), 5 to 10 pm",
+"cost": "$19.95 to $27.95 per person, ages 2 and under free",
+"free": false,
+"ages": "Ages 2 and under free",
+"body": [
+"It is closed on Christmas Day. The farm lists a ride on the Illumination Express, a hayride to visit reindeer, Santa Claus Lane, glow-in-the-dark mini golf, a Christmas carousel, ice skating, a sleigh bell slide, bonfires for s&rsquo;mores and holiday movies.",
+"General admission is $19.95 to $27.95 per person depending on the date and time you select, and children ages 2 and under are free. A season pass starts at $95.95 per person. Free parking is mentioned, and there is a beer and wine garden for adults. Choose your date and time online. The weekday and date pattern on the page lines up with the 2026 calendar, but the page does not print a year."
+],
+"tip": "Book a date and time online since prices change by slot. Bring layers because evenings in Queen Creek can be chilly.",
+"host": [
+"Schnepf Farms",
+"https://www.schnepfchristmas.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas at Schnepf Farms in Queen Creek",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "24810 S. Rittenhouse Rd, Queen Creek, AZ 85142",
+"from": "/christmas-events/queen-creek-az"
+},
+{
+"slug": "queen-creek-cowboy-christmas-and-trade-days-az",
+"raw_name": "Queen Creek Cowboy Christmas and Trade Days",
+"town": "Queen Creek",
+"tag": "Christmas market",
+"venue": "Horseshoe Park & Equestrian Centre",
+"street": "20464 E Riggs Rd",
+"loc": "Queen Creek",
+"zip": "85142",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"18:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 6 pm; Sunday, December 20, 2026, 10 am to 6 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Horseshoe Park &amp; Equestrian Centre hosts Queen Creek Cowboy Christmas and Trade Days on Saturday, December 19 and Sunday, December 20, 2026, from 10 am to 6 pm. The Town of Queen Creek&rsquo;s calendar lists no admission fee and no parking fee, and calls it a vendor market with activities for the whole family.",
+"Kids can see Santa Claus in limited hours at the photo booth. The Kids Zone has a stick horse barrel race, practice roping, Nerf target practice, a petting zoo with baby mini cows, inflatable obstacle courses, cornhole and face painting. The event is at 20464 E Riggs Road, and the vendor trade show is part of the fun."
+],
+"tip": "Santa is only there in limited hours, so ask at the entrance for his schedule.",
+"host": [
+"Horseshoe Park &amp; Equestrian Centre",
+"https://www.queencreekaz.gov/Home/Components/Calendar/Event/40517/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Queen Creek Cowboy Christmas and Trade Days",
+"ty": "market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "20464 E Riggs Rd, Queen Creek, AZ 85142",
+"from": "/christmas-events/queen-creek-az"
+},
+{
+"slug": "dust-bowl-christmas-light-parade-san-tan-valley-az",
+"raw_name": "Dust Bowl Christmas Light Parade",
+"town": "San Tan Valley",
+"tag": "Christmas parade",
+"venue": "Dust Bowl neighborhood meet-up",
+"street": "3584 E Rolling Ridge Rd",
+"loc": "San Tan Valley",
+"zip": "85140",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 pm (Riders meet at 5 pm and the ride rolls out at 6 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Dust Bowl Christmas Light Parade is a Friday night ride through a San Tan Valley neighborhood on December 11, 2026. Riders decorate their side-by-sides, vehicles, motorcycles, dirt bikes and horses with Christmas lights. Riders meet at 5 pm at 3584 E Rolling Ridge Road, and the ride rolls out at 6 pm.",
+"The SanTanValley.com community calendar invites spectators to grab hot cocoa and bring the kids out to wave as everyone rolls by. The listing prints no ticket price and treats the parade as a public ride past the neighborhood. The organizer is not named on the page, so details come from the community calendar."
+],
+"tip": "Bring a chair and cocoa and get in place before 6 pm, when the ride rolls out.",
+"host": [
+"Dust Bowl neighborhood riders",
+"https://santanvalley.com/events/dust-bowl-christmas-light-parade-20261211"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Dust Bowl Christmas Light Parade in San Tan Valley",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3584 E Rolling Ridge Rd, San Tan Valley, AZ 85140",
+"from": "/christmas-events/san-tan-valley-az"
+},
+{
+"slug": "live-christmas-nativity-at-berean-baptist-church-san-tan-valley-az",
+"raw_name": "Live Christmas Nativity at Berean Baptist Church",
+"town": "San Tan Valley",
+"tag": "Holiday show",
+"venue": "Berean Baptist Church",
+"street": "39801 N Prince Ave",
+"loc": "San Tan Valley",
+"zip": "85140",
+"d": [
+[
+"2026-12-24",
+"19:00",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 24, 2026, 7 to 8 pm (Doors open at 6:45 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Berean Baptist Church in San Tan Valley presents a live nativity on Christmas Eve, Thursday, December 24, 2026, from 7 to 8 pm. A live nativity scene brings the Christmas story to life, runs about an hour and welcomes the whole family. Doors open at 6:45 pm, and the listing says it is free.",
+"The church is at 39801 N Prince Avenue. The details come from the SanTanValley.com community calendar, which names Berean Baptist Church as the host. The listing is silent on whether the nativity is indoors or outside, so check with the church if you need to plan for the weather."
+],
+"tip": "Arrive when doors open at 6:45 pm to find a seat for the Christmas Eve program.",
+"host": [
+"Berean Baptist Church",
+"https://santanvalley.com/events/live-christmas-nativity-berean-baptist-church-20261224"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Live Christmas Nativity at Berean Baptist Church in San Tan Valley",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "39801 N Prince Ave, San Tan Valley, AZ 85140",
+"from": "/christmas-events/san-tan-valley-az"
+},
+{
+"slug": "loop-of-lights-stv-san-tan-valley-az",
+"raw_name": "Loop of Lights STV",
+"town": "San Tan Valley",
+"tag": "Christmas lights",
+"venue": "Loop of Lights, Pecan Creek South (park at Ellsworth Elementary)",
+"street": "38454 N Carolina Ave",
+"loc": "San Tan Valley",
+"zip": "85140",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 31, 2026 (Lights come on when it gets dark. Santa weekends and treats run Saturday, December 5 to Sunday, December 20.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Loop of Lights is a neighborhood walk through Pecan Creek South in San Tan Valley, and it runs every night from December 1 through December 31, 2026, starting when it gets dark. The organizers say 80 to 90 percent of the homes decorate. Walkers bring strollers, wagons and glowing bikes, kids count lights, and some yards have fire pits and saguaros wrapped in string lights.",
+"Walking the Loop is free. Extras such as choo-choo rides, light wands at the Bumble House, Santa photos and cocoa ask for a donation or a few dollars. Park at Ellsworth Elementary, 38454 N. Carolina Ave, or along the edges of the neighborhood, and stay off lawns. Roads may be barricaded, and the site advises against driving on busy evenings and weekends. Limited handicap parking is on Penny Way, first come, first served."
+],
+"tip": "Park at Ellsworth Elementary and walk the Loop, and bring a few dollars for the choo-choo ride or cocoa.",
+"host": [
+"Loop of Lights STV neighborhood residents",
+"https://www.loopoflightsstv.com/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Loop of Lights STV in San Tan Valley",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "38454 N Carolina Ave, San Tan Valley, AZ 85140",
+"from": "/christmas-events/san-tan-valley-az"
+},
+{
+"slug": "christmas-at-the-petersen-house-museum-tempe-az",
+"raw_name": "Christmas at the Petersen House Museum",
+"town": "Tempe",
+"tag": "Christmas event",
+"venue": "Petersen House Museum",
+"street": "1414 W Southern Ave",
+"loc": "Tempe",
+"zip": "85282",
+"d": [
+[
+"2026-12-05",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-06",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-20",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026 to Sunday, December 20, 2026 (6 dates) (Saturdays December 5, 12 and 19 and Sundays December 6, 13 and 20, 11 am to 3 pm.)",
+"cost": "Free, no registration needed",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Petersen House Museum in Tempe is decorated in high style to showcase its Danish heritage for Christmas on the first three weekends of December 2026. Open days are Saturdays December 5, 12 and 19 and Sundays December 6, 13 and 20, from 11 am to 3 pm, at 1414 W Southern Avenue. Tempe Tourism calls it a Victorian gem of the Valley.",
+"Admission is free and no registration is needed. Visitors take free self-guided tours of the historic 1892 home, enjoy light refreshments and entertainment, and join festive activities. A pop-up museum store is open for holiday shopping. Tempe Tourism describes the house as the oldest Queen Anne Victorian brick residence in the Salt River Valley."
+],
+"tip": "Pick a Saturday or Sunday, since the house is open only on those six days, and expect to tour at your own pace.",
+"host": [
+"Petersen House Museum, City of Tempe",
+"https://www.tempetourism.com/events/christmas-at-petersen-house-museum/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas at the Petersen House Museum in Tempe",
+"ty": "history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1414 W Southern Ave, Tempe, AZ 85282",
+"from": "/christmas-events/tempe-az"
+},
+{
+"slug": "fantasy-of-lights-boat-parade-tempe-az",
+"raw_name": "Fantasy of Lights Boat Parade",
+"town": "Tempe",
+"tag": "Boat parade",
+"venue": "Tempe Beach Park",
+"street": "80 W Rio Salado Pkwy",
+"loc": "Tempe",
+"zip": "85281",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Thousands of families line the shore at Tempe Beach Park to watch them glide past after dark.",
+"While you wait there is a holiday market with local vendors, live entertainment and seasonal food. Kids can write letters to Santa and take a photo with him before the boats set sail."
+],
+"tip": "Bring a blanket and claim a spot on the grass near the water early. The Santa line is shortest in the first hour.",
+"host": [
+"Downtown Tempe Authority",
+"https://downtowntempe.com/events/fol-boat-parade"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Fantasy of Lights Boat Parade in Tempe",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "80 W Rio Salado Pkwy, Tempe, AZ 85281",
+"from": "/christmas-events/tempe-az"
+},
+{
+"slug": "kids-paint-night-grinch-plate-at-as-you-wish-tempe-az",
+"raw_name": "Kids Paint Night: Grinch Plate at As You Wish",
+"town": "Tempe",
+"tag": "Christmas market",
+"venue": "2000 East Rio Salado Parkway",
+"street": "2000 East Rio Salado Parkway",
+"loc": "Tempe",
+"zip": "85281",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 to 8 pm",
+"cost": "$35 all inclusive",
+"free": false,
+"ages": "Kids",
+"body": [
+"As You Wish Pottery at Tempe Marketplace runs a Kids Paint Night on Friday, December 11, 2026, from 6:30 to 8 pm. The class costs $35, everything included.",
+"Each child gets a Grinch sticker stencil for the outline of a plate, then fills it in with bright paints like a coloring book to make their own Grinch plate."
+],
+"tip": "Register ahead, as places are limited.",
+"host": [
+"As You Wish Pottery",
+"https://tempemarketplace.com/event/grinchplate/"
+],
+"checked": "2026-11-20",
+"ld_free": false,
+"n": "Kids Paint Night: Grinch Plate at As You Wish in Tempe",
+"ty": "santa market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2000 East Rio Salado Parkway, Tempe, AZ 85281",
+"from": "/christmas-events/tempe-az"
+},
+{
+"slug": "santa-paddle-at-tempe-town-lake-az",
+"raw_name": "Santa Paddle at Tempe Town Lake",
+"town": "Tempe",
+"tag": "Christmas event",
+"venue": "Tempe Town Lake and Tempe Beach Park",
+"street": "550 E Tempe Town Lake",
+"loc": "Tempe",
+"zip": "85281",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon (Saturday, December 12, launching at 10 am from Tempe Town Lake Marina and paddling until noon.)",
+"cost": "Free to watch, paddlers bring their own board and pay a $10 city lake permit per board",
+"free": true,
+"ages": "All ages, dogs on leashes welcome",
+"body": [
+"The annual Santa Paddle fills Tempe Town Lake with elves, Santas, reindeer, Mrs. Claus and holiday onesies on Saturday, December 12, 2026. Tempe Tourism calls it a festive paddleboarding and kayaking meetup where everyone shows up in their best holiday costumes. Dogs on leashes are welcome, especially those dressed as reindeer.",
+"A Tempe Tourism holiday guide says the event launches at 10 am from the Tempe Town Lake Marina and continues across the lake until noon. It is open to everyone and free, but paddlers must bring their own board or kayak or reserve one from a local outfitter. The city requires a $10 lake permit per board and a life jacket for each participant."
+],
+"tip": "Spectators can watch from the lakeshore in the morning, then come back that evening for the Fantasy of Lights Boat Parade on the same lake.",
+"host": [
+"Desert Paddleboards and Tempe Tourism",
+"https://www.tempetourism.com/events/santa-paddle/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Paddle at Tempe Town Lake",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "550 E Tempe Town Lake, Tempe, AZ 85281",
+"from": "/christmas-events/tempe-az"
+},
+{
+"slug": "sensory-santa-at-bierman-autism-centers-tempe-az",
+"raw_name": "Sensory Santa at Bierman Autism Centers Tempe",
+"town": "Tempe",
+"tag": "Santa visit",
+"venue": "1729 West Greentree Drive",
+"street": "1729 West Greentree Drive",
+"loc": "Tempe",
+"zip": "85284",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "Ages 2 to 9, sensory friendly",
+"body": [
+"Sensory Santa is a free, sensory friendly Santa visit at Bierman Autism Centers in Tempe on Saturday, December 19, 2026, from 10 am to noon, planned for children who find crowded malls overwhelming.",
+"Children meet Santa and get a free photo in a calm room, then try winter themed games built for ages 2 to 9 with autism in mind, make an inclusive holiday craft and share holiday treats. A quiet corner stays open the whole morning."
+],
+"tip": "Use the quiet corner whenever your child needs a break.",
+"host": [
+"Bierman Autism Centers",
+"https://www.eventbrite.com/e/free-annual-sensory-santa-in-tempe-tickets-2002834171923"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Sensory Santa at Bierman Autism Centers Tempe",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1729 West Greentree Drive, Tempe, AZ 85284",
+"from": "/christmas-events/tempe-az"
+},
+{
+"slug": "world-of-illumination-reindeer-road-tempe-az",
+"raw_name": "World of Illumination: Reindeer Road",
+"town": "Tempe",
+"tag": "Holiday lights",
+"venue": "Tempe Diablo Stadium",
+"street": "2200 W. Alameda Dr.",
+"loc": "Tempe",
+"zip": "85282",
+"d": [
+[
+"2026-11-14",
+"18:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Saturday, November 14, 2026 to Sunday, January 3, 2027, 6 pm to 10 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"World of Illumination runs this event. Check the host page before you go, since times and details can change."
+],
+"tip": "Open Tue to Sun, 6 to 10 pm last entry, closed Mondays. From $39.99 per car, tickets online only.",
+"host": [
+"World of Illumination",
+"https://visitphoenix.com/events/annual-events/holiday-events/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "World of Illumination: Reindeer Road in Tempe",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2200 W. Alameda Dr., Tempe, AZ 85282",
+"from": "/christmas-events/tempe-az"
+}
+],
+"/arizona-events/west-valley/best-christmas-activities": [
+{
+"slug": "avondazzle-holiday-light-display-avondale-az",
+"raw_name": "Avondazzle Holiday Light Display",
+"town": "Avondale",
+"tag": "Christmas lights",
+"venue": "Avondale Civic Center and Old Town Avondale",
+"street": "11465 W Civic Center Dr",
+"loc": "Avondale",
+"zip": "85323",
+"d": [
+[
+"2026-12-06",
+"17:00",
+"22:00",
+"2027-01-01"
+]
+],
+"when": "Sunday, December 6, 2026 to Friday, January 1, 2027, 5 to 10 pm (Nightly from December 6 to January 1; a synchronized tree show runs every 30 minutes)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Avondazzle lights up Avondale every night from December 6, 2026, through January 1, 2027, from 5 to 10 pm. The display is at the Avondale Civic Center, 11465 W Civic Center Dr, and in Old Town Avondale, near 495 E Western Ave, and the City of Avondale says it is presented by APS.",
+"A synchronized tree show repeats every 30 minutes, so families can time a visit around the music and lights. The city&rsquo;s news post does not print a price, so check the city site before you go. Pair it with the Winterfest celebration on December 5, which kicks off the lights at the Civic Center."
+],
+"tip": "Arrive on the hour or half hour to catch the synchronized tree show from the start.",
+"host": [
+"City of Avondale",
+"https://avondaleaz.gov/news/2026/11/avondazzle-lights-up-avondale-for-the-holidays/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Avondazzle Holiday Light Display in Avondale",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "11465 W Civic Center Dr, Avondale, AZ 85323",
+"from": "/christmas-events/avondale-az"
+},
+{
+"slug": "christmas-festival-at-festival-foothills-park-buckeye-az",
+"raw_name": "Christmas Festival at Festival Foothills Park",
+"town": "Buckeye",
+"tag": "Santa visit",
+"venue": "Festival Foothills Park, The Church at Sun Valley",
+"street": "26252 W Desert Vista Blvd",
+"loc": "Buckeye",
+"zip": "85396",
+"d": [
+[
+"2026-12-11",
+"17:30",
+"19:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5:30 to 7:30 pm (Food trucks cost extra)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Church at Sun Valley holds its free Christmas Festival at Festival Foothills Park in Buckeye on Friday, December 11, 2026, from 5:30 to 7:30 pm. The church says the event is free, with free hot dogs and popcorn, and food trucks on site that charge for their menus. Bring a blanket or lawn chairs for the shows and hayrides.",
+"Kids can enjoy hayrides, train rides, a nativity, bounce houses and face painting. It is a relaxed neighborhood evening hosted by the church for the Sun Valley community. Look for the park signs and parking attendants when you arrive, since the park is in a busy residential area. The hosts say everyone in the community is welcome."
+],
+"tip": "Eat the free hot dogs and popcorn first, then spend any cash on a food truck dessert.",
+"host": [
+"The Church at Sun Valley",
+"https://www.sunvalleyfamily.org/ccb/event/321"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas Festival at Festival Foothills Park in Buckeye",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "26252 W Desert Vista Blvd, Buckeye, AZ 85396",
+"from": "/christmas-events/buckeye-az"
+},
+{
+"slug": "glow-on-monroe-electric-light-parade-buckeye-az",
+"raw_name": "Glow on Monroe Electric Light Parade",
+"town": "Buckeye",
+"tag": "Christmas parade",
+"venue": "Monroe Ave, 2nd St to Apache Rd",
+"street": "Monroe Ave and 2nd St",
+"loc": "Buckeye",
+"zip": "85326",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 9 pm (Event 6 to 9 pm; the parade starts at 6:30 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Glow on Monroe is Buckeye&rsquo;s electric light parade on Saturday, December 12, 2026. The event runs from 6 to 9 pm, and the parade itself starts at 6:30 pm along Monroe Avenue from 2nd Street to Apache Road in downtown Buckeye. The town lists it as a free event for the whole family. Bring a folding chair or blanket for comfortable viewing.",
+"Floats and vehicles are decorated with lights, so bring chairs or blankets and find a spot along Monroe Avenue before the parade begins. Downtown shops and restaurants are close by for a bite before or after. The nightly tree light show nearby makes it easy to extend the evening. Restrooms are available at nearby downtown businesses."
+],
+"tip": "Claim a curb spot along Monroe Avenue by 6 pm, since the parade begins at 6:30 pm.",
+"host": [
+"Town of Buckeye",
+"https://www.buckeyeaz.gov/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Glow on Monroe Electric Light Parade in Buckeye",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Monroe Ave and 2nd St, Buckeye, AZ 85326",
+"from": "/christmas-events/buckeye-az"
+},
+{
+"slug": "lights-on-legend-candy-cane-stroll-buckeye-az",
+"raw_name": "Lights on Legend Candy Cane Stroll",
+"town": "Buckeye",
+"tag": "Christmas lights",
+"venue": "Legend Trail neighbors, West Legend Trail",
+"street": "Buckeye",
+"loc": "Buckeye",
+"zip": "85396",
+"d": [
+[
+"2026-12-13",
+"17:30",
+"19:30",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 5:30 to 7:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Lights on Legend is a free neighborhood holiday stroll through the Candy Cane Arches on Legend Trail in Verrado, Buckeye, on Sunday, December 13, 2026, from 5:30 to 7:30 pm.",
+"There is no start or finish line. Families wander under the arches, sip hot chocolate, eat cookies, hunt for hidden elves, join children&rsquo;s activities and listen to music along the way."
+],
+"tip": "Park on nearby streets, not on Legend Trail itself.",
+"host": [
+"Legend Trail neighbors",
+"https://www.eventbrite.com/e/lights-on-legend-tickets-2004398617221"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Lights on Legend Candy Cane Stroll in Buckeye",
+"ty": "lights market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Buckeye, AZ 85396",
+"from": "/christmas-events/buckeye-az"
+},
+{
+"slug": "nightly-33-foot-tree-light-show-and-holiday-lights-buckeye-az",
+"raw_name": "Nightly 33-Foot Tree Light Show and Holiday Lights",
+"town": "Buckeye",
+"tag": "Christmas lights",
+"venue": "Town of Buckeye, Downtown Buckeye",
+"street": "Buckeye",
+"loc": "Buckeye",
+"zip": "85326",
+"d": [
+[
+"2026-11-28",
+"18:00",
+"22:00",
+"2027-01-01"
+]
+],
+"when": "Saturday, November 28, 2026 to Friday, January 1, 2027, 6 to 10 pm (Nightly from sunset to 10 pm; a 15 minute music and light show runs every half hour)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Buckeye&rsquo;s 33-foot Christmas tree at the 6th Street Plaza plays a 15-minute music and light show every half hour, from sunset until 10 p.m. each night. The Town of Buckeye starts it Saturday, Nov 28, 2026, and the downtown lights stay on through Jan 1.",
+"That nightly run is the point for families: you do not need to hit one ceremony time. The town has also decorated downtown and Sundance Park with thousands of lights and photo booth stand-ins for holiday pictures. Saturday, Nov 28 is also the night of the Holiday Light Launch, listed from 5:30 to 8:30 p.m., so it is the busiest evening of the run. On a quieter weeknight the same show plays with fewer people."
+],
+"tip": "Come after sunset and wait for the next half hour show to start from the top.",
+"host": [
+"Town of Buckeye",
+"https://www.buckeyeaz.gov/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Nightly 33-Foot Tree Light Show and Holiday Lights in Buckeye",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Buckeye, AZ 85326",
+"from": "/christmas-events/buckeye-az"
+},
+{
+"slug": "santa-photos-and-holiday-walkthrough-at-sundance-park-buckeye-az",
+"raw_name": "Santa Photos and Holiday Walkthrough at Sundance Park",
+"town": "Buckeye",
+"tag": "Santa visit",
+"venue": "Sundance Park",
+"street": "21699 W Yuma Rd",
+"loc": "Buckeye",
+"zip": "85396",
+"d": [
+[
+"2026-12-05",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"20:30",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 5:30 to 8:30 pm; Saturday, December 19, 2026, 5:30 to 8:30 pm (Includes a holiday walkthrough experience)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa sits for photos at Sundance Park in Buckeye on Saturday, December 5, from 5:30 to 8:30 p.m. The City of Buckeye runs a second evening on Saturday, December 19, with the same hours. Families can wait their turn for a picture with Santa while walking a Candy Land themed route through the park.",
+"The walkthrough borrows from the board game, with stations named Gumdrop Pass, Peppermint Forest and Snowflake Lake. Each station has themed props for photos, and Sundance Park Lake is part of the scenery. The city&rsquo;s holiday page does not list a price or an age range for the evening, so confirm both with the City of Buckeye before you plan around them."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Town of Buckeye",
+"https://www.buckeyeaz.gov/"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Santa Photos and Holiday Walkthrough at Sundance Park in Buckeye",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "21699 W Yuma Rd, Buckeye, AZ 85396",
+"from": "/christmas-events/buckeye-az"
+},
+{
+"slug": "glitz-and-glitter-holiday-extravaganza-at-galleria-day-program-glendale-az",
+"raw_name": "Glitz and Glitter Holiday Extravaganza at Galleria Day Program",
+"town": "Glendale",
+"tag": "Santa visit",
+"venue": "Galleria Day Program",
+"street": "5734 W Peoria Ave",
+"loc": "Glendale",
+"zip": "85302",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 8 pm (Held in person with free parking)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Elite Home Care Services hosts its third annual Glitz and Glitter Free Community Holiday Extravaganza at the Galleria Day Program, 5734 W Peoria Ave in Glendale, on Saturday, December 12, 2026, from 4 to 8 pm. The Eventbrite listing is free, parking is free and all ages are welcome, so the whole family can come along.",
+"The host lists real snow, ice skating, bounce houses, food, a photo booth, a train ride, Santa and his elves, a petting zoo, local business vendors and a grand holiday light display. The event also runs a toy drive for foster families and families in need, and the host is taking its needs list from November 1 to December 20."
+],
+"tip": "Bring an unwrapped toy if you can, since the toy drive supports foster families, and arrive early for the snow zone and ice skating.",
+"host": [
+"Elite Home Care Services",
+"https://www.eventbrite.com/e/free-glitz-glitter-holiday-extravaganzaglendale-family-festival-tickets-2003225697988"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Glitz and Glitter Holiday Extravaganza at Galleria Day Program in Glendale",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5734 W Peoria Ave, Glendale, AZ 85302",
+"from": "/christmas-events/glendale-az"
+},
+{
+"slug": "holiday-lights-train-rides-at-maricopa-live-steamers-glendale-az",
+"raw_name": "Holiday Lights Train Rides at Maricopa Live Steamers",
+"town": "Glendale",
+"tag": "Christmas lights",
+"venue": "Maricopa Live Steamers",
+"street": "22822 N 43rd Ave",
+"loc": "Glendale",
+"zip": "85310",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 20, 2026 (9 dates) (Fridays and Saturdays, November 27 to December 19, plus Sunday, December 20)",
+"cost": "Free (suggested donation of $5 per rider)",
+"free": true,
+"ages": "All ages",
+"body": [
+"Maricopa Live Steamers runs its Holiday Lights Train Rides on Friday and Saturday evenings from November 27 through December 19, 2026, plus one extra Sunday evening on December 20. Trains run from 6 to 9 pm at the club&rsquo;s park at 22822 North 43rd Avenue in Glendale. Each ride lasts about 20 minutes for the 1.5 mile trip to the North Pole and back.",
+"The route glides past a 50-foot Mega Tree that has 16,000 pixels this year, and Santa is there for photos. No tickets are needed, and rides are free with a suggested minimum donation of $5 per rider. Hot cocoa is available, and every guest needs a signed online waiver, so fill one out before you go."
+],
+"tip": "Dress warmly because the park is cooler after dark, and submit the online waiver for every person in your group before you leave home.",
+"host": [
+"Maricopa Live Steamers",
+"https://maricopalivesteamers.com/holiday-lights/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Holiday Lights Train Rides at Maricopa Live Steamers in Glendale",
+"ty": "lights train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "22822 N 43rd Ave, Glendale, AZ 85310",
+"from": "/christmas-events/glendale-az"
+},
+{
+"slug": "movies-by-moonlight-elf-glendale-az",
+"raw_name": "Movies by Moonlight: Elf",
+"town": "Glendale",
+"tag": "Holiday show",
+"venue": "Murphy Park",
+"street": "58th Ave and Glendale Ave",
+"loc": "Glendale",
+"zip": "85301",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 pm (The movie begins at 6 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Glendale shows the holiday comedy Elf outdoors in Murphy Park on Friday, December 11, 2026, as part of its Movies by Moonlight series. The movie begins at 6 pm, so families can settle in on the lawn before dark and watch it under the park&rsquo;s holiday lights.",
+"The city lists Movies by Moonlight as family-friendly movie nights in parks across Glendale, and it includes this one among the free programming during Glendale Glitters. Bring blankets for the family, and plan to walk the lights and visit Santa and the Holiday Market on the same weekend, since Glendale Glitters is just steps away."
+],
+"tip": "Bring blankets or low chairs and arrive a little before 6 pm so your family gets a spot.",
+"host": [
+"City of Glendale",
+"https://www.glendaleaz.gov/Explore/Special-Events/Glendale-Glitters"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Movies by Moonlight: Elf in Glendale",
+"ty": "santa lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "58th Ave and Glendale Ave, Glendale, AZ 85301",
+"from": "/christmas-events/glendale-az"
+},
+{
+"slug": "santa-and-the-holiday-market-at-glendale-glitters-az",
+"raw_name": "Santa and the Holiday Market at Glendale Glitters",
+"town": "Glendale",
+"tag": "Santa visit",
+"venue": "Murphy Park",
+"street": "58th Ave and Glendale Ave",
+"loc": "Glendale",
+"zip": "85301",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-05",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"22:00",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Saturday, December 19, 2026 (6 dates) (Santa and the Holiday Market on December weekends; the lights run nightly from 5 to 10 pm through January 1)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Glendale Glitters returns to Murphy Park in downtown Glendale for its 33rd year, and the city&rsquo;s Santa and Holiday Market weekends include Friday and Saturday, Dec 4 and 5, 2026. Families can take photos with Santa and browse the Holiday Market for food and holiday shopping.",
+"The holiday lights run nightly from 5 to 10 p.m. through Jan 1, 2027, and the city lists free admission. Community performers take the E. Lowell Rogers Amphitheatre stage on event weekends. The city lists free parking at the downtown garage at 7091 N 58th Dr, the lot at 7107 N 57th Ave and the City Hall garage at 5850 W Glendale Ave."
+],
+"tip": "Pick a December weekend to see Santa, and park at the 7091 N 58th Dr garage, then walk to Murphy Park.",
+"host": [
+"City of Glendale",
+"https://www.glendaleaz.gov/Explore/Special-Events/Glendale-Glitters"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa and the Holiday Market at Glendale Glitters",
+"ty": "santa market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "58th Ave and Glendale Ave, Glendale, AZ 85301",
+"from": "/christmas-events/glendale-az"
+},
+{
+"slug": "santa-meet-and-greet-at-mera-westgate-glendale-az",
+"raw_name": "Santa Meet and Greet at Mera Westgate",
+"town": "Glendale",
+"tag": "Santa visit",
+"venue": "7460 North Zanjero Boulevard",
+"street": "7460 North Zanjero Boulevard",
+"loc": "Glendale",
+"zip": "85305",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 1 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"My Home Group hosts a free Santa meet and greet at Mera Westgate, 7460 North Zanjero Boulevard in Glendale, on Saturday, December 12, 2026, from 11 am to 1 pm.",
+"Kids meet Santa, take family photos, sip hot cocoa and make a Christmas craft. Families are invited to bring dry goods to donate."
+],
+"tip": "Bring a few canned or dry goods for the holiday donation box.",
+"host": [
+"My Home Group",
+"https://www.eventbrite.com/e/santa-meet-and-greet-tickets-2004825311475"
+],
+"checked": "2026-11-20",
+"ld_free": true,
+"n": "Santa Meet and Greet at Mera Westgate in Glendale",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "7460 North Zanjero Boulevard, Glendale, AZ 85305",
+"from": "/christmas-events/glendale-az"
+},
+{
+"slug": "snap-a-pic-with-ol-saint-nick-at-westgate-entertainment-district-glendale-az",
+"raw_name": "Snap a Pic with Ol' Saint Nick at Westgate Entertainment District",
+"town": "Glendale",
+"tag": "Santa visit",
+"venue": "Westgate Entertainment District, Fountain Park, Westgate Entertainment District",
+"street": "Glendale",
+"loc": "Glendale",
+"zip": "85305",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-21",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-22",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-23",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-24",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026 to Thursday, December 24, 2026 (8 dates) (Saturdays November 28, December 5, 12 and 19, plus December 21 to 24)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The free Santa photo stop at Westgate Entertainment District is in Fountain Park, with a lit Christmas tree as the backdrop. On Saturday, Nov 28, 2026, Santa is there from 10 a.m. to noon.",
+"Photos are taken with your own device, first come, first served, and Westgate does not accept reservations. The stop returns on Dec 5, 12 and 19, then daily from Dec 21 through Dec 24, 10 a.m. to noon each day, so a long line on the first Saturday does not close off the rest of the season."
+],
+"tip": "Bring your own phone or camera and come early in the 10 am to noon window, since the line is first come, first served.",
+"host": [
+"Westgate Entertainment District",
+"https://westgateaz.com/event/santa/2026-11-28/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Snap a Pic with Ol&rsquo; Saint Nick at Westgate Entertainment District in Glendale",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Glendale, AZ 85305",
+"from": "/christmas-events/glendale-az"
+},
+{
+"slug": "the-true-star-hometown-christmas-parade-glendale-az",
+"raw_name": "The True Star Hometown Christmas Parade",
+"town": "Glendale",
+"tag": "Parade",
+"venue": "Downtown Glendale",
+"street": "58th Ave and Glendale Ave",
+"loc": "Glendale",
+"zip": "85301",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"13:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 1:30 pm",
+"cost": "Free to watch",
+"free": true,
+"ages": "All ages",
+"body": [
+"It runs through the heart of downtown Glendale.",
+"Expect a marching band competition, decorated floats and awards for the entry with the best Christmas spirit. It is a classic small-town parade inside a big city, and the bands are a big draw for kids who love a drumline."
+],
+"tip": "Bring chairs and sunscreen: December mornings in the Valley are bright. A spot near the start lets you catch the bands while they are still fresh.",
+"host": [
+"City of Glendale, Arizona",
+"https://calendar.glendaleaz.gov/glendaleaz/260136280"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "The True Star Hometown Christmas Parade in Glendale",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "58th Ave and Glendale Ave, Glendale, AZ 85301",
+"from": "/christmas-events/glendale-az"
+},
+{
+"slug": "world-of-illumination-candy-rush-phoenix-az",
+"raw_name": "World of Illumination: Candy Rush",
+"town": "Phoenix",
+"tag": "Holiday lights",
+"venue": "Camelback Ranch",
+"street": "10710 W. Camelback Rd.",
+"loc": "Phoenix",
+"zip": "85037",
+"d": [
+[
+"2026-11-13",
+"18:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027, 6 pm to 10 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"World of Illumination runs this event. Check the host page before you go, since times and details can change."
+],
+"tip": "Open Tue to Sun, 6 to 10 pm last entry, closed Mondays. From $39.99 per car, tickets online only.",
+"host": [
+"World of Illumination",
+"https://visitphoenix.com/events/annual-events/holiday-events/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "World of Illumination: Candy Rush in Phoenix",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10710 W. Camelback Rd., Phoenix, AZ 85037",
+"from": "/christmas-events/glendale-az"
+},
+{
+"slug": "holidays-on-the-square-yule-yall-and-jingle-jam-goodyear-az",
+"raw_name": "Holidays on the Square: Yule Y'all and Jingle Jam",
+"town": "Goodyear",
+"tag": "Christmas lights",
+"venue": "Goodyear Civic Square",
+"street": "1900 N Civic Square",
+"loc": "Goodyear",
+"zip": "85395",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 4, 2026, 5 to 8 pm; Friday, December 11, 2026, 5 to 8 pm (Yule Y&rsquo;all on December 4 and Jingle Jam on December 11; the city&rsquo;s calendar entry lists the evenings as 5 to 9 pm)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Holidays on the Square at Goodyear Civic Square has two Friday nights in 2026, each with its own theme. Yule Y&rsquo;all is Dec 4 and leans country: boots encouraged, country-inspired entertainment and holiday activities. Jingle Jam follows on Dec 11 as a sing-and-dance-along party with holiday music and interactive entertainment for all ages.",
+"The City of Goodyear&rsquo;s events page lists both nights from 5 to 8 p.m. at 1900 N. Civic Square. The city&rsquo;s calendar entry for Dec 4 shows a 9 p.m. end, so confirm closing time with the city. Neither page lists an admission price. Questions go to events@goodyearaz.gov or 623-882-7525."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"City of Goodyear",
+"https://www.goodyearaz.gov/our-city/events"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Holidays on the Square: Yule Y&rsquo;all and Jingle Jam in Goodyear",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1900 N Civic Square, Goodyear, AZ 85395",
+"from": "/christmas-events/goodyear-az"
+},
+{
+"slug": "a-winter-wonderland-with-smores-and-a-winter-princess-litchfield-park-az",
+"raw_name": "A Winter Wonderland with S'mores and a Winter Princess",
+"town": "Litchfield Park",
+"tag": "Christmas lights",
+"venue": "The Wigwam",
+"street": "300 E Wigwam Blvd",
+"loc": "Litchfield Park",
+"zip": "85340",
+"d": [
+[
+"2026-12-04",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 4, 2026, 6 to 8 pm; Friday, December 11, 2026, 6 to 8 pm; Friday, December 18, 2026, 6 to 8 pm (Three Friday evenings)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"A Winter Wonderland at The Wigwam runs on three Fridays, Dec. 4, 11 and 18, 2026, from 6 to 8 p.m. The resort sets up firepits at Wigwam Bar for s&rsquo;mores and seasonal treats, and a Winter Princess and Santa&rsquo;s Elf walk through Wigwam Bar and the Organization House.",
+"The Wigwam lists the evening as a whole-family event. Because it repeats weekly, families can pick whichever Friday fits school and sports calendars. The resort&rsquo;s holiday happenings page does not list an admission price, so contact the resort before you plan around a budget. The address is 300 E Wigwam Blvd in Litchfield Park, west of Phoenix."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"The Wigwam",
+"https://www.wigwamarizona.com/"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "A Winter Wonderland with S&rsquo;mores and a Winter Princess in Litchfield Park",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "300 E Wigwam Blvd, Litchfield Park, AZ 85340",
+"from": "/christmas-events/litchfield-park-az"
+},
+{
+"slug": "breakfast-with-santa-at-litchfields-litchfield-park-az",
+"raw_name": "Breakfast with Santa at Litchfield's",
+"town": "Litchfield Park",
+"tag": "Santa visit",
+"venue": "Litchfield's at The Wigwam",
+"street": "300 E Wigwam Blvd",
+"loc": "Litchfield Park",
+"zip": "85340",
+"d": [
+[
+"2026-12-05",
+"08:00",
+"11:00",
+""
+],
+[
+"2026-12-06",
+"08:00",
+"11:00",
+""
+],
+[
+"2026-12-12",
+"08:00",
+"11:00",
+""
+],
+[
+"2026-12-13",
+"08:00",
+"11:00",
+""
+],
+[
+"2026-12-19",
+"08:00",
+"11:00",
+""
+],
+[
+"2026-12-20",
+"08:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026 to Sunday, December 20, 2026 (6 dates) (Saturdays December 5, 12 and 19 and Sundays December 6, 13 and 20; reservations required)",
+"cost": "$45 per adult, $25 per child ages 4 to 12, free for ages 3 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Wigwam serves Breakfast with Santa at Litchfield&rsquo;s on Saturdays December 5, 12 and 19 and Sundays December 6, 13 and 20, 2026. The price is $45 per adult and $25 per child ages 4 to 12, and children 3 and under eat free. Reservations are required, so book your table ahead.",
+"Families sit down for a holiday breakfast with Santa visiting the restaurant. The listing we found shows seatings from about 8 to 11 am, so confirm your time when you reserve. The resort is in the historic district of Litchfield Park, which makes for an easy walk through the lights afterward."
+],
+"tip": "Reserve early, since weekend breakfast tables with Santa fill up quickly in December.",
+"host": [
+"The Wigwam",
+"https://www.wigwamarizona.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at Litchfield&rsquo;s in Litchfield Park",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "300 E Wigwam Blvd, Litchfield Park, AZ 85340",
+"from": "/christmas-events/litchfield-park-az"
+},
+{
+"slug": "christmas-in-the-park-hometown-parade-litchfield-park-az",
+"raw_name": "Christmas in the Park Hometown Parade",
+"town": "Litchfield Park",
+"tag": "Christmas parade",
+"venue": "Litchfield Park historic district",
+"street": "279 N La Loma Ave",
+"loc": "Litchfield Park",
+"zip": "85340",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am to 3 pm (Parade at 10 am; Santa photos 11:30 am to 2:30 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Litchfield Park&rsquo;s Christmas in the Park Hometown Parade and Holiday Market takes over town on Saturday, December 12, 2026, from 9 am to 3 pm. The parade starts at 10 am with more than 75 entries, and Santa and Mrs. Claus ride in on Old Red. The city news post describes the day as free. Parking fills early near the park, so plan to walk a few blocks.",
+"Beyond the parade, there is a Santa&rsquo;s Workshop with crafts, a petting zoo, inflatables, and Santa photos from 11:30 am to 2:30 pm. More than 60 vendors fill the holiday market. Arrive early for parking, since this is one of the west valley&rsquo;s best loved small town holiday mornings. Wear comfortable shoes for the walk."
+],
+"tip": "Find a spot along the route before 10 am, then visit Santa&rsquo;s Workshop and the petting zoo after the parade.",
+"host": [
+"City of Litchfield Park",
+"https://www.litchfieldpark.gov/1280/Christmas-in-the-Park"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas in the Park Hometown Parade in Litchfield Park",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "279 N La Loma Ave, Litchfield Park, AZ 85340",
+"from": "/christmas-events/litchfield-park-az"
+},
+{
+"slug": "a-christmas-carol-at-theater-works-peoria-az",
+"raw_name": "A Christmas Carol at Theater Works",
+"town": "Peoria",
+"tag": "Holiday show",
+"venue": "Theater Works",
+"street": "10580 N 83rd Dr",
+"loc": "Peoria",
+"zip": "85345",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-10",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 20, 2026 (11 dates) (December 4 at 7:30 pm; December 5 at 2 and 7:30 pm; December 6 at 2 pm; December 10 at 2:30 pm; December 11 at 7:30 pm; December 12 at noon; December 13 at 2 pm; December 17 and 18 at 7:30 pm; December 19 at 2 and 7:30 pm; December 20 at 2 pm)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Check with the theater",
+"body": [
+"Theater Works in Peoria opens its run of A Christmas Carol on Friday, Dec. 4, 2026, at 7:30 p.m. and plays through Dec. 20. The cast list on the theatre&rsquo;s page names BJ Garrett as Scrooge and Carsten Tunney as Tiny Tim, with a large ensemble of carolers and party guests.",
+"There are 14 listed showtimes, mostly evenings at 7:30 and weekend matinees at 2:00. A signed performance with an ASL interpreter is set for Saturday, Dec. 5 at 7:30 p.m. Seats are sold through the theatre&rsquo;s box office and its ticketing page, and groups of ten or more can ask about discounts. Ticket prices are not shown on the show page."
+],
+"tip": "Call the box office at 623-815-7930 to ask about age suitability before booking, since the theater notes themes can vary.",
+"host": [
+"Theater Works",
+"https://theaterworks.org/show-information/?id=1268329"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Christmas Carol at Theater Works in Peoria",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10580 N 83rd Dr, Peoria, AZ 85345",
+"from": "/christmas-events/peoria-az"
+},
+{
+"slug": "candy-cane-lane-at-peoria-sports-complex-az",
+"raw_name": "Candy Cane Lane at Peoria Sports Complex",
+"town": "Peoria",
+"tag": "Santa visit",
+"venue": "Peoria Sports Complex",
+"street": "16101 N 83rd Ave",
+"loc": "Peoria",
+"zip": "85382",
+"d": [
+[
+"2026-12-11",
+"16:00",
+"22:00",
+""
+],
+[
+"2026-12-12",
+"16:00",
+"22:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 4 to 10 pm; Saturday, December 12, 2026, 4 to 10 pm (Friday and Saturday evenings)",
+"cost": "$5 (kids 2 and under free)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Candy Cane Lane returns to the Peoria Sports Complex on Friday, December 11, and Saturday, December 12, 2026, from 4 to 10 pm each night. Admission is $5, children 2 and under get in free, and parking is free. Some activities carry their own fees, so bring a little extra spending money for the whole family.",
+"The Visit Peoria listing describes a holiday night at the spring training home of the Padres and Mariners, with Santa photos, snow and bubble play areas, and bounce houses. It is a good pick for younger kids who want an evening of lights, play and a visit with Santa."
+],
+"tip": "Bring a few extra dollars for activity fees and plan to arrive early, since the evening runs 4 to 10 pm on both nights.",
+"host": [
+"Peoria Sports Complex",
+"https://www.visitpeoriaaz.com/Home/Components/Calendar/Event/35200/631"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Candy Cane Lane at Peoria Sports Complex",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "16101 N 83rd Ave, Peoria, AZ 85382",
+"from": "/christmas-events/peoria-az"
+},
+{
+"slug": "peoria-holiday-festival-and-tree-lighting-az",
+"raw_name": "Peoria Holiday Festival and Tree Lighting",
+"town": "Peoria",
+"tag": "Santa visit",
+"venue": "Downtown Peoria, Osuna Park and Peoria Center for the Performing Arts",
+"street": "8355 W Peoria Ave",
+"loc": "Peoria",
+"zip": "85345",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 to 9 pm (Santa arrives at 6:15 pm and the tree lighting is at 7:20 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Peoria holds its Holiday Festival in downtown Peoria on Saturday, December 12, 2026, from 5 to 9 pm. Admission and parking are free. Santa arrives at 6:15 pm and the tree lighting follows at 7:20 pm, with the main stage, Osuna Park and the Peoria Center for the Performing Arts all part of the evening.",
+"Families can watch a Nutcracker ballet performance and aerial cirque, browse more than 85 craft vendors, and join crafts and movies at the Patena Community Center. The city lists food and music throughout the night. Plan to arrive early, because the Santa arrival and tree lighting draw the biggest crowds of the whole festival."
+],
+"tip": "Arrive before 6:15 pm so you can see Santa arrive, then stay for the 7:20 pm tree lighting.",
+"host": [
+"City of Peoria",
+"https://www.peoriaaz.gov/government/departments/arts-culture/special-events/peoria-holiday-festival"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Peoria Holiday Festival and Tree Lighting",
+"ty": "santa lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "8355 W Peoria Ave, Peoria, AZ 85345",
+"from": "/christmas-events/peoria-az"
+},
+{
+"slug": "the-nice-list-at-arizona-broadway-theatre-peoria-az",
+"raw_name": "The Nice List at Arizona Broadway Theatre",
+"town": "Peoria",
+"tag": "Holiday show",
+"venue": "Arizona Broadway Theatre",
+"street": "7701 W Paradise Ln",
+"loc": "Peoria",
+"zip": "85382",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026 to Wednesday, December 23, 2026 (7 dates) (Morning shows on December 12, 13, 18, 19, 20, 22 and 23)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Arizona Broadway Theatre presents The Nice List, a holiday show made for children, at 10 am on December 12, 13, 18, 19, 20, 22 and 23, 2026. The theatre lists a run time of about one hour and says the show is for all ages, which makes it an easy morning outing before lunch.",
+"The theatre&rsquo;s show page does not print ticket prices, so check it or call the box office at 623-776-8400 when you plan your visit. The theatre is in Peoria, off Paradise Lane near the Peoria Sports Complex. Book early, because children&rsquo;s morning shows tend to fill up in the final weeks before Christmas."
+],
+"tip": "Call the box office at 623-776-8400 for prices and seating, and book early for the weekend mornings.",
+"host": [
+"Arizona Broadway Theatre",
+"https://www.azbroadway.org/shows/the-nice-list"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Nice List at Arizona Broadway Theatre in Peoria",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7701 W Paradise Ln, Peoria, AZ 85382",
+"from": "/christmas-events/peoria-az"
+},
+{
+"slug": "christmas-in-the-park-at-mark-coronado-park-surprise-az",
+"raw_name": "Christmas in the Park at Mark Coronado Park",
+"town": "Surprise",
+"tag": "Santa visit",
+"venue": "Mark Coronado Park",
+"street": "15960 N Bullard Ave",
+"loc": "Surprise",
+"zip": "85374",
+"d": [
+[
+"2026-12-20",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-21",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-24",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026 to Thursday, December 24, 2026 (5 dates) (December 20 to 24; concert 6 to 7 pm, then Journey to Bethlehem, the market and Christmas Wonderland from 7 to 9 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Gathering Church hosts Christmas in the Park at Mark Coronado Park in Surprise on five nights, December 20 through 24, 2026. Each evening starts with a concert from 6 to 7 pm, followed by the Journey to Bethlehem, a market and Christmas Wonderland from 7 to 9 pm. Admission is free and no tickets are needed.",
+"Kids can enjoy pony rides, a petting zoo, make and take ornaments, bounce houses, snow and a visit with Santa. The church also hands out free cookies, hot cocoa and popcorn. Bring a blanket or chairs for the concert, and plan to walk the Christmas Wonderland after the Bethlehem journey wraps up."
+],
+"tip": "Come for the 6 pm concert and stay through Christmas Wonderland, since the pony rides and snow are part of the 7 to 9 pm hours.",
+"host": [
+"The Gathering Church",
+"https://www.christmasintheparkaz.org/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas in the Park at Mark Coronado Park in Surprise",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "15960 N Bullard Ave, Surprise, AZ 85374",
+"from": "/christmas-events/surprise-az"
+},
+{
+"slug": "sensitive-santa-at-surprise-stadium-az",
+"raw_name": "Sensitive Santa at Surprise Stadium",
+"town": "Surprise",
+"tag": "Santa visit",
+"venue": "Surprise Stadium",
+"street": "15850 N Bullard Ave",
+"loc": "Surprise",
+"zip": "85374",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am to 3 pm (Closed from noon to 1 pm; ASL interpretation from 10 am to noon)",
+"cost": "$5 registration guarantees a Santa visit",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Autism Society of Greater Phoenix, with the City of Surprise Parks and Recreation and TEAM 4 Kids, hosts Sensitive Santa at Surprise Stadium on Saturday, December 12, 2026. The event runs from 9 am to 3 pm and closes from noon to 1 pm, with American Sign Language interpretation from 10 am to noon.",
+"A $5 registration guarantees a visit with Santa, and walk-ins are welcome to enjoy the other activities. The setting is designed to be calm and welcoming for children with sensory needs and their families. Registration goes through the City of Surprise, and families can call 623-222-2000 with questions before they come."
+],
+"tip": "Register ahead for the $5 Santa visit, and call 623-222-2000 if you need help with sign up.",
+"host": [
+"Autism Society of Greater Phoenix",
+"https://phxautism.org/events/sensitive-santa/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Sensitive Santa at Surprise Stadium",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "15850 N Bullard Ave, Surprise, AZ 85374",
+"from": "/christmas-events/surprise-az"
+},
+{
+"slug": "the-desert-lights-festival-formerly-desert-farm-lights-surprise-az",
+"raw_name": "The Desert Lights Festival (formerly Desert Farm Lights)",
+"town": "Surprise",
+"tag": "Holiday lights",
+"venue": "Desert Farm Lights",
+"street": "14629 W. Peoria Ave",
+"loc": "Surprise",
+"zip": "85355",
+"d": [
+[
+"2026-11-20",
+"17:00",
+"",
+"2026-12-27"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, December 27, 2026 (nightly; later closing during Christmas week, closed Dec 25), 5 to 10 pm",
+"cost": "$24.95 general admission ($26.95 Dec 18 to 27), ages 3 and up",
+"free": false,
+"ages": "Ages 3 and up need a ticket",
+"body": [
+"New this year are a Candy Cane Maze on 1.5 acres and winter tubing hills. Other activities named on the site include skating on real ice, bungee trampolines, a desert carousel, a 90 foot slide, a Jolly Journey train ride and pictures with Santa.",
+"Everyone age 3 and older needs a ticket. General admission is $24.95, rising to $26.95 from December 18 to 27, and a season pass is $74.95. Hours are generally 5 to 10 pm, with the week of Christmas running until 11 pm and Christmas Day closed. Some attractions are included in admission and others are add-ons, so check the attraction list before buying. The event uses a new name this year but the same Peoria Avenue site."
+],
+"tip": "Look at which rides are add-ons before you buy. Gates close an hour before the event ends.",
+"host": [
+"The Desert Lights Festival",
+"https://www.desertfarmlights.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Desert Lights Festival (formerly Desert Farm Lights) in Surprise",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "14629 W. Peoria Ave, Surprise, AZ 85355",
+"from": "/christmas-events/surprise-az"
+},
+{
+"slug": "wickenburg-christmas-parade-of-lights-az",
+"raw_name": "Wickenburg Christmas Parade of Lights",
+"town": "Wickenburg",
+"tag": "Christmas parade",
+"venue": "Downtown Wickenburg, Frontier Street",
+"street": "216 N Frontier St",
+"loc": "Wickenburg",
+"zip": "85390",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 pm (Parade at 6:30 pm; Santa photos after the parade by the train on Frontier Street)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Wickenburg Chamber of Commerce presents its 32nd annual Christmas Parade of Lights on Friday, December 11, 2026, at 6:30 pm in downtown Wickenburg. The parade is free to watch, and the chamber notes that Santa takes photos after the parade by the train on Frontier Street. Pack a jacket, since desert evenings can turn chilly.",
+"Maverik provides hot cocoa and cookies for families along the route. Wickenburg is about an hour northwest of Phoenix, so the trip suits a family that wants a small town Christmas with a parade, Santa and a downtown feel. The chamber&rsquo;s office on Frontier Street is a handy landmark for finding the route, and parking is easiest a block or two away."
+],
+"tip": "Plan to stay after the parade for Santa photos by the train on Frontier Street, and grab the free cocoa and cookies.",
+"host": [
+"Wickenburg Chamber of Commerce",
+"https://www.wickenburgchamber.com/annual-events"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Wickenburg Christmas Parade of Lights",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "216 N Frontier St, Wickenburg, AZ 85390",
+"from": "/christmas-events/surprise-az"
+}
+],
+"/arizona-events/best-christmas-activities": [
+{
+"slug": "decorate-a-christmas-tree-on-fourth-in-benson-az",
+"raw_name": "Decorate a Christmas Tree on Fourth in Benson",
+"town": "Benson",
+"tag": "Christmas crafts",
+"venue": "4th Street",
+"street": "4th St",
+"loc": "Benson",
+"zip": "85602",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027 (Decorating can begin Friday, November 27; all trees and items must be removed from 4th Street by January 3, 2027.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Benson invites families, groups and businesses to decorate a Christmas tree on 4th Street to make Benson merry and bright. Decorating can begin on Friday, November 27, 2026, and the trees stay up through the season. All trees must be undecorated and all items removed from 4th Street no later than January 3, 2027.",
+"Trees are available on a first come, first served basis, and the recreation page lists the price as $0. In place of payment, the city asks people to consider donating non-perishable food to the Benson Community Food Bank, at Benson City Hall, 101 E. 6th Street, or the Recreation Office, 705 W. Union Street, during normal business hours."
+],
+"tip": "Pick up a tree early, because trees go first come, first served.",
+"host": [
+"City of Benson Recreation Department",
+"https://cityofbenson.recdesk.com/Community/Program/Detail?programId=123"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Decorate a Christmas Tree on Fourth in Benson",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4th St, Benson, AZ 85602",
+"from": "/christmas-events/benson-az"
+},
+{
+"slug": "old-frontier-christmas-light-tours-in-benson-az",
+"raw_name": "Old Frontier Christmas: Light Tours in Benson",
+"town": "Benson",
+"tag": "Christmas lights",
+"venue": "Benson City Hall",
+"street": "101 E 6th St",
+"loc": "Benson",
+"zip": "85602",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 to 9 pm; Saturday, December 12, 2026, 6 to 9 pm; Friday, December 18, 2026, 6 to 9 pm; Saturday, December 19, 2026, 6 to 9 pm (The bus departs at 6 pm; arrive by 5:30 pm. Registration opens December 1.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Benson offers Old Frontier Christmas: Light Tours on Friday and Saturday, December 11, 12, 18 and 19, 2026. A bus departs from City Hall, 101 E. 6th Street, at 6 pm, and riders are asked to arrive by 5:30 pm. The tour takes in the Christmas lights around the community until about 9 pm. The recreation page lists the price as $0.",
+"Registration is online and begins on December 1, 2026. The page says seats are limited, with a maximum of 56, and enrollment closes on December 17. Snacks and drinks are welcome on the bus and alcohol is strictly prohibited. Cars can park in the City Hall lot. The tours pair with the city&rsquo;s Christmas Decorating Contest, which runs on the same four evenings."
+],
+"tip": "Register as soon as the page opens on December 1, because seats are capped at 56.",
+"host": [
+"City of Benson Recreation Department",
+"https://cityofbenson.recdesk.com/Community/Program/Detail?programId=122"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Old Frontier Christmas: Light Tours in Benson",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "101 E 6th St, Benson, AZ 85602",
+"from": "/christmas-events/benson-az"
+},
+{
+"slug": "friends-of-the-copper-queen-library-holiday-party-with-the-bisbee-community-az",
+"raw_name": "Friends of the Copper Queen Library Holiday Party with the Bisbee Community Chorus",
+"town": "Bisbee",
+"tag": "Christmas event",
+"venue": "Copper Queen Library",
+"street": "6 Main St",
+"loc": "Bisbee",
+"zip": "85603",
+"d": [
+[
+"2026-12-15",
+"16:00",
+"18:00",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 4 to 6 pm (The holiday party runs 4 to 5 pm. The Bisbee Community Chorus sings from 5 to 6 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Friends of the Copper Queen Library host their annual holiday party on Tuesday, December 15, 2026, from 4 to 5 pm at the library, 6 Main Street in Bisbee. After the party, the Bisbee Community Chorus sings from 5 to 6 pm.",
+"The City of Bisbee calendar lists the event as free. It does not give an age range, and the details come from the city&rsquo;s events calendar. A library holiday party followed by a chorus concert is an easy weekday afternoon for families already downtown."
+],
+"tip": "Arrive by 4 pm for the party, then stay for the chorus at 5.",
+"host": [
+"Friends of the Copper Queen Library",
+"https://www.bisbeeaz.gov/Calendar.aspx?EID=8974"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Friends of the Copper Queen Library Holiday Party with the Bisbee Community Chorus",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "6 Main St, Bisbee, AZ 85603",
+"from": "/christmas-events/bisbee-az"
+},
+{
+"slug": "merry-and-bright-christmas-festival-bisbee-az",
+"raw_name": "Merry and Bright Christmas Festival",
+"town": "Bisbee",
+"tag": "Santa visit",
+"venue": "Boys and Girls Club of Bisbee",
+"street": "405 Arizona St",
+"loc": "Bisbee",
+"zip": "85603",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 to 8 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Boys and Girls Club of Bisbee hosts its Merry and Bright Christmas Festival on Saturday, December 12, 2026, from 5 to 8 pm at the club, 405 Arizona Street. The club&rsquo;s own Facebook event page advertises the evening as a family Christmas festival with a dinner sale.",
+"The event page does not print an admission price, so the cost is shown as not listed. The club is at 405 Arizona Street."
+],
+"tip": "Come hungry, since the host advertises a dinner sale as part of the evening.",
+"host": [
+"Boys and Girls Club of Bisbee",
+"https://www.facebook.com/events/405-arizona-street-bisbee-az-united-states-arizona-85603/merry-bright-christmas-festival/2285830171980001/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Merry and Bright Christmas Festival in Bisbee",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "405 Arizona St, Bisbee, AZ 85603",
+"from": "/christmas-events/bisbee-az"
+},
+{
+"slug": "ugly-holiday-sweater-workshop-bisbee-az",
+"raw_name": "Ugly Holiday Sweater Workshop",
+"town": "Bisbee",
+"tag": "Christmas crafts",
+"venue": "Copper Queen Library Annex and Main Library",
+"street": "519 W Melody Ln",
+"loc": "Bisbee",
+"zip": "85603",
+"d": [
+[
+"2026-12-04",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-18",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Friday, December 4, 2026, 1 to 3 pm; Friday, December 18, 2026, 1 to 3 pm (Friday, December 4, at the Copper Queen Library Annex, 519 W Melody Lane; Friday, December 18, at the Main Library, 6 Main Street. Both are 1 to 3 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Bring a plain sweater to the Copper Queen Library Annex, 519 W Melody Lane, on Friday, December 4, 2026, from 1 to 3 p.m. The library supplies ornaments, trims and other decorations, and participation is free.",
+"All ages and skill levels are welcome. Space is limited, so the library encourages preregistration. The same workshop repeats Friday, December 18, from 1 to 3 p.m. at the Main Library, 6 Main Street, which gives a second chance if the Annex session fills. The library&rsquo;s goal is simple: make the ugliest holiday sweater in Bisbee."
+],
+"tip": "Bring a sweater you do not mind covering in glitter and trim.",
+"host": [
+"Copper Queen Library",
+"https://www.bisbeeaz.gov/Calendar.aspx?EID=8923"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Ugly Holiday Sweater Workshop in Bisbee",
+"ty": "crafts market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "519 W Melody Ln, Bisbee, AZ 85603",
+"from": "/christmas-events/bisbee-az"
+},
+{
+"slug": "christmas-in-the-courtyard-at-compass-casa-grande-az",
+"raw_name": "Christmas in the Courtyard at Compass Casa Grande",
+"town": "Casa Grande",
+"tag": "Christmas crafts",
+"venue": "Compass Casa Grande",
+"street": "1510 N Casa Grande Ave",
+"loc": "Casa Grande",
+"zip": "85122",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 to 8 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Compass Christian Church invites Casa Grande families to Christmas in the Courtyard on Friday, December 11, 2026, from 5 to 8 pm at Compass Casa Grande, 1510 N Casa Grande Avenue. The church calls it a festive evening of Christmas fun for the whole family.",
+"Activities listed on the church&rsquo;s page are cozy fire pits, s&rsquo;mores, hot cocoa, ornament decorating and a Christmas cookie bake-off. The church asks families to bring friends and neighbors to celebrate with the community. The page does not print a price, so check with the church if you want to confirm the event is free."
+],
+"tip": "Dress warmly for the fire pits and bring the kids ready to decorate an ornament.",
+"host": [
+"Compass Christian Church",
+"https://compassaz.church/event/courtyardchristmas/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas in the Courtyard at Compass Casa Grande",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1510 N Casa Grande Ave, Casa Grande, AZ 85122",
+"from": "/christmas-events/casa-grande-az"
+},
+{
+"slug": "christmas-in-the-park-and-christmas-light-parade-in-coolidge-az",
+"raw_name": "Christmas in the Park and Christmas Light Parade in Coolidge",
+"town": "Coolidge",
+"tag": "Light parade",
+"venue": "300 West Central Avenue",
+"street": "300 West Central Avenue",
+"loc": "Coolidge",
+"zip": "85128",
+"d": [
+[
+"2026-12-11",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 4 to 7 pm",
+"cost": "See the city listing",
+"free": false,
+"ages": "All ages",
+"body": [
+"Christmas in the Park and the Christmas Light Parade make one holiday evening in Coolidge, east of Casa Grande in Pinal County. The City of Coolidge lists it among its 2026 special events. The park festivities start in the late afternoon at San Carlos Park.",
+"Kids line up for Santa photos during the park event. As darkness falls, families find a spot to watch the Christmas Light Parade. The parade begins at 7 PM."
+],
+"tip": "Get Santa photos early, then grab a parade spot before 7 PM.",
+"host": [
+"City of Coolidge",
+"https://experiencecasagrande.com/events-calendar/e/coolidge-days-2026-6ac0cde341a818bbce4b62ef/"
+],
+"checked": "2026-11-22",
+"ld_free": false,
+"n": "Christmas in the Park and Christmas Light Parade in Coolidge",
+"ty": "lights parade",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "300 West Central Avenue, Coolidge, AZ 85128",
+"from": "/christmas-events/casa-grande-az"
+},
+{
+"slug": "deck-the-house-light-tour-casa-grande-az",
+"raw_name": "Deck the House Light Tour",
+"town": "Casa Grande",
+"tag": "Holiday lights",
+"venue": "City of Casa Grande Community Services, Homes and businesses across Casa Grande",
+"street": "Casa Grande",
+"loc": "Casa Grande",
+"zip": "",
+"d": [
+[
+"2026-12-10",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Thursday, December 10, 2026 to Thursday, December 24, 2026",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families can explore the displays and vote for favorites through December 24, 2026."
+],
+"tip": "Use the city&rsquo;s public tour map to plan a route. Voting closes December 24.",
+"host": [
+"City of Casa Grande Community Services",
+"https://casagrandeaz.gov/438/Deck-the-House-Light-Tour"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Deck the House Light Tour in Casa Grande",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Casa Grande, AZ ",
+"from": "/christmas-events/casa-grande-az"
+},
+{
+"slug": "douglas-on-ice-az",
+"raw_name": "Douglas on Ice",
+"town": "Douglas",
+"tag": "Christmas event",
+"venue": "Raul Castro Park",
+"street": "700 E 10th St",
+"loc": "Douglas",
+"zip": "85607",
+"d": [
+[
+"2026-12-04",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-25",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-27",
+"16:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 27, 2026 (12 dates) (Open 4 to 9 pm on Fridays, Saturdays and Sundays in December: Dec 4 to 6, 11 to 13, 18 to 20 and 25 to 27.)",
+"cost": "By donation",
+"free": false,
+"ages": "Ages 5 and older",
+"body": [
+"Douglas on Ice sets up a skating rink at Raul Castro Park, 700 E 10th St in Douglas, Arizona, and its first listed day is Friday, Dec. 4, 2026, from 4 to 9 p.m. The City of Douglas says it runs on select dates throughout December, with music, vendors and winter fun.",
+"Admission is by donation. To take part, bring a new toy, canned food, a cash donation or new warm clothing, and the city says the contributions go to local families for the holidays. Skating is for ages 5 and older. Questions go to the recreation office at 520-417-7340."
+],
+"tip": "Bring a new toy, canned food or warm clothing for your donation, and plan to be 5 or older to skate.",
+"host": [
+"City of Douglas",
+"https://www.douglasaz.gov/Calendar.aspx?EID=3702&month=12&year=2026&day=25&calType=0"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Douglas on Ice",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "700 E 10th St, Douglas, AZ 85607",
+"from": "/christmas-events/douglas-az"
+},
+{
+"slug": "special-event-with-santa-at-douglas-public-library-az",
+"raw_name": "Special Event with Santa at Douglas Public Library",
+"town": "Douglas",
+"tag": "Santa visit",
+"venue": "Douglas Public Library",
+"street": "560 E 10th St",
+"loc": "Douglas",
+"zip": "85607",
+"d": [
+[
+"2026-12-16",
+"17:00",
+"18:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 5 to 6 pm (The library closes at 2 pm that day for the event.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Douglas Public Library holds a Special Event with Santa on Wednesday, December 16, 2026, from 5 to 6 pm. The City of Douglas calendar says kids can take pictures with Santa, decorate cookies and take home a craft. The library, at 560 E 10th Street, closes at 2 pm that day to get ready for the event.",
+"The Douglas library is part of the Cochise County Library District. The calendar entry does not print a price, so the cost is shown as not listed. The event is an hour long and held inside the library."
+],
+"tip": "Remember the library closes at 2 pm that day, so do not plan on borrowing books before the event.",
+"host": [
+"Douglas Public Library",
+"https://www.douglasaz.gov/Calendar.aspx?EID=3724&month=12&year=2026&day=25&calType=0"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Special Event with Santa at Douglas Public Library",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "560 E 10th St, Douglas, AZ 85607",
+"from": "/christmas-events/douglas-az"
+},
+{
+"slug": "holiday-lights-parade-flagstaff-az",
+"raw_name": "Greater Flagstaff Chamber and Wecom Holiday Lights Parade",
+"town": "Flagstaff",
+"tag": "Holiday parade",
+"venue": "Historic Downtown Flagstaff",
+"street": "Beaver St and Elm Ave",
+"loc": "Flagstaff",
+"zip": "86001",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026",
+"cost": "Free",
+"free": true,
+"ages": "Open to everyone",
+"body": [
+"The Greater Flagstaff Chamber of Commerce and Wecom Fiber present the annual Holiday Lights Parade, with floats covered in lights moving through Historic Downtown Flagstaff. There is no cost for spectators.",
+"The parade starts promptly at 6 pm on Saturday, December 12, 2026. The Chamber lists the event from 6 to 8 pm. The route runs Beaver to Aspen, Aspen to San Francisco, and San Francisco to Elm, starting at Beaver and Elm."
+],
+"tip": "The parade starts promptly at 6 pm, so pick your spot on the route before then. It is outdoors in December in Flagstaff: bring warm layers and something to sit on.",
+"host": [
+"Presented by the Greater Flagstaff Chamber of Commerce and Wecom Fiber",
+"https://business.flagstaffchamber.com/events/details/greater-flagstaff-chamber-and-wecom-holiday-lights-parade-37775"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Greater Flagstaff Chamber and Wecom Holiday Lights Parade",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Beaver St and Elm Ave, Flagstaff, AZ 86001",
+"from": "/christmas-events/flagstaff-az"
+},
+{
+"slug": "noon-years-eve-flagstaff-az",
+"raw_name": "Noon Year's Eve",
+"town": "Flagstaff",
+"tag": "Holiday crafts",
+"venue": "The Weatherford Hotel and Heritage Square",
+"street": "23 N Leroux St",
+"loc": "Flagstaff",
+"zip": "86001",
+"d": [
+[
+"2026-12-31",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 10 am to 1 pm",
+"cost": "Free",
+"free": true,
+"ages": "Family friendly",
+"body": [
+"Noon Year&rsquo;s Eve lets little ones celebrate the new year without staying up late. From 10 am to 1 pm on Thursday, December 31, families gather in Heritage Square in downtown Flagstaff for a selfie station, cookie decorating, crafts and more.",
+"At noon the crowd counts down to the Great Pinecone Drop at the Weatherford Hotel, and the fun carries on until 1 pm. The event is free and listed as family friendly, which makes it an easy way to wrap up the holiday week."
+],
+"tip": "Dress warmly, since part of the fun is outdoors in Heritage Square.",
+"host": [
+"Downtown Flagstaff Business Alliance",
+"https://www.flagstaffarizona.org/events/winter-events/christmas-winter-holidays"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Noon Year&rsquo;s Eve in Flagstaff",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "23 N Leroux St, Flagstaff, AZ 86001",
+"from": "/christmas-events/flagstaff-az"
+},
+{
+"slug": "strolling-with-santa-and-christmas-twilight-tours-at-riordan-flagstaff-az",
+"raw_name": "Strolling With Santa and Christmas Twilight Tours at Riordan Mansion",
+"town": "Flagstaff",
+"tag": "Santa visit",
+"venue": "409 West Riordan Road",
+"street": "409 West Riordan Road",
+"loc": "Flagstaff",
+"zip": "86001",
+"d": [
+[
+"2026-12-20",
+"16:00",
+"18:00",
+""
+],
+[
+"2026-12-21",
+"17:00",
+"18:00",
+""
+],
+[
+"2026-12-22",
+"17:00",
+"18:00",
+""
+],
+[
+"2026-12-23",
+"17:00",
+"18:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 4 to 6 pm; Monday, December 21, 2026, 5 to 6 pm; Tuesday, December 22, 2026, 5 to 6 pm; Wednesday, December 23, 2026, 5 to 6 pm",
+"cost": "Tours $18 adults, $12 ages 7 to 13, under 7 free",
+"free": false,
+"ages": "All ages",
+"body": [
+"Riordan Mansion State Historic Park in Flagstaff decorates its historic home for Christmas in turn-of-the-century style, with wreaths, garlands, greenery and a towering fir tree. Arizona State Parks runs guided tours through the season. The week before Christmas brings evening twilight tours and a visit from Santa.",
+"On Sunday, December 20, Santa strolls the grounds and visits with children from 4 PM to 6 PM. Christmas Twilight Tours lead families through the decorated mansion on December 20, 21, 22 and 23. Guides share folklore and Christmas traditions past and present along the way."
+],
+"tip": "Reserve a twilight tour the same evening as Santa.",
+"host": [
+"Arizona State Parks",
+"https://azstateparks.com/reserve/Activities/ProgramsAndTours.aspx"
+],
+"checked": "2026-11-22",
+"ld_free": false,
+"n": "Strolling With Santa and Christmas Twilight Tours at Riordan Mansion in Flagstaff",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "409 West Riordan Road, Flagstaff, AZ 86001",
+"from": "/christmas-events/flagstaff-az"
+},
+{
+"slug": "winter-movie-series-flagstaff-az",
+"raw_name": "Winter Movie Series",
+"town": "Flagstaff",
+"tag": "Holiday show",
+"venue": "Orpheum Theater",
+"street": "15 W Aspen Ave",
+"loc": "Flagstaff",
+"zip": "86001",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Sat December 5, Sat December 12 and Sat December 19, 2026, 9:30 am",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Downtown Flagstaff&rsquo;s Winter Movie Series opens on Saturday, December 5, 2026, with The Grinch at the Orpheum Theater, 15 W Aspen Ave. Doors open at 9 a.m. and the movie starts at 9:30 a.m. Downtown Flagstaff lists the screening as free.",
+"The series also runs on December 12 and December 19. The host page does not give an end time or an age range, so check Downtown Flagstaff if you want to plan around nap time or seating for a bigger group."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Downtown Flagstaff",
+"https://downtownflagstaff.org/holidays/winter-movie-series"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Winter Movie Series in Flagstaff",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "15 W Aspen Ave, Flagstaff, AZ 86001",
+"from": "/christmas-events/flagstaff-az"
+},
+{
+"slug": "christmas-holiday-bazaar-and-holiday-parade-willcox-az",
+"raw_name": "Christmas Holiday Bazaar and Holiday Parade",
+"town": "Willcox",
+"tag": "Christmas parade",
+"venue": "City of Willcox, Railroad Park",
+"street": "Willcox",
+"loc": "Willcox",
+"zip": "85643",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am (The City of Willcox lists an 11 am start; the parade time is not printed.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Willcox invites families to its Christmas Holiday Bazaar and Holiday Parade at Railroad Park on Saturday, December 12, 2026. The city&rsquo;s page calls it one of Willcox&rsquo;s most beloved annual traditions and lists an 11 am start, with vendors, food and the annual Christmas parade.",
+"Kids get free activities, a rock-climbing wall and an outdoor skating rink, according to the city announcement. The city tags the event for families, kids, teens and youth. The parade is a public parade, so there is no cost to watch, and the page does not print a separate price for the bazaar."
+],
+"tip": "Go for the 11 am start, and ask the city for the parade time since the page does not print it.",
+"host": [
+"City of Willcox",
+"https://our.willcox.az.gov/willcoxar/219525"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas Holiday Bazaar and Holiday Parade in Willcox",
+"ty": "parade market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Willcox, AZ 85643",
+"from": "/christmas-events/safford-az"
+},
+{
+"slug": "country-financial-light-parade-christmas-in-toyland-safford-az",
+"raw_name": "COUNTRY Financial Light Parade: Christmas in Toyland",
+"town": "Safford",
+"tag": "Christmas parade",
+"venue": "Downtown Safford, Main Street",
+"street": "Main St from 8th Ave to 2nd Ave",
+"loc": "Safford",
+"zip": "85546",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 7 pm (Santa photos run 4 to 5:45 pm, live entertainment begins at 5 pm and the parade starts at 6 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Safford Downtown Association presents the 29th Annual COUNTRY Financial Light Parade, Christmas in Toyland, on Saturday, December 12, 2026. The free celebration in downtown Safford runs from 4 to 7 pm, with Santa photos from 4 to 5:45 pm and live entertainment starting at 5 pm.",
+"The lighted parade starts at 6 pm and travels along Main Street from 8th Avenue to 2nd Avenue. The Graham County Chamber of Commerce page describes families and friends entering floats. The organizer contact address is the City Hall Annex, 808 8th Avenue."
+],
+"tip": "Get your Santa photo before 5:45 pm, then claim a Main Street curb spot before the 6 pm parade.",
+"host": [
+"Safford Downtown Association",
+"https://grahamchamber.org/2026-country-financial-light-parade/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "COUNTRY Financial Light Parade: Christmas in Toyland in Safford",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Main St from 8th Ave to 2nd Ave, Safford, AZ 85546",
+"from": "/christmas-events/safford-az"
+},
+{
+"slug": "nathan-pacheco-christmas-tour-thatcher-az",
+"raw_name": "Nathan Pacheco Christmas Tour 2026",
+"town": "Thatcher",
+"tag": "Christmas event",
+"venue": "EAC Fine Arts Center",
+"street": "615 N Stadium Ave",
+"loc": "Thatcher",
+"zip": "85552",
+"d": [
+[
+"2026-12-11",
+"19:30",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7:30 to 9 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tenor Nathan Pacheco brings his Christmas 2026 tour to the Eastern Arizona College Fine Arts Center in Thatcher on Friday, December 11, 2026. The performance runs from 7:30 to 9 pm and features Christmas classics, fan favorites and originals. The college describes the evening as one that will uplift and inspire the whole family.",
+"Tickets are not priced on the calendar page, so this guide shows no price. The tour is presented with Pakt House Entertainment Group, and the show takes place in the Thatcher Fine Arts Auditorium, on Stadium Avenue."
+],
+"tip": "Confirm ticket prices on the EAC page, since the listing does not print one.",
+"host": [
+"Eastern Arizona College",
+"https://events.eac.edu/events/b3nLEG60gXaOVRQD0lCr/VLptipZYBduXFECHaxOn"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Nathan Pacheco Christmas Tour in Thatcher",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "615 N Stadium Ave, Thatcher, AZ 85552",
+"from": "/christmas-events/safford-az"
+},
+{
+"slug": "christmas-at-the-empire-ranch-sonoita-az",
+"raw_name": "Christmas at the Empire Ranch",
+"town": "Sonoita",
+"tag": "Christmas event",
+"venue": "Empire Ranch Foundation, Empire Ranch Headquarters",
+"street": "Sonoita",
+"loc": "Sonoita",
+"zip": "85637",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 2 pm (Trail rides depart at 10:15, 11:15, 12:15 and 1:15 and cost $55 each for a 45-minute ride; general admission is not printed on the event page.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Empire Ranch Foundation hosts Christmas at the Empire Ranch on Saturday, December 12, 2026, from 10 am to 2 pm at the Empire Ranch Headquarters in Sonoita. The event is a holiday open house at the decorated ranch house, with seasonal refreshments and vendors and nonprofits on site.",
+"Families can add a 45-minute trail ride that departs at 10:15, 11:15, 12:15 or 1:15 for $55 per rider. The foundation does not print a general admission price on the event page, so confirm before you drive out."
+],
+"tip": "Book a trail ride time early; the four departures are 10:15, 11:15, 12:15 and 1:15.",
+"host": [
+"Empire Ranch Foundation",
+"https://empireranchfoundation.org/ranch-events/christmas-at-the-ranch/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas at the Empire Ranch in Sonoita",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Sonoita, AZ 85637",
+"from": "/christmas-events/sierra-vista-az"
+},
+{
+"slug": "photos-with-santa-at-the-mall-at-sierra-vista-az",
+"raw_name": "Photos with Santa at The Mall at Sierra Vista",
+"town": "Sierra Vista",
+"tag": "Santa visit",
+"venue": "The Mall at Sierra Vista, South Court",
+"street": "2200 El Mercado Loop",
+"loc": "Sierra Vista",
+"zip": "85635",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"16:00",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"17:00",
+""
+],
+[
+"2026-12-19",
+"12:00",
+"16:00",
+""
+],
+[
+"2026-12-20",
+"13:00",
+"17:00",
+""
+],
+[
+"2026-12-22",
+"12:00",
+"16:00",
+""
+],
+[
+"2026-12-23",
+"13:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026 to Wednesday, December 23, 2026 (6 dates) (Saturdays and Tuesday 12 to 4 pm, Sundays 1 to 5 pm, Wednesday December 23 from 1 to 7 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Mall at Sierra Vista lists Photos with Santa on six dates in December 2026: Saturday, December 12; Sunday, December 13; Saturday, December 19; Sunday, December 20; Tuesday, December 22; and Wednesday, December 23. Santa sits in the South Court near the food court, and the mall credits Buena High School DECA students as the host.",
+"Saturday and Tuesday sessions run from 12 to 4 pm, Sunday sessions from 1 to 5 pm, and the last day, Wednesday, December 23, runs from 1 to 7 pm. The mall listing does not print a photo price, so check with the mall or the DECA students before you go."
+],
+"tip": "Wednesday, December 23 has the longest window, 1 to 7 pm, if weekend lines look long.",
+"host": [
+"Buena High School DECA students at The Mall at Sierra Vista",
+"https://www.themallatsierravista.com/event/45821-photos-with-santa-at-the-mall-at-sierra-vista"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa at The Mall at Sierra Vista",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2200 El Mercado Loop, Sierra Vista, AZ 85635",
+"from": "/christmas-events/sierra-vista-az"
+},
+{
+"slug": "story-time-with-the-alpacas-sierra-vista-az",
+"raw_name": "Story Time with the Alpacas",
+"town": "Sierra Vista",
+"tag": "Storytime",
+"venue": "The Mall at Sierra Vista",
+"street": "2200 El Mercado Loop",
+"loc": "Sierra Vista",
+"zip": "85635",
+"d": [
+[
+"2026-12-19",
+"14:00",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Double G Alpacas visits The Mall at Sierra Vista on Saturday, December 19, 2026, at 2 pm for a free Christmas storytime with live alpacas. Miss Audrey reads The Alpaca Who Saved Christmas, a story set on Christmas Eve when Santa&rsquo;s sleigh cannot fly and Rafa the Alpaca steps in to save the day.",
+"The mall lists special photo opportunities with the alpacas, and the storytime sits near the children&rsquo;s play area by Dillard&rsquo;s, close to the food court. Afterward, families can stop by the Double G Alpacas kiosk in the center of the mall to look at authentic alpaca products."
+],
+"tip": "Look for the alpacas near the children&rsquo;s play area by Dillard&rsquo;s and arrive a few minutes before 2 pm for a seat near the story.",
+"host": [
+"Double G Alpacas at The Mall at Sierra Vista",
+"https://www.themallatsierravista.com/event/46616-story-time-with-the-alpacas"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Story Time with the Alpacas in Sierra Vista",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2200 El Mercado Loop, Sierra Vista, AZ 85635",
+"from": "/christmas-events/sierra-vista-az"
+},
+{
+"slug": "winter-crafternoon-and-games-and-legos-at-sierra-vista-public-library-az",
+"raw_name": "Winter Crafternoon and Games and Legos at Sierra Vista Public Library",
+"town": "Sierra Vista",
+"tag": "Christmas crafts",
+"venue": "Sierra Vista Public Library",
+"street": "2600 E Tacoma St",
+"loc": "Sierra Vista",
+"zip": "85635",
+"d": [
+[
+"2026-12-19",
+"14:00",
+"15:00",
+""
+],
+[
+"2026-12-26",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 2 to 3 pm; Saturday, December 26, 2026, 11 am to 2 pm (Winter Crafternoon is Saturday, December 19, from 2 to 3 pm. Games and Legos is Saturday, December 26, from 11 am to 2 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Sierra Vista Public Library has two holiday-season programs on the City of Sierra Vista calendar. Winter Crafternoon on Saturday, December 19, from 2 to 3 pm offers winter-themed crafts and activities for youth of all ages to get into the holiday mood.",
+"Games and Legos on Saturday, December 26, from 11 am to 2 pm is billed as a way to unwind after the holiday. Kids, parents and grandparents can play and build together, and all LEGO designs stay at the library for future builders. The city calendar does not print a price for either program."
+],
+"tip": "Plan on leaving your LEGO creation behind, since the library keeps every design for future builders.",
+"host": [
+"Sierra Vista Public Library",
+"https://www.sierravistaaz.gov/Home/Components/Calendar/Event/13186/17?curm=12&cury=2026"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Winter Crafternoon and Games and Legos at Sierra Vista Public Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2600 E Tacoma St, Sierra Vista, AZ 85635",
+"from": "/christmas-events/sierra-vista-az"
+},
+{
+"slug": "winter-magic-ice-skating-rink-sierra-vista-az",
+"raw_name": "Winter Magic Ice Skating Rink",
+"town": "Sierra Vista",
+"tag": "Christmas event",
+"venue": "Veterans Memorial Park",
+"street": "3105 E Fry Blvd",
+"loc": "Sierra Vista",
+"zip": "85635",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, January 3, 2027 (The rink opens December 4, 2026, with the tree lighting and stays open to the public until January 3, 2027. Reserve a one-hour block online or call (520) 515-4999; the daily open-skate times are in the city&rsquo;s rink calendar.)",
+"cost": "$10 per person per hour",
+"free": false,
+"ages": "All ages",
+"body": [
+"Skating costs $10 per person for a one-hour block, and that includes the skate rental. Sierra Vista&rsquo;s Winter Magic rink opens Friday, December 4, 2026, at Veterans Memorial Park, 3105 E. Fry Boulevard, alongside the city&rsquo;s tree lighting and holiday market, and stays open to the public through January 3, 2027.",
+"Opening night runs 4 to 9 p.m. for the market, with the tree lighting at 5:30 p.m., music from the Sierra Vista Community Band, children&rsquo;s activities, local vendors and Santa. Saturday, December 5 is 11 a.m. to 9 p.m. Wristbands are sold at the rink, or you can reserve online or call 520-515-4999. The city lends free skater aids to kids and first-time skaters on a first-come basis. Socks are required, and kids&rsquo; skates are adjustable and fit over athletic shoes. Arrive 15 minutes early for check-in and skate fitting."
+],
+"tip": "Arrive 15 minutes early for check-in and skate fitting, and pack socks because the city requires them.",
+"host": [
+"City of Sierra Vista",
+"https://www.sierravistaaz.gov/our-city/winter-magic"
+],
+"checked": "2026-11-26",
+"ld_free": null,
+"n": "Winter Magic Ice Skating Rink in Sierra Vista",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3105 E Fry Blvd, Sierra Vista, AZ 85635",
+"from": "/christmas-events/sierra-vista-az"
+},
+{
+"slug": "tombstone-annual-holiday-light-parade-az",
+"raw_name": "Tombstone Annual Holiday Light Parade",
+"town": "Tombstone",
+"tag": "Christmas parade",
+"venue": "Historic Allen Street",
+"street": "Allen St between 6th and 3rd Streets",
+"loc": "Tombstone",
+"zip": "85638",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 9 pm (The parade starts at 6 pm; the calendar block runs until 9 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Tombstone Chamber of Commerce and the City of Tombstone present the Annual Tombstone Holiday Light Parade on Saturday, December 12, 2026, starting at 6 pm on historic Allen Street. Local businesses and residents build holiday-themed floats and vehicles covered in hundreds of lights, and they roll down Allen Street from 6th to 3rd Street.",
+"Public parades are free to watch, and the Discover Tombstone calendar prints no admission. The parade is one of three Tombstone Christmas events that day; the Tuba Christmas concert at Schieffelin Park is at 1 pm and Victorian Christmas at the Courthouse runs from 9 am to 4:30 pm. This page uses the city&rsquo;s calendar listing."
+],
+"tip": "Stake out a curb spot on Allen Street between 3rd and 6th Streets before 6 pm.",
+"host": [
+"Tombstone Chamber of Commerce and City of Tombstone",
+"https://discovertombstone.com/event/tombstones-annual-christmas-light-parade/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Tombstone Annual Holiday Light Parade",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Allen St between 6th and 3rd Streets, Tombstone, AZ 85638",
+"from": "/christmas-events/tombstone-az"
+},
+{
+"slug": "tombstone-tuba-christmas-az",
+"raw_name": "Tombstone Tuba Christmas",
+"town": "Tombstone",
+"tag": "Christmas event",
+"venue": "Schieffelin Park (City Park)",
+"street": "311 E Allen St",
+"loc": "Tombstone",
+"zip": "85638",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 3 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tombstone Tuba Christmas is an outdoor concert at Schieffelin Park, also called City Park, on Saturday, December 12, 2026. The Discover Tombstone calendar lists it from 1 to 3 pm, with the concert starting at 1 pm. Players perform favorite Christmas songs arranged for tubas and euphoniums.",
+"Tuba Christmas concerts are performed in cities around the world, and the organizers invite anyone who plays tuba, euphonium, sousaphone or baritone to join in. Contact is Lorie Sheridan at 520-234-7094. The calendar does not print an admission price. The park is at 311 E Allen Street."
+],
+"tip": "Pair it with the Victorian Christmas open house in the morning and the light parade at 6 pm.",
+"host": [
+"Tombstone Tuba Christmas",
+"https://discovertombstone.com/event/tombstone-tuba-christmas/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Tombstone Tuba Christmas",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "311 E Allen St, Tombstone, AZ 85638",
+"from": "/christmas-events/tombstone-az"
+},
+{
+"slug": "victorian-christmas-at-tombstone-courthouse-state-historic-park-az",
+"raw_name": "Victorian Christmas at Tombstone Courthouse State Historic Park",
+"town": "Tombstone",
+"tag": "Christmas crafts",
+"venue": "Tombstone Courthouse State Historic Park",
+"street": "223 Toughnut St",
+"loc": "Tombstone",
+"zip": "85638",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"16:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Tombstone Courthouse State Historic Park holds its annual Victorian Christmas on Saturday, December 12, 2026, from 9 am to 4:30 pm. The courthouse museum and staff are decked out in vintage holiday style, and Arizona State Parks says admission is free to all visitors for the day.",
+"The state parks page lists Faro with a volunteer, a Christmas pickle hunt with prizes, children&rsquo;s craft activities and a sleight-of-hand wonderian named Aces Anderson, among other things. It also mentions a Victorian Christmas choir, a photo booth and book signings in its short description."
+],
+"tip": "Start with the pickle hunt, then spend the afternoon on Allen Street for Tuba Christmas and the light parade.",
+"host": [
+"Arizona State Parks and Trails",
+"https://azstateparks.com/tombstone/events/tombstone-victorian-christmas"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Victorian Christmas at Tombstone Courthouse State Historic Park",
+"ty": "crafts history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "223 Toughnut St, Tombstone, AZ 85638",
+"from": "/christmas-events/tombstone-az"
+}
+],
+"/arizona-events/scottsdale/best-christmas-activities": [
+{
+"slug": "a-christmas-carol-the-musical-at-fountain-hills-theater-az",
+"raw_name": "A Christmas Carol The Musical at Fountain Hills Theater",
+"town": "Fountain Hills",
+"tag": "Holiday show",
+"venue": "Noel Irick and Peter J. Hill Playhouse at Fountain Hills Theater",
+"street": "11445 N Saguaro Blvd",
+"loc": "Fountain Hills",
+"zip": "85268",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-10",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 20, 2026 (11 dates) (December 4 to 20: Thursday, Friday and Saturday at 7:30 pm and Sunday at 2 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Rated G, family holiday musical",
+"body": [
+"A Christmas Carol The Musical opens Friday, Dec 4, 2026, at 7:30 p.m. in the Noel Irick and Peter J. Hill Playhouse at Fountain Hills Theater, 11445 N Saguaro Blvd. It runs through Dec 20, Thursday, Friday and Saturday at 7:30 p.m. and Sunday at 2 p.m.",
+"The theater calls it a family holiday musical rated G. Peter J. Hill wrote the book and lyrics, Jay Melberg wrote the music, and the story follows Dickens. Expect two acts and about two hours. The host page does not list ticket prices, so check the box office before you pick a night. The Sunday matinee is the one to look at if a 7:30 p.m. curtain is late for your kids."
+],
+"tip": "Pick a Sunday 2 pm show if your kids are early to bed, since the theater&rsquo;s other performances start at 7:30 pm.",
+"host": [
+"Fountain Hills Theater",
+"https://app.arts-people.com/index.php?show=318328"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Christmas Carol The Musical at Fountain Hills Theater",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "11445 N Saguaro Blvd, Fountain Hills, AZ 85268",
+"from": "/christmas-events/fountain-hills-az"
+}
+],
+"/arizona-events/tucson/best-christmas-activities": [
+{
+"slug": "civic-orchestra-of-tucson-holiday-fantasia-green-valley-az",
+"raw_name": "Civic Orchestra of Tucson: Holiday Fantasia",
+"town": "Green Valley",
+"tag": "Holiday show",
+"venue": "West Center Auditorium",
+"street": "1070 S Calle de las Casitas",
+"loc": "Green Valley",
+"zip": "85614",
+"d": [
+[
+"2026-12-12",
+"15:00",
+"16:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 3 to 4:30 pm (The lobby opens at 2 pm and an artist conversation starts at 2:15 pm.)",
+"cost": "GVR members and guests $15",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Civic Orchestra of Tucson presents Holiday Fantasia: A Symphonic Celebration on Saturday, December 12, 2026, at 3 pm in the West Center Auditorium, 1070 S. Calle de las Casitas in Green Valley. The concert is part of the Green Valley Recreation entertainment series, and the activity page lists the ages as all ages.",
+"The orchestra describes a joyful program of beloved holiday favorites in an intimate setting, perfect for sharing with family and friends. The lobby opens at 2 pm and an artist conversation starts at 2:15 pm. Tickets cost $15 for GVR members and guests and $35 for the general public, and the show ends at about 4:30 pm."
+],
+"tip": "Come at 2:15 pm for the artist conversation before the 3 pm concert.",
+"host": [
+"Green Valley Recreation",
+"https://anc.apm.activecommunities.com/gvr/activity/search/detail/9568?onlineSiteId=0&from_original_cui=true"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Civic Orchestra of Tucson: Holiday Fantasia in Green Valley",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1070 S Calle de las Casitas, Green Valley, AZ 85614",
+"from": "/christmas-events/green-valley-az"
+},
+{
+"slug": "desert-clues-and-holiday-treasure-at-steam-pump-ranch-oro-valley-az",
+"raw_name": "Desert Clues and Holiday Treasure at Steam Pump Ranch",
+"town": "Oro Valley",
+"tag": "Christmas event",
+"venue": "Steam Pump Ranch",
+"street": "10901 N Oracle Rd",
+"loc": "Oro Valley",
+"zip": "85737",
+"d": [
+[
+"2026-12-05",
+"09:00",
+"12:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"09:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 9 am to noon; Saturday, December 12, 2026, 9 am to noon; Saturday, December 19, 2026, 9 am to noon (The Oro Valley Chamber of Commerce calendar lists the December 5 hunt as A Golden Christmas in Oro Valley.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Oro Valley Historical Society invites families to trade snow for clues on a holiday scavenger hunt at Steam Pump Ranch on December 5, 12 and 19, 2026, from 9 am to noon. The hunt begins at the Pusch House Museum, where volunteers hand out clues, and the Oro Valley Chamber of Commerce lists it as A Golden Christmas in Oro Valley.",
+"Families solve clues, learn facts about Oro Valley and can earn a Bag of Oro. The society also invites visitors to explore the museum exhibits to uncover more treasures from the town&rsquo;s past. Neither the society&rsquo;s page nor the chamber listing prints a price, so confirm with the society before you go."
+],
+"tip": "Pick up your first clue at the Pusch House Museum, and look through the displays before or after the hunt.",
+"host": [
+"Oro Valley Historical Society",
+"https://ovhistory.org/event/desert-clues-holiday-treasure/2026-12-05/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Desert Clues and Holiday Treasure at Steam Pump Ranch in Oro Valley",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10901 N Oracle Rd, Oro Valley, AZ 85737",
+"from": "/christmas-events/oro-valley-az"
+},
+{
+"slug": "gingerbread-houses-n-family-sahuarita-az",
+"raw_name": "Gingerbread Houses ’N Family",
+"town": "Sahuarita",
+"tag": "Holiday crafts",
+"venue": "Sahuarita Town Hall",
+"street": "71 W Sahuarita Rd",
+"loc": "Sahuarita",
+"zip": "85629",
+"d": [
+[
+"2026-12-19",
+"18:30",
+"20:30",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 6:30 pm to 8:30 pm",
+"cost": "$20 per family kit",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families design and decorate their own gingerbread houses with frosting, candy and plenty of imagination. The town supplies the houses and every decorating supply.",
+"The class runs Saturday, December 19, 2026, from 6:30 to 8:30 pm at La Villita Community Center, 71 West Sahuarita Road. No decorating experience is needed."
+],
+"tip": "Bring a flat box or tray to carry the finished house home without losing the roof on the drive.",
+"host": [
+"Sahuarita Parks and Recreation",
+"https://www.facebook.com/events/29034829239503856"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gingerbread Houses &rsquo;N Family in Sahuarita",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "71 W Sahuarita Rd, Sahuarita, AZ 85629",
+"from": "/christmas-events/sahuarita-az"
+},
+{
+"slug": "lakeside-holiday-movie-elf-sahuarita-az",
+"raw_name": "Lakeside Holiday Movie: Elf",
+"town": "Sahuarita",
+"tag": "Holiday movie",
+"venue": "Sahuarita Lake Park",
+"street": "15466 S Rancho Sahuarita Blvd",
+"loc": "Sahuarita",
+"zip": "85629",
+"d": [
+[
+"2026-12-18",
+"17:30",
+"19:15",
+""
+]
+],
+"when": "Friday, December 18, 2026, 5:30 pm to 7:15 pm to 7:15 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The movie starts at 5:30 pm on Friday, December 18, 2026, at Sahuarita Lake Park. Bring blankets and chairs; it is free."
+],
+"tip": "Desert evenings get cold fast in December, so pack a thermos of cocoa and an extra layer for each child.",
+"host": [
+"Sahuarita Parks and Recreation",
+"https://www.facebook.com/events/1355333333470587"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Lakeside Holiday Movie: Elf in Sahuarita",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "15466 S Rancho Sahuarita Blvd, Sahuarita, AZ 85629",
+"from": "/christmas-events/sahuarita-az"
+},
+{
+"slug": "letters-to-santa-sahuarita-az",
+"raw_name": "Letters to Santa",
+"town": "Sahuarita",
+"tag": "Holiday event",
+"venue": "Club Rancho Sahuarita",
+"street": "15455 S Camino Lago Azul",
+"loc": "Sahuarita",
+"zip": "85629",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-11"
+]
+],
+"when": "Friday, November 27, 2026 to Friday, December 11, 2026 (November 27 through December 11; no hours listed on the organizer&rsquo;s page)",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Children",
+"body": [
+"The letters go into a special Santa&rsquo;s Mailbox at the club.",
+"The mailbox is available from November 27 through December 11, 2026. The organizer&rsquo;s page gives no hours, cost or sign-up details, so check with the club before making a special trip."
+],
+"tip": "The mailbox closes on December 11, two weeks before Christmas, so have kids write their letters early. The Holiday Spectacular at the same club on December 5 falls inside the window, which makes that evening an easy time to drop a letter off.",
+"host": [
+"Rancho Sahuarita",
+"https://ranchosahuarita.com/event/letters-to-santa-2/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Letters to Santa in Sahuarita",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "15455 S Camino Lago Azul, Sahuarita, AZ 85629",
+"from": "/christmas-events/sahuarita-az"
+}
+]
+}

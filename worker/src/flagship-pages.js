@@ -115,6 +115,10 @@ export const FLAGSHIP_PAGES = [
   "/maryland-events/dc-suburbs/best-christmas-activities",
   "/maryland-events/annapolis-columbia/best-christmas-activities",
   "/maryland-events/best-christmas-activities",
+  // Dec 10 2026: Arizona (state autopilot): two region guides and the state guide (docs/arizona-regions.md)
+  "/arizona-events/east-valley/best-christmas-activities",
+  "/arizona-events/west-valley/best-christmas-activities",
+  "/arizona-events/best-christmas-activities",
   "/north-carolina-events/wake-county/best-christmas-activities",
   "/north-carolina-events/concord-lake-norman/best-christmas-activities",
   "/north-carolina-events/best-christmas-activities",
