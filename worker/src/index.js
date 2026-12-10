@@ -11003,6 +11003,8 @@ var RTT_NOINDEX = new Set([
   "/christmas-events/nights-of-a-thousand-candles-at-brookgreen-gardens-murrells-inlet-sc", "/christmas-events/magic-of-lights-at-hollywild-animal-preserve-wellford-sc",
   // Dec 10 2026, Oklahoma (docs/oklahoma-regions.md): the two new event pages stay out of Google, as every event page
   "/christmas-events/rhema-christmas-lights-broken-arrow-ok", "/christmas-events/chickasha-festival-of-light-ok",
+  // Dec 10 2026, West Virginia (docs/west-virginia-regions.md): the new event page stays out of Google, as every event page
+  "/christmas-events/oglebay-festival-of-lights-wheeling-wv",
   // Dec 10 2026, Louisiana (docs/louisiana-regions.md): the two new event pages stay out of Google, as every event page
   "/christmas-events/noel-acadien-au-village-lafayette-la", "/christmas-events/holiday-light-safari-at-the-alexandria-zoo-la",
   // Dec 2 2026: new Los Angeles event pages, noindexed until Matt reviews them
@@ -11861,6 +11863,14 @@ guardMerge("ms", {
 }, "mississippi", "/mississippi-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/mississippi-events/best-christmas-activities": "Mississippi" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:mississippi|"));   // the Mississippi guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, West Virginia in one pass; docs/west-virginia-regions.md): every West Virginia town page
+   goes to the West Virginia state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/west-virginia
+   goes there too. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("wv", {
+  "/west-virginia-events/best-christmas-activities": ["charleston", "huntington", "martinsburg", "princeton", "wheeling"]
+}, "west-virginia", "/west-virginia-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/west-virginia-events/best-christmas-activities": "West Virginia" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:west-virginia|"));   // West Virginia's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
