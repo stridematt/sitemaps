@@ -1,0 +1,538 @@
+{
+"festival-of-lights-at-regional-park-ardmore-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.19643",
+"code": "200",
+"len": 5077,
+"up": [
+"2026-11-14",
+"2026-12-30"
+],
+"hit": [
+"2026-11-14",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Festival of Lights at Regional Park in Ardmore",
+"g": "/christmas-events/ardmore-ok"
+},
+"christmas-in-the-park-enid-ok": {
+"url": "https://www.enid.org/Events-directory/Christmas-in-the-Park",
+"code": "404",
+"len": 3253,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas in the Park in Enid",
+"g": "/christmas-events/enid-ok"
+},
+"holidays-on-ice-enid-ok": {
+"url": "https://visitenid.org/holidays-in-enid/",
+"code": "200",
+"len": 12694,
+"up": [
+"2026-11-21",
+"2027-01-03"
+],
+"hit": [
+"2026-11-21",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holidays on Ice in Enid",
+"g": "/christmas-events/enid-ok"
+},
+"leonardos-night-of-lights-enid-ok": {
+"url": "https://visitenid.org/holidays-in-enid/",
+"code": "200",
+"len": 12694,
+"up": [
+"2026-12-11",
+"2026-12-18"
+],
+"hit": [
+"2026-12-11",
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Leonardo&rsquo;s Night of Lights in Enid",
+"g": "/christmas-events/enid-ok"
+},
+"the-one-country-christmas-enid-ok": {
+"url": "https://visitenid.org/holidays-in-enid/",
+"code": "200",
+"len": 12694,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The One: Country Christmas in Enid",
+"g": "/christmas-events/enid-ok"
+},
+"holiday-in-the-park-lawton-ok": {
+"url": "https://web2.travelok.com/listings/view.profile/id.16468/46261",
+"code": "200",
+"len": 5768,
+"up": [
+"2026-11-21",
+"2026-12-31"
+],
+"hit": [
+"2026-11-21",
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday in the Park in Lawton",
+"g": "/christmas-events/lawton-ok"
+},
+"kiddieland-express-holiday-experience-duncan-ok": {
+"url": "https://www.visitduncan.org/events/kiddieland-express-holiday-experience-6/",
+"code": "200",
+"len": 2880,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Kiddieland Express Holiday Experience in Duncan",
+"g": "/christmas-events/lawton-ok"
+},
+"lawton-ballet-theatre-the-nutcracker-ok": {
+"url": "https://lawtonballettheatre.com/calendar/",
+"code": "200",
+"len": 1370,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Lawton Ballet Theatre: The Nutcracker",
+"g": "/christmas-events/lawton-ok"
+},
+"garden-of-lights-at-honor-heights-park-muskogee-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.19669",
+"code": "200",
+"len": 6228,
+"up": [
+"2026-11-26",
+"2027-01-01"
+],
+"hit": [
+"2026-11-26",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Garden of Lights at Honor Heights Park in Muskogee",
+"g": "/christmas-events/muskogee-ok"
+},
+"festival-of-angels-ponca-city-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.16365/event.55393",
+"code": "200",
+"len": 6225,
+"up": [
+"2026-11-26",
+"2026-12-30"
+],
+"hit": [
+"2026-11-26",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Festival of Angels in Ponca City",
+"g": "/christmas-events/ponca-city-ok"
+},
+"festive-skies-our-holiday-heroes-and-drone-shows-stillwater-ok": {
+"url": "https://www.visitstillwater.org/event/festive-skies%3A-our-holiday-heroes-and-drone-shows/35594/",
+"code": "403",
+"len": 283,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Festive Skies: Our Holiday Heroes and Drone Shows in Stillwater",
+"g": "/christmas-events/stillwater-ok"
+},
+"christmas-in-the-ville-bartlesville-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.27452",
+"code": "200",
+"len": 5116,
+"up": [
+"2026-12-04",
+"2027-01-03"
+],
+"hit": [
+"2026-12-04",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas in the Ville in Bartlesville",
+"g": "/christmas-events/bartlesville-ok"
+},
+"fantasy-land-of-lights-bartlesville-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.9571",
+"code": "200",
+"len": 5517,
+"up": [
+"2026-11-20",
+"2026-12-30"
+],
+"hit": [
+"2026-11-20",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Fantasy Land of Lights in Bartlesville",
+"g": "/christmas-events/bartlesville-ok"
+},
+"woolaroc-wonderland-of-lights-bartlesville-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.18293",
+"code": "200",
+"len": 5052,
+"up": [
+"2026-11-27",
+"2026-12-20"
+],
+"hit": [
+"2026-11-27",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Woolaroc Wonderland of Lights in Bartlesville",
+"g": "/christmas-events/bartlesville-ok"
+},
+"ba-ice-rink-in-the-rose-district-broken-arrow-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.28626/event.55065",
+"code": "200",
+"len": 5157,
+"up": [
+"2026-11-09",
+"2027-01-04"
+],
+"hit": [
+"2026-11-09",
+"2027-01-04"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "BA Ice Rink in the Rose District in Broken Arrow",
+"g": "/christmas-events/broken-arrow-ok"
+},
+"the-best-christmas-pageant-ever-broken-arrow-ok": {
+"url": "https://ci.ovationtix.com/36169/production/1277554",
+"code": "403",
+"len": 759,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Best Christmas Pageant Ever by Barbara Robinson in Broken Arrow",
+"g": "/christmas-events/broken-arrow-ok"
+},
+"owasso-christmas-parade-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.29057",
+"code": "200",
+"len": 5012,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Owasso Christmas Parade",
+"g": "/christmas-events/owasso-ok"
+},
+"route-66-christmas-chute-sapulpa-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.31796/event.55061",
+"code": "200",
+"len": 4731,
+"up": [
+"2026-11-19",
+"2026-12-27"
+],
+"hit": [
+"2026-11-19",
+"2026-12-27"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Route 66 Christmas Chute in Sapulpa",
+"g": "/christmas-events/sapulpa-ok"
+},
+"botanic-garden-of-lights-tulsa-ok": {
+"url": "https://tulsabotanic.org/connect/botanic-garden-of-lights/",
+"code": "200",
+"len": 6685,
+"up": [
+"2026-12-16",
+"2026-12-26"
+],
+"hit": [
+"2026-12-16",
+"2026-12-26"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Botanic Garden of Lights in Tulsa",
+"g": "/christmas-events/tulsa-ok"
+},
+"christmas-ornament-with-a-special-touch-tulsa-ok": {
+"url": "https://events.tulsalibrary.org/event/17675714",
+"code": "200",
+"len": 2488,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Ornament With a Special Touch in Tulsa",
+"g": "/christmas-events/tulsa-ok"
+},
+"cookies-and-crafts-tulsa-ok": {
+"url": "https://events.tulsalibrary.org/event/17674236",
+"code": "200",
+"len": 5297,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Cookies and Crafts in Tulsa",
+"g": "/christmas-events/tulsa-ok"
+},
+"festive-slime-for-kids-tulsa-ok": {
+"url": "https://events.tulsalibrary.org/event/17675850",
+"code": "200",
+"len": 3723,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Festive Slime for Kids in Tulsa",
+"g": "/christmas-events/tulsa-ok"
+},
+"messy-art-club-tulsa-ok": {
+"url": "https://events.tulsalibrary.org/event/17649788",
+"code": "200",
+"len": 4409,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Messy Art Club in Tulsa",
+"g": "/christmas-events/tulsa-ok"
+},
+"movies-in-the-cove-barbie-in-a-christmas-carol-tulsa-ok": {
+"url": "https://events.tulsalibrary.org/event/17675488",
+"code": "200",
+"len": 19137,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Movies in the Cove: Barbie in a Christmas Carol in Tulsa",
+"g": "/christmas-events/tulsa-ok"
+},
+"movies-in-the-cove-holiday-films-tulsa-ok": {
+"url": "https://events.tulsalibrary.org/event/17651209",
+"code": "200",
+"len": 19133,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Movies in the Cove: Holiday Films in Tulsa",
+"g": "/christmas-events/tulsa-ok"
+},
+"movies-in-the-cove-the-santa-clause-tulsa-ok": {
+"url": "https://events.tulsalibrary.org/event/16899422",
+"code": "200",
+"len": 19096,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Movies in the Cove: The Santa Clause in Tulsa",
+"g": "/christmas-events/tulsa-ok"
+},
+"polar-express-holiday-party-collinsville-ok": {
+"url": "https://events.tulsalibrary.org/event/17675821",
+"code": "200",
+"len": 5305,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Polar Express Holiday Party in Collinsville",
+"g": "/christmas-events/tulsa-ok"
+},
+"the-polar-express-a-holiday-storytime-and-pajama-party-owasso-ok": {
+"url": "https://tccl.libnet.info/event/17675814",
+"code": "200",
+"len": 4501,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "The Polar Express: A Holiday Storytime and Pajama Party in Owasso",
+"g": "/christmas-events/tulsa-ok"
+},
+"sapulpa-christmas-parade-of-lights-ok": {
+"url": "https://www.travelok.com/listings/view.profile/id.23160/event.55586",
+"code": "200",
+"len": 5215,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Sapulpa Christmas Parade of Lights",
+"g": "/christmas-events/sapulpa-ok"
+},
+"sweets-with-santa-tulsa-ok": {
+"url": "https://tulsazoo.ticketapp.org/portal/product/79",
+"code": "200",
+"len": 3339,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Sweets with Santa in Tulsa",
+"g": "/christmas-events/tulsa-ok"
+}
+}

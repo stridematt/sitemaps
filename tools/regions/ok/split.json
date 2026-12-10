@@ -1,0 +1,6 @@
+{
+ "_": "Oklahoma (state autopilot, one pass), Dec 10 2026. Town page slug (without -ok) -> guide. Oklahoma City was already a city guide (its town page moved earlier) and already carries the upcoming events of Edmond, Yukon, Midwest City, Norman, El Reno and Shawnee, so those six town pages go to it with no new cards. Tulsa and its neighbors (Broken Arrow, Owasso, Sapulpa, Bartlesville) become one region guide keyed on the Tulsa town page (the Wisconsin model: the guide reuses the town page's place). The state guide takes the rest.",
+ "/oklahoma-events/oklahoma-city/best-christmas-activities": "edmond yukon midwest-city norman el-reno shawnee",
+ "/oklahoma-events/tulsa/best-christmas-activities": "tulsa broken-arrow owasso sapulpa bartlesville",
+ "/oklahoma-events/best-christmas-activities": "ardmore enid lawton muskogee ponca-city stillwater"
+}
