@@ -1,0 +1,4041 @@
+{
+"/wisconsin-events/green-bay/best-christmas-activities": [
+{
+"slug": "pet-night-with-santa-at-fox-river-mall-appleton-wi",
+"raw_name": "Pet Night with Santa at Fox River Mall",
+"town": "Appleton",
+"tag": "Santa visit",
+"venue": "Macy's Wing at Fox River Mall",
+"street": "4301 W Wisconsin Ave",
+"loc": "Appleton",
+"zip": "54913",
+"d": [
+[
+"2026-11-30",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-01",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-07",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-08",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-14",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-15",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Monday, November 30, 2026 to Tuesday, December 15, 2026 (6 dates) (Mondays and Tuesdays through December 15, 2026, 4 to 7 PM)",
+"cost": "See the mall listing for photo pricing",
+"free": false,
+"ages": "Families with pets",
+"body": [
+"Fox River Mall in Appleton sets aside Mondays and Tuesdays for Pet Night with Santa, 4 to 7 p.m. in the Macy&rsquo;s Wing, from November 23 through December 15. Monday, November 30, falls inside that run, so a dog, cat or other furry family member can sit for a Santa photo that evening.",
+"The mall describes it as a special visit where the pet is the star, and the whole family is welcome to come along. Photos are booked ahead through the mall&rsquo;s Where Is Santa reservation link. The mall page does not list a price, so check the booking page for packages. The mall is at 4301 W. Wisconsin Avenue."
+],
+"tip": "Keep your pet leashed or in a carrier.",
+"host": [
+"Fox River Mall",
+"https://www.foxrivermall.com/en/events/"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Pet Night with Santa at Fox River Mall in Appleton",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4301 W Wisconsin Ave, Appleton, WI 54913",
+"from": "/christmas-events/appleton-wi"
+},
+{
+"slug": "pizza-with-the-grinch-appleton-wi",
+"raw_name": "Pizza with the Grinch",
+"town": "Appleton",
+"tag": "Holiday event",
+"venue": "Building for Kids Children's Museum",
+"street": "100 W College Ave",
+"loc": "Appleton",
+"zip": "54911",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Fridays, December 4 and 11, 2026, 5 to 7 pm",
+"cost": "$15 non-members",
+"free": false,
+"ages": "All ages",
+"body": [
+"Building for Kids Children&rsquo;s Museum in Appleton opens after hours for Pizza with the Grinch on Friday, December 4, 2026, from 5 to 7 p.m. The museum asks guests to wear holiday or Grinch-inspired outfits.",
+"The evening includes pizza, Grinch-themed activities, storytimes, after-hours playtime and chances to meet the Grinch. Tickets are $5 for museum members and $15 for non-members. The museum repeats the event on Friday, December 11, and lists a sensory friendly session on Wednesday, December 9, from 5 to 7 p.m., free for families in the autism community. Register through the museum&rsquo;s ticketing page."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Building for Kids Children&rsquo;s Museum",
+"https://www.buildingforkids.org/upcoming-events/"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Pizza with the Grinch in Appleton",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 W College Ave, Appleton, WI 54911",
+"from": "/christmas-events/appleton-wi"
+},
+{
+"slug": "timber-rattlers-holiday-lights-appleton-wi",
+"raw_name": "Timber Rattlers Holiday Lights",
+"town": "Appleton",
+"tag": "Holiday lights",
+"venue": "Neuroscience Group Field at Fox Cities Stadium",
+"street": "2400 N Casaloma Dr",
+"loc": "Appleton",
+"zip": "54913",
+"d": [
+[
+"2026-11-13",
+"17:00",
+"",
+"2027-01-02"
+]
+],
+"when": "November 13, 2026, to January 2, 2027, 5 to 8:30 pm on open nights",
+"cost": "$12 Sunday to Thursday",
+"free": false,
+"ages": "All ages",
+"body": [
+"You can arrive any time during open hours and wander at your own pace past the displays, with fire pits for s&rsquo;mores along the way.",
+"A holiday train circles the ballpark for $5 a ride, with proceeds going to the team&rsquo;s charity foundation. Kids can write a letter to Santa in the visiting clubhouse on the third base side and drop it off for delivery. Parking is free."
+],
+"tip": "Go Sunday to Thursday for the lower price and thinner crowds. Bring $5 per rider for the train, and check the team&rsquo;s calendar for open nights before you drive out.",
+"host": [
+"Wisconsin Timber Rattlers",
+"https://www.milb.com/wisconsin/events/holiday-lights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Timber Rattlers Holiday Lights in Appleton",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2400 N Casaloma Dr, Appleton, WI 54913",
+"from": "/christmas-events/appleton-wi"
+},
+{
+"slug": "victorian-christmas-evenings-at-hearthstone-appleton-wi",
+"raw_name": "Victorian Christmas Evenings at Hearthstone",
+"town": "Appleton",
+"tag": "Santa visit",
+"venue": "Hearthstone Historic House Museum",
+"street": "625 W Prospect Ave",
+"loc": "Appleton",
+"zip": "54911",
+"d": [
+[
+"2026-11-28",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"20:30",
+""
+],
+[
+"2026-12-26",
+"18:00",
+"20:30",
+""
+]
+],
+"when": "Saturdays November 28 to December 26 and Fridays December 4, 11 and 18, 2026, 6 to 8:30 pm",
+"cost": "Adults $17",
+"free": false,
+"ages": "All ages",
+"body": [
+"Hearthstone Historic House Museum opens its Victorian Christmas Evenings on Saturday, Nov 28, 2026, from 6 to 8:30 p.m. at 625 W Prospect Ave in Appleton. The format is open house: no guided tour, just room-to-room wandering while docents in Victorian dress explain holiday traditions and answer questions.",
+"Carols are played on an 1875 Kranich and Bach square grand piano, and Santa visits each night in Victorian finery, so kids can bring a wish list and a camera. Guests make their own decorations to take home and explore the lower-level exhibits. Adult tickets are $17 and children&rsquo;s tickets are $5. Seeing every room means climbing steps to the second floor."
+],
+"tip": "Arrive during the entry time printed on your ticket, which the museum asks for to prevent crowding. Tell the kids ahead of time that this Santa dresses the old-fashioned way.",
+"host": [
+"Hearthstone Historic House Museum",
+"https://www.hearthstonemuseum.org/events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Victorian Christmas Evenings at Hearthstone in Appleton",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "625 W Prospect Ave, Appleton, WI 54911",
+"from": "/christmas-events/appleton-wi"
+},
+{
+"slug": "cookies-and-cocoa-bingo-de-pere-wi",
+"raw_name": "Cookies and Cocoa Bingo",
+"town": "De Pere",
+"tag": "Holiday bingo for kids and a grown-up",
+"venue": "De Pere Community Center",
+"street": "Spruce Room, 600 Grant St.",
+"loc": "De Pere",
+"zip": "54115",
+"d": [
+[
+"2026-12-16",
+"18:00",
+"",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 6 pm",
+"cost": "$7 per person",
+"free": false,
+"ages": "Ages 5 and up with an adult",
+"body": [
+"There are prizes for the winners, and because spots are limited and registration is per person, it stays a small, friendly room rather than a crowded hall."
+],
+"tip": "Register early in CivicRec since space is capped, and sign up each person who will play.",
+"host": [
+"De Pere Community Center and Recreation",
+"https://www.deperewi.gov/egov/documents/1792686669_02242.pdf"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cookies and Cocoa Bingo in De Pere",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Spruce Room, 600 Grant St., De Pere, WI 54115",
+"from": "/christmas-events/de-pere-wi"
+},
+{
+"slug": "de-pere-holiday-lights-display-at-voyageur-park-wi",
+"raw_name": "De Pere Holiday Lights Display at Voyageur Park",
+"town": "De Pere",
+"tag": "Lights walk with Santa, then drive-thru",
+"venue": "Voyageur Park and Nelson Family Pavilion",
+"street": "100 William St.",
+"loc": "De Pere",
+"zip": "54115",
+"d": [
+[
+"2026-12-10",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Walking night with Santa Thursday, December 10, 2026, 5 pm to 9 pm (lights switched on at 5 pm, Santa 5:15 to 8 pm); drive-thru nights December 11 to 12, 17 to 19, 22 to 23 and 26, 5 pm to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"That opening night is a walking event with Santa photos, free hot chocolate and treats in the Nelson Family Pavilion and voting for the best sponsored tree, and the following December evenings it becomes a free drive-thru."
+],
+"tip": "Come on foot on December 10 if the kids want Santa and cocoa, and save a drive-thru night for grandparents who would rather stay warm in the car.",
+"host": [
+"De Pere Parks, Recreation and Forestry",
+"https://www.deperewi.gov/topic/index.php?topicid=556&structureid=14"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "De Pere Holiday Lights Display at Voyageur Park",
+"ty": "santa lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "100 William St., De Pere, WI 54115",
+"from": "/christmas-events/de-pere-wi"
+},
+{
+"slug": "kids-holiday-shopping-day-in-downtown-de-pere-wi",
+"raw_name": "Kids’ Holiday Shopping Day in Downtown De Pere",
+"town": "De Pere",
+"tag": "Gifts for kids to buy at $5 to $20",
+"venue": "Downtown De Pere, Participating Downtown De Pere shops",
+"street": "De Pere",
+"loc": "De Pere",
+"zip": "54115",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 2 pm",
+"cost": "Free to attend",
+"free": true,
+"ages": "Kids",
+"body": [
+"Kids get to pick and pay for something special for parents, siblings or grandparents on their own budget, which makes the shopping part of the fun instead of a chore."
+],
+"tip": "Give each child a set amount in an envelope before you go, and let them choose the shops while you stay a step behind.",
+"host": [
+"Downtown De Pere",
+"https://downtowndepere.com/event/kids-holiday-shopping-day/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Kids&rsquo; Holiday Shopping Day in Downtown De Pere",
+"ty": "market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "De Pere, WI 54115",
+"from": "/christmas-events/de-pere-wi"
+},
+{
+"slug": "breakfast-with-santa-at-the-childrens-museum-of-green-bay-wi",
+"raw_name": "Breakfast with Santa at the Children's Museum of Green Bay",
+"town": "Green Bay",
+"tag": "Christmas event",
+"venue": "Mackinaws at The Children's Museum of Green Bay",
+"street": "2925 Voyager Dr.",
+"loc": "Green Bay",
+"zip": "54311",
+"d": [
+[
+"2026-12-12",
+"08:00",
+"10:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8 to 10 am (Saturday, December 12, 2026; two time slots, 8 to 9 AM and 9 to 10 AM)",
+"cost": "$30 per person",
+"free": false,
+"ages": "Families with children",
+"body": [
+"The Children&rsquo;s Museum of Green Bay hosts Breakfast with Santa on Saturday, December 12, 2026, at Mackinaws, 2925 Voyager Dr. Families pick one of two time slots, 8 to 9 AM or 9 to 10 AM.",
+"Tickets are $30 per person, and children 10 months and younger are free. The morning includes breakfast, a visit with Santa, holiday STEAM activities, sweet treats and festive surprises, and ticket sales support the museum."
+],
+"tip": "Pick your time slot when you buy tickets, because tickets are not refundable.",
+"host": [
+"The Children&rsquo;s Museum of Green Bay",
+"https://www.greenbay.com/event/breakfast-with-santa/10673/"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Breakfast with Santa at the Children&rsquo;s Museum of Green Bay",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2925 Voyager Dr., Green Bay, WI 54311",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "breakfast-with-santa-green-bay-wi",
+"raw_name": "Breakfast with Santa",
+"town": "Green Bay",
+"tag": "Breakfast with Santa",
+"venue": "Mackinaw's Grill & Spirits",
+"street": "2925 Voyager Drive",
+"loc": "Green Bay",
+"zip": "54311",
+"d": [
+[
+"2026-12-12",
+"08:00",
+"09:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"10:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8 am to 9 am; Saturday, December 12, 2026, 9 am to 10 am",
+"cost": "$30 per person",
+"free": false,
+"ages": "Families",
+"body": [
+"Families enjoy breakfast, holiday activities and a special visit with Santa while supporting the museum.",
+"Pre-registration is required, and space is limited. Families choose between an 8 am and a 9 am breakfast registration. The cost is $30 per person, adults and children alike, and children 10 months and younger are free. There are no refunds. Groups larger than six should call the museum at 920-432-4397 to plan. A separate adults only breakfast with Santa is held the same morning at 10:30, so make sure you book the family event. The restaurant is at 2925 Voyager Drive in Green Bay, near Lambeau Field."
+],
+"tip": "Register early since seats fill. Call 920-432-4397 for groups larger than six.",
+"host": [
+"The Children&rsquo;s Museum of Green Bay",
+"https://www.gbchildrensmuseum.org/Events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa in Green Bay",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2925 Voyager Drive, Green Bay, WI 54311",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "bruce-the-spruce-green-bay-wi",
+"raw_name": "Bruce the Spruce",
+"town": "Green Bay",
+"tag": "Holiday event",
+"venue": "Neville Public Museum of Brown County",
+"street": "210 Museum Place",
+"loc": "Green Bay",
+"zip": "54303",
+"d": [
+[
+"2026-11-21",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-11-28",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-11-29",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-01",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-02",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-05",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-15",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-19",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, November 21, 2026, 12 pm to 3 pm; Saturday, November 28, 2026, 12 pm to 3 pm; Sunday, November 29, 2026, 12 pm to 3 pm; Tuesday, December 1, 2026, 4 pm to 7 pm; Wednesday, December 2, 2026, 4 pm to 7 pm; Saturday, December 5, 2026, 12 pm to 3 pm",
+"cost": "See museum admission",
+"free": false,
+"ages": "Families",
+"body": [
+"The Neville Public Museum holds the first Bruce the Spruce, who once stood in the Prange&rsquo;s department store in Green Bay. As the story goes, Bruce is a tall Christmas tree who makes his home alongside Santa Claus at the North Pole. While still a sapling he once roused Santa from a Christmas Eve nap, and later he brought joy to Prange&rsquo;s shoppers and their kids every winter.",
+"Bruce is awake to talk with guests on nine days in 2026: Saturday, November 21, Saturday, November 28 and Sunday, November 29 from noon to 3 pm; Tuesday, December 1 and Wednesday, December 2 from 4 to 7 pm; Saturdays, December 5, 12 and 19 from noon to 3 pm; and Tuesday, December 15 from 4 to 7 pm. A visit is part of regular museum admission, which is $12 for adults 16 to 61, $10 for seniors 62 and up, $6 for children 3 to 15, and free for children 2 and under. You will find the museum at 210 Museum Place in downtown Green Bay."
+],
+"tip": "Look at the museum&rsquo;s website for what admission costs. Days when the Children Only Shop is open pair well with this visit.",
+"host": [
+"Neville Public Museum of Brown County",
+"https://www.nevillepublicmuseum.org/events/calendar/2026-12/bruce-the-spruce-2026-12-05/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Bruce the Spruce in Green Bay",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "210 Museum Place, Green Bay, WI 54303",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "children-only-shop-green-bay-wi",
+"raw_name": "Children Only Shop",
+"town": "Green Bay",
+"tag": "Holiday crafts",
+"venue": "Neville Public Museum of Brown County",
+"street": "210 Museum Place",
+"loc": "Green Bay",
+"zip": "54303",
+"d": [
+[
+"2026-11-21",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-11-28",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-11-29",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-01",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-02",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-05",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-15",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-19",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, November 21, 2026, 12 pm to 3 pm; Saturday, November 28, 2026, 12 pm to 3 pm; Sunday, November 29, 2026, 12 pm to 3 pm; Tuesday, December 1, 2026, 4 pm to 7 pm; Wednesday, December 2, 2026, 4 pm to 7 pm; Saturday, December 5, 2026, 12 pm to 3 pm",
+"cost": "Gifts $4 each",
+"free": false,
+"ages": "Ages 4 to 12",
+"body": [
+"Called the Children Only Shop, this playful replica of the H.C. Prange&rsquo;s holiday shopping experience is back at the Neville Public Museum for another year. Children ages 4 to 12 choose from a selection of seasonal presents at $4 each, then have them wrapped before the adults get to look.",
+"Getting into the shop is covered by museum admission, which is $12 for adults 16 to 61, $10 for seniors 62 and up, $6 for children 3 to 15, and free for children 2 and under. Note that only cash and checks are taken in the shop. Sessions in 2026 are Saturday, November 21, Saturday, November 28 and Sunday, November 29 from noon to 3 pm; Tuesday, December 1 and Wednesday, December 2 from 4 to 7 pm; Saturdays, December 5, 12 and 19 from noon to 3 pm; and Tuesday, December 15 from 4 to 7 pm. Kids get to choose gifts for relatives all by themselves. The museum is located at 210 Museum Place in downtown Green Bay."
+],
+"tip": "Bring cash or a check, as cards are not taken. Budget about $4 per gift.",
+"host": [
+"Neville Public Museum of Brown County",
+"https://www.nevillepublicmuseum.org/events/calendar/2026-12/children-only-shop-2026-12-05/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Children Only Shop in Green Bay",
+"ty": "crafts market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "210 Museum Place, Green Bay, WI 54303",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "color-with-mrs-claus-at-garden-of-lights-green-bay-wi",
+"raw_name": "Color with Mrs. Claus at Garden of Lights",
+"town": "Green Bay",
+"tag": "Santa and Mrs. Claus",
+"venue": "Green Bay Botanical Garden",
+"street": "2600 Larsen Road",
+"loc": "Green Bay",
+"zip": "54303",
+"d": [
+[
+"2026-12-13",
+"16:30",
+"20:30",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 4:30 pm to 8:30 pm, 4:30 pm to 8:30 pm",
+"cost": "Included with Garden of Lights admission ($10 for ages 3 to 12)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Claus, a special feature of the December 13 lights evening. Visitors can say hi to Mrs. Claus, grab a coloring page, draw a seasonal masterpiece and submit it to the festive contest, where a small prize is up for grabs.",
+"This is a themed night within the normal lights visit, so an admission ticket is required. Walking admission for the public is $17 per adult and $10 per child ages 3 to 12, and toddlers up to age 2 are free. Entry slots start at 4:30 pm and come every half hour, and the last group enters at 8:30 pm. Mrs. Claus also reads stories that night, between 5 and 8 pm, and you can get pictures with Santa on December 13 as well. The lights line a one mile outdoor path."
+],
+"tip": "Pick up a coloring page there and turn it in to compete for a small prize.",
+"host": [
+"Green Bay Botanical Garden",
+"https://www.gbbg.org/explore/events-exhibits/garden-of-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Color with Mrs. Claus at Garden of Lights in Green Bay",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2600 Larsen Road, Green Bay, WI 54303",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "garden-of-lights-green-bay-wi",
+"raw_name": "Garden of Lights",
+"town": "Green Bay",
+"tag": "Santa and Mrs. Claus",
+"venue": "Green Bay Botanical Garden",
+"street": "2600 Larsen Road",
+"loc": "Green Bay",
+"zip": "54303",
+"d": [
+[
+"2026-11-27",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-11-29",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-03",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-10",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"16:30",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"16:30",
+"21:00",
+""
+]
+],
+"when": "Fri November 27, Sat November 28, Sun November 29, Thu December 3, Fri December 4, Sat December 5, Sun December 6, Thu December 10, Fri December 11, Sat December 12, Sun December 13, Thu December 17, Fri December 18, Sat December 19, Sun December 20, Mon December 21, Tue December 22, Wed December 23, Sat December 26, Sun December 27, Mon December 28, Tue December 29 and Wed December 30, 2026, 4:30 to 9 pm",
+"cost": "Walking: adults $17, ages 3 to 12 $10, under 3 free",
+"free": false,
+"ages": "All ages; under 3 free",
+"body": [
+"The final entry time is 8:30 pm. Guests will find glowing light scenes, sparkling outdoor displays and new additions this year, and tickets for horse drawn wagon rides are available too.",
+"General public walking tickets cost $17 for adults 13 and over and $10 for kids 3 to 12, while kids 2 and under get in free. Wagon tickets cost $23 and $15. Thursdays are for walking only, with a reduced adult price. Each order carries a $5 service fee. Buying in advance is recommended. On certain nights, extras include pictures with Santa, a reading hour with Mrs. Claus, letter writing for Santa, snacks such as cookies and cocoa, plus themed evenings. Because the walk is outside, dress for the weather."
+],
+"tip": "Buy timed tickets in advance. Choose comfortable shoes suited to the weather for the one mile walk.",
+"host": [
+"Green Bay Botanical Garden",
+"https://www.gbbg.org/explore/events-exhibits/garden-of-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Garden of Lights in Green Bay",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2600 Larsen Road, Green Bay, WI 54303",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "gingerbread-buffet-drop-in-and-play-green-bay-wi",
+"raw_name": "Gingerbread Buffet, Drop in and Play",
+"town": "Green Bay",
+"tag": "Holiday crafts",
+"venue": "Brown County Central Library, Youth Services",
+"street": "515 Pine Street",
+"loc": "Green Bay",
+"zip": "54301",
+"d": [
+[
+"2026-12-18",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Friday, December 18, 2026",
+"cost": "See organizer",
+"free": false,
+"ages": "Children",
+"body": [
+"Gingerbread Buffet, Drop in and Play is a Brown County Library program in the Youth Services Department at the Central Library, 515 Pine Street in downtown Green Bay. It runs Friday, December 18, 2026, from 10 am to noon.",
+"Children decorate paper cookies with an array of toppings at the craft cookie decorating station, play with bakery-themed toys that build counting, sequencing and measuring skills, and create scenes with candy-themed blocks. The library lists it as a Storytime and Early Learning program for children."
+],
+"tip": "It is a drop-in program, so come any time between 10 am and noon that suits your morning.",
+"host": [
+"Brown County Library",
+"https://www.browncountylibrary.org/"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Gingerbread Buffet, Drop in and Play in Green Bay",
+"ty": "show crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "515 Pine Street, Green Bay, WI 54301",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "hagen-swan-family-christmas-green-bay-wi",
+"raw_name": "Hagen/Swan Family Christmas",
+"town": "Green Bay",
+"tag": "Holiday show",
+"venue": "Cup O Joy",
+"street": "500 N Taylor St",
+"loc": "Green Bay",
+"zip": "54303",
+"d": [
+[
+"2026-12-19",
+"19:00",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 7 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Hagen/Swan Family brings its Christmas concert to Cup O Joy in Green Bay. It closes out the venue&rsquo;s run of Friday and Saturday night Christmas concerts, a lineup that also includes BadgerGrass, Jean Watson, Cloverton and the Rocke Brothers.",
+"The concert is Saturday, December 19, 2026, at 7:00 pm. Tickets are sold through the venue&rsquo;s iTickets page, which does not list an end time."
+],
+"tip": "A 7:00 pm start makes this a late evening for young children, so it suits school-age kids who can sit through a full concert. If the date does not work, the same venue has Christmas concerts most Fridays and Saturdays from November 27 on.",
+"host": [
+"Cup O Joy",
+"https://www.itickets.com/promoters/19267"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Hagen/Swan Family Christmas in Green Bay",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "500 N Taylor St, Green Bay, WI 54303",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "holidays-on-the-rails-at-the-national-railroad-museum-green-bay-wi",
+"raw_name": "Holidays on the Rails at the National Railroad Museum",
+"town": "Green Bay",
+"tag": "Christmas event",
+"venue": "National Railroad Museum",
+"street": "2285 S. Broadway",
+"loc": "Green Bay",
+"zip": "54304",
+"d": [
+[
+"2026-12-08",
+"09:00",
+"14:00",
+""
+],
+[
+"2026-12-09",
+"09:00",
+"14:00",
+""
+],
+[
+"2026-12-10",
+"09:00",
+"14:00",
+""
+]
+],
+"when": "Tuesday, December 8, 2026, 9 am to 2 pm; Wednesday, December 9, 2026, 9 am to 2 pm; Thursday, December 10, 2026, 9 am to 2 pm (Tuesday to Thursday, December 8 to 10, 2026, 9 AM to 2 PM; train rides depart at 9:15, 10, 11 AM, noon and 1 PM)",
+"cost": "$18 for children 2 and over",
+"free": false,
+"ages": "Preschool through second grade, all ages welcome",
+"body": [
+"Holidays on the Rails brings a holiday train ride, crafts and a visit with Santa Claus to the National Railroad Museum at 2285 S. Broadway in Green Bay from December 8 to 10, 2026. Activities run from 9 AM to 2 PM, rain or shine, and the museum stays open until 5 PM.",
+"Every ticket includes a train ride, and your ticket time is your ride time. Afterward families can play holiday games, hunt through an I-Spy scavenger hunt, visit the temporary tattoo station, decorate cookies, try four craft stations and meet Santa. The day is designed for children in preschool through second grade. Tickets are $18 for children 2 and over and $16 for adults, and museum members get in free."
+],
+"tip": "Walk-ups are welcome, and seating is first come, first served.",
+"host": [
+"National Railroad Museum",
+"https://nationalrrmuseum.org/holidays-on-the-rails/"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Holidays on the Rails at the National Railroad Museum in Green Bay",
+"ty": "train history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2285 S. Broadway, Green Bay, WI 54304",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "merry-and-bright-canopy-lights-suamico-wi",
+"raw_name": "Merry & Bright Canopy Lights",
+"town": "Suamico",
+"tag": "Holiday lights",
+"venue": "NEW Zoo & Adventure Park",
+"street": "4418 Reforestation Road",
+"loc": "Suamico",
+"zip": "54313",
+"d": [
+[
+"2026-11-27",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-11-28",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-26",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-27",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-28",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-29",
+"16:00",
+"20:00",
+""
+]
+],
+"when": "Friday, November 27, 2026, 4 pm to 8 pm; Saturday, November 28, 2026, 4 pm to 8 pm; Friday, December 4, 2026, 4 pm to 8 pm; Saturday, December 5, 2026, 4 pm to 8 pm; Friday, December 11, 2026, 4 pm to 8 pm; Saturday, December 12, 2026, 4 pm to 8 pm",
+"cost": "$10 adults, $8 ages 3 to 15 and seniors, under 3 free",
+"free": false,
+"ages": "All ages; under 3 free",
+"body": [
+"Merry and Bright Canopy Lights opens the Neil Anderson Canopy Tour after its regular hours, glowing with thousands of sparkling holiday lights. Hours are 4 to 8 pm on chosen evenings: November 27 and 28; December 4, 5, 11, 12, 18 and 19; every night from December 26 through 31; and January 1 and 2, 2027. Final tours leave at 7:30 pm.",
+"Adults pay $10, while kids from 3 through 15 and seniors 62 and up pay $8. Children under 3 get in free. Members save $2 per ticket if they are signed in to a membership account online or buy at the door. Groups and private evening parties can be arranged on request. The December 5 lights come right after that day&rsquo;s Holiday Fest, so families may combine both and spend the day at the zoo, which is in Suamico, just north of Green Bay."
+],
+"tip": "Purchase tickets through the zoo website. Dress warmly, as the canopy walk is outside.",
+"host": [
+"NEW Zoo &amp; Adventure Park",
+"https://newzoo.org/series/merry-bright-canopy-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Merry &amp; Bright Canopy Lights in Suamico",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4418 Reforestation Road, Suamico, WI 54313",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "reindeer-rendezvous-at-garden-of-lights-green-bay-wi",
+"raw_name": "Reindeer Rendezvous at Garden of Lights",
+"town": "Green Bay",
+"tag": "Holiday lights",
+"venue": "Green Bay Botanical Garden",
+"street": "2600 Larsen Road",
+"loc": "Green Bay",
+"zip": "54303",
+"d": [
+[
+"2026-12-20",
+"16:30",
+"20:30",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 4:30 pm to 8:30 pm, 4:30 pm to 8:30 pm",
+"cost": "Included with Garden of Lights admission ($10 for ages 3 to 12)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Guests can meet real reindeer, learn more about these animals, and discover what makes the famous holiday helpers so special. The garden invites visitors to wear their favorite antlers or seasonal sweater.",
+"It is part of the regular Garden of Lights visit, so an admission ticket for the night is needed. General public walking tickets are $17 for adults and $10 for children ages 3 to 12, with children 2 and under free, and wagon tickets cost more. Entry times are available every 30 minutes from 4:30 pm with last entry at 8:30 pm. Story Time with Mrs. Claus and Photos with Santa are also offered on December 20 from 5 to 8 pm. The path is a one mile outdoor walk."
+],
+"tip": "Wear warm layers. Antlers and holiday sweaters are welcome.",
+"host": [
+"Green Bay Botanical Garden",
+"https://www.gbbg.org/explore/events-exhibits/garden-of-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Reindeer Rendezvous at Garden of Lights in Green Bay",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2600 Larsen Road, Green Bay, WI 54303",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "the-polar-express-train-ride-at-the-national-railroad-museum-green-bay-wi",
+"raw_name": "The Polar Express Train Ride at the National Railroad Museum",
+"town": "Green Bay",
+"tag": "Holiday show",
+"venue": "National Railroad Museum",
+"street": "2285 S. Broadway",
+"loc": "Green Bay",
+"zip": "54304",
+"d": [
+[
+"2026-11-27",
+"16:00",
+"17:45",
+""
+],
+[
+"2026-11-28",
+"14:00",
+"15:45",
+""
+],
+[
+"2026-11-29",
+"16:00",
+"17:45",
+""
+],
+[
+"2026-12-04",
+"16:00",
+"17:45",
+""
+],
+[
+"2026-12-05",
+"14:00",
+"15:45",
+""
+],
+[
+"2026-12-06",
+"16:00",
+"17:45",
+""
+],
+[
+"2026-12-11",
+"16:00",
+"17:45",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"15:45",
+""
+],
+[
+"2026-12-13",
+"16:00",
+"17:45",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 13, 2026 (9 dates) (Fridays, Saturdays and Sundays through December 13, 2026; first shows about 4 PM Fridays and Sundays and 2 PM Saturdays)",
+"cost": "$35 to $75 by train car",
+"free": false,
+"ages": "All ages, everyone needs a ticket",
+"body": [
+"The National Railroad Museum in Green Bay hosts The Polar Express Train Ride on Fridays, Saturdays and Sundays from November 20 through December 13, 2026. The 2026 shows are sold out, so check the museum for any returned tickets before you go.",
+"The program starts in the Lenfestey Center with the Hot Chocolate Dance, hot chocolate and cookies, and a reading of the original book. Guests then board a real vintage train for a ride to the North Pole, where Santa visits with passengers. Tickets range from $35 in Northern Lights to $75 in Spirit of the Season lounge seating, and the whole program takes about 105 minutes. Pajamas are welcome."
+],
+"tip": "Arrive 30 minutes early and wear layers.",
+"host": [
+"National Railroad Museum",
+"https://nationalrrmuseum.org/the-polar-express-train-ride/"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "The Polar Express Train Ride at the National Railroad Museum in Green Bay",
+"ty": "show train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2285 S. Broadway, Green Bay, WI 54304",
+"from": "/christmas-events/green-bay-wi"
+},
+{
+"slug": "cool-city-christmas-in-downtown-two-rivers-wi",
+"raw_name": "Cool City Christmas in Downtown Two Rivers",
+"town": "Two Rivers",
+"tag": "Christmas event",
+"venue": "Downtown Two Rivers",
+"street": "1622 Jefferson St.",
+"loc": "Two Rivers",
+"zip": "54241",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 2 pm (Saturday, December 12, 2026, 10 AM to 2 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The fourth annual Cool City Christmas fills downtown Two Rivers on Saturday, December 12, 2026, from 10 AM to 2 PM, with stops at the Community House, Central Park and The Washington House.",
+"Most events are free, and the Living Windows storefront scenes run from 11 AM to 1 PM the same day, so families can see both in one outing."
+],
+"tip": "Pair it with the Living Windows scenes at 11 AM.",
+"host": [
+"Downtown Two Rivers",
+"https://www.htrnews.com/story/entertainment/events/2026/11/20/manitowoc-two-rivers-holiday-events-2026-parades-lights-markets/92866278007/"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Cool City Christmas in Downtown Two Rivers",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1622 Jefferson St., Two Rivers, WI 54241",
+"from": "/christmas-events/manitowoc-wi"
+},
+{
+"slug": "living-windows-in-downtown-two-rivers-wi",
+"raw_name": "Living Windows in Downtown Two Rivers",
+"town": "Two Rivers",
+"tag": "Holiday show",
+"venue": "Downtown Two Rivers",
+"street": "1422 Washington St",
+"loc": "Two Rivers",
+"zip": "54241",
+"d": [
+[
+"2026-11-28",
+"15:00",
+"17:30",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 3 to 5:30 pm; Saturday, December 12, 2026, 11 am to 1 pm (Saturday, November 28, 3 to 5:30 PM, and Saturday, December 12, 11 AM to 1 PM, 2026)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Living Windows turns downtown Two Rivers storefronts into small Christmas scenes with live actors and music. The first of two dates is Saturday, Nov 28, 2026, 3 to 5:30 p.m., right before the Lakeshore Holiday Parade. The listing is free and open to all ages.",
+"Walk the downtown blocks near 1422 Washington Street and stop at each window as the scenes play out. The second date is Saturday, Dec 12, 11 a.m. to 1 p.m., during Cool City Christmas. The listing does not mention parking, so plan a little extra time to find a spot before the parade."
+],
+"tip": "Bundle up for the walk between windows.",
+"host": [
+"Downtown Two Rivers",
+"https://www.visitmanitowoc.com/event/living-windows-in-downtown-two-rivers/4702/"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Living Windows in Downtown Two Rivers",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1422 Washington St, Two Rivers, WI 54241",
+"from": "/christmas-events/manitowoc-wi"
+},
+{
+"slug": "neenah-menasha-fire-rescue-santa-neighborhood-routes-in-neenah-and-menasha-wi",
+"raw_name": "Neenah-Menasha Fire Rescue Santa Float",
+"town": "Neighborhood routes in Neenah and Menasha",
+"tag": "Christmas parade",
+"venue": "Neenah-Menasha Fire Rescue, Neenah-Menasha Fire Rescue",
+"street": "Neighborhood routes in Neenah and Menasha",
+"loc": "Neighborhood routes in Neenah and Menasha",
+"zip": "",
+"d": [
+[
+"2026-11-30",
+"17:45",
+"20:00",
+""
+],
+[
+"2026-12-01",
+"17:45",
+"20:00",
+""
+],
+[
+"2026-12-02",
+"17:45",
+"20:00",
+""
+],
+[
+"2026-12-03",
+"17:45",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"17:45",
+"20:00",
+""
+],
+[
+"2026-12-07",
+"17:45",
+"20:00",
+""
+],
+[
+"2026-12-08",
+"17:45",
+"20:00",
+""
+],
+[
+"2026-12-09",
+"17:45",
+"20:00",
+""
+],
+[
+"2026-12-10",
+"17:45",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"17:45",
+"20:00",
+""
+]
+],
+"when": "Monday, November 30, 2026 to Friday, December 11, 2026 (10 dates) (Evenings, November 30 to December 11, 2026 (no float December 5 or 6); the December 3 route starts at 5:45 PM after the Gather Round event)",
+"cost": "Free to watch",
+"free": true,
+"ages": "Families with kids",
+"body": [
+"Neenah-Menasha Fire Rescue&rsquo;s Santa Float rolls through neighborhoods from November 30 through December 11, 2026. Santa visits the cities of Neenah and Menasha on a fire department float, and the route changes each night.",
+"On Monday, Nov. 30, the City of Menasha leg begins at Lake Park Rd and Villa Way and ends at Racine Rd and Olde Midway Rd; a map for that night is posted on the department&rsquo;s page. Only Dec. 3 has a published start time, 5:45 p.m. Viewing is free, though the department asks for donations toward operating costs. The float cannot stop for treats, and chasing it by car means it stops for the night."
+],
+"tip": "Check the fire rescue site for each night&rsquo;s streets.",
+"host": [
+"Neenah-Menasha Fire Rescue",
+"https://www.nmfire.org/santa-float%E2%80%A8/santa-float-dates-route-information/"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Neenah-Menasha Fire Rescue Santa Float in Neighborhood routes in Neenah and Menasha",
+"ty": "santa parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Neighborhood routes in Neenah and Menasha, WI ",
+"from": "/christmas-events/neenah-wi"
+},
+{
+"slug": "community-night-ice-skate-with-santa-oshkosh-wi",
+"raw_name": "Community Night: Ice Skate with Santa",
+"town": "Oshkosh",
+"tag": "Santa visit",
+"venue": "20th Avenue YMCA",
+"street": "3303 W. 20th Avenue",
+"loc": "Oshkosh",
+"zip": "54904",
+"d": [
+[
+"2026-12-19",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 5 to 7 pm",
+"cost": "Free, no membership or registration required",
+"free": true,
+"ages": "All ages",
+"body": [
+"All ages are welcome, and no Y membership is needed.",
+"Community Night is Saturday, December 19, 2026, from 5:00 to 7:00 p.m. at the 20th Avenue YMCA, 3303 W. 20th Avenue. It is free for everyone and no registration is required."
+],
+"tip": "Two hours go quickly with a pool, a rink, a gym and a bounce house, so let kids pick their top two before you arrive. Pack swimsuits and towels plus warm layers and gloves for the ice.",
+"host": [
+"Oshkosh Community YMCA",
+"https://www.oshkoshymca.org/events/community-night-ice-skate-santa"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Community Night: Ice Skate with Santa in Oshkosh",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3303 W. 20th Avenue, Oshkosh, WI 54904",
+"from": "/christmas-events/oshkosh-wi"
+},
+{
+"slug": "nutcracker-in-the-castle-oshkosh-wi",
+"raw_name": "Nutcracker in the Castle",
+"town": "Oshkosh",
+"tag": "Holiday event",
+"venue": "Paine Art Center and Gardens",
+"street": "1410 Algoma Blvd",
+"loc": "Oshkosh",
+"zip": "54901",
+"d": [
+[
+"2026-11-20",
+"10:00",
+"",
+"2027-01-04"
+]
+],
+"when": "Friday, November 20, 2026 to Monday, January 4, 2027 (Select dates and times by tour type: Kids Free Days November 20 to 25; self-guided tours Monday to Saturday, 10:00 a.m. to 4:00 p.m., from November 27; candlelight tours on select evenings; guided tours Fridays and Saturdays 5:00 to 8:00 p.m. and Sundays 12:00 to 3:30 p.m. from November 28 to January 3. Closed Thanksgiving and Christmas Day.), 10 am to 8 pm",
+"cost": "Self-guided $18 adults, $13 ages 5 to 17",
+"free": false,
+"ages": "All ages",
+"body": [
+"First-floor rooms each hold a large illustrated storybook that tells part of the tale, and the second floor shows the Stahlbaum family home and Godfather Drosselmeyer&rsquo;s workshop with its wooden nutcrackers. Families can pick a self-guided visit, an evening candlelight tour carrying electric candles, or an hour-long guided tour with a string quartet, punch and cookies, and dancers performing selections from the ballet.",
+"The display runs November 20, 2026 to January 4, 2027, and is closed Thanksgiving and Christmas Day. Self-guided tours are Monday to Saturday, 10:00 a.m. to 4:00 p.m., from November 27 ($18 adults, $13 ages 5 to 17), with reservations recommended. Candlelight tours ($22 and $16, select evenings) and guided tours ($40 and $32, Fridays and Saturdays 5:00 to 8:00 p.m. and Sundays 12:00 to 3:30 p.m.) require reservations, and children 4 and under are free on every tour."
+],
+"tip": "Give kids the job of finding the hidden mice to keep them moving from room to room. Reserve ahead for Saturdays and the week between Christmas and New Year&rsquo;s, when walk-ins are admitted only if space allows.",
+"host": [
+"Paine Art Center and Gardens",
+"https://www.thepaine.org/event/nutcracker-in-the-castle/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Nutcracker in the Castle in Oshkosh",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1410 Algoma Blvd, Oshkosh, WI 54901",
+"from": "/christmas-events/oshkosh-wi"
+},
+{
+"slug": "oshkosh-food-co-op-skyway-to-santa-wi",
+"raw_name": "Oshkosh Food Co-op Skyway to Santa",
+"town": "Oshkosh",
+"tag": "Santa visit",
+"venue": "Oshkosh Food Co-op",
+"street": "155 Jackson St.",
+"loc": "Oshkosh",
+"zip": "54901",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"15:45",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"15:45",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"15:45",
+""
+],
+[
+"2026-12-20",
+"11:00",
+"15:45",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 3:45 pm; Sunday, December 13, 2026, 11 am to 3:45 pm; Saturday, December 19, 2026, 11 am to 3:45 pm; Sunday, December 20, 2026, 11 am to 3:45 pm (Starting Saturday, December 12, 2026, with booked 15-minute time slots through Sunday, December 20)",
+"cost": "Free",
+"free": true,
+"ages": "Whole family",
+"body": [
+"Families ride the NOELevator at the Oshkosh Food Co-op for a trip to the North Pole in Skyway to Santa. Time slots start Saturday, December 12, 2026, and run through Sunday, December 20, at 155 Jackson St.",
+"Each visit is a 15-minute experience for groups of up to 12, with time to share wish lists with Santa, take photos, make crafts and pick up treats and giveaways. Admission is free, and donations support the co-op&rsquo;s Food for All program. Book a boarding pass online first, and email the co-op to join the waitlist if every time is full."
+],
+"tip": "Book a boarding pass early because slots fill up.",
+"host": [
+"Oshkosh Food Co-op",
+"https://allevents.in/oshkosh/oshkosh-food-co-op-skyway-to-santa/100002005102139475"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Oshkosh Food Co-op Skyway to Santa",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "155 Jackson St., Oshkosh, WI 54901",
+"from": "/christmas-events/oshkosh-wi"
+}
+],
+"/wisconsin-events/janesville/best-christmas-activities": [
+{
+"slug": "gingerbread-build-at-beloit-public-library-wi",
+"raw_name": "Gingerbread Build at Beloit Public Library",
+"town": "Beloit",
+"tag": "Holiday crafts",
+"venue": "Beloit Public Library",
+"street": "605 Eclipse Blvd",
+"loc": "Beloit",
+"zip": "53511",
+"d": [
+[
+"2026-12-03",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-15",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "2026: Thu Dec 3 or Tue Dec 15, 6 to 8 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Beloit Public Library supplies the graham crackers, frosting and some decorations for its Gingerbread Build on Thursday, December 3, 2026. It runs 6:00 to 8:00 p.m. in the Community Room, and hot cocoa is on hand.",
+"Bringing your own candy, sprinkles or craft supplies is welcome. The library says all ages are invited. There are two sessions, December 3 and December 15, and the library asks families to pick one, not both. The calendar entry shows no registration details, so ask at 605 Eclipse Boulevard if you want to confirm."
+],
+"tip": "Bring extra candy or sprinkles from home if your kids have favorites; the library supplies the basics.",
+"host": [
+"Beloit Public Library",
+"https://beloit.librarycalendar.com/event/gingerbread-build-18204"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Gingerbread Build at Beloit Public Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "605 Eclipse Blvd, Beloit, WI 53511",
+"from": "/christmas-events/beloit-wi"
+},
+{
+"slug": "home-run-holiday-lights-at-abc-supply-stadium-beloit-wi",
+"raw_name": "Home Run Holiday Lights at ABC Supply Stadium",
+"town": "Beloit",
+"tag": "Holiday lights",
+"venue": "ABC Supply Stadium",
+"street": "217 Shirland Ave",
+"loc": "Beloit",
+"zip": "53511",
+"d": [
+[
+"2026-11-13",
+"17:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 13, 2026 to Sunday, January 3, 2027, 5 to 9 pm",
+"cost": "Prices vary",
+"free": false,
+"ages": "All ages",
+"body": [
+"The ballpark has over one million lights and displays, an on-field and concourse walk-through, holiday train rides, craft stations, letters to Santa, a scavenger hunt, fire pits, food and drinks, and holiday merchandise. Children 3 and under are free for the light show, and tickets are sold online."
+],
+"tip": "It is closed Mondays and Tuesdays. Kids 3 and under get into the light show free.",
+"host": [
+"Beloit Sky Carp",
+"https://visitbeloit.com/event/home-run-holiday-lights-4/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Home Run Holiday Lights at ABC Supply Stadium in Beloit",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "217 Shirland Ave, Beloit, WI 53511",
+"from": "/christmas-events/beloit-wi"
+},
+{
+"slug": "little-stars-big-countdown-new-years-eve-kids-ball-drop-at-abc-supply-beloit-wi",
+"raw_name": "Little Stars, Big Countdown New Year's Eve Kids' Ball Drop at ABC Supply Stadium",
+"town": "Beloit",
+"tag": "Christmas lights",
+"venue": "ABC Supply Stadium",
+"street": "217 Shirland Ave",
+"loc": "Beloit",
+"zip": "53511",
+"d": [
+[
+"2026-12-31",
+"17:00",
+"19:30",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 5 to 7:30 pm (Gates open at 5 pm and the kids&rsquo; ball drop is at 7 pm, according to the Beloit Sky Carp and Visit Beloit.)",
+"cost": "$10 kids&rsquo; ticket (includes the Home Run Holiday Light Show and a train ride)",
+"free": false,
+"ages": "Kids and families",
+"body": [
+"The Beloit Sky Carp and Diamond View Events host Little Stars, Big Countdown, a New Year&rsquo;s Eve party for kids, at ABC Supply Stadium on Thursday, December 31, 2026. Families can ring in the new year at 7 pm with a kids&rsquo; ball drop rather than waiting for midnight.",
+"The Sky Carp say the $10 kids&rsquo; ticket includes the Home Run Holiday Light Show and a train ride. The team&rsquo;s release does not give an adult ticket price, so check with the Sky Carp before you buy. Gates open at 5 pm, which leaves time for the lights first."
+],
+"tip": "Arrive when gates open at 5 pm to ride the train and see the lights before the 7 pm ball drop.",
+"host": [
+"Beloit Sky Carp and Diamond View Events",
+"https://www.milb.com/beloit/news/little-stars-big-countdown-sky-carp-to-host-new-year-s-eve-kids-ball-drop"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Little Stars, Big Countdown New Year&rsquo;s Eve Kids&rsquo; Ball Drop at ABC Supply Stadium in Beloit",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "217 Shirland Ave, Beloit, WI 53511",
+"from": "/christmas-events/beloit-wi"
+},
+{
+"slug": "family-fun-night-cookie-decorating-at-edgerton-public-library-wi",
+"raw_name": "Family Fun Night Cookie Decorating at Edgerton Public Library",
+"town": "Edgerton",
+"tag": "Christmas crafts",
+"venue": "Edgerton Public Library",
+"street": "10 Albion St",
+"loc": "Edgerton",
+"zip": "53534",
+"d": [
+[
+"2026-12-14",
+"17:00",
+"18:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 5 to 6 pm (Registration is requested for each person who will decorate cookies.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families",
+"body": [
+"Edgerton Public Library invites families to an old fashioned sugar cookie decorating night on Monday, December 14, 2026, from 5 to 6 pm at 10 Albion Street. Visit Edgerton&rsquo;s events calendar says each participant leaves with two decorated cookies.",
+"The listing asks you to register each person who will be decorating cookies, so sign up everyone in your group ahead of time. It does not print a price, and the library does not say it is free, so check with the library when you register."
+],
+"tip": "Register every child and adult who will decorate, since the library asks for a sign up per person.",
+"host": [
+"Edgerton Public Library",
+"https://visitedgertonwi.com/event/family-fun-night-cookie-decorating/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Family Fun Night Cookie Decorating at Edgerton Public Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "10 Albion St, Edgerton, WI 53534",
+"from": "/christmas-events/edgerton-wi"
+},
+{
+"slug": "lights-of-central-park-drive-through-display-in-edgerton-wi",
+"raw_name": "Lights of Central Park Drive-Through Display in Edgerton",
+"town": "Edgerton",
+"tag": "Christmas lights",
+"venue": "Central Park",
+"street": "310 N Main St",
+"loc": "Edgerton",
+"zip": "53534",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Thursday, November 26, 2026 to Thursday, December 31, 2026 (Visit Edgerton lists the display from November 26 to December 31; hours are not listed.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Edgerton lights up Central Park at 310 N Main Street with a festive display that families can drive through. Visit Edgerton&rsquo;s events calendar lists the Lights of Central Park from November 26 to December 31, 2026, with no admission charge.",
+"The display is also part of the town&rsquo;s Home for the Holidays day on November 28, when the lights share the evening with the lighted parade and tree lighting. Because the calendar does not print nightly hours, plan to go after dark and check Visit Edgerton before you leave."
+],
+"tip": "Go after dark in the car, and combine it with the November 28 parade and tree lighting for the busiest night.",
+"host": [
+"Visit Edgerton and the Edgerton community",
+"https://visitedgertonwi.com/event/lights-of-central-park/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Lights of Central Park Drive-Through Display in Edgerton",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "310 N Main St, Edgerton, WI 53534",
+"from": "/christmas-events/edgerton-wi"
+},
+{
+"slug": "pictures-with-santa-at-lil-fashion-finds-and-consigns-in-edgerton-wi",
+"raw_name": "Pictures with Santa at Lil Fashion Finds and Consigns in Edgerton",
+"town": "Edgerton",
+"tag": "Santa visit",
+"venue": "Lil Fashion Finds and Consigns",
+"street": "22 W Fulton St",
+"loc": "Edgerton",
+"zip": "53534",
+"d": [
+[
+"2026-12-13",
+"15:00",
+"17:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 3 to 5 pm (Complimentary cookies from Kasy&rsquo;s Cookies, per Visit Edgerton&rsquo;s calendar.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Lil Fashion Finds and Consigns at 22 W Fulton Street hosts Pictures with Santa on Sunday, December 13, 2026, from 3 to 5 pm. Visit Edgerton&rsquo;s events calendar says families can get a picture with Santa and enjoy complimentary cookies from Kasy&rsquo;s Cookies.",
+"The listing does not print a price for the photos, so ask the shop before you go. The store also takes letters to Santa from November 1 to December 4, which makes this Sunday visit a good follow up for kids who dropped one off earlier in the season."
+],
+"tip": "Bring your own camera and ask the shop how photos are handled when you arrive.",
+"host": [
+"Lil Fashion Finds and Consigns",
+"https://visitedgertonwi.com/event/pictures-with-santa/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Pictures with Santa at Lil Fashion Finds and Consigns in Edgerton",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "22 W Fulton St, Edgerton, WI 53534",
+"from": "/christmas-events/edgerton-wi"
+},
+{
+"slug": "santa-at-dam-paradise-in-edgerton-wi",
+"raw_name": "Santa at Dam Paradise in Edgerton",
+"town": "Edgerton",
+"tag": "Santa visit",
+"venue": "Dam Paradise",
+"street": "3506 West County Rd M",
+"loc": "Edgerton",
+"zip": "53534",
+"d": [
+[
+"2026-12-11",
+"15:00",
+"19:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 3 to 7 pm (Open from 3 to 7 pm on Friday, December 11.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Gifts for Kids brings Santa to the bait shop at Dam Paradise, 3506 West County Road M, on Friday, December 11, 2026, from 3 to 7 pm. Visit Edgerton&rsquo;s calendar says families can meet Santa and snap a picture.",
+"The visit is free. Donations to Gifts for Kids are welcome but not required, according to the listing. Because it runs for four hours on a Friday afternoon and evening, it suits families who cannot make the weekend Santa events in Edgerton."
+],
+"tip": "A Friday after school visit is easy here because Santa is on hand until 7 pm.",
+"host": [
+"Gifts for Kids and Dam Paradise",
+"https://visitedgertonwi.com/event/meet-santa/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa at Dam Paradise in Edgerton",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3506 West County Rd M, Edgerton, WI 53534",
+"from": "/christmas-events/edgerton-wi"
+},
+{
+"slug": "hedberg-harmony-holiday-edition-with-santas-helper-jim-manus-janesville-wi",
+"raw_name": "Hedberg Harmony: Holiday Edition with Santa's Helper, Jim Manus",
+"town": "Janesville",
+"tag": "Holiday show",
+"venue": "Hedberg Public Library",
+"street": "316 South Main Street",
+"loc": "Janesville",
+"zip": "53545",
+"d": [
+[
+"2026-12-18",
+"15:00",
+"16:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 3 to 4 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The hour features classic holiday music and original songs. No registration is required."
+],
+"tip": "It is a one hour afternoon set, an easy stop after school on the last Friday before winter break.",
+"host": [
+"Hedberg Public Library",
+"https://www.hedbergpubliclibrary.org/event/hedberg-harmony-holiday-edition-santas-helper-jim-manus-36026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Hedberg Harmony: Holiday Edition with Santa&rsquo;s Helper, Jim Manus in Janesville",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "316 South Main Street, Janesville, WI 53545",
+"from": "/christmas-events/janesville-wi"
+},
+{
+"slug": "holiday-light-show-at-rotary-botanical-gardens-janesville-wi",
+"raw_name": "Holiday Light Show at Rotary Botanical Gardens",
+"town": "Janesville",
+"tag": "Holiday lights",
+"venue": "Rotary Botanical Gardens",
+"street": "1455 Palmer Dr",
+"loc": "Janesville",
+"zip": "53545",
+"d": [
+[
+"2026-11-27",
+"16:30",
+"20:30",
+"2026-11-29"
+],
+[
+"2026-12-04",
+"16:30",
+"20:30",
+"2026-12-06"
+],
+[
+"2026-12-10",
+"16:30",
+"20:30",
+"2026-12-13"
+],
+[
+"2026-12-15",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-16",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-17",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-18",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-19",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-20",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-21",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-22",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-23",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-26",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-27",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-28",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-29",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-30",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-31",
+"16:30",
+"20:30",
+""
+],
+[
+"2027-01-02",
+"16:30",
+"20:30",
+""
+]
+],
+"when": "2026: Select nights Nov 27, 2026 to Jan 2, 2027, 4:30 to 8:30 pm (lights out at 9 pm)",
+"cost": "$18 adults, $5 kids 3 to 12, free for 2 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"Doors open at 4:30 pm, last admission is 8:30 pm and lights go dark at 9 pm. This year the show is open on New Year&rsquo;s Eve for the first time.",
+"Families walk the Gardens&rsquo; paths past more than 2 million lights, themed light displays and animations, with a new mistletoe moment photo op. Tickets are $18 for adults, $5 for kids 3 to 12 and free for 2 and under, the same price online and at the door, and a ticket covers the whole evening. The show is held rain, snow or shine."
+],
+"tip": "It is an outdoor walk held rain, snow or shine, so dress kids for winter weather. Kids 2 and under get in free.",
+"host": [
+"Rotary Botanical Gardens",
+"https://www.rotarybotanicalgardens.org/holiday-light-show"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Light Show at Rotary Botanical Gardens in Janesville",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1455 Palmer Dr, Janesville, WI 53545",
+"from": "/christmas-events/janesville-wi"
+},
+{
+"slug": "morning-with-santa-rotary-botanical-gardens-janesville-wi",
+"raw_name": "Morning with Santa at Rotary Botanical Gardens",
+"town": "Janesville",
+"tag": "Meet Santa",
+"venue": "Rotary Botanical Gardens",
+"street": "1455 Palmer Dr",
+"loc": "Janesville",
+"zip": "53545",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"09:50",
+""
+]
+],
+"when": "Saturday, December 12, 2026",
+"cost": "$5 per person",
+"free": false,
+"ages": "Families with young kids",
+"body": [
+"Rotary Botanical Gardens, 1455 Palmer Dr in Janesville, holds Morning with Santa on Saturday, December 12, 2026. Kids make holiday crafts, enjoy holiday treats and have their photo taken with Santa, with games, story time, and cookies and snacks too.",
+"There are three 50-minute sessions: 9:00 to 9:50 am, 10:00 to 10:50 am and 11:00 to 11:50 am, each limited to 125 people. Tickets are $5 per person for adults and children, and children 2 and under are free but still need a ticket. Everyone must register and pay by December 11. There are no walk-ins."
+],
+"tip": "Book the session you want early: each one holds 125 people and there are no walk-ins. Remember that babies and toddlers need a free ticket too.",
+"host": [
+"Rotary Botanical Gardens",
+"https://events.wiscotix.com/e/morning-with-santa-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Morning with Santa at Rotary Botanical Gardens in Janesville",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1455 Palmer Dr, Janesville, WI 53545",
+"from": "/christmas-events/janesville-wi"
+},
+{
+"slug": "santas-stories-at-the-lincoln-tallman-house-janesville-wi",
+"raw_name": "Santa's Stories at the Lincoln-Tallman House",
+"town": "Janesville",
+"tag": "Santa visit",
+"venue": "Lincoln-Tallman House",
+"street": "440 N. Jackson Street",
+"loc": "Janesville",
+"zip": "53548",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "2026: Sat Dec 12 and Sat Dec 19, 10 am or 11 am session",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "Under 10 with an adult",
+"body": [
+"Santa&rsquo;s Stories is a holiday story time at the Lincoln-Tallman House in Janesville on Saturday, Dec 12 and Saturday, Dec 19, 2026, offered by the Rock County Historical Society courtesy of Blackhawk Community Credit Union. Families choose a 10 am or 11 am session.",
+"Children under age 10 and their accompanying adult enjoy a festive story time and then explore the Holiday Tree Show inside the house. A reservation is required through the society&rsquo;s WiscoTix page."
+],
+"tip": "Reserve a 10 am or 11 am session ahead; the program is for children under 10 with an adult.",
+"host": [
+"Rock County Historical Society",
+"https://rchs.us/public-events-programs-1/santas-stories"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa&rsquo;s Stories at the Lincoln-Tallman House in Janesville",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "440 N. Jackson Street, Janesville, WI 53548",
+"from": "/christmas-events/janesville-wi"
+},
+{
+"slug": "breakfast-with-santa-at-timber-ridge-lodge-in-lake-geneva-wi",
+"raw_name": "Breakfast with Santa at Timber Ridge Lodge in Lake Geneva",
+"town": "Lake Geneva",
+"tag": "Santa visit",
+"venue": "Timber Ridge Lodge and Waterpark, Cascades Ballroom at Timber Ridge Lodge",
+"street": "Lake Geneva",
+"loc": "Lake Geneva",
+"zip": "53147",
+"d": [
+[
+"2026-11-27",
+"08:00",
+"11:30",
+""
+],
+[
+"2026-12-06",
+"08:00",
+"11:30",
+""
+],
+[
+"2026-12-13",
+"08:00",
+"11:30",
+""
+],
+[
+"2026-12-20",
+"08:00",
+"11:30",
+""
+],
+[
+"2026-12-24",
+"08:00",
+"11:30",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (5 dates) (Santa is available until 12 pm; a family photographer is on hand November 27 and the buffet runs 8 to 11:30 am.)",
+"cost": "Adults $41.99",
+"free": false,
+"ages": "All ages",
+"body": [
+"Timber Ridge Lodge and Waterpark hosts Breakfast with Santa on November 27, December 6, 13 and 20 and December 24, 2026, from 8 to 11:30 am in the Cascades Ballroom. Kids meet Santa along with the resort mascots Bruce the Moose and Chelsea the Chipmunk.",
+"The buffet includes an omelet station, a build your own waffle station, pastries, bacon, sausage and more. Adults pay $41.99 and kids ages 3 to 11 pay $21.59, before service charge and tax, and children under 3 are free with a paying adult. Reservations are made through the lodge&rsquo;s booking page."
+],
+"tip": "Reserve ahead, because breakfast seatings are limited, and ask about the free photo download.",
+"host": [
+"Timber Ridge Lodge and Waterpark",
+"https://www.timberridgelodge.com/play/christmas"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at Timber Ridge Lodge in Lake Geneva",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Lake Geneva, WI 53147",
+"from": "/christmas-events/lake-geneva-wi"
+},
+{
+"slug": "gingerbread-house-walk-at-grand-geneva-resort-lake-geneva-wi",
+"raw_name": "Gingerbread House Walk at Grand Geneva Resort",
+"town": "Lake Geneva",
+"tag": "Christmas event",
+"venue": "Brissago Foyer, Grand Geneva Resort",
+"street": "7036 Grand Geneva Way",
+"loc": "Lake Geneva",
+"zip": "53147",
+"d": [
+[
+"2026-11-26",
+"08:00",
+"20:00",
+"2026-12-31"
+]
+],
+"when": "Thursday, November 26, 2026 to Thursday, December 31, 2026, 8 am to 8 pm (The resort says the walk is on the upper level in the Brissago Foyer and open daily from 8 am to 8 pm from November 22 through December 31, 2026.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Area residents, both amateur and professional and both adults and children, display their gingerbread masterpieces during the Gingerbread House Walk at Grand Geneva Resort. The resort says the displays start November 22, 2026 and stay up through December 31, 2026, on the upper level in the Brissago Foyer.",
+"You can view the creations daily from 8 am to 8 pm. The resort&rsquo;s page does not print a price for the walk, so ask at the Grand Geneva Concierge desk before you go. It is an indoor stop that pairs well with the Tour of Lights and Breakfast with Santa."
+],
+"tip": "Pair it with the Tour of Lights on the same evening, since both start from the Grand Geneva lobby area.",
+"host": [
+"Grand Geneva Resort",
+"https://www.grandgeneva.com/gingerbread-house-walk"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Gingerbread House Walk at Grand Geneva Resort in Lake Geneva",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7036 Grand Geneva Way, Lake Geneva, WI 53147",
+"from": "/christmas-events/lake-geneva-wi"
+},
+{
+"slug": "christmas-traditions-twilight-tours-at-the-milton-house-museum-wi",
+"raw_name": "Christmas Traditions Twilight Tours at the Milton House Museum",
+"town": "Milton",
+"tag": "Holiday event",
+"venue": "Milton House Museum",
+"street": "18 S Janesville St",
+"loc": "Milton",
+"zip": "53563",
+"d": [
+[
+"2026-11-28",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-05",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "2026: Sat Nov 28, Dec 5 and Dec 12, 4 to 7 pm",
+"cost": "$10 to $25",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Milton House Museum at 18 S Janesville St runs its new Christmas Traditions Twilight Tour on Nov 28, Dec 5 and Dec 12, 2026, from 4 to 7 p.m. each night. Rooms are decorated the way Milton families did it from the 1850s through the 1940s, with stories told by lamplight and a few modern Christmas lights mixed in.",
+"Tours end at an ornament-making station, and a pop-up sells local Christmas treats. The gift shop is open too. Tickets run $10 to $25, and buying ahead gets you priority entry for your time slot. Walk-ins may get in if there is room, but the museum does not promise it."
+],
+"tip": "Buy tour tickets ahead; ticket holders get priority entry for their time, and walk-ins are only taken as space allows.",
+"host": [
+"Milton House Museum",
+"https://www.travelwisconsin.com/events/the-milton-house-christmas-twilight-tours"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Traditions Twilight Tours at the Milton House Museum",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "18 S Janesville St, Milton, WI 53563",
+"from": "/christmas-events/milton-wi"
+},
+{
+"slug": "christmas-at-cravath-light-display-at-cravath-lakefront-park-whitewater-wi",
+"raw_name": "Christmas at Cravath Light Display at Cravath Lakefront Park",
+"town": "Whitewater",
+"tag": "Christmas lights",
+"venue": "Cravath Lakefront Park",
+"street": "341 S Fremont St",
+"loc": "Whitewater",
+"zip": "53190",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2027-01-06"
+]
+],
+"when": "Friday, December 4, 2026 to Wednesday, January 6, 2027 (The City of Whitewater Parks and Recreation page lists the lights from December 4, 2026 to January 6, 2027; Discover Whitewater lists January 4, so confirm before a late visit.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Christmas at Cravath light display switches on Friday, Dec 4, 2026, right after the Parade of Lights, which starts downtown at 6 p.m. and ends at Cravath Lakefront Park, 341 S Fremont St in Whitewater. The City of Whitewater Parks and Recreation calls both the parade and the lighting free.",
+"The lights then run from Dec 4 through Jan 6, 2027, so there are plenty of evenings to visit once the opening crowd thins out. The same city page lists other December events at the park, including Decorate Cookies and Milk with Santa on Dec 9, and Real Reindeer for Christmas on Dec 17, 5 to 7 p.m. Wagon rides from the Armory to see the lights are planned on Dec 5, weather permitting."
+],
+"tip": "Visit after a Santa night at the park, when the displays are lit and the crowds have thinned.",
+"host": [
+"City of Whitewater Parks and Recreation",
+"https://www.wwparks.org/4thofjulyparade"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas at Cravath Light Display at Cravath Lakefront Park in Whitewater",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "341 S Fremont St, Whitewater, WI 53190",
+"from": "/christmas-events/whitewater-wi"
+},
+{
+"slug": "real-reindeer-for-christmas-at-cravath-lakefront-park-whitewater-wi",
+"raw_name": "Real Reindeer for Christmas at Cravath Lakefront Park",
+"town": "Whitewater",
+"tag": "Santa visit",
+"venue": "Cravath Lakefront Park",
+"street": "341 S Fremont St",
+"loc": "Whitewater",
+"zip": "53190",
+"d": [
+[
+"2026-12-17",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 5 to 7 pm (Viewing the reindeer is free; the reindeer company sells pictures for $20.)",
+"cost": "Free to view",
+"free": true,
+"ages": "All ages",
+"body": [
+"Live reindeer come to Whitewater on Thursday, December 17, 2026, from 5 to 7 pm at Cravath Lakefront Park. The City of Whitewater Parks and Recreation says families can see real reindeer up close, and Discover Whitewater adds that kids can meet some of Santa&rsquo;s sleigh team and take photos.",
+"Viewing the reindeer is free. The reindeer company sells pictures for $20, according to the city. The event is outdoors in the park, so dress warmly, and walk through the Christmas at Cravath lights while you are there."
+],
+"tip": "Dress for the cold and walk the light display after you see the reindeer.",
+"host": [
+"City of Whitewater Parks and Recreation",
+"https://www.wwparks.org/4thofjulyparade"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Real Reindeer for Christmas at Cravath Lakefront Park in Whitewater",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "341 S Fremont St, Whitewater, WI 53190",
+"from": "/christmas-events/whitewater-wi"
+},
+{
+"slug": "swim-with-santa-at-whitewater-aquatic-and-fitness-center-wi",
+"raw_name": "Swim with Santa at Whitewater Aquatic and Fitness Center",
+"town": "Whitewater",
+"tag": "Santa visit",
+"venue": "City of Whitewater Parks and Recreation, Whitewater Aquatic and Fitness Center",
+"street": "Whitewater",
+"loc": "Whitewater",
+"zip": "53190",
+"d": [
+[
+"2026-12-12",
+"16:30",
+"18:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4:30 to 6:30 pm (Register online or in person at the center.)",
+"cost": "$5 per swimmer",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa trades his sleigh for a swimsuit at Swim with Santa on Saturday, December 12, 2026, from 4:30 to 6:30 pm at the Whitewater Aquatic and Fitness Center. The City of Whitewater Parks and Recreation says families can swim, splash and watch Santa make a special appearance in the pool.",
+"The cost is $5 per swimmer. Families can register online through the city&rsquo;s recreation catalog or in person at the center. It is an indoor option, which helps when the weather turns cold, and it follows the Breakfast for Dinner with Santa the weekend before."
+],
+"tip": "Pack towels and swimsuits for everyone, and register ahead because pool programs often have limits.",
+"host": [
+"City of Whitewater Parks and Recreation",
+"https://www.wwparks.org/4thofjulyparade"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Swim with Santa at Whitewater Aquatic and Fitness Center",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Whitewater, WI 53190",
+"from": "/christmas-events/whitewater-wi"
+}
+],
+"/wisconsin-events/milwaukee/best-christmas-activities": [
+{
+"slug": "breakfast-with-santa-in-elm-grove-wi",
+"raw_name": "Breakfast with Santa in Elm Grove",
+"town": "Elm Grove",
+"tag": "Christmas event",
+"venue": "Elm Grove Junior Guild",
+"street": "13885 Watertown Plank Rd.",
+"loc": "Elm Grove",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"08:30",
+"10:00",
+""
+],
+[
+"2026-12-12",
+"10:30",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8:30 am and 10:30 am (Saturday, December 12, 2026, seatings at 8:30 and 10:30 AM)",
+"cost": "$25, children 2 and under free",
+"free": false,
+"ages": "Families with kids",
+"body": [
+"The Elm Grove Junior Guild hosts Breakfast with Santa at the Elm Grove Women&rsquo;s Club on Saturday, December 12, 2026, with seatings at 8:30 and 10:30 AM.",
+"The morning features a breakfast buffet, kids&rsquo; crafts, music, photo ops with Santa and a storytime. The cost is $25 and children 2 and under are admitted free."
+],
+"tip": "Choose the seating that fits nap time.",
+"host": [
+"Elm Grove Women&rsquo;s Club",
+"https://elmgrovejuniorguild.org/event/breakfast-with-santa/"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Breakfast with Santa in Elm Grove",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "13885 Watertown Plank Rd., Elm Grove, WI ",
+"from": "/christmas-events/brookfield-wi"
+},
+{
+"slug": "photos-with-santa-at-brookfield-square-wi",
+"raw_name": "Photos with Santa at Brookfield Square",
+"town": "Brookfield",
+"tag": "Santa visit",
+"venue": "Brookfield Square",
+"street": "95 N. Moorland Rd.",
+"loc": "Brookfield",
+"zip": "",
+"d": [
+[
+"2026-12-05",
+"12:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, noon to 7 pm; Saturday, December 12, 2026, 11 am to 8 pm (Santa visits through December 24, 2026; Saturdays noon to 7 PM through December 10, and 11 AM to 8 PM Monday to Saturday December 11 to 17)",
+"cost": "Photo packages start at $37",
+"free": false,
+"ages": "Families, pets welcome",
+"body": [
+"Santa is at Brookfield Square from Friday, November 13, through Thursday, December 24, 2026. Families with pets can visit too.",
+"Hours are noon to 7 PM Monday through Saturday and noon to 6 PM Sunday through December 10, then 11 AM to 8 PM Monday through Saturday from December 11 to 17. Hours vary December 18 to 24. Photo packages start at $37. Reservations are highly recommended but not required."
+],
+"tip": "Reserve a time on the mall site to skip the wait.",
+"host": [
+"Brookfield Square",
+"http://www.shopbrookfieldsquaremall.com/store/santas_workshop"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Photos with Santa at Brookfield Square",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "95 N. Moorland Rd., Brookfield, WI ",
+"from": "/christmas-events/brookfield-wi"
+},
+{
+"slug": "santa-storytime-at-the-delafield-common-council-chambers-wi",
+"raw_name": "Santa Storytime at the Delafield Common Council Chambers",
+"town": "Delafield",
+"tag": "Storytime",
+"venue": "Delafield Public Library",
+"street": "500 Genesee St.",
+"loc": "Delafield",
+"zip": "",
+"d": [
+[
+"2026-12-17",
+"10:00",
+"10:45",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 10 to 10:45 am (Thursday, December 17, 2026, 10 to 10:45 AM)",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Young children",
+"body": [
+"The Delafield Public Library hosts Santa Storytime at the Common Council Chambers on Thursday, December 17, 2026, from 10 to 10:45 AM.",
+"Families hear a story and a song, meet Santa and take a photo with him. The event is free and registration is required."
+],
+"tip": "Register with the library first.",
+"host": [
+"Common Council Chambers",
+"https://delafield.librarycalendar.com/event/santa-storytime-7235"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Santa Storytime at the Delafield Common Council Chambers",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "500 Genesee St., Delafield, WI ",
+"from": "/christmas-events/delafield-wi"
+},
+{
+"slug": "breakfast-with-santa-greenfield-wi",
+"raw_name": "Breakfast with Santa",
+"town": "Greenfield",
+"tag": "Breakfast with Santa",
+"venue": "Greenfield Community Center",
+"street": "7215 W Cold Spring Rd",
+"loc": "Greenfield",
+"zip": "53220",
+"d": [
+[
+"2026-12-12",
+"09:30",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9:30 to 11:30 am",
+"cost": "Pre-registration required",
+"free": false,
+"ages": "All ages",
+"body": [
+"and Mrs. Claus posing for photos by the tree.",
+"Brunch is pancakes with whipped cream and strawberries, sausage, applesauce and juice. Booster chairs are not provided, so plan ahead for toddlers."
+],
+"tip": "Tickets are sold in person at the Parks and Recreation office in City Hall and sales end December 3, or sooner if the breakfast sells out.",
+"host": [
+"Greenfield Parks and Recreation",
+"https://www.ci.greenfield.wi.us/824/Breakfast-with-Santa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa in Greenfield",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7215 W Cold Spring Rd, Greenfield, WI 53220",
+"from": "/christmas-events/greenfield-wi"
+},
+{
+"slug": "cruisin-santa-claus-greenfield-wi",
+"raw_name": "Cruisin' Santa Claus",
+"town": "Greenfield",
+"tag": "Neighborhood Santa ride",
+"venue": "Neighborhood streets across Greenfield",
+"street": "Citywide route",
+"loc": "Greenfield",
+"zip": "53220",
+"d": [
+[
+"2026-12-14",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-16",
+"",
+"",
+""
+]
+],
+"when": "Monday to Wednesday, December 14 to 16, 2026, starting 6 pm nightly",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Claus and friends cruise through Greenfield neighborhoods, waving to kids from the curb in a rolling holiday parade.",
+"Routes are posted in early December and a Santa Tracker goes live at 6 pm each night, so families can watch his progress and step outside right when he turns onto their street."
+],
+"tip": "Check the posted route map for your neighborhood&rsquo;s night, then keep the Santa Tracker open so the kids are not waiting out in the cold.",
+"host": [
+"Greenfield Parks and Recreation",
+"https://www.ci.greenfield.wi.us/1372/Cruisin-Santa-Claus"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Cruisin&rsquo; Santa Claus in Greenfield",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Citywide route, Greenfield, WI 53220",
+"from": "/christmas-events/greenfield-wi"
+},
+{
+"slug": "santa-at-the-pebble-house-in-port-washington-wi",
+"raw_name": "Santa at the Pebble House in Port Washington",
+"town": "Port Washington",
+"tag": "Santa visit",
+"venue": "Visit Port Washington",
+"street": "126 E Grand Ave",
+"loc": "Port Washington",
+"zip": "",
+"d": [
+[
+"2026-11-28",
+"12:00",
+"14:00",
+""
+],
+[
+"2026-12-04",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, noon to 2 pm; Friday, December 4, 2026, 5 to 7 pm; Saturday, December 12, 2026, noon to 3 pm; Saturday, December 19, 2026, 10 am to 1 pm (Saturday, November 28, noon to 2 PM; Friday, December 4, 5 to 7 PM; Saturday, December 12, noon to 3 PM; Saturday, December 19, 10 AM to 1 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa visits the Pebble House, the Port Washington visitors center at 126 E Grand Ave, on Saturday, Nov 28, 2026, from noon to 2 p.m. Kids of all ages can tell him their Christmas wishes while enjoying sweet treats and hot cocoa.",
+"He returns once each week between Thanksgiving and Christmas, so families who miss the first Saturday have other chances. Visit Port Washington posts the full events calendar for the season."
+],
+"tip": "Pick a Saturday and mail a letter to Santa.",
+"host": [
+"The Pebble House, Port Washington Visitors Center",
+"https://visitportwashington.com/events/"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Santa at the Pebble House in Port Washington",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "126 E Grand Ave, Port Washington, WI ",
+"from": "/christmas-events/menomonee-falls-wi"
+},
+{
+"slug": "brunch-with-santa-at-the-ingleside-hotel-waukesha-wi",
+"raw_name": "Brunch with Santa at the Ingleside Hotel",
+"town": "Waukesha",
+"tag": "Christmas event",
+"venue": "Ingleside Hotel",
+"street": "2810 Golf Rd.",
+"loc": "Waukesha",
+"zip": "",
+"d": [
+[
+"2026-12-19",
+"09:00",
+"13:00",
+""
+],
+[
+"2026-12-20",
+"09:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 9 am to 1 pm; Sunday, December 20, 2026, 9 am to 1 pm (Saturday and Sunday, December 19 and 20, 2026, 9 AM to 1 PM)",
+"cost": "$45 adults, $25 children 12 and under, plus a 22 percent service fee",
+"free": false,
+"ages": "Families with kids",
+"body": [
+"The Ingleside Hotel in Waukesha serves Brunch with Santa in the Lake Country Ballroom on Saturday and Sunday, December 19 and 20, 2026, from 9 AM to 1 PM.",
+"The buffet has pancakes, an omelet station, chicken parmesan, maple glazed ham, garlic mashed potatoes and desserts. Kids get a photo with Santa, arts and crafts and cookie decorating. Cost is $45 for adults and $25 for children 12 and under, and a 22 percent service fee is added. Reservations are made on the hotel site."
+],
+"tip": "Reserve ahead on the hotel site.",
+"host": [
+"Ingleside Hotel, Lake Country Ballroom",
+"https://www.jsonline.com/story/communities/2026/11/21/find-santa-claus-at-these-milwaukee-area-events/92646256007/"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Brunch with Santa at the Ingleside Hotel in Waukesha",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2810 Golf Rd., Waukesha, WI ",
+"from": "/christmas-events/new-berlin-wi"
+},
+{
+"slug": "breakfast-with-santa-at-old-world-wisconsin-eagle-wi",
+"raw_name": "Breakfast with Santa at Old World Wisconsin",
+"town": "Eagle",
+"tag": "Christmas event",
+"venue": "Old World Wisconsin",
+"street": "W372 S9727 Highway 67",
+"loc": "Eagle",
+"zip": "53119",
+"d": [
+[
+"2026-12-05",
+"09:00",
+"11:00",
+""
+],
+[
+"2026-12-06",
+"09:00",
+"11:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"11:00",
+""
+],
+[
+"2026-12-13",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 9 to 11 am; Sunday, December 6, 2026, 9 to 11 am; Saturday, December 12, 2026, 9 to 11 am; Sunday, December 13, 2026, 9 to 11 am (December 5, 6, 12 and 13, 2026, 9 to 11 AM)",
+"cost": "Ages 13 to 64 $52, seniors $40, children 5 to 12 $27, children under 5 $5",
+"free": false,
+"ages": "Families with kids",
+"body": [
+"Breakfast with Santa is held in the Clausing Barn, an octagonal barn built in 1897, at Old World Wisconsin in Eagle on Saturday, Dec 5, 2026, from 9 to 11 a.m. It repeats on Dec 6, 12 and 13. Advance registration is required, and tickets run from $5 for children under 5 to $52 for adults and teens.",
+"The buffet includes French toast, waffles, eggs, bacon and pastries. Santa does a meet-and-greet, and every child gets a take-home gift. The same ticket gets you into Home for the Holidays, with horse-drawn wagon rides, a Victorian Santa&rsquo;s workshop, visits from Krampus, crafting and ornament making. Grounds sit in the Kettle Moraine State Forest on gravel roads and hilly ground, and on-site parking is free."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Clausing Barn, Old World Wisconsin",
+"https://calendar.wisconsinhistory.org/event/breakfast-with-santa-12062026-0900/"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Breakfast with Santa at Old World Wisconsin in Eagle",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "W372 S9727 Highway 67, Eagle, WI 53119",
+"from": "/christmas-events/oconomowoc-wi"
+}
+],
+"/wisconsin-events/madison/best-christmas-activities": [
+{
+"slug": "fitchburg-holiday-lights-tour-and-jubilee-wi",
+"raw_name": "Fitchburg Holiday Lights Tour and Jubilee",
+"town": "Fitchburg",
+"tag": "Lights tour weekend",
+"venue": "Homes and businesses across Fitchburg",
+"street": "kickoff at the Agora, Citywide tour",
+"loc": "Fitchburg",
+"zip": "53711",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"",
+"2026-12-13"
+]
+],
+"when": "Friday to Sunday, December 11 to 13, 2026, kickoff Friday 5 to 8 pm at the Agora",
+"cost": "Free to tour",
+"free": true,
+"ages": "All ages",
+"body": [
+"The weekend opens Friday night with Get Festive with Agora, a family holiday party with carolers, light displays and retailer specials, and local spots add extras like brunch with the Grinch and holiday markets on Saturday."
+],
+"tip": "The tour map is posted just before the weekend, so download it first and plan a loop that ends at Fire Station 1 on Saturday night for Santa.",
+"host": [
+"Fitchburg Chamber Visitor and Business Bureau",
+"https://www.visitfitchburg.com/holiday-lights-tour/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Fitchburg Holiday Lights Tour and Jubilee",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "kickoff at the Agora, Citywide tour, Fitchburg, WI 53711",
+"from": "/christmas-events/fitchburg-wi"
+},
+{
+"slug": "santa-at-fire-station-1-fitchburg-wi",
+"raw_name": "Santa at Fire Station 1",
+"town": "Fitchburg",
+"tag": "Santa visit",
+"venue": "Fitchburg Fire Station 1",
+"street": "Fitchburg Fire Station 1",
+"loc": "Fitchburg",
+"zip": "53711",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa is there from 6 to 8 pm with a special treat, so kids get to meet him and see glowing emergency vehicles up close in one stop."
+],
+"tip": "Come right at 6 pm while it is just getting dark, when the decorated trucks look their brightest and the Santa line is shortest.",
+"host": [
+"City of Fitchburg Fire Department",
+"https://www.fitchburgwi.gov/Calendar.aspx?EID=20563"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa at Fire Station 1 in Fitchburg",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Fitchburg Fire Station 1, Fitchburg, WI 53711",
+"from": "/christmas-events/fitchburg-wi"
+},
+{
+"slug": "a-christmas-carol-at-childrens-theater-of-madison-wi",
+"raw_name": "A Christmas Carol at Children's Theater of Madison",
+"town": "Madison",
+"tag": "Holiday show",
+"venue": "Capitol Theater, Overture Center",
+"street": "201 State St",
+"loc": "Madison",
+"zip": "53703",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-22",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026 to Wednesday, December 23, 2026 (7 dates)",
+"cost": "$67.25 to $99.88 with fees",
+"free": false,
+"ages": "Ages 8 and up",
+"body": [
+"Children&rsquo;s Theater of Madison stages A Christmas Carol in the Capitol Theater at the Overture Center, telling Dickens&rsquo;s story of Scrooge and three ghostly visitors with young actors and a full holiday set. Each performance runs about two hours and the recommended age is 8 and up.",
+"Shows run December 12, 13, 18, 19, 20, 22 and 23, 2026, with matinees and evening performances. Tickets cost $67.25 to $99.88 with fees and are sold through Overture. The December 19 matinee at 2 pm is sign interpreted, according to the Overture listing."
+],
+"tip": "Choose a matinee for younger readers so the whole family is home before bedtime.",
+"host": [
+"Children&rsquo;s Theater of Madison",
+"https://tickets.overture.org/12477"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Christmas Carol at Children&rsquo;s Theater of Madison",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "201 State St, Madison, WI 53703",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "breakfast-with-santa-at-henry-vilas-zoo-madison-wi",
+"raw_name": "Breakfast with Santa at Henry Vilas Zoo",
+"town": "Madison",
+"tag": "Santa visit",
+"venue": "Henry Vilas Zoo",
+"street": "702 S Randall Ave",
+"loc": "Madison",
+"zip": "53715",
+"d": [
+[
+"2026-12-12",
+"08:30",
+"10:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"11:30",
+""
+],
+[
+"2026-12-12",
+"11:30",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8:30 am and 10 am and 11:30 am (Carousel open until 2 pm)",
+"cost": "$40 per person ages 4 and up",
+"free": false,
+"ages": "All ages",
+"body": [
+"Henry Vilas Zoo hosts a Breakfast with Santa on Saturday, December 12, 2026, with seatings at 8:30, 10 and 11:30 am. Families eat breakfast with Santa and can ride the carousel until 2 pm.",
+"Tickets are $40 per person for ages 4 and up, and children 3 and under ride free on a lap. Advance registration is required and the zoo reports that last year&rsquo;s breakfast sold out in under a week, so sign up early."
+],
+"tip": "Register as soon as sales open, then plan to stay for the carousel after breakfast.",
+"host": [
+"Henry Vilas Zoo",
+"https://breakfast-with-santa-cmj7m.tripleseattickets.com/registration/select"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at Henry Vilas Zoo in Madison",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "702 S Randall Ave, Madison, WI 53715",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "cave-of-lights-at-cave-of-the-mounds-blue-mounds-wi",
+"raw_name": "Cave of Lights at Cave of the Mounds",
+"town": "Blue Mounds",
+"tag": "Christmas lights",
+"venue": "Cave of the Mounds",
+"street": "2975 Cave of the Mounds Rd",
+"loc": "Blue Mounds",
+"zip": "53517",
+"d": [
+[
+"2026-11-26",
+"10:00",
+"17:00",
+"2027-01-31"
+]
+],
+"when": "Thursday, November 26, 2026 to Sunday, January 31, 2027, 10 am to 5 pm (Extended hours on Fridays December 11, January 1 and 15 and Saturdays December 19 and 26 and January 2, 9, 23 and 30)",
+"cost": "$26.99 ages 13 and up",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tens of thousands of bulbs line the passages of Cave of the Mounds during Cave of Lights, which starts Thanksgiving weekend and runs through Jan 31, 2027. No special ticket is needed: every regular tour gets the lights, plus the usual educational talk and a collectible Cave of Lights sticker.",
+"The cave is open seven days a week from 9 AM to 5 PM in winter. Tours begin at 10 AM and the last one enters at 4 PM. It is closed on Thanksgiving, Christmas Eve and Christmas Day. For an extra $2 on top of a blacklight rental, kids can join the i-SPY Blacklight Scavenger Hunt, looking for glowing snowflakes and evergreens hidden on the rocks. Above ground, holiday decor greets visitors who arrive after dark."
+],
+"tip": "Book a morning tour on a weekday for smaller groups.",
+"host": [
+"Cave of the Mounds",
+"https://www.caveofthemounds.com/cave-of-lights-2026/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Cave of Lights at Cave of the Mounds in Blue Mounds",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2975 Cave of the Mounds Rd, Blue Mounds, WI 53517",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "dance-wisconsin-nutcracker-performance-madison-wi",
+"raw_name": "Dance Wisconsin Nutcracker Performance",
+"town": "Madison",
+"tag": "Holiday story time",
+"venue": "Madison Children's Museum",
+"street": "100 N Hamilton St",
+"loc": "Madison",
+"zip": "53703",
+"d": [
+[
+"2026-12-13",
+"10:30",
+"11:15",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 10:30 to 11:15 am",
+"cost": "Not stated on the event listing",
+"free": false,
+"ages": "All ages",
+"body": [
+"The program starts with readings of two picture books, Ella Bella Ballerina and the Nutcracker by James Mayhew and The Nutcracker by Jan Brett.",
+"After the stories, children watch characters from the cast of The Nutcracker perform to the iconic score, then get up and learn a few dance steps of their own. The event listing does not state a separate fee, so plan on regular museum admission unless the museum says otherwise. The museum is on Capitol Square downtown, so it pairs well with a holiday stroll. Children who love picture books and music will get both in one short morning program."
+],
+"tip": "Admission is $18 for adults and kids, 10 percent off online, and street meters are free on Sundays near the museum.",
+"host": [
+"Madison Children&rsquo;s Museum",
+"https://madisonchildrensmuseum.org/event/dance-wisconsin-nutcracker-performance/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Dance Wisconsin Nutcracker Performance in Madison",
+"ty": "show crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 N Hamilton St, Madison, WI 53703",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "holiday-express-model-train-and-flower-show-at-olbrich-botanical-madison-wi",
+"raw_name": "Holiday Express Model Train and Flower Show at Olbrich Botanical Gardens",
+"town": "Madison",
+"tag": "Christmas event",
+"venue": "Olbrich Botanical Gardens",
+"street": "3330 Atwood Ave",
+"loc": "Madison",
+"zip": "53704",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"16:00",
+"2027-01-03"
+]
+],
+"when": "Saturday, December 5, 2026 to Sunday, January 3, 2027, 10 am to 4 pm (Closes 2 pm on December 24 and closed December 25; open until 8 pm on Thursdays, December 10 and 17)",
+"cost": "$10 general admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"Olbrich Botanical Gardens opens its Holiday Express Model Train and Flower Show on Saturday, December 5, 2026, and it runs through Sunday, January 3, 2027. This year&rsquo;s theme is \"Gnome for the Holidays.\" Model trains weave through the Atrium past handmade gnomes at work among poinsettias and oversized mushrooms.",
+"In the Bolz Conservatory, kids can hunt for gnomes scuba diving, hiking, reading and hang gliding through the tropics. The large-scale trains come from the Wisconsin Garden Railway Society. Saturday hours are 10 a.m. to 4 p.m. General admission is $10, children 6 to 12 pay $6, and ages 5 and under are free, as are Olbrich members. Tickets are sold at the door."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Olbrich Botanical Gardens",
+"https://www.olbrich.org/calendar/holiday-express"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Holiday Express Model Train and Flower Show at Olbrich Botanical Gardens in Madison",
+"ty": "show train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3330 Atwood Ave, Madison, WI 53704",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "madison-ballets-the-nutcracker-at-overture-hall-wi",
+"raw_name": "Madison Ballet's The Nutcracker at Overture Hall",
+"town": "Madison",
+"tag": "Holiday show",
+"venue": "Overture Hall, Overture Center",
+"street": "201 State St",
+"loc": "Madison",
+"zip": "53703",
+"d": [
+[
+"2026-12-11",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"19:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-20",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Sunday, December 20, 2026 (6 dates)",
+"cost": "$42.15 to $148.83 with fees",
+"free": false,
+"ages": "All ages",
+"body": [
+"Madison Ballet performs The Nutcracker in Overture Hall at the Overture Center, with Tchaikovsky&rsquo;s score, Clara&rsquo;s moonlit journey, the Mouse King and the Sugar Plum Fairy. The performance runs about two hours with a 20 minute intermission and welcomes all ages.",
+"Performances run December 11 to 20, 2026, with evening shows and weekend matinees. Tickets range from $42.15 to $148.83 with fees through Overture. Madison Ballet&rsquo;s free Nutcracker Storytime programs at area libraries make a good warm up for younger children."
+],
+"tip": "Book early for weekend matinees, which are the first to sell out.",
+"host": [
+"Madison Ballet",
+"https://tickets.overture.org/12641"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Madison Ballet&rsquo;s The Nutcracker at Overture Hall",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "201 State St, Madison, WI 53703",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "make-it-merry-at-the-wisconsin-historical-museum-madison-wi",
+"raw_name": "Make It Merry at the Wisconsin Historical Museum",
+"town": "Madison",
+"tag": "Christmas crafts",
+"venue": "Wisconsin Historical Museum",
+"street": "1 S Pinckney St",
+"loc": "Madison",
+"zip": "53703",
+"d": [
+[
+"2026-12-05",
+"13:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 1 to 4 pm; Saturday, December 12, 2026, 1 to 4 pm",
+"cost": "$7 per person ages 5 and up",
+"free": false,
+"ages": "Ages 5 and up, with adults",
+"body": [
+"Make It Merry is a three-hour crafting session at the Wisconsin Historical Museum, 1 S Pinckney St in Madison, on Saturday, December 5, 2026, from 1 to 4 p.m. Tickets are $7 for ages 5 and up, children under 5 are free, and advance registration is required.",
+"Crafters build a miniature version of a Wisconsin Evergleam tree, cut and fold 3D paper snowflakes and stars, and make holiday banners and ornaments to take home. Cider, hot cocoa and sweets are served while you work. The same program repeats on Saturday, December 12, with the same hours. The event page links to City of Madison pages for Capitol Square North Garage and street parking."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Wisconsin Historical Society",
+"https://buy.acmeticketing.com/orders/514/tickets?eventId=67dd88478e9faf33e922930c&cdEventIds=67dd88478e9faf33e922930c&date=2026-12-05T13:00:00-06:00&startTime=2026-12-05T13:00:00-06:00&endTime=2026-12-05T16:00:00-06:00"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Make It Merry at the Wisconsin Historical Museum in Madison",
+"ty": "crafts history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 S Pinckney St, Madison, WI 53703",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "pop-up-pajama-puppet-theater-performance-madison-wi",
+"raw_name": "Pop-up Pajama Puppet Theater Performance",
+"town": "Madison",
+"tag": "Holiday story time",
+"venue": "Central Library",
+"street": "201 W Mifflin St",
+"loc": "Madison",
+"zip": "53703",
+"d": [
+[
+"2026-12-21",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 10 to 11 am",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families are invited to snuggle in for a special winter storytime featuring puppets, and everyone will share a sweet snack together at the end.",
+"Pajamas are optional but encouraged, which makes this an easy, cozy outing during the first days of winter break. The program is free, open to all ages and held in the Youth Program Room downtown. It is a nice choice for younger children who enjoy puppets and a calm, story-centered morning. Interpretation or accommodations can be requested at no cost through the library. Older siblings home on break are welcome too, since the program is open to all ages."
+],
+"tip": "Pajamas are optional; a snack is provided.",
+"host": [
+"Madison Public Library",
+"https://www.madisonpubliclibrary.org/spaces/events/pop-pajama-puppet-theater-performance-274902"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Pop-up Pajama Puppet Theater Performance in Madison",
+"ty": "show crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "201 W Mifflin St, Madison, WI 53703",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "santa-breakfasts-at-the-edgewater-madison-wi",
+"raw_name": "Santa Breakfasts at The Edgewater",
+"town": "Madison",
+"tag": "Breakfast with Santa",
+"venue": "The Edgewater",
+"street": "1001 Wisconsin Pl",
+"loc": "Madison",
+"zip": "53703",
+"d": [
+[
+"2026-11-28",
+"09:00",
+"11:00",
+""
+],
+[
+"2026-12-05",
+"09:00",
+"11:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"11:00",
+""
+],
+[
+"2026-12-19",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 9 am to 11 am; Saturday, December 5, 2026, 9 am to 11 am; Saturday, December 12, 2026, 9 am to 11 am; Saturday, December 19, 2026, 9 am to 11 am",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Breakfast with Santa at The Edgewater, 1001 Wisconsin Place in Madison, runs from 9 to 11 a.m. on Saturday, Nov 28, 2026. The hotel lists a gourmet breakfast buffet, photos with Santa, holiday crafts and cookie decorating, and kids take their decorated cookie home.",
+"Reservations go through the hotel&rsquo;s online shop, and the hotel asks that adults be added to the cart first and children after. The Edgewater&rsquo;s holiday events page shows the reservation as sold out, so families who want a spot can call the hotel at 608-535-8200 to ask about availability or cancellations. The hotel also sells a Breakfast with Santa overnight package for the Nov 28 stay."
+],
+"tip": "Book each breakfast separately on the hotel&rsquo;s holiday events page; popular dates sell out.",
+"host": [
+"The Edgewater",
+"https://www.theedgewater.com/event-categories/holiday/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Breakfasts at The Edgewater in Madison",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1001 Wisconsin Pl, Madison, WI 53703",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "santa-on-state-madison-wi",
+"raw_name": "Santa on State",
+"town": "Madison",
+"tag": "Santa visit",
+"venue": "Santa on State",
+"street": "Suite 104",
+"loc": "Madison",
+"zip": "",
+"d": [
+[
+"2026-11-27",
+"12:00",
+"15:00",
+""
+],
+[
+"2026-11-28",
+"14:00",
+"16:00",
+""
+],
+[
+"2026-12-05",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-06",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-13",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-19",
+"15:00",
+"18:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Saturday, December 19, 2026 (7 dates) (Friday, November 27, noon to 3 PM; Saturday, November 28, 2 to 4 PM; Saturdays and Sundays December 5, 6, 12 and 13, and Saturday, December 19, 3 to 6 PM)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa on State sets up Santa&rsquo;s workshop in a decorated storefront window at 127 State St., Suite 104, in downtown Madison, steps from the Overture Center and the Capitol Square.",
+"Seven afternoon sessions run in 2026: Friday, November 27, noon to 3 PM; Saturday, November 28, 2 to 4 PM; Saturday and Sunday, December 5 and 6, and December 12 and 13, 3 to 6 PM; and Saturday, December 19, 3 to 6 PM. There is no cost to attend, and families bring their own camera or phone for photos."
+],
+"tip": "Bring your own phone or camera for the photo.",
+"host": [
+"Santa on State",
+"https://santaonstate.com/"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Santa on State in Madison",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Suite 104, Madison, WI ",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "santa-photos-at-west-towne-mall-madison-wi",
+"raw_name": "Santa Photos at West Towne Mall",
+"town": "Madison",
+"tag": "Santa visit",
+"venue": "West Towne Mall, West Towne Mall",
+"street": "66 West Towne Mall",
+"loc": "Madison",
+"zip": "53719",
+"d": [
+[
+"2026-11-28",
+"12:00",
+"19:00",
+""
+],
+[
+"2026-12-05",
+"12:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, noon to 7 pm; Saturday, December 5, 2026, noon to 7 pm; Saturday, December 12, 2026, 11 am to 8 pm; Saturday, December 19, 2026, 11 am to 8 pm (Daily November 27 to December 24, 2026; Monday to Saturday noon to 7 PM and Sunday noon to 6 PM through December 10; Monday to Saturday 11 AM to 8 PM and Sunday noon to 6 PM from December 11)",
+"cost": "Photo packages from $40",
+"free": false,
+"ages": "Families with kids",
+"body": [
+"Santa&rsquo;s Workshop at West Towne Mall, 66 West Towne Mall in Madison, is open Monday through Saturday from 12 to 7 p.m. between Nov 27 and Dec 24, 2026. That includes Saturday, Nov 28. Hours vary from Dec 18 to 24.",
+"The mall asks families to reserve a date and time online, and photo sessions start at $35. The mall&rsquo;s Facebook event says visits with Santa are free and photos are available for purchase. Santa&rsquo;s Workshop also lists pet photos with Santa."
+],
+"tip": "Visit on a weekday for shorter lines.",
+"host": [
+"West Towne Mall",
+"https://vipholidayphotos.com/mall/H-WTM"
+],
+"checked": "2026-11-27",
+"ld_free": false,
+"n": "Santa Photos at West Towne Mall in Madison",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "66 West Towne Mall, Madison, WI 53719",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "santas-wonderland-at-cabelas-cabelas-stores-in-sun-prairie-and-richfield-wi",
+"raw_name": "Santa's Wonderland at Cabela's in Sun Prairie and Richfield",
+"town": "Cabela's stores in Sun Prairie and Richfield",
+"tag": "Santa visit",
+"venue": "Cabela's Sun Prairie and Cabela's Richfield, Cabela's",
+"street": "Cabela's stores in Sun Prairie and Richfield",
+"loc": "Cabela's stores in Sun Prairie and Richfield",
+"zip": "",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-11-29",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026 to Saturday, December 19, 2026 (5 dates) (Through December 24, 2026; Sundays 10 AM to 5 PM, other days 10 AM to 8 PM, Christmas Eve 10 AM to 5 PM)",
+"cost": "Free 4 by 6 photo and video",
+"free": true,
+"ages": "Families with kids",
+"body": [
+"Cabela&rsquo;s runs Santa&rsquo;s Wonderland from Nov 8 through Christmas Eve, so Saturday, Nov 28, 2026 falls inside the run. The photo is free: a 4 by 6 studio-quality print with Santa plus a shareable video, at the Sun Prairie and Richfield stores.",
+"Free reservations open up to seven days ahead on cabelas.com/santa, and walk-ins are taken first come, first served. Santa Ornament Crafts run through Nov 27, then a Bass Sticker-By-Number sheet takes over from Nov 30. Christmas Tales story time with Santa and Mrs. Claus and the Merry Morning Breakfast need their own separate reservations. Families can also drop a letter in Santa&rsquo;s mailbox."
+],
+"tip": "Schedule a time online before you go.",
+"host": [
+"Cabela&rsquo;s Sun Prairie and Cabela&rsquo;s Richfield",
+"https://www.cabelas.com/b/santas-wonderland"
+],
+"checked": "2026-11-27",
+"ld_free": true,
+"n": "Santa&rsquo;s Wonderland at Cabela&rsquo;s in Sun Prairie and Richfield in Cabela&rsquo;s stores in Sun Prairie and Richfield",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Cabela's stores in Sun Prairie and Richfield, WI ",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "skate-with-santa-at-lake-ridge-bank-river-rink-monona-wi",
+"raw_name": "Skate with Santa at Lake Ridge Bank River Rink",
+"town": "Monona",
+"tag": "Santa visit",
+"venue": "City of Monona, Lake Ridge Bank River Rink, Grand Crossing Park",
+"street": "Monona",
+"loc": "Monona",
+"zip": "53716",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 4 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The City of Monona invites families to Skate with Santa at the Lake Ridge Bank River Rink on Saturday, December 12, 2026, from 1 to 4 pm. Santa joins skaters on the ice at the outdoor rink in Grand Crossing Park.",
+"Skaters need the rink&rsquo;s daily admission or a season pass, and the city does not list a separate price for the event. Questions can go to the city&rsquo;s recreation office at 608-222-4167."
+],
+"tip": "Bring your own skates if you have them to skip the rental line.",
+"host": [
+"City of Monona",
+"https://www.mymonona.com/1564/Skate-with-Santa"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Skate with Santa at Lake Ridge Bank River Rink in Monona",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Monona, WI 53716",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "the-pigeon-gets-a-big-time-holiday-extravaganza-at-childrens-theater-wi",
+"raw_name": "The Pigeon Gets a Big Time Holiday Extravaganza at Children's Theater of Madison",
+"town": "Madison",
+"tag": "Holiday show",
+"venue": "Starlight Theater, MYArts Building",
+"street": "1055 E Mifflin St",
+"loc": "Madison",
+"zip": "53703",
+"d": [
+[
+"2026-11-28",
+"13:00",
+"14:10",
+""
+],
+[
+"2026-11-28",
+"16:00",
+"17:10",
+""
+],
+[
+"2026-11-29",
+"13:00",
+"14:10",
+""
+],
+[
+"2026-11-29",
+"16:00",
+"17:10",
+""
+],
+[
+"2026-12-05",
+"13:00",
+"14:10",
+""
+],
+[
+"2026-12-05",
+"16:00",
+"17:10",
+""
+],
+[
+"2026-12-06",
+"13:00",
+"14:10",
+""
+],
+[
+"2026-12-06",
+"16:00",
+"17:10",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"14:10",
+""
+],
+[
+"2026-12-12",
+"16:00",
+"17:10",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"14:10",
+""
+],
+[
+"2026-12-13",
+"16:00",
+"17:10",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"14:10",
+""
+],
+[
+"2026-12-19",
+"16:00",
+"17:10",
+""
+],
+[
+"2026-12-20",
+"13:00",
+"14:10",
+""
+],
+[
+"2026-12-20",
+"16:00",
+"17:10",
+""
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, December 20, 2026 (8 dates) (The December 12 1 pm show is sensory friendly)",
+"cost": "$57.73 with fees",
+"free": false,
+"ages": "Ages 3 and up",
+"body": [
+"Children&rsquo;s Theater of Madison stages The Pigeon Gets a Big Time Holiday Extravaganza at the Starlight Theater in the MYArts building, 1055 E Mifflin St. Saturday, Nov 28, 2026 has two shows, at 1 p.m. and 4 p.m. The run goes through Dec 20.",
+"The musical is based on Mo Willems&rsquo; books. The Unlimited Squirrels deck the halls, Elephant and Piggie arrive ready to celebrate, and the Pigeon heads for the North Pole in search of the greatest gift ever. It runs about 60 minutes and is recommended for ages 3 and up."
+],
+"tip": "Families who prefer a calmer room should pick the sensory friendly show on December 12 at 1 pm.",
+"host": [
+"Children&rsquo;s Theater of Madison",
+"https://tickets.overture.org/12599"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Pigeon Gets a Big Time Holiday Extravaganza at Children&rsquo;s Theater of Madison",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1055 E Mifflin St, Madison, WI 53703",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "visit-santa-at-hilldale-madison-wi",
+"raw_name": "Visit Santa at Hilldale",
+"town": "Madison",
+"tag": "Santa visit",
+"venue": "Hilldale Shopping Center, Santa cabin near Paper Source",
+"street": "726 N Midvale Blvd",
+"loc": "Madison",
+"zip": "53705",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-11-29",
+"14:00",
+"17:30",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-06",
+"14:00",
+"17:30",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-20",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-21",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-22",
+"10:00",
+"14:00",
+""
+],
+[
+"2026-12-23",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026 to Wednesday, December 23, 2026 (11 dates) (Hours vary by date; see the host&rsquo;s page for each day)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa sits in an outdoor cabin at Hilldale, near Paper Source and in front of Metcalfe&rsquo;s, with his first Saturday hours of 10 a.m. to 2 p.m. on Nov 28, 2026. Sunday, Nov 29 runs 2 to 5:30 p.m., and visits continue on weekends and a few weekdays through Dec 23.",
+"Photos and meet and greets are first come, first served, and families can bring their own camera. While waiting, kids can write Santa a letter at Paper Source&rsquo;s free Letters to Santa station. Hilldale says snowy or inclement weather can cancel visits, with updates posted on its Instagram and Facebook pages."
+],
+"tip": "Check Hilldale&rsquo;s social pages the morning of your visit in case of weather cancellations.",
+"host": [
+"Hilldale",
+"https://hilldale.com/event/visit-santa-2/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Visit Santa at Hilldale in Madison",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "726 N Midvale Blvd, Madison, WI 53705",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "zoo-lights-madison-wi",
+"raw_name": "Zoo Lights",
+"town": "Madison",
+"tag": "Holiday lights",
+"venue": "Henry Vilas Zoo",
+"street": "702 S Randall Ave",
+"loc": "Madison",
+"zip": "53715",
+"d": [
+[
+"2026-11-20",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-11-21",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-11-22",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-11-27",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-11-28",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-11-29",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"16:30",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"16:30",
+"20:00",
+""
+]
+],
+"when": "Friday, November 20, 2026, 4:30 pm to 8 pm; Saturday, November 21, 2026, 4:30 pm to 8 pm; Sunday, November 22, 2026, 4:30 pm to 8 pm; Friday, November 27, 2026, 4:30 pm to 8 pm; Saturday, November 28, 2026, 4:30 pm to 8 pm; Sunday, November 29, 2026, 4:30 pm to 8 pm",
+"cost": "$12",
+"free": false,
+"ages": "All ages; 3 and under free",
+"body": [
+"Every ticket includes unlimited carousel rides and pictures with Santa, who is on hand every night of the event. Food and drinks are available to buy, and adult beverages are sold with ID.",
+"Zoo Lights opens Friday, November 20 and runs on select nights through December 23, from 4:30 to 8 pm. General admission is $12, children 3 and under are free, and buying four tickets in advance costs $40. Santa photos are taken with your own camera or phone, so bring a charged device. The zoo has also scheduled a sensory-friendly night during the season."
+],
+"tip": "Parking fills fast; the south lot entrance across from Vilas Park Beach (1202 Vilas Park Drive) often has more space.",
+"host": [
+"Henry Vilas Zoo",
+"https://www.henryvilaszoo.gov/event/zoo-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Zoo Lights in Madison",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "702 S Randall Ave, Madison, WI 53715",
+"from": "/christmas-events/madison-wi"
+},
+{
+"slug": "christmas-trees-and-memories-at-enchanted-valley-acres-cross-plains-wi",
+"raw_name": "Christmas Trees and Memories at Enchanted Valley Acres",
+"town": "Cross Plains",
+"tag": "Christmas event",
+"venue": "Enchanted Valley Acres",
+"street": "5047 Enchanted Valley Rd",
+"loc": "Cross Plains",
+"zip": "53528",
+"d": [
+[
+"2026-11-27",
+"09:00",
+"17:00",
+"2026-12-23"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026, 9 am to 5 pm",
+"cost": "No admission fee when purchasing a tree or wreath",
+"free": false,
+"ages": "All ages",
+"body": [
+"Enchanted Valley Acres in Cross Plains opens for Christmas Trees and Memories from November 27 to December 23, 2026, with fresh trees and wreaths for families who like to pick their own.",
+"There is no admission fee when you purchase a tree or wreath, and hot cocoa is free with purchase. Santa visit dates are posted on the farm&rsquo;s social media."
+],
+"tip": "Check the farm&rsquo;s social media for Santa visit dates before you go.",
+"host": [
+"Enchanted Valley Acres",
+"https://www.visitmadison.com/event/christmas-trees-%26-memories/78390/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Trees and Memories at Enchanted Valley Acres in Cross Plains",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "5047 Enchanted Valley Rd, Cross Plains, WI 53528",
+"from": "/christmas-events/middleton-wi"
+},
+{
+"slug": "mount-horeb-trollidays-wi",
+"raw_name": "Mount Horeb Trollidays",
+"town": "Mount Horeb",
+"tag": "Christmas event",
+"venue": "Mount Horeb Welcome Center and downtown shops",
+"street": "300 E Main St",
+"loc": "Mount Horeb",
+"zip": "53572",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 31, 2026 (Elves Night Out is Thursday, December 10, 4 to 8 pm)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Mount Horeb Trollidays runs all of December 2026 in the Wisconsin town known for its troll statues. From December 1, you can spot trolls in decorated storefront windows, follow an interactive map to the window scenes and fill out the Window Scene Scavenger Hunt on the Guide to the Trollidays. The hunt is just for fun, with no purchase needed and no prizes.",
+"Dated extras include Elves Night Out on Thursday, December 10, 4 to 8 p.m., with free trolley rides. On December 5 there is a Kids Market, Friends of the Library Cookie Walk, Santa Day at the library, a Fire Truck Silent Parade and a tree lighting at Grandma Fosters Park. A Santa Troll Shop Hop runs through the shops too. Start at the Welcome Center, 300 E Main St."
+],
+"tip": "Come for Elves Night Out on December 10 to ride the trolley for free.",
+"host": [
+"Mount Horeb Area Chamber of Commerce",
+"https://www.mounthorebchamber.com/events/mounthorebtrollidays"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Mount Horeb Trollidays",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "300 E Main St, Mount Horeb, WI 53572",
+"from": "/christmas-events/mount-horeb-wi"
+},
+{
+"slug": "new-glarus-adventsfenster-life-size-advent-calendar-wi",
+"raw_name": "New Glarus Adventsfenster Life-Size Advent Calendar",
+"town": "New Glarus",
+"tag": "Christmas event",
+"venue": "New Glarus Chamber of Commerce, Downtown New Glarus",
+"street": "New Glarus",
+"loc": "New Glarus",
+"zip": "53574",
+"d": [
+[
+"2026-12-01",
+"18:00",
+"19:00",
+"2026-12-31"
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 31, 2026, 6 to 7 pm (One window is revealed each evening from December 1 to December 31, 2026, with the chamber&rsquo;s listing showing evening hours from 6 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"New Glarus turns the whole village into a life-size Advent calendar from Tuesday, Dec 1, 2026, with the first window revealed at 6 p.m. A new window opens each evening, and the Adventsfenster runs through Thursday, Dec 31, ending at 7 p.m.",
+"The New Glarus Chamber of Commerce calls it one of the town&rsquo;s most loved annual holiday traditions. The windows are in downtown New Glarus, so the easy way to see them is on foot, one evening at a time. The chamber&rsquo;s page does not give reveal times beyond the Dec 1 start or a cost, and it points visitors to the New Glarus Adventsfenster Facebook page for updates."
+],
+"tip": "Walk downtown after dinner and look for the evening&rsquo;s window.",
+"host": [
+"New Glarus Chamber of Commerce",
+"https://www.swisstown.com/events-ng/adventfenster"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "New Glarus Adventsfenster Life-Size Advent Calendar",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "New Glarus, WI 53574",
+"from": "/christmas-events/new-glarus-wi"
+},
+{
+"slug": "stories-with-santa-at-spring-green-community-library-wi",
+"raw_name": "Stories with Santa at Spring Green Community Library",
+"town": "Spring Green",
+"tag": "Santa visit",
+"venue": "Spring Green Community Library",
+"street": "230 E Monroe St",
+"loc": "Spring Green",
+"zip": "53588",
+"d": [
+[
+"2026-12-12",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10:30 to 11:30 am (Saturday, December 12, 2026, 10:30 to 11:30 am.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Spring Green Community Library, at 230 E. Monroe Street, welcomes Santa and Mrs. Claus back on Saturday, December 12, 2026, from 10:30 to 11:30 am. The library&rsquo;s listing says they have left the elves in charge of the workshop so they can share stories and treats with families.",
+"The event is a gentle story time in the library rather than a large crowd event, which suits younger children. The listing shows no price, so check the library page before you go."
+],
+"tip": "Arrive a few minutes early so the children can settle in before the stories begin.",
+"host": [
+"Spring Green Community Library",
+"https://www.springgreenlibrary.org/stories-santa-2"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Stories with Santa at Spring Green Community Library",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "230 E Monroe St, Spring Green, WI 53588",
+"from": "/christmas-events/spring-green-wi"
+},
+{
+"slug": "santa-saturdays-in-downtown-sun-prairie-wi",
+"raw_name": "Santa Saturdays in Downtown Sun Prairie",
+"town": "Sun Prairie",
+"tag": "Santa visit",
+"venue": "Visit Sun Prairie, Downtown Sun Prairie (a new spot each week)",
+"street": "Sun Prairie",
+"loc": "Sun Prairie",
+"zip": "53590",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 10 am to noon; Saturday, December 5, 2026, 10 am to noon; Saturday, December 12, 2026, 10 am to noon; Saturday, December 19, 2026, 10 am to noon (Santa moves to a new downtown location each Saturday, so check the Visit Sun Prairie listing for that day&rsquo;s stop.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa Saturdays in Downtown Sun Prairie put Santa in a different downtown spot each week, and the first one is Saturday, Nov 28, 2026, from 10 a.m. to noon. Visit Sun Prairie lists it as free, and the photo invitation is open to families, friends, or anyone stopping by solo.",
+"The series runs every Saturday, and the host says local businesses add holiday activities to make each weekend different. Because the stop changes weekly, the exact Nov 28 location is worth checking on the Visit Sun Prairie event page before heading downtown."
+],
+"tip": "Bring your own camera and check the calendar listing for that Saturday&rsquo;s location before you leave home.",
+"host": [
+"Visit Sun Prairie",
+"https://visitsunprairie.com/event/santa-saturdays-2/2026-12-05/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Saturdays in Downtown Sun Prairie",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Sun Prairie, WI 53590",
+"from": "/christmas-events/sun-prairie-wi"
+},
+{
+"slug": "christkindlmarket-verona-at-century-school-park-wi",
+"raw_name": "Christkindlmarket Verona at Century School Park",
+"town": "Verona",
+"tag": "Christmas market",
+"venue": "Century School Park",
+"street": "309 W Verona Ave",
+"loc": "Verona",
+"zip": "53593",
+"d": [
+[
+"2026-12-11",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"18:00",
+""
+],
+[
+"2026-12-13",
+"15:00",
+"18:00",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Sunday, December 13, 2026, 3 to 6 pm (Hours per Eventbrite; VIP early entry is earlier)",
+"cost": "$5 online or $10 at the gate",
+"free": false,
+"ages": "All ages",
+"body": [
+"Christkindlmarket Verona brings a German style holiday market to Century School Park from December 11 to 13, 2026, with live reindeer, Santa, ice skating and a holiday trolley alongside the vendor booths.",
+"General admission is $5 online or $10 at the gate, children 10 and under are free and VIP early entry is $35. Eventbrite lists 3 to 6 pm each day, while the market&rsquo;s own site mentions VIP early entry, so check the hours before you go."
+],
+"tip": "Buy tickets online to save $5 per person at the gate.",
+"host": [
+"Christkindlmarket Verona",
+"https://www.eventbrite.com/e/christkindlmarket-verona-tickets-1994591829856"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christkindlmarket Verona at Century School Park",
+"ty": "market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "309 W Verona Ave, Verona, WI 53593",
+"from": "/christmas-events/verona-wi"
+},
+{
+"slug": "waunakee-rotary-lights-wi",
+"raw_name": "Waunakee Rotary Lights",
+"town": "Waunakee",
+"tag": "Holiday lights",
+"venue": "Waunakee Village Park",
+"street": "410 E Main St",
+"loc": "Waunakee",
+"zip": "53597",
+"d": [
+[
+"2026-11-22",
+"17:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Sunday, November 22, 2026 to Thursday, December 31, 2026 (nightly), 5 to 9 pm",
+"cost": "Free, donations welcome",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Rotary Club of Waunakee has put on the display for more than 20 years, and greeters meet arriving cars at the park entrance each night.",
+"The lights are on daily from Sunday, November 22 through December 31, 2026, from 5:00 to 9:00 PM. Admission is always free. Goodwill donations are collected by the greeters as you drive in, and the club passes the proceeds along to local organizations, clubs and community activities."
+],
+"tip": "Since you can drive the route or walk it, choose based on the weather and your kids&rsquo; ages: stay in the warm car on bitter nights and save the stroll for a milder one. Keep a few dollars within reach if you would like to give when the greeter waves you in.",
+"host": [
+"Rotary Club of Waunakee",
+"https://www.rotarylightswaunakee.org/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Waunakee Rotary Lights",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "410 E Main St, Waunakee, WI 53597",
+"from": "/christmas-events/waunakee-wi"
+}
+]
+}

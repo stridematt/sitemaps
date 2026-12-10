@@ -159,7 +159,7 @@ for g in C['guides'].values(): heads[g['head'].lower()] += 1; heads[g['wk_head']
 bad = [f'"{h}" used {n} times' for h, n in heads.items() if n > 1]
 bad += [f'"{h}" already won by {C["existing_heads"][h]}' for h in heads if h in C.get('existing_heads', {})]
 seo = {}
-js = os.path.join('/tmp', 'gate_seo.mjs')
+js = os.path.join('/tmp', f'gate_seo_{st}.mjs')   # Dec 9 2026 (Michigan): one file per state, so gates run at once by several agents do not overwrite each other's script
 open(js, 'w').write('''import { readFileSync } from "node:fs";
 import { loadAllMoves, freezeClock } from "%s/worker/test/lib/wkfixture.mjs";
 const M = await import("%s/worker/src/index.js");

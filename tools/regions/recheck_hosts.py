@@ -26,4 +26,4 @@ for e in E:
                 canc=ctx(r'cancel+ed|postponed'), free=bool(re.search(r'\bfree\b', t, re.I)), was_free=e['free'], name=e['n'], g=e.get('from'))
     json.dump(R, open(out, 'w'), indent=0)
     print(code, len(hit), '/', len(up), s[:70], flush=True)
-    time.sleep(1.5)
+    time.sleep(float(os.environ.get('RTT_HOST_SLEEP', '1.5')))   # Dec 9 2026 (Tennessee): 3 s a host when several states run at once

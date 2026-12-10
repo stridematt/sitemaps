@@ -1,0 +1,846 @@
+[
+{
+"slug": "arlington-christmas-parade-tn",
+"city_path": "/christmas-events/arlington-tn"
+},
+{
+"slug": "christmas-on-the-square-in-arlington-tn",
+"city_path": "/christmas-events/arlington-tn"
+},
+{
+"slug": "santa-at-the-crossing-in-forrest-street-park-arlington-tn",
+"city_path": "/christmas-events/arlington-tn"
+},
+{
+"slug": "bartlett-christmas-parade-tn",
+"city_path": "/christmas-events/bartlett-tn"
+},
+{
+"slug": "light-the-night-at-millington-first-baptist-church-tn",
+"city_path": "/christmas-events/bartlett-tn"
+},
+{
+"slug": "munford-christmas-parade-and-tree-lighting-at-veterans-plaza-tn",
+"city_path": "/christmas-events/bartlett-tn"
+},
+{
+"slug": "rolling-around-the-christmas-tree-bartlett-tn",
+"city_path": "/christmas-events/bartlett-tn"
+},
+{
+"slug": "the-nutcracker-at-bpacc-bartlett-tn",
+"city_path": "/christmas-events/bartlett-tn"
+},
+{
+"slug": "brentwood-christmas-tree-lighting-tn",
+"city_path": "/christmas-events/brentwood-tn"
+},
+{
+"slug": "morning-with-santa-brentwood-tn",
+"city_path": "/christmas-events/brentwood-tn"
+},
+{
+"slug": "bristol-chamber-christmas-parade-tn",
+"city_path": "/christmas-events/bristol-tn"
+},
+{
+"slug": "first-fridays-lights-merry-and-bright-bristol-tn",
+"city_path": "/christmas-events/bristol-tn"
+},
+{
+"slug": "asian-lantern-festival-wildlife-wonderland-chattanooga-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "enchanted-garden-of-lights-lookout-mountain-ga",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "family-day-out-holiday-storytime-chattanooga-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "harry-connick-jr-s-the-happy-elf-chattanooga-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "holidays-at-ruby-falls-on-lookout-mountain-chattanooga-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "holly-jolly-jamboree-soddy-daisy-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "lower-elementary-flavor-lab-holiday-granola-chattanooga-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "make-and-play-saturdays-decorate-a-gingerbread-man-chattanooga-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "north-pole-limited-chattanooga-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "red-bank-christmas-parade-and-festival-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "santas-workshop-at-hamilton-place-chattanooga-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "soddy-daisy-christmas-parade-tn",
+"city_path": "/christmas-events/chattanooga-tn"
+},
+{
+"slug": "a-19th-century-christmas-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "a-christmas-of-kindness-sensory-friendly-visit-with-santa-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "apsu-hap-peay-holidays-showcase-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "christmas-light-run-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "christmas-on-the-cumberland-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "cirque-musica-holiday-wonderland-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "downtown-commons-tree-lighting-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "drive-thru-christmas-light-show-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "lighted-christmas-parade-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "live-ice-sculpting-and-movie-night-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "noel-night-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "spiritfest-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "the-great-gingerbuild-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "the-polar-express-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "the-snowflake-special-experience-clarksville-tn",
+"city_path": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "carriage-rides-on-collierville-town-square-tn",
+"city_path": "/christmas-events/collierville-tn"
+},
+{
+"slug": "christmas-in-collierville-saturdays-with-santa-and-model-trains-at-the-depot-tn",
+"city_path": "/christmas-events/collierville-tn"
+},
+{
+"slug": "collierville-49th-annual-christmas-parade-tn",
+"city_path": "/christmas-events/collierville-tn"
+},
+{
+"slug": "collierville-holiday-lights-tour-tn",
+"city_path": "/christmas-events/collierville-tn"
+},
+{
+"slug": "frosty-fest-at-carriage-crossing-collierville-tn",
+"city_path": "/christmas-events/collierville-tn"
+},
+{
+"slug": "music-in-the-gazebo-christmas-concerts-on-collierville-town-square-tn",
+"city_path": "/christmas-events/collierville-tn"
+},
+{
+"slug": "santa-story-time-and-holiday-crafts-at-morton-museum-collierville-tn",
+"city_path": "/christmas-events/collierville-tn"
+},
+{
+"slug": "40th-annual-columbia-christmas-parade-tn",
+"city_path": "/christmas-events/columbia-tn"
+},
+{
+"slug": "first-fridays-merry-makers-market-columbia-tn",
+"city_path": "/christmas-events/columbia-tn"
+},
+{
+"slug": "jolly-holly-days-ice-skating-rink-columbia-tn",
+"city_path": "/christmas-events/columbia-tn"
+},
+{
+"slug": "fairview-christmas-parade-tn",
+"city_path": "/christmas-events/fairview-tn"
+},
+{
+"slug": "gingerbread-house-craft-fairview-tn",
+"city_path": "/christmas-events/fairview-tn"
+},
+{
+"slug": "stories-with-santa-fairview-tn",
+"city_path": "/christmas-events/fairview-tn"
+},
+{
+"slug": "tree-lighting-event-at-fairview-city-hall-tn",
+"city_path": "/christmas-events/fairview-tn"
+},
+{
+"slug": "campbell-station-skate-farragut-tn",
+"city_path": "/christmas-events/farragut-tn"
+},
+{
+"slug": "celebrate-the-season-farragut-tn",
+"city_path": "/christmas-events/farragut-tn"
+},
+{
+"slug": "light-the-park-farragut-tn",
+"city_path": "/christmas-events/farragut-tn"
+},
+{
+"slug": "christmas-tree-lighting-on-the-square-in-franklin-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "craft-a-christmas-card-franklin-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "dickens-of-a-christmas-franklin-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "flashlight-candy-cane-hunt-franklin-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "franklin-christmas-parade-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "franktown-festival-of-lights-franklin-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "gingersnapped-photos-with-santa-and-gingerbread-house-contest-franklin-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "leipers-fork-christmas-parade-franklin-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "reindeer-races-franklin-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "visit-with-santa-franklin-tn",
+"city_path": "/christmas-events/franklin-tn"
+},
+{
+"slug": "a-merry-little-christmas-market-on-the-square-in-gallatin-tn",
+"city_path": "/christmas-events/gallatin-tn"
+},
+{
+"slug": "christmas-at-the-hideaway-at-hieber-farms-gallatin-tn",
+"city_path": "/christmas-events/gallatin-tn"
+},
+{
+"slug": "christmas-at-the-palace-movie-nights-with-santa-photos-gallatin-tn",
+"city_path": "/christmas-events/gallatin-tn"
+},
+{
+"slug": "gallatin-christmas-parade-tn",
+"city_path": "/christmas-events/gallatin-tn"
+},
+{
+"slug": "gallatin-christmas-tree-lighting-on-the-square-tn",
+"city_path": "/christmas-events/gallatin-tn"
+},
+{
+"slug": "portland-christmas-parade-and-gingerbread-village-festival-tn",
+"city_path": "/christmas-events/gallatin-tn"
+},
+{
+"slug": "pro-wrestling-entertainment-christmas-for-kids-portland-tn",
+"city_path": "/christmas-events/gallatin-tn"
+},
+{
+"slug": "the-polar-express-at-the-palace-theater-in-gallatin-tn",
+"city_path": "/christmas-events/gallatin-tn"
+},
+{
+"slug": "white-house-christmas-parade-tn",
+"city_path": "/christmas-events/gallatin-tn"
+},
+{
+"slug": "germantown-holiday-parade-tn",
+"city_path": "/christmas-events/germantown-tn"
+},
+{
+"slug": "germantown-symphony-orchestra-holiday-concert-tn",
+"city_path": "/christmas-events/germantown-tn"
+},
+{
+"slug": "lights-on-the-farm-at-bobby-lanier-farm-park-germantown-tn",
+"city_path": "/christmas-events/germantown-tn"
+},
+{
+"slug": "living-nativity-and-bethlehem-village-at-germantown-baptist-church-tn",
+"city_path": "/christmas-events/germantown-tn"
+},
+{
+"slug": "pancake-breakfast-with-santa-at-riverdale-school-germantown-tn",
+"city_path": "/christmas-events/germantown-tn"
+},
+{
+"slug": "pet-photos-with-santa-and-the-grinch-germantown-tn",
+"city_path": "/christmas-events/germantown-tn"
+},
+{
+"slug": "santa-at-the-depot-at-germantown-train-depot-museum-tn",
+"city_path": "/christmas-events/germantown-tn"
+},
+{
+"slug": "winter-wonderland-at-germantown-community-library-tn",
+"city_path": "/christmas-events/germantown-tn"
+},
+{
+"slug": "candy-cane-village-at-goodlettsville-city-hall-tn",
+"city_path": "/christmas-events/goodlettsville-tn"
+},
+{
+"slug": "goodlettsville-christmas-parade-tn",
+"city_path": "/christmas-events/goodlettsville-tn"
+},
+{
+"slug": "santas-holiday-party-goodlettsville-tn",
+"city_path": "/christmas-events/goodlettsville-tn"
+},
+{
+"slug": "tree-lighting-ceremony-goodlettsville-tn",
+"city_path": "/christmas-events/goodlettsville-tn"
+},
+{
+"slug": "yulefest-at-historic-manskers-station-goodlettsville-tn",
+"city_path": "/christmas-events/goodlettsville-tn"
+},
+{
+"slug": "a-merry-castle-christmas-at-historic-rock-castle-hendersonville-tn",
+"city_path": "/christmas-events/hendersonville-tn"
+},
+{
+"slug": "deck-the-hulls-christmas-boat-parade-hendersonville-tn",
+"city_path": "/christmas-events/hendersonville-tn"
+},
+{
+"slug": "holidayfest-christmas-parade-and-tree-lighting-hendersonville-tn",
+"city_path": "/christmas-events/hendersonville-tn"
+},
+{
+"slug": "meet-santa-at-anderson-park-hendersonville-tn",
+"city_path": "/christmas-events/hendersonville-tn"
+},
+{
+"slug": "santa-land-at-the-streets-of-indian-lake-hendersonville-tn",
+"city_path": "/christmas-events/hendersonville-tn"
+},
+{
+"slug": "santas-holiday-bash-breakfast-with-santa-at-whitten-elementary-hendersonville-tn",
+"city_path": "/christmas-events/hendersonville-tn"
+},
+{
+"slug": "johnson-city-christmas-parade-holly-dolly-christmas-tn",
+"city_path": "/christmas-events/johnson-city-tn"
+},
+{
+"slug": "storytime-with-santa-in-downtown-johnson-city-tn",
+"city_path": "/christmas-events/johnson-city-tn"
+},
+{
+"slug": "christmas-tree-storytime-and-pinecone-tree-craft-kingsport-tn",
+"city_path": "/christmas-events/kingsport-tn"
+},
+{
+"slug": "family-program-christmas-ornaments-kingsport-tn",
+"city_path": "/christmas-events/kingsport-tn"
+},
+{
+"slug": "kids-and-teens-edible-christmas-slime-kingsport-tn",
+"city_path": "/christmas-events/kingsport-tn"
+},
+{
+"slug": "spirit-of-christmas-parade-and-tree-lighting-in-la-vergne-tn",
+"city_path": "/christmas-events/la-vergne-tn"
+},
+{
+"slug": "32nd-annual-christmas-toy-train-show-at-wilson-county-fairgrounds-lebanon-tn",
+"city_path": "/christmas-events/lebanon-tn"
+},
+{
+"slug": "christmas-on-the-square-lebanon-tn",
+"city_path": "/christmas-events/lebanon-tn"
+},
+{
+"slug": "dolly-days-of-christmas-lebanons-annual-christmas-parade-tn",
+"city_path": "/christmas-events/lebanon-tn"
+},
+{
+"slug": "the-dancing-lights-of-christmas-lebanon-tn",
+"city_path": "/christmas-events/lebanon-tn"
+},
+{
+"slug": "appalachian-ballet-company-the-nutcracker-maryville-tn",
+"city_path": "/christmas-events/maryville-tn"
+},
+{
+"slug": "breakfast-with-mrs-claus-at-breedens-orchard-mount-juliet-tn",
+"city_path": "/christmas-events/mount-juliet-tn"
+},
+{
+"slug": "christmas-in-the-park-at-charlie-daniels-park-mount-juliet-tn",
+"city_path": "/christmas-events/mount-juliet-tn"
+},
+{
+"slug": "crafting-with-claus-kids-christmas-craft-party-at-hammer-and-stain-mount-tn",
+"city_path": "/christmas-events/mount-juliet-tn"
+},
+{
+"slug": "irish-christmas-party-and-toy-drive-mt-juliet-tn",
+"city_path": "/christmas-events/mount-juliet-tn"
+},
+{
+"slug": "mt-juliet-christmas-parade-mount-juliet-tn",
+"city_path": "/christmas-events/mount-juliet-tn"
+},
+{
+"slug": "a-charming-christmas-at-cannonsburgh-village-murfreesboro-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "celebrate-christmas-downtown-and-rutherford-county-tree-lighting-murfreesboro-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "christmas-candlelight-tour-of-homes-at-oaklands-mansion-murfreesboro-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "free-photos-with-santa-at-the-rutherford-county-courthouse-murfreesboro-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "holiday-open-house-at-discovery-center-murfreesboro-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "holly-jolly-festival-of-lights-at-lucky-ladd-farms-eagleville-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "murfreesboro-christmas-parade-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "santas-arrival-and-fun-with-santa-at-stones-river-town-centre-murfreesboro-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "the-nutcracker-by-middle-tennessee-sinfonietta-and-sozo-dance-murfreesboro-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "winterfest-ice-skating-at-fountains-at-gateway-murfreesboro-tn",
+"city_path": "/christmas-events/murfreesboro-tn"
+},
+{
+"slug": "nolensville-holiday-parade-tn",
+"city_path": "/christmas-events/nolensville-tn"
+},
+{
+"slug": "nolensville-tree-lighting-tn",
+"city_path": "/christmas-events/nolensville-tn"
+},
+{
+"slug": "storytime-with-santa-and-mrs-claus-in-nolensville-tn",
+"city_path": "/christmas-events/nolensville-tn"
+},
+{
+"slug": "oak-ridge-annual-christmas-parade-tn",
+"city_path": "/christmas-events/oak-ridge-tn"
+},
+{
+"slug": "oak-ridge-tree-lighting-ceremony-tn",
+"city_path": "/christmas-events/oak-ridge-tn"
+},
+{
+"slug": "christmas-tea-party-at-the-historic-sam-davis-home-smyrna-tn",
+"city_path": "/christmas-events/smyrna-tn"
+},
+{
+"slug": "smyrna-christmas-parade-tn",
+"city_path": "/christmas-events/smyrna-tn"
+},
+{
+"slug": "spring-hill-christmas-parade-tn",
+"city_path": "/christmas-events/spring-hill-tn"
+},
+{
+"slug": "springfield-christmas-parade-tn",
+"city_path": "/christmas-events/springfield-tn"
+},
+{
+"slug": "winter-wonderland-at-j-travis-price-park-springfield-tn",
+"city_path": "/christmas-events/springfield-tn"
+},
+{
+"slug": "a-charlie-brown-christmas-live-on-stage-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "a-christmas-carol-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "a-flattop-home-for-the-holidays-oak-ridge-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "an-old-fashioned-appalachian-christmas-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "annual-christmas-parade-oak-ridge-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "appalachian-ballet-the-nutcracker-with-knoxville-symphony-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "blount-county-festival-of-trees-lighting-maryville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "candlelight-christmas-clinton-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "christmas-in-the-cave-oak-ridge-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "christmas-lantern-express-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "dino-days-jurassic-jingle-jam-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "dollywoods-smoky-mountain-christmas-pigeon-forge-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "holly-jolly-day-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "merry-merry-the-library-santa-claus-visit-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "new-years-at-noon-farragut-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "popsicle-gingerbread-house-ornaments-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "roscoe-the-rooster-and-the-christmas-gift-a-visit-with-becky-thomas-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "santa-at-the-sunsphere-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "santas-cozy-cabin-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "talmi-entertainments-nutcracker-magical-christmas-ballet-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "the-best-christmas-pageant-ever-oak-ridge-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "the-elf-on-the-shelf-adventure-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "tree-lighting-ceremony-oak-ridge-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "waffles-with-santa-oak-ridge-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "winter-market-at-biddle-farms-farragut-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "wivk-christmas-parade-knoxville-tn",
+"city_path": "/tennessee-events/knoxville/best-christmas-activities"
+},
+{
+"slug": "a-christmas-carol-at-theatre-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "a-christmas-carol-the-east-shelby-branch-library-a-holiday-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "a-fright-before-christmas-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "ballet-memphis-the-nutcracker-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "breakfast-with-santa-at-the-memphis-zoo-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "christmas-fiesta-at-dixon-gallery-and-gardens-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "christmas-tea-at-chez-philippe-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "deck-the-diamond-holiday-spectacular-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "family-holiday-storytime-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "frost-a-holiday-cirque-extravaganza-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "graceland-christmas-tours-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "ho-ho-holiday-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "holiday-crafts-corner-for-kids-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "holiday-wonders-at-the-garden-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "magic-of-memphis-holiday-concert-at-the-cannon-center-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "memphis-holiday-parade-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "memphis-zoo-lantern-festival-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "noon-years-eve-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "pictures-with-santa-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "santas-wonderland-at-bass-pro-shops-at-the-pyramid-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "soulful-holiday-with-kenneth-jackson-family-edition-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "starry-nights-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "thats-no-moon-death-star-holiday-ornament-craft-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "the-enchanted-forest-festival-of-trees-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "tween-zone-holiday-card-workshop-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "winter-wonderland-memphis-tn",
+"city_path": "/tennessee-events/memphis/best-christmas-activities"
+},
+{
+"slug": "a-christmas-carol-a-live-radio-play-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "ashland-city-christmas-parade-holly-dolly-christmas-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "breakfast-with-santa-at-aquarium-restaurant-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "breakfast-with-santa-at-dave-and-busters-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "breakfast-with-santa-at-rainforest-cafe-opry-mills-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "cookies-with-santa-at-destination-north-pole-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "disneys-frozen-the-musical-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "elf-in-concert-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "elf-movie-night-and-bonfire-at-old-school-farm-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "glow-wild-at-nashville-zoo-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "holiday-central-at-nashville-yards-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "holiday-lights-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "home-alone-in-concert-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "ice-featuring-home-alone-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "jacksonian-christmas-festival-at-tulip-grove-hermitage-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "ken-ludwigs-twas-the-night-before-christmas-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "mistletoe-trail-at-riverbluff-park-ashland-city-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "nashvillage-holiday-market-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "nashville-nights-under-lights-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "nashvilles-nutcracker-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "nutmegs-holiday-kitchen-character-breakfast-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "peter-mayer-stars-and-promises-christmas-concert-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "santa-express-train-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "screenings-on-the-steps-a-christmas-story-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "screenings-on-the-steps-elf-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "screenings-on-the-steps-how-the-grinch-stole-christmas-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "screenings-on-the-steps-the-muppet-christmas-carol-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "screenings-on-the-steps-the-santa-clause-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+},
+{
+"slug": "shop-local-holiday-market-with-santa-nashville-tn",
+"city_path": "/tennessee-events/nashville/best-christmas-activities"
+}
+]

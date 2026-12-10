@@ -347,6 +347,25 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A host's own "in the heart of" phrase came through in a card body. | A small `_FIX` list in the state's `ev_<st>_all.py` rewrites the sentence; the gate's voice check catches it. |
 | Chicago's stored guide was 1.66 MB before any suburb cards. | Check each city guide's stored size first (`?format=json` body); a guide past 1.5 MB takes no suburbs. |
 
+## 12. Learnings (Tennessee, Dec 9 2026)
+
+| What happened | Rule now |
+|---|---|
+| A planned region (Murfreesboro and Lebanon) had 15 upcoming events before the host recheck and 14 after it (a host page was gone). | Size regions after the recheck, not before; a cluster that falls under the floor goes to its nearest city guide or the state guide. |
+| Three states share the 60-a-minute site limit, so the downloads ran at one every 12 seconds (118 pages in about 26 minutes). | Start the download first and do the Search Console pulls and the split while it runs. |
+| WA and IL shipped no D1 card fixes, and `mk_fix_region.py` writes `lat=None` for imported cards with no coordinates. | For imported cards, write only the free-flag SQL from `recheck.json` (`no_free` to NULL, a host's "Free" to 1), as Pennsylvania did. |
+| A Chattanooga card is a Georgia venue (Rock City on Lookout Mountain). | A card can carry its own `st`; `build_region.py` uses it for the address and the Event's `addressRegion`. |
+| Two event pages for one parade (Oak Ridge) slipped past the importer's duplicate rule (different host link and slug). | Compare new cards with the city guide's card ids by name words before building (`tools/regions/tn` notes). |
+| `recheck_hosts.py` slept 1.5 s between hosts. | `RTT_HOST_SLEEP=3` when several states run at once. |
+## 12. Learnings (Michigan pass 1, Dec 9 2026)
+
+| What happened | Rule now |
+|---|---|
+| `gate.py` wrote its Search Console harness to one shared `/tmp/gate_seo.mjs`, and another state's agent had just written it with its own worktree's paths, so a gate could judge one state's titles with another branch's Worker. | The harness is `/tmp/gate_seo_<st>.mjs`, one per state. |
+| A guide's description named a minor event instead of its landmark: the builder tries the long "in and near" lead first, a long landmark name ("The Big, Bright Light Show in Rochester") did not fit beside it, and a shorter name won the tie. | Keep `landmark.name` short, the way people search it ("Rochester Light Show"), and check the description with the `guideSeo` harness before the gate. |
+| One county had 7 upcoming events after the recheck. | Fold it into its neighbor's region (Macomb into Oakland) rather than waiting for the state guide, when the two are one drive. |
+| A town page (`dearborn-heights-mi`) had no `place_id`. | List town pages by path suffix too, then check each against the state. |
+| Two cards D1 stored as free listed no price or a $0 to $5 ticket. | Compare every non-free card with `editions.is_free` and NULL the flag in the state SQL, not only the recheck's `no_free` list. |
 ## 12. Learnings (Colorado, Dec 9 2026)
 
 | What happened | Rule now |
