@@ -1,0 +1,375 @@
+{
+"/washington-events/eastside/best-christmas-activities": [
+{
+"slug": "snowflake-lane-nightly-holiday-parade-bellevue-wa",
+"raw_name": "Snowflake Lane Nightly Holiday Parade",
+"town": "Bellevue",
+"tag": "Nightly holiday parade",
+"venue": "The Bellevue Collection",
+"street": "Bellevue Way NE between NE 4th and NE 8th Streets",
+"loc": "Bellevue",
+"zip": "98004",
+"d": [
+[
+"2026-11-27",
+"19:00",
+"",
+"2026-12-24"
+]
+],
+"when": "Nightly at 7 pm, Friday, November 27 through Thursday, December 24, 2026",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The parade is free and Kemper Development Company opens the free garages at The Bellevue Collection, so families can park and pick a curbside spot along the route."
+],
+"tip": "Claim a spot along Bellevue Way by about 6:40 pm, especially on weekends, and look up when the snow starts falling.",
+"host": [
+"The Bellevue Collection (Kemper Development Company)",
+"https://bellevuecollection.com/SnowflakeLane/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Snowflake Lane Nightly Holiday Parade in Bellevue",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Bellevue Way NE between NE 4th and NE 8th Streets, Bellevue, WA 98004",
+"from": "extra"
+},
+{
+"slug": "redmond-lights-art-light-installations-wa",
+"raw_name": "Redmond Lights Art + Light Installations",
+"town": "Redmond",
+"tag": "Light art walk",
+"venue": "City of Redmond, Downtown Park and Esterra Park",
+"street": "Redmond",
+"loc": "Redmond",
+"zip": "98052",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+"2027-01-04"
+]
+],
+"when": "Daily from Saturday, December 5, 2026 to Monday, January 4, 2027",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Some installations react to people walking past, which makes an after-dinner walk feel like a game for little ones."
+],
+"tip": "Visit after dark on a weeknight in mid-December for the best glow and the smallest crowds.",
+"host": [
+"City of Redmond",
+"https://www.redmond.gov/1139/Redmond-Lights"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Redmond Lights Art + Light Installations",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Redmond, WA 98052",
+"from": "extra"
+},
+{
+"slug": "international-ballet-theatres-the-nutcracker-bellevue-wa",
+"raw_name": "International Ballet Theatre's The Nutcracker",
+"town": "Bellevue",
+"tag": "Holiday show",
+"venue": "Meydenbauer Theatre",
+"street": "11100 NE 6th St",
+"loc": "Bellevue",
+"zip": "98004",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"",
+""
+],
+[
+"2026-12-13",
+"13:00",
+"",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"",
+""
+],
+[
+"2026-12-20",
+"13:00",
+"",
+""
+],
+[
+"2026-12-20",
+"17:00",
+"",
+""
+],
+[
+"2026-12-21",
+"13:00",
+"",
+""
+],
+[
+"2026-12-22",
+"13:00",
+"",
+""
+],
+[
+"2026-12-23",
+"13:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 pm; Saturday, December 12, 2026, 1 pm; Saturday, December 12, 2026, 5 pm; Sunday, December 13, 2026, 1 pm; Friday, December 18, 2026, 6 pm; Saturday, December 19, 2026, 1 pm",
+"cost": "General $70, seniors 60+ $55, youth to age 14 $45",
+"free": false,
+"ages": "Everyone needs a ticket, no babies in arms",
+"body": [
+"International Ballet Theatre stages the classic Nutcracker on its 1892 roots, with full scenery and costumes, professional dancers and students from the company&rsquo;s academy. The show runs about one hour and fifty minutes including a fifteen minute intermission, which suits school age children better than toddlers.",
+"There are twelve performances. Opening night is Friday, Dec 11 at 6 pm, with a second Friday show on Dec 18 at 6 pm. Saturdays Dec 12 and 19 each have shows at 1 pm and 5 pm, Sunday Dec 13 is at 1 pm, and Sunday Dec 20 has shows at 1 pm and 5 pm. Weekday matinees run at 1 pm on Dec 21, 22 and 23. Seating is reserved. Tickets cost $70 for general admission, $55 for seniors and military, and $45 for youth up to age 14. Prices include fees."
+],
+"tip": "Every person attending needs a ticket, including babies. Buy only from the company box office to avoid resale markups.",
+"host": [
+"International Ballet Theatre",
+"https://www.ibtbellevue.com/nutcracker-dec-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "International Ballet Theatre&rsquo;s The Nutcracker in Bellevue",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "11100 NE 6th St, Bellevue, WA 98004",
+"from": "extra"
+},
+{
+"slug": "garden-dlights-bellevue-wa",
+"raw_name": "Garden d'Lights",
+"n": "Garden d&rsquo;Lights at Bellevue Botanical Garden",
+"town": "Bellevue",
+"tag": "Christmas lights",
+"ty": "lights",
+"venue": "Bellevue Botanical Garden",
+"street": "12001 Main Street",
+"loc": "Bellevue",
+"zip": "98005",
+"geo": "12001 Main Street, Bellevue, WA 98005",
+"d": [
+[
+"2026-11-28",
+"16:30",
+"21:30",
+"2027-01-03"
+]
+],
+"when": "Nightly through January 3, 2027 (closed December 25); first entry 4:30 pm, last entry 9 pm, lights out 9:30 pm",
+"cost": "$10 ages 11 and up; kids 10 and under always free",
+"free": false,
+"ages": "All ages; 10 and under free",
+"body": [
+"Bellevue Botanical Garden lights its paths for Garden d&rsquo;Lights every night from November 28 to January 3, including Christmas Eve, New Year&rsquo;s Eve and New Year&rsquo;s Day, and closes on Christmas Day.",
+"First entry is at 4:30 pm, last entry at 9 pm, and the lights go out at 9:30 pm. Tickets are $10 for ages 11 and up, and kids 10 and under are always free."
+],
+"tip": "Kids 10 and under are free every night, so a family with young kids pays only for the grown ups.",
+"host": [
+"Bellevue Botanical Garden",
+"https://bellevuebotanical.org/garden-dlights/"
+],
+"checked": "2026-12-09",
+"signup": "Tickets on the host&rsquo;s page",
+"from_": "extra"
+}
+],
+"/washington-events/central-washington/best-christmas-activities": [
+{
+"slug": "village-of-lights-christmastown-leavenworth-wa",
+"raw_name": "Village of Lights: Christmastown",
+"town": "Leavenworth",
+"tag": "Holiday lights",
+"venue": "Downtown Leavenworth and Front Street Park",
+"street": "800 Front Street",
+"loc": "Leavenworth",
+"zip": "98826",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The 2026 Christmastown festivities run November 27 to December 24 around the Front Street Park gazebo and the Leavenworth Festhalle.",
+"Families can stroll under the lights, catch free live music at the gazebo, meet Santa, Mrs. Claus, Rudolph and Frosty on weekends, and warm up in the Festhalle with kids&rsquo; crafts and story time. Food vendors set up in Front Street Park from 10 am to 7 pm, and the Chamber says weekdays are easier for parking."
+],
+"tip": "Midweek visits are easier for parking, and the free Link Bus runs from the park and ride behind Safeway.",
+"host": [
+"Leavenworth Chamber of Commerce",
+"https://leavenworth.org/christmastown/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Village of Lights: Christmastown in Leavenworth",
+"ty": "lights history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "800 Front Street, Leavenworth, WA 98826",
+"from": "extra"
+}
+],
+"/washington-events/best-christmas-activities": [
+{
+"slug": "christmas-ships-parade-vancouver-wa",
+"raw_name": "Christmas Ships Parade",
+"town": "Vancouver",
+"tag": "Holiday parade",
+"venue": "Vancouver Waterfront Park and Grant Street Pier",
+"street": "695 Waterfront Way",
+"loc": "Vancouver",
+"zip": "98660",
+"d": [
+[
+"2026-12-10",
+"19:00",
+"22:00",
+""
+],
+[
+"2026-12-11",
+"19:00",
+"22:00",
+""
+],
+[
+"2026-12-12",
+"19:00",
+"22:00",
+""
+],
+[
+"2026-12-15",
+"19:00",
+"22:00",
+""
+],
+[
+"2026-12-16",
+"19:00",
+"22:00",
+""
+],
+[
+"2026-12-17",
+"19:00",
+"22:00",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"22:00",
+""
+]
+],
+"when": "Tuesdays to Saturdays through December 18, 2026, 7 to 10 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Dozens of lighted boats sail the Columbia River past the Vancouver Waterfront every Tuesday to Saturday evening until December 18, a free tradition of nearly 70 years.",
+"Visit Vancouver WA says the boats show best from Vancouver Waterfront Park, Grant Street Pier and the Waterfront Renaissance Trail, between about 7 and 9 pm."
+],
+"tip": "The Waterfront Renaissance Trail gives the kids room to walk while you wait for the boats.",
+"host": [
+"Visit Vancouver WA (Christmas Ships Parade on the Columbia River)",
+"https://www.visitvancouverwa.com/series/christmas-ships-parade-2026/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Ships Parade in Vancouver",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "695 Waterfront Way, Vancouver, WA 98660",
+"from": "extra"
+}
+],
+"/washington-events/south-king-county/best-christmas-activities": [
+{
+"slug": "family-gingerbread-cookie-decorating-des-moines-wa",
+"raw_name": "Family Gingerbread Cookie Decorating",
+"town": "Des Moines",
+"tag": "Holiday crafts",
+"venue": "Des Moines Library",
+"street": "21620 11th Avenue S",
+"loc": "Des Moines",
+"zip": "98198",
+"d": [
+[
+"2026-12-11",
+"15:30",
+"16:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 3:30 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages; children must be with an adult",
+"body": [
+"A family gingerbread cookie decorating hour at the King County Library System&rsquo;s Des Moines branch.",
+"The library&rsquo;s event page has the time, 3:30 to 4:30 pm, and says whether to register first."
+],
+"tip": "Arrive right at 3:30 p.m., because supplies are first come, first served and there is no registration.",
+"host": [
+"King County Library System",
+"https://kcls.bibliocommons.com/events/6adae1c9ebad220045476744"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Gingerbread Cookie Decorating in Des Moines",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "21620 11th Avenue S, Des Moines, WA 98198",
+"from": "extra"
+}
+]
+}

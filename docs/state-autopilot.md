@@ -324,3 +324,15 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
   reverted to published within a minute or two. Create guide posts after the merge and SQL, published.
 - **A stale `window.RRP`** from an earlier load in the same tab keeps the old functions. Load the helper fresh
   (`delete window.RRP`) at the commit you are publishing from.
+
+## 10. Learnings (Washington, Dec 9 2026)
+
+| What happened | Rule now |
+|---|---|
+| `-wa` is both Washington State and Western Australia (`perth-wa`, `mandurah-wa`, `bunbury-wa`, place `AU-WA`); `rfLiveCities` matched by suffix only, so Washington guides would have offered Perth's Christmas Live videos. | Select a state's town pages by `place_id LIKE 'US-<ST>/%'`, not by slug suffix; `rfLiveCities` leaves Western Australia out of `-wa`; the redirect test checks foreign look-alikes stay put (`waredirects.test.mjs`). |
+| The importer's duplicate rule (same host link and first date) dropped Leavenworth's Village of Lights as a copy of Christmastown at the Festhalle, a different event on the same Chamber page. | Read `events_left.json` for "already on a guide" and restore real events by hand (`wa/ev_extra.py`). |
+| The voice filter turned the band "Magical Strings" into "Festive Strings". | Restore proper names after import and list them in `allow_magic`. |
+| A city guide already carried a suburb's headline events (Seattle had Snowflake Lane and Garden d'Lights), so the importer skipped them and the new region had no lead. | Reuse those cards on the region guide too; the weekend pool keeps each event once. |
+| An event page carried only its first night (Garden d'Lights). | Build that card from the host's page. |
+| A street name with a state in it (E Indiana Ave) failed the leak check. | `gate.py` ignores a state name followed by a street word. |
+| Downloading 287 event pages at the shared 8-a-minute budget took about 40 minutes. | Start the download first and do the Search Console and split work while it runs. |

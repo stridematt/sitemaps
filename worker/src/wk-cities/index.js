@@ -83,6 +83,12 @@ import massachusettsMa from "./massachusetts-ma.js";
 import wakeCountyNc from "./wake-county-nc.js";
 import concordLakeNormanNc from "./concord-lake-norman-nc.js";
 import northCarolinaNc from "./north-carolina-nc.js";
+// Dec 9 2026: Washington guides (state autopilot)
+import eastsideWa from "./eastside-wa.js";
+import northSoundWa from "./north-sound-wa.js";
+import southKingCountyWa from "./south-king-county-wa.js";
+import centralWashingtonWa from "./central-washington-wa.js";
+import washingtonWa from "./washington-wa.js";
 import riversideCa from "./riverside-ca.js";
 import sacramentoCa from "./sacramento-ca.js";
 import saintPaulMn from "./saint-paul-mn.js";
@@ -125,6 +131,7 @@ import venturaCountyCa from "./ventura-county-ca.js";
 import eastBayCa from "./east-bay-ca.js";
 import triValleyCa from "./tri-valley-ca.js";
 import montereyBayCa from "./monterey-bay-ca.js";
+import californiaCa from "./california-ca.js";
 import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
 import salemMidValleyOr from "./salem-mid-valley-or.js";
 import eugeneSpringfieldOr from "./eugene-springfield-or.js";
@@ -253,11 +260,18 @@ export const WK_CITIES = [
   wakeCountyNc,
   concordLakeNormanNc,
   northCarolinaNc,
+  eastsideWa,
+  northSoundWa,
+  southKingCountyWa,
+  centralWashingtonWa,
+  washingtonWa,
 ];
 // Dec 9 2026: Texas pass 1 region guides (docs/texas-regions.md), registered after every other city (a guide added mid-list
 // shifts other cities' wording). Pushed here, apart from the list, so other states' branches that add to the list merge cleanly.
 WK_CITIES.push(midCitiesTx, friscoMckinneyTx, dentonLewisvilleTx, rockwallGarlandTx, waxahachieCedarHillTx);
 // Dec 9 2026: California pass 2 region guides (docs/california-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(eastBayCa, triValleyCa, montereyBayCa);
+// Dec 9 2026: the California state guide (pass 3), after every other California guide.
+WK_CITIES.push(californiaCa);
 // Dec 9 2026: Pennsylvania pass 1 region guides (docs/pennsylvania-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(philadelphiaSuburbsPa, lehighValleyPa);

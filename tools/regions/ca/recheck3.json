@@ -1,0 +1,50 @@
+{
+ "_": "Dec 9 2026: each imported pass 3 host page reopened in the browser, as recheck.json for pass 1. \"Sold out\" hits about a previous year or one seating stay; the Sutter County Museum party is carried (its online tickets are sold out; the host page says more after that line).",
+ "checked": "2026-12-09",
+ "dropped": {
+  "santas-cinema-party-at-park-cinemas-paso-robles-ca": "sold out on Eventbrite",
+  "free-photos-with-santa-in-roseville-ca": "sold out on Eventbrite",
+  "gingerbread-house-factory-roseville-ca": "sold out on the city page",
+  "holiday-family-night-at-the-visalia-center-ca": "host page gone (page not found)",
+  "trades-united-for-kids-holiday-toy-drive-modesto-ca": "sold out, sales ended"
+ },
+ "carried": [
+  "holiday-block-party-at-non-profit-row-truckee-ca",
+  "ken-ludwigs-twas-the-night-before-christmas-at-the-general-gomez-art-auburn-ca",
+  "the-davis-childrens-nutcracker-ca",
+  "santas-whistlestop-adventure-train-at-oak-station-folsom-ca",
+  "santas-wonderland-at-bass-pro-shops-rocklin-ca",
+  "yuba-city-christmas-stroll-ca",
+  "dinubas-holiday-marketplace-ca",
+  "fire-department-holiday-family-movie-night-los-banos-ca",
+  "holiday-magic-train-at-yosemite-mountain-sugar-pine-railroad-fish-camp-ca",
+  "a-nutty-nutcracker-at-selma-arts-center-ca",
+  "the-nutcracker-at-hutchins-street-square-lodi-ca",
+  "cookie-decorating-ceres-ca",
+  "family-movie-night-the-polar-express-salida-ca",
+  "mini-snow-globes-riverbank-ca",
+  "winter-ornament-decorating-newman-ca",
+  "childrens-holiday-party-at-the-sutter-county-museum-yuba-city-ca"
+ ],
+ "no_free": [
+  "a-magical-blvd-christmas-lancaster-ca",
+  "antelope-valley-christmas-parade-on-palmdale-blvd-ca",
+  "holiday-block-party-at-non-profit-row-truckee-ca",
+  "rle-hometown-christmas-light-parade-in-rio-linda-ca",
+  "holiday-procession-of-lights-in-orangevale-ca",
+  "santas-wonderland-at-bass-pro-shops-rocklin-ca",
+  "the-rocklin-great-gingerbread-build-off-ca",
+  "woodland-holiday-parade-on-main-ca",
+  "dinubas-holiday-marketplace-ca",
+  "fowler-christmas-party-family-night-ca",
+  "storytime-with-santa-and-the-grinch-hanford-ca",
+  "kingsburg-kids-craft-gingerbread-train-ca",
+  "fire-department-holiday-family-movie-night-los-banos-ca",
+  "reedley-visit-with-santa-ca",
+  "tulare-county-sheriffs-winter-wonderland-ca",
+  "cookie-decorating-ceres-ca",
+  "family-movie-night-the-polar-express-salida-ca",
+  "mini-snow-globes-riverbank-ca",
+  "winter-ornament-decorating-newman-ca"
+ ]
+}
