@@ -224,7 +224,9 @@ assert.match(d.querySelector(".s-gx .s-h").textContent, /The Best Christmas Expe
 assert.ok(opts[0].classList.contains("s-xp") && /Book/.test(opts[0].textContent) && /\$25/.test(opts[0].textContent), "a card with price and a Book button");
 assert.equal(opts[0].getAttribute("rel"), "sponsored nofollow noopener"); assert.equal(opts[0].getAttribute("target"), "_blank", "booking rows open a new tab (Dec 9 2026)");
 assert.ok(opts[0].querySelector(".s-tg--ad"), "still marked as a partner");
-const firstOther = opts.find((o) => o.getAttribute("data-t") !== "book");
+const firstOther = opts.find((o) => !/^(book|hub)$/.test(o.getAttribute("data-t")));
+const hubRow = opts.find((o) => o.getAttribute("data-t") === "hub");
+assert.ok(hubRow && /^\/experiences(#santa)?$/.test(hubRow.getAttribute("href")), "the experiences group ends with a link to the /experiences hub, at the Santa section for a Santa search (Dec 10 2026)");
 assert.equal(input.getAttribute("aria-activedescendant"), firstOther.id, "Enter still goes to the first guide or event, not a booking page");
 assert.ok(d.querySelector('#rtt-ss-l [role="group"][aria-labelledby]'), "grouped with labels");
 assert.equal(firstOther.getAttribute("data-t"), "train", "Christmas trains come right after the experiences");
