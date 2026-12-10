@@ -1,7 +1,7 @@
 {
  "st": "wi",
  "state": "Wisconsin",
- "publish_day": "2026-12-10",
+ "publish_day": "2026-12-11",
  "neighbors": [
   "Illinois",
   "Minnesota",
@@ -11,24 +11,37 @@
  "_neighbors": "Illinois for the state line at Beloit; Michigan for Lake Michigan.",
  "existing_heads": {
   "christmas events milwaukee": "/wisconsin-events/milwaukee/best-christmas-activities",
-  "polar express green bay": "/christmas-train-rides/wisconsin/polar-express-train-ride-green-bay"
+  "polar express green bay": "/christmas-train-rides/wisconsin/polar-express-train-ride-green-bay",
+  "christmas train wisconsin": "/blog/christmas-train-ride-wisconsin",
+  "christmas village irvine park": "/christmas-events/christmas-village-in-irvine-park-chippewa-falls-wi",
+  "carnival of lights caledonia": "/christmas-events/wisconsin-christmas-carnival-of-lights-caledonia-wi",
+  "christmas events madison": "/wisconsin-events/madison/best-christmas-activities",
+  "christmas events green bay": "/wisconsin-events/green-bay/best-christmas-activities",
+  "christmas events janesville": "/wisconsin-events/janesville/best-christmas-activities"
  },
  "new_events": [],
  "towns": [
   "appleton",
+  "baraboo",
+  "beaver-dam",
   "beloit",
   "brookfield",
   "de-pere",
   "deforest",
   "delafield",
   "east-troy",
+  "eau-claire",
   "edgerton",
   "fitchburg",
   "green-bay",
   "greenfield",
+  "hammond",
   "hartland",
   "howard",
+  "hudson",
   "janesville",
+  "kenosha",
+  "la-crosse",
   "lake-geneva",
   "madison",
   "manitowoc",
@@ -42,10 +55,12 @@
   "oak-creek",
   "oconomowoc",
   "oshkosh",
+  "racine",
   "spring-green",
   "stoughton",
   "sun-prairie",
   "verona",
+  "watertown",
   "waunakee",
   "whitewater"
  ],
@@ -90,42 +105,41 @@
    "delafield",
    "hartland",
    "oconomowoc"
+  ],
+  "/wisconsin-events/best-christmas-activities": [
+   "eau-claire",
+   "baraboo",
+   "hudson",
+   "hammond",
+   "la-crosse",
+   "kenosha",
+   "racine",
+   "watertown",
+   "beaver-dam"
   ]
  },
  "compare_dirs": [
+  "tools/regions/wi/pages",
+  "tools/regions/oh/pages",
+  "tools/regions/mi/pages",
   "tools/regions/il/pages",
-  "tools/regions/va/pages",
-  "tools/regions/al/pages",
-  "tools/regions/ma/pages",
-  "tools/regions/pa/pages"
+  "tools/regions/mo/pages",
+  "tools/regions/az/pages"
  ],
  "allow_magic": [],
  "allow_names": [
   "The Washington House",
   "Washington House"
  ],
- "recheck": "recheck.json",
+ "recheck": "recheck2.json",
  "guides": {
-  "madison": {
-   "file": "pages/madison-guide.html",
-   "path": "/wisconsin-events/madison/best-christmas-activities",
-   "head": "christmas events madison",
-   "wk_head": "christmas events this weekend madison",
-   "h1": "Christmas Events in Madison and Dane County for Kids, Families and Couples (2026)"
-  },
-  "green-bay": {
-   "file": "pages/green-bay-guide.html",
-   "path": "/wisconsin-events/green-bay/best-christmas-activities",
-   "head": "christmas events green bay",
-   "wk_head": "christmas events this weekend green bay",
-   "h1": "Christmas Events in Green Bay, Appleton and the Fox Cities for Kids, Families and Couples (2026)"
-  },
-  "janesville": {
-   "file": "pages/janesville-guide.html",
-   "path": "/wisconsin-events/janesville/best-christmas-activities",
-   "head": "christmas events janesville",
-   "wk_head": "christmas events this weekend janesville",
-   "h1": "Christmas Events in Janesville, Beloit and Lake Geneva for Kids, Families and Couples (2026)"
+  "wisconsin": {
+   "file": "pages/wisconsin-guide.html",
+   "path": "/wisconsin-events/best-christmas-activities",
+   "head": "christmas events wisconsin",
+   "wk_head": "christmas events this weekend wisconsin",
+   "h1": "Christmas Events in Wisconsin for Kids, Families and Couples (2026): Eau Claire, the Dells, Kenosha and Every Region"
   }
- }
+ },
+ "_pass1": "Pass 1 (Dec 9 2026, PR #1005) gated the Madison, Green Bay and Janesville guides and the Milwaukee cards with this file; pass 2 (Dec 10) gates the state guide and compares it with the pass 1 guides (compare_dirs)."
 }

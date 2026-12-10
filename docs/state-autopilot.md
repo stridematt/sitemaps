@@ -411,3 +411,11 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A reused lead event's page carried only its first date (WinterFest at Kings Island), so the importer called it over. | Leave such a page off the state guide rather than guess its dates; fix the event page in its own pass. |
 | City guides filed every new suburb card under "Beyond Cleveland" on the weekend page. | Add areas for the suburbs to the city's `wk-cities` file (before the fallback, appended to `order`) and rerun its test. |
 | Pass 2 moved towns from the live state guide to two new region guides; with plain `guardMerge` their town pages would have answered 410 between the deploy and the publish. | `RTT_GUARD_FALLBACK[newGuide] = oldGuide` in `worker/src/index.js`: a guarded town goes to the old guide until the new one answers 200 (`ohredirects.test.mjs`). |
+## 19. Learnings (Wisconsin pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Five pass 1 town pages were marked live again in D1 hours after the merge SQL ran (no events on them). | Before a later pass, list the state's live town pages again and set any that came back to gone in that pass's SQL. |
+| `gate.py` compared a later pass's guide with itself when its folder was in `compare_dirs`. | `gate.py` skips the pages it is gating when it walks `compare_dirs`, so a pass can compare with the state's earlier guides in the same folder. |
+| A state guide's reused region cards had been carried (not read) in pass 1, so they failed the 7-day check a day later. | Recheck the reused cards' hosts in the state pass too and date only those. |
+

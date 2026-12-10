@@ -11436,6 +11436,13 @@ Object.assign(VA_GUIDE_NAMES, { "/wisconsin-events/madison/best-christmas-activi
   "/wisconsin-events/green-bay/best-christmas-activities": "Green Bay and the Fox Cities", "/wisconsin-events/janesville/best-christmas-activities": "Janesville, Beloit and Lake Geneva",
   "/wisconsin-events/milwaukee/best-christmas-activities": "Milwaukee" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:wisconsin|"));   // Wisconsin guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Wisconsin pass 2; docs/wisconsin-regions.md): the state guide takes every town page pass 1
+   left (the west, Baraboo and the Dells, Kenosha, Racine, Watertown, Beaver Dam), and /christmas-events/wisconsin goes to it,
+   each redirect waiting until the guide is live (guardMerge). */
+guardMerge("wi", {
+  "/wisconsin-events/best-christmas-activities": ["eau-claire", "baraboo", "hudson", "hammond", "la-crosse", "kenosha", "racine", "watertown", "beaver-dam"]
+}, "wisconsin", "/wisconsin-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/wisconsin-events/best-christmas-activities": "Wisconsin" });
 /* Dec 9 2026 (Matt, state autopilot; docs/missouri-regions.md): Missouri's 28 town pages and the old state page go to the
    Missouri guides, each redirect waiting until its guide is live (guardMerge). The Kansas City suburbs get a region guide (the
    Kansas City guide is past 1 MB); the St. Louis and Springfield city guides take their suburbs; Branson, Joplin, Columbia and
