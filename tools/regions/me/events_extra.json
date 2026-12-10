@@ -1,0 +1,60 @@
+{
+"/maine-events/best-christmas-activities": [
+{
+"slug": "north-pole-express-boothbay-me",
+"raw_name": "North Pole Express",
+"town": "Boothbay",
+"tag": "Christmas train",
+"venue": "Boothbay Railway Village Museum",
+"street": "586 Wiscasset Rd",
+"loc": "Boothbay",
+"zip": "04537",
+"d": [
+[
+"2026-12-12",
+"10:45",
+"16:30",
+""
+],
+[
+"2026-12-13",
+"10:45",
+"16:30",
+""
+],
+[
+"2026-12-19",
+"10:45",
+"16:30",
+""
+],
+[
+"2026-12-20",
+"10:45",
+"16:30",
+""
+]
+],
+"when": "Saturdays and Sundays, December 12, 13, 19 and 20, 2026; trains from 10:45 am, grounds open 10:30 am to 4:30 pm",
+"cost": "$21 a person ages 3 and up; under 3 free on a lap",
+"free": false,
+"ages": "All ages; under 3 ride free on a lap",
+"body": [
+"The Boothbay Railway Village Museum runs its North Pole Express on Saturdays and Sundays, December 12, 13, 19 and 20, 2026. Families start in the 1912 Freeport Station by the wood stove, write a letter to Santa, then ride the village train through grounds dressed as a winter forest.",
+"At Thorndike Station, the North Pole, Santa climbs aboard to greet everyone, and every child gets a keepsake. The grounds are open 10:30 am to 4:30 pm, and trains leave eight times a day from 10:45 am. Tickets are $21 for everyone 3 and up, sold only online and in advance."
+],
+"tip": "Tickets are online only, so we would book before the drive; check in at Freeport Station as soon as you arrive.",
+"host": [
+"Boothbay Railway Village",
+"https://railwayvillage.org/north-pole-express/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "North Pole Express in Boothbay",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "586 Wiscasset Rd, Boothbay, ME 04537",
+"from": "/christmas-events/boothbay-me"
+}
+]
+}
