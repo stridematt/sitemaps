@@ -136,6 +136,10 @@ export const FLAGSHIP_PAGES = [
   "/georgia-events/best-christmas-activities",
   "/kansas-events/johnson-county/best-christmas-activities",
   "/kansas-events/best-christmas-activities",
+  // Dec 10 2026: Louisiana (state autopilot): two region guides and the state guide (docs/louisiana-regions.md)
+  "/louisiana-events/northshore/best-christmas-activities",
+  "/louisiana-events/acadiana/best-christmas-activities",
+  "/louisiana-events/best-christmas-activities",
   // Dec 10 2026: New York pass 1 (state autopilot): three region guides around New York City (docs/new-york-regions.md)
   // Dec 10 2026: Indiana (state autopilot): three region guides and the state guide (docs/indiana-regions.md)
   "/indiana-events/hamilton-county/best-christmas-activities",
