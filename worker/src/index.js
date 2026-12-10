@@ -11268,6 +11268,18 @@ Object.assign(VA_GUIDE_NAMES, { "/washington-events/best-christmas-activities": 
   "/washington-events/north-sound/best-christmas-activities": "Everett and the North Sound", "/washington-events/south-king-county/best-christmas-activities": "Kent and South King County",
   "/washington-events/central-washington/best-christmas-activities": "Leavenworth and Central Washington", "/washington-events/seattle/best-christmas-activities": "Seattle",
   "/washington-events/tacoma/best-christmas-activities": "Tacoma" });
+/* Dec 9 2026 (Matt, state autopilot pass 1, the east; docs/pennsylvania-regions.md): 21 town pages in Chester, Delaware,
+   Montgomery and Bucks counties and the Lehigh Valley go to two region guides, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/pennsylvania and the rest of the state wait for pass 2. Kept apart from the other states'
+   blocks so concurrent state branches merge cleanly. */
+guardMerge("pa", {
+  "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": ["west-chester", "wayne", "malvern", "media", "chadds-ford", "kennett-square", "downingtown", "havertown", "king-of-prussia", "norristown", "abington", "lansdale", "pottstown", "doylestown", "new-hope", "levittown", "newtown", "perkasie"],
+  "/pennsylvania-events/lehigh-valley/best-christmas-activities": ["allentown", "bethlehem", "easton"]
+});
+Object.assign(VA_GUIDE_NAMES, { "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": "Philadelphia Suburbs",
+  "/pennsylvania-events/lehigh-valley/best-christmas-activities": "Allentown and the Lehigh Valley", "/pennsylvania-events/philadelphia/best-christmas-activities": "Philadelphia",
+  "/pennsylvania-events/lancaster/best-christmas-activities": "Lancaster", "/pennsylvania-events/pittsburgh/best-christmas-activities": "Pittsburgh" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:pennsylvania|"));   // Pennsylvania guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
