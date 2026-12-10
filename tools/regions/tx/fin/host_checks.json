@@ -1,0 +1,4976 @@
+{
+"christmas-at-the-farm-abilene-tx": {
+"url": "https://dentonvalleyfarms.com/christmas-1",
+"code": "200",
+"len": 13833,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas at the Farm in Abilene",
+"g": "/christmas-events/abilene-tx"
+},
+"christmas-celebration-at-the-abilene-zoo-tx": {
+"url": "https://abilenezoo.org/upcoming-events/",
+"code": "200",
+"len": 1756,
+"up": [
+"2026-12-11",
+"2026-12-23"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Celebration at the Abilene Zoo",
+"g": "/christmas-events/abilene-tx"
+},
+"christmas-lane-abilene-tx": {
+"url": "https://www.abilenevisitors.com/blog/experience-the-magic-of-the-holidays-in-abilene-a-festive-event-guide/",
+"code": "200",
+"len": 12241,
+"up": [
+"2026-12-04",
+"2026-12-23"
+],
+"hit": [
+"2026-12-04"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas Lane in Abilene",
+"g": "/christmas-events/abilene-tx"
+},
+"winter-lightfest-abilene-tx": {
+"url": "https://unitedwayabilene.org/winterlightfest/",
+"code": "200",
+"len": 5925,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [
+"2026-12-11",
+"2026-12-13",
+"2026-12-18",
+"2026-12-20",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Winter Lightfest in Abilene",
+"g": "/christmas-events/abilene-tx"
+},
+"white-christmas-amarillo-tx": {
+"url": "https://amarillolittletheatre.org/current-season/",
+"code": "200",
+"len": 8360,
+"up": [
+"2026-12-03",
+"2026-12-20"
+],
+"hit": [
+"2026-12-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "White Christmas in Amarillo",
+"g": "/christmas-events/amarillo-tx"
+},
+"second-saturday-holiday-craft-program-brownsville-tx": {
+"url": "https://www.brownsvillehistory.org/",
+"code": "200",
+"len": 9018,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Second Saturday: Holiday Craft Program in Brownsville",
+"g": "/christmas-events/brownsville-tx"
+},
+"south-padre-island-lighted-boat-parade-tx": {
+"url": "https://visitsouthpadreisland.com/boatparade/",
+"code": "403",
+"len": 232,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "South Padre Island Lighted Boat Parade",
+"g": "/christmas-events/brownsville-tx"
+},
+"downtown-bryan-lighted-parade-tx": {
+"url": "https://www.destinationbryan.com/events/annual/lighted-parade/",
+"code": "200",
+"len": 5705,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Downtown Bryan Lighted Parade",
+"g": "/christmas-events/bryan-tx"
+},
+"christmas-in-the-park-lights-on-college-station-tx": {
+"url": "https://www.cstx.gov/parks-recreation-culture/events/community-events/christmas-in-the-park/",
+"code": "200",
+"len": 7833,
+"up": [
+"2026-11-26",
+"2027-01-01"
+],
+"hit": [
+"2026-11-26",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas in the Park: Lights On in College Station",
+"g": "/christmas-events/college-station-tx"
+},
+"a-sweet-small-town-christmas-denison-tx": {
+"url": "https://discoverdenison.com/event/small-town-christmas/2136/",
+"code": "403",
+"len": 247,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Sweet Small Town Christmas in Denison",
+"g": "/christmas-events/denison-tx"
+},
+"christmas-story-time-and-santa-visit-denison-tx": {
+"url": "https://www.denisontx.gov/Calendar.aspx?EID=2913",
+"code": "200",
+"len": 1859,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Story Time and Santa Visit in Denison",
+"g": "/christmas-events/denison-tx"
+},
+"denison-on-ice-tx": {
+"url": "https://www.denisontx.gov/511/Denison-On-Ice",
+"code": "200",
+"len": 2527,
+"up": [
+"2026-11-21",
+"2027-01-03"
+],
+"hit": [
+"2026-11-21",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Denison on Ice",
+"g": "/christmas-events/denison-tx"
+},
+"tour-of-trees-denison-tx": {
+"url": "https://discoverdenison.com/event/tour-of-trees/2131/",
+"code": "403",
+"len": 240,
+"up": [
+"2026-12-01",
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Tour of Trees in Denison",
+"g": "/christmas-events/denison-tx"
+},
+"wonders-of-winter-denison-tx": {
+"url": "https://discoverdenison.com/event/wonders-of-winter/2135/",
+"code": "403",
+"len": 244,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Wonders of Winter in Denison",
+"g": "/christmas-events/denison-tx"
+},
+"la-feria-sesame-street-christmas-parade-tx": {
+"url": "https://www.cityoflaferia.com/2026/11/06/christmas-parade/",
+"code": "200",
+"len": 2531,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "La Feria Sesame Street Christmas Parade",
+"g": "/christmas-events/harlingen-tx"
+},
+"grinch-fest-huntsville-tx": {
+"url": "https://www.huntsvilletx.gov/Calendar.aspx?EID=12364",
+"code": "200",
+"len": 2410,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Grinch Fest in Huntsville",
+"g": "/christmas-events/huntsville-tx"
+},
+"pictures-and-cookies-with-santa-huntsville-tx": {
+"url": "https://www.huntsvilletx.gov/Calendar.aspx?EID=12363",
+"code": "200",
+"len": 2241,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Pictures and Cookies with Santa in Huntsville",
+"g": "/christmas-events/huntsville-tx"
+},
+"holly-jolly-holiday-party-humble-tx": {
+"url": "https://hcpl.bibliocommons.com/events/6adce421901b02002cc4da90",
+"code": "200",
+"len": 4100,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holly Jolly Holiday Party in Humble",
+"g": "/christmas-events/atascocita-tx"
+},
+"homestead-for-the-holidays-at-jesse-h-jones-park-and-nature-center-humble-tx": {
+"url": "https://www.pct3.com/Explore/Events-Registration/Event-Calendar/EventID/6623/Homestead-for-the-Holidays-Jesse-H-Jones-Park-Nature-Center",
+"code": "200",
+"len": 2566,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Homestead for the Holidays at Jesse H. Jones Park and Nature Center in Humble",
+"g": "/christmas-events/atascocita-tx"
+},
+"midwinter-melodies-and-polar-express-steam-at-atascocita-branch-humble-tx": {
+"url": "https://hcpl.bibliocommons.com/v2/events/6b0762392c9511004534a715",
+"code": "200",
+"len": 5769,
+"up": [
+"2026-12-12",
+"2026-12-14"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Midwinter Melodies and Polar Express STEAM at Atascocita Branch Library in Humble",
+"g": "/christmas-events/atascocita-tx"
+},
+"pancakes-with-santa-and-frosty-at-the-pentecostal-church-of-atascocita-humble-tx": {
+"url": "https://www.atascocitaupc.com/event-detail?mc-slug=24371549-2026-12-12-pancakes-with-santa-and-frosty",
+"code": "200",
+"len": 1280,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Pancakes with Santa and Frosty at The Pentecostal Church of Atascocita in Humble",
+"g": "/christmas-events/atascocita-tx"
+},
+"winter-wonderland-at-houston-northeast-church-humble-tx": {
+"url": "https://www.houstonnortheast.org/christmas",
+"code": "200",
+"len": 4341,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Winter Wonderland at Houston Northeast Church in Humble",
+"g": "/christmas-events/atascocita-tx"
+},
+"downtown-conroe-christmas-parade-tx": {
+"url": "https://downtownconroe.org/christmas-parade",
+"code": "200",
+"len": 4135,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Downtown Conroe Christmas Parade",
+"g": "/christmas-events/conroe-tx"
+},
+"toby-powell-conroe-christmas-celebration-tx": {
+"url": "https://www.cityofconroe.org/services/parks_recreation/special_events/toby_powell_christmas_celebration.php",
+"code": "200",
+"len": 5976,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Toby Powell Conroe Christmas Celebration",
+"g": "/christmas-events/conroe-tx"
+},
+"christmas-tree-lighting-at-juergens-hall-community-center-cypress-tx": {
+"url": "https://www.pct3.com/Explore/Events-Registration/Event-Calendar/EventID/6647/CRC/336201CE81BC5746D828C8A5F954CE76",
+"code": "200",
+"len": 2559,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Tree Lighting at Juergen&rsquo;s Hall Community Center in Cypress",
+"g": "/christmas-events/cypress-tx"
+},
+"santa-in-pajamas-at-play-street-museum-cypress-tx": {
+"url": "https://book.playstreetmuseum.com/p/n/G7TLB2rJ",
+"code": "200",
+"len": 3214,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa in Pajamas at Play Street Museum Cypress",
+"g": "/christmas-events/cypress-tx"
+},
+"baytowns-holiday-hangout-tx": {
+"url": "https://baytown.org/1343",
+"code": "200",
+"len": 6990,
+"up": [
+"2026-12-03",
+"2027-01-05"
+],
+"hit": [
+"2026-12-03",
+"2027-01-05"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Baytown&rsquo;s Holiday Hangout",
+"g": "/christmas-events/baytown-tx"
+},
+"santa-photos-and-storytime-at-holiday-hangout-baytown-tx": {
+"url": "https://baytown.org/1343",
+"code": "200",
+"len": 6990,
+"up": [
+"2026-12-10",
+"2026-12-12",
+"2026-12-17"
+],
+"hit": [
+"2026-12-10",
+"2026-12-12",
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa Photos and Storytime at Holiday Hangout in Baytown",
+"g": "/christmas-events/baytown-tx"
+},
+"the-muppet-christmas-carol-at-lee-college-performing-arts-center-baytown-tx": {
+"url": "https://leepac.na.ticketsearch.com/sales/salesevent/40514",
+"code": "200",
+"len": 114,
+"up": [
+"2026-12-17"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Muppet Christmas Carol at Lee College Performing Arts Center in Baytown",
+"g": "/christmas-events/baytown-tx"
+},
+"elf-camp-deer-park-tx": {
+"url": "https://www.deerparktx.gov/Calendar.aspx?EID=9697",
+"code": "200",
+"len": 2401,
+"up": [
+"2026-12-21",
+"2026-12-23"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Elf Camp in Deer Park",
+"g": "/christmas-events/deer-park-tx"
+},
+"geocaching-twas-the-night-at-dow-park-deer-park-tx": {
+"url": "https://txdeerparkweb.myvscloud.com/webtrac/web/iteminfo.html?Module=AR&FMID=20367858",
+"code": "403",
+"len": 759,
+"up": [
+"2026-12-15"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Geocaching &rsquo;Twas the Night at Dow Park in Deer Park",
+"g": "/christmas-events/deer-park-tx"
+},
+"gingerbread-house-decorating-class-at-dow-active-complex-deer-park-tx": {
+"url": "https://txdeerparkweb.myvscloud.com/webtrac/web/iteminfo.html?Module=AR&FMID=20367892",
+"code": "403",
+"len": 759,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Gingerbread House Decorating Class at Dow Active Complex in Deer Park",
+"g": "/christmas-events/deer-park-tx"
+},
+"pancakes-and-pajamas-at-deer-park-theatre-building-tx": {
+"url": "https://txdeerparkweb.myvscloud.com/webtrac/web/iteminfo.html?Module=AR&FMID=20368084",
+"code": "403",
+"len": 759,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Pancakes &amp; Pajamas at Deer Park Theatre Building",
+"g": "/christmas-events/deer-park-tx"
+},
+"swimming-with-santa-deer-park-tx": {
+"url": "https://www.deerparktx.gov/Calendar.aspx?EID=9698",
+"code": "200",
+"len": 2747,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Swimming with Santa in Deer Park",
+"g": "/christmas-events/deer-park-tx"
+},
+"winter-holiday-storytime-and-movie-matinee-at-deer-park-public-library-tx": {
+"url": "https://deerparktx.gov/Calendar.aspx?EID=9788",
+"code": "200",
+"len": 2290,
+"up": [
+"2026-12-10",
+"2026-12-21"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Winter Holiday Storytime and Movie Matinee at Deer Park Public Library",
+"g": "/christmas-events/deer-park-tx"
+},
+"dickinson-festival-of-lights-at-paul-hopkins-park-tx": {
+"url": "https://dfoltx.com/",
+"code": "200",
+"len": 2110,
+"up": [
+"2026-11-28",
+"2026-12-30"
+],
+"hit": [
+"2026-11-28",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Dickinson Festival of Lights at Paul Hopkins Park",
+"g": "/christmas-events/dickinson-tx"
+},
+"santa-in-the-park-at-stevenson-park-friendswood-tx": {
+"url": "https://www.ci.friendswood.tx.us/386/Santa-in-the-Park-December",
+"code": "200",
+"len": 1496,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa in the Park at Stevenson Park in Friendswood",
+"g": "/christmas-events/friendswood-tx"
+},
+"12-days-of-christmas-galveston-tx": {
+"url": "https://rosenberglib.librarycalendar.com/event/12-days-christmas-19462",
+"code": "200",
+"len": 1314,
+"up": [
+"2026-12-10",
+"2026-12-23"
+],
+"hit": [
+"2026-12-10",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "12 Days of Christmas in Galveston",
+"g": "/christmas-events/galveston-tx"
+},
+"galveston-christmas-parade-tx": {
+"url": "https://www.galvestontx.gov/1022/Christmas-Parade",
+"code": "200",
+"len": 2008,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Galveston Christmas Parade",
+"g": "/christmas-events/galveston-tx"
+},
+"grinch-family-night-galveston-tx": {
+"url": "https://www.claycupstudios.com/upcoming-events/2026/12/19/grinch-family-night",
+"code": "200",
+"len": 4067,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Grinch Family Night in Galveston",
+"g": "/christmas-events/galveston-tx"
+},
+"holiday-in-the-gardens-galveston-tx": {
+"url": "https://www.moodygardens.com/holiday-season",
+"code": "200",
+"len": 22277,
+"up": [
+"2026-11-21",
+"2027-01-02"
+],
+"hit": [
+"2026-11-21",
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday in the Gardens in Galveston",
+"g": "/christmas-events/galveston-tx"
+},
+"merry-little-mischief-morning-feast-galveston-tx": {
+"url": "https://www.moodygardens.com/events?e=merry-little-mischief-morning-feast",
+"code": "200",
+"len": 270927,
+"up": [
+"2026-12-26",
+"2026-12-27"
+],
+"hit": [
+"2026-12-26"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Merry Little Mischief Morning Feast in Galveston",
+"g": "/christmas-events/galveston-tx"
+},
+"the-polar-express-train-ride-galveston-tx": {
+"url": "https://galvestonrrmuseum.org/event/the-polar-express/",
+"code": "200",
+"len": 11061,
+"up": [
+"2026-11-13",
+"2026-12-23"
+],
+"hit": [
+"2026-11-13",
+"2026-12-23"
+],
+"sold": [],
+"canc": [
+"h car and gives each child the \u201cfirst gift of Christmas,\u201d a silver bell. Will the ride be cancelled if there is bad weather? THE POLAR EXPRESS\u2122 Train Ride will operate as scheduled. All sea"
+],
+"free": true,
+"was_free": false,
+"name": "The Polar Express Train Ride in Galveston",
+"g": "/christmas-events/galveston-tx"
+},
+"christmas-card-workshop-at-the-cibolo-center-for-conservation-boerne-tx": {
+"url": "https://secure.qgiv.com/for/thecibolocenterforconservation/event/christmascardworkshop/",
+"code": "200",
+"len": 3053,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Card Workshop at the Cibolo Center for Conservation in Boerne",
+"g": "/christmas-events/boerne-tx"
+},
+"gods-gift-factory-childrens-christmas-event-at-st-mark-presbyterian-boerne-tx": {
+"url": "https://www.stmarktx.org/event/gods-gift-factory-2",
+"code": "200",
+"len": 1102,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "God&rsquo;s Gift Factory Children&rsquo;s Christmas Event at St. Mark Presbyterian Church in Boerne",
+"g": "/christmas-events/boerne-tx"
+},
+"historic-toys-from-boerne-holiday-exhibit-at-the-kuhlmann-king-museum-tx": {
+"url": "https://business.boerne.org/events/details/historic-toys-from-boerne-at-kuhlman-king-museum-34913",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Historic Toys from Boerne Holiday Exhibit at the Kuhlmann-King Museum",
+"g": "/christmas-events/boerne-tx"
+},
+"kinder-fest-santa-scavenger-hunt-on-the-hill-country-mile-boerne-tx": {
+"url": "https://boerne-retail-restaurant-association-109974.square.site/kinder-fest",
+"code": "200",
+"len": 54,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Kinder Fest Santa Scavenger Hunt on the Hill Country Mile in Boerne",
+"g": "/christmas-events/boerne-tx"
+},
+"miracle-on-34th-street-at-boerne-community-theatre-tx": {
+"url": "https://buy.ticketstothecity.com/purchase.php?event_id=20888",
+"code": "200",
+"len": 1492,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Miracle on 34th Street at Boerne Community Theatre",
+"g": "/christmas-events/boerne-tx"
+},
+"old-west-christmas-light-fest-at-enchanted-springs-ranch-boerne-tx": {
+"url": "https://christmaslightfest.com/buy-your-tickets/",
+"code": "200",
+"len": 2272,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Old West Christmas Light Fest at Enchanted Springs Ranch in Boerne",
+"g": "/christmas-events/boerne-tx"
+},
+"the-jones-christmas-ranch-drive-through-lights-boerne-tx": {
+"url": "https://www.thejoneschristmasranch.com/",
+"code": "200",
+"len": 4589,
+"up": [
+"2026-11-26",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Jones CHRISTmas Ranch Drive-Through Lights in Boerne",
+"g": "/christmas-events/boerne-tx"
+},
+"buda-holiday-lights-tx": {
+"url": "https://www.budatx.gov/525/Buda-Holiday-Lights",
+"code": "200",
+"len": 5125,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-10",
+"2026-12-16",
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Buda Holiday Lights",
+"g": "/christmas-events/buda-tx"
+},
+"buda-kids-holiday-cards-at-buda-public-library-tx": {
+"url": "https://budalibrary.libcal.com/event/16670685",
+"code": "200",
+"len": 1672,
+"up": [
+"2026-12-10",
+"2026-12-17"
+],
+"hit": [
+"2026-12-10",
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Buda Kids: Holiday Cards at Buda Public Library",
+"g": "/christmas-events/buda-tx"
+},
+"santas-wonderland-at-cabelas-buda-tx": {
+"url": "https://pictureu.co/SantaBookings",
+"code": "503",
+"len": 73,
+"up": [
+"2026-11-26",
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa&rsquo;s Wonderland at Cabela&rsquo;s Buda",
+"g": "/christmas-events/buda-tx"
+},
+"canyon-lake-noon-lions-christmas-parade-in-sattler-tx": {
+"url": "https://canyonlakenoonlions.org/lions-christmas-parade/",
+"code": "200",
+"len": 720,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Canyon Lake Noon Lions Christmas Parade in Sattler",
+"g": "/christmas-events/canyon-lake-tx"
+},
+"north-pole-village-at-the-crrc-rec-center-in-canyon-lake-tx": {
+"url": "https://www.crrcofcanyonlake.org/crrc-events/",
+"code": "200",
+"len": 3187,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "North Pole Village at the CRRC Rec Center in Canyon Lake",
+"g": "/christmas-events/canyon-lake-tx"
+},
+"winter-wonderland-at-empower-aesthetics-canyon-lake-tx": {
+"url": "https://www.eventbrite.com/e/winter-wonderland-event-tickets-2004438009043",
+"code": "200",
+"len": 4104,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Winter Wonderland at Empower Aesthetics in Canyon Lake",
+"g": "/christmas-events/canyon-lake-tx"
+},
+"christmas-in-bethlehem-living-village-at-everyday-christian-fellowship-cibolo-tx": {
+"url": "https://everyday.family/bethlehem",
+"code": "200",
+"len": 3595,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas in Bethlehem Living Village at Everyday Christian Fellowship in Cibolo",
+"g": "/christmas-events/cibolo-tx"
+},
+"holidays-on-main-holiday-parade-and-tree-lighting-cibolo-tx": {
+"url": "https://www.cibolotx.gov/community/special_events/holidays_on_main.php",
+"code": "200",
+"len": 5289,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holidays on Main: Holiday Parade and Tree Lighting in Cibolo",
+"g": "/christmas-events/cibolo-tx"
+},
+"christmas-in-old-town-helotes-kids-markets-tx": {
+"url": "https://kidsmarkets.com/markets/san-antonio-16",
+"code": "200",
+"len": 13,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas in Old Town Helotes Kids Markets",
+"g": "/christmas-events/helotes-tx"
+},
+"helotes-hill-country-christmas-parade-tx": {
+"url": "https://helotes-tx.gov/event/2026-helotes-hill-country-christmas-parade/",
+"code": "200",
+"len": 5321,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "2026 Helotes Hill Country Christmas Parade",
+"g": "/christmas-events/helotes-tx"
+},
+"a-charlie-brown-christmas-at-williams-civic-center-cameron-tx": {
+"url": "https://events.ticketleap.com/tickets/mct-0/a-charlie-brown-christmas",
+"code": "200",
+"len": 116,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Charlie Brown Christmas at Williams Civic Center in Cameron",
+"g": "/christmas-events/cameron-tx"
+},
+"gatesville-christmas-parade-and-holiday-extravaganza-tx": {
+"url": "https://www.gatesvillechamber.com/event-calendar",
+"code": "200",
+"len": 1689,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Gatesville Christmas Parade and Holiday Extravaganza",
+"g": "/christmas-events/copperas-cove-tx"
+},
+"christmas-tree-craft-at-harker-heights-public-library-tx": {
+"url": "https://www.harkerheights.gov/Calendar.aspx?EID=748",
+"code": "200",
+"len": 2254,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas Tree Craft at Harker Heights Public Library",
+"g": "/christmas-events/harker-heights-tx"
+},
+"frost-fest-harker-heights-tx": {
+"url": "https://harkerheights.gov/index.php/parkscalendar/eventdetail/11518/-/frost-fest-2026",
+"code": "404",
+"len": 1169,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Frost Fest in Harker Heights",
+"g": "/christmas-events/harker-heights-tx"
+},
+"crafternoon-christmas-countdown-and-ornaments-hewitt-tx": {
+"url": "https://cityofhewitt.libcal.com/event/14858479",
+"code": "200",
+"len": 1412,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Crafternoon: Christmas Countdown and Ornaments in Hewitt",
+"g": "/christmas-events/hewitt-tx"
+},
+"cirque-musica-holiday-wonderland-at-h-e-b-center-cedar-park-tx": {
+"url": "https://www.ticketmaster.com/event/3A0064E9E72B2574",
+"code": "403",
+"len": 20,
+"up": [
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cirque Musica Holiday Wonderland at H-E-B Center in Cedar Park",
+"g": "/christmas-events/cedar-park-tx"
+},
+"holiday-homecoming-concert-at-lisd-south-performing-arts-center-cedar-park-tx": {
+"url": "https://www.eventbrite.com/e/holiday-homecoming-free-concert-tickets-2004196882828",
+"code": "200",
+"len": 4327,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Homecoming Concert at LISD South Performing Arts Center in Cedar Park",
+"g": "/christmas-events/cedar-park-tx"
+},
+"light-up-lakeline-at-lakeline-park-cedar-park-tx": {
+"url": "https://www.cedarparktexas.gov/1417/Light-Up-Lakeline",
+"code": "403",
+"len": 758,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Light Up Lakeline at Lakeline Park in Cedar Park",
+"g": "/christmas-events/cedar-park-tx"
+},
+"sky-trail-of-lights-at-twin-lakes-ymca-cedar-park-tx": {
+"url": "https://ymcactx.org/sky-trail-of-lights/",
+"code": "200",
+"len": 8723,
+"up": [
+"2026-11-27",
+"2026-12-20"
+],
+"hit": [
+"2026-11-27",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Sky Trail of Lights at Twin Lakes YMCA in Cedar Park",
+"g": "/christmas-events/cedar-park-tx"
+},
+"storytime-with-the-grinch-and-cindy-lou-who-at-paper-bark-birch-cedar-park-tx": {
+"url": "https://www.paperbarkbirch.com/store/p/storytime-with-the-grinch-cindy-lou-who",
+"code": "200",
+"len": 2626,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Storytime with the Grinch and Cindy Lou Who at Paper Bark Birch in Cedar Park",
+"g": "/christmas-events/cedar-park-tx"
+},
+"teddy-bear-toss-night-at-h-e-b-center-cedar-park-tx": {
+"url": "https://www.ticketmaster.com/texas-stars-vs-grand-rapids-griffins-cedar-park-texas-12-11-2026/event/3A006513D61A2275",
+"code": "403",
+"len": 20,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Teddy Bear Toss Night at H-E-B Center in Cedar Park",
+"g": "/christmas-events/cedar-park-tx"
+},
+"trail-of-cheer-at-the-fieldhouse-at-the-crossover-cedar-park-tx": {
+"url": "https://www.thefieldhousetexas.com/events/trail-of-cheer-free-holiday-walk-through-at-the-fieldhouse",
+"code": "403",
+"len": 60,
+"up": [
+"2026-11-20",
+"2027-01-10"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Trail of Cheer at The Fieldhouse at The Crossover in Cedar Park",
+"g": "/christmas-events/cedar-park-tx"
+},
+"breakfast-with-santa-at-the-georgetown-community-center-tx": {
+"url": "https://portal.clubrunner.ca/7597/event/copy-of-breakfast-with-santa-%F0%9F%8E%85%F0%9F%8F%BB-(breakfast)-3",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at the Georgetown Community Center",
+"g": "/christmas-events/georgetown-tx"
+},
+"christmas-at-the-farm-at-sweet-eats-adventure-farm-georgetown-tx": {
+"url": "https://www.sweeteats.com/christmas-festival-santa-austin-texas/",
+"code": "200",
+"len": 9583,
+"up": [
+"2026-11-27",
+"2026-12-24"
+],
+"hit": [
+"2026-11-27",
+"2026-12-24"
+],
+"sold": [
+"tickets early to save up to 40% before dates fill up. Join the 2026 Christmas on the Farm waitlist Get early access to ticket drops and schedule announcements. First name Email address Be ",
+"ily along. Opening Thanksgiving weekend and available daily from 9:00 AM to 6:00 PM until sold out. Member Early Access: November 23rd-25th 9am-6pm Non-Members: November 27th \u2013 until sold ",
+"d out. Member Early Access: November 23rd-25th 9am-6pm Non-Members: November 27th \u2013 until sold out 9am-6pm $75 \u2013 $190 GA Ticket NOT Required Cookiepalooza Skip the kitchen mess this season"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas at the Farm at Sweet Eats Adventure Farm in Georgetown",
+"g": "/christmas-events/georgetown-tx"
+},
+"christmas-photos-with-the-donkeys-at-berry-springs-park-georgetown-tx": {
+"url": "https://www.wilcotx.gov/Calendar.aspx?EID=5522",
+"code": "403",
+"len": 757,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Photos with the Donkeys at Berry Springs Park in Georgetown",
+"g": "/christmas-events/georgetown-tx"
+},
+"christmas-wonderland-weekend-ii-holly-jolly-holiday-georgetown-tx": {
+"url": "https://www.campjellystone.com/jellystone-park-austin-north/events/christmas-wonderland-weekend-ii-holly-jolly-holiday",
+"code": "200",
+"len": 14612,
+"up": [
+"2026-12-11",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas Wonderland Weekend II: Holly Jolly Holiday in Georgetown",
+"g": "/christmas-events/georgetown-tx"
+},
+"christmas-wonderland-weekend-iii-sleigh-bells-and-smiles-georgetown-tx": {
+"url": "https://www.campjellystone.com/jellystone-park-austin-north/events/christmas-wonderland-weekend-iii-sleigh-bells-and-smiles",
+"code": "200",
+"len": 14542,
+"up": [
+"2026-12-18",
+"2026-12-20"
+],
+"hit": [
+"2026-12-18",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas Wonderland Weekend III: Sleigh Bells and Smiles in Georgetown",
+"g": "/christmas-events/georgetown-tx"
+},
+"holiday-homecoming-concert-at-the-klett-performing-arts-center-georgetown-tx": {
+"url": "https://www.eventbrite.com/e/holiday-homecoming-free-concert-tickets-1998695982487",
+"code": "200",
+"len": 4417,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Homecoming Concert at the Klett Performing Arts Center in Georgetown",
+"g": "/christmas-events/georgetown-tx"
+},
+"holiday-pajama-jam-sing-a-long-at-the-georgetown-palace-tx": {
+"url": "https://georgetownpalace.ludus.com/show_page.php?show_id=200559517",
+"code": "403",
+"len": 129,
+"up": [
+"2026-12-21",
+"2026-12-22"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Pajama Jam Sing-a-Long at the Georgetown Palace",
+"g": "/christmas-events/georgetown-tx"
+},
+"movies-in-the-park-elf-at-san-gabriel-park-georgetown-tx": {
+"url": "https://georgetowntexas.gov/business_detail_T22_R415.php",
+"code": "200",
+"len": 6320,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [
+"s, and enjoy some free popcorn before the movie! Movies begin at 6 p.m. The movie will be canceled if weather conditions are predicted to be too wet or unsafe. Cancellations will be decide"
+],
+"free": true,
+"was_free": true,
+"name": "Movies in the Park: Elf at San Gabriel Park in Georgetown",
+"g": "/christmas-events/georgetown-tx"
+},
+"rock-carriage-rides-on-the-square-georgetown-tx": {
+"url": "https://rockrideoncenter.ticketspice.com/2026-rock-carriage-rides",
+"code": "200",
+"len": 9334,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [
+"of the staging area, if you have not arrived by your reserved time, your timeslot will be cancelled with no refund given. Please plan to arrive 15 minutes earlier than your reserved time wi"
+],
+"free": false,
+"was_free": false,
+"name": "ROCK Carriage Rides on the Square in Georgetown",
+"g": "/christmas-events/georgetown-tx"
+},
+"holiday-market-and-drone-show-at-fritz-park-hutto-tx": {
+"url": "https://connect.huttotx.gov/huttotx/260229256",
+"code": "200",
+"len": 2302,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Market and Drone Show at Fritz Park in Hutto",
+"g": "/christmas-events/hutto-tx"
+},
+"light-up-your-night-at-adam-orgain-park-hutto-tx": {
+"url": "https://www.huttotx.gov/876/Holidays-in-Hutto",
+"code": "403",
+"len": 758,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Light Up Your Night at Adam Orgain Park in Hutto",
+"g": "/christmas-events/hutto-tx"
+},
+"pictures-with-santa-and-mrs-claus-in-narnia-at-the-story-emporium-hutto-tx": {
+"url": "https://www.thestoryemporiumandbookshop.com/events/santa-claus-is-coming-to-narnia",
+"code": "200",
+"len": 3804,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Pictures with Santa and Mrs. Claus in Narnia at The Story Emporium and Bookshop in Hutto",
+"g": "/christmas-events/hutto-tx"
+},
+"the-craft-squad-deck-the-stocking-at-hutto-public-library-tx": {
+"url": "https://connect.huttotx.gov/huttotx/260228140",
+"code": "200",
+"len": 2301,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "The Craft Squad: Deck the Stocking at Hutto Public Library",
+"g": "/christmas-events/hutto-tx"
+},
+"pet-photos-with-santa-laredo-tx": {
+"url": "https://malldelnorte.com/store/santas_workshop/event/pet-photos-with-santa",
+"code": "200",
+"len": 4227,
+"up": [
+"2026-12-14"
+],
+"hit": [
+"2026-12-14"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Pet Photos with Santa in Laredo",
+"g": "/christmas-events/laredo-tx"
+},
+"winter-fest-lpl-main-laredo-tx": {
+"url": "https://www.laredolibrary.org/event-new/winter-fest-lpl-main/2026-12-21/",
+"code": "200",
+"len": 2250,
+"up": [
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30"
+],
+"hit": [
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Winter Fest @ LPL Main in Laredo",
+"g": "/christmas-events/laredo-tx"
+},
+"bright-a-season-of-lights-longview-tx": {
+"url": "https://www.longviewarboretum.org/bright-a-season-of-lights/",
+"code": "200",
+"len": 9949,
+"up": [
+"2026-11-27",
+"2026-12-27"
+],
+"hit": [
+"2026-11-27",
+"2026-12-27"
+],
+"sold": [],
+"canc": [
+"media. Are tickets refundable? All tickets are non-refundable . However, if an evening is canceled due to weather, tickets will be honored on another date. Still have questions? Contact us"
+],
+"free": true,
+"was_free": false,
+"name": "BRIGHT. A Season of Lights in Longview",
+"g": "/christmas-events/longview-tx"
+},
+"candlelight-at-the-ranch-lubbock-tx": {
+"url": "https://ranchingheritage.org/nrhc-events/candlelight-at-the-ranch/",
+"code": "200",
+"len": 4931,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [
+" FREE (suggested donation of $5) and does not require a ticket. VIP Experience Passes are SOLD OUT! Thank you to everyone who purchased one. What to Expect: Experience the magic of the hol"
+],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Candlelight at the Ranch in Lubbock",
+"g": "/christmas-events/lubbock-tx"
+},
+"the-snowman-with-marshall-kids-community-theater-tx": {
+"url": "https://marshalltexas.com/events/",
+"code": "200",
+"len": 1619,
+"up": [
+"2026-12-16"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Snowman with Marshall Kids Community Theater",
+"g": "/christmas-events/marshall-tx"
+},
+"winter-festival-and-trail-of-lights-at-piney-park-marshall-tx": {
+"url": "http://pineypark.brushfire.com/calendar",
+"code": "200",
+"len": 136,
+"up": [
+"2026-11-13",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Winter Festival and Trail of Lights at Piney Park in Marshall",
+"g": "/christmas-events/marshall-tx"
+},
+"wonderland-of-lights-in-downtown-marshall-tx": {
+"url": "https://etix.com/ticket/v/27178/wonderland-of-lights",
+"code": "202",
+"len": 0,
+"up": [
+"2026-11-25",
+"2026-12-30"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Wonderland of Lights in Downtown Marshall",
+"g": "/christmas-events/marshall-tx"
+},
+"a-celtic-christmas-by-a-taste-of-ireland-mcallen-tx": {
+"url": "https://experiencemcallen.com/event/a-celtic-christmas-mcallen-2026/",
+"code": "200",
+"len": 6576,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [
+"onsor Job Opportunities Volunteer Due to possible inclement weather, Sunset Live has been cancelled. We apologize to the inconvenience. Stay tuned for information about our next Sunset Live"
+],
+"free": false,
+"was_free": false,
+"name": "A Celtic Christmas by A Taste of Ireland in McAllen",
+"g": "/christmas-events/mcallen-tx"
+},
+"annual-christmas-night-at-the-library-at-pharr-memorial-library-tx": {
+"url": "https://pharr-tx.gov/event/annual-christmas-night-at-the-library/",
+"code": "200",
+"len": 2784,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Annual Christmas Night at the Library at Pharr Memorial Library",
+"g": "/christmas-events/mcallen-tx"
+},
+"gingerbread-challenge-at-imas-mcallen-tx": {
+"url": "https://theimasonline.org/gingerbread-challenge/",
+"code": "200",
+"len": 8494,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Gingerbread Challenge at IMAS in McAllen",
+"g": "/christmas-events/mcallen-tx"
+},
+"holiday-events-at-mcallen-public-library-meeting-center-tx": {
+"url": "https://mcallenlibrary.libnet.info/event/18015826",
+"code": "200",
+"len": 24795,
+"up": [
+"2026-12-12",
+"2026-12-21"
+],
+"hit": [
+"2026-12-12",
+"2026-12-21"
+],
+"sold": [],
+"canc": [
+"insurance. Appointments are offered on Mondays and Wednesdays, between 9:30AM and 5:30PM. Cancelled Assistance for Enrollment in Health Insurance with MHP Salud - By appointment only. Pleas",
+"in our holiday squishy trade and meet other squishy lovers and enjoy some holiday treats! Cancelled Assistance for Enrollment in Health Insurance with MHP Salud - By appointment only. Pleas",
+"xpression, and reading! All bedazzling supplies provided. Registration required. Register Cancelled Assistance for Enrollment in Health Insurance with MHP Salud - By appointment only. Pleas"
+],
+"free": true,
+"was_free": false,
+"name": "Holiday Events at McAllen Public Library Meeting Center",
+"g": "/christmas-events/mcallen-tx"
+},
+"holiday-programs-at-lark-branch-library-mcallen-tx": {
+"url": "https://mcallenlibrary.libnet.info/event/17971548",
+"code": "200",
+"len": 24471,
+"up": [
+"2026-12-01",
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [
+"insurance. Appointments are offered on Mondays and Wednesdays, between 9:30AM and 5:30PM. Cancelled Assistance for Enrollment in Health Insurance with MHP Salud - By appointment only. Pleas",
+"in our holiday squishy trade and meet other squishy lovers and enjoy some holiday treats! Cancelled Assistance for Enrollment in Health Insurance with MHP Salud - By appointment only. Pleas",
+"xpression, and reading! All bedazzling supplies provided. Registration required. Register Cancelled Assistance for Enrollment in Health Insurance with MHP Salud - By appointment only. Pleas"
+],
+"free": false,
+"was_free": false,
+"name": "Holiday Programs at Lark Branch Library in McAllen",
+"g": "/christmas-events/mcallen-tx"
+},
+"holiday-programs-at-palm-view-branch-library-mcallen-tx": {
+"url": "https://mcallenlibrary.libnet.info/event/18011185",
+"code": "200",
+"len": 24816,
+"up": [
+"2026-12-11",
+"2026-12-15",
+"2026-12-22"
+],
+"hit": [
+"2026-12-11",
+"2026-12-15",
+"2026-12-22"
+],
+"sold": [],
+"canc": [
+"insurance. Appointments are offered on Mondays and Wednesdays, between 9:30AM and 5:30PM. Cancelled Assistance for Enrollment in Health Insurance with MHP Salud - By appointment only. Pleas",
+"in our holiday squishy trade and meet other squishy lovers and enjoy some holiday treats! Cancelled Assistance for Enrollment in Health Insurance with MHP Salud - By appointment only. Pleas",
+"xpression, and reading! All bedazzling supplies provided. Registration required. Register Cancelled Assistance for Enrollment in Health Insurance with MHP Salud - By appointment only. Pleas"
+],
+"free": false,
+"was_free": false,
+"name": "Holiday Programs at Palm View Branch Library in McAllen",
+"g": "/christmas-events/mcallen-tx"
+},
+"imas-guild-christmas-tree-forest-mcallen-tx": {
+"url": "https://theimasonline.org/2026-christmas-tree-forest/",
+"code": "200",
+"len": 9738,
+"up": [
+"2026-11-27",
+"2027-01-02"
+],
+"hit": [
+"2026-11-27",
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "IMAS Guild Christmas Tree Forest in McAllen",
+"g": "/christmas-events/mcallen-tx"
+},
+"south-pole-illuminated-festival-mcallen-tx": {
+"url": "https://www.exploremcallen.com/uncategorized/get-ready-for-south-pole-illuminated-festival-2026/",
+"code": "200",
+"len": 13485,
+"up": [
+"2026-11-27",
+"2026-12-27"
+],
+"hit": [
+"2026-11-27",
+"2026-12-27"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "South Pole Illuminated Festival in McAllen",
+"g": "/christmas-events/mcallen-tx"
+},
+"the-nutcracker-by-rio-grande-valley-ballet-mcallen-tx": {
+"url": "https://www.ticketmaster.com/search?q=The+Nutcracker+-+Presented+by+RGV+Ballet",
+"code": "403",
+"len": 20,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker by Rio Grande Valley Ballet in McAllen",
+"g": "/christmas-events/mcallen-tx"
+},
+"christmas-in-the-park-at-centennial-park-midland-tx": {
+"url": "https://www.midlandtexas.gov/m/newsflash/Home/Detail/2027",
+"code": "200",
+"len": 4866,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas in the Park at Centennial Park in Midland",
+"g": "/christmas-events/midland-tx"
+},
+"cookies-coffee-and-cocoa-with-blue-santa-midland-tx": {
+"url": "https://midlandsmerrylights.com/events/cookies-coffee-and-cocoa-with-blue-santa",
+"code": "200",
+"len": 1453,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cookies, Coffee and Cocoa with Blue Santa in Midland",
+"g": "/christmas-events/midland-tx"
+},
+"grinchfest-midland-tx": {
+"url": "https://business.midlandtxchamber.com/events/details/grinchfest-12880",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Grinchfest in Midland",
+"g": "/christmas-events/midland-tx"
+},
+"hot-chocolate-night-and-pictures-with-santa-midland-tx": {
+"url": "https://midlandsmerrylights.com/events/hot-chocolate-night-and-pictures-with-santa",
+"code": "200",
+"len": 1351,
+"up": [
+"2026-12-11",
+"2026-12-18"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Hot Chocolate Night &amp; Pictures with Santa in Midland",
+"g": "/christmas-events/midland-tx"
+},
+"jingle-jump-night-midland-tx": {
+"url": "https://midlandsmerrylights.com/events/jingle-jump-night",
+"code": "200",
+"len": 1163,
+"up": [
+"2026-12-29"
+],
+"hit": [
+"2026-12-29"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Jingle Jump Night in Midland",
+"g": "/christmas-events/midland-tx"
+},
+"midland-merry-lighted-christmas-parade-tx": {
+"url": "https://midlandsmerrylights.com/events/christmas-parade",
+"code": "200",
+"len": 1332,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Midland Merry Lighted Christmas Parade",
+"g": "/christmas-events/midland-tx"
+},
+"rockin-ra-carriage-rides-midland-tx": {
+"url": "https://midlandsmerrylights.com/events/rockin-ra-carriage-rides",
+"code": "200",
+"len": 1352,
+"up": [
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Rockin&rsquo; RA Carriage Rides in Midland",
+"g": "/christmas-events/midland-tx"
+},
+"storytime-pig-the-elf-at-the-fredda-turner-durham-childrens-museum-midland-tx": {
+"url": "https://www.museumsw.org/event-details/storytime-pig-the-elf-by-aaron-blabey-2026-12-26-11-00",
+"code": "200",
+"len": 1786,
+"up": [
+"2026-12-26"
+],
+"hit": [
+"2026-12-26"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Storytime: Pig the Elf at the Fredda Turner Durham Children&rsquo;s Museum in Midland",
+"g": "/christmas-events/midland-tx"
+},
+"the-nutcracker-by-midland-festival-ballet-tx": {
+"url": "https://www.etix.com/ticket/e/1060834/the-nutcraker-2026-presented-by-mfb-midland-wagner-no%C3%ABl-performing-arts-center",
+"code": "202",
+"len": 0,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker by Midland Festival Ballet",
+"g": "/christmas-events/midland-tx"
+},
+"third-thursday-reading-program-a-world-of-christmas-midland-tx": {
+"url": "https://thc.texas.gov/events/third-thursday-reading-program-26",
+"code": "200",
+"len": 5158,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Third Thursday Reading Program: A World of Christmas in Midland",
+"g": "/christmas-events/midland-tx"
+},
+"classic-films-at-zion-hill-the-year-without-a-santa-claus-nacogdoches-tx": {
+"url": "https://www.visitnacogdoches.org/events/classic-films-at-zion-hill-the-year-without-a-santa-claus/6ace7dbb71aab9de4a02ba83",
+"code": "200",
+"len": 2916,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Classic Films at Zion Hill: The Year Without a Santa Claus in Nacogdoches",
+"g": "/christmas-events/nacogdoches-tx"
+},
+"loblolly-model-train-display-nacogdoches-tx": {
+"url": "https://www.visitnacogdoches.org/events/loblolly-model-train-display-2026/6acd303271aab9de4a4c2c25",
+"code": "200",
+"len": 2551,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Loblolly Model Train Display in Nacogdoches",
+"g": "/christmas-events/nacogdoches-tx"
+},
+"holiday-storytimes-and-crafts-at-ector-county-library-odessa-tx": {
+"url": "https://ector.lib.tx.us/event/storytime-and-craft-sequin-tree-ornament/",
+"code": "200",
+"len": 2984,
+"up": [
+"2026-12-16",
+"2026-12-21"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Storytimes and Crafts at Ector County Library in Odessa",
+"g": "/christmas-events/odessa-tx"
+},
+"santa-land-at-starbright-village-odessa-tx": {
+"url": "https://odessa-tx.gov/m/calendar/event/detail/2201",
+"code": "502",
+"len": 427,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa Land at Starbright Village in Odessa",
+"g": "/christmas-events/odessa-tx"
+},
+"santas-fun-fest-at-grace-christian-fellowship-odessa-tx": {
+"url": "https://graceodessa.churchcenter.com/registrations/events/3860507",
+"code": "200",
+"len": 999,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa&rsquo;s Fun Fest at Grace Christian Fellowship in Odessa",
+"g": "/christmas-events/odessa-tx"
+},
+"starbright-village-at-mckinney-park-odessa-tx": {
+"url": "https://odessa-tx.gov/m/calendar/event/detail/2201",
+"code": "502",
+"len": 427,
+"up": [
+"2026-12-04",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Starbright Village at McKinney Park in Odessa",
+"g": "/christmas-events/odessa-tx"
+},
+"a-very-marshy-christmas-sabine-pass-tx": {
+"url": "https://visitportarthurtx.com/event/a-very-marshy-christmas/",
+"code": "200",
+"len": 2224,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Very Marshy Christmas in Sabine Pass",
+"g": "/christmas-events/port-arthur-tx"
+},
+"jefferson-theatre-christmas-spectacular-and-elf-beaumont-tx": {
+"url": "https://beaumonteventstx.com/event/jefferson-theatre-christmas-spectacular-followed-by-a-screening-of-elf/",
+"code": "200",
+"len": 3296,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Jefferson Theatre Christmas Spectacular and Elf in Beaumont",
+"g": "/christmas-events/port-arthur-tx"
+},
+"movie-night-the-muppet-christmas-carol-beaumont-tx": {
+"url": "https://beaumonteventstx.com/event/movie-night-the-muppets-christmas-carol/",
+"code": "200",
+"len": 3160,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Movie Night: The Muppet Christmas Carol in Beaumont",
+"g": "/christmas-events/port-arthur-tx"
+},
+"movie-night-the-polar-express-beaumont-tx": {
+"url": "https://beaumonteventstx.com/event/movie-night-the-polar-express/",
+"code": "200",
+"len": 3180,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Movie Night: The Polar Express in Beaumont",
+"g": "/christmas-events/port-arthur-tx"
+},
+"port-arthur-holiday-parade-tx": {
+"url": "https://visitportarthurtx.com/event/holiday-downtown/",
+"code": "200",
+"len": 1697,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Port Arthur Holiday Parade",
+"g": "/christmas-events/port-arthur-tx"
+},
+"reindeer-trail-at-the-stark-museum-of-art-orange-tx": {
+"url": "https://starkmuseum.org/reindeer-trail/",
+"code": "200",
+"len": 7370,
+"up": [
+"2026-11-18",
+"2026-12-23"
+],
+"hit": [
+"2026-11-18",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Reindeer Trail at the Stark Museum of Art in Orange",
+"g": "/christmas-events/port-arthur-tx"
+},
+"breakfast-with-santa-at-portland-community-center-tx": {
+"url": "https://visitportlandtexas.com/christmas",
+"code": "200",
+"len": 13231,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Breakfast with Santa at Portland Community Center",
+"g": "/christmas-events/portland-tx"
+},
+"real-ice-skating-rink-at-fifth-and-elm-portland-tx": {
+"url": "https://fifthandelm.com",
+"code": "200",
+"len": 3500,
+"up": [
+"2026-11-27",
+"2027-01-03"
+],
+"hit": [
+"2026-11-27"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Real Ice Skating Rink at Fifth &amp; Elm in Portland",
+"g": "/christmas-events/portland-tx"
+},
+"christmas-in-the-district-in-downtown-rockport-tx": {
+"url": "https://rockportculturalartsdistrict.com/christmas-in-the-district/",
+"code": "200",
+"len": 6226,
+"up": [
+"2026-11-27",
+"2027-01-02"
+],
+"hit": [
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas in the District in Downtown Rockport",
+"g": "/christmas-events/rockport-tx"
+},
+"christmas-in-the-park-at-goose-island-state-park-rockport-tx": {
+"url": "https://tpwd.texas.gov/calendar/goose-island/copy2_of_christmas-in-the-park",
+"code": "200",
+"len": 4634,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas in the Park at Goose Island State Park in Rockport",
+"g": "/christmas-events/rockport-tx"
+},
+"christmas-on-the-beach-at-rockport-beach-tx": {
+"url": "https://christmasonthebeach.org/",
+"code": "200",
+"len": 1897,
+"up": [
+"2026-12-06",
+"2026-12-31"
+],
+"hit": [
+"2026-12-06"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas on the Beach at Rockport Beach",
+"g": "/christmas-events/rockport-tx"
+},
+"family-craft-day-at-texas-maritime-museum-rockport-tx": {
+"url": "https://texasmaritimemuseum.org/event/family-craft-day-december-2026/",
+"code": "200",
+"len": 5151,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Family Craft Day at Texas Maritime Museum in Rockport",
+"g": "/christmas-events/rockport-tx"
+},
+"santa-soiree-lighted-boat-parade-and-holiday-drone-show-port-aransas-tx": {
+"url": "https://www.portaransas.org/events/holiday/santa-soiree/",
+"code": "403",
+"len": 243,
+"up": [
+"2026-12-11",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Soiree: Lighted Boat Parade and Holiday Drone Show in Port Aransas",
+"g": "/christmas-events/rockport-tx"
+},
+"christmas-on-magdalen-san-angelo-tx": {
+"url": "https://www.downtownsanangelo.com/events",
+"code": "200",
+"len": 24147,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas on Magdalen in San Angelo",
+"g": "/christmas-events/san-angelo-tx"
+},
+"conexion-san-angelos-24th-annual-christmas-posada-tx": {
+"url": "https://www.downtownsanangelo.com/events",
+"code": "200",
+"len": 24147,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Conexion San Angelo&rsquo;s 24th Annual Christmas Posada",
+"g": "/christmas-events/san-angelo-tx"
+},
+"holly-days-san-angelo-tx": {
+"url": "https://tpwd.texas.gov/calendar/san-angelo/holly-days",
+"code": "200",
+"len": 4284,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holly Days in San Angelo",
+"g": "/christmas-events/san-angelo-tx"
+},
+"santas-santa-fe-christmas-san-angelo-tx": {
+"url": "https://www.downtownsanangelo.com/events",
+"code": "200",
+"len": 24147,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa&rsquo;s Santa Fe Christmas in San Angelo",
+"g": "/christmas-events/san-angelo-tx"
+},
+"the-nutcracker-san-angelo-tx": {
+"url": "https://www.balletsanangelo.org/tickets",
+"code": "200",
+"len": 3566,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Nutcracker in San Angelo",
+"g": "/christmas-events/san-angelo-tx"
+},
+"2nd-annual-tubachristmas-katy-tx": {
+"url": "https://www.katyheritagesociety.com/event-details/2nd-annual-tubachristmas-2026",
+"code": "200",
+"len": 1633,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "2nd Annual TubaChristmas in Katy",
+"g": "/christmas-events/katy-tx"
+},
+"christmas-at-the-park-katy-tx": {
+"url": "https://www.katyheritagesociety.com/event-details/christmas-at-the-park-2026",
+"code": "200",
+"len": 2566,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas at The Park in Katy",
+"g": "/christmas-events/katy-tx"
+},
+"holiday-open-house-a-frosty-holiday-katy-tx": {
+"url": "https://hcpl.bibliocommons.com/events/6adfa4ee9d27a00045537490",
+"code": "200",
+"len": 4113,
+"up": [
+"2026-12-18"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Open House. \"A Frosty Holiday\" in Katy",
+"g": "/christmas-events/katy-tx"
+},
+"santas-list-at-lacenterra-at-cinco-ranch-katy-tx": {
+"url": "https://www.eventbrite.com/e/lacenterras-santas-list-tickets-2004437157496",
+"code": "200",
+"len": 3558,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa&rsquo;s List at LaCenterra at Cinco Ranch in Katy",
+"g": "/christmas-events/katy-tx"
+},
+"storytime-with-santa-special-program-read-and-rhyme-preschool-story-time-katy-tx": {
+"url": "https://hcpl.bibliocommons.com/events/693088d6293fe2540028e8f4",
+"code": "200",
+"len": 4151,
+"up": [
+"2026-12-15"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "\"Storytime with Santa.\" Special program, Read and Rhyme Preschool Story Time in Katy",
+"g": "/christmas-events/katy-tx"
+},
+"the-light-park-drive-thru-christmas-lights-in-katy-tx": {
+"url": "https://tickets.thelightpark.com/2026-the-light-park-katy",
+"code": "200",
+"len": 5073,
+"up": [
+"2026-11-06",
+"2027-01-03"
+],
+"hit": [
+"2026-11-06",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Light Park Drive-Thru Christmas Lights in Katy",
+"g": "/christmas-events/katy-tx"
+},
+"photos-with-santa-at-spring-creek-growers-magnolia-tx": {
+"url": "https://springcreekgrowers.com/santa/",
+"code": "200",
+"len": 4062,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Santa at Spring Creek Growers in Magnolia",
+"g": "/christmas-events/magnolia-tx"
+},
+"tinsel-and-tackle-kids-christmas-fishing-at-spring-creek-growers-magnolia-tx": {
+"url": "https://www.simpletix.com/e/tinsel-tackle-kids-christmas-fishing-exper-tickets-293016",
+"code": "404",
+"len": 2126,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Tinsel &amp; Tackle Kids Christmas Fishing at Spring Creek Growers in Magnolia",
+"g": "/christmas-events/magnolia-tx"
+},
+"winter-fest-at-magnolia-bible-church-tx": {
+"url": "https://www.eventbrite.com/e/winter-fest-tickets-2000272899087",
+"code": "200",
+"len": 3618,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Fest at Magnolia Bible Church",
+"g": "/christmas-events/magnolia-tx"
+},
+"christmas-in-historic-montgomery-and-candlelight-home-tour-tx": {
+"url": "https://www.mhs-tx.org/christmasinhistoricmontgomery",
+"code": "200",
+"len": 642,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas in Historic Montgomery and Candlelight Home Tour",
+"g": "/christmas-events/montgomery-tx"
+},
+"gingerbread-house-making-montgomery-tx": {
+"url": "https://montgomeryco-westbranch-tx.whofi.com/calendar/event/1343885/s/?method=embed",
+"code": "200",
+"len": 964,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Gingerbread House Making in Montgomery",
+"g": "/christmas-events/montgomery-tx"
+},
+"kressmas-at-kresston-montgomery-tx": {
+"url": "https://kresston.com/community-events/kressmas-detail-s-45-1797055200",
+"code": "200",
+"len": 3730,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Kressmas at Kresston in Montgomery",
+"g": "/christmas-events/montgomery-tx"
+},
+"lone-star-christmas-parade-in-historic-downtown-montgomery-tx": {
+"url": "https://www.montgomerytexas.gov/m/newsflash/Home/Detail/28",
+"code": "200",
+"len": 1586,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Lone Star Christmas Parade in Historic Downtown Montgomery",
+"g": "/christmas-events/montgomery-tx"
+},
+"playtime-with-santa-a-winter-magic-experience-montgomery-tx": {
+"url": "https://www.thevillageplay.com/event-details-registration/playtime-with-santa-a-winter-magic-experience-10-am",
+"code": "200",
+"len": 1854,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Playtime with Santa: A Winter Magic Experience in Montgomery",
+"g": "/christmas-events/montgomery-tx"
+},
+"good-grief-its-christmas-charlie-brown-and-holiday-story-times-at-la-porte-tx": {
+"url": "https://hcpl.bibliocommons.com/v2/events?locations=LAP",
+"code": "200",
+"len": 17314,
+"up": [
+"2026-12-10",
+"2026-12-15",
+"2026-12-16",
+"2026-12-21"
+],
+"hit": [
+"2026-12-10",
+"2026-12-15",
+"2026-12-16",
+"2026-12-21"
+],
+"sold": [
+"en, create your own faux stained-glass artwork featuring a peaceful sleeping rabbit\u2026 Join waitlist for Made in Culture: Moonlit Dreams Faux Stained Glass on 12-17-2026 Registration full Jo",
+"r Made in Culture: Moonlit Dreams Faux Stained Glass on 12-17-2026 Registration full Join waitlist Arts & Culture Find more events in: Arts & Culture Adults Find more events in: Adults Sen"
+],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Good Grief, It&rsquo;s Christmas, Charlie Brown and Holiday Story Times at La Porte Branch Library",
+"g": "/christmas-events/la-porte-tx"
+},
+"little-readers-the-grinch-visits-story-time-la-porte-tx": {
+"url": "https://hcpl.bibliocommons.com/events/6a73adbe80e8ce26a95483c8",
+"code": "200",
+"len": 4119,
+"up": [
+"2026-12-17"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Little Readers: The Grinch Visits Story Time in La Porte",
+"g": "/christmas-events/la-porte-tx"
+},
+"santa-in-the-lights-santa-tour-lake-jackson-tx": {
+"url": "https://www.lakejackson-tx.gov/944/Santa-Tours-GPS-Map",
+"code": "200",
+"len": 2764,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa in the Lights Santa Tour in Lake Jackson",
+"g": "/christmas-events/lake-jackson-tx"
+},
+"tour-the-lights-interactive-map-of-lake-jackson-tx": {
+"url": "https://www.lakejackson-tx.gov/788/Light-Up-Lake-Jackson",
+"code": "200",
+"len": 6053,
+"up": [
+"2026-12-11",
+"2027-01-03"
+],
+"hit": [
+"2026-12-11",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Tour the Lights Interactive Map of Lake Jackson",
+"g": "/christmas-events/lake-jackson-tx"
+},
+"walk-the-lights-holiday-storywalk-at-maclean-park-lake-jackson-tx": {
+"url": "https://www.lakejackson-tx.gov/",
+"code": "200",
+"len": 4212,
+"up": [
+"2026-12-01",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Walk the Lights Holiday StoryWalk at MacLean Park in Lake Jackson",
+"g": "/christmas-events/lake-jackson-tx"
+},
+"breakfast-with-santa-league-city-tx": {
+"url": "https://www.leaguecitytx.gov/Calendar.aspx?EID=21711",
+"code": "200",
+"len": 2862,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa in League City",
+"g": "/christmas-events/league-city-tx"
+},
+"christmas-boat-parade-on-clear-lake-kemah-tx": {
+"url": "https://clearlakearea.com/christmas-boat-parade/",
+"code": "200",
+"len": 6101,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Boat Parade on Clear Lake in Kemah",
+"g": "/christmas-events/league-city-tx"
+},
+"christmas-in-the-park-at-texas-avenue-park-webster-tx": {
+"url": "https://www.webstertx.gov/CivicAlerts.aspx?AID=473",
+"code": "200",
+"len": 2061,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas in the Park at Texas Avenue Park in Webster",
+"g": "/christmas-events/league-city-tx"
+},
+"jingle-on-the-boardwalk-at-kemah-boardwalk-tx": {
+"url": "https://www.kemahboardwalk.com/jingle-on-the-boardwalk",
+"code": "200",
+"len": 3084,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Jingle on the Boardwalk at Kemah Boardwalk",
+"g": "/christmas-events/league-city-tx"
+},
+"christmas-at-the-museum-open-house-at-pasadena-heritage-park-and-museum-tx": {
+"url": "https://www.pasadenatx.gov/869/Christmas-in-Pasadena",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas at the Museum Open House at Pasadena Heritage Park and Museum",
+"g": "/christmas-events/pasadena-tx"
+},
+"family-fun-a-fake-santy-claus-pearland-tx": {
+"url": "https://www.paintingwithatwist.com/studio/pearland/event/4426361/",
+"code": "200",
+"len": 4992,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Family Fun: A Fake Santy Claus in Pearland",
+"g": "/christmas-events/pearland-tx"
+},
+"free-christmas-collaboganza-at-greater-grace-pearland-tx": {
+"url": "https://seasonsofchangeinc.com/site/event/16th-annual-christmas-collaboganza-pearland-2026/",
+"code": "200",
+"len": 7461,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Free Christmas CollaboGanza at Pearland Town Center",
+"g": "/christmas-events/pearland-tx"
+},
+"tour-de-lites-bike-ride-and-hayride-at-independence-park-pearland-tx": {
+"url": "https://www.zeffy.com/en-US/ticketing/tour-de-lites--2026",
+"code": "403",
+"len": 755,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Tour de Lites Bike Ride and Hayride at Independence Park in Pearland",
+"g": "/christmas-events/pearland-tx"
+},
+"tree-lighting-and-holiday-nights-at-pearland-town-center-tx": {
+"url": "https://www.pearlandtowncenter.com/store/santas_workshop/event/tree-lighting-2026",
+"code": "200",
+"len": 6512,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Tree Lighting and Holiday Nights at Pearland Town Center",
+"g": "/christmas-events/pearland-tx"
+},
+"twist-kids-christmas-tree-pearland-tx": {
+"url": "https://www.paintingwithatwist.com/studio/pearland/event/4426371/",
+"code": "200",
+"len": 4844,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Twist Kids: Christmas Tree in Pearland",
+"g": "/christmas-events/pearland-tx"
+},
+"twist-kids-green-van-gogh-christmas-pearland-tx": {
+"url": "https://www.paintingwithatwist.com/studio/pearland/event/4426382/",
+"code": "200",
+"len": 4848,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Twist Kids: Green Van Gogh Christmas in Pearland",
+"g": "/christmas-events/pearland-tx"
+},
+"breakfast-with-santa-at-rosenberg-railroad-museum-tx": {
+"url": "https://www.rosenbergrrmuseum.org/product/breakfast-with-santa/QSIU4PUOAZKMZVPY6KPDLABL",
+"code": "200",
+"len": 50,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at Rosenberg Railroad Museum",
+"g": "/christmas-events/rosenberg-tx"
+},
+"holly-jolly-holiday-fun-day-at-rosenberg-railroad-museum-tx": {
+"url": "https://www.rosenbergrrmuseum.org/product/holly-jolly-holiday-fun-day/2SPFJSORK2HVUEKXRJWNXSWM",
+"code": "200",
+"len": 57,
+"up": [
+"2026-12-27"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holly Jolly Holiday Fun Day at Rosenberg Railroad Museum",
+"g": "/christmas-events/rosenberg-tx"
+},
+"brunch-with-mrs-claus-at-the-adell-hurst-senior-community-center-kyle-tx": {
+"url": "https://kylerec.recdesk.com/Community/Program/Detail?programId=846",
+"code": "200",
+"len": 3723,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Brunch with Mrs. Claus at the Adell Hurst Senior Community Center in Kyle",
+"g": "/christmas-events/kyle-tx"
+},
+"grinch-on-the-green-kyle-tx": {
+"url": "https://events.cityofkyle.gov/default/Detail/2026-12-11-1800-Grinch-on-the-Green",
+"code": "403",
+"len": 271,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Grinch on the Green in Kyle",
+"g": "/christmas-events/kyle-tx"
+},
+"holiday-movie-in-the-park-a-christmas-story-kyle-tx": {
+"url": "https://events.cityofkyle.gov/default/Detail/2026-12-19-1800-Holiday-Movie-in-the-Park",
+"code": "403",
+"len": 271,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Movie in the Park: A Christmas Story in Kyle",
+"g": "/christmas-events/kyle-tx"
+},
+"kyle-community-christmas-nativity-open-house-tx": {
+"url": "https://kylecommunitychristmas.com/",
+"code": "200",
+"len": 4737,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Kyle Community Christmas Nativity Open House",
+"g": "/christmas-events/kyle-tx"
+},
+"noon-years-eve-at-kyle-public-library-tx": {
+"url": "https://events.cityofkyle.gov/default/Detail/2026-12-31-1130-Noon-Years-Eve-0-12-years",
+"code": "403",
+"len": 271,
+"up": [
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Noon Years Eve at Kyle Public Library",
+"g": "/christmas-events/kyle-tx"
+},
+"winter-wonderland-for-all-abilities-dance-at-gemstone-palace-kyle-tx": {
+"url": "https://kylerec.recdesk.com/Community/Program/Detail?programId=772",
+"code": "200",
+"len": 3488,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Winter Wonderland for All Abilities Dance at Gemstone Palace in Kyle",
+"g": "/christmas-events/kyle-tx"
+},
+"ballet-texas-presents-the-nutcracker-at-the-brauntex-theatre-new-braunfels-tx": {
+"url": "https://ci.ovationtix.com/35342/performance/11848237",
+"code": "403",
+"len": 760,
+"up": [
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Ballet Texas Presents The Nutcracker at the Brauntex Theatre in New Braunfels",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"christmas-at-the-farm-at-sundrop-springs-farm-new-braunfels-tx": {
+"url": "https://sundropsprings.ticketspice.com/christmas-2026",
+"code": "200",
+"len": 8980,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas at the Farm at Sundrop Springs Farm in New Braunfels",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"gruene-ice-rink-and-holiday-ice-park-in-gruene-new-braunfels-tx": {
+"url": "https://www.geoji.com/g/Gruene-Ice-Rink-10176",
+"code": "200",
+"len": 1661,
+"up": [
+"2026-11-21",
+"2027-01-04"
+],
+"hit": [
+"2026-11-21",
+"2027-01-04"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Gruene Ice Rink and Holiday Ice Park in Gruene in New Braunfels",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"holiday-programs-at-the-new-braunfels-public-library-tx": {
+"url": "https://nbtexas.libcal.com/event/17953570",
+"code": "200",
+"len": 1813,
+"up": [
+"2026-12-11",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Programs at the New Braunfels Public Library",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"light-up-landa-lighted-train-rides-at-landa-park-new-braunfels-tx": {
+"url": "https://www.visitnbtx.com/events/light-up-landa-2",
+"code": "200",
+"len": 3249,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Light Up Landa Lighted Train Rides at Landa Park in New Braunfels",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"mckennas-breakfast-with-santa-at-mckenna-childrens-museum-new-braunfels-tx": {
+"url": "https://8355.blackbaudhosting.com/8355/McKennas-Breakfast-wSanta",
+"code": "200",
+"len": 611,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "McKenna&rsquo;s Breakfast with Santa at McKenna Children&rsquo;s Museum in New Braunfels",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"movie-in-the-park-rudolph-the-red-nosed-reindeer-at-landa-park-new-braunfels-tx": {
+"url": "https://newbraunfels.gov/Calendar.aspx?EID=12169",
+"code": "200",
+"len": 2746,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Movie in the Park: Rudolph the Red-Nosed Reindeer at Landa Park in New Braunfels",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"new-braunfels-renaissance-faire-christmas-weekends-tx": {
+"url": "https://www.nbrenfaire.com/tickets",
+"code": "200",
+"len": 2603,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "New Braunfels Renaissance Faire Christmas Weekends",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"photos-with-cowboy-kringle-new-braunfels-tx": {
+"url": "https://cowboykringle.com",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Cowboy Kringle in New Braunfels",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"santas-holiday-garden-and-elf-movie-party-at-fischer-park-new-braunfels-tx": {
+"url": "https://newbraunfels.gov/Calendar.aspx?EID=12166",
+"code": "200",
+"len": 3098,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa&rsquo;s Holiday Garden and Elf Movie Party at Fischer Park in New Braunfels",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"santas-ranch-new-braunfels-tx": {
+"url": "https://santasranch.com/",
+"code": "200",
+"len": 3208,
+"up": [
+"2026-11-06",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s Ranch in New Braunfels",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"scbd-the-nutcracker-at-the-new-braunfels-civic-center-tx": {
+"url": "https://www.schoolofclassicalballetanddance.com/product-page/nutcracker-general-admission-tickets-2",
+"code": "200",
+"len": 1625,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "SCBD The Nutcracker at the New Braunfels Civic Center",
+"g": "/christmas-events/new-braunfels-tx"
+},
+"holiday-movie-in-your-park-a-christmas-story-at-ufcu-stadium-san-marcos-tx": {
+"url": "https://sanmarcostx.gov/m/calendar/event/detail/17863",
+"code": "502",
+"len": 427,
+"up": [
+"2026-12-17"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Movie in your Park: A Christmas Story at UFCU Stadium in San Marcos",
+"g": "/christmas-events/san-marcos-tx"
+},
+"sights-and-sounds-of-christmas-san-marcos-tx": {
+"url": "https://sights-n-sounds.org/",
+"code": "200",
+"len": 3810,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Sights &amp; Sounds of Christmas in San Marcos",
+"g": "/christmas-events/san-marcos-tx"
+},
+"holiday-cookies-decorating-class-at-schertz-north-center-tx": {
+"url": "https://secure.rec1.com/TX/schertz-tx/catalog/index/67a9ad5205c01f3303e1a24e3006747c?filter=c2VhcmNoPUhvbGlkYXklMjBDb29raWVz",
+"code": "200",
+"len": 2954,
+"up": [
+"2026-12-16"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Cookies Decorating Class at Schertz North Center",
+"g": "/christmas-events/schertz-tx"
+},
+"63rd-annual-christmas-parade-killeen-tx": {
+"url": "https://www.killeentexas.gov/Calendar.aspx?EID=4890&month=12&year=2026&day=9&calType=0",
+"code": "200",
+"len": 3273,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "63rd Annual Christmas Parade in Killeen",
+"g": "/christmas-events/killeen-tx"
+},
+"meet-me-at-the-corner-grinch-fest-and-night-market-nolanville-tx": {
+"url": "https://www.nolanvilletx.gov/page/Special Events",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Meet Me At The Corner Grinch Fest and Night Market in Nolanville",
+"g": "/christmas-events/killeen-tx"
+},
+"nature-in-lights-fort-hood-tx": {
+"url": "https://hood.armymwr.com/view-event/nature-lights/7536224/115444",
+"code": "200",
+"len": 7122,
+"up": [
+"2026-11-20",
+"2027-01-03"
+],
+"hit": [
+"2026-11-20",
+"2027-01-03"
+],
+"sold": [
+"ponsorship Youth Sports & Fitness Housing Housing On-base housing Maintenance for On-base Waitlists Find Off-base housing Short-term lodging Rights as Renter Buy a Home Basic Allowance for",
+"atric and Family Care Immunization Search Housing On-base housing Maintenance for On-base Waitlists Find Off-base housing Short-term lodging Rights as Renter Buy a Home Basic Allowance for"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Nature In Lights in Fort Hood",
+"g": "/christmas-events/killeen-tx"
+},
+"the-nutcracker-and-sugar-plum-tea-by-texas-metropolitan-ballet-killeen-tx": {
+"url": "https://centraltexastheatre.ludus.com/show_page.php?show_id=200553598",
+"code": "403",
+"len": 129,
+"up": [
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker and Sugar Plum Tea by Texas Metropolitan Ballet at Central Texas Theatre in Killeen",
+"g": "/christmas-events/killeen-tx"
+},
+"the-santa-switch-at-central-texas-theatre-killeen-tx": {
+"url": "https://centraltexastheatre.ludus.com/embed/show_page.php?show_id=200533113",
+"code": "403",
+"len": 129,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Santa Switch at Central Texas Theatre in Killeen",
+"g": "/christmas-events/killeen-tx"
+},
+"christmas-on-the-creek-at-w-m-brook-park-lampasas-tx": {
+"url": "https://www.visionlampasas.org/events.html",
+"code": "200",
+"len": 4789,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas on the Creek at W.M. Brook Park in Lampasas",
+"g": "/christmas-events/lampasas-tx"
+},
+"66th-annual-salado-christmas-stroll-tx": {
+"url": "https://business.salado.com/calendar/Details/66th-annual-salado-christmas-stroll-1974824",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "66th Annual Salado Christmas Stroll",
+"g": "/christmas-events/salado-tx"
+},
+"a-christmas-carol-at-tablerocks-goodnight-amphitheater-salado-tx": {
+"url": "https://www.centraltexastickets.com/organizations/tablerock",
+"code": "200",
+"len": 1848,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Christmas Carol at Tablerock&rsquo;s Goodnight Amphitheater in Salado",
+"g": "/christmas-events/salado-tx"
+},
+"christmas-trail-of-lights-at-tablerock-park-in-salado-tx": {
+"url": "https://www.tablerock.org/",
+"code": "200",
+"len": 2971,
+"up": [
+"2026-11-28",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Trail of Lights at Tablerock Park in Salado",
+"g": "/christmas-events/salado-tx"
+},
+"holiday-kids-programs-and-santa-meet-and-greet-at-salado-public-library-tx": {
+"url": "https://www.saladolibrary.org/kids",
+"code": "200",
+"len": 1718,
+"up": [
+"2026-12-12",
+"2026-12-16",
+"2026-12-18"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Kids Programs and Santa Meet and Greet at Salado Public Library",
+"g": "/christmas-events/salado-tx"
+},
+"salado-glassworks-ornament-event-tx": {
+"url": "https://www.saladoglassworks.com/workshop/",
+"code": "200",
+"len": 5026,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Salado Glassworks Ornament Event",
+"g": "/christmas-events/salado-tx"
+},
+"the-nutcracker-with-metamorphosis-dance-at-lakeway-activity-center-tx": {
+"url": "https://metamorphosisdance.org/seasoncalendar/",
+"code": "200",
+"len": 3393,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "The Nutcracker with Metamorphosis Dance at Lakeway Activity Center",
+"g": "/christmas-events/lakeway-tx"
+},
+"trail-of-lights-at-lakeway-city-hall-tx": {
+"url": "https://www.lakeway-tx.gov/721/Trail-of-Lights",
+"code": "200",
+"len": 2787,
+"up": [
+"2026-12-04",
+"2027-01-01"
+],
+"hit": [
+"2026-12-04",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Trail of Lights at Lakeway City Hall",
+"g": "/christmas-events/lakeway-tx"
+},
+"free-photos-with-santa-at-hyundai-of-leander-tx": {
+"url": "https://chamber.leandercc.org/event/free-photos-with-santa/168997",
+"code": "200",
+"len": 3560,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Free Photos with Santa at Hyundai of Leander",
+"g": "/christmas-events/leander-tx"
+},
+"holidays-with-the-horses-at-open-my-world-therapeutic-riding-center-leander-tx": {
+"url": "https://givebutter.com/c/5th-annual-holidays-with-the-horses-fizqoi",
+"code": "200",
+"len": 1009,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holidays with the Horses at Open My World Therapeutic Riding Center in Leander",
+"g": "/christmas-events/leander-tx"
+},
+"holidays-in-manor-at-east-manor-development-tx": {
+"url": "https://www.manortx.gov/362/Holidays-in-Manor",
+"code": "200",
+"len": 1908,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holidays in Manor at East Manor Development",
+"g": "/christmas-events/manor-tx"
+},
+"a-christmas-carol-a-live-radio-play-at-pflugerville-first-umc-tx": {
+"url": "https://www.eventbrite.com/e/theatre-on-pecan-at-pfumc-presents-a-christmas-carol-a-live-radio-play-tickets-2002358533275",
+"code": "200",
+"len": 3796,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "A Christmas Carol: A Live Radio Play at Pflugerville First UMC",
+"g": "/christmas-events/pflugerville-tx"
+},
+"breakfast-with-santa-at-kalahari-resorts-round-rock-tx": {
+"url": "https://www.exploretock.com/kalahari-resorts-round-rock/event/624432/breakfast-with-santa",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at Kalahari Resorts in Round Rock",
+"g": "/christmas-events/round-rock-tx"
+},
+"candlelight-christmas-at-old-settlers-association-round-rock-tx": {
+"url": "https://williamsonmuseum.org/event/candlelight-christmas-2026/",
+"code": "200",
+"len": 1432,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Candlelight Christmas at Old Settlers Association in Round Rock",
+"g": "/christmas-events/round-rock-tx"
+},
+"elf-scavenger-hunt-at-santas-jingle-house-round-rock-tx": {
+"url": "https://www.santasjinglehouse.com/elf-scavenger-hunt.html",
+"code": "200",
+"len": 2337,
+"up": [
+"2026-12-16",
+"2026-12-21",
+"2026-12-22"
+],
+"hit": [
+"2026-12-16",
+"2026-12-21",
+"2026-12-22"
+],
+"sold": [
+"other guest Early bird pricing Elf Scavenger Hunt (Saturday, Nov 28, 5:00 pm - 6:00 pm) - SOLD OUT $12.99 Add to Cart Regular pricing Elf Scavenger Hunt (Wednesday, Dec 2, 6:30 pm - 7:30 p",
+"99 Add to Cart Regular pricing Elf Scavenger Hunt (Wednesday, Dec 2, 6:30 pm - 7:30 pm) - SOLD OUT $15.99 Add to Cart Elf Scavenger Hunt (Saturday, Dec 5, 2:00 pm - 3:00 pm) - SOLD OUT $15",
+") - SOLD OUT $15.99 Add to Cart Elf Scavenger Hunt (Saturday, Dec 5, 2:00 pm - 3:00 pm) - SOLD OUT $15.99 Add to Cart Elf Scavenger Hunt (Monday, Dec 7, 6:30 pm - 7:30 pm) - SOLD OUT $15.9"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Elf Scavenger Hunt at Santa&rsquo;s Jingle House in Round Rock",
+"g": "/christmas-events/round-rock-tx"
+},
+"family-fun-with-santa-at-santas-jingle-house-round-rock-tx": {
+"url": "https://www.santasjinglehouse.com/family-fun-with-santa.html",
+"code": "200",
+"len": 2280,
+"up": [
+"2026-12-13",
+"2026-12-20",
+"2026-12-24"
+],
+"hit": [
+"2026-12-13",
+"2026-12-20",
+"2026-12-24"
+],
+"sold": [
+"oto Package $25.00 Add to Cart Family Fun with Santa (Sunday, Dec 6, 1:00 pm - 3:00 pm) - SOLD OUT $32.99 Add to Cart Family Fun with Santa (Sunday, Dec 6, 3:30 pm - 5:30 pm) - SOLD OUT $3",
+" - SOLD OUT $32.99 Add to Cart Family Fun with Santa (Sunday, Dec 6, 3:30 pm - 5:30 pm) - SOLD OUT $32.99 Add to Cart Family Fun with Santa (Sunday, Dec 13, 1:00 pm - 3:00 pm) $32.99 Add t",
+"- 3:00 pm) $32.99 Add to Cart Family Fun with Santa (Sunday, Dec 13, 3:30 pm - 5:30 pm) - SOLD OUT $32.99 Add to Cart Family Fun with Santa (Sunday, Dec 20, 12:00 pm - 2:00 pm) - SOLD OUT "
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Family Fun with Santa at Santa&rsquo;s Jingle House in Round Rock",
+"g": "/christmas-events/round-rock-tx"
+},
+"holiday-in-the-park-at-cat-hollow-park-round-rock-tx": {
+"url": "https://bcmudtx.gov/holidayinthepark",
+"code": "200",
+"len": 2673,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday in the Park at Cat Hollow Park in Round Rock",
+"g": "/christmas-events/round-rock-tx"
+},
+"hometown-holiday-lights-in-downtown-round-rock-tx": {
+"url": "https://downtownroundrocktexas.com/",
+"code": "200",
+"len": 3003,
+"up": [
+"2026-12-01",
+"2026-12-31"
+],
+"hit": [
+"2026-12-01"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Hometown Holiday Lights in Downtown Round Rock",
+"g": "/christmas-events/round-rock-tx"
+},
+"santas-wonderland-at-bass-pro-shops-round-rock-tx": {
+"url": "https://www.basspro.com/b/santas-wonderland",
+"code": "403",
+"len": 230,
+"up": [
+"2026-11-08",
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa&rsquo;s Wonderland at Bass Pro Shops in Round Rock",
+"g": "/christmas-events/round-rock-tx"
+},
+"the-light-park-at-dell-diamond-round-rock-tx": {
+"url": "https://tickets.thelightpark.com/2026-the-light-park-round-rock",
+"code": "200",
+"len": 5073,
+"up": [
+"2026-11-06",
+"2027-01-03"
+],
+"hit": [
+"2026-11-06",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Light Park at Dell Diamond in Round Rock",
+"g": "/christmas-events/round-rock-tx"
+},
+"a-pineywoods-christmas-tyler-tx": {
+"url": "https://tpwd.texas.gov/calendar/tyler/juniors-events/a-pineywoods-christmas-1/2026-12-12",
+"code": "200",
+"len": 5664,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [
+" to register will be eligible for a site. All additional registrants will be added to the waitlist. Christmas in the Park will take place on December 11th and 12th 5:00pm to 9:00pm. For ad"
+],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "A Pineywoods Christmas in Tyler",
+"g": "/christmas-events/tyler-tx"
+},
+"christmas-in-the-park-at-the-childrens-park-of-tyler-tx": {
+"url": "https://childrenspark.org/christmas/",
+"code": "200",
+"len": 2370,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas in the Park at The Children&rsquo;s Park of Tyler",
+"g": "/christmas-events/tyler-tx"
+},
+"the-nutcracker-at-tyler-junior-college-tx": {
+"url": "https://www.tjc.edu/programs-courses/continuing-studies/academy-of-dance/the-nutcracker/",
+"code": "200",
+"len": 7188,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Nutcracker at Tyler Junior College",
+"g": "/christmas-events/tyler-tx"
+},
+"a-charlie-brown-christmas-and-winter-wonderland-victoria-tx": {
+"url": "https://www.weldercenter.org/events/2026/12/12/default-calendar/12-12---12-13-theatre-victoria-presents---a-charlie-brown-christmas",
+"code": "200",
+"len": 3886,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Charlie Brown Christmas and Winter Wonderland in Victoria",
+"g": "/christmas-events/victoria-tx"
+},
+"cowboy-claus-photos-at-victoria-mall-tx": {
+"url": "https://www.shopvictoriamall.com/event-details-registration/cowboy-claus-2",
+"code": "200",
+"len": 908,
+"up": [
+"2026-12-14",
+"2026-12-15"
+],
+"hit": [
+"2026-12-14",
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cowboy Claus Photos at Victoria Mall",
+"g": "/christmas-events/victoria-tx"
+},
+"holiday-hustle-5k-and-kids-1k-reindeer-dash-victoria-tx": {
+"url": "https://runsignup.com/Race/TX/Victoria/HolidayHustle5kandReindeerDashKids1k",
+"code": "200",
+"len": 4413,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Hustle 5K and Kids 1K Reindeer Dash in Victoria",
+"g": "/christmas-events/victoria-tx"
+},
+"merry-on-main-victoria-tx": {
+"url": "https://victoriatx.org/m/newsflash/Home/Detail/2311",
+"code": "200",
+"len": 3661,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Merry on Main in Victoria",
+"g": "/christmas-events/victoria-tx"
+},
+"visit-with-santa-at-victoria-mall-tx": {
+"url": "https://www.shopvictoriamall.com/event-details-registration/visit-with-santa-3",
+"code": "200",
+"len": 1221,
+"up": [
+"2026-11-27",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24"
+],
+"hit": [
+"2026-11-27",
+"2026-12-13",
+"2026-12-14",
+"2026-12-23",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Visit with Santa at Victoria Mall",
+"g": "/christmas-events/victoria-tx"
+},
+"burkburnett-lighted-christmas-parade-tx": {
+"url": "https://www.burkburnett.org/Calendar.aspx?EID=1102&month=12&year=2026&day=12&calType=0",
+"code": "200",
+"len": 1595,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Burkburnett Lighted Christmas Parade",
+"g": "/christmas-events/wichita-falls-tx"
+},
+"electricritters-lighted-christmas-display-wichita-falls-tx": {
+"url": "https://riverbendnaturecenter.org/event/electricritters-a-lighted-christmas-display-2026/",
+"code": "200",
+"len": 5575,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [
+"o Lucy Park. Weather Cancellations : In the event of rain or snow, ElectriCritters may be canceled due to wet electrical connections. Follow us on Facebook or check our website for updates"
+],
+"free": true,
+"was_free": true,
+"name": "ElectriCritters Lighted Christmas Display in Wichita Falls",
+"g": "/christmas-events/wichita-falls-tx"
+},
+"msu-burns-fantasy-of-lights-wichita-falls-tx": {
+"url": "https://fol.msutexas.edu/",
+"code": "200",
+"len": 7371,
+"up": [
+"2026-11-23",
+"2026-12-26"
+],
+"hit": [
+"2026-11-23",
+"2026-12-26"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "MSU Burns Fantasy of Lights in Wichita Falls",
+"g": "/christmas-events/wichita-falls-tx"
+},
+"rudolph-the-red-nosed-reindeer-at-the-wichita-theatre-wichita-falls-tx": {
+"url": "https://wichitatheatre.com/shows/rudolph-the-red-nosed-reindeer",
+"code": "200",
+"len": 3602,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Rudolph the Red-Nosed Reindeer at the Wichita Theatre in Wichita Falls",
+"g": "/christmas-events/wichita-falls-tx"
+},
+"were-making-snow-globes-at-the-library-wichita-falls-tx": {
+"url": "https://wfpl.libcal.com/event/17837664",
+"code": "200",
+"len": 1154,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "We&rsquo;re Making Snow Globes at the Library in Wichita Falls",
+"g": "/christmas-events/wichita-falls-tx"
+},
+"wichita-falls-symphony-orchestra-holiday-harmony-tx": {
+"url": "https://wfso.org/event/holiday-harmony/",
+"code": "200",
+"len": 5052,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Wichita Falls Symphony Orchestra Holiday Harmony",
+"g": "/christmas-events/wichita-falls-tx"
+},
+"department-56-miniature-holiday-village-exhibit-brownsville-tx": {
+"url": "https://www.brownsvillehistory.org/",
+"code": "200",
+"len": 9018,
+"up": [
+"2026-11-28",
+"2027-01-16"
+],
+"hit": [
+"2026-11-28",
+"2027-01-16"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Department 56 Miniature Holiday Village Exhibit in Brownsville",
+"g": "extra"
+},
+"christmas-around-the-world-port-arthur-tx": {
+"url": "https://visitportarthurtx.com/event/christmas-around-the-world/",
+"code": "200",
+"len": 1942,
+"up": [
+"2026-12-05",
+"2027-01-08"
+],
+"hit": [
+"2026-12-05",
+"2027-01-08"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Around the World in Port Arthur",
+"g": "extra"
+},
+"concho-christmas-celebration-tour-of-lights-san-angelo-tx": {
+"url": "https://www.conchochristmascelebration.com/",
+"code": "200",
+"len": 4547,
+"up": [
+"2026-12-05",
+"2026-12-31"
+],
+"hit": [
+"2026-12-05",
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Concho Christmas Celebration Tour of Lights in San Angelo",
+"g": "extra"
+},
+"ewetide-christmas-san-angelo-tx": {
+"url": "https://www.downtownsanangelo.com/events",
+"code": "200",
+"len": 24147,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Ewetide Christmas in San Angelo",
+"g": "extra"
+},
+"christmas-at-the-farm-denton-tx": {
+"url": "https://dentonvalleyfarms.com/christmas-ck",
+"code": "200",
+"len": 13833,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas at the Farm in Clyde",
+"g": "extra"
+},
+"christmas-train-rides-and-santa-at-old-time-christmas-tree-farm-spring-tx": {
+"url": "https://www.oldtimechristmastree.com/christmasseason",
+"code": "200",
+"len": 3408,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Train Rides and Santa at Old Time Christmas Tree Farm in Spring",
+"g": "/christmas-events/spring-tx"
+},
+"free-holiday-story-times-and-kids-shows-at-city-place-plaza-spring-tx": {
+"url": "https://cityplacenow.com/events/a-gingerbreads-holiday-adventure-free/",
+"code": "200",
+"len": 1838,
+"up": [
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-21"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Free Holiday Story Times and Kids Shows at City Place Plaza in Spring",
+"g": "/christmas-events/spring-tx"
+},
+"hometown-holidays-movie-nights-at-the-spring-historical-museum-tx": {
+"url": "https://m.oldtownspringapp.com/events-1/i/3942aeeb549749f41587642b2af62b80/old-town-spring-home-town-holidays-holiday-movie-night-polar-express",
+"code": "200",
+"len": 1625,
+"up": [
+"2026-12-12",
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Hometown Holidays Movie Nights at the Spring Historical Museum",
+"g": "/christmas-events/spring-tx"
+},
+"the-light-park-spring-drive-thru-christmas-lights-tx": {
+"url": "https://tickets.thelightpark.com/2026-the-light-park-spring",
+"code": "200",
+"len": 5087,
+"up": [
+"2026-11-06",
+"2027-01-03"
+],
+"hit": [
+"2026-11-06",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Light Park Spring Drive-Thru Christmas Lights",
+"g": "/christmas-events/spring-tx"
+},
+"tomball-german-christmas-market-tx": {
+"url": "https://tomballgermanfest.org/info/",
+"code": "200",
+"len": 3300,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Tomball German Christmas Market",
+"g": "/christmas-events/spring-tx"
+},
+"christmas-open-house-the-woodlands-tx": {
+"url": "https://montgomeryco-george-tx.whofi.com/calendar/event/1355980/s/?method=embed",
+"code": "200",
+"len": 683,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Open House in The Woodlands",
+"g": "/christmas-events/the-woodlands-tx"
+},
+"holiday-on-the-waterway-the-woodlands-tx": {
+"url": "https://www.visitthewoodlands.com/events/holiday/waterway-lights/",
+"code": "403",
+"len": 252,
+"up": [
+"2026-11-21",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday on The Waterway in The Woodlands",
+"g": "/christmas-events/the-woodlands-tx"
+},
+"photos-with-santa-at-market-street-the-woodlands-tx": {
+"url": "https://amusemattebooksanta.com/market-street-the-woodlands/",
+"code": "200",
+"len": 1302,
+"up": [
+"2026-11-26",
+"2026-12-24"
+],
+"hit": [],
+"sold": [
+"ndly crew every time. The Alvarez Family Returning customer Terms and Conditions Join the waitlist We\u2019ll let you know the moment a spot opens up. You\u2019re on the waitlist. We\u2019ll email you th",
+"Conditions Join the waitlist We\u2019ll let you know the moment a spot opens up. You\u2019re on the waitlist. We\u2019ll email you the moment a spot opens up. Which day would you like? * Select a date\u2026 W",
+"ens up on this date. First name Last name Email * Phone (optional) Party size Cancel Join Waitlist Locations Manage Booking Help \u00a9 2026 AmuseMatte Corp "
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Santa at Market Street in The Woodlands",
+"g": "/christmas-events/the-woodlands-tx"
+},
+"sensory-santa-at-the-woodlands-childrens-museum-tx": {
+"url": "https://woodlandschildrensmuseum.org/event-tickets",
+"code": "200",
+"len": 3908,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Sensory Santa at The Woodlands Children&rsquo;s Museum",
+"g": "/christmas-events/the-woodlands-tx"
+},
+"waterway-winter-nights-the-woodlands-tx": {
+"url": "https://www.visitthewoodlands.com/event/waterway-winter-nights/3063/",
+"code": "403",
+"len": 255,
+"up": [
+"2026-12-11",
+"2026-12-18"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Waterway Winter Nights in The Woodlands",
+"g": "/christmas-events/the-woodlands-tx"
+},
+"all-aboard-polar-express-day-and-santa-meet-and-greet-at-fort-bend-sugar-land-tx": {
+"url": "https://www.childrensdiscoveryfb.org/",
+"code": "200",
+"len": 2005,
+"up": [
+"2026-12-12",
+"2026-12-19",
+"2026-12-24",
+"2026-12-26"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "All Aboard Polar Express Day and Santa Meet and Greet at Fort Bend Children&rsquo;s Discovery Center in Sugar Land",
+"g": "/christmas-events/sugar-land-tx"
+},
+"holiday-on-the-plaza-at-smsd-plaza-in-stafford-tx": {
+"url": "https://www.staffordtx.gov/m/newsflash/Home/Detail/207",
+"code": "200",
+"len": 1897,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday on the Plaza at SMSD Plaza in Stafford",
+"g": "/christmas-events/sugar-land-tx"
+},
+"photos-with-santa-at-sugar-land-town-square-tx": {
+"url": "https://www.sugarlandtownsquare.com/events/photos-with-santa/",
+"code": "200",
+"len": 2118,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Photos with Santa at Sugar Land Town Square",
+"g": "/christmas-events/sugar-land-tx"
+},
+"smores-with-santa-at-the-george-ranch-historical-park-richmond-tx": {
+"url": "https://www.georgeranch.org/things-to-do/smores-with-santa/",
+"code": "200",
+"len": 4456,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "S&rsquo;mores with Santa at The George Ranch Historical Park in Richmond",
+"g": "/christmas-events/sugar-land-tx"
+},
+"sugar-land-holiday-lights-tx": {
+"url": "https://www.sugarlandholidaylights.com/",
+"code": "200",
+"len": 679,
+"up": [
+"2026-11-20",
+"2027-01-03"
+],
+"hit": [
+"2026-11-20",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Sugar Land Holiday Lights",
+"g": "/christmas-events/sugar-land-tx"
+},
+"snow-spectacular-texas-city-tx": {
+"url": "https://www.texascitytx.gov/922/Snow-Spectacular-Event",
+"code": "200",
+"len": 2223,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Snow Spectacular in Texas City",
+"g": "/christmas-events/texas-city-tx"
+},
+"lowes-kids-workshop-holiday-trolley-car-at-lowes-of-schertz-tx": {
+"url": "https://www.lowes.com/events/register/holiday-trolley-car",
+"code": "403",
+"len": 242,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Lowe&rsquo;s Kids Workshop: Holiday Trolley Car at Lowe&rsquo;s of Schertz",
+"g": "/christmas-events/schertz-tx"
+},
+"santas-workshop-and-live-reindeer-at-murdochs-ranch-and-home-supply-tx": {
+"url": "https://www.murdochs.com/news/santas-workshop/",
+"code": "200",
+"len": 15305,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa&rsquo;s Workshop and Live Reindeer at Murdoch&rsquo;s Ranch and Home Supply in Schertz",
+"g": "/christmas-events/schertz-tx"
+},
+"christmas-tree-decorating-contest-display-in-central-park-seguin-tx": {
+"url": "https://www.seguintexas.gov/784/Holiday-Stroll-Parade",
+"code": "200",
+"len": 2663,
+"up": [
+"2026-12-01",
+"2027-01-04"
+],
+"hit": [
+"2026-12-01",
+"2027-01-04"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Tree Decorating Contest Display in Central Park Seguin",
+"g": "/christmas-events/seguin-tx"
+},
+"country-christmas-at-the-big-red-barn-seguin-tx": {
+"url": "https://texagedu.org/country-christmas",
+"code": "200",
+"len": 5410,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Country Christmas at the Big Red Barn in Seguin",
+"g": "/christmas-events/seguin-tx"
+},
+"hallelujah-a-christmas-celebration-with-the-mid-texas-symphony-at-tlu-seguin-tx": {
+"url": "https://ci.ovationtix.com/35431/production/1270813",
+"code": "403",
+"len": 759,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Hallelujah: A Christmas Celebration with the Mid-Texas Symphony at TLU in Seguin",
+"g": "/christmas-events/seguin-tx"
+},
+"holiday-programs-at-seguin-public-library-polar-express-movie-music-tx": {
+"url": "https://seguin.librarycalendar.com/event/holiday-interactive-movie-3933",
+"code": "200",
+"len": 1603,
+"up": [
+"2026-12-10",
+"2026-12-12",
+"2026-12-31"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+"d for this event. Capacity has been reached. Additional registrants will be placed on the waitlist. Program Description Event Details All aboard for a magical Polar Express Interactive Mov"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Programs at Seguin Public Library: Polar Express Movie, Music and Movement, Noon Year&rsquo;s Eve",
+"g": "/christmas-events/seguin-tx"
+},
+"irving-berlins-white-christmas-at-the-texas-theatre-seguin-tx": {
+"url": "https://thetexas.ludus.com/show_page.php?show_id=200511623",
+"code": "403",
+"len": 129,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Irving Berlin&rsquo;s White Christmas at the Texas Theatre in Seguin",
+"g": "/christmas-events/seguin-tx"
+},
+"northern-lights-drive-thru-christmas-lights-on-church-road-seguin-tx": {
+"url": "https://app.gopassage.com/events/northern-lights-2026-single-use-tickets",
+"code": "200",
+"len": 2044,
+"up": [
+"2026-11-27",
+"2027-01-02"
+],
+"hit": [],
+"sold": [],
+"canc": [
+" Policies Refund Policy: No refunds or returns. Cancellation Policy: An event can only be canceled by the venue and/or event organizer. If the venue or event organizer cancels an event, yo"
+],
+"free": false,
+"was_free": false,
+"name": "Northern Lights Drive-Thru Christmas Lights on Church Road in Seguin",
+"g": "/christmas-events/seguin-tx"
+},
+"santas-workshop-and-live-reindeer-at-murdochs-ranch-and-home-supply-in-seguin-tx": {
+"url": "https://www.murdochs.com/sales/holiday-calendar/",
+"code": "200",
+"len": 16102,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa&rsquo;s Workshop and Live Reindeer at Murdoch&rsquo;s Ranch and Home Supply in Seguin",
+"g": "/christmas-events/seguin-tx"
+},
+"tlu-winter-concert-at-the-seguin-public-library-tx": {
+"url": "https://seguin.librarycalendar.com/event/tlu-winter-concert-tentative-5784",
+"code": "200",
+"len": 1030,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "TLU Winter Concert at the Seguin Public Library",
+"g": "/christmas-events/seguin-tx"
+},
+"holiday-jingle-and-mingle-at-olympia-hills-universal-city-tx": {
+"url": "https://www.universalcitytexas.gov/DocumentCenter/View/9483/UC-Magazine-October_November-2026",
+"code": "200",
+"len": 4810361,
+"up": [
+"2026-12-17"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Jingle and Mingle at Olympia Hills in Universal City",
+"g": "/christmas-events/universal-city-tx"
+},
+"hometown-holidays-at-temple-civic-theatre-tx": {
+"url": "https://templecivictheatre.ludus.com/index.php",
+"code": "403",
+"len": 129,
+"up": [
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Hometown Holidays at Temple Civic Theatre",
+"g": "/christmas-events/temple-tx"
+},
+"jingle-all-the-way-christmas-morning-at-wilson-park-recreation-center-temple-tx": {
+"url": "https://www.templeparks.com/facilities___rentals/sammons_community_center/programs_and_classes.php",
+"code": "200",
+"len": 15914,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Jingle All the Way Christmas Morning at Wilson Park Recreation Center in Temple",
+"g": "/christmas-events/temple-tx"
+},
+"milk-and-cookies-with-santa-at-temple-civic-theatre-tx": {
+"url": "https://templecivictheatre.com/special-events/",
+"code": "200",
+"len": 6718,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [
+"r Temple Civic Theatre Bylaws Past Shows Production Photos Refunds ONLY if performance is cancelled. NO late seating. If Patron is not checked in by performance start time, the ticket is su"
+],
+"free": false,
+"was_free": false,
+"name": "Milk and Cookies with Santa at Temple Civic Theatre",
+"g": "/christmas-events/temple-tx"
+},
+"rink-on-the-rails-downtown-temple-tx": {
+"url": "https://www.discovertemple.com/blog/post/holiday-head-start/",
+"code": "403",
+"len": 245,
+"up": [
+"2026-12-11",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Rink on the Rails in Downtown Temple",
+"g": "/christmas-events/temple-tx"
+},
+"the-nutcracker-ballet-at-the-cultural-activities-center-temple-tx": {
+"url": "https://app.arts-people.com/index.php?show=365397",
+"code": "200",
+"len": 865,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker Ballet at the Cultural Activities Center in Temple",
+"g": "/christmas-events/temple-tx"
+},
+"a-very-merry-woodway-christmas-at-carleen-bright-arboretum-tx": {
+"url": "https://discoverwoodway.com/events/",
+"code": "200",
+"len": 4051,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Very Merry Woodway Christmas at Carleen Bright Arboretum",
+"g": "/christmas-events/waco-tx"
+},
+"acw-family-day-winter-wonderland-at-art-center-waco-tx": {
+"url": "https://artcenterwaco.org/event/acw-family-day-winter-wonderland/",
+"code": "200",
+"len": 2215,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "ACW Family Day: Winter Wonderland at Art Center Waco",
+"g": "/christmas-events/waco-tx"
+},
+"christmas-at-central-national-bank-waco-tx": {
+"url": "https://www.cnbwaco.com/christmas/",
+"code": "200",
+"len": 2866,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas at Central National Bank in Waco",
+"g": "/christmas-events/waco-tx"
+},
+"christmas-at-the-mayborn-waco-tx": {
+"url": "https://destinationwaco.org/event/christmas-at-the-mayborn/",
+"code": "200",
+"len": 2249,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas at the Mayborn in Waco",
+"g": "/christmas-events/waco-tx"
+},
+"christmas-at-the-silos-waco-tx": {
+"url": "https://magnolia.com/pages/christmas-at-the-silos",
+"code": "200",
+"len": 23524,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas at the Silos in Waco",
+"g": "/christmas-events/waco-tx"
+},
+"christmas-in-mcgregor-tx": {
+"url": "https://mcgregorchristmas.com/",
+"code": "200",
+"len": 4385,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas in McGregor",
+"g": "/christmas-events/waco-tx"
+},
+"christmas-with-the-critters-at-cameron-park-zoo-waco-tx": {
+"url": "https://www.cameronparkzoo.com/event/christmas-with-the-critters-2026/",
+"code": "200",
+"len": 2938,
+"up": [
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [
+"2026-12-17",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas with the Critters at Cameron Park Zoo in Waco",
+"g": "/christmas-events/waco-tx"
+},
+"ho-ho-ho-santa-visits-crafty-storytime-waco-tx": {
+"url": "https://destinationwaco.org/event/ho-ho-ho-santa-visits-crafty-storytime/",
+"code": "404",
+"len": 1188,
+"up": [
+"2026-12-16"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Ho. Ho. Ho. Santa visits Crafty Storytime in Waco",
+"g": "/christmas-events/waco-tx"
+},
+"kitchen-capers-gingerbread-cookies-waco-tx": {
+"url": "https://wacosteam.libcal.com/event/15674173",
+"code": "200",
+"len": 1586,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+"arly Education \u00a0 Categories: \u00a0 Cooking \u00a0 \u00a0 Free \u00a0 \u00a0 One-Time Workshop \u00a0 Registrations are fully booked! Browse/Search for more events Event Organizer No Profile image Emily Schmillen More even"
+],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Kitchen Capers: Gingerbread Cookies in Waco",
+"g": "/christmas-events/waco-tx"
+},
+"waco-solid-wastes-polar-express-visits-family-storytime-tx": {
+"url": "https://destinationwaco.org/event/waco-solid-wastes-polar-express-visits-family-storytime/",
+"code": "404",
+"len": 1188,
+"up": [
+"2026-12-17"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Waco Solid Waste&rsquo;s Polar Express visits Family Storytime",
+"g": "/christmas-events/waco-tx"
+},
+"wild-lights-waco-tx": {
+"url": "https://www.cameronparkzoo.com/event/wild-lights-2026/",
+"code": "200",
+"len": 3124,
+"up": [
+"2026-11-27",
+"2026-12-30"
+],
+"hit": [
+"2026-11-27",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Wild Lights in Waco",
+"g": "/christmas-events/waco-tx"
+},
+"a-victorian-christmas-at-fulton-mansion-tx": {
+"url": "https://thc.texas.gov/events/victorian-christmas-0",
+"code": "200",
+"len": 5772,
+"up": [
+"2026-12-10"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "A Victorian Christmas at Fulton Mansion in Rockport",
+"g": null
+},
+"market-street-in-lights-the-woodlands-tx": {
+"url": "https://www.visitthewoodlands.com/events/holiday/market-street-in-lights/",
+"code": "403",
+"len": 260,
+"up": [
+"2026-11-19",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Market Street in Lights in The Woodlands",
+"g": null
+}
+}

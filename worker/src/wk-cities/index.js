@@ -115,6 +115,13 @@ import tucsonAz from "./tucson-az.js";
 import virginiaBeachVa from "./virginia-beach-va.js";
 import waukeganIl from "./waukegan-il.js";
 import waxahachieCedarHillTx from "./waxahachie-cedar-hill-tx.js";
+// Dec 10 2026: the Texas finish (docs/texas-regions.md): five region guides and the state guide
+import woodlandsKatyTx from "./woodlands-katy-tx.js";
+import galvestonPearlandTx from "./galveston-pearland-tx.js";
+import roundRockGeorgetownTx from "./round-rock-georgetown-tx.js";
+import newBraunfelsSanMarcosTx from "./new-braunfels-san-marcos-tx.js";
+import wacoKilleenTx from "./waco-killeen-tx.js";
+import texasTx from "./texas-tx.js";
 import westPalmBeachFl from "./west-palm-beach-fl.js";
 import seminoleCountyFl from "./seminole-county-fl.js";
 import lakeCountyFl from "./lake-county-fl.js";
@@ -146,6 +153,7 @@ import marylandMd from "./maryland-md.js";
 import nycBoroughsNy from "./nyc-boroughs-ny.js";
 import longIslandNy from "./long-island-ny.js";
 import westchesterHudsonValleyNy from "./westchester-hudson-valley-ny.js";
+import newYorkStateNy from "./new-york-state-ny.js";
 import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
 import lehighValleyPa from "./lehigh-valley-pa.js";
 import northShoreIl from "./north-shore-il.js";
@@ -164,6 +172,7 @@ import tennesseeTn from "./tennessee-tn.js";
 import ohioOh from "./ohio-oh.js";
 import daytonAreaOh from "./dayton-area-oh.js";
 import toledoAreaOh from "./toledo-area-oh.js";
+import wisconsinWi from "./wisconsin-wi.js";
 import browardFl from "./broward-fl.js";
 import polkCountyFl from "./polk-county-fl.js";
 import natureCoastFl from "./nature-coast-fl.js";
@@ -180,7 +189,19 @@ import coloradoCo from "./colorado-co.js";
 import eastValleyAz from "./east-valley-az.js";
 import westValleyAz from "./west-valley-az.js";
 import arizonaAz from "./arizona-az.js";
+// Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
+import westMetroMn from "./west-metro-mn.js";
+import southMetroMn from "./south-metro-mn.js";
+import minnesotaMn from "./minnesota-mn.js";
+import lowcountrySc from "./lowcountry-sc.js";
+import grandStrandSc from "./grand-strand-sc.js";
+import midlandsSc from "./midlands-sc.js";
+import southCarolinaSc from "./south-carolina-sc.js";
 
+import hamiltonCountyIn from "./hamilton-county-in.js";
+import fortWayneAreaIn from "./fort-wayne-area-in.js";
+import southernIndianaIn from "./southern-indiana-in.js";
+import indianaIn from "./indiana-in.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -341,5 +362,17 @@ WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
 WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
 // Dec 10 2026: Ohio pass 2 region guides, Dayton and Toledo (docs/ohio-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(daytonAreaOh, toledoAreaOh);
+// Dec 10 2026: Minnesota region guides and the state guide (docs/minnesota-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(westMetroMn, southMetroMn, minnesotaMn);
+// Dec 10 2026: Indiana region guides and the state guide (docs/indiana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(hamiltonCountyIn, fortWayneAreaIn, southernIndianaIn, indianaIn);
+// Dec 10 2026: the Wisconsin state guide (Wisconsin pass 2, docs/wisconsin-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(wisconsinWi);
+// Dec 10 2026: the Texas finish, five region guides and the state guide (docs/texas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(woodlandsKatyTx, galvestonPearlandTx, roundRockGeorgetownTx, newBraunfelsSanMarcosTx, wacoKilleenTx, texasTx);
+// Dec 10 2026: the New York state guide (New York pass 2, docs/new-york-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(newYorkStateNy);
+// Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(lowcountrySc, grandStrandSc, midlandsSc, southCarolinaSc);
 // Dec 10 2026: Florida finish region guides and the Florida state guide (docs/florida-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);

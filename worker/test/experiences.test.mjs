@@ -41,7 +41,30 @@ assert.equal(M.picks[0].id, "fareharbor:a:3", "picks lead with real clicks");
 assert.equal(X.guideName("/georgia-events/athens/best-christmas-activities"), "Athens, Georgia");
 assert.equal(X.guideName("/christmas-events/natal-com-criancas-lisboa"), "Lisbon");
 const ld = JSON.parse(X.ldJson(M, "https://www.rallytakesthetrain.com/experiences").replace(/^<script[^>]*>|<\/script>$/g, ""));
-assert.deepEqual(ld["@graph"].map((g) => g["@type"]), ["CollectionPage", "BreadcrumbList", "ItemList", "FAQPage"]);
+const G = ld["@graph"], trips = G.filter((g) => g["@type"] === "TouristTrip"), lists = G.filter((g) => g["@type"] === "ItemList");
+const shownIds = [...body.matchAll(/<article class="rx-card" id="([^"]+)"/g)].map((m) => m[1]);
+assert.deepEqual(trips.map((t) => t["@id"].split("#")[1]).sort(), [...new Set(shownIds)].sort(), "one TouristTrip per experience printed, and no others");
+assert.ok(G.some((g) => g["@type"] === "FAQPage") && G.some((g) => g["@type"] === "CollectionPage"));
+assert.equal(lists[0]["@id"].split("#")[1], "list-picks");
+for (const l of lists) for (const li of l.itemListElement) assert.ok(trips.some((t) => t["@id"] === li.item["@id"]), "every list item resolves to a node");
+for (const t of trips) {
+  assert.ok(t.name && t.description && t.offers && t.offers.url.includes("/__rtt/book/") && t.offers.availabilityStarts, "name, description and an offer with a date");
+  assert.ok([t.offers.price, t.offers.lowPrice, t.offers.highPrice].every((p) => p == null || /^\d+(\.\d+)?$/.test(p)), "numeric prices");
+  assert.ok(body.includes(t.name.replace(/&/g, "&amp;")) && body.includes(t.offers.description), "marked up facts are visible on the page");
+  assert.ok(body.includes(`By ${t.provider.name}`), "operator is visible");
+}
+assert.ok(!trips.some((t) => /Train/.test(t.name)));
+// Dec 10 2026: ads and folded sections
+assert.equal((body.match(/data-id="viator-banner"/g) || []).length, 3, "Viator: one 728x90 under the search, two 120x600 rails");
+assert.equal((body.match(/banners\/banners\.js/g) || []).length, 1, "Viator script once");
+assert.ok(!/<ins class="adsbygoogle"/.test(body.replace(/<script[\s\S]*?<\/script>/g, "")), "AdSense units are added only when a section is opened");
+assert.ok(/<details class="rx-d" data-rx-sec="lights">/.test(body), "type sections are folded");
+assert.ok(/<li data-w="[a-z ]*" data-a="[a-z ]*"><article class="rx-card"/.test(body), "cards carry when and who for the filters");
+assert.ok(/data-rx-w="w"/.test(body) && /data-rx-a="date"/.test(body), "filter buttons");
+assert.equal(X.priceText({ price_text: "", price_low: 51, currency: "EUR", basis: "person" }), "From €51 a person");
+assert.equal(X.audience({ ages: "Adults 21 and up", price_text: "", name: "Lights, Bites & Drinks" }, new Set(["lights"])), "date");
+assert.ok(X.audience({ ages: "All ages", price_text: "$45 a person", name: "x" }, new Set(["lights"])).includes("little"));
+assert.equal(X.whenFlags("2026-12-10", ["2026-12-12", "2026-12-26"]), "w x c a");
 assert.ok(X.markdown(M).startsWith("# "));
 
 // Serving: noindex while EXP_INDEXABLE is false, slash redirect, markdown twin, thin data falls through.
@@ -57,9 +80,15 @@ try {
   let r = await X.expServe(req("/experiences"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
   let t = await r.text();
   assert.equal(r.status, 200);
-  assert.equal(X.EXP_INDEXABLE, false);
-  assert.equal(r.headers.get("x-robots-tag"), "noindex, follow", "demo stays out of Google");
-  assert.ok(t.includes('<meta name="robots" content="noindex, follow">'));
+  assert.ok(t.includes('id="train"') && t.includes("Our number 1 recommendation") && t.includes('href="/christmas-train-rides"') && t.includes('href="/blog/christmas-train-rides-by-state"'), "Christmas train band");
+  assert.ok(t.indexOf('id="train"') > t.indexOf("data-rx-filt") && t.indexOf('id="train"') < t.indexOf('id="near"'), "band sits between the filters and near you");
+  assert.ok(t.includes("fetch('/christmas-train-rides/near.json'"), "state trains load from the trains near.json");
+  assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
+  assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
+  assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
+  assert.ok(t.includes("Where can we have breakfast with Santa?") || !rows.some((o) => /breakfast/i.test(o.name || "")), "breakfast with Santa FAQ when the data has one");
+  { const q = await X.expServe(req("/experiences?when=w"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
+    assert.equal(q.headers.get("x-robots-tag"), "noindex, follow", "filtered copies stay out"); }
   r = await X.expServe(req("/experiences/"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
   assert.equal(r.status, 301);
   assert.equal(r.headers.get("location"), "https://www.rallytakesthetrain.com/experiences");
@@ -81,4 +110,28 @@ try {
   assert.equal(r, null, "thin data with no last good copy falls through");
 } finally { Date.now = realNow; }
 
+{
+  const h = X.noChatWidget('<html><head></head><body>x<script src="https://widgets.leadconnectorhq.com/loader.js" data-widget-id="abc" type="text/javascript"></script></body></html>');
+  assert.ok(!/leadconnector/.test(h) && /chat-widget\{display:none!important\}/.test(h), "no GHL chat widget");
+}
+// Dec 10 2026: search snippet lengths, and the H1 says what the page is
+assert.ok(X.title(M).length <= 60, "title fits Google: " + X.title(M));
+assert.ok(X.describe(M).length <= 160, "description fits Google: " + X.describe(M).length);
+assert.match(X.title(M), /^Christmas Experiences Near Me 20\d\d: /);
+assert.ok(/<h1 class="rx-h1">Christmas Experiences to Book <em>Near You<\/em><\/h1>/.test(body));
+assert.ok(!/[\u2013\u2014!]/.test(X.title(M) + X.describe(M)), "voice rule");
+{ const r2 = rows.map((r, i) => i === 3 ? { ...r, ages: "Ages 13 and up" } : r);
+  const M2 = X.expModel(X.shape(r2, [{ offer_id: "fareharbor:a:3", n: 99 }], NOW));
+  assert.ok(!M2.picks.some((o) => o.id === "fareharbor:a:3"), "a teens-and-up listing is not a pick, however many clicks it has"); }
 console.log("experiences: ok");
+// Dec 10 2026: hand-picked notes (src/experience-picks.js) are facts in house voice and show on the pick card
+{ const { PICK_NOTES } = await import("../src/experience-picks.js");
+  for (const n of PICK_NOTES) {
+    assert.ok(/^(fareharbor|viator):/.test(n.id) && n.why && n.best && n.know, n.id);
+    assert.ok(!/[–—!]|magical|\$\d|€\d|£\d/i.test(n.why + n.best + n.know), "voice and no prices: " + n.id);
+  }
+  const id = PICK_NOTES[0].id, r3 = rows.concat([row(id, { kinds: "lights", operator: "Five Star Tours" })]);
+  const M3 = X.expModel(X.shape(r3, [], NOW)), b3 = X.bodyHtml(M3);
+  assert.equal(M3.picks[0].id, id, "hand picks lead, in their order");
+  assert.ok(b3.includes("Why we picked it") && b3.includes("Good to know"));
+  console.log("experiences picks: ok"); }

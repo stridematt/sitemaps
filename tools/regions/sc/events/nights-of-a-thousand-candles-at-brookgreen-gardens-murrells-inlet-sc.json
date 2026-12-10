@@ -1,0 +1,292 @@
+{
+ "slug": "nights-of-a-thousand-candles-at-brookgreen-gardens-murrells-inlet-sc",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Nights of a Thousand Candles at Brookgreen Gardens",
+  "start_date": "2026-12-11",
+  "end_date": "2027-01-03",
+  "start_time": "16:00",
+  "end_time": "21:00",
+  "timezone": "America/New_York",
+  "website": "https://www.brookgreen.org/events/nights-thousand-candles",
+  "ticket_link": "https://www.brookgreen.org/events/nights-thousand-candles",
+  "venue_name": "Brookgreen Gardens",
+  "venue_city": "Murrells Inlet",
+  "venue_state": "SC",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Brookgreen Gardens",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Nights of a Thousand Candles at Brookgreen Gardens",
+  "title": "Nights of a Thousand Candles at Brookgreen Gardens 2026",
+  "description": "Nights of a Thousand Candles at Brookgreen Gardens: Dec 11 to Jan 3, Brookgreen Gardens, Murrells Inlet, SC.",
+  "where_short": "Brookgreen Gardens, Murrells Inlet",
+  "when_long": "Select evenings through January 3, 2027, 4 to 9 pm: December 11 to 13, 16 to 20 and 29 to 31, and January 1 to 3",
+  "when_short": "Dec 11 to Jan 3",
+  "cost_short": "$35 adults and $15 children 4 to 12, or $40 and $20, by night (Brookgreen’s ticket page)",
+  "ages_short": "All ages",
+  "about": [
+   "Brookgreen Gardens in Murrells Inlet, south of Myrtle Beach, with its sculpture collection, botanical gardens and Lowcountry zoo, holds its candlelit Christmas evenings around the gardens and the Diana Pool. The gardens open from 4 to 9 pm on the event nights, with food trucks and entertainers listed on its events page.",
+   "Brookgreen sells timed tickets for the evenings, at two price levels depending on the night, and posts a know-before-you-go page with its weather note."
+  ],
+  "ld_description": "Brookgreen Gardens in Murrells Inlet, south of Myrtle Beach, with its sculpture collection, botanical gardens and Lowcountry zoo, holds its candlelit Christmas evenings around the gardens and the Diana Pool. The gardens open from 4 to 9 pm on the event nights, with food trucks and entertainers listed on its events page. Brookgreen sells timed tickets for the evenings, at two price levels depending on the night, and posts a know-before-you-go page with its weather note.",
+  "schedule_note": "Dates and times come from Brookgreen Gardens's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "$35 adults and $15 children 4 to 12, or $40 and $20, by night (Brookgreen’s ticket page)"
+   ]
+  ],
+  "price_note": "Prices are set by Brookgreen Gardens and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Brookgreen Gardens",
+    "name": "Brookgreen Gardens",
+    "street": "1931 Brookgreen Garden Dr",
+    "city": "Murrells Inlet",
+    "zip": "29576",
+    "geo": [
+     33.52111,
+     -79.09216
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Brookgreen’s weather note is on its know-before-you-go page; we would read it on the day before driving down.",
+  "faq": [
+   [
+    "When is Nights of a Thousand Candles at Brookgreen Gardens in 2026?",
+    "Select evenings through January 3, 2027, 4 to 9 pm: December 11 to 13, 16 to 20 and 29 to 31, and January 1 to 3."
+   ],
+   [
+    "Where is Nights of a Thousand Candles at Brookgreen Gardens?",
+    "Brookgreen Gardens, 1931 Brookgreen Garden Dr, Murrells Inlet, SC 29576."
+   ],
+   [
+    "How much does Nights of a Thousand Candles at Brookgreen Gardens cost?",
+    "$35 adults and $15 children 4 to 12, or $40 and $20, by night (Brookgreen’s ticket page)."
+   ],
+   [
+    "What ages is Nights of a Thousand Candles at Brookgreen Gardens for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Nights of a Thousand Candles at Brookgreen Gardens?",
+    "Sign-up: required ahead of time. Details are on Brookgreen Gardens's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Myrtle Beach and the Grand Strand",
+    "url": "/south-carolina-events/grand-strand/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "South Carolina",
+   "url": "/south-carolina-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "lights outing",
+   "fl": "",
+   "town": "Murrells Inlet"
+  },
+  "hero_sub": "Brookgreen Gardens in Murrells Inlet, south of Myrtle Beach, with its sculpture collection, botanical gardens and Lowcountry zoo, holds its candlelit Christmas evenings around the gardens and the Diana Pool.",
+  "card": {
+   "tag": "Christmas lights",
+   "date_badge": [
+    "Dec",
+    "11",
+    "to Jan 3"
+   ],
+   "when": "Select evenings through January 3, 2027, 4 to 9 pm: December 11 to 13, 16 to 20 and 29 to 31, and January 1 to 3",
+   "where": "Brookgreen Gardens, Murrells Inlet",
+   "cost": "$35 adults and $15 children 4 to 12, or $40 and $20, by night (Brookgreen’s ticket page)",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Murrells Inlet, SC",
+  "hero_chips": [
+   "Dec 11 to Jan 3",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Brookgreen Gardens.",
+  "card_pills": [
+   "Christmas lights"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Select evenings through January 3, 2027, 4 to 9 pm: December 11 to 13, 16 to 20 and 29 to 31, and January 1 to 3",
+    "14 dates listed below"
+   ],
+   [
+    "where",
+    "Brookgreen Gardens",
+    "1931 Brookgreen Garden Dr, Murrells Inlet"
+   ],
+   [
+    "cost",
+    "$35 adults and $15 children 4 to 12, or $40 and $20, by night (Brookgreen’s ticket page)",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Brookgreen Gardens"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Brookgreen Gardens.",
+  "organizer_url": "https://www.brookgreen.org/events/nights-thousand-candles",
+  "dates_list": [
+   [
+    "Friday, December 11, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 16, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Thursday, December 17, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 29, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 30, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Thursday, December 31, 2026",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Friday, January 1, 2027",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Saturday, January 2, 2027",
+    "4 pm to 9 pm"
+   ],
+   [
+    "Sunday, January 3, 2027",
+    "4 pm to 9 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/christmas-at-pirates-voyage-dinner-and-show-myrtle-beach-sc",
+    "tag": "Holiday show",
+    "name": "Christmas at Pirates Voyage Dinner and Show in Myrtle Beach",
+    "when": "Dec 9",
+    "where": "Myrtle Beach",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/conway-chamber-of-commerce-christmas-parade-sc",
+    "tag": "Holiday parade",
+    "name": "Conway Chamber of Commerce Christmas Parade",
+    "when": "Dec 12",
+    "where": "Conway",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/merry-myrtle-festival-myrtle-beach-sc",
+    "tag": "Holiday lights",
+    "name": "Merry Myrtle Festival in Myrtle Beach",
+    "when": "Dec 11",
+    "where": "Myrtle Beach",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More Christmas events in Myrtle Beach and the Grand Strand",
+  "quick": [
+   [
+    "When is Nights of a Thousand Candles at Brookgreen Gardens in 2026?",
+    "Select evenings through January 3, 2027, 4 to 9 pm: December 11 to 13, 16 to 20 and 29 to 31, and January 1 to 3."
+   ],
+   [
+    "Where is Nights of a Thousand Candles at Brookgreen Gardens?",
+    "Brookgreen Gardens, 1931 Brookgreen Garden Dr, Murrells Inlet, SC 29576."
+   ],
+   [
+    "How much does Nights of a Thousand Candles at Brookgreen Gardens cost?",
+    "$35 adults and $15 children 4 to 12, or $40 and $20, by night (Brookgreen’s ticket page)."
+   ],
+   [
+    "What ages is Nights of a Thousand Candles at Brookgreen Gardens for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Nights of a Thousand Candles at Brookgreen Gardens?",
+    "Sign-up: required ahead of time. Details are on Brookgreen Gardens's page, linked on this page."
+   ],
+   [
+    "Who runs Nights of a Thousand Candles at Brookgreen Gardens?",
+    "Nights of a Thousand Candles at Brookgreen Gardens is hosted by Brookgreen Gardens. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.brookgreen.org/events/nights-thousand-candles",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 15,
+    "highPrice": 40,
+    "priceCurrency": "USD",
+    "url": "https://www.brookgreen.org/events/nights-thousand-candles",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}

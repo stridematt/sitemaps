@@ -33,7 +33,7 @@ export default {
   unit: "area",
   hub: "pasadena-ca", lat: 34.1, lng: -117.95, r: 0.25, city: "Pasadena and the San Gabriel Valley", metro: "los-angeles", state: "/christmas-events/california",
   hood: (pc, area) => area,
-  intro: ["We're Matt and Kelsey Cecil, and this is our weekend list for Pasadena and the San Gabriel Valley, from Pasadena, Glendale and Arcadia out to Claremont, La Verne and Pomona. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.", "Pomona's free holiday parade on Saturday, December 12 is the big one, with the plaza open from 3 pm. For two of you, Luminaria Nights in Claremont is the easy pick. With the kids we would go to Santa's snacks and stories at One Colorado in Pasadena."],
+  intro: ["Under the San Gabriel Mountains the Christmas weekend runs from Pasadena, Glendale and Arcadia out to Claremont, La Verne and Pomona. We're Matt and Kelsey, and we sorted it by area so you can stay off the 210, with times and prices.", "Pomona's free holiday parade on Saturday, December 12 is the big one, with the plaza open from 3 pm. For two of you, Luminaria Nights in Claremont is the easy pick. With the kids we would go to Santa's snacks and stories at One Colorado in Pasadena."],
   stay: {"Pasadena, Glendale and Arcadia": "Pasadena, California", "Claremont, La Verne and Pomona": "Pasadena, California"},
   stayCity: "Pasadena, California",
   around: "Getting around: the valley is a driving area. The 210 runs from Pasadena to Claremont, and Metro's A Line links Pasadena with downtown Los Angeles.",

@@ -6952,7 +6952,13 @@ function trNearJson(request, T) {
   const dist = T.uniq.filter((t) => t.lat != null && trDayState(t, day) !== "ended").map((t) => [t, trMiles(me, t)]).sort((a, b) => a[1] - b[1]);
   const near = dist.slice(0, 6), today = dist.filter(([t, d]) => d <= 150 && trDayState(t, trLocal(t.tz).day) === "runs" && !t.sold_out).slice(0, 6);
   const mine = T.uniq.find((t) => t.st === cf.regionCode);
-  return { n: near.length, where: cf.city || cf.region || "", st: mine ? mine.state : "", lat: Math.round(me.lat * 100) / 100, lng: Math.round(me.lng * 100) / 100,
+  // Dec 10 2026: the visitor's own state, for the "book a Christmas train" band on /experiences (rides in the state,
+  // seats first, nearest first; links to the ride pages, the state guide and its this-weekend page).
+  const inSt = mine ? dist.filter(([t]) => t.st === mine.st) : [];
+  const stRides = inSt.slice().sort((a, b) => (!!a[0].sold_out - !!b[0].sold_out) || (a[1] - b[1])).slice(0, 5).map(([t, d]) => ({
+    name: trShortName(t), url: t.page, town: t.town || "", when: trSpan(t), price: trPrice(t), mi: isFinite(d) ? Math.max(5, Math.round(d / 5) * 5) : null, sold: !!t.sold_out, polar: !!t.licensed }));
+  const stInfo = mine ? { stName: trStateName(mine), guide: trGuideUrl(mine.state), weekend: trWkUrl(mine.state), stN: inSt.length, stRides } : {};
+  return { ...stInfo, n: near.length, where: cf.city || cf.region || "", st: mine ? mine.state : "", lat: Math.round(me.lat * 100) / 100, lng: Math.round(me.lng * 100) / 100,
     html: trBkFirst(near, (x) => x[0]).map(([t, d]) => trRow(t, trLocal(t.tz).day, { miles: d, withState: true })).join(""),
     today: today.length ? trBkFirst(today, (x) => x[0]).map(([t, d]) => trRow(t, trLocal(t.tz).day, { miles: d, withState: true })).join("") : "",
     todayLede: today.length ? `${trPlural(today.length, "Christmas train")} within about 150 miles ${today.length === 1 ? "runs" : "run"} today.` : "" };
