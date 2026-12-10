@@ -69,6 +69,7 @@ the Ohio train guide and the ride pages. Woodland Lights' page (980 impressions,
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10 (gate 10 of 11; the phone check runs on the live pages) |
+| PR | #1026 |
 | SQL | waiting for Matt: `tools/regions/oh/oh-all.sql` (merge first, then the state guide rows, then the free flags) |
 | Publish | after the SQL: create the state guide post (published, from the Tennessee state guide as template), save the Cleveland, Akron, Columbus and Cincinnati blocks (`pages/*-city-guide-gated.html`) after a backup and a stored-equals-file check against `/tmp/oh-guides/<city>.json` (downloaded Dec 10) |
 | Live and phone checks | after publishing |
