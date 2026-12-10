@@ -1,0 +1,299 @@
+{
+"/georgia-events/north-metro/best-christmas-activities": [
+{
+"slug": "the-nutcracker-presented-by-gwinnett-ballet-theatre-duluth-ga",
+"raw_name": "The Nutcracker presented by Gwinnett Ballet Theatre",
+"town": "Duluth",
+"tag": "Holiday show",
+"venue": "Gas South Theater",
+"street": "6400 Sugarloaf Parkway",
+"loc": "Duluth",
+"zip": "30097",
+"d": [
+[
+"2026-12-05",
+"15:00",
+"",
+""
+],
+[
+"2026-12-05",
+"19:00",
+"",
+""
+],
+[
+"2026-12-06",
+"15:00",
+"",
+""
+],
+[
+"2026-12-11",
+"11:30",
+"",
+""
+],
+[
+"2026-12-11",
+"19:00",
+"",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"",
+""
+],
+[
+"2026-12-12",
+"19:00",
+"",
+""
+],
+[
+"2026-12-13",
+"15:00",
+"",
+""
+],
+[
+"2026-12-17",
+"19:00",
+"",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"",
+""
+],
+[
+"2026-12-19",
+"15:00",
+"",
+""
+],
+[
+"2026-12-19",
+"19:00",
+"",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 3 pm; Saturday, December 5, 2026, 7 pm; Sunday, December 6, 2026, 3 pm; Friday, December 11, 2026, 11:30 am; Friday, December 11, 2026, 7 pm; Saturday, December 12, 2026, 3 pm",
+"cost": "Tickets start at $32.55",
+"free": false,
+"ages": "Ages 2 and older require a ticket",
+"body": [
+"The story follows Clara&rsquo;s Christmas Eve dream to the Kingdom of the Sweets."
+],
+"tip": "Doors open one hour before each show, the venue is cashless, and children ages 2 and up need their own ticket.",
+"host": [
+"Gwinnett Ballet Theatre",
+"https://www.gassouthdistrict.com/events/detail/the-nutcracker-gbt-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker presented by Gwinnett Ballet Theatre in Duluth",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6400 Sugarloaf Parkway, Duluth, GA 30097",
+"from": "/christmas-events/duluth-ga"
+},
+{
+"slug": "dunwoody-holiday-lights-at-brook-run-park-ga",
+"raw_name": "Dunwoody Holiday Lights at Brook Run Park",
+"town": "Dunwoody",
+"tag": "Christmas lights",
+"venue": "Brook Run Park",
+"street": "4770 North Peachtree Road",
+"loc": "Dunwoody",
+"zip": "30338",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Tuesday, December 1, 2026 to Thursday, December 31, 2026 (Opening night Tuesday, December 1, 4 to 7 pm, with the Mega Tree lighting at 6 pm; lights on nightly through December 31.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Dunwoody Holiday Lights opens with a kickoff celebration on Tuesday, Dec 1, 2026, from 4 to 7 p.m. at Brook Run Park, 4770 North Peachtree Road. The lights then stay on nightly through Dec 31, until 10 p.m. The City of Dunwoody says the experience is free and open to everyone.",
+"The display centers on a Mega Tree with a 10-minute synchronized music and light show. Character photo opportunities are part of the program, and the city also lists Letters to Santa and Letters to Seniors alongside the lights. Kickoff day is the one to pick if photos with characters matter to you, since the city ties them to the opening celebration."
+],
+"tip": "Go on opening night for the 6 pm Mega Tree lighting and the hot cocoa, or any later evening for a quieter walk.",
+"host": [
+"City of Dunwoody Parks and Recreation",
+"https://www.dunwoodyga.gov/Home/Components/News/News/865/76"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Dunwoody Holiday Lights at Brook Run Park",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4770 North Peachtree Road, Dunwoody, GA 30338",
+"from": "/christmas-events/dunwoody-ga"
+},
+{
+"slug": "breakfast-with-santa-johns-creek-ga",
+"raw_name": "Breakfast with Santa",
+"town": "Johns Creek",
+"tag": "Breakfast with Santa",
+"venue": "Park Place at Newtown Park",
+"street": "3125 Old Alabama Rd",
+"loc": "Johns Creek",
+"zip": "30022",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am",
+"cost": "$20 per resident child",
+"free": false,
+"ages": "All ages",
+"body": [
+"The event takes place at Park Place, the facility inside Newtown Park on Old Alabama Road.",
+"The city lists the fee as $20 per resident child, so families should plan to sign up through the city&rsquo;s recreation registration ahead of time. A morning meal with Santa is a classic way to start a December weekend, and Newtown Park has playgrounds nearby if kids need to burn off energy afterward."
+],
+"tip": "The listed fee is per resident child; contact the city at 678-512-3200 about nonresident pricing and adult tickets.",
+"host": [
+"City of Johns Creek",
+"https://johnscreekga.gov/events/breakfast-with-santa-4"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Breakfast with Santa in Johns Creek",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3125 Old Alabama Rd, Johns Creek, GA 30022",
+"from": "/christmas-events/johns-creek-ga"
+},
+{
+"slug": "roswell-christkindlmarket-at-bulloch-hall-ga",
+"raw_name": "Roswell Christkindlmarket at Bulloch Hall",
+"town": "Roswell",
+"tag": "Christmas market",
+"venue": "Bulloch Hall",
+"street": "180 Bulloch Avenue",
+"loc": "Roswell",
+"zip": "30075",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2026-12-23"
+]
+],
+"when": "Friday, November 20, 2026 to Wednesday, December 23, 2026 (Mondays to Thursdays 3 to 8 pm; Fridays and Saturdays noon to 9 pm; Sundays noon to 8 pm. Closed Thanksgiving Day. Santa photos Fridays to Sundays 4 to 7 pm.)",
+"cost": "Free entry",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Roswell Christkindlmarket sets up on the front lawn of historic Bulloch Hall from Friday, November 20, to Wednesday, December 23, 2026, closed only on Thanksgiving Day. Munich Event Group runs it with the City of Roswell in the style of a German Christmas market, with holiday vendors, seasonal food and drink and a beer garden, and entry is free.",
+"For children there is a children&rsquo;s train, and Santa poses for photos on Fridays, Saturdays and Sundays from 4 to 7 pm with no reservation needed. Well-behaved pets on leashes are welcome. A free shuttle runs during market hours from City Hall and church lots on Mimosa Boulevard, and there is a restroom near the children&rsquo;s train."
+],
+"tip": "Use the free shuttle from City Hall, and arrive close to 4 pm on a Friday, Saturday or Sunday to be near the front of the Santa line.",
+"host": [
+"Munich Event Group with the City of Roswell",
+"https://roswell-christkindlmarket.com/"
+],
+"checked": "2026-11-25",
+"ld_free": true,
+"n": "Roswell Christkindlmarket at Bulloch Hall",
+"ty": "market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "180 Bulloch Avenue, Roswell, GA 30075",
+"from": "/christmas-events/roswell-ga"
+}
+],
+"/georgia-events/northwest-metro/best-christmas-activities": [
+{
+"slug": "all-aboard-for-holiday-fun-at-the-southern-museum-kennesaw-ga",
+"raw_name": "All Aboard for Holiday Fun at the Southern Museum",
+"town": "Kennesaw",
+"tag": "Santa visit",
+"venue": "Southern Museum of Civil War and Locomotive History",
+"street": "2829 Cherokee Street NW",
+"loc": "Kennesaw",
+"zip": "30144",
+"d": [
+[
+"2026-12-12",
+"09:30",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9:30 am to 5 pm",
+"cost": "Included with museum admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Southern Museum in downtown Kennesaw holds All Aboard for Holiday Fun on Saturday, December 12, 2026, from 9:30 am to 5 pm as part of the city&rsquo;s Kennesaw Holly Days. The day is included with regular museum admission.",
+"Families will find live music, model train layouts, Victorian-era crafts and pictures with Santa, all inside a museum built around a real Civil War locomotive. The museum sits across Cherokee Street from Depot Park, where the city&rsquo;s Glimmer and Glee drone show lights up the sky the next evening."
+],
+"tip": "Go in the morning when the model train layouts are quieter, and save the Santa photos for after the crafts.",
+"host": [
+"Southern Museum",
+"https://southernmuseum.org/events/"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "All Aboard for Holiday Fun at the Southern Museum in Kennesaw",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2829 Cherokee Street NW, Kennesaw, GA 30144",
+"from": "/christmas-events/kennesaw-ga"
+},
+{
+"slug": "lights-of-life-at-life-university-marietta-ga",
+"raw_name": "Lights of Life at Life University",
+"town": "Marietta",
+"tag": "Christmas lights",
+"venue": "Life University",
+"street": "1269 Barclay Circle",
+"loc": "Marietta",
+"zip": "30060",
+"d": [
+[
+"2026-11-26",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Thursday, November 26, 2026 to Thursday, December 31, 2026, 5:30 pm (Nightly from Thanksgiving to New Year&rsquo;s Eve; lights come on around sunset and stay lit until about 9 or 10 pm.)",
+"cost": "$15 per car or truck",
+"free": false,
+"ages": "All ages",
+"body": [
+"Life University opens Lights of Life on its Marietta campus every night from Thanksgiving Day, November 26, 2026, through New Year&rsquo;s Eve. The lights come on around sunset and stay lit until about 9 or 10 pm, and the route is mostly a drive-through, with areas where families can park and walk.",
+"Admission is charged per vehicle at the entrance: $15 for a car or truck and $30 for a bus, paid in cash or by major card. The university calls it more than a light display, with carnival rides, train rides and a petting zoo for children in the walking areas, so plan a stop rather than a single loop."
+],
+"tip": "Pay per car, not per person, so bring the whole family in one vehicle and leave time to park for the train and the petting zoo.",
+"host": [
+"Life University",
+"https://www.life.edu/about/lights-of-life/"
+],
+"checked": "2026-11-25",
+"ld_free": false,
+"n": "Lights of Life at Life University in Marietta",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1269 Barclay Circle, Marietta, GA 30060",
+"from": "/christmas-events/marietta-ga"
+}
+]
+}

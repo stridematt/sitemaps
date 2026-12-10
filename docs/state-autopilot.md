@@ -449,7 +449,41 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | Range-only event pages (no date list) whose Event data carried only the first days were read as over (Concho Christmas Celebration, Christmas Around the World). | Read `events_left.json` "over" rows against D1 `page_detail.end_date`; restore them from the facts line (`tx/fin/ev_extra.py`). |
 | Pass 1's SQL left three town pages live in D1 (Ennis, Sachse, University Park) though the Worker already redirected them. | Before a state's last pass, list live town pages by path and close any stragglers in its merge SQL. |
 
-## 23. Learnings (Connecticut, Dec 10 2026)
+## 23. Learnings (Georgia, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Two region names over 40 characters ("Roswell, Alpharetta and North Metro Atlanta") made the guide's main heading fall back to "Christmas Events for Kids in ..." (`mdCity` reads at most 40 characters); the weekend test caught it. | Keep a guide's `name` (and `inName`) at 40 characters or fewer: three towns ("Roswell, Alpharetta and Cumming") rather than a long area name. |
+| The guide description names one event of each kind (one parade, one Nutcracker): the Cumming parade landmark lost the parade slot to Alpharetta's higher-scoring parade, so neither the landmark nor its rival led. | When two parades share a guide, make the higher-scoring one the guide's `landmark` and give the other to the weekend page (`wkLandmark`); check with the `guideSeo` harness. |
+| Two no_free cards still said "free to watch" in their body text. | After the recheck, scan no_free cards' bodies and tips for "free" and fix them in `ev_<st>_all.py`. |
+## 23. Learnings (Pennsylvania pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Two town pages pass 1 had set `gone` (Abington, Havertown) were `live` again in D1 the next day (seen_at 20:17 UTC), set by something other than our SQL. | List the live town pages again before the next pass and set any such row gone again in that pass's SQL; the `guardMerge` block still 301s them. |
+| A flagship missing from the site (Hershey Sweet Lights) no longer exists: its operator closed it and sold the displays. | Before adding a new event page, confirm the event runs this year on its operator's page; a news or social result that says it closed ends it. |
+| Parallel states picked new event numbers from the same "next free" line. | Use a block of your own above the highest in D1 (`SELECT max(event_id) FROM events_v3 WHERE event_id LIKE 'RTT-0099%'`) and the numbers in the other worktrees, and record it in `<state>-regions.md`. |
+
+
+## 24. Learnings (Michigan pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| A town page's events sat in two places: `byron-mi` is Byron in Shiawassee County (near Flint), but it also listed an event in Byron Center, a Grand Rapids suburb. | Check each town page's ZIP before mapping it to a guide, and point a stray event at its own guide in the SQL. |
+| Eight pass 1 town pages were 'gone' after the SQL and live again the next day (`seen_at` 20:17 UTC), with no events on them. | Before a later pass, list the state's live town pages again, including the earlier passes' towns; set any that came back to 'gone' in the new SQL. |
+| A pass adds its own recheck file; the gate read one. | `gate.json` `recheck` takes a list of files (`["recheck.json", "p2/recheck.json"]`). |
+| The state guide's description named two small events instead of its landmark: "Christmas at Crossroads Village" with the "across Michigan" lead left no room for a second name. | Use the searched short form ("Crossroads Village Christmas") and check with the `guideSeo` harness. |
+
+## 24. Learnings (Illinois pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| 15 live event pages with Chicagoland slugs had `city_path` NULL; ten of them answered 404 on Squarespace (D1 rows with no post). | Download the orphans before counting them: a 404 is not an event; only the ones that load become cards (on their region guide). |
+| "-il" is also Israel (Nazareth, Jerusalem, Haifa event pages). | `rfLiveCities` leaves Israeli cities out of "-il" (`IL_ISR`); `ilredirects.test.mjs` checks it. |
+| Library programs that print no price still said "It is free" in their imported text. | A no_free card drops its "is free" sentence (`_FREE_SENT` in `il/ev_il_all.py`). |
+| Rebuilding a pass 1 guide for a few added cards brought back cards that were already over, and their pass 1 carried checks. | Filter a rebuilt guide's cards by the publish day, and gate with the union of both passes' carried lists (`recheck_gate.json`). |
+
+## 25. Learnings (Connecticut, Dec 10 2026)
 
 | What happened | Rule now |
 |---|---|

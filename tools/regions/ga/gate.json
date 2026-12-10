@@ -1,0 +1,171 @@
+{
+ "st": "ga",
+ "state": "Georgia",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Florida",
+  "Alabama",
+  "Tennessee",
+  "North Carolina",
+  "South Carolina"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "north-metro": {
+   "file": "pages/north-metro-guide.html",
+   "path": "/georgia-events/north-metro/best-christmas-activities",
+   "head": "christmas events roswell",
+   "wk_head": "christmas events this weekend roswell",
+   "h1": "Christmas Events in Roswell, Alpharetta and Cumming for Kids, Families and Couples (2026)"
+  },
+  "northwest-metro": {
+   "file": "pages/northwest-metro-guide.html",
+   "path": "/georgia-events/northwest-metro/best-christmas-activities",
+   "head": "christmas events marietta",
+   "wk_head": "christmas events this weekend marietta",
+   "h1": "Christmas Events in Marietta, Kennesaw and Canton for Kids, Families and Couples (2026)"
+  },
+  "middle-georgia": {
+   "file": "pages/middle-georgia-guide.html",
+   "path": "/georgia-events/middle-georgia/best-christmas-activities",
+   "head": "christmas events macon",
+   "wk_head": "christmas events this weekend macon",
+   "h1": "Christmas Events in Macon, Warner Robins and Middle Georgia for Kids, Families and Couples (2026)"
+  },
+  "georgia": {
+   "file": "pages/georgia-guide.html",
+   "path": "/georgia-events/best-christmas-activities",
+   "head": "christmas events georgia",
+   "wk_head": "christmas events this weekend georgia",
+   "h1": "Georgia Christmas Events for Kids, Families and Couples (2026): Augusta, Columbus, Valdosta and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events atlanta": "/georgia-events/atlanta/best-christmas-activities",
+  "christmas events savannah": "/georgia-events/savannah/best-christmas-activities",
+  "christmas events athens": "/georgia-events/athens/best-christmas-activities",
+  "christmas train georgia": "/blog/christmas-train-ride-georgia",
+  "dunwoody holiday lights": "/christmas-events/dunwoody-holiday-lights-at-brook-run-park-ga",
+  "a christmas carol valdosta": "/christmas-events/a-christmas-carol-valdosta-ga",
+  "holiday market at the marina augusta": "/christmas-events/holiday-market-at-the-marina-augusta-ga"
+ },
+ "new_events": [],
+ "towns": [
+  "alpharetta",
+  "augusta",
+  "bogart",
+  "bowdon",
+  "brookhaven",
+  "canton",
+  "chamblee",
+  "columbus",
+  "commerce",
+  "conyers",
+  "cumming",
+  "decatur",
+  "dublin",
+  "duluth",
+  "dunwoody",
+  "eatonton",
+  "forsyth",
+  "franklin",
+  "gainesville",
+  "hampton",
+  "hawkinsville",
+  "hiram",
+  "johns-creek",
+  "kennesaw",
+  "lawrenceville",
+  "lilburn",
+  "macon",
+  "marietta",
+  "mcdonough",
+  "milledgeville",
+  "milton",
+  "newnan",
+  "norcross",
+  "perry",
+  "roswell",
+  "royston",
+  "sandy-springs",
+  "stockbridge",
+  "tucker",
+  "valdosta",
+  "villa-rica",
+  "warner-robins"
+ ],
+ "merge": {
+  "/georgia-events/atlanta/best-christmas-activities": [
+   "sandy-springs",
+   "brookhaven",
+   "chamblee",
+   "tucker",
+   "decatur"
+  ],
+  "/georgia-events/athens/best-christmas-activities": [
+   "bogart",
+   "commerce"
+  ],
+  "/georgia-events/north-metro/best-christmas-activities": [
+   "roswell",
+   "alpharetta",
+   "milton",
+   "johns-creek",
+   "cumming",
+   "dunwoody",
+   "duluth",
+   "lilburn",
+   "norcross",
+   "lawrenceville"
+  ],
+  "/georgia-events/northwest-metro/best-christmas-activities": [
+   "marietta",
+   "kennesaw",
+   "canton",
+   "hiram",
+   "villa-rica"
+  ],
+  "/georgia-events/middle-georgia/best-christmas-activities": [
+   "macon",
+   "warner-robins",
+   "perry",
+   "forsyth",
+   "milledgeville",
+   "hawkinsville",
+   "eatonton",
+   "dublin"
+  ],
+  "/georgia-events/best-christmas-activities": [
+   "augusta",
+   "columbus",
+   "valdosta",
+   "gainesville",
+   "mcdonough",
+   "hampton",
+   "stockbridge",
+   "conyers",
+   "newnan",
+   "royston",
+   "franklin",
+   "bowdon"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/al/pages",
+  "tools/regions/tn/pages",
+  "tools/regions/nc/pages",
+  "tools/regions/fl/pages"
+ ],
+ "allow_magic": [
+  "Christmas Magic with Jeffini the Great",
+  "Santa&rsquo;s Magic Forest",
+  "Santa's Magic Forest",
+  "Magic Forest"
+ ],
+ "allow_names": [
+  "Virginia-Highland",
+  "Nashville Noel",
+  "Nashville, Georgia",
+  "New York City"
+ ]
+}
