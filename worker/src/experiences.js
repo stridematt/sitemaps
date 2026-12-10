@@ -364,6 +364,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .rx-form input{flex:1 1 240px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--line);font:600 16px "Nunito",sans-serif}
 @media (max-width:560px){#places>.rx-chips>li:nth-child(n+13){display:none}}
+.rx-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .rx-qas{display:grid;gap:8px;max-width:820px}
 .rx-qas .rx-q1{margin:0}
 .rtt-post.rtt-post .rx .rx-qa h3{margin:0!important;font-size:17px!important;line-height:1.3!important;font-weight:700}
@@ -548,7 +549,7 @@ export function bodyHtml(M, opts = {}) {
   const qa = faq(M);
   const notify = `<section class="rx-band" id="notify" aria-labelledby="rx-h-notify"><h2 class="rx-h2" id="rx-h-notify">${sea.on ? "Want our picks next November?" : `Hear first when Christmas ${sea.year} opens`}</h2>
 <p>We send one email when next season's experiences open, before the best nights sell out. No spam, ever.</p>
-<form class="rx-form" data-rx-notify><label class="rx-sr" for="rx-email">Email</label><input id="rx-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button class="rx-btn" type="submit">Tell me first</button></form><p class="rx-fine" data-rx-msg role="status"></p></section>`;
+<form class="rx-form" data-rx-notify><label class="rx-sr" for="rx-email">Email</label><input id="rx-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="rx-hp"><button class="rx-btn" type="submit">Tell me first</button></form><p class="rx-fine" data-rx-msg role="status"></p></section>`;
   return `<style id="rtt-rx-css">${CSS}</style><div class="rtt-post"><div class="rx" data-rx data-today="${esc(sea.today)}">
 <nav class="rx-bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Christmas experiences</span></nav>
 <header class="rx-hero">
@@ -691,7 +692,7 @@ ga('experiences_'+p+'_paid',{offer_id:id,partner:p,placement:fm?fm[1]:'',section
 if(location.hash&&/^#[a-z]+$/.test(location.hash))openTo(location.hash);
 var f=R.querySelector('[data-rx-notify]'),msg=R.querySelector('[data-rx-msg]');
 if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var em=f.email.value.trim();if(!em)return;var b=f.querySelector('button');b.disabled=true;
-fetch('${REQ}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,wants:'Experiences hub: tell me when next season opens',page:location.pathname,nl:1})}).then(function(r){return r.json()}).then(function(j){
+fetch('${REQ}',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,wants:'Experiences hub: tell me when next season opens',page:location.pathname,nl:1,src:'experiences',hp:f.company.value,t:Math.round(performance.now())})}).then(function(r){return r.json()}).then(function(j){
 msg.textContent=j&&j.ok?'Thank you. We will email you when the new season opens.':'That email did not look right. Try again?';b.disabled=false;if(j&&j.ok){f.reset();ga('experience_notify',{})}}).catch(function(){msg.textContent='Something went wrong. Try again?';b.disabled=false})});
 })();`;
 }
