@@ -129,6 +129,8 @@ import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
 import salemMidValleyOr from "./salem-mid-valley-or.js";
 import eugeneSpringfieldOr from "./eugene-springfield-or.js";
 import oregonOr from "./oregon-or.js";
+import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
+import lehighValleyPa from "./lehigh-valley-pa.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -257,3 +259,5 @@ export const WK_CITIES = [
 WK_CITIES.push(midCitiesTx, friscoMckinneyTx, dentonLewisvilleTx, rockwallGarlandTx, waxahachieCedarHillTx);
 // Dec 9 2026: California pass 2 region guides (docs/california-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(eastBayCa, triValleyCa, montereyBayCa);
+// Dec 9 2026: Pennsylvania pass 1 region guides (docs/pennsylvania-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(philadelphiaSuburbsPa, lehighValleyPa);

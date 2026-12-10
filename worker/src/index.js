@@ -11237,6 +11237,18 @@ Object.assign(VA_GUIDE_NAMES, { "/north-carolina-events/best-christmas-activitie
   "/north-carolina-events/concord-lake-norman/best-christmas-activities": "Concord and Lake Norman", "/north-carolina-events/raleigh/best-christmas-activities": "Raleigh",
   "/north-carolina-events/charlotte/best-christmas-activities": "Charlotte", "/north-carolina-events/durham/best-christmas-activities": "Durham",
   "/north-carolina-events/greensboro/best-christmas-activities": "Greensboro", "/north-carolina-events/winston-salem/best-christmas-activities": "Winston-Salem" });
+/* Dec 9 2026 (Matt, state autopilot pass 1, the east; docs/pennsylvania-regions.md): 21 town pages in Chester, Delaware,
+   Montgomery and Bucks counties and the Lehigh Valley go to two region guides, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/pennsylvania and the rest of the state wait for pass 2. Kept apart from the other states'
+   blocks so concurrent state branches merge cleanly. */
+guardMerge("pa", {
+  "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": ["west-chester", "wayne", "malvern", "media", "chadds-ford", "kennett-square", "downingtown", "havertown", "king-of-prussia", "norristown", "abington", "lansdale", "pottstown", "doylestown", "new-hope", "levittown", "newtown", "perkasie"],
+  "/pennsylvania-events/lehigh-valley/best-christmas-activities": ["allentown", "bethlehem", "easton"]
+});
+Object.assign(VA_GUIDE_NAMES, { "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": "Philadelphia Suburbs",
+  "/pennsylvania-events/lehigh-valley/best-christmas-activities": "Allentown and the Lehigh Valley", "/pennsylvania-events/philadelphia/best-christmas-activities": "Philadelphia",
+  "/pennsylvania-events/lancaster/best-christmas-activities": "Lancaster", "/pennsylvania-events/pittsburgh/best-christmas-activities": "Pittsburgh" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:pennsylvania|"));   // Pennsylvania guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

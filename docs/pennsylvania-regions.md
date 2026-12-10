@@ -17,15 +17,40 @@ Search Console for the 28 days to Dec 9 2026), not sent for approval.
 
 ## The split
 
-| Guide | Address | Town pages it takes in | Upcoming (stored dates) | Pass | Why |
+Pass 1 (Dec 9 2026, this PR) takes the 21 eastern town pages. The import found 12 upcoming events in Bucks County, under
+the 15-event rule, so Bucks joined the Philadelphia suburbs guide.
+
+| Guide | Address | Town pages it takes in | Cards | Pass | Why |
 |---|---|---|---|---|---|
-| Doylestown and Bucks County | `/pennsylvania-events/bucks-county/best-christmas-activities` | Doylestown, New Hope, Levittown, Newtown, Perkasie | about 16 | 1 | Peddler's Village, New Hope Railroad, Sesame Place, Shady Brook Farm; New Hope and Perkasie searches |
-| West Chester and the Philadelphia suburbs | `/pennsylvania-events/philadelphia-suburbs/best-christmas-activities` | West Chester, Wayne, Malvern, Media, Chadds Ford, Kennett Square, Downingtown, Havertown, King of Prussia, Norristown, Abington, Lansdale, Pottstown | about 41 | 1 | Longwood Gardens, Brandywine, Elmwood Park Zoo, Linvilla; Christmas in Wayne (808 impressions, 30 clicks), Media and West Chester searches. Montgomery County alone (about 11) is under 15, and the Philadelphia guide (1.18 MB) has no room for 40 cards |
-| Allentown and the Lehigh Valley | `/pennsylvania-events/lehigh-valley/best-christmas-activities` | Allentown, Bethlehem, Easton | about 19 | 1 | Lights in the Parkway, Christkindlmarkt, Coca-Cola Park, Jim Thorpe's Lehigh Gorge Santa trains (2,117 impressions) |
+| Philadelphia Suburbs | `/pennsylvania-events/philadelphia-suburbs/best-christmas-activities` | West Chester, Wayne, Malvern, Media, Chadds Ford, Kennett Square, Downingtown, Havertown, King of Prussia, Norristown, Abington, Lansdale, Pottstown, Doylestown, New Hope, Levittown, Newtown, Perkasie | 48 | 1 | Longwood, Brandywine, Elmwood Park Zoo, Linvilla, Shady Brook, Sesame Place, Peddler&rsquo;s Village; Christmas in Wayne (808 impressions, 30 clicks), Media, West Chester, Doylestown searches. The Philadelphia guide (1.18 MB) has no room for 48 cards; this guide is 0.88 MB |
+| Allentown and the Lehigh Valley | `/pennsylvania-events/lehigh-valley/best-christmas-activities` | Allentown, Bethlehem, Easton | 16 | 1 | Christkindlmarkt, Lights in the Parkway, Coca-Cola Park, the Lehigh Gorge Santa trains in Jim Thorpe |
 | Harrisburg, Hershey and York | `/pennsylvania-events/harrisburg-hershey/best-christmas-activities` | Harrisburg, Mechanicsburg, Camp Hill, Shippensburg, Enola, New Cumberland, York, Hanover, Brogue | about 21 | 2 | Hersheypark Candylane, Hershey Gardens, Fort Hunter; Harrisburg (1,096), York (526) and Mechanicsburg (430) town searches |
 | Pittsburgh (city guide, existing) | `/pennsylvania-events/pittsburgh/best-christmas-activities` | Hampton, Bethel Park, Mount Lebanon, Carnegie, Bridgeville, Monroeville, Sewickley, Dormont, Cranberry Township | about 13 more cards | 2 | suburbs within 30 minutes; 1.00 MB leaves room |
 | Lancaster (city guide, existing) | `/pennsylvania-events/lancaster/best-christmas-activities` | Adamstown, New Holland | about 1 more card | 2 | Lancaster County towns |
-| Pennsylvania (state guide) | `/pennsylvania-events/best-christmas-activities` | Greensburg, Latrobe, Washington, New Castle, Beaver, Butler, Lock Haven, Pottsville, Reading, Erie, Meadville, Altoona, Scranton | about 15 | 2 | Western Pennsylvania (15 by stored dates, under the rule once past events drop), Altoona (1,371 impressions), Scranton (570), Reading (507), Erie (254); plus the biggest events of every guide; `/christmas-events/pennsylvania` |
+| Pennsylvania (state guide) | `/pennsylvania-events/best-christmas-activities` | Greensburg, Latrobe, Washington, New Castle, Beaver, Butler, Lock Haven, Pottsville, Reading, Erie, Meadville, Altoona, Scranton | about 15 | 2 | Western Pennsylvania (under 15 once past events drop), Altoona (1,371 impressions), Scranton (570), Reading (507), Erie (254); plus the biggest events of every guide; `/christmas-events/pennsylvania` |
+
+Eight lead events the Philadelphia city guide already carries also have a card on their region guide (Longwood, Sesame
+Place, Linvilla, Shady Brook, Elmwood Park Zoo, the New Hope and West Chester railroads, Christkindlmarkt); `lead` in
+`events_import.json`. The state weekend page (pass 2) counts each event once.
+
+### Pass 1 recheck (Dec 9 2026, `tools/regions/pa/recheck.json`)
+
+72 cards imported, every host page opened in a browser tab: 8 dropped (sold out: two Uptown West Chester shows and
+Santa&rsquo;s Express; host pages gone or listing other dates: the Doylestown Theatre Academy carol, the County Theater
+matinee, the Ugly Sweater Walk; a showing on the morning of the publish day; Peepsfest, whose link was a tourism blog), 11
+carried (pages with no readable dates: booking widgets, a listing page, one server error), 8 changed to "No price listed by
+the host". Fixes from the hosts: Christmas in Keswick Village is December 13 only (the 20th is its rain date), the Rose Tree
+lights have no printed hours, the Kennett Square storytime author is Lydia Cohn.
+
+## Head terms (one per page; Search Console, 28 days to Dec 9 2026)
+
+| Page | Title names | Guide description leads with | Weekend page leads with | Left out (another page wins it) |
+|---|---|---|---|---|
+| Philadelphia Suburbs | Philadelphia Suburbs | Brandywine Railroad in Chadds Ford | Rose Tree Festival of Lights | Wild Lights at Elmwood Park Zoo, the New Hope Santa train, Peddler&rsquo;s Village Grand Illumination, Christmas in Wayne |
+| Allentown and the Lehigh Valley | Lehigh Valley | Lights in the Parkway (Christkindlmarkt in the text: "bethlehem christmas market" has no winner) | Easton Winter Village | Illumination at Coca-Cola Park, the Lehigh Gorge Santa Claus Specials, past tree lightings |
+
+Longwood and Christkindlmarkt are also on the Philadelphia and Lancaster guides, so neither is a region guide&rsquo;s Worker
+lead (the weekend FAQ leak check).
 
 ## What people search (Search Console, 28 days to Dec 9 2026)
 
@@ -49,9 +74,18 @@ other places and do not count.
 
 | Step | Status |
 |---|---|
-| Split | done Dec 9 (above) |
-| Every-event import (pass 1) | waiting: downloading the event pages from the Squarespace site domain (state-autopilot 3b.2) was refused by this session's permission check; needs Matt's OK |
-| Recheck, guides, weekend settings, SEO table, gate, SQL, PR | to do |
+| Split | done Dec 9 |
+| Pass 1 import and recheck | done Dec 9 (126 event pages downloaded one every 6 seconds from the Squarespace site domain, with Matt&rsquo;s OK) |
+| Pass 1 guides, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages after publishing) |
+| Pass 1 PR, SQL, publish, live check | PR open; Matt merges and runs `tools/regions/pa/pa-pass1.sql`, then the guides are created and published |
+| Pass 2 | to do |
+
+## Files
+
+`tools/regions/pa/`: `split.json` (pass 1 map, also in `guardMerge`), `rows.json` (every live Pennsylvania event page),
+`events_import.json`, `events_left.json`, `recheck.json`, `ev_pa_all.py`, `reg_pa_base.py`, `reg_ps.py`, `reg_lv.py`,
+`mk_wk.py`, `gate.json`, `pa-pass1.sql` (the one SQL file: the merge first, then the region rows), `pages/`.
+Build: `cd tools/regions/va && PYTHONPATH=../pa python3 -B build_region.py reg_ps /tmp/x.html ../pa/pages/philadelphia-suburbs-guide.html`.
 
 ## Next free event number
 
