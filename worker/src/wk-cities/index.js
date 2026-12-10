@@ -170,9 +170,12 @@ import missouriMo from "./missouri-mo.js";
 import tennesseeTn from "./tennessee-tn.js";
 // Dec 10 2026: the Ohio state guide (state autopilot)
 import ohioOh from "./ohio-oh.js";
+import michiganMi from "./michigan-mi.js";
 import daytonAreaOh from "./dayton-area-oh.js";
 import toledoAreaOh from "./toledo-area-oh.js";
 import wisconsinWi from "./wisconsin-wi.js";
+import harrisburgHersheyPa from "./harrisburg-hershey-pa.js";
+import pennsylvaniaPa from "./pennsylvania-pa.js";
 import browardFl from "./broward-fl.js";
 import polkCountyFl from "./polk-county-fl.js";
 import natureCoastFl from "./nature-coast-fl.js";
@@ -380,5 +383,9 @@ WK_CITIES.push(newYorkStateNy);
 WK_CITIES.push(lowcountrySc, grandStrandSc, midlandsSc, southCarolinaSc);
 // Dec 10 2026: Georgia region guides and the state guide (docs/georgia-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northMetroGa, northwestMetroGa, middleGeorgiaGa, georgiaGa);
+// Dec 10 2026: Pennsylvania pass 2, the Harrisburg, Hershey and York region guide and the state guide (docs/pennsylvania-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(harrisburgHersheyPa, pennsylvaniaPa);
+// Dec 10 2026: the Michigan state guide, pass 2 (docs/michigan-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(michiganMi);
 // Dec 10 2026: Florida finish region guides and the Florida state guide (docs/florida-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);

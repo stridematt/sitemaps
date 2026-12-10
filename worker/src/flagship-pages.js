@@ -161,6 +161,8 @@ export const FLAGSHIP_PAGES = [
   "/texas-events/fort-worth/best-christmas-activities",
   "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities",
   "/pennsylvania-events/lehigh-valley/best-christmas-activities",
+  "/pennsylvania-events/harrisburg-hershey/best-christmas-activities",
+  "/pennsylvania-events/best-christmas-activities",
   "/illinois-events/north-shore/best-christmas-activities",
   "/illinois-events/northwest-suburbs/best-christmas-activities",
   "/illinois-events/dupage-county/best-christmas-activities",
@@ -179,6 +181,8 @@ export const FLAGSHIP_PAGES = [
   // Dec 10 2026: Ohio pass 2 region guides (docs/ohio-regions.md)
   "/ohio-events/dayton/best-christmas-activities",
   "/ohio-events/toledo/best-christmas-activities",
+  // Dec 10 2026: the Michigan state guide, pass 2 (docs/michigan-regions.md)
+  "/michigan-events/best-christmas-activities",
   "/michigan-events/oakland-macomb/best-christmas-activities",
   "/michigan-events/wayne-county/best-christmas-activities",
   "/texas-events/mid-cities/best-christmas-activities",
