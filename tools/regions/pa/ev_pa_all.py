@@ -23,7 +23,10 @@ _FIX = {
     # ZIP codes the event pages left out (Centre Square in Easton is 18042; Coca-Cola Park is in 18109)
     'colorful-christmas-at-crayola-experience-easton-pa': dict(zip='18042', geo='Easton, PA 18042'),
     'easton-winter-village-pa': dict(zip='18042', geo='Centre Square, Easton, PA 18042'),
-    'illumination-at-coca-cola-park-allentown-pa': dict(zip='18109', geo='Coca-Cola Park, Allentown, PA 18109'),
+    # Dec 9 2026 (#984): names that keep their place words, so the Worker's description can name them (a bare "Wild Lights"
+    # or "Illumination" reads as a generic name and is dropped)
+    'wild-lights-at-elmwood-park-zoo-norristown-pa': dict(n='Elmwood Park Zoo Wild Lights in Norristown'),
+    'illumination-at-coca-cola-park-allentown-pa': dict(n='Coca-Cola Park Illumination in Allentown', zip='18109', geo='Coca-Cola Park, Allentown, PA 18109'),
     # the library's title ends in two exclamation marks, which the importer turned into stops
     'lolly-hopwood-kids-winter-concert-southampton-pa': dict(n='Lolly Hopwood Kids Winter Concert in Southampton'),
 }
