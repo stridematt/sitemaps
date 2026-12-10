@@ -1,0 +1,61 @@
+{
+ "_": "Illinois pass 2 host recheck, Dec 10 2026 (docs/illinois-regions.md, Pass 2). host_fetch.py read every imported host page one every 3 seconds (host_checks2.json); the dates it could not see, the 'sold out' and 'cancel' hits and every page without the word free were read again by hand (curl, context read). Dropped: the Freeport holiday run (the host says cancelled), Breakfast with Santa at Kidzeum and the Santa Claus Holiday Tea in Springfield (both sold out). Carried (the page did not load for a plain fetch, or draws its dates by script): their event pages' own checks stand. no_free: the host page loads but does not say free. Kept after reading the context: Lightscape (noise-cancelling headphones), Willow Hill (FareHarbor's booking text), the Peoria Riverfront Museum's 'Sold Out' (another show), the Anita Purves page (its cancellation policy). A second scan of every host page for 'full', 'waitlist' and 'registration closed' dropped two Peoria library crafts (registration closed, full). fix: cost and text brought to the host's page (Allerton charges by the vehicle after opening weekend; Henson Robinson's prices; a repeated sentence in Chatham's card).",
+ "checked": "2026-12-10",
+ "dropped": [
+  "dash-jingle-and-mingle-holiday-run-freeport-il",
+  "breakfast-with-santa-at-kidzeum-springfield-il",
+  "santa-claus-holiday-tea-springfield-il",
+  "gingerbread-house-decorating-peoria-il",
+  "reindeer-ornament-craft-peoria-il"
+ ],
+ "carried": [
+  "christkindlmarket-aurora-il",
+  "holiday-festival-of-lights-at-sinnissippi-park-rockford-il",
+  "letters-to-santa-north-pole-mailboxes-bensenville-il",
+  "riggs-christmas-market-urbana-il",
+  "sensory-santa-at-exploration-station-bourbonnais-il",
+  "letters-phone-calls-and-home-visits-from-santa-villa-park-il",
+  "holiday-programs-at-dekalb-public-library-il",
+  "willow-hill-lights-drive-thru-holiday-show-northbrook-il"
+ ],
+ "no_free": [
+  "polar-express-watch-party-peoria-il",
+  "winter-solstice-crafts-cinnamon-ornaments-and-herb-sachets-peoria-il",
+  "kankakee-christmas-parade-il"
+ ],
+ "fix": {
+  "breakfast-and-photos-with-santa-east-peoria-il": {
+   "free": false,
+   "cost": "Free for children up to age 2; $5 ages 3 to 12; $10 ages 13 and up"
+  },
+  "hometown-holiday-light-show-carbondale-il": {
+   "free": true,
+   "cost": "Free"
+  },
+  "belleville-christkindlmarkt-il": {
+   "free": false,
+   "cost": "No admission price listed by the host; the horse-drawn trolley rides are free"
+  },
+  "downtown-belleville-gingerbread-festivities-il": {
+   "free": false,
+   "cost": "No admission price listed by the host; the horse-drawn trolley rides are free"
+  },
+  "holiday-glow-at-allerton-park-monticello-il": {
+   "cost": "$10 a vehicle, paid on arrival; $20 a vehicle on December 21, the Winter Solstice Bonfire night; $50 a bus",
+   "free": false,
+   "body": [
+    "Holiday GLOW is a one-mile walk through Allerton Park at 515 Old Timber Road in Monticello, lighting the park&rsquo;s statues and gardens with work by light artists from around the country. Regular GLOW nights run 5 to 9 pm through December 31, closed December 24 and 25.",
+    "Allerton charges $10 a vehicle, paid on arrival, with $20 a vehicle on December 21 for the Winter Solstice Bonfire; when the entrance is not staffed you pay online or at boxes along the walk. Allerton warns that parts of the path are not accessible and can get slippery in snow, so boots are a good idea."
+   ]
+  },
+  "light-up-the-park-chatham-il": {
+   "body": [
+    "Light Up the Park is a drive-through display in Chatham Community Park, 698 South Park Avenue, from November 27 through December 27, Thursday through Sunday, 6 to 9 pm.",
+    "Because it is a drive-through, children can watch from the car seat in pajamas, which makes it an easy outing for little ones who would not last through a long evening walk. A donation of $5 per car is suggested and supports the park, and Chatham sits just south of Springfield, a short drive for most local families."
+   ]
+  },
+  "zoo-lights-at-the-henson-robinson-zoo-springfield-il": {
+   "cost": "$7.50 adults, $5.50 ages 3 to 12, 2 and under free"
+  }
+ }
+}

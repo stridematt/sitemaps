@@ -1,0 +1,54 @@
+{
+ "checked": "2026-12-10",
+ "dropped": {
+  "dinner-with-santa-at-chick-fil-a-halcyon-alpharetta-ga": "Eventbrite says sold out (Dec 10)",
+  "story-time-with-santa-and-mrs-claus-at-high-street-dunwoody-ga": "Eventbrite says sold out (Dec 10)",
+  "brunch-with-santa-at-high-horse-you42-studios-roswell-ga": "the ticket page says Sold Out for December 12 (Dec 10)",
+  "night-before-night-before-christmas-at-little-shop-of-stories-decatur-ga": "Eventbrite says sold out (Dec 10)",
+  "once-upon-a-merry-maze-at-north-point-mall-alpharetta-ga": "the ticket page is gone (404, Dec 10)",
+  "perrys-pajama-holiday-bash-ga": "the city calendar entry is gone (404) and the date is December 11 (Dec 10)",
+  "merry-main-street-hahira-christmas-parade-ga": "the city parade file is gone (404, Dec 10)",
+  "new-years-eve-fireworks-spectacular-valdosta-ga": "the park page link is gone (404, Dec 10)",
+  "lights-on-the-loop-alpharetta-ga": "the Eventbrite host page is the December 5 lighting night, sales ended; it does not list the later dates (Dec 10)"
+ },
+ "carried": [
+  "alpharetta-winter-parade-ga",
+  "breakfast-with-santa-in-villa-rica-ga",
+  "candy-cane-hunt-at-east-roswell-park-ga",
+  "chocolate-gingerbread-house-workshop-at-chamberlains-roswell-ga",
+  "christmas-light-walk-and-market-at-woodland-acres-milledgeville-ga",
+  "deck-the-square-in-roswell-ga",
+  "dunwoody-holiday-lights-at-brook-run-park-ga",
+  "elf-jr-at-macon-little-theatre-ga",
+  "elf-on-the-shelf-scavenger-hunt-gainesville-ga",
+  "festival-of-trees-at-the-museum-of-arts-and-sciences-macon-ga",
+  "free-holiday-carriage-rides-in-downtown-norcross-ga",
+  "holiday-market-at-the-marina-augusta-ga",
+  "pancake-breakfast-with-santa-milton-ga",
+  "santa-at-avalon-alpharetta-ga",
+  "tea-party-with-mrs-claus-milton-ga",
+  "the-nutcracker-at-theatre-dublin-ga",
+  "the-nutcracker-presented-by-gwinnett-ballet-theatre-duluth-ga",
+  "walk-winter-wonderland-at-mlk-elementary-macon-ga",
+  "wild-adventures-christmas-wild-and-bright-valdosta-ga"
+ ],
+ "no_free": [
+  "alpharetta-winter-parade-ga",
+  "canton-merry-market-and-christmas-parade-ga",
+  "charlie-brown-christmas-party-augusta-ga",
+  "christmas-in-canton-ga",
+  "christmas-tree-decorating-hephzibah-ga",
+  "city-of-cumming-christmas-parade-ga",
+  "henry-county-christmas-festival-at-nash-farm-park-hampton-ga",
+  "newnan-christmas-parade-ga",
+  "pjs-and-the-polar-express-augusta-ga",
+  "polar-express-movie-and-activity-augusta-ga",
+  "winter-crafternoon-augusta-ga"
+ ],
+ "_notes": {
+  "cancel hits": "Cumming, Duluth and Lilburn library calendar pages print Cancelled for other programs on the same page, not these events",
+  "santas-magic-forest-at-ashley-park-newnan-ga": "the sold out lines are about last year and about single days; appointments still open (kept)",
+  "alpharetta-winter-parade-ga": "the Rotary page now shows only the entry form (due November 30), not the date or a price; carried, no longer free",
+  "wild-adventures-christmas-wild-and-bright-valdosta-ga": "select dates November 21 through December 31, 2026 (read Dec 10)"
+ }
+}

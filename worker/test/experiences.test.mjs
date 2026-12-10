@@ -83,6 +83,11 @@ try {
   assert.ok(t.includes('id="train"') && t.includes("Our number 1 recommendation") && t.includes('href="/christmas-train-rides"') && t.includes('href="/blog/christmas-train-rides-by-state"'), "Christmas train band");
   assert.ok(t.indexOf('id="train"') > t.indexOf("data-rx-filt") && t.indexOf('id="train"') < t.indexOf('id="near"'), "band sits between the filters and near you");
   assert.ok(t.includes("fetch('/christmas-train-rides/near.json'"), "state trains load from the trains near.json");
+  assert.ok(t.includes("ga('experiences_'+p+'_paid'") && t.includes("p!=='fareharbor'&&p!=='viator'"), "GA4: experiences_fareharbor_paid / experiences_viator_paid on every booking click");
+  assert.ok(!/href="https:\/\/(fareharbor|www\.viator)\.com/.test(t), "no seller link skips the tracked /__rtt/book redirect");
+  assert.ok((t.match(/href="\/__rtt\/book\/[^"]+"/g) || []).every((h) => /from=exp_/.test(h)), "every booking link says where it was clicked");
+  assert.ok(t.includes("data-rx-near") && t.includes("Show experiences near me") && !t.includes('class="rx-q"'), "hero: share location, not a search box");
+  assert.ok(t.includes('aria-controls="near"') && t.includes("function jump(){box.hidden=false;box.scrollIntoView"), "location jumps to Near you");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
   assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
@@ -102,7 +107,8 @@ try {
   const nj = await r.json();
   assert.equal(r.headers.get("cache-control"), "private, max-age=600");
   assert.equal(nj.where, "Austin");
-  assert.ok(nj.offers.length > 0 && nj.offers.length <= 6);
+  assert.ok(nj.offers.length > 0 && nj.offers.length === Math.min(nj.n, 120), "every experience near you, not six");
+  assert.equal(new Set(nj.offers.map((o) => o.book)).size, nj.offers.length, "no experience twice");
   assert.ok(!nj.offers.some((o) => /Train/.test(o.name)), "no trains near you either");
   assert.equal(nj.guide.path, "/texas-events/austin/best-christmas-activities");
   X.expReset();

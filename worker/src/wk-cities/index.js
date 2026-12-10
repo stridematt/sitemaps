@@ -170,9 +170,17 @@ import missouriMo from "./missouri-mo.js";
 import tennesseeTn from "./tennessee-tn.js";
 // Dec 10 2026: the Ohio state guide (state autopilot)
 import ohioOh from "./ohio-oh.js";
+import michiganMi from "./michigan-mi.js";
 import daytonAreaOh from "./dayton-area-oh.js";
 import toledoAreaOh from "./toledo-area-oh.js";
 import wisconsinWi from "./wisconsin-wi.js";
+import harrisburgHersheyPa from "./harrisburg-hershey-pa.js";
+import pennsylvaniaPa from "./pennsylvania-pa.js";
+import browardFl from "./broward-fl.js";
+import polkCountyFl from "./polk-county-fl.js";
+import natureCoastFl from "./nature-coast-fl.js";
+import floridaFl from "./florida-fl.js";
+import illinoisIl from "./illinois-il.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -193,6 +201,10 @@ import lowcountrySc from "./lowcountry-sc.js";
 import grandStrandSc from "./grand-strand-sc.js";
 import midlandsSc from "./midlands-sc.js";
 import southCarolinaSc from "./south-carolina-sc.js";
+import northMetroGa from "./north-metro-ga.js";
+import northwestMetroGa from "./northwest-metro-ga.js";
+import middleGeorgiaGa from "./middle-georgia-ga.js";
+import georgiaGa from "./georgia-ga.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
@@ -373,5 +385,15 @@ WK_CITIES.push(woodlandsKatyTx, galvestonPearlandTx, roundRockGeorgetownTx, newB
 WK_CITIES.push(newYorkStateNy);
 // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(lowcountrySc, grandStrandSc, midlandsSc, southCarolinaSc);
+// Dec 10 2026: Georgia region guides and the state guide (docs/georgia-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northMetroGa, northwestMetroGa, middleGeorgiaGa, georgiaGa);
+// Dec 10 2026: Pennsylvania pass 2, the Harrisburg, Hershey and York region guide and the state guide (docs/pennsylvania-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(harrisburgHersheyPa, pennsylvaniaPa);
+// Dec 10 2026: the Michigan state guide, pass 2 (docs/michigan-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(michiganMi);
+// Dec 10 2026: Florida finish region guides and the Florida state guide (docs/florida-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);
+// Dec 10 2026: the Illinois state guide (Illinois pass 2, docs/illinois-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(illinoisIl);
 // Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
