@@ -1,0 +1,96 @@
+{
+ "st": "ks",
+ "state": "Kansas",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Missouri",
+  "Nebraska",
+  "Oklahoma",
+  "Colorado"
+ ],
+ "existing_heads": {
+  "christmas events wichita ks": "/kansas-events/wichita/best-christmas-activities",
+  "christmas events topeka": "/kansas-events/topeka/best-christmas-activities",
+  "christmas events kansas city": "/missouri-events/kansas-city/best-christmas-activities",
+  "christmas events this weekend wichita ks": "/kansas-events/wichita/best-christmas-activities/this-weekend",
+  "christmas events this weekend topeka": "/kansas-events/topeka/best-christmas-activities/this-weekend",
+  "christmas events lee's summit": "/missouri-events/kansas-city-suburbs/best-christmas-activities"
+ },
+ "new_events": [],
+ "towns": [
+  "bonner-springs",
+  "derby",
+  "emporia",
+  "hays",
+  "hesston",
+  "hutchinson",
+  "kansas-city",
+  "lawrence",
+  "leavenworth",
+  "leawood",
+  "lenexa",
+  "manhattan",
+  "mcpherson",
+  "newton",
+  "olathe",
+  "overland-park",
+  "prairie-village",
+  "shawnee",
+  "towanda"
+ ],
+ "merge": {
+  "/kansas-events/johnson-county/best-christmas-activities": [
+   "overland-park",
+   "olathe",
+   "lenexa",
+   "shawnee",
+   "leawood",
+   "prairie-village",
+   "kansas-city",
+   "bonner-springs",
+   "leavenworth"
+  ],
+  "/kansas-events/wichita/best-christmas-activities": [
+   "derby",
+   "towanda",
+   "newton",
+   "hutchinson",
+   "hesston"
+  ],
+  "/kansas-events/topeka/best-christmas-activities": [
+   "lawrence"
+  ],
+  "/kansas-events/best-christmas-activities": [
+   "mcpherson",
+   "manhattan",
+   "emporia",
+   "hays"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/mo/pages",
+  "tools/regions/il/pages",
+  "tools/regions/sc/pages",
+  "tools/regions/al/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": [],
+ "recheck": "recheck.json",
+ "guides": {
+  "johnson-county": {
+   "file": "pages/johnson-county-guide.html",
+   "path": "/kansas-events/johnson-county/best-christmas-activities",
+   "head": "christmas events overland park",
+   "wk_head": "christmas events this weekend overland park",
+   "h1": "Christmas Events in Overland Park and Johnson County for Kids, Families and Couples (2026)"
+  },
+  "kansas": {
+   "file": "pages/kansas-guide.html",
+   "path": "/kansas-events/best-christmas-activities",
+   "head": "christmas events kansas",
+   "wk_head": "christmas events this weekend kansas",
+   "h1": "Christmas Events in Kansas for Kids, Families and Couples (2026): Wichita, Topeka, Overland Park and Every Region"
+  }
+ },
+ "_towns": "Every live Kansas town page (19, D1 Dec 10 2026). Wichita and Topeka moved to their city guides earlier; the Wichita guide's new suburb cards are in pages/wichita-city-guide-gated.html (saved to Squarespace after the merge)."
+}
