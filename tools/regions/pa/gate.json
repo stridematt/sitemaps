@@ -1,7 +1,7 @@
 {
  "st": "pa",
  "state": "Pennsylvania",
- "publish_day": "2026-12-10",
+ "publish_day": "2026-12-11",
  "neighbors": [
   "New Jersey",
   "New York",
@@ -10,91 +10,128 @@
   "Ohio",
   "West Virginia"
  ],
+ "recheck": "recheck2.json",
+ "guides": {
+  "harrisburg-hershey": {
+   "file": "pages/harrisburg-hershey-guide.html",
+   "path": "/pennsylvania-events/harrisburg-hershey/best-christmas-activities",
+   "head": "christmas events harrisburg",
+   "wk_head": "christmas events this weekend harrisburg",
+   "h1": "Christmas Events in Harrisburg, Hershey and York for Kids, Families and Couples (2026)"
+  },
+  "pennsylvania": {
+   "file": "pages/pennsylvania-guide.html",
+   "path": "/pennsylvania-events/best-christmas-activities",
+   "head": "christmas events pennsylvania",
+   "wk_head": "christmas events this weekend pennsylvania",
+   "h1": "Christmas Events in Pennsylvania for Kids, Families and Couples (2026): Greensburg, Altoona, Reading and Every City and Region Guide"
+  }
+ },
  "existing_heads": {
   "christmas events philadelphia": "/pennsylvania-events/philadelphia/best-christmas-activities",
   "christmas events pittsburgh": "/pennsylvania-events/pittsburgh/best-christmas-activities",
   "christmas events lancaster": "/pennsylvania-events/lancaster/best-christmas-activities",
-  "illumination coca cola park": "/christmas-events/illumination-at-coca-cola-park-allentown-pa",
-  "lehigh gorge scenic railway tickets": "/christmas-events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa",
-  "elmwood zoo wild lights": "/christmas-events/wild-lights-at-elmwood-park-zoo-norristown-pa",
-  "new hope christmas train": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope"
+  "christmas events philadelphia suburbs": "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities",
+  "christmas events lehigh valley": "/pennsylvania-events/lehigh-valley/best-christmas-activities",
+  "christmas events this weekend philadelphia": "/pennsylvania-events/philadelphia/best-christmas-activities/this-weekend",
+  "christmas events this weekend lancaster": "/pennsylvania-events/lancaster/best-christmas-activities/this-weekend",
+  "santa trolley washington pa": "/christmas-train-rides/pennsylvania/santa-trolley-washington"
  },
- "new_events": [],
+ "new_events": [
+  "holiday-lights-on-the-lake-at-lakemont-park-altoona-pa",
+  "koziars-christmas-village-bernville-pa"
+ ],
  "towns": [
-  "abington",
-  "allentown",
-  "bethlehem",
-  "chadds-ford",
-  "downingtown",
-  "doylestown",
-  "easton",
-  "havertown",
-  "kennett-square",
-  "king-of-prussia",
-  "lansdale",
-  "levittown",
-  "malvern",
-  "media",
-  "new-hope",
-  "newtown",
-  "norristown",
-  "perkasie",
-  "pottstown",
-  "wayne",
-  "west-chester"
+  "adamstown",
+  "altoona",
+  "beaver",
+  "bethel-park",
+  "bridgeville",
+  "brogue",
+  "butler",
+  "camp-hill",
+  "carnegie",
+  "cranberry-township",
+  "dormont",
+  "enola",
+  "erie",
+  "greensburg",
+  "hampton",
+  "hanover",
+  "harrisburg",
+  "latrobe",
+  "lock-haven",
+  "meadville",
+  "mechanicsburg",
+  "monroeville",
+  "mount-lebanon",
+  "new-castle",
+  "new-cumberland",
+  "new-holland",
+  "pottsville",
+  "reading",
+  "scranton",
+  "sewickley",
+  "shippensburg",
+  "washington",
+  "york"
  ],
  "merge": {
-  "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": [
-   "west-chester",
-   "wayne",
-   "malvern",
-   "media",
-   "chadds-ford",
-   "kennett-square",
-   "downingtown",
-   "havertown",
-   "king-of-prussia",
-   "norristown",
-   "abington",
-   "lansdale",
-   "pottstown",
-   "doylestown",
-   "new-hope",
-   "levittown",
-   "newtown",
-   "perkasie"
+  "/pennsylvania-events/pittsburgh/best-christmas-activities": [
+   "hampton",
+   "bethel-park",
+   "mount-lebanon",
+   "carnegie",
+   "bridgeville",
+   "monroeville",
+   "sewickley",
+   "dormont",
+   "cranberry-township"
   ],
-  "/pennsylvania-events/lehigh-valley/best-christmas-activities": [
-   "allentown",
-   "bethlehem",
-   "easton"
+  "/pennsylvania-events/lancaster/best-christmas-activities": [
+   "adamstown",
+   "new-holland"
+  ],
+  "/pennsylvania-events/harrisburg-hershey/best-christmas-activities": [
+   "harrisburg",
+   "mechanicsburg",
+   "camp-hill",
+   "shippensburg",
+   "enola",
+   "new-cumberland",
+   "york",
+   "hanover",
+   "brogue"
+  ],
+  "/pennsylvania-events/best-christmas-activities": [
+   "greensburg",
+   "latrobe",
+   "washington",
+   "new-castle",
+   "beaver",
+   "butler",
+   "lock-haven",
+   "pottsville",
+   "reading",
+   "erie",
+   "meadville",
+   "altoona",
+   "scranton"
   ]
  },
  "compare_dirs": [
-  "tools/regions/ma/pages",
-  "tools/regions/al/pages",
-  "tools/regions/va/pages",
-  "tools/regions/nc/pages",
-  "tools/regions/ca/pages",
-  "tools/regions/tx/pages"
+  "tools/regions/oh/pages",
+  "tools/regions/md/pages",
+  "tools/regions/ny/pages",
+  "tools/regions/nj/pages",
+  "tools/regions/va/pages"
  ],
- "allow_magic": [],
- "recheck": "recheck.json",
- "guides": {
-  "philadelphia-suburbs": {
-   "file": "pages/philadelphia-suburbs-guide.html",
-   "path": "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities",
-   "head": "christmas events philadelphia suburbs",
-   "wk_head": "christmas events this weekend philadelphia suburbs",
-   "h1": "Christmas Events in the Philadelphia Suburbs for Kids, Families and Couples (2026)"
-  },
-  "lehigh-valley": {
-   "file": "pages/lehigh-valley-guide.html",
-   "path": "/pennsylvania-events/lehigh-valley/best-christmas-activities",
-   "head": "christmas events lehigh valley",
-   "wk_head": "christmas events this weekend lehigh valley",
-   "h1": "Christmas Events in Allentown and the Lehigh Valley for Kids, Families and Couples (2026)"
-  }
- },
- "_towns": "Pass 1 only: the 21 eastern town pages this pass merges. Pass 2 takes the other 35 (Harrisburg, York, the Pittsburgh suburbs, Lancaster County, the west and the north) and /christmas-events/pennsylvania."
+ "allow_magic": [
+  "Enchanted Lights: A Magical Holiday Stroll"
+ ],
+ "allow_names": [
+  "West Virginia",
+  "Washington"
+ ],
+ "_": "Pennsylvania pass 2 (Dec 10 2026). Pass 1 gate config is gate-pass1.json. towns: the 33 live town pages pass 2 merges (Abington and Havertown are pass 1 towns, already in the Worker map)."
 }

@@ -97,7 +97,7 @@ check('no leaks', not bad, '; '.join(sorted(set(bad))[:12]))
 
 # 3. no past events, 4. host facts
 past, host = [], []
-CARRIED = set(json.load(open(os.path.join(D, C['recheck'])))['carried']) if C.get('recheck') else set()
+CARRIED = set(x for f in ([C['recheck']] if isinstance(C.get('recheck'), str) else C.get('recheck', [])) for x in json.load(open(os.path.join(D, f)))['carried'])   # Dec 10 2026 (Michigan pass 2): one file or a list, one per pass
 d0 = datetime.date.fromisoformat(day)
 for k, h in pages.items():
     for cid, c in cards(h):

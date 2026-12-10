@@ -16,13 +16,15 @@ for (const [t, g] of Object.entries(want)) {
 }
 assert.equal(M.RTT_GUARDED["/christmas-events/washington"], "/washington-events/best-christmas-activities");
 assert.ok(M.redirectLinks('<a href="/christmas-events/washington/this-weekend">x</a>').includes('/washington-events/best-christmas-activities/this-weekend"'));
-for (const p of ["/christmas-events/perth-wa", "/christmas-events/mandurah-wa", "/christmas-events/bunbury-wa", "/christmas-events/washington-pa", "/christmas-events/washington-dc"]) {
+for (const p of ["/christmas-events/perth-wa", "/christmas-events/mandurah-wa", "/christmas-events/bunbury-wa", "/christmas-events/washington-dc"]) {
   assert.equal(M.RTT_GUARDED[p], undefined, p + " stays");
   assert.ok(M.redirectLinks(`<a href="${p}">x</a>`).includes(`href="${p}"`), p + " link stays");
 }
+// Washington, Pennsylvania is not Washington State: since Pennsylvania pass 2 (Dec 10 2026) it goes to the Pennsylvania state guide
+assert.equal(M.RTT_GUARDED["/christmas-events/washington-pa"], "/pennsylvania-events/best-christmas-activities", "washington-pa goes to Pennsylvania");
 const page = (crumbs) => `<ol class="rvx-crumb">${crumbs.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join("")}</ol>`;
 const h = M.crumbTidy(M.redirectLinks(page([["Christmas Events", "/christmas-events-for-kids"], ["Washington", "/christmas-events/washington"], ["Kirkland", "/christmas-events/kirkland-wa"]])));
 assert.ok(h.includes(">Bellevue and the Eastside</a>") && h.includes('/washington-events/best-christmas-activities">Washington</a>'), h);
 const h2 = M.crumbTidy(M.redirectLinks(page([["Christmas Events", "/christmas-events-for-kids"], ["Washington", "/christmas-events/washington"], ["Spokane", "/christmas-events/spokane-wa"]])));
 assert.equal((h2.match(/<li>/g) || []).length, 2, "a town the state guide took in drops its repeated step");
-console.log("ok   Washington redirects wait for the guides, breadcrumbs name them, and Western Australia, PA and DC stay put");
+console.log("ok   Washington redirects wait for the guides, breadcrumbs name them, Western Australia and DC stay put, and Washington, PA goes to the Pennsylvania guide");

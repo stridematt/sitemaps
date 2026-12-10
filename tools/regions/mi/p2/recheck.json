@@ -1,0 +1,121 @@
+{
+ "_": "Michigan pass 2 host recheck, Dec 10 2026 (host_fetch.py, a plain fetch every 3 seconds; p2/host_checks.json), every 'sold out' and 'cancel' hit read by hand. Christmas at Crossroads, Wonderland of Lights, the Christmas Lite Show, the Monroe tree walk and Spicer Orchards print their dates as ranges, read by hand from the same fetch.",
+ "checked": "2026-12-10",
+ "dropped": {
+  "santa-express-at-the-southern-michigan-railroad-clinton-mi": "host: ALL 2026 SANTA EXPRESS TICKETS ARE SOLD OUT",
+  "north-pole-express-at-the-steam-railroading-institute-owosso-mi": "sold out for 2026 (rtt_trains, checked on michigansteamtrain.com; the ride page carries it)",
+  "santa-bruce-reading-by-elderup-fairytale-theater-at-gilbert-and-ivy-vicksburg-mi": "Eventbrite: Tickets Sold Out"
+ },
+ "carried": {
+  "breakfast-with-santa-at-the-bavarian-inn-lodge-frankenmuth-mi": "403 from the chamber calendar",
+  "christmas-at-everetts-gardens-in-byron-center-mi": "403 from Experience Grand Rapids",
+  "santa-visits-at-legendary-acres-hobby-farm-and-animal-rescue-howell-mi": "Eventbrite draws its dates by script"
+ },
+ "no_free": {
+  "hot-cocoa-with-santa-at-lafontaine-lincoln-flint-mi": "the host page no longer says free",
+  "christmas-tree-painting-byron-mi": "the library page lists registration but no longer says free"
+ },
+ "dates": {
+  "breakfast-with-santa-at-the-morning-dish-kalamazoo-mi": {
+   "drop": [
+    "2026-12-13"
+   ],
+   "why": "the host lists December 12 only"
+  }
+ },
+ "set": {
+  "christmas-at-crossroads-holiday-magic-flint-mi": {
+   "add": [
+    [
+     "2026-12-26",
+     "16:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "16:00",
+     "21:00",
+     ""
+    ]
+   ],
+   "when": "Select nights November 27 to December 27, 2026, 4 to 9 pm (December 11 to 13, 16 to 20, 26 and 27); drive-through only nights December 14, 21 and 24, 5 to 9 pm, $10 a vehicle"
+  },
+  "wonderland-of-lights-lansing-mi": {
+   "d": [
+    [
+     "2026-12-11",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "17:00",
+     "20:00",
+     ""
+    ]
+   ],
+   "when": "Thursday to Sunday, 5 to 8 pm, through December 23, 2026, plus Monday, December 21, and Tuesday, December 22",
+   "cost": "$10 adults; $7 children, seniors and military"
+  },
+  "christmas-lite-show-drive-thru-comstock-park-mi": {
+   "range": [
+    "2026-11-25",
+    "2027-01-02",
+    "17:30",
+    "21:00",
+    "22:00"
+   ],
+   "when": "Nightly November 25, 2026 to January 2, 2027; 5:30 to 9 pm Sunday to Thursday, 5:30 to 10 pm Friday and Saturday"
+  }
+ }
+}
