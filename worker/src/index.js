@@ -11772,6 +11772,20 @@ Object.assign(VA_GUIDE_NAMES, { "/oklahoma-events/best-christmas-activities": "O
   "/oklahoma-events/tulsa/best-christmas-activities": "Tulsa and Green Country",
   "/oklahoma-events/oklahoma-city/best-christmas-activities": "Oklahoma City" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:oklahoma|"));   // Oklahoma guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Nebraska in one pass; docs/nebraska-regions.md): 9 town pages go to the Omaha city
+   guide (Bellevue, Papillion and La Vista, whose events become its cards), the new Lincoln guide and the state guide, each
+   redirect waiting until its guide is live (guardMerge). The Lincoln guide reuses the Lincoln town page's place (the
+   Wisconsin model), so /christmas-events/lincoln-ne is its base. /christmas-events/nebraska goes to the state guide. Kept
+   apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ne", {
+  "/nebraska-events/omaha/best-christmas-activities": ["bellevue", "papillion", "la-vista"],
+  "/nebraska-events/lincoln/best-christmas-activities": ["lincoln"],
+  "/nebraska-events/best-christmas-activities": ["fremont", "grand-island", "kearney", "nebraska-city", "north-platte"]
+}, "nebraska", "/nebraska-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/nebraska-events/best-christmas-activities": "Nebraska",
+  "/nebraska-events/lincoln/best-christmas-activities": "Lincoln",
+  "/nebraska-events/omaha/best-christmas-activities": "Omaha" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:nebraska|"));   // Nebraska guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
