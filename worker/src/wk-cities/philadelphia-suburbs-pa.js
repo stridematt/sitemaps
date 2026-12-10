@@ -20,11 +20,11 @@ export default {
   },
   // Search Console (GW, 28 days to Dec 9 2026): see the R comment in tools/regions/pa/reg_*.py. The guide and the weekend
   // page lead with different events; names a page of ours already wins stay out of the guide's description (guideSkip).
-  demand: /longwood|shady brook|sesame place|linvilla|brandywine|glencairn|firebird|peddler|helicopter|nutcracker|christmas story|white christmas/i,
-  guideSkip: /wild lights|elmwood|north pole express|grand illumination|christmas in wayne|santa.?s parade/i,
+  demand: /wild lights|elmwood|shady brook|longwood|sesame place|linvilla|brandywine|glencairn|firebird|peddler|helicopter|nutcracker|christmas story|white christmas/i,
+  guideSkip: /north pole express|santa.?s express|grand illumination|christmas in wayne|santa.?s parade/i,
   wkLandmark: { name: "Rose Tree Festival of Lights", re: /rose tree festival of lights/i, main: /rose tree festival of lights/i },
-  landmark: { name: "Brandywine Railroad in Chadds Ford", re: /holidays at brandywine/i, main: /holidays at brandywine/i,
-    tip: "Daily to January 10, 9:30 am to 5 pm, with general holiday admission; closed Christmas Day" },
+  landmark: { name: "Elmwood Park Zoo Wild Lights", re: /elmwood park zoo wild lights/i, main: /elmwood park zoo wild lights/i,
+    tip: "Select nights to December 30, 5 to 9 pm, nightly December 11 to 23 and 26 to 30; adults $27.95 online" },
   areas: (pc, loc) => { const l = String(loc || "").toLowerCase();
     if (/west chester|kennett|chadds ford|downingtown|malvern|paoli|phoenixville|exton|berwyn|oxford|coatesville/.test(l)) return "Chester County";
     if (/media|wayne|devon|newtown square|swarthmore|springfield|havertown|bryn mawr|ardmore/.test(l)) return "Delaware County and the Main Line";

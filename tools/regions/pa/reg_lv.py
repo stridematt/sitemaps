@@ -4,7 +4,7 @@ E = pick('lv'); cid = cid_for(E)
 
 # Search Console (GW, 28 days to Dec 9 2026): the Lehigh Gorge Santa trains lead ("lehigh gorge scenic railway tickets"
 # 2,823 impressions, "jim thorpe christmas train" 495); their event page wins at position 7 to 9, and Illumination at
-# Coca-Cola Park wins its own name at position 6 to 7 with clicks, so both stay out of this guide's description (guideSkip).
+# Coca-Cola Park wins its own name at position 6 to 7 with clicks, so both stayed out of the description until #984 took every event page out of Google (Dec 9); now Illumination leads it, and only the train (its ride page) and past tree lightings are skipped.
 # "bethlehem christmas market" (326, position 12, no clicks) has no page of ours that wins it, but Christkindlmarkt is
 # also on the Philadelphia and Lancaster guides, so the Worker's lead (landmark) is Lights in the Parkway. The weekend page leads with the free Easton Winter Village. Past tree lightings (Bethlehem 587,
 # Easton candle 350) are not leads.
@@ -12,7 +12,7 @@ R = dict(PA, key='lehigh-valley', lat=40.62, lng=-75.45, path=G.format('lehigh-v
          short='Lehigh Valley', say='Allentown and the Lehigh Valley', **{'in': 'in Allentown and the Lehigh Valley'},
          h1='Christmas Events in Allentown and the Lehigh Valley for Kids, Families and Couples (2026)',
          seo_title='Lehigh Valley Christmas Events 2026: Allentown, Bethlehem, Easton',
-         seo_desc='Christmas in the Lehigh Valley: Christkindlmarkt in Bethlehem to December 20, the free Easton Winter Village, Lights in the Parkway and Santa trains, checked.',
+         seo_desc='Christmas in the Lehigh Valley: Coca-Cola Park Illumination, Christkindlmarkt in Bethlehem, Lights in the Parkway and the free Easton Winter Village.',
          towns=['Allentown', 'Bethlehem', 'Easton', 'Jim Thorpe', 'Schnecksville'],
          picks=['christkindlmarkt-bethlehem-pa', 'easton-winter-village-pa', 'lights-in-the-parkway-allentown-pa', 'illumination-at-coca-cola-park-allentown-pa',
                 'santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa', 'winter-light-spectacular-schnecksville-pa', 'trees-of-historic-bethlehem-pa',

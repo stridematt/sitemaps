@@ -5,7 +5,7 @@ E = pick('ps'); cid = cid_for(E)
 # Search Console (GW, 28 days to Dec 9 2026): the suburbs are searched town by town and mostly for past events (Media's
 # Santa parade 1,951 impressions, Christmas in Wayne 808 with 30 clicks, Doylestown, Perkasie and Wayne tree lightings, the
 # West Chester parade). Still to come and searched: Elmwood Park Zoo's Wild Lights (its event page wins at position 8 to 9
-# with a click, so it stays out of the description, guideSkip), the New Hope Santa train (its ride page ranks), Shady
+# with a click, so it stayed out of the description until Dec 9, when #984 took every event page out of Google; now the guide leads with it), the New Hope Santa train (its ride page ranks), Shady
 # Brook Farm (499, position 8.3, no clicks), Linvilla, the Malvern market (past). Longwood, Shady Brook, Sesame Place and
 # Linvilla are on the Philadelphia city guide too, so the Worker's lead (landmark) is the Brandywine Railroad, which no other
 # guide carries; the weekend page leads with the free Rose Tree Park lights.
@@ -13,7 +13,7 @@ R = dict(PA, key='philadelphia-suburbs', lat=40.08, lng=-75.35, path=G.format('p
          short='Philly Suburbs', say='the Philadelphia suburbs', **{'in': 'in the Philadelphia suburbs'},
          h1='Christmas Events in the Philadelphia Suburbs for Kids, Families and Couples (2026)',
          seo_title='Philadelphia Suburbs Christmas Events 2026: Longwood and More',
-         seo_desc='Christmas outside Philadelphia: A Longwood Christmas, Shady Brook Farm lights, Peddler&rsquo;s Village, Sesame Place and free Rose Tree Park lights, each checked.',
+         seo_desc='Christmas outside Philadelphia: Wild Lights at Elmwood Park Zoo, A Longwood Christmas, Shady Brook Farm lights, Sesame Place and free Rose Tree Park lights.',
          towns=['West Chester', 'Kennett Square', 'Media', 'Wayne', 'Doylestown', 'New Hope', 'Bristol', 'Norristown', 'Downingtown', 'Lansdale'],
          picks=['a-longwood-christmas-kennett-square-pa', 'shady-brook-farm-holiday-light-show-yardley-pa', 'wild-lights-at-elmwood-park-zoo-norristown-pa',
                 'a-very-furry-christmas-at-sesame-place-langhorne-pa', 'christmasland-at-linvilla-orchards-media-pa', 'santas-north-pole-express-train-at-new-hope-railroad-pa',

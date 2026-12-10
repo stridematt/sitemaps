@@ -46,11 +46,16 @@ lights have no printed hours, the Kennett Square storytime author is Lydia Cohn.
 
 | Page | Title names | Guide description leads with | Weekend page leads with | Left out (another page wins it) |
 |---|---|---|---|---|
-| Philadelphia Suburbs | Philadelphia Suburbs | Brandywine Railroad in Chadds Ford | Rose Tree Festival of Lights | Wild Lights at Elmwood Park Zoo, the New Hope Santa train, Peddler&rsquo;s Village Grand Illumination, Christmas in Wayne |
-| Allentown and the Lehigh Valley | Lehigh Valley | Lights in the Parkway (Christkindlmarkt in the text: "bethlehem christmas market" has no winner) | Easton Winter Village | Illumination at Coca-Cola Park, the Lehigh Gorge Santa Claus Specials, past tree lightings |
+| Philadelphia Suburbs | Philadelphia Suburbs | Elmwood Park Zoo Wild Lights | Rose Tree Festival of Lights | the New Hope and West Chester Santa trains (their ride pages), Peddler&rsquo;s Village Grand Illumination and Christmas in Wayne (over) |
+| Allentown and the Lehigh Valley | Lehigh Valley | Coca-Cola Park Illumination | Easton Winter Village | the Lehigh Gorge Santa Claus Specials (its ride page), past tree lightings |
 
 Longwood and Christkindlmarkt are also on the Philadelphia and Lancaster guides, so neither is a region guide&rsquo;s Worker
 lead (the weekend FAQ leak check).
+
+Dec 9 follow-up (#984: every event page is noindex, train event pages 301 to their ride pages): names our event pages
+used to rank for now lead the guides instead of being skipped. The Wild Lights and Coca-Cola Park cards are named with their
+place words ("Elmwood Park Zoo Wild Lights", "Coca-Cola Park Illumination"), because the Worker drops a bare "Wild Lights"
+or "Illumination" as a generic name. Only the train rides and events already over stay in `guideSkip`.
 
 ## What people search (Search Console, 28 days to Dec 9 2026)
 
