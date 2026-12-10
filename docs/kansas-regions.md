@@ -53,7 +53,7 @@ events that are over and train rides.
 |---|---|
 | Split, import, host recheck | done Dec 10 |
 | Guides, Wichita suburb cards, weekend settings, tests, SQL, gate | done Dec 10; gate 10 of 11 (phone check runs on the live pages) |
-| PR, SQL | open |
+| PR, SQL | #1062 open; SQL `ks-all.sql` waits for Matt |
 | Publish | after Matt runs the SQL (coordinator) |
 | Live and phone checks | after publishing |
 
