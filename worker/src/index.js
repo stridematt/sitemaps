@@ -11379,6 +11379,19 @@ Object.assign(VA_GUIDE_NAMES, { "/illinois-events/north-shore/best-christmas-act
   "/illinois-events/chicago/best-christmas-activities": "Chicago", "/illinois-events/naperville/best-christmas-activities": "Naperville",
   "/illinois-events/waukegan/best-christmas-activities": "Waukegan" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:illinois|"));   // Illinois guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot, Tennessee in one pass; docs/tennessee-regions.md): 30 town pages go to the Nashville,
+   Memphis and Knoxville city guides and the Tennessee state guide, and /christmas-events/tennessee to the state guide, each
+   redirect waiting until its guide is live (guardMerge). Kept apart from the other states' blocks so concurrent state
+   branches merge cleanly. */
+guardMerge("tn", {
+  "/tennessee-events/nashville/best-christmas-activities": ["brentwood", "franklin", "nolensville", "spring-hill", "fairview", "goodlettsville", "hendersonville", "gallatin", "springfield", "murfreesboro", "smyrna", "la-vergne", "mount-juliet", "lebanon"],
+  "/tennessee-events/memphis/best-christmas-activities": ["germantown", "collierville", "bartlett", "arlington"],
+  "/tennessee-events/knoxville/best-christmas-activities": ["farragut", "maryville", "oak-ridge", "sevierville"],
+  "/tennessee-events/best-christmas-activities": ["chattanooga", "clarksville", "columbia", "johnson-city", "kingsport", "bristol", "blountville", "cookeville"]
+}, "tennessee", "/tennessee-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/tennessee-events/best-christmas-activities": "Tennessee", "/tennessee-events/nashville/best-christmas-activities": "Nashville",
+  "/tennessee-events/memphis/best-christmas-activities": "Memphis", "/tennessee-events/knoxville/best-christmas-activities": "Knoxville" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:tennessee|"));   // Tennessee guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

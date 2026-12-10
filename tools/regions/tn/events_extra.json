@@ -1,0 +1,280 @@
+{
+"/tennessee-events/best-christmas-activities": [
+{
+"slug": "christmas-on-the-cumberland-clarksville-tn",
+"raw_name": "Christmas on the Cumberland",
+"town": "Clarksville",
+"tag": "Holiday lights",
+"venue": "McGregor Park and Cumberland Riverwalk",
+"street": "640 North Riverside Drive",
+"loc": "Clarksville",
+"zip": "37040",
+"d": [
+[
+"2026-11-21",
+"17:00",
+"",
+"2027-01-02"
+]
+],
+"when": "Saturday, November 21, 2026 to Saturday, January 2, 2027 (nightly, weather permitting; 5 to 10 pm Sun to Thu, 5 to 11 pm Fri and Sat), 5 to 10 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Christmas on the Cumberland is a free, family friendly light display along the Riverwalk at McGregor Park, with over one million lights. It runs nightly from November 21 through January 2, weather permitting.",
+"Opening day, Saturday, November 21, starts with a free Grand Opening and Holiday Market from noon to 8 pm, with live music, photos with Santa and a drone show to start the season. Visit Clarksville lists the nightly hours as 5 to 10 pm Sunday through Thursday and 5 to 11 pm Friday and Saturday."
+],
+"tip": "Opening day on Nov 21 has Santa photos and a drone show.",
+"host": [
+"City of Clarksville Parks and Recreation",
+"https://www.visitclarksvilletn.com/event/christmas-on-the-cumberland/108/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas on the Cumberland in Clarksville",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "640 North Riverside Drive, Clarksville, TN 37040",
+"from": "/christmas-events/clarksville-tn"
+},
+{
+"slug": "christmas-in-the-cave-oak-ridge-tn",
+"raw_name": "Christmas in the Cave",
+"town": "Oak Ridge",
+"tag": "Holiday lights",
+"venue": "Cherokee Caverns",
+"street": "8524 Oak Ridge Hwy",
+"loc": "Oak Ridge",
+"zip": "37931",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-06",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"15:00",
+"20:00",
+""
+],
+[
+"2026-12-20",
+"15:00",
+"20:00",
+""
+]
+],
+"when": "Fri December 4 (5 to 8 pm), Sat December 5 (3 to 8 pm), Sun December 6 (3 to 8 pm), Fri December 11 (5 to 8 pm), Sat December 12 (3 to 8 pm), Sun December 13 (3 to 8 pm), Fri December 18 (5 to 8 pm), Sat December 19 (3 to 8 pm) and Sun December 20 (3 to 8 pm), 2026",
+"cost": "$15 per person, ages 3 and up",
+"free": false,
+"ages": "Admission for ages 3 and up",
+"body": [
+"Admission is $15 per person for ages 3 and up at Christmas in the Cave, and Friday, December 4, 2026 is the first night, open 5 to 8 p.m. at Cherokee Caverns, 8524 Oak Ridge Highway. The event repeats on Fridays, Saturdays and Sundays through December 20, with weekend hours from 3 to 8 p.m.",
+"Visitors walk a self-guided route through the cave decorated for Christmas, so there is no tour group to wait for. The cave is a historic site, and the host sells tickets through Ticket Tailor. Check with Cherokee Caverns for accessibility and what to wear."
+],
+"tip": "Children under 3 are not charged admission. Wear sturdy shoes for walking the cave paths.",
+"host": [
+"Cherokee Caverns",
+"https://www.oakridgetn.gov/calendar.aspx?view=list&month=12&year=2026&CID=0"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas in the Cave in Oak Ridge",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8524 Oak Ridge Hwy, Oak Ridge, TN 37931",
+"from": "/tennessee-events/best-christmas-activities"
+},
+{
+"slug": "dollywoods-smoky-mountain-christmas-pigeon-forge-tn",
+"raw_name": "Dollywood’s Smoky Mountain Christmas",
+"town": "Pigeon Forge",
+"tag": "Holiday lights",
+"venue": "Dollywood Theme Park",
+"street": "2700 Dollywood Parks Blvd",
+"loc": "Pigeon Forge",
+"zip": "37863",
+"d": [
+[
+"2026-11-06",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "November 6, 2026 to January 3, 2027. See the host calendar for operating days and hours",
+"cost": "Theme park admission required",
+"free": false,
+"ages": "All ages",
+"body": [
+"The park is decorated with more than six million lights and dozens of tall Christmas trees, including a new Peppermint Valley area in Country Fair.",
+"The festival also brings holiday shows, seasonal food and Christmas shopping, alongside the park&rsquo;s regular rides and attractions."
+],
+"tip": "The park does not open every day of the season, so check the host calendar for operating days and hours before you drive out.",
+"host": [
+"Dollywood",
+"https://www.dollywood.com/themepark/festivals/smoky-mountain-christmas/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Dollywood&rsquo;s Smoky Mountain Christmas in Pigeon Forge",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2700 Dollywood Parks Blvd, Pigeon Forge, TN 37863",
+"from": "/tennessee-events/best-christmas-activities"
+},
+{
+"slug": "memphis-zoo-lantern-festival-tn",
+"raw_name": "Memphis Zoo Lantern Festival",
+"town": "Memphis",
+"tag": "Christmas lights",
+"venue": "Memphis Zoo",
+"street": "2000 Prentiss Pl",
+"loc": "Memphis",
+"zip": "38112",
+"d": [
+[
+"2026-11-26",
+"17:00",
+"21:30",
+"2027-01-03"
+]
+],
+"when": "Thursday, November 26, 2026 to Sunday, January 3, 2027, 5 to 9:30 pm (Select nights only, and the festival continues on select nights through February 14, 2027, from 5 to 9:30 pm with last entry at 8:30 pm. Pick your date when you buy. Sensory Night is December 9.)",
+"cost": "$25 non-members, $23 members, under 2 free",
+"free": false,
+"ages": "All ages, under 17 with an adult",
+"body": [
+"The Memphis Zoo Lantern Festival, presented by First Horizon and powered by MLGW, runs select nights through February 14, 2027, from 5 to 9:30 pm, with last entry at 8:30 pm. Tickets are $25 for non-members and $23 for members, and children 23 months and under are free. A season pass is $75 and includes unlimited public festival nights.",
+"A one night ticket covers every lantern display, including walk through tunnels and towering sculptures, plus the tram, the Farm Train and the CHINA carousel. Zipline rides cost $10 extra and food is separate. Parking is included, and tickets are non-refundable. Guests under 17 must be with an adult. This listing comes from the Memphis Zoo&rsquo;s own pages."
+],
+"tip": "Buy a date in advance, since tickets are only valid for the night selected and the festival runs rain or shine.",
+"host": [
+"Memphis Zoo",
+"https://tickets.memphiszoo.org/webstore/shop/viewItems.aspx?cg=2394&c=2408"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Memphis Zoo Lantern Festival",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2000 Prentiss Pl, Memphis, TN 38112",
+"from": "/tennessee-events/best-christmas-activities"
+},
+{
+"slug": "starry-nights-memphis-tn",
+"raw_name": "Starry Nights",
+"town": "Memphis",
+"tag": "Holiday lights",
+"venue": "Shelby Farms Park",
+"street": "6903 Great View Dr N",
+"loc": "Memphis",
+"zip": "38134",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Saturday, November 21, 2026 to Sunday, January 3, 2027 (ticketed nights; time slots online)",
+"cost": "Ticketed online",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families drive through millions of lights and more than 500 animated displays synchronized to music, produced by World of Illumination.",
+"Tickets are sold online only by night and time slot and cannot be bought at the gate. On select nights, the drive through ticket includes Afterglow, a walking area at the end of the show with the Glow Grove, a holiday market, and Starry Rewind, where favorite lights from past years are displayed for photos. There is no Walk and Bike Night this year, but BuffaGLO on Tuesday, November 24, is the one night to walk the show. The event runs rain or shine."
+],
+"tip": "Buy tickets in advance and pick a time slot. Kettle corn and hot chocolate can be added at the ticket tent.",
+"host": [
+"Shelby Farms Park Conservancy",
+"https://www.shelbyfarmspark.org/starry-nights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Starry Nights in Memphis",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6903 Great View Dr N, Memphis, TN 38134",
+"from": "/tennessee-events/best-christmas-activities"
+},
+{
+"slug": "the-dancing-lights-of-christmas-lebanon-tn",
+"raw_name": "The Dancing Lights of Christmas",
+"town": "Lebanon",
+"tag": "Holiday lights",
+"venue": "Wilson County Fairgrounds",
+"street": "Ward Ag Center, 1033 Sparta Pike",
+"loc": "Lebanon",
+"zip": "37087",
+"d": [
+[
+"2026-11-07",
+"17:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Saturday, November 7, 2026 to Sunday, January 3, 2027 (nightly; open until 11 pm Fri and Sat), 5 to 10 pm",
+"cost": "$35 per family vehicle",
+"free": false,
+"ages": "All ages",
+"body": [
+"Because you watch from your car, it works well for babies, toddlers and children who tire of walking in the cold.",
+"One $35 ticket covers a family vehicle and includes entry to Santa&rsquo;s Village, a visit with Santa, and the petting zoo. The show runs from November 7, 2026 to January 3, 2027, every night including holidays, rain or shine. Hours are 5 to 10 pm Sunday through Thursday and 5 to 11 pm Friday and Saturday. Tickets can be bought online or at the entrance, and cards and cash are accepted."
+],
+"tip": "Weekends after Thanksgiving and December 19 to 23 are very busy with long waits. Other nights usually have little or no wait. Use the entrance across from the Dollar General.",
+"host": [
+"The Dancing Lights of Christmas",
+"https://www.thedancinglightsofchristmas.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Dancing Lights of Christmas in Lebanon",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Ward Ag Center, 1033 Sparta Pike, Lebanon, TN 37087",
+"from": "/tennessee-events/best-christmas-activities"
+}
+]
+}
