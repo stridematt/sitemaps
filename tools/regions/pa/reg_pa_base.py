@@ -56,3 +56,25 @@ def auto_calm(E):
     if sens: out.append(('Sensory friendly', [(e['slug'], 'the host plans it for kids who need a calmer visit.') for e in sens[:3]]))
     if lib: out.append(('Small and short', [(e['slug'], 'a library hour, short and small.') for e in lib[:3]]))
     return out
+
+# Pennsylvania pass 2 (finish, Dec 10 2026): the Harrisburg, Hershey and York region guide and the state guide. The pass 1
+# guides keep the values above (they build byte-identical); the new guides link the state guide instead of the old state page.
+STATE_G = '/pennsylvania-events/best-christmas-activities'
+PA2 = dict(PA, state_hub=STATE_G, checked='2026-12-10', today='2026-12-11')
+NAMES2 = dict(NAMES, **{'harrisburg-hershey': 'Harrisburg, Hershey and York'})
+RIDES2 = {k: (TR + p, n, t, note) for k, p, n, t, note in [
+    ('hummelstown', 'middletown-and-hummelstown-railroad-holiday-trains', 'Holiday trains', 'Middletown', 'Middletown and Hummelstown Railroad, to December 20.'),
+    ('williamsgrove', 'christmas-train-rides-at-williams-grove-mechanicsburg', 'Christmas train rides at Williams Grove', 'Mechanicsburg', 'Its last day is Saturday, December 12.'),
+    ('stewartstown', 'candy-cane-express-stewartstown', 'Candy Cane Express', 'Stewartstown', 'Stewartstown Railroad, south of York, to December 20.'),
+    ('newfreedom', 'santa-express-new-freedom', 'Santa Express', 'New Freedom', 'Northern Central Railway, to December 23.'),
+    ('muddycreek', 'christmas-city-express-muddy-creek-forks', 'Christmas City Express', 'Muddy Creek Forks', 'Ma and Pa Railroad Heritage Village, to December 20.'),
+    ('gettysburg', 'santa-express-gettysburg', 'Santa Express', 'Gettysburg', 'Gettysburg Scenic Railway, to December 20.'),
+    ('etown', 'santa-express-elizabethtown', 'Santa Express at Stone Gables', 'Elizabethtown', 'Runs to January 2.'),
+    ('hollidaysburg', 'santa-express-hollidaysburg', 'Santa Express', 'Hollidaysburg', 'Everett Railroad, near Altoona, to December 20.'),
+    ('washington', 'santa-trolley-washington', 'Santa Trolley', 'Washington', 'Pennsylvania Trolley Museum, to December 20.'),
+    ('scranton', 'north-pole-limited-scranton', 'North Pole Limited', 'Scranton', 'The Iron Horse Society, to December 20.'),
+    ('reading', 'santa-claus-special-in-reading', 'Santa Claus Special', 'Reading', 'Reading and Northern, December 24.'),
+    ('rockhill', 'christmas-in-coal-country-rockhill-furnace', 'Christmas in Coal Country', 'Rockhill Furnace', 'East Broad Top Railroad, to December 20.'),
+    ('bellefonte', 'candy-cane-express-bellefonte', 'Candy Cane Express', 'Bellefonte', 'Bellefonte Historical Railroad Society, December 13 to 20.'),
+    ('honesdale', 'santa-christmas-tree-express-honesdale', 'Santa Christmas Tree Express', 'Honesdale', 'The Stourbridge Line, to December 24.')]}
+RIDES2.update(TRAIN_ROWS)

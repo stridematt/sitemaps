@@ -10901,6 +10901,8 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 10 2026, Pennsylvania pass 2 (docs/pennsylvania-regions.md): the new state guide event pages stay out of Google, as every event page
+  "/christmas-events/holiday-lights-on-the-lake-at-lakemont-park-altoona-pa", "/christmas-events/koziars-christmas-village-bernville-pa",
   // Dec 10 2026, Ohio pass 2 (docs/ohio-regions.md): the new Dayton and Toledo event pages stay out of Google, as every event page
   "/christmas-events/a-carillon-christmas-dayton-oh", "/christmas-events/legendary-lights-of-historic-clifton-mill-clifton-oh",
   "/christmas-events/dayton-holiday-festival-santa-saturdays-dayton-oh", "/christmas-events/holidays-at-the-manor-house-toledo-oh",
@@ -11423,6 +11425,18 @@ Object.assign(VA_GUIDE_NAMES, { "/pennsylvania-events/philadelphia-suburbs/best-
   "/pennsylvania-events/lehigh-valley/best-christmas-activities": "Allentown and the Lehigh Valley", "/pennsylvania-events/philadelphia/best-christmas-activities": "Philadelphia",
   "/pennsylvania-events/lancaster/best-christmas-activities": "Lancaster", "/pennsylvania-events/pittsburgh/best-christmas-activities": "Pittsburgh" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:pennsylvania|"));   // Pennsylvania guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt asked to finish the state; state autopilot, Pennsylvania pass 2; docs/pennsylvania-regions.md): the 33 town
+   pages pass 1 left go to the Pittsburgh and Lancaster city guides (their suburbs), the new Harrisburg, Hershey and York region
+   guide and the state guide, and /christmas-events/pennsylvania to the state guide, each redirect waiting until its guide is live
+   (guardMerge). The Panama page that ends in "-pa" is not Pennsylvania and stays. Kept apart from the other states' blocks. */
+guardMerge("pa", {
+  "/pennsylvania-events/pittsburgh/best-christmas-activities": ["hampton", "bethel-park", "mount-lebanon", "carnegie", "bridgeville", "monroeville", "sewickley", "dormont", "cranberry-township"],
+  "/pennsylvania-events/lancaster/best-christmas-activities": ["adamstown", "new-holland"],
+  "/pennsylvania-events/harrisburg-hershey/best-christmas-activities": ["harrisburg", "mechanicsburg", "camp-hill", "shippensburg", "enola", "new-cumberland", "york", "hanover", "brogue"],
+  "/pennsylvania-events/best-christmas-activities": ["greensburg", "latrobe", "washington", "new-castle", "beaver", "butler", "lock-haven", "pottsville", "reading", "erie", "meadville", "altoona", "scranton"]
+}, "pennsylvania", "/pennsylvania-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/pennsylvania-events/best-christmas-activities": "Pennsylvania",
+  "/pennsylvania-events/harrisburg-hershey/best-christmas-activities": "Harrisburg, Hershey and York" });
 /* Dec 9 2026 (Matt, state autopilot pass 1, Chicagoland; docs/illinois-regions.md): 91 suburban town pages go to five region
    guides and the Waukegan and Naperville city guides, each redirect waiting until its guide is live (guardMerge). Chicago takes
    no suburbs (its guide is past 1.5 MB). /christmas-events/illinois and the downstate towns wait for pass 2 (the state guide).
