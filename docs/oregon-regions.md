@@ -56,6 +56,14 @@ one more event (Holiday Sparkles at Powerland, Brooks; added and rechecked on it
 inside the bold date ("Saturday, December 12, 2026, 7 pm") on 26 cards, so the earlier import stands for the rest
 (`import_or.py`). Later on Dec 9 main's reader was fixed to keep those times, and `events_import.json` is now written by `ev_import_state.py` itself: the same 103 events, with per-day rows for the Saturday Market, the Nutcracker and the Tigard snowman hunt.
 
+## Live fixes (follow-up PR)
+
+- The state guide's post title is now "Christmas Events in Oregon for Kids, Families and Couples (2026)": live, the Worker reads the
+  place from that form and adds the whole-state count (H1 "... (2026): 131 Activities and Things to Do, 41 Free"). The old title
+  gave an H1 with no count and a description that said "across this city".
+- Site-wide CSS: `#rtt-big` and `.rtt-post__faq` render normally (they skipped rendering behind a 1400px placeholder and
+  shifted the page by 0.7 to 1.0 as they came into view, on every guide).
+
 ## Open
 
 - Central Oregon (Bend, Redmond, Sisters) has no upcoming event pages on the site, though Redmond's town page had 1,107
@@ -70,7 +78,8 @@ inside the bold date ("Saturday, December 12, 2026, 7 pm") on 26 cards, so the e
 | Split | done Dec 9 |
 | Every live event as a card (import, recheck) | done Dec 9 (`events_import.json`, `recheck.json`) |
 | Build, SEO table, gate | done Dec 9; gate 10 of 11 (phone check runs on the live pages after publishing) |
-| PR, SQL, publish, live check | PR #969 open; SQL, publish and live check after Matt merges |
+| PR, SQL, publish, live check | done Dec 9: #969 merged, SQL run, four guides published, Portland guide saved (50 cards); live: every guide and weekend page 200 and indexable, town redirects and /christmas-events/oregon land on their guides |
+| Phone check | done Dec 9 (`phone.json`): every guide and weekend page CLS 0.01, nothing wider than 390px; the 11px texts are site-wide. The guides' 0.7 to 1.3 shift (also on Massachusetts) is fixed in the follow-up PR |
 
 ## Files
 
