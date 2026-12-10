@@ -21,7 +21,7 @@ export default {
   // Search Console (GW, 28 days to Dec 9 2026): see the R comment in tools/regions/ca/reg_*.py. The guide and the weekend
   // page lead with different events; names a page of ours already wins stay out of the guide's description (guideSkip).
   demand: /parade|wild lights|illumanature|christmas on the farm|bethlehem|festival of trains|gingerbread|christmas carol|familyfest/i,
-  guideSkip: /christmas tree lane|photos with santa at the collection|caring santa/i,
+  guideSkip: /christmas tree lane/i,
   wkLandmark: { name: "Santa Barbara Parade of Lights", re: /santa barbara parade of lights/i, main: /santa barbara parade of lights/i },
   landmark: { name: "Oxnard Parade of Lights", re: /60th annual parade of lights/i, main: /60th annual parade of lights/i,
     tip: "Saturday, December 12, with the holiday market from noon to 9 pm and free pictures with Santa" },

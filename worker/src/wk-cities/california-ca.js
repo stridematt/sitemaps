@@ -20,8 +20,8 @@ export default {
   },
   // Search Console (GW, 28 days to Dec 9 2026): see the R comment in tools/regions/ca/reg_ca.py. The guide leads with
   // Bakersfield's Christmas Town; the weekend page with the Vine Street Victorian Showcase in Paso Robles.
-  demand: /christmas town|wildlights|ice rink|vine street|snowtopia|garden lights|nutcracker|christmas carol|polar express/i,
-  guideSkip: /holidaylights|santa at the pines/i,
+  demand: /christmas town|holidaylights|wildlights|ice rink|vine street|snowtopia|garden lights|nutcracker|christmas carol|polar express/i,
+  guideSkip: /bakersfield christmas parade/i,
   wkLandmark: { name: "Vine Street Victorian Showcase", re: /vine street christmas victorian showcase/i, main: /vine street christmas victorian showcase/i },
   landmark: { name: "Bakersfield Christmas Town", re: /bakersfield christmas town/i, main: /bakersfield christmas town/i,
     tip: "Evenings from 5:30 pm through January 2; $25 on green days, $30 on red days" },

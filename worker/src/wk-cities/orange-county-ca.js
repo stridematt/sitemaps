@@ -20,8 +20,8 @@ export default {
   },
   // Search Console (GW, 28 days to Dec 9 2026): see the R comment in tools/regions/ca/reg_*.py. The guide and the weekend
   // page lead with different events; names a page of ours already wins stay out of the guide's description (guideSkip).
-  demand: /boat parade|hikari|nutcracker|christmas carol|sherman|muckenthaler|capistrano lights|sawdust|train of lights|oc zoo|cruise of lights/i,
-  guideSkip: /irvine park|christmas train|european christmas market|nights of coastal lights|photos with santa at fashion island/i,
+  demand: /fashion island|boat parade|hikari|nutcracker|christmas carol|sherman|muckenthaler|capistrano lights|sawdust|train of lights|oc zoo|cruise of lights/i,
+  guideSkip: /christmas train at irvine park/i,
   wkLandmark: { name: "Huntington Harbour Boat Parade", re: /huntington harbour boat parade/i, main: /huntington harbour boat parade/i },
   landmark: { name: "Newport Beach Boat Parade", re: /118th newport beach christmas boat parade/i, main: /118th newport beach christmas boat parade/i,
     tip: "Free to watch from Marina Park, December 16 to 20, from about 6:30 pm each night" },
