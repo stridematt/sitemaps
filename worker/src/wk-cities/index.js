@@ -157,6 +157,8 @@ import kansasCitySuburbsMo from "./kansas-city-suburbs-mo.js";
 import missouriMo from "./missouri-mo.js";
 // Dec 9 2026: the Tennessee state guide (state autopilot)
 import tennesseeTn from "./tennessee-tn.js";
+// Dec 10 2026: the Ohio state guide (state autopilot)
+import ohioOh from "./ohio-oh.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -319,3 +321,5 @@ WK_CITIES.push(boulderCountyCo, northernColoradoCo, southMetroCo, westMetroCo, p
 WK_CITIES.push(northJerseyNj, jerseyShoreNj, southJerseyNj, newJerseyNj);
 // Dec 10 2026: Maryland region guides and the state guide (docs/maryland-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(dcSuburbsMd, annapolisColumbiaMd, marylandMd);
+// Dec 10 2026: the Ohio state guide (docs/ohio-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(ohioOh);
