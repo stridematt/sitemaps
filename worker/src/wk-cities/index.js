@@ -138,6 +138,11 @@ import eugeneSpringfieldOr from "./eugene-springfield-or.js";
 import oregonOr from "./oregon-or.js";
 import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
 import lehighValleyPa from "./lehigh-valley-pa.js";
+import northShoreIl from "./north-shore-il.js";
+import northwestSuburbsIl from "./northwest-suburbs-il.js";
+import dupageCountyIl from "./dupage-county-il.js";
+import foxValleyIl from "./fox-valley-il.js";
+import jolietSouthwestSuburbsIl from "./joliet-southwest-suburbs-il.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -275,3 +280,5 @@ WK_CITIES.push(eastBayCa, triValleyCa, montereyBayCa);
 WK_CITIES.push(californiaCa);
 // Dec 9 2026: Pennsylvania pass 1 region guides (docs/pennsylvania-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(philadelphiaSuburbsPa, lehighValleyPa);
+// Dec 9 2026: Illinois pass 1 (Chicagoland) region guides (docs/illinois-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northShoreIl, northwestSuburbsIl, dupageCountyIl, foxValleyIl, jolietSouthwestSuburbsIl);

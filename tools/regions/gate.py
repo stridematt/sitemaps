@@ -15,7 +15,8 @@ gate.json:
   "towns": ["<town>", ...],                      # every live town page of the state (D1), without the "-ma"
   "merge": {"<guide path>": ["<town>", ...]},    # the same map as guardMerge in worker/src/index.js
   "compare_dirs": ["tools/regions/al/pages"],    # other guides the text must be 80% unique against
-  "allow_magic": ["Magic Christmas in Lights"]   # proper names that contain a banned word
+  "allow_magic": ["Magic Christmas in Lights"],  # proper names that contain a banned word
+  "allow_names": ["Yes, Virginia, There Is a Santa Claus"]   # proper names that contain another state's name (Illinois, Dec 9 2026)
 }
 Optional: phone.json in the same folder, written from the phone check on the drafts: {"<path>": [{"cls":0,"wide":0,"small":[]}, ...]}."""
 import json, re, sys, html, glob, os, subprocess, datetime, itertools, collections
@@ -81,6 +82,7 @@ allow = set(C.get('neighbors', [])) | {SN}
 bad = []
 for k, h in pages.items():
     t = texts[k]
+    for a in C.get('allow_names', []): t = t.replace(a, '')
     for ab, nm in STATES.items():
         if nm in allow or ab == ST: continue
         if nm == 'Washington' and re.search(r'Washington (?:Street|St\b|Square|Avenue|Ave\b)', t): continue

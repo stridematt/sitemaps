@@ -11315,6 +11315,25 @@ Object.assign(VA_GUIDE_NAMES, { "/pennsylvania-events/philadelphia-suburbs/best-
   "/pennsylvania-events/lehigh-valley/best-christmas-activities": "Allentown and the Lehigh Valley", "/pennsylvania-events/philadelphia/best-christmas-activities": "Philadelphia",
   "/pennsylvania-events/lancaster/best-christmas-activities": "Lancaster", "/pennsylvania-events/pittsburgh/best-christmas-activities": "Pittsburgh" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:pennsylvania|"));   // Pennsylvania guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot pass 1, Chicagoland; docs/illinois-regions.md): 91 suburban town pages go to five region
+   guides and the Waukegan and Naperville city guides, each redirect waiting until its guide is live (guardMerge). Chicago takes
+   no suburbs (its guide is past 1.5 MB). /christmas-events/illinois and the downstate towns wait for pass 2 (the state guide).
+   Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("il", {
+  "/illinois-events/north-shore/best-christmas-activities": ["evanston", "skokie", "niles", "park-ridge", "wilmette", "winnetka", "glenview", "northbrook", "morton-grove", "highland-park", "deerfield", "lake-forest", "des-plaines"],
+  "/illinois-events/northwest-suburbs/best-christmas-activities": ["schaumburg", "arlington-heights", "palatine", "wheeling", "buffalo-grove", "prospect-heights", "mount-prospect", "hoffman-estates", "south-barrington", "streamwood", "elk-grove-village", "bartlett", "hanover-park", "lake-zurich"],
+  "/illinois-events/dupage-county/best-christmas-activities": ["wheaton", "glen-ellyn", "elmhurst", "bloomingdale", "lombard", "downers-grove", "hinsdale", "darien", "westmont", "oak-brook", "addison", "carol-stream", "glendale-heights", "bensenville", "west-chicago", "villa-park", "melrose-park", "oak-park", "berwyn", "cicero", "la-grange", "brookfield"],
+  "/illinois-events/fox-valley/best-christmas-activities": ["st-charles", "geneva", "batavia", "elgin", "south-elgin", "west-dundee", "carpentersville", "algonquin", "lake-in-the-hills", "huntley", "crystal-lake", "woodstock", "mchenry"],
+  "/illinois-events/joliet-southwest-suburbs/best-christmas-activities": ["joliet", "romeoville", "shorewood", "lockport", "new-lenox", "mokena", "frankfort", "orland-park", "tinley-park", "oak-forest", "oak-lawn", "evergreen-park", "homewood", "calumet-city", "alsip", "lemont"],
+  "/illinois-events/waukegan/best-christmas-activities": ["gurnee", "libertyville", "mundelein", "grayslake", "round-lake-beach", "vernon-hills"],
+  "/illinois-events/naperville/best-christmas-activities": ["aurora", "lisle", "woodridge", "bolingbrook", "plainfield", "oswego", "yorkville"]
+});
+Object.assign(VA_GUIDE_NAMES, { "/illinois-events/north-shore/best-christmas-activities": "Evanston and the North Shore",
+  "/illinois-events/northwest-suburbs/best-christmas-activities": "Schaumburg and the Northwest Suburbs", "/illinois-events/dupage-county/best-christmas-activities": "Wheaton and DuPage County",
+  "/illinois-events/fox-valley/best-christmas-activities": "St. Charles and the Fox Valley", "/illinois-events/joliet-southwest-suburbs/best-christmas-activities": "Joliet and the Southwest Suburbs",
+  "/illinois-events/chicago/best-christmas-activities": "Chicago", "/illinois-events/naperville/best-christmas-activities": "Naperville",
+  "/illinois-events/waukegan/best-christmas-activities": "Waukegan" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:illinois|"));   // Illinois guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
