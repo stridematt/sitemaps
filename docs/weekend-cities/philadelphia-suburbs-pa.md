@@ -9,6 +9,6 @@ split and status in [pennsylvania-regions.md](../pennsylvania-regions.md)).
 - Weekend page: `/pennsylvania-events/philadelphia-suburbs/best-christmas-activities/this-weekend`, settings in `worker/src/wk-cities/philadelphia-suburbs-pa.js` (written by
   `tools/regions/pa/mk_wk.py`), test `worker/test/wk-city-philadelphia-suburbs-pa.test.mjs`.
 - Placeholder base `/christmas-events/philadelphia-suburbs-pa` (a `gone` D1 row joined to the guide by place `US-PA/philadelphia-suburbs`).
-- Search Console: titles use "Philadelphia Suburbs". The guide leads with the Brandywine Railroad in Chadds Ford (Longwood is also on the Philadelphia and Lancaster guides); the weekend page leads with Rose Tree Festival of Lights.
+- Search Console: titles use "Philadelphia Suburbs". The guide leads with Elmwood Park Zoo Wild Lights (Dec 9 follow-up, #984; Longwood is also on the Philadelphia and Lancaster guides); the weekend page leads with Rose Tree Festival of Lights.
 - SQL: `tools/regions/pa/pa-pass1.sql` (the merge first, then the region rows; one file for the pass).
 - Indexing: released with the pass (no hold list); the gate (`tools/regions/gate.py pa`) passed before the PR. Event pages stay noindexed.

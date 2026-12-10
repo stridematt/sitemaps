@@ -20,11 +20,11 @@ export default {
   },
   // Search Console (GW, 28 days to Dec 9 2026): see the R comment in tools/regions/pa/reg_*.py. The guide and the weekend
   // page lead with different events; names a page of ours already wins stay out of the guide's description (guideSkip).
-  demand: /christkindlmarkt|winter village|lights in the parkway|winter light spectacular|trees of historic bethlehem|advent calendar|crayola|olde time christmas|cookie party/i,
-  guideSkip: /illumination|coca.cola park|lehigh gorge|santa claus specials|tree lighting|peace candle/i,
+  demand: /illumination|coca.cola park|christkindlmarkt|winter village|lights in the parkway|winter light spectacular|trees of historic bethlehem|advent calendar|crayola|olde time christmas|cookie party/i,
+  guideSkip: /lehigh gorge|santa claus specials|tree lighting|peace candle/i,
   wkLandmark: { name: "Easton Winter Village", re: /easton winter village/i, main: /easton winter village/i },
-  landmark: { name: "Allentown Lights in the Parkway", re: /lights in the parkway/i, main: /lights in the parkway/i,
-    tip: "November 27 to January 6, closed Christmas Eve, Christmas Day, New Year&rsquo;s Eve and New Year&rsquo;s Day" },
+  landmark: { name: "Coca-Cola Park Illumination", re: /coca-cola park illumination/i, main: /coca-cola park illumination/i,
+    tip: "41 nights to January 2, closed December 25; $13 a person on most dates when bought ahead" },
   areas: (pc, loc) => { const l = String(loc || "").toLowerCase();
     if (/allentown|schnecksville|whitehall|emmaus/.test(l)) return "Allentown";
     if (/bethlehem|hellertown/.test(l)) return "Bethlehem";
