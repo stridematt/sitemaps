@@ -1,7 +1,7 @@
 {
  "st": "oh",
  "state": "Ohio",
- "publish_day": "2026-12-10",
+ "publish_day": "2026-12-11",
  "neighbors": [
   "Michigan",
   "Indiana",
@@ -16,7 +16,21 @@
    "path": "/ohio-events/best-christmas-activities",
    "head": "christmas events ohio",
    "wk_head": "christmas events this weekend ohio",
-   "h1": "Ohio Christmas Events for Kids, Families and Couples (2026): Toledo, Dayton and Every City Guide"
+   "h1": "Ohio Christmas Events for Kids, Families and Couples (2026): Mansfield, Youngstown and Every City and Region Guide"
+  },
+  "dayton": {
+   "file": "pages/dayton-guide.html",
+   "path": "/ohio-events/dayton/best-christmas-activities",
+   "head": "christmas events dayton",
+   "wk_head": "christmas events this weekend dayton",
+   "h1": "Christmas Events in Dayton and the Miami Valley for Kids, Families and Couples (2026)"
+  },
+  "toledo": {
+   "file": "pages/toledo-guide.html",
+   "path": "/ohio-events/toledo/best-christmas-activities",
+   "head": "christmas events toledo",
+   "wk_head": "christmas events this weekend toledo",
+   "h1": "Christmas Events in Toledo, Findlay and Northwest Ohio for Kids, Families and Couples (2026)"
   }
  },
  "existing_heads": {
@@ -29,7 +43,13 @@
   "christmas events this weekend akron": "/ohio-events/akron/best-christmas-activities/this-weekend",
   "christmas events this weekend cleveland": "/ohio-events/cleveland/best-christmas-activities/this-weekend"
  },
- "new_events": [],
+ "new_events": [
+  "a-carillon-christmas-dayton-oh",
+  "legendary-lights-of-historic-clifton-mill-clifton-oh",
+  "dayton-holiday-festival-santa-saturdays-dayton-oh",
+  "holidays-at-the-manor-house-toledo-oh",
+  "merry-and-bright-holiday-nights-at-sauder-village-archbold-oh"
+ ],
  "towns": [
   "avon",
   "avon-lake",
@@ -159,16 +179,6 @@
    "oxford"
   ],
   "/ohio-events/best-christmas-activities": [
-   "dayton",
-   "centerville",
-   "kettering",
-   "fairborn",
-   "vandalia",
-   "beavercreek",
-   "sidney",
-   "piqua",
-   "toledo",
-   "findlay",
    "marietta",
    "youngstown",
    "boardman",
@@ -178,8 +188,22 @@
    "granville",
    "burton",
    "rock-creek",
-   "bellevue",
    "milan"
+  ],
+  "/ohio-events/dayton/best-christmas-activities": [
+   "dayton",
+   "centerville",
+   "kettering",
+   "fairborn",
+   "vandalia",
+   "beavercreek",
+   "sidney",
+   "piqua"
+  ],
+  "/ohio-events/toledo/best-christmas-activities": [
+   "toledo",
+   "findlay",
+   "bellevue"
   ]
  },
  "compare_dirs": [
@@ -195,6 +219,8 @@
   "Centerville-Washington Park District",
   "Washington Branch Library",
   "Washington%20Branch%20Library",
-  "Powell, Delaware, New Albany"
+  "Powell, Delaware, New Albany",
+  "Virginia Kettering",
+  "Virginia W. Kettering"
  ]
 }

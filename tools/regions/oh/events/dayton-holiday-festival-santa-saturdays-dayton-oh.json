@@ -1,0 +1,244 @@
+{
+ "slug": "dayton-holiday-festival-santa-saturdays-dayton-oh",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Dayton Holiday Festival Santa Saturdays at the Dayton Arcade",
+  "start_date": "2026-12-12",
+  "end_date": "2026-12-19",
+  "start_time": "10:00",
+  "end_time": "12:00",
+  "timezone": "America/New_York",
+  "website": "https://downtowndayton.org/things-to-do/holiday-festival/",
+  "ticket_link": "https://downtowndayton.org/things-to-do/holiday-festival/",
+  "venue_name": "Dayton Arcade",
+  "venue_city": "Dayton",
+  "venue_state": "OH",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Downtown Dayton Partnership",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Dayton Holiday Festival Santa Saturdays at the Dayton Arcade",
+  "title": "Dayton Holiday Festival Santa Saturdays at the Dayton Arcade",
+  "description": "Dayton Holiday Festival Santa Saturdays at the Dayton Arcade: Dec 12 (2 dates), Dayton Arcade, Dayton, OH. Free photos with Santa; the windows are free.",
+  "where_short": "Dayton Arcade, Dayton",
+  "when_long": "Saturdays, December 12 and 19, 2026, 10 am to noon; Rike’s Holiday Windows through January 3, 2027",
+  "when_short": "Dec 12 (2 dates)",
+  "cost_short": "Free photos with Santa; the windows are free",
+  "ages_short": "All ages",
+  "about": [
+   "The Dayton Holiday Festival was started by Virginia Kettering in 1972 so every child could enjoy the season, and it still runs on free attractions downtown. On Santa Saturdays families get a free photo with Santa at the Dayton Arcade while browsing the North Arcade shops.",
+   "A block away, Rike’s Holiday Windows in the Schuster Center Wintergarden at Second and Main bring back the old Rike’s department store windows (free; closed Christmas Eve, Christmas Day, New Year’s Eve and New Year’s Day). The same Saturdays, THE NEON shows a family film at 11 am: Miracle on 34th Street on December 12 and Rudolph the Red-Nosed Reindeer on December 19, free for kids 12 and under and $2 for adults."
+  ],
+  "ld_description": "The Dayton Holiday Festival was started by Virginia Kettering in 1972 so every child could enjoy the season, and it still runs on free attractions downtown. On Santa Saturdays families get a free photo with Santa at the Dayton Arcade while browsing the North Arcade shops. A block away, Rike’s Holiday Windows in the Schuster Center Wintergarden at Second and Main bring back the old Rike’s department store windows (free; closed Christmas Eve, Christmas Day, New Year’s Eve and New Year’s Day). The same Saturdays, THE NEON shows a family film at 11 am: Miracle on 34th Street on December 12 and Rudolph the Red-Nosed Reindeer on December 19, free for kids 12 and under and $2 for adults.",
+  "schedule_note": "Dates and times come from Downtown Dayton Partnership's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free photos with Santa; the windows are free"
+   ]
+  ],
+  "price_note": "Prices are set by Downtown Dayton Partnership and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Dayton Arcade",
+    "name": "Dayton Arcade",
+    "street": "35 W Fourth St",
+    "city": "Dayton",
+    "zip": "45402",
+    "geo": [
+     39.75882,
+     -84.19264
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "The gingerbread house contest entries stay in the Arcade windows at Main and Fourth through December 19, so look on the way in.",
+  "faq": [
+   [
+    "When is Dayton Holiday Festival Santa Saturdays at the Dayton Arcade in 2026?",
+    "Saturdays, December 12 and 19, 2026, 10 am to noon; Rike’s Holiday Windows through January 3, 2027."
+   ],
+   [
+    "Where is Dayton Holiday Festival Santa Saturdays at the Dayton Arcade?",
+    "Dayton Arcade, 35 W Fourth St, Dayton, OH 45402."
+   ],
+   [
+    "How much does Dayton Holiday Festival Santa Saturdays at the Dayton Arcade cost?",
+    "Free photos with Santa; the windows are free."
+   ],
+   [
+    "What ages is Dayton Holiday Festival Santa Saturdays at the Dayton Arcade for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Dayton Holiday Festival Santa Saturdays at the Dayton Arcade?",
+    "Sign-up: not needed. Details are on Downtown Dayton Partnership's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Dayton and the Miami Valley",
+    "url": "/ohio-events/dayton/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Ohio",
+   "url": "/ohio-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "santa outing",
+   "fl": "free",
+   "town": "Dayton"
+  },
+  "hero_sub": "The Dayton Holiday Festival was started by Virginia Kettering in 1972 so every child could enjoy the season, and it still runs on free attractions downtown.",
+  "card": {
+   "tag": "Santa visit",
+   "date_badge": [
+    "Dec",
+    "12",
+    "to Dec 19"
+   ],
+   "when": "Saturdays, December 12 and 19, 2026, 10 am to noon; Rike’s Holiday Windows through January 3, 2027",
+   "where": "Dayton Arcade, Dayton",
+   "cost": "Free photos with Santa; the windows are free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Dayton, OH",
+  "hero_chips": [
+   "Dec 12 (2 dates)",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Downtown Dayton Partnership.",
+  "card_pills": [
+   "Santa visit"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturdays, December 12 and 19, 2026, 10 am to noon; Rike’s Holiday Windows through January 3, 2027",
+    "2 dates listed below"
+   ],
+   [
+    "where",
+    "Dayton Arcade",
+    "35 W Fourth St, Dayton"
+   ],
+   [
+    "cost",
+    "Free photos with Santa; the windows are free",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Downtown Dayton Partnership"
+   ],
+   [
+    "Sign-up",
+    "Not needed"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Downtown Dayton Partnership.",
+  "organizer_url": "https://downtowndayton.org/things-to-do/holiday-festival/",
+  "dates_list": [
+   [
+    "Saturday, December 12, 2026",
+    "10 am to 12 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "10 am to 12 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/woodland-lights-at-countryside-park-dayton-oh",
+    "tag": "Christmas event",
+    "name": "Woodland Lights at Countryside Park in Dayton",
+    "when": "Nov 27",
+    "where": "Dayton",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/crafty-kids-keepsakes-and-ornaments-dayton-oh",
+    "tag": "Holiday crafts",
+    "name": "Crafty Kids: Keepsakes and Ornaments in Dayton",
+    "when": "Dec 16",
+    "where": "Dayton",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/family-storytime-holidays-and-celebrations-dayton-oh",
+    "tag": "Holiday story time",
+    "name": "Family Storytime: Holidays and Celebrations in Dayton",
+    "when": "Dec 2",
+    "where": "Dayton",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Dayton and the Miami Valley",
+  "quick": [
+   [
+    "When is Dayton Holiday Festival Santa Saturdays at the Dayton Arcade in 2026?",
+    "Saturdays, December 12 and 19, 2026, 10 am to noon; Rike’s Holiday Windows through January 3, 2027."
+   ],
+   [
+    "Where is Dayton Holiday Festival Santa Saturdays at the Dayton Arcade?",
+    "Dayton Arcade, 35 W Fourth St, Dayton, OH 45402."
+   ],
+   [
+    "How much does Dayton Holiday Festival Santa Saturdays at the Dayton Arcade cost?",
+    "Free photos with Santa; the windows are free."
+   ],
+   [
+    "What ages is Dayton Holiday Festival Santa Saturdays at the Dayton Arcade for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Dayton Holiday Festival Santa Saturdays at the Dayton Arcade?",
+    "Sign-up: not needed. Details are on Downtown Dayton Partnership's page, linked on this page."
+   ],
+   [
+    "Who runs Dayton Holiday Festival Santa Saturdays at the Dayton Arcade?",
+    "Dayton Holiday Festival Santa Saturdays at the Dayton Arcade is hosted by Downtown Dayton Partnership. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://downtowndayton.org/things-to-do/holiday-festival/",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://downtowndayton.org/things-to-do/holiday-festival/"
+  }
+ }
+}

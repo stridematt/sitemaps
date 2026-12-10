@@ -1,0 +1,320 @@
+{
+ "slug": "legendary-lights-of-historic-clifton-mill-clifton-oh",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Legendary Lights of Historic Clifton Mill",
+  "start_date": "2026-12-10",
+  "end_date": "2026-12-30",
+  "start_time": "18:00",
+  "end_time": "21:00",
+  "timezone": "America/New_York",
+  "website": "https://cliftonmill.com/christmas-lights/",
+  "ticket_link": "https://cliftonmill.com/christmas-lights/",
+  "venue_name": "Historic Clifton Mill",
+  "venue_city": "Clifton",
+  "venue_state": "OH",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Historic Clifton Mill",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Legendary Lights of Historic Clifton Mill",
+  "title": "Legendary Lights of Historic Clifton Mill 2026 | Clifton, OH",
+  "description": "Legendary Lights of Historic Clifton Mill: Dec 10 to Dec 30, Historic Clifton Mill, Clifton, OH.",
+  "where_short": "Historic Clifton Mill, Clifton",
+  "when_long": "Nightly through December 30, 2026; gates open at 5 pm, lights 6 to 9 pm (to 8 pm on December 24 and 25)",
+  "when_short": "Dec 10 to Dec 30",
+  "cost_short": "$15 a person age 4 and up; children 3 and under free; free parking",
+  "ages_short": "All ages",
+  "about": [
+   "For 39 years Historic Clifton Mill, about 30 miles east of Dayton, has lit its mill, the gorge, the riverbanks and the bridges, now with more than 5 million lights and a 100-foot waterfall of lights. There is a miniature village, a Santa Claus museum and a toy collection, and new this year a 20-foot tree of 7,000 lights beside the water wheel.",
+   "Every hour on the hour all the lights go out and the old covered bridge plays a light and music show. Until the night before Christmas Eve, Santa works in his workshop and goes up the chimney about every 15 minutes; he does not sit for photos."
+  ],
+  "ld_description": "For 39 years Historic Clifton Mill, about 30 miles east of Dayton, has lit its mill, the gorge, the riverbanks and the bridges, now with more than 5 million lights and a 100-foot waterfall of lights. There is a miniature village, a Santa Claus museum and a toy collection, and new this year a 20-foot tree of 7,000 lights beside the water wheel. Every hour on the hour all the lights go out and the old covered bridge plays a light and music show. Until the night before Christmas Eve, Santa works in his workshop and goes up the chimney about every 15 minutes; he does not sit for photos.",
+  "schedule_note": "Dates and times come from Historic Clifton Mill's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "$15 a person age 4 and up; children 3 and under free; free parking"
+   ]
+  ],
+  "price_note": "Prices are set by Historic Clifton Mill and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Historic Clifton Mill",
+    "name": "Historic Clifton Mill",
+    "street": "75 Water St",
+    "city": "Clifton",
+    "zip": "45316",
+    "geo": [
+     39.7942,
+     -83.82595
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "The mill says Monday to Thursday is much less crowded and Saturday is the busiest; cash gets you through the gate faster.",
+  "faq": [
+   [
+    "When is Legendary Lights of Historic Clifton Mill in 2026?",
+    "Nightly through December 30, 2026; gates open at 5 pm, lights 6 to 9 pm (to 8 pm on December 24 and 25)."
+   ],
+   [
+    "Where is Legendary Lights of Historic Clifton Mill?",
+    "Historic Clifton Mill, 75 Water St, Clifton, OH 45316."
+   ],
+   [
+    "How much does Legendary Lights of Historic Clifton Mill cost?",
+    "$15 a person age 4 and up; children 3 and under free; free parking."
+   ],
+   [
+    "What ages is Legendary Lights of Historic Clifton Mill for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Legendary Lights of Historic Clifton Mill?",
+    "Sign-up: check the host’s page. Details are on Historic Clifton Mill's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Dayton and the Miami Valley",
+    "url": "/ohio-events/dayton/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Ohio",
+   "url": "/ohio-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "lights santa",
+   "fl": "",
+   "town": "Clifton"
+  },
+  "hero_sub": "For 39 years Historic Clifton Mill, about 30 miles east of Dayton, has lit its mill, the gorge, the riverbanks and the bridges, now with more than 5 million lights and a 100-foot waterfall of lights.",
+  "card": {
+   "tag": "Christmas lights",
+   "date_badge": [
+    "Dec",
+    "10",
+    "to Dec 30"
+   ],
+   "when": "Nightly through December 30, 2026; gates open at 5 pm, lights 6 to 9 pm (to 8 pm on December 24 and 25)",
+   "where": "Historic Clifton Mill, Clifton",
+   "cost": "$15 a person age 4 and up; children 3 and under free; free parking",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Clifton, OH",
+  "hero_chips": [
+   "Dec 10 to Dec 30",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Historic Clifton Mill.",
+  "card_pills": [
+   "Christmas lights"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Nightly through December 30, 2026; gates open at 5 pm, lights 6 to 9 pm (to 8 pm on December 24 and 25)",
+    "21 dates listed below"
+   ],
+   [
+    "where",
+    "Historic Clifton Mill",
+    "75 Water St, Clifton"
+   ],
+   [
+    "cost",
+    "$15 a person age 4 and up; children 3 and under free; free parking",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Historic Clifton Mill"
+   ],
+   [
+    "Sign-up",
+    "Check the host’s page"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Historic Clifton Mill.",
+  "organizer_url": "https://cliftonmill.com/christmas-lights/",
+  "dates_list": [
+   [
+    "Thursday, December 10, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Friday, December 11, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Monday, December 14, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 15, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 16, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Thursday, December 17, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Thursday, December 24, 2026",
+    "6 pm to 8 pm"
+   ],
+   [
+    "Friday, December 25, 2026",
+    "6 pm to 8 pm"
+   ],
+   [
+    "Saturday, December 26, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Sunday, December 27, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Monday, December 28, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Tuesday, December 29, 2026",
+    "6 pm to 9 pm"
+   ],
+   [
+    "Wednesday, December 30, 2026",
+    "6 pm to 9 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/winter-welcome-at-wartinger-park-beavercreek-oh",
+    "tag": "Santa and reindeer",
+    "name": "Winter Welcome at Wartinger Park in Beavercreek",
+    "when": "Dec 11",
+    "where": "Beavercreek",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/luminary-walk-centerville-oh",
+    "tag": "Candlelit walk",
+    "name": "Luminary Walk in Centerville",
+    "when": "Dec 11",
+    "where": "Centerville",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/woodland-lights-at-countryside-park-dayton-oh",
+    "tag": "Christmas event",
+    "name": "Woodland Lights at Countryside Park in Dayton",
+    "when": "Nov 27",
+    "where": "Dayton",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More Christmas events in Dayton and the Miami Valley",
+  "quick": [
+   [
+    "When is Legendary Lights of Historic Clifton Mill in 2026?",
+    "Nightly through December 30, 2026; gates open at 5 pm, lights 6 to 9 pm (to 8 pm on December 24 and 25)."
+   ],
+   [
+    "Where is Legendary Lights of Historic Clifton Mill?",
+    "Historic Clifton Mill, 75 Water St, Clifton, OH 45316."
+   ],
+   [
+    "How much does Legendary Lights of Historic Clifton Mill cost?",
+    "$15 a person age 4 and up; children 3 and under free; free parking."
+   ],
+   [
+    "What ages is Legendary Lights of Historic Clifton Mill for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Legendary Lights of Historic Clifton Mill?",
+    "Sign-up: check the host’s page. Details are on Historic Clifton Mill's page, linked on this page."
+   ],
+   [
+    "Who runs Legendary Lights of Historic Clifton Mill?",
+    "Legendary Lights of Historic Clifton Mill is hosted by Historic Clifton Mill. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://cliftonmill.com/christmas-lights/",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 15,
+    "highPrice": 15,
+    "priceCurrency": "USD",
+    "url": "https://cliftonmill.com/christmas-lights/",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}

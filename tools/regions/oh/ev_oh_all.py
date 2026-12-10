@@ -54,6 +54,25 @@ _FIX = {'santa-in-the-barn-at-case-barlow-farm-hudson-oh': dict(cost='No price l
 for _e in A:
     for _k, _v in _FIX.get(_e['slug'], {}).items(): _e[_k] = _v
 
+# Ohio pass 2 (Dec 10 2026, docs/ohio-regions.md "Pass 2"): Dayton and the Miami Valley and Toledo and Northwest Ohio get region
+# guides of their own (Matt, Dec 10). Their towns' cards move off the state guide; ev_new.py adds the flagship events they were
+# missing (new event pages). The state guide keeps the rest of the state and reuses the regions' biggest events (REUSE).
+DAYTON_T = {'Dayton', 'Beavercreek', 'Centerville', 'Huber Heights', 'Englewood', 'Fairborn', 'Kettering', 'Vandalia', 'Sidney', 'Piqua', 'Clifton'}
+TOLEDO_T = {'Toledo', 'Maumee', 'Findlay', 'Perrysburg', 'Sylvania', 'Archbold', 'Bellevue'}
+for _e in A:
+    if _e['g'] == 'oh' and _e['town'] in DAYTON_T: _e['g'] = 'dayton'
+    elif _e['g'] == 'oh' and _e['town'] in TOLEDO_T: _e['g'] = 'toledo'
+from ev_new import NEW as _NEW
+A += [dict(e) for e in _NEW]
+# the region guides' lead events, reused as cards on the state guide (the same event pages)
+REUSE = ['lights-before-christmas-toledo-oh', 'holidays-at-the-manor-house-toledo-oh', 'a-carillon-christmas-dayton-oh', 'legendary-lights-of-historic-clifton-mill-clifton-oh']
+FIRST_DAY = '2026-12-11'   # pass 2 publishes on December 10 or 11: cards whose last date is December 10 are left off
+
+def _live(e):
+    return max((r[3] or r[0]) for r in e['d']) >= FIRST_DAY
+
 def pick(g):
-    return [e for e in A if e['g'] == g]
+    out = [e for e in A if e['g'] == g and _live(e)]
+    if g == 'oh': out += [dict(e, g='oh') for s in REUSE for e in A if e['slug'] == s]
+    return out
 E = A   # dryrun_sql.py seeds every card

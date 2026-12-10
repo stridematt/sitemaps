@@ -1,0 +1,240 @@
+{
+ "slug": "merry-and-bright-holiday-nights-at-sauder-village-archbold-oh",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Merry and Bright Holiday Nights at Sauder Village",
+  "start_date": "2026-12-12",
+  "end_date": "2026-12-12",
+  "start_time": "18:00",
+  "end_time": "21:00",
+  "timezone": "America/New_York",
+  "website": "https://saudervillage.org/event/merry-and-bright-holiday-nights-4/",
+  "ticket_link": "https://saudervillage.org/event/merry-and-bright-holiday-nights-4/",
+  "venue_name": "Sauder Village",
+  "venue_city": "Archbold",
+  "venue_state": "OH",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Sauder Village",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Merry and Bright Holiday Nights at Sauder Village",
+  "title": "Merry and Bright Holiday Nights at Sauder Village 2026",
+  "description": "Merry and Bright Holiday Nights at Sauder Village: Dec 12, Sauder Village, Archbold, OH.",
+  "where_short": "Sauder Village, Archbold",
+  "when_long": "Saturday, December 12, 2026, 6 to 9 pm (the last night this year)",
+  "when_short": "Dec 12",
+  "cost_short": "$18 adults, $13 students 4 to 17 ($16 and $11 for members); children 3 and under free",
+  "ages_short": "All ages",
+  "about": [
+   "Sauder Village, the living history village in Archbold, west of Toledo, decorates its 1920s Main Street for an evening of Christmas past. Historic homes show the Christmas traditions of their era, the Soda Fountain is open for a treat, and a holiday train gives rides around the village.",
+   "St. Nicholas visits through the evening, and the Speakeasy and a cash bar are open for guests 21 and older."
+  ],
+  "ld_description": "Sauder Village, the living history village in Archbold, west of Toledo, decorates its 1920s Main Street for an evening of Christmas past. Historic homes show the Christmas traditions of their era, the Soda Fountain is open for a treat, and a holiday train gives rides around the village. St. Nicholas visits through the evening, and the Speakeasy and a cash bar are open for guests 21 and older.",
+  "schedule_note": "Dates and times come from Sauder Village's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "$18 adults, $13 students 4 to 17 ($16 and $11 for members); children 3 and under free"
+   ]
+  ],
+  "price_note": "Prices are set by Sauder Village and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Sauder Village",
+    "name": "Sauder Village",
+    "street": "22611 State Route 2",
+    "city": "Archbold",
+    "zip": "43502",
+    "geo": [
+     41.54045,
+     -84.29869
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Presale tickets close at 5 pm the night before; after that, tickets are sold at the door.",
+  "faq": [
+   [
+    "When is Merry and Bright Holiday Nights at Sauder Village in 2026?",
+    "Saturday, December 12, 2026, 6 to 9 pm (the last night this year)."
+   ],
+   [
+    "Where is Merry and Bright Holiday Nights at Sauder Village?",
+    "Sauder Village, 22611 State Route 2, Archbold, OH 43502."
+   ],
+   [
+    "How much does Merry and Bright Holiday Nights at Sauder Village cost?",
+    "$18 adults, $13 students 4 to 17 ($16 and $11 for members); children 3 and under free."
+   ],
+   [
+    "What ages is Merry and Bright Holiday Nights at Sauder Village for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Merry and Bright Holiday Nights at Sauder Village?",
+    "Sign-up: required ahead of time. Details are on Sauder Village's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Toledo and Northwest Ohio",
+    "url": "/ohio-events/toledo/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Ohio",
+   "url": "/ohio-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "history trains santa",
+   "fl": "",
+   "town": "Archbold"
+  },
+  "hero_sub": "Sauder Village, the living history village in Archbold, west of Toledo, decorates its 1920s Main Street for an evening of Christmas past.",
+  "card": {
+   "tag": "Christmas village",
+   "date_badge": [
+    "Dec",
+    "12",
+    "Sat"
+   ],
+   "when": "Saturday, December 12, 2026, 6 to 9 pm (the last night this year)",
+   "where": "Sauder Village, Archbold",
+   "cost": "$18 adults, $13 students 4 to 17 ($16 and $11 for members); children 3 and under free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Archbold, OH",
+  "hero_chips": [
+   "Dec 12",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Sauder Village.",
+  "card_pills": [
+   "Christmas village"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, December 12, 2026, 6 to 9 pm (the last night this year)",
+    ""
+   ],
+   [
+    "where",
+    "Sauder Village",
+    "22611 State Route 2, Archbold"
+   ],
+   [
+    "cost",
+    "$18 adults, $13 students 4 to 17 ($16 and $11 for members); children 3 and under free",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Sauder Village"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Sauder Village.",
+  "organizer_url": "https://saudervillage.org/event/merry-and-bright-holiday-nights-4/",
+  "dates_list": [
+   [
+    "Saturday, December 12, 2026",
+    "6 pm to 9 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/donuts-with-santa-findlay-oh",
+    "tag": "Santa visit",
+    "name": "Donuts with Santa in Findlay",
+    "when": "Dec 12",
+    "where": "Findlay",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/north-pole-hang-out-findlay-oh",
+    "tag": "Holiday event",
+    "name": "North Pole Hang Out in Findlay",
+    "when": "Dec 19",
+    "where": "Findlay",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/paws-and-claus-photos-with-santa-at-twinkle-nights-findlay-oh",
+    "tag": "Santa visit",
+    "name": "Paws and Claus Photos with Santa at Twinkle Nights in Findlay",
+    "when": "Dec 19",
+    "where": "Findlay",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More Christmas events in Toledo and Northwest Ohio",
+  "quick": [
+   [
+    "When is Merry and Bright Holiday Nights at Sauder Village in 2026?",
+    "Saturday, December 12, 2026, 6 to 9 pm (the last night this year)."
+   ],
+   [
+    "Where is Merry and Bright Holiday Nights at Sauder Village?",
+    "Sauder Village, 22611 State Route 2, Archbold, OH 43502."
+   ],
+   [
+    "How much does Merry and Bright Holiday Nights at Sauder Village cost?",
+    "$18 adults, $13 students 4 to 17 ($16 and $11 for members); children 3 and under free."
+   ],
+   [
+    "What ages is Merry and Bright Holiday Nights at Sauder Village for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Merry and Bright Holiday Nights at Sauder Village?",
+    "Sign-up: required ahead of time. Details are on Sauder Village's page, linked on this page."
+   ],
+   [
+    "Who runs Merry and Bright Holiday Nights at Sauder Village?",
+    "Merry and Bright Holiday Nights at Sauder Village is hosted by Sauder Village. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://saudervillage.org/event/merry-and-bright-holiday-nights-4/",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 11,
+    "highPrice": 18,
+    "priceCurrency": "USD",
+    "url": "https://saudervillage.org/event/merry-and-bright-holiday-nights-4/",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}
