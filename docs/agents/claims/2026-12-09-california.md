@@ -8,4 +8,4 @@
   worker/src/wk-cities/*-ca.js (new region files only), worker/src/wk-cities/index.js, worker/src/flagship-pages.js,
   worker/src/index.js (guardMerge for CA, guide names, GUIDE_STATE_RE), worker/test/*-ca*, worker/test/lib/cafixture.mjs,
   docs/weekend-cities/*-ca.md (new region files only), docs/california-regions.md
-- Status: passes 1 and 2 merged and live; pass 3 (branch ca/pass3-state, the state guide) in PR
+- Status: done Dec 9 (passes 1 to 3 live). Open: the state weekend page size (8 MB)
