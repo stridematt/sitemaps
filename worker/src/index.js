@@ -11664,6 +11664,25 @@ Object.assign(VA_GUIDE_NAMES, { "/south-carolina-events/best-christmas-activitie
 // parade searches are well over 14% of the Charleston area's impressions, with five parades still to come (GUIDE_PARADE)
 GUIDE_PARADE.add("/south-carolina-events/lowcountry/best-christmas-activities");
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:south-carolina|"));   // South Carolina guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Georgia in one pass; docs/georgia-regions.md): 42 town pages go to the Atlanta and
+   Athens city guides, three region guides and the state guide, each redirect waiting until its guide is live (guardMerge).
+   /christmas-events/georgia (no D1 row) goes to the state guide. Atlanta, Savannah and Athens's own town pages moved to their
+   guides earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ga", {
+  "/georgia-events/atlanta/best-christmas-activities": ["sandy-springs", "brookhaven", "chamblee", "tucker", "decatur"],
+  "/georgia-events/athens/best-christmas-activities": ["bogart", "commerce"],
+  "/georgia-events/north-metro/best-christmas-activities": ["roswell", "alpharetta", "milton", "johns-creek", "cumming", "dunwoody", "duluth", "lilburn", "norcross", "lawrenceville"],
+  "/georgia-events/northwest-metro/best-christmas-activities": ["marietta", "kennesaw", "canton", "hiram", "villa-rica"],
+  "/georgia-events/middle-georgia/best-christmas-activities": ["macon", "warner-robins", "perry", "forsyth", "milledgeville", "hawkinsville", "eatonton", "dublin"],
+  "/georgia-events/best-christmas-activities": ["augusta", "columbus", "valdosta", "gainesville", "mcdonough", "hampton", "stockbridge", "conyers", "newnan", "royston", "franklin", "bowdon"]
+}, "georgia", "/georgia-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/georgia-events/best-christmas-activities": "Georgia",
+  "/georgia-events/north-metro/best-christmas-activities": "Roswell, Alpharetta and Cumming",
+  "/georgia-events/northwest-metro/best-christmas-activities": "Marietta, Kennesaw and Canton",
+  "/georgia-events/middle-georgia/best-christmas-activities": "Macon, Warner Robins and Middle Georgia",
+  "/georgia-events/atlanta/best-christmas-activities": "Atlanta", "/georgia-events/savannah/best-christmas-activities": "Savannah",
+  "/georgia-events/athens/best-christmas-activities": "Athens" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:georgia|"));   // Georgia guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
