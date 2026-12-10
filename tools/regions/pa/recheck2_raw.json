@@ -1,0 +1,1058 @@
+{
+"steam-monday-adamstown-pa": {
+"url": "https://calendar.lancasterlibraries.org/event/steam-monday-197281",
+"code": "200",
+"len": 1244,
+"up": [
+"2026-12-14"
+],
+"hit": [
+"2026-12-14"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "STEAM Monday in Adamstown",
+"g": "/christmas-events/adamstown-pa"
+},
+"christmas-at-the-village-at-old-economy-village-ambridge-pa": {
+"url": "https://www.oldeconomyvillage.org/christmas-at-the-village",
+"code": "200",
+"len": 5093,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas at the Village at Old Economy Village in Ambridge",
+"g": "/christmas-events/beaver-pa"
+},
+"ohio-valley-lines-model-railroad-holiday-open-house-in-monaca-pa": {
+"url": "https://bcmrr.org/",
+"code": "200",
+"len": 1175,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20",
+"2026-12-26",
+"2026-12-27",
+"2027-01-02",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Ohio Valley Lines Model Railroad Holiday Open House in Monaca",
+"g": "/christmas-events/beaver-pa"
+},
+"festival-of-trees-at-kittanning-riverfront-park-pa": {
+"url": "https://khhe.square.site/",
+"code": "200",
+"len": 49,
+"up": [
+"2026-11-16",
+"2027-01-10"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Festival of Trees at Kittanning Riverfront Park",
+"g": "/christmas-events/butler-pa"
+},
+"overlys-country-christmas-at-westmoreland-fairgrounds-greensburg-pa": {
+"url": "https://overlys.com/",
+"code": "200",
+"len": 1845,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Overly&rsquo;s Country Christmas at Westmoreland Fairgrounds in Greensburg",
+"g": "/christmas-events/greensburg-pa"
+},
+"special-holiday-open-days-at-the-westmoreland-museum-of-american-greensburg-pa": {
+"url": "https://www.jeannettepubliclibrary.org/community-events-2/",
+"code": "200",
+"len": 5552,
+"up": [
+"2026-12-28",
+"2026-12-29"
+],
+"hit": [
+"2026-12-28",
+"2026-12-29"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Special Holiday Open Days at The Westmoreland Museum of American Art in Greensburg",
+"g": "/christmas-events/greensburg-pa"
+},
+"winter-nights-at-the-westmoreland-museum-of-american-art-greensburg-pa": {
+"url": "https://www.golaurelhighlands.com/event/winter-nights/49879/",
+"code": "403",
+"len": 245,
+"up": [
+"2026-12-11",
+"2026-12-18"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Nights at The Westmoreland Museum of American Art in Greensburg",
+"g": "/christmas-events/greensburg-pa"
+},
+"compass-inn-museum-by-candlelight-celebrating-the-yuletide-laughlintown-pa": {
+"url": "https://www.compassinn.org/eventcalendar",
+"code": "200",
+"len": 30115,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Compass Inn Museum by Candlelight: Celebrating the Yuletide in Laughlintown",
+"g": "/christmas-events/latrobe-pa"
+},
+"merry-mosaics-childrens-holiday-art-party-latrobe-pa": {
+"url": "https://www.latrobeartcenter.org/class-schedule",
+"code": "200",
+"len": 6580,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "\"Merry Mosaics\" Children&rsquo;s Holiday Art Party in Latrobe",
+"g": "/christmas-events/latrobe-pa"
+},
+"santa-claus-hut-december-fridays-lock-haven-pa": {
+"url": "https://lockhaven.org/event/santa-claus-hut-friday-december-4-2026/",
+"code": "200",
+"len": 1902,
+"up": [
+"2026-12-11",
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Claus Hut, December Fridays in Lock Haven",
+"g": "/christmas-events/lock-haven-pa"
+},
+"santa-claus-hut-december-saturdays-lock-haven-pa": {
+"url": "https://lockhaven.org/event/santa-claus-hut-saturday-december-5-2026/",
+"code": "200",
+"len": 1930,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Claus Hut, December Saturdays in Lock Haven",
+"g": "/christmas-events/lock-haven-pa"
+},
+"christmas-in-the-park-at-ewing-park-ellwood-city-pa": {
+"url": "https://ellwoodchamber.org/event/christmas-in-the-park/",
+"code": "200",
+"len": 4360,
+"up": [
+"2026-11-28",
+"2026-12-23"
+],
+"hit": [
+"2026-11-28",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas in the Park at Ewing Park in Ellwood City",
+"g": "/christmas-events/new-castle-pa"
+},
+"holly-jolly-stroll-and-cookie-decorating-with-santa-at-nova-pulaski-pa": {
+"url": "https://www.visitlawrencecounty.com/event/holly-jolly-stroll-at-nova-destinations/2026-11-27/",
+"code": "200",
+"len": 4926,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holly Jolly Stroll and Cookie Decorating with Santa at Nova Destinations in Pulaski",
+"g": "/christmas-events/new-castle-pa"
+},
+"parade-of-lights-at-pearson-park-new-castle-pa": {
+"url": "https://www.visitlawrencecounty.com/event/parade-of-lights/2026-11-26/",
+"code": "200",
+"len": 3327,
+"up": [
+"2026-11-26",
+"2027-01-01"
+],
+"hit": [
+"2026-11-26"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Parade of Lights at Pearson Park in New Castle",
+"g": "/christmas-events/new-castle-pa"
+},
+"walker-farms-20th-annual-christmas-season-new-castle-pa": {
+"url": "https://www.visitlawrencecounty.com/event/walker-farms-20th-annual-christmas-season/",
+"code": "200",
+"len": 3026,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Walker Farm&rsquo;s 20th Annual Christmas Season in New Castle",
+"g": "/christmas-events/new-castle-pa"
+},
+"breakfast-with-santa-washington-pa": {
+"url": "https://www.instagram.com/springhousemarket/",
+"code": "200",
+"len": 776,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa in Washington",
+"g": "/christmas-events/washington-pa"
+},
+"downtown-washington-christmas-parade-pa": {
+"url": "https://downtownwashingtonpa.com/theeventscalendar/downtown-washington-christmas-parade/",
+"code": "200",
+"len": 2254,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Downtown Washington Christmas Parade",
+"g": "/christmas-events/washington-pa"
+},
+"santa-trolley-washington-pa": {
+"url": "https://pa-trolley.org/event/santa-trolley-2026/2026-11-27/",
+"code": "200",
+"len": 3130,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa Trolley in Washington",
+"g": "/christmas-events/washington-pa"
+},
+"christmas-village-at-ironstone-ranch-elizabethtown-pa": {
+"url": "https://www.discoverlancaster.com/events/christmas-village-at-ironstone-ranch",
+"code": "200",
+"len": 3474,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas Village at Ironstone Ranch in Elizabethtown",
+"g": "/pennsylvania-events/best-christmas-activities"
+},
+"christmas-village-in-philadelphia-pa": {
+"url": "https://www.philachristmas.com/index.html",
+"code": "200",
+"len": 3699,
+"up": [
+"2026-11-21",
+"2026-12-27"
+],
+"hit": [
+"2026-11-21",
+"2026-12-27"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas Village in Philadelphia",
+"g": "/pennsylvania-events/best-christmas-activities"
+},
+"holiday-garden-railway-at-morris-arboretum-philadelphia-pa": {
+"url": "https://www.morrisarboretum.org/see-do/holiday-garden-railway",
+"code": "200",
+"len": 9883,
+"up": [
+"2026-11-21",
+"2026-12-30"
+],
+"hit": [
+"2026-11-21",
+"2026-12-30"
+],
+"sold": [
+" Note: Morris is closed November 26, December 24, and 25.) \u00a0 Image HGR: Nighttime Express SOLD OUT See the Holiday Garden Railway at night for an even more spectacular experience! With las",
+" are available, they can be purchased at the door while space remains. Until the event is sold out, tickets will be available to purchase online. To avoid disappointment, please purchase y"
+],
+"canc": [
+"riority. Additionally, the trains cannot run in heavy snow, rain, or ice. If the event is cancelled due to inclement weather, you will be notified by email and your purchase price fully ref"
+],
+"free": true,
+"was_free": false,
+"name": "Holiday Garden Railway at Morris Arboretum in Philadelphia",
+"g": "/pennsylvania-events/best-christmas-activities"
+},
+"holiday-lights-at-kennywood-west-mifflin-pa": {
+"url": "https://kennywood.com/discover-the-park/events-shows/holiday-lights",
+"code": "200",
+"len": 11469,
+"up": [
+"2026-12-11",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31",
+"2027-01-01",
+"2027-01-02",
+"2027-01-03"
+],
+"hit": [
+"2026-12-13",
+"2026-12-18",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Lights at Kennywood in West Mifflin",
+"g": "/pennsylvania-events/best-christmas-activities"
+},
+"zoo-lights-drive-thru-pittsburgh-pa": {
+"url": "https://www.pittsburghzoo.org/event/zoo-lights/",
+"code": "200",
+"len": 8920,
+"up": [
+"2026-11-27",
+"2027-01-03"
+],
+"hit": [
+"2026-11-27",
+"2027-01-03"
+],
+"sold": [
+"before coming to the Zoo! If guests arrive at the Zoo without a ticket and a time slot is sold out, guests will be directed to purchase a Flex Ticket if space remains for the evening. Pres"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Zoo Lights Drive-Thru in Pittsburgh",
+"g": "/pennsylvania-events/best-christmas-activities"
+},
+"holiday-events-in-south-park-township-tree-light-up-and-jingle-and-mingle-pa": {
+"url": "https://www.southparktwp.com/services_recreation.php",
+"code": "200",
+"len": 3208,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Events in South Park Township: Tree Light-Up and Jingle and Mingle with Santa",
+"g": "/christmas-events/bethel-park-pa"
+},
+"skate-into-the-holidays-at-south-park-ice-rink-bethel-park-pa": {
+"url": "https://www.alleghenycounty.us/Parks-and-Events/Special-Events/Skate-into-the-Holidays/SP-Skate-into-the-Holidays",
+"code": "200",
+"len": 7651,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Skate into the Holidays at South Park Ice Rink in Bethel Park",
+"g": "/christmas-events/bethel-park-pa"
+},
+"preschool-steam-santas-parachute-bridgeville-pa": {
+"url": "https://southfayette.librarycalendar.com/event/preschool-steam-18706",
+"code": "200",
+"len": 2078,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Preschool STEAM: Santa&rsquo;s Parachute in Bridgeville",
+"g": "/christmas-events/bridgeville-pa"
+},
+"model-railroad-display-at-andrew-carnegie-free-library-pa": {
+"url": "https://carnegiecarnegie.org/event/model-railroad-display-by-carnegie-modular-railroaders-and-the-mod-squad/2026-12-12/",
+"code": "200",
+"len": 4432,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Model Railroad Display at Andrew Carnegie Free Library",
+"g": "/christmas-events/carnegie-pa"
+},
+"enchanted-lights-a-magical-holiday-stroll-freedom-pa": {
+"url": "https://enchantedlightspittsburgh2026.santaticket.com/",
+"code": "200",
+"len": 259,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30"
+],
+"hit": [
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Enchanted Lights: A Magical Holiday Stroll in Freedom",
+"g": "/christmas-events/cranberry-township-pa"
+},
+"holiday-lights-mini-golf-at-fun-fore-all-cranberry-township-pa": {
+"url": "https://funforeall.centeredgeonline.com/retail/items/g/HLMINIGOLF",
+"code": "200",
+"len": 1548,
+"up": [
+"2026-11-20",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Lights Mini Golf at Fun Fore All in Cranberry Township",
+"g": "/christmas-events/cranberry-township-pa"
+},
+"sensory-friendly-santa-drive-thru-cranberry-township-pa": {
+"url": "https://www.cranberrytownship.org/CivicAlerts.aspx?AID=7163",
+"code": "200",
+"len": 2252,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Sensory Friendly Santa Drive-Thru in Cranberry Township",
+"g": "/christmas-events/cranberry-township-pa"
+},
+"santas-cocoa-corner-at-pine-community-center-wexford-pa": {
+"url": "https://twp.pine.pa.us/589/Santas-Cocoa-Corner",
+"code": "200",
+"len": 1848,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s Cocoa Corner at Pine Community Center in Wexford",
+"g": "/christmas-events/hampton-pa"
+},
+"seasons-greetings-saturdays-pittsburgh-pa": {
+"url": "https://shop.aviary.org/#/Admission",
+"code": "200",
+"len": 180,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Season&rsquo;s Greetings Saturdays at the National Aviary in Pittsburgh",
+"g": "/christmas-events/hampton-pa"
+},
+"recreation-and-parks-winter-wonderland-monroeville-pa": {
+"url": "https://www.monroeville.pa.us/Calendar.aspx?EID=3246",
+"code": "200",
+"len": 2867,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Recreation &amp; Parks Winter Wonderland in Monroeville",
+"g": "/christmas-events/monroeville-pa"
+},
+"annual-santa-visit-in-upper-st-clair-pa": {
+"url": "https://www.twpusc.org/usc_volunteer_fire_department/community_outreach/santa_visit.php",
+"code": "403",
+"len": 20,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Annual Santa Visit in Upper St. Clair",
+"g": "/christmas-events/mount-lebanon-pa"
+},
+"free-horse-drawn-carriage-rides-in-sewickley-pa": {
+"url": "https://business.sewickleyvalleychamber.org/sewickley-community-calendar/Details/2026-holidays-in-the-village-of-sewickley-1686033",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-13",
+"2026-12-20",
+"2026-12-27"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Free Horse-Drawn Carriage Rides in Sewickley",
+"g": "/christmas-events/sewickley-pa"
+},
+"peaceful-poses-yoga-story-time-for-preschoolers-nutcracker-story-camp-hill-pa": {
+"url": "https://plan.cumberlandcountylibraries.org/event/17144341",
+"code": "200",
+"len": 3193,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Peaceful Poses Yoga Story Time for Preschoolers: Nutcracker Story Time in Camp Hill",
+"g": "/christmas-events/camp-hill-pa"
+},
+"brass-triumphant-holiday-concert-harrisburg-pa": {
+"url": "https://www.dauphincounty.gov/government/support-services/parks-recreation/festivals-special-events/christmas-at-fort-hunter",
+"code": "200",
+"len": 18202,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Brass Triumphant Holiday Concert in Harrisburg",
+"g": "/christmas-events/harrisburg-pa"
+},
+"breakfast-with-santa-at-whitaker-center-harrisburg-pa": {
+"url": "https://www.whitakercenter.org/events/breakfast-with-santa",
+"code": "200",
+"len": 6112,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at Whitaker Center in Harrisburg",
+"g": "/christmas-events/harrisburg-pa"
+},
+"calling-all-kids-crafty-christmas-creations-hershey-pa": {
+"url": "https://www.hersheygardens.org/event/calling-all-kids-crafty-christmas-creations/2026-12-05/",
+"code": "200",
+"len": 32164,
+"up": [
+"2026-12-12",
+"2026-12-19",
+"2026-12-26"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19",
+"2026-12-26"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Calling All Kids. Crafty Christmas Creations in Hershey",
+"g": "/christmas-events/harrisburg-pa"
+},
+"christmas-at-fort-hunter-mansion-harrisburg-pa": {
+"url": "https://www.dauphincounty.gov/government/support-services/parks-recreation/parks-and-rec-events/2026/12/01/history/christmas-at-fort-hunter-mansion",
+"code": "200",
+"len": 8130,
+"up": [
+"2026-12-01",
+"2026-12-23"
+],
+"hit": [
+"2026-12-01",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas at Fort Hunter Mansion in Harrisburg",
+"g": "/christmas-events/harrisburg-pa"
+},
+"colonial-park-mall-holiday-vendor-market-harrisburg-pa": {
+"url": "https://figaroforge.com/pages/colonial-park-mall-holiday-vendor-market-2026",
+"code": "200",
+"len": 4577,
+"up": [
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Colonial Park Mall Holiday Vendor Market in Harrisburg",
+"g": "/christmas-events/harrisburg-pa"
+},
+"elizabethville-friends-childrens-holiday-program-pa": {
+"url": "https://dcls.libcal.com/event/17108568",
+"code": "200",
+"len": 1470,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Elizabethville Friends Children&rsquo;s Holiday Program",
+"g": "/christmas-events/harrisburg-pa"
+},
+"festival-of-trees-at-fort-hunter-harrisburg-pa": {
+"url": "https://www.dauphincounty.gov/government/support-services/parks-recreation/festivals-special-events/christmas-at-fort-hunter",
+"code": "200",
+"len": 18202,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Festival of Trees at Fort Hunter in Harrisburg",
+"g": "/christmas-events/harrisburg-pa"
+},
+"george-balanchines-the-nutcracker-central-pennsylvania-youth-ballet-pa": {
+"url": "https://cpyb.org/?p=3450",
+"code": "200",
+"len": 7599,
+"up": [
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "George Balanchine&rsquo;s The Nutcracker (Central Pennsylvania Youth Ballet) at Hershey Theatre",
+"g": "/christmas-events/harrisburg-pa"
+},
+"george-balanchines-the-nutcracker-central-pennsylvania-youth-harrisburg-pa": {
+"url": "https://cpyb.org/?p=3450",
+"code": "200",
+"len": 7599,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "George Balanchine&rsquo;s The Nutcracker (Central Pennsylvania Youth Ballet) at Whitaker Center in Harrisburg",
+"g": "/christmas-events/harrisburg-pa"
+},
+"kids-only-holiday-shop-at-fort-hunter-harrisburg-pa": {
+"url": "https://forthunter.org/event/kids-only-holiday-shop-5/",
+"code": "200",
+"len": 3854,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-13",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Kids Only Holiday Shop at Fort Hunter in Harrisburg",
+"g": "/christmas-events/harrisburg-pa"
+},
+"mrs-claus-returns-again-mechanicsburg-pa": {
+"url": "https://www.mechanicsburgmuseum.org/event-details/mrs-claus-and-elf-storytime",
+"code": "200",
+"len": 905,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Mrs. Claus Returns Again in Mechanicsburg",
+"g": "/christmas-events/harrisburg-pa"
+},
+"nutcracker-decorating-workshop-harrisburg-pa": {
+"url": "https://www.dauphincounty.gov/government/support-services/parks-recreation/parks-and-rec-events/2026/12/19/nature/nutcracker-decorating-workshop",
+"code": "200",
+"len": 7776,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Nutcracker Decorating Workshop in Harrisburg",
+"g": "/christmas-events/harrisburg-pa"
+},
+"christmas-story-time-at-the-museum-mechanicsburg-pa": {
+"url": "https://plan.cumberlandcountylibraries.org/event/17970037",
+"code": "200",
+"len": 3098,
+"up": [
+"2026-12-11",
+"2026-12-18"
+],
+"hit": [
+"2026-12-11",
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Story Time at the Museum in Mechanicsburg",
+"g": "/christmas-events/mechanicsburg-pa"
+},
+"gingerbread-house-workshop-mechanicsburg-pa": {
+"url": "https://plan.cumberlandcountylibraries.org/event/17970232",
+"code": "200",
+"len": 3352,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Gingerbread House Workshop in Mechanicsburg",
+"g": "/christmas-events/mechanicsburg-pa"
+},
+"christmas-tree-clay-pot-craft-york-pa": {
+"url": "https://events.yorklibraries.org//event/christmas-tree-clay-pot-craft-27379",
+"code": "200",
+"len": 5611,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Tree Clay Pot Craft in York",
+"g": "/christmas-events/york-pa"
+},
+"fun-in-it-storytelling-the-polar-express-york-pa": {
+"url": "https://events.yorklibraries.org//event/fun-it-storytelling-polar-express-26164",
+"code": "200",
+"len": 5508,
+"up": [
+"2026-12-14",
+"2026-12-15"
+],
+"hit": [
+"2026-12-14",
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Fun-In-It Storytelling: The Polar Express in York",
+"g": "/christmas-events/york-pa"
+},
+"story-time-with-mrs-claus-york-pa": {
+"url": "https://events.yorklibraries.org//event/story-time-mrs-claus-29266",
+"code": "200",
+"len": 5302,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Story Time with Mrs. Claus in York",
+"g": "/christmas-events/york-pa"
+},
+"hersheypark-christmas-candylane-pa": {
+"url": "https://www.hersheypa.com/",
+"code": "200",
+"len": 4869,
+"up": [
+"2026-11-13",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Hersheypark Christmas Candylane",
+"g": "/pennsylvania-events/harrisburg-hershey/best-christmas-activities"
+},
+"the-christmas-tree-showcase-at-hershey-gardens-pa": {
+"url": "https://www.hersheygardens.org/event/the-christmas-tree-showcase-8-2/2026-11-20/",
+"code": "200",
+"len": 32443,
+"up": [
+"2026-11-20",
+"2027-01-03"
+],
+"hit": [
+"2026-11-20",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Christmas Tree Showcase at Hershey Gardens",
+"g": "/pennsylvania-events/harrisburg-hershey/best-christmas-activities"
+},
+"toy-train-exhibit-at-fort-hunter-harrisburg-pa": {
+"url": "https://forthunter.org/event/toy-train-exhibit-saturdays-and-sundays-only/",
+"code": "200",
+"len": 3771,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Toy Train Exhibit at Fort Hunter in Harrisburg",
+"g": "/pennsylvania-events/harrisburg-hershey/best-christmas-activities"
+}
+}
