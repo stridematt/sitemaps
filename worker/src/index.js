@@ -11379,6 +11379,20 @@ Object.assign(VA_GUIDE_NAMES, { "/illinois-events/north-shore/best-christmas-act
   "/illinois-events/chicago/best-christmas-activities": "Chicago", "/illinois-events/naperville/best-christmas-activities": "Naperville",
   "/illinois-events/waukegan/best-christmas-activities": "Waukegan" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:illinois|"));   // Illinois guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot, New Jersey in one pass; docs/new-jersey-regions.md): 52 town pages go to three region
+   guides and the state guide, each redirect waiting until its guide is live (guardMerge). /christmas-events/new-jersey (no D1 row)
+   goes to the state guide. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("nj", {
+  "/new-jersey-events/north-jersey/best-christmas-activities": ["jersey-city", "hoboken", "secaucus", "newark", "elizabeth", "rahway", "westfield", "west-orange", "nutley", "glen-ridge", "roseland", "clifton", "hawthorne", "wayne", "wallington", "lyndhurst", "bergenfield", "paramus", "maywood", "hasbrouck-heights", "mahwah", "morristown", "randolph"],
+  "/new-jersey-events/jersey-shore/best-christmas-activities": ["atlantic-city", "barnegat", "brick", "toms-river", "point-pleasant-beach", "middletown", "red-bank", "long-branch", "freehold"],
+  "/new-jersey-events/south-jersey/best-christmas-activities": ["camden", "cherry-hill", "mount-laurel", "collingswood", "voorhees", "gloucester-township", "pitman", "glassboro", "sewell", "swedesboro", "vineland", "willingboro", "vincentown"],
+  "/new-jersey-events/best-christmas-activities": ["bridgewater", "warren-township", "north-plainfield", "new-brunswick", "edison", "woodbridge", "princeton"]
+}, "new-jersey", "/new-jersey-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/new-jersey-events/best-christmas-activities": "New Jersey",
+  "/new-jersey-events/north-jersey/best-christmas-activities": "Newark, Jersey City and North Jersey",
+  "/new-jersey-events/jersey-shore/best-christmas-activities": "Atlantic City and the Jersey Shore",
+  "/new-jersey-events/south-jersey/best-christmas-activities": "Cherry Hill and South Jersey" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-jersey|"));   // New Jersey guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

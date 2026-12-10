@@ -136,6 +136,10 @@ import beavertonHillsboroOr from "./beaverton-hillsboro-or.js";
 import salemMidValleyOr from "./salem-mid-valley-or.js";
 import eugeneSpringfieldOr from "./eugene-springfield-or.js";
 import oregonOr from "./oregon-or.js";
+import northJerseyNj from "./north-jersey-nj.js";
+import jerseyShoreNj from "./jersey-shore-nj.js";
+import southJerseyNj from "./south-jersey-nj.js";
+import newJerseyNj from "./new-jersey-nj.js";
 import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
 import lehighValleyPa from "./lehigh-valley-pa.js";
 import northShoreIl from "./north-shore-il.js";
@@ -282,3 +286,5 @@ WK_CITIES.push(californiaCa);
 WK_CITIES.push(philadelphiaSuburbsPa, lehighValleyPa);
 // Dec 9 2026: Illinois pass 1 (Chicagoland) region guides (docs/illinois-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northShoreIl, northwestSuburbsIl, dupageCountyIl, foxValleyIl, jolietSouthwestSuburbsIl);
+// Dec 9 2026: New Jersey region guides and state guide (docs/new-jersey-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northJerseyNj, jerseyShoreNj, southJerseyNj, newJerseyNj);

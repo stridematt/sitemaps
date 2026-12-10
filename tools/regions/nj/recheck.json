@@ -1,0 +1,33 @@
+{
+ "_": "New Jersey host recheck, Dec 9 2026 (docs/state-autopilot.md 3b.4). A plain fetch of each host page every 3 seconds (host_fetch.py, host_checks.json), then the pages with no dates found read by hand from the same fetch. Chrome was not reachable tonight, so pages the fetch could not read (403s, script calendars) are carried with their event page check (Nov 17). no_free: the host page loaded but does not say free for this event. Liberty Science Center's Holiday Pajama Party page was read with one Firecrawl scrape (Fridays and Saturdays through Christmas plus Sunday, December 20, 5:30 to 9:30 pm).",
+ "checked": "2026-12-09",
+ "dropped": {
+  "gingerbread-storytime-brick-nj": "host page answers 404 (Brick library calendar entry gone)",
+  "santa-claus-express-at-pine-creek-railroad-wall-township-nj": "Christmas train ride with its own ride page (/christmas-train-rides/new-jersey/pine-creek-railroad-santa-trains-wall-township); linked from the trains section",
+  "santa-express-at-black-river-and-western-railroad-flemington-nj": "Christmas train ride with its own ride page (/christmas-train-rides/new-jersey/santa-express-flemington); linked from the trains section",
+  "the-polar-express-train-ride-at-whippany-nj": "Christmas train ride with its own ride page (/christmas-train-rides/new-jersey/polar-express-train-ride-whippany); linked from the trains section"
+ },
+ "carried": [
+  "atlantic-city-holiday-parade-and-market-nj",
+  "christmas-festival-at-the-morristown-green-nj",
+  "cirque-dreams-holidaze-atlantic-city-nj",
+  "member-breakfast-with-santa-at-liberty-science-center-jersey-city-nj",
+  "north-pole-at-harbaugh-village-mullica-hill-nj",
+  "santa-photos-at-ocean-county-mall-toms-river-nj",
+  "the-nutcracker-at-state-theatre-new-jersey-new-brunswick-nj",
+  "vintner-wonderland-at-renault-winery-egg-harbor-city-nj",
+  "winter-wonders-at-nicholas-music-center-new-brunswick-nj"
+ ],
+ "no_free": [
+  "holiday-light-show-on-the-lake-at-historic-smithville-nj",
+  "photos-with-santa-at-the-arts-and-cultural-center-long-branch-nj",
+  "holiday-card-making-for-kids-at-mount-laurel-library-nj",
+  "jumpin-jamies-jingle-jamboree-warren-township-nj",
+  "bridgeton-holiday-parade-and-uez-holiday-market-nj",
+  "4th-annual-holiday-extravaganza-caroling-in-the-park-jersey-city-nj",
+  "visit-with-santa-at-historic-longstreet-farm-holmdel-nj",
+  "public-safety-santa-meet-and-greet-nutley-nj",
+  "cookies-with-santa-at-the-voorhees-fire-station-nj",
+  "winter-wonderland-at-proprietors-park-in-gloucester-city-nj"
+ ]
+}

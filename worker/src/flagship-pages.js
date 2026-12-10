@@ -100,6 +100,11 @@ export const FLAGSHIP_PAGES = [
   "/oregon-events/salem/best-christmas-activities",
   "/oregon-events/eugene/best-christmas-activities",
   "/oregon-events/best-christmas-activities",
+  // Dec 9 2026: New Jersey (state autopilot): three region guides and the state guide (docs/new-jersey-regions.md)
+  "/new-jersey-events/north-jersey/best-christmas-activities",
+  "/new-jersey-events/jersey-shore/best-christmas-activities",
+  "/new-jersey-events/south-jersey/best-christmas-activities",
+  "/new-jersey-events/best-christmas-activities",
   "/north-carolina-events/wake-county/best-christmas-activities",
   "/north-carolina-events/concord-lake-norman/best-christmas-activities",
   "/north-carolina-events/best-christmas-activities",
