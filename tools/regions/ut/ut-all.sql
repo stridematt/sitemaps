@@ -1,0 +1,114 @@
+-- Utah (state autopilot, one pass), Dec 10 2026: one file. The merge comes first (town pages become 'gone' before the
+-- state guide row goes in), so no guide row is skipped by pg_one_live_city. No new event pages.
+-- Then the state guide rows and listings, one orphan event page pointed at the guide, then the free flag from the host recheck.
+-- Town pages and their events move to their guides (Dec 9 2026, state autopilot). Written by tools/regions/mk_merge_sql.py from ut/split.json.
+-- Events: city_path points at the guide; listings are copied to the guide (the town rows stay); town rows become 'gone'.
+-- /utah-events/best-christmas-activities
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/american-fork-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/american-fork-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/american-fork-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/centerville-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/centerville-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/centerville-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/clearfield-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/clearfield-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/clearfield-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/draper-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/draper-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/draper-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/herriman-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/herriman-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/herriman-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/logan-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/logan-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/logan-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/murray-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/murray-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/murray-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/north-ogden-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/north-ogden-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/north-ogden-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/ogden-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/ogden-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/ogden-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/orem-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/orem-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/orem-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/pleasant-grove-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/pleasant-grove-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/pleasant-grove-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/provo-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/provo-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/provo-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/saint-george-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/saint-george-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/saint-george-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/springville-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/springville-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/springville-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/syracuse-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/syracuse-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/syracuse-ut' AND status='live';
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/tooele-ut';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/utah-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/tooele-ut';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/tooele-ut' AND status='live';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/utah' AND status='live';
+-- Utah: region guide rows, new events and listings (2026-12-10). Generated by tools/regions/va/mk_region_sql.py; nothing deleted.
+INSERT OR IGNORE INTO places(place_id,kind,name,country_iso2,subdivision_iso,parent_id,slug,lat,lng) VALUES('US-UT/utah','city','Utah','US','US-UT','US-UT','utah',39.3,-111.7);
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('utah-ut','city','en','Utah','gone','move','US-UT/utah','christmas-events','/christmas-events/utah-ut','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('utah-events/best-christmas-activities','city','en','Utah','live','move','US-UT/utah','utah-events','/utah-events/best-christmas-activities','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','davis-conference-centers-breakfast-with-santa-layton-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','davis-conference-centers-breakfast-with-santa-layton-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','swim-with-santa-clearfield-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','swim-with-santa-clearfield-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','parade-of-gingerbread-homes-logan-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','parade-of-gingerbread-homes-logan-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','sleigh-rides-on-the-farm-wellsville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','sleigh-rides-on-the-farm-wellsville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','zoo-lights-at-zootah-logan-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','zoo-lights-at-zootah-logan-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','story-time-with-mrs-claus-murray-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','story-time-with-mrs-claus-murray-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','holiday-festival-and-santa-village-springville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','holiday-festival-and-santa-village-springville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','letters-to-santa-north-pole-express-mailbox-springville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','letters-to-santa-north-pole-express-mailbox-springville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','santas-art-shop-springville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','santas-art-shop-springville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','breakfast-with-santa-at-tuacahn-ivins-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','breakfast-with-santa-at-tuacahn-ivins-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','christmas-on-the-farm-hurricane-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','christmas-on-the-farm-hurricane-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','christmas-time-at-staheli-family-farm-washington-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','christmas-time-at-staheli-family-farm-washington-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','holiday-lights-at-red-hills-desert-garden-st-george-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','holiday-lights-at-red-hills-desert-garden-st-george-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','hurricane-valley-christmas-tree-festival-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','hurricane-valley-christmas-tree-festival-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','run-run-reindeer-5k-family-fun-run-ivins-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','run-run-reindeer-5k-family-fun-run-ivins-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','spirit-of-christmas-st-george-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','spirit-of-christmas-st-george-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','tuacahns-christmas-in-the-canyon-ivins-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','tuacahns-christmas-in-the-canyon-ivins-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','free-santa-visits-at-santas-house-springville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','free-santa-visits-at-santas-house-springville-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','photos-with-santa-at-city-hall-tooele-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','photos-with-santa-at-city-hall-tooele-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','the-north-pole-at-barker-park-santa-and-reindeer-north-ogden-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','the-north-pole-at-barker-park-santa-and-reindeer-north-ogden-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','breakfast-with-santa-at-union-station-ogden-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','breakfast-with-santa-at-union-station-ogden-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','ogden-christmas-village-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','ogden-christmas-village-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','pg-players-miracle-on-34th-street-a-live-radio-show-pleasant-grove-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','pg-players-miracle-on-34th-street-a-live-radio-show-pleasant-grove-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/utah-events/best-christmas-activities','pioneer-christmas-at-the-provo-pioneer-village-ut','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/utah-ut','pioneer-christmas-at-the-provo-pioneer-village-ut','2026-12-09','2026-12-09');
+SELECT (SELECT COUNT(*) FROM page_listings WHERE city_path='/utah-events/best-christmas-activities') AS listed, (SELECT COUNT(*) FROM pages WHERE place_id='US-UT/utah') AS region_rows;
+-- Dec 10 2026 (state-autopilot learnings, Minnesota): a live event page with no city_path that belongs to a town this guide took in.
+UPDATE pages SET city_path='/utah-events/best-christmas-activities' WHERE kind='event' AND slug='hurricane-valley-christmas-tree-festival-ut' AND city_path IS NULL;
+-- Dec 10 2026: the Hurricane Valley Christmas Tree Festival was stored as free; the City of Hurricane's page lists no price, so
+-- the flag becomes NULL (unknown), never 0, or the Worker puts the Free tag back.
+UPDATE editions SET is_free=NULL WHERE season=2026 AND event_id=(SELECT event_id FROM pages WHERE slug='hurricane-valley-christmas-tree-festival-ut');
+UPDATE page_detail SET is_free=NULL WHERE slug='hurricane-valley-christmas-tree-festival-ut';

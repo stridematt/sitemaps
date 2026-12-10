@@ -1,0 +1,104 @@
+{
+ "st": "ia",
+ "state": "Iowa",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Minnesota",
+  "Wisconsin",
+  "Illinois",
+  "Missouri",
+  "Nebraska",
+  "South Dakota"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "quad-cities": {
+   "file": "pages/quad-cities-guide.html",
+   "path": "/iowa-events/quad-cities/best-christmas-activities",
+   "head": "christmas events davenport",
+   "wk_head": "christmas events this weekend davenport",
+   "h1": "Christmas Events in Davenport and the Quad Cities for Kids, Families and Couples (2026)"
+  },
+  "cedar-rapids-iowa-city": {
+   "file": "pages/cedar-rapids-iowa-city-guide.html",
+   "path": "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities",
+   "head": "christmas events cedar rapids",
+   "wk_head": "christmas events this weekend cedar rapids",
+   "h1": "Christmas Events in Cedar Rapids and Iowa City for Kids, Families and Couples (2026)"
+  },
+  "iowa": {
+   "file": "pages/iowa-guide.html",
+   "path": "/iowa-events/best-christmas-activities",
+   "head": "christmas events iowa",
+   "wk_head": "christmas events this weekend iowa",
+   "h1": "Christmas Events in Iowa for Kids, Families and Couples (2026): Dubuque, Cedar Falls, Council Bluffs and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events des moines": "/iowa-events/des-moines/best-christmas-activities",
+  "christmas train iowa": "/blog/christmas-train-ride-iowa",
+  "polar express boone iowa": "/christmas-train-rides/iowa/santa-express-boone",
+  "polar express mt pleasant iowa": "/christmas-train-rides/iowa/north-pole-express-mount-pleasant",
+  "holiday promenade des moines": "/christmas-events/holiday-promenade-in-the-historic-east-village-des-moines-ia",
+  "polar express pajama party davenport": "/christmas-events/the-polar-express-pajama-party-davenport-ia",
+  "fejervary holiday lights": "/christmas-events/fejervary-holiday-lights-davenport-ia",
+  "santa lindale mall cedar rapids": "/christmas-events/santas-holiday-photo-experience-cedar-rapids-ia"
+ },
+ "new_events": [],
+ "towns": [
+  "altoona",
+  "amana",
+  "ames",
+  "ankeny",
+  "bettendorf",
+  "cedar-falls",
+  "cedar-rapids",
+  "council-bluffs",
+  "davenport",
+  "dubuque",
+  "iowa-city",
+  "johnston",
+  "newton",
+  "ottumwa",
+  "sioux-city",
+  "waterloo",
+  "waukee"
+ ],
+ "merge": {
+  "/iowa-events/des-moines/best-christmas-activities": [
+   "ankeny",
+   "altoona",
+   "johnston",
+   "waukee"
+  ],
+  "/iowa-events/quad-cities/best-christmas-activities": [
+   "davenport",
+   "bettendorf"
+  ],
+  "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities": [
+   "cedar-rapids",
+   "iowa-city",
+   "amana"
+  ],
+  "/iowa-events/best-christmas-activities": [
+   "dubuque",
+   "ames",
+   "cedar-falls",
+   "waterloo",
+   "council-bluffs",
+   "sioux-city",
+   "newton",
+   "ottumwa"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/mn/pages",
+  "tools/regions/wi/pages",
+  "tools/regions/il/pages",
+  "tools/regions/mo/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": [
+  "Mississippi"
+ ]
+}
