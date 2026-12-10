@@ -11467,6 +11467,20 @@ Object.assign(VA_GUIDE_NAMES, { "/new-jersey-events/best-christmas-activities": 
   "/new-jersey-events/jersey-shore/best-christmas-activities": "Atlantic City and the Jersey Shore",
   "/new-jersey-events/south-jersey/best-christmas-activities": "Cherry Hill and South Jersey" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-jersey|"));   // New Jersey guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Maryland in one pass; docs/maryland-regions.md): 34 town pages go to the Baltimore city
+   guide (its closest suburbs), two region guides and the state guide, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/maryland goes to the state guide. Kept apart from the other states' blocks so concurrent
+   state branches merge cleanly. */
+guardMerge("md", {
+  "/maryland-events/baltimore/best-christmas-activities": ["towson", "white-marsh", "catonsville", "owings-mills", "middle-river", "monkton"],
+  "/maryland-events/dc-suburbs/best-christmas-activities": ["bethesda", "rockville", "gaithersburg", "germantown", "silver-spring", "wheaton", "college-park", "hyattsville", "bowie", "laurel", "greater-upper-marlboro"],
+  "/maryland-events/annapolis-columbia/best-christmas-activities": ["annapolis", "severna-park", "glen-burnie", "pasadena", "brooklyn-park", "columbia", "ellicott-city"],
+  "/maryland-events/best-christmas-activities": ["frederick", "hagerstown", "cumberland", "mount-airy", "westminster", "bel-air", "havre-de-grace", "north-east", "chestertown", "salisbury"]
+}, "maryland", "/maryland-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/maryland-events/best-christmas-activities": "Maryland", "/maryland-events/baltimore/best-christmas-activities": "Baltimore",
+  "/maryland-events/dc-suburbs/best-christmas-activities": "Bethesda, Rockville and the DC Suburbs",
+  "/maryland-events/annapolis-columbia/best-christmas-activities": "Annapolis, Columbia and Central Maryland" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:maryland|"));   // Maryland guides took in their town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Ohio in one pass; docs/ohio-regions.md): 69 town pages go to the Cleveland, Akron,
    Columbus and Cincinnati city guides and the Ohio state guide, and /christmas-events/ohio to the state guide, each redirect
    waiting until its guide is live (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge

@@ -111,6 +111,10 @@ export const FLAGSHIP_PAGES = [
   "/new-jersey-events/jersey-shore/best-christmas-activities",
   "/new-jersey-events/south-jersey/best-christmas-activities",
   "/new-jersey-events/best-christmas-activities",
+  // Dec 10 2026: Maryland (state autopilot): two region guides and the state guide (docs/maryland-regions.md)
+  "/maryland-events/dc-suburbs/best-christmas-activities",
+  "/maryland-events/annapolis-columbia/best-christmas-activities",
+  "/maryland-events/best-christmas-activities",
   "/north-carolina-events/wake-county/best-christmas-activities",
   "/north-carolina-events/concord-lake-norman/best-christmas-activities",
   "/north-carolina-events/best-christmas-activities",
