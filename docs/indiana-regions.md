@@ -82,7 +82,7 @@ Anderson, Chesterton, Hobart, Clarksville) are for parades already over.
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | (this PR) |
+| PR | #1041 |
 | SQL | waiting for Matt: `tools/regions/in/in-all.sql` |
 | Publish (coordinator) | after the SQL: the three region guides and the state guide created published (drafts do not hold), with a live guide post as the template; the Indianapolis and South Bend blocks saved from `pages/indianapolis-city-guide-gated.html` and `pages/south-bend-city-guide-gated.html` after a backup and a check that the stored `ke-gated` region is still the one these were built from (sha256 prefix on Dec 10: Indianapolis `9a4a61f6c049e22e`, 908,513 characters, post `6b111ed09f86fa7f3c5e28ff`; South Bend `0a30a255ed3bed6f`, 702,894, post `6b1461fd8e42bd409ace56a6`) |
 | Live check, phone check | after publishing |
