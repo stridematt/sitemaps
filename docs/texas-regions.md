@@ -13,6 +13,8 @@ guides already live), so it runs in passes, each with its own branch, PR and SQL
    Valley, West Texas, East Texas, Denison and Sherman, the Panhandle). Until then the region guides link to
    `/christmas-events/texas` as the state page.
 
+**Dec 10 2026: passes 2 to 4 ran as one PR, "the finish"** (section below): every remaining Texas town page is on a guide.
+
 Existing city guides (they keep their address): Dallas, Fort Worth, Plano, Houston, Austin, San Antonio, Corpus Christi,
 El Paso.
 
@@ -73,7 +75,7 @@ and the past parades and drone show.
 | Publish | Dec 9: five guides created published from 140ecd4 (`created.json`), then saved again from the follow-up PR's build (start times kept, `evparse.py`) after checking each stored block matched the merged file (backups in the admin origin's IndexedDB `rtt-tx-backups`) |
 | Live check | Dec 9: every guide 200 with its title and cards, every weekend page 200 twice, 13 redirects land on their guides, event breadcrumbs name the region guides |
 | Phone check | Dec 9 (`phone.json`, `phone-notes.md`): nine pages clean apart from a site-wide 11px third-party badge; the Waxahachie guide shifts while scrolling (CLS 0.25 to 1.24), so it is held (`RTT_NOINDEX`, `FLAGSHIP_HOLD`) until fixed |
-| Passes 2 to 4 | to do |
+| Passes 2 to 4 | done together as the finish, Dec 10 (below) |
 
 ## Files
 
@@ -85,3 +87,62 @@ the merge), `pages/`. Tests: `worker/test/wk-city-<key>-tx.test.mjs`, `worker/te
 
 Build (from `tools/regions/va`): `PYTHONPATH=../tx python3 -B build_region.py reg_mc /tmp/x.html ../tx/pages/mid-cities-guide.html`
 (and the other four), then `python3 tools/regions/tx/mk_wk.py` and `python3 tools/regions/gate.py tx` from the repo root.
+
+## The finish: Houston, Austin, the Hill Country, Central Texas and the state guide (Dec 10 2026, branch `tx/finish`)
+
+Matt asked on Dec 10 to finish the United States that day, so passes 2 to 4 ran as one PR. D1 had 83 live Texas town pages left
+(plus three pass 1 town pages, Ennis, Sachse and University Park, that the pass 1 SQL had not closed; the merge SQL closes them).
+287 of their live event pages had a last date on or after December 11 (`page_detail.end_date`); all were downloaded, imported
+(`ev_import_state.py`, output in `tools/regions/tx/fin/`), and every host page rechecked on Dec 10 (`fin/recheck.json`: 7 dropped, 77
+carried, 24 changed to "No price listed by the host"; 10 carried pages with an old event-page check were read in Chrome and verified).
+`fin/ev_extra.py` restores five real events the importer read as over or as copies (pages with a range but no date list, a second
+event on a shared host page, and Denton Valley Farms in Clyde, held back from pass 1). `fin/reuse.py` puts the big events that
+already had a card on the Houston, Austin, San Antonio or Corpus Christi guide on the new guides too.
+
+| Guide | Address | Town pages it takes in | Cards |
+|---|---|---|---|
+| The Woodlands, Katy and Spring | `/texas-events/woodlands-katy/best-christmas-activities` | The Woodlands, Spring, Conroe, Montgomery, Magnolia, Atascocita, Cypress, Katy, Fulshear | 33 |
+| Galveston, Pearland and Sugar Land | `/texas-events/galveston-pearland/best-christmas-activities` | Galveston, League City, Pearland, Friendswood, Dickinson, Texas City, La Porte, Deer Park, Baytown, Pasadena, Lake Jackson, Alvin, Sugar Land, Missouri City, Rosenberg | 41 |
+| Round Rock, Georgetown and Cedar Park | `/texas-events/round-rock-georgetown/best-christmas-activities` | Round Rock, Georgetown, Cedar Park, Leander, Hutto, Pflugerville, Manor, Lakeway | 34 |
+| New Braunfels, San Marcos and Boerne | `/texas-events/new-braunfels-san-marcos/best-christmas-activities` | New Braunfels, San Marcos, Kyle, Buda, Seguin, Schertz, Cibolo, Universal City, Converse, Canyon Lake, Boerne, Helotes | 47 |
+| Waco, Temple and Killeen | `/texas-events/waco-killeen/best-christmas-activities` | Waco, Hewitt, Temple, Killeen, Harker Heights, Copperas Cove, Salado, Lampasas, Cameron | 28 |
+| Texas (state guide) | `/texas-events/best-christmas-activities` | Abilene, Amarillo, Brownsville, Bryan, College Station, Denison, Harlingen, Huntsville, Kingsville, Laredo, Longview, Lubbock, Marshall, McAllen, Midland, Nacogdoches, Odessa, Port Arthur, Portland, Rockport, San Angelo, Tyler, Victoria, Wichita Falls, Beaumont, Lufkin, and `/christmas-events/texas` | 96 (83 of its own, 13 lead events of other guides) |
+| Houston (city guide, existing) | `/texas-events/houston/best-christmas-activities` | Bellaire (no upcoming events: redirect only) | unchanged |
+
+Why this split: every cluster with a region had well over the 15-event floor after the recheck. The Houston suburbs split north and
+west (I-45, the 249, the Grand Parkway) from south (Galveston, Clear Lake, Pearland, the ship channel, Fort Bend), each about an hour
+across. The Hill Country guide was named "New Braunfels, San Marcos and the Hill Country" first; the Worker reads a guide's place from
+its H1 up to 40 characters, so it is "New Braunfels, San Marcos and Boerne". The Coastal Bend towns (Portland, Rockport, Kingsville) go
+to the state guide, not the Corpus Christi city guide (its stored post is about 1.2 MB and city guide card edits need a Squarespace
+save); the state guide reuses the Corpus Christi guide's Coastal Bend cards. No city flagship cards change. No new event pages.
+Left off: Cowboy Kringle in Gruene (its host page sits behind a security check and its last check was Nov 4).
+
+Head terms (Search Console, 28 days to Dec 10 2026; details in each `reg_*.py`):
+
+| Page | Title names | Guide leads with | Weekend page leads with |
+|---|---|---|---|
+| The Woodlands, Katy and Spring | The Woodlands | Holiday on The Waterway | Tomball German Christmas Market |
+| Galveston, Pearland and Sugar Land | Galveston | Moody Gardens Holiday in the Gardens | Clear Lake Christmas Boat Parade |
+| Round Rock, Georgetown and Cedar Park | Round Rock | The Light Park at Dell Diamond | Trail of Cheer |
+| New Braunfels, San Marcos and Boerne | New Braunfels | Gruene Ice Rink | Boerne Kinder Fest |
+| Waco, Temple and Killeen | Waco | Wild Lights at the Cameron Park Zoo | Christmas at the Silos |
+| Texas | Texas | Concho Christmas Celebration, San Angelo | Starbright Village, Odessa |
+
+Pages of ours that already win stay out of the descriptions (`guideSkip`): the Polar Express Galveston ride page (2,403 impressions),
+the Humble parade, Christmas in the Park in College Station (2,780 impressions, 22 clicks), Nature in Lights at Fort Hood, the Salado
+Trail of Lights (48 clicks), Santa's Wonderland at Bass Pro in Round Rock, Buda Holiday Lights, the Tyler Nutcracker, and every past
+parade and lighting. The state weekend page pools every Texas city and region guide with a weekend page and leaves San Antonio
+(1,140 impressions, 55 clicks) and Houston (798, 20) to their own weekend pages (`wkLeave`).
+
+Worker: `guardMerge("tx", ...)` (second Texas block in `worker/src/index.js`), `wk-cities/<key>-tx.js` from `tools/regions/tx/fin/mk_wk2.py`,
+`flagship-pages.js`, tests `worker/test/wk-city-<key>-tx.test.mjs` and `txredirects.test.mjs` (now in `worker.yml`).
+SQL: `tools/regions/tx/tx-finish.sql` (merge first, then guide rows and listings, then free flags). Gate: `gate.json` is the finish's
+(pass 1's is `gate-pass1.json`, its phone results `phone-pass1.json`); 10 of 11 before the PR, the phone check runs on the live pages.
+Build: `cd tools/regions/va && PYTHONPATH=../tx python3 -B build_region.py reg_<wk|gp|rr|nb|wc|tx> /tmp/x.html ../tx/pages/<key>-guide.html`.
+
+| Step | Status |
+|---|---|
+| Split, import, recheck | done Dec 10 |
+| Guides, weekend settings, tests, SQL, gate | done Dec 10; gate 10 of 11 (phone check on the live pages) |
+| PR, SQL | PR open; Matt runs `tx-finish.sql` |
+| Publish, live check, phone check | after the SQL (coordinator) |

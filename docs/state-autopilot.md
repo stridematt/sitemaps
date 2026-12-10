@@ -409,3 +409,12 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A reused lead event's page carried only its first date (WinterFest at Kings Island), so the importer called it over. | Leave such a page off the state guide rather than guess its dates; fix the event page in its own pass. |
 | City guides filed every new suburb card under "Beyond Cleveland" on the weekend page. | Add areas for the suburbs to the city's `wk-cities` file (before the fallback, appended to `order`) and rerun its test. |
 | Pass 2 moved towns from the live state guide to two new region guides; with plain `guardMerge` their town pages would have answered 410 between the deploy and the publish. | `RTT_GUARD_FALLBACK[newGuide] = oldGuide` in `worker/src/index.js`: a guarded town goes to the old guide until the new one answers 200 (`ohredirects.test.mjs`). |
+## 19. Learnings (Texas finish, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| A guide named "New Braunfels, San Marcos and the Hill Country" (46 characters) lost its H1 and title pattern: `mdCity` reads the place from "Christmas Events in <place> ..." up to 40 characters. | Keep a guide's name at 40 characters or fewer; the `wk-city` test's "guide heading" check catches it. |
+| A Santa event as `landmark` never led the description: `mdTopPicks` keeps one event per kind (one Santa, one parade, one Nutcracker), and a higher-scoring Santa card took the slot. | Pick a landmark that is the only one of its kind on the guide, or accept the description's lead (check with the gate's `guideSeo` harness). |
+| A weekend lead whose card name has "&" ("Sights &amp; Sounds") was cut at the ampersand ("not Sounds"), like the " and " rule in section 4. | Pick a `wkLandmark` whose card name has no "&" and no " and ". |
+| Range-only event pages (no date list) whose Event data carried only the first days were read as over (Concho Christmas Celebration, Christmas Around the World). | Read `events_left.json` "over" rows against D1 `page_detail.end_date`; restore them from the facts line (`tx/fin/ev_extra.py`). |
+| Pass 1's SQL left three town pages live in D1 (Ennis, Sachse, University Park) though the Worker already redirected them. | Before a state's last pass, list live town pages by path and close any stragglers in its merge SQL. |

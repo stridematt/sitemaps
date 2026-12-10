@@ -115,6 +115,13 @@ import tucsonAz from "./tucson-az.js";
 import virginiaBeachVa from "./virginia-beach-va.js";
 import waukeganIl from "./waukegan-il.js";
 import waxahachieCedarHillTx from "./waxahachie-cedar-hill-tx.js";
+// Dec 10 2026: the Texas finish (docs/texas-regions.md): five region guides and the state guide
+import woodlandsKatyTx from "./woodlands-katy-tx.js";
+import galvestonPearlandTx from "./galveston-pearland-tx.js";
+import roundRockGeorgetownTx from "./round-rock-georgetown-tx.js";
+import newBraunfelsSanMarcosTx from "./new-braunfels-san-marcos-tx.js";
+import wacoKilleenTx from "./waco-killeen-tx.js";
+import texasTx from "./texas-tx.js";
 import westPalmBeachFl from "./west-palm-beach-fl.js";
 import seminoleCountyFl from "./seminole-county-fl.js";
 import lakeCountyFl from "./lake-county-fl.js";
@@ -337,3 +344,5 @@ WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
 WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
 // Dec 10 2026: Ohio pass 2 region guides, Dayton and Toledo (docs/ohio-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(daytonAreaOh, toledoAreaOh);
+// Dec 10 2026: the Texas finish, five region guides and the state guide (docs/texas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(woodlandsKatyTx, galvestonPearlandTx, roundRockGeorgetownTx, newBraunfelsSanMarcosTx, wacoKilleenTx, texasTx);

@@ -11259,6 +11259,24 @@ guardMerge("tx", {
 });
 Object.assign(VA_GUIDE_NAMES, {"/texas-events/mid-cities/best-christmas-activities": "Grapevine, Arlington and the Mid-Cities", "/texas-events/frisco-mckinney/best-christmas-activities": "Frisco, McKinney and Allen", "/texas-events/denton-lewisville/best-christmas-activities": "Denton, Lewisville and Addison", "/texas-events/rockwall-garland/best-christmas-activities": "Rockwall, Garland and Richardson", "/texas-events/waxahachie-cedar-hill/best-christmas-activities": "Waxahachie, Cedar Hill and Ellis County", "/texas-events/dallas/best-christmas-activities": "Dallas", "/texas-events/fort-worth/best-christmas-activities": "Fort Worth", "/texas-events/plano/best-christmas-activities": "Plano"});
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("massachusetts", "massachusetts|texas"));   // Texas guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, the Texas finish; docs/texas-regions.md): the rest of Texas. The Houston suburbs go to two
+   region guides, the Austin suburbs, New Braunfels and the Hill Country and Central Texas to one each, Bellaire (no upcoming events)
+   to the Houston city guide, and the rest of the state and /christmas-events/texas to the new state guide, each redirect waiting
+   until its guide is live (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("tx", {
+  "/texas-events/woodlands-katy/best-christmas-activities": ["the-woodlands", "spring", "conroe", "montgomery", "magnolia", "atascocita", "cypress", "katy", "fulshear"],
+  "/texas-events/galveston-pearland/best-christmas-activities": ["galveston", "league-city", "pearland", "friendswood", "dickinson", "texas-city", "la-porte", "deer-park", "baytown", "pasadena", "lake-jackson", "alvin", "sugar-land", "missouri-city", "rosenberg"],
+  "/texas-events/round-rock-georgetown/best-christmas-activities": ["round-rock", "georgetown", "cedar-park", "leander", "hutto", "pflugerville", "manor", "lakeway"],
+  "/texas-events/new-braunfels-san-marcos/best-christmas-activities": ["new-braunfels", "san-marcos", "kyle", "buda", "seguin", "schertz", "cibolo", "universal-city", "converse", "canyon-lake", "boerne", "helotes"],
+  "/texas-events/waco-killeen/best-christmas-activities": ["waco", "hewitt", "temple", "killeen", "harker-heights", "copperas-cove", "salado", "lampasas", "cameron"],
+  "/texas-events/houston/best-christmas-activities": ["bellaire"],
+  "/texas-events/best-christmas-activities": ["abilene", "amarillo", "brownsville", "bryan", "college-station", "denison", "harlingen", "huntsville", "kingsville", "laredo", "longview", "lubbock", "marshall", "mcallen", "midland", "nacogdoches", "odessa", "port-arthur", "portland", "rockport", "san-angelo", "tyler", "victoria", "wichita-falls", "beaumont", "lufkin"]
+}, "texas", "/texas-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/texas-events/best-christmas-activities": "Texas", "/texas-events/woodlands-katy/best-christmas-activities": "The Woodlands, Katy and Spring",
+  "/texas-events/galveston-pearland/best-christmas-activities": "Galveston, Pearland and Sugar Land", "/texas-events/round-rock-georgetown/best-christmas-activities": "Round Rock, Georgetown and Cedar Park",
+  "/texas-events/new-braunfels-san-marcos/best-christmas-activities": "New Braunfels, San Marcos and Boerne", "/texas-events/waco-killeen/best-christmas-activities": "Waco, Temple and Killeen",
+  "/texas-events/houston/best-christmas-activities": "Houston", "/texas-events/austin/best-christmas-activities": "Austin", "/texas-events/san-antonio/best-christmas-activities": "San Antonio",
+  "/texas-events/corpus-christi/best-christmas-activities": "Corpus Christi", "/texas-events/el-paso/best-christmas-activities": "El Paso" });
 /* Dec 9 2026 (Matt, state autopilot; docs/massachusetts-regions.md): Massachusetts' 88 town pages and the old state page go
    to the Massachusetts guides, each redirect waiting until its guide is live (guardMerge). The inner suburbs go to the Boston
    city guide; Springfield, Worcester and the Berkshires to the state guide. */
