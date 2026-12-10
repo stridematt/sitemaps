@@ -1,8 +1,8 @@
 # Claim: Christmas experiences hub (/experiences), demo behind noindex
 - Agent/session: Claude, chat with Matt, Dec 10 2026
-- Branch: claude/experiences-a11y (#1028, #1032, #1033, #1035 merged)
+- Branch: claude/header-experiences (#1028, #1032, #1033, #1035, #1037 merged)
 - Started: 2026-12-10 11:35 Pacific
 - Scope: new page /experiences (+ /experiences.md), built from OFFERS_DB
-- Files I will change: worker/src/experiences.js, worker/test/experiences.test.mjs, tools/offers/build_blurbs.mjs (new), tools/offers/blurbs-2026-12-10.json (new)
+- Files I will change: worker/src/headnav.js, worker/test/headnav.test.mjs
 - Files I will regenerate: tools/offers/blurbs-2026-12-10.sql (new)
-- Status: working (filter hugs header, accessibility, phone layout, no chat widget)
+- Status: working (Christmas Experiences in the header)

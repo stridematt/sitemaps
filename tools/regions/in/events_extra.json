@@ -1,0 +1,791 @@
+{
+ "/indiana-events/hamilton-county/best-christmas-activities": [
+  {
+   "slug": "carmel-christkindlmarkt-at-carter-green-in",
+   "raw_name": "Carmel Christkindlmarkt at Carter Green",
+   "town": "Carmel",
+   "tag": "Christmas market",
+   "venue": "Carter Green",
+   "street": "10 Carter Green",
+   "loc": "Carmel",
+   "zip": "46032",
+   "d": [
+    [
+     "2026-11-21",
+     "12:00",
+     "21:00",
+     "2026-12-24"
+    ]
+   ],
+   "when": "Saturday, November 21, 2026 to Thursday, December 24, 2026, noon to 9 pm (Wednesday and Thursday 4 to 9 pm, Friday and Saturday noon to 9 pm, Sunday noon to 8 pm; special hours December 21 to 23 noon to 9 pm and December 24 noon to 4 pm; closed Mondays, Tuesdays, Thanksgiving and Christmas Day)",
+   "cost": "Free admission",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "The Carmel Christkindlmarkt fills Carter Green, between The Tarkington and the Palladium, with a German style Christmas market through December 24, 2026. The market&rsquo;s own site lists regular hours of Wednesday and Thursday 4 to 9 pm, Friday and Saturday noon to 9 pm, and Sunday noon to 8 pm, with extra days before Christmas.",
+    "The event schedule on the market&rsquo;s website lists daily entertainment such as puppet shows, Spielhaus programs, the Christkind strolling the market and special days like Sankt Nikolaustag on December 5. It also runs The Ice at Carter Green skating rink. The pages we checked leave out an admission price, so confirm before you go."
+   ],
+   "tip": "Midweek evenings from 4 pm are the calmest, and the market is closed on Thanksgiving, Monday and Tuesday.",
+   "host": [
+    "Carmel Christkindlmarkt",
+    "https://www.carmelchristkindlmarkt.com/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": true,
+   "n": "Carmel Christkindlmarkt at Carter Green",
+   "ty": "market",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "10 Carter Green, Carmel, IN 46032",
+   "from": "/christmas-events/carmel-in"
+  },
+  {
+   "slug": "gaylor-electric-forest-of-lights-at-forest-park-noblesville-in",
+   "raw_name": "Gaylor Electric Forest of Lights at Forest Park",
+   "town": "Noblesville",
+   "tag": "Christmas lights",
+   "venue": "Forest Park",
+   "street": "701 Cicero Road",
+   "loc": "Noblesville",
+   "zip": "46060",
+   "d": [
+    [
+     "2026-11-27",
+     "17:00",
+     "21:00",
+     "2026-12-31"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Thursday, December 31, 2026, 5 to 9 pm (Light trail open nightly from 5 to 9 pm; special activation days add activities, hot chocolate and Santa)",
+   "cost": "Free",
+   "free": true,
+   "ages": "All ages",
+   "body": [
+    "Noblesville Parks and Recreation opens the first Gaylor Electric Forest of Lights on November 27, 2026. The city calendar describes an illuminated walking trail with festive light displays, holiday decor and a cheerful atmosphere, open every night from 5 to 9 pm through December 31 at Forest Park. The event is listed by the City of Noblesville as a community event.",
+    "On special activation days, visitors can add seasonal activities, hot chocolate and the chance to meet Santa. The light display itself is on every night of the run. The city says the event is free to the public and that complimentary parking is available at Forest Park. The facts here come from the City of Noblesville events calendar."
+   ],
+   "tip": "Bundle up for a stroll on the trail, since it is an outdoor walk, and check the Noblesville Parks social pages for the special activation days with Santa.",
+   "host": [
+    "Noblesville Parks and Recreation",
+    "https://www.noblesville.in.gov/Calendar.aspx?EID=1583"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": true,
+   "n": "Gaylor Electric Forest of Lights at Forest Park in Noblesville",
+   "ty": "lights",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "701 Cicero Road, Noblesville, IN 46060",
+   "from": "/christmas-events/noblesville-in"
+  },
+  {
+   "slug": "reindeer-express-at-nickel-plate-express-noblesville-in",
+   "raw_name": "Reindeer Express at Nickel Plate Express",
+   "town": "Noblesville",
+   "tag": "Santa visit",
+   "venue": "Hobbs Station at Forest Park Depot",
+   "street": "825 Forest Park Drive",
+   "loc": "Noblesville",
+   "zip": "46060",
+   "d": [
+    [
+     "2026-11-27",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-11-28",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-11-29",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-04",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "12:00",
+     "13:15",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "14:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "14:00",
+     "20:00",
+     ""
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (14 dates) (Rides run on select dates from November 27 through December 23. Several departures run each day and exact times are on the booking calendar; the December 5 booking page shows a noon departure.)",
+   "cost": "From $95 per group of 2 (Standard Class)",
+   "free": false,
+   "ages": "All ages; children 2 and under ride free as lap children in Standard seating",
+   "body": [
+    "The Nickel Plate Express runs its Reindeer Express holiday train from Hobbs Station in Forest Park, 825 Forest Park Drive. The 75-minute family ride includes seasonal music, a holiday cookie, a letter to Santa that is delivered to the North Pole post office, and a visit from Santa on board. The railroad says the ride is round trip and travels through Cicero and Arcadia.",
+    "Seats are sold in groups of 2 or 4. Standard Class guests get chocolate milk, while Platinum and Diamond tables get hot chocolate. Children 2 and under ride free as lap children in Standard seating only. The railroad calls this its most popular ride of the year and says tickets typically sell out early. Dates here come from the Discover White River tourism calendar and the railroad&rsquo;s booking page."
+   ],
+   "tip": "Arrive 30 minutes before departure and park free inside Forest Park, because the doors close five minutes before the train leaves.",
+   "host": [
+    "Nickel Plate Heritage Railroad",
+    "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": false,
+   "n": "Reindeer Express at Nickel Plate Express in Noblesville",
+   "ty": "santa train",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "825 Forest Park Drive, Noblesville, IN 46060",
+   "from": "/christmas-events/noblesville-in"
+  },
+  {
+   "slug": "the-ice-ribbon-at-grand-junction-plaza-westfield-in",
+   "raw_name": "The Ice Ribbon at Grand Junction Plaza",
+   "town": "Westfield",
+   "tag": "Holiday skating",
+   "venue": "Grand Junction Plaza",
+   "street": "225 S Union St",
+   "loc": "Westfield",
+   "zip": "46074",
+   "d": [
+    [
+     "2026-11-21",
+     "",
+     "",
+     "2027-01-02"
+    ]
+   ],
+   "when": "November 21, 2026, to January 2, 2027, with extended winter break hours (closed Thanksgiving, Christmas Eve, Christmas Day, New Year&rsquo;s Eve and New Year&rsquo;s Day)",
+   "cost": "$10 per person plus fees, skate rental included",
+   "free": false,
+   "ages": "All ages, beginners welcome",
+   "body": [
+    "Sessions last 90 minutes and include skates, and beginner skate aids and ADA-accessible sleds are free on a first-come basis."
+   ],
+   "tip": "Tickets are sold online only at theiceatgrandjunction.com. Check in at the Grand Junction Café Pavilion before your session.",
+   "host": [
+    "City of Westfield",
+    "https://www.westfield.in.gov/CivicAlerts.aspx?AID=229"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "The Ice Ribbon at Grand Junction Plaza in Westfield",
+   "ty": "outing",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "225 S Union St, Westfield, IN 46074",
+   "from": "/christmas-events/westfield-in"
+  },
+  {
+   "slug": "vip-christmas-celebration-for-families-with-special-needs-zionsville-in",
+   "raw_name": "VIP Christmas Celebration for Families with Special Needs",
+   "town": "Zionsville",
+   "tag": "Santa visit",
+   "venue": "250 North 5th Street",
+   "street": "250 North 5th Street",
+   "loc": "Zionsville",
+   "zip": "46077",
+   "d": [
+    [
+     "2026-12-11",
+     "17:30",
+     "19:00",
+     ""
+    ]
+   ],
+   "when": "Friday, December 11, 2026, 5:30 to 7 pm",
+   "cost": "Free",
+   "free": true,
+   "ages": "Guests with special needs and their families",
+   "body": [
+    "The VIP Christmas Celebration is a free yearly holiday evening for Very Important People with special needs, their families and caregivers, held at the Hussey-Mayfield Memorial Public Library in Zionsville. Santa, Mrs. Claus and the elves host. RSVP is requested.",
+    "Kids and adults take professional photos with Santa, hear stories, play games, receive gifts and eat cookies, then bundle up for a carriage ride through the Village of Zionsville. Families are encouraged to wear their holiday finest."
+   ],
+   "tip": "Dress warm for the carriage ride.",
+   "host": [
+    "The HAWK Foundation",
+    "https://www.eventbrite.com/e/vip-christmas-celebration-2026-tickets-2004444749203"
+   ],
+   "checked": "2026-11-21",
+   "ld_free": true,
+   "n": "VIP Christmas Celebration for Families with Special Needs in Zionsville",
+   "ty": "santa",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "250 North 5th Street, Zionsville, IN 46077",
+   "from": "/christmas-events/zionsville-in"
+  }
+ ],
+ "/indiana-events/southern-indiana/best-christmas-activities": [
+  {
+   "slug": "christmas-in-charlestown-charlestowns-christmas-city-in",
+   "raw_name": "Christmas in Charlestown (Charlestown's Christmas City)",
+   "town": "Charlestown",
+   "tag": "Holiday lights",
+   "venue": "Greenway Park",
+   "street": "City Square and Family Activities Park",
+   "loc": "Charlestown",
+   "zip": "47111",
+   "d": [
+    [
+     "2026-11-27",
+     "17:00",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-11-27",
+     "18:00",
+     "22:00",
+     "2027-01-01"
+    ]
+   ],
+   "when": "Light Up Charlestown Fri Nov 27, 2026 at 5 pm (lights on at 6 pm); City Square light show nightly 6 to 10 pm through Jan 1; Family Activities Park Thursdays to Sundays 6 to 10 pm through Dec 20",
+   "cost": "Santa, the Grinch and reindeer visit are free",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The Family Activities Park has free Santa visits, the Charlestown Express train and a Winter Holiday Market."
+   ],
+   "tip": "Santa is at the Family Activities Park on set nights only (Nov 27 and 29, Dec 3, 6, 10, 13, 17 and 20), 6 to 10 pm.",
+   "host": [
+    "City of Charlestown",
+    "https://www.charlestownparks.com/christmas-in-charlestown"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Christmas in Charlestown (Charlestown&rsquo;s Christmas City)",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "City Square and Family Activities Park, Charlestown, IN 47111",
+   "from": "/christmas-events/charlestown-in"
+  },
+  {
+   "slug": "a-christmas-story-the-musical-clarksville-in",
+   "raw_name": "A Christmas Story The Musical",
+   "town": "Clarksville",
+   "tag": "Holiday show",
+   "venue": "Derby Dinner Playhouse",
+   "street": "525 Marriott Drive",
+   "loc": "Clarksville",
+   "zip": "47129",
+   "d": [
+    [
+     "2026-11-11",
+     "",
+     "",
+     "2026-12-31"
+    ]
+   ],
+   "when": "Nov 11 to Dec 31, 2026; Tuesday to Sunday evenings (dinner 6 pm, show 7:45 pm); Sunday matinee (show 1:30 pm); Wednesday matinee (show 1 pm)",
+   "cost": "See the host page for prices",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "It follows young Ralphie as he schemes to get the holiday gift he wants most."
+   ],
+   "tip": "Matinees on Sundays (1:30 pm show) and Wednesdays (1 pm show) are the earlier options for families.",
+   "host": [
+    "Derby Dinner Playhouse",
+    "https://derbydinner.com/show/achristmasstory/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "A Christmas Story The Musical in Clarksville",
+   "ty": "show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "525 Marriott Drive, Clarksville, IN 47129",
+   "from": "/christmas-events/clarksville-in"
+  },
+  {
+   "slug": "white-christmas-at-the-clark-county-indiana-museum-jeffersonville-in",
+   "raw_name": "White Christmas at the Clark County Indiana Museum",
+   "town": "Jeffersonville",
+   "tag": "Holiday show",
+   "venue": "Clark County Indiana Museum",
+   "street": "725 Michigan Ave",
+   "loc": "Jeffersonville",
+   "zip": "47130",
+   "d": [
+    [
+     "2026-11-27",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-11-28",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-11-29",
+     "12:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-04",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-06",
+     "12:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "10:00",
+     "17:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "12:00",
+     "17:00",
+     ""
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Sunday, December 13, 2026 (9 dates) (Fridays and Saturdays 10 am to 5 pm, Sundays noon to 5 pm: November 27 to 29, December 4 to 6 and December 11 to 13.)",
+   "cost": "Pay what you wish",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The Clark County Indiana Museum in Jeffersonville fills its rooms with a White Christmas theme over three weekends, from November 27 to December 13, 2026. Southern Indiana Tourism&rsquo;s calendar lists artifacts from the 1954 film, vintage Christmas trees and toys, and a family activity area, with admission on a pay what you wish basis.",
+    "On Saturdays and Sundays there is live music and educational presentations. The museum also runs a silent auction and raffle and sells gifts and crafts. It is open Fridays and Saturdays from 10 am to 5 pm and Sundays from noon to 5 pm, and visitors can text or call 502 345 6406. These details come from the tourism calendar."
+   ],
+   "tip": "Come on a Saturday or Sunday to catch the live music and presentations along with the vintage displays.",
+   "host": [
+    "Clark County Indiana Museum",
+    "https://www.gosoin.com/event/white-christmas-at-the-clark-county-indiana-museum/17686/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": false,
+   "n": "White Christmas at the Clark County Indiana Museum in Jeffersonville",
+   "ty": "show history",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "725 Michigan Ave, Jeffersonville, IN 47130",
+   "from": "/christmas-events/jeffersonville-in"
+  },
+  {
+   "slug": "gingerbread-extraveganza-new-albany-in",
+   "raw_name": "Gingerbread Extraveganza",
+   "town": "New Albany",
+   "tag": "Santa visit",
+   "venue": "New Albany Main Library",
+   "street": "180 W Spring St",
+   "loc": "New Albany",
+   "zip": "47150",
+   "d": [
+    [
+     "2026-12-12",
+     "10:00",
+     "12:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, December 12, 2026, 10 am to noon",
+   "cost": "Free",
+   "free": true,
+   "ages": "Family",
+   "body": [
+    "Santa and his reindeer are scheduled to visit from the North Pole, and crafts and games are set up throughout the building.",
+    "Every child receives a free gingerbread house kit made by the library elves, according to the listing. The event runs from 10 am to noon on a Saturday and is aimed at families. New Albany is on the Indiana side of the Ohio River, a short drive from downtown Louisville. To plan your trip, New Albany Main Library is at 180 W Spring St in New Albany, IN, and this listing comes from the New Albany-Floyd County Public Library events calendar. The date and time to put on the family calendar: Sat, Dec 12, 10 am to noon."
+   ],
+   "tip": "Each child gets a gingerbread house kit to take home, so plan space in the car.",
+   "host": [
+    "New Albany-Floyd County Public Library",
+    "https://nafclibrary.libcal.com/event/17596984"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": true,
+   "n": "Gingerbread Extraveganza in New Albany",
+   "ty": "santa crafts",
+   "signup": "Free; details on the host&rsquo;s page",
+   "geo": "180 W Spring St, New Albany, IN 47150",
+   "from": "/christmas-events/new-albany-in"
+  }
+ ],
+ "/indiana-events/fort-wayne/best-christmas-activities": [
+  {
+   "slug": "wild-lights-at-the-fort-wayne-zoo-in",
+   "raw_name": "Wild Lights at the Fort Wayne Zoo",
+   "n": "Wild Lights at the Fort Wayne Zoo",
+   "town": "Fort Wayne",
+   "loc": "Fort Wayne",
+   "tag": "Christmas lights",
+   "ty": "lights animals",
+   "venue": "Fort Wayne Zoo",
+   "street": "3411 Sherman Blvd",
+   "zip": "46808",
+   "d": [
+    [
+     "2026-12-10",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-16",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-26",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-28",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-29",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-30",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-31",
+     "17:30",
+     "21:00",
+     ""
+    ]
+   ],
+   "when": "Select nights through January 3, 2027, 5:30 to 9 pm: Wednesday to Sunday through December 13, then nightly December 16 to 31 (closed December 24 and 25)",
+   "cost": "$12 general admission in December, $10 zoo members, ages 1 and under free",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The Fort Wayne Zoo lights up after dark with more than a million lights, 300,000 of them new this year. Santa&rsquo;s elves host a dance party and a nightly tree lighting, and there are s&rsquo;mores to toast, sugar cookies to decorate and rides on the Z.O. &amp; O. Railroad.",
+    "Parking is free at the main entrance and at the Zoo Education Center on Franke Park Drive. A Fort Wayne Light Fest combo ticket also covers Blue Jacket&rsquo;s Fantasy of Lights and the holiday lights at Parkview Field."
+   ],
+   "tip": "The zoo is not open every night until December 16, so check the night before you go; buying online and arriving at 5:30 gives little ones the most time before bed.",
+   "host": [
+    "Fort Wayne Zoo",
+    "https://fwzoo.com/wild-lights/"
+   ],
+   "checked": "2026-12-10",
+   "ld_free": false,
+   "signup": "Tickets on the zoo&rsquo;s page",
+   "geo": "3411 Sherman Blvd, Fort Wayne, IN 46808",
+   "from": "/christmas-events/fort-wayne-in"
+  }
+ ],
+ "/indiana-events/best-christmas-activities": [
+  {
+   "slug": "christmas-at-the-seiberling-kokomo-in",
+   "raw_name": "Christmas at the Seiberling",
+   "n": "Christmas at the Seiberling in Kokomo",
+   "town": "Kokomo",
+   "loc": "Kokomo",
+   "tag": "Holiday house tour",
+   "ty": "history",
+   "venue": "Seiberling Mansion",
+   "street": "1200 W Sycamore St",
+   "zip": "46901",
+   "d": [
+    [
+     "2026-12-10",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-10",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-15",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-16",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "16:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-24",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-25",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-26",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-29",
+     "13:00",
+     "16:00",
+     ""
+    ],
+    [
+     "2026-12-30",
+     "13:00",
+     "16:00",
+     ""
+    ]
+   ],
+   "when": "Tuesday to Sunday through December 30, 2026, 1 to 4 pm; free evenings December 10, 11, 17 and 18, 4 to 8 pm; candlelight tours Saturday, December 19, 5 to 8 pm",
+   "cost": "$10 adults, $5 students 18 and under; free on the sponsored evenings",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The Howard County Historical Society fills the Seiberling Mansion with dozens of decorated trees in 20 rooms on all three floors, this year on a &ldquo;Starry Night&rdquo; theme. Visitors vote for their favorite room with donations.",
+    "Sponsored evenings on December 10, 11, 17 and 18 are free from 4 to 8 pm, and on December 19 the house lights are lowered for candlelight tours."
+   ],
+   "tip": "The free Thursday and Friday evenings are the easy way in with kids; the candlelight night is the one we would save for two.",
+   "host": [
+    "Greater Kokomo Visitors Bureau",
+    "https://www.visitkokomo.org/christmas-at-the-seiberling-a-beloved-holiday-tradition"
+   ],
+   "checked": "2026-12-10",
+   "ld_free": false,
+   "signup": "Tickets at the door",
+   "geo": "1200 W Sycamore St, Kokomo, IN 46901",
+   "from": "/christmas-events/kokomo-in"
+  }
+ ]
+}

@@ -164,6 +164,7 @@ import tennesseeTn from "./tennessee-tn.js";
 import ohioOh from "./ohio-oh.js";
 import daytonAreaOh from "./dayton-area-oh.js";
 import toledoAreaOh from "./toledo-area-oh.js";
+import wisconsinWi from "./wisconsin-wi.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -185,6 +186,10 @@ import northwestMetroGa from "./northwest-metro-ga.js";
 import middleGeorgiaGa from "./middle-georgia-ga.js";
 import georgiaGa from "./georgia-ga.js";
 
+import hamiltonCountyIn from "./hamilton-county-in.js";
+import fortWayneAreaIn from "./fort-wayne-area-in.js";
+import southernIndianaIn from "./southern-indiana-in.js";
+import indianaIn from "./indiana-in.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -347,5 +352,9 @@ WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
 WK_CITIES.push(daytonAreaOh, toledoAreaOh);
 // Dec 10 2026: Minnesota region guides and the state guide (docs/minnesota-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(westMetroMn, southMetroMn, minnesotaMn);
+// Dec 10 2026: Indiana region guides and the state guide (docs/indiana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(hamiltonCountyIn, fortWayneAreaIn, southernIndianaIn, indianaIn);
+// Dec 10 2026: the Wisconsin state guide (Wisconsin pass 2, docs/wisconsin-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(wisconsinWi);
 // Dec 10 2026: Georgia region guides and the state guide (docs/georgia-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northMetroGa, northwestMetroGa, middleGeorgiaGa, georgiaGa);
