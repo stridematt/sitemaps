@@ -82,7 +82,7 @@ and leaves Minneapolis's (859 impressions, 41 clicks) and Saint Paul's (586, 34)
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | (this PR) |
+| PR | #1036 |
 | SQL | waiting for Matt: `tools/regions/mn/mn-all.sql` |
 | Publish (coordinator) | after the SQL: the two region guides and the state guide created published (California lesson: drafts do not hold), with a live Minnesota or Arizona guide post as the template; the Saint Paul block saved from `pages/saint-paul-city-guide-gated.html` after a backup and a check that the stored `ke-gated` region is still the one it was built from (Dec 10: sha256 prefix `1a49a1b29e8fe5b3`, 565,488 characters) |
 | Live check, phone check | after publishing |

@@ -9,4 +9,4 @@
   worker/src/flagship-pages.js, worker/src/index.js (guardMerge block for MN, guide names, GUIDE_STATE_RE, RTT_NOINDEX for
   new event pages), worker/test/*mn* (new files), docs/weekend-cities/*-mn.md, docs/minnesota-regions.md,
   .github/workflows/worker.yml (test names)
-- Status: pass 1 (the whole state) built Dec 10: split, import, recheck, two Twin Cities region guides, Saint Paul suburb cards, the state guide, weekend settings, guarded merge, mn-all.sql, gate 10 of 11; PR open, waiting for merge and SQL. Publishing is the coordinator's.
+- Status: pass 1 (the whole state) built Dec 10: split, import, recheck, two Twin Cities region guides, Saint Paul suburb cards, the state guide, weekend settings, guarded merge, mn-all.sql, gate 10 of 11; PR #1036 open, waiting for merge and SQL. Publishing is the coordinator's.
