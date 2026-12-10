@@ -8,6 +8,12 @@
    ],
    "wide": 0,
    "small": []
+  },
+  {
+   "cls": 0.05,
+   "big": [],
+   "wide": 0,
+   "small": []
   }
  ],
  "/washington-events/eastside/best-christmas-activities/this-weekend": [
@@ -24,6 +30,12 @@
     "4359:0.18",
     "20297:0.71:rtt-faq-cp"
    ],
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0.01,
+   "big": [],
    "wide": 0,
    "small": []
   }
@@ -78,6 +90,16 @@
    "small": [
     "span.rtt-wkx__k:11px",
     "span.verification-gdbrBadgeText:11px"
+   ]
+  },
+  {
+   "cls": 0.46,
+   "big": [
+    "7050:0.45:rtt-plan rtt-pz"
+   ],
+   "wide": 0,
+   "small": [
+    "span.rtt-wkx__k:11px"
    ]
   }
  ],
