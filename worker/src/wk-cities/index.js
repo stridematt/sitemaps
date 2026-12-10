@@ -193,6 +193,7 @@ import coloradoCo from "./colorado-co.js";
 import eastValleyAz from "./east-valley-az.js";
 import westValleyAz from "./west-valley-az.js";
 import arizonaAz from "./arizona-az.js";
+import utahUt from "./utah-ut.js";
 // Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
@@ -392,3 +393,5 @@ WK_CITIES.push(michiganMi);
 WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);
 // Dec 10 2026: the Illinois state guide (Illinois pass 2, docs/illinois-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(illinoisIl);
+// Dec 10 2026: the Utah state guide (docs/utah-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(utahUt);
