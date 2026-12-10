@@ -11834,6 +11834,14 @@ Object.assign(VA_GUIDE_NAMES, { "/iowa-events/best-christmas-activities": "Iowa"
   "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities": "Cedar Rapids and Iowa City",
   "/iowa-events/des-moines/best-christmas-activities": "Des Moines" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:iowa|"));   // Iowa guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Utah in one pass; docs/utah-regions.md): every Utah town page goes to the Utah state
+   guide, each redirect waiting until the guide is live (guardMerge). /christmas-events/utah (no D1 row) goes there too.
+   Salt Lake City's own town page moved to its guide earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ut", {
+  "/utah-events/best-christmas-activities": ["american-fork", "centerville", "clearfield", "draper", "herriman", "logan", "murray", "north-ogden", "ogden", "orem", "pleasant-grove", "provo", "saint-george", "springville", "syracuse", "tooele"]
+}, "utah", "/utah-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/utah-events/best-christmas-activities": "Utah", "/utah-events/salt-lake-city/best-christmas-activities": "Salt Lake City" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:utah|"));   // Utah's guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Nevada in one pass; docs/nevada-regions.md): every Nevada town page (Henderson, North
    Las Vegas, Boulder City, Mesquite, Pahrump, Carson City, Sparks) goes to the Nevada state guide, each redirect waiting until
    the guide is live (guardMerge). /christmas-events/nevada goes there too. Las Vegas and Reno's own town pages moved to their
