@@ -11852,6 +11852,15 @@ guardMerge("nv", {
 Object.assign(VA_GUIDE_NAMES, { "/nevada-events/best-christmas-activities": "Nevada", "/nevada-events/las-vegas/best-christmas-activities": "Las Vegas",
   "/nevada-events/reno/best-christmas-activities": "Reno" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:nevada|"));   // Nevada's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Mississippi in one pass; docs/mississippi-regions.md): Mississippi has no city or
+   region guide and no cluster reaches the 15-event floor, so all 14 town pages and /christmas-events/mississippi go to the
+   state guide, each redirect waiting until the guide is live (guardMerge). Kept apart from the other states' blocks so
+   concurrent state branches merge cleanly. */
+guardMerge("ms", {
+  "/mississippi-events/best-christmas-activities": ["columbus", "gulfport", "hernando", "horn-lake", "jackson", "laurel", "madison", "meridian", "natchez", "olive-branch", "oxford", "ridgeland", "southaven", "tupelo"]
+}, "mississippi", "/mississippi-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/mississippi-events/best-christmas-activities": "Mississippi" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:mississippi|"));   // the Mississippi guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Alaska in one pass; docs/alaska-regions.md): Alaska had no city or region guides, so
    all 10 town pages and /christmas-events/alaska go to the one state guide, each redirect waiting until the guide is live
    (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */

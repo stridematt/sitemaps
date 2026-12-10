@@ -128,6 +128,8 @@ export const FLAGSHIP_PAGES = [
   "/south-carolina-events/grand-strand/best-christmas-activities",
   "/south-carolina-events/midlands/best-christmas-activities",
   "/south-carolina-events/best-christmas-activities",
+  // Dec 10 2026: Mississippi (state autopilot): the state guide, the only guide in the state (docs/mississippi-regions.md)
+  "/mississippi-events/best-christmas-activities",
   // Dec 10 2026: Oklahoma (state autopilot): the Tulsa region guide and the state guide (docs/oklahoma-regions.md)
   "/oklahoma-events/tulsa/best-christmas-activities",
   "/oklahoma-events/best-christmas-activities",
