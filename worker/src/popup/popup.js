@@ -156,12 +156,9 @@
     + '.rxp-min{position:absolute;top:10px;right:10px;z-index:2;width:44px!important;height:44px!important;padding:0;border:0;border-radius:50%;background:rgba(255,250,241,.94);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2)}'
     + '.rxp-min svg{width:18px;height:18px}.rxp-min:focus-visible{outline:3px solid #fff;outline-offset:2px}'
     + '.rxp-in{padding:16px 18px 6px}'
-    + '.rxp-p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}'
-    + '.rxp-more{display:inline;margin:0;padding:6px 0;border:0;background:none;color:var(--green);font:inherit;font-size:14.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}'
+    + '.rxp-p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}.rxp-in .rxp-p+.rxp-p{margin-top:8px}'
+    + '.rxp-more{display:inline;margin:0;padding:6px 0;border:0;background:none;white-space:nowrap;color:var(--green);font:inherit;font-size:14.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}'
     + '.rxp-more:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:3px}'
-    + '.rxp-story{margin:8px 0 0;padding:12px 14px;border-radius:14px;background:#fbf3e4;border-left:3px solid var(--gold);font-size:14.5px;line-height:1.55;color:var(--soft)}'
-    + '.rxp-story[hidden]{display:none}'
-    + '.rxp-story p{margin:0 0 8px}.rxp-story p:last-child{margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--green)}'
     + '.rxp-sec{margin:14px 18px 0}'
     + '.rxp-k{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}'
     + '.rxp-k i{font-style:normal;margin-left:auto;padding:3px 8px;border-radius:99px;background:var(--sand);color:var(--green);letter-spacing:0;text-transform:none;font-size:12px}'
@@ -204,6 +201,11 @@
     + '.rxp-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:100%;min-height:68px;padding:11px 10px;border-radius:14px;background:#fff;border:1.5px solid var(--green);color:var(--ink);text-align:center;text-decoration:none}'
     + '.rxp-tile:hover{background:var(--green)}.rxp-tile:hover b,.rxp-tile:hover small{color:#fff}.rxp-tile:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
     + '.rxp-tile b{font-size:14.5px;line-height:1.25;font-weight:800;color:var(--green)}.rxp-tile small{font-size:12px;line-height:1.35;color:var(--soft)}'
+    + '.rxp-share .rxp-p{margin:0 0 10px;font-size:14.5px}.rxp-sharebtn{width:100%!important;margin:0 0 8px;border:0;cursor:pointer;font-family:inherit}'
+    + '.rxp-nets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}'
+    + '.rxp-net{display:flex;align-items:center;justify-content:center;width:100%!important;min-height:44px;padding:8px 6px;border:1.5px solid var(--green);border-radius:12px;background:#fff;color:var(--green);font:inherit;font-size:14px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}'
+    + '.rxp-net:hover{background:var(--green);color:#fff}.rxp-net:focus-visible{outline:3px solid var(--green);outline-offset:2px}'
+    + '.rxp-copied{margin:6px 0 0;font-size:13px;color:var(--green);text-align:center}.rxp-copied:empty{display:none}'
     + '.rxp-end{height:18px}'
     + '.rxp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}'
     // computers: the bar is a card in the bottom right corner and the card opens from it
@@ -299,6 +301,45 @@
       return '<li><a class="rxp-tile" href="' + esc(href) + '" data-rxp-go="' + x.id + '"' + (x.ext ? ' target="_blank" rel="noopener"' : '') + '><b>' + esc(x.t) + '</b><small>' + esc(tileSub(x)) + (x.ext ? '<span class="rxp-sr"> (opens in a new tab)</span>' : '') + '</small></a></li>';
     }).join('') + '</ul></section>';
   }
+  // Dec 9 2026 (Matt: "add share to this pop up so that people can share rally takes the train on any social network").
+  // Phones and most browsers: "Share" opens the device's own share sheet (every app they have). Plus plain text buttons
+  // (no icons) for the big networks, email and copying the link. Each link carries utm tags so shares show in GA4.
+  var SHARE = { url: 'https://www.rallytakesthetrain.com/', title: 'Rally Takes the Train',
+    text: 'Rally Takes the Train: a corgi picture book Kelsey wrote in memory of her mom, and the best Christmas events near you.',
+    img: 'https://www.rallytakesthetrain.com/rtt/popup/img/family-hero-960.jpg' };
+  function shareUrl(net) { return SHARE.url + '?utm_source=' + net + '&utm_medium=social&utm_campaign=popup_share'; }
+  var NETS = [
+    ['facebook', 'Facebook', function (u) { return 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u); }],
+    ['x', 'X', function (u) { return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(SHARE.text) + '&url=' + encodeURIComponent(u); }],
+    ['pinterest', 'Pinterest', function (u) { return 'https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(u) + '&media=' + encodeURIComponent(SHARE.img) + '&description=' + encodeURIComponent(SHARE.text); }],
+    ['whatsapp', 'WhatsApp', function (u) { return 'https://wa.me/?text=' + encodeURIComponent(SHARE.text + ' ' + u); }],
+    ['email', 'Email', function (u) { return 'mailto:?subject=' + encodeURIComponent(SHARE.title) + '&body=' + encodeURIComponent(SHARE.text + '\n\n' + u); }]
+  ];
+  function shareHtml() {
+    return '<section class="rxp-sec rxp-share" aria-labelledby="rxp-sh2"><h3 class="rxp-k" id="rxp-sh2">Share Rally Takes the Train</h3>'
+      + '<p class="rxp-p">Know a family who would love this? Pass it on.</p>'
+      + (navigator.share ? '<button type="button" class="rxp-go rxp-sharebtn" data-rxp-share="native">Share</button>' : '')
+      + '<ul class="rxp-nets">' + NETS.map(function (n) {
+        return '<li><a class="rxp-net" href="' + esc(n[2](shareUrl(n[0]))) + '" data-rxp-share="' + n[0] + '"' + (n[0] === 'email' ? '' : ' target="_blank" rel="noopener"') + '>' + n[1] + (n[0] === 'email' ? '' : '<span class="rxp-sr"> (opens in a new tab)</span>') + '</a></li>';
+      }).join('') + '<li><button type="button" class="rxp-net" data-rxp-share="copy">Copy link</button></li></ul>'
+      + '<p class="rxp-copied" role="status" aria-live="polite"></p></section>';
+  }
+  function share(b, e) {
+    var how = b.getAttribute('data-rxp-share'), done = function (ok) { track('share', { method: how, content_type: 'website', item_id: 'rallytakesthetrain', result: ok ? 'shared' : 'cancelled' }, ok ? 'share' : 'popup_share_cancel'); };
+    if (how === 'native') {
+      e.preventDefault();
+      navigator.share({ title: SHARE.title, text: SHARE.text, url: shareUrl('native_share') }).then(function () { done(true); }, function () { done(false); });
+      return;
+    }
+    if (how === 'copy') {
+      e.preventDefault();
+      var u = shareUrl('copy_link'), say = root.querySelector('.rxp-copied');
+      var ok = function () { b.textContent = 'Link copied'; if (say) say.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link'; if (say) say.textContent = ''; }, 2500); done(true); };
+      try { navigator.clipboard.writeText(u).then(ok, function () { W.prompt('Copy this link', u); done(true); }); } catch (x) { W.prompt('Copy this link', u); done(true); }
+      return;
+    }
+    done(true);   // the network's own page opens in a new tab
+  }
   function formHtml() {
     if (!formOpen) return '';
     var lab = cityLabel();
@@ -323,9 +364,10 @@
       + '<picture><source type="image/webp" srcset="' + img('family-hero-480.webp') + ' 480w, ' + img('family-hero-960.webp') + ' 960w" sizes="(min-width:720px) 440px, 100vw"><img src="' + img('family-hero-960.jpg') + '" width="960" height="480" alt="Matt and Kelsey with Holden and Clara on the beach beside a Christmas tree" decoding="async"></picture>'
       + '<figcaption class="rxp-ht"><h2 class="rxp-h" id="rxp-h">Hi, we’re Matt and Kelsey</h2><p class="rxp-hs">and these are our two kids, Holden and Clara</p></figcaption>'
       + '<button type="button" class="rxp-min" aria-label="Minimize">' + ico.down + '</button></figure>'
-      + '<div class="rxp-in"><p class="rxp-p">We’re Christmas lovers, and we’ve spent countless hours putting this together for you, to help you have the best Christmas ever. <button type="button" class="rxp-more" aria-expanded="false" aria-controls="rxp-story">Read our story</button></p>'
-      + '<div class="rxp-story" id="rxp-story" hidden><p>Rally Takes the Train started as a corgi picture book, written in memory of Kelsey’s parents and our family corgi, Rally.</p><p>It has grown into a worldwide adventure of trains, holiday magic and wonder for kids everywhere, designed by parents for parents, families and couples.</p><p>Matt, Kelsey, Holden and Clara</p></div></div>'
-      + formHtml() + nearHtml() + tilesHtml() + '<div class="rxp-end"></div></div></div>';
+      // Dec 9 2026 (Matt: lead with the story, "make it better and more authentic")
+      + '<div class="rxp-in"><p class="rxp-p">Rally Takes the Train began with a dream of Kelsey\u2019s mom: a picture book about our corgi, Rally, taking the train up the Southern California coast to meet his grandparents. She never got the chance to write it, so Kelsey wrote it for her, in her memory. Everything here grew from that book and carries her memory on.</p>'
+      + '<p class="rxp-p">We\u2019re parents and Christmas lovers. This Christmas we hope to share Rally\u2019s book with families everywhere and help you find the best Christmas events near you. <a class="rxp-more" href="/our-story" data-rxp-go="our_story">Read our story</a></p></div>'
+      + formHtml() + nearHtml() + tilesHtml() + shareHtml() + '<div class="rxp-end"></div></div></div>';
   }
 
   /* ---------- the bar ---------- */
@@ -435,12 +477,7 @@
     var sh = root.querySelector('.rxp-sh');
     root.querySelector('.rxp-min').addEventListener('click', function () { collapse('minimize'); });
     root.addEventListener('mousedown', function (e) { if (e.target === root) collapse('backdrop'); });
-    var more = root.querySelector('.rxp-more'), story = root.querySelector('#rxp-story');
-    more.addEventListener('click', function () {
-      var o = more.getAttribute('aria-expanded') !== 'true';
-      more.setAttribute('aria-expanded', String(o)); story.hidden = !o; more.textContent = o ? 'Show less' : 'Read our story';
-      if (o) track('story_open', {});
-    });
+    [].forEach.call(root.querySelectorAll('[data-rxp-share]'), function (b) { b.addEventListener('click', function (e) { share(b, e); }); });
     // swipe the photo down to tuck the card away (phones)
     var hero = root.querySelector('.rxp-hero'), y0 = null;
     hero.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
@@ -489,10 +526,9 @@
     try { ct.focus(); ct.select(); } catch (e) {}
   }
   function redraw(focusSel) {
-    var keep = em ? em.value : '', story = root.querySelector('.rxp-more'), open1 = story && story.getAttribute('aria-expanded') === 'true';
+    var keep = em ? em.value : '';
     root.innerHTML = sheetHtml(); wire();
     if (em && keep) em.value = keep;
-    if (open1) root.querySelector('.rxp-more').click();
     var f = focusSel && root.querySelector(focusSel);
     if (f) { try { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
   }

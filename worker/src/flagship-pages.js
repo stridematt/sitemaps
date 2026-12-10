@@ -115,6 +115,8 @@ export const FLAGSHIP_PAGES = [
   "/alabama-events/montgomery/best-christmas-activities",
   "/ohio-events/cincinnati/best-christmas-activities",
   "/texas-events/fort-worth/best-christmas-activities",
+  "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities",
+  "/pennsylvania-events/lehigh-valley/best-christmas-activities",
   "/texas-events/mid-cities/best-christmas-activities",
   "/texas-events/frisco-mckinney/best-christmas-activities",
   "/texas-events/denton-lewisville/best-christmas-activities",

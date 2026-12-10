@@ -20,8 +20,8 @@ export default {
   },
   // Search Console (GW, 28 days to Dec 9 2026): see the R comment in tools/regions/ca/reg_*.py. The guide and the weekend
   // page lead with different events; names a page of ours already wins stay out of the guide's description (guideSkip).
-  demand: /light show|hotel del coronado|lantern|holiday in the village|posada|construction christmas|nutcracker|medieval|candyland/i,
-  guideSkip: /gaylord|charlie brown christmas|lightshow spectacular|starlight circle/i,
+  demand: /starlight circle|gaylord|light show|hotel del coronado|lantern|holiday in the village|posada|construction christmas|nutcracker|medieval|candyland/i,
+  guideSkip: /lightshow spectacular/i,
   wkLandmark: { name: "Santee Lakes Water Lantern Festival", re: /water lantern festival/i, main: /water lantern festival/i },
   landmark: { name: "EastLake Light Show and Snowfall", re: /dazzling holiday light show/i, main: /dazzling holiday light show/i,
     tip: "Free; two 15-minute shows a night on select nights through December 20" },

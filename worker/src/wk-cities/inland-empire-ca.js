@@ -20,8 +20,8 @@ export default {
   },
   // Search Console (GW, 28 days to Dec 9 2026): see the R comment in tools/regions/ca/reg_*.py. The guide and the weekend
   // page lead with different events; names a page of ours already wins stay out of the guide's description (guideSkip).
-  demand: /hayride|snow much fun|guasti|court street|festival of winter|lake arrowhead|boat parade|sing-along/i,
-  guideSkip: /reindeer run|ontario christmas parade|victoria gardens/i,
+  demand: /victoria gardens|hayride|snow much fun|guasti|court street|festival of winter|lake arrowhead|boat parade|sing-along/i,
+  guideSkip: /ontario christmas parade/i,
   wkLandmark: { name: "Snow Much Fun Day in Rancho Cucamonga", re: /snow much fun day/i, main: /snow much fun day/i },
   landmark: { name: "Greenspot Farms Christmas Hayride", re: /lighted christmas hayride/i, main: /lighted christmas hayride/i,
     tip: "Free admission; the hayride is $20 for adults and $15 for children, every night through December 23" },
