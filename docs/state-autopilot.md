@@ -449,6 +449,13 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | Range-only event pages (no date list) whose Event data carried only the first days were read as over (Concho Christmas Celebration, Christmas Around the World). | Read `events_left.json` "over" rows against D1 `page_detail.end_date`; restore them from the facts line (`tx/fin/ev_extra.py`). |
 | Pass 1's SQL left three town pages live in D1 (Ennis, Sachse, University Park) though the Worker already redirected them. | Before a state's last pass, list live town pages by path and close any stragglers in its merge SQL. |
 
+## 23. Learnings (Georgia, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Two region names over 40 characters ("Roswell, Alpharetta and North Metro Atlanta") made the guide's main heading fall back to "Christmas Events for Kids in ..." (`mdCity` reads at most 40 characters); the weekend test caught it. | Keep a guide's `name` (and `inName`) at 40 characters or fewer: three towns ("Roswell, Alpharetta and Cumming") rather than a long area name. |
+| The guide description names one event of each kind (one parade, one Nutcracker): the Cumming parade landmark lost the parade slot to Alpharetta's higher-scoring parade, so neither the landmark nor its rival led. | When two parades share a guide, make the higher-scoring one the guide's `landmark` and give the other to the weekend page (`wkLandmark`); check with the `guideSeo` harness. |
+| Two no_free cards still said "free to watch" in their body text. | After the recheck, scan no_free cards' bodies and tips for "free" and fix them in `ev_<st>_all.py`. |
 ## 23. Learnings (Pennsylvania pass 2, Dec 10 2026)
 
 | What happened | Rule now |
