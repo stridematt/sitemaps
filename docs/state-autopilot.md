@@ -357,7 +357,7 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A Chattanooga card is a Georgia venue (Rock City on Lookout Mountain). | A card can carry its own `st`; `build_region.py` uses it for the address and the Event's `addressRegion`. |
 | Two event pages for one parade (Oak Ridge) slipped past the importer's duplicate rule (different host link and slug). | Compare new cards with the city guide's card ids by name words before building (`tools/regions/tn` notes). |
 | `recheck_hosts.py` slept 1.5 s between hosts. | `RTT_HOST_SLEEP=3` when several states run at once. |
-## 12. Learnings (Michigan pass 1, Dec 9 2026)
+## 13. Learnings (Michigan pass 1, Dec 9 2026)
 
 | What happened | Rule now |
 |---|---|
