@@ -611,6 +611,14 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(await TR.trainsRoute(req("/christmas-events/new-york-ny"), { waitUntil() {} }, {}, deps), null);
   const nr = await TR.trainsRoute(req("/christmas-train-rides/near.json"), { waitUntil() {} }, {}, deps);
   assert.equal(nr.status, 200); assert.deepEqual(await nr.json(), { n: 0 }, "no location, no list");
+  { const r0 = req("/christmas-train-rides/near.json"); Object.defineProperty(r0, "cf", { value: { latitude: "43.1", longitude: "-75.2", country: "US", regionCode: "NY", city: "Utica" } });
+    const j = await (await TR.trainsRoute(r0, { waitUntil() {} }, {}, deps)).json();
+    {   // the visitor's state, for the Christmas train band on /experiences
+      assert.equal(j.stName, "New York"); assert.equal(j.guide, "/blog/christmas-train-ride-new-york"); assert.equal(j.weekend, "/christmas-train-rides/new-york/this-weekend");
+      assert.ok(j.stRides.length >= 1 && j.stRides.length <= 5 && j.stRides.every((t) => /^\//.test(t.url) && t.name && !/!/.test(t.name)), "ride pages on our site");
+      assert.ok(j.stN >= j.stRides.length);
+      const so = j.stRides.findIndex((t) => t.sold); assert.ok(so < 0 || j.stRides.slice(so).every((t) => t.sold), "seats first");
+    } }
   ok("routes");
 }
 

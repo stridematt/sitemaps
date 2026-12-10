@@ -119,6 +119,11 @@ export const FLAGSHIP_PAGES = [
   "/arizona-events/east-valley/best-christmas-activities",
   "/arizona-events/west-valley/best-christmas-activities",
   "/arizona-events/best-christmas-activities",
+  // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md)
+  "/south-carolina-events/lowcountry/best-christmas-activities",
+  "/south-carolina-events/grand-strand/best-christmas-activities",
+  "/south-carolina-events/midlands/best-christmas-activities",
+  "/south-carolina-events/best-christmas-activities",
   // Dec 10 2026: New York pass 1 (state autopilot): three region guides around New York City (docs/new-york-regions.md)
   // Dec 10 2026: Indiana (state autopilot): three region guides and the state guide (docs/indiana-regions.md)
   "/indiana-events/hamilton-county/best-christmas-activities",

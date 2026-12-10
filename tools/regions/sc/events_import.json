@@ -1,0 +1,4338 @@
+{
+"/south-carolina-events/best-christmas-activities": [
+{
+"slug": "night-of-1000-lights-aiken-sc",
+"raw_name": "Night of 1000 Lights",
+"town": "Aiken",
+"tag": "Luminaries, carolers and Santa downtown",
+"venue": "Downtown Aiken",
+"street": "Laurens Street and the Alley",
+"loc": "Aiken",
+"zip": "",
+"d": [
+[
+"2026-12-10",
+"",
+"",
+""
+]
+],
+"when": "Thursday, December 10, 2026, evening (past years began around 6 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"In past years carolers, elves and Santa have joined the stroll while downtown shops stay open late for holiday shopping."
+],
+"tip": "Come right at dusk when the luminaries are freshly lit, and keep an eye out for Santa as you walk Laurens Street.",
+"host": [
+"Aiken Downtown Development Association",
+"https://aikendda.us/whats-shakin-in-aiken/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Night of 1000 Lights in Aiken",
+"ty": "santa lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Laurens Street and the Alley, Aiken, SC ",
+"from": "/christmas-events/aiken-sc"
+},
+{
+"slug": "free-santa-night-in-the-park-anderson-sc",
+"raw_name": "Free Santa Night in the Park",
+"town": "Anderson",
+"tag": "Free Santa photos",
+"venue": "Carolina Wren Park",
+"street": "111 E. Whitner St.",
+"loc": "Anderson",
+"zip": "29624",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Photos are first come, first served with no photographer on site, so families snap their own pictures."
+],
+"tip": "Bring your own phone or camera, and come before 5:30 pm if your kids want to meet the Grinch and Buddy the Elf too.",
+"host": [
+"City of Anderson",
+"https://www.cityofandersonsc.com/christmas-in-anderson/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Free Santa Night in the Park in Anderson",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "111 E. Whitner St., Anderson, SC 29624",
+"from": "/christmas-events/anderson-sc"
+},
+{
+"slug": "ice-in-the-park-anderson-sc",
+"raw_name": "Ice in the Park",
+"town": "Anderson",
+"tag": "Real ice skating rink",
+"venue": "Carolina Wren Park",
+"street": "111 E Whitner St",
+"loc": "Anderson",
+"zip": "29624",
+"d": [
+[
+"2026-11-30",
+"17:00",
+"",
+"2027-01-03"
+]
+],
+"when": "November 30, 2026 to January 3, 2027; through December 20 open weekdays 5 to 9 pm, Saturdays 11 am to 9 pm, Sundays 2 to 6 pm, with longer weekday hours from December 21; closed Christmas Eve, Christmas Day and New Year&rsquo;s Day",
+"cost": "$5 per person ages 6 and up, ages 5 and under free, skate rental and skate aid included",
+"free": false,
+"ages": "All ages",
+"body": [
+"Ice in the Park opens for the season Monday, November 30, 2026, at Carolina Wren Park, 111 E. Whitner Street in Anderson, and runs through January 3, 2027. Skating costs $5 per person for ages 6 and up, skate rental and skate aid included. Kids 5 and under skate free.",
+"Hours change by day. From November 30 through December 20, the rink is open Monday to Friday 5 to 9 p.m., Saturday 11 a.m. to 9 p.m. and Sunday 2 to 6 p.m. From December 21 through January 3, weekdays are 1 to 9 p.m. It closes Christmas Eve, Christmas Day and New Year&rsquo;s Day. The City of Anderson also lists more than 100,000 lights along Main Street as part of Christmas in Anderson."
+],
+"tip": "Little ones 5 and under skate free, and the skate aids make it easier for first-timers. Go on a weekday evening in early December to avoid crowds.",
+"host": [
+"City of Anderson",
+"https://www.cityofandersonsc.com/christmas-in-anderson/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Ice in the Park in Anderson",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "111 E Whitner St, Anderson, SC 29624",
+"from": "/christmas-events/anderson-sc"
+},
+{
+"slug": "pictures-with-santa-bluffton-sc",
+"raw_name": "Pictures with Santa",
+"town": "Bluffton",
+"tag": "Santa photos",
+"venue": "New Riverside Barn and Town of Bluffton Welcome Center",
+"street": "30 Red Barn Drive",
+"loc": "Bluffton",
+"zip": "29910",
+"d": [
+[
+"2026-12-11",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-17",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 4 to 7 pm at the New Riverside Barn, and Thursday, December 17, 2026, 4 to 7 pm at the Town of Bluffton Welcome Center",
+"cost": "Free to visit",
+"free": true,
+"ages": "Kids and families",
+"body": [
+"The first is at the New Riverside Barn on Red Barn Drive on December 11, and the second is at the Town of Bluffton Welcome Center, 111 Calhoun Street, on December 17, both from 4 to 7 pm."
+],
+"tip": "Bring your own phone or camera and come right at 4 pm on a weeknight, before the after-dinner rush.",
+"host": [
+"Town of Bluffton",
+"https://www.townofbluffton.sc.gov/Calendar.aspx?EID=3458"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Pictures with Santa in Bluffton",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "30 Red Barn Drive, Bluffton, SC 29910",
+"from": "/christmas-events/bluffton-sc"
+},
+{
+"slug": "easley-christmas-parade-of-lights-sc",
+"raw_name": "Easley Christmas Parade of Lights",
+"town": "Easley",
+"tag": "Lighted parade",
+"venue": "Greater Easley Chamber of Commerce, Downtown Easley",
+"street": "Easley",
+"loc": "Easley",
+"zip": "29640",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, at 6 pm (rain date Sunday, December 13, at 3 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Floats, walking groups and bands compete for Best Overall, Best Float, Best Walking Group and Best Band, so expect a lot of lights and music after dark."
+],
+"tip": "If the weather looks iffy, check the chamber page that afternoon, since the backup date is Sunday, December 13, at 3 pm.",
+"host": [
+"Greater Easley Chamber of Commerce",
+"https://www.easleychamber.org/easley-christmas-parade-of-lights.html"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Easley Christmas Parade of Lights",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Easley, SC 29640",
+"from": "/christmas-events/easley-sc"
+},
+{
+"slug": "pictures-with-santa-on-the-easley-city-green-sc",
+"raw_name": "Pictures with Santa on the Easley City Green",
+"town": "Easley",
+"tag": "Santa photos",
+"venue": "Easley City Green",
+"street": "205 North First Street",
+"loc": "Easley",
+"zip": "29640",
+"d": [
+[
+"2026-11-28",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, November 28, and Fridays and Saturdays December 4, 5, 11, 18 and 19, 2026, 6 to 8 pm",
+"cost": "Free to visit Santa",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa is on the Easley City Green, in front of City Hall at 205 North First Street, on Saturday, Nov 28, 2026, from 6 to 8 p.m. The City of Easley says no registration is required, so families can just come.",
+"There is no photographer on site. Bring your own camera or smartphone for the picture with Santa. Santa returns on Dec 4, 5, 11, 18 and 19, which gives families several chances to fit a visit around other holiday plans."
+],
+"tip": "Bring your own camera or phone, and pick an early December night to beat the crowds that build the week before Christmas.",
+"host": [
+"City of Easley",
+"https://cityofeasley.com/subpages/pictures-with-santa"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Pictures with Santa on the Easley City Green",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "205 North First Street, Easley, SC 29640",
+"from": "/christmas-events/easley-sc"
+},
+{
+"slug": "fort-mill-cookie-crawl-sc",
+"raw_name": "Fort Mill Cookie Crawl",
+"town": "Fort Mill",
+"tag": "Holiday treats",
+"venue": "Historic Downtown Fort Mill",
+"street": "Main Street",
+"loc": "Fort Mill",
+"zip": "29715",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 2 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Downtown Co-Op of Fort Mill is hosting the tradition for the first time, taking it over from the Town of Fort Mill.",
+"Each registered family gets a keepsake cookie tin to fill at 15 or more participating local businesses. Advance registration is required, opened November 16 at 10 am, and is limited to 150 families."
+],
+"tip": "Only 150 families can register and the town&rsquo;s version filled up last year, so register soon.",
+"host": [
+"Downtown Co-Op of Fort Mill",
+"https://www.downtownfortmillsc.com/events/cookie-crawl"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Fort Mill Cookie Crawl",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Main Street, Fort Mill, SC 29715",
+"from": "/christmas-events/fort-mill-sc"
+},
+{
+"slug": "indian-land-christmas-parade-and-tree-lighting-at-crossridge-center-sc",
+"raw_name": "Indian Land Christmas Parade and Tree Lighting at CrossRidge Center",
+"town": "Indian Land",
+"tag": "Christmas parade",
+"venue": "Indian Land CrossRidge Center",
+"street": "3000 WorldReach Dr",
+"loc": "Indian Land",
+"zip": "29707",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"18:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 6:30 pm (Parade at 4 pm, awards ceremony and tree lighting at 5:30 pm. The Indian Land PTOs Christmas Village opens at 10 am. The YMCA Elf on the Run 5K starts at 8 am.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Indian Land Christmas Parade and Tree Lighting is moving to a new home in 2026, the Indian Land CrossRidge Center at 3000 WorldReach Drive. The day is Saturday, December 12, with the parade at 4 pm and the awards ceremony and tree lighting at 5:30 pm. The theme is Candy Canes and Christmas Carols.",
+"The parade organization says CrossRidge will host a brand new 50 foot Christmas tree. The Indian Land PTOs open a Christmas Village at 10 am, and the Indian Land YMCA hosts an Elf on the Run 5K and a 1 mile Elf Dash at 8 am. The organizer&rsquo;s page does not print a spectator fee, and a public parade is free on Rally."
+],
+"tip": "Come at 10 am for the Christmas Village, then claim a spot along the route before the 4 pm parade.",
+"host": [
+"Indian Land Christmas Parade Organization",
+"https://indian-land-christmas-parade.weebly.com/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Indian Land Christmas Parade and Tree Lighting at CrossRidge Center",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3000 WorldReach Dr, Indian Land, SC 29707",
+"from": "/christmas-events/fort-mill-sc"
+},
+{
+"slug": "family-craft-night-winter-holidays-simpsonville-sc",
+"raw_name": "Family Craft Night: Winter Holidays",
+"town": "Simpsonville",
+"tag": "Holiday crafts",
+"venue": "Five Forks Branch Library",
+"street": "104 Sunnydale Drive",
+"loc": "Simpsonville",
+"zip": "29681",
+"d": [
+[
+"2026-12-10",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 5 to 7 pm",
+"cost": "Drop-in",
+"free": false,
+"ages": "Families (listed for babies through kids)",
+"body": [
+"Families can stop by any time during the two-hour window to make winter and holiday-themed crafts together at the craft tables, so there is no need to arrive right at the start.",
+"The drop-in event runs from 5 to 7 pm on Thursday, December 10. It is listed for babies, preschoolers and kids, which makes it a good option for families with children of different ages. Supplies are limited, so earlier arrival gives the best choice of projects. Five Forks is in the Simpsonville area southeast of downtown Greenville. The evening hours make this one of the easier library holiday programs for working parents to attend, and children take their finished crafts home as decorations or small gifts."
+],
+"tip": "Supplies are limited, so come earlier in the evening for the best selection.",
+"host": [
+"Greenville County Library System",
+"https://www.greenvillelibrary.org/event/2491b87f-a3c2-4410-9eea-2adc34f79fb2"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Family Craft Night: Winter Holidays in Simpsonville",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "104 Sunnydale Drive, Simpsonville, SC 29681",
+"from": "/christmas-events/greenville-sc"
+},
+{
+"slug": "gingerbread-house-display-and-voting-travelers-rest-sc",
+"raw_name": "Gingerbread House Display and Voting",
+"town": "Travelers Rest",
+"tag": "Holiday crafts",
+"venue": "Travelers Rest Branch Library",
+"street": "17 Center Street",
+"loc": "Travelers Rest",
+"zip": "29690",
+"d": [
+[
+"2026-12-10",
+"10:00",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 10 am to 8 pm",
+"cost": "Drop-in",
+"free": false,
+"ages": "Kids, babies and pre-K, teens",
+"body": [
+"It is an easy, low-key outing where kids can study the candy details up close and pick a winner.",
+"The display is open from 10 am to 8 pm, so families can stop in before or after school. It is listed for kids, preschoolers and teens. Families who want to enter a house in the competition can register online through the library between November 1 and 27. The Travelers Rest Branch is on Center Street in the heart of downtown Travelers Rest, north of Greenville. Since the display is open for most of the day, it can be combined with a regular library visit or an outing along Main Street."
+],
+"tip": "To enter your own gingerbread house, register through the library&rsquo;s Gingerbread House Competition link between Nov 1 and 27.",
+"host": [
+"Greenville County Library System",
+"https://www.greenvillelibrary.org/event/53dc229b-60d0-4fa6-b531-c88f367ba53a"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gingerbread House Display and Voting in Travelers Rest",
+"ty": "show crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "17 Center Street, Travelers Rest, SC 29690",
+"from": "/christmas-events/greenville-sc"
+},
+{
+"slug": "holiday-open-house-greenville-sc",
+"raw_name": "Holiday Open House",
+"town": "Greenville",
+"tag": "Story time with Santa",
+"venue": "Hughes Main Library",
+"street": "25 Heritage Green Place",
+"loc": "Greenville",
+"zip": "29601",
+"d": [
+[
+"2026-12-11",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 10 to 11 am",
+"cost": "No registration listed",
+"free": false,
+"ages": "Ages 5 and under",
+"body": [
+"Children enjoy Christmas stories, holiday crafts, carols and games, and the highlight is a visit with Santa.",
+"The open house runs from 10 to 11 am on Friday, December 11, in the library&rsquo;s main meeting rooms. It is designed for children 5 and under with their caregivers, and no registration is listed. Because it includes stories, crafts and Santa in one place, it is one of the most complete holiday programs on the library&rsquo;s December calendar. Hughes Main Library is on Heritage Green Place near downtown Greenville,, and the program meets in the library&rsquo;s combined meeting rooms. Children can enjoy the whole program with a caregiver at their side."
+],
+"tip": "Bring a camera or phone if you want a picture with Santa; the listing does not mention a photographer.",
+"host": [
+"Greenville County Library System",
+"https://www.greenvillelibrary.org/event/937e36fc-164d-4b33-88d6-7687b9d9c5b5"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Open House in Greenville",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "25 Heritage Green Place, Greenville, SC 29601",
+"from": "/christmas-events/greenville-sc"
+},
+{
+"slug": "holiday-lights-and-tree-at-shelter-cove-towne-centre-hilton-head-island-sc",
+"raw_name": "Holiday Lights and Tree at Shelter Cove Towne Centre",
+"town": "Hilton Head Island",
+"tag": "28-foot tree and festive lights",
+"venue": "Shelter Cove Towne Centre",
+"street": "40 Shelter Cove Ln",
+"loc": "Hilton Head Island",
+"zip": "29928",
+"d": [
+[
+"2026-11-18",
+"09:00",
+"",
+"2027-01-07"
+]
+],
+"when": "Daily, November 18, 2026, to January 7, 2027",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families can drive through or stroll the walkable center, and the tree makes an easy backdrop for a holiday photo with the kids."
+],
+"tip": "Visit after dark for the best glow, and pair it with one of the Santa visits near Kilwins so you can grab a treat after.",
+"host": [
+"Shelter Cove Towne Centre",
+"https://www.sheltercovetownecentre.com/events/2022/11/23/holiday-lights-amp-tree-at-shelter-cove-towne-centre-5dmc6"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Lights and Tree at Shelter Cove Towne Centre in Hilton Head Island",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "40 Shelter Cove Ln, Hilton Head Island, SC 29928",
+"from": "/christmas-events/hilton-head-island-sc"
+},
+{
+"slug": "santa-visits-at-shelter-cove-towne-centre-hilton-head-island-sc",
+"raw_name": "Santa Visits at Shelter Cove Towne Centre",
+"town": "Hilton Head Island",
+"tag": "Free Santa visits, pets welcome Dec 19",
+"venue": "Shelter Cove Towne Centre",
+"street": "near Kilwins, 40 Shelter Cove Ln",
+"loc": "Hilton Head Island",
+"zip": "29928",
+"d": [
+[
+"2026-11-27",
+"13:30",
+"15:30",
+""
+],
+[
+"2026-11-28",
+"13:30",
+"15:30",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-24",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "November 27 and 28, 2026, 1:30 to 3:30 pm; December 19, 1 to 3 pm (pet visits, kids welcome); December 24, 1 to 3 pm at the tree in the park",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"December 19 is a pet visit benefiting Hilton Head Humane where kids are welcome too, and on Christmas Eve Santa moves to the big tree in the park."
+],
+"tip": "Bring your own camera or phone for photos, and if your dog is part of the family, plan on the December 19 pet visit.",
+"host": [
+"Shelter Cove Towne Centre",
+"https://compass.hiltonheadisland.org/events/2026-santa-visits-shelter-cove-towne-centre"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa Visits at Shelter Cove Towne Centre in Hilton Head Island",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "near Kilwins, 40 Shelter Cove Ln, Hilton Head Island, SC 29928",
+"from": "/christmas-events/hilton-head-island-sc"
+},
+{
+"slug": "lake-wylie-holiday-boat-parade-sc",
+"raw_name": "Lake Wylie Holiday Boat Parade",
+"town": "Lake Wylie",
+"tag": "Holiday parade",
+"venue": "Papa Doc's Shore Club, Papa Doc's Shore Club",
+"street": "Lake Wylie",
+"loc": "Lake Wylie",
+"zip": "29710",
+"d": [
+[
+"2026-12-12",
+"18:30",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6:30 to 7 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Decorated boats light up the water with holiday themes.",
+"The procession begins near Papa Doc&rsquo;s Shore Club and travels around the Buster Boyd Bridge, and families can watch from the dock and the shoreline."
+],
+"tip": "The parade lasts about 30 minutes and starts at 6:30, so arrive early to get a dockside spot.",
+"host": [
+"Papa Doc&rsquo;s Shore Club",
+"https://www.visityorkcounty.com/blog/post/york-county-winter-bucket-list/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Lake Wylie Holiday Boat Parade",
+"ty": "parade",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Lake Wylie, SC 29710",
+"from": "/christmas-events/lake-wylie-sc"
+},
+{
+"slug": "visit-from-santa-at-lake-wylie-library-sc",
+"raw_name": "Visit From Santa at Lake Wylie Library",
+"town": "Lake Wylie",
+"tag": "Santa visit",
+"venue": "Lake Wylie Library",
+"street": "Meeting Room, 185 Blucher Circle",
+"loc": "Lake Wylie",
+"zip": "29710",
+"d": [
+[
+"2026-12-21",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 10 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "0 to 11 with an adult",
+"body": [
+"The program is for children ages 0 to 11 with an adult.",
+"Registration is required and opens November 23 online or by phone at 803-831-7774, with a limit of 45. Families with more than one child should register each child separately."
+],
+"tip": "Come in early for a starting surprise and bring your child&rsquo;s wish list for Santa.",
+"host": [
+"York County Library",
+"https://yorkcounty.librarycalendar.com/event/santa-visit-57535"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Visit From Santa at Lake Wylie Library",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Meeting Room, 185 Blucher Circle, Lake Wylie, SC 29710",
+"from": "/christmas-events/lake-wylie-sc"
+},
+{
+"slug": "87th-annual-hometown-christmas-parade-in-york-sc",
+"raw_name": "87th Annual Hometown Christmas Parade in York",
+"town": "York",
+"tag": "Holiday parade",
+"venue": "Downtown York",
+"street": "North Congress Street, North Congress Street",
+"loc": "York",
+"zip": "29745",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The parade begins on North Congress Street and ends at California Street.",
+"The parade includes floats, performances, an appearance from Santa Claus and food trucks."
+],
+"tip": "The route runs from North Congress Street to California Street, so pick a spot along Congress Street downtown.",
+"host": [
+"City of York",
+"https://www.visityorkcounty.com/blog/post/york-county-winter-bucket-list/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "87th Annual Hometown Christmas Parade in York",
+"ty": "parade",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "North Congress Street, North Congress Street, York, SC 29745",
+"from": "/christmas-events/rock-hill-sc"
+},
+{
+"slug": "a-beautiful-christmas-at-fewell-park-rock-hill-sc",
+"raw_name": "A Beautiful Christmas at Fewell Park",
+"town": "Rock Hill",
+"tag": "Santa visit",
+"venue": "Fewell Park Williams Room",
+"street": "875 Woodway Ln",
+"loc": "Rock Hill",
+"zip": "29732",
+"d": [
+[
+"2026-12-13",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"16:00",
+"18:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 1 pm and 4 pm (Choose a two hour session: 1 to 3 pm or 4 to 6 pm. Advance ticket purchase is required.)",
+"cost": "Participating children $25",
+"free": false,
+"ages": "Children must be accompanied by an adult",
+"body": [
+"A Beautiful Friend LLC presents A Beautiful Christmas, a family holiday experience, on Sunday, December 13, 2026, in the Williams Room at Fewell Park and Recreation Center, 875 Woodway Lane. Families choose a session from 1 to 3 pm or 4 to 6 pm. Visit York County&rsquo;s calendar lists participating children at $25 with no charge for adults.",
+"Stations include a Santa meet and greet, Mrs. Claus Classic Christmas Story Time, cookie decorating at Mrs. Claus Gingerbread Bakery, crafts in the Elves Workshop and letters to Santa at the North Pole Post Office. Each guest gets one snack and one drink. Tickets must be bought in advance, space is limited and children need an adult."
+],
+"tip": "Pick the 1 to 3 pm session for younger children and buy tickets ahead since space is limited.",
+"host": [
+"A Beautiful Friend LLC",
+"https://buytickets.at/abeautifulfriendllc/2499417"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Beautiful Christmas at Fewell Park in Rock Hill",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "875 Woodway Ln, Rock Hill, SC 29732",
+"from": "/christmas-events/rock-hill-sc"
+},
+{
+"slug": "christmas-candlelight-tours-at-historic-brattonsville-mcconnells-sc",
+"raw_name": "Christmas Candlelight Tours at Historic Brattonsville",
+"town": "McConnells",
+"tag": "Holiday event",
+"venue": "Historic Brattonsville",
+"street": "1444 Brattonsville Rd.",
+"loc": "McConnells",
+"zip": "29726",
+"d": [
+[
+"2026-12-12",
+"15:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"15:00",
+"21:00",
+""
+]
+],
+"when": "2026: Sat Dec 12 and Sun Dec 13, 3 to 9 pm (members only night Fri Dec 11)",
+"cost": "$15 for adults, seniors and youth 4 to 17",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tours walk through eighty years of the Brattonsville community&rsquo;s history with a focus on storytelling. Friday, December 11 is a members-only night.",
+"Ongoing activities include meeting Father Christmas, making a hand-dipped candle, assembling a seasonal herb bouquet and hearing a brass band play traditional holiday songs. Concessions are for sale and the gift shop has visiting artisans. Tickets are timed, pre-registration is strongly encouraged and ticket times cannot be changed."
+],
+"tip": "Arrive to check in 30 minutes before your tour time and allow extra time for the road detour.",
+"host": [
+"Culture and Heritage Museums",
+"https://chmuseums.org/event/cct"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Candlelight Tours at Historic Brattonsville in McConnells",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1444 Brattonsville Rd., McConnells, SC 29726",
+"from": "/christmas-events/rock-hill-sc"
+},
+{
+"slug": "holiday-craft-a-palooza-at-york-county-library-rock-hill-sc",
+"raw_name": "Holiday Craft-A-Palooza at York County Library",
+"town": "Rock Hill",
+"tag": "Holiday crafts",
+"venue": "York County Library Main Library",
+"street": "Activities Area, 138 East Black St",
+"loc": "Rock Hill",
+"zip": "29730",
+"d": [
+[
+"2026-12-10",
+"15:30",
+"17:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 3:30 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "6 to 11 with an adult",
+"body": [
+"Children make homemade gifts for someone special before the holidays.",
+"The program is for ages 6 to 11 with an adult. No registration is required, and materials are available while supplies last."
+],
+"tip": "Supplies run out, so arriving near the 3:30 start gives the best chance at every craft.",
+"host": [
+"York County Library",
+"https://yorkcounty.librarycalendar.com/event/school-age-program-51116"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Craft-A-Palooza at York County Library in Rock Hill",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Activities Area, 138 East Black St, Rock Hill, SC 29730",
+"from": "/christmas-events/rock-hill-sc"
+},
+{
+"slug": "holidays-heard-round-the-world-at-main-street-childrens-museum-rock-hill-sc",
+"raw_name": "Holidays Heard 'Round the World at Main Street Children's Museum",
+"town": "Rock Hill",
+"tag": "Holiday crafts",
+"venue": "Main Street Children's Museum",
+"street": "133 E. Main St.",
+"loc": "Rock Hill",
+"zip": "29730",
+"d": [
+[
+"2026-12-02",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-09",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-16",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "2026: Wednesdays Dec 2, 9 and 16, 11 am to noon",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "Museum designed for birth to 6",
+"body": [
+"Main Street Children&rsquo;s Museum in Rock Hill spends the weeks before the holidays visiting a different winter celebration each week, and the session on Wednesday, December 2, 2026, from 11 a.m. to noon covers Christmas. Programs include activities and crafts tied to that week&rsquo;s holiday.",
+"The museum, at 133 E. Main St., is built around artist Vernon Grant&rsquo;s work, with life-size nursery rhyme play spaces for children from birth to six. Holidays Heard &rsquo;Round the World is offered for that same age range, and runs on a weekly basis through December 16. The museum page does not list a price, so check Culture and Heritage Museums before you go."
+],
+"tip": "The December 2 session is the Christmas week. The museum sits on Main Street, close to the ChristmasVille festival area.",
+"host": [
+"Culture and Heritage Museums",
+"https://chmuseums.org/event/holidays/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holidays Heard &rsquo;Round the World at Main Street Children&rsquo;s Museum in Rock Hill",
+"ty": "crafts history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "133 E. Main St., Rock Hill, SC 29730",
+"from": "/christmas-events/rock-hill-sc"
+},
+{
+"slug": "storytime-with-mrs-claus-at-york-county-library-rock-hill-sc",
+"raw_name": "Storytime with Mrs. Claus at York County Library",
+"town": "Rock Hill",
+"tag": "Holiday story time",
+"venue": "York County Library Main Library",
+"street": "Activities Area, 138 East Black St",
+"loc": "Rock Hill",
+"zip": "29730",
+"d": [
+[
+"2026-12-17",
+"17:30",
+"18:15",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 5:30 to 6:15 pm",
+"cost": "Free",
+"free": true,
+"ages": "11 and under with an adult",
+"body": [
+"Claus reads holiday stories at the York County Library main branch in Rock Hill on Thursday, December 17, 2026, from 5:30 to 6:15 pm. The program is for children 11 and under with an adult.",
+"Each child goes home with a special treat, and pajamas are welcome. Registration is required and opens December 3 online or by phone at (803) 981-5888, with a limit of 50."
+],
+"tip": "Registration opens Dec 3 at 9 am and is capped at 50, so sign up early. Pajamas are welcome.",
+"host": [
+"York County Library",
+"https://yorkcounty.librarycalendar.com/event/storytime-mrs-claus-48959"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Storytime with Mrs. Claus at York County Library in Rock Hill",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Activities Area, 138 East Black St, Rock Hill, SC 29730",
+"from": "/christmas-events/rock-hill-sc"
+},
+{
+"slug": "santa-photos-at-westgate-mall-spartanburg-sc",
+"raw_name": "Santa Photos at WestGate Mall",
+"town": "Spartanburg",
+"tag": "Santa visit",
+"venue": "WestGate Mall",
+"street": "205 W Blackstock Rd",
+"loc": "Spartanburg",
+"zip": "29301",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (Runs November 27 through December 24. Daily hours are posted on the mall&rsquo;s reservation page.)",
+"cost": "Photo packages sold, prices not listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families who reserve online get a personalized digital message from Santa before the visit, and the Elite, Premium and Standard packages come with free digital greeting cards.",
+"The photo set runs from Friday, November 27, to Thursday, December 24, 2026. The mall encourages booking a date and time online, with free rescheduling up to 48 hours before the visit, and points to its reservation page for hours. Package prices are not shown on the event page."
+],
+"tip": "The mall says reservations fill fast, so book a slot early rather than hoping to walk up in the last week. If a nap or a cold gets in the way, you can move the booking for free as long as you do it 48 hours ahead.",
+"host": [
+"WestGate Mall",
+"https://www.westgate-mall.com/event/santa-photo-experience-westgatesc"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Photos at WestGate Mall in Spartanburg",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "205 W Blackstock Rd, Spartanburg, SC 29301",
+"from": "/christmas-events/spartanburg-sc"
+},
+{
+"slug": "gingerbread-storytime-at-westminster-library-sc",
+"raw_name": "Gingerbread Storytime at Westminster Library",
+"town": "Westminster",
+"tag": "Holiday story time",
+"venue": "Westminster Library",
+"street": "112 W. North Avenue",
+"loc": "Westminster",
+"zip": "29693",
+"d": [
+[
+"2026-12-10",
+"16:30",
+"17:30",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 4:30 to 5:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "3 to 11",
+"body": [
+"It is free and for ages 3 to 11.",
+"Children hear gingerbread stories from a special storyteller and make a craft. Registration is required, opens November 26, and each child attending must be registered."
+],
+"tip": "Register each child separately when signup opens Nov 26, and let the library know if you cannot come.",
+"host": [
+"Oconee County Public Library",
+"https://oconeelibrary.org/event/gingerbread-storytime-2/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Gingerbread Storytime at Westminster Library",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "112 W. North Avenue, Westminster, SC 29693",
+"from": "/christmas-events/westminster-sc"
+},
+{
+"slug": "lego-club-challenge-snowflake-building-salem-sc",
+"raw_name": "LEGO Club Challenge: Snowflake Building",
+"town": "Salem",
+"tag": "Holiday crafts",
+"venue": "Salem Library",
+"street": "5 Park Avenue, #B",
+"loc": "Salem",
+"zip": "29676",
+"d": [
+[
+"2026-12-21",
+"16:00",
+"17:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 4 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "6 to 11",
+"body": [
+"It is free and for ages 6 to 11.",
+"Children use the library&rsquo;s LEGO collection to build as many different snowflakes as they can. Registration is required and opens December 7 at 10 am."
+],
+"tip": "The library supplies the LEGO bricks, so children do not need to bring their own.",
+"host": [
+"Oconee County Public Library",
+"https://oconeelibrary.org/event/lego-club-challenge-snowflake-building/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "LEGO Club Challenge: Snowflake Building in Salem",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5 Park Avenue, #B, Salem, SC 29676",
+"from": "/christmas-events/westminster-sc"
+}
+],
+"/south-carolina-events/lowcountry/best-christmas-activities": [
+{
+"slug": "a-charlie-brown-christmas-live-on-stage-charleston-sc",
+"raw_name": "A Charlie Brown Christmas: Live on Stage",
+"town": "Charleston",
+"tag": "Holiday show",
+"venue": "Charleston Gaillard Center",
+"street": "95 Calhoun St",
+"loc": "Charleston",
+"zip": "29401",
+"d": [
+[
+"2026-12-10",
+"18:30",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 6:30 to 8 pm",
+"cost": "Tickets start at $29.25",
+"free": false,
+"ages": "All ages",
+"body": [
+"The production is adapted from the Charles M. Schulz story and uses Vince Guaraldi&rsquo;s music.",
+"The show is Thursday, December 10, 2026, at 6:30 pm at the Charleston Gaillard Center, 95 Calhoun Street. Tickets start at $29.25, with an online limit of eight per customer, and the running time is about 90 minutes including a 20 minute intermission. A VIP package adds a seat in the first 10 rows and a post-show meet and greet and photo with the Peanuts characters."
+],
+"tip": "The 6:30 pm curtain and 90 minute length, with a break in the middle, make this workable for younger kids on a school night. If you choose the VIP package, plan on staying after the show, because the character meet and greet happens once it ends.",
+"host": [
+"Charleston Gaillard Center",
+"https://gaillardcenter.org/events/charlie-brown-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Charlie Brown Christmas: Live on Stage in Charleston",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "95 Calhoun St, Charleston, SC 29401",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "a-christmas-carol-charleston-sc",
+"raw_name": "A Christmas Carol",
+"town": "Charleston",
+"tag": "Holiday show",
+"venue": "Dock Street Theatre",
+"street": "135 Church St",
+"loc": "Charleston",
+"zip": "29401",
+"d": [
+[
+"2026-11-29",
+"",
+"",
+"2026-12-20"
+]
+],
+"when": "Sunday, November 29, 2026 to Sunday, December 20, 2026 (Select performances; see the ticket page for showtimes. December 2 is the PNC Pay-As-You-Please performance)",
+"cost": "Tickets from $61.25",
+"free": false,
+"ages": "Best for ages 5 and up; children under 3 not admitted",
+"body": [
+"Charleston Stage opens its run of A Christmas Carol at the Dock Street Theatre on Sunday, November 29, 2026, and performances continue through December 20. The company adapted Charles Dickens for the stage through founder Julian Wiles, and it was the first show Charleston Stage ever produced, back in 1978. Marybeth Clark directs, with music direction by Misha Pekar.",
+"Scrooge meets the Ghosts of Christmas Past, Present and Yet to Come across Victorian London, with period costumes, painted sets and a holiday score. The theater lists the show as best for ages 5 and up, and children under 3 are not permitted at MainStage productions. Doors open 30 minutes before curtain. A pay-what-you-wish performance is set for December 2."
+],
+"tip": "Children under 3 are not allowed into MainStage shows and the company suggests ages 5 and up, so arrange a sitter for the youngest. If cost is a concern, watch for the name-your-price tickets that go online the day before the December 2 performance.",
+"host": [
+"Charleston Stage",
+"https://charlestonstage.com/shows-and-tickets/carol"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Christmas Carol in Charleston",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "135 Church St, Charleston, SC 29401",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "a-christmas-story-at-the-queen-street-playhouse-charleston-sc",
+"raw_name": "A Christmas Story at the Queen Street Playhouse",
+"town": "Charleston",
+"tag": "Holiday show",
+"venue": "Queen Street Playhouse",
+"street": "20 Queen St",
+"loc": "Charleston",
+"zip": "29401",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-14",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-16",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Wednesday, December 23, 2026 (Show dates December 11 to 23, 2026.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families; Ralphie is 9",
+"body": [
+"Footlight Players stages A Christmas Story at the Queen Street Playhouse from December 11 to 23, 2026. The play follows 9 year old Ralphie Parker as he tries to get a Red Ryder BB gun for Christmas, with the leg lamp, the triple dog dare at the frozen lamppost and Ralphie&rsquo;s daydreams on stage.",
+"The theatre calls it a holiday tradition for the whole family and says the show is back by popular demand. It is not part of the Footlight Players mainstage subscription, so tickets are sold separately through the theatre&rsquo;s ticket system. Showtimes are listed there for each date."
+],
+"tip": "Choose your date in the theatre&rsquo;s ticket system, because the show page lists the run but not each showtime.",
+"host": [
+"Footlight Players",
+"https://ci.ovationtix.com/31745/production/1267007"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Christmas Story at the Queen Street Playhouse in Charleston",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "20 Queen St, Charleston, SC 29401",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "annual-gingerbread-house-build-charleston-sc",
+"raw_name": "Annual Gingerbread House Build",
+"town": "Charleston",
+"tag": "Holiday crafts",
+"venue": "Hurd/St. Andrews Regional Library",
+"street": "Community Room, 1735 N Woodmere Dr",
+"loc": "Charleston",
+"zip": "29407",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 to 11:30 am",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Families",
+"body": [
+"Andrews Regional Library invites families to its annual gingerbread house build on the last Saturday morning before Christmas week. Each family gets one kit and works together to build and decorate a gingerbread house, and the library provides all of the supplies.",
+"Because there is one kit per family, it works best as a team project, with older kids handling construction and little ones in charge of candy placement. The event takes place in the library&rsquo;s community room and lasts an hour and a half. Registration is required and opens at 10 am on Saturday, November 21, 2026, so families who want a spot should sign up early. Bring a sturdy box or tray to carry the finished house home safely."
+],
+"tip": "Registration opens Saturday, Nov 21 at 10 am, and each family receives one kit.",
+"host": [
+"Charleston County Public Library",
+"https://ccplsc.libcal.com/event/17249958"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Annual Gingerbread House Build in Charleston",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Community Room, 1735 N Woodmere Dr, Charleston, SC 29407",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "aquarium-aglow-at-the-south-carolina-aquarium-charleston-sc",
+"raw_name": "Aquarium Aglow at the South Carolina Aquarium",
+"town": "Charleston",
+"tag": "Christmas lights",
+"venue": "South Carolina Aquarium",
+"street": "100 Aquarium Wharf",
+"loc": "Charleston",
+"zip": "29401",
+"d": [
+[
+"2026-11-27",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-11-29",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-03",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-10",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-16",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-21",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-27",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-28",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-29",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-30",
+"17:30",
+"21:00",
+""
+],
+[
+"2026-12-31",
+"17:30",
+"21:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 31, 2026 (25 dates)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Aquarium Aglow is an evening holiday light event at the South Carolina Aquarium on select nights through December 31, 2026. Each listed night runs from 5:30 to 9 pm. The Aquarium describes immersive light installations inspired by the natural world, festive photo spots and a chance to see Scuba Claus.",
+"Visit Charleston&rsquo;s holiday calendar lists the evenings still ahead: November 27 to 29, December 3 to 6, December 10 to 13, December 16 to 23 and December 26 to 31. The Aquarium also offers a family friendly New Year&rsquo;s Eve at Aquarium Aglow, sold separately."
+],
+"tip": "Check the Aquarium&rsquo;s ticket page for your night before you go, since Aglow runs on select evenings only.",
+"host": [
+"South Carolina Aquarium",
+"https://scaquarium.org/tickets"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Aquarium Aglow at the South Carolina Aquarium in Charleston",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 Aquarium Wharf, Charleston, SC 29401",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "brunch-with-santa-cruise-on-the-charleston-princess-sc",
+"raw_name": "Brunch with Santa Cruise on the Charleston Princess",
+"town": "Charleston",
+"tag": "Santa visit",
+"venue": "Charleston Harbor Tours cruise from Seabreeze Marina",
+"street": "50 Immigration St",
+"loc": "Charleston",
+"zip": "29403",
+"d": [
+[
+"2026-11-28",
+"",
+"",
+"2026-12-20"
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, December 20, 2026 (Sailing dates: November 28 and December 5, 13 and 20.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families",
+"body": [
+"Charleston Harbor Tours runs a Brunch with Santa Cruise aboard the Charleston Princess on November 28 and December 5, 13 and 20, 2026. Santa mingles with guests throughout the cruise, and a keepsake photo with him is included. The host also lists a gourmet buffet brunch, live historic narration and indoor and outdoor seating.",
+"Visit Charleston&rsquo;s holiday calendar lists Seabreeze Marina on Immigration Street as the departure point. Charleston Harbor Tours warns that tours and cruises fill up and asks families to book ahead. Book through the host&rsquo;s online reservation system for current sailings."
+],
+"tip": "Book early, because the host says its holiday cruises fill up.",
+"host": [
+"Charleston Harbor Tours",
+"https://charlestonharbortours.com/holiday-specials/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Brunch with Santa Cruise on the Charleston Princess",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "50 Immigration St, Charleston, SC 29403",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "charleston-christmas-special-at-the-charleston-music-hall-sc",
+"raw_name": "Charleston Christmas Special at the Charleston Music Hall",
+"town": "Charleston",
+"tag": "Holiday show",
+"venue": "Charleston Music Hall",
+"street": "37 John St",
+"loc": "Charleston",
+"zip": "29403",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-16",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Tuesday, December 22, 2026 (11 dates)",
+"cost": "Tickets $46 adults and $23 kids 12 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Charleston Christmas Special is a two hour holiday musical at the Charleston Music Hall, now in its 31st season. Visit Charleston&rsquo;s calendar says it features singers, dancers and musicians, with big dance numbers and comedy, and is suitable for all ages. The producers list the run as December 11 to 22, 2026.",
+"Shows are at 7 pm on most nights, with 2 pm matinees on December 12 and 19 and 3 pm matinees on December 13 and 20. Wednesday, December 16 is billed as Kid&rsquo;s Free Night. Tickets are $46 for adults, $43 for seniors and military, $26 for students and $23 for kids 12 and under."
+],
+"tip": "Look at the December 16 Kid&rsquo;s Free Night if you are bringing several children, and confirm the offer terms when you buy.",
+"host": [
+"Moranz Entertainment",
+"https://bradandjennifermoranz.com/tickets"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Charleston Christmas Special at the Charleston Music Hall",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "37 John St, Charleston, SC 29403",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "charlestons-nutcracker-by-palmetto-city-ballet-at-the-sottile-theatre-sc",
+"raw_name": "Charleston's Nutcracker by Palmetto City Ballet at the Sottile Theatre",
+"town": "Charleston",
+"tag": "Holiday show",
+"venue": "Sottile Theatre",
+"street": "44 George St",
+"loc": "Charleston",
+"zip": "29401",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 18, 2026, 7 pm; Saturday, December 19, 2026, 1 pm, 6 pm; Sunday, December 20, 2026, 1 pm, 6 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Palmetto City Ballet presents Charleston&rsquo;s Nutcracker at the Sottile Theatre on George Street. The company says young Clara meets toy soldiers that spring to life, snowflakes that drift across a moonlit stage and a lively holiday marketplace, in a version with Lowcountry charm for audiences of all ages.",
+"There are five performances: Friday, December 18 at 7 pm, Saturday, December 19 at 1 pm and 6 pm, and Sunday, December 20 at 1 pm and 6 pm. Tickets are sold through the College of Charleston box office. The theatre allows only bottled water in the seating area."
+],
+"tip": "Pick a 1 pm matinee if you want an earlier bedtime for little ones, and park near the St. Philip Street garage.",
+"host": [
+"Palmetto City Ballet",
+"https://cofc.evenue.net/list/PCB"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Charleston&rsquo;s Nutcracker by Palmetto City Ballet at the Sottile Theatre",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "44 George St, Charleston, SC 29401",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "holiday-festival-of-lights-charleston-sc",
+"raw_name": "Holiday Festival of Lights",
+"town": "Charleston",
+"tag": "Holiday lights",
+"venue": "James Island County Park",
+"street": "871 Riverland Drive",
+"loc": "Charleston",
+"zip": "29412",
+"d": [
+[
+"2026-11-13",
+"17:30",
+"",
+"2026-12-31"
+]
+],
+"when": "Friday, November 13, 2026 to Thursday, December 31, 2026 (nightly), 5:30 to 10 pm",
+"cost": "Per vehicle",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families drive and walk among more than 750 illuminated displays and millions of lights, and the festival area offers marshmallow roasting, a giant sand sculpture, gift shops, Santa&rsquo;s Sweet Shoppe and more. Admission is sold per vehicle, with prices that vary by expected crowd level.",
+"Santa visits are free every evening from 6 pm to closing, November 13 through December 23, using a virtual queue that texts you when it is your turn; photo packages cost extra. For a quieter visit, book Mingle with Kringle on December 5 or 12, or the Inclusive Visit with Santa on December 6 or 13 for people with disabilities and their families, with sensory bags and a Santa who signs ASL ($40 per group)."
+],
+"tip": "Buy tickets in advance to save time and money. Sign in with an elf for the Santa queue as soon as you arrive, then explore while you wait.",
+"host": [
+"Charleston County Parks and Recreation Commission",
+"https://holidayfestivaloflights.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Festival of Lights in Charleston",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "871 Riverland Drive, Charleston, SC 29412",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "museum-elves-holiday-workshop-at-the-charleston-museum-sc",
+"raw_name": "Museum Elves Holiday Workshop at the Charleston Museum",
+"town": "Charleston",
+"tag": "Christmas crafts",
+"venue": "The Charleston Museum",
+"street": "360 Meeting St",
+"loc": "Charleston",
+"zip": "29403",
+"d": [
+[
+"2026-12-22",
+"",
+"",
+""
+]
+],
+"when": "Tuesday, December 22, 2026 to Tuesday, December 22, 2026",
+"cost": "$10 for museum members",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Charleston Museum holds its annual Museum Elves Holiday Workshop on Tuesday, December 22, 2026. Children make their own ornaments and decorations to take home while they sip hot chocolate and eat cookies. The museum says the workshop is suitable for all ages.",
+"Reservations are required. The cost is $10 for museum members and $15 for non-members. Families can register online or call the museum at 843 722 2996, extension 236. The museum is at 360 Meeting Street on the Charleston peninsula."
+],
+"tip": "Reserve ahead, since the museum requires reservations for the workshop.",
+"host": [
+"The Charleston Museum",
+"https://www.charlestonmuseum.org/news-events/events/museum-elves-holiday-workshop/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Museum Elves Holiday Workshop at the Charleston Museum",
+"ty": "crafts market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "360 Meeting St, Charleston, SC 29403",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "santa-and-mrs-claus-at-american-gardens-in-charleston-sc",
+"raw_name": "Santa and Mrs. Claus at American Gardens in Charleston",
+"town": "Charleston",
+"tag": "Santa visit",
+"venue": "American Gardens",
+"street": "174 King St",
+"loc": "Charleston",
+"zip": "29401",
+"d": [
+[
+"2026-11-28",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-05",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 1 to 3 pm; Saturday, December 5, 2026, 1 to 3 pm; Saturday, December 12, 2026, 1 to 3 pm; Saturday, December 19, 2026, 1 to 3 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa and Mrs. Claus are at American Gardens, 174 King St in Charleston, from 1 to 3 p.m. on Saturday, Nov 28, 2026. American Gardens lists the visit as a Saturday experience, with dates running through Dec 19.",
+"The park sits on King Street in downtown Charleston, so it fits easily into a day of shopping or a walk through the historic district. The venue&rsquo;s happenings page is the place to check for any ticket or reservation details before heading out, since the host does not list pricing in its summary."
+],
+"tip": "Go early in the 1 to 3 pm window if your child is shy, since the host gives no cap on visit length.",
+"host": [
+"American Gardens",
+"https://americangardenschs.com/happenings/?experienceId=saturdays-santa-mrs-claus-6fc60d0d&previous=/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa and Mrs. Claus at American Gardens in Charleston",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "174 King St, Charleston, SC 29401",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "santa-at-james-island-county-park-mingle-with-kringle-inclusive-charleston-sc",
+"raw_name": "Santa at James Island County Park: Mingle with Kringle, Inclusive Santa and Mrs. Claus Stories",
+"town": "Charleston",
+"tag": "Santa visit",
+"venue": "James Island County Park",
+"street": "871 Riverland Dr",
+"loc": "Charleston",
+"zip": "29412",
+"d": [
+[
+"2026-11-29",
+"",
+"",
+"2026-12-12"
+]
+],
+"when": "Sunday, November 29, 2026, 6 to 10 pm; Saturday, December 5, 2026, 10 am to 3 pm; Sunday, December 6, 2026, 10 am to 12:30 pm (Mingle with Kringle December 5, 10 am to 3 pm; Inclusive Santa December 6, 10 am to 12:30 pm.)",
+"cost": "Mingle with Kringle $85",
+"free": false,
+"ages": "Families; Inclusive Santa for people with disabilities",
+"body": [
+"Mrs. Claus reads Christmas stories at James Island County Park on Sunday, November 29, 2026, as part of the Holiday Festival of Lights. Charleston County Parks lists the storytelling as included with festival admission, with a 6 to 10 p.m. window and no set story time. The park is at 871 Riverland Drive.",
+"Santa has separate daytime visits called Mingle with Kringle on Saturdays, December 5 and 12, in one-hour slots. Those require advance registration, and a registered group of up to 5 gets professional photos with Santa and a pass back to the Festival of Lights at night. Inclusive Santa visits are listed too, so check the county&rsquo;s page for those dates."
+],
+"tip": "Register for a time slot on the park&rsquo;s event page, because both photo sessions limit how many families can visit at once.",
+"host": [
+"Charleston County Park and Recreation Commission",
+"https://www.ccprc.com/event/mingle-with-kringle/603/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa at James Island County Park: Mingle with Kringle, Inclusive Santa and Mrs. Claus Stories in Charleston",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "871 Riverland Dr, Charleston, SC 29412",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "stories-and-stem-snowflake-science-grades-1-5-charleston-sc",
+"raw_name": "Stories & STEM: Snowflake Science! (grades 1-5)",
+"town": "Charleston",
+"tag": "Holiday story time",
+"venue": "Baxter-Patrick James Island Library",
+"street": "Community Room B, 1858 S Grimball Rd",
+"loc": "Charleston",
+"zip": "29412",
+"d": [
+[
+"2026-12-17",
+"15:30",
+"16:30",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 3:30 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Grades 1 to 5",
+"body": [
+"In December the theme is snowflakes: kids learn a new STEM concept through a story and then apply what they heard by becoming snowflake architects, designing and building their own.",
+"The program is aimed at children in grades 1 to 5 and takes place right after school in Community Room B. It is a good fit for curious kids who like to make things and want a little seasonal fun without the sugar rush of a party. The library lists it under its Kids and Families programs, and no fee is mentioned. Kids leave having heard a story and having built something of their own to show for it."
+],
+"tip": "Held right after school on a Thursday; call the branch if you want to check on space before you go.",
+"host": [
+"Charleston County Public Library",
+"https://ccplsc.libcal.com/event/17545260"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Stories &amp; STEM: Snowflake Science. (grades 1-5) in Charleston",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Community Room B, 1858 S Grimball Rd, Charleston, SC 29412",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "the-charleston-santa-at-the-best-friend-train-museum-sc",
+"raw_name": "The Charleston Santa at the Best Friend Train Museum",
+"town": "Charleston",
+"tag": "Santa visit",
+"venue": "The Best Friend Train Museum",
+"street": "23 Ann St",
+"loc": "Charleston",
+"zip": "29403",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-11-28",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-11-29",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-06",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-13",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"16:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 20, 2026 (9 dates)",
+"cost": "Free",
+"free": true,
+"ages": "Families with children",
+"body": [
+"The Charleston Santa visits the Best Friend Train Museum at 23 Ann Street on nine days: November 27, 28 and 29, December 5, 6, 12 and 13, and December 19 and 20, 2026. Reservations are available every 15 minutes from 10 am to 4 pm. There is no charge, and each family gets one free photo with Santa.",
+"The museum sits between the downtown visitor center and the Children&rsquo;s Museum of the Lowcountry. Visitors learn about the Best Friend of Charleston train and are encouraged to bring new, unwrapped toys to help fill the train for Toys for Tots. Reserve one slot per family, not per person."
+],
+"tip": "Reserve a slot online and arrive a few minutes early, since the schedule runs in 15 minute slots.",
+"host": [
+"Explore Charleston and Children&rsquo;s Museum of the Lowcountry",
+"https://thecharlestonsanta.com/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "The Charleston Santa at the Best Friend Train Museum",
+"ty": "santa train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "23 Ann St, Charleston, SC 29403",
+"from": "/christmas-events/charleston-sc"
+},
+{
+"slug": "edisto-beach-christmas-parade-on-palmetto-boulevard-sc",
+"raw_name": "Edisto Beach Christmas Parade on Palmetto Boulevard",
+"town": "Edisto Beach",
+"tag": "Christmas parade",
+"venue": "Edisto Chamber of Commerce and Town of Edisto Beach, Palmetto Boulevard parade route",
+"street": "Edisto Beach",
+"loc": "Edisto Beach",
+"zip": "29438",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 3 pm (Parade steps off at 2 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Edisto Beach Christmas Parade rolls at 2 pm on Saturday, December 12, 2026, down Palmetto Boulevard. The 2026 theme is A Very Vintage Christmas. The Town of Edisto Beach and the Edisto Chamber of Commerce list the parade among the island&rsquo;s Christmas weekend events.",
+"The island guide at EdistoBeach.com says the route runs from the 600 block to the 100 block and describes decorated golf carts, floats, fire trucks and candy for the kids. Parade entry is free for groups that register with the chamber, and admission to watch is free."
+],
+"tip": "Arrive early, because parking along Palmetto Boulevard fills well before the 2 pm start.",
+"host": [
+"Edisto Chamber of Commerce and Town of Edisto Beach",
+"https://members.edistochamber.com/events/details/27th-annual-edisto-christmas-parade-12-12-2026-232"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Edisto Beach Christmas Parade on Palmetto Boulevard",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Edisto Beach, SC 29438",
+"from": "/christmas-events/edisto-beach-sc"
+},
+{
+"slug": "breakfast-with-santa-at-tides-folly-beach-sc",
+"raw_name": "Breakfast with Santa at Tides Folly Beach",
+"town": "Folly Beach",
+"tag": "Santa visit",
+"venue": "Tides Folly Beach",
+"street": "1 Center Street",
+"loc": "Folly Beach",
+"zip": "29439",
+"d": [
+[
+"2026-12-13",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 9 to 11 am (Doors open at 8:45 am. A Saturday, December 12 breakfast is also listed.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Kids with a parent or legal guardian",
+"body": [
+"Tides Folly Beach hosts an oceanfront Breakfast with Santa on Sunday, December 13, 2026, from 9 to 11 am, with doors at 8:45 am. The hotel describes a holiday breakfast, festive treats and a special visit from Santa Claus with the Atlantic Ocean as the backdrop, and kids can share their Christmas wish lists and take photos.",
+"The event is listed for guests under 18 with a parent or legal guardian, and the hotel sells tickets in advance on Eventbrite. Tides lists a second breakfast on Saturday, December 12, at 9 am. The ticket page we read does not print a price, so check the ticket page before you book."
+],
+"tip": "Buy tickets ahead of time on Eventbrite and pick the Saturday or Sunday breakfast that fits your plans.",
+"host": [
+"Tides Folly Beach",
+"https://www.eventbrite.com/e/breakfast-with-santa-at-tides-folly-beach-charleston-sc-tickets-2003170040515"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at Tides Folly Beach",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Center Street, Folly Beach, SC 29439",
+"from": "/christmas-events/folly-beach-sc"
+},
+{
+"slug": "folly-beach-christmas-parade-on-center-street-sc",
+"raw_name": "Folly Beach Christmas Parade on Center Street",
+"town": "Folly Beach",
+"tag": "Christmas parade",
+"venue": "City of Folly Beach, Center Street, downtown Folly Beach",
+"street": "Folly Beach",
+"loc": "Folly Beach",
+"zip": "29439",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon (Parking is cleared and barricades go up from 9 am, and roads are closed by 11:30 am.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Folly Beach Christmas Parade rolls down Center Street at noon on Saturday, December 12, 2026. It is held on the second Saturday of December each year, and the Folly Beach tourism site lists it as free to watch. Floats hand candy and other prizes to kids along the route, and Santa Claus is part of the fun.",
+"Parking along the route is cleared and barricades go up starting at 9 am, and roads are closed by 11:30 am, so plan to arrive early. Groups that want to ride a float register with the City of Folly Beach. Santa also visits Folly River Park the evening before, on Friday, December 11."
+],
+"tip": "Park outside downtown and walk in, since the route is closed to traffic by 11:30 am.",
+"host": [
+"City of Folly Beach",
+"https://follybeach.com/events/folly-beach-christmas-parade/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Folly Beach Christmas Parade on Center Street",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Folly Beach, SC 29439",
+"from": "/christmas-events/folly-beach-sc"
+},
+{
+"slug": "meet-santa-claus-and-shop-santas-shack-folly-beach-sc",
+"raw_name": "Meet Santa Claus and Shop Santa's Shack",
+"town": "Folly Beach",
+"tag": "Santa visit",
+"venue": "Folly River Park",
+"street": "60 Center Street",
+"loc": "Folly Beach",
+"zip": "29439",
+"d": [
+[
+"2026-12-11",
+"17:30",
+"19:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5:30 to 7:30 pm (Families with little ones are encouraged to arrive early.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages; Santa&rsquo;s Shack shopping for ages 12 and under",
+"body": [
+"The City of Folly Beach invites families to meet Santa Claus at Folly River Park, 60 Center Street, on Friday, December 11, 2026, from 5:30 to 7:30 pm. Kids can share their holiday wishes with Santa, and the city encourages families with little ones to arrive early so everyone has plenty of time for a visit.",
+"Children ages 12 and under can also shop at Santa&rsquo;s Shack for the holidays. The listing prints no price for the visit. The evening comes the night before the Folly Beach Christmas Parade, which rolls down Center Street at noon on Saturday, December 12, so families can plan both days together."
+],
+"tip": "Arrive early with little ones so the line does not cut into your visit with Santa.",
+"host": [
+"City of Folly Beach",
+"https://follybeach.com/events/folly-beach-santa-in-the-park/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Meet Santa Claus and Shop Santa&rsquo;s Shack in Folly Beach",
+"ty": "santa market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "60 Center Street, Folly Beach, SC 29439",
+"from": "/christmas-events/folly-beach-sc"
+},
+{
+"slug": "christmas-in-the-creek-parade-goose-creek-sc",
+"raw_name": "Christmas in the Creek Parade",
+"town": "Goose Creek",
+"tag": "Christmas parade",
+"venue": "St. James Avenue",
+"street": "St. James Ave",
+"loc": "Goose Creek",
+"zip": "29445",
+"d": [
+[
+"2026-12-12",
+"09:30",
+"11:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9:30 to 11:30 am",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"James Avenue on a Saturday morning with local floats, groups and businesses.",
+"A morning start makes it one of the easier parades in the Charleston area for toddlers, with no late bedtime involved."
+],
+"tip": "Grab breakfast on the way and claim a curb spot along St. James Avenue by 9 am, and bring a bag in case floats toss candy.",
+"host": [
+"City of Goose Creek Recreation",
+"https://www.goosecreeksc.gov/event/christmas-creek-parade"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas in the Creek Parade in Goose Creek",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "St. James Ave, Goose Creek, SC 29445",
+"from": "/christmas-events/goose-creek-sc"
+},
+{
+"slug": "breakfast-with-santa-at-yeamans-hall-gym-in-hanahan-sc",
+"raw_name": "Breakfast with Santa at Yeamans Hall Gym in Hanahan",
+"town": "Hanahan",
+"tag": "Santa visit",
+"venue": "Yeamans Hall Gym",
+"street": "1253 Yeamans Hall Rd",
+"loc": "Hanahan",
+"zip": "29410",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 to 11 am (Pre-registration is required and spots are limited.)",
+"cost": "$15 per child",
+"free": false,
+"ages": "Ages 1 to 12 with a parent",
+"body": [
+"Hanahan Recreation hosts its annual Breakfast with Santa on Saturday, December 12, 2026, from 9 to 11 am at the Yeamans Hall Gym, 1253 Yeamans Hall Road. The city calls it a morning of pancakes and pajamas, with a holiday breakfast, festive crafts and a special visit and photos with Santa Claus for children ages 1 to 12.",
+"The cost is $15 per child, and each child attends with a parent. Pre-registration is required and spots are limited, so sign up through the Hanahan Recreation registration site before the event. Questions go to the Hanahan Recreation Department at 843 266 0723, extension 1114 or 1115."
+],
+"tip": "Register early on the Hanahan Recreation site, because spots are limited and walk-ups are not mentioned.",
+"host": [
+"City of Hanahan Recreation Department",
+"https://hanahan.recdesk.com"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at Yeamans Hall Gym in Hanahan",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1253 Yeamans Hall Rd, Hanahan, SC 29410",
+"from": "/christmas-events/hanahan-sc"
+},
+{
+"slug": "christmas-tree-lighting-and-holiday-vendor-market-at-hanahan-amphitheater-sc",
+"raw_name": "Christmas Tree Lighting and Holiday Vendor Market at Hanahan Amphitheater",
+"town": "Hanahan",
+"tag": "Santa visit",
+"venue": "Hanahan Amphitheater",
+"street": "3106 Amphitheater Ave",
+"loc": "Hanahan",
+"zip": "29410",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2026-12-11"
+]
+],
+"when": "Friday, December 4, 2026, 5 to 8:30 pm (The vendor market opens at 5 pm and the tree lighting ceremony starts at 6 pm. Rain date: Friday, December 11, 2026.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The City of Hanahan kicks off the holiday season with its annual Holiday Tree Lighting and Vendor Market on Friday, December 4, 2026, at the Hanahan Amphitheater, 3106 Amphitheater Avenue. The vendor market opens at 5 pm, the tree lighting ceremony begins at 6 pm, and the evening runs until 8:30 pm.",
+"Families can enjoy food trucks, pony rides, a festive ride on the Polar Train and other family friendly activities. Santa Claus will be there for a meet and greet and photos, so bring a camera. The city&rsquo;s page does not print a price. If weather interferes, the rain date is Friday, December 11."
+],
+"tip": "Arrive by 5 pm to see the vendor market, the Polar Train and Santa before the tree lights up at 6 pm.",
+"host": [
+"City of Hanahan",
+"https://www.cityofhanahan.com/recreation-parks/page/christmas-tree-lighting-holiday-vendor-market"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Tree Lighting and Holiday Vendor Market at Hanahan Amphitheater",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3106 Amphitheater Ave, Hanahan, SC 29410",
+"from": "/christmas-events/hanahan-sc"
+},
+{
+"slug": "crafternoon-holiday-headwear-edition-at-hanahan-library-sc",
+"raw_name": "Crafternoon Holiday Headwear Edition at Hanahan Library",
+"town": "Hanahan",
+"tag": "Christmas crafts",
+"venue": "Hanahan Library",
+"street": "1216 Old Murray Ct",
+"loc": "Hanahan",
+"zip": "29410",
+"d": [
+[
+"2026-12-16",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 2 to 4 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children and families",
+"body": [
+"The Berkeley County Library System&rsquo;s Hanahan Library hosts Crafternoon, a Holiday Headwear Edition, on Wednesday, December 16, 2026, from 2 to 4 pm in the Activity Room. The listing says kids can use paper plates and their imagination to turn themselves into a snowman, a reindeer or a jolly old elf.",
+"The library files the program under its Children and Family categories, at 1216 Old Murray Court. The calendar entry does not print a price or registration details, so check with the Hanahan branch before you go. The Berkeley County Library System events calendar is the source for these details."
+],
+"tip": "Call or stop by the Hanahan branch ahead of time to ask about supplies and registration, since the listing does not say.",
+"host": [
+"Berkeley County Library System",
+"https://berkeleylibrarysc.libcal.com/event/18102386"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Crafternoon Holiday Headwear Edition at Hanahan Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1216 Old Murray Ct, Hanahan, SC 29410",
+"from": "/christmas-events/hanahan-sc"
+},
+{
+"slug": "breakfast-with-santa-at-indigo-rooftop-in-wild-dunes-isle-of-palms-sc",
+"raw_name": "Breakfast with Santa at Indigo Rooftop in Wild Dunes",
+"town": "Isle of Palms",
+"tag": "Santa visit",
+"venue": "Indigo Rooftop at Wild Dunes Resort",
+"street": "5757 Palm Boulevard",
+"loc": "Isle of Palms",
+"zip": "29451",
+"d": [
+[
+"2026-12-13",
+"08:00",
+"12:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 8 am to noon (Reservation style seatings between 8 am and noon; each seating lasts 90 minutes.)",
+"cost": "Adults 13 and over $55",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wild Dunes Resort serves Breakfast with Santa at Indigo Rooftop on Sunday, December 13, 2026, with reservation style seatings between 8 am and noon. The resort describes a chef prepared breakfast of seasonal favorites, fresh pastries and hearty coastal inspired dishes, and each seating lasts 90 minutes in the warm, inviting atmosphere of the rooftop.",
+"Kids get a visit from Santa Claus with photo opportunities and wish list sharing, and adults can pick from the mimosa bar. Guests may linger afterward for photos and rooftop views. Pricing is $55 for adults 13 and older and $35 for children 4 to 12, with ages 3 and under complimentary, before a 25 percent service charge and 11 percent tax."
+],
+"tip": "Book a seating ahead of time, since each 90 minute seating is reservation style, then stay on the rooftop for photos.",
+"host": [
+"Indigo Rooftop at Wild Dunes Resort",
+"https://www.wilddunesresort.com/resort/events-calendar/?experienceId=breakfast-with-santa-9ef2def1"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Breakfast with Santa at Indigo Rooftop in Wild Dunes in Isle of Palms",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "5757 Palm Boulevard, Isle of Palms, SC 29451",
+"from": "/christmas-events/isle-of-palms-sc"
+},
+{
+"slug": "christmas-stories-with-santas-elves-at-wild-dunes-isle-of-palms-sc",
+"raw_name": "Christmas Stories with Santa's Elves at Wild Dunes",
+"town": "Isle of Palms",
+"tag": "Storytime",
+"venue": "Wild Dunes Resort",
+"street": "5757 Palm Boulevard",
+"loc": "Isle of Palms",
+"zip": "29451",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, (The tourism listing gives no start time; seating is first come, first served, so arrive early.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Christmas Stories at Wild Dunes is a free storytelling event led by Santa&rsquo;s Elves at Wild Dunes Resort on Saturday, December 19, 2026. The Charleston Area Convention and Visitors Bureau lists it on its Christmas in Charleston calendar as a festive way to enjoy the wonder of the season.",
+"Tickets are complimentary, but reservations are required, and seating is first come, first served, so the listing advises arriving early. The listing leaves out the start time and the room, so confirm both with Wild Dunes Resort at 866 359 5593 when you reserve. The resort is at 5757 Palm Boulevard on Isle of Palms."
+],
+"tip": "Reserve your free tickets first, then call the resort for the start time.",
+"host": [
+"Santa&rsquo;s Elves at Wild Dunes Resort",
+"https://www.christmasincharleston.com/events/christmas-stories-at-wild-dunes~28725/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas Stories with Santa&rsquo;s Elves at Wild Dunes in Isle of Palms",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5757 Palm Boulevard, Isle of Palms, SC 29451",
+"from": "/christmas-events/isle-of-palms-sc"
+},
+{
+"slug": "santas-cookie-workshop-at-the-isle-of-palms-recreation-center-sc",
+"raw_name": "Santa's Cookie Workshop at the Isle of Palms Recreation Center",
+"town": "Isle of Palms",
+"tag": "Christmas crafts",
+"venue": "Isle of Palms Recreation Center, Magnolia Room",
+"street": "24 28th Avenue",
+"loc": "Isle of Palms",
+"zip": "29451",
+"d": [
+[
+"2026-12-17",
+"16:00",
+"",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 4 pm (Registration closes December 6 (activity 440002).)",
+"cost": "Free",
+"free": true,
+"ages": "Kids with an adult",
+"body": [
+"Santa&rsquo;s Cookie Workshop is a holiday cookie decorating class run by the City of Isle of Palms Recreation Department on Thursday, December 17, 2026, at 4 pm in the Magnolia Room of the Recreation Center. The city&rsquo;s activity guide lists it as free and says the Recreation Team will help kids decorate holiday cookies.",
+"Children must be accompanied by an adult, and all cookies and supplies are provided. Families register ahead of time under activity number 440002, and the registration deadline is December 6. The Recreation Center is at 24 28th Avenue, and the department takes walk in registrations at the same address."
+],
+"tip": "Register before the December 6 deadline and bring an adult, since kids cannot attend alone.",
+"host": [
+"City of Isle of Palms Recreation Department",
+"https://www.isleofpalms.gov/sites/default/files/uploads/fall-2026-activity-guide.pdf"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa&rsquo;s Cookie Workshop at the Isle of Palms Recreation Center",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "24 28th Avenue, Isle of Palms, SC 29451",
+"from": "/christmas-events/isle-of-palms-sc"
+},
+{
+"slug": "a-christmas-celebration-at-west-farm-moncks-corner-sc",
+"raw_name": "A Christmas Celebration at West Farm",
+"town": "Moncks Corner",
+"tag": "Santa visit",
+"venue": "West Farm Corn Maze",
+"street": "1542 Cooper Store Rd",
+"loc": "Moncks Corner",
+"zip": "29461",
+"d": [
+[
+"2026-12-18",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 10 am to 8 pm; Saturday, December 19, 2026, 10 am to 8 pm; Sunday, December 20, 2026, 10 am to 8 pm (Daytime event from 10 am to 3 pm; separate small evening sessions from 4 to 8 pm with arrival times at 4, 5, 6 or 7 pm.)",
+"cost": "Daytime $15 per person or $40 for up to 4",
+"free": false,
+"ages": "All ages",
+"body": [
+"West Farm hosts A Christmas Celebration on December 18, 19 and 20, 2026, at 1542 Cooper Store Road in Moncks Corner. The daytime event runs from 10 am to 3 pm with Santa visits, pony rides, hayrides, music, snow flurries and The Little Elves&rsquo; Market, where kids shop on their own for gifts under $20, most priced $5 to $10.",
+"Daytime admission is $15 per person or a $40 family bundle for up to four, with pony rides included. A separate evening session from 4 to 8 pm costs $100 per family for up to three children and two adults. It includes a private Santa and Mrs. Claus visit, a lit hayride, a bonfire with hot cocoa and s&rsquo;mores, and a gift for each child."
+],
+"tip": "Buy Santa Dollars with your tickets so kids can shop alone at The Little Elves&rsquo; Market, and tell Santa about your child three days before an evening visit.",
+"host": [
+"West Farm",
+"https://pos.westfarmcornmaze.com/westfarmcornmaze/checkout/default/addtocart/add/349"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Christmas Celebration at West Farm in Moncks Corner",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1542 Cooper Store Rd, Moncks Corner, SC 29461",
+"from": "/christmas-events/moncks-corner-sc"
+},
+{
+"slug": "holiday-in-the-park-moncks-corner-sc",
+"raw_name": "Holiday in the Park",
+"town": "Moncks Corner",
+"tag": "Santa visit",
+"venue": "Celebrate The Season, One Riverwood Drive",
+"street": "1 Riverwood Dr",
+"loc": "Moncks Corner",
+"zip": "29461",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Sunday, December 20, 2026 (6 dates) (Six nights: December 11 to 13 and December 18 to 20, from 6 to 9 pm.)",
+"cost": "$20 per car",
+"free": false,
+"ages": "All ages",
+"body": [
+"Holiday in the Park at One Riverwood Drive in Moncks Corner gives families and friends a place to gather and celebrate the holidays on December 11 to 13 and December 18 to 20, 2026, from 6 to 9 pm. Guests enjoy free visits with Santa Claus, crafts, food, festive activities and a nightly laser show.",
+"Entry includes admission to the Holiday Lights Driving Tour. During Holiday in the Park, standard admission is suspended and premium pricing applies: $20 per car and $40 per bus. Celebrate The Season says the driving tour&rsquo;s proceeds benefit local charities, and no trailers, golf carts or bicycles are permitted."
+],
+"tip": "Visit on one of the six Holiday in the Park nights for Santa, crafts and the laser show, and pay per car.",
+"host": [
+"Celebrate The Season",
+"https://www.celebratetheseason.org/Events/index.aspx"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday in the Park in Moncks Corner",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Riverwood Dr, Moncks Corner, SC 29461",
+"from": "/christmas-events/moncks-corner-sc"
+},
+{
+"slug": "holiday-lights-driving-tour-in-moncks-corner-sc",
+"raw_name": "Holiday Lights Driving Tour in Moncks Corner",
+"town": "Moncks Corner",
+"tag": "Christmas lights",
+"venue": "Celebrate The Season, One Riverwood Drive",
+"street": "1 Riverwood Dr",
+"loc": "Moncks Corner",
+"zip": "29461",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"21:00",
+"2026-12-30"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 30, 2026, 6 to 9 pm (Nightly from 6 to 9 pm. Closed December 24 and 25.)",
+"cost": "$10 per car",
+"free": false,
+"ages": "All ages",
+"body": [
+"Celebrate The Season invites families to hop in the car and follow a picturesque path through thousands of brilliant, twinkling lights at One Riverwood Drive in Moncks Corner. The Holiday Lights Driving Tour runs nightly from 6 to 9 pm from November 27 through December 30, 2026, and is closed on December 24 and 25.",
+"Standard admission is $10 per car and $20 per bus, and proceeds benefit local charities. On the special Holiday in the Park nights, December 11 to 13 and 18 to 20, admission is $20 per car and $40 per bus. To keep the event safe, no trailers, golf carts or bicycles are permitted."
+],
+"tip": "Pay by the car, so fill it with the whole family, and leave trailers, golf carts and bicycles at home.",
+"host": [
+"Celebrate The Season",
+"https://www.celebratetheseason.org/Events/index.aspx"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Lights Driving Tour in Moncks Corner",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Riverwood Dr, Moncks Corner, SC 29461",
+"from": "/christmas-events/moncks-corner-sc"
+},
+{
+"slug": "christmas-at-boone-hall-plantation-mount-pleasant-sc",
+"raw_name": "Christmas at Boone Hall Plantation",
+"town": "Mount Pleasant",
+"tag": "Christmas event",
+"venue": "Boone Hall Plantation and Gardens",
+"street": "1235 Long Point Road",
+"loc": "Mount Pleasant",
+"zip": "29464",
+"d": [
+[
+"2026-12-07",
+"09:00",
+"17:00",
+"2027-01-01"
+]
+],
+"when": "Monday, December 7, 2026 to Friday, January 1, 2027, 9 am to 5 pm (Monday to Saturday 9 am to 5 pm and Sunday noon to 5 pm; closed Christmas Day.)",
+"cost": "$30 adults, $27 seniors, military and AAA, $12 children 6 to 12, free for ages 5 and under with an adult (regular admission)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Boone Hall Plantation and Gardens decorates the plantation mansion and grounds for Christmas from December 7, 2026, through January 1, 2027. The plantation calls it A Traditional Christmas, the classic way the holiday has been celebrated at Boone Hall for many generations, with decorations of every kind inside the house and around the grounds.",
+"Tours of the decorated mansion are included with regular admission, and there is no extra charge. Boone Hall lists adult admission at $30, seniors, military and AAA at $27 and children 6 to 12 at $12, with children 5 and under free with an adult. It is open Monday to Saturday 9 am to 5 pm and Sunday noon to 5 pm, and closed Christmas Day."
+],
+"tip": "Plan about an hour for the mansion tour and leave time to walk the grounds before the 5 pm close.",
+"host": [
+"Boone Hall Plantation and Gardens",
+"https://boonehallplantation.com/special_event/christmas-at-boone-hall-plantation/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas at Boone Hall Plantation in Mount Pleasant",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1235 Long Point Road, Mount Pleasant, SC 29464",
+"from": "/christmas-events/mount-pleasant-sc"
+},
+{
+"slug": "family-christmas-eve-pageant-at-church-of-the-holy-cross-sullivans-island-sc",
+"raw_name": "Family Christmas Eve Pageant at Church of the Holy Cross",
+"town": "Sullivan's Island",
+"tag": "Holiday show",
+"venue": "Church of the Holy Cross",
+"street": "2520 Middle Street",
+"loc": "Sullivan's Island",
+"zip": "29482",
+"d": [
+[
+"2026-12-24",
+"15:15",
+"17:00",
+""
+]
+],
+"when": "Thursday, December 24, 2026, 3:15 to 5 pm (Arrive at 3:15 pm to receive a costume; the pageant with communion starts at 4 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Kids of all ages; nursery care for ages 4 and under",
+"body": [
+"Church of the Holy Cross on Sullivan&rsquo;s Island invites kids of all ages to help tell the story of Jesus&rsquo; birth in its Christmas Eve pageant on Thursday, December 24, 2026. Children arrive at 3:15 pm to receive a costume, and the pageant with communion begins at 4 pm in the church.",
+"The church asks families to register for the pageant on its Christmas page, and it provides nursery care for children ages 4 and under. Two later services, a 7 pm service in the main sanctuary and an 11 pm candlelight service in the historic chapel, do not offer childcare, so the 4 pm pageant is the one set up for young children."
+],
+"tip": "Register on the church&rsquo;s Christmas page ahead of time and arrive at 3:15 pm so your child can pick out a costume.",
+"host": [
+"Church of the Holy Cross",
+"https://www.holycross.net/christmas"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Family Christmas Eve Pageant at Church of the Holy Cross in Sullivan&rsquo;s Island",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2520 Middle Street, Sullivan's Island, SC 29482",
+"from": "/christmas-events/mount-pleasant-sc"
+},
+{
+"slug": "ice-skating-on-the-point-at-charleston-harbor-resort-mount-pleasant-sc",
+"raw_name": "Ice Skating on the Point at Charleston Harbor Resort",
+"town": "Mount Pleasant",
+"tag": "Christmas event",
+"venue": "Charleston Harbor Resort and Marina",
+"street": "20 Patriots Point Road",
+"loc": "Mount Pleasant",
+"zip": "29464",
+"d": [
+[
+"2026-11-26",
+"14:00",
+"20:00",
+"2027-01-18"
+]
+],
+"when": "Thursday, November 26, 2026 to Monday, January 18, 2027, 2 to 8 pm (The calendar lists 2 to 8 pm for the Thanksgiving Day opening; the rink runs from November 26 to January 18 and reservations are required.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Charleston Harbor Resort and Marina opens a synthetic ice skating rink on the Point, overlooking Charleston Harbor and the USS Yorktown. Experience Mount Pleasant lists it from Thanksgiving Day, November 26, 2026, through January 18, 2027, and describes seasonal music, hot cocoa and twinkling lights around the rink.",
+"Reservations are required, and the resort takes questions at 843 856 0028. Experience Mount Pleasant notes that the rink is run by the resort and not by the town, so ask the resort about prices, skate sizes and session times. The calendar entry for opening day shows 2 to 8 pm, and the resort lists a fire pit and s&rsquo;mores nearby."
+],
+"tip": "Book your session before you go, because the rink takes reservations only.",
+"host": [
+"Charleston Harbor Resort and Marina",
+"https://experiencemountpleasant.com/event/ice-skating-by-the-shore/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Ice Skating on the Point at Charleston Harbor Resort in Mount Pleasant",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "20 Patriots Point Road, Mount Pleasant, SC 29464",
+"from": "/christmas-events/mount-pleasant-sc"
+},
+{
+"slug": "karaoke-and-coloring-mount-pleasant-sc",
+"raw_name": "Karaoke and Coloring",
+"town": "Mount Pleasant",
+"tag": "Holiday crafts",
+"venue": "Village Library",
+"street": "430 Whilden St",
+"loc": "Mount Pleasant",
+"zip": "29464",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "All Ages, Kids and Families",
+"body": [
+"Families can take the mic to sing a holiday favorite, or simply listen while they enjoy hot cocoa and coloring.",
+"It is open to all ages, so it works for toddlers who want to color, school age kids who want to perform and grown ups who just want a cozy morning out. The two hour window means families can drop in for a song or two and move on with the rest of their weekend. No fee or registration is listed. Shy singers are welcome to stick with the coloring table, and the low key format suits kids who find big holiday crowds overwhelming."
+],
+"tip": "Drop in any time during the two hours; no registration is listed.",
+"host": [
+"Charleston County Public Library",
+"https://ccplsc.libcal.com/event/17838736"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Karaoke and Coloring in Mount Pleasant",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "430 Whilden St, Mount Pleasant, SC 29464",
+"from": "/christmas-events/mount-pleasant-sc"
+},
+{
+"slug": "mount-pleasant-christmas-light-parade-sc",
+"raw_name": "Mount Pleasant Christmas Light Parade",
+"town": "Mount Pleasant",
+"tag": "Lighted parade",
+"venue": "Coleman Boulevard parade route",
+"street": "Coleman Blvd",
+"loc": "Mount Pleasant",
+"zip": "29464",
+"d": [
+[
+"2026-12-13",
+"17:30",
+"20:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 5:30 to 8 pm",
+"cost": "Free to watch",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa closes the parade riding a Mount Pleasant firetruck, which is the moment most little ones wait for along the curb."
+],
+"tip": "Coleman Boulevard closes from 4 pm for lineup and the Ravenel Bridge off-ramp closes at 5 pm, so park on a side street early and walk in.",
+"host": [
+"Town of Mount Pleasant",
+"https://experiencemountpleasant.com/event/mount-pleasant-christmas-light-parade"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Mount Pleasant Christmas Light Parade",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Coleman Blvd, Mount Pleasant, SC 29464",
+"from": "/christmas-events/mount-pleasant-sc"
+},
+{
+"slug": "mount-pleasant-holiday-market-and-craft-show-sc",
+"raw_name": "Mount Pleasant Holiday Market and Craft Show",
+"town": "Mount Pleasant",
+"tag": "Holiday market",
+"venue": "Mount Pleasant Farmers Market Pavilion",
+"street": "645 Coleman Blvd",
+"loc": "Mount Pleasant",
+"zip": "29464",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 4 pm",
+"cost": "Free admission and free parking",
+"free": true,
+"ages": "All ages",
+"body": [
+"Kids get balloon art, caricature drawings, live entertainment and a visit from Santa, and both admission and parking are free."
+],
+"tip": "Come early for Santa and the balloon artist, then head back to Coleman Boulevard the next evening for the Christmas Light Parade.",
+"host": [
+"Town of Mount Pleasant",
+"https://experiencemountpleasant.com/?p=2859"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Mount Pleasant Holiday Market and Craft Show",
+"ty": "show crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "645 Coleman Blvd, Mount Pleasant, SC 29464",
+"from": "/christmas-events/mount-pleasant-sc"
+},
+{
+"slug": "ornament-craft-mount-pleasant-sc",
+"raw_name": "Ornament Craft",
+"town": "Mount Pleasant",
+"tag": "Holiday crafts",
+"venue": "Village Library",
+"street": "430 Whilden St",
+"loc": "Mount Pleasant",
+"zip": "29464",
+"d": [
+[
+"2026-12-15",
+"15:00",
+"16:00",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 3 to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "Kids and Families",
+"body": [
+"It is a simple, one hour craft session held in the late afternoon, which makes it an easy stop after school or before dinner.",
+"The program is listed for kids and families, so younger children can join with a grown up&rsquo;s help while older kids work on their own. Kids head home with a handmade ornament for the tree or to give as a gift to a grandparent or teacher. No fee is listed on the library calendar. The Village branch is a smaller neighborhood library, so it can be a calmer setting than a big holiday event. Ask staff at the desk if you are unsure where the craft is set up."
+],
+"tip": "The program is listed for kids and families, so younger children can join with a grown up&rsquo;s help while older kids work on their own.",
+"host": [
+"Charleston County Public Library",
+"https://ccplsc.libcal.com/event/17838760"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Ornament Craft in Mount Pleasant",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "430 Whilden St, Mount Pleasant, SC 29464",
+"from": "/christmas-events/mount-pleasant-sc"
+},
+{
+"slug": "photos-with-santa-claus-at-mount-pleasant-towne-centre-sc",
+"raw_name": "Photos with Santa Claus at Mount Pleasant Towne Centre",
+"town": "Mount Pleasant",
+"tag": "Santa visit",
+"venue": "The North Pole at Mount Pleasant Towne Centre",
+"street": "1312 Theater Drive",
+"loc": "Mount Pleasant",
+"zip": "29464",
+"d": [
+[
+"2026-11-27",
+"12:00",
+"20:00",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026, noon to 8 pm (Hours change by date: Monday to Thursday 3 to 8 pm, Friday and Saturday noon to 8 pm and Sunday noon to 5 pm through December 10; daily from December 11, opening at 11 am from December 18 and closing at 5 pm on December 24. Pet photos are every Monday.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa Claus sits at The North Pole, a photo set at Mount Pleasant Towne Centre, from November 27 through December 24, 2026. Families can have a professional photo taken with Santa, and pets are welcome on Mondays. Every child receives a free chocolate pop from Sweet Julep&rsquo;s Candy and Gifts, according to Towne Centre.",
+"The North Pole is at 1312 Theater Drive, next to Stella Nova Salon and across from The Wine Cellar. Towne Centre invites families to reserve a time through its photo partner, VIP Holiday Photos. Daily hours vary, with short breaks each afternoon, so check the hours before you go and arrive a little early for your slot."
+],
+"tip": "Reserve a time slot first, and plan around the afternoon break when Santa steps away.",
+"host": [
+"Mount Pleasant Towne Centre",
+"https://www.mtpleasanttownecentre.com/events/photos-with-santa-claus/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa Claus at Mount Pleasant Towne Centre",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1312 Theater Drive, Mount Pleasant, SC 29464",
+"from": "/christmas-events/mount-pleasant-sc"
+},
+{
+"slug": "holy-city-christmas-at-holy-city-brewing-north-charleston-sc",
+"raw_name": "Holy City Christmas at Holy City Brewing",
+"town": "North Charleston",
+"tag": "Santa visit",
+"venue": "Holy City Brewing",
+"street": "1021 Aragon Ave",
+"loc": "North Charleston",
+"zip": "29405",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-20"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 20, 2026, 6 pm (Runs on select nights from November 27 to December 20. The ticket page shows timed arrival slots, for example 6 pm on opening night.)",
+"cost": "From $21.99",
+"free": false,
+"ages": "All ages",
+"body": [
+"Holy City Christmas, presented by Southern Screams at Holy City Brewing, is a walkthrough of Santa&rsquo;s workshop for the whole family. Guests meet festive characters including elves, Mrs. Claus and Santa himself, enjoy complimentary treats and gifts along the way, and feel real snow effects. It runs on select nights from November 27 to December 20, 2026.",
+"Tickets use timed entry. You pick an arrival slot, check in at Holy City Brewing, 1021 Aragon Avenue, and enjoy the brewery while the team gets the wonder ready. A text message tells you when it is your family&rsquo;s turn, so there is no standing in line. Tickets start at $21.99 and are not refundable, though they can be moved if weather cancels a night."
+],
+"tip": "Arrive at your slot time and watch your phone for the text that tells you when to enter.",
+"host": [
+"Southern Screams",
+"https://app.gopassage.com/events/holycitychristmas2026"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holy City Christmas at Holy City Brewing in North Charleston",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1021 Aragon Ave, North Charleston, SC 29405",
+"from": "/christmas-events/north-charleston-sc"
+},
+{
+"slug": "nutcracker-magical-christmas-ballet-north-charleston-sc",
+"raw_name": "Nutcracker Magical Christmas Ballet",
+"town": "North Charleston",
+"tag": "Holiday show",
+"venue": "North Charleston Performing Arts Center",
+"street": "5001 Coliseum Dr",
+"loc": "North Charleston",
+"zip": "29418",
+"d": [
+[
+"2026-12-26",
+"15:00",
+"",
+""
+]
+],
+"when": "Saturday, December 26, 2026, 3 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"NUTCRACKER Magical Christmas Ballet plays at the North Charleston Performing Arts Center on Saturday, December 26, 2026, at 3 pm. The venue describes an international cast, whimsical puppetry, and opulent costumes and sets hand-crafted by the finest artisans of Europe, all set to Tchaikovsky&rsquo;s timeless score.",
+"The venue invites families to share the joy of the ballet and calls it a spectacular holiday experience. Its event page does not print ticket prices, so check the box office before you buy. Large bags are discouraged at the Coliseum and Performing Arts Center, which allows clear bags, small clutches and diaper bags for families with infants and toddlers."
+],
+"tip": "Leave large bags at home and bring a clear bag or small clutch, or a diaper bag if you have an infant or toddler.",
+"host": [
+"North Charleston Coliseum &amp; Performing Arts Center",
+"https://www.northcharlestoncoliseumpac.com/events/detail/nutcracker-magical-christmas-ballet-4"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Nutcracker Magical Christmas Ballet in North Charleston",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "5001 Coliseum Dr, North Charleston, SC 29418",
+"from": "/christmas-events/north-charleston-sc"
+},
+{
+"slug": "breakfast-with-santa-summerville-sc",
+"raw_name": "Breakfast with Santa",
+"town": "Summerville",
+"tag": "Breakfast with Santa",
+"venue": "Rollins Edwards Community Center",
+"street": "301 N Hickory St",
+"loc": "Summerville",
+"zip": "29483",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026",
+"cost": "$10 per family, registration required",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families select their own time frame when they register, so they can enjoy breakfast and meet Santa without worrying about crowds.",
+"The event takes place at the Rollins Edwards Community Center on North Hickory Street, and the cost is $10 per family rather than per person, which makes it one of the more affordable Santa breakfasts in the area. Registration is required in advance through the town&rsquo;s activities catalog. Because time slots are chosen ahead, it is a good pick for families with toddlers or kids who do not do well waiting in a long Santa line at a mall or festival. Watch the activities catalog for the available time slots."
+],
+"tip": "Register in advance through the town&rsquo;s activities catalog and pick a time slot that fits nap schedules.",
+"host": [
+"Town of Summerville Parks and Recreation",
+"https://www.summervillesc.gov/Calendar.aspx?EID=2045"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa in Summerville",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "301 N Hickory St, Summerville, SC 29483",
+"from": "/christmas-events/summerville-sc"
+},
+{
+"slug": "christmas-movie-extravaganza-at-sangaree-library-summerville-sc",
+"raw_name": "Christmas Movie Extravaganza at Sangaree Library",
+"town": "Summerville",
+"tag": "Christmas event",
+"venue": "Sangaree Library",
+"street": "595 Sangaree Pkwy",
+"loc": "Summerville",
+"zip": "29486",
+"d": [
+[
+"2026-12-23",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 1 to 4 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children, families and teens",
+"body": [
+"Sangaree Library, part of the Berkeley County Library System, hosts a Christmas Movie Extravaganza on Wednesday, December 23, 2026, from 1 to 4 pm. The library invites families and friends to put on their coziest holiday pajamas for a festive afternoon screening with popcorn and treats.",
+"The event is listed under the library&rsquo;s Children, Family and Teen categories at 595 Sangaree Parkway in Summerville. The listing does not name the movie or print a price or registration details, so check with the library before you go. The Berkeley County Library System events calendar is the source for these details."
+],
+"tip": "Wear your coziest holiday pajamas, which the library suggests, and check with the branch about the movie title and registration.",
+"host": [
+"Berkeley County Library System",
+"https://berkeleylibrarysc.libcal.com/event/18065872"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Movie Extravaganza at Sangaree Library in Summerville",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "595 Sangaree Pkwy, Summerville, SC 29486",
+"from": "/christmas-events/summerville-sc"
+},
+{
+"slug": "christmas-ornament-bar-summerville-sc",
+"raw_name": "Christmas Ornament Bar",
+"town": "Summerville",
+"tag": "Holiday crafts",
+"venue": "Luxe Bar & Bistro",
+"street": "1430 Central Ave",
+"loc": "Summerville",
+"zip": "29483",
+"d": [
+[
+"2026-12-20",
+"15:00",
+"17:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 3 to 5 pm (Drop in anytime between 3:00 and 5:00 pm.)",
+"cost": "$25 per person, two ornaments included",
+"free": false,
+"ages": "All ages",
+"body": [
+"Each person chooses two wooden ornaments and decorates them any way they like, with help nearby when needed. Designs range from traditional Christmas to Lowcountry themes such as palmetto trees and sand dollars.",
+"It is Sunday, December 20, 2026, and you can drop in anytime between 3:00 and 5:00 pm. Registration is $25 per person and covers two ornaments and all supplies; extra blanks are sold at the event, and engraved personalization has to be pre-ordered at registration for an added fee. Food and drinks from Luxe are bought separately, and spaces are limited."
+],
+"tip": "Shapes and pre-engraved designs last only while supplies do, so come close to 3:00 pm if your kids will care about getting a particular one. If you want a name engraved, order it when you register, because it cannot be added on the day.",
+"host": [
+"Rustic Chic Color",
+"https://rusticchiccolor.com/products/christmas-ornament-bar-%EF%BF%BD"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Ornament Bar in Summerville",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1430 Central Ave, Summerville, SC 29483",
+"from": "/christmas-events/summerville-sc"
+},
+{
+"slug": "free-santa-pictures-at-tweedle-beedle-in-nexton-square-summerville-sc",
+"raw_name": "Free Santa Pictures at Tweedle Beedle in Nexton Square",
+"town": "Summerville",
+"tag": "Santa visit",
+"venue": "Tweedle Beedle, Nexton Square",
+"street": "204 Front St",
+"loc": "Summerville",
+"zip": "29486",
+"d": [
+[
+"2026-12-02",
+"15:30",
+"17:30",
+""
+],
+[
+"2026-12-09",
+"15:30",
+"17:30",
+""
+],
+[
+"2026-12-16",
+"15:30",
+"17:30",
+""
+],
+[
+"2026-12-23",
+"15:30",
+"17:30",
+""
+]
+],
+"when": "Wednesday, December 2, 2026, 3:30 to 5:30 pm; Wednesday, December 9, 2026, 3:30 to 5:30 pm; Wednesday, December 16, 2026, 3:30 to 5:30 pm; Wednesday, December 23, 2026, 3:30 to 5:30 pm (Every Wednesday in December: December 2, 9, 16 and 23.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Tweedle Beedle, a children&rsquo;s shop in Nexton Square, welcomes Santa Claus every Wednesday in December from 3:30 to 5:30 pm, on December 2, 9, 16 and 23, 2026. Visits and pictures are completely free, with no tickets and no admission fees. The shop says it has welcomed the very same Santa every Christmas since it opened in 2020.",
+"Children can share their Christmas wishes with Santa and make a holiday memory at 204 Front Street. The listing comes from the Visit Summerville events calendar, which says Santa makes four special visits this December. Because the visits repeat each Wednesday, families can pick the week that fits their schedule."
+],
+"tip": "Pick any of the four Wednesdays between 3:30 and 5:30 pm, since the visits and pictures are free all four weeks.",
+"host": [
+"Tweedle Beedle",
+"https://tockify.com/visit.summerville/detail/2059/1796243400000"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Free Santa Pictures at Tweedle Beedle in Nexton Square in Summerville",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "204 Front St, Summerville, SC 29486",
+"from": "/christmas-events/summerville-sc"
+},
+{
+"slug": "irving-berlins-white-christmas-at-the-flowertown-players-summerville-sc",
+"raw_name": "Irving Berlin's White Christmas at The Flowertown Players",
+"town": "Summerville",
+"tag": "Holiday show",
+"venue": "The Flowertown Players",
+"street": "133 S Main St",
+"loc": "Summerville",
+"zip": "29483",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2026-12-20"
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 20, 2026, 7:30 pm (Opens Friday, December 4 at 7:30 pm and closes Sunday, December 20 at 3 pm. Check the Flowertown Players&rsquo; show page for each performance.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Flowertown Players present Irving Berlin&rsquo;s White Christmas at 133 South Main Street in Summerville, opening Friday, December 4, 2026, at 7:30 pm and running through Sunday, December 20, at 3 pm. The classic Christmas musical follows two Army veterans with a song and dance act who chase a pair of singing sisters to a Vermont lodge.",
+"The score includes Blue Skies, I Love a Piano, How Deep Is the Ocean and the title song. The theatre calls the show an uplifting, wholesome musical that will delight audiences of all ages. Tickets are sold through the Flowertown Players&rsquo; show page, and the Visit Summerville events calendar lists the show too."
+],
+"tip": "Open the Flowertown Players&rsquo; show page to pick a performance, since the run goes from December 4 to December 20.",
+"host": [
+"The Flowertown Players",
+"https://www.flowertownplayers.org/white-christmas/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Irving Berlin&rsquo;s White Christmas at The Flowertown Players in Summerville",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "133 S Main St, Summerville, SC 29483",
+"from": "/christmas-events/summerville-sc"
+},
+{
+"slug": "santa-snow-and-baby-animals-at-luxe-bar-and-bistro-summerville-sc",
+"raw_name": "Santa, Snow and Baby Animals at Luxe Bar and Bistro",
+"town": "Summerville",
+"tag": "Santa visit",
+"venue": "Luxe Bar and Bistro",
+"street": "1430 Central Ave",
+"loc": "Summerville",
+"zip": "29483",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 1 pm",
+"cost": "From $5",
+"free": false,
+"ages": "All ages",
+"body": [
+"Luxe Bar and Bistro at 1430 Central Avenue turns into a Christmas wonderland on Saturday, December 12, 2026, from 11 am to 1 pm. Guests can meet Santa and Mrs. Claus, play in a festive snowfall once each hour, and see farm animals from Crosswind Farms, including a baby capybara, kangaroos, a Highland cow and a festive llama.",
+"A $5 walk around ticket lets you see the animals from outside the pens. A $10 baby animal package adds the baby animal area and a feed cup, and a $25 deluxe package adds petting zoo entry plus two picks. The $45 do it all package includes holding a baby kangaroo and making a holiday stuffed animal."
+],
+"tip": "Choose a package before you go, since the animal encounters and the holiday stuffed animal workshop are tied to the paid options.",
+"host": [
+"Luxe Bar and Bistro",
+"https://luxesummerville.com/summerville-luxe-bar-and-bistro-events"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa, Snow and Baby Animals at Luxe Bar and Bistro in Summerville",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1430 Central Ave, Summerville, SC 29483",
+"from": "/christmas-events/summerville-sc"
+},
+{
+"slug": "summerville-christmas-parade-sc",
+"raw_name": "Summerville Christmas Parade",
+"town": "Summerville",
+"tag": "Holiday parade",
+"venue": "Town of Summerville, Downtown Summerville",
+"street": "Summerville",
+"loc": "Summerville",
+"zip": "29483",
+"d": [
+[
+"2026-12-13",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 2 to 4 pm",
+"cost": "Free to watch",
+"free": true,
+"ages": "All ages",
+"body": [
+"The daytime schedule from 2 to 4 pm makes it an easy parade for younger kids who would struggle with a late evening event.",
+"Barricades go up around downtown from 10 am to 5 pm, with police and fire crews redirecting traffic, so families should plan parking and walking routes ahead of time. The same day, the town calendar also lists a Christmas Parade Artisan Market downtown from 11 am to 4 pm, which can fill the time before the parade starts. Bring chairs or a blanket and arrive early to find a good curbside spot along the route. It is a relaxed, daytime way to see a holiday parade with little ones."
+],
+"tip": "Downtown streets are barricaded from 10 am to 5 pm, so park early and walk in.",
+"host": [
+"Town of Summerville",
+"https://www.summervillesc.gov/Calendar.aspx?EID=2082"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Summerville Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Summerville, SC 29483",
+"from": "/christmas-events/summerville-sc"
+}
+],
+"/south-carolina-events/midlands/best-christmas-activities": [
+{
+"slug": "christmas-cookie-decorating-columbia-sc",
+"raw_name": "Christmas Cookie Decorating",
+"town": "Columbia",
+"tag": "Holiday crafts",
+"venue": "Richland Library Edgewood",
+"street": "2101 Oak St",
+"loc": "Columbia",
+"zip": "29204",
+"d": [
+[
+"2026-12-12",
+"14:30",
+"16:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2:30 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families",
+"body": [
+"Participants decorate sugar and gingerbread cookies while a classic holiday film plays, How the Grinch Stole Christmas, which the library lists as rated PG and about an hour and 45 minutes long.",
+"The event runs from 2:30 to 4:30 pm on Saturday, December 12, in the Edgewood Meeting Room, and the library lists it for adults, parents and families. No registration is shown. Families who need an accommodation can use the library&rsquo;s ADA request form at least two weeks ahead, and branch staff can answer questions at 803.509.8355. Edgewood is a central Columbia branch on Oak Street, which makes this an easy Saturday stop for families in the city."
+],
+"tip": "The movie is rated PG, so it suits school age kids best. Call the Edgewood branch at 803.509.8355 with questions.",
+"host": [
+"Richland Library",
+"https://www.richlandlibrary.com/event/2026-12-12/christmas-cookie-decorating"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Cookie Decorating in Columbia",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2101 Oak St, Columbia, SC 29204",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "family-palooza-holiday-cookie-party-lexington-sc",
+"raw_name": "Family Palooza: Holiday Cookie Party",
+"town": "Lexington",
+"tag": "Holiday crafts",
+"venue": "Lexington Main Library",
+"street": "5440 Augusta Rd",
+"loc": "Lexington",
+"zip": "29072",
+"d": [
+[
+"2026-12-21",
+"15:00",
+"17:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 3 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families with children",
+"body": [
+"Families can decorate cookies, play games and try other hands on holiday activities at their own pace any time between 3 and 5 pm.",
+"The event is part of the library&rsquo;s Family Palooza series for families with children of all ages, and no registration is listed. Because it is drop in, it works well for families juggling different nap or work schedules during the first week of winter break. Plan for a sugar boost and a bit of mess. The main library is at 5440 Augusta Road in Lexington, and it hosts several other kid friendly holiday programs in December."
+],
+"tip": "It is drop in, so come any time between 3 and 5 pm.",
+"host": [
+"Lexington County Public Library",
+"https://lexcolibrary.libcal.com/event/17034710"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Palooza: Holiday Cookie Party in Lexington",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5440 Augusta Rd, Lexington, SC 29072",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "family-palooza-santa-visit-at-gaston-library-sc",
+"raw_name": "Family Palooza: Santa Visit at Gaston Library",
+"town": "Gaston",
+"tag": "Santa visit",
+"venue": "Gaston Branch Library",
+"street": "214 S Main St",
+"loc": "Gaston",
+"zip": "29053",
+"d": [
+[
+"2026-12-16",
+"17:30",
+"18:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 5:30 to 6:30 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families with children",
+"body": [
+"Lexington County Public Library invites families with children to meet Santa at the Gaston Branch. Kids share their wish list and snap a festive photo.",
+"The event is part of the library&rsquo;s Family Palooza holiday series and runs one hour on a Wednesday evening."
+],
+"tip": "Bring a camera, since the host encourages a festive photo with Santa.",
+"host": [
+"Lexington County Public Library",
+"https://lexcolibrary.libcal.com/event/17111419"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Family Palooza: Santa Visit at Gaston Library",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "214 S Main St, Gaston, SC 29053",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "family-palooza-visit-with-santa-west-columbia-sc",
+"raw_name": "Family Palooza: Visit With Santa",
+"town": "West Columbia",
+"tag": "Santa visit",
+"venue": "South Congaree-Pine Ridge Branch Library",
+"street": "200 Sunset Dr",
+"loc": "West Columbia",
+"zip": "29172",
+"d": [
+[
+"2026-12-11",
+"15:30",
+"17:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 3:30 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families with children",
+"body": [
+"Families can meet him, share wishes and take photos their own way, so bring a camera or phone and skip the photo package lines found at malls.",
+"The visit runs from 3:30 to 5 pm on Friday, December 11, and is part of the library&rsquo;s Family Palooza series for families with children. No registration is listed, so families can drop in during the window. It is a relaxed option for younger children who do better with a shorter wait in a quieter setting. Families who live in Cayce, West Columbia or Lexington are within a short drive, and this is one of several free Santa visits the county library system offers in December."
+],
+"tip": "Bring your own camera or phone, since families take their own photos with Santa.",
+"host": [
+"Lexington County Public Library",
+"https://lexcolibrary.libcal.com/event/17031395"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Palooza: Visit With Santa in West Columbia",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "200 Sunset Dr, West Columbia, SC 29172",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "fireflies-holiday-lights-columbia-sc",
+"raw_name": "Fireflies Holiday Lights",
+"town": "Columbia",
+"tag": "Christmas lights",
+"venue": "1640 Freed St",
+"street": "1640 Freed St",
+"loc": "Columbia",
+"zip": "29201",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-11-29",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-11-30",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-01",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-02",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-03",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-07",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-08",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-09",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-10",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-14",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-15",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-16",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-21",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-24",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-27",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-28",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-29",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-30",
+"18:00",
+"21:00",
+""
+],
+[
+"2026-12-31",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 31, 2026 (34 dates) (Open every night from 6 to 9 pm, with last entry at 8:30 pm. It closes on Thanksgiving and Christmas Day, and New Year&rsquo;s Eve hours are 5 to 8 pm. The run continues to January 3.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Fireflies Holiday Lights fills the Columbia Fireflies&rsquo; ballpark with more than 2 million lights each night from November 20 through January 3. The show is open from 6 to 9 pm, with a Santa visit and a scavenger hunt for a prize.",
+"Kids can make a holiday craft at Santa&rsquo;s Workshop in the stadium conference room and ride the Fireflies Express train for $5 a rider. The train is for children 12 and under, and little ones under 4 need an adult with them."
+],
+"tip": "The train runs only during light hours and fills first come first served, so ride early in the evening.",
+"host": [
+"Fireflies Holiday Lights",
+"https://www.firefliesholidaylights.com"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Fireflies Holiday Lights in Columbia",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1640 Freed St, Columbia, SC 29201",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "hollys-festive-fiasco-lexington-sc",
+"raw_name": "Holly's Festive Fiasco",
+"town": "Lexington",
+"tag": "Holiday show",
+"venue": "Lexington Main Library",
+"street": "5440 Augusta Rd",
+"loc": "Lexington",
+"zip": "29072",
+"d": [
+[
+"2026-12-19",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 2 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "Grades K to 5",
+"body": [
+"This hour long holiday show from Porkchop Productions promises big laughs, silly costumes and a message about believing in yourself, and it is aimed at children in kindergarten through fifth grade.",
+"Lexington County Public Library is touring the show to many of its branches this December, so families can pick the date and location that fits best. The library calendar lists it as a live performance with no registration step, and it is a library program, so there is no ticket to buy. Arrive a few minutes early to get a good seat, since popular branch shows can fill the room. This listing is for the Lexington Main Library on Augusta Road, the last Saturday show before Christmas."
+],
+"tip": "The show runs about an hour and is aimed at grades K to 5. Arrive a little early for seats.",
+"host": [
+"Lexington County Public Library",
+"https://lexcolibrary.libcal.com/event/17732060"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holly&rsquo;s Festive Fiasco in Lexington",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5440 Augusta Rd, Lexington, SC 29072",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "homeschool-hub-island-of-misfit-toys-lexington-sc",
+"raw_name": "Homeschool Hub: Island of Misfit Toys",
+"town": "Lexington",
+"tag": "Holiday crafts",
+"venue": "Lexington Main Library",
+"street": "5440 Augusta Rd",
+"loc": "Lexington",
+"zip": "29072",
+"d": [
+[
+"2026-12-10",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 6 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families with children",
+"body": [
+"Everyone is encouraged to wear their ugliest holiday sweater, and kids get to celebrate creativity by making their own toys inspired by a classic holiday story.",
+"The program runs from 6 to 7 pm on Thursday, December 10. Although it sits in the homeschool series, the library lists it for families with children in general, and no registration is shown on the calendar. The evening time makes it workable for school families too. Ugly sweaters are optional. The library is at 5440 Augusta Road in Lexington, and families who enjoy crafty evenings will find several more holiday programs at the main library this month."
+],
+"tip": "Wear an ugly sweater if you have one. Open to all families, not only homeschoolers.",
+"host": [
+"Lexington County Public Library",
+"https://lexcolibrary.libcal.com/event/17034676"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Homeschool Hub: Island of Misfit Toys in Lexington",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5440 Augusta Rd, Lexington, SC 29072",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "santa-saturdays-columbia-sc",
+"raw_name": "Santa Saturdays",
+"town": "Columbia",
+"tag": "Santa visit",
+"venue": "South Carolina State Museum",
+"street": "301 Gervais St",
+"loc": "Columbia",
+"zip": "29201",
+"d": [
+[
+"2026-11-28",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-05",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "Sat November 28, Sat December 5, Sat December 12 and Sat December 19, 2026, 11 am to 3 pm",
+"cost": "Included with admission: $13 adults, $10 ages 3 to 12, under 3 free",
+"free": false,
+"ages": "Suitable for all ages",
+"body": [
+"Santa Saturdays at the South Carolina State Museum run on four Saturdays in 2026: Nov 28, Dec 5, Dec 12 and Dec 19, from 11 a.m. to 3 p.m. The Santa meet-and-greet comes with regular museum admission, so kids see Santa and the rest of the building on one ticket.",
+"The museum is housed in a former textile mill at 301 Gervais St, across four floors of exhibits. The Saturday lineup also lists Rudolph the Red-Nosed Reindeer 4D and the planetarium show Aroura, but those two carry an extra charge on top of admission. Children 3 to 12 pay $10, adults 13 to 61 pay $13, seniors pay $11, and infants 2 and under and museum members get in free."
+],
+"tip": "Santa is included with admission, but the Rudolph 4D film and planetarium show cost extra. Children 2 and under are free.",
+"host": [
+"South Carolina State Museum",
+"https://scmuseum.org/events/santa-saturday"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Saturdays in Columbia",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "301 Gervais St, Columbia, SC 29201",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "watch-freely-polar-express-and-pajamas-columbia-sc",
+"raw_name": "Watch Freely: Polar Express and Pajamas",
+"town": "Columbia",
+"tag": "Holiday crafts",
+"venue": "Richland Library North Main",
+"street": "5306 North Main St",
+"loc": "Columbia",
+"zip": "29203",
+"d": [
+[
+"2026-12-18",
+"14:00",
+"16:30",
+""
+]
+],
+"when": "Friday, December 18, 2026, 2 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The library lists the movie as rated G with a run time of about one hour and 40 minutes, so it works for younger viewers.",
+"Along with the movie there will be crafts and snacks to get everyone in the spirit of the season. It runs from 2 to 4:30 pm on Friday, December 18, in the North Main Large Meeting Room, and no registration is listed. The branch can be reached at 803.754.7734 with questions. Pajamas are welcome for all ages. The branch sits on North Main Street just north of downtown Columbia."
+],
+"tip": "Come in pajamas. The film is rated G and runs about 1 hour 40 minutes.",
+"host": [
+"Richland Library",
+"https://www.richlandlibrary.com/event/2026-12-18/watch-freely-polar-express-and-pajamas"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Watch Freely: Polar Express and Pajamas in Columbia",
+"ty": "crafts train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "5306 North Main St, Columbia, SC 29203",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "west-columbia-holiday-parade-of-lights-and-parade-day-sc",
+"raw_name": "West Columbia Holiday Parade of Lights and Parade Day",
+"town": "West Columbia",
+"tag": "Christmas parade",
+"venue": "1006 12th St",
+"street": "1006 12th St",
+"loc": "West Columbia",
+"zip": "29169",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 7 pm (Parade Day starts at noon at the North Pole, and the Holiday Parade of Lights begins at 5:30 pm along 12th Street.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Parade Day in West Columbia opens at noon on Saturday, December 12, 2026, at the North Pole outside the Greater CWC Chamber office on 12th Street. The day lists live entertainment, amusements and family activities before the parade.",
+"The Holiday Parade of Lights begins at 5:30 pm along 12th Street, when the North Pole becomes parade headquarters with a performance area and bleachers. A Snowman Stroll runs through the chamber area during the day."
+],
+"tip": "Arrive before 5:30 pm to get a spot near the bleachers at the North Pole.",
+"host": [
+"Greater Cayce West Columbia Chamber",
+"https://westcolumbiasc.gov/celebrate-the-holidays-in-west-columbia-santas-mailbox-the-christmas-tree-lighting-artisan-markets-parade-day-festivities-city-hall-closings-sanitation/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "West Columbia Holiday Parade of Lights and Parade Day",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1006 12th St, West Columbia, SC 29169",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "wild-lights-columbia-sc",
+"raw_name": "Wild Lights",
+"town": "Columbia",
+"tag": "Holiday lights",
+"venue": "Riverbanks Zoo & Garden",
+"street": "500 Wildlife Parkway",
+"loc": "Columbia",
+"zip": "29210",
+"d": [
+[
+"2026-11-20",
+"17:00",
+"",
+"2027-01-10"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, January 10, 2027 (select nights; Santa through Dec 23), 5 to 9 pm",
+"cost": "Ticketed",
+"free": false,
+"ages": "All ages; children younger than 2 free",
+"body": [
+"Families stroll the zoo paths among the glowing displays, catch the nightly snowfall, and find activities and photo ops along the way. Santa visits through December 23.",
+"New for 2026, you can add a Twinkle Rides Pass for $8 at checkout for unlimited rides on the zoo&rsquo;s train and carousel during your visit. Children younger than 2 get in free, and buying online saves money. For a special night, private heated igloos with hot chocolate and s&rsquo;mores can be reserved, and the Peppermint Lane igloos include a private photo visit with Santa."
+],
+"tip": "Capacity is limited, so buy tickets online in advance and check the zoo&rsquo;s calendar for which nights are open.",
+"host": [
+"Riverbanks Zoo &amp; Garden",
+"https://www.riverbanks.org/events/wild-lights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Wild Lights in Columbia",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "500 Wildlife Parkway, Columbia, SC 29210",
+"from": "/christmas-events/columbia-sc"
+},
+{
+"slug": "santas-village-at-swan-lake-sumter-sc",
+"raw_name": "Santa’s Village at Swan Lake",
+"town": "Sumter",
+"tag": "Free Santa visits",
+"venue": "Swan Lake Iris Gardens",
+"street": "822 W Liberty St",
+"loc": "Sumter",
+"zip": "29150",
+"d": [
+[
+"2026-12-04",
+"18:00",
+"20:00",
+"2026-12-05"
+],
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Fridays and Saturdays, December 4, 5, 11, 12, 18 and 19, 2026, 6 to 8 pm",
+"cost": "Free, food and cocoa for sale",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s Village sits beside the Visitors Center at Swan Lake Iris Gardens, 822 W. Liberty Street in Sumter, and is part of the city&rsquo;s Fantasy of Lights. It opens from 6 to 8 p.m. on December 4, 5, 11, 12, 18 and 19, 2026.",
+"The City of Sumter lists admission as free. Visitors can have their picture taken with Santa (bring your own camera), hear holiday music and buy food, hot cocoa and treats. The drive-through light display runs nightly in December, until 9 p.m. Sunday to Thursday and 10 p.m. Friday and Saturday. Parking is across from the Heath Pavilion, and none is allowed along Garden Street."
+],
+"tip": "Bring your own camera for the Santa photo, then drive the light display afterward while the kids are still buzzing.",
+"host": [
+"City of Sumter",
+"https://www.sumtersc.gov/node/759"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa&rsquo;s Village at Swan Lake in Sumter",
+"ty": "santa history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "822 W Liberty St, Sumter, SC 29150",
+"from": "/christmas-events/sumter-sc"
+},
+{
+"slug": "swan-lake-fantasy-of-lights-sumter-sc",
+"raw_name": "Swan Lake Fantasy of Lights",
+"town": "Sumter",
+"tag": "Free drive-through lights",
+"venue": "Swan Lake Iris Gardens",
+"street": "822 W Liberty St",
+"loc": "Sumter",
+"zip": "29150",
+"d": [
+[
+"2026-12-01",
+"18:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Nightly December 1 to 31, 2026, opening ceremony December 1 at 6 pm; open until 9 pm Sunday to Thursday and 10 pm Friday and Saturday",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Sumter&rsquo;s Fantasy of Lights at Swan Lake Iris Gardens opens December 1, 2026, with an Opening Night Ceremony at 6 p.m. on the lawn beside the Visitors Center, 822 W. Liberty Street, including a countdown to Christmas. The display then runs through December 31 and is free.",
+"More than a million lights cover the grounds, with a floating Christmas tree and characters of song and story. It is designed as a drive-through, though you can park to take pictures. Lights stay on until 9 p.m. Sunday to Thursday and 10 p.m. on Fridays and Saturdays. Santa&rsquo;s Village, with photos with Santa (bring your own camera), music and treats for sale, runs 6 to 8 p.m. on December 4, 5, 11, 12, 18 and 19. Walking trails close after dusk."
+],
+"tip": "Enter at Liberty Street and exit onto Oakland Avenue, and park in the lot across from the Heath Pavilion if you want to get out for photos.",
+"host": [
+"City of Sumter",
+"https://www.sumtersc.gov/node/759"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Swan Lake Fantasy of Lights in Sumter",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "822 W Liberty St, Sumter, SC 29150",
+"from": "/christmas-events/sumter-sc"
+}
+],
+"/south-carolina-events/grand-strand/best-christmas-activities": [
+{
+"slug": "christmas-at-pirates-voyage-dinner-and-show-myrtle-beach-sc",
+"raw_name": "Christmas at Pirates Voyage Dinner and Show",
+"town": "Myrtle Beach",
+"tag": "Holiday show",
+"venue": "Pirates Voyage Dinner and Show",
+"street": "8907 N. Kings Highway",
+"loc": "Myrtle Beach",
+"zip": "29572",
+"d": [
+[
+"2026-11-04",
+"",
+"",
+"2027-01-02"
+]
+],
+"when": "Select dates Nov 4, 2026 to Jan 2, 2027",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Pirates Voyage Dinner and Show offers a completely new Christmas production in 2026. On Christmas Eve, a mystery visitor&rsquo;s presents disappear, and pirates Calico Jack and Blackbeard and their crews end up caught in the middle. The Crimson and Emerald crews battle over the prized holiday booty ashore, across the decks, in the water and high in the air around two life size pirate ships, and the tale closes with a lesson on the real treasure of the season.",
+"During the performance, guests eat a four course holiday meal. The venue does not offer a separate children&rsquo;s menu, so kids eat the same meal as adults unless a food allergy calls for an alternative. The show is offered on chosen dates from Nov 4 to Jan 2, so choose a day when booking. The page gave no ticket prices, so look over the ticket choices at the venue&rsquo;s website before you plan the trip."
+],
+"tip": "Shows run on select dates only, so check the booking page or call 843-497-9700 for times and prices.",
+"host": [
+"Pirates Voyage Dinner and Show",
+"https://piratesvoyage.com/myrtle-beach/christmas-show"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas at Pirates Voyage Dinner and Show in Myrtle Beach",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8907 N. Kings Highway, Myrtle Beach, SC 29572",
+"from": "/christmas-events/myrtle-beach-sc"
+},
+{
+"slug": "conway-chamber-of-commerce-christmas-parade-sc",
+"raw_name": "Conway Chamber of Commerce Christmas Parade",
+"town": "Conway",
+"tag": "Holiday parade",
+"venue": "Historic Downtown Conway",
+"street": "Main Street",
+"loc": "Conway",
+"zip": "29526",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am",
+"cost": "Free to watch",
+"free": true,
+"ages": "All ages",
+"body": [
+"A morning start is a plus for families with young children, since it avoids the late hours and colder temperatures of an evening parade.",
+"Conway Downtown Alive lists the date and time and points to a separate information sheet from the chamber for route and entry details. Conway&rsquo;s Christmas season also includes the city tree lighting on Dec 3 and the Rivertown Christmas Celebration on Thursday evenings, so a family could build a weekend plan around the parade and an afternoon downtown. We did not find a posted route or street closures on the calendar page, so check the chamber&rsquo;s parade information before you go. Watching a parade from the sidewalk is free."
+],
+"tip": "Check the chamber&rsquo;s parade information page for the route and road closures, and arrive early for a curbside spot.",
+"host": [
+"Conway Chamber of Commerce",
+"https://conwayalive.com/events/conway_chamber_of_commerce_christmas_parade/2026-12-12/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Conway Chamber of Commerce Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Main Street, Conway, SC 29526",
+"from": "/christmas-events/myrtle-beach-sc"
+},
+{
+"slug": "merry-myrtle-festival-myrtle-beach-sc",
+"raw_name": "Merry Myrtle Festival",
+"town": "Myrtle Beach",
+"tag": "Holiday lights",
+"venue": "Downtown Myrtle Beach",
+"street": "Ocean Boulevard",
+"loc": "Myrtle Beach",
+"zip": "29577",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 pm to 8 pm; Saturday, December 12, 2026, 5 pm to 8 pm",
+"cost": "Free to attend",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Merry Myrtle Festival is a highlight of the Winter Wonderland at The Beach season in downtown Myrtle Beach. It runs from 5 to 8 pm on Friday, Dec 11 and Saturday, Dec 12 in Plyler Park and along Ocean Boulevard, with a Hot Cocoa Crawl and live music on Friday and sleigh races and Santa&rsquo;s Workshop on Saturday. Snow falls on the Boulevard, and the Boardwalk lights glow nightly from 5 to 9 pm.",
+"The festival is free and part of the walkable season produced by the Myrtle Beach Downtown Alliance. Families can make a short evening of it, combining the festival with a stroll along the Boardwalk. The cocoa crawl on Friday is a good option for children who like a warm drink and a little exploring."
+],
+"tip": "Park free at city meters or the Pavilion Parking Garage, and come Saturday for the sleigh races and Santa&rsquo;s Workshop.",
+"host": [
+"Myrtle Beach Downtown Alliance",
+"https://www.winterwonderlandatthebeach.com/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Merry Myrtle Festival in Myrtle Beach",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Ocean Boulevard, Myrtle Beach, SC 29577",
+"from": "/christmas-events/myrtle-beach-sc"
+},
+{
+"slug": "rivertown-christmas-celebration-and-living-windows-conway-sc",
+"raw_name": "Rivertown Christmas Celebration and Living Windows",
+"town": "Conway",
+"tag": "Holiday lights",
+"venue": "Downtown Conway",
+"street": "Main Street",
+"loc": "Conway",
+"zip": "29526",
+"d": [
+[
+"2026-12-03",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-10",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-17",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Thu December 3, Thu December 10 and Thu December 17, 2026, 6 to 8 pm",
+"cost": "Free to attend",
+"free": true,
+"ages": "All ages",
+"body": [
+"Downtown Conway&rsquo;s Rivertown Christmas Celebration begins Thursday, Dec. 3, 2026, with the City of Conway Tree Lighting on Main Street. The host lists 6 to 8 p.m., and the shops of downtown Conway stay open until 8 p.m. each Thursday evening of the celebration.",
+"Ensembles perform on the front steps of Conway City Hall, at the corner of Third Avenue and Main Street, every Thursday. The Living Windows map is listed as coming soon on the host page. Conway Downtown Alive repeats the Thursday evening on Dec. 10 and Dec. 17, which gives shoppers three chances to browse the local stores."
+],
+"tip": "Wear warm clothes for walking outside and expect to park on the street downtown.",
+"host": [
+"Conway Downtown Alive",
+"https://conwayalive.com/events/rivertown_christmas_celebration_living_windows/2026-12-10/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Rivertown Christmas Celebration and Living Windows in Conway",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Main Street, Conway, SC 29526",
+"from": "/christmas-events/myrtle-beach-sc"
+},
+{
+"slug": "the-great-christmas-light-show-little-river-sc",
+"raw_name": "The Great Christmas Light Show",
+"town": "Little River",
+"tag": "Holiday lights",
+"venue": "North Myrtle Beach Park & Sports Complex",
+"street": "150 Citizens Circle",
+"loc": "Little River",
+"zip": "29566",
+"d": [
+[
+"2026-11-23",
+"17:30",
+"",
+"2026-12-30"
+]
+],
+"when": "Monday, November 23, 2026 to Wednesday, December 30, 2026 (nightly, closed Nov 26 and Dec 25), 5:30 to 9:30 pm",
+"cost": "$20 to $25 per standard vehicle, pay at the gate",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families drive a two mile route past more than 500 custom displays, some as tall as 55 feet, including new animated figures and holiday scenes where the lights seem to come to life. Plan on roughly 30 to 45 minutes behind the wheel, which suits little ones who like to watch from the car seat.",
+"After the drive, you can park and walk the lighted boardwalk to Santa&rsquo;s Village for hot chocolate, s&rsquo;mores and a visit with Santa. The village is open Thursday through Sunday from Nov 27 to Dec 6 and nightly from Dec 10 to Dec 30, except Christmas Day. Standard vehicles pay $25 on village nights and $20 on select non village nights through Dec 9. Tickets are sold only at the entrance gate, with no online sales."
+],
+"tip": "Bring cash or a card for the gate, since there are no advance tickets. Golf carts, trailers and boats are not allowed in the drive through.",
+"host": [
+"City of North Myrtle Beach Parks and Recreation",
+"https://www.nmb.us/433/The-Great-Christmas-Light-Show"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Great Christmas Light Show in Little River",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "150 Citizens Circle, Little River, SC 29566",
+"from": "/christmas-events/myrtle-beach-sc"
+},
+{
+"slug": "winter-wonderland-at-the-beach-myrtle-beach-sc",
+"raw_name": "Winter Wonderland at The Beach",
+"town": "Myrtle Beach",
+"tag": "Holiday lights",
+"venue": "Myrtle Beach Boardwalk and Plyler Park",
+"street": "Plyler Park, 1000 N Ocean Blvd",
+"loc": "Myrtle Beach",
+"zip": "29577",
+"d": [
+[
+"2026-11-25",
+"17:00",
+"",
+"2027-01-02"
+]
+],
+"when": "Nightly Nov 25, 2026 to Jan 2, 2027, 5 to 9 pm. Tree lighting Sat Nov 28 at 6:15 pm, festivities from 4 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"For about six weeks, Winter Wonderland at The Beach turns the Boardwalk into a walk through winter, with palm trees wrapped in snowflakes and the whole district lit from Ocean Boulevard to the pier. The lights come on nightly from 5 to 9 pm starting Wednesday, Nov 25, and stay on through Jan 2. Walking the Boardwalk is free, and the organizers invite the whole family.",
+"The season includes several highlights that are listed separately on our page, including the Nov 28 tree lighting with Santa and the Merry Myrtle Festival on Dec 11 and 12. Other dates on the calendar include a Twinkling Two Miler on Dec 8 and a Light Up the Night bike ride on Dec 10, where riders decorate their bikes. The Myrtle Beach Downtown Alliance produces the event, and the full schedule and parking details are now posted on its site."
+],
+"tip": "Lights are on from 5 to 9 pm nightly, so an early evening stroll works well before bedtime.",
+"host": [
+"Winter Wonderland at The Beach",
+"https://www.visitmyrtlebeach.com/article/things-to-do-in-december-in-myrtle-beach"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winter Wonderland at The Beach in Myrtle Beach",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Plyler Park, 1000 N Ocean Blvd, Myrtle Beach, SC 29577",
+"from": "/christmas-events/myrtle-beach-sc"
+},
+{
+"slug": "wonders-of-christmas-a-holiday-magic-spectacular-myrtle-beach-sc",
+"raw_name": "Wonders of Christmas: A Holiday Magic Spectacular",
+"town": "Myrtle Beach",
+"tag": "Holiday show",
+"venue": "Charles Bach Wonders Theatre at Broadway at the Beach",
+"street": "1325 Celebrity Circle",
+"loc": "Myrtle Beach",
+"zip": "29577",
+"d": [
+[
+"2026-11-14",
+"",
+"",
+"2027-01-02"
+]
+],
+"when": "Saturday, November 14, 2026 to Saturday, January 2, 2027 (see show schedule)",
+"cost": "Ticketed, see website",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wonders of Christmas, a seasonal magic extravaganza, is billed by the theater as an experience full of wonder for people of every age. Illusionist Charles Bach turns Christmas wishes into reality, conjures magic out of milk and cookies, makes snow fall indoors and welcomes a guest in a red suit. Seasonal music, dancers, costumes and lighting complete the show.",
+"Performances take place in the cozy Wonders Theatre at Broadway at the Beach from Nov 14 to Jan 2. Start times change from day to day, and the venue&rsquo;s website carries the full schedule, so choose your day and time while booking. Adult tickets start at $38.95 and children 3 to 12 start at $22.95, plus taxes and fees. A theater show indoors is a useful choice for families visiting Myrtle Beach on a wet or cold day, and the small room lets kids see the stage from nearly every seat."
+],
+"tip": "See the venue&rsquo;s show schedule for dates and times, and reserve early for weekends near Christmas.",
+"host": [
+"Charles Bach Wonders",
+"https://www.wonderstickets.com/christmas"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Wonders of Christmas: A Holiday Magic Spectacular in Myrtle Beach",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1325 Celebrity Circle, Myrtle Beach, SC 29577",
+"from": "/christmas-events/myrtle-beach-sc"
+},
+{
+"slug": "christmas-on-main-north-myrtle-beach-sc",
+"raw_name": "Christmas on Main",
+"town": "North Myrtle Beach",
+"tag": "Holiday show",
+"venue": "Greg Rowles Legacy Theatre",
+"street": "701 Main St",
+"loc": "North Myrtle Beach",
+"zip": "29582",
+"d": [
+[
+"2026-11-02",
+"",
+"",
+"2026-12-28"
+]
+],
+"when": "Select dates Nov 2 to Dec 28, 2026",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Visit Myrtle Beach lists it running from November 2 to December 28, 2026."
+],
+"tip": "Show days and times vary, so call the theatre at 843-663-3600 or check its ticket page before you plan.",
+"host": [
+"Greg Rowles Legacy Theatre",
+"https://www.visitmyrtlebeach.com/article/spectacular-holiday-shows-in-myrtle-beach-you-cant-miss-this-christmas"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas on Main in North Myrtle Beach",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "701 Main St, North Myrtle Beach, SC 29582",
+"from": "/christmas-events/north-myrtle-beach-sc"
+},
+{
+"slug": "frosty-and-friends-kids-cruise-north-myrtle-beach-sc",
+"raw_name": "Frosty and Friends Kids Cruise",
+"town": "North Myrtle Beach",
+"tag": "Holiday crafts",
+"venue": "Barefoot Queen Riverboat",
+"street": "2041 Bridge View Court",
+"loc": "North Myrtle Beach",
+"zip": "29582",
+"d": [
+[
+"2026-12-19",
+"11:30",
+"",
+""
+],
+[
+"2026-12-21",
+"11:30",
+"",
+""
+],
+[
+"2026-12-22",
+"11:30",
+"",
+""
+],
+[
+"2026-12-23",
+"11:30",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 11:30 am; Monday, December 21, 2026, 11:30 am; Tuesday, December 22, 2026, 11:30 am; Wednesday, December 23, 2026, 11:30 am",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"A Christmas themed kids cruise aboard the Barefoot Queen riverboat on the Intracoastal Waterway.",
+"The Barefoot Queen lists 2026 sailings on December 19 and December 21 to 23, departing at 11:30 am."
+],
+"tip": "The boat&rsquo;s two interior decks are heated, so a chilly evening is no problem. Book ahead as dates are limited.",
+"host": [
+"Barefoot Queen Riverboat Cruises",
+"https://www.explorenorthmyrtlebeach.com/blog/post/holidays/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Frosty and Friends Kids Cruise in North Myrtle Beach",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2041 Bridge View Court, North Myrtle Beach, SC 29582",
+"from": "/christmas-events/north-myrtle-beach-sc"
+},
+{
+"slug": "holiday-golf-cart-parade-at-barefoot-landing-north-myrtle-beach-sc",
+"raw_name": "Holiday Golf Cart Parade at Barefoot Landing",
+"town": "North Myrtle Beach",
+"tag": "Holiday parade",
+"venue": "Dockside Village",
+"street": "Barefoot Landing, 4898 Highway 17 South",
+"loc": "North Myrtle Beach",
+"zip": "29582",
+"d": [
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Sunday, December 13, 2026",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Proceeds benefit the Humane Society of North Myrtle Beach."
+],
+"tip": "Visit Myrtle Beach lists two different start times, so confirm with Barefoot Landing at 843-272-8349 before you go.",
+"host": [
+"Barefoot Landing",
+"https://www.visitmyrtlebeach.com/plan/getaway-guides/holiday-vacation-guide/holiday-events-calendar"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Golf Cart Parade at Barefoot Landing in North Myrtle Beach",
+"ty": "parade",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Barefoot Landing, 4898 Highway 17 South, North Myrtle Beach, SC 29582",
+"from": "/christmas-events/north-myrtle-beach-sc"
+},
+{
+"slug": "ripleys-festival-of-trees-myrtle-beach-sc",
+"raw_name": "Ripley's Festival of Trees",
+"town": "Myrtle Beach",
+"tag": "Holiday lights",
+"venue": "Ripley's Aquarium of Myrtle Beach",
+"street": "1110 Celebrity Circle",
+"loc": "Myrtle Beach",
+"zip": "29577",
+"d": [
+[
+"2026-11-07",
+"09:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Daily Nov 7, 2026 to Jan 3, 2027, 9 am to 7 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Visit Myrtle Beach lists it daily from 9 am to 7 pm."
+],
+"tip": "The trees are inside the aquarium, so this is a good rainy day or cold day outing.",
+"host": [
+"Ripley&rsquo;s Aquarium of Myrtle Beach",
+"https://www.visitmyrtlebeach.com/article/things-to-do-in-december-in-myrtle-beach"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Ripley&rsquo;s Festival of Trees in Myrtle Beach",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1110 Celebrity Circle, Myrtle Beach, SC 29577",
+"from": "/christmas-events/north-myrtle-beach-sc"
+},
+{
+"slug": "the-carolina-opry-christmas-special-myrtle-beach-sc",
+"raw_name": "The Carolina Opry Christmas Special",
+"town": "Myrtle Beach",
+"tag": "Holiday show",
+"venue": "The Carolina Opry Theater",
+"street": "8901 North Kings Highway",
+"loc": "Myrtle Beach",
+"zip": "29572",
+"d": [
+[
+"2026-11-02",
+"19:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Select dates Nov 2 to Dec 31, 2026, 7 pm with select 1 pm matinees",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Evening shows run 7 to 9:30 pm and matinees on select days run 1 to 3:30 pm."
+],
+"tip": "Pick a 1 pm matinee day for young children, since evening shows end at 9:30 pm.",
+"host": [
+"The Carolina Opry",
+"https://thecarolinaopry.com/series/the-carolina-opry-christmas-special-2"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Carolina Opry Christmas Special in Myrtle Beach",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8901 North Kings Highway, Myrtle Beach, SC 29572",
+"from": "/christmas-events/north-myrtle-beach-sc"
+}
+]
+}
