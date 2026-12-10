@@ -13,7 +13,8 @@ if __name__ == '__main__':
     key, post = sys.argv[1:3]
     T = S.template(json.load(open(post))['item']['body'])
     imp = json.load(open(os.path.join(H, 'events_import.json')))
-    if os.path.exists(os.path.join(H, 'events_import_p2.json')): imp.update(json.load(open(os.path.join(H, 'events_import_p2.json'))))
+    for fn in ('events_import_p2.json', 'events_import_p3.json'):
+        if os.path.exists(os.path.join(H, fn)): imp.update(json.load(open(os.path.join(H, fn))))
     xs = imp[f'/california-events/{key}/best-christmas-activities']
     cards, meta = {}, {}
     for x in filter(None, map(recheck, xs)):

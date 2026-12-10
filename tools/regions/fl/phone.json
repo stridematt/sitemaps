@@ -1,0 +1,89 @@
+{
+ "/florida-events/sanford/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/florida-events/sanford/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/florida-events/lake-county/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/florida-events/lake-county/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/florida-events/space-coast/best-christmas-activities": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/florida-events/space-coast/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  }
+ ]
+}

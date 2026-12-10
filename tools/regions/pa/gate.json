@@ -1,0 +1,100 @@
+{
+ "st": "pa",
+ "state": "Pennsylvania",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "New Jersey",
+  "New York",
+  "Delaware",
+  "Maryland",
+  "Ohio",
+  "West Virginia"
+ ],
+ "existing_heads": {
+  "christmas events philadelphia": "/pennsylvania-events/philadelphia/best-christmas-activities",
+  "christmas events pittsburgh": "/pennsylvania-events/pittsburgh/best-christmas-activities",
+  "christmas events lancaster": "/pennsylvania-events/lancaster/best-christmas-activities",
+  "illumination coca cola park": "/christmas-events/illumination-at-coca-cola-park-allentown-pa",
+  "lehigh gorge scenic railway tickets": "/christmas-events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa",
+  "elmwood zoo wild lights": "/christmas-events/wild-lights-at-elmwood-park-zoo-norristown-pa",
+  "new hope christmas train": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope"
+ },
+ "new_events": [],
+ "towns": [
+  "abington",
+  "allentown",
+  "bethlehem",
+  "chadds-ford",
+  "downingtown",
+  "doylestown",
+  "easton",
+  "havertown",
+  "kennett-square",
+  "king-of-prussia",
+  "lansdale",
+  "levittown",
+  "malvern",
+  "media",
+  "new-hope",
+  "newtown",
+  "norristown",
+  "perkasie",
+  "pottstown",
+  "wayne",
+  "west-chester"
+ ],
+ "merge": {
+  "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": [
+   "west-chester",
+   "wayne",
+   "malvern",
+   "media",
+   "chadds-ford",
+   "kennett-square",
+   "downingtown",
+   "havertown",
+   "king-of-prussia",
+   "norristown",
+   "abington",
+   "lansdale",
+   "pottstown",
+   "doylestown",
+   "new-hope",
+   "levittown",
+   "newtown",
+   "perkasie"
+  ],
+  "/pennsylvania-events/lehigh-valley/best-christmas-activities": [
+   "allentown",
+   "bethlehem",
+   "easton"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/ma/pages",
+  "tools/regions/al/pages",
+  "tools/regions/va/pages",
+  "tools/regions/nc/pages",
+  "tools/regions/ca/pages",
+  "tools/regions/tx/pages"
+ ],
+ "allow_magic": [],
+ "recheck": "recheck.json",
+ "guides": {
+  "philadelphia-suburbs": {
+   "file": "pages/philadelphia-suburbs-guide.html",
+   "path": "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities",
+   "head": "christmas events philadelphia suburbs",
+   "wk_head": "christmas events this weekend philadelphia suburbs",
+   "h1": "Christmas Events in the Philadelphia Suburbs for Kids, Families and Couples (2026)"
+  },
+  "lehigh-valley": {
+   "file": "pages/lehigh-valley-guide.html",
+   "path": "/pennsylvania-events/lehigh-valley/best-christmas-activities",
+   "head": "christmas events lehigh valley",
+   "wk_head": "christmas events this weekend lehigh valley",
+   "h1": "Christmas Events in Allentown and the Lehigh Valley for Kids, Families and Couples (2026)"
+  }
+ },
+ "_towns": "Pass 1 only: the 21 eastern town pages this pass merges. Pass 2 takes the other 35 (Harrisburg, York, the Pittsburgh suburbs, Lancaster County, the west and the north) and /christmas-events/pennsylvania."
+}

@@ -69,8 +69,10 @@ and the past parades and drone show.
 |---|---|
 | Split, import, recheck | done Dec 9 |
 | Guides, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages) |
-| PR | pass 1 #967 opened Dec 9 |
-| SQL, publish, live check, phone check | to do after Matt merges and runs `tools/regions/tx/tx-pass1.sql` |
+| PR, SQL | #967 merged and `tx-pass1.sql` run Dec 9 (five guide rows live, no pass 1 town page left live) |
+| Publish | Dec 9: five guides created published from 140ecd4 (`created.json`), then saved again from the follow-up PR's build (start times kept, `evparse.py`) after checking each stored block matched the merged file (backups in the admin origin's IndexedDB `rtt-tx-backups`) |
+| Live check | Dec 9: every guide 200 with its title and cards, every weekend page 200 twice, 13 redirects land on their guides, event breadcrumbs name the region guides |
+| Phone check | Dec 9 (`phone.json`, `phone-notes.md`): nine pages clean apart from a site-wide 11px third-party badge; the Waxahachie guide shifts while scrolling (CLS 0.25 to 1.24), so it is held (`RTT_NOINDEX`, `FLAGSHIP_HOLD`) until fixed |
 | Passes 2 to 4 | to do |
 
 ## Files
