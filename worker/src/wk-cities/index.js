@@ -165,6 +165,7 @@ import ohioOh from "./ohio-oh.js";
 import daytonAreaOh from "./dayton-area-oh.js";
 import toledoAreaOh from "./toledo-area-oh.js";
 import wisconsinWi from "./wisconsin-wi.js";
+import illinoisIl from "./illinois-il.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -352,3 +353,5 @@ WK_CITIES.push(westMetroMn, southMetroMn, minnesotaMn);
 WK_CITIES.push(hamiltonCountyIn, fortWayneAreaIn, southernIndianaIn, indianaIn);
 // Dec 10 2026: the Wisconsin state guide (Wisconsin pass 2, docs/wisconsin-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(wisconsinWi);
+// Dec 10 2026: the Illinois state guide (Illinois pass 2, docs/illinois-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(illinoisIl);

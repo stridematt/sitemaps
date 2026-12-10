@@ -438,3 +438,13 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | Five pass 1 town pages were marked live again in D1 hours after the merge SQL ran (no events on them). | Before a later pass, list the state's live town pages again and set any that came back to gone in that pass's SQL. |
 | `gate.py` compared a later pass's guide with itself when its folder was in `compare_dirs`. | `gate.py` skips the pages it is gating when it walks `compare_dirs`, so a pass can compare with the state's earlier guides in the same folder. |
 | A state guide's reused region cards had been carried (not read) in pass 1, so they failed the 7-day check a day later. | Recheck the reused cards' hosts in the state pass too and date only those. |
+
+## 22. Learnings (Illinois pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| 15 live event pages with Chicagoland slugs had `city_path` NULL; ten of them answered 404 on Squarespace (D1 rows with no post). | Download the orphans before counting them: a 404 is not an event; only the ones that load become cards (on their region guide). |
+| "-il" is also Israel (Nazareth, Jerusalem, Haifa event pages). | `rfLiveCities` leaves Israeli cities out of "-il" (`IL_ISR`); `ilredirects.test.mjs` checks it. |
+| Library programs that print no price still said "It is free" in their imported text. | A no_free card drops its "is free" sentence (`_FREE_SENT` in `il/ev_il_all.py`). |
+| Rebuilding a pass 1 guide for a few added cards brought back cards that were already over, and their pass 1 carried checks. | Filter a rebuilt guide's cards by the publish day, and gate with the union of both passes' carried lists (`recheck_gate.json`). |
+

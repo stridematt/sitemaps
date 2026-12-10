@@ -202,6 +202,7 @@ export const FLAGSHIP_PAGES = [
   "/florida-events/lake-county/best-christmas-activities",
   "/florida-events/space-coast/best-christmas-activities",
   "/illinois-events/naperville/best-christmas-activities",
+  "/illinois-events/best-christmas-activities",
   "/british-columbia-events/vancouver/best-christmas-activities",
   "/ontario-events/toronto/best-christmas-activities",
   "/ontario-events/kitchener-waterloo/best-christmas-activities",
