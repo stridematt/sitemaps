@@ -31,6 +31,8 @@ assert.equal(bookAhead(o, NY, "2026-12-04"), o);                          // nev
 assert.equal((o.match(/rel="sponsored noopener"/g) || []).length, BA[NY][1].length);
 assert.ok(o.includes("data-ke-skip") && o.includes("may earn a commission"));
 assert.ok(o.includes("<details class=\"rtt-ba__more\">"));                 // more than 3 fold away
+// Dec 10 2026 (Matt): the section ends with a button to the experiences hub, in English guides only
+assert.ok(/<p class="rtt-ba__exp"><a href="https:\/\/www\.rallytakesthetrain\.com\/experiences">See more experiences in [^<]+<\/a><\/p>/.test(o), "experiences button");
 // the JSON-LD parses and has one TouristTrip per card
 const ld = JSON.parse(o.match(/<script type="application\/ld\+json" id="rtt-ba-ld">(.*?)<\/script>/)[1]);
 assert.equal(ld.itemListElement.length, BA[NY][1].length);
@@ -101,6 +103,7 @@ console.log("ok book ahead", Object.keys(BA).length, "guides,", ids.size, "picks
   assert.ok(en.indexOf('id="rtt-book"') < en.indexOf('id="find"') && en.indexOf('id="rtt-book"') > en.indexOf('id="rtt-trains"'), "Paris: before the finder when there is no count box");
   assert.ok(en.includes("<b>€93.85</b>a tuk-tuk") && en.includes("asn=fhdn-eur") && en.includes('"priceCurrency":"EUR"'));
   const f = bookAhead(pg, FRP, "2026-12-04", baFromRows(FRP, [{ ...row, ...fr }], now, "fr"));
+  assert.ok(!f.includes("<p class=\"rtt-ba__exp\">"), "no English button on the French guide");
   assert.ok(f.includes("Visites et sorties de Noël à réserver à Paris") && f.includes("<b>93,85 €</b>le tuk-tuk") && f.includes("du 5 au 30 déc.") && f.includes("Voir les dates"));
   assert.ok(f.includes("Prochaine date") && !f.includes("Next open") && f.includes('"inLanguage":"fr"'));
   assert.equal(baFromRows(FRP, [row], now, "fr"), null, "no French text: not on the French guide");
