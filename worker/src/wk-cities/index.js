@@ -415,3 +415,8 @@ WK_CITIES.push(johnsonCountyKs, kansasKs);
 WK_CITIES.push(northshoreLa, acadianaLa, louisianaLa);
 // Dec 10 2026: Connecticut (state autopilot): two region guides and the state guide (docs/connecticut-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(fairfieldCountyCt, newHavenShorelineCt, connecticutCt);
+// Dec 10 2026: Iowa, the Quad Cities and Cedar Rapids and Iowa City region guides and the state guide (docs/iowa-regions.md), pushed after every other city for the same reason.
+import quadCitiesIa from "./quad-cities-ia.js";
+import cedarRapidsIowaCityIa from "./cedar-rapids-iowa-city-ia.js";
+import iowaIa from "./iowa-ia.js";
+WK_CITIES.push(quadCitiesIa, cedarRapidsIowaCityIa, iowaIa);
