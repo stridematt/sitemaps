@@ -1,0 +1,422 @@
+{
+"breakfast-with-santa-at-the-ford-wyoming-center-casper-wy": {
+"url": "https://www.fordwyomingcenter.com/events/detail/breakfast-with-santa-2026",
+"code": "200",
+"len": 4402,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Breakfast with Santa at the Ford Wyoming Center in Casper",
+"g": "/christmas-events/casper-wy"
+},
+"holiday-character-saturdays-in-downtown-casper-wy": {
+"url": "https://business.casperwyoming.org/events/details/holiday-character-saturdays-in-downtown-casper-12-05-2026-18339",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Character Saturdays in Downtown Casper",
+"g": "/christmas-events/casper-wy"
+},
+"holiday-on-the-homestead-casper-wy": {
+"url": "https://www.blm.gov/learn/interpretive-centers/national-historic-trails-interpretive-center/events",
+"code": "200",
+"len": 10821,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday on the Homestead in Casper",
+"g": "/christmas-events/casper-wy"
+},
+"holiday-open-house-at-the-nicolaysen-art-museum-casper-wy": {
+"url": "https://business.casperwyoming.org/events/details/holiday-open-house-12-19-2026-18329",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Open House at The Nicolaysen Art Museum in Casper",
+"g": "/christmas-events/casper-wy"
+},
+"mannheim-steamroller-christmas-by-chip-davis-casper-wy": {
+"url": "https://www.fordwyomingcenter.com/events/detail/mannheim-steamroller-christmas-by-chip-davis-2",
+"code": "200",
+"len": 8386,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Mannheim Steamroller Christmas by Chip Davis in Casper",
+"g": "/christmas-events/casper-wy"
+},
+"once-upon-a-skate-casper-wy": {
+"url": "https://www.casperwy.gov/explore/casper_recreation_center/free_community_recreation_foundation_events.php",
+"code": "200",
+"len": 8914,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Once Upon A Skate in Casper",
+"g": "/christmas-events/casper-wy"
+},
+"skate-with-santa-at-david-street-station-casper-wy": {
+"url": "https://www.davidstreetstation.com/ice-rink",
+"code": "200",
+"len": 2580,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Skate with Santa at David Street Station in Casper",
+"g": "/christmas-events/casper-wy"
+},
+"the-nutcracker-by-rising-star-casper-wy": {
+"url": "https://www.rstd.net/the-nutcracker-2/",
+"code": "200",
+"len": 5052,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker by Rising Star in Casper",
+"g": "/christmas-events/casper-wy"
+},
+"book-babies-winter-wonderland-cheyenne-wy": {
+"url": "https://lcls.libcal.com/event/16660781",
+"code": "200",
+"len": 1600,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Book Babies: Winter Wonderland in Cheyenne",
+"g": "/christmas-events/cheyenne-wy"
+},
+"cuentos-y-amigos-spanish-storytime-christmas-cheyenne-wy": {
+"url": "https://lcls.libcal.com/event/17259874",
+"code": "200",
+"len": 1549,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Cuentos y Amigos - Spanish Storytime (Christmas) in Cheyenne",
+"g": "/christmas-events/cheyenne-wy"
+},
+"friday-matinee-holiday-films-at-the-burns-library-wy": {
+"url": "https://lcls.libcal.com/event/16661943",
+"code": "200",
+"len": 1236,
+"up": [
+"2026-12-11",
+"2026-12-18"
+],
+"hit": [
+"2026-12-11",
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Friday Matinee: Holiday Films at the Burns Library",
+"g": "/christmas-events/cheyenne-wy"
+},
+"holiday-book-diorama-contest-pine-bluffs-wy": {
+"url": "https://lcls.libcal.com/event/17436265",
+"code": "200",
+"len": 1845,
+"up": [
+"2026-12-01",
+"2026-12-19"
+],
+"hit": [
+"2026-12-01",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Book Diorama Contest in Pine Bluffs",
+"g": "/christmas-events/cheyenne-wy"
+},
+"holiday-movie-magic-for-families-pine-bluffs-wy": {
+"url": "https://lcls.libcal.com/event/17435489",
+"code": "200",
+"len": 1336,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Movie Magic for Families in Pine Bluffs",
+"g": "/christmas-events/cheyenne-wy"
+},
+"letter-writing-with-santas-elves-and-pony-express-pick-up-cheyenne-wy": {
+"url": "https://www.cheyenne.org/oldwestholiday/weekend-events/",
+"code": "403",
+"len": 240,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Letter Writing with Santa&rsquo;s Elves and Pony Express Pick-Up in Cheyenne",
+"g": "/christmas-events/cheyenne-wy"
+},
+"light-up-the-library-pine-bluffs-wy": {
+"url": "https://lcls.libcal.com/event/17436688",
+"code": "200",
+"len": 1252,
+"up": [
+"2026-12-01",
+"2026-12-12"
+],
+"hit": [
+"2026-12-01",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Light Up the Library in Pine Bluffs",
+"g": "/christmas-events/cheyenne-wy"
+},
+"make-it-monday-holiday-crafts-at-the-burns-library-wy": {
+"url": "https://lcls.libcal.com/event/16661660",
+"code": "200",
+"len": 1188,
+"up": [
+"2026-12-14",
+"2026-12-21",
+"2026-12-28"
+],
+"hit": [
+"2026-12-21",
+"2026-12-28"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Make It Monday: Holiday Crafts at the Burns Library",
+"g": "/christmas-events/cheyenne-wy"
+},
+"santa-send-off-at-the-airport-cheyenne-wy": {
+"url": "https://www.cheyenne.org/oldwestholiday/weekend-events/",
+"code": "403",
+"len": 242,
+"up": [
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Send-Off at the Airport in Cheyenne",
+"g": "/christmas-events/cheyenne-wy"
+},
+"tips-and-tricks-for-toddlers-holiday-edition-cheyenne-wy": {
+"url": "https://lcls.libcal.com/event/17403155",
+"code": "200",
+"len": 1307,
+"up": [
+"2026-12-14"
+],
+"hit": [
+"2026-12-14"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Tips and Tricks for Toddlers (Holiday Edition) in Cheyenne",
+"g": "/christmas-events/cheyenne-wy"
+},
+"tuesday-crafternoon-holiday-tree-crafts-pine-bluffs-wy": {
+"url": "https://lcls.libcal.com/event/16492596",
+"code": "200",
+"len": 1198,
+"up": [
+"2026-12-15",
+"2026-12-22",
+"2026-12-29"
+],
+"hit": [
+"2026-12-15",
+"2026-12-22",
+"2026-12-29"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Tuesday Crafternoon: Holiday Tree Crafts in Pine Bluffs",
+"g": "/christmas-events/cheyenne-wy"
+},
+"winter-movies-and-craft-cheyenne-wy": {
+"url": "https://lcls.libcal.com/event/17279022",
+"code": "400",
+"len": 16,
+"up": [
+"2026-12-21"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Movies and Craft in Cheyenne",
+"g": "/christmas-events/cheyenne-wy"
+},
+"skate-with-santa-laramie-wy": {
+"url": "https://www.cityoflaramie.org/Calendar.aspx?EID=4226",
+"code": "200",
+"len": 2574,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Skate with Santa in Laramie",
+"g": "/christmas-events/laramie-wy"
+},
+"christmas-in-the-park-at-bunning-park-rock-springs-wy": {
+"url": "https://www.downtownrs.com/christmas-in-the-park/",
+"code": "200",
+"len": 4254,
+"up": [
+"2026-11-28",
+"2027-01-01"
+],
+"hit": [
+"2026-11-28",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas in the Park at Bunning Park in Rock Springs",
+"g": "/christmas-events/rock-springs-wy"
+},
+"letters-to-santa-at-the-rock-springs-historical-museum-wy": {
+"url": "https://www.downtownrs.com/2026/10/8/37008/a-hometown-holiday-celebration-in-downtown-rock-springs-2",
+"code": "200",
+"len": 12061,
+"up": [
+"2026-12-01",
+"2026-12-24"
+],
+"hit": [
+"2026-12-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Letters to Santa at the Rock Springs Historical Museum",
+"g": "/christmas-events/rock-springs-wy"
+},
+"santa-saturdays-at-the-downtown-gazebo-rock-springs-wy": {
+"url": "https://www.downtownrs.com/2026/10/8/37008/a-hometown-holiday-celebration-in-downtown-rock-springs-2",
+"code": "200",
+"len": 12061,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa Saturdays at the Downtown Gazebo in Rock Springs",
+"g": "/christmas-events/rock-springs-wy"
+}
+}
