@@ -185,6 +185,7 @@ await t('tagged pages: every inline script still compiles; only the planned line
         // the hub's default results heading (hubCopy, test/hubnet.test.mjs): "Christmas events near you"
         const sh2 = /setHead\('Christmas (?:around the world|events near you)', [^;]*?\);/;
         if (code !== want && sh2.test(code)) want = want.replace(sh2, () => code.match(sh2)[0]);
+        if (code !== want) { let d = 0; while (d < code.length && code[d] === want[d]) d++; console.log('script differs at', d, '\n  got: ', JSON.stringify(code.slice(Math.max(0, d - 120), d + 240)), '\n  want:', JSON.stringify(want.slice(Math.max(0, d - 120), d + 240))); }   // Dec 9 2026: show where, not 100 KB of script
         assert.equal(code, want, path);
       }
       new vm.Script(code); // throws on a syntax error
