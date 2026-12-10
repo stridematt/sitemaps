@@ -1,0 +1,94 @@
+{
+ "st": "ok",
+ "state": "Oklahoma",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Texas",
+  "Kansas",
+  "Arkansas",
+  "Missouri",
+  "Colorado",
+  "New Mexico"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "tulsa": {
+   "file": "pages/tulsa-guide.html",
+   "path": "/oklahoma-events/tulsa/best-christmas-activities",
+   "head": "christmas events tulsa",
+   "wk_head": "christmas events this weekend tulsa",
+   "h1": "Christmas Events in Tulsa and Green Country for Kids, Families and Couples (2026)"
+  },
+  "oklahoma": {
+   "file": "pages/oklahoma-guide.html",
+   "path": "/oklahoma-events/best-christmas-activities",
+   "head": "christmas events oklahoma",
+   "wk_head": "christmas events this weekend oklahoma",
+   "h1": "Christmas Events in Oklahoma for Kids, Families and Couples (2026): Chickasha, Lawton, Ardmore and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events okc": "/oklahoma-events/oklahoma-city/best-christmas-activities",
+  "christmas train oklahoma": "/blog/christmas-train-ride-oklahoma",
+  "polar express oklahoma city": "/christmas-train-rides/oklahoma/polar-express-train-ride-oklahoma-city",
+  "sapulpa christmas parade 2026": "/christmas-events/sapulpa-christmas-parade-of-lights-ok",
+  "sapulpa christmas chute 2026": "/christmas-events/route-66-christmas-chute-sapulpa-ok"
+ },
+ "new_events": [
+  "rhema-christmas-lights-broken-arrow-ok",
+  "chickasha-festival-of-light-ok"
+ ],
+ "towns": [
+  "ardmore",
+  "bartlesville",
+  "broken-arrow",
+  "edmond",
+  "el-reno",
+  "enid",
+  "lawton",
+  "midwest-city",
+  "muskogee",
+  "norman",
+  "owasso",
+  "ponca-city",
+  "sapulpa",
+  "shawnee",
+  "stillwater",
+  "tulsa",
+  "yukon"
+ ],
+ "merge": {
+  "/oklahoma-events/oklahoma-city/best-christmas-activities": [
+   "edmond",
+   "yukon",
+   "midwest-city",
+   "norman",
+   "el-reno",
+   "shawnee"
+  ],
+  "/oklahoma-events/tulsa/best-christmas-activities": [
+   "tulsa",
+   "broken-arrow",
+   "owasso",
+   "sapulpa",
+   "bartlesville"
+  ],
+  "/oklahoma-events/best-christmas-activities": [
+   "ardmore",
+   "enid",
+   "lawton",
+   "muskogee",
+   "ponca-city",
+   "stillwater"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/az/pages",
+  "tools/regions/tx/pages",
+  "tools/regions/mo/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": [
+  "Mother Road"
+ ]
+}

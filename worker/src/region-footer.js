@@ -45,10 +45,12 @@ const MD_MOL = /^(?:chisinau|balti|tiraspol|bender|cahul|ungheni|soroca|orhei|co
 const IN_IND = /^(?:mumbai|new-delhi|delhi|hyderabad|chennai|bengaluru|bangalore|kanpur|lucknow|pathanamthitta|kolkata|goa|panaji|ahmedabad|pune|kochi|cochin|thiruvananthapuram|trivandrum|kottayam|thrissur|kozhikode|kollam|alappuzha|ernakulam|mangaluru|mangalore|mysuru|mysore|jaipur|chandigarh|shillong|aizawl|kohima|imphal|guwahati|nagpur|surat|vadodara|indore|bhopal|patna|ranchi|bhubaneswar|visakhapatnam|vijayawada|coimbatore|madurai|tiruchirappalli|puducherry|pondicherry|noida|gurugram|gurgaon|agra|varanasi|amritsar|dehradun|shimla|darjeeling|tuticorin|thoothukudi|nagercoil|kanyakumari|velankanni|vasai|bandra)-in$/;
 // Dec 10 2026 (Illinois pass 2): "-il" is also Israel (Nazareth, Jerusalem, Haifa on Christmas Live); Illinois guides never offer their videos
 const IL_ISR = /^(?:nazareth|jerusalem|haifa|tel-aviv|jaffa|tel-aviv-jaffa|bethlehem-of-galilee|tiberias|akko|acre|eilat|beersheba|be-er-sheva|ramla|lod|ein-karem|kafr-kanna|cana|capernaum|mount-tabor|caesarea|ashdod|ashkelon|netanya|herzliya|rishon-lezion|petah-tikva|holon|rehovot|safed|tzfat|shefa-amr|ibillin|fassuta|mi-ilya|jish|isfiya)(?:-[a-z-]+)?-il$/;
+// Dec 10 2026 (Kentucky): "-ky" is also the Cayman Islands (camana-bay-ky, west-bay-ky, george-town-ky, place KY/...)
+const KY_CAY = /^(?:george-town|george-town-waterfront|west-bay|camana-bay|seven-mile-beach|savannah|bodden-town|east-end|north-side|grand-cayman|cayman-brac|little-cayman|cayman-islands|rum-point)-ky$/;
 export function rfLiveCities(G, suffix, own) {
   const list = G && (G.cities || G.list || []);
   const arr = Array.isArray(list) ? list : Object.values(list || {});
-  return arr.filter((c) => c && c.hub && String(c.hub).endsWith(suffix) && !(suffix === "-wa" && AU_WA.test(String(c.hub))) && !(suffix === "-co" && CO_COL.test(String(c.hub))) && !(suffix === "-md" && MD_MOL.test(String(c.hub))) && !(suffix === "-in" && IN_IND.test(String(c.hub))) && !(suffix === "-il" && IL_ISR.test(String(c.hub))) && Number(c.n) > 0).sort((a, b) => (b.hub === own) - (a.hub === own) || b.n - a.n || String(a.city).localeCompare(b.city)).slice(0, 8);
+  return arr.filter((c) => c && c.hub && String(c.hub).endsWith(suffix) && !(suffix === "-wa" && AU_WA.test(String(c.hub))) && !(suffix === "-co" && CO_COL.test(String(c.hub))) && !(suffix === "-md" && MD_MOL.test(String(c.hub))) && !(suffix === "-in" && IN_IND.test(String(c.hub))) && !(suffix === "-il" && IL_ISR.test(String(c.hub))) && !(suffix === "-ky" && KY_CAY.test(String(c.hub))) && Number(c.n) > 0).sort((a, b) => (b.hub === own) - (a.hub === own) || b.n - a.n || String(a.city).localeCompare(b.city)).slice(0, 8);
 }
 
 export function rfLinksHtml(F, live, skip) {

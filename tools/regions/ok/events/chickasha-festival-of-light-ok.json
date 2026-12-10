@@ -1,0 +1,320 @@
+{
+ "slug": "chickasha-festival-of-light-ok",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Chickasha Festival of Light",
+  "start_date": "2026-12-11",
+  "end_date": "2026-12-31",
+  "start_time": "18:00",
+  "end_time": "23:00",
+  "timezone": "America/Chicago",
+  "website": "https://www.chickashafestivaloflight.org/",
+  "ticket_link": "https://www.chickashafestivaloflight.org/",
+  "venue_name": "Shannon Springs Park",
+  "venue_city": "Chickasha",
+  "venue_state": "OK",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Festival of Light, Inc.",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Chickasha Festival of Light",
+  "title": "Chickasha Festival of Light 2026 | Chickasha, OK",
+  "description": "Chickasha Festival of Light: Dec 11 to Dec 31, Shannon Springs Park, Chickasha, OK. Free entry; donations appreciated.",
+  "where_short": "Shannon Springs Park, Chickasha",
+  "when_long": "Nightly through December 31, 2026: Sunday to Thursday 6 to 10 pm, Friday and Saturday 6 to 11 pm",
+  "when_short": "Dec 11 to Dec 31",
+  "cost_short": "Free entry; donations appreciated",
+  "ages_short": "All ages",
+  "about": [
+   "For more than 30 years, volunteers have turned the 43 acres of Shannon Springs Park in Chickasha into a light display the organizers say draws visitors from across the United States. The festival is run entirely by volunteers, from the gate greeters to the lighting crews.",
+   "Entry is free, with donations appreciated, every night from November 20 to December 31. The park is open 6 to 10 pm Sunday to Thursday and until 11 pm on Friday and Saturday."
+  ],
+  "ld_description": "For more than 30 years, volunteers have turned the 43 acres of Shannon Springs Park in Chickasha into a light display the organizers say draws visitors from across the United States. The festival is run entirely by volunteers, from the gate greeters to the lighting crews. Entry is free, with donations appreciated, every night from November 20 to December 31. The park is open 6 to 10 pm Sunday to Thursday and until 11 pm on Friday and Saturday.",
+  "schedule_note": "Dates and times come from Festival of Light, Inc.'s own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free entry; donations appreciated"
+   ]
+  ],
+  "price_note": "Prices are set by Festival of Light, Inc. and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Shannon Springs Park",
+    "name": "Shannon Springs Park",
+    "street": "",
+    "city": "Chickasha",
+    "zip": "73018",
+    "geo": [
+     35.0248,
+     -97.94584
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Weeknights close an hour earlier than Friday and Saturday, so we would plan a weeknight visit for a 6 pm start.",
+  "faq": [
+   [
+    "When is Chickasha Festival of Light in 2026?",
+    "Nightly through December 31, 2026: Sunday to Thursday 6 to 10 pm, Friday and Saturday 6 to 11 pm."
+   ],
+   [
+    "Where is Chickasha Festival of Light?",
+    "Shannon Springs Park, , Chickasha, OK 73018."
+   ],
+   [
+    "How much does Chickasha Festival of Light cost?",
+    "Free entry; donations appreciated."
+   ],
+   [
+    "What ages is Chickasha Festival of Light for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Chickasha Festival of Light?",
+    "Sign-up: check the host’s page. Details are on Festival of Light, Inc.'s page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Oklahoma",
+    "url": "/oklahoma-events/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Oklahoma",
+   "url": "/oklahoma-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "lights",
+   "fl": "free",
+   "town": "Chickasha"
+  },
+  "hero_sub": "For more than 30 years, volunteers have turned the 43 acres of Shannon Springs Park in Chickasha into a light display the organizers say draws visitors from across the United States.",
+  "card": {
+   "tag": "Christmas lights",
+   "date_badge": [
+    "Dec",
+    "11",
+    "to Dec 31"
+   ],
+   "when": "Nightly through December 31, 2026: Sunday to Thursday 6 to 10 pm, Friday and Saturday 6 to 11 pm",
+   "where": "Shannon Springs Park, Chickasha",
+   "cost": "Free entry; donations appreciated",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Chickasha, OK",
+  "hero_chips": [
+   "Dec 11 to Dec 31",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Festival of Light, Inc..",
+  "card_pills": [
+   "Christmas lights"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Nightly through December 31, 2026: Sunday to Thursday 6 to 10 pm, Friday and Saturday 6 to 11 pm",
+    "21 dates listed below"
+   ],
+   [
+    "where",
+    "Shannon Springs Park",
+    ", Chickasha"
+   ],
+   [
+    "cost",
+    "Free entry; donations appreciated",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Festival of Light, Inc."
+   ],
+   [
+    "Sign-up",
+    "Check the host’s page"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Festival of Light, Inc..",
+  "organizer_url": "https://www.chickashafestivaloflight.org/",
+  "dates_list": [
+   [
+    "Friday, December 11, 2026",
+    "6 pm to 11 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "6 pm to 11 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Monday, December 14, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Tuesday, December 15, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Wednesday, December 16, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Thursday, December 17, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "6 pm to 11 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "6 pm to 11 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Thursday, December 24, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Friday, December 25, 2026",
+    "6 pm to 11 pm"
+   ],
+   [
+    "Saturday, December 26, 2026",
+    "6 pm to 11 pm"
+   ],
+   [
+    "Sunday, December 27, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Monday, December 28, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Tuesday, December 29, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Wednesday, December 30, 2026",
+    "6 pm to 10 pm"
+   ],
+   [
+    "Thursday, December 31, 2026",
+    "6 pm to 10 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/festival-of-lights-at-regional-park-ardmore-ok",
+    "tag": "Drive-through lights",
+    "name": "Festival of Lights at Regional Park in Ardmore",
+    "when": "Dec 9",
+    "where": "Ardmore",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/christmas-in-the-park-enid-ok",
+    "tag": "Santa and Mrs. Claus",
+    "name": "Christmas in the Park in Enid",
+    "when": "Dec 12",
+    "where": "Enid",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/holidays-on-ice-enid-ok",
+    "tag": "Holiday event",
+    "name": "Holidays on Ice in Enid",
+    "when": "Dec 9",
+    "where": "Enid",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Oklahoma",
+  "quick": [
+   [
+    "When is Chickasha Festival of Light in 2026?",
+    "Nightly through December 31, 2026: Sunday to Thursday 6 to 10 pm, Friday and Saturday 6 to 11 pm."
+   ],
+   [
+    "Where is Chickasha Festival of Light?",
+    "Shannon Springs Park, , Chickasha, OK 73018."
+   ],
+   [
+    "How much does Chickasha Festival of Light cost?",
+    "Free entry; donations appreciated."
+   ],
+   [
+    "What ages is Chickasha Festival of Light for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Chickasha Festival of Light?",
+    "Sign-up: check the host’s page. Details are on Festival of Light, Inc.'s page, linked on this page."
+   ],
+   [
+    "Who runs Chickasha Festival of Light?",
+    "Chickasha Festival of Light is hosted by Festival of Light, Inc.. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://www.chickashafestivaloflight.org/",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://www.chickashafestivaloflight.org/"
+  }
+ }
+}

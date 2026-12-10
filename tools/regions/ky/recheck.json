@@ -1,0 +1,38 @@
+{
+ "_": "Kentucky host recheck, Dec 10 2026 (docs/state-autopilot.md 3b.4): host_fetch.py (plain fetch, host_checks.json), then a browser pass in our own Chrome tab for the pages the fetch could not read or that loaded without the dates. dropped: the host contradicts the event page; carried: the host page could not show this event's dates (booking widgets, image lists, a library calendar app), so the card keeps its event page's checked date; no_free: the host page loaded and does not say free.",
+ "checked": "2026-12-10",
+ "dropped": {
+  "gingerbread-house-craft-night-at-chick-fil-a-frankfort-ky": "Eventbrite lists the event sold out",
+  "christmas-at-the-state-movie-celebration-elizabethtown-ky": "Elizabethtown Tourism lists only December 5 (the event page's December 12 date is not on the host's page)",
+  "santa-claus-express-and-north-pole-express-at-kentucky-railway-new-haven-ky": "every December 12 to 20 departure sold out on the Kentucky Railway Museum FareHarbor calendar (tools/trains/trains.json, reread Dec 9); left off the state guide"
+ },
+ "carried": [
+  "holiday-movie-day-at-the-alhambra-theatre-hopkinsville-ky",
+  "holiday-movie-magic-at-sauerbeck-family-drive-in-la-grange-ky",
+  "early-readers-book-club-henry-and-mudge-and-the-snowman-plan-lexington-ky",
+  "holiday-hootenanny-lexington-ky",
+  "winter-wonderland-dance-party-lexington-ky",
+  "meet-and-greet-with-the-grinch-at-flea-land-bowling-green-ky"
+ ],
+ "no_free": [
+  "santa-shop-on-the-square-jeffersontown-ky",
+  "hes-nighttime-christmas-parade-and-tree-lighting-hopkinsville-ky"
+ ],
+ "browser_verified": {
+  "nutcracker-magical-christmas-ballet-bowling-green-ky": "Visit BGKY: December 14, 2026, 7 pm, $36 to $192",
+  "santa-sundays-at-flea-land-bowling-green-ky": "Visit BGKY: free, 1 to 3 pm",
+  "soky-ice-rink-bowling-green-ky": "Visit BGKY: Thursday to Sunday 1 to 9 pm November 20 to December 20, December 26 to 31, January 1 to 30, 2027; $12 adults, $10 under 12, 4 and under free",
+  "trees-of-christmas-bowling-green-ky": "Visit BGKY: November 28 to December 23, free, donations encouraged",
+  "christmas-on-main-at-the-brown-pusey-house-elizabethtown-ky": "Elizabethtown Tourism: free, nightly December 4 to Christmas Day, 5 to 10 pm",
+  "christmas-in-the-park-elizabethtown-ky": "City of Elizabethtown: November 25 to January 1, 2027, nightly 6 to 11 pm, free",
+  "holly-jolly-christmas-experience-elizabethtown-ky": "City of Elizabethtown: December 11, 12, 18 and 19, $15 per person",
+  "the-nutcracker-by-lexington-ballet-ky": "Central Bank Center: nine shows December 12 to 20 (card dates corrected)",
+  "winter-magic-and-storytime-with-mrs-claus-at-the-outlet-shoppes-simpsonville-ky": "Outlet Shoppes: free rink, December 5, 6, 12, 13, 19 and 20, 3 to 6 pm",
+  "an-old-kentucky-christmas-carol-bardstown-ky": "My Old Kentucky Home: December 4, 5, 11, 12, 18 and 19",
+  "christmas-on-main-in-taylorsville-ky": "Spencer County Chamber: December 12, 2026, 3:30 pm, at no cost to families",
+  "southern-lights-holiday-festival-lexington-ky": "Kentucky Horse Park: November 27 to December 31, closed Christmas Day, 5:30 to 10 pm, $35 a carload",
+  "lights-under-louisville-ky": "Lights Under Louisville: November 13, 2026 to January 2, 2027, standard vehicle pass from $42.99",
+  "christmas-at-kentucky-kingdom-louisville-ky": "Kentucky Kingdom: November 21, 2026 to January 2, 2027"
+ },
+ "dates": {}
+}
