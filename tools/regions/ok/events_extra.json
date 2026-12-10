@@ -1,0 +1,80 @@
+{
+"/oklahoma-events/tulsa/best-christmas-activities": [
+{
+"slug": "sapulpa-christmas-parade-of-lights-ok",
+"raw_name": "Sapulpa Christmas Parade of Lights",
+"town": "Sapulpa",
+"tag": "Lighted parade",
+"venue": "Sapulpa Chamber of Commerce, Downtown Sapulpa",
+"street": "",
+"loc": "Sapulpa",
+"zip": "74066",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Sapulpa&rsquo;s Christmas Parade of Lights steps off at 6 pm on Saturday, December 12, 2026, in historic downtown Sapulpa, with lighted floats on Route 66 and Main Street after dark.",
+"The Sapulpa Chamber of Commerce runs it, and it is free to watch from the route; come early for a curb spot downtown."
+],
+"tip": "The parade starts at 6 pm; we would park a few blocks off Main Street and walk in.",
+"host": [
+"Sapulpa Chamber of Commerce",
+"https://www.travelok.com/listings/view.profile/id.23160/event.55586"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Sapulpa Christmas Parade of Lights",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Sapulpa, OK 74066",
+"from": "/christmas-events/sapulpa-ok"
+},
+{
+"slug": "sweets-with-santa-tulsa-ok",
+"raw_name": "Sweets with Santa",
+"town": "Tulsa",
+"tag": "Story time with Santa",
+"venue": "Tulsa Zoo",
+"street": "Rajan's Restaurant in the Lost Kingdom, 6421 E. 36th Street North",
+"loc": "Tulsa",
+"zip": "74115",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 1 pm",
+"cost": "$12 per person, $7 members, free 1 and under",
+"free": false,
+"ages": "Tickets required for ages 1 and up",
+"body": [
+"Sweets with Santa is a come and go morning at the Tulsa Zoo on Saturday, December 12, 2026, from 10 am to 1 pm in Rajan&rsquo;s Restaurant at the center of the Lost Kingdom.",
+"Families meet Santa for photos, join animal chats at 10:15, 11, 11:45 and 12:30, and make crafts and enrichment for the zoo&rsquo;s animals. Tickets are $12 a person ($7 for zoo members), free under 1; zoo admission is separate."
+],
+"tip": "Pick the animal chat time that suits your child, then do the stations around it.",
+"host": [
+"Tulsa Zoo",
+"https://tulsazoo.ticketapp.org/portal/product/79"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Sweets with Santa in Tulsa",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Rajan's Restaurant in the Lost Kingdom, 6421 E. 36th Street North, Tulsa, OK 74115",
+"from": "/christmas-events/tulsa-ok"
+}
+]
+}
