@@ -80,7 +80,7 @@ guide is in `GUIDE_PARADE`.
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | see the claim file |
+| PR | #1064 |
 | SQL | waiting for Matt: `tools/regions/ia/ia-all.sql` |
 | Publish (coordinator) | after the SQL: the two region guides and the state guide created published (drafts do not hold), with a live guide post as the template; the Des Moines block saved from `pages/des-moines-city-guide-gated.html` after a backup and a check that the stored `ke-gated` region is still the one it was built from (Dec 10: sha256 prefix `deefd6ef59d67a66`, 705,922 characters, post `6b12ad29b945da075b2d71d1`) |
 | Live check, phone check | after publishing |
