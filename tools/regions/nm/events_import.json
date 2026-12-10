@@ -1,0 +1,555 @@
+{
+"/new-mexico-events/albuquerque/best-christmas-activities": [
+{
+"slug": "festival-of-nativities-at-old-san-ysidro-church-corrales-nm",
+"raw_name": "Festival of Nativities at Old San Ysidro Church",
+"town": "Corrales",
+"tag": "Christmas event",
+"venue": "Old San Ysidro Church",
+"street": "966 Old Church Rd",
+"loc": "Corrales",
+"zip": "87048",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026 to Sunday, December 13, 2026, 9 am (Corrales MainStreet lists the festival from 9 am Saturday through 4 pm Sunday.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Festival of Nativities takes place at the Old San Ysidro Church, 966 Old Church Road in Corrales, on Saturday, December 12, and Sunday, December 13, 2026. The Corrales MainStreet community calendar lists the festival from 9 am on Saturday through 4 pm on Sunday. The calendar entry includes map and add to calendar links.",
+"The calendar entry gives dates, hours and the church address, but no price or program details, so check the Corrales Historical Society page before you go. The Old Church is the same venue that hosts the Corrales Historical Society&rsquo;s Winter Craft Show earlier in December. Because the entry lists no price, confirm admission before you bring a group."
+],
+"tip": "Confirm admission with the Corrales Historical Society, since the calendar does not print a price.",
+"host": [
+"Corrales Historical Society",
+"https://visitcorrales.com/calendar-1/festival-of-nativities"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Festival of Nativities at Old San Ysidro Church in Corrales",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "966 Old Church Rd, Corrales, NM 87048",
+"from": "/christmas-events/corrales-nm"
+},
+{
+"slug": "balloon-glow-at-venus-park-in-edgewood-nm",
+"raw_name": "Balloon Glow at Venus Park in Edgewood",
+"town": "Edgewood",
+"tag": "Christmas lights",
+"venue": "Venus Park",
+"street": "181 NM-344",
+"loc": "Edgewood",
+"zip": "87015",
+"d": [
+[
+"2026-12-19",
+"17:00",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 5 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Town of Edgewood lists a Balloon Glow at Venus Park, 181 NM-344, on Saturday, December 19, 2026, at 5 pm. It is the last of three December events the Town schedules at Venus Park, after the Twinkle Light Parade and Tree Lighting on December 4 and the Santa Run on December 12.",
+"A balloon glow is when tethered hot air balloons light up together after dark. The Town&rsquo;s event page gives the date, time and address but no price or program, so check the Town of Edgewood events page for details such as food, music and Santa before you go. The park is on NM 344, the same road as the parade route."
+],
+"tip": "Arrive before sunset so you can watch the balloons inflate before they glow.",
+"host": [
+"Town of Edgewood",
+"https://edgewood-nm.gov/events/balloon-glow/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Balloon Glow at Venus Park in Edgewood",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "181 NM-344, Edgewood, NM 87015",
+"from": "/christmas-events/edgewood-nm"
+},
+{
+"slug": "ornament-decorating-at-edgewood-community-library-nm",
+"raw_name": "Ornament Decorating at Edgewood Community Library",
+"town": "Edgewood",
+"tag": "Christmas crafts",
+"venue": "Edgewood Community Library",
+"street": "171B NM-344",
+"loc": "Edgewood",
+"zip": "87015",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am",
+"cost": "Free",
+"free": true,
+"ages": "Ages not listed",
+"body": [
+"The Edgewood Community Library holds an Ornament Decorating session on Saturday, December 12, 2026, at 11 am. The Town&rsquo;s event page says you can decorate festive holiday ornaments for a loved one or yourself and that all supplies will be provided.",
+"The library, at 171B NM-344, says it offers free, community centered programs, so this session is free. The library is open Tuesday to Friday 10 am to 6 pm and Saturday 10 am to 3 pm, so the 11 am start falls within Saturday hours. The event page lists the time but not an age range or a registration requirement, so call the library at (505) 281-2400 if you want to confirm. The same Saturday, the Town schedules a Santa Run at Venus Park."
+],
+"tip": "Call the library on (505) 281-2400 to ask about age range and space.",
+"host": [
+"Edgewood Community Library, Town of Edgewood",
+"https://edgewood-nm.gov/events/ornament-decorating"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Ornament Decorating at Edgewood Community Library",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "171B NM-344, Edgewood, NM 87015",
+"from": "/christmas-events/edgewood-nm"
+},
+{
+"slug": "santas-coming-into-town-and-christmas-drone-show-at-heritage-park-los-lunas-nm",
+"raw_name": "Santa's Coming into Town and Christmas Drone Show at Heritage Park",
+"town": "Los Lunas",
+"tag": "Santa visit",
+"venue": "Heritage Park",
+"street": "3447 Lambros Loop",
+"loc": "Los Lunas",
+"zip": "87031",
+"d": [
+[
+"2026-12-11",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 5 to 9 pm (Santa&rsquo;s Coming into Town runs from 5 to 9 pm, and the Parks and Recreation Christmas Light Up Drone Show starts at 8 pm, according to the Village&rsquo;s posts.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Village of Los Lunas invites families to celebrate right before Christmas with its Santa&rsquo;s Coming into Town event on Friday, December 11, 2026, from 5 to 9 pm at Heritage Park. The city&rsquo;s Christmas Celebrations page describes a holiday experience filled with lights and music. The page does not print a price, so check with the Village before you go.",
+"At 8 pm the Los Lunas Parks and Recreation division launches its Christmas Light Up Drone Show over Heritage Park, as posted on its Facebook page. The Village also took vendor applications for this December 11 Christmas event at the same park. One older Village news item lists December 12 and Daniel Fernandez Memorial Park, so confirm with Parks and Recreation at 505-352-7661."
+],
+"tip": "Plan to stay for the 8 pm drone show and dress for a cold December night outside.",
+"host": [
+"Village of Los Lunas",
+"https://loslunasnm.gov/1342/Christmas-Celebrations"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s Coming into Town and Christmas Drone Show at Heritage Park in Los Lunas",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3447 Lambros Loop, Los Lunas, NM 87031",
+"from": "/christmas-events/los-lunas-nm"
+},
+{
+"slug": "santa-paws-and-mrs-claws-holiday-pet-event-rio-rancho-nm",
+"raw_name": "Santa Paws and Mrs. Claws Holiday Pet Event",
+"town": "Rio Rancho",
+"tag": "Pet photos with Santa",
+"venue": "Sabana Grande Recreation Center",
+"street": "4114 Sabana Grande Ave",
+"loc": "Rio Rancho",
+"zip": "87144",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 2 pm",
+"cost": "Free to attend",
+"free": true,
+"ages": "All ages, leashed and vaccinated pets welcome",
+"body": [
+"A pet-friendly vendor market fills the room and local animal rescue groups bring adoptable animals, so kids who have been begging for a puppy can at least meet a few."
+],
+"tip": "Bring proof of current vaccinations and a leash for every pet, and carry cash or a check if your pet is entering the sweater contest.",
+"host": [
+"City of Rio Rancho Parks, Recreation and Community Services",
+"https://rrnm.gov/Calendar.aspx?EID=10648"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa Paws and Mrs. Claws Holiday Pet Event in Rio Rancho",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "4114 Sabana Grande Ave, Rio Rancho, NM 87144",
+"from": "/christmas-events/rio-rancho-nm"
+}
+],
+"/new-mexico-events/best-christmas-activities": [
+{
+"slug": "christmas-carols-and-luminarias-on-the-plaza-in-old-mesilla-nm",
+"raw_name": "Christmas Carols and Luminarias on the Plaza in Old Mesilla 2026",
+"town": "Mesilla",
+"tag": "Holiday lights",
+"venue": "Old Mesilla Plaza",
+"street": "2251 Calle de Santiago",
+"loc": "Mesilla",
+"zip": "88046",
+"d": [
+[
+"2026-12-24",
+"",
+"",
+""
+]
+],
+"when": "Thursday, December 24, 2026",
+"cost": "Not stated",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Visit Las Cruces calendar lists the event for December 24, 2026.",
+"The listing does not give a start time or price. For questions, call the town at 575-524-3262, extension 116, or check the Town of Mesilla events page. A walk around the plaza after dark is a simple, low cost way to see the luminarias with children, and the historic adobe buildings make a pretty backdrop. Dress warmly, because desert evenings in December get cold, and confirm the evening&rsquo;s schedule with the town before you go."
+],
+"tip": "Confirm the start time by phone, and bring jackets since the plaza is outdoors.",
+"host": [
+"Town of Mesilla",
+"https://www.visitlascruces.com/event/christmas-carols-and-luminarias-on-the-plaza-in-old-mesilla-2026/4882/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Carols and Luminarias on the Plaza in Old Mesilla",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2251 Calle de Santiago, Mesilla, NM 88046",
+"from": "/christmas-events/las-cruces-nm"
+},
+{
+"slug": "fort-selden-noches-de-las-luminarias-radium-springs-nm",
+"raw_name": "Fort Selden Noche de las Luminarias",
+"town": "Radium Springs",
+"tag": "Luminarias",
+"venue": "Fort Selden Historic Site",
+"street": "1280 Fort Selden Rd",
+"loc": "Radium Springs",
+"zip": "88054",
+"d": [
+[
+"2026-12-19",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026",
+"cost": "$7 adults",
+"free": false,
+"ages": "For all ages",
+"body": [
+"Noche de las Luminarias is Fort Selden Historic Site&rsquo;s annual holiday evening. More than 900 luminarias line the paths around the illuminated ruins of the fort at 1280 Fort Selden Rd in Radium Springs, near Las Cruces. Families walk the luminaria-lined paths, sit by a campfire, make holiday crafts to take home, and listen to live music. The fort lists games and story time for kids too.",
+"It&rsquo;s on Saturday, December 19, 2026, from 5 to 9 pm. Tickets are $7 for adults and free for children 16 and younger, sold online by the New Mexico Department of Cultural Affairs and on site."
+],
+"tip": "It gets windy at the fort after dark, so bring warm layers. Heated areas and seating are there when little ones need a break.",
+"host": [
+"Fort Selden Historic Site",
+"https://my.nmculture.org/56495/63110"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Fort Selden Noche de las Luminarias in Radium Springs",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1280 Fort Selden Rd, Radium Springs, NM 88054",
+"from": "/christmas-events/las-cruces-nm"
+},
+{
+"slug": "skate-dona-ana-las-cruces-nm",
+"raw_name": "Skate Dona Ana",
+"town": "Las Cruces",
+"tag": "Holiday event",
+"venue": "Dona Ana County Fairgrounds",
+"street": "12125 Robert Larson Blvd",
+"loc": "Las Cruces",
+"zip": "88007",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2027-02-15"
+]
+],
+"when": "Friday, November 20, 2026 to Monday, February 15, 2027 (season run, see rink schedule)",
+"cost": "$11 per skater, skates included",
+"free": false,
+"ages": "All ages",
+"body": [
+"The host describes real ice maintained with a zamboni, so it stays open rain or shine, warm or cold.",
+"Admission is $11 and includes skates. Only skaters pay, and spectators are free. Each ticket covers a two hour session at any time, so there is no waiting for a session to start, and no reservations are required. The site has skate rental, a warm up area and a snack bar with nachos, hot dogs, hot chocolate, s&rsquo;mores and candy that you can enjoy without removing your skates. Outside food and drink are not allowed. Birthday and private party packages are available. See the full season schedule on the rink&rsquo;s website for daily hours."
+],
+"tip": "No outside food or drink. Check the posted season schedule for hours on the day you plan to visit.",
+"host": [
+"Skate Dona Ana (IceDays)",
+"https://skatedonaana.icedays.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Skate Dona Ana in Las Cruces",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "12125 Robert Larson Blvd, Las Cruces, NM 88007",
+"from": "/christmas-events/las-cruces-nm"
+},
+{
+"slug": "home-alone-and-hot-chocolate-at-peec-nature-center-los-alamos-nm",
+"raw_name": "Home Alone and Hot Chocolate at PEEC Nature Center",
+"town": "Los Alamos",
+"tag": "Christmas event",
+"venue": "PEEC Nature Center",
+"street": "2600 Canyon Road",
+"loc": "Los Alamos",
+"zip": "87544",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"18:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 6:30 pm (The hot chocolate bar opens at 4 pm and the movie starts at 4:30 pm.)",
+"cost": "$10 adults, $8 children",
+"free": false,
+"ages": "Families",
+"body": [
+"PEEC Nature Center hosts Home Alone and Hot Chocolate on Saturday, December 12, 2026. The hot chocolate bar opens at 4 pm and the beloved holiday movie, Home Alone 2, starts at 4:30 pm. Guests are invited to wear ugly holiday sweaters, or pajamas and slippers, to get into the holiday spirit.",
+"Tickets are $10 for adults and $8 for children, according to the Los Alamos MainStreet WinterFest schedule. PEEC lists the Los Alamos Nature Center at 2600 Canyon Road. The schedule gives 4 to 6:30 pm for the evening, so plan on about two and a half hours."
+],
+"tip": "Wear pajamas and slippers or an ugly holiday sweater, as PEEC suggests.",
+"host": [
+"PEEC Nature Center",
+"https://peecnature.org/events/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Home Alone and Hot Chocolate at PEEC Nature Center in Los Alamos",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2600 Canyon Road, Los Alamos, NM 87544",
+"from": "/christmas-events/los-alamos-nm"
+},
+{
+"slug": "luminaria-walk-at-north-mesa-stables-los-alamos-nm",
+"raw_name": "Luminaria Walk at North Mesa Stables",
+"town": "Los Alamos",
+"tag": "Christmas lights",
+"venue": "North Mesa Stables",
+"street": "740 North Mesa Road",
+"loc": "Los Alamos",
+"zip": "87544",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"North Mesa Stables holds a Luminaria Walk on Saturday, December 12, 2026, from 5 to 8 pm. The Los Alamos MainStreet schedule describes an evening stroll through the stables with friendly conversations, hot drinks, cookies and a chance to see horses and other animals during their evening feeding.",
+"The schedule says admission is free. Parking is at the ball fields across from the Posse Lodge, and dogs must be leashed. The county lists the North Mesa Stables Brewer Arena at 740 North Mesa Road."
+],
+"tip": "Park at the ball fields across from the Posse Lodge and keep any dog on a leash.",
+"host": [
+"North Mesa Stables",
+"https://www.losalamosmainstreet.com/winterfest"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Luminaria Walk at North Mesa Stables in Los Alamos",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "740 North Mesa Road, Los Alamos, NM 87544",
+"from": "/christmas-events/los-alamos-nm"
+},
+{
+"slug": "skate-with-santa-at-los-alamos-county-ice-rink-nm",
+"raw_name": "Skate with Santa at Los Alamos County Ice Rink",
+"town": "Los Alamos",
+"tag": "Christmas event",
+"venue": "Los Alamos County Ice Rink",
+"street": "4475 West Road",
+"loc": "Los Alamos",
+"zip": "87544",
+"d": [
+[
+"2026-12-19",
+"15:30",
+"17:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 3:30 to 5 pm",
+"cost": "$6.50 ages 6 and up, $2.50 ages 5 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa visits the Los Alamos County Ice Rink on Saturday, December 19, 2026, from 3:30 to 5 pm for Skate with Santa. The WinterFest schedule says he brings his elves to greet boys and girls and hand out candy canes, and that Santa and the elves pose for pictures on and off the ice.",
+"Admission is $6.50 for ages 6 and up and $2.50 for ages 5 and under, and it includes skate rental. The county lists the rink at 4475 West Road. The rink&rsquo;s own page and the WinterFest schedule are the places to check for any change in the day&rsquo;s skate hours."
+],
+"tip": "Admission includes skate rental, so you only need warm socks and mittens.",
+"host": [
+"Los Alamos County",
+"https://www.losalamosmainstreet.com/winterfest"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Skate with Santa at Los Alamos County Ice Rink",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4475 West Road, Los Alamos, NM 87544",
+"from": "/christmas-events/los-alamos-nm"
+},
+{
+"slug": "kids-make-a-gingerbread-house-santa-fe-nm",
+"raw_name": "Kids! Make a \"Gingerbread\" House",
+"town": "Santa Fe",
+"tag": "Holiday crafts",
+"venue": "Santa Fe Public Library",
+"street": "La Farge Library (Dec 12; also Main Library Dec 5 and Southside Library Dec 19), 1730 Llano St",
+"loc": "Santa Fe",
+"zip": "87505",
+"d": [
+[
+"2026-12-05",
+"14:00",
+"15:30",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"15:30",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"15:30",
+""
+]
+],
+"when": "Sat December 5, Sat December 12 and Sat December 19, 2026, 2 to 3:30 pm",
+"cost": "Free, drop-in",
+"free": true,
+"ages": "Families with kids and teens",
+"body": [
+"Kids, tweens and teens can stop by, grab a seat and build a small house out of graham crackers, icing and candy. The library provides every supply, so there is nothing to bring.",
+"The program is listed for families with kids and teens, so it works for a mixed age group. The December 5 session meets at the Main Library, the December 12 session at La Farge Library and the December 19 session at Southside Library, each from 2:00 to 3:30 pm. Supplies are limited and offered while they last, so arriving near the start time is a good idea. The program is supported by the Friends of the Santa Fe Public Library. Call 505-955-2817 or email library@santafenm.gov to request translation, ASL or other accommodations."
+],
+"tip": "Supplies are first come, first served, so arrive early. Check which branch hosts each date before you go.",
+"host": [
+"Santa Fe Public Library",
+"https://www.santafelibrary.org/event/kids-make-gingerbread-house-51168"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Kids. Make a \"Gingerbread\" House in Santa Fe",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "La Farge Library (Dec 12; also Main Library Dec 5 and Southside Library Dec 19), 1730 Llano St, Santa Fe, NM 87505",
+"from": "/christmas-events/santa-fe-nm"
+},
+{
+"slug": "santa-fe-desert-chorales-pop-up-carols-nm",
+"raw_name": "Santa Fe Desert Chorale's Pop-Up Carols",
+"town": "Santa Fe",
+"tag": "Holiday show",
+"venue": "Santa Fe Public Library",
+"street": "Southside Library, 6599 Jaguar Dr",
+"loc": "Santa Fe",
+"zip": "87507",
+"d": [
+[
+"2026-12-16",
+"17:30",
+"18:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 5:30 to 6 pm",
+"cost": "Free",
+"free": true,
+"ages": "Everyone",
+"body": [
+"The library describes it as seasonal music you know and love, and the program is open to everyone at no cost.",
+"The pop-up concert takes place in the library&rsquo;s central space on Wednesday, December 16, 2026, from 5:30 to 6:00 pm. At thirty minutes it is an easy fit for a weeknight with younger children, and the early evening start leaves time for dinner afterward. The Southside Library is on Jaguar Drive on the south side of town, with free parking. Families who want translations, ASL interpreters or other accommodations can email library@santafenm.gov or call 505-955-2817."
+],
+"tip": "The performance is only thirty minutes, so arrive a few minutes early to find a spot near the singers.",
+"host": [
+"Santa Fe Public Library",
+"https://www.santafelibrary.org/event/desert-chorale-pop-up"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa Fe Desert Chorale&rsquo;s Pop-Up Carols",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Southside Library, 6599 Jaguar Dr, Santa Fe, NM 87507",
+"from": "/christmas-events/santa-fe-nm"
+},
+{
+"slug": "santa-fe-symphony-string-quartet-holiday-storytime-nm",
+"raw_name": "Santa Fe Symphony String Quartet Holiday Storytime",
+"town": "Santa Fe",
+"tag": "Holiday story time",
+"venue": "Southside Library",
+"street": "Community Room, 6599 Jaguar Dr",
+"loc": "Santa Fe",
+"zip": "87507",
+"d": [
+[
+"2026-12-21",
+"15:00",
+"16:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 3 to 4 pm",
+"cost": "No fee listed",
+"free": false,
+"ages": "Ideal for ages 0 to 7; all are welcome",
+"body": [
+"The program combines holiday stories with a live performance by the Santa Fe Symphony String Quartet.",
+"The library says the hour is ideal for families with children from birth to age 7, though everyone is welcome. Hearing a string quartet up close is a rare treat for small children, and pairing the music with stories helps keep little ones engaged for the full hour. The Monday afternoon slot comes just a few days before Christmas, a good time for a calm, cheerful outing with little ones. Southside Library is on Jaguar Drive on the south side of Santa Fe, and questions about the performance can go to the symphony&rsquo;s education contact listed on the event page."
+],
+"tip": "The library says the hour is ideal for families with children from birth to age 7, though everyone is welcome.",
+"host": [
+"Santa Fe Public Library",
+"https://www.santafelibrary.org/event/santa-fe-symphony-holiday-storytime-48776"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Fe Symphony String Quartet Holiday Storytime",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Community Room, 6599 Jaguar Dr, Santa Fe, NM 87507",
+"from": "/christmas-events/santa-fe-nm"
+}
+]
+}

@@ -29,3 +29,10 @@ another city).
 **7. Still open:** Matt's intro and landmark approval, a FareHarbor Marketplace scan, the live check after deploy
 (`await wkCheck("/christmas-events/albuquerque-nm", "/new-mexico-events/albuquerque/best-christmas-activities")`), indexing (Matt requests it), and the Search Console check
 a week after launch.
+
+## Dec 10 2026: suburbs (New Mexico state autopilot)
+
+The Belen, Bernalillo, Corrales, Rio Rancho, Los Lunas and Edgewood town pages now go to this guide (`guardMerge("nm")`, docs/new-mexico-regions.md).
+The guide already carried their headline events; five more become cards (`tools/regions/nm/flagship_cards.py`, the saved block
+`tools/regions/nm/pages/albuquerque-city-guide-gated.html`, 46 to 51 cards, 0.94 MB). The weekend file gained two areas before "Beyond Albuquerque":
+"Rio Rancho, Corrales and Bernalillo" and "Los Lunas, Belen and Edgewood".
