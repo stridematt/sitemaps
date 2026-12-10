@@ -1,0 +1,615 @@
+{
+"aiea-christmas-parade-and-family-fun-fair-hi": {
+"url": "https://www.aieacommunity.org/parade/",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Aiea Christmas Parade and Family Fun Fair",
+"g": "/christmas-events/aiea-hi"
+},
+"pearlridge-express-holiday-train-rides-at-pearlridge-center-aiea-hi": {
+"url": "https://pearlridgeonline.com/event/45572-pearlridge-express-holiday-train-rides",
+"code": "200",
+"len": 1782,
+"up": [
+"2026-11-21",
+"2027-01-10"
+],
+"hit": [
+"2026-11-21",
+"2027-01-10"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Pearlridge Express Holiday Train Rides at Pearlridge Center in Aiea",
+"g": "/christmas-events/aiea-hi"
+},
+"photos-with-santa-at-santas-holiday-workshop-pearlridge-center-aiea-hi": {
+"url": "https://pearlridgeonline.com/event/45573-photos-with-santa",
+"code": "200",
+"len": 1176,
+"up": [
+"2026-11-27",
+"2026-12-24"
+],
+"hit": [
+"2026-11-27",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Santa at Santa&rsquo;s Holiday Workshop, Pearlridge Center in Aiea",
+"g": "/christmas-events/aiea-hi"
+},
+"santa-claus-story-time-at-aiea-public-library-hi": {
+"url": "https://www.librarieshawaii.org/event/santa-claus-story-time-aiea/",
+"code": "403",
+"len": 29,
+"up": [
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa Claus Story Time at Aiea Public Library",
+"g": "/christmas-events/aiea-hi"
+},
+"ewa-beach-lions-club-christmas-parade-hi": {
+"url": "https://www.hawaiilions.org/calendar/",
+"code": "200",
+"len": 60725,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [
+"AIpQLScBwt3TJWPMx0ZVgyVL_lXCZn7Mw5GVDZ8li8CRjEm97pEPPw/viewform 12:30\u00a0pm \u2013 2:30\u00a0pm [10/15 CANCELLED} Veterans Appreciation Luncheon 12:30\u00a0pm \u2013 2:30\u00a0pm [10/15 CANCELLED} Veterans Appreciatio",
+"0\u00a0pm \u2013 2:30\u00a0pm [10/15 CANCELLED} Veterans Appreciation Luncheon 12:30\u00a0pm \u2013 2:30\u00a0pm [10/15 CANCELLED} Veterans Appreciation Luncheon Lanakila Multi Purpose Senior Center (1640 Lanakila Ave, ",
+"ion Saturday December 26 26 Sunday December 27 27 Monday December 28 28 6:30\u00a0pm \u2013 7:30\u00a0pm CANCELLED Best Practices DECEMBER ONLY 6:30\u00a0pm \u2013 7:30\u00a0pm CANCELLED Best Practices DECEMBER ONLY Joi"
+],
+"free": true,
+"was_free": true,
+"name": "Ewa Beach Lions Club Christmas Parade",
+"g": "/christmas-events/ewa-beach-hi"
+},
+"thursday-night-market-christmas-edition-at-wai-kai-ewa-beach-hi": {
+"url": "https://waikai.com/events/thursday-night-market-christmas-edition-at-wai-kai",
+"code": "200",
+"len": 3035,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Thursday Night Market: Christmas Edition at Wai Kai in Ewa Beach",
+"g": "/christmas-events/ewa-beach-hi"
+},
+"haleiwa-christmas-parade-hi": {
+"url": "https://web.gonorthshore.org/atlas/events/enter-the-24th-annual-north-shore-christmas-parade--1158/details",
+"code": "200",
+"len": 33,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Haleiwa Christmas Parade",
+"g": "/christmas-events/haleiwa-hi"
+},
+"santa-claus-story-time-at-kahuku-and-waialua-public-libraries-hi": {
+"url": "https://www.librarieshawaii.org/event/santa-claus-story-time-kahuku/",
+"code": "403",
+"len": 29,
+"up": [
+"2026-12-21",
+"2026-12-22"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa Claus Story Time at Kahuku and Waialua Public Libraries",
+"g": "/christmas-events/haleiwa-hi"
+},
+"surf-santa-at-haleiwa-store-lots-hi": {
+"url": "https://haleiwastorelots.com/event/surf-santa-2/",
+"code": "200",
+"len": 1784,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Surf Santa at Haleiwa Store Lots",
+"g": "/christmas-events/haleiwa-hi"
+},
+"festival-of-lights-christmas-boat-parade-at-hawaii-kai-marina-hi": {
+"url": "https://hawaiikaitownecenter.com/event/festival-of-lights-boat-parade/",
+"code": "200",
+"len": 1554,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Festival of Lights Christmas Boat Parade at Hawaii Kai Marina",
+"g": "/christmas-events/hawaii-kai-hi"
+},
+"kailua-village-christmas-parade-kailua-kona-hi": {
+"url": "https://paradesinkona.com/",
+"code": "200",
+"len": 582,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Kailua Village Christmas Parade in Kailua-Kona",
+"g": "/christmas-events/hilo-hi"
+},
+"elf-in-concert-with-the-hawaii-symphony-orchestra-honolulu-hi": {
+"url": "https://www.myhso.org/concert/elf-in-concert",
+"code": "200",
+"len": 4640,
+"up": [
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Elf in Concert with the Hawaii Symphony Orchestra in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"holiday-happenings-at-ward-village-honolulu-hi": {
+"url": "https://www.wardvillage.com/holiday-guide/holiday-happenings/",
+"code": "200",
+"len": 3932,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Happenings at Ward Village in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"holly-jolly-waikiki-trolley-from-prince-waikiki-honolulu-hi": {
+"url": "https://www.princewaikiki.com/experience/activities-events/?experienceId=holly-jolly-waikiki-trolley-1cae4363",
+"code": "200",
+"len": 5389,
+"up": [
+"2026-12-06",
+"2026-12-25"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holly Jolly Waikiki Trolley from Prince Waikiki in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"honolulu-city-lights-city-department-tree-exhibit-and-outdoor-displays-hi": {
+"url": "https://hnlcitylights.com/city-department-tree-exhibit/",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-06",
+"2026-12-30"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Honolulu City Lights City Department Tree Exhibit and Outdoor Displays",
+"g": "/christmas-events/honolulu-hi"
+},
+"honolulu-city-lights-opening-night-and-public-workers-electric-light-parade-hi": {
+"url": "https://www.honolulucitylights.org/faq",
+"code": "200",
+"len": 5236,
+"up": [
+"2026-12-06",
+"2026-12-31"
+],
+"hit": [
+"2026-12-06"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Honolulu City Lights Opening Night and Public Workers&rsquo; Electric Light Parade",
+"g": "/christmas-events/honolulu-hi"
+},
+"moolelo-christmas-spectacular-at-sacred-hearts-academy-honolulu-hi": {
+"url": "https://moolelostudios.square.site/christmasspectacular",
+"code": "200",
+"len": 61,
+"up": [
+"2026-12-04",
+"2026-12-22"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Mo&rsquo;olelo Christmas Spectacular at Sacred Hearts Academy in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"photos-with-santa-and-holiday-hula-shows-at-ala-moana-center-honolulu-hi": {
+"url": "https://www.alamoanacenter.com/en/events/56279/",
+"code": "200",
+"len": 869,
+"up": [
+"2026-11-20",
+"2026-12-24"
+],
+"hit": [
+"2026-11-20",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Santa and Holiday Hula Shows at Ala Moana Center in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"photos-with-santa-at-battleship-missouri-memorial-honolulu-hi": {
+"url": "https://ussmissouri.org/santa",
+"code": "200",
+"len": 5226,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Santa at Battleship Missouri Memorial in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"photos-with-santa-claus-at-kahala-mall-honolulu-hi": {
+"url": "https://www.kahalamallcenter.com/events/santa2026/",
+"code": "200",
+"len": 2578,
+"up": [
+"2026-11-27",
+"2026-12-24"
+],
+"hit": [
+"2026-11-27",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Photos with Santa Claus at Kahala Mall in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"santa-claus-story-time-at-honolulu-public-libraries-hi": {
+"url": "https://www.librarieshawaii.org/event/santa-claus-story-time-waikiki/",
+"code": "403",
+"len": 29,
+"up": [
+"2026-12-15",
+"2026-12-18",
+"2026-12-22"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa Claus Story Time at Honolulu Public Libraries",
+"g": "/christmas-events/honolulu-hi"
+},
+"santas-secret-workshop-at-hawaii-childrens-discovery-center-honolulu-hi": {
+"url": "https://www.zeffy.com/en-US/ticketing/santas-secret-workshop-2",
+"code": "403",
+"len": 755,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s Secret Workshop at Hawaii Children&rsquo;s Discovery Center in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"the-nutcracker-by-sacred-hearts-academy-at-hawaii-theatre-honolulu-hi": {
+"url": "https://www.hawaiitheatre.com/events/sacred-hearts-academy-the-nutcracker-2026/",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker by Sacred Hearts Academy at Hawaii Theatre in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"the-nutcracker-honolulu-hi": {
+"url": "https://ballethawaii.org/2024-2025-season-events-3/nutcracker-2024/",
+"code": "200",
+"len": 19813,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"twas-the-light-before-christmas-on-ice-honolulu-hi": {
+"url": "https://www.alohaimmersive.com/",
+"code": "200",
+"len": 11987,
+"up": [
+"2026-12-01",
+"2027-01-03"
+],
+"hit": [
+"2026-12-01",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "&rsquo;Twas the Light Before Christmas on Ice in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"waikiki-trolley-holiday-lights-tour-to-honolulu-city-lights-hi": {
+"url": "https://fareharbor.com/embeds/book/enoatours/items/13837/?full-items=yes&flow=960017",
+"code": "200",
+"len": 78260,
+"up": [
+"2026-12-06",
+"2026-12-30"
+],
+"hit": [],
+"sold": [],
+"canc": [
+"ry\") !] [! booking.availability.item.settings.isMemberships ? T('Your membership has been cancelled') : booking.availability.item.isRetail ? cT('\"order\" as in sales order', 'Your order has ",
+"booking.availability.item.isRetail ? cT('\"order\" as in sales order', 'Your order has been cancelled.') : T('Your booking has been cancelled.') !] Please contact us if you'd like to make a c",
+"'\"order\" as in sales order', 'Your order has been cancelled.') : T('Your booking has been cancelled.') !] Please contact us if you'd like to make a change. [! company.phone|phone !] \u2022 [! co"
+],
+"free": false,
+"was_free": false,
+"name": "Waikiki Trolley Holiday Lights Tour to Honolulu City Lights",
+"g": "/christmas-events/honolulu-hi"
+},
+"weekly-holiday-performance-and-complimentary-photos-with-santa-honolulu-hi": {
+"url": "https://www.royalhawaiiancenter.com/events/weekly-holiday-performance-and-photos-with-santa-2026",
+"code": "200",
+"len": 2597,
+"up": [
+"2026-12-12",
+"2026-12-16",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12",
+"2026-12-16",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Weekly Holiday Performance &amp; Complimentary Photos with Santa in Honolulu",
+"g": "/christmas-events/honolulu-hi"
+},
+"santa-claus-story-time-at-waimanalo-public-library-hi": {
+"url": "https://www.librarieshawaii.org/event/santa-claus-story-time-waimanalo/",
+"code": "403",
+"len": 29,
+"up": [
+"2026-12-15"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa Claus Story Time at Waimanalo Public Library",
+"g": "/christmas-events/kailua-hi"
+},
+"photos-with-santa-at-windward-mall-kaneohe-hi": {
+"url": "https://www.windwardmall.com/santa/",
+"code": "200",
+"len": 5312,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos With Santa at Windward Mall in Kaneohe",
+"g": "/christmas-events/kaneohe-hi"
+},
+"santa-and-friends-hawaiian-wonderland-at-wetnwild-hawaii-kapolei-hi": {
+"url": "https://wetnwildhawaii.com/event/santa-friends-hawaiian-wonderland-3/",
+"code": "200",
+"len": 7650,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa &amp; Friends Hawaiian Wonderland at Wet&rsquo;n&rsquo;Wild Hawaii in Kapolei",
+"g": "/christmas-events/kapolei-hi"
+},
+"santas-house-at-kukui-grove-lihue-hi": {
+"url": "https://vipholidayphotos.com/mall/H-KKGC",
+"code": "200",
+"len": 4268,
+"up": [
+"2026-11-27",
+"2026-12-26"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s House at Kukui Grove in Lihue",
+"g": "/christmas-events/kauai-hi"
+},
+"waimea-light-parade-hi": {
+"url": "https://waimealightparade.com/",
+"code": "200",
+"len": 26,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Waimea Light Parade",
+"g": "/christmas-events/kauai-hi"
+},
+"christmas-on-the-avenue-in-nanakuli-waianae-hi": {
+"url": "https://www.nanakulichristmas.com/",
+"code": "200",
+"len": 2354,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas on the Avenue in Nanakuli in Waianae",
+"g": "/christmas-events/waianae-hi"
+},
+"kids-movie-matinee-dr-seuss-the-grinch-at-waianae-public-library-hi": {
+"url": "https://www.librarieshawaii.org/event/kids-movie-matinee-dr-seuss-the-grinch/",
+"code": "403",
+"len": 29,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Kids&rsquo; Movie Matinee: Dr. Seuss&rsquo; The Grinch at Waianae Public Library",
+"g": "/christmas-events/waianae-hi"
+},
+"santa-claus-story-time-at-waipahu-public-library-hi": {
+"url": "https://www.librarieshawaii.org/event/santa-claus-story-time-waipahu/",
+"code": "403",
+"len": 29,
+"up": [
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa Claus Story Time at Waipahu Public Library",
+"g": "/christmas-events/waipahu-hi"
+}
+}
