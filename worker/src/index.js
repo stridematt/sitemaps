@@ -1,3 +1,4 @@
+import { TRAIN_EVENT_REDIRECTS } from "./train-event-redirects.js";
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, ukCitySeo, frCitySeo, deCitySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
@@ -11023,6 +11024,9 @@ for (const [g, towns] of Object.entries(VA_GUIDES)) for (const t of towns) {
 }
 RTT_REDIRECTS["/christmas-events/virginia"] = "/virginia-events/best-christmas-activities";
 RTT_REDIRECTS["/christmas-events/virginia/this-weekend"] = "/virginia-events/best-christmas-activities/this-weekend";
+/* Dec 9 2026 (Matt: "if they are christmas trains 301 redirect them to their individual christmas train page"): train
+   event pages go to their ride page (train-event-redirects.js); a page already redirected elsewhere keeps its target. */
+for (const [k, v] of Object.entries(TRAIN_EVENT_REDIRECTS)) if (!RTT_REDIRECTS[k]) RTT_REDIRECTS[k] = v;
 RTT_REDIRECTS["/virginia-events/roanoke/best-christmas-activities"] = "/virginia-events/roanoke-blue-ridge/best-christmas-activities";
 RTT_REDIRECTS["/virginia-events/roanoke/best-christmas-activities/this-weekend"] = "/virginia-events/roanoke-blue-ridge/best-christmas-activities/this-weekend";
 /* Dec 9 2026 (Matt): a Virginia event's breadcrumb reads Christmas Events > Virginia > its region or city guide > event,
@@ -11315,7 +11319,7 @@ function evgHeldPath(p) {
   if (live && live.guides && live.guides[q]) return false;
   if (live && live.pages && live.pages[q]) return true;   // the older city pages are held out of Google too
   if (EXT_PAGES.has(q) || RTT_REDIRECTS[q] || RTT_REDIRECTS_DUP2[q] || RTT_GUARDED[q]) return false;
-  return !evg.flag.set.has(m[1]);
+  return true;   // Dec 9 2026 (Matt): every event page is out of Google, the ones a guide links to included
 }
 __name(evgHeldPath, "evgHeldPath");
 function dropHeldFromSitemap(xml, held) {
@@ -11841,7 +11845,6 @@ async function eventNoGoogle(resp, path, env, ctx) {
   if (!evg.counted || !evg.flag || Date.now() - evg.at > 15 * 60 * 1e3) ctx.waitUntil(evgRefresh(env));   // never makes a reader wait: until the lists are in, pages pass unchanged
   const today = refToday();
   const tag = (v) => { const h = new Headers(resp.headers); h.set("x-rtt-google", v); return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers: h }); };
-  if (!evg.flag) return tag("open:no-flagships");
   const live = lstate.data;
   if (live && live.guides && live.guides[path.replace(/\/$/, "")]) return tag("index:guide");
   /* Dec 3 2026 (Matt: "hide these from google", the older /christmas-events/<city> pages): every city page in this
@@ -11854,7 +11857,9 @@ async function eventNoGoogle(resp, path, env, ctx) {
     return new Response(googleNoindex(t0), { status: resp.status, statusText: resp.statusText, headers: h0 });
   }
   const t = await resp.text();
-  const why = evgReason(t, m[1], evg, today);
+  /* Dec 9 2026 (Matt: "individual events are no index"): every event page is held out of Google, whatever links to it;
+     the guides and weekend pages carry the events in search. (Was: Dec 3, event pages a flagship guide links to stayed.) */
+  const why = evgIsEventPage(t) ? ((((t.match(/"endDate":\s*"(\d{4}-\d\d-\d\d)/) || [])[1] || "9999") < today) ? "ended" : "event") : (evg.flag ? evgReason(t, m[1], evg, today) : "");
   const headers = new Headers(resp.headers);
   if (!why) { headers.set("x-rtt-google", "index"); return new Response(t, { status: resp.status, statusText: resp.statusText, headers }); }
   const out = googleNoindex(t);
