@@ -223,6 +223,7 @@ import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
+import northDakotaNd from "./north-dakota-nd.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -415,3 +416,5 @@ WK_CITIES.push(johnsonCountyKs, kansasKs);
 WK_CITIES.push(northshoreLa, acadianaLa, louisianaLa);
 // Dec 10 2026: Connecticut (state autopilot): two region guides and the state guide (docs/connecticut-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(fairfieldCountyCt, newHavenShorelineCt, connecticutCt);
+// Dec 10 2026: North Dakota, the state guide (docs/north-dakota-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northDakotaNd);
