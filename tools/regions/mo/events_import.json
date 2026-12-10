@@ -1,0 +1,3692 @@
+{
+"/missouri-events/st-louis/best-christmas-activities": [
+{
+"slug": "ignite-holiday-pool-party-ballwin-mo",
+"raw_name": "Ignite: Holiday Pool Party",
+"town": "Ballwin",
+"tag": "Holiday pool party",
+"venue": "Indoor Pool",
+"street": "The Pointe at Ballwin Commons, #1 Ballwin Commons Circle",
+"loc": "Ballwin",
+"zip": "63021",
+"d": [
+[
+"2026-12-18",
+"18:00",
+"20:30",
+""
+]
+],
+"when": "Friday, December 18, 2026, 6 to 8:30 pm",
+"cost": "$15 VIP, $18 regular, pre-registration required",
+"free": false,
+"ages": "Kids in the Ignite program (no parents)",
+"body": [
+"Parents drop off and pick up, since this one is strictly no parents allowed."
+],
+"tip": "Register online or at The Pointe at least 4 days before, because day-of registration is not taken. Pack a swimsuit and towel.",
+"host": [
+"City of Ballwin Parks and Recreation",
+"https://www.ballwin.mo.us/Calendar.aspx?EID=896"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Ignite: Holiday Pool Party in Ballwin",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "The Pointe at Ballwin Commons, #1 Ballwin Commons Circle, Ballwin, MO 63021",
+"from": "/christmas-events/ballwin-mo"
+},
+{
+"slug": "pictures-with-santa-at-the-pointe-ballwin-mo",
+"raw_name": "Pictures with Santa at The Pointe",
+"town": "Ballwin",
+"tag": "Photos with Santa",
+"venue": "The Pointe at Ballwin Commons",
+"street": "#1 Ballwin Commons Circle",
+"loc": "Ballwin",
+"zip": "63021",
+"d": [
+[
+"2026-11-28",
+"15:00",
+"17:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 3 to 5 pm, and Saturday, December 12, 2026, 10 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Pictures with Santa at The Pointe runs 3 to 5 p.m. on Saturday, Nov 28, 2026, at The Pointe at Ballwin Commons, #1 Ballwin Commons Circle. The City of Ballwin lists it as free and says no registration is required, so families can show up with a camera and join the line.",
+"Mrs. Claus is a special guest. While they wait, kids can write a letter to Santa and work on holiday crafts. The event is run by Ballwin Parks and Recreation, and the city&rsquo;s calendar page is the place to check for any day-of changes before heading over."
+],
+"tip": "Pick the date that suits your crew: the Thanksgiving weekend session runs in the afternoon, the December 12 session in the morning. Have your phone or camera charged since you take the photos yourself.",
+"host": [
+"City of Ballwin Parks and Recreation",
+"https://www.ballwin.mo.us/Calendar.aspx?EID=893"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Pictures with Santa at The Pointe in Ballwin",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "#1 Ballwin Commons Circle, Ballwin, MO 63021",
+"from": "/christmas-events/ballwin-mo"
+},
+{
+"slug": "santas-magical-kingdom-drive-through-lights-in-eureka-mo",
+"raw_name": "Santa's Magical Kingdom Drive-Through Lights in Eureka",
+"town": "Eureka",
+"tag": "Drive-through lights",
+"venue": "Fox Creek Road off I-44 Exit 261",
+"street": "Fox Creek Road off I-44 Exit 261",
+"loc": "Eureka",
+"zip": "63025",
+"d": [
+[
+"2026-11-21",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-11-22",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-11-23",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-11-24",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-11-25",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-11-26",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-11-27",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-11-28",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-11-29",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-11-30",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-01",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-02",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-03",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-04",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-05",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-06",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-07",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-08",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-09",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-10",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-11",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-13",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-14",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-15",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-16",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-17",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-20",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-21",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-22",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-23",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-24",
+"17:30",
+"22:30",
+""
+],
+[
+"2026-12-25",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-26",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-27",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-28",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-29",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-30",
+"17:30",
+"22:00",
+""
+],
+[
+"2026-12-31",
+"17:30",
+"22:00",
+""
+],
+[
+"2027-01-01",
+"17:30",
+"22:00",
+""
+],
+[
+"2027-01-02",
+"17:30",
+"22:00",
+""
+],
+[
+"2027-01-03",
+"17:30",
+"22:00",
+""
+]
+],
+"when": "Saturday, November 21, 2026 to Sunday, January 3, 2027 (44 dates)",
+"cost": "$35 per carload, $40 on Saturdays",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s Magical Kingdom is a drive-through Christmas light display at Jellystone Park St. Louis Eureka, next to Six Flags off I-44 at Exit 261. It sits about 10 minutes west of I-270. It is open every night of the season, holidays included.",
+"Families drive the route from their car. Train and wagon rides through the lights are booked separately online. Santa photos and Letters from Santa are offered too."
+],
+"tip": "Bring cash and skip Saturdays to save $5.",
+"host": [
+"Santa&rsquo;s Festive Kingdom",
+"https://santasmagicalkingdom.com/plan-your-visit/"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Santa&rsquo;s Magical Kingdom Drive-Through Lights in Eureka",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Fox Creek Road off I-44 Exit 261, Eureka, MO 63025",
+"from": "/christmas-events/ballwin-mo"
+},
+{
+"slug": "letters-to-santa-mailbox-maryland-heights-mo",
+"raw_name": "Letters to Santa Mailbox",
+"town": "Maryland Heights",
+"tag": "Letters to Santa",
+"venue": "Maryland Heights Community Center lobby",
+"street": "2300 McKelvey Rd",
+"loc": "Maryland Heights",
+"zip": "63043",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-16"
+]
+],
+"when": "December 1 to 16, 2026, in the Community Center lobby",
+"cost": "Free, bring a stamped self-addressed envelope",
+"free": true,
+"ages": "Kids",
+"body": [
+"Santa sends back a personalized letter from the North Pole to every child who uses the official form."
+],
+"tip": "Pick up the official form letter at the front desk and include an unsealed, self-addressed stamped envelope, or the reply cannot be sent.",
+"host": [
+"Maryland Heights Parks and Recreation",
+"https://www.marylandheights.com/calendar.php"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Letters to Santa Mailbox in Maryland Heights",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2300 McKelvey Rd, Maryland Heights, MO 63043",
+"from": "/christmas-events/maryland-heights-mo"
+},
+{
+"slug": "celebration-of-lights-ofallon-mo",
+"raw_name": "Celebration of Lights",
+"town": "O'Fallon",
+"tag": "Drive-through lights",
+"venue": "Fort Zumwalt Park",
+"street": "1000 Jessup Drive",
+"loc": "O'Fallon",
+"zip": "63366",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"",
+"2026-12-30"
+]
+],
+"when": "Nightly, Friday, November 27 to Wednesday, December 30, 2026, 6 to 9 pm (closed to cars November 30 and December 6, 7, 8 and 14, and fully closed Christmas Day)",
+"cost": "Car $18, van $40, bus $65, tickets bought in advance",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families can also see it from a heated, decorated trolley playing holiday music, a hay-filled wagon or the city train, all by reservation."
+],
+"tip": "Buy the drive-through ticket online before you go, since it is advance only, and then use it on almost any night. Trolley rides fill fast, so reserve at least two weeks ahead.",
+"host": [
+"City of O&rsquo;Fallon Tourism and Festivals",
+"https://www.ofallonmo.gov/things_to_do/events_and_festivals/celebration_of_lights/index.php"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Celebration of Lights in O&rsquo;Fallon",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1000 Jessup Drive, O'Fallon, MO 63366",
+"from": "/christmas-events/ofallon-mo"
+},
+{
+"slug": "free-pictures-with-santa-at-modern-med-west-in-ofallon-mo",
+"raw_name": "Free Pictures with Santa at Modern Med West in O'Fallon",
+"town": "O'Fallon",
+"tag": "Santa photos",
+"venue": "116 Montrachet Drive",
+"street": "116 Montrachet Drive",
+"loc": "O'Fallon",
+"zip": "63368",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Free Pictures with Santa is a three-hour drop-in at Modern Med West on Montrachet Drive in O&rsquo;Fallon. LUX Properties STL co-hosts with the clinic. The photo is free.",
+"Kids visit Santa and pose for a festive family photo. Families can stop in any time, so there is no set slot. The visit is quick and easy."
+],
+"tip": "Bring the whole family for one photo.",
+"host": [
+"LUX Properties STL and Modern Med West",
+"https://www.eventbrite.com/e/free-pictures-with-santa-modern-med-west-tickets-2004551422265"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Free Pictures with Santa at Modern Med West in O&rsquo;Fallon",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "116 Montrachet Drive, O'Fallon, MO 63368",
+"from": "/christmas-events/ofallon-mo"
+},
+{
+"slug": "christmas-traditions-on-historic-main-street-saint-charles-mo",
+"raw_name": "Christmas Traditions on Historic Main Street",
+"town": "Saint Charles",
+"tag": "Main Street Christmas festival",
+"venue": "Greater St. Charles Convention and Visitors Bureau, Historic Main Street",
+"street": "Saint Charles",
+"loc": "Saint Charles",
+"zip": "63301",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27 to Thursday, December 24, 2026: Fridays 6 to 8:30 pm (noon on Nov 27), Saturdays noon to 8:30 pm, Sundays noon to 5 pm, plus \"A Christmas Carol\" strolls on Wednesday evenings and Christmas Eve 11 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Charles turns its brick-paved Historic Main Street into a walk-through Christmas card, with costumed holiday characters strolling the street among the shops.",
+"Families can catch the festival on Friday nights, Saturdays and Sunday afternoons, and Wednesday evenings bring dedicated “A Christmas Carol” strolls with Dickens characters out on the street."
+],
+"tip": "Saturday daytime is the easiest visit with small kids. Go early in the season, since late December Saturdays draw the biggest crowds.",
+"host": [
+"Greater St. Charles Convention and Visitors Bureau",
+"https://www.stcharlescitymo.gov/Calendar.aspx?EID=3574"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Traditions on Historic Main Street in Saint Charles",
+"ty": "history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Saint Charles, MO 63301",
+"from": "/christmas-events/saint-charles-mo"
+},
+{
+"slug": "gingerbread-bash-christmas-celebration-at-peoples-community-st-charles-mo",
+"raw_name": "Gingerbread Bash Christmas Celebration at Peoples Community Christian Church",
+"town": "St. Charles",
+"tag": "Gingerbread nativity",
+"venue": "1402 South 1st Capitol Drive",
+"street": "1402 South 1st Capitol Drive",
+"loc": "St. Charles",
+"zip": "63303",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"20:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 to 8:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Kids with a parent",
+"body": [
+"A Christmas Celebration for the Whole Family, called the Gingerbread Bash, is a two-hour Friday evening at Peoples Community Christian Church on South 1st Capitol Drive in St. Charles. It is built for parents and kids together. Families sign up ahead.",
+"Each family builds its own gingerbread nativity set. Kids play games and sing Christmas songs. The evening includes the Christmas story from the Bible."
+],
+"tip": "Sign up early so there is a kit for your family.",
+"host": [
+"Peoples Community Christian Church",
+"https://www.eventbrite.com/e/a-christmas-celebration-for-the-whole-family-tickets-2004542335085"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Gingerbread Bash Christmas Celebration at Peoples Community Christian Church in St. Charles",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1402 South 1st Capitol Drive, St. Charles, MO 63303",
+"from": "/christmas-events/saint-charles-mo"
+},
+{
+"slug": "storytime-with-santa-saint-charles-mo",
+"raw_name": "Storytime with Santa",
+"town": "Saint Charles",
+"tag": "Santa storytime",
+"venue": "St. Charles Parks and Recreation, Webster Park Community Building",
+"street": "Saint Charles",
+"loc": "Saint Charles",
+"zip": "63301",
+"d": [
+[
+"2026-12-13",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 6 to 7 pm",
+"cost": "$15 per person, registration required",
+"free": false,
+"ages": "Young kids",
+"body": [
+"The evening opens with a craft and hot chocolate while everyone waits for him, and afterward each child gets to greet Santa and pose for a picture."
+],
+"tip": "Kids are encouraged to wear pajamas and bring a blanket and pillow, so come ready for bedtime and have your camera charged for the photo.",
+"host": [
+"St. Charles Parks and Recreation",
+"https://stcharlesparks.com/programs/events-with-parks/storytime-with-santa/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Storytime with Santa in Saint Charles",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Saint Charles, MO 63301",
+"from": "/christmas-events/saint-charles-mo"
+},
+{
+"slug": "breakfast-with-santa-at-the-wentzville-fire-house-mo",
+"raw_name": "Breakfast with Santa at the Wentzville Fire House",
+"town": "Wentzville",
+"tag": "Breakfast with Santa",
+"venue": "502 Luetkenhaus Boulevard",
+"street": "502 Luetkenhaus Boulevard",
+"loc": "Wentzville",
+"zip": "63385",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"10:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"10:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am and 11 am",
+"cost": "$11 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Breakfast with Santa is a one-hour morning at the Wentzville Fire House on Luetkenhaus Boulevard, hosted by Wentzville Firefighters Community Outreach. There are two sessions, at 9 AM and 11 AM. Families meet their local firefighters along with Santa.",
+"Kids eat an all-you-can-eat pancake breakfast cooked by Chris Cakes. They visit Santa and pose for photos taken by JHerin Photography. Firefighters greet families during the meal."
+],
+"tip": "Book the 9 AM session for early risers.",
+"host": [
+"Wentzville Firefighters Community Outreach",
+"https://www.eventbrite.com/e/breakfast-with-santa-at-wentzville-fire-house-9am-tickets-2004375618431"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Breakfast with Santa at the Wentzville Fire House",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "502 Luetkenhaus Boulevard, Wentzville, MO 63385",
+"from": "/christmas-events/wentzville-mo"
+},
+{
+"slug": "holiday-night-lights-drive-thru-wentzville-mo",
+"raw_name": "Holiday Night Lights Drive-Thru",
+"town": "Wentzville",
+"tag": "Drive-thru lights",
+"venue": "Rotary Park",
+"street": "2577 W Meyer Rd",
+"loc": "Wentzville",
+"zip": "63385",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"21:30",
+""
+],
+[
+"2026-12-15",
+"17:00",
+"21:30",
+""
+],
+[
+"2026-12-26",
+"17:00",
+"21:30",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Saturday, December 12, 2026, 5 pm to 9:30 pm; Tuesday, December 15, 2026 to Thursday, December 24, 2026, 5 pm to 9:30 pm; Saturday, December 26, 2026 to Wednesday, December 30, 2026, 5 pm to 9:30 pm",
+"cost": "Per-vehicle admission (in 2025, $15 for up to six people)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wentzville&rsquo;s Holiday Night Lights turns Rotary Park into a one-mile drive of big lighted scenes and tunnels of twinkling lights, and kids can stay buckled in and warm the whole way.",
+"The display opens the night after Thanksgiving and runs nightly through December 30, except December 13, 14 and 25. On Saturdays, the route ends near the Kolb Building, where Santa is waiting."
+],
+"tip": "Weeknights have the shortest lines. Turn off headlights where staff ask and play holiday music in the car.",
+"host": [
+"City of Wentzville Parks and Recreation",
+"https://www.wentzvillemo.gov/community/events/holiday-night-lights-drive-thru"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Night Lights Drive-Thru in Wentzville",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2577 W Meyer Rd, Wentzville, MO 63385",
+"from": "/christmas-events/wentzville-mo"
+},
+{
+"slug": "holiday-night-lights-walk-thru-wentzville-mo",
+"raw_name": "Holiday Night Lights Walk-Thru",
+"town": "Wentzville",
+"tag": "Walk the lights",
+"venue": "Rotary Park",
+"street": "2577 W Meyer Rd",
+"loc": "Wentzville",
+"zip": "63385",
+"d": [
+[
+"2026-12-13",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-14",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 5 pm to 8 pm; Monday, December 14, 2026, 5 pm to 8 pm",
+"cost": "Ticketed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Walking lets little ones get right up close to the scenes they usually only see through the car window."
+],
+"tip": "Bring a stroller or wagon for small kids, since the full route is about a mile.",
+"host": [
+"City of Wentzville Parks and Recreation",
+"https://www.wentzvillemo.gov/?p=36019"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Night Lights Walk-Thru in Wentzville",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2577 W Meyer Rd, Wentzville, MO 63385",
+"from": "/christmas-events/wentzville-mo"
+},
+{
+"slug": "santa-and-live-reindeer-at-ellbees-in-downtown-wentzville-mo",
+"raw_name": "Santa and Live Reindeer at Ellbee's in Downtown Wentzville",
+"town": "Wentzville",
+"tag": "Live reindeer",
+"venue": "12 West Main Street",
+"street": "12 West Main Street",
+"loc": "Wentzville",
+"zip": "63385",
+"d": [
+[
+"2026-12-17",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 4 to 7 pm",
+"cost": "$10 adults, $5 kids 3 and up, under 3 free",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s Live Reindeer at Ellbee&rsquo;s is a three-hour holiday evening at Ellbee&rsquo;s The Gathering Spot, the general store on West Main Street in downtown Wentzville. Santa arrives with his reindeer. The evening raises money for a local cause.",
+"Kids meet Santa and see live reindeer up close. Families take photos with them. Friends and neighbors gather for the celebration."
+],
+"tip": "Kids 2 and under get in free.",
+"host": [
+"Ellbee&rsquo;s The Gathering Spot",
+"https://www.eventbrite.com/e/santas-live-reindeer-at-ellbees-general-store-tickets-2004387104787"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Santa and Live Reindeer at Ellbee&rsquo;s in Downtown Wentzville",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "12 West Main Street, Wentzville, MO 63385",
+"from": "/christmas-events/wentzville-mo"
+},
+{
+"slug": "santa-saturdays-wentzville-mo",
+"raw_name": "Santa Saturdays",
+"town": "Wentzville",
+"tag": "Visit Santa",
+"venue": "Kolb Building",
+"street": "1001 Schroeder Creek Blvd",
+"loc": "Wentzville",
+"zip": "63385",
+"d": [
+[
+"2026-12-05",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"21:30",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"21:30",
+""
+]
+],
+"when": "Saturdays, December 5, 12 and 19, 2026, 5:30 to 9:30 pm",
+"cost": "Part of the Holiday Night Lights visit",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa Saturdays at the Kolb Building in Wentzville run Saturday, Dec. 5, 2026, from 5:30 to 9:30 p.m., with the same hours on Dec. 12 and Dec. 19. The building sits across from the open field and grand tree, near the end of the city&rsquo;s Holiday Night Lights route.",
+"Families can stop in to tell Santa their wishes and drop off a letter written on the city&rsquo;s template. An adult has to write the return email address on it, or the elves cannot send a reply. The City of Wentzville page lists no cost, so check with Parks and Recreation if you need to know."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"City of Wentzville Parks and Recreation",
+"https://www.wentzvillemo.gov/?p=36028"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Santa Saturdays in Wentzville",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1001 Schroeder Creek Blvd, Wentzville, MO 63385",
+"from": "/christmas-events/wentzville-mo"
+}
+],
+"/missouri-events/kansas-city-suburbs/best-christmas-activities": [
+{
+"slug": "evergy-festival-of-lights-at-powell-gardens-kingsville-mo",
+"raw_name": "Evergy Festival of Lights at Powell Gardens",
+"town": "Kingsville",
+"tag": "Story time with Santa",
+"venue": "Powell Gardens",
+"street": "1609 NW US Highway 50",
+"loc": "Kingsville",
+"zip": "64061",
+"d": [
+[
+"2026-11-19",
+"",
+"",
+"2026-11-22"
+],
+[
+"2026-11-27",
+"",
+"",
+"2026-11-29"
+],
+[
+"2026-12-03",
+"",
+"",
+"2026-12-05"
+],
+[
+"2026-12-10",
+"",
+"",
+"2026-12-12"
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+],
+[
+"2026-12-29",
+"",
+"",
+""
+],
+[
+"2027-01-02",
+"",
+"",
+""
+],
+[
+"2027-01-03",
+"",
+"",
+""
+]
+],
+"when": "Select nights Nov 19, 2026 to Jan 3, 2027: Nov 19 to 22, Nov 27 to 29, Dec 3 to 5, Dec 10 to 12, Dec 18 to 23, Dec 26 to 29, Jan 2 and 3",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa is at Santa&rsquo;s Workshop in the Children&rsquo;s Garden on Fridays and Saturdays from 5 to 9 pm through Dec 19, with Mrs. Claus story times on Saturdays."
+],
+"tip": "Kids can write a letter to Santa and make a free daily craft. Reindeer photo op is Dec 21 and 22, 6 to 9 pm.",
+"host": [
+"Powell Gardens",
+"https://powellgardens.org/festival-of-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Evergy Festival of Lights at Powell Gardens in Kingsville",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1609 NW US Highway 50, Kingsville, MO 64061",
+"from": "/christmas-events/lees-summit-mo",
+"lead": true
+},
+{
+"slug": "39th-annual-christmas-in-the-park-lees-summit-mo",
+"raw_name": "39th Annual Christmas in the Park",
+"town": "Lee's Summit",
+"tag": "Holiday lights",
+"venue": "Frank White Jr. Softball Complex and Longview Lake Campground",
+"street": "3901 SW Longview Road",
+"loc": "Lee's Summit",
+"zip": "64081",
+"d": [
+[
+"2026-11-25",
+"17:30",
+"",
+"2026-12-31"
+]
+],
+"when": "Nightly Nov 25 to Dec 31, 2026. Sun to Thu 5:30 to 10 pm, Fri and Sat 5:30 to 11 pm",
+"cost": "Free admission",
+"free": true,
+"ages": "All ages",
+"body": [
+"The route winds through Longview Lake Campground."
+],
+"tip": "Admission is free and you stay in the car. Vehicle clearance is about 14 feet, so vans and RVs fit.",
+"host": [
+"Jackson County Parks + Rec",
+"https://www.makeyourdayhere.com/Event-Calendar/Christmas-in-the-Park"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "39th Annual Christmas in the Park in Lee&rsquo;s Summit",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3901 SW Longview Road, Lee's Summit, MO 64081",
+"from": "/christmas-events/lees-summit-mo",
+"lead": true
+},
+{
+"slug": "christmas-cookies-with-the-mean-one-in-blue-springs-mo",
+"raw_name": "Christmas Cookies with the Mean One in Blue Springs",
+"town": "Blue Springs",
+"tag": "Cookie decorating",
+"venue": "1900 NW South Outer Road",
+"street": "1900 NW South Outer Road",
+"loc": "Blue Springs",
+"zip": "64015",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Christmas Cookies with the Mean One is a two-hour holiday afternoon at the RE/MAX Heritage office on NW South Outer Road in Blue Springs. Whitney Boyd of Limitless Real Estate Group hosts it. The Grinch is the guest of honor.",
+"Kids decorate Christmas cookies and make reindeer food at a station. They pose for photos with the Mean One. They write letters to Santa."
+],
+"tip": "RSVP so there are enough cookies.",
+"host": [
+"Limitless Real Estate Group at RE/MAX Heritage",
+"https://www.eventbrite.com/e/christmas-cookies-with-the-mean-one-tickets-2004731123757"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Christmas Cookies with the Mean One in Blue Springs",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1900 NW South Outer Road, Blue Springs, MO 64015",
+"from": "/christmas-events/blue-springs-mo"
+},
+{
+"slug": "letters-to-santa-drop-off-blue-springs-mo",
+"raw_name": "Letters to Santa Drop-Off",
+"town": "Blue Springs",
+"tag": "Mail Santa a letter and get a reply",
+"venue": "Carson Ross Community Recreation Complex lobby",
+"street": "425 NE Mock Avenue",
+"loc": "Blue Springs",
+"zip": "64014",
+"d": [
+[
+"2026-11-28",
+"08:00",
+"",
+"2026-12-17"
+]
+],
+"when": "November 20 to December 17, 2026, during complex hours",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Blue Springs Parks and Recreation has a Letters to Santa mailbox in the lobby of the Carson Ross Community Recreation Complex, 425 NE Mock Avenue. Drop-off started Friday, Nov 20 and runs through Dec 17, 2026, so Saturday, Nov 28 is well inside the window.",
+"The department asks you to include a return address on the letter so Santa can write back. Its posts say drop-off ends Dec 18, so mail the letter early in that final stretch rather than on the last afternoon. The mailbox sits in the lobby, which means there is no ticket, no line for an activity and no schedule to hit. It works as a five-minute stop for families already headed to the fieldhouse."
+],
+"tip": "Include a return address on the letter or the elves cannot answer, and drop it off by December 17.",
+"host": [
+"Blue Springs Parks and Recreation",
+"https://www.bluespringsmo.gov/calendar"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Letters to Santa Drop-Off in Blue Springs",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "425 NE Mock Avenue, Blue Springs, MO 64014",
+"from": "/christmas-events/blue-springs-mo"
+},
+{
+"slug": "santa-and-mrs-claus-storytimes-at-mid-continent-public-library-blue-springs-mo",
+"raw_name": "Santa and Mrs. Claus Storytimes at Mid-Continent Public Library, Blue Springs North, Oak Grove and Lone Jack",
+"town": "Blue Springs",
+"tag": "Santa visit",
+"venue": "Mid-Continent Public Library, Blue Springs North Branch",
+"street": "850 NW Hunter Dr",
+"loc": "Blue Springs",
+"zip": "64015",
+"d": [
+[
+"2026-12-05",
+"14:00",
+"15:00",
+""
+],
+[
+"2026-12-15",
+"16:30",
+"17:30",
+""
+],
+[
+"2026-12-15",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 2 to 3 pm; Tuesday, December 15, 2026, 4:30 to 5:30 pm, 6:30 to 7:30 pm (Blue Springs North, 850 NW Hunter Dr, Saturday December 5, 2 to 3 pm. Lone Jack Branch, 211 N Bynum Rd, Tuesday December 15, 4:30 to 5:30 pm (Colonial Santa). Oak Grove Branch, 2320 S Broadway St, Tuesday December 15, 6:30 to 7:30 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Mid-Continent Public Library offers Santa storytimes at three eastern Jackson County branches. Blue Springs North hosts on Saturday, December 5 from 2 to 3 pm. On Tuesday, December 15, the Lone Jack Branch holds a Colonial Santa program at 4:30 pm and the Oak Grove Branch hosts Santa at 6:30 pm.",
+"Santa reads a story and children can visit and pose for photos. The library lists registration as required and no free statement, so the cost is marked price not listed. A Grain Valley Santa visit on December 15 shows as full."
+],
+"tip": "Register for your branch soon. Some Santa visits in this series are already full.",
+"host": [
+"Mid-Continent Public Library",
+"https://www.mymcpl.org/events/series/1208"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa and Mrs. Claus Storytimes at Mid-Continent Public Library, Blue Springs North, Oak Grove and Lone Jack",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "850 NW Hunter Dr, Blue Springs, MO 64015",
+"from": "/christmas-events/blue-springs-mo"
+},
+{
+"slug": "wonder-light-swim-blue-springs-mo",
+"raw_name": "Wonder Light Swim",
+"town": "Blue Springs",
+"tag": "Holiday lights swim at the indoor waterpark",
+"venue": "Carson Ross Community Recreation Complex Indoor Waterpark",
+"street": "425 NE Mock Avenue",
+"loc": "Blue Springs",
+"zip": "64014",
+"d": [
+[
+"2026-12-12",
+"18:30",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6:30 to 8 pm",
+"cost": "$8 for CRCRC members, $16 for non-members",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families can splash under the lights and try a present guessing game for prizes, a warm way to celebrate when it is freezing outside."
+],
+"tip": "Everyone getting in the water needs a ticket, so register each swimmer before the December 11 deadline.",
+"host": [
+"Blue Springs Parks and Recreation",
+"https://www.bluespringsmo.gov/calendar"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Wonder Light Swim in Blue Springs",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "425 NE Mock Avenue, Blue Springs, MO 64014",
+"from": "/christmas-events/blue-springs-mo"
+},
+{
+"slug": "hall-of-trees-excelsior-springs-mo",
+"raw_name": "Hall of Trees",
+"town": "Excelsior Springs",
+"tag": "Holiday event",
+"venue": "Hall of Waters",
+"street": "201 E Broadway",
+"loc": "Excelsior Springs",
+"zip": "64024",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Saturday, November 21, 2026 to Thursday, December 31, 2026 (daily display)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Hall of Trees fills the Hall of Waters in Excelsior Springs with Christmas trees, each decorated by a local business or organization, from Saturday, November 21, through Thursday, December 31, 2026.",
+"Visitors walk through at their own pace and vote for a favorite tree. Styles range from classic red and green to unexpected themes, so kids can pick out the ones they like best. It is an indoor stop that pairs well with the town&rsquo;s tree lighting, parade or Lane of Lights drive-through. The page lists the display as free. Hours are not given on the page, so check the visitor center before you go."
+],
+"tip": "The Hall of Waters visitor center is open weekdays 10 am to 4:45 pm and weekends 11 am to 4 pm, which is a good guide for planning.",
+"host": [
+"Downtown Excelsior Partnership",
+"https://visitexcelsior.com/hall-of-trees/"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "Hall of Trees in Excelsior Springs",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "201 E Broadway, Excelsior Springs, MO 64024",
+"from": "/christmas-events/excelsior-springs-mo"
+},
+{
+"slug": "holly-jolly-lights-tour-on-the-excelsior-springs-trolley-mo",
+"raw_name": "Holly Jolly Lights Tour on the Excelsior Springs Trolley",
+"town": "Excelsior Springs",
+"tag": "Christmas lights",
+"venue": "Excelsior Springs Area Chamber of Commerce, departure point",
+"street": "426 S Thompson Ave",
+"loc": "Excelsior Springs",
+"zip": "64024",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 pm, 7:30 pm; Saturday, December 19, 2026, 6 pm, 7:30 pm (Early route 6 pm and late route 7:30 pm on December 11 and December 19)",
+"cost": "$13 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Excelsior Springs Chamber Trolley runs the Holly Jolly Lights Tour on Friday, December 11 and Saturday, December 19, 2026. Each night has an early route at 6 pm and a late route at 7:30 pm. The tour departs from the Chamber at 426 S Thompson Avenue and ends back downtown, with riders seeing the town&rsquo;s holiday lights from a trolley.",
+"Tickets are $13 per person, and children 3 and under ride free if seated on a guardian&rsquo;s lap. The chamber says it may cancel a tour that does not reach a minimum of 15 tickets, and all sales are final unless the chamber cancels. The town&rsquo;s tourism guide lists a December 18 date, but the trolley&rsquo;s own booking page says December 19, so Rally uses December 19."
+],
+"tip": "Count every child when you book, because the chamber needs an accurate seat count.",
+"host": [
+"Excelsior Springs Chamber Trolley",
+"https://estrolley.com/holly-jolly-lights-tour/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holly Jolly Lights Tour on the Excelsior Springs Trolley",
+"ty": "lights train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "426 S Thompson Ave, Excelsior Springs, MO 64024",
+"from": "/christmas-events/excelsior-springs-mo"
+},
+{
+"slug": "lane-of-lights-excelsior-springs-mo",
+"raw_name": "Lane of Lights",
+"town": "Excelsior Springs",
+"tag": "Holiday lights",
+"venue": "East Valley Park (Lovers Lane)",
+"street": "Lovers Lane, East Valley Park",
+"loc": "Excelsior Springs",
+"zip": "64024",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2026-12-25"
+]
+],
+"when": "Saturday, November 21, 2026 to Friday, December 25, 2026 (nightly), 5:30 pm",
+"cost": "Free, donations support local youth charities",
+"free": true,
+"ages": "All ages",
+"body": [
+"Lane of Lights is a drive-through display in East Valley Park in Excelsior Springs, open each night starting at 5:30 pm from Saturday, November 21, through Friday, December 25, 2026.",
+"Volunteers put in close to 1,000 hours each year to set up and take down the scenes, sparkling trees and decorations. Families stay in the car, which works well for toddlers and for cold evenings. Visiting is free, and each night a portion of donations goes to a different local school, nonprofit or community group. The page does not list an end time. Check the visitor center if you want to confirm closing hours on a given night."
+],
+"tip": "Bring cash or a card for donations and pack hot cocoa for the car ride.",
+"host": [
+"Downtown Excelsior Partnership",
+"https://visitexcelsior.com/lane-of-lights/"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "Lane of Lights in Excelsior Springs",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Lovers Lane, East Valley Park, Excelsior Springs, MO 64024",
+"from": "/christmas-events/excelsior-springs-mo"
+},
+{
+"slug": "library-grinch-santa-and-holidays-around-the-world-storytimes-in-excelsior-mo",
+"raw_name": "Library Grinch, Santa and Holidays Around the World Storytimes in Excelsior Springs",
+"town": "Excelsior Springs",
+"tag": "Santa visit",
+"venue": "Excelsior Springs Community Room, Mid-Continent Public Library",
+"street": "1460 Kearney Rd",
+"loc": "Excelsior Springs",
+"zip": "64024",
+"d": [
+[
+"2026-12-08",
+"",
+"",
+""
+],
+[
+"2026-12-10",
+"10:30",
+"11:00",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Tuesday, December 8, 2026, 10:30 am; Thursday, December 10, 2026, 10:30 to 11 am; Saturday, December 19, 2026, 2 to 3 pm (December 8 Holidays Around the World Storytime; December 10 How the Grinch Stole Storytime; December 19 Storytime with Santa and Mrs. Claus)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families with young children",
+"body": [
+"Mid-Continent Public Library lists three holiday programs at its Excelsior Springs branch, 1460 Kearney Road. Holidays Around the World Storytime is on Tuesday, December 8, 2026, at 10:30 am. How the Grinch Stole Storytime is on Thursday, December 10, from 10:30 to 11 am, with a Grinch visit and photo chances afterward.",
+"On Saturday, December 19, from 2 to 3 pm, Santa and Mrs. Claus come to read a story and spread holiday cheer. The Grinch and Santa programs are marked registration required, and the library asks families to register participating children only. No price is printed, so Rally lists the cost as not listed."
+],
+"tip": "Register participating children only for the Grinch and Santa programs, as the library asks.",
+"host": [
+"Mid-Continent Public Library",
+"https://www.mymcpl.org/events/123326/how-grinch-stole-storytime"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Library Grinch, Santa and Holidays Around the World Storytimes in Excelsior Springs",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1460 Kearney Rd, Excelsior Springs, MO 64024",
+"from": "/christmas-events/excelsior-springs-mo"
+},
+{
+"slug": "pictures-with-santa-and-mrs-claus-at-the-hall-of-waters-excelsior-springs-mo",
+"raw_name": "Pictures with Santa and Mrs. Claus at the Hall of Waters",
+"town": "Excelsior Springs",
+"tag": "Santa visit",
+"venue": "Hall of Waters",
+"street": "201 E Broadway",
+"loc": "Excelsior Springs",
+"zip": "64024",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6 to 8 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Downtown Excelsior Springs lists Pictures with Santa and Mrs. Claus on Friday, December 11, 2026, from 6 to 8 pm at the Hall of Waters, 201 E. Broadway. The 2026 Christmas guide from the town&rsquo;s tourism site says children can meet Santa and capture a special moment inside one of the town&rsquo;s historic buildings, with the Hall of Trees adding Christmas sparkle all around.",
+"The guide suggests dinner downtown, a look at the decorated storefronts and a trip through the Lane of Lights after the pictures. It prints no price for the photos, so Rally lists the cost as not listed. Rally read the event on the Visit Excelsior Christmas guide, an official tourism page, and not on a separate event page."
+],
+"tip": "Plan to walk through the Hall of Trees while you wait, since it fills the Hall of Waters this season.",
+"host": [
+"Downtown Excelsior Springs",
+"https://visitexcelsior.com/christmas-guide-excelsior-springs-2026/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Pictures with Santa and Mrs. Claus at the Hall of Waters in Excelsior Springs",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "201 E Broadway, Excelsior Springs, MO 64024",
+"from": "/christmas-events/excelsior-springs-mo"
+},
+{
+"slug": "storytime-with-santa-and-mrs-claus-gladstone-mo",
+"raw_name": "Storytime with Santa and Mrs. Claus",
+"town": "Gladstone",
+"tag": "Story time with Mrs. Claus",
+"venue": "Antioch Branch Library",
+"street": "6060 N Chestnut Ave",
+"loc": "Gladstone",
+"zip": "64119",
+"d": [
+[
+"2026-12-14",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 6 to 7 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa and Mrs. Claus are making a special trip to the Antioch Branch in Gladstone, part of Mid-Continent Public Library, to read a story and spread holiday cheer. After the story, children are welcome to visit with Santa, tell him what they want for Christmas, and pose for photos if their families would like.",
+"The program is listed for all ages and runs about an hour on a Monday evening, convenient for working parents. It is free, but registration is required, and the library asks families to register participating children only, so grown ups do not need their own spots. These story times are part of the library&rsquo;s Holidays 2026 series and tend to fill, so sign up early on the event page."
+],
+"tip": "Register children only; adults do not need a spot. Photos are optional and taken by families.",
+"host": [
+"Mid-Continent Public Library",
+"https://www.mymcpl.org/events/122379/storytime-santa-and-mrs-claus"
+],
+"checked": "2026-11-04",
+"ld_free": true,
+"n": "Storytime with Santa and Mrs. Claus in Gladstone",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "6060 N Chestnut Ave, Gladstone, MO 64119",
+"from": "/christmas-events/gladstone-mo"
+},
+{
+"slug": "cookies-and-cocoa-with-mrs-claus-at-bingham-waggoner-estate-independence-mo",
+"raw_name": "Cookies and Cocoa with Mrs. Claus at Bingham-Waggoner Estate",
+"town": "Independence",
+"tag": "Santa visit",
+"venue": "Bingham-Waggoner Estate",
+"street": "313 W Pacific Ave",
+"loc": "Independence",
+"zip": "64050",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon (Saturday, December 12, 2026, 10 am to noon. Ages 3 to 8, $15.)",
+"cost": "$15",
+"free": false,
+"ages": "Ages 3 to 8",
+"body": [
+"The Bingham-Waggoner Estate invites children ages 3 to 8 to Cookies and Cocoa with Mrs. Claus on Saturday, December 12, 2026, from 10 am to noon. Tickets are $15 and are sold on the estate&rsquo;s ticket page. The City of Independence also lists the event on its calendar.",
+"The historic mansion is decorated for the season, and Mrs. Claus welcomes the children for a morning of cookies and cocoa. Because the event is ticketed, buy a spot ahead of time through the estate&rsquo;s website."
+],
+"tip": "Buy tickets online ahead of time, since ticketed estate events can sell out.",
+"host": [
+"Bingham-Waggoner Estate",
+"https://www.bwestate.net/tickets/2026-cookies-cocoa-with-mrs-claus"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Cookies and Cocoa with Mrs. Claus at Bingham-Waggoner Estate in Independence",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "313 W Pacific Ave, Independence, MO 64050",
+"from": "/christmas-events/independence-mo"
+},
+{
+"slug": "holiday-on-strings-the-littlest-angel-at-puppetry-arts-institute-independence-mo",
+"raw_name": "Holiday on Strings The Littlest Angel at Puppetry Arts Institute",
+"town": "Independence",
+"tag": "Christmas event",
+"venue": "Puppetry Arts Institute",
+"street": "11025 E Winner Rd",
+"loc": "Independence",
+"zip": "64052",
+"d": [
+[
+"2026-12-05",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 11 am to noon; Saturday, December 12, 2026, 11 am to noon; Saturday, December 19, 2026, 11 am to noon (Saturdays December 5, 12 and 19, 2026, at 11 am. Admission $5 per person, ages 2 and under free.)",
+"cost": "$5 per person",
+"free": false,
+"ages": "Families, ages 2 and under free",
+"body": [
+"The Puppetry Arts Institute presents Holiday on Strings: The Littlest Angel on three Saturdays, December 5, 12 and 19, 2026, at 11 am. The marionette show is staged at 11025 E Winner Road in Independence.",
+"Admission is $5 per person, and children ages 2 and under are free. The institute is a puppetry museum and theater, so the show is a way to see a holiday story told with puppets close up."
+],
+"tip": "Pick the Saturday that suits you and arrive a little early for a good seat.",
+"host": [
+"Puppetry Arts Institute",
+"https://puppetryartsinstitute.org/event/littlest-angel/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday on Strings The Littlest Angel at Puppetry Arts Institute in Independence",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "11025 E Winner Rd, Independence, MO 64052",
+"from": "/christmas-events/independence-mo"
+},
+{
+"slug": "santa-and-mrs-claus-storytimes-at-mid-continent-public-library-north-and-east-mo",
+"raw_name": "Santa and Mrs. Claus Storytimes at Mid-Continent Public Library, North and East Independence",
+"town": "Independence",
+"tag": "Santa visit",
+"venue": "Mid-Continent Public Library, North Independence Branch",
+"street": "317 W US 24 Hwy",
+"loc": "Independence",
+"zip": "64050",
+"d": [
+[
+"2026-12-10",
+"10:00",
+"11:00",
+""
+],
+[
+"2026-12-16",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 10 to 11 am; Wednesday, December 16, 2026, 10 to 11 am (North Independence Branch, 317 W 24 Hwy, Thursday December 10, 10 to 11 am. East Independence Branch, 4505 Little Blue Pkwy, Wednesday December 16, 10 to 11 am.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Mid-Continent Public Library schedules Santa and Mrs. Claus storytimes at two Independence branches in December 2026. The North Independence Branch hosts on Thursday, December 10, and the East Independence Branch on Wednesday, December 16, both from 10 to 11 am.",
+"Santa reads a story and children can visit with him and pose for photos. The library lists registration as required and the events are for all ages. No price or free statement is printed on the series page, so the cost is marked price not listed."
+],
+"tip": "Register for your branch early, because registration is required.",
+"host": [
+"Mid-Continent Public Library",
+"https://www.mymcpl.org/events/series/1208"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa and Mrs. Claus Storytimes at Mid-Continent Public Library, North and East Independence",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "317 W US 24 Hwy, Independence, MO 64050",
+"from": "/christmas-events/independence-mo"
+},
+{
+"slug": "raymore-christmas-tree-trail-at-t-b-hanna-station-mo",
+"raw_name": "Raymore Christmas Tree Trail at T.B. Hanna Station",
+"town": "Raymore",
+"tag": "Christmas lights",
+"venue": "T.B. Hanna Station",
+"street": "214 S Washington St",
+"loc": "Raymore",
+"zip": "64083",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2027-01-01"
+]
+],
+"when": "Friday, December 4, 2026 to Friday, January 1, 2027 (Mayor&rsquo;s Tree Lighting at 6 pm on December 4)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Raymore&rsquo;s Mayor&rsquo;s Tree Lighting is Friday, December 4, 2026, at 6 p.m. at T.B. Hanna Station, 214 S. Washington St. The city&rsquo;s weekly report lists the lighting of the Mayor&rsquo;s tree, pictures with Santa and hot cocoa.",
+"The Raymore Christmas Tree Trail goes on display the same day. Trees decorated by businesses, families and individuals stay up at T.B. Hanna Station through Friday, January 1, 2027. Decorators could set up trees starting the week of November 23. The city pages do not list an admission price."
+],
+"tip": "Walk the trail in daylight and again after dark to compare the lights.",
+"host": [
+"City of Raymore",
+"https://www.raymore.com/"
+],
+"checked": "2026-11-26",
+"ld_free": null,
+"n": "Raymore Christmas Tree Trail at T.B. Hanna Station",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "214 S Washington St, Raymore, MO 64083",
+"from": "/christmas-events/lees-summit-mo"
+},
+{
+"slug": "santa-and-mrs-claus-storytime-at-mid-continent-public-library-east-lees-mo",
+"raw_name": "Santa and Mrs. Claus Storytime at Mid-Continent Public Library East Lee's Summit",
+"town": "Lee's Summit",
+"tag": "Santa visit",
+"venue": "Mid-Continent Public Library, East Lee's Summit Branch",
+"street": "2240 SE Blue Pkwy",
+"loc": "Lee's Summit",
+"zip": "64063",
+"d": [
+[
+"2026-12-22",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 10 to 11 am (Tuesday, December 22, 2026, 10 to 11 am. Registration required.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Mid-Continent Public Library&rsquo;s East Lee&rsquo;s Summit Branch hosts Santa and Mrs. Claus for a storytime on Tuesday, December 22, 2026, from 10 to 11 am. Santa reads a story, and children can visit with him and pose for photos.",
+"The branch is at 2240 SE Blue Parkway. The library lists registration as required and no price or free statement, so the cost is marked price not listed. This is the last Santa storytime of the series in this area."
+],
+"tip": "Register ahead. Other branches in the series have filled up.",
+"host": [
+"Mid-Continent Public Library",
+"https://www.mymcpl.org/events/series/1208"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa and Mrs. Claus Storytime at Mid-Continent Public Library East Lee&rsquo;s Summit",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2240 SE Blue Pkwy, Lee's Summit, MO 64063",
+"from": "/christmas-events/lees-summit-mo"
+},
+{
+"slug": "selfies-with-santa-lees-summit-mo",
+"raw_name": "Selfies with Santa",
+"town": "Lee's Summit",
+"tag": "Santa visit",
+"venue": "Lee's Summit History Museum",
+"street": "220 SW Main Street",
+"loc": "Lee's Summit",
+"zip": "64063",
+"d": [
+[
+"2026-11-28",
+"15:00",
+"17:00",
+""
+],
+[
+"2026-12-05",
+"15:00",
+"17:00",
+""
+],
+[
+"2026-12-12",
+"15:00",
+"17:00",
+""
+],
+[
+"2026-12-19",
+"15:00",
+"17:00",
+""
+]
+],
+"when": "Sat November 28, Sat December 5, Sat December 12 and Sat December 19, 2026, 3 to 5 pm (Four Saturdays)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Selfies with Santa at the Lee&rsquo;s Summit History Museum is free, and you bring your own camera. Santa is at the museum, 220 SW Main Street, on four Saturdays in 2026: Nov 28, Dec 5, Dec 12 and Dec 19, from 3 to 5 p.m.",
+"The visit is built around photos you take yourself, so a phone is all you need. Downtown Lee&rsquo;s Summit Main Street, the downtown organization, hosts the series. The listing gives no registration step, so plan on showing up during the two hour window. Because the museum is on Main Street, it pairs easily with other downtown stops on the same day."
+],
+"tip": "With four Saturdays to choose from, you can pick the one that fits around other downtown plans. Leave the dog at home, since pets cannot come into the museum for the photo.",
+"host": [
+"Downtown Lee&rsquo;s Summit Main Street",
+"https://downtownls.org/event/selfies-with-santa/2026-11-28/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Selfies with Santa in Lee&rsquo;s Summit",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "220 SW Main Street, Lee's Summit, MO 64063",
+"from": "/christmas-events/lees-summit-mo"
+},
+{
+"slug": "skate-with-santa-lees-summit-mo",
+"raw_name": "Skate with Santa",
+"town": "Lee's Summit",
+"tag": "Santa visit",
+"venue": "Summit Ice",
+"street": "120 NE Chipman Road",
+"loc": "Lee's Summit",
+"zip": "64063",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 8 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Lee&rsquo;s Summit Parks and Recreation brings Santa to the Summit Ice rink for its annual holiday skate, where kids can meet him and share the ice with him. The rink is dressed with twinkle lights and a holiday tree that makes a ready backdrop for a family photo.",
+"It runs Saturday, December 12, 2026 from 6:00 to 8:00 pm at Summit Ice, 120 NE Chipman Road. Admission is $15 for Lee&rsquo;s Summit residents and $18 for everyone else, and skate rental is $5."
+],
+"tip": "Selfies with Santa at the History Museum runs 3:00 to 5:00 pm the same day, so both can fit into one outing. At the rink, pack gloves and a warm hat, and take the photo by the tree early, before little legs tire.",
+"host": [
+"Lee&rsquo;s Summit Parks and Recreation",
+"https://explorels.com/events/artmid/1198/articleid/714/skate-with-santa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Skate with Santa in Lee&rsquo;s Summit",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "120 NE Chipman Road, Lee's Summit, MO 64063",
+"from": "/christmas-events/lees-summit-mo"
+},
+{
+"slug": "storytime-with-santa-and-mrs-claus-lees-summit-mo",
+"raw_name": "Storytime with Santa and Mrs. Claus",
+"town": "Lee's Summit",
+"tag": "Santa and Mrs. Claus",
+"venue": "Mid-Continent Public Library",
+"street": "Colbern Road Library Center, 1000 NE Colbern Rd",
+"loc": "Lee's Summit",
+"zip": "64064",
+"d": [
+[
+"2026-12-16",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 6:30 to 7:30 pm",
+"cost": "Registration required",
+"free": false,
+"ages": "All ages",
+"body": [
+"Claus visit the Colbern Road Library Center to read a story to the children. Afterward, kids can tell Santa what they are hoping for this Christmas and pose for photos if they wish.",
+"The program is Wednesday, December 16, 2026 from 6:30 to 7:30 pm in Community Rooms 1 and 2. It is open to all ages and registration is required through Mid-Continent Public Library. The library asks families to register only the children taking part."
+],
+"tip": "Sign up early and register just your children, not the adults coming with them. If this evening does not suit, the same storytime is offered at other Mid-Continent branches on different December dates.",
+"host": [
+"Mid-Continent Public Library",
+"https://www.mymcpl.org/events/122386/storytime-santa-and-mrs-claus"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Storytime with Santa and Mrs. Claus in Lee&rsquo;s Summit",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Colbern Road Library Center, 1000 NE Colbern Rd, Lee's Summit, MO 64064",
+"from": "/christmas-events/lees-summit-mo"
+},
+{
+"slug": "storytime-with-santa-cow-at-chick-fil-a-oldham-village-lees-summit-mo",
+"raw_name": "Storytime with Santa Cow at Chick-fil-A Oldham Village",
+"town": "Lee's Summit",
+"tag": "Santa Cow storytime",
+"venue": "1001 SW Jefferson Street",
+"street": "1001 SW Jefferson Street",
+"loc": "Lee's Summit",
+"zip": "64081",
+"d": [
+[
+"2026-12-16",
+"09:00",
+"10:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 9 to 10 am",
+"cost": "Free",
+"free": true,
+"ages": "Young kids with a parent",
+"body": [
+"Storytime with Santa Cow is a free one-hour morning at the Chick-fil-A in Oldham Village on SW Jefferson Street in Lee&rsquo;s Summit. Santa Cow, the restaurant&rsquo;s cow mascot dressed as Santa, reads to the kids. It runs on a weekday morning.",
+"Kids listen to a seasonal story told by Santa Cow. Each child makes a holiday craft to take home. Cookies and milk are served."
+],
+"tip": "Reserve a spot before you go.",
+"host": [
+"Chick-fil-A Oldham Village",
+"https://www.eventbrite.com/e/storytime-with-santa-cow-at-chick-fil-a-oldham-village-tickets-2004374322555"
+],
+"checked": "2026-11-21",
+"ld_free": true,
+"n": "Storytime with Santa Cow at Chick-fil-A Oldham Village in Lee&rsquo;s Summit",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1001 SW Jefferson Street, Lee's Summit, MO 64081",
+"from": "/christmas-events/lees-summit-mo"
+},
+{
+"slug": "yayas-alpaca-farm-annual-christmas-garden-city-mo",
+"raw_name": "Yaya's Alpaca Farm Annual Christmas",
+"town": "Garden City",
+"tag": "Christmas event",
+"venue": "Yaya's Alpaca Farm, Yaya's Alpaca Farm",
+"street": "Garden City",
+"loc": "Garden City",
+"zip": "64747",
+"d": [
+[
+"2026-11-26",
+"16:30",
+"19:00",
+"2026-12-23"
+]
+],
+"when": "Thursday, November 26, 2026 to Wednesday, December 23, 2026, 4:30 to 7 pm (Tuesday to Sunday, 4:30 to 7 pm, November 20 to December 23, 2026. By booking only.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Yaya&rsquo;s Alpaca Farm in Garden City, Missouri holds its Annual Christmas from November 20 to December 23, 2026, Tuesday through Sunday from 4:30 to 7 pm. Visit KC lists the event as by booking only.",
+"Families book a time slot to visit the farm during the holiday season. Visit KC does not print a price, so the cost is marked price not listed. Confirm the booking details and street address with the farm before driving out."
+],
+"tip": "Book your slot before you drive out, since entry is by booking only.",
+"host": [
+"Yaya&rsquo;s Alpaca Farm",
+"https://www.visitkc.com/events/yayas-alpaca-farm-annual-christmas/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Yaya&rsquo;s Alpaca Farm Annual Christmas in Garden City",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Garden City, MO 64747",
+"from": "/christmas-events/lees-summit-mo"
+},
+{
+"slug": "breakfast-with-santa-and-mrs-claus-at-uaw-local-249-liberty-mo",
+"raw_name": "Breakfast with Santa and Mrs. Claus at UAW Local 249",
+"town": "Liberty",
+"tag": "Breakfast with Santa",
+"venue": "8040 NE US Highway 69",
+"street": "8040 NE US Highway 69",
+"loc": "Liberty",
+"zip": "64068",
+"d": [
+[
+"2026-12-13",
+"09:00",
+"12:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 9 am to noon",
+"cost": "From $12.51",
+"free": false,
+"ages": "All ages",
+"body": [
+"Breakfast with Santa is a three-hour Sunday morning at the UAW Local 249 hall on US Highway 69 in Liberty. The local&rsquo;s Women&rsquo;s Committee organizes it. Santa and Mrs. Claus both attend.",
+"Kids eat breakfast with Santa, Mrs. Claus and their helpers. They make holiday crafts at the tables. Families can drop in any time during the three hours."
+],
+"tip": "Come early for the most Santa time.",
+"host": [
+"UAW Local 249 Women&rsquo;s Committee",
+"https://www.eventbrite.com/e/breakfast-with-santa-tickets-2004073091565"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Breakfast with Santa and Mrs. Claus at UAW Local 249 in Liberty",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8040 NE US Highway 69, Liberty, MO 64068",
+"from": "/christmas-events/liberty-mo"
+},
+{
+"slug": "kearneys-magical-night-and-lighted-christmas-parade-mo",
+"raw_name": "Kearney's Magical Night and Lighted Christmas Parade",
+"town": "Kearney",
+"tag": "Christmas parade",
+"venue": "Downtown Kearney and The Old Firehouse",
+"street": "106 S Jefferson St",
+"loc": "Kearney",
+"zip": "64060",
+"d": [
+[
+"2026-12-12",
+"15:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 3 to 8 pm (Holly Jolly Headquarters 3 to 6 pm, Mayor&rsquo;s tree lighting 5 pm, Lighted Christmas Parade 6 pm, fireworks 7 pm)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Kearney Enrichment Council holds Kearney&rsquo;s Magical Night on Saturday, December 12, 2026, from 3 to 8 pm in downtown Kearney. Local businesses open their doors from 3 to 6 pm for a free family craft or activity, and each stop offers something different. Holly Jolly Headquarters at The Old Firehouse has a hot chocolate bar, pictures with Santa and the Grinch, and crafts with Canopy and the Kearney Library.",
+"At 5 pm Mayor Pogue lights the Mayor&rsquo;s Christmas Tree while the Southview Singers perform in front of The Old Firehouse. The Lighted Christmas Parade starts at 6 pm and follows South Grove, East 5th Street, South Prospect Street and East Washington Street. Fireworks are at 7 pm. The council lists the business crafts as free and prints no separate price for the photos."
+],
+"tip": "Plan around the 6 pm parade, which follows South Grove, East 5th Street, South Prospect Street and East Washington Street.",
+"host": [
+"Kearney Enrichment Council",
+"https://www.kearneyenrichmentcouncil.org/kearneys-magical-night"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Kearney&rsquo;s Magical Night and Lighted Christmas Parade",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "106 S Jefferson St, Kearney, MO 64060",
+"from": "/christmas-events/liberty-mo"
+},
+{
+"slug": "santas-mailbox-and-north-pole-photo-op-liberty-mo",
+"raw_name": "Santa’s Mailbox and North Pole Photo Op",
+"town": "Liberty",
+"tag": "Letters to Santa",
+"venue": "City of Liberty, Liberty City Hall",
+"street": "660 E Civic Ln",
+"loc": "Liberty",
+"zip": "64068",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-18"
+]
+],
+"when": "December 1 to 18, 2026, at City Hall",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s Mailbox is back at Liberty City Hall, 660 E. Civic Ln., and kids can drop off letters to Santa there. Visit Liberty MO, the city&rsquo;s tourism office, says letters are accepted Monday, November 9 through Friday, December 4, so December 1, 2026 falls inside the window. The city&rsquo;s tourism page also lists the setup as part of Hometown Holidays.",
+"Write the letter at home, add your child&rsquo;s name and a return address, and bring it by during City Hall&rsquo;s open hours. The listing is a mailbox drop-off, not a ticketed event, and no price is mentioned. For the city&rsquo;s other December plans, including the Mayor&rsquo;s Tree Lighting, see the Hometown Holidays page."
+],
+"tip": "Print the city&rsquo;s letter template from the Hometown Holidays page, and make sure the return address is on the letter so a reply can find its way home.",
+"host": [
+"City of Liberty",
+"https://www.visitlibertymo.com/245/Hometown-Holidays"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Santa&rsquo;s Mailbox and North Pole Photo Op in Liberty",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "660 E Civic Ln, Liberty, MO 64068",
+"from": "/christmas-events/liberty-mo"
+},
+{
+"slug": "christmas-storytime-and-storytime-with-santa-at-weston-library-mo",
+"raw_name": "Christmas Storytime and Storytime with Santa at Weston Library",
+"town": "Weston",
+"tag": "Santa visit",
+"venue": "Weston Programming Space, Mid-Continent Public Library",
+"street": "18204 Library Dr",
+"loc": "Weston",
+"zip": "64098",
+"d": [
+[
+"2026-12-16",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"14:30",
+"15:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 10 am; Friday, December 18, 2026, 2:30 to 3:30 pm (December 16 is Christmas Storytime for ages 0 to 5; December 18 is Storytime with Santa and Mrs. Claus)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages 0 to 5 and families",
+"body": [
+"Mid-Continent Public Library lists two holiday programs at its Weston branch. Christmas Storytime for ages 0 to 5 is on Wednesday, December 16, 2026, at 10 am. Storytime with Santa and Mrs. Claus is on Friday, December 18, 2026, from 2:30 to 3:30 pm. Santa and Mrs. Claus do the reading at the second one.",
+"Both happen in the Weston Programming Space at 18204 Library Drive. Only the Santa storytime is marked registration required. Neither listing shows a price, so the cost reads as not listed. Weston&rsquo;s library events sit on the Parkville page."
+],
+"tip": "The December 16 storytime is for ages 0 to 5, so plan the Santa storytime on December 18 for older siblings.",
+"host": [
+"Mid-Continent Public Library",
+"https://www.mymcpl.org/events/122373/storytime-santa-and-mrs-claus"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Storytime and Storytime with Santa at Weston Library",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "18204 Library Dr, Weston, MO 64098",
+"from": "/christmas-events/parkville-mo"
+},
+{
+"slug": "santa-and-the-space-aliens-and-storytime-with-santa-at-parkville-library-mo",
+"raw_name": "Santa and the Space Aliens and Storytime with Santa at Parkville Library",
+"town": "Parkville",
+"tag": "Santa visit",
+"venue": "Parkville Community Room, Mid-Continent Public Library",
+"street": "8815 Tom Watson Pkwy",
+"loc": "Parkville",
+"zip": "64152",
+"d": [
+[
+"2026-12-01",
+"18:00",
+"18:45",
+""
+],
+[
+"2026-12-21",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Tuesday, December 1, 2026, 6 to 6:45 pm; Monday, December 21, 2026, 6 to 7 pm (December 1 is Santa and the Space Aliens with Dino O&rsquo;Dell; December 21 is Storytime with Santa and Mrs. Claus)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Mid-Continent Public Library&rsquo;s Parkville Branch, 8815 Tom Watson Pkwy, hosts Santa and the Space Aliens: A Holiday Music Adventure with Dino O&rsquo;Dell on Tuesday, Dec 1, 2026, from 6 to 6:45 p.m. in the Parkville Community Room. It is listed for ages 4 and up, and registration is required.",
+"Dino&rsquo;s show includes a story about a curious space alien, sing-alongs of Jingle Bells and Santa Claus Is Coming to Town, and a debate over whether Santa used reindeer or reindogs to pull the sleigh. The library&rsquo;s site also lists Storytime with Santa and Mrs. Claus on Monday, Dec 7, for families who want a second visit."
+],
+"tip": "Register early for each date, because the library marks both programs registration required.",
+"host": [
+"Mid-Continent Public Library",
+"https://www.mymcpl.org/events/124556/santa-and-space-aliens-holiday-music-adventure-dino-odell"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa and the Space Aliens and Storytime with Santa at Parkville Library",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8815 Tom Watson Pkwy, Parkville, MO 64152",
+"from": "/christmas-events/parkville-mo"
+},
+{
+"slug": "storytime-with-santa-and-mrs-claus-at-smithville-library-mo",
+"raw_name": "Storytime with Santa and Mrs. Claus at Smithville Library",
+"town": "Smithville",
+"tag": "Santa visit",
+"venue": "Smithville Community Room, Mid-Continent Public Library",
+"street": "120 Richardson St",
+"loc": "Smithville",
+"zip": "64089",
+"d": [
+[
+"2026-12-17",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 10:30 to 11:30 am",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Thursday, December 17, 2026, brings Santa and Mrs. Claus to the Smithville Community Room at 120 Richardson Street for a story hour from 10:30 to 11:30 am, according to Mid-Continent Public Library. The listing describes a story and some holiday cheer.",
+"Sign-up is required and the page shows no price, so the cost reads as not listed here. Other holiday programs at this branch carried waiting lists, while this one still showed open registration when Rally checked. Early sign-up is the safe move."
+],
+"tip": "Register early, because other holiday programs at this branch show a waiting list.",
+"host": [
+"Mid-Continent Public Library",
+"https://www.mymcpl.org/events/122497/storytime-santa-and-mrs-claus"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Storytime with Santa and Mrs. Claus at Smithville Library",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "120 Richardson St, Smithville, MO 64089",
+"from": "/christmas-events/smithville-mo"
+}
+],
+"/missouri-events/best-christmas-activities": [
+{
+"slug": "an-old-time-christmas-at-silver-dollar-city-branson-mo",
+"raw_name": "An Old Time Christmas at Silver Dollar City",
+"town": "Branson",
+"tag": "Christmas lights",
+"venue": "Silver Dollar City",
+"street": "399 Silver Dollar City Pkwy",
+"loc": "Branson",
+"zip": "65616",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2027-01-02"
+]
+],
+"when": "Friday, November 27, 2026 to Saturday, January 2, 2027, 11 am (The festival runs through January 2, 2027. Park hours change by day; the park calendar lists 11 am to 10 pm on November 27 and 28.)",
+"cost": "One day tickets $79 plus tax on Old-Fashioned Deal Days (November 29 and 30)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Silver Dollar City decorates its whole Ozarks theme park for An Old Time Christmas, with more than 6.5 million lights, an eight-story animated tree on Town Square and a real Grand Fir in the Plaza that gets its own lighting ceremony. The park also lists the Christmas In Midtown light spectacular with 1.5 million lights.",
+"New for 2026 is the Stars, Lights &amp; Christmas Nights Parade, which the park describes as an interactive show on the go. Families can also ride the Frisco Sing-Along Steam Train, see Broadway-style holiday shows, buy a Christmas Tasting Ticket for $38 plus tax, or book Lunch With Santa at $19.99 for ages 11 and under, with park admission required."
+],
+"tip": "Reserved seating for select Christmas shows starts at $15 plus tax, so add it for the shows your kids care about most.",
+"host": [
+"Silver Dollar City Parks &amp; Resorts",
+"https://www.silverdollarcity.com/theme-park/festivals/an-old-time-christmas/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "An Old Time Christmas at Silver Dollar City in Branson",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "399 Silver Dollar City Pkwy, Branson, MO 65616",
+"from": "/christmas-events/branson-mo"
+},
+{
+"slug": "branson-landing-christmas-fountain-show-mo",
+"raw_name": "Branson Landing Christmas Fountain Show",
+"town": "Branson",
+"tag": "Christmas lights",
+"venue": "Branson Landing, Branson Landing",
+"street": "Branson",
+"loc": "Branson",
+"zip": "65616",
+"d": [
+[
+"2026-11-27",
+"12:00",
+"22:00",
+"2026-12-31"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 31, 2026, noon to 10 pm (Shows run every hour from noon, Monday to Saturday until 10 pm and Sunday until 9 pm. The fountains do not run at 32 degrees or below.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The fountains at Branson Landing on Lake Taneycomo shoot water as high as 120 feet in shows choreographed to light and music. For Christmas 2026 the schedule runs from November 7 through December 31 and includes All I Want For Christmas and Carol of the Bells.",
+"The Landing lists a show every hour starting at noon. At 6 pm a two show combo plays Carol of the Bells and All I Want For Christmas. The Landing warns that the schedule can change for weather, maintenance or special events, and that the fountains stay off at 32 degrees or below."
+],
+"tip": "Watch the 6 pm combo of Carol of the Bells and All I Want For Christmas, and check the weather first since freezing temperatures turn the fountains off.",
+"host": [
+"Branson Landing",
+"https://bransonlanding.com/pages/fountains"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Branson Landing Christmas Fountain Show",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Branson, MO 65616",
+"from": "/christmas-events/branson-mo"
+},
+{
+"slug": "breakfast-with-santa-and-paws-and-santa-claus-with-branson-parks-mo",
+"raw_name": "Breakfast with Santa and Paws & Santa Claus with Branson Parks and Recreation",
+"town": "Branson",
+"tag": "Santa visit",
+"venue": "Branson RecPlex and Eiserman Park",
+"street": "1501 Branson Hills Pkwy",
+"loc": "Branson",
+"zip": "65616",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 5, 2026, 8:30 am; Tuesday, December 15, 2026, 5 pm (Breakfast with Santa has three sessions on Saturday, December 5, at 8:30, 9:30 and 10:30 am at the RecPlex. Paws &amp; Santa Claus is Tuesday, December 15, with check in and photos at 5 pm at Eiserman Park, 201 Compton Drive.)",
+"cost": "Breakfast with Santa $7 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Branson Parks and Recreation runs Breakfast with Santa at the Branson RecPlex, 1501 Branson Hills Pkwy., on Saturday, Dec 5, 2026. Presented by McDonald&rsquo;s, it has three sessions at 8:30, 9:30 and 10:30 a.m. Tickets are $7.00 per person and include pancakes, sausage and refreshments, and every child 12 and under gets a gift from Santa.",
+"Pre-registration is required through the department&rsquo;s online catalog. The department&rsquo;s Paws and Santa Claus follows on Tuesday, Dec 15 at Eiserman Park, 201 Compton Drive: photos with Santa and a milk bone hunt for dogs, check-in from 5 p.m., listed as free. A Flashlight Candy Cane Hunt for ages 0 to 12 starts at 6:30 p.m. the same night."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Branson Parks and Recreation",
+"https://www.bransonparksandrecreation.com/"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Breakfast with Santa and Paws &amp; Santa Claus with Branson Parks and Recreation",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1501 Branson Hills Pkwy, Branson, MO 65616",
+"from": "/christmas-events/branson-mo"
+},
+{
+"slug": "brunch-with-santa-at-chateau-on-the-lake-branson-mo",
+"raw_name": "Brunch with Santa at Chateau on the Lake",
+"town": "Branson",
+"tag": "Santa visit",
+"venue": "Chateau on the Lake Resort Spa and Convention Center",
+"street": "415 N State Highway 265",
+"loc": "Branson",
+"zip": "65616",
+"d": [
+[
+"2026-12-13",
+"10:30",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 10:30 am to 2 pm",
+"cost": "Adults $58",
+"free": false,
+"ages": "Families",
+"body": [
+"Chateau on the Lake in Branson hosts a Brunch with Santa on Sunday, December 13, from 10:30 am to 2 pm. The listing promises a brunch spread, festive entertainment and special moments with Santa Claus, with photo opportunities for the whole family.",
+"Prices on the Table Rock Lake Chamber of Commerce calendar are $58 for adults and $22 for kids ages 5 to 11, and kids 4 and under eat free. Reservations go through the resort, which lists its phone number on the calendar page as 417 243 1777."
+],
+"tip": "Call the resort ahead to reserve, since the listing points families to a reservation link rather than walk-in seating.",
+"host": [
+"Chateau on the Lake",
+"https://business.visittablerocklake.com/events/details/brunch-with-santa-14651"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Brunch with Santa at Chateau on the Lake in Branson",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "415 N State Highway 265, Branson, MO 65616",
+"from": "/christmas-events/branson-mo"
+},
+{
+"slug": "christmas-under-the-sea-at-aquarium-at-the-boardwalk-branson-mo",
+"raw_name": "Christmas Under the Sea at Aquarium at the Boardwalk",
+"town": "Branson",
+"tag": "Santa visit",
+"venue": "Aquarium at the Boardwalk",
+"street": "Unit A",
+"loc": "Branson",
+"zip": "65616",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027, 1 pm (Open November 6 to January 3 with timed entry every 15 minutes. Santa visits Candy Harbor Wednesday to Sunday from 1 to 7 pm; the Christmas fountain show runs every 30 minutes.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages; children 3 and under are free",
+"body": [
+"Branson&rsquo;s aquarium has turned into an indoor Christmas adventure called Christmas Under the Sea. Families start at Candy Harbor to meet Santa, then race his sleigh in a 6D ride, follow a passport of nine Nutcracker Guardians and explore underwater Christmas scenes with sharks, rays and jellyfish.",
+"The aquarium says everything is indoors and temperature controlled, strollers and wagons are welcome and children 3 and under are free. Every visit includes a professional photo at Candy Harbor, and the free Christmas fountain show outside runs every 30 minutes. Popular dates and Santa hours can sell out, so the aquarium suggests reserving online."
+],
+"tip": "Plan your arrival for Wednesday to Sunday between 1 and 7 pm if you want the photo with the real Santa.",
+"host": [
+"Aquarium at the Boardwalk",
+"https://www.aquariumattheboardwalk.com/christmas/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas Under the Sea at Aquarium at the Boardwalk in Branson",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Unit A, Branson, MO 65616",
+"from": "/christmas-events/branson-mo"
+},
+{
+"slug": "let-there-be-lights-at-bransons-promised-land-zoo-mo",
+"raw_name": "Let There Be Lights at Branson's Promised Land Zoo",
+"town": "Branson",
+"tag": "Santa visit",
+"venue": "Branson's Promised Land Zoo",
+"street": "2751 Shepherd of the Hills Expy",
+"loc": "Branson",
+"zip": "65616",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"23:00",
+"2027-01-04"
+]
+],
+"when": "Friday, November 27, 2026 to Monday, January 4, 2027, 5 to 11 pm (Open nightly, 5 to 11 pm, through January 4, 2027.)",
+"cost": "$30 per carload of up to 6 people",
+"free": false,
+"ages": "All ages",
+"body": [
+"Let There Be Lights turns the 74-acre Promised Land Zoo into a two-mile drive-thru Christmas light show with animated LED displays. Admission is by the carload and includes the exotic petting zoo, where animal feed is available to buy, and the Candyland Courtyard with more lit displays.",
+"Santa is on site daily for free family photos, and the zoo says kids can use the playground while the grown-ups browse the gift shop. A climate-controlled Animal Adventure Building lets guests touch exotic animals. Food trucks are on site, and the zoo notes that coaches and outside animals are not allowed."
+],
+"tip": "Admission is per car, so fill the car with the whole family; seven or more people pay the larger carload rate.",
+"host": [
+"Branson&rsquo;s Promised Land Zoo",
+"https://promised-zoo-branson.tripworks.com/widgets/tripBuilder?showDetail=1&defaultView=experience&experience=15054"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Let There Be Lights at Branson&rsquo;s Promised Land Zoo",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2751 Shepherd of the Hills Expy, Branson, MO 65616",
+"from": "/christmas-events/branson-mo"
+},
+{
+"slug": "lights-of-joy-christmas-drive-thru-branson-mo",
+"raw_name": "Lights of Joy Christmas Drive-Thru",
+"town": "Branson",
+"tag": "Santa visit",
+"venue": "Lights of Joy",
+"street": "700 Expressway Ln",
+"loc": "Branson",
+"zip": "65616",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"23:00",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027, 5 to 11 pm (Open every night, 5 to 11 pm. Free Santa photos on Santa nights: Thanksgiving, Fridays to Sundays through December 20, and December 21 and 22.)",
+"cost": "$30 per carload Tuesday to Sunday, $25 on most Monday value nights, tax included",
+"free": false,
+"ages": "All ages",
+"body": [
+"Lights of Joy is a mile-long Christmas drive-thru in Branson with an RGB digital tunnel, the 12 Days of Christmas and a Nativity. At the end of the drive families park by Santa&rsquo;s Gift Shop. Music plays through your car speakers using the free Tune2 app, so everyone can ride along to the lights.",
+"Santa is there on 24 nights this season, including Thanksgiving and every Friday to Sunday through December 20, plus December 21 and 22. Hours are 6 to 10 pm Fridays, Saturdays and Thanksgiving, and 6 to 9 pm Sundays and December 21 and 22. Photos are free with your carload ticket, and donations support a local youth ministry."
+],
+"tip": "Bring your own phone or camera for the free Santa photos; the gift shop at the end of the drive is open on Santa nights.",
+"host": [
+"Lights of Joy",
+"https://lightsofjoydrivethru.com/tickets/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Lights of Joy Christmas Drive-Thru in Branson",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "700 Expressway Ln, Branson, MO 65616",
+"from": "/christmas-events/branson-mo"
+},
+{
+"slug": "trail-of-lights-at-the-shepherd-of-the-hills-branson-mo",
+"raw_name": "Trail of Lights at The Shepherd of the Hills",
+"town": "Branson",
+"tag": "Christmas lights",
+"venue": "The Shepherd of the Hills Homestead",
+"street": "6021 W 76 Country Blvd",
+"loc": "Branson",
+"zip": "65616",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"22:00",
+"2027-01-02"
+]
+],
+"when": "Friday, November 27, 2026 to Saturday, January 2, 2027, 5 to 10 pm (Open from dusk until 10 pm Sunday to Thursday and until 11 pm Friday and Saturday; closes at 9 pm on December 31.)",
+"cost": "$30 to $35 per carload",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Trail of Lights is a drive-through Christmas display that winds through the 160-acre Shepherd of the Hills Homestead, and the attraction says it has run for more than 35 years. It shows millions of colored lights plus themed and animated scenes, and it runs from November 6, 2026 to January 2, 2027.",
+"The entrance is in the Inspiration Tower parking lot on West 76 Country Boulevard. This season the homestead runs a Cocoa for a Cause program: after the drive, families can pick up free hot chocolate at Aunt Mollie&rsquo;s Mercantile and donate to local charities, though no cocoa is served on December 24. Single axle vehicles only."
+],
+"tip": "Buying online does not skip the line, so arrive early on weekends or choose a weeknight.",
+"host": [
+"The Shepherd of the Hills",
+"https://fareharbor.com/embeds/book/theshepherdofthehills/items/330004/?full-items=yes&flow=1073857"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Trail of Lights at The Shepherd of the Hills in Branson",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "6021 W 76 Country Blvd, Branson, MO 65616",
+"from": "/christmas-events/branson-mo"
+},
+{
+"slug": "flashlight-candy-cane-hunt-cape-girardeau-mo",
+"raw_name": "Flashlight Candy Cane Hunt",
+"town": "Cape Girardeau",
+"tag": "Candy cane hunt",
+"venue": "Cape Girardeau Parks and Recreation, Shawnee Park Center",
+"street": "Cape Girardeau",
+"loc": "Cape Girardeau",
+"zip": "63701",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"19:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 to 7:30 pm",
+"cost": "$8 per child, parents free, registration required",
+"free": false,
+"ages": "Kids, with a parent",
+"body": [
+"The evening starts with decorating a collection bag inside Shawnee Park Center and ends with free cookies, hot chocolate and coffee. It goes ahead rain or shine, moving indoors if it rains."
+],
+"tip": "Pack a flashlight for every child and a spare set of batteries. Dress for the weather, since the hunt is outdoors unless it rains.",
+"host": [
+"Cape Girardeau Parks and Recreation",
+"https://www.cityofcapegirardeau.org/departments/parks-and-recreation/special-events/flashlight-candy-cane-hunt/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Flashlight Candy Cane Hunt in Cape Girardeau",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Cape Girardeau, MO 63701",
+"from": "/christmas-events/cape-girardeau-mo"
+},
+{
+"slug": "twinkle-and-twirl-ice-skating-cape-girardeau-mo",
+"raw_name": "Twinkle and Twirl Ice Skating",
+"town": "Cape Girardeau",
+"tag": "Ice skating",
+"venue": "N Fountain St.",
+"street": "downtown Cape Girardeau",
+"loc": "Cape Girardeau",
+"zip": "63701",
+"d": [
+[
+"2026-12-16",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"16:00",
+"21:00",
+""
+]
+],
+"when": "Wednesday and Thursday, December 16 and 17, 2026, 5 to 9 pm, and Friday and Saturday, December 18 and 19, 4 to 9 pm",
+"cost": "Pre-registration required for every skater, including adults",
+"free": false,
+"ages": "All ages, kids 10 and under with an adult",
+"body": [
+"Each time slot is capped at 35 skaters, so it stays manageable for young kids finding their balance."
+],
+"tip": "Registration opens Friday, December 11, and slots are small, so sign up that day. Arrive 15 minutes early for skate fitting with your QR code ready, because late arrivals may lose their slot.",
+"host": [
+"Cape Girardeau Parks and Recreation",
+"https://www.cityofcapegirardeau.org/departments/parks-and-recreation/special-events/twinkle-and-twirl/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Twinkle and Twirl Ice Skating in Cape Girardeau",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "downtown Cape Girardeau, Cape Girardeau, MO 63701",
+"from": "/christmas-events/cape-girardeau-mo"
+},
+{
+"slug": "merry-movie-monday-polar-express-night-in-carthage-municipal-park-mo",
+"raw_name": "Merry Movie Monday: Polar Express Night in Carthage Municipal Park",
+"town": "Carthage",
+"tag": "Christmas event",
+"venue": "Carthage Municipal Park",
+"street": "305 W Chestnut St",
+"loc": "Carthage",
+"zip": "64836",
+"d": [
+[
+"2026-12-21",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 5 to 7 pm (Wear pajamas. The Kiwanis Christmas Train runs on this night.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Vision Carthage closes its Merry Mondays with Polar Express Night in Carthage Municipal Park on Monday, December 21, 2026, from 5 to 7 pm. The Carthage Chamber listing promises hot cocoa, popcorn and a free viewing of The Polar Express.",
+"Kids can take a ride on the Kiwanis Christmas Train, which the Kiwanis Club brings to life for this night. Vision Carthage invites families to wear their coziest pajamas for an evening of twinkling lights and festive activities."
+],
+"tip": "Vision Carthage invites families to wear pajamas.",
+"host": [
+"Vision Carthage",
+"https://www.visioncarthage.org/hometown-holidays"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Merry Movie Monday: Polar Express Night in Carthage Municipal Park",
+"ty": "show train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "305 W Chestnut St, Carthage, MO 64836",
+"from": "/christmas-events/carthage-mo"
+},
+{
+"slug": "smores-with-santa-at-kellogg-lake-in-carthage-mo",
+"raw_name": "S'mores with Santa at Kellogg Lake in Carthage",
+"town": "Carthage",
+"tag": "Santa visit",
+"venue": "Vision Carthage, Kellogg Lake Nature Center and Preserve",
+"street": "Carthage",
+"loc": "Carthage",
+"zip": "64836",
+"d": [
+[
+"2026-12-14",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 5 to 7 pm (Part of the Merry Mondays Hometown Holidays series.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Vision Carthage and the Kellogg Lake Nature Center and Preserve host S&rsquo;mores with Santa on Monday, December 14, 2026, from 5 to 7 pm. Families make s&rsquo;mores over fire pits, take pictures with Santa, create natural ornaments and go on a hay ride.",
+"The Carthage Chamber calendar lists free hay rides, hot dogs, hot cocoa, s&rsquo;mores and natural ornament making. Vision Carthage calls it a free event made possible through a partnership with the nature center and the Hometown Holidays Committee."
+],
+"tip": "The evening is outdoors at the nature center, with fire pits for the s&rsquo;mores.",
+"host": [
+"Vision Carthage",
+"https://www.visioncarthage.org/hometown-holidays"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "S&rsquo;mores with Santa at Kellogg Lake in Carthage",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Carthage, MO 64836",
+"from": "/christmas-events/carthage-mo"
+},
+{
+"slug": "sparkle-in-the-park-at-central-park-in-carthage-mo",
+"raw_name": "Sparkle in the Park at Central Park in Carthage",
+"town": "Carthage",
+"tag": "Christmas lights",
+"venue": "Central Park",
+"street": "305 W Chestnut St",
+"loc": "Carthage",
+"zip": "64836",
+"d": [
+[
+"2026-11-23",
+"17:00",
+"23:59",
+"2027-01-01"
+]
+],
+"when": "Monday, November 23, 2026 to Friday, January 1, 2027, 5 to 11:59 pm (Open nightly from 5 pm to midnight. The lighting ceremony is Monday, November 23 at 6 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Carthage Water and Electric Plant crews turn Central Park into a winter wonderland of thousands of handmade light displays for Sparkle in the Park. The lighting ceremony was Monday, November 23, 2026, and the park is open nightly from 5 pm to midnight through January 1, 2027.",
+"The City of Carthage calendar says CWEP employees handcraft each display as a gift to the community, and that this is the sixth season. Admission is free and open to the public. Families can stroll the park, take photos and tag the display with the hashtag SparkleInThePark."
+],
+"tip": "The display is free and open to the public, so you can stay as long as you like.",
+"host": [
+"Carthage Water and Electric Plant",
+"https://www.cwep.com/about-cwep/community/sparkle-in-the-park/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Sparkle in the Park at Central Park in Carthage",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "305 W Chestnut St, Carthage, MO 64836",
+"from": "/christmas-events/carthage-mo"
+},
+{
+"slug": "the-way-of-salvation-christmas-light-display-in-carthage-mo",
+"raw_name": "The Way of Salvation Christmas Light Display in Carthage",
+"town": "Carthage",
+"tag": "Christmas lights",
+"venue": "Congregation of the Mother of the Redeemer",
+"street": "1900 S Grand Ave",
+"loc": "Carthage",
+"zip": "64836",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"22:30",
+"2027-01-01"
+]
+],
+"when": "Friday, November 27, 2026 to Friday, January 1, 2027, 6 to 10:30 pm (Opens Friday, November 27 and runs nightly from 6 to 10:30 pm through New Year&rsquo;s Day.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Way of Salvation Christmas Light Display is a drive-thru show that opens Friday, November 27, 2026, and runs nightly from 6 to 10:30 pm until New Year&rsquo;s Day. The City of Carthage events calendar lists it as the 43rd annual display and as free.",
+"Since 1983 the Congregation of the Mother of the Redeemer has offered the half-mile tour, featuring more than one million lights. Illuminated sculptures depict stories from both the Old and New Testaments. Donations are gratefully accepted, and the display is a free family tradition."
+],
+"tip": "It is a drive-thru, so kids can look from the car.",
+"host": [
+"Congregation of the Mother of the Redeemer",
+"https://www.carthagemo.gov/events/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "The Way of Salvation Christmas Light Display in Carthage",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1900 S Grand Ave, Carthage, MO 64836",
+"from": "/christmas-events/carthage-mo"
+},
+{
+"slug": "hot-chocolate-and-christmas-crafts-at-the-library-climax-springs-mo",
+"raw_name": "Hot Chocolate & Christmas Crafts at the Library",
+"town": "Climax Springs",
+"tag": "Holiday crafts",
+"venue": "Climax Springs Library",
+"street": "14157 MO-7",
+"loc": "Climax Springs",
+"zip": "65324",
+"d": [
+[
+"2026-12-14",
+"12:30",
+"14:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 12:30 to 2 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Children ages 6 to 11 and teens ages 12 to 18",
+"body": [
+"The library lists it as an arts and crafts program for children and teens.",
+"It runs Monday, December 14, 2026 from 12:30 to 2:00 p.m. An adult has to come with any child under 10 and take part alongside them, and drop-offs are not allowed. The page gives no price and does not mention registration."
+],
+"tip": "The library cannot promise the hot chocolate and any food are free of tree nuts, soy or other allergens, so bring your own drink if that is a concern. Plan to stay and craft with children under 10.",
+"host": [
+"Camden County Library District",
+"https://camdencounty.librarycalendar.com/event/hot-chocolate-christmas-crafts-library-17732"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Hot Chocolate &amp; Christmas Crafts at the Library in Climax Springs",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "14157 MO-7, Climax Springs, MO 65324",
+"from": "/christmas-events/climax-springs-mo"
+},
+{
+"slug": "santa-and-mrs-claus-meet-and-greet-storytime-and-coloring-day-climax-springs-mo",
+"raw_name": "Santa & Mrs. Claus Meet & Greet, Storytime, and Coloring Day",
+"town": "Climax Springs",
+"tag": "Santa and Mrs. Claus",
+"venue": "Climax Springs Library",
+"street": "14157 MO-7",
+"loc": "Climax Springs",
+"zip": "65324",
+"d": [
+[
+"2026-12-21",
+"13:00",
+"16:30",
+""
+]
+],
+"when": "Monday, December 21, 2026, 1 to 4:30 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Babies through teens (birth to 18)",
+"body": [
+"Claus visit the Climax Springs Library so children can tell them their Christmas wishes and take a photo together. The afternoon also has a holiday storytime, Christmas coloring pages for every age, and face painting by Merry Mary.",
+"The celebration is Monday, December 21, 2026 from 1:00 to 4:30 p.m. Children under 10 need an adult who stays and joins in, and drop-offs are not permitted. No price or sign-up is mentioned on the page."
+],
+"tip": "The visit spans three and a half hours, so you can pick your moment, but bring your own camera for the photo with the Clauses. Let staff know before it starts if you do not want your child photographed by the library.",
+"host": [
+"Camden County Library District",
+"https://camdencounty.librarycalendar.com/event/santa-mrs-claus-meet-greet-storytime-and-coloring-day-17731"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa &amp; Mrs. Claus Meet &amp; Greet, Storytime, and Coloring Day in Climax Springs",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "14157 MO-7, Climax Springs, MO 65324",
+"from": "/christmas-events/climax-springs-mo"
+},
+{
+"slug": "uke-66-christmas-music-and-activities-at-the-library-climax-springs-mo",
+"raw_name": "UKE 66 Christmas Music & Activities at the Library",
+"town": "Climax Springs",
+"tag": "Holiday show",
+"venue": "Climax Springs Library",
+"street": "14157 MO-7",
+"loc": "Climax Springs",
+"zip": "65324",
+"d": [
+[
+"2026-12-22",
+"14:00",
+"17:00",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 2 to 5 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families can listen, make things and visit at their own pace.",
+"It is on Tuesday, December 22, 2026 from 2:00 to 5:00 p.m. and is listed for all ages. An adult must accompany and participate with children under 10. The page lists no price and no registration."
+],
+"tip": "With activity stations spread through the library and music playing for the afternoon, this suits kids who would rather wander than sit through a concert. It falls the day after the Santa visit, so you can split the two across the week.",
+"host": [
+"Camden County Library District",
+"https://camdencounty.librarycalendar.com/event/uke-66-christmas-music-activities-library-17789"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "UKE 66 Christmas Music &amp; Activities at the Library in Climax Springs",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "14157 MO-7, Climax Springs, MO 65324",
+"from": "/christmas-events/climax-springs-mo"
+},
+{
+"slug": "merry-ol-missouri-a-family-christmas-spectacular-columbia-mo",
+"raw_name": "Merry Ol' Missouri: A Family Christmas Spectacular",
+"town": "Columbia",
+"tag": "Holiday show",
+"venue": "Missouri Theatre",
+"street": "203 S 9th St",
+"loc": "Columbia",
+"zip": "65201",
+"d": [
+[
+"2026-12-17",
+"19:00",
+"20:30",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"20:30",
+""
+],
+[
+"2026-12-19",
+"19:00",
+"20:30",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 7 to 8:30 pm; Friday, December 18, 2026, 7 to 8:30 pm; Saturday, December 19, 2026, 7 to 8:30 pm (The 7 PM start is confirmed for Dec 18. Check the ticket page for the Dec 17 and Dec 19 showtimes.)",
+"cost": "$10 to $65 (kids 5 and under free)",
+"free": false,
+"ages": "Ages 3 and up",
+"body": [
+"Show Me Theatricals returns to the Missouri Theatre with a holiday spectacular featuring show-stopping vocals, Rockette-style kick lines, a trip to Santa&rsquo;s workshop and traditional songs of the season. The show runs about 80 minutes with no intermission.",
+"Doors open one hour early so families can meet Santa, visit the merchandise store and grab a snack. Every guest needs a ticket, including lap children and kids under 5 who are admitted free."
+],
+"tip": "Arrive when doors open to meet Santa before the show, and reserve a seat for every child even when admission is free.",
+"host": [
+"Show Me Theatricals",
+"https://www.comotickets.com/events/merry-ol-missouri-a-family-christmas-spectacular-2026-12-18-2026"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Merry Ol&rsquo; Missouri: A Family Christmas Spectacular in Columbia",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "203 S 9th St, Columbia, MO 65201",
+"from": "/christmas-events/columbia-mo"
+},
+{
+"slug": "pet-night-with-santa-at-columbia-mall-mo",
+"raw_name": "Pet Night with Santa at Columbia Mall",
+"town": "Columbia",
+"tag": "Santa visit",
+"venue": "Columbia Mall, H&M Court",
+"street": "2300 Bernadette Dr",
+"loc": "Columbia",
+"zip": "65203",
+"d": [
+[
+"2026-12-07",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-08",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-14",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-15",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Monday, December 7, 2026, 4 to 7 pm; Tuesday, December 8, 2026, 4 to 7 pm; Monday, December 14, 2026, 4 to 7 pm; Tuesday, December 15, 2026, 4 to 7 pm (Mondays and Tuesdays, Dec 7 to 15)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Columbia Mall sets up Santa in H&amp;M Court for pet-friendly photo evenings on Mondays and Tuesdays in December. Sessions run from 4 PM to 7 PM.",
+"Families book a visit through the mall&rsquo;s Santa booking site, whereissanta.com, as listed on the mall&rsquo;s event page."
+],
+"tip": "Reserve a time on whereissanta.com before you go, since the mall lists booking there.",
+"host": [
+"Columbia Mall",
+"https://www.visitcolumbiamall.com/en/events/56012/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Pet Night with Santa at Columbia Mall",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2300 Bernadette Dr, Columbia, MO 65203",
+"from": "/christmas-events/columbia-mo"
+},
+{
+"slug": "the-polar-express-in-hartsburg-mo",
+"raw_name": "The Polar Express in Hartsburg",
+"town": "Hartsburg",
+"tag": "Christmas event",
+"venue": "Hartsburg Caboose and Cottage",
+"street": "20 E Main St",
+"loc": "Hartsburg",
+"zip": "65039",
+"d": [
+[
+"2026-12-04",
+"17:30",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"17:30",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"20:00",
+""
+]
+],
+"when": "Friday, December 4, 2026, 5:30 to 8 pm; Friday, December 11, 2026, 5:30 to 8 pm; Friday, December 18, 2026, 5:30 to 8 pm (Entry times are 5:30, 6:30 and 7:30 PM. Tickets are limited and refunds are not offered.)",
+"cost": "$23.18 per ticket",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Polar Express in Hartsburg starts Friday, Dec. 4, 2026, at the Hartsburg Caboose and Cottage, 20 E Main St, Hartsburg, MO. The Eventbrite listing shows sessions on Dec. 4, 11 and 18 at 5:30, 6:30 and 7:30 p.m. Central, and tickets are listed at $23.18.",
+"The listing describes sipping hot chocolate, eating cookies, making a Christmas craft and visiting with Santa. It also notes that the train is stationary and not in operation, though the caboose is an authentic MKT caboose, so families picturing a ride should plan for a visit instead. The listing says all ages are welcome."
+],
+"tip": "Pick your entry time when you buy and book early, since the Eventbrite listing says refunds are not offered.",
+"host": [
+"The Hartsburg Caboose and Cottage",
+"https://www.eventbrite.com/e/the-polar-express-in-hartsburg-tickets-2004409463663"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Polar Express in Hartsburg",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "20 E Main St, Hartsburg, MO 65039",
+"from": "/christmas-events/columbia-mo"
+},
+{
+"slug": "skate-with-santa-at-washington-park-ice-arena-jefferson-city-mo",
+"raw_name": "Skate with Santa at Washington Park Ice Arena",
+"town": "Jefferson City",
+"tag": "Ice skating",
+"venue": "711 Kansas Street",
+"street": "711 Kansas Street",
+"loc": "Jefferson City",
+"zip": "65109",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 4 pm",
+"cost": "$7 adults, $6 youth, $3 skate rental",
+"free": false,
+"ages": "All ages",
+"body": [
+"Skate with Santa is a three-hour public skate at Washington Park Ice Arena on Kansas Street, run by Jefferson City Parks and Recreation. It is part of JC Parks&rsquo; Holiday Hangouts. Regular admission applies.",
+"Kids skate a lap with Santa on the rink. The Grinch also makes an appearance. Holiday lights and music play the whole time."
+],
+"tip": "Bring gloves for little skaters.",
+"host": [
+"Jefferson City Parks and Recreation",
+"https://www.jcparks.com/event/skate-with-santa/"
+],
+"checked": "2026-11-21",
+"ld_free": false,
+"n": "Skate with Santa at Washington Park Ice Arena in Jefferson City",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "711 Kansas Street, Jefferson City, MO 65109",
+"from": "/christmas-events/jefferson-city-mo"
+},
+{
+"slug": "a-victorian-christmas-at-joplin-historical-neighborhoods-museum-mo",
+"raw_name": "A Victorian Christmas at Joplin Historical Neighborhoods Museum",
+"town": "Joplin",
+"tag": "Christmas lights",
+"venue": "Joplin Historical Neighborhoods Museum (Schifferdecker and Zelleken homes)",
+"street": "422 S Sergeant Ave",
+"loc": "Joplin",
+"zip": "64801",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"18:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Friday, November 27, 2026, 6 to 8 pm; Friday, December 4, 2026, 6 to 8 pm; Friday, December 11, 2026, 6 to 8 pm (Three Friday evenings. November 27 opens with the lighting ceremony.)",
+"cost": "Adults $15, children 6 to 12 $7.50, ages 5 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Joplin Historical Neighborhoods Museum keeps the Schifferdecker and Zelleken homes open after hours on three Friday evenings, November 27, December 4 and December 11, 2026, from 6 to 8 pm. These 1890s Murphysburg mansions are decorated in Victorian Christmas style, and November 27 opens with the official lighting ceremony on the grounds.",
+"Kids can decorate a cookie, make a paper cornucopia to take home, hunt through the rooms for a nutcracker, a bell and a star, and try parlor games such as dominoes, checkers and jacks. Local groups decorate themed trees, and visitors vote for a favorite. Mulled cider and hot cocoa are served."
+],
+"tip": "Buy tickets for your chosen Friday on the museum&rsquo;s ticket page; members are free but still pick a date.",
+"host": [
+"Joplin Historical Neighborhoods Museum",
+"https://museum-lms.com/embed/tickets?e=5ae47377-586a-4b1c-95e3-f8a869a62f33"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Victorian Christmas at Joplin Historical Neighborhoods Museum",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "422 S Sergeant Ave, Joplin, MO 64801",
+"from": "/christmas-events/joplin-mo"
+},
+{
+"slug": "ceramic-christmas-gnomes-joplin-mo",
+"raw_name": "Ceramic Christmas Gnomes",
+"town": "Joplin",
+"tag": "Holiday crafts",
+"venue": "Spiva Center for the Arts",
+"street": "212 W 7th St",
+"loc": "Joplin",
+"zip": "64801",
+"d": [
+[
+"2026-12-12",
+"10:30",
+"12:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10:30 am to 12:30 pm",
+"cost": "$55",
+"free": false,
+"ages": "Ages 12 to adult",
+"body": [
+"Everyone starts from a form already thrown on the wheel, then adds surface texture, hand-built details and underglaze decoration. The studio fires the finished pieces afterward.",
+"The two-hour class meets on Saturday, December 12, 2026, from 10:30 to 12:30 and costs $55. It is open to ages 12 through adult. Fired gnomes will be ready to pick up before Christmas."
+],
+"tip": "The age floor is 12, so this one suits a teen and a parent working side by side, not younger siblings. The gnomes do not go home that day, so plan a second trip to Spiva before Christmas if they are meant as gifts.",
+"host": [
+"Spiva Center for the Arts",
+"https://spivaarts.org/event/ceramic-christmas-gnomes-2/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Ceramic Christmas Gnomes in Joplin",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "212 W 7th St, Joplin, MO 64801",
+"from": "/christmas-events/joplin-mo"
+},
+{
+"slug": "grinch-attorney-at-law-joplin-mo",
+"raw_name": "Grinch, Attorney at Law",
+"town": "Joplin",
+"tag": "Holiday show",
+"venue": "Dream Theatre Co.",
+"street": "124 S Main St",
+"loc": "Joplin",
+"zip": "64801",
+"d": [
+[
+"2026-12-11",
+"18:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Fri December 11 and Sat December 12, 2026, 6 to 7 pm (Friday and Saturday)",
+"cost": "Free admission",
+"free": true,
+"ages": "All ages",
+"body": [
+"It is the academy&rsquo;s own production, staged at the independent theatre&rsquo;s downtown Joplin home.",
+"Performances are at 18:00 on Friday, December 11 and Saturday, December 12, 2026, at 124 S Main St. Admission is free."
+],
+"tip": "There are only two performances and admission is free, so get to the studio early enough to find seats together. The 18:00 curtain makes it workable for school-age kids on either night.",
+"host": [
+"Dream Theatre Co",
+"https://www.dreamtheatreco.org"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Grinch, Attorney at Law in Joplin",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "124 S Main St, Joplin, MO 64801",
+"from": "/christmas-events/joplin-mo"
+},
+{
+"slug": "ill-be-home-for-christmas-at-joplin-little-theatre-mo",
+"raw_name": "I'll Be Home for Christmas at Joplin Little Theatre",
+"town": "Joplin",
+"tag": "Holiday show",
+"venue": "Joplin Little Theatre",
+"street": "3009 W 1st St",
+"loc": "Joplin",
+"zip": "64801",
+"d": [
+[
+"2026-12-10",
+"19:30",
+"21:30",
+""
+],
+[
+"2026-12-11",
+"19:30",
+"21:30",
+""
+],
+[
+"2026-12-12",
+"19:30",
+"21:30",
+""
+],
+[
+"2026-12-13",
+"14:30",
+"16:30",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 7:30 to 9:30 pm; Friday, December 11, 2026, 7:30 to 9:30 pm; Saturday, December 12, 2026, 7:30 to 9:30 pm; Sunday, December 13, 2026, 2:30 to 4:30 pm (Evening shows at 7:30 pm and a Sunday matinee at 2:30 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Joplin Little Theatre stages the musical I&rsquo;ll Be Home for Christmas from December 10 to 13, 2026, with shows at 7:30 pm on December 10, 11 and 12 and a 2:30 pm matinee on December 13. The theatre lists the show for all ages.",
+"Set in late 1941, the story follows a family and a nation on the brink of World War II as they prepare for Christmas. A choir provides music and drama as it is heard over the family radio, with swing, ballads and big band songs mixed with familiar carols."
+],
+"tip": "Tickets are sold online through the theatre; the page does not print a price.",
+"host": [
+"Joplin Little Theatre",
+"https://events.leapevents.com/events/18568"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "I&rsquo;ll Be Home for Christmas at Joplin Little Theatre",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3009 W 1st St, Joplin, MO 64801",
+"from": "/christmas-events/joplin-mo"
+},
+{
+"slug": "monett-christmas-parade-mo",
+"raw_name": "Monett Christmas Parade",
+"town": "Monett",
+"tag": "Christmas parade",
+"venue": "Monett Area Chamber of Commerce, Downtown Monett, Broadway and Front Street",
+"street": "Monett",
+"loc": "Monett",
+"zip": "65708",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am (The parade lines up on Front Street.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Monett Area Chamber of Commerce hosts the 2026 Monett Christmas Parade on Saturday, December 12, 2026, at 10 am in downtown Monett. The chamber calls it a cherished Monett tradition.",
+"The parade lines up on Front Street from 1st to 8th Street, then makes a large loop heading east on Broadway through the downtown business district. The chamber has capped entries at 75 floats this year. As a public parade, it is free to watch."
+],
+"tip": "Pick a spot along Broadway; the route loops east through downtown.",
+"host": [
+"Monett Area Chamber of Commerce",
+"https://monettchamber.com/event/monett-christmas-parade/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Monett Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Monett, MO 65708",
+"from": "/christmas-events/joplin-mo"
+},
+{
+"slug": "polar-bear-express-at-king-jack-park-in-webb-city-mo",
+"raw_name": "Polar Bear Express at King Jack Park in Webb City",
+"town": "Webb City",
+"tag": "Christmas event",
+"venue": "King Jack Park, Farmers Market Pavilion",
+"street": "555 S Main St",
+"loc": "Webb City",
+"zip": "64870",
+"d": [
+[
+"2026-12-03",
+"17:30",
+"21:20",
+""
+],
+[
+"2026-12-04",
+"17:30",
+"21:20",
+""
+],
+[
+"2026-12-05",
+"17:30",
+"21:20",
+""
+],
+[
+"2026-12-10",
+"17:30",
+"21:20",
+""
+],
+[
+"2026-12-11",
+"17:30",
+"21:20",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"21:20",
+""
+],
+[
+"2026-12-17",
+"17:30",
+"21:20",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"21:20",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"21:20",
+""
+]
+],
+"when": "Thursday, December 3, 2026 to Saturday, December 19, 2026 (9 dates) (Thursday to Saturday for three weeks, with sessions at 5:30 and 7:30 pm. Tickets are for one session.)",
+"cost": "$5 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Polar Bear Express at King Jack Park in Webb City, Missouri, has a public night on Thursday, December 3, 2026. Two sessions run each night, 5:30 to 7:20 p.m. and 7:30 to 9:30 p.m., and tickets are $5 per person through the City of Webb City&rsquo;s Zeffy page.",
+"The listing describes a train ride through King Jack Park with over a million holiday lights and a musical light show. It also names a visit with Santa, concession stand treats, a screening of The Polar Express and free activities in the pavilion. Admission is general, for all ages. Public nights also run December 4 and 5, 10 to 12 and 17 to 19."
+],
+"tip": "Arrive during your session window and check in with your whole party so you get the same train number.",
+"host": [
+"City of Webb City",
+"https://www.zeffy.com/en-US/ticketing/2026-polar-bear-express"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Polar Bear Express at King Jack Park in Webb City",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "555 S Main St, Webb City, MO 64870",
+"from": "/christmas-events/joplin-mo"
+},
+{
+"slug": "jolly-grove-christmas-at-diamond-grove-adventures-mo",
+"raw_name": "Jolly Grove Christmas at Diamond Grove Adventures",
+"town": "Diamond",
+"tag": "Christmas event",
+"venue": "Diamond Grove Adventures",
+"street": "3760 MO-59",
+"loc": "Diamond",
+"zip": "64840",
+"d": [
+[
+"2026-11-27",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"16:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"16:00",
+"21:00",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Saturday, December 19, 2026 (8 dates) (Fridays and Saturdays, weather permitting.)",
+"cost": "$12.95 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Diamond Grove Adventures runs its Jolly Grove Christmas on Fridays and Saturdays from 4 to 9 pm: November 27 and 28, December 4, 5, 11, 12, 18 and 19, 2026, weather permitting. Families ride mining-style ore cars on a half-mile loop through woods and prairie to see the lights.",
+"Kids can meet Santa, decorate a cookie and sip hot cocoa with marshmallows, with nightly campfires too. Admission is $12.95 per person, kids under 2 are free, and you pay at the gate. The park&rsquo;s paths are wheelchair and stroller friendly."
+],
+"tip": "Pay at the gate and check the park&rsquo;s what&rsquo;s new feed for weather changes.",
+"host": [
+"Diamond Grove Adventures",
+"https://dgafun.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Jolly Grove Christmas at Diamond Grove Adventures",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3760 MO-59, Diamond, MO 64840",
+"from": "/christmas-events/neosho-mo"
+},
+{
+"slug": "book-tales-preschool-storytime-story-time-with-mr-and-mrs-claus-osage-beach-mo",
+"raw_name": "Book Tales Preschool Storytime: Story Time with Mr. and Mrs. Claus",
+"town": "Osage Beach",
+"tag": "Story time with Santa",
+"venue": "Osage Beach Library",
+"street": "Children's Room, 1064 Gutridge Ln",
+"loc": "Osage Beach",
+"zip": "65065",
+"d": [
+[
+"2026-12-16",
+"10:30",
+"11:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 10:30 to 11:30 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Preschoolers; listed for birth to 5",
+"body": [
+"and Mrs. Claus as guests. Families hear Christmas stories together, spend time with the couple and can take pictures to remember the morning.",
+"The date is Wednesday, December 16, 2026, from 10:30 to 11:30 a.m. in the Children&rsquo;s Room of the Osage Beach branch. The calendar tags the program for children from birth to 5 and lists no cost or sign-up. The branch phone number is (573) 348-3282."
+],
+"tip": "This session is scheduled for a full hour, 15 minutes longer than the Tuesday visit with the same guests, which leaves a little more breathing room for children who need time to warm up to Santa. The listing invites the whole family, so siblings and grandparents can come along.",
+"host": [
+"Camden County Library District, Osage Beach Library",
+"https://camdencounty.librarycalendar.com/event/book-tales-story-time-12539"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Book Tales Preschool Storytime: Story Time with Mr. and Mrs. Claus in Osage Beach",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Children's Room, 1064 Gutridge Ln, Osage Beach, MO 65065",
+"from": "/christmas-events/osage-beach-mo"
+},
+{
+"slug": "wiggles-and-giggles-christmas-story-time-osage-beach-mo",
+"raw_name": "Wiggles and Giggles: Christmas Story Time",
+"town": "Osage Beach",
+"tag": "Holiday story time",
+"venue": "Osage Beach Library",
+"street": "Children's Room, 1064 Gutridge Ln",
+"loc": "Osage Beach",
+"zip": "65065",
+"d": [
+[
+"2026-12-22",
+"10:30",
+"11:15",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 10:30 to 11:15 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Babies and toddlers, birth to 5",
+"body": [
+"Expect Christmas stories, holiday songs and rhymes with sing-alongs, and games that get little ones moving, with talk about kindness and giving woven in. The session ends with a Christmas Bubble Party.",
+"It takes place Tuesday, December 22, 2026, from 10:30 to 11:15 a.m. in the Osage Beach Children&rsquo;s Room. The calendar lists the age group as birth to 5 and shows no price or registration. Call the branch at (573) 348-3282 with questions."
+],
+"tip": "The bubble party comes after the stories and songs, so plan to stay for the full 45 minutes. This listing does not mention a Santa visit; for that, go to the December 15 or 16 story times.",
+"host": [
+"Camden County Library District, Osage Beach Library",
+"https://camdencounty.librarycalendar.com/event/wiggles-and-giggles-story-time-12488"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Wiggles and Giggles: Christmas Story Time in Osage Beach",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Children's Room, 1064 Gutridge Ln, Osage Beach, MO 65065",
+"from": "/christmas-events/osage-beach-mo"
+},
+{
+"slug": "wiggles-and-giggles-story-time-with-mr-and-mrs-claus-osage-beach-mo",
+"raw_name": "Wiggles and Giggles: Story Time with Mr. and Mrs. Claus",
+"town": "Osage Beach",
+"tag": "Story time with Santa",
+"venue": "Osage Beach Library",
+"street": "Children's Room, 1064 Gutridge Ln",
+"loc": "Osage Beach",
+"zip": "65065",
+"d": [
+[
+"2026-12-15",
+"10:30",
+"11:15",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 10:30 to 11:15 am",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Babies and toddlers, birth to 5",
+"body": [
+"and Mrs. Claus drop in on the Tuesday baby and toddler story time at the Osage Beach branch of the Camden County Library District. The session mixes Christmas stories read aloud with a visit from the couple and time set aside for Christmas pictures.",
+"It runs Tuesday, December 15, 2026, from 10:30 to 11:15 a.m. in the Osage Beach Children&rsquo;s Room. The library&rsquo;s calendar lists it for babies and toddlers from birth to age 5, and it mentions no fee and no registration. Questions go to the branch at (573) 348-3282."
+],
+"tip": "The whole visit fits into 45 minutes and includes photo time with the Clauses, so arrive a little before 10:30 with your camera ready. If Tuesday does not work, the same guests return for the Wednesday story time on December 16.",
+"host": [
+"Camden County Library District, Osage Beach Library",
+"https://camdencounty.librarycalendar.com/event/wiggles-and-giggles-story-time-12487"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Wiggles and Giggles: Story Time with Mr. and Mrs. Claus in Osage Beach",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Children's Room, 1064 Gutridge Ln, Osage Beach, MO 65065",
+"from": "/christmas-events/osage-beach-mo"
+},
+{
+"slug": "drive-through-christmas-lights-tour-at-big-cedar-lodge-ridgedale-mo",
+"raw_name": "Drive-Through Christmas Lights Tour at Big Cedar Lodge",
+"town": "Ridgedale",
+"tag": "Christmas lights",
+"venue": "Big Cedar Lodge",
+"street": "190 Top of the Rock Rd",
+"loc": "Ridgedale",
+"zip": "65739",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"22:00",
+"2026-12-30"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 30, 2026, 5 to 10 pm (Daily from November 7 to December 30, 5 to 10 pm. Reservations are strongly recommended because drive-up spots are limited.)",
+"cost": "$35 per car or SUV",
+"free": false,
+"ages": "All ages",
+"body": [
+"Big Cedar Lodge opens its Home for the Holidays Self-Guided Light Tour to the public from the comfort of your own vehicle. The resort describes dazzling displays that bring the story of Christmas to life with more twinkling lights than ever before, plus light tunnels and over a million Christmas lights.",
+"Guests can warm up with hot chocolate, grab a s&rsquo;mores kit and see the winter wonderland ice rink, snow tubing hill and seasonal souvenirs. Check in is at the Big Cedar entrance off the roundabout. The lodge does not accept cash for this activity, so bring a card."
+],
+"tip": "Reserve online before you go, and have the QR code from your confirmation email ready to scan at check in.",
+"host": [
+"Big Cedar Lodge",
+"https://bigcedar.com/activity/drive-through-christmas-lights-tour/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Drive-Through Christmas Lights Tour at Big Cedar Lodge in Ridgedale",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "190 Top of the Rock Rd, Ridgedale, MO 65739",
+"from": "/christmas-events/ridgedale-mo"
+},
+{
+"slug": "holiday-cheer-with-guest-soprano-hannah-de-priest-st-joseph-mo",
+"raw_name": "Holiday Cheer 2026 with Guest Soprano Hannah De Priest",
+"town": "St. Joseph",
+"tag": "Holiday show",
+"venue": "Missouri Theatre",
+"street": "717 Edmond St.",
+"loc": "St. Joseph",
+"zip": "64501",
+"d": [
+[
+"2026-12-19",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 7 to 9 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"A local student chosen through essays serves as guest elf conductor."
+],
+"tip": "Come ready to sing: the program includes a carol singalong.",
+"host": [
+"Saint Joseph Symphony",
+"https://stjoearts.org/news-events/event-calendar.html/event/2026/12/19/holiday-cheer-2026-with-guest-soprano-hannah-de-priest-presented-by-saint-joseph-symphony/571800"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Cheer 2026 with Guest Soprano Hannah De Priest in St. Joseph",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "717 Edmond St., St. Joseph, MO 64501",
+"from": "/christmas-events/saint-joseph-mo"
+},
+{
+"slug": "holiday-tutu-trot-fun-walk-run-under-the-holiday-lights-at-krug-saint-joseph-mo",
+"raw_name": "Holiday Tutu Trot: Fun Walk/Run Under the Holiday Lights at Krug Park",
+"town": "Saint Joseph",
+"tag": "Holiday lights",
+"venue": "Krug Park (Holiday Park)",
+"street": "3500 Saint Joseph Ave",
+"loc": "Saint Joseph",
+"zip": "64505",
+"d": [
+[
+"2026-12-19",
+"16:30",
+"18:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 4:30 to 6 pm",
+"cost": "$35",
+"free": false,
+"ages": "All ages",
+"body": [
+"Participants get a festive tutu, hot chocolate and a finisher medal."
+],
+"tip": "Arrive by 4:15 pm; the main entrance is closed and parking is in the lower southwest lot off St. Joseph Avenue.",
+"host": [
+"Holiday Tutu Trot (RunSignup)",
+"https://runsignup.com/Race/155468/Sponsor/937453"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Tutu Trot: Fun Walk/Run Under the Holiday Lights at Krug Park in Saint Joseph",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3500 Saint Joseph Ave, Saint Joseph, MO 64505",
+"from": "/christmas-events/saint-joseph-mo"
+},
+{
+"slug": "nuncrackers-presented-by-robidoux-resident-theatre-saint-joseph-mo",
+"raw_name": "Nuncrackers presented by Robidoux Resident Theatre",
+"town": "Saint Joseph",
+"tag": "Holiday show",
+"venue": "Ruby Theatre",
+"street": "610 S. 10th St.",
+"loc": "Saint Joseph",
+"zip": "64501",
+"d": [
+[
+"2026-12-04",
+"19:30",
+"21:30",
+""
+],
+[
+"2026-12-05",
+"19:30",
+"21:30",
+""
+],
+[
+"2026-12-06",
+"14:00",
+"15:30",
+""
+],
+[
+"2026-12-11",
+"19:30",
+"21:30",
+""
+],
+[
+"2026-12-12",
+"19:30",
+"21:30",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"15:30",
+""
+]
+],
+"when": "Fri December 4 (7:30 to 9:30 pm), Sat December 5 (7:30 to 9:30 pm), Sun December 6 (2 to 3:30 pm), Fri December 11 (7:30 to 9:30 pm), Sat December 12 (7:30 to 9:30 pm) and Sun December 13 (2 to 3:30 pm), 2026",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Robidoux Resident Theatre presents Nuncrackers at the Ruby Theatre, 610 S. 10th St. in St. Joseph, Dec 4 to 13, 2026, as part of its Tabletop Series. The Allied Arts Council calendar lists a Sunday, Dec 6 performance at 2 p.m.",
+"The show follows the Little Sisters of Hoboken, with Father Virgil and several students. Reverend Mother decides to tape a Christmas TV special in the convent basement studio, ending in a spoof of Tchaikovsky&rsquo;s Nutcracker Ballet. It has new songs, carols and a Secret Santa sequence with audience participation. Ticket prices are not listed; tickets are sold through the theatre&rsquo;s website."
+],
+"tip": "The show runs about 2 hours 5 minutes with intermission, so plan for Sunday 2 pm matinees to end after 4 pm. Rated PG.",
+"host": [
+"Robidoux Resident Theatre",
+"https://stjoearts.org/news-events/event-calendar.html/event/2026/12/06/1796587200/nuncrackers-presented-by-robidoux-resident-theatre/571669"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Nuncrackers presented by Robidoux Resident Theatre in Saint Joseph",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "610 S. 10th St., Saint Joseph, MO 64501",
+"from": "/christmas-events/saint-joseph-mo"
+}
+],
+"/missouri-events/springfield/best-christmas-activities": [
+{
+"slug": "dashing-through-the-glow-ozark-mo",
+"raw_name": "Dashing Through the Glow",
+"town": "Ozark",
+"tag": "Holiday lights",
+"venue": "Finley River Park",
+"street": "891-961 N Riverside Rd",
+"loc": "Ozark",
+"zip": "65721",
+"d": [
+[
+"2026-12-12",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6 to 8 pm",
+"cost": "$12 ages 6 to 17, $20 members, $25 non-members",
+"free": false,
+"ages": "All ages; youth ages 6 to 17 priced separately",
+"body": [
+"It happens Saturday, December 12, 2026, from 6 to 8 pm. The city calendar welcomes families to walk, jog or run past twinkling displays on a festive night, moving at whatever speed feels right.",
+"When the run ends, participants can warm up with cocoa and cookies and say hello to Santa. Signing up costs $12 for kids ages 6 to 17, $20 for annual members, while everyone else, monthly members included, pays $25. The park address is 891 to 961 North Riverside Road. To enroll, use the Register Here button on the city calendar page, which is also the place to look for a deadline."
+],
+"tip": "Enroll with the Register Here button on the city&rsquo;s calendar listing.",
+"host": [
+"City of Ozark",
+"https://www.ozarkmissouri.com/Calendar.aspx?EID=3535"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Dashing Through the Glow in Ozark",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "891-961 N Riverside Rd, Ozark, MO 65721",
+"from": "/christmas-events/ozark-mo"
+},
+{
+"slug": "festival-of-lights-at-finley-river-park-ozark-mo",
+"raw_name": "Festival of Lights at Finley River Park",
+"town": "Ozark",
+"tag": "Christmas lights",
+"venue": "Finley River Park",
+"street": "891 N Riverside Rd",
+"loc": "Ozark",
+"zip": "65721",
+"d": [
+[
+"2026-11-27",
+"17:30",
+"22:00",
+"2026-12-27"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, December 27, 2026, 5:30 to 10 pm (Gates are open nightly from 5:30 to 10 pm from November 21 through December 27.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The City of Ozark turns Finley River Park into a free drive-thru Christmas light display each year, and the 2026 festival runs nightly from November 21 through December 27. The city says the route covers more than a mile of displays, some of which show pieces of Ozark&rsquo;s history and culture, such as the Old Mill.",
+"Gates open at 5:30 pm and the city welcomes donations at the end of the route to help maintain and grow the displays. The Dashing Through the Glow run on December 12 uses the same lights on foot. The park may be closed at other times in November and December for the festival."
+],
+"tip": "Come on a weeknight if you want a shorter line, and keep a few dollars handy for the donation box at the end of the route.",
+"host": [
+"City of Ozark",
+"https://www.ozarkmissouri.com/Calendar.aspx?EID=3535"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Festival of Lights at Finley River Park in Ozark",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "891 N Riverside Rd, Ozark, MO 65721",
+"from": "/christmas-events/ozark-mo"
+}
+]
+}

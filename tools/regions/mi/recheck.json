@@ -1,0 +1,53 @@
+{
+ "_": "Dec 9 2026: each imported Michigan host page reopened with a plain fetch (host_fetch.py, curl, one every 3 seconds; host_checks.json) and the context of every \"sold out\" and \"cancel\" hit read by hand (docs/state-autopilot.md 3b). dropped: the host contradicts the event page (sold out, cancelled), the \"host\" link was a blog or tourism listing and the organizer page could not be found, or the card repeats another card. carried: the host page could not be read or did not print the dates (403s, booking widgets, calendars, PDFs, Facebook); the card keeps its event page check. no_free: the host page loaded but does not say free. host_fix: a better host page found on Dec 9.",
+ "checked": "2026-12-09",
+ "dropped": {
+  "breakfast-with-santa-at-the-italian-american-cultural-clinton-township-mi": "Eventbrite says sold out",
+  "brunch-with-santa-grosse-pointe-mi": "Ford House lists the December 20 brunch as sold out",
+  "photos-with-santa-grosse-pointe-mi": "Ford House lists Photos with Santa as sold out",
+  "sensory-friendly-photos-with-santa-at-the-ford-house-grosse-pointe-shores-mi": "Ford House lists it as sold out",
+  "hot-cocoa-and-photos-with-santa-at-hey-lay-lai-in-southfield-mi": "Eventbrite says cancelled",
+  "milk-and-cookies-with-santa-at-the-south-lyon-recreation-authority-mi": "the South Lyon Recreation Authority page says cancelled",
+  "supper-with-santa-dearborn-mi": "The Henry Ford: every date through December 22 is sold out (only December 26 to 28 left, not on the event page)",
+  "glenlore-trails-aurora-with-santa-visits-commerce-charter-township-mi": "the same Glenlore Trails show as the Winter Wizards card (same host page)",
+  "innovation-hills-holiday-lights-rochester-hills-mi": "host link was a parenting blog; the city page could not be found",
+  "clarkston-christmas-market-at-depot-park-mi": "host link was a parenting blog; no organizer page found",
+  "santas-magic-forest-at-eureka-heights-elementary-taylor-mi": "host link was a state tourism listing (403); no organizer page found"
+ },
+ "carried": [
+  "all-aboard-model-railroad-exhibit-at-rochester-hills-museum-mi",
+  "fantasyland-lincoln-park-mi",
+  "festive-fridays-at-the-wyandotte-museum-mi",
+  "free-family-christmas-party-at-st-stephens-episcopal-church-in-wyandotte-mi",
+  "hollydazzle-at-the-michigan-renaissance-festival-mi",
+  "jingle-around-the-rock-parade-and-tree-lighting-in-flat-rock-mi",
+  "jingle-bell-barn-taylor-mi",
+  "model-train-depot-christmas-displays-at-the-flat-rock-train-depot-mi",
+  "noel-nights-holiday-market-and-photos-with-santa-trenton-mi",
+  "noel-nights-hot-cocoa-walk-and-train-rides-trenton-mi",
+  "oh-deer-santas-here-at-heritage-park-farmington-hills-mi",
+  "photos-with-santa-at-the-belleville-area-museum-mi",
+  "santa-claus-visits-at-warren-public-library-branches-mi",
+  "santa-house-birmingham-mi",
+  "santa-visits-at-maybury-farm-northville-mi",
+  "the-polar-express-3d-at-the-giant-screen-experience-dearborn-mi",
+  "winter-extravaganza-northville-mi"
+ ],
+ "no_free": [
+  "country-christmas-at-three-cedars-farm-northville-mi",
+  "southfield-tree-lighting-ceremony-and-holiday-market-mi",
+  "visits-with-santa-at-royal-oak-holidays-mi"
+ ],
+ "host_fix": {
+  "mi-bright-lights-at-camp-dearborn-milford-mi": [
+   "MI Bright Lights",
+   "https://www.mibrightlights.com/"
+  ]
+ },
+ "date_fix": {},
+ "flag_null": [
+  "deck-the-rec-livonia-mi",
+  "old-fashioned-christmas-at-rochester-hills-museum-mi"
+ ],
+ "_flag_null": "Stored as free in D1 while the event page itself lists no price (Deck the Rec) or a $0 to $5 ticket (Old Fashioned Christmas): the card is not free, so the flag becomes NULL too."
+}

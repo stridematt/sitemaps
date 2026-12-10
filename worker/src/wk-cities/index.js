@@ -147,6 +147,22 @@ import northwestSuburbsIl from "./northwest-suburbs-il.js";
 import dupageCountyIl from "./dupage-county-il.js";
 import foxValleyIl from "./fox-valley-il.js";
 import jolietSouthwestSuburbsIl from "./joliet-southwest-suburbs-il.js";
+import madisonWi from "./madison-wi.js";
+import greenBayWi from "./green-bay-wi.js";
+import janesvilleWi from "./janesville-wi.js";
+import kansasCitySuburbsMo from "./kansas-city-suburbs-mo.js";
+import missouriMo from "./missouri-mo.js";
+// Dec 9 2026: the Tennessee state guide (state autopilot)
+import tennesseeTn from "./tennessee-tn.js";
+import oaklandMacombMi from "./oakland-macomb-mi.js";
+import wayneCountyMi from "./wayne-county-mi.js";
+// Dec 9 2026: Colorado guides (state autopilot)
+import boulderCountyCo from "./boulder-county-co.js";
+import northernColoradoCo from "./northern-colorado-co.js";
+import southMetroCo from "./south-metro-co.js";
+import westMetroCo from "./west-metro-co.js";
+import pikesPeakCo from "./pikes-peak-co.js";
+import coloradoCo from "./colorado-co.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -286,5 +302,15 @@ WK_CITIES.push(californiaCa);
 WK_CITIES.push(philadelphiaSuburbsPa, lehighValleyPa);
 // Dec 9 2026: Illinois pass 1 (Chicagoland) region guides (docs/illinois-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northShoreIl, northwestSuburbsIl, dupageCountyIl, foxValleyIl, jolietSouthwestSuburbsIl);
+// Dec 9 2026: Wisconsin pass 1 region guides (docs/wisconsin-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(madisonWi, greenBayWi, janesvilleWi);
+// Dec 9 2026: Missouri guides (docs/missouri-regions.md): the Kansas City suburbs region and the state guide, pushed after every other city for the same reason.
+WK_CITIES.push(kansasCitySuburbsMo, missouriMo);
+// Dec 9 2026: the Tennessee state guide (docs/tennessee-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(tennesseeTn);
+// Dec 9 2026: Michigan pass 1 (metro Detroit) region guides (docs/michigan-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(oaklandMacombMi, wayneCountyMi);
+// Dec 9 2026: Colorado region guides and the state guide (docs/colorado-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(boulderCountyCo, northernColoradoCo, southMetroCo, westMetroCo, pikesPeakCo, coloradoCo);
 // Dec 9 2026: New Jersey region guides and state guide (docs/new-jersey-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northJerseyNj, jerseyShoreNj, southJerseyNj, newJerseyNj);

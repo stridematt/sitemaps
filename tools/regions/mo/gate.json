@@ -1,0 +1,123 @@
+{
+ "st": "mo",
+ "state": "Missouri",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Iowa",
+  "Illinois",
+  "Kentucky",
+  "Tennessee",
+  "Arkansas",
+  "Oklahoma",
+  "Kansas",
+  "Nebraska"
+ ],
+ "existing_heads": {
+  "christmas events kansas city": "/missouri-events/kansas-city/best-christmas-activities",
+  "christmas events st louis": "/missouri-events/st-louis/best-christmas-activities",
+  "christmas events springfield mo": "/missouri-events/springfield/best-christmas-activities",
+  "christmas events this weekend kansas city": "/missouri-events/kansas-city/best-christmas-activities/this-weekend",
+  "polar express branson": "/christmas-train-rides/missouri/polar-express-train-ride-branson"
+ },
+ "new_events": [],
+ "towns": [
+  "ballwin",
+  "blue-springs",
+  "branson",
+  "cape-girardeau",
+  "carthage",
+  "climax-springs",
+  "columbia",
+  "excelsior-springs",
+  "gladstone",
+  "hannibal",
+  "independence",
+  "jefferson-city",
+  "joplin",
+  "lees-summit",
+  "liberty",
+  "maryland-heights",
+  "neosho",
+  "nixa",
+  "ofallon",
+  "osage-beach",
+  "overland",
+  "ozark",
+  "parkville",
+  "ridgedale",
+  "saint-charles",
+  "saint-joseph",
+  "smithville",
+  "wentzville"
+ ],
+ "merge": {
+  "/missouri-events/kansas-city-suburbs/best-christmas-activities": [
+   "lees-summit",
+   "independence",
+   "blue-springs",
+   "excelsior-springs",
+   "parkville",
+   "liberty",
+   "gladstone",
+   "smithville"
+  ],
+  "/missouri-events/st-louis/best-christmas-activities": [
+   "saint-charles",
+   "wentzville",
+   "ofallon",
+   "ballwin",
+   "maryland-heights",
+   "overland"
+  ],
+  "/missouri-events/springfield/best-christmas-activities": [
+   "ozark",
+   "nixa"
+  ],
+  "/missouri-events/best-christmas-activities": [
+   "branson",
+   "ridgedale",
+   "joplin",
+   "columbia",
+   "carthage",
+   "saint-joseph",
+   "jefferson-city",
+   "osage-beach",
+   "climax-springs",
+   "cape-girardeau",
+   "neosho",
+   "hannibal"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/il/pages",
+  "tools/regions/ma/pages",
+  "tools/regions/va/pages",
+  "tools/regions/al/pages",
+  "tools/regions/pa/pages"
+ ],
+ "allow_magic": [
+  "Kearney’s Magical Night",
+  "Kearney's Magical Night",
+  "Santa’s Magical Kingdom",
+  "Santa's Magical Kingdom"
+ ],
+ "allow_names": [],
+ "recheck": "recheck.json",
+ "guides": {
+  "kansas-city-suburbs": {
+   "file": "pages/kansas-city-suburbs-guide.html",
+   "path": "/missouri-events/kansas-city-suburbs/best-christmas-activities",
+   "head": "christmas events lee's summit",
+   "wk_head": "christmas events this weekend lee's summit",
+   "h1": "Christmas Events in Lee’s Summit, Independence, Liberty and the Kansas City Suburbs for Kids, Families and Couples (2026)"
+  },
+  "missouri": {
+   "file": "pages/missouri-guide.html",
+   "path": "/missouri-events/best-christmas-activities",
+   "head": "christmas events missouri",
+   "wk_head": "christmas events this weekend missouri",
+   "h1": "Missouri Christmas Events for Kids, Families and Couples (2026): Branson, Joplin, Columbia and Every Region"
+  }
+ },
+ "_towns": "Every live Missouri town page (28, D1 Dec 9 2026). Kansas City, St. Louis and Springfield moved to their city guides earlier; the St. Louis guide's suburb cards are in pages/st-louis-city-guide-gated.html (saved to Squarespace after the merge)."
+}

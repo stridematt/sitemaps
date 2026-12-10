@@ -44,7 +44,7 @@ for e in EV:
     key = slugify(e['n'])[:40].rstrip('-'); cid = 'ev-' + slugify(e['town']) + '-' + key
     while cid in ids: cid += '-2'
     ids.add(cid); e['id'] = cid
-    e['addr'] = f"{e['venue']}, {e['street']}, {e['loc']}, {ST} {e['zip']}"
+    e['addr'] = f"{e['venue']}, {e['street']}, {e['loc']}, {e.get('st', ST)} {e['zip']}"   # Dec 9 2026 (Tennessee): a card across a state line (Rock City, GA) keeps its own state
     e['maps'] = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(plain(e['addr']))
     e['next'] = first_up(e)
     wkend = any(D(x[0]).weekday() >= 5 for x in e['d']) or any(x[3] and (D(x[3]) - D(x[0])).days >= 6 for x in e['d'])
@@ -310,7 +310,7 @@ def ld():
         n = {'@type': 'Event', '@id': f'{PAGE}#event-{e["id"][3:]}', 'name': f'{plain(e["n"])}, {e["town"]}, {ST}', 'alternateName': plain(e['n']),
              'description': plain(e['body'][0]), 'startDate': iso(x0[0], x0[1]), 'endDate': iso(endd, endt) if endt else endd,
              'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-             'location': {'@type': 'Place', 'name': plain(e['venue']), 'address': {'@type': 'PostalAddress', 'streetAddress': plain(e['street']), 'addressLocality': e['loc'], 'addressRegion': ST, 'postalCode': e['zip'], 'addressCountry': 'US'},
+             'location': {'@type': 'Place', 'name': plain(e['venue']), 'address': {'@type': 'PostalAddress', 'streetAddress': plain(e['street']), 'addressLocality': e['loc'], 'addressRegion': e.get('st', ST), 'postalCode': e['zip'], 'addressCountry': 'US'},
                           'geo': {'@type': 'GeoCoordinates', 'latitude': e['lat'], 'longitude': e['lng']}, 'hasMap': e['maps']},
              'organizer': {'@type': 'Organization', 'name': plain(e['host'][0]), 'url': e['host'][1]},
              'url': f'{SITE}/christmas-events/{e["slug"]}', 'sameAs': e['src'], 'inLanguage': 'en-US',

@@ -29,3 +29,10 @@ another city).
 **7. Still open:** Matt's intro and landmark approval, a FareHarbor Marketplace scan, the live check after deploy
 (`await wkCheck("/christmas-events/milwaukee-wi", "/wisconsin-events/milwaukee/best-christmas-activities")`), indexing (Matt requests it), and the Search Console check
 a week after launch.
+
+**8. Suburbs (Dec 9 2026, Wisconsin pass 1; [wisconsin-regions.md](../wisconsin-regions.md)):** the Menomonee Falls,
+Brookfield, Greenfield, New Berlin, Oak Creek, Delafield, Hartland and Oconomowoc town pages merge into this guide (guardMerge
+in `worker/src/index.js`). Their upcoming events that had no card yet (8: Elm Grove, Brookfield Square, Greenfield, Port
+Washington, the Ingleside in Waukesha, Old World Wisconsin's breakfast, Delafield) are added as cards by
+`tools/regions/wi/flagship_cards.py` and `tools/flagship/batch/add_cards.py`; the new stored block is
+`tools/regions/wi/pages/milwaukee-city-guide-gated.html` (45 to 53 cards, 0.98 MB), saved to the post after the SQL runs.
