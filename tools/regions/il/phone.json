@@ -1,0 +1,88 @@
+{
+ "/illinois-events/north-shore/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/illinois-events/north-shore/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/illinois-events/northwest-suburbs/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/illinois-events/northwest-suburbs/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/illinois-events/dupage-county/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/illinois-events/dupage-county/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/illinois-events/fox-valley/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/illinois-events/fox-valley/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/illinois-events/joliet-southwest-suburbs/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ],
+ "/illinois-events/joliet-southwest-suburbs/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText-17CYT:11px"
+   ]
+  }
+ ]
+}

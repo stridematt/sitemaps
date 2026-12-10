@@ -67,7 +67,8 @@ the past ones and train rides.
 | Split | done Dec 9 |
 | Import, host recheck | done Dec 9 (event bodies downloaded at about 10 a minute after Matt's OK) |
 | Guides, city guide cards, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages) |
-| PR, SQL, publish, live check | PR open; Matt merges and runs `il-pass1.sql`, then the guides are created published and the two city guides saved |
+| PR, SQL, publish, live check | done Dec 9: #997 merged, `il-pass1.sql` run; the five guides created published (cloned from the Naperville guide, no tags); Waukegan (49 cards) and Naperville (47) saved after an IndexedDB backup (`rtt-sqsp-sync`, store `backups`, key `<id>@<updatedOn>`), each stored block checked identical to the one the cards were built on. Live: every guide and weekend page 200 and indexable, weekend pages opened twice, town redirects land on their guides, Champaign and `/christmas-events/illinois` unchanged |
+| Phone check | done Dec 9 at 390px: CLS 0, no overflow on all ten pages; the only text under 12px is a third-party verification badge (`verification-gdbrBadgeText`, 11px) injected site-wide, on some loads (`tools/regions/il/phone.json`, `phone-notes.md`) |
 | Pass 2 (state guide, downstate, `/christmas-events/illinois`) | to do |
 
 ## Files
