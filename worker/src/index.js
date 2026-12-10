@@ -1778,7 +1778,8 @@ __name(sharedPage, "sharedPage");
    Speculation rules, prefetch only (no prerender: nothing on the page runs until it is opened, so no ads or analytics
    fire for a page that is never opened). Browsers without speculation rules ignore the tag. Each prefetch is an ordinary
    GET for the same shared page, so it also keeps that page warm in the visitor's data center. */
-var FLAGSHIP_PREFETCH = `<script type="speculationrules" id="rtt-prefetch">{"prefetch":[{"where":{"and":[{"href_matches":"/*-events/*/best-christmas-activities"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"},{"where":{"and":[{"href_matches":"/noel-avec-les-enfants/*"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"},{"where":{"and":[{"href_matches":"/weihnachten-mit-kindern/*"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>`;
+/* Dec 9 2026: state guides too (/virginia-events/best-christmas-activities has no place segment) */
+var FLAGSHIP_PREFETCH = `<script type="speculationrules" id="rtt-prefetch">{"prefetch":[{"where":{"and":[{"href_matches":"/*-events/*/best-christmas-activities"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"},{"where":{"and":[{"href_matches":"/*-events/best-christmas-activities"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"},{"where":{"and":[{"href_matches":"/noel-avec-les-enfants/*"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"},{"where":{"and":[{"href_matches":"/weihnachten-mit-kindern/*"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>`;
 function flagshipPrefetch(html) {
   if (!html || html.includes('id="rtt-prefetch"')) return html;
   const h = html.search(/<\/head>/i);
@@ -4442,6 +4443,9 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 function mdWeekendPage(html, base, sv, wx, xd) { return mdWithLang(mdLangOf(html, base), () => mdWeekendPage0(html, base, sv, wx, xd)); }
 function mdWeekendPage0(html, base, sv, wx, xd) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
+  // Dec 9 2026 (Matt, Search Console): a state weekend page leaves a strong city's events to that city's own weekend
+  // page (wk-cities wkLeave: Richmond's, on the Virginia page), so the two pages don't compete for the same events
+  { const S0 = WK_CITY[base]; if (S0 && S0.wkLeave && S0.wkLeave.ids) html = wkLeaveCards(html, S0.wkLeave.ids); }
   const A = mdAgendaData(html, day, nm); if (!A) return null;
   // Dec 9 2026 (Matt: "it should not read like a machine wrote it"): a region page talks about its place the way people
   // say it ("Roanoke"), not by its full region name in every sentence; the heading and titles keep inName
@@ -4982,6 +4986,13 @@ function wkWeekendSpan(html) {
 __name(wkWeekendSpan, "wkWeekendSpan");
 function wkOnSpan(card, span) { const c = mdCardList(card)[0]; if (!c) return null; return c.dates.length && (c.first <= span[1] && c.last >= span[0]) && (c.run || c.dates.some((x) => x >= span[0] && x <= span[1])) ? c : null; }
 __name(wkOnSpan, "wkOnSpan");
+function wkLeaveCards(html, re) {
+  let out = "", last = 0;
+  for (const m of html.matchAll(CARD_RE)) { if (m.index < last) continue; const id = (m[1].match(/\bid="([^"]*)"/) || [])[1] || ""; if (!re.test(id)) continue;
+    const end = sectionEnd(html, m.index); if (end < 0) continue; out += html.slice(last, m.index); last = end; }
+  return last ? out + html.slice(last) : html;
+}
+__name(wkLeaveCards, "wkLeaveCards");
 function wkPoolMerge(html, others, top) {
   const slugOf = (card) => (/data-rtt-evp="([^"]+)"/.exec(card) || /class="rtt-evp-h" href="\/christmas-events\/([a-z0-9-]+)"/.exec(card) || [])[1] || "";
   const cardsOf = (h) => { const past = h.indexOf('id="town-past-events"'), out = [];
@@ -5031,7 +5042,7 @@ async function serveWeekend(base, path, request, ctx, env) {
   const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
   let h = await mdCityHtml(base, request, ctx, env);
-  { const PC = WK_CITY[base]; if (h && PC && PC.pool) { try { h = { ...h, html: await wkPoolHtml(h.html, PC.pool, request, ctx, env, PC.poolTop) }; } catch (e) { console.log("weekend pool", e && e.message); } } }
+  { const PC = WK_CITY[base]; if (h && PC && PC.pool) { try { const lv = (PC.wkLeave && PC.wkLeave.bases) || []; h = { ...h, html: await wkPoolHtml(h.html, PC.pool.filter((b) => !lv.includes(b)), request, ctx, env, PC.poolTop) }; } catch (e) { console.log("weekend pool", e && e.message); } } }
   let sv = null; try { sv = await getServices(ctx); } catch (e) { sv = null; }
   let wx = null; if (h) { try { const ll = await mdGeo(h.html, base, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; } }
   // Dec 4 2026: no city page to build from (Squarespace refusing the Worker and no saved copy yet): send the visitor to
@@ -12430,5 +12441,5 @@ export {
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { FLAGSHIP_HOLD };
 export { refreshGuards, RTT_GUARDED, GUARD_LIVE, guardMerge, guideLive, guardedRedirect, guardedLinks, isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy, WK_POOL_N };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, wkLeaveCards, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead, wkPoolMerge, crumbTidy, WK_POOL_N };
 export { siteDietOnly };

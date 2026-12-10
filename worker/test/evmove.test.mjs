@@ -99,7 +99,7 @@ await t("Wollman Rink page: at the new address, one H1, held out of Google until
 await t("Wollman Rink page: Kelsey and Matt's own night first, their advice as steps, and how it was checked (E-E-A-T)", async () => {
   const P = extraPageParts(E), b = P.body;
   assert.ok(b.includes('By <a href="/our-story">Kelsey and Matt Cecil</a>, who skated here themselves.'));
-  for (const w of ["Our night at Wollman Rink", "just the two of us", "Matt is not a good skater", "What we loved", "What we would warn you about", "Sign the waiver before you leave", "Leave at least an hour early", "there is no re-entry", "check in together", "Melba's on the Overlook", "Book an igloo with friends", "Who wrote this, and how we checked it", "Visiting New York? Here are the best hotels to pick"]) assert.ok(b.includes(w), w);
+  for (const w of ["Our night at Wollman Rink", "just the two of us", "Matt is not a good skater", "What we loved", "What we would warn you about", "Sign the waiver before you leave", "Leave at least an hour early", "there is no re-entry", "check in together", "Melba's on the Overlook", "Book an igloo with friends", "Who wrote this, and how we checked it", "Here are the best hotels for families"]) assert.ok(b.includes(w), w);
   assert.ok(b.indexOf("The short version") < b.indexOf("Our night at Wollman Rink") && b.indexOf("Our night at Wollman Rink") < b.indexOf("Plan your night, step by step") && b.indexOf("Plan your night") < b.indexOf("Hours and ice cuts"));
   assert.ok(b.includes('href="https://waiver.smartwaiver.com/w/cnw1l2xmcba9ntyt2593mc/web/"'));
   assert.equal((b.match(/<tr data-day="/g) || []).length, 7, "a row per day for the today marker");

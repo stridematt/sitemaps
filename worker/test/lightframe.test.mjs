@@ -100,9 +100,10 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   const page = `<html><head><title>Old</title><meta name="description" content="old"/></head><body><h1 class="entry-title">Leadville, Colorado &amp; Southern Railroad, Colorado</h1><div class="rtt-post rtt-mu-page"><nav class="rtt-post__toc"><ol><li><a href="#story">Story</a></li><li><a href="#rally">A train book for the drive</a></li></ol></nav><p class="rtt-post__lede">Old lede.</p><style>.rtt-s1{}</style><section class="rtt-s1" id="rtt-look-inside"><h2>Bring Rally along.</h2></section><section class="rtt-mp-sec rtt-mp-rally rtt-rv" aria-labelledby="rally"><h2 id="rally">Bring Rally along</h2></section><section id="story"><h2>Story</h2></section></div></body></html>`;
   const o = TR.trMuseumXmas(page, path, T);
   assert.ok(o, "the layer applies");
-  assert.match(o, /<title>Leadville Train Tickets 20\d\d: Holiday Express<\/title>/);
-  assert.match(o, /<h1 class="entry-title">Leadville, Colorado &amp; Southern Railroad: Holiday Express \(20\d\d\)<\/h1>/);
-  assert.ok(o.includes(MUSEUM_XMAS[path].lead.replace(/&/g, "&amp;").replace(/'/g, "&#39;")) || o.includes(MUSEUM_XMAS[path].lead), "the opener");
+  assert.match(o, /<title>Leadville Railroad Tickets 20\d\d: Train Schedule and Fares<\/title>/);   // Dec 9 2026: the museum guides Search Console title
+  assert.match(o, /<h1 class="entry-title">Leadville Railroad Tickets and Schedule: Christmas, Winter, Summer and Fall Trains on the High Line \(20\d\d\)<\/h1>/);
+  { const op = MUSEUM_XMAS[path].hook || MUSEUM_XMAS[path].lead;   // Dec 9 2026: a museum with a history hook opens with it
+    const head = op.slice(0, 80); assert.ok(o.includes('rtt-mx__lede">' + head) || o.includes('rtt-mx__lede">' + head.replace(/&/g, "&amp;").replace(/'/g, "&#39;")), "the opener"); }
   assert.match(o, /<p class="rtt-mx__was">Old lede\.<\/p>/, "the old lede stays as the next paragraph");
   assert.match(o, /data-buy-go="museum_card"[\s\S]*?<a class="rtt-mx__more" href="\/christmas-train-rides\/colorado\/[^"]+">Holiday Express dates and times/, "Book instantly with the ride page beside it");
   assert.match(o, /id="rtt-mxs"[\s\S]*data-buy-go="museum_sticky"[\s\S]*Book instantly/, "the sticky bar books the train by name");
@@ -137,10 +138,11 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   { const ap = "/museums/adirondack-railroad-utica-new-york", ax = MUSEUM_XMAS[ap];
     const pg = `<html><head><title>Old</title><meta name="description" content="old"/></head><body><h1 class="entry-title">Adirondack Railroad in Utica, Thendara and Tupper Lake, New York</h1><div class="rtt-post rtt-mu-page"><p class="rtt-post__lede">Old lede.</p></div></body></html>`;
     const oa = TR.trMuseumXmas(pg, ap, T);
-    if (oa) { assert.match(oa, /<title>Adirondack Railroad 20\d\d: Polar Express, Trips and Tickets<\/title>/, "title leads with the railroad");
-      assert.match(oa, /<h1 class="entry-title">Adirondack Railroad: The Polar Express from Utica, and Every Trip to Old Forge and Tupper Lake \(20\d\d\)<\/h1>/, "H1");
-      const d = (/<meta name="description" content="([^"]*)"/.exec(oa) || [])[1] || ""; assert.ok(d.length <= 160 && /Union Station/.test(d) && !/\$\d/.test(d), "description: no prices"); }
-    assert.ok(ax.titles.every((x) => !/\$\d/.test(x)) && ax.lead.length <= 158, "no prices in the titles, the lead fits a description"); }
+    if (oa) { const yx = (x) => new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/&/g, "(?:&|&amp;)").replace("\\{year\\}", "20\\d\\d"));   // Dec 9 2026: titles come from the museum guide's own Search Console work
+      assert.match(oa, yx("<title>" + ax.titles[0] + "</title>"), "title leads with the railroad");
+      assert.match(oa, yx('<h1 class="entry-title">' + ax.h1 + "</h1>"), "H1");
+      const d = (/<meta name="description" content="([^"]*)"/.exec(oa) || [])[1] || ""; assert.ok(d.length <= 160 && /Adirondack Railroad/.test(d) && !/\$\d/.test(d), "description: no prices"); }
+    assert.ok(ax.titles.every((x) => !/\$\d/.test(x)) && (ax.desc || ax.lead).replace("{year}", "2026").length <= 160, "no prices in the titles, the description fits"); }
   // Dec 8 2026: the title H1 by its class even when another H1 comes first; Christmas questions on the end of the FAQ
   // (page and FAQPage), and Event schema when the page has none
   { const faq = `<h2 id="faq">Leadville: <em>2 questions riders ask</em></h2><div class="rtt-post__faq"><details id="faq-1"><summary>A?</summary><p>a</p></details><details id="faq-2"><summary>B?</summary><p>b</p></details></div>`;
@@ -148,7 +150,7 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     const p2 = page.replace("<body>", '<body><h1 class="other">Menu</h1>').replace("</head>", ld + "</head>").replace("</body>", `<nav><a href="#faq">2 questions riders ask</a></nav>${faq}</body>`);
     const o2 = TR.trMuseumXmas(p2, path, T);
     assert.match(o2, /<h1 class="other">Menu<\/h1>/, "another H1 left alone");
-    assert.match(o2, /<h1 class="entry-title">Leadville, Colorado &amp; Southern Railroad: Holiday Express \(20\d\d\)<\/h1>/, "the title H1");
+    assert.match(o2, /<h1 class="entry-title">Leadville Railroad Tickets and Schedule: [^<]*\(20\d\d\)<\/h1>/, "the title H1");
     assert.match(o2, /<details id="faq-2">[\s\S]*?<\/details><details id="faq-3" class="rtt-mx__faq"><summary>What is the Holiday Express schedule at Leadville Railroad for 20\d\d\?/, "schedule question after the last");
     assert.match(o2, /id="faq-6" class="rtt-mx__faq"><summary>How do I book Holiday Express tickets/, "four questions");
     assert.match(o2, /<em>6 questions riders ask<\/em>/); assert.match(o2, /href="#faq">6 questions/);

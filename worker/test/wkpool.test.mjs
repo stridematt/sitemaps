@@ -22,4 +22,14 @@ const capped = M.wkPoolMerge(st2, [g2], 3);
 const kept = [...capped.matchAll(/<section class="rtt-pe-ride" id="([^"]+)"/g)].map((m) => m[1]);
 assert.equal(kept.length, 3, "capped at 3 with the page's own: " + kept);
 assert.ok(kept.includes("ev-s1") && !kept.includes("ev-late"), "own kept, events after the weekend left out");
+// Dec 9 2026 (Matt, Search Console): the Virginia weekend page leaves Richmond and Ashland's events to Richmond's own
+// weekend page, which ranks; the rest of the page is unchanged and Richmond's weekend page is still linked
+const vaPage = `<html><body><main>${card("ev-richmond-a", "a-va")}<p>keep</p>${card("ev-ashland-b", "b-va")}${card("ev-norfolk-c", "c-va")}</main></body></html>`;
+const left = M.wkLeaveCards(vaPage, /^ev-(?:richmond|ashland)-/), lids = [...left.matchAll(/<section class="rtt-pe-ride" id="([^"]+)"/g)].map((m) => m[1]);
+assert.deepEqual(lids, ["ev-norfolk-c"], "Richmond and Ashland cards left out");
+assert.ok(left.includes("<p>keep</p>") && left.endsWith("</main></body></html>"), "nothing else removed");
+assert.equal(M.wkLeaveCards(state, /^ev-zzz-/), state, "no match, no change");
+const { WK_CITIES } = await import("../src/wk-cities/index.js");
+const VA = WK_CITIES.find((c) => c.base === "/christmas-events/virginia-va") || WK_CITIES.find((c) => c.city === "Virginia");
+assert.ok(VA && VA.poolTop === 50 && VA.wkLeave && VA.wkLeave.bases.includes("/christmas-events/richmond-va") && VA.pool.includes("/christmas-events/richmond-va"), "Virginia: capped, Richmond left to its page and still linked");
 console.log("ok   weekend pool merge");

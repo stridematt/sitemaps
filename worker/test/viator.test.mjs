@@ -28,7 +28,7 @@ assert.equal(viatorKinds("Christmas Lights River Cruise"), "lights water");
 
 // the weekend cities, San Antonio and Salt Lake City first
 const cities = viatorCities(WK_CITIES, ["san-antonio-tx", "salt-lake-city-ut"]);
-assert.equal(cities.length, WK_CITIES.length);
+assert.equal(cities.length, new Set(WK_CITIES.map((c) => c.hub)).size, "one place per hub (a state guide shares its biggest city's)");
 assert.deepEqual(cities.slice(0, 2).map((c) => c.slug), ["san-antonio-tx", "salt-lake-city-ut"]);
 assert.equal(cities[0].tz, "America/Chicago"); assert.equal(cities[1].tz, "America/Denver"); assert.equal(cities[0].region, "TX");
 
@@ -87,7 +87,7 @@ assert.equal(r2.cities[0].wk, cities[4].slug, "the first four are done for today
 for (let i = 2; i < Math.ceil(cities.length / 4); i++) await viatorTick(env, list0, now, fake);
 assert.deepEqual(await viatorTick(env, list0, now, fake), { idle: true }, "every weekend city done, four per run");
 assert.equal(Object.keys(await env.RTT_ASSETS.get("viator:status", "json")).length, cities.length, "every place's last result is kept for the health page");
-assert.equal((await env.RTT_ASSETS.get("viator:sum", "json")).destinations, WK_CITIES.length);
+assert.equal((await env.RTT_ASSETS.get("viator:sum", "json")).destinations, cities.length);
 // one failed term does not lose the city; every term failing does
 let n500 = 0; const flaky = async (url, init) => { const b = init.body ? JSON.parse(init.body) : {}; if (b.searchTerm === "santa") { n500++; return new Response("{}", { status: 500 }); } return fake(url, init); };
 assert.equal((await viatorCity(env, cities[0], flaky)).length, 1); assert.equal(n500, 1);
@@ -181,8 +181,11 @@ assert.equal(tzFor("US", "AZ", ""), "America/Phoenix"); assert.equal(tzFor("FR",
 const file = { destinations: L0 };
 const Q = viatorDestList(file, WK_CITIES, ["san-antonio-tx", "salt-lake-city-ut"]);
 assert.ok(!Q.some((d) => d.wk === "plano-tx"), "Plano shares Dallas's destination: not searched twice");
-assert.equal(Q.length, 4 + WK_CITIES.length - 2); assert.deepEqual(Q.slice(0, 2).map((d) => d.wk), ["san-antonio-tx", "salt-lake-city-ut"]);
-const inQ = cities.filter((c) => c.slug !== "plano-tx").map((c) => c.slug);
+// Dec 9 2026: the Dallas-area weekend pages (Plano, Arlington, Denton, Rockwall, Waxahachie) share Dallas's destination
+const DFW = ["plano-tx", "arlington-tx", "denton-tx", "rockwall-tx", "waxahachie-tx"];
+assert.deepEqual(cities.filter((c) => !Q.some((d) => d.wk === c.slug)).map((c) => c.slug), DFW, "only the Dallas-area places share a destination");
+assert.equal(Q.length, 4 + cities.length - DFW.length - 1); assert.deepEqual(Q.slice(0, 2).map((d) => d.wk), ["san-antonio-tx", "salt-lake-city-ut"]);
+const inQ = cities.filter((c) => !DFW.includes(c.slug)).map((c) => c.slug);
 assert.deepEqual(Q.slice(0, inQ.length).map((d) => d.wk), inQ, "weekend order kept, placed or not");
 assert.equal(Q.find((d) => d.wk === "dallas-tx").id, "684"); assert.deepEqual(Q.slice(-3).map((d) => d.id), ["737", "66", "334"]);
 // a weekend city added after the list was built takes the listed destination near it (not a second search of the same place)
