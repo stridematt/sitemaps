@@ -256,6 +256,8 @@ BA_T.de = { after: "Nach Weihnachten frei", see: "Preise ansehen", onPage: "auf 
   kinds: { lights: "Lichter", water: "Auf dem Wasser", santa: "Nikolaus", animals: "Tiere", show: "Shows", history: "Geschichte", private: "Nur Ihre Gruppe" } };
 const baT = (lang) => BA_T[lang] || BA_T.en;
 const SHOW = 3;
+// Dec 10 2026 (Matt): every English guide's Book ahead section ends with a button to the experiences hub
+const EXP_LINK = "https://www.rallytakesthetrain.com/experiences";
 
 export const BA_CSS = `<style id="rtt-ba-css">
 #rtt-book .rtt-ba__bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
@@ -290,6 +292,9 @@ export const BA_CSS = `<style id="rtt-ba-css">
 #rtt-book .rtt-ba__more{margin-top:14px}
 #rtt-book .rtt-ba__more>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #b3262d;border-radius:999px;color:#b3262d;font:800 15px/1 "Nunito",sans-serif;list-style:none}
 #rtt-book .rtt-ba__more>summary::-webkit-details-marker{display:none}
+#rtt-book .rtt-ba__exp{margin:14px 0 0}
+#rtt-book .rtt-ba__exp a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#b3262d;color:#fff;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none}
+#rtt-book .rtt-ba__exp a:focus-visible{outline:3px solid #2b2622;outline-offset:2px}
 #rtt-book .rtt-ba__more[open]>summary{display:none}
 #rtt-book .rtt-ba__none{display:none;margin:12px 0 0!important;font-size:15px!important}
 #rtt-book.is-empty .rtt-ba__none{display:block}
@@ -413,7 +418,7 @@ export function baHtml(path, today, src = null) {
   }
   const lede = esc(n === 1 ? T.lede1(city) : T.lede(n, city));
   const ld = JSON.stringify(baLd(path, city, items, cur, lang)).replace(/</g, "\\u003c");
-  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">${T.kicker}</p><h2 id="rtt-book-h">${esc(T.h(city))}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__none">${T.none}</p><p class="rtt-ba__aff">${esc(T.aff)}</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${lang === "fr" ? BA_JS_FR : lang === "de" ? BA_JS_DE : BA_JS}`;
+  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">${T.kicker}</p><h2 id="rtt-book-h">${esc(T.h(city))}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}${lang === "en" ? `<p class="rtt-ba__exp"><a href="${EXP_LINK}">${esc(`See more experiences in ${city}`)}</a></p>` : ""}<p class="rtt-ba__none">${T.none}</p><p class="rtt-ba__aff">${esc(T.aff)}</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${lang === "fr" ? BA_JS_FR : lang === "de" ? BA_JS_DE : BA_JS}`;
 }
 
 // Insert the section after the trains section (before the confirmed-count box). Falls back to before the free

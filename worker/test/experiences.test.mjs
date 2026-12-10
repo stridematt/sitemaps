@@ -104,4 +104,8 @@ try {
   assert.equal(r, null, "thin data with no last good copy falls through");
 } finally { Date.now = realNow; }
 
+{
+  const h = X.noChatWidget('<html><head></head><body>x<script src="https://widgets.leadconnectorhq.com/loader.js" data-widget-id="abc" type="text/javascript"></script></body></html>');
+  assert.ok(!/leadconnector/.test(h) && /chat-widget\{display:none!important\}/.test(h), "no GHL chat widget");
+}
 console.log("experiences: ok");
