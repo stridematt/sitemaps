@@ -43,6 +43,8 @@ export default {
   unit: "area",
   // Dec 9 2026 (state autopilot): the state weekend page counts every California event this weekend, so it takes in the
   // cards of the state's other guides (serveWeekend, wkPoolMerge); an event on two guides is kept once
+  // Dec 9 2026 (Matt): the 50 biggest events this weekend, then links to every guide's own weekend page
+  poolTop: 50,
   pool: ["/christmas-events/los-angeles-ca", "/christmas-events/san-diego-ca", "/christmas-events/riverside-ca", "/christmas-events/san-francisco-ca", "/christmas-events/san-jose-ca", "/christmas-events/santa-rosa-ca", "/christmas-events/sacramento-ca", "/christmas-events/stockton-ca", "/christmas-events/fresno-ca", "/christmas-events/orange-county-ca", "/christmas-events/long-beach-ca", "/christmas-events/san-gabriel-valley-ca", "/christmas-events/inland-empire-ca", "/christmas-events/north-county-san-diego-ca", "/christmas-events/chula-vista-ca", "/christmas-events/ventura-county-ca", "/christmas-events/east-bay-ca", "/christmas-events/tri-valley-ca", "/christmas-events/monterey-bay-ca"],
   hub: "fresno-ca", lat: 36.8, lng: -119.8, r: 1, city: "California", metro: "los-angeles", state: "/california-events/best-christmas-activities",
   hood: (pc, area) => area,

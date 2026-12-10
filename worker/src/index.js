@@ -4970,7 +4970,19 @@ __name(serveLiveThumb, "serveLiveThumb");
 /* Dec 9 2026 (Matt): a state weekend page (wk-cities "pool") counts every event in the state this weekend, not only the
    state guide's own towns: the cards of the state's other guides are added to its guide page before the weekend page is
    built. An event already on the page (same event page or card id) is kept once. Past-event cards are left out. */
-function wkPoolMerge(html, others) {
+/* Dec 9 2026 (Matt, California: "just having the biggest 50 events in ca this weekend and then linking to the regional
+   pages that hold the events"): a state weekend page with poolTop keeps the state guide's own events on today and the
+   weekend plus the biggest of the other guides' (mdPickScore), up to poolTop in all; the rest stay on their own guides'
+   weekend pages, linked below the list (wkPoolLinks). The state guide's season counts still take in every guide. */
+function wkWeekendSpan(html) {
+  const L = mdLocalNow(html), day = L ? L.day : refToday(), d = new Date(day + "T12:00:00Z"), dow = d.getUTCDay();
+  const sun = new Date(d.getTime() + ((7 - dow) % 7) * 864e5).toISOString().slice(0, 10);
+  return [day, sun];
+}
+__name(wkWeekendSpan, "wkWeekendSpan");
+function wkOnSpan(card, span) { const c = mdCardList(card)[0]; if (!c) return null; return c.dates.length && (c.first <= span[1] && c.last >= span[0]) && (c.run || c.dates.some((x) => x >= span[0] && x <= span[1])) ? c : null; }
+__name(wkOnSpan, "wkOnSpan");
+function wkPoolMerge(html, others, top) {
   const slugOf = (card) => (/data-rtt-evp="([^"]+)"/.exec(card) || /class="rtt-evp-h" href="\/christmas-events\/([a-z0-9-]+)"/.exec(card) || [])[1] || "";
   const cardsOf = (h) => { const past = h.indexOf('id="town-past-events"'), out = [];
     for (const m of h.matchAll(CARD_RE)) { if (past > 0 && m.index > past) break; const end = sectionEnd(h, m.index); if (end < 0) continue;
@@ -4980,6 +4992,12 @@ function wkPoolMerge(html, others) {
   for (const h of others) for (const c of cardsOf(h || "")) {
     if (ids.has(c.id) || (c.slug && slugs.has(c.slug))) continue;
     ids.add(c.id); if (c.slug) slugs.add(c.slug); add.push(c.card);
+  }
+  if (top && add.length) {
+    // keep the biggest of the other guides' events on today and the weekend, up to `top` with the page's own
+    const span = wkWeekendSpan(html), own = have.filter((c) => wkOnSpan(c.card, span)).length;
+    const on = add.map((card, i) => { const c = wkOnSpan(card, span); return c ? [card, mdPickScore(c), i] : null; }).filter(Boolean);
+    add.splice(0, add.length, ...on.sort((x, y) => y[1] - x[1] || x[2] - y[2]).slice(0, Math.max(0, top - own)).map((x) => x[0]));
   }
   if (!add.length) return html;
   const blk = `<div class="rtt-pool" hidden data-rtt-pool="${add.length}">${add.join("")}</div>`, past = html.indexOf('id="town-past-events"');
@@ -4998,15 +5016,22 @@ async function wkPoolCountsLoad(path, html, pool, request, ctx, env) {
   const v = { day, n: g.n, fr: g.fr }; WK_POOL_N.set(path, { ...v, at: Date.now() });
   try { ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(v), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } })).catch(() => { })); } catch (e) { }
 }
-async function wkPoolHtml(html, pool, request, ctx, env) {
+async function wkPoolHtml(html, pool, request, ctx, env, top) {
   const others = await Promise.all(pool.map((b) => mdCityHtml(b, request, ctx, env).then((x) => (x && x.html) || "").catch(() => "")));
-  return wkPoolMerge(html, others);
+  return wkPoolMerge(html, others, top);
 }
+// the links under a capped state weekend page: every guide of the state, to its own weekend page
+function wkPoolLinks(C) {
+  const items = (C.pool || []).map((b) => { const g = MOVES.to.get(b) || (WK_CITY[b] || {}).guide || ""; const n = VA_GUIDE_NAMES[g] || (WK_CITY[b] || {}).inName || ""; return g && n ? [g + "/this-weekend", n] : null; }).filter(Boolean);
+  if (!items.length) return "";
+  return `<section class="rtt-pl" aria-labelledby="rtt-pl-h"><h2 id="rtt-pl-h">Every Christmas event this weekend, region by region</h2><p>This page has the ${C.poolTop} biggest Christmas events in ${C.inName} on today and this weekend. Each region and city guide below has every event there, with times, prices and the forecast.</p><ul>${items.map(([h, n]) => `<li><a href="${h}">This weekend in ${n}</a></li>`).join("")}</ul></section><style>.rtt-pl{margin:28px 0;padding:20px;border:1px solid rgba(43,38,34,.12);border-radius:18px;background:#fff}.rtt-pl h2{margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-size:1.3em}.rtt-pl p{margin:0 0 12px;line-height:1.5}.rtt-pl ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}@media(min-width:700px){.rtt-pl ul{grid-template-columns:1fr 1fr}}.rtt-pl a{display:block;padding:10px 12px;border-radius:12px;background:#fbf8f2;color:#2b2622;font-weight:700;text-decoration:none}</style>`;
+}
+__name(wkPoolLinks, "wkPoolLinks");
 async function serveWeekend(base, path, request, ctx, env) {
   const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
   let h = await mdCityHtml(base, request, ctx, env);
-  { const PC = WK_CITY[base]; if (h && PC && PC.pool) { try { h = { ...h, html: await wkPoolHtml(h.html, PC.pool, request, ctx, env) }; } catch (e) { console.log("weekend pool", e && e.message); } } }
+  { const PC = WK_CITY[base]; if (h && PC && PC.pool) { try { h = { ...h, html: await wkPoolHtml(h.html, PC.pool, request, ctx, env, PC.poolTop) }; } catch (e) { console.log("weekend pool", e && e.message); } } }
   let sv = null; try { sv = await getServices(ctx); } catch (e) { sv = null; }
   let wx = null; if (h) { try { const ll = await mdGeo(h.html, base, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; } }
   // Dec 4 2026: no city page to build from (Squarespace refusing the Worker and no saved copy yet): send the visitor to
@@ -5016,6 +5041,8 @@ async function serveWeekend(base, path, request, ctx, env) {
   let page = null; try { page = mdWeekendPage(h.html, base, sv, wx, xd); } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { page = crumbTidy(redirectLinks(page)); } catch (e) { }   // Dec 9 2026: the old state and town links point at the Virginia guides
+  // Dec 9 2026 (Matt): a capped state weekend page links every guide's own weekend page, after its list
+  try { const PC = WK_CITY[base]; if (PC && PC.poolTop && !page.includes('class="rtt-pl"')) { const blk = wkPoolLinks(PC), at = page.indexOf('class="rtt-wk__mo'); if (blk) { const i = at > 0 ? page.lastIndexOf("<", at) : page.lastIndexOf("</article>"); page = i > 0 ? page.slice(0, i) + blk + page.slice(i) : page; } } } catch (e) { console.log("pool links", e && e.message); }
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
   // Dec 4 2026: every Christmas Live link opens on the city, or on each event's own town (livelink.js)
   try { const ob = MOVES.from.get(base) || base; page = livePage(page, ob + "/this-weekend", await getGlobe(ctx), null); } catch (e) { console.log("weekend live", e && e.message); }
