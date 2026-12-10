@@ -11664,6 +11664,20 @@ Object.assign(VA_GUIDE_NAMES, { "/south-carolina-events/best-christmas-activitie
 // parade searches are well over 14% of the Charleston area's impressions, with five parades still to come (GUIDE_PARADE)
 GUIDE_PARADE.add("/south-carolina-events/lowcountry/best-christmas-activities");
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:south-carolina|"));   // South Carolina guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Connecticut in one pass; docs/connecticut-regions.md): 20 town pages go to the Hartford city
+   guide (its suburbs), two region guides (Stamford and Fairfield County, New Haven and the Shoreline) and the state guide, and
+   /christmas-events/connecticut to the state guide, each redirect waiting until its guide is live (guardMerge). Kept apart from
+   the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ct", {
+  "/connecticut-events/hartford/best-christmas-activities": ["glastonbury", "west-hartford", "windsor", "ellington", "somers", "southington"],
+  "/connecticut-events/fairfield-county/best-christmas-activities": ["stamford", "norwalk", "greenwich", "darien", "fairfield", "bridgeport", "danbury"],
+  "/connecticut-events/new-haven-shoreline/best-christmas-activities": ["new-haven", "east-haven"],
+  "/connecticut-events/best-christmas-activities": ["meriden", "woodbury", "new-london", "norwich", "waterford"]
+}, "connecticut", "/connecticut-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/connecticut-events/best-christmas-activities": "Connecticut", "/connecticut-events/hartford/best-christmas-activities": "Hartford",
+  "/connecticut-events/fairfield-county/best-christmas-activities": "Stamford and Fairfield County",
+  "/connecticut-events/new-haven-shoreline/best-christmas-activities": "New Haven and the Shoreline" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:connecticut|"));   // Connecticut guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

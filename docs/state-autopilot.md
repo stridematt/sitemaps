@@ -448,3 +448,13 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A weekend lead whose card name has "&" ("Sights &amp; Sounds") was cut at the ampersand ("not Sounds"), like the " and " rule in section 4. | Pick a `wkLandmark` whose card name has no "&" and no " and ". |
 | Range-only event pages (no date list) whose Event data carried only the first days were read as over (Concho Christmas Celebration, Christmas Around the World). | Read `events_left.json` "over" rows against D1 `page_detail.end_date`; restore them from the facts line (`tx/fin/ev_extra.py`). |
 | Pass 1's SQL left three town pages live in D1 (Ennis, Sachse, University Park) though the Worker already redirected them. | Before a state's last pass, list live town pages by path and close any stragglers in its merge SQL. |
+
+## 23. Learnings (Connecticut, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Nine event pages (Mystic, Hartford, the Shore Line Trolley Museum, Winterfair New Haven, the Holiday Wish Express) gave the same CTvisit article about Mystic as their "host"; the recheck read that article and found nothing. | Group `host_checks.json` by host URL: one URL shared by unrelated events is a bad link. Find each organizer's own page (`_FIX` in `ct/ev_ct_all.py`) or drop the card. |
+| Eight Connecticut event pages (Mystic, Stonington, Groton) were filed under a Rhode Island town page (`westerly-ri`), so the town-page query missed them. | Also list live event pages by slug suffix whose `city_path` is another state's page; move them to the guide in the state SQL. |
+| The importer's duplicate rule (same host link and first date) dropped two Shops at Yale events that share one holiday page with a third. | Rerun the importer for each such slug alone (a one-row `rows.json`, empty guides folder) and add it to `events_extra.json`. |
+| A card name with a parenthesis ("The Nutcracker (New Haven Ballet)") lost the part in brackets in the weekend description, so the lead test failed. | Name cards without brackets ("The Nutcracker by New Haven Ballet") when they lead a page. |
+
