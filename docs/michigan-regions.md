@@ -63,7 +63,7 @@ page is noindex (#984), so the guides lead with those names.
 | Split | done Dec 9 |
 | Import, host recheck | done Dec 9 (166 event bodies downloaded from the Squarespace site domain at 5 a minute) |
 | Guides, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages after publishing) |
-| PR | open, see the claim file |
+| PR | #1010 (Dec 9) |
 | After the merge | Matt runs `tools/regions/mi/mi-pass1.sql`; then create both guides published (not drafts: California lesson), live check, weekend pages twice, town redirects, phone check, `phone.json`, gate 11 of 11 |
 | Pass 2 | to do |
 
