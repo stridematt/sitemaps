@@ -365,7 +365,7 @@
       + '<figcaption class="rxp-ht"><h2 class="rxp-h" id="rxp-h">Hi, we’re Matt and Kelsey</h2><p class="rxp-hs">and these are our two kids, Holden and Clara</p></figcaption>'
       + '<button type="button" class="rxp-min" aria-label="Minimize">' + ico.down + '</button></figure>'
       // Dec 9 2026 (Matt: lead with the story, "make it better and more authentic")
-      + '<div class="rxp-in"><p class="rxp-p">Rally Takes the Train began with a dream of Kelsey\u2019s mom: a picture book about our corgi, Rally. She never got the chance to write it, so Kelsey wrote it for her, in her memory. Everything here grew from that book and carries her memory on.</p>'
+      + '<div class="rxp-in"><p class="rxp-p">Rally Takes the Train began with a dream of Kelsey\u2019s mom: a picture book about our corgi, Rally, taking the train up the Southern California coast to meet his grandparents. She never got the chance to write it, so Kelsey wrote it for her, in her memory. Everything here grew from that book and carries her memory on.</p>'
       + '<p class="rxp-p">We\u2019re parents and Christmas lovers. This Christmas we hope to share Rally\u2019s book with families everywhere and help you find the best Christmas events near you. <a class="rxp-more" href="/our-story" data-rxp-go="our_story">Read our story</a></p></div>'
       + formHtml() + nearHtml() + tilesHtml() + shareHtml() + '<div class="rxp-end"></div></div></div>';
   }

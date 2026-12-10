@@ -225,7 +225,7 @@ function browser(html, path, opt = {}) {
   assert.match(root.textContent, /Hi, we.re Matt and Kelsey/); assert.match(root.textContent, /Holden and Clara/);
   // Dec 9 2026: the hello leads with the story (Kelsey's mom's dream, the book as a memorial), then why the site exists
   const hello = d.querySelector(".rxp-in").textContent;
-  assert.match(hello, /^Rally Takes the Train began with a dream of Kelsey.s mom: a picture book about our corgi, Rally\. She never got the chance to write it, so Kelsey wrote it for her, in her memory\./);
+  assert.match(hello, /^Rally Takes the Train began with a dream of Kelsey.s mom: a picture book about our corgi, Rally, taking the train up the Southern California coast to meet his grandparents\. She never got the chance to write it, so Kelsey wrote it for her, in her memory\./);
   assert.match(hello, /parents and Christmas lovers/); assert.match(hello, /best Christmas events near you/);
   assert.equal(d.querySelector(".rxp-more").getAttribute("href"), "/our-story", "Read our story opens the story page");
   // share: the device's share sheet where there is one, the networks, email and copy link, as plain text buttons
