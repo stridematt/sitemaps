@@ -198,6 +198,9 @@ import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
 import southernIndianaIn from "./southern-indiana-in.js";
 import indianaIn from "./indiana-in.js";
+
+import lexingtonAreaKy from "./lexington-area-ky.js";
+import kentuckyKy from "./kentucky-ky.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -370,3 +373,5 @@ WK_CITIES.push(woodlandsKatyTx, galvestonPearlandTx, roundRockGeorgetownTx, newB
 WK_CITIES.push(newYorkStateNy);
 // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(lowcountrySc, grandStrandSc, midlandsSc, southCarolinaSc);
+// Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
