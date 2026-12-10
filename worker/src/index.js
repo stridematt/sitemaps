@@ -11772,6 +11772,20 @@ Object.assign(VA_GUIDE_NAMES, { "/oklahoma-events/best-christmas-activities": "O
   "/oklahoma-events/tulsa/best-christmas-activities": "Tulsa and Green Country",
   "/oklahoma-events/oklahoma-city/best-christmas-activities": "Oklahoma City" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:oklahoma|"));   // Oklahoma guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (state autopilot, Kansas in one pass; docs/kansas-regions.md): 19 town pages go to the new Overland Park and
+   Johnson County guide, the Wichita and Topeka city guides (which already carry their nearby towns' lead events) and the Kansas
+   state guide, and /christmas-events/kansas to the state guide, each redirect waiting until its guide is live (guardMerge).
+   Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ks", {
+  "/kansas-events/johnson-county/best-christmas-activities": ["overland-park", "olathe", "lenexa", "shawnee", "leawood", "prairie-village", "kansas-city", "bonner-springs", "leavenworth"],
+  "/kansas-events/wichita/best-christmas-activities": ["derby", "towanda", "newton", "hutchinson", "hesston"],
+  "/kansas-events/topeka/best-christmas-activities": ["lawrence"],
+  "/kansas-events/best-christmas-activities": ["mcpherson", "manhattan", "emporia", "hays"]
+}, "kansas", "/kansas-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/kansas-events/best-christmas-activities": "Kansas",
+  "/kansas-events/johnson-county/best-christmas-activities": "Overland Park and Johnson County",
+  "/kansas-events/wichita/best-christmas-activities": "Wichita", "/kansas-events/topeka/best-christmas-activities": "Topeka" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:kansas|"));   // Kansas guides took in their town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Nebraska in one pass; docs/nebraska-regions.md): 9 town pages go to the Omaha city
    guide (Bellevue, Papillion and La Vista, whose events become its cards), the new Lincoln guide and the state guide, each
    redirect waiting until its guide is live (guardMerge). The Lincoln guide reuses the Lincoln town page's place (the
