@@ -114,4 +114,18 @@ assert.ok(X.describe(M).length <= 160, "description fits Google: " + X.describe(
 assert.match(X.title(M), /^Christmas Experiences Near Me 20\d\d: /);
 assert.ok(/<h1 class="rx-h1">Christmas Experiences to Book <em>Near You<\/em><\/h1>/.test(body));
 assert.ok(!/[\u2013\u2014!]/.test(X.title(M) + X.describe(M)), "voice rule");
+{ const r2 = rows.map((r, i) => i === 3 ? { ...r, ages: "Ages 13 and up" } : r);
+  const M2 = X.expModel(X.shape(r2, [{ offer_id: "fareharbor:a:3", n: 99 }], NOW));
+  assert.ok(!M2.picks.some((o) => o.id === "fareharbor:a:3"), "a teens-and-up listing is not a pick, however many clicks it has"); }
 console.log("experiences: ok");
+// Dec 10 2026: hand-picked notes (src/experience-picks.js) are facts in house voice and show on the pick card
+{ const { PICK_NOTES } = await import("../src/experience-picks.js");
+  for (const n of PICK_NOTES) {
+    assert.ok(/^(fareharbor|viator):/.test(n.id) && n.why && n.best && n.know, n.id);
+    assert.ok(!/[–—!]|magical|\$\d|€\d|£\d/i.test(n.why + n.best + n.know), "voice and no prices: " + n.id);
+  }
+  const id = PICK_NOTES[0].id, r3 = rows.concat([row(id, { kinds: "lights", operator: "Five Star Tours" })]);
+  const M3 = X.expModel(X.shape(r3, [], NOW)), b3 = X.bodyHtml(M3);
+  assert.equal(M3.picks[0].id, id, "hand picks lead, in their order");
+  assert.ok(b3.includes("Why we picked it") && b3.includes("Good to know"));
+  console.log("experiences picks: ok"); }

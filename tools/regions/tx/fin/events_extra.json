@@ -1,0 +1,247 @@
+{
+"/texas-events/best-christmas-activities": [
+{
+"slug": "department-56-miniature-holiday-village-exhibit-brownsville-tx",
+"raw_name": "Department 56 Miniature Holiday Village Exhibit",
+"town": "Brownsville",
+"tag": "Holiday lights",
+"venue": "Historic Brownsville Museum",
+"street": "641 E. Madison Street",
+"loc": "Brownsville",
+"zip": "78520",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"16:00",
+"2027-01-16"
+]
+],
+"when": "Saturday, November 28, 2026 to Saturday, January 16, 2027, 10 am to 4 pm",
+"cost": "Included with paid museum admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Department 56 Miniature Holiday Village opens Saturday, Nov 28, 2026 at the Historic Brownsville Museum and stays up through Jan 16, 2027. The exhibit has more than 500 ceramic pieces, including figurines, animals and lit structures, so there is a lot to look at on a slow walk around the display.",
+"The museum sits at 641 E Madison Street in a circa-1928 train depot with Spanish-colonial revival details, which suits a village of tiny lit buildings. The Brownsville Historical Association lists weekday hours of 10 a.m. to 4 p.m. on its December event pages, and the run is long enough to fit around school breaks. Check the museum before you go for admission and any special dates."
+],
+"tip": "The museum is closed Sunday and Monday. Admission also covers the Simon Celaya Railroad Gallery.",
+"host": [
+"Brownsville Historical Association",
+"https://www.brownsvillehistory.org/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Department 56 Miniature Holiday Village Exhibit in Brownsville",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "641 E. Madison Street, Brownsville, TX 78520",
+"from": "extra"
+},
+{
+"slug": "christmas-around-the-world-port-arthur-tx",
+"raw_name": "Christmas Around the World",
+"town": "Port Arthur",
+"tag": "Holiday lights",
+"venue": "Port Arthur Public Library",
+"street": "4615 Ninth Ave",
+"loc": "Port Arthur",
+"zip": "77642",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+"2027-01-08"
+]
+],
+"when": "Saturday, December 5, 2026 to Friday, January 8, 2027",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Christmas Around the World is a display of trees, decor and traditions from area cultural groups in the Lucy Stiefel Gallery at the Port Arthur Public Library, 4615 Ninth Ave. A reception opens it on Saturday, Dec. 5, 2026, from 2 to 4 p.m.",
+"The library is reviving a Port Arthur tradition as part of the America&rsquo;s 250 celebration. After the reception, the display stays up during library business hours, 8 a.m. to 5 p.m., through Jan. 8, 2027. The listing gives no admission price. For questions, the library lists the phone number 409-985-8838."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Port Arthur Public Library",
+"https://visitportarthurtx.com/event/christmas-around-the-world/"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Christmas Around the World in Port Arthur",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4615 Ninth Ave, Port Arthur, TX 77642",
+"from": "extra"
+},
+{
+"slug": "concho-christmas-celebration-tour-of-lights-san-angelo-tx",
+"raw_name": "Concho Christmas Celebration Tour of Lights",
+"town": "San Angelo",
+"tag": "Holiday lights",
+"venue": "Concho River",
+"street": "598 W. 1st Street",
+"loc": "San Angelo",
+"zip": "76903",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+"2026-12-31"
+]
+],
+"when": "Nightly, Saturday, December 5, 2026 to Thursday, December 31, 2026",
+"cost": "See the host page for admission",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Concho Christmas Celebration opens its Tour of Lights on Saturday, Dec. 5: a 2.5-mile drive along the Concho River with three million lights and 78 oversized Christmas greeting cards sponsored by local businesses. Cars enter at Bryant Boulevard and 1st Street, just north of the Main Post Office. Friday and Saturday hours run 6 p.m. to midnight, and the drive stays open every evening through Dec. 31.",
+"Downtown San Angelo has a full night too. The community tree lighting is at 5:15 p.m. at Concho Avenue and Chadbourne Street, and the Lights of Christmas Parade follows at 6 p.m. On the drive you pass The Twelve Days of Christmas scenes, a Toy Factory, a Gingerbread House and a poinsettia field. No admission is required, and the host suggests $8 per vehicle."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Concho Christmas Celebration",
+"https://www.conchochristmascelebration.com/"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Concho Christmas Celebration Tour of Lights in San Angelo",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "598 W. 1st Street, San Angelo, TX 76903",
+"from": "extra"
+},
+{
+"slug": "ewetide-christmas-san-angelo-tx",
+"raw_name": "Ewetide Christmas",
+"town": "San Angelo",
+"tag": "Holiday lights",
+"venue": "Bart Dewitt Park",
+"street": "325 S Oakes St",
+"loc": "San Angelo",
+"zip": "76903",
+"d": [
+[
+"2026-12-18",
+"14:00",
+"",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"",
+""
+]
+],
+"when": "2026: Fri Dec 18 to Sun Dec 20, 2 to 9 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"There is also a s&rsquo;mores campfire and a hot cocoa bar."
+],
+"tip": "The festival runs 2 to 9 pm each day, so an afternoon visit works for early bedtimes.",
+"host": [
+"Downtown San Angelo, Inc",
+"https://www.downtownsanangelo.com/events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Ewetide Christmas in San Angelo",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "325 S Oakes St, San Angelo, TX 76903",
+"from": "extra"
+},
+{
+"slug": "christmas-at-the-farm-denton-tx",
+"raw_name": "Christmas at the Farm",
+"town": "Clyde",
+"tag": "Holiday lights",
+"venue": "Denton Valley Farms",
+"street": "8750 County Road 224",
+"loc": "Clyde",
+"zip": "",
+"d": [
+[
+"2026-12-11",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-12-12",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-12-13",
+"16:30",
+"21:30",
+""
+],
+[
+"2026-12-18",
+"16:30",
+"22:00",
+""
+],
+[
+"2026-12-19",
+"16:30",
+"22:00",
+""
+],
+[
+"2026-12-20",
+"16:30",
+"22:00",
+""
+],
+[
+"2026-12-21",
+"16:30",
+"22:00",
+""
+],
+[
+"2026-12-22",
+"16:30",
+"22:00",
+""
+]
+],
+"when": "Friday, November 27, 2026, 4:30 pm to 9:30 pm; Saturday, November 28, 2026, 4:30 pm to 9:30 pm; Friday, December 4, 2026, 4:30 pm to 9:30 pm; Saturday, December 5, 2026, 4:30 pm to 9:30 pm; Friday, December 11, 2026, 4:30 pm to 9:30 pm; Saturday, December 12, 2026, 4:30 pm to 9:30 pm",
+"cost": "$17.50 ages 3 to 64, $10 ages 65+, free ages 2 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"Denton Valley Farms runs Christmas at the Farm on 13 nights from November 27 to December 23, 2026. Note that the farm is at 8750 County Road 224 in Clyde, Texas, less than 30 minutes southeast of Abilene; it is named for the Denton Valley community and is not in the city of Denton. Admission is $17.50 for ages 3 and up and free for kids 2 and under, and it covers the Northern Lights Hayride, visits with Santa, the train ride and more than 40 farm attractions.",
+"Extras are sold separately. Families can roast s&rsquo;mores, decorate a big Christmas cookie, build a stuffed friend with an elf helper inside Santa&rsquo;s Workshop, ride ponies from 5 to 7 pm, and add 3D glasses for the Northern Lights. Hours are 4:30 to 9:30 pm on November 27 and 28, December 4 and 5 and December 11 to 13, and 4:30 to 10 pm every night from December 18 to 23."
+],
+"tip": "Buy online or at the gate for the same price; tickets are good all day you pick. Add-ons like s&rsquo;mores and Santa&rsquo;s Workshop cost extra.",
+"host": [
+"Denton Valley Farms",
+"https://dentonvalleyfarms.com/christmas-ck"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas at the Farm in Clyde",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "8750 County Road 224, Clyde, TX ",
+"from": "extra"
+}
+]
+}
