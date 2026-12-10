@@ -66,12 +66,13 @@ the Raleigh guide carries them). Wake County is in `GUIDE_PARADE`: four parades 
 |---|---|
 | Split, import, recheck | done Dec 9 |
 | Guides, city guide cards, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages) |
-| PR, SQL, publish, live check | to do: Matt merges and runs `nc-all.sql`; then the three guides are created published (not as drafts) and the four city guides saved with their new cards |
-| Phone check | to do on the live pages |
+| PR, SQL, publish, live check | done Dec 9: #976 merged, `nc-all.sql` run; the three guides created published (cloned from the Durham guide, no tags); Charlotte, Durham, Greensboro and Winston-Salem saved with their new cards after an IndexedDB backup (`rtt-sqsp-sync`, store `backups`), each checked unchanged since the build |
+| Live fix | Dec 9: the state guide's description said "in this city" because its H1 had no "Christmas Events in North Carolina"; the post title and `reg_nc.py` H1 now read "Christmas Events in North Carolina for Kids, Families and Couples (2026)" (live: "All 248 Christmas events and activities across North Carolina") |
+| Phone check | done Dec 9 (`tools/regions/nc/phone.json`): every weekend page and the Wake County guide CLS 0.01 to 0.08, nothing wider than 390px. The Concord and state guides measured 0.9 to 1.3: the shared "Top picks" box (`nav#rtt-big`) shrinks from 1,434 to 472px when its late stylesheet loads. The published Massachusetts North Shore guide measured 1.58 the same way, so it is site-wide, not NC copy. The only small text is the third-party verification badge (11px) and the state guide's `rtt-wkx__k` label, both site-wide. |
 
 ## Files
 
 `tools/regions/nc/`: `split.json` (the map, also in `guardMerge`), `events_import.json`, `events_left.json`,
 `events_reuse.json` (`mk_reuse.py`), `recheck.json`, `ev_nc_all.py` (every card), `reg_nc_base.py`, `reg_wc.py`,
-`reg_cln.py`, `reg_nc.py`, `mk_wk.py`, `flagship_cards.py` (city guide cards), `gate.json`, `nc-all.sql`, `pages/`
+`reg_cln.py`, `reg_nc.py`, `mk_wk.py`, `phone.json`, `flagship_cards.py` (city guide cards), `gate.json`, `nc-all.sql`, `pages/`
 (the three guides and the four city guides' stored blocks with the new cards).
