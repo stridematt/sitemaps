@@ -125,7 +125,7 @@ the flagship events it was missing as new event pages (noindex). One PR, one SQL
 | Step | Status |
 |---|---|
 | Cards, new events, build, weekend settings, redirects, SQL, gate | done Dec 10 (gate 10 of 11; the phone check runs on the live pages) |
-| PR | see the claim file |
+| PR | #1030 |
 | SQL | waiting for Matt: `tools/regions/oh/oh-pass2.sql` |
 | Publish | after the SQL (coordinator): create the Dayton and Toledo guide posts (`pages/dayton-guide.html`, `pages/toledo-guide.html`, published, from the Ohio state guide or another region guide as template), create the five event pages (`pages/<slug>.html` with `<slug>.meta.json`), and republish the state guide (`pages/ohio-guide.html`) |
 | Live and phone checks | after publishing |
