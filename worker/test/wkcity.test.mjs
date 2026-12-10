@@ -63,7 +63,9 @@ console.log(moved.length + " weekend cities checked");
   const words = (h) => { let i = h.indexOf('class="rtt-ag rtt-wk'); h = i > 0 ? h.slice(i) : h; const e = h.indexOf('class="rtt-wk__more"'); if (e > 0) h = h.slice(0, e);
     // the parts that are the same on every page by design: the share buttons, the Christmas Live banner, commission notes,
     // the Viator search widget and the "On this page" menu (Dec 9 2026)
-    h = h.replace(/<div class="rtt-wk__shr"[\s\S]*?<\/div>/g, " ").replace(/<section [^>]*data-vf="1"[\s\S]*?<\/section>/g, " ").replace(/<nav class="rtt-wk__nav"[\s\S]*?<\/nav>/g, " ").replace(/<a class="rtt-ag__cta"[\s\S]*?<\/a>/g, " ").replace(/<p class="rtt-wk__(?:fine|std)"[\s\S]*?<\/p>/g, " ");
+    h = h.replace(/<div class="rtt-wk__shr"[\s\S]*?<\/div>/g, " ").replace(/<section [^>]*data-vf="1"[\s\S]*?<\/section>/g, " ").replace(/<nav class="rtt-wk__nav"[\s\S]*?<\/nav>/g, " ").replace(/<a class="rtt-ag__cta"[\s\S]*?<\/a>/g, " ").replace(/<p class="rtt-wk__(?:fine|std)"[\s\S]*?<\/p>/g, " ")
+      // Dec 10 2026: each card's buttons ("Add to my plan", "See the details and price", "Watch live") are labels, the same on every card of every page
+      .replace(/<button type="button" class="rtt-wk__plan"[\s\S]*?<\/button>/g, " ").replace(/<a class="rtt-wk__det"[\s\S]*?<\/a>/g, " ").replace(/<a class="rtt-ag__w"[\s\S]*?<\/a>/g, " ");
     for (const t of ["script", "style", "svg"]) h = h.replace(new RegExp("<" + t + "\\b[\\s\\S]*?</" + t + ">", "gi"), " ");
     return h.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").toLowerCase().match(/[a-z0-9’']+/g) || []; };
   const sh = (w) => new Set(w.slice(0, -4).map((_, i) => w.slice(i, i + 5).join(" ")));

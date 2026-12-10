@@ -38,10 +38,13 @@ const AU_WA = /^(?:perth|mandurah|bunbury|fremantle|joondalup|rockingham|busselt
 // Dec 9 2026: "-co" is both Colorado and Colombia (Bogota, Medellin and the rest); a Colorado guide must not offer
 // Colombia's Christmas Live videos as Colorado's
 const CO_COL = /^(?:bogota|medellin|cali|barranquilla|cartagena|bucaramanga|pereira|dosquebradas|manizales|santa-marta|cucuta|ibague|villavicencio|pasto|armenia|neiva|monteria|sincelejo|valledupar|popayan|tunja|envigado|itagui|bello|soacha|chia|zipaquira|rionegro|sabaneta|la-ceja|guatape|palmira|buga|girardot|riohacha|leticia|san-andres|villa-de-leyva|barichara|salento|jardin|santa-fe-de-antioquia|floridablanca|giron|piedecuesta|facatativa|fusagasuga|sogamoso|duitama|yopal|quibdo|florencia|mocoa|apartado|turbo|tumaco|buenaventura|cartago|tulua|caldas|copacabana|la-estrella|girardota|marinilla|el-retiro|cajica|cota|funza|mosquera|madrid|la-calera|sopo|tocancipa|tenjo|tabio|subachoque)-co$/;
+// Dec 10 2026: "-md" is both Maryland and Moldova (Chisinau and the rest); a Maryland guide must not offer Moldova's
+// Christmas Live videos as Maryland's
+const MD_MOL = /^(?:chisinau|balti|tiraspol|bender|cahul|ungheni|soroca|orhei|comrat|edinet|hincesti|straseni|causeni|drochia|ialoveni|floresti|calarasi|singerei|briceni|nisporeni|anenii-noi|criuleni|telenesti|rezina|glodeni|riscani|ocnita|donduseni|soldanesti|cimislia|leova|cantemir|basarabeasca|taraclia|vulcanesti|ceadir-lunga|codru|durlesti|vadul-lui-voda)-md$/;
 export function rfLiveCities(G, suffix, own) {
   const list = G && (G.cities || G.list || []);
   const arr = Array.isArray(list) ? list : Object.values(list || {});
-  return arr.filter((c) => c && c.hub && String(c.hub).endsWith(suffix) && !(suffix === "-wa" && AU_WA.test(String(c.hub))) && !(suffix === "-co" && CO_COL.test(String(c.hub))) && Number(c.n) > 0).sort((a, b) => (b.hub === own) - (a.hub === own) || b.n - a.n || String(a.city).localeCompare(b.city)).slice(0, 8);
+  return arr.filter((c) => c && c.hub && String(c.hub).endsWith(suffix) && !(suffix === "-wa" && AU_WA.test(String(c.hub))) && !(suffix === "-co" && CO_COL.test(String(c.hub))) && !(suffix === "-md" && MD_MOL.test(String(c.hub))) && Number(c.n) > 0).sort((a, b) => (b.hub === own) - (a.hub === own) || b.n - a.n || String(a.city).localeCompare(b.city)).slice(0, 8);
 }
 
 export function rfLinksHtml(F, live, skip) {

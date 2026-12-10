@@ -1878,7 +1878,9 @@ function wkInbound(html, path) {
   for (const ob of WK_MOVED) {
     const nb = wkNewBase(ob), C = WK_CITY[ob]; if (!nb || !C) continue;
     const ev = /^\/christmas-events\/[a-z0-9-]+$/.test(p) && p !== ob && (out.includes(`href="${nb}"`) || out.includes(`href="${ob}"`)) && /<p class="rvx-micro/.test(out);
-    const st = C.state && p === C.state;
+    // Dec 10 2026: on a new state guide (/<state>-events/best-christmas-activities), only that guide's own weekend page, not
+    // the first region guide that names the state; an old state page (/christmas-events/<state>) keeps its city's box
+    const st = C.state && p === C.state && (nb === p || !/^\/[a-z-]+-events\/best-christmas-activities$/.test(p));
     if (!ev && !st) continue;
     let k = -1;
     if (ev) { const m = out.search(/<p class="rvx-micro[^"]*"[^>]*>/); if (m > 0) k = out.indexOf("</p>", m) + 4;
@@ -11467,6 +11469,35 @@ Object.assign(VA_GUIDE_NAMES, { "/new-jersey-events/best-christmas-activities": 
   "/new-jersey-events/jersey-shore/best-christmas-activities": "Atlantic City and the Jersey Shore",
   "/new-jersey-events/south-jersey/best-christmas-activities": "Cherry Hill and South Jersey" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-jersey|"));   // New Jersey guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Maryland in one pass; docs/maryland-regions.md): 34 town pages go to the Baltimore city
+   guide (its closest suburbs), two region guides and the state guide, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/maryland goes to the state guide. Kept apart from the other states' blocks so concurrent
+   state branches merge cleanly. */
+guardMerge("md", {
+  "/maryland-events/baltimore/best-christmas-activities": ["towson", "white-marsh", "catonsville", "owings-mills", "middle-river", "monkton"],
+  "/maryland-events/dc-suburbs/best-christmas-activities": ["bethesda", "rockville", "gaithersburg", "germantown", "silver-spring", "wheaton", "college-park", "hyattsville", "bowie", "laurel", "greater-upper-marlboro"],
+  "/maryland-events/annapolis-columbia/best-christmas-activities": ["annapolis", "severna-park", "glen-burnie", "pasadena", "brooklyn-park", "columbia", "ellicott-city"],
+  "/maryland-events/best-christmas-activities": ["frederick", "hagerstown", "cumberland", "mount-airy", "westminster", "bel-air", "havre-de-grace", "north-east", "chestertown", "salisbury"]
+}, "maryland", "/maryland-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/maryland-events/best-christmas-activities": "Maryland", "/maryland-events/baltimore/best-christmas-activities": "Baltimore",
+  "/maryland-events/dc-suburbs/best-christmas-activities": "Bethesda, Rockville and the DC Suburbs",
+  "/maryland-events/annapolis-columbia/best-christmas-activities": "Annapolis, Columbia and Central Maryland" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:maryland|"));   // Maryland guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Ohio in one pass; docs/ohio-regions.md): 69 town pages go to the Cleveland, Akron,
+   Columbus and Cincinnati city guides and the Ohio state guide, and /christmas-events/ohio to the state guide, each redirect
+   waiting until its guide is live (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge
+   cleanly. */
+guardMerge("oh", {
+  "/ohio-events/cleveland/best-christmas-activities": ["lakewood", "parma", "strongsville", "north-royalton", "brook-park", "middleburg-heights", "olmsted-falls", "westlake", "north-olmsted", "rocky-river", "garfield-heights", "cleveland-heights", "shaker-heights", "south-euclid", "euclid", "mayfield-heights", "avon", "avon-lake", "lorain", "elyria", "willoughby", "mentor", "painesville", "kirtland", "chagrin-falls"],
+  "/ohio-events/akron/best-christmas-activities": ["cuyahoga-falls", "stow", "hudson", "kent", "green", "canton", "medina", "brunswick"],
+  "/ohio-events/columbus/best-christmas-activities": ["new-albany", "dublin", "upper-arlington", "hilliard", "powell", "reynoldsburg", "gahanna", "grove-city", "pickerington", "delaware"],
+  "/ohio-events/cincinnati/best-christmas-activities": ["hamilton", "fairfield", "middletown", "lebanon", "oxford"],
+  "/ohio-events/best-christmas-activities": ["dayton", "centerville", "kettering", "fairborn", "vandalia", "beavercreek", "sidney", "piqua", "toledo", "findlay", "marietta", "youngstown", "boardman", "mansfield", "new-philadelphia", "lancaster", "granville", "burton", "rock-creek", "bellevue", "milan"]
+}, "ohio", "/ohio-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/ohio-events/best-christmas-activities": "Ohio", "/ohio-events/cleveland/best-christmas-activities": "Cleveland",
+  "/ohio-events/akron/best-christmas-activities": "Akron", "/ohio-events/columbus/best-christmas-activities": "Columbus",
+  "/ohio-events/cincinnati/best-christmas-activities": "Cincinnati" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:ohio|"));   // Ohio guides took in their town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, New York pass 1; docs/new-york-regions.md): the 37 town pages around New York City go
    to three region guides (the boroughs outside Manhattan, Long Island, Westchester and the Hudson Valley), each redirect waiting
    until its guide is live (guardMerge). The upstate towns and /christmas-events/new-york wait for pass 2 and the state guide.

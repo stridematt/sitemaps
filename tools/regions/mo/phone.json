@@ -1,0 +1,68 @@
+{
+ "/missouri-events/best-christmas-activities": [
+  {
+   "cls": 0.005,
+   "wide": 0,
+   "small": [
+    "span.rtt-wkx__k:11px",
+    "span.rtb-n:11px"
+   ]
+  },
+  {
+   "cls": 0.004,
+   "wide": 0,
+   "small": [
+    "span.rtt-wkx__k:11px",
+    "span.rtb-n:11px"
+   ]
+  }
+ ],
+ "/missouri-events/kansas-city-suburbs/best-christmas-activities": [
+  {
+   "cls": 0.002,
+   "wide": 0,
+   "small": [
+    "span.rtb-n:11px"
+   ]
+  },
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.rtb-n:11px"
+   ]
+  }
+ ],
+ "/missouri-events/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.rtb-n:11px"
+   ]
+  },
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.rtb-n:11px"
+   ]
+  }
+ ],
+ "/missouri-events/kansas-city-suburbs/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.rtb-n:11px"
+   ]
+  },
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [
+    "span.rtb-n:11px"
+   ]
+  }
+ ]
+}

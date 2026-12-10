@@ -1,0 +1,29 @@
+{
+ "_": "Maryland host recheck, Dec 10 2026 (docs/state-autopilot.md 3b.4). A plain fetch of each host page every 3 seconds (host_fetch.py, host_checks.json); the pages that answered without a readable date and the 403s are carried with their event page's check. Two 404s were found again on the host's own site and verified (the City of Rockville's Nutcracker listing, National Harbor's holiday page for the Saturday tree lighting and fireworks). Claude in Chrome was not used. no_free: the host page loaded but does not say free for this event. Butler's Orchard's page names Santa's last Sunday (December 13) as '13th', which the date pattern missed; read by hand, verified.",
+ "checked": "2026-12-10",
+ "dropped": {
+  "breakfast-with-santa-bowie-md": "the City of Bowie lists Breakfast with Santa on December 19 as SOLD OUT"
+ },
+ "carried": [
+  "a-christmas-carol-frederick-md",
+  "breakfast-with-santa-at-dave-and-busters-white-marsh-md",
+  "catonsville-tree-lighting-and-santa-house-md",
+  "cocoa-with-the-clauses-at-casey-community-center-gaithersburg-md",
+  "december-saturdays-in-downtown-frederick-md",
+  "eastport-yacht-club-lights-parade-annapolis-md",
+  "eric-byrd-trio-performs-a-charlie-brown-christmas-frederick-md",
+  "holiday-lights-in-downtown-frederick-md",
+  "holiday-storytellers-frederick-md",
+  "holly-trolleyfest-at-national-capital-trolley-museum-colesville-md",
+  "kris-kringle-procession-frederick-md",
+  "museums-by-candlelight-frederick-md",
+  "north-pole-lights-walk-at-willow-oak-flower-and-herb-farm-severn-md",
+  "old-fashioned-firehouse-christmas-garden-arbutus-md",
+  "outdoor-ice-skating-at-the-avenue-at-white-marsh-md",
+  "photos-with-santa-columbia-md",
+  "sailing-through-the-winter-solstice-frederick-md",
+  "saturday-with-santa-at-st-stephens-church-in-crownsville-md",
+  "visit-with-santa-and-mrs-claus-at-the-rosenbaum-cumberland-md"
+ ],
+ "no_free": []
+}

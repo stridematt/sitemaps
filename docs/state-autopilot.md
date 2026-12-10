@@ -383,3 +383,28 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | The live guides counted two more free events than the build: the free fix set `editions.is_free` only, and the Worker reads `page_detail.is_free` (the `events` view). | A no_free card needs `UPDATE page_detail SET is_free=NULL ...` as well as the editions line (Pennsylvania's file has both). |
 | A weekend `short` of "Madison" failed the North Alabama test: Madison, Alabama is in that page's FAQ. | Run every `wk-city-*` test before the PR, and pick a `short` no other weekend page uses as a town ("Madison area"). |
 | The built-in browser's script context and tabs are shared with other agents: a tab variable and the helper were replaced mid-run. | Open your own tab, use prefixed variable names, and reload the helper in your tab before each write. |
+
+## 16. Learnings (Maryland, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| "-md" is also Moldova. | `rfLiveCities` leaves Moldovan hubs out of "-md" (`MD_MOL`); `mdredirects.test.mjs` checks it. |
+| The Baltimore city guide already carried the suburbs' headline events (Merriweather, the Eastport parade, the Timonium lights), so the importer skipped them and two regions had no lead. | Import those cards again with an empty guides folder (`events_extra.json`) and reuse them, as Washington did. |
+| `ev_import_state.py` names its left-out file by replacing "events_import" in `--out`: an `--out` without that word overwrote the output with the left-out list. | Always pass an `--out` path ending in `events_import.json` (a scratch folder for extra runs). |
+| Event pages cut their first sentence at an abbreviation (Dr. Seuss, Mr. and Mrs. Claus, Robert E. Parilla), and builders cut FAQ tips at "Mrs.". | Scan bodies for a lowercase or mid-sentence start and tips whose first sentence ends in an abbreviation (`_FIRST` in `ev_md_all.py`). |
+| A weekend `seo` name of two places ("Bethesda and Rockville") made the title drop its count; a two-word landmark built from a generic name ("Kahler Hall Brunch with Santa") lost its place words in the description. | One place in `seo`; check every weekend test before the gate. |
+## 17. Learnings (Missouri, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| The state guide's description said "All 144 Christmas events in this city" and its weekend breadcrumb said "this city": the post title was "Missouri Christmas Events for Kids ...", and the Worker (`mdCity`) reads the place from "Christmas Events in <place> ...". | A state guide's post title starts "Christmas Events in <State> for Kids, Families and Couples (2026)" (as Virginia and Alabama). |
+| The state guide showed "More on this weekend in Lee's Summit": `wkCallout` puts a weekend box on the page a wk-cities file names as `state`, and both Missouri files named the state guide. | `state` in wk-cities is the old state page (`/christmas-events/<state>`), never the state guide. Massachusetts has the same setting. |
+
+## 18. Learnings (Ohio, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Two planned regions (Dayton, Toledo) passed the 15-event floor on the import count but not by the weekend: six Dayton cards were library hours ending December 10 or 11. | Size a region by the events still to come on the first weekend after publishing, not on the import day. |
+| A host link was a Santa sign-up page, not the event's own page (Woodland Lights), so the free check found no "free". | Read what the host link actually is before marking no_free; a page about another part of the event is carried. |
+| A reused lead event's page carried only its first date (WinterFest at Kings Island), so the importer called it over. | Leave such a page off the state guide rather than guess its dates; fix the event page in its own pass. |
+| City guides filed every new suburb card under "Beyond Cleveland" on the weekend page. | Add areas for the suburbs to the city's `wk-cities` file (before the fallback, appended to `order`) and rerun its test. |

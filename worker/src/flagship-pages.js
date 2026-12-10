@@ -111,6 +111,10 @@ export const FLAGSHIP_PAGES = [
   "/new-jersey-events/jersey-shore/best-christmas-activities",
   "/new-jersey-events/south-jersey/best-christmas-activities",
   "/new-jersey-events/best-christmas-activities",
+  // Dec 10 2026: Maryland (state autopilot): two region guides and the state guide (docs/maryland-regions.md)
+  "/maryland-events/dc-suburbs/best-christmas-activities",
+  "/maryland-events/annapolis-columbia/best-christmas-activities",
+  "/maryland-events/best-christmas-activities",
   // Dec 10 2026: New York pass 1 (state autopilot): three region guides around New York City (docs/new-york-regions.md)
   "/new-york-events/nyc-boroughs/best-christmas-activities",
   "/new-york-events/long-island/best-christmas-activities",
@@ -144,6 +148,8 @@ export const FLAGSHIP_PAGES = [
   "/missouri-events/best-christmas-activities",
   // Dec 9 2026: the Tennessee state guide (docs/tennessee-regions.md)
   "/tennessee-events/best-christmas-activities",
+  // Dec 10 2026: the Ohio state guide (docs/ohio-regions.md)
+  "/ohio-events/best-christmas-activities",
   "/michigan-events/oakland-macomb/best-christmas-activities",
   "/michigan-events/wayne-county/best-christmas-activities",
   "/texas-events/mid-cities/best-christmas-activities",
