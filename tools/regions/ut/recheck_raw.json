@@ -1,0 +1,447 @@
+{
+"davis-conference-centers-breakfast-with-santa-layton-ut": {
+"url": "https://www.visitsaltlake.com/event/festivals-and-special-events/davis-conference-centers-breakfast-with-santa-2026/84787/",
+"code": "403",
+"len": 309,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Davis Conference Center&rsquo;s Breakfast with Santa in Layton",
+"g": "/christmas-events/clearfield-ut"
+},
+"swim-with-santa-clearfield-ut": {
+"url": "https://clearfield.city/events/",
+"code": "200",
+"len": 3218,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Swim with Santa in Clearfield",
+"g": "/christmas-events/clearfield-ut"
+},
+"parade-of-gingerbread-homes-logan-ut": {
+"url": "http://www.logandowntown.org/parade-of-gingerbread-homes.html",
+"code": "200",
+"len": 7815,
+"up": [
+"2026-12-05",
+"2026-12-31"
+],
+"hit": [
+"2026-12-05"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Parade of Gingerbread Homes in Logan",
+"g": "/christmas-events/logan-ut"
+},
+"sleigh-rides-on-the-farm-wellsville-ut": {
+"url": "https://www.explorelogan.com/holidays/",
+"code": "200",
+"len": 13261,
+"up": [
+"2026-12-12",
+"2026-12-19",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Sleigh Rides on the Farm in Wellsville",
+"g": "/christmas-events/logan-ut"
+},
+"zoo-lights-at-zootah-logan-ut": {
+"url": "https://zootah.org/zoo-lights/",
+"code": "200",
+"len": 1362,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Zoo Lights at Zootah in Logan",
+"g": "/christmas-events/logan-ut"
+},
+"story-time-with-mrs-claus-murray-ut": {
+"url": "https://murraylibraryut.libnet.info/event/17471216",
+"code": "200",
+"len": 6405,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Story Time with Mrs. Claus in Murray",
+"g": "/christmas-events/murray-ut"
+},
+"holiday-festival-and-santa-village-springville-ut": {
+"url": "https://www.springvilleutah.gov/parks-recreation/recreation/special-events/santa/",
+"code": "200",
+"len": 3177,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Festival &amp; Santa Village in Springville",
+"g": "/christmas-events/provo-ut"
+},
+"letters-to-santa-north-pole-express-mailbox-springville-ut": {
+"url": "https://www.springvilleutah.gov/parks-recreation/recreation/special-events/santa/",
+"code": "200",
+"len": 3177,
+"up": [
+"2026-11-30",
+"2026-12-11"
+],
+"hit": [
+"2026-11-30",
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Letters to Santa North Pole Express Mailbox in Springville",
+"g": "/christmas-events/provo-ut"
+},
+"santas-art-shop-springville-ut": {
+"url": "https://www.smofa.org/santas-art-shop",
+"code": "200",
+"len": 1530,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa&rsquo;s Art Shop in Springville",
+"g": "/christmas-events/provo-ut"
+},
+"breakfast-with-santa-at-tuacahn-ivins-ut": {
+"url": "https://www.tuacahn.org/concert/christmas-in-the-canyon-2026/",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at Tuacahn in Ivins",
+"g": "/christmas-events/saint-george-ut"
+},
+"christmas-on-the-farm-hurricane-ut": {
+"url": "https://events.greaterzion.com/event/christmas-on-the-farm-2026/",
+"code": "200",
+"len": 2295,
+"up": [
+"2026-12-01",
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas on The Farm in Hurricane",
+"g": "/christmas-events/saint-george-ut"
+},
+"christmas-time-at-staheli-family-farm-washington-ut": {
+"url": "https://events.greaterzion.com/event/christmas-time-at-staheli-family-farm-2026-2/",
+"code": "200",
+"len": 3100,
+"up": [
+"2026-12-07",
+"2026-12-23"
+],
+"hit": [
+"2026-12-07",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas Time at Staheli Family Farm in Washington",
+"g": "/christmas-events/saint-george-ut"
+},
+"holiday-lights-at-red-hills-desert-garden-st-george-ut": {
+"url": "https://events.greaterzion.com/event/2026-holiday-lights-at-red-hills-desert-garden-14/",
+"code": "200",
+"len": 1577,
+"up": [
+"2026-11-25",
+"2026-12-31"
+],
+"hit": [
+"2026-11-25",
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "2026 Holiday Lights at Red Hills Desert Garden in St. George",
+"g": "/christmas-events/saint-george-ut"
+},
+"hurricane-valley-christmas-tree-festival-ut": {
+"url": "https://www.cityofhurricane.com/435/Christmas-Tree-Festival",
+"code": "200",
+"len": 2515,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Hurricane Valley Christmas Tree Festival",
+"g": "/christmas-events/saint-george-ut"
+},
+"run-run-reindeer-5k-family-fun-run-ivins-ut": {
+"url": "https://events.greaterzion.com/event/2026-run-run-reindeer-5k-family-fun-run/",
+"code": "200",
+"len": 1655,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "2026 Run Run Reindeer 5k Family Fun Run in Ivins",
+"g": "/christmas-events/saint-george-ut"
+},
+"spirit-of-christmas-st-george-ut": {
+"url": "https://events.greaterzion.com/event/spirit-of-christmas-2/",
+"code": "200",
+"len": 1632,
+"up": [
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-16",
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Spirit of Christmas in St. George",
+"g": "/christmas-events/saint-george-ut"
+},
+"tuacahns-christmas-in-the-canyon-ivins-ut": {
+"url": "https://events.greaterzion.com/event/tuacahns-christmas-in-the-canyon-2026/",
+"code": "200",
+"len": 2398,
+"up": [
+"2026-11-27",
+"2026-12-23"
+],
+"hit": [
+"2026-11-27"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Tuacahn&rsquo;s Christmas in The Canyon in Ivins",
+"g": "/christmas-events/saint-george-ut"
+},
+"free-santa-visits-at-santas-house-springville-ut": {
+"url": "https://www.springvilleutah.gov/parks-recreation/recreation/special-events/santa",
+"code": "200",
+"len": 3177,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Free Santa Visits at Santa&rsquo;s House in Springville",
+"g": "/christmas-events/springville-ut"
+},
+"photos-with-santa-at-city-hall-tooele-ut": {
+"url": "https://www.tooelecity.gov/Documents/CommunityEngagement/HolidayFun/2026/2026%20Holiday%20Guide/Holiday%20Guide.pdf",
+"code": "403",
+"len": 20,
+"up": [
+"2026-12-21"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Santa at City Hall in Tooele",
+"g": "/christmas-events/tooele-ut"
+},
+"the-north-pole-at-barker-park-santa-and-reindeer-north-ogden-ut": {
+"url": "https://www.northogdencity.com/calendar.php",
+"code": "200",
+"len": 3227,
+"up": [
+"2026-12-20",
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The North Pole at Barker Park: Santa and Reindeer in North Ogden",
+"g": "/christmas-events/north-ogden-ut"
+},
+"breakfast-with-santa-at-union-station-ogden-ut": {
+"url": "https://www.ogdencity.com/714/Breakfast-with-Santa",
+"code": "200",
+"len": 2325,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at Union Station in Ogden",
+"g": "/christmas-events/ogden-ut"
+},
+"ogden-christmas-village-ut": {
+"url": "https://bids.ogdencity.com/452/Christmas-Village",
+"code": "200",
+"len": 3785,
+"up": [
+"2026-11-28",
+"2027-01-01"
+],
+"hit": [
+"2026-11-28",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Ogden Christmas Village",
+"g": "/christmas-events/ogden-ut"
+},
+"pg-players-miracle-on-34th-street-a-live-radio-show-pleasant-grove-ut": {
+"url": "https://www.pgcityutah.gov/calendar.php",
+"code": "200",
+"len": 3803,
+"up": [
+"2026-12-04",
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "PG Players: Miracle on 34th Street, A Live Radio Show in Pleasant Grove",
+"g": "/christmas-events/pleasant-grove-ut"
+},
+"pioneer-christmas-at-the-provo-pioneer-village-ut": {
+"url": "https://www.provopioneervillage.org/",
+"code": "200",
+"len": 3127,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-14"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [
+"l events are held at the Provo Pioneer Village unless otherwise noted. Some events may be canceled or changed without notice. We are always looking for partners from the community to share"
+],
+"free": true,
+"was_free": true,
+"name": "Pioneer Christmas at the Provo Pioneer Village",
+"g": "/christmas-events/provo-ut"
+}
+}
