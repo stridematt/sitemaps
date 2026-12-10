@@ -1,0 +1,70 @@
+// /experiences hub (src/experiences.js): what it prints, what it leaves out, and that it stays out of Google.
+import assert from "node:assert/strict";
+import * as X from "../src/experiences.js";
+
+const NOW = Date.parse("2026-12-10T19:00:00Z");
+const base = "2026-12-01";
+const mask = "0".repeat(8) + "1".repeat(30) + "0".repeat(52); // open Dec 9 to Jan 7
+const row = (id, o = {}) => ({
+  id, provider: "fareharbor", name: "Exp " + id, operator: "op" + id, place: "Austin", cc: "US", tz: "America/Chicago",
+  city_path: "/texas-events/austin/best-christmas-activities", kinds: "lights", ages: "All ages", duration: "1 hour", basis: "person",
+  price_text: "$45 a person", currency: "USD", blurb: "A one-hour boat ride past the lakeside estates and the bridge lights.", image: "",
+  cta: "", tier: "reviewed", base, mask, open_days: 30, price_low: 45, checked_at: "2026-12-10T18:00:00Z", fails: 0, pstatus: "on", pfails: 0, ...o,
+});
+const rows = [];
+for (let i = 0; i < 260; i++) rows.push(row("fareharbor:a:" + i, { kinds: ["lights", "santa", "water", "craft", "show", "walk", "animals"][i % 7], operator: "op" + i }));
+rows.push(row("fareharbor:t:1", { name: "Santa Express Train", kinds: "santa train" }));
+rows.push(row("fareharbor:n:1", { name: "Summer Kayak", kinds: "water nonxmas" }));
+rows.push(row("fareharbor:b:1", { name: "No Blurb Tour", blurb: "", tier: "auto" }));
+rows.push(row("fareharbor:s:1", { name: "Stale Tour", checked_at: "2026-12-08T00:00:00Z" }));
+
+const D = X.shape(rows, [{ offer_id: "fareharbor:a:3", n: 9 }], NOW);
+const ids = new Set(D.all.map((o) => o.id));
+assert.ok(!ids.has("fareharbor:t:1"), "trains never appear");
+assert.ok(!ids.has("fareharbor:n:1"), "nonxmas never appears");
+assert.ok(!ids.has("fareharbor:s:1"), "stale availability is dropped");
+assert.equal(D.trains, 1);
+
+const M = X.expModel(D);
+const body = X.bodyHtml(M);
+assert.ok(!/No Blurb Tour/.test(body), "listings without our blurb are not printed");
+assert.ok(!/Santa Express Train/.test(body));
+assert.equal((body.match(/<h1/g) || []).length, 1);
+assert.ok(body.includes('href="/christmas-train-rides"'), "links to the trains guide");
+assert.ok(body.includes('href="/texas-events/austin/best-christmas-activities"'), "links to city guides");
+assert.ok(/rel="sponsored nofollow noopener"/.test(body));
+assert.ok(!/[–—]|!\s|magical/i.test(body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "")), "voice: no dashes, exclamation marks or 'magical'");
+assert.equal(M.picks[0].id, "fareharbor:a:3", "picks lead with real clicks");
+assert.equal(X.guideName("/georgia-events/athens/best-christmas-activities"), "Athens, Georgia");
+assert.equal(X.guideName("/christmas-events/natal-com-criancas-lisboa"), "Lisbon");
+const ld = JSON.parse(X.ldJson(M, "https://www.rallytakesthetrain.com/experiences").replace(/^<script[^>]*>|<\/script>$/g, ""));
+assert.deepEqual(ld["@graph"].map((g) => g["@type"]), ["CollectionPage", "BreadcrumbList", "ItemList", "FAQPage"]);
+assert.ok(X.markdown(M).startsWith("# "));
+
+// Serving: noindex while EXP_INDEXABLE is false, slash redirect, markdown twin, thin data falls through.
+const shell = '<html><head><title>x</title><link rel="canonical" href="https://www.rallytakesthetrain.com/our-story"/><meta name="description" content="x"></head><body><main id="page" class="container">old</main></body></html>';
+globalThis.caches = { default: { match: async () => null, put: async () => {} } };
+globalThis.fetch = async () => new Response(shell, { headers: { "content-type": "text/html" } });
+const mdShell = (h, o) => h.replace(/<title>[^<]*<\/title>/, `<title>${o.title}</title>`).replace("</head>", o.ld + "</head>").replace(/<main id="page"[^>]*>[\s\S]*<\/main>/, `<main id="page">${o.body}</main>`);
+const db = (r) => ({ prepare: (q) => ({ bind() { return this; }, all: async () => ({ results: /offer_clicks/.test(q) ? [] : r }) }) });
+const ctx = { waitUntil() {} };
+const realNow = Date.now; Date.now = () => NOW;
+try {
+  const req = (p) => new Request("https://www.rallytakesthetrain.com" + p);
+  let r = await X.expServe(req("/experiences"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
+  let t = await r.text();
+  assert.equal(r.status, 200);
+  assert.equal(X.EXP_INDEXABLE, false);
+  assert.equal(r.headers.get("x-robots-tag"), "noindex, follow", "demo stays out of Google");
+  assert.ok(t.includes('<meta name="robots" content="noindex, follow">'));
+  r = await X.expServe(req("/experiences/"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
+  assert.equal(r.status, 301);
+  assert.equal(r.headers.get("location"), "https://www.rallytakesthetrain.com/experiences");
+  r = await X.expServe(req("/experiences.md"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
+  assert.match(r.headers.get("content-type"), /markdown/);
+  assert.equal(r.headers.get("x-robots-tag"), "noindex");
+  r = await X.expServe(req("/experiences"), { OFFERS_DB: db(rows.slice(0, 10)) }, ctx, { mdShell });
+  assert.equal(r, null, "thin data with no last good copy falls through");
+} finally { Date.now = realNow; }
+
+console.log("experiences: ok");
