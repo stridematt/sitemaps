@@ -48,3 +48,10 @@ test("opening a card adds one place-to-stay button", () => {
   if (JSON.stringify(got) !== JSON.stringify(["seattle-wa", "spokane-wa"])) throw new Error("Western Australia in Washington live cities: " + got);
   console.log("ok   Washington live cities leave out Western Australia");
 }
+// Dec 9 2026: Colorado guides never list Colombia's live cities (both use the "-co" suffix)
+{
+  const W = { cities: [{ hub: "bogota-co", city: "Bogota", n: 9 }, { hub: "denver-co", city: "Denver", n: 4 }, { hub: "medellin-co", city: "Medellin", n: 3 }, { hub: "boulder-co", city: "Boulder", n: 1 }] };
+  const got = rfLiveCities(W, "-co", "denver-co").map((c) => c.hub);
+  if (JSON.stringify(got) !== JSON.stringify(["denver-co", "boulder-co"])) throw new Error("Colombia in Colorado live cities: " + got);
+  console.log("ok   Colorado live cities leave out Colombia");
+}

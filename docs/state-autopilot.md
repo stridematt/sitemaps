@@ -346,3 +346,13 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A play title ("Yes, Virginia, There Is a Santa Claus"), a park (Maine Park) and a school (Washington Elementary) failed the leak check. | `gate.json` `allow_names`: exact proper names removed before the state-name check (`gate.py`). |
 | A host's own "in the heart of" phrase came through in a card body. | A small `_FIX` list in the state's `ev_<st>_all.py` rewrites the sentence; the gate's voice check catches it. |
 | Chicago's stored guide was 1.66 MB before any suburb cards. | Check each city guide's stored size first (`?format=json` body); a guide past 1.5 MB takes no suburbs. |
+
+## 12. Learnings (Colorado, Dec 9 2026)
+
+| What happened | Rule now |
+|---|---|
+| "-co" is both Colorado and Colombia (`/christmas-events/navidad-es-cultura-bogota-co`). | Select a state's pages by `place_id LIKE 'US-<ST>/%'` plus the named town pages; `rfLiveCities` leaves Colombian cities out of "-co"; the redirect test checks Colombian pages stay put (`coredirects.test.mjs`). |
+| Two town pages (Colorado Springs, Woodland Park) had no `place_id`, so a `place_id` query missed the state's most searched town page. | List town pages by path too (`/christmas-events/%-<st>` minus the foreign look-alikes) and compare the two lists. |
+| The importer dropped the Longmont parade (its event page had no about text) and two events that share a host page and first date with another card. | Read `events_left.json` for "missing town, text or host link" and "already on a guide", and restore real events in `ev_extra.py` (write the text from the host). |
+| The same event had two event pages (the town's and the chamber's). | Scan the cards for the same town, first date and name words before building (`_DUP` in `ev_co_all.py`). |
+| A card's host link was a FareHarbor booking page without the affiliate code. | `ev_co_all.py` adds the code to every FareHarbor host link; the gate's FareHarbor check catches the rest. |

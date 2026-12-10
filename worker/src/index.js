@@ -11379,6 +11379,25 @@ Object.assign(VA_GUIDE_NAMES, { "/illinois-events/north-shore/best-christmas-act
   "/illinois-events/chicago/best-christmas-activities": "Chicago", "/illinois-events/naperville/best-christmas-activities": "Naperville",
   "/illinois-events/waukegan/best-christmas-activities": "Waukegan" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:illinois|"));   // Illinois guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (state autopilot; docs/colorado-regions.md): Colorado's town pages and /christmas-events/colorado go to the
+   Colorado guides, each redirect waiting until its guide is live (guardMerge). Denver and Aurora take their nearest suburbs;
+   Pueblo, Canon City and Grand Junction go to the state guide. Only the towns listed move: the "-co" event pages of
+   Colombia (Bogota, Medellin and others) are untouched. Kept apart from the other states' blocks so state branches merge cleanly. */
+guardMerge("co", {
+  "/colorado-events/denver/best-christmas-activities": ["lakewood", "wheat-ridge", "englewood", "commerce-city"],
+  "/colorado-events/aurora/best-christmas-activities": ["centennial", "brighton"],
+  "/colorado-events/boulder-county/best-christmas-activities": ["boulder", "longmont", "louisville", "lafayette", "erie", "niwot", "broomfield", "firestone", "frederick"],
+  "/colorado-events/northern-colorado/best-christmas-activities": ["fort-collins", "loveland", "greeley", "windsor", "estes-park", "johnstown", "milliken", "wellington"],
+  "/colorado-events/south-metro/best-christmas-activities": ["littleton", "lone-tree", "castle-rock", "castle-pines", "highlands-ranch", "parker"],
+  "/colorado-events/west-metro/best-christmas-activities": ["golden", "arvada", "westminster", "evergreen", "georgetown", "thornton", "northglenn"],
+  "/colorado-events/pikes-peak/best-christmas-activities": ["colorado-springs", "manitou-springs", "monument", "fountain", "security-widefield", "woodland-park"],
+  "/colorado-events/best-christmas-activities": ["pueblo", "canon-city", "grand-junction"]
+}, "colorado", "/colorado-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/colorado-events/best-christmas-activities": "Colorado", "/colorado-events/boulder-county/best-christmas-activities": "Boulder and Longmont",
+  "/colorado-events/northern-colorado/best-christmas-activities": "Fort Collins and Northern Colorado", "/colorado-events/south-metro/best-christmas-activities": "Littleton and the South Metro",
+  "/colorado-events/west-metro/best-christmas-activities": "Golden and the West Metro", "/colorado-events/pikes-peak/best-christmas-activities": "Colorado Springs and Pikes Peak",
+  "/colorado-events/denver/best-christmas-activities": "Denver", "/colorado-events/aurora/best-christmas-activities": "Aurora" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:colorado|"));   // Colorado guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

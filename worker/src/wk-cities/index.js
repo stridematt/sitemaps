@@ -143,6 +143,13 @@ import northwestSuburbsIl from "./northwest-suburbs-il.js";
 import dupageCountyIl from "./dupage-county-il.js";
 import foxValleyIl from "./fox-valley-il.js";
 import jolietSouthwestSuburbsIl from "./joliet-southwest-suburbs-il.js";
+// Dec 9 2026: Colorado guides (state autopilot)
+import boulderCountyCo from "./boulder-county-co.js";
+import northernColoradoCo from "./northern-colorado-co.js";
+import southMetroCo from "./south-metro-co.js";
+import westMetroCo from "./west-metro-co.js";
+import pikesPeakCo from "./pikes-peak-co.js";
+import coloradoCo from "./colorado-co.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -282,3 +289,5 @@ WK_CITIES.push(californiaCa);
 WK_CITIES.push(philadelphiaSuburbsPa, lehighValleyPa);
 // Dec 9 2026: Illinois pass 1 (Chicagoland) region guides (docs/illinois-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northShoreIl, northwestSuburbsIl, dupageCountyIl, foxValleyIl, jolietSouthwestSuburbsIl);
+// Dec 9 2026: Colorado region guides and the state guide (docs/colorado-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(boulderCountyCo, northernColoradoCo, southMetroCo, westMetroCo, pikesPeakCo, coloradoCo);
