@@ -86,6 +86,8 @@ try {
   assert.ok(t.includes("ga('experiences_'+p+'_paid'") && t.includes("p!=='fareharbor'&&p!=='viator'"), "GA4: experiences_fareharbor_paid / experiences_viator_paid on every booking click");
   assert.ok(!/href="https:\/\/(fareharbor|www\.viator)\.com/.test(t), "no seller link skips the tracked /__rtt/book redirect");
   assert.ok((t.match(/href="\/__rtt\/book\/[^"]+"/g) || []).every((h) => /from=exp_/.test(h)), "every booking link says where it was clicked");
+  assert.ok(t.includes("data-rx-near") && t.includes("Show experiences near me") && !t.includes('class="rx-q"'), "hero: share location, not a search box");
+  assert.ok(t.includes('aria-controls="near"') && t.includes("function jump(){box.hidden=false;box.scrollIntoView"), "location jumps to Near you");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
   assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
