@@ -9,4 +9,4 @@
   worker/src/flagship-pages.js, worker/src/index.js (guardMerge block for MS, guide names, GUIDE_STATE_RE, RTT_NOINDEX
   for new event pages), worker/test/*ms* (new), docs/weekend-cities/*-ms.md, docs/mississippi-regions.md,
   .github/workflows/worker.yml (test names)
-- Status: built Dec 10 (split, import, recheck, state guide, weekend settings, guarded merge, ms-all.sql, gate 10 of 11); PR open, waiting for merge and SQL. Publishing after the SQL (coordinator); the /mississippi-events collection must be created first.
+- Status: built Dec 10 (split, import, recheck, state guide, weekend settings, guarded merge, ms-all.sql, gate 10 of 11); PR #1073 open, waiting for merge and SQL. Publishing after the SQL (coordinator); the /mississippi-events collection must be created first.

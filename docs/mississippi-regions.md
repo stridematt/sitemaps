@@ -58,7 +58,7 @@ Tupelo's (December 11, its own page ranks) is past, so the guide is not in `GUID
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | (this PR) |
+| PR | #1073 |
 | SQL | waiting for Matt: `tools/regions/ms/ms-all.sql` (merge first, then the state guide rows and listings, then the free flags) |
 | Publish (coordinator) | after the SQL: create the `/mississippi-events` blog collection, then the state guide, created published (`pages/mississippi-guide.html`, title "Christmas Events in Mississippi for Kids, Families and Couples (2026): Gulfport, Oxford, Meridian and Jackson") |
 | Live check, phone check | after publishing |
