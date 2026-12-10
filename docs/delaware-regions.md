@@ -54,7 +54,7 @@ Statewide queries are mostly trains (the Delaware train guide, 2,425 impressions
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | (this PR) |
+| PR | #1082 |
 | SQL | waiting for Matt: `tools/regions/de/de-all.sql` |
 | Publish (coordinator) | `/delaware-events` has no blog collection yet (`?format=json` answers 404): create it, then the state guide, published |
 | Live check, phone check | after publishing |
