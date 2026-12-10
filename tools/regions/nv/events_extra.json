@@ -1,0 +1,385 @@
+{
+"/nevada-events/best-christmas-activities": [
+{
+"slug": "santa-train-at-the-nevada-state-railroad-museum-boulder-city-nv",
+"raw_name": "Santa Train at the Nevada State Railroad Museum",
+"town": "Boulder City",
+"tag": "Santa visit",
+"venue": "Nevada State Railroad Museum",
+"street": "1000 Boulder City Pkwy",
+"loc": "Boulder City",
+"zip": "89005",
+"d": [
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-11-29",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Saturdays and Sundays, November 28 to December 20, 2026. Departures at 9 am, 10:30 am, 12 pm, 1:30 pm and 3 pm",
+"cost": "$12 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Santa Train at the Nevada State Railroad Museum Boulder City carries families on a vintage railroad car to Henderson and back. Santa and his helpers walk through the train, hand out candy canes and stop for photos while passengers sing along to holiday tunes. Rides run on weekends, starting Saturday, Nov 28, 2026.",
+"The museum lists five departures that day at 9, 10:30 a.m., noon, 1:30 and 3 p.m. Tickets are $12 per person, or $6 for museum members. The museum says spaces are limited and recommends booking early, so a seat is worth reserving before the drive to 1000 Boulder City Parkway."
+],
+"tip": "Space is limited, so the museum suggests booking early. Have your camera ready when Santa reaches your seat, since he pauses for photos on board.",
+"host": [
+"Nevada State Railroad Museum, Boulder City",
+"https://www.boulderrailroadmuseum.org/santatrain/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Train at the Nevada State Railroad Museum in Boulder City",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1000 Boulder City Pkwy, Boulder City, NV 89005",
+"from": "/christmas-events/boulder-city-nv"
+},
+{
+"slug": "bah-humbug-a-century-of-cinema-the-muppet-christmas-carol-carson-city-nv",
+"raw_name": "Bah, Humbug! A Century of Cinema: The Muppet Christmas Carol",
+"town": "Carson City",
+"tag": "Holiday show",
+"venue": "Brewery Arts Center",
+"street": "West Building, Performance Hall, 511 W King St",
+"loc": "Carson City",
+"zip": "89703",
+"d": [
+[
+"2026-12-17",
+"19:00",
+"21:30",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 7 to 9:30 pm (Doors open at 7:00 pm and the films start at 7:30 pm)",
+"cost": "Tickets required",
+"free": false,
+"ages": "All ages",
+"body": [
+"The night opens with Scrooge; or Marley&rsquo;s Ghost, a silent short from 1901 and one of the earliest book adaptations ever filmed, and then moves on to The Muppet Christmas Carol from 1992.",
+"It takes place Thursday, December 17, 2026 in the Performance Hall of the Brewery Arts Center&rsquo;s West Building at 511 W. King St. Doors open at 7:00 pm, the films start at 7:30 pm and the listing runs until 9:30 pm. Tickets are sold through the Brewery Arts Center, the event page shows no price, and Ally members of the center watch its films free."
+],
+"tip": "A 7:30 pm start on a Thursday with a listed 9:30 pm finish makes this a late school night, so it suits kids who can stay up. The 1901 opener is silent, so let younger children know the Muppets come second.",
+"host": [
+"Brewery Arts Center",
+"https://breweryarts.org/event/20261217-c5-muppet-christmas-carol/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Bah, Humbug. A Century of Cinema: The Muppet Christmas Carol in Carson City",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "West Building, Performance Hall, 511 W King St, Carson City, NV 89703",
+"from": "/christmas-events/carson-city-nv"
+},
+{
+"slug": "santa-train-carson-city-nv",
+"raw_name": "Santa Train",
+"town": "Carson City",
+"tag": "Santa visit",
+"venue": "Nevada State Railroad Museum",
+"street": "2180 South Carson Street",
+"loc": "Carson City",
+"zip": "89701",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"15:00",
+"2026-12-06"
+],
+[
+"2026-12-12",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-20",
+"10:00",
+"15:00",
+""
+]
+],
+"when": "2026: Sat and Sun, Dec 5 to 6, 12 to 13 and 19 to 20; departures every 30 minutes from 10 am to 3 pm",
+"cost": "$10 per seat for ages 4 and up",
+"free": false,
+"ages": "All ages",
+"body": [
+"Trains leave the Nevada State Railroad Museum every 30 minutes from 10 a.m. to 3 p.m. on Dec. 5, each ride lasting about 20 minutes. Boarding opens 15 minutes before departure. Every rider gets a candy cane and a visit with Santa, and the depot has a spot to write him a letter.",
+"Seats are $10 for ages 4 and up. Lap riders age 3 and under ride free but must stay on a lap. Museum admission is separate ($10 for adults 18 and up, free for 17 and under and members) and adds the decorated locomotives and cars in the Jacobsen Interpretive Center, the model railroad exhibit and, weather permitting, a handcar ride."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Nevada State Railroad Museum, Carson City",
+"https://www.carsonrailroadmuseum.org/santa-train"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Santa Train in Carson City",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2180 South Carson Street, Carson City, NV 89701",
+"from": "/christmas-events/carson-city-nv"
+},
+{
+"slug": "33rd-annual-holiday-cactus-garden-lights-at-ethel-m-chocolates-henderson-nv",
+"raw_name": "33rd Annual Holiday Cactus Garden Lights at Ethel M Chocolates",
+"town": "Henderson",
+"tag": "Holiday lights",
+"venue": "Ethel M Chocolates Cactus Garden",
+"street": "2 Cactus Garden Drive",
+"loc": "Henderson",
+"zip": "89014",
+"d": [
+[
+"2026-11-05",
+"17:00",
+"22:00",
+"2026-12-23"
+],
+[
+"2026-12-24",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-26",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-27",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-28",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-29",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-30",
+"17:00",
+"22:00",
+""
+],
+[
+"2026-12-31",
+"17:00",
+"20:00",
+""
+],
+[
+"2027-01-01",
+"17:00",
+"20:00",
+""
+],
+[
+"2027-01-02",
+"17:00",
+"22:00",
+""
+],
+[
+"2027-01-03",
+"17:00",
+"22:00",
+""
+]
+],
+"when": "2026: Nightly Nov 5 to Jan 3, 5 to 10 pm; Dec 24, Dec 31 and Jan 1, 5 to 8 pm; closed Dec 25",
+"cost": "$3 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa visits daily from 5 pm through Dec 23, and entry proceeds go to Help of Southern Nevada and Three Square."
+],
+"tip": "Santa&rsquo;s line cuts off at 9 pm and he is gone after Dec 23; a $40 Santa Express Pass skips the line.",
+"host": [
+"Ethel M Chocolates",
+"https://www.ethelm.com/cactusgardenholidaylights.html"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "33rd Annual Holiday Cactus Garden Lights at Ethel M Chocolates in Henderson",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2 Cactus Garden Drive, Henderson, NV 89014",
+"from": "/christmas-events/henderson-nv"
+},
+{
+"slug": "cowboy-christmas-at-firelight-barn-henderson-nv",
+"raw_name": "Cowboy Christmas at Firelight Barn",
+"town": "Henderson",
+"tag": "Holiday show",
+"venue": "Firelight Barn",
+"street": "546 S Boulder Hwy",
+"loc": "Henderson",
+"zip": "89015",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+""
+],
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-12-03",
+"",
+"",
+""
+],
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-09",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+]
+],
+"when": "Fri November 27 (6 pm), Sat November 28 (6 pm), Thu December 3 (noon), Fri December 4 (6 pm), Sat December 5 (6 pm), Wed December 9 (noon), Fri December 11 (6 pm), Sat December 12 (6 pm), Fri December 18 (6 pm), Sat December 19 (6 pm), Wed December 23 (6 pm) and Sat December 26 (6 pm), 2026",
+"cost": "Adults $47, kids 3 to 12 $33, under 3 free",
+"free": false,
+"ages": "Kids 3 to 12 priced separately; under 3 free",
+"body": [
+"The venue describes it as G-rated and good for kids. The performance lasts about 60 minutes and is paired with a sit-down dinner.",
+"The 2026 run has 12 dates between Nov 27 and Dec 26. Most are evening events with dinner at 6 pm and the show at 7 pm, while Dec 3 and Dec 9 are matinees with lunch at noon and the show at 12:30 pm. Dinner choices are smoked pork, roasted chicken or a vegetarian plate. Tickets are $47 for adults, $33 for kids 3 to 12, and free for children under 3, with a lower price for ages 60 and up. Free parking is right outside the barn, about 20 minutes from the Strip."
+],
+"tip": "Dec 18 shows as sold out, so book other dates early. Matinee dates may suit younger children better.",
+"host": [
+"Firelight Barn",
+"https://firelightbarn.com/cowboy-christmas-las-vegas/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cowboy Christmas at Firelight Barn in Henderson",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "546 S Boulder Hwy, Henderson, NV 89015",
+"from": "/christmas-events/henderson-nv"
+}
+]
+}
