@@ -442,7 +442,8 @@ await t('both sources down and nothing saved: site still works, untagged', async
     // and its heading, with nothing lost
     const ids = (h) => [...h.matchAll(/<(?:section|h1|h2)\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]).join(',');
     assert.equal(ids(act5), ids(exp5));
-    assert.ok(Math.abs(act5.length - exp5.length) < exp5.length * 0.02, act5.length + ' vs ' + exp5.length);
+    // Dec 9 2026: 3% (was 2%): the search pill's styles (hubpill.js) and the hub's links straight to the guides (longer addresses, PR #996)
+    assert.ok(Math.abs(act5.length - exp5.length) < exp5.length * 0.03, act5.length + ' vs ' + exp5.length);
     assert.equal((act5.match(/<details>/g) || []).length - (exp5.match(/<details>/g) || []).length, (act5.match(/<summary>(?:What Christmas events are on this weekend|Are there free Christmas events) near me\?<\/summary>/g) || []).length);
   }
   const sm = await mf5.dispatchFetch(SITE + '/hreflang-sitemap.xml');
