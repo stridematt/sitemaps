@@ -11786,6 +11786,15 @@ Object.assign(VA_GUIDE_NAMES, { "/kansas-events/best-christmas-activities": "Kan
   "/kansas-events/johnson-county/best-christmas-activities": "Overland Park and Johnson County",
   "/kansas-events/wichita/best-christmas-activities": "Wichita", "/kansas-events/topeka/best-christmas-activities": "Topeka" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:kansas|"));   // Kansas guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Idaho in one pass; docs/idaho-regions.md): every Idaho town page (Boise, Nampa, Meridian,
+   Caldwell, Kuna, Coeur d'Alene, Pocatello, Idaho Falls) goes to the new Idaho state guide, each redirect waiting until the guide
+   is live (guardMerge). /christmas-events/idaho goes there too. Kept apart from the other states' blocks so concurrent state
+   branches merge cleanly. */
+guardMerge("id", {
+  "/idaho-events/best-christmas-activities": ["boise", "caldwell", "coeur-d-alene", "idaho-falls", "kuna", "meridian", "nampa", "pocatello"]
+}, "idaho", "/idaho-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/idaho-events/best-christmas-activities": "Idaho" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:idaho|"));   // Idaho's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

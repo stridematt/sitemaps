@@ -193,6 +193,7 @@ import coloradoCo from "./colorado-co.js";
 import eastValleyAz from "./east-valley-az.js";
 import westValleyAz from "./west-valley-az.js";
 import arizonaAz from "./arizona-az.js";
+import idahoId from "./idaho-id.js";
 // Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
@@ -405,3 +406,5 @@ WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
 WK_CITIES.push(tulsaOk, oklahomaOk);
 // Dec 10 2026: Kansas (state autopilot): the Overland Park and Johnson County guide and the state guide (docs/kansas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(johnsonCountyKs, kansasKs);
+// Dec 10 2026: the Idaho state guide (docs/idaho-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(idahoId);

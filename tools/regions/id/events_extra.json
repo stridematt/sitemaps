@@ -1,0 +1,42 @@
+{
+"/idaho-events/best-christmas-activities": [
+{
+"slug": "photos-with-santa-at-the-village-at-meridian-id",
+"raw_name": "Photos with Santa at The Village at Meridian",
+"town": "Meridian",
+"tag": "Santa visit",
+"venue": "The Village at Meridian",
+"street": "Santa House in Fountain Square, The Village at Meridian, 3597 E Monarch Sky Ln",
+"loc": "Meridian",
+"zip": "83646",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 20, 2026 to Thursday, December 24, 2026",
+"cost": "Photo packages priced on the host&rsquo;s booking page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Photos with Santa at The Village at Meridian runs from Friday, November 20 through Thursday, December 24, 2026. Santa sits for photos at the Santa House in Fountain Square, the park area in the middle of The Village at Meridian, an open-air shopping and dining center in the Boise area.",
+"All photos are printed instantly and handed to you during your visit. Appointments are booked online through the SP Photo Station link on the Village event page, and Santa&rsquo;s mailbox sits by his cottage in Fountain Square, so children can drop off a letter on the same trip. Photo package prices are set by the host; open the booking link for current options."
+],
+"tip": "Book your appointment online before you go, and bring a letter for Santa&rsquo;s mailbox by his cottage in Fountain Square.",
+"host": [
+"The Village at Meridian",
+"https://www.thevillageatmeridian.com/event/45609-photos-with-santa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Photos with Santa at The Village at Meridian",
+"ty": "santa history",
+"signup": "Book a time on the host&rsquo;s page",
+"geo": "Santa House in Fountain Square, The Village at Meridian, 3597 E Monarch Sky Ln, Meridian, ID 83646",
+"from": "/christmas-events/nampa-id"
+}
+]
+}
