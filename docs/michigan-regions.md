@@ -132,6 +132,7 @@ the ride pages and the Owosso museum page keep them.
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, weekend settings, redirects, SQL, gate | done Dec 10 (gate 10 of 11; the phone check runs on the live pages) |
+| PR | #1051 |
 | SQL | waiting for Matt: `tools/regions/mi/mi-pass2.sql` |
 | Publish (coordinator) | after the SQL: create the state guide post (published, `pages/michigan-guide.html`, post title = the H1 above, from the Ohio state guide as template), save the Grand Rapids block (`pages/grand-rapids-city-guide-gated.html`) after a backup and a stored-equals-file check against the Dec 10 download (post id 6b11d478bdca9c3dff9a94db) |
 | Live and phone checks | after publishing |
