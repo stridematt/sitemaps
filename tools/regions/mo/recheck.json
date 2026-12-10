@@ -1,0 +1,45 @@
+{
+ "_": "Dec 9 2026: each imported Missouri host page reopened with a plain fetch (curl's own user agent, one every 3 seconds; host_checks.json), then the raw text read by hand for the lead events and partial matches (Eventbrite's own isFree and availability fields for its pages). Chrome was not reachable tonight, so there was no browser pass. dropped: the host contradicts the event page (sold out, page gone) or the link is not the organizer's page. carried: the page could not be read (403, script-drawn dates, a generic calendar or home page) or did not print every upcoming date; the card keeps its event page check (November 17 to 28). no_free: the page loaded but does not say free (the D1 free flag becomes NULL in mo-all.sql).",
+ "checked": "2026-12-09",
+ "dropped": {
+  "breakfast-with-santa-at-the-wentzville-fire-house-mo": "sold out on Eventbrite (availability SoldOut)",
+  "free-pictures-with-santa-at-modern-med-west-in-ofallon-mo": "sold out on Eventbrite (registration closed December 6)",
+  "dashing-through-the-glow-ozark-mo": "host page gone (the city calendar event answers 404 and is no longer on the calendar)",
+  "festival-of-lights-at-finley-river-park-ozark-mo": "host page gone (city calendar 404); the city's park page only says the park may close for the lights, with no 2026 dates",
+  "santa-and-the-space-aliens-and-storytime-with-santa-at-parkville-library-mo": "host page gone (the library event answers 404)",
+  "yayas-alpaca-farm-annual-christmas-garden-city-mo": "the host link is a tourism listing (visitkc.com), not the farm's own page",
+  "santas-mailbox-and-north-pole-photo-op-liberty-mo": "the event page's own text says letters were taken through December 4 (the city tourism page could not be read, 403)"
+ },
+ "carried": [
+  "a-victorian-christmas-at-joplin-historical-neighborhoods-museum-mo",
+  "branson-landing-christmas-fountain-show-mo",
+  "breakfast-with-santa-and-paws-and-santa-claus-with-branson-parks-mo",
+  "brunch-with-santa-at-chateau-on-the-lake-branson-mo",
+  "christmas-traditions-on-historic-main-street-saint-charles-mo",
+  "christmas-under-the-sea-at-aquarium-at-the-boardwalk-branson-mo",
+  "evergy-festival-of-lights-at-powell-gardens-kingsville-mo",
+  "ill-be-home-for-christmas-at-joplin-little-theatre-mo",
+  "let-there-be-lights-at-bransons-promised-land-zoo-mo",
+  "letters-to-santa-drop-off-blue-springs-mo",
+  "letters-to-santa-mailbox-maryland-heights-mo",
+  "library-grinch-santa-and-holidays-around-the-world-storytimes-in-excelsior-mo",
+  "merry-movie-monday-polar-express-night-in-carthage-municipal-park-mo",
+  "merry-ol-missouri-a-family-christmas-spectacular-columbia-mo",
+  "nuncrackers-presented-by-robidoux-resident-theatre-saint-joseph-mo",
+  "pictures-with-santa-at-the-pointe-ballwin-mo",
+  "polar-bear-express-at-king-jack-park-in-webb-city-mo",
+  "raymore-christmas-tree-trail-at-t-b-hanna-station-mo",
+  "santas-magical-kingdom-drive-through-lights-in-eureka-mo",
+  "smores-with-santa-at-kellogg-lake-in-carthage-mo",
+  "the-way-of-salvation-christmas-light-display-in-carthage-mo",
+  "trail-of-lights-at-the-shepherd-of-the-hills-branson-mo",
+  "wonder-light-swim-blue-springs-mo"
+ ],
+ "no_free": [
+  "hall-of-trees-excelsior-springs-mo",
+  "lane-of-lights-excelsior-springs-mo",
+  "monett-christmas-parade-mo",
+  "sparkle-in-the-park-at-central-park-in-carthage-mo",
+  "storytime-with-santa-and-mrs-claus-gladstone-mo"
+ ]
+}

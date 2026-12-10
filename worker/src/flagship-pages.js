@@ -122,6 +122,8 @@ export const FLAGSHIP_PAGES = [
   "/illinois-events/dupage-county/best-christmas-activities",
   "/illinois-events/fox-valley/best-christmas-activities",
   "/illinois-events/joliet-southwest-suburbs/best-christmas-activities",
+  "/missouri-events/kansas-city-suburbs/best-christmas-activities",
+  "/missouri-events/best-christmas-activities",
   "/texas-events/mid-cities/best-christmas-activities",
   "/texas-events/frisco-mckinney/best-christmas-activities",
   "/texas-events/denton-lewisville/best-christmas-activities",
