@@ -1,0 +1,105 @@
+{
+ "st": "ky",
+ "state": "Kentucky",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Indiana",
+  "Ohio",
+  "Tennessee",
+  "West Virginia",
+  "Illinois",
+  "Missouri"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "lexington-area": {
+   "file": "pages/lexington-guide.html",
+   "path": "/kentucky-events/lexington/best-christmas-activities",
+   "head": "christmas events lexington",
+   "wk_head": "christmas events this weekend lexington",
+   "h1": "Christmas Events in Lexington and the Bluegrass for Kids, Families and Couples (2026)"
+  },
+  "kentucky": {
+   "file": "pages/kentucky-guide.html",
+   "path": "/kentucky-events/best-christmas-activities",
+   "head": "christmas events kentucky",
+   "wk_head": "christmas events this weekend kentucky",
+   "h1": "Christmas Events in Kentucky for Kids, Families and Couples (2026): Bowling Green, Elizabethtown, Bardstown and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events louisville": "/kentucky-events/louisville/best-christmas-activities",
+  "christmas events this weekend louisville": "/kentucky-events/louisville/best-christmas-activities/this-weekend",
+  "polar express train ride kentucky": "/blog/christmas-train-ride-kentucky",
+  "christmas in the park elizabethtown ky": "/christmas-events/christmas-in-the-park-elizabethtown-ky",
+  "lights under louisville": "/christmas-events/lights-under-louisville-ky",
+  "christmas events cincinnati": "/ohio-events/cincinnati/best-christmas-activities"
+ },
+ "new_events": [],
+ "towns": [
+  "bardstown",
+  "bowling-green",
+  "crestwood",
+  "danville",
+  "elizabethtown",
+  "frankfort",
+  "hebron",
+  "henderson",
+  "hopkinsville",
+  "jeffersontown",
+  "la-grange",
+  "lexington",
+  "owensboro",
+  "paducah",
+  "radcliff",
+  "saint-matthews",
+  "shepherdsville",
+  "simpsonville",
+  "union"
+ ],
+ "merge": {
+  "/kentucky-events/louisville/best-christmas-activities": [
+   "jeffersontown",
+   "saint-matthews",
+   "crestwood",
+   "la-grange",
+   "simpsonville",
+   "shepherdsville"
+  ],
+  "/kentucky-events/lexington/best-christmas-activities": [
+   "lexington",
+   "frankfort",
+   "danville"
+  ],
+  "/ohio-events/cincinnati/best-christmas-activities": [
+   "hebron",
+   "union"
+  ],
+  "/kentucky-events/best-christmas-activities": [
+   "bowling-green",
+   "owensboro",
+   "elizabethtown",
+   "radcliff",
+   "bardstown",
+   "hopkinsville",
+   "henderson",
+   "paducah"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/in/pages",
+  "tools/regions/oh/pages",
+  "tools/regions/tn/pages"
+ ],
+ "allow_magic": [
+  "Nutcracker: Magical Christmas Ballet",
+  "Santa’s Magical Meet & Greet",
+  "Santa&rsquo;s Magical Meet &amp; Greet",
+  "Santa's Magical Meet & Greet",
+  "Holiday Movie Magic",
+  "Winter Magic"
+ ],
+ "allow_names": [
+  "Ohio River"
+ ]
+}
