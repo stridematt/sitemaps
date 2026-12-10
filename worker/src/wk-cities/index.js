@@ -146,6 +146,8 @@ import jolietSouthwestSuburbsIl from "./joliet-southwest-suburbs-il.js";
 import madisonWi from "./madison-wi.js";
 import greenBayWi from "./green-bay-wi.js";
 import janesvilleWi from "./janesville-wi.js";
+import kansasCitySuburbsMo from "./kansas-city-suburbs-mo.js";
+import missouriMo from "./missouri-mo.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -287,3 +289,5 @@ WK_CITIES.push(philadelphiaSuburbsPa, lehighValleyPa);
 WK_CITIES.push(northShoreIl, northwestSuburbsIl, dupageCountyIl, foxValleyIl, jolietSouthwestSuburbsIl);
 // Dec 9 2026: Wisconsin pass 1 region guides (docs/wisconsin-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(madisonWi, greenBayWi, janesvilleWi);
+// Dec 9 2026: Missouri guides (docs/missouri-regions.md): the Kansas City suburbs region and the state guide, pushed after every other city for the same reason.
+WK_CITIES.push(kansasCitySuburbsMo, missouriMo);

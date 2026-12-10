@@ -1,0 +1,5 @@
+{"_": "Missouri, Dec 9 2026 (state autopilot, one pass; docs/missouri-regions.md). Town page slug (without -mo) -> guide. The Kansas City guide is past 1 MB (60 cards), so its suburbs get a region guide; the St. Louis and Springfield guides (0.74 and 0.73 MB) take their suburbs as cards. Branson had 9 upcoming events after the import, under the 15-event rule, so it joins the state guide with the rest of the state.",
+ "/missouri-events/kansas-city-suburbs/best-christmas-activities": "lees-summit independence blue-springs excelsior-springs parkville liberty gladstone smithville",
+ "/missouri-events/st-louis/best-christmas-activities": "saint-charles wentzville ofallon ballwin maryland-heights overland",
+ "/missouri-events/springfield/best-christmas-activities": "ozark nixa",
+ "/missouri-events/best-christmas-activities": "branson ridgedale joplin columbia carthage saint-joseph jefferson-city osage-beach climax-springs cape-girardeau neosho hannibal"}

@@ -11393,6 +11393,21 @@ Object.assign(VA_GUIDE_NAMES, { "/wisconsin-events/madison/best-christmas-activi
   "/wisconsin-events/green-bay/best-christmas-activities": "Green Bay and the Fox Cities", "/wisconsin-events/janesville/best-christmas-activities": "Janesville, Beloit and Lake Geneva",
   "/wisconsin-events/milwaukee/best-christmas-activities": "Milwaukee" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:wisconsin|"));   // Wisconsin guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot; docs/missouri-regions.md): Missouri's 28 town pages and the old state page go to the
+   Missouri guides, each redirect waiting until its guide is live (guardMerge). The Kansas City suburbs get a region guide (the
+   Kansas City guide is past 1 MB); the St. Louis and Springfield city guides take their suburbs; Branson, Joplin, Columbia and
+   the rest of the state go to the state guide. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("mo", {
+  "/missouri-events/kansas-city-suburbs/best-christmas-activities": ["lees-summit", "independence", "blue-springs", "excelsior-springs", "parkville", "liberty", "gladstone", "smithville"],
+  "/missouri-events/st-louis/best-christmas-activities": ["saint-charles", "wentzville", "ofallon", "ballwin", "maryland-heights", "overland"],
+  "/missouri-events/springfield/best-christmas-activities": ["ozark", "nixa"],
+  "/missouri-events/best-christmas-activities": ["branson", "ridgedale", "joplin", "columbia", "carthage", "saint-joseph", "jefferson-city", "osage-beach", "climax-springs", "cape-girardeau", "neosho", "hannibal"]
+}, "missouri", "/missouri-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/missouri-events/best-christmas-activities": "Missouri",
+  "/missouri-events/kansas-city-suburbs/best-christmas-activities": "Lee's Summit and the Kansas City Suburbs",
+  "/missouri-events/kansas-city/best-christmas-activities": "Kansas City", "/missouri-events/st-louis/best-christmas-activities": "St. Louis",
+  "/missouri-events/springfield/best-christmas-activities": "Springfield" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:missouri|"));   // Missouri guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

@@ -125,6 +125,8 @@ export const FLAGSHIP_PAGES = [
   "/wisconsin-events/madison/best-christmas-activities",
   "/wisconsin-events/green-bay/best-christmas-activities",
   "/wisconsin-events/janesville/best-christmas-activities",
+  "/missouri-events/kansas-city-suburbs/best-christmas-activities",
+  "/missouri-events/best-christmas-activities",
   "/texas-events/mid-cities/best-christmas-activities",
   "/texas-events/frisco-mckinney/best-christmas-activities",
   "/texas-events/denton-lewisville/best-christmas-activities",
