@@ -10995,6 +10995,8 @@ var RTT_NOINDEX = new Set([
   // Dec 2 2026: new Chicago event pages, noindexed until Matt reviews them
   "/christmas-events/maggie-daley-park-ice-skating-ribbon-chicago-il",
   "/christmas-events/walnut-room-great-tree-breakfast-and-breakfast-with-santa-chicago-il",
+  // Dec 10 2026, South Carolina (docs/south-carolina-regions.md): the two new event pages stay out of Google, as every event page
+  "/christmas-events/nights-of-a-thousand-candles-at-brookgreen-gardens-murrells-inlet-sc", "/christmas-events/magic-of-lights-at-hollywild-animal-preserve-wellford-sc",
   // Dec 2 2026: new Los Angeles event pages, noindexed until Matt reviews them
   "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
   "/christmas-events/las-posadas-at-olvera-street-los-angeles-ca",
@@ -11645,6 +11647,23 @@ Object.assign(VA_GUIDE_NAMES, { "/indiana-events/best-christmas-activities": "In
   "/indiana-events/fort-wayne/best-christmas-activities": "Fort Wayne and Northeast Indiana",
   "/indiana-events/southern-indiana/best-christmas-activities": "Clarksville and Southern Indiana" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:indiana|"));   // Indiana guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, South Carolina in one pass; docs/south-carolina-regions.md): 32 town pages go to three
+   region guides (Charleston and the Lowcountry, Myrtle Beach and the Grand Strand, Columbia and the Midlands) and the state
+   guide, and /christmas-events/south-carolina to the state guide, each redirect waiting until its guide is live (guardMerge).
+   South Carolina had no city guides. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("sc", {
+  "/south-carolina-events/lowcountry/best-christmas-activities": ["charleston", "mount-pleasant", "north-charleston", "summerville", "goose-creek", "hanahan", "moncks-corner", "isle-of-palms", "folly-beach", "kiawah-island", "edisto-beach"],
+  "/south-carolina-events/grand-strand/best-christmas-activities": ["myrtle-beach", "north-myrtle-beach"],
+  "/south-carolina-events/midlands/best-christmas-activities": ["columbia", "lexington", "sumter"],
+  "/south-carolina-events/best-christmas-activities": ["rock-hill", "fort-mill", "lake-wylie", "greenville", "spartanburg", "anderson", "easley", "mauldin", "travelers-rest", "simpsonville", "westminster", "aiken", "bluffton", "hilton-head-island", "florence", "saint-george"]
+}, "south-carolina", "/south-carolina-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/south-carolina-events/best-christmas-activities": "South Carolina",
+  "/south-carolina-events/lowcountry/best-christmas-activities": "Charleston and the Lowcountry",
+  "/south-carolina-events/grand-strand/best-christmas-activities": "Myrtle Beach and the Grand Strand",
+  "/south-carolina-events/midlands/best-christmas-activities": "Columbia and the Midlands" });
+// parade searches are well over 14% of the Charleston area's impressions, with five parades still to come (GUIDE_PARADE)
+GUIDE_PARADE.add("/south-carolina-events/lowcountry/best-christmas-activities");
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:south-carolina|"));   // South Carolina guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

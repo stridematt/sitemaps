@@ -189,6 +189,10 @@ import arizonaAz from "./arizona-az.js";
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
 import minnesotaMn from "./minnesota-mn.js";
+import lowcountrySc from "./lowcountry-sc.js";
+import grandStrandSc from "./grand-strand-sc.js";
+import midlandsSc from "./midlands-sc.js";
+import southCarolinaSc from "./south-carolina-sc.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
@@ -364,3 +368,5 @@ WK_CITIES.push(wisconsinWi);
 WK_CITIES.push(woodlandsKatyTx, galvestonPearlandTx, roundRockGeorgetownTx, newBraunfelsSanMarcosTx, wacoKilleenTx, texasTx);
 // Dec 10 2026: the New York state guide (New York pass 2, docs/new-york-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(newYorkStateNy);
+// Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(lowcountrySc, grandStrandSc, midlandsSc, southCarolinaSc);
