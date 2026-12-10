@@ -7,6 +7,10 @@ export default {
   stay22: { lat: "33.5387", lng: "-112.1860", v: "Glendale, West Valley", c: "west-valley-az-this-weekend-map" },
   short: "Glendale",
   seo: "Glendale",
+  // Dec 10 2026 (Search Console, 28 days): "goodyear christmas events" 43 impressions at position 5.4 on the old Goodyear
+  // town page, against 7 for "glendale christmas events" (position 9.8), so the season title names Goodyear first; the
+  // weekend page keeps "Glendale" (seo) so the two titles don't share a head term
+  guideName: "Goodyear and Glendale",
   inName: "Glendale, Peoria and the West Valley",
   say: "Glendale, Peoria and the West Valley", placeWord: "region",
   footer: {
