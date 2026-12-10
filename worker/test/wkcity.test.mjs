@@ -78,12 +78,14 @@ console.log(moved.length + " weekend cities checked");
   const { WK_CITIES: WKC } = await import("../src/wk-cities/index.js");
   const poolOf = (slug) => { const c = WKC.find((x) => x && x.base && x.base.endsWith("/" + slug)); return (c && c.pool) || []; };
   const inPool = (a, b) => poolOf(a).some((p) => p.endsWith("/" + b)) || poolOf(b).some((p) => p.endsWith("/" + a));
+  const lowU = [];
   for (const a of ks) for (const b of ks) if (a !== b) {
     if (inPool(a, b)) continue;
     const u = 100 * (1 - [...S[a]].filter((x) => S[b].has(x)).length / S[a].size), need = 80;
-    if (u < need) console.log(`shared ${a}/${b}:`, JSON.stringify([...S[a]].filter((x) => S[b].has(x)).slice(0, 60)));   // Dec 9 2026: which phrases, to fix the page and not the rule
-    assert.ok(u >= need, `${a} is only ${u.toFixed(1)}% unique against ${b} (needs ${need}%)`);
+    if (u < need) { console.log(`shared ${a}/${b}:`, JSON.stringify([...S[a]].filter((x) => S[b].has(x)).slice(0, 60)));   // Dec 9 2026: which phrases, to fix the page and not the rule
+      lowU.push(`${a} is only ${u.toFixed(1)}% unique against ${b} (needs ${need}%)`); }
   }
+  assert.deepEqual(lowU, [], "every pair under the bar, listed at once");
   console.log(ks.length >= 2 ? `ok   cross-city uniqueness: ${ks.length} cities, every pair at least 80% unique` : "skip cross-city uniqueness (guides not saved: see worker.yml)");
 }
 
