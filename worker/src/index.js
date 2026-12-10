@@ -11498,6 +11498,23 @@ Object.assign(VA_GUIDE_NAMES, { "/ohio-events/best-christmas-activities": "Ohio"
   "/ohio-events/akron/best-christmas-activities": "Akron", "/ohio-events/columbus/best-christmas-activities": "Columbus",
   "/ohio-events/cincinnati/best-christmas-activities": "Cincinnati" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:ohio|"));   // Ohio guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Arizona in one pass; docs/arizona-regions.md): 34 town pages go to the Tucson and
+   Scottsdale city guides, two Valley region guides and the state guide, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/arizona (no D1 row) goes to the state guide. Phoenix, Mesa, Scottsdale and Tucson's own
+   town pages moved to their guides earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("az", {
+  "/arizona-events/tucson/best-christmas-activities": ["oro-valley", "marana", "sahuarita", "green-valley", "vail"],
+  "/arizona-events/scottsdale/best-christmas-activities": ["fountain-hills", "cave-creek"],
+  "/arizona-events/east-valley/best-christmas-activities": ["chandler", "gilbert", "tempe", "queen-creek", "san-tan-valley", "maricopa", "apache-junction"],
+  "/arizona-events/west-valley/best-christmas-activities": ["glendale", "peoria", "surprise", "buckeye", "goodyear", "avondale", "litchfield-park"],
+  "/arizona-events/best-christmas-activities": ["flagstaff", "prescott", "sierra-vista", "bisbee", "tombstone", "benson", "douglas", "safford", "nogales", "casa-grande", "kingman", "lake-havasu-city", "yuma"]
+}, "arizona", "/arizona-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/arizona-events/best-christmas-activities": "Arizona",
+  "/arizona-events/east-valley/best-christmas-activities": "Chandler, Gilbert and the East Valley",
+  "/arizona-events/west-valley/best-christmas-activities": "Glendale, Peoria and the West Valley",
+  "/arizona-events/phoenix/best-christmas-activities": "Phoenix", "/arizona-events/scottsdale/best-christmas-activities": "Scottsdale",
+  "/arizona-events/mesa/best-christmas-activities": "Mesa", "/arizona-events/tucson/best-christmas-activities": "Tucson" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:arizona|"));   // Arizona guides took in their town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, New York pass 1; docs/new-york-regions.md): the 37 town pages around New York City go
    to three region guides (the boroughs outside Manhattan, Long Island, Westchester and the Hudson Valley), each redirect waiting
    until its guide is live (guardMerge). The upstate towns and /christmas-events/new-york wait for pass 2 and the state guide.

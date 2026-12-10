@@ -171,6 +171,9 @@ import southMetroCo from "./south-metro-co.js";
 import westMetroCo from "./west-metro-co.js";
 import pikesPeakCo from "./pikes-peak-co.js";
 import coloradoCo from "./colorado-co.js";
+import eastValleyAz from "./east-valley-az.js";
+import westValleyAz from "./west-valley-az.js";
+import arizonaAz from "./arizona-az.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -326,5 +329,7 @@ WK_CITIES.push(northJerseyNj, jerseyShoreNj, southJerseyNj, newJerseyNj);
 WK_CITIES.push(dcSuburbsMd, annapolisColumbiaMd, marylandMd);
 // Dec 10 2026: the Ohio state guide (docs/ohio-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(ohioOh);
+// Dec 10 2026: Arizona region guides and the state guide (docs/arizona-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
 // Dec 10 2026: New York pass 1 region guides (docs/new-york-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);

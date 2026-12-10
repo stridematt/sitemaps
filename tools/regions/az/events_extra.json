@@ -1,0 +1,42 @@
+{
+"/arizona-events/west-valley/best-christmas-activities": [
+{
+"slug": "the-rinq-free-ice-skating-goodyear-az",
+"raw_name": "The Rinq Free Ice Skating",
+"town": "Goodyear",
+"tag": "Christmas event",
+"venue": "Goodyear Civic Square",
+"street": "1900 N Civic Square",
+"loc": "Goodyear",
+"zip": "85395",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"21:00",
+"2027-01-03"
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, January 3, 2027, 5 to 9 pm (December Fridays to Sundays plus Saturday, January 2 and Sunday, January 3; the city says it begins December 5 and excludes holidays, so confirm the opening night)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Rinq is a free synthetic ice rink at Goodyear Civic Square, open from early December through Sunday, January 3, 2027, from 5 to 9 pm. The city says it runs Fridays through Sundays in December, plus Saturday, January 2, and Sunday, January 3, and excludes holidays, so check the posted schedule.",
+"Skating is free for residents and non residents, skates are provided and no preregistration is needed. Sessions last 30 minutes and start at 5, 6, 7 and 8 pm. Bring socks to wear in the skates. Questions can go to the city at 480-843-4496, which is helpful if weather changes the schedule."
+],
+"tip": "Bring socks, arrive a few minutes before a session starts at 5, 6, 7 or 8 pm, and call 480-843-4496 if weather looks doubtful.",
+"host": [
+"City of Goodyear",
+"https://www.goodyearaz.gov/our-city/events"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "The Rinq Free Ice Skating in Goodyear",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1900 N Civic Square, Goodyear, AZ 85395",
+"from": "/christmas-events/goodyear-az"
+}
+]
+}

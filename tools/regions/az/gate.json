@@ -1,0 +1,140 @@
+{
+ "st": "az",
+ "state": "Arizona",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "California",
+  "Nevada",
+  "Utah",
+  "New Mexico",
+  "Colorado"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "east-valley": {
+   "file": "pages/east-valley-guide.html",
+   "path": "/arizona-events/east-valley/best-christmas-activities",
+   "head": "christmas events chandler",
+   "wk_head": "christmas events this weekend chandler",
+   "h1": "Christmas Events in Chandler, Gilbert and the East Valley for Kids, Families and Couples (2026)"
+  },
+  "west-valley": {
+   "file": "pages/west-valley-guide.html",
+   "path": "/arizona-events/west-valley/best-christmas-activities",
+   "head": "christmas events glendale",
+   "wk_head": "christmas events this weekend glendale",
+   "h1": "Christmas Events in Glendale, Peoria and the West Valley for Kids, Families and Couples (2026)"
+  },
+  "arizona": {
+   "file": "pages/arizona-guide.html",
+   "path": "/arizona-events/best-christmas-activities",
+   "head": "christmas events arizona",
+   "wk_head": "christmas events this weekend arizona",
+   "h1": "Arizona Christmas Events for Kids, Families and Couples (2026): Flagstaff, Tombstone, Sierra Vista and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events phoenix": "/arizona-events/phoenix/best-christmas-activities",
+  "christmas events tucson": "/arizona-events/tucson/best-christmas-activities",
+  "christmas events scottsdale": "/arizona-events/scottsdale/best-christmas-activities",
+  "christmas events mesa": "/arizona-events/mesa/best-christmas-activities",
+  "christmas train arizona": "/blog/christmas-train-ride-arizona",
+  "polar express arizona": "/christmas-train-rides/arizona/polar-express-train-ride-williams",
+  "desert lights festival surprise az": "/christmas-events/the-desert-lights-festival-formerly-desert-farm-lights-surprise-az",
+  "flagstaff christmas parade": "/christmas-events/holiday-lights-parade-flagstaff-az"
+ },
+ "new_events": [],
+ "towns": [
+  "apache-junction",
+  "avondale",
+  "benson",
+  "bisbee",
+  "buckeye",
+  "casa-grande",
+  "cave-creek",
+  "chandler",
+  "douglas",
+  "flagstaff",
+  "fountain-hills",
+  "gilbert",
+  "glendale",
+  "goodyear",
+  "green-valley",
+  "kingman",
+  "lake-havasu-city",
+  "litchfield-park",
+  "marana",
+  "maricopa",
+  "nogales",
+  "oro-valley",
+  "peoria",
+  "prescott",
+  "queen-creek",
+  "safford",
+  "sahuarita",
+  "san-tan-valley",
+  "sierra-vista",
+  "surprise",
+  "tempe",
+  "tombstone",
+  "vail",
+  "yuma"
+ ],
+ "merge": {
+  "/arizona-events/tucson/best-christmas-activities": [
+   "oro-valley",
+   "marana",
+   "sahuarita",
+   "green-valley",
+   "vail"
+  ],
+  "/arizona-events/scottsdale/best-christmas-activities": [
+   "fountain-hills",
+   "cave-creek"
+  ],
+  "/arizona-events/east-valley/best-christmas-activities": [
+   "chandler",
+   "gilbert",
+   "tempe",
+   "queen-creek",
+   "san-tan-valley",
+   "maricopa",
+   "apache-junction"
+  ],
+  "/arizona-events/west-valley/best-christmas-activities": [
+   "glendale",
+   "peoria",
+   "surprise",
+   "buckeye",
+   "goodyear",
+   "avondale",
+   "litchfield-park"
+  ],
+  "/arizona-events/best-christmas-activities": [
+   "flagstaff",
+   "prescott",
+   "sierra-vista",
+   "bisbee",
+   "tombstone",
+   "benson",
+   "douglas",
+   "safford",
+   "nogales",
+   "casa-grande",
+   "kingman",
+   "lake-havasu-city",
+   "yuma"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/co/pages",
+  "tools/regions/ca/pages",
+  "tools/regions/tx/pages"
+ ],
+ "allow_magic": [
+  "Winter Magic"
+ ],
+ "allow_names": [
+  "Colorado River"
+ ]
+}
