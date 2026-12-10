@@ -11615,6 +11615,15 @@ Object.assign(VA_GUIDE_NAMES, { "/new-york-events/nyc-boroughs/best-christmas-ac
   "/new-york-events/long-island/best-christmas-activities": "Long Island",
   "/new-york-events/westchester-hudson-valley/best-christmas-activities": "Westchester and the Hudson Valley" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-york|"));   // New York guides took in their town pages (crumbTidy)
+// Dec 10 2026, New York pass 2 (docs/new-york-regions.md): upstate. The Syracuse and Buffalo city guides take their suburbs as cards;
+// Rochester, Albany, Utica, Binghamton and the rest go to the new state guide, and /christmas-events/new-york goes there too.
+guardMerge("ny", {
+  "/new-york-events/syracuse/best-christmas-activities": ["manlius", "brewerton", "auburn", "oswego"],
+  "/new-york-events/buffalo/best-christmas-activities": ["cheektowaga", "lockport", "niagara-falls"],
+  "/new-york-events/best-christmas-activities": ["rochester", "henrietta", "dansville", "albany", "troy", "schenectady", "saratoga-springs", "queensbury", "utica", "new-hartford", "rome", "morrisville", "endicott", "binghamton", "vestal", "ithaca", "elmira", "jamestown"]
+}, "new-york", "/new-york-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/new-york-events/best-christmas-activities": "New York", "/new-york-events/syracuse/best-christmas-activities": "Syracuse",
+  "/new-york-events/buffalo/best-christmas-activities": "Buffalo" });
 /* Dec 10 2026 (Matt, state autopilot, Minnesota in one pass; docs/minnesota-regions.md): 53 town pages go to the Saint Paul city
    guide (its northern and eastern suburbs), two Twin Cities region guides (west and northwest metro, south metro) and the state
    guide (Duluth, Rochester, Saint Cloud and greater Minnesota), each redirect waiting until its guide is live (guardMerge).

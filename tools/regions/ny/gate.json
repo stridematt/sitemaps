@@ -10,69 +10,83 @@
   "Massachusetts"
  ],
  "guides": {
-  "nyc-boroughs": {
-   "file": "pages/nyc-boroughs-guide.html",
-   "path": "/new-york-events/nyc-boroughs/best-christmas-activities",
-   "head": "christmas events brooklyn",
-   "wk_head": "christmas events this weekend brooklyn",
-   "h1": "Christmas Events in Brooklyn, Queens, the Bronx and Staten Island for Kids, Families and Couples (2026)"
-  },
-  "long-island": {
-   "file": "pages/long-island-guide.html",
-   "path": "/new-york-events/long-island/best-christmas-activities",
-   "head": "christmas events long island",
-   "wk_head": "christmas events this weekend long island",
-   "h1": "Christmas Events in Nassau and Suffolk on Long Island for Kids, Families and Couples (2026)"
-  },
-  "westchester-hudson-valley": {
-   "file": "pages/westchester-hudson-valley-guide.html",
-   "path": "/new-york-events/westchester-hudson-valley/best-christmas-activities",
-   "head": "christmas events westchester",
-   "wk_head": "christmas events this weekend westchester",
-   "h1": "Christmas Events in Yonkers, Tarrytown and the Hudson Valley for Kids, Families and Couples (2026)"
+  "new-york-state": {
+   "file": "pages/new-york-state-guide.html",
+   "path": "/new-york-events/best-christmas-activities",
+   "head": "christmas events new york state",
+   "wk_head": "christmas events this weekend new york state",
+   "h1": "Christmas Events in New York State for Kids, Families and Couples (2026): Rochester, Albany, Utica and Every Guide"
   }
  },
  "existing_heads": {
-  "polar express long island": "/christmas-train-rides/new-york/polar-express-train-ride-calverton",
-  "luminocity holiday lights festival": "/christmas-events/luminocity-holiday-lights-festival-east-meadow-ny",
-  "santa at ridge hill": "/christmas-events/santa-at-ridge-hill-yonkers-ny",
-  "untermyer gardens christmas lights 2026": "/christmas-events/grand-holiday-illumination-at-untermyer-gardens-yonkers-ny"
+  "polar express utica ny": "/christmas-events/the-polar-express-train-ride-utica-ny",
+  "broome county festival of lights": "/christmas-events/broome-county-festival-of-lights-binghamton-ny",
+  "christmas events syracuse": "/new-york-events/syracuse/best-christmas-activities",
+  "christmas events buffalo": "/new-york-events/buffalo/best-christmas-activities",
+  "christmas events this weekend buffalo": "/new-york-events/buffalo/best-christmas-activities/this-weekend",
+  "christmas events new york city": "/new-york-events/new-york-city/best-christmas-activities",
+  "christmas events long island": "/new-york-events/long-island/best-christmas-activities"
  },
  "new_events": [],
  "towns": [
+  "albany",
+  "auburn",
   "bay-shore",
+  "binghamton",
   "bohemia",
+  "brewerton",
   "bronx",
   "brooklyn",
+  "cheektowaga",
   "croton-falls",
+  "dansville",
+  "elmira",
   "elmont",
+  "endicott",
   "freeport",
   "garden-city",
   "glen-cove",
   "hempstead",
+  "henrietta",
   "hewlett",
   "huntington",
+  "ithaca",
+  "jamestown",
   "levittown",
   "lindenhurst",
+  "lockport",
   "long-beach",
+  "manlius",
   "massapequa",
   "merrick",
   "middletown",
   "mineola",
+  "morrisville",
+  "new-hartford",
   "new-rochelle",
+  "niagara-falls",
   "orangeburg",
+  "oswego",
   "pleasantville",
   "port-jefferson",
   "port-washington",
   "queens",
+  "queensbury",
   "riverhead",
+  "rochester",
   "rockville-centre",
+  "rome",
+  "saratoga-springs",
+  "schenectady",
   "smithtown",
   "southold",
   "staten-island",
   "stony-point",
   "tappan",
   "tarrytown",
+  "troy",
+  "utica",
+  "vestal",
   "wantagh",
   "west-islip",
   "white-plains",
@@ -121,20 +135,60 @@
    "tappan",
    "stony-point",
    "middletown"
+  ],
+  "/new-york-events/syracuse/best-christmas-activities": [
+   "manlius",
+   "brewerton",
+   "auburn",
+   "oswego"
+  ],
+  "/new-york-events/buffalo/best-christmas-activities": [
+   "cheektowaga",
+   "lockport",
+   "niagara-falls"
+  ],
+  "/new-york-events/best-christmas-activities": [
+   "rochester",
+   "henrietta",
+   "dansville",
+   "albany",
+   "troy",
+   "schenectady",
+   "saratoga-springs",
+   "queensbury",
+   "utica",
+   "new-hartford",
+   "rome",
+   "morrisville",
+   "endicott",
+   "binghamton",
+   "vestal",
+   "ithaca",
+   "elmira",
+   "jamestown"
   ]
  },
  "compare_dirs": [
-  "tools/regions/nj/pages",
+  "tools/regions/ny/pages",
   "tools/regions/pa/pages",
-  "tools/regions/ma/pages"
+  "tools/regions/nj/pages",
+  "tools/regions/ma/pages",
+  "tools/regions/oh/pages"
  ],
  "allow_magic": [
   "Magic of Lights",
-  "Jones Beach Magic of Lights"
+  "Jones Beach Magic of Lights",
+  "Holiday Lights and Magic Vendor Market"
  ],
  "allow_names": [
   "Long Island Rail Road",
-  "Washington Irving"
+  "Washington Irving",
+  "Washington Ave",
+  "Washington Avenue Branch",
+  "Washington Street",
+  "Washington Square Garage",
+  "Washington Avenue"
  ],
- "recheck": "recheck.json"
+ "recheck": "recheck2.json",
+ "_": "Pass 2 (Dec 10 2026): the gate runs on the state guide; the pass 1 config is in git history (tools/regions/ny/gate.json at PR #1023)."
 }
