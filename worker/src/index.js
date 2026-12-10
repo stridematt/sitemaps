@@ -9920,7 +9920,11 @@ function mdFaqLocal(html, today) {
    - honours "reduce motion". */
 var MD_PERF_CSS = `<style id="rtt-perf">
 section.rtt-pe-ride{content-visibility:auto;contain-intrinsic-size:auto 1000px}
-.rtt-soon>section.h,.rtt-post__faq,.rtt-more-links,#rtt-big{content-visibility:auto;contain-intrinsic-size:auto 1400px}
+/* Dec 9 2026 (Oregon phone check, 390px): the biggest-events box (#rtt-big, 415 to 472px tall) and the FAQ blocks
+   (.rtt-post__faq, 355 to 1,779px) no longer skip rendering: as they came into view they swapped the 1400px placeholder
+   for their real height, a layout shift of 0.7 to 1.0 on every state and city guide (Massachusetts included). Rendered
+   normally, the Oregon and Massachusetts guides measured 0.01. Both are short text blocks, so the cost is small. */
+.rtt-soon>section.h,.rtt-more-links{content-visibility:auto;contain-intrinsic-size:auto 1400px}
 /* the floating filters button sat on a bottom anchor ad and its collapse tab: it now rides above the ad, like the plan bar */
 .rtt-xf__pill{bottom:calc(88px + var(--rtt-anch,0px) + var(--rtt-anch-gap,0px) + env(safe-area-inset-bottom))!important}
 @keyframes rttWave{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
