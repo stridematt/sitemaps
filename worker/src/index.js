@@ -10903,6 +10903,8 @@ __name(eveNoGoogle, "eveNoGoogle");
 var RTT_NOINDEX = new Set([
   // Dec 10 2026, Pennsylvania pass 2 (docs/pennsylvania-regions.md): the new state guide event pages stay out of Google, as every event page
   "/christmas-events/holiday-lights-on-the-lake-at-lakemont-park-altoona-pa", "/christmas-events/koziars-christmas-village-bernville-pa",
+  // Dec 10 2026, Illinois pass 2 (docs/illinois-regions.md): the new Decatur event page stays out of Google, as every event page
+  "/christmas-events/santa-at-the-transfer-house-decatur-il",
   // Dec 10 2026, Ohio pass 2 (docs/ohio-regions.md): the new Dayton and Toledo event pages stay out of Google, as every event page
   "/christmas-events/a-carillon-christmas-dayton-oh", "/christmas-events/legendary-lights-of-historic-clifton-mill-clifton-oh",
   "/christmas-events/dayton-holiday-festival-santa-saturdays-dayton-oh", "/christmas-events/holidays-at-the-manor-house-toledo-oh",
@@ -11483,6 +11485,14 @@ Object.assign(VA_GUIDE_NAMES, { "/illinois-events/north-shore/best-christmas-act
   "/illinois-events/chicago/best-christmas-activities": "Chicago", "/illinois-events/naperville/best-christmas-activities": "Naperville",
   "/illinois-events/waukegan/best-christmas-activities": "Waukegan" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:illinois|"));   // Illinois guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Illinois pass 2; docs/illinois-regions.md): the state guide takes every town page pass 1
+   left (Rockford, Freeport and DeKalb; Peoria, East Peoria and Pekin; Champaign, Bloomington, Normal, Springfield and Decatur;
+   Kankakee; Moline; the Metro East and Carbondale), and /christmas-events/illinois goes to it, each redirect waiting until the
+   guide is live (guardMerge). */
+guardMerge("il", {
+  "/illinois-events/best-christmas-activities": ["rockford", "freeport", "dekalb", "peoria", "east-peoria", "pekin", "champaign", "bloomington", "normal", "springfield", "decatur", "kankakee", "moline", "belleville", "edwardsville", "alton", "carbondale"]
+}, "illinois", "/illinois-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/illinois-events/best-christmas-activities": "Illinois" });
 /* Dec 9 2026 (Matt, state autopilot pass 1; docs/wisconsin-regions.md): 33 town pages go to three region guides (Madison,
    Green Bay and the Fox Cities, Janesville) and the Milwaukee city guide, each redirect waiting until its guide is live
    (guardMerge). /christmas-events/wisconsin and the rest of the state (Eau Claire, Baraboo, Kenosha, Racine and others) wait

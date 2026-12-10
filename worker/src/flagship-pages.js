@@ -228,6 +228,7 @@ export const FLAGSHIP_PAGES = [
   "/florida-events/spring-hill/best-christmas-activities",
   "/florida-events/best-christmas-activities",
   "/illinois-events/naperville/best-christmas-activities",
+  "/illinois-events/best-christmas-activities",
   "/british-columbia-events/vancouver/best-christmas-activities",
   "/ontario-events/toronto/best-christmas-activities",
   "/ontario-events/kitchener-waterloo/best-christmas-activities",

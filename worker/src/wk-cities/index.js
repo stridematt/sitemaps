@@ -180,6 +180,7 @@ import browardFl from "./broward-fl.js";
 import polkCountyFl from "./polk-county-fl.js";
 import natureCoastFl from "./nature-coast-fl.js";
 import floridaFl from "./florida-fl.js";
+import illinoisIl from "./illinois-il.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -389,3 +390,5 @@ WK_CITIES.push(harrisburgHersheyPa, pennsylvaniaPa);
 WK_CITIES.push(michiganMi);
 // Dec 10 2026: Florida finish region guides and the Florida state guide (docs/florida-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);
+// Dec 10 2026: the Illinois state guide (Illinois pass 2, docs/illinois-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(illinoisIl);
