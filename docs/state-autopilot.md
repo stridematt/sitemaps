@@ -383,3 +383,13 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | The live guides counted two more free events than the build: the free fix set `editions.is_free` only, and the Worker reads `page_detail.is_free` (the `events` view). | A no_free card needs `UPDATE page_detail SET is_free=NULL ...` as well as the editions line (Pennsylvania's file has both). |
 | A weekend `short` of "Madison" failed the North Alabama test: Madison, Alabama is in that page's FAQ. | Run every `wk-city-*` test before the PR, and pick a `short` no other weekend page uses as a town ("Madison area"). |
 | The built-in browser's script context and tabs are shared with other agents: a tab variable and the helper were replaced mid-run. | Open your own tab, use prefixed variable names, and reload the helper in your tab before each write. |
+
+## 16. Learnings (Maryland, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| "-md" is also Moldova. | `rfLiveCities` leaves Moldovan hubs out of "-md" (`MD_MOL`); `mdredirects.test.mjs` checks it. |
+| The Baltimore city guide already carried the suburbs' headline events (Merriweather, the Eastport parade, the Timonium lights), so the importer skipped them and two regions had no lead. | Import those cards again with an empty guides folder (`events_extra.json`) and reuse them, as Washington did. |
+| `ev_import_state.py` names its left-out file by replacing "events_import" in `--out`: an `--out` without that word overwrote the output with the left-out list. | Always pass an `--out` path ending in `events_import.json` (a scratch folder for extra runs). |
+| Event pages cut their first sentence at an abbreviation (Dr. Seuss, Mr. and Mrs. Claus, Robert E. Parilla), and builders cut FAQ tips at "Mrs.". | Scan bodies for a lowercase or mid-sentence start and tips whose first sentence ends in an abbreviation (`_FIRST` in `ev_md_all.py`). |
+| A weekend `seo` name of two places ("Bethesda and Rockville") made the title drop its count; a two-word landmark built from a generic name ("Kahler Hall Brunch with Santa") lost its place words in the description. | One place in `seo`; check every weekend test before the gate. |

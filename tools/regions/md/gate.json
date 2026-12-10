@@ -1,0 +1,140 @@
+{
+ "st": "md",
+ "state": "Maryland",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Pennsylvania",
+  "Delaware",
+  "Virginia",
+  "West Virginia"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "dc-suburbs": {
+   "file": "pages/dc-suburbs-guide.html",
+   "path": "/maryland-events/dc-suburbs/best-christmas-activities",
+   "head": "christmas events bethesda",
+   "wk_head": "christmas events this weekend bethesda",
+   "h1": "Christmas Events in Bethesda, Rockville and Bowie for Kids, Families and Couples (2026)"
+  },
+  "annapolis-columbia": {
+   "file": "pages/annapolis-columbia-guide.html",
+   "path": "/maryland-events/annapolis-columbia/best-christmas-activities",
+   "head": "christmas events annapolis",
+   "wk_head": "christmas events this weekend annapolis",
+   "h1": "Christmas Events in Annapolis, Columbia and Ellicott City for Kids, Families and Couples (2026)"
+  },
+  "maryland": {
+   "file": "pages/maryland-guide.html",
+   "path": "/maryland-events/best-christmas-activities",
+   "head": "christmas events maryland",
+   "wk_head": "christmas events this weekend maryland",
+   "h1": "Christmas Events in Maryland for Kids, Families and Couples (2026)"
+  }
+ },
+ "existing_heads": {
+  "christmas events baltimore": "/maryland-events/baltimore/best-christmas-activities",
+  "christmas train ride maryland": "/blog/christmas-train-ride-maryland",
+  "polar express cumberland md": "/christmas-train-rides/maryland/polar-express-train-ride-cumberland",
+  "polar express baltimore": "/christmas-train-rides/maryland/polar-express-train-ride-baltimore"
+ },
+ "new_events": [],
+ "towns": [
+  "annapolis",
+  "bel-air",
+  "bethesda",
+  "bowie",
+  "brooklyn-park",
+  "catonsville",
+  "chestertown",
+  "college-park",
+  "columbia",
+  "cumberland",
+  "ellicott-city",
+  "frederick",
+  "gaithersburg",
+  "germantown",
+  "glen-burnie",
+  "greater-upper-marlboro",
+  "hagerstown",
+  "havre-de-grace",
+  "hyattsville",
+  "laurel",
+  "middle-river",
+  "monkton",
+  "mount-airy",
+  "north-east",
+  "owings-mills",
+  "pasadena",
+  "rockville",
+  "salisbury",
+  "severna-park",
+  "silver-spring",
+  "towson",
+  "westminster",
+  "wheaton",
+  "white-marsh"
+ ],
+ "merge": {
+  "/maryland-events/baltimore/best-christmas-activities": [
+   "towson",
+   "white-marsh",
+   "catonsville",
+   "owings-mills",
+   "middle-river",
+   "monkton"
+  ],
+  "/maryland-events/dc-suburbs/best-christmas-activities": [
+   "bethesda",
+   "rockville",
+   "gaithersburg",
+   "germantown",
+   "silver-spring",
+   "wheaton",
+   "college-park",
+   "hyattsville",
+   "bowie",
+   "laurel",
+   "greater-upper-marlboro"
+  ],
+  "/maryland-events/annapolis-columbia/best-christmas-activities": [
+   "annapolis",
+   "severna-park",
+   "glen-burnie",
+   "pasadena",
+   "brooklyn-park",
+   "columbia",
+   "ellicott-city"
+  ],
+  "/maryland-events/best-christmas-activities": [
+   "frederick",
+   "hagerstown",
+   "cumberland",
+   "mount-airy",
+   "westminster",
+   "bel-air",
+   "havre-de-grace",
+   "north-east",
+   "chestertown",
+   "salisbury"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/nj/pages",
+  "tools/regions/pa/pages",
+  "tools/regions/va/pages"
+ ],
+ "allow_magic": [
+  "Wonder Elf Hunt"
+ ],
+ "allow_names": [
+  "Washington DC Temple Visitors&rsquo; Center",
+  "Washington DC Temple Visitors’ Center",
+  "Washington DC Temple Visitors' Center",
+  "Washington DC Temple Visitors&#x27; Center",
+  "Washington%20DC%20Temple%20Visitors%27%20Center",
+  "Washington DC Temple",
+  "Washington Street",
+  "Washington St"
+ ]
+}
