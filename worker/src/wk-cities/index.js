@@ -181,6 +181,10 @@ import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
 import minnesotaMn from "./minnesota-mn.js";
 
+import hamiltonCountyIn from "./hamilton-county-in.js";
+import fortWayneAreaIn from "./fort-wayne-area-in.js";
+import southernIndianaIn from "./southern-indiana-in.js";
+import indianaIn from "./indiana-in.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -343,3 +347,5 @@ WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
 WK_CITIES.push(daytonAreaOh, toledoAreaOh);
 // Dec 10 2026: Minnesota region guides and the state guide (docs/minnesota-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(westMetroMn, southMetroMn, minnesotaMn);
+// Dec 10 2026: Indiana region guides and the state guide (docs/indiana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(hamiltonCountyIn, fortWayneAreaIn, southernIndianaIn, indianaIn);

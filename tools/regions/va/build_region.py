@@ -305,7 +305,7 @@ def ld():
     for e in EV:
         dts = [x for x in e['d'] if (x[3] or x[0]) >= TODAY]; x0 = dts[0]
         sd = x0[0] if not x0[3] else max(x0[0], TODAY) if False else x0[0]
-        def iso(day, tm): return f'{day}T{tm}:00{OFF}' if tm else day
+        def iso(day, tm): return f'{day}T{tm}:00{e.get("off", OFF)}' if tm else day   # Dec 10 2026 (Indiana): a card in another time zone keeps its own offset
         endd = dts[-1][3] or dts[-1][0]; endt = dts[-1][2] if not dts[-1][3] else (dts[-1][2] or '')
         n = {'@type': 'Event', '@id': f'{PAGE}#event-{e["id"][3:]}', 'name': f'{plain(e["n"])}, {e["town"]}, {ST}', 'alternateName': plain(e['n']),
              'description': plain(e['body'][0]), 'startDate': iso(x0[0], x0[1]), 'endDate': iso(endd, endt) if endt else endd,
@@ -318,7 +318,7 @@ def ld():
              'audience': {'@type': 'PeopleAudience', 'audienceType': 'Families with children'}}
         if len(dts) > 1: n['subEvent'] = [{'@type': 'Event', 'name': plain(e['n']), 'startDate': iso(x[0], x[1]), 'location': {'@id': f'{PAGE}#place-{e["id"][3:]}'}} for x in dts[1:]] and None
         n.pop('subEvent', None)
-        if len(dts) > 1: n['eventSchedule'] = [{'@type': 'Schedule', 'startDate': x[0], 'endDate': x[3] or x[0], **({'startTime': x[1] + ':00'} if x[1] else {}), **({'endTime': x[2] + ':00'} if x[2] else {}), 'scheduleTimezone': TZ} for x in dts]
+        if len(dts) > 1: n['eventSchedule'] = [{'@type': 'Schedule', 'startDate': x[0], 'endDate': x[3] or x[0], **({'startTime': x[1] + ':00'} if x[1] else {}), **({'endTime': x[2] + ':00'} if x[2] else {}), 'scheduleTimezone': e.get('tz', TZ)} for x in dts]
         if e['free']: n['isAccessibleForFree'] = True; n['offers'] = {'@type': 'Offer', 'price': 0, 'priceCurrency': 'USD', 'url': e['src'], 'availability': 'https://schema.org/InStock'}
         else:
             pr = re.findall(r'\$(\d+)', plain(e['cost']))
