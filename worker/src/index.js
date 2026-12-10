@@ -11786,6 +11786,14 @@ Object.assign(VA_GUIDE_NAMES, { "/kansas-events/best-christmas-activities": "Kan
   "/kansas-events/johnson-county/best-christmas-activities": "Overland Park and Johnson County",
   "/kansas-events/wichita/best-christmas-activities": "Wichita", "/kansas-events/topeka/best-christmas-activities": "Topeka" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:kansas|"));   // Kansas guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, South Dakota in one pass; docs/south-dakota-regions.md): every South Dakota town page
+   goes to the one state guide, each redirect waiting until the guide is live (guardMerge). /christmas-events/south-dakota
+   goes there too. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("sd", {
+  "/south-dakota-events/best-christmas-activities": ["sioux-falls", "rapid-city", "brookings", "mitchell", "aberdeen", "pierre"]
+}, "south-dakota", "/south-dakota-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/south-dakota-events/best-christmas-activities": "South Dakota" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:south-dakota|"));   // South Dakota's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
