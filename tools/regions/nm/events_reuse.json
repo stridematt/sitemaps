@@ -1,0 +1,260 @@
+{
+"/new-mexico-events/best-christmas-activities": [
+{
+"slug": "river-of-lights-albuquerque-nm",
+"raw_name": "River of Lights",
+"town": "Albuquerque",
+"tag": "Holiday lights",
+"venue": "ABQ BioPark Botanic Garden",
+"street": "2601 Central Ave NW",
+"loc": "Albuquerque",
+"zip": "87104",
+"d": [
+[
+"2026-11-28",
+"17:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Saturday, November 28, 2026 to Sunday, January 3, 2027 (nightly, timed tickets), 5 to 10 pm",
+"cost": "Adults $21, youth 3 to 12 $12, 2 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"River of Lights opens its 29th season on Saturday, Nov 28, 2026, at the ABQ BioPark Botanic Garden, 2601 Central Ave NW in Albuquerque. The mile-long path holds more than 800 hand-welded light displays, from a 1-foot flower to a 30-foot Brachiosaurus, plus animated and 3D sculptures.",
+"Hours are 5 to 10 p.m., with the last timeslot entry at 8 p.m., and the show runs through Jan 3. Opening night is a ticketed Flip of the Switch celebration at $50 for ages 13 and up and $40 for ages 3 to 12, with children 2 and under free. Pets stay home. Free Park and Ride parking is at the ABQ BioPark Zoo, 903 Tenth St SW."
+],
+"tip": "Tickets are timed, so book ahead and pick a value night to save; strollers and warm layers help on a long walk.",
+"host": [
+"New Mexico BioPark Society",
+"https://www.visitalbuquerque.org/abq365/events/winter/holiday-lights/river-of-lights/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "River of Lights in Albuquerque",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2601 Central Ave NW, Albuquerque, NM 87104",
+"from": "/christmas-events/albuquerque-nm"
+},
+{
+"slug": "50th-annual-las-posadas-on-the-santa-fe-plaza-nm",
+"raw_name": "50th Annual Las Posadas on the Santa Fe Plaza",
+"town": "Santa Fe",
+"tag": "Christmas parade",
+"venue": "Santa Fe Plaza",
+"street": "63 Lincoln Ave",
+"loc": "Santa Fe",
+"zip": "87501",
+"d": [
+[
+"2026-12-13",
+"17:30",
+"19:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 5:30 to 7 pm (Tourism Santa Fe&rsquo;s December events blog lists December 6 at 5 pm. The Santa Fe Fiesta Council, the host, lists Sunday, December 13, 5:30 to 7 pm, so this page uses the host&rsquo;s date.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Santa Fe Fiesta Council lists the 50th annual Las Posadas on the Plaza for Sunday, December 13, 2026, from 5:30 to 7 pm at the Historic Santa Fe Plaza, 63 Lincoln Ave. It is a public candle-lit procession, so families can walk along or watch from the edge of the Plaza.",
+"The New Mexico History Museum describes the tradition as a procession around the Plaza that re-enacts Mary and Joseph&rsquo;s search for lodging, ending in the Palace of the Governors courtyard with carols, cookies and refreshments. The host page does not print a price, and public processions are free to join, so this listing shows Free. Tourism Santa Fe&rsquo;s blog gives a different date, so we followed the host."
+],
+"tip": "Bring warm layers for the walk, then stay for carols and cookies in the Palace courtyard at the end.",
+"host": [
+"Santa Fe Fiesta Council",
+"https://www.santafefiesta.org/events/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "50th Annual Las Posadas on the Santa Fe Plaza",
+"ty": "santa parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "63 Lincoln Ave, Santa Fe, NM 87501",
+"from": "/christmas-events/santa-fe-nm"
+},
+{
+"slug": "christmas-eve-farolito-walk-on-canyon-road-santa-fe-nm",
+"raw_name": "Christmas Eve Farolito Walk on Canyon Road",
+"town": "Santa Fe",
+"tag": "Christmas lights",
+"venue": "Canyon Road Merchants Association, Canyon Road",
+"street": "Santa Fe",
+"loc": "Santa Fe",
+"zip": "87501",
+"d": [
+[
+"2026-12-24",
+"17:00",
+"",
+""
+]
+],
+"when": "Thursday, December 24, 2026, 5 pm (The walk is a Christmas Eve tradition. Start times printed by hosts and visitor guides say it begins at sundown, so 5 pm here is an approximate start.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Canyon Road Farolito Walk lights up Santa Fe&rsquo;s gallery district on Christmas Eve, Thursday, December 24, 2026. The Canyon Road host page says thousands of farolitos glow on gardens, courtyards and the adobe walls of century-old buildings, and neighbors and visitors stroll Canyon Road, Acequia Madre and other east-side streets.",
+"Along the road the host page lists hot chocolate, warm biscochitos and luminarias that take the chill out of the mountain air. The page does not print a price, and the walk is an open public stroll on public streets, so it is listed as free. Start times are given as sundown, so dress warmly and plan to arrive before dark."
+],
+"tip": "Wear boots and warm layers, and arrive before sundown so you can park downtown and walk up Canyon Road with the first farolitos.",
+"host": [
+"Canyon Road Merchants Association",
+"https://visitcanyonroad.com/events/farolito-walk/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas Eve Farolito Walk on Canyon Road in Santa Fe",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Santa Fe, NM 87501",
+"from": "/christmas-events/santa-fe-nm"
+},
+{
+"slug": "la-luz-de-las-noches-santa-fe-nm",
+"raw_name": "La Luz de las Noches",
+"town": "Santa Fe",
+"tag": "Santa and Mrs. Claus",
+"venue": "Santa Fe Botanical Garden",
+"street": "715 Camino Lejo",
+"loc": "Santa Fe",
+"zip": "87505",
+"d": [
+[
+"2026-12-17",
+"16:30",
+"",
+"2026-12-31"
+]
+],
+"when": "Thursday, December 17, 2026 to Thursday, December 31, 2026 (nightly, closed Dec 24 and 25), 4:30 to 7:30 pm",
+"cost": "Youth (6 to 17) $9.95, adults $29.95, ages 5 and under free",
+"free": false,
+"ages": "All ages, children 5 and under free",
+"body": [
+"Performers and carolers play along the paths, and seasonal food and drinks are available. On select nights Santa and Mrs. Claus join in.",
+"New this year is the La Luz Express, a g-scale model train that winds through the lit landscape. Activity stations offer s&rsquo;mores by the fire, cookie decorating and festive games. Complimentary cookies, hot cider and cocoa are listed, along with local Native American artists selling handmade gifts. The garden is open 4:30 to 7:30 pm each night from December 17 through 31, except December 24 and 25. Youth tickets (ages 6 to 17) are listed at $9.95, adults at $29.95, members get lower prices and children 5 and under enter free."
+],
+"tip": "Tickets are sold online and the activities are mostly outdoors, so dress warmly. Check the garden&rsquo;s FAQ page for the Santa and Mrs. Claus nights.",
+"host": [
+"Santa Fe Botanical Garden",
+"https://visitsfbg.org/laluz/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "La Luz de las Noches in Santa Fe",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "715 Camino Lejo, Santa Fe, NM 87505",
+"from": "/christmas-events/santa-fe-nm"
+},
+{
+"slug": "pablos-holiday-express-at-sky-railway-lamy-nm",
+"raw_name": "Pablo's Holiday Express at Sky Railway",
+"town": "Lamy",
+"tag": "Christmas event",
+"venue": "Sky Railway, Lamy Depot (Sky Railway)",
+"street": "Lamy",
+"loc": "Lamy",
+"zip": "87540",
+"d": [
+[
+"2026-12-05",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-06",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-12",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-13",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-17",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-18",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-19",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-20",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-21",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-22",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-23",
+"10:15",
+"11:15",
+""
+],
+[
+"2026-12-24",
+"10:15",
+"11:15",
+""
+]
+],
+"when": "Saturday, December 5, 2026 to Thursday, December 24, 2026 (12 dates) (Sky Railway&rsquo;s own Instagram post lists the dates as December 5, 6, 12, 13 and 17 to 24. The ride page lists departures at 10:15 am, 12 pm, 2:30 pm, 4:15 pm and 6 pm, so confirm which times run on your date when you book.)",
+"cost": "Adults $64, children 3 to 12 $34, lap children free (locals $59 and $29)",
+"free": false,
+"ages": "All ages, lap children under 3 ride free",
+"body": [
+"Sky Railway runs Pablo&rsquo;s Holiday Express from the historic Lamy Depot in Lamy, New Mexico, on December 5, 6, 12, 13 and 17 to 24, 2026. The one-hour round trip lets families join Mrs. Claus at the depot and onboard to hear how Santa helped Pablito the dragon save Christmas in New Mexico.",
+"Onboard there is story time with a Christmas bell presented by Mrs. Claus, holiday sing-alongs and complimentary hot cocoa during story time. Adult tickets are $64 and child tickets for ages 3 to 12 are $34, with a locals rate of $59 and $29. Children ages 2 and under ride free on a lap."
+],
+"tip": "Book the exact departure time on Sky Railway&rsquo;s calendar, because the page lists five possible times and not every one runs every day.",
+"host": [
+"Sky Railway",
+"https://www.skyrailway.com/calendar/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Pablo&rsquo;s Holiday Express at Sky Railway in Lamy",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Lamy, NM 87540",
+"from": "/christmas-events/santa-fe-nm"
+}
+]
+}
