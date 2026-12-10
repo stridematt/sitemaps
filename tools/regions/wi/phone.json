@@ -1,0 +1,62 @@
+{
+ "/wisconsin-events/madison/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [],
+   "big": [],
+   "when": "2026-12-10T18:20Z",
+   "how": "390x844 iframe on www, scrolled 150px every 25 ms with setTimeout, one fresh load per page"
+  }
+ ],
+ "/wisconsin-events/madison/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [],
+   "big": [],
+   "when": "2026-12-10T18:20Z",
+   "how": "390x844 iframe on www, scrolled 150px every 25 ms with setTimeout, one fresh load per page"
+  }
+ ],
+ "/wisconsin-events/green-bay/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [],
+   "big": [],
+   "when": "2026-12-10T18:20Z",
+   "how": "390x844 iframe on www, scrolled 150px every 25 ms with setTimeout, one fresh load per page"
+  }
+ ],
+ "/wisconsin-events/green-bay/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.001,
+   "wide": 0,
+   "small": [],
+   "big": [],
+   "when": "2026-12-10T18:20Z",
+   "how": "390x844 iframe on www, scrolled 150px every 25 ms with setTimeout, one fresh load per page"
+  }
+ ],
+ "/wisconsin-events/janesville/best-christmas-activities": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [],
+   "big": [],
+   "when": "2026-12-10T18:20Z",
+   "how": "390x844 iframe on www, scrolled 150px every 25 ms with setTimeout, one fresh load per page"
+  }
+ ],
+ "/wisconsin-events/janesville/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0,
+   "wide": 0,
+   "small": [],
+   "big": [],
+   "when": "2026-12-10T18:20Z",
+   "how": "390x844 iframe on www, scrolled 150px every 25 ms with setTimeout, one fresh load per page"
+  }
+ ]
+}
