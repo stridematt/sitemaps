@@ -27,7 +27,8 @@ const page = (lang = "en", body = "<main>x</main>") => `<html lang="${lang}-US">
 {
   assert.equal(POPUP_JS, popupMin(), "popup-assets.js matches popup.js (run node scripts/build_popup.mjs after editing it)");
   new Function(POPUP_JS);
-  assert.ok(POPUP_JS.length < 40000, "the pop-up stays small: " + POPUP_JS.length);
+  // Dec 9 2026: 40,000 to 45,000 for Share my location and the share buttons (about 13 KB compressed, cached a year)
+  assert.ok(POPUP_JS.length < 45000, "the pop-up stays small: " + POPUP_JS.length);
   assert.ok(!/[–—]|magical/i.test(POPUP_JS), "voice: no dashes, never magical");
   // Dec 9 2026 (Matt: "make sure there are no emojis", then "no icons just buttons")
   assert.ok(!/\p{Extended_Pictographic}/u.test(POPUP_JS), "no emoji");
@@ -197,6 +198,7 @@ function browser(html, path, opt = {}) {
       else w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {} });
       w.HTMLElement.prototype.scrollIntoView = () => {};
       w.document.elementsFromPoint = () => [];
+      if (opt.share) { w.navigator.share = (o) => { w.__shared = o; return Promise.resolve(); }; Object.defineProperty(w.navigator, "clipboard", { configurable: true, value: { writeText: (t) => { w.__copied = t; return Promise.resolve(); } } }); }
       if (opt.geo !== undefined) Object.defineProperty(w.navigator, "geolocation", { configurable: true, value: { getCurrentPosition: (ok, no) => setTimeout(() => (opt.geo ? ok({ coords: opt.geo }) : no({ code: 1 })), 5) } });
     } });
   // the loader's file, run where the tag is (jsdom does not fetch it)
@@ -221,9 +223,19 @@ function browser(html, path, opt = {}) {
   assert.ok(root.classList.contains("on"), "tapping the bar opens the card");
   assert.equal(d.querySelector(".rxp-sh").getAttribute("role"), "dialog");
   assert.match(root.textContent, /Hi, we.re Matt and Kelsey/); assert.match(root.textContent, /Holden and Clara/);
-  assert.ok(d.getElementById("rxp-story").hidden, "the story starts folded");
-  d.querySelector(".rxp-more").click(); assert.ok(!d.getElementById("rxp-story").hidden, "Read our story opens it");
-  assert.match(d.getElementById("rxp-story").textContent, /in memory of Kelsey.s parents and our family corgi, Rally/);
+  // Dec 9 2026: the hello leads with the story (Kelsey's mom's dream, the book as a memorial), then why the site exists
+  const hello = d.querySelector(".rxp-in").textContent;
+  assert.match(hello, /^Rally Takes the Train began with a dream of Kelsey.s mom: a picture book about our corgi, Rally, taking the train up the Southern California coast to meet his grandparents\. She never got the chance to write it, so Kelsey wrote it for her, in her memory\./);
+  assert.match(hello, /parents and Christmas lovers/); assert.match(hello, /best Christmas events near you/);
+  assert.equal(d.querySelector(".rxp-more").getAttribute("href"), "/our-story", "Read our story opens the story page");
+  // share: the device's share sheet where there is one, the networks, email and copy link, as plain text buttons
+  const nets = [...root.querySelectorAll(".rxp-net")].map((a) => a.textContent.replace(/ \(opens in a new tab\)/, ""));
+  assert.deepEqual(nets, ["Facebook", "X", "Pinterest", "WhatsApp", "Email", "Copy link"]);
+  for (const a of root.querySelectorAll("a.rxp-net")) assert.match(decodeURIComponent(a.href), /rallytakesthetrain\.com\/\?utm_source=[a-z]+&utm_medium=social&utm_campaign=popup_share/, "tagged: " + a.textContent);
+  assert.match(root.querySelector('[data-rxp-share="pinterest"]').href, /media=https%3A%2F%2Fwww\.rallytakesthetrain\.com%2Frtt%2Fpopup%2Fimg%2Ffamily-hero-960\.jpg/, "Pinterest gets the family photo");
+  root.querySelector('[data-rxp-share="facebook"]').addEventListener("click", (e) => e.preventDefault());
+  root.querySelector('[data-rxp-share="facebook"]').click();
+  assert.ok(gtag.some((a) => a[1] === "share" && a[2].method === "facebook" && a[2].content_type === "website"), "GA4 share event");
   const near = [...root.querySelectorAll(".rxp-near a")].map((a) => a.getAttribute("href"));
   assert.deepEqual(near, ["/christmas-events/b", "/christmas-events/c", "/christmas-train-rides/ca/b", "/christmas-live-around-the-world?city=san-diego-ca"]);
   assert.match(root.textContent, /Book instantly/);
@@ -243,6 +255,13 @@ function browser(html, path, opt = {}) {
   assert.equal(p.get("email"), "parent@example.com"); assert.equal(p.get("city"), "San Diego"); assert.equal(p.get("state"), "CA"); assert.equal(p.get("country"), "US");
   assert.equal(p.get("list"), "christmas-weekly-event-alerts"); assert.equal(p.get("popup_copy"), "v10_family"); assert.equal(p.get("city_source"), "ip");
   assert.equal(p.get("geo_city"), "San Diego");
+  // every column v8 sent is still there (the Zap and the research agent read them), with the same tags
+  for (const k of ["email", "city", "lang", "country", "state", "page", "page_url", "page_title", "list", "subscribe", "source", "popup_trigger", "popup_variant", "popup_copy", "popup_locale", "privacy_policy", "device", "city_prefilled", "popup_page_type", "time_on_page_s", "time_in_popup_s", "consent", "lead_id", "submitted_at", "user_agent"]) assert.ok(p.get(k), "lead column: " + k);
+  assert.equal(p.get("source"), "site-wide christmas pop-up"); assert.equal(p.get("subscribe"), "christmas-weekly-alerts");
+  const lead = gtag.find((a) => a[0] === "event" && a[1] === "generate_popup_lead")[2];
+  assert.equal(lead.send_to, "G-XZGK9M350Q"); assert.equal(lead.lead_source, "site-wide christmas pop-up"); assert.equal(lead.popup_copy, "v10_family");
+  assert.ok(Object.keys(lead).length <= 25, "GA4 takes 25 parameters an event: " + Object.keys(lead).length);
+  for (const [ev, , q] of gtag.filter((a) => a[0] === "event")) assert.ok(ev.length <= 40 && Object.keys(q).length <= 25, "GA4 limits: " + ev);
   assert.ok(gtag.some((a) => a[0] === "event" && a[1] === "generate_popup_lead"), "GA4 lead event (the ad-free offer listens for it)");
   assert.ok(!d.querySelector(".rxp-ok").hidden && d.querySelector(".rxp-f").hidden, "thank you, with the four ways in below");
   assert.equal(w.localStorage.getItem("ke-sub-v1"), "1", "the whole site unlocks, as in v8");
@@ -250,6 +269,18 @@ function browser(html, path, opt = {}) {
   d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); await wait(450);
   assert.ok(!root.classList.contains("on") && d.getElementById("rxp-peek").hidden);
   console.log("ok popup visitor (phone)");
+}
+// the device's share sheet
+{
+  const { w, d, gtag } = browser(popupInject(page(), "/our-story"), "/our-story", { resume: true, share: true });
+  await wait(80); d.querySelector(".rxp-pk").click(); await wait(20);
+  const b = d.querySelector(".rxp-sharebtn"); assert.ok(b && b.textContent === "Share", "a Share button where the device has a share sheet");
+  b.click(); await wait(20);
+  assert.equal(w.__shared.title, "Rally Takes the Train"); assert.match(w.__shared.url, /utm_source=native_share/);
+  assert.ok(gtag.some((a) => a[1] === "share" && a[2].method === "native"));
+  d.querySelector('[data-rxp-share="copy"]').click(); await wait(20);
+  assert.match(w.__copied, /utm_source=copy_link/); assert.equal(d.querySelector('[data-rxp-share="copy"]').textContent, "Link copied");
+  console.log("ok popup share");
 }
 // a city guide: the page's own city wins, and "near you" stays out when it is about another city
 {
@@ -308,6 +339,7 @@ function browser(html, path, opt = {}) {
   assert.ok(!d.querySelector(".rxp-loc"), "no more asking once shared");
   assert.equal(w.localStorage.getItem("ke-city"), "Encinitas", "the site remembers the city");
   d.getElementById("rxp-em").value = "a@b.co"; d.querySelector(".rxp-b").click(); await wait(60);
+  assert.equal(posts[0].get("page_slug"), "denver-co"); assert.equal(posts[0].get("popup_page_type"), "christmas_events_city"); assert.equal(posts[0].get("city_edited"), "yes");
   assert.equal(posts[0].get("city"), "Encinitas"); assert.equal(posts[0].get("city_source"), "gps"); assert.equal(posts[0].get("location_shared"), "yes");
   const no = browser(popupInject(page(), "/our-story"), "/our-story", { resume: true, geo: null });
   await wait(80); no.d.querySelector(".rxp-pk").click(); await wait(20);

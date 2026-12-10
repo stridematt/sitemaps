@@ -11,13 +11,16 @@ GK = {'/california-events/orange-county/best-christmas-activities': 'oc', '/cali
       '/california-events/ventura-county/best-christmas-activities': 'vc',
       # pass 2 (Bay Area and the coast)
       '/california-events/east-bay/best-christmas-activities': 'eb', '/california-events/tri-valley/best-christmas-activities': 'tv',
-      '/california-events/monterey-bay/best-christmas-activities': 'mb'}
+      '/california-events/monterey-bay/best-christmas-activities': 'mb',
+      # pass 3: the state guide's own towns
+      '/california-events/best-christmas-activities': 'ca'}
 _RC = json.load(open(os.path.join(H, 'recheck.json'))) if os.path.exists(os.path.join(H, 'recheck.json')) else {'dropped': {}, 'carried': [], 'no_free': [], 'checked': '2026-12-09'}
 
 # pass 2 has its own recheck file; both are read here
-if os.path.exists(os.path.join(H, 'recheck2.json')):
-    _R2 = json.load(open(os.path.join(H, 'recheck2.json')))
-    _RC = dict(_RC, dropped={**_RC['dropped'], **_R2['dropped']}, carried=_RC['carried'] + _R2['carried'], no_free=_RC['no_free'] + _R2['no_free'])
+for _f in ('recheck2.json', 'recheck3.json'):
+    if os.path.exists(os.path.join(H, _f)):
+        _R2 = json.load(open(os.path.join(H, _f)))
+        _RC = dict(_RC, dropped={**_RC['dropped'], **_R2['dropped']}, carried=_RC['carried'] + _R2['carried'], no_free=_RC['no_free'] + _R2['no_free'])
 
 def recheck(x):
     if x['slug'] in _RC['dropped']: return None
@@ -28,7 +31,8 @@ def recheck(x):
 
 A = []
 _IMP = json.load(open(os.path.join(H, 'events_import.json')))
-if os.path.exists(os.path.join(H, 'events_import_p2.json')): _IMP.update(json.load(open(os.path.join(H, 'events_import_p2.json'))))
+for _f in ('events_import_p2.json', 'events_import_p3.json'):
+    if os.path.exists(os.path.join(H, _f)): _IMP.update(json.load(open(os.path.join(H, _f))))
 for _cp, _xs in _IMP.items():
     if _cp not in GK: continue
     for _x in filter(None, map(recheck, _xs)):

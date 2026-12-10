@@ -10790,6 +10790,9 @@ async function eveNoGoogle(resp, path) {
 __name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 9 2026: the Texas Waxahachie, Cedar Hill and Ellis County guide shifts while scrolling on phones (CLS 0.25 to 1.24 on
+  // three 390px loads; tools/regions/tx/phone-notes.md). Held from Google until fixed (state-autopilot section 7.7); its weekend page passed.
+  "/texas-events/waxahachie-cedar-hill/best-christmas-activities",
   // Dec 9 2026: the Alabama state guide's 2 new event pages stay held (event pages are never indexed: Google's scaled
   // content policy, Matt); Matt released the guide and its weekend page the same day
   "/christmas-events/victorian-front-porch-christmas-tour-opelika-al", "/christmas-events/holidays-on-the-plaza-tuscaloosa-al",
@@ -11047,7 +11050,7 @@ RTT_REDIRECTS["/christmas-events/alabama/this-weekend"] = "/alabama-events/best-
 Object.assign(VA_GUIDE_NAMES, { "/alabama-events/best-christmas-activities": "Alabama", "/alabama-events/north-alabama/best-christmas-activities": "Huntsville and North Alabama",
   "/alabama-events/mobile-gulf-coast/best-christmas-activities": "Mobile and the Gulf Coast", "/alabama-events/birmingham/best-christmas-activities": "Birmingham",
   "/alabama-events/montgomery/best-christmas-activities": "Montgomery" });
-var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|oregon|north-carolina)-events\//;   // states whose guides took in their town pages (crumbTidy)
+var GUIDE_STATE_RE = /\/(?:virginia|alabama|massachusetts|california|oregon|north-carolina|washington)-events\//;   // states whose guides took in their town pages (crumbTidy)
 function crumbTidy(html) {
   if (!html || !GUIDE_STATE_RE.test(html)) return html;
   const key = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
@@ -11205,6 +11208,16 @@ guardMerge("ca", {
   "/california-events/santa-rosa/best-christmas-activities": ["petaluma", "sonoma", "sebastopol", "windsor", "rohnert-park", "napa", "st-helena", "calistoga", "american-canyon", "vallejo", "benicia", "fairfield", "vacaville", "suisun-city", "ukiah"]
 });
 Object.assign(VA_GUIDE_NAMES, {"/california-events/east-bay/best-christmas-activities": "Oakland, Berkeley and the East Bay", "/california-events/tri-valley/best-christmas-activities": "Walnut Creek, Concord and the Tri-Valley", "/california-events/monterey-bay/best-christmas-activities": "Monterey Bay and Santa Cruz", "/california-events/san-francisco/best-christmas-activities": "San Francisco", "/california-events/san-jose/best-christmas-activities": "San Jose", "/california-events/santa-rosa/best-christmas-activities": "Santa Rosa"});
+/* Dec 9 2026 (state autopilot pass 3; docs/california-regions.md): the last 58 California town pages go to the
+   Sacramento, Fresno and Stockton city guides and the new state guide, and /christmas-events/california to the state guide,
+   each redirect waiting until its guide is live. */
+guardMerge("ca", {
+  "/california-events/sacramento/best-christmas-activities": ["roseville", "rocklin", "lincoln", "auburn", "grass-valley", "citrus-heights", "carmichael", "fair-oaks", "orangevale", "north-highlands", "rancho-cordova", "folsom", "el-dorado-hills", "placerville", "elk-grove", "galt", "davis", "woodland", "west-sacramento", "yuba-city", "sutter-creek"],
+  "/california-events/fresno/best-christmas-activities": ["clovis", "sanger", "reedley", "dinuba", "selma", "kingsburg", "fowler", "madera", "oakhurst", "visalia", "tulare", "exeter", "porterville", "hanford", "merced", "los-banos"],
+  "/california-events/stockton/best-christmas-activities": ["modesto", "lodi", "ripon", "manteca", "lathrop", "tracy"],
+  "/california-events/best-christmas-activities": ["bakersfield", "delano", "chico", "paradise", "redding", "eureka", "truckee", "indio", "palm-springs", "lancaster", "palmdale", "santa-clarita", "atascadero", "paso-robles", "san-luis-obispo"]
+}, "california", "/california-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, {"/california-events/best-christmas-activities": "California", "/california-events/sacramento/best-christmas-activities": "Sacramento", "/california-events/fresno/best-christmas-activities": "Fresno", "/california-events/stockton/best-christmas-activities": "Stockton"});
 Object.assign(VA_GUIDE_NAMES, {"/california-events/orange-county/best-christmas-activities": "Orange County", "/california-events/long-beach/best-christmas-activities": "Long Beach and the South Bay", "/california-events/san-gabriel-valley/best-christmas-activities": "Pasadena and the San Gabriel Valley", "/california-events/inland-empire/best-christmas-activities": "Rancho Cucamonga and the Inland Empire", "/california-events/north-county-san-diego/best-christmas-activities": "North County San Diego", "/california-events/chula-vista/best-christmas-activities": "Chula Vista and East County", "/california-events/ventura-county/best-christmas-activities": "Ventura County and Santa Barbara", "/california-events/los-angeles/best-christmas-activities": "Los Angeles", "/california-events/riverside/best-christmas-activities": "Riverside"});
 /* Dec 9 2026 (Matt, state autopilot; docs/oregon-regions.md): every Oregon town page goes to a region guide, the Portland
    city guide or the Oregon state guide, and /christmas-events/oregon to the state guide, each redirect waiting until its
@@ -11238,6 +11251,35 @@ Object.assign(VA_GUIDE_NAMES, { "/north-carolina-events/best-christmas-activitie
   "/north-carolina-events/concord-lake-norman/best-christmas-activities": "Concord and Lake Norman", "/north-carolina-events/raleigh/best-christmas-activities": "Raleigh",
   "/north-carolina-events/charlotte/best-christmas-activities": "Charlotte", "/north-carolina-events/durham/best-christmas-activities": "Durham",
   "/north-carolina-events/greensboro/best-christmas-activities": "Greensboro", "/north-carolina-events/winston-salem/best-christmas-activities": "Winston-Salem" });
+/* Dec 9 2026 (state autopilot; docs/washington-regions.md): Washington State's town pages and the old state page go to the
+   Washington guides, each redirect waiting until its guide is live (guardMerge). Seattle and Tacoma take their nearest suburbs;
+   Olympia, Vancouver and Spokane go to the state guide. Only the towns listed move: the "-wa" pages of Western Australia
+   (Perth, Mandurah, Bunbury) and Washington, DC (/christmas-events/washington-dc) are untouched. */
+guardMerge("wa", {
+  "/washington-events/seattle/best-christmas-activities": ["shoreline", "burien", "tukwila", "seatac"],
+  "/washington-events/tacoma/best-christmas-activities": ["lakewood", "puyallup", "bonney-lake", "federal-way"],
+  "/washington-events/eastside/best-christmas-activities": ["bellevue", "redmond", "kirkland", "issaquah", "sammamish", "mercer-island", "bothell", "woodinville", "kenmore", "snoqualmie", "north-bend"],
+  "/washington-events/north-sound/best-christmas-activities": ["everett", "edmonds", "lynnwood", "mill-creek", "mountlake-terrace", "mukilteo", "snohomish", "monroe", "marysville", "lake-stevens", "arlington", "oak-harbor", "bellingham"],
+  "/washington-events/south-king-county/best-christmas-activities": ["kent", "auburn", "renton", "covington", "maple-valley", "des-moines"],
+  "/washington-events/central-washington/best-christmas-activities": ["leavenworth", "yakima", "tri-cities", "kennewick", "pasco"],
+  "/washington-events/best-christmas-activities": ["olympia", "lacey", "vancouver", "camas", "washougal", "battle-ground", "yacolt", "longview", "spokane", "spokane-valley"]
+}, "washington", "/washington-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/washington-events/best-christmas-activities": "Washington", "/washington-events/eastside/best-christmas-activities": "Bellevue and the Eastside",
+  "/washington-events/north-sound/best-christmas-activities": "Everett and the North Sound", "/washington-events/south-king-county/best-christmas-activities": "Kent and South King County",
+  "/washington-events/central-washington/best-christmas-activities": "Leavenworth and Central Washington", "/washington-events/seattle/best-christmas-activities": "Seattle",
+  "/washington-events/tacoma/best-christmas-activities": "Tacoma" });
+/* Dec 9 2026 (Matt, state autopilot pass 1, the east; docs/pennsylvania-regions.md): 21 town pages in Chester, Delaware,
+   Montgomery and Bucks counties and the Lehigh Valley go to two region guides, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/pennsylvania and the rest of the state wait for pass 2. Kept apart from the other states'
+   blocks so concurrent state branches merge cleanly. */
+guardMerge("pa", {
+  "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": ["west-chester", "wayne", "malvern", "media", "chadds-ford", "kennett-square", "downingtown", "havertown", "king-of-prussia", "norristown", "abington", "lansdale", "pottstown", "doylestown", "new-hope", "levittown", "newtown", "perkasie"],
+  "/pennsylvania-events/lehigh-valley/best-christmas-activities": ["allentown", "bethlehem", "easton"]
+});
+Object.assign(VA_GUIDE_NAMES, { "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": "Philadelphia Suburbs",
+  "/pennsylvania-events/lehigh-valley/best-christmas-activities": "Allentown and the Lehigh Valley", "/pennsylvania-events/philadelphia/best-christmas-activities": "Philadelphia",
+  "/pennsylvania-events/lancaster/best-christmas-activities": "Lancaster", "/pennsylvania-events/pittsburgh/best-christmas-activities": "Pittsburgh" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:pennsylvania|"));   // Pennsylvania guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
@@ -11590,6 +11632,7 @@ __name(flagshipIndexable, "flagshipIndexable");
 /* Dec 8 2026 (Virginia regions): a new region guide is a flagship from the start, so it gets every guide feature while
    Matt reviews it, but it stays out of Google until he approves it. Remove a path here when its page is released. */
 var FLAGSHIP_HOLD = new Set([]);   // Dec 9 2026: Roanoke and the Blue Ridge, Northern Virginia, Hampton Roads, the Virginia state flagship, North Alabama, Mobile and the Gulf Coast and the Alabama state guide released
+FLAGSHIP_HOLD.add("/texas-events/waxahachie-cedar-hill/best-christmas-activities");   // Dec 9 2026: held with its RTT_NOINDEX line (phone check: shifts while scrolling)
 async function keepFlagshipIndexable(resp, path) {
   if (!resp || !EXT_PAGES.has(normPath(path)) || FLAGSHIP_HOLD.has(normPath(path))) return resp;
   const xr = resp.headers.get("x-robots-tag") || "";

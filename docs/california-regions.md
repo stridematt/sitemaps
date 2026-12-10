@@ -98,3 +98,29 @@ Santa Rosa cards saved (old blocks backed up), weekend pages 24 (East Bay), 22 (
 checked. The first visits to the new guides on www returned a cached 404 for about ten minutes after the posts went up.
 Phone check (`phone.json`): no overflow; layout shift 0.073 to 0.134 from the ad bar (site-wide, see pass 1); one 11px
 label, the Christmas Live badge (`rtl-mmc__live`), which is site-wide.
+
+## Pass 3: the Central Valley, the Sacramento area and the state guide (Dec 9 2026)
+
+58 town pages (`tools/regions/ca/split3.json`) and `/christmas-events/california`. Host recheck in `recheck3.json`:
+5 dropped, 16 carried, 19 changed to "No price listed by the host".
+
+| Guide | Address | Town pages it takes in | Cards |
+|---|---|---|---|
+| California (state guide) | `/california-events/best-christmas-activities` | Bakersfield, Delano, Chico, Paradise, Redding, Eureka, Truckee, Indio, Palm Springs, Lancaster, Palmdale, Santa Clarita, Atascadero, Paso Robles, San Luis Obispo, and `/christmas-events/california` | 40 own + 11 lead cards from the regions |
+| Sacramento (city guide) | existing | Roseville, Rocklin, Lincoln, Auburn, Grass Valley, Citrus Heights, Carmichael, Fair Oaks, Orangevale, North Highlands, Rancho Cordova, Folsom, El Dorado Hills, Placerville, Elk Grove, Galt, Davis, Woodland, West Sacramento, Yuba City, Sutter Creek | +37 (66) |
+| Fresno (city guide) | existing | Clovis, Sanger, Reedley, Dinuba, Selma, Kingsburg, Fowler, Madera, Oakhurst, Visalia, Tulare, Exeter, Porterville, Hanford, Merced, Los Banos | +37 (61) |
+| Stockton (city guide) | existing | Modesto, Lodi, Ripon, Manteca, Lathrop, Tracy | +12 (35) |
+
+The state guide's title, H1, description and weekend page count every California guide (`pool`). The Coachella Valley
+(6 upcoming events) and the Antelope Valley (9) were too small for their own guides. Search Console: the Bakersfield
+Christmas parade (~1,500 impressions) and the Paso Robles and Chico parades are over; "vine street paso robles" leads the
+weekend page. With pass 3 every California town page is on a guide.
+
+Pass 3 live Dec 9 (about 4:20 pm Pacific): the state guide created published from #982 (createGuide returned no id the
+first time and made no post; it was posted directly), the Sacramento, Fresno and Stockton cards saved (old blocks
+backed up), `/christmas-events/california` and the last town pages redirect. The state guide counts 829 activities,
+309 free; its weekend page 527 events. Phone check: CLS 0.047, no overflow; the 11px weekend label (`rtt-wkx__k`) is the
+same as on the Massachusetts state guide.
+
+Open: the state weekend page is about 8 MB (527 full cards), over the 2 MB Google reads and slow on phones. It needs a
+compact layout for pooled state pages (name, time, town, price and a link to the event's guide) before more big states.

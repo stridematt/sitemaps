@@ -29,6 +29,10 @@ export const G = {
     ev("b", "ravenswood-victorian-yuletide-livermore-ca", "Ravenswood Victorian Yuletide in Livermore", SUN("12:00", "16:00"), true, "Sunday, December 13, 2026", "94550", "Livermore")],
   "monterey-bay": [ev("a", "10th-annual-christmas-on-the-wharf-monterey-ca", "10th Annual Christmas on the Wharf in Monterey", SAT("17:00", ""), true, "Saturday, December 12, 2026", "93940", "Monterey"),
     ev("b", "winter-on-the-wharf-santa-cruz-ca", "Winter on the Wharf in Santa Cruz", SAT("14:00", "17:00"), true, "Saturday, December 12, 2026", "95060", "Santa Cruz")],
+  // pass 3: the state guide (its own towns; the pool adds every other guide's cards on the live site)
+  "california": [ev("a", "vine-street-christmas-victorian-showcase-paso-robles-ca", "Vine Street Christmas Victorian Showcase in Paso Robles", SAT("18:00", ""), true, "Saturday, December 12, 2026", "93446", "Paso Robles"),
+    ev("b", "53rd-annual-nor-christmas-parade-oildale-ca", "53rd Annual NOR Christmas Parade in Oildale", SAT("10:00", ""), true, "Saturday, December 12, 2026", "93308", "Oildale"),
+    ev("c", "a-very-merry-meriam-park-christmas-at-the-barn-chico-ca", "A Very Merry Meriam Park Christmas at The Barn in Chico", SAT("18:00", "20:00"), true, "Saturday, December 12, 2026", "95928", "Chico")],
 };
 const M = await import("../../src/index.js");
 export function runOne(k) {

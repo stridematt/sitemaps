@@ -1,14 +1,14 @@
 """Shared settings for the California region guides (Dec 9 2026, state autopilot pass 1, Southern California;
 docs/california-regions.md). The state guide comes in pass 3; until then the state link is the California events page."""
 import os, re, html as _H
-CA = dict(st='CA', state_name='California', state_hub='/christmas-events/california', folder='california-events',
+CA = dict(st='CA', state_name='California', state_hub='/california-events/best-christmas-activities', folder='california-events',
           tz='America/Los_Angeles', off='-08:00', checked='2026-12-09', today='2026-12-10',
           train=('/blog/christmas-train-ride-california', 'California Christmas train rides'),
           evdir=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'events'))
 G = '/california-events/{}/best-christmas-activities'
 LA, SD, RIV = G.format('los-angeles'), G.format('san-diego'), G.format('riverside')
 SF, SJ, SR, SAC = G.format('san-francisco'), G.format('san-jose'), G.format('santa-rosa'), G.format('sacramento')
-STATE = '/christmas-events/california'
+STATE = '/california-events/best-christmas-activities'
 NAMES = {'orange-county': 'Orange County', 'long-beach': 'Long Beach and the South Bay', 'san-gabriel-valley': 'Pasadena and the San Gabriel Valley',
          'inland-empire': 'Rancho Cucamonga and the Inland Empire', 'north-county-san-diego': 'North County San Diego',
          'chula-vista': 'Chula Vista and East County', 'ventura-county': 'Ventura County and Santa Barbara',
