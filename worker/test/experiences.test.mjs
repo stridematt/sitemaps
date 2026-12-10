@@ -54,6 +54,17 @@ for (const t of trips) {
   assert.ok(body.includes(`By ${t.provider.name}`), "operator is visible");
 }
 assert.ok(!trips.some((t) => /Train/.test(t.name)));
+// Dec 10 2026: ads and folded sections
+assert.equal((body.match(/data-id="viator-banner"/g) || []).length, 3, "Viator: one 728x90 under the search, two 120x600 rails");
+assert.equal((body.match(/banners\/banners\.js/g) || []).length, 1, "Viator script once");
+assert.ok(!/<ins class="adsbygoogle"/.test(body.replace(/<script[\s\S]*?<\/script>/g, "")), "AdSense units are added only when a section is opened");
+assert.ok(/<details class="rx-d" data-rx-sec="lights">/.test(body), "type sections are folded");
+assert.ok(/<li data-w="[a-z ]*" data-a="[a-z ]*"><article class="rx-card"/.test(body), "cards carry when and who for the filters");
+assert.ok(/data-rx-w="w"/.test(body) && /data-rx-a="date"/.test(body), "filter buttons");
+assert.equal(X.priceText({ price_text: "", price_low: 51, currency: "EUR", basis: "person" }), "From €51 a person");
+assert.equal(X.audience({ ages: "Adults 21 and up", price_text: "", name: "Lights, Bites & Drinks" }, new Set(["lights"])), "date");
+assert.ok(X.audience({ ages: "All ages", price_text: "$45 a person", name: "x" }, new Set(["lights"])).includes("little"));
+assert.equal(X.whenFlags("2026-12-10", ["2026-12-12", "2026-12-26"]), "w x c a");
 assert.ok(X.markdown(M).startsWith("# "));
 
 // Serving: noindex while EXP_INDEXABLE is false, slash redirect, markdown twin, thin data falls through.
