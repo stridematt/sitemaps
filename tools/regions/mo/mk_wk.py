@@ -6,6 +6,8 @@ G = '/missouri-events/{}/best-christmas-activities'
 STATE = '/missouri-events/best-christmas-activities'
 CITY = [('kansas-city', 'Kansas City'), ('st-louis', 'St. Louis'), ('springfield', 'Springfield')]
 REG = [('kansas-city-suburbs', "Lee's Summit and the Kansas City Suburbs")]
+# Dec 10 2026: `state` is the old state page, as Virginia and Alabama: wkCallout puts a "this weekend" box on the page named
+# there, linking the first guide that names it, so naming the state guide gave it the suburbs' weekend box
 TRAIN = ('/blog/christmas-train-ride-missouri', 'Christmas train rides in Missouri', 'The Polar Express in Branson and St. Louis, the Monett Holiday Express and more')
 # Dec 9 2026 (Matt, PR #984): every event page is noindex, so guides lead with the events people search by name; guideSkip
 # only keeps out events that are over or are train rides (those have their own ride pages).
@@ -98,7 +100,7 @@ export default {{
     return {json.dumps(c['areas'][0][0])}; }},
   order: {json.dumps([n for n, _ in c['areas']])},
   unit: "area",{pool}
-  hub: "{c['hub']}", lat: {c['lat']}, lng: {c['lng']}, r: {c['r']}, city: {json.dumps(c['inName'])}, metro: "{c['metro']}", state: "{STATE}",
+  hub: "{c['hub']}", lat: {c['lat']}, lng: {c['lng']}, r: {c['r']}, city: {json.dumps(c['inName'])}, metro: "{c['metro']}", state: "/christmas-events/missouri",
   hood: (pc, area) => area,
   intro: {json.dumps(c['intro'], ensure_ascii=False)},
   stay: {json.dumps({n: c['stayCity'] for n, _ in c['areas']})},
