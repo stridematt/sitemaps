@@ -134,6 +134,10 @@ export const FLAGSHIP_PAGES = [
   "/georgia-events/best-christmas-activities",
   "/kansas-events/johnson-county/best-christmas-activities",
   "/kansas-events/best-christmas-activities",
+  // Dec 10 2026: Louisiana (state autopilot): two region guides and the state guide (docs/louisiana-regions.md)
+  "/louisiana-events/northshore/best-christmas-activities",
+  "/louisiana-events/acadiana/best-christmas-activities",
+  "/louisiana-events/best-christmas-activities",
   "/connecticut-events/fairfield-county/best-christmas-activities",
   "/connecticut-events/new-haven-shoreline/best-christmas-activities",
   "/connecticut-events/best-christmas-activities",

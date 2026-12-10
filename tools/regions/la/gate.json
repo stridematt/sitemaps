@@ -1,0 +1,124 @@
+{
+ "st": "la",
+ "state": "Louisiana",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Mississippi",
+  "Arkansas",
+  "Texas"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "northshore": {
+   "file": "pages/northshore-guide.html",
+   "path": "/louisiana-events/northshore/best-christmas-activities",
+   "head": "christmas events slidell",
+   "wk_head": "christmas events this weekend slidell",
+   "h1": "Christmas Events in Slidell, Mandeville and the Northshore for Kids, Families and Couples (2026)"
+  },
+  "acadiana": {
+   "file": "pages/acadiana-guide.html",
+   "path": "/louisiana-events/acadiana/best-christmas-activities",
+   "head": "christmas events lafayette",
+   "wk_head": "christmas events this weekend lafayette",
+   "h1": "Christmas Events in Lafayette and Acadiana for Kids, Families and Couples (2026)"
+  },
+  "louisiana": {
+   "file": "pages/louisiana-guide.html",
+   "path": "/louisiana-events/best-christmas-activities",
+   "head": "christmas events louisiana",
+   "wk_head": "christmas events this weekend louisiana",
+   "h1": "Christmas Events in Louisiana for Kids, Families and Couples (2026)"
+  }
+ },
+ "existing_heads": {
+  "christmas train louisiana": "/blog/christmas-train-ride-louisiana",
+  "polar express louisiana": "/blog/christmas-train-ride-louisiana",
+  "polar express new orleans": "/christmas-train-rides/louisiana/polar-express-train-ride-new-orleans",
+  "christmas events new orleans": "/louisiana-events/new-orleans/best-christmas-activities",
+  "christmas events baton rouge": "/louisiana-events/baton-rouge/best-christmas-activities",
+  "christmas events shreveport": "/louisiana-events/shreveport/best-christmas-activities",
+  "celebration in the oaks": "/christmas-events/celebration-in-the-oaks-new-orleans-la",
+  "louisiana lights baton rouge": "/christmas-events/louisiana-lights-baton-rouge-la",
+  "timber ridge natchitoches": "/christmas-events/timber-ridge-old-fashioned-christmas-natchitoches-la",
+  "christmas under the stars slidell": "/christmas-events/christmas-under-the-stars-slidell-la",
+  "prien lake mall santa": "/christmas-events/santa-photos-at-prien-lake-mall-lake-charles-la",
+  "christmas cookie crawl ruston": "/christmas-events/christmas-cookie-crawl-in-downtown-ruston-la"
+ },
+ "new_events": [
+  "noel-acadien-au-village-lafayette-la",
+  "holiday-light-safari-at-the-alexandria-zoo-la"
+ ],
+ "towns": [
+  "alexandria",
+  "bossier-city",
+  "chalmette",
+  "covington",
+  "gretna",
+  "hammond",
+  "haughton",
+  "houma",
+  "kenner",
+  "lafayette",
+  "lake-charles",
+  "laplace",
+  "madisonville",
+  "mandeville",
+  "metairie",
+  "minden",
+  "monroe",
+  "morgan-city",
+  "natchitoches",
+  "new-iberia",
+  "ruston",
+  "slidell"
+ ],
+ "merge": {
+  "/louisiana-events/new-orleans/best-christmas-activities": [
+   "metairie",
+   "kenner",
+   "gretna",
+   "chalmette",
+   "laplace"
+  ],
+  "/louisiana-events/shreveport/best-christmas-activities": [
+   "bossier-city",
+   "haughton",
+   "minden"
+  ],
+  "/louisiana-events/northshore/best-christmas-activities": [
+   "slidell",
+   "mandeville",
+   "covington",
+   "madisonville",
+   "hammond"
+  ],
+  "/louisiana-events/acadiana/best-christmas-activities": [
+   "lafayette",
+   "new-iberia",
+   "morgan-city",
+   "houma",
+   "lake-charles"
+  ],
+  "/louisiana-events/best-christmas-activities": [
+   "natchitoches",
+   "monroe",
+   "ruston",
+   "alexandria"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/al/pages",
+  "tools/regions/tx/pages"
+ ],
+ "allow_magic": [
+  "Kenner&rsquo;s Magical Christmas Village",
+  "Kenner's Magical Christmas Village",
+  "Magical Christmas Village",
+  "kenners-magical-christmas-village",
+  "Coca-Cola Christmas: A Month of Magic",
+  "make-magic-reindeer-food",
+  "a-month-of-magic"
+ ],
+ "allow_names": []
+}
