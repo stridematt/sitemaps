@@ -375,7 +375,16 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | The importer dropped the Longmont parade (its event page had no about text) and two events that share a host page and first date with another card. | Read `events_left.json` for "missing town, text or host link" and "already on a guide", and restore real events in `ev_extra.py` (write the text from the host). |
 | The same event had two event pages (the town's and the chamber's). | Scan the cards for the same town, first date and name words before building (`_DUP` in `ev_co_all.py`). |
 | A card's host link was a FareHarbor booking page without the affiliate code. | `ev_co_all.py` adds the code to every FareHarbor host link; the gate's FareHarbor check catches the rest. |
-## 15. Learnings (Maryland, Dec 10 2026)
+
+## 15. Learnings (Wisconsin pass 1, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| The live guides counted two more free events than the build: the free fix set `editions.is_free` only, and the Worker reads `page_detail.is_free` (the `events` view). | A no_free card needs `UPDATE page_detail SET is_free=NULL ...` as well as the editions line (Pennsylvania's file has both). |
+| A weekend `short` of "Madison" failed the North Alabama test: Madison, Alabama is in that page's FAQ. | Run every `wk-city-*` test before the PR, and pick a `short` no other weekend page uses as a town ("Madison area"). |
+| The built-in browser's script context and tabs are shared with other agents: a tab variable and the helper were replaced mid-run. | Open your own tab, use prefixed variable names, and reload the helper in your tab before each write. |
+
+## 16. Learnings (Maryland, Dec 10 2026)
 
 | What happened | Rule now |
 |---|---|

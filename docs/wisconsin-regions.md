@@ -64,7 +64,10 @@ Madison", "Rotary Botanical Gardens Holiday Light Show in Janesville"; the landm
 | Pass 1 download, import, host recheck | done Dec 9 |
 | Pass 1 guides, Milwaukee cards, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages after publishing) |
 | Pass 1 PR | #1005, opened Dec 9 |
-| Pass 1 SQL, publish, live and phone checks | after Matt merges and runs `wi-pass1.sql` |
+| Pass 1 SQL, publish | done Dec 10: #1005 merged, `wi-pass1.sql` run (D1: the 33 town pages `gone`, the four guide rows live); the three guides created published from main at `cdd4ee3` (cloned from the Milwaukee guide, no tags; each answered 200 on `?format=json`); Milwaukee saved with 53 cards after its stored block was checked identical to the one the cards were built on (SHA-256 of the block) and backed up to IndexedDB (`rtt-sqsp-sync`, store `backups`, key `6b11eb3f6c59372f3e808eb2@1796338655628`) |
+| Pass 1 live check | done Dec 10, about 25 minutes after publishing: every guide and weekend page 200 with no `x-robots-tag` and no noindex meta; weekend pages opened twice; titles, H1s and descriptions as in the head-term table (Madison 22 events this weekend, Green Bay 14, Janesville 11); breadcrumbs Wisconsin > guide; redirects checked: madison, verona, appleton, lake-geneva and brookfield/this-weekend land on their guides; the Elm Grove card is live on Milwaukee |
+| Pass 1 phone check | done Dec 10 at 390px (`phone.json`): CLS 0 to 0.001 on all six pages, nothing wider than the screen, no text under 12px; gate 11 of 11 |
+| Pass 1 free flags | Dec 10: Madison showed 7 free (built 5) and Green Bay 7 (built 6). `wi-pass1.sql` set `editions.is_free` to NULL for the four no_free cards, but the Worker's card check reads `page_detail.is_free` (the `events` view). `wi-pass1-free.sql` sets those to NULL too; Matt runs it. Every state's free fix needs both tables (Pennsylvania's file has both) |
 | Pass 2 (state guide, the west and the Dells, Kenosha and Racine, `/christmas-events/wisconsin`) | to do |
 
 ## After the SQL runs (pass 1)
