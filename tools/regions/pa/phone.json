@@ -1,0 +1,35 @@
+{
+ "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities": [
+  {
+   "cls": 0.049,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0.006,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/pennsylvania-events/lehigh-valley/best-christmas-activities": [
+  {
+   "cls": 0.006,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.006,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/pennsylvania-events/lehigh-valley/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.006,
+   "wide": 0,
+   "small": []
+  }
+ ]
+}
