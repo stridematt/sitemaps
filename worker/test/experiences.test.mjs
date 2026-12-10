@@ -6,7 +6,7 @@ const NOW = Date.parse("2026-12-10T19:00:00Z");
 const base = "2026-12-01";
 const mask = "0".repeat(8) + "1".repeat(30) + "0".repeat(52); // open Dec 9 to Jan 7
 const row = (id, o = {}) => ({
-  id, provider: "fareharbor", name: "Exp " + id, operator: "op" + id, place: "Austin", cc: "US", tz: "America/Chicago",
+  id, provider: "fareharbor", name: "Exp " + id, operator: "op" + id, place: "Austin", cc: "US", region: "TX", lat: 30.3, lng: -97.7, tz: "America/Chicago",
   city_path: "/texas-events/austin/best-christmas-activities", kinds: "lights", ages: "All ages", duration: "1 hour", basis: "person",
   price_text: "$45 a person", currency: "USD", blurb: "A one-hour boat ride past the lakeside estates and the bridge lights.", image: "",
   cta: "", tier: "reviewed", base, mask, open_days: 30, price_low: 45, checked_at: "2026-12-10T18:00:00Z", fails: 0, pstatus: "on", pfails: 0, ...o,
@@ -32,6 +32,9 @@ assert.ok(!/Santa Express Train/.test(body));
 assert.equal((body.match(/<h1/g) || []).length, 1);
 assert.ok(body.includes('href="/christmas-train-rides"'), "links to the trains guide");
 assert.ok(body.includes('href="/texas-events/austin/best-christmas-activities"'), "links to city guides");
+assert.ok(body.includes('>More in Austin</a>'), "every card links its city guide");
+assert.ok(/<details class="rx-grp"><summary><b>Texas<\/b>/.test(body), "directory groups US guides by state");
+assert.ok(/experiences by city:<\/p>/.test(body), "each section lists its top cities");
 assert.ok(/rel="sponsored nofollow noopener"/.test(body));
 assert.ok(!/[–—]|!\s|magical/i.test(body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "")), "voice: no dashes, exclamation marks or 'magical'");
 assert.equal(M.picks[0].id, "fareharbor:a:3", "picks lead with real clicks");
@@ -63,6 +66,17 @@ try {
   r = await X.expServe(req("/experiences.md"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
   assert.match(r.headers.get("content-type"), /markdown/);
   assert.equal(r.headers.get("x-robots-tag"), "noindex");
+  // near you: approximate location from request.cf, never trains, one per operator, links the city guide
+  const nreq = new Request("https://www.rallytakesthetrain.com/experiences/near.json");
+  Object.defineProperty(nreq, "cf", { value: { latitude: "30.27", longitude: "-97.74", city: "Austin" } });
+  r = await X.expServe(nreq, { OFFERS_DB: db(rows.concat(rows.slice(0, 1).map((o) => ({ ...o, id: "fareharbor:t:9", name: "Austin Santa Train", kinds: "santa train", lat: 30.27, lng: -97.74 })))) }, ctx, { mdShell });
+  const nj = await r.json();
+  assert.equal(r.headers.get("cache-control"), "private, max-age=600");
+  assert.equal(nj.where, "Austin");
+  assert.ok(nj.offers.length > 0 && nj.offers.length <= 6);
+  assert.ok(!nj.offers.some((o) => /Train/.test(o.name)), "no trains near you either");
+  assert.equal(nj.guide.path, "/texas-events/austin/best-christmas-activities");
+  X.expReset();
   r = await X.expServe(req("/experiences"), { OFFERS_DB: db(rows.slice(0, 10)) }, ctx, { mdShell });
   assert.equal(r, null, "thin data with no last good copy falls through");
 } finally { Date.now = realNow; }
