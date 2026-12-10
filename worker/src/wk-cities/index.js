@@ -176,6 +176,10 @@ import coloradoCo from "./colorado-co.js";
 import eastValleyAz from "./east-valley-az.js";
 import westValleyAz from "./west-valley-az.js";
 import arizonaAz from "./arizona-az.js";
+// Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
+import westMetroMn from "./west-metro-mn.js";
+import southMetroMn from "./south-metro-mn.js";
+import minnesotaMn from "./minnesota-mn.js";
 
 export const WK_CITIES = [
   akronOh,
@@ -337,3 +341,5 @@ WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
 WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
 // Dec 10 2026: Ohio pass 2 region guides, Dayton and Toledo (docs/ohio-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(daytonAreaOh, toledoAreaOh);
+// Dec 10 2026: Minnesota region guides and the state guide (docs/minnesota-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(westMetroMn, southMetroMn, minnesotaMn);

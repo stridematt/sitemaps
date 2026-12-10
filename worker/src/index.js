@@ -11545,6 +11545,22 @@ Object.assign(VA_GUIDE_NAMES, { "/new-york-events/nyc-boroughs/best-christmas-ac
   "/new-york-events/long-island/best-christmas-activities": "Long Island",
   "/new-york-events/westchester-hudson-valley/best-christmas-activities": "Westchester and the Hudson Valley" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-york|"));   // New York guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Minnesota in one pass; docs/minnesota-regions.md): 53 town pages go to the Saint Paul city
+   guide (its northern and eastern suburbs), two Twin Cities region guides (west and northwest metro, south metro) and the state
+   guide (Duluth, Rochester, Saint Cloud and greater Minnesota), each redirect waiting until its guide is live (guardMerge).
+   /christmas-events/minnesota goes to the state guide. Minneapolis and Saint Paul's own town pages moved to their guides
+   earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("mn", {
+  "/minnesota-events/saint-paul/best-christmas-activities": ["roseville", "shoreview", "white-bear-lake", "woodbury", "oakdale", "stillwater", "blaine", "lino-lakes", "new-brighton"],
+  "/minnesota-events/west-metro/best-christmas-activities": ["minnetonka", "chanhassen", "chaska", "eden-prairie", "golden-valley", "saint-louis-park", "plymouth", "delano", "maple-grove", "rogers", "new-hope", "crystal", "brooklyn-park", "elk-river", "ramsey", "anoka", "andover", "coon-rapids", "champlin", "big-lake"],
+  "/minnesota-events/south-metro/best-christmas-activities": ["bloomington", "eagan", "burnsville", "apple-valley", "lakeville", "farmington", "rosemount", "inver-grove-heights", "south-saint-paul", "west-saint-paul", "hastings", "cottage-grove", "shakopee", "savage", "prior-lake", "edina"],
+  "/minnesota-events/best-christmas-activities": ["duluth", "rochester", "saint-cloud", "faribault", "northfield", "austin", "deerwood", "taylors-falls"]
+}, "minnesota", "/minnesota-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/minnesota-events/best-christmas-activities": "Minnesota",
+  "/minnesota-events/west-metro/best-christmas-activities": "Minnetonka, Chaska and the West Metro",
+  "/minnesota-events/south-metro/best-christmas-activities": "Eagan, Bloomington and the South Metro",
+  "/minnesota-events/minneapolis/best-christmas-activities": "Minneapolis", "/minnesota-events/saint-paul/best-christmas-activities": "Saint Paul" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:minnesota|"));   // Minnesota guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
