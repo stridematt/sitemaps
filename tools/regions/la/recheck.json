@@ -1,0 +1,39 @@
+{
+ "checked": "2026-12-10",
+ "note": "Dec 10 2026 host recheck (host_fetch.py, one page every 3 seconds; raw results in host_checks.json). Dropped: the host shows the event sold out. no_free: the host page loaded and no longer says free. carried: the page could not be read by script (403, 503, a redirect, a booking widget) or printed none of the upcoming dates; each keeps its event page check. Every other card is verified on Dec 10. The Natchitoches festival schedule shows CANCELED for the December 10 wakeboarding Santa only (low water); the Lighted Boat Parade on December 12 is still listed. Twinkle on the Tchefuncte and Christmas in Covington were read through Firecrawl (their tourism pages answer 403 to a plain fetch): Twinkle moved to December 19, and ev_la_all.py carries the new date. Also no_free: four parades and screenings the event pages called free on their own inference or from a free entry for parade floats (Bogalusa, Golden Meadow, Patterson); their hosts print no spectator price. The Berwick Rudolph evening is listed \"Free to attend\" on the Cajun Coast calendar (read in full on Dec 10), so it stays free.",
+ "dropped": {
+  "pictures-with-santa-at-the-hotel-monroe-la": "The Hotel Monroe event page on Eventbrite shows Sold out (Dec 10 recheck)",
+  "the-nutcracker-by-the-louisiana-academy-of-performing-arts-covington-la": "LAAPA event page on Eventbrite shows Sold out (Dec 10 recheck)"
+ },
+ "no_free": [
+  "bogalusa-annual-lighted-christmas-parade-la",
+  "christmas-past-festival-on-girod-street-in-old-mandeville-la",
+  "golden-meadow-christmas-boat-parade-la",
+  "harahan-crafts-for-kids-holiday-beading-ornaments-activity-la",
+  "kitchen-kids-christmas-gumbo-cookie-party-terrytown-la",
+  "patterson-christmas-parade-la"
+ ],
+ "carried": [
+  "a-christmas-story-the-musical-at-slidell-little-theatre-la",
+  "a-very-merry-grinch-spectacular-at-30-by-ninety-theatre-mandeville-la",
+  "believe-lights-the-night-at-shreveport-aquarium-la",
+  "christmas-at-terrabella-tree-lighting-and-holiday-marketplace-covington-la",
+  "christmas-in-roseland-at-the-american-rose-center-shreveport-la",
+  "cookies-and-cocoa-with-santa-at-rocknbowl-lafayette-la",
+  "cookies-and-tea-with-santa-at-the-partea-room-minden-la",
+  "covington-by-candlelight-at-covington-trailhead-la",
+  "holidays-at-audubon-zoo-papa-noel-new-orleans-la",
+  "hollis-express-train-and-christmas-tree-farm-minden-la",
+  "jingle-and-paint-kids-christmas-paint-party-at-kj-slumbers-slidell-la",
+  "krewe-of-kringle-golf-cart-parade-slidell-la",
+  "minden-ice-rink-at-the-civic-center-la",
+  "nola-christmasfest-new-orleans-la",
+  "presents-on-pearl-minden-la",
+  "reindeer-trails-christmas-light-park-in-greenwood-la",
+  "santa-photos-at-prien-lake-mall-lake-charles-la",
+  "santa-photos-with-abbyphoto-at-pontchartrain-yacht-club-mandeville-la",
+  "santas-wonderland-at-bass-pro-shops-bossier-city-la",
+  "skating-on-the-river-baton-rouge-la",
+  "st-charles-parish-toy-and-gift-event-at-dufresne-community-center-luling-la"
+ ]
+}
