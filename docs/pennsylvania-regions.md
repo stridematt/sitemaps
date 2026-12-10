@@ -84,6 +84,7 @@ other places and do not count.
 | Pass 1 guides, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages after publishing) |
 | Pass 1 PR, SQL, publish, live check | done Dec 9: #986 merged, SQL run, both guides created published from #992's commit (no drafts, no tags); guides, weekend pages (twice) and town redirects checked live; event pages answer `noindex` |
 | Pass 1 follow-up | done Dec 9: #992 (guides lead with Wild Lights and Coca-Cola Park Illumination after #984; rebuilt with main's builder) |
+| Pass 1 free flags | Dec 9: the live guides said 9 and 5 free, not 4 and 2. The Worker adds a Free tag from `editions.is_free`, and eight event pages were stored as free while their hosts no longer say free (the `no_free` list in `recheck.json`). `tools/regions/pa/pa-pass1-free.sql` sets those flags to NULL; Matt runs it. Lesson for every state: when a recheck marks a card no_free, its D1 flag has to change too, or the Worker puts the Free tag back |
 | Pass 1 phone check | done Dec 9 at 390px (`tools/regions/pa/phone.json`): every page CLS 0.006 to 0.049, nothing wider than the screen, no text under 12px; gate 11 of 11. The very first load of each new guide measured CLS 0.79 and 1.33 at the day plans, while the edge copy was cold; every later load measured 0.05 or less, so it is not in phone.json. The known site-wide shrink of the Top picks box (`nav#rtt-big`) while scrolling did not show in these runs |
 | Pass 2 | to do |
 
