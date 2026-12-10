@@ -24,8 +24,9 @@ export default {
     if (A4.includes(z)) return "The East Suburbs";
     if (A5.includes(z)) return "Covington and Newport";
     if (A6.includes(z)) return "Erlanger and Independence";
+    if (/^450(0[45]|1[1-5]|3[2-9]|4[0-4]|5[0-6]|6[1-9])$/.test(z)) return "Hamilton, Middletown and Lebanon";   // Dec 10 2026: Butler and Warren county towns the Ohio merge brought here
     return "Beyond Cincinnati"; },
-  order: ["Downtown and Over-the-Rhine", "The West End and Union Terminal", "Uptown and the Zoo", "The North and West Suburbs", "The East Suburbs", "Covington and Newport", "Erlanger and Independence", "Beyond Cincinnati"],
+  order: ["Downtown and Over-the-Rhine", "The West End and Union Terminal", "Uptown and the Zoo", "The North and West Suburbs", "The East Suburbs", "Covington and Newport", "Erlanger and Independence", "Hamilton, Middletown and Lebanon", "Beyond Cincinnati"],
   unit: "area",
   // r 0.35 reaches Hamilton, Harrison and Independence. metro "cincinnati" has no TR_METROS page on purpose: 3 Christmas train rides within 100 miles this season, under TR_METRO_MIN
   hub: "cincinnati-oh", lat: 39.1031, lng: -84.512, r: 0.35, city: "Cincinnati", metro: "cincinnati", state: "/christmas-events/ohio",

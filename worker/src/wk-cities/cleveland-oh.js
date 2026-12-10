@@ -22,8 +22,13 @@ export default {
     if (A3.includes(z)) return "The East Side";
     if (A4.includes(z)) return "The West Side and the Zoo";
     if (A5.includes(z)) return "Independence and the South Suburbs";
+    // Dec 10 2026 (Ohio state autopilot): the suburbs the merge brought onto this guide get their own areas
+    if (["44118", "44120", "44121", "44122", "44124", "44143"].includes(z)) return "The East Side";
+    if (["44022", "44023", "44057", "44060", "44077", "44092", "44094", "44095"].includes(z)) return "Lake County and Chagrin Falls";
+    if (/^440(1[12]|3[5-9]|5[2-5])$/.test(z)) return "Lorain County";
+    if (/^441(0[67]|1[67]|2[69]|3[0-8]|4[0-79])$/.test(z) || /^440(17|70)$/.test(z)) return "The West and South Suburbs";
     return "Beyond Cleveland"; },
-  order: ["Downtown and Tower City", "Playhouse Square and Midtown", "University Circle", "The East Side", "The West Side and the Zoo", "Independence and the South Suburbs", "Beyond Cleveland"],
+  order: ["Downtown and Tower City", "Playhouse Square and Midtown", "University Circle", "The East Side", "The West Side and the Zoo", "Independence and the South Suburbs", "The West and South Suburbs", "Lorain County", "Lake County and Chagrin Falls", "Beyond Cleveland"],
   unit: "area",
   // r 0.2 keeps the page to Cleveland and its inner suburbs (Akron has its own page); metro "cleveland" is a TR_METROS page
   hub: "cleveland-oh", lat: 41.4993, lng: -81.6944, r: 0.2, city: "Cleveland", metro: "cleveland", state: "/christmas-events/ohio",

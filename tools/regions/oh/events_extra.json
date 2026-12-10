@@ -1,0 +1,310 @@
+{
+ "/ohio-events/best-christmas-activities": [
+  {
+   "slug": "childrens-gingerbread-house-decorating-mansfield-oh",
+   "raw_name": "Children’s Gingerbread House Decorating",
+   "town": "Mansfield",
+   "tag": "Gingerbread workshop",
+   "venue": "Kingwood Center Gardens",
+   "street": "50 N. Trimble Rd.",
+   "loc": "Mansfield",
+   "zip": "44906",
+   "d": [
+    [
+     "2026-12-13",
+     "14:00",
+     "15:15",
+     ""
+    ]
+   ],
+   "when": "Sunday, December 13, 2026, from 2 pm to 3:15 pm",
+   "cost": "$40 non-member, $30 member, covers one house for up to two children and one adult",
+   "free": false,
+   "ages": "Kids with an adult",
+   "body": [
+    "Kids build and decorate a fully edible gingerbread house at Kingwood Center Gardens, with gingerbread baked by 5 Points Bakery, royal icing and candies. Kingwood says to bring extra candy from home to make the house your own.",
+    "One ticket covers up to two children and one adult working on one house together, and it includes admission to the gardens. An extra adult is $5 for non-members."
+   ],
+   "tip": "Bring a small bag of extra candy and wear clothes that can handle royal icing. Register early, since each ticket includes supplies for only one house.",
+   "host": [
+    "Kingwood Center Gardens",
+    "https://kingwoodcenter.org/event/childrens-gingerbread-house-decorating/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Children&rsquo;s Gingerbread House Workshop at Kingwood",
+   "ty": "crafts market",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "50 N. Trimble Rd., Mansfield, OH 44906",
+   "from": "/christmas-events/mansfield-oh"
+  },
+  {
+   "slug": "pnc-festival-of-lights-cincinnati-oh",
+   "raw_name": "PNC Festival of Lights",
+   "town": "Cincinnati",
+   "tag": "Holiday lights",
+   "venue": "Cincinnati Zoo and Botanical Garden",
+   "street": "3400 Vine St",
+   "loc": "Cincinnati",
+   "zip": "45220",
+   "d": [
+    [
+     "2026-11-19",
+     "16:00",
+     "",
+     "2027-01-03"
+    ]
+   ],
+   "when": "Thursday, November 19, 2026 to Sunday, January 3, 2027 (nightly except Nov 26, Dec 24 and Dec 25; until 10 pm Fri, Sat and Dec 20 to 31), 4 to 9 pm",
+   "cost": "Included with zoo admission",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The zoo is closed on Thanksgiving, Christmas Eve and Christmas Day. Kids can hunt for Fiona fairy statues in Fiona&rsquo;s Fairyland, see 65 oversized animal lanterns, watch the Wild Lights Show on Swan Lake and catch the Madcap Puppet Show at 6:30, 7:30 and 8:30 pm.",
+    "Santa&rsquo;s Village offers visits and photos every day from 4 pm through December 23, which is the last night to see him. A sensory friendly Santa program is also offered. Festival entry is included with zoo admission, while the North Polar Express train and the carousel cost extra for non members. S&rsquo;mores stations and a Happy Zoo Year party on December 31 round out the season."
+   ],
+   "tip": "December 23 is the last night to see Santa. Puppet shows do not run Nov 26, Dec 24 or Dec 25.",
+   "host": [
+    "Cincinnati Zoo and Botanical Garden",
+    "https://cincinnatizoo.org/events/festival-of-lights/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "PNC Festival of Lights in Cincinnati",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "3400 Vine St, Cincinnati, OH 45220",
+   "from": "/ohio-events/best-christmas-activities"
+  },
+  {
+   "slug": "wildlights-powell-oh",
+   "raw_name": "Wildlights",
+   "town": "Powell",
+   "tag": "Holiday lights",
+   "venue": "Columbus Zoo and Aquarium",
+   "street": "4850 W Powell Rd",
+   "loc": "Powell",
+   "zip": "43065",
+   "d": [
+    [
+     "2026-11-20",
+     "17:00",
+     "",
+     "2027-01-03"
+    ]
+   ],
+   "when": "Friday, November 20, 2026 to Sunday, January 3, 2027 (nightly; open until 10 pm Fridays and Saturdays), 5 to 9 pm",
+   "cost": "Included with zoo admission or membership",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Lights are on from 5 to 9 pm Sunday through Thursday and until 10 pm on Fridays and Saturdays, and the zoo itself is open from noon to 5 pm during the season.",
+    "Santa spends the season in the Polar Frontier area of the zoo, and the zoo notes he is not available for photos after December 23. Families who want a closer visit can choose the upgraded Wildlights Reindeer Experience, which includes time with Santa. Wildlights entry is included with regular zoo admission or a zoo membership, with tickets sold on the zoo&rsquo;s hours and rates page."
+   ],
+   "tip": "Plan a Santa photo before December 23. Tickets are sold through the zoo&rsquo;s Hours and Rates page.",
+   "host": [
+    "Columbus Zoo and Aquarium",
+    "https://www.columbuszoo.org/wildlights"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Wildlights in Powell",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "4850 W Powell Rd, Powell, OH 43065",
+   "from": "/ohio-events/best-christmas-activities"
+  },
+  {
+   "slug": "wild-winter-lights-presented-by-nopec-cleveland-oh",
+   "raw_name": "Wild Winter Lights Presented by NOPEC",
+   "town": "Cleveland",
+   "tag": "Holiday lights",
+   "venue": "Cleveland Metroparks Zoo, Cleveland Metroparks Zoo",
+   "street": "",
+   "loc": "Cleveland",
+   "zip": "",
+   "d": [
+    [
+     "2026-11-18",
+     "17:00",
+     "",
+     "2026-12-30"
+    ]
+   ],
+   "when": "Wednesday, November 18, 2026 to Wednesday, December 30, 2026 (select evenings, not Thanksgiving, Christmas Eve, Christmas Day, New Year&rsquo;s Eve or New Year&rsquo;s Day), 5 to 9 pm",
+   "cost": "Walk-through from $24 to $30 per person, under 2 free",
+   "free": false,
+   "ages": "All ages, under 2 free",
+   "body": [
+    "Wild Winter Lights returns to Cleveland Metroparks Zoo for an eighth year on select evenings from Wednesday, November 18 through Wednesday, December 30, 2026, from 5 to 9 pm. The zoo is lit with more than 1.5 million lights, including Twinkly Trail, Glittering Galaxy, Winter Fairytale and Gingerbread Lane.",
+    "Families can meet Santa at Santa&rsquo;s North Pole Lodge and have a photo taken, watch a musical light show with a 50-foot tree, and ride the carousel for free. Walk-through tickets cost $24 to $30 per person depending on membership and when you buy, and children under 2 are free. Drive-through evenings are $49 to $59 per vehicle. It does not run on Thanksgiving, Christmas Eve, Christmas Day, New Year&rsquo;s Eve or New Year&rsquo;s Day."
+   ],
+   "tip": "Buy in advance online for the lowest price, since walk-up tickets cost more and check which nights are walk-through or drive-through.",
+   "host": [
+    "Cleveland Metroparks Zoo",
+    "https://www.clevelandmetroparks.com/zoo/program-events/wild-winter-lights-presented-by-nopec"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Wild Winter Lights Presented by NOPEC in Cleveland",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "Cleveland, OH ",
+   "from": "/ohio-events/best-christmas-activities"
+  },
+  {
+   "slug": "wild-lights-akron-oh",
+   "raw_name": "Wild Lights",
+   "town": "Akron",
+   "tag": "Holiday lights",
+   "venue": "Akron Zoo",
+   "street": "500 Edgewood Ave",
+   "loc": "Akron",
+   "zip": "44307",
+   "d": [
+    [
+     "2026-11-20",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-11-21",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-11-27",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-11-28",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-04",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "17:00",
+     "21:00",
+     ""
+    ]
+   ],
+   "when": "Fri November 20, Sat November 21, Fri November 27, Sat November 28, Fri December 4, Sat December 5, Fri December 11, Sat December 12, Sun December 13, Fri December 18, Sat December 19, Sun December 20, Mon December 21, Tue December 22, Wed December 23, Sat December 26 and Sun December 27, 2026, 5 to 9 pm",
+   "cost": "Adults $20 to $27, children $16 to $23, member children free",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Families can warm up with hot beverages and goodies along the way. The event runs from 5 to 9 pm on select nights between November 20 and December 27, so check the date list before you go.",
+    "For something extra, the zoo offers a Santa Express Tour: a 40 minute, elf-led golf cart tour before the gates open to the public, s&rsquo;mores and cocoa vouchers, a glow stick and a private 15 minute meet-and-greet with Santa. A Wild Lights Safari Tour with an educational elf guide is also available. The zoo is also planning its first Zoothing Wild Lights date for guests who prefer fewer crowds and less noise, with separate tickets."
+   ],
+   "tip": "Library passes are not valid for Wild Lights. The Santa Express and Safari tours must be reserved at least 48 hours in advance.",
+   "host": [
+    "Akron Zoo",
+    "https://www.akronzoo.org/wild-lights"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Wild Lights in Akron",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "500 Edgewood Ave, Akron, OH 44307",
+   "from": "/ohio-events/best-christmas-activities"
+  },
+  {
+   "slug": "castle-noel-medina-oh",
+   "raw_name": "Castle Noel",
+   "town": "Medina",
+   "tag": "Christmas event",
+   "venue": "Castle Noel",
+   "street": "260 S Court St",
+   "loc": "Medina",
+   "zip": "44256",
+   "d": [
+    [
+     "2026-11-27",
+     "",
+     "",
+     "2026-12-23"
+    ]
+   ],
+   "when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (Holiday hours run from November 21 to December 23, 2026 and vary from week to week. Reservations are required. Closed Thanksgiving Day and Christmas Eve.)",
+   "cost": "$29.95 adults",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Castle Noel is a year-round Christmas attraction on the Medina square, and its holiday hours run from November 21 to December 23, 2026. Guests tour the castle in small groups of up to 15 people, and reservations are required.",
+    "Public tours cost $29.95, with Seniors and Military saving $1 on arrival, and $25.95 for children 12 and under. Babies worn in a carrier are free. Large strollers should stay in the car. The castle is closed on Thanksgiving Day and Christmas Eve, so we list it from Friday, November 27 through Wednesday, December 23."
+   ],
+   "tip": "Pick your date and time on the castle booking calendar first, since each slot sells out and hours change from week to week.",
+   "host": [
+    "Castle Noel",
+    "https://castlenoel.com/hours/"
+   ],
+   "checked": "2026-11-26",
+   "ld_free": false,
+   "n": "Castle Noel in Medina",
+   "ty": "outing",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "260 S Court St, Medina, OH 44256",
+   "from": "/ohio-events/best-christmas-activities"
+  }
+ ]
+}

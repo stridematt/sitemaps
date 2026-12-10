@@ -26,7 +26,7 @@ NAV = dict(G=G, state='Missouri',
 GUIDES = [(k, n) for k, n in CITY] + [('kansas-city-suburbs', 'Lee&rsquo;s Summit and the Kansas City Suburbs')]
 R = dict(MO, key='missouri', lat=38.4, lng=-92.5, path=STATE, name='Missouri',
          short='Missouri', say='Missouri', around='across Missouri', area='Missouri', state=True, nav=NAV, **{'in': 'in Missouri'},
-         h1='Missouri Christmas Events for Kids, Families and Couples (2026): Branson, Joplin, Columbia and Every Region',
+         h1='Christmas Events in Missouri for Kids, Families and Couples (2026): Branson, Joplin, Columbia and Every Region',
          seo_title='Missouri Christmas Events for Kids 2026',
          seo_desc='Christmas events for kids across Missouri: Silver Dollar City in Branson, the Way of Salvation lights in Carthage, Columbia&rsquo;s holiday show and every region.',
          state_line=('<p class="rb-q">Looking for more Christmas things to do with kids? Our guides have every event in '

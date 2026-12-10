@@ -56,11 +56,13 @@ name; `guideSkip` keeps out train rides and events that are over.
 |---|---|
 | Split, import, host recheck | done Dec 9 |
 | Guides, St. Louis suburb cards, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check runs on the live pages) |
-| PR | open Dec 9 |
-| Matt merges, runs `mo-all.sql` | to do |
-| Publish (state guide and suburbs guide created published; St. Louis post saved after a backup), live check, phone check | to do after the SQL |
+| PR, SQL | done: #1008 merged and `mo-all.sql` run Dec 10 (D1: both guide rows live, no live `-mo` town pages left) |
+| Publish | done Dec 10: both guides created published (cloned from the Kansas City guide), helper loaded fresh at main 14c0eb0; checked with `?format=json`. St. Louis saved with its 12 suburb cards after an IndexedDB backup (`rtt-sqsp-sync`/`backups`, key `mo-st-louis-before-suburb-cards-2026-12-10@6b12ac8673a745061b1b6250@1796407036330`), only after its stored block matched the one the cards were built on; the stored block now equals the committed file |
+| Live check | done Dec 10, about 25 minutes after publishing: both guides and both weekend pages 200 and indexable (no `x-robots-tag`, no noindex), weekend pages opened twice; state guide 38 cards, title and H1 count the whole state (144 events, 37 free); suburbs guide 25 cards; weekend pages 32 (state) and 14 (suburbs) events this weekend; St. Louis 45 cards; Lee's Summit, St. Charles, Ozark, Branson, Joplin and `/christmas-events/missouri` land on their guides |
+| Fixes found live | the state guide's description and the weekend breadcrumb said "this city" (the Worker reads the place from an H1 in the form "Christmas Events in <place> ..."): the post title is now "Christmas Events in Missouri for Kids, Families and Couples (2026): ...", saved Dec 10 and live. The state guide showed the suburbs' "this weekend" box: follow-up PR sets the wk-cities `state` to `/christmas-events/missouri` |
+| Phone check | done Dec 10 at 390px, two loads each: CLS 0 to 0.005, no overflow; only small text is the site-wide bell count (`rtb-n`) and the box above (`phone.json`, `phone-notes.md`) |
 
-## After the merge (the agent)
+## After the merge (done Dec 10)
 
 1. Confirm the SQL landed: `SELECT path,status FROM pages WHERE path LIKE '/missouri-events/%'` lists both new guides live;
    no live `/christmas-events/*-mo` city rows left.
