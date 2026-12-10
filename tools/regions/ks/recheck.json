@@ -1,0 +1,41 @@
+{
+ "_": "Kansas host recheck, Dec 10 2026 (tools/regions/recheck_hosts.py, curl, one host every 3 seconds; then a read of the flagged pages' text). dropped: the host contradicts the event page. carried: the page could not be read (403, a PDF or script-drawn calendar, Instagram, a ticket widget) or loaded without the dates; the card keeps its event page's checked date. dates: rows the host no longer lists. Everything else verified today.",
+ "checked": "2026-12-10",
+ "dropped": {
+  "breakfast-with-santa-at-chateau-avalon-kansas-city-ks": "Eventbrite page says Cancelled (Dec 10 recheck)",
+  "holiday-paint-parties-at-turner-community-library-kansas-city-ks": "every session is Waitlist Only on the library calendar (Dec 10 recheck)",
+  "graham-cracker-cottages-leawood-ks": "Registration full, waitlist only (Dec 10 recheck)",
+  "christmas-tea-parties-at-the-historic-kuns-collier-house-mcpherson-ks": "every remaining Sunday is SOLD OUT on the opera house page (Dec 10 recheck)",
+  "santa-visits-at-twinkle-at-strouds-overland-park-ks": "host page gone (404, Dec 10 recheck)",
+  "graham-cracker-cottages-at-lenexa-city-center-library-ks": "all 24 spots taken with a waitlist (its event page, Nov 17); the library calendar is script-drawn, so nothing newer to read"
+ },
+ "carried": [
+  "grinch-party-and-christmas-karaoke-at-bonner-springs-city-library-ks",
+  "knights-of-lights-at-the-kansas-city-renaissance-festival-bonner-springs-ks",
+  "olde-world-christmas-at-strawberry-hill-museum-kansas-city-ks",
+  "santas-wonderland-at-bass-pro-shops-in-kansas-city-kansas-ks",
+  "santastravaganza-and-santa-photos-at-nebraska-furniture-mart-kansas-city-ks",
+  "breakfast-with-the-mean-one-olathe-ks",
+  "highland-holidays-olathe-ks",
+  "night-at-the-movies-the-santa-clause-at-olathe-downtown-library-ks",
+  "santas-splash-and-stacks-in-olathe-ks",
+  "candy-cane-hunt-at-mill-creek-activity-center-shawnee-ks",
+  "rudolph-the-red-nosed-reindeer-at-theatre-in-the-park-shawnee-ks",
+  "santas-workshop-derby-ks",
+  "breakfast-with-santa-at-the-flint-hills-discovery-center-manhattan-ks"
+ ],
+ "no_free": [],
+ "dates": {
+  "luminary-walk-overland-park-ks": {
+   "drop": [
+    "2026-12-16",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26"
+   ],
+   "why": "the Arboretum lists the Traditional Luminary Walk on Dec 11, 12, 18 and 19 (Glow Cart tours sold out; the Dec 17 stroll is adults only)"
+  }
+ }
+}
