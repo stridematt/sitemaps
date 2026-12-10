@@ -185,6 +185,8 @@ await t('tagged pages: every inline script still compiles; only the planned line
         // the hub's default results heading (hubCopy, test/hubnet.test.mjs): "Christmas events near you"
         const sh2 = /setHead\('Christmas (?:around the world|events near you)', [^;]*?\);/;
         if (code !== want && sh2.test(code)) want = want.replace(sh2, () => code.match(sh2)[0]);
+        // Dec 9 2026: the hub's "or try" cities open the site search (hubpill.js), the ones its finder script writes too
+        if (code !== want) { const hp = want.replace(/<button type="button" class="xn-hint" data-xn-try="([^"]+)">/g, '<button type="button" class="xn-hint" data-rtt-ss-open data-rtt-ss-how="hub_try" data-rtt-ss-q="$1">'); if (code === hp) want = code; }
         if (code !== want) { let d = 0; while (d < code.length && code[d] === want[d]) d++; console.log('script differs at', d, '\n  got: ', JSON.stringify(code.slice(Math.max(0, d - 120), d + 240)), '\n  want:', JSON.stringify(want.slice(Math.max(0, d - 120), d + 240))); }   // Dec 9 2026: show where, not 100 KB of script
         assert.equal(code, want, path);
       }
