@@ -157,6 +157,7 @@ export const FLAGSHIP_PAGES = [
   "/wisconsin-events/madison/best-christmas-activities",
   "/wisconsin-events/green-bay/best-christmas-activities",
   "/wisconsin-events/janesville/best-christmas-activities",
+  "/wisconsin-events/best-christmas-activities",
   "/missouri-events/kansas-city-suburbs/best-christmas-activities",
   "/missouri-events/best-christmas-activities",
   // Dec 9 2026: the Tennessee state guide (docs/tennessee-regions.md)
