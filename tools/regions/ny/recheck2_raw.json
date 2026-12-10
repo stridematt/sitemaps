@@ -1,0 +1,963 @@
+{
+"a-very-fairy-christmas-village-albany-ny": {
+"url": "https://www.facebook.com/altamontfair",
+"code": "200",
+"len": 611,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "A Very FAIRy Christmas Village in Albany",
+"g": "/christmas-events/albany-ny"
+},
+"concert-clifton-park-senior-chorus-ny": {
+"url": "https://cphlibrary.libnet.info/event/17534596",
+"code": "200",
+"len": 18797,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Concert: Clifton Park Senior Chorus",
+"g": "/christmas-events/albany-ny"
+},
+"drop-in-craft-lacing-snowflake-saratoga-springs-ny": {
+"url": "https://sspl.libcal.com/event/17618201",
+"code": "200",
+"len": 3772,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Drop-In Craft: Lacing Snowflake in Saratoga Springs",
+"g": "/christmas-events/albany-ny"
+},
+"drop-in-craft-snowy-scene-saratoga-springs-ny": {
+"url": "https://sspl.libcal.com/event/17683701",
+"code": "200",
+"len": 3621,
+"up": [
+"2026-12-29"
+],
+"hit": [
+"2026-12-29"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Drop-In Craft: Snowy Scene in Saratoga Springs",
+"g": "/christmas-events/albany-ny"
+},
+"holiday-movie-series-the-muppet-christmas-carol-albany-ny": {
+"url": "https://www.palacealbany.org/education/holiday-movie-series",
+"code": "200",
+"len": 3606,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Movie Series: The Muppet Christmas Carol in Albany",
+"g": "/christmas-events/albany-ny"
+},
+"if-you-give-a-mouse-a-cookie-scavenger-hunt-saratoga-springs-ny": {
+"url": "https://sspl.libcal.com/event/17733277",
+"code": "200",
+"len": 3224,
+"up": [
+"2026-12-21",
+"2027-01-03"
+],
+"hit": [
+"2026-12-21",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "If You Give a Mouse a Cookie Scavenger Hunt in Saratoga Springs",
+"g": "/christmas-events/albany-ny"
+},
+"make-it-monday-embroidered-ornaments-clifton-park-ny": {
+"url": "https://cphlibrary.libnet.info/event/17498495",
+"code": "200",
+"len": 18966,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Make-It Monday: Embroidered Ornaments in Clifton Park",
+"g": "/christmas-events/albany-ny"
+},
+"pokemon-club-special-edition-lets-get-ornamental-albany-ny": {
+"url": "https://albany.librarycalendar.com/event/pokemon-club-special-edition-lets-get-ornamental-80576",
+"code": "200",
+"len": 2765,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Pok\u00e9mon Club Special Edition: Let&rsquo;s Get Ornamental. in Albany",
+"g": "/christmas-events/albany-ny"
+},
+"say-it-aint-snow-winter-crafts-at-apl-albany-ny": {
+"url": "https://albany.librarycalendar.com/event/say-it-aint-snow-winter-crafts-apl-80071",
+"code": "200",
+"len": 3075,
+"up": [
+"2026-12-26",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"hit": [
+"2026-12-26",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Say it Ain&rsquo;t Snow: Winter Crafts at APL in Albany",
+"g": "/christmas-events/albany-ny"
+},
+"winter-classics-with-stringwynde-albany-ny": {
+"url": "https://albany.librarycalendar.com/event/winter-classics-stringwynde-76956",
+"code": "200",
+"len": 2825,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Classics with Stringwynde in Albany",
+"g": "/christmas-events/albany-ny"
+},
+"nutcracker-notes-with-mozart-for-munchkins-saratoga-springs-ny": {
+"url": "https://spac.org/events/nutcracker-notes-with-mozart-for-munchkins",
+"code": "200",
+"len": 8240,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Nutcracker Notes with Mozart for Munchkins in Saratoga Springs",
+"g": "/christmas-events/saratoga-springs-ny"
+},
+"saratoga-springs-youth-ballet-presents-the-nutcracker-ny": {
+"url": "https://sspl.libcal.com/event/17362175",
+"code": "200",
+"len": 3667,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Saratoga Springs Youth Ballet Presents The Nutcracker",
+"g": "/christmas-events/saratoga-springs-ny"
+},
+"festival-of-trees-schenectady-ny": {
+"url": "https://schenectadyhistorical.org/event/trees26/",
+"code": "200",
+"len": 2133,
+"up": [
+"2026-12-05",
+"2026-12-27"
+],
+"hit": [
+"2026-12-05",
+"2026-12-27"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Festival of Trees in Schenectady",
+"g": "/christmas-events/schenectady-ny"
+},
+"creative-explorers-family-free-day-gumdrop-architecture-auburn-ny": {
+"url": "https://cayugamuseum.org/event/creative-explorers-family-free-day-gumdrop-architecture/",
+"code": "200",
+"len": 18914,
+"up": [
+"2026-12-26"
+],
+"hit": [
+"2026-12-26"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Creative Explorers Family Free Day: Gumdrop Architecture in Auburn",
+"g": "/christmas-events/auburn-ny"
+},
+"holiday-traditions-at-the-cayuga-museum-rudolph-screening-and-live-auburn-ny": {
+"url": "https://cayugamuseum.org/event/2026-holiday-traditions/",
+"code": "200",
+"len": 18773,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Traditions at the Cayuga Museum: Rudolph Screening and Live Music in Auburn",
+"g": "/christmas-events/auburn-ny"
+},
+"kids-club-cocoa-and-carols-manlius-ny": {
+"url": "https://onlib-manilus.libcal.com/event/17874853",
+"code": "200",
+"len": 1462,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Kids Club: Cocoa and Carols in Manlius",
+"g": "/christmas-events/manlius-ny"
+},
+"preschool-story-time-christmas-manlius-ny": {
+"url": "https://onlib-manilus.libcal.com/event/17049210",
+"code": "200",
+"len": 1312,
+"up": [
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Preschool Story Time: Christmas in Manlius",
+"g": "/christmas-events/manlius-ny"
+},
+"toddler-story-time-christmas-manlius-ny": {
+"url": "https://onlib-manilus.libcal.com/event/17049120",
+"code": "200",
+"len": 1273,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Toddler Story Time: Christmas in Manlius",
+"g": "/christmas-events/manlius-ny"
+},
+"christmas-on-ice-cheektowaga-ny": {
+"url": "https://tocny.org/wp-content/uploads/2026/08/2026-Fall-Brochure-1.pdf",
+"code": "200",
+"len": 17250043,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas on Ice in Cheektowaga",
+"g": "/christmas-events/cheektowaga-ny"
+},
+"sleigh-and-play-at-losson-park-cheektowaga-ny": {
+"url": "https://tocny.org/wp-content/uploads/2026/08/2026-Fall-Brochure-1.pdf",
+"code": "200",
+"len": 17250043,
+"up": [
+"2026-12-17"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Sleigh and Play at Losson Park in Cheektowaga",
+"g": "/christmas-events/cheektowaga-ny"
+},
+"winterfare-at-wisner-park-elmira-ny": {
+"url": "https://www.elmiradowntown.com/winterfare",
+"code": "200",
+"len": 3179,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winterfare at Wisner Park in Elmira",
+"g": "/christmas-events/elmira-ny"
+},
+"binghamton-santa-run-santas-little-helpers-kids-run-ny": {
+"url": "https://runsignup.com/Race/NY/Binghamton/SantaRun",
+"code": "200",
+"len": 5795,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Binghamton Santa Run: Santa&rsquo;s Little Helpers Kids&rsquo; Run",
+"g": "/christmas-events/endicott-ny"
+},
+"broome-county-festival-of-lights-binghamton-ny": {
+"url": "https://www.ticketsignup.io/TicketEvent/BroomeCountyFestivalOfLights",
+"code": "200",
+"len": 1938,
+"up": [
+"2026-11-19",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Broome County Festival of Lights in Binghamton",
+"g": "/christmas-events/endicott-ny"
+},
+"christmas-village-at-cider-mill-market-endicott-ny": {
+"url": "https://endicottny.gov/calendar",
+"code": "200",
+"len": 16132,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Village at Cider Mill (Market) in Endicott",
+"g": "/christmas-events/endicott-ny"
+},
+"deck-the-park-endicott-ny": {
+"url": "https://broomecountyny.gov/parks/deckthepark",
+"code": "200",
+"len": 3402,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Deck the Park in Endicott",
+"g": "/christmas-events/endicott-ny"
+},
+"home-for-the-holidays-binghamton-ny": {
+"url": "https://roberson.org/home-for-the-holidays/",
+"code": "200",
+"len": 4491,
+"up": [
+"2026-11-20",
+"2027-01-06"
+],
+"hit": [
+"2026-11-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Home for the Holidays in Binghamton",
+"g": "/christmas-events/endicott-ny"
+},
+"the-nutcracker-endicott-ny": {
+"url": "https://www.endicottarts.com",
+"code": "200",
+"len": 2657,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker in Endicott",
+"g": "/christmas-events/endicott-ny"
+},
+"winter-wonderland-binghamton-ny": {
+"url": "https://binghamtonphilharmonic.org/event/6474249/754607569/winter-wonderland",
+"code": "200",
+"len": 3105,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Winter Wonderland in Binghamton",
+"g": "/christmas-events/endicott-ny"
+},
+"downtown-ithaca-holiday-window-display-competition-ny": {
+"url": "https://www.downtownithaca.com/event/downtown-ithaca-window-display-competition/",
+"code": "200",
+"len": 2093,
+"up": [
+"2026-11-27",
+"2026-12-13"
+],
+"hit": [
+"2026-11-27",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Downtown Ithaca Holiday Window Display Competition",
+"g": "/christmas-events/ithaca-ny"
+},
+"annual-open-house-and-tree-lighting-morrisville-ny": {
+"url": "https://events.morrisvillepubliclibrary.org/event/17566270",
+"code": "200",
+"len": 3311,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Annual Open House &amp; Tree Lighting in Morrisville",
+"g": "/christmas-events/morrisville-ny"
+},
+"stacks-and-scholars-homeschool-crew-caroling-down-main-street-morrisville-ny": {
+"url": "https://events.morrisvillepubliclibrary.org/event/17566861",
+"code": "200",
+"len": 2839,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Stacks &amp; Scholars Homeschool Crew: Caroling Down Main Street in Morrisville",
+"g": "/christmas-events/morrisville-ny"
+},
+"santas-wonderland-new-hartford-ny": {
+"url": "https://www.sangertown.com/event/santas-wonderland-2026/",
+"code": "200",
+"len": 2613,
+"up": [
+"2026-11-27",
+"2026-12-24"
+],
+"hit": [
+"2026-11-27",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s Wonderland in New Hartford",
+"g": "/christmas-events/new-hartford-ny"
+},
+"a-tuba-christmas-rome-ny": {
+"url": "https://www.romecapitol.com/live-event/a-tuba-christmas/",
+"code": "200",
+"len": 931,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "A Tuba Christmas in Rome",
+"g": "/christmas-events/rome-ny"
+},
+"capitol-classic-its-a-wonderful-life-rome-ny": {
+"url": "https://www.romecapitol.com/live-event/capitol-classic-its-a-wonderful-life-1946/",
+"code": "200",
+"len": 2728,
+"up": [
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Capitol Classic: It&rsquo;s a Wonderful Life in Rome",
+"g": "/christmas-events/rome-ny"
+},
+"art-alive-family-days-winter-break-utica-ny": {
+"url": "https://www.munson.art/holidays",
+"code": "200",
+"len": 3132,
+"up": [
+"2026-12-29"
+],
+"hit": [
+"2026-12-29"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Art Alive. Family Days: Winter Break in Utica",
+"g": "/christmas-events/utica-ny"
+},
+"bright-nights-at-the-utica-zoo-ny": {
+"url": "https://www.uticazoo.org/events/",
+"code": "200",
+"len": 7854,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-17",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Bright Nights at the Utica Zoo",
+"g": "/christmas-events/utica-ny"
+},
+"the-polar-express-train-ride-utica-ny": {
+"url": "https://adirondackrr.com/2026/03/31/polar-express",
+"code": "200",
+"len": 4748,
+"up": [
+"2026-11-22",
+"2026-12-20"
+],
+"hit": [
+"2026-11-22",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Polar Express Train Ride in Utica",
+"g": "/christmas-events/utica-ny"
+},
+"victorian-groove-tide-utica-ny": {
+"url": "https://www.munson.art/holidays",
+"code": "200",
+"len": 3132,
+"up": [
+"2026-11-13",
+"2027-01-03"
+],
+"hit": [
+"2026-11-13",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Victorian Groove-tide in Utica",
+"g": "/christmas-events/utica-ny"
+},
+"zoo-adventures-the-animals-santa-utica-ny": {
+"url": "https://www.uticazoo.org/events/",
+"code": "200",
+"len": 7854,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Zoo Adventures: The Animal&rsquo;s Santa in Utica",
+"g": "/christmas-events/utica-ny"
+},
+"holiday-lights-and-magic-vendor-market-henrietta-ny": {
+"url": "https://henriettany.myrec.com/info/activities/program_details.aspx?ProgramID=30930",
+"code": "200",
+"len": 2236,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Lights and Magic Vendor Market in Henrietta",
+"g": "/christmas-events/henrietta-ny"
+},
+"a-christmas-story-the-musical-rochester-ny": {
+"url": "https://www.ofccreations.com/achristmasstory",
+"code": "200",
+"len": 6545,
+"up": [
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-23",
+"2026-12-26",
+"2026-12-27",
+"2026-12-30",
+"2026-12-31",
+"2027-01-01",
+"2027-01-02",
+"2027-01-03"
+],
+"hit": [
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-23",
+"2026-12-26",
+"2026-12-27",
+"2026-12-30",
+"2026-12-31",
+"2027-01-01",
+"2027-01-02",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "A Christmas Story The Musical in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"carol-d-simmons-storytime-club-holidays-around-the-world-rochester-ny": {
+"url": "https://www.museumofplay.org/event/carol-d-simmons-storytime-club-holidays-around-the-world-3/2026-12-07/",
+"code": "200",
+"len": 8732,
+"up": [
+"2026-12-14",
+"2026-12-21"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Carol D. Simmons Storytime Club: Holidays Around the World in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"christmas-carol-karaoke-party-rochester-ny": {
+"url": "https://calendar.libraryweb.org/event/17794005",
+"code": "200",
+"len": 1291,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Carol Karaoke Party in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"free-crafts-for-kids-in-the-gingerbread-house-rochester-ny": {
+"url": "https://rocholidayvillage.com/free-crafts-for-kids/",
+"code": "200",
+"len": 4099,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Free Crafts for Kids in the Gingerbread House in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"genesee-country-village-and-museum-victorian-yuletide-rochester-ny": {
+"url": "https://calendar.libraryweb.org/event/17668999",
+"code": "200",
+"len": 1466,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Genesee Country Village &amp; Museum: Victorian Yuletide in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"gingerbread-houses-with-the-story-book-cook-rochester-ny": {
+"url": "https://calendar.libraryweb.org/event/17772313",
+"code": "200",
+"len": 1303,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Gingerbread Houses with the Story Book Cook in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"holiday-karaoke-dance-party-rochester-ny": {
+"url": "https://calendar.libraryweb.org/event/17793734",
+"code": "200",
+"len": 1278,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Karaoke Dance Party in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"north-pole-pancake-party-rochester-ny": {
+"url": "https://rochestermomcollective.com/event/north-pole-pancake-party-at-irondequoit-community-center/2026-12-11/1/",
+"code": "200",
+"len": 12254,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "North Pole Pancake Party in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"pre-three-kings-day-celebration-rochester-ny": {
+"url": "https://calendar.libraryweb.org/event/17780511",
+"code": "200",
+"len": 1399,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Pre-Three Kings Day Celebration in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"santas-northwest-workshop-rochester-ny": {
+"url": "https://www.active.com/rochester-ny/weight-loss/classes/santa-s-northwest-workshop-2026",
+"code": "200",
+"len": 13908,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa&rsquo;s Northwest Workshop in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"story-time-with-santa-rochester-ny": {
+"url": "https://rocholidayvillage.com/magic-show-story-times/",
+"code": "200",
+"len": 2528,
+"up": [
+"2026-12-12",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [
+"o on sale Monday, Nov. 2 at 10 AM. LEARN MORE Holiday Magic Show Sunday, Dec. 13, 9:30 AM SOLD OUT for the 2026 season LEARN MORE More Festive Visitors Santa's Workshop Visit Santa in his "
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Story Time With Santa in Rochester",
+"g": "/christmas-events/rochester-ny"
+},
+"winter-family-festival-school-break-week-rochester-ny": {
+"url": "https://www.museumofplay.org/event/winter-family-festival-school-break-week/2026-12-21/",
+"code": "200",
+"len": 8907,
+"up": [
+"2026-12-21",
+"2027-01-03"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Winter Family Festival School Break Week in Rochester",
+"g": "/christmas-events/rochester-ny"
+}
+}
