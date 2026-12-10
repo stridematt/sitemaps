@@ -52,7 +52,7 @@ parades already past ("concord christmas parade 2026" 605, "bedford parade of li
 | Step | Status |
 |---|---|
 | Split, import, recheck, build, gate | done Dec 10; gate 10 of 11 (phone runs on the live pages) |
-| PR | (this PR) |
+| PR | #1075 |
 | SQL | waiting for Matt: `tools/regions/nh/nh-all.sql` |
 | Publish (coordinator) | after the SQL: the state guide created published (California lesson: drafts do not hold), with a live state guide post as the template |
 | Live check, phone check | after publishing |
