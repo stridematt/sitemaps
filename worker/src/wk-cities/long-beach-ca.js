@@ -33,7 +33,7 @@ export default {
   unit: "area",
   hub: "long-beach-ca", lat: 33.85, lng: -118.2, r: 0.25, city: "Long Beach and the South Bay", metro: "los-angeles", state: "/christmas-events/california",
   hood: (pc, area) => area,
-  intro: ["We're Matt and Kelsey Cecil, and this is our weekend list for Long Beach and the South Bay, from Long Beach and Lakewood to Hermosa, Redondo and Manhattan Beach, Palos Verdes and San Pedro. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.", "Saturday, December 12 is a beach day here: the free Santa Stroll in Hermosa at 9 am and the free concert on the Redondo pier in the afternoon. For two of you, A Christmas Carol in Long Beach is the easy pick. With the kids we would book the Queen Mary gingerbread workshop."],
+  intro: ["Christmas by the water in Los Angeles County: Long Beach and Lakewood, the beach cities of Hermosa, Redondo and Manhattan Beach, and Palos Verdes and San Pedro on the hill and the harbor. Matt and Kelsey sorted this weekend by area with times, prices and the evening chill.", "Saturday, December 12 is a beach day here: the free Santa Stroll in Hermosa at 9 am and the free concert on the Redondo pier in the afternoon. For two of you, A Christmas Carol in Long Beach is the easy pick. With the kids we would book the Queen Mary gingerbread workshop."],
   stay: {"Long Beach and Lakewood": "Long Beach, California", "The beach cities and Palos Verdes": "Long Beach, California"},
   stayCity: "Long Beach, California",
   around: "Getting around: the South Bay is a driving area. PCH links the beach cities, and the 405 and the 710 reach Long Beach. Metro's A Line runs into downtown Long Beach.",

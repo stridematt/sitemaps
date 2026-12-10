@@ -255,10 +255,10 @@ await t("no competition: the guide targets the season, the weekend page owns thi
 });
 await t("uniqueness: the weekend page has its own summary and no copied event descriptions", () => {
   assert.ok(!wk.includes('class="rtt-wk__ds"'));
-  assert.match(wk, /data-md-sum><time[^>]*>[^<]*<\/time> The weekend at a glance: Saturday, December 12 and Sunday, December 13 have 7 Christmas events, 3 free, spread across 4 parts of the city\. Today, Wednesday, December 9, has \d+/);
+  assert.match(wk, /data-md-sum><time[^>]*>[^<]*<\/time> (?:The weekend at a glance: Saturday, December 12 and Sunday, December 13 have 7 Christmas events, 3 free, spread across 4 parts of the city|Saturday, December 12 and Sunday, December 13: 7 Christmas events, 3 of them free, in 4 parts of the city|This weekend in numbers: 7 Christmas events on Saturday, December 12 and Sunday, December 13, 3 free, across 4 parts of the city)\. Today, Wednesday, December 9, has \d+/);
   assert.ok(!wk.includes("for families.</span>"), "the guide card's text is not repeated");
   const fq = nodes(wk).find((x) => x["@type"] === "FAQPage").mainEntity[0].acceptedAnswer.text;
-  assert.match(fq, /^The weekend at a glance/);
+  assert.match(fq, /^(?:The weekend at a glance|Saturday|This weekend in numbers)/);
 });
 await t("links in: NYC event pages, the New York state guide and the hub's weekend section point at the weekend page", () => {
   const ev = `<html><head></head><body><main><div class="rvx-hero"><p class="rvx-micro">Updated today</p></div><ul><li><a href="${NEW}">Christmas events in New York City<span>Every event we found for kids in New York City</span></a></li></ul></main></body></html>`;

@@ -647,7 +647,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,x.d?dtile(x.d,'',1):box('train'),mark(x.nm,q),[x.d?'Next ride '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d):'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
  var ch='';(j.ch||[]).forEach(function(x){ch+=opt('service',i++,x.u,box('church'),mark(x.nm,q),[x.town,mi(x.mi),(x.t&&x.t.length?x.t.map(tm).filter(Boolean).join(', '):x.n?plural(x.n,'church','churches'):'')].filter(Boolean).join(' \u00b7 '))});
  function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">'+(/^viator:/.test(x.id||'')?'Viator':'Partner')+'</span><span class="s-vh"> (opens in a new tab)</span>',' target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-no-rbo'+(x.lo>0?' data-lo="'+x.lo+'" data-cur="'+esc(x.cur||'USD')+'"':''),'s-xp')}
- var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});
+ var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});if(ex&&j.kind!=='train'&&j.kind!=='eve')ex+=opt('hub',i++,'/experiences'+(j.kind&&/^(santa|lights|show|market|crafts)$/.test(j.kind)?'#'+({santa:'santa',lights:'lights',show:'show',market:'types',crafts:'workshop'})[j.kind]:''),box('star'),'See every Christmas experience to book','Lights tours, Santa, sleigh rides, cruises and workshops','','','s-hub');
  var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
@@ -662,7 +662,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  list.innerHTML=h;index();
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
- if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&opts[k0].getAttribute('data-t')==='book')k0++;if(opts[k0])setAct(k0,false)}
+ if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&/^(book|hub)$/.test(opts[k0].getAttribute('data-t')))k0++;if(opts[k0])setAct(k0,false)}
  if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}

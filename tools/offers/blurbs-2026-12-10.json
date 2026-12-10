@@ -1,0 +1,445 @@
+{
+ "blurbs": [
+  {
+   "id": "fareharbor:boramar:501208",
+   "blurb": "A 45-minute Christmas boat from Valencia's marina: kids visit the Grinch's cave, hand their letter to Papá Noel, then sail the port with hot chocolate and churros on board.",
+   "ages": "All ages",
+   "source": "https://fareharbor.com/embeds/book/boramar/items/501208/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:melbcruises:668870",
+   "blurb": "An hour on the Yarra River after dark, upstream toward the MCG and back down to Docklands past the Christmas lights, with the river fountain show seen from the water. Departs 8:30 pm from Southbank.",
+   "source": "https://fareharbor.com/embeds/book/melbcruises/items/668870/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:piratasdenabia:745953",
+   "blurb": "A 90-minute evening cruise on the Vigo estuary past the city's Christmas lights to the Rande Bridge, with hot chocolate, churros, games and music on board. Part of each adult ticket goes to charity.",
+   "source": "https://fareharbor.com/embeds/book/piratasdenabia/items/745953/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:searocketftlauderdale:672743",
+   "blurb": "Your own boat and captain for an hour of holiday lights on Fort Lauderdale's Intracoastal: Millionaires' Row, Las Olas Isles and the mega-yachts, with photo stops at the brightest houses. Up to 12 people, bring your own drinks.",
+   "source": "https://fareharbor.com/embeds/book/searocketftlauderdale/items/672743/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:riverfrontcruiseandanticipationyachtcharter:593126",
+   "blurb": "A 75-minute evening cruise through Fort Lauderdale's canals to see the holiday lights on the waterfront homes. Adult tickets include a glass of champagne or wine. Fridays to Sundays.",
+   "source": "https://fareharbor.com/embeds/book/riverfrontcruiseandanticipationyachtcharter/items/593126/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:boston-sailing:32749",
+   "blurb": "Ninety minutes on Boston Harbor with a jazz band playing holiday songs, past the Seaport lights, the Tobin Bridge, the U.S.S. Constitution and the Old North Church. Hot cocoa, tea or coffee included.",
+   "source": "https://fareharbor.com/embeds/book/boston-sailing/items/32749/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:thegreatweekender:508098",
+   "blurb": "A two-hour guided walk through London's Christmas lights: Bond Street, the Regent Street angels, Fortnum and Mason, Trafalgar Square's tree and Covent Garden. Groups of 15 at most.",
+   "ages": "Ages 5 and up",
+   "source": "https://fareharbor.com/embeds/book/thegreatweekender/items/508098/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:seethesightstours:271890",
+   "blurb": "A two-and-a-half-hour walk from Embankment through London's lights on Regent, Carnaby and Oxford Streets, Piccadilly Circus and Trafalgar Square, with the West End Christmas market and tips on gift shopping.",
+   "source": "https://fareharbor.com/embeds/book/seethesightstours/items/271890/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:terrifictourslondon:613596",
+   "blurb": "A private two-hour walk with a local guide for just your group, from New Bond Street and Fortnum and Mason to the Regent Street angels, Carnaby Street and the Covent Garden tree.",
+   "ages": "Ages 5 and up",
+   "source": "https://fareharbor.com/embeds/book/terrifictourslondon/items/613596/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:fofbiketours:768553",
+   "blurb": "Three hours on an e-bike through Dickens' London at Christmas: his house on Doughty Street, Leadenhall and Borough Markets, Somerset House and Covent Garden. For riders comfortable in city traffic.",
+   "source": "https://fareharbor.com/embeds/book/fofbiketours/items/768553/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:experientiaitaly:774266",
+   "blurb": "A two-hour Christmas walk through Rome with a local guide, from the Spanish Steps to the Trevi Fountain, the Pantheon and the Christmas stalls in Piazza Navona, with a hot chocolate on the way.",
+   "ages": "All ages",
+   "source": "https://fareharbor.com/embeds/book/experientiaitaly/items/774266/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:tuktukmadridtour:583523",
+   "blurb": "A 50-minute tuk tuk ride with a local guide past Madrid's Christmas-lit streets, for up to four people. Little ones ride in an approved child seat.",
+   "ages": "Ages 2 and up",
+   "source": "https://fareharbor.com/embeds/book/tuktukmadridtour/items/583523/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:sanjuanscenehopper:774963",
+   "blurb": "An hour in an open-air cart looping Old San Juan's colorful streets to see the Christmas lights and decorations. Adult tickets include drinks, and there is an English audio guide.",
+   "ages": "All ages",
+   "source": "https://fareharbor.com/embeds/book/sanjuanscenehopper/items/774963/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:oldemountdoracarriagecompany:414173",
+   "blurb": "A private 30-minute electric carriage ride through Mount Dora's two million holiday lights, from Donnelly Park down to the lake, starting by the town's Christmas tree. Add a treat box or keepsake photo.",
+   "ages": "All ages",
+   "source": "https://fareharbor.com/embeds/book/oldemountdoracarriagecompany/items/414173/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:deliciousdenver-foodtours:751850",
+   "blurb": "A two-and-a-half-hour progressive dinner through downtown Denver: four restaurants, three drinks and holiday cookies, with the lights and ice rink at Mile Post Zero along the way. Starts in Union Station.",
+   "ages": "Adults 21 and up",
+   "price_if_empty": "From $149 a person",
+   "source": "https://fareharbor.com/embeds/book/deliciousdenver-foodtours/items/751850/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:charlottenctours:577628",
+   "blurb": "An hour riding Rydables through Charlotte's holiday lights, from the Fourth Ward to Romare Bearden Park and the NASCAR Hall of Fame, after a short training ride. Kids 2 to 11 ride with a grown-up.",
+   "ages": "Ages 2 and up",
+   "source": "https://fareharbor.com/embeds/book/charlottenctours/items/577628/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "viator:122520p39:122520P39",
+   "blurb": "Two hours with a licensed local guide through Bratislava's Old Town and its Advent markets, tasting hot punch, Slovak langos and Christmas cookies along the way. Groups of 15 at most.",
+   "source": "https://www.viator.com/tours/Bratislava/CHRISTMAS-MARKET-TOUR-of-BRATISLAVA/d5561-122520P39",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "viator:378394p114:378394P114",
+   "blurb": "A two-hour team game through Luxembourg's Christmas market on your phone: hunt for a santon, photograph the worst gift and answer Christmas questions for points. Starts at Place d'Armes.",
+   "source": "https://www.viator.com/tours/Luxembourg-City/Unusual-track-game-on-Christmas-markets-in-Luxembourg/d36689-378394P114",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "viator:5650890p90:5650890P90",
+   "blurb": "A photo shoot with a local photographer at Helsinki's Senate Square, the cathedral, the harbor and the Christmas market, with up to 75 edited photos delivered within two days.",
+   "source": "https://www.viator.com/tours/Helsinki/Helsinki-Autumn-and-Christmas-Market-Photo-Shoot/d803-5650890P90",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "viator:378394p3:378394P3",
+   "blurb": "A two-hour team game through Strasbourg's Christmas markets on your phone, with offbeat missions and Christmas questions to score points. Starts at Place Kléber.",
+   "source": "https://www.viator.com/tours/Strasbourg/Unusual-treasure-hunt-at-the-Christmas-markets-in-Strasbourg/d5502-378394P3",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "viator:39989p9:39989P9",
+   "blurb": "A small-group day trip from Amsterdam to Cologne for the cathedral and its Christmas markets, with a guide and pickup, returning to Amsterdam Centraal. Leaves at 9:30 am, about 11 hours door to door.",
+   "source": "https://www.viator.com/tours/Amsterdam/Christmas-Market-Day-Tour-to-Cologne-from-Amsterdam/d525-39989P9",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:undergrounddonutour:654546",
+   "blurb": "A two-hour holiday donut walk through LA's historic Original Farmers Market, tasting seasonal flavors at fonuts, an artisan donut shop and the classics at Bob's Donuts.",
+   "source": "https://fareharbor.com/embeds/book/undergrounddonutour/items/654546/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:savor-seattle-tours:583627",
+   "blurb": "Two hours of holiday tastings at Pike Place Market with reserved, skip-the-line stops at Beecher's, Freya Bakery and Cobb's Popcorn, plus stories of the market at Christmas. Groups of 16 at most.",
+   "price_if_empty": "From $110 a person",
+   "source": "https://fareharbor.com/embeds/book/savor-seattle-tours/items/583627/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:bernabeutours:766022",
+   "blurb": "A private 50-minute electric tuk tuk ride through Madrid's Christmas lights with one of Santa's elves at the wheel, along the Prado, Cibeles and Serrano to the lit angel at Colón. Your own music, and small gifts for the kids.",
+   "source": "https://fareharbor.com/embeds/book/bernabeutours/items/766022/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:willowtreefarm:268435",
+   "blurb": "A Santa trail at Willowtree Farm: help Santa's helpers with tasks along the North Pole route, hear a story from Mrs. Claus, then find Santa in the greenhouse for a photo and toast a marshmallow at the bonfire.",
+   "ages": "Ages 2 and up",
+   "source": "https://fareharbor.com/embeds/book/willowtreefarm/items/268435/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:secretvalley:679381",
+   "blurb": "An hour at Secret Valley Wildlife Park with Santa and his elves, a tractor-trailer ride and a letter posted to Santa that gets a personal reply. Every child gets hot chocolate and a selection box.",
+   "ages": "All ages",
+   "source": "https://fareharbor.com/embeds/book/secretvalley/items/679381/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:santaclausholidayvillage:652857",
+   "blurb": "Three hours in the Lapland forest: a private visit with Santa in his cabin, time to meet and feed the reindeer, and an elf workshop decorating gingerbread with hot berry juice.",
+   "ages": "All ages",
+   "source": "https://fareharbor.com/embeds/book/santaclausholidayvillage/items/652857/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:hinthunter:508575",
+   "blurb": "An hour-long Christmas escape room where the whole group finishes Elf Academy by solving Santa's helper challenges together. Groups of two pay a flat $60.",
+   "ages": "Ages 5 and up",
+   "source": "https://fareharbor.com/embeds/book/hinthunter/items/508575/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:reindeerridgerentals:68129",
+   "blurb": "A self-guided visit at Reindeer Ridge: learn about the reindeer, take photos in a real sleigh and by the tree, shop the Holiday Barn and visit with Santa. One price for the whole carload.",
+   "price_if_empty": "$75 a carload",
+   "source": "https://fareharbor.com/embeds/book/reindeerridgerentals/items/68129/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:mysticghostrides:325536",
+   "blurb": "An hour by boat down the East Pearl River into the Honey Island Swamp with Santa, cocoa and cookies, and an ornament to make on board, then a visit with the Rougarou back at camp. Spooky but friendly.",
+   "ages": "Ages 5 and up",
+   "price_if_empty": "From $79",
+   "source": "https://fareharbor.com/embeds/book/mysticghostrides/items/325536/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:wardsberryfarm:419354",
+   "blurb": "A holiday afternoon at Ward's Berry Farm: meet Santa in the heated tent, ride the hay wagon, then hot chocolate and a toast-your-own s'mores kit, with crafts and letters to Santa inside.",
+   "source": "https://fareharbor.com/embeds/book/wardsberryfarm/items/419354/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:onceuponanisland-christmas:492462",
+   "blurb": "A 20-minute walk through Santa's North Pole on Balboa Island with an elf: build a toy in the workshop, pick a snow globe or stuffed buddy, then meet Santa in his living room. Includes professional photos and a keepsake.",
+   "ages": "All ages",
+   "price_if_empty": "From $89 a child",
+   "source": "https://fareharbor.com/embeds/book/onceuponanisland-christmas/items/492462/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:romeoperaconcerts:671946",
+   "blurb": "A 75-minute Christmas concert in a church in central Rome: opera singers and a pianist perform famous arias and Christmas songs, followed by an Italian aperitivo with the artists.",
+   "ages": "Ages 6 and up",
+   "source": "https://fareharbor.com/embeds/book/romeoperaconcerts/items/671946/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:williamsburgmagic:732189",
+   "blurb": "A 90-minute Christmas magic show in Williamsburg with illusions, comedy, costumes and even falling snow. Children under 3 are not admitted.",
+   "ages": "Ages 4 and up",
+   "source": "https://fareharbor.com/embeds/book/williamsburgmagic/items/732189/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:petiteviolette:658966",
+   "blurb": "A three-hour murder mystery dinner in Brookhaven: Scrooge is found dead on Christmas morning and you help solve it over a four-course meal, with wine from the salad course for guests over 21.",
+   "ages": "Adults",
+   "price_if_empty": "From $81 a person",
+   "source": "https://fareharbor.com/embeds/book/petiteviolette/items/658966/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:conrad-caldwell:768158",
+   "blurb": "A two-actor A Christmas Carol performed inside Louisville's Conrad-Caldwell House Museum, 70 minutes and only 40 guests a show. Doors at 7:00, curtain at 7:30.",
+   "ages": "Ages 8 and up",
+   "source": "https://fareharbor.com/embeds/book/conrad-caldwell/items/768158/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:erinhillacres:666641",
+   "blurb": "A day at a Christmas tree farm in Erin, Ontario: wagon rides through the fields and forest, Highland cows, and wood-fired pizza and hot drinks at the fire pits, with a holiday shop in the 1879 barn.",
+   "source": "https://fareharbor.com/embeds/book/erinhillacres/items/666641/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:northernlightsvillage:83606",
+   "blurb": "Three hours with the reindeer in Saariselkä: a sleigh ride through the snowy forest, feeding the herd, and soup with rye bread and warm berry juice. Thermal overalls, boots and mittens are provided.",
+   "price_if_empty": "From €99.50 a person",
+   "source": "https://fareharbor.com/embeds/book/northernlightsvillage/items/83606/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:northernlightsvillagepyha:480158",
+   "blurb": "Two and a half hours in Pyhä: a reindeer sleigh ride of about three kilometers, time to feed the reindeer, and soup with warm berry juice. Thermal clothing is provided.",
+   "price_if_empty": "From €99.50 a person",
+   "source": "https://fareharbor.com/embeds/book/northernlightsvillagepyha/items/480158/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:njannjaab:773738",
+   "blurb": "Three hours with a small Sámi reindeer herd near Luleå: try throwing a lasso, taste dried reindeer meat, and eat a wilderness lunch by the fire while your hosts talk about herding life.",
+   "ages": "Ages 8 and up",
+   "source": "https://fareharbor.com/embeds/book/njannjaab/items/773738/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:arcticguides:601449",
+   "blurb": "A day in the Ivalo wilderness with a local herder: ride a snowmobile sleigh out to the grazing grounds, feed hundreds of reindeer, practice the lasso and share a warm meal among the herd. Pickup near Ivalo.",
+   "ages": "Ages 10 and up",
+   "price_if_empty": "From €399 a person",
+   "source": "https://fareharbor.com/embeds/book/arcticguides/items/601449/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:marmonvalley:309189",
+   "blurb": "A 45-minute covered wagon ride at Marmon Valley Farm that tells the Christmas story in five short scenes, with live animals at the manger, cookies, hot chocolate and pony rides for the kids.",
+   "ages": "Ages 2 and up",
+   "source": "https://fareharbor.com/embeds/book/marmonvalley/items/309189/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:morgansleighnwagonrides:435919",
+   "blurb": "A sleigh or wagon ride along the Weber River behind Clydesdales raised on the ranch, with blankets to keep warm. Choose a 30-minute ride or a longer ride with a driving lesson.",
+   "ages": "All ages",
+   "source": "https://fareharbor.com/embeds/book/morgansleighnwagonrides/items/435919/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:bergeysbarnyard:773726",
+   "blurb": "An evening at Bergey's Barnyard: a hayride through the farm's Christmas lights, a live Nativity, a bonfire, and Christmas ponies to brush and pose with.",
+   "source": "https://fareharbor.com/embeds/book/bergeysbarnyard/items/773726/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:praguecityadventures:304916",
+   "blurb": "A small-group walk through three of Prague's Christmas markets, including Old Town Square and its big tree, with Czech Christmas cookies, a hot drink and stories of local traditions. Kid friendly.",
+   "source": "https://fareharbor.com/embeds/book/praguecityadventures/items/304916/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:osloway:253667",
+   "blurb": "A two-hour Christmas walk from the Opera House past the cathedral, Parliament, the Royal Palace and City Hall to the Christmas market, with Norwegian folklore, smultringer, kransekake, gløgg without alcohol and a small gift.",
+   "ages": "All ages",
+   "source": "https://fareharbor.com/embeds/book/osloway/items/253667/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:parkwoodestate:255993",
+   "blurb": "A tour of Parkwood, the historic Oshawa mansion, with its main floor dressed for Christmas in period decor. Kids tickets cover ages 0 to 12.",
+   "source": "https://fareharbor.com/embeds/book/parkwoodestate/items/255993/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:primetours:142669",
+   "blurb": "Two and a half hours through three of Vienna's Christmas markets, starting at Mariahilf, with three tastings: mulled wine or punch, chocolate and a local snack. Groups of 15 at most.",
+   "source": "https://fareharbor.com/embeds/book/primetours/items/142669/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:politicallyincorrecttours:681181",
+   "blurb": "A two-hour comic walk through Copenhagen's Christmas traditions and at least three Christmas markets, with plenty of gløgg lore along the way. Drinks and snacks are extra.",
+   "ages": "All ages",
+   "source": "https://fareharbor.com/embeds/book/politicallyincorrecttours/items/681181/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:thelocalexperience:607387",
+   "blurb": "Three hours through Munich's Christmas markets with a local guide: Glühwein at Rindermarkt, Feuerzangenbowle at the medieval market and roast suckling pig. Groups of 16 at most.",
+   "ages": "Ages 16 and up",
+   "source": "https://fareharbor.com/embeds/book/thelocalexperience/items/607387/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:seesawsight:623941",
+   "blurb": "A three-hour walk from Marienplatz through Munich's Old Town and its Christmas markets, past the Viktualienmarkt, the Hofbräuhaus and the Frauenkirche, with a hot drink and a quiz on your phone. Groups of 8.",
+   "ages": "Ages 3 and up",
+   "source": "https://fareharbor.com/embeds/book/seesawsight/items/623941/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:undergrounddonutour:652434",
+   "blurb": "Two hours through Boston's holiday-lit streets tasting donuts, from Kane's in the Financial District to cider donuts at Boston Public Market and a Boston Cream at Bova's in the North End.",
+   "source": "https://fareharbor.com/embeds/book/undergrounddonutour/items/652434/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:undergrounddonutour:654854",
+   "blurb": "A two-hour holiday walk through Philadelphia with four tasting stops, starting at the Comcast Center holiday show and passing the Christmas Village, with Beiler's at Reading Terminal Market and Dottie's Donuts.",
+   "source": "https://fareharbor.com/embeds/book/undergrounddonutour/items/654854/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:undergrounddonutour:505260",
+   "blurb": "A two-hour holiday donut walk through downtown Seattle, from Top Pot past the Amazon Spheres to Pike Place, with champurrado at Maiz and zeppole along the way.",
+   "source": "https://fareharbor.com/embeds/book/undergrounddonutour/items/505260/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:insidechicagowalkingtours:185962",
+   "blurb": "A two-hour walk through downtown Chicago's Christmas trees and windows, the Christkindlmarket and the old Marshall Field's, with quick stops inside to warm up.",
+   "source": "https://fareharbor.com/embeds/book/insidechicagowalkingtours/items/185962/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:yorkcocoaworks:749479",
+   "blurb": "An hour and a quarter at York Cocoa Works making your own 150g chocolate bar: taste their chocolate, then mould and top yours with sea salt, fruit and spices to take home. Up to 16 people.",
+   "ages": "Ages 2 and up",
+   "source": "https://fareharbor.com/embeds/book/yorkcocoaworks/items/749479/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:yorkcocoaworks:758151",
+   "blurb": "A 30 to 45 minute make-your-own Christmas chocolate treat at York Cocoa Works, decorated and boxed to take home, with a hot chocolate while you work.",
+   "ages": "Ages 2 and up",
+   "price_if_empty": "From £9.98",
+   "source": "https://fareharbor.com/embeds/book/yorkcocoaworks/items/758151/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:glassclassdenver:460831",
+   "blurb": "A two-hour glass class in Englewood where you pick colors from the color wall and make two classic holiday ornaments to keep or give. Good for a date night or older kids.",
+   "ages": "Ages 15 and up",
+   "price_if_empty": "From $105 a person",
+   "source": "https://fareharbor.com/embeds/book/glassclassdenver/items/460831/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:dlartglass:659744",
+   "blurb": "A 90-minute beginner class in Denver: design two fused glass ornaments or suncatchers, which are kiln-fired and ready a week later. Kids 14 and under take it with a grown-up.",
+   "ages": "Ages 7 and up",
+   "source": "https://fareharbor.com/embeds/book/dlartglass/items/659744/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:ohioglassmuseum:746262",
+   "blurb": "An hour at the Ohio Glass Museum designing a fused glass holiday ornament with crushed glass, dots and stringers. About four inches tall, groups of 8 at most.",
+   "ages": "Ages 5 and up",
+   "source": "https://fareharbor.com/embeds/book/ohioglassmuseum/items/746262/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:hgghh:679137",
+   "blurb": "An hour inside the Hermann-Grima and Gallier houses in the French Quarter, seeing how New Orleans families decorated, ate and celebrated through the holidays and New Year's in the 1800s.",
+   "price_if_empty": "From $17 a person",
+   "source": "https://fareharbor.com/embeds/book/hgghh/items/679137/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:bonsaibaime:768137",
+   "blurb": "An hour in Tacoma making a fresh 14-inch evergreen wreath, with all the greenery and tools provided. A standard wreath is $45 plus a $5 studio fee, and lasts two to three months.",
+   "ages": "All ages",
+   "price_if_empty": "From $50 a person",
+   "source": "https://fareharbor.com/embeds/book/bonsaibaime/items/768137/",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "fareharbor:oldmillfarmdurham:680378",
+   "blurb": "A 90-minute wreath workshop at Old Mill Farm: gather berries and greens on the farm, then make your wreath in the decorated hall with hot cider or cocoa. Includes entry to their Christmas Celebration.",
+   "price_if_empty": "From $40 a person",
+   "source": "https://fareharbor.com/embeds/book/oldmillfarmdurham/items/680378/",
+   "read": "2026-12-10"
+  }
+ ],
+ "fixes": [
+  {
+   "id": "fareharbor:caladoronjetski:745068",
+   "kinds": "water nonxmas",
+   "why": "jet ski circuit in Santa Ponça (Mallorca), not a Santa experience"
+  },
+  {
+   "id": "fareharbor:caladoronjetski:745069",
+   "kinds": "water nonxmas",
+   "why": "jet ski circuit in Santa Ponça (Mallorca), not a Santa experience"
+  },
+  {
+   "id": "fareharbor:conradorlando:580297",
+   "hide": "hotel guests only (listing says so)"
+  }
+ ]
+}

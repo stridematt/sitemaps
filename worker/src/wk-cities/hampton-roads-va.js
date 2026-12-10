@@ -58,7 +58,7 @@ export default {
   // inside that circle are shared with their own pages
   hub: "suffolk-va", lat: 36.95, lng: -76.55, r: 0.75, city: "Hampton Roads", metro: "norfolk", state: "/christmas-events/virginia",
   hood: (pc, area) => area,
-  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for Hampton Roads, from Williamsburg and Yorktown across the Peninsula to Chesapeake, Portsmouth, Suffolk and Franklin. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast. Norfolk and Virginia Beach have their own weekend pages.`,
+  intro: [`Hampton Roads spreads Christmas across water: colonial Williamsburg and Yorktown on the Peninsula, and Chesapeake, Portsmouth, Suffolk and Franklin across the tunnels. Matt and Kelsey laid out this weekend by area, so a family can avoid crossing twice, with times, prices and the forecast. Norfolk and Virginia Beach have their own weekend pages.`,
     `The tunnels are slow on December weekends, so we would keep each day on one side of the water: Williamsburg and the Peninsula one day, Suffolk and Chesapeake the other. For two of you, an evening at Christmas Town is the easy pick.`],
   stay: { "Williamsburg, Yorktown and Poquoson": "Williamsburg, Virginia", "Newport News and Hampton": "Newport News, Virginia", "Chesapeake and Portsmouth": "Chesapeake, Virginia",
     "Suffolk and Smithfield": "Suffolk, Virginia", "Franklin and Southampton County": "Franklin, Virginia" },

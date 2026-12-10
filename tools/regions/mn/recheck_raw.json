@@ -1,0 +1,1083 @@
+{
+"santa-claus-is-coming-to-the-zoo-at-minnesota-zoo-apple-valley-mn": {
+"url": "https://mnzoo.org/special-events/",
+"code": "200",
+"len": 5104,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19"
+],
+"sold": [
+" Get your Tickets! Holiday Breakfast at the Zoo Featuring Santa Claus at Call of the Wild SOLD OUT Saturday, November 28 - SOLD OUT Saturday, December 5 - SOLD OUT Saturday, December 12 - ",
+"ast at the Zoo Featuring Santa Claus at Call of the Wild SOLD OUT Saturday, November 28 - SOLD OUT Saturday, December 5 - SOLD OUT Saturday, December 12 - SOLD OUT Saturday, December 19 - ",
+"laus at Call of the Wild SOLD OUT Saturday, November 28 - SOLD OUT Saturday, December 5 - SOLD OUT Saturday, December 12 - SOLD OUT Saturday, December 19 - SOLD OUT Adult: $38 Child (3-12)"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa Claus Is Coming to the Zoo at Minnesota Zoo in Apple Valley",
+"g": "/christmas-events/apple-valley-mn"
+},
+"bloomington-winter-lights-tour-mn": {
+"url": "https://www.bloomingtonmn.gov/pr/bloomington-winter-lights-tour",
+"code": "200",
+"len": 2039,
+"up": [
+"2026-12-01",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Bloomington Winter Lights Tour",
+"g": "/christmas-events/bloomington-mn"
+},
+"christmas-celebration-at-the-pond-house-bloomington-mn": {
+"url": "https://www.bloomingtonmn.gov/pr/events/christmas-celebration-pond-house-2026-12-12",
+"code": "200",
+"len": 1502,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas Celebration at the Pond House in Bloomington",
+"g": "/christmas-events/bloomington-mn"
+},
+"the-santa-experience-at-mall-of-america-bloomington-mn": {
+"url": "https://www.bloomingtonmn.org/events/category/seasonal-holiday/",
+"code": "200",
+"len": 4572,
+"up": [
+"2026-11-14",
+"2026-12-24"
+],
+"hit": [
+"2026-11-14",
+"2026-12-24"
+],
+"sold": [],
+"canc": [
+"Open filter Close filter Series Event Status : Open filter Close filter Event Status Hide canceled events Hide postponed events Show only moved online events Virtual Events : Open filter C",
+"ter Series Event Status : Open filter Close filter Event Status Hide canceled events Hide postponed events Show only moved online events Virtual Events : Open filter Close filter Virtual Ev"
+],
+"free": true,
+"was_free": false,
+"name": "The Santa Experience at Mall of America in Bloomington",
+"g": "/christmas-events/bloomington-mn"
+},
+"meet-santa-at-the-tru180-showroom-in-burnsville-mn": {
+"url": "https://www.eventbrite.com/e/meet-claus-at-the-tru180-showroom-tickets-2003917707808",
+"code": "200",
+"len": 4079,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Meet Santa at the Tru180 Showroom in Burnsville",
+"g": "/christmas-events/burnsville-mn"
+},
+"twin-cities-ballet-a-minnesota-nutcracker-at-the-ames-center-burnsville-mn": {
+"url": "https://www.ames-center.com/events/2026/twin-cities-ballet-a-minnesota-nutcracker",
+"code": "200",
+"len": 2095,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Twin Cities Ballet: A Minnesota Nutcracker at the Ames Center in Burnsville",
+"g": "/christmas-events/burnsville-mn"
+},
+"cpkc-holiday-train-at-cottage-grove-mn": {
+"url": "https://www.exploreminnesota.com/holiday-train-minnesota",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "CPKC Holiday Train at Cottage Grove",
+"g": "/christmas-events/cottage-grove-mn"
+},
+"magic-of-lights-at-viking-lakes-eagan-mn": {
+"url": "https://www.exploreminnesota.com/event/magic-lights/32358",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24",
+"2026-12-25",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30",
+"2026-12-31",
+"2027-01-01",
+"2027-01-02"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Wonder of Lights at Viking Lakes in Eagan",
+"g": "/christmas-events/eagan-mn"
+},
+"noon-years-eve-dance-party-at-the-eagan-community-center-mn": {
+"url": "https://cityofeagan.com/events",
+"code": "200",
+"len": 10718,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Noon-Years Eve Dance Party at the Eagan Community Center",
+"g": "/christmas-events/eagan-mn"
+},
+"christmas-in-the-village-at-dakota-city-heritage-village-farmington-mn": {
+"url": "https://dakotacity.org/events/tickets/christmas-in-the-village-2026/",
+"code": "200",
+"len": 1468,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas in the Village at Dakota City Heritage Village in Farmington",
+"g": "/christmas-events/farmington-mn"
+},
+"cpkc-holiday-train-at-depot-park-in-hastings-mn": {
+"url": "https://www.hastingsmn.gov/parks-recreation-arts/events/",
+"code": "200",
+"len": 6376,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "CPKC Holiday Train at Depot Park in Hastings",
+"g": "/christmas-events/hastings-mn"
+},
+"breakfast-with-santa-inver-grove-heights-mn": {
+"url": "https://www.ighmn.gov/CivicAlerts.aspx?AID=2934",
+"code": "200",
+"len": 3181,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa in Inver Grove Heights",
+"g": "/christmas-events/inver-grove-heights-mn"
+},
+"santas-coming-to-breakfast-at-tinsel-tavern-lakeville-mn": {
+"url": "https://www.eventbrite.com/e/santas-coming-to-breakfast-at-tinsel-tavern-tickets-2005097877728",
+"code": "200",
+"len": 4102,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa&rsquo;s Coming to Breakfast at Tinsel Tavern in Lakeville",
+"g": "/christmas-events/lakeville-mn"
+},
+"santa-tour-through-rosemount-neighborhoods-neighborhoods-across-rosemount-mn": {
+"url": "https://rosemountmn.gov/m/calendar/event/detail/9146",
+"code": "502",
+"len": 427,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Tour Through Rosemount Neighborhoods in Neighborhoods across Rosemount",
+"g": "/christmas-events/rosemount-mn"
+},
+"trista-lights-at-severs-drive-thru-holiday-light-show-shakopee-mn": {
+"url": "https://tristalights.com/tickets/",
+"code": "200",
+"len": 2448,
+"up": [
+"2026-11-26",
+"2027-01-03"
+],
+"hit": [
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Trista Lights at Sever&rsquo;s Drive-Thru Holiday Light Show in Shakopee",
+"g": "/christmas-events/shakopee-mn"
+},
+"breakfast-with-santa-at-st-john-vianney-catholic-church-south-st-paul-mn": {
+"url": "https://www.southstpaulmn.gov/Calendar.aspx?EID=4657",
+"code": "200",
+"len": 2596,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at St. John Vianney Catholic Church in South St. Paul",
+"g": "/christmas-events/south-saint-paul-mn"
+},
+"skate-with-santa-at-doug-woog-arena-south-st-paul-mn": {
+"url": "https://www.southstpaulmn.gov/Calendar.aspx?EID=4658",
+"code": "200",
+"len": 2461,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Skate with Santa at Doug Woog Arena in South St. Paul",
+"g": "/christmas-events/south-saint-paul-mn"
+},
+"breakfast-with-santa-blaine-mn": {
+"url": "https://www.blainemn.gov/Calendar.aspx?EID=13169",
+"code": "200",
+"len": 3407,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa in Blaine",
+"g": "/christmas-events/blaine-mn"
+},
+"holiday-cookie-decorating-blaine-mn": {
+"url": "https://www.blainemn.gov/Calendar.aspx?EID=13171",
+"code": "200",
+"len": 3419,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Cookie Decorating in Blaine",
+"g": "/christmas-events/blaine-mn"
+},
+"santas-mailboxes-oakdale-mn": {
+"url": "https://www.oakdalemn.gov/DocumentCenter/View/2875/Oakdale-Recreation-Current-Program-Guide-PDF",
+"code": "200",
+"len": 1443159,
+"up": [
+"2026-12-01",
+"2026-12-15"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s Mailboxes in Oakdale",
+"g": "/christmas-events/oakdale-mn"
+},
+"winter-wonderland-oakdale-mn": {
+"url": "https://www.oakdalemn.gov/DocumentCenter/View/2875/Oakdale-Recreation-Current-Program-Guide-PDF",
+"code": "200",
+"len": 1443159,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Wonderland in Oakdale",
+"g": "/christmas-events/oakdale-mn"
+},
+"new-years-eve-celebration-on-ice-at-the-john-rose-minnesota-oval-roseville-mn": {
+"url": "https://www.cityofroseville.com/979/New-Years-Eve-Celebration-on-Ice",
+"code": "200",
+"len": 1916,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "New Year&rsquo;s Eve Celebration on Ice at the John Rose Minnesota OVAL in Roseville",
+"g": "/christmas-events/roseville-mn"
+},
+"roseville-holiday-light-map-tour-and-vote-mn": {
+"url": "https://www.cityofroseville.com/3508/Holiday-Light-Map",
+"code": "200",
+"len": 2425,
+"up": [
+"2026-12-04",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Roseville Holiday Light Map Tour and Vote",
+"g": "/christmas-events/roseville-mn"
+},
+"holiday-cookie-decorating-shoreview-mn": {
+"url": "https://www.shoreviewmn.gov/Parks-rec/Special-events",
+"code": "200",
+"len": 10026,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Cookie Decorating in Shoreview",
+"g": "/christmas-events/shoreview-mn"
+},
+"santas-workshop-shoreview-mn": {
+"url": "https://www.shoreviewmn.gov/Parks-rec/Special-events",
+"code": "200",
+"len": 10026,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa&rsquo;s Workshop in Shoreview",
+"g": "/christmas-events/shoreview-mn"
+},
+"puppet-show-the-gingerbread-man-a-k-a-super-cookie-stillwater-mn": {
+"url": "https://washcolib.libcal.com/event/16843958",
+"code": "200",
+"len": 1719,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Puppet Show: \"The Gingerbread Man, a.k.a. Super-Cookie.\" in Stillwater",
+"g": "/christmas-events/stillwater-mn"
+},
+"the-great-gingerbread-man-hunt-in-downtown-stillwater-mn": {
+"url": "https://events.discoverstillwater.com/event/hometown-for-the-holiday-twinkle-weekend/",
+"code": "200",
+"len": 7862,
+"up": [
+"2026-11-30",
+"2026-12-20"
+],
+"hit": [
+"2026-11-30",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Great Gingerbread Man Hunt in Downtown Stillwater",
+"g": "/christmas-events/stillwater-mn"
+},
+"festival-of-trees-white-bear-lake-mn": {
+"url": "https://whitebearhistory.org/festival-of-trees/",
+"code": "200",
+"len": 3613,
+"up": [
+"2026-11-19",
+"2026-12-19"
+],
+"hit": [
+"2026-11-19",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Festival of Trees in White Bear Lake",
+"g": "/christmas-events/white-bear-lake-mn"
+},
+"winterfest-in-downtown-white-bear-lake-mn": {
+"url": "https://www.facebook.com/events/4701-hwy-61-white-bear-lake-mn-united-states-minnesota-55110/winterfest-in-downtown-white-bear-lake/1961237808168767/",
+"code": "200",
+"len": 40,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "WinterFest in Downtown White Bear Lake",
+"g": "/christmas-events/white-bear-lake-mn"
+},
+"cookies-and-crafts-with-santa-at-eagle-valley-golf-course-woodbury-mn": {
+"url": "http://woodburyrecreation.com/",
+"code": "403",
+"len": 758,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cookies and Crafts with Santa at Eagle Valley Golf Course in Woodbury",
+"g": "/christmas-events/woodbury-mn"
+},
+"santas-wonderland-at-cabelas-woodbury-mn": {
+"url": "https://www.cabelas.com/b/santas-wonderland",
+"code": "403",
+"len": 228,
+"up": [
+"2026-11-27",
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa&rsquo;s Wonderland at Cabela&rsquo;s Woodbury",
+"g": "/christmas-events/woodbury-mn"
+},
+"the-best-christmas-pageant-ever-at-merrill-arts-center-woodbury-mn": {
+"url": "https://merrillartscenter.org/theatre-tickets/",
+"code": "200",
+"len": 6128,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [
+" always available. For most shows tickets are STILL AVAILABLE AT THE DOOR unless it says \u201csold out\u201d online. Box Office We are currently seeking a Front of House Manager to cover Box Office"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Best Christmas Pageant Ever at Merrill Arts Center in Woodbury",
+"g": "/christmas-events/woodbury-mn"
+},
+"brooklyn-park-holiday-lights-tour-mn": {
+"url": "https://www.brooklynpark.org/community-story/holiday-lights-tour/",
+"code": "200",
+"len": 4633,
+"up": [
+"2026-12-01",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Brooklyn Park Holiday Lights Tour",
+"g": "/christmas-events/brooklyn-park-mn"
+},
+"chanhassen-tour-of-lights-mn": {
+"url": "https://www.chanhassenmn.gov/departments/parks-recreation/community-events/holiday-events",
+"code": "403",
+"len": 290,
+"up": [
+"2026-12-05",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Chanhassen Tour of Lights",
+"g": "/christmas-events/chanhassen-mn"
+},
+"spirit-of-winter-festival-of-lights-at-sovereign-estate-waconia-mn": {
+"url": "https://www.sovereignestatewine.com/minnesota-christmas-light-show-spirit-of-winter",
+"code": "200",
+"len": 9712,
+"up": [
+"2026-11-21",
+"2026-12-31"
+],
+"hit": [
+"2026-11-21",
+"2026-12-31"
+],
+"sold": [],
+"canc": [
+" before you purchase. NO REFUNDS ONCE PURCHASED . What Happens if The Spirit of Winter is CancelEd? Sovereign Estate may choose to close the show due to severe weather or ice to ensure saf"
+],
+"free": true,
+"was_free": false,
+"name": "Spirit of Winter Festival of Lights at Sovereign Estate in Waconia",
+"g": "/christmas-events/chanhassen-mn"
+},
+"northern-lights-chaska-mn": {
+"url": "https://arb.umn.edu/winterlights",
+"code": "200",
+"len": 9769,
+"up": [
+"2026-11-20",
+"2027-01-03"
+],
+"hit": [
+"2026-11-20",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Northern Lights in Chaska",
+"g": "/christmas-events/chaska-mn"
+},
+"santas-wonderland-at-riverdale-village-coon-rapids-mn": {
+"url": "https://santaswonderlandmn.com/",
+"code": "000",
+"len": 0,
+"up": [
+"2026-11-27",
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s Wonderland at Riverdale Village in Coon Rapids",
+"g": "/christmas-events/coon-rapids-mn"
+},
+"photos-with-santa-at-eden-prairie-center-mn": {
+"url": "https://www.edenprairiecenter.com/santa/",
+"code": "200",
+"len": 7055,
+"up": [
+"2026-11-10",
+"2026-12-24"
+],
+"hit": [
+"2026-11-10",
+"2026-12-24"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Photos with Santa at Eden Prairie Center",
+"g": "/christmas-events/eden-prairie-mn"
+},
+"farmers-christmas-celebration-at-oliver-h-kelley-farm-elk-river-mn": {
+"url": "https://www.mnhs.org/events/64432540305",
+"code": "200",
+"len": 9029,
+"up": [
+"2026-12-12",
+"2026-12-19"
+],
+"hit": [
+"2026-12-12",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Farmer&rsquo;s Christmas Celebration at Oliver H. Kelley Farm in Elk River",
+"g": "/christmas-events/elk-river-mn"
+},
+"santa-day-at-the-otsego-fire-station-mn": {
+"url": "https://otsego.recdesk.com/Community/Program",
+"code": "200",
+"len": 1554,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa Day at the Otsego Fire Station",
+"g": "/christmas-events/elk-river-mn"
+},
+"canadian-pacific-holiday-train-in-golden-valley-mn": {
+"url": "https://www.exploreminnesota.com/holiday-train-minnesota",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-14"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Canadian Pacific Holiday Train in Golden Valley",
+"g": "/christmas-events/golden-valley-mn"
+},
+"black-family-light-show-minnetonka-mn": {
+"url": "https://www.facebook.com/61584732374329/posts/122155028223157745/",
+"code": "200",
+"len": 516,
+"up": [
+"2026-11-27",
+"2027-01-10"
+],
+"hit": [
+"2026-11-27",
+"2027-01-10"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Black Family Light Show in Minnetonka",
+"g": "/christmas-events/minnetonka-mn"
+},
+"christmas-in-excelsior-and-photos-with-santa-mn": {
+"url": "https://www.excelsiorlakeminnetonkachamber.com/?p=56952",
+"code": "200",
+"len": 5766,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas in Excelsior and Photos with Santa",
+"g": "/christmas-events/minnetonka-mn"
+},
+"holiday-open-house-at-goldfish-swim-school-minnetonka-mn": {
+"url": "https://www.eventbrite.com/e/goldfish-swim-school-minnetonka-holiday-open-house-tickets-2004086666167",
+"code": "200",
+"len": 3676,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Open House at Goldfish Swim School Minnetonka",
+"g": "/christmas-events/minnetonka-mn"
+},
+"meet-santa-and-pet-night-with-santa-at-ridgedale-center-minnetonka-mn": {
+"url": "https://www.ridgedalecenter.com/en/events/",
+"code": "200",
+"len": 1054,
+"up": [
+"2026-11-20",
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Meet Santa and Pet Night with Santa at Ridgedale Center in Minnetonka",
+"g": "/christmas-events/minnetonka-mn"
+},
+"noon-years-eve-celebration-minnetonka-mn": {
+"url": "https://hclib.bibliocommons.com/v2/events/6aadc354ca248a002916db2a",
+"code": "200",
+"len": 2686,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Noon Year&rsquo;s Eve Celebration in Minnetonka",
+"g": "/christmas-events/minnetonka-mn"
+},
+"santa-and-grinch-train-rides-and-photos-at-everly-farms-minnetrista-mn": {
+"url": "https://www.everlyfarmsmn.com/event-list",
+"code": "200",
+"len": 6800,
+"up": [
+"2026-11-27",
+"2026-12-19"
+],
+"hit": [
+"2026-11-27",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa and Grinch Train Rides and Photos at Everly Farms in Minnetrista",
+"g": "/christmas-events/minnetonka-mn"
+},
+"skate-with-santa-at-new-hope-ice-arena-mn": {
+"url": "https://www.newhopemn.gov/city_hall/parks_and_recreation/parks_and_recreation_news/skate_with_santa",
+"code": "200",
+"len": 7039,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Skate with Santa at New Hope Ice Arena",
+"g": "/christmas-events/new-hope-mn"
+},
+"sensory-friendly-photos-with-santa-at-northern-starz-in-ramsey-mn": {
+"url": "https://www.eventbrite.com/e/sensory-friendly-photos-with-santa-tickets-2004389059634",
+"code": "200",
+"len": 3696,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Sensory-Friendly Photos with Santa at Northern Starz in Ramsey",
+"g": "/christmas-events/ramsey-mn"
+},
+"cpkc-holiday-train-in-loretto-mn": {
+"url": "https://www.exploreminnesota.com/holiday-train-minnesota",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-16"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "CPKC Holiday Train in Loretto",
+"g": "/christmas-events/rogers-mn"
+},
+"santas-wonderland-at-cabelas-rogers-mn": {
+"url": "https://www.cabelas.com/b/santas-wonderland",
+"code": "403",
+"len": 228,
+"up": [
+"2026-11-26",
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa&rsquo;s Wonderland at Cabela&rsquo;s Rogers",
+"g": "/christmas-events/rogers-mn"
+},
+"canadian-pacific-holiday-train-in-st-louis-park-mn": {
+"url": "https://www.stlouisparkmn.gov/Events-and-Meetings/2026/Canadian-Pacific-Holiday-Train",
+"code": "200",
+"len": 5109,
+"up": [
+"2026-12-14"
+],
+"hit": [
+"2026-12-14"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Canadian Pacific Holiday Train in St. Louis Park",
+"g": "/christmas-events/saint-louis-park-mn"
+},
+"a-charlie-brown-christmas-live-on-stage-duluth-mn": {
+"url": "https://visitduluth.com/event/charlie-brown-christmas-live-on-stage/",
+"code": "200",
+"len": 2875,
+"up": [
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Charlie Brown Christmas Live on Stage in Duluth",
+"g": "/christmas-events/duluth-mn"
+},
+"bentleyville-tour-of-lights-duluth-mn": {
+"url": "https://www.bentleyvilleusa.org/plan-your-trip-to-bentleyville/",
+"code": "200",
+"len": 4663,
+"up": [
+"2026-11-21",
+"2026-12-26"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Bentleyville Tour of Lights in Duluth",
+"g": "/christmas-events/duluth-mn"
+},
+"the-nutcracker-a-duluth-tale-mn": {
+"url": "https://visitduluth.com/event/minnesota-ballet-the-nutcracker-a-duluth-tale/",
+"code": "200",
+"len": 7424,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Nutcracker: A Duluth Tale",
+"g": "/christmas-events/duluth-mn"
+},
+"wild-santa-5k-and-reindeer-run-duluth-mn": {
+"url": "https://visitduluth.com/event/wild-santa-5k-reindeer-run/",
+"code": "200",
+"len": 7424,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Wild Santa 5K and Reindeer Run in Duluth",
+"g": "/christmas-events/duluth-mn"
+},
+"cozy-family-storytime-rochester-mn": {
+"url": "https://rochesterpubliclibrary.librarymarket.com/event/cozy-family-storytime-0",
+"code": "200",
+"len": 1427,
+"up": [
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cozy Family Storytime in Rochester",
+"g": "/christmas-events/rochester-mn"
+},
+"noon-years-eve-party-rochester-mn": {
+"url": "https://rochesterpubliclibrary.librarymarket.com/event/noon-years-eve-party-0",
+"code": "200",
+"len": 1457,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Noon Year&rsquo;s Eve Party in Rochester",
+"g": "/christmas-events/rochester-mn"
+},
+"snow-globe-dance-party-rochester-mn": {
+"url": "https://rochesterpubliclibrary.librarymarket.com/event/snow-globe-dance-party-1",
+"code": "200",
+"len": 1428,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Snow Globe Dance Party in Rochester",
+"g": "/christmas-events/rochester-mn"
+},
+"wee-wednesday-my-wee-christmas-tree-at-sargents-on-2nd-rochester-mn": {
+"url": "https://www.eventbrite.com/e/wee-wednesday-my-wee-christmas-tree-tickets-2001014855298",
+"code": "200",
+"len": 3267,
+"up": [
+"2026-12-16"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Wee Wednesday: My Wee Christmas Tree at Sargent&rsquo;s on 2nd in Rochester",
+"g": "/christmas-events/rochester-mn"
+},
+"cpkc-holiday-train-kimball-mn": {
+"url": "https://www.exploreminnesota.com/article/holiday-train-rolls-into-minnesota",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-16"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "CPKC Holiday Train: Kimball",
+"g": "/christmas-events/saint-cloud-mn"
+},
+"stroia-dance-studios-presents-the-nutcracker-saint-cloud-mn": {
+"url": "https://paramountarts.org/event/stroia-dance-studios-presents-the-nutcracker26/",
+"code": "404",
+"len": 1881,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Stroia Dance Studios presents The Nutcracker in Saint Cloud",
+"g": "/christmas-events/saint-cloud-mn"
+}
+}
