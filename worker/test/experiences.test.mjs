@@ -41,7 +41,19 @@ assert.equal(M.picks[0].id, "fareharbor:a:3", "picks lead with real clicks");
 assert.equal(X.guideName("/georgia-events/athens/best-christmas-activities"), "Athens, Georgia");
 assert.equal(X.guideName("/christmas-events/natal-com-criancas-lisboa"), "Lisbon");
 const ld = JSON.parse(X.ldJson(M, "https://www.rallytakesthetrain.com/experiences").replace(/^<script[^>]*>|<\/script>$/g, ""));
-assert.deepEqual(ld["@graph"].map((g) => g["@type"]), ["CollectionPage", "BreadcrumbList", "ItemList", "FAQPage"]);
+const G = ld["@graph"], trips = G.filter((g) => g["@type"] === "TouristTrip"), lists = G.filter((g) => g["@type"] === "ItemList");
+const shownIds = [...body.matchAll(/<article class="rx-card" id="([^"]+)"/g)].map((m) => m[1]);
+assert.deepEqual(trips.map((t) => t["@id"].split("#")[1]).sort(), [...new Set(shownIds)].sort(), "one TouristTrip per experience printed, and no others");
+assert.ok(G.some((g) => g["@type"] === "FAQPage") && G.some((g) => g["@type"] === "CollectionPage"));
+assert.equal(lists[0]["@id"].split("#")[1], "list-picks");
+for (const l of lists) for (const li of l.itemListElement) assert.ok(trips.some((t) => t["@id"] === li.item["@id"]), "every list item resolves to a node");
+for (const t of trips) {
+  assert.ok(t.name && t.description && t.offers && t.offers.url.includes("/__rtt/book/") && t.offers.availabilityStarts, "name, description and an offer with a date");
+  assert.ok([t.offers.price, t.offers.lowPrice, t.offers.highPrice].every((p) => p == null || /^\d+(\.\d+)?$/.test(p)), "numeric prices");
+  assert.ok(body.includes(t.name.replace(/&/g, "&amp;")) && body.includes(t.offers.description), "marked up facts are visible on the page");
+  assert.ok(body.includes(`By ${t.provider.name}`), "operator is visible");
+}
+assert.ok(!trips.some((t) => /Train/.test(t.name)));
 assert.ok(X.markdown(M).startsWith("# "));
 
 // Serving: noindex while EXP_INDEXABLE is false, slash redirect, markdown twin, thin data falls through.
