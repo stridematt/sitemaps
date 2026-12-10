@@ -82,7 +82,9 @@ other places and do not count.
 | Split | done Dec 9 |
 | Pass 1 import and recheck | done Dec 9 (126 event pages downloaded one every 6 seconds from the Squarespace site domain, with Matt&rsquo;s OK) |
 | Pass 1 guides, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages after publishing) |
-| Pass 1 PR, SQL, publish, live check | PR open; Matt merges and runs `tools/regions/pa/pa-pass1.sql`, then the guides are created and published |
+| Pass 1 PR, SQL, publish, live check | done Dec 9: #986 merged, SQL run, both guides created published from #992's commit (no drafts, no tags); guides, weekend pages (twice) and town redirects checked live; event pages answer `noindex` |
+| Pass 1 follow-up | done Dec 9: #992 (guides lead with Wild Lights and Coca-Cola Park Illumination after #984; rebuilt with main's builder) |
+| Pass 1 phone check | done Dec 9 at 390px (`tools/regions/pa/phone.json`): every page CLS 0.006 to 0.049, nothing wider than the screen, no text under 12px; gate 11 of 11. The very first load of each new guide measured CLS 0.79 and 1.33 at the day plans, while the edge copy was cold; every later load measured 0.05 or less, so it is not in phone.json. The known site-wide shrink of the Top picks box (`nav#rtt-big`) while scrolling did not show in these runs |
 | Pass 2 | to do |
 
 ## Files

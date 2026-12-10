@@ -11,4 +11,4 @@
   worker/test/lib/pafixture.mjs, docs/weekend-cities/*-pa.md (new region files only), docs/pennsylvania-regions.md,
   .github/workflows/worker.yml (one test name)
 - Files I will regenerate: none outside tools/regions/pa/
-- Status: pass 1 built and gated Dec 9; PR open (see pennsylvania-regions.md). Pass 2 next.
+- Status: pass 1 done Dec 9 (#986, #992, phone check PR); guides live. Pass 2 not started (waits for Matt).
