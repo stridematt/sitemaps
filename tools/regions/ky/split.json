@@ -1,0 +1,7 @@
+{
+ "_": "Kentucky (state autopilot, one pass), Dec 10 2026. Town page slug (without -ky) -> guide. docs/kentucky-regions.md. Louisville was already a city guide (0.91 MB, 46 cards) and takes its suburbs within about 30 minutes. One region guide: Lexington and the Bluegrass (Lexington, the Frankfort page with Georgetown, Versailles and Lawrenceburg, and Danville). Hebron and Union are Cincinnati suburbs with no live events; they go to the Cincinnati city guide, which already carries Northern Kentucky's events. The state guide takes the rest (Bowling Green, Owensboro, Elizabethtown, Bardstown and western Kentucky).",
+ "/kentucky-events/louisville/best-christmas-activities": "jeffersontown saint-matthews crestwood la-grange simpsonville shepherdsville",
+ "/kentucky-events/lexington/best-christmas-activities": "lexington frankfort danville",
+ "/kentucky-events/best-christmas-activities": "bowling-green owensboro elizabethtown radcliff bardstown hopkinsville henderson paducah",
+ "/ohio-events/cincinnati/best-christmas-activities": "hebron union"
+}

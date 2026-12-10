@@ -135,6 +135,9 @@ export const FLAGSHIP_PAGES = [
   "/indiana-events/fort-wayne/best-christmas-activities",
   "/indiana-events/southern-indiana/best-christmas-activities",
   "/indiana-events/best-christmas-activities",
+  // Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md)
+  "/kentucky-events/lexington/best-christmas-activities",
+  "/kentucky-events/best-christmas-activities",
   // Dec 10 2026: Iowa region guides and state guide (docs/iowa-regions.md)
   "/iowa-events/quad-cities/best-christmas-activities",
   "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities",
@@ -227,7 +230,12 @@ export const FLAGSHIP_PAGES = [
   "/florida-events/sanford/best-christmas-activities",
   "/florida-events/lake-county/best-christmas-activities",
   "/florida-events/space-coast/best-christmas-activities",
+  "/florida-events/fort-lauderdale/best-christmas-activities",
+  "/florida-events/lakeland/best-christmas-activities",
+  "/florida-events/spring-hill/best-christmas-activities",
+  "/florida-events/best-christmas-activities",
   "/illinois-events/naperville/best-christmas-activities",
+  "/illinois-events/best-christmas-activities",
   "/british-columbia-events/vancouver/best-christmas-activities",
   "/ontario-events/toronto/best-christmas-activities",
   "/ontario-events/kitchener-waterloo/best-christmas-activities",

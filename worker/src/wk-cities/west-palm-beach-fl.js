@@ -24,8 +24,9 @@ export default {
     if (A3.includes(z)) return "North County and Jupiter";
     if (A4.includes(z)) return "The Western Communities";
     if (A5.includes(z)) return "Boynton and Delray";
+    if (/^334(?:3[1-4]|8[1-8]|9[68])$/.test(z)) return "Boca Raton";   // Dec 10 2026, Florida finish: Boca Raton took its town page
     return "Beyond West Palm"; },
-  order: ["Downtown and the Waterfront", "South of Downtown and Lake Worth", "Palm Beach", "North County and Jupiter", "The Western Communities", "Boynton and Delray", "Beyond West Palm"],
+  order: ["Downtown and the Waterfront", "South of Downtown and Lake Worth", "Palm Beach", "North County and Jupiter", "The Western Communities", "Boynton and Delray", "Boca Raton", "Beyond West Palm"],
   unit: "area",
   // r 0.3 reaches Jupiter and Boynton Beach. metro "west-palm-beach" has no TR_METROS page on purpose: 1 Christmas train ride within 100 miles this season, under TR_METRO_MIN
   hub: "west-palm-beach-fl", lat: 26.7153, lng: -80.0534, r: 0.3, city: "West Palm Beach", metro: "west-palm-beach", state: "/christmas-events/florida",

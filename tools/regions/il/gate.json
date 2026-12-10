@@ -1,7 +1,7 @@
 {
  "st": "il",
  "state": "Illinois",
- "publish_day": "2026-12-10",
+ "publish_day": "2026-12-11",
  "neighbors": [
   "Wisconsin",
   "Indiana",
@@ -14,38 +14,52 @@
  "existing_heads": {
   "christmas events chicago": "/illinois-events/chicago/best-christmas-activities",
   "christmas events naperville": "/illinois-events/naperville/best-christmas-activities",
-  "christmas events waukegan": "/illinois-events/waukegan/best-christmas-activities"
+  "christmas events waukegan": "/illinois-events/waukegan/best-christmas-activities",
+  "polar express monticello": "/christmas-train-rides/illinois/polar-express-train-ride-monticello",
+  "christmas train illinois": "/blog/christmas-train-ride-illinois"
  },
- "new_events": [],
+ "new_events": [
+  "santa-at-the-transfer-house-decatur-il"
+ ],
  "towns": [
   "addison",
   "algonquin",
   "alsip",
+  "alton",
   "arlington-heights",
   "aurora",
   "bartlett",
   "batavia",
+  "belleville",
   "bensenville",
   "berwyn",
   "bloomingdale",
+  "bloomington",
   "bolingbrook",
   "brookfield",
   "buffalo-grove",
   "calumet-city",
+  "carbondale",
   "carol-stream",
   "carpentersville",
+  "champaign",
   "cicero",
   "crystal-lake",
   "darien",
+  "decatur",
   "deerfield",
+  "dekalb",
   "des-plaines",
   "downers-grove",
+  "east-peoria",
+  "edwardsville",
   "elgin",
   "elk-grove-village",
   "elmhurst",
   "evanston",
   "evergreen-park",
   "frankfort",
+  "freeport",
   "geneva",
   "glen-ellyn",
   "glendale-heights",
@@ -59,6 +73,7 @@
   "homewood",
   "huntley",
   "joliet",
+  "kankakee",
   "la-grange",
   "lake-forest",
   "lake-in-the-hills",
@@ -71,11 +86,13 @@
   "mchenry",
   "melrose-park",
   "mokena",
+  "moline",
   "morton-grove",
   "mount-prospect",
   "mundelein",
   "new-lenox",
   "niles",
+  "normal",
   "northbrook",
   "oak-brook",
   "oak-forest",
@@ -85,8 +102,11 @@
   "oswego",
   "palatine",
   "park-ridge",
+  "pekin",
+  "peoria",
   "plainfield",
   "prospect-heights",
+  "rockford",
   "romeoville",
   "round-lake-beach",
   "schaumburg",
@@ -94,6 +114,7 @@
   "skokie",
   "south-barrington",
   "south-elgin",
+  "springfield",
   "st-charles",
   "streamwood",
   "tinley-park",
@@ -215,14 +236,34 @@
    "plainfield",
    "oswego",
    "yorkville"
+  ],
+  "/illinois-events/best-christmas-activities": [
+   "rockford",
+   "freeport",
+   "dekalb",
+   "peoria",
+   "east-peoria",
+   "pekin",
+   "champaign",
+   "bloomington",
+   "normal",
+   "springfield",
+   "decatur",
+   "kankakee",
+   "moline",
+   "belleville",
+   "edwardsville",
+   "alton",
+   "carbondale"
   ]
  },
  "compare_dirs": [
-  "tools/regions/va/pages",
-  "tools/regions/al/pages",
-  "tools/regions/ma/pages",
-  "tools/regions/nc/pages",
-  "tools/regions/ca/pages"
+  "tools/regions/il/pages",
+  "tools/regions/wi/pages",
+  "tools/regions/in/pages",
+  "tools/regions/mo/pages",
+  "tools/regions/oh/pages",
+  "tools/regions/mi/pages"
  ],
  "allow_magic": [
   "BAKE a Little Holiday Magic",
@@ -233,17 +274,12 @@
   "Young Virginia",
   "Maine Park",
   "Washington Elementary",
-  "to New York"
+  "to New York",
+  "Virginia Theatre",
+  "Virginia%20Theatre"
  ],
- "recheck": "recheck.json",
+ "recheck": "recheck_gate.json",
  "guides": {
-  "north-shore": {
-   "file": "pages/north-shore-guide.html",
-   "path": "/illinois-events/north-shore/best-christmas-activities",
-   "head": "christmas events north shore",
-   "wk_head": "christmas events this weekend north shore",
-   "h1": "Christmas Events in Evanston and the North Shore for Kids, Families and Couples (2026)"
-  },
   "northwest-suburbs": {
    "file": "pages/northwest-suburbs-guide.html",
    "path": "/illinois-events/northwest-suburbs/best-christmas-activities",
@@ -258,19 +294,13 @@
    "wk_head": "christmas events this weekend dupage county",
    "h1": "Christmas Events in Wheaton, DuPage County and Oak Park for Kids, Families and Couples (2026)"
   },
-  "fox-valley": {
-   "file": "pages/fox-valley-guide.html",
-   "path": "/illinois-events/fox-valley/best-christmas-activities",
-   "head": "christmas events fox valley",
-   "wk_head": "christmas events this weekend fox valley",
-   "h1": "Christmas Events in St. Charles, Geneva and the Fox Valley for Kids, Families and Couples (2026)"
-  },
-  "joliet-southwest-suburbs": {
-   "file": "pages/joliet-southwest-suburbs-guide.html",
-   "path": "/illinois-events/joliet-southwest-suburbs/best-christmas-activities",
-   "head": "christmas events joliet",
-   "wk_head": "christmas events this weekend joliet",
-   "h1": "Christmas Events in Joliet, Orland Park and the Southwest Suburbs for Kids, Families and Couples (2026)"
+  "illinois": {
+   "file": "pages/illinois-guide.html",
+   "path": "/illinois-events/best-christmas-activities",
+   "head": "christmas events illinois",
+   "wk_head": "christmas events this weekend illinois",
+   "h1": "Christmas Events in Illinois for Kids, Families and Couples (2026): Rockford, Peoria, Champaign, Springfield and Every Chicagoland Guide"
   }
- }
+ },
+ "_pass1": "Pass 1 (Dec 9 2026, PR #997) gated the five Chicagoland region guides and the Waukegan and Naperville cards with this file; pass 2 (Dec 10) gates the state guide and the two pass 1 guides it changes (the Northwest Suburbs and DuPage County take three orphan event pages), and compares with the pass 1 guides (compare_dirs)."
 }

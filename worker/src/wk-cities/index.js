@@ -176,6 +176,11 @@ import toledoAreaOh from "./toledo-area-oh.js";
 import wisconsinWi from "./wisconsin-wi.js";
 import harrisburgHersheyPa from "./harrisburg-hershey-pa.js";
 import pennsylvaniaPa from "./pennsylvania-pa.js";
+import browardFl from "./broward-fl.js";
+import polkCountyFl from "./polk-county-fl.js";
+import natureCoastFl from "./nature-coast-fl.js";
+import floridaFl from "./florida-fl.js";
+import illinoisIl from "./illinois-il.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -205,6 +210,9 @@ import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
 import southernIndianaIn from "./southern-indiana-in.js";
 import indianaIn from "./indiana-in.js";
+
+import lexingtonAreaKy from "./lexington-area-ky.js";
+import kentuckyKy from "./kentucky-ky.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -383,6 +391,12 @@ WK_CITIES.push(northMetroGa, northwestMetroGa, middleGeorgiaGa, georgiaGa);
 WK_CITIES.push(harrisburgHersheyPa, pennsylvaniaPa);
 // Dec 10 2026: the Michigan state guide, pass 2 (docs/michigan-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(michiganMi);
+// Dec 10 2026: Florida finish region guides and the Florida state guide (docs/florida-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(browardFl, polkCountyFl, natureCoastFl, floridaFl);
+// Dec 10 2026: the Illinois state guide (Illinois pass 2, docs/illinois-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(illinoisIl);
+// Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(lexingtonAreaKy, kentuckyKy);
 // Dec 10 2026: Iowa, the Quad Cities and Cedar Rapids and Iowa City region guides and the state guide (docs/iowa-regions.md), pushed after every other city for the same reason.
 import quadCitiesIa from "./quad-cities-ia.js";
 import cedarRapidsIowaCityIa from "./cedar-rapids-iowa-city-ia.js";
