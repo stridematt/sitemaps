@@ -20,15 +20,20 @@ export default {
     if (A2.includes(z)) return "The South Hills and the Mon Valley";
     if (A3.includes(z)) return "The West and the Airport";
     if (A4.includes(z)) return "The North Hills";
+    // Dec 10 2026 (Pennsylvania pass 2): the suburb cards the guide took in from the Bethel Park, Mount Lebanon, Bridgeville,
+    // Dormont, Cranberry Township, Hampton, Sewickley and Monroeville town pages
+    if (/bethel park|south park|bridgeville|upper st\. clair|mount lebanon|dormont|jefferson hills/.test(l)) return "The South Hills and the Mon Valley";
+    if (/cranberry|freedom|sewickley|wexford|allison park|glenshaw|hampton|zelienople/.test(l)) return "The North Hills";
+    if (/monroeville|murrysville|plum/.test(l)) return "Monroeville and the East Suburbs";
     return "Beyond Pittsburgh"; },
-  order: ["Downtown and the North Shore", "Oakland and the East End", "The South Hills and the Mon Valley", "The West and the Airport", "The North Hills", "Beyond Pittsburgh"],
+  order: ["Downtown and the North Shore", "Oakland and the East End", "The South Hills and the Mon Valley", "The West and the Airport", "The North Hills", "Monroeville and the East Suburbs", "Beyond Pittsburgh"],
   unit: "area",
   // r 0.35 reaches McKeesport, Coraopolis and Oakdale; metro "pittsburgh" is a TR_METROS page (8 Christmas train rides within 100 miles)
   hub: "pittsburgh-pa", lat: 40.4406, lng: -79.9959, r: 0.35, city: "Pittsburgh", metro: "pittsburgh", state: "/christmas-events/pennsylvania",
   hood: (pc, area) => area,
   intro: [`Pittsburgh at Christmas is a skating city, with the rink circling the tree at PPG Place, and we're Matt and Kelsey Cecil, the two parents who go through the region's December listings to find what families can do. Santa keeps a house in the Heinz Hall courtyard, the Peoples Gas market fills Market Square, Phipps opens its winter flower show and light garden, and the zoo runs its lights as a drive-through, with Kennywood's Holiday Lights and the Botanic Garden's Winter Wonderlights a short drive out. Each Saturday and Sunday event is below by area, with its hours, cost and forecast.`,
     `A weekend with kids, the way we'd plan it: downtown on foot one day for the rink, Santa's House and the market, then Zoo Lights or Kennywood after dark on the other. Grandparents with you? Each day plan below stays downtown and in Oakland, or out at one park, never both. For an evening without the kids, the Byham's musical Christmas Carol and dinner in the Cultural District work well; Phipps and Kennywood's weekend nights are the busiest.`],
-  stay: { "Downtown and the North Shore": "Downtown Pittsburgh, Pittsburgh", "Oakland and the East End": "Shadyside, Pittsburgh", "The South Hills and the Mon Valley": "West Mifflin, Pennsylvania", "The West and the Airport": "Robinson Township, Pennsylvania", "The North Hills": "Wexford, Pennsylvania", "Beyond Pittsburgh": "Cranberry Township, Pennsylvania" },
+  stay: { "Downtown and the North Shore": "Downtown Pittsburgh, Pittsburgh", "Oakland and the East End": "Shadyside, Pittsburgh", "The South Hills and the Mon Valley": "West Mifflin, Pennsylvania", "The West and the Airport": "Robinson Township, Pennsylvania", "The North Hills": "Wexford, Pennsylvania", "Beyond Pittsburgh": "Cranberry Township, Pennsylvania", "Monroeville and the East Suburbs": "Monroeville, Pennsylvania" },
   stayCity: "Pittsburgh, Pennsylvania",
   landmark: { name: "Zoo Lights at the Pittsburgh Zoo", re: /zoo lights/i, main: /zoo lights drive-thru/i, tip: "It's a drive-through, and the line is longest right after dark on weekends, so with kids we would book a later time slot and have dinner first" },
   around: `Getting around: the T light rail is free between downtown stops and the North Shore, and PRT buses run out to Oakland. The zoo, Kennywood and the Botanic Garden in Oakdale are drives, and the tunnels back up on weekend evenings, so allow extra time. Check <a href="https://www.rideprt.org/" rel="noopener">PRT</a> before you set out.`

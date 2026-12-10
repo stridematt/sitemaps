@@ -22,8 +22,10 @@ export default {
     if (A4.includes(z)) return "The Gulf Beaches";
     if (/^337[5-7]\d$/.test(z)) return "Clearwater and Largo";
     if (/^336\d\d$/.test(z)) return "Tampa";
+    if (/^346\d\d$/.test(z)) return "Dunedin, Tarpon Springs and North Pinellas";   // Dec 10 2026, Florida finish
+    if (/^3378[0-2]$/.test(z)) return "Clearwater and Largo";   // Pinellas Park
     return "Beyond St. Pete"; },
-  order: ["Downtown and the Old Northeast", "South St. Pete", "West St. Pete and Gulfport", "Northeast and Gateway", "The Gulf Beaches", "Clearwater and Largo", "Tampa", "Beyond St. Pete"],
+  order: ["Downtown and the Old Northeast", "South St. Pete", "West St. Pete and Gulfport", "Northeast and Gateway", "The Gulf Beaches", "Clearwater and Largo", "Tampa", "Dunedin, Tarpon Springs and North Pinellas", "Beyond St. Pete"],
   unit: "area",
   // r 0.35 reaches Clearwater, Largo and downtown Tampa. metro "st-petersburg" has no TR_METROS page on purpose: 2 Christmas train rides within 100 miles this season, under TR_METRO_MIN
   hub: "st-petersburg-fl", lat: 27.7676, lng: -82.6403, r: 0.35, city: "St. Petersburg", metro: "st-petersburg", state: "/christmas-events/florida",

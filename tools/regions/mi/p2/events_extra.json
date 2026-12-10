@@ -1,0 +1,390 @@
+{
+ "/michigan-events/best-christmas-activities": [
+  {
+   "slug": "winter-wonderland-at-gilmore-car-museum-hickory-corners-mi",
+   "raw_name": "Winter Wonderland at Gilmore Car Museum",
+   "town": "Hickory Corners",
+   "tag": "Holiday lights",
+   "venue": "Gilmore Car Museum",
+   "street": "6865 W Hickory Road",
+   "loc": "Hickory Corners",
+   "zip": "49060",
+   "d": [
+    [
+     "2026-11-28",
+     "17:00",
+     "21:00",
+     "2026-11-29"
+    ],
+    [
+     "2026-12-03",
+     "17:00",
+     "21:00",
+     "2026-12-06"
+    ],
+    [
+     "2026-12-10",
+     "17:00",
+     "21:00",
+     "2026-12-13"
+    ],
+    [
+     "2026-12-17",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-21",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-22",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-23",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-26",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-27",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-28",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-29",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-30",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-31",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2027-01-02",
+     "17:00",
+     "21:00",
+     ""
+    ],
+    [
+     "2027-01-03",
+     "17:00",
+     "21:00",
+     ""
+    ]
+   ],
+   "when": "2026: Select nights Nov 28 to Jan 3, 5 to 9 pm",
+   "cost": "Tickets sold online, date specific",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Gilmore Car Museum opens Winter Wonderland on Saturday, Nov 28, 2026, from 5 to 9 p.m., with a drive-through lights display and a stop inside the museum to meet Santa. Tickets are sold for specific dates, and the run continues on select nights through Jan 3.",
+    "Santa sees visitors from 5 to 8 p.m. from Nov 28 through Dec 23, with free photos and meet and greets. Other listed stops include the North Pole Post for letters to Santa and vintage car rides at $5 per carload. Member night is $12 at the door with a current membership."
+   ],
+   "tip": "Bring your own stroller or wagon (none to rent), plus a flashlight for the dark outdoor paths.",
+   "host": [
+    "Gilmore Car Museum",
+    "https://gilmorecarmuseum.org/events/winter-wonderland"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Winter Wonderland at Gilmore Car Museum in Hickory Corners",
+   "ty": "lights history",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "6865 W Hickory Road, Hickory Corners, MI 49060",
+   "from": "/michigan-events/best-christmas-activities"
+  },
+  {
+   "slug": "wonderland-of-lights-lansing-mi",
+   "raw_name": "Wonderland of Lights",
+   "town": "Lansing",
+   "tag": "Holiday lights",
+   "venue": "Potter Park Zoo",
+   "street": "1301 S Pennsylvania Ave",
+   "loc": "Lansing",
+   "zip": "48912",
+   "d": [
+    [
+     "2026-11-21",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-11-22",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-11-27",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-11-28",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-11-29",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-03",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-04",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-06",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-10",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "17:00",
+     "20:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "17:00",
+     "20:00",
+     ""
+    ]
+   ],
+   "when": "Saturday, November 21, 2026, 5 pm to 8 pm; Sunday, November 22, 2026, 5 pm to 8 pm; Friday, November 27, 2026, 5 pm to 8 pm; Saturday, November 28, 2026, 5 pm to 8 pm; Sunday, November 29, 2026, 5 pm to 8 pm; Thursday, December 3, 2026, 5 pm to 8 pm",
+   "cost": "Ticketed, see zoo site",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Wonderland of Lights is a Lansing holiday tradition now in its 34th year. Thousands of shimmering lights turn the paths of Potter Park Zoo into a glowing evening walk, and families can stroll the illuminated walkways while holiday music plays.",
+    "Santa is on site for photos on Fridays and Saturdays, but not on Thursdays or Sundays, so plan the night around that if a visit is the goal. The lights run Thursday through Sunday evenings from 5 to 8 pm, Nov 21 to Dec 20, with extra nights on Monday, Dec 21, Tuesday, Dec 22 and Wednesday, Dec 23, and they are closed on Thanksgiving evening. Some animals may not be visible because of the cold and the time of day."
+   ],
+   "tip": "Come on a Friday or Saturday if you want Santa photos. Dress warmly, since this is an outdoor walk after dark.",
+   "host": [
+    "Potter Park Zoo",
+    "https://potterparkzoo.org/event/wonderland-of-lights-5/"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Wonderland of Lights in Lansing",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "1301 S Pennsylvania Ave, Lansing, MI 48912",
+   "from": "/michigan-events/best-christmas-activities"
+  },
+  {
+   "slug": "christmas-lite-show-drive-thru-comstock-park-mi",
+   "raw_name": "Christmas Lite Show Drive-Thru",
+   "town": "Comstock Park",
+   "tag": "Christmas lights",
+   "venue": "LMCU Ballpark",
+   "street": "4500 W River Dr NE",
+   "loc": "Comstock Park",
+   "zip": "49321",
+   "d": [
+    [
+     "2026-12-03",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-04",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-05",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-06",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-10",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-11",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-12",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-13",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-17",
+     "17:30",
+     "21:00",
+     ""
+    ],
+    [
+     "2026-12-18",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-19",
+     "17:30",
+     "22:00",
+     ""
+    ],
+    [
+     "2026-12-20",
+     "17:30",
+     "22:00",
+     ""
+    ]
+   ],
+   "when": "Thursday, December 3, 2026 to Sunday, December 20, 2026 (12 dates) (Nightly November 25, 2026 through January 2, 2027; 5:30 to 9 PM Monday to Thursday and 5:30 to 10 PM Friday to Sunday)",
+   "cost": "$30 online or $35 at the gate per family vehicle",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "The Christmas Lite Show is a drive-thru light show at LMCU Ballpark, 4500 W River Dr NE in Comstock Park, Michigan. The 2026 season runs November 25 through January 2, 2027. On Thursday, December 3, the gates are open 5:30 to 9 p.m.",
+    "The host describes nearly two miles of lights with over a million bulbs, animated displays and lighted tunnels, all seen from the car. Hours are 5:30 to 9 p.m. Monday through Thursday and 5:30 to 10 p.m. Friday through Sunday. The host page does not list ticket prices, so check the Christmas Lite Show site before you drive out."
+   ],
+   "tip": "Buy online to save $5 per family vehicle.",
+   "host": [
+    "Christmas Lite Show",
+    "https://christmasliteshow.com/"
+   ],
+   "checked": "2026-11-27",
+   "ld_free": false,
+   "n": "Christmas Lite Show Drive-Thru in Comstock Park",
+   "ty": "lights show",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "4500 W River Dr NE, Comstock Park, MI 49321",
+   "from": "/michigan-events/best-christmas-activities"
+  },
+  {
+   "slug": "walk-through-the-lights-richland-mi",
+   "raw_name": "Walk Through the Lights",
+   "town": "Richland",
+   "tag": "Holiday lights",
+   "venue": "Gull Meadow Farms",
+   "street": "8544 Gull Road",
+   "loc": "Richland",
+   "zip": "49083",
+   "d": [
+    [
+     "2026-11-28",
+     "",
+     "",
+     "2026-12-27"
+    ]
+   ],
+   "when": "Saturday, November 28, 2026 to Sunday, December 27, 2026 (Christmas season calendar; weeknights in December include a Grinch visit, 5:30 to 8:30 pm)",
+   "cost": "$14.99 per person, under 36 inches free",
+   "free": false,
+   "ages": "All ages",
+   "body": [
+    "Gull Meadow Farms&rsquo; Walk Through the Lights opens Nov 28, 2026 and runs through Dec 27 at 8544 Gull Road in Richland. On opening Saturday the hours are 5 to 8:30 p.m. Tickets are $14.99 per person, and kids 36 inches and under are free.",
+    "The walk takes 45 to 60 minutes and winds through six heated greenhouses and an outdoor loop. Along the way are a choreographed light show, photo spots, friendly goats, a classic train table and a tunnel of lights at the end. The Farm Market stays open for treats and gifts. Pick your date and time online, since busy nights sell out, and dress for the outdoor loop."
+   ],
+   "tip": "For the Grinch, book December 2, 3, 9, 10, 15, 16 or 17. Dress for outdoor walking.",
+   "host": [
+    "Gull Meadow Farms",
+    "https://gullmeadowfarms.com/pages/walk-through-the-lights"
+   ],
+   "checked": "2026-11-17",
+   "ld_free": false,
+   "n": "Walk Through the Lights in Richland",
+   "ty": "lights",
+   "signup": "Tickets and details on the host&rsquo;s page",
+   "geo": "8544 Gull Road, Richland, MI 49083",
+   "from": "/michigan-events/best-christmas-activities"
+  }
+ ]
+}

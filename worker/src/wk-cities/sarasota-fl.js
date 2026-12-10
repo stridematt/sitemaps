@@ -20,6 +20,7 @@ export default {
     if (A2.includes(z)) return "South Sarasota and Siesta Key";
     if (A3.includes(z)) return "Bradenton and Parrish";
     if (A4.includes(z)) return "Venice and the South";
+    if (/^3428[6-9]$|^3429[01]$/.test(z)) return "Venice and the South";   // Dec 10 2026, Florida finish: North Port
     return "Beyond Sarasota"; },
   order: ["Downtown and the Bayfront", "UTC and Lakewood Ranch", "South Sarasota and Siesta Key", "Bradenton and Parrish", "Venice and the South", "Beyond Sarasota"],
   unit: "area",
