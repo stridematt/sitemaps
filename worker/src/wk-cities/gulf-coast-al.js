@@ -62,7 +62,7 @@ export default {
   // r 0.7 from the middle of the region reaches Citronelle (about 0.5 degrees north) and Foley (about 0.35 east)
   hub: "mobile-al", lat: 30.65, lng: -88.0, r: 0.7, city: "Mobile and the Gulf Coast", metro: "mobile", state: "/christmas-events/alabama",
   hood: (pc, area) => area,
-  intro: [`We're Matt and Kelsey Cecil, and this is our weekend list for Mobile and the Gulf Coast, from downtown Mobile and Bellingrath south of the city to Daphne and Foley across the bay and Saraland and Semmes to the north. Every event below was checked on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.`,
+  intro: [`Christmas this weekend around Mobile Bay, from downtown Mobile and Bellingrath Gardens to Daphne and Foley on the Eastern Shore and Saraland and Semmes up the road. Matt and Kelsey Cecil read each host's page for these, and each day is grouped by side of the bay with start times, prices and the weather.`,
     `The bay splits the area in two, so we would keep each day to one side: Mobile's Saenger, Dauphin Street and Bellingrath one day, OWA and the Daphne walk-through the other. For two of you, a night in the gardens at Bellingrath is the easy pick.`],
   stay: { "Mobile, Theodore and Grand Bay": "Mobile, Alabama", "The Eastern Shore and Foley": "Foley, Alabama", "Saraland, Semmes and Citronelle": "Mobile, Alabama" },
   stayCity: "Mobile, Alabama",
