@@ -123,6 +123,8 @@ export const FLAGSHIP_PAGES = [
   "/new-york-events/nyc-boroughs/best-christmas-activities",
   "/new-york-events/long-island/best-christmas-activities",
   "/new-york-events/westchester-hudson-valley/best-christmas-activities",
+  // Dec 10 2026: New York pass 2: the state guide (upstate towns and every New York guide)
+  "/new-york-events/best-christmas-activities",
   "/north-carolina-events/wake-county/best-christmas-activities",
   "/north-carolina-events/concord-lake-norman/best-christmas-activities",
   "/north-carolina-events/best-christmas-activities",

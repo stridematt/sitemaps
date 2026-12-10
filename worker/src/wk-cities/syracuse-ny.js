@@ -14,14 +14,16 @@ export default {
   demand: /lights on the lake|nutcracker|holiday pops|gingerbread gallery|the snowman|tree lighting|secret of christmas/i,
   // Syracuse by ZIP (the guide's Events, Dec 7: Downtown Syracuse 5 with the one that has no ZIP, the North and East Side 2, Liverpool 3, Baldwinsville 4, Fayetteville 2)
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
-    if (!z) return l === "syracuse" ? "Downtown Syracuse" : /liverpool/.test(l) ? "Liverpool and Onondaga Lake" : /baldwinsville/.test(l) ? "Baldwinsville" : /fayetteville|manlius/.test(l) ? "Fayetteville and Manlius" : "Beyond Syracuse";
+    if (!z) return l === "syracuse" ? "Downtown Syracuse" : /liverpool/.test(l) ? "Liverpool and Onondaga Lake" : /baldwinsville/.test(l) ? "Baldwinsville" : /fayetteville|manlius/.test(l) ? "Fayetteville and Manlius" : /auburn|oswego|brewerton/.test(l) ? "Auburn, Oswego and Brewerton" : "Beyond Syracuse";
     if (A0.includes(z)) return "Downtown Syracuse";
     if (A1.includes(z)) return "The North and East Side";
     if (A2.includes(z)) return "Liverpool and Onondaga Lake";
     if (A3.includes(z)) return "Baldwinsville";
     if (A4.includes(z)) return "Fayetteville and Manlius";
+    // Dec 10 2026, New York pass 2: Auburn, Oswego and Brewerton events are cards on this guide now (docs/new-york-regions.md)
+    if (["13021", "13126", "13029"].includes(z)) return "Auburn, Oswego and Brewerton";
     return "Beyond Syracuse"; },
-  order: ["Downtown Syracuse", "The North and East Side", "Liverpool and Onondaga Lake", "Baldwinsville", "Fayetteville and Manlius", "Beyond Syracuse"],
+  order: ["Downtown Syracuse", "The North and East Side", "Liverpool and Onondaga Lake", "Baldwinsville", "Fayetteville and Manlius", "Auburn, Oswego and Brewerton", "Beyond Syracuse"],
   unit: "area",
   // r 0.25 reaches Liverpool, Baldwinsville and Manlius. metro "syracuse": 6 Christmas train rides run within 100 miles this season, enough for a metro train page, but there is no TR_METROS entry yet (a trains.js PR)
   hub: "syracuse-ny", lat: 43.0481, lng: -76.1474, r: 0.25, city: "Syracuse", metro: "syracuse", state: "/christmas-events/new-york",
