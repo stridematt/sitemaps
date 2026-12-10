@@ -481,7 +481,7 @@ export function bodyHtml(M, opts = {}) {
   const year = M.sections.filter((s) => s.group === "year" && s.n > 0);
   const printed = M.sections.filter((s) => s.printed);
   const nTop = M.countries.slice(0, 4).map(([c, n]) => `${CC[c] || c} (${fmtN(n)})`);
-  const h1 = sea.on ? `Christmas Experiences <em>Near You</em>` : `Plan Next Christmas: <em>Experiences Worth Booking Early</em>`;
+  const h1 = sea.on ? `Christmas Experiences to Book <em>Near You</em>` : `Christmas Experiences ${sea.year}: <em>Plan Ahead</em>`;
   const deck = sea.on
     ? `Lights tours, Santa visits, sleigh rides, holiday cruises and workshops you can book now, for kids, families and couples. Picked by Kelsey and Matt, the parents behind Rally Takes the Train.`
     : `Lights tours, Santa visits, sleigh rides and holiday cruises sell out every December. Here is what is open now, and how to hear first when next season's dates go on sale.`;
@@ -645,7 +645,7 @@ export function ldJson(M, url) {
   for (const l of lists) for (const o of l.items) if (!seen.has(o.id)) { seen.add(o.id); shown.push(o); }
   const strip = (h) => String(h).replace(/<[^>]+>/g, "");
   const graph = [
-    { "@type": "CollectionPage", "@id": url + "#page", url, name: M.season.on ? "Christmas Experiences Near You" : "Plan Next Christmas: Experiences Worth Booking Early",
+    { "@type": "CollectionPage", "@id": url + "#page", url, name: h1Text(M),
       description: describe(M), dateModified: M.at, inLanguage: "en-US", isPartOf: { "@id": SITE + "/#website" },
       about: M.sections.filter((s) => s.n).map((s) => ({ "@type": "Thing", name: s.label })),
       author: [{ "@type": "Person", name: "Kelsey Cecil", url: SITE + "/our-story" }, { "@type": "Person", name: "Matt Cecil", url: SITE + "/our-story" }],
@@ -659,15 +659,23 @@ export function ldJson(M, url) {
   return `<script type="application/ld+json" id="rtt-rx-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
 }
 
+// Dec 10 2026 (Matt: "use super metrics to improve the seo title and description ... and h1"). Search Console, last 28
+// days: "christmas experiences near me" (292 impressions, no page of ours owns it, average position 7.4),
+// "christmas experience" (72), "christmas experience 2026" (43), "christmas experiences for kids near me" (48). The much
+// bigger "christmas activities near me" (8,221) and "christmas things to do near me" (2,133) are local searches the city
+// guides already rank for (Pittsburgh, Cincinnati, Columbus and others), so this page does not chase them: it takes
+// "experiences", the year, and "to book" (paid things you reserve), which keeps it apart from the free events pages.
+// Titles stay under 60 characters and descriptions under 160, so Google shows them whole.
 export function describe(M) {
   const T = M.total;
   return M.season.on
-    ? `${fmtN(T.n)} Christmas experiences in ${plural(T.countries, "country", "countries")}: lights tours, Santa, sleigh rides, holiday cruises and workshops for kids, families and couples, with prices, dates and our picks.`
-    : `Plan next Christmas: lights tours, Santa, sleigh rides and holiday cruises for kids, families and couples, and how to hear first when ${M.season.year} dates open.`;
+    ? `${fmtN(T.n)} Christmas experiences to book for kids, families and couples: lights tours, Santa, sleigh rides and holiday cruises. See what is open this weekend.`
+    : `Plan Christmas ${M.season.year}: lights tours, Santa, sleigh rides and holiday cruises for kids, families and couples, and how to hear first when dates open.`;
 }
 export function title(M) {
-  return M.season.on ? "Christmas Experiences Near You: Lights Tours, Santa & Sleigh Rides" : `Christmas ${M.season.year} Experiences: Lights Tours, Santa & Sleigh Rides`;
+  return M.season.on ? `Christmas Experiences Near Me ${M.season.year}: Tours, Santa & Lights` : `Christmas Experiences ${M.season.year}: Lights Tours, Santa & More`;
 }
+export const h1Text = (M) => M.season.on ? "Christmas Experiences to Book Near You" : `Christmas Experiences ${M.season.year}: Plan Ahead`;
 
 // ---------- markdown twin ----------
 export function markdown(M) {

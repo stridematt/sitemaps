@@ -108,4 +108,10 @@ try {
   const h = X.noChatWidget('<html><head></head><body>x<script src="https://widgets.leadconnectorhq.com/loader.js" data-widget-id="abc" type="text/javascript"></script></body></html>');
   assert.ok(!/leadconnector/.test(h) && /chat-widget\{display:none!important\}/.test(h), "no GHL chat widget");
 }
+// Dec 10 2026: search snippet lengths, and the H1 says what the page is
+assert.ok(X.title(M).length <= 60, "title fits Google: " + X.title(M));
+assert.ok(X.describe(M).length <= 160, "description fits Google: " + X.describe(M).length);
+assert.match(X.title(M), /^Christmas Experiences Near Me 20\d\d: /);
+assert.ok(/<h1 class="rx-h1">Christmas Experiences to Book <em>Near You<\/em><\/h1>/.test(body));
+assert.ok(!/[\u2013\u2014!]/.test(X.title(M) + X.describe(M)), "voice rule");
 console.log("experiences: ok");
