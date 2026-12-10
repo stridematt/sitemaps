@@ -396,7 +396,8 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rtt-post.rtt-post .rx .rx-fg .rx-chip{flex:none;min-height:40px;font-size:13.5px}
 .rtt-post.rtt-post .rx .rx-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff!important}
 .rtt-post.rtt-post .rx .rx-filt .rx-fine{margin:6px 0 0!important;font-size:12.5px!important}.rx-filt .rx-fine:empty{display:none}
-.rx-cards>li.rx-off,.rx-s.rx-none{display:none!important}
+.rx-cards>li.rx-off,.rx-cards>li.rx-clip,.rx-s.rx-none{display:none!important}
+.rx-nmore{display:flex;justify-content:center;margin:16px 0 0}.rx-nmore[hidden]{display:none}
 /* Accessibility: a visible focus ring on everything you can reach with a keyboard, big touch targets, no motion if asked */
 .rx a:focus-visible,.rx button:focus-visible,.rx summary:focus-visible,.rx input:focus-visible{outline:3px solid #2b2622!important;outline-offset:3px!important;border-radius:12px}
 .rx-sum:focus-visible{outline-offset:-3px!important;border-radius:20px}
@@ -625,7 +626,7 @@ function paint(j,exact){if(!j||!j.offers||!j.offers.length){if(exact){box.hidden
 var w=j.where&&!exact?(' around '+e(j.where)):exact?' of you':'';box.hidden=false;
 sub.innerHTML=e(j.n)+' to book within about 40 miles'+w+'.'+(exact?'':' <button type="button" class="rx-lnk" data-rx-exact>Use my exact location</button>');
 var ks=(j.kinds||[]).map(function(k){return '<li><a class="rx-chip" href="#'+e(k.key)+'">'+e(k.label)+' <small>'+e(k.n)+'</small></a></li>'}).join('');
-out.innerHTML='<ul class="rx-cards">'+j.offers.map(card).join('')+'</ul>'+(j.guide?'<p class="rx-fine"><a class="rx-more" href="'+e(j.guide.path)+'">Everything in '+e(j.guide.name)+': experiences and free Christmas events →</a></p>':'')+(ks?'<ul class="rx-chips rx-chips--sm" aria-label="Kinds near you">'+ks+'</ul>':'');
+nOpen=false;out.innerHTML='<ul class="rx-cards" id="rx-near-cards">'+j.offers.map(card).join('')+'</ul><p class="rx-nmore" hidden><button type="button" class="rx-btn" data-rx-nmore aria-controls="rx-near-cards"></button></p>'+(j.guide?'<p class="rx-fine"><a class="rx-more" href="'+e(j.guide.path)+'">Everything in '+e(j.guide.name)+': experiences and free Christmas events →</a></p>':'')+(ks?'<ul class="rx-chips rx-chips--sm" aria-label="Kinds near you">'+ks+'</ul>':'');
 var x=sub.querySelector('[data-rx-exact]');if(x)x.addEventListener('click',exactLoc);if(R.__rxApply)R.__rxApply();return true}
 function get(q,exact){return fetch('/experiences/near.json'+(q||''),{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){var ok=paint(j,exact);if(ok)ga('experience_near_shown',{exact:!!exact,n:j.n});return ok})}
 function jump(){box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -642,10 +643,15 @@ ga('experience_trains_shown',{st:j.stName,n:j.stN})}).catch(function(){})}
 var started=0;function auto(){if(started)return;started=1;get('',false).catch(function(){});trains()}
 if('requestIdleCallback' in window)requestIdleCallback(auto,{timeout:1500});else setTimeout(auto,600);
 var W='',A='',fc=R.querySelector('[data-rx-fcount]');
+/* Dec 10 2026: Near you shows 12 cards, then "See all N" (N counts what fits the filters). */
+var nOpen=false;function clipNear(){var ul=R.querySelector('#rx-near-cards');if(!ul)return;var lis=[].slice.call(ul.children).filter(function(li){return !li.classList.contains('rx-off')}),k=0;
+[].forEach.call(ul.children,function(li){li.classList.remove('rx-clip')});lis.forEach(function(li){if(!nOpen&&++k>12)li.classList.add('rx-clip')});
+var p=ul.nextElementSibling,b=p&&p.querySelector('[data-rx-nmore]');if(!b)return;p.hidden=nOpen||lis.length<=12;b.textContent='See all '+lis.length+' near you'}
+R.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-rx-nmore]');if(!b)return;var ul=R.querySelector('#rx-near-cards'),first=ul&&ul.querySelector('li.rx-clip');nOpen=true;clipNear();ga('experience_near_more',{});if(first){var a=first.querySelector('a[href],button');if(a)a.focus({preventScroll:true})}});
 function apply(){var shown=0,tot=0;[].forEach.call(R.querySelectorAll('.rx-cards>li[data-w]'),function(li){var ok=(!W||(' '+li.getAttribute('data-w')+' ').indexOf(' '+W+' ')>-1)&&(!A||(' '+li.getAttribute('data-a')+' ').indexOf(' '+A+' ')>-1);li.classList.toggle('rx-off',!ok);tot++;if(ok)shown++});
 [].forEach.call(R.querySelectorAll('.rx-s'),function(sc){if(!sc.querySelector('.rx-cards>li[data-w]'))return;var m=sc.querySelectorAll('.rx-cards>li[data-w]:not(.rx-off)').length;sc.classList.toggle('rx-none',!m);if(W||A)sc.classList.add('is-open');var fm=sc.querySelector('[data-rx-fm]');if(fm)fm.textContent=(W||A)?'· '+m+' fit':''});
 var fm2=R.querySelector('[data-rx-fcm]'),msg=(W||A)?(shown?shown+' of '+tot+' experiences on this page fit. Search your city for more.':'Nothing on this page fits both. Try another day, or search your city.'):'';if(fm2)fm2.textContent=msg;
-if(fc)fc.textContent=(W||A)?(shown?shown+' of '+tot+' experiences on this page fit. Search your city for more.':'Nothing on this page fits both. Try another day, or search your city.'):''}
+clipNear();if(fc)fc.textContent=(W||A)?(shown?shown+' of '+tot+' experiences on this page fit. Search your city for more.':'Nothing on this page fits both. Try another day, or search your city.'):''}
 [].forEach.call(R.querySelectorAll('[data-rx-w],[data-rx-a]'),function(b){b.addEventListener('click',function(){var isW=b.hasAttribute('data-rx-w'),v=b.getAttribute(isW?'data-rx-w':'data-rx-a');if(isW)W=v;else A=v;
 [].forEach.call(R.querySelectorAll(isW?'[data-rx-w]':'[data-rx-a]'),function(x){x.setAttribute('aria-pressed',String(x===b))});apply();ga('experience_filter',{when:W||'any',who:A||'anyone'})})});
 R.__rxApply=apply;
