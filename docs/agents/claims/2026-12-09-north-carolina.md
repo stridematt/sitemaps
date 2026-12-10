@@ -10,4 +10,4 @@
   GUIDE_STATE_RE, RTT_NOINDEX for new event pages), worker/test/*-nc*, docs/weekend-cities/*-nc.md (new files only),
   docs/north-carolina-regions.md
 - Files I will regenerate: none in tools/ce/out
-- Status: PR #976 (waiting for merge and nc-all.sql; then publish the three guides and save the four city guides)
+- Status: done Dec 9 (PR #976 merged and SQL run; guides published; follow-up PR for the state H1 and phone.json)

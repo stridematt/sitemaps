@@ -1,0 +1,115 @@
+{
+ "/north-carolina-events/wake-county/best-christmas-activities": [
+  {
+   "cls": 0.08,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  },
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  },
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  },
+  {
+   "cls": 0.08,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  }
+ ],
+ "/north-carolina-events/concord-lake-norman/best-christmas-activities": [
+  {
+   "cls": 1.26,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  },
+  {
+   "cls": 1.17,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  },
+  {
+   "cls": 0.92,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  },
+  {
+   "cls": 1.23,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  }
+ ],
+ "/north-carolina-events/best-christmas-activities": [
+  {
+   "cls": 1.01,
+   "wide": 0,
+   "small": [
+    "span.rtt-wkx__k:11px",
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  },
+  {
+   "cls": 1.03,
+   "wide": 0,
+   "small": [
+    "span.rtt-wkx__k:11px",
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  }
+ ],
+ "/north-carolina-events/wake-county/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  },
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/north-carolina-events/concord-lake-norman/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  },
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": []
+  }
+ ],
+ "/north-carolina-events/best-christmas-activities/this-weekend": [
+  {
+   "cls": 0.01,
+   "wide": 0,
+   "small": [
+    "span.verification-gdbrBadgeText:11px"
+   ]
+  }
+ ]
+}
