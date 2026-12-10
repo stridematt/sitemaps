@@ -10,13 +10,14 @@
 //  - Counts and prices are computed from live data at build time; the page says when it was updated.
 //  - One indexed URL: /experiences. Any query string is noindex, follow. /experiences.md is the twin for AI agents.
 //
-// Wired in src/index.js serve(), before the redirect tables. Sitemap: add `hx = expSitemap(hx)` only once
-// EXP_INDEXABLE is true (Matt reviews the page first, AGENTS.md rule 8).
+// Wired in src/index.js serve(), before the redirect tables. Sitemap: newPagesSitemap() in index.js lists /experiences
+// while EXP_INDEXABLE is true.
 
 import { PICK_BY_ID } from "./experience-picks.js";
 export const EXP_PATH = "/experiences";
-// Dec 10 2026: demo for Matt to try. Stays out of Google (noindex, header and meta) until he flips this.
-export const EXP_INDEXABLE = false;
+// Dec 10 2026: demo behind noindex; Matt reviewed it through the day and asked to "improve the seo of this page", so
+// it is indexable now. Query strings stay noindex, follow; /experiences.md stays noindex (a plain-text copy).
+export const EXP_INDEXABLE = true;
 export const EXP_NEAR = EXP_PATH + "/near.json";
 export const EXP_PATHS = new Set([EXP_PATH, EXP_PATH + "/", EXP_PATH + ".md", EXP_NEAR]);
 const SITE = "https://www.rallytakesthetrain.com";
@@ -42,15 +43,15 @@ const MIN_TOTAL = 200; // below this the data is probably broken, not the season
 // Sections, in the order a listing is claimed (each listing is printed once on the page).
 // page: set to the type page's path once it is live with 20+ qualifying cards; until then tiles link to the section.
 export const EXP_SECTIONS = [
-  { key: "santa", label: "Meet Santa", short: "Santa", group: "xmas", q: "santa", page: "",
+  { key: "santa", label: "Meet Santa", h2: "Santa experiences and breakfast with Santa", short: "Santa", group: "xmas", q: "santa", page: "",
     match: (k) => k.has("santa"), intro: "Breakfast with Santa, Santa on a boat, Santa at the farm: visits you book ahead, so there is no line." },
   { key: "sleigh", label: "Sleigh rides, reindeer and Christmas farms", short: "Sleigh and reindeer", group: "xmas", q: "sleigh", page: "",
     match: (k, o) => k.has("animals") || (k.has("ride") && SLEIGH_RE.test((o && o.name) || "")), intro: "Horse-drawn sleighs, wagon rides through the lights and farms where kids can meet the reindeer." },
   { key: "cruise", label: "Christmas lights cruises and holiday boat rides", short: "Holiday cruise", group: "year", q: "boat", page: "",
     match: (k) => k.has("water"), intro: "Boat parades, lights cruises and harbor rides with cocoa. The Christmas version of a year-round favorite." },
-  { key: "workshop", label: "Gingerbread, wreath and ornament workshops", short: "Workshop", group: "year", q: "gingerbread", page: "",
+  { key: "workshop", label: "Gingerbread, wreath and ornament workshops", h2: "Gingerbread house, wreath and ornament workshops", short: "Workshop", group: "year", q: "gingerbread", page: "",
     match: (k) => k.has("craft"), intro: "Make something to take home: gingerbread houses, wreaths, ornaments and cookies." },
-  { key: "show", label: "Christmas shows and elf experiences", short: "Show", group: "year", q: "show", page: "",
+  { key: "show", label: "Christmas shows and elf experiences", h2: "Christmas shows for kids and elf experiences", short: "Show", group: "year", q: "show", page: "",
     match: (k) => k.has("show"), intro: "Elf academies, holiday shows and interactive experiences, mostly indoors." },
   { key: "lights", label: "Christmas lights tours", short: "Lights tour", group: "xmas", q: "lights", page: "",
     match: (k) => k.has("lights"), intro: "Trolleys, buses, carriages and walking routes through the best Christmas lights in town." },
@@ -484,6 +485,17 @@ export function faq(M) {
     `Yes. When we last checked, ${fmtN(T.beforeXmas)} of them still had open dates before Christmas Eve. The most popular nights, usually the weekends before Christmas, sell out first, so book those early.`]);
   qa.push(["What are the most popular Christmas experiences?",
     `By how many you can book: ${top.map((s) => `${s.label} (${fmtN(s.n)})`).join(", ")}. On this page we pick the ones we would book ourselves, for kids, families and couples.`]);
+  const santaAll = M.all.filter((o) => o.k.has("santa"));
+  const bfast = santaAll.filter((o) => /breakfast|brunch|pancake/i.test(o.name)).length;
+  if (bfast) qa.push(["Where can we have breakfast with Santa?",
+    `We list ${plural(bfast, "breakfast or brunch with Santa", "breakfasts and brunches with Santa")} you can book, and ${fmtN(santaAll.length - bfast)} other Santa visits, from Santa on a boat to Santa at the farm. See <a href="#santa">Santa experiences</a> above, or search your city to see the ones near you.`]);
+  if (S.show && S.show.n) qa.push(["What Christmas shows can kids see?",
+    `${fmtN(S.show.n)} Christmas shows and elf experiences are open to book, from magic shows and elf experiences to A Christmas Carol. See <a href="#show">Christmas shows for kids</a> above.`]);
+  const dates = M.all.filter((o) => /\bdate\b/.test(o.aud)).length;
+  if (dates) qa.push(["What are good Christmas date night ideas?",
+    `Evening Christmas lights tours, holiday food and dinner tours, and Christmas shows. Tap Date night in the filter at the top of this page to see the ${fmtN(dates)} experiences that suit an evening for two.`]);
+  if (M.giftN) qa.push(["Can I give a Christmas experience as a gift?",
+    `Yes. Book a date in the new year and wrap the confirmation. ${fmtN(M.giftN)} experiences here have dates from January on, from boat rides and shows to workshops and tours.${M.gifts && M.gifts.length >= MIN_SECTION ? ` See <a href="#gift">Give an experience</a>.` : ""}`]);
   qa.push(["Are Christmas train rides on this page?",
     `No. Christmas trains have their own guide: <a href="/christmas-train-rides">every Christmas train ride near you</a>, with dates, times and prices for each ride.`]);
   qa.push(["How do you choose these experiences?",
@@ -540,7 +552,7 @@ ${M.picks.length ? `<section class="rx-s" id="picks" aria-labelledby="rx-h-picks
 <h2 class="rx-h2" style="margin-top:28px!important">The Christmas version of year-round favorites</h2>
 <ul class="rx-tiles">${year.map(tileHtml).join("")}</ul></section>
 
-${printed.map((s) => fold(s.key, s.label, `${esc(s.intro)} ${fmtN(s.n)} to book in ${plural(s.countries, "country", "countries")}${s.usMedian ? `, about ${money(s.usMedian, "USD")} a person in the US` : ""}.`, s.cards, `<ul class="rx-cards rx-cards--sec">${s.cards.map((o) => cardHtml(o, "exp_" + s.key)).join("")}</ul>
+${printed.map((s) => fold(s.key, s.h2 || s.label, `${esc(s.intro)} ${fmtN(s.n)} to book in ${plural(s.countries, "country", "countries")}${s.usMedian ? `, about ${money(s.usMedian, "USD")} a person in the US` : ""}.`, s.cards, `<ul class="rx-cards rx-cards--sec">${s.cards.map((o) => cardHtml(o, "exp_" + s.key)).join("")}</ul>
 ${s.cards.length > 3 ? `<button class="rx-show" type="button" data-rx-show aria-expanded="false">Show ${s.cards.length - 3} more</button>` : ""}
 ${s.cities && s.cities.length ? `<p class="rx-cl">${esc(s.short)} experiences by city:</p><ul class="rx-chips rx-chips--sm">${s.cities.map((c) => `<li><a class="rx-chip" href="${esc(c.path)}">${esc(c.name)} <small>${fmtN(c.n)}</small></a></li>`).join("")}</ul>` : ""}
 ${s.page ? `<a class="rx-more" href="${esc(s.page)}">See all ${fmtN(s.n)} ${esc(s.label.toLowerCase())} →</a>` : `<a class="rx-more" href="/christmas-events-for-kids?q=${encodeURIComponent(s.q)}" data-rtt-ss-open data-rtt-ss-q="${esc(s.q)}" data-rtt-ss-how="exp_more" role="button" aria-haspopup="dialog">Find ${esc(s.short.toLowerCase())} experiences near you →</a>`}`)).join("\n")}

@@ -80,9 +80,12 @@ try {
   let r = await X.expServe(req("/experiences"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
   let t = await r.text();
   assert.equal(r.status, 200);
-  assert.equal(X.EXP_INDEXABLE, false);
-  assert.equal(r.headers.get("x-robots-tag"), "noindex, follow", "demo stays out of Google");
-  assert.ok(t.includes('<meta name="robots" content="noindex, follow">'));
+  assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
+  assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
+  assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
+  assert.ok(t.includes("Where can we have breakfast with Santa?") || !rows.some((o) => /breakfast/i.test(o.name || "")), "breakfast with Santa FAQ when the data has one");
+  { const q = await X.expServe(req("/experiences?when=w"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
+    assert.equal(q.headers.get("x-robots-tag"), "noindex, follow", "filtered copies stay out"); }
   r = await X.expServe(req("/experiences/"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
   assert.equal(r.status, 301);
   assert.equal(r.headers.get("location"), "https://www.rallytakesthetrain.com/experiences");

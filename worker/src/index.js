@@ -48,7 +48,7 @@ import { stripAds } from "./topstrip.js";   // Dec 9 2026: the phone strip says 
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
-import { EXP_PATHS, expServe } from "./experiences.js";   // Dec 10 2026: /experiences hub demo (noindex until Matt reviews)
+import { EXP_PATHS, EXP_PATH, EXP_INDEXABLE, expServe } from "./experiences.js";   // Dec 10 2026: /experiences hub (indexable since Matt asked for SEO; listed in the new-pages sitemap)
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -11746,7 +11746,7 @@ __name(fixSitemapIndex, "fixSitemapIndex");
    of their own while Squarespace's sitemap0.xml is full, then any page Squarespace has not listed yet. */
 function newPagesSitemap(fix, day) {
   const seen = new Set(), today = /^\d{4}-\d\d-\d\d$/.test(day || "") ? day : new Date().toISOString().slice(0, 10);
-  const add = [...EXT_PAGES].map((p) => [p, today]).concat(cleanAdds(fix).filter(([p]) => !(evg.flag && lstate.data && evgHeldPath(p)))).filter(([p]) => !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // pages held out of Google go to the Bing file instead
+  const add = [...EXT_PAGES].concat(EXP_INDEXABLE ? [EXP_PATH] : []).map((p) => [p, today]).concat(cleanAdds(fix).filter(([p]) => !(evg.flag && lstate.data && evgHeldPath(p)))).filter(([p]) => !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // pages held out of Google go to the Bing file instead
   return {
     xml: '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + sitemapEntries(add) + "</urlset>" + NL,
     added: add.length
