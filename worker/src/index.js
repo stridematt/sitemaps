@@ -11379,6 +11379,20 @@ Object.assign(VA_GUIDE_NAMES, { "/illinois-events/north-shore/best-christmas-act
   "/illinois-events/chicago/best-christmas-activities": "Chicago", "/illinois-events/naperville/best-christmas-activities": "Naperville",
   "/illinois-events/waukegan/best-christmas-activities": "Waukegan" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:illinois|"));   // Illinois guides took in their town pages (crumbTidy)
+/* Dec 9 2026 (Matt, state autopilot pass 1; docs/wisconsin-regions.md): 33 town pages go to three region guides (Madison,
+   Green Bay and the Fox Cities, Janesville) and the Milwaukee city guide, each redirect waiting until its guide is live
+   (guardMerge). /christmas-events/wisconsin and the rest of the state (Eau Claire, Baraboo, Kenosha, Racine and others) wait
+   for pass 2. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("wi", {
+  "/wisconsin-events/madison/best-christmas-activities": ["madison", "fitchburg", "middleton", "verona", "waunakee", "deforest", "sun-prairie", "stoughton", "mount-horeb", "new-glarus", "spring-green"],
+  "/wisconsin-events/green-bay/best-christmas-activities": ["green-bay", "de-pere", "howard", "appleton", "neenah", "oshkosh", "manitowoc"],
+  "/wisconsin-events/janesville/best-christmas-activities": ["janesville", "beloit", "edgerton", "milton", "whitewater", "lake-geneva", "east-troy"],
+  "/wisconsin-events/milwaukee/best-christmas-activities": ["menomonee-falls", "brookfield", "greenfield", "new-berlin", "oak-creek", "delafield", "hartland", "oconomowoc"]
+});
+Object.assign(VA_GUIDE_NAMES, { "/wisconsin-events/madison/best-christmas-activities": "Madison and Dane County",
+  "/wisconsin-events/green-bay/best-christmas-activities": "Green Bay and the Fox Cities", "/wisconsin-events/janesville/best-christmas-activities": "Janesville, Beloit and Lake Geneva",
+  "/wisconsin-events/milwaukee/best-christmas-activities": "Milwaukee" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:wisconsin|"));   // Wisconsin guides took in their town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

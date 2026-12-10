@@ -1,0 +1,42 @@
+{
+ "_": "Dec 9 2026: each imported Wisconsin host page reopened with a plain fetch (curl, one every 3 seconds; host_checks.json), and the sold-out hits read in context (docs/state-autopilot.md 3b). dropped: sold out, or a Christmas train ride with its own ride page. carried: the page did not load for a plain fetch (403, 406, 402, 503) or did not print the upcoming dates (booking widgets, ranges); the card keeps its event page check. no_free: the page loaded but does not say free. Read in context and kept: Hearthstone (only the Saturday 11 am tours are sold out; the evening open houses are on), Nutcracker in the Castle (guided tours sold out except December 11, 26, 28 and January 2 and 3; self-guided and candlelight tours are open).",
+ "checked": "2026-12-09",
+ "dropped": {
+  "the-polar-express-train-ride-at-the-national-railroad-museum-green-bay-wi": "a Christmas train ride: its event page 301s to the ride page, and the National Railroad Museum says 2026 tickets are sold out",
+  "santa-breakfasts-at-the-edgewater-madison-wi": "The Edgewater lists both Santa breakfasts (December 12 and 19) as SOLD OUT"
+ },
+ "carried": [
+  "breakfast-with-santa-at-henry-vilas-zoo-madison-wi",
+  "breakfast-with-santa-at-old-world-wisconsin-eagle-wi",
+  "breakfast-with-santa-at-the-childrens-museum-of-green-bay-wi",
+  "breakfast-with-santa-greenfield-wi",
+  "brunch-with-santa-at-the-ingleside-hotel-waukesha-wi",
+  "cave-of-lights-at-cave-of-the-mounds-blue-mounds-wi",
+  "christmas-trees-and-memories-at-enchanted-valley-acres-cross-plains-wi",
+  "cookies-and-cocoa-bingo-de-pere-wi",
+  "cool-city-christmas-in-downtown-two-rivers-wi",
+  "cruisin-santa-claus-greenfield-wi",
+  "gingerbread-buffet-drop-in-and-play-green-bay-wi",
+  "gingerbread-house-walk-at-grand-geneva-resort-lake-geneva-wi",
+  "holiday-express-model-train-and-flower-show-at-olbrich-botanical-madison-wi",
+  "holidays-on-the-rails-at-the-national-railroad-museum-green-bay-wi",
+  "home-run-holiday-lights-at-abc-supply-stadium-beloit-wi",
+  "living-windows-in-downtown-two-rivers-wi",
+  "make-it-merry-at-the-wisconsin-historical-museum-madison-wi",
+  "mount-horeb-trollidays-wi",
+  "oshkosh-food-co-op-skyway-to-santa-wi",
+  "pet-night-with-santa-at-fox-river-mall-appleton-wi",
+  "photos-with-santa-at-brookfield-square-wi",
+  "santa-photos-at-west-towne-mall-madison-wi",
+  "santas-wonderland-at-cabelas-cabelas-stores-in-sun-prairie-and-richfield-wi",
+  "stories-with-santa-at-spring-green-community-library-wi",
+  "timber-rattlers-holiday-lights-appleton-wi",
+  "zoo-lights-madison-wi"
+ ],
+ "no_free": [
+  "neenah-menasha-fire-rescue-santa-neighborhood-routes-in-neenah-and-menasha-wi",
+  "pop-up-pajama-puppet-theater-performance-madison-wi",
+  "santa-at-fire-station-1-fitchburg-wi",
+  "santa-storytime-at-the-delafield-common-council-chambers-wi"
+ ]
+}
