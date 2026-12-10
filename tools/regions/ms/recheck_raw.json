@@ -1,0 +1,600 @@
+{
+"gulfport-harbor-lights-winter-festival-ms": {
+"url": "https://www.gulfportharborlights.com",
+"code": "200",
+"len": 982,
+"up": [
+"2026-11-27",
+"2027-01-02"
+],
+"hit": [
+"2026-11-27",
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Gulfport Harbor Lights Winter Festival",
+"g": "/christmas-events/gulfport-ms"
+},
+"mistletoe-and-main-street-gulfport-ms": {
+"url": "https://www.visitgulfport.com",
+"code": "200",
+"len": 1,
+"up": [
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Mistletoe &amp; Main Street in Gulfport",
+"g": "/christmas-events/gulfport-ms"
+},
+"pancakes-with-santa-at-the-downtowner-in-gulfport-ms": {
+"url": "https://www.eventbrite.com/e/pancakes-with-santa-tickets-2004529959068",
+"code": "200",
+"len": 3809,
+"up": [
+"2026-12-17",
+"2026-12-18"
+],
+"hit": [
+"2026-12-17",
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Pancakes with Santa at The Downtowner in Gulfport",
+"g": "/christmas-events/gulfport-ms"
+},
+"breakfast-brunch-and-dinner-with-santa-at-cedar-hill-farm-hernando-ms": {
+"url": "https://gocedarhillfarm.com/eat-with-santa/",
+"code": "200",
+"len": 3869,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast, Brunch and Dinner with Santa at Cedar Hill Farm in Hernando",
+"g": "/christmas-events/hernando-ms"
+},
+"a-christmas-dream-flowood-ms": {
+"url": "https://www.balletmagnificat.com/tour-schedule-events/a-christmas-dream",
+"code": "200",
+"len": 4243,
+"up": [
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Christmas Dream in Flowood",
+"g": "/christmas-events/jackson-ms"
+},
+"holiday-times-with-nursery-rhymes-jackson-ms": {
+"url": "https://shopnurseryrhymes.com/products/holiday-times-with-nursery-rhymes-2",
+"code": "200",
+"len": 8737,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Times with Nursery Rhymes in Jackson",
+"g": "/christmas-events/jackson-ms"
+},
+"homestead-for-the-holidays-jackson-ms": {
+"url": "https://www.msagmuseum.org/events/homestead-for-the-holidays/",
+"code": "200",
+"len": 2309,
+"up": [
+"2026-12-10",
+"2026-12-11"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Homestead for the Holidays in Jackson",
+"g": "/christmas-events/jackson-ms"
+},
+"journey-to-the-north-pole-jackson-ms": {
+"url": "https://mschildrensmuseum.org/event/journey-to-the-north-pole-2/",
+"code": "200",
+"len": 4411,
+"up": [
+"2026-11-22",
+"2027-01-03"
+],
+"hit": [
+"2026-11-22",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Journey to the North Pole in Jackson",
+"g": "/christmas-events/jackson-ms"
+},
+"snow-much-fun-jackson-ms": {
+"url": "https://www.visitjackson.com/events/snow-much-fun",
+"code": "200",
+"len": 2369,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Snow Much Fun in Jackson",
+"g": "/christmas-events/jackson-ms"
+},
+"christmas-lights-at-landrums-homestead-laurel-ms": {
+"url": "https://www.landrums.com/events",
+"code": "200",
+"len": 1273,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas Lights at Landrum&rsquo;s Homestead in Laurel",
+"g": "/christmas-events/laurel-ms"
+},
+"festival-of-trees-madison-ms": {
+"url": "https://madisonthecity.com/event/festival-of-trees/",
+"code": "404",
+"len": 3406,
+"up": [
+"2026-12-01",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Festival of Trees in Madison",
+"g": "/christmas-events/madison-ms"
+},
+"a-very-electric-christmas-meridian-ms": {
+"url": "https://www.msurileycenter.com/events/2026/very-electric-christmas",
+"code": "200",
+"len": 5128,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "A Very Electric Christmas in Meridian",
+"g": "/christmas-events/meridian-ms"
+},
+"elf-the-musical-at-meridian-little-theatre-ms": {
+"url": "https://www.onthestage.tickets/show/meridian-little-theatre/6a3986f28bc2611054579af4",
+"code": "403",
+"len": 764,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Elf The Musical at Meridian Little Theatre",
+"g": "/christmas-events/meridian-ms"
+},
+"grinch-porch-party-at-merrehope-meridian-ms": {
+"url": "https://merrehope.com/special-events/",
+"code": "200",
+"len": 21102,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [
+"d by Weidmann\u2019s expert mixologists ensured an evening more exciting than a runaway train. Sold Out Sponsored by: Weidmann\u2019s and Cathead Distillery Watch the 2024 Video Watch the 2023 Video"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Grinch Porch Party at Merrehope in Meridian",
+"g": "/christmas-events/meridian-ms"
+},
+"lazy-acres-in-lights-chunky-ms": {
+"url": "https://www.lazy-acres.com/christmas",
+"code": "200",
+"len": 5994,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-25",
+"2026-12-26",
+"2026-12-27"
+],
+"hit": [
+"2026-12-27"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Lazy Acres in Lights in Chunky",
+"g": "/christmas-events/meridian-ms"
+},
+"noon-years-eve-at-mississippi-childrens-museum-meridian-ms": {
+"url": "https://mschildrensmuseum.org/event/noon-years-eve-meridian",
+"code": "200",
+"len": 3539,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Noon Year&rsquo;s Eve at Mississippi Children&rsquo;s Museum Meridian",
+"g": "/christmas-events/meridian-ms"
+},
+"reindeer-workshop-at-mississippi-childrens-museum-meridian-ms": {
+"url": "https://mschildrensmuseum.org/event/reindeer-workshop-mcmm-2026-12-6/",
+"code": "200",
+"len": 3871,
+"up": [
+"2026-12-13",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Reindeer Workshop at Mississippi Children&rsquo;s Museum Meridian",
+"g": "/christmas-events/meridian-ms"
+},
+"sundays-with-santa-at-mississippi-childrens-museum-meridian-ms": {
+"url": "https://mschildrensmuseum.org/seasonal_exhibits/winter-wonder-land/",
+"code": "200",
+"len": 4473,
+"up": [
+"2026-12-13",
+"2026-12-20"
+],
+"hit": [
+"2026-12-13",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Sundays with Santa at Mississippi Children&rsquo;s Museum Meridian",
+"g": "/christmas-events/meridian-ms"
+},
+"the-spots-sensory-friendly-christmas-festival-meridian-ms": {
+"url": "https://visitmeridian.com/event/the-spots-sensory-friendly-christmas-festival-2026/",
+"code": "200",
+"len": 6396,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "The SPOT&rsquo;s Sensory Friendly Christmas Festival in Meridian",
+"g": "/christmas-events/meridian-ms"
+},
+"trees-of-christmas-at-merrehope-a-season-to-sparkle-meridian-ms": {
+"url": "https://merrehope.com/special-events/",
+"code": "200",
+"len": 21102,
+"up": [
+"2026-11-22",
+"2026-12-31"
+],
+"hit": [
+"2026-11-22",
+"2026-12-31"
+],
+"sold": [
+"d by Weidmann\u2019s expert mixologists ensured an evening more exciting than a runaway train. Sold Out Sponsored by: Weidmann\u2019s and Cathead Distillery Watch the 2024 Video Watch the 2023 Video"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Trees of Christmas at Merrehope: A Season To Sparkle in Meridian",
+"g": "/christmas-events/meridian-ms"
+},
+"winter-wonderland-at-mississippi-childrens-museum-meridian-ms": {
+"url": "https://mschildrensmuseum.org/event/winter-wonderland-2026/",
+"code": "200",
+"len": 3885,
+"up": [
+"2026-11-13",
+"2027-01-03"
+],
+"hit": [
+"2026-11-13",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Winter Wonderland at Mississippi Children&rsquo;s Museum Meridian",
+"g": "/christmas-events/meridian-ms"
+},
+"holiday-open-house-at-b-j-chain-public-library-olive-branch-ms": {
+"url": "https://events.getlocalhop.com/frl-olive-branch-public-library/organization/m5G6jsJtEm/",
+"code": "200",
+"len": 1476,
+"up": [
+"2026-12-17"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Open House at B.J. Chain Public Library in Olive Branch",
+"g": "/christmas-events/olive-branch-ms"
+},
+"light-garden-at-olive-branch-city-park-ms": {
+"url": "https://obms.us/Calendar.aspx?EID=6640",
+"code": "200",
+"len": 2660,
+"up": [
+"2026-11-27",
+"2027-01-03"
+],
+"hit": [
+"2026-11-27",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Light Garden at Olive Branch City Park",
+"g": "/christmas-events/olive-branch-ms"
+},
+"christmas-break-art-camp-oxford-ms": {
+"url": "https://www.oxfordarts.com/shop/product/7195-AB_Fall26Christmas",
+"code": "200",
+"len": 5761,
+"up": [
+"2026-12-21",
+"2026-12-23"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [
+"ches. Registration ends at 5 pm on the Sunday before camp. If there's \"no stock,\" camp is sold out, and you may call 662-236-6429 to be placed on the waitlist. Camp Policies: There will be",
+"f there's \"no stock,\" camp is sold out, and you may call 662-236-6429 to be placed on the waitlist. Camp Policies: There will be no refunds for classes/camps offered by Art to Go LLC (exce"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Break Art Camp in Oxford",
+"g": "/christmas-events/oxford-ms"
+},
+"ford-center-holiday-village-oxford-ms": {
+"url": "https://eventcalendar.olemiss.edu/event/holiday-village",
+"code": "200",
+"len": 3432,
+"up": [
+"2026-12-04",
+"2026-12-16"
+],
+"hit": [
+"2026-12-04",
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Ford Center Holiday Village in Oxford",
+"g": "/christmas-events/oxford-ms"
+},
+"oxford-on-ice-ms": {
+"url": "https://visitoxfordms.com/holly-jolly-oxford/oxford-on-ice/",
+"code": "200",
+"len": 1846,
+"up": [
+"2026-11-21",
+"2027-01-03"
+],
+"hit": [
+"2026-11-21",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Oxford on Ice",
+"g": "/christmas-events/oxford-ms"
+},
+"santa-in-the-holiday-village-oxford-ms": {
+"url": "https://eventcalendar.olemiss.edu/event/santa",
+"code": "200",
+"len": 2448,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa in the Holiday Village in Oxford",
+"g": "/christmas-events/oxford-ms"
+},
+"walk-of-lights-at-holly-jolly-holidays-oxford-ms": {
+"url": "https://visitoxfordms.com/holly-jolly-oxford/walk-of-lights/",
+"code": "200",
+"len": 793,
+"up": [
+"2026-11-21",
+"2027-01-03"
+],
+"hit": [
+"2026-11-21",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Walk of Lights at Holly Jolly Holidays in Oxford",
+"g": "/christmas-events/oxford-ms"
+},
+"teddy-bear-christmas-tea-at-cw-organics-in-ridgeland-ms": {
+"url": "https://www.eventbrite.com/e/teddy-bear-christmas-tea-tickets-2003630193846",
+"code": "200",
+"len": 3714,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+"et Started Help Center Help Center Find your tickets Contact your event organizer Updates Sold out Share this event Teddy Bear Christmas Tea C By CW Organics Herbal Apothecary Follow CW Or",
+"hings to do in Ridgeland, Mississippi Ridgeland parties Ridgeland Holiday parties Tickets Sold Out Get tickets Use Eventbrite How it Works Pricing Event Blog Plan Events Conference Managem"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Teddy Bear Christmas Tea at CW Organics in Ridgeland",
+"g": "/christmas-events/ridgeland-ms"
+},
+"funambula-the-christmas-dream-at-gold-strike-casino-resort-tunica-resorts-ms": {
+"url": "https://tickets.goldstrike.com/eventperformances.asp?evt=72",
+"code": "200",
+"len": 3865,
+"up": [
+"2026-12-15",
+"2026-12-16",
+"2026-12-20"
+],
+"hit": [
+"2026-12-15",
+"2026-12-16",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Funambula: The Christmas Dream at Gold Strike Casino Resort in Tunica Resorts",
+"g": "/christmas-events/southaven-ms"
+},
+"southern-lights-at-central-park-southaven-ms": {
+"url": "https://www.southaven.org/calendar.aspx?PREVIEW=YES&EID=1292",
+"code": "200",
+"len": 1658,
+"up": [
+"2026-11-26",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Southern Lights at Central Park in Southaven",
+"g": "/christmas-events/southaven-ms"
+},
+"reeds-tupelo-christmas-parade-ms": {
+"url": "https://www.tupelomainstreet.com/reeds-annual-tupelo-christmas-parade",
+"code": "200",
+"len": 3467,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Reed&rsquo;s Tupelo Christmas Parade",
+"g": "/christmas-events/tupelo-ms"
+}
+}

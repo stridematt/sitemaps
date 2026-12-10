@@ -11772,6 +11772,15 @@ Object.assign(VA_GUIDE_NAMES, { "/oklahoma-events/best-christmas-activities": "O
   "/oklahoma-events/tulsa/best-christmas-activities": "Tulsa and Green Country",
   "/oklahoma-events/oklahoma-city/best-christmas-activities": "Oklahoma City" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:oklahoma|"));   // Oklahoma guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Mississippi in one pass; docs/mississippi-regions.md): Mississippi has no city or
+   region guide and no cluster reaches the 15-event floor, so all 14 town pages and /christmas-events/mississippi go to the
+   state guide, each redirect waiting until the guide is live (guardMerge). Kept apart from the other states' blocks so
+   concurrent state branches merge cleanly. */
+guardMerge("ms", {
+  "/mississippi-events/best-christmas-activities": ["columbus", "gulfport", "hernando", "horn-lake", "jackson", "laurel", "madison", "meridian", "natchez", "olive-branch", "oxford", "ridgeland", "southaven", "tupelo"]
+}, "mississippi", "/mississippi-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/mississippi-events/best-christmas-activities": "Mississippi" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:mississippi|"));   // the Mississippi guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
