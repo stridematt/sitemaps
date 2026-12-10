@@ -10,4 +10,4 @@
   (one line each), worker/src/flagship-pages.js, worker/src/index.js (the PA guardMerge block, guide names),
   worker/test/*-pa*, worker/test/paredirects.test.mjs, docs/weekend-cities/*-pa.md, docs/pennsylvania-regions.md,
   .github/workflows/worker.yml (test names)
-- Status: started; downloading the town event pages (one every 7.5 s)
+- Status: built Dec 10: Harrisburg, Hershey and York region guide, state guide, Pittsburgh and Lancaster suburb cards, weekend settings, guarded merge, one SQL (tools/regions/pa/pa-pass2.sql), gate 10 of 11. PR open; publishing is the coordinator's after Matt runs the SQL.

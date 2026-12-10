@@ -164,6 +164,8 @@ import tennesseeTn from "./tennessee-tn.js";
 import ohioOh from "./ohio-oh.js";
 import daytonAreaOh from "./dayton-area-oh.js";
 import toledoAreaOh from "./toledo-area-oh.js";
+import harrisburgHersheyPa from "./harrisburg-hershey-pa.js";
+import pennsylvaniaPa from "./pennsylvania-pa.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
 // Dec 9 2026: Colorado guides (state autopilot)
@@ -337,3 +339,5 @@ WK_CITIES.push(eastValleyAz, westValleyAz, arizonaAz);
 WK_CITIES.push(nycBoroughsNy, longIslandNy, westchesterHudsonValleyNy);
 // Dec 10 2026: Ohio pass 2 region guides, Dayton and Toledo (docs/ohio-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(daytonAreaOh, toledoAreaOh);
+// Dec 10 2026: Pennsylvania pass 2, the Harrisburg, Hershey and York region guide and the state guide (docs/pennsylvania-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(harrisburgHersheyPa, pennsylvaniaPa);

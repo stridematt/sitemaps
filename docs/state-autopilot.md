@@ -411,3 +411,11 @@ down), and the state guide shows an 11px `rtt-wkx__k` label. Both are small foll
 | A reused lead event's page carried only its first date (WinterFest at Kings Island), so the importer called it over. | Leave such a page off the state guide rather than guess its dates; fix the event page in its own pass. |
 | City guides filed every new suburb card under "Beyond Cleveland" on the weekend page. | Add areas for the suburbs to the city's `wk-cities` file (before the fallback, appended to `order`) and rerun its test. |
 | Pass 2 moved towns from the live state guide to two new region guides; with plain `guardMerge` their town pages would have answered 410 between the deploy and the publish. | `RTT_GUARD_FALLBACK[newGuide] = oldGuide` in `worker/src/index.js`: a guarded town goes to the old guide until the new one answers 200 (`ohredirects.test.mjs`). |
+## 19. Learnings (Pennsylvania pass 2, Dec 10 2026)
+
+| What happened | Rule now |
+|---|---|
+| Two town pages pass 1 had set `gone` (Abington, Havertown) were `live` again in D1 the next day (seen_at 20:17 UTC), set by something other than our SQL. | List the live town pages again before the next pass and set any such row gone again in that pass's SQL; the `guardMerge` block still 301s them. |
+| A flagship missing from the site (Hershey Sweet Lights) no longer exists: its operator closed it and sold the displays. | Before adding a new event page, confirm the event runs this year on its operator's page; a news or social result that says it closed ends it. |
+| Parallel states picked new event numbers from the same "next free" line. | Use a block of your own above the highest in D1 (`SELECT max(event_id) FROM events_v3 WHERE event_id LIKE 'RTT-0099%'`) and the numbers in the other worktrees, and record it in `<state>-regions.md`. |
+

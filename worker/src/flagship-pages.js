@@ -140,6 +140,8 @@ export const FLAGSHIP_PAGES = [
   "/texas-events/fort-worth/best-christmas-activities",
   "/pennsylvania-events/philadelphia-suburbs/best-christmas-activities",
   "/pennsylvania-events/lehigh-valley/best-christmas-activities",
+  "/pennsylvania-events/harrisburg-hershey/best-christmas-activities",
+  "/pennsylvania-events/best-christmas-activities",
   "/illinois-events/north-shore/best-christmas-activities",
   "/illinois-events/northwest-suburbs/best-christmas-activities",
   "/illinois-events/dupage-county/best-christmas-activities",

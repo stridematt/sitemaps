@@ -25,7 +25,7 @@ R = dict(PA2, key='harrisburg-hershey', lat=40.22, lng=-76.75, path=G.format('ha
                      'festival-of-trees-at-fort-hunter-harrisburg-pa', 'george-balanchines-the-nutcracker-central-pennsylvania-youth-harrisburg-pa',
                      'breakfast-with-santa-at-whitaker-center-harrisburg-pa'])
 
-LEDE = ('Christmas around Harrisburg splits between two towns ten miles apart. In Hershey the park turns into Christmas Candylane through January 3 and the '
+LEDE = ('Christmas around Harrisburg splits between two towns a short drive apart. In Hershey the park turns into Christmas Candylane through January 3 and the '
         'Hershey Gardens conservatory fills with designer trees, while up the Susquehanna in Harrisburg, Fort Hunter opens its mansion for 45 minute holiday tours '
         'and runs free weekend afternoons of decorated trees, model trains and a shop where kids buy the gifts. The Central Pennsylvania Youth Ballet dances '
         'Balanchine&rsquo;s Nutcracker in both towns, and the libraries in Mechanicsburg and York fill the weekdays with story times. '
