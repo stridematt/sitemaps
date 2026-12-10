@@ -1,0 +1,2156 @@
+{
+"alpharetta-winter-parade-ga": {
+"url": "https://alpharettarotary.com/winter-parade/",
+"code": "200",
+"len": 7513,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Alpharetta Winter Parade",
+"g": "/christmas-events/alpharetta-ga"
+},
+"dinner-with-santa-at-chick-fil-a-halcyon-alpharetta-ga": {
+"url": "https://www.eventbrite.com/e/chick-fil-a-halcyon-dinner-with-santa-tickets-2004390697533",
+"code": "200",
+"len": 3854,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+"et Started Help Center Help Center Find your tickets Contact your event organizer Updates Sold out Share this event Chick-fil-A Halcyon Dinner with Santa C By Chick-fil-A Windward Parkway ",
+"Events Georgia Events Things to do in Georgia Georgia galas Georgia Holiday galas Tickets Sold Out Get tickets Use Eventbrite How it Works Pricing Event Blog Plan Events Conference Managem"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Dinner with Santa at Chick-fil-A Halcyon in Alpharetta",
+"g": "/christmas-events/alpharetta-ga"
+},
+"jingle-jog-and-nutcracker-holiday-brunch-at-the-hotel-at-avalon-alpharetta-ga": {
+"url": "https://www.eventbrite.com/e/jingle-jog-nutcracker-holiday-brunch-benefiting-summit-counseling-center-tickets-2003776738164",
+"code": "200",
+"len": 6790,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Jingle Jog and Nutcracker Holiday Brunch at The Hotel at Avalon in Alpharetta",
+"g": "/christmas-events/alpharetta-ga"
+},
+"lights-on-the-loop-alpharetta-ga": {
+"url": "https://www.eventbrite.com/e/lights-on-the-loop-tickets-2002076093490",
+"code": "200",
+"len": 2673,
+"up": [
+"2026-12-04",
+"2027-01-04"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Lights on the Loop in Alpharetta",
+"g": "/christmas-events/alpharetta-ga"
+},
+"once-upon-a-merry-maze-at-north-point-mall-alpharetta-ga": {
+"url": "https://www.simpletix.com/e/once-upon-a-merry-maze-tickets-284701",
+"code": "404",
+"len": 2126,
+"up": [
+"2026-11-13",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Once Upon A Merry Maze at North Point Mall in Alpharetta",
+"g": "/christmas-events/alpharetta-ga"
+},
+"santa-at-avalon-alpharetta-ga": {
+"url": "https://jamestown.bookyourpictures.com/l/6710-avalon/book/calendar/626",
+"code": "302",
+"len": 0,
+"up": [
+"2026-11-23",
+"2026-12-24"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa at Avalon in Alpharetta",
+"g": "/christmas-events/alpharetta-ga"
+},
+"christmas-magic-with-jeffini-the-great-cumming-ga": {
+"url": "https://www.forsythpl.org/event/17701579",
+"code": "200",
+"len": 7491,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas Magic with Jeffini the Great in Cumming",
+"g": "/christmas-events/cumming-ga"
+},
+"city-of-cumming-christmas-parade-ga": {
+"url": "https://www.cityofcumming.net/event/2026-city-of-cumming-christmas-parade",
+"code": "200",
+"len": 4070,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "City of Cumming Christmas Parade",
+"g": "/christmas-events/cumming-ga"
+},
+"sounds-of-christmas-with-the-kings-ringers-cumming-ga": {
+"url": "https://www.forsythpl.org/event/17576864",
+"code": "200",
+"len": 7173,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [
+"ad - Read to a Certified Therapy Dog Wed, Dec 16, 3:30pm - 5:00pm Cumming Children's Area Cancelled Self-Understanding and Balanced Living Workshop - Holistic Wellness and Self-Care Wed, De"
+],
+"free": true,
+"was_free": false,
+"name": "Sounds of Christmas with the King&rsquo;s Ringers in Cumming",
+"g": "/christmas-events/cumming-ga"
+},
+"the-polar-express-drop-in-crafts-cumming-ga": {
+"url": "https://www.forsythpl.org/event/17701602",
+"code": "200",
+"len": 7484,
+"up": [
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"hit": [
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Polar Express Drop-In Crafts in Cumming",
+"g": "/christmas-events/cumming-ga"
+},
+"trouble-in-toyland-with-puppet-guy-productions-cumming-ga": {
+"url": "https://www.forsythpl.org/event/17576903",
+"code": "200",
+"len": 7172,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [
+"ad - Read to a Certified Therapy Dog Wed, Dec 16, 3:30pm - 5:00pm Cumming Children's Area Cancelled Self-Understanding and Balanced Living Workshop - Holistic Wellness and Self-Care Wed, De"
+],
+"free": true,
+"was_free": false,
+"name": "Trouble in Toyland with Puppet Guy Productions in Cumming",
+"g": "/christmas-events/cumming-ga"
+},
+"holiday-celebration-sugar-hill-ga": {
+"url": "https://cityofsugarhill.com/?p=40467",
+"code": "200",
+"len": 2441,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Celebration in Sugar Hill",
+"g": "/christmas-events/duluth-ga"
+},
+"holiday-glow-peachtree-corners-ga": {
+"url": "https://www.eventeny.com/events/holiday-glow-2026-25599",
+"code": "200",
+"len": 5111,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Glow in Peachtree Corners",
+"g": "/christmas-events/duluth-ga"
+},
+"lilburn-christmas-parade-ga": {
+"url": "https://cityoflilburn.com/471",
+"code": "200",
+"len": 3758,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Lilburn Christmas Parade",
+"g": "/christmas-events/duluth-ga"
+},
+"santa-visits-downtown-norcross-ga": {
+"url": "https://norcrossga.net/2413/Santa-Visits-Downtown",
+"code": "200",
+"len": 1649,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Visits Downtown in Norcross",
+"g": "/christmas-events/duluth-ga"
+},
+"special-preschool-storytime-duluth-ga": {
+"url": "https://gwinnettpl.libnet.info/event/17438027",
+"code": "200",
+"len": 22448,
+"up": [
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [
+"reet, Duluth, GA, 30096-3257 About the branch Upcoming events Skip Upcoming Events widget Cancelled Education | Community Skills Storytime Thu, Dec 10, 10:00am - 12:00pm Duluth Branch Join ",
+"rpose while learning engaging techniques to support meaningful play with your little one! Cancelled Writing | Writing Your Memoirs Fri, Dec 11, 11:00am - 1:00pm Collins Hill Branch Learn ho"
+],
+"free": true,
+"was_free": false,
+"name": "Special Preschool Storytime in Duluth",
+"g": "/christmas-events/duluth-ga"
+},
+"story-time-with-santa-and-mrs-claus-at-high-street-dunwoody-ga": {
+"url": "https://www.eventbrite.com/e/story-time-with-santa-and-mrs-claus-tickets-2004734451711",
+"code": "200",
+"len": 3709,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+"et Started Help Center Help Center Find your tickets Contact your event organizer Updates Sold out Share this event Story Time with Santa and Mrs. Claus By High Street Atlanta Follow 210 H",
+"vents Things to do in Dunwoody, Georgia Dunwoody parties Dunwoody Holiday parties Tickets Sold Out Get tickets Use Eventbrite How it Works Pricing Event Blog Plan Events Conference Managem"
+],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Story Time with Santa and Mrs. Claus at High Street in Dunwoody",
+"g": "/christmas-events/dunwoody-ga"
+},
+"food-with-a-twist-gingerbread-lilburn-ga": {
+"url": "https://gwinnettpl.libnet.info/event/17379271",
+"code": "200",
+"len": 22357,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [
+"eet, Lilburn, GA, 30047-6827 About the branch Upcoming events Skip Upcoming Events widget Cancelled Education | Community Skills Storytime Thu, Dec 10, 10:00am - 12:00pm Duluth Branch Join ",
+"rpose while learning engaging techniques to support meaningful play with your little one! Cancelled Writing | Writing Your Memoirs Fri, Dec 11, 11:00am - 1:00pm Collins Hill Branch Learn ho"
+],
+"free": true,
+"was_free": false,
+"name": "Food With a Twist: Gingerbread in Lilburn",
+"g": "/christmas-events/lilburn-ga"
+},
+"santas-meet-and-greet-lilburn-ga": {
+"url": "https://plazalasamericasatl.com/eventos/santas-meet-greet-2/",
+"code": "200",
+"len": 1394,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa&rsquo;s Meet &amp; Greet in Lilburn",
+"g": "/christmas-events/lilburn-ga"
+},
+"pancake-breakfast-with-santa-milton-ga": {
+"url": "https://www.miltonga.gov/residents/annual-city-events/pancakes-with-santa/",
+"code": "403",
+"len": 259,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Pancake Breakfast with Santa in Milton",
+"g": "/christmas-events/milton-ga"
+},
+"tea-party-with-mrs-claus-milton-ga": {
+"url": "https://www.miltonga.gov/residents/annual-city-events/tea-party-with-mrs-claus",
+"code": "403",
+"len": 261,
+"up": [
+"2026-12-21"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Tea Party with Mrs. Claus in Milton",
+"g": "/christmas-events/milton-ga"
+},
+"free-holiday-carriage-rides-in-downtown-norcross-ga": {
+"url": "https://www.norcrossga.net/2270/Carriage-Rides",
+"code": "200",
+"len": 1772,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-17",
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Free Holiday Carriage Rides in Downtown Norcross",
+"g": "/christmas-events/norcross-ga"
+},
+"neighborhood-christmas-train-experience-norcross-ga": {
+"url": "https://www.ticketsignup.io/TicketEvent/NeighborhoodChristmasTrain",
+"code": "200",
+"len": 6531,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-31"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Neighborhood Christmas Train Experience in Norcross",
+"g": "/christmas-events/norcross-ga"
+},
+"brunch-with-santa-at-high-horse-you42-studios-roswell-ga": {
+"url": "https://tickets.you42studios.com/events/you42studios/2435996",
+"code": "200",
+"len": 2883,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+" Unavailable \u2013 Brunch with Santa in Roswell - Sold Out \u2013 You42 Studios Skip to main content Manage tickets View cart Previous slide Next slide 1",
+"ts View cart Previous slide Next slide 1 of 3 Featured --> Brunch with Santa in Roswell - Sold Out Sat Dec 12 , 2026 9:30 AM - 11:30 AM You42 Studios, 30076 Sold out Brunch with Santa in R",
+"ith Santa in Roswell - Sold Out Sat Dec 12 , 2026 9:30 AM - 11:30 AM You42 Studios, 30076 Sold out Brunch with Santa in Roswell - Sold Out Sat Dec 12 , 2026 9:30 AM - 11:30 AM You42 Studio"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Brunch with Santa at High Horse, You42 Studios in Roswell",
+"g": "/christmas-events/roswell-ga"
+},
+"candy-cane-hunt-at-east-roswell-park-ga": {
+"url": "https://app.amilia.com/store/en/city-of-roswell/shop/activities/5974251",
+"code": "200",
+"len": 2565,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Candy Cane Hunt at East Roswell Park",
+"g": "/christmas-events/roswell-ga"
+},
+"chocolate-gingerbread-house-workshop-at-chamberlains-roswell-ga": {
+"url": "https://www.chamberlainschocolate.com/products/chocolate-gingerbread-house-workshop-in-roswell",
+"code": "200",
+"len": 14012,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Chocolate Gingerbread House Workshop at Chamberlain&rsquo;s in Roswell",
+"g": "/christmas-events/roswell-ga"
+},
+"deck-the-square-in-roswell-ga": {
+"url": "https://roswell365.com/event/deck-the-square-2026/",
+"code": "200",
+"len": 15024,
+"up": [
+"2026-12-04",
+"2027-01-02"
+],
+"hit": [
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Deck the Square in Roswell",
+"g": "/christmas-events/roswell-ga"
+},
+"gingerbread-house-build-off-parents-night-out-at-the-little-yogis-roswell-ga": {
+"url": "https://www.eventbrite.com/e/parents-night-out-the-great-gingerbread-house-build-off-tickets-2000483073725",
+"code": "200",
+"len": 4623,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Gingerbread House Build-Off Parents Night Out at The Little Yogis in Roswell",
+"g": "/christmas-events/roswell-ga"
+},
+"holiday-juggling-show-with-ron-anglin-roswell-ga": {
+"url": "https://roswellcac.showare.com/eventperformances.asp?evt=299",
+"code": "200",
+"len": 1691,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Juggling Show with Ron Anglin in Roswell",
+"g": "/christmas-events/roswell-ga"
+},
+"kids-holiday-corner-at-mimosa-hall-roswell-ga": {
+"url": "https://roswell365.com/event/kids-holiday-corner-2026/",
+"code": "200",
+"len": 12194,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Kid&rsquo;s Holiday Corner at Mimosa Hall in Roswell",
+"g": "/christmas-events/roswell-ga"
+},
+"like-the-dickens-american-holiday-songbook-at-mimosa-hall-roswell-ga": {
+"url": "https://roswell365.com/event/american-holiday-songbook-2026/",
+"code": "200",
+"len": 12414,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Like the Dickens: American Holiday Songbook at Mimosa Hall in Roswell",
+"g": "/christmas-events/roswell-ga"
+},
+"woodland-friends-ornament-workshop-roswell-ga": {
+"url": "https://app.amilia.com/store/en/city-of-roswell/shop/activities/6629554",
+"code": "200",
+"len": 2234,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Woodland Friends Ornament Workshop in Roswell",
+"g": "/christmas-events/roswell-ga"
+},
+"the-nutcracker-presented-by-gwinnett-ballet-theatre-duluth-ga": {
+"url": "https://www.gassouthdistrict.com/events/detail/the-nutcracker-gbt-2026",
+"code": "200",
+"len": 7341,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker presented by Gwinnett Ballet Theatre in Duluth",
+"g": "/christmas-events/duluth-ga"
+},
+"dunwoody-holiday-lights-at-brook-run-park-ga": {
+"url": "https://www.dunwoodyga.gov/Home/Components/News/News/865/76",
+"code": "403",
+"len": 260,
+"up": [
+"2026-12-01",
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Dunwoody Holiday Lights at Brook Run Park",
+"g": "/christmas-events/dunwoody-ga"
+},
+"breakfast-with-santa-johns-creek-ga": {
+"url": "https://johnscreekga.gov/events/breakfast-with-santa-4",
+"code": "200",
+"len": 4883,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa in Johns Creek",
+"g": "/christmas-events/johns-creek-ga"
+},
+"roswell-christkindlmarket-at-bulloch-hall-ga": {
+"url": "https://roswell-christkindlmarket.com/",
+"code": "200",
+"len": 1863,
+"up": [
+"2026-11-20",
+"2026-12-23"
+],
+"hit": [
+"2026-11-20",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Roswell Christkindlmarket at Bulloch Hall",
+"g": "/christmas-events/roswell-ga"
+},
+"artrageous-family-sunday-very-merry-morris-augusta-ga": {
+"url": "https://themorris.org/event/artrageous-family-sunday-very-merry-morris-5/",
+"code": "200",
+"len": 8491,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Artrageous. Family Sunday: Very Merry Morris. in Augusta",
+"g": "/christmas-events/augusta-ga"
+},
+"charlie-brown-christmas-party-augusta-ga": {
+"url": "https://arcpls.librarycalendar.com/event/charlie-brown-christmas-party-15176",
+"code": "200",
+"len": 2726,
+"up": [
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Charlie Brown Christmas Party in Augusta",
+"g": "/christmas-events/augusta-ga"
+},
+"christmas-tree-decorating-hephzibah-ga": {
+"url": "https://arcpls.librarycalendar.com/event/christmas-tree-decorating-14928",
+"code": "200",
+"len": 2250,
+"up": [
+"2026-11-30",
+"2026-12-22"
+],
+"hit": [
+"2026-11-30",
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas Tree Decorating in Hephzibah",
+"g": "/christmas-events/augusta-ga"
+},
+"cirque-musica-holiday-wonderland-augusta-ga": {
+"url": "https://millertheateraugusta.com/?p=10449",
+"code": "200",
+"len": 6269,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cirque Musica Holiday Wonderland in Augusta",
+"g": "/christmas-events/augusta-ga"
+},
+"holiday-market-at-the-marina-augusta-ga": {
+"url": "https://www.visitaugusta.com/christmas-in-augusta/",
+"code": "403",
+"len": 237,
+"up": [
+"2026-12-13",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Market at the Marina in Augusta",
+"g": "/christmas-events/augusta-ga"
+},
+"home-alone-live-in-concert-augusta-ga": {
+"url": "https://millertheateraugusta.com/?p=10449",
+"code": "200",
+"len": 6269,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Home Alone: Live in Concert in Augusta",
+"g": "/christmas-events/augusta-ga"
+},
+"pjs-and-the-polar-express-augusta-ga": {
+"url": "https://arcpls.librarycalendar.com/event/family-movie-11112",
+"code": "200",
+"len": 2431,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "PJs and the Polar Express in Augusta",
+"g": "/christmas-events/augusta-ga"
+},
+"polar-express-movie-and-activity-augusta-ga": {
+"url": "https://arcpls.librarycalendar.com/event/polar-express-movie-activity-15627",
+"code": "200",
+"len": 2220,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Polar Express Movie &amp; Activity in Augusta",
+"g": "/christmas-events/augusta-ga"
+},
+"santa-claus-at-top-dawg-tavern-augusta-ga": {
+"url": "https://topdawgtavern.com/event/santa-claus-at-top-dawg-tavern-2026-12-13",
+"code": "200",
+"len": 2582,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Claus at Top Dawg Tavern in Augusta",
+"g": "/christmas-events/augusta-ga"
+},
+"winter-crafternoon-augusta-ga": {
+"url": "https://arcpls.librarycalendar.com/event/winter-crafternoon-15115",
+"code": "200",
+"len": 2213,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Crafternoon in Augusta",
+"g": "/christmas-events/augusta-ga"
+},
+"12-days-of-christmas-sing-along-columbus-ga": {
+"url": "https://cvl.libnet.info/event/16801404",
+"code": "200",
+"len": 76264,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "12 Days of Christmas Sing-Along in Columbus",
+"g": "/christmas-events/columbus-ga"
+},
+"a-cozy-holiday-mystery-columbus-ga": {
+"url": "https://cvl.libnet.info/event/16815840",
+"code": "200",
+"len": 76110,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "A Cozy Holiday Mystery in Columbus",
+"g": "/christmas-events/columbus-ga"
+},
+"gingerbread-village-columbus-ga": {
+"url": "https://www.rivercenter.org/gingerbread-village/",
+"code": "200",
+"len": 6239,
+"up": [
+"2026-12-02",
+"2026-12-18"
+],
+"hit": [
+"2026-12-02",
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Gingerbread Village in Columbus",
+"g": "/christmas-events/columbus-ga"
+},
+"letters-to-santa-columbus-ga": {
+"url": "https://cvl.libnet.info/event/16805897",
+"code": "200",
+"len": 76277,
+"up": [
+"2026-11-23",
+"2026-12-12"
+],
+"hit": [
+"2026-11-23",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Letters to Santa in Columbus",
+"g": "/christmas-events/columbus-ga"
+},
+"north-pole-holiday-kids-crafts-columbus-ga": {
+"url": "https://cvl.libnet.info/event/16806068",
+"code": "200",
+"len": 76095,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "North Pole Holiday Kids&rsquo; Crafts in Columbus",
+"g": "/christmas-events/columbus-ga"
+},
+"santa-at-the-library-buena-vista-ga": {
+"url": "https://cvl.libnet.info/event/16796757",
+"code": "200",
+"len": 76053,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa at the Library in Buena Vista",
+"g": "/christmas-events/columbus-ga"
+},
+"santa-at-the-library-columbus-ga": {
+"url": "https://cvl.libnet.info/event/16817731",
+"code": "200",
+"len": 76056,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa at the Library in Columbus",
+"g": "/christmas-events/columbus-ga"
+},
+"santa-at-the-library-cusseta-ga": {
+"url": "https://cvl.libnet.info/event/16794942",
+"code": "200",
+"len": 76110,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa at the Library in Cusseta",
+"g": "/christmas-events/columbus-ga"
+},
+"santa-at-the-library-south-pole-edition-columbus-ga": {
+"url": "https://cvl.libnet.info/event/16797325",
+"code": "200",
+"len": 76371,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa at the Library (South Pole edition) in Columbus",
+"g": "/christmas-events/columbus-ga"
+},
+"sensory-friendly-santa-columbus-ga-2": {
+"url": "https://cvl.libnet.info/event/16800176",
+"code": "200",
+"len": 76375,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Sensory Friendly Santa in Columbus",
+"g": "/christmas-events/columbus-ga"
+},
+"the-cellar-express-christmas-market-conyers-ga": {
+"url": "https://www.thebookcellar.shop/events-1",
+"code": "200",
+"len": 1884,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Cellar Express: Christmas Market in Conyers",
+"g": "/christmas-events/conyers-ga"
+},
+"an-elf-supervised-stuffie-sleepover-gainesville-ga": {
+"url": "https://hallcountylibrary.libcal.com/event/17402927",
+"code": "200",
+"len": 1287,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "An Elf-Supervised Stuffie Sleepover in Gainesville",
+"g": "/christmas-events/gainesville-ga"
+},
+"elf-on-the-shelf-scavenger-hunt-gainesville-ga": {
+"url": "https://hallcountylibrary.libcal.com/event/17367706",
+"code": "200",
+"len": 1467,
+"up": [
+"2026-12-01",
+"2026-12-18"
+],
+"hit": [
+"2026-12-01"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Elf on the Shelf Scavenger Hunt in Gainesville",
+"g": "/christmas-events/gainesville-ga"
+},
+"elfs-workshop-ornament-stations-gainesville-ga": {
+"url": "https://hallcountylibrary.libcal.com/event/17379884",
+"code": "200",
+"len": 1270,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Elf&rsquo;s Workshop: Ornament Stations in Gainesville",
+"g": "/christmas-events/gainesville-ga"
+},
+"holidays-around-the-world-celebration-gainesville-ga": {
+"url": "https://hallcountylibrary.libcal.com/event/17402965",
+"code": "200",
+"len": 1518,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holidays around the World Celebration in Gainesville",
+"g": "/christmas-events/gainesville-ga"
+},
+"reindeer-games-steam-gainesville-ga": {
+"url": "https://hallcountylibrary.libcal.com/event/17329156",
+"code": "200",
+"len": 1335,
+"up": [
+"2026-12-17"
+],
+"hit": [
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Reindeer Games STEAM in Gainesville",
+"g": "/christmas-events/gainesville-ga"
+},
+"santa-mail-has-arrived-gainesville-ga": {
+"url": "https://hallcountylibrary.libcal.com/event/17367740",
+"code": "200",
+"len": 1323,
+"up": [
+"2026-12-14",
+"2026-12-16"
+],
+"hit": [
+"2026-12-14",
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Mail Has Arrived in Gainesville",
+"g": "/christmas-events/gainesville-ga"
+},
+"cookie-crumble-trivia-are-you-a-gingerbread-genius-hampton-ga": {
+"url": "https://henrylibraries.libnet.info/event/17473675",
+"code": "200",
+"len": 9498,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cookie Crumble Trivia: Are You a Gingerbread Genius? in Hampton",
+"g": "/christmas-events/hampton-ga"
+},
+"henry-county-christmas-festival-at-nash-farm-park-hampton-ga": {
+"url": "https://visithenrycountygeorgia.com/event/christmas-festival-2/",
+"code": "200",
+"len": 2072,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Henry County Christmas Festival at Nash Farm Park in Hampton",
+"g": "/christmas-events/hampton-ga"
+},
+"american-girl-polar-express-mcdonough-ga": {
+"url": "https://henrylibraries.libnet.info/event/17447560",
+"code": "200",
+"len": 13331,
+"up": [
+"2026-12-28"
+],
+"hit": [
+"2026-12-28"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "American Girl: Polar Express in McDonough",
+"g": "/christmas-events/mcdonough-ga"
+},
+"christmas-family-storytime-mcdonough-ga": {
+"url": "https://henrylibraries.libnet.info/event/17447541",
+"code": "200",
+"len": 13307,
+"up": [
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas Family Storytime in McDonough",
+"g": "/christmas-events/mcdonough-ga"
+},
+"fine-motor-friday-gingerbread-chain-mcdonough-ga": {
+"url": "https://henrylibraries.libnet.info/event/17447489",
+"code": "200",
+"len": 13807,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Fine Motor Friday: Gingerbread Chain in McDonough",
+"g": "/christmas-events/mcdonough-ga"
+},
+"grinch-meet-and-greet-at-starlite-family-fun-center-mcdonough-ga": {
+"url": "https://visithenrycountygeorgia.com/event/grinch-meet-and-greet/",
+"code": "200",
+"len": 2506,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Grinch Meet and Greet at Starlite Family Fun Center in McDonough",
+"g": "/christmas-events/mcdonough-ga"
+},
+"tween-night-movie-and-craft-mcdonough-ga": {
+"url": "https://henrylibraries.libnet.info/event/17439205",
+"code": "200",
+"len": 13398,
+"up": [
+"2026-12-14"
+],
+"hit": [
+"2026-12-14"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Tween Night: Movie &amp; Craft in McDonough",
+"g": "/christmas-events/mcdonough-ga"
+},
+"ken-scott-holiday-show-newnan-ga": {
+"url": "https://www.newnanga.gov/Calendar.aspx?EID=3650",
+"code": "200",
+"len": 2207,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Ken Scott Holiday Show in Newnan",
+"g": "/christmas-events/newnan-ga"
+},
+"movies-at-the-wadsworth-the-muppet-christmas-carol-newnan-ga": {
+"url": "https://www.newnanga.gov/Calendar.aspx?EID=3339",
+"code": "200",
+"len": 3036,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Movies at the Wadsworth: The Muppet Christmas Carol in Newnan",
+"g": "/christmas-events/newnan-ga"
+},
+"newnan-christmas-parade-ga": {
+"url": "https://www.newnanga.gov/CivicAlerts.aspx?AID=160",
+"code": "200",
+"len": 2498,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Newnan Christmas Parade",
+"g": "/christmas-events/newnan-ga"
+},
+"painted-ornaments-craft-newnan-ga": {
+"url": "https://www.newnanga.gov/Calendar.aspx?EID=3648",
+"code": "200",
+"len": 2275,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Painted Ornaments Craft in Newnan",
+"g": "/christmas-events/newnan-ga"
+},
+"santas-magic-forest-at-ashley-park-newnan-ga": {
+"url": "http://www.puregrin.com/apsanta",
+"code": "200",
+"len": 6990,
+"up": [
+"2026-11-21",
+"2026-12-23"
+],
+"hit": [
+"2026-11-21",
+"2026-12-23"
+],
+"sold": [
+"n\u2019t guarantee a spot, and wait times may vary. Book early \u2014 last year we were completely \u201csold out\u201d the final days! What else can we do while we wait? Enjoy our Selfie Spots , coloring fun",
+"CAL. \ud83c\udf84\u2728 If the date you are looking for an appointment is faded out, the appointments are SOLD OUT for that day. You can check back occasionally to see if someone cancels, or you can try t",
+"rin.com If the date you are looking for an appointment is faded out, the appointments are SOLD OUT for that day. We have a waitlist you can sign up for to let you know if an appointment op"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa&rsquo;s Magic Forest at Ashley Park in Newnan",
+"g": "/christmas-events/newnan-ga"
+},
+"braindeers-scavenger-hunt-and-campfire-and-cheer-at-panola-stockbridge-ga": {
+"url": "https://visithenrycountygeorgia.com/event/braindeers-scavenger-hunt/",
+"code": "200",
+"len": 2338,
+"up": [
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Braindeer&rsquo;s Scavenger Hunt and Campfire and Cheer at Panola Mountain in Stockbridge",
+"g": "/christmas-events/stockbridge-ga"
+},
+"stockbridge-festival-of-trees-ga": {
+"url": "https://visithenrycountygeorgia.com/event/stockbridge-festival-of-trees/",
+"code": "200",
+"len": 2725,
+"up": [
+"2026-12-05",
+"2027-01-01"
+],
+"hit": [
+"2026-12-05",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Stockbridge Festival of Trees",
+"g": "/christmas-events/stockbridge-ga"
+},
+"a-christmas-carol-valdosta-ga": {
+"url": "https://visitvaldosta.org/trends/events",
+"code": "200",
+"len": 20397,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "A Christmas Carol in Valdosta",
+"g": "/christmas-events/valdosta-ga"
+},
+"merry-main-street-hahira-christmas-parade-ga": {
+"url": "https://hahiraga.gov/files/Christmas_Parade_Info_2026.docx",
+"code": "404",
+"len": 973,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Merry Main Street Hahira Christmas Parade",
+"g": "/christmas-events/valdosta-ga"
+},
+"movie-night-the-grinch-valdosta-ga": {
+"url": "https://visitvaldosta.org/events/",
+"code": "200",
+"len": 20397,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Movie Night: The Grinch in Valdosta",
+"g": "/christmas-events/valdosta-ga"
+},
+"new-years-eve-fireworks-spectacular-valdosta-ga": {
+"url": "https://wildadventures.com/explore-the-park/special-events/new-years-fireworks",
+"code": "404",
+"len": 31,
+"up": [
+"2026-12-31"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "New Year&rsquo;s Eve Fireworks Spectacular in Valdosta",
+"g": "/christmas-events/valdosta-ga"
+},
+"wild-adventures-christmas-wild-and-bright-valdosta-ga": {
+"url": "https://www.wildadventures.com/explore-the-park/special-events/wild-adventures-christmas/",
+"code": "200",
+"len": 7990,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Wild Adventures Christmas: Wild &amp; Bright in Valdosta",
+"g": "/christmas-events/valdosta-ga"
+},
+"beau-and-bucks-cozy-christmas-cabin-at-new-ground-farm-canton-ga": {
+"url": "https://www.eventbrite.com/e/beau-bucks-cozy-christmas-cabin-tickets-2004718699596",
+"code": "200",
+"len": 3518,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Beau and Buck&rsquo;s Cozy Christmas Cabin at New Ground Farm in Canton",
+"g": "/christmas-events/canton-ga"
+},
+"canton-merry-market-and-christmas-parade-ga": {
+"url": "https://explorecantonga.com/events/39th-annual-downtown-canton-ga-merry-market-christmas-parade/",
+"code": "200",
+"len": 2043,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Canton Merry Market and Christmas Parade",
+"g": "/christmas-events/canton-ga"
+},
+"christmas-in-canton-ga": {
+"url": "https://explorecantonga.com/events/christmas-in-canton-2026/",
+"code": "200",
+"len": 1971,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Christmas in Canton",
+"g": "/christmas-events/canton-ga"
+},
+"mistletoe-on-main-free-wagon-rides-and-santa-in-downtown-canton-ga": {
+"url": "https://explorecantonga.com/events/mistletoe-on-main-free-wagon-rides-in-downtown-canton/",
+"code": "200",
+"len": 3141,
+"up": [
+"2026-12-10",
+"2026-12-17"
+],
+"hit": [
+"2026-12-10",
+"2026-12-17"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Mistletoe on Main: Free Wagon Rides and Santa in Downtown Canton",
+"g": "/christmas-events/canton-ga"
+},
+"rink-on-the-river-at-the-mill-on-etowah-canton-ga": {
+"url": "https://www.etowahmill.com/christmas",
+"code": "200",
+"len": 4826,
+"up": [
+"2026-11-21",
+"2027-01-18"
+],
+"hit": [
+"2026-11-21",
+"2027-01-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Rink on the River at The Mill on Etowah in Canton",
+"g": "/christmas-events/canton-ga"
+},
+"christmas-cookie-chaos-hiram-ga": {
+"url": "https://wgrls.org/event/christmas-cookie-chaos/",
+"code": "200",
+"len": 3462,
+"up": [
+"2026-12-14"
+],
+"hit": [
+"2026-12-14"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas Cookie Chaos in Hiram",
+"g": "/christmas-events/hiram-ga"
+},
+"homeschool-hangout-christmas-fun-day-hiram-ga": {
+"url": "https://wgrls.org/event/homeschool-hangout-christmas-fun-day/",
+"code": "200",
+"len": 3432,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Homeschool Hangout: Christmas Fun Day in Hiram",
+"g": "/christmas-events/hiram-ga"
+},
+"matinee-monday-the-polar-express-hiram-ga": {
+"url": "https://wgrls.org/event/matinee-monday-the-polar-express/",
+"code": "200",
+"len": 3447,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Matinee Monday: The Polar Express in Hiram",
+"g": "/christmas-events/hiram-ga"
+},
+"storytime-christmas-hiram-ga": {
+"url": "https://wgrls.org/event/storytime-christmas-3/",
+"code": "200",
+"len": 3364,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Storytime: Christmas in Hiram",
+"g": "/christmas-events/hiram-ga"
+},
+"free-community-christmas-party-at-kennesaw-recreation-center-ga": {
+"url": "https://www.eventbrite.com/e/free-community-christmas-party-in-kennesaw-tickets-2003755251898",
+"code": "200",
+"len": 3938,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Free Community Christmas Party at Kennesaw Recreation Center",
+"g": "/christmas-events/kennesaw-ga"
+},
+"glimmer-and-glee-drone-show-in-kennesaw-ga": {
+"url": "https://www.kennesaw-ga.gov/parks-and-recreation/special-events/hollyday/",
+"code": "200",
+"len": 8624,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Glimmer and Glee Drone Show in Kennesaw",
+"g": "/christmas-events/kennesaw-ga"
+},
+"breakfast-with-santa-in-villa-rica-ga": {
+"url": "https://www.villarica.org/parks_recreation/special_events/index.php",
+"code": "200",
+"len": 3503,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa in Villa Rica",
+"g": "/christmas-events/villa-rica-ga"
+},
+"level-up-afterschool-gingerbread-decorating-villa-rica-ga": {
+"url": "https://wgrls.org/event/vr-level-up-afterschool-8/",
+"code": "200",
+"len": 3406,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Level-Up Afterschool: Gingerbread Decorating in Villa Rica",
+"g": "/christmas-events/villa-rica-ga"
+},
+"little-listeners-storytime-villa-rica-ga": {
+"url": "https://wgrls.org/event/vr-little-listeners-storytime-8/",
+"code": "200",
+"len": 3494,
+"up": [
+"2026-12-22"
+],
+"hit": [
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Little Listeners Storytime in Villa Rica",
+"g": "/christmas-events/villa-rica-ga"
+},
+"preschool-storytime-villa-rica-ga": {
+"url": "https://wgrls.org/event/vr-preschool-storytime-6/",
+"code": "200",
+"len": 3493,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Preschool Storytime in Villa Rica",
+"g": "/christmas-events/villa-rica-ga"
+},
+"santa-storytime-villa-rica-ga": {
+"url": "https://wgrls.org/event/vr-santa-storytime/",
+"code": "200",
+"len": 3568,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa Storytime in Villa Rica",
+"g": "/christmas-events/villa-rica-ga"
+},
+"all-aboard-for-holiday-fun-at-the-southern-museum-kennesaw-ga": {
+"url": "https://southernmuseum.org/events/",
+"code": "200",
+"len": 5587,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "All Aboard for Holiday Fun at the Southern Museum in Kennesaw",
+"g": "/christmas-events/kennesaw-ga"
+},
+"lights-of-life-at-life-university-marietta-ga": {
+"url": "https://www.life.edu/about/lights-of-life/",
+"code": "200",
+"len": 11496,
+"up": [
+"2026-11-26",
+"2026-12-31"
+],
+"hit": [
+"2026-11-26",
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Lights of Life at Life University in Marietta",
+"g": "/christmas-events/marietta-ga"
+},
+"ballethnics-urban-nutcracker-decatur-ga": {
+"url": "https://www.eventbrite.com/e/ballethnics-urban-nutcracker-2026-a-soulful-holiday-tradition-tickets-1993943755448",
+"code": "200",
+"len": 4746,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Ballethnic&rsquo;s Urban Nutcracker in Decatur",
+"g": "/christmas-events/decatur-ga"
+},
+"night-before-night-before-christmas-at-little-shop-of-stories-decatur-ga": {
+"url": "https://www.eventbrite.com/e/night-before-night-before-christmas-tickets-2004389128841",
+"code": "200",
+"len": 3574,
+"up": [
+"2026-12-23"
+],
+"hit": [],
+"sold": [
+"et Started Help Center Help Center Find your tickets Contact your event organizer Updates Sold out Share this event Night Before Night Before Christmas L Top Organizer By Little Shop of St",
+"a Events Things to do in Decatur, Georgia Decatur parties Decatur Holiday parties Tickets Sold Out Get tickets Use Eventbrite How it Works Pricing Event Blog Plan Events Conference Managem"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Night Before Night Before Christmas at Little Shop of Stories in Decatur",
+"g": "/christmas-events/decatur-ga"
+},
+"brookdale-drive-christmas-light-display-in-dublin-ga": {
+"url": "https://visitdublinga.org/event/brookdale-drive-christmas-light-display/2026-12-01/",
+"code": "200",
+"len": 3184,
+"up": [
+"2026-12-01",
+"2027-01-01"
+],
+"hit": [
+"2026-12-01",
+"2027-01-01"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Brookdale Drive Christmas Light Display in Dublin",
+"g": "/christmas-events/dublin-ga"
+},
+"the-nutcracker-at-theatre-dublin-ga": {
+"url": "https://www.purplepass.com/events/389683-dublin-s-22nd-annual-the-nutcracker-dec-12th-2026",
+"code": "200",
+"len": 836,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "The Nutcracker at Theatre Dublin",
+"g": "/christmas-events/dublin-ga"
+},
+"christmas-in-eatonton-parade-and-santa-photos-on-the-courthouse-lawn-ga": {
+"url": "https://visiteatonton.com/upcoming-events/e/christmas-in-eatonton-69ce7a2ffde6a1579584b7af",
+"code": "200",
+"len": 5096,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas in Eatonton Parade and Santa Photos on the Courthouse Lawn",
+"g": "/christmas-events/eatonton-ga"
+},
+"live-nativity-at-lakepoint-community-church-eatonton-ga": {
+"url": "https://visiteatonton.com/upcoming-events/e/live-nativity-lakepoint-6b02666df8fe3d1a8425c946",
+"code": "200",
+"len": 4052,
+"up": [
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Live Nativity at Lakepoint Community Church in Eatonton",
+"g": "/christmas-events/eatonton-ga"
+},
+"nashville-noel-a-country-christmas-spectacular-at-the-opera-hawkinsville-ga": {
+"url": "https://hawkinsvilleoperahouse.com/?event=nashville-noel-a-country-christmas-spectacular&event_date=2026-12-18",
+"code": "200",
+"len": 3400,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Nashville Noel: A Country Christmas Spectacular at the Opera House in Hawkinsville",
+"g": "/christmas-events/hawkinsville-ga"
+},
+"christmas-at-the-creek-macon-ga": {
+"url": "https://visitmacon.org/events/christmas-at-the-creek/",
+"code": "200",
+"len": 3837,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas at the Creek in Macon",
+"g": "/christmas-events/macon-ga"
+},
+"elf-jr-at-macon-little-theatre-ga": {
+"url": "https://www.maconlittletheatre.org/tickets",
+"code": "200",
+"len": 1175,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Elf Jr. at Macon Little Theatre",
+"g": "/christmas-events/macon-ga"
+},
+"festival-of-trees-at-the-museum-of-arts-and-sciences-macon-ga": {
+"url": "https://masmacon.org/festival-of-trees/",
+"code": "200",
+"len": 11655,
+"up": [
+"2026-11-13",
+"2027-01-09"
+],
+"hit": [
+"2026-11-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Festival of Trees at the Museum of Arts and Sciences in Macon",
+"g": "/christmas-events/macon-ga"
+},
+"macon-christmas-light-extravaganza-ga": {
+"url": "https://visitmacon.org/events/christmas-light-extravaganza/",
+"code": "200",
+"len": 3886,
+"up": [
+"2026-11-27",
+"2027-01-03"
+],
+"hit": [
+"2026-11-27",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Macon Christmas Light Extravaganza",
+"g": "/christmas-events/macon-ga"
+},
+"marche-de-noel-macon-christmas-market-ga": {
+"url": "https://visitmacon.org/maconchristmasmarket/",
+"code": "200",
+"len": 14695,
+"up": [
+"2026-12-04",
+"2026-12-13"
+],
+"hit": [
+"2026-12-04",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Marche de Noel: Macon Christmas Market",
+"g": "/christmas-events/macon-ga"
+},
+"nutcracker-of-middle-georgia-macon-ga": {
+"url": "https://www.thegrandmacon.com/all-events/nutcracker-of-middle-georgia-2026/",
+"code": "200",
+"len": 2735,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Nutcracker of Middle Georgia in Macon",
+"g": "/christmas-events/macon-ga"
+},
+"public-ice-skating-at-the-macon-coliseum-ga": {
+"url": "https://www.maconcentreplex.org/coliseum/public-ice-skating/",
+"code": "200",
+"len": 4810,
+"up": [
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30"
+],
+"hit": [
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23",
+"2026-12-24",
+"2026-12-26",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Public Ice Skating at the Macon Coliseum",
+"g": "/christmas-events/macon-ga"
+},
+"walk-winter-wonderland-at-mlk-elementary-macon-ga": {
+"url": "https://visitmacon.org/events/walk-winter-wonderland/",
+"code": "200",
+"len": 3328,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Walk Winter Wonderland at MLK Elementary in Macon",
+"g": "/christmas-events/macon-ga"
+},
+"christmas-light-walk-and-market-at-woodland-acres-milledgeville-ga": {
+"url": "https://www.visitmilledgeville.org/event/christmas-light-walk-%26-market/8708/",
+"code": "403",
+"len": 265,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Light Walk and Market at Woodland Acres in Milledgeville",
+"g": "/christmas-events/milledgeville-ga"
+},
+"lockerly-in-lights-at-lockerly-arboretum-milledgeville-ga": {
+"url": "https://lockerly.org/lockerly-in-lights-2026/",
+"code": "200",
+"len": 1816,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19",
+"2026-12-25",
+"2026-12-26",
+"2027-01-01",
+"2027-01-02"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-18",
+"2026-12-19",
+"2026-12-25",
+"2026-12-26",
+"2027-01-01",
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Lockerly in Lights at Lockerly Arboretum in Milledgeville",
+"g": "/christmas-events/milledgeville-ga"
+},
+"perry-buzzard-drop-new-years-eve-with-kiddie-countdown-ga": {
+"url": "https://www.perry-ga.gov/special-events-calendar/728",
+"code": "200",
+"len": 4831,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Perry Buzzard Drop New Year&rsquo;s Eve with Kiddie Countdown",
+"g": "/christmas-events/perry-ga"
+},
+"perrys-pajama-holiday-bash-ga": {
+"url": "https://www.perry-ga.gov/community-events-updated/727",
+"code": "404",
+"len": 15,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Perry&rsquo;s Pajama Holiday Bash",
+"g": "/christmas-events/perry-ga"
+},
+"festival-of-trees-at-the-museum-of-aviation-robins-afb-ga": {
+"url": "https://museumofaviation.org/moaevents/2026-festival-of-trees/",
+"code": "200",
+"len": 5756,
+"up": [
+"2026-11-22",
+"2026-12-29"
+],
+"hit": [
+"2026-11-22",
+"2026-12-29"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Festival of Trees at the Museum of Aviation in Robins AFB",
+"g": "/christmas-events/warner-robins-ga"
+}
+}
