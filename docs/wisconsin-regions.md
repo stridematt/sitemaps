@@ -63,7 +63,7 @@ Madison", "Rotary Botanical Gardens Holiday Light Show in Janesville"; the landm
 | Split | done Dec 9 |
 | Pass 1 download, import, host recheck | done Dec 9 |
 | Pass 1 guides, Milwaukee cards, weekend settings, tests, SQL, gate | done Dec 9; gate 10 of 11 (phone check on the live pages after publishing) |
-| Pass 1 PR | opened Dec 9 (see the claim file) |
+| Pass 1 PR | #1005, opened Dec 9 |
 | Pass 1 SQL, publish, live and phone checks | after Matt merges and runs `wi-pass1.sql` |
 | Pass 2 (state guide, the west and the Dells, Kenosha and Racine, `/christmas-events/wisconsin`) | to do |
 
