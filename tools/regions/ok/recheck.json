@@ -1,0 +1,11 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_hosts.py, one host every 3 seconds, raw in recheck_raw.json), then a browser pass in our own tab over the pages the script could not read or found without every date: the Enid Christmas in the Park link (404; the event is on Visit Enid's Holidays in Enid page for December 12), Festive Skies in Stillwater (403 by script; Visit Stillwater's page shows December 12, 6:30 pm, drones at 7, no price), The Best Christmas Pageant Ever (OvationTix lists all six performances), the Lawton Nutcracker (the calendar says Dec 18-20). Free was read in context: TravelOK's 'Pricing: Free admission' counts; a library page that never says free does not.",
+ "dropped": {"kiddieland-express-holiday-experience-duncan-ok": "the host page (Visit Duncan) still shows the 2022 dates only; no 2026 date on the host"},
+ "carried": [],
+ "no_free": ["christmas-in-the-park-enid-ok", "festive-skies-our-holiday-heroes-and-drone-shows-stillwater-ok", "christmas-ornament-with-a-special-touch-tulsa-ok",
+             "cookies-and-crafts-tulsa-ok", "festive-slime-for-kids-tulsa-ok", "messy-art-club-tulsa-ok", "movies-in-the-cove-holiday-films-tulsa-ok",
+             "polar-express-holiday-party-collinsville-ok", "the-polar-express-a-holiday-storytime-and-pajama-party-owasso-ok"],
+ "hosts": {"christmas-in-the-park-enid-ok": ["Visit Enid", "https://visitenid.org/holidays-in-enid/"],
+           "festive-skies-our-holiday-heroes-and-drone-shows-stillwater-ok": ["Visit Stillwater", "https://www.visitstillwater.org/event/festive-skies-drone-show-and-holiday-heroes/35594/"]}
+}

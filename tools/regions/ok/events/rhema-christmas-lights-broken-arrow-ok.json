@@ -1,0 +1,316 @@
+{
+ "slug": "rhema-christmas-lights-broken-arrow-ok",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Rhema Christmas Lights in Broken Arrow",
+  "start_date": "2026-12-11",
+  "end_date": "2027-01-01",
+  "start_time": "17:30",
+  "end_time": "23:30",
+  "timezone": "America/Chicago",
+  "website": "https://www.rhemalights.org/",
+  "ticket_link": "https://www.rhemalights.org/",
+  "venue_name": "Rhema Bible Church",
+  "venue_city": "Broken Arrow",
+  "venue_state": "OK",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Rhema Bible Church",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Rhema Christmas Lights in Broken Arrow",
+  "title": "Rhema Christmas Lights in Broken Arrow 2026, Broken Arrow",
+  "description": "Rhema Christmas Lights in Broken Arrow: Dec 11 to Jan 1, Rhema Bible Church, Broken Arrow, OK.",
+  "where_short": "Rhema Bible Church, Broken Arrow",
+  "when_long": "Nightly through January 1, 2027, 5:30 to 11:30 pm",
+  "when_short": "Dec 11 to Jan 1",
+  "cost_short": "Free admission and free parking; the Rhema Express train is $5 for kids 4 to 12 and $10 for 13 and up, free for 3 and under",
+  "ages_short": "All ages",
+  "about": [
+   "Rhema Bible Church lights its 110-acre campus in Broken Arrow every night of the season, a tradition since 1982 that the church says draws almost half a million visitors. You walk through the park and around the grounds past a gingerbread family among lollipops and gumdrops, a 50-figure nativity, and trees and snowflakes set to music.",
+   "The Rhema Express train runs every night through the lights, first come, first served, from across the street from Rhema Park; it takes cards or cash. There is hot chocolate and popcorn for sale, and pets are not allowed on campus (service dogs only)."
+  ],
+  "ld_description": "Rhema Bible Church lights its 110-acre campus in Broken Arrow every night of the season, a tradition since 1982 that the church says draws almost half a million visitors. You walk through the park and around the grounds past a gingerbread family among lollipops and gumdrops, a 50-figure nativity, and trees and snowflakes set to music. The Rhema Express train runs every night through the lights, first come, first served, from across the street from Rhema Park; it takes cards or cash. There is hot chocolate and popcorn for sale, and pets are not allowed on campus (service dogs only).",
+  "schedule_note": "Dates and times come from Rhema Bible Church's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free admission and free parking; the Rhema Express train is $5 for kids 4 to 12 and $10 for 13 and up, free for 3 and under"
+   ]
+  ],
+  "price_note": "Prices are set by Rhema Bible Church and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Rhema Bible Church",
+    "name": "Rhema Bible Church",
+    "street": "1025 W Kenosha St",
+    "city": "Broken Arrow",
+    "zip": "74012",
+    "geo": [
+     36.05964,
+     -95.80358
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "The NRC lot fills first; the church points drivers to the free parking on the green spaces instead.",
+  "faq": [
+   [
+    "When is Rhema Christmas Lights in Broken Arrow in 2026?",
+    "Nightly through January 1, 2027, 5:30 to 11:30 pm."
+   ],
+   [
+    "Where is Rhema Christmas Lights in Broken Arrow?",
+    "Rhema Bible Church, 1025 W Kenosha St, Broken Arrow, OK 74012."
+   ],
+   [
+    "How much does Rhema Christmas Lights in Broken Arrow cost?",
+    "Free admission and free parking; the Rhema Express train is $5 for kids 4 to 12 and $10 for 13 and up, free for 3 and under."
+   ],
+   [
+    "What ages is Rhema Christmas Lights in Broken Arrow for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Rhema Christmas Lights in Broken Arrow?",
+    "Sign-up: check the host’s page. Details are on Rhema Bible Church's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Tulsa and Green Country",
+    "url": "/oklahoma-events/tulsa/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Oklahoma",
+   "url": "/oklahoma-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "lights trains",
+   "fl": "free",
+   "town": "Broken Arrow"
+  },
+  "hero_sub": "Rhema Bible Church lights its 110-acre campus in Broken Arrow every night of the season, a tradition since 1982 that the church says draws almost half a million visitors.",
+  "card": {
+   "tag": "Christmas lights",
+   "date_badge": [
+    "Dec",
+    "11",
+    "to Jan 1"
+   ],
+   "when": "Nightly through January 1, 2027, 5:30 to 11:30 pm",
+   "where": "Rhema Bible Church, Broken Arrow",
+   "cost": "Free admission and free parking; the Rhema Express train is $5 for kids 4 to 12 and $10 for 13 and up, free for 3 and under",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Broken Arrow, OK",
+  "hero_chips": [
+   "Dec 11 to Jan 1",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Rhema Bible Church.",
+  "card_pills": [
+   "Christmas lights"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Nightly through January 1, 2027, 5:30 to 11:30 pm",
+    "22 dates listed below"
+   ],
+   [
+    "where",
+    "Rhema Bible Church",
+    "1025 W Kenosha St, Broken Arrow"
+   ],
+   [
+    "cost",
+    "Free admission and free parking; the Rhema Express train is $5 for kids 4 to 12 and $10 for 13 and up, free for 3 and under",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Rhema Bible Church"
+   ],
+   [
+    "Sign-up",
+    "Check the host’s page"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Rhema Bible Church.",
+  "organizer_url": "https://www.rhemalights.org/",
+  "dates_list": [
+   [
+    "Friday, December 11, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Monday, December 14, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Tuesday, December 15, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Wednesday, December 16, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Thursday, December 17, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Thursday, December 24, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Friday, December 25, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Saturday, December 26, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Sunday, December 27, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Monday, December 28, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Tuesday, December 29, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Wednesday, December 30, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Thursday, December 31, 2026",
+    "5:30 pm to 11:30 pm"
+   ],
+   [
+    "Friday, January 1, 2027",
+    "5:30 pm to 11:30 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/ba-ice-rink-in-the-rose-district-broken-arrow-ok",
+    "tag": "Outdoor ice skating",
+    "name": "BA Ice Rink in the Rose District in Broken Arrow",
+    "when": "Dec 9",
+    "where": "Broken Arrow",
+    "near": "Tickets"
+   },
+   {
+    "url": "/christmas-events/the-best-christmas-pageant-ever-broken-arrow-ok",
+    "tag": "Holiday play",
+    "name": "The Best Christmas Pageant Ever in Broken Arrow",
+    "when": "Dec 11",
+    "where": "Broken Arrow",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Tulsa and Green Country",
+  "quick": [
+   [
+    "When is Rhema Christmas Lights in Broken Arrow in 2026?",
+    "Nightly through January 1, 2027, 5:30 to 11:30 pm."
+   ],
+   [
+    "Where is Rhema Christmas Lights in Broken Arrow?",
+    "Rhema Bible Church, 1025 W Kenosha St, Broken Arrow, OK 74012."
+   ],
+   [
+    "How much does Rhema Christmas Lights in Broken Arrow cost?",
+    "Free admission and free parking; the Rhema Express train is $5 for kids 4 to 12 and $10 for 13 and up, free for 3 and under."
+   ],
+   [
+    "What ages is Rhema Christmas Lights in Broken Arrow for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Rhema Christmas Lights in Broken Arrow?",
+    "Sign-up: check the host’s page. Details are on Rhema Bible Church's page, linked on this page."
+   ],
+   [
+    "Who runs Rhema Christmas Lights in Broken Arrow?",
+    "Rhema Christmas Lights in Broken Arrow is hosted by Rhema Bible Church. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "USD",
+    "url": "https://www.rhemalights.org/",
+    "availability": "https://schema.org/InStock"
+   },
+   "sameAs": "https://www.rhemalights.org/"
+  }
+ }
+}

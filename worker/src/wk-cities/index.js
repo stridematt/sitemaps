@@ -205,6 +205,8 @@ import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
 import southernIndianaIn from "./southern-indiana-in.js";
 import indianaIn from "./indiana-in.js";
+import tulsaOk from "./tulsa-ok.js";
+import oklahomaOk from "./oklahoma-ok.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -383,3 +385,5 @@ WK_CITIES.push(northMetroGa, northwestMetroGa, middleGeorgiaGa, georgiaGa);
 WK_CITIES.push(harrisburgHersheyPa, pennsylvaniaPa);
 // Dec 10 2026: the Michigan state guide, pass 2 (docs/michigan-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(michiganMi);
+// Dec 10 2026: Oklahoma, the Tulsa region guide and the state guide (docs/oklahoma-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(tulsaOk, oklahomaOk);
