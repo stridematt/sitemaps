@@ -1,0 +1,56 @@
+{
+ "st": "ak",
+ "state": "Alaska",
+ "publish_day": "2026-12-11",
+ "neighbors": [],
+ "recheck": "recheck.json",
+ "guides": {
+  "alaska": {
+   "file": "pages/alaska-guide.html",
+   "path": "/alaska-events/best-christmas-activities",
+   "head": "christmas events alaska",
+   "wk_head": "christmas events this weekend alaska",
+   "h1": "Christmas Events in Alaska for Kids, Families and Couples (2026)"
+  }
+ },
+ "existing_heads": {
+  "alaska railroad christmas train": "/blog/christmas-train-ride-alaska",
+  "anchorage nutcracker 2026": "/christmas-events/the-nutcracker-anchorage-ak",
+  "solstice tree tour": "/christmas-events/solstice-tree-tour-a-decade-of-lights-anchorage-ak",
+  "christmas comes to kenai": "/christmas-events/christmas-comes-to-kenai-ak"
+ },
+ "new_events": [],
+ "towns": [
+  "anchorage",
+  "eagle-river",
+  "fairbanks",
+  "girdwood",
+  "juneau",
+  "kenai",
+  "kodiak",
+  "palmer",
+  "seward",
+  "wasilla"
+ ],
+ "merge": {
+  "/alaska-events/best-christmas-activities": [
+   "anchorage",
+   "eagle-river",
+   "fairbanks",
+   "girdwood",
+   "juneau",
+   "kenai",
+   "kodiak",
+   "palmer",
+   "seward",
+   "wasilla"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/sc/pages",
+  "tools/regions/or/pages",
+  "tools/regions/wa/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": []
+}
