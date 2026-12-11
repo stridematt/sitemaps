@@ -24,7 +24,7 @@ assert.ok(sec && sec.nextElementSibling === box, "row sits before the around box
 assert.equal(sec.querySelectorAll(".rtt-ft__c").length, 2);
 assert.ok(/2 Christmas experiences to book near Brooklyn/.test(sec.textContent) && /Featured · Book ahead/.test(sec.textContent) && /Christmas lights, open this weekend with tickets on sale now/.test(sec.textContent));
 assert.ok(/<b>\$21<\/b>per person/.test(sec.innerHTML) && /<b>\$225<\/b>per group/.test(sec.innerHTML));
-assert.ok(/aria-label="Open dates"><li>[^<]+<\/li><li>Sat Dec 12<\/li>/.test(sec.innerHTML), "date chips");
+assert.ok(/aria-label="Open dates"><li>[^<]+<\/li><li>(?:Sat Dec 12|Tomorrow|Today)<\/li>/.test(sec.innerHTML), "date chips");   // Dec 11 2026: the chip says Tomorrow or Today as Dec 12 nears
 assert.ok(/Only 2 dates/.test(sec.innerHTML), "few dates flagged");
 assert.ok(sec.querySelector(".rtt-ft__ph svg path"), "no photo: an illustrated tile for the kind");
 const a = sec.querySelector("a.rtt-ft__go");
