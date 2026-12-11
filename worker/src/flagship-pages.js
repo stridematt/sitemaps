@@ -199,6 +199,8 @@ export const FLAGSHIP_PAGES = [
   "/new-york-events/westchester-hudson-valley/best-christmas-activities",
   // Dec 10 2026: New York pass 2: the state guide (upstate towns and every New York guide)
   "/new-york-events/best-christmas-activities",
+  // Dec 10 2026: New York pass 3, the Albany and Capital Region guide (docs/new-york-regions.md)
+  "/new-york-events/albany/best-christmas-activities",
   // Dec 10 2026: Minnesota (state autopilot): two Twin Cities region guides and the state guide (docs/minnesota-regions.md)
   "/minnesota-events/west-metro/best-christmas-activities",
   "/minnesota-events/south-metro/best-christmas-activities",

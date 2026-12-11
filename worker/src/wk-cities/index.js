@@ -154,6 +154,7 @@ import nycBoroughsNy from "./nyc-boroughs-ny.js";
 import longIslandNy from "./long-island-ny.js";
 import westchesterHudsonValleyNy from "./westchester-hudson-valley-ny.js";
 import newYorkStateNy from "./new-york-state-ny.js";
+import capitalRegionNy from "./capital-region-ny.js";
 import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
 import lehighValleyPa from "./lehigh-valley-pa.js";
 import northShoreIl from "./north-shore-il.js";
@@ -489,3 +490,5 @@ WK_CITIES.push(anchorageAreaAk);
 WK_CITIES.push(treasureValleyId);
 // Dec 10 2026: Arkansas pass 2, the Fort Smith and Van Buren region guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(fortSmithAreaAr);
+// Dec 10 2026: New York pass 3, the Albany and Capital Region guide (docs/new-york-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(capitalRegionNy);

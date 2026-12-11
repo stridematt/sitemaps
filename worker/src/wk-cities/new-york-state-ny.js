@@ -1,7 +1,7 @@
 // New York State this-weekend page settings (Dec 10 2026, New York pass 2; docs/new-york-regions.md, docs/state-autopilot.md).
 // A state guide: its base is a placeholder address that never had a page (the D1 move row joins it to the guide by place_id
 // US-NY/new-york-state; "new-york-ny" is New York City's own base, so the state key is "new-york-state"). The guide holds
-// Rochester, Albany and the Capital Region, Utica, Binghamton and the rest of upstate outside the Syracuse and Buffalo city
+// Rochester, Utica, Binghamton (the Capital Region has its own guide since pass 3, Dec 10 2026) and the rest of upstate outside the Syracuse and Buffalo city
 // guides, plus the biggest events of every other New York guide.
 const zip3 = (pc) => String(pc || "").slice(0, 3);
 export default {
@@ -26,6 +26,7 @@ export default {
       ["/new-york-events/westchester-hudson-valley/best-christmas-activities", "Christmas events in Westchester and the Hudson Valley", "Our region guide, with Tarrytown and LEGOLAND"],
       ["/new-york-events/syracuse/best-christmas-activities", "Christmas events in Syracuse", "Our Syracuse city guide, with Liverpool, Manlius and Auburn"],
       ["/new-york-events/buffalo/best-christmas-activities", "Christmas events in Buffalo", "Our Buffalo city guide, with Cheektowaga, Lockport and Niagara Falls"],
+      ["/new-york-events/albany/best-christmas-activities", "Christmas events in Albany and the Capital Region", "Our region guide, with Schenectady and Saratoga Springs"],
       ["/blog/christmas-train-ride-new-york", "Christmas train rides in New York", "The Polar Express in Utica, the Candy Cane Express and more"],
       ["/christmas-eve-tracker", "Rally's Christmas Eve Express", "Follow Santa live on Christmas Eve"]],
   },
@@ -34,7 +35,7 @@ export default {
   // page ranks with clicks). The guide leads with Bright Nights at the Utica Zoo, the weekend page with the Christmas Village at Cider
   // Mill; the other guides' own leads stay out of the description (guideSkip).
   demand: /bright nights|christmas story|festival of trees|cider mill|nutcracker|winter wonderland|story time with santa|santa/i,
-  guideSkip: /festival of lights|polar express|magic of lights|bronx zoo|bricktacular|lights on the lake|poinsettias|gingerbread gallery|parade|tree lighting/i,
+  guideSkip: /festival of lights|polar express|magic of lights|bronx zoo|bricktacular|lights on the lake|poinsettias|gingerbread gallery|parade|tree lighting|festival of trees|nutcracker notes|fairy christmas village/i,
   wkLandmark: { name: "Christmas Village at Cider Mill", re: /christmas village at cider mill/i, main: /christmas village at cider mill/i },
   landmark: { name: "Utica Zoo Bright Nights", re: /bright nights/i, main: /bright nights/i,
     tip: "Thursday to Saturday evenings through December 19, 5 to 8 pm; tickets cost less online" },
@@ -53,14 +54,14 @@ export default {
   // guide's own weekend page.
   poolTop: 50,
   pool: ["/christmas-events/new-york-ny", "/christmas-events/nyc-boroughs-ny", "/christmas-events/long-island-ny", "/christmas-events/westchester-hudson-valley-ny",
-    "/christmas-events/syracuse-ny", "/christmas-events/buffalo-ny"],
+    "/christmas-events/syracuse-ny", "/christmas-events/buffalo-ny", "/christmas-events/capital-region-ny"],
   // The New York City and Buffalo weekend pages rank on their own (Search Console, 28 days: New York City 1,008 impressions and 51
   // clicks at 8.7, Buffalo 406 and 14 at 8.9), so this page leaves their events, and its own reused Buffalo card, to them.
   wkLeave: { bases: ["/christmas-events/new-york-ny", "/christmas-events/buffalo-ny"], ids: /^ev-buffalo-/ },
   hub: "rochester-ny", lat: 42.75, lng: -75.5, r: 1, city: "New York State", metro: "new-york-city", state: "/christmas-events/new-york",
   hood: (pc, area) => area,
-  intro: ["Upstate New York in December is six or seven small cities a couple of hours apart, each with its own evening out, and this weekend page from Matt and Kelsey lines them up: Rochester and the Capital Region first, then Utica, Binghamton and Endicott, then the biggest events from our New York City, Long Island, Hudson Valley and Syracuse guides. We checked each event on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.",
-    "In the Southern Tier this Saturday, the Cider Mill's Christmas Village in Endicott has its Christmas Carol weekend, the Endicott Performing Arts Center plays The Nutcracker, and the Binghamton Philharmonic screens The Snowman at the Forum. Rochester has Story Time With Santa and free crafts at Roc Holiday Village, the Utica Zoo opens for Bright Nights at 5, and Schenectady's Festival of Trees is open both days."],
+  intro: ["Upstate New York in December is six or seven small cities a couple of hours apart, each with its own evening out, and this weekend page from Matt and Kelsey lines them up: Rochester first, then Utica, Binghamton and Endicott, then the biggest events from our New York City, Long Island, Hudson Valley, Syracuse and Albany guides. We checked each event on its host's own page, and Saturday and Sunday are laid out by area with start times, prices and the forecast.",
+    "In the Southern Tier this Saturday, the Cider Mill's Christmas Village in Endicott has its Christmas Carol weekend, the Endicott Performing Arts Center plays The Nutcracker, and the Binghamton Philharmonic screens The Snowman at the Forum. Rochester has Story Time With Santa and free crafts at Roc Holiday Village, the Utica Zoo opens for Bright Nights at 5, and our Albany guide has the Capital Region's own weekend page."],
   stay: { "Rochester": "Rochester, New York", "Albany and the Hudson Valley": "Saratoga Springs, New York", "Utica and the Mohawk Valley": "Utica, New York",
     "Binghamton and the Southern Tier": "Binghamton, New York", "Syracuse": "Syracuse, New York", "Buffalo": "Buffalo, New York", "New York City and Nearby": "New York City, New York" },
   stayCity: "Utica, New York",
