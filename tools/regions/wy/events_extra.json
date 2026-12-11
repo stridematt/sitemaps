@@ -1,0 +1,104 @@
+{
+"/wyoming-events/best-christmas-activities": [
+{
+"slug": "meet-santas-horses-at-kringle-ranch-cheyenne-wy",
+"raw_name": "Meet Santa's Horses at Kringle Ranch",
+"town": "Cheyenne",
+"tag": "Santa visit",
+"venue": "Kringle Ranch (15th St. and Pioneer Ave.)",
+"street": "317 W 15th St",
+"loc": "Cheyenne",
+"zip": "82001",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"15:00",
+""
+]
+],
+"when": "Sat December 5, Sat December 12 and Sat December 19, 2026, 10 am to 3 pm",
+"cost": "Not stated on the page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa&rsquo;s favorite horses live at Kringle Ranch, a Santa Stop on Cheyenne&rsquo;s Old West Holiday trail at 317 W. 15th Street. Visit Cheyenne lists Meet Santa&rsquo;s Horses on Saturday, December 5, 2026, from 10 a.m. to 3 p.m., and the listing calls it free. The same hours repeat on December 12 and 19.",
+"Step inside the warm barn, say hello to the holiday horses and take a picture. Other Saturday stops sit nearby: photos with Santa and Mrs. Claus at the Whipple House from 10 a.m. to 4 p.m., and letter writing with Santa&rsquo;s elves at Chronicles Post and Station, where the Pony Express pick-up runs at noon and 2 p.m. Kringle Ranch is sponsored by Repsol."
+],
+"tip": "",
+"host": [
+"Visit Cheyenne (Old West Holiday)",
+"https://www.cheyenne.org/oldwestholiday/weekend-events/"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Meet Santa&rsquo;s Horses at Kringle Ranch in Cheyenne",
+"ty": "santa",
+"signup": "Details on the host&rsquo;s page",
+"geo": "317 W 15th St, Cheyenne, WY 82001",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "photos-with-santa-and-mrs-claus-at-the-whipple-house-cheyenne-wy",
+"raw_name": "Photos with Santa & Mrs. Claus at the Whipple House",
+"town": "Cheyenne",
+"tag": "Santa and Mrs. Claus",
+"venue": "The Whipple House",
+"street": "300 E. 17th Street",
+"loc": "Cheyenne",
+"zip": "",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"16:00",
+""
+]
+],
+"when": "Sat December 5, Sat December 12 and Sat December 19, 2026, 10 am to 4 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Mr. and Mrs. Claus sit at the Whipple House, 300 E. 17th Street in Cheyenne, on Saturdays Dec 5, 12 and 19, 2026, from 10 a.m. to 4 p.m. Kids can share their Christmas wish list and have a photo taken with them.",
+"The visit is one stop in Cheyenne&rsquo;s Old West Holiday, a series of weekend events downtown that also includes the Pony Express wish list drop, Kringle Ranch and Santa&rsquo;s Stables. Visit Cheyenne lists the Whipple House sessions with Tallgrass Energy as sponsor. The page gives no price, so check with the organizer before you go."
+],
+"tip": "",
+"host": [
+"Visit Cheyenne (Old West Holiday)",
+"https://www.cheyenne.org/oldwestholiday/weekend-events/"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Photos with Santa &amp; Mrs. Claus at the Whipple House in Cheyenne",
+"ty": "santa",
+"signup": "Details on the host&rsquo;s page",
+"geo": "300 E. 17th Street, Cheyenne, WY ",
+"from": "/christmas-events/cheyenne-wy"
+}
+]
+}

@@ -228,6 +228,7 @@ import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
+import wyomingWy from "./wyoming-wy.js";
 import maineMe from "./maine-me.js";
 import mississippiMs from "./mississippi-ms.js";
 import newMexicoNm from "./new-mexico-nm.js";
@@ -453,5 +454,7 @@ WK_CITIES.push(montanaMt);
 WK_CITIES.push(northwestArkansasAr, arkansasAr);
 // Dec 10 2026: the Idaho state guide (docs/idaho-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(idahoId);
+// Dec 10 2026: Wyoming, the state guide (docs/wyoming-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(wyomingWy);
 // Dec 10 2026: the Maine state guide (docs/maine-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(maineMe);
