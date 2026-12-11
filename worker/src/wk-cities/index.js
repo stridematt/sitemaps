@@ -233,6 +233,7 @@ import indianaIn from "./indiana-in.js";
 
 import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
+import bowlingGreenAreaKy from "./bowling-green-area-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
 import wyomingWy from "./wyoming-wy.js";
@@ -503,3 +504,5 @@ WK_CITIES.push(capitalRegionNy);
 WK_CITIES.push(tallahasseeAreaFl, pensacolaAreaFl, stAugustineAreaFl);
 // Dec 10 2026: Indiana pass 3, the Evansville guide (docs/indiana-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(evansvilleAreaIn);
+// Dec 10 2026: Kentucky pass 3, the Bowling Green guide (docs/kentucky-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(bowlingGreenAreaKy);

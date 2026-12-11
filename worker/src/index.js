@@ -11782,8 +11782,13 @@ guardMerge("ky", {
   "/kentucky-events/louisville/best-christmas-activities": ["jeffersontown", "saint-matthews", "crestwood", "la-grange", "simpsonville", "shepherdsville"],
   "/kentucky-events/lexington/best-christmas-activities": ["lexington", "frankfort", "danville"],
   "/ohio-events/cincinnati/best-christmas-activities": ["hebron", "union"],
-  "/kentucky-events/best-christmas-activities": ["bowling-green", "owensboro", "elizabethtown", "radcliff", "bardstown", "hopkinsville", "henderson", "paducah"]
+  "/kentucky-events/best-christmas-activities": ["owensboro", "elizabethtown", "radcliff", "bardstown", "hopkinsville", "henderson", "paducah"],
+  // Dec 10 2026, Kentucky pass 3 (docs/kentucky-regions.md): Bowling Green gets a guide of its own; until it answers 200 the
+  // town page keeps going to the state guide (RTT_GUARD_FALLBACK)
+  "/kentucky-events/bowling-green/best-christmas-activities": ["bowling-green"]
 }, "kentucky", "/kentucky-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/kentucky-events/bowling-green/best-christmas-activities": "/kentucky-events/best-christmas-activities" });
+Object.assign(VA_GUIDE_NAMES, { "/kentucky-events/bowling-green/best-christmas-activities": "Bowling Green" });
 Object.assign(VA_GUIDE_NAMES, { "/kentucky-events/best-christmas-activities": "Kentucky", "/kentucky-events/louisville/best-christmas-activities": "Louisville",
   "/kentucky-events/lexington/best-christmas-activities": "Lexington and the Bluegrass" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:kentucky|"));   // Kentucky guides took in their town pages (crumbTidy)

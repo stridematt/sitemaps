@@ -90,3 +90,24 @@ point at the Polar Express at Stearns and Brunch with Santa in New Haven.
 `reg_ky_base.py`, `reg_lex.py`, `reg_ky.py`, `flagship_cards.py`, `mk_wk.py`, `gate.json`, `ky-all.sql`, `pages/`.
 Worker: `wk-cities/lexington-area-ky.js`, `kentucky-ky.js`, suburb areas in `louisville-ky.js`, the `guardMerge("ky", ...)` block
 in `index.js`, `KY_CAY` in `region-footer.js`, tests `kyredirects`, `wk-city-*-ky` (`lib/kyfixture.mjs`).
+
+## Pass 3: Bowling Green (Dec 10 2026)
+
+Matt approved a guide of its own for Bowling Green at 18:43 (the coordinator's list of towns folded into their state guides).
+One PR, one SQL file (`tools/regions/ky/ky-pass3.sql`); nothing published by this agent.
+
+| Guide | Address | Town pages it takes in | Cards | Why |
+|---|---|---|---|---|
+| Bowling Green | `/kentucky-events/bowling-green/best-christmas-activities` | bowling-green | 7 from December 11 (4 free) | Matt's decision; the Bowling Green town page is the most searched one left on the state guide (425 impressions, 13 clicks at 8.1 in 28 days). Under the 12-card line, so said here |
+| Kentucky (state guide, rebuilt) | `/kentucky-events/best-christmas-activities` | owensboro, elizabethtown, radcliff, bardstown, hopkinsville, henderson, paducah, `/christmas-events/kentucky` | 16 (with the SoKY Ice Rink and Trees of Christmas reused from Bowling Green) | its H1 now names Elizabethtown, Bardstown and Paducah; the region finder lists the Bowling Green guide; its weekend page pools it and now leads with the Holly Jolly Christmas Experience |
+
+- D1 had 21 live Bowling Green event pages; 14 are over for 2026 (the Jaycees parade, Light Up BGKY, the Railpark's Polar Express
+  storytimes, the library Santa visits). The Dec 10 evening recheck read the five Visit Bowling Green listings (403 to a plain
+  fetch) in our own browser tab; every date and price still matches.
+- Key `bowling-green-area` (place `US-KY/bowling-green-area`, placeholder base `/christmas-events/bowling-green-area-ky`).
+- Redirects: `bowling-green` moves in the Kentucky `guardMerge` block; `RTT_GUARD_FALLBACK` keeps it on the state guide until the
+  new guide answers 200 (`kyredirects.test.mjs`).
+- Head terms: "christmas events bowling green" to the new guide, which (with its weekend page) leads with the SoKY Ice Rink. The
+  Polar Express storytime and parade searches are for events over for 2026. The state guide skips the rink and the trees in its
+  weekend description (`guideSkip`).
+- Thin: after December 20 only the rink and Trees of Christmas remain. No new event pages. Gate 10 of 11 (phone check on the live pages).

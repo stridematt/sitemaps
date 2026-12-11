@@ -24,7 +24,14 @@
    "path": "/kentucky-events/best-christmas-activities",
    "head": "christmas events kentucky",
    "wk_head": "christmas events this weekend kentucky",
-   "h1": "Christmas Events in Kentucky for Kids, Families and Couples (2026): Bowling Green, Elizabethtown, Bardstown and Every Region"
+   "h1": "Christmas Events in Kentucky for Kids, Families and Couples (2026): Elizabethtown, Bardstown, Paducah and Every Region"
+  },
+  "bowling-green-area": {
+   "file": "pages/bowling-green-guide.html",
+   "path": "/kentucky-events/bowling-green/best-christmas-activities",
+   "head": "christmas events bowling green",
+   "wk_head": "christmas events this weekend bowling green",
+   "h1": "Christmas Events in Bowling Green, KY for Kids, Families and Couples (2026)"
   }
  },
  "existing_heads": {
@@ -76,7 +83,6 @@
    "union"
   ],
   "/kentucky-events/best-christmas-activities": [
-   "bowling-green",
    "owensboro",
    "elizabethtown",
    "radcliff",
@@ -84,6 +90,9 @@
    "hopkinsville",
    "henderson",
    "paducah"
+  ],
+  "/kentucky-events/bowling-green/best-christmas-activities": [
+   "bowling-green"
   ]
  },
  "compare_dirs": [
