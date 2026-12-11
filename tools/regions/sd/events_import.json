@@ -1,0 +1,1143 @@
+{
+"/south-dakota-events/best-christmas-activities": [
+{
+"slug": "breakfast-with-santa-at-the-childrens-museum-brookings-sd",
+"raw_name": "Breakfast With Santa at the Children's Museum",
+"town": "Brookings",
+"tag": "Breakfast with Santa",
+"venue": "Children's Museum of South Dakota",
+"street": "521 4th Street",
+"loc": "Brookings",
+"zip": "57006",
+"d": [
+[
+"2026-12-12",
+"08:30",
+"09:30",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, two sessions: 8:30 to 9:30 am and 10 to 11 am",
+"cost": "Reservations required, tickets sold online",
+"free": false,
+"ages": "All ages",
+"body": [
+"Claus and the elves Jingle and Jangle make the rounds.",
+"Kids can share their Christmas wishes and pose for a photo with Santa, and the menu covers scrambled eggs, sausage, breakfast tacos, fruit and cinnamon rolls, with gluten-free options."
+],
+"tip": "The 8:30 am session is sold out, so book the 10 am session online soon and note any dietary needs when you buy.",
+"host": [
+"Children&rsquo;s Museum of South Dakota",
+"https://prairieplay.org/event/breakfast-with-santa-session-1-2/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast With Santa at the Children&rsquo;s Museum in Brookings",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "521 4th Street, Brookings, SD 57006",
+"from": "/christmas-events/brookings-sd"
+},
+{
+"slug": "santa-visits-the-museum-brookings-sd",
+"raw_name": "Santa Visits the Museum",
+"town": "Brookings",
+"tag": "Free Santa visit",
+"venue": "Children's Museum of South Dakota",
+"street": "Café Coteau, 521 4th Street",
+"loc": "Brookings",
+"zip": "57006",
+"d": [
+[
+"2026-12-11",
+"16:00",
+"19:00",
+""
+],
+[
+"2026-12-15",
+"17:00",
+"18:30",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 5 to 6:30 pm (plus Sensory Friendly Play with Santa on Friday, December 11, 4 to 7 pm)",
+"cost": "Santa visit free",
+"free": true,
+"ages": "All ages",
+"body": [
+"For kids who do better with less noise, the museum&rsquo;s Sensory Friendly Play on December 11 brings Santa into a calmer, less crowded museum from 5 pm, with quiet rooms and adaptive tools."
+],
+"tip": "Make it dinner and a Santa photo in one stop with the $5 community meal, and bring your camera.",
+"host": [
+"Children&rsquo;s Museum of South Dakota",
+"https://prairieplay.org/event/santa-visits-the-museum-5/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa Visits the Museum in Brookings",
+"ty": "santa history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Café Coteau, 521 4th Street, Brookings, SD 57006",
+"from": "/christmas-events/brookings-sd"
+},
+{
+"slug": "pancakes-with-santa-mitchell-sd",
+"raw_name": "Pancakes with Santa",
+"town": "Mitchell",
+"tag": "Breakfast with Santa",
+"venue": "Mitchell Moose Lodge",
+"street": "516 W. 15th Ave.",
+"loc": "Mitchell",
+"zip": "57301",
+"d": [
+[
+"2026-12-13",
+"09:00",
+"12:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 9 am to 12 pm (Mitchell Area Children&rsquo;s Choir at 11 am)",
+"cost": "Kids 10 and under free, breakfast available to buy for adults",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Mitchell Area Children&rsquo;s Choir sings at 11 am, and kids 10 and under get in free, which makes this one of the easiest Santa photos of the season on the budget."
+],
+"tip": "Bring your own camera for the Santa photo, and stay until 11 am to hear the children&rsquo;s choir.",
+"host": [
+"Mitchell Main Street &amp; Beyond",
+"https://www.mitchellmainstreet.com/events/details/pancakes-with-santa-45885"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Pancakes with Santa in Mitchell",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "516 W. 15th Ave., Mitchell, SD 57301",
+"from": "/christmas-events/mitchell-sd"
+},
+{
+"slug": "1880-train-holiday-express-hill-city-sd",
+"raw_name": "1880 Train Holiday Express",
+"town": "Hill City",
+"tag": "Santa visit",
+"venue": "1880 Train",
+"street": "Hill City Depot, 222 Railroad Ave",
+"loc": "Hill City",
+"zip": "57745",
+"d": [
+[
+"2026-11-25",
+"",
+"",
+"2027-01-02"
+]
+],
+"when": "Select dates November 25, 2026 to January 2, 2027; departures at 11 am, 12:45 pm, 2:30 pm and 4:15 pm (not every time runs on every date)",
+"cost": "$50 adults, $33 children ages 2 to 12, ages 1 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kids get hot cocoa, a sugar cookie and a candy cane on the way.",
+"Santa boards at the North Pole for the ride back and visits each child. Every child gets a bell to ring for Santa and can talk with Santa and Mrs. Claus. Departures are at 11 am, 12:45 pm, 2:30 pm and 4:15 pm, but not every time runs on every date, so check the schedule before you go."
+],
+"tip": "First Class adds unlimited hot chocolate in a keepsake mug and extra time with Santa and Mrs. Claus.",
+"host": [
+"1880 Train",
+"https://1880train.com/schedule-tickets"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "1880 Train Holiday Express in Hill City",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Hill City Depot, 222 Railroad Ave, Hill City, SD 57745",
+"from": "/christmas-events/rapid-city-sd"
+},
+{
+"slug": "a-christmas-carol-rapid-city-sd",
+"raw_name": "A Christmas Carol",
+"town": "Rapid City",
+"tag": "Holiday show",
+"venue": "The Monument",
+"street": "444 N Mount Rushmore Rd",
+"loc": "Rapid City",
+"zip": "57701",
+"d": [
+[
+"2026-12-13",
+"15:00",
+"",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 3 pm, 3 pm",
+"cost": "Tickets required, price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"This touring production of A Christmas Carol visits The Monument in Rapid City on Sunday, December 13. The listing says audiences young and old will enjoy the story of Ebenezer Scrooge and the ghosts of Christmas Past, Present and Future, with Bob Cratchit and Tiny Tim among the characters.",
+"The two hour show weaves well known Christmas carols through the story, with projected scenery, dramatic light and sound effects, and large puppets for the ghosts. Because the story has a haunting side, parents of very young children may want to think about whether the ghost scenes suit their child. The performance starts at 3:00 p.m. in The Monument&rsquo;s Fine Arts Theatre, with tickets from $57 plus fees."
+],
+"tip": "The ghost scenes can be spooky, so consider the ages of younger kids. Doors open an hour before the 3:00 p.m. start.",
+"host": [
+"The Monument",
+"https://www.visitrapidcity.com/event/a-christmas-carol/5765/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Christmas Carol in Rapid City",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "444 N Mount Rushmore Rd, Rapid City, SD 57701",
+"from": "/christmas-events/rapid-city-sd"
+},
+{
+"slug": "candlelight-christmas-tours-of-the-historic-adams-house-deadwood-sd",
+"raw_name": "Candlelight Christmas Tours of the Historic Adams House",
+"town": "Deadwood",
+"tag": "Holiday event",
+"venue": "Historic Adams House",
+"street": "22 Van Buren St",
+"loc": "Deadwood",
+"zip": "57732",
+"d": [
+[
+"2026-11-27",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-11-28",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-04",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-05",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-11",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-18",
+"11:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"16:00",
+""
+]
+],
+"when": "Friday, November 27, 2026, 11 am to 4 pm; Saturday, November 28, 2026, 11 am to 4 pm; Friday, December 4, 2026, 11 am to 4 pm; Saturday, December 5, 2026, 11 am to 4 pm; Friday, December 11, 2026, 11 am to 4 pm; Saturday, December 12, 2026, 11 am to 4 pm",
+"cost": "$12 non-members, $8 members, $5 ages 6 to 12, free ages 5 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Historic Adams House in Deadwood is decorated for the season and lit by candlelight for special Christmas tours on Fridays and Saturdays from November 27 through December 19. Guides lead tours every half hour from 11 am to 4 pm and share stories of Christmas traditions and the families who once lived in the Queen Anne style home.",
+"Tickets cost $12 for non-members and $8 for members. Children ages 6 to 12 pay $5, and kids 5 and under are free. Tickets can be bought online at DeadwoodHistory.com or at the door, and the listing gives 605-722-4800 for questions. Deadwood is about an hour from Rapid City. The Adams House is at 22 Van Buren Street in Deadwood. Tours run every half hour, so families do not need to arrive at an exact time, and the lower child prices make it affordable for a group."
+],
+"tip": "Buy tickets online or at the door and call 605-722-4800 with questions.",
+"host": [
+"Deadwood History",
+"https://www.visitrapidcity.com/event/candlelight-christmas-tours-of-the-historic-adams-house/5906/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Candlelight Christmas Tours of the Historic Adams House in Deadwood",
+"ty": "lights history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "22 Van Buren St, Deadwood, SD 57732",
+"from": "/christmas-events/rapid-city-sd"
+},
+{
+"slug": "christmas-at-watiki-rapid-city-sd",
+"raw_name": "Christmas at WaTiki",
+"town": "Rapid City",
+"tag": "Santa and Mrs. Claus",
+"venue": "WaTiki Indoor Waterpark Resort",
+"street": "1314 N Elk Vale Rd",
+"loc": "Rapid City",
+"zip": "57703",
+"d": [
+[
+"2026-12-20",
+"16:00",
+"16:30",
+""
+],
+[
+"2026-12-21",
+"10:00",
+"16:30",
+""
+],
+[
+"2026-12-22",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-23",
+"18:00",
+"18:30",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 4 pm to 4:30 pm; Monday, December 21, 2026, 10 am to 4:30 pm; Tuesday, December 22, 2026, 10 am to 4 pm; Wednesday, December 23, 2026, 6 pm to 6:30 pm",
+"cost": "Price not listed, overnight stay suggested",
+"free": false,
+"ages": "All ages",
+"body": [
+"For four days the resort becomes a holiday wonderland with special appearances by Santa and Mrs. Claus and a Duck the Halls duck race.",
+"The resort recommends an overnight stay at the Fairfield Inn and Suites by Marriott, which includes unlimited waterpark access and easy reach of the holiday activities around the property. Specific times and ticket prices were not listed on the tourism page, so check the WaTiki events page before you go. WaTiki is at 1314 North Elk Vale Road on the north side of Rapid City. Because the resort is built around its indoor waterpark, the holiday program is a warm option on a cold December day, and the tourism page ties the experience to staying overnight with unlimited waterpark access."
+],
+"tip": "Confirm daily times and any day pass pricing on the WaTiki events page before driving over.",
+"host": [
+"WaTiki Indoor Waterpark Resort",
+"https://www.visitrapidcity.com/event/christmas-at-watiki%c2%ae/5790/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas at WaTiki in Rapid City",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1314 N Elk Vale Rd, Rapid City, SD 57703",
+"from": "/christmas-events/rapid-city-sd"
+},
+{
+"slug": "holiday-marketplace-pop-up-with-the-grinch-rapid-city-sd",
+"raw_name": "Holiday Marketplace Pop-Up with the Grinch",
+"town": "Rapid City",
+"tag": "Holiday event",
+"venue": "The Monument",
+"street": "Rushmore Hall, 444 N Mount Rushmore Rd",
+"loc": "Rapid City",
+"zip": "57701",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Admission is free.",
+"The family angle is the Grinch, who makes his debut appearance at the marketplace and is on hand from 10 am to 1 pm for photos with kids and families. The event listing calls the day family friendly and focused on shopping local. It is a low cost way to combine a bit of last minute gift shopping with a character visit for children. The Monument is the large events center at 444 North Mount Rushmore Road in Rapid City, and Rushmore Hall is the room used for the marketplace. The listing promises treats, stocking stuffers and handmade goods, so there is something for adults to browse while kids wait for their photo with the Grinch."
+],
+"tip": "Come before 1 pm if the Grinch photo is the goal.",
+"host": [
+"The Monument",
+"https://www.visitrapidcity.com/event/holiday-marketplace-pop-up/4847/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Marketplace Pop-Up with the Grinch in Rapid City",
+"ty": "santa market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Rushmore Hall, 444 N Mount Rushmore Rd, Rapid City, SD 57701",
+"from": "/christmas-events/rapid-city-sd"
+},
+{
+"slug": "parade-of-trees-box-elder-sd",
+"raw_name": "Parade of Trees",
+"town": "Box Elder",
+"tag": "Holiday event",
+"venue": "The Box Elder Events Center",
+"street": "631 WaTiki Way",
+"loc": "Box Elder",
+"zip": "57719",
+"d": [
+[
+"2026-12-01",
+"08:00",
+"",
+"2026-12-26"
+]
+],
+"when": "Tuesday, December 1, 2026 to Saturday, December 26, 2026, 8 am to 8 pm, 8 am to 8 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Box Elder Events Center, 631 WaTiki Way, fills with decorated Christmas trees from December 1 through 26, 2026. Local businesses, nonprofits and community groups each dress a tree, and visitors stroll through the indoor display. Viewing is free, and the hours listed are 8 a.m. to 8 p.m.",
+"The event page invites you to support the sponsoring groups and says the show is meant for all ages. It does not mention voting, a ticketed opening night or a charity drive, so check the venue if you plan a group visit. With 26 days of viewing, you have plenty of chances to catch it, and December 1 is opening day."
+],
+"tip": "Go on December 10 from 5 to 8 pm for free Santa photos, crafts and face painting while you vote for a tree.",
+"host": [
+"The Box Elder Events Center",
+"https://www.visitrapidcity.com/event/parade-of-trees/5705/"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Parade of Trees in Box Elder",
+"ty": "parade",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "631 WaTiki Way, Box Elder, SD 57719",
+"from": "/christmas-events/rapid-city-sd"
+},
+{
+"slug": "storybook-islands-christmas-nights-of-lights-rapid-city-sd",
+"raw_name": "Storybook Island's Christmas Nights of Lights",
+"town": "Rapid City",
+"tag": "Holiday lights",
+"venue": "Storybook Island",
+"street": "1301 Sheridan Lake Rd",
+"loc": "Rapid City",
+"zip": "57702",
+"d": [
+[
+"2026-11-27",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-11-28",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-11-29",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-04",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-05",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-06",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-11",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-12",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-13",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-18",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-19",
+"17:30",
+"20:30",
+""
+],
+[
+"2026-12-20",
+"17:30",
+"20:30",
+""
+]
+],
+"when": "Friday, November 27, 2026, 5:30 pm to 8:30 pm; Saturday, November 28, 2026, 5:30 pm to 8:30 pm; Sunday, November 29, 2026, 5:30 pm to 8:30 pm; Friday, December 4, 2026, 5:30 pm to 8:30 pm; Saturday, December 5, 2026, 5:30 pm to 8:30 pm; Sunday, December 6, 2026, 5:30 pm to 8:30 pm",
+"cost": "Tickets sold at the gate or in advance, price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Storybook Island turns into a holiday light show on select nights from November 27 through December 30. Families walk the park&rsquo;s eight acres past storybook characters draped in more than 20 miles of twinkling lights while Christmas music plays. Kids can take a train ride through the park or a spin on the nostalgic indoor carousel, and on special evenings they can meet Santa and his reindeer.",
+"This is the only fundraising event of the season for Storybook Island, which stays free to visit in Rapid City during the summer. Tickets are available at the gate, but the page encourages buying ahead. Local tourism tips say the entrance line is usually shorter on weekdays than on weekends, and that cookies, hot chocolate and cider are sold in the park."
+],
+"tip": "Open on select nights only, 5:30 to 8:30 pm with last entry at 8. Buy tickets ahead and try a weeknight for a shorter line.",
+"host": [
+"Storybook Island",
+"https://www.visitrapidcity.com/event/storybook-islands-christmas-nights-of-lights/4887/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Storybook Island&rsquo;s Christmas Nights of Lights in Rapid City",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1301 Sheridan Lake Rd, Rapid City, SD 57702",
+"from": "/christmas-events/rapid-city-sd"
+},
+{
+"slug": "a-christmas-story-the-musical-sioux-falls-sd",
+"raw_name": "A Christmas Story, The Musical",
+"town": "Sioux Falls",
+"tag": "Holiday show",
+"venue": "Washington Pavilion",
+"street": "301 S Main Ave",
+"loc": "Sioux Falls",
+"zip": "57104",
+"d": [
+[
+"2026-12-18",
+"19:30",
+"21:30",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"21:30",
+""
+],
+[
+"2026-12-20",
+"13:00",
+"20:30",
+""
+]
+],
+"when": "Fri December 18 (7:30 to 9:30 pm), Sat December 19 (2 to 9:30 pm) and Sun December 20 (1 to 8:30 pm), 2026",
+"cost": "Tickets required, price not listed on the page",
+"free": false,
+"ages": "Fun for the whole family",
+"body": [
+"Shows are Friday at 7:30 p.m., Saturday at 2 and 7:30 p.m., and Sunday at 1 and 6:30 p.m.",
+"Based on the beloved holiday film, the Broadway musical brings Ralphie Parker&rsquo;s unforgettable Christmas wish to life with humor, nostalgia and festive fun for the whole family, according to the tourism listing. Set in 1940s Indiana, the story follows young Ralphie as he schemes to get the gift of his dreams, with an infamous leg lamp, pink bunny pajamas, a department store Santa and a triple-dog dare along the way. The show earned three 2013 Tony Award nominations, including Best Musical. The Saturday and Sunday matinees are the easiest options for families with school-age children."
+],
+"tip": "Matinees on Saturday and Sunday suit families best. Tickets are sold through the Washington Pavilion.",
+"host": [
+"Washington Pavilion",
+"https://www.experiencesiouxfalls.com/events/a-christmas-story-the-musical"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Christmas Story, The Musical in Sioux Falls",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "301 S Main Ave, Sioux Falls, SD 57104",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "a-holiday-evening-at-the-pettigrew-home-and-museum-sioux-falls-sd",
+"raw_name": "A Holiday Evening at the Pettigrew Home and Museum",
+"town": "Sioux Falls",
+"tag": "Holiday show",
+"venue": "Siouxland Heritage Museums, Pettigrew Home and Museum",
+"street": "Sioux Falls",
+"loc": "Sioux Falls",
+"zip": "",
+"d": [
+[
+"2026-12-10",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 5 to 8 pm",
+"cost": "Free admission",
+"free": true,
+"ages": "All ages",
+"body": [
+"Admission is free."
+],
+"tip": "It is a free evening open house, so a short after-dinner visit works well with small kids.",
+"host": [
+"Siouxland Heritage Museums",
+"https://experiencesiouxfalls.com/events/a-holiday-evening-at-the-pettigrew-home-museum-2"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "A Holiday Evening at the Pettigrew Home and Museum in Sioux Falls",
+"ty": "show history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Sioux Falls, SD ",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "a-prairie-christmas-under-the-stars-with-jeff-gould-sioux-falls-sd",
+"raw_name": "A Prairie Christmas Under the Stars, with Jeff Gould",
+"town": "Sioux Falls",
+"tag": "Holiday show",
+"venue": "Washington Pavilion, Washington Pavilion",
+"street": "Sioux Falls",
+"loc": "Sioux Falls",
+"zip": "",
+"d": [
+[
+"2026-12-06",
+"14:00",
+"",
+""
+],
+[
+"2026-12-06",
+"16:00",
+"",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"",
+""
+],
+[
+"2026-12-13",
+"16:00",
+"",
+""
+]
+],
+"when": "Sunday, December 6, 2026, 2 pm; Sunday, December 6, 2026, 4 pm; Sunday, December 13, 2026, 2 pm; Sunday, December 13, 2026, 4 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Experience Sioux Falls lists shows on Dec 6 and Dec 13."
+],
+"tip": "Check showtimes on the Pavilion site before you go.",
+"host": [
+"Washington Pavilion",
+"https://experiencesiouxfalls.com/articles/upcoming-holiday-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Prairie Christmas Under the Stars, with Jeff Gould in Sioux Falls",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Sioux Falls, SD ",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "christmas-trains-at-the-dell-rapids-museum-sioux-falls-sd",
+"raw_name": "Christmas Trains at the Dell Rapids Museum",
+"town": "Sioux Falls",
+"tag": "Santa visit",
+"venue": "Dell Rapids Society for Historic Preservation, Dell Rapids Museum",
+"street": "407 E 4th St",
+"loc": "Sioux Falls",
+"zip": "57022",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"20:00",
+""
+],
+[
+"2026-12-11",
+"12:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"12:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"12:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"12:00",
+"20:00",
+""
+],
+[
+"2026-12-20",
+"12:00",
+"20:00",
+""
+],
+[
+"2026-12-22",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-23",
+"16:00",
+"20:00",
+""
+],
+[
+"2026-12-26",
+"12:00",
+"20:00",
+""
+],
+[
+"2026-12-27",
+"12:00",
+"20:00",
+""
+],
+[
+"2027-01-01",
+"12:00",
+"20:00",
+""
+],
+[
+"2027-01-02",
+"12:00",
+"20:00",
+""
+],
+[
+"2027-01-03",
+"12:00",
+"20:00",
+""
+]
+],
+"when": "2026: Dec 5, 10 am to 8 pm; Dec 11 to 13, 18 to 20, 26 to 27 and Jan 1 to 3, noon to 8 pm; Dec 22 to 23, 4 to 8 pm",
+"cost": "Free, donations welcome",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Dell Rapids Museum, 407 E 4th St, opens its miniature train display on Saturday, December 5, 2026, from 10 a.m. to 8 p.m. It is free, with free-will donations welcome. Santa visits the museum from 2 to 4 p.m., and kids can try the Christmas scavenger hunt.",
+"The Dell Rapids Society for Historic Preservation hosts the display as part of Christmas in the Dells, so the same Saturday has a Jingle Bell Run at 8 a.m., a free movie at the Dells Theatre at 10 a.m., the 6:25 p.m. tree lighting and the 6:30 p.m. Parade of Lights. Fourth Street closes to traffic from 1 p.m., so plan to walk in."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Dell Rapids Society for Historic Preservation",
+"https://dellrapidschamber.com/christmas-at-the-dells/"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Christmas Trains at the Dell Rapids Museum in Sioux Falls",
+"ty": "santa train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "407 E 4th St, Sioux Falls, SD 57022",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "christmas-with-the-symphony-tis-the-season-sioux-falls-sd",
+"raw_name": "Christmas with the Symphony: 'Tis the Season!",
+"town": "Sioux Falls",
+"tag": "Holiday show",
+"venue": "South Dakota Symphony Orchestra, Mary W. Sommervold Hall",
+"street": "Sioux Falls",
+"loc": "Sioux Falls",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "2026: Sat Dec 12 at 7:30 pm; Sun Dec 13 at 2:30 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "Children welcome; everyone needs a ticket",
+"body": [
+"The family-friendly program includes a sing-along."
+],
+"tip": "Every child needs a ticket; the Sunday 2:30 pm matinee suits little ones best.",
+"host": [
+"South Dakota Symphony Orchestra",
+"https://sdsymphony.org/concerts-tickets/all-concerts/christmas-with-the-symphony-tis-the-season-1"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas with the Symphony: &rsquo;Tis the Season. in Sioux Falls",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Sioux Falls, SD ",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "cookies-with-santa-sioux-falls-sd",
+"raw_name": "Cookies with Santa",
+"town": "Sioux Falls",
+"tag": "Santa visit",
+"venue": "The Empire Mall (Simon), The Empire Mall",
+"street": "Sioux Falls",
+"loc": "Sioux Falls",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 1 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Photos with Santa are purchased separately."
+],
+"tip": "Book a Santa photo slot the same morning to combine both.",
+"host": [
+"The Empire Mall (Simon)",
+"https://www.simon.com/mall/the-empire-mall/stores/santa-photo-experience/stream/cookies-with-santa-6289070"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Cookies with Santa in Sioux Falls",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Sioux Falls, SD ",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "elf-the-musical-sioux-falls-sd",
+"raw_name": "Elf: The Musical",
+"town": "Sioux Falls",
+"tag": "Holiday show",
+"venue": "Washington Pavilion",
+"street": "301 S Main Ave",
+"loc": "Sioux Falls",
+"zip": "57104",
+"d": [
+[
+"2026-12-10",
+"19:30",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"19:30",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"14:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"14:00",
+"15:30",
+""
+]
+],
+"when": "Thu December 10 (7:30 to 9 pm), Fri December 11 (7:30 to 9 pm), Sat December 12 (2 to 9 pm) and Sun December 13 (2 to 3:30 pm), 2026",
+"cost": "Tickets required, price not listed on the page",
+"free": false,
+"ages": "Family show",
+"body": [
+"Three evening performances start at 7:30 p.m. on Thursday, December 10, Friday, December 11 and Saturday, December 12. Two afternoon shows begin at 2 p.m., one on Saturday, December 12 and another on Sunday, December 13.",
+"This stage comedy is based on the popular film about a man who grew up at the North Pole and heads to New York City for a funny adventure. The local company performs it in the complete Broadway form. The tourism page pitches it as a holiday outing featuring one of the best-loved characters in Christmas movies. School-age kids and their families will likely find the afternoon shows the easiest to attend."
+],
+"tip": "Pick an afternoon show if your children are young. Buy tickets through the Washington Pavilion.",
+"host": [
+"Washington Pavilion",
+"https://www.experiencesiouxfalls.com/events/elf-the-musical-presented-by-the-good-night-theater-collective"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Elf: The Musical in Sioux Falls",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "301 S Main Ave, Sioux Falls, SD 57104",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "homes-that-shine-light-tour-sioux-falls-sd",
+"raw_name": "Homes That Shine Light Tour",
+"town": "Dell Rapids",
+"tag": "Holiday lights",
+"venue": "Dell Rapids Chamber of Commerce, Homes across Dell Rapids (self-guided)",
+"street": "Dell Rapids",
+"loc": "Dell Rapids",
+"zip": "",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2026-12-27"
+]
+],
+"when": "Dec 4 to 27, 2026",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Homes That Shine is a self-guided holiday light tour and home decorating contest in Dell Rapids, South Dakota. The Dell Rapids Chamber of Commerce runs it from Dec 4 to Dec 27, 2026, with decorated homes placed on a map so visitors can find them.",
+"The tour opens with Christmas in the Dells, the town&rsquo;s first-weekend-in-December celebration on Dec 4 to 6, whose 2026 theme is Silver Rails and Holiday Trails. The chamber&rsquo;s page does not list tour hours or an admission price, so check the chamber before you go. Homeowners can register a house through the chamber to be added to the map."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Dell Rapids Chamber of Commerce",
+"https://dellrapidschamber.com/christmas-at-the-dells/"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Homes That Shine Light Tour in Dell Rapids",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Dell Rapids, SD ",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "mannheim-steamroller-christmas-sioux-falls-sd",
+"raw_name": "Mannheim Steamroller Christmas",
+"town": "Sioux Falls",
+"tag": "Holiday show",
+"venue": "Washington Pavilion, Mary W. Sommervold Hall",
+"street": "Sioux Falls",
+"loc": "Sioux Falls",
+"zip": "",
+"d": [
+[
+"2026-12-29",
+"19:30",
+"",
+""
+]
+],
+"when": "Tuesday, December 29, 2026, 7:30 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Fifteen musicians play more than 20 instruments with multimedia effects."
+],
+"tip": "The Pavilion gives no age guidance and leaves it to parents, so judge your child&rsquo;s evening stamina.",
+"host": [
+"Washington Pavilion",
+"https://www.washingtonpavilion.org/event/mannheim-steamroller-christmas/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Mannheim Steamroller Christmas in Sioux Falls",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Sioux Falls, SD ",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "prince-of-peace-the-christmas-story-sioux-falls-sd",
+"raw_name": "Prince of Peace: The Christmas Story",
+"town": "Sioux Falls",
+"tag": "Holiday show",
+"venue": "Orpheum Theater Center, Orpheum Theater Center",
+"street": "Sioux Falls",
+"loc": "Sioux Falls",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"",
+""
+],
+[
+"2026-12-12",
+"19:00",
+"",
+""
+],
+[
+"2026-12-13",
+"16:00",
+"",
+""
+],
+[
+"2026-12-17",
+"19:00",
+"",
+""
+],
+[
+"2026-12-18",
+"19:00",
+"",
+""
+],
+[
+"2026-12-19",
+"14:00",
+"",
+""
+],
+[
+"2026-12-19",
+"19:00",
+"",
+""
+],
+[
+"2026-12-20",
+"14:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 pm; Saturday, December 12, 2026, 7 pm; Sunday, December 13, 2026, 4 pm; Thursday, December 17, 2026, 7 pm; Friday, December 18, 2026, 7 pm; Saturday, December 19, 2026, 2 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Experience Sioux Falls lists performances Dec 12 to 13 and Dec 17 to 20."
+],
+"tip": "With two weekends of shows, pick a date early and check showtimes on the Orpheum site.",
+"host": [
+"Orpheum Theater Center",
+"https://experiencesiouxfalls.com/articles/upcoming-holiday-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Prince of Peace: The Christmas Story in Sioux Falls",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Sioux Falls, SD ",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "santa-photo-experience-at-the-empire-mall-sioux-falls-sd",
+"raw_name": "Santa Photo Experience at The Empire Mall",
+"town": "Sioux Falls",
+"tag": "Santa visit",
+"venue": "The Empire Mall (Simon), The Empire Mall",
+"street": "Sioux Falls",
+"loc": "Sioux Falls",
+"zip": "",
+"d": [
+[
+"2026-11-14",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Nov 14 to Dec 24, 2026",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Experience Sioux Falls lists Santa Photos from Nov 14 to Dec 24."
+],
+"tip": "Reserve a time online and enter by Sephora and Athleta for the shortest walk.",
+"host": [
+"The Empire Mall (Simon)",
+"https://www.simon.com/mall/the-empire-mall/stores/santa-photo-experience/stream/santas-arrival-6289071"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Photo Experience at The Empire Mall in Sioux Falls",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Sioux Falls, SD ",
+"from": "/christmas-events/sioux-falls-sd"
+},
+{
+"slug": "storytime-with-santa-and-mrs-claus-sioux-falls-sd",
+"raw_name": "Storytime with Santa and Mrs. Claus",
+"town": "Sioux Falls",
+"tag": "Story time with Santa",
+"venue": "Siouxland Heritage Museums, Old Courthouse Museum",
+"street": "Sioux Falls",
+"loc": "Sioux Falls",
+"zip": "",
+"d": [
+[
+"2026-12-13",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 1 pm to 3 pm, 1 pm to 3 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Claus visit the Old Courthouse Museum for a holiday storytime.",
+"Experience Sioux Falls lists it on Dec 13."
+],
+"tip": "Stories start every half hour from 1 to 3 p.m. Park free for two hours in the lot west of the museum, entered from Dakota Avenue.",
+"host": [
+"Siouxland Heritage Museums",
+"https://experiencesiouxfalls.com/articles/upcoming-holiday-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Storytime with Santa and Mrs. Claus in Sioux Falls",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Sioux Falls, SD ",
+"from": "/christmas-events/sioux-falls-sd"
+}
+]
+}

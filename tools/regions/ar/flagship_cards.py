@@ -1,0 +1,35 @@
+"""Arkansas, Dec 10 2026: the Bryant, Conway and North Little Rock events that move onto the Little Rock city guide (copied from
+ks/flagship_cards.py, itself from mo/ and
+tools/regions/il/flagship_cards.py, as
+cards in the guide's own layout (tools/regions/al/suburb_cards.py), from the event pages (events_import.json) after the
+Dec 10 recheck (recheck.json). Each card keeps the day it was checked.
+Usage: python3 flagship_cards.py <city key> <guide post json>   (writes $RTT_EXTRA, default /tmp/ar-extra/cards.json, for add_cards.py)"""
+import sys, os, json, datetime
+H = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(H, '..', 'al')); sys.path.insert(0, H)
+import suburb_cards as S
+from ev_ar_all import pick
+TODAY = '2026-12-10'
+if __name__ == '__main__':
+    key, post = sys.argv[1:3]
+    B = json.load(open(post))['item']['body']; T = None
+    # the guide's first card with all four fact icons (When, Where, Cost, Ages) is the template (Greensboro's first card has no Ages)
+    for _i in [m.start() for m in __import__('re').finditer(r'<section class="rtt-pe-ride"', B)]:
+        T = S.template(B[_i:])
+        if len(__import__('re').findall(r'<span class="rtt-xc__i" title="[^"]+">', T)) >= 4: break
+    # the cards come through ev_ar_all.pick (the Dec 10 recheck, the host fixes and the per-day rows already applied)
+    xs = pick({'little-rock': 'lr'}[key])
+    cards, meta = {}, {}
+    for x in xs:
+        d = [r for r in x['d'] if (r[3] or r[0]) >= TODAY]
+        if not d: continue
+        wk = any(datetime.date.fromisoformat(r[0]).weekday() >= 5 for r in d)
+        e = dict(slug=x['slug'], n=x['n'], town=x['town'], tag=x['tag'], ty=x['ty'].split()[0],
+                 fl=' '.join(f for f, on in [('free', x['free']), ('weekend', wk)] if on),
+                 l=', '.join(p for p in [x['venue'], x['street'] if x['street'] != x['town'] else '', f"{x['town']}, AR {x['zip']}".strip()] if p),
+                 d=d, when=x['when'], cost=x['cost'], ages=x['ages'], body=x['body'], tip=x['tip'], host=x['host'][0], hosturl=x['host'][1], signup=x['signup'])
+        S.CHECKED = x['checked']
+        cid, h, m = S.card(e, T); cards[cid] = h; meta[cid] = m
+    out = os.environ.get('RTT_EXTRA', '/tmp/ar-extra/cards.json'); os.makedirs(os.path.dirname(out), exist_ok=True)
+    json.dump({key: {'cards': cards, 'meta': meta}}, open(out, 'w'), ensure_ascii=False)
+    print(key, len(cards), 'cards')
