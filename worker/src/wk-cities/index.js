@@ -196,6 +196,7 @@ import arizonaAz from "./arizona-az.js";
 import utahUt from "./utah-ut.js";
 import nevadaNv from "./nevada-nv.js";
 import idahoId from "./idaho-id.js";
+import treasureValleyId from "./treasure-valley-id.js";
 // Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
@@ -480,3 +481,5 @@ WK_CITIES.push(westVirginiaWv);
 WK_CITIES.push(maineMe);
 // Dec 10 2026: the Vermont state guide (docs/vermont-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(vermontVt);
+// Dec 10 2026: Idaho pass 2, the Boise and Treasure Valley region guide (docs/idaho-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(treasureValleyId);
