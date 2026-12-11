@@ -4743,7 +4743,10 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-wk{max-width:780px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 28px) 18px 64px!important;border:0!important;box-shadow:none!important;background:none!important}
 .rtt-wk__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:#6b625b}
 .rtt-post .rtt-wk__bc a{color:#b8443a!important;text-decoration:none!important}
-@font-face{font-family:"Fraunces Fallback";src:local("Georgia");font-weight:100 900;size-adjust:92.6%}
+/* Dec 10 2026: the H1 is Fraunces 600, so the fallback is Georgia Bold (1.083x as wide as Fraunces 600, measured on the 50
+   state titles and the experiences H1) at 1/1.083. local("Georgia") alone is the regular face (0.931x): at 92.6% it was
+   14% too narrow and rewrapped 88 of 153 test headlines; this one rewraps 1. */
+@font-face{font-family:"Fraunces Fallback";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:600 900;size-adjust:92.3%}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__h1{margin:0 0 12px!important;font:600 clamp(30px,5.4vw,46px)/1.1 "Fraunces","Fraunces Fallback",Georgia,serif!important;letter-spacing:-.01em;color:#2b2622}
 .rtt-wk__nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .rtt-post.rtt-post .rtt-wk__nav a,.rtt-wk__free{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(43,38,34,.14);color:#2b2622!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;cursor:pointer}
@@ -9568,6 +9571,19 @@ function wkParadeLocal(html, c) {
 /* "Parades" when the guide has two or more still to come */
 function wkGuideParadeWord(html, g) { return wkGuideParades(html, g).filter((x) => wkParadeLocal(html, x)).length > 1 ? "Parades" : "Parade";
 }
+/* Dec 10 2026 (Alabama state guide SEO): a guide created by cloning another post (squarespace-publish.js createGuide)
+   keeps the template's thumbnail address, which Squarespace does not treat as this post's image, so the page went out
+   with no og:image, twitter:image or itemprop image and shared links showed no picture. A guide with wk-cities ogImage
+   gets those tags here, only when the page has none of its own. */
+function guideOgImage(html, img) {
+  if (!img || !img.url || /<meta property="og:image"/.test(html)) return html;
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  const u = img.url.replace(/"/g, "&quot;");
+  const tags = `<meta property="og:image" content="${u}"/><meta property="og:image:width" content="${img.w}"/><meta property="og:image:height" content="${img.h}"/>`
+    + `<meta property="og:image:alt" content="${String(img.alt || "").replace(/"/g, "&quot;")}"/><meta name="twitter:image" content="${u}"/><meta itemprop="image" content="${u}"/><link rel="image_src" href="${u}"/>`;
+  return html.slice(0, a) + tags + html.slice(a);
+}
+__name(guideOgImage, "guideOgImage");
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000)), isDe = /<html[^>]*\blang="de/i.test(String(html).slice(0, 3000));
   if (!isFr && !isDe && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
@@ -9603,6 +9619,10 @@ function guideSeo(html) {
       if (pc && pc.day === day && pc.n > n) { n = pc.n; fr = pc.fr;
         html = html.replace(/(<h1\b[^>]*>)([\s\S]*?)(<\/h1>)/, (m, a, t, b) => a + t.replace(/: ((?:Christmas [A-Za-z]+, )?)\d+ ([^,<]+?)(?:, \d+ Free)?\s*$/, (x, pa, w) => `: ${pa}${n} ${w}${fr ? `, ${fr} Free` : ""}`) + b); } }
     const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, sh = S.guideName || S.seo || S.short || city;   // Dec 7 2026 (Search Console): the name people search for the season (DFW for Dallas)
+    // Dec 10 2026 (Alabama): a state guide shows its own biggest events while its title counts the whole state, so its
+    // confirmed box says "25 of Alabama's biggest Christmas events" rather than a second, smaller total (wk-cities foundTop)
+    if (S.foundTop) { const ce = String(city).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      html = html.replace(new RegExp(`>(\\d+) Christmas events in ${ce}, researched and confirmed`), (m, k) => `>${k} of ${city}${/s$/.test(city) ? "\u2019" : "\u2019s"} biggest Christmas events, researched and confirmed`); }
     /* Dec 7 2026: flagship guides link their event pages with full addresses, which mdTopPicks didn't count, so every
        moved guide's description lost its named picks (Houston, Chicago, NYC). Read them as site paths here only. */
     let tops = []; try { tops = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 40).picks.map((x) => mdSponsorless(mdText(x[1]))); } catch (e) { }
@@ -9656,12 +9676,21 @@ function guideSeo(html) {
       return { n: fit.length, d: dsc(fit) };
     });
     const best = forms.reduce((a, b) => ((pd && b.d.includes(pd) && !a.d.includes(pd)) || ((!pd || b.d.includes(pd) === a.d.includes(pd)) && b.n > a.n) ? b : a));
-    const descs = [best.d, `${leadL}${tailL}`];
+    /* Dec 10 2026 (Matt, Alabama state guide, Search Console): Alabama's searches name its cities (Birmingham, Huntsville,
+       Montgomery, Mobile, Tuscaloosa, Dothan), not the state, and the guide's best clicks come from a count up front. A
+       guide with descCities leads its description with the count and those cities, as many as fit, instead of event names. */
+    let cityD = "";
+    if (S.descCities && S.descCities.length) for (let k = S.descCities.length; k >= 2 && !cityD; k--) {
+      const d = `${n} Christmas events ${S.placeWord === "state" ? "across" : "in and near"} ${city} in ${yr}${fr ? `, ${fr} free` : ""}, in ${and(S.descCities.slice(0, k))}, with dates and prices.`;
+      if (d.length <= 158) cityD = d;
+    }
+    const descs = cityD ? [cityD, best.d, `${leadL}${tailL}`] : [best.d, `${leadL}${tailL}`];
     /* Dec 7 2026: the guide's WebPage schema name was the flagship build's title with build-day counts ("54 Events,
        13 Free" on Houston while the title said 41): it follows the season title now */
     const cu = String(mdCanon(html) || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return seoSwap(html, { title, desc: descs.find((x) => x.length <= 158) || mdClip(descs[descs.length - 1], 156) })
+    const sw = seoSwap(html, { title, desc: descs.find((x) => x.length <= 158) || mdClip(descs[descs.length - 1], 156) })
       .replace(new RegExp(`("@type":"WebPage","@id":"${cu}","url":"${cu}","name":")[^"]*(")`), (m, a, b) => a + title.replace(/["\\]/g, "") + b);
+    return S.ogImage ? guideOgImage(sw, S.ogImage) : sw;
   }
   if (/\/germany-events\/frankfurt\//.test(mdCanon(html))) cnt.mk = 1;   // Dec 8 2026 (Search Console): "christmas market" searches
   const seo = isDe ? deCitySeo(cnt) : isFr ? frCitySeo({ ...cnt, aV: /^Le /.test(city) ? "au " + city.slice(3) : /^Les /.test(city) ? "aux " + city.slice(4) : "à " + city }) : citySeo(cnt);
@@ -11308,8 +11337,17 @@ guardMerge("fl", {
   "/florida-events/tampa/best-christmas-activities": ["brandon", "riverview", "plant-city", "wesley-chapel", "temple-terrace"],
   "/florida-events/st-petersburg/best-christmas-activities": ["gulfport", "pinellas-park", "seminole", "largo", "clearwater", "dunedin", "safety-harbor", "oldsmar", "palm-harbor", "tarpon-springs"],
   "/florida-events/jacksonville/best-christmas-activities": ["jacksonville-beach", "ponte-vedra", "fernandina-beach", "orange-park", "fleming-island", "green-cove-springs", "middleburg", "keystone-heights"],
-  "/florida-events/best-christmas-activities": ["tallahassee", "pensacola", "navarre", "fort-walton-beach", "panama-city", "st-augustine", "palm-coast", "ocala", "palatka"]
+  "/florida-events/best-christmas-activities": ["ocala"],
+  // Dec 10 2026, Florida pass 2 (docs/florida-regions.md; Matt approved at 18:05): Tallahassee, Pensacola and the Emerald Coast,
+  // and St. Augustine get region guides; until each answers 200 its towns keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/florida-events/tallahassee/best-christmas-activities": ["tallahassee"],
+  "/florida-events/pensacola/best-christmas-activities": ["pensacola", "navarre", "fort-walton-beach", "panama-city"],
+  "/florida-events/st-augustine/best-christmas-activities": ["st-augustine", "palm-coast", "palatka"]
 }, "florida", "/florida-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/florida-events/tallahassee/best-christmas-activities": "Tallahassee and the Big Bend",
+  "/florida-events/pensacola/best-christmas-activities": "Pensacola and the Emerald Coast", "/florida-events/st-augustine/best-christmas-activities": "St. Augustine and Palm Coast" });
+Object.assign(RTT_GUARD_FALLBACK, { "/florida-events/tallahassee/best-christmas-activities": "/florida-events/best-christmas-activities",
+  "/florida-events/pensacola/best-christmas-activities": "/florida-events/best-christmas-activities", "/florida-events/st-augustine/best-christmas-activities": "/florida-events/best-christmas-activities" });
 Object.assign(VA_GUIDE_NAMES, { "/florida-events/best-christmas-activities": "Florida",
   "/florida-events/fort-lauderdale/best-christmas-activities": "Fort Lauderdale and Broward County",
   "/florida-events/lakeland/best-christmas-activities": "Lakeland and Polk County",
@@ -11547,8 +11585,13 @@ guardMerge("tn", {
   "/tennessee-events/nashville/best-christmas-activities": ["brentwood", "franklin", "nolensville", "spring-hill", "fairview", "goodlettsville", "hendersonville", "gallatin", "springfield", "murfreesboro", "smyrna", "la-vergne", "mount-juliet", "lebanon"],
   "/tennessee-events/memphis/best-christmas-activities": ["germantown", "collierville", "bartlett", "arlington"],
   "/tennessee-events/knoxville/best-christmas-activities": ["farragut", "maryville", "oak-ridge", "sevierville"],
-  "/tennessee-events/best-christmas-activities": ["chattanooga", "clarksville", "columbia", "johnson-city", "kingsport", "bristol", "blountville", "cookeville"]
+  "/tennessee-events/best-christmas-activities": ["chattanooga", "columbia", "johnson-city", "kingsport", "bristol", "blountville", "cookeville"],
+  // Dec 10 2026, Tennessee pass 3 (docs/tennessee-regions.md): Clarksville gets a guide of its own; until it answers 200 the
+  // town page keeps going to the state guide (RTT_GUARD_FALLBACK)
+  "/tennessee-events/clarksville/best-christmas-activities": ["clarksville"]
 }, "tennessee", "/tennessee-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/tennessee-events/clarksville/best-christmas-activities": "/tennessee-events/best-christmas-activities" });
+Object.assign(VA_GUIDE_NAMES, { "/tennessee-events/clarksville/best-christmas-activities": "Clarksville" });
 Object.assign(VA_GUIDE_NAMES, { "/tennessee-events/best-christmas-activities": "Tennessee", "/tennessee-events/nashville/best-christmas-activities": "Nashville",
   "/tennessee-events/memphis/best-christmas-activities": "Memphis", "/tennessee-events/knoxville/best-christmas-activities": "Knoxville" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:tennessee|"));   // Tennessee guides took in their town pages (crumbTidy)
@@ -11677,10 +11720,14 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-york|")
 guardMerge("ny", {
   "/new-york-events/syracuse/best-christmas-activities": ["manlius", "brewerton", "auburn", "oswego"],
   "/new-york-events/buffalo/best-christmas-activities": ["cheektowaga", "lockport", "niagara-falls"],
-  "/new-york-events/best-christmas-activities": ["rochester", "henrietta", "dansville", "albany", "troy", "schenectady", "saratoga-springs", "queensbury", "utica", "new-hartford", "rome", "morrisville", "endicott", "binghamton", "vestal", "ithaca", "elmira", "jamestown"]
+  "/new-york-events/best-christmas-activities": ["rochester", "henrietta", "dansville", "utica", "new-hartford", "rome", "morrisville", "endicott", "binghamton", "vestal", "ithaca", "elmira", "jamestown"],
+  // Dec 10 2026, New York pass 3 (docs/new-york-regions.md): Albany and the Capital Region get a region guide of their own; until it
+  // answers 200 their town pages keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/new-york-events/albany/best-christmas-activities": ["albany", "troy", "schenectady", "saratoga-springs", "queensbury"]
 }, "new-york", "/new-york-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/new-york-events/best-christmas-activities": "New York", "/new-york-events/syracuse/best-christmas-activities": "Syracuse",
-  "/new-york-events/buffalo/best-christmas-activities": "Buffalo" });
+  "/new-york-events/buffalo/best-christmas-activities": "Buffalo", "/new-york-events/albany/best-christmas-activities": "Albany and the Capital Region" });
+Object.assign(RTT_GUARD_FALLBACK, { "/new-york-events/albany/best-christmas-activities": "/new-york-events/best-christmas-activities" });
 /* Dec 10 2026 (Matt, state autopilot, Minnesota in one pass; docs/minnesota-regions.md): 53 town pages go to the Saint Paul city
    guide (its northern and eastern suburbs), two Twin Cities region guides (west and northwest metro, south metro) and the state
    guide (Duluth, Rochester, Saint Cloud and greater Minnesota), each redirect waiting until its guide is live (guardMerge).
@@ -11708,8 +11755,13 @@ guardMerge("in", {
   "/indiana-events/hamilton-county/best-christmas-activities": ["carmel", "fishers", "westfield", "noblesville", "zionsville"],
   "/indiana-events/fort-wayne/best-christmas-activities": ["fort-wayne", "new-haven"],
   "/indiana-events/southern-indiana/best-christmas-activities": ["clarksville", "new-albany", "jeffersonville", "charlestown", "corydon"],
-  "/indiana-events/best-christmas-activities": ["evansville", "lafayette", "kokomo", "muncie", "anderson", "bloomington", "nashville", "terre-haute", "greensburg", "gary", "crown-point", "valparaiso", "portage"]
+  "/indiana-events/best-christmas-activities": ["lafayette", "kokomo", "muncie", "anderson", "bloomington", "nashville", "terre-haute", "greensburg", "gary", "crown-point", "valparaiso", "portage"],
+  // Dec 10 2026, Indiana pass 3 (docs/indiana-regions.md): Evansville gets a guide of its own; until it answers 200 the town
+  // page keeps going to the state guide (RTT_GUARD_FALLBACK)
+  "/indiana-events/evansville/best-christmas-activities": ["evansville"]
 }, "indiana", "/indiana-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/indiana-events/evansville/best-christmas-activities": "/indiana-events/best-christmas-activities" });
+Object.assign(VA_GUIDE_NAMES, { "/indiana-events/evansville/best-christmas-activities": "Evansville" });
 Object.assign(VA_GUIDE_NAMES, { "/indiana-events/best-christmas-activities": "Indiana",
   "/indiana-events/indianapolis/best-christmas-activities": "Indianapolis", "/indiana-events/south-bend/best-christmas-activities": "South Bend",
   "/indiana-events/hamilton-county/best-christmas-activities": "Carmel, Fishers and Hamilton County",
@@ -11761,8 +11813,13 @@ guardMerge("ky", {
   "/kentucky-events/louisville/best-christmas-activities": ["jeffersontown", "saint-matthews", "crestwood", "la-grange", "simpsonville", "shepherdsville"],
   "/kentucky-events/lexington/best-christmas-activities": ["lexington", "frankfort", "danville"],
   "/ohio-events/cincinnati/best-christmas-activities": ["hebron", "union"],
-  "/kentucky-events/best-christmas-activities": ["bowling-green", "owensboro", "elizabethtown", "radcliff", "bardstown", "hopkinsville", "henderson", "paducah"]
+  "/kentucky-events/best-christmas-activities": ["owensboro", "elizabethtown", "radcliff", "bardstown", "hopkinsville", "henderson", "paducah"],
+  // Dec 10 2026, Kentucky pass 3 (docs/kentucky-regions.md): Bowling Green gets a guide of its own; until it answers 200 the
+  // town page keeps going to the state guide (RTT_GUARD_FALLBACK)
+  "/kentucky-events/bowling-green/best-christmas-activities": ["bowling-green"]
 }, "kentucky", "/kentucky-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/kentucky-events/bowling-green/best-christmas-activities": "/kentucky-events/best-christmas-activities" });
+Object.assign(VA_GUIDE_NAMES, { "/kentucky-events/bowling-green/best-christmas-activities": "Bowling Green" });
 Object.assign(VA_GUIDE_NAMES, { "/kentucky-events/best-christmas-activities": "Kentucky", "/kentucky-events/louisville/best-christmas-activities": "Louisville",
   "/kentucky-events/lexington/best-christmas-activities": "Lexington and the Bluegrass" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:kentucky|"));   // Kentucky guides took in their town pages (crumbTidy)
@@ -11853,8 +11910,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:utah|"));  
    the guide is live (guardMerge). /christmas-events/nevada goes there too. Las Vegas and Reno's own town pages moved to their
    guides earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
 guardMerge("nv", {
-  "/nevada-events/best-christmas-activities": ["boulder-city", "carson-city", "henderson", "mesquite", "north-las-vegas", "pahrump", "sparks"]
+  "/nevada-events/best-christmas-activities": ["carson-city", "mesquite", "pahrump", "sparks"],
+  // Dec 10 2026, Nevada pass 2 (docs/nevada-regions.md; Matt, 18:06: "all in las vegas"): Henderson, North Las Vegas and Boulder
+  // City go to the Las Vegas city guide, which carries their events as suburb cards; RTT_GUARD_FALLBACK keeps them on the state
+  // guide if the Las Vegas guide ever fails its live check
+  "/nevada-events/las-vegas/best-christmas-activities": ["henderson", "north-las-vegas", "boulder-city"]
 }, "nevada", "/nevada-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/nevada-events/las-vegas/best-christmas-activities": "/nevada-events/best-christmas-activities" });
 Object.assign(VA_GUIDE_NAMES, { "/nevada-events/best-christmas-activities": "Nevada", "/nevada-events/las-vegas/best-christmas-activities": "Las Vegas",
   "/nevada-events/reno/best-christmas-activities": "Reno" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:nevada|"));   // Nevada's guide took in its town pages (crumbTidy)
@@ -11926,8 +11988,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:montana|"))
 guardMerge("ar", {
   "/arkansas-events/little-rock/best-christmas-activities": ["benton", "bryant", "conway", "maumelle", "north-little-rock"],
   "/arkansas-events/northwest-arkansas/best-christmas-activities": ["fayetteville", "springdale", "rogers", "bentonville"],
-  "/arkansas-events/best-christmas-activities": ["fort-smith", "jonesboro", "hot-springs", "searcy", "marion", "west-memphis", "paragould"]
+  "/arkansas-events/best-christmas-activities": ["jonesboro", "hot-springs", "searcy", "marion", "west-memphis", "paragould"],
+  // Dec 10 2026, Arkansas pass 2 (docs/arkansas-regions.md): Fort Smith gets a region guide with Van Buren; until it answers 200
+  // the town page keeps going to the state guide (RTT_GUARD_FALLBACK)
+  "/arkansas-events/fort-smith/best-christmas-activities": ["fort-smith"]
 }, "arkansas", "/arkansas-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/arkansas-events/fort-smith/best-christmas-activities": "/arkansas-events/best-christmas-activities" });
+Object.assign(VA_GUIDE_NAMES, { "/arkansas-events/fort-smith/best-christmas-activities": "Fort Smith and Van Buren" });
 Object.assign(VA_GUIDE_NAMES, { "/arkansas-events/best-christmas-activities": "Arkansas",
   "/arkansas-events/northwest-arkansas/best-christmas-activities": "Fayetteville and Northwest Arkansas",
   "/arkansas-events/little-rock/best-christmas-activities": "Little Rock" });
@@ -11937,9 +12004,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:arkansas|")
    is live (guardMerge). /christmas-events/idaho goes there too. Kept apart from the other states' blocks so concurrent state
    branches merge cleanly. */
 guardMerge("id", {
-  "/idaho-events/best-christmas-activities": ["boise", "caldwell", "coeur-d-alene", "idaho-falls", "kuna", "meridian", "nampa", "pocatello"]
+  "/idaho-events/best-christmas-activities": ["coeur-d-alene", "idaho-falls", "pocatello"],
+  // Dec 10 2026, Idaho pass 2 (docs/idaho-regions.md): Boise and the Treasure Valley get a region guide of their own; until it
+  // answers 200 its towns keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/idaho-events/boise/best-christmas-activities": ["boise", "meridian", "nampa", "caldwell", "kuna"]
 }, "idaho", "/idaho-events/best-christmas-activities");
-Object.assign(VA_GUIDE_NAMES, { "/idaho-events/best-christmas-activities": "Idaho" });
+Object.assign(VA_GUIDE_NAMES, { "/idaho-events/best-christmas-activities": "Idaho", "/idaho-events/boise/best-christmas-activities": "Boise and the Treasure Valley" });
+Object.assign(RTT_GUARD_FALLBACK, { "/idaho-events/boise/best-christmas-activities": "/idaho-events/best-christmas-activities" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:idaho|"));   // Idaho's guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Wyoming in one pass; docs/wyoming-regions.md): every Wyoming town page goes to the one
    state guide, each redirect waiting until the guide is live (guardMerge). /christmas-events/wyoming goes there too. Kept
@@ -11961,9 +12032,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:hawaii|"));
    all 10 town pages and /christmas-events/alaska go to the one state guide, each redirect waiting until the guide is live
    (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
 guardMerge("ak", {
-  "/alaska-events/best-christmas-activities": ["anchorage", "eagle-river", "fairbanks", "girdwood", "juneau", "kenai", "kodiak", "palmer", "seward", "wasilla"]
+  "/alaska-events/best-christmas-activities": ["fairbanks", "juneau", "kenai", "kodiak", "palmer", "seward", "wasilla"],
+  // Dec 10 2026, Alaska pass 2 (docs/alaska-regions.md): Anchorage, Eagle River and Girdwood get a region guide of their own;
+  // until it answers 200 their town pages keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/alaska-events/anchorage/best-christmas-activities": ["anchorage", "eagle-river", "girdwood"]
 }, "alaska", "/alaska-events/best-christmas-activities");
-Object.assign(VA_GUIDE_NAMES, { "/alaska-events/best-christmas-activities": "Alaska" });
+Object.assign(VA_GUIDE_NAMES, { "/alaska-events/best-christmas-activities": "Alaska", "/alaska-events/anchorage/best-christmas-activities": "Anchorage, Eagle River and Girdwood" });
+Object.assign(RTT_GUARD_FALLBACK, { "/alaska-events/anchorage/best-christmas-activities": "/alaska-events/best-christmas-activities" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:alaska|"));   // the Alaska guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, New Hampshire in one pass; docs/new-hampshire-regions.md): every New Hampshire town page
    goes to the New Hampshire state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/new-hampshire
@@ -11978,9 +12053,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-hampshi
    German event pages also end in "-de"; guardMerge names exact town paths, so none of them moves. Kept apart from the other
    states' blocks so concurrent state branches merge cleanly. */
 guardMerge("de", {
-  "/delaware-events/best-christmas-activities": ["dover", "frankford", "greenwood", "harrington", "middletown", "newark", "seaford", "wilmington"]
+  "/delaware-events/best-christmas-activities": ["dover", "frankford", "greenwood", "harrington", "seaford"],
+  // Dec 10 2026, Delaware pass 2 (docs/delaware-regions.md): Wilmington and New Castle County get a region guide of their own;
+  // until it answers 200 their town pages keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/delaware-events/wilmington/best-christmas-activities": ["wilmington", "newark", "middletown"]
 }, "delaware", "/delaware-events/best-christmas-activities");
-Object.assign(VA_GUIDE_NAMES, { "/delaware-events/best-christmas-activities": "Delaware" });
+Object.assign(VA_GUIDE_NAMES, { "/delaware-events/best-christmas-activities": "Delaware", "/delaware-events/wilmington/best-christmas-activities": "Wilmington and New Castle County" });
+Object.assign(RTT_GUARD_FALLBACK, { "/delaware-events/wilmington/best-christmas-activities": "/delaware-events/best-christmas-activities" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:delaware|"));   // Delaware's guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Rhode Island in one pass; docs/rhode-island-regions.md): every Rhode Island town page goes
    to the Rhode Island state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/rhode-island goes
@@ -12201,7 +12280,7 @@ async function serveSitemap(path, request, ctx, env) {
     }
   }
   try { xml = mdSitemap(xml, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)); } catch (e) { console.log("md sitemap", e && e.message); }
-  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } try { xml = dropEveFromSitemap(xml); } catch (e) { } if (held.length) note += ` -google-held ${held.length}`; }
+  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } try { xml = dropEveFromSitemap(xml); } catch (e) { } try { xml = dropHubsFromSitemap(xml); } catch (e) { } if (held.length) note += ` -google-held ${held.length}`; }
   try { xml = trSitemapIndex(xml); } catch (e) { console.log("train sitemap", e && e.message); }
   ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=600", "x-rtt-sitemap": note } })).catch(() => {
   }));
@@ -12404,6 +12483,61 @@ async function deadlineFix(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(deadlineFix, "deadlineFix");
+/* Dec 10 2026 (Matt: "https://www.rallytakesthetrain.com/alabama-events should be no index but .../alabama-events/
+   best-christmas-activities should be indexed and all regional pages should be indexed", for all states): the bare blog
+   index of each guide collection (/alabama-events, /florida-events, /ontario-events, /christmas-events ...) is only a list
+   of posts, so it says noindex, follow to every search engine and leaves the sitemaps. Only the bare address: every
+   guide, weekend page and post under it is untouched. /how-we-verify-christmas-events is a real page and stays. */
+var HUB_PATH = /^\/[a-z]+(?:-[a-z]+)*-events\/?$/;
+var HUB_KEEP = new Set(["/how-we-verify-christmas-events"]);
+function isBlogHub(path) { const p = String(path || "").replace(/\/$/, ""); return HUB_PATH.test(p) && !HUB_KEEP.has(p); }
+__name(isBlogHub, "isBlogHub");
+function hubNoindexHtml(html) {
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  let head = html.slice(0, a);
+  if (/<meta name="robots" content="[^"]*"/i.test(head)) head = head.replace(/<meta name="robots" content="[^"]*"/i, '<meta name="robots" content="noindex, follow"');
+  else head += '<meta name="robots" content="noindex, follow">';
+  return head + html.slice(a);
+}
+__name(hubNoindexHtml, "hubNoindexHtml");
+async function hubNoindex(resp, path) {
+  if (!resp || resp.status !== 200 || !isBlogHub(path)) return resp;
+  const headers = new Headers(resp.headers);
+  headers.set("x-robots-tag", "noindex, follow"); headers.set("x-rtt-index", "hub");
+  if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resp.text(); headers.delete("content-length");
+  return new Response(hubNoindexHtml(t), { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(hubNoindex, "hubNoindex");
+function dropHubsFromSitemap(xml) {
+  if (!xml || !xml.includes("</urlset>")) return xml;
+  return xml.replace(/[ \t]*<url>\s*<loc>https:\/\/www\.rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, p) => (isBlogHub(p) ? "" : block));
+}
+__name(dropHubsFromSitemap, "dropHubsFromSitemap");
+export { isBlogHub, hubNoindexHtml, dropHubsFromSitemap };
+/* Dec 10 2026 (Matt: "the alabama page is written as rally not as matt and kelsey"): the guides are written by Matt
+   and Kelsey in the first person, but a few lines the Worker adds speak as Rally, one says "magic" and the live box
+   writes times with an en dash. On the pages listed here those lines read as the rest of the page does. One guide at
+   a time: add a path once Matt has reviewed that guide. */
+var VOICE_PAGES = new Set(["/alabama-events/best-christmas-activities"]);
+function voiceText(html) {
+  return html
+    .replace(/>What Rally found</g, ">What we found<")
+    .replace(/Rally researches ([A-Z][^<]{0,60}?) Christmas events every day/g, "We research $1 Christmas events every day")
+    .replace(/>More Christmas in ([^<]{1,60}) from Rally</g, ">More Christmas in $1 from Matt and Kelsey<")
+    .replace(/Keep the Christmas magic going/g, "Keep Christmas going")
+    .replace(/\b(\d{1,2}(?::\d\d)?) ?([ap]m)\s*[\u2013\u2014]\s*(\d{1,2}(?::\d\d)?) ?\2\b/g, "$1 to $3 $2")
+    .replace(/\b(\d{1,2}(?::\d\d)? ?[ap]m)\s*[\u2013\u2014]\s*(\d{1,2}(?::\d\d)? ?[ap]m)\b/g, "$1 to $2");
+}
+__name(voiceText, "voiceText");
+async function voiceFix(resp, path) {
+  if (!resp || resp.status !== 200 || !VOICE_PAGES.has(normPath(path)) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  const t = await resp.text(), out = voiceText(t), headers = new Headers(resp.headers);
+  if (out !== t) headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(voiceFix, "voiceFix");
+export { voiceText, VOICE_PAGES };
 /* Dec 3 2026 (manual action on /christmas-events/): the template "today and this weekend" page of every city
    (/christmas-events/<city>/this-weekend) is held out of Google only (googlebot meta and header); Bing keeps it. */
 var WEEKEND_PATH = /^\/christmas-events\/[a-z0-9-]+\/this-weekend\/?$/;
@@ -12418,6 +12552,29 @@ async function weekendNoGoogle(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(weekendNoGoogle, "weekendNoGoogle");
+/* Dec 10 2026 (Matt, second reply to the manual action on /christmas-events/: "deindex the rest of the world under
+   christmas events to google only, not bing or anyone else"): every page left in /christmas-events/ is held out of
+   Google. The US town pages already 301 to their state, region and city guides, and Paris and Frankfurt moved to their
+   own guides, so what is left is the rest of the world's city pages and the event pages. Most were already held
+   (eventNoGoogle: held:city, held:event), but only once the counts lists were loaded and only for pages those lists
+   know. This catch-all runs last: any 200 page in the section that still has no noindex for Google gets the googlebot
+   meta and header (noindex, follow). Bing, OAI-SearchBot and every visitor get the same page as before. */
+var SECTION_PATH = /^\/christmas-events\/[a-z0-9-]+(?:\/this-weekend)?\/?$/;
+function sectionHeld(path, xr) { return SECTION_PATH.test(path) && !/noindex|none/i.test(xr || ""); }
+__name(sectionHeld, "sectionHeld");
+async function sectionNoGoogle(resp, path) {
+  if (!resp || resp.status !== 200 || !sectionHeld(path, resp.headers.get("x-robots-tag"))) return resp;
+  const headers = new Headers(resp.headers);
+  const xr = headers.get("x-robots-tag") || "";
+  headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
+  if (!headers.get("x-rtt-google") || /^index/.test(headers.get("x-rtt-google"))) headers.set("x-rtt-google", "held:section");
+  if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resp.text(), out = googleNoindex(t);
+  headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(sectionNoGoogle, "sectionNoGoogle");
+export { sectionHeld, sectionNoGoogle };
 /* Dec 3 2026 (manual action on /christmas-events/; Matt: "only make these noindex pages hidden by google, i want bing and
    open ai to see them, make sure none of the flagship is affected"). An event page (/christmas-events/<slug> with its one
    event details card) is held out of Google alone (googlebot meta and header; Bing, OAI-SearchBot and every visitor get
@@ -12825,6 +12982,9 @@ var index_default = {
     try { out = await flagshipBookAhead(out, new URL(request.url).pathname, env); } catch (e) { }
     try { out = await regionFooter(out, new URL(request.url).pathname, ctx); } catch (e) { console.log("region footer", e && e.message); }
     try { out = await deadlineFix(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await hubNoindex(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await sectionNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await voiceFix(out, new URL(request.url).pathname); } catch (e) { }
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
     // Dec 8 2026: the plain-text copies (.md) link moved event pages at their new address too
     try { if (EV_TO.size && out.status === 200 && /markdown/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = evMoveLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = new Response(t2, { status: out.status, headers: h }); } } catch (e) { }

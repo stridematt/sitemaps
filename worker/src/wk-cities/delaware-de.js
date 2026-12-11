@@ -16,13 +16,15 @@ export default {
     todoP: "Between the estates by day and the lights by night, a Delaware weekend still has a few hours to fill. These are the tours and tickets families book nearby, with reviews from other parents and free cancellation on many.",
     todoTerm: "Delaware",
     state: "-de", stateName: "Delaware",
-    links: [["/delaware-events/best-christmas-activities/this-weekend", "Christmas events this weekend: Delaware", "Saturday and Sunday by area, with times and the forecast"], ["/delaware-events/best-christmas-activities", "Christmas events across Delaware", "Our Delaware state guide"], ["/blog/christmas-train-ride-delaware", "Christmas train rides in Delaware", "The Wilmington and Western Santa trains and every other Delaware ride"], ["/christmas-eve-tracker", "Rally's Christmas Eve Express", "Follow Santa live on Christmas Eve"]],
+    links: [["/delaware-events/best-christmas-activities/this-weekend", "Christmas events this weekend: Delaware", "Saturday and Sunday by area, with times and the forecast"], ["/delaware-events/wilmington/best-christmas-activities", "Christmas events in Wilmington and New Castle County", "Our region guide, with Winterthur, Hagley and Nemours"], ["/delaware-events/best-christmas-activities", "Christmas events across Delaware", "Our Delaware state guide"], ["/blog/christmas-train-ride-delaware", "Christmas train rides in Delaware", "The Wilmington and Western Santa trains and every other Delaware ride"], ["/christmas-eve-tracker", "Rally's Christmas Eve Express", "Follow Santa live on Christmas Eve"]],
   },
   // Search Console (GW, 28 days to Dec 10 2026): see the R comment in tools/regions/de/reg_de.py. The guide and the weekend
   // page lead with different events; names a page of ours already wins stay out of the guide's description (guideSkip).
-  demand: /gift of lights|yuletide|holiday nights|nemours|hagley|zoo lights|riverbright|holiday lights express|nutcracker|old new castle|donuts with santa/i,
-  guideSkip: /santa claus express|santa claus special|jaycees|light up middletown|twinklefest/i,
-  wkLandmark: { name: "Yuletide at Winterthur", re: /yuletide/i, main: /yuletide/i },
+  // Pass 2 (Dec 10 2026): Yuletide at Winterthur and Noel at Nemours lead the new Wilmington guide, so this page skips them and its
+  // weekend page leads with Donuts with Santa at Fifer's.
+  demand: /gift of lights|donuts with santa|dashing through downtown|nutcracker|felton|holiday classics|holiday party|zoo lights/i,
+  guideSkip: /santa claus express|santa claus special|jaycees|light up middletown|twinklefest|yuletide|nemours|hagley|riverbright|holiday nights/i,
+  wkLandmark: { name: "Donuts with Santa", re: /donuts with santa/i, main: /donuts with santa/i },
   landmark: { name: "Gift of Lights in Dover", re: /gift of lights/i, main: /gift of lights/i,
     tip: "Nightly to January 3 around Dover Motor Speedway, from 5 pm; one ticket covers the whole carload, so the kids can watch in pajamas" },
   areas: (pc, loc) => { const l = String(loc || "").toLowerCase();
@@ -33,9 +35,13 @@ export default {
     return "Wilmington and Brandywine"; },
   order: ["Wilmington and Brandywine", "Middletown and Odessa", "Dover and Kent County", "Sussex County"],
   unit: "area",
+  // Pass 2 (Dec 10 2026): the state weekend page counts every Delaware event this weekend, so it takes in the Wilmington guide's
+  // cards (serveWeekend, wkPoolMerge); an event on both guides is kept once. The old Wilmington weekend page had no impressions.
+  poolTop: 50,
+  pool: ["/christmas-events/new-castle-county-de"],
   hub: "wilmington-de", lat: 39.15, lng: -75.5, r: 1, city: "Delaware", metro: "wilmington", state: "/delaware-events/best-christmas-activities",
   hood: (pc, area) => area,
-  intro: ["Delaware's Christmas sits along one highway, and we, Matt and Kelsey, would pick a weekend here by which end of it we want: the du Pont estates, the riverwalk and the railroad around Wilmington, or the speedway lights, farm Santas and small-town parades around Dover. Every event was checked on its host's own page and is listed by area with times and prices.", "This weekend, Winterthur keeps Yuletide open both days with Holiday Nights on Saturday, the Santa Claus Express leaves Greenbank Station on Saturday and Sunday, and A Day in Old New Castle fills the old town on Saturday. Downtown Dover has its parade Saturday at 5:30, and Gift of Lights circles the Dover speedway both nights."],
+  intro: ["Delaware's Christmas sits along one highway, and we, Matt and Kelsey, would pick a weekend here by which end of it we want: the du Pont estates, the riverwalk and the railroad around Wilmington, or the speedway lights, farm Santas and small-town parades around Dover. Every event was checked on its host's own page and is listed by area with times and prices.", "This weekend in Kent County, Fifer's farm store serves Donuts with Santa on Saturday from noon, downtown Dover parades at 5:30 that evening, and Delaware Ballet dances The Nutcracker at the Schwartz Center all weekend. Gift of Lights circles the Dover speedway both nights, and up north Winterthur and the Townsend zoo lights are open; our Wilmington guide has its own weekend page."],
   stay: {"Wilmington and Brandywine": "Wilmington, Delaware", "Middletown and Odessa": "Middletown, Delaware", "Dover and Kent County": "Dover, Delaware", "Sussex County": "Rehoboth Beach, Delaware"},
   stayCity: "Wilmington, Delaware",
   around: "Getting around: Delaware is a short drive end to end. I-95 and US 13 run past Wilmington and Newark, and DE 1 carries you south past Middletown and Odessa to Dover and the beaches. DART buses link Wilmington and Dover, but a car is easier for the estates and farms.",

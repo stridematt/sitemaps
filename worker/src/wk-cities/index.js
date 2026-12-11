@@ -154,6 +154,7 @@ import nycBoroughsNy from "./nyc-boroughs-ny.js";
 import longIslandNy from "./long-island-ny.js";
 import westchesterHudsonValleyNy from "./westchester-hudson-valley-ny.js";
 import newYorkStateNy from "./new-york-state-ny.js";
+import capitalRegionNy from "./capital-region-ny.js";
 import philadelphiaSuburbsPa from "./philadelphia-suburbs-pa.js";
 import lehighValleyPa from "./lehigh-valley-pa.js";
 import northShoreIl from "./north-shore-il.js";
@@ -168,6 +169,7 @@ import kansasCitySuburbsMo from "./kansas-city-suburbs-mo.js";
 import missouriMo from "./missouri-mo.js";
 // Dec 9 2026: the Tennessee state guide (state autopilot)
 import tennesseeTn from "./tennessee-tn.js";
+import clarksvilleAreaTn from "./clarksville-area-tn.js";
 // Dec 10 2026: the Ohio state guide (state autopilot)
 import ohioOh from "./ohio-oh.js";
 import michiganMi from "./michigan-mi.js";
@@ -180,6 +182,9 @@ import browardFl from "./broward-fl.js";
 import polkCountyFl from "./polk-county-fl.js";
 import natureCoastFl from "./nature-coast-fl.js";
 import floridaFl from "./florida-fl.js";
+import tallahasseeAreaFl from "./tallahassee-area-fl.js";
+import pensacolaAreaFl from "./pensacola-area-fl.js";
+import stAugustineAreaFl from "./st-augustine-area-fl.js";
 import illinoisIl from "./illinois-il.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
@@ -196,6 +201,7 @@ import arizonaAz from "./arizona-az.js";
 import utahUt from "./utah-ut.js";
 import nevadaNv from "./nevada-nv.js";
 import idahoId from "./idaho-id.js";
+import treasureValleyId from "./treasure-valley-id.js";
 // Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
@@ -218,14 +224,17 @@ import newHavenShorelineCt from "./new-haven-shoreline-ct.js";
 import connecticutCt from "./connecticut-ct.js";
 import northwestArkansasAr from "./northwest-arkansas-ar.js";
 import arkansasAr from "./arkansas-ar.js";
+import fortSmithAreaAr from "./fort-smith-area-ar.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
+import evansvilleAreaIn from "./evansville-area-in.js";
 import southernIndianaIn from "./southern-indiana-in.js";
 import indianaIn from "./indiana-in.js";
 
 import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
+import bowlingGreenAreaKy from "./bowling-green-area-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
 import wyomingWy from "./wyoming-wy.js";
@@ -242,8 +251,10 @@ import montanaMt from "./montana-mt.js";
 import hawaiiHi from "./hawaii-hi.js";
 
 import alaskaAk from "./alaska-ak.js";
+import anchorageAreaAk from "./anchorage-area-ak.js";
 import newHampshireNh from "./new-hampshire-nh.js";
 import delawareDe from "./delaware-de.js";
+import newCastleCountyDe from "./new-castle-county-de.js";
 import rhodeIslandRi from "./rhode-island-ri.js";
 export const WK_CITIES = [
   akronOh,
@@ -480,3 +491,21 @@ WK_CITIES.push(westVirginiaWv);
 WK_CITIES.push(maineMe);
 // Dec 10 2026: the Vermont state guide (docs/vermont-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(vermontVt);
+// Dec 10 2026: Alaska pass 2, the Anchorage, Eagle River and Girdwood region guide (docs/alaska-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(anchorageAreaAk);
+// Dec 10 2026: Idaho pass 2, the Boise and Treasure Valley region guide (docs/idaho-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(treasureValleyId);
+// Dec 10 2026: Arkansas pass 2, the Fort Smith and Van Buren region guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(fortSmithAreaAr);
+// Dec 10 2026: Delaware pass 2, the Wilmington and New Castle County region guide (docs/delaware-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(newCastleCountyDe);
+// Dec 10 2026: New York pass 3, the Albany and Capital Region guide (docs/new-york-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(capitalRegionNy);
+// Dec 10 2026: Florida pass 2 region guides, Tallahassee, Pensacola and St. Augustine (docs/florida-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(tallahasseeAreaFl, pensacolaAreaFl, stAugustineAreaFl);
+// Dec 10 2026: Indiana pass 3, the Evansville guide (docs/indiana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(evansvilleAreaIn);
+// Dec 10 2026: Kentucky pass 3, the Bowling Green guide (docs/kentucky-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(bowlingGreenAreaKy);
+// Dec 10 2026: Tennessee pass 3, the Clarksville guide (docs/tennessee-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(clarksvilleAreaTn);

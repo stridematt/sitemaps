@@ -6,11 +6,18 @@ const RF = await import("../src/region-footer.js");
 const live = async () => ({ status: 200 });
 assert.equal(await M.guardedRedirect("/christmas-events/fayetteville-ar", 1, async () => ({ status: 404 })), null, "no redirect before the guide is live");
 assert.equal(await M.guardedRedirect("/christmas-events/fayetteville-ar", 10 * 60 * 1000, live), "/arkansas-events/northwest-arkansas/best-christmas-activities");
-await M.refreshGuards(20 * 60 * 1000, live);
+// Arkansas pass 2 (Dec 10 2026): Fort Smith goes to its new region guide once it answers 200; until then, to the state guide
+{ const only = (ok) => async (u) => ({ status: ok.some((g) => u.includes(g + "?")) ? 200 : 404 });
+  const FS = "/arkansas-events/fort-smith/best-christmas-activities", ST = "/arkansas-events/best-christmas-activities";
+  assert.equal(await M.guardedRedirect("/christmas-events/fort-smith-ar", 12 * 60 * 1000, only([ST])), ST, "Fort Smith falls back to the state guide while its guide is not live");
+  assert.equal(await M.guardedRedirect("/christmas-events/fort-smith-ar/this-weekend", 12 * 60 * 1000, only([ST])), ST + "/this-weekend", "its weekend page falls back too");
+  assert.equal(await M.guardedRedirect("/christmas-events/fort-smith-ar", 18 * 60 * 1000, only([FS, ST])), FS, "then to the Fort Smith guide");
+}
+await M.refreshGuards(30 * 60 * 1000, live);
 const G = (k) => `/arkansas-events/${k}/best-christmas-activities`, S = "/arkansas-events/best-christmas-activities";
 const want = { "fayetteville-ar": G("northwest-arkansas"), "springdale-ar": G("northwest-arkansas"), "rogers-ar": G("northwest-arkansas"), "bentonville-ar": G("northwest-arkansas"),
   "benton-ar": G("little-rock"), "bryant-ar": G("little-rock"), "conway-ar": G("little-rock"), "maumelle-ar": G("little-rock"), "north-little-rock-ar": G("little-rock"),
-  "fort-smith-ar": S, "jonesboro-ar": S, "hot-springs-ar": S, "searcy-ar": S, "marion-ar": S, "west-memphis-ar": S, "paragould-ar": S };
+  "fort-smith-ar": G("fort-smith"), "jonesboro-ar": S, "hot-springs-ar": S, "searcy-ar": S, "marion-ar": S, "west-memphis-ar": S, "paragould-ar": S };
 for (const [t, to] of Object.entries(want)) {
   assert.equal(M.RTT_GUARDED["/christmas-events/" + t], to, t);
   assert.ok(M.redirectLinks(`<a href="/christmas-events/${t}">x</a>`).includes(`href="${to}"`), t + " link");

@@ -36,7 +36,14 @@
    "path": "/indiana-events/best-christmas-activities",
    "head": "christmas events indiana",
    "wk_head": "christmas events this weekend indiana",
-   "h1": "Christmas Events in Indiana for Kids, Families and Couples (2026): Evansville, Lafayette, Kokomo and Every Region"
+   "h1": "Christmas Events in Indiana for Kids, Families and Couples (2026): Lafayette, Kokomo, Bloomington and Every Region"
+  },
+  "evansville-area": {
+   "file": "pages/evansville-guide.html",
+   "path": "/indiana-events/evansville/best-christmas-activities",
+   "head": "christmas events evansville",
+   "wk_head": "christmas events this weekend evansville",
+   "h1": "Christmas Events in Evansville for Kids, Families and Couples (2026)"
   }
  },
  "existing_heads": {
@@ -132,7 +139,6 @@
    "corydon"
   ],
   "/indiana-events/best-christmas-activities": [
-   "evansville",
    "lafayette",
    "kokomo",
    "muncie",
@@ -145,6 +151,9 @@
    "crown-point",
    "valparaiso",
    "portage"
+  ],
+  "/indiana-events/evansville/best-christmas-activities": [
+   "evansville"
   ]
  },
  "compare_dirs": [

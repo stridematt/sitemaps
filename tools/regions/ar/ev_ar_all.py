@@ -126,9 +126,18 @@ for _f, _lead in (('events_import.json', False), ('events_extra.json', False), (
 # the Northwest Arkansas guide's lead events, reused as cards on the state guide (the same event pages)
 REUSE = ['lights-of-the-ozarks-fayetteville-ar', 'the-light-show-nwa-fayetteville-ar', 'zing-in-the-new-year-at-the-amazeum-bentonville-ar']
 
+# Arkansas pass 2 (Dec 10 2026, docs/arkansas-regions.md "Pass 2"; Matt: "make sure we didn't get lazy here"): Fort Smith and
+# Van Buren get a region guide of their own (13 cards on December 12, the Fort Smith town page 812 impressions). Their cards move
+# off the state guide; the state guide reuses the two Fort Smith leads that run past the first weekend (REUSE_FS).
+FS_T = {'Fort Smith', 'Van Buren', 'Alma', 'Barling', 'Greenwood'}
+for _e in A:
+    if _e['g'] == 'ar' and _e['town'] in FS_T and not _e['lead']: _e['g'] = 'fs'
+REUSE_FS = ['van-burens-christmas-at-the-parks-ar', 'holiday-express-train-at-creekmore-park-fort-smith-ar']
+
 def pick(g):
     out = [e for e in A if e['g'] == g]
     if g == 'ar': out += [dict(e, g='ar', lead=True) for s in REUSE for e in A if e['slug'] == s and e['g'] == 'nwa']
+    if g == 'ar': out += [dict(e, g='ar', lead=True) for s in REUSE_FS for e in A if e['slug'] == s and e['g'] == 'fs']
     return out
 # dryrun_sql.py and mk_fix_region.py read E: the region and state guides' own cards (lead cards belong to other guides)
-E = [e for e in A if e['g'] in ('nwa', 'ar') and not e['lead']]
+E = [e for e in A if e['g'] in ('nwa', 'ar', 'fs') and not e['lead']]

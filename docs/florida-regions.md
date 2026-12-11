@@ -148,3 +148,28 @@ The state guide's post title is "Christmas Events in Florida for Kids, Families 
 Files: `split_fin.json`, `events_fin.json`, `events_fin_extra.json`, `events_fin_left.json`, `recheck_fin.json`, `recheck_fin_raw.json`,
 `ev_fin_all.py`, `reg_fin_base.py`, `reg_broward.py`, `reg_polk.py`, `reg_nature.py`, `reg_florida.py`, `wk_conf_fin.py`, `mk_wk_fin.py`,
 `flagship_cards_fin.py`, `gate.json` (pass 1's is `gate-pass1.json`), `fl-finish.sql`, `pages/`.
+
+## Pass 2: Tallahassee, Pensacola and the Emerald Coast, St. Augustine (Dec 10 2026)
+
+Matt approved at 18:05 PT ("each get their own region guide, linked from the Florida state guide"). One PR, one SQL file
+(`tools/regions/fl/fl-pass2.sql`); nothing published by this agent.
+
+| Guide | Address | Town pages | Cards (Dec 11) | Leads (guide / weekend) |
+|---|---|---|---|---|
+| Tallahassee and the Big Bend | `/florida-events/tallahassee/best-christmas-activities` | tallahassee | 14 (8 free) | Oven Park Holiday Light Display / Candy Cane Lane |
+| Pensacola and the Emerald Coast | `/florida-events/pensacola/best-christmas-activities` | pensacola, navarre, fort-walton-beach, panama-city | 17 (7 free) | Winterfest Christmas Special / Pensacola Christmas Parade |
+| St. Augustine and Palm Coast | `/florida-events/st-augustine/best-christmas-activities` | st-augustine, palm-coast, palatka | 15 (4 free) | Ancient City Farmstead Christmas / Holiday Regatta of Lights |
+| Florida (state guide, rebuilt) | `/florida-events/best-christmas-activities` | ocala, `/christmas-events/florida` | 18 | Ocala Winter Wonderland / World Equestrian Center Breakfast with Santa |
+
+- Keys `tallahassee-area`, `pensacola-area`, `st-augustine-area` (places `US-FL/<key>`, placeholder bases `/christmas-events/<key>-fl`).
+- Redirects: the towns move in the Florida finish `guardMerge` block; `RTT_GUARD_FALLBACK` keeps them on the state guide until each region
+  guide answers 200 (`flredirects.test.mjs`, `test/lib/flredirects.mjs`).
+- Search Console: event pages that win their names keep them (`guideSkip`): Elf Night at Oven Park (6 clicks at 2.9), the Tallahassee
+  Nutcracker (4 clicks at 4.4), the Pensacola Elf Parade and the Navarre parade (past). Nights of Lights is the Jacksonville guide's
+  landmark, so the St. Augustine guide carries its card (the same event page) but leads with the Ancient City Farmstead.
+- The state guide keeps Ocala plus the leads of every other guide, reuses four new-region leads (the Oven Park lights, the Wakulla
+  Christmas cruise, the Winterfest show, the St. Augustine regatta), lists the three new guides first in its region finder, and its
+  post title now starts "Christmas Events in Florida for Kids, Families and Couples (2026)" (the Missouri lesson).
+- Three cards whose host pages no longer say free (The Living Christmas Story, the Pensacola parade, Bunnell Christmas) dropped their
+  "free" sentences (`ev_fin_all.py`).
+- No new event pages. Gate 10 of 11 (phone check on the live pages).

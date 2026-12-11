@@ -125,6 +125,8 @@ export const FLAGSHIP_PAGES = [
   "/nevada-events/best-christmas-activities",
   // Dec 10 2026: Idaho (state autopilot): the state guide (docs/idaho-regions.md)
   "/idaho-events/best-christmas-activities",
+  // Dec 10 2026: Idaho pass 2, the Boise and Treasure Valley region guide (docs/idaho-regions.md)
+  "/idaho-events/boise/best-christmas-activities",
   // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md)
   "/south-carolina-events/lowcountry/best-christmas-activities",
   "/south-carolina-events/grand-strand/best-christmas-activities",
@@ -152,6 +154,8 @@ export const FLAGSHIP_PAGES = [
   "/new-hampshire-events/best-christmas-activities",
   // Dec 10 2026: Delaware (state autopilot): the state guide (docs/delaware-regions.md)
   "/delaware-events/best-christmas-activities",
+  // Dec 10 2026: Delaware pass 2, the Wilmington and New Castle County region guide (docs/delaware-regions.md)
+  "/delaware-events/wilmington/best-christmas-activities",
   // Dec 10 2026: Rhode Island (state autopilot): the state guide (docs/rhode-island-regions.md)
   "/rhode-island-events/best-christmas-activities",
   // Dec 10 2026: West Virginia (state autopilot): the state guide (docs/west-virginia-regions.md)
@@ -176,6 +180,8 @@ export const FLAGSHIP_PAGES = [
   "/connecticut-events/best-christmas-activities",
   // Dec 10 2026: Arkansas (state autopilot): the Northwest Arkansas region guide and the state guide (docs/arkansas-regions.md)
   "/arkansas-events/northwest-arkansas/best-christmas-activities",
+  // Dec 10 2026: Arkansas pass 2, the Fort Smith and Van Buren region guide (docs/arkansas-regions.md)
+  "/arkansas-events/fort-smith/best-christmas-activities",
   "/arkansas-events/best-christmas-activities",
   // Dec 10 2026: New York pass 1 (state autopilot): three region guides around New York City (docs/new-york-regions.md)
   // Dec 10 2026: Indiana (state autopilot): three region guides and the state guide (docs/indiana-regions.md)
@@ -183,9 +189,13 @@ export const FLAGSHIP_PAGES = [
   "/indiana-events/fort-wayne/best-christmas-activities",
   "/indiana-events/southern-indiana/best-christmas-activities",
   "/indiana-events/best-christmas-activities",
+  // Dec 10 2026: Indiana pass 3, the Evansville guide (docs/indiana-regions.md)
+  "/indiana-events/evansville/best-christmas-activities",
   // Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md)
   "/kentucky-events/lexington/best-christmas-activities",
   "/kentucky-events/best-christmas-activities",
+  // Dec 10 2026: Kentucky pass 3, the Bowling Green guide (docs/kentucky-regions.md)
+  "/kentucky-events/bowling-green/best-christmas-activities",
   // Dec 10 2026: Iowa region guides and state guide (docs/iowa-regions.md)
   "/iowa-events/quad-cities/best-christmas-activities",
   "/iowa-events/cedar-rapids-iowa-city/best-christmas-activities",
@@ -195,6 +205,8 @@ export const FLAGSHIP_PAGES = [
   "/new-york-events/westchester-hudson-valley/best-christmas-activities",
   // Dec 10 2026: New York pass 2: the state guide (upstate towns and every New York guide)
   "/new-york-events/best-christmas-activities",
+  // Dec 10 2026: New York pass 3, the Albany and Capital Region guide (docs/new-york-regions.md)
+  "/new-york-events/albany/best-christmas-activities",
   // Dec 10 2026: Minnesota (state autopilot): two Twin Cities region guides and the state guide (docs/minnesota-regions.md)
   "/minnesota-events/west-metro/best-christmas-activities",
   "/minnesota-events/south-metro/best-christmas-activities",
@@ -231,6 +243,8 @@ export const FLAGSHIP_PAGES = [
   "/missouri-events/best-christmas-activities",
   // Dec 9 2026: the Tennessee state guide (docs/tennessee-regions.md)
   "/tennessee-events/best-christmas-activities",
+  // Dec 10 2026: Tennessee pass 3, the Clarksville guide (docs/tennessee-regions.md)
+  "/tennessee-events/clarksville/best-christmas-activities",
   // Dec 10 2026: the Ohio state guide (docs/ohio-regions.md)
   "/ohio-events/best-christmas-activities",
   // Dec 10 2026: Ohio pass 2 region guides (docs/ohio-regions.md)
@@ -282,6 +296,10 @@ export const FLAGSHIP_PAGES = [
   "/florida-events/lakeland/best-christmas-activities",
   "/florida-events/spring-hill/best-christmas-activities",
   "/florida-events/best-christmas-activities",
+  // Dec 10 2026: Florida pass 2 region guides (docs/florida-regions.md)
+  "/florida-events/tallahassee/best-christmas-activities",
+  "/florida-events/pensacola/best-christmas-activities",
+  "/florida-events/st-augustine/best-christmas-activities",
   "/illinois-events/naperville/best-christmas-activities",
   "/illinois-events/best-christmas-activities",
   "/british-columbia-events/vancouver/best-christmas-activities",
@@ -301,4 +319,6 @@ export const FLAGSHIP_PAGES = [
   "/hawaii-events/best-christmas-activities",
   // Dec 10 2026: Alaska (state autopilot): the state guide, the only Alaska guide (docs/alaska-regions.md)
   "/alaska-events/best-christmas-activities",
+  // Dec 10 2026: Alaska pass 2, the Anchorage, Eagle River and Girdwood region guide (docs/alaska-regions.md)
+  "/alaska-events/anchorage/best-christmas-activities",
 ];

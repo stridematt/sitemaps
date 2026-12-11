@@ -18,6 +18,9 @@ export default {
   // and the Southeast 5, Downtown 4, North Las Vegas and the Northwest 4, Beyond 1)
   areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
     if (!z) return l === "las vegas" ? "Downtown and the Arts District" : l === "henderson" ? "Henderson and the Southeast" : l === "north las vegas" ? "North Las Vegas and the Northwest" : "Beyond Las Vegas";
+    // Dec 10 2026, Nevada pass 2 (Matt: "all in las vegas"): the Henderson and North Las Vegas suburb cards land in their areas by town too
+    if (l === "henderson") return "Henderson and the Southeast";
+    if (l === "north las vegas") return "North Las Vegas and the Northwest";
     if (STRIP.includes(z)) return "The Strip";
     if (CORE.includes(z)) return "Downtown and the Arts District";
     if (WEST.includes(z)) return "Summerlin and the West";

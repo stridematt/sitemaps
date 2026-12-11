@@ -54,4 +54,27 @@ its page) and the Pocatello and Coeur d'Alene parades are past for 2026.
 | SQL | waiting for Matt: `tools/regions/id/id-all.sql` |
 | Publish (coordinator) | create the `/idaho-events` blog collection, then the state guide (published), with a live state guide post as the template |
 | Live check, phone check | after publishing |
-| Pass 2 | a Boise and Treasure Valley guide (20 cards today), with `RTT_GUARD_FALLBACK` so its towns keep going to the state guide until it is live (Ohio lesson) |
+| Pass 2 | done Dec 10 (below): the Boise and Treasure Valley guide, one PR, `tools/regions/id/id-pass2.sql` |
+
+## Pass 2: Boise and the Treasure Valley (Dec 10 2026)
+
+Matt, Dec 10 4:42 pm PT: "make sure we didn't get lazy here ... why does Boise not have its own guide". Built under the
+same runbook, one PR and one SQL file (`tools/regions/id/id-pass2.sql`); nothing published by this agent.
+
+| Guide | Address | Town pages it takes in | Cards (Dec 11) | Why |
+|---|---|---|---|---|
+| Boise and the Treasure Valley | `/idaho-events/boise/best-christmas-activities` | Boise, Meridian, Nampa, Caldwell, Kuna (Eagle and Star by address) | 20 (17 still to come on Saturday, December 12) | over the 15-event floor after the recheck, and the state's most searched town page (Boise 1,360 impressions, 45 clicks at 9.0 in 28 days; Nampa 146, Meridian 43) |
+| Idaho (state guide, rebuilt) | `/idaho-events/best-christmas-activities` | Coeur d'Alene, Idaho Falls, Pocatello and `/christmas-events/idaho` | 18: its own 14 plus 4 reused Boise leads (Winter Garden aGlow, Holidays on the Grove, the Caldwell ice ribbon, Ballet Idaho's Nutcracker) | North Idaho and the east; region finder lists the Boise guide; its weekend page pools the Boise guide (`pool`, `poolTop: 50`), so its counts are statewide |
+
+- Key `treasure-valley` (place `US-ID/treasure-valley`, placeholder base `/christmas-events/treasure-valley-id`), path `/idaho-events/boise/`:
+  Search Console has "boise" in every valley query and no "treasure valley" query, so the address and title use Boise.
+- Redirects: the five towns move to the Boise guide in the Idaho `guardMerge` block; `RTT_GUARD_FALLBACK` keeps them on the
+  state guide until the Boise guide answers 200 (Ohio pass 2). `idredirects.test.mjs` covers both.
+- Head terms: the Boise guide takes "christmas events boise" and leads with Winter Garden aGlow; its weekend page leads with
+  Holidays on the Grove. The state guide now leads with the Coeur d'Alene North Pole cruise and its weekend page with White
+  Christmas at the Palace Theatre in Chubbuck; it skips the Boise leads (`guideSkip`). Santa at The Village at Meridian and the
+  Village rink keep their own pages.
+- No new event pages: the valley's searched events (Festival of Trees about 600 impressions, the tree lightings, the Meridian
+  parade) are over for 2026; nothing big and still to come is missing from the site. Event numbers from RTT-0099800 stay unused.
+- Cards and host checks are pass 1's (Dec 10 recheck, `recheck.json`); `ev_id_all.py` drops cards that end before December 11.
+- Gate: 10 of 11 (phone check on the live pages after publishing).

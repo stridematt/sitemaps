@@ -82,6 +82,33 @@ for _cp, _k in GK.items():
 _LEAD = ['winterfest-boat-parade-viewing-area-fort-lauderdale-fl', 'christmas-bricktacular-at-legoland-florida-resort-winter-haven-fl', 'winter-waterland-spring-hill-fl']
 A += [dict(e, g='florida') for e in A if e['slug'] in _LEAD]
 
+# Florida pass 2 (Dec 10 2026, docs/florida-regions.md "Pass 2"; Matt approved at 18:05): Tallahassee, Pensacola and the Emerald
+# Coast, and St. Augustine get region guides of their own. Their cards move off the state guide, which keeps Ocala, the city
+# guides' leads and four leads of the new guides (REUSE_P2). St. Augustine's Nights of Lights is a Jacksonville guide lead card
+# (events_fin_extra.json); the St. Augustine guide carries it too, as the same event page.
+P2 = {'tallahassee-area': {'Tallahassee', 'Wakulla Springs', 'Crawfordville'},
+      'pensacola-area': {'Pensacola', 'Gulf Breeze', 'Pace', 'Navarre', 'Fort Walton Beach', 'Miramar Beach', 'Destin', 'Panama City', 'Panama City Beach', 'Milton'},
+      'st-augustine-area': {'St. Augustine', 'Palm Coast', 'Hastings', 'East Palatka', 'Palatka', 'Bunnell'}}
+_X = {x['slug'] for v in json.load(open(os.path.join(H, 'events_fin_extra.json'))).values() for x in v} if os.path.exists(os.path.join(H, 'events_fin_extra.json')) else set()
+for _e in A:
+    if _e['g'] != 'florida' or _e['slug'] in _X or _e['slug'] in _LEAD: continue
+    for _k, _t in P2.items():
+        if _e['town'] in _t: _e['g'] = _k
+A += [dict(e, g='st-augustine-area') for e in A if e['slug'] == 'st-augustine-nights-of-lights-fl' and e['g'] == 'florida']
+REUSE_P2 = ['holiday-light-display-at-dorothy-b-oven-park-tallahassee-fl', 'christmas-cruise-at-wakulla-springs-fl',
+            'winterfest-christmas-special-stage-show-pensacola-fl', 'holiday-regatta-of-lights-st-augustine-fl']
+A += [dict(e, g='florida') for e in list(A) if e['slug'] in REUSE_P2 and e['g'] != 'florida']
+# Pass 2: a card whose host page no longer says free (recheck no_free) drops its "free" sentences (Illinois and Georgia lesson)
+for _e in A:
+    if _e['g'] in P2 and _e['slug'] in _RC['no_free']:
+        _keep = lambda t: ' '.join(z for z in _re.split(r'(?<=[.;])\s+', t) if not _re.search(r'\bfree\b|no admission charge|no-cost|no cost|no charge', z, _re.I))
+        _e['body'] = [b for b in map(_keep, _e['body']) if b.strip()] or ['Details and any costs are on the host&rsquo;s page.']
+        if _re.search(r'\bfree\b', _e['tip'], _re.I): _e['tip'] = 'The host lists no price, so check its page before you go.'
+FIRST_DAY = '2026-12-11'   # pass 2 publishes on December 10 or 11: cards whose last date is December 10 are left off
+
+def _live(e):
+    return max(((r[3] if len(r) > 3 else '') or r[0]) for r in e['d']) >= FIRST_DAY
+
 def pick(g):
-    return [e for e in A if e['g'] == g]
-E = A   # dryrun_sql.py seeds every card
+    return [e for e in A if e['g'] == g and (g not in P2 and g != 'florida' or _live(e))]
+E = [e for e in A if not (e['g'] == 'florida' and e['slug'] in REUSE_P2)]   # dryrun_sql.py seeds every card (once)

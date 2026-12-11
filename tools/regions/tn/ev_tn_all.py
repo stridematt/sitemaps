@@ -66,6 +66,17 @@ for _e in A:
     if _e['slug'] in _DROP_SENT: _e['body'] = [x.replace(_DROP_SENT[_e['slug']], '').replace('  ', ' ').strip() for x in _e['body']]
     if _e['slug'] == 'live-ice-sculpting-and-movie-night-clarksville-tn': _e['signup'] = 'Free; details on the host&rsquo;s page'
 
+# Tennessee pass 3 (Dec 10 2026, docs/tennessee-regions.md "Pass 3"; Matt approved a guide of its own for Clarksville, 18:43):
+# the Clarksville cards move off the state guide to the Clarksville guide ('cv'). The Christmas Light Run is left off: its host
+# page says registration closed December 8, so families can no longer sign up. The state guide reuses Christmas on the
+# Cumberland and the drive through light show (REUSE in reg_tn.py).
+CV_T = {'Clarksville'}
+# the rebuilt guides go live on December 11 at the earliest, so a card whose last date is before that is left off (gate: no past events)
+A[:] = [e for e in A if any((r[3] or r[0]) >= '2026-12-11' for r in e['d'])]
+A[:] = [e for e in A if e['slug'] != 'christmas-light-run-clarksville-tn']
+for _e in A:
+    if _e['g'] == 'tn' and _e['town'] in CV_T: _e['g'] = 'cv'
+
 def pick(g):
     return [e for e in A if e['g'] == g]
 E = A   # dryrun_sql.py seeds every card

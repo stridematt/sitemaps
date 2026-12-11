@@ -166,3 +166,23 @@ listings, then free flags), `pages/` (the three built guides).
 | A weekend lead named "Snug Harbor Lantern Festival" was not used: the description named the card by its plain name ("Winter Lantern Festival"). | Name `wkLandmark` the way the card's plain name reads, or check the weekend test's "landmark leads the description" before the gate. |
 | The importer's voice filter renamed the proper name "Magic of Lights" (Jones Beach) to "Wonder of Lights". | Restore proper names in `ev_<st>_all.py` and list them in `allow_magic`. |
 | A host's events page moved (Untermyer Gardens, 404 on the old URL). | Find the page from the host's home page and re-read the facts; the move also showed a Christmas Day closure the event page lacked. |
+
+## Pass 3: Albany and the Capital Region (Dec 10 2026)
+
+Matt, Dec 10 4:42 pm PT: "make sure we didn't get lazy here". Pass 2 kept Rochester and Albany on the state guide under the 15-event
+floor; Matt has since accepted 12-card guides with search demand. One PR, one SQL file (`tools/regions/ny/ny-pass3.sql`); nothing published
+by this agent.
+
+| Guide | Address | Town pages it takes in | Cards | Why |
+|---|---|---|---|---|
+| Albany and the Capital Region | `/new-york-events/albany/best-christmas-activities` | albany, troy, schenectady, saratoga-springs, queensbury | 13 on December 12 (4 free) | the Albany town page is the most clicked upstate (936 impressions, 33 clicks at 7.5 in 28 days), Saratoga Springs 186; under the 15 floor, so said here |
+| New York State (rebuilt) | `/new-york-events/best-christmas-activities` | rochester, henrietta, dansville, utica, new-hartford, rome, morrisville, endicott, binghamton, vestal, ithaca, elmira, jamestown, `/christmas-events/new-york` | 40 (with the leads of every other New York guide, the Festival of Trees and Nutcracker Notes among them) | keeps Bright Nights as its landmark and the Cider Mill as its weekend lead; region finder lists seven guides; its weekend page pools the Albany guide |
+
+- Not built: Rochester. 11 cards on December 12 (13 on December 11; two library programs end that day), under 12, though its town page has
+  1,013 impressions. Revisit if more Rochester events are added.
+- Key `capital-region` (place `US-NY/capital-region`, placeholder base `/christmas-events/capital-region-ny`).
+- Redirects: the five towns move in the pass 2 New York `guardMerge` block; `RTT_GUARD_FALLBACK` keeps them on the state guide until the
+  Albany guide answers 200 (`nyredirects.test.mjs`).
+- Head terms: "christmas events albany" to the new guide, which leads with the Festival of Trees; its weekend page leads with A Very Fairy
+  Christmas Village. The area's other queries are past parades and tree lightings and the Candy Cane Express (`guideSkip`).
+- Thin after the first weekends: most of the guide is library programs. No new event pages. Gate 10 of 11.

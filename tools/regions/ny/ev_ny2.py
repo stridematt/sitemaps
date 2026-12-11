@@ -106,6 +106,16 @@ for _s, _f in _FIXV.items():
 if 'pokemon-club-special-edition-lets-get-ornamental-albany-ny' in _BY:
     _BY['pokemon-club-special-edition-lets-get-ornamental-albany-ny']['n'] = 'Pokémon Club Special Edition: Let&rsquo;s Get Ornamental in Albany'
 
+# New York pass 3 (Dec 10 2026, docs/new-york-regions.md "Pass 3"; Matt: "make sure we didn't get lazy here", and he accepts
+# 12-card guides with search demand): Albany and the Capital Region get a region guide (13 cards on December 12; the Albany town
+# page 936 impressions and 33 clicks, Saratoga Springs 186). Their cards move off the state guide; the state guide reuses two.
+CAP_T = {'Albany', 'Altamont', 'Clifton Park', 'Saratoga Springs', 'Schenectady', 'Troy', 'Queensbury', 'Latham', 'Colonie', 'Delmar', 'Ballston Spa', 'Rensselaer', 'Cohoes'}
+for _e in A:
+    if _e['g'] == 'new-york-state' and _e['town'] in CAP_T and not _e.get('reused'): _e['g'] = 'capital-region'
+REUSE_CAP = ['festival-of-trees-schenectady-ny', 'nutcracker-notes-with-mozart-for-munchkins-saratoga-springs-ny']
+
 def pick(g):
-    return [e for e in A if e['g'] == g]
+    out = [e for e in A if e['g'] == g]
+    if g == 'new-york-state': out += [dict(e, g='new-york-state', reused=True) for s in REUSE_CAP for e in A if e['slug'] == s and e['g'] == 'capital-region']
+    return out
 E = [e for e in A if not e.get('reused')]   # dryrun_sql.py and the free-flag SQL read E: only this pass's own cards

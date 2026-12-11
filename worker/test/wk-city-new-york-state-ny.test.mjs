@@ -18,7 +18,7 @@ assert.equal(C.areas("13440", "Rome"), "Utica and the Mohawk Valley");
 assert.equal(C.areas("14901", "Elmira"), "Binghamton and the Southern Tier");
 assert.equal(C.areas("13088", "Liverpool"), "Syracuse");
 assert.equal(C.areas("11793", "Wantagh"), "New York City and Nearby");
-assert.ok(C.poolTop === 50 && C.pool.length === 6 && C.pool.includes("/christmas-events/syracuse-ny") && C.pool.includes("/christmas-events/long-island-ny") && C.wkLeave.bases.includes("/christmas-events/new-york-ny"), "state pool (every New York guide), capped, New York City and Buffalo left to their own weekend pages");
+assert.ok(C.poolTop === 50 && C.pool.length === 7 && C.pool.includes("/christmas-events/capital-region-ny") && C.pool.includes("/christmas-events/syracuse-ny") && C.pool.includes("/christmas-events/long-island-ny") && C.wkLeave.bases.includes("/christmas-events/new-york-ny"), "state pool (every New York guide), capped, New York City and Buffalo left to their own weekend pages");
 assert.ok(C.wkLeave.ids.test("ev-buffalo-poinsettias-after-dark") && !C.wkLeave.ids.test("ev-utica-bright-nights-at-the-utica-zoo"), "wkLeave ids");
 const dsc = (p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
 assert.ok(dsc.includes("like " + C.wkLandmark.name), "weekend lead: " + dsc);

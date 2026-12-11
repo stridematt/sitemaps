@@ -12,9 +12,20 @@ export default {
   seo: "Alabama",
   inName: "Alabama",
   say: "Alabama", placeWord: "state",
+  // Dec 10 2026 (Matt: "make the seo, title and description and the page seo perfect to rank"; Search Console, 28 days):
+  // Alabama's event searches name its cities, most for Birmingham ("christmas events birmingham al" and its variants),
+  // then the Montgomery and Huntsville parades and lights, Mobile's Nights of Lights, Tuscaloosa and Dothan. The H1 keeps
+  // "Activities and Things to Do" and says the guide runs the length of the state.
+  descCities: ["Birmingham", "Huntsville", "Montgomery", "Mobile", "Tuscaloosa", "Dothan"],
+  h1Things: "Activities and Things to Do from Huntsville to Mobile",
+  foundTop: true,
+  // the shared-link picture (guideOgImage): Rally's Christmas train, the image the guide's structured data already uses
+  ogImage: { url: "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,g_auto,w_1200,h_630/f_jpg,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1200, h: 630, alt: "Rally the corgi on his Christmas train" },
   footer: {
-    stayH: "Coming to Alabama for a Christmas weekend? Where we would stay",
-    stayP: "For a weekend of the big ones we would stay around Birmingham or Montgomery. Glow Wild and the Montgomery Zoo's lights are an hour and a half apart, and Tuscaloosa is about an hour west of Birmingham. Heading to Huntsville, Opelika or the Gulf instead? Drag the map. Prices are for the coming Saturday night, for two adults.",
+    stayH: "Coming to Alabama for a Christmas weekend? Where we'd stay",
+    // Dec 10 2026 (Matt: "more authentic", about the best Christmas events for kids, couples and families). Names only
+    // events that run past the weekend: Glow Wild, Holidays on the Plaza, the Montgomery Zoo lights, Galaxy of Lights, Bellingrath.
+    stayP: "If we had one weekend for Alabama's best Christmas nights, we'd stay in Birmingham. Glow Wild at the Birmingham Zoo is close by for the kids, Tuscaloosa's ice rink on Government Plaza is an hour west for a Saturday skate, and the Montgomery Zoo's Christmas lights are about an hour and a half south for a second night out. On a weekend for just the two of you, we'd stay in Huntsville for Galaxy of Lights at the botanical garden, or go down to Mobile for Magic Christmas in Lights at Bellingrath Gardens. Drag the map to stay near whichever you pick. Prices are for this coming Saturday night, for two adults.",
     todoH: "More to book with the family around Alabama",
     todoP: "A Christmas weekend in Alabama has a lot of daylight between the lights. These are the tours, tickets and rentals families book around Birmingham and the rest of the state, with reviews from other parents and free cancellation on many, so you can plan the hours in between.",
     todoTerm: "Birmingham, Alabama",

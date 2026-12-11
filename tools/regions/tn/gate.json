@@ -1,7 +1,7 @@
 {
  "st": "tn",
  "state": "Tennessee",
- "publish_day": "2026-12-10",
+ "publish_day": "2026-12-11",
  "neighbors": [
   "Kentucky",
   "Virginia",
@@ -19,7 +19,14 @@
    "path": "/tennessee-events/best-christmas-activities",
    "head": "christmas events tennessee",
    "wk_head": "christmas events this weekend tennessee",
-   "h1": "Tennessee Christmas Events for Kids, Families and Couples (2026): Chattanooga, Clarksville and Every City Guide"
+   "h1": "Christmas Events in Tennessee for Kids, Families and Couples (2026): Chattanooga, the Tri-Cities and Every City Guide"
+  },
+  "clarksville-area": {
+   "file": "pages/clarksville-guide.html",
+   "path": "/tennessee-events/clarksville/best-christmas-activities",
+   "head": "christmas events clarksville",
+   "wk_head": "christmas events this weekend clarksville",
+   "h1": "Christmas Events in Clarksville, TN for Kids, Families and Couples (2026)"
   }
  },
  "existing_heads": {
@@ -93,13 +100,15 @@
   ],
   "/tennessee-events/best-christmas-activities": [
    "chattanooga",
-   "clarksville",
    "columbia",
    "johnson-city",
    "kingsport",
    "bristol",
    "blountville",
    "cookeville"
+  ],
+  "/tennessee-events/clarksville/best-christmas-activities": [
+   "clarksville"
   ]
  },
  "compare_dirs": [

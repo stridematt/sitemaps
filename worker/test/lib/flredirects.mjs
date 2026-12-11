@@ -17,7 +17,7 @@ export async function flRedirects() {
     assert.ok(M.redirectLinks(`<a href="/christmas-events/${t}">x</a>`).includes(`href="${to}"`), t + " link");
   }
   // Dec 10 2026: the Florida finish merged the rest of the state (worker/test/flredirects.test.mjs checks those towns)
-  for (const [t, g] of [["lakeland-fl", "/florida-events/lakeland/best-christmas-activities"], ["tallahassee-fl", "/florida-events/best-christmas-activities"], ["florida", "/florida-events/best-christmas-activities"]]) assert.equal(M.RTT_GUARDED["/christmas-events/" + t], g, t + " goes to its finish guide");
+  for (const [t, g] of [["lakeland-fl", "/florida-events/lakeland/best-christmas-activities"], ["tallahassee-fl", "/florida-events/tallahassee/best-christmas-activities"], ["ocala-fl", "/florida-events/best-christmas-activities"], ["florida", "/florida-events/best-christmas-activities"]]) assert.equal(M.RTT_GUARDED["/christmas-events/" + t], g, t + " goes to its finish guide");
   const page = (crumbs) => `<ol class="rvx-crumb">${crumbs.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join("")}</ol>`;
   const h = M.crumbTidy(M.redirectLinks(page([["Christmas Events", "/christmas-events-for-kids"], ["Florida", "/christmas-events/florida"], ["Melbourne", "/christmas-events/melbourne-fl"]])));
   assert.ok(h.includes(">Melbourne and the Space Coast</a>"), h);

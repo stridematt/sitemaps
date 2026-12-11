@@ -18,7 +18,7 @@ for (const e of EV) assert.ok(C.order.includes(C.areas(e[8], e[9])), `${e[9]} la
 assert.equal(C.areas("19734", "Townsend"), "Middletown and Odessa");
 assert.equal(C.areas("19934", "Camden Wyoming"), "Dover and Kent County");
 assert.equal(C.areas("19950", "Greenwood"), "Sussex County");
-assert.equal(C.pool, undefined, "no other Delaware guide to pool");
+assert.ok(C.poolTop === 50 && C.pool.length === 1 && C.pool[0] === "/christmas-events/new-castle-county-de", "state pool takes in the Wilmington guide since pass 2");
 const dsc = (p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
 assert.ok(dsc.includes("like " + C.wkLandmark.name), "weekend lead: " + dsc);
 assert.ok(!/Virginia|Frankfurt|Germany|, VA\b/.test(p), "nothing from another state or from Germany");
