@@ -290,6 +290,10 @@ export const FLAGSHIP_PAGES = [
   "/florida-events/lakeland/best-christmas-activities",
   "/florida-events/spring-hill/best-christmas-activities",
   "/florida-events/best-christmas-activities",
+  // Dec 10 2026: Florida pass 2 region guides (docs/florida-regions.md)
+  "/florida-events/tallahassee/best-christmas-activities",
+  "/florida-events/pensacola/best-christmas-activities",
+  "/florida-events/st-augustine/best-christmas-activities",
   "/illinois-events/naperville/best-christmas-activities",
   "/illinois-events/best-christmas-activities",
   "/british-columbia-events/vancouver/best-christmas-activities",

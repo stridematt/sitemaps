@@ -181,6 +181,9 @@ import browardFl from "./broward-fl.js";
 import polkCountyFl from "./polk-county-fl.js";
 import natureCoastFl from "./nature-coast-fl.js";
 import floridaFl from "./florida-fl.js";
+import tallahasseeAreaFl from "./tallahassee-area-fl.js";
+import pensacolaAreaFl from "./pensacola-area-fl.js";
+import stAugustineAreaFl from "./st-augustine-area-fl.js";
 import illinoisIl from "./illinois-il.js";
 import oaklandMacombMi from "./oakland-macomb-mi.js";
 import wayneCountyMi from "./wayne-county-mi.js";
@@ -495,3 +498,5 @@ WK_CITIES.push(fortSmithAreaAr);
 WK_CITIES.push(newCastleCountyDe);
 // Dec 10 2026: New York pass 3, the Albany and Capital Region guide (docs/new-york-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(capitalRegionNy);
+// Dec 10 2026: Florida pass 2 region guides, Tallahassee, Pensacola and St. Augustine (docs/florida-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(tallahasseeAreaFl, pensacolaAreaFl, stAugustineAreaFl);
