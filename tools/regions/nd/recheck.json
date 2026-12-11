@@ -1,0 +1,7 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_hosts.py, one host every 3 seconds, raw in recheck_raw.json), then a browser pass in our own Chrome tab: Window Wonderland (Downtown Fargo answers 403 to scripts; November 20 to December 13, no price or free stated) and Skate with Santa in West Fargo (the city calendar now says Monday, December 21, not December 15; free). The three Fargo Public Library programs and Window Wonderland load without the word free, so they become 'no fee listed' and 'no price listed' (their stored free flags go to NULL).",
+ "dropped": {},
+ "carried": [],
+ "no_free": ["elephant-and-piggies-noon-years-party-fargo-nd", "jolabokaflod-christmas-book-flood-party-fargo-nd", "reindeer-storytime-fun-and-crafts-fargo-nd", "window-wonderland-fargo-nd"]
+}

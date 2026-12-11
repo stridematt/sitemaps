@@ -11872,6 +11872,69 @@ guardMerge("nm", {
 Object.assign(VA_GUIDE_NAMES, { "/new-mexico-events/best-christmas-activities": "New Mexico",
   "/new-mexico-events/albuquerque/best-christmas-activities": "Albuquerque" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-mexico|"));   // New Mexico guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Nebraska in one pass; docs/nebraska-regions.md): 9 town pages go to the Omaha city
+   guide (Bellevue, Papillion and La Vista, whose events become its cards), the new Lincoln guide and the state guide, each
+   redirect waiting until its guide is live (guardMerge). The Lincoln guide reuses the Lincoln town page's place (the
+   Wisconsin model), so /christmas-events/lincoln-ne is its base. /christmas-events/nebraska goes to the state guide. Kept
+   apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("ne", {
+  "/nebraska-events/omaha/best-christmas-activities": ["bellevue", "papillion", "la-vista"],
+  "/nebraska-events/lincoln/best-christmas-activities": ["lincoln"],
+  "/nebraska-events/best-christmas-activities": ["fremont", "grand-island", "kearney", "nebraska-city", "north-platte"]
+}, "nebraska", "/nebraska-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/nebraska-events/best-christmas-activities": "Nebraska",
+  "/nebraska-events/lincoln/best-christmas-activities": "Lincoln",
+  "/nebraska-events/omaha/best-christmas-activities": "Omaha" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:nebraska|"));   // Nebraska guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, South Dakota in one pass; docs/south-dakota-regions.md): every South Dakota town page
+   goes to the one state guide, each redirect waiting until the guide is live (guardMerge). /christmas-events/south-dakota
+   goes there too. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("sd", {
+  "/south-dakota-events/best-christmas-activities": ["sioux-falls", "rapid-city", "brookings", "mitchell", "aberdeen", "pierre"]
+}, "south-dakota", "/south-dakota-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/south-dakota-events/best-christmas-activities": "South Dakota" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:south-dakota|"));   // South Dakota's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, North Dakota in one pass; docs/north-dakota-regions.md): every North Dakota town page
+   goes to the one state guide, each redirect waiting until the guide is live (guardMerge). /christmas-events/north-dakota
+   goes there too. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("nd", {
+  "/north-dakota-events/best-christmas-activities": ["fargo", "west-fargo", "bismarck", "grand-forks", "minot"]
+}, "north-dakota", "/north-dakota-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/north-dakota-events/best-christmas-activities": "North Dakota" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:north-dakota|"));   // North Dakota's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Montana in one pass; docs/montana-regions.md): every Montana town page goes to the one
+   state guide, each redirect waiting until the guide is live (guardMerge). /christmas-events/montana goes there too. Malta's
+   event pages also end in "-mt" (Valletta, Qala); guardMerge names Montana's towns only, so they stay put. Kept apart from the
+   other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("mt", {
+  "/montana-events/best-christmas-activities": ["billings", "bozeman", "missoula", "great-falls", "helena", "butte", "kalispell"]
+}, "montana", "/montana-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/montana-events/best-christmas-activities": "Montana" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:montana|"));   // Montana's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (state autopilot, Arkansas in one pass; docs/arkansas-regions.md): 16 town pages go to the Little Rock city
+   guide (its suburbs, with their upcoming events as new cards), the new Fayetteville and Northwest Arkansas region guide and the
+   Arkansas state guide, and /christmas-events/arkansas to the state guide, each redirect waiting until its guide is live
+   (guardMerge). "-ar" is also Argentina (navidad-con-ninos-buenos-aires-ar and about 150 more): only the Arkansas towns named
+   here move, and rfLiveCities leaves Argentina out of "-ar" (AR_ARG). Kept apart from the other states' blocks so concurrent
+   state branches merge cleanly. */
+guardMerge("ar", {
+  "/arkansas-events/little-rock/best-christmas-activities": ["benton", "bryant", "conway", "maumelle", "north-little-rock"],
+  "/arkansas-events/northwest-arkansas/best-christmas-activities": ["fayetteville", "springdale", "rogers", "bentonville"],
+  "/arkansas-events/best-christmas-activities": ["fort-smith", "jonesboro", "hot-springs", "searcy", "marion", "west-memphis", "paragould"]
+}, "arkansas", "/arkansas-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/arkansas-events/best-christmas-activities": "Arkansas",
+  "/arkansas-events/northwest-arkansas/best-christmas-activities": "Fayetteville and Northwest Arkansas",
+  "/arkansas-events/little-rock/best-christmas-activities": "Little Rock" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:arkansas|"));   // Arkansas guides took in their town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Idaho in one pass; docs/idaho-regions.md): every Idaho town page (Boise, Nampa, Meridian,
+   Caldwell, Kuna, Coeur d'Alene, Pocatello, Idaho Falls) goes to the new Idaho state guide, each redirect waiting until the guide
+   is live (guardMerge). /christmas-events/idaho goes there too. Kept apart from the other states' blocks so concurrent state
+   branches merge cleanly. */
+guardMerge("id", {
+  "/idaho-events/best-christmas-activities": ["boise", "caldwell", "coeur-d-alene", "idaho-falls", "kuna", "meridian", "nampa", "pocatello"]
+}, "idaho", "/idaho-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/idaho-events/best-christmas-activities": "Idaho" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:idaho|"));   // Idaho's guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Delaware in one pass; docs/delaware-regions.md): every Delaware town page goes to the
    Delaware state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/delaware goes there too.
    German event pages also end in "-de"; guardMerge names exact town paths, so none of them moves. Kept apart from the other
