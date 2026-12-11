@@ -9571,6 +9571,19 @@ function wkParadeLocal(html, c) {
 /* "Parades" when the guide has two or more still to come */
 function wkGuideParadeWord(html, g) { return wkGuideParades(html, g).filter((x) => wkParadeLocal(html, x)).length > 1 ? "Parades" : "Parade";
 }
+/* Dec 10 2026 (Alabama state guide SEO): a guide created by cloning another post (squarespace-publish.js createGuide)
+   keeps the template's thumbnail address, which Squarespace does not treat as this post's image, so the page went out
+   with no og:image, twitter:image or itemprop image and shared links showed no picture. A guide with wk-cities ogImage
+   gets those tags here, only when the page has none of its own. */
+function guideOgImage(html, img) {
+  if (!img || !img.url || /<meta property="og:image"/.test(html)) return html;
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  const u = img.url.replace(/"/g, "&quot;");
+  const tags = `<meta property="og:image" content="${u}"/><meta property="og:image:width" content="${img.w}"/><meta property="og:image:height" content="${img.h}"/>`
+    + `<meta property="og:image:alt" content="${String(img.alt || "").replace(/"/g, "&quot;")}"/><meta name="twitter:image" content="${u}"/><meta itemprop="image" content="${u}"/><link rel="image_src" href="${u}"/>`;
+  return html.slice(0, a) + tags + html.slice(a);
+}
+__name(guideOgImage, "guideOgImage");
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000)), isDe = /<html[^>]*\blang="de/i.test(String(html).slice(0, 3000));
   if (!isFr && !isDe && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
@@ -9675,8 +9688,9 @@ function guideSeo(html) {
     /* Dec 7 2026: the guide's WebPage schema name was the flagship build's title with build-day counts ("54 Events,
        13 Free" on Houston while the title said 41): it follows the season title now */
     const cu = String(mdCanon(html) || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return seoSwap(html, { title, desc: descs.find((x) => x.length <= 158) || mdClip(descs[descs.length - 1], 156) })
+    const sw = seoSwap(html, { title, desc: descs.find((x) => x.length <= 158) || mdClip(descs[descs.length - 1], 156) })
       .replace(new RegExp(`("@type":"WebPage","@id":"${cu}","url":"${cu}","name":")[^"]*(")`), (m, a, b) => a + title.replace(/["\\]/g, "") + b);
+    return S.ogImage ? guideOgImage(sw, S.ogImage) : sw;
   }
   if (/\/germany-events\/frankfurt\//.test(mdCanon(html))) cnt.mk = 1;   // Dec 8 2026 (Search Console): "christmas market" searches
   const seo = isDe ? deCitySeo(cnt) : isFr ? frCitySeo({ ...cnt, aV: /^Le /.test(city) ? "au " + city.slice(3) : /^Les /.test(city) ? "aux " + city.slice(4) : "à " + city }) : citySeo(cnt);
