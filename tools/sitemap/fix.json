@@ -1,5 +1,5 @@
 {
-"generated":"2026-12-11T06:46Z",
+"generated":"2026-12-11T15:46Z",
 "listed":61168,
 "add":[
 [
@@ -65,6 +65,10 @@
 [
 "/christmas-train-rides/kansas/watsons-christmas-express-wichita",
 "2026-12-10"
+],
+[
+"/christmas-train-rides/maine/north-pole-express-boothbay",
+"2026-12-11"
 ],
 [
 "/christmas-train-rides/maine/polar-express-train-ride-portland",
@@ -261,6 +265,7 @@
 "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
 "/christmas-events/north-pole-adventure-independence-oh",
 "/christmas-events/north-pole-express-at-essex-steam-train-ct",
+"/christmas-events/north-pole-express-boothbay-me",
 "/christmas-events/north-pole-flyer-bertram-tx",
 "/christmas-events/north-pole-limited-campo-ca",
 "/christmas-events/north-pole-limited-chattanooga-tn",
@@ -324,6 +329,7 @@
 "/christmas-events/yuba-city-ca",
 "/christmas-events/yukons-christmas-in-the-park-ok",
 "/christmas-events/zet-je-schoentje-in-de-bieb-hoofddorp-2-nl",
-"/churches/saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny"
+"/churches/saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny",
+"/virginia-events/roanoke/best-christmas-activities"
 ]
 }
