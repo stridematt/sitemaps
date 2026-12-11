@@ -1,0 +1,55 @@
+{
+"cozy-up-at-khl-montpelier-vt": {
+"url": "https://kellogghubbard.org/calendar/cozy-up-at-khl",
+"code": "200",
+"len": 3916,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Cozy Up at KHL in Montpelier",
+"g": "/christmas-events/montpelier-vt"
+},
+"green-mountain-nutcracker-presented-by-moving-light-dance-co-barre-vt": {
+"url": "https://barreoperahouse.org/green-mountain-nutcracker-presented-by-moving-light-dance-co.html",
+"code": "200",
+"len": 2372,
+"up": [
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Green Mountain Nutcracker presented by Moving Light Dance Co. in Barre",
+"g": "/christmas-events/montpelier-vt"
+},
+"holiday-sing-along-berlin-vt": {
+"url": "https://capitalcitygrange.org/event/main-hall-holiday-sing-along/",
+"code": "200",
+"len": 2445,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Sing-Along in Berlin",
+"g": "/christmas-events/montpelier-vt"
+}
+}

@@ -59,7 +59,8 @@ for (const t of trips) {
 }
 assert.ok(!trips.some((t) => /Train/.test(t.name)));
 // Dec 10 2026: ads and folded sections
-assert.equal((body.match(/data-id="viator-banner"/g) || []).length, 3, "Viator: one 728x90 under the search, two 120x600 rails");
+assert.equal((body.match(/data-id="viator-banner"/g) || []).length, M.season.on ? 2 : 3, "Viator: one 728x90 under the search and the left 120x600 rail; in season the right rail is our booking panel");
+if (M.season.on) assert.ok(/<aside class="rx-rail rx-rail--r rx-rp"/.test(body) && /data-rx-book="exp_rail"/.test(body) && /data-rx-hotel-go="rail"/.test(body), "right rail: soonest picks and the hotel offer");
 assert.equal((body.match(/banners\/banners\.js/g) || []).length, 1, "Viator script once");
 assert.ok(!/<ins class="adsbygoogle"/.test(body.replace(/<script[\s\S]*?<\/script>/g, "")), "AdSense units are added only when a section is opened");
 assert.ok(/<details class="rx-d" data-rx-sec="lights">/.test(body), "type sections are folded");
@@ -104,8 +105,13 @@ try {
   assert.ok(t.includes("'Today':d===TM?'Tomorrow'"), "Today and Tomorrow tags");
   assert.ok(t.includes("data-rx-wmore") && t.includes("data-rx-top") && t.includes("data-rx-exact"), "More about this pick, back to top, exact location button");
   assert.ok(t.includes("display=optional") && t.includes('"Nunito RX"'), "fonts never shift the page");
+  assert.ok(t.includes('href="https://go.stay22.com/rallytakesthetrain/kRLpE-uGPn" target="_blank" rel="sponsored nofollow noopener"') && t.includes("Need to book a hotel for Christmas?"), "hotel bar on phones, sponsored link to Stay22");
+  assert.ok(t.includes('id="rtt-rx-bk" data-rtt-inline') && t.includes("window.rttBk") && t.includes("var SHEET=true") && t.includes("(min-width:1024px) and (hover:hover)"), "desktop: FareHarbor opens in the on-page booking window, tracked by the shared tracker");
+  assert.ok(t.includes("data-rx-hnear") && t.includes("function deskFill("), "desktop hero column fills from Near you");
+  assert.ok(t.includes("device:dv") && t.includes("'-d':'-m'"), "paid clicks carry the device, in GA4 and in the click log label");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
+  assert.ok(t.includes('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">') && (t.match(/<meta name="robots"/g) || []).length === 1, "one robots tag: index, large image previews");
   assert.ok(!t.includes('content="noindex'), "indexable: no noindex meta");
   assert.ok(t.includes("Where can we have breakfast with Santa?") || !rows.some((o) => /breakfast/i.test(o.name || "")), "breakfast with Santa FAQ when the data has one");
   { const q = await X.expServe(req("/experiences?when=w"), { OFFERS_DB: db(rows) }, ctx, { mdShell });
@@ -138,7 +144,7 @@ try {
 }
 // Dec 10 2026: search snippet lengths, and the H1 says what the page is
 assert.ok(X.title(M).length <= 60, "title fits Google: " + X.title(M));
-assert.ok(X.describe(M).length <= 160, "description fits Google: " + X.describe(M).length);
+assert.ok(X.describe(M).length <= 160 && /breakfast with Santa/.test(X.describe(M)), "description fits Google and names breakfast with Santa: " + X.describe(M).length);
 assert.match(X.title(M), /^Christmas Experiences Near Me 20\d\d: /);
 assert.ok(/<h1 class="rx-h1">Christmas Experiences to Book <em>Near You<\/em><\/h1>/.test(body));
 assert.ok(!/[\u2013\u2014!]/.test(X.title(M) + X.describe(M)), "voice rule");

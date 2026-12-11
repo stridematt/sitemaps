@@ -1,0 +1,552 @@
+{
+"/north-dakota-events/best-christmas-activities": [
+{
+"slug": "library-movie-night-the-muppet-christmas-carol-g-bismarck-nd",
+"raw_name": "Library Movie Night - The Muppet Christmas Carol (G)",
+"town": "Bismarck",
+"tag": "Holiday event",
+"venue": "Bismarck Veterans Memorial Public Library",
+"street": "515 N 5th St",
+"loc": "Bismarck",
+"zip": "58501",
+"d": [
+[
+"2026-12-10",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 6 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"in Meeting Room A. The library describes its movie nights as free and open to all, and the age group is listed as all ages.",
+"The film retells the Charles Dickens holiday story with the Muppets, which makes it an easy pick for families with children who can sit through a full-length movie. The event falls on a weeknight evening, so it works for after-dinner plans. The library is located at 515 N 5th Street, and the page lists Meeting Room A as the screening location. Check the event page for any updates or room changes. The library is downtown on North 5th Street, and the evening start time suits families who want an after-dinner outing."
+],
+"tip": "The movie is rated G. Check the event page for the exact room before you go.",
+"host": [
+"Bismarck Veterans Memorial Public Library",
+"https://bismarcklib.librarycalendar.com/event/library-movie-night-12818"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Library Movie Night - The Muppet Christmas Carol (G) in Bismarck",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "515 N 5th St, Bismarck, ND 58501",
+"from": "/christmas-events/bismarck-nd"
+},
+{
+"slug": "mandan-holiday-lights-on-main-nd",
+"raw_name": "Mandan Holiday Lights on Main",
+"town": "Mandan",
+"tag": "Holiday lights",
+"venue": "Dykshoorn Park and Heritage Park",
+"street": "Main Street, Main St",
+"loc": "Mandan",
+"zip": "58554",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"",
+"2027-01-09"
+]
+],
+"when": "Friday, November 27, 2026, 6 pm to 10 pm; Friday, November 27, 2026 to Saturday, January 9, 2027, 5 pm to 10 pm",
+"cost": "Not stated on the page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The 2026 Grand Lighting is Friday, November 27, from 6 to 10 p.m. on Main Street, and the lights then run nightly from November 27 through January 9, from 5 to 10 p.m., at Dykshoorn and Heritage Park.",
+"The page also links to a schedule of activities, directions to the lights, Christmas Trees of Charity, and the North Dakota Santa Run. The page was a short overview, so check the complete schedule for nightly themes and Santa appearances. Ticket or parking details were not listed in the overview. It is a good evening outing for families who want to see lights in a walkable downtown setting."
+],
+"tip": "Use the Complete Schedule link on the Visit Mandan page for nightly details. Dress warmly.",
+"host": [
+"Mandan Progress Organization (Visit Mandan)",
+"https://www.visitmandan.com/holiday-lights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Mandan Holiday Lights on Main",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Main Street, Main St, Mandan, ND 58554",
+"from": "/christmas-events/bismarck-nd"
+},
+{
+"slug": "story-time-with-mrs-claus-bismarck-nd",
+"raw_name": "Story Time with Mrs. Claus",
+"town": "Bismarck",
+"tag": "Story time with Mrs. Claus",
+"venue": "Bismarck Veterans Memorial Public Library",
+"street": "Children's Library Story Room, 515 N 5th St",
+"loc": "Bismarck",
+"zip": "58501",
+"d": [
+[
+"2026-12-07",
+"18:00",
+"19:00",
+""
+],
+[
+"2026-12-08",
+"09:30",
+"10:30",
+""
+],
+[
+"2026-12-09",
+"09:30",
+"10:30",
+""
+],
+[
+"2026-12-10",
+"09:30",
+"10:30",
+""
+]
+],
+"when": "Mon December 7 (6 to 7 pm), Tue December 8 (9:30 to 10:30 am), Wed December 9 (9:30 to 10:30 am) and Thu December 10 (9:30 to 10:30 am), 2026",
+"cost": "No fee listed (library program)",
+"free": false,
+"ages": "Children",
+"body": [
+"Claus comes to the Children&rsquo;s Library Story Room at the Bismarck Veterans Memorial Public Library for four story times in December. Children and families can ask her their questions about life at the North Pole, Santa and holiday traditions, and she shares stories along the way. The library describes her storytelling and personal interactions as a favorite with kids and adults alike.",
+"There is one evening session on Monday, December 7 from 6 to 7 pm, which works well for working parents, and three morning sessions from 9:30 to 10:30 am on Tuesday, Wednesday and Thursday, December 8 to 10. The program is listed for children, and the library&rsquo;s children&rsquo;s staff can answer questions at 701-355-1489. The library is at 515 N 5th Street in downtown Bismarck."
+],
+"tip": "Pick the Monday evening session if weekday mornings are hard. Kids may want to bring a question for Mrs. Claus.",
+"host": [
+"Bismarck Veterans Memorial Public Library",
+"https://bismarcklib.librarycalendar.com/event/story-time-mrs-claus-24393"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Story Time with Mrs. Claus in Bismarck",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Children's Library Story Room, 515 N 5th St, Bismarck, ND 58501",
+"from": "/christmas-events/bismarck-nd"
+},
+{
+"slug": "story-time-with-santa-and-pictures-with-santa-bismarck-nd",
+"raw_name": "Story Time with Santa and Pictures with Santa",
+"town": "Bismarck",
+"tag": "Story time with Santa",
+"venue": "Dakota Zoo",
+"street": "602 Riverside Park Rd",
+"loc": "Bismarck",
+"zip": "58504",
+"d": [
+[
+"2026-12-05",
+"13:15",
+"16:00",
+""
+],
+[
+"2026-12-06",
+"13:15",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"13:15",
+"16:00",
+""
+],
+[
+"2026-12-13",
+"13:15",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"13:15",
+"16:00",
+""
+],
+[
+"2026-12-20",
+"13:15",
+"16:00",
+""
+]
+],
+"when": "Sat December 5, Sun December 6, Sat December 12, Sun December 13, Sat December 19 and Sun December 20, 2026, 1:15 to 4 pm",
+"cost": "Zoo winter admission applies",
+"free": false,
+"ages": "All ages",
+"body": [
+"The zoo is in Riverside Park in Bismarck.",
+"The zoo is on winter hours in December, so plan to combine the story time with a visit to the animals and a walk through the zoo grounds, which are open to visitors during the day. The schedule is marked subject to change, and the zoo asks visitors to check dakotazoo.org or call 701-223-7543 for updates. The schedule page does not post admission or photo prices for this year, so call ahead if you want to budget for photos."
+],
+"tip": "The schedule says it is subject to change, so call 701-223-7543 or check the zoo site before you go. Photo prices for 2026 were not posted.",
+"host": [
+"Dakota Zoo",
+"https://www.dakotazoo.org/schedule-of-events/schedule-year-at-a-glance"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Story Time with Santa and Pictures with Santa in Bismarck",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "602 Riverside Park Rd, Bismarck, ND 58504",
+"from": "/christmas-events/bismarck-nd"
+},
+{
+"slug": "elephant-and-piggies-noon-years-party-fargo-nd",
+"raw_name": "Elephant and Piggie's Noon Year's Party",
+"town": "Fargo",
+"tag": "Holiday story time",
+"venue": "Fargo Public Library",
+"street": "Main Library, 101 4th St N",
+"loc": "Fargo",
+"zip": "58102",
+"d": [
+[
+"2026-12-31",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 11 am to noon",
+"cost": "Free",
+"free": true,
+"ages": "Families",
+"body": [
+"On Thursday, December 31, from 11 a.m. to noon, families are invited to ring in the Noon Year with Elephant and Piggie, the favorite pair from Mo Willems&rsquo; picture books.",
+"The library describes the event as a morning of silly fun, friendship and festivities for the whole family. It is listed as a family event with no registration required. Because it falls on the last day of the year, it is a handy after-Christmas activity for children who are home on winter break and ready for one more party. Families who know the Elephant and Piggie books may enjoy dressing up as their favorite character."
+],
+"tip": "No registration is needed. Arrive a few minutes early to find a spot.",
+"host": [
+"Fargo Public Library",
+"https://fargond.gov/city-government/departments/library/calendar-of-events/event-detail?id=6a7ccb7f33e1122b5fa2a227&index=0"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Elephant and Piggie&rsquo;s Noon Year&rsquo;s Party in Fargo",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Main Library, 101 4th St N, Fargo, ND 58102",
+"from": "/christmas-events/fargo-nd"
+},
+{
+"slug": "holiday-lights-at-the-fairgrounds-west-fargo-nd",
+"raw_name": "Holiday Lights at the Fairgrounds",
+"town": "West Fargo",
+"tag": "Holiday lights",
+"venue": "Red River Valley Fairgrounds",
+"street": "1805 Main Ave W",
+"loc": "West Fargo",
+"zip": "58078",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 31, 2026, 5 pm to 10 pm",
+"cost": "$25 per car, $60 per limo or bus",
+"free": false,
+"ages": "All ages",
+"body": [
+"Holiday Lights at the Fairgrounds is a drive-through lights experience in West Fargo that the Red River Valley Fair Association now operates, after the display moved from Lindenwood Park. It runs nightly from November 27 through December 31, from 5 to 10 p.m., and it is closed on Christmas Day.",
+"This year&rsquo;s show is billed as bigger and better, with RGB effect lighting, animated displays, multiple drive-through tunnels and about 1.5 miles of lighted route. Admission is $25 per car online or $30 at the gate, and $65 per limo or bus online or $70 at the gate. The association says non-profit and youth organizations that help work the event receive a portion of each night&rsquo;s proceeds. Kids can watch from the car, which makes it easy for families with little ones on cold nights."
+],
+"tip": "Buy online to save $5 per car. The show is closed on December 25.",
+"host": [
+"Red River Valley Fair",
+"https://www.redrivervalleyfair.com/p/holiday-lights2/faqs"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Lights at the Fairgrounds in West Fargo",
+"ty": "lights market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1805 Main Ave W, West Fargo, ND 58078",
+"from": "/christmas-events/fargo-nd"
+},
+{
+"slug": "holiday-performances-at-west-acres-fargo-nd",
+"raw_name": "Holiday Performances at West Acres",
+"town": "Fargo",
+"tag": "Holiday show",
+"venue": "West Acres Regional Shopping Center",
+"street": "3902 13th Ave S",
+"loc": "Fargo",
+"zip": "58103",
+"d": [
+[
+"2026-11-30",
+"10:30",
+"",
+"2026-12-11"
+]
+],
+"when": "Monday, November 30, 2026 to Friday, December 11, 2026 (daily lineup of school choirs, orchestras and dance groups; see event page for times)",
+"cost": "Not stated on the page",
+"free": false,
+"ages": "All ages",
+"body": [
+"West Acres in Fargo opens its holiday performance series in the Fountain Court on Monday, November 30, 2026. Two acts play that day: the Menahga Carolers at 10:30 a.m. and the Touchmark Choir at 3 p.m.",
+"The series continues through December 11 with local school choirs, orchestras, dance groups and musicians, so a later visit brings a different lineup. December 1 includes the Park Christian 6th Grade Orchestra at 10 a.m. and Red River Dance at 6:30 p.m. West Acres is at 3902 13th Ave S. The mall lists no admission price on the event page."
+],
+"tip": "Check the day-by-day lineup on the event page. Children&rsquo;s choirs and school groups perform on several days.",
+"host": [
+"West Acres",
+"https://westacres.com/events/holiday-performances-3//?type=event"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Performances at West Acres in Fargo",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3902 13th Ave S, Fargo, ND 58103",
+"from": "/christmas-events/fargo-nd"
+},
+{
+"slug": "jolabokaflod-christmas-book-flood-party-fargo-nd",
+"raw_name": "Jólabókaflód (Christmas Book Flood) Party",
+"town": "Fargo",
+"tag": "Holiday story time",
+"venue": "Fargo Public Library",
+"street": "Main Library, 101 4th St N",
+"loc": "Fargo",
+"zip": "58102",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 pm to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Fargo Main Library marks the Icelandic custom of Jólabókaflód, known as the Christmas Book Flood, Saturday, December 12, from 2 until 4 p.m. In Iceland, people give each other books on Christmas Eve and then read through the night, and this party shares a bit of that custom with Fargo.",
+"Bring a book to trade at the swap, make crafts with an Icelandic flavor, have snacks, and hear Scandinavian tunes played by Project Constellation. The library describes a cozy, festive afternoon for every age, and you do not need to register. With books at the center of the swap, it is a nice way for children to choose something fresh for winter break reading. The party is in the downtown Main Library, within walking distance of numerous Fargo shops and restaurants if you would like to stretch the afternoon."
+],
+"tip": "Bring a book to trade if you can. Registration is not needed.",
+"host": [
+"Fargo Public Library",
+"https://fargond.gov/city-government/departments/library/calendar-of-events/event-detail?id=6a7cc01b33e1122b5f9e904d&index=0"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Jólabókaflód (Christmas Book Flood) Party in Fargo",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Main Library, 101 4th St N, Fargo, ND 58102",
+"from": "/christmas-events/fargo-nd"
+},
+{
+"slug": "reindeer-storytime-fun-and-crafts-fargo-nd",
+"raw_name": "Reindeer Storytime Fun and Crafts",
+"town": "Fargo",
+"tag": "Holiday story time",
+"venue": "Fargo Public Library",
+"street": "Main Library, 101 4th St N",
+"loc": "Fargo",
+"zip": "58102",
+"d": [
+[
+"2026-12-16",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 10 to 11 am",
+"cost": "Free",
+"free": true,
+"ages": "Ages 2 to 6",
+"body": [
+"in the Main Library.",
+"After the stories comes a game about reindeer, more activities and a craft. It is meant for 2 to 6 year olds, and the library tags it with the categories early literacy, storytime and craft, and registration is not required. Preschoolers who enjoy moving around and bringing home something they made will like it. Additional storytimes run through the week, so you can pair this one with borrowing books. The Main Library is at 101 4th Street North in downtown Fargo."
+],
+"tip": "Best for ages 2 to 6. You do not need to register.",
+"host": [
+"Fargo Public Library",
+"https://fargond.gov/city-government/departments/library/calendar-of-events/event-detail?id=6a7cc0cc33e1122b5f9ed2fa&index=0"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Reindeer Storytime Fun and Crafts in Fargo",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Main Library, 101 4th St N, Fargo, ND 58102",
+"from": "/christmas-events/fargo-nd"
+},
+{
+"slug": "santa-fly-in-fargo-nd",
+"raw_name": "Santa Fly-In 2026",
+"town": "Fargo",
+"tag": "Santa visit",
+"venue": "Fargo Air Museum",
+"street": "1609 19th Ave N",
+"loc": "Fargo",
+"zip": "58102",
+"d": [
+[
+"2026-12-12",
+"09:30",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9:30 am to noon",
+"cost": "Regular museum admission: adult $15, student, military, veteran or senior $12, child 5 to 11 $10, ages 4 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"Doors swing wide at 9:30 a.m., with Santa expected around 10 a.m., though the museum can&rsquo;t rule out flight delays.",
+"Children can pose for a picture with Santa and tell the elves in his workshop what they hope to find under the tree. You do not need to register in advance. Regular museum admission applies, and members get in free. Adults pay $15; students, military, veterans and seniors pay $12; children 5 to 11 pay $10; children 4 and younger enter free. Take time to look at the museum&rsquo;s aircraft displays while you are there."
+],
+"tip": "Santa&rsquo;s landing time hinges on flying weather, so be there when the doors open. Pre-registration is not needed.",
+"host": [
+"Fargo Air Museum",
+"https://fargoairmuseum.org/calendar/santaflyin-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Fly-In in Fargo",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1609 19th Ave N, Fargo, ND 58102",
+"from": "/christmas-events/fargo-nd"
+},
+{
+"slug": "stories-with-santa-at-west-acres-fargo-nd",
+"raw_name": "Stories with Santa at West Acres",
+"town": "Fargo",
+"tag": "Story time with Santa",
+"venue": "West Acres Regional Shopping Center",
+"street": "3902 13th Ave S",
+"loc": "Fargo",
+"zip": "58103",
+"d": [
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+]
+],
+"when": "Sat November 28 and Fri December 18, 2026, 9:30 am",
+"cost": "Not stated on the page",
+"free": false,
+"ages": "Young children",
+"body": [
+"Stories with Santa starts at 9:30 a.m. on Saturday, Nov 28, 2026, in the Aquarium Court at West Acres, 3902 13th Ave S in Fargo. Santa reads some of his favorite stories, then kids do a craft. A second session is set for Dec 18.",
+"The mall&rsquo;s page does not list a price, an age range or whether you need to register, so treat it as a drop-in and check westacres.com if you are bringing a group. West Acres is open 10 a.m. to 8 p.m. on Nov 28, so you can shop after the craft, though the 9:30 start is before the stores open."
+],
+"tip": "No price was listed on the event page. Photos with Santa are a separate experience.",
+"host": [
+"West Acres",
+"https://westacres.com/events/stories-with-santa//?type=event"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Stories with Santa at West Acres in Fargo",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3902 13th Ave S, Fargo, ND 58103",
+"from": "/christmas-events/fargo-nd"
+},
+{
+"slug": "window-wonderland-fargo-nd",
+"raw_name": "2026 Window Wonderland",
+"town": "Fargo",
+"tag": "Holiday lights",
+"venue": "Downtown Community Partnership, Downtown Fargo",
+"street": "Fargo",
+"loc": "Fargo",
+"zip": "58102",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2026-12-13"
+]
+],
+"when": "Friday, November 20, 2026 to Sunday, December 13, 2026",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Window Wonderland returns to Downtown Fargo from Friday, November 20 through Sunday, December 13. Local businesses turn their storefronts into festive holiday displays, and visitors are invited to bundle up, grab something warm to sip and stroll downtown to take it all in.",
+"The event page lists a voting component that runs for the same dates, so families can pick a favorite window as they walk. It is free to stroll, and the dates include the Xcel Energy Holiday Lights Parade on Saturday, December 5, which is a natural way to combine two downtown outings. The Downtown Community Partnership site has a map of participating businesses."
+],
+"tip": "Dress warmly for the walk. Check the Downtown Community Partnership site for the business map and voting links.",
+"host": [
+"Downtown Community Partnership",
+"https://www.downtownfargo.com/events/2026-window-wonderland"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "2026 Window Wonderland in Fargo",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Fargo, ND 58102",
+"from": "/christmas-events/fargo-nd"
+},
+{
+"slug": "skate-with-santa-west-fargo-nd",
+"raw_name": "Skate with Santa",
+"town": "West Fargo",
+"tag": "Santa visit",
+"venue": "Essentia Health Plaza at The Lights",
+"street": "3150 Sheyenne St",
+"loc": "West Fargo",
+"zip": "58078",
+"d": [
+[
+"2026-12-15",
+"16:00",
+"18:00",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 4 to 6 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families are invited to bring their skates, say hello to Santa and skate to favorite Christmas songs. Free cookies and hot chocolate are served while supplies last.",
+"The event is free and runs from 4 to 6 pm on Tuesday, December 15. Families without their own skates can rent a pair at the plaza. The early evening timing works well for school-age kids, and the whole family is welcome, whether everyone skates or some just come to visit Santa and enjoy a cup of cocoa. Questions can go to West Fargo Parks at 701-433-5360, and the plaza is at 3150 Sheyenne Street."
+],
+"tip": "Bring your own skates if you have them, or plan for rentals. Cookies and cocoa are first come, first served.",
+"host": [
+"West Fargo Parks",
+"https://www.westfargond.gov/Calendar.aspx?EID=8446"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Skate with Santa in West Fargo",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3150 Sheyenne St, West Fargo, ND 58078",
+"from": "/christmas-events/west-fargo-nd"
+}
+]
+}

@@ -1,0 +1,10 @@
+{
+"checked": "2026-12-10",
+"_": "Dec 10 2026 host recheck (recheck_hosts.py, one host every 3 seconds, raw in recheck_raw.json), then a pass in our own Chrome tab over every page the script could not read or found without every date: Old Mesilla carols (Visit Las Cruces: December 24, 2026, Price: Free), Skate Dona Ana (now skatedonaana.com: November 20, 2026 to February 15, 2027, $11 with skates), Christmas on the Pecos boats and train (nightly November 27 to December 31, closed December 24, departure times and prices as on the cards), the Santa Fe library gingerbread page (Saturday, December 12, 2 to 3:30 pm; the page is that one session), La Luz de las Noches (December 17 to 31, closed 24 and 25, 4:30 to 7:30 pm), Las Posadas (Santa Fe Fiesta Council: December 13, 5:30 to 7 pm), the Canyon Road Farolito Walk (Christmas Eve, from sundown), River of Lights (November 28, 2026 to January 3, 2027, 5 to 10 pm, $21 and $12), Edgewood's Ornament Decorating (December 12, 11 am) and Santa Paws in Rio Rancho (December 19, 10 am to 2 pm). Carried: Fort Selden's Noche de las Luminarias (the state's ticket page answers an error) and Pablo's Holiday Express (Sky Railway's calendar draws its dates later; the ride page on our train guide carries them). Free was read in context: Las Posadas, the Farolito Walk, Edgewood's ornament program and Santa Paws never say free on the host; Old Mesilla's carols do.",
+"dropped": {},
+"carried": ["fort-selden-noches-de-las-luminarias-radium-springs-nm", "pablos-holiday-express-at-sky-railway-lamy-nm"],
+"no_free": ["ornament-decorating-at-edgewood-community-library-nm", "santa-paws-and-mrs-claws-holiday-pet-event-rio-rancho-nm", "50th-annual-las-posadas-on-the-santa-fe-plaza-nm", "christmas-eve-farolito-walk-on-canyon-road-santa-fe-nm"],
+"hosts": {
+"skate-dona-ana-las-cruces-nm": ["Skate Dona Ana", "https://www.skatedonaana.com/"]
+}
+}

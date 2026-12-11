@@ -77,6 +77,8 @@
 // full) it moves into More.
 const PRIMARY = ["/christmas-train-rides", "/christmas-events-for-kids", "/experiences", "/christmas-eve-tracker", "/best-christmas-gifts-for-kids"];
 const XP = { href: "/experiences", label: "Christmas Experiences" };
+// The ad-free pass sale's last day, Pacific time (the /ad-free sale banner ends at 2026-12-11T00:00 -08:00)
+export const SALE_LAST = ["2026-12-10T00:00:00-08:00", "2026-12-11T00:00:00-08:00"];
 
 /* Steady header: shared by the header layer (c = "rtt-hn") and hnSteady (c = "rtt-hs"). See the note above. */
 const STEADY_CSS = (c) => `html.${c} header#header{margin-top:calc(-1*var(--rtt-hn-off,0px))!important}
@@ -179,6 +181,15 @@ ${STEADY_CSS("rtt-hn")}.rtt-hn-ft{display:flex;flex-wrap:wrap;justify-content:ce
 @media (prefers-reduced-motion:reduce){.rtt-hn-more>button:after,html.rtt-hn #header .rtt-ss-btn--m{transition:none!important}}
 /* Remove Ads (Dec 9 2026): never for a pass holder */
 html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af{display:none!important}
+/* Ends today (Dec 10 2026, Matt: "update ads free header to include ends today on mobile and desktop"): on the sale's last
+   day (SALE_LAST, Pacific time, the same end as the /ad-free sale banner) both Remove Ads links carry "Ends today": a red tag
+   after the header link (in the centre row from 1400px, where the row has room for it; it is 1,197px with the tag) and the More/phone menu link, and " · Ends today" in the phone strip. It is drawn with CSS from the
+   class rtt-sale-last, so it leaves on its own at midnight and the links' own words do not change. */
+html.rtt-sale-last .rtt-hn-af a:after{content:"Ends today";display:inline-block;margin-left:6px;padding:3px 7px;border-radius:999px;background:#b8443a;color:#fff;font:800 11px/1 Nunito,system-ui,sans-serif;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
+html.rtt-sale-last .rtt-hn-af .header-menu-nav-item-content:after{content:"Ends today";display:inline-block;margin-left:8px;padding:4px 8px;border-radius:999px;background:#b8443a;color:#fff;font:800 12px/1 Nunito,system-ui,sans-serif;vertical-align:3px;white-space:nowrap}
+html.rtt-sale-last .rtt-hn-af a:has(.header-menu-nav-item-content):after{content:none}
+@media (max-width:1399px){html.rtt-sale-last #header .header-display-desktop .header-nav-list>.rtt-hn-af>a:after{content:none}}
+html.rtt-sale-last .rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0Ends today";color:#f2c14e;font-weight:800;white-space:nowrap}
 html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
 @media (min-width:800px) and (max-width:919px){html.rtt-hn #header .rtt-hn-xp-row{display:none!important}html.rtt-hn #header .rtt-hn-pop .rtt-hn-xp-more{display:block!important}}
 @media (max-width:1199px){html.rtt-hn #header .header-display-desktop .rtt-hn-cx{display:none}}
@@ -186,6 +197,7 @@ html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
 if(w.__rttHn)return;w.__rttHn=1;
 var R=d.documentElement,PRIMARY=${JSON.stringify(PRIMARY)};
 R.classList.add("rtt-hn");
+try{var SL=${JSON.stringify(SALE_LAST)}.map(Date.parse),now=Date.now();if(now>=SL[0]&&now<SL[1])R.classList.add("rtt-sale-last")}catch(e){}
 function path(a){try{return new URL(a.getAttribute("href")||"",location.href).pathname.replace(/\\/+$/,"")}catch(e){return ""}}
 function kind(it){var a=it.querySelector("a");if(!a)return "";var p=path(a);if(/christmas-live/.test(p))return "live";if(PRIMARY.indexOf(p)>=0)return "main";if(it.classList.contains("user-accounts-link"))return "skip";return "more"}
 function track(n,o){try{w.gtag&&w.gtag("event",n,o||{})}catch(e){}}

@@ -1,0 +1,28 @@
+{
+ "st": "me",
+ "state": "Maine",
+ "publish_day": "2026-12-11",
+ "_publish_day": "The coordinator publishes after Matt runs the SQL tonight, so cards that end on December 10 are left off and the gate checks against December 11.",
+ "neighbors": ["New Hampshire"],
+ "recheck": "recheck.json",
+ "guides": {
+  "maine": {
+   "file": "pages/maine-guide.html",
+   "path": "/maine-events/best-christmas-activities",
+   "head": "christmas events maine",
+   "wk_head": "christmas events this weekend maine",
+   "h1": "Christmas Events in Maine for Kids, Families and Couples (2026): Portland, Boothbay Harbor, Kennebunkport and Kittery"
+  }
+ },
+ "existing_heads": {
+  "polar express maine": "/christmas-events/the-polar-express-train-ride-portland-me",
+  "christmas train maine": "/blog/christmas-train-ride-maine",
+  "villages of light damariscotta": "/christmas-events/villages-of-light-parade-of-lights-damariscotta-me"
+ },
+ "new_events": [],
+ "towns": ["bangor", "boothbay", "kittery", "portland"],
+ "merge": {"/maine-events/best-christmas-activities": ["bangor", "boothbay", "kittery", "portland"]},
+ "compare_dirs": ["tools/regions/ma/pages"],
+ "allow_magic": [],
+ "allow_names": []
+}

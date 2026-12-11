@@ -194,6 +194,8 @@ import eastValleyAz from "./east-valley-az.js";
 import westValleyAz from "./west-valley-az.js";
 import arizonaAz from "./arizona-az.js";
 import utahUt from "./utah-ut.js";
+import nevadaNv from "./nevada-nv.js";
+import idahoId from "./idaho-id.js";
 // Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
@@ -214,6 +216,8 @@ import louisianaLa from "./louisiana-la.js";
 import fairfieldCountyCt from "./fairfield-county-ct.js";
 import newHavenShorelineCt from "./new-haven-shoreline-ct.js";
 import connecticutCt from "./connecticut-ct.js";
+import northwestArkansasAr from "./northwest-arkansas-ar.js";
+import arkansasAr from "./arkansas-ar.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
@@ -224,6 +228,23 @@ import lexingtonAreaKy from "./lexington-area-ky.js";
 import kentuckyKy from "./kentucky-ky.js";
 import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
+import wyomingWy from "./wyoming-wy.js";
+import westVirginiaWv from "./west-virginia-wv.js";
+import maineMe from "./maine-me.js";
+import vermontVt from "./vermont-vt.js";
+import mississippiMs from "./mississippi-ms.js";
+import newMexicoNm from "./new-mexico-nm.js";
+import lincolnNe from "./lincoln-ne.js";
+import nebraskaNe from "./nebraska-ne.js";
+import southDakotaSd from "./south-dakota-sd.js";
+import northDakotaNd from "./north-dakota-nd.js";
+import montanaMt from "./montana-mt.js";
+import hawaiiHi from "./hawaii-hi.js";
+
+import alaskaAk from "./alaska-ak.js";
+import newHampshireNh from "./new-hampshire-nh.js";
+import delawareDe from "./delaware-de.js";
+import rhodeIslandRi from "./rhode-island-ri.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -423,3 +444,39 @@ import iowaIa from "./iowa-ia.js";
 WK_CITIES.push(quadCitiesIa, cedarRapidsIowaCityIa, iowaIa);
 // Dec 10 2026: the Utah state guide (docs/utah-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(utahUt);
+// Dec 10 2026: the Nevada state guide (docs/nevada-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(nevadaNv);
+// Dec 10 2026: the Mississippi state guide (docs/mississippi-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(mississippiMs);
+// Dec 10 2026: the New Mexico state guide (docs/new-mexico-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(newMexicoNm);
+// Dec 10 2026: Nebraska, the Lincoln guide and the state guide (docs/nebraska-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(lincolnNe, nebraskaNe);
+// Dec 10 2026: South Dakota, the state guide (docs/south-dakota-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(southDakotaSd);
+// Dec 10 2026: North Dakota, the state guide (docs/north-dakota-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northDakotaNd);
+// Dec 10 2026: Montana, the state guide (docs/montana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(montanaMt);
+// Dec 10 2026: Arkansas (state autopilot): the Fayetteville and Northwest Arkansas guide and the state guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northwestArkansasAr, arkansasAr);
+// Dec 10 2026: the Idaho state guide (docs/idaho-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(idahoId);
+// Dec 10 2026: Wyoming, the state guide (docs/wyoming-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(wyomingWy);
+// Dec 10 2026: the Hawaii state guide (docs/hawaii-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(hawaiiHi);
+// Dec 10 2026: the Alaska state guide (docs/alaska-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(alaskaAk);
+// Dec 10 2026: the New Hampshire state guide (docs/new-hampshire-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(newHampshireNh);
+// Dec 10 2026: the Delaware state guide (docs/delaware-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(delawareDe);
+// Dec 10 2026: the Rhode Island state guide (docs/rhode-island-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(rhodeIslandRi);
+// Dec 10 2026: the West Virginia state guide (docs/west-virginia-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(westVirginiaWv);
+// Dec 10 2026: the Maine state guide (docs/maine-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(maineMe);
+// Dec 10 2026: the Vermont state guide (docs/vermont-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(vermontVt);

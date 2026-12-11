@@ -1,0 +1,11 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_raw.json, one host every 3 seconds, then each flag read by hand). Astronaut Santa Day (events_extra.json) was read on starhop.com the same day.",
+ "dropped": {},
+ "carried": ["inn-to-inn-cookie-tour-jackson-nh"],
+ "no_free": ["family-polar-express-party-manchester-nh", "kids-holiday-tea-party-manchester-nh"],
+ "dates": {
+  "family-polar-express-party-manchester-nh": {"drop": ["2026-12-11"], "why": "the library's page lists only Saturday, December 12, 10 to 11 am"},
+  "cocoa-and-cookies-with-santa-north-conway-nh": {"drop": ["2026-12-18"], "why": "Cranmore's page lists only Saturday, December 19, 4:30 to 6:30 pm"}
+ }
+}

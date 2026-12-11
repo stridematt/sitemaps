@@ -1,0 +1,550 @@
+{
+"/west-virginia-events/best-christmas-activities": [
+{
+"slug": "charleston-christmas-parade-wv",
+"raw_name": "Charleston Christmas Parade",
+"town": "Charleston",
+"tag": "Holiday parade",
+"venue": "City of Charleston, Downtown Charleston (route to be announced)",
+"street": "Charleston",
+"loc": "Charleston",
+"zip": "25301",
+"d": [
+[
+"2026-12-10",
+"19:00",
+"",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 7 pm",
+"cost": "Not stated",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Charleston Christmas Parade is one of the capital city&rsquo;s favorite holiday traditions, and the city has set the 2026 parade for Thursday evening, December 10, with step off at 7 pm. The evening start means floats and lights are seen after dark, which makes it a festive outing for families with kids.",
+"Organizations, businesses and community groups can apply to take part through November 30, 2026 at 5 pm, and the city has posted parade guidelines and road closure information on its parade page. The parade lineup and a Know Before You Go guide for spectators are listed as not yet released. Questions can be sent to the city&rsquo;s Special Events team at SpecialEvents@cityofcharleston.org."
+],
+"tip": "Check the Parade Route and Street Closures link on the city page before you go, and stay until the end: Santa rides last.",
+"host": [
+"City of Charleston",
+"https://www.charlestonwv.gov/node/1402"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Charleston Christmas Parade",
+"ty": "parade",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Charleston, WV 25301",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "cirque-dreams-holidaze-charleston-wv",
+"raw_name": "Cirque Dreams Holidaze",
+"town": "Charleston",
+"tag": "Holiday show",
+"venue": "Clay Center for the Arts and Sciences of West Virginia",
+"street": "1 Clay Square",
+"loc": "Charleston",
+"zip": "25301",
+"d": [
+[
+"2026-12-16",
+"19:00",
+"20:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 7 to 8:30 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Aerial acts, jugglers, acrobats, singers and dancers follow Clara into the world of Holidaze on Christmas Eve."
+],
+"tip": "The show runs about 90 minutes and starts at 7 pm, so plan for a late night with little ones. Tickets are sold through the Clay Center.",
+"host": [
+"Clay Center for the Arts and Sciences of West Virginia",
+"https://theclaycenter.org/events/cirque-dreams-holidaze-121626"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cirque Dreams Holidaze in Charleston",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Clay Square, Charleston, WV 25301",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "early-explorers-winter-story-times-charleston-wv",
+"raw_name": "Early Explorers: winter story times",
+"town": "Charleston",
+"tag": "Holiday story time",
+"venue": "Clay Center",
+"street": "Avampato Discovery Museum, One Clay Square",
+"loc": "Charleston",
+"zip": "25301",
+"d": [
+[
+"2026-12-04",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-11",
+"11:00",
+"12:00",
+""
+],
+[
+"2026-12-18",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Fri December 4, Fri December 11 and Fri December 18, 2026, 11 am to noon",
+"cost": "Free with museum admission",
+"free": true,
+"ages": "Ideal for ages 1 to 6, all welcome",
+"body": [
+"In December the featured books are Penguin and Pinecone by Salina Yoon on December 4, Frosty the Snowman by Diane Muldrow on December 11, and Footprints in the Snow by Cynthia Benjamin on December 18.",
+"On December 4, for example, children hear about friendship and kindness and then twist pipe cleaners into pinecones. Sessions are ideal for ages 1 to 6, though everyone is welcome, and they are free with museum admission. The Clay Center lists a morning session at 11 am and an afternoon session each Friday. The museum warns that sessions may not run on days with special events, so ask the box office on arrival."
+],
+"tip": "Sessions can be skipped on days with special events, so check with the box office when you arrive. Admission to the museum applies.",
+"host": [
+"Clay Center for the Arts &amp; Sciences of West Virginia",
+"https://www.theclaycenter.org/events/early-explorers-120426-am"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Early Explorers: winter story times in Charleston",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Avampato Discovery Museum, One Clay Square, Charleston, WV 25301",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "family-gingerbread-workshop-charleston-wv",
+"raw_name": "Family Gingerbread Workshop",
+"town": "Charleston",
+"tag": "Holiday crafts",
+"venue": "Clay Center",
+"street": "Avampato Discovery Museum, 1 Clay Square",
+"loc": "Charleston",
+"zip": "25301",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to noon",
+"cost": "Pre-registration required",
+"free": false,
+"ages": "Families",
+"body": [
+"Each registration includes a pre-assembled gingerbread house plus all the candy and icing needed to decorate it, so there is nothing to bring except creativity. Light refreshments and holiday music set the mood while families work on their houses together.",
+"The workshop runs from 10 am to noon in the Avampato Discovery Museum, and pre-registration is required. The museum notes that registration details are not posted yet, so check the event page for when sign-ups open. Santa Saturday follows at noon in the same building, which makes it easy to carry a finished gingerbread house straight over to meet Santa. Museum and cafe hours on Saturdays are 10 am to 5 pm."
+],
+"tip": "Registration had not opened yet when checked, so watch the event page and sign up early.",
+"host": [
+"Clay Center for the Arts &amp; Sciences of West Virginia",
+"https://www.theclaycenter.org/events/family-gingerbread-workshop-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Family Gingerbread Workshop in Charleston",
+"ty": "crafts market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Avampato Discovery Museum, 1 Clay Square, Charleston, WV 25301",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "hurricane-christmas-parade-wv",
+"raw_name": "Hurricane Christmas Parade",
+"town": "Hurricane",
+"tag": "Holiday parade",
+"venue": "Hurricane Bridge Park to Main Street",
+"street": "Midland Trail and Main Street",
+"loc": "Hurricane",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 12 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"It lines up at Hurricane Bridge Park on Midland Trail and ends at First Baptist Church on Main Street."
+],
+"tip": "Step-off is at noon and the route finishes on Main Street, so pick a spot along Main Street before then.",
+"host": [
+"City of Hurricane",
+"https://hurricanewv.com/event/christmas-parade-december-13-2025"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Hurricane Christmas Parade",
+"ty": "parade",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Midland Trail and Main Street, Hurricane, WV ",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "santa-house-at-roadside-park-st-albans-wv",
+"raw_name": "Santa House at Roadside Park",
+"town": "St. Albans",
+"tag": "Santa visit",
+"venue": "Roadside Park",
+"street": "612 MacCorkle Ave",
+"loc": "St. Albans",
+"zip": "25177",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"",
+"2026-12-23"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (nightly), 6 to 9 pm",
+"cost": "Free (bring your own camera)",
+"free": true,
+"ages": "All ages",
+"body": [
+"It sits at 612 to 736 MacCorkle Avenue in St. Albans, across from Kroger, and runs alongside the city&rsquo;s Festival of Lights drive-through display.",
+"Families take their own pictures with Santa, so bring a phone or camera. The festival website lists the Santa House together with its hours, and it does not mention a fee. You can pair the visit with the drive-through lights in St. Albans City Park, which are open the same hours. Since this is outdoors in December, dress warmly."
+],
+"tip": "Bring your own camera or phone because families take their own photos. Dress for the cold.",
+"host": [
+"City of St. Albans",
+"https://salights.com/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa House at Roadside Park in St. Albans",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "612 MacCorkle Ave, St. Albans, WV 25177",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "santa-saturday-charleston-wv",
+"raw_name": "Santa Saturday",
+"town": "Charleston",
+"tag": "Santa visit",
+"venue": "Clay Center",
+"street": "Avampato Discovery Museum, 1 Clay Square",
+"loc": "Charleston",
+"zip": "25301",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 2 pm",
+"cost": "Free with museum admission",
+"free": true,
+"ages": "All ages",
+"body": [
+"The museum describes it as a festive family day where little ones can see Santa up close, tell him their holiday wishes and make a few memories, so plan on bringing a camera for photos.",
+"The visit is free with regular museum admission, which means the rest of the Avampato Discovery Museum is open to explore before or after meeting Santa. The same morning, the museum hosts its Family Gingerbread Workshop from 10 am to noon, which requires separate pre-registration, so families can make a full holiday day of it. The Charleston Ballet and West Virginia Symphony also perform The Nutcracker in the Clay Center&rsquo;s hall that weekend."
+],
+"tip": "Museum hours are 10 am to 5 pm on Saturdays. Pair it with the gingerbread workshop that morning if you can get a spot.",
+"host": [
+"Clay Center for the Arts &amp; Sciences of West Virginia",
+"https://www.theclaycenter.org/events/santa-saturday"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa Saturday in Charleston",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Avampato Discovery Museum, 1 Clay Square, Charleston, WV 25301",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "saturday-afternoon-matinee-rudolph-belle-wv",
+"raw_name": "Saturday Afternoon Matinee: \"Rudolph\"",
+"town": "Belle",
+"tag": "Holiday show",
+"venue": "Riverside Public Library",
+"street": "1 Warrior Way, Suite 104",
+"loc": "Belle",
+"zip": "25015",
+"d": [
+[
+"2026-12-19",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 1 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages, families",
+"body": [
+"The library invites families to watch for Rudolph&rsquo;s bright nose as he leads Santa&rsquo;s sleigh.",
+"Guests are asked to bring their own pillow and blanket so everyone can get comfortable. The library will serve popcorn and juice, cocoa or water. The program is listed for all ages and families. As with other library events, staff cannot guarantee that food has not touched tree nuts, soy or other allergens, and programs can be rescheduled in bad weather. Questions can go to the library at (304) 949-2400."
+],
+"tip": "Bring a pillow and blanket for each child. The library cannot guarantee snacks are allergen free.",
+"host": [
+"Kanawha County Public Library",
+"https://www.kcpls.org/event/monday-morning-movie-rudolph-80891"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Saturday Afternoon Matinee: \"Rudolph\" in Belle",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1 Warrior Way, Suite 104, Belle, WV 25015",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "the-nutcracker-presented-by-charleston-ballet-and-wv-symphony-wv",
+"raw_name": "The Nutcracker presented by Charleston Ballet and WV Symphony",
+"town": "Charleston",
+"tag": "Holiday show",
+"venue": "Clay Center for the Arts & Sciences",
+"street": "One Clay Square",
+"loc": "Charleston",
+"zip": "25301",
+"d": [
+[
+"2026-12-11",
+"19:30",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"",
+""
+],
+[
+"2026-12-12",
+"19:30",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7:30 pm to 9 pm; Saturday, December 12, 2026, 1 pm; Saturday, December 12, 2026, 7:30 pm",
+"cost": "Ticketed, see Clay Center box office",
+"free": false,
+"ages": "Audiences of all ages",
+"body": [
+"Shows take place on Friday, December 11, at 7:30 PM, and on Saturday, December 12, with both an afternoon and an evening performance.",
+"Clara heads off on an enchanted Christmas Eve journey that brings her to soldiers, gingersnaps, snowflake dancers and the Land of Sweets, where the Sugar Plum Fairy waits. The symphony plays Tchaikovsky&rsquo;s music live, and the production has complete costumes and a full stage setup. The Clay Center calls the show a seasonal tradition for viewers of every age. Purchase tickets from the Clay Center box office; the event also connects to the center&rsquo;s Wonder Season Passport."
+],
+"tip": "The Saturday 1 pm show is the friendliest time slot for younger kids. Purchase tickets from the Clay Center.",
+"host": [
+"Clay Center for the Arts &amp; Sciences of West Virginia",
+"https://www.theclaycenter.org/events/the-nutcracker-show-121126"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker presented by Charleston Ballet and WV Symphony",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "One Clay Square, Charleston, WV 25301",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "winter-wonderlabs-charleston-wv",
+"raw_name": "Winter WonderLabs",
+"town": "Charleston",
+"tag": "Holiday crafts",
+"venue": "Clay Center",
+"street": "Avampato Discovery Museum, One Clay Square",
+"loc": "Charleston",
+"zip": "25301",
+"d": [
+[
+"2026-12-26",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-28",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-29",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-30",
+"10:00",
+"17:00",
+""
+]
+],
+"when": "Sat December 26, Mon December 28, Tue December 29 and Wed December 30, 2026, 10 am to 5 pm",
+"cost": "Free with museum admission",
+"free": true,
+"ages": "Families",
+"body": [
+"Winter WonderLabs offers families an activity during the holiday school break at the museum of the Clay Center. On December 26, 28, 29 and 30, 2026, a lab starts at 11:00 AM, 1:00 PM and 3:00 PM daily, and the museum welcomes visitors from 10 AM to 5 PM.",
+"Each lab is a hands-on family workshop with its own theme: Arctic Art on December 26, Polar Polymers on December 28, Frosty Forms on December 29 and Frozen Biology on December 30. Labs are drop in, so nobody needs to sign up ahead, and the event costs nothing beyond museum admission. It is a handy choice for the days following Christmas, once many other holiday events are over."
+],
+"tip": "Pick the day by theme: igloo building on Dec 29, blubber glove and snow globes on Dec 30. You will need museum admission.",
+"host": [
+"Clay Center for the Arts &amp; Sciences of West Virginia",
+"https://www.theclaycenter.org/events/winter-wonder-labs-122826"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter WonderLabs in Charleston",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Avampato Discovery Museum, One Clay Square, Charleston, WV 25301",
+"from": "/christmas-events/charleston-wv"
+},
+{
+"slug": "christmas-express-a-magical-holiday-adventure-princeton-wv",
+"raw_name": "Christmas Express: A Magical Holiday Adventure",
+"town": "Princeton",
+"tag": "Santa visit",
+"venue": "Princeton Railroad Museum",
+"street": "99 Mercer St",
+"loc": "Princeton",
+"zip": "24740",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am (This listing is for the 11:00 a.m. session. No end time is listed.)",
+"cost": "$35 per ticket",
+"free": false,
+"ages": "All ages",
+"body": [
+"Children meet Santa and a railroad conductor, explore the museum, complete a Christmas scavenger hunt and have hot cocoa and cookies. Each child gets a Christmas plush with a choice of pajamas or a conductor outfit for it, and Santa hands out a gift before the end.",
+"This session is Saturday, December 12, 2026, at 11:00 a.m. at 99 Mercer Street. The Christmas Express Ticket is $35 and includes museum admission; the $45 Junior Conductor Package adds a conductor hat for your child and a take-home ornament paint kit. Seats are limited and registrations are non-refundable."
+],
+"tip": "Kids are encouraged to come in Christmas pajamas, so dress them before you leave home. Note that this event meets at the Railroad Museum at 99 Mercer Street, not at the Hammer &amp; Stain studio at 851 Mercer Street.",
+"host": [
+"Princeton Hammer &amp; Stain",
+"https://www.hammerandstainprinceton.com/collections/princeton-studio/products/12-12-26-christmas-express-a-magical-holiday-adventure-11-00-am"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Express: A Magical Holiday Adventure in Princeton",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "99 Mercer St, Princeton, WV 24740",
+"from": "/christmas-events/princeton-wv"
+},
+{
+"slug": "the-nutcracker-at-ohio-university-eastern-wheeling-wv",
+"raw_name": "The Nutcracker at Ohio University Eastern",
+"town": "Wheeling",
+"tag": "Holiday show",
+"venue": "Ohio University Eastern",
+"street": "1330 National Rd",
+"loc": "Wheeling",
+"zip": "26003",
+"d": [
+[
+"2026-12-10",
+"19:00",
+"",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 7 pm (One performance; no end time listed)",
+"cost": "$20 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Young dancers in full costume play the flowers, snowflakes, fairies and an army of mice, all set to Tchaikovsky&rsquo;s music.",
+"The performance is Thursday, December 10, 2026, at 7:00 pm. Tickets are $20 per person and can be bought online through Oglebay Institute or by calling 304-242-7700. The event page names the campus but gives no street address or end time."
+],
+"tip": "A 7:00 pm curtain on a school night makes for a late evening, so this one suits older children better than toddlers. Confirm the campus address and the hall with Oglebay Institute when you book, because the event page does not spell them out.",
+"host": [
+"Oglebay Institute",
+"https://oionline.com/events/o-i-s-school-of-dance-presents-the-nutcracker-at-ohio-university-eastern/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker at Ohio University Eastern in Wheeling",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1330 National Rd, Wheeling, WV 26003",
+"from": "/christmas-events/wheeling-wv"
+},
+{
+"slug": "the-nutcracker-at-towngate-theatre-wheeling-wv",
+"raw_name": "The Nutcracker at Towngate Theatre",
+"town": "Wheeling",
+"tag": "Holiday show",
+"venue": "Towngate Theatre",
+"street": "1330 National Rd",
+"loc": "Wheeling",
+"zip": "26003",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Fri December 18 (7 pm), Sat December 19 (7 pm), Sun December 20 (3 pm) and Sun December 20 (7 pm), 2026 (Four performances; December 18 is the MUTTcracker benefit night)",
+"cost": "$20",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Friday performance is billed as the MUTTcracker, a benefit night for the Ohio County Animal Shelter.",
+"Shows are at 7:00 pm on Friday, December 18 and Saturday, December 19, 2026, and at 3:00 pm and 7:00 pm on Sunday, December 20. Tickets are $20, or $25 for the December 18 MUTTcracker, with $5 from each of those tickets going to the shelter. Tickets are sold through Oglebay Institute."
+],
+"tip": "The 3:00 pm show on Sunday, December 20 is the only matinee, which makes it the easiest pick for younger children with early bedtimes. Book that one first if it is the performance your family needs.",
+"host": [
+"Oglebay Institute",
+"https://oionline.com/events/oglebay-institute-school-of-dance-presents-the-nutcracker/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker at Towngate Theatre in Wheeling",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1330 National Rd, Wheeling, WV 26003",
+"from": "/christmas-events/wheeling-wv"
+}
+]
+}

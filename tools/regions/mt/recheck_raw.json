@@ -1,0 +1,597 @@
+{
+"a-christmas-carol-billings-mt": {
+"url": "https://www.albertabairtheater.org/shows/a-christmas-carol/",
+"code": "200",
+"len": 2767,
+"up": [
+"2026-12-14"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Christmas Carol in Billings",
+"g": "/christmas-events/billings-mt"
+},
+"billings-community-band-winter-concert-mt": {
+"url": "https://www.visitbillings.com/events/billings-community-band-winter-concert/",
+"code": "200",
+"len": 1769,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Billings Community Band Winter Concert",
+"g": "/christmas-events/billings-mt"
+},
+"christmasville-at-oscars-park-billings-mt": {
+"url": "https://visitmt.com/events/christmasville-at-oscars-park-55363",
+"code": "200",
+"len": 9416,
+"up": [
+"2026-11-20",
+"2027-01-03"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmasville at Oscar&rsquo;s Park in Billings",
+"g": "/christmas-events/billings-mt"
+},
+"holiday-nights-at-zoomontana-billings-mt": {
+"url": "https://www.visitbillings.com/events/holiday-nights/",
+"code": "200",
+"len": 2027,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Nights at ZooMontana in Billings",
+"g": "/christmas-events/billings-mt"
+},
+"holiday-playapalooza-billings-mt": {
+"url": "https://www.visitbillings.com/events/holiday-playapalooza/",
+"code": "200",
+"len": 1961,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Playapalooza in Billings",
+"g": "/christmas-events/billings-mt"
+},
+"winter-concert-with-big-sky-chorus-billings-mt": {
+"url": "https://billings.librarycalendar.com/event/big-sky-chorus-performance-38571",
+"code": "200",
+"len": 1223,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Concert with Big Sky Chorus. in Billings",
+"g": "/christmas-events/billings-mt"
+},
+"winter-concert-with-slainte-billings-mt": {
+"url": "https://billings.librarycalendar.com/event/winter-concert-slainte-39573",
+"code": "200",
+"len": 1562,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter Concert with Slainte. in Billings",
+"g": "/christmas-events/billings-mt"
+},
+"winter-market-at-oscars-park-christmasville-billings-mt": {
+"url": "https://visitmt.com/events/winter-market-at-oscars-park-christmasville-55364",
+"code": "404",
+"len": 8861,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Winter Market at Oscar&rsquo;s Park Christmasville in Billings",
+"g": "/christmas-events/billings-mt"
+},
+"a-circus-carol-bozeman-mt": {
+"url": "https://downtownbozeman.org/event/a-circus-carol",
+"code": "200",
+"len": 2590,
+"up": [
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Circus Carol in Bozeman",
+"g": "/christmas-events/bozeman-mt"
+},
+"belgrade-holiday-hoopla-mt": {
+"url": "https://www.belgreatmt.org/hoopla",
+"code": "200",
+"len": 983,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Belgrade Holiday Hoopla",
+"g": "/christmas-events/bozeman-mt"
+},
+"belgrade-holiday-light-park-mt": {
+"url": "https://www.belgreatmt.org/lightpark",
+"code": "200",
+"len": 1677,
+"up": [
+"2026-11-24",
+"2027-01-08"
+],
+"hit": [
+"2026-11-24",
+"2027-01-08"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Belgrade Holiday Light Park",
+"g": "/christmas-events/bozeman-mt"
+},
+"belgrade-holiday-market-mt": {
+"url": "https://www.belgreatmt.org/holidaymarket",
+"code": "200",
+"len": 2940,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Belgrade Holiday Market",
+"g": "/christmas-events/bozeman-mt"
+},
+"bozeman-symphony-holiday-spectacular-mt": {
+"url": "https://bozemansymphony.org/holiday-spectacular-2026",
+"code": "200",
+"len": 5258,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [
+" pm Saturday, December 12, 2026 - 2:30 pm & 7:30 pm Sunday, December 13, 2026 - 2:30 pm - SOLD OUT! There is no pre-concert talk for this show Performed at Willson Auditorium $10 Student R"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Bozeman Symphony Holiday Spectacular",
+"g": "/christmas-events/bozeman-mt"
+},
+"bozeman-yule-festival-mt": {
+"url": "https://gallatincountyfairgrounds.com/event-469",
+"code": "200",
+"len": 1809,
+"up": [
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-18",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Bozeman Yule Festival",
+"g": "/christmas-events/bozeman-mt"
+},
+"christmas-on-ice-holiday-figure-skating-show-bozeman-mt": {
+"url": "https://gallatinice.org/schedule/upcoming-events",
+"code": "200",
+"len": 6846,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas on Ice Holiday Figure Skating Show in Bozeman",
+"g": "/christmas-events/bozeman-mt"
+},
+"homestead-holiday-at-museum-of-the-rockies-bozeman-mt": {
+"url": "https://museumoftherockies.org/signature-events/homestead-holiday",
+"code": "200",
+"len": 2763,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Homestead Holiday at Museum of the Rockies in Bozeman",
+"g": "/christmas-events/bozeman-mt"
+},
+"a-buzz-brass-christmas-great-falls-mt": {
+"url": "https://greatfallsmt.gov/Calendar.aspx?EID=2532&month=12&year=2026&day=10&calType=0",
+"code": "200",
+"len": 2778,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Buzz Brass Christmas in Great Falls",
+"g": "/christmas-events/great-falls-mt"
+},
+"a-charlie-brown-christmas-great-falls-theatre-company-mt": {
+"url": "https://greatfallstheatre.com/events/",
+"code": "200",
+"len": 1657,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Charlie Brown Christmas (Great Falls Theatre Company)",
+"g": "/christmas-events/great-falls-mt"
+},
+"great-falls-symphony-christmas-concert-mt": {
+"url": "https://www.gfsymphony.org/christmas",
+"code": "200",
+"len": 3143,
+"up": [
+"2026-12-20"
+],
+"hit": [
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Great Falls Symphony Christmas Concert",
+"g": "/christmas-events/great-falls-mt"
+},
+"guess-the-snowman-at-the-library-great-falls-mt": {
+"url": "https://greatfallslibrary.org/event/guess-the-snowman-activity-for-kids-in-december/",
+"code": "200",
+"len": 4266,
+"up": [
+"2026-12-01",
+"2026-12-31"
+],
+"hit": [
+"2026-12-01"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Guess the Snowman at the Library in Great Falls",
+"g": "/christmas-events/great-falls-mt"
+},
+"holiday-story-walk-in-gibson-park-great-falls-mt": {
+"url": "https://greatfallslibrary.org/event/holiday-story-walk-in-gibson-park-begins/",
+"code": "200",
+"len": 4451,
+"up": [
+"2026-12-03",
+"2027-01-05"
+],
+"hit": [
+"2026-12-03",
+"2027-01-05"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Holiday Story Walk in Gibson Park in Great Falls",
+"g": "/christmas-events/great-falls-mt"
+},
+"last-chance-christmas-bazaar-great-falls-mt": {
+"url": "https://www.cascadecountymt.gov/Calendar.aspx?EID=6248",
+"code": "200",
+"len": 1747,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Last Chance Christmas Bazaar in Great Falls",
+"g": "/christmas-events/great-falls-mt"
+},
+"raising-readers-holiday-party-with-santa-and-mrs-claus-great-falls-mt": {
+"url": "https://greatfallslibrary.org/event/raising-readers-holiday-party-featuring-free-portraits-with-santa-and-mrs-claus/",
+"code": "200",
+"len": 4861,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Raising Readers Holiday Party with Santa and Mrs. Claus in Great Falls",
+"g": "/christmas-events/great-falls-mt"
+},
+"tiann-lubkemans-electric-christmas-great-falls-mt": {
+"url": "https://greatfallsmt.gov/Calendar.aspx?EID=2533&month=12&year=2026&day=12&calType=0",
+"code": "200",
+"len": 4008,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Tiann Lubkeman&rsquo;s Electric Christmas in Great Falls",
+"g": "/christmas-events/great-falls-mt"
+},
+"disneys-frozen-the-musical-missoula-mt": {
+"url": "https://destinationmissoula.org/event/53404",
+"code": "200",
+"len": 15429,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Disney&rsquo;s Frozen The Musical in Missoula",
+"g": "/christmas-events/missoula-mt"
+},
+"downtown-carriage-rides-missoula-mt": {
+"url": "https://destinationmissoula.org/event/56342",
+"code": "200",
+"len": 15429,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Downtown Carriage Rides in Missoula",
+"g": "/christmas-events/missoula-mt"
+},
+"enchanted-christmas-village-huson-mt": {
+"url": "https://destinationmissoula.org/event/56213",
+"code": "200",
+"len": 15429,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Enchanted Christmas Village in Huson",
+"g": "/christmas-events/missoula-mt"
+},
+"garden-city-ballets-42nd-annual-nutcracker-missoula-mt": {
+"url": "https://destinationmissoula.org/event/56259",
+"code": "200",
+"len": 7169,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Garden City Ballet&rsquo;s 42nd Annual Nutcracker in Missoula",
+"g": "/christmas-events/missoula-mt"
+},
+"holiday-lantern-tours-missoula-mt": {
+"url": "https://fortmissoulamuseum.org/event/holiday-lantern-tours",
+"code": "200",
+"len": 2611,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "2026 Holiday Lantern Tours in Missoula",
+"g": "/christmas-events/missoula-mt"
+},
+"holiday-pops-missoula-mt": {
+"url": "https://missoulasymphony.org/concerts/holiday-pops",
+"code": "200",
+"len": 6478,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Pops. in Missoula",
+"g": "/christmas-events/missoula-mt"
+},
+"missoula-on-main-mt": {
+"url": "https://artsmissoula.org/",
+"code": "200",
+"len": 17209,
+"up": [
+"2026-12-30",
+"2026-12-31",
+"2027-01-01"
+],
+"hit": [
+"2026-12-30",
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Missoula on Main",
+"g": "/christmas-events/missoula-mt"
+},
+"teddy-bear-tea-party-missoula-mt": {
+"url": "https://destinationmissoula.org/event/56338",
+"code": "200",
+"len": 6924,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Teddy Bear Tea Party in Missoula",
+"g": "/christmas-events/missoula-mt"
+}
+}

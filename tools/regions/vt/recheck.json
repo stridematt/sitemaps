@@ -1,0 +1,8 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_raw.json, one host every 3 seconds, then each flag read by hand). All three hosts loaded with every upcoming date.",
+ "dropped": {},
+ "carried": [],
+ "no_free": [],
+ "dates": {}
+}
