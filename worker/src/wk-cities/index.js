@@ -219,6 +219,7 @@ import newHavenShorelineCt from "./new-haven-shoreline-ct.js";
 import connecticutCt from "./connecticut-ct.js";
 import northwestArkansasAr from "./northwest-arkansas-ar.js";
 import arkansasAr from "./arkansas-ar.js";
+import fortSmithAreaAr from "./fort-smith-area-ar.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
@@ -486,3 +487,5 @@ WK_CITIES.push(vermontVt);
 WK_CITIES.push(anchorageAreaAk);
 // Dec 10 2026: Idaho pass 2, the Boise and Treasure Valley region guide (docs/idaho-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(treasureValleyId);
+// Dec 10 2026: Arkansas pass 2, the Fort Smith and Van Buren region guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(fortSmithAreaAr);

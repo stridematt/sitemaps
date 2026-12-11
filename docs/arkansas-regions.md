@@ -82,3 +82,24 @@ and the ride pages (`guideSkip`). The Hot Springs, Jonesboro, Springdale and Rog
 4. Live check every guide and weekend page (weekend pages twice), the town redirects (Fayetteville, Rogers, Conway, Fort Smith, Hot
    Springs, Jonesboro) and `/christmas-events/arkansas`, a few Argentine pages (still 200, no redirect), then the 390px phone check
    (`phone.json`, gate 11 of 11).
+
+## Pass 2: Fort Smith and Van Buren (Dec 10 2026)
+
+Matt, Dec 10 4:42 pm PT: "make sure we didn't get lazy here". Pass 1 left Fort Smith and Van Buren (13 cards) on the state guide as
+the one smaller guide the town page's demand might justify; Matt has since accepted 12-card guides with search demand, so it is
+built. One PR, one SQL file (`tools/regions/ar/ar-pass2.sql`); nothing published by this agent.
+
+| Guide | Address | Town pages it takes in | Cards | Why |
+|---|---|---|---|---|
+| Fort Smith and Van Buren | `/arkansas-events/fort-smith/best-christmas-activities` | fort-smith | 13 on December 12 (6 free) | the Fort Smith town page is the state's second most searched (812 impressions, 25 clicks at 7.1 in 28 days); under the 15 floor, so said here |
+| Arkansas (state guide, rebuilt) | `/arkansas-events/best-christmas-activities` | jonesboro, hot-springs, searcy, marion, west-memphis, paragould, `/christmas-events/arkansas` | 26 (with the Little Rock, Northwest Arkansas and two Fort Smith lead cards) | keeps Garvan Gardens as its landmark; its weekend page now leads with Christmas at the Park in Jonesboro and pools the Fort Smith guide |
+
+- Key `fort-smith-area` (place `US-AR/fort-smith-area`, placeholder base `/christmas-events/fort-smith-area-ar`).
+- Redirects: `fort-smith` moves in the Arkansas `guardMerge` block; `RTT_GUARD_FALLBACK` keeps it on the state guide until the new guide
+  answers 200 (`arredirects.test.mjs`).
+- Head terms: "christmas events fort smith" to the new guide, which leads with Christmas at the Parks ("van buren christmas lights" 51);
+  its weekend page leads with the Van Buren parade on December 12. Train searches ("van buren christmas train" 341, 41 clicks) stay with the
+  train guide and ride pages (`guideSkip`).
+- Thin after the first weekend: by December 19 the guide has about 5 events still to come (the park lights, the Creekmore train, Santa at
+  Central Mall, the library craft and Noon Year's Eve). It is built for the town page's search demand.
+- No new event pages. Gate 10 of 11 (phone check on the live pages).

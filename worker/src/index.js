@@ -11926,8 +11926,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:montana|"))
 guardMerge("ar", {
   "/arkansas-events/little-rock/best-christmas-activities": ["benton", "bryant", "conway", "maumelle", "north-little-rock"],
   "/arkansas-events/northwest-arkansas/best-christmas-activities": ["fayetteville", "springdale", "rogers", "bentonville"],
-  "/arkansas-events/best-christmas-activities": ["fort-smith", "jonesboro", "hot-springs", "searcy", "marion", "west-memphis", "paragould"]
+  "/arkansas-events/best-christmas-activities": ["jonesboro", "hot-springs", "searcy", "marion", "west-memphis", "paragould"],
+  // Dec 10 2026, Arkansas pass 2 (docs/arkansas-regions.md): Fort Smith gets a region guide with Van Buren; until it answers 200
+  // the town page keeps going to the state guide (RTT_GUARD_FALLBACK)
+  "/arkansas-events/fort-smith/best-christmas-activities": ["fort-smith"]
 }, "arkansas", "/arkansas-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/arkansas-events/fort-smith/best-christmas-activities": "/arkansas-events/best-christmas-activities" });
+Object.assign(VA_GUIDE_NAMES, { "/arkansas-events/fort-smith/best-christmas-activities": "Fort Smith and Van Buren" });
 Object.assign(VA_GUIDE_NAMES, { "/arkansas-events/best-christmas-activities": "Arkansas",
   "/arkansas-events/northwest-arkansas/best-christmas-activities": "Fayetteville and Northwest Arkansas",
   "/arkansas-events/little-rock/best-christmas-activities": "Little Rock" });
