@@ -1,0 +1,28 @@
+{
+ "st": "nd",
+ "state": "North Dakota",
+ "publish_day": "2026-12-11",
+ "neighbors": ["Minnesota", "South Dakota", "Montana"],
+ "recheck": "recheck.json",
+ "guides": {
+  "north-dakota": {
+   "file": "pages/north-dakota-guide.html",
+   "path": "/north-dakota-events/best-christmas-activities",
+   "head": "christmas events north dakota",
+   "wk_head": "christmas events this weekend north dakota",
+   "h1": "Christmas Events in North Dakota for Kids, Families and Couples (2026): Fargo, West Fargo, Bismarck and Mandan"
+  }
+ },
+ "existing_heads": {
+  "christmas train north dakota": "/blog/christmas-train-ride-north-dakota",
+  "holiday lights at the fairgrounds west fargo": "/christmas-events/holiday-lights-at-the-fairgrounds-west-fargo-nd"
+ },
+ "new_events": [],
+ "towns": ["bismarck", "fargo", "grand-forks", "minot", "west-fargo"],
+ "merge": {
+  "/north-dakota-events/best-christmas-activities": ["fargo", "west-fargo", "bismarck", "grand-forks", "minot"]
+ },
+ "compare_dirs": ["tools/regions/mn/pages", "tools/regions/ok/pages"],
+ "allow_magic": [],
+ "allow_names": ["Missouri River"]
+}

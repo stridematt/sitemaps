@@ -1,0 +1,103 @@
+-- Nebraska (state autopilot, one pass), Dec 10 2026: one file (docs/nebraska-regions.md). The merge comes first: pg_one_live_city allows one live city page per place, and the Lincoln guide reuses the Lincoln town page's place (US-NE/lincoln), so the town pages go 'gone' before the guide rows go in.
+-- Then the guide rows and listings for the Lincoln guide and the state guide. No new event pages, and no free flags to change (no stored free flag disagrees with the Dec 10 host recheck). Nothing deleted.
+-- Town pages and their events move to their guides (Dec 9 2026, state autopilot). Written by tools/regions/mk_merge_sql.py from ne/split.json.
+-- Events: city_path points at the guide; listings are copied to the guide (the town rows stay); town rows become 'gone'.
+-- /nebraska-events/omaha/best-christmas-activities
+UPDATE pages SET city_path='/nebraska-events/omaha/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/bellevue-ne';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/nebraska-events/omaha/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/bellevue-ne';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/bellevue-ne' AND status='live';
+UPDATE pages SET city_path='/nebraska-events/omaha/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/papillion-ne';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/nebraska-events/omaha/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/papillion-ne';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/papillion-ne' AND status='live';
+UPDATE pages SET city_path='/nebraska-events/omaha/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/la-vista-ne';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/nebraska-events/omaha/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/la-vista-ne';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/la-vista-ne' AND status='live';
+-- /nebraska-events/lincoln/best-christmas-activities
+UPDATE pages SET city_path='/nebraska-events/lincoln/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/lincoln-ne';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/nebraska-events/lincoln/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/lincoln-ne';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/lincoln-ne' AND status='live';
+-- /nebraska-events/best-christmas-activities
+UPDATE pages SET city_path='/nebraska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/fremont-ne';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/nebraska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/fremont-ne';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/fremont-ne' AND status='live';
+UPDATE pages SET city_path='/nebraska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/grand-island-ne';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/nebraska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/grand-island-ne';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/grand-island-ne' AND status='live';
+UPDATE pages SET city_path='/nebraska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/kearney-ne';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/nebraska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/kearney-ne';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/kearney-ne' AND status='live';
+UPDATE pages SET city_path='/nebraska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/nebraska-city-ne';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/nebraska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/nebraska-city-ne';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/nebraska-city-ne' AND status='live';
+UPDATE pages SET city_path='/nebraska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/north-platte-ne';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/nebraska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/north-platte-ne';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/north-platte-ne' AND status='live';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/nebraska' AND status='live';
+-- Lincoln: region guide rows, new events and listings (2026-12-10). Generated by tools/regions/va/mk_region_sql.py; nothing deleted.
+INSERT OR IGNORE INTO places(place_id,kind,name,country_iso2,subdivision_iso,parent_id,slug,lat,lng) VALUES('US-NE/lincoln','city','Lincoln','US','US-NE','US-NE','lincoln',40.81,-96.7);
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('lincoln-ne','city','en','Lincoln','gone','move','US-NE/lincoln','christmas-events','/christmas-events/lincoln-ne','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('nebraska-events/lincoln/best-christmas-activities','city','en','Lincoln','live','move','US-NE/lincoln','nebraska-events','/nebraska-events/lincoln/best-christmas-activities','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','candy-cane-course-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','candy-cane-course-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','cookies-with-santa-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','cookies-with-santa-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','holiday-bazaar-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','holiday-bazaar-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','how-the-campers-stole-christmas-day-camp-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','how-the-campers-stole-christmas-day-camp-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','how-the-grinch-stole-christmas-jr-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','how-the-grinch-stole-christmas-jr-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','make-believe-midnight-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','make-believe-midnight-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','nebraska-christmas-lights-show-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','nebraska-christmas-lights-show-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','santa-fun-run-and-walk-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','santa-fun-run-and-walk-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','santa-milk-and-cookies-at-miracle-at-robbers-cave-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','santa-milk-and-cookies-at-miracle-at-robbers-cave-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','soup-with-santa-at-james-arthur-vineyards-raymond-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','soup-with-santa-at-james-arthur-vineyards-raymond-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','southpointe-pavilions-visits-with-santa-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','southpointe-pavilions-visits-with-santa-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','storytime-with-santa-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','storytime-with-santa-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','the-nutcracker-lincoln-midwest-ballet-company-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','the-nutcracker-lincoln-midwest-ballet-company-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/lincoln/best-christmas-activities','zoo-lights-powered-by-les-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/lincoln-ne','zoo-lights-powered-by-les-lincoln-ne','2026-12-09','2026-12-09');
+SELECT (SELECT COUNT(*) FROM page_listings WHERE city_path='/nebraska-events/lincoln/best-christmas-activities') AS listed, (SELECT COUNT(*) FROM pages WHERE place_id='US-NE/lincoln') AS region_rows;
+-- Nebraska: region guide rows, new events and listings (2026-12-10). Generated by tools/regions/va/mk_region_sql.py; nothing deleted.
+INSERT OR IGNORE INTO places(place_id,kind,name,country_iso2,subdivision_iso,parent_id,slug,lat,lng) VALUES('US-NE/nebraska','city','Nebraska','US','US-NE','US-NE','nebraska',41.0,-98.0);
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('nebraska-ne','city','en','Nebraska','gone','move','US-NE/nebraska','christmas-events','/christmas-events/nebraska-ne','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('nebraska-events/best-christmas-activities','city','en','Nebraska','live','move','US-NE/nebraska','nebraska-events','/nebraska-events/best-christmas-activities','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','breakfast-with-santa-at-the-fremont-city-auditorium-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','breakfast-with-santa-at-the-fremont-city-auditorium-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','jolly-jamboree-at-king-of-kings-fremont-campus-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','jolly-jamboree-at-king-of-kings-fremont-campus-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','christmas-past-and-present-grand-island-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','christmas-past-and-present-grand-island-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','holiday-light-festival-at-yanney-heritage-park-kearney-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','holiday-light-festival-at-yanney-heritage-park-kearney-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','the-best-christmas-pageant-ever-kearney-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','the-best-christmas-pageant-ever-kearney-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','winterpalooza-at-the-veterans-memorial-building-nebraska-city-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','winterpalooza-at-the-veterans-memorial-building-nebraska-city-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','christmas-at-cody-park-kids-costume-parade-north-platte-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','christmas-at-cody-park-kids-costume-parade-north-platte-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','christmas-at-cody-park-north-platte-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','christmas-at-cody-park-north-platte-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','christmas-at-the-codys-north-platte-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','christmas-at-the-codys-north-platte-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','nebraska-christmas-lights-show-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','nebraska-christmas-lights-show-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','zoo-lights-powered-by-les-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','zoo-lights-powered-by-les-lincoln-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','the-nutcracker-lincoln-midwest-ballet-company-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','the-nutcracker-lincoln-midwest-ballet-company-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','falconwood-frosty-nights-christmas-village-and-lights-bellevue-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','falconwood-frosty-nights-christmas-village-and-lights-bellevue-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','santas-rock-n-lights-at-werner-park-papillion-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','santas-rock-n-lights-at-werner-park-papillion-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nebraska-events/best-christmas-activities','christmas-in-olde-towne-holiday-lights-and-music-show-bellevue-ne','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/nebraska-ne','christmas-in-olde-towne-holiday-lights-and-music-show-bellevue-ne','2026-12-09','2026-12-09');
+SELECT (SELECT COUNT(*) FROM page_listings WHERE city_path='/nebraska-events/best-christmas-activities') AS listed, (SELECT COUNT(*) FROM pages WHERE place_id='US-NE/nebraska') AS region_rows;

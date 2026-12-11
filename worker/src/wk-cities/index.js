@@ -229,6 +229,11 @@ import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
 import mississippiMs from "./mississippi-ms.js";
 import newMexicoNm from "./new-mexico-nm.js";
+import lincolnNe from "./lincoln-ne.js";
+import nebraskaNe from "./nebraska-ne.js";
+import southDakotaSd from "./south-dakota-sd.js";
+import northDakotaNd from "./north-dakota-nd.js";
+import montanaMt from "./montana-mt.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -434,5 +439,13 @@ WK_CITIES.push(nevadaNv);
 WK_CITIES.push(mississippiMs);
 // Dec 10 2026: the New Mexico state guide (docs/new-mexico-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(newMexicoNm);
+// Dec 10 2026: Nebraska, the Lincoln guide and the state guide (docs/nebraska-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(lincolnNe, nebraskaNe);
+// Dec 10 2026: South Dakota, the state guide (docs/south-dakota-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(southDakotaSd);
+// Dec 10 2026: North Dakota, the state guide (docs/north-dakota-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northDakotaNd);
+// Dec 10 2026: Montana, the state guide (docs/montana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(montanaMt);
 // Dec 10 2026: Arkansas (state autopilot): the Fayetteville and Northwest Arkansas guide and the state guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northwestArkansasAr, arkansasAr);
