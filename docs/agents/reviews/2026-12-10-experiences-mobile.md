@@ -96,3 +96,17 @@ Since the first review, bab95f6 (Near you shows 12, then "See all N near you"), 
 - **The train band is still 1,038px**, above every experience. Matt's decision.
 - **Text under 12px:** `.rx-k` 11.5px (48), `dl.rx-why dt` 11.5px (24), filter labels `#rx-fl-w`/`#rx-fl-a` 11.5px, and `li > small` 11.2px (the "Campo · about 40 miles away" lines and the directory counts, 154).
 - **Small taps:** `a.rx-city` 16px (29), `ul.rx-tlist a` 22px (5), breadcrumb 18px. The directory links are 19px (152), but only once the fold is opened.
+
+## Third check: Dec 10 2026, 3:05 pm Pacific (after d6dd09b)
+
+**Fixed.**
+- **Length:** the page is 17,260px (from 33,548px).
+- **Train bar:** now 196px (from 1,038px). Its ride cards swipe sideways, and its links are 46px or taller.
+- **Our picks:** shows 3, then "See all 8 picks" (2,560px).
+- **Text:** none under 12px. **Taps:** no link or button under 24px.
+- **See all buttons:** both work. Near you goes from 12 to 25, picks from 3 to 8, the button goes away, and there are no script errors.
+- **Already fine:** no overflow, valid schema, all 113 images loaded with alt text, copy rules.
+
+**One item left: the first visit still shifts (CLS 0.104).** `div.rx-find` moves up 28px when Fraunces loads. The H1 is still `Fraunces, Georgia, serif`. Cached visits score 0.010. The fix is the size-adjusted fallback in the re-audit section above (`"Fraunces Fallback"`, local Georgia at 92.6%), applied to every Fraunces heading in the hero.
+
+**Worth a look:** the HTML is 857KB (Google reads the first 2 MB, so this is fine for indexing). On phones over cellular it's still the heaviest part of the page.
