@@ -242,6 +242,7 @@ import hawaiiHi from "./hawaii-hi.js";
 import alaskaAk from "./alaska-ak.js";
 import newHampshireNh from "./new-hampshire-nh.js";
 import delawareDe from "./delaware-de.js";
+import rhodeIslandRi from "./rhode-island-ri.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -469,5 +470,7 @@ WK_CITIES.push(alaskaAk);
 WK_CITIES.push(newHampshireNh);
 // Dec 10 2026: the Delaware state guide (docs/delaware-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(delawareDe);
+// Dec 10 2026: the Rhode Island state guide (docs/rhode-island-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(rhodeIslandRi);
 // Dec 10 2026: the Maine state guide (docs/maine-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(maineMe);

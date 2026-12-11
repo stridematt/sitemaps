@@ -1,0 +1,8 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_raw.json, one host every 3 seconds, then each flag read by hand).",
+ "dropped": {"sing-along-with-santa-bristol-ri": "Blithewold's page marks both nights sold out"},
+ "carried": ["warwick-symphony-orchestra-diamond-jubilee-60th-anniversary-north-kingstown-ri"],
+ "no_free": ["holiday-cards-and-ornaments-drop-in-lincoln-ri", "once-upon-a-story-hour-east-providence-ri", "the-snowy-day-painting-oaklawn-cranston-ri"],
+ "dates": {}
+}
