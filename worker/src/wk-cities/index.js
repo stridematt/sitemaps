@@ -230,6 +230,7 @@ import newMexicoNm from "./new-mexico-nm.js";
 import lincolnNe from "./lincoln-ne.js";
 import nebraskaNe from "./nebraska-ne.js";
 import southDakotaSd from "./south-dakota-sd.js";
+import northDakotaNd from "./north-dakota-nd.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -439,3 +440,5 @@ WK_CITIES.push(newMexicoNm);
 WK_CITIES.push(lincolnNe, nebraskaNe);
 // Dec 10 2026: South Dakota, the state guide (docs/south-dakota-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(southDakotaSd);
+// Dec 10 2026: North Dakota, the state guide (docs/north-dakota-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northDakotaNd);

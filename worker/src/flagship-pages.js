@@ -140,6 +140,8 @@ export const FLAGSHIP_PAGES = [
   "/nebraska-events/best-christmas-activities",
   // Dec 10 2026: South Dakota (state autopilot): the state guide (docs/south-dakota-regions.md)
   "/south-dakota-events/best-christmas-activities",
+  // Dec 10 2026: North Dakota (state autopilot): the state guide (docs/north-dakota-regions.md)
+  "/north-dakota-events/best-christmas-activities",
   // Dec 10 2026: Georgia (state autopilot): three region guides and the state guide (docs/georgia-regions.md)
   "/georgia-events/north-metro/best-christmas-activities",
   "/georgia-events/northwest-metro/best-christmas-activities",

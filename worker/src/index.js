@@ -11894,6 +11894,14 @@ guardMerge("sd", {
 }, "south-dakota", "/south-dakota-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/south-dakota-events/best-christmas-activities": "South Dakota" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:south-dakota|"));   // South Dakota's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, North Dakota in one pass; docs/north-dakota-regions.md): every North Dakota town page
+   goes to the one state guide, each redirect waiting until the guide is live (guardMerge). /christmas-events/north-dakota
+   goes there too. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("nd", {
+  "/north-dakota-events/best-christmas-activities": ["fargo", "west-fargo", "bismarck", "grand-forks", "minot"]
+}, "north-dakota", "/north-dakota-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/north-dakota-events/best-christmas-activities": "North Dakota" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:north-dakota|"));   // North Dakota's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);
