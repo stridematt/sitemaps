@@ -1,0 +1,29 @@
+{
+ "st": "ri",
+ "state": "Rhode Island",
+ "publish_day": "2026-12-10",
+ "neighbors": ["Massachusetts", "Connecticut"],
+ "recheck": "recheck.json",
+ "guides": {
+  "rhode-island": {
+   "file": "pages/rhode-island-guide.html",
+   "path": "/rhode-island-events/best-christmas-activities",
+   "head": "christmas events rhode island",
+   "wk_head": "christmas events this weekend rhode island",
+   "h1": "Christmas Events in Rhode Island for Kids, Families and Couples (2026): Providence, Newport, Warwick and Bristol"
+  }
+ },
+ "existing_heads": {
+  "christmas train rhode island": "/blog/christmas-train-ride-rhode-island",
+  "polar express woonsocket": "/christmas-train-rides/rhode-island/polar-express-train-ride-woonsocket",
+  "apponaug winter festival": "/christmas-events/strolling-rolling-apponaug-winter-festival-warwick-ri"
+ },
+ "new_events": ["holidays-at-the-newport-mansions-ri", "christmas-at-blithewold-bristol-ri"],
+ "towns": ["bristol", "newport", "providence", "south-kingstown", "warwick", "westerly"],
+ "merge": {
+  "/rhode-island-events/best-christmas-activities": ["bristol", "newport", "providence", "south-kingstown", "warwick", "westerly"]
+ },
+ "compare_dirs": ["tools/regions/ma/pages"],
+ "allow_magic": [],
+ "allow_names": []
+}
