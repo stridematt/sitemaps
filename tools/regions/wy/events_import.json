@@ -1,0 +1,1035 @@
+{
+"/wyoming-events/best-christmas-activities": [
+{
+"slug": "breakfast-with-santa-at-the-ford-wyoming-center-casper-wy",
+"raw_name": "Breakfast with Santa at the Ford Wyoming Center",
+"town": "Casper",
+"tag": "Santa visit",
+"venue": "Ford Wyoming Center",
+"street": "1 Events Drive",
+"loc": "Casper",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Doors open at 8:30 am and the event starts at 9 am.",
+"The venue lists ticket sales as to be announced, with more details coming. Families should check the event page for prices and booking."
+],
+"tip": "Tickets were not on sale yet in mid November; check the event page for the on sale date.",
+"host": [
+"Ford Wyoming Center",
+"https://www.fordwyomingcenter.com/events/detail/breakfast-with-santa-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa at the Ford Wyoming Center in Casper",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Events Drive, Casper, WY ",
+"from": "/christmas-events/casper-wy"
+},
+{
+"slug": "holiday-character-saturdays-in-downtown-casper-wy",
+"raw_name": "Holiday Character Saturdays in Downtown Casper",
+"town": "Casper",
+"tag": "Santa visit",
+"venue": "Downtown Casper, Downtown Casper",
+"street": "David Street",
+"loc": "Casper",
+"zip": "82601",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"15:00",
+""
+]
+],
+"when": "2026: Sat Nov 28, Dec 5, 12 and 19, 10 am to 3 pm",
+"cost": "Free photos",
+"free": true,
+"ages": "All ages",
+"body": [
+"Holiday Character Saturdays put costumed characters on the streets of Downtown Casper from 10 a.m. to 3 p.m. on Nov 28, Dec 5, Dec 12 and Dec 19, 2026. The listing says Santa&rsquo;s helpers, holiday heroes and a few familiar festive faces will stroll downtown and pose for free photos.",
+"The Chamber suggests bringing the kids and a camera, stopping into local shops and getting a cup of cocoa. The characters change by Saturday and are announced ahead of time, so check the Downtown Casper announcements before you go if a particular character matters to your family. The listing names Downtown Casper as the location and gives no single meeting spot."
+],
+"tip": "Bring a camera; photos with the characters are free. Characters are announced before each Saturday.",
+"host": [
+"Downtown Casper",
+"https://business.casperwyoming.org/events/details/holiday-character-saturdays-in-downtown-casper-12-05-2026-18339"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Character Saturdays in Downtown Casper",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "David Street, Casper, WY 82601",
+"from": "/christmas-events/casper-wy"
+},
+{
+"slug": "holiday-on-the-homestead-casper-wy",
+"raw_name": "Holiday on the Homestead",
+"town": "Casper",
+"tag": "Holiday crafts",
+"venue": "National Historic Trails Interpretive Center",
+"street": "1501 North Poplar Street",
+"loc": "Casper",
+"zip": "82601",
+"d": [
+[
+"2026-12-12",
+"09:30",
+"14:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9:30 am to 2:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Bureau of Land Management runs the center, and admission is free.",
+"The 2026 program lists model train displays, live performances and hands on activities for the whole family. The center describes the yearly event as including historical reenactments, live music, craft making, and Pony Express riders and horses."
+],
+"tip": "The center asks visitors to call ahead to confirm programs, at 307-261-7700.",
+"host": [
+"Bureau of Land Management, National Historic Trails Interpretive Center",
+"https://www.blm.gov/learn/interpretive-centers/national-historic-trails-interpretive-center/events"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday on the Homestead in Casper",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1501 North Poplar Street, Casper, WY 82601",
+"from": "/christmas-events/casper-wy"
+},
+{
+"slug": "holiday-open-house-at-the-nicolaysen-art-museum-casper-wy",
+"raw_name": "Holiday Open House at The Nicolaysen Art Museum",
+"town": "Casper",
+"tag": "Santa visit",
+"venue": "The Nicolaysen Art Museum",
+"street": "400 E Collins Drive",
+"loc": "Casper",
+"zip": "82601",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 2 pm",
+"cost": "Donation of warm clothing or canned goods",
+"free": true,
+"ages": "All ages",
+"body": [
+"Admission is a donation of warm clothing items or canned goods.",
+"Opera Wyoming performs seasonal music, the Snow Princesses from Dream Upon a Princess appear, and Rising Star dancers perform selections from The Nutcracker. Families can get free photos with Mr. and Mrs. Claus, try hands on art activities and decorate cookies."
+],
+"tip": "Bring warm clothing items or canned goods; that donation is the admission.",
+"host": [
+"The Nicolaysen Art Museum",
+"https://business.casperwyoming.org/events/details/holiday-open-house-12-19-2026-18329"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Open House at The Nicolaysen Art Museum in Casper",
+"ty": "santa history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "400 E Collins Drive, Casper, WY 82601",
+"from": "/christmas-events/casper-wy"
+},
+{
+"slug": "mannheim-steamroller-christmas-by-chip-davis-casper-wy",
+"raw_name": "Mannheim Steamroller Christmas by Chip Davis",
+"town": "Casper",
+"tag": "Holiday show",
+"venue": "Ford Wyoming Center",
+"street": "1 Events Drive",
+"loc": "Casper",
+"zip": "",
+"d": [
+[
+"2026-12-17",
+"20:00",
+"",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 8 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Tickets are on sale through the venue.",
+"The show features Mannheim Steamroller Christmas classics played by 15 musicians on more than 20 instruments, set against multimedia effects. A premier parking upgrade is sold separately."
+],
+"tip": "This is an 8 pm show on a school night, so it suits older kids best.",
+"host": [
+"Ford Wyoming Center",
+"https://www.fordwyomingcenter.com/events/detail/mannheim-steamroller-christmas-by-chip-davis-2"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Mannheim Steamroller Christmas by Chip Davis in Casper",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Events Drive, Casper, WY ",
+"from": "/christmas-events/casper-wy"
+},
+{
+"slug": "once-upon-a-skate-casper-wy",
+"raw_name": "Once Upon A Skate",
+"town": "Casper",
+"tag": "Holiday event",
+"venue": "Casper Ice Arena",
+"street": "1801 East 4th St.",
+"loc": "Casper",
+"zip": "82601",
+"d": [
+[
+"2026-12-19",
+"16:30",
+"18:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 4:30 to 6 pm",
+"cost": "Free admission",
+"free": true,
+"ages": "All ages",
+"body": [
+"It is listed among the City of Casper&rsquo;s free Community Recreation Foundation events.",
+"Children can skate alongside princesses, listen to fairy tale music, enjoy sweet treats and pose for photos. The arena has a full service concession stand."
+],
+"tip": "Admission is free; the arena&rsquo;s concession stand is open for snacks.",
+"host": [
+"City of Casper and Community Recreation Foundation",
+"https://www.casperwy.gov/explore/casper_recreation_center/free_community_recreation_foundation_events.php"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Once Upon A Skate in Casper",
+"ty": "outing",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1801 East 4th St., Casper, WY 82601",
+"from": "/christmas-events/casper-wy"
+},
+{
+"slug": "skate-with-santa-at-david-street-station-casper-wy",
+"raw_name": "Skate with Santa at David Street Station",
+"town": "Casper",
+"tag": "Santa visit",
+"venue": "David Street Station Ice Rink",
+"street": "200 South David Street",
+"loc": "Casper",
+"zip": "82601",
+"d": [
+[
+"2026-12-05",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-12",
+"13:00",
+"15:00",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "2026: Sat Dec 5, 12 and 19, 1 to 3 pm",
+"cost": "$12 adults 13 and up, $10 ages 5 to 12, $8 ages 4 and under, $3 skate rental",
+"free": false,
+"ages": "All ages",
+"body": [
+"Skate with Santa runs 1 to 3 p.m. on Saturday, Dec. 5, 2026, at the David Street Station ice rink, 200 South David Street in downtown Casper. The host&rsquo;s December calendar asks skaters to wear an ugly Christmas sweater that day.",
+"The host lists general rink admission at $12 for adults 13 and up, $10 for youth 5 to 12 and $8 for ages 4 and under, with ice skate rental at $3. Helmets are required for all youth and toddler tickets, and helmets and skate aids are provided free. It does not price the Santa hour separately. The same 1 to 3 p.m. slot repeats on Dec. 12 and Dec. 19 with different dress-up themes."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"David Street Station",
+"https://www.davidstreetstation.com/ice-rink"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "Skate with Santa at David Street Station in Casper",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "200 South David Street, Casper, WY 82601",
+"from": "/christmas-events/casper-wy"
+},
+{
+"slug": "the-nutcracker-by-rising-star-casper-wy",
+"raw_name": "The Nutcracker by Rising Star",
+"town": "Casper",
+"tag": "Holiday show",
+"venue": "Kelly Walsh High School Auditorium",
+"street": "3500 E 12th St.",
+"loc": "Casper",
+"zip": "",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "2026: Sat Dec 12, 1:30 pm and 7 pm",
+"cost": "$28 to $35",
+"free": false,
+"ages": "All ages",
+"body": [
+"The cast is made up of local dancers enrolled at Wyoming studios.",
+"The ballet follows Clara and her Nutcracker Prince from the Stahlbaum Christmas party to the Land of Sweets. Tickets are listed at $28 to $35 and are sold through the studio&rsquo;s Nutcracker page."
+],
+"tip": "The 1:30 pm matinee is the easier pick for younger children.",
+"host": [
+"Rising Star Tumbling and Dance Studio",
+"https://www.rstd.net/the-nutcracker-2/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker by Rising Star in Casper",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3500 E 12th St., Casper, WY ",
+"from": "/christmas-events/casper-wy"
+},
+{
+"slug": "book-babies-winter-wonderland-cheyenne-wy",
+"raw_name": "Book Babies: Winter Wonderland",
+"town": "Cheyenne",
+"tag": "Holiday story time",
+"venue": "Laramie County Library",
+"street": "Sage Room, 2200 Pioneer Ave",
+"loc": "Cheyenne",
+"zip": "82001",
+"d": [
+[
+"2026-12-18",
+"10:15",
+"11:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 10:15 to 11 am",
+"cost": "Free",
+"free": true,
+"ages": "Pre-K (ages 0 to 5)",
+"body": [
+"Book Babies: Winter Wonderland is a special seasonal edition of the Laramie County Library&rsquo;s regular program for babies, held on Friday, December 18, 2026, from 10:15 to 11 am in the Early Literacy Center at the main library in Cheyenne. It is listed under the library&rsquo;s Story Time and Literacy programs for the Pre-K audience, ages 0 to 5.",
+"The morning starts with a short early literacy class for caregivers and babies, then moves on to winter-themed activities designed for little hands to explore. The library suggests dressing babies in play clothes because the activities could get messy. It is a gentle way to enjoy a festive outing with an infant or young toddler during the busy week before the holidays, and it gives caregivers a few new ideas for reading and playing at home over the winter break."
+],
+"tip": "Dress your baby in play clothes, since the winter activities may get messy.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/16660781"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Book Babies: Winter Wonderland in Cheyenne",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Sage Room, 2200 Pioneer Ave, Cheyenne, WY 82001",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "cuentos-y-amigos-spanish-storytime-christmas-cheyenne-wy",
+"raw_name": "Cuentos y Amigos - Spanish Storytime (Christmas)",
+"town": "Cheyenne",
+"tag": "Holiday story time",
+"venue": "Laramie County Library",
+"street": "Early Literacy Center, 2200 Pioneer Ave",
+"loc": "Cheyenne",
+"zip": "82001",
+"d": [
+[
+"2026-12-16",
+"18:00",
+"19:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 6 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children and Families",
+"body": [
+"The December session on Wednesday, December 16, runs from 6 to 7 p.m. in the Early Literacy Center, and this month&rsquo;s theme is Christmas.",
+"Families can enjoy special stories, songs, snacks and a craft in both Spanish and English. The program is aimed at children and families, and the calendar describes it as a story time and literacy event. It is a good fit for bilingual households and for families who want to introduce Spanish through holiday books and songs. The session is held in the Early Literacy Center at the main Cheyenne library on Pioneer Avenue, a space designed with young children in mind. The event page does not mention registration, and the calendar shows no sign-up requirement."
+],
+"tip": "The session is in the evening, so it works for families with school-age children.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/17259874"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Cuentos y Amigos - Spanish Storytime (Christmas) in Cheyenne",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Early Literacy Center, 2200 Pioneer Ave, Cheyenne, WY 82001",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "friday-matinee-holiday-films-at-the-burns-library-wy",
+"raw_name": "Friday Matinee: Holiday Films at the Burns Library",
+"town": "Burns",
+"tag": "Holiday event",
+"venue": "Burns Branch Library",
+"street": "112 Main St",
+"loc": "Burns",
+"zip": "82053",
+"d": [
+[
+"2026-12-04",
+"13:30",
+"15:30",
+""
+],
+[
+"2026-12-11",
+"13:30",
+"15:30",
+""
+],
+[
+"2026-12-18",
+"13:30",
+"15:30",
+""
+]
+],
+"when": "Fri December 4, Fri December 11 and Fri December 18, 2026, 1:30 to 3:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All Ages",
+"body": [
+"The calendar lists The Grinch on December 4, The Santa Clause on December 11 and The Polar Express on December 18. Each showing runs from 1:30 to 3:30 p.m.",
+"The library provides fresh popcorn and lemonade, and you are welcome to bring your own treats and friends. The program is listed for all ages and does not require registration according to the calendar entry. These are movie screenings in the library meeting room, not train rides. It is an easy way to mix a little holiday spirit into a winter afternoon in Laramie County. Since the three films change each week, families can attend one showing or come back for all three."
+],
+"tip": "Dates and film titles come from the library calendar and can change, so check the event page before you go.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/16661943"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Friday Matinee: Holiday Films at the Burns Library",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "112 Main St, Burns, WY 82053",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "holiday-book-diorama-contest-pine-bluffs-wy",
+"raw_name": "Holiday Book Diorama Contest",
+"town": "Pine Bluffs",
+"tag": "Holiday story time",
+"venue": "Pine Bluffs Branch Library",
+"street": "110 E 2nd St",
+"loc": "Pine Bluffs",
+"zip": "82082",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-19"
+]
+],
+"when": "Tuesday, December 1, 2026 to Saturday, December 19, 2026 (entries due Dec 16, winners announced Dec 19)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children and Families (ages 0 to 7 with an adult) plus older categories",
+"body": [
+"The Pine Bluffs Branch Library, part of the Laramie County Library System, runs a Holiday Book Diorama Contest from Tuesday, December 1 through Saturday, December 19, 2026. Pick a holiday or winter picture book, classic novel or children&rsquo;s story, choose a memorable scene, and build it as a small 3D model in a shoebox or other small box.",
+"The library has boxes and decorative items on hand, and you can bring materials from home too. Finished dioramas are due at the branch by Wednesday, December 16. Local community members judge on December 17 and 18, and winners hear on Saturday, December 19. Entries are grouped by age: children and families (ages 0 to 7 with an adult), tweens 8 to 12, teens 13 to 17 and adults 18 and up. All entries stay on display until January 5, 2027."
+],
+"tip": "Drop entries at the Pine Bluffs Branch no later than Wednesday, December 16.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/17436265"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Holiday Book Diorama Contest in Pine Bluffs",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "110 E 2nd St, Pine Bluffs, WY 82082",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "holiday-movie-magic-for-families-pine-bluffs-wy",
+"raw_name": "Holiday Movie Magic for Families",
+"town": "Pine Bluffs",
+"tag": "Holiday crafts",
+"venue": "Pine Bluffs Branch Library",
+"street": "110 E 2nd St",
+"loc": "Pine Bluffs",
+"zip": "82082",
+"d": [
+[
+"2026-12-11",
+"13:00",
+"16:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 1 to 4:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children and Families",
+"body": [
+"Come comfortable, because pajamas are welcome.",
+"A concessions stand offers a snack at the cost of one quick review of a favorite book, which gives kids a fun reason to talk about what they have been reading. Then everyone settles in to watch The Polar Express. The page notes the movie begins at 1:30 p.m. After the film, stay for a short holiday-themed activity. This is a screening of the movie at the library and not a train ride. The event is listed for children and families, and the library branch is in the small town of Pine Bluffs on the Wyoming and Nebraska border, about 45 minutes east of Cheyenne."
+],
+"tip": "The movie starts at 1:30 p.m., not 1 p.m. Pajamas are welcome.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/17435489"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Movie Magic for Families in Pine Bluffs",
+"ty": "show crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "110 E 2nd St, Pine Bluffs, WY 82082",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "letter-writing-with-santas-elves-and-pony-express-pick-up-cheyenne-wy",
+"raw_name": "Letter Writing with Santa's Elves and Pony Express Pick-Up",
+"town": "Cheyenne",
+"tag": "Santa visit",
+"venue": "Chronicles Post & Station (Chronicles Distilling",
+"street": "Asher Building), 500 W. 15th Street",
+"loc": "Cheyenne",
+"zip": "82001",
+"d": [
+[
+"2026-12-05",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-19",
+"10:00",
+"16:00",
+""
+]
+],
+"when": "Sat December 5, Sat December 12 and Sat December 19, 2026, 10 am to 4 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kids write letters to Santa at Chronicles Post &amp; Station, 15th Street and Thomes Avenue in downtown Cheyenne, with Santa&rsquo;s elves on hand. Letter writing runs 10 a.m. to 4 p.m. on Saturday, December 5, 2026, and the same stop repeats on December 12 and 19.",
+"The Pony Express pick-up happens at noon and again at 2 p.m. at the same spot. Visit Cheyenne runs it as part of the Old West Holiday weekends. The host page lists no price or age range, so check with Visit Cheyenne before you go."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Visit Cheyenne (Old West Holiday)",
+"https://www.cheyenne.org/oldwestholiday/weekend-events/"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "Letter Writing with Santa&rsquo;s Elves and Pony Express Pick-Up in Cheyenne",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Asher Building), 500 W. 15th Street, Cheyenne, WY 82001",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "light-up-the-library-pine-bluffs-wy",
+"raw_name": "Light Up the Library",
+"town": "Pine Bluffs",
+"tag": "Holiday lights",
+"venue": "Pine Bluffs Branch Library",
+"street": "110 E 2nd St",
+"loc": "Pine Bluffs",
+"zip": "82082",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-12"
+]
+],
+"when": "Tuesday, December 1, 2026 to Saturday, December 12, 2026 (drop in during library hours)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All Ages",
+"body": [
+"Pine Bluffs Branch Library asks visitors to help decorate the building with paper light bulbs from December 1 through December 12, 2026. The Laramie County Library System frames it with a fact: the first electric Christmas light display was made by Thomas Edison in 1880.",
+"It is a drop-in activity for all ages, with no registration. You find the materials at the branch, 110 E 2nd Street, build a uniquely designed bulb, and add it to the library&rsquo;s light display. There is no set start time, so stop by whenever the branch is open. The listing does not give a cost. Because the bulbs stay up as a growing display, kids who come early in the window can come back later to see how many others joined them."
+],
+"tip": "Come by during normal library hours any day from December 1 to 12.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/17436688"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Light Up the Library in Pine Bluffs",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "110 E 2nd St, Pine Bluffs, WY 82082",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "make-it-monday-holiday-crafts-at-the-burns-library-wy",
+"raw_name": "Make It Monday: Holiday Crafts at the Burns Library",
+"town": "Burns",
+"tag": "Holiday crafts",
+"venue": "Burns Branch Library",
+"street": "112 Main St",
+"loc": "Burns",
+"zip": "82053",
+"d": [
+[
+"2026-12-07",
+"13:00",
+"17:00",
+""
+],
+[
+"2026-12-14",
+"13:00",
+"17:00",
+""
+],
+[
+"2026-12-21",
+"13:00",
+"17:00",
+""
+],
+[
+"2026-12-28",
+"13:00",
+"17:00",
+""
+]
+],
+"when": "Mon December 7, Mon December 14, Mon December 21 and Mon December 28, 2026, 1 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "All Ages",
+"body": [
+"The December lineup is festive: paper cookie decorating on December 7, DIY ornaments on December 14, macaroni Christmas trees on December 21 and watercolor snowflakes on December 28. Each session runs from 1 to 5 p.m.",
+"The program is listed for all ages. Groups are asked to call the library at 307.547.2249 to let staff know they are coming, which helps them prepare enough supplies. The calendar entry shows no registration requirement for individual families. Burns is a small town east of Cheyenne, so this is a good stop for families who live in or are passing through the area during winter break. The crafts change every week, so each visit is different."
+],
+"tip": "Groups should call 307.547.2249 ahead of time.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/16661660"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Make It Monday: Holiday Crafts at the Burns Library",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "112 Main St, Burns, WY 82053",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "santa-send-off-at-the-airport-cheyenne-wy",
+"raw_name": "Santa Send-Off at the Airport",
+"town": "Cheyenne",
+"tag": "Breakfast with Santa",
+"venue": "Cheyenne Regional Airport",
+"street": "200 E 8th Ave",
+"loc": "Cheyenne",
+"zip": "82001",
+"d": [
+[
+"2026-12-20",
+"09:30",
+"11:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 9:30 to 11 am",
+"cost": "Not stated on the page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families gather one last time to wish Santa a safe flight home to the North Pole.",
+"The page promises pancakes, treats, cocoa and some aeronautic fun while Santa prepares for his journey. Santa departs at 11 a.m. sharp, so arrive early enough to enjoy the food and activities beforehand. The event is listed with the other Old West Holiday happenings, which include the Cheyenne Christmas Parade on November 28 and Saturday activities downtown on three December weekends. The page does not list a price or registration, so check the Visit Cheyenne site for any updates before heading out."
+],
+"tip": "Santa leaves at 11 a.m. sharp. No price or registration was listed on the page.",
+"host": [
+"Visit Cheyenne (Old West Holiday)",
+"https://www.cheyenne.org/oldwestholiday/weekend-events/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Send-Off at the Airport in Cheyenne",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "200 E 8th Ave, Cheyenne, WY 82001",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "tips-and-tricks-for-toddlers-holiday-edition-cheyenne-wy",
+"raw_name": "Tips and Tricks for Toddlers (Holiday Edition)",
+"town": "Cheyenne",
+"tag": "Holiday story time",
+"venue": "Laramie County Library",
+"street": "Early Literacy Center, 2200 Pioneer Ave",
+"loc": "Cheyenne",
+"zip": "82001",
+"d": [
+[
+"2026-12-14",
+"10:00",
+"11:30",
+""
+]
+],
+"when": "Monday, December 14, 2026, 10 to 11:30 am",
+"cost": "Free",
+"free": true,
+"ages": "Pre-K (Ages 0 to 5) with caregivers",
+"body": [
+"in the Early Literacy Center at the Cheyenne library.",
+"The program is a support and information forum for caregivers of infants and toddlers, blending evidence-informed practices with real life. For this holiday session, the children get activities, a story time and a snack, while grownups enjoy conversation and snacks of their own. The calendar lists the audience as Pre-K, ages 0 to 5, and the category as Story Time and Literacy. No registration button appears on the event page, so it appears to be a drop-in program, but you can call the library to confirm."
+],
+"tip": "Caregivers stay with their children. Call the library if you want to confirm there is no sign-up.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/17403155"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Tips and Tricks for Toddlers (Holiday Edition) in Cheyenne",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Early Literacy Center, 2200 Pioneer Ave, Cheyenne, WY 82001",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "tuesday-crafternoon-holiday-tree-crafts-pine-bluffs-wy",
+"raw_name": "Tuesday Crafternoon: Holiday Tree Crafts",
+"town": "Pine Bluffs",
+"tag": "Holiday crafts",
+"venue": "Pine Bluffs Branch Library",
+"street": "110 E 2nd St",
+"loc": "Pine Bluffs",
+"zip": "82082",
+"d": [
+[
+"2026-12-01",
+"13:00",
+"18:30",
+""
+],
+[
+"2026-12-08",
+"13:00",
+"18:30",
+""
+],
+[
+"2026-12-15",
+"13:00",
+"18:30",
+""
+],
+[
+"2026-12-22",
+"13:00",
+"18:30",
+""
+],
+[
+"2026-12-29",
+"13:00",
+"18:30",
+""
+]
+],
+"when": "Tue December 1, Tue December 8, Tue December 15, Tue December 22 and Tue December 29, 2026, 1 to 6:30 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All Ages",
+"body": [
+"Pine Bluffs Branch Library&rsquo;s Tuesday Crafternoon is open from 1 to 6:30 p.m. on Tuesday, December 1, 2026, and the day&rsquo;s craft is a paper loop tree. The Laramie County Library System says the whole month features crafts full of holiday tree wonder, so each Tuesday brings a different tree project.",
+"The listing is for all ages and covers a long afternoon window, which makes it easy to stop in after school. Registration and cost are not mentioned. The branch is at 110 E 2nd St, and the library&rsquo;s phone is 307-245-3646 if you want to confirm supplies. Because the window runs until 6:30 p.m., families can come when the kids are done with homework, and a paper loop tree is quick enough that younger children can finish one in a single sitting."
+],
+"tip": "Drop in any Tuesday that fits your schedule. Each week has a different craft.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/16492596"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Tuesday Crafternoon: Holiday Tree Crafts in Pine Bluffs",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "110 E 2nd St, Pine Bluffs, WY 82082",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "winter-movies-and-craft-cheyenne-wy",
+"raw_name": "Winter Movies and Craft",
+"town": "Cheyenne",
+"tag": "Holiday crafts",
+"venue": "Laramie County Library",
+"street": "Early Literacy Center, 2200 Pioneer Ave",
+"loc": "Cheyenne",
+"zip": "82001",
+"d": [
+[
+"2026-12-21",
+"10:30",
+"12:00",
+""
+],
+[
+"2026-12-21",
+"14:30",
+"16:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 10:30 am to 12 pm; Monday, December 21, 2026, 2:30 pm to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children and Families",
+"body": [
+"Join the Laramie County Library System for a winter break movie marathon with crafting on Monday, December 21, in the Early Literacy Center at the Cheyenne library. The morning movie is The Grinch at 10:30 a.m., and the afternoon movie is Happy Feet at 2:30 p.m., with a simple craft to make while you watch.",
+"The event is listed for children and families and is tagged as a drop-in activity under creating and making and entertainment. Families can stay for one showing or come back for both. It is a simple, low-cost way to fill a day of winter break without leaving town. The Early Literacy Center is part of the main Cheyenne library on Pioneer Avenue, so you can also check out books while you are there."
+],
+"tip": "The Grinch plays at 10:30 a.m. and Happy Feet at 2:30 p.m. Grab lunch out between the two shows.",
+"host": [
+"Laramie County Library System",
+"https://lcls.libcal.com/event/17279022"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Movies and Craft in Cheyenne",
+"ty": "show crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Early Literacy Center, 2200 Pioneer Ave, Cheyenne, WY 82001",
+"from": "/christmas-events/cheyenne-wy"
+},
+{
+"slug": "skate-with-santa-laramie-wy",
+"raw_name": "Skate with Santa",
+"town": "Laramie",
+"tag": "Ice skating with Santa",
+"venue": "Laramie Ice & Event Center",
+"street": "3510 E. Garfield St.",
+"loc": "Laramie",
+"zip": "82070",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 11 am to 2 pm",
+"cost": "See the Laramie Ice &amp; Event Center for admission and skate rental",
+"free": false,
+"ages": "All ages",
+"body": [
+"The three hour session gives families time to lace up, take a few laps with the big guy and get warm again, all indoors."
+],
+"tip": "Bring helmets and mittens for little skaters, and come early in the 11 am to 2 pm window if you are renting skates.",
+"host": [
+"Laramie Parks &amp; Recreation",
+"https://www.cityoflaramie.org/Calendar.aspx?EID=4226"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Skate with Santa in Laramie",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3510 E. Garfield St., Laramie, WY 82070",
+"from": "/christmas-events/laramie-wy"
+},
+{
+"slug": "christmas-in-the-park-at-bunning-park-rock-springs-wy",
+"raw_name": "Christmas in the Park at Bunning Park",
+"town": "Rock Springs",
+"tag": "Park lights display",
+"venue": "Downtown Rock Springs (Rock Springs Main Street and URA), Bunning Park",
+"street": "603 South Main Street",
+"loc": "Rock Springs",
+"zip": "82901",
+"d": [
+[
+"2026-11-28",
+"17:30",
+"",
+"2027-01-01"
+]
+],
+"when": "First Light on Saturday, November 28, 2026 at 5:30 pm, then lit nightly through January 1, 2027; entertainment Fridays and Saturdays through December 19",
+"cost": "Free to stroll",
+"free": true,
+"ages": "All ages",
+"body": [
+"Bunning Park in Rock Springs goes up in about 100,000 lights, and the switch-on is Saturday, Nov 28, 2026 at 5:30 p.m. The park sits at 603 South Main Street, and the display stays lit nightly through Jan 1.",
+"New this year is the Snow Globe Experience. Downtown Rock Springs also lists live performances, food trucks, hot cocoa, holiday strolls, family photo spots and an Ikonic Glass workshop where visitors make their own ornament. The host page does not post a price, so confirm any workshop fee with Downtown Rock Springs before you go."
+],
+"tip": "Plan a Friday or Saturday visit if you want entertainment and cocoa, and bundle up, since Rock Springs December nights get very cold.",
+"host": [
+"Downtown Rock Springs (Rock Springs Main Street and URA)",
+"https://www.downtownrs.com/christmas-in-the-park/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas in the Park at Bunning Park in Rock Springs",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "603 South Main Street, Rock Springs, WY 82901",
+"from": "/christmas-events/rock-springs-wy"
+},
+{
+"slug": "letters-to-santa-at-the-rock-springs-historical-museum-wy",
+"raw_name": "Letters to Santa at the Rock Springs Historical Museum",
+"town": "Rock Springs",
+"tag": "Letters to Santa",
+"venue": "Rock Springs Historical Museum, Rock Springs Historical Museum",
+"street": "Rock Springs",
+"loc": "Rock Springs",
+"zip": "82901",
+"d": [
+[
+"2026-12-01",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Tuesday, December 1 to Thursday, December 24, 2026",
+"cost": "Price not listed",
+"free": false,
+"ages": "Kids",
+"body": [
+"Rock Springs Historical Museum collects letters to Santa from Dec 1 through Christmas Eve 2026. Kids drop a letter off at the museum, addressed to the North Pole, and each one gets a personalized postcard back from an elf.",
+"The museum sits in downtown Rock Springs, where the Downtown Rock Springs calendar lists a full month of holiday stops, including Santa Saturdays at the Downtown Gazebo through Dec 19 and a lighted Christmas parade on Dec 5 at 5:30 p.m. The listing does not give museum hours or a cost, so call ahead before making a special trip with a young writer."
+],
+"tip": "Drop the letter in early December so the elf postcard has plenty of time to arrive before Christmas Eve.",
+"host": [
+"Rock Springs Historical Museum",
+"https://www.downtownrs.com/2026/10/8/37008/a-hometown-holiday-celebration-in-downtown-rock-springs-2"
+],
+"checked": "2026-11-17",
+"ld_free": null,
+"n": "Letters to Santa at the Rock Springs Historical Museum",
+"ty": "santa history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Rock Springs, WY 82901",
+"from": "/christmas-events/rock-springs-wy"
+},
+{
+"slug": "santa-saturdays-at-the-downtown-gazebo-rock-springs-wy",
+"raw_name": "Santa Saturdays at the Downtown Gazebo",
+"town": "Rock Springs",
+"tag": "Santa visits",
+"venue": "Downtown Gazebo",
+"street": "corner of D Street and Broadway Street",
+"loc": "Rock Springs",
+"zip": "82901",
+"d": [
+[
+"2026-11-28",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-05",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"14:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 11 am to 2 pm; Saturday, December 5, 2026, 11 am to 2 pm; Saturday, December 12, 2026, 11 am to 2 pm; Saturday, December 19, 2026, 11 am to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "Kids",
+"body": [
+"Santa sits at the Downtown Gazebo, on the corner of D Street and Broadway Street in Rock Springs, from 11 a.m. to 2 p.m. on Saturday, Nov 28, 2026. It is the first of four weekly visits.",
+"Downtown Rock Springs, the Main Street and URA group behind the series, invites kids to share a wishlist with Santa during these Saturday stops. The same three-hour window repeats on Dec 5, 12 and 19, so a family that misses opening day can come back. The visits are free."
+],
+"tip": "Pair a gazebo visit with a walk past the International Santas downtown, then head to Bunning Park after dark for the lights.",
+"host": [
+"Downtown Rock Springs (Rock Springs Main Street and URA)",
+"https://www.downtownrs.com/2026/10/8/37008/a-hometown-holiday-celebration-in-downtown-rock-springs-2"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Santa Saturdays at the Downtown Gazebo in Rock Springs",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "corner of D Street and Broadway Street, Rock Springs, WY 82901",
+"from": "/christmas-events/rock-springs-wy"
+}
+]
+}
