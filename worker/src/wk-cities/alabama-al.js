@@ -12,6 +12,13 @@ export default {
   seo: "Alabama",
   inName: "Alabama",
   say: "Alabama", placeWord: "state",
+  // Dec 10 2026 (Matt: "make the seo, title and description and the page seo perfect to rank"; Search Console, 28 days):
+  // Alabama's event searches name its cities, most for Birmingham ("christmas events birmingham al" and its variants),
+  // then the Montgomery and Huntsville parades and lights, Mobile's Nights of Lights, Tuscaloosa and Dothan. The H1 keeps
+  // "Activities and Things to Do" and says the guide runs the length of the state.
+  descCities: ["Birmingham", "Huntsville", "Montgomery", "Mobile", "Tuscaloosa", "Dothan"],
+  h1Things: "Activities and Things to Do from Huntsville to Mobile",
+  foundTop: true,
   footer: {
     stayH: "Coming to Alabama for a Christmas weekend? Where we would stay",
     stayP: "For a weekend of the big ones we would stay around Birmingham or Montgomery. Glow Wild and the Montgomery Zoo's lights are an hour and a half apart, and Tuscaloosa is about an hour west of Birmingham. Heading to Huntsville, Opelika or the Gulf instead? Drag the map. Prices are for the coming Saturday night, for two adults.",
