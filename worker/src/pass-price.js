@@ -9,6 +9,9 @@
    copy) and "$16.99" are never touched. The /ad-free page's ticket and trust list say just "<b>$1</b>"; that is changed
    only on that page (it has the sticky bar #rtt-sell-bar).
 
+   Left as it is: "Hide ads for $1", the pill in ad labels. noAdTips (src/index.js) removes it by its exact words on every
+   page, so it never shows; renaming it would bring it back.
+
    Not here, change it in its own tool: the AdSense ad-blocking recovery message ("Make it magical for $1", AdSense,
    Privacy & messaging). */
 const D = "(?![0-9]|[.,][0-9])";
@@ -16,7 +19,6 @@ export const PASS_PRICE = [
   ["Next is one secure $1 payment", "Next is one secure $4.99 payment"],
   ["Pay $1, one time", "Pay $4.99, one time"],
   ["one payment of $1", "one payment of $4.99"],
-  ["Hide ads for $1", "Hide ads for $4.99"],
   ["Hide every ad for $1", "Hide every ad for $4.99"],
   ["Go ad-free for life · $1", "Go ad-free for life · $4.99"],
   ["Go ad-free for $1", "Go ad-free for $4.99"],

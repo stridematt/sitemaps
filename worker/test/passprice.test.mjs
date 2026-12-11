@@ -8,7 +8,7 @@ const LIVE = `<style>.x h3:after{content:"Step 1 of 2. Create the login that kee
 <li><i>Step 2</i><b>Pay $1, one time</b><span>Secure checkout.</span></li>
 ['Is this a subscription?','No. It is one payment of $1. Nothing renews and there is nothing to cancel.'],
 ['What is it?','It is a pass for this website. For one payment of $1 it removes every ad'],
-<a class="rtt-af-link" href="/ad-free">Hide ads for $1 →</a> h:'Hide every ad for $1',
+h:'Hide every ad for $1',
 <b>Go ad-free for $1</b> <a href="/ad-free">Go ad-free · $1</a> CTA('hero','Go ad-free for life · $1')
 <h2>Now lose the ads for $1</h2> Remove the ads for $1 <span> CTA('story','Get my lifetime pass · $1')
 your $1 simply keeps the servers running. One $1 pass turns off. Ad-Free for $1 | Rally <p>One dollar, one time. Every ad gone</p>
@@ -25,5 +25,6 @@ assert.equal(passPrice(OUT), OUT, "running it twice changes nothing");
 assert.equal(passPrice(""), "");
 for (const [a] of PASS_PRICE) assert.ok(LIVE.includes(a), a);
 // every page goes through it (mdTopBar), also one without the phone strip
-assert.ok(M.mdTopBar("<html><head></head><body>Hide ads for $1</body></html>").includes("Hide ads for $4.99"));
+assert.ok(M.mdTopBar("<html><head></head><body>Go ad-free for $1</body></html>").includes("Go ad-free for $4.99"));
+assert.equal(passPrice('<a class="rtt-af-link" href="/ad-free">Hide ads for $1 \u2192</a>'), '<a class="rtt-af-link" href="/ad-free">Hide ads for $1 \u2192</a>', "the ad-label pill keeps its words, so noAdTips still removes it");
 console.log("pass-price ok");
