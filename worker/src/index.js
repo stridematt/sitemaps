@@ -11967,6 +11967,15 @@ guardMerge("nh", {
 }, "new-hampshire", "/new-hampshire-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/new-hampshire-events/best-christmas-activities": "New Hampshire" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-hampshire|"));   // New Hampshire's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Delaware in one pass; docs/delaware-regions.md): every Delaware town page goes to the
+   Delaware state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/delaware goes there too.
+   German event pages also end in "-de"; guardMerge names exact town paths, so none of them moves. Kept apart from the other
+   states' blocks so concurrent state branches merge cleanly. */
+guardMerge("de", {
+  "/delaware-events/best-christmas-activities": ["dover", "frankford", "greenwood", "harrington", "middletown", "newark", "seaford", "wilmington"]
+}, "delaware", "/delaware-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/delaware-events/best-christmas-activities": "Delaware" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:delaware|"));   // Delaware's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

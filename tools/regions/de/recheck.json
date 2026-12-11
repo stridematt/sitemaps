@@ -1,0 +1,9 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_raw.json, one host every 3 seconds, then each flag read by hand). The Wilmington and Western Railroad's schedule (wwrr.com/schedule, a booking calendar the script cannot read) was read once with Firecrawl for the Holiday Lights Express and the Santa Claus Express.",
+ "dropped": {"brunch-in-whoville-with-the-grinch-at-the-frozen-farmer-bridgeville-de": "Eventbrite shows it sold out",
+             "reindeer-games-and-gingerbread-scavenger-hunt-at-orchard-point-bridgeville-de": "Eventbrite says the event has ended"},
+ "carried": ["holiday-magic-at-riverbright-wilmington-de", "storybook-time-at-historic-odessa-de"],
+ "no_free": [],
+ "dates": {}
+}
