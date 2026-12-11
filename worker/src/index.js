@@ -11926,8 +11926,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:montana|"))
 guardMerge("ar", {
   "/arkansas-events/little-rock/best-christmas-activities": ["benton", "bryant", "conway", "maumelle", "north-little-rock"],
   "/arkansas-events/northwest-arkansas/best-christmas-activities": ["fayetteville", "springdale", "rogers", "bentonville"],
-  "/arkansas-events/best-christmas-activities": ["fort-smith", "jonesboro", "hot-springs", "searcy", "marion", "west-memphis", "paragould"]
+  "/arkansas-events/best-christmas-activities": ["jonesboro", "hot-springs", "searcy", "marion", "west-memphis", "paragould"],
+  // Dec 10 2026, Arkansas pass 2 (docs/arkansas-regions.md): Fort Smith gets a region guide with Van Buren; until it answers 200
+  // the town page keeps going to the state guide (RTT_GUARD_FALLBACK)
+  "/arkansas-events/fort-smith/best-christmas-activities": ["fort-smith"]
 }, "arkansas", "/arkansas-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/arkansas-events/fort-smith/best-christmas-activities": "/arkansas-events/best-christmas-activities" });
+Object.assign(VA_GUIDE_NAMES, { "/arkansas-events/fort-smith/best-christmas-activities": "Fort Smith and Van Buren" });
 Object.assign(VA_GUIDE_NAMES, { "/arkansas-events/best-christmas-activities": "Arkansas",
   "/arkansas-events/northwest-arkansas/best-christmas-activities": "Fayetteville and Northwest Arkansas",
   "/arkansas-events/little-rock/best-christmas-activities": "Little Rock" });
@@ -11937,9 +11942,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:arkansas|")
    is live (guardMerge). /christmas-events/idaho goes there too. Kept apart from the other states' blocks so concurrent state
    branches merge cleanly. */
 guardMerge("id", {
-  "/idaho-events/best-christmas-activities": ["boise", "caldwell", "coeur-d-alene", "idaho-falls", "kuna", "meridian", "nampa", "pocatello"]
+  "/idaho-events/best-christmas-activities": ["coeur-d-alene", "idaho-falls", "pocatello"],
+  // Dec 10 2026, Idaho pass 2 (docs/idaho-regions.md): Boise and the Treasure Valley get a region guide of their own; until it
+  // answers 200 its towns keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/idaho-events/boise/best-christmas-activities": ["boise", "meridian", "nampa", "caldwell", "kuna"]
 }, "idaho", "/idaho-events/best-christmas-activities");
-Object.assign(VA_GUIDE_NAMES, { "/idaho-events/best-christmas-activities": "Idaho" });
+Object.assign(VA_GUIDE_NAMES, { "/idaho-events/best-christmas-activities": "Idaho", "/idaho-events/boise/best-christmas-activities": "Boise and the Treasure Valley" });
+Object.assign(RTT_GUARD_FALLBACK, { "/idaho-events/boise/best-christmas-activities": "/idaho-events/best-christmas-activities" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:idaho|"));   // Idaho's guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Wyoming in one pass; docs/wyoming-regions.md): every Wyoming town page goes to the one
    state guide, each redirect waiting until the guide is live (guardMerge). /christmas-events/wyoming goes there too. Kept

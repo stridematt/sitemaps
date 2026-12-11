@@ -44,7 +44,14 @@
    "path": "/arkansas-events/best-christmas-activities",
    "head": "christmas events arkansas",
    "wk_head": "christmas events this weekend arkansas",
-   "h1": "Christmas Events in Arkansas for Kids, Families and Couples (2026): Fort Smith, Hot Springs, Jonesboro and Every Region"
+   "h1": "Christmas Events in Arkansas for Kids, Families and Couples (2026): Hot Springs, Jonesboro, the Delta and Every Region"
+  },
+  "fort-smith": {
+   "file": "pages/fort-smith-guide.html",
+   "path": "/arkansas-events/fort-smith/best-christmas-activities",
+   "head": "christmas events fort smith",
+   "wk_head": "christmas events this weekend fort smith",
+   "h1": "Christmas Events in Fort Smith and Van Buren for Kids, Families and Couples (2026)"
   }
  },
  "towns": [
@@ -80,13 +87,15 @@
    "bentonville"
   ],
   "/arkansas-events/best-christmas-activities": [
-   "fort-smith",
    "jonesboro",
    "hot-springs",
    "searcy",
    "marion",
    "west-memphis",
    "paragould"
+  ],
+  "/arkansas-events/fort-smith/best-christmas-activities": [
+   "fort-smith"
   ]
  },
  "_towns": "Every live Arkansas town page (17, D1 Dec 10 2026, places US-AR/ plus rogers-ar, which has no place). Little Rock moved to its city guide earlier. Argentina's -ar pages are not Arkansas."

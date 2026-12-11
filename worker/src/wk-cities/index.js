@@ -196,6 +196,7 @@ import arizonaAz from "./arizona-az.js";
 import utahUt from "./utah-ut.js";
 import nevadaNv from "./nevada-nv.js";
 import idahoId from "./idaho-id.js";
+import treasureValleyId from "./treasure-valley-id.js";
 // Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
@@ -218,6 +219,7 @@ import newHavenShorelineCt from "./new-haven-shoreline-ct.js";
 import connecticutCt from "./connecticut-ct.js";
 import northwestArkansasAr from "./northwest-arkansas-ar.js";
 import arkansasAr from "./arkansas-ar.js";
+import fortSmithAreaAr from "./fort-smith-area-ar.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
@@ -484,5 +486,9 @@ WK_CITIES.push(maineMe);
 WK_CITIES.push(vermontVt);
 // Dec 10 2026: Alaska pass 2, the Anchorage, Eagle River and Girdwood region guide (docs/alaska-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(anchorageAreaAk);
+// Dec 10 2026: Idaho pass 2, the Boise and Treasure Valley region guide (docs/idaho-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(treasureValleyId);
+// Dec 10 2026: Arkansas pass 2, the Fort Smith and Van Buren region guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(fortSmithAreaAr);
 // Dec 10 2026: Delaware pass 2, the Wilmington and New Castle County region guide (docs/delaware-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(newCastleCountyDe);
