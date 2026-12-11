@@ -9,6 +9,9 @@ const AUGUSTINE = ["32080", "32084", "32086", "32092", "32095"];
 export default {
   base: "/christmas-events/jacksonville-fl",
   guide: "/florida-events/jacksonville/best-christmas-activities",
+  // Dec 10 2026 (Matt: fix the lowest-CTR big guides; Search Console 28 days): one-week test, landmark first, towns in the description.
+  descTpl: ["{n} Christmas events in Jacksonville, the Beaches and Orange Park for {yr}{fr}, with Nights of Lights in St. Augustine nearby. Dates and prices.", "{n} Christmas events in Jacksonville and the Beaches for {yr}{fr}, with Nights of Lights in St. Augustine. Dates and prices."],
+  needsLandmark: true,
   stay22: { lat: "30.3322", lng: "-81.6557", v: "Downtown Jacksonville", c: "jacksonville-this-weekend-map" },
   short: "Jacksonville",
   // Dec 7 2026, Search Console (last 90 days): "glowing gardens jacksonville", "polar express jacksonville fl",

@@ -9584,6 +9584,25 @@ function guideOgImage(html, img) {
   return html.slice(0, a) + tags + html.slice(a);
 }
 __name(guideOgImage, "guideOgImage");
+/* Dec 10 2026: the season title, description and main heading for a flagship guide without a weekend page (guideSeo) */
+function guideSeasonSeo(html, city, day) {
+  const gc = wkGuideCounts(html); if (!gc || gc.n < 5) return null;
+  const n = gc.n, fr = gc.fr, yr = day.slice(0, 4), cp = String(mdCanon(html) || "");
+  const uk = /\/united-kingdom-events\//.test(cp), frT = fr ? `, ${fr} Free` : "";
+  const title = [`${city} Christmas Events ${yr}: ${n} Activities for Kids${frT}`, `${city} Christmas Events ${yr}: ${n} Kids Activities${frT}`, `${city} Christmas Events ${yr}: ${n} Activities${frT}`, `${city} Christmas Events ${yr}: ${n} Activities`, `${city} Christmas Events: ${n} Activities`].find((x) => x.length <= 60) || `${city} Christmas Events ${yr}`;
+  // the big names: Canada and the UK keep their researched lists (season-long now), the others the guide's top picks
+  const m = cp.match(/\/((?:british-columbia|ontario|alberta)-events\/[a-z-]+)\//), um = cp.match(/\/united-kingdom-events\/([a-z-]+)\//);
+  let hl = ((m && CA_SEO_HL[m[1]]) || (um && UK_SEO_HL[um[1]]) || []).filter((h) => h[2] >= day).map((h) => h[0]);
+  if (!hl.length) { try { hl = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 40).picks.map((x) => mdSponsorless(mdText(x[1]))); } catch (e) { hl = []; } }
+  const lead = `All ${n} Christmas events ${uk ? "for kids " : ""}in and near ${city} for ${yr}${fr ? `, ${fr} free` : ""}`, list = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+  const ds = [];
+  for (let k = Math.min(3, hl.length); k >= 1; k--) for (const t of [". Dates, prices and day plans.", "."]) ds.push(`${lead}, with ${list(hl.slice(0, k))}${t}`);
+  ds.push(`${lead}. Dates, prices and day plans for the whole season.`, `${lead}. Dates, prices and day plans.`);
+  const desc = ds.find((x) => x.length <= 158) || mdClip(ds[ds.length - 1], 156);
+  const out = html.replace(/(<h1\b[^>]*>)([\s\S]*?)(<\/h1>)/, (x, a, t, b) => a + t.replace(/: ((?:Christmas [A-Za-z]+, )?)\d+ ([^,<]+?)(?:, \d+ Free)?\s*$/, (y, pa, w) => `: ${pa}${n} ${w}${fr ? `, ${fr} Free` : ""}`) + b);
+  return seoSwap(out, { title, desc });
+}
+__name(guideSeasonSeo, "guideSeasonSeo");
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000)), isDe = /<html[^>]*\blang="de/i.test(String(html).slice(0, 3000));
   if (!isFr && !isDe && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
@@ -9602,6 +9621,11 @@ function guideSeo(html) {
   if (thisWk || (A.P.days && A.P.days.length && A.P.days.every(inWk))) A.wAll.forEach((c, k) => ws.set(k, c));
   const cnt = { city, day, wk, today: A.P.tomorrow ? 0 : A.ids0.size,   // after the last event of the day, "today" is 0, not tomorrow's list
     weekend: ws.size, free: wk.length === 1 ? A.free0 : [...ws.values()].filter((c) => c.free).length };
+  /* Dec 10 2026 (Matt: "fix those", the 18 English flagship guides whose titles had no count): Search Console, 28 days,
+     count-led season titles ("Houston Christmas Events 2026: 41 Activities for Kids, 13 Free") earn 3% to 5% CTR across
+     the guides, so a guide without a weekend page now leads with its season count too, in the title, description and
+     main heading. The weekend wording ("Today & This Weekend") stays for the French and German guides. */
+  if (!isFr && !isDe && !wkGuideMoved(html)) { const ss = guideSeasonSeo(html, city, day); if (ss) return ss; }
   // Dec 4 2026: the French guide gets the same weekend title and description in French (frCitySeo)
   // Dec 6 2026: UK flagships get British dates and their own big events (ukCitySeo)
   const ukm = mdCanon(html).match(/\/united-kingdom-events\/([a-z-]+)\//);
@@ -9654,9 +9678,16 @@ function guideSeo(html) {
     const frT = fr ? `, ${fr} Free` : "";
     // Dec 9 2026 (Northern Virginia, Search Console): a region whose searches are mostly for its lights says so in the
     // season title (guideWord "Lights"), the way a parade city names its parade
-    const pl = wkGuideParades(html, gc).filter((x) => wkParadeLocal(html, x)).length > 0, GW0 = pd && pl ? wkGuideParadeWord(html, gc) : S.guideWord, PW = GW0, title = (GW0 ? [`${sh} Christmas ${PW} and Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} & Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} and Events: ${n} Activities`, `${sh} Christmas ${PW} and Events ${yr}`, `${sh} Christmas ${PW} & Events ${yr}`] : [])
+    const pl = wkGuideParades(html, gc).filter((x) => wkParadeLocal(html, x)).length > 0, GW0 = pd && pl ? wkGuideParadeWord(html, gc) : S.guideWord, PW = GW0, title0 = (GW0 ? [`${sh} Christmas ${PW} and Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} & Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} and Events: ${n} Activities`, `${sh} Christmas ${PW} and Events ${yr}`, `${sh} Christmas ${PW} & Events ${yr}`] : [])
       .concat([`${sh} Christmas Events ${yr}: ${n} Activities for Kids${frT}`, `${sh} Christmas Events ${yr}: ${n} Kids Activities${frT}`, `${sh} Christmas Events ${yr}: ${n} Activities${frT}`, `${sh} Christmas Events ${yr}: ${n} Activities for Kids`, `${sh} Christmas Events ${yr}: ${n} Activities`, `${sh} Christmas Events and Activities ${yr}`])
       .find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
+    /* Dec 10 2026 (Matt, Search Console: the eight lowest-CTR big guides, Dallas 1.1% to Philadelphia 1.6% while the same
+       count-led format earns 3% to 5% elsewhere): a guide with titleTpl names its landmark first ("Austin Christmas Events
+       2026: Trail of Lights and 56 More"), only while the landmark is still on ({n1} is the rest of the count). Its
+       descTpl does the same when needsLandmark is set. One-week test; compare CTR in Search Console. */
+    const lmOn = !!(S.landmark && S.landmark.re && (tops.some((t) => S.landmark.re.test(t)) || [...html.matchAll(/data-cal="\{&quot;n&quot;:&quot;(.*?)&quot;/g)].some((m) => S.landmark.re.test(m[1]))));
+    let title = title0;
+    if (Array.isArray(S.titleTpl) && n > 1 && (!S.needsLandmark || lmOn)) { const tt = S.titleTpl.map((tp) => String(tp).replace(/\{n\}/g, n).replace(/\{n1\}/g, n - 1).replace(/\{yr\}/g, yr)).find((x) => x.length <= 60); if (tt) title = tt; }
     /* Dec 7 2026 (Matt: maximize CTR): named events are what searchers click, so the description takes the best-ranked
        picks that fit in 158 characters, up to three, in rank order (a long name is skipped, never cut). It tries the
        full lead and tail first, then a shorter tail, then a shorter lead, and keeps whichever names the most events. */
@@ -9691,7 +9722,7 @@ function guideSeo(html) {
     /* Dec 10 2026 (Matt, Alabama region and city guides, Search Console): a guide with descTpl uses the first of its own
        descriptions that fits in 158 characters, with the live count ({n}), the free count ({fr}: ", 9 free" or nothing)
        and the year. Each names the towns its area searches for and only events that run well into the season. */
-    if (!cityD && Array.isArray(S.descTpl)) for (const tp of S.descTpl) {
+    if (!cityD && Array.isArray(S.descTpl) && (!S.needsLandmark || lmOn)) for (const tp of S.descTpl) {
       const d = String(tp).replace(/\{n\}/g, n).replace(/\{fr\}/g, fr ? `, ${fr} free` : "").replace(/\{yr\}/g, yr);
       if (d.length <= 158) { cityD = d; break; }
     }
