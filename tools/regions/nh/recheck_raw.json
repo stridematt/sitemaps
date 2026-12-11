@@ -1,0 +1,313 @@
+{
+"drop-in-christmas-crafts-hooksett-nh": {
+"url": "https://hooksettlibrarynh.libcal.com/event/17945018",
+"code": "200",
+"len": 1800,
+"up": [
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18"
+],
+"hit": [
+"2026-12-14",
+"2026-12-15",
+"2026-12-17",
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Drop-in Christmas Crafts in Hooksett",
+"g": "/christmas-events/hooksett-nh"
+},
+"gingerbread-house-decorating-hooksett-nh": {
+"url": "https://hooksettlibrarynh.libcal.com/event/17957949",
+"code": "200",
+"len": 2137,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Gingerbread House Decorating in Hooksett",
+"g": "/christmas-events/hooksett-nh"
+},
+"polar-express-pajama-storytime-hooksett-nh": {
+"url": "https://hooksettlibrarynh.libcal.com/event/16088377",
+"code": "200",
+"len": 2183,
+"up": [
+"2026-12-15"
+],
+"hit": [
+"2026-12-15"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Polar Express Pajama Storytime in Hooksett",
+"g": "/christmas-events/hooksett-nh"
+},
+"cocoa-and-cookies-with-santa-north-conway-nh": {
+"url": "https://cranmore.com/events/cocoa-cookies-with-santa",
+"code": "200",
+"len": 1916,
+"up": [
+"2026-12-18",
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cocoa and Cookies with Santa in North Conway",
+"g": "/christmas-events/jackson-nh"
+},
+"inn-to-inn-cookie-tour-jackson-nh": {
+"url": "https://www.visitwhitemountains.com/blog/post/christmas-events-in-the-white-mountains",
+"code": "403",
+"len": 273,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Inn to Inn Cookie Tour in Jackson",
+"g": "/christmas-events/jackson-nh"
+},
+"jingle-bell-chocolate-tour-jackson-nh": {
+"url": "https://jacksonnh.com/event/jingle-bell-chocolate-tour-23/",
+"code": "200",
+"len": 7245,
+"up": [
+"2026-11-21",
+"2026-12-20"
+],
+"hit": [
+"2026-11-21",
+"2026-12-20"
+],
+"sold": [],
+"canc": [
+" when snow plows are active. If these weather restrictions occur, scheduled rides will be cancelled and either rescheduled to any available 2026 dates or carried over to next year. There ar"
+],
+"free": true,
+"was_free": false,
+"name": "Jingle Bell Chocolate Tour in Jackson",
+"g": "/christmas-events/jackson-nh"
+},
+"a-christmas-caper-a-tale-of-mystery-friendship-and-a-christmas-manchester-nh": {
+"url": "https://manchester-lib-nh.libcal.com/event/17881752",
+"code": "200",
+"len": 2257,
+"up": [
+"2026-12-28"
+],
+"hit": [
+"2026-12-28"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "A Christmas Caper: A Tale of Mystery, Friendship, and a Christmas Goose in Manchester",
+"g": "/christmas-events/manchester-nh"
+},
+"breakfast-with-santa-at-dave-and-busters-manchester-nh": {
+"url": "https://www.prekindle.com/promo/id/-2852527948945550501",
+"code": "200",
+"len": 2662,
+"up": [
+"2026-12-13"
+],
+"hit": [
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at Dave &amp; Buster&rsquo;s in Manchester",
+"g": "/christmas-events/manchester-nh"
+},
+"family-polar-express-party-manchester-nh": {
+"url": "https://manchester-lib-nh.libcal.com/event/17496407",
+"code": "200",
+"len": 1688,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Family Polar Express Party in Manchester",
+"g": "/christmas-events/manchester-nh"
+},
+"gift-of-lights-loudon-nh": {
+"url": "https://www.nhms.com/events/gift-of-lights/guest-info",
+"code": "200",
+"len": 4093,
+"up": [
+"2026-11-26",
+"2027-01-03"
+],
+"hit": [
+"2026-11-26",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Gift of Lights in Loudon",
+"g": "/christmas-events/manchester-nh"
+},
+"kids-holiday-tea-party-manchester-nh": {
+"url": "https://manchester-lib-nh.libcal.com/event/17911585",
+"code": "200",
+"len": 1654,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Kids Holiday Tea Party in Manchester",
+"g": "/christmas-events/manchester-nh"
+},
+"slime-club-grinch-slime-manchester-nh": {
+"url": "https://manchester-lib-nh.libcal.com/event/17911760",
+"code": "200",
+"len": 1572,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Slime Club: Grinch Slime in Manchester",
+"g": "/christmas-events/manchester-nh"
+},
+"labelle-lights-walk-through-light-show-derry-nh": {
+"url": "https://labellewinery.com/lights/faqs/",
+"code": "200",
+"len": 17260,
+"up": [
+"2026-11-18",
+"2027-01-10"
+],
+"hit": [
+"2026-11-18",
+"2027-01-10"
+],
+"sold": [
+"rchase LaBelle Lights tickets online. What if the date I want to attend LaBelle Lights is sold out? If the date you want to attend LaBelle Lights is sold out, you can join a waitlist to be",
+"nt to attend LaBelle Lights is sold out? If the date you want to attend LaBelle Lights is sold out, you can join a waitlist to be notified of ticket availability. As it is unlikely tickets",
+"ts is sold out? If the date you want to attend LaBelle Lights is sold out, you can join a waitlist to be notified of ticket availability. As it is unlikely tickets will become available wh"
+],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "LaBelle Lights Walk-Through Light Show in Derry",
+"g": "/christmas-events/nashua-nh"
+},
+"noon-years-eve-party-at-nashua-public-library-nh": {
+"url": "https://nashualibrary.libcal.com/event/17767578",
+"code": "200",
+"len": 1076,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Noon Year&rsquo;s Eve Party at Nashua Public Library",
+"g": "/christmas-events/nashua-nh"
+},
+"winterfest-at-labelle-lights-derry-nh": {
+"url": "https://labellewinery.com/lights/festivals/",
+"code": "200",
+"len": 9273,
+"up": [
+"2027-01-02"
+],
+"hit": [
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "WinterFest at LaBelle Lights in Derry",
+"g": "/christmas-events/nashua-nh"
+},
+"36th-annual-gingerbread-house-contest-portsmouth-nh": {
+"url": "https://portsmouthhistory.org/exhibitions/gingerbread-2026",
+"code": "200",
+"len": 8588,
+"up": [
+"2026-11-27",
+"2026-12-30"
+],
+"hit": [
+"2026-11-27",
+"2026-12-30"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "36th Annual Gingerbread House Contest in Portsmouth",
+"g": "/christmas-events/portsmouth-nh"
+},
+"meet-the-author-illustrator-matt-tavares-portsmouth-nh": {
+"url": "https://portsmouthpl.librarycalendar.com//event/tavares",
+"code": "200",
+"len": 2870,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Meet the Author/Illustrator: Matt Tavares in Portsmouth",
+"g": "/christmas-events/portsmouth-nh"
+}
+}
