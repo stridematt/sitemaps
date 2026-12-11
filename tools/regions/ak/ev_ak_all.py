@@ -75,8 +75,19 @@ FIRST_DAY = '2026-12-11'   # the guide publishes on December 10 or 11: cards who
 def _live(e):
     return max((r[3] or r[0]) for r in e['d']) >= FIRST_DAY
 
+# Alaska pass 2 (Dec 10 2026, docs/alaska-regions.md "Pass 2"; Matt: "make sure we didn't get lazy here"): Anchorage, Eagle
+# River and Girdwood (the Municipality of Anchorage) get a region guide of their own. Their cards move off the state guide; the
+# state guide keeps the Mat-Su Valley, Fairbanks and North Pole, the Kenai Peninsula, Kodiak and Juneau, and reuses the
+# Anchorage guide's biggest events (REUSE, the same event pages).
+ANC_T = {'Anchorage', 'Eagle River', 'Girdwood', 'Chugiak'}
+for _e in A:
+    if _e['g'] == 'ak' and _e['town'] in ANC_T: _e['g'] = 'anc'
+REUSE = ['brighter-winter-nights-anchorage-ak', 'zoo-lights-anchorage-ak', 'santa-skis-free-day-at-alyeska-resort-girdwood-ak', 'new-years-eve-torchlight-parade-and-fireworks-girdwood-ak']
+
 def pick(g):
-    return [e for e in A if e['g'] == g and _live(e)]
+    out = [e for e in A if e['g'] == g and _live(e)]
+    if g == 'ak': out += [dict(e, g='ak') for s in REUSE for e in A if e['slug'] == s]
+    return out
 E = A   # dryrun_sql.py seeds every card
 
 # Dec 10 2026: the Zoo Lights event page's "when" line named only its Fridays; its date list and text (the zoo's own page)

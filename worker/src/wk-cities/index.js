@@ -242,6 +242,7 @@ import montanaMt from "./montana-mt.js";
 import hawaiiHi from "./hawaii-hi.js";
 
 import alaskaAk from "./alaska-ak.js";
+import anchorageAreaAk from "./anchorage-area-ak.js";
 import newHampshireNh from "./new-hampshire-nh.js";
 import delawareDe from "./delaware-de.js";
 import rhodeIslandRi from "./rhode-island-ri.js";
@@ -480,3 +481,5 @@ WK_CITIES.push(westVirginiaWv);
 WK_CITIES.push(maineMe);
 // Dec 10 2026: the Vermont state guide (docs/vermont-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(vermontVt);
+// Dec 10 2026: Alaska pass 2, the Anchorage, Eagle River and Girdwood region guide (docs/alaska-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(anchorageAreaAk);

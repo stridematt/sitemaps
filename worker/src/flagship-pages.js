@@ -301,4 +301,6 @@ export const FLAGSHIP_PAGES = [
   "/hawaii-events/best-christmas-activities",
   // Dec 10 2026: Alaska (state autopilot): the state guide, the only Alaska guide (docs/alaska-regions.md)
   "/alaska-events/best-christmas-activities",
+  // Dec 10 2026: Alaska pass 2, the Anchorage, Eagle River and Girdwood region guide (docs/alaska-regions.md)
+  "/alaska-events/anchorage/best-christmas-activities",
 ];
