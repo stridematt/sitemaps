@@ -465,7 +465,7 @@
    "lat": 34.7392,
    "lng": -112.0099,
    "geo_src": "station",
-   "checked": "2026-12-04",
+   "checked": "2026-12-11",
    "id": "az-cottonwood-holiday-hoedown",
    "state": "arizona",
    "st": "AZ",
@@ -477,23 +477,23 @@
    "railroad": "Blazin' M Ranch",
    "railroad_url": "https://blazinm.com/",
    "station": "Blazin' M Ranch, 1875 Mabery Ranch Road, Cottonwood",
-   "season": "22 nights from November 27 to December 30, 2026; gates open at 5:00 pm",
-   "start": "2026-11-27",
+   "season": "13 nights left, December 12 to 30, 2026; doors open at 5:00 pm",
+   "start": "2026-12-12",
    "end": "2026-12-30",
    "tz": "-07:00",
    "length": "The evening runs about 3 hours 30 minutes",
    "minutes": 210,
-   "included": "A Christmas Train ride around the ranch past lights and displays, a visit with Santa, Western activities, a BBQ chicken and rib dinner and a live holiday comedy show",
-   "price": "$99 adults 13 to 64, $89 seniors 60 and up and military, $49 children 3 to 12, taxes and fees included; 2 and under free on a lap",
+   "included": "A Christmas Train loop past holiday lights with a stop to hand-feed the Highland cows and petting zoo animals, a free Santa visit, 9-hole putt-putt, a 10-minute \"Rob the Bank\" escape room, a petting zoo, a shooting gallery, axe throwing, a hearty Western BBQ dinner with chicken, pulled pork and sides, and a holiday musical comedy show",
+   "price": "General admission $99 (13 to 64); seniors, military, veterans, teachers and first responders $89; kids 2 to 12 $49; VIP $125; VIP Family 4-Pack $420; under 2 free on a lap. Prices include all taxes and fees.",
    "price_low": 49.0,
    "price_high": 99.0,
-   "tickets": "On sale online",
-   "best_ages": "All ages; 2 and under free on a lap without their own plate",
+   "tickets": "On sale on Blazin' M Ranch's booking page",
+   "best_ages": "All ages; under 2 free on a lap, with no seat or plate of their own",
    "book": "https://fareharbor.com/embeds/book/blazinm/items/767828/",
    "santa": true,
    "about": [
-    "Blazin' M Ranch in Cottonwood folds a Christmas Train into its Holiday Hoedown: gates open at 5 pm, guests ride the train around the ranch past holiday lights and displays, stop to hand-feed the Highland cows, then visit the petting zoo and Santa before a BBQ dinner and a live holiday musical comedy show.",
-    "The whole evening is one ticket at the ranch's regular dinner show price, about three and a half hours from 5:00 to 8:30 pm, on 22 nights from November 27 to December 30, 2026."
+    "Blazin' M Ranch in Cottonwood folds a Christmas Train into its Holiday Hoedown: doors open at 5:00 pm, guests ride the train past holiday lights, stop to hand-feed the Highland cows and petting zoo animals, then visit Santa before a hearty Western BBQ dinner and a holiday musical comedy show.",
+    "The whole evening is one ticket and runs about three and a half hours, with putt-putt, a short escape room, a shooting gallery and axe throwing included."
    ],
    "station_address": {
     "streetAddress": "1875 Mabery Ranch Road",
@@ -504,9 +504,12 @@
    },
    "sources": [
     "https://fareharbor.com/embeds/book/blazinm/items/767828/",
-    "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/"
+    "https://blazinm.com/holiday-hoedown-2026-dinner-show-christmas-train-santa/"
    ],
-   "anchor": "ride-cottonwood-holiday-hoedown"
+   "anchor": "ride-cottonwood-holiday-hoedown",
+   "santa_visit": true,
+   "op_noun": "ranch",
+   "day_noun": "night"
   },
   {
    "id": "ny-utica-return-santa",

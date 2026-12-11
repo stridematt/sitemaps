@@ -649,7 +649,8 @@ function trTags(t, day, withState) {
   const st = trStatus(t, day), out = !t.status && (t.sched_checked || t.event || t.museum_verified) ? [`<span class="rtt-tr__tag rtt-tr__tag--ok"><span aria-hidden="true">✓ </span>Confirmed</span>`] : [];
   if (st.k) out.push(`<span class="rtt-tr__tag rtt-tr__tag--${st.k}">${st.l}</span>`);
   if (t.licensed) out.push(`<span class="rtt-tr__tag rtt-tr__tag--lic">Licensed Polar Express</span>`);
-  else if (t.santa) out.push(`<span class="rtt-tr__tag">Santa on board</span>`);
+  // Dec 11 2026 (Matt, Holiday Hoedown): santa_visit = families visit Santa after the ride, he is not on the train
+  else if (t.santa) out.push(`<span class="rtt-tr__tag">${t.santa_visit ? "Santa visit" : "Santa on board"}</span>`);
   if (t.steam) out.push(`<span class="rtt-tr__tag">Steam</span>`);
   if (t.free) out.push(`<span class="rtt-tr__tag">Free</span>`);
   if (withState) out.push(`<span class="rtt-tr__tag">${trEsc(trStateName(t))}</span>`);
@@ -4204,8 +4205,8 @@ function trPicker(t, byDay, day, tiers, st) {
   // Dec 7 2026: say when seats were last read from the booking calendar, since sold-out days and times change daily
   const chk = [t.status_checked, t.sched_checked].filter(Boolean).map((x) => String(x).slice(0, 10)).sort().pop() || "";
   const chkD = chk ? trEsc(trDateLong(chk).split(", ").slice(1).join(", ")) : "";
-  const chkNote = !chk ? "" : t.stale ? `<p class="rtt-pk__chk">Seats were last checked on ${rr}&rsquo;s booking calendar on ${chkD}. Days and times marked full then can have returned seats now, so they stay open here; the railroad&rsquo;s page shows what is left today.</p>` : `<p class="rtt-pk__chk">Seats checked on ${rr}&rsquo;s booking calendar on ${chkD}. Full days and times can open up again, and open ones can sell out, so the railroad&rsquo;s page has the final word.</p>`;
-  const sub = [`${trPlural(nDeps, "departure")} on ${trPlural(entries.filter(([, o]) => !o.sold).length, "day")} left`, from ? `from $${from % 1 ? from.toFixed(2) : from}` : "", st.k === "sold" ? "sold out for now" : ""].filter(Boolean).join(" · ");
+  const chkNote = !chk ? "" : t.stale ? `<p class="rtt-pk__chk">Seats were last checked on ${rr}&rsquo;s booking calendar on ${chkD}. Days and times marked full then can have returned seats now, so they stay open here; ${t.op_noun ? `${rr}&rsquo;s booking page` : "the railroad&rsquo;s page"} shows what is left today.</p>` : `<p class="rtt-pk__chk">Seats checked on ${rr}&rsquo;s booking calendar on ${chkD}. Full days and times can open up again, and open ones can sell out, so ${t.op_noun ? `${rr}&rsquo;s booking page` : "the railroad&rsquo;s page"} has the final word.</p>`;
+  const sub = [t.day_noun ? `${trPlural(entries.filter(([, o]) => !o.sold).length, t.day_noun)} left` : `${trPlural(nDeps, "departure")} on ${trPlural(entries.filter(([, o]) => !o.sold).length, "day")} left`, from ? `from $${from % 1 ? from.toFixed(2) : from}` : "", st.k === "sold" ? "sold out for now" : ""].filter(Boolean).join(" · ");
   return `${TR_PK_CSS}<section class="rtt-pk" id="tr-pick" data-pk data-ride="${trEsc(t.id)}"${t.stale ? ` data-was-l="${trEsc(trDateShort(t.stale))}"` : ""} aria-labelledby="tr-dates">
 <p class="rtt-pk__eb">Pick your Christmas train</p><h2 class="rtt-pk__h" id="tr-dates">${trEsc(trV(t, "pkh", [`Pick ${/^[aeiou]/i.test(t.town || "train") ? "an" : "a"} ${t.town || "train"} day and time`, `When to ride ${trShortName(t)}`, `${t.town ? t.town + " departures" : "Departures"}, day by day`, `Your ${t.town ? t.town + " " : ""}train: day, then time`]))}</h2><p class="rtt-pk__sub">${sub}</p>${chkNote}
 <p class="rtt-pk__lbl"><i>1</i>Pick a day</p><div class="rtt-pk__days" role="radiogroup" aria-label="Day"${firstOpen ? "" : ' tabindex="0"'}>${entries.map(dayBtn).join("")}</div>
@@ -4385,14 +4386,14 @@ function trGlance(t, day, opts) {
   if (town && street.toLowerCase().endsWith(town.toLowerCase())) street = street.slice(0, -town.length).replace(/[,\s]+$/, "");
   const pole = /north pole/i.test(t.included || "") || /polar express/i.test(t.name || "");
   const lenShort = t.length ? trClip(String(t.length).split(/[;,(]/)[0].trim(), 40) : "";
-  const feats = [t.steam && "Steam engine", t.santa && "Santa on board", t.evening && "After dark", t.dinner && "Dinner on board", t.sensory && "Sensory friendly"].filter(Boolean);
+  const feats = [t.steam && "Steam engine", t.santa && (t.santa_visit ? "Santa visit" : "Santa on board"), t.evening && "After dark", t.dinner && "Dinner on board", t.sensory && "Sensory friendly"].filter(Boolean);
   const st = trStatus(t, day);
   // the boarding pass stub: the next train, or the season's state when there is no exact schedule
   let stub;
   if (next) {
     const lab = next === day ? "Today" : next === trAddDays(day, 1) ? "Tomorrow" : WDN[trWd(next)];
     stub = `<span class="rtt-gl__sk">Next train</span><b class="rtt-gl__sd">${lab}<small>${trDateShort(next)}</small></b>${nextTs.length ? `<span class="rtt-gl__st">${trTime(nextTs[0])}${nextTs.length > 1 ? ` to ${trTime(nextTs[nextTs.length - 1])}` : ""}</span><span class="rtt-gl__sx">${nextTs.length > 1 ? (every ? `A train every ${trGlWhen(every)}` : `${trPlural(nextTs.length, "departure")} that day`) : "One departure that day"}</span>` : ""}
-<span class="rtt-gl__sn"><b>${daysLeft.length}</b> ${daysLeft.length === 1 ? "day" : "days"}${depLeft ? ` <i aria-hidden="true">·</i> <b>${depLeft}</b> ${depLeft === 1 ? "train" : "trains"}` : ""} left</span>`;
+<span class="rtt-gl__sn"><b>${daysLeft.length}</b> ${t.day_noun ? (daysLeft.length === 1 ? t.day_noun : t.day_noun + "s") : daysLeft.length === 1 ? "day" : "days"}${depLeft && !t.day_noun ? ` <i aria-hidden="true">·</i> <b>${depLeft}</b> ${depLeft === 1 ? "train" : "trains"}` : ""} left</span>`;
   } else if (st.k === "ended") stub = `<span class="rtt-gl__sk">Season</span><b class="rtt-gl__sd">Over<small>for ${TR_YEAR}</small></b><span class="rtt-gl__sx">The railroad usually opens next year's tickets in the fall.</span>`;
   else if (t.sold_out) stub = `<span class="rtt-gl__sk">Seats</span><b class="rtt-gl__sd">Sold out<small>for now</small></b>`;
   else stub = `<span class="rtt-gl__sk">Season</span><b class="rtt-gl__sd">${t.start ? trDateShort(t.start) : "December"}<small>${t.end && t.end !== t.start ? "to " + trDateShort(t.end) : TR_YEAR}</small></b><span class="rtt-gl__sx">Exact days are on the railroad's calendar.</span>`;
@@ -4407,7 +4408,7 @@ function trGlance(t, day, opts) {
       cells.push(`<li class="rtt-gl__c is-${s}${d === day ? " is-today" : ""}" title="${said}">${mo.replace(/<em>(\w+)<\/em>/, '<em data-m="$1"></em>')}<span data-n="${+d.slice(8)}"></span></li>`);
     }
     const nRun = runDays.length;
-    strip = `<div class="rtt-gl__season"><p class="rtt-gl__h3">${trGlI("clock")}<span>${trPlural(nRun, "running day")}, ${trDateShort(a)} to ${trDateShort(z)}</span></p><p class="rtt-tr-sr">${trEsc(trRunSummary(t, runDays, sold, day))}</p><ol class="rtt-gl__strip" aria-hidden="true">${cells.join("")}</ol><p class="rtt-gl__key"><span class="is-run">Runs</span>${sold.size ? '<span class="is-sold">Sold out</span>' : ""}<span class="is-past">Done</span><span class="is-off">No trains</span>${runDays.includes(day) || (day > a && day < z) ? '<span class="is-today">Today</span>' : ""}</p></div>`;
+    strip = `<div class="rtt-gl__season"><p class="rtt-gl__h3">${trGlI("clock")}<span>${t.day_noun ? `${trPlural(daysLeft.length, t.day_noun)} left` : trPlural(nRun, "running day")}, ${trDateShort(a)} to ${trDateShort(z)}</span></p><p class="rtt-tr-sr">${trEsc(trRunSummary(t, runDays, sold, day))}</p><ol class="rtt-gl__strip" aria-hidden="true">${cells.join("")}</ol><p class="rtt-gl__key"><span class="is-run">Runs</span>${sold.size ? '<span class="is-sold">Sold out</span>' : ""}<span class="is-past">Done</span><span class="is-off">No trains</span>${runDays.includes(day) || (day > a && day < z) ? '<span class="is-today">Today</span>' : ""}</p></div>`;
   } else if (t.season) strip = `<div class="rtt-gl__season"><p class="rtt-gl__h3">${trGlI("clock")}<span>When it runs</span></p><p class="rtt-gl__p">${trEsc(t.season)}</p></div>`;
   const ages = String(t.best_ages || ""), ag = ages.split(/;\s*/), price = t.price_low > 0 ? trPrice(t) : "";
   const fine = trGlFine(t.tickets);
@@ -4609,7 +4610,7 @@ function trSeasonNow(t, day) {
   const left = trDeps(t).filter(([d]) => d >= day), days = [...new Set(left.map(([d]) => d))], open = days.filter((d) => !(t.sold_dates || []).includes(d));
   if (t.sold_out) return `Every ${TR_YEAR} date in ${t.town || "this town"} shows sold out for now.`;
   if (!days.length) return t.end && t.end < day ? `The ${TR_YEAR} season in ${t.town || "this town"} is over.` : `Dates in ${t.town || "this town"} are on ${t.railroad || "the railroad"}'s calendar.`;
-  return `${trPlural(days.length, "running day")} left in ${t.town || "this town"}${open.length < days.length ? `, ${open.length} not yet sold out` : ""}; the next is ${trDateLong(days[0])}.`;
+  return `${trPlural(days.length, t.day_noun || "running day")} left in ${t.town || "this town"}${open.length < days.length ? `, ${open.length} not yet sold out` : ""}; the next is ${trDateLong(days[0])}.`;
 }
 function trCap(x) { return x ? x[0].toUpperCase() + x.slice(1) : x; }
 function trMonDay(d) { const x = new Date(d + "T12:00:00Z"); return `${MON[x.getUTCMonth()]} ${x.getUTCDate()}`; }
@@ -5026,7 +5027,7 @@ function trExpectHtml(x, t) {
   const srcUrl = fh && t && /fareharbor\.com/.test(t.book || "") ? t.book : x && x.source;
   const srcName = fh ? "booking page" : /faq|question/i.test(x && x.source || "") ? "frequently asked questions" : "website";
   if (!x || !(x.steps || []).length) return "";
-  return `<section class="rtt-ex" aria-labelledby="tr-expect"><h2 class="rtt-ex__h" id="tr-expect">${trEsc(x.title || "What to expect")}</h2>${x.intro ? `<p class="rtt-ex__i">${trEsc(x.intro)}</p>` : ""}<ol class="rtt-ex__l">${x.steps.map((s, i) => `<li class="rtt-ex__s"><span class="rtt-ex__dot" aria-hidden="true">${i + 1}</span><div><p class="rtt-ex__w">${trEsc(s.when)}</p><h3 class="rtt-ex__t">${trEsc(s.h)}</h3><p class="rtt-ex__p">${trEsc(s.p)}</p></div></li>`).join("")}</ol>${x.source ? `<p class="rtt-ex__src">From the railroad's <a href="${trEsc(srcUrl)}" target="_blank" rel="${fh && t ? trRel(t) : "noopener"}"${fh ? " data-tr-book" : ""}>${srcName}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>.</p>` : ""}</section>`;
+  return `<section class="rtt-ex" aria-labelledby="tr-expect"><h2 class="rtt-ex__h" id="tr-expect">${trEsc(x.title || "What to expect")}</h2>${x.intro ? `<p class="rtt-ex__i">${trEsc(x.intro)}</p>` : ""}<ol class="rtt-ex__l">${x.steps.map((s, i) => `<li class="rtt-ex__s"><span class="rtt-ex__dot" aria-hidden="true">${i + 1}</span><div><p class="rtt-ex__w">${trEsc(s.when)}</p><h3 class="rtt-ex__t">${trEsc(s.h)}</h3><p class="rtt-ex__p">${trEsc(s.p)}</p></div></li>`).join("")}</ol>${x.source ? `<p class="rtt-ex__src">From ${t && t.op_noun ? `${trEsc(t.railroad || "the " + t.op_noun)}'s` : "the railroad's"} <a href="${trEsc(srcUrl)}" target="_blank" rel="${fh && t ? trRel(t) : "noopener"}"${fh ? " data-tr-book" : ""}>${srcName}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>.</p>` : ""}</section>`;
 }
 function trExpectLd(x, url, t) {
   if (!x || !(x.steps || []).length) return null;
@@ -5366,7 +5367,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const dNow = dCs[2] === "ended" ? `Over for ${TR_YEAR}` : [dNext && t.exact && new Set(trDeps(t).map(([d]) => d)).size > 1 ? `next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(dNext)]} ${trMonDay(dNext).replace(/^(\w{3})\w+/, "$1")}` : "", dCs[2] === "sold" ? "sold out" : dCs[2] === "few" ? "few seats left" : ""].filter(Boolean).join(", ");
   const dPrice = trPrice(t) ? trPrice(t).replace(/^(\w)/, (m) => m.toLowerCase()) : "";
   const descs = off && t.status_note ? [`${dLead}: ${t.status_note} What it is like, and other Christmas trains near ${t.town}.`, `${dLead}: ${t.status_note} Other Christmas trains near ${dTown || t.town}.`, `${dLead}: ${t.status_note}`] : [
-    `${dLead}, ${TR_YEAR}: ${trSpan(t) || "dates"}${dNow ? ` (${dNow})` : ""}${dPrice ? `, ${dPrice}` : ""}. ${t.santa ? "Santa on board. " : ""}Times, tickets and what to know for families.`,
+    `${dLead}, ${TR_YEAR}: ${trSpan(t) || "dates"}${dNow ? ` (${dNow})` : ""}${dPrice ? `, ${dPrice}` : ""}. ${t.santa ? (t.santa_visit ? "Santa visit. " : "Santa on board. ") : ""}Times, tickets and what to know for families.`,
     `${dLead}, ${TR_YEAR}: ${trSpan(t) || "dates"}${dNow ? ` (${dNow})` : ""}${dPrice ? `, ${dPrice}` : ""}. Times, tickets and tips for families.`,
     `${dLead}, ${TR_YEAR}: ${trSpan(t) || "dates"}${dNow ? ` (${dNow})` : ""}. Times, tickets and tips for families.`,
     `${nm} in ${t.town}, ${t.st}: ${trSpan(t)}${dPrice ? `, ${dPrice}` : ""}. Dates, tickets and tips for families.`];
@@ -5379,7 +5380,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
     const tt = (so.titles || []).map((x) => x.replace("{year}", TR_YEAR).replace("{from}", from ? from[0].toUpperCase() + from.slice(1) : "").replace(/[:\s]+$/, "")).filter((x) => x.length <= 60 && !/[{}]/.test(x));
     if (tt.length) title = tt[0];
     if (so.lead) {
-      const span = trSpan(t), tail = (n) => `${span ? ` ${span}${/\d{4}$/.test(span) ? "" : `, ${TR_YEAR}`}` : ` ${TR_YEAR}`}${n && dNow ? ` (${dNow})` : ""}${from ? `, ${from}` : ""}.`;
+      const span = trSpan(t), nLeft = so.count ? new Set(trDeps(t).filter(([d]) => d >= day).map(([d]) => d)).size : 0, tail = (n) => `${nLeft ? ` ${trPlural(nLeft, so.count)} left,` : ""}${span ? ` ${span}${/\d{4}$/.test(span) ? "" : `, ${TR_YEAR}`}` : ` ${TR_YEAR}`}${n && dNow ? ` (${dNow})` : ""}${from ? `, ${from}` : ""}.`;
       const dd = [so.lead + tail(1), so.lead + tail(0)].find((x) => x.length <= 158);
       if (dd) desc = dd;
     }
@@ -5397,7 +5398,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   for (const [d, o] of byDay) { o.was = (t.was_full || []).includes(d); o.wasT = o.was ? [] : ((t.was_full_times || {})[d] || []); }
   // the same times every day: say them once, above the calendar, instead of on every day
   const tsKeys = [...byDay.values()].map((o) => o.ts.join(",")), sameTs = byDay.size > 1 && tsKeys[0] && tsKeys.every((k) => k === tsKeys[0]) ? byDay.values().next().value.ts : null;
-  const cal = runs.length ? `<h2 class="rtt-wk__h2" id="tr-dates">Every ${TR_YEAR} departure <span>${left.filter((x) => x[1]).length ? trPlural(left.length, "departure") + " on " : ""}${trPlural(runs.length, "day")} left</span></h2>${sameTs ? `<p class="rtt-wk__a">Departures every running day: ${sameTs.map(trTime).join(", ")}.</p>` : ""}<div class="rtt-tr__cal">${[...byDay.entries()].slice(0, 60).map(([d, o]) => `<span class="rtt-tr__day${d === day ? " is-today" : ""}${o.sold ? " is-sold" : ""}">${trDateShort(d)}<i>${WDN[trWd(d)].slice(0, 3)}${o.sold ? " · sold out" : o.was ? ` · full ${trDateShort(t.stale)}` : ""}</i>${o.ts.length && !sameTs ? `<em>${o.ts.map(trTime).join(" · ")}</em>` : ""}</span>`).join("")}</div>${byDay.size > 60 ? `<p class="rtt-tr__note">Plus ${trPlural(byDay.size - 60, "more day")} through ${trDateShort(t.end)}.</p>` : ""}` : "";
+  const cal = runs.length ? `<h2 class="rtt-wk__h2" id="tr-dates">Every ${TR_YEAR} departure <span>${t.day_noun ? "" : left.filter((x) => x[1]).length ? trPlural(left.length, "departure") + " on " : ""}${trPlural(runs.length, t.day_noun || "day")} left</span></h2>${sameTs ? `<p class="rtt-wk__a">Departures every running day: ${sameTs.map(trTime).join(", ")}.</p>` : ""}<div class="rtt-tr__cal">${[...byDay.entries()].slice(0, 60).map(([d, o]) => `<span class="rtt-tr__day${d === day ? " is-today" : ""}${o.sold ? " is-sold" : ""}">${trDateShort(d)}<i>${WDN[trWd(d)].slice(0, 3)}${o.sold ? " · sold out" : o.was ? ` · full ${trDateShort(t.stale)}` : ""}</i>${o.ts.length && !sameTs ? `<em>${o.ts.map(trTime).join(" · ")}</em>` : ""}</span>`).join("")}</div>${byDay.size > 60 ? `<p class="rtt-tr__note">Plus ${trPlural(byDay.size - 60, "more day")} through ${trDateShort(t.end)}.</p>` : ""}` : "";
   const tiers = (t.tiers || []).filter((x) => x[1] != null);
   const pick = runs.length && t.book ? trPicker(t, byDay, day, tiers, st) : "";
   const prices = tiers.length ? `<h2 class="rtt-wk__h2" id="tr-prices">${TR_YEAR} ticket prices</h2><table class="rtt-tr__px"><thead><tr><th scope="col">Ticket</th><th scope="col">Price</th></tr></thead><tbody>${tiers.map(([l, pr, n]) => `<tr><th scope="row">${trEsc(l)}${n ? `<small>${trEsc(n)}</small>` : ""}</th><td>${+pr === 0 ? "Free" : "$" + (+pr % 1 ? (+pr).toFixed(2) : +pr)}</td></tr>`).join("")}</tbody></table>${t.fee_note ? `<p class="rtt-tr__note">${trEsc(t.fee_note)}</p>` : ""}` : "";

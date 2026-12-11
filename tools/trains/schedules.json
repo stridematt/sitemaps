@@ -18950,16 +18950,7 @@
 },
 "az-cottonwood-holiday-hoedown": {
 "sched": {
-"2026-12-05": [
-"17:00"
-],
-"2026-12-09": [
-"17:00"
-],
 "2026-12-12": [
-"17:00"
-],
-"2026-12-16": [
 "17:00"
 ],
 "2026-12-17": [
@@ -19002,40 +18993,45 @@
 "sold": [],
 "tiers": [
 [
-"Child (3-12)",
-49.0,
-"taxes and fees included"
-],
-[
-"Senior (60+) or military",
-89.0,
-""
-],
-[
-"Adult (13-64)",
+"General Admission (13 to 64)",
 99.0,
-""
+"prices include all taxes and fees"
+],
+[
+"Senior, military, veteran, teacher or first responder",
+89.0,
+"prices include all taxes and fees"
+],
+[
+"Kids (2 to 12)",
+49.0,
+"prices include all taxes and fees"
 ],
 [
 "VIP",
 125.0,
-"front row, early dinner"
+"drink ticket, first trip through the dinner line, premium front-of-house seating, skip the line to see Santa"
 ],
 [
-"2 and under (on a lap)",
+"VIP Family 4-Pack",
+420.0,
+"two VIP adults and two VIP kids (3 to 20)"
+],
+[
+"Lap sitters (under 2)",
 0.0,
-""
+"free on a lap, no seat or plate of their own"
 ]
 ],
 "fee": null,
 "minutes": 210,
-"range": "Nov 27 - Dec 30, 2026",
+"range": "Dec 12 to Dec 30, 2026",
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
-"departures": 16
+"checked": "2026-12-11",
+"departures": 13
 },
 "ny-utica-return-santa": {
 "sched": {
