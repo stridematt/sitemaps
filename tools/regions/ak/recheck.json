@@ -1,0 +1,29 @@
+{
+ "checked": "2026-12-10",
+ "dropped": {},
+ "carried": [
+  "the-north-pole-express-christmas-lights-tour-anchorage-ak",
+  "winter-solstice-festival-anchorage-ak",
+  "ice-lantern-making-at-eagle-river-nature-center-ak",
+  "a-christmas-carol-at-fairbanks-drama-association-ak",
+  "jingle-jamboree-winter-wonderland-at-fairbanks-childrens-museum-ak",
+  "santa-visits-alyeska-girdwood-ak",
+  "gingerbread-house-workshop-at-valley-library-juneau-ak",
+  "juneau-symphony-holiday-cheer-ak",
+  "the-nutcracker-by-next-step-dance-kodiak-ak",
+  "colony-christmas-palmer-ak",
+  "colony-christmas-parade-of-lights-palmer-ak",
+  "santa-experience-tour-at-williams-reindeer-farm-palmer-ak",
+  "the-christmas-factory-palmer-ak",
+  "new-years-eve-fireworks-in-seward-ak",
+  "photos-with-santa-wasilla-ak"
+ ],
+ "no_free": [
+  "harbor-lights-festival-and-boat-parade-kodiak-ak",
+  "colony-christmas-parade-of-lights-palmer-ak"
+ ],
+ "_notes": {
+  "browser": "Dec 10 2026, Claude in Chrome (own tab): Fairbanks Winter Solstice Festival (December 11 to 19 and FREE read), Kodiak Harbor Lights Festival (December 19 read, no free stated), Santa Claus House (hours through December 31 read; closed December 25 to 27), Colony Christmas (the chamber page still describes the event without 2026 dates and says nothing of free: carried, parade not free), The Christmas Factory (no dates in the page text: carried).",
+  "carried": "the page answers 403 to a plain fetch, loads its dates later (Peek, ticketing widgets, Neon) or prints no dates (Colony Christmas, Christmas Factory, Williams Reindeer Farm, Juneau library calendar); Facebook for one Wasilla Santa photo day"
+ }
+}

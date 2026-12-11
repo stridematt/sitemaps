@@ -287,4 +287,6 @@ export const FLAGSHIP_PAGES = [
   "/united-kingdom-events/exeter/best-christmas-activities",
   // Dec 10 2026: Hawaii (state autopilot): the state guide, the only Hawaii guide (docs/hawaii-regions.md)
   "/hawaii-events/best-christmas-activities",
+  // Dec 10 2026: Alaska (state autopilot): the state guide, the only Alaska guide (docs/alaska-regions.md)
+  "/alaska-events/best-christmas-activities",
 ];

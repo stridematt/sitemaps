@@ -1,0 +1,2964 @@
+{
+"/alaska-events/best-christmas-activities": [
+{
+"slug": "an-alaskan-holiday-featuring-the-land-of-the-sweets-anchorage-ak",
+"raw_name": "An Alaskan Holiday featuring The Land of The Sweets",
+"town": "Anchorage",
+"tag": "Holiday show",
+"venue": "Alaska Dance Theatre, Discovery Theatre",
+"street": "Anchorage",
+"loc": "Anchorage",
+"zip": "",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+]
+],
+"when": "Fri Dec 11 and Sat Dec 12, 2026, including a matinee on Dec 12",
+"cost": "From $38",
+"free": false,
+"ages": "Family friendly; under 2 free on an adult&rsquo;s lap",
+"body": [
+"The second act is the company&rsquo;s own short take on The Nutcracker."
+],
+"tip": "Children under 2 sit free on a lap; everyone 2 and older needs a ticket.",
+"host": [
+"Alaska Dance Theatre",
+"https://centertix.com/events/adt-alaskan-holiday"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "An Alaskan Holiday featuring The Land of The Sweets in Anchorage",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Anchorage, AK ",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "anchorage-concert-chorus-family-holiday-pops-ak",
+"raw_name": "Anchorage Concert Chorus: Family Holiday Pops",
+"town": "Anchorage",
+"tag": "Holiday show",
+"venue": "Anchorage Concert Chorus, Atwood Concert Hall",
+"street": "Anchorage",
+"loc": "Anchorage",
+"zip": "",
+"d": [
+[
+"2026-12-20",
+"16:00",
+"",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 4 pm",
+"cost": "From $39",
+"free": false,
+"ages": "All ages",
+"body": [
+"The concert is at Atwood Concert Hall."
+],
+"tip": "The listed running time is about 2.5 hours, so plan snacks and breaks for little ones.",
+"host": [
+"Anchorage Concert Chorus",
+"https://centertix.com/events/anchorage-concert-chorus-family-holiday-pops"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Anchorage Concert Chorus: Family Holiday Pops",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Anchorage, AK ",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "brighter-winter-nights-anchorage-ak",
+"raw_name": "Brighter Winter Nights",
+"town": "Anchorage",
+"tag": "Holiday lights",
+"venue": "Alaska Botanical Garden",
+"street": "4601 Campbell Airstrip Rd",
+"loc": "Anchorage",
+"zip": "99507",
+"d": [
+[
+"2026-12-03",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-19",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-20",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-21",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-22",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-23",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-24",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-25",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-26",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-27",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-28",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-29",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-30",
+"16:30",
+"20:30",
+""
+],
+[
+"2026-12-31",
+"16:30",
+"20:30",
+""
+],
+[
+"2027-01-01",
+"16:30",
+"20:30",
+""
+],
+[
+"2027-01-02",
+"16:30",
+"20:30",
+""
+],
+[
+"2027-01-03",
+"16:30",
+"20:30",
+""
+],
+[
+"2027-01-10",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Dec 3, 2026 to Jan 31, 2027",
+"cost": "$12 to $16, ages 7 and up",
+"free": false,
+"ages": "For all ages",
+"body": [
+"Brighter Winter Nights at the Alaska Botanical Garden opens Thursday, Dec 3, 2026, and keeps going on select evenings through Jan 31, 2027. From Dec 3 to 17 it is open Thursdays through Sundays, 5 to 8 p.m., and tickets are $12 for non-members. Members and kids 6 and under get in free.",
+"Expect botanical-themed light displays, ice luminarias, firepits, a kicksled trail and a model train. The garden says it is almost entirely outdoors, so dress warmly. Last entry is 30 minutes before close. Peak nights start Dec 18, with longer hours, $16 tickets and every evening open except Christmas and New Year&rsquo;s Day."
+],
+"tip": "Bring your own mug for hot chocolate: the Garden does not hand out disposable cups, and its few loaner mugs stay inside the Greenhouse. You can also bring your own hot drinks.",
+"host": [
+"the Alaska Botanical Garden",
+"https://www.alaskabg.org/brighter-winter-nights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Brighter Winter Nights in Anchorage",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4601 Campbell Airstrip Rd, Anchorage, AK 99507",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "christmas-for-the-animals-artisans-bazaar-anchorage-ak",
+"raw_name": "Christmas for the Animals + Artisans Bazaar",
+"town": "Anchorage",
+"tag": "Story time with Santa",
+"venue": "The Alaska Zoo",
+"street": "4731 O'Malley Road",
+"loc": "Anchorage",
+"zip": "99507",
+"d": [
+[
+"2026-12-13",
+"10:00",
+"20:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 10 am to 8 pm",
+"cost": "Regular zoo admission until 5 pm, Zoo Lights rates after 5 pm",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families bring food donations and stuff the large stockings hung at each animal habitat, and you are welcome to bring a sled, cart or bag to haul gifts to your favorite animals. The zoo posts a list of suitable items, such as frozen fish, unsalted nuts, peanut butter, pet treats and canned pumpkin.",
+"The day also includes storytime and Santa photos in the Discovery Center, caroling by local groups at the bonfire near the old admissions area, the petting zoo and an Artisans Bazaar in Gateway Hall from noon to 6 pm. Stockings come down at 6 pm, and Zoo Lights runs from 5 to 8 pm. Non-members pay regular admission until 5 pm and Zoo Lights rates after that. Members get free Zoo Lights entry this evening."
+],
+"tip": "Check the zoo&rsquo;s list of accepted food donations before you shop, and bring a sled or bag to carry them. Stockings are taken down at 6 pm.",
+"host": [
+"The Alaska Zoo",
+"https://www.alaskazoo.org/christmas-for-the-animals"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas for the Animals + Artisans Bazaar in Anchorage",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4731 O'Malley Road, Anchorage, AK 99507",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "downtown-anchorage-new-years-eve-celebration-ak",
+"raw_name": "Downtown Anchorage New Year's Eve Celebration",
+"town": "Anchorage",
+"tag": "Christmas parade",
+"venue": "Chinook Parking Lot",
+"street": "225 E St",
+"loc": "Anchorage",
+"zip": "99501",
+"d": [
+[
+"2026-12-31",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 7 to 9 pm (Fireworks are scheduled for 8 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "Families",
+"body": [
+"Anchorage Downtown Partnership invites families to ring in 2027 at the Chinook Parking Lot, at 3rd Avenue and E Street. The celebration runs from 7 to 9 pm on Thursday, December 31, 2026, with live music and downtown festivities. The Partnership describes it as free and open to the public.",
+"Fireworks are set for 8 pm, which is early enough for most children to enjoy them before bedtime. Because the sun is long gone by the evening, the event is a chance to see downtown Anchorage lit up in the middle of the Alaska winter. Dress warmly and plan time to park or walk in."
+],
+"tip": "The fireworks start at 8 pm, so arrive by 7 pm to enjoy the music first and find a good spot.",
+"host": [
+"Anchorage Downtown Partnership",
+"https://meetmedowntownanchorage.com/events/downtown-anchorage-new-years-eve-celebration/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Downtown Anchorage New Year&rsquo;s Eve Celebration",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "225 E St, Anchorage, AK 99501",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "noon-years-eve-dance-party-at-loussac-library-anchorage-ak",
+"raw_name": "Noon Year's Eve Dance Party at Loussac Library",
+"town": "Anchorage",
+"tag": "Christmas crafts",
+"venue": "Z.J. Loussac Library, Youth Services",
+"street": "3600 Denali St",
+"loc": "Anchorage",
+"zip": "99503",
+"d": [
+[
+"2026-12-31",
+"11:00",
+"12:15",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 11 am to 12:15 pm (The balloon drop and countdown happen at noon.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Preschool, children and families",
+"body": [
+"Anchorage Public Library calls its Noon Year&rsquo;s Eve Dance Party the biggest event of winter break. On Thursday, December 31, 2026, from 11 am to 12:15 pm, children and families can make a craft or join DJ Spencer Lee on the dance floor in Youth Services at the Z.J. Loussac Library.",
+"The party counts down to the New Year at noon, with a balloon drop, so no one has to stay up late. The library warns of large crowds and loud volume, and says latex balloons will be present in large quantities. The calendar entry does not print a price, so check with the library if you need to confirm."
+],
+"tip": "Bring ear protection for little ones, since the library expects big crowds and loud music, and remember the latex balloon warning if anyone has an allergy.",
+"host": [
+"Anchorage Public Library",
+"https://www.anchoragelibrary.org/events/full-calendar?eventId=20942"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Noon Year&rsquo;s Eve Dance Party at Loussac Library in Anchorage",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3600 Denali St, Anchorage, AK 99503",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "photos-with-santa-and-mrs-claus-at-hotel-captain-cook-anchorage-ak",
+"raw_name": "Photos with Santa and Mrs. Claus at Hotel Captain Cook",
+"town": "Anchorage",
+"tag": "Santa visit",
+"venue": "Hotel Captain Cook lobby",
+"street": "939 W 5th Ave",
+"loc": "Anchorage",
+"zip": "99501",
+"d": [
+[
+"2026-11-28",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-05",
+"10:00",
+"18:00",
+""
+],
+[
+"2026-12-06",
+"12:00",
+"18:00",
+""
+],
+[
+"2026-12-13",
+"12:00",
+"18:00",
+""
+]
+],
+"when": "Saturday, November 28, 2026, 10 am to 6 pm; Saturday, December 5, 2026, 10 am to 6 pm; Sunday, December 6, 2026, noon to 6 pm; Sunday, December 13, 2026, noon to 6 pm (The hotel&rsquo;s calendar lists these dates and hours in its Christmas photos series. Check the hotel&rsquo;s calendar before you go in case more days are added.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa and Mrs. Claus set up in the lobby of the Hotel Captain Cook, 939 W 5th Ave in Anchorage, on Saturday, Nov 28, 2026, from 10 a.m. to 6 p.m. The hotel gives each family one free photo.",
+"The photo visits run on more than one day. On Dec 6 and Dec 13, Santa and Mrs. Claus are in the lobby from 12 p.m. to 6 p.m. Kids can tell Santa what they want for Christmas."
+],
+"tip": "Saturdays start at 10 am and the two Sundays start at noon, so match your arrival to the day you pick.",
+"host": [
+"Hotel Captain Cook",
+"https://captaincook.com/event/photos-with-santa-and-mrs-claus/2026-11-28/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa and Mrs. Claus at Hotel Captain Cook in Anchorage",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "939 W 5th Ave, Anchorage, AK 99501",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "solstice-tree-tour-a-decade-of-lights-anchorage-ak",
+"raw_name": "Solstice Tree Tour: A Decade of Lights",
+"town": "Anchorage",
+"tag": "Holiday lights",
+"venue": "Kincaid Park",
+"street": "Stadium and Mize Loop, 9401 W Raspberry Rd",
+"loc": "Anchorage",
+"zip": "99502",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"20:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 8 pm",
+"cost": "Free entry",
+"free": true,
+"ages": "All ages, skiers and non-skiers",
+"body": [
+"Local businesses decorate trees along the 2.5 kilometer Mize Loop at Kincaid Park, and for one evening the ski-only loop opens to walkers and snowshoers as well as skiers. Families get free hot chocolate and s&rsquo;mores, warming barrels and live music.",
+"At the end of the loop, visitors vote for their favorite tree by QR code and get a sticker. Food trucks sell dinner. There is no parking inside Kincaid Park, so free shuttles run from 3:30 to 8:30 pm from the Kulis Drive lot, Dimond High School and Kincaid Elementary, with the last ride into the park at 7:15 pm. Dogs are not allowed."
+],
+"tip": "Wear traction devices on boots since the trail can be slippery, and plan around the shuttle times. Leave the dog at home.",
+"host": [
+"Nordic Ski Association of Anchorage",
+"https://anchoragenordicski.com/events/solstice-tree-tour/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Solstice Tree Tour: A Decade of Lights in Anchorage",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Stadium and Mize Loop, 9401 W Raspberry Rd, Anchorage, AK 99502",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "take-a-photo-with-santa-anchorage-ak",
+"raw_name": "Take a Photo with Santa",
+"town": "Anchorage",
+"tag": "Santa visit",
+"venue": "Dimond Center",
+"street": "800 E Dimond Blvd",
+"loc": "Anchorage",
+"zip": "99515",
+"d": [
+[
+"2026-11-27",
+"12:00",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (most days; reindeer visit Nov 27 and 28, noon to 4 pm), noon",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The mall lists afternoon and evening hours starting at noon, running until 8 pm on Wednesdays through Saturdays and until 7 pm on Sundays, so check the events page for the day you plan to go.",
+"On Friday, November 27 and Saturday, November 28, Santa&rsquo;s reindeer are also at the mall from noon to 4 pm for pictures. Santa asks families to bring non-perishable food donations for the Food Bank of Alaska. Because it is indoors, this is an easy option on a cold or dark December day. Santa&rsquo;s spot is part of the mall&rsquo;s holiday season, which also includes the Holiday Gift Show from mid-November through December 20."
+],
+"tip": "Bring a non-perishable food item for the Food Bank of Alaska. Come on November 27 or 28 between noon and 4 pm to see the reindeer too.",
+"host": [
+"Dimond Center",
+"https://dimondcenter.com/events/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Take a Photo with Santa in Anchorage",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "800 E Dimond Blvd, Anchorage, AK 99515",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "the-north-pole-express-christmas-lights-tour-anchorage-ak",
+"raw_name": "The North Pole Express Christmas Lights Tour",
+"town": "Anchorage",
+"tag": "Christmas lights",
+"venue": "Departs from Hotel Captain Cook",
+"street": "939 W 5th Ave",
+"loc": "Anchorage",
+"zip": "99501",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+""
+],
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+],
+[
+"2026-12-25",
+"",
+"",
+""
+],
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Monday, December 28, 2026 (17 dates) (Nights listed by BAC Transportation: November 27 and 28, December 4 and 5, December 11 and 12, and every night from December 18 to 28. The bus leaves at 6:30 pm.)",
+"cost": "Adults $89",
+"free": false,
+"ages": "Families; wear Christmas pajamas",
+"body": [
+"BAC Transportation runs the North Pole Express, a Christmas lights bus tour that leaves the Hotel Captain Cook in downtown Anchorage at 6:30 pm. The round trip goes to the Bright Up the Night light display in Palmer, with Christmas music and sing-alongs on the way there and a cozy story time on the ride home.",
+"Admission to the light display park is included in the ticket, along with hot cocoa and a cookie tasting from Luci Mae&rsquo;s Bakery. Adults are $89 and kids are $67, and a VIP upgrade adds a limited-edition thermal Christmas mug and a gourmet gift box for $25. The company invites riders to wear their favorite Christmas pajamas."
+],
+"tip": "Pack your Christmas pajamas, since the host asks riders to wear them, and book through the host&rsquo;s ticket page before you go.",
+"host": [
+"BAC Transportation",
+"https://book.peek.com/s/1bdebc3b-97af-48e4-93b0-e0bc8ca9a820/p7vyB"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The North Pole Express Christmas Lights Tour in Anchorage",
+"ty": "santa lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "939 W 5th Ave, Anchorage, AK 99501",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "the-nutcracker-anchorage-ak",
+"raw_name": "The Nutcracker",
+"town": "Anchorage",
+"tag": "Holiday show",
+"venue": "Alaska Center for the Performing Arts",
+"street": "621 W 6th Ave",
+"loc": "Anchorage",
+"zip": "99501",
+"d": [
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"13:00",
+"18:00",
+""
+]
+],
+"when": "Fri December 18 (6 pm) and Sat December 19 (1 to 6 pm), 2026",
+"cost": "From $40.50",
+"free": false,
+"ages": "All ages",
+"body": [
+"The ballet company describes daring toy soldiers, sparkling snow and the Sugar Plum Fairy&rsquo;s kingdom as Clara and her Nutcracker Prince travel through dreams to the Land of the Sweets.",
+"There are three performances: Friday, December 18 at 6 pm and Saturday, December 19 at 1 pm and 6 pm. The Saturday matinee is the easiest fit for young children. Tickets start at $40.50 and are sold through the Buy Tickets link on the ballet&rsquo;s page. This is a separate production from the Thanksgiving weekend Nutcracker presented by the Anchorage Concert Association."
+],
+"tip": "Pick the Saturday 1 pm matinee for younger kids.",
+"host": [
+"Anchorage Ballet (Anchorage Classical Ballet Academy)",
+"https://www.anchorageballet.org/onceuponaballet"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker in Anchorage",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "621 W 6th Ave, Anchorage, AK 99501",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "winter-solstice-festival-anchorage-ak",
+"raw_name": "Winter Solstice Festival",
+"town": "Anchorage",
+"tag": "Santa and Mrs. Claus",
+"venue": "Cuddy Family Midtown Park",
+"street": "201 E 40th Ave",
+"loc": "Anchorage",
+"zip": "99503",
+"d": [
+[
+"2026-12-18",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 5 to 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families can skate around the lighted oval to holiday music, warm up by a fire with hot chocolate, ride a horse-drawn wagon, use a photo booth, visit Santa&rsquo;s reindeer and meet Mr. and Mrs. Claus. Food trucks sell snacks and meals.",
+"All activities are free. The wagon rides and the skate assist seals for young skaters have limited time slots, and there are no advance reservations. Instead, families sign up at the activity station on site, starting at 4:30 pm. The city posts parking and activity maps on the event page. The park is in Midtown off East 40th Avenue."
+],
+"tip": "Arrive by 4:30 pm to reserve a wagon ride or a skate assist seal, and bring your own ice skates.",
+"host": [
+"Anchorage Parks and Recreation",
+"https://www.muni.org/departments/parks_and_recreation/activities/winter_solstice_festival.php"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Solstice Festival in Anchorage",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "201 E 40th Ave, Anchorage, AK 99503",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "zoo-lights-anchorage-ak",
+"raw_name": "Zoo Lights",
+"town": "Anchorage",
+"tag": "Holiday lights",
+"venue": "The Alaska Zoo",
+"street": "4731 O'Malley Road",
+"loc": "Anchorage",
+"zip": "99507",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"20:00",
+"2026-11-29"
+],
+[
+"2026-12-04",
+"17:00",
+"20:00",
+"2026-12-06"
+],
+[
+"2026-12-11",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-20",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-21",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-22",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-23",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-24",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-25",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-26",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-27",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-28",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-29",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-30",
+"17:00",
+"20:00",
+""
+],
+[
+"2026-12-31",
+"17:00",
+"20:00",
+""
+],
+[
+"2027-01-01",
+"17:00",
+"20:00",
+""
+],
+[
+"2027-01-02",
+"17:00",
+"20:00",
+""
+],
+[
+"2027-01-03",
+"17:00",
+"20:00",
+""
+]
+],
+"when": "Fri November 27, Fri December 4, Fri December 11 and Fri December 18, 2026, 5 to 8 pm",
+"cost": "$25 ages 16 and up, $15 ages 15 and under, ages 2 and under free",
+"free": false,
+"ages": "All ages",
+"body": [
+"There is a polar bear bench set up for photos, which makes it an easy spot for a holiday picture with the kids.",
+"The season opens Thanksgiving weekend and runs on Friday to Sunday weekends in early December, then every night from December 18 through January 3, except Christmas Day when the zoo is closed. Hours are 5 to 8 pm. Tickets are $25 for ages 16 and up and $15 for ages 15 and under, with children 2 and under free. Zoo members ages 3 and up get 30 percent off. Tickets are sold online with a small service fee and at the gate during open hours. The zoo also runs a Cyber Monday online sale on November 30."
+],
+"tip": "Dress for an outdoor evening walk. Members save 30 percent at the gate or online when signed in, and Cyber Monday (Nov 30) brings an online only discount.",
+"host": [
+"The Alaska Zoo",
+"https://www.alaskazoo.org/zoo-lights"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Zoo Lights in Anchorage",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4731 O'Malley Road, Anchorage, AK 99507",
+"from": "/christmas-events/anchorage-ak"
+},
+{
+"slug": "community-christmas-concert-in-eagle-river-ak",
+"raw_name": "Community Christmas Concert in Eagle River",
+"town": "Eagle River",
+"tag": "Holiday show",
+"venue": "The Church of Jesus Christ of Latter-day Saints, 10012 Chandalar Street",
+"street": "Eagle River",
+"loc": "Eagle River",
+"zip": "",
+"d": [
+[
+"2026-12-20",
+"19:00",
+"20:30",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 7 to 8:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Church of Jesus Christ of Latter-day Saints, 10012 Chandalar Street in Eagle River, holds a free community Christmas concert on Sunday, December 20, 2026, from 7 to 8:30 pm. Everyone is welcome.",
+"Local youth perform Christmas music with spoken word reflections that tell the Christmas story, in the style of Music and the Spoken Word. It is a calm evening of carols in the last week before Christmas."
+],
+"tip": "Arrive a few minutes early for a seat, as entry is free and open to all.",
+"host": [
+"The Church of Jesus Christ of Latter-day Saints",
+"https://www.eventbrite.com/e/community-christmas-concert-tickets-2003759111442"
+],
+"checked": "2026-11-20",
+"ld_free": true,
+"n": "Community Christmas Concert in Eagle River",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Eagle River, AK ",
+"from": "/christmas-events/eagle-river-ak"
+},
+{
+"slug": "ice-lantern-making-at-eagle-river-nature-center-ak",
+"raw_name": "Ice Lantern Making at Eagle River Nature Center",
+"town": "Eagle River",
+"tag": "Christmas crafts",
+"venue": "Eagle River Nature Center",
+"street": "32750 Eagle River Rd",
+"loc": "Eagle River",
+"zip": "99577",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 3 pm (This is a Junior Naturalist program. Registration is required and there is no fee.)",
+"cost": "Free",
+"free": true,
+"ages": "Junior Naturalist program for kids",
+"body": [
+"The Eagle River Nature Center invites Junior Naturalists to make ice lanterns on Saturday, December 12, 2026, from 1 to 3 pm. The program uses the cold weather to create lanterns that can light the way through the darkest day of the year, the winter solstice. Kids also learn why winter nights are so long.",
+"The nature center asks families to register ahead so staff know who is coming, and lists the program as no fee. The center&rsquo;s winter calendar also shows a bird seed ornament night on December 11 and a snowman afternoon on December 13. Registration for the lantern program opens through the center&rsquo;s online portal."
+],
+"tip": "Register online ahead of time, and dress for outdoor play in the cold.",
+"host": [
+"Friends of Eagle River Nature Center",
+"https://ernc.app.neoncrm.com/nx/portal/event-detail?event=3094"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Ice Lantern Making at Eagle River Nature Center",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "32750 Eagle River Rd, Eagle River, AK 99577",
+"from": "/christmas-events/eagle-river-ak"
+},
+{
+"slug": "a-christmas-carol-at-fairbanks-drama-association-ak",
+"raw_name": "A Christmas Carol at Fairbanks Drama Association",
+"town": "Fairbanks",
+"tag": "Holiday show",
+"venue": "Fairbanks Drama Association Theatre",
+"street": "1852 2nd Ave",
+"loc": "Fairbanks",
+"zip": "99701",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 4, 2026 to Sunday, December 20, 2026 (9 dates)",
+"cost": "Adults $30, seniors $25",
+"free": false,
+"ages": "Families with school age children",
+"body": [
+"A Christmas Carol opens Friday, Dec 4, 2026, at 7:30 p.m. at the Fairbanks Drama Association theater, 1852 2nd Ave in Fairbanks, and runs through Dec 20. Performances are Fridays and Saturdays at 7:30 p.m. and Sundays at 2 p.m. The Dickens classic is directed by John Lee.",
+"The production follows Scrooge as he drops his self-imposed isolation and rejoins his neighbors. Tickets are $30 for adults, $25 for seniors 65 and up, military and UAF students, $20 for teens 13 to 18, and $12 for youth 12 and under. Fairbanks Children&rsquo;s Theatre is listed as a co-presenter. Tickets are sold online, by phone at 907-456-7529, or at the door one hour before showtime."
+],
+"tip": "The Sunday 2 pm shows are the easiest fit for younger kids who go to bed early.",
+"host": [
+"Fairbanks Drama Association",
+"https://aktickets.com/events/fairbanks-drama-association-fairbanks-childrens-theatre-proudly-present-a-christmas-carol-12-5-2026"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "A Christmas Carol at Fairbanks Drama Association",
+"ty": "show market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1852 2nd Ave, Fairbanks, AK 99701",
+"from": "/christmas-events/fairbanks-ak"
+},
+{
+"slug": "jingle-jamboree-winter-wonderland-at-fairbanks-childrens-museum-ak",
+"raw_name": "Jingle Jamboree Winter Wonderland at Fairbanks Children's Museum",
+"town": "Fairbanks",
+"tag": "Christmas crafts",
+"venue": "Fairbanks Children's Museum",
+"street": "302 Cushman St Ste 101",
+"loc": "Fairbanks",
+"zip": "99701",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"18:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 am to 6 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Kids and families",
+"body": [
+"The Fairbanks Children&rsquo;s Museum turns into a Winter Wonderland for the Jingle Jamboree on Saturday, December 19, 2026, from 10 am to 6 pm. Explore Fairbanks lists winter house making, sock skating, ornament crafting, warm drinks, cozy games and tons of fun activities all day long at the museum on Cushman Street in downtown Fairbanks.",
+"The calendar listing does not print a ticket price, so check the museum&rsquo;s website for admission and any registration before you go. Because the event runs all day, families can drop in during the morning or stay into the early evening. The museum is indoors, which makes it a warm choice on a December day in Fairbanks."
+],
+"tip": "Check the museum&rsquo;s website before you go, since admission and any reservation are set by the museum.",
+"host": [
+"Fairbanks Children&rsquo;s Museum",
+"https://www.explorefairbanks.com/event/jingle-jamboree-winter-wonderland-at-fairbanks-childrens-museum/12762/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Jingle Jamboree Winter Wonderland at Fairbanks Children&rsquo;s Museum",
+"ty": "crafts market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "302 Cushman St Ste 101, Fairbanks, AK 99701",
+"from": "/christmas-events/fairbanks-ak"
+},
+{
+"slug": "visit-santa-at-santa-claus-house-north-pole-ak",
+"raw_name": "Visit Santa at Santa Claus House",
+"town": "North Pole",
+"tag": "Santa visit",
+"venue": "Santa Claus House",
+"street": "101 St. Nicholas Dr",
+"loc": "North Pole",
+"zip": "99705",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"18:00",
+"2026-12-31"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 31, 2026, 10 am to 6 pm (Santa is in daily from 10 am to 6 pm, with short breaks through the day. Santa Claus House is closed December 25, 26 and 27.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa Claus House in North Pole, Alaska has welcomed visitors since 1952. Santa&rsquo;s hours from November 9 to December 31, 2026 are daily from 10 am to 6 pm, with short breaks through the day, and the building is closed on December 25, 26 and 27. The house is stocked with Christmas decor, ornaments, toys and a Sweet Shop with fudge, ice cream and cocoa.",
+"Outside, families can climb into Santa&rsquo;s sleigh and see the World&rsquo;s Largest Santa, a statue nearly 50 feet tall. Next door, Silver Bell Square adds dining and reindeer tours at Antler Academy. The visit page does not print a price for Santa photos, so ask at the house, and plan around the short daylight hours."
+],
+"tip": "Santa&rsquo;s schedule can change without notice, so call the house at 907 488 2200 before a long drive from Fairbanks.",
+"host": [
+"Santa Claus House",
+"https://www.santaclaushouse.com/visit.asp"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Visit Santa at Santa Claus House in North Pole",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "101 St. Nicholas Dr, North Pole, AK 99705",
+"from": "/christmas-events/fairbanks-ak"
+},
+{
+"slug": "winter-solstice-festival-fairbanks-ak",
+"raw_name": "Winter Solstice Festival",
+"town": "Fairbanks",
+"tag": "Christmas lights",
+"venue": "Downtown Fairbanks",
+"street": "101 Dunkel St",
+"loc": "Fairbanks",
+"zip": "99701",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-14",
+"",
+"",
+""
+],
+[
+"2026-12-15",
+"",
+"",
+""
+],
+[
+"2026-12-16",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026 to Saturday, December 19, 2026 (The finale is Saturday, December 19: dog sled rides at Griffin Park from noon to 4 pm, an ice skating party at 123 Lacey St from 4 to 7 pm, reindeer photos from 5:30 to 7:30 pm and hot chocolate from 5:30 to 8 pm at Golden Heart Plaza, then fireworks at 8 pm. The Winter Lights Walk and the downtown window contest run December 11 to 19.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Winter Solstice Festival fills downtown Fairbanks from December 11 to 19, 2026, with festive storefronts, twinkling light displays and a full lineup of holiday fun for all ages. The festival site calls it a free community tradition and lists a Winter Lights Walk of decorated trees in Griffin Park, a downtown window decoration contest and a holiday bazaar at the Morris Thompson Cultural and Visitors Center on December 11 and 12.",
+"Saturday, December 19 is the grand finale. Dog sled rides run from noon to 4 pm at Griffin Park by the Antler Arch, with a suggested $10 donation that goes to Noble Paws. An ice skating party follows from 4 to 7 pm, reindeer photos and hot chocolate start at 5:30 pm, and fireworks light up Golden Heart Plaza at 8 pm."
+],
+"tip": "Plan Saturday, December 19 for the most activities, and dress for deep cold because most stops are outdoors.",
+"host": [
+"Downtown Association of Fairbanks",
+"https://wintersolsticefestivalfairbanks.com/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Winter Solstice Festival in Fairbanks",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "101 Dunkel St, Fairbanks, AK 99701",
+"from": "/christmas-events/fairbanks-ak"
+},
+{
+"slug": "christmas-eve-childrens-pageant-girdwood-ak",
+"raw_name": "Christmas Eve Children's Pageant",
+"town": "Girdwood",
+"tag": "Holiday show",
+"venue": "Alyeska Resort, Columbia Ballroom",
+"street": "1000 Arlberg Ave",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-24",
+"17:00",
+"",
+""
+]
+],
+"when": "Thursday, December 24, 2026, 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children encouraged to take part",
+"body": [
+"The annual Children&rsquo;s Christmas Pageant, a tradition of more than 30 years, takes place at Alyeska Resort on Thursday, December 24, 2026, at 5 pm. It is hosted by Girdwood Chapel and Chapel of Our Lady of the Snows, and the resort lists it in the Columbia Ballroom on the third floor.",
+"All children are encouraged to take part as lambs, donkeys, shepherds or angels. The resort asks kids who want to be in the pageant to arrive by 4 pm. The pageant is free to attend and to join, because the resort marks its Merry Alyeska programs as free apart from its concert series and its Christmas buffet."
+],
+"tip": "Arrive by 4 pm if your child wants a part as a lamb, donkey, shepherd or angel.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/christmas-pageant/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Christmas Eve Children&rsquo;s Pageant in Girdwood",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1000 Arlberg Ave, Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "elf-tales-storybook-sessions-girdwood-ak",
+"raw_name": "Elf Tales Storybook Sessions",
+"town": "Girdwood",
+"tag": "Storytime",
+"venue": "Alyeska Resort, Harding Room",
+"street": "1000 Arlberg Ave",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+],
+[
+"2026-12-25",
+"",
+"",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 5 pm; Thursday, December 24, 2026, 5 pm; Friday, December 25, 2026, 5 pm (The resort&rsquo;s event page prints 5 pm for December 23 and its calendar lists the same sessions on December 24 and 25.)",
+"cost": "Free",
+"free": true,
+"ages": "Kids of all ages",
+"body": [
+"Elf Tales is a cozy bedtime story hour at Alyeska Resort. As the day winds down, kids of all ages gather in the Harding Room on the third floor for two tales read by one of Santa&rsquo;s helpers. The resort&rsquo;s page lists the first session on Wednesday, December 23, 2026, at 5 pm.",
+"The resort&rsquo;s calendar also lists Elf Tales on December 24 and 25. The resort marks the sessions as free, and they are meant for winding down, which makes them an easy fit before an evening movie or bedtime. Each session reads two tales, so little ones can settle in without a long wait."
+],
+"tip": "The resort&rsquo;s event page prints the 5 pm start for December 23, so confirm the time for December 24 and 25 with the resort.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/elf-tales/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Elf Tales Storybook Sessions in Girdwood",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1000 Arlberg Ave, Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "frostys-film-fest-girdwood-ak",
+"raw_name": "Frosty's Film Fest",
+"town": "Girdwood",
+"tag": "Holiday show",
+"venue": "Alyeska Resort, Harding Room",
+"street": "1000 Arlberg Ave",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-23",
+"",
+"",
+""
+],
+[
+"2026-12-24",
+"",
+"",
+""
+],
+[
+"2026-12-25",
+"",
+"",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 8 pm; Thursday, December 24, 2026, 8 pm; Friday, December 25, 2026, 8 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families",
+"body": [
+"Frosty&rsquo;s Film Fest brings a holiday movie night to the Harding Room on the third floor of Alyeska Resort. Showings start at 8 pm each night from December 23 to 25, 2026. The resort invites families to cozy up in a bean bag, enjoy a tasty snack and settle in for a festive film.",
+"The lineup is Elf on December 23, The Polar Express on December 24 and A Christmas Story on December 25. The movies do not cost anything, since the resort marks its Merry Alyeska programs as free apart from live music and the buffet. Pick the night that matches your favorite Christmas film."
+],
+"tip": "Check the film for each night, Elf on the 23rd, The Polar Express on the 24th and A Christmas Story on the 25th.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/frostys-film-fest/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Frosty&rsquo;s Film Fest in Girdwood",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1000 Arlberg Ave, Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "holiday-programs-at-gerrish-library-in-girdwood-ak",
+"raw_name": "Holiday Programs at Gerrish Library in Girdwood",
+"town": "Girdwood",
+"tag": "Christmas crafts",
+"venue": "Scott and Wesley Gerrish (Girdwood) Library",
+"street": "250 Egloff Dr",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-19",
+"13:00",
+"14:00",
+""
+],
+[
+"2026-12-31",
+"11:00",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 1 to 2 pm; Thursday, December 31, 2026, 11 am to noon (Two programs: Snowflake and Holiday Card Craft on December 19 and Midnight at the Library on December 31.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Children, families and all ages",
+"body": [
+"The Scott and Wesley Gerrish Library in Girdwood has two holiday programs on the Anchorage Public Library calendar. On Saturday, December 19, 2026, from 1 to 2 pm, families design and cut out ornamental snowflakes, including giant ones made from paper lunch bags, plus other decorations made from recycled book pages, a gentle craft for a winter afternoon.",
+"On Thursday, December 31, from 11 am to noon, Midnight at the Library invites everyone to dance into the New Year with music and festive fun, in daylight. The library&rsquo;s calendar entries do not print a price, so call the library at the number on its calendar if you need to confirm."
+],
+"tip": "The snowflake craft is open to all ages, so older siblings can join in on December 19.",
+"host": [
+"Anchorage Public Library",
+"https://www.anchoragelibrary.org/events/full-calendar?eventId=21298"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Programs at Gerrish Library in Girdwood",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "250 Egloff Dr, Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "letters-to-santa-girdwood-ak",
+"raw_name": "Letters to Santa",
+"town": "Girdwood",
+"tag": "Santa visit",
+"venue": "Alyeska Resort, Concierge Desk",
+"street": "1000 Arlberg Ave",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-20",
+"09:00",
+"16:00",
+""
+],
+[
+"2026-12-21",
+"09:00",
+"16:00",
+""
+],
+[
+"2026-12-22",
+"09:00",
+"16:00",
+""
+],
+[
+"2026-12-23",
+"09:00",
+"16:00",
+""
+],
+[
+"2026-12-24",
+"09:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026 to Thursday, December 24, 2026 (5 dates) (The resort&rsquo;s page prints 9 am to 4 pm for December 20, and its calendar lists Letters to Santa each day through December 24.)",
+"cost": "Free",
+"free": true,
+"ages": "Kids and families",
+"body": [
+"Kids can write to Santa at Alyeska Resort, where Santa&rsquo;s helpers wait at the front desk on the second floor. The resort supplies festive materials so children can craft a Christmas wish list and share how they made the nice list this year. Letters are then sent straight to the North Pole.",
+"The resort says Santa reads each note by the fire and a child may even receive a special reply. The event page lists Sunday, December 20, 2026, from 9 am to 4 pm, and the resort&rsquo;s calendar shows the same program daily through December 24. The resort marks this program as free."
+],
+"tip": "Drop in any day from December 20 to 24 and look for the concierge desk, and the resort&rsquo;s page prints 9 am to 4 pm for December 20.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/letters-to-santa/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Letters to Santa in Girdwood",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1000 Arlberg Ave, Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "new-years-eve-torchlight-parade-and-fireworks-girdwood-ak",
+"raw_name": "New Year's Eve Torchlight Parade and Fireworks",
+"town": "Girdwood",
+"tag": "Christmas parade",
+"venue": "Alyeska Resort, Daylodge",
+"street": "1000 Arlberg Ave",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-31",
+"21:00",
+"",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages; the Sitzmark afterparty is 21 and over",
+"body": [
+"The annual Torchlight Parade and fireworks display at Alyeska Resort rings in the New Year on Thursday, December 31, 2026. Torchlight participants meet at the base of Ted&rsquo;s Express at 8:15 pm, ride up the mountain and light the slopes with fire, starting at 9 pm, and the fireworks begin at about 9:30 pm.",
+"The resort says the best viewing spot is outside the Daylodge. The 21 and over afterparty at the Sitzmark is a separate ticketed event, so families can watch the parade and the fireworks and head home. There is no night skiing on New Year&rsquo;s Eve, and the mountain closes at 5 pm."
+],
+"tip": "Watch from outside the Daylodge, dress warmly for a late night outside and skip the Sitzmark afterparty, which is for ages 21 and over.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/new-years-eve-torchlight-parade/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "New Year&rsquo;s Eve Torchlight Parade and Fireworks in Girdwood",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1000 Arlberg Ave, Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "nordic-noel-market-girdwood-ak",
+"raw_name": "Nordic Noel Market",
+"town": "Girdwood",
+"tag": "Christmas market",
+"venue": "Alyeska Resort, Columbia Ballroom",
+"street": "1000 Arlberg Ave",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-13",
+"11:00",
+"17:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 11 am to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Alyeska Resort holds its Nordic Noel Market on Sunday, December 13, 2026, from 11 am to 5 pm in the Columbia Ballroom on the third floor. The resort describes festive shopping from local artisans, seasonal sips, twinkling holiday lights and holiday jingles. It is part of the resort&rsquo;s Merry Alyeska season.",
+"Families also get sled dog puppies and family friendly crafts, which makes this more than a gift fair for the kids. Entry costs nothing, since the resort marks every Merry Alyeska event as free apart from its concert series and its Christmas buffet. Shop, snuggle a puppy and warm up with a seasonal drink."
+],
+"tip": "Go earlier in the day if you want a calm look at the sled dog puppies before the ballroom fills up.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/nordic-noel-market/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Nordic Noel Market in Girdwood",
+"ty": "market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1000 Arlberg Ave, Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "santa-fire-truck-parade-in-girdwood-ak",
+"raw_name": "Santa Fire Truck Parade in Girdwood",
+"town": "Girdwood",
+"tag": "Santa parade",
+"venue": "Alyeska Resort, Girdwood",
+"street": "Girdwood",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-23",
+"18:00",
+"",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 6 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Santa Fire Truck Parade is a free Christmas tradition in Girdwood, the mountain town inside the Municipality of Anchorage. Two nights before Christmas, Santa rides a fire truck through town. Alyeska Resort presents it with its other holiday events.",
+"Kids watch for the fire truck and wave hello as Santa passes their street, and Santa sees who is outside cheering him on. Families can follow his route live online so they know exactly when to head out and wave."
+],
+"tip": "Track Santa live so you step outside in time.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/santa-fire-truck-parade/"
+],
+"checked": "2026-11-22",
+"ld_free": true,
+"n": "Santa Fire Truck Parade in Girdwood",
+"ty": "santa parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "santa-skis-free-day-at-alyeska-resort-girdwood-ak",
+"raw_name": "Santa Skis Free Day at Alyeska Resort",
+"town": "Girdwood",
+"tag": "Ski with Santa",
+"venue": "Alyeska Resort, Alyeska Resort",
+"street": "Girdwood",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-16",
+"10:30",
+"17:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 10:30 am to 5 pm",
+"cost": "Free lift ticket in costume with a new toy",
+"free": true,
+"ages": "All ages",
+"body": [
+"Santa Skis Free Day is Alyeska Resort&rsquo;s long-running tradition that opens the Christmas season on the mountain in Girdwood, the mountain town within the Municipality of Anchorage. Skiers and riders of any age turn up dressed as Santa, Mrs. Claus, Rudolph, an elf or another favorite holiday character. A costume earns a free lift ticket for the day.",
+"At noon the Santa Rope Drop sends a crowd of costumed skiers down Christmas Run off Chair 3 together. The group then gathers for a jolly photo outside the Sitzmark. Kids who ski love spotting dozens of Santas on the slopes at once."
+],
+"tip": "Pack three pieces of holiday flair; red gear alone will not pass.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/santa-skis-free-day/"
+],
+"checked": "2026-11-22",
+"ld_free": true,
+"n": "Santa Skis Free Day at Alyeska Resort in Girdwood",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "santa-visits-alyeska-girdwood-ak",
+"raw_name": "Santa Visits Alyeska",
+"town": "Girdwood",
+"tag": "Santa visit",
+"venue": "Alyeska Resort, Columbia Ballroom",
+"street": "1000 Arlberg Ave",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-18",
+"15:00",
+"19:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 3 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "Kids and families",
+"body": [
+"Santa and Mrs. Claus spread cheer through Alyeska Resort on Friday, December 18, 2026, from 3 to 7 pm. Kids can decorate Christmas cookies, make festive crafts and share their holiday wishes with Santa and Mrs. Claus before posing for a photo. The resort&rsquo;s photographer is on hand to capture the memories.",
+"The resort lists the event as free and offers a reserve your photo spot link on its event page. Santa&rsquo;s helpers may also drop off wrapped gifts at the front desk ahead of time, as long as each gift is clearly labeled with the child&rsquo;s full name, age and visit time. The visit takes place in the Columbia Ballroom."
+],
+"tip": "Reserve a photo spot on the resort&rsquo;s event page, and label any gifts from Santa&rsquo;s helpers with your child&rsquo;s full name, age and visit time.",
+"host": [
+"Alyeska Resort",
+"https://shop.alyeskaresort.com/l/events/p/santa-visits-alyeska"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Visits Alyeska in Girdwood",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "1000 Arlberg Ave, Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "skate-with-santa-at-alyeska-resort-girdwood-ak",
+"raw_name": "Skate with Santa at Alyeska Resort",
+"town": "Girdwood",
+"tag": "Skate with Santa",
+"venue": "Alyeska Resort, Alyeska Resort",
+"street": "Girdwood",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-20",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 2 to 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Skate with Santa is a free two-hour afternoon on the outdoor pond at Alyeska Resort in Girdwood, the resort town south of Anchorage. Santa Claus joins skaters on the festive rink. Holiday attire is encouraged.",
+"Kids skate side by side with Santa and sing along to holiday carols across the rink. Families warm up with a cup of hot cocoa between laps. The afternoon is billed as merry fun for every age."
+],
+"tip": "Check the resort page on the day; it is weather dependent.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/skate-with-santa/"
+],
+"checked": "2026-11-22",
+"ld_free": true,
+"n": "Skate with Santa at Alyeska Resort in Girdwood",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "sledding-with-champions-dog-mushing-experience-girdwood-ak",
+"raw_name": "Sledding with Champions Dog Mushing Experience",
+"town": "Girdwood",
+"tag": "Christmas event",
+"venue": "Alyeska Mountain",
+"street": "1000 Arlberg Ave",
+"loc": "Girdwood",
+"zip": "99587",
+"d": [
+[
+"2026-12-26",
+"",
+"",
+""
+],
+[
+"2026-12-27",
+"",
+"",
+""
+],
+[
+"2026-12-28",
+"",
+"",
+""
+],
+[
+"2026-12-29",
+"",
+"",
+""
+],
+[
+"2026-12-30",
+"",
+"",
+""
+],
+[
+"2026-12-31",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 26, 2026 to Thursday, December 31, 2026 (Mushing with Champions is scheduled to operate December 26 to 31 and depends on the weather.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families",
+"body": [
+"Alyeska Resort lists daily dog sled rides from December 26 to 31, 2026, with Iditarod racers and their Alaskan Huskies. The resort says the mushers have traveled 1,049 miles from Anchorage to Nome. Guests meet the mushers, learn about their teams and feel the thrill of the trail firsthand, in an authentic Alaska experience.",
+"After a ride, guests warm up by a cozy fire with hot drinks before returning to the hotel. The resort says the experience is weather dependent and asks guests to check back for updates. The event page does not print a price or ride times, so ask the resort about tickets and schedules before you plan your day."
+],
+"tip": "The rides depend on the weather, so check with the resort on the day you plan to go.",
+"host": [
+"Alyeska Resort",
+"https://www.alyeskaresort.com/event/sledding-with-champions/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Sledding with Champions Dog Mushing Experience in Girdwood",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1000 Arlberg Ave, Girdwood, AK 99587",
+"from": "/christmas-events/girdwood-ak"
+},
+{
+"slug": "gingerbread-house-workshop-at-valley-library-juneau-ak",
+"raw_name": "Gingerbread House Workshop at Valley Library",
+"town": "Juneau",
+"tag": "Christmas crafts",
+"venue": "Mendenhall Valley Public Library",
+"street": "3025 Dimond Park Loop",
+"loc": "Juneau",
+"zip": "99801",
+"d": [
+[
+"2026-12-19",
+"13:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 1 to 4 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Juneau Public Libraries list a Gingerbread House Workshop for Saturday, December 19, 2026, from 1 to 4 pm at the Mendenhall Valley Public Library. The library&rsquo;s calendar marks the program as open to all ages and sponsored by the library. The listing says nothing about ages beyond all ages, so adults can build alongside children.",
+"The calendar does not say whether registration or supplies cost anything, and a library program is free only when the library says so, so we list the price as not listed. Call the library or check the calendar for how the workshop runs, whether it is drop in, and how many kits are available for the afternoon."
+],
+"tip": "Call the library ahead of time to ask about kits, because workshop supplies are often limited.",
+"host": [
+"Juneau Public Libraries",
+"https://juneau.org/library/library-print-calendar"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Gingerbread House Workshop at Valley Library in Juneau",
+"ty": "crafts market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3025 Dimond Park Loop, Juneau, AK 99801",
+"from": "/christmas-events/juneau-ak"
+},
+{
+"slug": "juneau-symphony-holiday-cheer-ak",
+"raw_name": "Juneau Symphony Holiday Cheer",
+"town": "Juneau",
+"tag": "Holiday show",
+"venue": "Juneau-Douglas High School Auditorium and Thunder Mountain Middle School",
+"street": "1639 Glacier Ave",
+"loc": "Juneau",
+"zip": "99801",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 7:30 pm; Sunday, December 13, 2026, 3 pm (Saturday, December 12 at 7:30 pm at Juneau-Douglas High School; Sunday, December 13 at 3 pm at Thunder Mountain Middle School.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages not listed",
+"body": [
+"The Juneau Symphony lists Holiday Cheer for the weekend of December 12 and 13, 2026, with the Sitka Holiday Brass and the Vox Borealis choir, both named on the symphony&rsquo;s site. The Saturday concert is at 7:30 pm at Juneau-Douglas High School and the Sunday concert is at 3 pm at Thunder Mountain Middle School.",
+"The symphony&rsquo;s site sends buyers to its ticket page and does not print a price in the text we could read, so we list the price as not listed. The Sunday 3 pm concert is the better fit for young children. The brass and choir bring familiar carols to a full orchestra, which makes it an easy first concert. The orchestra&rsquo;s own page lists both concerts."
+],
+"tip": "Choose the Sunday 3 pm concert if your children are under 8.",
+"host": [
+"Juneau Symphony",
+"https://juneausymphony.na.ticketsearch.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Juneau Symphony Holiday Cheer",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1639 Glacier Ave, Juneau, AK 99801",
+"from": "/christmas-events/juneau-ak"
+},
+{
+"slug": "kenai-peninsula-community-christmas-choir-concert-soldotna-ak",
+"raw_name": "Kenai Peninsula Community Christmas Choir Concert",
+"town": "Soldotna",
+"tag": "Holiday show",
+"venue": "The Church of Jesus Christ of Latter-day Saints",
+"street": "159 W Marydale Rd",
+"loc": "Soldotna",
+"zip": "99669",
+"d": [
+[
+"2026-12-11",
+"19:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Soldotna Alaska Stake of The Church of Jesus Christ of Latter-day Saints lists the Kenai Peninsula Community Christmas Choir Concert for Friday, December 11, 2026, at 7 pm. The concert is held at the meetinghouse at 159 W Marydale Road in Soldotna, and it is open to the whole community, not only church members.",
+"The stake&rsquo;s event page lists admission as free. It does not print an end time or a list of songs, so plan on an evening concert of holiday music in a warm indoor room, which is a welcome change from the cold of a Kenai Peninsula December. Call the stake or check its page for any late schedule change."
+],
+"tip": "It is a seated concert, so bring a quiet activity for little ones.",
+"host": [
+"Soldotna Alaska Stake, The Church of Jesus Christ of Latter-day Saints",
+"https://local.churchofjesuschrist.org/en/units/us/ak/soldotna-alaska-stake/events/kenai-peninsula-community-christmas-choir-concert"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Kenai Peninsula Community Christmas Choir Concert in Soldotna",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "159 W Marydale Rd, Soldotna, AK 99669",
+"from": "/christmas-events/kenai-ak"
+},
+{
+"slug": "the-nutcracker-by-homer-nutcracker-productions-ak",
+"raw_name": "The Nutcracker by Homer Nutcracker Productions",
+"town": "Homer",
+"tag": "Holiday show",
+"venue": "Homer High School Mariner Theatre",
+"street": "600 E Fairview Ave",
+"loc": "Homer",
+"zip": "99603",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+"2026-12-12"
+]
+],
+"when": "Saturday, December 5, 2026 to Saturday, December 12, 2026 (Performances are listed for December 5, 6, 9, 11 and 12. Showtimes are not printed on the host&rsquo;s site.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages not listed",
+"body": [
+"Homer Nutcracker Productions stages its 38th annual Nutcracker at Mariner Theatre in Homer High School, and the opening Saturday, December 5 has two shows, at 2 p.m. and 7 p.m. The host&rsquo;s Instagram says the production is directed by Sally Oberstein, with lead choreography by Rhoslyn Anderson, and that local performers fill the stage as snowflakes, mice, soldiers and sugar plums.",
+"More performances follow on December 6 (2 p.m.), December 9 (7 p.m., Family Night), December 11 (7 p.m.) and December 12 (2 p.m.). Tickets are sold through the link on the host&rsquo;s website and Instagram. The host&rsquo;s pages do not print a ticket price, so check the ticket link before you go."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Homer Nutcracker Productions",
+"https://homernutcrackerproductions.com/"
+],
+"checked": "2026-11-28",
+"ld_free": null,
+"n": "The Nutcracker by Homer Nutcracker Productions",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "600 E Fairview Ave, Homer, AK 99603",
+"from": "/christmas-events/kenai-ak"
+},
+{
+"slug": "harbor-lights-festival-and-boat-parade-kodiak-ak",
+"raw_name": "Harbor Lights Festival and Boat Parade",
+"town": "Kodiak",
+"tag": "Christmas parade",
+"venue": "Kodiak Maritime Museum, KANA Marketplace and Near Island Channel",
+"street": "Kodiak",
+"loc": "Kodiak",
+"zip": "99615",
+"d": [
+[
+"2026-12-19",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 5 to 9 pm (The holiday reception at KANA Marketplace runs from 5 to 9 pm, and the boat parade starts at 6 pm at Near Island Channel.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Kodiak Maritime Museum lists the Harbor Lights Festival and Boat Parade for Saturday, December 19, 2026. A holiday reception at KANA Marketplace runs from 5 to 9 pm, and the boat parade of decorated vessels starts at 6 pm at the Near Island Channel. The festival is run by the museum, which keeps the story of the town&rsquo;s fishing fleet.",
+"A boat parade is a public show that anyone can watch from the shore, so we list it as free, and the museum&rsquo;s page is the host source for the schedule. Fishing boats strung with lights make a good Kodiak sight for children, so bring warm layers and a thermos and find a spot along the channel before 6 pm."
+],
+"tip": "Find your spot along the channel by 5:45 pm, since the parade starts at 6 pm.",
+"host": [
+"Kodiak Maritime Museum",
+"https://kodiak.org/event/harbor-lights-festival-2026/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Harbor Lights Festival and Boat Parade in Kodiak",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Kodiak, AK 99615",
+"from": "/christmas-events/kodiak-ak"
+},
+{
+"slug": "the-nutcracker-by-next-step-dance-kodiak-ak",
+"raw_name": "The Nutcracker by Next Step Dance Kodiak",
+"town": "Kodiak",
+"tag": "Holiday show",
+"venue": "Gerald C. Wilson Auditorium",
+"street": "722 Mill Bay Rd",
+"loc": "Kodiak",
+"zip": "99615",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7 pm; Saturday, December 12, 2026, 2 pm, 7 pm; Sunday, December 13, 2026, 2 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Ages not listed",
+"body": [
+"Next Step Dance Kodiak lists its Nutcracker for December 11 to 13, 2026, at the Gerald C. Wilson Auditorium. Shows are Friday, December 11 at 7 pm, Saturday, December 12 at 2 pm and 7 pm, and Sunday, December 13 at 2 pm. The studio is Kodiak&rsquo;s Next Step Dance, a local dance school whose students dance the roles.",
+"The studio sends buyers to its ticket page and the pages we read did not print a price, so we list it as not listed. We use the Mill Bay Road address from the Kodiak chamber&rsquo;s venue listing, though another site gives a different street, so confirm the address on your ticket. The matinees suit younger children."
+],
+"tip": "Book a matinee for little ones and confirm the venue address on your ticket.",
+"host": [
+"Next Step Dance Kodiak",
+"https://28366.danceticketing.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Nutcracker by Next Step Dance Kodiak",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "722 Mill Bay Rd, Kodiak, AK 99615",
+"from": "/christmas-events/kodiak-ak"
+},
+{
+"slug": "bright-up-the-night-palmer-ak",
+"raw_name": "Bright Up the Night",
+"town": "Palmer",
+"tag": "Christmas lights",
+"venue": "Alaska State Fairgrounds",
+"street": "2075 Glenn Hwy",
+"loc": "Palmer",
+"zip": "99645",
+"d": [
+[
+"2026-11-26",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-11-27",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-11-28",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-11-29",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-03",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-04",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-05",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-06",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-10",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-13",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-14",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-15",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-16",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-17",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-20",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-21",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-22",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-23",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-24",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-25",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-26",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-27",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-28",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-29",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-30",
+"17:00",
+"21:00",
+""
+],
+[
+"2026-12-31",
+"17:00",
+"21:00",
+""
+],
+[
+"2027-01-01",
+"17:00",
+"21:00",
+""
+],
+[
+"2027-01-02",
+"17:00",
+"21:00",
+""
+]
+],
+"when": "Thursday, November 26, 2026 to Saturday, January 2, 2027 (32 dates)",
+"cost": "$25 per vehicle at the gate (up to 8 people)",
+"free": false,
+"ages": "All ages",
+"body": [
+"Bright Up the Night is the Alaska State Fair&rsquo;s drive through holiday light display, which the fair calls Alaska&rsquo;s largest. More than 70 light installations, from twinkling tunnels to glittering trees and larger than life holiday scenes, line a route through the fairgrounds in Palmer. Guests stay in their vehicles and can tune the radio to a special holiday station.",
+"The display runs from 5 to 9 pm Thursday through Sunday until December 6, then daily from December 10 through January 2. A standard vehicle with up to eight people pays $25 at the gate or $22 online, vans with nine or more pay $40 at the gate and buses pay $75. Enter at the Purple Gate across from the SBS Sandlot."
+],
+"tip": "Buy online to save $3 per standard vehicle, and remember that each ticket covers one vehicle for one visit.",
+"host": [
+"Alaska State Fair",
+"https://www.alaskastatefair.org/site/bright-up-the-night/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Bright Up the Night in Palmer",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2075 Glenn Hwy, Palmer, AK 99645",
+"from": "/christmas-events/palmer-ak"
+},
+{
+"slug": "colony-christmas-palmer-ak",
+"raw_name": "Colony Christmas",
+"town": "Palmer",
+"tag": "Christmas market",
+"venue": "Downtown Palmer",
+"street": "610 S Valley Way",
+"loc": "Palmer",
+"zip": "99645",
+"d": [
+[
+"2026-12-11",
+"11:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"20:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"16:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 11 am to 7 pm; Saturday, December 12, 2026, 11 am to 8 pm; Sunday, December 13, 2026, 11 am to 4 pm (Hours shown are the Colony Christmas Market hours at the Train Depot. Other activities have their own times on the chamber&rsquo;s official schedule.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Greater Palmer Chamber of Commerce hosts Colony Christmas across downtown Palmer from December 11 to 13, 2026. The chamber describes hayrides, a gingerbread contest, cookie contests, a cornhole tournament, craft fairs and the Parade of Lights, and this year&rsquo;s theme is Generations of Christmas Joy.",
+"The chamber&rsquo;s official schedule lists kid friendly stops such as Santa&rsquo;s Workshop with hot cider and sweets, Letters and Wishes to Santa, Kids Markets, an ornament workshop at The Art Cafe and Nativities Around the World. The chamber page does not print a single admission price, and many stops are run by local businesses, so check each stop&rsquo;s own details."
+],
+"tip": "Pick up a schedule or read the chamber&rsquo;s online list first, because stops run on different days and times across town.",
+"host": [
+"Greater Palmer Chamber of Commerce",
+"https://www.palmerchamber.org/colony-christmas"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Colony Christmas in Palmer",
+"ty": "market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "610 S Valley Way, Palmer, AK 99645",
+"from": "/christmas-events/palmer-ak"
+},
+{
+"slug": "colony-christmas-parade-of-lights-palmer-ak",
+"raw_name": "Colony Christmas Parade of Lights",
+"town": "Palmer",
+"tag": "Christmas parade",
+"venue": "Greater Palmer Chamber of Commerce, Downtown Palmer",
+"street": "Palmer",
+"loc": "Palmer",
+"zip": "99645",
+"d": [
+[
+"2026-12-12",
+"17:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5 pm (Fireworks follow the parade, according to the chamber.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Parade of Lights is the evening highlight of Colony Christmas in Palmer. The Greater Palmer Chamber of Commerce sets the parade for Saturday, December 12, 2026, at 5 pm, with the theme Generations of Christmas Joy. Floats are asked to be festive and eye catching and to celebrate Palmer&rsquo;s history and community.",
+"The chamber says the evening ends with fireworks that light up the Alaskan sky. The parade is a public street event, so families can watch from the sidewalk. Daylight is short in mid December, so the lights show up well, and temperatures can be far below freezing, so plan for warm layers and a few breaks inside."
+],
+"tip": "Bundle up with extra layers and arrive early to find a spot near the route before the 5 pm start.",
+"host": [
+"Greater Palmer Chamber of Commerce",
+"https://www.palmerchamber.org/colony-christmas"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Colony Christmas Parade of Lights in Palmer",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Palmer, AK 99645",
+"from": "/christmas-events/palmer-ak"
+},
+{
+"slug": "santa-experience-tour-at-williams-reindeer-farm-palmer-ak",
+"raw_name": "Santa Experience Tour at Williams Reindeer Farm",
+"town": "Palmer",
+"tag": "Santa visit",
+"venue": "Williams Reindeer Farm",
+"street": "5561 S Bodenburg Loop",
+"loc": "Palmer",
+"zip": "99645",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 5, 2026 to Sunday, December 20, 2026 (5 dates) (The farm&rsquo;s posts list Saturday December 5, Fridays December 11 and 18 (evenings) and Sundays December 13 and 20. Tours run about 1 hour 15 minutes and have limited availability.)",
+"cost": "From $25",
+"free": false,
+"ages": "All ages",
+"body": [
+"Williams Reindeer Farm in Palmer offers a guided Santa Experience Tour in December, with a visit to Santa and his favorite animals. The farm&rsquo;s holiday page lists the tour from $25 for about one hour and 15 minutes and says December experiences have limited availability. Dates in the farm&rsquo;s own posts are December 5, 11, 13, 18 and 20.",
+"All winter tours are guided and happen outdoors, because the animals live outside even in subzero temperatures. The farm asks guests to dress for the weather, and tours include a brief warm up break on cold days. The farm&rsquo;s own posts say these Santa tours sell out, so reserve a date through the farm&rsquo;s online calendar."
+],
+"tip": "Dress in snow gear, since the whole tour is outdoors even when it is below zero.",
+"host": [
+"Williams Reindeer Farm",
+"https://reindeerfarm.com/explore-activities"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa Experience Tour at Williams Reindeer Farm in Palmer",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "5561 S Bodenburg Loop, Palmer, AK 99645",
+"from": "/christmas-events/palmer-ak"
+},
+{
+"slug": "the-christmas-factory-palmer-ak",
+"raw_name": "The Christmas Factory",
+"town": "Palmer",
+"tag": "Santa visit",
+"venue": "Outpost 907 at the Alaska State Fairgrounds",
+"street": "2075 Glenn Hwy",
+"loc": "Palmer",
+"zip": "99645",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+""
+],
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-11-29",
+"",
+"",
+""
+],
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-10",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-17",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+],
+[
+"2026-12-21",
+"",
+"",
+""
+],
+[
+"2026-12-22",
+"",
+"",
+""
+],
+[
+"2026-12-23",
+"",
+"",
+""
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 23, 2026 (17 dates) (Guided tours run about one hour in 20 minute time slots. The host&rsquo;s ticket calendar shows evening tours on most dates from November 27 to December 23 and daytime tours on select dates in December. Many dates are already sold out.)",
+"cost": "Daytime tour $35, evening tour $38 per person",
+"free": false,
+"ages": "Ages 3 and up buy tickets",
+"body": [
+"The Christmas Factory is a one hour interactive theater tour through Santa&rsquo;s workshop at Outpost 907, the Red Gate entrance of the Alaska State Fairgrounds in Palmer. Families walk with costumed elves through three buildings, with a stop at Mrs. Claus&rsquo; Bakery for hot chocolate and a cookie, a toy room with a keepsake, and a visit with Santa that includes a digital photo.",
+"The family-owned show says every ticket covers the full experience with no extra charges. Daytime tours cost $35 and evening tours cost $38 per person, and children 2 and under are free with an adult. Tour groups hold a maximum of 25 people, and the host says all sales are final, so book the date and time you want early."
+],
+"tip": "Arrive at the red ticket booth 5 to 10 minutes before your tour time, because late groups can miss part of the show.",
+"host": [
+"The Christmas Factory",
+"https://akchristmas.com/event/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Christmas Factory in Palmer",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2075 Glenn Hwy, Palmer, AK 99645",
+"from": "/christmas-events/palmer-ak"
+},
+{
+"slug": "new-years-eve-fireworks-in-seward-ak",
+"raw_name": "New Year's Eve Fireworks in Seward",
+"town": "Seward",
+"tag": "Holiday event",
+"venue": "Seward Chamber of Commerce, Visible throughout town",
+"street": "Seward",
+"loc": "Seward",
+"zip": "99664",
+"d": [
+[
+"2026-12-31",
+"20:00",
+"",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 8 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"The chamber lists it as a recurring event every December 31.",
+"The fireworks are visible throughout town, so families can watch from many spots in Seward. The chamber describes the weekend as having family friendly events plus dining and lodging deals, with a list of sales and events shared on its events page."
+],
+"tip": "The show starts at 8 pm, early enough for young kids, and can be seen from around town, so pick a nearby spot with a clear view.",
+"host": [
+"Seward Chamber of Commerce",
+"https://www.seward.com/event/new-years-eve-in-seward/94/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "New Year&rsquo;s Eve Fireworks in Seward",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Seward, AK 99664",
+"from": "/christmas-events/seward-ak"
+},
+{
+"slug": "christmas-art-camp-wasilla-ak",
+"raw_name": "Christmas Art Camp",
+"town": "Wasilla",
+"tag": "Holiday crafts",
+"venue": "Paint Nights With Sara & Co. Studio",
+"street": "535 W Parks Hwy",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-12-20",
+"12:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, noon to 2 pm",
+"cost": "$45 per camper (sale price, regularly $55)",
+"free": false,
+"ages": "6 and up",
+"body": [
+"The projects move between mediums, with watercolor, oil pastel and paper crafts all on the list. It is open to ages 6 and up.",
+"Camp runs on Sunday, December 20, 2026, from 12:00 to 2:00 pm at the studio on Parks Highway. The listed sale price is $45, down from $55, and all sales are final. The studio says it can bill homeschool programs and Knik Tribe directly."
+],
+"tip": "Pack a water bottle and dress your camper in clothes that can take paint. Be prompt at both drop-off and pickup, because the studio has other events scheduled around the camp that day.",
+"host": [
+"Paint Nights With Sara &amp; Co",
+"https://paintwithsara.com/paint-classes-1/2026/12/20christmascamp"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Art Camp in Wasilla",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "535 W Parks Hwy, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+},
+{
+"slug": "christmas-stitch-paint-class-wasilla-ak",
+"raw_name": "Christmas Stitch Paint Class",
+"town": "Wasilla",
+"tag": "Holiday crafts",
+"venue": "Paint Nights With Sara & Co. Studio",
+"street": "535 W Parks Hwy",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-12-19",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 1 to 2 pm",
+"cost": "$25 per painter",
+"free": false,
+"ages": "Suggested for 5 and up",
+"body": [
+"The studio lists it as family friendly with a suggested age of 5 and up, so parents can book a seat and paint alongside.",
+"It takes place on Saturday, December 19, 2026, from 1:00 to 2:00 pm at the studio at 535 W Parks Highway. Seats are $25 each and are booked online in advance. All sales are final."
+],
+"tip": "This falls on the last Saturday before Christmas, so the finished canvas can be wrapped as a gift from your child for a grandparent. Get there on time, because a seat is forfeited to the waitlist after 10 minutes.",
+"host": [
+"Paint Nights With Sara &amp; Co",
+"https://paintwithsara.com/paint-classes-1/2026/12/19christmasstitch"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Stitch Paint Class in Wasilla",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "535 W Parks Hwy, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+},
+{
+"slug": "every-christmas-story-ever-told-and-then-some-wasilla-ak",
+"raw_name": "Every Christmas Story Ever Told (And Then Some)",
+"town": "Wasilla",
+"tag": "Holiday show",
+"venue": "Valley Performing Arts",
+"street": "251 W Swanson Ave",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+""
+],
+[
+"2026-11-28",
+"",
+"",
+""
+],
+[
+"2026-11-29",
+"",
+"",
+""
+],
+[
+"2026-12-04",
+"",
+"",
+""
+],
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"",
+"",
+""
+],
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+],
+[
+"2026-12-18",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Fri November 27 (7 pm), Sat November 28 (7 pm), Sun November 29 (2 pm), Fri December 4 (7 pm), Sat December 5 (7 pm), Sun December 6 (2 pm), Fri December 11 (7 pm), Sat December 12 (7 pm), Sun December 13 (2 pm), Fri December 18 (7 pm), Sat December 19 (7 pm) and Sun December 20 (2 pm), 2026 (Fridays and Saturdays at 7:00 pm and Sundays at 2:00 pm, November 27 through December 20. The show runs about 90 minutes.)",
+"cost": "$25 adults",
+"free": false,
+"ages": "All ages",
+"body": [
+"So the trio tries to cram in every holiday story and character they can remember instead, from the Grinch to Frosty the Snowman, with wild costumes and special effects. Valley Performing Arts presents the comedy with original music by Will Knapp.",
+"There are twelve performances between November 27 and December 20, 2026, on Fridays and Saturdays at 7:00 pm and Sundays at 2:00 pm. Tickets are $25 for adults and $22 for children, students, seniors and military. You pick a specific performance when you buy through the theater&rsquo;s online ticketing page."
+],
+"tip": "The show runs about 90 minutes, so the 2:00 pm Sunday matinees are an easier fit for younger kids than a 7:00 pm curtain. Children who already know the Grinch and Frosty will catch more of the jokes.",
+"host": [
+"Valley Performing Arts",
+"https://app.arts-people.com/index.php?show=329468"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Every Christmas Story Ever Told (And Then Some) in Wasilla",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "251 W Swanson Ave, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+},
+{
+"slug": "little-monkeys-christmas-shop-wasilla-ak",
+"raw_name": "Little Monkeys Christmas Shop",
+"town": "Wasilla",
+"tag": "Holiday market",
+"venue": "Spunky Monkey Alaska",
+"street": "449 W Parks Hwy",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 4 pm",
+"cost": "Free to attend, RSVP required",
+"free": true,
+"ages": "Kids only",
+"body": [
+"Children shop on their own for the people on their gift list, nothing in the sale costs more than $10, and snacks are part of the afternoon.",
+"The shop is open to young shoppers on Saturday, December 12, 2026, from 2:00 to 4:00 pm at 449 W Parks Hwy. It is free to attend, but parents are asked to RSVP on the store&rsquo;s events page with the number of kids coming. Spots are limited."
+],
+"tip": "Sit down with your child beforehand to write a gift list and set a budget, since every item is $10 or less and the choosing is meant to be theirs. Send the RSVP early because the store is capping the head count.",
+"host": [
+"Spunky Monkey Alaska",
+"https://spunkymonkeyak.sintra.site/events"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Little Monkeys Christmas Shop in Wasilla",
+"ty": "market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "449 W Parks Hwy, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+},
+{
+"slug": "photos-with-santa-wasilla-ak",
+"raw_name": "Photos With Santa",
+"town": "Wasilla",
+"tag": "Santa visit",
+"venue": "Black Birch Books",
+"street": "2901 E Bogard Rd #104",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-12-12",
+"12:00",
+"15:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, noon to 3 pm",
+"cost": "$15 per group of any size",
+"free": false,
+"ages": "All ages",
+"body": [
+"One booking covers a group of any size, and the store welcomes every pet too, parakeets included.",
+"Photos run on Saturday, December 12, 2026, from noon to 3:00 pm in Suite 104. It costs $15 per group, and a dedicated photo helper frames each shot on your own camera or phone. The building is wheelchair accessible."
+],
+"tip": "Charge your phone before you go, since the helper takes the photos on your own device. Bringing grandparents or the family dog? Squeeze everyone into one group and it is still one fee.",
+"host": [
+"Black Birch Books",
+"https://www.facebook.com/events/2074834256559025"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Photos With Santa in Wasilla",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "2901 E Bogard Rd #104, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+},
+{
+"slug": "pictures-with-santa-wasilla-ak",
+"raw_name": "Pictures with Santa",
+"town": "Wasilla",
+"tag": "Santa visit",
+"venue": "Spunky Monkey Alaska",
+"street": "449 W Parks Hwy",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-12-13",
+"13:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 1 to 3 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"While you wait, there is a hot cocoa bar and a supply of warm cookies.",
+"The visit is on Sunday, December 13, 2026, from 1:00 to 3:00 pm at 449 W Parks Hwy. It is free and open to everyone, and the store&rsquo;s events page does not ask for an RSVP for this one. Questions go to the shop&rsquo;s events email."
+],
+"tip": "Bring your own camera or a charged phone, since the photos are do-it-yourself. With only a two-hour window, plan to arrive near 1:00 pm so a line does not eat into nap time.",
+"host": [
+"Spunky Monkey Alaska",
+"https://spunkymonkeyak.sintra.site/events"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Pictures with Santa in Wasilla",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "449 W Parks Hwy, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+},
+{
+"slug": "puppet-show-the-north-star-express-wasilla-ak",
+"raw_name": "Puppet Show: The North Star Express",
+"town": "Wasilla",
+"tag": "Holiday show",
+"venue": "Wasilla Public Library",
+"street": "500 N Crusey St",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-12-22",
+"14:00",
+"15:00",
+""
+],
+[
+"2026-12-22",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 2 pm and 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "Families with young children",
+"body": [
+"Krambambuli Puppet Theatre brings The North Star Express to the Wasilla Public Library on Tuesday, December 22, 2026, with shows at 2 pm and 4 pm. The library describes a heartwarming holiday marionette show about two children who lie awake on Christmas Eve wondering whether Santa is real, until a mysterious train stops in front of their house.",
+"The train carries them north through dark forests, high mountains and icy plains to meet Santa and his helpers. Tickets are free but required, and the library says free tickets are available at the Children&rsquo;s Desk. Because each show has limited seating, families should pick up tickets early and choose the 2 pm or 4 pm performance."
+],
+"tip": "Pick up free tickets at the Children&rsquo;s Desk before the day, since tickets are required for both shows.",
+"host": [
+"Wasilla Public Library",
+"https://www.cityofwasilla.gov/Calendar.aspx?EID=1288"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Puppet Show: The North Star Express in Wasilla",
+"ty": "show train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "500 N Crusey St, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+},
+{
+"slug": "snowman-ornament-paint-night-wasilla-ak",
+"raw_name": "Snowman Ornament Paint Night",
+"town": "Wasilla",
+"tag": "Holiday crafts",
+"venue": "Paint Nights With Sara & Co. Studio",
+"street": "535 W Parks Hwy",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-12-11",
+"19:00",
+"21:00",
+""
+]
+],
+"when": "Friday, December 11, 2026, 7 to 9 pm",
+"cost": "$40 per painter (sale price, regularly $47)",
+"free": false,
+"ages": "12 and up",
+"body": [
+"studio has each painter finish a snowman ornament painting in acrylic on an 11x14 canvas. The studio lists it as family friendly, but with a minimum age of 12 it is one for parents with tweens and teens.",
+"The class meets on Friday, December 11, 2026, from 7:00 to 9:00 pm at the studio on Parks Highway. Seats are listed at a sale price of $40, down from $47, and are bought online ahead of time. All sales are final."
+],
+"tip": "Leave the younger siblings at home for this one, since the age limit is 12 and up. Be at the door by 7:00 pm, because the studio gives your seat to the waitlist if you are more than 10 minutes late.",
+"host": [
+"Paint Nights With Sara &amp; Co",
+"https://paintwithsara.com/paint-classes-1/2026/12/11snowmanornament"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Snowman Ornament Paint Night in Wasilla",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "535 W Parks Hwy, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+},
+{
+"slug": "tree-rex-paint-class-wasilla-ak",
+"raw_name": "Tree Rex Paint Class",
+"town": "Wasilla",
+"tag": "Holiday crafts",
+"venue": "Paint Nights With Sara & Co. Studio",
+"street": "535 W Parks Hwy",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-12-13",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 2 to 3 pm",
+"cost": "$20 per painter (sale price, regularly $25)",
+"free": false,
+"ages": "Suggested for 5 and up",
+"body": [
+"The suggested age is 5 and up, and the small canvas keeps the project manageable for a first-time painter.",
+"The class runs on Sunday, December 13, 2026, from 2:00 to 3:00 pm at the studio on Parks Highway. Seats are listed at a sale price of $20, down from $25, and are booked online. All sales are final."
+],
+"tip": "Of the studio&rsquo;s December holiday classes listed here, this is the lowest priced and one of the shortest, which makes it a low-stakes trial for a 5 or 6 year old. Arrive a few minutes early, since seats are released after a 10 minute grace period.",
+"host": [
+"Paint Nights With Sara &amp; Co",
+"https://paintwithsara.com/paint-classes-1/2026/12/13treerex"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Tree Rex Paint Class in Wasilla",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "535 W Parks Hwy, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+},
+{
+"slug": "winter-squishmallow-paint-class-wasilla-ak",
+"raw_name": "Winter Squishmallow Paint Class",
+"town": "Wasilla",
+"tag": "Holiday crafts",
+"venue": "Paint Nights With Sara & Co. Studio",
+"street": "535 W Parks Hwy",
+"loc": "Wasilla",
+"zip": "99654",
+"d": [
+[
+"2026-12-12",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 1 to 2 pm",
+"cost": "$25 per painter",
+"free": false,
+"ages": "5 and up",
+"body": [
+"Each painter picks one of three winter Squishmallow characters, a hot cocoa, a reindeer or a snowman, and paints it in acrylic on an 8x8 canvas. The studio describes the one-hour class as a good one for kids, with a minimum age of 5.",
+"The class is on Saturday, December 12, 2026, from 1:00 to 2:00 pm at the studio on Parks Highway. Seats are $25 each and the character is chosen when you book online. In mid November the listing showed fewer than 10 spots left for each character, and all sales are final."
+],
+"tip": "Have your child decide between the hot cocoa, the reindeer and the snowman before you check out, because the character is locked in at booking. If siblings want different ones, each character has its own small pool of seats.",
+"host": [
+"Paint Nights With Sara &amp; Co",
+"https://paintwithsara.com/paint-classes-1/2026/12/12wintersquishmallow"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Winter Squishmallow Paint Class in Wasilla",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "535 W Parks Hwy, Wasilla, AK 99654",
+"from": "/christmas-events/wasilla-ak"
+}
+]
+}
