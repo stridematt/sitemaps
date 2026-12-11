@@ -18,7 +18,7 @@ const src = (f) => readFileSync(new URL("../src/" + f, import.meta.url), "utf8")
   assert.match(tr, /\.rpl-slot\{display:block;max-width:380px;height:44px;margin:16px 0 8px\}/, "the box is the button's size");
   assert.match(src("plan-core.js"), /'\.rpl-add--pg\{max-width:380px;margin:16px 0 8px\}'/, "the button box the slot copies");
   assert.match(src("index.js"), /@media \(max-width:560px\)\{\.rtt-wk\{padding:calc\(max\(var\(--header-height,108px\), 108px\) \+ 16px\)/, "phones keep at least 108px, even when Squarespace measures the header before the bar");
-  assert.match(src("index.js"), /@font-face\{font-family:"Fraunces Fallback";src:local\("Georgia"\);font-weight:100 900;size-adjust:92\.6%\}\n\.rtt-post\.rtt-post \.rtt-wk \.rtt-wk__h1\{[^}]*"Fraunces","Fraunces Fallback",Georgia,serif/, "the H1 wraps the same before and after Fraunces loads");
+  assert.match(src("index.js"), /@font-face\{font-family:"Fraunces Fallback";src:local\("Georgia Bold"\),local\("Georgia-Bold"\);font-weight:600 900;size-adjust:92\.3%\}\n\.rtt-post\.rtt-post \.rtt-wk \.rtt-wk__h1\{[^}]*"Fraunces","Fraunces Fallback",Georgia,serif/, "the H1 wraps the same before and after Fraunces loads");
   assert.match(src("headnav.js"), /html\.rtt-hn #header \.rh-bar__in\{min-height:34px;padding:6px 40px 6px 14px;/, "the phone bar is 34px plus 12px of padding: 46px, one line or two");
   ok("weekend page, header and bar sizes line up");
 }
