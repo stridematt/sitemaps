@@ -348,7 +348,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(bc.length, 1); assert.deepEqual(bc[0].itemListElement.map((x) => x.name), ["Home", "Christmas Train Rides", "New York", "This weekend"]);
   const wk = ns.find((x) => x["@id"] === url + "#weekend");
   assert.equal(wk.numberOfItems, 3);
-  for (const li of wk.itemListElement) { assert.ok([...T5.list].some((r) => SITE + r.page === li.url), "each item is a ride page"); assert.equal(li.item.superEvent["@id"], li.url + "#event"); }
+  for (const li of wk.itemListElement) { assert.ok([...T5.list].some((r) => SITE + r.page === li.url), "each item is a ride page"); assert.equal(li.item.superEvent, undefined, "no bare reference to an Event on another page"); assert.ok(li.item.name && li.item.startDate && li.item.location, "a complete Event"); }
   assert.equal(wk.itemListElement.find((li) => li.item.startDate.startsWith("2026-12-06")).item.offers.availability, "https://schema.org/SoldOut");
   const faq = ns.find((x) => x["@type"] === "FAQPage"), plain = main.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
   assert.ok(faq.mainEntity.length >= 5);
