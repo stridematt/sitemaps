@@ -1,0 +1,20 @@
+// Invite a friend on every Christmas guide (src/invite.js, Dec 11 2026). Run: node test/invite.test.mjs
+import assert from "node:assert/strict";
+import { inviteInject, inviteFacts, isInvitePage } from "../src/invite.js";
+const U = "https://www.rallytakesthetrain.com/alabama-events/best-christmas-activities";
+const page = `<!DOCTYPE html><html><head><title>Alabama Christmas Events 2026: 74 Kids Activities, 17 Free</title><link rel="canonical" href="${U}"><meta property="og:image" content="https://img/x.jpg"></head><body><div class="blog-item-top-wrapper xh-on"><div class="blog-item-title"><h1 class="entry-title">Christmas Events in Alabama for Kids, Families and Couples (<em>2026</em>): 74 Activities and Things to Do from Huntsville to Mobile, 17 Free</h1></div><div class="blog-item-meta-wrapper"><div class="m">Dec 9</div><span>Written by Kelsey</span></div><p class="xn-live">Live</p></div><div class="blog-item-content-wrapper">guide</div></body></html>`;
+assert.ok(isInvitePage("/alabama-events/best-christmas-activities") && isInvitePage("/alabama-events/north-alabama/best-christmas-activities"));
+assert.ok(!isInvitePage("/alabama-events/best-christmas-activities/this-weekend") && !isInvitePage("/christmas-events/huntsville-al") && !isInvitePage("/alabama-events"));
+assert.deepEqual(inviteFacts(page), { place: "Alabama", n: 74, url: U, img: "https://img/x.jpg" });
+const out = inviteInject(page, "/alabama-events/best-christmas-activities");
+const ci = out.indexOf('<section class="rtt-iv"');
+assert.ok(ci > out.indexOf('Written by Kelsey') && ci < out.indexOf('class="xn-live"'), "the card sits in the hero after the byline");
+assert.ok(out.indexOf('class="rtt-iv-fab"') > out.indexOf('class="blog-item-content-wrapper"'), "the floating pill is outside the banner");
+for (const k of ["sms", "whatsapp", "email", "facebook", "messenger", "pinterest", "x", "threads", "bluesky", "reddit", "linkedin", "telegram", "copy", "native"]) assert.ok(out.includes(`utm_source%3D${k}`) || out.includes(`utm_source=${k}`), k);
+assert.ok(out.includes("utm_campaign%3Dguide_invite") && out.includes('id="rtt-iv-css"') && out.includes('id="rtt-iv-js"'));
+const txt = out.slice(ci, out.indexOf("</section>", ci)).replace(/<[^>]+>/g, " ");
+assert.ok(!/[–—!]|magic/i.test(txt.replace(/&[a-z]+;/g, "")), "voice: no dashes, no exclamation marks, no magic");
+assert.match(out.replace(/&amp;/g, "&"), /I found all 74 Christmas events in Alabama this year, with dates and prices\. Want to pick one and go together\?/);
+assert.equal(inviteInject(out, "/alabama-events/best-christmas-activities"), out, "only once");
+assert.equal(inviteInject(page, "/alabama-events/best-christmas-activities/this-weekend"), page, "weekend pages keep their own share row");
+console.log("ok   invite a friend\n1 passed");
