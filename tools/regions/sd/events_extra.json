@@ -1,0 +1,42 @@
+{
+"/south-dakota-events/best-christmas-activities": [
+{
+"slug": "winter-wonderland-at-the-falls-sioux-falls-sd",
+"raw_name": "Winter Wonderland at The Falls",
+"town": "Sioux Falls",
+"tag": "Holiday lights",
+"venue": "Falls Park",
+"street": "900 N Phillips Ave",
+"loc": "Sioux Falls",
+"zip": "57104",
+"d": [
+[
+"2026-11-20",
+"17:00",
+"23:59",
+"2027-01-03"
+]
+],
+"when": "Nightly through Sunday, January 3, 2027, 5 pm to midnight",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Winter Wonderland at the Falls lights Falls Park in Sioux Falls every evening from 5 pm to midnight, through Sunday, January 3, 2027. This is its 23rd year, with more than 29 miles of lights, 280 decorated trees and holiday music.",
+"The city has moved its big holiday tree to Jacobson Plaza, where families can skate on the Skate Ribbon, and the show now reaches Levitt at the Falls. There is no cost to visit Falls Park, even during Winter Wonderland."
+],
+"tip": "Walk the lights first, then warm up at The Lodge by the plaza before the drive home.",
+"host": [
+"City of Sioux Falls Parks and Recreation",
+"https://www.siouxfalls.gov/activities-recreation/events-venues/community-events-performances/winter-wonderland"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Wonderland at The Falls in Sioux Falls",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "900 N Phillips Ave, Sioux Falls, SD 57104",
+"from": "/christmas-events/sioux-falls-sd"
+}
+]
+}

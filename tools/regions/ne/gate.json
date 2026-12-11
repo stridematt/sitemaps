@@ -1,0 +1,39 @@
+{
+ "st": "ne",
+ "state": "Nebraska",
+ "publish_day": "2026-12-11",
+ "neighbors": ["Iowa", "Kansas", "Missouri", "Colorado", "Wyoming", "South Dakota"],
+ "recheck": "recheck.json",
+ "guides": {
+  "lincoln": {
+   "file": "pages/lincoln-guide.html",
+   "path": "/nebraska-events/lincoln/best-christmas-activities",
+   "head": "christmas events lincoln",
+   "wk_head": "christmas events this weekend lincoln",
+   "h1": "Christmas Events in Lincoln for Kids, Families and Couples (2026)"
+  },
+  "nebraska": {
+   "file": "pages/nebraska-guide.html",
+   "path": "/nebraska-events/best-christmas-activities",
+   "head": "christmas events nebraska",
+   "wk_head": "christmas events this weekend nebraska",
+   "h1": "Christmas Events in Nebraska for Kids, Families and Couples (2026): Grand Island, Kearney, North Platte and Every Region"
+  }
+ },
+ "existing_heads": {
+  "christmas events omaha": "/nebraska-events/omaha/best-christmas-activities",
+  "christmas train nebraska": "/blog/christmas-train-ride-nebraska",
+  "zoo lights lincoln ne": "/christmas-events/zoo-lights-powered-by-les-lincoln-ne",
+  "yanney holiday light festival kearney": "/christmas-events/holiday-light-festival-at-yanney-heritage-park-kearney-ne"
+ },
+ "new_events": [],
+ "towns": ["bellevue", "fremont", "grand-island", "kearney", "la-vista", "lincoln", "nebraska-city", "north-platte", "papillion"],
+ "merge": {
+  "/nebraska-events/omaha/best-christmas-activities": ["bellevue", "papillion", "la-vista"],
+  "/nebraska-events/lincoln/best-christmas-activities": ["lincoln"],
+  "/nebraska-events/best-christmas-activities": ["fremont", "grand-island", "kearney", "nebraska-city", "north-platte"]
+ },
+ "compare_dirs": ["tools/regions/mo/pages", "tools/regions/co/pages", "tools/regions/ok/pages"],
+ "allow_magic": [],
+ "allow_names": ["Washington Park"]
+}

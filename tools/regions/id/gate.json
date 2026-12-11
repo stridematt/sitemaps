@@ -1,0 +1,56 @@
+{
+ "st": "id",
+ "state": "Idaho",
+ "publish_day": "2026-12-10",
+ "neighbors": [
+  "Washington",
+  "Oregon",
+  "Nevada",
+  "Utah",
+  "Wyoming",
+  "Montana"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "idaho": {
+   "file": "pages/idaho-guide.html",
+   "path": "/idaho-events/best-christmas-activities",
+   "head": "christmas events idaho",
+   "wk_head": "christmas events this weekend idaho",
+   "h1": "Christmas Events in Idaho for Kids, Families and Couples (2026): Boise, Coeur d’Alene, Pocatello and Idaho Falls"
+  }
+ },
+ "existing_heads": {
+  "christmas train idaho": "/blog/christmas-train-ride-idaho",
+  "santa at the village meridian": "/christmas-events/photos-with-santa-at-the-village-at-meridian-id"
+ },
+ "new_events": [],
+ "towns": [
+  "boise",
+  "caldwell",
+  "coeur-d-alene",
+  "idaho-falls",
+  "kuna",
+  "meridian",
+  "nampa",
+  "pocatello"
+ ],
+ "merge": {
+  "/idaho-events/best-christmas-activities": [
+   "boise",
+   "caldwell",
+   "coeur-d-alene",
+   "idaho-falls",
+   "kuna",
+   "meridian",
+   "nampa",
+   "pocatello"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/wa/pages",
+  "tools/regions/or/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": []
+}
