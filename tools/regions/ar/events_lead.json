@@ -1,0 +1,130 @@
+{
+"/arkansas-events/best-christmas-activities": [
+{
+"slug": "christmas-spectacular-light-show-at-rock-creek-little-rock-ar",
+"raw_name": "Christmas Spectacular Light Show at Rock Creek",
+"town": "Little Rock",
+"tag": "Holiday lights",
+"venue": "The Church at Rock Creek",
+"street": "11500 W 36th St",
+"loc": "Little Rock",
+"zip": "72211",
+"d": [
+[
+"2026-11-30",
+"17:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Monday, November 30, 2026 to Thursday, December 31, 2026 (nightly), 5 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Church at Rock Creek starts its Christmas Spectacular Light Show on Monday, November 30, 2026, and runs it every night from 5 to 9 p.m. through December 31. It is a drive-through: families watch from the car.",
+"The church lists more than 15,000 LED lights synced to Christmas music, with the Christmas story told along the way. Enter from the main entrance off West 36th Street, at 11500 W 36th St in Little Rock, and follow the signs. The church page does not list a price. Separate Christmas Eve candlelight services are on December 23 and 24, and Christmas Communion is December 27, none of which are part of the light show."
+],
+"tip": "Everyone stays buckled in, so it is an easy outing for toddlers and a good plan for a cold or rainy night. Weeknights early in December are usually the calmest time for drive-up shows.",
+"host": [
+"The Church at Rock Creek",
+"https://churchatrockcreek.com/events/christmas-at-rock-creek/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Christmas Spectacular Light Show at Rock Creek in Little Rock",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "11500 W 36th St, Little Rock, AR 72211",
+"from": "/christmas-events/little-rock-lead-ar"
+},
+{
+"slug": "glowild-little-rock-ar",
+"raw_name": "GloWild",
+"town": "Little Rock",
+"tag": "Holiday lights",
+"venue": "Little Rock Zoo",
+"street": "1 Zoo Drive",
+"loc": "Little Rock",
+"zip": "72205",
+"d": [
+[
+"2026-10-29",
+"17:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Select nights from October 29, 2026 to January 3, 2027, 5 to 9 pm (last entry 8:30 pm)",
+"cost": "Tickets online or at the gate",
+"free": false,
+"ages": "All ages",
+"body": [
+"It runs on select nights from October 29, 2026 to January 3, 2027, with glowing pathways, photo spots and seasonal treats.",
+"Gates are open from 5 to 9 pm and the last entry is at 8:30 pm. Tickets are sold online or at the gate, and zoo members get a discount. GloWild is one of the zoo&rsquo;s largest annual fundraisers, so each visit supports animal care and conservation."
+],
+"tip": "GloWild runs on select nights only, so check the host page for open dates before you go. Last entry is 8:30 pm, so aim to arrive by 8 pm with little ones.",
+"host": [
+"Little Rock Zoo",
+"https://www.littlerockzoo.com/visit/glowild/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "GloWild in Little Rock",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1 Zoo Drive, Little Rock, AR 72205",
+"from": "/christmas-events/little-rock-lead-ar"
+},
+{
+"slug": "the-nutcracker-spectacular-little-rock-ar",
+"raw_name": "The Nutcracker Spectacular",
+"town": "Little Rock",
+"tag": "Holiday show",
+"venue": "Robinson Center",
+"street": "426 W Markham St",
+"loc": "Little Rock",
+"zip": "72201",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Fri December 11 (7:30 pm), Sat December 12 (2:30 pm), Sat December 12 (7:30 pm) and Sun December 13 (2:30 pm), 2026",
+"cost": "Ticketed through the Robinson Center box office",
+"free": false,
+"ages": "All ages",
+"body": [
+"The company calls it the largest and longest-running holiday production in the state, and this year&rsquo;s staging has refreshed first act choreography and costumes.",
+"There are four performances: Friday, December 11 at 7:30 pm, Saturday, December 12 at 2:30 and 7:30 pm, and Sunday, December 13 at 2:30 pm. Tickets are sold through the Robinson Center box office, and a separate Land of the Sweets Nutcracker Tea is offered at 11:30 am on Saturday and Sunday."
+],
+"tip": "The 2:30 pm matinees are the easiest for younger children. If your kids love the characters, look at the Nutcracker Tea before the matinee, which has treats, story readings and character visits.",
+"host": [
+"Ballet Arkansas",
+"https://www.balletarkansas.org/tickets"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker Spectacular in Little Rock",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "426 W Markham St, Little Rock, AR 72201",
+"from": "/christmas-events/little-rock-lead-ar"
+}
+]
+}

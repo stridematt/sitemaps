@@ -1,0 +1,33 @@
+{
+ "_": "Arkansas host recheck, Dec 10 2026 (tools/regions/recheck_hosts.py, curl, one host every 3 seconds; raw results in recheck_raw.json), then a read of every flagged hit's context. dropped: the host contradicts the event page, or the card is a copy of another card. carried: the page could not be read (403, a script-drawn calendar or booking widget) or loaded without all the dates; the card keeps its event page's checked date. no_free: the host page no longer says free. Everything else verified today. Library registration forms print a generic 'exceeds maximum capacity' line on every event; those hits are not read as sold out.",
+ "checked": "2026-12-10",
+ "dropped": {
+  "stewart-family-christmas-lights-fayetteville-ar": "the host's Eventbrite page says Tickets Sold Out (Dec 10 recheck)",
+  "sweets-with-santa-ages-3-to-10-fayetteville-ar": "the library calendar says This event is full, join the waitlist (Dec 10 recheck)",
+  "christmas-storytime-and-cookie-decorating-at-full-sun-gifts-jonesboro-ar": "the host's Eventbrite page says Sold Out (Dec 10 recheck)",
+  "train-rides-in-berryhill-park-searcy-ar": "the host page answers 404 (Dec 10 recheck)",
+  "lights-of-the-ozarks-powered-by-swepco-fayetteville-ar": "a copy of Lights of the Ozarks (lights-of-the-ozarks-fayetteville-ar, rebuilt from this page's host)",
+  "the-bentonville-christmas-parade-downtown-bentonville-ar": "a copy of the Bentonville Christmas Parade (bentonville-christmas-parade-ar)"
+ },
+ "carried": [
+  "bentonville-christmas-parade-ar",
+  "holiday-express-train-at-creekmore-park-fort-smith-ar",
+  "van-burens-christmas-at-the-parks-ar",
+  "the-light-show-nwa-fayetteville-ar",
+  "elf-on-the-shelf-downtown-scavenger-hunt-springdale-ar",
+  "holiday-express-pajama-train-springdale-ar",
+  "international-hot-cocoa-crawl-springdale-ar",
+  "santas-fly-in-at-west-memphis-municipal-airport-ar",
+  "visits-with-santa-on-the-downtown-square-fayetteville-ar",
+  "christmas-at-the-park-jonesboro-ar",
+  "scrooge-the-musical-hot-springs-ar",
+  "scrooge-the-musical-jonesboro-ar",
+  "holiday-movie-nights-at-lights-of-the-ozarks-fayetteville-ar"
+ ],
+ "no_free": [
+  "joy-of-christmas-concert-rogers-ar",
+  "grinchmas-at-kassis-cookies-conway-ar",
+  "christmas-spectacular-light-show-at-rock-creek-little-rock-ar"
+ ],
+ "dates": {}
+}
