@@ -11966,9 +11966,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:hawaii|"));
    all 10 town pages and /christmas-events/alaska go to the one state guide, each redirect waiting until the guide is live
    (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
 guardMerge("ak", {
-  "/alaska-events/best-christmas-activities": ["anchorage", "eagle-river", "fairbanks", "girdwood", "juneau", "kenai", "kodiak", "palmer", "seward", "wasilla"]
+  "/alaska-events/best-christmas-activities": ["fairbanks", "juneau", "kenai", "kodiak", "palmer", "seward", "wasilla"],
+  // Dec 10 2026, Alaska pass 2 (docs/alaska-regions.md): Anchorage, Eagle River and Girdwood get a region guide of their own;
+  // until it answers 200 their town pages keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/alaska-events/anchorage/best-christmas-activities": ["anchorage", "eagle-river", "girdwood"]
 }, "alaska", "/alaska-events/best-christmas-activities");
-Object.assign(VA_GUIDE_NAMES, { "/alaska-events/best-christmas-activities": "Alaska" });
+Object.assign(VA_GUIDE_NAMES, { "/alaska-events/best-christmas-activities": "Alaska", "/alaska-events/anchorage/best-christmas-activities": "Anchorage, Eagle River and Girdwood" });
+Object.assign(RTT_GUARD_FALLBACK, { "/alaska-events/anchorage/best-christmas-activities": "/alaska-events/best-christmas-activities" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:alaska|"));   // the Alaska guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, New Hampshire in one pass; docs/new-hampshire-regions.md): every New Hampshire town page
    goes to the New Hampshire state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/new-hampshire

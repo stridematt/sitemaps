@@ -10,7 +10,14 @@
    "path": "/alaska-events/best-christmas-activities",
    "head": "christmas events alaska",
    "wk_head": "christmas events this weekend alaska",
-   "h1": "Christmas Events in Alaska for Kids, Families and Couples (2026)"
+   "h1": "Christmas Events in Alaska for Kids, Families and Couples (2026): Palmer, Wasilla, Fairbanks and Anchorage"
+  },
+  "anchorage": {
+   "file": "pages/anchorage-guide.html",
+   "path": "/alaska-events/anchorage/best-christmas-activities",
+   "head": "christmas events anchorage",
+   "wk_head": "christmas events this weekend anchorage",
+   "h1": "Christmas Events in Anchorage, Eagle River and Girdwood for Kids, Families and Couples (2026)"
   }
  },
  "existing_heads": {
@@ -34,16 +41,18 @@
  ],
  "merge": {
   "/alaska-events/best-christmas-activities": [
-   "anchorage",
-   "eagle-river",
    "fairbanks",
-   "girdwood",
    "juneau",
    "kenai",
    "kodiak",
    "palmer",
    "seward",
    "wasilla"
+  ],
+  "/alaska-events/anchorage/best-christmas-activities": [
+   "anchorage",
+   "eagle-river",
+   "girdwood"
   ]
  },
  "compare_dirs": [
