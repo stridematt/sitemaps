@@ -1,7 +1,7 @@
 {
  "st": "id",
  "state": "Idaho",
- "publish_day": "2026-12-10",
+ "publish_day": "2026-12-11",
  "neighbors": [
   "Washington",
   "Oregon",
@@ -17,12 +17,20 @@
    "path": "/idaho-events/best-christmas-activities",
    "head": "christmas events idaho",
    "wk_head": "christmas events this weekend idaho",
-   "h1": "Christmas Events in Idaho for Kids, Families and Couples (2026): Boise, Coeur d’Alene, Pocatello and Idaho Falls"
+   "h1": "Christmas Events in Idaho for Kids, Families and Couples (2026): Coeur d’Alene, Pocatello, Idaho Falls and Boise"
+  },
+  "boise": {
+   "file": "pages/boise-guide.html",
+   "path": "/idaho-events/boise/best-christmas-activities",
+   "head": "christmas events boise",
+   "wk_head": "christmas events this weekend boise",
+   "h1": "Christmas Events in Boise and the Treasure Valley for Kids, Families and Couples (2026)"
   }
  },
  "existing_heads": {
   "christmas train idaho": "/blog/christmas-train-ride-idaho",
-  "santa at the village meridian": "/christmas-events/photos-with-santa-at-the-village-at-meridian-id"
+  "santa at the village meridian": "/christmas-events/photos-with-santa-at-the-village-at-meridian-id",
+  "winter skate village meridian": "/christmas-events/winter-skate-at-the-village-rink-meridian-id"
  },
  "new_events": [],
  "towns": [
@@ -37,14 +45,16 @@
  ],
  "merge": {
   "/idaho-events/best-christmas-activities": [
-   "boise",
-   "caldwell",
    "coeur-d-alene",
    "idaho-falls",
-   "kuna",
+   "pocatello"
+  ],
+  "/idaho-events/boise/best-christmas-activities": [
+   "boise",
    "meridian",
    "nampa",
-   "pocatello"
+   "caldwell",
+   "kuna"
   ]
  },
  "compare_dirs": [

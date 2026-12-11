@@ -63,6 +63,20 @@ def _fh(u):
 for _e in A:
     _e['host'] = (_e['host'][0], _fh(_e['host'][1])); _e['src'] = _fh(_e['src'])
 
+# Idaho pass 2 (Dec 10 2026, docs/idaho-regions.md "Pass 2"; Matt: "why does Boise not have its own guide"): Boise and the
+# Treasure Valley gets a region guide of its own. Its towns' cards move off the state guide; the state guide keeps North Idaho
+# and the east and reuses the valley's biggest events (REUSE, the same event pages).
+TV_T = {'Boise', 'Meridian', 'Nampa', 'Caldwell', 'Kuna', 'Eagle', 'Star', 'Garden City', 'Emmett'}
+for _e in A:
+    if _e['g'] == 'id' and _e['town'] in TV_T: _e['g'] = 'tv'
+REUSE = ['winter-garden-aglow-boise-id', 'holidays-on-the-grove-boise-id', 'holiday-skating-on-the-indian-creek-plaza-ice-ribbon-caldwell-id', 'ballet-idaho-the-nutcracker-boise-id']
+FIRST_DAY = '2026-12-11'   # pass 2 publishes on December 10 or 11: cards whose last date is December 10 are left off
+
+def _live(e):
+    return max((r[3] or r[0]) if len(r) > 3 else r[0] for r in e['d']) >= FIRST_DAY
+
 def pick(g):
-    return [e for e in A if e['g'] == g]
+    out = [e for e in A if e['g'] == g and _live(e)]
+    if g == 'id': out += [dict(e, g='id') for s in REUSE for e in A if e['slug'] == s]
+    return out
 E = A   # dryrun_sql.py seeds every card

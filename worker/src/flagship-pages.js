@@ -125,6 +125,8 @@ export const FLAGSHIP_PAGES = [
   "/nevada-events/best-christmas-activities",
   // Dec 10 2026: Idaho (state autopilot): the state guide (docs/idaho-regions.md)
   "/idaho-events/best-christmas-activities",
+  // Dec 10 2026: Idaho pass 2, the Boise and Treasure Valley region guide (docs/idaho-regions.md)
+  "/idaho-events/boise/best-christmas-activities",
   // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md)
   "/south-carolina-events/lowcountry/best-christmas-activities",
   "/south-carolina-events/grand-strand/best-christmas-activities",
