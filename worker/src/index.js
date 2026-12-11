@@ -12280,7 +12280,7 @@ async function serveSitemap(path, request, ctx, env) {
     }
   }
   try { xml = mdSitemap(xml, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)); } catch (e) { console.log("md sitemap", e && e.message); }
-  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } try { xml = dropEveFromSitemap(xml); } catch (e) { } if (held.length) note += ` -google-held ${held.length}`; }
+  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } try { xml = dropEveFromSitemap(xml); } catch (e) { } try { xml = dropHubsFromSitemap(xml); } catch (e) { } if (held.length) note += ` -google-held ${held.length}`; }
   try { xml = trSitemapIndex(xml); } catch (e) { console.log("train sitemap", e && e.message); }
   ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=600", "x-rtt-sitemap": note } })).catch(() => {
   }));
@@ -12483,6 +12483,38 @@ async function deadlineFix(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(deadlineFix, "deadlineFix");
+/* Dec 10 2026 (Matt: "https://www.rallytakesthetrain.com/alabama-events should be no index but .../alabama-events/
+   best-christmas-activities should be indexed and all regional pages should be indexed", for all states): the bare blog
+   index of each guide collection (/alabama-events, /florida-events, /ontario-events, /christmas-events ...) is only a list
+   of posts, so it says noindex, follow to every search engine and leaves the sitemaps. Only the bare address: every
+   guide, weekend page and post under it is untouched. /how-we-verify-christmas-events is a real page and stays. */
+var HUB_PATH = /^\/[a-z]+(?:-[a-z]+)*-events\/?$/;
+var HUB_KEEP = new Set(["/how-we-verify-christmas-events"]);
+function isBlogHub(path) { const p = String(path || "").replace(/\/$/, ""); return HUB_PATH.test(p) && !HUB_KEEP.has(p); }
+__name(isBlogHub, "isBlogHub");
+function hubNoindexHtml(html) {
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  let head = html.slice(0, a);
+  if (/<meta name="robots" content="[^"]*"/i.test(head)) head = head.replace(/<meta name="robots" content="[^"]*"/i, '<meta name="robots" content="noindex, follow"');
+  else head += '<meta name="robots" content="noindex, follow">';
+  return head + html.slice(a);
+}
+__name(hubNoindexHtml, "hubNoindexHtml");
+async function hubNoindex(resp, path) {
+  if (!resp || resp.status !== 200 || !isBlogHub(path)) return resp;
+  const headers = new Headers(resp.headers);
+  headers.set("x-robots-tag", "noindex, follow"); headers.set("x-rtt-index", "hub");
+  if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resp.text(); headers.delete("content-length");
+  return new Response(hubNoindexHtml(t), { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(hubNoindex, "hubNoindex");
+function dropHubsFromSitemap(xml) {
+  if (!xml || !xml.includes("</urlset>")) return xml;
+  return xml.replace(/[ \t]*<url>\s*<loc>https:\/\/www\.rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, p) => (isBlogHub(p) ? "" : block));
+}
+__name(dropHubsFromSitemap, "dropHubsFromSitemap");
+export { isBlogHub, hubNoindexHtml, dropHubsFromSitemap };
 /* Dec 10 2026 (Matt: "the alabama page is written as rally not as matt and kelsey"): the guides are written by Matt
    and Kelsey in the first person, but a few lines the Worker adds speak as Rally, one says "magic" and the live box
    writes times with an en dash. On the pages listed here those lines read as the rest of the page does. One guide at
@@ -12950,6 +12982,7 @@ var index_default = {
     try { out = await flagshipBookAhead(out, new URL(request.url).pathname, env); } catch (e) { }
     try { out = await regionFooter(out, new URL(request.url).pathname, ctx); } catch (e) { console.log("region footer", e && e.message); }
     try { out = await deadlineFix(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await hubNoindex(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await sectionNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await voiceFix(out, new URL(request.url).pathname); } catch (e) { }
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
