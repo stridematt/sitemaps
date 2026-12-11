@@ -1,0 +1,30 @@
+{
+ "st": "de",
+ "state": "Delaware",
+ "publish_day": "2026-12-10",
+ "neighbors": ["Maryland", "Pennsylvania", "New Jersey"],
+ "recheck": "recheck.json",
+ "guides": {
+  "delaware": {
+   "file": "pages/delaware-guide.html",
+   "path": "/delaware-events/best-christmas-activities",
+   "head": "christmas events delaware",
+   "wk_head": "christmas events this weekend delaware",
+   "h1": "Christmas Events in Delaware for Kids, Families and Couples (2026): Wilmington, Dover, Newark and Odessa"
+  }
+ },
+ "existing_heads": {
+  "wilmington santa train": "/christmas-events/santa-claus-express-wilmington-de",
+  "christmas train delaware": "/blog/christmas-train-ride-delaware",
+  "wilmington christmas parade": "/christmas-events/62nd-annual-wilmington-jaycees-christmas-parade-de"
+ },
+ "new_events": [],
+ "towns": ["dover", "frankford", "greenwood", "harrington", "middletown", "newark", "seaford", "wilmington"],
+ "merge": {
+  "/delaware-events/best-christmas-activities": ["dover", "frankford", "greenwood", "harrington", "middletown", "newark", "seaford", "wilmington"]
+ },
+ "compare_dirs": ["tools/regions/md/pages", "tools/regions/pa/pages", "tools/regions/nj/pages"],
+ "allow_magic": ["Holiday Magic at Riverbright Wilmington", "Holiday Magic Brunch with Santa at Chase Center on the Riverfront in Wilmington", "Holiday Magic Brunch with Santa", "Holiday Magic Brunch"],
+ "allow_names": ["Camden Wyoming", "Delaware City"],
+ "_allow_names": "Camden Wyoming is a Kent County, Delaware town (Fifer Orchards); no other state is named."
+}

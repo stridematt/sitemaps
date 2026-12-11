@@ -1,0 +1,66 @@
+{
+"/delaware-events/best-christmas-activities": [
+{
+"slug": "santa-claus-express-wilmington-de",
+"raw_name": "Santa Claus Express",
+"town": "Wilmington",
+"tag": "Santa visit",
+"venue": "Wilmington and Western Railroad",
+"street": "Greenbank Station, 2201 Newport Gap Pike (Route 41 North)",
+"loc": "Wilmington",
+"zip": "19808",
+"d": [
+[
+"2026-12-12",
+"12:30",
+"",
+""
+],
+[
+"2026-12-13",
+"12:30",
+"",
+""
+],
+[
+"2026-12-19",
+"12:30",
+"",
+""
+],
+[
+"2026-12-20",
+"12:30",
+"",
+""
+],
+[
+"2026-12-24",
+"10:30",
+"",
+""
+]
+],
+"when": "Saturdays and Sundays, December 12, 13, 19 and 20, 2026, at 12:30, 2 and 3:30 pm; Thursday, December 24 from 10:30 am",
+"cost": "Adults $27, seniors $26, children 2 to 12 $25, under 2 free",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Wilmington and Western Railroad&rsquo;s Santa Claus Express is a 1.5-hour round trip from Greenbank Station to Ashland and back, pulled by a historic diesel or one of the railroad&rsquo;s antique steam locomotives. Santa rides along, greets everyone on board and gives every child a treat.",
+"Trains leave at 12:30, 2 and 3:30 pm on Saturdays and Sundays, December 12, 13, 19 and 20, with morning trains on December 24. Coach seats are $27 for adults, $26 for seniors and $25 for children 2 to 12; under 2 ride free. Seats are reserved and assigned."
+],
+"tip": "Some departures are already on a waitlist, so we would book the first open time on the railroad&rsquo;s schedule and bring a camera for Santa&rsquo;s walk through the coach.",
+"host": [
+"Wilmington and Western Railroad",
+"https://wwrr.com/santa-claus-express/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa Claus Express in Wilmington",
+"ty": "santa train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Greenbank Station, 2201 Newport Gap Pike (Route 41 North), Wilmington, DE 19808",
+"from": "/christmas-events/wilmington-de"
+}
+]
+}

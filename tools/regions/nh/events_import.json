@@ -1,0 +1,702 @@
+{
+"/new-hampshire-events/best-christmas-activities": [
+{
+"slug": "drop-in-christmas-crafts-hooksett-nh",
+"raw_name": "Drop-in Christmas Crafts",
+"town": "Hooksett",
+"tag": "Holiday crafts",
+"venue": "Hooksett Public Library",
+"street": "Discovery Room, 31 Mount St Mary's Way",
+"loc": "Hooksett",
+"zip": "03106",
+"d": [
+[
+"2026-12-14",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-15",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-16",
+"10:00",
+"13:00",
+""
+],
+[
+"2026-12-17",
+"10:00",
+"17:00",
+""
+],
+[
+"2026-12-18",
+"10:00",
+"17:00",
+""
+]
+],
+"when": "Monday, December 14, 2026, 10 am to 5 pm; Tuesday, December 15, 2026, 10 am to 5 pm; Wednesday, December 16, 2026, 10 am to 1 pm; Thursday, December 17, 2026, 10 am to 5 pm; Friday, December 18, 2026, 10 am to 5 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Geared to ages 3 to 10",
+"body": [
+"The library&rsquo;s Discovery Room stays open as a Christmas craft table for the week before the holiday. Kids come in whenever it suits the family and work through a mix of Christmas crafts. The program is planned around children ages 3 to 10.",
+"Sessions are listed for December 14, 15, 17 and 18, 2026, from 10:00 am to 5:00 pm each day, plus a shorter session on Wednesday, December 16, from 10:00 am to 1:00 pm. No registration is required, and the page lists no charge."
+],
+"tip": "The long window lets you plan around naps or school pickup. On Wednesday, December 16, the craft table closes early, at 1 pm.",
+"host": [
+"Hooksett Public Library",
+"https://hooksettlibrarynh.libcal.com/event/17945018"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Drop-in Christmas Crafts in Hooksett",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Discovery Room, 31 Mount St Mary's Way, Hooksett, NH 03106",
+"from": "/christmas-events/hooksett-nh"
+},
+{
+"slug": "gingerbread-house-decorating-hooksett-nh",
+"raw_name": "Gingerbread House Decorating",
+"town": "Hooksett",
+"tag": "Holiday crafts",
+"venue": "Hooksett Public Library",
+"street": "Discovery Room, 31 Mount St Mary's Way",
+"loc": "Hooksett",
+"zip": "03106",
+"d": [
+[
+"2026-12-16",
+"16:30",
+"17:15",
+""
+],
+[
+"2026-12-16",
+"17:30",
+"18:15",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 4:30 pm to 5:15 pm; Wednesday, December 16, 2026, 5:30 pm to 6:15 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Ages 6 to 14",
+"body": [
+"The houses come already built and the candy is supplied, so kids spend the whole session on the decorating. It is set up for ages 6 to 14.",
+"The party is Wednesday, December 16, 2026, from 4:30 to 5:15 pm. Registration is required through the library&rsquo;s online calendar, and 16 seats were open when the page was checked. No price is listed."
+],
+"tip": "Forty-five minutes goes quickly with candy and icing, so arrive a few minutes early to be seated at the start. The age range begins at 6, so plan the drop-in craft days for younger siblings instead.",
+"host": [
+"Hooksett Public Library",
+"https://hooksettlibrarynh.libcal.com/event/17957949"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gingerbread House Decorating in Hooksett",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Discovery Room, 31 Mount St Mary's Way, Hooksett, NH 03106",
+"from": "/christmas-events/hooksett-nh"
+},
+{
+"slug": "polar-express-pajama-storytime-hooksett-nh",
+"raw_name": "Polar Express Pajama Storytime",
+"town": "Hooksett",
+"tag": "Holiday story time",
+"venue": "Hooksett Public Library",
+"street": "31 Mount St Mary's Way",
+"loc": "Hooksett",
+"zip": "03106",
+"d": [
+[
+"2026-12-15",
+"10:30",
+"11:30",
+""
+],
+[
+"2026-12-15",
+"17:30",
+"18:30",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 10:30 am to 11:30 am; Tuesday, December 15, 2026, 5:30 pm to 6:30 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Children from birth to age 11",
+"body": [
+"Staff read a couple of Christmas classics, and the crafts that follow are based on those books. Every child goes home with a souvenir ticket and a bell.",
+"The story time is Tuesday, December 15, 2026, from 10:30 to 11:30 am. Registration is required through the library&rsquo;s online calendar; when the page was checked, all seats were taken and a waiting list was open. The description mentions the Discovery Room while the location line names the Hebert Room, so check at the desk on arrival."
+],
+"tip": "The 10:30 am session is full with a waitlist, but the 5:30 pm session had seats open when checked, so register for that one.",
+"host": [
+"Hooksett Public Library",
+"https://hooksettlibrarynh.libcal.com/event/16088377"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Polar Express Pajama Storytime in Hooksett",
+"ty": "crafts train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "31 Mount St Mary's Way, Hooksett, NH 03106",
+"from": "/christmas-events/hooksett-nh"
+},
+{
+"slug": "cocoa-and-cookies-with-santa-north-conway-nh",
+"raw_name": "Cocoa and Cookies with Santa",
+"town": "North Conway",
+"tag": "Story time with Santa",
+"venue": "Summit Meister Hut",
+"street": "Cranmore Mountain Resort, 239 Skimobile Road",
+"loc": "North Conway",
+"zip": "03860",
+"d": [
+[
+"2026-12-18",
+"16:30",
+"",
+""
+],
+[
+"2026-12-19",
+"16:30",
+"18:30",
+""
+]
+],
+"when": "Friday, December 18, 2026, 4:30 pm; Saturday, December 19, 2026, 4:30 pm to 6:30 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"Santa arrives on a snowcat with Mrs. Claus."
+],
+"tip": "Dress kids in full winter gear and proper footwear for the chairlift ride; festive or ugly sweaters are encouraged.",
+"host": [
+"Cranmore Mountain Resort",
+"https://cranmore.com/events/cocoa-cookies-with-santa"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cocoa and Cookies with Santa in North Conway",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Cranmore Mountain Resort, 239 Skimobile Road, North Conway, NH 03860",
+"from": "/christmas-events/jackson-nh"
+},
+{
+"slug": "inn-to-inn-cookie-tour-jackson-nh",
+"raw_name": "Inn to Inn Cookie Tour",
+"town": "Jackson",
+"tag": "Holiday event",
+"venue": "Country Inns in the White Mountains, Participating country inns from Jackson to Madison",
+"street": "Jackson",
+"loc": "Jackson",
+"zip": "03846",
+"d": [
+[
+"2026-12-12",
+"11:00",
+"15:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "2026: Sat Dec 12 and Sun Dec 13, 11 am to 3 pm",
+"cost": "$35 per person",
+"free": false,
+"ages": "All ages",
+"body": [
+"Washington Valley, running from Jackson to Madison.",
+"Ticket holders visit the participating inns over two days to sample holiday cookies."
+],
+"tip": "The tour runs 11 am to 3 pm both days, so split the inns across Saturday and Sunday to keep car time short for little ones.",
+"host": [
+"Country Inns in the White Mountains",
+"https://www.visitwhitemountains.com/blog/post/christmas-events-in-the-white-mountains"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Inn to Inn Cookie Tour in Jackson",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Jackson, NH 03846",
+"from": "/christmas-events/jackson-nh"
+},
+{
+"slug": "jingle-bell-chocolate-tour-jackson-nh",
+"raw_name": "Jingle Bell Chocolate Tour",
+"town": "Jackson",
+"tag": "Holiday event",
+"venue": "The Snowflake Inn (check-in)",
+"street": "95 Main Street",
+"loc": "Jackson",
+"zip": "03846",
+"d": [
+[
+"2026-11-21",
+"11:30",
+"",
+"2026-12-20"
+]
+],
+"when": "Saturday, November 21, 2026 to Sunday, December 20, 2026 (Saturdays and Sundays for five weekends; sleighs leave 45 minutes apart from 11:30 AM, with the last tour at 3:15 PM), 11:30 am to 3:15 pm",
+"cost": "$45 per person",
+"free": false,
+"ages": "All ages; children 2 and under ride free on a lap",
+"body": [
+"Nobody climbs out along the way. Every ticket comes with a jingle bell and a festive bag for any chocolates that do not get eaten on the spot.",
+"Sleighs go out on Saturdays and Sundays from November 21 to December 20, 2026, leaving every 45 minutes from 11:30 AM with the last at 3:15 PM. Tickets are $45 per person and are not refundable, though a child 2 or under who sits on a lap and skips the chocolates rides free. Check in at the Snowflake Inn, 95 Main Street, and park across the road at Jackson Grammar School; parties of fewer than 7 can book only when staying at a participating inn, while groups of 8 or more book through the chamber."
+],
+"tip": "The sleighs are open to the weather and the only restroom is a portable toilet in the Snowflake Inn parking area, so dress children in full snow gear and make a bathroom stop before you arrive. The chocolates may have come in contact with nuts, so plan around that for a child with a nut allergy.",
+"host": [
+"Jackson Area Chamber of Commerce",
+"https://jacksonnh.com/event/jingle-bell-chocolate-tour-23/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Jingle Bell Chocolate Tour in Jackson",
+"ty": "outing",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "95 Main Street, Jackson, NH 03846",
+"from": "/christmas-events/jackson-nh"
+},
+{
+"slug": "a-christmas-caper-a-tale-of-mystery-friendship-and-a-christmas-manchester-nh",
+"raw_name": "A Christmas Caper: A Tale of Mystery, Friendship, and a Christmas Goose",
+"town": "Manchester",
+"tag": "Holiday show",
+"venue": "Manchester City Library",
+"street": "Auditorium, 405 Pine St",
+"loc": "Manchester",
+"zip": "03104",
+"d": [
+[
+"2026-12-28",
+"14:00",
+"15:00",
+""
+]
+],
+"when": "Monday, December 28, 2026, 2 to 3 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Adults and families",
+"body": [
+"Two Victorian seamstresses who dream of the theater end up filling in for the missing Holmes and Watson, chasing a thief, a blue carbuncle and a Christmas goose that keeps getting away. Poornima Kirby and puppeteer Lakshmi Bose perform, weaving in bits of holiday tales and songs.",
+"The performance is on Monday, December 28, 2026, from 2:00 to 3:00 pm. The library lists it for adults and families and does not mention tickets, a fee or registration. David Basora takes questions at 603-624-6550 x7643."
+],
+"tip": "The show lands in the quiet week after Christmas, when kids are home from school and need an outing. It is an hour-long mystery with a plot to follow, so it will likely suit school-age children better than toddlers.",
+"host": [
+"Manchester City Library",
+"https://manchester-lib-nh.libcal.com/event/17881752"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "A Christmas Caper: A Tale of Mystery, Friendship, and a Christmas Goose in Manchester",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Auditorium, 405 Pine St, Manchester, NH 03104",
+"from": "/christmas-events/manchester-nh"
+},
+{
+"slug": "breakfast-with-santa-at-dave-and-busters-manchester-nh",
+"raw_name": "Breakfast with Santa at Dave & Buster's",
+"town": "Manchester",
+"tag": "Breakfast with Santa",
+"venue": "Dave & Buster's Manchester",
+"street": "1500 S Willow St",
+"loc": "Manchester",
+"zip": "03103",
+"d": [
+[
+"2026-12-13",
+"09:00",
+"",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 9 am (Starts at 9:00 am; no end time is given on the ticket page)",
+"cost": "Tickets from $15 per the ticket listing",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kids can also write letters to Santa and decorate holiday crafts.",
+"The breakfast is on Sunday, December 13, 2026, starting at 9:00 am at 1500 S Willow St. Children under 2 do not need a ticket; everyone else, adults included, needs one bought in advance, and the ticket listing shows prices from $15. Two packages are sold: the Holly Jolly Breakfast covers the banquet and drinks, while Santa&rsquo;s Ultimate Workshop adds a $10 Power Card with three hours of unlimited video game play, a personal Santa photo and activities."
+],
+"tip": "Compare the two packages before you buy, because only Santa&rsquo;s Ultimate Workshop includes the personal Santa photo and the game card. Spots are limited and tickets cannot be refunded or transferred, so settle your headcount first.",
+"host": [
+"Dave &amp; Buster&rsquo;s Manchester",
+"https://www.prekindle.com/promo/id/-2852527948945550501"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Breakfast with Santa at Dave &amp; Buster&rsquo;s in Manchester",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1500 S Willow St, Manchester, NH 03103",
+"from": "/christmas-events/manchester-nh"
+},
+{
+"slug": "family-polar-express-party-manchester-nh",
+"raw_name": "Family Polar Express Party",
+"town": "Manchester",
+"tag": "Holiday story time",
+"venue": "Manchester City Library",
+"street": "Auditorium and Winchell Room, 405 Pine Street",
+"loc": "Manchester",
+"zip": "03104",
+"d": [
+[
+"2026-12-11",
+"10:00",
+"11:00",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Fri December 11 and Sat December 12, 2026, 10 to 11 am",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Families; Friday session for babies up to age 5 with their adults",
+"body": [
+"The party is built around the story of The Polar Express, with a reading, holiday crafts and snacks, and Aroma Joe&rsquo;s joins in to serve hot chocolate to everyone.",
+"The Saturday, December 12 party is for the whole family. A version for the youngest children, babies up to age 5 with their adults, runs the day before, on Friday, December 11, also from 10 to 11 am. Both take place in the library&rsquo;s auditorium and Winchell Room. Registration is required for each and opens two weeks before the program date, so mark your calendar for late November. For more information, call the children&rsquo;s room at 603-624-6550 ext. 7628."
+],
+"tip": "Registration opens two weeks before each date, around November 27 and 28, and space fills. Choose the Friday session for children 5 and under.",
+"host": [
+"Manchester City Library",
+"https://manchester-lib-nh.libcal.com/event/17496407"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Polar Express Party in Manchester",
+"ty": "crafts train",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Auditorium and Winchell Room, 405 Pine Street, Manchester, NH 03104",
+"from": "/christmas-events/manchester-nh"
+},
+{
+"slug": "gift-of-lights-loudon-nh",
+"raw_name": "Gift of Lights",
+"town": "Loudon",
+"tag": "Holiday lights",
+"venue": "New Hampshire Motor Speedway",
+"street": "1122 NH-106",
+"loc": "Loudon",
+"zip": "03307",
+"d": [
+[
+"2026-11-26",
+"16:30",
+"",
+"2027-01-03"
+]
+],
+"when": "Nightly Nov 26, 2026 to Jan 3, 2027. Sun to Thu 4:30 to 9 pm; Fri, Sat and Dec 20 to 24, 4:30 to 10 pm; Sun Dec 13, 6:30 to 9 pm",
+"cost": "$35 per car",
+"free": false,
+"ages": "All ages",
+"body": [
+"It runs for 39 nights, weather dependent, and raises funds for the local community."
+],
+"tip": "Pajama Night on Tue Dec 8 takes $5 off a single-vehicle admission at the entrance if you wear Christmas pajamas.",
+"host": [
+"New Hampshire Motor Speedway",
+"https://www.nhms.com/events/gift-of-lights/guest-info"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gift of Lights in Loudon",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1122 NH-106, Loudon, NH 03307",
+"from": "/christmas-events/manchester-nh"
+},
+{
+"slug": "kids-holiday-tea-party-manchester-nh",
+"raw_name": "Kids Holiday Tea Party",
+"town": "Manchester",
+"tag": "Holiday story time",
+"venue": "Manchester City Library",
+"street": "Winchell Room, 405 Pine Street",
+"loc": "Manchester",
+"zip": "03104",
+"d": [
+[
+"2026-12-18",
+"10:00",
+"11:00",
+""
+]
+],
+"when": "Friday, December 18, 2026, 10 to 11 am",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Ages 1 to 6 with parents or grandparents",
+"body": [
+"Kids ages 1 to 6 come with their parents or grandparents to enjoy tea, which is really juice, along with cookies, holiday songs and stories.",
+"Children are invited to wear their best or craziest holiday outfit. The party meets in the library&rsquo;s Winchell Room at the main library on Pine Street on a Friday morning and lasts one hour. Registration is required and opens two weeks before the event, around December 4. For more information, call the children&rsquo;s room at 603-624-6550 ext. 7628. It pairs well with the library&rsquo;s Polar Express parties the week before."
+],
+"tip": "Register when sign up opens two weeks ahead. Dress kids in their fanciest or silliest holiday outfit.",
+"host": [
+"Manchester City Library",
+"https://manchester-lib-nh.libcal.com/event/17911585"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Kids Holiday Tea Party in Manchester",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Winchell Room, 405 Pine Street, Manchester, NH 03104",
+"from": "/christmas-events/manchester-nh"
+},
+{
+"slug": "slime-club-grinch-slime-manchester-nh",
+"raw_name": "Slime Club: Grinch Slime",
+"town": "Manchester",
+"tag": "Holiday crafts",
+"venue": "Manchester City Library",
+"street": "Winchell Room, 405 Pine St",
+"loc": "Manchester",
+"zip": "03104",
+"d": [
+[
+"2026-12-16",
+"15:30",
+"16:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 3:30 to 4:30 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Grades 1-6",
+"body": [
+"Kids in grades 1 through 6 make it themselves in the Winchell Room, and the library warns that things will get messy.",
+"The club meets on Wednesday, December 16, 2026, from 3:30 to 4:30 pm, earlier in the month than usual because of the holidays. Sign-up is required and limited to grades 1 to 6, with registration opening at 3:30 pm on Wednesday, December 2. No fee is mentioned, and questions go to 603-624-6550 ext. 7628."
+],
+"tip": "Put December 2 at 3:30 pm on your calendar, since spots can only be reserved once registration opens two weeks ahead. Send kids in clothes that can handle slime.",
+"host": [
+"Manchester City Library",
+"https://manchester-lib-nh.libcal.com/event/17911760"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Slime Club: Grinch Slime in Manchester",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Winchell Room, 405 Pine St, Manchester, NH 03104",
+"from": "/christmas-events/manchester-nh"
+},
+{
+"slug": "labelle-lights-walk-through-light-show-derry-nh",
+"raw_name": "LaBelle Lights Walk-Through Light Show",
+"town": "Derry",
+"tag": "Holiday lights",
+"venue": "LaBelle Winery Derry",
+"street": "14 Route 111",
+"loc": "Derry",
+"zip": "03038",
+"d": [
+[
+"2026-11-18",
+"16:30",
+"",
+"2027-01-10"
+]
+],
+"when": "Wednesday, November 18, 2026 to Sunday, January 10, 2027, 4:30 to 9:30 pm",
+"cost": "Regular nights: $20 general, $15 seniors, $10 ages 4 to 12, free ages 3 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"It runs November 18, 2026 to January 10, 2027, Tuesday through Sunday from 4:30 to 9:30 pm, and is closed Mondays, Thanksgiving Day, Christmas Eve and Christmas Day.",
+"Santa visits from 4:30 to 7:30 pm on November 20 and December 2, 9, 16 and 23 for free self-taken photos near the Snack Shack. Tickets are timed by arrival hour and cost the same online or on site; Twinkle Tuesday tickets are half price, and children 3 and under are free."
+],
+"tip": "Tuesday visits are half price. Pets are not allowed on the course.",
+"host": [
+"LaBelle Winery",
+"https://labellewinery.com/lights/faqs/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "LaBelle Lights Walk-Through Light Show in Derry",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "14 Route 111, Derry, NH 03038",
+"from": "/christmas-events/nashua-nh"
+},
+{
+"slug": "noon-years-eve-party-at-nashua-public-library-nh",
+"raw_name": "Noon Year's Eve Party at Nashua Public Library",
+"town": "Nashua",
+"tag": "Holiday crafts",
+"venue": "Nashua Public Library",
+"street": "Children's Room, 2 Court Street",
+"loc": "Nashua",
+"zip": "03060",
+"d": [
+[
+"2026-12-31",
+"11:30",
+"12:30",
+""
+]
+],
+"when": "Thursday, December 31, 2026, 11:30 am to 12:30 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "Families with children of all ages",
+"body": [
+"It is aimed at families with children of all ages, including babies and preschoolers.",
+"Children make crafts, dance and have fizzy drinks and snacks before a special countdown to noon. It is an early way for young kids to ring in 2027 without staying up late."
+],
+"tip": "Made for little ones who will not make it to midnight: the countdown happens at noon in the Children&rsquo;s Room.",
+"host": [
+"Nashua Public Library",
+"https://nashualibrary.libcal.com/event/17767578"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Noon Year&rsquo;s Eve Party at Nashua Public Library",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Children's Room, 2 Court Street, Nashua, NH 03060",
+"from": "/christmas-events/nashua-nh"
+},
+{
+"slug": "winterfest-at-labelle-lights-derry-nh",
+"raw_name": "WinterFest at LaBelle Lights",
+"town": "Derry",
+"tag": "Holiday lights",
+"venue": "LaBelle Winery Derry",
+"street": "14 Route 111",
+"loc": "Derry",
+"zip": "03038",
+"d": [
+[
+"2027-01-02",
+"16:30",
+"21:30",
+""
+]
+],
+"when": "Saturday, January 2, 2027, 4:30 to 9:30 pm",
+"cost": "$30 general, $25 seniors, $20 ages 4 to 12, free ages 3 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"A festival ticket covers the half-mile light course plus the festival and a light-up souvenir cup.",
+"Ice carving demonstrations run from 4:30 to 6:30 pm, and Cirque De Light hoopers, jugglers and stilt walkers perform until 7:30 pm. Kids can meet the Ice Queen, Snow Princess and Ice Boy characters in the Vineyard Ballroom from 4:30 to 7:30 pm, and there is a photo booth by a snow machine."
+],
+"tip": "Character visits, performers and kids activities wrap up at 7:30 pm, so arrive early with little ones.",
+"host": [
+"LaBelle Winery",
+"https://labellewinery.com/lights/festivals/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "WinterFest at LaBelle Lights in Derry",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "14 Route 111, Derry, NH 03038",
+"from": "/christmas-events/nashua-nh"
+},
+{
+"slug": "36th-annual-gingerbread-house-contest-portsmouth-nh",
+"raw_name": "36th Annual Gingerbread House Contest",
+"town": "Portsmouth",
+"tag": "Holiday event",
+"venue": "Portsmouth Historical Society",
+"street": "10 Middle Street",
+"loc": "Portsmouth",
+"zip": "03801",
+"d": [
+[
+"2026-11-27",
+"10:00",
+"",
+"2026-12-30"
+]
+],
+"when": "Friday, November 27, 2026 to Wednesday, December 30, 2026 (Open daily 10 a.m. to 5 p.m., and until 7 p.m. on Fridays in December. Opening reception Friday, December 4, 5:30 to 7:30 p.m.), 10 am to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The 2026 theme is UFOs: Unidentified Frosted Objects, a nod to the society&rsquo;s main exhibition on Betty and Barney Hill, so expect rocket ships and sci-fi scenes alongside the usual Santa villages and Portsmouth landmarks. Entries do not have to be houses, and past years have included boats, cars, books and barns.",
+"The exhibition is on view from Friday, November 27 through Wednesday, December 30, 2026, seven days a week from 10 a.m. to 5 p.m., with free admission and hours extended to 7 p.m. each Friday in December. An opening reception on Friday, December 4 from 5:30 to 7:30 p.m. includes the presentation of the Community Judges&rsquo; ribbons. Families who want to enter must register by November 20 and drop off their creation on November 21 or 22."
+],
+"tip": "The society says the show draws more than 8,000 visitors, so a weekday afternoon or one of the Friday evenings in December is a calmer time for small children than a weekend. Remind little ones that the houses are real candy but strictly for looking.",
+"host": [
+"Portsmouth Historical Society",
+"https://portsmouthhistory.org/exhibitions/gingerbread-2026"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "36th Annual Gingerbread House Contest in Portsmouth",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "10 Middle Street, Portsmouth, NH 03801",
+"from": "/christmas-events/portsmouth-nh"
+},
+{
+"slug": "meet-the-author-illustrator-matt-tavares-portsmouth-nh",
+"raw_name": "Meet the Author/Illustrator: Matt Tavares",
+"town": "Portsmouth",
+"tag": "Holiday story time",
+"venue": "Portsmouth Public Library",
+"street": "Levenson Room, 175 Parrott Ave",
+"loc": "Portsmouth",
+"zip": "03801",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"15:30",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 to 3:30 pm",
+"cost": "No price listed on the organizer&rsquo;s page",
+"free": false,
+"ages": "Youth",
+"body": [
+"He is marking a new special cover edition of Dasher and an upcoming animated special, and he will share a behind the scenes look at how the movie was made. The library is presenting the visit together with G. Willikers Books and Toys.",
+"The program is on Saturday, December 12, 2026, from 2:00 to 3:30 p.m. in the Levenson Room. Registration is required through the library&rsquo;s calendar and closes when the event starts. Books by Tavares can be ordered ahead from G. Willikers Books and Toys on Market Street, in person or by phone at 603-436-7746."
+],
+"tip": "Order your copy of Dasher from G. Willikers before the day so your child has a book in hand when the signing line forms. Register early, since sign-up is required and the program is listed for youth.",
+"host": [
+"Portsmouth Public Library",
+"https://portsmouthpl.librarycalendar.com//event/tavares"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Meet the Author/Illustrator: Matt Tavares in Portsmouth",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Levenson Room, 175 Parrott Ave, Portsmouth, NH 03801",
+"from": "/christmas-events/portsmouth-nh"
+}
+]
+}
