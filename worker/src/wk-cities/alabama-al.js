@@ -12,6 +12,15 @@ export default {
   seo: "Alabama",
   inName: "Alabama",
   say: "Alabama", placeWord: "state",
+  // Dec 10 2026 (Matt: "make the seo, title and description and the page seo perfect to rank"; Search Console, 28 days):
+  // Alabama's event searches name its cities, most for Birmingham ("christmas events birmingham al" and its variants),
+  // then the Montgomery and Huntsville parades and lights, Mobile's Nights of Lights, Tuscaloosa and Dothan. The H1 keeps
+  // "Activities and Things to Do" and says the guide runs the length of the state.
+  descCities: ["Birmingham", "Huntsville", "Montgomery", "Mobile", "Tuscaloosa", "Dothan"],
+  h1Things: "Activities and Things to Do from Huntsville to Mobile",
+  foundTop: true,
+  // the shared-link picture (guideOgImage): Rally's Christmas train, the image the guide's structured data already uses
+  ogImage: { url: "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,g_auto,w_1200,h_630/f_jpg,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1200, h: 630, alt: "Rally the corgi on his Christmas train" },
   footer: {
     stayH: "Coming to Alabama for a Christmas weekend? Where we would stay",
     stayP: "For a weekend of the big ones we would stay around Birmingham or Montgomery. Glow Wild and the Montgomery Zoo's lights are an hour and a half apart, and Tuscaloosa is about an hour west of Birmingham. Heading to Huntsville, Opelika or the Gulf instead? Drag the map. Prices are for the coming Saturday night, for two adults.",

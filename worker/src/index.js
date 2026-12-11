@@ -9571,6 +9571,19 @@ function wkParadeLocal(html, c) {
 /* "Parades" when the guide has two or more still to come */
 function wkGuideParadeWord(html, g) { return wkGuideParades(html, g).filter((x) => wkParadeLocal(html, x)).length > 1 ? "Parades" : "Parade";
 }
+/* Dec 10 2026 (Alabama state guide SEO): a guide created by cloning another post (squarespace-publish.js createGuide)
+   keeps the template's thumbnail address, which Squarespace does not treat as this post's image, so the page went out
+   with no og:image, twitter:image or itemprop image and shared links showed no picture. A guide with wk-cities ogImage
+   gets those tags here, only when the page has none of its own. */
+function guideOgImage(html, img) {
+  if (!img || !img.url || /<meta property="og:image"/.test(html)) return html;
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  const u = img.url.replace(/"/g, "&quot;");
+  const tags = `<meta property="og:image" content="${u}"/><meta property="og:image:width" content="${img.w}"/><meta property="og:image:height" content="${img.h}"/>`
+    + `<meta property="og:image:alt" content="${String(img.alt || "").replace(/"/g, "&quot;")}"/><meta name="twitter:image" content="${u}"/><meta itemprop="image" content="${u}"/><link rel="image_src" href="${u}"/>`;
+  return html.slice(0, a) + tags + html.slice(a);
+}
+__name(guideOgImage, "guideOgImage");
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000)), isDe = /<html[^>]*\blang="de/i.test(String(html).slice(0, 3000));
   if (!isFr && !isDe && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
@@ -9606,6 +9619,10 @@ function guideSeo(html) {
       if (pc && pc.day === day && pc.n > n) { n = pc.n; fr = pc.fr;
         html = html.replace(/(<h1\b[^>]*>)([\s\S]*?)(<\/h1>)/, (m, a, t, b) => a + t.replace(/: ((?:Christmas [A-Za-z]+, )?)\d+ ([^,<]+?)(?:, \d+ Free)?\s*$/, (x, pa, w) => `: ${pa}${n} ${w}${fr ? `, ${fr} Free` : ""}`) + b); } }
     const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, sh = S.guideName || S.seo || S.short || city;   // Dec 7 2026 (Search Console): the name people search for the season (DFW for Dallas)
+    // Dec 10 2026 (Alabama): a state guide shows its own biggest events while its title counts the whole state, so its
+    // confirmed box says "25 of Alabama's biggest Christmas events" rather than a second, smaller total (wk-cities foundTop)
+    if (S.foundTop) { const ce = String(city).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      html = html.replace(new RegExp(`>(\\d+) Christmas events in ${ce}, researched and confirmed`), (m, k) => `>${k} of ${city}${/s$/.test(city) ? "\u2019" : "\u2019s"} biggest Christmas events, researched and confirmed`); }
     /* Dec 7 2026: flagship guides link their event pages with full addresses, which mdTopPicks didn't count, so every
        moved guide's description lost its named picks (Houston, Chicago, NYC). Read them as site paths here only. */
     let tops = []; try { tops = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 40).picks.map((x) => mdSponsorless(mdText(x[1]))); } catch (e) { }
@@ -9659,12 +9676,21 @@ function guideSeo(html) {
       return { n: fit.length, d: dsc(fit) };
     });
     const best = forms.reduce((a, b) => ((pd && b.d.includes(pd) && !a.d.includes(pd)) || ((!pd || b.d.includes(pd) === a.d.includes(pd)) && b.n > a.n) ? b : a));
-    const descs = [best.d, `${leadL}${tailL}`];
+    /* Dec 10 2026 (Matt, Alabama state guide, Search Console): Alabama's searches name its cities (Birmingham, Huntsville,
+       Montgomery, Mobile, Tuscaloosa, Dothan), not the state, and the guide's best clicks come from a count up front. A
+       guide with descCities leads its description with the count and those cities, as many as fit, instead of event names. */
+    let cityD = "";
+    if (S.descCities && S.descCities.length) for (let k = S.descCities.length; k >= 2 && !cityD; k--) {
+      const d = `${n} Christmas events ${S.placeWord === "state" ? "across" : "in and near"} ${city} in ${yr}${fr ? `, ${fr} free` : ""}, in ${and(S.descCities.slice(0, k))}, with dates and prices.`;
+      if (d.length <= 158) cityD = d;
+    }
+    const descs = cityD ? [cityD, best.d, `${leadL}${tailL}`] : [best.d, `${leadL}${tailL}`];
     /* Dec 7 2026: the guide's WebPage schema name was the flagship build's title with build-day counts ("54 Events,
        13 Free" on Houston while the title said 41): it follows the season title now */
     const cu = String(mdCanon(html) || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return seoSwap(html, { title, desc: descs.find((x) => x.length <= 158) || mdClip(descs[descs.length - 1], 156) })
+    const sw = seoSwap(html, { title, desc: descs.find((x) => x.length <= 158) || mdClip(descs[descs.length - 1], 156) })
       .replace(new RegExp(`("@type":"WebPage","@id":"${cu}","url":"${cu}","name":")[^"]*(")`), (m, a, b) => a + title.replace(/["\\]/g, "") + b);
+    return S.ogImage ? guideOgImage(sw, S.ogImage) : sw;
   }
   if (/\/germany-events\/frankfurt\//.test(mdCanon(html))) cnt.mk = 1;   // Dec 8 2026 (Search Console): "christmas market" searches
   const seo = isDe ? deCitySeo(cnt) : isFr ? frCitySeo({ ...cnt, aV: /^Le /.test(city) ? "au " + city.slice(3) : /^Les /.test(city) ? "aux " + city.slice(4) : "à " + city }) : citySeo(cnt);
