@@ -11677,10 +11677,14 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-york|")
 guardMerge("ny", {
   "/new-york-events/syracuse/best-christmas-activities": ["manlius", "brewerton", "auburn", "oswego"],
   "/new-york-events/buffalo/best-christmas-activities": ["cheektowaga", "lockport", "niagara-falls"],
-  "/new-york-events/best-christmas-activities": ["rochester", "henrietta", "dansville", "albany", "troy", "schenectady", "saratoga-springs", "queensbury", "utica", "new-hartford", "rome", "morrisville", "endicott", "binghamton", "vestal", "ithaca", "elmira", "jamestown"]
+  "/new-york-events/best-christmas-activities": ["rochester", "henrietta", "dansville", "utica", "new-hartford", "rome", "morrisville", "endicott", "binghamton", "vestal", "ithaca", "elmira", "jamestown"],
+  // Dec 10 2026, New York pass 3 (docs/new-york-regions.md): Albany and the Capital Region get a region guide of their own; until it
+  // answers 200 their town pages keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/new-york-events/albany/best-christmas-activities": ["albany", "troy", "schenectady", "saratoga-springs", "queensbury"]
 }, "new-york", "/new-york-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/new-york-events/best-christmas-activities": "New York", "/new-york-events/syracuse/best-christmas-activities": "Syracuse",
-  "/new-york-events/buffalo/best-christmas-activities": "Buffalo" });
+  "/new-york-events/buffalo/best-christmas-activities": "Buffalo", "/new-york-events/albany/best-christmas-activities": "Albany and the Capital Region" });
+Object.assign(RTT_GUARD_FALLBACK, { "/new-york-events/albany/best-christmas-activities": "/new-york-events/best-christmas-activities" });
 /* Dec 10 2026 (Matt, state autopilot, Minnesota in one pass; docs/minnesota-regions.md): 53 town pages go to the Saint Paul city
    guide (its northern and eastern suburbs), two Twin Cities region guides (west and northwest metro, south metro) and the state
    guide (Duluth, Rochester, Saint Cloud and greater Minnesota), each redirect waiting until its guide is live (guardMerge).
