@@ -15,7 +15,7 @@ assert.match(on.d, /^2 Christmas events in and around Austin for 2026, 1 free, w
 assert.ok(on.d.length <= 158 && on.t.length <= 60);
 const off = seo(page(A, "Austin", ["Some Event", "Other Event"]));
 assert.ok(!/Trail of Lights/.test(off.t) && !/Trail of Lights/.test(off.d), "no landmark on the guide, no landmark in the title");
-for (const [p, city, lm, re] of [["/texas-events/dallas/best-christmas-activities", "DFW", "Dallas Zoo Lights", /^Dallas Christmas Events 2026: Zoo Lights/], ["/louisiana-events/new-orleans/best-christmas-activities", "New Orleans", "The Polar Express Train Ride", /^New Orleans Christmas Events 2026: Polar Express/]]) {
+for (const [p, city, lm, re] of [["/texas-events/dallas/best-christmas-activities", "DFW", "Dallas Zoo Lights", /^DFW Christmas Events 2026: Dallas Zoo Lights/], ["/louisiana-events/new-orleans/best-christmas-activities", "New Orleans", "The Polar Express Train Ride", /^New Orleans Christmas Events 2026: Polar Express/]]) {
   M.WK_POOL_N.set(p, { day: "2026-12-10", n: 40, fr: 8, at: Date.now() });
   const s = seo(page(p, city, [lm, "Other Event"]));
   assert.match(s.t, re); assert.ok(s.t.length <= 60 && s.d.length <= 158, s.t + " | " + s.d);
