@@ -11,3 +11,13 @@ assert.ok(o.includes("Keep Christmas going") && !/magic going/.test(o));
 assert.ok(o.includes("5 to 9 pm") && o.includes("10 am to 2 pm") && !/[–—]/.test(o));
 assert.ok(o.includes("Magic Christmas in Lights") && o.includes("Rally’s Christmas Eve Express"), "event names and product names stay");
 console.log("ok voice fix\n1 passed");
+// Dec 10 2026: every guide's weekend page gets the voice pass; guides themselves only when listed
+import { voicePage, noDeadline } from "../src/index.js";
+assert.ok(voicePage("/florida-events/miami/best-christmas-activities/this-weekend"));
+assert.ok(voicePage("/texas-events/best-christmas-activities/this-weekend"));
+assert.ok(voicePage("/germany-events/frankfurt/best-christmas-activities/this-weekend"));
+assert.ok(!voicePage("/florida-events/miami/best-christmas-activities"));
+assert.ok(!voicePage("/christmas-events/miami-fl/this-weekend"));
+const ph = noDeadline("The Merry Main Street calendar describes Clara's magical journey. festive surprises and a magical snowfall. a magical Nutcracker doll. photos with Snowflakes and Mice and pop-up magic. Magic of Lights Drive-Thru");
+assert.ok(!/\bmagic(al)?\b/.test(ph) && ph.includes("Magic of Lights"), ph);
+console.log("ok weekend voice");
