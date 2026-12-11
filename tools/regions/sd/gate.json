@@ -1,0 +1,29 @@
+{
+ "st": "sd",
+ "state": "South Dakota",
+ "publish_day": "2026-12-11",
+ "neighbors": ["Minnesota", "Iowa", "Nebraska", "Wyoming", "Montana", "North Dakota"],
+ "recheck": "recheck.json",
+ "guides": {
+  "south-dakota": {
+   "file": "pages/south-dakota-guide.html",
+   "path": "/south-dakota-events/best-christmas-activities",
+   "head": "christmas events south dakota",
+   "wk_head": "christmas events this weekend south dakota",
+   "h1": "Christmas Events in South Dakota for Kids, Families and Couples (2026): Sioux Falls, Rapid City and the Black Hills"
+  }
+ },
+ "existing_heads": {
+  "christmas train south dakota": "/blog/christmas-train-ride-south-dakota",
+  "santa photo experience empire mall": "/christmas-events/santa-photo-experience-at-the-empire-mall-sioux-falls-sd",
+  "1880 train holiday express": "/christmas-events/1880-train-holiday-express-hill-city-sd"
+ },
+ "new_events": [],
+ "towns": ["aberdeen", "brookings", "mitchell", "pierre", "rapid-city", "sioux-falls"],
+ "merge": {
+  "/south-dakota-events/best-christmas-activities": ["sioux-falls", "rapid-city", "brookings", "mitchell", "aberdeen", "pierre"]
+ },
+ "compare_dirs": ["tools/regions/mn/pages", "tools/regions/co/pages", "tools/regions/ok/pages"],
+ "allow_magic": [],
+ "allow_names": ["Washington Pavilion", "1940s Indiana", "New York City"]
+}
