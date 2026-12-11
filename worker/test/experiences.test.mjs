@@ -109,6 +109,10 @@ try {
   assert.ok(t.includes('id="rtt-rx-bk" data-rtt-inline') && t.includes("window.rttBk") && t.includes("var SHEET=true") && t.includes("(min-width:1024px) and (hover:hover)"), "desktop: FareHarbor opens in the on-page booking window, tracked by the shared tracker");
   assert.ok(t.includes("data-rx-hnear") && t.includes("function deskFill("), "desktop hero column fills from Near you");
   assert.ok(t.includes("device:dv") && t.includes("'-d':'-m'"), "paid clicks carry the device, in GA4 and in the click log label");
+  assert.ok(t.includes('src:local("Georgia");font-weight:100 900;size-adjust:92.6%'), "headline stand-in font sized to Fraunces (review fix)");
+  assert.ok(t.includes("function hbLift(") && t.includes(".rpl-bar,ins.adsbygoogle[data-anchor-status"), "hotel bar rises above the plan bar and Google's bottom ad");
+  assert.ok(/<aside class="rx-hnear" data-rx-hnear aria-labelledby="rx-h-hnear">/.test(t) && !/<aside class="rx-hnear"[^>]*hidden/.test(t), "desktop hero column is there from the first paint");
+  assert.ok(t.includes("if(p==='fareharbor'&&!ev.ctrlKey"), "FareHarbor opens on the page at every screen size");
   assert.equal(X.EXP_INDEXABLE, true, "Matt asked for SEO on Dec 10: the hub is indexable");
   assert.ok(!r.headers.get("x-robots-tag"), "indexable: no noindex header");
   assert.ok(t.includes('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">') && (t.match(/<meta name="robots"/g) || []).length === 1, "one robots tag: index, large image previews");
