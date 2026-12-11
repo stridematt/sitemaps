@@ -1,0 +1,550 @@
+{
+"a-christmas-story-at-bellevue-little-theatre-ne": {
+"url": "https://blt.simpletix.com/",
+"code": "200",
+"len": 382,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "A Christmas Story at Bellevue Little Theatre",
+"g": "/christmas-events/bellevue-ne"
+},
+"christmas-in-olde-towne-holiday-lights-and-music-show-bellevue-ne": {
+"url": "https://lightupbellevue.org/",
+"code": "200",
+"len": 4171,
+"up": [
+"2026-11-26",
+"2027-01-03"
+],
+"hit": [
+"2026-11-26",
+"2027-01-03"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas in Olde Towne Holiday Lights and Music Show in Bellevue",
+"g": "/christmas-events/bellevue-ne"
+},
+"falconwood-frosty-nights-christmas-village-and-lights-bellevue-ne": {
+"url": "https://www.etix.com/ticket/mvc/online/upcomingEvents/organization?organization_id=15907&performance_id=70558966&country=US&language=en",
+"code": "403",
+"len": 54,
+"up": [
+"2026-11-27",
+"2026-12-27"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Falconwood Frosty Nights Christmas Village and Lights in Bellevue",
+"g": "/christmas-events/bellevue-ne"
+},
+"visit-santa-at-his-workshop-la-vista-ne": {
+"url": "https://www.cityoflavista.org/2171/Visit-Santa-At-His-Workshop",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Visit Santa at His Workshop in La Vista",
+"g": "/christmas-events/la-vista-ne"
+},
+"santas-rock-n-lights-at-werner-park-papillion-ne": {
+"url": "https://santasrocknlights.com/2026omahatickets",
+"code": "200",
+"len": 3635,
+"up": [
+"2026-11-26",
+"2027-01-02"
+],
+"hit": [
+"2027-01-02"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa&rsquo;s Rock n&rsquo; Lights at Werner Park in Papillion",
+"g": "/christmas-events/papillion-ne"
+},
+"storytime-with-santa-at-sump-memorial-library-papillion-ne": {
+"url": "https://www.papillion.org/411/Calendar-Events",
+"code": "403",
+"len": 757,
+"up": [
+"2026-12-16"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Storytime with Santa at Sump Memorial Library in Papillion",
+"g": "/christmas-events/papillion-ne"
+},
+"breakfast-with-santa-at-the-fremont-city-auditorium-ne": {
+"url": "https://www.facebook.com/events/fremont-city-auditorium/breakfast-with-santa-/1822335219094050/",
+"code": "200",
+"len": 26,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Breakfast with Santa at the Fremont City Auditorium",
+"g": "/christmas-events/fremont-ne"
+},
+"jolly-jamboree-at-king-of-kings-fremont-campus-ne": {
+"url": "https://www.kingofkings.org/jolly-jamboree/",
+"code": "403",
+"len": 60,
+"up": [
+"2026-12-11"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Jolly Jamboree at King of Kings Fremont Campus",
+"g": "/christmas-events/fremont-ne"
+},
+"christmas-past-and-present-grand-island-ne": {
+"url": "https://stuhrmuseum.org/visit/calendar/christmas-past-and-present/",
+"code": "200",
+"len": 5625,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Christmas Past &amp; Present in Grand Island",
+"g": "/christmas-events/grand-island-ne"
+},
+"holiday-light-festival-at-yanney-heritage-park-kearney-ne": {
+"url": "https://www.cityofkearney.org/Calendar.aspx?EID=7066",
+"code": "200",
+"len": 2364,
+"up": [
+"2026-12-09",
+"2026-12-19"
+],
+"hit": [
+"2026-12-09"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Holiday Light Festival at Yanney Heritage Park in Kearney",
+"g": "/christmas-events/kearney-ne"
+},
+"the-best-christmas-pageant-ever-kearney-ne": {
+"url": "https://visitkearney.org/event/the-best-christmas-pageant-ever-4/2026-12-17/",
+"code": "200",
+"len": 2917,
+"up": [
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22"
+],
+"hit": [
+"2026-12-17",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Best Christmas Pageant Ever in Kearney",
+"g": "/christmas-events/kearney-ne"
+},
+"christmas-tea-at-arbor-lodge-mansion-nebraska-city-ne": {
+"url": "https://www.arbordayfarm.org/conferences-events/christmas-tea-arbor-lodge",
+"code": "404",
+"len": 3126,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Tea at Arbor Lodge Mansion in Nebraska City",
+"g": "/christmas-events/nebraska-city-ne"
+},
+"winterpalooza-at-the-veterans-memorial-building-nebraska-city-ne": {
+"url": "https://www.facebook.com/events/923-1st-corso-nebraska-city-ne-united-states-nebraska-68410/winterpalooza/2907712696261459/",
+"code": "200",
+"len": 16,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winterpalooza at the Veterans Memorial Building in Nebraska City",
+"g": "/christmas-events/nebraska-city-ne"
+},
+"christmas-at-cody-park-kids-costume-parade-north-platte-ne": {
+"url": "https://www.northplattene.gov/Calendar.aspx?view=list&month=12&year=2026",
+"code": "200",
+"len": 77908,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Christmas at Cody Park Kids Costume Parade in North Platte",
+"g": "/christmas-events/north-platte-ne"
+},
+"christmas-at-cody-park-north-platte-ne": {
+"url": "https://www.northplattene.gov/Calendar.aspx?view=list&month=11&year=2026",
+"code": "200",
+"len": 66973,
+"up": [
+"2026-11-28",
+"2026-12-17",
+"2026-12-18",
+"2026-12-31"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [
+" Meeting Room Girl Scout Troop 18119 November\u00a014,\u00a02026,\u00a09:30 AM\u2009-\u200911:00 AM @ Meeting Room CANCELLED: Pine Cone Christmas tree- Free Adult program November\u00a014,\u00a02026,\u00a02:00 PM\u2009-\u20093:00 PM @ Meet",
+"ree- Free Adult program November\u00a014,\u00a02026,\u00a02:00 PM\u2009-\u20093:00 PM @ Meeting Room This event is cancelled due to a staffing issue. Tea Cup Gnomes November\u00a014,\u00a02026,\u00a03:30 PM\u2009-\u20094:30 PM @ Creation S"
+],
+"free": true,
+"was_free": true,
+"name": "Christmas at Cody Park in North Platte",
+"g": "/christmas-events/north-platte-ne"
+},
+"christmas-at-the-codys-north-platte-ne": {
+"url": "https://www.visitnorthplatte.com/christmas-at-the-codys/",
+"code": "403",
+"len": 243,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas at the Cody&rsquo;s in North Platte",
+"g": "/christmas-events/north-platte-ne"
+},
+"candy-cane-course-lincoln-ne": {
+"url": "https://www.lincoln.org/event/candy-cane-course-lincoln/13091/",
+"code": "403",
+"len": 249,
+"up": [
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Candy Cane Course Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"cookies-with-santa-lincoln-ne": {
+"url": "https://makittakit.com/products/cookies-with-santa-2026",
+"code": "200",
+"len": 6538,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cookies with Santa in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"disneys-frozen-at-the-nebraska-communities-playhouse-hickman-ne": {
+"url": "https://www.lincoln.org/event/the-nebraska-communities-playhouse-presents-disneys-frozen/10760/",
+"code": "403",
+"len": 282,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Disney&rsquo;s Frozen at The Nebraska Communities Playhouse in Hickman",
+"g": "/christmas-events/lincoln-ne"
+},
+"holiday-bazaar-lincoln-ne": {
+"url": "https://cornhuskercouncil.org/",
+"code": "200",
+"len": 13285,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Bazaar in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"how-the-campers-stole-christmas-day-camp-lincoln-ne": {
+"url": "https://lincolnchildrensmuseum.org/events/event-calendar.html/event/2026/12/23/how-the-campers-stole-christmas-day-camp/572817",
+"code": "200",
+"len": 11418,
+"up": [
+"2026-12-23"
+],
+"hit": [
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "How the Campers Stole Christmas Day Camp in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"how-the-grinch-stole-christmas-jr-lincoln-ne": {
+"url": "https://www.lincolnplayhouse.com/season-81/how-the-grinch-stole-christmas-jr.html",
+"code": "200",
+"len": 10096,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "How the Grinch Stole Christmas JR in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"make-believe-midnight-lincoln-ne": {
+"url": "https://lincolnchildrensmuseum.org/events/event-calendar.html/event/2026/12/31/make-believe-midnight/578228",
+"code": "200",
+"len": 11151,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Make Believe Midnight in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"nebraska-christmas-lights-show-lincoln-ne": {
+"url": "https://www.lincoln.org/event/nebraska-christmas-lights-show/13404/",
+"code": "403",
+"len": 254,
+"up": [
+"2026-11-19",
+"2026-12-27"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Nebraska Christmas Lights Show in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"santa-fun-run-and-walk-lincoln-ne": {
+"url": "https://runsignup.com/Race/Info/NE/Lincoln/TheSantaFunRunAndWalk",
+"code": "200",
+"len": 6006,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [
+"he date, time, location, and distance of the race may be changed, switched to virtual, or canceled at any time as deemed necessary by the Race Directors due to circumstances beyond their c"
+],
+"free": true,
+"was_free": false,
+"name": "Santa Fun Run and Walk in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"santa-milk-and-cookies-at-miracle-at-robbers-cave-lincoln-ne": {
+"url": "https://www.lincoln.org/event/miracle-at-robbers-cave-presents-santa-milk-%26-cookies/13244/",
+"code": "403",
+"len": 279,
+"up": [
+"2026-12-20"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa Milk and Cookies at Miracle at Robber&rsquo;s Cave in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"soup-with-santa-at-james-arthur-vineyards-raymond-ne": {
+"url": "https://www.lincoln.org/event/james-arthur-vineyards-presents-soup-with-santa/11109/",
+"code": "403",
+"len": 271,
+"up": [
+"2026-12-19"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Soup With Santa at James Arthur Vineyards in Raymond",
+"g": "/christmas-events/lincoln-ne"
+},
+"southpointe-pavilions-visits-with-santa-lincoln-ne": {
+"url": "https://www.lincoln.org/event/southpointe-pavilions-visits-with-santa/13256/",
+"code": "403",
+"len": 263,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "SouthPointe Pavilions Visits with Santa in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"storytime-with-santa-lincoln-ne": {
+"url": "https://lincolnchildrensmuseum.org/events/event-calendar.html/event/2026/12/19/storytime-with-santa/578227",
+"code": "200",
+"len": 11185,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Storytime With Santa in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+},
+"the-nutcracker-lincoln-midwest-ballet-company-ne": {
+"url": "https://www.lincoln.org/event/the-lincoln-midwest-ballet-company-presents-the-nutcracker/13433/",
+"code": "403",
+"len": 282,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker, Lincoln Midwest Ballet Company",
+"g": "/christmas-events/lincoln-ne"
+},
+"zoo-lights-powered-by-les-lincoln-ne": {
+"url": "https://www.lincolnzoo.org/events/zoo-lights.html",
+"code": "200",
+"len": 14533,
+"up": [
+"2026-11-20",
+"2026-12-30"
+],
+"hit": [
+"2026-11-20",
+"2026-12-30"
+],
+"sold": [
+"ill sell out. Tickets\u00a0will not be available at the gates during the event if tickets have sold out. Advanced ticket purchase is highly recommended. \u00a0 Tickets Admission tickets are required"
+],
+"canc": [
+"ase Note: \u00a0Ticket assurance is not required\u00a0to reschedule if Zoo Lights Powered by LES is cancelled by the Zoo. Frequently Asked Questions Please view a list of FAQ here . Visitors in 2025 "
+],
+"free": true,
+"was_free": false,
+"name": "Zoo Lights Powered by LES in Lincoln",
+"g": "/christmas-events/lincoln-ne"
+}
+}

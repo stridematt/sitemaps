@@ -29,3 +29,11 @@ another city).
 **7. Still open:** Matt's intro and landmark approval, a FareHarbor Marketplace scan, the live check after deploy
 (`await wkCheck("/christmas-events/little-rock-ar", "/arkansas-events/little-rock/best-christmas-activities")`), indexing (Matt requests it), and the Search Console check
 a week after launch.
+
+## Dec 10 2026: suburbs (Arkansas state autopilot)
+
+Benton, Bryant, Conway, Maumelle and North Little Rock town pages go to this guide (`guardMerge("ar", ...)` in `worker/src/index.js`).
+Their five upcoming events become cards (30 to 35, 0.70 to 0.75 MB): `tools/regions/ar/pages/little-rock-city-guide-gated.html`, built by
+`tools/regions/ar/flagship_cards.py` and `tools/flagship/batch/add_cards.py` from the stored post (id `6b12adccf7c6881627b07c55`,
+updatedOn 1796407043424, body sha256 prefix `978d32637a241b8a`). A new weekend area, Conway (ZIPs 72032, 72034, 72035), sits before the
+"Beyond Little Rock" fallback. Benton and Maumelle had no upcoming events. See [arkansas-regions.md](../arkansas-regions.md).
