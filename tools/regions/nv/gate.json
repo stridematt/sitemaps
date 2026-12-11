@@ -1,7 +1,7 @@
 {
  "st": "nv",
  "state": "Nevada",
- "publish_day": "2026-12-10",
+ "publish_day": "2026-12-12",
  "neighbors": [
   "California",
   "Oregon",
@@ -16,7 +16,7 @@
    "path": "/nevada-events/best-christmas-activities",
    "head": "christmas events nevada",
    "wk_head": "christmas events this weekend nevada",
-   "h1": "Christmas Events in Nevada for Kids, Families and Couples (2026): Henderson, Mesquite, Pahrump and Carson City"
+   "h1": "Christmas Events in Nevada for Kids, Families and Couples (2026): Mesquite, Moapa Valley, Pahrump and Carson City"
   }
  },
  "existing_heads": {
@@ -38,13 +38,15 @@
  ],
  "merge": {
   "/nevada-events/best-christmas-activities": [
-   "boulder-city",
    "carson-city",
-   "henderson",
    "mesquite",
-   "north-las-vegas",
    "pahrump",
    "sparks"
+  ],
+  "/nevada-events/las-vegas/best-christmas-activities": [
+   "henderson",
+   "north-las-vegas",
+   "boulder-city"
   ]
  },
  "compare_dirs": [

@@ -51,6 +51,21 @@ def _fh(u):
 for _e in A:
     _e['host'] = (_e['host'][0], _fh(_e['host'][1])); _e['src'] = _fh(_e['src'])
 
+# Nevada pass 2 (Dec 10 2026, docs/nevada-regions.md "Pass 2"; Matt, 18:06: "all in las vegas"): Henderson, North Las Vegas and
+# Boulder City move onto the Las Vegas city guide as suburb cards (flagship_cards.py, group 'lv'). The state guide keeps Mesquite,
+# Moapa Valley, Pahrump and Carson City and reuses three of the Henderson cards (REUSE_LV, the same event pages).
+LV_T = {'Henderson', 'North Las Vegas', 'Boulder City'}
+for _e in A:
+    if _e['g'] == 'nv' and _e['town'] in LV_T: _e['g'] = 'lv'
+REUSE_LV = ['33rd-annual-holiday-cactus-garden-lights-at-ethel-m-chocolates-henderson-nv', 'cowboy-christmas-at-firelight-barn-henderson-nv',
+            'the-great-migratory-elf-hunt-at-henderson-bird-viewing-preserve-nv']
+FIRST_DAY = '2026-12-12'
+
+def _live(e):
+    return max(((r[3] if len(r) > 3 else '') or r[0]) for r in e['d']) >= FIRST_DAY
+
 def pick(g):
-    return [e for e in A if e['g'] == g]
+    out = [e for e in A if e['g'] == g and _live(e)]
+    if g == 'nv': out += [dict(e, g='nv') for s in REUSE_LV for e in A if e['slug'] == s]
+    return out
 E = A   # dryrun_sql.py seeds every card
