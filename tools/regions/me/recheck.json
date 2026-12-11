@@ -1,0 +1,8 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_raw.json, one host every 3 seconds, then each flag read by hand). The Polar Express days and first show times come from the Maine Narrow Gauge Railroad's series page, read the same day. Storybook Christmas in Kennebunkport (December 10, 4 to 6 pm) is over by the time the guide is published.",
+ "dropped": {"storybook-christmas-at-kennebunkport-conservation-trust-me": "Thursday, December 10, 4 to 6 pm: over by the time the guide is published"},
+ "carried": ["gingerbread-spectacular-boothbay-harbor-me", "holiday-potluck-and-carol-sing-boothbay-harbor-me", "santa-and-friends-storytime-boothbay-harbor-me"],
+ "no_free": ["family-movie-and-pizza-night-home-alone-kittery-me"],
+ "dates": {}
+}

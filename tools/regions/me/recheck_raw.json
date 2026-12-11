@@ -1,0 +1,206 @@
+{
+"gardens-aglow-boothbay-me": {
+"url": "https://www.mainegardens.org/gardens-aglow/",
+"code": "200",
+"len": 19088,
+"up": [
+"2026-11-14",
+"2027-01-02"
+],
+"hit": [
+"2026-11-14",
+"2027-01-02"
+],
+"sold": [
+" at 10 a.m. Tickets should be purchased online or over the phone, (207) 633-8000 . You\u2019re sold out online for the time I want to come \u2013 can I come anyway? No;\u00a0 tickets must be purchased in"
+],
+"canc": [
+"ring major, unsafe weather events (see the next FAQ). What if a night of Gardens Aglow is cancelled? We\u2019ll post on our website and our \u00a0Facebook page \u00a0by 1 p.m. on the day of the event if w"
+],
+"free": true,
+"was_free": false,
+"name": "Gardens Aglow in Boothbay",
+"g": "/christmas-events/boothbay-me"
+},
+"gingerbread-spectacular-boothbay-harbor-me": {
+"url": "https://www.boothbayharbor.com/event/annual-gingerbread-spectacular-the-opera-house/",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Gingerbread Spectacular in Boothbay Harbor",
+"g": "/christmas-events/boothbay-me"
+},
+"holiday-potluck-and-carol-sing-boothbay-harbor-me": {
+"url": "https://www.boothbayharbor.com/event/holiday-potluck-carol-singing-the-opera-house/",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-16"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Holiday Potluck and Carol Sing in Boothbay Harbor",
+"g": "/christmas-events/boothbay-me"
+},
+"santa-and-friends-storytime-boothbay-harbor-me": {
+"url": "https://www.boothbayharbor.com/event/santa-storytime-the-boothbay-harbor-memorial-library/",
+"code": "000",
+"len": 0,
+"up": [
+"2026-12-12"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Santa and Friends Storytime in Boothbay Harbor",
+"g": "/christmas-events/boothbay-me"
+},
+"winter-solstice-lantern-walk-boothbay-harbor-me": {
+"url": "https://www.boothbayharbor.com/event/winter-solstice-lantern-walk-w-brlt/",
+"code": "200",
+"len": 2152,
+"up": [
+"2026-12-21"
+],
+"hit": [
+"2026-12-21"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Winter Solstice Lantern Walk in Boothbay Harbor",
+"g": "/christmas-events/boothbay-me"
+},
+"camp-encore-jingle-bell-jubilee-kittery-me": {
+"url": "https://www.prescottpark.org/event/camp-encore-jingle-bell-jubilee-2026-2",
+"code": "200",
+"len": 3877,
+"up": [
+"2026-12-12",
+"2026-12-13"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Camp ENCORE. Jingle Bell Jubilee in Kittery",
+"g": "/christmas-events/kittery-me"
+},
+"family-movie-and-pizza-night-home-alone-kittery-me": {
+"url": "https://ricepl.librarycalendar.com/event/family-movie-pizza-night-tbd-11557",
+"code": "200",
+"len": 1305,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Family Movie &amp; Pizza Night: &rsquo;Home Alone&rsquo; in Kittery",
+"g": "/christmas-events/kittery-me"
+},
+"prelude-family-street-festival-kennebunkport-me": {
+"url": "https://christmasprelude.com/",
+"code": "200",
+"len": 8233,
+"up": [
+"2026-12-11"
+],
+"hit": [
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Prelude Family Street Festival in Kennebunkport",
+"g": "/christmas-events/portland-me"
+},
+"storybook-christmas-at-kennebunkport-conservation-trust-me": {
+"url": "https://christmasprelude.com/",
+"code": "200",
+"len": 8233,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Storybook Christmas at Kennebunkport Conservation Trust",
+"g": "/christmas-events/portland-me"
+},
+"the-pigeon-gets-a-big-time-holiday-extravaganza-portland-me": {
+"url": "https://www.kitetails.org/the-pigeon-holiday-extravaganza",
+"code": "200",
+"len": 5165,
+"up": [
+"2026-12-05",
+"2026-12-12",
+"2026-12-19",
+"2026-12-30"
+],
+"hit": [
+"2026-12-05",
+"2026-12-12",
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Pigeon Gets a Big Time Holiday Extravaganza. in Portland",
+"g": "/christmas-events/portland-me"
+},
+"the-polar-express-train-ride-portland-me": {
+"url": "https://mainenarrowgauge.org/events/category/series/2026-the-polar-express-train-ride/maine-narrow-gauge-railroad/portland-maine/",
+"code": "200",
+"len": 6803,
+"up": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [
+"navailable Thursday, December 10 Show: 6:30 pm Unavailable Friday, December 11 Show: 4 pm Sold Out Friday, December 11 Show: 5:15 pm Tickets Friday, December 11 Show: 6:30 pm Tickets Frida",
+"5 pm Tickets Saturday, December 12 Show: 2:45 pm Tickets Saturday, December 12 Show: 4 pm Sold Out Saturday, December 12 Show: 5:15 pm Sold Out Saturday, December 12 Show: 6:30 pm Tickets ",
+" pm Tickets Saturday, December 12 Show: 4 pm Sold Out Saturday, December 12 Show: 5:15 pm Sold Out Saturday, December 12 Show: 6:30 pm Tickets Saturday, December 12 Show: 7:45 pm Tickets S"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Polar Express Train Ride in Portland",
+"g": "/christmas-events/portland-me"
+}
+}
