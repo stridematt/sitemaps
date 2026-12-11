@@ -12483,6 +12483,29 @@ async function deadlineFix(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(deadlineFix, "deadlineFix");
+/* Dec 10 2026 (Matt: "the alabama page is written as rally not as matt and kelsey"): the guides are written by Matt
+   and Kelsey in the first person, but a few lines the Worker adds speak as Rally, one says "magic" and the live box
+   writes times with an en dash. On the pages listed here those lines read as the rest of the page does. One guide at
+   a time: add a path once Matt has reviewed that guide. */
+var VOICE_PAGES = new Set(["/alabama-events/best-christmas-activities"]);
+function voiceText(html) {
+  return html
+    .replace(/>What Rally found</g, ">What we found<")
+    .replace(/Rally researches ([A-Z][^<]{0,60}?) Christmas events every day/g, "We research $1 Christmas events every day")
+    .replace(/>More Christmas in ([^<]{1,60}) from Rally</g, ">More Christmas in $1 from Matt and Kelsey<")
+    .replace(/Keep the Christmas magic going/g, "Keep Christmas going")
+    .replace(/\b(\d{1,2}(?::\d\d)?) ?([ap]m)\s*[\u2013\u2014]\s*(\d{1,2}(?::\d\d)?) ?\2\b/g, "$1 to $3 $2")
+    .replace(/\b(\d{1,2}(?::\d\d)? ?[ap]m)\s*[\u2013\u2014]\s*(\d{1,2}(?::\d\d)? ?[ap]m)\b/g, "$1 to $2");
+}
+__name(voiceText, "voiceText");
+async function voiceFix(resp, path) {
+  if (!resp || resp.status !== 200 || !VOICE_PAGES.has(normPath(path)) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  const t = await resp.text(), out = voiceText(t), headers = new Headers(resp.headers);
+  if (out !== t) headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(voiceFix, "voiceFix");
+export { voiceText, VOICE_PAGES };
 /* Dec 3 2026 (manual action on /christmas-events/): the template "today and this weekend" page of every city
    (/christmas-events/<city>/this-weekend) is held out of Google only (googlebot meta and header); Bing keeps it. */
 var WEEKEND_PATH = /^\/christmas-events\/[a-z0-9-]+\/this-weekend\/?$/;
@@ -12928,6 +12951,7 @@ var index_default = {
     try { out = await regionFooter(out, new URL(request.url).pathname, ctx); } catch (e) { console.log("region footer", e && e.message); }
     try { out = await deadlineFix(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await sectionNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await voiceFix(out, new URL(request.url).pathname); } catch (e) { }
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
     // Dec 8 2026: the plain-text copies (.md) link moved event pages at their new address too
     try { if (EV_TO.size && out.status === 200 && /markdown/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = evMoveLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = new Response(t2, { status: out.status, headers: h }); } } catch (e) { }
