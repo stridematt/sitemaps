@@ -1,0 +1,11 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_hosts.py, one host every 3 seconds, raw in recheck_raw.json), then a browser pass in our own Chrome tab over the pages the script could not read (lincoln.org answers 403 to scripts) or found without every date. Verified in the browser: SouthPointe Pavilions Visits with Santa (Lincoln.org: November 27 to December 20, free visits; the December 21 and 22 rows are dropped), the Candy Cane Course (December 13), the Nebraska Christmas Lights Show (to December 27), Santa Milk and Cookies at Robbers Cave (December 20, $7), Soup with Santa (December 19, free admission), the Lincoln Midwest Ballet Nutcracker (December 12 and 13 at the Lied Center), How the Grinch Stole Christmas JR (December 11 to 13), the Jolly Jamboree in Fremont (December 11, 5 to 7 pm), Visit Santa at His Workshop in La Vista (December 11, free), Christmas at the Cody's (December 11 to 13 and 18 to 20, 5:30 to 8 pm). Carried (ticket widgets, Facebook events and a calendar that does not load for a script): Falconwood Frosty Nights, A Christmas Story at Bellevue Little Theatre, the Sump Memorial Library story time, Breakfast with Santa in Fremont, Winterpalooza in Nebraska City.",
+ "dropped": {"christmas-tea-at-arbor-lodge-mansion-nebraska-city-ne": "the host page (Arbor Day Farm) is gone (page not found)",
+             "disneys-frozen-at-the-nebraska-communities-playhouse-hickman-ne": "the host listing (Lincoln.org) says this event has passed"},
+ "carried": ["falconwood-frosty-nights-christmas-village-and-lights-bellevue-ne", "a-christmas-story-at-bellevue-little-theatre-ne",
+             "storytime-with-santa-at-sump-memorial-library-papillion-ne", "breakfast-with-santa-at-the-fremont-city-auditorium-ne",
+             "winterpalooza-at-the-veterans-memorial-building-nebraska-city-ne"],
+ "no_free": [],
+ "dates": {"southpointe-pavilions-visits-with-santa-lincoln-ne": {"drop": ["2026-12-21", "2026-12-22"]}}
+}

@@ -1,0 +1,29 @@
+{
+ "st": "mt",
+ "state": "Montana",
+ "publish_day": "2026-12-11",
+ "neighbors": ["Idaho", "Wyoming", "North Dakota", "South Dakota", "Colorado", "Washington", "Utah"],
+ "recheck": "recheck.json",
+ "guides": {
+  "montana": {
+   "file": "pages/montana-guide.html",
+   "path": "/montana-events/best-christmas-activities",
+   "head": "christmas events montana",
+   "wk_head": "christmas events this weekend montana",
+   "h1": "Christmas Events in Montana for Kids, Families and Couples (2026): Missoula, Billings, Great Falls and Bozeman"
+  }
+ },
+ "existing_heads": {
+  "christmas train montana": "/blog/christmas-train-ride-montana",
+  "holiday nights zoomontana": "/christmas-events/holiday-nights-at-zoomontana-billings-mt",
+  "christmasville oscars park": "/christmas-events/christmasville-at-oscars-park-billings-mt"
+ },
+ "new_events": [],
+ "towns": ["billings", "bozeman", "butte", "great-falls", "helena", "kalispell", "missoula"],
+ "merge": {
+  "/montana-events/best-christmas-activities": ["billings", "bozeman", "missoula", "great-falls", "helena", "butte", "kalispell"]
+ },
+ "compare_dirs": ["tools/regions/co/pages", "tools/regions/wa/pages"],
+ "allow_magic": [],
+ "allow_names": []
+}
