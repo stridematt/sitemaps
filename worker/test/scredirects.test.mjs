@@ -18,7 +18,7 @@ for (const [t, g] of Object.entries(want)) {
 assert.equal(M.RTT_GUARDED["/christmas-events/south-carolina"], "/south-carolina-events/best-christmas-activities");
 assert.ok(M.redirectLinks('<a href="/christmas-events/south-carolina/this-weekend">x</a>').includes('/south-carolina-events/best-christmas-activities/this-weekend"'));
 // event pages whose slugs end like a town page, and other states' look-alikes, stay put
-for (const p of ["/christmas-events/wild-lights-columbia-sc", "/christmas-events/summerville-christmas-parade-sc", "/christmas-events/charleston-wv", "/christmas-events/greenville-nc"]) {
+for (const p of ["/christmas-events/wild-lights-columbia-sc", "/christmas-events/summerville-christmas-parade-sc", "/christmas-events/greenville-nc"]) {
   assert.equal(M.RTT_GUARDED[p], undefined, p + " stays");
   assert.ok(M.redirectLinks(`<a href="${p}">x</a>`).includes(`href="${p}"`), p + " link stays");
 }
@@ -30,3 +30,5 @@ assert.equal((h2.match(/<li>/g) || []).length, 2, "a town the state guide took i
 // North Carolina's guides keep their own breadcrumbs
 assert.ok(!/south-carolina/.test(M.crumbTidy('<ol class="rvx-crumb"><li><a href="/north-carolina-events/best-christmas-activities">North Carolina</a></li></ol>')));
 console.log("ok   South Carolina redirects wait for the guides, breadcrumbs name them, and event pages stay put");
+// Dec 10 2026 (West Virginia PR): Charleston, West Virginia goes to the West Virginia state guide, never to a South Carolina guide
+assert.ok(!String(M.RTT_GUARDED["/christmas-events/charleston-wv"] || "").startsWith("/south-carolina-events/"), "Charleston, WV never goes to a South Carolina guide");

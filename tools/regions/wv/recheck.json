@@ -1,0 +1,10 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_raw.json, one host every 3 seconds, then each flag read by hand). Two one-night events on December 10 itself are left off: the coordinator publishes after the SQL runs, by which time they are over.",
+ "dropped": {"family-gingerbread-workshop-charleston-wv": "the Clay Center's page marks it sold out",
+             "charleston-christmas-parade-wv": "Thursday, December 10, 7 pm: over by the time the guide is published",
+             "the-nutcracker-at-ohio-university-eastern-wheeling-wv": "Thursday, December 10, 7 pm: over by the time the guide is published"},
+ "carried": ["early-explorers-winter-story-times-charleston-wv", "winter-wonderlabs-charleston-wv"],
+ "no_free": ["saturday-afternoon-matinee-rudolph-belle-wv"],
+ "dates": {"early-explorers-winter-story-times-charleston-wv": {"drop": ["2026-12-04"], "why": "past"}}
+}

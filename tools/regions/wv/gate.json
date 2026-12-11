@@ -1,0 +1,30 @@
+{
+ "st": "wv",
+ "state": "West Virginia",
+ "publish_day": "2026-12-11",
+ "_publish_day": "The coordinator publishes after Matt runs the SQL tonight, so cards that end on December 10 are left off and the gate checks against December 11.",
+ "neighbors": ["Ohio", "Pennsylvania", "Maryland", "Kentucky"],
+ "recheck": "recheck.json",
+ "guides": {
+  "west-virginia": {
+   "file": "pages/west-virginia-guide.html",
+   "path": "/west-virginia-events/best-christmas-activities",
+   "head": "christmas events west virginia",
+   "wk_head": "christmas events this weekend west virginia",
+   "h1": "Christmas Events in West Virginia for Kids, Families and Couples (2026): Charleston, Wheeling, St. Albans and Princeton"
+  }
+ },
+ "existing_heads": {
+  "christmas train west virginia": "/blog/christmas-train-ride-west-virginia",
+  "polar express romney wv": "/christmas-train-rides/west-virginia/north-pole-express-romney",
+  "christmas at cass": "/christmas-train-rides/west-virginia/christmas-at-cass"
+ },
+ "new_events": ["oglebay-festival-of-lights-wheeling-wv"],
+ "towns": ["charleston", "huntington", "martinsburg", "princeton", "wheeling"],
+ "merge": {
+  "/west-virginia-events/best-christmas-activities": ["charleston", "huntington", "martinsburg", "princeton", "wheeling"]
+ },
+ "compare_dirs": ["tools/regions/oh/pages", "tools/regions/pa/pages", "tools/regions/md/pages", "tools/regions/ky/pages", "tools/regions/va/pages"],
+ "allow_magic": ["Christmas Express: A Magical Holiday Adventure in Princeton", "Christmas Express: A Magical Holiday Adventure"],
+ "allow_names": []
+}
