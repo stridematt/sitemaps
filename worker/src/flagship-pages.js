@@ -146,6 +146,8 @@ export const FLAGSHIP_PAGES = [
   "/north-dakota-events/best-christmas-activities",
   // Dec 10 2026: Montana (state autopilot): the state guide (docs/montana-regions.md)
   "/montana-events/best-christmas-activities",
+  // Dec 10 2026: Wyoming (state autopilot): the state guide (docs/wyoming-regions.md)
+  "/wyoming-events/best-christmas-activities",
   // Dec 10 2026: West Virginia (state autopilot): the state guide (docs/west-virginia-regions.md)
   "/west-virginia-events/best-christmas-activities",
   // Dec 10 2026: Georgia (state autopilot): three region guides and the state guide (docs/georgia-regions.md)
