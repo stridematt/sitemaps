@@ -247,6 +247,7 @@ import alaskaAk from "./alaska-ak.js";
 import anchorageAreaAk from "./anchorage-area-ak.js";
 import newHampshireNh from "./new-hampshire-nh.js";
 import delawareDe from "./delaware-de.js";
+import newCastleCountyDe from "./new-castle-county-de.js";
 import rhodeIslandRi from "./rhode-island-ri.js";
 export const WK_CITIES = [
   akronOh,
@@ -489,3 +490,5 @@ WK_CITIES.push(anchorageAreaAk);
 WK_CITIES.push(treasureValleyId);
 // Dec 10 2026: Arkansas pass 2, the Fort Smith and Van Buren region guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(fortSmithAreaAr);
+// Dec 10 2026: Delaware pass 2, the Wilmington and New Castle County region guide (docs/delaware-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(newCastleCountyDe);

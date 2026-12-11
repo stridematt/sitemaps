@@ -11991,9 +11991,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:new-hampshi
    German event pages also end in "-de"; guardMerge names exact town paths, so none of them moves. Kept apart from the other
    states' blocks so concurrent state branches merge cleanly. */
 guardMerge("de", {
-  "/delaware-events/best-christmas-activities": ["dover", "frankford", "greenwood", "harrington", "middletown", "newark", "seaford", "wilmington"]
+  "/delaware-events/best-christmas-activities": ["dover", "frankford", "greenwood", "harrington", "seaford"],
+  // Dec 10 2026, Delaware pass 2 (docs/delaware-regions.md): Wilmington and New Castle County get a region guide of their own;
+  // until it answers 200 their town pages keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/delaware-events/wilmington/best-christmas-activities": ["wilmington", "newark", "middletown"]
 }, "delaware", "/delaware-events/best-christmas-activities");
-Object.assign(VA_GUIDE_NAMES, { "/delaware-events/best-christmas-activities": "Delaware" });
+Object.assign(VA_GUIDE_NAMES, { "/delaware-events/best-christmas-activities": "Delaware", "/delaware-events/wilmington/best-christmas-activities": "Wilmington and New Castle County" });
+Object.assign(RTT_GUARD_FALLBACK, { "/delaware-events/wilmington/best-christmas-activities": "/delaware-events/best-christmas-activities" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:delaware|"));   // Delaware's guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Rhode Island in one pass; docs/rhode-island-regions.md): every Rhode Island town page goes
    to the Rhode Island state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/rhode-island goes

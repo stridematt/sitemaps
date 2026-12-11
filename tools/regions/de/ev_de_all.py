@@ -104,6 +104,21 @@ def _fh(u):
 for _e in A:
     _e['host'] = (_e['host'][0], _fh(_e['host'][1])); _e['src'] = _fh(_e['src'])
 
+# Delaware pass 2 (Dec 10 2026, docs/delaware-regions.md "Pass 2"; Matt: "make sure we didn't get lazy here"): Wilmington and
+# New Castle County get a region guide of their own (15 cards on December 12). Their cards move off the state guide; the state
+# guide keeps Dover, Kent County and Sussex County and reuses four of the region's events (REUSE), the Odessa story time among
+# them so the state guide keeps a free card.
+NCC_T = {'Wilmington', 'Winterthur', 'New Castle', 'Newark', 'Delaware City', 'Odessa', 'Townsend', 'Middletown', 'Hockessin', 'Bear', 'Claymont', 'Yorklyn', 'Greenville'}
+for _e in A:
+    if _e['g'] == 'de' and _e['town'] in NCC_T: _e['g'] = 'ncc'
+REUSE = ['yuletide-at-winterthur-de', 'noel-at-nemours-wilmington-de', 'zoo-lights-and-christmas-nights-townsend-de', 'storybook-time-at-historic-odessa-de']
+FIRST_DAY = '2026-12-11'   # pass 2 publishes on December 10 or 11: cards whose last date is December 10 are left off
+
+def _live(e):
+    return max(((r[3] if len(r) > 3 else '') or r[0]) for r in e['d']) >= FIRST_DAY
+
 def pick(g):
-    return [e for e in A if e['g'] == g]
+    out = [e for e in A if e['g'] == g and _live(e)]
+    if g == 'de': out += [dict(e, g='de') for s in REUSE for e in A if e['slug'] == s]
+    return out
 E = A   # dryrun_sql.py seeds every card
