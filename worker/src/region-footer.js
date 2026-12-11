@@ -70,7 +70,7 @@ export function rfLinksHtml(F, live, skip) {
   const items = F.links.filter((l) => l[0] !== skip).map(([h, l, n]) => `<li><a href="${esc(h)}">${esc(l)}${n ? `<small>${esc(n)}</small>` : ""}</a></li>`).join("");
   const chips = live && live.length ? `<p class="rtt-rf__live">Watch Christmas live in ${esc(F.stateName)}: videos from the people who run these events</p><div class="rtt-rf__chips">`
     + live.map((c) => `<a href="/christmas-live-around-the-world?city=${encodeURIComponent(c.hub)}" data-rtt-live-cta="region_footer">${esc(c.city)}<span>${c.n} video${c.n === 1 ? "" : "s"}</span></a>`).join("") + `</div>` : "";
-  return `<section class="rtt-rf__links" aria-labelledby="rtt-rf-lh"><h2 id="rtt-rf-lh">More Christmas in ${esc(F.stateName)} from Rally</h2><ul>${items}</ul>${chips}</section>`;
+  return `<section class="rtt-rf__links" aria-labelledby="rtt-rf-lh"><h2 id="rtt-rf-lh">More Christmas in ${esc(F.stateName)} from Matt and Kelsey</h2><ul>${items}</ul>${chips}</section>`;
 }
 
 // Dec 9 2026 (Matt: "a single element being referenced so we are not making the page heavy"): one template on the page;
