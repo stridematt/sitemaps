@@ -31,3 +31,24 @@ Served (guideSeo harness): "Alaska Christmas Events 2026: 52 Kids Activities, 20
 ## Status
 
 - Dec 10: built, gate 10 of 11 (phone runs on the live pages), PR open. No `/alaska-events` blog collection existed on Squarespace when this was built: the coordinator creates it before publishing.
+
+## Pass 2: Anchorage, Eagle River and Girdwood (Dec 10 2026)
+
+Matt, Dec 10 4:42 pm PT: "make sure we didn't get lazy here". Pass 1 kept one state guide because the state's events are one
+Anchorage and Mat-Su orbit; the data says the Municipality of Anchorage is a guide on its own. One PR, one SQL file
+(`tools/regions/ak/ak-pass2.sql`); nothing published by this agent.
+
+| Guide | Address | Town pages it takes in | Cards (Dec 11) | Why |
+|---|---|---|---|---|
+| Anchorage, Eagle River and Girdwood | `/alaska-events/anchorage/best-christmas-activities` | anchorage, eagle-river, girdwood | 26 (15 free) | well over the 15-event floor after the recheck, and the state's most searched town page (Anchorage 1,049 impressions, 37 clicks at 7.8 in 28 days) |
+| Alaska (state guide, rebuilt) | `/alaska-events/best-christmas-activities` | fairbanks, juneau, kenai, kodiak, palmer, seward, wasilla and `/christmas-events/alaska` | 30: its own 26 (the Mat-Su Valley 15, Fairbanks and North Pole 4, the Kenai Peninsula 2, Kodiak 2, Juneau 2, Seward 1) plus 4 reused Anchorage leads | keeps its landmark (Bright Up the Night in Palmer) and weekend lead (the Fairbanks Winter Solstice Festival); region finder lists the Anchorage guide; its weekend page pools it (`pool`, `poolTop: 50`) |
+
+- Why not a separate Mat-Su guide: 15 cards on December 11 and fewer by the weekend (paint classes and one-day Santa visits), with modest
+  search demand (Wasilla 276 impressions); without it the state guide would be a scatter of distant towns.
+- Key `anchorage-area` (place `US-AK/anchorage-area`, placeholder base `/christmas-events/anchorage-area-ak`).
+- Redirects: the three towns move in the Alaska `guardMerge` block; `RTT_GUARD_FALLBACK` keeps them on the state guide until the
+  Anchorage guide answers 200 (`akredirects.test.mjs`).
+- Head terms: the Anchorage guide takes "christmas events anchorage" and leads with Brighter Winter Nights; its weekend page leads with the
+  Nordic Noel Market at Alyeska. The state guide skips both and every Alyeska event (`guideSkip`). The Nutcracker, the Solstice Tree Tour,
+  the Dimond Center Santa and Zoo Lights keep their own pages.
+- No new event pages. Cards and host checks are pass 1's (Dec 10 recheck). Gate 10 of 11 (phone check on the live pages).
