@@ -2,7 +2,9 @@
 Delaware on the site: 8 town pages and no city or region guide. About 47 live event pages, 26 still to come and checked on
 their hosts' pages. The Wilmington area comes closest to a guide of its own (12 cards with Newark and New Castle), under the
 15-event floor, so one state guide takes every town page and /christmas-events/delaware. There is no other guide to pool,
-so its weekend page lists the state guide's own cards."""
+so its weekend page lists the state guide's own cards.
+Pass 2 (Dec 10 2026): Wilmington and New Castle County have their own guide (reg_ncc.py, 15 cards); this page keeps Dover,
+Kent County and Sussex County, reuses four of the region's events and pools it on the weekend page."""
 import os, re, html as _H
 from ev_de_all import A, pick
 DE = dict(st='DE', state_name='Delaware', state_hub='/delaware-events/best-christmas-activities', folder='delaware-events',
@@ -10,6 +12,7 @@ DE = dict(st='DE', state_name='Delaware', state_hub='/delaware-events/best-chris
           train=('/blog/christmas-train-ride-delaware', 'Delaware Christmas train rides'),
           evdir=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'events'))
 STATE = '/delaware-events/best-christmas-activities'
+WIL = '/delaware-events/wilmington/best-christmas-activities'   # Delaware pass 2: the Wilmington and New Castle County guide
 E = pick('de')
 
 _slug = lambda s: re.sub(r'[^a-z0-9]+', '-', _H.unescape(re.sub(r'<[^>]+>', '', s)).lower()).strip('-')
@@ -24,86 +27,91 @@ def cid(slug):
 # (1,089 impressions, 19 clicks at 7.5) and its train ride page (650, 12 at 6.9), the Jaycees parade (past). The guide leads
 # with Gift of Lights at Dover Motor Speedway ("gift of lights dover" 101 at 10.5, no page of ours ranks for it); the weekend
 # page with Yuletide at Winterthur.
+# Pass 2 (Dec 10 2026): the Wilmington guide takes the Wilmington town page and leads with Yuletide at Winterthur; this page
+# keeps Gift of Lights and its weekend page leads with Donuts with Santa at Fifer's.
+NAV = dict(G='/delaware-events/{}/best-christmas-activities', state='Delaware',
+           regions=[('wilmington', 'Wilmington and New Castle County', 'Wilmington, Winterthur, New Castle, Newark, Delaware City, Middletown, Odessa and Townsend', [])],
+           here=['Dover', 'Camden Wyoming', 'Felton', 'Harrington', 'Greenwood'],
+           here_name='Dover, Kent County and Sussex County',
+           weekend='/delaware-events/best-christmas-activities/this-weekend',
+           intro='Rally covers Delaware on two pages: a guide for Wilmington and New Castle County, and this one for Dover, Kent and Sussex and the biggest events statewide.',
+           foot='')
 R = dict(DE, key='delaware', lat=39.15, lng=-75.5, path=STATE, name='Delaware',
-         short='Delaware', say='Delaware', around='across Delaware', area='Delaware', state=True, nav=None, **{'in': 'in Delaware'},
-         h1='Christmas Events in Delaware for Kids, Families and Couples (2026): Wilmington, Dover, Newark and Odessa',
+         short='Delaware', say='Delaware', around='across Delaware', area='Delaware', state=True, nav=NAV, **{'in': 'in Delaware'},
+         h1='Christmas Events in Delaware for Kids, Families and Couples (2026): Dover, Kent and Sussex and Wilmington',
          seo_title='Delaware Christmas Events for Kids 2026',
-         seo_desc='Christmas events for kids across Delaware: Gift of Lights at Dover Motor Speedway, Yuletide at Winterthur, Noel at Nemours, zoo lights in Townsend and more.',
-         state_line=('<p class="rb-q">Looking for a Christmas train? Our <a href="/blog/christmas-train-ride-delaware">Delaware Christmas train rides guide</a> '
-                     'has every ride in the state, from the Wilmington and Western&rsquo;s Santa trains to the Auburn Heights steam cars.</p>'),
-         towns=['Wilmington', 'Winterthur', 'New Castle', 'Newark', 'Delaware City', 'Odessa', 'Townsend', 'Dover', 'Camden Wyoming', 'Felton', 'Harrington', 'Greenwood'],
-         picks=['gift-of-lights-at-dover-motor-speedway-de', 'yuletide-at-winterthur-de', 'holiday-nights-wilmington-de', 'zoo-lights-and-christmas-nights-townsend-de',
-                'noel-at-nemours-wilmington-de', 'holidays-at-hagley-wilmington-de', 'santa-claus-express-wilmington-de', 'holiday-lights-express-wilmington-de',
-                'the-nutcracker-wilmington-de', 'a-day-in-old-new-castle-at-historic-new-castle-de', 'holiday-magic-at-riverbright-wilmington-de', 'donuts-with-santa-camden-wyoming-de'],
-         nb=[('/blog/christmas-train-ride-delaware', 'Delaware Christmas trains')],
-         faq_events=['gift-of-lights-at-dover-motor-speedway-de', 'yuletide-at-winterthur-de', 'zoo-lights-and-christmas-nights-townsend-de',
-                     'noel-at-nemours-wilmington-de', 'holiday-lights-express-wilmington-de', 'a-day-in-old-new-castle-at-historic-new-castle-de'])
+         seo_desc='Christmas events for kids across Delaware: Gift of Lights at Dover Motor Speedway, Donuts with Santa at Fifer&rsquo;s, the Dover parade and our Wilmington guide.',
+         state_line=('<p class="rb-q">Looking for more Christmas things to do with kids? Every event we checked in Wilmington, the Brandywine Valley, Newark, Odessa and Townsend is in our '
+                     '<a href="' + WIL + '">Wilmington and New Castle County guide</a>, and our <a href="/blog/christmas-train-ride-delaware">Delaware Christmas train rides guide</a> has every ride in the state.</p>'),
+         towns=['Dover', 'Camden Wyoming', 'Felton', 'Harrington', 'Greenwood', 'Winterthur', 'Wilmington', 'Townsend', 'Odessa'],
+         picks=['gift-of-lights-at-dover-motor-speedway-de', 'donuts-with-santa-camden-wyoming-de', 'dashing-through-downtown-dover-parade-de', 'delaware-ballet-presents-the-nutcracker-dover-de',
+                'holiday-classics-series-dover-de', 'town-of-felton-5th-annual-christmas-parade-de', 'kent-county-holiday-party-dover-de', 'engineer-early-pop-up-stem-harrington-de',
+                'yuletide-at-winterthur-de', 'noel-at-nemours-wilmington-de', 'zoo-lights-and-christmas-nights-townsend-de', 'art-factory-christmas-through-the-window-greenwood-de'],
+         nb=[(WIL, 'Wilmington and New Castle County'), ('/blog/christmas-train-ride-delaware', 'Delaware Christmas trains')],
+         faq_events=['gift-of-lights-at-dover-motor-speedway-de', 'donuts-with-santa-camden-wyoming-de', 'dashing-through-downtown-dover-parade-de',
+                     'delaware-ballet-presents-the-nutcracker-dover-de', 'yuletide-at-winterthur-de', 'town-of-felton-5th-annual-christmas-parade-de'])
 
-LEDE = ('Delaware is small enough to cross in an afternoon, and its Christmas runs the whole length of it: du Pont houses dressed for the season above Wilmington, a riverwalk of lights downtown, a speedway full of lights in Dover and farm Santas in Kent and Sussex. '
-        'Yuletide at Winterthur and Holidays at Hagley run to January 3, Noël at Nemours stays late on December Saturdays, and Gift of Lights takes cars around Dover Motor Speedway every night into the new year. '
-        'The Wilmington and Western Railroad runs Santa trains and evening lights trains from Greenbank Station, and 3 Palms Zoo in Townsend lights its paths on Friday and Saturday nights. Every listing was checked on the organizer&rsquo;s own site, and anything already over is off the page.')
-WHO = [('With our kids', 'A Saturday ride on the <a href="/christmas-events/santa-claus-express-wilmington-de">Santa Claus Express</a>, where Santa walks the coaches with a treat for every child.'),
-       ('With the grandparents and cousins', 'A morning in the dressed rooms of <a href="/christmas-events/yuletide-at-winterthur-de">Yuletide at Winterthur</a>, with the 18-room dollhouse for the kids.'),
-       ('Just the two of us', 'A Saturday Late Night at <a href="/christmas-events/noel-at-nemours-wilmington-de">Noël at Nemours</a>, the mansion open until 8 pm.')]
+LEDE = ('South of the canal, Delaware&rsquo;s Christmas is the state capital and the farm country around it. '
+        'Gift of Lights takes cars around Dover Motor Speedway every night into the new year, downtown Dover parades down Loockerman Street on December 12, and Delaware Ballet dances The Nutcracker at the Schwartz Center the same weekend. '
+        'Out in the county, Fifer&rsquo;s farm store in Camden Wyoming serves cider donuts with Santa on December Saturdays, Felton holds its fifth Christmas parade on December 18, and the libraries in Harrington and Greenwood run small hands-on holiday sessions. '
+        'Wilmington and New Castle County have a guide of their own now; their biggest events are here too. Every listing was checked on the organizer&rsquo;s own site.')
+WHO = [('With our kids', 'A cider donut and a photo with Santa at <a href="/christmas-events/donuts-with-santa-camden-wyoming-de">Fifer&rsquo;s Farm Store</a>, then the tractor train.'),
+       ('With the grandparents and cousins', 'A carload of pajamas at <a href="/christmas-events/gift-of-lights-at-dover-motor-speedway-de">Gift of Lights</a>, one ticket for the whole car.'),
+       ('Just the two of us', 'An evening at the Biggs Museum&rsquo;s <a href="/christmas-events/holiday-classics-series-dover-de">Holiday Classics Series</a> at the Schwartz Center in Dover.')]
 HOW_H = 'How we&rsquo;d plan a Delaware Christmas with this guide'
-HOW = ['<strong><a href="#find">Pick a town in the filters</a></strong>. Wilmington&rsquo;s estates, the riverfront and the railroad sit within 20 minutes of each other; Dover is about 45 minutes south, and the Sussex farms another half hour past that.',
+HOW = ['<strong>Start with the region finder.</strong> Wilmington, the Brandywine estates and the towns to Townsend have their own guide; Dover is about 45 minutes south of Wilmington, and the Sussex farms another half hour past that.',
        '<strong>Open an event</strong> for its hours, prices, ages, a map and our note for parents.',
-       '<strong>Book the trains and the ballet first.</strong> Several Santa Claus Express departures already have waitlists; the estates, the speedway lights and the riverwalk need no planning beyond the day.']
-BIG_P = 'Twelve to build a Delaware December around, from Winterthur and Nemours above Wilmington to the speedway lights in Dover. Each one is confirmed with its organizer; tap for hours, prices and our advice.'
-FOUND_WHERE = 'in Wilmington, Winterthur, New Castle, Newark, Odessa, Townsend, Dover and Kent and Sussex counties'
+       '<strong>Watch the weather on parade nights.</strong> The Dover parade is cancelled if it rains, and Gift of Lights is seen from the car, so it works on any night.']
+BIG_P = 'Twelve to plan a Delaware December around, from the speedway lights in Dover to the farm Santa in Camden Wyoming and the du Pont houses up north. Each one is confirmed with its organizer; tap for hours, prices and our advice.'
+FOUND_WHERE = 'in Dover, Camden Wyoming, Felton, Harrington and Greenwood, plus the biggest events of our Wilmington and New Castle County guide'
 DAYS_H = 'Our perfect Christmas day in Delaware, three ways'
-DAYS_P = 'A Wilmington Saturday with our kids, a Dover day with the whole family, and an estate Saturday for two. The linked stops open their cards.'
+DAYS_P = 'A library morning and a parade with our kids, farm donuts and speedway lights with the whole family, and a museum evening for two. The linked stops open their cards.'
 DAYS = [
- dict(k='kids', who='With the kids', ti='Santa on the train, then the riverwalk lights', lede='Saturday, December 19, Wilmington.',
-      stops=[('12:30 pm', 'santa-claus-express-wilmington-de', 'Santa Claus Express', 'From Greenbank Station; 1.5 hours to Ashland and back with Santa on board.'),
-             ('5 pm', 'holiday-magic-at-riverbright-wilmington-de', 'Riverbright', 'The lit Christina Riverwalk; we would walk a short stretch with little ones.')],
-      x=f'Rather stay in? <a href="#{cid("holiday-magic-brunch-with-santa-at-chase-center-on-the-riverfront-wilmington-de")}" data-card="">Brunch with Santa</a> at the Chase Center on the Riverfront has seatings at 10 am and 12:30 pm that morning.'),
- dict(k='family', who='With the whole family', ti='Farm donuts with Santa, speedway lights at dark', lede='Saturday, December 12, Camden Wyoming and Dover.',
-      stops=[('12 pm', 'donuts-with-santa-camden-wyoming-de', 'Donuts with Santa', 'Fifer&rsquo;s Farm Store; timed tickets with a cider donut and the tractor train.'),
-             ('5:30 pm', 'dashing-through-downtown-dover-parade-de', 'Dashing Through Downtown Dover', 'The parade on Loockerman Street; cancelled if it rains.'),
-             ('7 pm', 'gift-of-lights-at-dover-motor-speedway-de', 'Gift of Lights', 'Around Dover Motor Speedway by car; open until 10 pm on Saturdays.')],
-      x=f'Up north instead? <a href="#{cid("zoo-lights-and-christmas-nights-townsend-de")}" data-card="">Zoo Lights at 3 Palms Zoo</a> in Townsend is open that evening, with Santa in the Gingerbread House.'),
- dict(k='couple', who='Just the two of us', ti='An estate by day, an estate by candlelight', lede='Saturday, December 12, the Brandywine Valley. We&rsquo;d book the sitter early.',
-      stops=[('11 am', 'holidays-at-hagley-wilmington-de', 'Holidays at Hagley', 'Gingerbread on the wood stove and the du Pont mills by the Brandywine.'),
-             ('5 pm', 'holiday-nights-wilmington-de', 'Holiday Nights at Winterthur', 'The Yuletide Tour after dark, with a Candlelight Concert that night.')],
-      x=f'Prefer a show? <a href="#{cid("the-nutcracker-wilmington-de")}" data-card="">First State Ballet&rsquo;s Nutcracker</a> plays the Grand at 5 pm the same Saturday.'),
+ dict(k='kids', who='With the kids', ti='A library morning, a parade at dusk', lede='Saturday, December 12, Harrington and Dover.',
+      stops=[('10 am', 'engineer-early-pop-up-stem-harrington-de', 'Engineer Early pop-up', 'Gingerbread symmetry, LEGO builds and jingle bells at the Harrington Public Library, 10 am to noon.'),
+             ('5:30 pm', 'dashing-through-downtown-dover-parade-de', 'Dashing Through Downtown Dover', 'The parade on Loockerman Street; cancelled if it rains.')],
+      x=f'A ballet family? <a href="#{cid("delaware-ballet-presents-the-nutcracker-dover-de")}" data-card="">Delaware Ballet&rsquo;s Nutcracker</a> plays the Schwartz Center at 2 and 6 pm that day.'),
+ dict(k='family', who='With the whole family', ti='Farm donuts with Santa, speedway lights at dark', lede='Saturday, December 19, Camden Wyoming and Dover.',
+      stops=[('12 pm', 'donuts-with-santa-camden-wyoming-de', 'Donuts with Santa', 'Fifer&rsquo;s Farm Store; timed tickets with a cider donut and a photo with Santa, $7 a person.'),
+             ('6 pm', 'gift-of-lights-at-dover-motor-speedway-de', 'Gift of Lights', 'Around Dover Motor Speedway by car; open until 10 pm on Saturdays.')],
+      x=f'Up north instead? <a href="#{cid("zoo-lights-and-christmas-nights-townsend-de")}" data-card="">Zoo Lights at 3 Palms Zoo</a> in Townsend is open that evening, and it is Santa&rsquo;s last night there.'),
+ dict(k='couple', who='Just the two of us', ti='A holiday classic at the Schwartz Center', lede='Thursday, December 17, Dover. We&rsquo;d book the sitter early.',
+      stops=[('6 pm', 'holiday-classics-series-dover-de', 'Holiday Classics Series, Part 1', 'The Biggs Museum&rsquo;s series at the Schwartz Center on South State Street, 6 to 10 pm.')],
+      x=f'A Saturday instead? <a href="#{cid("noel-at-nemours-wilmington-de")}" data-card="">Noël at Nemours</a> above Wilmington stays open late on December Saturdays.'),
 ]
 TR_H = 'Christmas train rides in Delaware'
-TR_P = 'Delaware&rsquo;s Christmas trains leave from Greenbank Station outside Wilmington and from Auburn Heights in Yorklyn. Each ride page on our train guide has the dates and seats.'
-TRAINS = [dict(k='near', who='Christmas trains', ti='Santa and lights trains in Delaware', lede='Each ride page has the dates, prices and seats.',
-               rows=[('Dates on its page', '/christmas-train-rides/delaware/santa-claus-special-wilmington', 'Santa Claus Express', 'Wilmington', 'Santa rides the Wilmington and Western&rsquo;s coaches to Ashland and back.'),
-                     ('Dates on its page', '/christmas-train-rides/delaware/holiday-lights-express-wilmington', 'Holiday Lights Express', 'Wilmington', 'An hour through the Red Clay Valley in coaches covered in lights.'),
-                     ('Dates on its page', '/christmas-train-rides/delaware/holiday-trains-at-auburn-heights-yorklyn', 'Holiday Trains at Auburn Heights', 'Yorklyn', 'Rides on the Auburn Heights estate railroad.')])]
-TR_X = 'Our <a href="/blog/christmas-train-ride-delaware">Delaware Christmas train rides guide</a> lists every ride in the state, with dates and prices.'
+TR_P = 'Every Christmas train in Delaware leaves from the north end of the state, about 45 minutes up DE 1 from Dover; our Wilmington guide and the train guide have the dates and seats.'
+TRAINS = [dict(k='near', who='Christmas trains', ti='Delaware&rsquo;s Santa trains, up north', lede='The ride pages list the dates, prices and seats.',
+               rows=[('Dates on its page', '/christmas-train-rides/delaware/santa-claus-special-wilmington', 'Santa Claus Express', 'Wilmington', 'Weekend Santa runs from Greenbank Station, a drive of about 45 minutes from Dover.'),
+                     ('Dates on its page', '/christmas-train-rides/delaware/holiday-trains-at-auburn-heights-yorklyn', 'Holiday Trains at Auburn Heights', 'Yorklyn', 'The estate railroad in the Red Clay Valley.')])]
+TR_X = 'For every ride in the state with its dates and prices, see our <a href="/blog/christmas-train-ride-delaware">Delaware Christmas train rides guide</a>.'
 TRAIN_LINKS = [('/blog/christmas-train-ride-delaware', 'Delaware Christmas train rides'),
                ('/christmas-train-rides/delaware/santa-claus-special-wilmington', 'Santa Claus Express, Wilmington')]
 EVE = ('Planning Christmas Eve? Follow <a href="/christmas-eve-tracker">Rally&rsquo;s Christmas Eve Express</a> live, and find service times near you with '
        'our <a href="/christmas-eve-services-near-me">Christmas Eve services search</a>.')
 BREAK_H = 'Things to do in Delaware with kids December 26 to 30, 2026'
-BREAK_P = 'After Christmas, Winterthur, Hagley, Nemours, Riverbright and the Dover speedway lights all keep going, the Holiday Lights Express runs every evening December 26 to 31, and 3 Palms Zoo opens its lights once more on December 26.'
-BREAK = [('December 26 to 30', [('holiday-lights-express-wilmington-de', 'trains every evening December 26 to 31.'),
+BREAK_P = 'After Christmas, the Dover speedway lights stay open to January 3, Winterthur and Nemours keep their holiday rooms, and 3 Palms Zoo opens its lights once more on December 26.'
+BREAK = [('December 26 to 30', [('gift-of-lights-at-dover-motor-speedway-de', 'open to 10 pm through December 27, then to January 3.'),
                                  ('yuletide-at-winterthur-de', 'Tuesday to Sunday to January 3.'),
-                                 ('holidays-at-hagley-wilmington-de', '10 am to 4 pm to January 3.'),
                                  ('noel-at-nemours-wilmington-de', 'to December 30.'),
-                                 ('zoo-lights-and-christmas-nights-townsend-de', 'one last night on Saturday, December 26.'),
-                                 ('gift-of-lights-at-dover-motor-speedway-de', 'open to 10 pm through December 27.')])]
-CALM_P = 'The libraries in Dover, Greenwood and Harrington keep their holiday programs small, and the Delaware City pajama story time is an hour in the children&rsquo;s area.'
+                                 ('zoo-lights-and-christmas-nights-townsend-de', 'one last night on Saturday, December 26.')])]
+CALM_P = 'The libraries in Dover, Greenwood and Harrington keep their holiday programs small, and Historic Odessa&rsquo;s story time is free with a reserved place.'
 CALM = [('Small and short', [('preschool-story-time-holiday-decorating-dover-de', 'an hour of stories and crafts on Friday mornings.'),
-                             ('pajama-storytime-the-night-before-christmas-delaware-city-de', 'Santa reads on December 22, then cocoa.'),
+                             ('art-factory-christmas-through-the-window-greenwood-de', 'a one-hour painting session for ages 5 to 18; register first.'),
                              ('merry-makers-harrington-de', 'drop in any time on December 21 to make an ornament.')])]
 NEAR = R['nb']
 HIST = dict(h='The story of Christmas in Delaware',
-            lede='Much of Delaware&rsquo;s Christmas lives in the houses the du Pont family left along the Brandywine: Winterthur, Hagley and Nemours each open for the season, with a heritage railroad running through the valley beside them.',
-            steps=[('Winterthur', 'Yuletide', 'Henry Francis du Pont&rsquo;s house and museum dresses its rooms for the season, with an 18-room dollhouse and a toy train display on December 19 and 20.'),
-                   ('Hagley', 'Holidays at Hagley', 'On the site of the first du Pont powder works, gingerbread is baked on a wood-burning stove and children make Victorian Christmas cards.'),
-                   ('Greenbank', 'The Wilmington and Western', 'The railroad&rsquo;s 100-year-old coaches carry Santa to Ashland and back, and run evening lights trains through the Red Clay Valley.'),
-                   ('2026', 'This year', 'Historic Odessa&rsquo;s holiday exhibit is An American Colonial Revival Christmas, open to December 31.')],
-            today=[('Yuletide at Winterthur', 'Tuesday to Sunday to January 3, 2027.'), ('Holidays at Hagley', 'Daily to January 3, 2027.'),
-                   ('Noël at Nemours', 'Tuesday to Sunday to December 30.'), ('Gift of Lights', 'Dover Motor Speedway, nightly to January 3, 2027.'),
-                   ('Zoo Lights &amp; Christmas Nights', '3 Palms Zoo, Townsend, Friday and Saturday nights.')],
-            kid='On the Holiday Lights Express, the families who live beside the tracks decorate their homes and yards just for the people riding the train.')
+            lede='Below the canal, Delaware&rsquo;s Christmas belongs to the capital and the farm country around it, with the du Pont houses an hour north for a day trip.',
+            steps=[('Dover', 'Gift of Lights', 'Dover Motor Speedway becomes a drive-through light show every night from late November to January 3, one ticket per carload.'),
+                   ('Camden Wyoming', 'Donuts with Santa', 'Fifer Orchards opens its farm store to Santa and Mrs. Claus on December Saturdays, with cider donuts and a tractor train.'),
+                   ('Felton', 'A young parade', 'The town of Felton holds its fifth annual Christmas parade on Friday, December 18.'),
+                   ('2026', 'This year', 'Delaware Ballet brings The Nutcracker to the Schwartz Center for five performances, and the Biggs Museum stages a three-part Holiday Classics Series there.')],
+            today=[('Gift of Lights', 'Dover Motor Speedway, nightly to January 3, 2027.'), ('Donuts with Santa', 'Fifer&rsquo;s Farm Store, Saturdays to December 19.'),
+                   ('Dashing Through Downtown Dover', 'Saturday, December 12, 5:30 pm.'), ('Town of Felton Christmas Parade', 'Friday, December 18, 7 pm.'),
+                   ('Yuletide at Winterthur', 'Tuesday to Sunday to January 3, 2027.')],
+            kid='At Fifer&rsquo;s, look out for the Grinch: the farm says he wanders the grounds from noon to 3 on Santa Saturdays.')
 HIST_FAQ = [('When is Gift of Lights at Dover Motor Speedway?', 'Nightly from November 26, 2026 to January 3, 2027, from 5 pm, closing at 9 pm Sunday to Thursday and 10 pm on Fridays, Saturdays and December 20 to 27. Admission is $35 a car.'),
-            ('When is Yuletide at Winterthur?', 'November 21, 2026 to January 3, 2027, Tuesday to Sunday from 10 am to 5 pm, with Holiday Nights until 8 pm on Fridays and Saturdays to December 19. Most activities are included with admission.'),
-            ('Which towns does this guide cover?', 'Wilmington, Winterthur, New Castle, Newark and Delaware City in the north, Odessa and Townsend near Middletown, Dover, Camden Wyoming, Felton and Harrington in Kent County, and Greenwood in Sussex County.'),
-            ('Is there a Christmas train in Delaware?', 'Yes. The Wilmington and Western Railroad runs the Santa Claus Express on December weekends and the Holiday Lights Express on most December evenings from Greenbank Station. Our Delaware train guide has every ride.')]
+            ('When is Donuts with Santa at Fifer&rsquo;s?', 'Saturdays, November 28 and December 5, 12 and 19, 2026, from noon to 2:50 pm at Fifer&rsquo;s Farm Store and Kitchen, 1919 Allabands Mill Road in Camden Wyoming. Tickets are timed, $7 a person for ages 3 and up, with an apple cider donut and a photo with Santa.'),
+            ('Which towns does this guide cover?', 'Dover, Camden Wyoming, Felton and Harrington in Kent County and Greenwood in Sussex County, plus the biggest events of Wilmington and New Castle County, which have their own guide.'),
+            ('Is there a Christmas train near Dover?', 'Not in Kent County. Delaware&rsquo;s Santa trains run from Greenbank Station near Wilmington, about 45 minutes north, and from Auburn Heights in Yorklyn; our Delaware train guide lists every ride.')]
 EXTRA_SQL = []

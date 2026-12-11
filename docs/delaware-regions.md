@@ -63,3 +63,23 @@ Statewide queries are mostly trains (the Delaware train guide, 2,425 impressions
 
 `tools/regions/de/`: `split.json`, `rows.json` (D1 rows), `events_import.json`, `events_left.json`, `ev_extra.py`, `events_extra.json`,
 `recheck_raw.json`, `recheck.json`, `ev_de_all.py`, `reg_de.py`, `mk_wk.py`, `gate.json`, `pages/delaware-guide.html`, `de-all.sql`.
+
+## Pass 2: Wilmington and New Castle County (Dec 10 2026)
+
+Matt, Dec 10 4:42 pm PT: "make sure we didn't get lazy here". Pass 1 counted the Wilmington area at 12 cards with Newark and New
+Castle; with Odessa, Townsend and Delaware City (the rest of New Castle County, Middletown's town page) it has 15 on December 12,
+the floor. One PR, one SQL file (`tools/regions/de/de-pass2.sql`); nothing published by this agent.
+
+| Guide | Address | Town pages it takes in | Cards | Why |
+|---|---|---|---|---|
+| Wilmington and New Castle County | `/delaware-events/wilmington/best-christmas-activities` | wilmington, newark, middletown | 15 on December 12 (1 free) | meets the floor, and the Wilmington town page is the state's most searched (739 impressions, 25 clicks at 8.4 in 28 days) |
+| Delaware (state guide, rebuilt) | `/delaware-events/best-christmas-activities` | dover, frankford, greenwood, harrington, seaford, `/christmas-events/delaware` | 15: its own 11 (Dover and Kent County, Greenwood) plus 4 reused (Yuletide at Winterthur, Noël at Nemours, the Townsend zoo lights, the Odessa story time, the state's one free event) | keeps Gift of Lights as its landmark; its weekend page now leads with Donuts with Santa at Fifer&rsquo;s and pools the Wilmington guide; region finder |
+
+- Key `new-castle-county` (place `US-DE/new-castle-county`, placeholder base `/christmas-events/new-castle-county-de`).
+- Redirects: wilmington, newark and middletown move in the Delaware `guardMerge` block; `RTT_GUARD_FALLBACK` keeps them on the state guide
+  until the new guide answers 200 (`deredirects.test.mjs`). German "-de" pages stay put.
+- Head terms: "christmas events wilmington" to the new guide, which leads with Yuletide at Winterthur; its weekend page leads with Noël at
+  Nemours. The Santa Claus Express and its ride page keep the train searches (`guideSkip`).
+- Free events: Delaware has one upcoming free card (Storybook Time at Historic Odessa); it is on both guides, so each keeps a free card.
+- Uniqueness: the rebuilt state guide's train section, story and train FAQ were rewritten for Kent County (77% before, over 80% after).
+- No new event pages. Gate 10 of 11 (phone check on the live pages).

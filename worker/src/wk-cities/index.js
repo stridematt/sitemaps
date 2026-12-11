@@ -245,6 +245,7 @@ import alaskaAk from "./alaska-ak.js";
 import anchorageAreaAk from "./anchorage-area-ak.js";
 import newHampshireNh from "./new-hampshire-nh.js";
 import delawareDe from "./delaware-de.js";
+import newCastleCountyDe from "./new-castle-county-de.js";
 import rhodeIslandRi from "./rhode-island-ri.js";
 export const WK_CITIES = [
   akronOh,
@@ -483,3 +484,5 @@ WK_CITIES.push(maineMe);
 WK_CITIES.push(vermontVt);
 // Dec 10 2026: Alaska pass 2, the Anchorage, Eagle River and Girdwood region guide (docs/alaska-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(anchorageAreaAk);
+// Dec 10 2026: Delaware pass 2, the Wilmington and New Castle County region guide (docs/delaware-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(newCastleCountyDe);

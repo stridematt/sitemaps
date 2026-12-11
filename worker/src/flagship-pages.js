@@ -152,6 +152,8 @@ export const FLAGSHIP_PAGES = [
   "/new-hampshire-events/best-christmas-activities",
   // Dec 10 2026: Delaware (state autopilot): the state guide (docs/delaware-regions.md)
   "/delaware-events/best-christmas-activities",
+  // Dec 10 2026: Delaware pass 2, the Wilmington and New Castle County region guide (docs/delaware-regions.md)
+  "/delaware-events/wilmington/best-christmas-activities",
   // Dec 10 2026: Rhode Island (state autopilot): the state guide (docs/rhode-island-regions.md)
   "/rhode-island-events/best-christmas-activities",
   // Dec 10 2026: West Virginia (state autopilot): the state guide (docs/west-virginia-regions.md)
