@@ -21,5 +21,5 @@ assert.equal((p.match(/id="book"/g) || []).length, 1, "one booking section");
 const dsc = (p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
 assert.ok(dsc.includes("like " + C.wkLandmark.name), "weekend lead: " + dsc);
 assert.ok(!/Virginia|Hawaii|, HI\b|, VA\b/.test(p), "nothing from another state");
-assert.ok(!C.pool, "one guide in Alaska: a plain weekend page");
+assert.ok(C.poolTop === 50 && C.pool.length === 1 && C.pool[0] === "/christmas-events/anchorage-area-ak", "state pool takes in the Anchorage guide, capped at 50");
 console.log("ok   Alaska this-weekend page");
