@@ -1,0 +1,1514 @@
+{
+"/hawaii-events/best-christmas-activities": [
+{
+"slug": "aiea-christmas-parade-and-family-fun-fair-hi",
+"raw_name": "Aiea Christmas Parade and Family Fun Fair",
+"town": "Aiea",
+"tag": "Christmas parade",
+"venue": "Aiea Community Association, Pearlridge Elementary School to the Old Sugar Mill site",
+"street": "Aiea",
+"loc": "Aiea",
+"zip": "96701",
+"d": [
+[
+"2026-12-12",
+"09:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9 am",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Aiea Community Association holds the Aiea Christmas Parade and Family Fun Fair on Saturday, December 12, 2026, with the parade starting at 9 am. It begins at Pearlridge Elementary School and ends at the Old Sugar Mill site on Halewiliko Street, next to the Aiea Library, where the Family Fun Fair is held at the end of the parade.",
+"The association says the parade typically features marching bands, school and community groups, classic cars, floats and Santa. The Fun Fair typically has entertainment, children&rsquo;s activities, information booths, crafts and food booths. The page mentions no spectator fee, and public parades are free to watch. Lane closures will be in effect along the route."
+],
+"tip": "Plan for lane closures along the route, and walk to the fair at the Old Sugar Mill site when the parade ends.",
+"host": [
+"Aiea Community Association",
+"https://www.aieacommunity.org/parade/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Aiea Christmas Parade and Family Fun Fair",
+"ty": "parade market",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Aiea, HI 96701",
+"from": "/christmas-events/aiea-hi"
+},
+{
+"slug": "pearlridge-express-holiday-train-rides-at-pearlridge-center-aiea-hi",
+"raw_name": "Pearlridge Express Holiday Train Rides at Pearlridge Center",
+"town": "Aiea",
+"tag": "Christmas event",
+"venue": "Mauka Center Court, Pearlridge Center",
+"street": "98-1005 Moanalua Rd",
+"loc": "Aiea",
+"zip": "96701",
+"d": [
+[
+"2026-11-21",
+"",
+"",
+"2027-01-10"
+]
+],
+"when": "Saturday, November 21, 2026 to Sunday, January 10, 2027 (Hours change by week, closed Thanksgiving Day and Christmas Day, and free keiki rides run Friday, November 27, 8 to 10 am.)",
+"cost": "$6 per child",
+"free": false,
+"ages": "Children under 48 inches tall",
+"body": [
+"The Pearlridge Express Holiday Train runs in Mauka Center Court at Pearlridge Center from Saturday, November 21, 2026, through Sunday, January 10, 2027. Rides cost $6 per child, and children must be under 48 inches tall. On Black Friday, November 27, keiki ride free from 8 to 10 am, with one free ride per child.",
+"Through December 18, hours are noon to 7 pm Monday to Friday, 10 am to 7 pm Saturday and 10 am to 5 pm Sunday. From December 19 to January 3 the train runs 10 am to 7 pm Monday to Saturday and 10 am to 6 pm Sunday. It is closed Thanksgiving Day and Christmas Day. A 10-ride booklet costs $41 and includes a free Santa photo."
+],
+"tip": "Come on Black Friday morning, November 27, from 8 to 10 am for the free keiki rides, one per child.",
+"host": [
+"Pearlridge Center",
+"https://pearlridgeonline.com/event/45572-pearlridge-express-holiday-train-rides"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Pearlridge Express Holiday Train Rides at Pearlridge Center in Aiea",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "98-1005 Moanalua Rd, Aiea, HI 96701",
+"from": "/christmas-events/aiea-hi"
+},
+{
+"slug": "photos-with-santa-at-santas-holiday-workshop-pearlridge-center-aiea-hi",
+"raw_name": "Photos with Santa at Santa's Holiday Workshop, Pearlridge Center",
+"town": "Aiea",
+"tag": "Santa visit",
+"venue": "Santa's Holiday Workshop, Wai Makai Center Court, Pearlridge Center",
+"street": "98-1005 Moanalua Rd",
+"loc": "Aiea",
+"zip": "96701",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (Hours vary by day, with Christmas Eve hours of 10 am to 6 pm.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Pearlridge Center puts Santa in Santa&rsquo;s Holiday Workshop in Wai Makai Center Court from Friday, November 27, through Thursday, December 24, 2026. Hours are 10 am to 7 pm on Black Friday weekend, December 5 and 6, December 12 and December 19 to 23, and 10 am to 6 pm on Sunday, December 13 and on Christmas Eve.",
+"From Monday, December 14, through Friday, December 18, Santa visits from 2 to 7 pm. The center&rsquo;s event page prints no photo price and no reservation details. Families who also want the center&rsquo;s train can look at the Pearlridge Express booklet, which includes a free photo with Santa and costs $41."
+],
+"tip": "On weekdays December 14 to 18 Santa arrives at 2 pm, so plan after school.",
+"host": [
+"Pearlridge Center",
+"https://pearlridgeonline.com/event/45573-photos-with-santa"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa at Santa&rsquo;s Holiday Workshop, Pearlridge Center in Aiea",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "98-1005 Moanalua Rd, Aiea, HI 96701",
+"from": "/christmas-events/aiea-hi"
+},
+{
+"slug": "santa-claus-story-time-at-aiea-public-library-hi",
+"raw_name": "Santa Claus Story Time at Aiea Public Library",
+"town": "Aiea",
+"tag": "Santa visit",
+"venue": "Aiea Public Library",
+"street": "99-374 Pohai Pl",
+"loc": "Aiea",
+"zip": "96701",
+"d": [
+[
+"2026-12-23",
+"09:30",
+"10:00",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 9:30 to 10 am",
+"cost": "Free",
+"free": true,
+"ages": "Ages 3 to 6",
+"body": [
+"Two days before Christmas, Aiea Public Library holds a free Santa Claus Story Time on Wednesday, December 23, 2026, from 9:30 to 10 am. The Hawaii State Public Library System lists the target age as 3 to 6. Keiki and their families gather for Christmas stories read aloud by Santa in a half-hour morning session.",
+"Afterward there is time for a picture with Santa, and each child receives a special present to take along, while the stock lasts. The branch is on Pohai Place in Aiea. The event page lists no registration, so families can walk in on the morning and sit down together before the first story begins."
+],
+"tip": "A morning session two days before Christmas makes this an easy stop before holiday errands.",
+"host": [
+"Hawaii State Public Library System",
+"https://www.librarieshawaii.org/event/santa-claus-story-time-aiea/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Claus Story Time at Aiea Public Library",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "99-374 Pohai Pl, Aiea, HI 96701",
+"from": "/christmas-events/aiea-hi"
+},
+{
+"slug": "ewa-beach-lions-club-christmas-parade-hi",
+"raw_name": "Ewa Beach Lions Club Christmas Parade",
+"town": "Ewa Beach",
+"tag": "Christmas parade",
+"venue": "Hawaii Lions District 50 (Ewa Beach Lions Club), Ewa Beach",
+"street": "Ewa Beach",
+"loc": "Ewa Beach",
+"zip": "96706",
+"d": [
+[
+"2026-12-12",
+"10:00",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 10 am to 1 pm (The Lions District 50 calendar lists the parade from 10 am to 1 pm. Start location and route are not printed on that calendar.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Ewa Beach Lions Club Christmas Parade is on the Hawaii Lions District 50 calendar for Saturday, December 12, 2026, from 10 am to 1 pm. The calendar entry is titled Ewa Beach: Christmas Parade and names Lion Kurt as the contact at (808) 864-4634 or ewabeachlions@gmail.com.",
+"The calendar does not print a start point or route, so check with the club before you go. Public parades are free to watch. The same calendar lists the Kapahulu-Moiliili parade on Friday, December 11, if you want a second parade that weekend."
+],
+"tip": "Call or email the Ewa Beach Lions contact listed on the district calendar to confirm the start point and route.",
+"host": [
+"Hawaii Lions District 50 (Ewa Beach Lions Club)",
+"https://www.hawaiilions.org/calendar/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Ewa Beach Lions Club Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Ewa Beach, HI 96706",
+"from": "/christmas-events/ewa-beach-hi"
+},
+{
+"slug": "thursday-night-market-christmas-edition-at-wai-kai-ewa-beach-hi",
+"raw_name": "Thursday Night Market: Christmas Edition at Wai Kai",
+"town": "Ewa Beach",
+"tag": "Christmas market",
+"venue": "Wai Kai",
+"street": "91-1621 Keoneula Blvd",
+"loc": "Ewa Beach",
+"zip": "96706",
+"d": [
+[
+"2026-12-17",
+"16:00",
+"20:00",
+""
+]
+],
+"when": "Thursday, December 17, 2026, 4 to 8 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wai Kai in Ewa Beach turns its Thursday Night Market into a Christmas Edition on December 17, 2026, from 4 to 8 pm. The event page promises local vendors, food trucks, sweet treats, handmade gifts and unique holiday finds.",
+"Families can join family-friendly Christmas crafts and festive activities and meet Santa himself. The page does not print an admission price. Wai Kai&rsquo;s own address, 91-1621 Keoneula Boulevard, appears on its contact pages."
+],
+"tip": "Check the Wai Kai page before you go for any parking or admission details, since the event listing prints none.",
+"host": [
+"Wai Kai",
+"https://waikai.com/events/thursday-night-market-christmas-edition-at-wai-kai"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Thursday Night Market: Christmas Edition at Wai Kai in Ewa Beach",
+"ty": "market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "91-1621 Keoneula Blvd, Ewa Beach, HI 96706",
+"from": "/christmas-events/ewa-beach-hi"
+},
+{
+"slug": "haleiwa-christmas-parade-hi",
+"raw_name": "Haleiwa Christmas Parade",
+"town": "Haleiwa",
+"tag": "Christmas parade",
+"venue": "North Shore Chamber of Commerce, Kamehameha Hwy, Weed Circle to Haleiwa Beach Park",
+"street": "Haleiwa",
+"loc": "Haleiwa",
+"zip": "96712",
+"d": [
+[
+"2026-12-11",
+"18:30",
+"20:30",
+""
+]
+],
+"when": "Friday, December 11, 2026, 6:30 to 8:30 pm (The road closes at 5:30 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The 24th Annual Haleiwa Christmas Parade rolls on Friday, December 11, 2026, from 6:30 to 8:30 pm, hosted by the North Shore Chamber of Commerce. The route follows Kamehameha Highway from Weed Circle to Haleiwa Beach Park, through Haleiwa Main Street, and the chamber&rsquo;s page says the road closes at 5:30 pm.",
+"The chamber&rsquo;s page lists entry fees for groups: $50 for a business, $25 for a civic group or nonprofit, and free for a school or youth group. Watching costs nothing. Find a spot along Kamehameha Highway between Weed Circle and Haleiwa Beach Park and arrive early, because of the road closure."
+],
+"tip": "Arrive before the 5:30 pm road closure and pick a spot along Kamehameha Highway near Weed Circle or Haleiwa Beach Park.",
+"host": [
+"North Shore Chamber of Commerce",
+"https://web.gonorthshore.org/atlas/events/enter-the-24th-annual-north-shore-christmas-parade--1158/details"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Haleiwa Christmas Parade",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Haleiwa, HI 96712",
+"from": "/christmas-events/haleiwa-hi"
+},
+{
+"slug": "santa-claus-story-time-at-kahuku-and-waialua-public-libraries-hi",
+"raw_name": "Santa Claus Story Time at Kahuku and Waialua Public Libraries",
+"town": "Kahuku",
+"tag": "Santa visit",
+"venue": "Kahuku Public and School Library and Waialua Public Library",
+"street": "56-490 Kamehameha Hwy",
+"loc": "Kahuku",
+"zip": "96731",
+"d": [
+[
+"2026-12-21",
+"10:00",
+"10:30",
+""
+],
+[
+"2026-12-22",
+"10:00",
+"10:30",
+""
+]
+],
+"when": "Monday, December 21, 2026, 10 to 10:30 am; Tuesday, December 22, 2026, 10 to 10:30 am (Kahuku Public and School Library is Monday, December 21, and Waialua Public Library, 67-068 Kealohanui St, Waialua, is Tuesday, December 22.)",
+"cost": "Free",
+"free": true,
+"ages": "Ages 3 to 6, all ages welcome",
+"body": [
+"The Hawaii State Public Library System holds free Santa Claus Story Times at two North Shore branches just before Christmas. Kahuku Public and School Library hosts one on Monday, December 21, 2026, from 10 to 10:30 am, and Waialua Public Library hosts one on Tuesday, December 22, from 10 to 10:30 am. Both are for ages 3 to 6, with all ages welcome.",
+"At each branch, Santa Claus reads holiday stories for about half an hour, and children can then have a picture taken with him. Every keiki goes home with a special present while the stock lasts. The Kahuku branch is on Kamehameha Highway and the Waialua branch is on Kealohanui Street. The event pages list no registration or fee."
+],
+"tip": "Pick the branch that is closest on the day, since the programs are identical and the times match.",
+"host": [
+"Hawaii State Public Library System",
+"https://www.librarieshawaii.org/event/santa-claus-story-time-kahuku/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Claus Story Time at Kahuku and Waialua Public Libraries",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "56-490 Kamehameha Hwy, Kahuku, HI 96731",
+"from": "/christmas-events/haleiwa-hi"
+},
+{
+"slug": "surf-santa-at-haleiwa-store-lots-hi",
+"raw_name": "Surf Santa at Haleiwa Store Lots",
+"town": "Haleiwa",
+"tag": "Santa visit",
+"venue": "Kamehamalu Courtyard, Haleiwa Store Lots",
+"street": "66-111 Kamehameha Hwy",
+"loc": "Haleiwa",
+"zip": "96712",
+"d": [
+[
+"2026-12-13",
+"12:00",
+"14:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, noon to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Haleiwa Store Lots welcomes Surf Santa to the Kamehamalu Courtyard on Sunday, December 13, 2026, from noon to 2 pm. The event page promises free selfies with an island-style Santa and festive fun for the whole ohana, and invites families to bring the keiki and snap a holiday photo with him.",
+"The center suggests making a day of it with local eats, shopping and unique holiday gifts at Haleiwa Store Lots, which sits on Kamehameha Highway in Haleiwa. The event page lists the event as free and gives no registration step, so it reads as a drop-in visit during the two-hour window on that Sunday."
+],
+"tip": "Come early in the two-hour window and plan lunch at one of the center&rsquo;s food stops afterward.",
+"host": [
+"Haleiwa Store Lots",
+"https://haleiwastorelots.com/event/surf-santa-2/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Surf Santa at Haleiwa Store Lots",
+"ty": "santa",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "66-111 Kamehameha Hwy, Haleiwa, HI 96712",
+"from": "/christmas-events/haleiwa-hi"
+},
+{
+"slug": "festival-of-lights-christmas-boat-parade-at-hawaii-kai-marina-hi",
+"raw_name": "Festival of Lights Christmas Boat Parade at Hawaii Kai Marina",
+"town": "Hawaii Kai",
+"tag": "Christmas parade",
+"venue": "Hawaii Kai Towne Center, Marina Docks Courtyard",
+"street": "333 Keahole St",
+"loc": "Hawaii Kai",
+"zip": "96825",
+"d": [
+[
+"2026-12-19",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 4 to 7 pm (Hawaii Kai Towne Center lists 4 to 7 pm. Check the Marina Community Association&rsquo;s site for the parade route.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Decorated boats light up the Hawaii Kai Marina on Saturday, December 19, 2026, with twinkling lights and festive displays. Hawaii Kai Towne Center lists the Festival of Lights Boat Parade from 4 to 7 pm and invites families to gather at its Marina Docks Courtyard for the view. The center calls it a beloved community tradition.",
+"The Hawaii Kai Marina Community Association, which manages the marina, says it is the annual sponsor of the Christmas Boat Parade and lists December 19, 2026 on its site, with a parade application and route. The association&rsquo;s 2025 listing on a university calendar said parade viewers can vote for their favorite boats, and admission was free."
+],
+"tip": "Come early to eat or shop at Hawaii Kai Towne Center before the boats go by, as the host suggests.",
+"host": [
+"Hawaii Kai Towne Center and Hawaii Kai Marina Community Association",
+"https://hawaiikaitownecenter.com/event/festival-of-lights-boat-parade/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Festival of Lights Christmas Boat Parade at Hawaii Kai Marina",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "333 Keahole St, Hawaii Kai, HI 96825",
+"from": "/christmas-events/hawaii-kai-hi"
+},
+{
+"slug": "kailua-village-christmas-parade-kailua-kona-hi",
+"raw_name": "Kailua Village Christmas Parade",
+"town": "Kailua-Kona",
+"tag": "Christmas parade",
+"venue": "Kailua-Kona Community Parade Association, Alii Drive",
+"street": "Kailua-Kona",
+"loc": "Kailua-Kona",
+"zip": "96740",
+"d": [
+[
+"2026-12-12",
+"17:30",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 5:30 pm (The host page lists the date and 5:30 pm start but does not print a route.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Kailua-Kona Community Parade Association presents the Kailua Village Christmas Parade on Saturday, December 12, 2026, at 5:30 pm. The host page gives this year&rsquo;s theme as Mele Kalikimaka Wonder and asks for donations to support the association.",
+"The host page does not print the route, but the parade is held in Historic Kailua Village along Alii Drive. Public parades are free to watch. The page offers an entry form for groups that want to march, so expect community floats and holiday music in the village after dark."
+],
+"tip": "Check the host page again before the parade, since it prints no route or end time.",
+"host": [
+"Kailua-Kona Community Parade Association",
+"https://paradesinkona.com/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Kailua Village Christmas Parade in Kailua-Kona",
+"ty": "parade history",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Kailua-Kona, HI 96740",
+"from": "/christmas-events/hilo-hi"
+},
+{
+"slug": "elf-in-concert-with-the-hawaii-symphony-orchestra-honolulu-hi",
+"raw_name": "Elf in Concert with the Hawaii Symphony Orchestra",
+"town": "Honolulu",
+"tag": "Holiday show",
+"venue": "Neal S. Blaisdell Concert Hall",
+"street": "777 Ward Ave",
+"loc": "Honolulu",
+"zip": "96814",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 7 pm; Sunday, December 20, 2026, 2 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families",
+"body": [
+"The Hawaii Symphony Orchestra presents Elf in Concert at Neal S. Blaisdell Concert Hall, with the holiday film shown on a giant screen while the orchestra plays John Debney&rsquo;s score live, a family holiday classic set to live music. Performances are Saturday, December 19, 2026, at 7 pm and Sunday, December 20, 2026, at 2 pm.",
+"In the film, Buddy was accidentally taken to the North Pole as a toddler and raised among Santa&rsquo;s elves. As an adult he travels to New York in his elf uniform to find his real father. The symphony&rsquo;s concert page does not print ticket prices, so check the page before you buy."
+],
+"tip": "The Sunday 2 pm show is the easier fit for younger children.",
+"host": [
+"Hawaii Symphony Orchestra",
+"https://www.myhso.org/concert/elf-in-concert"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Elf in Concert with the Hawaii Symphony Orchestra in Honolulu",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "777 Ward Ave, Honolulu, HI 96814",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "holiday-happenings-at-ward-village-honolulu-hi",
+"raw_name": "Holiday Happenings at Ward Village",
+"town": "Honolulu",
+"tag": "Holiday show",
+"venue": "Victoria Ward Park Mauka",
+"street": "1020 Auahi St",
+"loc": "Honolulu",
+"zip": "96814",
+"d": [
+[
+"2026-12-04",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-11",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-18",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Friday, December 4, 2026, 5 to 7 pm; Friday, December 11, 2026, 5 to 7 pm; Saturday, December 12, 2026, 5 to 7 pm; Friday, December 18, 2026, 5 to 7 pm (Aloha Friday Holiday Music Series on December 4, 11 and 18; Holiday Celebration on December 12; Elf Scavenger Hunt November 27 to December 15.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Ward Village lists a set of holiday happenings in Kakaako. The Aloha Friday Holiday Music Series brings live holiday music from local artists to Victoria Ward Park Mauka on December 4, 11 and 18 from 5 to 7 pm. A Holiday Celebration follows on Saturday, December 12, in the same park from 5 to 7 pm.",
+"Ward Village also runs an Elf Scavenger Hunt from November 27 through December 15, with a $100 gift card to win. The host&rsquo;s page gives dates and times but does not print prices, so confirm the details before you go. Victoria Ward Park Mauka is at 1020 Auahi Street. The host&rsquo;s holiday page was last updated on November 10, 2026."
+],
+"tip": "Pair a Friday music night with the elf hunt, which runs from November 27 to December 15.",
+"host": [
+"Ward Village",
+"https://www.wardvillage.com/holiday-guide/holiday-happenings/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holiday Happenings at Ward Village in Honolulu",
+"ty": "show history",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1020 Auahi St, Honolulu, HI 96814",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "holly-jolly-waikiki-trolley-from-prince-waikiki-honolulu-hi",
+"raw_name": "Holly Jolly Waikiki Trolley from Prince Waikiki",
+"town": "Honolulu",
+"tag": "Christmas lights",
+"venue": "Prince Waikiki trolley stop near the valet",
+"street": "100 Holomoana St",
+"loc": "Honolulu",
+"zip": "96815",
+"d": [
+[
+"2026-12-06",
+"",
+"",
+"2026-12-25"
+]
+],
+"when": "Sunday, December 6, 2026 to Friday, December 25, 2026, 6 pm (Departures at 6, 7 and 8 pm nightly, and 8:30 pm instead of 8 pm on Fridays. Confirm the dates when you book.)",
+"cost": "From $30 per person",
+"free": false,
+"ages": "All ages; children 2 and under ride free on a lap",
+"body": [
+"Prince Waikiki runs the Holly Jolly Waikiki Trolley from the hotel to the holiday lights and decorations at Honolulu Hale. The host&rsquo;s page lists nightly departures at 6, 7 and 8 pm, with an 8:30 pm ride on Fridays in place of 8 pm, and shows prices from $30 per person.",
+"On Fridays, riders can watch the Waikiki fireworks at 7:45 pm and then take the 8:30 pm trolley. Children ages 2 and under ride free when seated on an adult&rsquo;s lap, and alcohol is not allowed aboard. The trolley stop is near the valet at Prince Waikiki. The December 6 to 25 dates were reported by Honolulu Magazine, not the host&rsquo;s page."
+],
+"tip": "Pick the Friday 8:30 pm ride if you want to see the fireworks first.",
+"host": [
+"Prince Waikiki",
+"https://www.princewaikiki.com/experience/activities-events/?experienceId=holly-jolly-waikiki-trolley-1cae4363"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Holly Jolly Waikiki Trolley from Prince Waikiki in Honolulu",
+"ty": "lights train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "100 Holomoana St, Honolulu, HI 96815",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "honolulu-city-lights-city-department-tree-exhibit-and-outdoor-displays-hi",
+"raw_name": "Honolulu City Lights City Department Tree Exhibit and Outdoor Displays",
+"town": "Honolulu",
+"tag": "Holiday lights",
+"venue": "Honolulu Hale",
+"street": "530 S King St",
+"loc": "Honolulu",
+"zip": "96813",
+"d": [
+[
+"2026-12-06",
+"07:45",
+"",
+"2026-12-30"
+]
+],
+"when": "Sunday, December 6, 2026 to Wednesday, December 30, 2026 (daily), 7:45 am to 10 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"After opening night on December 5, the City Department Tree Exhibit is open daily from 7:45 am to 10 pm, December 6 through December 30.",
+"Outside, the large Honolulu City Lights displays, many with a Hawaii inspired theme such as Shaka Santa and Tutu Mele, offer plenty of spots for family pictures. The holiday wreath contest is on view in the Lane Gallery in the same building. Visiting is free, which makes this an easy, low key outing on a weeknight when the opening night crowds are gone."
+],
+"tip": "Visit after dark to see the outdoor displays lit up, and bring a camera for the Shaka Santa photo spot.",
+"host": [
+"Honolulu City Lights (City and County of Honolulu)",
+"https://hnlcitylights.com/city-department-tree-exhibit/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Honolulu City Lights City Department Tree Exhibit and Outdoor Displays",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "530 S King St, Honolulu, HI 96813",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "honolulu-city-lights-opening-night-and-public-workers-electric-light-parade-hi",
+"raw_name": "Honolulu City Lights Opening Night and Public Workers' Electric Light Parade",
+"town": "Honolulu",
+"tag": "Holiday parade",
+"venue": "Honolulu Hale and Frank F. Fasi Civic Center Grounds",
+"street": "530 S King Street",
+"loc": "Honolulu",
+"zip": "96813",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+""
+],
+[
+"2026-12-06",
+"08:00",
+"22:00",
+"2026-12-31"
+]
+],
+"when": "Sat December 5 (5:30 pm) and Sun December 6 (8 am to 10 pm), 2026",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Honolulu City Lights opens on Saturday, December 5, 2026, with a 5:30 p.m. ceremony at Honolulu Hale and the lighting of the city&rsquo;s 50-foot tree at about 6 p.m. The Public Workers&rsquo; Electric Light Parade steps off around 6 p.m. and runs along King Street from River Street to Kawaiahao Street, with the first unit reaching Honolulu Hale near 6:30 p.m.",
+"Food booths line Punchbowl Street from 4 to 10 p.m., and a free photo with Santa is set up at Mission Memorial Auditorium. The Friends of Honolulu City Lights will also sell the 2026 official ornaments at Honolulu Hale that night. The Friends of Honolulu City Lights and the City and County of Honolulu present it as a free gift to the community, and the displays stay open daily through December."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Friends of Honolulu City Lights and the City and County of Honolulu",
+"https://www.honolulucitylights.org/faq"
+],
+"checked": "2026-11-28",
+"ld_free": true,
+"n": "Honolulu City Lights Opening Night and Public Workers&rsquo; Electric Light Parade",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "530 S King Street, Honolulu, HI 96813",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "moolelo-christmas-spectacular-at-sacred-hearts-academy-honolulu-hi",
+"raw_name": "Mo'olelo Christmas Spectacular at Sacred Hearts Academy",
+"town": "Honolulu",
+"tag": "Christmas lights",
+"venue": "Sacred Hearts Academy",
+"street": "3253 Waialae Ave",
+"loc": "Honolulu",
+"zip": "96816",
+"d": [
+[
+"2026-12-04",
+"",
+"",
+"2026-12-22"
+]
+],
+"when": "Friday, December 4, 2026 to Tuesday, December 22, 2026 (Open Fridays, Saturdays and Sundays from December 4 to 20, plus Monday, December 21 and Tuesday, December 22. Holiday movies start around 6:30 pm on Fridays, Saturdays, December 21 and December 22, and around 5:30 pm on Sundays.)",
+"cost": "Free entry",
+"free": true,
+"ages": "All ages; the musical suits ages 2 and up",
+"body": [
+"The Mo&rsquo;olelo Christmas Spectacular runs Dec. 4 through Dec. 22, 2026, on the Sacred Hearts Academy campus at 3253 Waialae Ave in Kaimuki, and the organizer says no ticket or purchase is needed to get in. Inside are a snow and light show in the main courtyard (two shows a night, about six minutes each), free photos with Santa, a Letters to Santa station and a nightly tree lighting with a hula performance.",
+"On Friday and Saturday nights a holiday movie plays under the movie tent, a feature film around 6:30 p.m. and an animated short around 8:20 p.m. Bring a blanket. The one ticketed part is the musical The Year Christmas Was Almost Cancelled, a one-act show for ages 2 and up. Parking is free, and the event is cashless."
+],
+"tip": "Scan the Join the Line code near Santa&rsquo;s Lodge as soon as you arrive, then enjoy the show while you wait for the text.",
+"host": [
+"Mo&rsquo;olelo Performing Arts Studio",
+"https://moolelostudios.square.site/christmasspectacular"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Mo&rsquo;olelo Christmas Spectacular at Sacred Hearts Academy in Honolulu",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "3253 Waialae Ave, Honolulu, HI 96816",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "photos-with-santa-and-holiday-hula-shows-at-ala-moana-center-honolulu-hi",
+"raw_name": "Photos with Santa and Holiday Hula Shows at Ala Moana Center",
+"town": "Honolulu",
+"tag": "Santa visit",
+"venue": "Ala Moana Center and Centerstage",
+"street": "1450 Ala Moana Blvd",
+"loc": "Honolulu",
+"zip": "96814",
+"d": [
+[
+"2026-11-20",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 20, 2026 to Thursday, December 24, 2026 (Santa visits daily from November 20; holiday hula shows at Centerstage daily at 3 pm from November 27, with keiki hula on Sundays. Check the center&rsquo;s pages for hours and photo packages.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Ala Moana Center lists a daily visit with Santa from Friday, November 20 through Thursday, December 24, 2026. The center calls it a cherished holiday tradition and invites families to wear their Christmas best, bring a wish list and come say aloha to Santa. The event page shows the visit as a recurring daily event and does not print a price or hours.",
+"A second listing from the center describes holiday-themed hula shows at Centerstage every day at 3 pm from November 27 through December 24, with special keiki hula performances every Sunday. That page also prints no price, so check both listings before you go. Together they make an easy afternoon for families who want Santa and hula in one trip."
+],
+"tip": "Bring your wish list, and plan the visit around the 3 pm hula show at Centerstage if you want to see both.",
+"host": [
+"Ala Moana Center",
+"https://www.alamoanacenter.com/en/events/56279/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa and Holiday Hula Shows at Ala Moana Center in Honolulu",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1450 Ala Moana Blvd, Honolulu, HI 96814",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "photos-with-santa-at-battleship-missouri-memorial-honolulu-hi",
+"raw_name": "Photos with Santa at Battleship Missouri Memorial",
+"town": "Honolulu",
+"tag": "Santa visit",
+"venue": "Battleship Missouri Memorial, Pearl Harbor",
+"street": "63 Cowpens St",
+"loc": "Honolulu",
+"zip": "96818",
+"d": [
+[
+"2026-12-12",
+"08:00",
+"11:00",
+""
+],
+[
+"2026-12-19",
+"08:00",
+"11:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 8 to 11 am; Saturday, December 19, 2026, 8 to 11 am (Choose a one-hour time slot when you reserve.)",
+"cost": "$15 reservation per family or group",
+"free": false,
+"ages": "All ages",
+"body": [
+"The Battleship Missouri Memorial hosts Photos with Santa, billed as A Very Merry Mighty Mo, on Saturday, December 12 and Saturday, December 19, 2026, from 8 to 11 am Hawaii time. The reservation fee is $15 per family or group, and each reservation is valid for one family or group during a selected one-hour time slot.",
+"Families can take their own photos with Santa at no additional cost, and professional photo packages are sold on site. Event guests get discounted ship admission of $5 per person, while general ship admission is not included with the reservation. The memorial&rsquo;s page lists the location as Battleship Missouri Memorial, Pearl Harbor."
+],
+"tip": "Reserve your one-hour slot first, and add the $5 per person ship admission if you want to explore the battleship.",
+"host": [
+"Battleship Missouri Memorial",
+"https://ussmissouri.org/santa"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa at Battleship Missouri Memorial in Honolulu",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "63 Cowpens St, Honolulu, HI 96818",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "photos-with-santa-claus-at-kahala-mall-honolulu-hi",
+"raw_name": "Photos with Santa Claus at Kahala Mall",
+"town": "Honolulu",
+"tag": "Santa visit",
+"venue": "Kahala Mall",
+"street": "4211 Waialae Ave",
+"loc": "Honolulu",
+"zip": "96816",
+"d": [
+[
+"2026-11-27",
+"",
+"",
+"2026-12-24"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 24, 2026 (Fridays 3 to 7 pm; Saturdays and Sundays 10 am to 7 pm; December 10 and 11 from 2 to 7 pm; daily 10 am to 7 pm from December 17 to 24. Santa takes a break from 2:30 to 3:30 pm on the 10 am to 7 pm days.)",
+"cost": "$35 photo package plus tax",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kahala Mall has Santa Claus for photos from Friday, November 27 through Thursday, December 24, 2026. Space is limited, and the mall recommends reservations, with walk-ins taken between scheduled visits. A photo package is $35 plus tax and includes one instant HD digital photo texted or emailed as soon as it is taken.",
+"Hours are Fridays 3 to 7 pm, Saturdays and Sundays 10 am to 7 pm, December 10 and 11 from 2 to 7 pm, and daily 10 am to 7 pm from December 17 through 24. On the 10 am to 7 pm days, Santa takes a break from 2:30 to 3:30 pm to feed his reindeer. An extra pose and two prints cost $10."
+],
+"tip": "Reserve a time online and avoid the 2:30 to 3:30 pm reindeer break on the long days.",
+"host": [
+"Kahala Mall",
+"https://www.kahalamallcenter.com/events/santa2026/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Photos with Santa Claus at Kahala Mall in Honolulu",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "4211 Waialae Ave, Honolulu, HI 96816",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "santa-claus-story-time-at-honolulu-public-libraries-hi",
+"raw_name": "Santa Claus Story Time at Honolulu Public Libraries",
+"town": "Honolulu",
+"tag": "Santa visit",
+"venue": "Waikiki-Kapahulu Public Library",
+"street": "400 Kapahulu Ave",
+"loc": "Honolulu",
+"zip": "96815",
+"d": [
+[
+"2026-12-15",
+"16:00",
+"16:30",
+""
+],
+[
+"2026-12-18",
+"14:30",
+"15:00",
+""
+],
+[
+"2026-12-22",
+"17:30",
+"18:00",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 4 to 4:30 pm; Friday, December 18, 2026, 2:30 to 3 pm; Tuesday, December 22, 2026, 5:30 to 6 pm (Aina Haina Public Library on December 15, Waikiki-Kapahulu Public Library on December 18 and Salt Lake-Moanalua Public Library on December 22. Each visit is 30 minutes.)",
+"cost": "Free",
+"free": true,
+"ages": "Recommended for ages 3 to 6; all ages welcome",
+"body": [
+"The Hawaii State Public Library System invites keiki and their families to Santa Claus Story Time, a 30-minute storytelling session of beloved holiday tales followed by a photo with Santa. Use your own camera. Keiki receive a small gift to take home while supplies last. The library says the event is free and recommended for ages 3 to 6, with all ages welcome.",
+"Three Honolulu branches host a visit. Aina Haina Public Library, 5246 Kalanianaole Hwy, on December 15 at 4 pm. Waikiki-Kapahulu Public Library, 400 Kapahulu Ave, on December 18 at 2:30 pm. Salt Lake-Moanalua Public Library, 3225 Salt Lake Blvd, on December 22 at 5:30 pm. Each visit is its own session at its own branch."
+],
+"tip": "Pick the branch closest to you, because each branch holds its own 30-minute visit on a single date.",
+"host": [
+"Hawaii State Public Library System",
+"https://www.librarieshawaii.org/event/santa-claus-story-time-waikiki/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Claus Story Time at Honolulu Public Libraries",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "400 Kapahulu Ave, Honolulu, HI 96815",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "santas-secret-workshop-at-hawaii-childrens-discovery-center-honolulu-hi",
+"raw_name": "Santa's Secret Workshop at Hawaii Children's Discovery Center",
+"town": "Honolulu",
+"tag": "Christmas crafts",
+"venue": "Hawaii Children's Discovery Center",
+"street": "111 Ohe St",
+"loc": "Honolulu",
+"zip": "96813",
+"d": [
+[
+"2026-12-12",
+"09:30",
+"11:00",
+""
+],
+[
+"2026-12-12",
+"11:30",
+"13:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 9:30 am and 11:30 am (Two sessions. The session times are from Honolulu Magazine; choose a session on the ticket page.)",
+"cost": "Members $13, non-members $17",
+"free": false,
+"ages": "Keiki and families",
+"body": [
+"Hawaii Children&rsquo;s Discovery Center in Kakaako holds Santa&rsquo;s Secret Workshop on Saturday, December 12, 2026. The center invites families to gather their little elves and reindeer for a day of holiday-themed crafts. There are two session choices on the ticket page, and the ticket also covers a museum visit before and after the workshop.",
+"Tickets are $13 for members and $17 for non-members, for both children and adults, and the center&rsquo;s ticket page says the price includes a visit to the museum during opening hours from 10 am to 3 pm. The session times shown here come from Honolulu Magazine, because the ticket page lists the two options without times."
+],
+"tip": "Book early, since a sister gingerbread class at the center on the same day is already sold out.",
+"host": [
+"Hawaii Children&rsquo;s Discovery Center",
+"https://www.zeffy.com/en-US/ticketing/santas-secret-workshop-2"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s Secret Workshop at Hawaii Children&rsquo;s Discovery Center in Honolulu",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "111 Ohe St, Honolulu, HI 96813",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "the-nutcracker-by-sacred-hearts-academy-at-hawaii-theatre-honolulu-hi",
+"raw_name": "The Nutcracker by Sacred Hearts Academy at Hawaii Theatre",
+"town": "Honolulu",
+"tag": "Holiday show",
+"venue": "Hawaii Theatre Center",
+"street": "1130 Bethel St",
+"loc": "Honolulu",
+"zip": "96813",
+"d": [
+[
+"2026-12-12",
+"18:30",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 6:30 pm",
+"cost": "Price not listed",
+"free": false,
+"ages": "Families",
+"body": [
+"Sacred Hearts Academy presents The Nutcracker at the historic Hawaii Theatre in downtown Honolulu on Saturday, December 12, 2026, at 6:30 pm. The school describes a festive Christmas wonderland and a world of wonder and imagination. The school invites guests to reserve tickets and celebrate the wonder of Christmas with them. The performance is listed for one evening only.",
+"The Hawaii Theatre&rsquo;s event page invites guests to reserve tickets, and the school&rsquo;s own tickets page says tickets are sold online through the Hawaii Theatre&rsquo;s website. Neither page prints a price in the text we read, so check the ticket page before you plan. The theatre is at 1130 Bethel Street."
+],
+"tip": "Buy tickets through the Hawaii Theatre website, which is where the school sends families.",
+"host": [
+"Sacred Hearts Academy",
+"https://www.hawaiitheatre.com/events/sacred-hearts-academy-the-nutcracker-2026/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "The Nutcracker by Sacred Hearts Academy at Hawaii Theatre in Honolulu",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1130 Bethel St, Honolulu, HI 96813",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "the-nutcracker-honolulu-hi",
+"raw_name": "The Nutcracker",
+"town": "Honolulu",
+"tag": "Holiday show",
+"venue": "Neal S. Blaisdell Concert Hall",
+"street": "777 Ward Avenue",
+"loc": "Honolulu",
+"zip": "96814",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Sat December 12 and Sun December 13, 2026",
+"cost": "Tickets via Blaisdell Box Office and Ticketmaster",
+"free": false,
+"ages": "All ages",
+"body": [
+"The story features Washington Place resident Mary Dominis and a young Lili&rsquo;uokalani, the garden fills with crown flowers, hibiscus and plumeria, &rsquo;i&rsquo;iwi birds and honu join the cast, the toy soldiers wear uniforms inspired by the Royal Guard, and the Waltz of the Snowflakes takes place on the slopes of Mauna Kea.",
+"Choreographed by Septime Webre, this year&rsquo;s production stars New York City Ballet principal dancers Chun Wai Chan and Indiana Woodward, with guest artists from Eugene Ballet and Sacramento Ballet and a cast of 140 Ballet Hawaii students plus local celebrities. Performances are December 12 and 13 at the Neal Blaisdell Concert Hall. Tickets are sold only through the Blaisdell Box Office and Ticketmaster, and show times are listed at the point of sale."
+],
+"tip": "Buy only through the Blaisdell Box Office or Ticketmaster, which the ballet names as its exclusive sellers.",
+"host": [
+"Ballet Hawaii",
+"https://ballethawaii.org/2024-2025-season-events-3/nutcracker-2024/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Nutcracker in Honolulu",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "777 Ward Avenue, Honolulu, HI 96814",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "twas-the-light-before-christmas-on-ice-honolulu-hi",
+"raw_name": "'Twas the Light Before Christmas on Ice",
+"town": "Honolulu",
+"tag": "Holiday lights",
+"venue": "Hawai'i Convention Center",
+"street": "1801 Kalakaua Ave",
+"loc": "Honolulu",
+"zip": "96815",
+"d": [
+[
+"2026-12-01",
+"15:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Tuesday, December 1, 2026 to Sunday, January 3, 2027 to Sunday, January 3, 2027",
+"cost": "Tickets required",
+"free": false,
+"ages": "All ages",
+"body": [
+"&rsquo;Twas the Light Before Christmas on Ice returns to the Hawai&rsquo;i Convention Center, 1801 Kalakaua Avenue in Honolulu, and opens December 1, 2026. It runs through January 3, 2027. The setup combines an indoor ice skating rink, family activities, plenty of photo spots and the new Immersive Nutcracker experience by Storywall Entertainment.",
+"On opening day and through December 3, hours are 3 to 10 p.m., with the last ticket sold at 9. Hours change later in the month, including 10 a.m. openings on many days, so check the schedule before you go. Ticket prices vary by date and time. Children 2 and under enter the show free with a ticketed adult, but children under 2 are not allowed on the ice. The venue is indoors, which suits Honolulu&rsquo;s rainy afternoons."
+],
+"tip": "Buy general admission tickets in advance at AlohaImmersive.com, and ask about family pricing.",
+"host": [
+"Hawai&rsquo;i Convention Center",
+"https://www.alohaimmersive.com/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "&rsquo;Twas the Light Before Christmas on Ice in Honolulu",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1801 Kalakaua Ave, Honolulu, HI 96815",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "waikiki-trolley-holiday-lights-tour-to-honolulu-city-lights-hi",
+"raw_name": "Waikiki Trolley Holiday Lights Tour to Honolulu City Lights",
+"town": "Honolulu",
+"tag": "Christmas lights",
+"venue": "Holiday Station at Aloha Tower",
+"street": "198 Aloha Tower Dr",
+"loc": "Honolulu",
+"zip": "96813",
+"d": [
+[
+"2026-12-06",
+"17:30",
+"22:00",
+"2026-12-30"
+]
+],
+"when": "Sunday, December 6, 2026 to Wednesday, December 30, 2026, 5:30 to 10 pm (Holiday Station tent hours are 5:30 to 10 pm. Pick a ticket date on the host&rsquo;s calendar.)",
+"cost": "Tour: adults $39.50 to $49.50, children $34.50 to $39.50",
+"free": false,
+"ages": "All ages; children 3 to 11 pay the child price, ages 0 to 2 are lap children",
+"body": [
+"Waikiki Trolley takes families on an open-air double-decker bus from the Holiday Station at Aloha Tower to Honolulu City Lights at Honolulu Hale, where riders get 60 minutes to explore. The ticket includes a hot chocolate or bottled water, a scrip for a game or craft, a Holiday Lights and Music Show and a photo opportunity with Santa and the Green Guy.",
+"The whole outing takes about 2.5 to 3 hours. The Holiday Station tent has hot cocoa, carnival games and crafts and is open from 5:30 to 10 pm. Upper deck seats cost more than lower deck seats. A round trip Waikiki shuttle is $10, and lap children ages 0 to 2 ride free. Parking near Aloha Tower is $3 every 30 minutes."
+],
+"tip": "Buy tickets ahead, because the host warns that dates sell out, and save your scrips for the Holiday Station games after the ride.",
+"host": [
+"Waikiki Trolley (E Noa Corporation)",
+"https://fareharbor.com/embeds/book/enoatours/items/13837/?full-items=yes&flow=960017"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Waikiki Trolley Holiday Lights Tour to Honolulu City Lights",
+"ty": "lights train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "198 Aloha Tower Dr, Honolulu, HI 96813",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "weekly-holiday-performance-and-complimentary-photos-with-santa-honolulu-hi",
+"raw_name": "Weekly Holiday Performance & Complimentary Photos with Santa",
+"town": "Honolulu",
+"tag": "Santa visit",
+"venue": "The Royal Grove",
+"street": "2201 Kalakaua Ave",
+"loc": "Honolulu",
+"zip": "96815",
+"d": [
+[
+"2026-11-28",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-02",
+"17:30",
+"19:30",
+""
+],
+[
+"2026-12-05",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-09",
+"17:30",
+"19:30",
+""
+],
+[
+"2026-12-12",
+"17:00",
+"19:30",
+""
+],
+[
+"2026-12-16",
+"17:30",
+"19:30",
+""
+],
+[
+"2026-12-19",
+"17:00",
+"19:30",
+""
+]
+],
+"when": "Sat November 28 (5 to 7:30 pm), Wed December 2 (5:30 to 7:30 pm), Sat December 5 (5 to 7:30 pm), Wed December 9 (5:30 to 7:30 pm), Sat December 12 (5 to 7:30 pm), Wed December 16 (5:30 to 7:30 pm) and Sat December 19 (5 to 7:30 pm), 2026",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Royal Grove at Royal Hawaiian Center, 2201 Kalakaua Ave, has a holiday show every Saturday at 5 p.m. from Nov 28 through Dec 19, 2026, with complimentary photos with Santa from 5:30 to 7:30 p.m. Storybook Entertainment performs the show.",
+"Each family gets one printed photo and a digital copy to keep and share. Santa leaves the property at 7:30 p.m., and the center warns that photo lines may close before 7 p.m., so earlier arrival is safer. Santa photos also run on Wednesdays during the same stretch, starting with the Nov 25 kick-off."
+],
+"tip": "Choose a Saturday if you want the character show too. Arrive before 7 pm, since the photo line can close early.",
+"host": [
+"Royal Hawaiian Center",
+"https://www.royalhawaiiancenter.com/events/weekly-holiday-performance-and-photos-with-santa-2026"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Weekly Holiday Performance &amp; Complimentary Photos with Santa in Honolulu",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "2201 Kalakaua Ave, Honolulu, HI 96815",
+"from": "/christmas-events/honolulu-hi"
+},
+{
+"slug": "santa-claus-story-time-at-waimanalo-public-library-hi",
+"raw_name": "Santa Claus Story Time at Waimanalo Public Library",
+"town": "Waimanalo",
+"tag": "Santa visit",
+"venue": "Waimanalo Public Library",
+"street": "41-1320 Kalanianaole Hwy",
+"loc": "Waimanalo",
+"zip": "96795",
+"d": [
+[
+"2026-12-15",
+"13:30",
+"14:00",
+""
+]
+],
+"when": "Tuesday, December 15, 2026, 1:30 to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "Ages 3 to 6, all ages welcome",
+"body": [
+"On Tuesday, December 15, 2026, from 1:30 to 2 pm, Waimanalo Public Library hosts a free Santa Claus Story Time. The Hawaii State Public Library System aims the program at ages 3 to 6 but says everyone is welcome, and families from across Oahu&rsquo;s southeast side are invited to come hear a few Christmas favorites.",
+"Once the reading wraps up, Santa sits for a photo with each child, and every keiki goes home with a special gift while they last. The branch is on Kalanianaole Highway in Waimanalo. Because Waimanalo has no page of its own here, this event shares a page with Kailua, the closest Windward town with a guide."
+],
+"tip": "Tuesday&rsquo;s session is in the early afternoon, so it suits preschoolers who are done with morning naps.",
+"host": [
+"Hawaii State Public Library System",
+"https://www.librarieshawaii.org/event/santa-claus-story-time-waimanalo/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Claus Story Time at Waimanalo Public Library",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "41-1320 Kalanianaole Hwy, Waimanalo, HI 96795",
+"from": "/christmas-events/kailua-hi"
+},
+{
+"slug": "photos-with-santa-at-windward-mall-kaneohe-hi",
+"raw_name": "Photos With Santa at Windward Mall",
+"town": "Kaneohe",
+"tag": "Santa visit",
+"venue": "Windward Mall",
+"street": "46-056 Kamehameha Hwy",
+"loc": "Kaneohe",
+"zip": "96744",
+"d": [
+[
+"2026-11-21",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-11-27",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-11-28",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-11-29",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-04",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-05",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-06",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-11",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-12",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-18",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-19",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-20",
+"11:00",
+"18:00",
+""
+],
+[
+"2026-12-21",
+"11:00",
+"18:00",
+""
+]
+],
+"when": "Sat November 21, Fri November 27, Sat November 28, Sun November 29, Fri December 4, Sat December 5, Sun December 6, Fri December 11, Sat December 12, Sun December 13, Fri December 18, Sat December 19, Sun December 20, Mon December 21, Tue December 22, Wed December 23 and Thu December 24, 2026, 11 am to 6 pm",
+"cost": "$30 photo package",
+"free": false,
+"ages": "All ages",
+"body": [
+"He visits on Fridays, Saturdays and Sundays through December 20, then daily from December 21 to 24. Hours are 11 am to 2:30 pm and 3:30 to 6 pm, since Santa takes a break from 2:30 to 3:30 pm to feed his reindeer.",
+"The $30 photo package includes two 4 by 6 prints and a digital download to share or print later. The mall invites families to dress up and bring their ohana. Pet photos with Santa are offered on Sundays, November 29 and December 6, 13 and 20, for leashed or carried pets. The mall suggests coming dressed in your holiday best. Santa&rsquo;s last day is Christmas Eve, Thursday, December 24, so plan your visit before then."
+],
+"tip": "Avoid the 2:30 to 3:30 pm break. If you want a calmer visit without pets in line, skip the Sunday pet photo days.",
+"host": [
+"Windward Mall",
+"https://www.windwardmall.com/santa/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Photos With Santa at Windward Mall in Kaneohe",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "46-056 Kamehameha Hwy, Kaneohe, HI 96744",
+"from": "/christmas-events/kaneohe-hi"
+},
+{
+"slug": "santa-and-friends-hawaiian-wonderland-at-wetnwild-hawaii-kapolei-hi",
+"raw_name": "Santa & Friends Hawaiian Wonderland at Wet'n'Wild Hawaii",
+"town": "Kapolei",
+"tag": "Santa visit",
+"venue": "Wet'n'Wild Hawaii",
+"street": "400 Farrington Hwy",
+"loc": "Kapolei",
+"zip": "96707",
+"d": [
+[
+"2026-12-19",
+"10:30",
+"19:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10:30 am to 7 pm (The event is included with park admission or a season pass. The page lists the day as December 19 without printing the year.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Wet&rsquo;n&rsquo;Wild Hawaii in Kapolei hosts Santa &amp; Friends Hawaiian Wonderland on December 19 from 10:30 am to 7 pm. The park&rsquo;s event page says it is included with an admission ticket or season pass, but it does not print a ticket price. The first 200 kids ages 12 and under through the gate before 11:30 am get a treat from Santa while supplies last.",
+"The schedule runs from a 1 pm gingerbread cookie eating contest and a 1 to 3 pm Meet Santa&rsquo;s Friends session with Mr. Snowman, a reindeer, a penguin and a giant polar bear. From 2 to 3 pm families can take photos with Santa and The Grinch, and a free Dive&rsquo;n&rsquo;Movie of The Grinch (PG) plays at 2 pm at the Hawaiian Waters Wavepool."
+],
+"tip": "Arrive before 11:30 am if you want a chance at the free treat for the first 200 kids.",
+"host": [
+"Wet&rsquo;n&rsquo;Wild Hawaii",
+"https://wetnwildhawaii.com/event/santa-friends-hawaiian-wonderland-3/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa &amp; Friends Hawaiian Wonderland at Wet&rsquo;n&rsquo;Wild Hawaii in Kapolei",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "400 Farrington Hwy, Kapolei, HI 96707",
+"from": "/christmas-events/kapolei-hi"
+},
+{
+"slug": "santas-house-at-kukui-grove-lihue-hi",
+"raw_name": "Santa's House at Kukui Grove",
+"town": "Lihue",
+"tag": "Santa visit",
+"venue": "Kukui Grove Center",
+"street": "3-2600 Kaumualii Hwy",
+"loc": "Lihue",
+"zip": "96766",
+"d": [
+[
+"2026-11-27",
+"08:00",
+"17:00",
+"2026-12-26"
+]
+],
+"when": "Friday, November 27, 2026 to Saturday, December 26, 2026, 8 am to 5 pm (The center lists the hours as 8 am to 5 pm each day of the run.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kukui Grove Center in Lihue hosts Santa&rsquo;s House from Friday, November 27 through Saturday, December 26, with hours listed as 8 am to 5 pm. The center says Santa&rsquo;s house is between Famous Footwear and Premier Martial Arts this year, and that Mrs. Claus and the elves made the Claus Residence comfy and cozy for visitors.",
+"Families can schedule photos with Santa or walk in, but the elves take scheduled photos first. Reservations are made through the center&rsquo;s photo booking link. The center&rsquo;s page does not print a photo price, so check the booking page for current costs before you go."
+],
+"tip": "Book a time on the center&rsquo;s photo booking page, because scheduled photos go ahead of walk-ins.",
+"host": [
+"Kukui Grove Center",
+"https://vipholidayphotos.com/mall/H-KKGC"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Santa&rsquo;s House at Kukui Grove in Lihue",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "3-2600 Kaumualii Hwy, Lihue, HI 96766",
+"from": "/christmas-events/kauai-hi"
+},
+{
+"slug": "waimea-light-parade-hi",
+"raw_name": "Waimea Light Parade",
+"town": "Waimea",
+"tag": "Christmas parade",
+"venue": "Historic Waimea Theater and Cultural Arts Center",
+"street": "9691 Kaumualii Hwy",
+"loc": "Waimea",
+"zip": "96796",
+"d": [
+[
+"2026-12-19",
+"18:15",
+"20:15",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 6:15 to 8:15 pm (Road closures begin at 5 pm. The organizer&rsquo;s Eventeny page lists a 6:15 pm start and an end around 8:15 pm.)",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Historic Waimea Theater and Cultural Arts Center presents the 26th annual Waimea Light Parade on Saturday, December 19, in Waimea on Kauai&rsquo;s west side. The organizer&rsquo;s page lists a 6:15 pm start and a finish around 8:15 pm, with road closures from 5 pm. The parade covers three quarters of a mile of lights, music and community entries.",
+"After the parade, a free holiday concert with complimentary refreshments and snacks takes place at Hofgaard Park. The parade site says parking is limited to side roads, and on-street parking along Kaumualii Highway is not allowed. Visitors who plan to leave right after the parade can park east of the Waimea Bridge and north of the Waimea Canyon Athletic Field."
+],
+"tip": "Park on a side road or east of the Waimea Bridge, since Kaumualii Highway is reserved for the parade route.",
+"host": [
+"Historic Waimea Theater and Cultural Arts Center",
+"https://waimealightparade.com/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Waimea Light Parade",
+"ty": "lights parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "9691 Kaumualii Hwy, Waimea, HI 96796",
+"from": "/christmas-events/kauai-hi"
+},
+{
+"slug": "christmas-on-the-avenue-in-nanakuli-waianae-hi",
+"raw_name": "Christmas on the Avenue in Nanakuli",
+"town": "Waianae",
+"tag": "Christmas market",
+"venue": "Ahupuaa O Nanakuli Homestead, Nanakuli Avenue",
+"street": "Waianae",
+"loc": "Waianae",
+"zip": "96792",
+"d": [
+[
+"2026-12-12",
+"16:00",
+"22:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 4 to 10 pm (The host site prints the date, and the 4 to 10 pm hours come from the host&rsquo;s Eventeny listing and Instagram post.)",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Christmas on the Avenue takes over Nanakuli Avenue on Saturday, December 12, 2026. The host, Ahupuaa O Nanakuli Homestead, a nonprofit founded by Nanakuli Homestead lessees in 2013, uses the 2026 theme Hookahi Kakou, which means Unite As One.",
+"The host&rsquo;s listing gives the hours as 4 to 10 pm and its Instagram post mentions two stages and more than 80 vendors. The Nanaikapono Protestant Church and the Honolulu Police Department&rsquo;s CPT unit collected 2,024 gifts in 2024 for kids who visited their booth with a parent or guardian."
+],
+"tip": "Follow @christmasontheave on Instagram, the host&rsquo;s own account, for day-of updates.",
+"host": [
+"Ahupuaa O Nanakuli Homestead",
+"https://www.nanakulichristmas.com/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Christmas on the Avenue in Nanakuli in Waianae",
+"ty": "market",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Waianae, HI 96792",
+"from": "/christmas-events/waianae-hi"
+},
+{
+"slug": "kids-movie-matinee-dr-seuss-the-grinch-at-waianae-public-library-hi",
+"raw_name": "Kids' Movie Matinee: Dr. Seuss' The Grinch at Waianae Public Library",
+"town": "Waianae",
+"tag": "Holiday show",
+"venue": "Waianae Public Library",
+"street": "85-625 Farrington Hwy",
+"loc": "Waianae",
+"zip": "96792",
+"d": [
+[
+"2026-12-19",
+"10:00",
+"11:26",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10 to 11:26 am",
+"cost": "Price not listed",
+"free": false,
+"ages": "All ages",
+"body": [
+"Waianae Public Library shows Dr. Seuss&rsquo; The Grinch (2018) on Saturday, December 19, 2026, from 10 to 11:26 am in its Meeting Room as part of its monthly Kids&rsquo; Movie Matinee. The library describes it as a holiday classic filled with laughter, adventure and Christmas cheer.",
+"The film is rated PG and recommended for children and families, and all ages are welcome. Children under 8 must be accompanied by an adult. The library page does not print a cost. The branch phone number is 808-697-7868."
+],
+"tip": "Children under 8 need an adult with them for the whole movie.",
+"host": [
+"Hawaii State Public Library System",
+"https://www.librarieshawaii.org/event/kids-movie-matinee-dr-seuss-the-grinch/"
+],
+"checked": "2026-11-26",
+"ld_free": false,
+"n": "Kids&rsquo; Movie Matinee: Dr. Seuss&rsquo; The Grinch at Waianae Public Library",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "85-625 Farrington Hwy, Waianae, HI 96792",
+"from": "/christmas-events/waianae-hi"
+},
+{
+"slug": "santa-claus-story-time-at-waipahu-public-library-hi",
+"raw_name": "Santa Claus Story Time at Waipahu Public Library",
+"town": "Waipahu",
+"tag": "Santa visit",
+"venue": "Waipahu Public Library",
+"street": "94-275 Mokuola St",
+"loc": "Waipahu",
+"zip": "96797",
+"d": [
+[
+"2026-12-23",
+"12:00",
+"12:30",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, noon to 12:30 pm",
+"cost": "Free",
+"free": true,
+"ages": "Ages 3 to 6, all ages welcome",
+"body": [
+"At noon on Wednesday, December 23, 2026, Waipahu Public Library welcomes Santa for a free story time that runs until 12:30 pm. The Hawaii State Public Library System recommends it for ages 3 to 6 and invites all ages to come hear a few Christmas stories read aloud during the half-hour program.",
+"Santa also poses for photographs with the children, and each keiki carries home a special present while the supply lasts. The branch is on Mokuola Street in Waipahu. The listing mentions no registration, which makes this a straightforward midday outing for families who are out running errands before Christmas."
+],
+"tip": "The noon start leaves room for lunch afterward, since the session ends at 12:30 pm.",
+"host": [
+"Hawaii State Public Library System",
+"https://www.librarieshawaii.org/event/santa-claus-story-time-waipahu/"
+],
+"checked": "2026-11-26",
+"ld_free": true,
+"n": "Santa Claus Story Time at Waipahu Public Library",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "94-275 Mokuola St, Waipahu, HI 96797",
+"from": "/christmas-events/waipahu-hi"
+}
+]
+}
