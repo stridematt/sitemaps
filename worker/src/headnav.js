@@ -189,7 +189,7 @@ html.rtt-sale-last .rtt-hn-af a:after{content:"Ends today";display:inline-block;
 html.rtt-sale-last .rtt-hn-af .header-menu-nav-item-content:after{content:"Ends today";display:inline-block;margin-left:8px;padding:4px 8px;border-radius:999px;background:#b8443a;color:#fff;font:800 12px/1 Nunito,system-ui,sans-serif;vertical-align:3px;white-space:nowrap}
 html.rtt-sale-last .rtt-hn-af a:has(.header-menu-nav-item-content):after{content:none}
 @media (max-width:1399px){html.rtt-sale-last #header .header-display-desktop .header-nav-list>.rtt-hn-af>a:after{content:none}}
-html.rtt-sale-last .rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0Ends today";color:#f2c14e;font-weight:800;white-space:nowrap}
+html.rtt-sale-last .rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0 Ends today";color:#f2c14e;font-weight:800;white-space:nowrap}
 html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
 @media (min-width:800px) and (max-width:919px){html.rtt-hn #header .rtt-hn-xp-row{display:none!important}html.rtt-hn #header .rtt-hn-pop .rtt-hn-xp-more{display:block!important}}
 @media (max-width:1199px){html.rtt-hn #header .header-display-desktop .rtt-hn-cx{display:none}}

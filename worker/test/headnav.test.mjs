@@ -28,7 +28,8 @@ assert.match(HN_HTML, /grid-template-columns:minmax\(0,1fr\) minmax\(320px,clamp
   assert.equal(new Date(b).toISOString(), "2026-12-11T08:00:00.000Z", "ends with the /ad-free sale, midnight Pacific");
   assert.ok(HN_HTML.includes('R.classList.add("rtt-sale-last")') && HN_HTML.includes(JSON.stringify(SALE_LAST)));
   assert.match(HN_HTML, /html\.rtt-sale-last \.rtt-hn-af a:after\{content:"Ends today"/);
-  assert.match(HN_HTML, /html\.rtt-sale-last \.rtl-ms>span:first-child:after\{content:"\\00a0\\00b7\\00a0Ends today"/);
+  assert.match(HN_HTML, /html\.rtt-sale-last \.rtl-ms>span:first-child:after\{content:"\\00a0\\00b7\\00a0 Ends today"/);
+  assert.ok(!/\\00a0E/.test(HN_HTML), "a CSS escape followed by a hex letter (E) reads as one character: end it with a space");
 }
 
 // a Squarespace-shaped page
