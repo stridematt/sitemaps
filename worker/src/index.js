@@ -12461,6 +12461,29 @@ async function weekendNoGoogle(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(weekendNoGoogle, "weekendNoGoogle");
+/* Dec 10 2026 (Matt, second reply to the manual action on /christmas-events/: "deindex the rest of the world under
+   christmas events to google only, not bing or anyone else"): every page left in /christmas-events/ is held out of
+   Google. The US town pages already 301 to their state, region and city guides, and Paris and Frankfurt moved to their
+   own guides, so what is left is the rest of the world's city pages and the event pages. Most were already held
+   (eventNoGoogle: held:city, held:event), but only once the counts lists were loaded and only for pages those lists
+   know. This catch-all runs last: any 200 page in the section that still has no noindex for Google gets the googlebot
+   meta and header (noindex, follow). Bing, OAI-SearchBot and every visitor get the same page as before. */
+var SECTION_PATH = /^\/christmas-events\/[a-z0-9-]+(?:\/this-weekend)?\/?$/;
+function sectionHeld(path, xr) { return SECTION_PATH.test(path) && !/noindex|none/i.test(xr || ""); }
+__name(sectionHeld, "sectionHeld");
+async function sectionNoGoogle(resp, path) {
+  if (!resp || resp.status !== 200 || !sectionHeld(path, resp.headers.get("x-robots-tag"))) return resp;
+  const headers = new Headers(resp.headers);
+  const xr = headers.get("x-robots-tag") || "";
+  headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
+  if (!headers.get("x-rtt-google") || /^index/.test(headers.get("x-rtt-google"))) headers.set("x-rtt-google", "held:section");
+  if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resp.text(), out = googleNoindex(t);
+  headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(sectionNoGoogle, "sectionNoGoogle");
+export { sectionHeld, sectionNoGoogle };
 /* Dec 3 2026 (manual action on /christmas-events/; Matt: "only make these noindex pages hidden by google, i want bing and
    open ai to see them, make sure none of the flagship is affected"). An event page (/christmas-events/<slug> with its one
    event details card) is held out of Google alone (googlebot meta and header; Bing, OAI-SearchBot and every visitor get
@@ -12868,6 +12891,7 @@ var index_default = {
     try { out = await flagshipBookAhead(out, new URL(request.url).pathname, env); } catch (e) { }
     try { out = await regionFooter(out, new URL(request.url).pathname, ctx); } catch (e) { console.log("region footer", e && e.message); }
     try { out = await deadlineFix(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await sectionNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
     // Dec 8 2026: the plain-text copies (.md) link moved event pages at their new address too
     try { if (EV_TO.size && out.status === 200 && /markdown/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = evMoveLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = new Response(t2, { status: out.status, headers: h }); } } catch (e) { }
