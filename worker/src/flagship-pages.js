@@ -285,4 +285,6 @@ export const FLAGSHIP_PAGES = [
   "/united-kingdom-events/sheffield/best-christmas-activities",
   "/united-kingdom-events/cardiff/best-christmas-activities",
   "/united-kingdom-events/exeter/best-christmas-activities",
+  // Dec 10 2026: Hawaii (state autopilot): the state guide, the only Hawaii guide (docs/hawaii-regions.md)
+  "/hawaii-events/best-christmas-activities",
 ];

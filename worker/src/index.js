@@ -11943,6 +11943,14 @@ guardMerge("wy", {
 }, "wyoming", "/wyoming-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/wyoming-events/best-christmas-activities": "Wyoming" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:wyoming|"));   // Wyoming's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Hawaii in one pass; docs/hawaii-regions.md): Hawaii had no city or region guides, so
+   all 15 town pages and /christmas-events/hawaii go to the one state guide, each redirect waiting until the guide is live
+   (guardMerge). Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("hi", {
+  "/hawaii-events/best-christmas-activities": ["aiea", "ewa-beach", "haleiwa", "hawaii-kai", "hilo", "honolulu", "kailua", "kaneohe", "kapolei", "kauai", "mililani", "ocean-view", "pearl-city", "waianae", "waipahu"]
+}, "hawaii", "/hawaii-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/hawaii-events/best-christmas-activities": "Hawaii" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:hawaii|"));   // the Hawaii guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

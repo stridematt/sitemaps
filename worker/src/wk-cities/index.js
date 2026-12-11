@@ -236,6 +236,8 @@ import nebraskaNe from "./nebraska-ne.js";
 import southDakotaSd from "./south-dakota-sd.js";
 import northDakotaNd from "./north-dakota-nd.js";
 import montanaMt from "./montana-mt.js";
+import hawaiiHi from "./hawaii-hi.js";
+
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -455,3 +457,5 @@ WK_CITIES.push(northwestArkansasAr, arkansasAr);
 WK_CITIES.push(idahoId);
 // Dec 10 2026: Wyoming, the state guide (docs/wyoming-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(wyomingWy);
+// Dec 10 2026: the Hawaii state guide (docs/hawaii-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(hawaiiHi);

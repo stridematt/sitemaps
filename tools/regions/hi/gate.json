@@ -1,0 +1,72 @@
+{
+ "st": "hi",
+ "state": "Hawaii",
+ "publish_day": "2026-12-11",
+ "neighbors": [],
+ "recheck": "recheck.json",
+ "guides": {
+  "hawaii": {
+   "file": "pages/hawaii-guide.html",
+   "path": "/hawaii-events/best-christmas-activities",
+   "head": "christmas events hawaii",
+   "wk_head": "christmas events this weekend hawaii",
+   "h1": "Christmas Events in Hawaii for Kids, Families and Couples (2026)"
+  }
+ },
+ "existing_heads": {
+  "christmas train oahu": "/blog/christmas-train-ride-hawaii",
+  "kapolei city lights 2026": "/christmas-events/kapolei-city-lights-paniolo-nights-and-holiday-lights-hi",
+  "twas the light before christmas on ice": "/christmas-events/twas-the-light-before-christmas-on-ice-honolulu-hi",
+  "windward mall santa": "/christmas-events/photos-with-santa-at-windward-mall-kaneohe-hi"
+ },
+ "new_events": [],
+ "towns": [
+  "aiea",
+  "ewa-beach",
+  "haleiwa",
+  "hawaii-kai",
+  "hilo",
+  "honolulu",
+  "kailua",
+  "kaneohe",
+  "kapolei",
+  "kauai",
+  "mililani",
+  "ocean-view",
+  "pearl-city",
+  "waianae",
+  "waipahu"
+ ],
+ "merge": {
+  "/hawaii-events/best-christmas-activities": [
+   "aiea",
+   "ewa-beach",
+   "haleiwa",
+   "hawaii-kai",
+   "hilo",
+   "honolulu",
+   "kailua",
+   "kaneohe",
+   "kapolei",
+   "kauai",
+   "mililani",
+   "ocean-view",
+   "pearl-city",
+   "waianae",
+   "waipahu"
+  ]
+ },
+ "compare_dirs": [
+  "tools/regions/sc/pages",
+  "tools/regions/or/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": [
+  "Indiana Woodward",
+  "Battleship Missouri",
+  "battleship-missouri",
+  "New York City Ballet",
+  "travels to New York",
+  "Washington Place"
+ ]
+}
