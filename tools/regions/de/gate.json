@@ -1,8 +1,12 @@
 {
  "st": "de",
  "state": "Delaware",
- "publish_day": "2026-12-10",
- "neighbors": ["Maryland", "Pennsylvania", "New Jersey"],
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Maryland",
+  "Pennsylvania",
+  "New Jersey"
+ ],
  "recheck": "recheck.json",
  "guides": {
   "delaware": {
@@ -10,7 +14,14 @@
    "path": "/delaware-events/best-christmas-activities",
    "head": "christmas events delaware",
    "wk_head": "christmas events this weekend delaware",
-   "h1": "Christmas Events in Delaware for Kids, Families and Couples (2026): Wilmington, Dover, Newark and Odessa"
+   "h1": "Christmas Events in Delaware for Kids, Families and Couples (2026): Dover, Kent and Sussex and Wilmington"
+  },
+  "wilmington": {
+   "file": "pages/wilmington-guide.html",
+   "path": "/delaware-events/wilmington/best-christmas-activities",
+   "head": "christmas events wilmington",
+   "wk_head": "christmas events this weekend wilmington",
+   "h1": "Christmas Events in Wilmington and New Castle County for Kids, Families and Couples (2026)"
   }
  },
  "existing_heads": {
@@ -19,12 +30,44 @@
   "wilmington christmas parade": "/christmas-events/62nd-annual-wilmington-jaycees-christmas-parade-de"
  },
  "new_events": [],
- "towns": ["dover", "frankford", "greenwood", "harrington", "middletown", "newark", "seaford", "wilmington"],
+ "towns": [
+  "dover",
+  "frankford",
+  "greenwood",
+  "harrington",
+  "middletown",
+  "newark",
+  "seaford",
+  "wilmington"
+ ],
  "merge": {
-  "/delaware-events/best-christmas-activities": ["dover", "frankford", "greenwood", "harrington", "middletown", "newark", "seaford", "wilmington"]
+  "/delaware-events/best-christmas-activities": [
+   "dover",
+   "frankford",
+   "greenwood",
+   "harrington",
+   "seaford"
+  ],
+  "/delaware-events/wilmington/best-christmas-activities": [
+   "wilmington",
+   "newark",
+   "middletown"
+  ]
  },
- "compare_dirs": ["tools/regions/md/pages", "tools/regions/pa/pages", "tools/regions/nj/pages"],
- "allow_magic": ["Holiday Magic at Riverbright Wilmington", "Holiday Magic Brunch with Santa at Chase Center on the Riverfront in Wilmington", "Holiday Magic Brunch with Santa", "Holiday Magic Brunch"],
- "allow_names": ["Camden Wyoming", "Delaware City"],
+ "compare_dirs": [
+  "tools/regions/md/pages",
+  "tools/regions/pa/pages",
+  "tools/regions/nj/pages"
+ ],
+ "allow_magic": [
+  "Holiday Magic at Riverbright Wilmington",
+  "Holiday Magic Brunch with Santa at Chase Center on the Riverfront in Wilmington",
+  "Holiday Magic Brunch with Santa",
+  "Holiday Magic Brunch"
+ ],
+ "allow_names": [
+  "Camden Wyoming",
+  "Delaware City"
+ ],
  "_allow_names": "Camden Wyoming is a Kent County, Delaware town (Fifer Orchards); no other state is named."
 }

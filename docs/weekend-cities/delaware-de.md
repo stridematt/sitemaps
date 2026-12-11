@@ -6,7 +6,7 @@ Built Dec 10 2026 under the state autopilot ([state-autopilot.md](../state-autop
 - Guide: `/delaware-events/best-christmas-activities` (stored post built by `tools/regions/va/build_region.py` from `tools/regions/de/reg_de.py`; cards in
   `tools/regions/de/ev_de_all.py`, built from the event pages and rechecked on each host's page, `tools/regions/de/recheck.json`).
 - Weekend page: `/delaware-events/best-christmas-activities/this-weekend`, settings in `worker/src/wk-cities/delaware-de.js` (written by `tools/regions/de/mk_wk.py`),
-  test `worker/test/wk-city-delaware-de.test.mjs`. No other guide in the state, so no pool: the weekend page lists the state guide's own cards.
+  test `worker/test/wk-city-delaware-de.test.mjs`. Since pass 2 (Dec 10 2026) it pools the Wilmington and New Castle County guide (`pool`, `poolTop: 50`).
 - Placeholder base `/christmas-events/delaware-de` (a `gone` D1 row joined to the guide by place `US-DE/delaware`; the key is not a town slug).
 - Areas: Wilmington and Brandywine (the fallback; Wilmington, Winterthur, New Castle, Newark, Delaware City), Middletown and Odessa (with Townsend),
   Dover and Kent County, Sussex County.
