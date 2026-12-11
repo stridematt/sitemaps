@@ -9,6 +9,11 @@ const A5 = ["35007", "35040", "35124"];
 export default {
   base: "/christmas-events/birmingham-al",
   guide: "/alabama-events/birmingham/best-christmas-activities",
+  // Dec 10 2026 (Matt: the Alabama SEO upgrade on every region and city guide; Search Console, 28 days): "christmas events / activities / things to do birmingham al" and the suburbs (Alabaster, Homewood, Trussville, Hoover); the title, best CTR on the site at 4.9%, stays.
+  // Descriptions name only events on this guide that run well into the season (guideSeo descTpl).
+  descTpl: ["{n} Christmas events in Birmingham, Hoover, Vestavia Hills, Homewood and Alabaster for {yr}{fr}, with the Lights of Noel drive-thru. Dates and prices.", "{n} Christmas events in Birmingham, Hoover, Vestavia Hills and Homewood for {yr}{fr}, with the Lights of Noel drive-thru. Dates and prices.", "{n} Christmas events in Birmingham, Hoover, Vestavia Hills and Homewood for {yr}{fr}, with dates and prices."],
+  h1Things: "Activities and Things to Do with Hoover, Homewood and Vestavia Hills",
+  foundLive: true,
   stay22: { lat: "33.5186", lng: "-86.8104", v: "Downtown Birmingham", c: "birmingham-this-weekend-map" },
   short: "Birmingham",
   // Dec 8 2026, Search Console: Birmingham, Michigan and Birmingham in England share the name ("birmingham mi christmas market 2026", "birmingham royal ballet nutcracker"), so titles and descriptions say Birmingham, AL

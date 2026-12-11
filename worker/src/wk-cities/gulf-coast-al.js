@@ -7,6 +7,12 @@ const NORTH = ["36505", "36512", "36521", "36522", "36525", "36571", "36572", "3
 export default {
   base: "/christmas-events/gulf-coast-al",
   guide: "/alabama-events/mobile-gulf-coast/best-christmas-activities",
+  // Dec 10 2026 (Matt: the Alabama SEO upgrade on every region and city guide; Search Console, 28 days): Christmas Nights in Lights, drive-through lights in Mobile, and Daphne and Saraland parades and tree lightings.
+  // Descriptions name only events on this guide that run well into the season (guideSeo descTpl).
+  descTpl: ["{n} Christmas events in Mobile, Daphne, Saraland and Foley for {yr}{fr}, from Christmas Nights in Lights to Bellingrath Gardens. Dates and prices.", "{n} Christmas events in Mobile, Daphne, Saraland and Foley for {yr}{fr}, with dates and prices."],
+  h1Things: "Activities and Things to Do from Mobile to Foley",
+  foundLive: true,
+  ogImage: { url: "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,g_auto,w_1200,h_630/f_jpg,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1200, h: 630, alt: "Rally the corgi on his Christmas train" },
   stay22: { lat: "30.6913", lng: "-88.0437", v: "Mobile, Gulf Coast", c: "gulf-coast-this-weekend-map" },
   short: "Mobile",              // FAQ questions: "in Mobile this weekend" (Mobile is how the area is searched)
   seo: "Mobile",               // titles: "Mobile" is how people search the area, and the full name leaves no room for the count
