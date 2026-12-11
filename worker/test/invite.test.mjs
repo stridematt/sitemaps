@@ -7,12 +7,14 @@ assert.ok(isInvitePage("/alabama-events/best-christmas-activities") && isInviteP
 assert.ok(!isInvitePage("/alabama-events/best-christmas-activities/this-weekend") && !isInvitePage("/christmas-events/huntsville-al") && !isInvitePage("/alabama-events"));
 assert.deepEqual(inviteFacts(page), { place: "Alabama", n: 74, url: U, img: "https://img/x.jpg" });
 const out = inviteInject(page, "/alabama-events/best-christmas-activities");
-const ci = out.indexOf('<section class="rtt-iv"');
-assert.ok(ci > out.indexOf('Written by Kelsey') && ci < out.indexOf('class="xn-live"'), "the card sits in the hero after the byline");
-assert.ok(out.indexOf('class="rtt-iv-fab"') > out.indexOf('class="blog-item-content-wrapper"'), "the floating pill is outside the banner");
+const ci = out.indexOf('<div class="rtt-iv">');
+assert.ok(ci > out.indexOf('Written by Kelsey') && ci < out.indexOf('class="xn-live"'), "the button sits in the hero after the byline");
+assert.match(out.slice(ci, ci + 2000), /<button type="button" class="rtt-iv__btn"[^>]*data-iv-open[\s\S]*?<span>Invite a friend<\/span><\/button>/);
+assert.ok(out.indexOf('class="rtt-iv-sheet"') > out.indexOf('class="blog-item-content-wrapper"'), "the sheet is outside the banner");
+assert.ok(!out.includes("rtt-iv-fab"), "just the one button");
 for (const k of ["sms", "whatsapp", "email", "facebook", "messenger", "pinterest", "x", "threads", "bluesky", "reddit", "linkedin", "telegram", "copy", "native"]) assert.ok(out.includes(`utm_source%3D${k}`) || out.includes(`utm_source=${k}`), k);
 assert.ok(out.includes("utm_campaign%3Dguide_invite") && out.includes('id="rtt-iv-css"') && out.includes('id="rtt-iv-js"'));
-const txt = out.slice(ci, out.indexOf("</section>", ci)).replace(/<[^>]+>/g, " ");
+const si = out.indexOf('class="rtt-iv-sheet"'), txt = (out.slice(ci, ci + 600) + out.slice(si, out.indexOf('<script id="rtt-iv-js"'))).replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, " ");
 assert.ok(!/[–—!]|magic/i.test(txt.replace(/&[a-z]+;/g, "")), "voice: no dashes, no exclamation marks, no magic");
 assert.match(out.replace(/&amp;/g, "&"), /I found all 74 Christmas events in Alabama this year, with dates and prices\. Want to pick one and go together\?/);
 assert.equal(inviteInject(out, "/alabama-events/best-christmas-activities"), out, "only once");

@@ -2,12 +2,10 @@
    ability to share the pages on all social media platforms, email, etc, make it epic so we can get social sharing of the
    guides, super user friendly and on brand").
 
-   Every Christmas guide (/<place>-events/.../best-christmas-activities) gets:
-   - an "Invite a friend" card in the hero, under the title: the phone's own share sheet first (where the browser has one),
-     then Text, WhatsApp, Email, Facebook, Messenger, Pinterest, and a "More" row with X, Threads, Bluesky, Reddit,
-     LinkedIn, Telegram and Copy link;
-   - a small "Invite a friend" pill that rises at the bottom of the screen once the hero has scrolled away and opens the
-     same choices in a sheet, so the invite is one tap away anywhere on a long guide.
+   Every Christmas guide (/<place>-events/.../best-christmas-activities) gets one "Invite a friend" button in the hero,
+   under the title (Matt, same day: "make it just invite a friend, more mobile friendly"). On a phone it opens the phone's
+   own share sheet; on a computer, or if the phone has none, it opens our sheet: Text, WhatsApp, Email, Facebook,
+   Messenger (phones), Pinterest, Copy link, and More with X, Threads, Bluesky, Reddit, LinkedIn and Telegram.
    Every link carries utm_source=<where>&utm_medium=share&utm_campaign=guide_invite, so GA4 shows which channel brings
    friends back, and every tap sends a GA4 "share" event (method, content_type "guide", item_id the path).
    Voice: first person as Matt and Kelsey, no exclamation marks, no dashes. The message the friend gets is written as the
@@ -79,68 +77,59 @@ export function inviteHtml(f) {
     + `<button type="button" class="rtt-iv__b rtt-iv__b--m" data-iv-more aria-expanded="false" aria-controls="${id}">${ico("more")}<span>More</span></button>`
     + `</div><div class="rtt-iv__g rtt-iv__g--more" id="${id}" hidden>${more.map(a).join("")}</div>`;
   const data = `data-iv data-url="${esc(u("native"))}" data-copy="${esc(u("copy"))}" data-title="${esc(title)}" data-text="${esc(line)}"`;
-  return `<section class="rtt-iv" ${data} aria-labelledby="rtt-iv-h">`
-    + `<div class="rtt-iv__top"><span class="rtt-iv__gift" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false">${G.gift}</svg></span><div>`
-    + `<p class="rtt-iv__k">Invite a friend</p><h2 class="rtt-iv__h" id="rtt-iv-h">Christmas is better together</h2>`
-    + `<p class="rtt-iv__p">Send this guide to the people you'd go with. Pick an event together, and we'll keep the dates and prices current.</p></div></div>`
-    + grid("rtt-iv-more")
-    + `<p class="rtt-iv__s" role="status" aria-live="polite"></p></section>`
-    + `\u0000<button type="button" class="rtt-iv-fab" data-iv-fab hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">${G.gift}</svg><span>Invite a friend</span></button>`
-    + `<div class="rtt-iv-sheet" data-iv-sheet hidden role="dialog" aria-modal="true" aria-labelledby="rtt-iv-sh"><div class="rtt-iv-sheet__b" ${data}>`
-    + `<div class="rtt-iv-sheet__hd"><p class="rtt-iv__h" id="rtt-iv-sh">Invite a friend to ${esc(place)}</p><button type="button" class="rtt-iv-sheet__x" data-iv-close aria-label="Close">&times;</button></div>`
-    + grid("rtt-iv-more2") + `<p class="rtt-iv__s" role="status" aria-live="polite"></p></div></div>`;
+  // Dec 11 2026 (Matt: "make it just invite a friend, more mobile friendly"): the hero holds one button. On a phone it opens
+  // the phone's own share sheet (Messages, WhatsApp, Instagram, everything the phone has); elsewhere it opens our sheet.
+  return `<div class="rtt-iv"><button type="button" class="rtt-iv__btn" ${data} data-iv-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">${G.gift}</svg><span>Invite a friend</span></button><p class="rtt-iv__s" role="status" aria-live="polite"></p></div>`
+    + `\u0000<div class="rtt-iv-sheet" data-iv-sheet hidden role="dialog" aria-modal="true" aria-labelledby="rtt-iv-sh"><div class="rtt-iv-sheet__b" ${data}>`
+    + `<div class="rtt-iv-sheet__hd"><p class="rtt-iv__h" id="rtt-iv-sh">Invite a friend</p><button type="button" class="rtt-iv-sheet__x" data-iv-close aria-label="Close">&times;</button></div>`
+    + `<p class="rtt-iv__p">Send this guide to the people you'd go with to ${esc(place)}.</p>`
+    + grid("rtt-iv-more") + `<p class="rtt-iv__s" role="status" aria-live="polite"></p></div></div>`;
 }
 
 export const INVITE_CSS = `<style id="rtt-iv-css">
-.rtt-iv{position:relative;margin:18px auto 6px;max-width:760px;padding:18px 18px 16px;border-radius:20px;background:linear-gradient(135deg,#fffaf0 0%,#fff3e0 100%);border:1.5px solid #f0d9a8;box-shadow:0 10px 30px -18px rgba(120,60,10,.45);text-align:left;font-family:Nunito,system-ui,sans-serif;color:#2b2622}
-.rtt-iv::before{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:radial-gradient(circle at 92% 12%,rgba(212,160,23,.22) 0,transparent 38%),radial-gradient(circle at 6% 100%,rgba(200,16,46,.10) 0,transparent 40%)}
-.rtt-iv__top{position:relative;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
-.rtt-iv__gift{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#c8102e;color:#fff;box-shadow:0 6px 14px -6px rgba(200,16,46,.7)}
-.rtt-iv .rtt-iv__k{margin:0 0 2px!important;font:800 12px/1.2 Nunito,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#b07d10!important}
-.rtt-iv .rtt-iv__h,.rtt-iv-sheet .rtt-iv__h{margin:0!important;font:600 22px/1.2 Fraunces,Georgia,serif!important;color:#7a0c1e!important;letter-spacing:0!important;text-transform:none!important}
-.rtt-iv .rtt-iv__p{margin:4px 0 0!important;font:500 15px/1.45 Nunito,sans-serif!important;color:#4a3f36!important}
-.rtt-iv__g{position:relative;display:flex;flex-wrap:wrap;gap:8px}
-.rtt-iv__g--more{margin-top:8px}.rtt-iv__g[hidden],.rtt-iv [hidden],.rtt-iv-sheet [hidden]{display:none!important}
-.rtt-iv__b,.rtt-iv__b:visited{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px 6px 6px;white-space:nowrap;border-radius:999px;border:1px solid #ecdcc0;background:#fff;color:#2b2622!important;font:800 14px/1.1 Nunito,sans-serif;text-decoration:none!important;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;-webkit-tap-highlight-color:transparent}
-.rtt-iv__b:hover{transform:translateY(-1px);border-color:#d4a017;box-shadow:0 6px 14px -8px rgba(120,60,10,.5)}
-.rtt-iv__b:focus-visible,.rtt-iv-fab:focus-visible,.rtt-iv-sheet__x:focus-visible{outline:3px solid #d4a017;outline-offset:2px}
-.rtt-iv__b--n{background:#c8102e;border-color:#c8102e;color:#fff!important}
-.rtt-iv__i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%}
-.rtt-iv__s{min-height:0;margin:8px 0 0!important;font:700 14px/1.3 Nunito,sans-serif!important;color:#1f7a3a!important}.rtt-iv__s:empty{display:none}
-.rtt-iv-fab{position:fixed;z-index:9990;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,140%);display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#c8102e;color:#fff;font:800 15px/1 Nunito,sans-serif;box-shadow:0 10px 26px -8px rgba(122,12,30,.7);cursor:pointer;transition:transform .25s ease;-webkit-tap-highlight-color:transparent}
-.rtt-iv-fab.is-up{transform:translate(-50%,0)}.rtt-iv-fab[hidden]{display:none}
-.rtt-iv-sheet{position:fixed;inset:0;z-index:9995;display:flex;align-items:flex-end;justify-content:center;background:rgba(32,18,10,.45)}.rtt-iv-sheet[hidden]{display:none}
-.rtt-iv-sheet__b{width:100%;max-width:560px;max-height:85vh;overflow:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fffaf0;font-family:Nunito,system-ui,sans-serif;color:#2b2622;box-shadow:0 -12px 40px -10px rgba(0,0,0,.35)}
-.rtt-iv-sheet__hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.rtt-iv-sheet__x{width:44px;height:44px;border:0;border-radius:50%;background:#f3e6cf;color:#5b4636;font:700 26px/1 Nunito,sans-serif;cursor:pointer}
-@media (min-width:700px){.rtt-iv-sheet{align-items:center}.rtt-iv-sheet__b{border-radius:22px}.rtt-iv-fab{left:auto;right:22px;transform:translateY(140%)}.rtt-iv-fab.is-up{transform:translateY(0)}}
-@media (max-width:520px){.rtt-iv{margin-left:-4px;margin-right:-4px;padding:14px 12px 12px}.rtt-iv__top{margin-bottom:10px}.rtt-iv__gift{width:36px;height:36px;border-radius:12px}.rtt-iv .rtt-iv__h{font-size:19px!important}.rtt-iv .rtt-iv__p{font-size:14px!important}.rtt-iv__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rtt-iv__b,.rtt-iv__b:visited{flex-direction:column;justify-content:center;gap:4px;min-height:64px;padding:7px 2px;border-radius:16px;font-size:12px;white-space:normal;text-align:center}.rtt-iv__b:hover{transform:none}.rtt-iv__i{width:32px;height:32px}}
-@media (prefers-reduced-motion:reduce){.rtt-iv__b,.rtt-iv-fab{transition:none}}
+.rtt-iv{margin:14px 0 2px;text-align:center}
+.rtt-iv__btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 24px;border:2px solid #d4a017;border-radius:999px;background:#c8102e;color:#fff;font:800 16px/1 Nunito,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 8px 22px -10px rgba(200,16,46,.85);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent}
+.rtt-iv__btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px -10px rgba(200,16,46,.9)}
+.rtt-iv__btn:active{transform:scale(.98)}
+.rtt-iv__btn:focus-visible,.rtt-iv__b:focus-visible,.rtt-iv-sheet__x:focus-visible{outline:3px solid #d4a017;outline-offset:3px}
+.rtt-iv .rtt-iv__s,.rtt-iv-sheet .rtt-iv__s{margin:8px 0 0!important;font:700 14px/1.3 Nunito,sans-serif!important;color:#1f7a3a!important}.rtt-iv__s:empty{display:none}
+.rtt-iv .rtt-iv__s{color:#fff!important}
+.rtt-iv-sheet{position:fixed;inset:0;z-index:9995;display:flex;align-items:flex-end;justify-content:center;background:rgba(32,18,10,.45)}.rtt-iv-sheet[hidden],.rtt-iv-sheet [hidden]{display:none!important}
+.rtt-iv-sheet__b{width:100%;max-width:520px;max-height:88vh;overflow:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fffaf0;font-family:Nunito,system-ui,sans-serif;color:#2b2622;box-shadow:0 -12px 40px -10px rgba(0,0,0,.35);text-align:left}
+.rtt-iv-sheet__hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rtt-iv-sheet .rtt-iv__h{margin:0!important;font:600 22px/1.2 Fraunces,Georgia,serif!important;color:#7a0c1e!important;letter-spacing:0!important;text-transform:none!important}
+.rtt-iv-sheet .rtt-iv__p{margin:2px 0 14px!important;font:500 15px/1.4 Nunito,sans-serif!important;color:#4a3f36!important}
+.rtt-iv-sheet__x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#f3e6cf;color:#5b4636;font:700 26px/1 Nunito,sans-serif;cursor:pointer}
+.rtt-iv__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.rtt-iv__g--more{margin-top:8px}
+.rtt-iv__b,.rtt-iv__b:visited{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;padding:8px 2px;border-radius:16px;border:1px solid #ecdcc0;background:#fff;color:#2b2622!important;font:800 12.5px/1.15 Nunito,sans-serif;text-align:center;text-decoration:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rtt-iv__b:hover{border-color:#d4a017}
+.rtt-iv__i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
+@media (min-width:700px){.rtt-iv-sheet{align-items:center}.rtt-iv-sheet__b{border-radius:22px;padding:20px}}
+@media (max-width:360px){.rtt-iv__g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.rtt-iv__btn{transition:none}}
 </style>`;
 
 export const INVITE_JS = `<script id="rtt-iv-js">(function(d,w){if(w.__rttIv)return;w.__rttIv=1;
-var touch=('ontouchstart' in w)||navigator.maxTouchPoints>0;
+var touch=('ontouchstart' in w)||navigator.maxTouchPoints>0,sheet=d.querySelector('[data-iv-sheet]'),last=null;
 function ga(m,where){try{w.gtag&&w.gtag('event','share',{method:m,content_type:'guide',item_id:location.pathname,placement:where})}catch(e){}}
-function where(t){return t.closest('[data-iv-sheet]')?'sheet':'hero'}
 [].forEach.call(d.querySelectorAll('[data-iv-native]'),function(b){if(navigator.share)b.hidden=false});
 [].forEach.call(d.querySelectorAll('[data-iv-touch]'),function(b){if(!touch)b.hidden=true});
-var sheet=d.querySelector('[data-iv-sheet]'),fab=d.querySelector('[data-iv-fab]'),card=d.querySelector('section.rtt-iv'),last=null;
-function say(box,txt){var s=box&&box.querySelector('.rtt-iv__s');if(!s)return;s.textContent=txt;setTimeout(function(){s.textContent=''},4500)}
-function open(){if(!sheet)return;last=d.activeElement;sheet.hidden=false;d.documentElement.style.overflow='hidden';var b=sheet.querySelector('[data-iv-native]:not([hidden]),.rtt-iv__b');b&&b.focus();ga('open_sheet','fab')}
+function say(box,txt){var s=box&&(box.parentNode.querySelector('.rtt-iv__s')||box.querySelector('.rtt-iv__s'));if(!s)return;s.textContent=txt;setTimeout(function(){s.textContent=''},4500)}
+function native(box,where){return navigator.share({title:box.getAttribute('data-title'),text:box.getAttribute('data-text'),url:box.getAttribute('data-url')}).then(function(){ga('native',where);say(box,'Thank you for sharing.')})}
+function open(){if(!sheet)return;last=d.activeElement;sheet.hidden=false;d.documentElement.style.overflow='hidden';var b=sheet.querySelector('.rtt-iv__b:not([hidden])');b&&b.focus();ga('open_sheet','hero')}
 function close(){if(!sheet||sheet.hidden)return;sheet.hidden=true;d.documentElement.style.overflow='';last&&last.focus&&last.focus()}
-d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-iv-native],[data-iv-copy],[data-iv-to],[data-iv-more],[data-iv-fab],[data-iv-close]');
+d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-iv-open],[data-iv-native],[data-iv-copy],[data-iv-to],[data-iv-more],[data-iv-close]');
 if(!t){if(sheet&&e.target===sheet)close();return}
-var box=t.closest('[data-iv]')||t.closest('[data-iv-sheet]')&&sheet.querySelector('[data-iv]');
-if(t.hasAttribute('data-iv-fab')){e.preventDefault();open();return}
+var box=t.closest('[data-iv]');
+if(t.hasAttribute('data-iv-open')){e.preventDefault();if(navigator.share&&touch){native(t,'hero').catch(function(err){if(!err||err.name!=='AbortError')open()})}else open();return}
 if(t.hasAttribute('data-iv-close')){e.preventDefault();close();return}
-if(t.hasAttribute('data-iv-more')){e.preventDefault();var m=d.getElementById(t.getAttribute('aria-controls'));if(m){m.hidden=!m.hidden;t.setAttribute('aria-expanded',String(!m.hidden))}ga('more',where(t));return}
-if(t.hasAttribute('data-iv-to')){ga(t.getAttribute('data-iv-to'),where(t));return}
+if(t.hasAttribute('data-iv-more')){e.preventDefault();var m=d.getElementById(t.getAttribute('aria-controls'));if(m){m.hidden=!m.hidden;t.setAttribute('aria-expanded',String(!m.hidden))}ga('more','sheet');return}
+if(t.hasAttribute('data-iv-to')){ga(t.getAttribute('data-iv-to'),'sheet');return}
 e.preventDefault();
-if(t.hasAttribute('data-iv-native')){navigator.share({title:box.getAttribute('data-title'),text:box.getAttribute('data-text'),url:box.getAttribute('data-url')}).then(function(){ga('native',where(t));say(box,'Thank you for sharing.')}).catch(function(){});return}
-var u=box.getAttribute('data-copy'),msg=box.getAttribute('data-text')+' '+u;function done(){say(box,'Link copied. Paste it in a text, a group chat or a post.');ga('copy',where(t))}
+if(t.hasAttribute('data-iv-native')){native(box,'sheet').catch(function(){});return}
+var u=box.getAttribute('data-copy'),msg=box.getAttribute('data-text')+' '+u;function done(){say(box,'Link copied. Paste it in a text, a group chat or a post.');ga('copy','sheet')}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done,function(){prompt('Copy this link',u)})}else{prompt('Copy this link',u)}});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-if(fab&&card&&'IntersectionObserver' in w){fab.hidden=false;var seen=false;new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){seen=true;fab.classList.remove('is-up')}else if(seen||x.boundingClientRect.top<0){fab.classList.add('is-up')}})},{threshold:0}).observe(card)}
 })(document,window);</script>`;
 
 /* the card goes in the hero, right after the guide's title block (Squarespace's .blog-item-title, inside the banner) */
@@ -167,7 +156,7 @@ export function inviteInject(html, path) {
   const hd = out.indexOf("</head>");
   out = hd > -1 ? out.slice(0, hd) + INVITE_CSS + out.slice(hd) : INVITE_CSS + out;
   const bd = out.lastIndexOf("</body>");
-  // the floating pill and the sheet sit at the end of the body, outside the banner, so position:fixed is the screen's
+  // the sheet sits at the end of the body, outside the banner, so position:fixed is the screen's
   out = bd > -1 ? out.slice(0, bd) + float + INVITE_JS + out.slice(bd) : out + float + INVITE_JS;
   return out;
 }
