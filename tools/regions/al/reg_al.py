@@ -21,7 +21,7 @@ NAV = dict(G=G, state='Alabama',
            here=['Tuscaloosa', 'Opelika', 'Auburn', 'Dothan', 'Enterprise'],
            here_name='Tuscaloosa, East Alabama and the Wiregrass',
            weekend='/alabama-events/best-christmas-activities/this-weekend',
-           intro='Rally splits Alabama into two region guides, two city guides and this page. Pick your part of the state: each guide has every '
+           intro='We split Alabama into two region guides, two city guides and this page. Pick your part of the state: each guide has every '
                  'event we have checked there, and its weekend page shows what is on this Saturday and Sunday.',
            foot='')
 R = dict(AL, key='alabama', lat=32.8, lng=-86.8, path='/alabama-events/best-christmas-activities', name='Alabama',
