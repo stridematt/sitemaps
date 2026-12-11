@@ -12,6 +12,12 @@ export default {
   seo: "Huntsville",            // Dec 9 2026 (Search Console, 90 days): nobody searches "north alabama"; Huntsville is the searched name
   inName: "Huntsville and North Alabama",   // Dec 9 2026: the weekend H1 names both; too long for the title, which then says "Huntsville" with the dates
   say: "North Alabama", placeWord: "region",
+  // Dec 10 2026 (Matt: the Alabama SEO upgrade on every region and city guide; Search Console, 28 days): Huntsville searches name the events first (Galaxy of Lights, the Tinsel Trail, Skating in the Park, the Nutcracker), then Huntsville and Decatur parades.
+  // Descriptions name only events on this guide that run well into the season (guideSeo descTpl).
+  descTpl: ["{n} Christmas events in Huntsville, Madison, Decatur, Athens and Gadsden for {yr}{fr}, from Skating in the Park to Christmas at the Falls. Dates and prices.", "{n} Christmas events in Huntsville, Madison, Decatur and Gadsden for {yr}{fr}, with Skating in the Park and Christmas at the Falls. Dates and prices.", "{n} Christmas events in Huntsville, Madison, Decatur and Gadsden for {yr}{fr}, with dates and prices."],
+  h1Things: "Activities and Things to Do in Huntsville, Madison and Decatur",
+  foundLive: true,
+  ogImage: { url: "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,g_auto,w_1200,h_630/f_jpg,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png", w: 1200, h: 630, alt: "Rally the corgi on his Christmas train" },
   // the bottom of the guide: hotels (Stay22 map), things to book (Viator) and links to the rest of Alabama on the site
   // (region-footer.js). Every link checked live Dec 9 2026.
   footer: {
