@@ -1,0 +1,29 @@
+{
+ "st": "wy",
+ "state": "Wyoming",
+ "publish_day": "2026-12-11",
+ "neighbors": ["Colorado", "Utah", "Idaho", "Montana", "South Dakota", "Nebraska"],
+ "recheck": "recheck.json",
+ "guides": {
+  "wyoming": {
+   "file": "pages/wyoming-guide.html",
+   "path": "/wyoming-events/best-christmas-activities",
+   "head": "christmas events wyoming",
+   "wk_head": "christmas events this weekend wyoming",
+   "h1": "Christmas Events in Wyoming for Kids, Families and Couples (2026): Cheyenne, Casper, Rock Springs and Laramie"
+  }
+ },
+ "existing_heads": {
+  "christmas train wyoming": "/blog/christmas-train-ride-wyoming",
+  "christmas in the park rock springs": "/christmas-events/christmas-in-the-park-at-bunning-park-rock-springs-wy",
+  "holiday on the homestead casper": "/christmas-events/holiday-on-the-homestead-casper-wy"
+ },
+ "new_events": [],
+ "towns": ["casper", "cheyenne", "laramie", "rock-springs"],
+ "merge": {
+  "/wyoming-events/best-christmas-activities": ["cheyenne", "casper", "laramie", "rock-springs"]
+ },
+ "compare_dirs": ["tools/regions/co/pages", "tools/regions/ok/pages"],
+ "allow_magic": ["Holiday Movie Magic for Families"],
+ "allow_names": []
+}
