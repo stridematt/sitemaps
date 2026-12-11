@@ -123,6 +123,8 @@ export const FLAGSHIP_PAGES = [
   "/utah-events/best-christmas-activities",
   // Dec 10 2026: Nevada (state autopilot): the state guide (docs/nevada-regions.md)
   "/nevada-events/best-christmas-activities",
+  // Dec 10 2026: Idaho (state autopilot): the state guide (docs/idaho-regions.md)
+  "/idaho-events/best-christmas-activities",
   // Dec 10 2026: South Carolina (state autopilot): three region guides and the state guide (docs/south-carolina-regions.md)
   "/south-carolina-events/lowcountry/best-christmas-activities",
   "/south-carolina-events/grand-strand/best-christmas-activities",
@@ -144,6 +146,8 @@ export const FLAGSHIP_PAGES = [
   "/north-dakota-events/best-christmas-activities",
   // Dec 10 2026: Montana (state autopilot): the state guide (docs/montana-regions.md)
   "/montana-events/best-christmas-activities",
+  // Dec 10 2026: Wyoming (state autopilot): the state guide (docs/wyoming-regions.md)
+  "/wyoming-events/best-christmas-activities",
   // Dec 10 2026: Georgia (state autopilot): three region guides and the state guide (docs/georgia-regions.md)
   "/georgia-events/north-metro/best-christmas-activities",
   "/georgia-events/northwest-metro/best-christmas-activities",
@@ -281,6 +285,8 @@ export const FLAGSHIP_PAGES = [
   "/united-kingdom-events/sheffield/best-christmas-activities",
   "/united-kingdom-events/cardiff/best-christmas-activities",
   "/united-kingdom-events/exeter/best-christmas-activities",
+  // Dec 10 2026: Hawaii (state autopilot): the state guide, the only Hawaii guide (docs/hawaii-regions.md)
+  "/hawaii-events/best-christmas-activities",
   // Dec 10 2026: Alaska (state autopilot): the state guide, the only Alaska guide (docs/alaska-regions.md)
   "/alaska-events/best-christmas-activities",
 ];
