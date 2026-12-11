@@ -50,3 +50,13 @@ const ev = (name) => ({ "@context": "https://schema.org", "@type": "Event", name
   assert.equal(w.document.querySelector(".rpl-add--pg"), null);
   ok("no events to add: no empty gap");
 }
+
+{
+  // Dec 10 2026, Los Angeles weekend QA: TR_CSS loads below the breadcrumb on moved weekend pages and restyled it on
+  // arrival (68px to 80px, everything below moved 12px). The same breadcrumb rules now sit at the end of WK_MOBILE_CSS.
+  const { TR_WK_BC_CSS } = await import("../src/trains.js");
+  assert.ok(TR_WK_BC_CSS.startsWith(".rtt-post .rtt-wk__bc{align-items:center;column-gap:8px;row-gap:4px;"), "shared breadcrumb rules");
+  assert.match(src("trains.js"), /var TR_CSS = `<style id="rtt-tr-css">[\s\S]*\$\{TR_WK_BC_CSS\}\.rtt-tr__lede\{/, "TR_CSS uses the shared rules");
+  assert.match(src("index.js"), /var WK_MOBILE_CSS = `[^`]*\$\{TR_WK_BC_CSS\}`;/, "weekend CSS ends with them, so TR_CSS changes nothing when it arrives");
+  ok("weekend breadcrumb styled before TR_CSS arrives");
+}
