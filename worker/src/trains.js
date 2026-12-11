@@ -570,6 +570,17 @@ function trBreadcrumb(url, items) {
 }
 
 /* ---------- styles (the New York city-page look) ---------- */
+/* The weekend breadcrumb (Dec 10 2026, Los Angeles weekend QA). The same rules go into the moved weekend pages'
+   own CSS (index.js WK_MOBILE_CSS), which loads before the breadcrumb: TR_CSS loads further down those pages, with the
+   trains section, and used to restyle the breadcrumb on arrival (68px to 80px, every element below moved 12px). */
+export const TR_WK_BC_CSS = `.rtt-post .rtt-wk__bc{align-items:center;column-gap:8px;row-gap:4px;font:700 14px/1.4 "Nunito",sans-serif!important;color:#6b625b}
+.rtt-post .rtt-wk__bc>a,.rtt-post .rtt-wk__bc>span{display:inline-flex;align-items:center;min-height:32px;margin:0!important;font:inherit!important;line-height:1.4!important;vertical-align:middle}
+.rtt-post .rtt-wk__bc>span[aria-hidden]{color:#c9bfb6}
+.rtt-post .rtt-wk__bc>span[aria-current]{color:#2b2622}
+.rtt-post .rtt-wk__bc>a:hover{text-decoration:underline!important}
+.rtt-post .rtt-wk__bc a.rtt-wk__wk{min-height:30px;margin:0 0 0 4px!important;padding:0 12px;border-radius:999px;background:#fbf3e6;border:1px solid rgba(184,68,58,.25);color:#b8443a!important;font:800 13px/1 "Nunito",sans-serif!important}
+.rtt-post .rtt-wk__bc a.rtt-wk__wk:hover{background:#b8443a;color:#fff!important;text-decoration:none!important}
+`;
 var TR_CSS = `<style id="rtt-tr-css">.rtt-tr__day em{display:block;font-style:normal;font-size:11px;font-weight:600;color:#9a1f2b;margin-top:2px;line-height:1.3}.rtt-tr__day.is-sold{opacity:.55;text-decoration:line-through}.rtt-tr__px{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:15px}.rtt-tr__px th,.rtt-tr__px td{padding:9px 10px;border-bottom:1px solid #eadfcf;text-align:left;vertical-align:top}.rtt-tr__px thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6b5b4b}.rtt-tr__px td{text-align:right;font-weight:700;white-space:nowrap}.rtt-tr__px small{display:block;font-weight:400;color:#6b5b4b;font-size:12.5px}
 .rtt-tr{box-sizing:border-box;margin:0 0 26px;padding:22px 20px 18px;border-radius:20px;background:#fbf8f2;border:1px solid rgba(43,38,34,.08);font:400 16px/1.55 "Nunito",sans-serif;color:#2b2622}
 .rtt-tr *{box-sizing:border-box}
@@ -577,14 +588,7 @@ var TR_CSS = `<style id="rtt-tr-css">.rtt-tr__day em{display:block;font-style:no
 .rtt-tr__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font:700 13px/1.4 "Nunito",sans-serif;color:#6b625b}
 .rtt-post .rtt-tr__bc a,.rtt-tr__bc a{display:inline-flex;align-items:center;min-height:32px;padding:0 2px;color:#b8443a!important;text-decoration:none!important}
 .rtt-tr__bc span{display:inline-flex;align-items:center;min-height:32px}
-.rtt-post .rtt-wk__bc{align-items:center;column-gap:8px;row-gap:4px;font:700 14px/1.4 "Nunito",sans-serif!important;color:#6b625b}
-.rtt-post .rtt-wk__bc>a,.rtt-post .rtt-wk__bc>span{display:inline-flex;align-items:center;min-height:32px;margin:0!important;font:inherit!important;line-height:1.4!important;vertical-align:middle}
-.rtt-post .rtt-wk__bc>span[aria-hidden]{color:#c9bfb6}
-.rtt-post .rtt-wk__bc>span[aria-current]{color:#2b2622}
-.rtt-post .rtt-wk__bc>a:hover{text-decoration:underline!important}
-.rtt-post .rtt-wk__bc a.rtt-wk__wk{min-height:30px;margin:0 0 0 4px!important;padding:0 12px;border-radius:999px;background:#fbf3e6;border:1px solid rgba(184,68,58,.25);color:#b8443a!important;font:800 13px/1 "Nunito",sans-serif!important}
-.rtt-post .rtt-wk__bc a.rtt-wk__wk:hover{background:#b8443a;color:#fff!important;text-decoration:none!important}
-.rtt-tr__lede{margin:0 0 12px!important;font:400 17px/1.6 "Nunito",sans-serif!important;color:#2b2622}
+${TR_WK_BC_CSS}.rtt-tr__lede{margin:0 0 12px!important;font:400 17px/1.6 "Nunito",sans-serif!important;color:#2b2622}
 .rtt-tr__lede b{font-weight:800}
 .rtt-tr__who{display:grid;gap:8px;margin:0 0 14px!important;padding:0!important;list-style:none!important}
 .rtt-tr__who li{margin:0!important;padding:10px 14px!important;border-radius:14px;background:#fff;border:1px solid rgba(43,38,34,.08);font:400 15px/1.5 "Nunito",sans-serif}
