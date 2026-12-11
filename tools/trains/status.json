@@ -2312,10 +2312,10 @@
  },
  "az-cottonwood-holiday-hoedown": {
   "status": "update",
-  "tickets": "On sale: all 15 remaining nights, December 9 to 30, had tickets on the booking calendar (checked December 7, 2026)",
-  "note": "Blazin' M Ranch's FareHarbor calendar for the Holiday Hoedown. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "On sale: 13 nights left, December 12 to 30, 2026, on Blazin' M Ranch's FareHarbor booking calendar",
+  "note": "Blazin' M Ranch's FareHarbor calendar and ticket prices for the Holiday Hoedown.",
   "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-  "checked": "2026-12-07",
+  "checked": "2026-12-11",
   "tiers": [
    [
     "General Admission (13 to 64)",
@@ -2335,20 +2335,20 @@
    [
     "VIP",
     125.0,
-    "drink ticket, first in the dinner line, front seating, skip the Santa line"
+    "drink ticket, first trip through the dinner line, premium front-of-house seating, skip the line to see Santa"
    ],
    [
     "VIP Family 4-Pack",
     420.0,
-    "two VIP adults 21+ and two VIP kids 3 to 20"
+    "two VIP adults and two VIP kids (3 to 20)"
    ],
    [
     "Lap sitters (under 2)",
     0.0,
-    "free on a lap, no seat or full plate"
+    "free on a lap, no seat or plate of their own"
    ]
   ],
-  "price": "General admission $99 (13 to 64); seniors, military, veterans, teachers and first responders $89; kids 2 to 12 $49; VIP $125; VIP Family 4-Pack $420; under 2 free on a lap. Taxes and fees included.",
+  "price": "General admission $99 (13 to 64); seniors, military, veterans, teachers and first responders $89; kids 2 to 12 $49; VIP $125; VIP Family 4-Pack $420; under 2 free on a lap. Prices include all taxes and fees.",
   "price_low": 49,
   "price_high": 420
  },
@@ -3360,8 +3360,8 @@
   "tickets": "Nearly sold out: on December 8 only the 10 am and 1 pm trains on December 9 still had seats left; every train from December 10 to 30 was sold out (checked December 8, 2026)",
   "season": "November 27 to December 30, 2026, up to seven trains a day, no trains December 24 and 25; December 3 trains leave from the Fort Worth Stockyards",
   "about": [
-   "Grapevine calls itself the Christmas Capital of Texas, and its city-owned railroad runs its own trademarked holiday train, Santa\u2019s North Pole Express. It is not a Polar Express ride, which is a good thing if your kids get antsy: the trip is about 45 minutes out and back from the 1888 Cotton Belt depot.",
-   "Seats sell by the bench, two people per bench, so a family of four buys two. On Friday to Sunday nights in December, historic Main Street is closed to cars for the Christmas market, so follow the city\u2019s parking signs and arrive early. On December 3 only, the train starts at the Fort Worth Stockyards."
+   "Grapevine calls itself the Christmas Capital of Texas, and its city-owned railroad runs its own trademarked holiday train, Santa’s North Pole Express. It is not a Polar Express ride, which is a good thing if your kids get antsy: the trip is about 45 minutes out and back from the 1888 Cotton Belt depot.",
+   "Seats sell by the bench, two people per bench, so a family of four buys two. On Friday to Sunday nights in December, historic Main Street is closed to cars for the Christmas market, so follow the city’s parking signs and arrive early. On December 3 only, the train starts at the Fort Worth Stockyards."
   ],
   "note": "Timetable from the railroad's North Pole Express dates page; booking state from the TicketLine calendar on December 8, 2026."
  },

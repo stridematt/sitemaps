@@ -460,56 +460,54 @@
   "book": "https://www.zeffy.com/en-US/ticketing/christmas-at-the-crossing-2"
  },
  "az-cottonwood-holiday-hoedown": {
-  "lede": "Blazin' M Ranch in Cottonwood turns its dinner show into a Christmas night: the gates open at 5:00 pm, families ride the ranch's Christmas Train past holiday lights and displays, stop to hand-feed the Highland cows, and visit the petting zoo and Santa before a BBQ dinner and a live holiday comedy show. It all comes on one ticket at the ranch's regular dinner show price.",
+  "lede": "Blazin' M Ranch in Cottonwood turns its dinner show into a Christmas night: doors open at 5:00 pm, families ride the ranch's Christmas Train past holiday lights, stop to hand-feed the Highland cows and petting zoo animals, then visit Santa before a hearty Western BBQ dinner and a holiday musical comedy show. It all comes on one ticket.",
   "sections": [
    {
     "h": "How the evening runs",
     "p": [
-     "The Christmas Train is a ride around the ranch grounds rather than a trip on a railroad line, and it comes first, at the 5:00 pm gate opening. The Old West courtyard is open at the same time, and axe throwing, the mechanical bull and the shooting gallery are included in the ticket, along with the hand-carved miniatures of the Wood-n-West Gallery.",
-     "Dinner is at 6:30 pm in the climate-controlled dinner barn, served on tin plates: BBQ chicken and baby back ribs, cowboy beans, mashed potatoes and gravy, prickly pear coleslaw, biscuits with butter and honey, dessert, and lemonade, iced tea or coffee. The holiday show starts at 7:30 pm, and the night ends around 8:45."
+     "The Christmas Train is a ride around the ranch grounds, and it comes first, soon after doors open at 5:00 pm. The train loops past holiday lights and stops so you can hand-feed the Highland cows and the petting zoo animals. Then comes Santa: the visit is free, and official photos cost extra.",
+     "The ticket also covers 9-hole putt-putt, a 10-minute \"Rob the Bank\" escape room, the petting zoo, a shooting gallery and axe throwing. The night finishes with a hearty Western BBQ dinner with chicken, pulled pork and sides, and a holiday musical comedy show. The whole evening runs about three and a half hours."
     ]
    },
    {
     "h": "Dates and tickets",
     "p": [
-     "The Holiday Hoedown runs on 22 nights from November 27 to December 30, 2026. The nights left after December 4 are December 5, 9 and 12, every night from December 16 to 23, and December 26 to 30, and all of them had seats when we checked.",
-     "Tickets are $99 for adults 13 to 64, $89 for seniors 60 and up, military and veterans, and $49 for children 3 to 12, with taxes and fees included. VIP seats with front row seating and an early dinner are $125. Children 2 and under are free on a lap but do not get their own plate or seat."
+     "13 nights are left: December 12, every night from December 17 to 23, and December 26 to 30, 2026, with doors opening at 5:00 pm each night.",
+     "General admission (13 to 64) is $99. Seniors, military, veterans, teachers and first responders pay $89, and kids 2 to 12 pay $49. VIP is $125 and adds a drink ticket, your first trip through the dinner line, premium front-of-house seating and skipping the line to see Santa. The VIP Family 4-Pack is $420 for two VIP adults and two VIP kids (3 to 20). Children under 2 are free on a lap but do not get their own seat or plate. Prices include all taxes and fees."
     ]
    },
    {
     "h": "Changes and refunds",
     "p": [
-     "The ranch does not refund tickets unless you buy trip protection. You can change the date or remove guests up to 24 hours before your booking; inside that window a change costs $10 a booking."
+     "Tickets are non-refundable unless you add Trip Protection. You can change your date or remove guests more than 24 hours before your visit for a $10 rebooking fee. No refunds, changes or rebooking within 24 hours of your reservation."
     ]
    }
   ],
   "qa": [
    [
     "When is the Blazin' M Ranch Holiday Hoedown in 2026?",
-    "Still to come: December 9, 12, 16 to 23 and 26 to 30, 2026, with gates opening at 5:00 pm at 1875 Mabery Ranch Road, Cottonwood, Arizona. Every one of those nights had tickets on December 7."
+    "13 nights are left: December 12, 17 to 23 and 26 to 30, 2026, with doors opening at 5:00 pm at 1875 Mabery Ranch Road, Cottonwood, Arizona."
    ],
    [
     "How much is the Holiday Hoedown at Blazin' M Ranch?",
-    "$99 for adults 13 to 64, $89 for seniors, military, veterans, teachers and first responders, and $49 for kids 2 to 12, taxes and fees included. Children under 2 are free on a lap. VIP is $125, or $420 for a VIP family 4-pack of two adults and two kids."
+    "$99 for general admission (13 to 64), $89 for seniors, military, veterans, teachers and first responders, and $49 for kids 2 to 12. Children under 2 are free on a lap. VIP is $125, or $420 for a VIP Family 4-Pack of two VIP adults and two VIP kids. Prices include all taxes and fees."
    ],
    [
     "Is Santa at the Blazin' M Ranch Holiday Hoedown?",
-    "Yes. The Christmas Train ride ends with a visit to the petting zoo and Santa before dinner."
+    "Yes. After the Christmas Train ride, families visit Santa before dinner. The visit is free; official photos cost extra."
    ],
    [
     "How long is the Holiday Hoedown?",
-    "About three and a half hours, from 5:00 pm to around 8:45 pm."
+    "About three and a half hours, starting when doors open at 5:00 pm."
    ]
   ],
-  "teaser": "A ranch Christmas night in Cottonwood: a Christmas Train ride past the lights, Santa, Highland cows, a BBQ dinner and a holiday comedy show, all on one ticket. From $49 for children.",
+  "teaser": "A ranch Christmas night in Cottonwood: a Christmas Train ride past the lights, Highland cows, a Santa visit, a BBQ dinner and a holiday comedy show, all on one ticket. From $49 for kids.",
   "sources": [
    "https://fareharbor.com/embeds/book/blazinm/items/767828/",
-   "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/",
    "https://fareharbor.com/embeds/book/blazinm/items/767828/?full-items=yes&flow=no",
-   "https://blazinm.com/",
    "https://blazinm.com/holiday-hoedown-2026-dinner-show-christmas-train-santa/"
   ],
-  "checked": "2026-12-04",
+  "checked": "2026-12-11",
   "media": {
    "credit": "Blazin' M Ranch",
    "credit_url": "https://blazinm.com/",
@@ -571,8 +569,8 @@
   },
   "seats": {
    "title": "Which tickets to book",
-   "note": "Ticket types and prices on Blazin' M Ranch's FareHarbor booking page (checked December 7, 2026). Prices include all taxes and fees.",
-   "lap": "Children under 2 are free on a lap but do not get their own seat or a full plate of food.",
+   "note": "Ticket types and prices on Blazin' M Ranch's FareHarbor booking page. Prices include all taxes and fees.",
+   "lap": "Children under 2 are free on a lap but do not get their own seat or plate.",
    "cards": [
     {
      "name": "VIP",
@@ -581,13 +579,13 @@
      "each_label": "per person",
      "badge": "Shortest lines",
      "top": true,
-     "who": "For families who want to skip the line to see Santa and get front seats for the show; the Family 4-Pack covers two adults and two kids for $420.",
+     "who": "For families who want to skip the line to see Santa and sit up front for the show; the VIP Family 4-Pack covers two VIP adults and two VIP kids for $420.",
      "facts": [
       "Skip the line to see Santa",
       "First trip through the dinner line",
-      "Front-of-house seats for the show",
+      "Premium front-of-house seating",
       "A drink ticket",
-      "Family 4-Pack: 2 adults 21+ and 2 kids 3 to 20 for $420"
+      "VIP Family 4-Pack: 2 VIP adults and 2 VIP kids (3 to 20) for $420"
      ]
     },
     {
@@ -597,7 +595,7 @@
      "child": 49,
      "child_ages": "2 to 12",
      "badge": "Lowest price",
-     "who": "Everything at the Hoedown: the Christmas Train, Santa, the Western town activities, BBQ dinner and the holiday show.",
+     "who": "Everything at the Hoedown: the Christmas Train, the Santa visit, putt-putt, the escape room, petting zoo, shooting gallery, axe throwing, BBQ dinner and the holiday show.",
      "facts": [
       "Seniors, military, veterans, teachers and first responders $89",
       "Visiting Santa is free; official photos cost extra"
@@ -607,13 +605,13 @@
   },
   "expect": {
    "title": "What to expect",
-   "intro": "A Holiday Hoedown night in order, from the ranch's booking page.",
+   "intro": "A Holiday Hoedown night in order, from Blazin' M Ranch's booking page.",
    "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/?full-items=yes&flow=no",
    "steps": [
     {
      "when": "Before you go",
      "h": "Dress for the cold",
-     "p": "The Christmas Train ride is outdoors and the ranch gets chilly in December, so bring warm layers. Tickets cannot be refunded unless you add trip protection."
+     "p": "The Christmas Train ride is outdoors and the ranch gets chilly in December, so bring warm layers. Tickets are non-refundable unless you add Trip Protection. You can change your date or remove guests more than 24 hours before your visit for a $10 rebooking fee. No refunds, changes or rebooking within 24 hours of your reservation."
     },
     {
      "when": "When doors open",
@@ -632,12 +630,12 @@
     },
     {
      "when": "Dinner and show",
-     "h": "BBQ dinner, then the holiday comedy",
-     "p": "The night finishes with a Western BBQ dinner and a holiday musical comedy show with sing-along Christmas songs. The whole evening runs about three and a half hours."
+     "h": "BBQ dinner, then the holiday show",
+     "p": "The night finishes with a hearty Western BBQ dinner with chicken, pulled pork and sides, and a holiday musical comedy show. The whole evening runs about three and a half hours."
     }
    ]
   },
-  "share_pitch": "A Christmas night at a Cottonwood ranch: a train ride past holiday lights with a stop to feed Highland cows, a visit with Santa, a BBQ dinner and a holiday comedy show.",
+  "share_pitch": "A Christmas night at a Cottonwood ranch: a train ride past holiday lights with a stop to feed Highland cows, a Santa visit, a BBQ dinner and a holiday comedy show.",
   "lightframe": true,
   "seo": {
    "why": "Search Console, last 90 days: the only query is cottonwood christmas train (6 impressions, 2 clicks, position 3.2), so titles lead with it and add the event's name, Holiday Hoedown.",
@@ -646,7 +644,8 @@
     "Cottonwood Christmas Train {year}: Blazin' M Holiday Hoedown",
     "Holiday Hoedown {year}: Blazin' M Ranch Christmas Train"
    ],
-   "lead": "A Christmas train ride, Santa, BBQ dinner and a holiday show at Blazin' M Ranch."
+   "lead": "A Christmas train ride, Santa visit, BBQ dinner and holiday comedy show at Blazin' M Ranch, Cottonwood, AZ.",
+   "count": "night"
   }
  }
 }
