@@ -11998,6 +11998,14 @@ guardMerge("wv", {
 }, "west-virginia", "/west-virginia-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/west-virginia-events/best-christmas-activities": "West Virginia" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:west-virginia|"));   // West Virginia's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Maine in one pass; docs/maine-regions.md): every Maine town page goes to the Maine state
+   guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/maine goes there too. "-me" is also
+   Montenegro; guardMerge names exact Maine town paths. Kept apart from the other states' blocks so state branches merge cleanly. */
+guardMerge("me", {
+  "/maine-events/best-christmas-activities": ["bangor", "boothbay", "kittery", "portland"]
+}, "maine", "/maine-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/maine-events/best-christmas-activities": "Maine" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:maine|"));   // Maine's guide took in its town pages (crumbTidy)
 /* Dec 10 2026 (Matt, state autopilot, Vermont in one pass; docs/vermont-regions.md): every Vermont town page goes to the Vermont
    state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/vermont goes there too. Kept apart
    from the other states' blocks so concurrent state branches merge cleanly. */

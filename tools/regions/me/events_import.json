@@ -1,0 +1,518 @@
+{
+"/maine-events/best-christmas-activities": [
+{
+"slug": "gardens-aglow-boothbay-me",
+"raw_name": "Gardens Aglow",
+"town": "Boothbay",
+"tag": "Holiday lights",
+"venue": "Coastal Maine Botanical Gardens",
+"street": "105 Botanical Gardens Drive",
+"loc": "Boothbay",
+"zip": "04537",
+"d": [
+[
+"2026-11-14",
+"16:00",
+"",
+"2027-01-02"
+]
+],
+"when": "Saturday, November 14, 2026 to Saturday, January 2, 2027, 4 to 9 pm",
+"cost": "Adults $20 to $28, seniors and veterans $18 to $26, children $10 to $18 depending on date",
+"free": false,
+"ages": "All ages",
+"body": [
+"It runs November 14, 2026 to January 2, 2027, Thursday to Sunday plus select dates, from 4 to 9 pm, and is closed Thanksgiving, Christmas Eve, Christmas Day and New Year&rsquo;s Day.",
+"The route is about 1 mile of lighted pathways and most guests spend around two hours. Tickets must be bought in advance online or by phone at (207) 633-8000; non-ticketholders are turned away. Two of the Gardens&rsquo; giant trolls, Roskva and Lilja, can be found in the woods."
+],
+"tip": "Arrive within 15 minutes of your ticket time and dress for an outdoor walk; restrooms open at 3:45 pm.",
+"host": [
+"Coastal Maine Botanical Gardens",
+"https://www.mainegardens.org/gardens-aglow/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Gardens Aglow in Boothbay",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "105 Botanical Gardens Drive, Boothbay, ME 04537",
+"from": "/christmas-events/boothbay-me"
+},
+{
+"slug": "gingerbread-spectacular-boothbay-harbor-me",
+"raw_name": "Gingerbread Spectacular",
+"town": "Boothbay Harbor",
+"tag": "Holiday show",
+"venue": "The Opera House at Boothbay Harbor",
+"street": "86 Townsend Avenue",
+"loc": "Boothbay Harbor",
+"zip": "04538",
+"d": [
+[
+"2026-12-11",
+"",
+"",
+""
+],
+[
+"2026-12-12",
+"10:00",
+"16:00",
+""
+],
+[
+"2026-12-13",
+"11:00",
+"15:00",
+""
+]
+],
+"when": "2026: Fri Dec 11 from 5:30 pm, Sat Dec 12 10 am to 4 pm, Sun Dec 13 11 am to 3 pm",
+"cost": "Free, donations welcome",
+"free": true,
+"ages": "All ages",
+"body": [
+"It opens with an evening kick-off party Friday at 5:30 pm, then runs Saturday 10 am to 4 pm and Sunday 11 am to 3 pm.",
+"Visitors walk among gingerbread houses and castles made by local builders, and judges award prizes such as Most Spectacular, Best Holiday Spirit and Best Representation of a Local Landmark. Admission is free with donations welcome, and the Friends&rsquo; Holiday Bake Sale opens Friday night."
+],
+"tip": "Saturday or Sunday daytime suits young kids best; Friday night is a party with a bar and dancing.",
+"host": [
+"The Opera House at Boothbay Harbor",
+"https://www.boothbayharbor.com/event/annual-gingerbread-spectacular-the-opera-house/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Gingerbread Spectacular in Boothbay Harbor",
+"ty": "show crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "86 Townsend Avenue, Boothbay Harbor, ME 04538",
+"from": "/christmas-events/boothbay-me"
+},
+{
+"slug": "holiday-potluck-and-carol-sing-boothbay-harbor-me",
+"raw_name": "Holiday Potluck and Carol Sing",
+"town": "Boothbay Harbor",
+"tag": "Holiday treats",
+"venue": "The Opera House at Boothbay Harbor",
+"street": "86 Townsend Avenue",
+"loc": "Boothbay Harbor",
+"zip": "04538",
+"d": [
+[
+"2026-12-16",
+"18:00",
+"19:30",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 6 to 7:30 pm",
+"cost": "No tickets required",
+"free": true,
+"ages": "All ages",
+"body": [
+"Doors open at 5:45 pm, dinner is at 6 pm and the music runs from about 6:30 to 7:30 pm.",
+"Bring a main, salad or side dish (no desserts) plus a sturdy plate and utensils. No tickets or reservations are needed, and drinks are sold at a cash bar."
+],
+"tip": "Bring a main, salad or side dish plus your own plate and utensils; no desserts.",
+"host": [
+"The Opera House at Boothbay Harbor",
+"https://www.boothbayharbor.com/event/holiday-potluck-carol-singing-the-opera-house/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Potluck and Carol Sing in Boothbay Harbor",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "86 Townsend Avenue, Boothbay Harbor, ME 04538",
+"from": "/christmas-events/boothbay-me"
+},
+{
+"slug": "santa-and-friends-storytime-boothbay-harbor-me",
+"raw_name": "Santa and Friends Storytime",
+"town": "Boothbay Harbor",
+"tag": "Holiday story time",
+"venue": "Boothbay Harbor Memorial Library, Boothbay Harbor Memorial Library",
+"street": "Boothbay Harbor",
+"loc": "Boothbay Harbor",
+"zip": "04538",
+"d": [
+[
+"2026-12-12",
+"14:00",
+"",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2 pm",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"It is a Boothbay Lights signature event.",
+"North Pole friends, Santa and Mrs. Claus share festive favorite stories in person, and the reading is also streamed on the Boothbay Harbor Chamber Facebook page."
+],
+"tip": "If you cannot make it in person, the storytime streams on the Boothbay Harbor Chamber Facebook page.",
+"host": [
+"Boothbay Harbor Memorial Library",
+"https://www.boothbayharbor.com/event/santa-storytime-the-boothbay-harbor-memorial-library/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Santa and Friends Storytime in Boothbay Harbor",
+"ty": "santa crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "Boothbay Harbor, ME 04538",
+"from": "/christmas-events/boothbay-me"
+},
+{
+"slug": "winter-solstice-lantern-walk-boothbay-harbor-me",
+"raw_name": "Winter Solstice Lantern Walk",
+"town": "Boothbay Harbor",
+"tag": "Holiday lights",
+"venue": "Oak Point Farm",
+"street": "Boothbay Region Land Trust, 60 Samoset Road",
+"loc": "Boothbay Harbor",
+"zip": "04538",
+"d": [
+[
+"2026-12-21",
+"16:00",
+"19:00",
+""
+]
+],
+"when": "Monday, December 21, 2026, 4 to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Families can arrive anytime between 4 and 7 pm.",
+"Lanterns line a half mile universal access trail around a freshwater pond, through field and forest, with views of a tidal cove. Staff run a fire pit warming station and hot beverage bar, and the event is free."
+],
+"tip": "The trail is universal access, so a stroller can come along; bundle up.",
+"host": [
+"Boothbay Region Land Trust",
+"https://www.boothbayharbor.com/event/winter-solstice-lantern-walk-w-brlt/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Winter Solstice Lantern Walk in Boothbay Harbor",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Boothbay Region Land Trust, 60 Samoset Road, Boothbay Harbor, ME 04538",
+"from": "/christmas-events/boothbay-me"
+},
+{
+"slug": "camp-encore-jingle-bell-jubilee-kittery-me",
+"raw_name": "Camp ENCORE! Jingle Bell Jubilee",
+"town": "Kittery",
+"tag": "Holiday show",
+"venue": "Kittery Dance Hall",
+"street": "7 Walker St",
+"loc": "Kittery",
+"zip": "03904",
+"d": [
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-13",
+"",
+"",
+""
+]
+],
+"when": "Sat December 12 (1 pm), Sun December 13 (10 am) and Sun December 13 (1 pm), 2026 (Three performances: Saturday at 1:00 p.m., Sunday at 10:00 a.m. and 1:00 p.m. The page gives no end times.)",
+"cost": "$20 adults, $12 kids and students 12 and under",
+"free": false,
+"ages": "All ages",
+"body": [
+"The campers are ages 6 to 17, and the show doubles as a fundraiser for the camp and the Arts Festival.",
+"There are three performances at the Kittery Dance Hall, 7 Walker Street: Saturday, December 12, 2026 at 1:00 p.m., and Sunday, December 13 at 10:00 a.m. and 1:00 p.m. Tickets are $20 for adults and $12 for kids and students 12 and under, reserved through the Make a Reservation button on the festival&rsquo;s page."
+],
+"tip": "The Sunday 10:00 a.m. show is the only morning performance, which makes it the easiest fit for little ones who still nap after lunch. Reserve ahead through the festival&rsquo;s page, since the listing sends everyone there for tickets.",
+"host": [
+"Prescott Park Arts Festival",
+"https://www.prescottpark.org/event/camp-encore-jingle-bell-jubilee-2026-2"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Camp ENCORE. Jingle Bell Jubilee in Kittery",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "7 Walker St, Kittery, ME 03904",
+"from": "/christmas-events/kittery-me"
+},
+{
+"slug": "family-movie-and-pizza-night-home-alone-kittery-me",
+"raw_name": "Family Movie & Pizza Night: 'Home Alone'",
+"town": "Kittery",
+"tag": "Holiday event",
+"venue": "Rice Public Library (Community Room)",
+"street": "8 Wentworth St",
+"loc": "Kittery",
+"zip": "03904",
+"d": [
+[
+"2026-12-16",
+"18:00",
+"20:00",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 6 to 8 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Children and families, everyone welcome",
+"body": [
+"The film is rated PG and runs 1 hour 43 minutes.",
+"It takes place on Wednesday, December 16, 2026, from 6:00 to 8:00 p.m. at 8 Wentworth Street. Registration is required and closes at 6:00 p.m. that day. The library asks families to sign up so there is enough pizza, and its listing shows no charge."
+],
+"tip": "It is a school night and the film alone fills most of the two hours, so plan on a late bedtime. Register every family member who will eat, since the pizza order is based on the sign-up count.",
+"host": [
+"Rice Public Library",
+"https://ricepl.librarycalendar.com/event/family-movie-pizza-night-tbd-11557"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Movie &amp; Pizza Night: &rsquo;Home Alone&rsquo; in Kittery",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "8 Wentworth St, Kittery, ME 03904",
+"from": "/christmas-events/kittery-me"
+},
+{
+"slug": "prelude-family-street-festival-kennebunkport-me",
+"raw_name": "Prelude Family Street Festival",
+"town": "Kennebunkport",
+"tag": "Holiday parade",
+"venue": "Dock Square",
+"street": "Dock Square",
+"loc": "Kennebunkport",
+"zip": "04046",
+"d": [
+[
+"2026-12-11",
+"16:00",
+"",
+""
+]
+],
+"when": "Friday, December 11, 2026, 4 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Strolling carolers, live music and food vendors fill the route, and there is ice carving to watch.",
+"The same evening the schedule lists a tree lighting ceremony in Dock Square at 5:30 pm with caroling, and a Christmas fireworks display at 6:15 pm. The street festival is described as family friendly."
+],
+"tip": "Parking is limited when streets close, so walk in from a distance if possible.",
+"host": [
+"Kennebunkport Christmas Prelude",
+"https://christmasprelude.com/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Prelude Family Street Festival in Kennebunkport",
+"ty": "parade",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Dock Square, Kennebunkport, ME 04046",
+"from": "/christmas-events/portland-me"
+},
+{
+"slug": "storybook-christmas-at-kennebunkport-conservation-trust-me",
+"raw_name": "Storybook Christmas at Kennebunkport Conservation Trust",
+"town": "Kennebunkport",
+"tag": "Story time with Santa",
+"venue": "Kennebunkport Conservation Trust",
+"street": "57 Gravelly Brook Road",
+"loc": "Kennebunkport",
+"zip": "04046",
+"d": [
+[
+"2026-12-10",
+"16:00",
+"18:00",
+""
+]
+],
+"when": "Thursday, December 10, 2026, 4 to 6 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children",
+"body": [
+"Santa reads &rsquo;Twas the Night Before Christmas, and free cocoa is served near the fire.",
+"Downstairs, helpers guide children through decorating cookies to take home. The page also mentions plenty of chances for holiday photos. Admission is free, and the event runs from 4 to 6 pm on a Thursday afternoon."
+],
+"tip": "The lodge is on a country road, so allow extra time for the drive.",
+"host": [
+"Kennebunkport Christmas Prelude",
+"https://christmasprelude.com/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Storybook Christmas at Kennebunkport Conservation Trust",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "57 Gravelly Brook Road, Kennebunkport, ME 04046",
+"from": "/christmas-events/portland-me"
+},
+{
+"slug": "the-pigeon-gets-a-big-time-holiday-extravaganza-portland-me",
+"raw_name": "The Pigeon Gets a Big Time Holiday Extravaganza!",
+"town": "Portland",
+"tag": "Holiday show",
+"venue": "Maddy's Theatre at the Children's Museum & Theatre of Maine",
+"street": "250 Thompson's Point Road",
+"loc": "Portland",
+"zip": "04102",
+"d": [
+[
+"2026-12-05",
+"",
+"",
+"2026-12-30"
+],
+[
+"2026-12-12",
+"",
+"",
+""
+],
+[
+"2026-12-19",
+"",
+"",
+""
+]
+],
+"when": "Saturday, December 5, 2026 to Wednesday, December 30, 2026",
+"cost": "$25 per person",
+"free": false,
+"ages": "Children and families of all abilities",
+"body": [
+"The Children&rsquo;s Museum &amp; Theatre of Maine puts on The Pigeon Gets a Big Time Holiday Extravaganza in Maddy&rsquo;s Theatre at Thompson&rsquo;s Point, with Saturday, December 5 shows listed at 11 a.m. and 2:30 p.m. It is a musical built from Mo Willems&rsquo; characters: the Unlimited Squirrels, Elephant and Piggie, and a Pigeon who may run all the way to the North Pole for the greatest gift ever.",
+"Tickets are $25, and members get $5 off per ticket. The run time is an estimated 75 minutes with no intermission. Show your theatre ticket at the front desk for a discount on same-day museum admission. The lobby opens 30 minutes before curtain and doors open 15 minutes before."
+],
+"tip": "Check the host&rsquo;s page for the latest times before you go.",
+"host": [
+"Children&rsquo;s Museum &amp; Theatre of Maine",
+"https://www.kitetails.org/the-pigeon-holiday-extravaganza"
+],
+"checked": "2026-11-28",
+"ld_free": false,
+"n": "The Pigeon Gets a Big Time Holiday Extravaganza. in Portland",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "250 Thompson's Point Road, Portland, ME 04102",
+"from": "/christmas-events/portland-me"
+},
+{
+"slug": "the-polar-express-train-ride-portland-me",
+"raw_name": "The Polar Express Train Ride",
+"town": "Portland",
+"tag": "Holiday event",
+"venue": "Ocean Gateway Terminal",
+"street": "65 Thames St",
+"loc": "Portland",
+"zip": "04101",
+"d": [
+[
+"2026-11-20",
+"16:00",
+"",
+""
+],
+[
+"2026-11-21",
+"14:45",
+"",
+""
+],
+[
+"2026-11-22",
+"13:30",
+"",
+""
+],
+[
+"2026-11-27",
+"14:45",
+"",
+""
+],
+[
+"2026-11-28",
+"14:45",
+"",
+""
+],
+[
+"2026-11-29",
+"13:30",
+"",
+""
+],
+[
+"2026-12-04",
+"16:00",
+"",
+""
+],
+[
+"2026-12-05",
+"14:45",
+"",
+""
+],
+[
+"2026-12-06",
+"13:30",
+"",
+""
+],
+[
+"2026-12-10",
+"16:00",
+"",
+""
+],
+[
+"2026-12-11",
+"16:00",
+"",
+""
+],
+[
+"2026-12-12",
+"14:45",
+"",
+""
+]
+],
+"when": "Friday, November 20, 2026, 4 pm; Saturday, November 21, 2026, 2:45 pm; Sunday, November 22, 2026, 1:30 pm; Friday, November 27, 2026, 2:45 pm; Saturday, November 28, 2026, 2:45 pm; Sunday, November 29, 2026, 1:30 pm",
+"cost": "$37 to $111 per ticket, depending on class",
+"free": false,
+"ages": "All ages",
+"body": [
+"Families start in the decorated Ocean Gateway Terminal on Portland&rsquo;s waterfront, where live actors set the scene before everyone boards nine historic coaches for a round trip to the North Pole. A diesel locomotive moves the train while The Polar Express story is told, chefs pour hot chocolate and hand out cookies, and Santa&rsquo;s elves lead carols on the way back. At the North Pole, Santa and his helpers climb aboard and give every child the first gift of Christmas, a silver sleigh bell.",
+"Trains run on select dates from Friday, November 20 through Monday, December 28, 2026, with three to five departures on each listed day. Coach is $35 on general admission benches, First Class is $65 with reserved padded seats in a restored turn of the century car and a ceramic mug, and Presidential Class is $105 with cushioned armchairs, a mug and a Santa signed copy of the book for each group of four. Peak departures cost $5 more. Tickets cannot be refunded or exchanged, and the ride is the largest annual fundraiser for the nonprofit Maine Narrow Gauge Railroad Company and Museum."
+],
+"tip": "Trains leave exactly at the listed time, so have your whole party at the terminal well before departure. A couple of Saturday departures already show as sold out, so book weekend seats early.",
+"host": [
+"Maine Narrow Gauge Railroad Company &amp; Museum",
+"https://mainenarrowgauge.org/events/category/series/2026-the-polar-express-train-ride/maine-narrow-gauge-railroad/portland-maine/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "The Polar Express Train Ride in Portland",
+"ty": "train",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "65 Thames St, Portland, ME 04101",
+"from": "/christmas-events/portland-me"
+}
+]
+}

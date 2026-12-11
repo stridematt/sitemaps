@@ -230,6 +230,7 @@ import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
 import wyomingWy from "./wyoming-wy.js";
 import westVirginiaWv from "./west-virginia-wv.js";
+import maineMe from "./maine-me.js";
 import vermontVt from "./vermont-vt.js";
 import mississippiMs from "./mississippi-ms.js";
 import newMexicoNm from "./new-mexico-nm.js";
@@ -475,5 +476,7 @@ WK_CITIES.push(delawareDe);
 WK_CITIES.push(rhodeIslandRi);
 // Dec 10 2026: the West Virginia state guide (docs/west-virginia-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(westVirginiaWv);
+// Dec 10 2026: the Maine state guide (docs/maine-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(maineMe);
 // Dec 10 2026: the Vermont state guide (docs/vermont-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(vermontVt);
