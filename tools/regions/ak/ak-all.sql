@@ -1,0 +1,156 @@
+-- Alaska (state autopilot, one pass), Dec 10 2026: one file. The merge comes first (town pages become 'gone' before the
+-- guide rows go in), so no guide row is skipped by pg_one_live_city. Alaska has one guide, the state guide, which takes all
+-- 10 town pages and /christmas-events/alaska. No new event pages. Then the guide rows and listings, then the free flags.
+
+-- Town pages and their events move to their guides (Dec 9 2026, state autopilot). Written by tools/regions/mk_merge_sql.py from ak/split.json.
+-- Events: city_path points at the guide; listings are copied to the guide (the town rows stay); town rows become 'gone'.
+-- /alaska-events/best-christmas-activities
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/anchorage-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/anchorage-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/anchorage-ak' AND status='live';
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/eagle-river-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/eagle-river-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/eagle-river-ak' AND status='live';
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/fairbanks-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/fairbanks-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/fairbanks-ak' AND status='live';
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/girdwood-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/girdwood-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/girdwood-ak' AND status='live';
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/juneau-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/juneau-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/juneau-ak' AND status='live';
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/kenai-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/kenai-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/kenai-ak' AND status='live';
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/kodiak-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/kodiak-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/kodiak-ak' AND status='live';
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/palmer-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/palmer-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/palmer-ak' AND status='live';
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/seward-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/seward-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/seward-ak' AND status='live';
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND city_path='/christmas-events/wasilla-ak';
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) SELECT '/alaska-events/best-christmas-activities', event_slug, first_seen, seen_at FROM page_listings WHERE city_path='/christmas-events/wasilla-ak';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/wasilla-ak' AND status='live';
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE kind='city' AND path='/christmas-events/alaska' AND status='live';
+-- Colony Christmas in Palmer had no city_path (Minnesota lesson): it points at the guide too
+UPDATE pages SET city_path='/alaska-events/best-christmas-activities' WHERE kind='event' AND slug='colony-christmas-palmer-ak' AND city_path IS NULL;
+
+-- Alaska: region guide rows, new events and listings (2026-12-10). Generated by tools/regions/va/mk_region_sql.py; nothing deleted.
+INSERT OR IGNORE INTO places(place_id,kind,name,country_iso2,subdivision_iso,parent_id,slug,lat,lng) VALUES('US-AK/alaska','city','Alaska','US','US-AK','US-AK','alaska',61.4,-149.6);
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('alaska-ak','city','en','Alaska','gone','move','US-AK/alaska','christmas-events','/christmas-events/alaska-ak','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
+INSERT OR IGNORE INTO pages(slug,kind,lang,title,status,origin,place_id,folder,path,role,added_at,seen_at) VALUES('alaska-events/best-christmas-activities','city','en','Alaska','live','move','US-AK/alaska','alaska-events','/alaska-events/best-christmas-activities','main',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'));
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','an-alaskan-holiday-featuring-the-land-of-the-sweets-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','an-alaskan-holiday-featuring-the-land-of-the-sweets-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','anchorage-concert-chorus-family-holiday-pops-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','anchorage-concert-chorus-family-holiday-pops-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','brighter-winter-nights-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','brighter-winter-nights-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','christmas-for-the-animals-artisans-bazaar-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','christmas-for-the-animals-artisans-bazaar-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','downtown-anchorage-new-years-eve-celebration-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','downtown-anchorage-new-years-eve-celebration-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','noon-years-eve-dance-party-at-loussac-library-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','noon-years-eve-dance-party-at-loussac-library-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','photos-with-santa-and-mrs-claus-at-hotel-captain-cook-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','photos-with-santa-and-mrs-claus-at-hotel-captain-cook-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','solstice-tree-tour-a-decade-of-lights-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','solstice-tree-tour-a-decade-of-lights-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','take-a-photo-with-santa-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','take-a-photo-with-santa-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','the-north-pole-express-christmas-lights-tour-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','the-north-pole-express-christmas-lights-tour-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','the-nutcracker-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','the-nutcracker-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','winter-solstice-festival-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','winter-solstice-festival-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','zoo-lights-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','zoo-lights-anchorage-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','community-christmas-concert-in-eagle-river-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','community-christmas-concert-in-eagle-river-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','ice-lantern-making-at-eagle-river-nature-center-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','ice-lantern-making-at-eagle-river-nature-center-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','a-christmas-carol-at-fairbanks-drama-association-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','a-christmas-carol-at-fairbanks-drama-association-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','jingle-jamboree-winter-wonderland-at-fairbanks-childrens-museum-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','jingle-jamboree-winter-wonderland-at-fairbanks-childrens-museum-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','visit-santa-at-santa-claus-house-north-pole-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','visit-santa-at-santa-claus-house-north-pole-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','winter-solstice-festival-fairbanks-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','winter-solstice-festival-fairbanks-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','elf-tales-storybook-sessions-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','elf-tales-storybook-sessions-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','frostys-film-fest-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','frostys-film-fest-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','holiday-programs-at-gerrish-library-in-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','holiday-programs-at-gerrish-library-in-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','letters-to-santa-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','letters-to-santa-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','new-years-eve-torchlight-parade-and-fireworks-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','new-years-eve-torchlight-parade-and-fireworks-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','nordic-noel-market-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','nordic-noel-market-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','santa-fire-truck-parade-in-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','santa-fire-truck-parade-in-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','santa-skis-free-day-at-alyeska-resort-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','santa-skis-free-day-at-alyeska-resort-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','santa-visits-alyeska-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','santa-visits-alyeska-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','skate-with-santa-at-alyeska-resort-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','skate-with-santa-at-alyeska-resort-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','sledding-with-champions-dog-mushing-experience-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','sledding-with-champions-dog-mushing-experience-girdwood-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','gingerbread-house-workshop-at-valley-library-juneau-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','gingerbread-house-workshop-at-valley-library-juneau-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','juneau-symphony-holiday-cheer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','juneau-symphony-holiday-cheer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','kenai-peninsula-community-christmas-choir-concert-soldotna-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','kenai-peninsula-community-christmas-choir-concert-soldotna-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','the-nutcracker-by-homer-nutcracker-productions-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','the-nutcracker-by-homer-nutcracker-productions-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','harbor-lights-festival-and-boat-parade-kodiak-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','harbor-lights-festival-and-boat-parade-kodiak-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','the-nutcracker-by-next-step-dance-kodiak-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','the-nutcracker-by-next-step-dance-kodiak-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','bright-up-the-night-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','bright-up-the-night-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','colony-christmas-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','colony-christmas-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','colony-christmas-parade-of-lights-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','colony-christmas-parade-of-lights-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','santa-experience-tour-at-williams-reindeer-farm-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','santa-experience-tour-at-williams-reindeer-farm-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','the-christmas-factory-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','the-christmas-factory-palmer-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','new-years-eve-fireworks-in-seward-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','new-years-eve-fireworks-in-seward-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','christmas-art-camp-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','christmas-art-camp-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','christmas-stitch-paint-class-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','christmas-stitch-paint-class-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','every-christmas-story-ever-told-and-then-some-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','every-christmas-story-ever-told-and-then-some-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','little-monkeys-christmas-shop-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','little-monkeys-christmas-shop-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','photos-with-santa-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','photos-with-santa-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','pictures-with-santa-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','pictures-with-santa-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','puppet-show-the-north-star-express-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','puppet-show-the-north-star-express-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','snowman-ornament-paint-night-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','snowman-ornament-paint-night-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','tree-rex-paint-class-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','tree-rex-paint-class-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/alaska-events/best-christmas-activities','winter-squishmallow-paint-class-wasilla-ak','2026-12-09','2026-12-09');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/christmas-events/alaska-ak','winter-squishmallow-paint-class-wasilla-ak','2026-12-09','2026-12-09');
+SELECT (SELECT COUNT(*) FROM page_listings WHERE city_path='/alaska-events/best-christmas-activities') AS listed, (SELECT COUNT(*) FROM pages WHERE place_id='US-AK/alaska') AS region_rows;
+
+-- Alaska, Dec 10 2026: free flags brought to the Dec 10 host recheck (recheck.json no_free). The Colony Christmas parade and the
+-- Kodiak Harbor Lights Festival were stored as free, but their hosts' pages do not say free (Colony Christmas shares the
+-- parade's flag), so the flag becomes NULL (unknown), never 0, in both editions and page_detail (Pennsylvania and Wisconsin lessons).
+UPDATE editions SET is_free=NULL WHERE season=2026 AND is_free=1 AND event_id IN (SELECT event_id FROM pages WHERE kind='event' AND slug IN ('colony-christmas-palmer-ak','colony-christmas-parade-of-lights-palmer-ak','harbor-lights-festival-and-boat-parade-kodiak-ak'));
+UPDATE page_detail SET is_free=NULL WHERE is_free=1 AND slug IN ('colony-christmas-palmer-ak','colony-christmas-parade-of-lights-palmer-ak','harbor-lights-festival-and-boat-parade-kodiak-ak');
