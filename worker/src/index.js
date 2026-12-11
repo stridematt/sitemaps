@@ -11308,8 +11308,17 @@ guardMerge("fl", {
   "/florida-events/tampa/best-christmas-activities": ["brandon", "riverview", "plant-city", "wesley-chapel", "temple-terrace"],
   "/florida-events/st-petersburg/best-christmas-activities": ["gulfport", "pinellas-park", "seminole", "largo", "clearwater", "dunedin", "safety-harbor", "oldsmar", "palm-harbor", "tarpon-springs"],
   "/florida-events/jacksonville/best-christmas-activities": ["jacksonville-beach", "ponte-vedra", "fernandina-beach", "orange-park", "fleming-island", "green-cove-springs", "middleburg", "keystone-heights"],
-  "/florida-events/best-christmas-activities": ["tallahassee", "pensacola", "navarre", "fort-walton-beach", "panama-city", "st-augustine", "palm-coast", "ocala", "palatka"]
+  "/florida-events/best-christmas-activities": ["ocala"],
+  // Dec 10 2026, Florida pass 2 (docs/florida-regions.md; Matt approved at 18:05): Tallahassee, Pensacola and the Emerald Coast,
+  // and St. Augustine get region guides; until each answers 200 its towns keep going to the state guide (RTT_GUARD_FALLBACK)
+  "/florida-events/tallahassee/best-christmas-activities": ["tallahassee"],
+  "/florida-events/pensacola/best-christmas-activities": ["pensacola", "navarre", "fort-walton-beach", "panama-city"],
+  "/florida-events/st-augustine/best-christmas-activities": ["st-augustine", "palm-coast", "palatka"]
 }, "florida", "/florida-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/florida-events/tallahassee/best-christmas-activities": "Tallahassee and the Big Bend",
+  "/florida-events/pensacola/best-christmas-activities": "Pensacola and the Emerald Coast", "/florida-events/st-augustine/best-christmas-activities": "St. Augustine and Palm Coast" });
+Object.assign(RTT_GUARD_FALLBACK, { "/florida-events/tallahassee/best-christmas-activities": "/florida-events/best-christmas-activities",
+  "/florida-events/pensacola/best-christmas-activities": "/florida-events/best-christmas-activities", "/florida-events/st-augustine/best-christmas-activities": "/florida-events/best-christmas-activities" });
 Object.assign(VA_GUIDE_NAMES, { "/florida-events/best-christmas-activities": "Florida",
   "/florida-events/fort-lauderdale/best-christmas-activities": "Fort Lauderdale and Broward County",
   "/florida-events/lakeland/best-christmas-activities": "Lakeland and Polk County",

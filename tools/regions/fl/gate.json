@@ -38,7 +38,28 @@
    "path": "/florida-events/best-christmas-activities",
    "head": "christmas events florida",
    "wk_head": "christmas events this weekend florida",
-   "h1": "Florida Christmas Events for Kids, Families and Couples (2026): Tallahassee, Pensacola, St. Augustine and Every City and Region Guide"
+   "h1": "Christmas Events in Florida for Kids, Families and Couples (2026): Ocala and Every City and Region Guide"
+  },
+  "tallahassee": {
+   "file": "pages/tallahassee-guide.html",
+   "path": "/florida-events/tallahassee/best-christmas-activities",
+   "head": "christmas events tallahassee",
+   "wk_head": "christmas events this weekend tallahassee",
+   "h1": "Christmas Events in Tallahassee and the Big Bend for Kids, Families and Couples (2026)"
+  },
+  "pensacola": {
+   "file": "pages/pensacola-guide.html",
+   "path": "/florida-events/pensacola/best-christmas-activities",
+   "head": "christmas events pensacola",
+   "wk_head": "christmas events this weekend pensacola",
+   "h1": "Christmas Events in Pensacola and the Emerald Coast for Kids, Families and Couples (2026)"
+  },
+  "st-augustine": {
+   "file": "pages/st-augustine-guide.html",
+   "path": "/florida-events/st-augustine/best-christmas-activities",
+   "head": "christmas events st. augustine",
+   "wk_head": "christmas events this weekend st. augustine",
+   "h1": "Christmas Events in St. Augustine and Palm Coast for Kids, Families and Couples (2026)"
   }
  },
  "existing_heads": {
@@ -352,14 +373,20 @@
    "keystone-heights"
   ],
   "/florida-events/best-christmas-activities": [
-   "tallahassee",
+   "ocala"
+  ],
+  "/florida-events/tallahassee/best-christmas-activities": [
+   "tallahassee"
+  ],
+  "/florida-events/pensacola/best-christmas-activities": [
    "pensacola",
    "navarre",
    "fort-walton-beach",
-   "panama-city",
+   "panama-city"
+  ],
+  "/florida-events/st-augustine/best-christmas-activities": [
    "st-augustine",
    "palm-coast",
-   "ocala",
    "palatka"
   ]
  },
