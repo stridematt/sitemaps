@@ -1,0 +1,123 @@
+{
+"/vermont-events/best-christmas-activities": [
+{
+"slug": "cozy-up-at-khl-montpelier-vt",
+"raw_name": "Cozy Up at KHL",
+"town": "Montpelier",
+"tag": "Holiday crafts",
+"venue": "Kellogg-Hubbard Library",
+"street": "135 Main Street",
+"loc": "Montpelier",
+"zip": "05602",
+"d": [
+[
+"2026-12-19",
+"10:30",
+"12:00",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 10:30 am to noon",
+"cost": "Check the host&rsquo;s page",
+"free": false,
+"ages": "All ages",
+"body": [
+"Kellogg-Hubbard Library in Montpelier hosts Cozy Up at KHL, a winter morning inspired by the Danish idea of hygge. The schedule includes a build-your-own hot cocoa bar near the fireplace from 10:30 am to 12:00 pm, a sled dog program with Siber Sled Dogs on the library lawn from 10:30 to 11:30 am, and a craft in the Hayes Room from 10:30 am to 12:00 pm. Families can meet the Huskies, ask questions and take pictures with the dogs hitched to a sled.",
+"The library invites all ages and says you can stay for the whole event or just drop in, which makes it easy with young kids. The sled dog portion is outside, so bring warm layers, then head indoors for cocoa and crafts."
+],
+"tip": "Drop in anytime; arrive by 10:30 am to catch the sled dogs, which are outside on the lawn until 11:30 am. Dress warmly for the outdoor portion.",
+"host": [
+"Kellogg-Hubbard Library",
+"https://kellogghubbard.org/calendar/cozy-up-at-khl"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Cozy Up at KHL in Montpelier",
+"ty": "crafts",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "135 Main Street, Montpelier, VT 05602",
+"from": "/christmas-events/montpelier-vt"
+},
+{
+"slug": "green-mountain-nutcracker-presented-by-moving-light-dance-co-barre-vt",
+"raw_name": "Green Mountain Nutcracker presented by Moving Light Dance Co.",
+"town": "Barre",
+"tag": "Holiday show",
+"venue": "Barre Opera House",
+"street": "City Hall, 6 N. Main St.",
+"loc": "Barre",
+"zip": "05641",
+"d": [
+[
+"2026-12-19",
+"",
+"",
+""
+],
+[
+"2026-12-20",
+"",
+"",
+""
+]
+],
+"when": "2026: Sat Dec 19 at 7 pm and Sun Dec 20 at 2 pm",
+"cost": "$20 to $35 plus fees",
+"free": false,
+"ages": "All ages",
+"body": [
+"The production is in its 20th year with a 62 member all-ages cast."
+],
+"tip": "Show times of Saturday 7 pm and Sunday 2 pm come from the Moving Light Dance site. The Sunday matinee is the earlier option for young children.",
+"host": [
+"Barre Opera House",
+"https://barreoperahouse.org/green-mountain-nutcracker-presented-by-moving-light-dance-co.html"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Green Mountain Nutcracker presented by Moving Light Dance Co. in Barre",
+"ty": "lights show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "City Hall, 6 N. Main St., Barre, VT 05641",
+"from": "/christmas-events/montpelier-vt"
+},
+{
+"slug": "holiday-sing-along-berlin-vt",
+"raw_name": "Holiday Sing-Along",
+"town": "Berlin",
+"tag": "Holiday event",
+"venue": "Capital City Grange",
+"street": "6612 Vermont 12",
+"loc": "Berlin",
+"zip": "05602",
+"d": [
+[
+"2026-12-20",
+"14:00",
+"17:00",
+""
+]
+],
+"when": "Sunday, December 20, 2026, 2 to 5 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The Grange describes it as a chance to gather and sing familiar seasonal songs, accompanied at the piano, with lyrics projected on a screen so everyone sings the same song.",
+"It is free and open to everyone. The Grange&rsquo;s own calendar gives 2 to 5 pm, while the Montpelier Alive holidays page lists 3 to 4:30 pm and mentions local cellists and violinists, student players, carols, seasonal favorites, Hanukkah songs and treats. The Grange says more information will be posted soon, so check back for final times."
+],
+"tip": "Times differ between the two listings, so confirm with the Grange before you go.",
+"host": [
+"Capital City Grange",
+"https://capitalcitygrange.org/event/main-hall-holiday-sing-along/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Sing-Along in Berlin",
+"ty": "show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "6612 Vermont 12, Berlin, VT 05602",
+"from": "/christmas-events/montpelier-vt"
+}
+]
+}

@@ -11007,6 +11007,8 @@ var RTT_NOINDEX = new Set([
   "/christmas-events/holidays-at-the-newport-mansions-ri", "/christmas-events/christmas-at-blithewold-bristol-ri",
   // Dec 10 2026, West Virginia (docs/west-virginia-regions.md): the new event page stays out of Google, as every event page
   "/christmas-events/oglebay-festival-of-lights-wheeling-wv",
+  // Dec 10 2026, Vermont (docs/vermont-regions.md): the two new event pages stay out of Google, as every event page
+  "/christmas-events/woodstock-wassail-weekend-vt", "/christmas-events/winter-celebration-on-the-farm-billings-farm-woodstock-vt",
   // Dec 10 2026, Louisiana (docs/louisiana-regions.md): the two new event pages stay out of Google, as every event page
   "/christmas-events/noel-acadien-au-village-lafayette-la", "/christmas-events/holiday-light-safari-at-the-alexandria-zoo-la",
   // Dec 2 2026: new Los Angeles event pages, noindexed until Matt reviews them
@@ -12004,6 +12006,14 @@ guardMerge("me", {
 }, "maine", "/maine-events/best-christmas-activities");
 Object.assign(VA_GUIDE_NAMES, { "/maine-events/best-christmas-activities": "Maine" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:maine|"));   // Maine's guide took in its town pages (crumbTidy)
+/* Dec 10 2026 (Matt, state autopilot, Vermont in one pass; docs/vermont-regions.md): every Vermont town page goes to the Vermont
+   state guide, each redirect waiting until the guide is live (guardMerge); /christmas-events/vermont goes there too. Kept apart
+   from the other states' blocks so concurrent state branches merge cleanly. */
+guardMerge("vt", {
+  "/vermont-events/best-christmas-activities": ["burlington", "montpelier", "rutland"]
+}, "vermont", "/vermont-events/best-christmas-activities");
+Object.assign(VA_GUIDE_NAMES, { "/vermont-events/best-christmas-activities": "Vermont" });
+GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:vermont|"));   // Vermont's guide took in its town pages (crumbTidy)
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   html = guardedLinks(html);

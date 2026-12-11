@@ -1,0 +1,224 @@
+{
+ "slug": "woodstock-wassail-weekend-vt",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Woodstock Wassail Weekend",
+  "start_date": "2026-12-11",
+  "end_date": "2026-12-13",
+  "start_time": "",
+  "end_time": "",
+  "timezone": "America/New_York",
+  "website": "https://www.woodstockvt.com/woodstock-wassail-weekend/",
+  "ticket_link": "https://www.woodstockvt.com/woodstock-wassail-weekend/",
+  "venue_name": "Woodstock Village Green",
+  "venue_city": "Woodstock",
+  "venue_state": "VT",
+  "venue_country": "United States",
+  "cost": "",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Woodstock Area Chamber of Commerce",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Woodstock Wassail Weekend",
+  "title": "Woodstock Wassail Weekend 2026 | Woodstock, VT",
+  "description": "Woodstock Wassail Weekend: Dec 11 (3 dates), Woodstock Village Green, Woodstock, VT.",
+  "where_short": "Woodstock Village Green, Woodstock",
+  "when_long": "Friday to Sunday, December 11 to 13, 2026; horse parade Saturday at 2 pm, Yule log bonfire at 3 pm, luminaries at 4 pm",
+  "when_short": "Dec 11 (3 dates)",
+  "cost_short": "No single price; most events on the Green list none, and Billings Farm’s program is included with its admission",
+  "ages_short": "All ages",
+  "about": [
+   "Woodstock’s Wassail Weekend, in its 42nd year, fills the village from December 11 to 13, 2026, with light displays, decorated historic homes and holiday music. The Wassail Artisan Market is on the Village Green on Friday and Saturday, and a holiday craft fair of more than 25 artisans fills the Masonic Hall on Saturday and Sunday.",
+   "Saturday is the big day: Wassail punch (with and without alcohol) on the Green from 10 am to 3 pm, the horse parade with carriages and live music at 2 pm, the Memory Tree lighting and Yule log bonfire at 3, and hundreds of luminaries lit at 4. Billings Farm and Museum holds its own Wassail program all three days, 10 am to 4 pm, with sleigh or wagon rides on select days."
+  ],
+  "ld_description": "Woodstock’s Wassail Weekend, in its 42nd year, fills the village from December 11 to 13, 2026, with light displays, decorated historic homes and holiday music. The Wassail Artisan Market is on the Village Green on Friday and Saturday, and a holiday craft fair of more than 25 artisans fills the Masonic Hall on Saturday and Sunday. Saturday is the big day: Wassail punch (with and without alcohol) on the Green from 10 am to 3 pm, the horse parade with carriages and live music at 2 pm, the Memory Tree lighting and Yule log bonfire at 3, and hundreds of luminaries lit at 4. Billings Farm and Museum holds its own Wassail program all three days, 10 am to 4 pm, with sleigh or wagon rides on select days.",
+  "schedule_note": "Dates and times come from Woodstock Area Chamber of Commerce's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "No single price; most events on the Green list none, and Billings Farm’s program is included with its admission"
+   ]
+  ],
+  "price_note": "Prices are set by Woodstock Area Chamber of Commerce and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Woodstock Village Green",
+    "name": "Woodstock Village Green",
+    "street": "The Green",
+    "city": "Woodstock",
+    "zip": "05091",
+    "geo": [
+     43.62426,
+     -72.51888
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "We would be on the Green by 1:30 pm on Saturday for a curb spot for the 2 pm horse parade, then stay for the bonfire and the luminaries.",
+  "faq": [
+   [
+    "When is Woodstock Wassail Weekend in 2026?",
+    "Friday to Sunday, December 11 to 13, 2026; horse parade Saturday at 2 pm, Yule log bonfire at 3 pm, luminaries at 4 pm."
+   ],
+   [
+    "Where is Woodstock Wassail Weekend?",
+    "Woodstock Village Green, The Green, Woodstock, VT 05091."
+   ],
+   [
+    "How much does Woodstock Wassail Weekend cost?",
+    "No single price; most events on the Green list none, and Billings Farm’s program is included with its admission."
+   ],
+   [
+    "What ages is Woodstock Wassail Weekend for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Woodstock Wassail Weekend?",
+    "Sign-up: required ahead of time. Details are on Woodstock Area Chamber of Commerce's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Vermont",
+    "url": "/vermont-events/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Vermont",
+   "url": "/vermont-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "parade market lights",
+   "fl": "",
+   "town": "Woodstock"
+  },
+  "hero_sub": "Woodstock’s Wassail Weekend, in its 42nd year, fills the village from December 11 to 13, 2026, with light displays, decorated historic homes and holiday music.",
+  "card": {
+   "tag": "Holiday festival",
+   "date_badge": [
+    "Dec",
+    "11",
+    "to Dec 13"
+   ],
+   "when": "Friday to Sunday, December 11 to 13, 2026; horse parade Saturday at 2 pm, Yule log bonfire at 3 pm, luminaries at 4 pm",
+   "where": "Woodstock Village Green, Woodstock",
+   "cost": "No single price; most events on the Green list none, and Billings Farm’s program is included with its admission",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Woodstock, VT",
+  "hero_chips": [
+   "Dec 11 (3 dates)",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Woodstock Area Chamber of Commerce.",
+  "card_pills": [
+   "Holiday festival"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Friday to Sunday, December 11 to 13, 2026; horse parade Saturday at 2 pm, Yule log bonfire at 3 pm, luminaries at 4 pm",
+    "3 dates listed below"
+   ],
+   [
+    "where",
+    "Woodstock Village Green",
+    "The Green, Woodstock"
+   ],
+   [
+    "cost",
+    "No single price; most events on the Green list none, and Billings Farm’s program is included with its admission",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Woodstock Area Chamber of Commerce"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Woodstock Area Chamber of Commerce.",
+  "organizer_url": "https://www.woodstockvt.com/woodstock-wassail-weekend/",
+  "dates_list": [
+   [
+    "Friday, December 11, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "10 am"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "Time is on the host's site"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/winter-celebration-on-the-farm-billings-farm-woodstock-vt",
+    "tag": "Victorian Christmas",
+    "name": "Winter Celebration on the Farm at Billings Farm",
+    "when": "Dec 19",
+    "where": "Woodstock",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Vermont",
+  "quick": [
+   [
+    "When is Woodstock Wassail Weekend in 2026?",
+    "Friday to Sunday, December 11 to 13, 2026; horse parade Saturday at 2 pm, Yule log bonfire at 3 pm, luminaries at 4 pm."
+   ],
+   [
+    "Where is Woodstock Wassail Weekend?",
+    "Woodstock Village Green, The Green, Woodstock, VT 05091."
+   ],
+   [
+    "How much does Woodstock Wassail Weekend cost?",
+    "No single price; most events on the Green list none, and Billings Farm’s program is included with its admission."
+   ],
+   [
+    "What ages is Woodstock Wassail Weekend for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Woodstock Wassail Weekend?",
+    "Sign-up: required ahead of time. Details are on Woodstock Area Chamber of Commerce's page, linked on this page."
+   ],
+   [
+    "Who runs Woodstock Wassail Weekend?",
+    "Woodstock Wassail Weekend is hosted by Woodstock Area Chamber of Commerce. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.woodstockvt.com/woodstock-wassail-weekend/"
+  }
+ }
+}
