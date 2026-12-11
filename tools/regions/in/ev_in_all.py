@@ -70,6 +70,18 @@ for _e in A:
 PUBLISH = '2026-12-11'
 A[:] = [e for e in A if any((r[3] or r[0]) >= PUBLISH for r in e['d'])]
 
+# Indiana pass 3 (Dec 10 2026, docs/indiana-regions.md "Pass 3"; Matt approved a guide of its own for Evansville, 18:43): the
+# Evansville cards move off the state guide to the Evansville guide ('ev'). The Dec 10 evening host recheck found the Oaklyn
+# branch's Polar Express watch party marked Cancelled on the library's page, so it is left off. The state guide reuses the two
+# Evansville leads (REUSE in reg_in.py). The EVPL East storytime's library page lists no fee, so its card drops the free line.
+EV_T = {'Evansville', 'New Harmony', 'Newburgh'}
+EV_DROP = {'all-aboard-interactive-polar-express-watch-party-evansville-in'}
+A[:] = [e for e in A if e['slug'] not in EV_DROP]
+for _e in A:
+    if _e['g'] == 'in' and _e['town'] in EV_T: _e['g'] = 'ev'
+    if _e['slug'] == 'stories-with-santa-at-evpl-east-evansville-in':
+        _e['body'] = [x.replace('The program is free and no registration is listed. ', 'No registration is listed. ') for x in _e['body']]
+
 def pick(g):
     return [e for e in A if e['g'] == g]
 E = [e for e in A if e['g'] not in ('indy', 'sb')]   # dryrun_sql.py seeds every region and state card

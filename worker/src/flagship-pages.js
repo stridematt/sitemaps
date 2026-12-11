@@ -189,6 +189,8 @@ export const FLAGSHIP_PAGES = [
   "/indiana-events/fort-wayne/best-christmas-activities",
   "/indiana-events/southern-indiana/best-christmas-activities",
   "/indiana-events/best-christmas-activities",
+  // Dec 10 2026: Indiana pass 3, the Evansville guide (docs/indiana-regions.md)
+  "/indiana-events/evansville/best-christmas-activities",
   // Dec 10 2026: Kentucky (state autopilot): the Lexington region guide and the state guide (docs/kentucky-regions.md)
   "/kentucky-events/lexington/best-christmas-activities",
   "/kentucky-events/best-christmas-activities",
