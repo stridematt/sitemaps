@@ -184,10 +184,11 @@ html.rtt-adfree #header .rtt-hn-pop .rtt-hn-af,html.rtt-adfree .rtt-hn-af{displa
 /* Ends today (Dec 10 2026, Matt: "update ads free header to include ends today on mobile and desktop"): on the sale's last
    day (SALE_LAST, Pacific time, the same end as the /ad-free sale banner) both Remove Ads links carry "Ends today": a red tag
    after the header link (in the centre row from 1400px, where the row has room for it; it is 1,197px with the tag) and the More/phone menu link, and " · Ends today" in the phone strip. It is drawn with CSS from the
-   class rtt-sale-last, so it leaves on its own at midnight and the links' own words do not change. */
-html.rtt-sale-last .rtt-hn-af a:after{content:"Ends today";display:inline-block;margin-left:6px;padding:3px 7px;border-radius:999px;background:#b8443a;color:#fff;font:800 11px/1 Nunito,system-ui,sans-serif;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
+   class rtt-sale-last, so it leaves on its own at midnight and the links' own words do not change. The header tag is scoped to
+   the computer header: the phone menu draws its arrow with a:after (html.rtt-mm2), and an unscoped rule turned it into a red blob. */
+html.rtt-sale-last #header .header-display-desktop .rtt-hn-af>a:after{content:"Ends today";display:inline-block;margin-left:6px;padding:3px 7px;border-radius:999px;background:#b8443a;color:#fff;font:800 11px/1 Nunito,system-ui,sans-serif;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
 html.rtt-sale-last .rtt-hn-af .header-menu-nav-item-content:after{content:"Ends today";display:inline-block;margin-left:8px;padding:4px 8px;border-radius:999px;background:#b8443a;color:#fff;font:800 12px/1 Nunito,system-ui,sans-serif;vertical-align:3px;white-space:nowrap}
-html.rtt-sale-last .rtt-hn-af a:has(.header-menu-nav-item-content):after{content:none}
+html.rtt-sale-last .header-menu .rtt-hn-af .header-menu-nav-item-content{justify-content:flex-start!important;gap:0!important}
 @media (max-width:1399px){html.rtt-sale-last #header .header-display-desktop .header-nav-list>.rtt-hn-af>a:after{content:none}}
 html.rtt-sale-last .rtl-ms>span:first-child:after{content:"\\00a0\\00b7\\00a0 Ends today";color:#f2c14e;font-weight:800;white-space:nowrap}
 html.rtt-hn #header .rtt-hn-xp-more{display:none!important}
