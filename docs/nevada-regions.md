@@ -56,3 +56,38 @@ and Boulder City parades and Mesquite's Christmas in the Park (172) are past for
 | SQL | waiting for Matt: `tools/regions/nv/nv-all.sql` |
 | Publish (coordinator) | after the SQL: the state guide created published, with a live state guide post as the template |
 | Live check, phone check | after publishing |
+
+## Pass 2: Henderson, North Las Vegas and Boulder City onto the Las Vegas guide (Dec 10 2026)
+
+Matt, Dec 10 18:06: "all in las vegas". One PR, one SQL file (`tools/regions/nv/nv-pass2.sql`); the Las Vegas block save is the
+coordinator's (gated).
+
+- **Las Vegas city guide** (`/nevada-events/las-vegas/best-christmas-activities`): 11 suburb cards added in the guide's own layout
+  (`tools/regions/nv/flagship_cards.py` with `tools/flagship/batch/add_cards.py`; cards in `tools/regions/nv/lv_cards.json`), and the
+  sold-out Santa Train at the Nevada State Railroad Museum card dropped (with its plan row, its share entry and its ItemList entry; the
+  history paragraph now says the museum's 2026 holiday trains are sold out). The Galleria at Sunset breakfast is not on the guide (pass 1
+  dropped it everywhere). Block file: `tools/regions/nv/pages/las-vegas-city-guide-gated.html` (39 cards to 49, 0.96 MB), built from
+  the stored post fetched Dec 10 at about 18:15 PT (post id 6b11224fce81cb3c0b242d8d, body sha256 prefix 2030185faf781e62, 852,496 characters).
+  - Added:
+  - `#ev-boulder-city-duffy-hudson-presents-christmas-magic-at-boulder-city-library` (`#event-boulder-city-duffy-hudson-presents-christmas-magic-at-boulder-city-library`)
+  - `#ev-henderson-noon-year-s-eve-celebration-in-henderson` (`#event-henderson-noon-year-s-eve-celebration-in-henderson`)
+  - `#ev-henderson-santa-at-the-village-at-lake-las-vegas-in-henderson` (`#event-henderson-santa-at-the-village-at-lake-las-vegas-in-henderson`)
+  - `#ev-henderson-santa-photos-and-visits-at-galleria-at-sunset-in-henderson` (`#event-henderson-santa-photos-and-visits-at-galleria-at-sunset-in-henderson`)
+  - `#ev-henderson-the-great-migratory-elf-hunt-at-henderson-bird-viewing-preserve` (`#event-henderson-the-great-migratory-elf-hunt-at-henderson-bird-viewing-preserve`)
+  - `#ev-henderson-winter-preschool-party-in-henderson` (`#event-henderson-winter-preschool-party-in-henderson`)
+  - `#ev-north-las-vegas-annual-pool-plunge-at-silver-mesa-pool-in-north-las-vegas` (`#event-north-las-vegas-annual-pool-plunge-at-silver-mesa-pool-in-north-las-vegas`)
+  - `#ev-north-las-vegas-gingerbread-house-creations-at-north-las-vegas-libraries` (`#event-north-las-vegas-gingerbread-house-creations-at-north-las-vegas-libraries`)
+  - `#ev-north-las-vegas-holiday-crafts-and-lego-club-at-north-las-vegas-libraries` (`#event-north-las-vegas-holiday-crafts-and-lego-club-at-north-las-vegas-libraries`)
+  - `#ev-north-las-vegas-holiday-storytimes-at-north-las-vegas-libraries` (`#event-north-las-vegas-holiday-storytimes-at-north-las-vegas-libraries`)
+  - `#ev-north-las-vegas-polar-express-storytime-at-alexander-library-in-north-las-vegas` (`#event-north-las-vegas-polar-express-storytime-at-alexander-library-in-north-las-vegas`)
+  - Removed: `#ev-boulder-city-santa-train` (`#event-boulder-city-santa-train`).
+  - Already on the guide, not added again: the Ethel M cactus garden lights, Cowboy Christmas at the Firelight Barn, Henderson Winterfest,
+    the North Las Vegas gingerbread boutique, the Boulder City parades.
+  - Left off: Jingle Jam (December 11, over by the save).
+- **Las Vegas weekend page:** `areas` sends Henderson and North Las Vegas cards to their areas by town (`wk-city-las-vegas-nv` test).
+- **Redirects:** henderson, north-las-vegas and boulder-city move to the Las Vegas guide in the Nevada `guardMerge` block, with
+  `RTT_GUARD_FALLBACK` to the state guide (`nvredirects.test.mjs`). The Las Vegas guide is already live, so they 301 as soon as the Worker
+  deploys: save the Las Vegas block right after the deploy.
+- **State guide (rebuilt):** Mesquite, Moapa Valley, Pahrump and Carson City (8 cards) plus three reused Henderson cards (Ethel M, Cowboy
+  Christmas, the elf hunt): 11 cards, 3 free. Its H1 now names Mesquite, Moapa Valley, Pahrump and Carson City; landmark and weekend lead
+  unchanged (Ethel M, Christmas at the Farm). Gate 10 of 11.

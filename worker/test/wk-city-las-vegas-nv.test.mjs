@@ -17,6 +17,8 @@ const p = commonChecks(assert, BASE, EV);
 // Las Vegas's own details
 const C = (await import("../src/index.js")).wkCities().cities[BASE];
 assert.equal(C.hood("89135", C.areas("89135", "Las Vegas")), "Summerlin and the West");
+assert.equal(C.areas("89074", "Henderson"), "Henderson and the Southeast", "Henderson suburb cards (Nevada pass 2)");
+assert.equal(C.areas("89031", "North Las Vegas"), "North Las Vegas and the Northwest", "North Las Vegas suburb cards (Nevada pass 2)");
 assert.ok(C.areas("99999", "Nowhere") === C.order[C.order.length - 1], "the fallback is the last area");
 assert.ok(p.includes("rtcsnv.com"), "the local transit note");
 assert.ok(!/embarkok\.com|mbta\.com|detroitmi\.gov|ridetarc\.org|wichitatransit\.org|kcstreetcar\.org|golynx\.com|mta\.maryland\.gov/.test(p.replace(/<script[\s\S]*?<\/script>/g, "")), "no other city's transit note on the page");

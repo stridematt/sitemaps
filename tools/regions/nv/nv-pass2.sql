@@ -1,0 +1,18 @@
+-- Nevada pass 2 (Dec 10 2026, docs/nevada-regions.md "Pass 2"; Matt, 18:06: "all in las vegas"): Henderson, North Las Vegas and
+-- Boulder City move onto the Las Vegas city guide. One file: 1. their events (by their own address, those on the Nevada state guide or
+-- with no guide) point at the Las Vegas guide (city_path); 2. the eleven new suburb cards are listed on the Las Vegas guide. The town
+-- pages are already 'gone' (pass 1); the Las Vegas guide row already exists. The state guide keeps its listings of the three Henderson
+-- events it reuses. No new event pages, no free-flag changes. Nothing is deleted.
+UPDATE pages SET city_path='/nevada-events/las-vegas/best-christmas-activities' WHERE kind='event' AND (city_path='/nevada-events/best-christmas-activities' OR city_path IS NULL) AND slug LIKE '%-nv' AND slug IN (SELECT slug FROM page_detail WHERE locality IN ('Henderson','North Las Vegas','Boulder City'));
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','duffy-hudson-presents-christmas-magic-at-boulder-city-library-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','noon-years-eve-celebration-henderson-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','santa-at-the-village-at-lake-las-vegas-henderson-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','santa-photos-and-visits-at-galleria-at-sunset-henderson-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','the-great-migratory-elf-hunt-at-henderson-bird-viewing-preserve-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','winter-preschool-party-henderson-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','annual-pool-plunge-at-silver-mesa-pool-north-las-vegas-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','gingerbread-house-creations-at-north-las-vegas-libraries-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','holiday-crafts-and-lego-club-at-north-las-vegas-libraries-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','holiday-storytimes-at-north-las-vegas-libraries-nv','2026-12-10','2026-12-10');
+INSERT OR IGNORE INTO page_listings(city_path,event_slug,first_seen,seen_at) VALUES('/nevada-events/las-vegas/best-christmas-activities','polar-express-storytime-at-alexander-library-north-las-vegas-nv','2026-12-10','2026-12-10');
+SELECT (SELECT COUNT(*) FROM pages WHERE kind='event' AND status='live' AND city_path='/nevada-events/las-vegas/best-christmas-activities') AS las_vegas_events, (SELECT COUNT(*) FROM page_listings WHERE city_path='/nevada-events/las-vegas/best-christmas-activities') AS las_vegas_listings;

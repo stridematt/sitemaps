@@ -11860,8 +11860,13 @@ GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:utah|"));  
    the guide is live (guardMerge). /christmas-events/nevada goes there too. Las Vegas and Reno's own town pages moved to their
    guides earlier. Kept apart from the other states' blocks so concurrent state branches merge cleanly. */
 guardMerge("nv", {
-  "/nevada-events/best-christmas-activities": ["boulder-city", "carson-city", "henderson", "mesquite", "north-las-vegas", "pahrump", "sparks"]
+  "/nevada-events/best-christmas-activities": ["carson-city", "mesquite", "pahrump", "sparks"],
+  // Dec 10 2026, Nevada pass 2 (docs/nevada-regions.md; Matt, 18:06: "all in las vegas"): Henderson, North Las Vegas and Boulder
+  // City go to the Las Vegas city guide, which carries their events as suburb cards; RTT_GUARD_FALLBACK keeps them on the state
+  // guide if the Las Vegas guide ever fails its live check
+  "/nevada-events/las-vegas/best-christmas-activities": ["henderson", "north-las-vegas", "boulder-city"]
 }, "nevada", "/nevada-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/nevada-events/las-vegas/best-christmas-activities": "/nevada-events/best-christmas-activities" });
 Object.assign(VA_GUIDE_NAMES, { "/nevada-events/best-christmas-activities": "Nevada", "/nevada-events/las-vegas/best-christmas-activities": "Las Vegas",
   "/nevada-events/reno/best-christmas-activities": "Reno" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:nevada|"));   // Nevada's guide took in its town pages (crumbTidy)
