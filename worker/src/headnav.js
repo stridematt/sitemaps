@@ -104,6 +104,18 @@ w.addEventListener("scroll",onScroll,{passive:true});w.addEventListener("resize"
 `;
 
 export const HN_HTML = `<style id="rtt-hn-css">
+/* Dec 11 2026 (Matt): "make Christmas Experiences pulse in the header and switch to red after 3 seconds and green after 3
+   seconds and then back to black rotating so people want to click it". Black, red, green, 3 seconds each, and a soft
+   pulse, in the header row and the phone menu. The color is -webkit-text-fill-color because Squarespace and menu.js set
+   the link color with !important, which an animation cannot override. transform only: nothing around it moves. Still on
+   /experiences itself (aria-current) and for visitors who ask for reduced motion. */
+@keyframes rtthnxp{0%,31%{-webkit-text-fill-color:#2b2622}33.3%,64%{-webkit-text-fill-color:#b8443a}66.6%,97%{-webkit-text-fill-color:#1a7f45}100%{-webkit-text-fill-color:#2b2622}}
+@keyframes rtthnxpp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes rtthnxpm{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+[data-hn-xp] a:not([aria-current]){animation:rtthnxp 9s linear infinite,rtthnxpp 1.5s ease-in-out infinite;transform-origin:center}
+[data-hn-xp="menu"] a:not([aria-current]){animation:rtthnxp 9s linear infinite,rtthnxpm 1.5s ease-in-out infinite;transform-origin:left center}
+@media (prefers-reduced-motion:reduce){[data-hn-xp] a{animation:none!important}}
+
 html.rtt-hn #header .user-accounts-link,html.rtt-hn #header .header-actions-action--cart,html.rtt-hn #header .header-actions .showOnMobile,html.rtt-hn #header .header-actions .showOnDesktop,html.rtt-hn .header-menu .user-accounts-link,html.rtt-hn .header-menu .header-menu-cart{display:none!important}
 @media (min-width:800px){
 html.rtt-hn #header .header-nav-list{display:flex!important;flex-wrap:nowrap;align-items:center}

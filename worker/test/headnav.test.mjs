@@ -230,3 +230,16 @@ assert.deepEqual([...dom2.window.document.querySelectorAll(".rtt-hn-pop a")].map
   assert.equal(d3.querySelectorAll('#header .header-display-desktop a[href="/ad-free"]').length, 1, "one link, moved"); }
 
 console.log("headnav ok");
+
+// Dec 11 2026 (Matt): Christmas Experiences in the header and the phone menu cycles black, red, green (3 seconds each)
+// with a soft pulse; still on /experiences itself and with reduced motion.
+{
+  const { HN_HTML: H } = await import("../src/headnav.js");
+  const assert = (await import("node:assert/strict")).default;
+  assert.match(H, /@keyframes rtthnxp\{0%,31%\{-webkit-text-fill-color:#2b2622\}33\.3%,64%\{-webkit-text-fill-color:#b8443a\}66\.6%,97%\{-webkit-text-fill-color:#1a7f45\}100%\{-webkit-text-fill-color:#2b2622\}\}/);
+  assert.match(H, /\[data-hn-xp\] a:not\(\[aria-current\]\)\{animation:rtthnxp 9s linear infinite,rtthnxpp 1\.5s ease-in-out infinite;/);
+  assert.match(H, /\[data-hn-xp="menu"\] a:not\(\[aria-current\]\)\{animation:rtthnxp 9s linear infinite,rtthnxpm 1\.5s/);
+  assert.match(H, /@media \(prefers-reduced-motion:reduce\)\{\[data-hn-xp\] a\{animation:none!important\}\}/);
+  assert.ok(/it\.setAttribute\("data-hn-xp",where\)/.test(H), "the item the animation targets");
+  console.log("ok Christmas Experiences pulses and cycles colors");
+}
