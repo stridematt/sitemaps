@@ -231,6 +231,7 @@ import lincolnNe from "./lincoln-ne.js";
 import nebraskaNe from "./nebraska-ne.js";
 import southDakotaSd from "./south-dakota-sd.js";
 import northDakotaNd from "./north-dakota-nd.js";
+import montanaMt from "./montana-mt.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -442,3 +443,5 @@ WK_CITIES.push(lincolnNe, nebraskaNe);
 WK_CITIES.push(southDakotaSd);
 // Dec 10 2026: North Dakota, the state guide (docs/north-dakota-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northDakotaNd);
+// Dec 10 2026: Montana, the state guide (docs/montana-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(montanaMt);
