@@ -195,6 +195,7 @@ import westValleyAz from "./west-valley-az.js";
 import arizonaAz from "./arizona-az.js";
 import utahUt from "./utah-ut.js";
 import nevadaNv from "./nevada-nv.js";
+import idahoId from "./idaho-id.js";
 // Dec 10 2026: Minnesota region guides and the state guide (state autopilot)
 import westMetroMn from "./west-metro-mn.js";
 import southMetroMn from "./south-metro-mn.js";
@@ -450,5 +451,7 @@ WK_CITIES.push(northDakotaNd);
 WK_CITIES.push(montanaMt);
 // Dec 10 2026: Arkansas (state autopilot): the Fayetteville and Northwest Arkansas guide and the state guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(northwestArkansasAr, arkansasAr);
+// Dec 10 2026: the Idaho state guide (docs/idaho-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(idahoId);
 // Dec 10 2026: Wyoming, the state guide (docs/wyoming-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(wyomingWy);
