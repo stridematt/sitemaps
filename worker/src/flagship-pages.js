@@ -176,6 +176,8 @@ export const FLAGSHIP_PAGES = [
   "/connecticut-events/best-christmas-activities",
   // Dec 10 2026: Arkansas (state autopilot): the Northwest Arkansas region guide and the state guide (docs/arkansas-regions.md)
   "/arkansas-events/northwest-arkansas/best-christmas-activities",
+  // Dec 10 2026: Arkansas pass 2, the Fort Smith and Van Buren region guide (docs/arkansas-regions.md)
+  "/arkansas-events/fort-smith/best-christmas-activities",
   "/arkansas-events/best-christmas-activities",
   // Dec 10 2026: New York pass 1 (state autopilot): three region guides around New York City (docs/new-york-regions.md)
   // Dec 10 2026: Indiana (state autopilot): three region guides and the state guide (docs/indiana-regions.md)
