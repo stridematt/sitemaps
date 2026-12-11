@@ -218,3 +218,27 @@ const c=d.querySelector('a.rtl-mmc').getBoundingClientRect();[Math.round(c.top),
 Branch → PR → CI (`worker.yml`) → **Matt merges**. Before asking him to merge, confirm the PR is mergeable (see
 [AGENTS.md](AGENTS.md) section 2). A merge to `main` deploys the Worker through Cloudflare Workers Builds within
 minutes, and the change shows on the next uncached page load.
+
+## Dec 11 2026: every link tappable (menu QA)
+
+Matt: "audit and fix our mobile menu to make sure everything is clickable."
+
+Found at 375 x 667 (iPhone SE size): the pinned Christmas Live card (195px) sat over Free Lesson Plans, Our Story and
+Blog. A tap where those links showed through opened Christmas Live, and nothing hinted that the list scrolled. At 390 x
+844 every link was clear. Also: nothing made room for Google's bottom anchor ad, which sits over everything; the close
+button said "Open the menu" and had no `aria-expanded`; the card's LIVE badge and city were 11 and 11.5px.
+
+Now (all in `worker/src/menu.js`):
+- **`fit()`** runs on every body class change (the menu opening and closing) and on resize. With the menu open, it
+  measures where the last link ends as if the list were scrolled to the top. If the pinned card would start above that,
+  it adds `html.rtl-mm-flow`, which makes the card `position:static`: it sits after Blog, and you scroll to it. Otherwise
+  the card stays pinned, as asked on Dec 4. Measured on the live menu: 667 and 740px tall phones flow; 844 pins.
+- **The card leaves room for the anchor ad:** `.rtl-mm` bottom padding adds `var(--rtt-anch,0px)` (set by the site's
+  anchor watcher). With a 100px ad, the pinned card at 844px flows above it, and at 667px every link and the card scroll
+  clear of it. Google's ad is never hidden, which would break AdSense policy.
+- **The close button:** `aria-expanded` is true or false, and `aria-label` reads "Close the menu" or "Open the menu".
+- **Labels:** `.rtl-mmc__live` and `.rtl-mmc__from` are 12px.
+
+How it was checked: a same-origin iframe at 375x667, 360x740 and 390x844, with the menu opened by its own button. For
+every link, `elementFromPoint` at its center (and 12px in from each side) must return the link. This was run with the
+list at the top and at the bottom, with and without a simulated 100px anchor ad.

@@ -29,7 +29,8 @@ html.rtt-mm2 .header-menu .header-menu-nav-item:not(.rtl-mm) a:active{background
 html.rtt-mm2 .header-menu .header-menu-nav-item--active:not(.rtl-mm) a{color:#b8443a!important}
 html.rtt-mm2 .header-menu .header-menu-nav-item .header-menu-nav-item-content{display:contents}
 html.rtt-mm2 .header-menu .user-accounts-link a{border-bottom:0!important;font-size:16px!important;font-weight:600!important;color:#6b625b!important;min-height:48px!important}
-html.rtt-mm2 .header-menu .rtl-mm{position:sticky;bottom:0;z-index:2;margin-top:auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))!important;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 22%)}
+html.rtt-mm2 .header-menu .rtl-mm{position:sticky;bottom:0;z-index:2;margin-top:auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px) + var(--rtt-anch,0px))!important;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 22%)}
+html.rtt-mm2.rtl-mm-flow .header-menu .rtl-mm{position:static}
 html.rtt-mm2 .header-menu .rtl-mm a.rtl-mmc{position:relative;display:grid!important;grid-template-columns:74px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:9px;align-items:center;min-height:0!important;margin:0!important;padding:10px!important;border-radius:22px!important;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,#2a4793 0%,#13224a 45%,#0b1530 100%)!important;border:1.5px solid #f2c14e!important;color:#fff!important;text-align:left!important;text-decoration:none!important;box-shadow:0 14px 30px -10px rgba(11,21,48,.6),0 0 0 4px rgba(242,193,78,.16)!important;font:600 14px/1.3 Nunito,system-ui,-apple-system,sans-serif!important}
 .rtl-mmc:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.3px 1.3px at 14% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 18%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 88% 62%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 80%,#fff 50%,transparent 51%);opacity:.55}
 .rtl-mmc:after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:rtlmmsheen 3.2s ease-in-out .6s 3}
@@ -37,10 +38,10 @@ html.rtt-mm2 .header-menu .rtl-mm a.rtl-mmc{position:relative;display:grid!impor
 .rtl-mmc__img{position:relative;grid-row:1;width:74px;height:92px;border-radius:14px;overflow:hidden;background:#1d3470 center/cover no-repeat;box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .rtl-mmc__img img{display:block;width:100%;height:100%;object-fit:cover}
 .rtl-mmc__img:after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,transparent,rgba(5,10,25,.85))}
-.rtl-mmc__live{position:absolute;left:6px;top:6px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:6px;background:#e0241b;color:#fff;font:900 11px/1 Nunito,system-ui,sans-serif;letter-spacing:.08em}
+.rtl-mmc__live{position:absolute;left:6px;top:6px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:6px;background:#e0241b;color:#fff;font:900 12px/1 Nunito,system-ui,sans-serif;letter-spacing:.08em}
 .rtl-mmc__live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:rtlmmblink 1.2s ease-in-out infinite}
 @keyframes rtlmmblink{50%{opacity:.25}}
-.rtl-mmc__from{position:absolute;left:6px;right:6px;bottom:6px;z-index:1;color:#fff;font:800 11.5px/1.2 Nunito,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtl-mmc__from{position:absolute;left:6px;right:6px;bottom:6px;z-index:1;color:#fff;font:800 12px/1.2 Nunito,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rtl-mmc__t{position:relative;grid-row:1;min-width:0}
 .rtl-mmc__k{display:flex;align-items:center;gap:7px;margin:0 0 4px;font:900 12px/1 Nunito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f2c14e}
 .rtl-mmc__h{display:block;font:600 18px/1.15 Fraunces,Georgia,serif;color:#fff}
@@ -105,7 +106,19 @@ var seen=0,open=function(){if(seen||!d.body.classList.contains("header--menu-ope
 try{new MutationObserver(open).observe(d.body,{attributes:true,attributeFilter:["class"]})}catch(e){}
 open();
 }
-function run(){build();setTimeout(build,800);setTimeout(build,2500)}
+/* Dec 11 2026 (menu QA): on a short phone (667px) the pinned card covered Free Lesson Plans, Our Story and Blog, and a tap
+   there opened Christmas Live. fit() unpins the card (rtl-mm-flow: it sits after the last link) only when it would cover a
+   link with the list scrolled to the top; on taller phones it stays pinned. It also tells screen readers the button state. */
+function fit(){var de=d.documentElement,on=!!(d.body&&d.body.classList.contains("header--menu-open"));
+var bs=d.querySelectorAll(".header-burger-btn");for(var i=0;i<bs.length;i++){bs[i].setAttribute("aria-expanded",on?"true":"false");bs[i].setAttribute("aria-label",on?"Close the menu":"Open the menu")}
+if(!on)return;var c=d.querySelector(".header-menu .rtl-mm");if(!c)return;de.classList.remove("rtl-mm-flow");
+var f=c.closest(".header-menu-nav-folder"),st=f?f.scrollTop:0,ls=d.querySelectorAll(".header-menu .header-menu-nav-item:not(.rtl-mm) a"),bot=0;
+for(var k=0;k<ls.length;k++){var r=ls[k].getBoundingClientRect();if(r.height&&r.bottom+st>bot)bot=r.bottom+st}
+if(c.getBoundingClientRect().top<bot-1)de.classList.add("rtl-mm-flow")}
+var fitQ=function(){fit();setTimeout(fit,350)};
+try{new MutationObserver(fitQ).observe(d.body,{attributes:true,attributeFilter:["class"]})}catch(e){}
+w.addEventListener("resize",fit);
+function run(){build();setTimeout(build,800);setTimeout(build,2500);fit()}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run);else run();
 })(window,document);</script>`;
 

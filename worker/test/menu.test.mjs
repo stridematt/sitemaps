@@ -66,3 +66,17 @@ async function run(path, setup) {
   console.log("ok menu card hidden on Christmas Live");
 }
 console.log("ok menu");
+
+// Dec 11 2026 (menu QA): every link stays tappable. On a short phone the pinned card covered the last three links; fit()
+// unpins it only then (rtl-mm-flow). The card leaves room for Google's bottom anchor ad, the close button reports its
+// state, and no card label is under 12px.
+{
+  const { MENU_HTML: M } = await import("../src/menu.js");
+  const assert = (await import("node:assert/strict")).default;
+  assert.match(M, /html\.rtt-mm2 \.header-menu \.rtl-mm\{position:sticky;bottom:0;[^}]*calc\(12px \+ env\(safe-area-inset-bottom,0px\) \+ var\(--rtt-anch,0px\)\)!important/);
+  assert.match(M, /html\.rtt-mm2\.rtl-mm-flow \.header-menu \.rtl-mm\{position:static\}/);
+  assert.match(M, /function fit\(\)\{[\s\S]*?aria-expanded[\s\S]*?Close the menu[\s\S]*?if\(c\.getBoundingClientRect\(\)\.top<bot-1\)de\.classList\.add\("rtl-mm-flow"\)\}/);
+  assert.match(M, /new MutationObserver\(fitQ\)\.observe\(d\.body,\{attributes:true,attributeFilter:\["class"\]\}\)/);
+  assert.ok(!/font:\d+ 11(\.\d+)?px/.test(M), "no card label under 12px");
+  console.log("ok menu: links tappable on short phones, anchor ad room, button state");
+}
