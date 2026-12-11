@@ -11559,8 +11559,13 @@ guardMerge("tn", {
   "/tennessee-events/nashville/best-christmas-activities": ["brentwood", "franklin", "nolensville", "spring-hill", "fairview", "goodlettsville", "hendersonville", "gallatin", "springfield", "murfreesboro", "smyrna", "la-vergne", "mount-juliet", "lebanon"],
   "/tennessee-events/memphis/best-christmas-activities": ["germantown", "collierville", "bartlett", "arlington"],
   "/tennessee-events/knoxville/best-christmas-activities": ["farragut", "maryville", "oak-ridge", "sevierville"],
-  "/tennessee-events/best-christmas-activities": ["chattanooga", "clarksville", "columbia", "johnson-city", "kingsport", "bristol", "blountville", "cookeville"]
+  "/tennessee-events/best-christmas-activities": ["chattanooga", "columbia", "johnson-city", "kingsport", "bristol", "blountville", "cookeville"],
+  // Dec 10 2026, Tennessee pass 3 (docs/tennessee-regions.md): Clarksville gets a guide of its own; until it answers 200 the
+  // town page keeps going to the state guide (RTT_GUARD_FALLBACK)
+  "/tennessee-events/clarksville/best-christmas-activities": ["clarksville"]
 }, "tennessee", "/tennessee-events/best-christmas-activities");
+Object.assign(RTT_GUARD_FALLBACK, { "/tennessee-events/clarksville/best-christmas-activities": "/tennessee-events/best-christmas-activities" });
+Object.assign(VA_GUIDE_NAMES, { "/tennessee-events/clarksville/best-christmas-activities": "Clarksville" });
 Object.assign(VA_GUIDE_NAMES, { "/tennessee-events/best-christmas-activities": "Tennessee", "/tennessee-events/nashville/best-christmas-activities": "Nashville",
   "/tennessee-events/memphis/best-christmas-activities": "Memphis", "/tennessee-events/knoxville/best-christmas-activities": "Knoxville" });
 GUIDE_STATE_RE = new RegExp(GUIDE_STATE_RE.source.replace("(?:", "(?:tennessee|"));   // Tennessee guides took in their town pages (crumbTidy)

@@ -239,6 +239,8 @@ export const FLAGSHIP_PAGES = [
   "/missouri-events/best-christmas-activities",
   // Dec 9 2026: the Tennessee state guide (docs/tennessee-regions.md)
   "/tennessee-events/best-christmas-activities",
+  // Dec 10 2026: Tennessee pass 3, the Clarksville guide (docs/tennessee-regions.md)
+  "/tennessee-events/clarksville/best-christmas-activities",
   // Dec 10 2026: the Ohio state guide (docs/ohio-regions.md)
   "/ohio-events/best-christmas-activities",
   // Dec 10 2026: Ohio pass 2 region guides (docs/ohio-regions.md)
