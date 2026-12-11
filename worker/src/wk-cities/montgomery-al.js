@@ -9,6 +9,11 @@ const A5 = ["36092", "36093"];
 export default {
   base: "/christmas-events/montgomery-al",
   guide: "/alabama-events/montgomery/best-christmas-activities",
+  // Dec 10 2026 (Matt: the Alabama SEO upgrade on every region and city guide; Search Console, 28 days): Prattville Christmas lights, Ballpark Lights (searched as Montgomery Biscuits Christmas lights) and Wetumpka; the parade wording in the title drops by itself after December 11.
+  // Descriptions name only events on this guide that run well into the season (guideSeo descTpl).
+  descTpl: ["{n} Christmas events in Montgomery, Prattville and Millbrook for {yr}{fr}, from carriage rides downtown to A Christmas Carol. Dates and prices.", "{n} Christmas events in Montgomery, Prattville and Millbrook for {yr}{fr}, with dates and prices."],
+  h1Things: "Activities and Things to Do with Prattville and Millbrook",
+  foundLive: true,
   stay22: { lat: "32.3792", lng: "-86.3077", v: "Downtown Montgomery", c: "montgomery-this-weekend-map" },
   short: "Montgomery",
   // Dec 8 2026, Search Console: Montgomery, Texas and Montgomery Village, Maryland share the name ("montgomery texas christmas parade", "montgomery village tree lighting"), so titles and descriptions say Montgomery, AL

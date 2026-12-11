@@ -9621,6 +9621,10 @@ function guideSeo(html) {
     const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, sh = S.guideName || S.seo || S.short || city;   // Dec 7 2026 (Search Console): the name people search for the season (DFW for Dallas)
     // Dec 10 2026 (Alabama): a state guide shows its own biggest events while its title counts the whole state, so its
     // confirmed box says "25 of Alabama's biggest Christmas events" rather than a second, smaller total (wk-cities foundTop)
+    // Dec 10 2026 (Alabama guides): the confirmed box counted the build's cards, past ones included (Birmingham 31 under
+    // an H1 of 21); with foundLive it shows the same live count as the title and H1
+    if (S.foundLive && n) { const ce = String(city).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      html = html.replace(new RegExp(`>\\d+ Christmas events in ${ce}, researched and confirmed`), `>${n} Christmas events in ${city}, researched and confirmed`); }
     if (S.foundTop) { const ce = String(city).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       html = html.replace(new RegExp(`>(\\d+) Christmas events in ${ce}, researched and confirmed`), (m, k) => `>${k} of ${city}${/s$/.test(city) ? "\u2019" : "\u2019s"} biggest Christmas events, researched and confirmed`); }
     /* Dec 7 2026: flagship guides link their event pages with full addresses, which mdTopPicks didn't count, so every
@@ -9683,6 +9687,13 @@ function guideSeo(html) {
     if (S.descCities && S.descCities.length) for (let k = S.descCities.length; k >= 2 && !cityD; k--) {
       const d = `${n} Christmas events ${S.placeWord === "state" ? "across" : "in and near"} ${city} in ${yr}${fr ? `, ${fr} free` : ""}, in ${and(S.descCities.slice(0, k))}, with dates and prices.`;
       if (d.length <= 158) cityD = d;
+    }
+    /* Dec 10 2026 (Matt, Alabama region and city guides, Search Console): a guide with descTpl uses the first of its own
+       descriptions that fits in 158 characters, with the live count ({n}), the free count ({fr}: ", 9 free" or nothing)
+       and the year. Each names the towns its area searches for and only events that run well into the season. */
+    if (!cityD && Array.isArray(S.descTpl)) for (const tp of S.descTpl) {
+      const d = String(tp).replace(/\{n\}/g, n).replace(/\{fr\}/g, fr ? `, ${fr} free` : "").replace(/\{yr\}/g, yr);
+      if (d.length <= 158) { cityD = d; break; }
     }
     const descs = cityD ? [cityD, best.d, `${leadL}${tailL}`] : [best.d, `${leadL}${tailL}`];
     /* Dec 7 2026: the guide's WebPage schema name was the flagship build's title with build-day counts ("54 Events,
@@ -12519,7 +12530,7 @@ export { isBlogHub, hubNoindexHtml, dropHubsFromSitemap };
    and Kelsey in the first person, but a few lines the Worker adds speak as Rally, one says "magic" and the live box
    writes times with an en dash. On the pages listed here those lines read as the rest of the page does. One guide at
    a time: add a path once Matt has reviewed that guide. */
-var VOICE_PAGES = new Set(["/alabama-events/best-christmas-activities"]);
+var VOICE_PAGES = new Set(["/alabama-events/best-christmas-activities", "/alabama-events/north-alabama/best-christmas-activities", "/alabama-events/birmingham/best-christmas-activities", "/alabama-events/montgomery/best-christmas-activities", "/alabama-events/mobile-gulf-coast/best-christmas-activities"]);
 function voiceText(html) {
   return html
     .replace(/>What Rally found</g, ">What we found<")
