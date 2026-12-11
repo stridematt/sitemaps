@@ -1,0 +1,232 @@
+{
+"library-movie-night-the-muppet-christmas-carol-g-bismarck-nd": {
+"url": "https://bismarcklib.librarycalendar.com/event/library-movie-night-12818",
+"code": "200",
+"len": 1454,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Library Movie Night - The Muppet Christmas Carol (G) in Bismarck",
+"g": "/christmas-events/bismarck-nd"
+},
+"mandan-holiday-lights-on-main-nd": {
+"url": "https://www.visitmandan.com/holiday-lights",
+"code": "200",
+"len": 3365,
+"up": [
+"2026-11-27",
+"2027-01-09"
+],
+"hit": [
+"2026-11-27",
+"2027-01-09"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Mandan Holiday Lights on Main",
+"g": "/christmas-events/bismarck-nd"
+},
+"story-time-with-mrs-claus-bismarck-nd": {
+"url": "https://bismarcklib.librarycalendar.com/event/story-time-mrs-claus-24393",
+"code": "200",
+"len": 1495,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Story Time with Mrs. Claus in Bismarck",
+"g": "/christmas-events/bismarck-nd"
+},
+"story-time-with-santa-and-pictures-with-santa-bismarck-nd": {
+"url": "https://www.dakotazoo.org/schedule-of-events/schedule-year-at-a-glance",
+"code": "200",
+"len": 9432,
+"up": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Story Time with Santa and Pictures with Santa in Bismarck",
+"g": "/christmas-events/bismarck-nd"
+},
+"elephant-and-piggies-noon-years-party-fargo-nd": {
+"url": "https://fargond.gov/city-government/departments/library/calendar-of-events/event-detail?id=6a7ccb7f33e1122b5fa2a227&index=0",
+"code": "200",
+"len": 4094,
+"up": [
+"2026-12-31"
+],
+"hit": [
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Elephant and Piggie&rsquo;s Noon Year&rsquo;s Party in Fargo",
+"g": "/christmas-events/fargo-nd"
+},
+"holiday-lights-at-the-fairgrounds-west-fargo-nd": {
+"url": "https://www.redrivervalleyfair.com/p/holiday-lights2/faqs",
+"code": "200",
+"len": 2088,
+"up": [
+"2026-11-27",
+"2026-12-31"
+],
+"hit": [
+"2026-11-27",
+"2026-12-31"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Lights at the Fairgrounds in West Fargo",
+"g": "/christmas-events/fargo-nd"
+},
+"holiday-performances-at-west-acres-fargo-nd": {
+"url": "https://westacres.com/events/holiday-performances-3//?type=event",
+"code": "200",
+"len": 2937,
+"up": [
+"2026-11-30",
+"2026-12-11"
+],
+"hit": [
+"2026-11-30",
+"2026-12-11"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Holiday Performances at West Acres in Fargo",
+"g": "/christmas-events/fargo-nd"
+},
+"jolabokaflod-christmas-book-flood-party-fargo-nd": {
+"url": "https://fargond.gov/city-government/departments/library/calendar-of-events/event-detail?id=6a7cc01b33e1122b5f9e904d&index=0",
+"code": "200",
+"len": 4041,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "J\u00f3lab\u00f3kafl\u00f3d (Christmas Book Flood) Party in Fargo",
+"g": "/christmas-events/fargo-nd"
+},
+"reindeer-storytime-fun-and-crafts-fargo-nd": {
+"url": "https://fargond.gov/city-government/departments/library/calendar-of-events/event-detail?id=6a7cc0cc33e1122b5f9ed2fa&index=0",
+"code": "200",
+"len": 4024,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Reindeer Storytime Fun and Crafts in Fargo",
+"g": "/christmas-events/fargo-nd"
+},
+"santa-fly-in-fargo-nd": {
+"url": "https://fargoairmuseum.org/calendar/santaflyin-2026",
+"code": "200",
+"len": 2736,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Santa Fly-In in Fargo",
+"g": "/christmas-events/fargo-nd"
+},
+"stories-with-santa-at-west-acres-fargo-nd": {
+"url": "https://westacres.com/events/stories-with-santa//?type=event",
+"code": "200",
+"len": 1387,
+"up": [
+"2026-12-18"
+],
+"hit": [
+"2026-12-18"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Stories with Santa at West Acres in Fargo",
+"g": "/christmas-events/fargo-nd"
+},
+"window-wonderland-fargo-nd": {
+"url": "https://www.downtownfargo.com/events/2026-window-wonderland",
+"code": "403",
+"len": 69,
+"up": [
+"2026-11-20",
+"2026-12-13"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "2026 Window Wonderland in Fargo",
+"g": "/christmas-events/fargo-nd"
+},
+"skate-with-santa-west-fargo-nd": {
+"url": "https://www.westfargond.gov/Calendar.aspx?EID=8446",
+"code": "200",
+"len": 2827,
+"up": [
+"2026-12-15"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Skate with Santa in West Fargo",
+"g": "/christmas-events/west-fargo-nd"
+}
+}
