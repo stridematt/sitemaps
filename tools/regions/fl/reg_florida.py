@@ -47,7 +47,7 @@ R = dict(FL, key='florida', lat=28.6, lng=-82.4, path=STATE, name='Florida',
          short='Florida', say='Florida', around='across Florida', area='Florida', state=True, nav=NAV, **{'in': 'in Florida'},
          h1='Christmas Events in Florida for Kids, Families and Couples (2026): Ocala and Every City and Region Guide',
          seo_title='Florida Christmas Events for Kids 2026',
-         seo_desc='Christmas events for kids across Florida: Winter Wonderland in Ocala, Breakfast with Santa at the World Equestrian Center and every city and region guide we checked.',
+         seo_desc='Christmas events for kids across Florida: Winter Wonderland in Ocala, Breakfast with Santa at the World Equestrian Center and every city and region guide.',
          state_line=('<p class="rb-q">Looking for more Christmas things to do with kids? Our city guides cover <a href="' + CITY['orlando'] + '">Orlando</a>, <a href="' + CITY['jacksonville'] + '">Jacksonville</a>, '
                      '<a href="' + CITY['miami'] + '">Miami</a>, <a href="' + CITY['tampa'] + '">Tampa</a> and <a href="' + CITY['st-petersburg'] + '">St. Petersburg</a> with their suburbs, and our region guides cover '
                      '<a href="' + PNS + '">Pensacola and the Emerald Coast</a>, <a href="' + TLH + '">Tallahassee</a>, <a href="' + STA + '">St. Augustine and Palm Coast</a>, '
