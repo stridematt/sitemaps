@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T12:25Z",
+ "generated": "2026-12-11T15:25Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -3673,7 +3673,7 @@
    "near_city": [
     "/christmas-events/springdale-ar",
     "Springdale",
-    10,
+    9,
     0
    ]
   },
@@ -4699,7 +4699,7 @@
    "near_city": [
     "/christmas-events/sacramento-ca",
     "Sacramento",
-    23,
+    22,
     0
    ]
   },
@@ -7171,7 +7171,7 @@
    "near_city": [
     "/christmas-events/truckee-ca",
     "Truckee",
-    1,
+    0,
     0
    ]
   },
@@ -13538,16 +13538,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -13789,7 +13789,7 @@
    "near_city": [
     "/christmas-events/windsor-ct",
     "Windsor",
-    2,
+    1,
     6
    ]
   },
@@ -13844,16 +13844,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -13963,7 +13963,7 @@
    "near_city": [
     "/christmas-events/windsor-ct",
     "Windsor",
-    2,
+    1,
     6
    ]
   },
@@ -17439,7 +17439,7 @@
    "near_city": [
     "/christmas-events/fernandina-beach-fl",
     "Fernandina Beach",
-    3,
+    2,
     24
    ]
   },
@@ -18975,7 +18975,7 @@
    "near_city": [
     "/christmas-events/spokane-wa",
     "Spokane",
-    14,
+    13,
     21
    ]
   },
@@ -19957,7 +19957,7 @@
    "near_city": [
     "/christmas-events/wheaton-il",
     "Wheaton",
-    10,
+    9,
     0
    ]
   },
@@ -23191,7 +23191,7 @@
    "near_city": [
     "/christmas-events/wichita-ks",
     "Wichita",
-    24,
+    23,
     0
    ]
   },
@@ -25232,10 +25232,18 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": null,
+   "museum": "/museums/louisiana-steam-train-association-new-orleans-area",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
+   "museum_address": {
+    "name": "Louisiana Steam Train Association",
+    "streetAddress": "148 Museum Street",
+    "addressLocality": "Garyville",
+    "addressRegion": "LA",
+    "postalCode": "70051",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -25829,7 +25837,7 @@
    "near_city": [
     "/christmas-events/portland-me",
     "Portland",
-    4,
+    3,
     0
    ]
   },
@@ -26290,7 +26298,7 @@
    "near_city": [
     "/christmas-events/portland-me",
     "Portland",
-    4,
+    3,
     23
    ]
   },
@@ -26532,7 +26540,7 @@
    "near_city": [
     "/christmas-events/portland-me",
     "Portland",
-    4,
+    3,
     23
    ]
   },
@@ -29646,7 +29654,7 @@
    "near_city": [
     "/christmas-events/pittsfield-ma",
     "Pittsfield",
-    2,
+    1,
     14
    ]
   },
@@ -30025,7 +30033,7 @@
    "near_city": [
     "/christmas-events/corunna-mi",
     "Corunna",
-    2,
+    1,
     3
    ]
   },
@@ -30429,7 +30437,7 @@
    "near_city": [
     "/christmas-events/flint-mi",
     "Flint",
-    6,
+    5,
     0
    ]
   },
@@ -40012,7 +40020,7 @@
    "near_city": [
     "/christmas-events/santa-fe-nm",
     "Santa Fe",
-    8,
+    7,
     13
    ]
   },
@@ -40865,7 +40873,7 @@
    "near_city": [
     "/christmas-events/utica-ny",
     "Utica",
-    6,
+    5,
     0
    ]
   },
@@ -43188,7 +43196,7 @@
    "near_city": [
     "/christmas-events/utica-ny",
     "Utica",
-    6,
+    5,
     0
    ]
   },
@@ -51243,7 +51251,7 @@
    "near_city": [
     "/christmas-events/lancaster-pa",
     "Lancaster",
-    24,
+    23,
     7
    ]
   },
@@ -51874,7 +51882,7 @@
    "near_city": [
     "/christmas-events/west-chester-pa",
     "West Chester",
-    13,
+    12,
     0
    ]
   },
@@ -53619,7 +53627,7 @@
    "near_city": [
     "/christmas-events/lancaster-pa",
     "Lancaster",
-    24,
+    23,
     17
    ]
   },
@@ -54234,7 +54242,7 @@
    "near_city": [
     "/christmas-events/new-cumberland-pa",
     "New Cumberland",
-    2,
+    1,
     8
    ]
   },
@@ -58259,7 +58267,7 @@
    "near_city": [
     "/christmas-events/columbia-sc",
     "Columbia",
-    11,
+    10,
     25
    ]
   },
@@ -58564,7 +58572,7 @@
    "near_city": [
     "/christmas-events/columbia-sc",
     "Columbia",
-    11,
+    10,
     25
    ]
   },
@@ -59089,7 +59097,7 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-v2-1-1280.jpg",
@@ -59098,7 +59106,7 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -59631,12 +59639,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-christmas-dinner-train-v2-1-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60019,12 +60027,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-v2-2-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60355,12 +60363,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-v2-1-1093.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -61004,7 +61012,7 @@
    "near_city": [
     "/christmas-events/knoxville-tn",
     "Knoxville",
-    18,
+    16,
     0
    ]
   },
@@ -62503,7 +62511,7 @@
    "near_city": [
     "/christmas-events/leander-tx",
     "Leander",
-    3,
+    2,
     17
    ]
   },
@@ -62851,7 +62859,7 @@
    "near_city": [
     "/christmas-events/san-antonio-tx",
     "San Antonio",
-    53,
+    52,
     0
    ]
   },
@@ -65137,7 +65145,7 @@
    "near_city": [
     "/christmas-events/ashland-va",
     "Ashland",
-    3,
+    2,
     0
    ]
   },
@@ -66706,7 +66714,7 @@
    "near_city": [
     "/christmas-events/spokane-wa",
     "Spokane",
-    14,
+    13,
     21
    ]
   },
@@ -67578,7 +67586,7 @@
    "near_city": [
     "/christmas-events/green-bay-wi",
     "Green Bay",
-    14,
+    13,
     0
    ]
   },
@@ -67883,7 +67891,7 @@
    "near_city": [
     "/christmas-events/baraboo-wi",
     "Baraboo",
-    7,
+    5,
     6
    ]
   },
@@ -71048,7 +71056,7 @@
    "near_city": [
     "/christmas-events/utica-ny",
     "Utica",
-    6,
+    5,
     0
    ]
   },
@@ -71316,7 +71324,7 @@
    "near_city": [
     "/christmas-events/pittsfield-ma",
     "Pittsfield",
-    2,
+    1,
     14
    ]
   },
@@ -71391,7 +71399,7 @@
    "near_city": [
     "/christmas-events/pittsfield-ma",
     "Pittsfield",
-    2,
+    1,
     14
    ]
   },
@@ -95691,7 +95699,7 @@
   "alabama": {
    "events": [
     "/christmas-events/alabama",
-    79,
+    77,
     29,
     15
    ],
@@ -95729,7 +95737,7 @@
     [
      "/christmas-events/birmingham-al",
      "Birmingham",
-     18
+     17
     ],
     [
      "/christmas-events/montgomery-al",
@@ -95926,8 +95934,8 @@
   "arkansas": {
    "events": [
     "/christmas-events/arkansas",
-    82,
-    30,
+    77,
+    27,
     14
    ],
    "cities": [
@@ -95944,7 +95952,7 @@
     [
      "/christmas-events/springdale-ar",
      "Springdale",
-     10
+     9
     ],
     [
      "/christmas-events/fayetteville-ar",
@@ -95954,7 +95962,7 @@
     [
      "/christmas-events/bentonville-ar",
      "Bentonville",
-     4
+     2
     ],
     [
      "/christmas-events/hot-springs-ar",
@@ -95974,7 +95982,7 @@
     [
      "/christmas-events/little-rock-ar",
      "Little Rock",
-     17
+     15
     ],
     [
      "/christmas-events/jonesboro-ar",
@@ -96008,9 +96016,9 @@
   "california": {
    "events": [
     "/christmas-events/california",
-    939,
-    347,
-    231
+    919,
+    332,
+    227
    ],
    "cities": [
     [
@@ -96021,16 +96029,16 @@
     [
      "/christmas-events/san-jose-ca",
      "San Jose",
-     29
-    ],
-    [
-     "/christmas-events/sacramento-ca",
-     "Sacramento",
-     23
+     28
     ],
     [
      "/christmas-events/riverside-ca",
      "Riverside",
+     22
+    ],
+    [
+     "/christmas-events/sacramento-ca",
+     "Sacramento",
      22
     ],
     [
@@ -96039,13 +96047,13 @@
      17
     ],
     [
-     "/christmas-events/oakland-ca",
-     "Oakland",
-     12
-    ],
-    [
      "/christmas-events/livermore-ca",
      "Livermore",
+     11
+    ],
+    [
+     "/christmas-events/oakland-ca",
+     "Oakland",
      11
     ],
     [
@@ -96069,8 +96077,8 @@
      8
     ],
     [
-     "/christmas-events/roseville-ca",
-     "Roseville",
+     "/christmas-events/costa-mesa-ca",
+     "Costa Mesa",
      7
     ]
    ],
@@ -96122,7 +96130,7 @@
   "colorado": {
    "events": [
     "/christmas-events/colorado",
-    228,
+    224,
     76,
     42
    ],
@@ -96148,13 +96156,13 @@
      6
     ],
     [
-     "/christmas-events/lone-tree-co",
-     "Lone Tree",
-     6
-    ],
-    [
      "/christmas-events/golden-co",
      "Golden",
+     5
+    ],
+    [
+     "/christmas-events/lone-tree-co",
+     "Lone Tree",
      5
     ],
     [
@@ -96224,15 +96232,15 @@
   "connecticut": {
    "events": [
     "/christmas-events/connecticut",
-    78,
-    21,
-    18
+    73,
+    20,
+    17
    ],
    "cities": [
     [
      "/christmas-events/hartford-ct",
      "Hartford",
-     19
+     18
     ],
     [
      "/christmas-events/new-haven-ct",
@@ -96242,7 +96250,7 @@
     [
      "/christmas-events/bridgeport-ct",
      "Bridgeport",
-     6
+     5
     ],
     [
      "/christmas-events/stamford-ct",
@@ -96303,10 +96311,6 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
-    ],
-    [
-     "/museums/connecticut-trolley-museum-east-windsor",
-     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -96376,15 +96380,15 @@
   "florida": {
    "events": [
     "/christmas-events/florida",
-    772,
-    328,
+    751,
+    317,
     139
    ],
    "cities": [
     [
      "/christmas-events/sarasota-fl",
      "Sarasota",
-     27
+     26
     ],
     [
      "/christmas-events/gainesville-fl",
@@ -96414,7 +96418,7 @@
     [
      "/christmas-events/riverview-fl",
      "Riverview",
-     4
+     3
     ],
     [
      "/christmas-events/ellenton-fl",
@@ -96434,7 +96438,7 @@
     [
      "/christmas-events/st-petersburg-fl",
      "St. Petersburg",
-     32
+     31
     ],
     [
      "/christmas-events/miami-fl",
@@ -96466,8 +96470,8 @@
   "georgia": {
    "events": [
     "/christmas-events/georgia",
-    224,
-    87,
+    217,
+    84,
     41
    ],
    "cities": [
@@ -96499,7 +96503,7 @@
     [
      "/christmas-events/cumming-ga",
      "Cumming",
-     6
+     5
     ],
     [
      "/christmas-events/mcdonough-ga",
@@ -96517,18 +96521,18 @@
      4
     ],
     [
-     "/christmas-events/stockbridge-ga",
-     "Stockbridge",
-     4
-    ],
-    [
-     "/christmas-events/decatur-ga",
-     "Decatur",
+     "/christmas-events/dunwoody-ga",
+     "Dunwoody",
      3
     ],
     [
-     "/christmas-events/dunwoody-ga",
-     "Dunwoody",
+     "/christmas-events/lilburn-ga",
+     "Lilburn",
+     3
+    ],
+    [
+     "/christmas-events/stockbridge-ga",
+     "Stockbridge",
      3
     ]
    ],
@@ -96699,8 +96703,8 @@
   "illinois": {
    "events": [
     "/christmas-events/illinois",
-    491,
-    176,
+    481,
+    172,
     107
    ],
    "cities": [
@@ -96730,24 +96734,24 @@
      10
     ],
     [
-     "/christmas-events/wheaton-il",
-     "Wheaton",
-     10
-    ],
-    [
-     "/christmas-events/arlington-heights-il",
-     "Arlington Heights",
-     9
-    ],
-    [
      "/christmas-events/aurora-il",
      "Aurora",
      9
     ],
     [
+     "/christmas-events/wheaton-il",
+     "Wheaton",
+     9
+    ],
+    [
+     "/christmas-events/arlington-heights-il",
+     "Arlington Heights",
+     8
+    ],
+    [
      "/christmas-events/bloomingdale-il",
      "Bloomingdale",
-     9
+     8
     ],
     [
      "/christmas-events/crystal-lake-il",
@@ -96785,7 +96789,7 @@
   "indiana": {
    "events": [
     "/christmas-events/indiana",
-    178,
+    176,
     40,
     39
    ],
@@ -96803,7 +96807,7 @@
     [
      "/christmas-events/zionsville-in",
      "Zionsville",
-     9
+     8
     ],
     [
      "/christmas-events/greenfield-in",
@@ -96879,7 +96883,7 @@
   "iowa": {
    "events": [
     "/christmas-events/iowa",
-    75,
+    71,
     24,
     13
    ],
@@ -96892,22 +96896,22 @@
     [
      "/christmas-events/dubuque-ia",
      "Dubuque",
-     14
+     13
     ],
     [
      "/christmas-events/davenport-ia",
      "Davenport",
-     11
+     10
     ],
     [
      "/christmas-events/cedar-rapids-ia",
      "Cedar Rapids",
-     9
+     8
     ],
     [
      "/christmas-events/council-bluffs-ia",
      "Council Bluffs",
-     6
+     5
     ],
     [
      "/christmas-events/iowa-city-ia",
@@ -96961,7 +96965,7 @@
   "kansas": {
    "events": [
     "/christmas-events/kansas",
-    90,
+    88,
     24,
     17
    ],
@@ -96969,12 +96973,12 @@
     [
      "/christmas-events/wichita-ks",
      "Wichita",
-     24
+     23
     ],
     [
      "/christmas-events/olathe-ks",
      "Olathe",
-     10
+     9
     ],
     [
      "/christmas-events/lenexa-ks",
@@ -97039,9 +97043,9 @@
   "kentucky": {
    "events": [
     "/christmas-events/kentucky",
-    78,
-    28,
-    19
+    75,
+    26,
+    18
    ],
    "cities": [
     [
@@ -97077,7 +97081,7 @@
     [
      "/christmas-events/bowling-green-ky",
      "Bowling Green",
-     9
+     7
     ],
     [
      "/christmas-events/la-grange-ky",
@@ -97129,8 +97133,8 @@
   "louisiana": {
    "events": [
     "/christmas-events/louisiana",
-    156,
-    50,
+    149,
+    46,
     24
    ],
    "cities": [
@@ -97142,7 +97146,7 @@
     [
      "/christmas-events/metairie-la",
      "Metairie",
-     8
+     7
     ],
     [
      "/christmas-events/slidell-la",
@@ -97152,7 +97156,7 @@
     [
      "/christmas-events/mandeville-la",
      "Mandeville",
-     5
+     4
     ],
     [
      "/christmas-events/kenner-la",
@@ -97172,7 +97176,7 @@
     [
      "/christmas-events/baton-rouge-la",
      "Baton Rouge",
-     22
+     19
     ],
     [
      "/christmas-events/shreveport-la",
@@ -97196,14 +97200,19 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [],
+   "museums": [
+    [
+     "/museums/louisiana-steam-train-association-new-orleans-area",
+     "New Orleans City Park"
+    ]
+   ],
    "museum_count": 5
   },
   "maine": {
    "events": [
     "/christmas-events/maine",
-    13,
-    6,
+    12,
+    5,
     4
    ],
    "cities": [
@@ -97215,7 +97224,7 @@
     [
      "/christmas-events/portland-me",
      "Portland",
-     4
+     3
     ],
     [
      "/christmas-events/kittery-me",
@@ -97256,9 +97265,9 @@
   "maryland": {
    "events": [
     "/christmas-events/maryland",
-    125,
+    124,
     44,
-    34
+    33
    ],
    "cities": [
     [
@@ -97350,9 +97359,9 @@
   "massachusetts": {
    "events": [
     "/christmas-events/massachusetts",
-    206,
-    67,
-    71
+    198,
+    62,
+    70
    ],
    "cities": [
     [
@@ -97376,11 +97385,6 @@
      3
     ],
     [
-     "/christmas-events/pittsfield-ma",
-     "Pittsfield",
-     2
-    ],
-    [
      "/christmas-events/duxbury-ma",
      "Duxbury",
      2
@@ -97389,6 +97393,11 @@
      "/christmas-events/scituate-ma",
      "Scituate",
      2
+    ],
+    [
+     "/christmas-events/pittsfield-ma",
+     "Pittsfield",
+     1
     ],
     [
      "/christmas-events/easton-ma",
@@ -97413,7 +97422,7 @@
     [
      "/christmas-events/worcester-ma",
      "Worcester",
-     12
+     11
     ]
    ],
    "museum_guide": "/museums/train-museums-massachusetts",
@@ -97440,20 +97449,20 @@
   "michigan": {
    "events": [
     "/christmas-events/michigan",
-    213,
-    80,
-    59
+    202,
+    73,
+    57
    ],
    "cities": [
     [
      "/christmas-events/grand-rapids-mi",
      "Grand Rapids",
-     29
+     27
     ],
     [
      "/christmas-events/flint-mi",
      "Flint",
-     6
+     5
     ],
     [
      "/christmas-events/village-of-clarkston-mi",
@@ -97486,11 +97495,6 @@
      2
     ],
     [
-     "/christmas-events/corunna-mi",
-     "Corunna",
-     2
-    ],
-    [
      "/christmas-events/hartland-mi",
      "Hartland",
      2
@@ -97503,6 +97507,11 @@
     [
      "/christmas-events/ortonville-mi",
      "Ortonville",
+     2
+    ],
+    [
+     "/christmas-events/holly-mi",
+     "Holly",
      2
     ]
    ],
@@ -97534,9 +97543,9 @@
   "minnesota": {
    "events": [
     "/christmas-events/minnesota",
-    105,
-    38,
-    44
+    101,
+    35,
+    43
    ],
    "cities": [
     [
@@ -97555,19 +97564,19 @@
      6
     ],
     [
-     "/christmas-events/bloomington-mn",
-     "Bloomington",
-     4
-    ],
-    [
      "/christmas-events/duluth-mn",
      "Duluth",
      4
     ],
     [
+     "/christmas-events/bloomington-mn",
+     "Bloomington",
+     3
+    ],
+    [
      "/christmas-events/woodbury-mn",
      "Woodbury",
-     4
+     3
     ],
     [
      "/christmas-events/blaine-mn",
@@ -97782,7 +97791,7 @@
   "montana": {
    "events": [
     "/christmas-events/montana",
-    39,
+    38,
     8,
     7
    ],
@@ -97795,7 +97804,7 @@
     [
      "/christmas-events/great-falls-mt",
      "Great Falls",
-     8
+     7
     ],
     [
      "/christmas-events/bozeman-mt",
@@ -97835,8 +97844,8 @@
   "nebraska": {
    "events": [
     "/christmas-events/nebraska",
-    48,
-    14,
+    47,
+    13,
     9
    ],
    "cities": [
@@ -97863,7 +97872,7 @@
     [
      "/christmas-events/omaha-ne",
      "Omaha",
-     18
+     17
     ],
     [
      "/christmas-events/bellevue-ne",
@@ -97898,7 +97907,7 @@
   "nevada": {
    "events": [
     "/christmas-events/nevada",
-    72,
+    70,
     38,
     8
    ],
@@ -97906,7 +97915,7 @@
     [
      "/christmas-events/reno-nv",
      "Reno",
-     22
+     21
     ],
     [
      "/christmas-events/henderson-nv",
@@ -97931,7 +97940,7 @@
     [
      "/christmas-events/north-las-vegas-nv",
      "North Las Vegas",
-     7
+     6
     ],
     [
      "/christmas-events/mesquite-nv",
@@ -98025,9 +98034,9 @@
   "new-jersey": {
    "events": [
     "/christmas-events/new-jersey",
-    113,
+    110,
     31,
-    53
+    52
    ],
    "cities": [
     [
@@ -98041,11 +98050,6 @@
      5
     ],
     [
-     "/christmas-events/bridgewater-nj",
-     "Bridgewater",
-     5
-    ],
-    [
      "/christmas-events/bergenfield-nj",
      "Bergenfield",
      4
@@ -98053,6 +98057,11 @@
     [
      "/christmas-events/brick-nj",
      "Brick",
+     4
+    ],
+    [
+     "/christmas-events/bridgewater-nj",
+     "Bridgewater",
      4
     ],
     [
@@ -98119,20 +98128,20 @@
   "new-mexico": {
    "events": [
     "/christmas-events/new-mexico",
-    47,
-    12,
+    45,
+    11,
     10
    ],
    "cities": [
     [
      "/christmas-events/santa-fe-nm",
      "Santa Fe",
-     8
+     7
     ],
     [
      "/christmas-events/albuquerque-nm",
      "Albuquerque",
-     24
+     23
     ],
     [
      "/christmas-events/los-alamos-nm",
@@ -98191,8 +98200,8 @@
   "new-york": {
    "events": [
     "/christmas-events/new-york",
-    239,
-    80,
+    232,
+    76,
     55
    ],
    "cities": [
@@ -98209,7 +98218,7 @@
     [
      "/christmas-events/rochester-ny",
      "Rochester",
-     13
+     12
     ],
     [
      "/christmas-events/staten-island-ny",
@@ -98219,7 +98228,7 @@
     [
      "/christmas-events/bronx-ny",
      "Bronx",
-     8
+     7
     ],
     [
      "/christmas-events/mineola-ny",
@@ -98234,7 +98243,7 @@
     [
      "/christmas-events/utica-ny",
      "Utica",
-     6
+     5
     ],
     [
      "/christmas-events/wantagh-ny",
@@ -98305,9 +98314,9 @@
   "north-carolina": {
    "events": [
     "/christmas-events/north-carolina",
-    271,
-    109,
-    55
+    264,
+    104,
+    54
    ],
    "cities": [
     [
@@ -98341,11 +98350,6 @@
      5
     ],
     [
-     "/christmas-events/clemmons-nc",
-     "Clemmons",
-     4
-    ],
-    [
      "/christmas-events/holly-springs-nc",
      "Holly Springs",
      4
@@ -98363,6 +98367,11 @@
     [
      "/christmas-events/apex-nc",
      "Apex",
+     3
+    ],
+    [
+     "/christmas-events/clemmons-nc",
+     "Clemmons",
      3
     ],
     [
@@ -98399,8 +98408,8 @@
   "north-dakota": {
    "events": [
     "/christmas-events/north-dakota",
-    15,
-    7,
+    13,
+    6,
     5
    ],
    "cities": [
@@ -98412,7 +98421,7 @@
     [
      "/christmas-events/bismarck-nd",
      "Bismarck",
-     4
+     2
     ],
     [
      "/christmas-events/minot-nd",
@@ -98437,30 +98446,30 @@
   "ohio": {
    "events": [
     "/christmas-events/ohio",
-    198,
-    79,
-    60
+    190,
+    77,
+    58
    ],
    "cities": [
-    [
-     "/christmas-events/akron-oh",
-     "Akron",
-     23
-    ],
     [
      "/christmas-events/cincinnati-oh",
      "Cincinnati",
      23
     ],
     [
+     "/christmas-events/akron-oh",
+     "Akron",
+     22
+    ],
+    [
      "/christmas-events/cleveland-oh",
      "Cleveland",
-     16
+     15
     ],
     [
      "/christmas-events/dayton-oh",
      "Dayton",
-     10
+     9
     ],
     [
      "/christmas-events/hamilton-oh",
@@ -98493,13 +98502,13 @@
      4
     ],
     [
-     "/christmas-events/beavercreek-oh",
-     "Beavercreek",
+     "/christmas-events/bellevue-oh",
+     "Bellevue",
      2
     ],
     [
-     "/christmas-events/bellevue-oh",
-     "Bellevue",
+     "/christmas-events/centerville-oh",
+     "Centerville",
      2
     ]
    ],
@@ -98551,8 +98560,8 @@
   "oklahoma": {
    "events": [
     "/christmas-events/oklahoma",
-    64,
-    39,
+    62,
+    37,
     17
    ],
    "cities": [
@@ -98589,7 +98598,7 @@
     [
      "/christmas-events/tulsa-ok",
      "Tulsa",
-     13
+     11
     ],
     [
      "/christmas-events/enid-ok",
@@ -98629,8 +98638,8 @@
   "oregon": {
    "events": [
     "/christmas-events/oregon",
-    134,
-    43,
+    132,
+    42,
     32
    ],
    "cities": [
@@ -98640,13 +98649,13 @@
      23
     ],
     [
-     "/christmas-events/beaverton-or",
-     "Beaverton",
-     7
-    ],
-    [
      "/christmas-events/albany-or",
      "Albany",
+     6
+    ],
+    [
+     "/christmas-events/beaverton-or",
+     "Beaverton",
      6
     ],
     [
@@ -98723,7 +98732,7 @@
   "pennsylvania": {
    "events": [
     "/christmas-events/pennsylvania",
-    202,
+    198,
     41,
     51
    ],
@@ -98731,7 +98740,7 @@
     [
      "/christmas-events/lancaster-pa",
      "Lancaster",
-     24
+     23
     ],
     [
      "/christmas-events/philadelphia-pa",
@@ -98756,7 +98765,7 @@
     [
      "/christmas-events/west-chester-pa",
      "West Chester",
-     13
+     12
     ],
     [
      "/christmas-events/kennett-square-pa",
@@ -98880,15 +98889,15 @@
   "south-carolina": {
    "events": [
     "/christmas-events/south-carolina",
-    101,
-    43,
-    28
+    94,
+    39,
+    27
    ],
    "cities": [
     [
      "/christmas-events/columbia-sc",
      "Columbia",
-     11
+     10
     ],
     [
      "/christmas-events/north-myrtle-beach-sc",
@@ -98903,7 +98912,7 @@
     [
      "/christmas-events/charleston-sc",
      "Charleston",
-     14
+     13
     ],
     [
      "/christmas-events/mount-pleasant-sc",
@@ -98918,12 +98927,7 @@
     [
      "/christmas-events/rock-hill-sc",
      "Rock Hill",
-     7
-    ],
-    [
-     "/christmas-events/greenville-sc",
-     "Greenville",
-     3
+     6
     ],
     [
      "/christmas-events/folly-beach-sc",
@@ -98944,6 +98948,11 @@
      "/christmas-events/anderson-sc",
      "Anderson",
      2
+    ],
+    [
+     "/christmas-events/easley-sc",
+     "Easley",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-south-carolina",
@@ -98958,8 +98967,8 @@
   "south-dakota": {
    "events": [
     "/christmas-events/south-dakota",
-    25,
-    5,
+    24,
+    4,
     6
    ],
    "cities": [
@@ -98971,7 +98980,7 @@
     [
      "/christmas-events/sioux-falls-sd",
      "Sioux Falls",
-     13
+     12
     ],
     [
      "/christmas-events/brookings-sd",
@@ -99006,15 +99015,15 @@
   "tennessee": {
    "events": [
     "/christmas-events/tennessee",
-    129,
-    45,
+    125,
+    43,
     26
    ],
    "cities": [
     [
      "/christmas-events/knoxville-tn",
      "Knoxville",
-     18
+     16
     ],
     [
      "/christmas-events/chattanooga-tn",
@@ -99075,7 +99084,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-chattanooga",
+     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
      "Tennessee Valley Railroad Museum"
     ],
     [
@@ -99092,15 +99101,15 @@
   "texas": {
    "events": [
     "/christmas-events/texas",
-    672,
-    240,
-    123
+    655,
+    228,
+    122
    ],
    "cities": [
     [
      "/christmas-events/san-antonio-tx",
      "San Antonio",
-     53
+     52
     ],
     [
      "/christmas-events/dallas-tx",
@@ -99115,7 +99124,7 @@
     [
      "/christmas-events/fort-worth-tx",
      "Fort Worth",
-     17
+     16
     ],
     [
      "/christmas-events/arlington-tx",
@@ -99130,11 +99139,6 @@
     [
      "/christmas-events/frisco-tx",
      "Frisco",
-     7
-    ],
-    [
-     "/christmas-events/pearland-tx",
-     "Pearland",
      7
     ],
     [
@@ -99155,6 +99159,11 @@
     [
      "/christmas-events/deer-park-tx",
      "Deer Park",
+     6
+    ],
+    [
+     "/christmas-events/galveston-tx",
+     "Galveston",
      6
     ]
    ],
@@ -99190,15 +99199,15 @@
   "utah": {
    "events": [
     "/christmas-events/utah",
-    65,
-    23,
-    14
+    62,
+    20,
+    13
    ],
    "cities": [
     [
      "/christmas-events/provo-ut",
      "Provo",
-     6
+     5
     ],
     [
      "/christmas-events/pleasant-grove-ut",
@@ -99208,7 +99217,7 @@
     [
      "/christmas-events/salt-lake-city-ut",
      "Salt Lake City",
-     35
+     34
     ],
     [
      "/christmas-events/saint-george-ut",
@@ -99226,11 +99235,6 @@
      3
     ],
     [
-     "/christmas-events/springville-ut",
-     "Springville",
-     3
-    ],
-    [
      "/christmas-events/syracuse-ut",
      "Syracuse",
      2
@@ -99241,9 +99245,9 @@
      2
     ],
     [
-     "/christmas-events/centerville-ut",
-     "Centerville",
-     1
+     "/christmas-events/springville-ut",
+     "Springville",
+     2
     ],
     [
      "/christmas-events/murray-ut",
@@ -99253,6 +99257,11 @@
     [
      "/christmas-events/north-ogden-ut",
      "North Ogden",
+     1
+    ],
+    [
+     "/christmas-events/tooele-ut",
+     "Tooele",
      1
     ]
    ],
@@ -99301,15 +99310,15 @@
   "virginia": {
    "events": [
     "/christmas-events/virginia",
-    213,
-    90,
+    202,
+    83,
     46
    ],
    "cities": [
     [
      "/christmas-events/richmond-va",
      "Richmond",
-     25
+     24
     ],
     [
      "/christmas-events/manassas-va",
@@ -99330,11 +99339,6 @@
      "/christmas-events/fairfax-va",
      "Fairfax",
      5
-    ],
-    [
-     "/christmas-events/ashland-va",
-     "Ashland",
-     3
     ],
     [
      "/christmas-events/centreville-va",
@@ -99365,6 +99369,11 @@
      "/christmas-events/arlington-va",
      "Arlington",
      2
+    ],
+    [
+     "/christmas-events/ashland-va",
+     "Ashland",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-virginia",
@@ -99379,20 +99388,20 @@
   "washington": {
    "events": [
     "/christmas-events/washington",
-    238,
-    89,
+    233,
+    86,
     51
    ],
    "cities": [
     [
      "/christmas-events/seattle-wa",
      "Seattle",
-     43
+     42
     ],
     [
      "/christmas-events/spokane-wa",
      "Spokane",
-     14
+     13
     ],
     [
      "/christmas-events/vancouver-wa",
@@ -99473,7 +99482,7 @@
   "west-virginia": {
    "events": [
     "/christmas-events/west-virginia",
-    15,
+    13,
     3,
     4
    ],
@@ -99481,12 +99490,7 @@
     [
      "/christmas-events/charleston-wv",
      "Charleston",
-     11
-    ],
-    [
-     "/christmas-events/wheeling-wv",
-     "Wheeling",
-     2
+     10
     ],
     [
      "/christmas-events/huntington-wv",
@@ -99496,6 +99500,11 @@
     [
      "/christmas-events/princeton-wv",
      "Princeton",
+     1
+    ],
+    [
+     "/christmas-events/wheeling-wv",
+     "Wheeling",
      1
     ]
    ],
@@ -99515,20 +99524,20 @@
   "wisconsin": {
    "events": [
     "/christmas-events/wisconsin",
-    152,
-    47,
+    148,
+    45,
     39
    ],
    "cities": [
     [
      "/christmas-events/green-bay-wi",
      "Green Bay",
-     14
+     13
     ],
     [
      "/christmas-events/baraboo-wi",
      "Baraboo",
-     7
+     5
     ],
     [
      "/christmas-events/de-pere-wi",
