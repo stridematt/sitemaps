@@ -1,0 +1,332 @@
+{
+ "slug": "holidays-at-the-newport-mansions-ri",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-08",
+ "published": "2026-12-09",
+ "lang": "en-US",
+ "source_card": "",
+ "survey": {
+  "event_name": "Holidays at the Newport Mansions",
+  "start_date": "2026-12-10",
+  "end_date": "2027-01-03",
+  "start_time": "",
+  "end_time": "",
+  "timezone": "America/New_York",
+  "website": "https://www.newportmansions.org/events/holidays-at-the-newport-mansions-2026/",
+  "ticket_link": "https://www.newportmansions.org/events/holidays-at-the-newport-mansions-2026/",
+  "venue_name": "The Breakers",
+  "venue_city": "Newport",
+  "venue_state": "RI",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "The Preservation Society of Newport County",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Holidays at the Newport Mansions",
+  "title": "Holidays at the Newport Mansions 2026 | Newport, RI",
+  "description": "Holidays at the Newport Mansions: Dec 10 to Jan 3, The Breakers, Newport, RI.",
+  "where_short": "The Breakers, Newport",
+  "when_long": "Daily through January 3, 2027 at The Breakers and Marble House (Chateau-sur-Mer weekends only); closed December 25, early 2 pm close December 24",
+  "when_short": "Dec 10 to Jan 3",
+  "cost_short": "Regular Breakers or One Property admission, the Access Pass or Preservation Society membership; Sparkling Lights evening tickets $18 to $45",
+  "ages_short": "All ages",
+  "about": [
+   "The Preservation Society of Newport County dresses three of its Bellevue Avenue houses for the season: The Breakers, Marble House and Chateau-sur-Mer. Nearly 30 Christmas trees are decorated to suit each room, among them Mr. Vanderbilt’s tree in The Breakers, hung with trains and top hats, and a 15-foot tree of 150 poinsettias stands in The Breakers’ Great Hall.",
+   "The Breakers and Marble House are open daily to January 3, 2027, and Chateau-sur-Mer on Saturdays and Sundays. Daytime visits use regular admission; The Breakers needs a dated, timed ticket. On select evenings to December 27, Sparkling Lights at The Breakers lights the 13-acre grounds from 4 to 8 pm, tickets $18 to $45 with the decorated house included."
+  ],
+  "ld_description": "The Preservation Society of Newport County dresses three of its Bellevue Avenue houses for the season: The Breakers, Marble House and Chateau-sur-Mer. Nearly 30 Christmas trees are decorated to suit each room, among them Mr. Vanderbilt’s tree in The Breakers, hung with trains and top hats, and a 15-foot tree of 150 poinsettias stands in The Breakers’ Great Hall. The Breakers and Marble House are open daily to January 3, 2027, and Chateau-sur-Mer on Saturdays and Sundays. Daytime visits use regular admission; The Breakers needs a dated, timed ticket. On select evenings to December 27, Sparkling Lights at The Breakers lights the 13-acre grounds from 4 to 8 pm, tickets $18 to $45 with the decorated house included.",
+  "schedule_note": "Dates and times come from The Preservation Society of Newport County's own page, checked December 8, 2026. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Regular Breakers or One Property admission, the Access Pass or Preservation Society membership; Sparkling Lights evening tickets $18 to $45"
+   ]
+  ],
+  "price_note": "Prices are set by The Preservation Society of Newport County and can change. Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "The Breakers",
+    "name": "The Breakers",
+    "street": "44 Ochre Point Ave",
+    "city": "Newport",
+    "zip": "02840",
+    "geo": [
+     41.46977,
+     -71.29816
+    ]
+   }
+  ],
+  "locations_note": "",
+  "tip": "Book The Breakers ahead for a set entry time; Marble House needs no time slot, so we would do it second on the same day.",
+  "faq": [
+   [
+    "When is Holidays at the Newport Mansions in 2026?",
+    "Daily through January 3, 2027 at The Breakers and Marble House (Chateau-sur-Mer weekends only); closed December 25, early 2 pm close December 24."
+   ],
+   [
+    "Where is Holidays at the Newport Mansions?",
+    "The Breakers, 44 Ochre Point Ave, Newport, RI 02840."
+   ],
+   [
+    "How much does Holidays at the Newport Mansions cost?",
+    "Regular Breakers or One Property admission, the Access Pass or Preservation Society membership; Sparkling Lights evening tickets $18 to $45."
+   ],
+   [
+    "What ages is Holidays at the Newport Mansions for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Holidays at the Newport Mansions?",
+    "Sign-up: required ahead of time. Details are on The Preservation Society of Newport County's page, linked on this page."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Rhode Island",
+    "url": "/rhode-island-events/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "Rhode Island",
+   "url": "/rhode-island-events/best-christmas-activities"
+  },
+  "filter": {
+   "ty": "history lights",
+   "fl": "",
+   "town": "Newport"
+  },
+  "hero_sub": "The Preservation Society of Newport County dresses three of its Bellevue Avenue houses for the season: The Breakers, Marble House and Chateau-sur-Mer.",
+  "card": {
+   "tag": "Holiday house tour",
+   "date_badge": [
+    "Dec",
+    "10",
+    "to Jan 3"
+   ],
+   "when": "Daily through January 3, 2027 at The Breakers and Marble House (Chateau-sur-Mer weekends only); closed December 25, early 2 pm close December 24",
+   "where": "The Breakers, Newport",
+   "cost": "Regular Breakers or One Property admission, the Access Pass or Preservation Society membership; Sparkling Lights evening tickets $18 to $45",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Newport, RI",
+  "hero_chips": [
+   "Dec 10 to Jan 3",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by The Preservation Society of Newport County.",
+  "card_pills": [
+   "Holiday house tour"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Daily through January 3, 2027 at The Breakers and Marble House (Chateau-sur-Mer weekends only); closed December 25, early 2 pm close December 24",
+    "24 dates listed below"
+   ],
+   [
+    "where",
+    "The Breakers",
+    "44 Ochre Point Ave, Newport"
+   ],
+   [
+    "cost",
+    "Regular Breakers or One Property admission, the Access Pass or Preservation Society membership; Sparkling Lights evening tickets $18 to $45",
+    ""
+   ],
+   [
+    "ages",
+    "All ages",
+    ""
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "The Preservation Society of Newport County"
+   ],
+   [
+    "Sign-up",
+    "Required ahead of time"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with The Preservation Society of Newport County.",
+  "organizer_url": "https://www.newportmansions.org/events/holidays-at-the-newport-mansions-2026/",
+  "dates_list": [
+   [
+    "Thursday, December 10, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Friday, December 11, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Saturday, December 12, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Sunday, December 13, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Monday, December 14, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Tuesday, December 15, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Wednesday, December 16, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Thursday, December 17, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Friday, December 18, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Saturday, December 19, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Sunday, December 20, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Monday, December 21, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Tuesday, December 22, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Wednesday, December 23, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Thursday, December 24, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Saturday, December 26, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Sunday, December 27, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Monday, December 28, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Tuesday, December 29, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Wednesday, December 30, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Thursday, December 31, 2026",
+    "Time is on the host's site"
+   ],
+   [
+    "Friday, January 1, 2027",
+    "Time is on the host's site"
+   ],
+   [
+    "Saturday, January 2, 2027",
+    "Time is on the host's site"
+   ],
+   [
+    "Sunday, January 3, 2027",
+    "Time is on the host's site"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/a-visit-with-santa-at-the-library-pawtucket-ri",
+    "tag": "Story time with Santa",
+    "name": "A Visit with Santa at the Library in Pawtucket",
+    "when": "Dec 12",
+    "where": "Pawtucket",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/family-movie-night-the-santa-clause-warwick-ri",
+    "tag": "Holiday event",
+    "name": "Family Movie Night: The Santa Clause in Warwick",
+    "when": "Dec 22",
+    "where": "Warwick",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/holiday-cards-and-ornaments-drop-in-lincoln-ri",
+    "tag": "Holiday crafts",
+    "name": "Holiday Cards and Ornaments Drop-In in Lincoln",
+    "when": "Dec 23",
+    "where": "Lincoln",
+    "near": "Tickets"
+   }
+  ],
+  "nearby_h": "More Christmas events in Rhode Island",
+  "quick": [
+   [
+    "When is Holidays at the Newport Mansions in 2026?",
+    "Daily through January 3, 2027 at The Breakers and Marble House (Chateau-sur-Mer weekends only); closed December 25, early 2 pm close December 24."
+   ],
+   [
+    "Where is Holidays at the Newport Mansions?",
+    "The Breakers, 44 Ochre Point Ave, Newport, RI 02840."
+   ],
+   [
+    "How much does Holidays at the Newport Mansions cost?",
+    "Regular Breakers or One Property admission, the Access Pass or Preservation Society membership; Sparkling Lights evening tickets $18 to $45."
+   ],
+   [
+    "What ages is Holidays at the Newport Mansions for?",
+    "All ages."
+   ],
+   [
+    "Do you need to sign up for Holidays at the Newport Mansions?",
+    "Sign-up: required ahead of time. Details are on The Preservation Society of Newport County's page, linked on this page."
+   ],
+   [
+    "Who runs Holidays at the Newport Mansions?",
+    "Holidays at the Newport Mansions is hosted by The Preservation Society of Newport County. Rally Takes the Train checked these details on the host's own page on December 8, 2026."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.newportmansions.org/events/holidays-at-the-newport-mansions-2026/",
+   "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": 18,
+    "highPrice": 45,
+    "priceCurrency": "USD",
+    "url": "https://www.newportmansions.org/events/holidays-at-the-newport-mansions-2026/",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ }
+}
