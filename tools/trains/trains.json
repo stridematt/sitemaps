@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T03:27Z",
+ "generated": "2026-12-11T06:25Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -18415,16 +18415,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
     "addressRegion": "GA",
-    "postalCode": "31401",
+    "postalCode": "31548",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -25240,7 +25240,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-streetcars-louisiana",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -34383,7 +34383,7 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/historic-salt-lake-city-union-pacific-depot-utah",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
@@ -39719,9 +39719,9 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/asbury-park-nj",
-    "Asbury Park",
-    3,
+    "/christmas-events/point-pleasant-beach-nj",
+    "Point Pleasant Beach",
+    1,
     6
    ]
   },
@@ -90509,20 +90509,6 @@
     97
    ]
   ],
-  "/christmas-events/asbury-park-nj": [
-   [
-    "nj-allaire",
-    6
-   ],
-   [
-    "ny-nyc",
-    31
-   ],
-   [
-    "nj-whippany",
-    47
-   ]
-  ],
   "/christmas-events/atascocita-tx": [
    [
     "tx-alvin",
@@ -96582,10 +96568,6 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/georgia-state-railroad-museum-savannah",
-     "Coastal Heritage Society"
-    ],
-    [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ]
@@ -97223,12 +97205,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/new-orleans-streetcars-louisiana",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -97807,6 +97784,10 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/historic-salt-lake-city-union-pacific-depot-utah",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -98057,9 +98038,9 @@
   "new-jersey": {
    "events": [
     "/christmas-events/new-jersey",
-    116,
-    32,
-    54
+    113,
+    31,
+    53
    ],
    "cities": [
     [
@@ -98118,8 +98099,8 @@
      3
     ],
     [
-     "/christmas-events/asbury-park-nj",
-     "Asbury Park",
+     "/christmas-events/camden-nj",
+     "Camden",
      3
     ]
    ],
@@ -99739,7 +99720,6 @@
   "arlington-va",
   "arlington-wa",
   "arvada-co",
-  "asbury-park-nj",
   "ashburn-va",
   "asheboro-nc",
   "asheville-nc",
