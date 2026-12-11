@@ -215,6 +215,8 @@ import louisianaLa from "./louisiana-la.js";
 import fairfieldCountyCt from "./fairfield-county-ct.js";
 import newHavenShorelineCt from "./new-haven-shoreline-ct.js";
 import connecticutCt from "./connecticut-ct.js";
+import northwestArkansasAr from "./northwest-arkansas-ar.js";
+import arkansasAr from "./arkansas-ar.js";
 
 import hamiltonCountyIn from "./hamilton-county-in.js";
 import fortWayneAreaIn from "./fort-wayne-area-in.js";
@@ -445,3 +447,5 @@ WK_CITIES.push(southDakotaSd);
 WK_CITIES.push(northDakotaNd);
 // Dec 10 2026: Montana, the state guide (docs/montana-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(montanaMt);
+// Dec 10 2026: Arkansas (state autopilot): the Fayetteville and Northwest Arkansas guide and the state guide (docs/arkansas-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(northwestArkansasAr, arkansasAr);

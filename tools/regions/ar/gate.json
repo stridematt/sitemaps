@@ -1,0 +1,93 @@
+{
+ "st": "ar",
+ "state": "Arkansas",
+ "publish_day": "2026-12-11",
+ "neighbors": [
+  "Missouri",
+  "Tennessee",
+  "Mississippi",
+  "Louisiana",
+  "Texas",
+  "Oklahoma"
+ ],
+ "existing_heads": {
+  "christmas events little rock": "/arkansas-events/little-rock/best-christmas-activities",
+  "christmas events this weekend little rock": "/arkansas-events/little-rock/best-christmas-activities/this-weekend",
+  "christmas train arkansas": "/blog/christmas-train-ride-arkansas",
+  "van buren christmas train": "/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren",
+  "springdale christmas train": "/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale"
+ },
+ "new_events": [],
+ "compare_dirs": [
+  "tools/regions/ok/pages",
+  "tools/regions/mo/pages",
+  "tools/regions/tn/pages",
+  "tools/regions/tx/pages",
+  "tools/regions/ks/pages"
+ ],
+ "allow_magic": [],
+ "allow_names": [
+  "Washington County Fairgrounds",
+  "Washington County"
+ ],
+ "recheck": "recheck.json",
+ "guides": {
+  "northwest-arkansas": {
+   "file": "pages/northwest-arkansas-guide.html",
+   "path": "/arkansas-events/northwest-arkansas/best-christmas-activities",
+   "head": "christmas events northwest arkansas",
+   "wk_head": "christmas events this weekend northwest arkansas",
+   "h1": "Christmas Events in Fayetteville and Northwest Arkansas for Kids, Families and Couples (2026)"
+  },
+  "arkansas": {
+   "file": "pages/arkansas-guide.html",
+   "path": "/arkansas-events/best-christmas-activities",
+   "head": "christmas events arkansas",
+   "wk_head": "christmas events this weekend arkansas",
+   "h1": "Christmas Events in Arkansas for Kids, Families and Couples (2026): Fort Smith, Hot Springs, Jonesboro and Every Region"
+  }
+ },
+ "towns": [
+  "benton",
+  "bentonville",
+  "bryant",
+  "conway",
+  "fayetteville",
+  "fort-smith",
+  "hot-springs",
+  "jonesboro",
+  "marion",
+  "maumelle",
+  "north-little-rock",
+  "paragould",
+  "rogers",
+  "searcy",
+  "springdale",
+  "west-memphis"
+ ],
+ "merge": {
+  "/arkansas-events/little-rock/best-christmas-activities": [
+   "benton",
+   "bryant",
+   "conway",
+   "maumelle",
+   "north-little-rock"
+  ],
+  "/arkansas-events/northwest-arkansas/best-christmas-activities": [
+   "fayetteville",
+   "springdale",
+   "rogers",
+   "bentonville"
+  ],
+  "/arkansas-events/best-christmas-activities": [
+   "fort-smith",
+   "jonesboro",
+   "hot-springs",
+   "searcy",
+   "marion",
+   "west-memphis",
+   "paragould"
+  ]
+ },
+ "_towns": "Every live Arkansas town page (17, D1 Dec 10 2026, places US-AR/ plus rogers-ar, which has no place). Little Rock moved to its city guide earlier. Argentina's -ar pages are not Arkansas."
+}

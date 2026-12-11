@@ -158,6 +158,9 @@ export const FLAGSHIP_PAGES = [
   "/connecticut-events/fairfield-county/best-christmas-activities",
   "/connecticut-events/new-haven-shoreline/best-christmas-activities",
   "/connecticut-events/best-christmas-activities",
+  // Dec 10 2026: Arkansas (state autopilot): the Northwest Arkansas region guide and the state guide (docs/arkansas-regions.md)
+  "/arkansas-events/northwest-arkansas/best-christmas-activities",
+  "/arkansas-events/best-christmas-activities",
   // Dec 10 2026: New York pass 1 (state autopilot): three region guides around New York City (docs/new-york-regions.md)
   // Dec 10 2026: Indiana (state autopilot): three region guides and the state guide (docs/indiana-regions.md)
   "/indiana-events/hamilton-county/best-christmas-activities",
