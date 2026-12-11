@@ -95,3 +95,25 @@ Anderson, Chesterton, Hobart, Clarksville) are for parades already over.
 Worker: `wk-cities/hamilton-county-in.js`, `fort-wayne-area-in.js`, `southern-indiana-in.js`, `indiana-in.js`, suburb areas in
 `indianapolis-in.js`, the `guardMerge("in", ...)` block in `index.js`, `IN_IND` in `region-footer.js`, tests `inredirects`,
 `wk-city-*-in` (`lib/infixture.mjs`).
+
+## Pass 3: Evansville (Dec 10 2026)
+
+Matt approved a guide of its own for Evansville at 18:43 (the coordinator's list of towns folded into their state guides). One
+PR, one SQL file (`tools/regions/in/in-pass3.sql`); nothing published by this agent.
+
+| Guide | Address | Town pages it takes in | Cards | Why |
+|---|---|---|---|---|
+| Evansville | `/indiana-events/evansville/best-christmas-activities` | evansville | 8 from December 11 (2 free) | Matt's decision; the Evansville town page is the most searched one left on the state guide (720 impressions, 26 clicks at 7.2 in 28 days). Under the 12-card line, so said here |
+| Indiana (state guide, rebuilt) | `/indiana-events/best-christmas-activities` | lafayette, kokomo, muncie, anderson, bloomington, nashville, terre-haute, greensburg, gary, crown-point, valparaiso, portage, `/christmas-events/indiana` | 37 (with Ritzy's Fantasy of Lights and Santa Land reused from Evansville) | its H1 now names Lafayette, Kokomo and Bloomington; the region finder lists the Evansville guide; its weekend page pools it |
+
+- D1 had 21 live Evansville event pages on the state guide; 12 are over for 2026 (the parade, Peppermint Pops, the Santa Run,
+  Winterfest, most library Santa hours) and the Dec 10 evening host recheck found the Oaklyn library's Polar Express watch party
+  marked Cancelled on the library's page (left off, `EV_DROP` in `ev_in_all.py`). Explore Evansville answers a plain fetch with 403,
+  so its three listings (the Ballet Indiana Nutcracker, Grinch Night, Elf at the museum) were read in our own browser tab.
+- Key `evansville-area` (place `US-IN/evansville-area`, placeholder base `/christmas-events/evansville-area-in`).
+- Redirects: `evansville` moves in the Indiana `guardMerge` block; `RTT_GUARD_FALLBACK` keeps it on the state guide until the new
+  guide answers 200 (`inredirects.test.mjs`).
+- Head terms: "christmas events evansville" to the new guide, which leads with Ritzy's Fantasy of Lights ("fantasy of lights
+  evansville" 41 sits weakly on the event page); its weekend page leads with Santa Land. The parade and Santa Run searches are for
+  events over for 2026. The state guide's weekend page skips Santa Land in its description (`guideSkip`).
+- Thin: by December 19 the guide has 4 events still to come. No new event pages. Gate 10 of 11 (phone check on the live pages).
