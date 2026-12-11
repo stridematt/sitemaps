@@ -110,3 +110,20 @@ Since the first review, bab95f6 (Near you shows 12, then "See all N near you"), 
 **One item left: the first visit still shifts (CLS 0.104).** `div.rx-find` moves up 28px when Fraunces loads. The H1 is still `Fraunces, Georgia, serif`. Cached visits score 0.010. The fix is the size-adjusted fallback in the re-audit section above (`"Fraunces Fallback"`, local Georgia at 92.6%), applied to every Fraunces heading in the hero.
 
 **Worth a look:** the HTML is 857KB (Google reads the first 2 MB, so this is fine for indexing). On phones over cellular it's still the heaviest part of the page.
+
+## Fifth check: Dec 10 2026, 5:05 pm Pacific (after 5c94fe0, desktop conversion; 81ecafc, hotel bar)
+
+**Still good:** no text under 12px on phone or desktop, no tap target under 24px, no overflow, valid schema, 62 images all loaded, copy rules. The robots meta is now `index, follow, max-image-preview:large`. The HTML is 922KB.
+
+### 1. Phone: the hero still jumps (CLS 0.216 on 2 of 3 fresh loads)
+The Show experiences near me box (`div.rx-find`) moves down 34px, up 33px and down 33px. Each step is one line of the 33.6px H1: it's 2 lines in "Fraunces RX" and 3 lines in Fraunces. The up-and-down pair comes 20ms apart, when the second Fraunces stylesheet (the Google Fonts css2 link) re-declares the family and the H1 briefly drops back to the fallback. It's the same root cause as the fourth check: `local("Georgia")` is the regular face. Use the face given there (`local("Georgia Bold"),local("Georgia-Bold")`, weight 600 900, 92.3%). With a fallback that wraps like Fraunces, all three moves go away, whichever stylesheet wins.
+
+### 2. Phone: the hotel bar is hidden under the plan bar
+`aside.rx-hotel` (fixed, bottom 8px, z-index 40, 776 to 836px at 844px tall) sits under the planner's `div.rpl-bar` (772 to 830px, z-index 2147482000). Once a visitor has anything in their plan, only a 6px green edge of the hotel bar shows. Its text and its Find a hotel button are covered. Also, nothing in `.rx-hotel` reads `--rtt-anch`, so with a Google bottom anchor ad showing, it will sit on or under the ad. Options:
+- Lift it above the plan bar when `.rpl-bar` is showing (`bottom: calc(8px + 58px + 8px)`), and add `var(--rtt-anch,0px)` as the bell and plan bar do.
+- Or don't show it while the plan bar is up, since the plan bar is the stronger action for someone already planning.
+
+### 3. Desktop (1280 x 800): CLS 0.207
+- **0.166:** the hero grows from 538px to 638px when the near-you column (`aside.rx-hnear`, filled from `section#near` after load) arrives. The hero's left column is vertically centered, so the H1 deck, stat line, `div.rx-find` and the chips all slide down 55px. Fix: render the column's box at its final size from the start (`min-height` on `.rx-hero.has-near`, or a server-rendered placeholder list of the same height), and `align-items:start` on the hero grid so the left column never moves.
+- **0.035:** Squarespace's announcement bar (`div.header-announcement-bar-wrapper`, 52px) arrives after first paint and pushes everything down 43px. The headnav pages avoid this by keeping the bar's space; this page could do the same with a top padding equal to the bar's height on desktop.
+- The sticky filter bar `div.rx-filt` is 157px tall on desktop (111 to 268px), so with the header the top third of an 800px screen stays covered while scrolling. Worth a slimmer one-row version when stuck.
