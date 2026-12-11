@@ -1,0 +1,23 @@
+{
+ "checked": "2026-12-10",
+ "dropped": {},
+ "carried": [
+  "holly-jolly-waikiki-trolley-from-prince-waikiki-honolulu-hi",
+  "waikiki-trolley-holiday-lights-tour-to-honolulu-city-lights-hi",
+  "santas-secret-workshop-at-hawaii-childrens-discovery-center-honolulu-hi",
+  "the-nutcracker-by-sacred-hearts-academy-at-hawaii-theatre-honolulu-hi",
+  "santas-house-at-kukui-grove-lihue-hi",
+  "waimea-light-parade-hi"
+ ],
+ "no_free": [
+  "aiea-christmas-parade-and-family-fun-fair-hi",
+  "haleiwa-christmas-parade-hi",
+  "festival-of-lights-christmas-boat-parade-at-hawaii-kai-marina-hi",
+  "kailua-village-christmas-parade-kailua-kona-hi",
+  "waimea-light-parade-hi"
+ ],
+ "_notes": {
+  "browser": "Dec 10 2026, Claude in Chrome (own tab): the Hawaii State Public Library pages (six story times and the Waianae matinee: dates and free read), Honolulu City Lights (tree exhibit dates; the site calls it a free celebration), Haleiwa and Aiea parades (dates read, no free stated), Hawaii Kai boat parade and the Kailua-Kona parade (dates read, no free stated), Moolelo Christmas Spectacular (dates and FREE read). Waimea Light Parade: page loaded, no date printed, only the concert after it is called free: carried and not free.",
+  "carried": "the page loads its dates later (FareHarbor, Prince Waikiki, Kukui Grove photo site), answers 403 to a plain fetch (Zeffy) or did not load (Hawaii Theatre)"
+ }
+}
