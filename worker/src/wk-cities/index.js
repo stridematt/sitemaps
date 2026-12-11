@@ -239,6 +239,7 @@ import montanaMt from "./montana-mt.js";
 import hawaiiHi from "./hawaii-hi.js";
 
 import alaskaAk from "./alaska-ak.js";
+import newHampshireNh from "./new-hampshire-nh.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -462,3 +463,5 @@ WK_CITIES.push(wyomingWy);
 WK_CITIES.push(hawaiiHi);
 // Dec 10 2026: the Alaska state guide (docs/alaska-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(alaskaAk);
+// Dec 10 2026: the New Hampshire state guide (docs/new-hampshire-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(newHampshireNh);

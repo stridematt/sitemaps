@@ -1,0 +1,31 @@
+{
+ "st": "nh",
+ "state": "New Hampshire",
+ "publish_day": "2026-12-10",
+ "neighbors": ["Massachusetts", "Vermont", "Maine"],
+ "recheck": "recheck.json",
+ "guides": {
+  "new-hampshire": {
+   "file": "pages/new-hampshire-guide.html",
+   "path": "/new-hampshire-events/best-christmas-activities",
+   "head": "christmas events new hampshire",
+   "wk_head": "christmas events this weekend new hampshire",
+   "h1": "Christmas Events in New Hampshire for Kids, Families and Couples (2026): Manchester, Concord, Derry and the White Mountains"
+  }
+ },
+ "existing_heads": {
+  "labelle lights": "/christmas-events/labelle-lights-walk-through-light-show-derry-nh",
+  "jingle bell chocolate tour jackson nh": "/christmas-events/jingle-bell-chocolate-tour-jackson-nh",
+  "christmas train new hampshire": "/blog/christmas-train-ride-new-hampshire",
+  "north conway polar express": "/christmas-train-rides/new-hampshire/journey-to-the-north-pole-north-conway"
+ },
+ "new_events": [],
+ "towns": ["bedford", "concord", "conway", "hooksett", "hudson", "jackson", "lee", "manchester", "nashua", "portsmouth", "rochester"],
+ "merge": {
+  "/new-hampshire-events/best-christmas-activities": ["bedford", "concord", "conway", "hooksett", "hudson", "jackson", "lee", "manchester", "nashua", "portsmouth", "rochester"]
+ },
+ "compare_dirs": ["tools/regions/ma/pages", "tools/regions/ut/pages"],
+ "allow_magic": [],
+ "allow_names": ["Mount Washington Valley", "Washington Valley"],
+ "_allow_names": "The Mount Washington Valley is the White Mountains area around North Conway and Jackson; no other state is named."
+}
