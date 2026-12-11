@@ -77,6 +77,13 @@ for _e in A:
 PUBLISH = '2026-12-11'
 A[:] = [e for e in A if any((r[3] or r[0]) >= PUBLISH for r in e['d'])]
 
+# Kentucky pass 3 (Dec 10 2026, docs/kentucky-regions.md "Pass 3"; Matt approved a guide of its own for Bowling Green, 18:43):
+# the Bowling Green cards move off the state guide to the Bowling Green guide ('bg'). The state guide reuses its two leads
+# that run longest (REUSE in reg_ky.py).
+BG_T = {'Bowling Green'}
+for _e in A:
+    if _e['g'] == 'ky' and _e['town'] in BG_T: _e['g'] = 'bg'
+
 def pick(g):
     return [e for e in A if e['g'] == g]
 E = [e for e in A if e['g'] != 'lou']   # dryrun_sql.py seeds every region and state card
