@@ -227,6 +227,8 @@ import tulsaOk from "./tulsa-ok.js";
 import oklahomaOk from "./oklahoma-ok.js";
 import mississippiMs from "./mississippi-ms.js";
 import newMexicoNm from "./new-mexico-nm.js";
+import lincolnNe from "./lincoln-ne.js";
+import nebraskaNe from "./nebraska-ne.js";
 export const WK_CITIES = [
   akronOh,
   albuquerqueNm,
@@ -432,3 +434,5 @@ WK_CITIES.push(nevadaNv);
 WK_CITIES.push(mississippiMs);
 // Dec 10 2026: the New Mexico state guide (docs/new-mexico-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(newMexicoNm);
+// Dec 10 2026: Nebraska, the Lincoln guide and the state guide (docs/nebraska-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(lincolnNe, nebraskaNe);
