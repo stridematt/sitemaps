@@ -292,7 +292,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 /* Dec 10 2026 (PageSpeed: layout shift from web fonts on the hero): fonts load "optional" (used if ready in time, else the
    matched fallback for that visit, so nothing jumps), and the fallbacks are sized to match Nunito and Fraunces. */
 @font-face{font-family:"Nunito RX";src:local("Arial"),local("ArialMT"),local("Helvetica");size-adjust:101.8%;ascent-override:99%;descent-override:34.6%;line-gap-override:0%}
-@font-face{font-family:"Fraunces RX";src:local("Georgia");size-adjust:97%;ascent-override:96%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"Fraunces RX";src:local("Georgia");font-weight:100 900;size-adjust:92.6%}
 .rx{--ink:#2b2622;--mut:#6b625b;--red:#b8443a;--grn:#24553f;--paper:#fbf8f2;--line:rgba(43,38,34,.12);max-width:1080px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 24px) 18px 64px!important;color:var(--ink);font:400 16px/1.55 "Nunito","Nunito RX",system-ui,sans-serif}
 .rtt-post .rx *{box-sizing:border-box}
 .rtt-post.rtt-post .rx h1,.rtt-post.rtt-post .rx h2,.rtt-post.rtt-post .rx h3{font-family:"Fraunces","Fraunces RX",Georgia,serif!important;color:var(--ink);letter-spacing:-.01em}
@@ -334,7 +334,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-tiles li{margin:0!important;padding:0!important}.rx-tiles li::before{display:none!important}
 .rtt-post.rtt-post .rx .rx-tile{position:relative;display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 44px 16px 18px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none!important;color:var(--ink)!important;transition:border-color .15s,transform .15s}
 .rx-tile:hover{border-color:var(--red);transform:translateY(-2px)}
-.rx-tile b{font:600 19px/1.2 "Fraunces",Georgia,serif}
+.rx-tile b{font:600 19px/1.2 "Fraunces","Fraunces RX",Georgia,serif}
 .rx-tile span{font-size:14px;color:var(--mut)}
 .rx-tile i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--red);font-size:18px}
 .rx-tiles--big .rx-tile{background:var(--paper)}
@@ -463,17 +463,25 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-btn--sm{min-height:44px;padding:0 16px;font-size:14.5px}
 .rx-chip--ic{display:inline-flex;align-items:center;gap:6px}.rx-chip--ic svg{width:18px;height:18px}
 .rtt-post.rtt-post .rx .rx-chip--reset{background:var(--ink);color:#fff;border-color:var(--ink)}.rtt-post.rtt-post .rx .rx-chip[hidden]{display:none!important}
-@media (min-width:641px){.rx-filt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}.rx-filt .rx-fg+.rx-fg{margin-top:0}.rx-filt .rx-fine{flex:1 0 100%}}
+/* Dec 10 2026 (review: the bar covered a third of a laptop screen): on a wider screen it is one row that scrolls
+   sideways, groups split by a thin line, small labels, 36px chips; the same height stuck or not, so nothing jumps */
+@media (min-width:641px){.rx-filt{display:flex;flex-wrap:nowrap;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;padding:6px 12px!important}
+.rx-filt::-webkit-scrollbar{display:none}.rx-filt .rx-fg{flex:none;display:flex;align-items:center;gap:6px;margin:0!important;padding:0 14px;border-left:1px solid var(--line)}
+.rx-filt .rx-fg:first-child{padding-left:0;border-left:0}.rx-filt .rx-fg>span{font-size:12px!important;margin-right:2px}
+.rtt-post.rtt-post .rx .rx-filt .rx-chip{min-height:36px;padding:0 12px;font-size:13px}.rx-filt .rx-fine{display:none}}
 .rx-top{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:800 22px/1 "Nunito","Nunito RX",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 .rx-top[hidden]{display:none}.rx-top:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .rx-wmore{display:none}
 .rx-hotel{display:none}
 /* desktop conversion: hero column, rail panel, mini rows, booking sheet */
-.rx-hnear,.rx-hnear[hidden]{display:none}
+.rx-hnear{display:none}
+/* Dec 10 2026 (review: the column filled in after load and pushed the hero 55px): on a desktop the hero is two columns
+   from the first paint, the column starts with our picks, and every row is a fixed height, so Near you only swaps text */
 @media (min-width:1024px){
-.rx-hero.has-near{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:28px;align-items:start}
-.rx-hero.has-near .rx-hnear{display:block;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(43,38,34,.6)}
-.rtt-post.rtt-post .rx .rx-hnear h2{margin:0 0 8px!important;font-size:19px!important;line-height:1.25!important}
+.rx-hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:28px;align-items:start}
+.rx-hero .rx-hnear{display:block;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(43,38,34,.6)}
+.rtt-post.rtt-post .rx .rx-hnear h2{margin:0 0 8px!important;font-size:19px!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rx-hnear .rx-mini{height:72px;box-sizing:border-box}
 .rx-hnear .rx-more{margin-top:8px}
 }
 .rx-minis{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:6px}.rx-minis li{margin:0!important;padding:0!important}.rx-minis li::before{display:none!important}
@@ -502,8 +510,9 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-bk-nt{color:#fff;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
 .rx-bk-f{flex:1;width:100%;border:0;background:#fff}
 #rx-bk :focus-visible{outline:3px solid #f3d9a4;outline-offset:2px}
+@media (max-width:760px){#rx-bk{background:#fff}.rx-bk-p{width:100%;height:100dvh;border-radius:0;box-shadow:none}.rx-bk-bar{padding-top:max(8px,env(safe-area-inset-top))}.rx-bk-t{display:none}}
 @media (max-width:640px){
-.rx-hotel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:4px;padding:6px 4px 6px 6px;border-radius:16px;background:var(--grn);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.28);transform:translateY(0);transition:transform .25s ease}
+.rx-hotel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2147482100;display:flex;align-items:center;gap:4px;padding:6px 4px 6px 6px;border-radius:16px;background:var(--grn);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.28);transform:translateY(0);transition:transform .25s ease}
 .rx-hotel[hidden]{display:flex;transform:translateY(140%);visibility:hidden}
 .rtt-post.rtt-post .rx .rx-hotel-a{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 4px;color:#fff!important;text-decoration:none!important}
 .rx-hotel-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.15);color:#f3d9a4}
@@ -511,7 +520,7 @@ const CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz
 .rx-hotel-go{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;color:var(--grn);font:800 14px/1 "Nunito","Nunito RX",sans-serif}
 .rx-hotel-x{flex:none;width:36px;height:44px;border:0;background:none;color:#fff;font:400 26px/1 "Nunito","Nunito RX",sans-serif;cursor:pointer;opacity:.85}
 .rx-hotel :focus-visible{outline:3px solid #f3d9a4;outline-offset:2px}
-.rx.has-hotel{padding-bottom:84px!important}.rx.has-hotel .rx-top{bottom:calc(84px + env(safe-area-inset-bottom))}
+.rx.has-hotel{padding-bottom:calc(var(--rx-hb,72px) + 12px)!important}.rx.has-hotel .rx-top{bottom:calc(var(--rx-hb,72px) + 12px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.rx-hotel{transition:none}}
 }
 @media (max-width:640px){
@@ -557,9 +566,10 @@ const HOTEL_URL = "https://go.stay22.com/rallytakesthetrain/kRLpE-uGPn";
 const BED_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>';
 // Dec 10 2026 (desktop conversion): small booking rows for the hero's "near you" column and the right rail.
 // the rail before Near you loads: picks open this weekend first, soonest first
-function railPicks(M) {
+function railPicks(M, skip = 0) {
   const w = M.picks.filter((o) => /\bw\b/.test(o.when || ""));
-  return [...w, ...M.picks.filter((o) => !w.includes(o))].slice(0, 3);
+  const all = [...w, ...M.picks.filter((o) => !w.includes(o))];
+  return (all.length >= skip + 3 ? all.slice(skip, skip + 3) : all.slice(0, 3));
 }
 function miniHtml(o, from, thumbOn) {
   const up = usdLow(o), when = o.next ? shortDate(o.next) : "";
@@ -677,11 +687,11 @@ export function bodyHtml(M, opts = {}) {
 <ul class="rx-chips rx-chips--jump" aria-label="Jump to a section">${printed.map((s) => `<li><a class="rx-chip" href="#${s.key}">${esc(s.short)}</a></li>`).join("")}${M.gifts.length >= MIN_SECTION ? `<li><a class="rx-chip" href="#gift">Give an experience</a></li>` : ""}<li><a class="rx-chip" href="#places">By city</a></li></ul>
 <p class="rx-by">Picked by <a href="/our-story">Kelsey and Matt</a> <span aria-hidden="true">·</span> Updated <time datetime="${esc(M.at)}">${shortUpd(M.at)}</time> <span aria-hidden="true">·</span> We may earn a small commission when you book, at no cost to you</p>
 </div>
-${sea.on ? `<aside class="rx-hnear" data-rx-hnear hidden aria-labelledby="rx-h-hnear"><h2 id="rx-h-hnear" data-rx-hnear-h>Book near you this weekend</h2><ul class="rx-minis" data-rx-hnear-list></ul><a class="rx-more" href="#near" data-rx-hnear-all>See everything near you →</a><a class="rx-hline" href="${HOTEL_URL}" target="_blank" rel="sponsored nofollow noopener" data-rx-hotel-go="hero">${BED_SVG}<span>Need a hotel for Christmas? <b>Find a hotel</b></span></a></aside>` : ""}
+${sea.on ? `<aside class="rx-hnear" data-rx-hnear aria-labelledby="rx-h-hnear"><h2 id="rx-h-hnear" data-rx-hnear-h>Our picks to book soon</h2><ul class="rx-minis" data-rx-hnear-list>${railPicks(M).map((o) => miniHtml(o, "exp_hero", true)).join("")}</ul><a class="rx-more" href="#near" data-rx-hnear-all>See everything near you →</a><a class="rx-hline" href="${HOTEL_URL}" target="_blank" rel="sponsored nofollow noopener" data-rx-hotel-go="hero">${BED_SVG}<span>Need a hotel for Christmas? <b>Find a hotel</b></span></a></aside>` : ""}
 </header>
 <aside class="rx-vb rx-vb--top" aria-label="Advertisement">${vbanner(728, 90, "banner3")}</aside>
 <aside class="rx-rail rx-rail--l" aria-label="Advertisement">${vbanner(120, 600, "banner3")}</aside>
-${sea.on ? `<aside class="rx-rail rx-rail--r rx-rp" aria-labelledby="rx-h-rp"><p class="rx-rp-k">Booking soon?</p><h2 id="rx-h-rp" data-rx-rp-h>Open this weekend</h2><ul class="rx-minis rx-minis--rail" data-rx-rp-list>${railPicks(M).map((o) => miniHtml(o, "exp_rail", false)).join("")}</ul><a class="rx-rp-hotel" href="${HOTEL_URL}" target="_blank" rel="sponsored nofollow noopener" data-rx-hotel-go="rail">${BED_SVG}<span>Need a hotel for Christmas?</span><b>Find a hotel</b></a></aside>` : `<aside class="rx-rail rx-rail--r" aria-label="Advertisement">${vbanner(120, 600, "banner2")}</aside>`}
+${sea.on ? `<aside class="rx-rail rx-rail--r rx-rp" aria-labelledby="rx-h-rp"><p class="rx-rp-k">Booking soon?</p><h2 id="rx-h-rp" data-rx-rp-h>Open this weekend</h2><ul class="rx-minis rx-minis--rail" data-rx-rp-list>${railPicks(M, 3).map((o) => miniHtml(o, "exp_rail", false)).join("")}</ul><a class="rx-rp-hotel" href="${HOTEL_URL}" target="_blank" rel="sponsored nofollow noopener" data-rx-hotel-go="rail">${BED_SVG}<span>Need a hotel for Christmas?</span><b>Find a hotel</b></a></aside>` : `<aside class="rx-rail rx-rail--r" aria-label="Advertisement">${vbanner(120, 600, "banner2")}</aside>`}
 <div class="rx-filt" data-rx-filt role="region" aria-label="Filter experiences">
 <div class="rx-fg rx-fg--x"><button type="button" class="rx-chip rx-chip--ic" data-rx-bnear aria-label="Show experiences near me">${PIN_SVG}<span>Near me</span></button><button type="button" class="rx-chip rx-chip--reset" data-rx-reset hidden>Reset <span data-rx-nact></span></button></div>
 <div class="rx-fg" role="group" aria-labelledby="rx-fl-w"><span id="rx-fl-w">When</span>${[["", "Any day"], ["w", "This weekend"], ["x", "Before Christmas"], ["c", "Christmas week"], ["a", "After Christmas"]].filter(([k]) => sea.on || k === "" || k === "w").map(([k, l]) => `<button type="button" class="rx-chip" data-rx-w="${k}" aria-pressed="${k ? "false" : "true"}">${l}</button>`).join("")}</div>
@@ -823,7 +833,11 @@ R.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.close
 /* Back to top, after two screens */
 /* Hotel bar on phones: shows once the hero is passed, until closed (kept closed for the visit) */
 var hb=R.querySelector('[data-rx-hotel]'),hbOff=false,hbSeen=false;try{hbOff=sessionStorage.getItem('rx-hotel-x')==='1'}catch(x){}
-function hbCheck(){if(!hb||hbOff)return;var on=matchMedia('(max-width:640px)').matches&&scrollY>Math.min(600,innerHeight*.7);if(on===!hb.hidden)return;hb.hidden=!on;R.classList.toggle('has-hotel',on);if(on&&!hbSeen){hbSeen=true;ga('experience_hotel_cta_shown',{})}}
+function hbLift(){if(!hb||hb.hidden)return;var H=innerHeight,top=H,sel='.rpl-bar,ins.adsbygoogle[data-anchor-status="displayed"],[data-anchor-status="displayed"],.adsbygoogle-noablate[data-anchor-shown="true"],#rtt-live-peek,.rxp-peek.in';
+[].forEach.call(document.querySelectorAll(sel),function(el){if(el===hb||hb.contains(el))return;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return;var r=el.getBoundingClientRect();if(r.height<8||r.width<60||r.bottom<H-200||r.top>H)return;if(r.top<top)top=r.top});
+var b=Math.max(8,Math.round(H-top+8));if(hb.__b!==b){hb.__b=b;hb.style.bottom='calc('+b+'px + env(safe-area-inset-bottom))';R.style.setProperty('--rx-hb',(b+64)+'px')}}
+setInterval(hbLift,1200);
+function hbCheck(){if(!hb||hbOff)return;var on=matchMedia('(max-width:640px)').matches&&scrollY>Math.min(600,innerHeight*.7);if(on===!hb.hidden)return;hb.hidden=!on;R.classList.toggle('has-hotel',on);if(on)hbLift();if(on&&!hbSeen){hbSeen=true;ga('experience_hotel_cta_shown',{})}}
 if(hb){addEventListener('scroll',hbCheck,{passive:true});addEventListener('resize',hbCheck);hbCheck();
 hb.querySelector('[data-rx-hotel-go]').addEventListener('click',function(){ga('experience_hotel_cta_click',{link_url:this.href})});
 hb.querySelector('[data-rx-hotel-x]').addEventListener('click',function(){hbOff=true;hb.hidden=true;R.classList.remove('has-hotel');try{sessionStorage.setItem('rx-hotel-x','1')}catch(x){}ga('experience_hotel_cta_close',{})})}
@@ -853,10 +867,10 @@ var h=a.getAttribute('href')||'',id='';try{id=decodeURIComponent(h.split('/__rtt
 var p=id.split(':')[0];if(p!=='fareharbor'&&p!=='viator')return;var fm=/[?&]from=([^&#]*)/.exec(h),sec=a.closest('[data-rx-sec],section[id]'),card=a.closest('article'),nm=card&&card.querySelector('.rx-n');
 var dv=DESK()?'desktop':'mobile';if(!/[?&]from=[^&#]*-(d|m)(&|#|$)/.test(h)&&fm){h=h.replace('from='+fm[1],'from='+fm[1]+(dv==='desktop'?'-d':'-m'));a.setAttribute('href',h)}
 ga('experiences_'+p+'_paid',{offer_id:id,partner:p,placement:fm?fm[1]:'',section:sec?(sec.getAttribute('data-rx-sec')||sec.id):'',item_name:(a.getAttribute('data-name')||(nm?nm.textContent:'')).slice(0,100),device:dv,link_url:location.origin+h});
-if(p==='fareharbor'&&dv==='desktop'&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.button&&SHEET){ev.preventDefault();ev.stopPropagation();sheet(a,{id:id,from:fm?fm[1]:'',name:(a.getAttribute('data-name')||(nm?nm.textContent:'')).slice(0,100),price:+((a.closest('li')||a).getAttribute('data-p')||a.getAttribute('data-p')||0)})}},true);
+if(p==='fareharbor'&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.button&&SHEET){ev.preventDefault();ev.stopPropagation();sheet(a,{id:id,from:fm?fm[1]:'',name:(a.getAttribute('data-name')||(nm?nm.textContent:'')).slice(0,100),price:+((a.closest('li')||a).getAttribute('data-p')||a.getAttribute('data-p')||0)})}},true);
 /* Dec 10 2026 (desktop conversion): on a desktop, FareHarbor opens in a booking window on this page (FareHarbor allows
    framing), not a new tab; the address is still /__rtt/book/<offer>, so the click is counted and our referral tags and
-   FareHarbor's GA4 linking ride along. Phones and Viator keep a new tab. Close: the button, Escape, a click outside, or Back.
+   FareHarbor's GA4 linking ride along. Dec 10 evening (Matt: "all links open in new tab not on page"): every screen size now, full screen on a phone; Viator keeps a new tab. Close: the button, Escape, a click outside, or Back.
    Matt switched the weekend pages back to a new tab on Dec 9; this is for /experiences on desktop only (SHEET to turn off). */
 var SHEET=true;function DESK(){return matchMedia('(min-width:1024px) and (hover:hover)').matches}
 var bk=null,bkF=null,bkOpen=false,bkBack=null;
@@ -868,13 +882,13 @@ bkF.addEventListener('load',function(){if(bkOpen&&bkF.src!=='about:blank')try{wi
 addEventListener('keydown',function(e){if(e.key==='Escape'&&bkOpen)bkClose('escape')});addEventListener('popstate',function(){if(bkOpen)bkClose('browser_back',false)})}
 var src=a.getAttribute('href');try{src=window.rttBk.link(src)}catch(x){}
 bkBack=a;bk.querySelector('#rx-bk-t').textContent=o.name;var nt=bk.querySelector('.rx-bk-nt');nt.href=src;
-try{window.rttBk.open({surface:'experiences',lightframe:'sheet',placement:o.from,id:o.id,name:o.name,partner:(o.id.split(':')[1]||''),price:o.price,cur:'USD',kind:'christmas_experience',page_type:'experiences'})}catch(x){}
+try{window.rttBk.open({surface:'experiences',lightframe:DESK()?'sheet':'sheet_mobile',placement:o.from,id:o.id,name:o.name,partner:(o.id.split(':')[1]||''),price:o.price,cur:'USD',kind:'christmas_experience',page_type:'experiences'})}catch(x){}
 bkF.src=src;bk.hidden=false;bkOpen=true;document.documentElement.style.overflow='hidden';try{history.pushState({rxBk:1},'')}catch(x){}bk.querySelector('.rx-bk-x').focus()}
 /* Hero column and right rail, filled from Near you: this weekend first, then soonest */
 function mini(o,from,th){return '<li><a class="rx-mini" href="'+e(String(o.book).replace('from=exp_near','from='+from))+'" target="_blank" rel="sponsored nofollow noopener" data-partner="'+e(o.partner)+'" data-rx-book="'+from+'" data-name="'+e(o.name)+'" data-p="'+(o.p==null?'':e(o.p))+'">'+(th&&o.image?'<img src="'+e(o.image)+'" alt="" width="56" height="56" loading="lazy" onerror="this.remove()">':'')+'<span class="rx-mini-t"><span class="rx-mini-n">'+e(o.name)+'</span><span class="rx-mini-m">'+e([o.price,o.next?new Date(o.next+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}):''].filter(Boolean).join(' · '))+'</span></span><span class="rx-mini-go" aria-hidden="true">Book</span></a></li>'}
 function deskFill(j){if(!j||!j.offers||!j.offers.length)return;var wk=j.offers.filter(function(o){return /(^| )w( |$)/.test(o.w||'')}),rest=j.offers.filter(function(o){return wk.indexOf(o)<0}).sort(function(a,b){return (a.next||'9').localeCompare(b.next||'9')});var all6=wk.concat(rest),top=all6.slice(0,3),more=all6.slice(3,6),isWk=wk.length>0;
-var hn=R.querySelector('[data-rx-hnear]');if(hn){hn.querySelector('[data-rx-hnear-list]').innerHTML=top.map(function(o){return mini(o,'exp_hero',true)}).join('');hn.querySelector('[data-rx-hnear-h]').textContent=(isWk?'Book this weekend':'Book soon')+(j.where&&!j.exact?' near '+j.where:' near you');hn.querySelector('[data-rx-hnear-all]').textContent='See all '+j.n+' near you →';hn.hidden=false;hn.parentNode.classList.add('has-near');if(!hn.__s){hn.__s=1;ga('experience_hero_near_shown',{n:j.n})}}
-var rp=R.querySelector('[data-rx-rp-list]');if(rp){var two=more.length&&DESK()&&R.querySelector('.rx-hero.has-near');rp.innerHTML=(two?more:top).map(function(o){return mini(o,'exp_rail',false)}).join('');var rh=R.querySelector('[data-rx-rp-h]');if(rh)rh.textContent=two?'More near you':(isWk?'Open this weekend near you':'Coming up near you')}}
+var hn=R.querySelector('[data-rx-hnear]');if(hn){hn.querySelector('[data-rx-hnear-list]').innerHTML=top.map(function(o){return mini(o,'exp_hero',true)}).join('');hn.querySelector('[data-rx-hnear-h]').textContent=(isWk?'Book this weekend':'Book soon')+(j.where&&!j.exact?' near '+j.where:' near you');hn.querySelector('[data-rx-hnear-all]').textContent='See all '+j.n+' near you →';if(!hn.__s){hn.__s=1;ga('experience_hero_near_shown',{n:j.n})}}
+var rp=R.querySelector('[data-rx-rp-list]');if(rp){var two=more.length&&DESK();rp.innerHTML=(two?more:top).map(function(o){return mini(o,'exp_rail',false)}).join('');var rh=R.querySelector('[data-rx-rp-h]');if(rh)rh.textContent=two?'More near you':(isWk?'Open this weekend near you':'Coming up near you')}}
 R.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-rx-hotel-go="hero"],[data-rx-hotel-go="rail"]');if(a)ga('experience_hotel_cta_click',{link_url:a.href,placement:a.getAttribute('data-rx-hotel-go')})});
 if(location.hash&&/^#[a-z]+$/.test(location.hash))openTo(location.hash);
 var f=R.querySelector('[data-rx-notify]'),msg=R.querySelector('[data-rx-msg]');
