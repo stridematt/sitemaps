@@ -7,6 +7,10 @@ const SOUTH = ["80110", "80111", "80112", "80113", "80120", "80121", "80122", "8
 export default {
   base: "/christmas-events/denver-co",
   guide: "/colorado-events/denver/best-christmas-activities",
+  // Dec 10 2026 (Matt: fix the lowest-CTR big guides; Search Console 28 days): one-week test, landmark first, towns in the description.
+  titleTpl: ["Denver Christmas Events {yr}: Zoo Lights and {n1} More"],
+  descTpl: ["{n} Christmas events in Denver and its south suburbs for {yr}{fr}, with Zoo Lights at the Denver Zoo. Dates, prices and day plans.", "{n} Christmas events in Denver for {yr}{fr}, with Zoo Lights at the Denver Zoo. Dates and prices."],
+  needsLandmark: true,
   stay22: { lat: "39.7527", lng: "-104.9997", v: "Downtown Denver", c: "denver-this-weekend-map" },
   short: "Denver",
   // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come

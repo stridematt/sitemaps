@@ -10,6 +10,10 @@ const A6 = ["33010", "33012", "33013", "33014", "33015", "33016", "33018", "3312
 export default {
   base: "/christmas-events/miami-fl",
   guide: "/florida-events/miami/best-christmas-activities",
+  // Dec 10 2026 (Matt: fix the lowest-CTR big guides; Search Console 28 days): one-week test, landmark first, towns in the description.
+  titleTpl: ["Miami Christmas Events {yr}: NightGarden and {n1} More"],
+  descTpl: ["{n} Christmas events in Miami, Miami Beach, Coral Gables and Doral for {yr}{fr}, with NightGarden at Fairchild. Dates and prices.", "{n} Christmas events in Miami and Coral Gables for {yr}{fr}, with NightGarden at Fairchild. Dates and prices."],
+  needsLandmark: true,
   stay22: { lat: "25.7617", lng: "-80.1918", v: "Downtown Miami and Brickell", c: "miami-this-weekend-map" },
   short: "Miami",
   // Dec 7 2026, Search Console (last 90 days): "polar express miami 2026" (393, 17 clicks), "polar express miami" (266), "winter wonderland miami" (19), "miami christmas events"

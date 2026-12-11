@@ -12,6 +12,10 @@ const A7 = ["70032", "70043", "70085", "70092"];
 export default {
   base: "/christmas-events/new-orleans-la",
   guide: "/louisiana-events/new-orleans/best-christmas-activities",
+  // Dec 10 2026 (Matt: fix the lowest-CTR big guides; Search Console 28 days): one-week test, landmark first, towns in the description.
+  titleTpl: ["New Orleans Christmas Events {yr}: Polar Express and {n1} More"],
+  descTpl: ["{n} Christmas events in New Orleans, Metairie and Kenner for {yr}{fr}, with the Polar Express train ride. Dates and prices.", "{n} Christmas events in New Orleans and Metairie for {yr}{fr}, with the Polar Express. Dates and prices."],
+  needsLandmark: true,
   stay22: { lat: "29.9511", lng: "-90.0715", v: "the French Quarter", c: "new-orleans-this-weekend-map" },
   short: "New Orleans",
   // Dec 7 2026, Search Console (last 90 days): "polar express new orleans" (2,866) and "polar express new orleans 2026" (663), "new orleans christmas events" (59), "christmas train new orleans" (54), "christmas train ride new orleans" (53)

@@ -9,6 +9,10 @@ const WEST_TOWNS = /bee cave|west lake hills|westlake|lakeway|rollingwood/;
 export default {
   base: "/christmas-events/austin-tx",
   guide: "/texas-events/austin/best-christmas-activities",
+  // Dec 10 2026 (Matt: fix the lowest-CTR big guides; Search Console 28 days): one-week test, landmark first, towns in the description.
+  titleTpl: ["Austin Christmas Events {yr}: Trail of Lights and {n1} More"],
+  descTpl: ["{n} Christmas events in and around Austin for {yr}{fr}, with the Trail of Lights in Zilker Park. Dates, prices and day plans.", "{n} Christmas events in and around Austin for {yr}{fr}, with the Trail of Lights. Dates and prices."],
+  needsLandmark: true,
   stay22: { lat: "30.2672", lng: "-97.7431", v: "Downtown Austin", c: "austin-this-weekend-map" },
   short: "Austin",
   // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come

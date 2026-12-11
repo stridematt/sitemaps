@@ -9,6 +9,10 @@ const A5 = ["97015", "97034", "97035", "97086", "97222", "97267"];
 export default {
   base: "/christmas-events/portland-or",
   guide: "/oregon-events/portland/best-christmas-activities",
+  // Dec 10 2026 (Matt: fix the lowest-CTR big guides; Search Console 28 days): one-week test, landmark first, towns in the description.
+  titleTpl: ["Portland, OR Christmas Events {yr}: ZooLights and {n1} More", "Portland Christmas Events {yr}: ZooLights and {n1} More"],
+  descTpl: ["{n} Christmas events in Portland, Hillsboro, Lake Oswego and Vancouver, WA for {yr}{fr}, with ZooLights at the Oregon Zoo. Dates and prices.", "{n} Christmas events in Portland and nearby for {yr}{fr}, with ZooLights at the Oregon Zoo. Dates and prices."],
+  needsLandmark: true,
   stay22: { lat: "45.5152", lng: "-122.6784", v: "Downtown Portland", c: "portland-this-weekend-map" },
   short: "Portland",
   // Dec 7 2026, Search Console: many Portland searches are for Portland, Maine ("polar express portland maine" 2,407), so titles and descriptions say Portland, OR (as the guide's own title does)

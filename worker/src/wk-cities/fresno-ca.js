@@ -8,6 +8,10 @@ const A4 = ["93630", "93656"];
 export default {
   base: "/christmas-events/fresno-ca",
   guide: "/california-events/fresno/best-christmas-activities",
+  // Dec 10 2026 (Matt: fix the lowest-CTR big guides; Search Console 28 days): one-week test, landmark first, towns in the description.
+  titleTpl: ["Fresno Christmas Events {yr}: Christmas Tree Lane and {n1} More", "Fresno Christmas Events {yr}: Tree Lane and {n1} More"],
+  descTpl: ["{n} Christmas events in Fresno and Clovis for {yr}{fr}, with Christmas Tree Lane on Van Ness Boulevard. Dates and prices.", "{n} Christmas events in Fresno and Clovis for {yr}{fr}, with Christmas Tree Lane. Dates and prices."],
+  needsLandmark: true,
   stay22: { lat: "36.7378", lng: "-119.7871", v: "Tower District", c: "fresno-this-weekend-map" },
   short: "Fresno",
   // Dec 7 2026, Search Console (last 90 days): "christmas tree lane fresno 2026" (280) and "christmas tree lane fresno" (244), "fresno christmas parade 2026" (7), "polar express fresno" (8)

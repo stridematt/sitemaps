@@ -9,6 +9,10 @@ const MID_TOWNS = /arlington|grand prairie|grapevine|irving|southlake|colleyvill
 export default {
   base: "/christmas-events/dallas-tx",
   guide: "/texas-events/dallas/best-christmas-activities",
+  // Dec 10 2026 (Matt: fix the lowest-CTR big guides; Search Console 28 days): one-week test, landmark first, towns in the description.
+  titleTpl: ["Dallas Christmas Events {yr}: Zoo Lights and {n1} More", "Dallas Christmas Events {yr}: Zoo Lights + {n1} More"],
+  descTpl: ["{n} Christmas events in Dallas, Arlington and Grapevine for {yr}{fr}, with Dallas Zoo Lights. Dates, prices and day plans.", "{n} Christmas events in Dallas, Arlington and Grapevine for {yr}{fr}, with Dallas Zoo Lights. Dates and prices."],
+  needsLandmark: true,
   stay22: { lat: "32.7898", lng: "-96.7977", v: "Downtown Dallas", c: "dallas-this-weekend-map" },
   short: "Dallas",
   // Dec 7 2026, Search Console (last 90 days, site-wide): the events people search by name in this city. They come
