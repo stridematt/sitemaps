@@ -106,7 +106,7 @@ try {
   assert.ok(t.includes("data-rx-wmore") && t.includes("data-rx-top") && t.includes("data-rx-exact"), "More about this pick, back to top, exact location button");
   assert.ok(t.includes("display=optional") && t.includes('"Nunito RX"'), "fonts never shift the page");
   assert.ok(t.includes('href="https://go.stay22.com/rallytakesthetrain/kRLpE-uGPn" target="_blank" rel="sponsored nofollow noopener"') && t.includes("Need to book a hotel for Christmas?"), "hotel bar on phones, sponsored link to Stay22");
-  assert.ok(t.includes('id="rtt-rx-bk" data-rtt-inline') && t.includes("window.rttBk") && t.includes("var SHEET=true") && t.includes("(min-width:1024px) and (hover:hover)"), "desktop: FareHarbor opens in the on-page booking window, tracked by the shared tracker");
+  assert.ok(t.includes('id="rtt-rx-bk" data-rtt-inline') && t.includes("window.rttBk") && t.includes("var SHEET=false") && t.includes("(min-width:1024px) and (hover:hover)"), "FareHarbor opens in a new tab (booking window switched off Dec 11)");
   assert.ok(t.includes("data-rx-hnear") && t.includes("function deskFill("), "desktop hero column fills from Near you");
   assert.ok(t.includes("device:dv") && t.includes("'-d':'-m'"), "paid clicks carry the device, in GA4 and in the click log label");
   assert.ok(t.includes('src:local("Georgia");font-weight:100 900;size-adjust:92.6%'), "headline stand-in font sized to Fraunces (review fix)");

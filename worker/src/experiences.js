@@ -872,7 +872,9 @@ if(p==='fareharbor'&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.button&&SHEET){
    framing), not a new tab; the address is still /__rtt/book/<offer>, so the click is counted and our referral tags and
    FareHarbor's GA4 linking ride along. Dec 10 evening (Matt: "all links open in new tab not on page"): every screen size now, full screen on a phone; Viator keeps a new tab. Close: the button, Escape, a click outside, or Back.
    Matt switched the weekend pages back to a new tab on Dec 9; this is for /experiences on desktop only (SHEET to turn off). */
-var SHEET=true;function DESK(){return matchMedia('(min-width:1024px) and (hover:hover)').matches}
+/* Dec 11 2026 (Matt: "make sure fareharbor clicks from experiences are opening in a new tab"): off; every booking link
+   opens a new tab again (target=_blank), still through /__rtt/book so the click is counted. Set true to bring the window back. */
+var SHEET=false;function DESK(){return matchMedia('(min-width:1024px) and (hover:hover)').matches}
 var bk=null,bkF=null,bkOpen=false,bkBack=null;
 function bkClose(m,back){if(!bkOpen)return;bkOpen=false;bk.hidden=true;bkF.src='about:blank';document.documentElement.style.overflow='';try{window.rttBk.close(m)}catch(x){}if(back!==false&&history.state&&history.state.rxBk)history.back();if(bkBack)try{bkBack.focus({preventScroll:true})}catch(x){}}
 function sheet(a,o){if(!bk){bk=document.createElement('div');bk.id='rx-bk';bk.hidden=true;bk.innerHTML='<div class="rx-bk-p" role="dialog" aria-modal="true" aria-labelledby="rx-bk-t"><div class="rx-bk-bar"><button type="button" class="rx-bk-x">← Back to experiences</button><span class="rx-bk-t" id="rx-bk-t"></span><a class="rx-bk-nt" target="_blank" rel="sponsored nofollow noopener">Open in a new tab</a></div><iframe class="rx-bk-f" title="Book this experience" allow="payment"></iframe></div>';document.body.appendChild(bk);bkF=bk.querySelector('iframe');
