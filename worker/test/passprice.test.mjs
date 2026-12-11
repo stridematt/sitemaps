@@ -1,0 +1,29 @@
+// The ad-free pass is $4.99 again (src/pass-price.js, Dec 11 2026). Run: node test/passprice.test.mjs
+import assert from "node:assert/strict";
+import { passPrice, PASS_PRICE } from "../src/pass-price.js";
+import * as M from "../src/index.js";
+
+// phrases as the live site served them on Dec 11 2026
+const LIVE = `<style>.x h3:after{content:"Step 1 of 2. Create the login that keeps your ads off. Next is one secure $1 payment, then you are ad-free for life.";}</style>
+<li><i>Step 2</i><b>Pay $1, one time</b><span>Secure checkout.</span></li>
+['Is this a subscription?','No. It is one payment of $1. Nothing renews and there is nothing to cancel.'],
+['What is it?','It is a pass for this website. For one payment of $1 it removes every ad'],
+<a class="rtt-af-link" href="/ad-free">Hide ads for $1 →</a> h:'Hide every ad for $1',
+<b>Go ad-free for $1</b> <a href="/ad-free">Go ad-free · $1</a> CTA('hero','Go ad-free for life · $1')
+<h2>Now lose the ads for $1</h2> Remove the ads for $1 <span> CTA('story','Get my lifetime pass · $1')
+your $1 simply keeps the servers running. One $1 pass turns off. Ad-Free for $1 | Rally <p>One dollar, one time. Every ad gone</p>
+<b>An author-signed copy for $10</b> Members take $6.99 off. Paperback $16.99. .replace(/x/,'$1') <b>$1</b>`;
+const OUT = passPrice(LIVE);
+assert.ok(!/\$1(?![0-9]|[.,][0-9])/.test(OUT.replace(".replace(/x/,'$1')", "").replace("<b>$1</b>", "")), "no $1 price is left");
+assert.ok(OUT.includes("Next is one secure $4.99 payment") && OUT.includes("Pay $4.99, one time") && OUT.includes("one payment of $4.99. Nothing"));
+assert.ok(OUT.includes("Go ad-free for life · $4.99") && OUT.includes("Go ad-free · $4.99") && OUT.includes("One payment, one time."));
+assert.ok(OUT.includes("$10</b>") && OUT.includes("$6.99") && OUT.includes("$16.99"), "other prices untouched");
+assert.ok(OUT.includes(".replace(/x/,'$1')"), "code using $1 as a back-reference is untouched");
+assert.ok(OUT.includes("<b>$1</b>"), "a bare <b>$1</b> is changed only on the /ad-free page");
+assert.ok(passPrice(LIVE + '<div id="rtt-sell-bar"></div>').includes("<b>$4.99</b>"));
+assert.equal(passPrice(OUT), OUT, "running it twice changes nothing");
+assert.equal(passPrice(""), "");
+for (const [a] of PASS_PRICE) assert.ok(LIVE.includes(a), a);
+// every page goes through it (mdTopBar), also one without the phone strip
+assert.ok(M.mdTopBar("<html><head></head><body>Hide ads for $1</body></html>").includes("Hide ads for $4.99"));
+console.log("pass-price ok");
