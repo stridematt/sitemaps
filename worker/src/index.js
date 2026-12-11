@@ -54,6 +54,8 @@ import { EXP_PATHS, EXP_PATH, EXP_INDEXABLE, expServe } from "./experiences.js";
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
 var plural = /* @__PURE__ */ __name((n, one, many) => `${num(n)} ${n === 1 ? one : many}`, "plural");
 var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var HUB_ST_CODE = { alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", florida: "FL", georgia: "GA", hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new-hampshire": "NH", "new-jersey": "NJ", "new-mexico": "NM", "new-york": "NY", "north-carolina": "NC", "north-dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode-island": "RI", "south-carolina": "SC", "south-dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA", "west-virginia": "WV", wisconsin: "WI", wyoming: "WY" };
+var HUB_ST_NAMES = new Set(Object.keys(HUB_ST_CODE).map((k) => k.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")));
 function dateLabel(iso, short) {
   const [y, m, d] = iso.split("-").map(Number);
   return short ? `${MONTHS[m - 1].slice(0, 3)} ${d}` : `${MONTHS[m - 1]} ${d}, ${y}`;
@@ -497,6 +499,13 @@ function healHub(html, live, opts = {}) {
   rep(/(<h4 class="xn-az__st" id="st-[a-z]+"><a href="([^"]+)">[^<]*<\/a><\/h4><ul class="xn-az__l" role="list">)([\s\S]*?)(<\/ul>)/g, (all, a, statePath, ul, b) => {
     const list = missing["st:" + statePath];
     return list ? a + addLis(ul, list) + b : all;
+  });
+  /* Dec 11 2026 (Matt: every state mentioned on the hub links to its own state guide): a town that shares a state's name
+     (Delaware, Ohio; Washington, Pennsylvania; Wyoming, Michigan) read as a link to that state, so in the A to Z it
+     carries its state code ("Delaware, OH") and only the state's own guide is linked by the bare state name */
+  rep(/(<h4 class="xn-az__st" id="st-[a-z]+"><a href="\/([a-z-]+)-events\/[^"]*">[^<]*<\/a><\/h4><ul class="xn-az__l" role="list">)([\s\S]*?)(<\/ul>)/g, (all, a, st, ul, b) => {
+    const code = HUB_ST_CODE[st]; if (!code) return all;
+    return a + ul.replace(/(<li><a href="[^"]+">)([^<]+)(<\/a><\/li>)/g, (m, x, n, y) => HUB_ST_NAMES.has(n.trim()) && n.trim().toLowerCase().replace(/ /g, "-") !== st ? `${x}${n.trim()}, ${code}${y}` : m) + b;
   });
   rep(/(<details class="xn-az__c" id="az-[a-z]+"><summary>Christmas events for kids in (?:the )?([^<]+)<span>[\s\S]*?<\/summary>[\s\S]*?<ul class="xn-az__l" role="list">)([\s\S]*?)(<\/ul><\/div><\/details>)/g, (all, a, name, ul, b) => {
     const list = missing["co:" + name];
