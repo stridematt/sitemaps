@@ -1,0 +1,8 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_hosts.py, one host every 3 seconds, raw in recheck_raw.json), then a browser pass in our own Chrome tab over the pages the script could not read (Visit Rapid City answers 403 to scripts, the Empire Mall's pages redirect) or found without every date. Verified in the browser: A Christmas Carol at The Monument (December 13, 3 pm), the Candlelight Christmas Tours of the Adams House (December 11, 12, 18 and more), Christmas at WaTiki (December 20 to 23, free for hotel guests), the Holiday Marketplace Pop Up with the Grinch (December 12, free), the Parade of Trees in Box Elder (December 1 to 26, free for viewing), Storybook Island's Christmas Nights of Lights ($5 a person, 1 and under free), Cookies with Santa at the Empire Mall (December 12, 11 am to 1 pm, a free event), the Empire Mall Santa Photo Experience (hours to December 24), Santa Visits the Museum in Brookings (the Santa visit is at no cost), Winter Wonderland at the Falls (City of Sioux Falls: nightly 5 pm to midnight to January 3, 2027, no cost). Carried: Prince of Peace (the Experience Sioux Falls holiday list shows four of its six dates).",
+ "dropped": {"breakfast-with-santa-at-the-childrens-museum-brookings-sd": "the host page (Children's Museum of South Dakota) marks the session sold out"},
+ "carried": ["prince-of-peace-the-christmas-story-sioux-falls-sd"],
+ "no_free": [],
+ "now_free": {"parade-of-trees-box-elder-sd": "Free to view"}
+}

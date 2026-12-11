@@ -18,7 +18,7 @@ for (const [t, to] of Object.entries(want)) {
 assert.equal(M.RTT_GUARDED["/christmas-events/kansas"], S);
 assert.ok(M.redirectLinks('<a href="/christmas-events/kansas/this-weekend">x</a>').includes(S + '/this-weekend"'));
 // event pages whose slugs end like a town page, Missouri's Kansas City and the old Wichita and Topeka town pages stay put
-for (const p of ["/christmas-events/derby-christmas-parade-ks", "/christmas-events/kansas-city-mo", "/christmas-events/wichita-ks", "/christmas-events/topeka-ks", "/christmas-events/arkansas"]) {
+for (const p of ["/christmas-events/derby-christmas-parade-ks", "/christmas-events/kansas-city-mo", "/christmas-events/wichita-ks", "/christmas-events/topeka-ks", "/christmas-events/arkansas-city-ks"]) {
   assert.equal(M.RTT_GUARDED[p], undefined, p + " stays");
 }
 const page = (crumbs) => `<ol class="rvx-crumb">${crumbs.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join("")}</ol>`;
