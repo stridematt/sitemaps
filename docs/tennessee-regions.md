@@ -66,3 +66,25 @@ parades is over or on December 12 and leads no page.
 
 `tools/regions/tn/`: `split.json`, `rows.json` (D1 rows), `events_import.json`, `events_extra.json`, `recheck.json`,
 `recheck_raw.json`, `ev_tn_all.py`, `reg_tn_base.py`, `reg_tn.py`, `flagship_cards.py`, `gate.json`, `tn-all.sql`, `pages/`.
+
+## Pass 3: Clarksville (Dec 10 2026)
+
+Matt approved a guide of its own for Clarksville at 18:43 (the coordinator's list of towns folded into their state guides).
+One PR, one SQL file (`tools/regions/tn/tn-pass3.sql`); nothing published by this agent.
+
+| Guide | Address | Town pages it takes in | Cards | Why |
+|---|---|---|---|---|
+| Clarksville | `/tennessee-events/clarksville/best-christmas-activities` | clarksville | 7 from December 11 (3 free) | Matt's decision; the Clarksville town page is the second most searched on the state guide (597 impressions, 12 clicks at 8.9 in 28 days). Under the 12-card line, so said here |
+| Tennessee (state guide, rebuilt) | `/tennessee-events/best-christmas-activities` | chattanooga, columbia, johnson-city, kingsport, bristol, blountville, cookeville, `/christmas-events/tennessee` | 18 (with Christmas on the Cumberland and the Clarksville drive through reused) | its H1 now starts "Christmas Events in Tennessee" and names Chattanooga and the Tri-Cities; the region finder lists the Clarksville guide; its weekend page pools it and leads with Holidays at Ruby Falls |
+
+- D1 had 15 live Clarksville event pages. Six are over (the parade, Noel Night, the tree lighting, the Gingerbuild, Spiritfest,
+  the APSU showcase), the Polar Express listing was dropped on Dec 9, and the Christmas Light Run is left off because its host page
+  says registration closed December 8. The Dec 10 evening recheck read the Visit Clarksville listings (403 to a plain fetch) in our
+  own browser tab.
+- `ev_tn_all.py` now leaves off cards whose last date is before December 11 (the Kingsport ornament program, December 10).
+- Key `clarksville-area` (place `US-TN/clarksville-area`, placeholder base `/christmas-events/clarksville-area-tn`).
+- Redirects: `clarksville` moves in the Tennessee `guardMerge` block; `RTT_GUARD_FALLBACK` keeps it on the state guide until the
+  new guide answers 200 (`tnredirects.test.mjs`).
+- Head terms: "christmas events clarksville" to the new guide, which (with its weekend page) leads with the Drive Thru Christmas
+  Light Show; Christmas on the Cumberland keeps its own page (`guideSkip`), and the parade searches are for an event over for 2026.
+- No new event pages. Gate 10 of 11 (phone check on the live pages).

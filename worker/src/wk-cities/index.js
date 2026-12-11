@@ -169,6 +169,7 @@ import kansasCitySuburbsMo from "./kansas-city-suburbs-mo.js";
 import missouriMo from "./missouri-mo.js";
 // Dec 9 2026: the Tennessee state guide (state autopilot)
 import tennesseeTn from "./tennessee-tn.js";
+import clarksvilleAreaTn from "./clarksville-area-tn.js";
 // Dec 10 2026: the Ohio state guide (state autopilot)
 import ohioOh from "./ohio-oh.js";
 import michiganMi from "./michigan-mi.js";
@@ -506,3 +507,5 @@ WK_CITIES.push(tallahasseeAreaFl, pensacolaAreaFl, stAugustineAreaFl);
 WK_CITIES.push(evansvilleAreaIn);
 // Dec 10 2026: Kentucky pass 3, the Bowling Green guide (docs/kentucky-regions.md), pushed after every other city for the same reason.
 WK_CITIES.push(bowlingGreenAreaKy);
+// Dec 10 2026: Tennessee pass 3, the Clarksville guide (docs/tennessee-regions.md), pushed after every other city for the same reason.
+WK_CITIES.push(clarksvilleAreaTn);
