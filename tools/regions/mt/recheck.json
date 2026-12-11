@@ -1,0 +1,8 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_hosts.py, one host every 3 seconds, raw in recheck_raw.json), then a browser pass in our own Chrome tab: A Christmas Carol at the Alberta Bair Theater (12.14.26, 7:30 pm, $72, $57, $37, $27 student) and Holiday Nights at ZooMontana (Visit Billings: November 27 to December 31). Carried: Holiday Nights (Visit Billings gives the season, not the open nights on the card), Christmasville at Oscar's Park (Visit Montana shows no dates to a script), A Charlie Brown Christmas, Missoula on Main and the Teddy Bear Tea Party (some dates not on the host page). The Bozeman Symphony's Sunday matinee is sold out (its row is off). The Billings library's two concerts load without the word free.",
+ "dropped": {"winter-market-at-oscars-park-christmasville-billings-mt": "the host page (Visit Montana) is gone (404)"},
+ "carried": ["holiday-nights-at-zoomontana-billings-mt", "christmasville-at-oscars-park-billings-mt", "a-charlie-brown-christmas-great-falls-theatre-company-mt", "missoula-on-main-mt", "teddy-bear-tea-party-missoula-mt"],
+ "no_free": ["winter-concert-with-big-sky-chorus-billings-mt", "winter-concert-with-slainte-billings-mt"],
+ "dates": {"bozeman-symphony-holiday-spectacular-mt": {"drop": ["2026-12-13"]}}
+}
