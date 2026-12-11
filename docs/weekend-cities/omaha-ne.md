@@ -29,3 +29,7 @@ another city).
 **7. Still open:** Matt's intro and landmark approval, a FareHarbor Marketplace scan, the live check after deploy
 (`await wkCheck("/christmas-events/omaha-ne", "/nebraska-events/omaha/best-christmas-activities")`), indexing (Matt requests it), and the Search Console check
 a week after launch.
+
+Dec 10 2026 (Nebraska state autopilot, [nebraska-regions.md](../nebraska-regions.md)): the Bellevue, Papillion and La Vista town
+pages moved onto this guide. Their six upcoming events are cards in `tools/regions/ne/pages/omaha-city-guide-gated.html` (saved by the
+coordinator after the SQL), and the weekend page files them under a new "Bellevue, Papillion and La Vista" area.
