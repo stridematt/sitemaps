@@ -1,7 +1,7 @@
 // Header layout, More menu, phone menu grouping, and Login and cart in the footer (src/headnav.js)
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { hnInject, hnSteady, HN_HTML, HS_HTML } from "../src/headnav.js";
+import { hnInject, hnSteady, HN_HTML, HS_HTML, SALE_LAST } from "../src/headnav.js";
 const require = createRequire(import.meta.url);
 
 // injection rules
@@ -21,6 +21,15 @@ assert.ok(!/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(HN_HTML), "no emoji");
 assert.match(HN_HTML, /\.rtt-hn-live \.header-nav-item>a\[href\^="\/christmas-live-around-the-world"\]\{box-sizing:border-box!important;height:46px!important/);
 assert.match(HN_HTML, /\.rtt-hn-live \.header-nav-item>a\[href\^="\/christmas-live-around-the-world"\]::after\{font:800 16px\/1 Nunito/);
 assert.match(HN_HTML, /grid-template-columns:minmax\(0,1fr\) minmax\(320px,clamp\(400px,94vw - 850px,640px\)\) minmax\(0,1fr\)/);
+// Dec 10 2026 (Matt): "Ends today" on both Remove Ads links on the sale's last day only, drawn from html.rtt-sale-last
+{
+  const [a, b] = SALE_LAST.map(Date.parse);
+  assert.equal(b - a, 864e5, "one day");
+  assert.equal(new Date(b).toISOString(), "2026-12-11T08:00:00.000Z", "ends with the /ad-free sale, midnight Pacific");
+  assert.ok(HN_HTML.includes('R.classList.add("rtt-sale-last")') && HN_HTML.includes(JSON.stringify(SALE_LAST)));
+  assert.match(HN_HTML, /html\.rtt-sale-last \.rtt-hn-af a:after\{content:"Ends today"/);
+  assert.match(HN_HTML, /html\.rtt-sale-last \.rtl-ms>span:first-child:after\{content:"\\00a0\\00b7\\00a0Ends today"/);
+}
 
 // a Squarespace-shaped page
 const nav = (cls) => `
