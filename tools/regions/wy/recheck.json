@@ -1,0 +1,8 @@
+{
+ "checked": "2026-12-10",
+ "_": "Dec 10 2026 host recheck (recheck_hosts.py, one host every 3 seconds, raw in recheck_raw.json), then a browser pass in our own Chrome tab: Visit Cheyenne's Old West Holiday page (403 to scripts) lists Meet Santa's Horses at Kringle Ranch (10 am to 3 pm), Letter Writing with Santa's Elves and the Pony Express Pick-Up, and the Santa Send-Off at the Airport (Sunday, December 20, 9:30 am). Carried: the two Visit Casper listings (a security check stops our tab; we do not get past it) and the Laramie County Library's Winter Movies and Craft (its page answered 400). The Laramie County Library programs and Rock Springs' Christmas in the Park load without the word free.",
+ "dropped": {},
+ "carried": ["holiday-character-saturdays-in-downtown-casper-wy", "holiday-open-house-at-the-nicolaysen-art-museum-casper-wy", "winter-movies-and-craft-cheyenne-wy"],
+ "no_free": ["book-babies-winter-wonderland-cheyenne-wy", "cuentos-y-amigos-spanish-storytime-christmas-cheyenne-wy", "holiday-movie-magic-for-families-pine-bluffs-wy",
+             "make-it-monday-holiday-crafts-at-the-burns-library-wy", "tips-and-tricks-for-toddlers-holiday-edition-cheyenne-wy", "christmas-in-the-park-at-bunning-park-rock-springs-wy"]
+}
