@@ -1,0 +1,503 @@
+{
+"/rhode-island-events/best-christmas-activities": [
+{
+"slug": "sing-along-with-santa-bristol-ri",
+"raw_name": "Sing-Along with Santa",
+"town": "Bristol",
+"tag": "Story time with Santa",
+"venue": "Blithewold Mansion",
+"street": "101 Ferry Rd",
+"loc": "Bristol",
+"zip": "02809",
+"d": [
+[
+"2026-11-30",
+"17:00",
+"19:00",
+""
+],
+[
+"2026-12-14",
+"17:00",
+"19:00",
+""
+]
+],
+"when": "Mon November 30 and Mon December 14, 2026, 5 to 7 pm (Two Mondays. The organizer&rsquo;s page marks the event sold out and offers a waitlist.)",
+"cost": "$30 adults, $18 children ages 3 to 12",
+"free": false,
+"ages": "All ages; child tickets are for ages 3 to 12",
+"body": [
+"Blithewold Mansion, Gardens and Arboretum holds Sing-Along with Santa on Monday, November 30, 2026, from 5 to 7 p.m., with a second night on December 14. Families gather in the mansion&rsquo;s Living Room and Dining Room at 101 Ferry Rd for old-fashioned caroling. Santa then makes his appearance, reads The Night Before Christmas, and joins everyone for cookies and hot cocoa, with a chance for photos.",
+"Blithewold&rsquo;s listing is currently marked sold out, and a waitlist link is posted. Preregistration was required because Living Room seating is limited. Member adults paid $25, member children ages 3 to 12 paid $15, nonmember adults $30 and nonmember children $18, while children 2 and under on a lap are free."
+],
+"tip": "Both dates are marked sold out, so add your name to the waitlist on Blithewold&rsquo;s page and wait to hear back before you make the trip. If seats open up, a child aged 2 or under can sit on your lap at no charge.",
+"host": [
+"Blithewold Mansion, Gardens &amp; Arboretum",
+"https://www.blithewold.org/event/sing-along-santa-2"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Sing-Along with Santa in Bristol",
+"ty": "santa show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "101 Ferry Rd, Bristol, RI 02809",
+"from": "/christmas-events/bristol-ri"
+},
+{
+"slug": "a-visit-with-santa-at-the-library-pawtucket-ri",
+"raw_name": "A Visit with Santa at the Library",
+"town": "Pawtucket",
+"tag": "Story time with Santa",
+"venue": "Pawtucket Public Library",
+"street": "Campbell Auditorium, 13 Summer Street",
+"loc": "Pawtucket",
+"zip": "02860",
+"d": [
+[
+"2026-12-12",
+"14:30",
+"16:00",
+""
+]
+],
+"when": "Saturday, December 12, 2026, 2:30 to 4 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Children and families",
+"body": [
+"Children will hear a story read by Santa, enjoy cookies and a drink, and make a simple craft. Every child also receives a free book.",
+"Space is limited and registration is required, so sign up through the library&rsquo;s online calendar ahead of time. The library reminds families to bring a cell phone or camera to take a picture with Santa. The event is listed for children and families and runs about an hour and a half. Pawtucket is just north of Providence, so it is an easy drive for families across the metro area."
+],
+"tip": "Register early, since space is limited. Bring your phone or camera for a photo with Santa.",
+"host": [
+"Pawtucket Public Library",
+"https://pawtucketlibrary.libcal.com/event/17338705"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "A Visit with Santa at the Library in Pawtucket",
+"ty": "santa crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Campbell Auditorium, 13 Summer Street, Pawtucket, RI 02860",
+"from": "/christmas-events/providence-ri"
+},
+{
+"slug": "family-movie-night-the-santa-clause-warwick-ri",
+"raw_name": "Family Movie Night: The Santa Clause",
+"town": "Warwick",
+"tag": "Holiday event",
+"venue": "Warwick Public Library",
+"street": "Central, 600 Sandy Lane",
+"loc": "Warwick",
+"zip": "02889",
+"d": [
+[
+"2026-12-22",
+"18:00",
+"19:45",
+""
+]
+],
+"when": "Tuesday, December 22, 2026, 6 to 7:45 pm",
+"cost": "Free, registration requested",
+"free": true,
+"ages": "Kids and teens with families",
+"body": [
+"The film runs 98 minutes, and kids are encouraged to come dressed in their holiday pajamas.",
+"The library will provide a treat, and families are welcome to bring their own snacks as well. The movie is shown in the Large Meeting Room. The library asks families to register so it knows how many people to expect, and registration opens November 24, 2026 at 6 pm. The movie night is free. The library lists the audience as kids and teens with their families."
+],
+"tip": "Register after November 24 at 6 pm, wear holiday pajamas, and pack extra snacks if you like.",
+"host": [
+"Warwick Public Library",
+"https://warwicklibrary.libcal.com/event/17448702"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Family Movie Night: The Santa Clause in Warwick",
+"ty": "santa show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Central, 600 Sandy Lane, Warwick, RI 02889",
+"from": "/christmas-events/providence-ri"
+},
+{
+"slug": "holiday-cards-and-ornaments-drop-in-lincoln-ri",
+"raw_name": "Holiday Cards and Ornaments Drop-In",
+"town": "Lincoln",
+"tag": "Holiday crafts",
+"venue": "Lincoln Public Library",
+"street": "145 Old River Road",
+"loc": "Lincoln",
+"zip": "02865",
+"d": [
+[
+"2026-12-23",
+"10:00",
+"19:00",
+""
+]
+],
+"when": "Wednesday, December 23, 2026, 10 am to 7 pm",
+"cost": "Free",
+"free": true,
+"ages": "Children with caretakers",
+"body": [
+"Kids can come in with their caretakers any time from 10 am to 7 pm to make holiday cards and ornaments.",
+"The activity runs while supplies last, so earlier in the day is safest. It is a handy, free stop during winter break for making last minute cards for relatives or a homemade ornament for the tree, and the long hours make it easy to fit around school vacation plans. The program is free, and no registration is required. Caretakers should plan to stay and help younger children with their projects."
+],
+"tip": "Supplies are limited, so visit earlier in the day if you can.",
+"host": [
+"Lincoln Public Library",
+"https://lincolnlibrary.libcal.com/event/17781428"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Holiday Cards and Ornaments Drop-In in Lincoln",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "145 Old River Road, Lincoln, RI 02865",
+"from": "/christmas-events/providence-ri"
+},
+{
+"slug": "holiday-lights-spectacular-providence-ri",
+"raw_name": "Holiday Lights Spectacular",
+"town": "Providence",
+"tag": "Holiday lights",
+"venue": "Roger Williams Park Zoo",
+"street": "1000 Elmwood Avenue",
+"loc": "Providence",
+"zip": "02907",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"",
+"2027-01-03"
+]
+],
+"when": "Friday, November 27, 2026 to Sunday, January 3, 2027 (nightly), 5 to 9:30 pm",
+"cost": "$13 to $15",
+"free": false,
+"ages": "Family and friends",
+"body": [
+"The route covers 40 acres of larger than life luminous displays with more than three and a half million lights, and it takes most families about an hour to an hour and a half. The show is open rain or shine, including New Year&rsquo;s Eve and New Year&rsquo;s Day.",
+"Tickets cost $13 to $15 and must be bought online in advance, with no refunds or rescheduling. Zoo members save $2 per adult and $1 per child. Strollers, wagons and wheelchairs are welcome, and single or double strollers can be rented at the entrance. Snacks like hot chocolate, s&rsquo;mores and sugar cookies are sold along with dinner options such as hot dogs and chicken tenders. Parking is free but first come, first served."
+],
+"tip": "Buy tickets online before you go, since none are refundable. Traffic off Route 95 can be slow between 5 and 8 pm, so allow extra time.",
+"host": [
+"Roger Williams Park Zoo",
+"https://www.rwpzoo.org/event/holiday-lights-spectacular/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Holiday Lights Spectacular in Providence",
+"ty": "lights",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "1000 Elmwood Avenue, Providence, RI 02907",
+"from": "/christmas-events/providence-ri"
+},
+{
+"slug": "once-upon-a-story-hour-east-providence-ri",
+"raw_name": "Once Upon a Story Hour",
+"town": "East Providence",
+"tag": "Holiday story time",
+"venue": "East Providence Public Library",
+"street": "Riverside Branch, 475 Bullocks Point Avenue",
+"loc": "East Providence",
+"zip": "02915",
+"d": [
+[
+"2026-12-30",
+"13:00",
+"14:00",
+""
+]
+],
+"when": "Wednesday, December 30, 2026, 1 to 2 pm",
+"cost": "Free",
+"free": true,
+"ages": "Ages 3 and up",
+"body": [
+"She will share some winter tales, teach kids a little sign language and lead a fun craft.",
+"The program is for ages 3 and up and takes place in the Riverside Program Room. Once Upon a Story Hour is a nonprofit that uses literature and hands on activities to support children&rsquo;s learning and confidence. It is a nice story based outing for the quieter days of winter break. The program is free and lasts about an hour. The branch calendar lists it under children&rsquo;s programs."
+],
+"tip": "The program is for ages 3 and up and takes place in the Riverside Program Room.",
+"host": [
+"East Providence Public Library",
+"https://eplib.libcal.com/event/17853055"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Once Upon a Story Hour in East Providence",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Riverside Branch, 475 Bullocks Point Avenue, East Providence, RI 02915",
+"from": "/christmas-events/providence-ri"
+},
+{
+"slug": "the-snowy-day-painting-oaklawn-cranston-ri",
+"raw_name": "The Snowy Day Painting @ Oaklawn",
+"town": "Cranston",
+"tag": "Holiday story time",
+"venue": "Cranston Public Library",
+"street": "Oak Lawn Branch, 230 Wilbur Avenue",
+"loc": "Cranston",
+"zip": "02921",
+"d": [
+[
+"2026-12-16",
+"16:00",
+"16:45",
+""
+]
+],
+"when": "Wednesday, December 16, 2026, 4 to 4:45 pm",
+"cost": "Free, registration required",
+"free": true,
+"ages": "Grades K to 5",
+"body": [
+"Kids listen to a reading of The Snowy Day by Ezra Jack Keats and then paint their own snowy day picture on a canvas to take home.",
+"The program is designed for children in kindergarten through grade 5 and runs for 45 minutes in the branch Program Room. Space is limited and registration is required. Note that the library closes at 5 pm, right after the program ends, and accommodation requests should be sent at least seven days ahead. The program is free, and kids take their painted canvas home."
+],
+"tip": "Register early since space is limited; the branch closes at 5 pm.",
+"host": [
+"Cranston Public Library",
+"https://events.cranstonlibrary.org/event/17248553"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "The Snowy Day Painting @ Oaklawn in Cranston",
+"ty": "crafts",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Oak Lawn Branch, 230 Wilbur Avenue, Cranston, RI 02921",
+"from": "/christmas-events/providence-ri"
+},
+{
+"slug": "lewis-family-christmas-light-show-warwick-ri",
+"raw_name": "Lewis Family Christmas Light Show",
+"town": "Warwick",
+"tag": "Holiday lights",
+"venue": "Lewis Family, Warwick",
+"street": "Warwick",
+"loc": "Warwick",
+"zip": "",
+"d": [
+[
+"2026-11-27",
+"17:00",
+"",
+"2026-12-31"
+]
+],
+"when": "Friday, November 27, 2026 to Thursday, December 31, 2026, 5 pm to 9:25 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"The show raises money for The Autism Project."
+],
+"tip": "Park in front of 12 Shenandoah Road, tune to 106.9 FM, and vote for the next song at vote.lewischristmas.com.",
+"host": [
+"Lewis Family",
+"https://goprovidence.com/things-to-do/providence-for-the-holidays"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "Lewis Family Christmas Light Show in Warwick",
+"ty": "lights show",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "Warwick, RI ",
+"from": "/christmas-events/warwick-ri"
+},
+{
+"slug": "warwick-symphony-orchestra-diamond-jubilee-60th-anniversary-north-kingstown-ri",
+"raw_name": "Warwick Symphony Orchestra: Diamond Jubilee 60th Anniversary Holiday Celebration",
+"town": "North Kingstown",
+"tag": "Holiday show",
+"venue": "St. Bernard Church",
+"street": "275 Tower Hill Road",
+"loc": "North Kingstown",
+"zip": "02852",
+"d": [
+[
+"2026-12-13",
+"15:00",
+"16:00",
+""
+]
+],
+"when": "Sunday, December 13, 2026, 3 to 4 pm",
+"cost": "Pre-sale $20 general, $15 seniors and students",
+"free": false,
+"ages": "All ages",
+"body": [
+"The program includes Mother Ginger from The Nutcracker and A Basque Carol."
+],
+"tip": "Children under 12 get in free and do not need pre-sale tickets.",
+"host": [
+"Warwick Symphony Orchestra",
+"https://www.visitrhodeisland.com/event/wso%3a-diamond-jubilee-60th-anniversary-holiday-celebration/112602/"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Warwick Symphony Orchestra: Diamond Jubilee 60th Anniversary Holiday Celebration in North Kingstown",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "275 Tower Hill Road, North Kingstown, RI 02852",
+"from": "/christmas-events/warwick-ri"
+},
+{
+"slug": "christmas-pops-westerly-ri",
+"raw_name": "Christmas Pops 2026",
+"town": "Westerly",
+"tag": "Holiday show",
+"venue": "The George Kent Performance Hall",
+"street": "119 High St",
+"loc": "Westerly",
+"zip": "02891",
+"d": [
+[
+"2026-12-19",
+"18:00",
+"",
+""
+],
+[
+"2026-12-20",
+"15:00",
+"",
+""
+],
+[
+"2026-12-20",
+"17:30",
+"",
+""
+]
+],
+"when": "Saturday, December 19, 2026, 6 pm; Sunday, December 20, 2026, 3 pm; Saturday, December 19, 2026, 6 pm; Sunday, December 20, 2026, 3 pm; Sunday, December 20, 2026, 5:30 pm",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "All ages",
+"body": [
+"The concert is held at the George Kent Performance Hall."
+],
+"tip": "Tickets are sold online through the Chorus of Westerly page, so buy ahead.",
+"host": [
+"Chorus of Westerly",
+"https://www.chorusofwesterly.org/master-events/christmas-pops-2026"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Christmas Pops in Westerly",
+"ty": "show",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "119 High St, Westerly, RI 02891",
+"from": "/christmas-events/westerly-ri"
+},
+{
+"slug": "letters-to-santa-westerly-ri",
+"raw_name": "Letters to Santa 2026",
+"town": "Westerly",
+"tag": "Santa visit",
+"venue": "Westerly Library",
+"street": "44 Broad Street",
+"loc": "Westerly",
+"zip": "02891",
+"d": [
+[
+"2026-12-01",
+"09:00",
+"20:00",
+""
+],
+[
+"2026-12-02",
+"09:00",
+"20:00",
+""
+],
+[
+"2026-12-03",
+"09:00",
+"20:00",
+""
+],
+[
+"2026-12-04",
+"09:00",
+"18:00",
+""
+],
+[
+"2026-12-05",
+"09:00",
+"16:00",
+""
+],
+[
+"2026-12-07",
+"09:00",
+"20:00",
+""
+],
+[
+"2026-12-08",
+"09:00",
+"20:00",
+""
+],
+[
+"2026-12-09",
+"09:00",
+"20:00",
+""
+],
+[
+"2026-12-10",
+"09:00",
+"20:00",
+""
+],
+[
+"2026-12-12",
+"09:00",
+"16:00",
+""
+],
+[
+"2026-12-14",
+"09:00",
+"20:00",
+""
+],
+[
+"2026-12-15",
+"09:00",
+"20:00",
+""
+]
+],
+"when": "2026: Library open hours from Dec 1 through at least Dec 15",
+"cost": "See the host page for prices",
+"free": false,
+"ages": "Kids, Family",
+"body": [
+"Westerly Library has a special Santa Mailbox in the Kids Room, and children can mail their letters to Santa there between Dec 1 and Dec 15, 2026. The library is at 44 Broad Street in Westerly, RI.",
+"Kids who want an answer should put their address on the letter, because the library says that if you&rsquo;d like Santa to write back, you need to include it. The calendar entry frames the mailbox as the place for questions for the jolly man in red and for express delivery of a Christmas list. It lists no fee and no sign-up. For questions about the Kids Room, call 401-596-2877 ext. 316."
+],
+"tip": "Write the home address on the letter for a reply. The library is closed Sundays and closes early Friday and Saturday.",
+"host": [
+"Westerly Library and Wilcox Park",
+"https://www.westerlylibrary.org/calendar-of-events"
+],
+"checked": "2026-11-17",
+"ld_free": false,
+"n": "Letters to Santa in Westerly",
+"ty": "santa",
+"signup": "Tickets and details on the host&rsquo;s page",
+"geo": "44 Broad Street, Westerly, RI 02891",
+"from": "/christmas-events/westerly-ri"
+}
+]
+}

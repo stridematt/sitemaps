@@ -1,0 +1,241 @@
+{
+"charleston-christmas-parade-wv": {
+"url": "https://www.charlestonwv.gov/node/1402",
+"code": "200",
+"len": 6427,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Charleston Christmas Parade",
+"g": "/christmas-events/charleston-wv"
+},
+"cirque-dreams-holidaze-charleston-wv": {
+"url": "https://theclaycenter.org/events/cirque-dreams-holidaze-121626",
+"code": "200",
+"len": 4229,
+"up": [
+"2026-12-16"
+],
+"hit": [
+"2026-12-16"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Cirque Dreams Holidaze in Charleston",
+"g": "/christmas-events/charleston-wv"
+},
+"early-explorers-winter-story-times-charleston-wv": {
+"url": "https://www.theclaycenter.org/events/early-explorers-120426-am",
+"code": "200",
+"len": 3333,
+"up": [
+"2026-12-11",
+"2026-12-18"
+],
+"hit": [],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Early Explorers: winter story times in Charleston",
+"g": "/christmas-events/charleston-wv"
+},
+"family-gingerbread-workshop-charleston-wv": {
+"url": "https://www.theclaycenter.org/events/family-gingerbread-workshop-2026",
+"code": "200",
+"len": 2912,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+" (SOLD OUT) Family Gingerbread Workshop \u2014 Clay Center 0 Skip to Content Plan Your Visit Events & Exp",
+" Najjar Donate Sponsor Get Involved Fundraising Events Search Tickets Back to All Events (SOLD OUT) Family Gingerbread Workshop Saturday, December 12, 2026 10:00 AM 12:00 PM Google Calenda",
+"y Gingerbread Workshop Saturday, December 12, 2026 10:00 AM 12:00 PM Google Calendar ICS (SOLD OUT) Family Gingerbread Workshop Get into the holiday spirit at this year\u2019s Family Gingerbrea"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Family Gingerbread Workshop in Charleston",
+"g": "/christmas-events/charleston-wv"
+},
+"hurricane-christmas-parade-wv": {
+"url": "https://hurricanewv.com/event/christmas-parade-december-13-2025",
+"code": "200",
+"len": 2652,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": false,
+"name": "Hurricane Christmas Parade",
+"g": "/christmas-events/charleston-wv"
+},
+"santa-house-at-roadside-park-st-albans-wv": {
+"url": "https://salights.com/",
+"code": "200",
+"len": 7473,
+"up": [
+"2026-11-27",
+"2026-12-23"
+],
+"hit": [
+"2026-11-27",
+"2026-12-23"
+],
+"sold": [],
+"canc": [],
+"free": true,
+"was_free": true,
+"name": "Santa House at Roadside Park in St. Albans",
+"g": "/christmas-events/charleston-wv"
+},
+"santa-saturday-charleston-wv": {
+"url": "https://www.theclaycenter.org/events/santa-saturday",
+"code": "200",
+"len": 2782,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [
+"n. Calendar of Events \u00a0 Tagged: The Wonder Season Passport Previous Previous December 12 (SOLD OUT) Family Gingerbread Workshop Next Next December 12 The Nutcracker presented by Charleston"
+],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Santa Saturday in Charleston",
+"g": "/christmas-events/charleston-wv"
+},
+"saturday-afternoon-matinee-rudolph-belle-wv": {
+"url": "https://www.kcpls.org/event/monday-morning-movie-rudolph-80891",
+"code": "200",
+"len": 5902,
+"up": [
+"2026-12-19"
+],
+"hit": [
+"2026-12-19"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Saturday Afternoon Matinee: \"Rudolph\" in Belle",
+"g": "/christmas-events/charleston-wv"
+},
+"the-nutcracker-presented-by-charleston-ballet-and-wv-symphony-wv": {
+"url": "https://www.theclaycenter.org/events/the-nutcracker-show-121126",
+"code": "200",
+"len": 3023,
+"up": [
+"2026-12-11",
+"2026-12-12"
+],
+"hit": [
+"2026-12-11",
+"2026-12-12"
+],
+"sold": [
+" December 11 Early Explorers - Frosty the Snowman by Diane Muldrow Next Next December 12 (SOLD OUT) Family Gingerbread Workshop Museum & Caf\u00e9 Hours TUESDAY \u2013 SATURDAY 10:00 AM \u2013 5:00 PM SU"
+],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker presented by Charleston Ballet and WV Symphony",
+"g": "/christmas-events/charleston-wv"
+},
+"winter-wonderlabs-charleston-wv": {
+"url": "https://www.theclaycenter.org/events/winter-wonder-labs-122826",
+"code": "200",
+"len": 2967,
+"up": [
+"2026-12-26",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30"
+],
+"hit": [
+"2026-12-28",
+"2026-12-29"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": true,
+"name": "Winter WonderLabs in Charleston",
+"g": "/christmas-events/charleston-wv"
+},
+"christmas-express-a-magical-holiday-adventure-princeton-wv": {
+"url": "https://www.hammerandstainprinceton.com/collections/princeton-studio/products/12-12-26-christmas-express-a-magical-holiday-adventure-11-00-am",
+"code": "200",
+"len": 3769,
+"up": [
+"2026-12-12"
+],
+"hit": [
+"2026-12-12"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "Christmas Express: A Magical Holiday Adventure in Princeton",
+"g": "/christmas-events/princeton-wv"
+},
+"the-nutcracker-at-ohio-university-eastern-wheeling-wv": {
+"url": "https://oionline.com/events/o-i-s-school-of-dance-presents-the-nutcracker-at-ohio-university-eastern/",
+"code": "200",
+"len": 6644,
+"up": [
+"2026-12-10"
+],
+"hit": [
+"2026-12-10"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker at Ohio University Eastern in Wheeling",
+"g": "/christmas-events/wheeling-wv"
+},
+"the-nutcracker-at-towngate-theatre-wheeling-wv": {
+"url": "https://oionline.com/events/oglebay-institute-school-of-dance-presents-the-nutcracker/",
+"code": "200",
+"len": 6858,
+"up": [
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"hit": [
+"2026-12-18",
+"2026-12-20"
+],
+"sold": [],
+"canc": [],
+"free": false,
+"was_free": false,
+"name": "The Nutcracker at Towngate Theatre in Wheeling",
+"g": "/christmas-events/wheeling-wv"
+}
+}

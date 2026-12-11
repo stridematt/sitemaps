@@ -1,0 +1,48 @@
+{
+"/west-virginia-events/best-christmas-activities": [
+{
+"slug": "st-albans-festival-of-lights-wv",
+"raw_name": "St. Albans Festival of Lights",
+"town": "St. Albans",
+"tag": "Holiday lights",
+"venue": "St. Albans City Park",
+"street": "931 Observatory Dr",
+"loc": "St. Albans",
+"zip": "25177",
+"d": [
+[
+"2026-11-27",
+"18:00",
+"21:00",
+"2026-12-23"
+],
+[
+"2026-12-26",
+"18:00",
+"21:00",
+""
+]
+],
+"when": "Fri November 27 and Sat December 26, 2026, 6 to 9 pm",
+"cost": "Free",
+"free": true,
+"ages": "All ages",
+"body": [
+"Albans Festival of Lights is a drive-through display of Christmas lights in St. Albans City Park. It is open nightly from 6 to 9 pm from November 27 through December 23, 2026, closed on December 24 and 25, with one final night on December 26. Admission is free, and the display is only open to vehicle traffic on regular nights.",
+"The park is at 931 Observatory Drive, an easy drive west of Charleston off I-64 at Exit 54. The festival also schedules a walking night on November 24 and free hayrides on November 25. A separate Santa House at Roadside Park is open the same nights, and families can take their own pictures with Santa. The festival site has directions, hours and FAQs."
+],
+"tip": "Regular nights are for cars only, so plan to watch from the vehicle. The walking tour and hayride nights are separate one night events.",
+"host": [
+"City of St. Albans",
+"https://salights.com/"
+],
+"checked": "2026-11-17",
+"ld_free": true,
+"n": "St. Albans Festival of Lights",
+"ty": "lights",
+"signup": "Free; details on the host&rsquo;s page",
+"geo": "931 Observatory Dr, St. Albans, WV 25177",
+"from": "/christmas-events/charleston-wv"
+}
+]
+}
