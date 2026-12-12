@@ -11052,6 +11052,10 @@ function dropHistoryLinks(html) {
   /* Dec 11 2026 (Matt: "remove christmas eve services from footer while you are at it"): the site footer's Christmas
      Eve Services item (data-k="services" in the footer list) goes too. The services pages and every other link to them stay. */
   if (out.includes('data-k="services"')) out = out.replace(/<li\b[^>]*>\s*<a\b[^>]*data-k="services"[^>]*>[\s\S]*?<\/a>\s*<\/li>\s*/g, "");
+  /* Dec 11 2026 (Matt: the Europe and UK train hubs come out of the footer; "we will just put it there [the train rides
+     page] until we have time to expand on it next year"): the footer's Santa Trains in the UK (santauk) and Christmas
+     Trains in Europe (eutrains) items go. The hubs stay live and indexed; /christmas-train-rides links Europe (trainHubCard). */
+  if (/data-k="(?:santauk|eutrains)"/.test(out)) out = out.replace(/<li\b[^>]*>\s*<a\b[^>]*data-k="(?:santauk|eutrains)"[^>]*>[\s\S]*?<\/a>\s*<\/li>\s*/g, "");
   if (!out.includes("/christmas-history")) return out;
   // a list item that is only the link (footer and nav lists)
   out = out.replace(new RegExp(`<li\\b[^>]*>\\s*<a\\b[^>]*${HISTORY_HREF}[^>]*>[\\s\\S]*?<\\/a>\\s*<\\/li>\\s*`, "g"), "");
@@ -11069,6 +11073,22 @@ async function historyLinksOff(resp) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(historyLinksOff, "historyLinksOff");
+/* Dec 11 2026 (Matt, with a screenshot of "More family train guides from Rally" on /christmas-train-rides): the last card,
+   "Beyond the train: Christmas Events for Kids", becomes Christmas Trains in Europe, on this page only. */
+var TRAIN_HUB_EU_CARD = '<a class="rtt-xl__card" href="/christmas-trains-europe"><span class="rtt-xl__tag">Beyond the US</span><span class="rtt-xl__t">Christmas Trains in Europe</span><span class="rtt-xl__d">Santa trains and Christmas market rides in France, Germany, Austria, Switzerland and Italy.</span><span class="rtt-xl__go" aria-hidden="true">Explore →</span></a>';
+function trainHubCardHtml(html) {
+  if (!html || !html.includes("rtt-xl__card") || html.includes('class="rtt-xl__card" href="/christmas-trains-europe"')) return html;
+  return html.replace(/<a class="rtt-xl__card" href="\/christmas-events-for-kids">(?:(?!<\/a>)[\s\S])*?<\/a>/, TRAIN_HUB_EU_CARD);
+}
+__name(trainHubCardHtml, "trainHubCardHtml");
+async function trainHubCard(resp, path) {
+  if (!resp || resp.status !== 200 || String(path || "").replace(/\/$/, "") !== "/christmas-train-rides" || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  const t = await resp.text(), out = trainHubCardHtml(t), headers = new Headers(resp.headers);
+  if (out !== t) headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(trainHubCard, "trainHubCard");
+export { trainHubCardHtml, trainHubCard };
 export { isHistoryPath, dropHistoryLinks, historyLinksOff };
 async function eveNoGoogle(resp, path) {
   const thin = isThinArchive(path);
@@ -13159,6 +13179,7 @@ var index_default = {
     try { out = await sectionNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await voiceFix(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await historyLinksOff(out); } catch (e) { }   // Dec 11 2026: no links to the retired Christmas history section
+    try { out = await trainHubCard(out, new URL(request.url).pathname); } catch (e) { }   // Dec 11 2026: Europe card on the train rides hub
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
     // Dec 8 2026: the plain-text copies (.md) link moved event pages at their new address too
     try { if (EV_TO.size && out.status === 200 && /markdown/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = evMoveLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = new Response(t2, { status: out.status, headers: h }); } } catch (e) { }
