@@ -68,7 +68,7 @@ t('the FAQPage schema matches the visible questions and answers, in order', () =
   const ld = JSON.parse(out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const f = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity;
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
-  const visible = [...sec.matchAll(/<h3>([^<]+)<\/h3>\s*<p>([^<]+)<\/p>/g)].map((m) => [m[1], m[2].replace(/&#39;/g, "'")]);
+  const visible = [...sec.matchAll(/<h3>([^<]+)<\/h3><\/summary><p>([^<]+)<\/p>/g)].map((m) => [m[1], m[2].replace(/&#39;/g, "'")]);
   assert.deepEqual(f.map((q) => [q.name, q.acceptedAnswer.text]), visible);
 });
 t('both city ItemLists go with every reference to them; the rest of the graph stays', () => {
@@ -119,6 +119,21 @@ t('Take Christmas Live with you: desktop app, home screen, daily notifications; 
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
   assert.ok(sec.includes('<h3>Can I download Christmas Live as an app?</h3>') && sec.includes('<h3>How do Christmas Live notifications work?</h3>'));
   assert.ok(sec.indexOf('What is Ride with Rally?') < sec.indexOf('Can I download Christmas Live as an app?'));
+});
+t('Matt\'s feedback line closes the story; calendar invites and every globe feature are in the FAQ, page and schema alike', () => {
+  const story = out.slice(at('id="rlg-story-h"'), at('id="rlg-trust-h"'));
+  assert.ok(story.lastIndexOf('</figure>') < story.indexOf('href="mailto:hello@rallytakesthetrain.com"') && story.includes('good or bad'));
+  assert.ok(out.includes('<h3>Or a calendar invite</h3>'));
+  const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
+  for (const q of ['Can I get a calendar invite instead of notifications?', 'What do the numbers at the top of the globe mean?', 'What are the train carriages under the heading?', 'How do I move around the globe?', 'How does the video player work?', 'How does Rally\'s Christmas passport work?', 'Can I share a city with family and friends?', 'What languages is Christmas Live in?'])
+    assert.ok(sec.includes('<h3>' + q + '</h3>'), q);
+});
+t('every question is a click-to-expand card, nothing left loose', () => {
+  const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
+  const n = (sec.match(/<h3>/g) || []).length;
+  assert.equal((sec.match(/<details class="rlg-faq"><summary><h3>/g) || []).length, n);
+  assert.equal((sec.match(/<\/details>/g) || []).length, n);
+  assert.ok(sec.includes('id="rlg-faq-css"') && n >= 10);
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);
