@@ -5,7 +5,10 @@ import assert from 'node:assert/strict';
 import { liveBelow, LIVE_BELOW_HTML } from '../src/livelink.js';
 
 const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
-const faq = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': 'x#page' }, { '@type': 'FAQPage', '@id': 'x#faq', mainEntity: [
+const faq = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': 'x#page', hasPart: [{ '@id': 'x#cities' }, { '@id': 'x#glowing' }], mainEntity: { '@id': 'x#glowing' } },
+  { '@type': 'ItemList', '@id': 'x#cities', name: 'Christmas around the world, city by city', itemListElement: [] },
+  { '@type': 'ItemList', '@id': 'x#glowing', name: 'Cities with Christmas videos on the globe', itemListElement: [{ '@type': 'ListItem', position: 1 }] },
+  { '@type': 'FAQPage', '@id': 'x#faq', mainEntity: [
   { '@type': 'Question', name: 'Are these live Christmas webcams?', acceptedAnswer: { '@type': 'Answer', text: 'No.' } },
   { '@type': 'Question', name: 'Where can I watch Christmas live around the world?', acceptedAnswer: { '@type': 'Answer', text: 'Right here.' } },
   { '@type': 'Question', name: 'How can we watch Christmas around the world for free?', acceptedAnswer: { '@type': 'Answer', text: 'Right here.' } },
@@ -45,6 +48,16 @@ t('the FAQPage schema matches the visible questions, in order', () => {
   const visible = [...out.slice(out.indexOf('id="rlg-about"')).matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
   assert.deepEqual(names, visible);
   assert.ok(ld['@graph'].some((x) => x['@type'] === 'WebPage'), 'the rest of the graph stays');
+});
+t('the ItemList of the removed city list goes, with every reference to it; the hand-picked list stays', () => {
+  const s = out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+  assert.ok(!s.includes('#glowing') && !s.includes('Cities with Christmas videos on the globe'), s);
+  const ld = JSON.parse(s);
+  assert.ok(ld['@graph'].some((x) => x['@id'] === 'x#cities'));
+  const page = ld['@graph'].find((x) => x['@type'] === 'WebPage');
+  assert.deepEqual(page.hasPart, [{ '@id': 'x#cities' }]);
+  assert.equal(page.mainEntity, undefined);
+  assert.ok(!out.includes('Cities with Christmas videos on the globe'));
 });
 t('voice: no dashes, no exclamation marks, no magic, no kids named', () => {
   const text = LIVE_BELOW_HTML.replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, ' ');

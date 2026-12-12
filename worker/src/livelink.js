@@ -388,15 +388,28 @@ export function liveBelow(html) {
       out = out.slice(0, a) + sec + out.slice(ae);
     }
   }
-  // 3. the FAQPage schema loses the same two questions
+  // 3. the schema: the FAQPage loses the same two questions, and the ItemList of the removed city list (#glowing,
+  //    "Cities with Christmas videos on the globe") goes with every reference to it, so the markup matches the page
   out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (all, o, js, c) => {
-    if (!js.includes('"FAQPage"')) return all;
+    if (!js.includes('"FAQPage"') && !js.includes("#glowing")) return all;
     let J; try { J = JSON.parse(js); } catch (err) { return all; }
     let hit = false;
-    for (const n of (Array.isArray(J) ? J : J["@graph"] || [J])) {
+    const graph = Array.isArray(J) ? J : J["@graph"] || [J];
+    for (const n of graph) {
       if (!n || n["@type"] !== "FAQPage" || !Array.isArray(n.mainEntity)) continue;
       const keep = n.mainEntity.filter((q) => !LIVE_DROP_FAQ.includes(q && q.name));
       if (keep.length !== n.mainEntity.length) { n.mainEntity = keep; hit = true; }
+    }
+    const gone = new Set(graph.filter((n) => n && n["@type"] === "ItemList" && /#glowing$/.test(String(n["@id"] || ""))).map((n) => n["@id"]));
+    if (gone.size) {
+      hit = true;
+      const kept = graph.filter((n) => !(n && gone.has(n["@id"])));
+      const unref = (v) => {
+        if (Array.isArray(v)) return v.filter((x) => !(x && typeof x === "object" && gone.has(x["@id"]) && Object.keys(x).length === 1)).map(unref);
+        if (v && typeof v === "object") { for (const k of Object.keys(v)) { if (v[k] && typeof v[k] === "object" && !Array.isArray(v[k]) && gone.has(v[k]["@id"]) && Object.keys(v[k]).length === 1) delete v[k]; else v[k] = unref(v[k]); } }
+        return v;
+      };
+      if (Array.isArray(J)) J = unref(kept); else if (J["@graph"]) J["@graph"] = unref(kept); else J = unref(J);
     }
     return hit ? o + JSON.stringify(J).replace(/<\//g, "<\\/") + c : all;
   });
