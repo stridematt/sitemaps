@@ -455,7 +455,7 @@ def main():
         data = json.loads(before)
     elif json.dumps(data, sort_keys=True) != before:
         json.dump(data, open(src, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
-        open(build_hreflang.OUT, 'w', encoding='utf-8').write(build_hreflang.build(data))
+        build_hreflang.write_both(data)   # Dec 11 2026: Google's file without held pages, the full file for Bing
 
     seen |= {p for p, i in info.items() if p in pages and i.get('status') == 200}
     state = {'seen': sorted(seen), 'pending': pending}

@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/**'
       - 'hreflang-sitemap.xml'
+      - 'hreflang-sitemap-all.xml'
   # Cloudflare starts runs on time (worker/src/scheduler.js): counts every hour at :50, the full run (counts
   # and upkeep) every 3 hours at :20. GitHub's own schedule stays as the backup; the gate job below stops a
   # scheduled run in seconds when Cloudflare already started one in the last 25 minutes.
@@ -37,7 +38,7 @@ jobs:
       - name: Check clusters.json and that the sitemap was rebuilt
         run: |
           python3 tools/build_hreflang.py
-          git diff --exit-code hreflang-sitemap.xml || (echo "::error::hreflang-sitemap.xml is out of date. Run python3 tools/build_hreflang.py and commit it." && exit 1)
+          git diff --exit-code hreflang-sitemap.xml hreflang-sitemap-all.xml || (echo "::error::hreflang-sitemap.xml is out of date. Run python3 tools/build_hreflang.py and commit it." && exit 1)
 
   # The counts: what every page's numbers come from. First and on its own, about 10 minutes.
   # A scheduled run steps aside when the Cloudflare scheduler already started one recently (or one is running):
@@ -165,7 +166,7 @@ jobs:
 
       - name: Commit any new pairs
         run: |
-          if git diff --quiet -- tools/clusters.json hreflang-sitemap.xml; then
+          if git diff --quiet -- tools/clusters.json hreflang-sitemap.xml hreflang-sitemap-all.xml; then
             echo "No changes to commit."
             exit 0
           fi
@@ -173,7 +174,7 @@ jobs:
           n=$(grep -c '^- ' <(sed -n '/^## Added/,/^## /p' report.md) || true)
           git config user.name "rtt-hreflang bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/clusters.json hreflang-sitemap.xml
+          git add tools/clusters.json hreflang-sitemap.xml hreflang-sitemap-all.xml
           { echo "Auto-pair: $n new hreflang page(s)"; echo; sed -n '/^## Added/,/^## Needs/p' report.md | grep '^- ' | head -100; } > msg.txt
           git commit -q -F msg.txt
           for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 10; done
