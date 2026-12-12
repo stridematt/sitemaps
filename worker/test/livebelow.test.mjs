@@ -66,6 +66,15 @@ t('voice: no dashes, no exclamation marks, no magic (Matt asked for Holden and C
   assert.ok(!/magic|unforgettable|nestled|boasts|in the heart of|whimsical|must-see|bustling|vibrant|delve/i.test(text), 'banned word');
   assert.ok(text.includes('Holden and Clara') && !/\b(?:age|aged|years old)\b/i.test(text), 'kids named as Matt asked, never aged');
 });
+t('the story: four photos from R2 with fixed sizes, Matt\'s captions and links, between How it works and the tips', () => {
+  const imgs = [...out.matchAll(/<img src="([^"]+)" srcset="([^"]+)"[^>]*width="(\d+)" height="(\d+)" loading="lazy"[^>]*alt="([^"]+)">/g)];
+  assert.equal(imgs.length, 4);
+  for (const m of imgs) { assert.match(m[1], /^\/rtt\/img\/extra\/live-story-[a-z0-9-]+-1200\.webp$/); assert.match(m[2], /-640\.webp 640w, .*-1200\.webp 1200w$/); assert.ok(m[5].length > 20); }
+  for (const href of ['/christmas-events/lakehouse-winter-wonderland-at-lake-san-marcos-ca', '/christmas-train-rides', 'https://www.amazon.com/dp/B0BLJG8VKL', '/christmas-events/lightscape-encinitas-ca'])
+    assert.ok(out.includes('href="' + href + '"'), href);
+  assert.ok(out.includes('Our son Holden at') && out.includes('he loves riding every year') && out.includes('doing content moderation before videos go live on the globe') && out.includes('Doing quality assurance with our own kids'));
+  assert.ok(out.indexOf('rlg-how-h') < out.indexOf('rlg-story-h') && out.indexOf('rlg-story-h') < out.indexOf('rlg-tips-h'));
+});
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);
   const other = '<html><body><section id="rlg-about"><h2 id="rlg-about-h">How the live Christmas globe works</h2></section></body></html>';
