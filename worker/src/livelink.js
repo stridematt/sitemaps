@@ -361,7 +361,7 @@ export const LIVE_STORY_HTML = `<section id="rlg-story" class="rlg-x rlg-x--top"
   + LIVE_IMG("matt-content-moderation", 1200, 1596, "Matt on the couch with two laptops next to the Christmas tree, reviewing videos for the globe",
     `Matt, CTO of Rally Takes the Train, doing content moderation before videos go live on the globe.`)
   + `</div>`
-  + `<p>For fun: my favorite song to build to was We Are the World, the one Michael Jackson wrote with Lionel Richie. Listen to it now on <a href="https://www.amazon.com/music/prime?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">Amazon Music Prime</a> (shameless Amazon Associate plug: we get $3 if you sign up, yay).</p>`
+  + `<p>Personal note: my favorite song I listened to while building Christmas Live was We Are the World, the one Michael Jackson wrote with Lionel Richie. Listen to it now on <a href="https://www.amazon.com/music/prime?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">Amazon Music Prime</a> (shameless Amazon Associate plug: we get $3 if you sign up, yay).</p>`
   + `<p class="rlg-story__fb">If you have any feedback, please email me at <a href="mailto:hello@rallytakesthetrain.com">hello@rallytakesthetrain.com</a>. I'd love to hear your feedback, good or bad.</p>`
   + `<div class="rlg-sign"><i aria-hidden="true">M</i><span><b>Matt Cecil</b><small>CTO of Rally Takes the Train and creator of Christmas Live</small></span></div>`
   + `</section>`;
