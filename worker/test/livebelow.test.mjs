@@ -55,7 +55,7 @@ t('the hub links: events and trains first, hubs only, no city or country pages',
   assert.equal(hrefs.length, 9);
   assert.equal(new Set(hrefs).size, hrefs.length);
   for (const h of hrefs) assert.ok(h.startsWith('/') && h.split('/').length <= 3 && !/-events\/|\/christmas-events\//.test(h), h);
-  assert.equal((LIVE_HUBS_HTML.match(/class="shop"/g) || []).length, 2, 'gifts and decorations keep their featured look');
+  assert.ok(!LIVE_HUBS_HTML.includes('class="shop"') && (LIVE_HUBS_HTML.match(/<a href="[^"]+"><b>[^<]+<\/b>[^<]+<span>[^<]+<svg/g) || []).length === 6, 'the six small cards share one shape');
 });
 t('the FAQ section is renamed, loses its intro, the two repeated questions, and the line about the list', () => {
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));

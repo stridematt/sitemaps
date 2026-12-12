@@ -395,6 +395,7 @@ export const LIVE_X_CSS = '<style id="rlg-x-css">' + [
   ".rlg-story__f img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#efe7dc}",
   ".rlg-story__f figcaption{margin:12px 4px 0;font-size:.9rem;line-height:1.5;color:#4a423c}",
   // the personal note and the feedback line
+  ".rlg-swipe{display:none}",
   ".rlg-ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:48px 0 0}",
   ".rlg-ps__c{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:20px;background:#fbf6ec;border:1px solid #efe3cf}",
   ".rlg-ps__c p{margin:0;font-size:1rem;line-height:1.6}",
@@ -444,7 +445,7 @@ export const LIVE_X_CSS = '<style id="rlg-x-css">' + [
   "#rlg-glance dt{margin:0;font-size:.78rem;color:#5a5049}#rlg-glance dd{font-size:1rem;line-height:1.55}",
   // the guides
   "#rlg-hubs #rlg-ctas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:none;margin:0;padding:0}",
-  "#rlg-hubs #rlg-ctas a{position:relative;display:block;padding:20px 22px;border-radius:20px;background:#fbf6ec;border:1px solid #efe3cf;color:#4a423c;font-weight:500;font-size:.98rem;line-height:1.55;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}",
+  "#rlg-hubs #rlg-ctas a{position:relative;display:flex;flex-direction:column;padding:22px 24px;border-radius:20px;background:#fbf6ec;border:1px solid #efe3cf;color:#4a423c;font-weight:500;font-size:.98rem;line-height:1.55;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}",
   "#rlg-hubs #rlg-ctas a b{display:block;margin:0 0 4px;font:600 1.2rem/1.3 Fraunces,Georgia,serif;color:#b8443a}",
   "#rlg-hubs #rlg-ctas a:hover{transform:translateY(-3px);border-color:#b8443a;box-shadow:0 20px 36px -28px rgba(43,38,34,.6)}",
   "#rlg-hubs #rlg-ctas a.rlg-feat{display:flex;flex-direction:column;min-height:230px;padding:30px 28px;border:0;border-radius:26px;background:radial-gradient(120% 140% at 0% 0%,#1d3470 0%,#0b1530 62%);color:rgba(255,255,255,.86);box-shadow:0 30px 50px -34px rgba(11,21,48,.9)}",
@@ -453,7 +454,7 @@ export const LIVE_X_CSS = '<style id="rlg-x-css">' + [
   "#rlg-hubs #rlg-ctas a.rlg-feat span{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;font-weight:900;color:#f2c14e}",
   "#rlg-hubs #rlg-ctas a.rlg-feat span svg{width:18px;height:18px;transition:transform .2s}#rlg-hubs #rlg-ctas a.rlg-feat:hover span svg{transform:translateX(4px)}",
   "#rlg-hubs #rlg-ctas a.rlg-feat:hover{box-shadow:0 34px 54px -30px rgba(11,21,48,.95),0 0 0 2px #f2c14e}",
-  "#rlg-hubs #rlg-ctas a.shop{background:linear-gradient(180deg,#fff6dc,#fbeecb);border-color:#f2c14e}#rlg-hubs #rlg-ctas a.shop span{display:inline-block;margin-top:8px;font-weight:800;color:#b8443a}",
+  "#rlg-hubs #rlg-ctas a span{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:14px;font-weight:800;color:#b8443a}#rlg-hubs #rlg-ctas a span svg{width:17px;height:17px;transition:transform .2s}#rlg-hubs #rlg-ctas a:hover span svg{transform:translateX(4px)}",
   // Squarespace kept empty grid rows and 133px of padding under the last block (Matt: "fix this gap")
   ".fluid-engine:has(#rlg-hubs){display:block!important}.page-section:has(#rlg-hubs) .content-wrapper{padding-bottom:40px!important}",
   // tablets
@@ -462,6 +463,7 @@ export const LIVE_X_CSS = '<style id="rlg-x-css">' + [
   "@media(max-width:760px){section.rlg-x--top,section#rlg-now.rlg-x--top,section#rlg-glance{margin-top:64px;padding:0 16px}.rlg-hd{margin-bottom:26px}",
   ".rlg-story{display:flex;gap:14px;margin:36px -16px 0;padding:10px 16px 22px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rlg-story::-webkit-scrollbar{display:none}",
   ".rlg-story__f,.rlg-story__f:nth-child(odd),.rlg-story__f:nth-child(even){flex:0 0 74%;transform:none;scroll-snap-align:center}",
+  ".rlg-swipe{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 4px;font:800 .9rem/1.3 Nunito,system-ui,sans-serif;color:#5a5049}.rlg-swipe svg{width:18px;height:18px;color:#b8443a;animation:rlgswipe 1.6s ease-in-out infinite}@keyframes rlgswipe{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}",
   ".rlg-ps,.rlg-checks,.rlg-tiles,.rlg-how,.rlg-eve__g{grid-template-columns:1fr}.rlg-ps{margin-top:22px;gap:12px}.rlg-ps__c{padding:18px}",
   ".rlg-panel{padding:30px 20px;border-radius:24px}.rlg-eve{padding:38px 22px;border-radius:24px}.rlg-checks{gap:22px}",
   ".rlg-how{gap:30px}.rlg-phone{position:static;max-width:300px;margin:0 auto}.rlg-eve .rlg-yt{max-width:270px;margin:0 auto}",
@@ -469,7 +471,7 @@ export const LIVE_X_CSS = '<style id="rlg-x-css">' + [
   ".rlg-tiles li{padding:22px 20px;gap:14px}.rlg-nums{grid-template-columns:1fr;gap:26px}.rlg-nums li,.rlg-nums li:nth-child(n+4),.rlg-nums li:last-child{grid-column:auto}",
   "#rlg-glance dl>div{grid-template-columns:1fr;gap:2px}",
   "#rlg-hubs #rlg-ctas{grid-template-columns:1fr;gap:12px}#rlg-hubs #rlg-ctas a.rlg-feat{min-height:0;padding:26px 22px}.rlg-btn{width:100%;justify-content:center}}",
-  "@media(prefers-reduced-motion:reduce){.rlg-story__f,.rlg-story__f:nth-child(odd),.rlg-story__f:nth-child(even){transform:none;transition:none}.rlg-btn,.rlg-tiles li,#rlg-hubs #rlg-ctas a,#rlg-hubs #rlg-ctas a.rlg-feat span svg{transition:none;transform:none}}",
+  "@media(prefers-reduced-motion:reduce){.rlg-swipe svg{animation:none}.rlg-story__f,.rlg-story__f:nth-child(odd),.rlg-story__f:nth-child(even){transform:none;transition:none}.rlg-btn,.rlg-tiles li,#rlg-hubs #rlg-ctas a,#rlg-hubs #rlg-ctas a.rlg-feat span svg{transition:none;transform:none}}",
 ].join("") + "</style>";
 const HD = (ey, id, h2, lead, cls) => `<div class="rlg-hd${cls ? " " + cls : ""}"><span class="rlg-ey">${ey}</span><h2 id="${id}">${h2}</h2>${lead ? `<p class="rlg-lead">${lead}</p>` : ""}</div>`;
 export const LIVE_STORY_HTML = `<section id="rlg-story" class="rlg-x rlg-x--top" aria-labelledby="rlg-story-h">`
@@ -494,6 +496,7 @@ export const LIVE_STORY_HTML = `<section id="rlg-story" class="rlg-x rlg-x--top"
   + LIVE_IMG("matt-content-moderation", 1200, 1596, "Matt on the couch with two laptops next to the Christmas tree, reviewing videos for the globe",
     `Matt, CTO of Rally Takes the Train, doing content moderation before videos go live on the globe.`)
   + `</div>`
+  + `<p class="rlg-swipe">Swipe to see all four photos ${ICON.arrow}</p>`
   + `<div class="rlg-ps">`
   + `<div class="rlg-ps__c"><span class="rlg-tile">${ICON.music}</span><p><b>Personal note:</b> my favorite song I listened to while building Christmas Live was We Are the World, the one Michael Jackson wrote with Lionel Richie. Listen to it now on <a href="https://www.amazon.com/music/prime?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">Amazon Music Prime</a> (shameless Amazon Associate plug: we get $3 if you sign up, yay).</p></div>`
   + `<div class="rlg-ps__c"><span class="rlg-tile">${ICON.mail}</span><p class="rlg-story__fb">If you have any feedback, please email me at <a href="mailto:hello@rallytakesthetrain.com">hello@rallytakesthetrain.com</a>. I'd love to hear your feedback, good or bad.</p></div>`
@@ -560,7 +563,7 @@ export const LIVE_TOP_HTML = LIVE_X_CSS + LIVE_STORY_HTML + LIVE_TRUST_HTML + LI
 export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x rlg-x--top" aria-labelledby="rlg-tips-h"><div class="rlg-panel">`
   + HD("From our house", "rlg-tips-h", "How we use Christmas Live at home", "We made this for nights at home with our own kids. Here is what works for us.")
   + `<ol class="rlg-nums" role="list">`
-  + NUM("Watch when it is evening somewhere", "Tree lightings, markets and parades happen after dark, so new videos come from wherever evening has just fallen. From the United States, Europe's Christmas markets are in full swing during your morning, and American cities fill in from late afternoon on the East Coast through the evening on the West Coast.")
+  + NUM("Watch when it is evening somewhere", "Tree lightings, markets and parades happen after dark, so new videos come from wherever evening has just fallen. From the United States, Europe's Christmas markets are in full swing during your morning, and American cities fill in from late afternoon on the East Coast through the evening on the West Coast. Holden loves to watch Christmas Live (and I love it too sometimes) while we are busy having adult conversations. If you need entertainment for your kids during Christmas, this is it.")
   + NUM("A trip around the world before bed", "A handful of stops on Rally's train makes a good bedtime trip. Every city adds a stamp to the Christmas passport, kids move up from Passenger toward Christmas Legend, and the passport is still there the next night.")
   + NUM("Turn it into a geography lesson", "Spin to a country, find it together on a paper map, learn how to say Merry Christmas there, then watch what Christmas looks like in that city. Teachers can pair it with our <a href=\"/for-educators\">free train lesson plans</a>.")
   + NUM("Let the kids pick the outings", "Watch a few previews together, let the kids choose what they want to see in person, and add those events to your Christmas plan. If what they love is far away, look for one close to home with the guides at the bottom of this page.")
@@ -571,19 +574,20 @@ export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x rlg-
 /* The one block of internal links, at the end: hubs only, no city or country lists (Matt: "focus on linking to hubs").
    Christmas events and the two Christmas train hubs lead, as he asked. */
 const FEAT = (href, tag, t, d) => `<a class="rlg-feat" href="${href}"><small>${tag}</small><b>${t}</b>${d}<span>Explore ${ICON.arrow}</span></a>`;
-const HUB = (href, t, d, shop) => `<a href="${href}"${shop ? ' class="shop"' : ""}><b>${t}</b>${d}</a>`;
+// Dec 12 2026, Matt (screenshot): "these boxes dont really match". All six are one card now: title, one line, a link line.
+const HUB = (href, t, d, go) => `<a href="${href}"><b>${t}</b>${d}<span>${go} ${ICON.arrow}</span></a>`;
 export const LIVE_HUBS_HTML = `<section id="rlg-hubs" class="rlg-x rlg-x--top" aria-labelledby="rlg-hubs-h">`
   + HD("Keep exploring", "rlg-hubs-h", "Plan your own Christmas outings", "Found something your kids loved on the globe? These are the guides we use to plan our own family's Christmas outings.", "rlg-hd--c")
   + `<nav id="rlg-ctas" aria-label="Christmas guides from Rally">`
   + FEAT("/christmas-events-for-kids", "Near you", "Christmas events near you", "Tree lightings, light shows, parades and Santa visits, checked against the hosts.")
   + FEAT("/christmas-train-rides", "All aboard", "Christmas train rides", "Santa trains and holiday train rides across the United States, with dates and prices.")
   + FEAT("/christmas-trains-europe", "Across the Atlantic", "Christmas trains in Europe", "Santa trains and Christmas market rides in France, Germany, Austria, Switzerland and Italy.")
-  + HUB("/christmas-eve-tracker", "Rally's Christmas Eve Express", "Watch Rally deliver presents around the world, live on December 24.")
-  + HUB("/merry-christmas-in-different-languages", "Say Merry Christmas", "Learn to say it in 100+ languages, then find it on the globe.")
-  + HUB("/corgi-childrens-book", "The book behind it all", "Rally Takes the Train, the corgi picture book by Kelsey Cecil that inspired Christmas Live.")
-  + HUB("/best-christmas-gifts-for-kids", "Best Christmas gifts", "120 picks for ages 1 to 10: trains, books, STEM, art and stocking stuffers.<br><span>See the gift guide →</span>", 1)
-  + HUB("/gift-guides/best-christmas-decorations", "Best Christmas decorations", "100+ top-rated picks for every room: trees, lights, wreaths, villages and trains.<br><span>See the decorations guide →</span>", 1)
-  + HUB("/list-your-christmas-event", "Running an event?", "List your Christmas event free and get your videos on the live globe.")
+  + HUB("/christmas-eve-tracker", "Rally's Christmas Eve Express", "Watch Rally deliver presents around the world, live on December 24.", "Open the tracker")
+  + HUB("/merry-christmas-in-different-languages", "Say Merry Christmas", "Learn to say it in 100+ languages, then find it on the globe.", "See the languages")
+  + HUB("/corgi-childrens-book", "The book behind it all", "Rally Takes the Train, the corgi picture book by Kelsey Cecil that inspired Christmas Live.", "Meet Rally")
+  + HUB("/best-christmas-gifts-for-kids", "Best Christmas gifts", "120 picks for ages 1 to 10: trains, books, STEM, art and stocking stuffers.", "See the gift guide")
+  + HUB("/gift-guides/best-christmas-decorations", "Best Christmas decorations", "100+ top-rated picks for every room: trees, lights, wreaths, villages and trains.", "See the decorations guide")
+  + HUB("/list-your-christmas-event", "Running an event?", "List your Christmas event free and get your videos on the live globe.", "List your event")
   + `</nav></section>`;
 const LIVE_DROP_FAQ = ["Are these live Christmas webcams?", "How can we watch Christmas around the world for free?"];
 const LIVE_FAQ_FIX = [["Tap a star on the globe or pick a city from the list, then", "Tap a star on the globe or search for a city by name, then"],
