@@ -10999,18 +10999,30 @@ function dropEveFromSitemap(xml, held) {
        file; held pages go to the Bing list. */
     const ce = /^\/christmas-events\//.test(p);
     if (ce) { const q = p.replace(/\/$/, ""); if (held && !(RTT_REDIRECTS[q] || RTT_REDIRECTS_DUP2[q] || RTT_GUARDED[q])) held.push(p); return ""; }
-    if (!isEveSection(p) && !isGuideWeekend(p)) return block;   // guide weekend pages (weekendNoGoogle) leave Google's files too
+    if (!isEveSection(p) && !isGuideWeekend(p) && !isThinArchive(p)) return block;   // guide weekend pages (weekendNoGoogle) and thin archives leave Google's files too
     if (held) held.push(p);
     return "";
   });
 }
 __name(dropEveFromSitemap, "dropEveFromSitemap");
+/* Dec 11 2026 (Matt: scan the rest of the site for anything that needs to come out of Google): a live scan of the sitemaps
+   Google reads found three kinds of page with little or nothing of their own, held out of Google only like the rest:
+   Squarespace tag and category archives in every collection (about 567: lists of post titles, 40 to 150 words), the
+   empty "-1" copies of the state collections (/vermont-events-1 and 15 more: one word), and Squarespace template
+   placeholder posts (/merry-christmas/blog-post-title-*: "Renewable Microgrid Design" and the like). */
+function isThinArchive(path) {
+  const p = String(path || "").split(/[?#]/)[0];
+  return /\/(?:tag|category)\/[^/]+\/?$/.test(p) || /^\/[a-z]+(?:-[a-z]+)*-events-1\/?$/.test(p) || /\/blog-post-title-[a-z0-9-]+\/?$/.test(p);
+}
+__name(isThinArchive, "isThinArchive");
+export { isThinArchive };
 async function eveNoGoogle(resp, path) {
-  if (!EVE_HOLD || !resp || resp.status !== 200 || !isEveSection(path)) return resp;
+  const thin = isThinArchive(path);
+  if (!EVE_HOLD || !resp || resp.status !== 200 || !(thin || isEveSection(path))) return resp;
   const headers = new Headers(resp.headers);
   const xr = headers.get("x-robots-tag") || "";
   if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
-  headers.set("x-rtt-google", "held:eve");   // the same header the event pages carry, so a curl shows why
+  headers.set("x-rtt-google", thin ? "held:thin" : "held:eve");   // the same header the event pages carry, so a curl shows why
   if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
   const t = await resp.text(), out = googleNoindex(t);
   headers.delete("content-length");

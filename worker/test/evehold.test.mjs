@@ -1,7 +1,7 @@
 // The whole Christmas Eve directory (church pages and services pages, every country) and every guide's weekend page are
 // held out of Google only (EVE_HOLD, weekendNoGoogle): Bing and everyone else keep them. Run: node test/evehold.test.mjs
 import assert from 'node:assert/strict';
-import { isEveSection, dropEveFromSitemap, eveNoGoogle, weekendNoGoogle, isGuideWeekend } from '../src/index.js';
+import { isEveSection, dropEveFromSitemap, eveNoGoogle, weekendNoGoogle, isGuideWeekend, isThinArchive } from '../src/index.js';
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok  ', name); };
@@ -45,6 +45,14 @@ t('Google\'s sitemap loses the directory, the guide weekend pages and all of /ch
   assert.deepEqual(held, ['/churches/a-new-york-ny', '/christmas-eve-services-near-me', '/christmas-events/keep-me', '/kirchen-in-deutschland/b',
     '/idaho-events/boise/best-christmas-activities/this-weekend']);   // what /sitemap-bing-events.xml lists
 });
+t('tag and category archives, empty -1 state collections and template placeholder posts are thin; real pages are not', () => {
+  for (const p of ['/blog/tag/alabama', '/blog/tag/loneliness+after+both+parents+die', '/gift-guides/tag/Corgi', '/blog/category/Gift+Ideas',
+    '/christmas-history/tag/Christmas+history', '/vermont-events-1', '/new-hampshire-events-1/', '/merry-christmas/blog-post-title-three-y3peb-4lwnz-5pkhf-mr5ya-ncrr8-4scbd'])
+    assert.equal(isThinArchive(p), true, p);
+  for (const p of ['/blog', '/blog/dog-friendly-train-rides', '/vermont-events', '/vermont-events/best-christmas-activities', '/merry-christmas/portuguese',
+    '/merry-christmas', '/museums/boise-depot-idaho', '/gift-guides', '/blog/tags-for-kids', '/shop/p/rally-the-corgi-baby-bodysuit'])
+    assert.equal(isThinArchive(p), false, p);
+});
 const page = '<!doctype html><html><head><title>x</title><meta name="robots" content="index, follow"></head><body>hi</body></html>';
 const resp = (body, ct = 'text/html; charset=utf-8') => new Response(body, { status: 200, headers: { 'content-type': ct } });
 const googleOnly = async (r, label) => {
@@ -62,6 +70,7 @@ await (async () => {
   await googleOnly(await eveNoGoogle(resp(page), '/christmas-eve-services/new-york-ny'), 'services city page');
   await googleOnly(await eveNoGoogle(resp(page), '/kirchen-in-deutschland/st-marien-berlin'), 'German church page');
   await googleOnly(await weekendNoGoogle(resp(page), '/idaho-events/boise/best-christmas-activities/this-weekend'), 'guide weekend page');
+  const tg = await eveNoGoogle(resp(page), '/blog/tag/alabama'); assert.equal(tg.headers.get('x-rtt-google'), 'held:thin'); await googleOnly(tg, 'blog tag archive');
   const o = await eveNoGoogle(resp(page), '/christmas-events/some-event'); assert.equal(o.headers.get('x-robots-tag'), null); assert.equal(await o.text(), page); n++;
   const g = await weekendNoGoogle(resp(page), '/idaho-events/boise/best-christmas-activities'); assert.equal(g.headers.get('x-robots-tag'), null); assert.equal(await g.text(), page); n++;
   console.log('ok   event pages and guides untouched');
