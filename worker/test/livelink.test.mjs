@@ -88,10 +88,14 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
   const o = liveGifts(pg);
   t("Christmas Live: the Audible card sits between the gift card and the globe, before the gift card's script", () => {
-    assert.match(o, /<\/aside>\n<style id="rtt-live-ad-css">[\s\S]*?<\/style>\n<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Audible deal: 3 months for \$0\.99 a month plus a \$20 bonus"><a class="rtt-au" data-book-ad="audible" href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">/);
+    assert.match(o, /<\/aside>\n<style id="rtt-live-ad-css">[\s\S]*?<\/style>\n<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Amazon deals: Audible and a free Prime trial"><a class="rtt-au" aria-label="Audible deal: 4 months of Audible Standard for \$0\.99 a month plus a \$20 Audible bonus \(opens Amazon in a new tab\)" data-book-ad="audible" href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">/);
     assert.equal(o.split('id="rtt-live-ad"').length, 2, "once");
     assert.ok(!/adsbygoogle|8923300643/.test(o), "no Google ad in this spot any more");
-    assert.match(o, /Driving out to see the lights\? Make it <em>story time<\/em>[\s\S]*<b>3 months for \$0\.99\/mo<\/b> \+ a \$20 Audible bonus[\s\S]*Claim the \$0\.99 deal/, "the guides' words");
+    assert.equal((o.match(/href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20"/g) || []).length, 1, "the link carries tag=rallytakesthe-20 and nothing else");
+    assert.ok(!/3 months/.test(o), "the old offer is gone");
+    assert.match(o, /<a class="rtt-pr" data-book-ad="prime_trial" href="https:\/\/www\.amazon\.com\/prime\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener"[^>]*>[\s\S]*?Try Amazon Prime <em>free<\/em>[\s\S]*?Start your free trial[\s\S]*?<\/a><p class="rtt-bk__d">As an Amazon Associate/, "Prime free trial card under the Audible card, before the one disclosure");
+    assert.equal((o.match(/href="https:\/\/www\.amazon\.com\/prime\?tag=rallytakesthe-20"/g) || []).length, 1, "the Prime link carries tag=rallytakesthe-20 and nothing else");
+    assert.match(o, /Driving out to see the lights\? Make it <em>story time<\/em>[\s\S]*<b>4 months of Audible Standard for \$0\.99 a month<\/b> \+ \$20 Audible bonus[\s\S]*Biggest deal of the season is now even better: save over 80% plus a \$20 Audible bonus\.[\s\S]*Claim the \$0\.99 deal/, "the guides' words");
     assert.match(o, /<p class="rtt-bk__d">As an Amazon Associate we earn from qualifying purchases\.<\/p><\/aside>\n<script data-cfasync="false" id="rtt-live-ad-js">/, "the disclosure, then the script");
     assert.match(o, /html\.rtt-adfree aside\.rtt-ad--lf,html\.rtt-kids-mode aside\.rtt-ad--lf/, "hidden for pass holders and the kids view");
     assert.ok(!/class="rtt-ad rtt-ad--(top|live|city)/.test(o), "not a class the site's ad code fills");
@@ -99,8 +103,8 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
   });
   let cb = null;
   const dom = new JSDOM(o, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/christmas-live-around-the-world",
-    beforeParse(w) { w.gtag = (a, name, p) => (w.__ev = w.__ev || []).push([name, p && p.format, p && p.ctx]); w.IntersectionObserver = function (f, op) { cb = f; w.__io = op; this.observe = () => {}; this.disconnect = () => {}; }; } });
-  await sleep(100); const w = dom.window, d = w.document;
+    beforeParse(w) { w.gtag = (a, name, p) => (w.__ev = w.__ev || []).push([name, p && p.format, p && p.ctx]); w.__cbs = []; w.IntersectionObserver = function (f, op) { w.__cbs.push(f); cb = (x) => w.__cbs.forEach((g) => g(x)); w.__io = op; this.observe = () => {}; this.disconnect = () => {}; }; } });
+  await sleep(100); const w = dom.window, d = w.document; cb = (x) => w.__cbs.forEach((g) => g(x));
   t("Christmas Live: the Audible card counts the days, and sends the guides' view and click events", () => {
     assert.equal(d.getElementById("rtt-live-ad").nextElementSibling.id, "rtt-live-ad-js");
     assert.equal(d.getElementById("rtt-live-gifts-js").nextElementSibling.className, "rally-globe", "nothing new between the gift card's script and the globe");
@@ -108,9 +112,10 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
     if (k > 0 && k <= 45) assert.match(cd, /^ · \d+ days? to Christmas$/); else assert.equal(cd, "");
     assert.ok(!(w.__ev || []).length, "no view before it is on screen");
     cb([{ isIntersecting: true }]); cb([{ isIntersecting: true }]);
-    assert.deepEqual(w.__ev, [["amazon_ad_view", "audible", "live"]], "one view");
+    assert.deepEqual(w.__ev, [["amazon_ad_view", "audible", "live"], ["amazon_ad_view", "prime_trial", "live"]], "one view per card");
     d.querySelector("#rtt-live-ad a.rtt-au").dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
-    assert.deepEqual(w.__ev[1], ["amazon_ad_click", "audible", "live"]);
+    d.querySelector("#rtt-live-ad a.rtt-pr").dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+    assert.deepEqual(w.__ev.slice(2), [["amazon_ad_click", "audible", "live"], ["amazon_ad_click", "prime_trial", "live"]]);
     assert.equal(w.__io.threshold, 0.5);
   });
 }

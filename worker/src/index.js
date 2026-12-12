@@ -45,7 +45,8 @@ import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./
 import { bellInject, bellAsset, BELL_JS_PREFIX, BELL_LIVE_PATH, bellLiveJson, bellNearHubs } from "./bell/index.js";
 import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, popupPlace, afBook, POPUP_JS_PREFIX, POPUP_NEAR_PATH, POPUP_IMG_PREFIX } from "./popup/index.js";   // Dec 9 2026: the email pop-up v10, Matt and Kelsey's family version   // Dec 8 2026: the Christmas Live notification bell
 import { museumLean } from "./museum-lean.js";
-import { stripAds } from "./topstrip.js";   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
+import { stripAds } from "./topstrip.js";
+import { audibleOffer } from "./audibleoffer.js";   // Dec 11 2026: the Audible card says 4 months for $0.99 a month   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
 import { passPrice } from "./pass-price.js";   // Dec 11 2026: the ad-free pass is $4.99 again
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
@@ -2048,7 +2049,7 @@ async function externalize(html, kv, opt = {}) {
   if (!kv || !html) return { html, moved: 0 };
   // Dec 9 2026: the phone strip's script is changed while it is still in the page (src/topstrip.js); some pages reach
   // this step before mdTopBar
-  html = passPrice(stripAds(html));
+  html = passPrice(audibleOffer(stripAds(html)));
   // Dec 9 2026: the v8 pop-up's "stand down for v10" line goes in before its script can move to a file (src/popup/index.js)
   html = afBook(popupGuard(html));
   const im = await externalizeImages(html, kv);
@@ -10231,7 +10232,7 @@ function mdCyberOff(html) {
 function mdTopBar(html) {
   html = passPrice(html);
   if (!html || !html.includes("rtl-ms")) return html;
-  html = stripAds(html);
+  html = audibleOffer(stripAds(html));
   if (html.includes('id="rtt-top"')) return html;
   const h = html.indexOf("</head>");
   return h > 0 ? html.slice(0, h) + MD_TOP_CSS + html.slice(h) : html;
