@@ -11015,8 +11015,19 @@ function isThinArchive(path) {
   const p = String(path || "").split(/[?#]/)[0];
   return /\/(?:tag|category)\/[^/]+\/?$/.test(p) || /^\/[a-z]+(?:-[a-z]+)*-events-1\/?$/.test(p) || /\/blog-post-title-[a-z0-9-]+\/?$/.test(p)
     || /^\/merry-christmas(?:\/[^/]+)?\/?$/.test(p)
-    || /^\/blog\/can-i-bring-my-[a-z0-9-]+-on-the-train\/?$/.test(p);
+    || /^\/blog\/can-i-bring-my-[a-z0-9-]+-on-the-train\/?$/.test(p)
+    || isEuTrainPage(p);
 }
+/* Dec 11 2026 (Matt: "deindex all pages under this hub: Christmas Trains in Europe, keep the hub" and "deindex Santa
+   Trains in the UK, keep the hub"): the country pages and ride pages under the two hubs are held out of Google only.
+   Held: the five country pages (/trains-de-noel-france, /weihnachtszuege-deutschland, -oesterreich, -schweiz,
+   /treni-di-natale-italia), the ride collections (/trains-de-noel, /weihnachtszuege, /adventzuege, /weihnachtszuege-ch,
+   /treni-di-natale) and the UK rides (/santa-trains). Indexed: the hubs /christmas-trains-europe and /santa-trains-uk. */
+function isEuTrainPage(p) {
+  return /^\/(?:trains-de-noel-france|weihnachtszuege-deutschland|weihnachtszuege-oesterreich|weihnachtszuege-schweiz|treni-di-natale-italia)\/?$/.test(p)
+    || /^\/(?:trains-de-noel|weihnachtszuege|adventzuege|weihnachtszuege-ch|treni-di-natale|santa-trains)(?:\/[^/]+)?\/?$/.test(p);
+}
+__name(isEuTrainPage, "isEuTrainPage");
 /* Dec 11 2026 (Matt: check every page in the /dogs-on-trains hub): the 23 "Can I bring my <breed> on the train?" posts
    are one page with the breed swapped (8 to 10% of each is its own wording across the hub, about 24% among the breed
    pages), so they are held out of Google only. The 70 "Dogs on <transit system>" pages (each a real system's own pet

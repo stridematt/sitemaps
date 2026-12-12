@@ -53,6 +53,13 @@ t('tag and category archives, empty -1 state collections, placeholder posts and 
     assert.equal(isThinArchive(p), true, 'Merry Christmas language page held: ' + p);
   for (const p of ['/blog/can-i-bring-my-golden-retriever-on-the-train', '/blog/can-i-bring-my-yorkie-on-the-train/'])
     assert.equal(isThinArchive(p), true, 'breed page held: ' + p);
+  for (const p of ['/trains-de-noel-france', '/weihnachtszuege-deutschland', '/weihnachtszuege-oesterreich', '/weihnachtszuege-schweiz',
+    '/treni-di-natale-italia', '/trains-de-noel/cevennes-thoiras', '/weihnachtszuege/selfkantbahn-gillrath', '/adventzuege/nostalgiebahn-ferlach',
+    '/weihnachtszuege-ch/dvzo-bauma', '/treni-di-natale/renon-trenatale', '/santa-trains/nnr-sheringham', '/santa-trains'])
+    assert.equal(isThinArchive(p), true, 'Europe or UK train page held: ' + p);
+  for (const p of ['/christmas-trains-europe', '/santa-trains-uk', '/christmas-train-rides', '/christmas-train-rides/georgia/holiday-express-blue-ridge',
+    '/blog/christmas-train-rides-by-state'])
+    assert.equal(isThinArchive(p), false, 'hub or US page stays: ' + p);
   for (const p of ['/dogs-on-trains', '/blog/dogs-on-caltrain', '/blog/dogs-on-amtrak', '/blog/amtrak-pet-fee', '/blog/service-dogs-on-trains', '/blog/big-dogs-on-amtrak'])
     assert.equal(isThinArchive(p), false, 'dogs page stays: ' + p);
   for (const p of ['/blog', '/blog/dog-friendly-train-rides', '/vermont-events', '/vermont-events/best-christmas-activities',
