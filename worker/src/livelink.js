@@ -335,23 +335,156 @@ export function liveMobile(html) {
      world?"). Both leave the visible FAQ and the FAQPage schema, so the two still match question for question.
    Every fact here is one the page already states. Voice: Matt and Kelsey; no dashes, no exclamation marks, no "magic".
    test/livebelow.test.mjs */
-/* The story behind Christmas Live (Dec 11 2026, Matt: "add a story behind how it was built and add pictures to gain trust",
-   "store images on R2"). Matt's own family photos, his captions and links. The pictures are in R2 (TR_PHOTOS,
-   rally-event-images) under extra/, served by serveExtraImg at /rtt/img/extra/, 1200 and 640 px WebP with every bit of
-   metadata (EXIF, GPS) stripped. Matt asked for Holden and Clara by name on this page; their ages are left out. */
-const LIVE_IMG = (name, w, h, alt, cap) => `<figure class="rlg-story__f"><img src="/rtt/img/extra/live-story-${name}-1200.webp" srcset="/rtt/img/extra/live-story-${name}-640.webp 640w, /rtt/img/extra/live-story-${name}-1200.webp 1200w" sizes="(max-width: 640px) 92vw, 420px" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
-/* Dec 11 2026 (Matt: "put the story behind Christmas Live below the globe, it is the most powerful part of the page", his
-   own words for the intro, "make the wording flow better", then "how it works below that"): the story and How the globe
-   works go right under the globe, before the More Christmas cards (#rlg-ctas); the globe itself is not touched. */
-export const LIVE_X_CSS = `<style id="rlg-x-css">section.rlg-x--top{max-width:860px;margin:48px auto 0;padding:0 16px;color:#2b2622;font-family:Nunito,system-ui,sans-serif;line-height:1.65}section.rlg-x--top h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.4rem,2.6vw,1.8rem);margin:30px 0 10px}section.rlg-x--top a{color:#b8443a;font-weight:700}.rlg-x h3{font-family:Nunito,system-ui,sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:0;text-transform:none;color:#2b2622;margin:22px 0 4px}.rlg-x p{margin:0 0 10px}.rlg-x ol,.rlg-x ul{margin:6px 0 10px;padding-left:22px}.rlg-x ol li,.rlg-x ul li{margin:0 0 8px}.rlg-x h2+p{margin-top:0}.rlg-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 8px}.rlg-story__f{margin:0}.rlg-story__f img{display:block;width:100%;height:auto;border-radius:14px;background:#efe7dc}.rlg-story__f figcaption{font-size:.95rem;line-height:1.5;color:#4a423c;margin:8px 2px 0}.rlg-story__f a{color:#b8443a;font-weight:700}.rlg-story__fb{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:#fbf4ea;border:1px solid #f0dcc0}@media(max-width:640px){.rlg-story{grid-template-columns:1fr}}.rlg-x--top{scroll-margin-top:90px}section.rlg-x--top+section.rlg-x--top{margin-top:64px}.rlg-ey{display:block;margin:0 0 6px;font:800 .82rem/1.3 Nunito,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b8443a}section.rlg-x--top .rlg-ey+h2{margin-top:0}.rlg-lead{font-size:1.08rem;color:#4a423c;max-width:720px}.rlg-sign{display:flex;align-items:center;gap:12px;margin:22px 0 0}.rlg-sign b{display:block;font:600 1.15rem/1.2 Fraunces,Georgia,serif;color:#2b2622}.rlg-sign small{display:block;font-size:.88rem;color:#6b625b}.rlg-sign i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0b1530;color:#f2c14e;font:600 1.1rem/1 Fraunces,Georgia,serif;font-style:normal}.rlg-x--top{box-sizing:border-box}section.rlg-x--top.rlg-panel{padding:30px 28px;border-radius:24px;background:#fbf6ec;border:1px solid #efe3cf}.rlg-x .rlg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 4px;padding:0;list-style:none}.rlg-x .rlg-cards>li{margin:0}.rlg-card{padding:18px 18px 16px;border-radius:18px;background:#fff;border:1px solid #efe3cf;box-shadow:0 10px 24px -22px rgba(43,38,34,.5)}.rlg-x .rlg-card h3{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.12rem;line-height:1.3}.rlg-x .rlg-card p{margin:0;font-size:.97rem;line-height:1.6;color:#4a423c}.rlg-how{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start;margin-top:18px}.rlg-how .rlg-yt{margin:0;max-width:none;position:sticky;top:96px}.rlg-x ol.rlg-steps{margin:0;padding:0;list-style:none;counter-reset:rs}.rlg-x ol.rlg-steps>li{position:relative;margin:0 0 18px;padding:0 0 0 54px;counter-increment:rs}.rlg-steps>li:before{content:counter(rs);position:absolute;left:0;top:0;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0b1530;color:#f2c14e;font:600 1.05rem/1 Fraunces,Georgia,serif;box-shadow:0 0 0 4px #fbf0dc}.rlg-steps strong{display:block;font:600 1.12rem/1.3 Fraunces,Georgia,serif;color:#2b2622;margin:6px 0 4px}.rlg-x .rlg-eve{position:relative;overflow:hidden;padding:34px 30px;border-radius:26px;background:radial-gradient(120% 120% at 0% 0%,#1d3470 0%,#0b1530 60%);color:#fff;box-shadow:0 28px 50px -30px rgba(11,21,48,.8)}.rlg-eve .rlg-ey{color:#f2c14e}.rlg-x .rlg-eve h2,.rlg-x .rlg-eve h3{color:#fff}.rlg-x .rlg-eve p,.rlg-x .rlg-eve li{color:rgba(255,255,255,.86)}.rlg-x .rlg-eve a{color:#f2c14e}.rlg-eve__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:30px;align-items:center}.rlg-eve .rlg-yt{margin:0;max-width:none}.rlg-eve .rlg-yt iframe{box-shadow:0 0 0 2px rgba(242,193,78,.6),0 0 40px rgba(242,193,78,.25)}.rlg-eve .rlg-yt figcaption{color:rgba(255,255,255,.75)}.rlg-x .rlg-eve ul{padding-left:0;list-style:none}.rlg-x .rlg-eve ul li{position:relative;padding-left:28px}.rlg-eve ul li:before{content:"\\2605";position:absolute;left:0;top:0;color:#f2c14e}.rlg-btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:12px 20px;border-radius:999px;background:#f2c14e;color:#0b1530!important;font-weight:900!important;text-decoration:none!important;box-shadow:0 12px 26px -14px rgba(242,193,78,.9)}.rlg-btn:hover{background:#ffd76a}#rlg-now ul,#rlg-trust ul,#rlg-app ul{columns:auto;column-count:auto}section.rlg-x--top .rlg-card h3,section.rlg-x--top .rlg-eve h3{text-transform:none;letter-spacing:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.12rem;line-height:1.3;color:#2b2622}section.rlg-x--top .rlg-eve h3{color:#fff;font-size:1.2rem;margin:20px 0 6px}#rlg-now .rlg-card h3,#rlg-now .rlg-eve h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.12rem;line-height:1.3;letter-spacing:0;text-transform:none;color:#2b2622;margin:0 0 6px}#rlg-now .rlg-eve h3{color:#fff;font-size:1.2rem;margin:20px 0 6px}#rlg-now .rlg-eve a:not(.rlg-btn){color:#f2c14e}#rlg-app .rlg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#rlg-now .rlg-cards{grid-template-columns:repeat(6,minmax(0,1fr))}#rlg-now .rlg-cards>li{grid-column:span 2}#rlg-now .rlg-cards>li:nth-child(n+4){grid-column:span 3}#rlg-trust .rlg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){#rlg-trust .rlg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){#rlg-app .rlg-cards,#rlg-now .rlg-cards,#rlg-trust .rlg-cards{grid-template-columns:1fr}#rlg-now .rlg-cards>li,#rlg-now .rlg-cards>li:nth-child(n+4){grid-column:auto}.rlg-how,.rlg-eve__g{grid-template-columns:1fr}.rlg-how .rlg-yt{position:static;max-width:300px;margin:0 auto}.rlg-eve .rlg-yt{max-width:280px;margin:0 auto}section.rlg-x--top.rlg-panel,.rlg-x .rlg-eve{padding:24px 18px}}</style>`;
+/* Christmas Live outside the globe: the design (Dec 12 2026, Matt: "you are an expert designer. make this look way
+   better ... DO NOT touch the globe. make this 10/10"). One system for everything under the globe:
+   - a 1120px page column, generous space between sections, Fraunces headings, Nunito body
+   - the site's own colors: navy #0b1530, gold #f2c14e, red #b8443a, cream #fbf6ec, ink #2b2622
+   - a rhythm of white, cream and navy bands so no two neighbours look alike
+   - Matt's story as a letter: heading and signature on the left, his words on the right, the family photos as prints
+   - line icons drawn in SVG (Matt: "remove all emojis"), hidden from screen readers
+   The words are Matt's own and are not changed here. The photos are in R2 (TR_PHOTOS, rally-event-images) under
+   extra/, served at /rtt/img/extra/, with EXIF and GPS stripped; Holden and Clara are named as Matt asked, never aged. */
+const LIVE_IMG = (name, w, h, alt, cap) => `<figure class="rlg-story__f"><img src="/rtt/img/extra/live-story-${name}-1200.webp" srcset="/rtt/img/extra/live-story-${name}-640.webp 640w, /rtt/img/extra/live-story-${name}-1200.webp 1200w" sizes="(max-width: 760px) 74vw, 260px" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
+const SVG = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const ICON = {
+  check: SVG('<path d="M5 12.5l4.2 4.2L19 7"/>'),
+  computer: SVG('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+  phone: SVG('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
+  bell: SVG('<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>'),
+  calendar: SVG('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  music: SVG('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
+  mail: SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'),
+  arrow: SVG('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  up: SVG('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+};
+export const LIVE_X_CSS = '<style id="rlg-x-css">' + [
+  // the page column and type
+  "section.rlg-x--top,section#rlg-now.rlg-x--top{box-sizing:border-box;max-width:1120px;margin:96px auto 0;padding:0 20px;color:#2b2622;font-family:Nunito,system-ui,sans-serif;font-size:1.03rem;line-height:1.7;scroll-margin-top:96px}",
+  "section.rlg-x--top *{box-sizing:border-box}",
+  "section.rlg-x--top h2{margin:0 0 14px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.12;letter-spacing:-.01em;color:#2b2622}",
+  ".rlg-x h3,#rlg-now.rlg-x h3{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.18rem;line-height:1.3;letter-spacing:0;text-transform:none;color:#2b2622}",
+  ".rlg-x p{margin:0 0 14px}",
+  "section.rlg-x--top a{color:#b8443a;font-weight:700;text-underline-offset:3px}",
+  "section.rlg-x--top a:focus-visible,section.rlg-x--top [tabindex]:focus-visible{outline:3px solid #b8443a;outline-offset:3px;border-radius:6px}",
+  ".rlg-x ul,.rlg-x ol,#rlg-now.rlg-x ul{margin:0;padding:0;list-style:none;columns:auto}",
+  ".rlg-x li{margin:0}",
+  ".rlg-ey{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:800 .8rem/1.3 Nunito,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b8443a}",
+  ".rlg-ey:before{content:'';flex:none;width:28px;height:2px;border-radius:2px;background:#f2c14e}",
+  ".rlg-hd{max-width:720px;margin:0 0 36px}",
+  ".rlg-hd--c{margin-left:auto;margin-right:auto;text-align:center}.rlg-hd--c .rlg-ey{justify-content:center}",
+  ".rlg-lead{margin:0;font-size:1.15rem;line-height:1.6;color:#5a5049}",
+  ".rlg-panel{padding:56px;border-radius:32px;background:#fbf6ec;border:1px solid #efe3cf}",
+  ".rlg-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;background:#f2c14e;color:#0b1530!important;font:900 1rem/1.2 Nunito,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 14px 28px -16px rgba(242,193,78,.95);transition:transform .2s,background .2s}",
+  ".rlg-btn:hover{background:#ffd76a;transform:translateY(-2px)}.rlg-btn svg{width:18px;height:18px}",
+  ".rlg-btn--navy{background:#0b1530;color:#fff!important;box-shadow:0 14px 28px -16px rgba(11,21,48,.8)}.rlg-btn--navy:hover{background:#1d3470}",
+  // Matt's letter
+  ".rlg-letter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;align-items:start}",
+  ".rlg-letter__hd{position:sticky;top:110px}",
+  ".rlg-letter__bd p{font-size:1.08rem;line-height:1.75;color:#3a322d}",
+  ".rlg-letter__bd p.rlg-drop{font-family:Fraunces,Georgia,serif;font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.45;color:#2b2622}",
+  ".rlg-letter__bd p:last-child{margin-bottom:0}",
+  ".rlg-sign{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:18px 0 0;border-top:1px solid #efe3cf}",
+  ".rlg-sign i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0b1530;color:#f2c14e;font:italic 600 1.4rem/1 Fraunces,Georgia,serif;box-shadow:0 0 0 4px #fbf0dc}",
+  ".rlg-sign b{display:block;font:600 1.2rem/1.2 Fraunces,Georgia,serif;color:#2b2622}",
+  ".rlg-sign small{display:block;margin-top:2px;font-size:.92rem;line-height:1.4;color:#5a5049}",
+  // the family photos, as prints
+  ".rlg-story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:56px 0 0;padding:6px 0 10px}",
+  ".rlg-story__f{margin:0;padding:10px 10px 16px;border-radius:6px;background:#fff;border:1px solid #efe6d8;box-shadow:0 22px 40px -26px rgba(43,38,34,.55),0 2px 6px rgba(43,38,34,.06);transition:transform .25s ease,box-shadow .25s ease}",
+  ".rlg-story__f:nth-child(odd){transform:rotate(-1.3deg)}.rlg-story__f:nth-child(even){transform:rotate(1.1deg) translateY(10px)}",
+  ".rlg-story__f:hover{transform:rotate(0) translateY(-4px);box-shadow:0 30px 50px -26px rgba(43,38,34,.6),0 2px 6px rgba(43,38,34,.06)}",
+  ".rlg-story__f img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#efe7dc}",
+  ".rlg-story__f figcaption{margin:12px 4px 0;font-size:.9rem;line-height:1.5;color:#4a423c}",
+  // the personal note and the feedback line
+  ".rlg-ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:48px 0 0}",
+  ".rlg-ps__c{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:20px;background:#fbf6ec;border:1px solid #efe3cf}",
+  ".rlg-ps__c p{margin:0;font-size:1rem;line-height:1.6}",
+  ".rlg-tile{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#0b1530;color:#f2c14e}",
+  ".rlg-adwrap{max-width:860px;margin:72px auto 0;padding:0 20px;box-sizing:border-box}.rlg-adwrap aside.rtt-ad--lf{margin:0 auto}",
+  // trust
+  ".rlg-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px}",
+  ".rlg-checks li{display:flex;gap:14px;align-items:flex-start}",
+  ".rlg-checks p,.rlg-tiles p,.rlg-nums p{margin:0;font-size:.98rem;line-height:1.6;color:#4a423c}",
+  ".rlg-ck{flex:none;display:grid;place-items:center;width:30px;height:30px;margin-top:1px;border-radius:50%;background:#f2c14e;color:#0b1530}.rlg-ck svg{width:17px;height:17px;stroke-width:2.6}",
+  // how it works
+  ".rlg-how{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:64px;align-items:start}",
+  ".rlg-yt{margin:0}.rlg-yt iframe{display:block;width:100%;height:auto;aspect-ratio:9/16;border:0;border-radius:22px;background:#0b1530}",
+  ".rlg-yt figcaption{margin:12px 0 0;font-size:.92rem;line-height:1.5;color:#5a5049;text-align:center}",
+  ".rlg-phone{position:sticky;top:110px;padding:10px;border-radius:32px;background:#0b1530;box-shadow:0 34px 60px -34px rgba(11,21,48,.85),0 0 0 1px rgba(242,193,78,.35)}",
+  ".rlg-phone figcaption{margin:10px 0 4px;color:rgba(255,255,255,.82)}",
+  ".rlg-steps{counter-reset:rs}",
+  ".rlg-x .rlg-steps>li{position:relative;padding:0 0 34px 72px;counter-increment:rs;font-size:1.02rem;line-height:1.7;color:#4a423c}",
+  ".rlg-steps>li:last-child{padding-bottom:0}",
+  ".rlg-steps>li:before{content:counter(rs);position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#0b1530;color:#f2c14e;font:600 1.25rem/1 Fraunces,Georgia,serif;box-shadow:0 0 0 6px #fff}",
+  ".rlg-steps>li:after{content:'';position:absolute;left:23px;top:48px;bottom:0;width:2px;background:repeating-linear-gradient(#e9d9bb 0 6px,transparent 6px 12px)}",
+  ".rlg-steps>li:last-child:after{display:none}",
+  ".rlg-steps strong{display:block;margin:0 0 4px;padding-top:9px;font:600 1.25rem/1.3 Fraunces,Georgia,serif;color:#2b2622}",
+  // Christmas Eve
+  ".rlg-eve{position:relative;overflow:hidden;padding:64px 56px;border-radius:32px;color:#fff;background:" + [[8, 14], [19, 62], [31, 9], [44, 78], [57, 22], [68, 88], [76, 12], [88, 40], [94, 72], [50, 50], [14, 88], [83, 6]].map(([x, y], i) => `radial-gradient(${i % 3 ? 1.5 : 2}px ${i % 3 ? 1.5 : 2}px at ${x}% ${y}%,rgba(255,255,255,${i % 2 ? ".55" : ".8"}) 50%,transparent 52%)`).join(",") + ",radial-gradient(90% 120% at 100% 0%,rgba(242,193,78,.16) 0%,transparent 55%),radial-gradient(120% 140% at 0% 0%,#1d3470 0%,#0b1530 60%);box-shadow:0 40px 70px -40px rgba(11,21,48,.9)}",
+  ".rlg-eve__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:56px;align-items:center}",
+  ".rlg-eve .rlg-ey{color:#f2c14e}.rlg-x .rlg-eve h2{color:#fff;font-size:clamp(1.9rem,3.8vw,2.9rem)}.rlg-x .rlg-eve h3{margin-top:26px;color:#fff}",
+  ".rlg-x .rlg-eve p,.rlg-x .rlg-eve li{color:rgba(255,255,255,.88)}.rlg-eve p.rlg-eve__l{font-size:1.15rem;line-height:1.6}",
+  ".rlg-x .rlg-eve a:not(.rlg-btn){color:#f2c14e}",
+  ".rlg-x .rlg-eve ul{margin:0 0 26px}.rlg-x .rlg-eve ul li{position:relative;margin:0 0 10px;padding-left:28px}",
+  ".rlg-eve ul li:before{content:'';position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:2px;background:#f2c14e;transform:rotate(45deg)}",
+  ".rlg-eve .rlg-yt iframe{box-shadow:0 0 0 2px rgba(242,193,78,.7),0 0 50px rgba(242,193,78,.28)}.rlg-eve .rlg-yt figcaption{color:rgba(255,255,255,.82)}",
+  // take it with you
+  ".rlg-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}",
+  ".rlg-tiles li{display:flex;gap:18px;align-items:flex-start;padding:28px;border-radius:24px;background:#fff;border:1px solid #efe3cf;box-shadow:0 20px 40px -34px rgba(43,38,34,.55);transition:transform .2s,box-shadow .2s,border-color .2s}",
+  ".rlg-tiles li:hover{transform:translateY(-3px);border-color:#f2c14e;box-shadow:0 26px 44px -30px rgba(43,38,34,.55)}",
+  // at home
+  ".rlg-nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 40px;counter-reset:rn}",
+  ".rlg-nums li{grid-column:span 2;padding-top:18px;border-top:2px solid #0b1530;counter-increment:rn}.rlg-nums li:nth-child(n+4){grid-column:span 3}",
+  ".rlg-nums li:before{content:'0' counter(rn);display:block;margin:0 0 8px;font:italic 600 2rem/1 Fraunces,Georgia,serif;color:#b8443a}",
+  ".rlg-more{margin:40px 0 0;text-align:center}",
+  // at a glance (the page's own section, restyled as a fact sheet)
+  "section#rlg-glance{box-sizing:border-box;max-width:1120px;margin:96px auto 0;padding:0 20px}",
+  "#rlg-glance dl>div:last-child{grid-column:1/-1}#rlg-glance h2{color:#2b2622;margin:0 0 18px;font-size:clamp(1.4rem,2.4vw,1.75rem);line-height:1.2}",
+  "#rlg-glance dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin:0;border-top:2px solid #0b1530}",
+  "#rlg-glance dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:baseline;margin:0;padding:15px 0!important;border:0!important;border-bottom:1px solid #efe3cf!important;border-radius:0!important;background:none!important;box-shadow:none!important}",
+  "#rlg-glance dt{margin:0;font-size:.78rem;color:#5a5049}#rlg-glance dd{font-size:1rem;line-height:1.55}",
+  // the guides
+  "#rlg-hubs #rlg-ctas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:none;margin:0;padding:0}",
+  "#rlg-hubs #rlg-ctas a{position:relative;display:block;padding:20px 22px;border-radius:20px;background:#fbf6ec;border:1px solid #efe3cf;color:#4a423c;font-weight:500;font-size:.98rem;line-height:1.55;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}",
+  "#rlg-hubs #rlg-ctas a b{display:block;margin:0 0 4px;font:600 1.2rem/1.3 Fraunces,Georgia,serif;color:#b8443a}",
+  "#rlg-hubs #rlg-ctas a:hover{transform:translateY(-3px);border-color:#b8443a;box-shadow:0 20px 36px -28px rgba(43,38,34,.6)}",
+  "#rlg-hubs #rlg-ctas a.rlg-feat{display:flex;flex-direction:column;min-height:230px;padding:30px 28px;border:0;border-radius:26px;background:radial-gradient(120% 140% at 0% 0%,#1d3470 0%,#0b1530 62%);color:rgba(255,255,255,.86);box-shadow:0 30px 50px -34px rgba(11,21,48,.9)}",
+  "#rlg-hubs #rlg-ctas a.rlg-feat small{display:block;margin:0 0 10px;font:800 .78rem/1.3 Nunito,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f2c14e}",
+  "#rlg-hubs #rlg-ctas a.rlg-feat b{margin:0 0 8px;font-size:1.6rem;line-height:1.15;color:#fff}",
+  "#rlg-hubs #rlg-ctas a.rlg-feat span{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;font-weight:900;color:#f2c14e}",
+  "#rlg-hubs #rlg-ctas a.rlg-feat span svg{width:18px;height:18px;transition:transform .2s}#rlg-hubs #rlg-ctas a.rlg-feat:hover span svg{transform:translateX(4px)}",
+  "#rlg-hubs #rlg-ctas a.rlg-feat:hover{box-shadow:0 34px 54px -30px rgba(11,21,48,.95),0 0 0 2px #f2c14e}",
+  "#rlg-hubs #rlg-ctas a.shop{background:linear-gradient(180deg,#fff6dc,#fbeecb);border-color:#f2c14e}#rlg-hubs #rlg-ctas a.shop span{display:inline-block;margin-top:8px;font-weight:800;color:#b8443a}",
+  // Squarespace kept empty grid rows and 133px of padding under the last block (Matt: "fix this gap")
+  ".fluid-engine:has(#rlg-hubs){display:block!important}.page-section:has(#rlg-hubs) .content-wrapper{padding-bottom:40px!important}",
+  // tablets
+  "@media(max-width:980px){.rlg-letter{grid-template-columns:1fr}.rlg-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.rlg-letter__hd{position:static}.rlg-panel{padding:40px 32px}.rlg-eve{padding:48px 36px}.rlg-how{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:36px}.rlg-eve__g{grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:32px}.rlg-nums li,.rlg-nums li:nth-child(n+4){grid-column:span 3}.rlg-nums li:last-child{grid-column:span 6}#rlg-glance dl{grid-template-columns:1fr}}",
+  // phones
+  "@media(max-width:760px){section.rlg-x--top,section#rlg-now.rlg-x--top,section#rlg-glance{margin-top:64px;padding:0 16px}.rlg-hd{margin-bottom:26px}",
+  ".rlg-story{display:flex;gap:14px;margin:36px -16px 0;padding:10px 16px 22px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rlg-story::-webkit-scrollbar{display:none}",
+  ".rlg-story__f,.rlg-story__f:nth-child(odd),.rlg-story__f:nth-child(even){flex:0 0 74%;transform:none;scroll-snap-align:center}",
+  ".rlg-ps,.rlg-checks,.rlg-tiles,.rlg-how,.rlg-eve__g{grid-template-columns:1fr}.rlg-ps{margin-top:22px;gap:12px}.rlg-ps__c{padding:18px}",
+  ".rlg-panel{padding:30px 20px;border-radius:24px}.rlg-eve{padding:38px 22px;border-radius:24px}.rlg-checks{gap:22px}",
+  ".rlg-how{gap:30px}.rlg-phone{position:static;max-width:300px;margin:0 auto}.rlg-eve .rlg-yt{max-width:270px;margin:0 auto}",
+  ".rlg-x .rlg-steps>li{padding-left:60px;padding-bottom:28px}.rlg-steps>li:before{width:42px;height:42px;font-size:1.1rem}.rlg-steps>li:after{left:20px;top:42px}.rlg-steps strong{padding-top:7px;font-size:1.15rem}",
+  ".rlg-tiles li{padding:22px 20px;gap:14px}.rlg-nums{grid-template-columns:1fr;gap:26px}.rlg-nums li,.rlg-nums li:nth-child(n+4),.rlg-nums li:last-child{grid-column:auto}",
+  "#rlg-glance dl>div{grid-template-columns:1fr;gap:2px}",
+  "#rlg-hubs #rlg-ctas{grid-template-columns:1fr;gap:12px}#rlg-hubs #rlg-ctas a.rlg-feat{min-height:0;padding:26px 22px}.rlg-btn{width:100%;justify-content:center}}",
+  "@media(prefers-reduced-motion:reduce){.rlg-story__f,.rlg-story__f:nth-child(odd),.rlg-story__f:nth-child(even){transform:none;transition:none}.rlg-btn,.rlg-tiles li,#rlg-hubs #rlg-ctas a,#rlg-hubs #rlg-ctas a.rlg-feat span svg{transition:none;transform:none}}",
+].join("") + "</style>";
+const HD = (ey, id, h2, lead, cls) => `<div class="rlg-hd${cls ? " " + cls : ""}"><span class="rlg-ey">${ey}</span><h2 id="${id}">${h2}</h2>${lead ? `<p class="rlg-lead">${lead}</p>` : ""}</div>`;
 export const LIVE_STORY_HTML = `<section id="rlg-story" class="rlg-x rlg-x--top" aria-labelledby="rlg-story-h">`
+  + `<div class="rlg-letter"><div class="rlg-letter__hd">`
   + `<span class="rlg-ey">From the dad who built it</span>`
   + `<h2 id="rlg-story-h">The story behind Christmas Live</h2>`
-  + `<p>Hi, Matt here, CTO of Rally Takes the Train and creator of Christmas Live. A few months ago I had a crazy idea: a more educational version of Santa's trip around the world on Christmas Eve. It grew into Christmas Live, one live feed of Christmas events from around the world: events that are coming up, events happening right now and events that already happened this year.</p>`
+  + `<div class="rlg-sign"><i aria-hidden="true">M</i><span><b>Matt Cecil</b><small>CTO of Rally Takes the Train and creator of Christmas Live</small></span></div>`
+  + `</div><div class="rlg-letter__bd">`
+  + `<p class="rlg-drop">Hi, Matt here, CTO of Rally Takes the Train and creator of Christmas Live. A few months ago I had a crazy idea: a more educational version of Santa's trip around the world on Christmas Eve.</p>`
+  + `<p>It grew into Christmas Live, one live feed of Christmas events from around the world: events that are coming up, events happening right now and events that already happened this year.</p>`
   + `<p>That means you can see exactly what an event looks like before you go, and if you can't travel to one, you can still experience it from home. On Christmas Eve and Christmas Day, my hope is that families everywhere will travel the world together and relive the best moments of the season, with the grand finale on <a href="/christmas-eve-tracker">Rally's Christmas Eve Express</a>.</p>`
   + `<p>I built Christmas Live with my kids sitting next to me. It has strong parental controls, and before it went live we put it in front of Holden and Clara for hours to make sure it was easy to use and something we would approve of as parents. I also review the videos before they go live on the globe.</p>`
   + `<p>Christmas starts on November 1 in our house, so we are well over a month in, with two Christmas trees up. Christmas Live is built by a family, for families. Here are a few pictures from our own Christmas this year.</p>`
-  + `<div class="rlg-story">`
+  + `</div></div>`
+  + `<div class="rlg-story" role="group" aria-label="Pictures from our own Christmas this year" tabindex="0">`
   + LIVE_IMG("holden-christmas-train-lake-san-marcos", 1200, 1600, "Holden smiling from the window of a red Christmas train decorated with green garland at Lakehouse Winter Wonderland at Lake San Marcos",
     `Our son Holden at <a href="/christmas-events/lakehouse-winter-wonderland-at-lake-san-marcos-ca">Lakehouse Winter Wonderland at Lake San Marcos</a> 2026, on the <a href="/christmas-train-rides">Christmas train</a> he loves riding every year.`)
   + LIVE_IMG("family-lightscape-encinitas", 1200, 1600, "The Cecil family in matching red and green Christmas sweaters inside a tunnel of white lights at Lightscape Encinitas",
@@ -361,108 +494,90 @@ export const LIVE_STORY_HTML = `<section id="rlg-story" class="rlg-x rlg-x--top"
   + LIVE_IMG("matt-content-moderation", 1200, 1596, "Matt on the couch with two laptops next to the Christmas tree, reviewing videos for the globe",
     `Matt, CTO of Rally Takes the Train, doing content moderation before videos go live on the globe.`)
   + `</div>`
-  + `<p>Personal note: my favorite song I listened to while building Christmas Live was We Are the World, the one Michael Jackson wrote with Lionel Richie. Listen to it now on <a href="https://www.amazon.com/music/prime?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">Amazon Music Prime</a> (shameless Amazon Associate plug: we get $3 if you sign up, yay).</p>`
-  + `<p class="rlg-story__fb">If you have any feedback, please email me at <a href="mailto:hello@rallytakesthetrain.com">hello@rallytakesthetrain.com</a>. I'd love to hear your feedback, good or bad.</p>`
-  + `<div class="rlg-sign"><i aria-hidden="true">M</i><span><b>Matt Cecil</b><small>CTO of Rally Takes the Train and creator of Christmas Live</small></span></div>`
-  + `</section>`;
-/* Dec 11 2026, Matt: "keep some of this but i feel like it is spammy, especially with the country links. focus on linking
-   to hubs. let's redesign this page so it tells the story, builds trust, explains how it works, and then has internal
-   links to Christmas trains, Christmas events". New order under the globe (the globe is not touched):
-   the story, Made by parents (trust), How the globe works, At a glance (kept from the page), the Christmas Eve finale,
-   tips, Questions families ask, then one block of hub links. Gone: the city by city list (and its ItemList), the
-   webcams section (its point lives in the trust list and the glance) and What is Christmas Live (the glance, the story
-   and How it works say it). */
-/* Dec 11 2026, Matt: "use these videos on the page to embed". Two YouTube Shorts, privacy-enhanced (youtube-nocookie),
-   lazy, 9:16 and no wider than a phone so they never push the page around. */
-const LIVE_YT = (id, title, cap) => `<figure class="rlg-yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&amp;playsinline=1" title="${title}" width="315" height="560" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>${cap}</figcaption></figure>`;
-const LIVE_YT_CSS = `<style id="rlg-yt-css">.rlg-yt{margin:14px auto 20px;max-width:330px}.rlg-yt iframe{display:block;width:100%;height:auto;aspect-ratio:9/16;border:0;border-radius:16px;background:#0b1530;box-shadow:0 14px 30px -18px rgba(11,21,48,.6)}.rlg-yt figcaption{font-size:.95rem;line-height:1.5;color:#4a423c;margin:8px 2px 0;text-align:center}</style>`;
-// Dec 12 2026, Matt: "remove all emojis". The first argument (the old icon) is ignored.
-const CARD = (ic, t, d) => `<li class="rlg-card"><h3>${t}</h3><p>${d}</p></li>`;
-/* Dec 12 2026, Matt: "make it more authentic and written by me who built it". First person, Matt's voice, only what he has
-   told us is true; no new anecdotes. */
-export const LIVE_TRUST_HTML = `<section id="rlg-trust" class="rlg-x rlg-x--top rlg-panel" aria-labelledby="rlg-trust-h">`
-  + `<span class="rlg-ey">Why I let my own kids use it</span>`
-  + `<h2 id="rlg-trust-h">Made by parents, safe for kids</h2>`
-  + `<p class="rlg-lead">I built Christmas Live for Holden and Clara first, so every rule on it is one I wanted as a dad.</p>`
-  + `<ul class="rlg-cards">`
-  + CARD("🎬", "I review the videos", "A video only reaches the globe when its caption is about Christmas. News and media accounts, store sales and promotions, and anything grown up stay off, and I review the videos myself before they go live.")
-  + CARD("🚩", "One tap takes it down", "If anything ever slips through, Report this video in the player takes it down right away.")
-  + CARD("📍", "Real events, credited", "Every video comes from the public Instagram account of the event that filmed it and is credited to them. It plays right here, so kids never have to leave for Instagram.")
-  + CARD("📺", "Not a webcam, and I won't pretend it is", "You are watching recent videos, refreshed every few minutes all season. The one live broadcast is <a href=\"/christmas-eve-tracker\">Rally's Christmas Eve Express</a> on December 24.")
-  + CARD("🎟️", "Free, with no sign-up", "No account, no app store and nothing to download. Your passport of visited cities saves in your own browser.")
-  + CARD("🧒", "Tested by Holden and Clara", "They spent hours on it before launch, and it only went live once it was easy for them and something we were happy with as parents.")
-  + `</ul></section>`;
+  + `<div class="rlg-ps">`
+  + `<div class="rlg-ps__c"><span class="rlg-tile">${ICON.music}</span><p><b>Personal note:</b> my favorite song I listened to while building Christmas Live was We Are the World, the one Michael Jackson wrote with Lionel Richie. Listen to it now on <a href="https://www.amazon.com/music/prime?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">Amazon Music Prime</a> (shameless Amazon Associate plug: we get $3 if you sign up, yay).</p></div>`
+  + `<div class="rlg-ps__c"><span class="rlg-tile">${ICON.mail}</span><p class="rlg-story__fb">If you have any feedback, please email me at <a href="mailto:hello@rallytakesthetrain.com">hello@rallytakesthetrain.com</a>. I'd love to hear your feedback, good or bad.</p></div>`
+  + `</div></section>`;
+/* Two YouTube Shorts (Matt: "use these videos on the page to embed"), privacy-enhanced (youtube-nocookie) and lazy. */
+const LIVE_YT = (id, title, cap, cls) => `<figure class="rlg-yt${cls ? " " + cls : ""}"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&amp;playsinline=1" title="${title}" width="315" height="560" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>${cap}</figcaption></figure>`;
+const CHECK = (t, d) => `<li><span class="rlg-ck">${ICON.check}</span><div><h3>${t}</h3><p>${d}</p></div></li>`;
+const TILE = (ic, t, d) => `<li><span class="rlg-tile">${ICON[ic]}</span><div><h3>${t}</h3><p>${d}</p></div></li>`;
+const NUM = (t, d) => `<li><h3>${t}</h3><p>${d}</p></li>`;
+/* Matt's voice (Dec 12 2026: "make it more authentic and written by me who built it"): first person, only what he has
+   told us is true. */
+export const LIVE_TRUST_HTML = `<section id="rlg-trust" class="rlg-x rlg-x--top" aria-labelledby="rlg-trust-h"><div class="rlg-panel">`
+  + HD("Why I let my own kids use it", "rlg-trust-h", "Made by parents, safe for kids", "I built Christmas Live for Holden and Clara first, so every rule on it is one I wanted as a dad.")
+  + `<ul class="rlg-checks" role="list">`
+  + CHECK("I review the videos", "A video only reaches the globe when its caption is about Christmas. News and media accounts, store sales and promotions, and anything grown up stay off, and I review the videos myself before they go live.")
+  + CHECK("One tap takes it down", "If anything ever slips through, Report this video in the player takes it down right away.")
+  + CHECK("Real events, credited", "Every video comes from the public Instagram account of the event that filmed it and is credited to them. It plays right here, so kids never have to leave for Instagram.")
+  + CHECK("Not a webcam, and I won't pretend it is", "You are watching recent videos, refreshed every few minutes all season. The one live broadcast is <a href=\"/christmas-eve-tracker\">Rally's Christmas Eve Express</a> on December 24.")
+  + CHECK("Free, with no sign-up", "No account, no app store and nothing to download. Your passport of visited cities saves in your own browser.")
+  + CHECK("Tested by Holden and Clara", "They spent hours on it before launch, and it only went live once it was easy for them and something we were happy with as parents.")
+  + `</ul></div></section>`;
 export const LIVE_HOW_HTML = `<section id="rlg-how" class="rlg-x rlg-x--top" aria-labelledby="rlg-how-h">`
-  + `<span class="rlg-ey">How it works</span>`
-  + `<h2 id="rlg-how-h">How the globe works</h2>`
-  + LIVE_YT_CSS
-  + `<p class="rlg-lead">Here is the short version. Watch the tour, then give it a spin on the globe above.</p>`
+  + HD("How it works", "rlg-how-h", "How the globe works", "Here is the short version. Watch the tour, then give it a spin on the globe above.")
   + `<div class="rlg-how">`
-  + LIVE_YT("IoDVHeMEajg", "What is Christmas Live? A short tour of the live Christmas globe", "What is Christmas Live?")
-  + `<ol class="rlg-steps">`
+  + LIVE_YT("IoDVHeMEajg", "What is Christmas Live? A short tour of the live Christmas globe", "What is Christmas Live?", "rlg-phone")
+  + `<ol class="rlg-steps" role="list">`
   + `<li><strong>Click a city and travel there.</strong> Tap any glowing light, search for a city by name or press Hop on Rally's train and let Rally the corgi carry you from city to city. At each stop he shares a Christmas fact about that city, and every city you visit adds a stamp to your Christmas passport.</li>`
   + `<li><strong>Watch Christmas as it happens.</strong> When an event posts a Christmas video on its public Instagram account, it shows up on the globe and on that city's page within minutes. The newest cities pulse as their videos arrive, and the shaded half of the globe follows the real night side of the Earth right now.</li>`
   + `<li><strong>Preview an event before you go.</strong> This was the part I wanted most as a parent. Events that have not happened yet share video from past years, so you can see the lights, the crowd and the setting before you load everyone into the car.</li>`
   + `<li><strong>Add it to your Christmas plan.</strong> Every video links to that city's guide, with dates, times, prices and the host's own page, so an event you like can go straight onto your family's Christmas plan.</li>`
   + `<li><strong>Come back tomorrow.</strong> New videos arrive every few minutes from late November through the first week of January, and each one stays for three days before making room for new ones.</li>`
   + `</ol></div></section>`;
-/* Dec 11 2026, Matt: "add that you can download it as a desktop app, get browser notifications daily, and download it as a
-   web app on your phone to add to home screen ... add calendar invites too". True to what is built: /rtl-manifest.webmanifest
-   (standalone, icons) makes Install and Add to Home Screen work; the bell and Remind me every day send one notification a
-   day at 6 pm local through Dec 25 (iPhone only from the Home Screen app) or save a daily 6 pm calendar reminder. */
-export const LIVE_APP_HTML = `<section id="rlg-app" class="rlg-x rlg-x--top" aria-labelledby="rlg-app-h">`
-  + `<span class="rlg-ey">Take it with you</span>`
-  + `<h2 id="rlg-app-h">Take Christmas Live with you</h2>`
-  + `<p class="rlg-lead">I wanted it to feel like an app without sending anyone to an app store, so I built it as a web app. Save it once and it opens in its own window with Rally's icon.</p>`
-  + `<ul class="rlg-cards">`
-  + CARD("💻", "On your computer", "In Chrome or Edge, click the install icon at the right end of the address bar, or choose Install from the browser menu. On a Mac in Safari, choose File, then Add to Dock. It then opens from your dock, taskbar or Start menu like any other app.")
-  + CARD("📱", "On your phone's home screen", "On iPhone and iPad, open this page in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Add to Home screen or Install app. It opens full screen, just like an app.")
-  + CARD("🔔", "A notification every day", "Press Get notifications at the top of the page, or Remind me every day under the globe, and allow it when your browser asks. You get one a day at 6:00 pm through December 25 when new videos arrive, and you can turn them off any time. On iPhone and iPad they work from the Home Screen app, so add it there first and press the bell.")
-  + CARD("📅", "Or a calendar invite", "Rather have it in your calendar? Press Remind me every day, or the bell, and choose a calendar reminder. Google Calendar opens ready to save, and Apple Calendar and Outlook get a file to open. It reminds you at 6:00 pm every day until Christmas Day.")
-  + `</ul></section>`;
-export const LIVE_TOP_HTML = LIVE_X_CSS + LIVE_STORY_HTML + LIVE_TRUST_HTML + LIVE_HOW_HTML + LIVE_APP_HTML;
-/* The Christmas Eve finale (Dec 11 2026, Matt: "we are doing a grand finale on Christmas Eve on Rally's Christmas Express
-   ... it is more than just a video, it is an educational resource"). "The first year of Christmas Live" (Matt: "dont use
-   the superlative"). A navy panel like the globe, the preview Short beside it. */
-export const LIVE_FINALE_HTML = `<div class="rlg-eve"><span class="rlg-ey">December 24</span>`
+/* The Christmas Eve finale (Matt: "we are doing a grand finale on Christmas Eve on Rally's Christmas Express ... it is more
+   than just a video, it is an educational resource"; "dont use the superlative"). Navy, like the globe. */
+export const LIVE_FINALE_HTML = `<section id="rlg-eve" class="rlg-x rlg-x--top" aria-labelledby="rlg-finale-h"><div class="rlg-eve"><div class="rlg-eve__g"><div>`
+  + `<span class="rlg-ey">December 24</span>`
   + `<h2 id="rlg-finale-h">The grand finale: Rally's Christmas Eve Express</h2>`
-  + `<div class="rlg-eve__g"><div>`
-  + `<p>This is the first year of Christmas Live, and everything I built leads to Christmas Eve. On December 24, Rally rides his Christmas train around the whole world delivering presents, and you can follow along live on the <a href="/christmas-eve-tracker">Christmas Eve tracker</a> and on YouTube.</p>`
+  + `<p class="rlg-eve__l">This is the first year of Christmas Live, and everything I built leads to Christmas Eve. On December 24, Rally rides his Christmas train around the whole world delivering presents, and you can follow along live on the <a href="/christmas-eve-tracker">Christmas Eve tracker</a> and on YouTube.</p>`
   + `<h3>More than videos: a Christmas lesson about the world</h3>`
   + `<p>I wanted kids to come away knowing a little more about the world. Along the way they can:</p>`
-  + `<ul>`
+  + `<ul role="list">`
   + `<li>learn to say Merry Christmas in more than 100 languages with our <a href="/merry-christmas-in-different-languages">Merry Christmas in 100+ languages guide</a>, and hear how it sounds;</li>`
   + `<li>fill a passport stamp book with every city they visit, climbing from Passenger toward Christmas Legend;</li>`
   + `<li>learn a Christmas fact about every city Rally travels to, on the globe now and on the tracker on December 24.</li>`
   + `</ul>`
-  + `<a class="rlg-btn" href="/christmas-eve-tracker">See the Christmas Eve tracker <span aria-hidden="true">→</span></a>`
+  + `<a class="rlg-btn" href="/christmas-eve-tracker">See the Christmas Eve tracker ${ICON.arrow}</a>`
   + `</div>`
   + LIVE_YT("8sVoLDLMmd8", "Preview of Rally's Christmas Eve Express", "A preview of Rally's Christmas Eve Express.")
-  + `</div></div>`;
-export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x rlg-x--top" aria-labelledby="rlg-finale-h">`
-  + LIVE_FINALE_HTML
-  + `<span class="rlg-ey" style="margin-top:56px">From our house</span>`
-  + `<h2 id="rlg-tips-h">How we use Christmas Live at home</h2>`
-  + `<p class="rlg-lead">We made this for nights at home with our own kids. Here is what works for us.</p>`
-  + `<ul class="rlg-cards">`
-  + CARD("🌙", "Watch when it is evening somewhere", "Tree lightings, markets and parades happen after dark, so new videos come from wherever evening has just fallen. From the United States, Europe's Christmas markets are in full swing during your morning, and American cities fill in from late afternoon on the East Coast through the evening on the West Coast.")
-  + CARD("🛏️", "A trip around the world before bed", "A handful of stops on Rally's train makes a good bedtime trip. Every city adds a stamp to the Christmas passport, kids move up from Passenger toward Christmas Legend, and the passport is still there the next night.")
-  + CARD("🗺️", "Turn it into a geography lesson", "Spin to a country, find it together on a paper map, learn how to say Merry Christmas there, then watch what Christmas looks like in that city. Teachers can pair it with our <a href=\"/for-educators\">free train lesson plans</a>.")
-  + CARD("🎄", "Let the kids pick the outings", "Watch a few previews together, let the kids choose what they want to see in person, and add those events to your Christmas plan. If what they love is far away, look for one close to home with the guides at the bottom of this page.")
-  + CARD("⏰", "Come back every day", "The globe looks different every time you open it. Press Remind me every day or bookmark the page, and on December 24 watch Rally deliver presents around the world.")
+  + `</div></div></section>`;
+/* True to what is built: /rtl-manifest.webmanifest (standalone, icons) makes Install and Add to Home Screen work; the bell
+   and Remind me every day send one notification a day at 6 pm local through Dec 25 (iPhone only from the Home Screen
+   app) or save a daily 6 pm calendar reminder. */
+export const LIVE_APP_HTML = `<section id="rlg-app" class="rlg-x rlg-x--top" aria-labelledby="rlg-app-h">`
+  + HD("Take it with you", "rlg-app-h", "Take Christmas Live with you", "I wanted it to feel like an app without sending anyone to an app store, so I built it as a web app. Save it once and it opens in its own window with Rally's icon.")
+  + `<ul class="rlg-tiles" role="list">`
+  + TILE("computer", "On your computer", "In Chrome or Edge, click the install icon at the right end of the address bar, or choose Install from the browser menu. On a Mac in Safari, choose File, then Add to Dock. It then opens from your dock, taskbar or Start menu like any other app.")
+  + TILE("phone", "On your phone's home screen", "On iPhone and iPad, open this page in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Add to Home screen or Install app. It opens full screen, just like an app.")
+  + TILE("bell", "A notification every day", "Press Get notifications at the top of the page, or Remind me every day under the globe, and allow it when your browser asks. You get one a day at 6:00 pm through December 25 when new videos arrive, and you can turn them off any time. On iPhone and iPad they work from the Home Screen app, so add it there first and press the bell.")
+  + TILE("calendar", "Or a calendar invite", "Rather have it in your calendar? Press Remind me every day, or the bell, and choose a calendar reminder. Google Calendar opens ready to save, and Apple Calendar and Outlook get a file to open. It reminds you at 6:00 pm every day until Christmas Day.")
   + `</ul></section>`;
-/* The one block of internal links, at the end: the hubs only (Christmas events, Christmas trains in the US and in
-   Europe first, as Matt asked), no city or country lists. It keeps the page's own card styling (#rlg-ctas, .shop). */
+// under the globe, in order: the letter, why it is safe, how it works, Christmas Eve, take it with you
+export const LIVE_TOP_HTML = LIVE_X_CSS + LIVE_STORY_HTML + LIVE_TRUST_HTML + LIVE_HOW_HTML + LIVE_FINALE_HTML + LIVE_APP_HTML;
+// in place of the old city list (#rlg-now): how the family uses it
+export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x rlg-x--top" aria-labelledby="rlg-tips-h"><div class="rlg-panel">`
+  + HD("From our house", "rlg-tips-h", "How we use Christmas Live at home", "We made this for nights at home with our own kids. Here is what works for us.")
+  + `<ol class="rlg-nums" role="list">`
+  + NUM("Watch when it is evening somewhere", "Tree lightings, markets and parades happen after dark, so new videos come from wherever evening has just fallen. From the United States, Europe's Christmas markets are in full swing during your morning, and American cities fill in from late afternoon on the East Coast through the evening on the West Coast.")
+  + NUM("A trip around the world before bed", "A handful of stops on Rally's train makes a good bedtime trip. Every city adds a stamp to the Christmas passport, kids move up from Passenger toward Christmas Legend, and the passport is still there the next night.")
+  + NUM("Turn it into a geography lesson", "Spin to a country, find it together on a paper map, learn how to say Merry Christmas there, then watch what Christmas looks like in that city. Teachers can pair it with our <a href=\"/for-educators\">free train lesson plans</a>.")
+  + NUM("Let the kids pick the outings", "Watch a few previews together, let the kids choose what they want to see in person, and add those events to your Christmas plan. If what they love is far away, look for one close to home with the guides at the bottom of this page.")
+  + NUM("Come back every day", "The globe looks different every time you open it. Press Remind me every day or bookmark the page, and on December 24 watch Rally deliver presents around the world.")
+  + `</ol>`
+  + `<p class="rlg-more"><a class="rlg-btn rlg-btn--navy" href="#rlg-top">Back to the globe ${ICON.up}</a></p>`
+  + `</div></section>`;
+/* The one block of internal links, at the end: hubs only, no city or country lists (Matt: "focus on linking to hubs").
+   Christmas events and the two Christmas train hubs lead, as he asked. */
+const FEAT = (href, tag, t, d) => `<a class="rlg-feat" href="${href}"><small>${tag}</small><b>${t}</b>${d}<span>Explore ${ICON.arrow}</span></a>`;
 const HUB = (href, t, d, shop) => `<a href="${href}"${shop ? ' class="shop"' : ""}><b>${t}</b>${d}</a>`;
 export const LIVE_HUBS_HTML = `<section id="rlg-hubs" class="rlg-x rlg-x--top" aria-labelledby="rlg-hubs-h">`
-  + `<style id="rlg-hubs-css">/* Dec 12 2026, Matt: "fix this gap": the Squarespace block grid kept empty rows (74px) and the section its bottom padding (133px) under the hub cards */.fluid-engine:has(#rlg-hubs){display:block!important}.page-section:has(#rlg-hubs) .content-wrapper{padding-bottom:24px!important}#rlg-hubs{max-width:1240px;margin:48px auto 0;padding:0 16px;box-sizing:border-box}#rlg-hubs>h2,#rlg-hubs>p{max-width:828px;margin-left:auto;margin-right:auto}#rlg-hubs #rlg-ctas{margin:18px auto 0;max-width:1120px;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){#rlg-hubs #rlg-ctas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#rlg-hubs #rlg-ctas{grid-template-columns:1fr}}</style>`
-  + `<span class="rlg-ey" style="text-align:center">Keep exploring</span>`
-  + `<h2 id="rlg-hubs-h" style="text-align:center">Plan your own Christmas outings</h2>`
-  + `<p style="text-align:center">Found something your kids loved on the globe? These are the guides we use to plan our own family's Christmas outings.</p>`
+  + HD("Keep exploring", "rlg-hubs-h", "Plan your own Christmas outings", "Found something your kids loved on the globe? These are the guides we use to plan our own family's Christmas outings.", "rlg-hd--c")
   + `<nav id="rlg-ctas" aria-label="Christmas guides from Rally">`
-  + HUB("/christmas-events-for-kids", "Christmas events near you", "Tree lightings, light shows, parades and Santa visits, checked against the hosts.")
-  + HUB("/christmas-train-rides", "Christmas train rides", "Santa trains and holiday train rides across the United States, with dates and prices.")
-  + HUB("/christmas-trains-europe", "Christmas trains in Europe", "Santa trains and Christmas market rides in France, Germany, Austria, Switzerland and Italy.")
+  + FEAT("/christmas-events-for-kids", "Near you", "Christmas events near you", "Tree lightings, light shows, parades and Santa visits, checked against the hosts.")
+  + FEAT("/christmas-train-rides", "All aboard", "Christmas train rides", "Santa trains and holiday train rides across the United States, with dates and prices.")
+  + FEAT("/christmas-trains-europe", "Across the Atlantic", "Christmas trains in Europe", "Santa trains and Christmas market rides in France, Germany, Austria, Switzerland and Italy.")
   + HUB("/christmas-eve-tracker", "Rally's Christmas Eve Express", "Watch Rally deliver presents around the world, live on December 24.")
   + HUB("/merry-christmas-in-different-languages", "Say Merry Christmas", "Learn to say it in 100+ languages, then find it on the globe.")
   + HUB("/corgi-childrens-book", "The book behind it all", "Rally Takes the Train, the corgi picture book by Kelsey Cecil that inspired Christmas Live.")
@@ -494,7 +609,21 @@ const LIVE_ADD_FAQ = [
   ["Can I share a city with family and friends?", "Yes. Press Share to send a link to any city, or save a story image to post on Instagram, TikTok or Snapchat. You can also press Bookmark this page to come back easily."],
   ["What languages is Christmas Live in?", "Seven: English, French, German, Spanish, Italian, Dutch and Portuguese."],
 ];
-const LIVE_FAQ_CSS = `<style id="rlg-faq-css">#rlg-about .rlg-faq{margin:0 0 10px;border:1px solid #efe3cf;border-radius:14px;background:#fbf6ec;transition:background .2s,box-shadow .2s}#rlg-about .rlg-faq[open]{background:#fff;box-shadow:0 10px 24px -18px rgba(43,38,34,.45)}#rlg-about .rlg-faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;list-style:none;cursor:pointer;border-radius:14px}#rlg-about .rlg-faq summary::-webkit-details-marker{display:none}#rlg-about .rlg-faq summary h3{margin:0;font-family:Fraunces,Georgia,serif;font-size:1.1rem;font-weight:600;line-height:1.35;color:#2b2622}#rlg-about .rlg-faq summary:hover h3{color:#b8443a}#rlg-about .rlg-faq summary:after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#b8443a;color:#fff;font:800 1.15rem/1 Nunito,system-ui,sans-serif;transition:transform .2s}#rlg-about .rlg-faq[open] summary:after{content:"\\2212"}#rlg-about .rlg-faq summary:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}#rlg-about .rlg-faq>p{margin:0;padding:0 16px 16px}#rlg-about h2+style+.rlg-faq{margin-top:16px}@media(prefers-reduced-motion:reduce){#rlg-about .rlg-faq,#rlg-about .rlg-faq summary:after{transition:none}}</style>`;
+const LIVE_FAQ_CSS = '<style id="rlg-faq-css">' + [
+  "section#rlg-about{box-sizing:border-box;max-width:900px;margin:96px auto 0;padding:0 20px}",
+  "#rlg-about h2{color:#2b2622;margin:0 0 26px;font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.12;letter-spacing:-.01em;text-align:center}",
+  "#rlg-about .rlg-faq{margin:0;border-bottom:1px solid #efe3cf}#rlg-about h2+style+.rlg-faq{border-top:2px solid #0b1530}",
+  "#rlg-about .rlg-faq summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:48px;padding:18px 4px;list-style:none;cursor:pointer}",
+  "#rlg-about .rlg-faq summary::-webkit-details-marker{display:none}",
+  "#rlg-about .rlg-faq summary h3{margin:0;font-family:Fraunces,Georgia,serif;font-size:1.2rem;font-weight:600;line-height:1.35;color:#2b2622;transition:color .15s}",
+  "#rlg-about .rlg-faq summary:hover h3,#rlg-about .rlg-faq[open] summary h3{color:#b8443a}",
+  "#rlg-about .rlg-faq summary:after{content:'+';flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid #b8443a;color:#b8443a;font:700 1.25rem/1 Nunito,system-ui,sans-serif;transition:background .15s,color .15s}",
+  "#rlg-about .rlg-faq[open] summary:after{content:'\u2212';background:#b8443a;color:#fff}",
+  "#rlg-about .rlg-faq summary:focus-visible{outline:3px solid #b8443a;outline-offset:2px;border-radius:8px}",
+  "#rlg-about .rlg-faq>p{margin:0;padding:0 54px 22px 4px;font-size:1.03rem;line-height:1.7;color:#4a423c}",
+  "@media(max-width:760px){section#rlg-about{margin-top:64px;padding:0 16px}#rlg-about .rlg-faq>p{padding-right:8px}#rlg-about .rlg-faq summary h3{font-size:1.08rem}}",
+  "@media(prefers-reduced-motion:reduce){#rlg-about .rlg-faq summary h3,#rlg-about .rlg-faq summary:after{transition:none}}",
+].join("") + "</style>";
 const cutBlock = (s, tag, id) => {
   const i = s.indexOf(`<${tag} id="${id}"`);
   if (i < 0) return [s, ""];
@@ -511,7 +640,15 @@ const cutBlock = (s, tag, id) => {
 export const LIVE_INTRO_P = `<p>See any Christmas event before you go, so you know exactly what to expect, and if you can't make it there, watch it as it happens from home, with new videos arriving within minutes. Every golden light on the globe is a city sharing Christmas this season: tree lightings, Christmas markets, parades and Santa visits. On Christmas Eve and Christmas Day, explore how the whole world celebrates with Rally the corgi, and follow <a href="/christmas-eve-tracker">Rally's Christmas Eve Express</a> live on December 24. <a href="#rlg-story">Built by parents</a>, with strong parental controls, and free on any phone, tablet or computer with nothing to download. P.S. It is a great thing for kids to watch while they are out of school on Christmas break.</p>`;
 /* Dec 12 2026, Matt: "make it pop and impactful". Four highlights under the intro, always visible (the paragraph itself
    is clamped behind Read more on phones), in the site's cream, navy and red. A plain list, so screen readers hear four items. */
-export const LIVE_INTRO_HI = `<style id="rlg-hi-css">#rlg-top .rlg-hi{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:860px;margin:18px auto 4px;padding:0;list-style:none}#rlg-top .rlg-hi a{color:inherit!important;text-decoration:underline;text-decoration-color:#b8443a;text-underline-offset:3px}#rlg-top .rlg-hi a:hover{color:#b8443a!important}#rlg-top .rlg-hi a:focus-visible{outline:3px solid #f2c14e;outline-offset:3px;border-radius:6px}#rlg-top .rlg-hi li{text-align:left;display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 18px;border-radius:999px;background:#fbf6ec;border:1px solid #efe3cf;color:#0b1530;font:800 .95rem/1.25 Nunito,system-ui,sans-serif;box-shadow:0 8px 18px -16px rgba(43,38,34,.6)}@media(max-width:600px){#rlg-top .rlg-hi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 4px}#rlg-top .rlg-hi li{padding:9px 12px;justify-content:center;text-align:center;border-radius:16px;font-size:.86rem}}</style>`
+export const LIVE_INTRO_HI = '<style id="rlg-hi-css">' + [
+  "#rlg-top .rlg-hi{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin:22px auto 6px;padding:0;list-style:none}",
+  "#rlg-top .rlg-hi li{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 18px 10px 14px;border-radius:999px;background:#fff;border:1px solid #efe3cf;color:#0b1530;font:800 .95rem/1.25 Nunito,system-ui,sans-serif;text-align:left;box-shadow:0 10px 22px -18px rgba(43,38,34,.7)}",
+  "#rlg-top .rlg-hi li:before{content:'';flex:none;width:9px;height:9px;border-radius:2px;background:#f2c14e;transform:rotate(45deg)}",
+  "#rlg-top .rlg-hi a{display:inline-block;padding:4px 0;margin:-4px 0;color:inherit!important;text-decoration:underline;text-decoration-color:#b8443a;text-underline-offset:3px}#rlg-top .rlg-hi a:hover{color:#b8443a!important}",
+  "#rlg-top .rlg-hi a:focus-visible{outline:3px solid #b8443a;outline-offset:3px;border-radius:6px}",
+  "@media(min-width:900px){#rlg-top .rlg-hi{flex-wrap:nowrap;gap:8px}#rlg-top .rlg-hi li{padding:9px 14px 9px 12px;font-size:.88rem;white-space:nowrap}}",
+  "@media(max-width:600px){#rlg-top .rlg-hi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 6px}#rlg-top .rlg-hi li{padding:10px 12px;border-radius:16px;font-size:.86rem}}",
+].join("") + "</style>"
   + `<ul class="rlg-hi" aria-label="What you can do on Christmas Live">`
   + `<li>Preview events before you go</li>`
   + `<li>Watch from home as it happens</li>`
@@ -554,14 +691,14 @@ export function liveBelow(html) {
   [out, glance] = cutBlock(out, "section", "rlg-glance");
   const ctas = out.indexOf('<nav id="rlg-ctas"');
   if (ctas > 0) out = cutBlock(out, "nav", "rlg-ctas")[0];
-  // 3. under the globe: the story, the trust list, How the globe works, then the glance
-  const top = LIVE_TOP_HTML + glance;
-  if (ctas > 0) out = out.slice(0, ctas) + top + out.slice(ctas);
-  else out = out.replace(LIVE_BELOW_HTML, top + LIVE_BELOW_HTML);
+  // 3. under the globe: the letter, trust, How it works, Christmas Eve, take it with you; the glance goes after the tips
+  if (ctas > 0) out = out.slice(0, ctas) + LIVE_TOP_HTML + out.slice(ctas);
+  else out = out.replace(LIVE_BELOW_HTML, LIVE_TOP_HTML + LIVE_BELOW_HTML);
+  out = out.replace(LIVE_BELOW_HTML, LIVE_BELOW_HTML + glance);
   // 3b. the Audible and Prime cards (LIVE_AD_HTML), moved from the top of the page: between Matt's story and the rest
   if (!out.includes('id="rtt-live-ad"')) {
     const st = out.indexOf('<section id="rlg-story"'), se = st > 0 ? out.indexOf("</section>", st) : -1;
-    if (se > 0) out = out.slice(0, se + 10) + '<div class="rlg-adwrap" style="max-width:860px;margin:48px auto 0;padding:0 16px;box-sizing:border-box"><style>.rlg-adwrap aside.rtt-ad--lf{margin:0 auto}</style>' + LIVE_AD_HTML + "</div>" + out.slice(se + 10);
+    if (se > 0) out = out.slice(0, se + 10) + '<div class="rlg-adwrap">' + LIVE_AD_HTML + "</div>" + out.slice(se + 10);
   }
   // 4. the FAQ section: new heading, its two intro paragraphs go (How the globe works covers them), the repeated FAQs go
   const a = out.indexOf('id="rlg-about"');
