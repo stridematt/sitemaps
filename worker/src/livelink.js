@@ -522,8 +522,23 @@ export function liveIntro(html) {
   if (out.includes(LIVE_INTRO_P)) return out;
   return out.replace(/(<header id="rlg-top">\s*<h1>[\s\S]*?<\/h1>\s*)<p>[\s\S]*?<\/p>/, (m, head) => head + LIVE_INTRO_P + LIVE_INTRO_HI);
 }
+/* Dec 12 2026, Matt: "update the SEO title and description for this page based on what is going to get the best results
+   and what it is". Title (60 characters) keeps the words people search ("watch Christmas live around the world") and the
+   page's H1, and adds who it is for. Description (151) says what it is: preview before you go, watch from home, what
+   you see, built by parents, free. Set here so <title>, og, twitter and itemprop all match; Squarespace's own SEO
+   fields should say the same. */
+export const LIVE_SEO_TITLE = "Watch Christmas Live Around the World (2026) | Free for Kids";
+export const LIVE_SEO_DESC = "Preview Christmas events before you go or watch from home: tree lightings, markets, parades and Santa visits worldwide. Built by parents. Free, no app.";
+export function liveMeta(html) {
+  let out = String(html);
+  const T = esc(LIVE_SEO_TITLE), D = esc(LIVE_SEO_DESC);
+  out = out.replace(/<title>[^<]*<\/title>/, `<title>${T}</title>`);
+  out = out.replace(/(<meta (?:property="og:title"|name="twitter:title"|itemprop="name") content=")[^"]*(")/g, `$1${T}$2`);
+  out = out.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")[^"]*(")/g, `$1${D}$2`);
+  return out;
+}
 export function liveBelow(html) {
-  let out = liveIntro(html);
+  let out = liveIntro(liveMeta(html));
   if (out.includes('id="rlg-trust-h"')) return out;
   // 1. the bare city list (#rlg-now) becomes the finale and the tips
   const h = out.indexOf('id="rlg-now-h"');
