@@ -1,7 +1,7 @@
 // The retired Christmas history section (Dec 11 2026): every URL in it redirects to the events hub, it leaves the
 // sitemaps, and links to it are taken out of served pages. Run: node test/history.test.mjs
 import assert from 'node:assert/strict';
-import { isHistoryPath, dropHistoryLinks, historyLinksOff, dropEveFromSitemap, trainHubCardHtml, trainHubCard } from '../src/index.js';
+import { isHistoryPath, dropHistoryLinks, historyLinksOff, dropEveFromSitemap, trainHubCardHtml, trainHubCard, isBreedPath } from '../src/index.js';
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok  ', name); };
@@ -42,6 +42,17 @@ t('the train rides hub swaps its Christmas Events card for Christmas Trains in E
   assert.ok(o.includes('href="/christmas-trains-europe"') && o.includes('Christmas Trains in Europe') && !o.includes('Beyond the train'), o);
   assert.ok(o.includes('/train-museums') && o.includes('<a href="/christmas-events-for-kids">Christmas events near you</a>'), 'other links stay');
   assert.equal(trainHubCardHtml(o), o);
+});
+t('the 23 breed posts redirect, leave every sitemap and lose their links; the dogs pages stay', () => {
+  for (const p of ['/blog/can-i-bring-my-golden-retriever-on-the-train', '/blog/can-i-bring-my-yorkie-on-the-train/']) assert.equal(isBreedPath(p), true, p);
+  for (const p of ['/dogs-on-trains', '/blog/dogs-on-caltrain', '/blog/big-dogs-on-amtrak', '/blog/can-i-bring-my-dog-to-the-zoo']) assert.equal(isBreedPath(p), false, p);
+  const u = p => '<url><loc>https://www.rallytakesthetrain.com' + p + '</loc></url>\n';
+  const held = [];
+  const out = dropEveFromSitemap('<urlset>\n' + u('/blog/can-i-bring-my-husky-on-the-train') + u('/blog/dogs-on-caltrain') + '</urlset>', held);
+  assert.ok(!out.includes('can-i-bring-my-husky') && out.includes('/blog/dogs-on-caltrain'));
+  assert.deepEqual(held, []);
+  const html = '<tr><td><a href="/blog/can-i-bring-my-husky-on-the-train">Husky</a></td><td>maybe</td></tr><a href="/blog/dogs-on-caltrain">Caltrain</a>';
+  assert.equal(dropHistoryLinks(html), '<tr><td>Husky</td><td>maybe</td></tr><a href="/blog/dogs-on-caltrain">Caltrain</a>');
 });
 t('the section leaves the sitemap Google reads and is listed nowhere', () => {
   const u = p => '<url><loc>https://www.rallytakesthetrain.com' + p + '</loc></url>\n';

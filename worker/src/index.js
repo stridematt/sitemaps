@@ -10997,7 +10997,7 @@ function dropEveFromSitemap(xml, held) {
        676 left in /sitemap0.xml: US town pages that now 301 to their guides and rest-of-world pages held by
        sectionNoGoogle (dropHeldFromSitemap only knows the pages in the counts lists). Redirecting towns leave every
        file; held pages go to the Bing list. */
-    if (isHistoryPath(p)) return "";   // the retired Christmas history section redirects: listed nowhere
+    if (isHistoryPath(p) || isBreedPath(p)) return "";   // the retired Christmas history section and the breed posts redirect: listed nowhere
     const ce = /^\/christmas-events\//.test(p);
     if (ce) { const q = p.replace(/\/$/, ""); if (held && !(RTT_REDIRECTS[q] || RTT_REDIRECTS_DUP2[q] || RTT_GUARDED[q])) held.push(p); return ""; }
     if (!isEveSection(p) && !isGuideWeekend(p) && !isThinArchive(p)) return block;   // guide weekend pages (weekendNoGoogle) and thin archives leave Google's files too
@@ -11015,7 +11015,6 @@ function isThinArchive(path) {
   const p = String(path || "").split(/[?#]/)[0];
   return /\/(?:tag|category)\/[^/]+\/?$/.test(p) || /^\/[a-z]+(?:-[a-z]+)*-events-1\/?$/.test(p) || /\/blog-post-title-[a-z0-9-]+\/?$/.test(p)
     || /^\/merry-christmas(?:\/[^/]+)?\/?$/.test(p)
-    || /^\/blog\/can-i-bring-my-[a-z0-9-]+-on-the-train\/?$/.test(p)
     || isEuTrainPage(p);
 }
 /* Dec 11 2026 (Matt: "deindex all pages under this hub: Christmas Trains in Europe, keep the hub" and "deindex Santa
@@ -11043,6 +11042,13 @@ export { isThinArchive };
    sitemap, and every link to them is taken out of the pages as they are served: the footer item (code injection block
    rtt-ft-bf), the hub's "City by city" card and any link inside a sentence (the words stay, the link goes). */
 var HISTORY_TO = "/christmas-events-for-kids";
+/* Dec 11 2026 (Matt: "301 the 23 breed pages to /dogs-on-trains"): the "Can I bring my <breed> on the train?" posts were
+   held out of Google on Dec 11 (one page with the breed swapped); now they answer a permanent redirect to the Dogs on
+   Trains hub, leave every sitemap, and links to them keep their words without the link (dropHistoryLinks). */
+var BREED_TO = "/dogs-on-trains";
+function isBreedPath(path) { return /^\/blog\/can-i-bring-my-[a-z0-9-]+-on-the-train\/?$/.test(String(path || "").split(/[?#]/)[0]); }
+__name(isBreedPath, "isBreedPath");
+export { isBreedPath };
 function isHistoryPath(path) { return /^\/christmas-history(?:-for-kids)?(?:\/[^?#]*)?$/i.test(String(path || "").split(/[?#]/)[0]); }
 __name(isHistoryPath, "isHistoryPath");
 var HISTORY_HREF = `href=["'](?:https://www\\.rallytakesthetrain\\.com)?/christmas-history[^"'#?]*(?:[?#][^"']*)?["']`;
@@ -11056,6 +11062,8 @@ function dropHistoryLinks(html) {
      page] until we have time to expand on it next year"): the footer's Santa Trains in the UK (santauk) and Christmas
      Trains in Europe (eutrains) items go. The hubs stay live and indexed; /christmas-train-rides links Europe (trainHubCard). */
   if (/data-k="(?:santauk|eutrains)"/.test(out)) out = out.replace(/<li\b[^>]*>\s*<a\b[^>]*data-k="(?:santauk|eutrains)"[^>]*>[\s\S]*?<\/a>\s*<\/li>\s*/g, "");
+  // links to the redirected breed posts keep their words, lose the link
+  if (out.includes("/can-i-bring-my-")) out = out.replace(/<a\b[^>]*href=["'](?:https:\/\/www\.rallytakesthetrain\.com)?\/blog\/can-i-bring-my-[a-z0-9-]+-on-the-train\/?(?:[?#][^"']*)?["'][^>]*>([\s\S]*?)<\/a>/g, "$1");
   if (!out.includes("/christmas-history")) return out;
   // a list item that is only the link (footer and nav lists)
   out = out.replace(new RegExp(`<li\\b[^>]*>\\s*<a\\b[^>]*${HISTORY_HREF}[^>]*>[\\s\\S]*?<\\/a>\\s*<\\/li>\\s*`, "g"), "");
@@ -13208,6 +13216,7 @@ var index_default = {
       }
       // Dec 11 2026: the retired Christmas history section goes to the events hub
       if (isHistoryPath(du.pathname) && (request.method === "GET" || request.method === "HEAD")) return new Response(null, { status: 301, headers: { location: new URL(HISTORY_TO, du.origin).toString(), "cache-control": "public, max-age=3600", "x-rtt-redirect": "history" } });
+      if (isBreedPath(du.pathname) && (request.method === "GET" || request.method === "HEAD")) return new Response(null, { status: 301, headers: { location: new URL(BREED_TO, du.origin).toString(), "cache-control": "public, max-age=3600", "x-rtt-redirect": "breed" } });
       // merged duplicate pages: a permanent redirect to the page that stays (the sitemap job drops redirecting URLs)
       { const to = RTT_REDIRECTS[du.pathname.replace(/\/$/, "")];
         if (to && (request.method === "GET" || request.method === "HEAD")) return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600" } }); }
