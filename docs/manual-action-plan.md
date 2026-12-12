@@ -58,6 +58,22 @@ cloaking, because every crawler and visitor gets the same content.)
    The list is cut at `MAX_SITEMAP_URLS`; if anything is cut, split the Bing list into two files.
 9. **Affiliate links.** The Audible and Prime cards on the guides carry `rel="sponsored"`.
 
+### Site scan (Dec 11 2026, PR #1147)
+
+A live scan of every sitemap Google reads (3,481 URLs, about 150 pages sampled across 74 sections) found, and #1147 holds
+out of Google only (Bing keeps them):
+
+- 676 `/christmas-events/` URLs still listed in `/sitemap0.xml` (redirecting US towns and held rest-of-world pages).
+  Google's files now list nothing in that folder.
+- About 567 Squarespace tag and category archives (`isThinArchive`, `held:thin`).
+- 16 empty `/<state>-events-1` collection copies.
+- 3 Squarespace template placeholder posts in `/merry-christmas/` (`blog-post-title-*`). Delete them in Squarespace.
+- The 107 Merry Christmas language pages and their A to Z index `/merry-christmas` (Matt: "keep only the hub indexed").
+  `/merry-christmas-in-different-languages` stays indexed.
+
+Healthy, left indexed: blog, museums, train rides, gift guides, lessons, trips, international train pages, state guides
+(85 to 99% unique, 1,000 to 4,500 words). Matt reviewed the autopilot state guides (step 6 done).
+
 ### While the request is pending
 
 10. **No third reconsideration request** until Google answers the second.
