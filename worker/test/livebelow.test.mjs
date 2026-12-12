@@ -3,7 +3,7 @@
 // Order under the globe: story, trust, How the globe works, at a glance, finale, tips, questions, hub links.
 // Run: node test/livebelow.test.mjs
 import assert from 'node:assert/strict';
-import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
+import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, liveMeta, LIVE_SEO_TITLE, LIVE_SEO_DESC, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
 
 const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
 const findQ = 'Tap a star on the globe or pick a city from the list, then follow the link to that city\'s guide.';
@@ -155,6 +155,15 @@ t('the winter break question links the museums and the Amtrak trips, and its sch
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
   assert.ok(sec.includes('<h3>Can my kids watch Christmas Live over winter break?</h3>') && sec.includes('href="/train-museums"') && sec.includes('href="/train-trips-with-kids"'));
   assert.ok(!/verified train museums/i.test(out));
+});
+t('SEO title and description: lengths, and every title and description tag says the same', () => {
+  assert.ok(LIVE_SEO_TITLE.length <= 60 && LIVE_SEO_DESC.length <= 155 && LIVE_SEO_DESC.length >= 120);
+  const head = '<head><title>Old</title><meta name="description" content="old" /><meta property="og:title" content="Old"/><meta property="og:description" content="old"/><meta name="twitter:title" content="Old"/><meta name="twitter:description" content="old"/><meta itemprop="name" content="Old"/><meta itemprop="description" content="old"/></head>';
+  const o = liveMeta(head);
+  assert.equal((o.match(/Watch Christmas Live Around the World \(2026\) \| Free for Kids/g) || []).length, 4);
+  assert.equal((o.match(/Preview Christmas events before you go/g) || []).length, 4);
+  assert.ok(!/Old|old/.test(o.replace(/<[^>]*(title|name|property|itemprop)=?/g, '')) && liveMeta(o) === o);
+  assert.ok(!/[–—!]|magic/i.test(LIVE_SEO_TITLE + LIVE_SEO_DESC));
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);
