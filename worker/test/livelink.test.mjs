@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml, homeFind, homeLine } from "../src/livelink.js";
+import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml, homeFind, homeLine, LIVE_AD_HTML } from "../src/livelink.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const G = globeIndex({ cities: [
   { hub: "encinitas-ca", city: "Encinitas", lat: 33.04, lng: -117.29, n: 3 }, { hub: "del-mar-ca", city: "Del Mar", lat: 32.96, lng: -117.27, n: 5 },
@@ -81,14 +81,17 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
   assert.equal(liveGifts(o), o, "once");
   assert.equal(liveGifts("<html><body><p>x</p></body></html>"), "<html><body><p>x</p></body></html>", "no header: untouched");
 });
-// Dec 11 2026 (Matt): the guides' Audible card between the gift card and the globe, where the Google ad was (Dec 9)
+// Dec 11 2026 (Matt): the guides' Audible card. Dec 12 2026 (Matt: "take the two ads at top and put them between the two
+// main sections"): liveGifts no longer adds it at the top; liveBelow puts it after Matt's story (test/livebelow.test.mjs).
+// Here the block is checked on its own, after the gift card and the globe.
 {
   const { JSDOM } = await import("jsdom");
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
-  const o = liveGifts(pg);
-  t("Christmas Live: the Audible card sits between the gift card and the globe, before the gift card's script", () => {
-    assert.match(o, /<\/aside>\n<style id="rtt-live-ad-css">[\s\S]*?<\/style>\n<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Amazon deals: Audible and a free Prime trial"><a class="rtt-au" aria-label="Audible deal: 4 months of Audible Standard for \$0\.99 a month plus a \$20 Audible bonus \(opens Amazon in a new tab\)" data-book-ad="audible" href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">/);
+  assert.ok(!liveGifts(pg).includes('id="rtt-live-ad"'), "no longer at the top of the page");
+  const o = liveGifts(pg).replace("</body>", LIVE_AD_HTML + "</body>");
+  t("Christmas Live: the Audible and Prime cards, one block, named by their visible words", () => {
+    assert.match(o, /<style id="rtt-live-ad-css">[\s\S]*?<\/style>\n<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Amazon deals: Audible and a free Prime trial"><a class="rtt-au" data-book-ad="audible" href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">/);
     assert.equal(o.split('id="rtt-live-ad"').length, 2, "once");
     assert.ok(!/adsbygoogle|8923300643/.test(o), "no Google ad in this spot any more");
     assert.equal((o.match(/href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20"/g) || []).length, 1, "the link carries tag=rallytakesthe-20 and nothing else");

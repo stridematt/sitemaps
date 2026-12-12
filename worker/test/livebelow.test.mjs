@@ -3,7 +3,7 @@
 // Order under the globe: story, trust, How the globe works, at a glance, finale, tips, questions, hub links.
 // Run: node test/livebelow.test.mjs
 import assert from 'node:assert/strict';
-import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P } from '../src/livelink.js';
+import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
 
 const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
 const findQ = 'Tap a star on the globe or pick a city from the list, then follow the link to that city\'s guide.';
@@ -36,7 +36,7 @@ const at = (s) => { const i = out.indexOf(s); assert.ok(i >= 0, s); return i; };
 t('the globe and everything above it are byte for byte the same', () => {
   const b = page.indexOf('<body>'), cut = page.indexOf('<nav id="rlg-ctas"'), ob = out.indexOf('<body>');
   assert.equal(out.slice(ob, ob + (cut - b)), page.slice(b, cut));   // the schema in <head> changes on purpose
-  assert.ok(out.includes(globe + LIVE_TOP_HTML + glance), 'story, trust and How it works right under the globe, then the glance');
+  assert.ok(out.includes(globe + LIVE_X_CSS + LIVE_STORY_HTML) && out.includes(LIVE_TRUST_HTML + LIVE_HOW_HTML + LIVE_APP_HTML + glance), 'story right under the globe; trust, How it works and the app, then the glance');
 });
 t('the order: story, trust, how it works, glance, finale, tips, questions, hub links', () => {
   const order = ['rlg-story-h', 'rlg-trust-h', 'rlg-how-h', 'rlg-app-h', 'rlg-glance-h', 'rlg-finale-h', 'rlg-tips-h', 'rlg-about-h', 'rlg-hubs-h'].map((id) => at('id="' + id + '"'));
@@ -68,7 +68,7 @@ t('the FAQPage schema matches the visible questions and answers, in order', () =
   const ld = JSON.parse(out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const f = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity;
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
-  const visible = [...sec.matchAll(/<h3>([^<]+)<\/h3><\/summary><p>([^<]+)<\/p>/g)].map((m) => [m[1], m[2].replace(/&#39;/g, "'")]);
+  const visible = [...sec.matchAll(/<h3>([^<]+)<\/h3><\/summary><p>([\s\S]*?)<\/p>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '').replace(/&#39;/g, "'")]);
   assert.deepEqual(f.map((q) => [q.name, q.acceptedAnswer.text]), visible);
 });
 t('both city ItemLists go with every reference to them; the rest of the graph stays', () => {
@@ -138,11 +138,23 @@ t('every question is a click-to-expand card, nothing left loose', () => {
 t('the intro above the globe says what it is; the h1 and the rest of the header stay', () => {
   const pg = page.replace('<body>', '<body><header id="rlg-top">\n  <h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  <p>Travel around the world with <a href="/christmas-eve-tracker">Rally the corgi</a> and feel the Christmas magic everywhere.</p>\n</header>');
   const o = liveBelow(pg);
-  assert.ok(o.includes('<h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  ' + LIVE_INTRO_P + '\n</header>'));
+  assert.ok(o.includes('<h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  ' + LIVE_INTRO_P + LIVE_INTRO_HI + '\n</header>'));
+  assert.equal((LIVE_INTRO_HI.match(/<li>/g) || []).length, 4);
   assert.ok(!o.includes('Christmas magic') && o.split(LIVE_INTRO_P).length === 2);
   const text = LIVE_INTRO_P.replace(/<[^>]+>/g, '');
   assert.ok(!/[–—!]|magic/i.test(text) && /before you go/.test(text) && /parental controls/.test(text) && /Christmas break/.test(text));
   assert.equal(liveBelow(o), o);
+});
+t('the Audible and Prime cards sit between Matt\'s story and the trust section, once; the song line carries the tag', () => {
+  const st = out.indexOf('</section>', at('id="rlg-story-h"')), ad = at('id="rtt-live-ad"'), tr = at('id="rlg-trust"');
+  assert.ok(st < ad && ad < tr && out.split('id="rtt-live-ad"').length === 2);
+  assert.ok(out.includes('href="https://www.amazon.com/music/prime?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">Amazon Music Prime</a>'));
+  assert.ok(out.indexOf('We Are the World') < out.indexOf('mailto:hello@rallytakesthetrain.com'));
+});
+t('the winter break question links the museums and the Amtrak trips, and its schema answer is the same words', () => {
+  const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
+  assert.ok(sec.includes('<h3>Can my kids watch Christmas Live over winter break?</h3>') && sec.includes('href="/train-museums"') && sec.includes('href="/train-trips-with-kids"'));
+  assert.ok(!/verified train museums/i.test(out));
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);

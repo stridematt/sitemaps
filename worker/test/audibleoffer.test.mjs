@@ -23,7 +23,9 @@ assert.equal(audibleOffer(page.replace("+ a $20 Audible bonus", "+ a $25 Audible
 assert.equal(audibleOffer(page + script), page + script, "a string repeated: left as it is");
 assert.equal(audibleOffer("<html><body>no card</body></html>"), "<html><body>no card</body></html>");
 // Christmas Live's copy says the same thing, with the same tagged link
-for (const [, b] of AUDIBLE_OFFER) assert.ok(LIVE_AD_HTML.includes(b.replace("Audible deal: ", "Audible deal: ")) || !b.startsWith("Audible deal"), b);
+// Dec 12 2026: the Christmas Live card no longer has an aria-label (WCAG 2.5.3: its name is now its visible words), so
+// the "Audible deal: ..." label string is not on that card; the visible offer words below still must match.
+assert.ok(!/class="rtt-au" aria-label=/.test(LIVE_AD_HTML), "name comes from the visible text");
 assert.ok(LIVE_AD_HTML.includes(AUDIBLE_OFFER[1][1]) && LIVE_AD_HTML.includes(AUDIBLE_OFFER[2][1]), "Christmas Live card carries the same words");
 assert.ok(LIVE_AD_HTML.includes('href="https://www.amazon.com/hz/audible/mlp?tag=rallytakesthe-20"'));
 const src = readFileSync(new URL("../src/index.js", import.meta.url), "utf8");
