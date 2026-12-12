@@ -10993,6 +10993,12 @@ __name(isEveSection, "isEveSection");
 function dropEveFromSitemap(xml, held) {
   if (!EVE_HOLD || !xml || !xml.includes("</urlset>")) return xml;
   return xml.replace(/[ \t]*<url>\s*<loc>https:\/\/www\.rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, p) => {
+    /* Dec 11 2026: nothing in /christmas-events/ is listed for Google, as the reconsideration request says. A scan found
+       676 left in /sitemap0.xml: US town pages that now 301 to their guides and rest-of-world pages held by
+       sectionNoGoogle (dropHeldFromSitemap only knows the pages in the counts lists). Redirecting towns leave every
+       file; held pages go to the Bing list. */
+    const ce = /^\/christmas-events\//.test(p);
+    if (ce) { const q = p.replace(/\/$/, ""); if (held && !(RTT_REDIRECTS[q] || RTT_REDIRECTS_DUP2[q] || RTT_GUARDED[q])) held.push(p); return ""; }
     if (!isEveSection(p) && !isGuideWeekend(p)) return block;   // guide weekend pages (weekendNoGoogle) leave Google's files too
     if (held) held.push(p);
     return "";

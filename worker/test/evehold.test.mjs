@@ -33,16 +33,16 @@ t('guide weekend pages are held; the guides are not', () => {
   for (const p of ['/idaho-events/boise/best-christmas-activities', '/florida-events/best-christmas-activities', '/christmas-events/boise-id/this-weekend'])
     assert.equal(isGuideWeekend(p), false, p);
 });
-t('Google\'s sitemap loses the directory and the guide weekend pages, nothing else', () => {
+t('Google\'s sitemap loses the directory, the guide weekend pages and all of /christmas-events/, nothing else', () => {
   const u = p => '<url><loc>https://www.rallytakesthetrain.com' + p + '</loc><lastmod>2026-12-04</lastmod></url>\n';
   const xml = '<urlset>\n' + u('/churches/a-new-york-ny') + u('/christmas-eve-services-near-me') + u('/christmas-events/keep-me')
     + u('/kirchen-in-deutschland/b') + u('/idaho-events/boise/best-christmas-activities') + u('/idaho-events/boise/best-christmas-activities/this-weekend') + '</urlset>';
   const out = dropEveFromSitemap(xml);
-  assert.ok(out.includes('/christmas-events/keep-me'));
+  assert.ok(!out.includes('/christmas-events/'));   // Dec 11: nothing in /christmas-events/ is listed for Google
   assert.ok(out.includes('/idaho-events/boise/best-christmas-activities<'));
   assert.ok(!/\/churches\/|christmas-eve-services|kirchen-in-deutschland|this-weekend/.test(out));
   const held = []; dropEveFromSitemap(xml, held);
-  assert.deepEqual(held, ['/churches/a-new-york-ny', '/christmas-eve-services-near-me', '/kirchen-in-deutschland/b',
+  assert.deepEqual(held, ['/churches/a-new-york-ny', '/christmas-eve-services-near-me', '/christmas-events/keep-me', '/kirchen-in-deutschland/b',
     '/idaho-events/boise/best-christmas-activities/this-weekend']);   // what /sitemap-bing-events.xml lists
 });
 const page = '<!doctype html><html><head><title>x</title><meta name="robots" content="index, follow"></head><body>hi</body></html>';
