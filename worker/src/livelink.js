@@ -1,3 +1,4 @@
+import { adSpot } from "./adspot.js";
 /* Dec 4 2026 (Matt, watching Christmas Live in his kitchen: "what if when someone clicked from an Encinitas event or
    city guide it could say Watch Christmas happen live in Encinitas, and took them to their city ... I want to transport
    people into that experience from city pages, event pages and the hub").
@@ -273,6 +274,12 @@ for(var j=0;j<cards.length;j++)(function(a){a.addEventListener("click",function(
 if(w.IntersectionObserver){var seen=0,io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting&&!seen){seen=1;io.disconnect();ev("amazon_ad_view",base(a))}},{threshold:.5});io.observe(a)}})(cards[j]);
 })(window,document);</script>`;
 const LIVE_GIFTS_AT = '</aside>\n<script data-cfasync="false" id="rtt-live-gifts-js">';
+/* Dec 12 2026, Matt: "add this ad below the christmas gift section and below the globe", with the AdSense code for the
+   site's in-feed unit (fluid, slot 8923300643). Both spots are made by adSpot (src/adspot.js), so they follow the site's
+   rules: an "Advertisement" label, room held from the first paint, the ad asked for only when the spot is near the
+   screen, never for ad-free pass holders or the kids view, and the room given back if Google sends nothing. */
+export const LIVE_AD_GIFTS = adSpot({ id: "rtt-live-ad1", cls: "rtt-ad--lg1", css: "max-width:900px;margin:18px auto 0;padding:0 12px", event: "live_gifts_ad" });
+export const LIVE_AD_GLOBE = adSpot({ id: "rtt-live-ad2", cls: "rtt-ad--lg2", css: "max-width:1120px;margin:36px auto 0;padding:0 20px", event: "live_globe_ad" });
 export function liveGifts(html) {
   const out = String(html);
   if (out.includes('id="rtt-live-gifts"')) return out;
@@ -282,7 +289,9 @@ export function liveGifts(html) {
   // the ad goes between the gift card and its script (what follows that script, up to the globe, is hidden)
   // Dec 12 2026 (Matt: "take the two ads at top and put them between the two main sections"): the Audible and Prime cards
   // are no longer added here; liveBelow puts them between Matt's story and the rest of the page.
-  const block = LIVE_GIFTS_HTML;
+  // Dec 12 2026 (Matt: "add this ad below the christmas gift section and below the globe"): the site's in-feed Google
+  // unit, right after the gift card and before its script, so the rule that hides what follows that script leaves it alone
+  const block = LIVE_GIFTS_HTML.includes(LIVE_GIFTS_AT) ? LIVE_GIFTS_HTML.replace(LIVE_GIFTS_AT, "</aside>\n" + LIVE_AD_GIFTS + LIVE_GIFTS_AT.slice(8)) : LIVE_GIFTS_HTML;
   return out.slice(0, at) + "\n" + block + out.slice(at);
 }
 
@@ -721,8 +730,8 @@ export function liveBelow(html) {
   const ctas = out.indexOf('<nav id="rlg-ctas"');
   if (ctas > 0) out = cutBlock(out, "nav", "rlg-ctas")[0];
   // 3. under the globe: the letter, trust, How it works, Christmas Eve, take it with you; the glance goes after the tips
-  if (ctas > 0) out = out.slice(0, ctas) + LIVE_TOP_HTML + out.slice(ctas);
-  else out = out.replace(LIVE_BELOW_HTML, LIVE_TOP_HTML + LIVE_BELOW_HTML);
+  if (ctas > 0) out = out.slice(0, ctas) + LIVE_AD_GLOBE + LIVE_TOP_HTML + out.slice(ctas);
+  else out = out.replace(LIVE_BELOW_HTML, LIVE_AD_GLOBE + LIVE_TOP_HTML + LIVE_BELOW_HTML);
   out = out.replace(LIVE_BELOW_HTML, LIVE_BELOW_HTML + glance);
   // 3b. the Audible and Prime cards (LIVE_AD_HTML), moved from the top of the page: between Matt's story and the rest
   if (!out.includes('id="rtt-live-ad"')) {

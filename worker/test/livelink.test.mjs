@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml, homeFind, homeLine, LIVE_AD_HTML } from "../src/livelink.js";
+import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml, homeFind, homeLine, LIVE_AD_HTML, LIVE_AD_GIFTS } from "../src/livelink.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const G = globeIndex({ cities: [
   { hub: "encinitas-ca", city: "Encinitas", lat: 33.04, lng: -117.29, n: 3 }, { hub: "del-mar-ca", city: "Del Mar", lat: 32.96, lng: -117.27, n: 5 },
@@ -89,11 +89,12 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
   assert.ok(!liveGifts(pg).includes('id="rtt-live-ad"'), "no longer at the top of the page");
-  const o = liveGifts(pg).replace("</body>", LIVE_AD_HTML + "</body>");
+  // the Amazon cards are tested on their own here; the Google spot after the gift card has its test in livebelow.test.mjs
+  const o = liveGifts(pg).replace(LIVE_AD_GIFTS, "").replace("</body>", LIVE_AD_HTML + "</body>");
   t("Christmas Live: the Audible and Prime cards, one block, named by their visible words", () => {
     assert.match(o, /<style id="rtt-live-ad-css">[\s\S]*?<\/style>\n<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Amazon deals: Audible and a free Prime trial"><a class="rtt-au" data-book-ad="audible" href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">/);
     assert.equal(o.split('id="rtt-live-ad"').length, 2, "once");
-    assert.ok(!/adsbygoogle|8923300643/.test(o), "no Google ad in this spot any more");
+    assert.ok(!/adsbygoogle|8923300643/.test(LIVE_AD_HTML), "the Amazon cards hold no Google ad (Dec 12 2026: the Google unit is back as its own spot after the gift card)");
     assert.equal((o.match(/href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20"/g) || []).length, 1, "the link carries tag=rallytakesthe-20 and nothing else");
     assert.ok(!/3 months/.test(o), "the old offer is gone");
     assert.match(o, /aside\.rtt-ad--lf\{display:block;box-sizing:border-box;max-width:900px;[^}]*margin:0 auto 22px;[^}]*\}@media\(max-width:759px\)\{aside\.rtt-ad--lf\{margin:0 12px 18px\}\}/, "as wide as the gift card: 900px, 12px in under 760px");

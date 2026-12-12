@@ -3,7 +3,7 @@
 // Order under the globe: story, trust, How the globe works, at a glance, finale, tips, questions, hub links.
 // Run: node test/livebelow.test.mjs
 import assert from 'node:assert/strict';
-import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_TOC_HTML, liveSchema, liveMeta, LIVE_SEO_TITLE, LIVE_SEO_DESC, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
+import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_TOC_HTML, LIVE_AD_GLOBE, LIVE_AD_GIFTS, liveGifts, liveSchema, liveMeta, LIVE_SEO_TITLE, LIVE_SEO_DESC, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
 
 const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
 const findQ = 'Tap a star on the globe or pick a city from the list, then follow the link to that city\'s guide.';
@@ -36,7 +36,7 @@ const at = (s) => { const i = out.indexOf(s); assert.ok(i >= 0, s); return i; };
 t('the globe and everything above it are byte for byte the same', () => {
   const b = page.indexOf('<body>'), cut = page.indexOf('<nav id="rlg-ctas"'), ob = out.indexOf('<body>');
   assert.equal(out.slice(ob, ob + (cut - b)), page.slice(b, cut));   // the schema in <head> changes on purpose
-  assert.ok(out.includes(globe + LIVE_X_CSS + LIVE_TOC_HTML + LIVE_STORY_HTML) && out.includes(LIVE_TRUST_HTML + LIVE_HOW_HTML) && out.includes(LIVE_BELOW_HTML + glance), 'story right under the globe; trust and How it works; the glance after the tips');
+  assert.ok(out.includes(globe + LIVE_AD_GLOBE + LIVE_X_CSS + LIVE_TOC_HTML + LIVE_STORY_HTML) && out.includes(LIVE_TRUST_HTML + LIVE_HOW_HTML) && out.includes(LIVE_BELOW_HTML + glance), 'story right under the globe; trust and How it works; the glance after the tips');
 });
 t('the order: story, trust, how it works, glance, finale, tips, questions, hub links', () => {
   const order = ['rlg-story-h', 'rlg-trust-h', 'rlg-how-h', 'rlg-finale-h', 'rlg-app-h', 'rlg-tips-h', 'rlg-glance-h', 'rlg-about-h', 'rlg-hubs-h'].map((id) => at('id="' + id + '"'));
@@ -186,6 +186,17 @@ t('structured data: the page graph gains Matt, the two videos and the links betw
   assert.ok(!JSON.stringify(J).includes('aggregateRating'));
   assert.equal(liveSchema(J), false, 'once');
   assert.equal(liveSchema({ '@graph': [{ '@type': 'WebSite' }] }), false);
+});
+t('the two Google ad spots: one after the gift card, one right under the globe, each once and gated', () => {
+  assert.equal(out.split('id="rtt-live-ad2"').length, 2);
+  const g = liveGifts('<html><body><header id="rlg-top"><h1>x</h1></header>' + globe + '</body></html>');
+  assert.equal(g.split('id="rtt-live-ad1"').length, 2);
+  assert.ok(g.indexOf('id="rtt-live-gifts"') < g.indexOf('id="rtt-live-ad1"') && g.indexOf('id="rtt-live-ad1"') < g.indexOf('id="rtt-live-gifts-js"') && g.indexOf('id="rtt-live-gifts-js"') < g.indexOf('class="rally-globe"'));
+  for (const ad of [LIVE_AD_GIFTS, LIVE_AD_GLOBE]) {
+    assert.ok(ad.includes('data-ad-slot="8923300643"') && ad.includes('data-ad-layout-key="-hh+z+68-1u-8p"') && ad.includes('ca-pub-9969492367151468'));
+    assert.ok(ad.includes('rttAdGate') && ad.includes('aria-label="Advertisement"') && ad.includes('html.rtt-adfree'));
+    assert.ok(!/class="rtt-ad rtt-ad--(?:top|live|flow|city|ftop)"/.test(ad));
+  }
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);
