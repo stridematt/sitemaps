@@ -1,39 +1,68 @@
-// Church pages are held out of Google only (EVE_HOLD): Bing and everyone else keep it. Run: node test/evehold.test.mjs
+// The whole Christmas Eve directory (church pages and services pages, every country) and every guide's weekend page are
+// held out of Google only (EVE_HOLD, weekendNoGoogle): Bing and everyone else keep them. Run: node test/evehold.test.mjs
 import assert from 'node:assert/strict';
-import { isEveSection, dropEveFromSitemap, eveNoGoogle } from '../src/index.js';
+import { isEveSection, dropEveFromSitemap, eveNoGoogle, weekendNoGoogle, isGuideWeekend } from '../src/index.js';
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok  ', name); };
 
-t('only church pages are in the held section', () => {
-  for (const p of ['/churches/open-table-church-chico-ca', '/churches/trinity-church-in-the-city-of-boston-ma/']) assert.equal(isEveSection(p), true, p);
-  for (const p of ['/churches/trinity-church-wall-street-new-york-ny', '/churches/plymouth-church-brooklyn-ny/']) assert.equal(isEveSection(p), false, 'NYC released: ' + p);
+t('church pages in every country folder are held, NYC included', () => {
+  for (const p of ['/churches/open-table-church-chico-ca', '/churches/trinity-church-in-the-city-of-boston-ma/',
+    '/churches/trinity-church-wall-street-new-york-ny', '/kirchen-in-deutschland/st-marien-berlin', '/eglises-france/notre-dame-lyon',
+    '/kyrkor-sverige/x', '/churches-uk/st-pauls-london', '/kirker-norge/x', '/kyokai-nihon/x', '/biserici-romania/x', '/churches'])
+    assert.equal(isEveSection(p), true, p);
 });
-t('Christmas Eve hub, country and city pages, events, trains and the home page are not', () => {
-  for (const p of ['/christmas-eve-services-near-me', '/christmas-eve-services', '/christmas-eve-services/new-york-ny', '/christmas-eve-services-canada/toronto', '/messes-de-noel-france', '/messes-de-noel-quebec-canada/quebec-catholic', '/christmas-eve-reihai-japan/tokyo-to-catholic', '/', '/christmas-events-for-kids', '/christmas-events/some-event', '/christmas-train-rides', '/new-york-events/new-york-city/best-christmas-activities', '/churches', '/blog/churches/x']) assert.equal(isEveSection(p), false, p);
+t('Christmas Eve services hubs, country and city pages are held, "-1" duplicates too', () => {
+  for (const p of ['/christmas-eve-services-near-me', '/christmas-eve-services', '/christmas-eve-services/new-york-ny',
+    '/christmas-eve-services-canada/toronto', '/messes-de-noel-france', '/messes-de-noel-france-1', '/messes-de-noel-quebec-canada/quebec-catholic',
+    '/christmas-eve-reihai-japan/tokyo-to-catholic', '/gottesdienste-heiligabend-deutschland-1', '/slujbe-de-craciun-romania/bucuresti',
+    '/missa-do-galo-brasil/sao-paulo', '/add-christmas-eve-service'])
+    assert.equal(isEveSection(p), true, p);
 });
-t('the sitemap loses only church urls', () => {
+t('events, guides, trains, the tracker and the home page are not', () => {
+  for (const p of ['/', '/christmas-events-for-kids', '/christmas-events/some-event', '/christmas-train-rides',
+    '/new-york-events/new-york-city/best-christmas-activities', '/christmas-eve-tracker', '/blog/churches/x',
+    '/how-we-verify-christmas-events', '/museums/x', '/merry-christmas/x'])
+    assert.equal(isEveSection(p), false, p);
+});
+t('guide weekend pages are held; the guides are not', () => {
+  for (const p of ['/idaho-events/boise/best-christmas-activities/this-weekend', '/florida-events/best-christmas-activities/this-weekend',
+    '/new-york-events/new-york-city/best-christmas-activities/this-weekend/'])
+    assert.equal(isGuideWeekend(p), true, p);
+  for (const p of ['/idaho-events/boise/best-christmas-activities', '/florida-events/best-christmas-activities', '/christmas-events/boise-id/this-weekend'])
+    assert.equal(isGuideWeekend(p), false, p);
+});
+t('Google\'s sitemap loses the directory and the guide weekend pages, nothing else', () => {
   const u = p => '<url><loc>https://www.rallytakesthetrain.com' + p + '</loc><lastmod>2026-12-04</lastmod></url>\n';
-  const xml = '<urlset>\n' + u('/churches/a-new-york-ny') + u('/christmas-eve-services-near-me') + u('/christmas-events/keep-me') + u('/christmas-eve-services/new-york-ny') + '</urlset>';
+  const xml = '<urlset>\n' + u('/churches/a-new-york-ny') + u('/christmas-eve-services-near-me') + u('/christmas-events/keep-me')
+    + u('/kirchen-in-deutschland/b') + u('/idaho-events/boise/best-christmas-activities') + u('/idaho-events/boise/best-christmas-activities/this-weekend') + '</urlset>';
   const out = dropEveFromSitemap(xml);
   assert.ok(out.includes('/christmas-events/keep-me'));
-  assert.ok(!/\/churches\//.test(out));
-  assert.ok(out.includes('/christmas-eve-services-near-me') && out.includes('/christmas-eve-services/new-york-ny'));
+  assert.ok(out.includes('/idaho-events/boise/best-christmas-activities<'));
+  assert.ok(!/\/churches\/|christmas-eve-services|kirchen-in-deutschland|this-weekend/.test(out));
   const held = []; dropEveFromSitemap(xml, held);
-  assert.deepEqual(held, ['/churches/a-new-york-ny']);   // what /sitemap-bing-events.xml lists
+  assert.deepEqual(held, ['/churches/a-new-york-ny', '/christmas-eve-services-near-me', '/kirchen-in-deutschland/b',
+    '/idaho-events/boise/best-christmas-activities/this-weekend']);   // what /sitemap-bing-events.xml lists
 });
 const page = '<!doctype html><html><head><title>x</title><meta name="robots" content="index, follow"></head><body>hi</body></html>';
 const resp = (body, ct = 'text/html; charset=utf-8') => new Response(body, { status: 200, headers: { 'content-type': ct } });
+const googleOnly = async (r, label) => {
+  const h = await r.text(); n++;
+  assert.equal(r.headers.get('x-robots-tag'), 'googlebot: noindex, follow', label);   // Google only: no bare noindex, so Bing and ChatGPT keep the page
+  assert.match(h, /<meta name="googlebot" content="noindex, follow">/, label);
+  assert.match(h, /<meta name="robots" content="index, follow">/, label);
+  assert.doesNotMatch(h, /<meta name="robots"[^>]*noindex/, label);
+  console.log('ok   ' + label + ': googlebot noindex only, robots meta untouched');
+};
 await (async () => {
-  const r = await eveNoGoogle(resp(page), '/churches/trinity-church-in-the-city-of-boston-ma'); const h = await r.text(); n++;
-  assert.equal(r.headers.get('x-rtt-google'), 'held:eve');
-  assert.equal(r.headers.get('x-robots-tag'), 'googlebot: noindex, follow');   // Google only: no bare noindex, so Bing and ChatGPT keep the page
-  assert.match(h, /<meta name="googlebot" content="noindex, follow">/);
-  assert.match(h, /<meta name="robots" content="index, follow">/);
-  assert.doesNotMatch(h, /<meta name="robots"[^>]*noindex/);
-  console.log('ok   church page: googlebot noindex only, robots meta untouched');
-  const e = await eveNoGoogle(resp(page), '/christmas-eve-services-near-me'); assert.equal(e.headers.get('x-robots-tag'), null); assert.equal(await e.text(), page); n++;
+  const c = await eveNoGoogle(resp(page), '/churches/trinity-church-in-the-city-of-boston-ma');
+  assert.equal(c.headers.get('x-rtt-google'), 'held:eve');
+  await googleOnly(c, 'church page');
+  await googleOnly(await eveNoGoogle(resp(page), '/christmas-eve-services/new-york-ny'), 'services city page');
+  await googleOnly(await eveNoGoogle(resp(page), '/kirchen-in-deutschland/st-marien-berlin'), 'German church page');
+  await googleOnly(await weekendNoGoogle(resp(page), '/idaho-events/boise/best-christmas-activities/this-weekend'), 'guide weekend page');
   const o = await eveNoGoogle(resp(page), '/christmas-events/some-event'); assert.equal(o.headers.get('x-robots-tag'), null); assert.equal(await o.text(), page); n++;
-  console.log('ok   services pages and event pages untouched');
+  const g = await weekendNoGoogle(resp(page), '/idaho-events/boise/best-christmas-activities'); assert.equal(g.headers.get('x-robots-tag'), null); assert.equal(await g.text(), page); n++;
+  console.log('ok   event pages and guides untouched');
 })();
 console.log('\n' + n + ' passed');

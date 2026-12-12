@@ -10957,15 +10957,43 @@ var EVE_HOLD = true;
 /* Dec 7 2026 (Matt reviewed NYC): the New York City church pages with confirmed 2026 times are released to Google. A church
    without confirmed times is still served noindex by churchLayer, whatever this list says. */
 var EVE_RELEASED = new Set(["/churches/calvary-church-new-york-ny", "/churches/cathedral-of-st-john-the-divine-new-york-ny", "/churches/christ-church-nyc-united-methodist-new-york-ny", "/churches/church-of-st-ignatius-loyola-new-york-ny", "/churches/church-of-the-heavenly-rest-new-york-ny", "/churches/danish-seamens-church-brooklyn-ny", "/churches/fifth-avenue-presbyterian-church-new-york-ny", "/churches/grace-church-new-york-ny", "/churches/hope-church-nyc-new-york-ny", "/churches/marble-collegiate-church-new-york-ny", "/churches/metropolitan-baptist-church-brooklyn-ny", "/churches/plymouth-church-brooklyn-ny", "/churches/saint-augustine-saint-francis-xavier-brooklyn-ny", "/churches/saint-peters-church-new-york-ny", "/churches/saint-thomas-church-fifth-avenue-new-york-ny", "/churches/st-bartholomews-church-new-york-ny", "/churches/st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny", "/churches/the-brick-presbyterian-church-new-york-ny", "/churches/the-church-of-the-holy-trinity-new-york-ny", "/churches/the-first-baptist-church-in-the-city-of-new-york-ny", "/churches/the-riverside-church-new-york-ny", "/churches/trinity-church-wall-street-new-york-ny", "/churches/west-end-collegiate-church-new-york-ny"]);
+/* Dec 11 2026 (Matt, manual action follow-up: "maybe we get rid of christmas eve services ... do that but for google only
+   keep it open to bing"): the whole Christmas Eve directory is held out of Google. That is every church page in every
+   country folder and every Christmas Eve services hub, country, state and city page, the NYC churches released on Dec 7
+   included (EVE_RELEASE_ON false). About 21,000 church listings from one template are the same pattern as the
+   /christmas-events/ town pages, and the reconsideration request promises no templated place pages anywhere on the site.
+   Bing, OAI-SearchBot and visitors keep every page; Google's sitemaps drop them and /sitemap-bing-events.xml lists them.
+   A folder is matched on the first path segment, with Squarespace's "-1" duplicate suffix removed, so the bare hub
+   pages are held too. To release a folder, take it out of EVE_FOLDERS. */
+var EVE_RELEASE_ON = false;
+var EVE_FOLDERS = new Set([
+  // church pages
+  "churches", "churches-australia", "churches-canada", "churches-ireland", "churches-new-zealand", "churches-uk",
+  "eglises-france", "eglises-quebec", "kerken-eglises-belgie", "kerken-nederland", "kirchen-in-deutschland",
+  "kirchen-oesterreich", "kirchen-schweiz", "kirker-danmark", "kirker-norge", "kirkot-suomi", "koscioly-polska",
+  "kostely-cesko", "kyokai-nihon", "kyrkor-sverige", "iglesias-espana", "chiese-italia", "biserici-romania",
+  // Christmas Eve services hubs and guides
+  "christmas-eve-services", "christmas-eve-services-australia", "christmas-eve-services-canada",
+  "christmas-eve-services-in-ireland", "christmas-eve-services-nz", "christmas-eve-services-uk",
+  "christmas-eve-services-near-me", "add-christmas-eve-service", "christmas-eve-reihai-japan",
+  "gottesdienste-heiligabend-deutschland", "gottesdienste-heiligabend-schweiz", "gottesdienste-heiliger-abend-oesterreich",
+  "gudstjanst-julafton-sverige", "gudstjeneste-julaften-norge", "gudstjeneste-juleaften-danmark",
+  "jouluaaton-jumalanpalvelukset-suomi", "kerkdiensten-kerstavond-nederland", "kerstavond-noel-belgie-belgique",
+  "bohosluzby-stedry-den-cesko", "messe-vigilia-di-natale-italia", "messes-de-noel-france", "messes-de-noel-quebec-canada",
+  "misa-de-nochebuena-mexico", "misa-del-gallo-espana", "missa-do-galo-brasil", "pasterka-wigilia-polska",
+  "slujbe-de-craciun-romania"
+]);
 function isEveSection(path) {
   const p = normPath(path);
-  return /^\/churches\/[a-z0-9-]+$/.test(p) && !EVE_RELEASED.has(p);
+  const m = /^\/([a-z0-9-]+)(?:\/[a-z0-9-]+)*$/.exec(p);
+  if (!m || !EVE_FOLDERS.has(m[1].replace(/-\d+$/, ""))) return false;
+  return !(EVE_RELEASE_ON && EVE_RELEASED.has(p));
 }
 __name(isEveSection, "isEveSection");
 function dropEveFromSitemap(xml, held) {
   if (!EVE_HOLD || !xml || !xml.includes("</urlset>")) return xml;
   return xml.replace(/[ \t]*<url>\s*<loc>https:\/\/www\.rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, p) => {
-    if (!isEveSection(p)) return block;
+    if (!isEveSection(p) && !isGuideWeekend(p)) return block;   // guide weekend pages (weekendNoGoogle) leave Google's files too
     if (held) held.push(p);
     return "";
   });
@@ -12607,8 +12635,15 @@ export { voiceText, VOICE_PAGES, voicePage };
 /* Dec 3 2026 (manual action on /christmas-events/): the template "today and this weekend" page of every city
    (/christmas-events/<city>/this-weekend) is held out of Google only (googlebot meta and header); Bing keeps it. */
 var WEEKEND_PATH = /^\/christmas-events\/[a-z0-9-]+\/this-weekend\/?$/;
+/* Dec 11 2026 (Matt): the weekend page of every state, region and city guide
+   (/<state>-events/[<area>/]best-christmas-activities/this-weekend) is held out of Google too. Each one is a slice of its
+   guide, close to Google's doorway example of substantially similar pages. The guides stay indexed; Bing keeps both. */
+var GUIDE_WEEKEND_PATH = /^\/[a-z]+(?:-[a-z]+)*-events\/(?:[a-z0-9-]+\/)?best-christmas-activities\/this-weekend\/?$/;
+function isGuideWeekend(path) { return GUIDE_WEEKEND_PATH.test(path || ""); }
+__name(isGuideWeekend, "isGuideWeekend");
+export { isGuideWeekend };
 async function weekendNoGoogle(resp, path) {
-  if (!resp || resp.status !== 200 || !WEEKEND_PATH.test(path)) return resp;
+  if (!resp || resp.status !== 200 || !(WEEKEND_PATH.test(path) || isGuideWeekend(path))) return resp;
   const headers = new Headers(resp.headers);
   const xr = headers.get("x-robots-tag") || "";
   if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
