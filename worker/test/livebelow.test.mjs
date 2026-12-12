@@ -55,7 +55,7 @@ t('the hub links: events and trains first, hubs only, no city or country pages',
   assert.equal(hrefs.length, 9);
   assert.equal(new Set(hrefs).size, hrefs.length);
   for (const h of hrefs) assert.ok(h.startsWith('/') && h.split('/').length <= 3 && !/-events\/|\/christmas-events\//.test(h), h);
-  assert.equal((LIVE_HUBS_HTML.match(/class="shop"/g) || []).length, 2, 'gifts and decorations keep their featured look');
+  assert.ok(!LIVE_HUBS_HTML.includes('class="shop"') && (LIVE_HUBS_HTML.match(/<a href="[^"]+"><b>[^<]+<\/b>[^<]+<span>[^<]+<svg/g) || []).length === 6, 'the six small cards share one shape');
 });
 t('the FAQ section is renamed, loses its intro, the two repeated questions, and the line about the list', () => {
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
@@ -123,7 +123,7 @@ t('Take Christmas Live with you: desktop app, home screen, daily notifications; 
 t('Matt\'s feedback line closes the story; calendar invites and every globe feature are in the FAQ, page and schema alike', () => {
   const story = out.slice(at('id="rlg-story-h"'), at('id="rlg-trust-h"'));
   assert.ok(story.lastIndexOf('</figure>') < story.indexOf('href="mailto:hello@rallytakesthetrain.com"') && story.includes('good or bad'));
-  assert.ok(out.includes('<h3>Or a calendar invite</h3>') && out.includes('<b>Matt Cecil</b>'));
+  assert.ok(out.includes('<h3>Or a calendar invite</h3>') && out.includes('<b>Matt Cecil</b>') && /<div class="rlg-sign"><img class="rlg-sign__p" src="data:image\/webp;base64,[A-Za-z0-9+\/=]+" width="72" height="72"[^>]* alt="[^"]{20,}">/.test(out));
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
   for (const q of ['Can I get a calendar invite instead of notifications?', 'What do the numbers at the top of the globe mean?', 'What are the train carriages under the heading?', 'How do I move around the globe?', 'How does the video player work?', 'How does Rally\'s Christmas passport work?', 'Can I share a city with family and friends?', 'What languages is Christmas Live in?'])
     assert.ok(sec.includes('<h3>' + q + '</h3>'), q);
