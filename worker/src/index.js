@@ -3,7 +3,7 @@ import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, ukCitySeo, frCitySeo, deCitySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
-import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, homeFind } from "./livelink.js";
+import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, liveMobile, liveBelow, homeFind } from "./livelink.js";
 import { addKirkus, isKirkusPath } from "./kirkus.js";
 import { cookieSlim } from "./cookiebar.js";
 import { noSticky } from "./nosticky.js";
@@ -13396,7 +13396,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
-          if (new URL(req.url).pathname.replace(/\/+$/, "") === "/christmas-live-around-the-world") { try { out = liveGifts(out); } catch (e) { console.log("live gifts", e && e.message); } try { out = liveMobile(out); } catch (e) { console.log("live mobile", e && e.message); } }
+          if (new URL(req.url).pathname.replace(/\/+$/, "") === "/christmas-live-around-the-world") { try { out = liveGifts(out); } catch (e) { console.log("live gifts", e && e.message); } try { out = liveMobile(out); } catch (e) { console.log("live mobile", e && e.message); } try { out = liveBelow(out); } catch (e) { console.log("live below", e && e.message); } }
           if (new URL(req.url).pathname.replace(/\/+$/, "") === "/christmas-live-around-the-world" && !out.includes('id="rtt-live-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_LIVE_BACK + out.slice(b); }
           { const op = MOVES.from.get(normPath(new URL(req.url).pathname));
             if (op) { try { const al = aliasPage(out, op); out = al.html; var aliasN = al.scripts; } catch (e) { console.log("alias", e && e.message); } } }
