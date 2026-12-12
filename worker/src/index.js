@@ -11013,8 +11013,13 @@ __name(dropEveFromSitemap, "dropEveFromSitemap");
 function isThinArchive(path) {
   const p = String(path || "").split(/[?#]/)[0];
   return /\/(?:tag|category)\/[^/]+\/?$/.test(p) || /^\/[a-z]+(?:-[a-z]+)*-events-1\/?$/.test(p) || /\/blog-post-title-[a-z0-9-]+\/?$/.test(p)
-    || /^\/merry-christmas(?:\/[^/]+)?\/?$/.test(p);
+    || /^\/merry-christmas(?:\/[^/]+)?\/?$/.test(p)
+    || /^\/blog\/can-i-bring-my-[a-z0-9-]+-on-the-train\/?$/.test(p);
 }
+/* Dec 11 2026 (Matt: check every page in the /dogs-on-trains hub): the 23 "Can I bring my <breed> on the train?" posts
+   are one page with the breed swapped (8 to 10% of each is its own wording across the hub, about 24% among the breed
+   pages), so they are held out of Google only. The 70 "Dogs on <transit system>" pages (each a real system's own pet
+   policy, 38 to 49% their own wording) and the evergreen guides stay indexed. */
 /* Dec 11 2026 (Matt: "keep only the hub indexed"): the 107 Merry Christmas language pages (/merry-christmas/<language>)
    are one template published on one day, so they are held out of Google with their A to Z collection index
    (/merry-christmas). The hub /merry-christmas-in-different-languages (100+ languages on one page) stays indexed. */
