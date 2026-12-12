@@ -358,37 +358,55 @@ export const LIVE_STORY_HTML = `<section id="rlg-story" class="rlg-x rlg-x--top"
   + LIVE_IMG("matt-content-moderation", 1200, 1596, "Matt on the couch with two laptops next to the Christmas tree, reviewing videos for the globe",
     `Matt, CTO of Rally Takes the Train, doing content moderation before videos go live on the globe.`)
   + `</div></section>`;
+/* Dec 11 2026, Matt: "keep some of this but i feel like it is spammy, especially with the country links. focus on linking
+   to hubs. let's redesign this page so it tells the story, builds trust, explains how it works, and then has internal
+   links to Christmas trains, Christmas events". New order under the globe (the globe is not touched):
+   the story, Made by parents (trust), How the globe works, At a glance (kept from the page), the Christmas Eve finale,
+   tips, Questions families ask, then one block of hub links. Gone: the city by city list (and its ItemList), the
+   webcams section (its point lives in the trust list and the glance) and What is Christmas Live (the glance, the story
+   and How it works say it). */
+/* Dec 11 2026, Matt: "use these videos on the page to embed". Two YouTube Shorts, privacy-enhanced (youtube-nocookie),
+   lazy, 9:16 and no wider than a phone so they never push the page around. */
+const LIVE_YT = (id, title, cap) => `<figure class="rlg-yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&amp;playsinline=1" title="${title}" width="315" height="560" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>${cap}</figcaption></figure>`;
+const LIVE_YT_CSS = `<style id="rlg-yt-css">.rlg-yt{margin:14px auto 20px;max-width:330px}.rlg-yt iframe{display:block;width:100%;height:auto;aspect-ratio:9/16;border:0;border-radius:16px;background:#0b1530;box-shadow:0 14px 30px -18px rgba(11,21,48,.6)}.rlg-yt figcaption{font-size:.95rem;line-height:1.5;color:#4a423c;margin:8px 2px 0;text-align:center}</style>`;
+export const LIVE_TRUST_HTML = `<section id="rlg-trust" class="rlg-x rlg-x--top" aria-labelledby="rlg-trust-h">`
+  + `<h2 id="rlg-trust-h">Made by parents, safe for kids</h2>`
+  + `<p>We are parents first, so Christmas Live is held to the same standard we use for our own kids.</p>`
+  + `<ul>`
+  + `<li><strong>Every video is reviewed.</strong> A video only reaches the globe when its caption is about Christmas, and we leave out news and media accounts, store sales and promotions, and anything grown up. We also review the videos ourselves before they go live.</li>`
+  + `<li><strong>One tap to report.</strong> If anything ever slips through, Report this video in the player takes it down right away.</li>`
+  + `<li><strong>Real events, credited.</strong> Every video comes from the public Instagram account of the event that filmed it, plays right here in our own player and is credited to that event, so kids never have to leave for Instagram.</li>`
+  + `<li><strong>Honest about what it is.</strong> Christmas Live is not a 24/7 webcam. It shows recent videos, refreshed every few minutes all season. The one live broadcast is <a href="/christmas-eve-tracker">Rally's Christmas Eve Express</a> on December 24.</li>`
+  + `<li><strong>Free, with no sign-up.</strong> No account, no app and nothing to download. Your passport of visited cities saves in your own browser.</li>`
+  + `<li><strong>Tested by our own kids.</strong> Holden and Clara spent hours with it before launch, and it went live only once it was easy for them to use and something we approve of as parents.</li>`
+  + `</ul></section>`;
 export const LIVE_HOW_HTML = `<section id="rlg-how" class="rlg-x rlg-x--top" aria-labelledby="rlg-how-h">`
   + `<h2 id="rlg-how-h">How the globe works</h2>`
+  + LIVE_YT_CSS
+  + `<p>Watch this short tour first, then try it yourself on the globe above.</p>`
+  + LIVE_YT("IoDVHeMEajg", "What is Christmas Live? A short tour of the live Christmas globe", "What is Christmas Live?")
   + `<ol>`
-  + `<li><strong>Click a city and travel there.</strong> Tap any glowing light, search for a city by name or press Hop on Rally's train and let Rally the corgi carry you from city to city. At each stop he shares Christmas facts about that city.</li>`
-  + `<li><strong>Watch Christmas as it happens.</strong> When an event posts a Christmas video on its public Instagram account, it appears on the globe and on that city's page within minutes. The newest cities pulse as their videos arrive, and the shaded half of the globe follows the real night side of the Earth right now. Videos play here in our own player, with sound, credited to the event that filmed them.</li>`
+  + `<li><strong>Click a city and travel there.</strong> Tap any glowing light, search for a city by name or press Hop on Rally's train and let Rally the corgi carry you from city to city. At each stop he shares Christmas facts about that city, and every city you visit adds a stamp to your Christmas passport.</li>`
+  + `<li><strong>Watch Christmas as it happens.</strong> When an event posts a Christmas video on its public Instagram account, it appears on the globe and on that city's page within minutes. The newest cities pulse as their videos arrive, and the shaded half of the globe follows the real night side of the Earth right now.</li>`
   + `<li><strong>Preview an event before you go.</strong> Events that have not happened yet this season share video from their past years, so you can see the lights, the crowd and the setting before you decide to make the trip.</li>`
   + `<li><strong>Add it to your Christmas plan.</strong> Every video is linked to that city's guide, with dates, times, prices and the host's own page, so an event you like can go straight onto your family's Christmas plan.</li>`
-  + `<li><strong>Family friendly, and always changing.</strong> We review what goes on the globe: a video only appears when its caption is about Christmas, and we leave out news and media accounts, store sales and promotions, and anything grown up. If anything ever slips through, Report this video in the player takes it down right away. New videos arrive every few minutes from late November through the first week of January, and each one stays for three days before making room for new ones.</li>`
+  + `<li><strong>Always changing.</strong> New videos arrive every few minutes from late November through the first week of January, and each one stays for three days before making room for new ones.</li>`
   + `</ol></section>`;
-export const LIVE_TOP_HTML = LIVE_X_CSS + LIVE_STORY_HTML + LIVE_HOW_HTML;
+export const LIVE_TOP_HTML = LIVE_X_CSS + LIVE_STORY_HTML + LIVE_TRUST_HTML + LIVE_HOW_HTML;
 /* The Christmas Eve finale and the learning side (Dec 11 2026, Matt: "we are doing a grand finale on Christmas Eve on
-   Rally's Christmas Express ... it is more than just a video, it is an educational resource"). "The first Christmas live
-   stream of Christmas happening around the world" is written as "the first year of Christmas Live": true, and not a
-   claim nobody can check. */
+   Rally's Christmas Express ... it is more than just a video, it is an educational resource"). Written as "the first year
+   of Christmas Live" (Matt: "dont use the superlative"). */
 export const LIVE_FINALE_HTML = `<h2 id="rlg-finale-h">The grand finale: Rally's Christmas Eve Express</h2>`
   + `<p>This is the first year of Christmas Live, and it all builds to Christmas Eve. On December 24, Rally rides his Christmas train around the whole world delivering presents, and you can follow along live on the <a href="/christmas-eve-tracker">Christmas Eve tracker</a> and on YouTube.</p>`
+  + LIVE_YT("8sVoLDLMmd8", "Preview of Rally's Christmas Eve Express", "A preview of Rally's Christmas Eve Express.")
   + `<h3>More than videos: a Christmas lesson about the world</h3>`
   + `<p>Christmas Live is built to teach as much as it entertains. Along the way kids can:</p>`
   + `<ul>`
   + `<li>learn to say Merry Christmas in more than 100 languages with our <a href="/merry-christmas-in-different-languages">Merry Christmas in 100+ languages guide</a>, and hear how it sounds;</li>`
   + `<li>fill a passport stamp book with every city they visit, climbing from Passenger toward Christmas Legend;</li>`
-  + `<li>learn a Christmas fact about every city Rally travels to, on the globe now and on the <a href="/christmas-eve-tracker">Christmas Eve tracker</a> on December 24.</li>`
+  + `<li>learn a Christmas fact about every city Rally travels to, on the globe now and on the tracker on December 24.</li>`
   + `</ul>`;
-export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x" aria-labelledby="rlg-what-h">`
-  + `<style id="rlg-tips-css">#rlg-now.rlg-tips h3{font-family:Nunito,system-ui,sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:0;text-transform:none;color:#2b2622;margin:22px 0 4px}#rlg-now.rlg-tips p{margin:0 0 10px}#rlg-now.rlg-tips ol{margin:6px 0 10px;padding-left:22px}#rlg-now.rlg-tips ol li,#rlg-now.rlg-tips ul li{margin:0 0 8px}#rlg-now.rlg-tips ul{margin:6px 0 10px;padding-left:22px}#rlg-now.rlg-tips h2+p{margin-top:0}.rlg-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 8px}.rlg-story__f{margin:0}.rlg-story__f img{display:block;width:100%;height:auto;border-radius:14px;background:#efe7dc}.rlg-story__f figcaption{font-size:.95rem;line-height:1.5;color:#4a423c;margin:8px 2px 0}.rlg-story__f a{color:#b8443a;font-weight:700}@media(max-width:640px){.rlg-story{grid-template-columns:1fr}}</style>`
-  + `<h2 id="rlg-what-h">What is Christmas Live Around the World?</h2>`
-  + `<p>Christmas Live Around the World is a free, interactive globe where you can watch Christmas happening in cities around the world. Click any glowing city to travel there, learn Christmas facts about it and watch its tree lightings, Christmas markets, parades, light displays and Santa visits, filmed by the events themselves.</p>`
-  + `<p>It is also the easiest way to see what an event looks like before you go. Upcoming events share footage from their past years, so you get a real preview of exactly what to expect, and you can add the ones your family likes to your Christmas plan. As events happen, their new videos reach the globe within minutes, so you can watch Christmas unfold and explore how the whole world celebrates.</p>`
-  + `<p>If you would rather not click around, hop on Rally's train. Rally the corgi, the star of the book that inspired this whole platform, will take you on a ride around the world to experience Christmas city by city. Along the way you keep a passport of every place you have been, and your progress traveling around the world saves automatically in your browser, so you can pick up where you left off.</p>`
-  + `<h3 id="rlg-safe-h">Free, and made to be safe for kids</h3>`
-  + `<p>Christmas Live is free to use, with nothing to download and no account to make, on phones, tablets and computers. We have strict parental controls in place and review the content that goes on the globe. We tested it with our own kids, Holden and Clara, to make sure it is safe for children.</p>`
+export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x rlg-x--top" aria-labelledby="rlg-finale-h">`
   + LIVE_FINALE_HTML
   + `<h2 id="rlg-tips-h">How to get the most out of Christmas Live</h2>`
   + `<p>We made this for nights at home with our own kids. Here is how we use it.</p>`
@@ -397,27 +415,62 @@ export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x" ari
   + `<h3>Take a trip around the world before bed</h3>`
   + `<p>Every city you visit adds a stamp to your Christmas passport, and kids move up from Passenger toward Christmas Legend as the stamps add up. A handful of stops on Rally's train makes a good bedtime trip, and the passport is still there the next night.</p>`
   + `<h3>Turn it into a geography lesson</h3>`
-  + `<p>Spin the globe to a country, find it together on a paper map, learn how to say Merry Christmas there with our <a href="/merry-christmas-in-different-languages">guide to Merry Christmas in 100+ languages</a>, then watch what Christmas looks like in that city. Teachers can pair it with our <a href="/for-educators">free train lesson plans</a>.</p>`
+  + `<p>Spin the globe to a country, find it together on a paper map, learn how to say Merry Christmas there, then watch what Christmas looks like in that city. Teachers can pair it with our <a href="/for-educators">free train lesson plans</a>.</p>`
   + `<h3>Let the kids pick this year's outings</h3>`
-  + `<p>Watch a few previews together and let the kids choose what they want to see in person, then add those events to your Christmas plan. If a light show or a Santa visit they love is far away, look for one close to home in the <a href="/christmas-events-for-kids">Christmas events guide</a>, or find a <a href="/christmas-train-rides">Christmas train ride</a> near you.</p>`
+  + `<p>Watch a few previews together and let the kids choose what they want to see in person, then add those events to your Christmas plan. If a light show or a Santa visit they love is far away, look for one close to home with the links below.</p>`
   + `<h3>Come back every day until Christmas Eve</h3>`
-  + `<p>The globe looks different every time you open it. Press Remind me every day or bookmark the page, and on December 24 watch Rally deliver presents around the world on the <a href="/christmas-eve-tracker">Christmas Eve tracker</a>.</p>`
+  + `<p>The globe looks different every time you open it. Press Remind me every day or bookmark the page, and on December 24 watch Rally deliver presents around the world.</p>`
   + `</section>`;
+/* The one block of internal links, at the end: the hubs only (Christmas events, Christmas trains in the US and in
+   Europe first, as Matt asked), no city or country lists. It keeps the page's own card styling (#rlg-ctas, .shop). */
+const HUB = (href, t, d, shop) => `<a href="${href}"${shop ? ' class="shop"' : ""}><b>${t}</b>${d}</a>`;
+export const LIVE_HUBS_HTML = `<section id="rlg-hubs" class="rlg-x rlg-x--top" aria-labelledby="rlg-hubs-h">`
+  + `<style id="rlg-hubs-css">#rlg-hubs{max-width:1240px}#rlg-hubs>h2,#rlg-hubs>p{max-width:828px;margin-left:auto;margin-right:auto}#rlg-hubs #rlg-ctas{margin-top:18px}</style>`
+  + `<h2 id="rlg-hubs-h">Plan your own Christmas outings</h2>`
+  + `<p>Found something you love on the globe? Here is where to find the real thing near you.</p>`
+  + `<nav id="rlg-ctas" aria-label="Christmas guides from Rally">`
+  + HUB("/christmas-events-for-kids", "Christmas events near you", "Tree lightings, light shows, parades and Santa visits, checked against the hosts.")
+  + HUB("/christmas-train-rides", "Christmas train rides", "Santa trains and holiday train rides across the United States, with dates and prices.")
+  + HUB("/christmas-trains-europe", "Christmas trains in Europe", "Santa trains and Christmas market rides in France, Germany, Austria, Switzerland and Italy.")
+  + HUB("/christmas-eve-tracker", "Rally's Christmas Eve Express", "Watch Rally deliver presents around the world, live on December 24.")
+  + HUB("/merry-christmas-in-different-languages", "Say Merry Christmas", "Learn to say it in 100+ languages, then find it on the globe.")
+  + HUB("/corgi-childrens-book", "The book behind it all", "Rally Takes the Train, the corgi picture book by Kelsey Cecil that inspired Christmas Live.")
+  + HUB("/best-christmas-gifts-for-kids", "🎁 Best Christmas gifts", "120 picks for ages 1 to 10: trains, books, STEM, art and stocking stuffers.<br><span>See the gift guide →</span>", 1)
+  + HUB("/gift-guides/best-christmas-decorations", "🎄 Best Christmas decorations", "100+ top-rated picks for every room: trees, lights, wreaths, villages and trains.<br><span>See the decorations guide →</span>", 1)
+  + HUB("/list-your-christmas-event", "Running an event?", "List your Christmas event free and get your videos on the live globe.")
+  + `</nav></section>`;
 const LIVE_DROP_FAQ = ["Are these live Christmas webcams?", "How can we watch Christmas around the world for free?"];
+const LIVE_FAQ_FIX = [["Tap a star on the globe or pick a city from the list, then", "Tap a star on the globe or search for a city by name, then"],
+  ["to help families find holiday magic close to home", "to help families find Christmas fun close to home"]];   // "magic" is not in the site voice
+// cut one <tag id="id" ...>...</tag> (no nesting of the same tag inside); returns [page without it, the block]
+const cutBlock = (s, tag, id) => {
+  const i = s.indexOf(`<${tag} id="${id}"`);
+  if (i < 0) return [s, ""];
+  const e = s.indexOf(`</${tag}>`, i);
+  if (e < 0) return [s, ""];
+  return [s.slice(0, i) + s.slice(e + tag.length + 3), s.slice(i, e + tag.length + 3)];
+};
 export function liveBelow(html) {
   let out = String(html);
-  if (out.includes('id="rlg-what-h"')) return out;
-  // 1. the bare city list becomes What it is, How it works and the tips
+  if (out.includes('id="rlg-trust-h"')) return out;
+  // 1. the bare city list (#rlg-now) becomes the finale and the tips
   const h = out.indexOf('id="rlg-now-h"');
   if (h < 0) return out;   // the page changed: leave it alone rather than guess
   const s = out.lastIndexOf("<section", h), e = out.indexOf("</section>", h);
   if (s < 0 || e < h) return out;
   out = out.slice(0, s) + LIVE_BELOW_HTML + out.slice(e + 10);
-  // 1b. the story and How the globe works go right under the globe, before the More Christmas cards (#rlg-ctas)
+  // 2. out: the city by city list, the webcams section and the old cards; the glance is kept and moved
+  let glance;
+  [out] = cutBlock(out, "section", "rlg-cities");
+  [out] = cutBlock(out, "section", "rlg-webcams");
+  [out, glance] = cutBlock(out, "section", "rlg-glance");
   const ctas = out.indexOf('<nav id="rlg-ctas"');
-  if (ctas > 0 && out.indexOf('<nav id="rlg-ctas"', ctas + 1) < 0) out = out.slice(0, ctas) + LIVE_TOP_HTML + out.slice(ctas);
-  else out = out.replace('<section id="rlg-now" class="rlg-tips rlg-x"', LIVE_TOP_HTML + '<section id="rlg-now" class="rlg-tips rlg-x"');   // no cards: keep them together above the rest
-  // 2. the FAQ section: new heading, its two intro paragraphs go (How the globe works covers them), the repeated FAQs go
+  if (ctas > 0) out = cutBlock(out, "nav", "rlg-ctas")[0];
+  // 3. under the globe: the story, the trust list, How the globe works, then the glance
+  const top = LIVE_TOP_HTML + glance;
+  if (ctas > 0) out = out.slice(0, ctas) + top + out.slice(ctas);
+  else out = out.replace(LIVE_BELOW_HTML, top + LIVE_BELOW_HTML);
+  // 4. the FAQ section: new heading, its two intro paragraphs go (How the globe works covers them), the repeated FAQs go
   const a = out.indexOf('id="rlg-about"');
   if (a > 0) {
     const ae = out.indexOf("</section>", a);
@@ -433,13 +486,19 @@ export function liveBelow(html) {
         if (pe < 0) continue;
         sec = sec.slice(0, i) + sec.slice(pe + 4).replace(/^\s*/, "");
       }
+      for (const [x, y] of LIVE_FAQ_FIX) sec = sec.replace(x, y);
       out = out.slice(0, a) + sec + out.slice(ae);
     }
   }
-  // 3. the schema: the FAQPage loses the same two questions, and the ItemList of the removed city list (#glowing,
-  //    "Cities with Christmas videos on the globe") goes with every reference to it, so the markup matches the page
+  // 5. the hub links close the page, after the questions (or after the tips if the questions are gone)
+  const ab = out.indexOf('<section id="rlg-about"');
+  const at = ab > 0 ? out.indexOf("</section>", ab) : out.indexOf("</section>", out.indexOf('<section id="rlg-now"'));
+  if (at > 0) out = out.slice(0, at + 10) + LIVE_HUBS_HTML + out.slice(at + 10);
+  // 6. the schema: the FAQPage loses the same two questions and gets the same answer fix, and the ItemLists of the two
+  //    removed city lists (#glowing, "Cities with Christmas videos on the globe", and #cities, "Christmas around the
+  //    world, city by city") go with every reference to them, so the markup matches the page
   out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (all, o, js, c) => {
-    if (!js.includes('"FAQPage"') && !js.includes("#glowing")) return all;
+    if (!js.includes('"FAQPage"') && !js.includes("#glowing") && !js.includes("#cities")) return all;
     let J; try { J = JSON.parse(js); } catch (err) { return all; }
     let hit = false;
     const graph = Array.isArray(J) ? J : J["@graph"] || [J];
@@ -447,8 +506,13 @@ export function liveBelow(html) {
       if (!n || n["@type"] !== "FAQPage" || !Array.isArray(n.mainEntity)) continue;
       const keep = n.mainEntity.filter((q) => !LIVE_DROP_FAQ.includes(q && q.name));
       if (keep.length !== n.mainEntity.length) { n.mainEntity = keep; hit = true; }
+      for (const q of n.mainEntity) {
+        const A = q && q.acceptedAnswer;
+        if (!A || typeof A.text !== "string") continue;
+        for (const [x, y] of LIVE_FAQ_FIX) if (A.text.includes(x)) { A.text = A.text.replace(x, y); hit = true; }
+      }
     }
-    const gone = new Set(graph.filter((n) => n && n["@type"] === "ItemList" && /#glowing$/.test(String(n["@id"] || ""))).map((n) => n["@id"]));
+    const gone = new Set(graph.filter((n) => n && n["@type"] === "ItemList" && /#(?:glowing|cities)$/.test(String(n["@id"] || ""))).map((n) => n["@id"]));
     if (gone.size) {
       hit = true;
       const kept = graph.filter((n) => !(n && gone.has(n["@id"])));
