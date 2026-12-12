@@ -3,7 +3,7 @@
 // Order under the globe: story, trust, How the globe works, at a glance, finale, tips, questions, hub links.
 // Run: node test/livebelow.test.mjs
 import assert from 'node:assert/strict';
-import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_TOC_HTML, liveMeta, LIVE_SEO_TITLE, LIVE_SEO_DESC, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
+import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_TOC_HTML, liveSchema, liveMeta, LIVE_SEO_TITLE, LIVE_SEO_DESC, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
 
 const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
 const findQ = 'Tap a star on the globe or pick a city from the list, then follow the link to that city\'s guide.';
@@ -161,7 +161,7 @@ t('SEO title and description: lengths, and every title and description tag says 
   const head = '<head><title>Old</title><meta name="description" content="old" /><meta property="og:title" content="Old"/><meta property="og:description" content="old"/><meta name="twitter:title" content="Old"/><meta name="twitter:description" content="old"/><meta itemprop="name" content="Old"/><meta itemprop="description" content="old"/></head>';
   const o = liveMeta(head);
   assert.equal((o.match(/Watch Christmas Live Around the World \(2026\) \| Free for Kids/g) || []).length, 4);
-  assert.equal((o.match(/Preview Christmas events before you go/g) || []).length, 4);
+  assert.equal((o.match(/Watch Christmas around the world from home/g) || []).length, 4);
   assert.ok(!/Old|old/.test(o.replace(/<[^>]*(title|name|property|itemprop)=?/g, '')) && liveMeta(o) === o);
   assert.ok(!/[–—!]|magic/i.test(LIVE_SEO_TITLE + LIVE_SEO_DESC));
 });
@@ -170,6 +170,22 @@ t('the jump links under the globe each point at a section that exists; the FAQ h
   assert.equal(ids.length, 8);
   for (const id of ids) assert.ok(out.includes('<section id="' + id + '"'), id);
   assert.ok(/<div class="rlg-faq__hd"><span class="rlg-ey">Good to know<\/span><h2 id="rlg-about-h">Questions families ask<\/h2>/.test(out));
+});
+t('structured data: the page graph gains Matt, the two videos and the links between them, once', () => {
+  const U = 'https://www.rallytakesthetrain.com/christmas-live-around-the-world';
+  const J = { '@graph': [{ '@type': 'WebPage', '@id': U + '#page', description: 'old', hasPart: [{ '@id': U + '#app' }] }, { '@type': 'WebApplication', '@id': U + '#app' }, { '@type': 'Event', '@id': U + '#eve-live' }, { '@type': 'FAQPage', '@id': U + '#faq', mainEntity: [] }] };
+  assert.equal(liveSchema(J), true);
+  const g = J['@graph'], by = (id) => g.find((n) => n['@id'] === id), pg = by(U + '#page');
+  assert.equal(pg.description, LIVE_SEO_DESC);
+  assert.deepEqual(pg.hasPart.map((x) => x['@id']), [U + '#app', U + '#faq', U + '#eve-live', U + '#video-IoDVHeMEajg', U + '#video-8sVoLDLMmd8']);
+  assert.equal(pg.author['@id'], 'https://www.rallytakesthetrain.com/#matt');
+  assert.equal(by('https://www.rallytakesthetrain.com/#matt').name, 'Matt Cecil');
+  assert.equal(by(U + '#app').creator['@id'], 'https://www.rallytakesthetrain.com/#matt');
+  for (const v of g.filter((n) => n['@type'] === 'VideoObject')) for (const k of ['name', 'description', 'thumbnailUrl', 'uploadDate', 'duration', 'embedUrl']) assert.ok(v[k], k);
+  assert.equal(g.filter((n) => n['@type'] === 'VideoObject').length, 2);
+  assert.ok(!JSON.stringify(J).includes('aggregateRating'));
+  assert.equal(liveSchema(J), false, 'once');
+  assert.equal(liveSchema({ '@graph': [{ '@type': 'WebSite' }] }), false);
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);

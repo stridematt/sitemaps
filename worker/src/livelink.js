@@ -695,7 +695,7 @@ export function liveIntro(html) {
    you see, built by parents, free. Set here so <title>, og, twitter and itemprop all match; Squarespace's own SEO
    fields should say the same. */
 export const LIVE_SEO_TITLE = "Watch Christmas Live Around the World (2026) | Free for Kids";
-export const LIVE_SEO_DESC = "Preview Christmas events before you go or watch from home: tree lightings, markets, parades and Santa visits worldwide. Built by parents. Free, no app.";
+export const LIVE_SEO_DESC = "Watch Christmas around the world from home: tree lightings, markets, parades and Santa visits from hundreds of cities. Preview events before you go. Free.";
 export function liveMeta(html) {
   let out = String(html);
   const T = esc(LIVE_SEO_TITLE), D = esc(LIVE_SEO_DESC);
@@ -763,7 +763,7 @@ export function liveBelow(html) {
   //    removed city lists (#glowing, "Cities with Christmas videos on the globe", and #cities, "Christmas around the
   //    world, city by city") go with every reference to them, so the markup matches the page
   out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (all, o, js, c) => {
-    if (!js.includes('"FAQPage"') && !js.includes("#glowing") && !js.includes("#cities")) return all;
+    if (!js.includes('"FAQPage"') && !js.includes("#glowing") && !js.includes("#cities") && !js.includes(LIVE_PATH + "#page")) return all;
     let J; try { J = JSON.parse(js); } catch (err) { return all; }
     let hit = false;
     const graph = Array.isArray(J) ? J : J["@graph"] || [J];
@@ -789,7 +789,49 @@ export function liveBelow(html) {
       };
       if (Array.isArray(J)) J = unref(kept); else if (J["@graph"]) J["@graph"] = unref(kept); else J = unref(J);
     }
+    if (liveSchema(J)) hit = true;
     return hit ? o + JSON.stringify(J).replace(/<\//g, "<\\/") + c : all;
   });
   return out;
+}
+/* Structured data audit (Dec 12 2026, Matt: "audit the structured data for this page so that it ranks"). What was missing
+   or stale in the page's own graph, added here so the markup says what the page now shows:
+   - WebPage: the description matches the meta description; dateModified; author (Matt); hasPart lists the FAQ, the
+     Christmas Eve event and the two videos
+   - Person #matt: who built it (the page's story section is his), linked from the page and the app as author/creator
+   - WebApplication: creator, isFamilyFriendly, audience
+   - VideoObject x2: the two YouTube Shorts embedded on the page, with the name, thumbnail, upload date and duration
+     YouTube itself reports for them (read from youtube.com on Dec 12 2026)
+   Nothing is claimed that the page does not show: no ratings, no reviews. */
+const LIVE_URL = RTT + LIVE_PATH;
+const LIVE_VIDEOS = [
+  { id: "IoDVHeMEajg", name: "Watch Christmas Live Around the World 2026 | Christmas Markets, Tree Lightings & Parades, Free", description: "A short tour of Christmas Live Around the World: a free globe of Christmas markets, tree lightings, light displays, parades and Santa visits from hundreds of cities.", uploadDate: "2026-12-01T11:32:48-08:00", duration: "PT38S" },
+  { id: "8sVoLDLMmd8", name: "Rally's Christmas Eve Tracker: Christmas Around the World, Facts, Merry Christmas in 100+ Languages", description: "A preview of Rally's Christmas Eve Express: on December 24, Rally the corgi rides his train around the world delivering presents, with a Christmas fact in every city.", uploadDate: "2026-12-01T11:28:44-08:00", duration: "PT41S" },
+];
+export function liveSchema(J) {
+  const graph = J && Array.isArray(J["@graph"]) ? J["@graph"] : null;
+  if (!graph) return false;
+  const page = graph.find((n) => n && n["@id"] === LIVE_URL + "#page");
+  if (!page || graph.some((n) => n && n["@id"] === RTT + "/#matt")) return false;
+  const ref = (id) => ({ "@id": id }), org = ref(RTT + "/#org"), matt = ref(RTT + "/#matt");
+  const vids = LIVE_VIDEOS.map((v) => ({ "@type": "VideoObject", "@id": `${LIVE_URL}#video-${v.id}`, name: v.name, description: v.description,
+    thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hq2.jpg`, `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`], uploadDate: v.uploadDate, duration: v.duration,
+    url: `https://www.youtube.com/shorts/${v.id}`, embedUrl: `https://www.youtube.com/embed/${v.id}`, inLanguage: "en", isFamilyFriendly: true, publisher: org, isPartOf: ref(LIVE_URL + "#page") }));
+  page.description = LIVE_SEO_DESC;
+  page.dateModified = "2026-12-12";
+  page.author = matt;
+  const parts = Array.isArray(page.hasPart) ? page.hasPart : page.hasPart ? [page.hasPart] : [];
+  for (const id of [LIVE_URL + "#faq", LIVE_URL + "#eve-live", ...vids.map((v) => v["@id"])])
+    if (graph.concat(vids).some((n) => n && n["@id"] === id) && !parts.some((x) => x && x["@id"] === id)) parts.push(ref(id));
+  page.hasPart = parts;
+  const app = graph.find((n) => n && n["@id"] === LIVE_URL + "#app");
+  if (app) {
+    app.creator = matt; app.publisher = org; app.isFamilyFriendly = true;
+    app.audience = { "@type": "PeopleAudience", audienceType: "Families with children" };
+    app.subjectOf = ref(vids[0]["@id"]);
+  }
+  const eve = graph.find((n) => n && n["@id"] === LIVE_URL + "#eve-live");
+  if (eve) eve.subjectOf = ref(vids[1]["@id"]);
+  graph.push({ "@type": "Person", "@id": RTT + "/#matt", name: "Matt Cecil", jobTitle: "CTO", description: "CTO of Rally Takes the Train and creator of Christmas Live.", url: LIVE_URL + "#rlg-story", worksFor: org }, ...vids);
+  return true;
 }
