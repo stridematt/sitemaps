@@ -52,11 +52,25 @@ cloaking, because every crawler and visitor gets the same content.)
 6. **Make the review promise true.** Matt or Kelsey reads every state guide released by the autopilot and signs it off
    in the state's `docs/<state>-regions.md`. Any guide not signed off by the time Google reviews gets the Google only
    hold until it is. Then replace "No review" in `docs/state-autopilot.md` with a review step.
-7. **hreflang sitemap.** `tools/auto_pair.py` pairs church pages across countries. Remove pairs that point at held
-   pages, so `hreflang-sitemap.xml` does not send Google to them.
+7. **hreflang sitemap. Done Dec 11 2026 (#1155).** The file submitted in Search Console (`hreflang-sitemap.xml`) still
+   listed 2,128 held pages and `tools/auto_pair.py` rewrote it unfiltered every 3 hours. `tools/google_held.py` mirrors the
+   Worker's held list; `tools/build_hreflang.py` `write_both` writes Google's file without held pages (6 pages now) and
+   `hreflang-sitemap-all.xml` (every cluster) for Bing. Matt submitted the `-all` file in Bing Webmaster Tools and removed
+   the old one there. Anything newly held must be added to `tools/google_held.py` as well as the Worker.
 8. **Check `/sitemap-bing-events.xml` after deploy.** Events plus the Christmas Eve directory come to about 38,000 URLs.
    The list is cut at `MAX_SITEMAP_URLS`; if anything is cut, split the Bing list into two files.
 9. **Affiliate links.** The Audible and Prime cards on the guides carry `rel="sponsored"`.
+
+### Later on Dec 11 2026
+
+- Redirected (301): the Christmas history section to `/christmas-events-for-kids` (#1151), the 23 breed posts to
+  `/dogs-on-trains` (#1154). Held out of Google: the Europe and UK train pages; both hubs stay indexed (#1152).
+- Deleted in Squarespace: 4 template placeholder posts in `/merry-christmas/` and the 16 empty `/<state>-events-1`
+  collections (in the Squarespace trash for 30 days).
+- Footer: Christmas History, Christmas Eve Services, Santa Trains in the UK and Christmas Trains in Europe removed
+  (Worker, #1151 and #1153); `/christmas-train-rides` links Christmas Trains in Europe instead of Christmas Events.
+- Final check: robots.txt blocks no held page; Google's sitemaps (1,998 URLs) and its hreflang file list no held page;
+  a 137-page sample of Google's sitemaps is live and indexable; one page per held set serves `googlebot: noindex`.
 
 ### Site scan (Dec 11 2026, PR #1147)
 
