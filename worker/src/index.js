@@ -10985,7 +10985,7 @@ var EVE_FOLDERS = new Set([
 ]);
 function isEveSection(path) {
   const p = normPath(path);
-  const m = /^\/([a-z0-9-]+)(?:\/[a-z0-9-]+)*$/.exec(p);
+  const m = /^\/([a-z0-9-]+)(?:\/[^?#]*)?$/.exec(p);   // any page in the folder, Squarespace's /category/Name+Name listings included
   if (!m || !EVE_FOLDERS.has(m[1].replace(/-\d+$/, ""))) return false;
   return !(EVE_RELEASE_ON && EVE_RELEASED.has(p));
 }
