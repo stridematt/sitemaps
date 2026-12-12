@@ -93,6 +93,8 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
     assert.ok(!/adsbygoogle|8923300643/.test(o), "no Google ad in this spot any more");
     assert.equal((o.match(/href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20"/g) || []).length, 1, "the link carries tag=rallytakesthe-20 and nothing else");
     assert.ok(!/3 months/.test(o), "the old offer is gone");
+    assert.match(o, /aside\.rtt-ad--lf\{display:block;box-sizing:border-box;max-width:900px;[^}]*margin:0 auto 22px;[^}]*\}@media\(max-width:759px\)\{aside\.rtt-ad--lf\{margin:0 12px 18px\}\}/, "as wide as the gift card: 900px, 12px in under 760px");
+    assert.match(o, /#rtt-live-gifts\{box-sizing:border-box;max-width:900px;/, "the gift card it matches");
     assert.match(o, /<a class="rtt-pr" data-book-ad="prime_trial" href="https:\/\/www\.amazon\.com\/prime\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener"[^>]*>[\s\S]*?Try Amazon Prime <em>free<\/em>[\s\S]*?Start your free trial[\s\S]*?<\/a><p class="rtt-bk__d">As an Amazon Associate/, "Prime free trial card under the Audible card, before the one disclosure");
     assert.equal((o.match(/href="https:\/\/www\.amazon\.com\/prime\?tag=rallytakesthe-20"/g) || []).length, 1, "the Prime link carries tag=rallytakesthe-20 and nothing else");
     assert.match(o, /Driving out to see the lights\? Make it <em>story time<\/em>[\s\S]*<b>4 months of Audible Standard for \$0\.99 a month<\/b> \+ \$20 Audible bonus[\s\S]*Biggest deal of the season is now even better: save over 80% plus a \$20 Audible bonus\.[\s\S]*Claim the \$0\.99 deal/, "the guides' words");
