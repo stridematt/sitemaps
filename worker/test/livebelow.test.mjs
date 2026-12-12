@@ -39,7 +39,7 @@ t('the globe and everything above it are byte for byte the same', () => {
   assert.ok(out.includes(globe + LIVE_TOP_HTML + glance), 'story, trust and How it works right under the globe, then the glance');
 });
 t('the order: story, trust, how it works, glance, finale, tips, questions, hub links', () => {
-  const order = ['rlg-story-h', 'rlg-trust-h', 'rlg-how-h', 'rlg-glance-h', 'rlg-finale-h', 'rlg-tips-h', 'rlg-about-h', 'rlg-hubs-h'].map((id) => at('id="' + id + '"'));
+  const order = ['rlg-story-h', 'rlg-trust-h', 'rlg-how-h', 'rlg-app-h', 'rlg-glance-h', 'rlg-finale-h', 'rlg-tips-h', 'rlg-about-h', 'rlg-hubs-h'].map((id) => at('id="' + id + '"'));
   assert.deepEqual(order, [...order].sort((a, b) => a - b), order.join(' '));
   assert.ok(out.includes('</section>' + LIVE_HUBS_HTML + '<script>var z=1;'), 'hub links right after the questions');
 });
@@ -100,7 +100,7 @@ t('the finale keeps its links and no superlative', () => {
   assert.ok(fin.includes('first year of Christmas Live') && !/first (?:christmas )?live ?stream/i.test(fin));
 });
 t('every heading appears once, and the new markup is balanced', () => {
-  for (const h of ['The story behind Christmas Live', 'Made by parents, safe for kids', 'How the globe works', "The grand finale: Rally's Christmas Eve Express", 'How to get the most out of Christmas Live', 'Plan your own Christmas outings'])
+  for (const h of ['The story behind Christmas Live', 'Made by parents, safe for kids', 'How the globe works', 'Take Christmas Live with you', "The grand finale: Rally's Christmas Eve Express", 'How to get the most out of Christmas Live', 'Plan your own Christmas outings'])
     assert.equal(out.split('>' + h + '</h2>').length - 1, 1, h);
   const added = LIVE_TOP_HTML + LIVE_BELOW_HTML + LIVE_HUBS_HTML;
   for (const tag of ['ol', 'ul', 'li', 'section', 'figure', 'p', 'h2', 'h3', 'nav', 'a', 'iframe'])
@@ -112,6 +112,13 @@ t('the two YouTube Shorts: the tour in How it works, the Christmas Eve preview i
   assert.ok(fin.includes('src="https://www.youtube-nocookie.com/embed/8sVoLDLMmd8?'));
   assert.equal((out.match(/<iframe /g) || []).length, 2);
   for (const m of out.matchAll(/<iframe [^>]+>/g)) assert.ok(/title="[^"]{10,}"/.test(m[0]) && m[0].includes('loading="lazy"'), m[0]);
+});
+t('Take Christmas Live with you: desktop app, home screen, daily notifications; and the same two new FAQs in page and schema', () => {
+  const app = out.slice(at('id="rlg-app-h"'), at('id="rlg-glance-h"'));
+  for (const s of ['As a desktop app on your computer', 'Add to Home Screen', 'Install app', 'one notification a day through December 25', 'Add to Dock']) assert.ok(app.includes(s), s);
+  const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
+  assert.ok(sec.includes('<h3>Can I download Christmas Live as an app?</h3>') && sec.includes('<h3>How do Christmas Live notifications work?</h3>'));
+  assert.ok(sec.indexOf('What is Ride with Rally?') < sec.indexOf('Can I download Christmas Live as an app?'));
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);

@@ -392,7 +392,22 @@ export const LIVE_HOW_HTML = `<section id="rlg-how" class="rlg-x rlg-x--top" ari
   + `<li><strong>Add it to your Christmas plan.</strong> Every video is linked to that city's guide, with dates, times, prices and the host's own page, so an event you like can go straight onto your family's Christmas plan.</li>`
   + `<li><strong>Always changing.</strong> New videos arrive every few minutes from late November through the first week of January, and each one stays for three days before making room for new ones.</li>`
   + `</ol></section>`;
-export const LIVE_TOP_HTML = LIVE_X_CSS + LIVE_STORY_HTML + LIVE_TRUST_HTML + LIVE_HOW_HTML;
+/* Dec 11 2026, Matt: "add that you can download it as a desktop app, get browser notifications daily, and download it as a
+   web app on your phone to add to home screen, and explain that, and add to FAQ". True to what is built: the page links
+   /rtl-manifest.webmanifest (standalone, icons), so Chrome and Edge offer Install and phones Add to Home Screen; the bell
+   (src/bell/bell.js) sends one notification a day through Dec 25, works on iPhone only from the Home Screen app, and can
+   save a calendar reminder at 6:00 pm instead. */
+export const LIVE_APP_HTML = `<section id="rlg-app" class="rlg-x rlg-x--top" aria-labelledby="rlg-app-h">`
+  + `<h2 id="rlg-app-h">Take Christmas Live with you</h2>`
+  + `<p>Christmas Live is a web app, so there is nothing to buy and no app store. Save it once and it opens in its own window, with Rally's icon, whenever you want a trip around the world.</p>`
+  + `<h3>As a desktop app on your computer</h3>`
+  + `<p>In Chrome or Edge, open this page and click the install icon at the right end of the address bar, or choose Install from the browser menu. On a Mac in Safari, choose File, then Add to Dock. Christmas Live then opens from your dock, taskbar or Start menu like any other app.</p>`
+  + `<h3>On your phone's home screen</h3>`
+  + `<p>On iPhone and iPad, open this page in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Add to Home screen or Install app. It opens full screen, just like an app.</p>`
+  + `<h3>A notification every day until Christmas</h3>`
+  + `<p>Press Get notifications at the top of the page and allow it when your browser asks. You get one notification a day through December 25 when new videos arrive, and you can turn them off any time. On iPhone and iPad, notifications work from the Home Screen app, so add it to your Home Screen first, open it from there and press the bell. Rather not get notifications? The bell can save a daily reminder to your calendar instead, at 6:00 pm every day until Christmas Day.</p>`
+  + `</section>`;
+export const LIVE_TOP_HTML = LIVE_X_CSS + LIVE_STORY_HTML + LIVE_TRUST_HTML + LIVE_HOW_HTML + LIVE_APP_HTML;
 /* The Christmas Eve finale and the learning side (Dec 11 2026, Matt: "we are doing a grand finale on Christmas Eve on
    Rally's Christmas Express ... it is more than just a video, it is an educational resource"). Written as "the first year
    of Christmas Live" (Matt: "dont use the superlative"). */
@@ -425,7 +440,7 @@ export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x rlg-
    Europe first, as Matt asked), no city or country lists. It keeps the page's own card styling (#rlg-ctas, .shop). */
 const HUB = (href, t, d, shop) => `<a href="${href}"${shop ? ' class="shop"' : ""}><b>${t}</b>${d}</a>`;
 export const LIVE_HUBS_HTML = `<section id="rlg-hubs" class="rlg-x rlg-x--top" aria-labelledby="rlg-hubs-h">`
-  + `<style id="rlg-hubs-css">#rlg-hubs{max-width:1240px}#rlg-hubs>h2,#rlg-hubs>p{max-width:828px;margin-left:auto;margin-right:auto}#rlg-hubs #rlg-ctas{margin-top:18px}</style>`
+  + `<style id="rlg-hubs-css">#rlg-hubs{max-width:1240px;margin:48px auto 0;padding:0 16px;box-sizing:border-box}#rlg-hubs>h2,#rlg-hubs>p{max-width:828px;margin-left:auto;margin-right:auto}#rlg-hubs #rlg-ctas{margin:18px auto 0}</style>`
   + `<h2 id="rlg-hubs-h">Plan your own Christmas outings</h2>`
   + `<p>Found something you love on the globe? Here is where to find the real thing near you.</p>`
   + `<nav id="rlg-ctas" aria-label="Christmas guides from Rally">`
@@ -443,6 +458,11 @@ const LIVE_DROP_FAQ = ["Are these live Christmas webcams?", "How can we watch Ch
 const LIVE_FAQ_FIX = [["Tap a star on the globe or pick a city from the list, then", "Tap a star on the globe or search for a city by name, then"],
   ["to help families find holiday magic close to home", "to help families find Christmas fun close to home"]];   // "magic" is not in the site voice
 // cut one <tag id="id" ...>...</tag> (no nesting of the same tag inside); returns [page without it, the block]
+// the two new questions, the same words on the page and in the FAQPage schema
+const LIVE_ADD_FAQ = [
+  ["Can I download Christmas Live as an app?", "Yes, for free. On a computer, open this page in Chrome or Edge and click the install icon in the address bar, or choose Install from the browser menu; on a Mac in Safari, choose File, then Add to Dock. On iPhone and iPad, open it in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Add to Home screen or Install app. It then opens in its own window like any other app."],
+  ["How do Christmas Live notifications work?", "Press Get notifications at the top of the page and allow it when your browser asks. You get one notification a day through December 25 when new videos arrive, and you can turn them off any time. On iPhone and iPad, notifications work from the Home Screen app, so add Christmas Live to your Home Screen first and press the bell there. You can also save a daily reminder to your calendar at 6:00 pm instead."],
+];
 const cutBlock = (s, tag, id) => {
   const i = s.indexOf(`<${tag} id="${id}"`);
   if (i < 0) return [s, ""];
@@ -487,6 +507,7 @@ export function liveBelow(html) {
         sec = sec.slice(0, i) + sec.slice(pe + 4).replace(/^\s*/, "");
       }
       for (const [x, y] of LIVE_FAQ_FIX) sec = sec.replace(x, y);
+      sec = sec.replace(/\s*$/, "") + " " + LIVE_ADD_FAQ.map(([q, ans]) => `<h3>${q}</h3> <p>${ans}</p>`).join(" ") + " ";
       out = out.slice(0, a) + sec + out.slice(ae);
     }
   }
@@ -511,6 +532,7 @@ export function liveBelow(html) {
         if (!A || typeof A.text !== "string") continue;
         for (const [x, y] of LIVE_FAQ_FIX) if (A.text.includes(x)) { A.text = A.text.replace(x, y); hit = true; }
       }
+      for (const [q, ans] of LIVE_ADD_FAQ) if (!n.mainEntity.some((m) => m && m.name === q)) { n.mainEntity.push({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } }); hit = true; }
     }
     const gone = new Set(graph.filter((n) => n && n["@type"] === "ItemList" && /#(?:glowing|cities)$/.test(String(n["@id"] || ""))).map((n) => n["@id"]));
     if (gone.size) {
