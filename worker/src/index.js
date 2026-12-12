@@ -47,6 +47,7 @@ import { popupInject, popupGuard, popupAsset, popupImage, popupNearJson, popupPl
 import { museumLean } from "./museum-lean.js";
 import { stripAds } from "./topstrip.js";
 import { audibleOffer } from "./audibleoffer.js";   // Dec 11 2026: the Audible card says 4 months for $0.99 a month   // Dec 9 2026: the phone strip says "Remove Ads" and opens /ad-free
+import { afStatus } from "./adfree-gate.js";   // Dec 12 2026: the pass page's paywall is never a 200
 import { passPrice } from "./pass-price.js";   // Dec 11 2026: the ad-free pass is $4.99 again
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
@@ -8848,9 +8849,12 @@ async function serveAdFree(request) {
   if (request.method !== "GET" || !(r.headers.get("content-type") || "").includes("text/html")) return r;
   // Dec 9 2026: the steady header (src/headnav.js hnSteady). This page does not get the header layer, so until now its
   // bar still collapsed and its header still shrank after 60px of scrolling.
-  const out = hnSteady(mdCyberOff(mdTopBar(mdAdFree(await r.text()))));
+  const raw = await r.text();
+  const out = hnSteady(mdCyberOff(mdTopBar(mdAdFree(raw))));
   const h = new Headers(r.headers); h.delete("content-length"); h.set("cache-control", "private, no-store");
-  return new Response(out, { status: r.status, statusText: r.statusText, headers: h });
+  // Dec 12 2026: the paywall is never a 200 (src/adfree-gate.js), so a free account can never read as a pass holder
+  const status = afStatus(r.status, raw);
+  return new Response(out, { status, statusText: status === r.status ? r.statusText : "Unauthorized", headers: h });
 }
 /* owner request (Nov 30 2026): an event page opened from a city page or its today page gets a "Back to <city>" /
    "Back to what's on in <city>" button. The city and today pages note where the reader was when they tap an event
