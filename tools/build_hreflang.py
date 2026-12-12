@@ -21,7 +21,10 @@ from xml.sax.saxutils import escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, 'clusters.json')
-OUT = os.path.join(ROOT, 'hreflang-sitemap.xml')
+OUT = os.path.join(ROOT, 'hreflang-sitemap.xml')          # submitted in Google Search Console: Google-indexable pages only
+OUT_ALL = os.path.join(ROOT, 'hreflang-sitemap-all.xml')  # every cluster, for Bing Webmaster Tools
+sys.path.insert(0, HERE)
+from google_held import held  # noqa: E402  pages held out of Google (Dec 11 2026)
 
 # ISO 639-1 language codes Google accepts, and ISO 3166-1 alpha-2 regions.
 LANGS = set('aa ab af ak am an ar as av ay az ba be bg bh bi bm bn bo br bs ca ce ch co cr cs cu cv cy da de dv dz ee el en eo es et eu fa ff fi fj fo fr fy ga gd gl gn gu gv ha he hi ho hr ht hu hy hz ia id ie ig ii ik io is it iu ja jv ka kg ki kj kk kl km kn ko kr ks ku kv kw ky la lb lg li ln lo lt lu lv mg mh mi mk ml mn mr ms mt my na nb nd ne ng nl nn no nr nv ny oc oj om or os pa pi pl ps pt qu rm rn ro ru rw sa sc sd se sg si sk sl sm sn so sq sr ss st su sv sw ta te tg th ti tk tl tn to tr ts tt tw ty ug uk ur uz ve vi vo wa wo xh yi yo za zh zu'.split())
@@ -69,10 +72,26 @@ def check(data):
     return errors
 
 
-def build(data):
+def google_clusters(data):
+    """The clusters as Google may see them (Dec 11 2026): pages held out of Google (tools/google_held.py) are left out,
+    a cluster with fewer than 2 pages left is dropped, and a held x-default moves to the first page left (English first)."""
+    out = []
+    for c in data['clusters']:
+        pages = [p for p in c['pages'] if not held(p['url'])]
+        if len(pages) < 2:
+            continue
+        xd = c['x_default']
+        if held(xd) or xd not in [p['url'] for p in pages]:
+            en = [p['url'] for p in pages if any(code.split('-')[0] == 'en' for code in p['hreflang'])]
+            xd = (en or [pages[0]['url']])[0]
+        out.append(dict(c, pages=pages, x_default=xd))
+    return out
+
+
+def build(data, clusters=None):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for c in data['clusters']:
+    for c in (data['clusters'] if clusters is None else clusters):
         alts = [(code, p['url']) for p in c['pages'] for code in p['hreflang']]
         alts.append(('x-default', c['x_default']))
         for p in c['pages']:
@@ -96,9 +115,19 @@ def main():
         sys.exit(1)
     print(f'OK: {len(data["clusters"])} clusters, {pages} pages')
     if '--check' not in sys.argv:
-        xml = build(data)
-        open(OUT, 'w', encoding='utf-8').write(xml)
-        print(f'wrote {OUT} ({len(xml.encode()):,} bytes)')
+        write_both(data, say=True)
+
+
+def write_both(data, say=False):
+    """Write the file submitted to Google (no held page in it) and the full file for Bing Webmaster Tools."""
+    gc = google_clusters(data)
+    xml = build(data, gc)
+    open(OUT, 'w', encoding='utf-8').write(xml)
+    xml_all = build(data)
+    open(OUT_ALL, 'w', encoding='utf-8').write(xml_all)
+    if say:
+        print(f'wrote {OUT} ({len(xml.encode()):,} bytes): {len(gc)} clusters, {sum(len(c["pages"]) for c in gc)} pages Google may index')
+        print(f'wrote {OUT_ALL} ({len(xml_all.encode()):,} bytes): all {len(data["clusters"])} clusters, for Bing')
 
 
 if __name__ == '__main__':
