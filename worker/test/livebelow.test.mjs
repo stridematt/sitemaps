@@ -1,0 +1,61 @@
+// Christmas Live below the globe (Dec 11 2026): the city list becomes What it is, How it works and tips; the FAQ section is
+// renamed and loses its intro and two repeated questions, in the page and in the FAQPage schema; the globe is untouched.
+// Run: node test/livebelow.test.mjs
+import assert from 'node:assert/strict';
+import { liveBelow, LIVE_BELOW_HTML } from '../src/livelink.js';
+
+const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
+const faq = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': 'x#page' }, { '@type': 'FAQPage', '@id': 'x#faq', mainEntity: [
+  { '@type': 'Question', name: 'Are these live Christmas webcams?', acceptedAnswer: { '@type': 'Answer', text: 'No.' } },
+  { '@type': 'Question', name: 'Where can I watch Christmas live around the world?', acceptedAnswer: { '@type': 'Answer', text: 'Right here.' } },
+  { '@type': 'Question', name: 'How can we watch Christmas around the world for free?', acceptedAnswer: { '@type': 'Answer', text: 'Right here.' } },
+  { '@type': 'Question', name: 'What is Ride with Rally?', acceptedAnswer: { '@type': 'Answer', text: 'A tour.' } }] }] };
+const page = '<html><head><script type="application/ld+json">' + JSON.stringify(faq) + '</script></head><body>' + globe
+  + '<section id="rlg-cities" aria-labelledby="rlg-cities-h"><h2 id="rlg-cities-h">Christmas around the world, city by city</h2><ul><li><a href="/new-york-events/new-york-city/best-christmas-activities">New York</a></li></ul></section>'
+  + '<section id="rlg-now" aria-labelledby="rlg-now-h"><h2 id="rlg-now-h">Cities with Christmas videos on the globe</h2><div class="grid"><ul><li><a href="/texas-events/austin">Austin, TX</a></li><li><a href="/x">Boise, ID</a></li></ul></div></section>'
+  + '<section id="rlg-about" aria-labelledby="rlg-about-h"> <h2 id="rlg-about-h">How the live Christmas globe works</h2> <p>Rally Takes the Train keeps a guide.</p> <p>Videos play right here. Curious how families celebrate in other places? Read the history of Christmas.</p> '
+  + '<h3>Are these live Christmas webcams?</h3> <p>No.</p> <h3>Where can I watch Christmas live around the world?</h3> <p>Right here.</p> '
+  + '<h3>How can we watch Christmas around the world for free?</h3> <p>Right here.</p> <h3>What is Ride with Rally?</h3> <p>A tour.</p> </section></body></html>';
+
+let n = 0;
+const t = (name, fn) => { fn(); n++; console.log('ok  ', name); };
+const out = liveBelow(page);
+
+t('the globe and everything before the list are byte for byte the same', () => {
+  const cut = page.indexOf('<section id="rlg-now"');
+  assert.equal(out.slice(out.indexOf('<body>'), out.indexOf('<body>') + (cut - page.indexOf('<body>'))), page.slice(page.indexOf('<body>'), cut));
+  assert.ok(out.includes(globe));
+});
+t('the bare city list is gone; What it is, How it works and the tips are in its place', () => {
+  assert.ok(!out.includes('Cities with Christmas videos on the globe') && !out.includes('Boise, ID'));
+  assert.ok(out.includes('What is Christmas Live Around the World?') && out.includes('How the globe works') && out.includes('How to get the most out of Christmas Live'));
+  assert.ok(out.indexOf('rlg-what-h') < out.indexOf('rlg-how-h') && out.indexOf('rlg-how-h') < out.indexOf('rlg-tips-h') && out.indexOf('rlg-tips-h') < out.indexOf('rlg-about'));
+  assert.ok(out.includes('New York'), 'the hand-picked city list stays');
+});
+t('the FAQ section is renamed, loses its intro and the two repeated questions', () => {
+  const sec = out.slice(out.indexOf('id="rlg-about"'));
+  assert.ok(sec.includes('>Questions families ask</h2>') && !sec.includes('How the live Christmas globe works'));
+  assert.ok(!sec.includes('Rally Takes the Train keeps a guide') && !sec.includes('history of Christmas'));
+  assert.ok(!sec.includes('Are these live Christmas webcams?') && !sec.includes('for free?</h3>'));
+  assert.ok(sec.includes('<h3>Where can I watch Christmas live around the world?</h3>') && sec.includes('<h3>What is Ride with Rally?</h3>'));
+});
+t('the FAQPage schema matches the visible questions, in order', () => {
+  const ld = JSON.parse(out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const names = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity.map((q) => q.name);
+  const visible = [...out.slice(out.indexOf('id="rlg-about"')).matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
+  assert.deepEqual(names, visible);
+  assert.ok(ld['@graph'].some((x) => x['@type'] === 'WebPage'), 'the rest of the graph stays');
+});
+t('voice: no dashes, no exclamation marks, no magic, no kids named', () => {
+  const text = LIVE_BELOW_HTML.replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, ' ');
+  assert.ok(!/[–—]| - /.test(text), 'dash');
+  assert.ok(!text.includes('!'), 'exclamation');
+  assert.ok(!/magic|unforgettable|nestled|boasts|in the heart of|whimsical|must-see|bustling|vibrant|delve/i.test(text), 'banned word');
+  assert.ok(!/Holden|Clara/.test(text));
+});
+t('runs once, and leaves a page without the list alone', () => {
+  assert.equal(liveBelow(out), out);
+  const other = '<html><body><section id="rlg-about"><h2 id="rlg-about-h">How the live Christmas globe works</h2></section></body></html>';
+  assert.equal(liveBelow(other), other);
+});
+console.log('\n' + n + ' passed');
