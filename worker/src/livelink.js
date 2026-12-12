@@ -351,8 +351,21 @@ export const LIVE_STORY_HTML = `<h2 id="rlg-story-h">The story behind Christmas 
   + LIVE_IMG("matt-content-moderation", 1200, 1596, "Matt on the couch with two laptops next to the Christmas tree, reviewing videos for the globe",
     `Matt, CTO of Rally Takes the Train, doing content moderation before videos go live on the globe.`)
   + `</div>`;
+/* The Christmas Eve finale and the learning side (Dec 11 2026, Matt: "we are doing a grand finale on Christmas Eve on
+   Rally's Christmas Express ... it is more than just a video, it is an educational resource"). "The first Christmas live
+   stream of Christmas happening around the world" is written as "the first year of Christmas Live": true, and not a
+   claim nobody can check. */
+export const LIVE_FINALE_HTML = `<h2 id="rlg-finale-h">The grand finale: Rally's Christmas Eve Express</h2>`
+  + `<p>This is the first year of Christmas Live, and it all builds to Christmas Eve. On December 24, Rally rides his Christmas train around the whole world delivering presents, and you can follow along live on the <a href="/christmas-eve-tracker">Christmas Eve tracker</a> and on YouTube.</p>`
+  + `<h3>More than videos: a Christmas lesson about the world</h3>`
+  + `<p>Christmas Live is built to teach as much as it entertains. Along the way kids can:</p>`
+  + `<ul>`
+  + `<li>learn to say Merry Christmas in more than 100 languages with our <a href="/merry-christmas-in-different-languages">Merry Christmas in 100+ languages guide</a>, and hear how it sounds;</li>`
+  + `<li>fill a passport stamp book with every city they visit, climbing from Passenger toward Christmas Legend;</li>`
+  + `<li>learn a Christmas fact about every city Rally travels to, on the globe now and on the <a href="/christmas-eve-tracker">Christmas Eve tracker</a> on December 24.</li>`
+  + `</ul>`;
 export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips" aria-labelledby="rlg-what-h">`
-  + `<style id="rlg-tips-css">#rlg-now.rlg-tips h3{font-family:Nunito,system-ui,sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:0;text-transform:none;color:#2b2622;margin:22px 0 4px}#rlg-now.rlg-tips p{margin:0 0 10px}#rlg-now.rlg-tips ol{margin:6px 0 10px;padding-left:22px}#rlg-now.rlg-tips ol li{margin:0 0 8px}#rlg-now.rlg-tips h2+p{margin-top:0}.rlg-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 8px}.rlg-story__f{margin:0}.rlg-story__f img{display:block;width:100%;height:auto;border-radius:14px;background:#efe7dc}.rlg-story__f figcaption{font-size:.95rem;line-height:1.5;color:#4a423c;margin:8px 2px 0}.rlg-story__f a{color:#b8443a;font-weight:700}@media(max-width:640px){.rlg-story{grid-template-columns:1fr}}</style>`
+  + `<style id="rlg-tips-css">#rlg-now.rlg-tips h3{font-family:Nunito,system-ui,sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:0;text-transform:none;color:#2b2622;margin:22px 0 4px}#rlg-now.rlg-tips p{margin:0 0 10px}#rlg-now.rlg-tips ol{margin:6px 0 10px;padding-left:22px}#rlg-now.rlg-tips ol li,#rlg-now.rlg-tips ul li{margin:0 0 8px}#rlg-now.rlg-tips ul{margin:6px 0 10px;padding-left:22px}#rlg-now.rlg-tips h2+p{margin-top:0}.rlg-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 8px}.rlg-story__f{margin:0}.rlg-story__f img{display:block;width:100%;height:auto;border-radius:14px;background:#efe7dc}.rlg-story__f figcaption{font-size:.95rem;line-height:1.5;color:#4a423c;margin:8px 2px 0}.rlg-story__f a{color:#b8443a;font-weight:700}@media(max-width:640px){.rlg-story{grid-template-columns:1fr}}</style>`
   + `<h2 id="rlg-what-h">What is Christmas Live Around the World?</h2>`
   + `<p>Christmas Live Around the World is a free, interactive globe where you can watch Christmas happening in cities around the world. Click any glowing city to travel there, learn Christmas facts about it and watch its tree lightings, Christmas markets, parades, light displays and Santa visits, filmed by the events themselves.</p>`
   + `<p>It is also the easiest way to see what an event looks like before you go. Upcoming events share footage from their past years, so you get a real preview of exactly what to expect, and you can add the ones your family likes to your Christmas plan. As events happen, their new videos reach the globe within minutes, so you can watch Christmas unfold and explore how the whole world celebrates.</p>`
@@ -367,6 +380,7 @@ export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips" aria-labe
   + `<li><strong>Add it to your Christmas plan.</strong> Every video is linked to that city's guide, with dates, times, prices and the host's own page, so an event you like can go straight onto your family's Christmas plan.</li>`
   + `<li><strong>Family friendly, and always changing.</strong> We review what goes on the globe: a video only appears when its caption is about Christmas, and we leave out news and media accounts, store sales and promotions, and anything grown up. If anything ever slips through, Report this video in the player takes it down right away. New videos arrive every few minutes from late November through the first week of January, and each one stays for three days before making room for new ones.</li>`
   + `</ol>`
+  + LIVE_FINALE_HTML
   + LIVE_STORY_HTML
   + `<h2 id="rlg-tips-h">How to get the most out of Christmas Live</h2>`
   + `<p>We made this for nights at home with our own kids. Here is how we use it.</p>`
