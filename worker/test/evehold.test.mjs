@@ -45,12 +45,14 @@ t('Google\'s sitemap loses the directory, the guide weekend pages and all of /ch
   assert.deepEqual(held, ['/churches/a-new-york-ny', '/christmas-eve-services-near-me', '/christmas-events/keep-me', '/kirchen-in-deutschland/b',
     '/idaho-events/boise/best-christmas-activities/this-weekend']);   // what /sitemap-bing-events.xml lists
 });
-t('tag and category archives, empty -1 state collections and template placeholder posts are thin; real pages are not', () => {
+t('tag and category archives, empty -1 state collections, placeholder posts and Merry Christmas language pages are held; the hub is not', () => {
   for (const p of ['/blog/tag/alabama', '/blog/tag/loneliness+after+both+parents+die', '/gift-guides/tag/Corgi', '/blog/category/Gift+Ideas',
     '/christmas-history/tag/Christmas+history', '/vermont-events-1', '/new-hampshire-events-1/', '/merry-christmas/blog-post-title-three-y3peb-4lwnz-5pkhf-mr5ya-ncrr8-4scbd'])
     assert.equal(isThinArchive(p), true, p);
-  for (const p of ['/blog', '/blog/dog-friendly-train-rides', '/vermont-events', '/vermont-events/best-christmas-activities', '/merry-christmas/portuguese',
-    '/merry-christmas', '/museums/boise-depot-idaho', '/gift-guides', '/blog/tags-for-kids', '/shop/p/rally-the-corgi-baby-bodysuit'])
+  for (const p of ['/merry-christmas/portuguese', '/merry-christmas/czech/', '/merry-christmas'])
+    assert.equal(isThinArchive(p), true, 'Merry Christmas language page held: ' + p);
+  for (const p of ['/blog', '/blog/dog-friendly-train-rides', '/vermont-events', '/vermont-events/best-christmas-activities',
+    '/merry-christmas-in-different-languages', '/museums/boise-depot-idaho', '/gift-guides', '/blog/tags-for-kids', '/shop/p/rally-the-corgi-baby-bodysuit'])
     assert.equal(isThinArchive(p), false, p);
 });
 const page = '<!doctype html><html><head><title>x</title><meta name="robots" content="index, follow"></head><body>hi</body></html>';

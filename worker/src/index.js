@@ -11012,8 +11012,12 @@ __name(dropEveFromSitemap, "dropEveFromSitemap");
    placeholder posts (/merry-christmas/blog-post-title-*: "Renewable Microgrid Design" and the like). */
 function isThinArchive(path) {
   const p = String(path || "").split(/[?#]/)[0];
-  return /\/(?:tag|category)\/[^/]+\/?$/.test(p) || /^\/[a-z]+(?:-[a-z]+)*-events-1\/?$/.test(p) || /\/blog-post-title-[a-z0-9-]+\/?$/.test(p);
+  return /\/(?:tag|category)\/[^/]+\/?$/.test(p) || /^\/[a-z]+(?:-[a-z]+)*-events-1\/?$/.test(p) || /\/blog-post-title-[a-z0-9-]+\/?$/.test(p)
+    || /^\/merry-christmas(?:\/[^/]+)?\/?$/.test(p);
 }
+/* Dec 11 2026 (Matt: "keep only the hub indexed"): the 107 Merry Christmas language pages (/merry-christmas/<language>)
+   are one template published on one day, so they are held out of Google with their A to Z collection index
+   (/merry-christmas). The hub /merry-christmas-in-different-languages (100+ languages on one page) stays indexed. */
 __name(isThinArchive, "isThinArchive");
 export { isThinArchive };
 async function eveNoGoogle(resp, path) {
