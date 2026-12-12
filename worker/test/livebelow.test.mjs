@@ -75,6 +75,12 @@ t('the story: four photos from R2 with fixed sizes, Matt\'s captions and links, 
   assert.ok(out.includes('Our son Holden at') && out.includes('he loves riding every year') && out.includes('doing content moderation before videos go live on the globe') && out.includes('Doing quality assurance with our own kids'));
   assert.ok(out.indexOf('rlg-how-h') < out.indexOf('rlg-story-h') && out.indexOf('rlg-story-h') < out.indexOf('rlg-tips-h'));
 });
+t('the Christmas Eve finale and the learning side sit between How it works and the story, with their links', () => {
+  assert.ok(out.indexOf('rlg-how-h') < out.indexOf('rlg-finale-h') && out.indexOf('rlg-finale-h') < out.indexOf('rlg-story-h'));
+  const fin = out.slice(out.indexOf('rlg-finale-h'), out.indexOf('rlg-story-h'));
+  assert.ok(fin.includes('href="/christmas-eve-tracker"') && fin.includes('href="/merry-christmas-in-different-languages"'));
+  assert.ok(fin.includes('first year of Christmas Live') && !/first (?:christmas )?live ?stream/i.test(fin));
+});
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);
   const other = '<html><body><section id="rlg-about"><h2 id="rlg-about-h">How the live Christmas globe works</h2></section></body></html>';
