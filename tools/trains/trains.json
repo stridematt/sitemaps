@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T21:25Z",
+ "generated": "2026-12-12T00:25Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -18415,16 +18415,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-coastal-railway-kingsland",
+   "museum": "/museums/georgia-state-railroad-museum-savannah",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia Coastal Railway",
-    "streetAddress": "440 S. Lee St",
-    "addressLocality": "Kingsland",
+    "name": "Georgia State Railroad Museum",
+    "streetAddress": "655 Louisville Road",
+    "addressLocality": "Savannah",
     "addressRegion": "GA",
-    "postalCode": "31548",
+    "postalCode": "31401",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -51344,10 +51344,18 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": null,
+   "museum": "/museums/new-hope-railroad-pennsylvania",
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
+   "museum_address": {
+    "name": "New Hope Railroad",
+    "streetAddress": "32 West Bridge Street",
+    "addressLocality": "New Hope",
+    "addressRegion": "PA",
+    "postalCode": "18938",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -96559,6 +96567,10 @@
      "SAM Shortline Excursion Train"
     ],
     [
+     "/museums/georgia-state-railroad-museum-savannah",
+     "Coastal Heritage Society"
+    ],
+    [
      "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ]
@@ -98801,6 +98813,10 @@
      "Strasburg Rail Road"
     ],
     [
+     "/museums/new-hope-railroad-pennsylvania",
+     "New Hope Railroad"
+    ],
+    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -98831,10 +98847,6 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
-    ],
-    [
-     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
-     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
