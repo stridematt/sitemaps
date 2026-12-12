@@ -3,7 +3,7 @@
 // Order under the globe: story, trust, How the globe works, at a glance, finale, tips, questions, hub links.
 // Run: node test/livebelow.test.mjs
 import assert from 'node:assert/strict';
-import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML } from '../src/livelink.js';
+import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P } from '../src/livelink.js';
 
 const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
 const findQ = 'Tap a star on the globe or pick a city from the list, then follow the link to that city\'s guide.';
@@ -134,6 +134,15 @@ t('every question is a click-to-expand card, nothing left loose', () => {
   assert.equal((sec.match(/<details class="rlg-faq"><summary><h3>/g) || []).length, n);
   assert.equal((sec.match(/<\/details>/g) || []).length, n);
   assert.ok(sec.includes('id="rlg-faq-css"') && n >= 10);
+});
+t('the intro above the globe says what it is; the h1 and the rest of the header stay', () => {
+  const pg = page.replace('<body>', '<body><header id="rlg-top">\n  <h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  <p>Travel around the world with <a href="/christmas-eve-tracker">Rally the corgi</a> and feel the Christmas magic everywhere.</p>\n</header>');
+  const o = liveBelow(pg);
+  assert.ok(o.includes('<h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  ' + LIVE_INTRO_P + '\n</header>'));
+  assert.ok(!o.includes('Christmas magic') && o.split(LIVE_INTRO_P).length === 2);
+  const text = LIVE_INTRO_P.replace(/<[^>]+>/g, '');
+  assert.ok(!/[–—!]|magic/i.test(text) && /before you go/.test(text) && /parental controls/.test(text) && /Christmas break/.test(text));
+  assert.equal(liveBelow(o), o);
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);

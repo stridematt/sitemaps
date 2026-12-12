@@ -494,8 +494,20 @@ const cutBlock = (s, tag, id) => {
   if (e < 0) return [s, ""];
   return [s.slice(0, i) + s.slice(e + tag.length + 3), s.slice(i, e + tag.length + 3)];
 };
+/* Dec 12 2026, Matt: "improve this section above the globe to be more aligned with what it is: watch an event before you go
+   so you know what to expect, if you can't go to an event watch it happen in real time, and on Christmas Eve and Christmas
+   Day explore Christmas all around the world. Built by parents with strong parental controls. P.S. this is a great thing
+   for kids to watch while they are out of school on Christmas break." One paragraph, because the page clamps it behind
+   Read more, so the first sentence carries the pitch. "As it happens" is honest: new videos reach the globe within
+   minutes; the true live broadcast is the Christmas Eve Express. */
+export const LIVE_INTRO_P = `<p>See any Christmas event before you go, so you know exactly what to expect, and if you can't make it there, watch it as it happens from home, with new videos arriving within minutes. Every golden light on the globe is a city sharing Christmas this season: tree lightings, Christmas markets, parades and Santa visits. On Christmas Eve and Christmas Day, explore how the whole world celebrates with Rally the corgi, and follow <a href="/christmas-eve-tracker">Rally's Christmas Eve Express</a> live on December 24. Built by parents, with strong parental controls, and free on any phone, tablet or computer with nothing to download. P.S. It is a great thing for kids to watch while they are out of school on Christmas break.</p>`;
+export function liveIntro(html) {
+  const out = String(html);
+  if (out.includes(LIVE_INTRO_P)) return out;
+  return out.replace(/(<header id="rlg-top">\s*<h1>[\s\S]*?<\/h1>\s*)<p>[\s\S]*?<\/p>/, (m, head) => head + LIVE_INTRO_P);
+}
 export function liveBelow(html) {
-  let out = String(html);
+  let out = liveIntro(html);
   if (out.includes('id="rlg-trust-h"')) return out;
   // 1. the bare city list (#rlg-now) becomes the finale and the tips
   const h = out.indexOf('id="rlg-now-h"');
