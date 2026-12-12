@@ -3,7 +3,7 @@
 // Order under the globe: story, trust, How the globe works, at a glance, finale, tips, questions, hub links.
 // Run: node test/livebelow.test.mjs
 import assert from 'node:assert/strict';
-import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, liveMeta, LIVE_SEO_TITLE, LIVE_SEO_DESC, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
+import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_TOC_HTML, liveMeta, LIVE_SEO_TITLE, LIVE_SEO_DESC, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
 
 const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
 const findQ = 'Tap a star on the globe or pick a city from the list, then follow the link to that city\'s guide.';
@@ -36,7 +36,7 @@ const at = (s) => { const i = out.indexOf(s); assert.ok(i >= 0, s); return i; };
 t('the globe and everything above it are byte for byte the same', () => {
   const b = page.indexOf('<body>'), cut = page.indexOf('<nav id="rlg-ctas"'), ob = out.indexOf('<body>');
   assert.equal(out.slice(ob, ob + (cut - b)), page.slice(b, cut));   // the schema in <head> changes on purpose
-  assert.ok(out.includes(globe + LIVE_X_CSS + LIVE_STORY_HTML) && out.includes(LIVE_TRUST_HTML + LIVE_HOW_HTML) && out.includes(LIVE_BELOW_HTML + glance), 'story right under the globe; trust and How it works; the glance after the tips');
+  assert.ok(out.includes(globe + LIVE_X_CSS + LIVE_TOC_HTML + LIVE_STORY_HTML) && out.includes(LIVE_TRUST_HTML + LIVE_HOW_HTML) && out.includes(LIVE_BELOW_HTML + glance), 'story right under the globe; trust and How it works; the glance after the tips');
 });
 t('the order: story, trust, how it works, glance, finale, tips, questions, hub links', () => {
   const order = ['rlg-story-h', 'rlg-trust-h', 'rlg-how-h', 'rlg-finale-h', 'rlg-app-h', 'rlg-tips-h', 'rlg-glance-h', 'rlg-about-h', 'rlg-hubs-h'].map((id) => at('id="' + id + '"'));
@@ -123,7 +123,7 @@ t('Take Christmas Live with you: desktop app, home screen, daily notifications; 
 t('Matt\'s feedback line closes the story; calendar invites and every globe feature are in the FAQ, page and schema alike', () => {
   const story = out.slice(at('id="rlg-story-h"'), at('id="rlg-trust-h"'));
   assert.ok(story.lastIndexOf('</figure>') < story.indexOf('href="mailto:hello@rallytakesthetrain.com"') && story.includes('good or bad'));
-  assert.ok(out.includes('<h3>Or a calendar invite</h3>') && out.includes('<b>Matt Cecil</b>') && /<div class="rlg-sign"><img class="rlg-sign__p" src="data:image\/webp;base64,[A-Za-z0-9+\/=]+" width="72" height="72"[^>]* alt="[^"]{20,}">/.test(out));
+  assert.ok(out.includes('<h3>Or a calendar invite</h3>') && out.includes('<b>Matt Cecil</b>') && /<div class="rlg-sign"><img class="rlg-sign__p" src="data:image\/webp;base64,[A-Za-z0-9+\/=]+" width="88" height="88"[^>]* alt="[^"]{20,}">/.test(out));
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
   for (const q of ['Can I get a calendar invite instead of notifications?', 'What do the numbers at the top of the globe mean?', 'What are the train carriages under the heading?', 'How do I move around the globe?', 'How does the video player work?', 'How does Rally\'s Christmas passport work?', 'Can I share a city with family and friends?', 'What languages is Christmas Live in?'])
     assert.ok(sec.includes('<h3>' + q + '</h3>'), q);
@@ -164,6 +164,12 @@ t('SEO title and description: lengths, and every title and description tag says 
   assert.equal((o.match(/Preview Christmas events before you go/g) || []).length, 4);
   assert.ok(!/Old|old/.test(o.replace(/<[^>]*(title|name|property|itemprop)=?/g, '')) && liveMeta(o) === o);
   assert.ok(!/[–—!]|magic/i.test(LIVE_SEO_TITLE + LIVE_SEO_DESC));
+});
+t('the jump links under the globe each point at a section that exists; the FAQ has its heading block', () => {
+  const ids = [...LIVE_TOC_HTML.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, 8);
+  for (const id of ids) assert.ok(out.includes('<section id="' + id + '"'), id);
+  assert.ok(/<div class="rlg-faq__hd"><span class="rlg-ey">Good to know<\/span><h2 id="rlg-about-h">Questions families ask<\/h2>/.test(out));
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);
