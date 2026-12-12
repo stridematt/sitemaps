@@ -3,7 +3,7 @@
 // Order under the globe: story, trust, How the globe works, at a glance, finale, tips, questions, hub links.
 // Run: node test/livebelow.test.mjs
 import assert from 'node:assert/strict';
-import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML } from '../src/livelink.js';
+import { liveBelow, LIVE_BELOW_HTML, LIVE_TOP_HTML, LIVE_HUBS_HTML, LIVE_INTRO_P, LIVE_INTRO_HI, LIVE_X_CSS, LIVE_STORY_HTML, LIVE_TRUST_HTML, LIVE_HOW_HTML, LIVE_APP_HTML } from '../src/livelink.js';
 
 const globe = '<div class="rally-globe" id="globe"><canvas class="rs"></canvas><button class="mo">Pause motion</button><script>var g=1;</script></div>';
 const findQ = 'Tap a star on the globe or pick a city from the list, then follow the link to that city\'s guide.';
@@ -36,7 +36,7 @@ const at = (s) => { const i = out.indexOf(s); assert.ok(i >= 0, s); return i; };
 t('the globe and everything above it are byte for byte the same', () => {
   const b = page.indexOf('<body>'), cut = page.indexOf('<nav id="rlg-ctas"'), ob = out.indexOf('<body>');
   assert.equal(out.slice(ob, ob + (cut - b)), page.slice(b, cut));   // the schema in <head> changes on purpose
-  assert.ok(out.includes(globe + LIVE_TOP_HTML + glance), 'story, trust and How it works right under the globe, then the glance');
+  assert.ok(out.includes(globe + LIVE_X_CSS + LIVE_STORY_HTML) && out.includes(LIVE_TRUST_HTML + LIVE_HOW_HTML + LIVE_APP_HTML + glance), 'story right under the globe; trust, How it works and the app, then the glance');
 });
 t('the order: story, trust, how it works, glance, finale, tips, questions, hub links', () => {
   const order = ['rlg-story-h', 'rlg-trust-h', 'rlg-how-h', 'rlg-app-h', 'rlg-glance-h', 'rlg-finale-h', 'rlg-tips-h', 'rlg-about-h', 'rlg-hubs-h'].map((id) => at('id="' + id + '"'));
@@ -68,7 +68,7 @@ t('the FAQPage schema matches the visible questions and answers, in order', () =
   const ld = JSON.parse(out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const f = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity;
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
-  const visible = [...sec.matchAll(/<h3>([^<]+)<\/h3>\s*<p>([^<]+)<\/p>/g)].map((m) => [m[1], m[2].replace(/&#39;/g, "'")]);
+  const visible = [...sec.matchAll(/<h3>([^<]+)<\/h3><\/summary><p>([\s\S]*?)<\/p>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '').replace(/&#39;/g, "'")]);
   assert.deepEqual(f.map((q) => [q.name, q.acceptedAnswer.text]), visible);
 });
 t('both city ItemLists go with every reference to them; the rest of the graph stays', () => {
@@ -92,7 +92,7 @@ t('the story: Matt\'s intro and four photos from R2 with fixed sizes, his captio
   for (const m of imgs) { assert.match(m[1], /^\/rtt\/img\/extra\/live-story-[a-z0-9-]+-1200\.webp$/); assert.match(m[2], /-640\.webp 640w, .*-1200\.webp 1200w$/); assert.ok(m[5].length > 20); }
   for (const href of ['/christmas-events/lakehouse-winter-wonderland-at-lake-san-marcos-ca', '/christmas-train-rides', 'https://www.amazon.com/dp/B0BLJG8VKL', '/christmas-events/lightscape-encinitas-ca'])
     assert.ok(out.includes('href="' + href + '"'), href);
-  assert.ok(out.includes('Hi, Matt here, CTO of Christmas Live.') && out.includes('href="/christmas-eve-tracker">Rally\'s Christmas Eve Express</a>'));
+  assert.ok(out.includes('Hi, Matt here, CTO of Rally Takes the Train and creator of Christmas Live.') && !out.includes('CTO of Christmas Live') && out.includes('href="/christmas-eve-tracker">Rally\'s Christmas Eve Express</a>'));
 });
 t('the finale keeps its links and no superlative', () => {
   const fin = out.slice(out.indexOf('rlg-finale-h'), out.indexOf('rlg-tips-h'));
@@ -100,7 +100,7 @@ t('the finale keeps its links and no superlative', () => {
   assert.ok(fin.includes('first year of Christmas Live') && !/first (?:christmas )?live ?stream/i.test(fin));
 });
 t('every heading appears once, and the new markup is balanced', () => {
-  for (const h of ['The story behind Christmas Live', 'Made by parents, safe for kids', 'How the globe works', 'Take Christmas Live with you', "The grand finale: Rally's Christmas Eve Express", 'How to get the most out of Christmas Live', 'Plan your own Christmas outings'])
+  for (const h of ['The story behind Christmas Live', 'Made by parents, safe for kids', 'How the globe works', 'Take Christmas Live with you', "The grand finale: Rally's Christmas Eve Express", 'How we use Christmas Live at home', 'Plan your own Christmas outings'])
     assert.equal(out.split('>' + h + '</h2>').length - 1, 1, h);
   const added = LIVE_TOP_HTML + LIVE_BELOW_HTML + LIVE_HUBS_HTML;
   for (const tag of ['ol', 'ul', 'li', 'section', 'figure', 'p', 'h2', 'h3', 'nav', 'a', 'iframe'])
@@ -108,17 +108,53 @@ t('every heading appears once, and the new markup is balanced', () => {
 });
 t('the two YouTube Shorts: the tour in How it works, the Christmas Eve preview in the finale', () => {
   const how = out.slice(at('id="rlg-how-h"'), at('id="rlg-glance-h"')), fin = out.slice(at('id="rlg-finale-h"'), at('id="rlg-tips-h"'));
-  assert.ok(how.includes('src="https://www.youtube-nocookie.com/embed/IoDVHeMEajg?') && how.indexOf('IoDVHeMEajg') < how.indexOf('<ol>'));
+  assert.ok(how.includes('src="https://www.youtube-nocookie.com/embed/IoDVHeMEajg?') && how.indexOf('IoDVHeMEajg') < how.indexOf('<ol class="rlg-steps">'));
   assert.ok(fin.includes('src="https://www.youtube-nocookie.com/embed/8sVoLDLMmd8?'));
   assert.equal((out.match(/<iframe /g) || []).length, 2);
   for (const m of out.matchAll(/<iframe [^>]+>/g)) assert.ok(/title="[^"]{10,}"/.test(m[0]) && m[0].includes('loading="lazy"'), m[0]);
 });
 t('Take Christmas Live with you: desktop app, home screen, daily notifications; and the same two new FAQs in page and schema', () => {
   const app = out.slice(at('id="rlg-app-h"'), at('id="rlg-glance-h"'));
-  for (const s of ['As a desktop app on your computer', 'Add to Home Screen', 'Install app', 'one notification a day through December 25', 'Add to Dock']) assert.ok(app.includes(s), s);
+  for (const s of ['On your computer', 'Add to Home Screen', 'Install app', 'You get one a day at 6:00 pm through December 25', 'Add to Dock']) assert.ok(app.includes(s), s);
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
   assert.ok(sec.includes('<h3>Can I download Christmas Live as an app?</h3>') && sec.includes('<h3>How do Christmas Live notifications work?</h3>'));
   assert.ok(sec.indexOf('What is Ride with Rally?') < sec.indexOf('Can I download Christmas Live as an app?'));
+});
+t('Matt\'s feedback line closes the story; calendar invites and every globe feature are in the FAQ, page and schema alike', () => {
+  const story = out.slice(at('id="rlg-story-h"'), at('id="rlg-trust-h"'));
+  assert.ok(story.lastIndexOf('</figure>') < story.indexOf('href="mailto:hello@rallytakesthetrain.com"') && story.includes('good or bad'));
+  assert.ok(out.includes('<h3>Or a calendar invite</h3>') && out.includes('<b>Matt Cecil</b>'));
+  const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
+  for (const q of ['Can I get a calendar invite instead of notifications?', 'What do the numbers at the top of the globe mean?', 'What are the train carriages under the heading?', 'How do I move around the globe?', 'How does the video player work?', 'How does Rally\'s Christmas passport work?', 'Can I share a city with family and friends?', 'What languages is Christmas Live in?'])
+    assert.ok(sec.includes('<h3>' + q + '</h3>'), q);
+});
+t('every question is a click-to-expand card, nothing left loose', () => {
+  const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
+  const n = (sec.match(/<h3>/g) || []).length;
+  assert.equal((sec.match(/<details class="rlg-faq"><summary><h3>/g) || []).length, n);
+  assert.equal((sec.match(/<\/details>/g) || []).length, n);
+  assert.ok(sec.includes('id="rlg-faq-css"') && n >= 10);
+});
+t('the intro above the globe says what it is; the h1 and the rest of the header stay', () => {
+  const pg = page.replace('<body>', '<body><header id="rlg-top">\n  <h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  <p>Travel around the world with <a href="/christmas-eve-tracker">Rally the corgi</a> and feel the Christmas magic everywhere.</p>\n</header>');
+  const o = liveBelow(pg);
+  assert.ok(o.includes('<h1>Watch Christmas Live Around the World <em>(2026)</em></h1>\n  ' + LIVE_INTRO_P + LIVE_INTRO_HI + '\n</header>'));
+  assert.equal((LIVE_INTRO_HI.match(/<li>/g) || []).length, 4);
+  assert.ok(!o.includes('Christmas magic') && o.split(LIVE_INTRO_P).length === 2);
+  const text = LIVE_INTRO_P.replace(/<[^>]+>/g, '');
+  assert.ok(!/[–—!]|magic/i.test(text) && /before you go/.test(text) && /parental controls/.test(text) && /Christmas break/.test(text));
+  assert.equal(liveBelow(o), o);
+});
+t('the Audible and Prime cards sit between Matt\'s story and the trust section, once; the song line carries the tag', () => {
+  const st = out.indexOf('</section>', at('id="rlg-story-h"')), ad = at('id="rtt-live-ad"'), tr = at('id="rlg-trust"');
+  assert.ok(st < ad && ad < tr && out.split('id="rtt-live-ad"').length === 2);
+  assert.ok(out.includes('href="https://www.amazon.com/music/prime?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">Amazon Music Prime</a>'));
+  assert.ok(out.indexOf('We Are the World') < out.indexOf('mailto:hello@rallytakesthetrain.com'));
+});
+t('the winter break question links the museums and the Amtrak trips, and its schema answer is the same words', () => {
+  const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
+  assert.ok(sec.includes('<h3>Can my kids watch Christmas Live over winter break?</h3>') && sec.includes('href="/train-museums"') && sec.includes('href="/train-trips-with-kids"'));
+  assert.ok(!/verified train museums/i.test(out));
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);
