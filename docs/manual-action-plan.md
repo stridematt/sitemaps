@@ -42,8 +42,13 @@ cloaking, because every crawler and visitor gets the same content.)
 
 ### Next, before Google answers
 
-5. **Stop fake freshness.** Change the daily recount so the publish date moves only when events on the page actually
-   change, and drop the "1 minor change" rule (Kelsey's standing wish in the recount task needs her agreement).
+5. **Stop fake freshness. Done Dec 11 2026.** The "Rally daily Christmas events recount" scheduled task (the one that
+   set every city page's publish date to today and made "1 minor change" when nothing changed) is turned off, and Matt
+   agreed the rule is dropped. It only edited `/christmas-events/` pages, which now redirect or are held out of Google, so
+   it stays off. Checked in the Worker: `mdSitemap` gives today's `lastmod` only to `MD_PAGES`, which are all
+   `/christmas-events/` pages and already out of Google's sitemap; `freshen` sets `dateModified` from `live.mod` (the
+   date a page's counts really changed), not today. Rule from here: a publish date or `dateModified` moves only when
+   the page's content changes.
 6. **Make the review promise true.** Matt or Kelsey reads every state guide released by the autopilot and signs it off
    in the state's `docs/<state>-regions.md`. Any guide not signed off by the time Google reviews gets the Google only
    hold until it is. Then replace "No review" in `docs/state-autopilot.md` with a review step.
