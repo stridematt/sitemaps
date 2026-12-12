@@ -88,10 +88,12 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
   const o = liveGifts(pg);
   t("Christmas Live: the Audible card sits between the gift card and the globe, before the gift card's script", () => {
-    assert.match(o, /<\/aside>\n<style id="rtt-live-ad-css">[\s\S]*?<\/style>\n<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Audible deal: 3 months for \$0\.99 a month plus a \$20 bonus"><a class="rtt-au" data-book-ad="audible" href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">/);
+    assert.match(o, /<\/aside>\n<style id="rtt-live-ad-css">[\s\S]*?<\/style>\n<aside class="rtt-ad rtt-ad--lf" id="rtt-live-ad" aria-label="Audible deal: 4 months of Audible Standard for \$0\.99 a month plus a \$20 Audible bonus"><a class="rtt-au" data-book-ad="audible" href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20" target="_blank" rel="sponsored noopener">/);
     assert.equal(o.split('id="rtt-live-ad"').length, 2, "once");
     assert.ok(!/adsbygoogle|8923300643/.test(o), "no Google ad in this spot any more");
-    assert.match(o, /Driving out to see the lights\? Make it <em>story time<\/em>[\s\S]*<b>3 months for \$0\.99\/mo<\/b> \+ a \$20 Audible bonus[\s\S]*Claim the \$0\.99 deal/, "the guides' words");
+    assert.equal((o.match(/href="https:\/\/www\.amazon\.com\/hz\/audible\/mlp\?tag=rallytakesthe-20"/g) || []).length, 1, "the link carries tag=rallytakesthe-20 and nothing else");
+    assert.ok(!/3 months/.test(o), "the old offer is gone");
+    assert.match(o, /Driving out to see the lights\? Make it <em>story time<\/em>[\s\S]*<b>4 months of Audible Standard for \$0\.99 a month<\/b> \+ \$20 Audible bonus[\s\S]*Biggest deal of the season is now even better: save over 80% plus a \$20 Audible bonus\.[\s\S]*Claim the \$0\.99 deal/, "the guides' words");
     assert.match(o, /<p class="rtt-bk__d">As an Amazon Associate we earn from qualifying purchases\.<\/p><\/aside>\n<script data-cfasync="false" id="rtt-live-ad-js">/, "the disclosure, then the script");
     assert.match(o, /html\.rtt-adfree aside\.rtt-ad--lf,html\.rtt-kids-mode aside\.rtt-ad--lf/, "hidden for pass holders and the kids view");
     assert.ok(!/class="rtt-ad rtt-ad--(top|live|city)/.test(o), "not a class the site's ad code fills");
