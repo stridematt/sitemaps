@@ -30,11 +30,14 @@ export const PASS_PRICE = [
   ["One $1 pass", "One $4.99 pass"],
   ["Ad-Free for $1", "Ad-Free for $4.99"],
   ["One dollar, one time.", "One payment, one time."],
+  // Dec 12 2026 (Matt: "some of the copy on the page still says it is a dollar"): the two left on /ad-free
+  ["One dollar. <em>Five good things.</em>", "One pass. <em>Five good things.</em>"],
+  ["Where does my dollar go?", "Where does my $4.99 go?"],
 ];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const RES = PASS_PRICE.map(([a, b]) => [new RegExp(esc(a) + (a.endsWith("$1") ? D : ""), "g"), b]);
 export function passPrice(html) {
-  if (!html || !html.includes("$1")) return html;
+  if (!html || !(html.includes("$1") || html.includes("dollar"))) return html;
   let out = String(html);
   for (const [re, b] of RES) out = out.replace(re, () => b);
   if (out.includes("rtt-sell-bar")) out = out.replace(/<b>\$1<\/b>/g, "<b>$4.99</b>");
