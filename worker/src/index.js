@@ -10997,6 +10997,7 @@ function dropEveFromSitemap(xml, held) {
        676 left in /sitemap0.xml: US town pages that now 301 to their guides and rest-of-world pages held by
        sectionNoGoogle (dropHeldFromSitemap only knows the pages in the counts lists). Redirecting towns leave every
        file; held pages go to the Bing list. */
+    if (isHistoryPath(p)) return "";   // the retired Christmas history section redirects: listed nowhere
     const ce = /^\/christmas-events\//.test(p);
     if (ce) { const q = p.replace(/\/$/, ""); if (held && !(RTT_REDIRECTS[q] || RTT_REDIRECTS_DUP2[q] || RTT_GUARDED[q])) held.push(p); return ""; }
     if (!isEveSection(p) && !isGuideWeekend(p) && !isThinArchive(p)) return block;   // guide weekend pages (weekendNoGoogle) and thin archives leave Google's files too
@@ -11025,6 +11026,39 @@ function isThinArchive(path) {
    (/merry-christmas). The hub /merry-christmas-in-different-languages (100+ languages on one page) stays indexed. */
 __name(isThinArchive, "isThinArchive");
 export { isThinArchive };
+/* Dec 11 2026 (Matt: "301 redirect this whole section to /christmas-events-for-kids. i dont need this section on the
+   site"): the Christmas history section is retired. /christmas-history-for-kids, the /christmas-history collection and
+   everything in it (city posts, tag and category archives) answer a permanent redirect to the events hub, leave every
+   sitemap, and every link to them is taken out of the pages as they are served: the footer item (code injection block
+   rtt-ft-bf), the hub's "City by city" card and any link inside a sentence (the words stay, the link goes). */
+var HISTORY_TO = "/christmas-events-for-kids";
+function isHistoryPath(path) { return /^\/christmas-history(?:-for-kids)?(?:\/[^?#]*)?$/i.test(String(path || "").split(/[?#]/)[0]); }
+__name(isHistoryPath, "isHistoryPath");
+var HISTORY_HREF = `href=["'](?:https://www\\.rallytakesthetrain\\.com)?/christmas-history[^"'#?]*(?:[?#][^"']*)?["']`;
+function dropHistoryLinks(html) {
+  if (!html) return html;
+  let out = html;
+  /* Dec 11 2026 (Matt: "remove christmas eve services from footer while you are at it"): the site footer's Christmas
+     Eve Services item (data-k="services" in the footer list) goes too. The services pages and every other link to them stay. */
+  if (out.includes('data-k="services"')) out = out.replace(/<li\b[^>]*>\s*<a\b[^>]*data-k="services"[^>]*>[\s\S]*?<\/a>\s*<\/li>\s*/g, "");
+  if (!out.includes("/christmas-history")) return out;
+  // a list item that is only the link (footer and nav lists)
+  out = out.replace(new RegExp(`<li\\b[^>]*>\\s*<a\\b[^>]*${HISTORY_HREF}[^>]*>[\\s\\S]*?<\\/a>\\s*<\\/li>\\s*`, "g"), "");
+  // a hub card whose heading links there (no div inside a card)
+  out = out.replace(new RegExp(`<div class="xn-card">(?:(?!<\\/?div\\b)[\\s\\S])*?${HISTORY_HREF}(?:(?!<\\/?div\\b)[\\s\\S])*?<\\/div>\\s*`, "g"), "");
+  // any other link: keep its words, drop the link
+  out = out.replace(new RegExp(`<a\\b[^>]*${HISTORY_HREF}[^>]*>([\\s\\S]*?)<\\/a>`, "g"), "$1");
+  return out;
+}
+__name(dropHistoryLinks, "dropHistoryLinks");
+async function historyLinksOff(resp) {
+  if (!resp || resp.status !== 200 || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  const t = await resp.text(), out = dropHistoryLinks(t), headers = new Headers(resp.headers);
+  if (out !== t) headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(historyLinksOff, "historyLinksOff");
+export { isHistoryPath, dropHistoryLinks, historyLinksOff };
 async function eveNoGoogle(resp, path) {
   const thin = isThinArchive(path);
   if (!EVE_HOLD || !resp || resp.status !== 200 || !(thin || isEveSection(path))) return resp;
@@ -13113,6 +13147,7 @@ var index_default = {
     try { out = await hubNoindex(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await sectionNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await voiceFix(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await historyLinksOff(out); } catch (e) { }   // Dec 11 2026: no links to the retired Christmas history section
     // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
     // Dec 8 2026: the plain-text copies (.md) link moved event pages at their new address too
     try { if (EV_TO.size && out.status === 200 && /markdown/.test(out.headers.get("content-type") || "")) { const t = await out.text(), t2 = evMoveLinks(t); const h = new Headers(out.headers); h.delete("content-length"); out = new Response(t2, { status: out.status, headers: h }); } } catch (e) { }
@@ -13139,6 +13174,8 @@ var index_default = {
         const r = await env.EVENTS_DB.prepare("SELECT slug, page, card_id, lang, data FROM rtt_drafts WHERE status='ready' AND (?1='' OR lang=?1) ORDER BY at LIMIT ?2").bind(lang, lim).all();
         return new Response(JSON.stringify(r.results || []), { headers: ch });
       }
+      // Dec 11 2026: the retired Christmas history section goes to the events hub
+      if (isHistoryPath(du.pathname) && (request.method === "GET" || request.method === "HEAD")) return new Response(null, { status: 301, headers: { location: new URL(HISTORY_TO, du.origin).toString(), "cache-control": "public, max-age=3600", "x-rtt-redirect": "history" } });
       // merged duplicate pages: a permanent redirect to the page that stays (the sitemap job drops redirecting URLs)
       { const to = RTT_REDIRECTS[du.pathname.replace(/\/$/, "")];
         if (to && (request.method === "GET" || request.method === "HEAD")) return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600" } }); }
