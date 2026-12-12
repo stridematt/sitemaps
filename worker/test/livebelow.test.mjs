@@ -36,10 +36,10 @@ const at = (s) => { const i = out.indexOf(s); assert.ok(i >= 0, s); return i; };
 t('the globe and everything above it are byte for byte the same', () => {
   const b = page.indexOf('<body>'), cut = page.indexOf('<nav id="rlg-ctas"'), ob = out.indexOf('<body>');
   assert.equal(out.slice(ob, ob + (cut - b)), page.slice(b, cut));   // the schema in <head> changes on purpose
-  assert.ok(out.includes(globe + LIVE_X_CSS + LIVE_STORY_HTML) && out.includes(LIVE_TRUST_HTML + LIVE_HOW_HTML + LIVE_APP_HTML + glance), 'story right under the globe; trust, How it works and the app, then the glance');
+  assert.ok(out.includes(globe + LIVE_X_CSS + LIVE_STORY_HTML) && out.includes(LIVE_TRUST_HTML + LIVE_HOW_HTML) && out.includes(LIVE_BELOW_HTML + glance), 'story right under the globe; trust and How it works; the glance after the tips');
 });
 t('the order: story, trust, how it works, glance, finale, tips, questions, hub links', () => {
-  const order = ['rlg-story-h', 'rlg-trust-h', 'rlg-how-h', 'rlg-app-h', 'rlg-glance-h', 'rlg-finale-h', 'rlg-tips-h', 'rlg-about-h', 'rlg-hubs-h'].map((id) => at('id="' + id + '"'));
+  const order = ['rlg-story-h', 'rlg-trust-h', 'rlg-how-h', 'rlg-finale-h', 'rlg-app-h', 'rlg-tips-h', 'rlg-glance-h', 'rlg-about-h', 'rlg-hubs-h'].map((id) => at('id="' + id + '"'));
   assert.deepEqual(order, [...order].sort((a, b) => a - b), order.join(' '));
   assert.ok(out.includes('</section>' + LIVE_HUBS_HTML + '<script>var z=1;'), 'hub links right after the questions');
 });
@@ -95,7 +95,7 @@ t('the story: Matt\'s intro and four photos from R2 with fixed sizes, his captio
   assert.ok(out.includes('Hi, Matt here, CTO of Rally Takes the Train and creator of Christmas Live.') && !out.includes('CTO of Christmas Live') && out.includes('href="/christmas-eve-tracker">Rally\'s Christmas Eve Express</a>'));
 });
 t('the finale keeps its links and no superlative', () => {
-  const fin = out.slice(out.indexOf('rlg-finale-h'), out.indexOf('rlg-tips-h'));
+  const fin = out.slice(out.indexOf('id="rlg-finale-h"'), out.indexOf('id="rlg-app-h"'));
   assert.ok(fin.includes('href="/christmas-eve-tracker"') && fin.includes('href="/merry-christmas-in-different-languages"'));
   assert.ok(fin.includes('first year of Christmas Live') && !/first (?:christmas )?live ?stream/i.test(fin));
 });
@@ -107,14 +107,14 @@ t('every heading appears once, and the new markup is balanced', () => {
     assert.equal((added.match(new RegExp('<' + tag + '[ >]', 'g')) || []).length, (added.match(new RegExp('</' + tag + '>', 'g')) || []).length, tag);
 });
 t('the two YouTube Shorts: the tour in How it works, the Christmas Eve preview in the finale', () => {
-  const how = out.slice(at('id="rlg-how-h"'), at('id="rlg-glance-h"')), fin = out.slice(at('id="rlg-finale-h"'), at('id="rlg-tips-h"'));
-  assert.ok(how.includes('src="https://www.youtube-nocookie.com/embed/IoDVHeMEajg?') && how.indexOf('IoDVHeMEajg') < how.indexOf('<ol class="rlg-steps">'));
+  const how = out.slice(at('id="rlg-how-h"'), at('id="rlg-finale-h"')), fin = out.slice(at('id="rlg-finale-h"'), at('id="rlg-app-h"'));
+  assert.ok(how.includes('src="https://www.youtube-nocookie.com/embed/IoDVHeMEajg?') && how.indexOf('IoDVHeMEajg') < how.indexOf('<ol class="rlg-steps"'));
   assert.ok(fin.includes('src="https://www.youtube-nocookie.com/embed/8sVoLDLMmd8?'));
   assert.equal((out.match(/<iframe /g) || []).length, 2);
   for (const m of out.matchAll(/<iframe [^>]+>/g)) assert.ok(/title="[^"]{10,}"/.test(m[0]) && m[0].includes('loading="lazy"'), m[0]);
 });
 t('Take Christmas Live with you: desktop app, home screen, daily notifications; and the same two new FAQs in page and schema', () => {
-  const app = out.slice(at('id="rlg-app-h"'), at('id="rlg-glance-h"'));
+  const app = out.slice(at('id="rlg-app-h"'), at('id="rlg-tips-h"'));
   for (const s of ['On your computer', 'Add to Home Screen', 'Install app', 'You get one a day at 6:00 pm through December 25', 'Add to Dock']) assert.ok(app.includes(s), s);
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
   assert.ok(sec.includes('<h3>Can I download Christmas Live as an app?</h3>') && sec.includes('<h3>How do Christmas Live notifications work?</h3>'));
