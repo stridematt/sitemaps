@@ -59,12 +59,12 @@ t('the ItemList of the removed city list goes, with every reference to it; the h
   assert.equal(page.mainEntity, undefined);
   assert.ok(!out.includes('Cities with Christmas videos on the globe'));
 });
-t('voice: no dashes, no exclamation marks, no magic, no kids named', () => {
+t('voice: no dashes, no exclamation marks, no magic (Matt asked for Holden and Clara by name here, Dec 11 2026)', () => {
   const text = LIVE_BELOW_HTML.replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, ' ');
   assert.ok(!/[–—]| - /.test(text), 'dash');
   assert.ok(!text.includes('!'), 'exclamation');
   assert.ok(!/magic|unforgettable|nestled|boasts|in the heart of|whimsical|must-see|bustling|vibrant|delve/i.test(text), 'banned word');
-  assert.ok(!/Holden|Clara/.test(text));
+  assert.ok(text.includes('Holden and Clara') && !/\b(?:age|aged|years old)\b/i.test(text), 'kids named as Matt asked, never aged');
 });
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);
