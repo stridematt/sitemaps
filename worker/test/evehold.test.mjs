@@ -51,6 +51,10 @@ t('tag and category archives, empty -1 state collections, placeholder posts and 
     assert.equal(isThinArchive(p), true, p);
   for (const p of ['/merry-christmas/portuguese', '/merry-christmas/czech/', '/merry-christmas'])
     assert.equal(isThinArchive(p), true, 'Merry Christmas language page held: ' + p);
+  for (const p of ['/blog/can-i-bring-my-golden-retriever-on-the-train', '/blog/can-i-bring-my-yorkie-on-the-train/'])
+    assert.equal(isThinArchive(p), true, 'breed page held: ' + p);
+  for (const p of ['/dogs-on-trains', '/blog/dogs-on-caltrain', '/blog/dogs-on-amtrak', '/blog/amtrak-pet-fee', '/blog/service-dogs-on-trains', '/blog/big-dogs-on-amtrak'])
+    assert.equal(isThinArchive(p), false, 'dogs page stays: ' + p);
   for (const p of ['/blog', '/blog/dog-friendly-train-rides', '/vermont-events', '/vermont-events/best-christmas-activities',
     '/merry-christmas-in-different-languages', '/museums/boise-depot-idaho', '/gift-guides', '/blog/tags-for-kids', '/shop/p/rally-the-corgi-baby-bodysuit'])
     assert.equal(isThinArchive(p), false, p);
