@@ -1,6 +1,6 @@
 {
-"generated":"2026-12-11T15:46Z",
-"listed":61168,
+"generated":"2026-12-12T09:43Z",
+"listed":61148,
 "add":[
 [
 "/christmas-train-rides/arizona/holiday-lights-scottsdale",
@@ -51,12 +51,20 @@
 "2026-12-05"
 ],
 [
+"/christmas-train-rides/florida/north-pole-express-parrish",
+"2026-12-12"
+],
+[
 "/christmas-train-rides/georgia/santa-and-mrs-santa-arrive-by-train-duluth",
 "2026-12-09"
 ],
 [
 "/christmas-train-rides/illinois/lunch-with-santa-on-the-train-monticello",
 "2026-12-08"
+],
+[
+"/christmas-train-rides/illinois/polar-express-train-ride-monticello",
+"2026-12-12"
 ],
 [
 "/christmas-train-rides/indiana/indiana-christmas-train-pleasant-lake",
@@ -266,6 +274,7 @@
 "/christmas-events/north-pole-adventure-independence-oh",
 "/christmas-events/north-pole-express-at-essex-steam-train-ct",
 "/christmas-events/north-pole-express-boothbay-me",
+"/christmas-events/north-pole-express-parrish-fl",
 "/christmas-events/north-pole-flyer-bertram-tx",
 "/christmas-events/north-pole-limited-campo-ca",
 "/christmas-events/north-pole-limited-chattanooga-tn",
@@ -299,6 +308,7 @@
 "/christmas-events/shorewood-il",
 "/christmas-events/spotsylvania-courthouse-va",
 "/christmas-events/the-christmas-beast-ball-at-the-winter-palace-surrey-uk",
+"/christmas-events/the-polar-express-train-ride-at-monticello-railway-museum-il",
 "/christmas-events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md",
 "/christmas-events/the-polar-express-train-ride-at-whippany-nj",
 "/christmas-events/the-polar-express-train-ride-baltimore-md",
