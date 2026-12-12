@@ -83,6 +83,13 @@ t('the Christmas Eve finale and the learning side sit between What it is and the
   assert.ok(fin.includes('href="/christmas-eve-tracker"') && fin.includes('href="/merry-christmas-in-different-languages"'));
   assert.ok(fin.includes('first year of Christmas Live') && !/first (?:christmas )?live ?stream/i.test(fin));
 });
+t('every new heading appears once, and the new markup is balanced', () => {
+  for (const h of ['The story behind Christmas Live', 'How the globe works', 'What is Christmas Live Around the World?', "The grand finale: Rally's Christmas Eve Express", 'How to get the most out of Christmas Live'])
+    assert.equal(out.split('>' + h + '</h2>').length - 1, 1, h);
+  const added = LIVE_TOP_HTML + LIVE_BELOW_HTML;
+  for (const tag of ['ol', 'ul', 'li', 'section', 'figure', 'p', 'h2', 'h3'])
+    assert.equal((added.match(new RegExp('<' + tag + '[ >]', 'g')) || []).length, (added.match(new RegExp('</' + tag + '>', 'g')) || []).length, tag);
+});
 t('runs once, and leaves a page without the list alone', () => {
   assert.equal(liveBelow(out), out);
   const other = '<html><body><section id="rlg-about"><h2 id="rlg-about-h">How the live Christmas globe works</h2></section></body></html>';

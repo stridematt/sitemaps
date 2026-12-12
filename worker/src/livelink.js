@@ -389,13 +389,6 @@ export const LIVE_BELOW_HTML = `<section id="rlg-now" class="rlg-tips rlg-x" ari
   + `<p>If you would rather not click around, hop on Rally's train. Rally the corgi, the star of the book that inspired this whole platform, will take you on a ride around the world to experience Christmas city by city. Along the way you keep a passport of every place you have been, and your progress traveling around the world saves automatically in your browser, so you can pick up where you left off.</p>`
   + `<h3 id="rlg-safe-h">Free, and made to be safe for kids</h3>`
   + `<p>Christmas Live is free to use, with nothing to download and no account to make, on phones, tablets and computers. We have strict parental controls in place and review the content that goes on the globe. We tested it with our own kids, Holden and Clara, to make sure it is safe for children.</p>`
-  + `<h2 id="rlg-how-h">How the globe works</h2>`
-  + `<ol>`
-  + `<li><strong>Click a city and travel there.</strong> Tap any glowing light, search for a city by name or press Hop on Rally's train and let Rally the corgi carry you from city to city. At each stop he shares Christmas facts about that city.</li>`
-  + `<li><strong>Watch Christmas as it happens.</strong> When an event posts a Christmas video on its public Instagram account, it appears on the globe and on that city's page within minutes. The newest cities pulse as their videos arrive, and the shaded half of the globe follows the real night side of the Earth right now. Videos play here in our own player, with sound, credited to the event that filmed them.</li>`
-  + `<li><strong>Preview an event before you go.</strong> Events that have not happened yet this season share video from their past years, so you can see the lights, the crowd and the setting before you decide to make the trip.</li>`
-  + `<li><strong>Add it to your Christmas plan.</strong> Every video is linked to that city's guide, with dates, times, prices and the host's own page, so an event you like can go straight onto your family's Christmas plan.</li>`
-  + `<li><strong>Family friendly, and always changing.</strong> We review what goes on the globe: a video only appears when its caption is about Christmas, and we leave out news and media accounts, store sales and promotions, and anything grown up. If anything ever slips through, Report this video in the player takes it down right away. New videos arrive every few minutes from late November through the first week of January, and each one stays for three days before making room for new ones.</li>`
   + LIVE_FINALE_HTML
   + `<h2 id="rlg-tips-h">How to get the most out of Christmas Live</h2>`
   + `<p>We made this for nights at home with our own kids. Here is how we use it.</p>`
