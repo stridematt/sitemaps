@@ -123,7 +123,7 @@ t('Take Christmas Live with you: desktop app, home screen, daily notifications; 
 t('Matt\'s feedback line closes the story; calendar invites and every globe feature are in the FAQ, page and schema alike', () => {
   const story = out.slice(at('id="rlg-story-h"'), at('id="rlg-trust-h"'));
   assert.ok(story.lastIndexOf('</figure>') < story.indexOf('href="mailto:hello@rallytakesthetrain.com"') && story.includes('good or bad'));
-  assert.ok(out.includes('<h3>Or a calendar invite</h3>') && out.includes('<b>Matt Cecil</b>'));
+  assert.ok(out.includes('<h3>Or a calendar invite</h3>') && out.includes('<b>Matt Cecil</b>') && /<div class="rlg-sign"><img class="rlg-sign__p" src="data:image\/webp;base64,[A-Za-z0-9+\/=]+" width="72" height="72"[^>]* alt="[^"]{20,}">/.test(out));
   const sec = out.slice(out.indexOf('id="rlg-about"'), out.indexOf('id="rlg-hubs"'));
   for (const q of ['Can I get a calendar invite instead of notifications?', 'What do the numbers at the top of the globe mean?', 'What are the train carriages under the heading?', 'How do I move around the globe?', 'How does the video player work?', 'How does Rally\'s Christmas passport work?', 'Can I share a city with family and friends?', 'What languages is Christmas Live in?'])
     assert.ok(sec.includes('<h3>' + q + '</h3>'), q);
