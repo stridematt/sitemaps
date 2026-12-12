@@ -12,6 +12,7 @@ h:'Hide every ad for $1',
 <b>Go ad-free for $1</b> <a href="/ad-free">Go ad-free · $1</a> CTA('hero','Go ad-free for life · $1')
 <h2>Now lose the ads for $1</h2> Remove the ads for $1 <span> CTA('story','Get my lifetime pass · $1')
 your $1 simply keeps the servers running. One $1 pass turns off. Ad-Free for $1 | Rally <p>One dollar, one time. Every ad gone</p>
+<h2>One dollar. <em>Five good things.</em></h2> ['Where does my dollar go?','It keeps the servers running.'],
 <b>An author-signed copy for $10</b> Members take $6.99 off. Paperback $16.99. .replace(/x/,'$1') <b>$1</b>`;
 const OUT = passPrice(LIVE);
 assert.ok(!/\$1(?![0-9]|[.,][0-9])/.test(OUT.replace(".replace(/x/,'$1')", "").replace("<b>$1</b>", "")), "no $1 price is left");
@@ -23,6 +24,8 @@ assert.ok(OUT.includes("<b>$1</b>"), "a bare <b>$1</b> is changed only on the /a
 assert.ok(passPrice(LIVE + '<div id="rtt-sell-bar"></div>').includes("<b>$4.99</b>"));
 assert.equal(passPrice(OUT), OUT, "running it twice changes nothing");
 assert.equal(passPrice(""), "");
+assert.ok(OUT.includes("<h2>One pass. <em>Five good things.</em></h2>") && OUT.includes("'Where does my $4.99 go?'") && !/dollar/i.test(OUT), "no dollar wording is left");
+assert.equal(passPrice("<h2>One dollar. <em>Five good things.</em></h2>"), "<h2>One pass. <em>Five good things.</em></h2>", "also on a page with no $1 in it");
 for (const [a] of PASS_PRICE) assert.ok(LIVE.includes(a), a);
 // every page goes through it (mdTopBar), also one without the phone strip
 assert.ok(M.mdTopBar("<html><head></head><body>Go ad-free for $1</body></html>").includes("Go ad-free for $4.99"));
