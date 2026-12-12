@@ -16,7 +16,8 @@ t('Christmas Eve services hubs, country and city pages are held, "-1" duplicates
   for (const p of ['/christmas-eve-services-near-me', '/christmas-eve-services', '/christmas-eve-services/new-york-ny',
     '/christmas-eve-services-canada/toronto', '/messes-de-noel-france', '/messes-de-noel-france-1', '/messes-de-noel-quebec-canada/quebec-catholic',
     '/christmas-eve-reihai-japan/tokyo-to-catholic', '/gottesdienste-heiligabend-deutschland-1', '/slujbe-de-craciun-romania/bucuresti',
-    '/missa-do-galo-brasil/sao-paulo', '/add-christmas-eve-service'])
+    '/missa-do-galo-brasil/sao-paulo', '/add-christmas-eve-service', '/kirchen-in-deutschland/category/Kirchen+in+Deutschland',
+    '/christmas-eve-services-australia/category/Christmas+Eve+Services'])
     assert.equal(isEveSection(p), true, p);
 });
 t('events, guides, trains, the tracker and the home page are not', () => {
