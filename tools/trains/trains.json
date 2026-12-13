@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T18:25Z",
+ "generated": "2026-12-13T21:24Z",
  "season": 2026,
  "total": {
   "trains": 273,
@@ -13580,16 +13580,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -13886,16 +13886,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -25271,7 +25271,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": null,
+   "museum": "/museums/new-orleans-streetcars-louisiana",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -34415,18 +34415,10 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+   "museum": null,
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
-   "museum_address": {
-    "name": "Belton, Grandview & Kansas City Railroad",
-    "streetAddress": "502 E. Walnut Street",
-    "addressLocality": "Belton",
-    "addressRegion": "MO",
-    "postalCode": "64012",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -51382,10 +51374,18 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": null,
+   "museum": "/museums/new-hope-railroad-pennsylvania",
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
+   "museum_address": {
+    "name": "New Hope Railroad",
+    "streetAddress": "32 West Bridge Street",
+    "addressLocality": "New Hope",
+    "addressRegion": "PA",
+    "postalCode": "18938",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -52077,6 +52077,41 @@
    "sched_src": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519872/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 47,
+   "tiers": [
+    [
+     "Coach, adult or senior",
+     60.0,
+     "Dec 13, 19, 20; $70 Dec 21 to 23; $55 Christmas Eve"
+    ],
+    [
+     "Coach, child 2 to 12",
+     50.0,
+     "$60 Dec 21 to 23; $45 Christmas Eve"
+    ],
+    [
+     "Coach, toddler under 2",
+     20.0,
+     ""
+    ],
+    [
+     "Family class, adult or senior",
+     65.0,
+     "Dining or Beaver Car; $80 Dec 21 to 23; $60 Christmas Eve"
+    ],
+    [
+     "Family class, child 2 to 12",
+     55.0,
+     "$65 Dec 21 to 23; $50 Christmas Eve"
+    ],
+    [
+     "First class, any age",
+     105.0,
+     "Parlor or Lounge Car; $130 Dec 21 to 23"
+    ]
+   ],
+   "status_note": "Read from the ride's FareHarbor booking page on December 13, 2026; prices are for the first train each day and change by date.",
+   "status_source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519872/calendar/",
+   "status_checked": "2026-12-13",
    "story": {
     "lede": "The Colebrookdale Railroad runs restored Edwardian-era coaches out of Boyertown into what it calls the Secret Valley, a wooded stretch of Berks County where Pennsylvania's iron industry was born. On Santa's Polar Bear Express, a one-hour round trip, Santa visits every car with a gift for each child and takes their Christmas letters.",
     "sections": [
@@ -52298,42 +52333,7 @@
     "Reading",
     0,
     15
-   ],
-   "tiers": [
-    [
-     "Coach, adult or senior",
-     60.0,
-     "Dec 13, 19, 20; $70 Dec 21 to 23; $55 Christmas Eve"
-    ],
-    [
-     "Coach, child 2 to 12",
-     50.0,
-     "$60 Dec 21 to 23; $45 Christmas Eve"
-    ],
-    [
-     "Coach, toddler under 2",
-     20.0,
-     ""
-    ],
-    [
-     "Family class, adult or senior",
-     65.0,
-     "Dining or Beaver Car; $80 Dec 21 to 23; $60 Christmas Eve"
-    ],
-    [
-     "Family class, child 2 to 12",
-     55.0,
-     "$65 Dec 21 to 23; $50 Christmas Eve"
-    ],
-    [
-     "First class, any age",
-     105.0,
-     "Parlor or Lounge Car; $130 Dec 21 to 23"
-    ]
-   ],
-   "status_note": "Read from the ride's FareHarbor booking page on December 13, 2026; prices are for the first train each day and change by date.",
-   "status_source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519872/calendar/",
-   "status_checked": "2026-12-13"
+   ]
   },
   {
    "about": [
@@ -52414,6 +52414,46 @@
    "sched_src": "https://www.colebrookdalerailroad.com/excursions/twas-the-night-before-christmas-90-minutes/",
    "sched_checked": "2026-12-02",
    "departures": 4,
+   "tiers": [
+    [
+     "Coach, adult or senior",
+     65.0,
+     "Deluxe Coach, Diplomat, Valhalla or Woodland"
+    ],
+    [
+     "Coach, child 2 to 12",
+     55.0,
+     ""
+    ],
+    [
+     "Coach, toddler under 2",
+     20.0,
+     ""
+    ],
+    [
+     "Family class, adult or senior",
+     75.0,
+     "Dining Car or Beaver Car, table service"
+    ],
+    [
+     "Family class, child 2 to 12",
+     65.0,
+     ""
+    ],
+    [
+     "Family class, toddler under 2",
+     25.0,
+     ""
+    ],
+    [
+     "First class Parlor Car, ages 13 and up",
+     105.0,
+     "hors d'oeuvres plate, dessert and a drink"
+    ]
+   ],
+   "status_note": "Read from the ride's FareHarbor booking page on December 13, 2026; only Friday, December 18 is left.",
+   "status_source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519379/calendar/",
+   "status_checked": "2026-12-13",
    "story": {
     "lede": "'Twas the Night Before Christmas is the Colebrookdale's quiet train: 90 minutes in the dark out of Boyertown, kids in pajamas, and Santa reading the old poem aloud in a heated Edwardian coach. Only one night is left this year: Friday, December 18, with trains at 5:00 and 8:00 pm.",
     "sections": [
@@ -52619,47 +52659,7 @@
     "Reading",
     0,
     15
-   ],
-   "tiers": [
-    [
-     "Coach, adult or senior",
-     65.0,
-     "Deluxe Coach, Diplomat, Valhalla or Woodland"
-    ],
-    [
-     "Coach, child 2 to 12",
-     55.0,
-     ""
-    ],
-    [
-     "Coach, toddler under 2",
-     20.0,
-     ""
-    ],
-    [
-     "Family class, adult or senior",
-     75.0,
-     "Dining Car or Beaver Car, table service"
-    ],
-    [
-     "Family class, child 2 to 12",
-     65.0,
-     ""
-    ],
-    [
-     "Family class, toddler under 2",
-     25.0,
-     ""
-    ],
-    [
-     "First class Parlor Car, ages 13 and up",
-     105.0,
-     "hors d'oeuvres plate, dessert and a drink"
-    ]
-   ],
-   "status_note": "Read from the ride's FareHarbor booking page on December 13, 2026; only Friday, December 18 is left.",
-   "status_source": "https://fareharbor.com/embeds/book/colebrookdalerailroad/items/519379/calendar/",
-   "status_checked": "2026-12-13"
+   ]
   },
   {
    "about": [
@@ -59472,7 +59472,7 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-v2-1-1280.jpg",
@@ -59481,7 +59481,7 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60014,12 +60014,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-christmas-dinner-train-v2-1-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60402,12 +60402,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-v2-2-1280.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -60738,12 +60738,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-v2-1-1093.jpg",
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -91295,6 +91295,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -92114,7 +92118,12 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [],
+   "museums": [
+    [
+     "/museums/new-orleans-streetcars-louisiana",
+     "New Orleans City Park"
+    ]
+   ],
    "museum_count": 5
   },
   "maine": {
@@ -92688,10 +92697,6 @@
     [
      "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
-    ],
-    [
-     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
-     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -93683,6 +93688,10 @@
      "Strasburg Rail Road"
     ],
     [
+     "/museums/new-hope-railroad-pennsylvania",
+     "New Hope Railroad"
+    ],
+    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -93713,10 +93722,6 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
-    ],
-    [
-     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
-     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -93962,7 +93967,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-chattanooga",
+     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
      "Tennessee Valley Railroad Museum"
     ],
     [
